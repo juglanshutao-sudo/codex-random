@@ -1,4 +1,4 @@
-# 词性复核台 · Margin Tagger
+# 边栏标注 · Margin Tagger
 
 把每行一句的分词文本变成可编辑的词性标注表。先看模型最难区分的两个词性，再标记接受或改判。导出保留模型原判的 CoNLL-U，可直接加入下一轮训练。适合语料标注人员在离线环境内试做英文 UPOS。Python 3.10+，仅使用标准库。
 
@@ -18,6 +18,26 @@ python3 tagger.py review evidence/model.json.gz examples/inquiry.txt sheet.tsv -
 ```
 
 若只改了部分词，并已决定整批接受其余建议，在上面命令末尾加 `--accept-rest`。导出会区分手工接受、手工修正和整批接受。校验会核对模型、输入词序列、行号和全部原始建议，误删或改错行时终止。可直接查看[原始表](evidence/predictions.tsv)、[作者填写的表](evidence/decisions.tsv)和[导出](evidence/reviewed.conllu)。
+
+## 只复核最难的两个词
+
+生成一张两行的复核表，每行都有句内上下文。按文件中的 `sentence` 和 `token` 定位原文，在 `reviewed` 列逐行填入你的决定，然后保存。跳过的词不需要复制进工作表。
+
+```sh
+python3 tagger.py queue evidence/model.json.gz examples/inquiry.txt --limit 2 --worksheet -o priority.tsv
+# 编辑 priority.tsv 的 reviewed 列并保存
+python3 tagger.py review evidence/model.json.gz examples/inquiry.txt priority.tsv -o partial.conllu
+```
+
+示例选出的 *online* 原判 NUM，改为 ADV。另一个词 *to* 保留 ADP。输出保留全部 17 个词的原顺序，其余 15 个词的 UPOS 为 `_`、状态为 `Pending`。需要将结果加入训练时，可用同一份复核表再次运行 `review`，加 `--accept-rest` 明确接受未选中的模型建议。每个列入优先表的词仍须填写决定。工作表可留档并再次编辑、导出。[作者填写的优先表](evidence/priority-decisions.tsv) · [部分复核结果](evidence/priority-partial.conllu)
+
+用同一个固定模型检验选择策略：
+
+```sh
+python3 tagger.py evaluate evidence/model.json.gz data/en_atis-ud-test.conllu.gz --review-budget 100
+```
+
+在 6,580 个测试词元中，最低分差的 100 个含 38 个错误，余下 6,480 个中还有 32 个错误。队列命中率 38%，覆盖 70 个原始错误的 54.3%。评估使用已分词、带金标的航空问询，同分按原文顺序，每个进入队列的错误都按能被复核者纠正来计数。实际人工纠错率与耗时仍需使用者实测。[预算评估](evidence/v3-budget100.json)
 
 ## 换自己的语料
 
