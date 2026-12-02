@@ -15,15 +15,17 @@
   "distinct_from_related_projects": [
     "较早 GTFS 项目做日历差分，本题验证 GS1 物流标识的语义与归一"
   ],
-  "status": "独立评审中",
-  "version": "V1",
+  "status": "独立复验通过，工作分支已保存",
+  "version": "V3",
   "exploratory": false,
-  "review": "../_lab/batches/20261201-003cd6c1/reviews/P07-practical.md",
+  "review": "../_lab/batches/20261201-003cd6c1/reviews/P07-final.md",
   "demo": "examples/receipt.txt",
   "run": "python3 -B demo.py",
-  "source_version": "f95169c96c3470a6f32f502ed85f4fb4db9339af",
+  "source_version": "704b62e1a88157e0c4544e9eb5cf4460e59c7c67",
   "reviews": [
+    "../_lab/batches/20261201-003cd6c1/reviews/P07-final.md",
     "../_lab/batches/20261201-003cd6c1/reviews/P07-practical.md"
   ],
-  "stages": "evidence/stages.md"
+  "stages": "evidence/stages.md",
+  "demand_backed": true
 }

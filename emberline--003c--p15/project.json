@@ -15,11 +15,17 @@
   "distinct_from_related_projects": [
     "既有铁路推箱和潮汐路径不处理双前沿蔓延及隔离带"
   ],
-  "status": "已登记",
-  "version": "立项",
+  "status": "独立复验通过，工作分支已保存",
+  "version": "V3",
   "exploratory": false,
-  "review": null,
-  "demo": null,
-  "run": null,
-  "stages": "evidence/stages.md"
+  "review": "../_lab/batches/20261201-003cd6c1/reviews/P15-final.md",
+  "demo": "index.html",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1 （浏览器打开 http://127.0.0.1:8000/）",
+  "stages": "evidence/stages.md",
+  "source_version": "4a5cd377788b2239b881624bb0a20d6a37fb90f7",
+  "demand_backed": false,
+  "reviews": [
+    "../_lab/batches/20261201-003cd6c1/reviews/P15-final.md",
+    "../_lab/batches/20261201-003cd6c1/reviews/P15-visual.md"
+  ]
 }

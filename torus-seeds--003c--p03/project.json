@@ -15,17 +15,19 @@
   "distinct_from_related_projects": [
     "不同于历史版画工具或已登记的声学估计"
   ],
-  "status": "独立复验中",
+  "status": "独立复验通过，工作分支已保存",
   "version": "V3",
   "exploratory": true,
-  "review": "../_lab/batches/20261201-003cd6c1/reviews/P03-method.md",
+  "review": "../_lab/batches/20261201-003cd6c1/reviews/P03-final.md",
   "demo": "results/comparison.png",
   "run": "python3 -B experiment.py --output /tmp/torus-study",
   "source_version": "7382ca2a4e21c4ffb8d20e7a5c9e5c900c5e1aac",
   "reviews": [
+    "../_lab/batches/20261201-003cd6c1/reviews/P03-final.md",
     "../_lab/batches/20261201-003cd6c1/reviews/P03-method.md",
     "../_lab/batches/20261201-003cd6c1/reviews/P03-reproduction.md",
     "../_lab/batches/20261201-003cd6c1/reviews/P03-sources.md"
   ],
-  "stages": "evidence/stages.md"
+  "stages": "evidence/stages.md",
+  "demand_backed": false
 }

@@ -15,15 +15,17 @@
   "distinct_from_related_projects": [
     "同期发音词典预测音素，本题学习用户笔迹的几何动作并识别未知笔划"
   ],
-  "status": "独立评审中",
-  "version": "V1",
+  "status": "独立复验通过，工作分支已保存",
+  "version": "V3",
   "exploratory": false,
-  "review": "../_lab/batches/20261201-003cd6c1/reviews/P08-practical.md",
+  "review": "../_lab/batches/20261201-003cd6c1/reviews/P08-final.md",
   "demo": "evidence/uw-results.json",
   "run": "python3 -B folio.py predict examples/model.json examples/turn.json",
-  "source_version": "f95169c96c3470a6f32f502ed85f4fb4db9339af",
+  "source_version": "f91488ed94045a353d56ef76b37bb49c3c8346fe",
   "reviews": [
+    "../_lab/batches/20261201-003cd6c1/reviews/P08-final.md",
     "../_lab/batches/20261201-003cd6c1/reviews/P08-practical.md"
   ],
-  "stages": "evidence/stages.md"
+  "stages": "evidence/stages.md",
+  "demand_backed": true
 }

@@ -15,15 +15,16 @@
   "distinct_from_related_projects": [
     "先注册诈唬游戏要求猜私骰，本题以公开点数对子集和局面做风险决策"
   ],
-  "status": "独立评审中",
+  "status": "独立评审修正中",
   "version": "V1",
   "exploratory": false,
   "review": "../_lab/batches/20261201-003cd6c1/reviews/P09-visual.md",
   "demo": "index.html",
-  "run": "用浏览器打开 index.html",
+  "run": "python3 -m http.server 8090 --bind 127.0.0.1 （浏览器打开 http://127.0.0.1:8090/）",
   "source_version": "3a4387a64d6b0c1251e6fac9aacd6cf81bcb4333",
   "reviews": [
     "../_lab/batches/20261201-003cd6c1/reviews/P09-visual.md"
   ],
-  "stages": "evidence/stages.md"
+  "stages": "evidence/stages.md",
+  "demand_backed": false
 }
