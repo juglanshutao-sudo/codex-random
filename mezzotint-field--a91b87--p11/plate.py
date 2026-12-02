@@ -90,14 +90,18 @@ class Plate:
         self.radius = radius
         self.centers = occupied
         self.target = (target * np.asarray(gains)[region])[occupied]
+        self.tooth_regions = region[occupied]
         self.hardness = rng.random(self.tooth_count, dtype=np.float32)
         self.paper = np.clip(rng.normal(.972, .01, (height, width)), .92, 1)
         self.dark = rng.uniform(.045, .078, self.tooth_count)
         self.region = region
 
-    def impression(self, exposure):
+    def impression(self, exposure, muted_region=None):
         """Return a single-channel impression and the count of completely lifted burrs."""
-        cut = np.clip(exposure * self.target, 0, 1)
+        scrape = exposure * self.target
+        if muted_region is not None:
+            scrape[self.tooth_regions == muted_region] *= .2
+        cut = np.clip(scrape, 0, 1)
         # Local polished fraction is continuous; individual teeth also break free.
         partial = np.clip(cut * (1.28 - .56*self.hardness), 0, 1)
         freed = (cut > 0) & (self.hardness < cut**3 * .73)

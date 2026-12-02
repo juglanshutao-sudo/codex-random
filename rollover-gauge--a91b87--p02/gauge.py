@@ -51,6 +51,55 @@ def integer(value, name, minimum=0):
     return value
 
 
+def joint_status(options):
+    if any(option is None for option in options):
+        return "inconsistent"
+    return "ambiguous" if any(a != b for a, b in options) else "unique"
+
+
+def checkpoint_projection(spec, readings, choices, report):
+    checkpoints = spec["checkpoints"]
+    if not isinstance(checkpoints, list):
+        raise ValueError("checkpoints must be a list")
+    times = {row["minute"]: i for i, row in enumerate(readings)}
+    last_index = len(choices)
+    endpoints = [(0, 0)]
+    for checkpoint in checkpoints:
+        if not isinstance(checkpoint, dict):
+            raise ValueError("each checkpoint must be an object")
+        minute = integer(checkpoint.get("minute"), "checkpoint minute")
+        count = integer(checkpoint.get("total_since_start"), "checkpoint total_since_start")
+        index = times.get(minute)
+        if index is None or not endpoints[-1][0] < index < last_index:
+            raise ValueError("checkpoint minutes must be increasing, interior reading times; use total_ticks for the end")
+        endpoints.append((index, count))
+    final_total = None
+    if "total_ticks" in spec:
+        final_total = integer(spec["total_ticks"], "total_ticks")
+        report["total_ticks"] = final_total
+    endpoints.append((last_index, final_total))
+    blocks, marginals = [], []
+    for (start, previous), (end, total) in zip(endpoints, endpoints[1:]):
+        block = choices[start:end]
+        block_ticks = None
+        if total is not None:
+            block_ticks = total - previous
+            block = constrain(block, report["modulus"], block_ticks)
+        blocks.append({"from_minute": readings[start]["minute"],
+                       "to_minute": readings[end]["minute"], "block_ticks": block_ticks,
+                       "status": joint_status(block)})
+        marginals.extend(block)
+    status = joint_status(marginals)
+    report["joint_status"] = status
+    report["checkpoint_blocks"] = blocks
+    # A failed block leaves no complete trajectory satisfying ALL inputs.
+    if status == "inconsistent":
+        marginals = [None] * len(choices)
+    for row, option in zip(report["intervals"], marginals):
+        row["anchored"] = describe(option, report["modulus"])
+    report["joint_constraint"] = "In each block with block_ticks, selected interval values must sum to that count."
+
+
 def analyze(spec):
     if not isinstance(spec, dict):
         raise ValueError("input must be a JSON object")
@@ -87,7 +136,9 @@ def analyze(spec):
                          "upper_ticks": upper, "local": describe(choice, modulus)})
         previous = time, value, epoch
     report = {"modulus": modulus, "intervals": rows}
-    if "total_ticks" in spec:
+    if "checkpoints" in spec:
+        checkpoint_projection(spec, readings, choices, report)
+    elif "total_ticks" in spec:
         total = integer(spec["total_ticks"], "total_ticks")
         constrained = constrain(choices, modulus, total)
         for row, choice in zip(rows, constrained):

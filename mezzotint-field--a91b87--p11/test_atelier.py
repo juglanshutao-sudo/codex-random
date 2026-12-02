@@ -1,4 +1,6 @@
+import csv
 import hashlib
+import math
 import json
 from pathlib import Path
 import subprocess
@@ -74,6 +76,38 @@ class EditionTest(unittest.TestCase):
             saved = (folder / "edition.json").read_bytes()
             self.assertNotEqual(self.cli(folder).returncode, 0)
             self.assertEqual(saved, (folder / "edition.json").read_bytes())
+
+    def test_measured_interventions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "interventions"
+            run = self.cli(folder, "--width", "277", "--height", "193", "--steps", "4",
+                           "--region", "shell=1.4", "--compare-regions")
+            self.assertEqual(run.returncode, 0, run.stderr)
+            manifest = json.loads((folder / "edition.json").read_text())
+            with Image.open(folder / "regions.png") as im:
+                mask = np.asarray(im).copy()
+            with (folder / "region-densities.csv").open() as stream:
+                measurements = list(csv.DictReader(stream))
+            self.assertEqual(len(measurements), 18)
+            cells = ("sky", "shoal", "shell")
+            for row in measurements:
+                with Image.open(folder / row["file"]) as im:
+                    values = np.asarray(im)[mask == cells.index(row["region"])]
+                self.assertEqual(values.size, int(row["pixels"]))
+                self.assertAlmostEqual(values.mean(), float(row["mean_gray"]), places=6)
+                self.assertAlmostEqual(-math.log10(values.mean()/255), float(row["density"]), places=6)
+            shell, shoal = manifest["variants"]
+            self.assertAlmostEqual(shell["region_gains"]["shell"], .28)
+            self.assertEqual(shoal["region_gains"]["shell"], 1.4)
+            self.assertEqual(shoal["region_gains"]["shoal"], .2)
+            ref = manifest["states"][-1]["regions"]
+            for variant, target, other in ((shell, "shell", "shoal"), (shoal, "shoal", "shell")):
+                effect = variant["regions"][target]["density"] - ref[target]["density"]
+                adjacent = variant["regions"][other]["density"] - ref[other]["density"]
+                self.assertGreater(effect, .10)
+                self.assertLess(adjacent, .04)
+            middle = manifest["states"][1:-1]
+            self.assertEqual(len({row["label"] for row in middle}), len(middle))
 
     def test_invalid_arguments_have_no_output(self):
         with tempfile.TemporaryDirectory() as tmp:

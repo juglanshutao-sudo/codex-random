@@ -61,3 +61,45 @@ class InputAndFailureTests(unittest.TestCase):
         row = analyze(spec)["intervals"][0]
         self.assertEqual(row["anchored"]["first"], m)
         self.assertEqual(row["local"]["count"], 2)
+
+
+class CheckpointTests(unittest.TestCase):
+    def spec(self):
+        return {"modulus": 10, "max_ticks_per_minute": 1,
+                "readings": [{"minute": i * 10, "reading": 0} for i in range(5)],
+                "checkpoints": [{"minute": 10, "total_since_start": 10},
+                                {"minute": 30, "total_since_start": 20}]}
+
+    def test_partial_and_full_observability(self):
+        from gauge import analyze
+        spec = self.spec()
+        partial = analyze(spec)
+        self.assertEqual([r["anchored"]["count"] for r in partial["intervals"]], [1, 2, 2, 2])
+        self.assertEqual(partial["intervals"][0]["anchored"]["first"], 10)
+        self.assertEqual(partial["checkpoint_blocks"][-1]["block_ticks"], None)
+        spec["total_ticks"] = 20
+        full = analyze(spec)
+        self.assertEqual([r["anchored"]["count"] for r in full["intervals"]], [1, 2, 2, 1])
+        self.assertEqual(full["joint_status"], "ambiguous")
+
+    def test_conflict_explained_with_empty_global_projection(self):
+        from gauge import analyze
+        spec = self.spec()
+        spec["checkpoints"][1]["total_since_start"] = 19
+        report = analyze(spec)
+        self.assertEqual(report["joint_status"], "inconsistent")
+        self.assertEqual([b["status"] for b in report["checkpoint_blocks"]],
+                         ["unique", "inconsistent", "ambiguous"])
+        self.assertTrue(all(r["anchored"]["count"] == 0 for r in report["intervals"]))
+
+    def test_invalid_checkpoint_time_and_value(self):
+        from gauge import analyze
+        for checkpoints in ([{"minute": 13, "total_since_start": 0}],
+                            [{"minute": 10, "total_since_start": True}],
+                            [{"minute": 0, "total_since_start": 0}],
+                            [{"minute": 40, "total_since_start": 0}],
+                            [{"minute": 10, "total_since_start": 0}] * 2):
+            spec = self.spec()
+            spec["checkpoints"] = checkpoints
+            with self.subTest(checkpoints=checkpoints), self.assertRaises(ValueError):
+                analyze(spec)

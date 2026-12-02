@@ -1,5 +1,6 @@
 """Pull a numbered digital mezzotint edition of The Ebb Shell."""
 import argparse
+import csv
 import hashlib
 import json
 import math
@@ -80,7 +81,72 @@ def printed_page(pdf, file, row, seed, total):
     pdf.showPage()
 
 
-def pull(folder, width, height, seed, exposure, steps, gains):
+def regional_measurements(tone, regions):
+    # Display-referred digital density relative to a 255 white, averaged in intensity.
+    result = {}
+    for region_id, name in enumerate(REGIONS):
+        pixels = tone[regions == region_id]
+        mean = float(pixels.mean())
+        result[name] = dict(pixels=int(pixels.size), mean_gray=round(mean, 6),
+                            density=round(-math.log10(mean/255), 6))
+    return result
+
+
+def write_density_table(folder, states, variants):
+    with (folder / "region-densities.csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["file", "exposure", "region", "pixels", "mean_gray", "density"])
+        for row in [*states, *variants]:
+            for region, sample in row["regions"].items():
+                writer.writerow([row["file"], row["exposure"], region, sample["pixels"],
+                                 sample["mean_gray"], sample["density"]])
+
+
+def comparison_sheet(folder, plate, final, gains, seed):
+    alternatives = []
+    for region_id in (2, 1):
+        name = REGIONS[region_id]
+        tone, lifted = plate.impression(final["exposure"], muted_region=region_id)
+        file = folder / f"muted-{name}.png"
+        Image.fromarray(tone).save(file, dpi=(300, 300))
+        effective = dict(zip(REGIONS, gains))
+        effective[name] *= .2
+        alternatives.append(dict(label=f"Muted {name}", file=file.name,
+                                 region_gains=effective, fully_lifted=lifted,
+                                 exposure=final["exposure"], regions=regional_measurements(tone, plate.region),
+                                 sha256=hashlib.sha256(file.read_bytes()).hexdigest()))
+    rows = [final, *alternatives]
+    page = Image.new("RGB", (1140, 640), PAPER)
+    pen = ImageDraw.Draw(page)
+    pen.text((45, 29), "Regional proofs", font=letter(44, "serif"), fill=INK)
+    pen.text((1095, 41), f"THE EBB SHELL  /  SEED {seed}", anchor="ra",
+             font=letter(15, "mono"), fill=RUST)
+    pen.line((45, 98, 1095, 98), fill=INK)
+    for j, row in enumerate(rows):
+        x = 45 + 357*j
+        with Image.open(folder / row["file"]) as im:
+            thumb = im.copy()
+        thumb.thumbnail((336, 237), Image.Resampling.LANCZOS)
+        page.paste(thumb.convert("RGB"), (x+(336-thumb.width)//2, 121+(237-thumb.height)//2))
+        pen.text((x, 374), ("Final impression", "Muted shell", "Muted shoal")[j],
+                 font=letter(23, "serif"), fill=INK)
+        desc = ("Selected region gains", "Shell at 20% of selected gain", "Shoal at 20% of selected gain")[j]
+        pen.text((x, 410), desc, font=letter(16), fill=RUST)
+        for k, name in enumerate(REGIONS):
+            y = 462 + 40*k
+            density = row["regions"][name]["density"]
+            pen.text((x, y), name.title(), font=letter(17), fill=INK)
+            pen.rectangle((x+70, y+6, x+246, y+15), fill="#d9d4c6")
+            pen.rectangle((x+70, y+6, x+70+176*min(density/1.5, 1), y+15), fill=RUST)
+            pen.text((x+335, y), f"{density:.3f}", anchor="ra", font=letter(17, "mono"), fill=INK)
+    pen.line((45, 594, 1095, 594), fill=INK)
+    pen.text((45, 603), "Digital density relative to white  /  Larger values indicate darker ink.",
+             font=letter(16), fill=INK)
+    page.save(folder / "regional-proofs.png")
+    return alternatives
+
+
+def pull(folder, width, height, seed, exposure, steps, gains, compare_regions=False):
     plate = Plate(width, height, seed, gains)
     pdf = canvas.Canvas(str(folder / "edition.pdf"), pagesize=landscape(A4),
                         pageCompression=1, invariant=1)
@@ -99,15 +165,32 @@ def pull(folder, width, height, seed, exposure, steps, gains):
             newly_lifted = lifted - rows[-1]["fully_lifted"]
             label = f"Scrape {i:02} / +{newly_lifted:,} cleared"
         row = dict(state=i+1, label=label, exposure=float(current), file=file.name,
+                   regions=regional_measurements(tone, plate.region),
                    fully_lifted=lifted, mean_luminance=round(float(tone.mean()), 6),
                    sha256=hashlib.sha256(file.read_bytes()).hexdigest())
         printed_page(pdf, file, row, seed, steps)
         rows.append(row)
+    variants = []
+    if compare_regions:
+        variants = comparison_sheet(folder, plate, rows[-1], gains, seed)
+        with (folder / "regional-proofs.png").open("rb") as source:
+            page_w, page_h = landscape(A4)
+            h = page_w * 640 / 1140
+            pdf.setFillColor(PAPER)
+            pdf.rect(0, 0, page_w, page_h, fill=1, stroke=0)
+            pdf.drawImage(ImageReader(source), 0, (page_h-h)/2, page_w, h)
+            pdf.showPage()
     pdf.save()
+    write_density_table(folder, rows, variants)
+    mask = Image.fromarray(plate.region).convert("P")
+    mask.putpalette([101, 123, 140, 175, 146, 106, 238, 221, 185])
+    mask.save(folder / "regions.png")
     sheet(folder, rows, seed)
     manifest = dict(title="The Ebb Shell", width=width, height=height, seed=seed,
                     exposure=exposure, steps=steps, region_gains=dict(zip(REGIONS, gains)),
-                    exclusion_radius_px=plate.radius, burrs=plate.tooth_count, states=rows)
+                    exclusion_radius_px=plate.radius, burrs=plate.tooth_count, states=rows,
+                    region_mask=dict(file="regions.png", indices=dict(enumerate(REGIONS))),
+                    variants=variants)
     (folder / "edition.json").write_text(json.dumps(manifest, indent=2) + "\n",
                                          encoding="utf-8")
     return manifest
@@ -123,6 +206,8 @@ def main():
     parser.add_argument("--exposure", type=float, default=1., help="final scrape strength, 0 to 1.5")
     parser.add_argument("--region", action="append", default=[], metavar="NAME=GAIN",
                         help="set sky, shoal or shell gain in [0, 2], repeat for different regions")
+    parser.add_argument("--compare-regions", action="store_true",
+                        help="pull muted shell and shoal alternatives and append their density comparison")
     args = parser.parse_args()
     if not (192 <= args.width <= 2000 and 192 <= args.height <= 2000
             and args.width * args.height <= 2400000):
@@ -147,7 +232,7 @@ def main():
             edition = Path(temp) / "edition"
             edition.mkdir()
             manifest = pull(edition, args.width, args.height, args.seed, args.exposure,
-                            args.steps, list(gains.values()))
+                            args.steps, list(gains.values()), args.compare_regions)
             edition.rename(args.output)
     except OSError as exc:
         parser.exit(1, f"cannot export edition: {exc}\n")

@@ -18,6 +18,23 @@
       "label": "Rocked ground",
       "exposure": 0.0,
       "file": "state-01.png",
+      "regions": {
+        "sky": {
+          "pixels": 166090,
+          "mean_gray": 15.256662,
+          "density": 1.223081
+        },
+        "shoal": {
+          "pixels": 277907,
+          "mean_gray": 15.253013,
+          "density": 1.223185
+        },
+        "shell": {
+          "pixels": 189603,
+          "mean_gray": 15.258313,
+          "density": 1.223034
+        }
+      },
       "fully_lifted": 0,
       "mean_luminance": 15.255556,
       "sha256": "f08706825f45ee14c13c941d72fb049d71def96876be67c2f2033b5e67dfd3f6"
@@ -27,6 +44,23 @@
       "label": "Scrape 01 / +46 cleared",
       "exposure": 0.2,
       "file": "state-02.png",
+      "regions": {
+        "sky": {
+          "pixels": 166090,
+          "mean_gray": 16.496628,
+          "density": 1.189145
+        },
+        "shoal": {
+          "pixels": 277907,
+          "mean_gray": 16.841756,
+          "density": 1.180153
+        },
+        "shell": {
+          "pixels": 189603,
+          "mean_gray": 32.187165,
+          "density": 0.898857
+        }
+      },
       "fully_lifted": 46,
       "mean_luminance": 21.343355,
       "sha256": "c5b6f1f476df7b0aebc8057d71861835bf29120eac8cadb69ed67a8c480c9cc4"
@@ -36,6 +70,23 @@
       "label": "Scrape 02 / +254 cleared",
       "exposure": 0.4,
       "file": "state-03.png",
+      "regions": {
+        "sky": {
+          "pixels": 166090,
+          "mean_gray": 18.083708,
+          "density": 1.149253
+        },
+        "shoal": {
+          "pixels": 277907,
+          "mean_gray": 18.857492,
+          "density": 1.131056
+        },
+        "shell": {
+          "pixels": 189603,
+          "mean_gray": 54.655559,
+          "density": 0.668906
+        }
+      },
       "fully_lifted": 300,
       "mean_luminance": 29.367124,
       "sha256": "34a4990e0583a4d7ced98f61f6e92caecb5abbb825529ede1a4c017365fe0716"
@@ -45,6 +96,23 @@
       "label": "Scrape 03 / +706 cleared",
       "exposure": 0.6000000000000001,
       "file": "state-04.png",
+      "regions": {
+        "sky": {
+          "pixels": 166090,
+          "mean_gray": 19.823186,
+          "density": 1.109367
+        },
+        "shoal": {
+          "pixels": 277907,
+          "mean_gray": 21.086176,
+          "density": 1.082542
+        },
+        "shell": {
+          "pixels": 189603,
+          "mean_gray": 80.219865,
+          "density": 0.502258
+        }
+      },
       "fully_lifted": 1006,
       "mean_luminance": 38.450688,
       "sha256": "671138dad7ad886c4f7a4a8e1c75bc57ac9dd428569202b05d5360b810bfe1fb"
@@ -54,6 +122,23 @@
       "label": "Scrape 04 / +1,270 cleared",
       "exposure": 0.8,
       "file": "state-05.png",
+      "regions": {
+        "sky": {
+          "pixels": 166090,
+          "mean_gray": 21.662876,
+          "density": 1.070824
+        },
+        "shoal": {
+          "pixels": 277907,
+          "mean_gray": 23.469053,
+          "density": 1.036045
+        },
+        "shell": {
+          "pixels": 189603,
+          "mean_gray": 106.537534,
+          "density": 0.379038
+        }
+      },
       "fully_lifted": 2276,
       "mean_luminance": 47.853594,
       "sha256": "0e5d315592091ae954115c349afb2acecbc6489d865b3e83f4208a88f3335f84"
@@ -63,9 +148,94 @@
       "label": "Final impression",
       "exposure": 1.0,
       "file": "state-06.png",
+      "regions": {
+        "sky": {
+          "pixels": 166090,
+          "mean_gray": 23.589975,
+          "density": 1.033813
+        },
+        "shoal": {
+          "pixels": 277907,
+          "mean_gray": 25.961635,
+          "density": 0.992208
+        },
+        "shell": {
+          "pixels": 189603,
+          "mean_gray": 131.635549,
+          "density": 0.287167
+        }
+      },
       "fully_lifted": 4375,
       "mean_luminance": 56.962554,
       "sha256": "cf0a9aa4739e64b988a166c980d7ce58d29b5676617ee0590e3f2ca2e8d25b2b"
+    }
+  ],
+  "region_mask": {
+    "file": "regions.png",
+    "indices": {
+      "0": "sky",
+      "1": "shoal",
+      "2": "shell"
+    }
+  },
+  "variants": [
+    {
+      "label": "Muted shell",
+      "file": "muted-shell.png",
+      "region_gains": {
+        "sky": 1.0,
+        "shoal": 1.0,
+        "shell": 0.2
+      },
+      "fully_lifted": 85,
+      "exposure": 1.0,
+      "regions": {
+        "sky": {
+          "pixels": 166090,
+          "mean_gray": 23.147119,
+          "density": 1.042043
+        },
+        "shoal": {
+          "pixels": 277907,
+          "mean_gray": 25.61585,
+          "density": 0.998031
+        },
+        "shell": {
+          "pixels": 189603,
+          "mean_gray": 32.277237,
+          "density": 0.897644
+        }
+      },
+      "sha256": "2e392ecf84433ff3d9fcbf318987671b49f525aeeb5c45b1d5dbf44c767a173d"
+    },
+    {
+      "label": "Muted shoal",
+      "file": "muted-shoal.png",
+      "region_gains": {
+        "sky": 1.0,
+        "shoal": 0.2,
+        "shell": 1.0
+      },
+      "fully_lifted": 4339,
+      "exposure": 1.0,
+      "regions": {
+        "sky": {
+          "pixels": 166090,
+          "mean_gray": 23.517099,
+          "density": 1.035156
+        },
+        "shoal": {
+          "pixels": 277907,
+          "mean_gray": 17.214453,
+          "density": 1.170647
+        },
+        "shell": {
+          "pixels": 189603,
+          "mean_gray": 131.574026,
+          "density": 0.28737
+        }
+      },
+      "sha256": "c34d8982bb57280772c40710c3a9e4c33379db78724fe4fb952b9da3f5b1b56c"
     }
   ]
 }
