@@ -5,10 +5,11 @@ import phase_math as pm
 
 class RevisionTests(unittest.TestCase):
     def test_fractional_seconds_and_meridiem(self):
-        for suffix in ['PM','p.m.']:
+        for suffix in ['PM','p.m.','p.m']:
             base='01/01/2000 12:00:'
             self.assertEqual(excel_time(base+'0.5 '+suffix)-2451545, F(1,172800))
             self.assertEqual(excel_time(base+'05 '+suffix)-2451545, F(5,86400))
+        self.assertEqual(excel_time("12/31/2007 12:59:59 a.m"), excel_time("12/31/2007 12:59:59 AM"))
         with self.assertRaises(ValueError):
             excel_time('0.1/01/2000 12:00 PM')
 

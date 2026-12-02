@@ -22,7 +22,7 @@ def fmt(value, places=15):
 
 def excel_time(value):
     """AAVSO US month/day/year, UT, optional seconds; dotted AM/PM accepted."""
-    raw = re.sub(r"\b([AP])\.M\.$", r"\1M", value.strip().upper())
+    raw = re.sub(r"\b([AP])\.M\.?$", r"\1M", value.strip().upper())
     fraction = F(0)
     match = re.search(r"(:\d{1,2})(\.\d{1,18})(?= [AP]M$)", raw)
     if match and raw[:match.start()].count(":") == 1:
