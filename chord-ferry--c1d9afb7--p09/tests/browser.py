@@ -31,6 +31,8 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=BASE)) as http,
         page.route("**/*",guard)
         page.goto(origin)
     ctx=browser.new_context(viewport={"width":1280,"height":850},reduced_motion="reduce")
+    ctx.add_init_script("""window.heard=[];const start=OscillatorNode.prototype.start;
+    OscillatorNode.prototype.start=function(...args){window.heard.push(this.frequency.value);return start.apply(this,args);};""")
     page=ctx.new_page();watch(page)
     def act(i):
         page.keyboard.press(str(i+1))
@@ -58,6 +60,20 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=BASE)) as http,
             if (i,j)==(1,1):
                 page.keyboard.press(str(p["best"]["path"][2]+1));page.locator("#chart-name").click()
                 page.screenshot(path=str(dest/"desktop.png"),full_page=True)
+                preview=page.locator(".voice strong").all_text_contents()
+                assert preview==["D3 → E3","B♭3 → C4","G4 → G4"]
+                page.locator("#crossing").select_option("1")
+                assert page.locator(".voice strong").all_text_contents()==["C3 → D3","A3 → A3","F4 → F4"]
+                page.evaluate("window.heard=[]")
+                page.locator('[data-voice="0"]').click()
+                page.wait_for_function("window.heard.length===2")
+                solo=page.evaluate("window.heard")
+                assert all(abs(f1-f2)<.001 for f1,f2 in zip(solo,[130.81278265,146.83238396]))
+                assert page.locator('#crossing').input_value()=="1"
+                page.keyboard.press("3")
+                assert page.locator('#crossing').input_value()=="3"
+                assert page.locator(".voice strong").all_text_contents()==preview
+                log["soloHistoricalBassHz"]=solo
                 before=page.evaluate("JSON.stringify(live().path)");page.reload()
                 assert page.evaluate("JSON.stringify(live().path)")==before
         assert page.locator("#move-title").inner_text()=="Cadence reached."
@@ -85,13 +101,20 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=BASE)) as http,
     page.locator("#guide").click();assert page.locator("dialog").is_visible()
     page.keyboard.press("Escape");ctx.close()
     mobile=browser.new_context(viewport={"width":390,"height":844},has_touch=True,is_mobile=True,device_scale_factor=1)
-    p=mobile.new_page();watch(p);p.locator('[data-pick="1"]').tap();p.locator("#sail").tap()
+    p=mobile.new_page();watch(p)
+    p.locator("#book").tap();p.locator('[data-route="1"]').tap()
+    for _ in range(2):
+        p.locator('[data-pick="2"]').tap();p.locator("#sail").tap()
     p.locator('[data-pick="2"]').tap()
-    assert "landing 02" in p.locator("#landing").inner_text().lower()
+    assert "landing 03" in p.locator("#landing").inner_text().lower()
     assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    pairs=p.locator(".voice strong").all_text_contents()
+    moves=p.locator(".interval").all_text_contents()
+    assert pairs==["D3 → E3","B♭3 → C4","G4 → G4"] and moves==["↑2 semitones","↑2 semitones","Held"]
+    log["mobilePreview"]={"pitchPairs":pairs,"movement":moves,"pitchFontPx":p.locator(".voice strong").first.evaluate("e=>getComputedStyle(e).fontSize")}
     p.screenshot(path=str(dest/"mobile.png"),full_page=True)
-    p.reload();assert "landing 02" in p.locator("#landing").inner_text().lower()
-    p.evaluate("localStorage.setItem('chord-ferry.save.v1','oops')");p.reload();assert p.locator("#undo").is_disabled()
+    p.reload();assert "landing 03" in p.locator("#landing").inner_text().lower()
+    p.evaluate("localStorage.clear();sessionStorage.clear();localStorage.setItem('chord-ferry.save.v1','oops')");p.reload();assert p.locator("#undo").is_disabled()
     mobile.close();browser.close()
     assert not errors and not external,(errors,external)
     log.update({"externalRequests":external,"pageErrors":errors,"touchViewport":[390,844],"desktopViewport":[1280,850],"checked":["dead end and undo","illegal Enter","reload path","best retained after higher cost","five completions","replay audio","rendered spectrum","touch","storage corruption","guide and route book","local HTTP only"]})
