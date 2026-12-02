@@ -83,3 +83,67 @@ Ran 8 tests in 1.099s
 
 OK
 ```
+
+## Independent V3 methods retest · 2026-12-02
+
+Reviewed commit `b6dbec44326d9898681db06f00b85aa5c6aea4e3`, project tree `995b15b1364e3b430cd21bafbc46f5147d029ac0`. Original independent methods reviewer, CPython 3.12.14, Linux x86_64. Extracted a clean archive, reran the V1 checker above and executed `python -B -m unittest -v`.
+
+**Disposition: pass. P01-M1 and P01-M2 closed.** Both extreme examples now round to the exact reference hexadecimal values. The ordinary three-sample equal-mean case returns exactly zero. A variance genuinely beyond binary64 still raises the documented rescaling error. The revised estimator adds integer-scaled prefix sums, sums squared contrasts exactly and rounds once at the final quotient.
+
+The V3 study computes the mean and variance of the quadratic estimator and its moment-matched degrees of freedom. Independent dense covariance construction used separate observation weights for every start and applied the cumulative-sum observation matrix explicitly for the random walk. Across 1,584 comparisons on both models, both grids and fixed random masks, all three rational results, including unavailable cells, matched exactly. The original 584 ordinary and gapped rational cases passed. `python -B theory.py evidence/frozen/summary.csv` regenerated the archived theory CSV byte-for-byte. `python -B clockscatter.py experiment ../exp01` followed by `diff -qr evidence/frozen ../exp01` returned success. The analytic conclusion assumes Gaussian innovations and a fixed mask.
+
+Observed output:
+
+```text
+exact rational ordinary/gap checks {'overlap': 292, 'aligned': 292}
+white N256 m8 exact finite-Gaussian var 0.0006935021241886331 0.001495837669094693 ratio 0.4636212461532358
+edge exact 0x1.7bbef5d3a60d6p+1022 observed 0x1.7bbef5d3a60d6p+1022
+edge exact 0x0.0000000000002p-1022 observed 0x0.0000000000002p-1022
+dense exact innovation-covariance comparisons 1584
+paired cancellations Estimate(avar=0.0, valid=1, candidates=1)
+actual overflow: variance exceeds the numeric range; rescale the trace
+----------------------------------------------------------------------
+Ran 17 tests in 1.662s
+
+OK
+```
+
+<details><summary>Additional reproducible checks</summary>
+
+The complete additional independent checker follows. Run in the pinned project with `PYTHONPATH=. python -B ../extra01.py`.
+
+```python
+from clockscatter import Trace
+from theory import gaussian_moments
+from fractions import Fraction as F
+import random
+r=random.Random(220894)
+checks=0
+for n in range(3,21):
+ for trial in range(4):
+  x=[None if r.randrange(8)==0 else 0. for _ in range(n)]
+  for m in range(1,n//2+1):
+   for method in ('overlap','aligned'):
+    starts=[s for s in range(0,n-2*m+1,1 if method=='overlap' else m) if None not in x[s:s+2*m]]
+    for model in ('white','walk'):
+     weights=[]
+     for s in starts:
+      c=[(1 if s+m<=t<s+2*m else -1 if s<=t<s+m else 0) for t in range(n)]
+      w=c if model=='white' else [sum(c[t:]) for t in range(n)]
+      weights.append(w)
+     obs=gaussian_moments(Trace(x),m,method,model)
+     if starts:
+      k=len(starts)
+      expectation=F(sum(sum(t*t for t in u) for u in weights),2*k*m*m)
+      variance=F(sum(sum(a*b for a,b in zip(u,v))**2 for u in weights for v in weights),2*k*k*m**4)
+      assert (obs.mean,obs.estimator_variance,obs.effective_df)==(expectation,variance,2*expectation**2/variance)
+     else: assert obs.mean is None and obs.estimator_variance is None and obs.effective_df is None
+     checks+=1
+print('dense exact innovation-covariance comparisons',checks)
+print('paired cancellations',Trace([0,0,0,1,2,-3]).estimate(3))
+try: Trace([0.,1e308]).estimate(1)
+except ValueError as e: print('actual overflow:',e)
+else: raise AssertionError('overflow should fail')
+```
+
+</details>

@@ -1,0 +1,903 @@
+{
+  "batch_id": "20261201-55f5acddbf",
+  "started_utc": "2026-12-02T02:21:41.187667+00:00",
+  "source_selection": "16 isolated product runs, with P10 replaced after V4. The other 15 Git trees and all executed commands were verified unchanged at checkout_commit.",
+  "checkout_commit": "0ccb13c2097d0b7d604d3e7c8258545f53a47ecd",
+  "binding": "SHA-256 of NUL-separated git ls-tree -r -z entries excluding top-level README.md and project.json",
+  "comparisons": {
+    "bytes": "exact bytes",
+    "gzip": "decompressed bytes",
+    "json": "JSON values",
+    "geometry": "JSON values excluding runtime fields H2_supported_on_this_run, filtered_over_exact, ns_per_call_median, ns_per_call_raw, platform, python"
+  },
+  "runner_sha256": "439b9fe6fac74aaa897fcac8913af4a9ba51ba5725931329215f4f399e462984",
+  "parallel_projects": 3,
+  "timeout_per_check_seconds": 360,
+  "environment": {
+    "python": "3.12.14",
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "packages": {
+      "playwright": "1.62.0",
+      "fonttools": "4.61.1",
+      "Pillow": "13.0.0",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "scikit-learn": "1.8.0"
+    },
+    "git": "git version 2.56.1",
+    "node": "v24.22.3",
+    "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)"
+  },
+  "projects": [
+    {
+      "slot": "P01",
+      "path": "clock-scatter--55f5--p01",
+      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "checks": [
+        {
+          "label": "unit tests",
+          "command": "python -m unittest discover -s .",
+          "exit": 0,
+          "expected_exit": 0,
+          "unit_tests": 17,
+          "stdout_bytes": 0,
+          "passed": true,
+          "seconds": 1.487
+        },
+        {
+          "label": "published example workflow",
+          "command": "python clockscatter.py analyze examples/frequency.csv --period 0.25 --m 1 2 8",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 325,
+          "passed": true,
+          "seconds": 0.084
+        },
+        {
+          "label": "raw evidence replay",
+          "command": "python clockscatter.py experiment run/frozen",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 67,
+          "reproduced": {
+            "evidence/frozen/summary.csv": {
+              "comparison": "bytes",
+              "sha256": "7784ce6340dba4fac207b83595b8cd7393e88eba79ec267e039921433d4934a7"
+            },
+            "evidence/frozen/decisions.json": {
+              "comparison": "bytes",
+              "sha256": "c0e8c5176c30e9b30d8d289de73878f57b135106eb19dfc62d0930d0a931f11b"
+            },
+            "evidence/frozen/replicates.csv.gz": {
+              "comparison": "gzip",
+              "sha256": "56b021c5ab87087839d52148536d30294e523f29798a180720edeaeb5a9f7c60"
+            }
+          },
+          "passed": true,
+          "seconds": 2.939
+        },
+        {
+          "label": "analytic moments",
+          "command": "python theory.py evidence/frozen/summary.csv",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 5589,
+          "reproduced": {
+            "evidence/theory.csv": {
+              "comparison": "bytes",
+              "sha256": "3929143f65e8942a3718f2f2dd812a5b7a45bc1a533870a7de351ce124c061d0"
+            }
+          },
+          "passed": true,
+          "seconds": 0.085
+        }
+      ],
+      "tree": "995b15b1364e3b430cd21bafbc46f5147d029ac0",
+      "code_blob_list_sha256": "cd17aaf932a10ae2fca17e3918d30b22e8c360407678f3b116d4b2360a04925d",
+      "passed": true
+    },
+    {
+      "slot": "P02",
+      "path": "turn-witness--55f5--p02",
+      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "checks": [
+        {
+          "label": "unit tests",
+          "command": "python -m unittest discover -s .",
+          "exit": 0,
+          "expected_exit": 0,
+          "unit_tests": 10,
+          "stdout_bytes": 0,
+          "passed": true,
+          "seconds": 0.296
+        },
+        {
+          "label": "published example workflow",
+          "command": "python turnwitness.py 0 0 134217728 134217729 134217729 134217730",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 426,
+          "passed": true,
+          "seconds": 0.051
+        },
+        {
+          "label": "raw numerical replay",
+          "command": "python experiment.py",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 11365,
+          "reproduced": {
+            "evidence/v1-primary.json": {
+              "comparison": "geometry",
+              "sha256": "d51bc7513eabde79b927e7cfbeb245aea2961d2dd7b80cd5ac1b7c2fe83029bb"
+            }
+          },
+          "passed": true,
+          "seconds": 0.665
+        },
+        {
+          "label": "raw numerical replay",
+          "command": "python mixture.py",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 18050,
+          "reproduced": {
+            "evidence/v2-mixture.json": {
+              "comparison": "geometry",
+              "sha256": "76004ec3a880a7be9625db77be9132e3f9047fbaa334b2d81b67cf3df14b1697"
+            }
+          },
+          "passed": true,
+          "seconds": 0.993
+        },
+        {
+          "label": "raw numerical replay",
+          "command": "python scaling.py",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 9962,
+          "reproduced": {
+            "evidence/v3-scaling.json": {
+              "comparison": "geometry",
+              "sha256": "f7e57ae3679372336a76a350cc04a987734347bf422ce994f7f6ad3b1b81567f"
+            }
+          },
+          "passed": true,
+          "seconds": 0.68
+        }
+      ],
+      "tree": "c1f8ba4e86e79f8d4ca699e7d1346fd4853915c3",
+      "code_blob_list_sha256": "ba4f6a3138176a45fa43cc87ed8e8f4ff45f47e1efeb105839c54684f5a361fd",
+      "passed": true
+    },
+    {
+      "slot": "P03",
+      "path": "decay-bench--55f5--p03",
+      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "checks": [
+        {
+          "label": "unit tests",
+          "command": "python -m unittest discover -s .",
+          "exit": 0,
+          "expected_exit": 0,
+          "unit_tests": 11,
+          "stdout_bytes": 0,
+          "passed": true,
+          "seconds": 1.649
+        },
+        {
+          "label": "published example workflow",
+          "command": "python decay.py examples/voices-room1.wav --start 1.01 --end 1.50 --shape",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 918,
+          "passed": true,
+          "seconds": 0.086
+        },
+        {
+          "label": "raw evidence replay",
+          "command": "python study.py run/grid",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 1188,
+          "reproduced": {
+            "evidence/v1/grid.csv": {
+              "comparison": "bytes",
+              "sha256": "39b2fbc9ad80ab2c72bed7fa7dd8603d2a029855554a793c269a6caf06540aad"
+            },
+            "evidence/v1/adverse.csv": {
+              "comparison": "bytes",
+              "sha256": "32e89414df31cca0ad0c47d37cbc31f13076f12ab3e490c53fb77b6b879ba000"
+            },
+            "evidence/v1/summary.json": {
+              "comparison": "bytes",
+              "sha256": "2f7e31de2a4cf1d5aa86171fc63d60fc8252456705735e6b1f93758bfc5fd572"
+            },
+            "evidence/v1/example.wav": {
+              "comparison": "bytes",
+              "sha256": "97e8671f64ac7f87ae1d08f8ca4a7ea657820ee5a15fab3b8800f2c59460c1c3"
+            }
+          },
+          "passed": true,
+          "seconds": 2.436
+        },
+        {
+          "label": "raw evidence replay",
+          "command": "python profile_study.py run/shape",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 348,
+          "reproduced": {
+            "evidence/v3/shape-cases.csv": {
+              "comparison": "bytes",
+              "sha256": "ad4d26b0e487b38432d0c82884e6a4107f82637c792e5000a401a23351c6df14"
+            },
+            "evidence/v3/shape-summary.json": {
+              "comparison": "bytes",
+              "sha256": "53513c9590e67339bdb7c5efe114fa7dcec93df15d3c4e14ce165b297b01032d"
+            },
+            "evidence/v3/measured-crops.json": {
+              "comparison": "bytes",
+              "sha256": "c4635c7ccfa967767c193059edeb305af9e1de64a7640b84655aec013e2ee44d"
+            }
+          },
+          "passed": true,
+          "seconds": 1.476
+        }
+      ],
+      "tree": "ea135aeda73cbaf12818eef89af09d2e01b35c3e",
+      "code_blob_list_sha256": "147770bf41cf517124ecb4e7d134df08aa39da5a1df28a5c7169698617e887b1",
+      "passed": true
+    },
+    {
+      "slot": "P04",
+      "path": "seat-forge--55f5--p04",
+      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "checks": [
+        {
+          "label": "unit tests",
+          "command": "python -m unittest discover -s tests",
+          "exit": 0,
+          "expected_exit": 0,
+          "unit_tests": 11,
+          "stdout_bytes": 0,
+          "passed": true,
+          "seconds": 0.767
+        },
+        {
+          "label": "published example workflow",
+          "command": "python seatforge.py examples/crossing.json",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 1323,
+          "passed": true,
+          "seconds": 0.066
+        },
+        {
+          "label": "raw evidence replay",
+          "command": "python study.py --out run/study",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 1007,
+          "reproduced": {
+            "evidence/summary.json": {
+              "comparison": "bytes",
+              "sha256": "005b7e6630595f6dbd05a57e6965d7c2e857320363389aa40b7e03e2ccd07eb1"
+            },
+            "evidence/panel.jsonl": {
+              "comparison": "bytes",
+              "sha256": "df7f95f07a7965d4d8cae16ca2a213a222314bdf2f044f01e2fb0e79b0bae6d7"
+            },
+            "evidence/exhaustive.jsonl.gz": {
+              "comparison": "gzip",
+              "sha256": "3f4d132769221833adacba91cfaa2d7dc514fadc3c84df276755bdcf6fcf84fa"
+            }
+          },
+          "passed": true,
+          "seconds": 1.367
+        },
+        {
+          "label": "raw evidence replay",
+          "command": "python frontier_study.py --out run/frontier",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 1074,
+          "reproduced": {
+            "evidence/frontier-summary.json": {
+              "comparison": "bytes",
+              "sha256": "8db14e6fe474b564e778358e9ae88cdf4963934fd6f2aca101429ae98ddfcd89"
+            },
+            "evidence/frontier-oracle.jsonl.gz": {
+              "comparison": "gzip",
+              "sha256": "c5aa90a81b9754e63945ba4108cb2f86723e7466ce82ddab7643f39fa5d58b03"
+            },
+            "evidence/frontier-panel.jsonl.gz": {
+              "comparison": "gzip",
+              "sha256": "7b1b1ecaa4317840bddbbf2f7cc33233ef17052b8989cf4c1781f424522169f4"
+            }
+          },
+          "passed": true,
+          "seconds": 1.387
+        }
+      ],
+      "tree": "87689c10646505e2f34a25d7e0b5508d65dab52c",
+      "code_blob_list_sha256": "81bc2be465411d4d616c3c3457fb616d94bab581d87a7b9550298fd9d919ff83",
+      "passed": true
+    },
+    {
+      "slot": "P05",
+      "path": "log-stride--55f5--p05",
+      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "checks": [
+        {
+          "label": "unit tests",
+          "command": "python -m unittest discover -s .",
+          "exit": 0,
+          "expected_exit": 0,
+          "unit_tests": 11,
+          "stdout_bytes": 0,
+          "passed": true,
+          "seconds": 0.388
+        },
+        {
+          "label": "published example workflow",
+          "command": "python logstride.py examples/lasio-wrapped.las --out ticket",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 550,
+          "passed": true,
+          "seconds": 0.064
+        }
+      ],
+      "tree": "249582a38c22982ffdd1cb5c3623d1d05ff14586",
+      "code_blob_list_sha256": "5ca92164b8c7cfa6b10d19bbef6e6fa1ff37886517bb9d8c873a07bc12617178",
+      "passed": true
+    },
+    {
+      "slot": "P06",
+      "path": "meter-walk--55f5--p06",
+      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "checks": [
+        {
+          "label": "unit tests",
+          "command": "python -m unittest discover -s .",
+          "exit": 0,
+          "expected_exit": 0,
+          "unit_tests": 15,
+          "stdout_bytes": 0,
+          "passed": true,
+          "seconds": 0.847
+        },
+        {
+          "label": "published example workflow",
+          "command": "python meterwalk.py fixtures/volkslied.mxl --part P2 --measure 2 --timeline",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 1261,
+          "passed": true,
+          "seconds": 0.058
+        }
+      ],
+      "tree": "fea238ba8bfeddc32af2631514b8c4d096b6acea",
+      "code_blob_list_sha256": "7fd0395f88b5cfa2a947232e4205f7744f3f32fb3ba4210faa14b1ee53922f6f",
+      "passed": true
+    },
+    {
+      "slot": "P07",
+      "path": "ascender-scope--55f5--p07",
+      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "checks": [
+        {
+          "label": "unit tests",
+          "command": "python -m unittest discover -s .",
+          "exit": 0,
+          "expected_exit": 0,
+          "unit_tests": 12,
+          "stdout_bytes": 0,
+          "passed": true,
+          "seconds": 0.868
+        },
+        {
+          "label": "published example workflow",
+          "command": "python ascenderscope.py examples/DejaVuSansMono.ttf --policy win --limit 3",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 555,
+          "passed": true,
+          "seconds": 0.712
+        }
+      ],
+      "tree": "e5cd4fb69c184f43847cc6fe9edba6ba25532af1",
+      "code_blob_list_sha256": "45e9e79a61995444d1726c03e7dd68083e49d2aa4a3748fc6f0a2d9d7acb0ea3",
+      "passed": true
+    },
+    {
+      "slot": "P08",
+      "path": "license-fork--55f5--p08",
+      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "checks": [
+        {
+          "label": "unit tests",
+          "command": "python -m unittest discover -s .",
+          "exit": 0,
+          "expected_exit": 0,
+          "unit_tests": 19,
+          "stdout_bytes": 0,
+          "passed": true,
+          "seconds": 1.304
+        },
+        {
+          "label": "published example workflow",
+          "command": "python licensefork.py expr 'MIT AND (GPL-3.0-only OR Apache-2.0 WITH LLVM-exception)' --policy examples/policy.json --explain",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 471,
+          "passed": true,
+          "seconds": 0.063
+        },
+        {
+          "label": "public SPDX inventory",
+          "command": "python licensefork.py compare examples/Python-3.13.2.tgz.spdx.json.gz --policy examples/policy.json --candidate-policy examples/proposed-policy.json --json",
+          "exit": 1,
+          "expected_exit": 1,
+          "stdout_bytes": 2066,
+          "reproduced": {
+            "evidence/release-policy-comparison.json": {
+              "comparison": "json",
+              "sha256": "3310d2b1ab58a7c89f684519aad18c686b5109f1bdd34199e621d01792b5bcf6"
+            }
+          },
+          "passed": true,
+          "seconds": 0.097
+        }
+      ],
+      "tree": "c802a981234e70354adb95ea2b6bdb0fdb4853cb",
+      "code_blob_list_sha256": "4f3bef13bb59afc78211d3bfe2624e3609ba97224ca630652ca2416969cc761d",
+      "passed": true
+    },
+    {
+      "slot": "P09",
+      "path": "quarterfall--55f5--p09",
+      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "checks": [
+        {
+          "label": "engine checks",
+          "command": "node tests/spike.mjs",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 85,
+          "passed": true,
+          "seconds": 0.064
+        },
+        {
+          "label": "engine checks",
+          "command": "node tests/engine.mjs",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 158,
+          "passed": true,
+          "seconds": 0.103
+        },
+        {
+          "label": "engine checks",
+          "command": "node tests/study.mjs",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 96,
+          "passed": true,
+          "seconds": 0.077
+        },
+        {
+          "label": "Chromium workflow",
+          "command": "python tests/keyboard.py",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 145,
+          "passed": true,
+          "seconds": 5.719
+        },
+        {
+          "label": "Chromium workflow",
+          "command": "python tests/browser.py",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 862,
+          "passed": true,
+          "seconds": 19.904
+        }
+      ],
+      "tree": "c4ed5fe4030369bda22bc71f34c48600d03f8d8e",
+      "code_blob_list_sha256": "33e3454105f51c52921ccc426a25fe994cee8b3d4ddedf93607f626a683342c8",
+      "passed": true
+    },
+    {
+      "slot": "P10",
+      "path": "kerf-nest--55f5--p10",
+      "source_commit": "0ccb13c2097d0b7d604d3e7c8258545f53a47ecd",
+      "checks": [
+        {
+          "label": "engine checks",
+          "command": "node tests/solid.mjs",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 96,
+          "passed": true,
+          "seconds": 0.063
+        },
+        {
+          "label": "engine checks",
+          "command": "node tests/sheet.mjs",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 105,
+          "passed": true,
+          "seconds": 0.066
+        },
+        {
+          "label": "engine checks",
+          "command": "node tests/precision.mjs",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 119,
+          "passed": true,
+          "seconds": 0.097
+        },
+        {
+          "label": "engine checks",
+          "command": "node tests/stock.mjs",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 108,
+          "passed": true,
+          "seconds": 0.071
+        },
+        {
+          "label": "engine checks",
+          "command": "node tests/exact-stock.mjs",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 1008,
+          "passed": true,
+          "seconds": 0.073
+        },
+        {
+          "label": "Chromium workflow",
+          "command": "python tests/browser.py captures",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 4832,
+          "passed": true,
+          "seconds": 9.472
+        }
+      ],
+      "tree": "21f342ba72e3cfcf34cb1f30d77fba706e140079",
+      "code_blob_list_sha256": "72a556360b4fe08d75ddc3e29aea698df01062b9b2a21080fac11a31b9d60d68",
+      "passed": true
+    },
+    {
+      "slot": "P11",
+      "path": "flip-register--55f5--p11",
+      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "checks": [
+        {
+          "label": "engine checks",
+          "command": "node tests/spike.cjs",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 191,
+          "passed": true,
+          "seconds": 0.063
+        },
+        {
+          "label": "Chromium workflow",
+          "command": "python tests/browser.py",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 558,
+          "passed": true,
+          "seconds": 9.105
+        },
+        {
+          "label": "Chromium workflow",
+          "command": "python tests/review.py",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 309,
+          "passed": true,
+          "seconds": 2.571
+        },
+        {
+          "label": "Chromium workflow",
+          "command": "python tests/workflow.py",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 720,
+          "passed": true,
+          "seconds": 8.995
+        }
+      ],
+      "tree": "70428203c4cde1a78ba4e717e3c2119af44f6155",
+      "code_blob_list_sha256": "f5ef3bbbda6dea262efb26ab3576254028267c2e05955b600a66f409b5a5f36b",
+      "passed": true
+    },
+    {
+      "slot": "P12",
+      "path": "mirror-folio--55f5--p12",
+      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "checks": [
+        {
+          "label": "engine checks",
+          "command": "node tests/engine.mjs",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 193,
+          "passed": true,
+          "seconds": 0.222
+        },
+        {
+          "label": "engine checks",
+          "command": "node tests/inspection.mjs",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 115,
+          "passed": true,
+          "seconds": 0.051
+        },
+        {
+          "label": "Chromium workflow",
+          "command": "python tests/browser.py",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 529,
+          "passed": true,
+          "seconds": 6.667
+        },
+        {
+          "label": "Chromium workflow",
+          "command": "python tests/review.py",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 197,
+          "passed": true,
+          "seconds": 3.109
+        },
+        {
+          "label": "Chromium workflow",
+          "command": "python tests/editions.py",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 817,
+          "passed": true,
+          "seconds": 10.375
+        }
+      ],
+      "tree": "dcbe557443e5d2dc67227b1e2eb511c8b7910ece",
+      "code_blob_list_sha256": "a1f1ef640cc678b12b824128828c85cf3ebe4cda4007269ea26fb7f8629eed65",
+      "passed": true
+    },
+    {
+      "slot": "P13",
+      "path": "trace-lantern--55f5--p13",
+      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "checks": [
+        {
+          "label": "unit tests",
+          "command": "python -m unittest discover -s .",
+          "exit": 0,
+          "expected_exit": 0,
+          "unit_tests": 10,
+          "stdout_bytes": 0,
+          "passed": true,
+          "seconds": 0.754
+        },
+        {
+          "label": "published example workflow",
+          "command": "python lantern.py 'G (request -> F ack)' examples/retry.json --proof",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 1059,
+          "passed": true,
+          "seconds": 0.082
+        },
+        {
+          "label": "trace oracle replay",
+          "command": "python experiment.py",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 88,
+          "reproduced": {
+            "evidence/v0.json": {
+              "comparison": "json",
+              "sha256": "21043939becb0cdc20fec4a68aeb5b35982dd7d4439684c8da5386ccae333188"
+            }
+          },
+          "passed": true,
+          "seconds": 0.082
+        },
+        {
+          "label": "trace oracle replay",
+          "command": "python verify.py",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 115,
+          "reproduced": {
+            "evidence/v1.json": {
+              "comparison": "json",
+              "sha256": "cba09c43cc26a90dda6304ddf4fb68242c49bd873edb344fafc728f5b89f3645"
+            }
+          },
+          "passed": true,
+          "seconds": 0.646
+        }
+      ],
+      "tree": "46988a496d034cdde025d3ae969441c35b3212fa",
+      "code_blob_list_sha256": "f2c6e75657434ccfd0b798c114627a5bf5ae509aeafe46e95dbc053a1d171c87",
+      "passed": true
+    },
+    {
+      "slot": "P14",
+      "path": "unit-quill--55f5--p14",
+      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "checks": [
+        {
+          "label": "unit tests",
+          "command": "python -m unittest discover -s .",
+          "exit": 0,
+          "expected_exit": 0,
+          "unit_tests": 17,
+          "stdout_bytes": 0,
+          "passed": true,
+          "seconds": 0.607
+        },
+        {
+          "label": "published example workflow",
+          "command": "python unitquill.py --constraints examples/rc.uq",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 722,
+          "passed": true,
+          "seconds": 0.098
+        },
+        {
+          "label": "algebra oracle replay",
+          "command": "python oracle.py",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 63,
+          "reproduced": {
+            "evidence/v0-oracle.json": {
+              "comparison": "json",
+              "sha256": "baab8c5855e60f1e0d9ce36a994edd9effb1ce98489bb973a50339fc2a7e0327"
+            }
+          },
+          "passed": true,
+          "seconds": 0.111
+        }
+      ],
+      "tree": "a9cd8b868576d177880677b3777cdb007240f88e",
+      "code_blob_list_sha256": "4580c8e704bb070f549b066e67c386b9d2de68e128db96ec08ab8b21022a1c82",
+      "passed": true
+    },
+    {
+      "slot": "P15",
+      "path": "cultivar-desk--55f5--p15",
+      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "checks": [
+        {
+          "label": "unit tests",
+          "command": "python -m unittest discover -s .",
+          "exit": 0,
+          "expected_exit": 0,
+          "unit_tests": 5,
+          "stdout_bytes": 0,
+          "passed": true,
+          "seconds": 2.486
+        },
+        {
+          "label": "published example workflow",
+          "command": "python evidence/workflow.py",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 2250,
+          "passed": true,
+          "seconds": 3.657
+        }
+      ],
+      "tree": "3fa307a654aa812254bb876544df6e3e0e8112bf",
+      "code_blob_list_sha256": "94bb3840c4df558c2327426c55ca5b3929cc1713b49c71f68637359fdc542823",
+      "passed": true
+    },
+    {
+      "slot": "P16",
+      "path": "cam-folio--55f5--p16",
+      "source_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "checks": [
+        {
+          "label": "unit tests",
+          "command": "python -m unittest discover -s tests",
+          "exit": 0,
+          "expected_exit": 0,
+          "unit_tests": 18,
+          "stdout_bytes": 0,
+          "passed": true,
+          "seconds": 1.149
+        },
+        {
+          "label": "published example workflow",
+          "command": "python camfolio.py examples/index-wheel.json --out run/nominal",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 274,
+          "passed": true,
+          "seconds": 0.188
+        },
+        {
+          "label": "raw evidence replay",
+          "command": "python study.py --out run/study",
+          "exit": 0,
+          "expected_exit": 0,
+          "stdout_bytes": 351,
+          "reproduced": {
+            "evidence/study/measurements.csv": {
+              "comparison": "bytes",
+              "sha256": "cdd8f84fe17d48c73ca5e4124767b4488b5ecce88e2244ec234f6a7ca928b5b8"
+            },
+            "evidence/study/full_cycles.csv": {
+              "comparison": "bytes",
+              "sha256": "8d11d87186e9b3ec57797e497fc5f8436cd107dc55cf1516dd127a69143bf4f7"
+            },
+            "evidence/study/decisions.json": {
+              "comparison": "bytes",
+              "sha256": "9c3cb2b5f36115b8146138f87b4254dae02d0bd65da0b09b9013804137ab20cb"
+            }
+          },
+          "passed": true,
+          "seconds": 0.479
+        }
+      ],
+      "tree": "e72fca8f236f59d3b6155b933c849a46f3047207",
+      "code_blob_list_sha256": "0e387ed81a28149e4c8351a3fdeaad05f3484fc57dd9e45e6136f8434eac718a",
+      "passed": true
+    }
+  ],
+  "passed_projects": 16,
+  "total_checks": 58,
+  "all_16_passed": true,
+  "finished_utc": "2026-12-02T02:24:06.101288+00:00",
+  "runs": [
+    {
+      "checkout_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "runner_sha256": "afc1dcf5120cb11261f49578735b7abbb2144ae61bdc9c63fc2e1cbd13e614e4",
+      "started_utc": "2026-12-02T02:21:41.187667+00:00",
+      "finished_utc": "2026-12-02T02:22:19.023956+00:00",
+      "parallel_projects": 3,
+      "retained_slots": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16"
+      ]
+    },
+    {
+      "checkout_commit": "0ccb13c2097d0b7d604d3e7c8258545f53a47ecd",
+      "runner_sha256": "439b9fe6fac74aaa897fcac8913af4a9ba51ba5725931329215f4f399e462984",
+      "started_utc": "2026-12-02T02:23:56.105337+00:00",
+      "finished_utc": "2026-12-02T02:24:06.101288+00:00",
+      "parallel_projects": 1,
+      "retained_slots": [
+        "P10"
+      ]
+    }
+  ]
+}

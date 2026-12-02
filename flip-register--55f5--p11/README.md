@@ -1,5 +1,9 @@
 # Flip Register
 
+<!-- batch-55f5-release -->
+**V3 已验收。** 三次调色改变六帧中的 1,119 个色点；独立解码核实 8,960 个索引及七帧共 1,073 ms。[已复验源码 fee6a29](https://github.com/juglanshutao-sudo/codex-random/tree/fee6a29c42d4bafedbada4707c2458e4f5484051/flip-register--55f5--p11) · [visualqa 审查](../_lab/batches/20261201-55f5acddbf/reviews/P11-visualqa.md) · [批次交付报告](../_lab/batches/20261201-55f5acddbf/report.md)
+<!-- /batch-55f5-release -->
+
 在 40 × 32 格的画板上制作手绘像素动作。打开时，原创六帧飞蛾 **Ember moth** 展开、收拢再展开翅膀。每一帧独立保存色号矩阵和曝光毫秒数。交付给程序员的是一份带透明索引的 PNG 图集和一张逐帧时序表，空白停顿也占有完整的矩形和时长。
 
 ![用三个索引色改绘的 Lunar moth 工程](evidence/v3-desktop.png)

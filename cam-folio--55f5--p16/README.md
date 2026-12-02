@@ -1,5 +1,9 @@
 # Cam Folio · 盘形凸轮运动核算
 
+<!-- batch-55f5-release -->
+**V3 已验收。** 36 套完整周期、22,272 行与 4,644 对镜像点可复现；粗采样漏掉的 56.6477° 峰值触发报警。[已复验源码 fee6a29](https://github.com/juglanshutao-sudo/codex-random/tree/fee6a29c42d4bafedbada4707c2458e4f5484051/cam-folio--55f5--p16) · [replica 审查](../_lab/batches/20261201-55f5acddbf/reviews/P16-replica.md) · [scholar 审查](../_lab/batches/20261201-55f5acddbf/reviews/P16-scholar.md) · [systemsqa 审查](../_lab/batches/20261201-55f5acddbf/reviews/P16-systemsqa.md) · [批次交付报告](../_lab/batches/20261201-55f5acddbf/report.md)
+<!-- /batch-55f5-release -->
+
 把一次旋转写成升程、停歇和回程表，得到滚子中心轨迹、凸轮工作轮廓和逐角度的接触诊断。适合机构学课程中编辑运动规律、检验设计假设，以及把同一组点送入绘图或数值软件。Python 3.9+，主程序和数值实验仅使用标准库。
 
 ```sh

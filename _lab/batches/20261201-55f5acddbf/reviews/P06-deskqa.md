@@ -25,3 +25,9 @@
 对这个复本执行 `python meterwalk.py two-parts.musicxml --part P1 --measure 3 --json --timeline`，退出 2、stdout 为空，stderr 指向 P2 的 staff-specific time signature。W3C 将 number 定义为作用范围仅限指定谱表。产品对该语法的能力限制已披露，但此处用户选的是另一部；可操作的 P1 小节 3 报告一并遗失。meterwalk.py 的 main 先审计所有 part 才过滤。建议解析容器和根结构后优先限定目标乐器，保留该乐器内部继承的拍号与 divisions，再按小节输出。验收须得到原 P1 的 1/2q 越界和 exit 1，直接审计 P2 可继续按产品能力报错。[W3C MusicXML 4.0 时间元素](https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/time/)
 
 本审查限书写顺序、所列文件和命令行交付。未测渲染后的连线布局、听感或反复展开。
+
+## V3 独立复验及判定
+
+从 `fc6b68aae029084acef3125a3d9943d780fe92a2` 解出树 `fea238ba8bfeddc32af2631514b8c4d096b6acea`，CPython 3.12.14 下 15/15 项测试通过。使用 V1 原始双乐器复现文件和相同参数，选择 P1 小节 3 现在获得 1 份 JSON 小节记录、退出 1、声部 1 第 1 个子元素在 5/2q 处超出。直接选择 P2 仍退出 2，准确指到该部的小节 1 及独立谱表拍号。**原筛选阻断已关闭。**
+
+通过正常入口 `python meterwalk.py fixtures/divisions.musicxml --json --timeline` 导出并重开两小节报告。首小节在 q=0、1、3/2 使用 divisions=2、6、4，依次用 4、6、2 的单位退回 3→3/2→1→0q。和弦在 0q 使用 2，前移在 1q 使用 6。第一小节末游标为 0，第二小节的 12 个时值单位仍按 4 换得 3q。将 divisions-late.musicxml 的两个单位独立改为 5、7，两个声部的音符相应换为 5、7，重新执行同一命令，首声部在 1q 起的音使用稍后 XML 子元素声明的 7，第二声部正确回到 1q，实际小节长 2q。再次读取真实 OpenScore MXL 得 18 个小节和 4 项边界复核，退出 0。所测乐谱顺序、变换及声部隔离通过。复杂回溯声明的拒绝边界依 README 保留。

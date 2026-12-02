@@ -1,5 +1,9 @@
 # ClockScatter · 时钟稳定度的估计精度
 
+<!-- batch-55f5-release -->
+**V3 已验收。** 28,672 条模拟记录。白噪声 m=8 的方差比为 0.444，解析值为 0.464。[已复验源码 b6dbec4](https://github.com/juglanshutao-sudo/codex-random/tree/b6dbec44326d9898681db06f00b85aa5c6aea4e3/clock-scatter--55f5--p01) · [methods 审查](../_lab/batches/20261201-55f5acddbf/reviews/P01-methods.md) · [replica 审查](../_lab/batches/20261201-55f5acddbf/reviews/P01-replica.md) · [scholar 审查](../_lab/batches/20261201-55f5acddbf/reviews/P01-scholar.md) · [批次交付报告](../_lab/batches/20261201-55f5acddbf/report.md)
+<!-- /batch-55f5-release -->
+
 给定同一条振荡器分数频率记录，重复利用重叠窗口能把 Allan 方差估计的波动降低多少？本项目用 512 条配对仿真记录比较两个估计量，也提供可以读取个人 CSV 记录的命令。主指标是多次重复测量所得 **Allan 方差估计量的方差**。窗口个数、单条记录的 Allan 方差和 Allan 偏差均单列。
 
 在预先指定的白频率噪声、每组 8 个样本条件下，重叠方法的跨记录方差为 0.000703，对齐方法为 0.001585，比值 **0.444**。两者用了完全相同的 256 个样本。该比值依赖噪声模型和平均时长，例如在随机游走、每组 64 个样本时，实测比值超过 1。
@@ -72,4 +76,32 @@ python chart.py evidence/frozen/summary.csv /tmp/clockscatter-study.png --moment
 - 查阅 AllanTools 文档与源码，其常规与重叠算法分别使用步长 m 和 1。该工具也支持相位数据和多种统计量。这里直接接收频率数据，保留每条模拟记录的结果，并用独立的相位二阶差分公式做自动交叉检查。[AllanTools API](https://allantools.readthedocs.io/en/latest/functions.html) · [源码](https://github.com/aewallin/allantools/blob/master/allantools/allantools.py)
 - 查阅 Riley 对 Stable32 实际缺测处理的分析。隐式相位转换或插值可能改变稳定度；本实现直接筛选频率域中的完整项。Stable32 的时间戳整理、漂移拟合和多种缺测处理未在此实验中比较。[Gaps, Outliers, Dead Time, and Uneven Spacing](https://www.wriley.com/Gaps.htm)
 
-负责人为本批次 P01（/root/p01）。代码、仿真、样例和图由本项目编写或生成。上述文档仅作方法参照，未引入外部源码或测量数据；绘图使用外部 Matplotlib 软件包。无真实仪器测量。
+本项目由批次 P01 负责人开发。代码、仿真、样例和图由本项目编写或生成。上述文档仅作方法参照，未引入外部源码或测量数据；绘图使用外部 Matplotlib 软件包。无真实仪器测量。
+
+## 原创软件许可
+
+下列 MIT 许可适用于本项目原创源码与配套软件文档。
+
+```text
+MIT License
+
+Copyright (c) 2026 ClockScatter contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

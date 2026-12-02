@@ -1,5 +1,9 @@
 # LogStride · 测井曲线缺测区间核查
 
+<!-- batch-55f5-release -->
+**V3 已验收。** 公开 KGS 摘录有 75 个空值。乱序样本核实 4 个深度全在，联合可用段为 103–104 ft。[已复验源码 93b5281](https://github.com/juglanshutao-sudo/codex-random/tree/93b5281a13d297ec10ce1d1dc149197dae000156/log-stride--55f5--p05) · [deskqa 审查](../_lab/batches/20261201-55f5acddbf/reviews/P05-deskqa.md) · [批次交付报告](../_lab/batches/20261201-55f5acddbf/report.md)
+<!-- /batch-55f5-release -->
+
 地学资料馆接收 LAS 2.0 文件后，可以在入库前回答三个问题：哪一条曲线在哪些实测深度缺值，是否有整行深度缺失，供应方应该核对原文件哪几行。工具在本地运行，依赖 Python 3.9+ 标准库。工程与核查流程设计由本批次 P05 独立负责人完成。
 
 ```sh

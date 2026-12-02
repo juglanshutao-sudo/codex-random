@@ -66,3 +66,18 @@ for label in ['constant','impulse','hump','tail_ramp','tail_periodic']:
     c=estimate(x,r)['compensated']
     print(label, c)
 ```
+
+
+## Final retest of WAV validation and two-window shape measurements
+
+Reviewed from git archive 9dc5b3c571acb506dbe8089ec3de042562865a9c, project tree daadef32c25e174939dbd2570e2285cb86a15937; CPython 3.12.14. Re-running `python -B decay.py /tmp/decay-incomplete.wav` on the exact malformed file recipe above produced “input error: incomplete WAV frame data”, exit 2, closing the original finding. A public fit_window call on [10,8,6,5,4,2,1,5e-324] at 1 kHz returned unavailable/too_few_fit_samples without a logarithm error. `python -B -m unittest -q` passed 9/9. `python -B profile_study.py OUT` reproduced all three V3 numeric outputs byte-for-byte. The source WAV SHA-256 is fb3b9f78a7861badba4c4a74dc75398bfc8d4cc0c30cacf4381715a28b0bbcf2. Direct CLI execution `python -B decay.py examples/voices-room1.wav --start 1.01 --end 1.50 --shape` reproduced the exact matching crop record, baseline 1.203123 s with late/early 1.670037; compensated unavailable with 1.09647 dB margin. Cutoffs at 1.30 and 2.00 s yielded baseline values 0.801387 and 3.689987 s and all three compensated crops refused. The recording has no calibrated RT. In the synthetic study all eight 0.10 s knee/doubled late-slope-time samples were labeled similar, a real failure of the diagnostic to detect that modeled change.
+
+Independent analytic control: for each L in (25,60,100), generate the integrated energy curve `[10**(-L*j/1000/10) for j in range(2500)]` and call describe_shape at 1 kHz. Both projected times returned 60/L (2.4, 1.0, 0.6 s) to rounding, ratios within 3e-16 of one, all classified similar. **Final independent verdict: pass for this measurement demonstration and qualified shape diagnostic.**
+
+## Final V4 RIFF retest at fb4767047e7c7da289e24f1ac28f72aa4473d872
+
+Reviewer /root/replica tested separate archived V3 and V4 trees with CPython 3.12.14 on Linux. The V4 project tree is ea135aeda73cbaf12818eef89af09d2e01b35c3e. I independently constructed little-endian PCM containers and ran each through the normal CLI. The M3 five-byte declared stereo data chunk backed by only four bytes, inside a form declaring 42 bytes after the RIFF size, was accepted as 0.000125 s on V3. V4 exits 2 with “invalid or truncated RIFF form length”. A whole missing physical frame and a physically present incomplete frame also exit 2. Three conforming controls completed successfully: one complete stereo frame, three mono 8-bit frames with RIFF padding, and a three-byte padded unknown JUNK chunk between fmt and data. Public input through /dev/stdin matched the saved example's JSON byte-for-byte.
+
+A compatibility boundary is intentional in this strict validation: CPython 3.12 wave's writer omits a final pad byte when writing three mono 8-bit samples. That 47-byte file is accepted by Python's permissive reader and rejected by V4 for missing RIFF padding. The same three fully backed samples in a properly padded RIFF container are accepted. This does not affect the included WAV evidence. Both study.py (four V1 outputs) and profile_study.py (three V3 outputs) reproduced their archived files byte-for-byte; all 11 tests passed.
+
+**Signed final verdict:** M3 and the earlier partial-frame issue are closed at the V4 commit. The scientific conclusions have the same scope and numerical results as the V3 retest.

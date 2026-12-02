@@ -1,5 +1,9 @@
 # Trace Lantern
 
+<!-- batch-55f5-release -->
+**V3 已验收。** 170,272 个判断与 4,896 次证明重放吻合；交错日志按会话分开后能指出缺少确认的一方。[已复验源码 d09256a](https://github.com/juglanshutao-sudo/codex-random/tree/d09256a8e25e74fcc7b1a4f44d4123454ff70ec6/trace-lantern--55f5--p13) · [systemsqa 审查](../_lab/batches/20261201-55f5acddbf/reviews/P13-systemsqa.md) · [批次交付报告](../_lab/batches/20261201-55f5acddbf/report.md)
+<!-- /batch-55f5-release -->
+
 一次重试在位置 2 开始，位置 4 收到确认。测试通过了吗？如果协议只要求最终确认，这次通过。如果还要求请求在确认前始终保持 pending，位置 3 丢弃队列就是反例。Trace Lantern 从已经结束的布尔事件记录中找出这样的差别，给出违例位置、涉事子式以及每一步用到的观测。
 
 ## 复现这个失败

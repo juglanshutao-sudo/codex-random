@@ -1,5 +1,9 @@
 # DecayBench · 脉冲响应的尾噪会把混响估长多少？
 
+<!-- batch-55f5-release -->
+**V4 已验收。** 在 48 个中低信噪比配对样本中，中位相对绝对误差从 125.98% 降至 1.08%。[已复验源码 fb47670](https://github.com/juglanshutao-sudo/codex-random/tree/fb4767047e7c7da289e24f1ac28f72aa4473d872/decay-bench--55f5--p03) · [methods 审查](../_lab/batches/20261201-55f5acddbf/reviews/P03-methods.md) · [replica 审查](../_lab/batches/20261201-55f5acddbf/reviews/P03-replica.md) · [scholar 审查](../_lab/batches/20261201-55f5acddbf/reviews/P03-scholar.md) · [批次交付报告](../_lab/batches/20261201-55f5acddbf/report.md)
+<!-- /batch-55f5-release -->
+
 输入一段单通道或多通道房间脉冲响应，DecayBench 给出两种宽带 T20 估计、实际回归时间窗、拟合度和尾噪诊断。T20 单位为秒，表示用 −5 到 −25 dB 的能量变化外推 60 dB 所需的时间。它适合声学研究者复核处理脚本，也可用来演示为什么同一段录音会得到差异很大的数值。
 
 **预注册实验结果**。48 个中低信噪比配对样本全部得到补偿估计。估计相对误差绝对值的中位数从 125.98% 降到 1.08%。65 dB 对照中两者接近，原始积分为 0.852%，补偿为 0.858%。结论限于本实验的指数衰减模型、录音长度、种子和判据。双斜率样例给出了 R² 高达 0.995 的单个数值，但房间模型有两个不同的系数，因此该值只描述所选时间窗。[实验摘要](evidence/v1/summary.json) · [噪声与边界案例](evidence/v1/adverse.csv)
@@ -54,3 +58,31 @@ python -m unittest -v
 可选重绘命令为 `python plot_profiles.py /tmp/decaybench-profiles/shape-cases.csv /tmp/decaybench-profiles/shape-profiles.png`。独立 V1 审查覆盖已有研究、方法实现与反例复现，发现的两个边界错误和时间窗表述已在 V2 修正。[方法](../_lab/batches/20261201-55f5acddbf/reviews/P03-methods.md) · [反例](../_lab/batches/20261201-55f5acddbf/reviews/P03-replica.md) · [研究问题](../_lab/batches/20261201-55f5acddbf/reviews/P03-scholar.md)
 
 V4 修复了独立复验发现的截断 WAV。读取时同时检查 RIFF 声明长度、每个顶层块及填充边界、data 声明字节数和 PCM 整帧长度。正常的可选块、奇数块填充和 POSIX 输入管道均有回归测试。[V4 测试结果](evidence/v4/tests.txt) · [实验再现](evidence/v4/reproduction.txt)
+
+## 原创软件许可
+
+下列 MIT 许可适用于本项目原创源码与配套软件文档。随附的实测录音使用其来源许可，详见[录音署名与许可](examples/ATTRIBUTION.md)。
+
+```text
+MIT License
+
+Copyright (c) 2026 DecayBench contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

@@ -62,3 +62,38 @@ for trial in range(200):
             n+=1
 print('exact dyadic-window checks',n,'out-of-tolerance:',len(errs),'first:',errs[:2])
 ```
+
+
+## Final retest of numerical range and finite-Gaussian extension
+
+Reviewed from git archive b6dbec44326d9898681db06f00b85aa5c6aea4e3, project tree 995b15b1364e3b430cd21bafbc46f5147d029ac0, CPython 3.12.14. On this final source the two range examples above gave 5e-321 and 5e306; the equal-block m=3 example gave exactly 0. Re-running my V1 exact-dyadic oracle on the same 2,000 cases produced zero differences beyond the original 1e-15 tolerance. Both V1 findings are resolved. `python -B -m unittest -q` passed 17/17, `clockscatter.py experiment OUT` reproduced all current archived data byte-for-byte, and `python -B theory.py evidence/frozen/summary.csv` reproduced evidence/theory.csv exactly.
+
+I independently built the full difference operator on 50 arbitrary short missing-data masks (seed 5284), transforming to innovation coefficients for walks by cumulative suffix summation. For both methods, both noise types and m=1,2,3,4, a direct double sum over every pair of rows gave exactly the same rational estimator variance/EDF as the new closed form across 800 checks, including masks without complete pairs. The previously obtained white m8 and walk m64 variance ratios 0.463621246 and 1.231054036 agree with V3. The EDF is a moment summary under fixed-mask Gaussian assumptions; no interval coverage was evaluated. **Final independent verdict: pass for the documented scope.**
+
+Additional independently written probe, run using the PYTHONPATH command above.
+
+```python
+from fractions import Fraction as F
+from random import Random
+from clockscatter import Trace
+from theory import gaussian_moments
+rng=Random(5284);checks=0
+for trial in range(50):
+    n=rng.randrange(1,25);x=[None if rng.randrange(8)==0 else 0 for _ in range(n)]
+    for m in [1,2,3,4]:
+        for model in ['white','walk']:
+            for method,step in [('aligned',m),('overlap',1)]:
+                t=gaussian_moments(Trace(x),m,method,model);w=[]
+                for i in range(0,n-2*m+1,step):
+                    if None in x[i:i+2*m]:continue
+                    v=[0]*i+[-1]*m+[1]*m+[0]*(n-i-2*m)
+                    if model=='walk':v=[sum(v[j:]) for j in range(n)]
+                    w.append(v)
+                q=len(w)
+                if q:
+                    v=F(sum(sum(a*b for a,b in zip(y,z))**2 for y in w for z in w),2*q*q*m**4)
+                    assert t.estimator_variance==v and t.effective_df==2*t.mean**2/v
+                else: assert t.mean is t.estimator_variance is None
+                checks+=1
+print(checks)
+```

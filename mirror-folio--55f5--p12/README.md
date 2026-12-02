@@ -1,5 +1,9 @@
 # Mirror Folio
 
+<!-- batch-55f5-release -->
+**V3 已验收。** 19,440 次反射接触接受数值检查，双联 SVG 与 JSON 均可精确恢复两张中途停下的版画。[已复验源码 fee6a29](https://github.com/juglanshutao-sudo/codex-random/tree/fee6a29c42d4bafedbada4707c2458e4f5484051/mirror-folio--55f5--p12) · [visualqa 审查](../_lab/batches/20261201-55f5acddbf/reviews/P12-visualqa.md) · [批次交付报告](../_lab/batches/20261201-55f5acddbf/report.md)
+<!-- /batch-55f5-release -->
+
 一张几何版画由九条相邻的光线写成。选择边界或改变发射角，平行线束会聚成新的窄带；拉动时间轴能挑出疏密合适的一刻，留下可回放的矢量印本。初始展出《Vesper fold》，另两张底版是三角形《Kite signal》和切边方形《Night window》。
 
 ![相同种子和 24 次接触，仅改变五度发射角的两张印版](evidence/desktop-v3.png)

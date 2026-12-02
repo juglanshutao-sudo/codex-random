@@ -17,3 +17,9 @@
 ## 跨文档的同名 LicenseRef 产生同一凭证
 
 **高，P08 策略及报告负责人。** 取同一 CPython 包生成两份文档，分别使用 `https://example.org/spdx/test-one` 与 `https://example.org/spdx/test-two` 两个 documentNamespace，package.licenseConcluded 都为 LicenseRef-Internal。两份 hasExtractedLicensingInfos 中该 ID 的 extractedText 分别写为 “Redistribution is permitted.” 和 “Redistribution is prohibited.”。同一策略为 `{"allow":["LicenseRef-Internal"]}`。两次执行均 exit 0、allow=1，并生成**字节相同**的报告，SHA-256 均为 `853900c5c407ce1df49b26e2caa0b046230d5de47304952fe74e46394d8d5c4e`。工具没有判断这两段文字，风险来自无命名空间限定的规则命中。README 披露由调用者控制规则使用范围，但独立收到此凭证的发行人员连原文档身份都无法检验。建议在 SBOM 包报告中保留文档身份、策略和输入散列，并提供对自定义允许项按文档约束的规则；不熟悉的文档保持 review。外部 DocumentRef 的解析以及实际法律判断未在本审查范围。[SPDX 自定义许可信息](https://spdx.github.io/spdx-spec/v2.3.1/other-licensing-information-detected/)
+
+## V3 独立复验及判定
+
+从提交 `59bd4ebc934eca49e6b622adf102b91c23f7eb58` 解出项目树 `c802a981234e70354adb95ea2b6bdb0fdb4853cb`。CPython 3.12.14，19/19 项测试通过。对 V1 原本的 missing-identity.spdx.json 运行 sbom，退出 2、error=1，消息同时指明名称与 SPDXID 缺失。V1 两份不同命名空间的文档配原未绑定 allow 策略均退出 1、review=1；回执分别保留 test-one/test-two 及不同的输入散列 d5bde032…/347d39aa…。再按第一份文档的 namespace 及许可文字 UTF-8 的独立 SHA-256 绑定规则，第一份退出 0、allow=1，第二份退出 1、review=1。保留第一份的命名空间与策略，只给提取文字末尾加一个空格，亦转为 review。**原有两项放行缺陷均已关闭。**
+
+执行 `python licensefork.py compare examples/Python-3.13.2.tgz.spdx.json.gz --policy examples/policy.json --candidate-policy examples/proposed-policy.json --json` 并重开输出，25 包中 1 变、24 不变。变化行 /packages/5/licenseConcluded 为 CPython，PSF-2.0 从 /allow/2 的 allow 改为 /review/2 的 review，候选 25 个均为 review，程序退出 1。回执绑定原输入散列 2ad0a9f2…、基线策略原字节散列 9812d9a3…、候选策略原字节散列 f7355c1a…。此树的包身份、文档绑定及同一 SBOM 的双策略对照通过。报告表达的是给定规则的结果，具体权利及外部文档仍需人工审核。

@@ -1,5 +1,9 @@
 # KerfNest
 
+<!-- batch-55f5-release -->
+**V4 已验收。** 105 × 165 mm 任务的五张 SVG 从 ZIP 重新打开，六面各出现一次；另测恰好容纳的板材边界。[已复验源码 0ccb13c](https://github.com/juglanshutao-sudo/codex-random/tree/0ccb13c2097d0b7d604d3e7c8258545f53a47ecd/kerf-nest--55f5--p10) · [visualqa 审查](../_lab/batches/20261201-55f5acddbf/reviews/P10-visualqa.md) · [批次交付报告](../_lab/batches/20261201-55f5acddbf/report.md)
+<!-- /batch-55f5-release -->
+
 KerfNest 用内尺寸、板厚、实测切缝及每边分段数生成一个封闭指接盒。六块板可在切割排版和爆炸装配图中逐块选取。全套导出的 SVG 合计含六条闭合刀路，文档宽高标为 mm，viewBox 使用同值。设计参数保存在当前浏览器的本地存储。
 
 ![135 mm 内宽盒的切割排版](evidence/desktop.png)

@@ -1,5 +1,9 @@
 # Quarterfall
 
+<!-- batch-55f5-release -->
+**V3 已验收。** 独立对照 320 局的 4,046 个棋位；可实际重放双赢和局、落子获胜和沉降获胜。[已复验源码 1c661cd](https://github.com/juglanshutao-sudo/codex-random/tree/1c661cd0651b110e8402ecc27e0525726c007726/quarterfall--55f5--p09) · [visualqa 审查](../_lab/batches/20261201-55f5acddbf/reviews/P09-visualqa.md) · [批次交付报告](../_lab/batches/20261201-55f5acddbf/report.md)
+<!-- /batch-55f5-release -->
+
 Quarterfall 是一款本地双人或人机重力四连棋。6 × 6 的棋盘坐标不动，每一次落子让重力顺时针旋转九十度。当前入边有六个带方向的编号，棋盘旁的罗盘预告下一次沉降。
 
 ## 开局

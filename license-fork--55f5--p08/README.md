@@ -1,5 +1,9 @@
 # LicenseFork
 
+<!-- batch-55f5-release -->
+**V3 已验收。** 在 CPython 3.13.2 的 25 包 SBOM 上，只有 CPython 自身的决定改变，另 24 包仍需审查。[已复验源码 59bd4eb](https://github.com/juglanshutao-sudo/codex-random/tree/59bd4ebc934eca49e6b622adf102b91c23f7eb58/license-fork--55f5--p08) · [deskqa 审查](../_lab/batches/20261201-55f5acddbf/reviews/P08-deskqa.md) · [批次交付报告](../_lab/batches/20261201-55f5acddbf/report.md)
+<!-- /batch-55f5-release -->
+
 发行工程师可用一份显式策略审核 SPDX 2.2/2.3 包级许可字段。CLI 对每个包返回 allow、review 或 deny，指出 OR 中可选的分支，保留被拒分支的原因，也能给出通向 allow 的可重放选择记录。对应的是使用者录入的政策决定，法律判断由审核者作出。
 
 ## 五分钟试跑

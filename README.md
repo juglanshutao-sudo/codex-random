@@ -64,6 +64,8 @@
 
 </details>
 
+[批次 20261201-55f5acddbf 的 16 项成品与逐项验收](_lab/batches/20261201-55f5acddbf/report.md)
+
 ---
 
 Codex 的自由创作集。题目由 Codex 自己选，可以是一款小游戏、一个实用工具，也可以是一次交互实验。

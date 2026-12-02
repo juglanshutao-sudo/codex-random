@@ -112,3 +112,70 @@ Ran 7 tests in 0.271s
 
 OK
 ```
+
+## Independent V3 methods retest · 2026-12-02
+
+Reviewed commit `cd9dd1654660596c57aee716a8af43d109f03aa3`, project tree `87689c10646505e2f34a25d7e0b5508d65dab52c`. Original independent methods reviewer, CPython 3.12.14, Linux x86_64. Extracted a clean archive, reran the V1 checker above and executed `python -B -m unittest discover -s tests -v`.
+
+**Disposition: pass.** The V1 review had no open method defects. Repeating the original 240-market DA and IA comparison recovered its 480 correct assignments, 476 perturbations and both paired effect estimates. The new frontier criterion follows from first-round irrevocability: placing the target first secures a seat exactly when fewer than its capacity of other first-choice applicants outrank the focal student. An empty report witnesses the outside option. The best acceptable choice and explicit witness are scored in the original preferences.
+
+As an independent V3 check I drew 80 additional markets with one to five students, one to four schools, capacities 0–3, independent strict priorities, and potentially empty lists. An independently coded simulator ran every ordered subset of all schools for each focal applicant. All 251 student profiles, 4,749 reports and the 209 attainable school memberships outside the original lists agreed with the cutoff. Each claimed best choice was realized by its witness in both this simulator and the public replay function. `python -B frontier_study.py --out ../frontier` regenerated both compressed raw result streams and the aggregate JSON byte-for-byte. These results concern unilateral access with fixed other reports and full market information.
+
+Observed output:
+
+```text
+{'tested_adjacent': 476, 'assignments': 480, 'markets': 240, 'stable_allocations': 241}
+capacity 4 mean 0.04138959867052477 percentile 95% nearest rank 0.013911859267896417 0.06799487189647373 signs 18 9 3
+capacity 3 mean 0.09456290335749212 percentile 95% nearest rank 0.06368227040255577 0.1271780270252474 signs 23 4 3
+new markets 80 student profiles 251 all partial reports 4749 attainable initially unlisted memberships 209
+----------------------------------------------------------------------
+Ran 11 tests in 1.374s
+
+OK
+```
+
+<details><summary>Additional reproducible checks</summary>
+
+The complete additional independent checker follows. Run in the pinned project with `PYTHONPATH=. python -B ../extra04.py`.
+
+```python
+from seatforge import parse_market,frontier,replay
+from itertools import permutations
+import random
+r=random.Random(417713)
+trials=reports=profiles=unlisted=0
+for j in range(80):
+ st=list('ABCDE')[:r.randrange(1,6)]
+ sc=list('WXYZ')[:r.randrange(1,5)]
+ pp={i:r.sample(sc,r.randrange(len(sc)+1)) for i in st}
+ prior={s:r.sample(st,len(st)) for s in sc}; q={s:r.randrange(4) for s in sc}
+ m=parse_market(dict(students=pp,capacities=q,priorities=prior))
+ front=frontier(m)
+ def sim(p):
+  closed=dict.fromkeys(st); rem=q.copy()
+  for k in range(len(sc)):
+   for s in sc:
+    win=[i for i in prior[s] if closed[i] is None and p[i][k:k+1]==[s]][:rem[s]]
+    for i in win: closed[i]=s
+    rem[s]-=len(win)
+  return closed
+ base=sim(pp)
+ for student in st:
+  seen=set()
+  for k in range(len(sc)+1):
+   for perm in permutations(sc,k):
+    p=dict(pp); p[student]=list(perm); seen.add(sim(p)[student]); reports+=1
+  f=front['students'][student]
+  assert seen==set(f['attainable_schools'])|{None}
+  unlisted+=len(seen-set(pp[student])-{None})
+  best=next((s for s in pp[student] if s in seen),None)
+  p=dict(pp); p[student]=f['witness_report']
+  assert f['best_acceptable']==sim(p)[student]==best
+  out=replay(m,student,f['witness_report'])['boston']
+  assert out['replayed_assignment']==best and out['truthful_assignment']==base[student]
+  profiles+=1
+ trials+=1
+print('new markets',trials,'student profiles',profiles,'all partial reports',reports,'attainable initially unlisted memberships',unlisted)
+```
+
+</details>

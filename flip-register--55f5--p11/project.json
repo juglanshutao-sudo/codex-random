@@ -28,5 +28,20 @@
     "离线图集读取器核对 8960 个索引与七段时长，包含 373 ms 空白停顿。",
     "示例六帧为原创飞蛾的展翅、收拢与回展。",
     "图形界面修改三个色号令六帧中 1119 个已有像素同步换色，保留原 8960 个索引与 1073 ms 时序；支持 40 步整笔撤销。"
+  ],
+  "project_path": "flip-register--55f5--p11",
+  "owner": "/root/p11",
+  "core_mechanism": "在索引色画板逐格画动画，整笔撤销并导出带透明帧的 PNG 图集",
+  "version": "V3",
+  "status": "已完成",
+  "code_commit": "fee6a29c42d4bafedbada4707c2458e4f5484051",
+  "review": "../_lab/batches/20261201-55f5acddbf/reviews/P11-visualqa.md",
+  "reviews": [
+    "../_lab/batches/20261201-55f5acddbf/reviews/P11-visualqa.md"
+  ],
+  "demo": "index.html",
+  "screenshots": [
+    "evidence/v3-desktop.png",
+    "evidence/v3-mobile.png"
   ]
 }

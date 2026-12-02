@@ -14,3 +14,11 @@ Task 20261201-55f5acddbf-P14. Reviewer /root/systemsqa. I did not author the pro
 Low, diagnostic display, owner P14. Run `printf 'var x: m\n\tx = y\n' | python3 -B unitquill.py -`. The returned source coordinate 2:6 correctly counts the tab as one source character. The source line contains the tab while the marker line prints five spaces. At eight-column tab stops the offending y appears at column 13 and the caret appears at column 6. Preserve tabs in the marker prefix or expand source and marker consistently. Machine-readable source positions and solver results are unaffected.
 
 Exact inference, certificates and the published CLI cases passed. A human-readable caret alignment fix remains. The independent generated systems covered four unknowns with three nonzero base components. I did not benchmark dense or very large systems.
+
+## Frozen V3 and V4 retests · 2026-12-02
+
+I exported and ran V3 commit ae1f8e6c19f4319791bddfe4fb8dc2bf2344f870, tree cbae0b136121f4824c78b41ae0bf4426dca8ccf4. With the original tabbed input, the error kept character coordinate 2:6 and both the displayed y and caret were at screen column 13. All 16 tests passed. The suspension CLI JSON reproduced the archive and an additional nested derivative/integral with fractional powers yielded the expected m^(1/2) s. The independent 120-system matrix and certificate audit and five earlier transcripts still matched.
+
+I found a compatibility regression at V3. A previously valid file with `var integral: m`, `var rate`, `rate = integral` returned 0 at V1 and 2 at V3. The variable deriv behaved identically. I reported these results before the fix.
+
+I then exported V4 commit 0cb890b5834f92868a09284c4920873fe0b8c092, tree a9cd8b868576d177880677b3777cdb007240f88e. Both original files again exited 0 and inferred rate in metres. Another real stdin invocation used both names as declarations and as function calls in the same model. With deriv in seconds and integral in metres, x=deriv(integral, deriv) gave m/s and y=integral(x, deriv) gave m. All 17 project tests, the 729-case project oracle and my 120-system audit passed. I repeated the tabbed caret and archived suspension on this final pin. Both reported issues are closed.

@@ -17,3 +17,13 @@ python3 -B -m unittest discover -s _lab/batches/20261201-55f5acddbf -p test_gall
 各项目的规范来源是对应目录的 `project.json`。共同登记将默认分支的 `_lab/catalog/build.py`、`_lab/catalog/README.md` 和 `_lab/catalog/projects.json` 分配给批次 `20261201-c345d13252` 维护。已实读默认分支 3f24f05 的生成器。将项目置于根目录；在包含最新保存记录的检出上运行 python3 _lab/catalog/build.py，再运行同一命令附 --check，并核查 projects.json 中的本批项目目录、状态与版本。本页可作为总展示的批次入口。
 
 [公共入口归属记录](https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-c345d13252/integration.md)
+
+## 发布核验
+
+在具有 Git 历史的完整检出中运行以下命令。第一条命令核对已复验的源码、证据与评审版本。第二条从固定版本展开项目到临时目录，执行所有命令并保存一份新的实测记录。依赖版本列在 verification.json，包括 Chromium 与 Playwright，浏览器测试会在本机回环地址启动服务。
+
+```sh
+python3 -B _lab/batches/20261201-55f5acddbf/verify_release.py
+python3 -B _lab/batches/20261201-55f5acddbf/run_checks.py --output /tmp/55f5-retest.json
+python3 -B _lab/catalog/build.py --check
+```

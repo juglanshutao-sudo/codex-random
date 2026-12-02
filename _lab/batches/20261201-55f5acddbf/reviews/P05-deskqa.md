@@ -29,3 +29,9 @@
 ```
 
 diagnostics.csv 第 15 行事件是 depth_gap(100→101, skipped_steps=1)，第 16 行是逆序，第 17 行是 depth_gap(100.5→101.5, skipped_steps=1)。lasio 读回全部四个规定深度。实际缺失深度数为零。当前算法在 logstride.py 的 depth_issue 中计算相邻行步差，数值作为局部跳步是准确的；单据缺少全文件核对，资料员据此向供应商追索 100.5 或 101 ft 会找错问题。建议保留原行顺序及逆序证据，给局部跨步和全文件缺位独立命名、计量。验收例还应保留原 intake 里真正缺失的 101.5 ft。未做大规模井库吞吐或人员耗时试验。
+
+## V3 独立复验及判定
+
+从提交 `93b5281a13d297ec10ce1d1dc149197dae000156` 重新解出树 `249582a38c22982ffdd1cb5c3623d1d05ff14586`。CPython 3.12.14 下 `python -B -m unittest -v` 得 11/11 通过。对 V1 原始交错深度文件执行 `python logstride.py interleaved.las --require 2 3 --json --out ticket`，原 15、17 行的两次局部跳步和第 16 行的逆序仍可定位。grid_coverage 给出 expected=4、observed=4、absent=0、absent_ranges=[]，联合可用段分成四个单点。**原缺失整行歧义已关闭。**
+
+同一 CLI 对 intake.las 给出预期 9、实到 8，全文件仅缺 101.5 ft。重开 usable.csv，GR、CAL 同时可用的位置只有 103–104 ft，共 3 点，跨度 1 ft，对应 19–21 行。折行教学例有 5 个声明位置、实到 2，缺 909.75 至 909.5 m 的 3 个位置，所选两曲线的可用段为空。KGS 实测摘录有 5/5 个位置，所选两曲线可用段也为空。以上四次重开的 JSON 均与标准输出相等，散列与原件相等。将深度列 1 当作测量列传给 --require，CLI 退出 2 并指出允许列为 2–3。准予此树在固定网格、联合曲线以及已说明的变步长边界内交付。

@@ -69,3 +69,42 @@ for ii in range(400):
     tot['stable_checked']+=len(stable);tot['adjacent_beneficiaries']+=len(winners);tot['all_permutation_beneficiaries']+=len(full)
 print(dict(tot),'first boundary witness',first)
 ```
+
+
+## Final retest of report replay and the complete opportunity set
+
+Reviewed from git archive cd9dd1654660596c57aee716a8af43d109f03aa3, project tree 87689c10646505e2f34a25d7e0b5508d65dab52c; CPython 3.12.14. `python -B -m unittest discover -s tests -q` passed 11/11. `python -B seatforge.py examples/missed-adjacent.json --replay 1 '["0","2","1"]'` independently replays the V1 market-59 witness above: Boston true rank improves 4 to 3 despite no beneficial adjacent report, while DA rank stays 4. `python -B frontier_study.py --out OUT` reproduced frontier-summary.json and both compressed raw streams byte-for-byte. Its original small-market checks scanned 67,500 reports, reviewer-stream checks 25,600, and all 2,880 panel best-report certificates replayed. At balanced capacity the change from adjacent to full beneficiaries was 42→52 diffuse versus 68→69 concentrated; scarcity yielded 105→141 and 162→164.
+
+Independent new-market test (below) used 64 five-student/four-school markets, capacity 0–3, seed 7193, and separately sorted Boston application edges. Enumerated every ordered partial report, including the empty list and formerly unacceptable schools. Across 320 student-market observations and 20,800 deviation reports, attainable school sets and best outcomes subject to the true list matched in every case. Outside was always attainable. **Final independent verdict: pass for fixed others' truthful reports and the stated strict priority model.**
+
+Additional independently written probe, run using the PYTHONPATH command above.
+
+```python
+import itertools,random
+from seatforge import parse_market,frontier
+rng=random.Random(7193)
+def greedy(p,pri,cap):
+    edges=sorted((k,s,pri[s].index(i),i) for i,row in enumerate(p) for k,s in enumerate(row))
+    result=[None]*len(p)
+    for _,s,_,i in edges:
+        if result[i] is None and result.count(s)<cap[s]: result[i]=s
+    return result
+reports=[u for k in range(5) for u in itertools.permutations(range(4),k)]
+n=0
+for _ in range(64):
+    p=[rng.sample(range(4),rng.randrange(5)) for i in range(5)]
+    pri=[rng.sample(range(5),5) for j in range(4)]
+    cap=[rng.randrange(4) for j in range(4)]
+    data={'students':{str(i):list(map(str,x)) for i,x in enumerate(p)},'capacities':{str(i):x for i,x in enumerate(cap)},'priorities':{str(i):list(map(str,x)) for i,x in enumerate(pri)}}
+    res=frontier(parse_market(data))
+    for i,order in enumerate(p):
+        row=res['students'][str(i)]
+        outcomes=set()
+        for rr in reports:
+            actual=p[:];actual[i]=rr;outcomes.add(greedy(actual,pri,cap)[i]);n+=1
+        assert None in outcomes
+        assert {str(a) for a in outcomes if a is not None}==set(row['attainable_schools'])
+        best=next((s for s in order if s in outcomes),None)
+        assert (None if best is None else str(best))==row['best_acceptable']
+print('new markets',64,'students',320,'reports',n,'failures',0)
+```

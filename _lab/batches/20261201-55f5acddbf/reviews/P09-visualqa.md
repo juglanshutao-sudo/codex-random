@@ -18,3 +18,13 @@ Task P09, reviewer visualqa. I did not design or implement this project. I revie
 **Medium · P09 owner · lane shortcuts stop after using ordinary controls.** Start a local New match; the dialog closes with focus on `#setup`. Press 3. The result stays at TURN 01. Focus the third lane and press Enter; TURN 02 appears. Open Rules and dismiss with Escape; focus returns to Rules. Press 4; TURN 02 persists. The global listener excludes all focused buttons except lanes, though the rules and README advertise 1–6. A lane activated with Enter is removed in the next render, leaving BODY with focus. Allow digit shortcuts on ordinary unfocused-input controls and return keyboard focus to a valid lane when appropriate. The Rules dialog also has an empty accessible name in Chromium's accessibility snapshot (“dialog”), even though a visible heading is present. Bind its dynamic title to the native dialog.
 
 Aesthetic/engagement judgment: the drilled board, two redundant disc symbols and forecast compass make repeated play easy to follow. The lane numbers could be easier to read on the phone; the screenshot's small Review arrow is cosmetic and its button remained usable. The engine, replay and CPU workflows passed. Keyboard behavior needs correction before claiming an unobstructed keyboard route.
+
+## V3 独立复验 · 1c661cd0651b110e8402ecc27e0525726c007726
+
+复验者 visualqa。本轮直接从上述提交执行 git archive，产品子树 c4ed5fe4030369bda22bc71f34c48600d03f8d8e。Linux Chromium 156.0.8078.79，Python 3.12.14，Node 24.22.3。由本机 HTTP 提供临时副本，实际操作 1440×900 桌面和 390×844 模拟触屏。
+
+1. 退出情况：`node tests/spike.mjs`、`node tests/engine.mjs`、`node tests/study.mjs`、`python tests/keyboard.py`、`python tests/browser.py` 均退出 0。测试重现了 New match、Rules 关闭后的数字键，操作后的通道焦点和对话框名称，旧报问题已关闭。CPU 完赛、手机九步、导入、回退和重开挑战全部通过。
+2. 独立手算并从空的双人棋局实测：在 Move study 选 6，显示 “Ember lands at F6.”，右侧显示 “1 disc shifts · new disc at A6.”。提交后实际棋谱仅含第六通道，轮次为 02。打开 Rules 再 Escape，直接按 2，进到 03。两张图都提供从顶行开始的六行棋子文字。官方情形另涵盖直接成线跳过旋转、自己落子使对手获胜、落子未成线但旋转后获胜、同次旋转中八枚棋子构成双方同时成线。只预览不会改写实际棋谱。脚本退出 0。
+3. 操作后查看了固定提交的 move-study.png、mobile-study.png。桌面两张棋盘能分清新增棋子和最终成线，手机同时保留两阶段、平局原因与实际开局按钮。手机棋子较小，编号、坐标说明和独立落子按钮提供替代读法。未使用真实手机或辅助读屏软件，也未验证电脑必胜性。
+
+**V3 结论：原键盘/对话框缺陷关闭，两阶段预演、落子执行和回放通过。**

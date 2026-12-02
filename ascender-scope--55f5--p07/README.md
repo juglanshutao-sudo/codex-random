@@ -1,5 +1,9 @@
 # AscenderScope
 
+<!-- batch-55f5-release -->
+**V4 已验收。** 同一字体测试对在两种横移下均重叠 15 行像素，真正共享像素分别为 60 与 0。[已复验源码 9971634](https://github.com/juglanshutao-sudo/codex-random/tree/9971634f76bd36255d3e284b3f8377a18f1bfab0/ascender-scope--55f5--p07) · [deskqa 审查](../_lab/batches/20261201-55f5acddbf/reviews/P07-deskqa.md) · [批次交付报告](../_lab/batches/20261201-55f5acddbf/report.md)
+<!-- /batch-55f5-release -->
+
 发版前检查字体的最高重音和最低下伸部。输入编译后的 OpenType 字体，输出每个越界字形的名字、Unicode 码点、组件、上下越界量，以及可能在两行之间相遇的字形。所有距离均为设计单位，基线为零。
 
 ## 使用

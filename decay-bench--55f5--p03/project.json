@@ -8,8 +8,8 @@
   "mechanism": "Schroeder energy regression versus tail-noise subtraction, intersection truncation and exponential residual integration",
   "entry": "README.md",
   "run": "python decay.py evidence/v1/example.wav",
-  "owner": "P03",
-  "status": "under_review",
+  "owner": "/root/p03",
+  "status": "已完成",
   "version": "V4",
   "evidence": [
     "DESIGN.md",
@@ -47,5 +47,15 @@
     "measured_crops": 3,
     "test_methods": 11,
     "measured_room_truth": null
-  }
+  },
+  "project_path": "decay-bench--55f5--p03",
+  "core_mechanism": "从脉冲响应估计 T20，并检查噪声底和衰减段是否支持该估计",
+  "code_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+  "review": "../_lab/batches/20261201-55f5acddbf/reviews/P03-methods.md",
+  "reviews": [
+    "../_lab/batches/20261201-55f5acddbf/reviews/P03-methods.md",
+    "../_lab/batches/20261201-55f5acddbf/reviews/P03-replica.md",
+    "../_lab/batches/20261201-55f5acddbf/reviews/P03-scholar.md"
+  ],
+  "demo": "evidence/v1/summary.json"
 }

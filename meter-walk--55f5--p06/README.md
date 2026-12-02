@@ -1,5 +1,9 @@
 # MeterWalk · 乐谱时值校对台
 
+<!-- batch-55f5-release -->
+**V3 已验收。** 公开 OpenScore 乐谱及 LilyPond 03c 通过重放，三组 divisions 变化后两小节均为 4 个四分音符。[已复验源码 fc6b68a](https://github.com/juglanshutao-sudo/codex-random/tree/fc6b68aae029084acef3125a3d9943d780fe92a2/meter-walk--55f5--p06) · [deskqa 审查](../_lab/batches/20261201-55f5acddbf/reviews/P06-deskqa.md) · [批次交付报告](../_lab/batches/20261201-55f5acddbf/report.md)
+<!-- /batch-55f5-release -->
+
 把 MusicXML 或 MXL 导出的谱面交给编辑校对。每行对应一个乐器的一个小节，列出标称时长、实际最远位置与最后的 XML 游标。时间线定位到原谱的 part id、小节标签、声部、谱表与 XML 子元素序号。所有位置均以小节左边线为零、四分音符为 1q，分数精确保留。工具只读输入，可在无网络环境运行。
 
 ## 一次校对

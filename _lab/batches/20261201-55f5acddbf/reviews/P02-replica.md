@@ -62,3 +62,10 @@ for key,rows in groups.items():
             if res.sign!=s: errors[rule]+=1
     print(key,len(rows),dict(path),dict(errors))
 ```
+
+
+## Final retest of mixed timings and reversible scaling
+
+Reviewed from git archive 54272e27534a07dad7ececbf408fdf831129845b, project tree c1f8ba4e86e79f8d4ca699e7d1346fd4853915c3; CPython 3.12.14. `python -B -m unittest -q` passed 10/10. Reran `python -B mixture.py` and `python -B scaling.py`. Removing only environment fields and timing samples/medians/ratios, both complete JSON outputs matched their archived counterparts exactly. All 14 combinations of mixture and order reported the specified fallback count and zero sign disagreements. At 384 of 512 near-collinear points the filtered/exact timing ratios in this run were 0.877 and 0.921 (blocked/shuffled), while at 448 they were 1.455 and 1.134. This identifies only this run's measured crossover interval. V3 reduced exact calls on the ±600 groups from 512 to zero each, and on the subnormal group from 512 to three. The ±1 near-collinear group retained all 512 exact calls. The recorded unsafe scaling witness erases nonzero area, while the guarded normalized predicate preserves its sign.
+
+I reran my 4,272-row independent rational oracle (listing above), replacing 'plain' with 'normalized' in the method list and collecting paths for normalized. There were zero errors for normalized, filtered or exact. Among 3,000 mixed-bit triples only two used scaled-filter, while 29 of the 72 guard-neighbor cases did; 297 rescaled unimodular examples still required the exact cancellation fallback. The extreme-scale-family gain does not generalize to every mixed-exponent input. **Final independent verdict: pass for correctness in this tested binary64 scope; elapsed ratios remain host-specific.**

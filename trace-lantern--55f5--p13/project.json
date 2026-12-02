@@ -8,7 +8,7 @@
   "owner": "/root/p13",
   "project_path": "trace-lantern--55f5--p13",
   "version": "V3",
-  "status": "candidate for independent retest",
+  "status": "已完成",
   "summary": "检查有限事件记录的时序约束，定位触发点和守卫断裂位置。",
   "main_user_action": "提供公式和事件 JSON，读取逐位置真值和可重放的子式证明。",
   "mechanism": "共享子式反向求值，记录最早见证或阻断，按区间展开证明依赖",
@@ -28,6 +28,13 @@
     "direct_comparisons": 170272,
     "proof_replays": 4896,
     "mismatches": 0,
-    "cli_tests_and_unit_cases": 7
-  }
+    "cli_tests_and_unit_cases": 10
+  },
+  "core_mechanism": "对有限事件轨迹做时序逻辑求值，按会话输出最早见证及原始事件位置",
+  "code_commit": "d09256a8e25e74fcc7b1a4f44d4123454ff70ec6",
+  "review": "../_lab/batches/20261201-55f5acddbf/reviews/P13-systemsqa.md",
+  "reviews": [
+    "../_lab/batches/20261201-55f5acddbf/reviews/P13-systemsqa.md"
+  ],
+  "demo": "evidence/v3-interleaved.json"
 }

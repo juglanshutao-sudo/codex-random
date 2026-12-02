@@ -14,7 +14,8 @@
     "test_meterwalk.py",
     "test_divisions.py",
     "fixtures/divisions.musicxml",
-    "fixtures/divisions-late.musicxml"
+    "fixtures/divisions-late.musicxml",
+    "fixtures/volkslied.mxl"
   ],
   "facts": [
     "Core and CLI use the Python standard library.",
@@ -22,5 +23,16 @@
     "Exact audit locates both half-quarter discrepancies in desk.musicxml.",
     "LilyPond 2.26 regression 03c replayed as two 4q measures across divisions 1, 8 and 38.",
     "60 segment-scale permutations reproduce both voices and the same absolute cursor positions."
-  ]
+  ],
+  "project_path": "meter-walk--55f5--p06",
+  "owner": "/root/p06",
+  "core_mechanism": "按谱面位置恢复多声部 MusicXML 的时间游标，逐小节核对时值",
+  "version": "V3",
+  "status": "已完成",
+  "code_commit": "fc6b68aae029084acef3125a3d9943d780fe92a2",
+  "review": "../_lab/batches/20261201-55f5acddbf/reviews/P06-deskqa.md",
+  "reviews": [
+    "../_lab/batches/20261201-55f5acddbf/reviews/P06-deskqa.md"
+  ],
+  "demo": "evidence/stages.md"
 }

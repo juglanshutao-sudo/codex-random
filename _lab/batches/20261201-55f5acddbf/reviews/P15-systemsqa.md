@@ -14,3 +14,11 @@ Task 20261201-55f5acddbf-P15. Reviewer /root/systemsqa. I did not author its cod
 Low, original code license, owner P15 or repository owner. Dataset attribution and upstream dependency licenses are present. The project directory neither supplies nor identifies terms for reuse of its original code. State the intended terms or explicitly identify a repository license that covers it. This item concerns redistribution and does not affect the validated training or review workflow.
 
 The normal workflow, rank sets, persisted evidence, rollback and simultaneous clients passed the checks above. I did not test changed distributions, global coverage of future samples or external teaching adoption. The project discloses self-reported reviewer names and the trust placed in the local database.
+
+## Frozen V3 retest · 2026-12-02
+
+I exported commit 68388b47a39f4e6377e7541a648d2a11efdaa047, tree 3fa307a654aa812254bb876544df6e3e0e8112bf. The project now includes an MIT LICENSE and README attribution separates the original code and UCI measurements. In a fresh train/predict/review/export process chain the exported provenance contained MIT, the UCI DOI, its CC BY 4.0 URL and the actual measurement-source string supplied to predict. This closes the original licensing item.
+
+Five project tests passed. I repeated the separate scikit-learn refit and nearest-neighbor audit. Per-class coverage remained [12,14,7], the maximum probability difference was 5.56e−17 and all class ranks and neighbor triples agreed. Four simultaneous predictions again created one imported batch, a duplicate final row rolled back, and four simultaneous reviews preserved revisions 1–4.
+
+I replayed the new queue via the public CLI with the archived source string. Its initial JSON matched evidence/v3-queue.json. Deferring wine-162 kept it at the front with the reasons empty-set and deferred. Resolving it as class_2 left two rows in the default queue. The include-resolved command showed all three, identified revision 2 and preserved the original empty prediction. No new issue found under the tested runtime and data.

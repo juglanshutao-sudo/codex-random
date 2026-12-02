@@ -170,8 +170,12 @@ def render(root):
         sections.setdefault((category, group), []).extend(entry)
     lines = [f"# 批次 {BATCH}", "",
              f"已收录 {len(projects)} / 16 份项目记录。各项目的状态、版本和运行方式来自其元数据。", ""]
-    if (root / RELATIVE_DIR / "discovery.md").is_file():
-        lines.extend(["[立项比较与候选池](discovery.md)", ""])
+    navigation = [("report.md", "交付报告与优先体验"), ("receipt.md", "GitHub 回执"),
+                  ("discovery.md", "立项比较与候选池"), ("verification.json", "整批实测记录")]
+    links = [f"[{label}]({name})" for name, label in navigation
+             if (root / RELATIVE_DIR / name).is_file()]
+    if links:
+        lines.extend([" · ".join(links), ""])
     for (_, group), entries in sorted(sections.items()):
         lines.extend([f"## {inline(group)}", "", *entries])
     if missing:

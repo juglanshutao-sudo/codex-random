@@ -1,5 +1,9 @@
 # TurnWitness · 三点转向判定
 
+<!-- batch-55f5-release -->
+**V3 已验收。** 3,584 个主样本和 4,608 个压力样本均与独立符号判据一致。[已复验源码 54272e2](https://github.com/juglanshutao-sudo/codex-random/tree/54272e27534a07dad7ececbf408fdf831129845b/turn-witness--55f5--p02) · [methods 审查](../_lab/batches/20261201-55f5acddbf/reviews/P02-methods.md) · [replica 审查](../_lab/batches/20261201-55f5acddbf/reviews/P02-replica.md) · [scholar 审查](../_lab/batches/20261201-55f5acddbf/reviews/P02-scholar.md) · [批次交付报告](../_lab/batches/20261201-55f5acddbf/report.md)
+<!-- /batch-55f5-release -->
+
 输入平面上的 A、B、C 三点，检查沿 A → B 行进时 C 在哪一侧。坐标系的 y 轴向上。结果 +1 是左转，−1 是右转，0 是共线，重复的点也返回 0。程序同时给出普通浮点、始终精确、原始过滤器和带可逆缩放的过滤器四种结果。Python API 默认使用最后一种。
 
 下面这两个乘积各约为 1.8 × 10¹⁶，却只差 1。普通浮点行列式把三点判为共线。过滤器识别到抵消并切换至整数计算，返回 −1。
@@ -78,4 +82,32 @@ python3 -B scaling.py > scaled.json
 
 ## 范围、来源与责任
 
-P02 负责人为本批次的 /root/p02。实现为本项目编写，样本由公开的确定性生成器产生，没有拷贝外部程序或数据。误差界按逐次舍入推导，二进制格式与运算假设、三个对照作品、功能差距见设计说明。项目关注数值表示与精确符号，未评测外部原生库、三维谓词或真实测量误差。[设计与对标](DESIGN.md) · [阶段记录](STAGES.md)
+本项目由批次 P02 负责人开发。实现为本项目编写，样本由公开的确定性生成器产生，没有拷贝外部程序或数据。误差界按逐次舍入推导，二进制格式与运算假设、三个对照作品、功能差距见设计说明。项目关注数值表示与精确符号，未评测外部原生库、三维谓词或真实测量误差。[设计与对标](DESIGN.md) · [阶段记录](STAGES.md)
+
+## 原创软件许可
+
+下列 MIT 许可适用于本项目原创源码与配套软件文档。
+
+```text
+MIT License
+
+Copyright (c) 2026 TurnWitness contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

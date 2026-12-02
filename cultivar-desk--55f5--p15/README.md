@@ -1,5 +1,9 @@
 # Cultivar Desk · 葡萄酒分类实验复核台
 
+<!-- batch-55f5-release -->
+**V3 已验收。** UCI Wine 留出 36 条，真类落入集合 33 条。第三类只覆盖 7/10，即使最高分标签在留出集全部正确。[已复验源码 68388b4](https://github.com/juglanshutao-sudo/codex-random/tree/68388b47a39f4e6377e7541a648d2a11efdaa047/cultivar-desk--55f5--p15) · [systemsqa 审查](../_lab/batches/20261201-55f5acddbf/reviews/P15-systemsqa.md) · [批次交付报告](../_lab/batches/20261201-55f5acddbf/report.md)
+<!-- /batch-55f5-release -->
+
 一堂分类实验的最后一步是给出结论的依据。学生用 13 项理化测量预测 UCI Wine 的匿名品种代码；助教可以重开同一批次，看到当时的候选集合、最近训练样品、复核人的决定与理由。命令行与 SQLite 在本地运行，安装依赖后全程离线。
 
 默认示例的第 162 行尤其值得检查。逻辑回归给 `class_2` 的分数为 0.911，但这一分数低于该类所有校准样本的真类分数。因此其保形 p 值为 1/11，低于本实验的 0.10 门槛；其他类别也未入选。复核人可以暂缓，在揭示原始标签后追加决定，同时保留当时的空集。[实际复核记录](evidence/review-replay.json)

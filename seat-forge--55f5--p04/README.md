@@ -1,5 +1,9 @@
 # SeatForge · 学位分配中的一次改报
 
+<!-- batch-55f5-release -->
+**V3 已验收。** 主效应为 4.14 个百分点，未达预注册的 10 点阈值；93,100 份小市场报告与完整前沿一致。[已复验源码 cd9dd16](https://github.com/juglanshutao-sudo/codex-random/tree/cd9dd1654660596c57aee716a8af43d109f03aa3/seat-forge--55f5--p04) · [methods 审查](../_lab/batches/20261201-55f5acddbf/reviews/P04-methods.md) · [replica 审查](../_lab/batches/20261201-55f5acddbf/reviews/P04-replica.md) · [scholar 审查](../_lab/batches/20261201-55f5acddbf/reviews/P04-scholar.md) · [批次交付报告](../_lab/batches/20261201-55f5acddbf/report.md)
+<!-- /batch-55f5-release -->
+
 同一批学生、相同的学校优先序，只改一名学生志愿表中的一对相邻学校，谁能得到自己更喜欢的学位？SeatForge 对照运行 Boston 即时接受机制（IA）与学生提议的延迟接受机制（DA），用学生的**原始偏好**判断改报是否获益。研究测量个人可获益的机会；所有学校、学生和志愿均为合成数据。
 
 **主要假设未达到预设门槛。** 在学位总数等于学生数的 30 对市场中，首选集中使 Boston 可获益者占有资格学生的比例平均增加 **4.14 个百分点**。预注册门槛是 10 个百分点。按市场配对重抽的 95% 百分位区间为 1.39–6.80 个百分点，18 对上升、9 对持平、3 对下降。每人最多计一次，至少填写两所学校才有交换资格。[预注册](docs/preregistration.md) · [逐市场原始记录](evidence/panel.jsonl)

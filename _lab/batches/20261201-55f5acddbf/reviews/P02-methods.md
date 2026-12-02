@@ -90,3 +90,88 @@ Ran 6 tests in 0.066s
 
 OK
 ```
+
+## Independent V3 methods retest · 2026-12-02
+
+Reviewed commit `54272e27534a07dad7ececbf408fdf831129845b`, project tree `c1f8ba4e86e79f8d4ca699e7d1346fd4853915c3`. Original independent methods reviewer, CPython 3.12.14, Linux x86_64. Extracted a clean archive, reran the V1 checker above and executed `python -B -m unittest -v`.
+
+**Disposition: pass.** The V1 review had no open method defects. I extended its independent rationals-and-permutations checker to the normalized public method. It passed 22,410 decisions across all three arms and 648 extra decisions at exponent spreads 394, 395, 396 and 397, covering adjacent representable values on both sides of the guard. I traced the new branch: division by an exact power of two keeps every originally nonzero coordinate normal in the scaled window; wider inputs retain the integer path. Duplicate or nearly collinear scaled inputs still use exact arithmetic where warranted.
+
+`python -B scaling.py` reproduced every non-timing result, including zero mismatches and a reduction from 512 exact calls to 0 in each of the two extreme scaling families. `python -B mixture.py` reproduced the input counts, order labels, fallbacks and discrepancy counts for all 14 cells. Individual timing samples depend on host load and were excluded from equality checks.
+
+Observed output:
+
+```text
+common exact integer 2400
+common filtered filter 2400
+mixed exact integer 2400
+mixed filtered exact-cancellation 22
+mixed filtered exact-range 2236
+mixed filtered filter 142
+repeat exact integer 270
+repeat filtered exact-cancellation 192
+repeat filtered exact-range 78
+unit exact integer 2400
+unit filtered exact-cancellation 694
+unit filtered exact-range 6
+unit filtered filter 1700
+sign+permutation checks 14940
+common exact integer 2400
+common filtered filter 2400
+common normalized filter 2400
+mixed exact integer 2400
+mixed filtered exact-cancellation 22
+mixed filtered exact-range 2236
+mixed filtered filter 142
+mixed normalized exact-cancellation 22
+mixed normalized exact-range 2220
+mixed normalized filter 142
+mixed normalized scaled-filter 16
+repeat exact integer 270
+repeat filtered exact-cancellation 192
+repeat filtered exact-range 78
+repeat normalized exact-cancellation 192
+repeat normalized scaled-exact-cancellation 78
+unit exact integer 2400
+unit filtered exact-cancellation 694
+unit filtered exact-range 6
+unit filtered filter 1700
+unit normalized exact-cancellation 694
+unit normalized filter 1700
+unit normalized scaled-exact-cancellation 2
+unit normalized scaled-filter 4
+sign+permutation checks 22410
+extra threshold sign/permutation checks 648
+scale-600 exact calls {'filtered': 512, 'normalized': 0}
+scale+600 exact calls {'filtered': 512, 'normalized': 0}
+----------------------------------------------------------------------
+Ran 10 tests in 0.227s
+
+OK
+```
+
+<details><summary>Additional reproducible checks</summary>
+
+The P02 supplemental block below extends the original checker by adding normalized to its arm tuple. Store the fresh scaling output at ../scaling.json first. Run in the pinned project with `PYTHONPATH=. python -B ../extra02.py`.
+
+```python
+for high in (-600,-10,950):
+ for gap in (394,395,396,397):
+  h=math.ldexp(0.5,high)
+  l=math.ldexp(0.5,high-gap)
+  for v in (h,math.nextafter(h,0.),math.nextafter(h,math.inf)):
+   check([(v,0.),(0.,l),(v,l)],'threshold')
+print('extra threshold sign/permutation checks',sum(c for (f,m,p),c in counts.items() if f=='threshold'))
+import json
+fresh=json.load(open('../scaling.json'))
+old=json.load(open('evidence/v3-scaling.json'))
+for key in ('corpus_sha256','scaling_criterion_supported_on_this_run','stress','unsafe_scaling_counterexample'):
+ assert fresh[key]==old[key]
+for k,r in fresh['primary'].items():
+ for name in ('paths','n','exact_calls','oracle_mismatches','first_error'):
+  assert r[name]==old['primary'][k][name]
+for k in ('scale-600','scale+600'):
+ print(k,'exact calls',fresh['primary'][k]['exact_calls'])
+```
+
+</details>
