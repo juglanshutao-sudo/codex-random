@@ -1,0 +1,317 @@
+{
+  "batch_id": "20261201-a27f6d49",
+  "repository": "juglanshutao-sudo/codex-random",
+  "work_branch": "lab/20261201-a27f6d49",
+  "code_and_verification_commit": "29ded8a21801f727c0d97a1f9ab2112cd84c9186",
+  "release_branch": "main",
+  "all_projects_integrated_commit": "99fda350146be80da82146a9ad74183b54d60b74",
+  "observed_main_head": "82a19a1860573beff0f834a396bacd0829ef4429",
+  "observed_work_head": "29ded8a21801f727c0d97a1f9ab2112cd84c9186",
+  "coordination_branch": "lab/coordination",
+  "registration_commit": "89206873700f8e83bcc48e3ae3e3940eda4cb649",
+  "completion_transaction_commit": "0bed803496d8e1e310b903804dc8c63e1d6fb9d7",
+  "observed_coordination_head": "1fea4786d70c0cd171bcce524abe0fb9acb6acf6",
+  "checked_at_utc": "2026-12-02T02:22:29.142461+00:00",
+  "method": "逐项比对从 GitHub 重新取得的默认分支、研发分支、受测归档和整合提交的 Git 树，独立使用 GitHub 内容接口核对 16 个 project.json 的 blob 标识、项目 ID 与评审版本。核对登记完成状态、README、演示、评审、根 README 的索引入口和目录索引条目。",
+  "delivery": "16 directories integrated in main, catalog rebuilt and checked; games run locally as documented",
+  "projects": [
+    {
+      "slot": "P01",
+      "project_id": "20261201-a27f6d49-P01",
+      "title": "回算预算 · Replay Budget",
+      "project_path": "replay-budget--a27f--p01",
+      "project_tree": "8afff7c89685e635b980c46fd68f30e2f96afbc8",
+      "reviewed_source_commit": "585eb0a46e6454ce7cd03f78804deb99889b8c18",
+      "project_metadata_blob": "d924300be4d1217e7a1648b08a01187ff59fed5b",
+      "verified_from_archive": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "coordination_status": "completed",
+      "claim_sequence": 882,
+      "checked_paths": [
+        "replay-budget--a27f--p01/README.md",
+        "replay-budget--a27f--p01/evidence/forecast.png",
+        "replay-budget--a27f--p01/docs/review-reproduce.md",
+        "replay-budget--a27f--p01/docs/review-method.md",
+        "replay-budget--a27f--p01/docs/review-question.md"
+      ],
+      "source_url": "https://github.com/juglanshutao-sudo/codex-random/tree/99fda350146be80da82146a9ad74183b54d60b74/replay-budget--a27f--p01"
+    },
+    {
+      "slot": "P02",
+      "project_id": "20261201-a27f6d49-P02",
+      "title": "段长、合并轮数与写入量",
+      "project_path": "run-formation--a27f--p02",
+      "project_tree": "2acaa9f7710d086a31256fb90e9acb0d88b6e93c",
+      "reviewed_source_commit": "9e5356cc9eba6d2ff60f1d471e1057b964c0bdd5",
+      "project_metadata_blob": "04ea6ac9ce082fa1b74dc1fd65c6f8840f362bb0",
+      "verified_from_archive": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "coordination_status": "completed",
+      "claim_sequence": 883,
+      "checked_paths": [
+        "run-formation--a27f--p02/README.md",
+        "run-formation--a27f--p02/evidence/thresholds.png",
+        "run-formation--a27f--p02/docs/review-question.md",
+        "run-formation--a27f--p02/docs/review-method.md",
+        "run-formation--a27f--p02/docs/review-reproduce.md"
+      ],
+      "source_url": "https://github.com/juglanshutao-sudo/codex-random/tree/99fda350146be80da82146a9ad74183b54d60b74/run-formation--a27f--p02"
+    },
+    {
+      "slot": "P03",
+      "project_id": "20261201-a27f6d49-P03",
+      "title": "阈间 · Monotone Bench",
+      "project_path": "monotone-bench--a27f--p03",
+      "project_tree": "440f385330377e6614ccfa41015244ecea63aebc",
+      "reviewed_source_commit": "08f1da5d6136bcda7ccfad50aeb6bf11b7606db3",
+      "project_metadata_blob": "29c8134d228ff345b68b9c5419321499e4f586c4",
+      "verified_from_archive": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "coordination_status": "completed",
+      "claim_sequence": 884,
+      "checked_paths": [
+        "monotone-bench--a27f--p03/README.md",
+        "monotone-bench--a27f--p03/evidence/registered/study.png",
+        "monotone-bench--a27f--p03/docs/review-question.md",
+        "monotone-bench--a27f--p03/docs/review-method.md",
+        "monotone-bench--a27f--p03/docs/review-reproduce.md"
+      ],
+      "source_url": "https://github.com/juglanshutao-sudo/codex-random/tree/99fda350146be80da82146a9ad74183b54d60b74/monotone-bench--a27f--p03"
+    },
+    {
+      "slot": "P04",
+      "project_id": "20261201-a27f6d49-P04",
+      "title": "Spill Order · 表达式寄存器实验台",
+      "project_path": "spill-order--a27f--p04",
+      "project_tree": "14f24707c0064d87bb5106ea54e29df28c32d31a",
+      "reviewed_source_commit": "98850344efa3e2058fd8d725807781fcbe4be3d1",
+      "project_metadata_blob": "b148ebedbcbabeff395bdce1093a51977217867e",
+      "verified_from_archive": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "coordination_status": "completed",
+      "claim_sequence": 885,
+      "checked_paths": [
+        "spill-order--a27f--p04/README.md",
+        "spill-order--a27f--p04/evidence/demo.txt",
+        "spill-order--a27f--p04/docs/review-method.md",
+        "spill-order--a27f--p04/docs/review-question.md",
+        "spill-order--a27f--p04/docs/review-reproduce.md"
+      ],
+      "source_url": "https://github.com/juglanshutao-sudo/codex-random/tree/99fda350146be80da82146a9ad74183b54d60b74/spill-order--a27f--p04"
+    },
+    {
+      "slot": "P05",
+      "project_id": "20261201-a27f6d49-P05",
+      "title": "Hex Strata · 固件档案地址核对",
+      "project_path": "hex-strata--a27f--p05",
+      "project_tree": "e1cb880e44593f949e255dce113845c94c1bfd40",
+      "reviewed_source_commit": "b0e2dd3bcdcfff0eba239988f43406ce549036c5",
+      "project_metadata_blob": "8531ebc45fa9616ce0b1284eebefd801d6b92512",
+      "verified_from_archive": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "coordination_status": "completed",
+      "claim_sequence": 886,
+      "checked_paths": [
+        "hex-strata--a27f--p05/README.md",
+        "hex-strata--a27f--p05/evidence/v1-demo.txt",
+        "hex-strata--a27f--p05/docs/review.md"
+      ],
+      "source_url": "https://github.com/juglanshutao-sudo/codex-random/tree/99fda350146be80da82146a9ad74183b54d60b74/hex-strata--a27f--p05"
+    },
+    {
+      "slot": "P06",
+      "project_id": "20261201-a27f6d49-P06",
+      "title": "ILBM Plate · 位平面复原台",
+      "project_path": "ilbm-plate--a27f--p06",
+      "project_tree": "a472a6e601afff8fd379d01938d2566b0dd2fd08",
+      "reviewed_source_commit": "aca56b845f9497d8da14cea39b9825ec130d4356",
+      "project_metadata_blob": "485e35d17120d6c8f58a2f6f7002a423ebc15811",
+      "verified_from_archive": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "coordination_status": "completed",
+      "claim_sequence": 887,
+      "checked_paths": [
+        "ilbm-plate--a27f--p06/README.md",
+        "ilbm-plate--a27f--p06/evidence/headland-proof.png",
+        "ilbm-plate--a27f--p06/docs/review.md"
+      ],
+      "source_url": "https://github.com/juglanshutao-sudo/codex-random/tree/99fda350146be80da82146a9ad74183b54d60b74/ilbm-plate--a27f--p06"
+    },
+    {
+      "slot": "P07",
+      "project_id": "20261201-a27f6d49-P07",
+      "title": "Tempo Inverse · 给 MIDI 时间线定位",
+      "project_path": "tempo-inverse--a27f--p07",
+      "project_tree": "b94fbd024946838cd165a541fd76d9cbed225645",
+      "reviewed_source_commit": "7f29e873a808f40d3b08a3003e8e92ec4f553ccd",
+      "project_metadata_blob": "305bf08b41042ef5035bb3c1e25e4c7532a98db6",
+      "verified_from_archive": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "coordination_status": "completed",
+      "claim_sequence": 888,
+      "checked_paths": [
+        "tempo-inverse--a27f--p07/README.md",
+        "tempo-inverse--a27f--p07/evidence/bounds.txt",
+        "tempo-inverse--a27f--p07/docs/review.md"
+      ],
+      "source_url": "https://github.com/juglanshutao-sudo/codex-random/tree/99fda350146be80da82146a9ad74183b54d60b74/tempo-inverse--a27f--p07"
+    },
+    {
+      "slot": "P08",
+      "project_id": "20261201-a27f6d49-P08",
+      "title": "DXF Arcbook · 多段线圆弧账本",
+      "project_path": "dxf-arcbook--a27f--p08",
+      "project_tree": "8eb239f4fa3a619b837b8de5387428a5ec1b70ed",
+      "reviewed_source_commit": "91d4fd6502cdc7682cd1cfbf61f183df5ac83cb0",
+      "project_metadata_blob": "373f96c37ae2b01d7679fd54f0002dd7069342af",
+      "verified_from_archive": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "coordination_status": "completed",
+      "claim_sequence": 889,
+      "checked_paths": [
+        "dxf-arcbook--a27f--p08/README.md",
+        "dxf-arcbook--a27f--p08/evidence/workshop.png",
+        "dxf-arcbook--a27f--p08/docs/review.md"
+      ],
+      "source_url": "https://github.com/juglanshutao-sudo/codex-random/tree/99fda350146be80da82146a9ad74183b54d60b74/dxf-arcbook--a27f--p08"
+    },
+    {
+      "slot": "P09",
+      "project_id": "20261201-a27f6d49-P09",
+      "title": "码头换班 · Dockshift",
+      "project_path": "dockshift--a27f--p09",
+      "project_tree": "73988e06746c834378b359299422545b4c7dd648",
+      "reviewed_source_commit": "75163167b5c33a4024443fc23ebd6021e6f56a99",
+      "project_metadata_blob": "e89b400a41dead2b145cf94791136f5450810687",
+      "verified_from_archive": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "coordination_status": "completed",
+      "claim_sequence": 890,
+      "checked_paths": [
+        "dockshift--a27f--p09/README.md",
+        "dockshift--a27f--p09/examples/two-bills.webm",
+        "dockshift--a27f--p09/docs/review-play.md",
+        "dockshift--a27f--p09/docs/review-visual.md"
+      ],
+      "source_url": "https://github.com/juglanshutao-sudo/codex-random/tree/99fda350146be80da82146a9ad74183b54d60b74/dockshift--a27f--p09"
+    },
+    {
+      "slot": "P10",
+      "project_id": "20261201-a27f6d49-P10",
+      "title": "Refrain Press · 回声排印所",
+      "project_path": "refrain-press--a27f--p10",
+      "project_tree": "765ac818d90825e291cd716e216337a92aa724b9",
+      "reviewed_source_commit": "cebfe216469171e4ea0b763d49ad42e722d74a4a",
+      "project_metadata_blob": "e890119d657280f9704f7d4e5781f82587898233",
+      "verified_from_archive": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "coordination_status": "completed",
+      "claim_sequence": 891,
+      "checked_paths": [
+        "refrain-press--a27f--p10/README.md",
+        "refrain-press--a27f--p10/examples/supper.pdf",
+        "refrain-press--a27f--p10/docs/review.md",
+        "refrain-press--a27f--p10/docs/reader-two.md"
+      ],
+      "source_url": "https://github.com/juglanshutao-sudo/codex-random/tree/99fda350146be80da82146a9ad74183b54d60b74/refrain-press--a27f--p10"
+    },
+    {
+      "slot": "P11",
+      "project_id": "20261201-a27f6d49-P11",
+      "title": "Decay Room · 宽带脉冲响应衰减分析",
+      "project_path": "decay-room--a27f--p11",
+      "project_tree": "69e5d888461bd2cba0a872433edd188cbbcb929a",
+      "reviewed_source_commit": "11549167759de7651167649ff8020d3b8ec7aab4",
+      "project_metadata_blob": "3a3e24c19a592256fce481989925839a9611b3c2",
+      "verified_from_archive": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "coordination_status": "completed",
+      "claim_sequence": 892,
+      "checked_paths": [
+        "decay-room--a27f--p11/README.md",
+        "decay-room--a27f--p11/evidence/noisy.png",
+        "decay-room--a27f--p11/docs/review.md"
+      ],
+      "source_url": "https://github.com/juglanshutao-sudo/codex-random/tree/99fda350146be80da82146a9ad74183b54d60b74/decay-room--a27f--p11"
+    },
+    {
+      "slot": "P12",
+      "project_id": "20261201-a27f6d49-P12",
+      "title": "Stack Scope · 尺寸链公差研究台",
+      "project_path": "stack-scope--a27f--p12",
+      "project_tree": "5391618085fc80c85bbbfd6e56b50d21899fb5b6",
+      "reviewed_source_commit": "75163167b5c33a4024443fc23ebd6021e6f56a99",
+      "project_metadata_blob": "b134939ad0e6e1bab9d1e01acd97974265195c60",
+      "verified_from_archive": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "coordination_status": "completed",
+      "claim_sequence": 893,
+      "checked_paths": [
+        "stack-scope--a27f--p12/README.md",
+        "stack-scope--a27f--p12/evidence/v3-study.txt",
+        "stack-scope--a27f--p12/docs/review.md"
+      ],
+      "source_url": "https://github.com/juglanshutao-sudo/codex-random/tree/99fda350146be80da82146a9ad74183b54d60b74/stack-scope--a27f--p12"
+    },
+    {
+      "slot": "P13",
+      "project_id": "20261201-a27f6d49-P13",
+      "title": "Blade Ledger · 基刃账本",
+      "project_path": "blade-ledger--a27f--p13",
+      "project_tree": "94ff77fcf3bb7864e2afb6f7f66a5dc323ded2bc",
+      "reviewed_source_commit": "585eb0a46e6454ce7cd03f78804deb99889b8c18",
+      "project_metadata_blob": "7ade721f3f2f188d0fabbbbbce6e3f063db035e3",
+      "verified_from_archive": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "coordination_status": "completed",
+      "claim_sequence": 894,
+      "checked_paths": [
+        "blade-ledger--a27f--p13/README.md",
+        "blade-ledger--a27f--p13/evidence/light-ray.txt",
+        "blade-ledger--a27f--p13/docs/review.md"
+      ],
+      "source_url": "https://github.com/juglanshutao-sudo/codex-random/tree/99fda350146be80da82146a9ad74183b54d60b74/blade-ledger--a27f--p13"
+    },
+    {
+      "slot": "P14",
+      "project_id": "20261201-a27f6d49-P14",
+      "title": "末班邮路 · Last Post",
+      "project_path": "last-post--a27f--p14",
+      "project_tree": "39ea4dea3bd980aacedebcaa14d4782afbde5500",
+      "reviewed_source_commit": "1f79fbd2d9d7411f885634d035616e3d52017d1e",
+      "project_metadata_blob": "546565c0c1d963ea3a61b88b47419f6dd3d2b891",
+      "verified_from_archive": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "coordination_status": "completed",
+      "claim_sequence": 895,
+      "checked_paths": [
+        "last-post--a27f--p14/README.md",
+        "last-post--a27f--p14/examples/night-shift.webm",
+        "last-post--a27f--p14/docs/review.md"
+      ],
+      "source_url": "https://github.com/juglanshutao-sudo/codex-random/tree/99fda350146be80da82146a9ad74183b54d60b74/last-post--a27f--p14"
+    },
+    {
+      "slot": "P15",
+      "project_id": "20261201-a27f6d49-P15",
+      "title": "Thin Witness · 笔画细化见证",
+      "project_path": "thin-witness--a27f--p15",
+      "project_tree": "c631c957ab8f18ac43d16db2925bf5526ff64a78",
+      "reviewed_source_commit": "1350308e977c7a687d04744793d352d0889a8306",
+      "project_metadata_blob": "41362bccff7566399a1fe8e809c8322e8544da87",
+      "verified_from_archive": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "coordination_status": "completed",
+      "claim_sequence": 896,
+      "checked_paths": [
+        "thin-witness--a27f--p15/README.md",
+        "thin-witness--a27f--p15/evidence/typeproof.png",
+        "thin-witness--a27f--p15/docs/review.md"
+      ],
+      "source_url": "https://github.com/juglanshutao-sudo/codex-random/tree/99fda350146be80da82146a9ad74183b54d60b74/thin-witness--a27f--p15"
+    },
+    {
+      "slot": "P16",
+      "project_id": "20261201-a27f6d49-P16",
+      "title": "Life Orbit · 生命游戏轨道判别器",
+      "project_path": "life-orbit--a27f--p16",
+      "project_tree": "2d927a4bb8a5e605f66dcf1aae143d27d15972b7",
+      "reviewed_source_commit": "f691f7941301666775005e07fd9e1546cc0ba3ba",
+      "project_metadata_blob": "24751edd43f9606b62208f662457460fd681360c",
+      "verified_from_archive": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "coordination_status": "completed",
+      "claim_sequence": 897,
+      "checked_paths": [
+        "life-orbit--a27f--p16/README.md",
+        "life-orbit--a27f--p16/evidence/demo.txt",
+        "life-orbit--a27f--p16/docs/review.md"
+      ],
+      "source_url": "https://github.com/juglanshutao-sudo/codex-random/tree/99fda350146be80da82146a9ad74183b54d60b74/life-orbit--a27f--p16"
+    }
+  ]
+}

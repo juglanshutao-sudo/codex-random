@@ -1,0 +1,20 @@
+{
+  "title": "After the threshold",
+  "tonic": 62, "scale": [0,2,3,5,7,8,10], "triad": [0,3,7],
+  "tempo": 84,
+  "motifs": {
+    "threshold": [[0,1],[1,"1/2"],[2,"1/2"],[1,1],[null,1],[0,2],[-1,1],[0,1]],
+    "spire": [[0,"1/2"],[1,"1/2"],[2,1],[3,"1/2"],[4,"1/2"],[5,1],[4,1],[3,1],[2,2]]
+  },
+  "voices": [
+    {"name":"Melody","program":11,"velocity":82},
+    {"name":"Bronze","program":10,"velocity":60,"positions":[-1,-1,1,-2],"range":[40,84]},
+    {"name":"Glass","program":8,"velocity":48,"positions":[2,2,1],"range":[48,96]}
+  ],
+  "sections": [
+    {"name":"Door","motif":"threshold"},
+    {"name":"Ascent","motif":"spire","shift":2},
+    {"name":"Reflection","motif":"spire","invert":true,"retrograde":true,"shift":2},
+    {"name":"Return","motif":"threshold","retrograde":true}
+  ]
+}

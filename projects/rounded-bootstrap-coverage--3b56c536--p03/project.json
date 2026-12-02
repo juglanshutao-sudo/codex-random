@@ -7,7 +7,7 @@
   "category": "F",
   "mechanism": "Exact odd-sample bootstrap and sign ranks across paired normal samples quantized on shifted grids",
   "summary": "In the specified n=51, width=2, offset=0.4 normal cell, raw percentile coverage of the latent median exceeded rounded coverage by 86.7 percentage points across 1,000 paired samples.",
-  "status": "review_pending",
+  "status": "已完成",
   "version": "V3",
   "entry": "README.md",
   "evidence": [
@@ -23,5 +23,18 @@
     "python",
     "-B",
     "verify.py"
-  ]
+  ],
+  "verified_commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "review": "reviews/README.md",
+  "reviews": [
+    "reviews/research_literature/report.md",
+    "reviews/research_literature/retest-715604eb.md",
+    "reviews/research_methods/review-927b8bdf.md",
+    "reviews/research_methods/retest-1d6b5d7b.md",
+    "reviews/research_reproduction/report.md",
+    "reviews/research_reproduction/retest-715604eb.md"
+  ],
+  "demo": "evidence/coverage.png",
+  "run": "README.md",
+  "core_mechanism": "用秩统计量和离散化后的总体概率，区分仪器中位数与潜在中位数。"
 }

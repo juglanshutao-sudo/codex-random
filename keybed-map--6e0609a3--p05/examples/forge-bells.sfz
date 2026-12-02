@@ -1,0 +1,24 @@
+// Forge Bells. Original two-register instrument with a missing attack at D4.
+// Built-in oscillators keep this playable mapping self-contained.
+<global> ampeg_attack=0.002 ampeg_release=0.38
+<master> lokey=C4 hikey=B4
+<group> hivel=71
+<region> lokey=C4 hikey=C#4 sample=*sine
+<region> lokey=D4 hikey=B4 sample=*sine
+<group> lovel=72
+<region> lokey=C4 hikey=C#4 sample=*triangle
+<region> lokey=D#4 hikey=B4 sample=*triangle
+// A deliberate extra overtone on strong strikes at F4–A4.
+<group> lokey=F4 hikey=A4 lovel=100 volume=-15 transpose=12
+<region> sample=*sine
+// Two alternate attacks for the upper octave.
+<master> lokey=C5 hikey=B5
+<group> seq_length=2
+<region> seq_position=1 sample=*triangle
+<region> seq_position=2 sample=*sine
+// Optional pedal resonance.
+<group> locc64=64 volume=-18
+<region> sample=*sine
+// Release regions use the original attack velocity.
+<global> trigger=release ampeg_release=0.07
+<region> lokey=C4 hikey=B5 sample=*noise volume=-32

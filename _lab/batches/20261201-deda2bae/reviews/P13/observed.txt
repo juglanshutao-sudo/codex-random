@@ -1,0 +1,5 @@
+preview {'conflicts': [{'start': 0, 'stop': 2, 'base': [0, 1], 'left': [8, 8], 'right': [5, 6]}, {'start': 4, 'stop': 5, 'base': [4], 'left': [8], 'right': [7]}], 'visits': 9, 'identity_decided_cells': 1}
+batch rollback {'error': 'supply one integer for each conflicting index', 'conflicts': [{'start': 0, 'stop': 2, 'base': [0, 1], 'left': [8, 8], 'right': [5, 6]}, {'start': 4, 'stop': 5, 'base': [4], 'left': [8], 'right': [7]}]} remaining O,A,B
+base A merged [5, 6, 2, 9, 7]
+base B merged [8, 8, 2, 9, 8]
+new DB replay 7 versions and all parent edges agree

@@ -7,7 +7,7 @@
   "category": "C",
   "mechanism": "Exact signed subset sums and componentwise exclusive maximum-cardinality allocation with bounded alternate-witness searches",
   "summary": "Offline reconciliation CLI finds forced or ambiguous posting groups, exports competing component witnesses, discloses incomplete proofs, and replays source-checked lock decisions.",
-  "status": "review_pending",
+  "status": "已完成",
   "version": "V3",
   "entry": "batch_balance.py",
   "verify_argv": [
@@ -29,5 +29,14 @@
     "evidence/witness-replay/review.json",
     "reviews/review_tools/report.md"
   ],
-  "environment": "CPython 3.12.14, standard library only"
+  "environment": "CPython 3.12.14, standard library only",
+  "verified_commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "review": "reviews/README.md",
+  "reviews": [
+    "reviews/review_tools/report.md",
+    "reviews/review_tools/retest-ee2827f4.md"
+  ],
+  "demo": "evidence/witness-decision/receipt.json",
+  "run": "README.md",
+  "core_mechanism": "求一笔到账与多笔明细的最优分配，保留歧义并导出可验证的人工锁定。"
 }

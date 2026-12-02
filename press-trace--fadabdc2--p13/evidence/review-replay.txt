@@ -1,0 +1,10 @@
+The exchange · 2 map(s) + 4 call sheet(s) · 1 pair-transition alert(s) · /tmp/p13-replay-verified-02/original {"count": 3.5, "positions_m": {"Ada": [3.5, 2.0], "Bo": [3.5, 2.0], "Cy": [2.0, 5.0], "Dee": [6.0, 5.0]}}
+{'pair': ['Ada', 'Bo'], 'count': 3.5, 'exact_count': '7/2', 'distance_m': 0.0, 'exact_squared_m': '0', 'positions_m': [[3.5, 2.0], [3.5, 2.0]], 'below': True}
+The exchange · 2 map(s) + 4 call sheet(s) · 0 pair-transition alert(s) · /tmp/p13-replay-verified-02/repair {"count": 3.5, "positions_m": {"Ada": [3.5, 3.5], "Bo": [3.5, 2.0], "Cy": [2.0, 5.0], "Dee": [6.0, 5.0]}}
+{'pair': ['Ada', 'Bo'], 'count': 3.293577981651376, 'exact_count': '359/109', 'distance_m': 1.436739427831727, 'exact_squared_m': '225/109', 'positions_m': [[3.293577981651376, 3.376146788990826], [3.706422018348624, 2.0]], 'below': False}
+waypoint-2 6f7cb62a92de3bc4427689127ef415425cd3dc4ab376e17b1eb269dcea054b88 ['COUNTS  0 — 8']
+waypoint-6 f816a12657c2f153673383e64e7819d3886c72851e7c9da0f35aba24afa6912f ['COUNTS  0 — 8']
+identical plates for counts 2 and 6: False
+at count two waypoint-2 {"count": 2.0, "positions_m": {"A": [2.0, 4.0], "B": [7.0, 5.0], "C": [7.0, 5.0]}}
+at count two waypoint-6 {"count": 2.0, "positions_m": {"A": [0.6666666666666666, 2.6666666666666665], "B": [7.0, 5.0], "C": [7.0, 5.0]}}
+large-count 22d82a912ac2866a1e23058f269b2d10f3788735ca81bea4ddd6cb9c67dd436a ['COUNTS  100000 — 100001']

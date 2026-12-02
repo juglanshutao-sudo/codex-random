@@ -1,0 +1,5 @@
+{"python": "3.12.14", "machine": "x86_64"}
+{"case": "separated gap factor 1", "rectangles": 4096, "bands": 4096, "output_spans": 4096, "area": 24576, "perimeter": 40960, "milliseconds": [13.057, 12.889, 15.973, 12.815, 15.99], "median_ms": 13.057}
+{"case": "separated gap factor 1000000000000000000000000000000000000000000000000000000000000", "rectangles": 4096, "bands": 4096, "output_spans": 4096, "area": 24576, "perimeter": 40960, "milliseconds": [14.001, 13.699, 16.975, 18.162, 21.302], "median_ms": 16.975}
+{"case": "nested redundant events", "rectangles": 300, "bands": 1, "output_spans": 1, "area": 1440000, "perimeter": 4800, "milliseconds": [10.051, 9.991, 13.638, 16.062, 14.052], "median_ms": 13.638}
+{"case": "nested redundant events", "rectangles": 600, "bands": 1, "output_spans": 1, "area": 5760000, "perimeter": 9600, "milliseconds": [48.311, 43.018, 45.585, 41.623, 42.739], "median_ms": 43.018}

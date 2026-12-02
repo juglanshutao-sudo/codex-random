@@ -1,0 +1,416 @@
+{
+  "P01": {
+    "tested_commit": "f1025c9dcbe6d269b33a9c89f20b5cb7b0676840",
+    "project_id": "20261201-e903cee0-P01",
+    "project_directory": "bloom-orchard--e903cee0--p01",
+    "env": "Linux x86_64, clean standalone git archive",
+    "checks": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "returncode": 0,
+        "output": "test_bitmap_and_set_of_positions_agree (test_orchard.OrchardTests.test_bitmap_and_set_of_positions_agree) ... ok\ntest_conditional_model_and_degenerate_filters (test_orchard.OrchardTests.test_conditional_model_and_degenerate_filters) ... ok\ntest_invalid_geometry (test_orchard.OrchardTests.test_invalid_geometry) ... ok\ntest_uniform_and_unequal_routing_against_enumeration (test_orchard.OrchardTests.test_uniform_and_unequal_routing_against_enumeration) ... ok\ntest_single_salt_run_is_exploratory (test_protocol.ProtocolReporting.test_single_salt_run_is_exploratory) ... ok\ntest_traffic_endpoints_with_fixed_hash_partition (test_protocol.ProtocolReporting.test_traffic_endpoints_with_fixed_hash_partition) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.140s\n\nOK"
+      }
+    ]
+  },
+  "P02": {
+    "tested_commit": "ac97e622418c455081181276d1b2dbaabb4832e6",
+    "project_id": "20261201-e903cee0-P02",
+    "project_directory": "impact-almanac--e903cee0--p02",
+    "env": "Linux x86_64, clean standalone git archive",
+    "checks": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "returncode": 0,
+        "output": "test_elastic_control_and_tail_semantics (test_almanac.ImpactTests.test_elastic_control_and_tail_semantics) ... ok\ntest_first_projected_energy_matches_grid_delay (test_almanac.ImpactTests.test_first_projected_energy_matches_grid_delay) ... ok\ntest_hand_computed_dyadic_impacts (test_almanac.ImpactTests.test_hand_computed_dyadic_impacts) ... ok\ntest_invalid_parameters (test_almanac.ImpactTests.test_invalid_parameters) ... ok\ntest_no_duplicate_impacts_for_inelastic_drop (test_almanac.ImpactTests.test_no_duplicate_impacts_for_inelastic_drop) ... ok\ntest_preregistered_audit_rejects_tampered_time (test_almanac.ImpactTests.test_preregistered_audit_rejects_tampered_time) ... ok\ntest_scale_similarity (test_almanac.ImpactTests.test_scale_similarity) ... ok\ntest_decimal_alignment_sensitivity (test_almanac.ReviewRegressions.test_decimal_alignment_sensitivity) ... ok\ntest_extreme_gravity (test_almanac.ReviewRegressions.test_extreme_gravity) ... ok\ntest_grid_coverage_is_exact (test_almanac.ReviewRegressions.test_grid_coverage_is_exact) ... ok\ntest_held_out_work_loss_budget (test_almanac.ReviewRegressions.test_held_out_work_loss_budget) ... ok\ntest_range_diagnostic_through_cli (test_almanac.ReviewRegressions.test_range_diagnostic_through_cli) ... ok\ntest_cli_delayed_peak_and_horizon (test_apex.ReboundApexTests.test_cli_delayed_peak_and_horizon) ... ok\ntest_extreme_gravity_and_tiny_restitution (test_apex.ReboundApexTests.test_extreme_gravity_and_tiny_restitution) ... ok\ntest_no_bounce_no_peak (test_apex.ReboundApexTests.test_no_bounce_no_peak) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.221s\n\nOK"
+      }
+    ]
+  },
+  "P03": {
+    "tested_commit": "0db69b84578e59b91fcb5dc0ddfa30d21ba6650d",
+    "project_id": "20261201-e903cee0-P03",
+    "project_directory": "lantern-survival--e903cee0--p03",
+    "env": "Linux x86_64, clean standalone git archive",
+    "checks": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        "returncode": 0,
+        "output": "test_extrema_against_all_compatible_small_cohorts (test_identification.CohortBounds.test_extrema_against_all_compatible_small_cohorts) ... ok\ntest_reobserve_witnesses (test_identification.CohortBounds.test_reobserve_witnesses) ... ok\ntest_unsupported_km_has_informative_bounds (test_identification.CohortBounds.test_unsupported_km_has_informative_bounds) ... ok\ntest_equal_retention_and_standardization (test_population.OracleChecks.test_equal_retention_and_standardization) ... ok\ntest_pairing_uses_seed_identity_and_available_pairs (test_population.OracleChecks.test_pairing_uses_seed_identity_and_available_pairs) ... ok\ntest_complete_information_identity (test_survival.SurvivalChecks.test_complete_information_identity) ... ok\ntest_geometric_truth_by_tail_sum (test_survival.SurvivalChecks.test_geometric_truth_by_tail_sum) ... ok\ntest_hand_integral_and_tie_order (test_survival.SurvivalChecks.test_hand_integral_and_tie_order) ... ok\ntest_input_validation (test_survival.SurvivalChecks.test_input_validation) ... ok\ntest_unsupported_and_extinct_tails (test_survival.SurvivalChecks.test_unsupported_and_extinct_tails) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.004s\n\nOK"
+      }
+    ]
+  },
+  "P04": {
+    "tested_commit": "dae8d2920fe9709610715cb513b285f793afae85",
+    "project_id": "20261201-e903cee0-P04",
+    "project_directory": "curve-budget--e903cee0--p04",
+    "env": "Linux x86_64, clean standalone git archive",
+    "checks": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "returncode": 0,
+        "output": "test_camera_uses_original_axes (test_curve.CurveTests.test_camera_uses_original_axes) ... ok\ntest_csv_cli (test_curve.CurveTests.test_csv_cli) ... ok\ntest_every_budget_has_ordered_original_endpoints (test_curve.CurveTests.test_every_budget_has_ordered_original_endpoints) ... ok\ntest_extrema_plateaus_and_opposite_signs (test_curve.CurveTests.test_extrema_plateaus_and_opposite_signs) ... ok\ntest_impulse_probe (test_curve.CurveTests.test_impulse_probe) ... ok\ntest_nonuniform_time_interpolation (test_curve.CurveTests.test_nonuniform_time_interpolation) ... ok\ntest_three_vertex_lttb_uses_time_geometry (test_curve.CurveTests.test_three_vertex_lttb_uses_time_geometry) ... ok\ntest_validation (test_curve.CurveTests.test_validation) ... ok\ntest_large_residual_norm (test_range.SignalRange.test_large_residual_norm) ... ok\ntest_residual_between_opposite_large_endpoints (test_range.SignalRange.test_residual_between_opposite_large_endpoints) ... ok\ntest_unit_residual_next_to_outlier_survives_cli (test_range.SignalRange.test_unit_residual_next_to_outlier_survives_cli) ... ok\ntest_complete_factorial_design (test_study.StudyTests.test_complete_factorial_design) ... ok\ntest_each_evaluation_is_paired (test_study.StudyTests.test_each_evaluation_is_paired) ... ok\ntest_pulse_labels_match_peaks (test_study.StudyTests.test_pulse_labels_match_peaks) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.183s\n\nOK"
+      }
+    ]
+  },
+  "P05": {
+    "tested_commit": "b96719ee9140efd4406131c9eba328ba7aa95097",
+    "project_id": "20261201-e903cee0-P05",
+    "project_directory": "bell-orchard--e903cee0--p05",
+    "env": "Linux x86_64, clean standalone git archive",
+    "checks": [
+      {
+        "command": [
+          "node",
+          "tests/engine.test.mjs"
+        ],
+        "returncode": 0,
+        "output": "5 beats: 70 legal schedules, 70 target scores exhaustively matched.\n6 beats: 218 legal schedules, 218 target scores exhaustively matched.\n7 beats: 688 legal schedules, 688 target scores exhaustively matched.\nSix groves solved by exact hints. Wrong placement, correction and unison multiplicity verified."
+      },
+      {
+        "command": [
+          "node",
+          "tests/wild.test.mjs"
+        ],
+        "returncode": 0,
+        "output": "513 reproducible seeds generated; 416 distinct target scores in sample; 7, 8, 9, 10 beats all present. Exact solutions, instrument mix, doubled notes, invalid seeds and frozen seed-412 score passed.\n7 beats, seed 7: independent full-schedule enumeration checked 688 legal schedules and matched the exact solver.\n8 beats, seed 12: independent full-schedule enumeration checked 2153 legal schedules and matched the exact solver.\n9 beats, seed 1: independent full-schedule enumeration checked 6730 legal schedules and matched the exact solver.\n10 beats, seed 4: independent full-schedule enumeration checked 21083 legal schedules and matched the exact solver."
+      }
+    ]
+  },
+  "P06": {
+    "tested_commit": "549d56c27f5a42fcba3aae22b864a3138e7f7ed9",
+    "project_id": "20261201-e903cee0-P06",
+    "project_directory": "reed-atlas--e903cee0--p06",
+    "env": "Linux x86_64, clean standalone git archive",
+    "checks": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "returncode": 0,
+        "output": "test_accidental_propagates_and_resets (test_cli.Workflow.test_accidental_propagates_and_resets) ... ok\ntest_bad_recipe_has_clean_error (test_cli.Workflow.test_bad_recipe_has_clean_error) ... ok\ntest_dotted_quarter_tempo_and_trailing_rest (test_cli.Workflow.test_dotted_quarter_tempo_and_trailing_rest) ... ok\ntest_errors_located_no_partial_bundle (test_cli.Workflow.test_errors_located_no_partial_bundle) ... ok\ntest_existing_bundle_is_preserved (test_cli.Workflow.test_existing_bundle_is_preserved) ... ok\ntest_invalid_exercise_does_not_publish (test_cli.Workflow.test_invalid_exercise_does_not_publish) ... ok\ntest_long_tune_pagination (test_cli.Workflow.test_long_tune_pagination) ... ok\ntest_pickup_alignment_and_extracted_pickup (test_cli.Workflow.test_pickup_alignment_and_extracted_pickup) ... ok\ntest_pickup_with_complement_and_default_unit (test_cli.Workflow.test_pickup_with_complement_and_default_unit) ... ok\ntest_practice_repeats_midi_keeps_original_print_numbers (test_cli.Workflow.test_practice_repeats_midi_keeps_original_print_numbers) ... ok\ntest_pulse_ruler_locates_dotted_eighth_and_sixteenth (test_cli.Workflow.test_pulse_ruler_locates_dotted_eighth_and_sixteenth) ... ok\ntest_timing_pitch_rest_and_svg (test_cli.Workflow.test_timing_pitch_rest_and_svg) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 1.640s\n\nOK"
+      }
+    ]
+  },
+  "P09": {
+    "tested_commit": "65137352f5b230c072622f7de6c7207a1030638a",
+    "project_id": "20261201-e903cee0-P09",
+    "project_directory": "lumen-rake--e903cee0--p09",
+    "env": "Linux x86_64, clean standalone git archive",
+    "checks": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "returncode": 0,
+        "output": "test_explicit_closure_and_pole_spread (test_coverage.CoverageAndCones.test_explicit_closure_and_pole_spread) ... ok\ntest_uniform_cone_angle (test_coverage.CoverageAndCones.test_uniform_cone_angle) ... ok\ntest_cli_recovery_and_saved_json (test_lumen_rake.Integrals.test_cli_recovery_and_saved_json) ... ok\ntest_cropped_hemisphere_and_crossing_zones (test_lumen_rake.Integrals.test_cropped_hemisphere_and_crossing_zones) ... ok\ntest_isotropic_total_and_caps (test_lumen_rake.Integrals.test_isotropic_total_and_caps) ... ok\ntest_legacy_shifted_half_and_open_periodic_seam (test_lumen_rake.Integrals.test_legacy_shifted_half_and_open_periodic_seam) ... ok\ntest_linear_theta_field_has_known_first_moment (test_lumen_rake.Integrals.test_linear_theta_field_has_known_first_moment) ... ok\ntest_malformed_inputs (test_lumen_rake.Integrals.test_malformed_inputs) ... ok\ntest_metadata_factors_and_editions (test_lumen_rake.Integrals.test_metadata_factors_and_editions) ... ok\ntest_nonuniform_symmetry_encodings_match_expanded_circle (test_lumen_rake.Integrals.test_nonuniform_symmetry_encodings_match_expanded_circle) ... ok\ntest_zero_web (test_lumen_rake.Integrals.test_zero_web) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.137s\n\nOK"
+      },
+      {
+        "command": [
+          "python",
+          "checks/v0.py"
+        ],
+        "returncode": 0,
+        "output": "{\n  \"constant_cd\": 100,\n  \"zones\": [\n    {\n      \"from_deg\": 0,\n      \"to_deg\": 7,\n      \"lumens\": 4.683391048919039\n    },\n    {\n      \"from_deg\": 7,\n      \"to_deg\": 30,\n      \"lumens\": 79.49533039877421\n    },\n    {\n      \"from_deg\": 30,\n      \"to_deg\": 74,\n      \"lumens\": 370.95175085234524\n    },\n    {\n      \"from_deg\": 74,\n      \"to_deg\": 90,\n      \"lumens\": 173.18805841792005\n    },\n    {\n      \"from_deg\": 90,\n      \"to_deg\": 153,\n      \"lumens\": 559.8359101381507\n    },\n    {\n      \"from_deg\": 153,\n      \"to_deg\": 180,\n      \"lumens\": 68.48262057980811\n    }\n  ],\n  \"total\": 1256.6370614359173,\n  \"oracle\": 1256.6370614359173,\n  \"error_lm\": 0.0\n}"
+      }
+    ]
+  },
+  "P10": {
+    "tested_commit": "0c91bb37f6fedaff4e85867a30f6d465d360d138",
+    "project_id": "20261201-e903cee0-P10",
+    "project_directory": "marc-folio--e903cee0--p10",
+    "env": "Linux x86_64, clean standalone git archive",
+    "checks": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "returncode": 0,
+        "output": "test_bad_leader_utf8_and_framing_offsets (test_folio.FolioTests.test_bad_leader_utf8_and_framing_offsets) ... ok\ntest_damage_and_recovery (test_folio.FolioTests.test_damage_and_recovery) ... ok\ntest_edit_recalculates_geometry (test_folio.FolioTests.test_edit_recalculates_geometry) ... ok\ntest_limits_same_file_and_duplicate_keys (test_folio.FolioTests.test_limits_same_file_and_duplicate_keys) ... ok\ntest_real_and_permuted_storage_roundtrip (test_folio.FolioTests.test_real_and_permuted_storage_roundtrip) ... ok\ntest_schema_controls_and_limits (test_folio.FolioTests.test_schema_controls_and_limits) ... ok\ntest_strict_destination_and_salvage (test_folio.FolioTests.test_strict_destination_and_salvage) ... ok\ntest_terminatorless_damage_diagnostic_stays_in_its_span (test_folio.FolioTests.test_terminatorless_damage_diagnostic_stays_in_its_span) ... ok\ntest_truncation_without_terminator_resyncs (test_folio.FolioTests.test_truncation_without_terminator_resyncs) ... ok\ntest_exact_invalid_component_of_prefixed_record (test_offsets.OffsetTests.test_exact_invalid_component_of_prefixed_record) ... ok\ntest_locate_unicode_continuation_and_directory (test_offsets.OffsetTests.test_locate_unicode_continuation_and_directory) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 2.435s\n\nOK"
+      },
+      {
+        "command": [
+          "python",
+          "demo.py"
+        ],
+        "returncode": 0,
+        "output": "{\n  \"source_sha256\": \"437fced93dfb24a24cbace4a694c47a6de086e6db618cb6e0afcbaede5def3d5\",\n  \"rebuilt_sha256\": \"437fced93dfb24a24cbace4a694c47a6de086e6db618cb6e0afcbaede5def3d5\",\n  \"subjects\": [\n    \"Loneliness.\",\n    \"Self.\",\n    \"Social psychology.\",\n    \"Loneliness.\",\n    \"Social Isolation.\"\n  ],\n  \"edited_heading\": {\n    \"tag\": \"650\",\n    \"indicators\": \" 2\",\n    \"subfields\": [\n      [\n        \"a\",\n        \"Social Isolation.\"\n      ],\n      [\n        \"9\",\n        \"révision locale\"\n      ]\n    ]\n  },\n  \"original_bytes\": 1123,\n  \"edited_bytes\": 1141,\n  \"edited_base\": 349,\n  \"field_after_edited_heading\": {\n    \"tag\": \"730\",\n    \"entry\": 312,\n    \"start\": 1054,\n    \"end\": 1104,\n    \"length\": 50\n  },\n  \"damaged_stream\": [\n    {\n      \"status\": \"ok\",\n      \"start\": 0,\n      \"end\": 1123\n    },\n    {\n      \"status\": \"damaged\",\n      \"start\": 1123,\n      \"end\": 2246,\n      \"code\": \"field_coverage\",\n      \"offset\": 1154,\n      \"message\": \"field ranges overlap or leave a gap\"\n    },\n    {\n      \"status\": \"ok\",\n      \"start\": 2246,\n      \"end\": 3387\n    }\n  ],\n  \"recovered_records\": 2\n}"
+      }
+    ]
+  },
+  "P07": {
+    "tested_commit": "ce2d450d6d231c0f5aefe365b1754bf7212ce18e",
+    "project_id": "20261201-e903cee0-P07",
+    "project_directory": "cue-loom--e903cee0--p07",
+    "env": "Linux x86_64, clean standalone git archive",
+    "checks": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "returncode": 0,
+        "output": "test_bad_maps (test_cue_loom.Timings.test_bad_maps) ... ok\ntest_byte_identity_and_real_edit (test_cue_loom.Timings.test_byte_identity_and_real_edit) ... ok\ntest_collision_counts_against_pair_oracle (test_cue_loom.Timings.test_collision_counts_against_pair_oracle) ... ok\ntest_distinct_slopes_and_constant_tails (test_cue_loom.Timings.test_distinct_slopes_and_constant_tails) ... ok\ntest_half_and_large_exactness (test_cue_loom.Timings.test_half_and_large_exactness) ... ok\ntest_source_structure (test_cue_loom.Timings.test_source_structure) ... ok\ntest_check_cannot_reuse_anchors_or_allow_bad_tolerance (test_cue_loom.Workflow.test_check_cannot_reuse_anchors_or_allow_bad_tolerance) ... ok\ntest_independent_landmarks_with_budget (test_cue_loom.Workflow.test_independent_landmarks_with_budget) ... ok\ntest_negative_and_collapsed_block_export (test_cue_loom.Workflow.test_negative_and_collapsed_block_export) ... ok\ntest_nul_offset_and_repaired_retry (test_cue_loom.Workflow.test_nul_offset_and_repaired_retry) ... ok\ntest_saved_export_reopen_and_no_overwrite (test_cue_loom.Workflow.test_saved_export_reopen_and_no_overwrite) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.629s\n\nOK"
+      }
+    ]
+  },
+  "P08": {
+    "tested_commit": "db9e12bb1c424b41f533c17f55cd80d758e1a4c6",
+    "project_id": "20261201-e903cee0-P08",
+    "project_directory": "axis-cabinet--e903cee0--p08",
+    "env": "Linux x86_64, clean standalone git archive",
+    "checks": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "returncode": 0,
+        "output": "test_avar_unsafe (test_cabinet.CabinetTests.test_avar_unsafe) ... ok\ntest_default_and_duplicate (test_cabinet.CabinetTests.test_default_and_duplicate) ... ok\ntest_design_axis_tag_syntax (test_cabinet.CabinetTests.test_design_axis_tag_syntax) ... ok\ntest_end_to_end (test_cabinet.CabinetTests.test_end_to_end) ... ok\ntest_fvar_bounds_and_names (test_cabinet.CabinetTests.test_fvar_bounds_and_names) ... ok\ntest_identity_and_empty_map (test_cabinet.CabinetTests.test_identity_and_empty_map) ... ok\ntest_name_v1_language_tag (test_cabinet.CabinetTests.test_name_v1_language_tag) ... ok\ntest_nonlinear_and_endpoint (test_cabinet.CabinetTests.test_nonlinear_and_endpoint) ... ok\ntest_optional_postscript (test_cabinet.CabinetTests.test_optional_postscript) ... ok\ntest_truncation_version_ambiguity (test_cabinet.CabinetTests.test_truncation_version_ambiguity) ... ok\ntest_historical_pair (test_releases.ReleaseTests.test_historical_pair) ... ok\ntest_interior_extremum_and_moved_default (test_releases.ReleaseTests.test_interior_extremum_and_moved_default) ... ok\ntest_renames_axis_reordering_and_mismatches (test_releases.ReleaseTests.test_renames_axis_reordering_and_mismatches) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.866s\n\nOK"
+      },
+      {
+        "command": [
+          "python",
+          "tools/oracle.py"
+        ],
+        "returncode": 0,
+        "output": "{\n  \"font\": \"NotoSansArmenian-VF.ttf\",\n  \"sha256\": \"0870908d8318435a5daf1cd280ae15063f990cd9ad60f3e94c734ce9e1ffef71\",\n  \"fonttools\": \"4.61.1\",\n  \"axes\": 2,\n  \"instances\": 9,\n  \"compared_name_records\": 23,\n  \"locations\": 2205,\n  \"axis_values\": 4410,\n  \"max_abs_error\": 0,\n  \"tolerance\": 1e-12\n}"
+      },
+      {
+        "command": [
+          "python",
+          "tools/release_oracle.py"
+        ],
+        "returncode": 0,
+        "output": "{\n  \"fonttools\": \"4.61.1\",\n  \"hashes\": [\n    \"658758b9a091df5b08feac419206c74a06e18d4125b081eecf37d9ea9ad34cc0\",\n    \"0870908d8318435a5daf1cd280ae15063f990cd9ad60f3e94c734ce9e1ffef71\"\n  ],\n  \"releases\": [\n    \"Version 2.005\",\n    \"Version 2.008\"\n  ],\n  \"named_location_counts\": {\n    \"removed\": 27,\n    \"added\": 0,\n    \"relabeled\": 0,\n    \"unchanged\": 9\n  },\n  \"removed_width_values\": [\n    62.5,\n    75.0,\n    87.5\n  ],\n  \"points_checked_per_axis\": 1001,\n  \"maximum_sampled_coordinate_drift\": {\n    \"wdth\": 0,\n    \"wght\": 0\n  }\n}"
+      }
+    ]
+  },
+  "P11": {
+    "tested_commit": "da9ff4a9cde3c75bb62c96c8a96fe0a215ea0ce4",
+    "project_id": "20261201-e903cee0-P11",
+    "project_directory": "cycle-cast--e903cee0--p11",
+    "env": "Linux x86_64, clean standalone git archive",
+    "checks": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "returncode": 0,
+        "output": "test_explicit_gap_and_zero (test_cyclecast.ClockAndModelTests.test_explicit_gap_and_zero) ... ok\ntest_fit_uses_observed_targets_and_reload_is_exact (test_cyclecast.ClockAndModelTests.test_fit_uses_observed_targets_and_reload_is_exact) ... ok\ntest_gap_fills_follow_clock (test_cyclecast.ClockAndModelTests.test_gap_fills_follow_clock) ... ok\ntest_holdout_outcomes_cannot_change_its_predictions (test_cyclecast.ClockAndModelTests.test_holdout_outcomes_cannot_change_its_predictions) ... ok\ntest_offline_cli_workflow_and_real_counts (test_cyclecast.ClockAndModelTests.test_offline_cli_workflow_and_real_counts) ... ok\ntest_recursive_inputs_beyond_one_week (test_cyclecast.ClockAndModelTests.test_recursive_inputs_beyond_one_week) ... ok\ntest_reject_ambiguous_inputs (test_cyclecast.ClockAndModelTests.test_reject_ambiguous_inputs) ... ok\ntest_require_training_history_and_nonoverlap (test_cyclecast.ClockAndModelTests.test_require_training_history_and_nonoverlap) ... ok\ntest_finite_rank_missing_and_nonnegative_lower_bound (test_reliability.IntervalTests.test_finite_rank_missing_and_nonnegative_lower_bound) ... ok\ntest_missing_label_and_inclusive_endpoints (test_reliability.IntervalTests.test_missing_label_and_inclusive_endpoints) ... ok\ntest_test_targets_cannot_influence_frozen_radii_or_own_bounds (test_reliability.IntervalTests.test_test_targets_cannot_influence_frozen_radii_or_own_bounds) ... ok\ntest_fractional_training_row_count_is_rejected (test_reliability.PortableEvidenceTests.test_fractional_training_row_count_is_rejected) ... ok\ntest_numerical_tolerance_preserves_discrete_values (test_reliability.PortableEvidenceTests.test_numerical_tolerance_preserves_discrete_values) ... ok\ntest_output_alias_does_not_overwrite_input (test_reliability.PortableEvidenceTests.test_output_alias_does_not_overwrite_input) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.738s\n\nOK"
+      },
+      {
+        "command": [
+          "python",
+          "verify_evidence.py"
+        ],
+        "returncode": 0,
+        "output": "{\n  \"issued_24h_max_delta\": 4.320099833421409e-12,\n  \"fitted_170h_max_delta\": 6.252776074688882e-12,\n  \"holdout_384_rows_max_delta\": 1.3073986337985843e-11,\n  \"summary_max_delta\": 5.258016244624741e-12,\n  \"absolute_tolerance\": 1e-08,\n  \"relative_tolerance\": 1e-10\n}"
+      }
+    ]
+  },
+  "P12": {
+    "tested_commit": "3b5ed5d0ca9d569cd5a2aa2c1f60143becef26f1",
+    "project_id": "20261201-e903cee0-P12",
+    "project_directory": "fivefold-press--e903cee0--p12",
+    "env": "Linux x86_64, clean standalone git archive",
+    "checks": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        "returncode": 0,
+        "output": "test_crops (test_press.Geometry.test_crops) ... ok\ntest_multiple_crossing (test_press.Geometry.test_multiple_crossing) ... ok\ntest_film_positives (test_press.PrintWorkflow.test_film_positives) ... ok\ntest_ink_and_register_and_failures (test_press.PrintWorkflow.test_ink_and_register_and_failures) ... ok\ntest_locked_editions (test_press.PrintWorkflow.test_locked_editions) ... ok\ntest_shifted_neighbor_reaches_top_edge (test_press.PrintWorkflow.test_shifted_neighbor_reaches_top_edge) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 1.571s\n\nOK"
+      }
+    ]
+  },
+  "P13": {
+    "tested_commit": "48e76c2cc80cef2d61e3942a2a13da22f11c19d4",
+    "project_id": "20261201-e903cee0-P13",
+    "project_directory": "version-cairn--e903cee0--p13",
+    "env": "Linux x86_64, clean standalone git archive",
+    "checks": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "returncode": 0,
+        "output": "test_absent_empty_and_duplicate_roots (test_cairn.Resolution.test_absent_empty_and_duplicate_roots) ... ok\ntest_cli_error_recovery (test_cairn.Resolution.test_cli_error_recovery) ... ok\ntest_core_and_each_single_deletion (test_cairn.Resolution.test_core_and_each_single_deletion) ... ok\ntest_deep_chain (test_cairn.Resolution.test_deep_chain) ... ok\ntest_exact_lock_closure (test_cairn.Resolution.test_exact_lock_closure) ... ok\ntest_exhaustive_two_node_oracle (test_cairn.Resolution.test_exhaustive_two_node_oracle) ... ok\ntest_older_candidate_closes_cycle (test_cairn.Resolution.test_older_candidate_closes_cycle) ... ok\ntest_branching_search_and_legacy_verification (test_diagnosis.Diagnosis.test_branching_search_and_legacy_verification) ... ok\ntest_corrupt_derivation_does_not_certify_conflict (test_diagnosis.Diagnosis.test_corrupt_derivation_does_not_certify_conflict) ... ok\ntest_explain_cli (test_diagnosis.Diagnosis.test_explain_cli) ... ok\ntest_inductive_chain_proof_without_search (test_diagnosis.Diagnosis.test_inductive_chain_proof_without_search) ... ok\ntest_outside_core_cannot_substitute_as_premise (test_diagnosis.Diagnosis.test_outside_core_cannot_substitute_as_premise) ... ok\ntest_three_way_clash_needs_all_three_roots (test_diagnosis.Diagnosis.test_three_way_clash_needs_all_three_roots) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.608s\n\nOK"
+      }
+    ]
+  },
+  "P14": {
+    "tested_commit": "4511f083fcc7d5578144bd65bb64fd0122a97daa",
+    "project_id": "20261201-e903cee0-P14",
+    "project_directory": "linkage-almanac--e903cee0--p14",
+    "env": "Linux x86_64, clean standalone git archive",
+    "checks": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "returncode": 0,
+        "output": "test_invalid_floor_preserves_destination (test_limits.Limits.test_invalid_floor_preserves_destination) ... ok\ntest_lift_windows_from_edge_lengths (test_limits.Limits.test_lift_windows_from_edge_lengths) ... ok\ntest_limit_windows_with_zero_length_interval_and_open_ends (test_limits.Limits.test_limit_windows_with_zero_length_interval_and_open_ends) ... ok\ntest_short_link_cli_regression (test_limits.Limits.test_short_link_cli_regression) ... ok\ntest_windows_for_translated_crank (test_limits.Limits.test_windows_for_translated_crank) ... ok\ntest_invalid_schedule_and_inputs (test_linkage.Command.test_invalid_schedule_and_inputs) ... ok\ntest_public_cli (test_linkage.Command.test_public_cli) ... ok\ntest_both_roots_against_rocker_angle (test_linkage.Geometry.test_both_roots_against_rocker_angle) ... ok\ntest_isolated_pose_and_wholly_infeasible (test_linkage.Geometry.test_isolated_pose_and_wholly_infeasible) ... ok\ntest_parallelogram_smooth_continuation (test_linkage.Geometry.test_parallelogram_smooth_continuation) ... ok\ntest_singulars_and_unsampled_gap (test_linkage.Geometry.test_singulars_and_unsampled_gap) ... ok\ntest_tangency_is_unique_and_scale_independent (test_linkage.Geometry.test_tangency_is_unique_and_scale_independent) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.545s\n\nOK"
+      },
+      {
+        "command": [
+          "python",
+          "checks/probe.py"
+        ],
+        "returncode": 0,
+        "output": "[\n  {\n    \"deg\": 12,\n    \"fixed_error\": 8.881784197001252e-16,\n    \"continued_error\": 8.881784197001252e-16\n  },\n  {\n    \"deg\": 75,\n    \"fixed_error\": 3.3306690738754696e-16,\n    \"continued_error\": 3.3306690738754696e-16\n  },\n  {\n    \"deg\": 156,\n    \"fixed_error\": 1.1102230246251565e-16,\n    \"continued_error\": 1.1102230246251565e-16\n  },\n  {\n    \"deg\": 180,\n    \"fixed_error\": 9.797174393178826e-17,\n    \"continued_error\": 9.797174393178826e-17\n  },\n  {\n    \"deg\": 204,\n    \"fixed_error\": 0.6599718692184858,\n    \"continued_error\": 1.1102230246251565e-16\n  },\n  {\n    \"deg\": 285,\n    \"fixed_error\": 1.9999166456210122,\n    \"continued_error\": 3.3306690738754696e-16\n  },\n  {\n    \"deg\": 348,\n    \"fixed_error\": 0.5491236391953787,\n    \"continued_error\": 1.609823385706477e-15\n  }\n]"
+      }
+    ]
+  },
+  "P15": {
+    "tested_commit": "f38716324aa5c5f58ae51485d8d5e094680276f4",
+    "project_id": "20261201-e903cee0-P15",
+    "project_directory": "kerf-folio--e903cee0--p15",
+    "env": "Linux x86_64, clean standalone git archive",
+    "checks": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "returncode": 0,
+        "output": "test_archived_v1_pair_retains_checked_physical_geometry (test_workshop.ShopTest.test_archived_v1_pair_retains_checked_physical_geometry) ... ok\ntest_choose_caliper_measurement_and_pair (test_workshop.ShopTest.test_choose_caliper_measurement_and_pair) ... ok\ntest_empirical_clearance_carries_to_new_width (test_workshop.ShopTest.test_empirical_clearance_carries_to_new_width) ... ok\ntest_inches_and_observation_units (test_workshop.ShopTest.test_inches_and_observation_units) ... ok\ntest_measured_beam_too_wide_for_old_coupon (test_workshop.ShopTest.test_measured_beam_too_wide_for_old_coupon) ... ok\ntest_reject_bad_record_and_overwrites (test_workshop.ShopTest.test_reject_bad_record_and_overwrites) ... ok\ntest_submicron_center_coordinate_round_trip (test_workshop.ShopTest.test_submicron_center_coordinate_round_trip) ... ok\ntest_sweep_and_reread (test_workshop.ShopTest.test_sweep_and_reread) ... ok\ntest_tampered_sheet (test_workshop.ShopTest.test_tampered_sheet) ... ok\ntest_transfer_fit_using_independent_repeated_readings (test_workshop.ShopTest.test_transfer_fit_using_independent_repeated_readings) ... ok\ntest_wide_beam_reserves_stock_for_marks_webs_and_margin (test_workshop.ShopTest.test_wide_beam_reserves_stock_for_marks_webs_and_margin) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 2.742s\n\nOK"
+      },
+      {
+        "command": [
+          "python",
+          "tools/envelope.py"
+        ],
+        "returncode": 0,
+        "output": "Validated 120 exported geometries (comb plus pair for each valid record).\nMinimum beam_to_page_mm = 1.000000\nMinimum remaining_web_mm = 2.000000\nMinimum engraving_clearance_mm = 1.160000\nMinimum between_cut_bands_mm = 2.000000"
+      }
+    ]
+  },
+  "P16": {
+    "tested_commit": "0ae2205444d150af53ffbd7421af26e0fa6a1d75",
+    "project_id": "20261201-e903cee0-P16",
+    "project_directory": "parcel-divide--e903cee0--p16",
+    "env": "Linux x86_64, clean standalone git archive",
+    "checks": [
+      {
+        "command": [
+          "node",
+          "tests/oracle.cjs"
+        ],
+        "returncode": 0,
+        "output": "{\"oraclePositions\":1056,\"matched\":1056}\n{\"orchard\":\"Bramble Acre\",\"scores\":[2,4,5,7,8,9,10,11,13,14,15,16,17,18,20,21],\"goal\":15}\n{\"orchard\":\"Perry Bank\",\"scores\":[32,33,34,35,38,39,40,41,42,43,45],\"goal\":40}\n{\"orchard\":\"Quince Rise\",\"scores\":[3,4,6,8,9,11,12,13,14,15,16,17,18,19,20,21,22,23,24],\"goal\":21}"
+      },
+      {
+        "command": [
+          "node",
+          "tests/study-oracle.cjs"
+        ],
+        "returncode": 0,
+        "output": "{\"orchard\":\"Bramble Acre\",\"decisionPositions\":17,\"independentMoveCeilings\":38}\n{\"orchard\":\"Perry Bank\",\"decisionPositions\":25,\"independentMoveCeilings\":46}\n{\"orchard\":\"Quince Rise\",\"decisionPositions\":45,\"independentMoveCeilings\":109}"
+      },
+      {
+        "command": [
+          "python",
+          "tests/browser.py"
+        ],
+        "returncode": 0,
+        "output": "{\n  \"chromium\": \"156.0.8078.79\",\n  \"viewports\": [\n    \"1280x900\",\n    \"390x844\",\n    \"320x568\"\n  ],\n  \"initialMobile\": {\n    \"jumpY\": 160.171875,\n    \"commitBox\": {\n      \"x\": 31,\n      \"y\": 782.921875,\n      \"width\": 328,\n      \"height\": 43.875\n    },\n    \"shortPhoneAfterJump\": {\n      \"x\": 26,\n      \"y\": 287.71875,\n      \"width\": 268,\n      \"height\": 43.875\n    }\n  },\n  \"completed\": [\n    {\n      \"orchard\": \"Bramble Acre\",\n      \"turns\": 3,\n      \"scores\": [\n        21,\n        30\n      ],\n      \"target\": 15\n    },\n    {\n      \"orchard\": \"Perry Bank\",\n      \"turns\": 4,\n      \"scores\": [\n        45,\n        21\n      ],\n      \"target\": 40\n    },\n    {\n      \"orchard\": \"Quince Rise\",\n      \"turns\": 4,\n      \"scores\": [\n        24,\n        50\n      ],\n      \"target\": 21\n    }\n  ],\n  \"browserErrors\": [],\n  \"verified\": [\n    \"keyboard controls and dialog focus return\",\n    \"draft and active turn preserved across reload\",\n    \"completed and failed contracts\",\n    \"entire replay returns settlement scores\",\n    \"best route retained on loss\",\n    \"damaged chapter isolation and malformed JSON\",\n    \"storage write failure still playable\",\n    \"mobile touch and overflow\",\n    \"both replay roles compare alternatives against independently enumerated ceilings\",\n    \"private tariffs withheld from live replay\",\n    \"study leaves saved route and score untouched\",\n    \"the first phone confirmation is visible on 390x844 and one jump away on 320x568\"\n  ]\n}"
+      }
+    ]
+  }
+}

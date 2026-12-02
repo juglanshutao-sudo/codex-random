@@ -1,0 +1,48 @@
+{
+  "project_id": "20261201-d389ba24-P09",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "path": "pinbreak--d389ba24--p09",
+  "title": "断钉棋",
+  "category": "B",
+  "purpose": "通过对局和残局训练学习 Kayles 的制胜手",
+  "main_user_action": "轮流拿相邻一或二钉分裂连续列，挑战求胜并复盘",
+  "core_mechanism": "每次取走一或两枚相邻钉子，将剩余连段的 Grundy 值作异或以生成必胜着、对手反击及可核对证书。",
+  "inputs_outputs": "局面与行动→对局、反制、回放",
+  "technology": "Python 标准库、终端游戏",
+  "keywords": [
+    "Kayles",
+    "组合博弈",
+    "残局训练"
+  ],
+  "run": "python pinbreak.py drill --seed 9",
+  "demo": "evidence/drill.txt",
+  "review": "reviews/final.md",
+  "review_sources": [
+    "reviews/B.md"
+  ],
+  "version": "V3",
+  "source_commit": "61afe625692af72ea6b0cd543125c3253c0c5e91",
+  "status": "完成",
+  "research": false,
+  "demand": false,
+  "quota": {
+    "research": false,
+    "demand": false,
+    "basis": "三道残局可试错，系统会走出可行反击。独立枚举对照了全部 4096 个宽 12 局面。",
+    "evidence": []
+  },
+  "evidence": [
+    "evidence/drill.txt",
+    "evidence/game.json",
+    "evidence/proof.json",
+    "evidence/session.txt",
+    "evidence/v0.txt",
+    "evidence/v1.txt",
+    "evidence/v2.txt",
+    "evidence/v3.txt"
+  ],
+  "limitations": "规则限定为单横排、普通胜制。坐标固定，胜负由最后一手决定。",
+  "audience": "组合游戏玩家"
+}

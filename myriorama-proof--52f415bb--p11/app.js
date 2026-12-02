@@ -1,4 +1,5 @@
 "use strict";
+let revision=null;
 const $=id=>document.getElementById(id);
 let deck=Proof.sample(),active=0,left=2,right=0,feature=deck.layers[1].key;
 let notice=msg=>$("status").textContent=msg;
@@ -8,8 +9,8 @@ const num=(id,name,val,min,max,step="any")=>`<label>${name}<input id="${id}" typ
 const txt=(id,name,val)=>`<label>${name}<input id="${id}" maxlength="90" required value="${esc(val)}"></label>`;
 const cardLabel=i=>String(i+1).padStart(2,"0")+" · "+deck.cards[i].name;
 function err(e){notice("未更改工程 · "+e.message)}
-function install(next,reset=false){
-  Proof.check(next);deck=next;
+function install(next,reset=false,selection=active,compare=false){
+  Proof.check(next);revision=compare?Proof.compareEdit(deck,next):null;deck=next;active=selection;
   if(reset){active=0;left=0;right=Math.min(1,deck.cards.length-1);feature=deck.layers[0].key}
   if(active>=deck.cards.length)active=deck.cards.length-1;
   if(left>=deck.cards.length)left=0;
@@ -24,7 +25,7 @@ function render(){
   $("summary").textContent=`${deck.cards.length} 张牌 · ${pairs.length} 个有向接缝 · ${bad.length} 个需校对`;
   $("pA").innerHTML=deck.cards.map((c,i)=>item(i,cardLabel(i),i===left)).join("");
   $("pB").innerHTML=deck.cards.map((c,i)=>i===left?"":item(i,cardLabel(i),i===right)).join("");
-  showPair();edit();settings();
+  showPair();edit();settings();showRevision();
 }
 $("deck").onclick=e=>{const btn=e.target.closest("[data-index]");if(btn){active=+btn.dataset.index;render()}};
 function showPair(){
@@ -44,6 +45,30 @@ $("worst").onclick=()=>{
   const score=p=>Math.max(...p.rows.map(r=>Proof.severity(r,deck)));
   const best=pairs.reduce((a,b)=>score(b)>score(a)?b:a);left=best.ai;right=best.bi;render();
 };
+function showRevision(){
+  const el=$("revision");
+  el.hidden=!revision;
+  if(!revision){el.replaceChildren();return}
+  el.innerHTML='<h3>修改前后校样</h3><p id="revisionCounts"></p>';
+  $("revisionCounts").textContent=`需校对接缝 ${revision.before_failed} → ${revision.after_failed} / ${revision.pairs}，${revision.changes.length} 个轮廓读数有变化。`;
+  if(!revision.changes.length)return;
+  el.insertAdjacentHTML("beforeend",'<label>查看变动 <select id="changedPair"></select></label><div id="readings"></div><button id="changeExport">下载本次对照 JSON</button>');
+  const picker=$("changedPair");
+  picker.innerHTML=revision.changes.map((c,i)=>item(i,`${c.ai+1} ${c.left} → ${c.bi+1} ${c.right} / ${c.layer}`,i===0)).join("");
+  function readings(){
+    const c=revision.changes[+picker.value];
+    const states=[["修正前",c.prior,revision.before_limits],["修正后",c.current,revision.after_limits]];
+    const extent=Math.max(.01,...states.flatMap(([,r,lim])=>[r.gap??0,lim.tolerance]))*1.12;
+    $("readings").innerHTML=states.map(([name,r,lim])=>{
+      const status=r.missing?"缺少标注":r.bad?"需校对":"合格";
+      const threshold=100*lim.tolerance/extent;
+      const band=r.missing?"":`<div class="gapbar" aria-hidden="true"><i style="width:${100*r.gap/extent}%"></i><b style="left:${threshold}%"></b></div>`;
+      return `<div class="reading ${r.bad?"issue":""}"><strong>${name} · ${status}</strong>${band}<span>${r.missing?"":`标称 ${f(r.nominal)} mm，最差 ${f(r.gap)} mm，切向差 ${f(r.angle)}°`}</span><small>裁偏 ±${f(lim.cut)} mm · 错位上限 ${f(lim.tolerance)} mm · 角度上限 ${f(lim.angle)}°</small></div>`;
+    }).join("");
+  }
+  picker.onchange=readings;readings();
+  $("changeExport").onclick=()=>download(JSON.stringify(revision,null,2),deck.title+"-revision.json","application/json");
+}
 function edit(){
   const c=deck.cards[active],v=c.lines[feature],l=deck.layers.find(l=>l.key===feature);
   $("edit").innerHTML=`<div class="inputs">${txt("cardName","牌名",c.name)}<label>图景<select id="motif">${["灯塔","柏树","帆船","岸屋","风车","芦苇","无"].map((m,i)=>item(i,m,i===c.motif)).join("")}</select></label><label>编辑轮廓<select id="feature">${deck.layers.map(l=>item(l.key,l.label,l.key===feature)).join("")}</select></label><label>轮廓状态<select id="present">${item(1,"已标注",!!v)}${item(0,"缺失",!v)}</select></label></div>`+
@@ -57,7 +82,12 @@ function edit(){
     $(field).value=f(Math.max(0,Math.min(deck.height,y*deck.height)));$("edit").requestSubmit();
   };
   $("feature").onchange=e=>{feature=e.target.value;edit();settings()};
-  $("present").onchange=e=>{if(e.target.value==="0")delete c.lines[feature];else c.lines[feature]={left:l.base,right:l.base,ls:0,rs:0,mid:l.base};render()};
+  $("present").onchange=e=>{
+    const next=structuredClone(deck), lines=next.cards[active].lines;
+    if(e.target.value==="0")delete lines[feature];
+    else lines[feature]={left:l.base,right:l.base,ls:0,rs:0,mid:l.base};
+    install(next,false,active,true);
+  };
   $("attach").onclick=()=>{$("scanFile").value="";$("scanFile").click()};
   if(c.scan)$("detach").onclick=()=>{c.scan="";render()};
   $("remove").onclick=()=>{if(deck.cards.length===1)return notice("至少保留一张牌");if(confirm("从本工程移除 "+c.name+"？")){deck.cards.splice(active,1);install(deck)}};
@@ -66,7 +96,7 @@ $("edit").onsubmit=e=>{
   e.preventDefault();const copy=structuredClone(deck),c=copy.cards[active];
   c.name=$("cardName").value.trim();c.motif=+$("motif").value;
   if(c.lines[feature])c.lines[feature]={left:$("le").valueAsNumber,right:$("ri").valueAsNumber,ls:$("ls").valueAsNumber,rs:$("rs").valueAsNumber,mid:$("mid").valueAsNumber};
-  try{install(copy);notice("已更新 "+c.name)}catch(e){err(e)}
+  try{install(copy,false,active,true);notice("已更新 "+c.name)}catch(e){err(e)}
 };
 $("scanFile").onchange=async e=>{
   const file=e.target.files[0],target=deck.cards[active];if(!file)return;
@@ -84,18 +114,22 @@ $("settings").onsubmit=e=>{
   e.preventDefault();const d=structuredClone(deck);d.title=$("deckName").value.trim();
   for(const [k,id] of Object.entries({width:"width",height:"height",cut:"cut",tolerance:"tol",angle:"angle"}))d[k]=$(id).valueAsNumber;
   const l=d.layers.find(l=>l.key===feature);l.label=$("layerName").value.trim();l.base=$("layerBase").valueAsNumber;l.color=$("color").value;
-  try{install(d);notice("已更新尺寸与容差")}catch(ex){err(ex)}
+  try{install(d,false,active,true);notice("已更新尺寸与容差")}catch(ex){err(ex)}
 };
 $("layerAdd").onclick=()=>{if(deck.layers.length>=8)return notice("最多八条轮廓");const d=structuredClone(deck);let i=1;while(d.layers.some(l=>l.key==="line"+i))i++;
   const l={key:"line"+i,label:"新轮廓 "+i,color:"#c0ad83",base:d.height*.8};d.layers.push(l);for(const c of d.cards)c.lines[l.key]={left:l.base,right:l.base,mid:l.base,ls:0,rs:0};feature=l.key;install(d)};
-$("add").onclick=()=>{if(deck.cards.length>=48)return notice("最多 48 张牌");deck.cards.push(Proof.card("新景 "+(deck.cards.length+1),deck.layers));active=deck.cards.length-1;render()};
-$("shuffle").onclick=()=>{const tracked=[deck.cards[active],deck.cards[left],deck.cards[right]];for(let i=deck.cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck.cards[i],deck.cards[j]]=[deck.cards[j],deck.cards[i]]}
+$("add").onclick=()=>{
+  if(deck.cards.length>=48)return notice("最多 48 张牌");
+  const next={...deck,cards:[...deck.cards,Proof.card("新景 "+(deck.cards.length+1),deck.layers)]};
+  try{install(next,false,next.cards.length-1)}catch(ex){err(ex)}
+};
+$("shuffle").onclick=()=>{revision=null;const tracked=[deck.cards[active],deck.cards[left],deck.cards[right]];for(let i=deck.cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck.cards[i],deck.cards[j]]=[deck.cards[j],deck.cards[i]]}
   [active,left,right]=tracked.map(c=>deck.cards.indexOf(c));render()};
 $("fresh").onclick=()=>{if(confirm("以空白牌组替换编辑区？请先保存现有工程。")){const d=Proof.sample();d.title="未命名牌组";d.cards=[Proof.card("第一景",d.layers)];install(d,true);notice("已新建工程")}};
 function download(data,name,mime){const url=URL.createObjectURL(new Blob([data],{type:mime})),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}
 $("save").onclick=()=>{download(JSON.stringify(deck,null,2),deck.title+".json","application/json");notice("已导出工程")};
 $("open").onclick=()=>{$("file").value="";$("file").click()};
-$("file").onchange=async e=>{try{const file=e.target.files[0];if(!file)return;const d=Proof.check(JSON.parse(await file.text()));await Promise.all(d.cards.filter(c=>c.scan).map(async c=>{const im=new Image();im.src=c.scan;await im.decode()}));install(d,true);notice("已打开 "+d.title)}catch(ex){err(ex)}};
+$("file").onchange=async e=>{try{const file=e.target.files[0];if(!file)return;const {deck:d,restored}=Proof.loadSaved(JSON.parse(await file.text()));await Promise.all(d.cards.filter(c=>c.scan).map(async c=>{const im=new Image();im.src=c.scan;await im.decode()}));install(d,true);notice("已打开 "+d.title+(restored?" · 已恢复 "+restored+" 条旧版空白轮廓":""))}catch(ex){err(ex)}};
 $("csv").onclick=()=>{const field=x=>'"'+String(x).replace(/"/g,'""')+'"';const rows=[["left_index","left_name","right_index","right_name","layer","nominal_mm","worst_mm","angle_deg","left_offset_mm","right_offset_mm","status"]];
   for(const p of Proof.report(deck))for(const r of p.rows)rows.push([p.ai+1,deck.cards[p.ai].name,p.bi+1,deck.cards[p.bi].name,r.key,r.nominal,r.gap,r.angle,r.da,r.db,r.missing?"missing":r.bad?"repair":"pass"].map(x=>x??""));download(rows.map(row=>row.map(field).join(",")).join("\r\n"),deck.title+"-seams.csv","text/csv;charset=utf-8")};
 function printSheets(blank=false){

@@ -1,0 +1,28 @@
+{
+  "id": "20261201-deda2bae-P12",
+  "slot": "P12",
+  "batch_id": "20261201-deda2bae",
+  "name": "焦散光谱册",
+  "category": "A",
+  "main_user_action": "改变曲镜曲线和入射光方向，比对包络如何迁移",
+  "core_mechanism": "参数曲线法线反射、相邻光线求交和有限曝光积累",
+  "entry": "folio.py",
+  "run": "python folio.py recipes/01-perihelion.json out/first.png",
+  "demo": "editions/02-suture.webp",
+  "evidence": [
+    "evidence/v0-probe.json",
+    "evidence/v1-verify.json",
+    "evidence/triptych.jpg",
+    "evidence/v2-captions.json",
+    "evidence/v3-collision.json",
+    "evidence/second-hit.jpg",
+    "evidence/v3-verify.json"
+  ],
+  "status": "已通过独立复验",
+  "project_id": "20261201-deda2bae-P12",
+  "purpose": "生成一套由反射光束构成的原创动态和静态光版",
+  "version": "V3",
+  "review": "../_lab/batches/20261201-deda2bae/reviews/P12/",
+  "verified_code_commit": "c05508111d79e9e732622cfdc8aa965e6349dd93",
+  "verified_tree": "d07800a0c9c388bf1b869229f5cc6017e03bcc3d"
+}

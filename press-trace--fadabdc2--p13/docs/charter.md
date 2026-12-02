@@ -1,0 +1,19 @@
+# P13 · Press Trace · 2026-12-01 preflight
+
+A dance captain receives three named stage pictures and a count sheet. Two performers swap sides between pictures. Both endpoints clear the director's chosen spacing; the pair reaches the same point between counts. The captain needs the pair, the count, and a legible stage plot to rehearse a repair. A text-editable blocking score can hold the pictures and a single performer's timed detour without making a new formation for the ensemble.
+
+## References actually inspected, 2026-12-01
+
+* Beck et al., ChoreoVis (2024), §§3.1–3.3 and Fig. 2. Formation instructors interviewed by the authors described paper grids, static sheets and issues first discovered at practice. The study separates analyzing plans from assessing actual footage. Press Trace will analyze only the plan and place a time-stamped witness into the printed handoff. [Paper](https://doi.org/10.1111/cgf.15104)
+* ChoreoRoom developer listing and Dancensing14's 2020-01-17 review. The developer describes previewing formation transitions. This user described inserting extra formations to force a detour; another requested slower playback. A per-performer timed waypoint directly addresses the reported work-around. This is a historical individual report, not a claim about today's product. [Review and developer description](https://apps.apple.com/us/app/choreoroom/id1332273123)
+* Shira Schwartz, Educational Theatre Association, Choreography for a Musical, p. 7. Notes are meant to let a captain teach from them when the choreographer is absent; count-only practice is an explicit option. Use stage orientation, labeled performers, named formations and counts in a static sheet. Do not reproduce the example choreography or figures. [Lesson](https://learn.schooltheatre.org/wp-content/uploads/2026/01/Theatre-Educator-Pro_Lesson-Plan_Choreography-For-A-Musical_01-05-2020.pdf#page=7)
+
+These are documented practitioner observations and first-party material. Selecting a metre-based clearance threshold, a continuous closest-approach solver and a local CLI is an engineering inference. No user interview or rehearsal has been conducted for this project.
+
+## Scope and falsifier
+
+Original synthetic rehearsal exercise, stage 8 × 6 m from audience view, x growing right, y upstage. Picture at count 1, dancer A at (1,2), B at (6,2); next picture at count 5, A at (7,2), B at (2,2). Endpoint separations are 5 m and the pair meets at count 3, x=4. A separate adversarial fixture gives a fractional count witness that integer samples miss. A third picture and a timed waypoint support an edit/compile/reopen/rehearse loop. Compare an original and rerouted version, report chosen threshold in metres. Use original count/name data only.
+
+On the union of waypoint times, derive each pair's relative affine position, clamp its scalar projection to the common time interval and choose the closest instant. Test against a separately implemented one-dimensional convex search; require crossing, co-moving hold, boundary, unequal timing, waypoint, threshold equality and corrupt score cases. Crossing paths at different times must not create an encounter simply because the lines intersect. Independent XML parse of the print sheet and JSON round-trip of the source and report. No claim about real body contact, timing variation or injury.
+
+Output concept: paginatable stage diagrams for each transition, audience edge, grid and metre scale, initials, open start/filled destination, directed traces, count and pair witness with marked positions; structured report and CLI count query for rehearsal. Ambition: actor-specific route edits and reproducible, time-continuous witnesses that remain inspectable in print without software. V0 isolates crossed endpoints before building exports. Project slug press-trace--fadabdc2--p13. Registration accepted in shared issue #622.

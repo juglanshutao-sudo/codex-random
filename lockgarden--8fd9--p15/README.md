@@ -51,3 +51,5 @@ python3 tests/browser.py
 `index.html` 是入口，`engine.mjs` 管理放水和搜索，`levels.mjs` 定义固定关卡，`garden.mjs` 绘制实时园景，`app.mjs` 连接交互与存档，`compare.mjs` 呈现历史水量变化和分岔推演。`tests/` 中是复现程序，`evidence/` 中是实际结果。项目负责人为批次 20261202-8fd9f3ac07 的 P15（/root/p15）。登记元数据见 [project.json](project.json)。
 
 [独立评审、反例与复验记录](../_lab/batches/20261202-8fd9f3ac07/reviews/P15/)
+
+本目录的程序由本批次编写。当前仓库未为本项目的原创代码指定单独的开源许可证。项目所用资料与第三方工具的出处见[来源说明](docs/design.md)。

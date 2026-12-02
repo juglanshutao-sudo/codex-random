@@ -1,0 +1,14 @@
+const assert = require("node:assert/strict");
+const {palette, nearest, separate, shifted} = require("../engine.js");
+const inks = ["#fb5b3b","#54bbc0","#304f83"].map(color=>({color}));
+const p = palette("#f8edcf",inks);
+assert.equal(p.length,8);
+assert.deepEqual(p[0].rgb,[248,237,207]);
+for (const c of p) assert.equal(nearest(c.rgb,p),c.bits);
+for (const c of p) for (let i=0;i<3;i++) for (let ch=0;ch<3;ch++) assert.ok(p[c.bits|(1<<i)].rgb[ch]<=c.rgb[ch]);
+assert.deepEqual(palette("#ffffff",[{color:"#808080"},{color:"#808080"}])[3].rgb,[61,61,61]);
+assert.equal(nearest([255,255,255],palette("#ffffff",[{color:"#ffffff"}])),0);
+const raw=new Uint8ClampedArray([...p[6].rgb,255,0,0,0,0]);
+assert.deepEqual(Array.from(separate(raw,p).ids),[6,0]);
+assert.deepEqual(Array.from(shifted(Uint8Array.from([1,2,3,0]),2,2,[[1,0],[0,-1]])),[2,1,0,1]);
+console.log("V0 · 8 subsets, linear transmission, paper/transparency, ties, independent shifts and clipping passed.");

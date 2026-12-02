@@ -1,0 +1,9 @@
+# P03 independent reproduction and counterexamples
+
+**Verdict: pass. H1 is false in the declared domain and H2 is true for the specified sequence.**
+
+Batch 20261201-2cf221aeab, source fe17cb69b5f8c3859f72285c0071f2b7e3f31cdd. I used `git ls-tree` and `git show REV:path` to extract every project blob to a private temporary directory, and ran the commands there on Python 3.12.14. No author files were changed.
+
+I read DESIGN.md, README.md, ledger.py, watt.py and experiment.py. `./verify.sh` exited 0, including five tests, the example, invalid input and regenerated study. `python counter-check.py PROJECT_DIR` enumerates feasible integer allocation frontiers under trial error bounds. This is a decision test for prefix constraints, independent of the project’s minimax objective recurrence and path-enumeration oracle. It also recomputes both online policies from the weight dictionary. All 3,375 inputs were unique and matched on all four saved peak columns. The debt gap histogram was 3,213 equal and 162 worse by exactly 1/4 Wh. With 51:49 for 100 periods Hamilton always awards account 0 (49 Wh worst error), whereas exact cumulative rounding reaches 1/2 Wh at a half-integer target.
+
+**Additional four-period example without any debt tie.** Supply `[[2,4,5],[9,2,0],[7,0,4],[7,0,4]]` via stdin to `python watt.py replay - --trace`. Debt and Hamilton return [2,0,0,0] with peak 8/11. The CLI optimal witness [1,0,2,0] peaks at 7/11. I enumerated all 24 eligible sequences using itertools.product and summed exact Fraction-entitlements at every prefix, confirming the same minimum. In contrast to the shipped witness, deterministic tie breaking does not explain this loss. This input lies outside the preregistered population and does not change its histogram. No correction needed for the claims tested.

@@ -1,0 +1,37 @@
+{
+  "name": "Hex Courier · 六角邮差",
+  "project_id": "20261201-c7149f02-P15",
+  "category": "B",
+  "mechanisms": [
+    "periodic tidal hex flooding",
+    "pickup and delivery precedence",
+    "breadth-first shortest-route certificate",
+    "one-way tidal race and rewind to a solvable turn",
+    "turn-by-turn replay",
+    "separate axial-coordinate certificate checker"
+  ],
+  "entrypoint": "index.html",
+  "status": "研发及独立复验通过",
+  "purpose": "A six-chart tide-routing campaign for pencil-puzzle players.",
+  "demo": "demo/saltmere.json",
+  "evidence": [
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/certified.png",
+    "evidence/browser.txt",
+    "evidence/rules.txt",
+    "docs/iterations.md",
+    "evidence/independent.txt",
+    "evidence/replay.png",
+    "evidence/mobile-hint.png"
+  ],
+  "owner": "/root/p15",
+  "batch_id": "20261201-c7149f02",
+  "core_mechanism": "六角回合图受周期淹没，带取送先后约束及最短通关证书",
+  "review": "docs/independent-review/README.md",
+  "reviewed_source_commit": "dc18af6fdaba062ec0ce28e42252c3b4bff23cfa",
+  "reviewers": [
+    "/root/courier_review"
+  ],
+  "version": "3.0"
+}

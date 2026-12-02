@@ -1,0 +1,6 @@
+# A compact search-box language. A bare identifier or one comparison.
+Query <- Equal / Less / Name
+Equal <- Name "==" Name
+Less <- Name "<" Name
+Name <- Letter+
+Letter <- "a" / "b"

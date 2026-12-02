@@ -1,0 +1,80 @@
+{
+  "format": "seamorder-1",
+  "block": "41c9297fc952607c793c0d7d0ccefa748e7084a5c7dddfcd98f5daf4c796b128",
+  "kind": "slicing",
+  "tree": {
+    "step": 4,
+    "children": [
+      {
+        "piece": "Halyard"
+      },
+      {
+        "step": 3,
+        "children": [
+          {
+            "piece": "Sand"
+          },
+          {
+            "step": 2,
+            "children": [
+              {
+                "piece": "Wind"
+              },
+              {
+                "step": 1,
+                "children": [
+                  {
+                    "piece": "Reed"
+                  },
+                  {
+                    "piece": "Gull"
+                  }
+                ],
+                "seam": [
+                  [
+                    7,
+                    2
+                  ],
+                  [
+                    7,
+                    5
+                  ]
+                ]
+              }
+            ],
+            "seam": [
+              [
+                2,
+                2
+              ],
+              [
+                12,
+                8
+              ]
+            ]
+          }
+        ],
+        "seam": [
+          [
+            2,
+            2
+          ],
+          [
+            12,
+            2
+          ]
+        ]
+      }
+    ],
+    "seam": [
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        8
+      ]
+    ]
+  }
+}

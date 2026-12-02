@@ -1,0 +1,11 @@
+{
+  "inputs":{"x":[0.5,-1.2],"b":0.1},
+  "nodes":[
+    {"id":"z","op":"add","args":["x","b"]},
+    {"id":"s","op":"sin","args":["z"]},
+    {"id":"t","op":"tanh","args":["z"]},
+    {"id":"f","op":"sub","args":["s","t"]},
+    {"id":"loss","op":"sum","args":["f"]}
+  ],
+  "output":"loss","direction":{"b":1}
+}

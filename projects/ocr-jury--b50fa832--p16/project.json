@@ -1,0 +1,69 @@
+{
+  "project_id": "20261201-b50fa832-P16",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P16",
+  "title": "OCR Jury",
+  "category": "E",
+  "owner": "/root/p16",
+  "purpose": "Digitization editors reconcile conflicting OCR transcripts with accountable learned confidence.",
+  "core_mechanism": "Train an offline statistical character-error model from aligned labeled data, fuse multiple OCR hypotheses and expose uncertainty and provenance.",
+  "inputs_outputs": "Training examples and competing OCR lines → editable consensus and evaluation.",
+  "distinct_from_related_projects": [
+    "Unlike glyph art and image filters, this is a trained text recognition postprocessor."
+  ],
+  "project_path": "projects/ocr-jury--b50fa832--p16",
+  "schema_version": "1.0",
+  "status": "delivered",
+  "exploratory": false,
+  "review": "reviews/",
+  "version": "V3",
+  "title_zh": "异读校本",
+  "summary_zh": "用本地训练的字符误差模型合并多份 OCR 识读结果，呈现原文出处和不确定性。",
+  "source_commit": "ae4e06cddb776710924cc88531f8f09b9e7ee8da",
+  "instructions": "README.md",
+  "evidence_path": "evidence",
+  "review_path": "reviews",
+  "run": "README.md",
+  "demo": "evidence/crop-audit.json",
+  "reviews": [
+    {
+      "reviewer": "/root/r_media",
+      "role": "acceptance",
+      "report": "reviews/acceptance.md",
+      "code_commit": "f04650be7e3793a89c9349723e9d541e8ffe10eb"
+    }
+  ],
+  "final_recheck": {
+    "reviewer": "/root/file_release",
+    "report": "reviews/final.md",
+    "code_commit": "ae4e06cddb776710924cc88531f8f09b9e7ee8da"
+  },
+  "references": [
+    {
+      "name": "OCR-D 工作流",
+      "url": "https://ocr-d.de/en/workflows",
+      "observation": "步骤 15/16 已列出多路字符对齐、投票、模型后校正与文件组要求，提供真实替代流程。"
+    },
+    {
+      "name": "Dong 与 Smith，ACL 2018",
+      "url": "https://aclanthology.org/P18-1220/",
+      "observation": "作者用多输入注意力合并异文，在报纸与书籍上评测有/无人工训练，实证已有多路校正。"
+    },
+    {
+      "name": "OCR-D 质量评估规范",
+      "url": "https://ocr-d.de/en/spec/ocrd_eval",
+      "observation": "要求代表性人工真值，并说明字符/词错误率的编辑距离定义，适合明确测量基线。"
+    }
+  ],
+  "demand_evidence": {
+    "source": "OCR-D 工作流",
+    "url": "https://ocr-d.de/en/workflows",
+    "observation": "步骤 15/16 已列出多路字符对齐、投票、模型后校正与文件组要求，提供真实替代流程。"
+  },
+  "delivery": {
+    "branch": "lab/20261201-b50fa832",
+    "default_branch": "main",
+    "first_verified_main_commit": "82a19a1860573beff0f834a396bacd0829ef4429",
+    "verified_work_branch_commit": "d75e391d554e2bcea60a782a96f122473d10b320"
+  }
+}

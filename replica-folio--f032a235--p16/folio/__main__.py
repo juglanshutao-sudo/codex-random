@@ -85,7 +85,7 @@ def parser():
     send = cmd("export", "write a replayable log packet to stdout")
     send.add_argument("--since", type=Path, help="recipient's vector JSON file")
     admit = cmd("import", "apply a log packet, including any unresolved records")
-    admit.add_argument("packet", type=Path)
+    admit.add_argument("packet", type=Path, nargs="+", help="one or more packets to commit together")
     return arg
 
 
@@ -112,7 +112,7 @@ def run(args):
             elif args.action == "delete":
                 replica.delete(args.index, args.count)
             else:
-                replica.receive(read(args.packet))
+                replica.receive_many(read(src) for src in args.packet)
             write(path, replica.snapshot())
         return
     replica = Replica.restore(read(path))

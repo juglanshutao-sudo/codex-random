@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "slot": "P05",
+  "project_id": "20261201-fadabdc2-P05",
+  "batch_id": "20261201-fadabdc2",
+  "title": "Aperture Card",
+  "path": "aperture-card--fadabdc2--p05",
+  "category": "C",
+  "owner": "/root/p05",
+  "audience": "小望远镜测光及天文教学人员",
+  "main_user_action": "指定星像中心、目标孔径与天空圆环并复核每一笔背景扣除",
+  "core_mechanism": "对FITS图像进行亚像元面积加权孔径积分、圆环稳健背景估计，单列截边和缺测面积并输出每源测量账单",
+  "inputs_outputs": "FITS与像素中心表及半径→背景扣除通量、面积、质量标志和逐源证据",
+  "version": "V3",
+  "status": "已完成",
+  "research": false,
+  "demand_driven": true,
+  "code_commit": "3de329cbabb8268b33483ebdcbddda93c8a230fa",
+  "run": "python3 -B aperture_card.py examples/wfpc2.fits examples/wfpc2.csv --hdu 1",
+  "verify_command": "python -B verify.py",
+  "demo": "evidence/observation-checks.png",
+  "evidence": "evidence/kepler-cadences.csv",
+  "stages": "docs/stages.md",
+  "review": "docs/review.md",
+  "reviews": [
+    {
+      "reviewer": "/root/audit_delta",
+      "initial_record": "docs/reviews/P05-delta.md",
+      "record": "docs/reviews/P05-delta-final.md",
+      "source_commit": "3de329cbabb8268b33483ebdcbddda93c8a230fa"
+    }
+  ],
+  "result": "78 帧有效观测的孔径比中位数为 0.864866，独立算法还复核了背景梯度。",
+  "limitation": "这段 Kepler 序列的视场不足以确定背景方向。"
+}

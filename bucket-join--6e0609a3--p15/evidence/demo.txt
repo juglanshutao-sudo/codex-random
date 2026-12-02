@@ -1,0 +1,11 @@
+sh examples/demo.sh
+split depth=1 batch=0 spill_bytes_total=282
+probe replay=0 build_cost_consumed=33 managed_peak_used_bytes=104
+probe replay=0 build_cost_consumed=87 managed_peak_used_bytes=147
+{"pairs":6,"input_rows":11,"input_bytes":342,"null_rows":2,"split_passes":1,"max_split_depth":1,"hash_probes":4,"skew_fallbacks":0,"replay_scans":0,"build_chunks":2,"spill_written_bytes":282,"budget_bytes":384,"record_max":80,"head_bytes":32,"arena_capacity_bytes":272,"reserved_bytes":384,"managed_peak_used_bytes":147,"owned_io_fds_peak":4,"process_vm_hwm_kib":1868}
+[7, "订单 A50 · 整数编号", "数字目录"]
+["S|11", "订单 A17 · 2 件", "南仓预售"]
+["S|11", "订单 A17 · 2 件", "北仓现货"]
+["S|11", "订单 A18 · 1 件", "南仓预售"]
+["S|11", "订单 A18 · 1 件", "北仓现货"]
+["TH-9", "订单 A25 · 3 件", "西仓现货"]

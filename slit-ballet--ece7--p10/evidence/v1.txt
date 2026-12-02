@@ -1,0 +1,24 @@
+test_bad_path_leaves_no_edition (test_flow.Workflow.test_bad_path_leaves_no_edition) ... ok
+test_bad_source_leaves_no_edition (test_flow.Workflow.test_bad_source_leaves_no_edition) ... ok
+test_reload_png_and_csv (test_flow.Workflow.test_reload_png_and_csv) ... ok
+test_score_replay (test_flow.Workflow.test_score_replay) ... ok
+test_decimal_score_half_tie (test_v0.Cube.test_decimal_score_half_tie) ... ok
+test_reversed_time_and_oblique_slit (test_v0.Cube.test_reversed_time_and_oblique_slit) ... ok
+test_single_frame_single_row (test_v0.Cube.test_single_frame_single_row) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.996s
+
+OK
+threshold: 960 column mappings, 337920 RGB pixels agree
+needle: 960 column mappings, 337920 RGB pixels agree
+return: 960 column mappings, 337920 RGB pixels agree
+codec_name=gif
+width=512
+height=352
+duration=7.200000
+nb_frames=120
+51ba0bfce28a679ded0163f65c1d47e36f42b427878df40c02b45c6295432a7f  works/the-pleated-hour.gif
+7d757843127a12db33e3e7916fbfa0880d334f445bd883165b1b2840b01edf6d  works/needle/print.png
+3358cd0a570266906c267a014d6331ca0a9b237a0512494bcd3f10780e71eb80  works/return/print.png
+2f79a5e69739fa258f5bb7e9a6074682167a3a64d0c540915c9e5c515be02971  works/threshold/print.png

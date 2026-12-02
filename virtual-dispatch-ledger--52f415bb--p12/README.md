@@ -60,3 +60,5 @@ V1 将探针中的关系移入双版本清单，加入插件事件来源、实�
 项目负责人为 P12。Python 源码、探针、样例与本地运行报告由本项目作者编写，按 [MIT 许可](LICENSE) 发布。没有第三方运行时依赖。外部说明文档以原站许可为准。
 
 V2 遇到 Python 原生分派的 Inconsistent hierarchy 时，为该类型保留候选和结构化失败状态，其余类型继续审计。V3 的 `python -B ledger.py trace examples/after.json Parcel` 在独立类型空间里依次重放每一个注册前缀，列出使查询结果发生变化的确切事件，能看到后来被覆盖的短暂歧义。查询未命中任何变化时仍保留最初的默认实现。逐前缀重建适合定位迁移原因，审查大清单的最终状态仍用 diff。[失败实例](evidence/v2-inconsistent.txt) · [事件追溯](evidence/v3-trace.json)
+
+[独立验收与修正复验](reviews/acceptance.md)

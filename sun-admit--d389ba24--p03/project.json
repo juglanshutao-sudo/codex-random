@@ -1,0 +1,59 @@
+{
+  "project_id": "20261201-d389ba24-P03",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "path": "sun-admit--d389ba24--p03",
+  "title": "云下采能",
+  "category": "F",
+  "purpose": "评估太阳能节点在不确定辐照下的可用性与服务率",
+  "main_user_action": "重放并逐分钟检查能量、掉电、重启和准入",
+  "core_mechanism": "逐分钟平衡采能、待机、任务和重启耗能，用近期光照低分位及夜间储备决定是否服务。",
+  "inputs_outputs": "光照、到达→服务率、掉电与轨迹",
+  "technology": "Python 标准库确定性仿真与逐种子配对实验",
+  "keywords": [
+    "能量采集",
+    "因果调度",
+    "SURFRAD"
+  ],
+  "run": "python3 sunadmit.py --weather boulder --ledger ledger.csv",
+  "demo": "evidence/sensitivity-means.csv",
+  "review": "reviews/final.md",
+  "review_sources": [
+    "reviews/A.md",
+    "reviews/B.md",
+    "reviews/C.md"
+  ],
+  "version": "V3",
+  "source_commit": "61afe625692af72ea6b0cd543125c3253c0c5e91",
+  "status": "完成",
+  "research": true,
+  "demand": false,
+  "quota": {
+    "research": true,
+    "demand": false,
+    "basis": "在四日闪云、3600 mJ 储量下，预算策略比贪心平均少停机 2597.58 分钟，少服务 3.23 个百分点。加入天气裕度比仅用时钟少停机 4.375 分钟。",
+    "evidence": [
+      "evidence/protocol.md",
+      "evidence/paired.csv",
+      "data/boulder.csv"
+    ]
+  },
+  "evidence": [
+    "evidence/runs.csv",
+    "evidence/paired.csv",
+    "evidence/tests-v1.txt",
+    "evidence/sensitivity-runs.csv",
+    "evidence/sensitivity-means.csv",
+    "evidence/retest.txt",
+    "evidence/calibration.csv",
+    "evidence/protocol.md",
+    "evidence/v0.py",
+    "evidence/v0.txt",
+    "evidence/v1.txt",
+    "evidence/v3.txt",
+    "data/boulder.csv"
+  ],
+  "limitations": "外部验证仅有一个站点的一天辐照，节点和负载来自仿真。",
+  "audience": "采能控制研究者"
+}

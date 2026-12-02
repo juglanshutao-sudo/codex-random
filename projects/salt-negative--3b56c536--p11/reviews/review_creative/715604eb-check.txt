@@ -1,0 +1,30 @@
+independent seeded trace replay fault 2915 launches 2600339 steps 840 deposits
+independent seeded trace replay caldera 2585 launches 2253657 steps 840 deposits
+independent seeded trace replay shoals 2609 launches 2398801 steps 840 deposits
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 salt.py grow --budget 5 --particles 100 --out /tmp/tmpevzmbk_o/partial exit 2 01-fault  2/100 deposits  5 attempts  partial
+02-caldera  2/100 deposits  5 attempts  partial
+03-shoals  2/100 deposits  5 attempts  partial Attempt budget exhausted. The partial prints and histories have been saved.
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 salt.py replay /tmp/tmpevzmbk_o/partial/01-fault.json.gz --out /tmp/tmpevzmbk_o/alone exit 0 Replayed PARTIAL record: 2/100 deposits · launch budget exhausted 
+partial PNG (1920, 648) RGB partial status and target in paired SVG
+alone PNG (1920, 648) RGB partial status and target in paired SVG
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 salt.py replay /tmp/tmpevzmbk_o/legacy.gz --vector-only --out /tmp/tmpevzmbk_o/legacy exit 0 Replayed PARTIAL record: 2/100 deposits · launch budget exhausted 
+display 1280 fault 2 Attached 99, 79 99, 78 873 steps
+display 1280 fault 4 Escaped 164, 62 — 760 steps
+display 1280 fault 1 Timed out 111, 122 — 1,200 steps
+display 1280 caldera 2 Attached 93, 122 92, 122 252 steps
+display 1280 caldera 13 Escaped 164, 60 — 881 steps
+display 1280 caldera 1 Timed out 93, 134 — 1,200 steps
+display 1280 shoals 3 Attached 54, 59 54, 58 138 steps
+display 1280 shoals 119 Escaped 164, 33 — 1,099 steps
+display 1280 shoals 1 Timed out 100, 139 — 1,200 steps
+browser 1280 uncaught [] external []
+display 320 fault 2 Attached 99, 79 99, 78 873 steps
+display 320 fault 4 Escaped 164, 62 — 760 steps
+display 320 fault 1 Timed out 111, 122 — 1,200 steps
+display 320 caldera 2 Attached 93, 122 92, 122 252 steps
+display 320 caldera 13 Escaped 164, 60 — 881 steps
+display 320 caldera 1 Timed out 93, 134 — 1,200 steps
+display 320 shoals 3 Attached 54, 59 54, 58 138 steps
+display 320 shoals 119 Escaped 164, 33 — 1,099 steps
+display 320 shoals 1 Timed out 100, 139 — 1,200 steps
+browser 320 uncaught [] external []

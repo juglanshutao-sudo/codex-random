@@ -1,0 +1,16 @@
+Python 3.12.14 ReportLab 4.4.9 PyMuPDF 1.26.6 Pillow 13.0.0
+V3 reported PDF header right gap, mm: 9.92
+V3 ink outside printable margin on page 2
+V3 {'passed': False, 'pdf_tiles': 3, 'pixels_per_mm': 4, 'master_samples': 4033, 'retained': 4032, 'absent': 1, 'first_gap_master_mm': [67.205, 540.08], 'gap_samples_by_covering_sheet': {'R3C1': 1}}
+V4 reported PDF header right gap, mm: 12.0
+V4 {'tiles': 3, 'grid': [1, 3], 'reconstructed_cut_vertices': 1308, 'raster_cut_probes': 197, 'raster_cross_probes': 8, 'pdf_ruler_mm': [50.0, 50.00001, 50.00001, 50.00001], 'relative_area_error': 4.11e-07, 'measured_seam_mm': 579.19138, 'physical_build': 'unverified'}
+V4 {'passed': True, 'pdf_tiles': 3, 'pixels_per_mm': 4, 'master_samples': 4033, 'retained': 4033, 'absent': 0, 'first_gap_master_mm': None, 'gap_samples_by_covering_sheet': {}}
+demo/300mm-a4 {'tiles': 2, 'grid': [1, 2], 'reconstructed_cut_vertices': 1060, 'raster_cut_probes': 157, 'raster_cross_probes': 4, 'pdf_ruler_mm': [50.0, 50.00001, 50.00001], 'relative_area_error': 5.92e-07, 'measured_seam_mm': 488.91248, 'physical_build': 'unverified'} {'passed': True, 'pdf_tiles': 2, 'pixels_per_mm': 4, 'master_samples': 3379, 'retained': 3379, 'absent': 0, 'first_gap_master_mm': None, 'gap_samples_by_covering_sheet': {}}
+demo/360mm-letter {'tiles': 6, 'grid': [2, 3], 'reconstructed_cut_vertices': 1308, 'raster_cut_probes': 203, 'raster_cross_probes': 28, 'pdf_ruler_mm': [50.0, 50.00001, 50.00001, 50.00001, 50.00001, 50.00001, 50.00001], 'relative_area_error': 4.11e-07, 'measured_seam_mm': 644.56358, 'physical_build': 'unverified'} {'passed': True, 'pdf_tiles': 6, 'pixels_per_mm': 4, 'master_samples': 4153, 'retained': 4153, 'absent': 0, 'first_gap_master_mm': None, 'gap_samples_by_covering_sheet': {}}
+V4 leave left {'passed': False, 'pdf_tiles': 6, 'pixels_per_mm': 4, 'master_samples': 4153, 'retained': 4106, 'absent': 47, 'first_gap_master_mm': [139.136, 562.092], 'gap_samples_by_covering_sheet': {'R3C2': 47}}
+V4 leave top {'passed': False, 'pdf_tiles': 6, 'pixels_per_mm': 4, 'master_samples': 4153, 'retained': 3941, 'absent': 212, 'first_gap_master_mm': [252.716, 145.941], 'gap_samples_by_covering_sheet': {'R2C2': 106, 'R3C2': 106}}
+V4 shift {'passed': False, 'pdf_tiles': 6, 'pixels_per_mm': 4, 'master_samples': 4153, 'retained': 3332, 'absent': 821, 'first_gap_master_mm': [265.559, 171.912], 'gap_samples_by_covering_sheet': {'R2C2': 821}}
+36 gores A4 5 3 sheets pass
+36 gores A4 32 3 sheets pass
+36 gores Letter 5 3 sheets pass
+36 gores Letter 32 3 sheets pass

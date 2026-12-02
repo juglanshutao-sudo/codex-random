@@ -1,0 +1,25 @@
+P03  Issue Clock
+Git commit 51d43c25b2156080aaaa1fe728c2146bf7c5f3f4
+
+$ python -B verify.py
+test_cli (__main__.Acceptance.test_cli) ... ok
+test_corrupt_schedule_rejected (__main__.Acceptance.test_corrupt_schedule_rejected) ... ok
+test_exact_limit (__main__.Acceptance.test_exact_limit) ... ok
+test_hard_caps_and_certificates (__main__.Acceptance.test_hard_caps_and_certificates) ... ok
+test_independent_permutation_oracle (__main__.Acceptance.test_independent_permutation_oracle) ... ok
+test_invalid_inputs (__main__.Acceptance.test_invalid_inputs) ... ok
+test_known_frontier_and_ties (__main__.Acceptance.test_known_frontier_and_ties) ... ok
+test_query_entry_points (__main__.Acceptance.test_query_entry_points) ... ok
+test_readiness_and_shared_operand (__main__.Acceptance.test_readiness_and_shared_operand) ... ok
+test_regenerate_evidence (__main__.Acceptance.test_regenerate_evidence) ... ok
+test_resource_constraints_and_tampering (__main__.Acceptance.test_resource_constraints_and_tampering) ... ok
+test_review_decomposition (__main__.Acceptance.test_review_decomposition) ... ok
+test_shared_units_against_independent_checker (__main__.Acceptance.test_shared_units_against_independent_checker) ... ok
+test_trailing_latency (__main__.Acceptance.test_trailing_latency) ... ok
+test_wraparound (__main__.Acceptance.test_wraparound) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.045s
+
+OK
+exit 0

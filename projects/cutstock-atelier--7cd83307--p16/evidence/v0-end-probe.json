@@ -1,0 +1,28 @@
+{
+  "cases": 3080,
+  "boundary_rule_mismatches": 0,
+  "shortcuts": {
+    "charge_every_part": {
+      "mismatches": 138,
+      "example_board_kerf_pieces_true_fit": [
+        2,
+        1,
+        [
+          2
+        ],
+        true
+      ]
+    },
+    "charge_only_between": {
+      "mismatches": 110,
+      "example_board_kerf_pieces_true_fit": [
+        2,
+        2,
+        [
+          1
+        ],
+        false
+      ]
+    }
+  }
+}

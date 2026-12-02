@@ -1,0 +1,46 @@
+{
+  "project_id": "20261201-d389ba24-P16",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "path": "lost-bit--d389ba24--p16",
+  "title": "失位字",
+  "category": "G",
+  "purpose": "从已知码类恢复单删二元字并核验丢失位置",
+  "main_user_action": "构造单删码，把缺一位的字恢复并检查唯一性",
+  "core_mechanism": "从二元 VT 综合征还原单删码字及所有可能的删除位置，用独立校验器核对来源参数、等位段和算术。",
+  "inputs_outputs": "长度、目标综合征和残字→码字与一致位置",
+  "technology": "Python 标准库、VT 单删纠错与组合计数",
+  "keywords": [
+    "VT 码",
+    "单删信道",
+    "校验证书"
+  ],
+  "run": "python vt.py verify evidence/example.json --expect 4 0 011",
+  "demo": "evidence/example.json",
+  "review": "reviews/final.md",
+  "review_sources": [
+    "reviews/C.md"
+  ],
+  "version": "V3",
+  "source_commit": "61afe625692af72ea6b0cd543125c3253c0c5e91",
+  "status": "完成",
+  "research": false,
+  "demand": false,
+  "quota": {
+    "research": false,
+    "demand": false,
+    "basis": "当 n=4、余数为 0 时，接收字 011 能还原为 0110，只有第 4 位可能被删。连续同位时可得到多个等价位置。",
+    "evidence": []
+  },
+  "evidence": [
+    "evidence/example.json",
+    "evidence/other-class.json",
+    "evidence/tests-v1.txt",
+    "evidence/v0.txt",
+    "evidence/v2.txt",
+    "evidence/v3.txt"
+  ],
+  "limitations": "接收方须知道原长、码类并确认恰有一次删失。序号编解码的上限为 256 位。",
+  "audience": "编码理论学习者"
+}

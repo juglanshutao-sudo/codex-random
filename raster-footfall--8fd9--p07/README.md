@@ -66,3 +66,5 @@ python footfall.py --size 7 5 --world tile.wld inspect
 测试将同一区域交给 GDAL `gdal_translate -of VRT -srcwin 3 2 7 5`，独立读回尺寸 7×5 与六个仿射系数均相同。[生成的定位文件](evidence/window.wld) · [回读结果](evidence/window.json)
 
 [独立评审、反例与复验记录](../_lab/batches/20261202-8fd9f3ac07/reviews/P07/)
+
+本目录的程序由本批次编写。当前仓库未为本项目的原创代码指定单独的开源许可证。项目所用资料与第三方工具的出处见上文的参照说明。

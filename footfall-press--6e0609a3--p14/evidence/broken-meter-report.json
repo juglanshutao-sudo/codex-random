@@ -1,0 +1,32 @@
+{
+  "line": 1,
+  "root": "echo",
+  "meter": "00",
+  "scheme": "AA",
+  "before_mass": "0",
+  "reason": "line 1 (echo, 00) has no rhymed completion",
+  "endings": [
+    {
+      "family": "ell",
+      "line_mass": "0",
+      "other_lines_mass": "0"
+    },
+    {
+      "family": "ime",
+      "line_mass": "0",
+      "other_lines_mass": "2"
+    }
+  ],
+  "repairs": [
+    {
+      "field": "meter",
+      "value": "01",
+      "operation": "flip",
+      "position": 2,
+      "mass": "60",
+      "family": "ime",
+      "witness": "a chime",
+      "id": 1
+    }
+  ]
+}

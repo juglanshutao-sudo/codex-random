@@ -1,0 +1,43 @@
+$ scan 
+L2 [missing] D:/old/tape-a.wav
+L3 [stream] https://example.org/live
+L4 [missing] D:/old/tape-a.wav
+$ map 
+错误：映射目标须为库内相对路径，使用正斜线
+$ map 
+L2 [missing] D:/old/tape-a.wav
+   * 人工映射 01. Night rehearsal.wav  SHA-256 97b68990afdeaf84a9519d92701978c2916f028cc1e91147f3b94e10b47083e3
+     核对依据 已核对换名清单 A1
+L3 [stream] https://example.org/live
+L4 [missing] D:/old/tape-a.wav
+$ export 
+错误：L4 没有已确定的文件；请检查 show 或补全新库
+$ map 
+L2 [missing] D:/old/tape-a.wav
+   * 人工映射 01. Night rehearsal.wav  SHA-256 97b68990afdeaf84a9519d92701978c2916f028cc1e91147f3b94e10b47083e3
+     核对依据 已核对换名清单 A1
+L3 [stream] https://example.org/live
+L4 [missing] D:/old/tape-a.wav
+   * 人工映射 01. Night rehearsal.wav  SHA-256 97b68990afdeaf84a9519d92701978c2916f028cc1e91147f3b94e10b47083e3
+     核对依据 同一录音再次出现
+$ show 
+L2 [missing] D:/old/tape-a.wav
+   * 人工映射 01. Night rehearsal.wav  SHA-256 97b68990afdeaf84a9519d92701978c2916f028cc1e91147f3b94e10b47083e3
+     核对依据 已核对换名清单 A1
+L3 [stream] https://example.org/live
+L4 [missing] D:/old/tape-a.wav
+   * 人工映射 01. Night rehearsal.wav  SHA-256 97b68990afdeaf84a9519d92701978c2916f028cc1e91147f3b94e10b47083e3
+     核对依据 同一录音再次出现
+$ export 
+已导出 3 条；其中 2 条本地引用已验证
+$ verify 
+重开成功，本地引用 2 条
+$ export 
+错误：[Errno 17] File exists: '/tmp/tmpe25zstim/Moved/tmpkdb888ax' -> '/tmp/tmpe25zstim/Moved/mix.m3u8'
+$ export 
+错误：L2 人工确认后的目标内容已变化，请重新 map
+$ scan 
+L1 [stream] https://example.org/radio
+$ verify 
+重开成功，本地引用 0 条
+PASS: explicit rename decisions, unchanged earlier plan, relocation, digest and order

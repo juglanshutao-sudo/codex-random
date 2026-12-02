@@ -27,6 +27,10 @@ LINES = (
 ACTIONS = ((.18, "load", .85), (9.65, "return", .92), (21.7, "return", .90),
            (32.4, "return", .88), (42.5, "return", .72), (48.0, "return", .80),
            (73.45, "lift", .82), (92.3, "return", .45))
+# Memory fader marks: mark the two ink strokes that need air in the final word.
+# (physical strike time, attenuation in dB). The score and mechanics stay untouched.
+INK_ACCENTS = ((69.72, 7.0), (70.29, 8.5))
+
 # Source times always refer to the dry recording of the first passage.
 # dest, source in, source out, speed (negative = reversed), level, cutoff Hz, pan, fade-out
 COPIES = (
@@ -38,6 +42,9 @@ COPIES = (
     (64.50, 1.34, 8.98, .43, .75, 1300, .35, 1.6),
     (76.00, 1.34, 8.98, .40, .91, 1070, -.35, 1.8),
     (82.50, 1.34, 4.10, -.35, .56, 780, .52, 1.1),
+    # The last R, its intervening rest and the complete first carriage travel.
+    # A right-side answer to the slow page, before the final real empty return.
+    (87.20, 8.66, 11.08, .75, .96, 3300, .80, .13),
 )
 
 @dataclass(frozen=True)

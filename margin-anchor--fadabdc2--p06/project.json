@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "slot": "P06",
+  "project_id": "20261201-fadabdc2-P06",
+  "batch_id": "20261201-fadabdc2",
+  "title": "Margin Anchor",
+  "path": "margin-anchor--fadabdc2--p06",
+  "category": "C",
+  "owner": "/root/p06",
+  "audience": "数字校勘与批注文档维护者",
+  "main_user_action": "在文稿修订后核对旧批注还能否定位原引文，并输出可复核的重定位建议",
+  "core_mechanism": "解析W3C文本引用与位置选择器，在新文本中结合引文、前后文和原位置发现唯一、歧义及失落项",
+  "inputs_outputs": "Web Annotation JSON与新旧文本→重新定位后的批注、候选上下文和来源账单",
+  "version": "V3",
+  "status": "已完成",
+  "research": false,
+  "demand_driven": true,
+  "code_commit": "7694e6a7ed67afd0d3298a7b9e48ee286b58391f",
+  "run": "python3 -B margin_anchor.py export evidence/gettysburg-adjudicated.json --out adjudicated.json",
+  "verify_command": "python3 -B verify.py",
+  "demo": "evidence/adjudicated-page.json",
+  "evidence": "evidence/gettysburg-decision.json",
+  "stages": "docs/stages.md",
+  "review": "docs/review.md",
+  "reviews": [
+    {
+      "reviewer": "/root/audit_delta",
+      "initial_record": "docs/reviews/P06-delta.md",
+      "record": "docs/reviews/P06-delta-final.md",
+      "source_commit": "7694e6a7ed67afd0d3298a7b9e48ee286b58391f"
+    }
+  ],
+  "result": "两稿对照得到两条自动确认、一条人工裁决和一条引文缺失。",
+  "limitation": "裁决记录可核验内容一致性，署名来自编辑者填写。"
+}

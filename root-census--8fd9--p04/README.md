@@ -70,3 +70,5 @@ python3 -B verify_certificate.py results/stress-certificates.jsonl
 压力表的 primitive_bits 是除去整系数最大公因数后的系数最大位长，content_bits 记录该公因数位长。endpoint_bits 只统计输出根区间的端点，没有根时记 0。chain_bits 与这些列都不会捕捉所有多精度算术的暂存数，解释结论时应同时查看除法步、求值步与操作数位长。
 
 [独立评审、反例与复验记录](../_lab/batches/20261202-8fd9f3ac07/reviews/P04/)
+
+本目录的程序由本批次编写。当前仓库未为本项目的原创代码指定单独的开源许可证。项目所用资料与第三方工具的出处见[来源说明](CHARTER.md)。

@@ -1,0 +1,89 @@
+{
+  "@context": "http://www.w3.org/ns/anno.jsonld",
+  "id": "urn:example:margin:editorial-page",
+  "type": "AnnotationPage",
+  "items": [
+    {
+      "id": "urn:example:margin:comment-1",
+      "type": "Annotation",
+      "motivation": "commenting",
+      "body": {
+        "type": "TextualBody",
+        "value": "Compare the description of the war.",
+        "language": "en"
+      },
+      "target": {
+        "type": "SpecificResource",
+        "source": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-nicolay-copy.html",
+        "selector": [
+          {
+            "type": "TextQuoteSelector",
+            "exact": "a great civil war"
+          },
+          {
+            "type": "TextPositionSelector",
+            "start": 205,
+            "end": 222
+          }
+        ]
+      }
+    },
+    {
+      "id": "urn:example:margin:comment-2",
+      "type": "Annotation",
+      "motivation": "commenting",
+      "body": {
+        "type": "TextualBody",
+        "value": "Two-word spelling in this draft.",
+        "language": "en"
+      },
+      "target": {
+        "type": "SpecificResource",
+        "source": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-nicolay-copy.html",
+        "selector": {
+          "type": "TextQuoteSelector",
+          "exact": "battle field"
+        }
+      }
+    },
+    {
+      "id": "urn:example:margin:comment-3",
+      "type": "Annotation",
+      "motivation": "commenting",
+      "body": {
+        "type": "TextualBody",
+        "value": "Trace this editorial phrase.",
+        "language": "en"
+      },
+      "target": {
+        "type": "SpecificResource",
+        "source": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-nicolay-copy.html",
+        "selector": {
+          "type": "TextPositionSelector",
+          "start": 132,
+          "end": 147
+        }
+      }
+    },
+    {
+      "id": "urn:example:margin:comment-4",
+      "type": "Annotation",
+      "motivation": "commenting",
+      "body": {
+        "type": "TextualBody",
+        "value": "Compare the quotation marks on each side.",
+        "language": "en"
+      },
+      "target": {
+        "type": "SpecificResource",
+        "source": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-nicolay-copy.html",
+        "selector": {
+          "type": "TextQuoteSelector",
+          "exact": "all men are created equal",
+          "prefix": "\"",
+          "suffix": ".\""
+        }
+      }
+    }
+  ]
+}

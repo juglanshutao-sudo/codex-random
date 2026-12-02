@@ -1,0 +1,6 @@
+# Restricted to the example command's alphabet. Each escaped pair is one node.
+Field <- Quote (Esc / Text)* Quote
+Esc <- Slash .
+Text <- !(Quote / Slash) .
+Quote <- "\""
+Slash <- "\\"

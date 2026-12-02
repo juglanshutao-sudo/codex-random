@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2cf221aeab",
+  "project_id": "20261201-2cf221aeab-P01",
+  "slot": "P01",
+  "name": "plateau-ledger",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261201-2cf221aeab/P01/2",
+  "claim_sequence": 1122,
+  "purpose": "仪器校准质量复核者定位对其他站点拟合有非局部影响的观测站",
+  "main_user_action": "逐站删除并检查其余站点拟合的最大变化、范围及排序",
+  "core_mechanism": "加权单调序列逐站删除影响；检验局部区块修复假设，与每次全量精确重拟合对照",
+  "inputs_outputs": "分站重复观测→逐站影响排名、受影响外站、反例及全量复算证据",
+  "distinct_from_related_projects": [
+    "序号177阶台标定及原1042事件比较估计器的留出预测误差；本事件比较删除一站后的其他站点变化与局部影响预测，原拟合试验只作基线",
+    "留一法Gini Lens研究分布偏差修正"
+  ],
+  "project_path": "plateau-ledger--2cf221aeab--p01",
+  "work_branch": "lab/20261201-2cf221aeab",
+  "status": "已通过独立评审及主控复验",
+  "title": "Station Influence · 删站影响账本",
+  "version": "V3",
+  "review": "REVIEW.md",
+  "demo": "evidence/leverage.json",
+  "run": "bash verify.sh",
+  "validation": "evidence/primary.log",
+  "design": "DESIGN.md",
+  "development": "STAGES.md",
+  "source_revision": "394a7fe25a5384883602f8acb0c05f0b85d2a72e"
+}

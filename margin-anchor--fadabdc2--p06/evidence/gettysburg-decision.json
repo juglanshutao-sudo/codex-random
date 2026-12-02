@@ -1,0 +1,29 @@
+{
+  "format": "margin-anchor/decision/1",
+  "comparison_sha256": "f6bb2dd47751f4d8329357c321d5eb6372aad64bfd61f179d6290882de340e5e",
+  "item": 3,
+  "annotation_id": "urn:example:margin:comment-4",
+  "original_status": "review",
+  "old": {
+    "source": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-nicolay-copy.html",
+    "sha256": "c4c94f33669474aafb923ec07ee28c4ce7fadf0c4f7b7ffa88e40216723f8cf4",
+    "logical_codepoints": 518,
+    "bytes": 518
+  },
+  "new": {
+    "source": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-hay-draft.html",
+    "sha256": "0c90847ff29c8746c72be6e5305a01b588482a67e4bd0a7a850fbc9c530b236b",
+    "logical_codepoints": 558,
+    "bytes": 558
+  },
+  "exact": "all men are created equal",
+  "selection": {
+    "start": 153,
+    "end": 178,
+    "prefix": "dicated to the proposition that ",
+    "suffix": ".\n\nNow we are engaged in a great"
+  },
+  "reviewer": "Demonstration editor",
+  "reason": "Both copies contain the complete equality clause in the opening sentence. The missing quotation marks are exactly the change this note tracks.",
+  "decision_sha256": "2a74dcaf74130b50564cba9bc9517bd47eaaf1bfa10fc64139add1e36a23ef1b"
+}

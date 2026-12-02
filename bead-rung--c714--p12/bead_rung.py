@@ -11,6 +11,7 @@ from pattern import compile_pattern, decode, json_text, PatternError, read_json,
 
 def bundle(order, dest):
     from exports import preview, sheet
+    from faces import faces
     meta, rows, needle = decode(order)
     if dest.exists():
         raise PatternError(f"output directory already exists: {dest}")
@@ -20,10 +21,11 @@ def bundle(order, dest):
         stage.mkdir()
         (stage / "order.json").write_text(json_text(order), encoding="utf-8")
         preview(stage / "preview.svg", meta, rows)
+        faces(stage / "faces.svg", meta, rows)
         sheet(stage / "sheet.pdf", order, meta, rows, needle)
         stage.rename(dest)
     print(f"{meta['title']}: {len(needle)} beads, {len(rows)} rounds, {len(order['load_runs'])} loading runs")
-    print(f"{dest}/sheet.pdf  {dest}/preview.svg  {dest}/order.json")
+    print(f"{dest}/sheet.pdf  {dest}/preview.svg  {dest}/faces.svg  {dest}/order.json")
 
 
 def main():
@@ -36,9 +38,19 @@ def main():
         sub.add_argument("input", type=Path, help="draft JSON" if mode == "compile" else "order JSON")
         if mode != "unwind":
             sub.add_argument("output", type=Path, help="new output directory")
+    check = commands.add_parser("audit", help="check an independently transcribed strand or loading range")
+    check.add_argument("input", type=Path, help="planned source draft JSON")
+    check.add_argument("transcript", type=Path, help="observed beads in needle-loading order")
+    check.add_argument("--from", dest="first", type=int, default=1, help="first planned load position")
+    check.add_argument("--through", dest="last", type=int, help="last planned load position (inclusive)")
     args = cli.parse_args()
     try:
         data = read_json(args.input)
+        if args.command == "audit":
+            from bench import audit
+            match, report = audit(data, args.transcript.read_text(encoding="utf-8"), args.first, args.last)
+            print("\n".join(report))
+            return 0 if match else 1
         if args.command == "unwind":
             sys.stdout.write(json_text(unwind(data)))
         else:
@@ -48,4 +60,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

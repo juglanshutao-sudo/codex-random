@@ -1,0 +1,5 @@
+{"seq":1,"time":100,"arrival":100,"value":"anchor","released_at":104,"wait":4,"eof":false}
+{"seq":2,"time":100,"arrival":101,"value":"same tick","released_at":104,"wait":3,"eof":false}
+{"seq":3,"time":104,"arrival":104,"value":"advances","released_at":110,"wait":6,"eof":false}
+{"seq":5,"time":104,"arrival":107,"value":"exact tie","released_at":110,"wait":3,"eof":false}
+{"seq":6,"time":110,"arrival":110,"value":"ends input","released_at":110,"wait":0,"eof":true}

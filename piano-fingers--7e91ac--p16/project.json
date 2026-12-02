@@ -1,0 +1,30 @@
+{
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "category": "E",
+  "purpose": "钢琴学习者给单声部练习谱建议指法",
+  "main_user_action": "钢琴学习者给单声部练习谱建议指法",
+  "core_mechanism": "从标注音阶和短句学得条件转移分数，以动态规划选指并允许钉住已知手指重新解码",
+  "inputs_outputs": "音高与已标注练习→五指序列、可固定校正及模型评价",
+  "project_path": "piano-fingers--7e91ac--p16",
+  "keywords": [
+    "指法",
+    "监督学习",
+    "约束解码"
+  ],
+  "title": "练指笺 · Piano Fingers",
+  "version": "V3",
+  "status": "研发验收通过",
+  "demo": "evidence/held-out.json",
+  "run": "python finger.py suggest --hand R --notes \"C4 E4 D4 F4 E4 G4 A4 G4 E4\"",
+  "review": "reviews/README.md",
+  "research": false,
+  "demand_evidence": false,
+  "reviewers": [
+    "/root/p13"
+  ],
+  "reviewed_source": "6f65489a2cca57d90ab61092b3dcde0ba9becd1b",
+  "verified_source": "d62d92bb663220ccbcac7ef5db51d7f53c7f13d1"
+}

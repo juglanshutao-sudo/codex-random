@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2cf221aeab",
+  "project_id": "20261201-2cf221aeab-P08",
+  "slot": "P08",
+  "name": "frame-relay-fits",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "20261201-2cf221aeab/P08/1",
+  "claim_sequence": 1049,
+  "purpose": "科学成像处理人员",
+  "main_user_action": "裁出保留标定关系的检测器子图",
+  "core_mechanism": "带方向切片的像素重排与线性WCS仿射转移",
+  "inputs_outputs": "FITS与切片→子图及世界坐标回算证据",
+  "distinct_from_related_projects": [
+    "hduatlas与hdu-ledger不转移标定输出子图"
+  ],
+  "project_path": "frame-relay-fits--2cf221aeab--p08",
+  "work_branch": "lab/20261201-2cf221aeab",
+  "status": "已通过独立评审及主控复验",
+  "title": "Frame Relay",
+  "version": "V3",
+  "review": "REVIEW.md",
+  "demo": "evidence/reverse.fits",
+  "run": "bash verify.sh",
+  "validation": "evidence/primary.log",
+  "design": "DESIGN.md",
+  "development": "STAGES.md",
+  "source_revision": "6b9892ac867d2049631114ee971e5d2f04d76691"
+}

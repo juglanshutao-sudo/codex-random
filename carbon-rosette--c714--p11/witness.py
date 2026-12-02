@@ -33,6 +33,7 @@ def witness_svg(score, stages, fragments, follow):
         return f'<path d="M54 {y}H746" fill="none" stroke="{typ}" stroke-width=".8"/>'
     out = ['<svg xmlns="http://www.w3.org/2000/svg" width="200mm" height="252mm" viewBox="0 0 800 1008" role="img">',
            '<title>'+escape(score['title'])+f' · Witness for punch {follow}</title>',
+           '<defs><clipPath id="packet-panel"><rect x="54" y="417" width="335" height="302"/></clipPath></defs>',
            f'<rect width="800" height="1008" fill="{mount}"/>',f'<g fill="{typ}">',
            label(54,45,'CARBON ROSETTE  /  FOLDED PAPER'),label(746,45,'PLATE '+score['number']+'c','text-anchor="end"'),rule(63),
            text(51,141,'One incision',70,SERIF,'font-style="italic" letter-spacing="-3"'),
@@ -53,7 +54,9 @@ def witness_svg(score, stages, fragments, follow):
     packet.extend(shape(d,'none',typ,.85) for d in all_dies)
     packet.append(shape(picked,accent,typ,1))
     # Include the selected die even when outside the packet so a miss remains legible.
+    out.append('<g clip-path="url(#packet-panel)">')
     out.append(group(fitted([f.poly for f in final]+[picked],(59,430,316,276)),packet))
+    out.append('</g>')
     open_sheet = [shape(f.source(f.poly),mix(mount,paper,.06 if f.history.count('1')%2 else .16),typ,.65) for f in final]
     open_sheet.extend(shape(p['source'],mix(mount,paper,.33)) for p in fragments)
     open_sheet.extend(shape(p['source'],accent,typ,.55) for p in hits)

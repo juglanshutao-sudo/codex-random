@@ -2,6 +2,8 @@
 
 当拉丁字形的顶部锚点缺失时，Markseat 利用同一字体内已有的作者锚点学习落点。设计师查看基字和组合急音符的几何默认位置、模型建议、相似训练字，逐字采纳、修正或跳过，最后取得 feature 源片段、可重新排字的校样字体和复核收据。尝试现成的 [三栏字样](evidence/run/review/sheet.svg)，然后查看 [q 的修正如何进入校样字体](evidence/run/final/receipt.json)。
 
+按工时安排人工校样可直接运行 `python -B review_demo.py my-queue-session`。[V3 复核流程与误差表](#v3--按容差安排人工校样)
+
 ## 快速运行
 
 实测 Linux、Python 3.12.14、FontTools 4.61.1、NumPy 2.3.5、scikit-learn 1.8.0。系统需要含 hb_blob_create_from_file_or_fail 的 HarfBuzz 动态库，Debian 软件包名为 libharfbuzz0b。下列命令在本项目目录执行。具备依赖后，所有步骤离线运行。输出目录取一个新名字。
@@ -61,3 +63,30 @@ python -B markseat.py publish evidence/run/workfont.ttf evidence/run/review/prop
 - OpenType 规范给出 class、base anchor 与 mark anchor 的局部对应关系。实现覆盖单一急音符、简单基字和唯一适用子表。多语言复杂字体需要执行更全面的子表及脚本条件分析。[OpenType GPOS](https://learn.microsoft.com/en-us/typography/opentype/spec/gpos#lookup-type-4-subtable-mark-to-base-attachment-positioning)
 - Adobe 的特性文件规范规定 markClass 和基字定位的语法。校样使用 FontTools 编译并独立回读，FEA 源工程的现有结构和其他定位须在真实字体工程中整合。[AFDKO OpenType Feature File Specification](https://adobe-type-tools.github.io/afdko/OpenTypeFeatureFileSpecification.html)
 - 代码和文档使用 MIT。随附两份 Noto Regular 原字体、改名的 Markseat Workshop 工作字和 Markseat Proof 校样字体遵循 SIL OFL 1.1，完整声明在 examples/NOTO-LICENSE.txt。训练材料取自随附字体的轮廓和 GPOS 标签。完整字库 SHA-256 见实际输出。实现使用 FontTools、scikit-learn、NumPy 和系统 HarfBuzz，开发过程采用测试驱动与实际导出回读核查。[字体授权](examples/NOTO-LICENSE.txt) · [上游 Noto](https://github.com/notofonts/noto-fonts/blob/main/LICENSE) · [代码授权](LICENSE)
+
+### V2 · 一字多个 Unicode 码点
+
+独立审查在保留 U+0071 的同时给 q 添加 U+E123，发现旧版倒置 cmap 时覆盖拉丁码点，导致一个合法字形从训练与建议中消失。回归先在旧版重现，带别名 q 的训练行数为 0。修正后，训练、建议及重新排字均在有效 Unicode cmap 内先筛选拉丁码点，同一字形选数值最小者。导出仍保留两个映射。复跑 `python -B alias_check.py`，q 在训练表出现一次，建议与实际排字使用 U+0071，修正坐标 (323,537) 在生成字体中回读与排字均一致。[V2 原始回归结果](evidence/v2-alias.json)
+
+### V3 · 按容差安排人工校样
+
+字体设计师可按一次校样能够容忍的误差选择复核顺序。在 Noto Sans 的 1,000 UPM 设计空间中，0.05 em 等于 50 个字体单位。使用校准模式时，建议器为校准和最终测试分别保留整组字形，并在训练后冻结模型。命令行仍按输入次序输出字样，另生成按风险排序的 review-queue.json。每项记录几何与模型建议的距离、档内实测误差、校准家族数、选用方法及进入人工队列的理由。[预定方法](V3-method.md) · [真实样例队列](evidence/v3/review/review-queue.json)
+
+```sh
+python -B review_demo.py my-queue-session
+# 或对自己的字体执行下列训练模式，再使用上文的 suggest、publish
+python -B markseat.py train evidence/run/workfont.ttf my-calibrated --review-tolerance-em 0.05 --stress-font examples/NotoSerif-Regular.ttf
+```
+
+325 个训练字、74 个校准字和 133 个测试字分别来自 179、56、64 个互斥组。先将两种整数落点间距离按 0.015 和 0.050 em 分档。每档以家族等权的平均误差选择模型或几何法，再测量各家族最大误差的第 80 百分位。若此数超过用户容差、支持样本少于八组、轮廓特征越界或为合字，建议先人工检查。近距离档在 40 组上偏好几何法，经验尾值为 0.0469 em；中距离档在 24 组上偏好模型，尾值为 0.1020 em；远距离档只有 3 组。一个家族的不同字可以进入多个档。该尾值描述校准字族的观测，不是每个新字误差的概率保证。[校准参数](evidence/v3/training/policy.json) · [逐字校准记录](evidence/v3/training/calibration.json)
+
+| 0.05 em 容差 | 字形总数 | 建议先查 | 先查队列捕获的超差字 | 较低优先级中仍超差 | 全部采用分档推荐的平均误差 | 全部采用几何的平均误差 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Sans 留出 | 133 | 73 | 24 / 33 | 9 / 60 | 0.0384 em | 0.0357 em |
+| Serif 跨字族 | 528 | 198 | 52 / 77 | 25 / 330 | 0.0257 em | 0.0215 em |
+
+留出样本中，优先队列覆盖 72.7% 的超差字，检查工作量为全部字形的 54.9%。到 Serif 后，对应比例为 67.5% 和 37.5%。两种条件下几何法的整体平均误差仍更低；排队帮助集中校样注意力，低优先级仍会漏掉超差字。放宽至 0.08 em 后，本批样本的队列相同，Sans 和 Serif 的低优先级样本分别仍有 5、9 字超差。切换真实任务的字族或容差，应阅读新的留出结果。[留出审计](evidence/v3/training/priority-heldout-summary.json) · [跨字族审计](evidence/v3/training/priority-style-summary.json)
+
+样例队列依次为 J、q、F。决定文件支持 recommended 表示使用校准建议的方法，仅对低优先级字形生效。J 若直接使用该选项，导出会返回需明确选点的错误。示例从原字体单独读取其作者坐标 (137,714)，用 correct 录入；q 和 F 确认采用几何法。导出的裁剪字体中，三者均经重新开档和 HarfBuzz 排字复核。指纹绑定、人工修改或跳过的方式与 V1 一致。[实际工作流及重新排字结果](evidence/v3/workflow.json) · [校样字体](evidence/v3/final/proof.ttf)
+
+[独立验收与修正复验](reviews/acceptance.md)

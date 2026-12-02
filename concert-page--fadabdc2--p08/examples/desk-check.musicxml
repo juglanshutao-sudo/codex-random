@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise version="4.0">
+  <part-list>
+    <score-part id="R"><part-name>Double reed desk</part-name></score-part>
+    <score-part id="S"><part-name>String desk</part-name></score-part>
+  </part-list>
+  <part id="R">
+    <measure number="A">
+      <attributes><divisions>3</divisions><staves>2</staves>
+        <transpose><diatonic>-1</diatonic><chromatic>-2</chromatic></transpose>
+      </attributes>
+      <note><pitch><step>C</step><octave>4</octave></pitch><duration>3</duration><voice>1</voice><staff>1</staff></note>
+      <note><chord/><pitch><step>E</step><octave>4</octave></pitch><duration>3</duration><voice>1</voice><staff>1</staff></note>
+      <note><pitch><step>D</step><octave>4</octave></pitch><duration>3</duration><voice>1</voice><staff>1</staff></note>
+      <backup><duration>6</duration></backup>
+      <forward><duration>1</duration></forward>
+      <attributes><transpose number="1"><diatonic>2</diatonic><chromatic>3</chromatic></transpose></attributes>
+      <note><grace/><pitch><step>A</step><octave>4</octave></pitch><voice>2</voice><staff>2</staff></note>
+      <note><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>2</duration><voice>2</voice><staff>2</staff></note>
+      <note><rest/><duration>3</duration><voice>2</voice><staff>2</staff></note>
+    </measure>
+    <measure number="B">
+      <note><pitch><step>B</step><octave>4</octave></pitch><duration>3</duration><staff>1</staff></note>
+      <attributes><transpose><chromatic>0</chromatic></transpose></attributes>
+      <note><pitch><step>C</step><octave>5</octave></pitch><duration>3</duration><staff>1</staff></note>
+      <backup><duration>6</duration></backup>
+      <note><pitch><step>C</step><octave>5</octave></pitch><duration>3</duration><voice>2</voice><staff>2</staff></note>
+      <note><pitch><step>F</step><alter>0.5</alter><octave>4</octave></pitch><duration>3</duration><voice>2</voice><staff>2</staff></note>
+    </measure>
+  </part>
+  <part id="S">
+    <measure number="A"><attributes><divisions>1</divisions></attributes><note><pitch><step>A</step><octave>4</octave></pitch><duration>1</duration></note></measure>
+  </part>
+</score-partwise>

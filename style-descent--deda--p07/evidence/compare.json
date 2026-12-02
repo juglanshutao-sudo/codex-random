@@ -1,0 +1,143 @@
+{
+  "before": {
+    "index": 2,
+    "element": "text:p",
+    "id": "field-note",
+    "text": "东堤刻度线 在退潮后露出。",
+    "style": "P1"
+  },
+  "after": {
+    "index": 2,
+    "element": "text:p",
+    "id": "field-note",
+    "text": "东堤刻度线 在退潮后露出。",
+    "style": "P1"
+  },
+  "changes": {
+    "style:paragraph-properties/fo:margin-left": {
+      "change": "source",
+      "before": [
+        {
+          "value": "0cm",
+          "kind": "default",
+          "name": "",
+          "member": "styles.xml"
+        },
+        {
+          "value": "0.3cm",
+          "kind": "named",
+          "name": "Body",
+          "member": "styles.xml"
+        },
+        {
+          "value": "0.8cm",
+          "kind": "named",
+          "name": "Field",
+          "member": "styles.xml"
+        },
+        {
+          "value": "0.8cm",
+          "kind": "automatic",
+          "name": "P1",
+          "member": "content.xml"
+        }
+      ],
+      "after": [
+        {
+          "value": "0cm",
+          "kind": "default",
+          "name": "",
+          "member": "styles.xml"
+        },
+        {
+          "value": "0.3cm",
+          "kind": "named",
+          "name": "Body",
+          "member": "styles.xml"
+        },
+        {
+          "value": "0.8cm",
+          "kind": "named",
+          "name": "Field",
+          "member": "styles.xml"
+        }
+      ]
+    },
+    "style:text-properties/fo:color": {
+      "change": "value",
+      "before": [
+        {
+          "value": "#222222",
+          "kind": "default",
+          "name": "",
+          "member": "styles.xml"
+        },
+        {
+          "value": "#343434",
+          "kind": "named",
+          "name": "Body",
+          "member": "styles.xml"
+        }
+      ],
+      "after": [
+        {
+          "value": "#222222",
+          "kind": "default",
+          "name": "",
+          "member": "styles.xml"
+        },
+        {
+          "value": "#24485b",
+          "kind": "named",
+          "name": "Body",
+          "member": "styles.xml"
+        }
+      ]
+    }
+  },
+  "chain_before": [
+    {
+      "kind": "default",
+      "name": "",
+      "member": "styles.xml"
+    },
+    {
+      "kind": "named",
+      "name": "Body",
+      "member": "styles.xml"
+    },
+    {
+      "kind": "named",
+      "name": "Field",
+      "member": "styles.xml"
+    },
+    {
+      "kind": "automatic",
+      "name": "P1",
+      "member": "content.xml"
+    }
+  ],
+  "chain_after": [
+    {
+      "kind": "default",
+      "name": "",
+      "member": "styles.xml"
+    },
+    {
+      "kind": "named",
+      "name": "Body",
+      "member": "styles.xml"
+    },
+    {
+      "kind": "named",
+      "name": "Field",
+      "member": "styles.xml"
+    },
+    {
+      "kind": "automatic",
+      "name": "P1",
+      "member": "content.xml"
+    }
+  ],
+  "issues": []
+}

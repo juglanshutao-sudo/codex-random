@@ -21,3 +21,9 @@
 **纸稿辨识改进。** 在默认与 `--cap 0` 两个实际 PDF 中，页眉都只显示通用名称 `Stripwright / punch score`，纸稿离开目录后缺少曲名及编曲窗口标识。建议 P06 在纸面注明可辨识的工程名称和版本设置，再用两份导出物检查；此可用性问题不影响已核验的孔位和声音。
 
 尝试通过环境内 FFplay 打开 arranged.wav 时，ALSA 找不到声卡且 PulseAudio 无法连接。声音验收限于真实文件的数字解码、频谱与静音时间窗；没有获得可用于盲听的声学播放。
+
+## V3 纸面辨识与窗口选择
+
+核对提交 `4c6c0cc38b80b2e136f0017d8165d51283046e0e`，运行 `python -B stripwright.py render examples/lantern.json <新目录> --cap 1` 及 `--cap 0`。逐一解析并光栅化新 PDF 页眉。两份谱面和两份校准纸均印有清晰的中文曲名「Lantern / 灯尽」。一格版本的标识为 5b86cf1e7e，零格版本为 3ccd8dcd69，分别印有对应的窗口。原纸稿辨识问题已关闭。[一格版实印标识](acceptance-cap1-header.png) · [零格版实印标识](acceptance-cap0-header.png)
+
+`python -B stripwright.py frontier examples/lantern.json` 给出 (上限,孔数,时移平方和) 为 (0,22,0)、(1,24,3)，与相应实际 render 一致。另执行 `python -B reviews/acceptance_frontier.py /tmp/strip-frontier`，使用种子 66440 构造 24 份四音随机输入，独立穷举所有删音/落格组合，再按窗口依次提取目标值改变的点。24 份结果和 CLI 逐项一致。复跑随附 5 项验收通过。数字排谱与导出最终通过；实体机芯和声学播放范围仍如上。

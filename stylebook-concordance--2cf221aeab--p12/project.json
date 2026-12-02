@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2cf221aeab",
+  "project_id": "20261201-2cf221aeab-P12",
+  "slot": "P12",
+  "name": "stylebook-concordance",
+  "category": "C",
+  "owner": "/root/p12",
+  "claim_event_id": "20261201-2cf221aeab/P12/1",
+  "claim_sequence": 1053,
+  "purpose": "历史档案录入者",
+  "main_user_action": "保留双年份题记并比较规范日期",
+  "core_mechanism": "改革空档与年首分解及历法日序往返",
+  "inputs_outputs": "原文和地区约定→解释区间及出处",
+  "distinct_from_related_projects": [
+    "不同于公历日程或时区换算"
+  ],
+  "project_path": "stylebook-concordance--2cf221aeab--p12",
+  "work_branch": "lab/20261201-2cf221aeab",
+  "status": "已通过独立评审及主控复验",
+  "title": "Stylebook Concordance",
+  "version": "V3",
+  "review": "REVIEW.md",
+  "demo": "evidence/example.jsonl",
+  "run": "bash verify.sh",
+  "validation": "evidence/primary.log",
+  "design": "DESIGN.md",
+  "development": "STAGES.md",
+  "source_revision": "f6e236a9dc2eba4bd47b557ddf88025588fc7a20"
+}

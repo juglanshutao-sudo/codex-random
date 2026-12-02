@@ -1,0 +1,18 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B bridge.py /tmp/tmpttg4reym/original.po --rule 'nplurals=2; plural=n==1;' --out /tmp/tmpttg4reym/reversed 
+ 0 1 plural entries, 0 fuzzy. Review /tmp/tmpttg4reym/reversed/triage.txt
+ 
+{"domain": "all nonnegative integers", "tail_start": 2, "tail_period": 1, "enumerated_counts": 3, "edges": [{"old": 0, "new": 1, "least_n": 1}, {"old": 1, "new": 0, "least_n": 0}]} [{'new': 0, 'status': 'copied', 'split_review': False, 'candidates': [{'old': 1, 'least_n': 0, 'text': 'plusieurs'}], 'output': 'plusieurs'}, {'new': 1, 'status': 'copied', 'split_review': False, 'candidates': [{'old': 0, 'least_n': 1, 'text': 'un'}], 'output': 'un'}]
+compiled GNUTranslations ['plusieurs', 'un', 'plusieurs', 'plusieurs', 'plusieurs']
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B bridge.py /tmp/tmpttg4reym/original.po --rule 'nplurals=2; plural=n==1 || n==88001 ? 1 : 0;' --out /tmp/tmpttg4reym/distant 
+ 0 1 plural entries, 1 fuzzy. Review /tmp/tmpttg4reym/distant/triage.txt
+ 
+{"domain": "all nonnegative integers", "tail_start": 88002, "tail_period": 1, "enumerated_counts": 88003, "edges": [{"old": 0, "new": 1, "least_n": 1}, {"old": 1, "new": 0, "least_n": 0}, {"old": 1, "new": 1, "least_n": 88001}]} [{'new': 0, 'status': 'copied', 'split_review': True, 'candidates': [{'old': 1, 'least_n': 0, 'text': 'plusieurs'}], 'output': 'plusieurs'}, {'new': 1, 'status': 'conflict', 'split_review': True, 'candidates': [{'old': 0, 'least_n': 1, 'text': 'un'}, {'old': 1, 'least_n': 88001, 'text': 'plusieurs'}], 'output': ''}]
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B bridge.py /tmp/tmpttg4reym/original.po --rule 'nplurals=2; plural=n*n!=1;' --out /tmp/tmpttg4reym/unsupported 
+ 2  plural-bridge: unsupported syntax at '*n!=1'
+
+independent reader sees flags ['c-format', 'fuzzy']
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B bridge.py /tmp/tmpttg4reym/original.po --rule 'nplurals=2; plural=n==1;' --out /tmp/tmpttg4reym/blank-flag 
+ 0 1 plural entries, 1 fuzzy. Review /tmp/tmpttg4reym/blank-flag/triage.txt
+ 
+worksheet True ['source_fuzzy', 'source_fuzzy']
+reopened flags ['c-format', 'fuzzy'] compiled ['items', 'item', 'items', 'items', 'items']

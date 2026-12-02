@@ -5,6 +5,7 @@ from xml.sax.saxutils import escape
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
+from reportlab.pdfbase.pdfmetrics import stringWidth
 
 from pattern import inventory, pack, start_cell
 
@@ -22,26 +23,50 @@ def contrast(fill):
     return "#000000" if sum(a * b for a, b in zip(linear, (.2126, .7152, .0722))) > .179 else "#FFFFFF"
 
 
+def wrapped_lines(value, font, size, available):
+    """Prefer word boundaries and split oversized words, keeping every character."""
+    lines = []
+    while stringWidth(value, font, size) > available:
+        fit = max(i for i in range(1, len(value) + 1)
+                  if stringWidth(value[:i], font, size) <= available)
+        space = value.rfind(" ", 1, fit)
+        count = space + 1 if space != -1 else fit
+        lines.append(value[:count])
+        value = value[count:]
+    return [*lines, value]
+
+
+def svg_heading(value, width, margin, baseline, preferred):
+    # The margin inside the layout width allows for serif font substitution.
+    available = (width - 2 * margin) / 1.15
+    size = preferred if stringWidth(value, "Times-Roman", preferred) <= available else 24
+    lines = wrapped_lines(value, "Times-Roman", size, available)
+    leading = size + 6
+    tags = [f'<text x="{margin}" y="{baseline+i*leading}" fill="{INK}" font-family="Times New Roman, Times, serif" font-size="{size}" xml:space="preserve">{escape(line)}</text>'
+            for i, line in enumerate(lines)]
+    return tags, (len(lines) - 1) * leading
+
+
 def preview(path, meta, rows):
     around = meta["around"]
     pitch = 27
     width = max(500, (around + 0.5) * pitch + 118)
     chart_x = (width - (around + 0.5) * pitch) / 2 + 6
-    top = 155
+    heading, extra = svg_heading(meta["title"], width, 30, 77, 33)
+    top = 155 + extra
     height = top + len(rows) * 24 + 66
     title = escape(meta["title"])
-    heading_size = min(33, (width - 70) / max(1, len(meta["title"]) * .75))
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:g}" height="{height}" viewBox="0 0 {width:g} {height}" role="img">',
            f'<title>{title} · unrolled bead chart</title>',
            '<desc>Outside view reconstructed from needle order. Round one is at the bottom. A dot marks the first worked bead of each round.</desc>',
            f'<rect width="100%" height="100%" fill="{CREAM}"/>',
            '<g font-family="sans-serif">',
            f'<text x="30" y="33" fill="{ACCENT}" font-size="11" letter-spacing="2">BEAD RUNG  /  UNROLLED CHART</text>',
-           f'<text x="30" y="77" fill="{INK}" font-family="serif" font-size="{heading_size:g}">{title}</text>',
-           f'<text x="30" y="103" fill="{MUTED}" font-size="13">{around} around   ·   {len(rows)} rounds   ·   work {meta["travel"]}   ·   start in column {meta["start_column"]}</text>']
+           *heading,
+           f'<text x="30" y="{103+extra}" fill="{MUTED}" font-size="13">{around} around   ·   {len(rows)} rounds   ·   work {meta["travel"]}   ·   start in column {meta["start_column"]}</text>']
     for c in range(around):
         x = chart_x + (c + .5) * pitch
-        svg.append(f'<text text-anchor="middle" x="{x:g}" y="143" fill="{MUTED}" font-size="10">{c+1}</text>')
+        svg.append(f'<text text-anchor="middle" x="{x:g}" y="{143+extra}" fill="{MUTED}" font-size="10">{c+1}</text>')
     for r in reversed(range(len(rows))):
         y = top + (len(rows) - r - 1) * 24
         svg.append(f'<text text-anchor="end" x="{chart_x - 13:g}" y="{y+15}" fill="{MUTED}" font-size="11">{r+1}</text>')
@@ -68,11 +93,7 @@ def sheet(path, order, meta, rows, needle):
     counts = inventory(needle)
     page = 0
 
-    def text(x, y, value, size=10, font="Helvetica", color=INK, max_w=None):
-        if max_w:
-            length = doc.stringWidth(value, font, size)
-            if length > max_w:
-                size *= max_w / length
+    def text(x, y, value, size=10, font="Helvetica", color=INK):
         doc.setFillColor(colors.HexColor(color))
         doc.setFont(font, size)
         doc.drawString(x, y, value)
@@ -87,30 +108,48 @@ def sheet(path, order, meta, rows, needle):
         page += 1
         text(left, page_h - 45, "BEAD RUNG   /   STRINGING SHEET", 9, "Helvetica-Bold", ACCENT)
         text(right-54, page_h-45, f"PAGE   {page:02}", 9, "Helvetica-Bold", MUTED)
-        text(left, page_h - 85, meta["title"], 29, "Times-Bold", max_w=right-left)
-        text(left, page_h-106, f"{meta['around']} around   /   {order['motif_rounds']} motif rounds x {meta['copies']} copies   /   {len(needle)} beads total", 10)
-        rule(page_h-120)
-        text(left, page_h-140, "Load top to bottom. Inside each line follow chips from left to right.", 11, "Helvetica-Bold")
-        text(left, page_h-156, "A chip gives its color letter and quantity. Tick a box after finishing the numbered range.", 9, color=MUTED)
-        return page_h - 184
+        title = meta["title"]
+        size = 29 if stringWidth(title, "Times-Bold", 29) <= right-left else 20
+        lines = wrapped_lines(title, "Times-Bold", size, right-left)
+        for i, line in enumerate(lines):
+            text(left, page_h-85-i*(size+5), line, size, "Times-Bold")
+        base = page_h - (len(lines)-1)*(size+5)
+        text(left, base-106, f"{meta['around']} around   /   {order['motif_rounds']} motif rounds x {meta['copies']} copies   /   {len(needle)} beads total", 10)
+        rule(base-120)
+        text(left, base-140, "Load top to bottom. Inside each line follow chips from left to right.", 11, "Helvetica-Bold")
+        text(left, base-156, "A chip gives its color letter and quantity. Tick a box after finishing the numbered range.", 9, color=MUTED)
+        return base - 184
 
     def footer():
         rule(43)
         text(left, 27, "Work from the free end. The last bead loaded is the first one crocheted.", 8, color=MUTED)
         doc.showPage()
 
-    y = header()
-    text(left, y, "PULL THESE BEADS", 9, "Helvetica-Bold", ACCENT)
-    y -= 22
-    for idx, (code, info) in enumerate(meta["palette"].items()):
-        x = left + (idx % 2) * ((right-left)/2)
-        yy = y - (idx//2)*19
-        doc.setFillColor(colors.HexColor(info["hex"]))
-        doc.setStrokeColor(colors.HexColor(MUTED))
-        doc.circle(x+6, yy+3, 6, fill=1)
-        text(x+18, yy, f"{code}   {info['name']}", 10, max_w=166)
-        text(x+188, yy, f"x {counts[code]}", 10, "Helvetica-Bold")
-    y -= ceil(len(meta["palette"]) / 2) * 19 + 3
+    def legend_heading(y, continuation=False):
+        heading = "PULL THESE BEADS" + ("  /  CONTINUED" if continuation else "")
+        text(left, y, heading, 9, "Helvetica-Bold", ACCENT)
+        return y-22
+
+    y = legend_heading(header())
+    palette = list(meta["palette"].items())
+    for idx in range(0, len(palette), 2):
+        pair = palette[idx:idx+2]
+        labels = [wrapped_lines(info["name"], "Helvetica", 10, 151) for _, info in pair]
+        height = 19 + (max(len(lines) for lines in labels) - 1) * 12
+        if y-height < 60:
+            footer()
+            y = legend_heading(header(), continuation=True)
+        for col, ((code, info), lines) in enumerate(zip(pair, labels)):
+            x = left + col * ((right-left)/2)
+            doc.setFillColor(colors.HexColor(info["hex"]))
+            doc.setStrokeColor(colors.HexColor(MUTED))
+            doc.circle(x+6, y+3, 6, fill=1)
+            text(x+18, y, code, 10)
+            for line_no, line in enumerate(lines):
+                text(x+33, y-line_no*12, line, 10)
+            text(x+188, y, f"x {counts[code]}", 10, "Helvetica-Bold")
+        y -= height
+    y -= 3
     cycle = (2 * meta["around"]) // gcd(order["motif_rounds"], 2 * meta["around"])
     text(left, y, f"Registered seam returns after {cycle} motif {'copy' if cycle == 1 else 'copies'}.", 9, color=MUTED)
     y -= 24

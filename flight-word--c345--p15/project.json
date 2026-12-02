@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-c345d13252-P15",
+  "batch_id": "20261201-c345d13252",
+  "slot": "P15",
+  "title": "抛接谱工房",
+  "category": "D",
+  "purpose": "杂耍演练者",
+  "core_mechanism": "按周期置换分解道具轨迹并检测同时着手冲突",
+  "main_user_action": "编写并检查 siteswap 抛接循环",
+  "inputs_outputs": "异步抛接序列→逐拍手谱和道具轨迹图",
+  "path": "flight-word--c345--p15",
+  "status": "研发与独立复验通过",
+  "keywords": [
+    "siteswap",
+    "周期置换",
+    "抛接谱"
+  ],
+  "version": "de2a176c693f51df7c49ccddc06fac46445f9038",
+  "verified_snapshot": "de2a176c693f51df7c49ccddc06fac46445f9038",
+  "owner": "/root/p15",
+  "research": false,
+  "demand_evidence": "README.md",
+  "review": "review/README.md",
+  "reviewers": [
+    "/root/resume_algos"
+  ],
+  "reverified_by": [
+    "/root/resume_algos"
+  ],
+  "demo": "evidence/v3/501-a/paths.svg",
+  "run": "README.md",
+  "verify": "python3 verify.py"
+}

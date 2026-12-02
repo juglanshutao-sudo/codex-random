@@ -1,0 +1,94 @@
+{
+  "schema_version": 2,
+  "tool_version": "3.0.0",
+  "input_sha256": "c3cd354366fdbdcb75c96870573f7185fbb2361c4dec988bba5a9882a1650061",
+  "start_date": "2025-01-01",
+  "settings": {
+    "gap_s": 30,
+    "difference_m": 100,
+    "rate_mps": 50
+  },
+  "summary": {
+    "b_records": 8,
+    "parsed_A": 7,
+    "parsed_V": 1,
+    "malformed": 0,
+    "quarantined": 0,
+    "accepted": 8,
+    "gaps": 1,
+    "valid_segments": 3,
+    "record_span_s": 65.0,
+    "covered_A_span_s": 3.0,
+    "comparable_fixes": 6,
+    "median_gnss_minus_pressure_m": 20.0,
+    "max_abs_difference_m": 3935,
+    "flagged_fixes": 2,
+    "rates": {
+      "gnss": {
+        "intervals": 2,
+        "max_abs_mps": 80.0,
+        "flagged_intervals": 1
+      },
+      "pressure": {
+        "intervals": 4,
+        "max_abs_mps": 80.0,
+        "flagged_intervals": 1
+      }
+    }
+  },
+  "segments": [
+    {
+      "id": 1,
+      "first_line": 4,
+      "last_line": 8,
+      "fixes": 5,
+      "span_s": 3.0
+    },
+    {
+      "id": 2,
+      "first_line": 10,
+      "last_line": 10,
+      "fixes": 1,
+      "span_s": 0.0
+    },
+    {
+      "id": 3,
+      "first_line": 11,
+      "last_line": 11,
+      "fixes": 1,
+      "span_s": 0.0
+    }
+  ],
+  "events": [
+    {
+      "line": 9,
+      "code": "invalid_fix",
+      "detail": "GNSS position invalid; raw altitude fields retained"
+    },
+    {
+      "line": 11,
+      "code": "gap",
+      "detail": "60 s since previous accepted fix"
+    }
+  ],
+  "flagged_lines": [
+    8,
+    10
+  ],
+  "rate_flags": [
+    {
+      "channel": "gnss",
+      "first_line": 4,
+      "last_line": 5,
+      "interval_s": 0.5,
+      "rate_mps": 80.0
+    },
+    {
+      "channel": "pressure",
+      "first_line": 4,
+      "last_line": 5,
+      "interval_s": 0.5,
+      "rate_mps": 80.0
+    }
+  ]
+}

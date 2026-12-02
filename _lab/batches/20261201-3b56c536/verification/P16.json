@@ -1,0 +1,16 @@
+{
+  "slot": "P16",
+  "project": "projects/typecase-census--3b56c536--p16",
+  "commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "tree": "c97fa8fb02bfa38440abd11f9ea6a5bcda7c986e",
+  "verify_argv": [
+    "python3",
+    "-B",
+    "verify.py"
+  ],
+  "returncode": 0,
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "utc": "2026-12-02T02:14:33.633248+00:00",
+  "output": "test_authenticated_and_tampered_evidence (__main__.TypecaseTest.test_authenticated_and_tampered_evidence) ... ok\ntest_bounded_incumbent_gap_on_real_fonts (__main__.TypecaseTest.test_bounded_incumbent_gap_on_real_fonts) ... ok\ntest_concurrent_signed_writers (__main__.TypecaseTest.test_concurrent_signed_writers) ... ok\ntest_failed_second_replacement_rolls_back (__main__.TypecaseTest.test_failed_second_replacement_rolls_back) ... ok\ntest_fixture_bytes_and_zero_mapping (__main__.TypecaseTest.test_fixture_bytes_and_zero_mapping) ... ok\ntest_installed_smoke_when_available (__main__.TypecaseTest.test_installed_smoke_when_available) ... ok\ntest_known_trap_and_determinism (__main__.TypecaseTest.test_known_trap_and_determinism) ... ok\ntest_oracle_all_three_by_three (__main__.TypecaseTest.test_oracle_all_three_by_three) ... ok\ntest_ranked_example_and_invalid_orders (__main__.TypecaseTest.test_ranked_example_and_invalid_orders) ... ok\ntest_ranked_first_provider_oracle (__main__.TypecaseTest.test_ranked_first_provider_oracle) ... ok\ntest_rejection_and_large_oracle_boundary (__main__.TypecaseTest.test_rejection_and_large_oracle_boundary) ... ok\ntest_saved_probe_and_trials (__main__.TypecaseTest.test_saved_probe_and_trials) ... ok\ntest_scalar_policy (__main__.TypecaseTest.test_scalar_policy) ... ok\ntest_signed_publication_and_aliases (__main__.TypecaseTest.test_signed_publication_and_aliases) ... ok\ntest_text_and_repertoire_inputs (__main__.TypecaseTest.test_text_and_repertoire_inputs) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 7.291s\n\nOK\n"
+}

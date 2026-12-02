@@ -1,0 +1,1236 @@
+{
+  "heldout_filter": {
+    "0": {
+      "retained": 49,
+      "correct": 46,
+      "total_predictions": 49
+    },
+    "0.5": {
+      "retained": 48,
+      "correct": 46,
+      "total_predictions": 49
+    },
+    "0.8": {
+      "retained": 44,
+      "correct": 44,
+      "total_predictions": 49
+    },
+    "0.9": {
+      "retained": 39,
+      "correct": 39,
+      "total_predictions": 49
+    },
+    "0.95": {
+      "retained": 35,
+      "correct": 35,
+      "total_predictions": 49
+    }
+  },
+  "heldout_errors": [
+    {
+      "id": "DAN-1",
+      "span": [
+        7,
+        8,
+        7,
+        8
+      ],
+      "posterior": 0.7092096597686016,
+      "correct": false
+    },
+    {
+      "id": "DAN-1",
+      "span": [
+        8,
+        9,
+        8,
+        9
+      ],
+      "posterior": 0.5699741450008999,
+      "correct": false
+    },
+    {
+      "id": "DAN-1",
+      "span": [
+        9,
+        10,
+        9,
+        9
+      ],
+      "posterior": 0.3264790912903946,
+      "correct": false
+    }
+  ],
+  "omission_summary": {
+    "trained": {
+      "correct": 693,
+      "predicted": 780,
+      "gold": 775,
+      "correct_gaps": 27,
+      "gold_gaps": 55,
+      "f1": 0.8913183279742766
+    },
+    "fixed": {
+      "correct": 656,
+      "predicted": 754,
+      "gold": 775,
+      "correct_gaps": 20,
+      "gold_gaps": 55,
+      "f1": 0.8580771746239372
+    }
+  },
+  "omission_trials": [
+    {
+      "doc": "EST-1",
+      "removed_target": "EST 1:1",
+      "trained": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      }
+    },
+    {
+      "doc": "EST-1",
+      "removed_target": "EST 1:2",
+      "trained": {
+        "correct": 14,
+        "predicted": 15,
+        "gold": 16,
+        "precision": 0.9333333333333333,
+        "recall": 0.875,
+        "f1": 0.9032258064516129,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      },
+      "fixed": {
+        "correct": 14,
+        "predicted": 15,
+        "gold": 16,
+        "precision": 0.9333333333333333,
+        "recall": 0.875,
+        "f1": 0.9032258064516129,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "EST-1",
+      "removed_target": "EST 1:3",
+      "trained": {
+        "correct": 14,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1": 0.875,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      },
+      "fixed": {
+        "correct": 13,
+        "predicted": 15,
+        "gold": 16,
+        "precision": 0.8666666666666667,
+        "recall": 0.8125,
+        "f1": 0.8387096774193549,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "EST-1",
+      "removed_target": "EST 1:4",
+      "trained": {
+        "correct": 14,
+        "predicted": 15,
+        "gold": 16,
+        "precision": 0.9333333333333333,
+        "recall": 0.875,
+        "f1": 0.9032258064516129,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      },
+      "fixed": {
+        "correct": 14,
+        "predicted": 15,
+        "gold": 16,
+        "precision": 0.9333333333333333,
+        "recall": 0.875,
+        "f1": 0.9032258064516129,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "EST-1",
+      "removed_target": "EST 1:5",
+      "trained": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 13,
+        "predicted": 15,
+        "gold": 16,
+        "precision": 0.8666666666666667,
+        "recall": 0.8125,
+        "f1": 0.8387096774193549,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "EST-1",
+      "removed_target": "EST 1:6",
+      "trained": {
+        "correct": 14,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1": 0.875,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      },
+      "fixed": {
+        "correct": 12,
+        "predicted": 15,
+        "gold": 16,
+        "precision": 0.8,
+        "recall": 0.75,
+        "f1": 0.7741935483870968,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "EST-1",
+      "removed_target": "EST 1:7",
+      "trained": {
+        "correct": 14,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1": 0.875,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      },
+      "fixed": {
+        "correct": 14,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1": 0.875,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "EST-1",
+      "removed_target": "EST 1:8",
+      "trained": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      }
+    },
+    {
+      "doc": "EST-1",
+      "removed_target": "EST 1:9",
+      "trained": {
+        "correct": 14,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1": 0.875,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      },
+      "fixed": {
+        "correct": 14,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1": 0.875,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "EST-1",
+      "removed_target": "EST 1:10",
+      "trained": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 12,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "EST-1",
+      "removed_target": "EST 1:11",
+      "trained": {
+        "correct": 13,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.8125,
+        "recall": 0.8125,
+        "f1": 0.8125,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      },
+      "fixed": {
+        "correct": 13,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.8125,
+        "recall": 0.8125,
+        "f1": 0.8125,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "EST-1",
+      "removed_target": "EST 1:12",
+      "trained": {
+        "correct": 14,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1": 0.875,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      },
+      "fixed": {
+        "correct": 14,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1": 0.875,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "EST-1",
+      "removed_target": "EST 1:13",
+      "trained": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      }
+    },
+    {
+      "doc": "EST-1",
+      "removed_target": "EST 1:14",
+      "trained": {
+        "correct": 14,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1": 0.875,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      },
+      "fixed": {
+        "correct": 14,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1": 0.875,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "EST-1",
+      "removed_target": "EST 1:15",
+      "trained": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 13,
+        "predicted": 15,
+        "gold": 16,
+        "precision": 0.8666666666666667,
+        "recall": 0.8125,
+        "f1": 0.8387096774193549,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "EST-1",
+      "removed_target": "EST 1:16",
+      "trained": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 12,
+        "predicted": 15,
+        "gold": 16,
+        "precision": 0.8,
+        "recall": 0.75,
+        "f1": 0.7741935483870968,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "DAN-1",
+      "removed_target": "DAN 1:1",
+      "trained": {
+        "correct": 14,
+        "predicted": 17,
+        "gold": 16,
+        "precision": 0.8235294117647058,
+        "recall": 0.875,
+        "f1": 0.8484848484848485,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 11,
+        "predicted": 15,
+        "gold": 16,
+        "precision": 0.7333333333333333,
+        "recall": 0.6875,
+        "f1": 0.7096774193548387,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "DAN-1",
+      "removed_target": "DAN 1:2",
+      "trained": {
+        "correct": 14,
+        "predicted": 17,
+        "gold": 16,
+        "precision": 0.8235294117647058,
+        "recall": 0.875,
+        "f1": 0.8484848484848485,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 13,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.8125,
+        "recall": 0.8125,
+        "f1": 0.8125,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      }
+    },
+    {
+      "doc": "DAN-1",
+      "removed_target": "DAN 1:3",
+      "trained": {
+        "correct": 14,
+        "predicted": 17,
+        "gold": 16,
+        "precision": 0.8235294117647058,
+        "recall": 0.875,
+        "f1": 0.8484848484848485,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 13,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.8125,
+        "recall": 0.8125,
+        "f1": 0.8125,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      }
+    },
+    {
+      "doc": "DAN-1",
+      "removed_target": "DAN 1:4",
+      "trained": {
+        "correct": 14,
+        "predicted": 17,
+        "gold": 16,
+        "precision": 0.8235294117647058,
+        "recall": 0.875,
+        "f1": 0.8484848484848485,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 13,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.8125,
+        "recall": 0.8125,
+        "f1": 0.8125,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      }
+    },
+    {
+      "doc": "DAN-1",
+      "removed_target": "DAN 1:5",
+      "trained": {
+        "correct": 12,
+        "predicted": 17,
+        "gold": 16,
+        "precision": 0.7058823529411765,
+        "recall": 0.75,
+        "f1": 0.7272727272727273,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      },
+      "fixed": {
+        "correct": 11,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.6875,
+        "recall": 0.6875,
+        "f1": 0.6875,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "DAN-1",
+      "removed_target": "DAN 1:6",
+      "trained": {
+        "correct": 14,
+        "predicted": 17,
+        "gold": 16,
+        "precision": 0.8235294117647058,
+        "recall": 0.875,
+        "f1": 0.8484848484848485,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 11,
+        "predicted": 15,
+        "gold": 16,
+        "precision": 0.7333333333333333,
+        "recall": 0.6875,
+        "f1": 0.7096774193548387,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "DAN-1",
+      "removed_target": "DAN 1:7",
+      "trained": {
+        "correct": 13,
+        "predicted": 17,
+        "gold": 16,
+        "precision": 0.7647058823529411,
+        "recall": 0.8125,
+        "f1": 0.7878787878787878,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      },
+      "fixed": {
+        "correct": 12,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "DAN-1",
+      "removed_target": "DAN 1:8",
+      "trained": {
+        "correct": 14,
+        "predicted": 16,
+        "gold": 17,
+        "precision": 0.875,
+        "recall": 0.8235294117647058,
+        "f1": 0.8484848484848485,
+        "gold_gaps": 2,
+        "correct_gaps": 0
+      },
+      "fixed": {
+        "correct": 14,
+        "predicted": 16,
+        "gold": 17,
+        "precision": 0.875,
+        "recall": 0.8235294117647058,
+        "f1": 0.8484848484848485,
+        "gold_gaps": 2,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "DAN-1",
+      "removed_target": "DAN 1:9",
+      "trained": {
+        "correct": 14,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1": 0.875,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      },
+      "fixed": {
+        "correct": 14,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1": 0.875,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "DAN-1",
+      "removed_target": "DAN 1:10",
+      "trained": {
+        "correct": 14,
+        "predicted": 17,
+        "gold": 16,
+        "precision": 0.8235294117647058,
+        "recall": 0.875,
+        "f1": 0.8484848484848485,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      }
+    },
+    {
+      "doc": "DAN-1",
+      "removed_target": "DAN 1:11",
+      "trained": {
+        "correct": 14,
+        "predicted": 17,
+        "gold": 16,
+        "precision": 0.8235294117647058,
+        "recall": 0.875,
+        "f1": 0.8484848484848485,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 13,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.8125,
+        "recall": 0.8125,
+        "f1": 0.8125,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      }
+    },
+    {
+      "doc": "DAN-1",
+      "removed_target": "DAN 1:12",
+      "trained": {
+        "correct": 14,
+        "predicted": 17,
+        "gold": 16,
+        "precision": 0.8235294117647058,
+        "recall": 0.875,
+        "f1": 0.8484848484848485,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 13,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.8125,
+        "recall": 0.8125,
+        "f1": 0.8125,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      }
+    },
+    {
+      "doc": "DAN-1",
+      "removed_target": "DAN 1:13",
+      "trained": {
+        "correct": 14,
+        "predicted": 17,
+        "gold": 16,
+        "precision": 0.8235294117647058,
+        "recall": 0.875,
+        "f1": 0.8484848484848485,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 13,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.8125,
+        "recall": 0.8125,
+        "f1": 0.8125,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      }
+    },
+    {
+      "doc": "DAN-1",
+      "removed_target": "DAN 1:14",
+      "trained": {
+        "correct": 14,
+        "predicted": 17,
+        "gold": 16,
+        "precision": 0.8235294117647058,
+        "recall": 0.875,
+        "f1": 0.8484848484848485,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 11,
+        "predicted": 15,
+        "gold": 16,
+        "precision": 0.7333333333333333,
+        "recall": 0.6875,
+        "f1": 0.7096774193548387,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "DAN-1",
+      "removed_target": "DAN 1:15",
+      "trained": {
+        "correct": 14,
+        "predicted": 17,
+        "gold": 16,
+        "precision": 0.8235294117647058,
+        "recall": 0.875,
+        "f1": 0.8484848484848485,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 13,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.8125,
+        "recall": 0.8125,
+        "f1": 0.8125,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      }
+    },
+    {
+      "doc": "DAN-1",
+      "removed_target": "DAN 1:16",
+      "trained": {
+        "correct": 14,
+        "predicted": 17,
+        "gold": 16,
+        "precision": 0.8235294117647058,
+        "recall": 0.875,
+        "f1": 0.8484848484848485,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 13,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.8125,
+        "recall": 0.8125,
+        "f1": 0.8125,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      }
+    },
+    {
+      "doc": "JDG-1",
+      "removed_target": "JDG 1:1",
+      "trained": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      }
+    },
+    {
+      "doc": "JDG-1",
+      "removed_target": "JDG 1:2",
+      "trained": {
+        "correct": 13,
+        "predicted": 15,
+        "gold": 17,
+        "precision": 0.8666666666666667,
+        "recall": 0.7647058823529411,
+        "f1": 0.8125,
+        "gold_gaps": 2,
+        "correct_gaps": 0
+      },
+      "fixed": {
+        "correct": 13,
+        "predicted": 15,
+        "gold": 17,
+        "precision": 0.8666666666666667,
+        "recall": 0.7647058823529411,
+        "f1": 0.8125,
+        "gold_gaps": 2,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "JDG-1",
+      "removed_target": "JDG 1:3",
+      "trained": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      }
+    },
+    {
+      "doc": "JDG-1",
+      "removed_target": "JDG 1:4",
+      "trained": {
+        "correct": 15,
+        "predicted": 16,
+        "gold": 17,
+        "precision": 0.9375,
+        "recall": 0.8823529411764706,
+        "f1": 0.9090909090909091,
+        "gold_gaps": 2,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 15,
+        "predicted": 16,
+        "gold": 17,
+        "precision": 0.9375,
+        "recall": 0.8823529411764706,
+        "f1": 0.9090909090909091,
+        "gold_gaps": 2,
+        "correct_gaps": 1
+      }
+    },
+    {
+      "doc": "JDG-1",
+      "removed_target": "JDG 1:5",
+      "trained": {
+        "correct": 14,
+        "predicted": 17,
+        "gold": 17,
+        "precision": 0.8235294117647058,
+        "recall": 0.8235294117647058,
+        "f1": 0.8235294117647058,
+        "gold_gaps": 2,
+        "correct_gaps": 0
+      },
+      "fixed": {
+        "correct": 13,
+        "predicted": 16,
+        "gold": 17,
+        "precision": 0.8125,
+        "recall": 0.7647058823529411,
+        "f1": 0.7878787878787878,
+        "gold_gaps": 2,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "JDG-1",
+      "removed_target": "JDG 1:6",
+      "trained": {
+        "correct": 12,
+        "predicted": 16,
+        "gold": 17,
+        "precision": 0.75,
+        "recall": 0.7058823529411765,
+        "f1": 0.7272727272727273,
+        "gold_gaps": 2,
+        "correct_gaps": 0
+      },
+      "fixed": {
+        "correct": 12,
+        "predicted": 16,
+        "gold": 17,
+        "precision": 0.75,
+        "recall": 0.7058823529411765,
+        "f1": 0.7272727272727273,
+        "gold_gaps": 2,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "JDG-1",
+      "removed_target": "JDG 1:7",
+      "trained": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      }
+    },
+    {
+      "doc": "JDG-1",
+      "removed_target": "JDG 1:8",
+      "trained": {
+        "correct": 14,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1": 0.875,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      },
+      "fixed": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      }
+    },
+    {
+      "doc": "JDG-1",
+      "removed_target": "JDG 1:9",
+      "trained": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      }
+    },
+    {
+      "doc": "JDG-1",
+      "removed_target": "JDG 1:10",
+      "trained": {
+        "correct": 14,
+        "predicted": 16,
+        "gold": 17,
+        "precision": 0.875,
+        "recall": 0.8235294117647058,
+        "f1": 0.8484848484848485,
+        "gold_gaps": 2,
+        "correct_gaps": 0
+      },
+      "fixed": {
+        "correct": 14,
+        "predicted": 16,
+        "gold": 17,
+        "precision": 0.875,
+        "recall": 0.8235294117647058,
+        "f1": 0.8484848484848485,
+        "gold_gaps": 2,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "JDG-1",
+      "removed_target": "JDG 1:11",
+      "trained": {
+        "correct": 13,
+        "predicted": 16,
+        "gold": 17,
+        "precision": 0.8125,
+        "recall": 0.7647058823529411,
+        "f1": 0.7878787878787878,
+        "gold_gaps": 2,
+        "correct_gaps": 0
+      },
+      "fixed": {
+        "correct": 12,
+        "predicted": 15,
+        "gold": 17,
+        "precision": 0.8,
+        "recall": 0.7058823529411765,
+        "f1": 0.75,
+        "gold_gaps": 2,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "JDG-1",
+      "removed_target": "JDG 1:12",
+      "trained": {
+        "correct": 14,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1": 0.875,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      },
+      "fixed": {
+        "correct": 13,
+        "predicted": 15,
+        "gold": 16,
+        "precision": 0.8666666666666667,
+        "recall": 0.8125,
+        "f1": 0.8387096774193549,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "JDG-1",
+      "removed_target": "JDG 1:13",
+      "trained": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 14,
+        "predicted": 15,
+        "gold": 16,
+        "precision": 0.9333333333333333,
+        "recall": 0.875,
+        "f1": 0.9032258064516129,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "JDG-1",
+      "removed_target": "JDG 1:14",
+      "trained": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      }
+    },
+    {
+      "doc": "JDG-1",
+      "removed_target": "JDG 1:15",
+      "trained": {
+        "correct": 14,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1": 0.875,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      },
+      "fixed": {
+        "correct": 14,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1": 0.875,
+        "gold_gaps": 1,
+        "correct_gaps": 0
+      }
+    },
+    {
+      "doc": "JDG-1",
+      "removed_target": "JDG 1:16",
+      "trained": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      },
+      "fixed": {
+        "correct": 16,
+        "predicted": 16,
+        "gold": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gold_gaps": 1,
+        "correct_gaps": 1
+      }
+    }
+  ]
+}

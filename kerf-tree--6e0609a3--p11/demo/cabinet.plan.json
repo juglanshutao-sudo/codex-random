@@ -1,0 +1,396 @@
+{
+  "schema": "kerf-tree/1",
+  "order_sha256": "4d300719d5724c196f3020bd854278a9dfccfdc8fe8eea08456def91e4ca5cc1",
+  "status": "feasible",
+  "reason": "greedy_witness",
+  "exact_work": 0,
+  "trees": [
+    {
+      "kind": "cut",
+      "size": [
+        120,
+        80
+      ],
+      "axis": "V",
+      "at": 58,
+      "a": {
+        "kind": "part",
+        "size": [
+          58,
+          80
+        ],
+        "id": "侧板",
+        "rotated": false
+      },
+      "b": {
+        "kind": "cut",
+        "size": [
+          60,
+          80
+        ],
+        "axis": "H",
+        "at": 38,
+        "a": {
+          "kind": "part",
+          "size": [
+            60,
+            38
+          ],
+          "id": "隔板",
+          "rotated": false
+        },
+        "b": {
+          "kind": "cut",
+          "size": [
+            60,
+            40
+          ],
+          "axis": "H",
+          "at": 38,
+          "a": {
+            "kind": "part",
+            "size": [
+              60,
+              38
+            ],
+            "id": "隔板",
+            "rotated": false
+          },
+          "b": {
+            "kind": "offcut",
+            "size": [
+              60,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "kind": "cut",
+      "size": [
+        80,
+        27
+      ],
+      "axis": "V",
+      "at": 70,
+      "a": {
+        "kind": "cut",
+        "size": [
+          70,
+          27
+        ],
+        "axis": "H",
+        "at": 20,
+        "a": {
+          "kind": "part",
+          "size": [
+            70,
+            20
+          ],
+          "id": "拉条",
+          "rotated": true
+        },
+        "b": {
+          "kind": "offcut",
+          "size": [
+            70,
+            5
+          ]
+        }
+      },
+      "b": {
+        "kind": "offcut",
+        "size": [
+          8,
+          27
+        ]
+      }
+    },
+    {
+      "kind": "offcut",
+      "size": [
+        80,
+        27
+      ]
+    }
+  ],
+  "inspection": {
+    "sheets": [
+      {
+        "no": 1,
+        "id": "柜体板",
+        "copy": 1,
+        "size": [
+          120,
+          80
+        ]
+      },
+      {
+        "no": 2,
+        "id": "封边余板",
+        "copy": 1,
+        "size": [
+          80,
+          27
+        ]
+      },
+      {
+        "no": 3,
+        "id": "封边余板",
+        "copy": 2,
+        "size": [
+          80,
+          27
+        ]
+      }
+    ],
+    "cuts": [
+      {
+        "sheet": 1,
+        "path": "R",
+        "rect": [
+          0,
+          0,
+          120,
+          80
+        ],
+        "no": 1,
+        "axis": "V",
+        "offset": 58,
+        "band": [
+          58,
+          0,
+          2,
+          80
+        ],
+        "a_size": [
+          58,
+          80
+        ],
+        "b_size": [
+          60,
+          80
+        ]
+      },
+      {
+        "sheet": 1,
+        "path": "RB",
+        "rect": [
+          60,
+          0,
+          60,
+          80
+        ],
+        "no": 2,
+        "axis": "H",
+        "offset": 38,
+        "band": [
+          60,
+          38,
+          60,
+          2
+        ],
+        "a_size": [
+          60,
+          38
+        ],
+        "b_size": [
+          60,
+          40
+        ]
+      },
+      {
+        "sheet": 1,
+        "path": "RBB",
+        "rect": [
+          60,
+          40,
+          60,
+          40
+        ],
+        "no": 3,
+        "axis": "H",
+        "offset": 38,
+        "band": [
+          60,
+          78,
+          60,
+          2
+        ],
+        "a_size": [
+          60,
+          38
+        ],
+        "b_size": [
+          60,
+          0
+        ]
+      },
+      {
+        "sheet": 2,
+        "path": "R",
+        "rect": [
+          0,
+          0,
+          80,
+          27
+        ],
+        "no": 4,
+        "axis": "V",
+        "offset": 70,
+        "band": [
+          70,
+          0,
+          2,
+          27
+        ],
+        "a_size": [
+          70,
+          27
+        ],
+        "b_size": [
+          8,
+          27
+        ]
+      },
+      {
+        "sheet": 2,
+        "path": "RA",
+        "rect": [
+          0,
+          0,
+          70,
+          27
+        ],
+        "no": 5,
+        "axis": "H",
+        "offset": 20,
+        "band": [
+          0,
+          20,
+          70,
+          2
+        ],
+        "a_size": [
+          70,
+          20
+        ],
+        "b_size": [
+          70,
+          5
+        ]
+      }
+    ],
+    "leaves": [
+      {
+        "sheet": 1,
+        "path": "RA",
+        "rect": [
+          0,
+          0,
+          58,
+          80
+        ],
+        "kind": "part",
+        "id": "侧板",
+        "rotated": false
+      },
+      {
+        "sheet": 1,
+        "path": "RBA",
+        "rect": [
+          60,
+          0,
+          60,
+          38
+        ],
+        "kind": "part",
+        "id": "隔板",
+        "rotated": false
+      },
+      {
+        "sheet": 1,
+        "path": "RBBA",
+        "rect": [
+          60,
+          40,
+          60,
+          38
+        ],
+        "kind": "part",
+        "id": "隔板",
+        "rotated": false
+      },
+      {
+        "sheet": 1,
+        "path": "RBBB",
+        "rect": [
+          60,
+          80,
+          60,
+          0
+        ],
+        "kind": "offcuts"
+      },
+      {
+        "sheet": 2,
+        "path": "RAA",
+        "rect": [
+          0,
+          0,
+          70,
+          20
+        ],
+        "kind": "part",
+        "id": "拉条",
+        "rotated": true
+      },
+      {
+        "sheet": 2,
+        "path": "RAB",
+        "rect": [
+          0,
+          22,
+          70,
+          5
+        ],
+        "kind": "offcuts"
+      },
+      {
+        "sheet": 2,
+        "path": "RB",
+        "rect": [
+          72,
+          0,
+          8,
+          27
+        ],
+        "kind": "offcuts"
+      },
+      {
+        "sheet": 3,
+        "path": "R",
+        "rect": [
+          0,
+          0,
+          80,
+          27
+        ],
+        "kind": "unopened"
+      }
+    ],
+    "counts": {
+      "侧板": 1,
+      "隔板": 2,
+      "拉条": 1
+    },
+    "area_mm2": {
+      "stock": 13920,
+      "parts": 10600,
+      "kerf": 594,
+      "offcuts": 566,
+      "unopened": 2160
+    }
+  }
+}

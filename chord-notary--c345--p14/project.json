@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-c345d13252-P14",
+  "batch_id": "20261201-c345d13252",
+  "slot": "P14",
+  "title": "和弦注记员",
+  "category": "E",
+  "purpose": "符号音乐标注者",
+  "core_mechanism": "学习音级分布和转移，用序列解码与路径证据定位分歧",
+  "main_user_action": "从标注例子训练模型再核对或更正候选和弦",
+  "inputs_outputs": "带标签训练例与音符事件→模型、和弦标注和可编辑时间表",
+  "path": "chord-notary--c345--p14",
+  "status": "研发与独立复验通过",
+  "keywords": [
+    "Viterbi",
+    "和弦分析",
+    "人工改签"
+  ],
+  "version": "741ccece7d9bfb327c0e362e237b3c135cd1d47e",
+  "verified_snapshot": "bd4029a851a60424a6f5a71254af98b042946c9b",
+  "owner": "/root/p14",
+  "research": false,
+  "demand_evidence": "README.md",
+  "review": "review/README.md",
+  "reviewers": [
+    "/root/resume_systems_final",
+    "/root/review_systems"
+  ],
+  "reverified_by": [
+    "/root/resume_systems_final"
+  ],
+  "demo": "evidence/sevenths-audit.tsv",
+  "run": "README.md",
+  "verify": "python3 verify.py && python3 verify_review.py"
+}

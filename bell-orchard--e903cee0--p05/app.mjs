@@ -1,8 +1,9 @@
 import {BELLS,PITCHES,GROVES,EMPTY,renderScore,issue,valid,equalScore,hint} from "./engine.mjs";
 import {bellArt} from "./bells.mjs";
+import {wildGrove,validSeed,seedCode} from "./wild.mjs";
 const $=id=>document.getElementById(id);
 const KEY="bell-orchard.v1";
-let session={level:0, selected:0, sound:false, drafts:{}, wins:{}};
+let session={level:0, selected:0, sound:false, drafts:{}, wins:{}, wild:null, wildDrafts:{}, mode:"campaign"};
 let storageOK=true;
 try {
   const data=JSON.parse(localStorage.getItem(KEY));
@@ -12,7 +13,19 @@ try {
       if(valid(data.wins?.[i],g.n) && equalScore(renderScore(data.wins[i]),g.target)) session.wins[i]=data.wins[i];
     }
     if(Number.isInteger(data.level) && GROVES[data.level] && accessible(data.level)) session.level=data.level;
-    if(BELLS[data.selected]) session.selected=data.selected;
+    if(Number.isInteger(data.selected) && BELLS[data.selected]) session.selected=data.selected;
+    if(data.wildDrafts && typeof data.wildDrafts==="object") {
+      for(const [key,draft] of Object.entries(data.wildDrafts)) {
+        if(String(Number(key))===key && validSeed(Number(key)) && Array.isArray(draft) &&
+           draft.length>=7 && draft.length<=10 && valid(draft,draft.length))session.wildDrafts[key]=draft;
+      }
+    }
+    if(validSeed(data.wild?.seed)) {
+      const spec=wildGrove(data.wild.seed);
+      const draft=valid(data.wild.slots,spec.n)?data.wild.slots:Array(spec.n).fill(EMPTY);
+      session.wild={seed:spec.seed,slots:draft};
+      if(data.mode==="wild")session.mode="wild";
+    }
     session.sound=data.sound===true;
   }
 } catch { /* Storage may be unavailable or have an older, malformed value. */ }
@@ -46,17 +59,42 @@ function status(text="",style="") {
 }
 function soundLabel(){ $("sound").textContent=session.sound?"Sound on":"Sound off"; $("sound").setAttribute("aria-pressed",String(session.sound)); }
 function loadGrove(i) {
-  stop(); session.level=i; grove=GROVES[i];
-  slots=[...(session.drafts[i]??session.wins[i]??Array(grove.n).fill(EMPTY))]; undos=[]; suggested=-1;
+  stop(); session.mode="campaign";session.level=i; grove=GROVES[i];
+  slots=[...(session.drafts[i]??session.wins[i]??Array(grove.n).fill(EMPTY))];
   $("chapter").textContent="GROVE "+String(i+1).padStart(2,"0")+" / "+String(GROVES.length).padStart(2,"0");
+  showGrove();
+}
+function loadWild(seed,{fresh=false}={}) {
+  stop();grove=wildGrove(seed);session.mode="wild";
+  const prior=session.wild?.seed===seed?session.wild.slots:session.wildDrafts[seed];
+  const draft=!fresh && valid(prior,grove.n)?prior:Array(grove.n).fill(EMPTY);
+  session.wild={seed,slots:[...draft]};
+  if(fresh)delete session.wildDrafts[seed];
+  slots=[...session.wild.slots];
+  $("chapter").textContent="WILD GROVE / SEED "+seedCode(seed);
+  showGrove();
+}
+function rememberDraft() {
+  if(session.mode==="wild") {
+    session.wild.slots=[...slots];
+    session.wildDrafts[grove.seed]=[...slots];
+  }
+  else session.drafts[session.level]=[...slots];
+}
+function showGrove() {
+  undos=[]; suggested=-1;
   $("title").textContent=grove.name;
-  status(); drawBells(); draw(); save();
+  status(); drawBells(); updateBellDetail(); draw(); save();
 }
 function drawBells() {
   $("bells").innerHTML=BELLS.map((b,i)=>'<button class="bell '+(session.selected===i?'selected':'')+'" data-id="'+i+'" aria-pressed="'+(session.selected===i)+'" aria-label="Choose '+b.name+', strike '+PITCHES[b.direct]+', echo '+PITCHES[b.echo]+' after '+b.delay+' beats, repeat every '+b.gap+' beats"><i class="rope"></i>'+bellArt(b,i)+'<span class="tab"><span class="name"><span class="selected-mark">✓ </span>'+b.name+'</span><span class="rule">'+PITCHES[b.direct]+' → '+PITCHES[b.echo]+' (+'+b.delay+')</span></span></button>').join("");
 }
+function updateBellDetail() {
+  const bell=BELLS[session.selected];
+  $("bell-detail").textContent=bell.name+" · "+PITCHES[bell.direct]+" on strike, "+PITCHES[bell.echo]+" "+bell.delay+" beat"+(bell.delay===1?"":"s")+" later · repeat every "+bell.gap+" beats";
+}
 function chooseBell(i) {
-  session.selected=i;
+  session.selected=i;updateBellDetail();
   for(const button of $("bells").children) {
     const selected=Number(button.dataset.id)===i;
     button.classList.toggle("selected",selected);button.setAttribute("aria-pressed",String(selected));
@@ -94,16 +132,18 @@ function draw() {
   const total=grove.target.flat().reduce((a,b)=>a+b,0);
   let matched=0;
   for(let p=0;p<3;p++) for(let t=0;t<grove.n;t++) matched+=Math.min(score[p][t],grove.target[p][t]);
-  $("tally").textContent=grove.n+" beats · "+count+" / "+grove.rings+" strikes · "+matched+" / "+total+" notes matched";
+  $("score-progress").textContent=count+" of "+grove.rings+" target strikes · "+matched+" of "+total+" notes matched";
+  $("tally").textContent=grove.n+" beats";
   const solved=completed();
   $("hint").disabled=solved;
   $("continue").replaceChildren();
   if(solved) {
-    session.wins[session.level]=[...slots];
-    status("Score matched. "+(session.level===GROVES.length-1?"All six groves complete.":"The next grove is open."),"win");
+    const wild=session.mode==="wild";
+    if(!wild)session.wins[session.level]=[...slots];
+    status(wild?"Score matched. Wild seed "+seedCode(grove.seed)+" solved.":"Score matched. "+(session.level===GROVES.length-1?"All six groves complete.":"The next grove is open."),"win");
     const next=document.createElement("button");next.className="next";
-    next.textContent=session.level===GROVES.length-1?"View completed groves":"Next grove →";
-    next.onclick=()=>session.level===GROVES.length-1?openGroves():loadGrove(session.level+1);
+    next.textContent=wild?"Replay this seed":session.level===GROVES.length-1?"View completed groves":"Next grove →";
+    next.onclick=()=>wild?loadWild(grove.seed,{fresh:true}):session.level===GROVES.length-1?openGroves():loadGrove(session.level+1);
     $("continue").append(next);
   }
   paintBeat();
@@ -115,14 +155,14 @@ function change(t,remove=false) {
   const problem=issue(slots,t,id);
   if(problem) {status(problem,"alert");return;}
   undos.push([...slots]);slots[t]=id;suggested=-1;
-  session.drafts[session.level]=[...slots];
+  rememberDraft();
   status((id===EMPTY?"Removed "+BELLS[old].name:"Placed "+BELLS[id].name)+" on beat "+(t+1)+".");
   if(id!==EMPTY)tone(BELLS[id].direct);
   draw();save();
 }
 function undo() {
   if(!undos.length)return;
-  stop();slots=undos.pop();session.drafts[session.level]=[...slots];suggested=-1;
+  stop();slots=undos.pop();rememberDraft();suggested=-1;
   status("Undid the last edit.");draw();save();
 }
 function showHint() {
@@ -139,7 +179,7 @@ function paintBeat() {
 }
 function stop() {
   clearTimeout(timer);timer=null;beat=-1;paintBeat();
-  $("play").innerHTML='<span aria-hidden="true">▶</span> Play score';
+  $("play").innerHTML='<span class="play-icon" aria-hidden="true"></span> Play score';
 }
 function play() {
   if(timer!==null){stop();return;}
@@ -157,8 +197,16 @@ function openDialog(label,body) {
   if(!$("panel").open)$("panel").showModal();
 }
 function openGroves() {
-  const list=GROVES.map((g,i)=>'<button class="choose-grove" data-level="'+i+'" '+(accessible(i)?"":"disabled")+'><span>'+String(i+1).padStart(2,"0")+' · '+g.name+'</span><small>'+(session.wins[i]?"Matched ✓":i===session.level?"Current":accessible(i)?"Open":"Locked")+'</small></button>').join("");
-  openDialog("ORCHARD ATLAS","<h2>The six groves</h2><div class='grove-list'>"+list+"</div>");
+  const list=GROVES.map((g,i)=>'<button class="choose-grove" data-level="'+i+'" '+(accessible(i)?"":"disabled")+'><span>'+String(i+1).padStart(2,"0")+' · '+g.name+'</span><small>'+(session.wins[i]?"Matched ✓":session.mode==="campaign"&&i===session.level?"Current":accessible(i)?"Open":"Locked")+'</small></button>').join("");
+  const seed=session.wild?.seed??1;
+  const form='<section class="wild-panel"><h3>Wild groves</h3><p>Enter a seed to play the same echo puzzle again. A new seed starts another score.</p><form id="wild-form"><label for="seed">Seed (1–999999)</label><div class="seed-row"><input id="seed" name="seed" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" required value="'+seedCode(seed)+'"><button class="dialog-action" type="submit">Open seed</button><button type="button" class="choose-grove" id="new-seed">Random</button></div><span id="seed-error" role="status"></span></form></section>';
+  openDialog("ORCHARD ATLAS","<h2>The six groves</h2><div class='grove-list'>"+list+"</div>"+form);
+  const openSeed=value=>{
+    if(!validSeed(value)){$("seed-error").textContent="Enter a number from 1 to 999999.";$("seed").focus();return;}
+    $("panel").close();loadWild(value);
+  };
+  $("wild-form").onsubmit=e=>{e.preventDefault();openSeed(Number($("seed").value));};
+  $("new-seed").onclick=()=>openSeed(1+Math.floor(Math.random()*999999));
 }
 function openGuide() {
   openDialog("FIELD GUIDE",'<h2>How to play</h2><p>Match every target ring on the score. A bell strikes immediately, then echoes on another pitch a few beats later.</p><ol><li>Choose a hanging bell.</li><li>Tap a + in the strike row to schedule it. Tap the same bell again in its beat to clear it.</li><li>Fill every ring and remove extra notes. Two rings in a cell need two sounds at once.</li></ol><div class="guide-bells">'+BELLS.map(b=>'<p><b>'+b.name+'</b> · '+PITCHES[b.direct]+' now → '+PITCHES[b.echo]+' after '+b.delay+' beat'+(b.delay===1?"":"s")+' · repeat every '+b.gap+'</p>').join("")+'</div><p>Only one strike fits on each beat. Leave room for the echo before the final beat ends.</p><p><b>Keyboard</b> · 1–3 choose a bell. Tab to a beat, use ← / → to move, Enter to place, Delete to clear. U undoes an edit.</p>');
@@ -181,4 +229,5 @@ window.addEventListener("keydown",e=>{
   $("grid").querySelector('.slot[data-t="'+t+'"]').focus({preventScroll:true});
 });
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
-soundLabel();loadGrove(session.level);
+soundLabel();
+if(session.mode==="wild")loadWild(session.wild.seed);else loadGrove(session.level);

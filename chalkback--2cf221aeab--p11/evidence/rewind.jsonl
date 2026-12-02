@@ -1,0 +1,9 @@
+{"arg":null,"line":21,"next":"halt","reversible":3,"steps":61,"stop":"halt"}
+{"arg":null,"line":21,"next":"halt","reversible":3,"state":{"halted":true,"output":[14],"pc":19,"stack":[],"steps":61,"variables":{"n":0,"total":14}},"steps":61,"stop":"state"}
+{"arg":null,"line":21,"next":"halt","reversible":3,"steps":61,"stop":"watch"}
+{"arg":null,"line":21,"next":"halt","reversible":3,"steps":61,"stop":"break"}
+{"arg":"n","line":14,"next":"load","reversible":3,"steps":12,"stop":"seek"}
+{"arg":"total","line":13,"next":"store","reversible":2,"steps":11,"stop":"reverse-watch"}
+{"arg":"total","line":13,"next":"store","reversible":2,"state":{"halted":false,"output":[],"pc":11,"stack":[5],"steps":11,"variables":{"n":4,"total":0}},"steps":11,"stop":"state"}
+{"arg":"n","line":14,"next":"load","reversible":3,"steps":12,"stop":"watch total"}
+{"arg":"n","line":14,"next":"load","reversible":3,"state":{"halted":false,"output":[],"pc":12,"stack":[],"steps":12,"variables":{"n":4,"total":5}},"steps":12,"stop":"state"}

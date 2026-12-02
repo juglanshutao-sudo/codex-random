@@ -1,0 +1,19 @@
+{
+  "title": "上弦以后的房间 / The Room After Winding",
+  "seed": 194803,
+  "sample_rate": 32000,
+  "spring": {"capacity": 16, "initial": 2, "wind_gain": 3, "cost": 6},
+  "rings": {
+    "pallet": {"teeth": 8, "phase": 0, "direction": 1, "pins": [0,2,4,6]},
+    "winder": {"teeth": 13, "phase": 1, "direction": -1, "pins": [0,3,9]},
+    "reed": {"teeth": 17, "phase": 3, "direction": 1, "pins": [0,7,11]},
+    "comb": {"teeth": 19, "phase": 4, "direction": -1, "pins": [0,5,9,12,17]},
+    "case": {"teeth": 23, "phase": 0, "direction": 1, "pins": [0,12]}
+  },
+  "acts": [
+    {"name": "I · 上钥 Key in the lock", "steps": 44, "speed": [3.0,4.1], "root": 50, "notes": [0,7,2,3], "gains": [0.78,0.50,0.55,0,0.50]},
+    {"name": "II · 转廊 Gallery of teeth", "steps": 76, "speed": [4.15,5.25], "root": 50, "notes": [0,7,14,3,10,7,5], "gains": [0.72,0.68,0.95,0.80,0.65]},
+    {"name": "III · 满弦 The held breath", "steps": 96, "speed": [5.3,6.4], "root": 53, "notes": [0,7,14,16,12,7,2,4], "gains": [0.65,0.86,1.20,1.05,0.82]},
+    {"name": "IV · 余摆 The room unwinds", "steps": 52, "speed": [4.4,2.6], "root": 50, "notes": [12,7,3,2,0], "gains": [0.53,0.32,0.83,0.35,0.48]}
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "format": "myriorama/1",
+  "title": "同高异斜率 · 裁偏校样",
+  "width": 50,
+  "height": 72,
+  "cut": 0.8,
+  "tolerance": 0.75,
+  "angle": 60,
+  "layers": [
+    {
+      "key": "ridge",
+      "label": "远山",
+      "base": 24,
+      "color": "#92aa9b"
+    },
+    {
+      "key": "shore",
+      "label": "河岸",
+      "base": 37,
+      "color": "#bdcba6"
+    },
+    {
+      "key": "bank",
+      "label": "近岸",
+      "base": 56,
+      "color": "#466d64"
+    }
+  ],
+  "cards": [
+    {
+      "name": "灯塔",
+      "motif": 0,
+      "lines": {
+        "ridge": {
+          "left": 24,
+          "right": 24,
+          "ls": 0,
+          "rs": 0,
+          "mid": 24
+        },
+        "shore": {
+          "left": 37,
+          "right": 37,
+          "ls": 0,
+          "rs": 1,
+          "mid": 40.36588393923159
+        },
+        "bank": {
+          "left": 56,
+          "right": 56,
+          "ls": 0,
+          "rs": 0,
+          "mid": 59.637189707302724
+        }
+      },
+      "scan": ""
+    },
+    {
+      "name": "柏树林",
+      "motif": 1,
+      "lines": {
+        "ridge": {
+          "left": 24,
+          "right": 24,
+          "ls": 0,
+          "rs": 0,
+          "mid": 27.89539052351278
+        },
+        "shore": {
+          "left": 37,
+          "right": 37,
+          "ls": 0.8,
+          "rs": 0,
+          "mid": 38.33995260062362
+        },
+        "bank": {
+          "left": 56,
+          "right": 56,
+          "ls": 0,
+          "rs": 0,
+          "mid": 53.55256843622912
+        }
+      },
+      "scan": ""
+    },
+    {
+      "name": "渡船",
+      "motif": 2,
+      "lines": {
+        "ridge": {
+          "left": 24,
+          "right": 24,
+          "ls": 0,
+          "rs": 0,
+          "mid": 22.22991822682059
+        },
+        "shore": {
+          "left": 37,
+          "right": 37,
+          "ls": 0,
+          "rs": 0,
+          "mid": 33.02523598546614
+        },
+        "bank": {
+          "left": 56,
+          "right": 56,
+          "ls": 0,
+          "rs": 0,
+          "mid": 53.47493344851071
+        }
+      },
+      "scan": ""
+    }
+  ]
+}

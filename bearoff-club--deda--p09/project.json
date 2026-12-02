@@ -1,0 +1,33 @@
+{
+  "id": "20261201-deda2bae-P09",
+  "slot": "P09",
+  "batch_id": "20261201-deda2bae",
+  "name": "归子俱乐部",
+  "category": "B",
+  "user_action": "掷骰、选点、安排不同骰序、对阵电脑并查看逐步回放",
+  "core_mechanism": "双骰序列全枚举与最大步数/高骰筛选、超点、单双骰、局间计分",
+  "entry": "index.html",
+  "run": "python -m http.server 8419 --bind 127.0.0.1",
+  "demo": "evidence/desktop.png",
+  "verification": [
+    "tests/probe.mjs",
+    "tests/browser.py",
+    "evidence/v0.txt",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/replay.png",
+    "tests/strategy.mjs",
+    "evidence/strategy.json",
+    "evidence/v1-reproduced.txt",
+    "evidence/v2-retested.txt",
+    "evidence/v3-browser.txt",
+    "evidence/exact-hint.png"
+  ],
+  "status": "已通过独立复验",
+  "project_id": "20261201-deda2bae-P09",
+  "purpose": "玩家在双陆棋脱子残局与电脑作多局竞速",
+  "version": "V3",
+  "review": "../_lab/batches/20261201-deda2bae/reviews/P09/",
+  "verified_code_commit": "8ae04934a0bc08a191bac07d8055df1d7a9cc96f",
+  "verified_tree": "029c58fb4d5b3d97aa45c4a64db9e7980cd02c19"
+}

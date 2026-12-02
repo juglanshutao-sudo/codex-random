@@ -28,7 +28,7 @@ class Completion(unittest.TestCase):
         spec = dict(dimensions=['L'],variables=[dict(name='x',powers={'L':1})])
         self.assertEqual(complete(spec, [])['completions'][0]['certificate']['nullity'], 0)
         spec['variables'].append(dict(name='y',powers={'L':2}))
-        with self.assertRaisesRegex(Invalid, 'y/x\^2'):
+        with self.assertRaisesRegex(Invalid, r'y/x\^2'):
             complete(spec,['x','y'])
         with self.assertRaisesRegex(Invalid, 'duplicate'):
             complete(spec,['x','x'])

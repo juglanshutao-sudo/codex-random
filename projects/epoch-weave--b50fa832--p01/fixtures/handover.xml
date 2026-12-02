@@ -1,0 +1,144 @@
+<?xml version='1.0' encoding='utf-8'?>
+<FDSNStationXML xmlns="http://www.fdsn.org/xml/station/1" schemaVersion="1.2">
+  <Source>EpochWeave synthetic tutorial</Source>
+  <Created>2024-01-01T00:00:00.000Z</Created>
+  <Network code="XX" startDate="2024-01-01T00:00:00.000Z" endDate="2024-01-01T00:00:08.900Z">
+    <Station code="DEMO" startDate="2024-01-01T00:00:00.000Z" endDate="2024-01-01T00:00:03.500Z">
+      <Latitude>0</Latitude>
+      <Longitude>0</Longitude>
+      <Elevation>0</Elevation>
+      <Site>
+        <Name>Invented sample clock</Name>
+      </Site>
+      <Channel code="BHZ" locationCode="" startDate="2024-01-01T00:00:00.000Z" endDate="2024-01-01T00:00:01.030Z">
+        <Latitude>0</Latitude>
+        <Longitude>0</Longitude>
+        <Elevation>0</Elevation>
+        <Depth>0</Depth>
+        <SampleRate>10</SampleRate>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>1</Value>
+            <Frequency>1</Frequency>
+            <InputUnits>
+              <Name>M/S</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>COUNTS</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="BHZ" locationCode="" startDate="2024-01-01T00:00:01.030Z" endDate="2024-01-01T00:00:02.000Z">
+        <Latitude>0</Latitude>
+        <Longitude>0</Longitude>
+        <Elevation>0</Elevation>
+        <Depth>0</Depth>
+        <SampleRate>10</SampleRate>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>1</Value>
+            <Frequency>1</Frequency>
+            <InputUnits>
+              <Name>M/S</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>COUNTS</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="BHZ" locationCode="" startDate="2024-01-01T00:00:02.000Z">
+        <Latitude>0</Latitude>
+        <Longitude>0</Longitude>
+        <Elevation>0</Elevation>
+        <Depth>0</Depth>
+        <SampleRate>10</SampleRate>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>1</Value>
+            <Frequency>1</Frequency>
+            <InputUnits>
+              <Name>M/S</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>COUNTS</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="BHZ" locationCode="" startDate="2024-01-01T00:00:03.000Z" endDate="2024-01-01T00:00:03.200Z">
+        <Latitude>0</Latitude>
+        <Longitude>0</Longitude>
+        <Elevation>0</Elevation>
+        <Depth>0</Depth>
+        <SampleRate>10</SampleRate>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>1</Value>
+            <Frequency>1</Frequency>
+            <InputUnits>
+              <Name>M/S</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>COUNTS</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+    </Station>
+    <Station code="DEMO" startDate="2024-01-01T00:00:04.000Z">
+      <Latitude>0</Latitude>
+      <Longitude>0</Longitude>
+      <Elevation>0</Elevation>
+      <Site>
+        <Name>Invented sample clock</Name>
+      </Site>
+      <Channel code="BHZ" locationCode="" startDate="2024-01-01T00:00:00.000Z" endDate="2024-01-01T00:00:04.700Z">
+        <Latitude>0</Latitude>
+        <Longitude>0</Longitude>
+        <Elevation>0</Elevation>
+        <Depth>0</Depth>
+        <SampleRate>10</SampleRate>
+      </Channel>
+      <Channel code="BHZ" locationCode="" startDate="2024-01-01T00:00:05.000Z" endDate="2024-01-01T00:00:06.500Z">
+        <Latitude>0</Latitude>
+        <Longitude>0</Longitude>
+        <Elevation>0</Elevation>
+        <Depth>0</Depth>
+        <SampleRate>20</SampleRate>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>1</Value>
+            <Frequency>1</Frequency>
+            <InputUnits>
+              <Name>M/S</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>COUNTS</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+      <Channel code="BHZ" locationCode="" startDate="2024-01-01T00:00:07.100Z">
+        <Latitude>0</Latitude>
+        <Longitude>0</Longitude>
+        <Elevation>0</Elevation>
+        <Depth>0</Depth>
+        <SampleRate>10</SampleRate>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>1</Value>
+            <Frequency>1</Frequency>
+            <InputUnits>
+              <Name>M/S</Name>
+            </InputUnits>
+            <OutputUnits>
+              <Name>COUNTS</Name>
+            </OutputUnits>
+          </InstrumentSensitivity>
+        </Response>
+      </Channel>
+    </Station>
+  </Network>
+</FDSNStationXML>

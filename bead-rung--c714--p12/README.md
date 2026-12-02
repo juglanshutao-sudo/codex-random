@@ -35,3 +35,20 @@ The order file contains palette, geometry and `load_runs` in **actual needle ord
 The chart is a discrete bead arrangement. Physical swatching, finished length estimation and yarn or bead-size calibration are outside the measured results. JBead's proprietary file structure and other stitch-geometry conventions require conversion before use.
 
 [Sources and craft context](docs/sources.md) · [Development and export checks](docs/iterations.md)
+
+## Count a strand at the bench
+
+The [three-angle rope study](examples/tideglass/faces.svg) turns the recovered chart through 0°, 120° and 240°. The angles make a motif spanning the flat chart's edges easier to inspect. This is an orthographic projection of the specified lattice.
+
+To check a physical segment, count it from the end loaded **first** and write down independent observations. Write `N*5 T S T*3 S T` or individual letters. Whitespace separates tokens and `#` starts a comment. The checker accepts up to 12,000 observed beads. Choose the inclusive range from the printed sheet.
+
+```sh
+python bead_rung.py audit examples/tideglass.json examples/first-range.txt --from 1 --through 12
+python bead_rung.py audit examples/tideglass.json examples/short-range.txt --from 1 --through 12
+```
+
+The first run matches. The second reports one missing N among loading positions 1–5. Each of these five positions gives exactly the same observed strand, so the report retains every candidate. A substitution names its chart cell. Extra beads are indexed relative to the observed segment. For multiple edits, the first differing position gives the maker a checkpoint for recounting. The exit codes are 0 for agreement, 1 for a differing strand and 2 for invalid input. Omit the bounds to check a whole strand.
+
+With Poppler's `pdftotext` installed, run `python docs/prove_sample.py` to extract the color/count chips from both published PDF pages and compare their bead positions with the source chart. [Paper proof](docs/evidence/v3-paper-proof.txt) · [Bench transcripts](docs/evidence/v3-audit.txt)
+
+[独立审查、反例与复验记录](docs/independent-review/README.md)

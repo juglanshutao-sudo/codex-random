@@ -1,0 +1,16 @@
+{
+  "slot": "P13",
+  "project": "projects/sprigtrace--3b56c536--p13",
+  "commit": "644c0e956ffce09cfe26723092eb92c74e8b8b8e",
+  "tree": "681d3448755cc3d69a5f088b848de984fce71e98",
+  "verify_argv": [
+    "python3",
+    "-B",
+    "verify.py"
+  ],
+  "returncode": 0,
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "utc": "2026-12-02T02:23:02.771529+00:00",
+  "output": "{\n  \"oracle\": {\n    \"cases\": 105,\n    \"endpoints_and_sites\": 332,\n    \"queried_paths\": 121,\n    \"seed\": 13117\n  },\n  \"stable_svg_strokes\": {\n    \"fen-plume\": 240,\n    \"fork\": 3,\n    \"wind-comb\": 642\n  },\n  \"publication_error_checks\": 47,\n  \"plate_queries\": {\n    \"svg_oracle_queries\": 30,\n    \"junction_ties\": [\n      1,\n      2,\n      3\n    ],\n    \"coincident_ties\": [\n      1,\n      2\n    ],\n    \"selected\": 2\n  },\n  \"title_regressions\": 3\n}\n"
+}

@@ -1,0 +1,638 @@
+{
+  "local": "path_consistent",
+  "trace": [
+    {
+      "left": "A",
+      "right": "B",
+      "before": [
+        "before",
+        "meets",
+        "overlaps",
+        "starts",
+        "during",
+        "finishes",
+        "equals",
+        "finished_by",
+        "contains",
+        "started_by",
+        "overlapped_by",
+        "met_by",
+        "after"
+      ],
+      "input": "c01",
+      "candidate": [
+        "overlaps",
+        "started_by"
+      ],
+      "after": [
+        "overlaps",
+        "started_by"
+      ],
+      "sources": [
+        "c01"
+      ]
+    },
+    {
+      "left": "A",
+      "right": "C",
+      "before": [
+        "before",
+        "meets",
+        "overlaps",
+        "starts",
+        "during",
+        "finishes",
+        "equals",
+        "finished_by",
+        "contains",
+        "started_by",
+        "overlapped_by",
+        "met_by",
+        "after"
+      ],
+      "input": "c02",
+      "candidate": [
+        "overlaps",
+        "started_by"
+      ],
+      "after": [
+        "overlaps",
+        "started_by"
+      ],
+      "sources": [
+        "c02"
+      ]
+    },
+    {
+      "left": "A",
+      "right": "D",
+      "before": [
+        "before",
+        "meets",
+        "overlaps",
+        "starts",
+        "during",
+        "finishes",
+        "equals",
+        "finished_by",
+        "contains",
+        "started_by",
+        "overlapped_by",
+        "met_by",
+        "after"
+      ],
+      "input": "c03",
+      "candidate": [
+        "started_by",
+        "overlapped_by"
+      ],
+      "after": [
+        "started_by",
+        "overlapped_by"
+      ],
+      "sources": [
+        "c03"
+      ]
+    },
+    {
+      "left": "B",
+      "right": "C",
+      "before": [
+        "before",
+        "meets",
+        "overlaps",
+        "starts",
+        "during",
+        "finishes",
+        "equals",
+        "finished_by",
+        "contains",
+        "started_by",
+        "overlapped_by",
+        "met_by",
+        "after"
+      ],
+      "input": "c12",
+      "candidate": [
+        "meets",
+        "overlapped_by"
+      ],
+      "after": [
+        "meets",
+        "overlapped_by"
+      ],
+      "sources": [
+        "c12"
+      ]
+    },
+    {
+      "left": "B",
+      "right": "D",
+      "before": [
+        "before",
+        "meets",
+        "overlaps",
+        "starts",
+        "during",
+        "finishes",
+        "equals",
+        "finished_by",
+        "contains",
+        "started_by",
+        "overlapped_by",
+        "met_by",
+        "after"
+      ],
+      "input": "c13",
+      "candidate": [
+        "during",
+        "met_by"
+      ],
+      "after": [
+        "during",
+        "met_by"
+      ],
+      "sources": [
+        "c13"
+      ]
+    },
+    {
+      "left": "C",
+      "right": "D",
+      "before": [
+        "before",
+        "meets",
+        "overlaps",
+        "starts",
+        "during",
+        "finishes",
+        "equals",
+        "finished_by",
+        "contains",
+        "started_by",
+        "overlapped_by",
+        "met_by",
+        "after"
+      ],
+      "input": "c23",
+      "candidate": [
+        "starts",
+        "after"
+      ],
+      "after": [
+        "starts",
+        "after"
+      ],
+      "sources": [
+        "c23"
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "left": "A",
+      "right": "B",
+      "allow": [
+        "overlaps",
+        "started_by"
+      ]
+    },
+    {
+      "left": "A",
+      "right": "C",
+      "allow": [
+        "overlaps",
+        "started_by"
+      ]
+    },
+    {
+      "left": "A",
+      "right": "D",
+      "allow": [
+        "started_by",
+        "overlapped_by"
+      ]
+    },
+    {
+      "left": "B",
+      "right": "C",
+      "allow": [
+        "meets",
+        "overlapped_by"
+      ]
+    },
+    {
+      "left": "B",
+      "right": "D",
+      "allow": [
+        "during",
+        "met_by"
+      ]
+    },
+    {
+      "left": "C",
+      "right": "D",
+      "allow": [
+        "starts",
+        "after"
+      ]
+    }
+  ],
+  "global": "unsatisfiable",
+  "reason": "exhausted",
+  "visited": 37,
+  "proof": {
+    "interval_order": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "fixed": [],
+    "tree": [
+      {
+        "parent": null,
+        "choice": null,
+        "split": [
+          0,
+          1
+        ]
+      },
+      {
+        "parent": 0,
+        "choice": [
+          0,
+          1,
+          "overlaps"
+        ],
+        "split": [
+          1,
+          2
+        ]
+      },
+      {
+        "parent": 1,
+        "choice": [
+          1,
+          2,
+          "meets"
+        ],
+        "split": [
+          0,
+          2
+        ]
+      },
+      {
+        "parent": 2,
+        "choice": [
+          0,
+          2,
+          "overlaps"
+        ],
+        "outcome": "strict_cycle"
+      },
+      {
+        "parent": 2,
+        "choice": [
+          0,
+          2,
+          "started_by"
+        ],
+        "outcome": "strict_cycle"
+      },
+      {
+        "parent": 1,
+        "choice": [
+          1,
+          2,
+          "overlapped_by"
+        ],
+        "split": [
+          0,
+          2
+        ]
+      },
+      {
+        "parent": 5,
+        "choice": [
+          0,
+          2,
+          "overlaps"
+        ],
+        "split": [
+          1,
+          3
+        ]
+      },
+      {
+        "parent": 6,
+        "choice": [
+          1,
+          3,
+          "during"
+        ],
+        "split": [
+          0,
+          3
+        ]
+      },
+      {
+        "parent": 7,
+        "choice": [
+          0,
+          3,
+          "started_by"
+        ],
+        "outcome": "strict_cycle"
+      },
+      {
+        "parent": 7,
+        "choice": [
+          0,
+          3,
+          "overlapped_by"
+        ],
+        "outcome": "strict_cycle"
+      },
+      {
+        "parent": 6,
+        "choice": [
+          1,
+          3,
+          "met_by"
+        ],
+        "split": [
+          2,
+          3
+        ]
+      },
+      {
+        "parent": 10,
+        "choice": [
+          2,
+          3,
+          "starts"
+        ],
+        "outcome": "strict_cycle"
+      },
+      {
+        "parent": 10,
+        "choice": [
+          2,
+          3,
+          "after"
+        ],
+        "outcome": "strict_cycle"
+      },
+      {
+        "parent": 5,
+        "choice": [
+          0,
+          2,
+          "started_by"
+        ],
+        "split": [
+          2,
+          3
+        ]
+      },
+      {
+        "parent": 13,
+        "choice": [
+          2,
+          3,
+          "starts"
+        ],
+        "split": [
+          0,
+          3
+        ]
+      },
+      {
+        "parent": 14,
+        "choice": [
+          0,
+          3,
+          "started_by"
+        ],
+        "split": [
+          1,
+          3
+        ]
+      },
+      {
+        "parent": 15,
+        "choice": [
+          1,
+          3,
+          "during"
+        ],
+        "outcome": "strict_cycle"
+      },
+      {
+        "parent": 15,
+        "choice": [
+          1,
+          3,
+          "met_by"
+        ],
+        "outcome": "strict_cycle"
+      },
+      {
+        "parent": 14,
+        "choice": [
+          0,
+          3,
+          "overlapped_by"
+        ],
+        "outcome": "strict_cycle"
+      },
+      {
+        "parent": 13,
+        "choice": [
+          2,
+          3,
+          "after"
+        ],
+        "split": [
+          0,
+          3
+        ]
+      },
+      {
+        "parent": 19,
+        "choice": [
+          0,
+          3,
+          "started_by"
+        ],
+        "outcome": "strict_cycle"
+      },
+      {
+        "parent": 19,
+        "choice": [
+          0,
+          3,
+          "overlapped_by"
+        ],
+        "outcome": "strict_cycle"
+      },
+      {
+        "parent": 0,
+        "choice": [
+          0,
+          1,
+          "started_by"
+        ],
+        "split": [
+          1,
+          2
+        ]
+      },
+      {
+        "parent": 22,
+        "choice": [
+          1,
+          2,
+          "meets"
+        ],
+        "split": [
+          0,
+          2
+        ]
+      },
+      {
+        "parent": 23,
+        "choice": [
+          0,
+          2,
+          "overlaps"
+        ],
+        "split": [
+          1,
+          3
+        ]
+      },
+      {
+        "parent": 24,
+        "choice": [
+          1,
+          3,
+          "during"
+        ],
+        "split": [
+          0,
+          3
+        ]
+      },
+      {
+        "parent": 25,
+        "choice": [
+          0,
+          3,
+          "started_by"
+        ],
+        "outcome": "strict_cycle"
+      },
+      {
+        "parent": 25,
+        "choice": [
+          0,
+          3,
+          "overlapped_by"
+        ],
+        "split": [
+          2,
+          3
+        ]
+      },
+      {
+        "parent": 27,
+        "choice": [
+          2,
+          3,
+          "starts"
+        ],
+        "outcome": "strict_cycle"
+      },
+      {
+        "parent": 27,
+        "choice": [
+          2,
+          3,
+          "after"
+        ],
+        "outcome": "strict_cycle"
+      },
+      {
+        "parent": 24,
+        "choice": [
+          1,
+          3,
+          "met_by"
+        ],
+        "split": [
+          0,
+          3
+        ]
+      },
+      {
+        "parent": 30,
+        "choice": [
+          0,
+          3,
+          "started_by"
+        ],
+        "outcome": "strict_cycle"
+      },
+      {
+        "parent": 30,
+        "choice": [
+          0,
+          3,
+          "overlapped_by"
+        ],
+        "outcome": "strict_cycle"
+      },
+      {
+        "parent": 23,
+        "choice": [
+          0,
+          2,
+          "started_by"
+        ],
+        "outcome": "strict_cycle"
+      },
+      {
+        "parent": 22,
+        "choice": [
+          1,
+          2,
+          "overlapped_by"
+        ],
+        "split": [
+          0,
+          2
+        ]
+      },
+      {
+        "parent": 34,
+        "choice": [
+          0,
+          2,
+          "overlaps"
+        ],
+        "outcome": "strict_cycle"
+      },
+      {
+        "parent": 34,
+        "choice": [
+          0,
+          2,
+          "started_by"
+        ],
+        "outcome": "strict_cycle"
+      }
+    ]
+  }
+}

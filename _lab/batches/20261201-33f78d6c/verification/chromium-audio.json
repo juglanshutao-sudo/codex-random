@@ -1,0 +1,23 @@
+{
+  "method": "Chromium media playback to ended; Web Audio RMS sampled every 100 ms on a virtual device.",
+  "results": [
+    {
+      "chromium": "156.0.8078.79",
+      "file": "performance/voice.wav",
+      "duration": 8.96,
+      "currentTime": 8.96,
+      "sampled": 89,
+      "nonSilentWindows": 87,
+      "peakWindowRMS": 0.44335412205425945
+    },
+    {
+      "chromium": "156.0.8078.79",
+      "file": "audition/audition.wav",
+      "duration": 2.26,
+      "currentTime": 2.26,
+      "sampled": 22,
+      "nonSilentWindows": 20,
+      "peakWindowRMS": 0.3999109351035613
+    }
+  ]
+}

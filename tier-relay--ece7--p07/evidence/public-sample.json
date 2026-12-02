@@ -1,0 +1,29 @@
+{
+  "source": "pympi/test/sample_3.0.eaf",
+  "commit": "e9eccc4ec37a142f1d0d643f74fa12d342a95c8f",
+  "sha256": "05a396cd3c80f14ed091159bb24c49c3ad7f4860eb5581b10b1d29566466375e",
+  "rows": 8778,
+  "tiers_with_rows": 6,
+  "by_timing": {
+    "direct": 2823,
+    "unresolved": 1965,
+    "inherited": 3990
+  },
+  "rows_with_issues": 1965,
+  "by_issue": {
+    "end_time_unassigned": 1572,
+    "begin_time_unassigned": 1572
+  },
+  "verified_example": {
+    "chain": [
+      "a6784",
+      "a2395",
+      "a1"
+    ],
+    "begin_slot": "ts2",
+    "end_slot": "ts19",
+    "begin": 2000,
+    "end": 5000,
+    "unit": "milliseconds"
+  }
+}

@@ -1,0 +1,14 @@
+test_clip_refuses_replaced_pcm_outside_cue (tests.Instrument.test_clip_refuses_replaced_pcm_outside_cue) ... ok
+test_dry_then_recover_while_keys_held (tests.Instrument.test_dry_then_recover_while_keys_held) ... ok
+test_export_conservation_and_bit_exact_clip (tests.Instrument.test_export_conservation_and_bit_exact_clip) ... ok
+test_feeder_bypass_and_rest (tests.Instrument.test_feeder_bypass_and_rest) ... ok
+test_parse_and_boundaries (tests.Instrument.test_parse_and_boundaries) ... ok
+test_shared_draw_and_rank_changes (tests.Instrument.test_shared_draw_and_rank_changes) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.120s
+
+OK
+Probe | 3.000 s | 0 unpowered spans | /tmp/tmp4it159rz/bundle
+Probe | 3.000 s | 0 unpowered spans | /tmp/tmp0m18j98a/bundle
+two | frames [24000, 72000) | /tmp/tmp0m18j98a/bundle/cue.wav

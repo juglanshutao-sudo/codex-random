@@ -1,0 +1,9 @@
+Chain length 9 | snapshot slots 2 | first forward 107 microsteps
+Method       Predicted   Replay   Peak   Saves   Loads   Initial static cuts
+none               36       36      0       0       0   none
+periodic            9        9      2       2       6   3,6
+quantile           21       21      2       2       2   7,8
+static              9        9      2       2       6   3,6
+bisection           7        7      2       4       9   dynamic
+nested              6        6      2       5       9   dynamic
+Loss 0.0513779439909 | gradient dL/dx0 0.343232576231 (full-tape checked)

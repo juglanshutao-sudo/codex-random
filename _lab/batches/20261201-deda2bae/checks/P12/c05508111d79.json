@@ -1,0 +1,16 @@
+{
+  "slot": "P12",
+  "stage": "V3",
+  "commit": "c05508111d79e9e732622cfdc8aa965e6349dd93",
+  "tree": "d07800a0c9c388bf1b869229f5cc6017e03bcc3d",
+  "executor": "/root",
+  "working_directory": "catacaustic-folios--deda--p12",
+  "command": [
+    "python",
+    "-B",
+    "collision_check.py"
+  ],
+  "exit_code": 0,
+  "output": "{\n  \"circle_257_max_chord_error\": 5.763629772959078e-05,\n  \"circle_513_max_chord_error\": 2.041069485514413e-05,\n  \"circle_1025_max_chord_error\": 1.8745936996023005e-06,\n  \"open_aperture_outward_and_one_leg_clips\": \"pass\",\n  \"suture_center_exposure\": {\n    \"rays\": 401,\n    \"clipped\": 357,\n    \"minimum_path\": 0.5226596093627688\n  },\n  \"comparison_mean_abs_rgb\": 2.3174012933968684,\n  \"pixels_changed_by_more_than_five_codes\": 28059\n}\n",
+  "timestamp_utc": "2026-12-01T18:55:23.930525+00:00"
+}

@@ -4,7 +4,7 @@
   "project_id": "20261201-e903cee0-P13",
   "slot": "P13",
   "name": "Version Cairn",
-  "summary": "给出依赖版本解或最小冲突证据。Constraint propagation and backtracking over finite versions with transitive dependencies, deletions for subset-minimal conflict witnesses.",
+  "summary": "求解依赖版本，或导出可验证的极小冲突集。",
   "category": "G",
   "purpose": "Package tool learners diagnosing incompatible transitive requirements",
   "main_user_action": "Resolve a finite package catalog or extract a replayable minimal conflict from top-level requirements",
@@ -12,20 +12,24 @@
   "inputs_outputs": "Catalog and root requests to lock assignment or unsatisfiable core",
   "path": "version-cairn--e903cee0--p13",
   "owner": "/root/p13",
-  "status": "独立审查中",
+  "status": "研发及独立复验通过",
   "research": false,
   "claim_sequence": 221,
   "initial_claim_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
   "v1_code_commit": "b59bb7268c32a245d2cf48c0930245eb605f7a1a",
+  "final_code_commit": "48e76c2cc80cef2d61e3942a2a13da22f11c19d4",
   "demo": "evidence/session.lock.json",
   "evidence": "evidence/conflict.json",
+  "iterations": "docs/iterations",
   "demand_evidence": "docs/references.md",
   "run": "python cairn.py verify examples/archive-catalog.json examples/revised-session.json evidence/session.lock.json",
   "checks": [
     "python -B -m unittest discover -s tests -v"
   ],
   "review": "REVIEW.md",
+  "version": "V3",
   "review_files": [
+    "reviews/P13-final.md",
     "reviews/P13-independent.md"
   ]
 }

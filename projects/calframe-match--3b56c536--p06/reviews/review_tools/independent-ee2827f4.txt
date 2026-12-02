@@ -1,0 +1,13 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calframe.py --lights /tmp/tmp7cfco1c1/lights --masters sample/masters/common --profile sample/profile.json --format json 
+case baseline exit 0
+summary {'ready': True, 'lights': 2, 'covered': 2, 'masters': 3, 'problems': 0} needs [] problems []
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calframe.py --lights /tmp/tmp7cfco1c1/lights --masters sample/masters/common --profile sample/profile.json --format json 
+case facts exit 0
+summary {'ready': True, 'lights': 2, 'covered': 2, 'masters': 3, 'problems': 0} needs [] problems []
+input metadata [('kind', 'light'), ('detector', 'CCD-A/West'), ('bin_x', '1'), ('bin_y', '1'), ('gain', '100'), ('offset', '20'), ('filter', 'R'), ('train', 'RC8/reducer A'), ('exposure_s', '60'), ('temperature_C', '-10'), ('width', '48'), ('height', '32')]
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calframe.py --lights /tmp/tmp7cfco1c1/lights --masters sample/masters/common --profile sample/profile.json --format json 
+case two other-detector lights exit 1
+summary {'ready': False, 'lights': 2, 'covered': 0, 'masters': 3, 'problems': 0} needs [('bias', 2), ('dark', 2), ('flat', 2)] problems []
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calframe.py --lights /tmp/tmp7cfco1c1/lights --masters sample/masters/common --profile sample/profile.json --format json 
+case mixed malformed SIMPLE exit 1
+summary {'ready': False, 'lights': 2, 'covered': 2, 'masters': 3, 'problems': 1} needs [] problems [{'path': '/tmp/tmp7cfco1c1/lights/bad.fits', 'role': 'lights', 'reason': 'expected SIMPLE primary 2-D image'}]

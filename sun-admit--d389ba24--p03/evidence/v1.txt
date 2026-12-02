@@ -1,0 +1,5 @@
+Wrote 864 policy runs. Fixed fractions: {1800: 0.8, 3600: 0.8, 7200: 0.4}
+{'weather': 'flicker', 'capacity': 3600, 'baseline': 'greedy', 'metric': 'off_minutes', 'mean': -2597.58333, 'lower': -2622.625, 'upper': -2572.5, 'wins': 24}
+{'weather': 'flicker', 'capacity': 3600, 'baseline': 'greedy', 'metric': 'service_pp', 'mean': -3.22632, 'lower': -3.25757, 'upper': -3.19372, 'wins': 0}
+{'weather': 'flicker', 'capacity': 3600, 'baseline': 'fixed', 'metric': 'off_minutes', 'mean': 221.75, 'lower': 199.25, 'upper': 243.91667, 'wins': 0}
+{'weather': 'flicker', 'capacity': 3600, 'baseline': 'fixed', 'metric': 'service_pp', 'mean': 6.09622, 'lower': 5.79953, 'upper': 6.39699, 'wins': 24}

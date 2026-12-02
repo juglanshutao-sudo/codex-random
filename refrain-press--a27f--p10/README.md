@@ -70,3 +70,5 @@ python3 press.py collate draft.json desk.tsv --apply
 * V1 实际编写中英文主题，生成三首独立诗稿；以多个全新 CLI 进程完成生成、变奏、全局注改、重开与导出。[逐步实录](evidence/v1-workshop.txt)
 * V2 独立审查在 Chromium 中发现导出稿四行排成七行，原因是 pre-wrap 同时保留换行和 br。删除合成换行。相同检查由 203px / 七行变为 116px / 四行；PDF 单页含标题和十六行，抽取的全文与 HTML 朗读稿逐行一致。[旧版测量](evidence/v2-print-before.txt) · [修正后测量](evidence/v2-print-after.txt) · [复验脚本](evidence/check_print.py)
 * V3 将独立的单行命令扩展为可带去工作坊的整稿校样。新增版本指纹、位置来源核验、相冲突的改稿提示与原子合并。示例同一母行上的母行编辑及局部编辑在一次保存中完成。[回放拒绝](evidence/collation/reapply.txt) · [测试](evidence/v3-tests.txt)
+
+《末班饭》PDF 嵌入 Noto Serif CJK SC Regular 2.003 的字形子集。字体元数据标明 © 2017–2024 Adobe，采用 SIL Open Font License 1.1。诗稿和校对示例由本项目创作。[字体许可](docs/font-license.txt)

@@ -1,4 +1,5 @@
 """Read the emitted SMF independently of the compiler, through the public CLI."""
+import json
 import struct
 import subprocess
 import sys
@@ -55,9 +56,9 @@ class Workflow(unittest.TestCase):
         self.src = self.root / "tune.abc"
         self.out = self.root / "practice"
 
-    def cli(self, verb):
+    def cli(self, verb, *options):
         return subprocess.run([sys.executable, str(PROJECT / "reed_atlas.py"),
-                              verb, str(self.src), str(self.out)],
+                              verb, str(self.src), str(self.out), *options],
                               capture_output=True, text=True)
 
     def write(self, body, fields="M:4/4\nL:1/8\nQ:1/4=100\nK:D"):
@@ -136,6 +137,69 @@ class Workflow(unittest.TestCase):
         ppqn, notes, end, _ = read_midi(self.out / "performance.mid")
         self.assertEqual(end, ppqn*4)
         self.assertEqual([t for t,k,_ in notes if k==144], [0,120,600,1080])
+
+    def test_pulse_ruler_locates_dotted_eighth_and_sixteenth(self):
+        self.src.write_bytes((PROJECT / "examples/estuary.abc").read_bytes())
+        svg = self.compile()
+        ruler = svg.find(".//s:g[@data-ruler-bar='2']", NS)
+        self.assertIsNotNone(ruler)
+        marks = ruler.findall("s:line[@data-pulse]", NS)
+        notes = svg.findall(".//s:g[@data-duration]", NS)
+        self.assertEqual([m.get("data-pulse") for m in marks],
+                         ["0","1/2","1","3/2","2","5/2","3","7/2","4","9/2","5","11/2"])
+        x = float(next(m.get("x1") for m in marks if m.get("data-pulse")=="3/2"))
+        self.assertAlmostEqual(x,float(notes[5].get("data-x")),places=3)
+        self.assertEqual([t.text for t in ruler.findall("s:text",NS)], list("123456"))
+
+    def practice(self):
+        self.src.write_bytes((PROJECT / "examples/estuary.abc").read_bytes())
+        result = self.cli("practice","--bars","2-3","--bpm","45","--passes","3")
+        self.assertEqual(result.returncode,0,result.stderr)
+
+    def test_practice_repeats_midi_keeps_original_print_numbers(self):
+        self.practice()
+        ppqn, notes, end, meta = read_midi(self.out / "performance.mid")
+        self.assertEqual(end, ppqn*18)
+        self.assertEqual(int.from_bytes(meta[0x51],"big"),round(60_000_000/(45*1.5)))
+        on = [(t,n) for t,k,n in notes if k==144]
+        for index in (0,1,2):
+            start = index*6*ppqn
+            one_pass = [(t-start,p) for t,p in on if start<=t<start+6*ppqn]
+            self.assertEqual(one_pass,[(0,83),(360,81),(480,83),(720,86),
+                                       (1440,88),(1920,86),(2160,83),(2400,81),(2640,79)])
+        root = ET.parse(self.out/"sheet-01.svg")
+        self.assertEqual([g.get("data-ruler-bar") for g in root.findall(".//s:g[@data-ruler-bar]",NS)],["2","3"])
+        self.assertIn("3 passes"," ".join(root.getroot().itertext()))
+        self.assertEqual(self.cli("check").returncode,0)
+        self.src.write_text(self.src.read_text()+"% changed after export\n")
+        self.assertIn("source",self.cli("check").stderr)
+
+    def test_invalid_exercise_does_not_publish(self):
+        self.src.write_bytes((PROJECT / "examples/estuary.abc").read_bytes())
+        for options in [("--bars","9-10"),("--bars","4-2"),("--bars","1","--passes","0"),
+                        ("--bars","1","--bpm","0")]:
+            self.assertEqual(self.cli("practice",*options).returncode,2)
+            self.assertFalse(self.out.exists())
+
+    def test_bad_recipe_has_clean_error(self):
+        self.practice()
+        recipe = self.out/"practice.json"
+        obj = json.loads(recipe.read_text())
+        obj["passes"] = True
+        recipe.write_text(json.dumps(obj))
+        result = self.cli("check")
+        self.assertEqual(result.returncode,2)
+        self.assertIn("recipe",result.stderr)
+        self.assertNotIn("Traceback",result.stderr)
+
+    def test_pickup_alignment_and_extracted_pickup(self):
+        self.write("D2 | E8 | F6 |")
+        result = self.cli("practice","--bars","1","--passes","2")
+        self.assertEqual(result.returncode,0,result.stderr)
+        ruler = ET.parse(self.out/"sheet-01.svg").find(".//s:g[@data-ruler-bar='1']",NS)
+        self.assertEqual([t.text for t in ruler.findall("s:text",NS)],["4"])
+        ppqn, _, end, _ = read_midi(self.out/"performance.mid")
+        self.assertEqual(end,2*ppqn)
 
     def test_long_tune_pagination(self):
         self.write(("DEFGA Bcd | "*40).strip())

@@ -4,13 +4,13 @@
 
 ## 重放
 
-在仓库执行 `git archive 58d5e9f8 run-heat--f032a235--p03 | tar -x -C "$out"`，进入提取的项目。 `review` 指本评审所在目录，`out` 为独立临时目录。归档、测试、数据生成、对比的所有实际命令在 `final_replay.sh` 和 `final_replay.log`，另外的计算路径在 `final_oracle.py` 和 `final_oracle.log`。
+在仓库根目录或解压后的仓库根目录运行以下命令。也可从其他工作目录向 Bash 传入脚本的完整路径。
 
 ```bash
-sh -x verify.sh
-PYTHONPATH=. python "$review/lead_m_probe.py"
-python "$review/final_oracle.py" .
+bash run-heat--f032a235--p03/reviews/final_replay.sh
 ```
+
+脚本从自身路径定位评审探针。完整 Git 克隆会按上文的 V3 提交导出项目；无 Git 历史的发布归档或浅克隆会复制随包项目并核对研究源码、示例和结果的冻结内容摘要。运行输出与临时数据写入新建的临时目录，路径打印在开头。出现 `OUTPUTS_MATCHED` 表示重放、逐文件对照及独立数值核验全部通过。首次终验的原始输出保存在 `final_replay.log` 和 `final_oracle.log`。
 
 11 项测试全部通过。重建 240 个主实验回放（每条轨迹 50,000 个事件）、360 项配对消融和首次共同决策分歧；另重建 216 个过滤器回放（每条轨迹 20,000 个事件）。主网格、报告、示例事件与审计、消融、共同状态 JSON、过滤器网格及报告共 10 份文件逐字节匹配。历史独立探针对 120 个删除密集、额度不同的回放逐项核对可见字典、负查数和读入字节，全部通过。
 

@@ -1,0 +1,15 @@
+work <RUN>
+AdobeMac 3 627212 38ee0fa478f3
+DSPQuattroMarkerLoopRegion 3 618924 c3870d56abb1
+FissionCues 0 622352 be9b01abf6b1
+SoundtrackProMarkers 0 622676 5d993109acba
+{'schema': 'runfold.receipt/1', 'output': '<RUN>/boundary-new.wav', 'changed_cues': 2, 'source_sha256': 'c87a79495005ce8fe0541f4f1500330986d523c5b6a1004760ea9ee474ec6626', 'output_sha256': '7656ec2a4cc0c3d1d35bf20028c3501edd58a308ce281ef06282fcebdf2c54c1', 'audio_sha256': '0ddde28e40838ef6f9853e887f597d6adb5f40eb35d5763c52e1e64d8ba3bfff'}
+reopened CP1252 on first/last frames [{'id': 0, 'frame': 0, 'label': '€ group'}, {'id': 4294967295, 'frame': 9, 'label': ''}]
+refusing overwrite runfold: destination already exists: <RUN>/boundary-new.wav
+frame boundary runfold: cue 4294967295 frame 10 outside [0, 10)
+W05-1 0-loop move {'id': 7, 'before': {'id': 7, 'frame': 3, 'label': None}, 'after': {'id': 7, 'frame': 4, 'label': None}} e5c372dd62553ca17ce51278efa54aa17c2f3b4ae229056627df2e805f92b922
+fully verified ['whole_file', 'audio', 'source']
+non-PCM changed runfold: whole-file SHA-256 differs; audio matches
+audio changed runfold: audio SHA-256 differs from receipt
+wrong master runfold: source SHA-256 differs from receipt
+real loop blocked runfold: moving cues with sampler loops is unsupported
