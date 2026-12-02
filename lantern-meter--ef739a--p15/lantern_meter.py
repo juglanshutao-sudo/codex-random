@@ -8,6 +8,7 @@ from fractions import Fraction
 from functools import lru_cache
 import math
 import os
+import re
 from pathlib import Path
 import sys
 from tempfile import NamedTemporaryFile
@@ -92,6 +93,8 @@ def arrange(tokens, meter):
 
 
 def parse(text, bpm_override=None, meter_override=None):
+    if text.startswith('\ufeff'):
+        text = text[1:]
     title, bpm, meter = 'Untitled rehearsal', 96, 'wSwSwSwS'
     lines = []
     for number, raw in enumerate(text.splitlines(), 1):
@@ -127,18 +130,34 @@ def parse(text, bpm_override=None, meter_override=None):
     return title, lines
 
 
-def timing(lines):
-    clock = Fraction(0)
+def select_lines(lines, span):
+    if span is None:
+        return 1, lines
+    bounds = re.fullmatch(r'([1-9][0-9]*)(?:-([1-9][0-9]*))?', span)
+    if not bounds:
+        raise ValueError('--lines expects a poem line number or an inclusive range such as 2-4')
+    first = int(bounds[1])
+    last = int(bounds[2] or bounds[1])
+    if not 1 <= first <= last <= len(lines):
+        raise ValueError(f'--lines {span} is outside this {len(lines)}-line poem or reversed')
+    return first, lines[first - 1:last]
+
+
+def timing(lines, count_in=0):
+    clock = Fraction(60 * count_in, lines[0].bpm)
     for line in lines:
         beat = Fraction(60, line.bpm)
         yield line, clock, beat
         clock += len(line.meter) * beat
 
 
-def score_text(title, lines):
+def score_text(title, lines, first=1, count_in=0):
     output = [title, 'S strong slot   w weak slot   . rest slot   | breath',
               '+ stressed syllable   - light syllable   / second half of beat', '']
-    for ordinal, (line, start, beat) in enumerate(timing(lines), 1):
+    if count_in:
+        output.append(f'Count-in · {count_in} beats · {lines[0].bpm} BPM · first click accented')
+        output.append('')
+    for ordinal, (line, start, beat) in enumerate(timing(lines, count_in), first):
         output.append(f'Line {ordinal} · source {line.source} · {line.bpm} BPM · cost {line.cost}')
         for index, (slot, group) in enumerate(zip(line.meter, line.slots)):
             remark = ''
@@ -172,19 +191,27 @@ def pulse(sign):
     return values.tobytes()
 
 
-def write_track(path, lines):
+def write_segment(out, onset, end, sign):
+    count = 2 * (round(end * RATE) - round(onset * RATE))
+    click = pulse(sign) if sign else b''
+    out.writeframesraw(click[:count] + bytes(max(0, count - len(click))))
+
+
+def write_track(path, lines, count_in=0):
     with wave.open(str(path), 'wb') as out:
         out.setparams((1, 2, RATE, 0, 'NONE', 'not compressed'))
-        for line, start, beat in timing(lines):
+        lead_beat = Fraction(60, lines[0].bpm)
+        for index in range(count_in):
+            write_segment(out, index * lead_beat, (index + 1) * lead_beat, '+' if index == 0 else '-')
+        for line, start, beat in timing(lines, count_in):
             for i, group in enumerate(line.slots):
                 onset = start + i * beat
                 parts = len(group) or 1
                 for part in range(parts):
-                    first = round((onset + beat * part / parts) * RATE)
-                    last = round((onset + beat * (part + 1) / parts) * RATE)
-                    count = 2 * (last - first)
-                    click = pulse(group[part][0]) if group and group[0] != '|' else b''
-                    out.writeframesraw(click[:count] + bytes(max(0, count-len(click))))
+                    first = onset + beat * part / parts
+                    last = onset + beat * (part + 1) / parts
+                    sign = group[part][0] if group and group[0] != '|' else None
+                    write_segment(out, first, last, sign)
 
 
 def unique_paths(paths):
@@ -202,16 +229,22 @@ def main(argv=None):
     cli.add_argument('--score', type=Path, help='save annotated score (default: print it)')
     cli.add_argument('--bpm', metavar='N', help='override all local tempos (24–300)')
     cli.add_argument('--meter', metavar='Sw.', help='override all local metrical templates')
+    cli.add_argument('--lines', metavar='N[-M]', help='rehearse poem lines N through M, inclusive')
+    cli.add_argument('--count-in', type=int, default=0, metavar='N',
+                     help='lead with 0–32 click beats at the first rehearsed tempo')
     args = cli.parse_args(argv)
     try:
         paths = [p for p in (args.score, args.wav) if p]
         if args.source != '-':
             paths.append(Path(args.source))
         unique_paths(paths)
-        text = sys.stdin.read() if args.source == '-' else Path(args.source).read_text(encoding='utf-8')
+        text = sys.stdin.buffer.read().decode('utf-8') if args.source == '-' else Path(args.source).read_text(encoding='utf-8')
         title, lines = parse(text, tempo(args.bpm) if args.bpm is not None else None,
                              meter_value(args.meter) if args.meter is not None else None)
-        score = score_text(title, lines)
+        first, lines = select_lines(lines, args.lines)
+        if not 0 <= args.count_in <= 32:
+            raise ValueError('--count-in must be from 0 to 32 beats')
+        score = score_text(title, lines, first, args.count_in)
         with ExitStack() as cleanup:
             staged = []
             for target, audio in [(args.score, False), (args.wav, True)]:
@@ -223,7 +256,7 @@ def main(argv=None):
                     tmp_path = Path(tmp.name)
                 cleanup.callback(tmp_path.unlink, missing_ok=True)
                 if audio:
-                    write_track(tmp_path, lines)
+                    write_track(tmp_path, lines, args.count_in)
                 else:
                     tmp_path.write_text(score, encoding='utf-8')
                 staged.append((tmp_path, target))

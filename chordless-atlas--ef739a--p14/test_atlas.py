@@ -3,12 +3,12 @@ import json
 import subprocess
 import sys
 import unittest
-from itertools import combinations
+from itertools import combinations, permutations
 from pathlib import Path
 
 from atlas import mcs, solve
 from graphio import graph
-from verify import verify
+from verify import check_peo, verify
 
 BASE = Path(__file__).resolve().parent
 
@@ -88,6 +88,42 @@ class TestCertificates(unittest.TestCase):
             self.assertEqual(v, min(unnumbered, key=lambda x: (-len(adj[x] & seen), x)))
             self.assertEqual(weight, len(adj[v] & seen))
             seen.add(v)
+
+    def test_all_four_vertex_orderings(self):
+        names = list("abcd")
+        edges = list(combinations(names, 2))
+        for mask in range(1 << len(edges)):
+            adj = graph({"vertices": names, "edges": [list(e) for i, e in enumerate(edges) if mask >> i & 1]})
+            for order in permutations(names):
+                ok = all(b in adj[a] for i, v in enumerate(order)
+                         for a, b in combinations(adj[v] & set(order[i+1:]), 2))
+                if ok:
+                    check_peo(adj, order)
+                else:
+                    with self.assertRaises(ValueError):
+                        check_peo(adj, order)
+
+    def test_dense_and_sparse_ties(self):
+        vertices = [f"v{i}" for i in range(60)]
+        for edges in (list(combinations(vertices, 2)), list(zip(vertices, vertices[1:]))):
+            adj = graph({"vertices": vertices, "edges": [list(e) for e in edges]})
+            trace = mcs(adj, set(adj))
+            selected = set()
+            for v, score in trace:
+                available = set(vertices) - selected
+                self.assertEqual(v, min(available, key=lambda x: (-len(adj[x] & selected), x)))
+                self.assertEqual(score, len(adj[v] & selected))
+                selected.add(v)
+            self.assertEqual(len(selected), len(vertices))
+
+    def test_summary(self):
+        run = subprocess.run([sys.executable, "-B", BASE/"atlas.py", "summary",
+                              BASE/"examples"/"reading-room.json"], capture_output=True, text=True, check=True)
+        self.assertIn("Maximum clique size 3", run.stdout)
+        self.assertIn("Maximum clique size 1", run.stdout)
+        self.assertIn("Induced cycle of length 5", run.stdout)
+        self.assertIn("(1 more)", run.stdout)
+        self.assertEqual(run.stdout.count("Component "), 3)
 
     def test_flexible_certificate(self):
         adj = graph({"vertices":["a","b","c","d","e"],"edges":[["a","b"],["b","c"],["c","d"],["d","a"]]})

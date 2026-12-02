@@ -56,6 +56,24 @@ class Rehearsal(unittest.TestCase):
                 self.assertGreater(abs(samples[edges[i]+1]), 0)
                 self.assertEqual(samples[edges[i]+1000], 0)
 
+    def test_optional_bom_on_utf8_source_and_stdin(self):
+        plain = '@title 檐下\n@meter Sw\n+瓦 -背\n'
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            outputs = []
+            for bom in ('', '\ufeff'):
+                source = base / '檐下.lm'
+                source.write_text(bom + plain, encoding='utf-8')
+                for filepath in (str(source), '-'):
+                    track = base / 'track.wav'
+                    r = subprocess.run([sys.executable, 'lantern_meter.py', filepath, '--wav', str(track)],
+                                       input=source.read_bytes(), capture_output=True, cwd=ROOT)
+                    self.assertEqual(r.returncode, 0, r.stderr)
+                    outputs.append((r.stdout, track.read_bytes()))
+            self.assertTrue(all(pair == outputs[0] for pair in outputs))
+        self.assertEqual(self.call('\ufeff\ufeff'+plain).returncode, 2)
+        self.assertEqual(self.call('@meter S\n\ufeff+雨').returncode, 2)
+
     def test_bad_source_does_not_publish(self):
         for source in ('@meter .\n+word', '@bpm 0\n+sound', '@meter Sw\n+ok unmarked',
                        '@meter S\n+one -two -three'):
@@ -66,6 +84,53 @@ class Rehearsal(unittest.TestCase):
                 self.assertEqual(r.returncode, 2)
                 self.assertIn('line ', r.stderr)
                 self.assertEqual(track.read_bytes(), b'old take')
+
+    def test_excerpt_with_count_in_after_tempo_change(self):
+        from fractions import Fraction
+        source = ('@bpm 60\n@meter S\n+omit\n@bpm 113\n@meter .S\n| +hear -it\n'
+                  '@bpm 79\n@meter wS\n-we +come\n+leave -out\n')
+        with tempfile.TemporaryDirectory() as d:
+            track = Path(d) / 'excerpt.wav'
+            r = self.call(source, '--lines', '2-3', '--count-in', '2', '--wav', track)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn('2 beats', r.stdout)
+            self.assertIn('113 BPM', r.stdout)
+            self.assertIn('Line 2 · source 6', r.stdout)
+            self.assertIn('Line 3 · source 9', r.stdout)
+            self.assertNotIn('omit', r.stdout)
+            self.assertNotIn('leave', r.stdout)
+            with wave.open(str(track)) as w:
+                samples = array.array('h', w.readframes(w.getnframes()))
+            if sys.byteorder != 'little':
+                samples.byteswap()
+            at = Fraction()
+            for sign, bpm, fraction in [('+',113,1), ('-',113,1), ('|',113,1),
+                                         ('+',113,2), ('-',113,2), ('-',79,1), ('+',79,1)]:
+                first = round(at * 16000)
+                at += Fraction(60, bpm * fraction)
+                end = round(at * 16000)
+                seg = samples[first:end]
+                self.assertEqual(max(map(abs, seg)), {'+':17019,'-':7767,'|':0}[sign])
+                self.assertFalse(any(seg[640:]))
+                if sign != '|':
+                    self.assertEqual(seg[0], 0)
+                    self.assertNotEqual(seg[1], 0)
+            self.assertEqual(len(samples), round(at * 16000))
+        solo = self.call(source, '--lines', '2', '--bpm', '120')
+        self.assertEqual(solo.returncode, 0, solo.stderr)
+        self.assertIn('0.000s  01 .  [breath]', solo.stdout)
+        self.assertIn('0.500s  02 S  +hear / -it', solo.stdout)
+        self.assertNotIn('Line 3', solo.stdout)
+
+    def test_impossible_excerpt_preserves_existing_output(self):
+        for flags in (('--lines','0'), ('--lines','2-1'), ('--lines','2'),
+                      ('--lines','1-2'), ('--lines','1-'), ('--count-in','-1')):
+            with self.subTest(flags=flags), tempfile.TemporaryDirectory() as d:
+                score = Path(d) / 'score'
+                score.write_bytes(b'keep')
+                r = self.call('@meter S\n+read', '--score', score, *flags)
+                self.assertEqual(r.returncode, 2)
+                self.assertEqual(score.read_bytes(), b'keep')
 
     def test_conflicting_output(self):
         with tempfile.TemporaryDirectory() as d:

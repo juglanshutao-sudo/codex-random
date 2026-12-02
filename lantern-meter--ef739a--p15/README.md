@@ -47,3 +47,16 @@ python3 evidence/listen_check.py
 ```
 
 V0 穷举两种手算对照；第一种从顺次填入的 15 分降到留首拍的 3 分。V1 对齐、停顿、半拍、错误回滚和变速跨行样本测试通过；示例 WAV 回读与 ffprobe 的原始结果一起保存。[V0 原始输出](evidence/v0.txt) · [V1 用例](test_meter.py) · [测试记录](evidence/v1-tests.txt) · [WAV 实测](evidence/v1-audio.txt) · [方法参照及验收](RESEARCH.md)
+
+## 选段起拍
+
+排练《檐下听雨》最后两句时可从第三诗行开始。先跟三下预备拍，再按原稿的 76 BPM 读第三行，在末行切换为 60 BPM。完整稿的行号与选段的实际播放时间都会保留在谱上。
+
+```sh
+python3 lantern_meter.py examples/rain-listener.lm --lines 3-4 --count-in 3 --score closing.txt --wav closing.wav
+python3 lantern_meter.py examples/night-ferry.lm --lines 2 --count-in 4 --bpm 72 --wav second-line.wav
+```
+
+`--lines` 按有音节或换气的诗行从 1 编号。单行写 `2`，包含两端的区间写 `2-4`。整篇先做格式检查，选段继承前文生效的模板、速度和全局覆盖。预备拍可取 0 至 32，默认 0；使用选段首行的实际速度，第一下重、其后弱。若选段以换气开头，预备拍结束后仍留足整拍空白。源文件和标准输入都接受 UTF-8 文件开头的单个 BOM。
+
+V2 修正了独立审查发现的带 BOM 文稿首行误报。普通和带 BOM 的文件及 stdin 共四种输入，生成的谱与 WAV 逐字节相同。V3 增加选段和预备拍；上例实际回读 13 个拍位，含五个重音、七个轻音和一拍完整静音，共 177684 帧。另测选段首拍换气、双音分拍、两种非整除 BPM、越界保护，默认示例谱和 WAV 经 cmp 与 V1 保存版本逐字节相同。[V2 测试](evidence/v2-tests.txt) · [V3 测试](evidence/v3-tests.txt) · [选段逐帧结果](evidence/v3-excerpt.txt) · [复现脚本](evidence/excerpt_check.py)

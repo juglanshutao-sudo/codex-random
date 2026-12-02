@@ -1,8 +1,25 @@
 """Check every component certificate directly against a JSON graph."""
 import argparse
-from itertools import combinations
 
 from graphio import components, graph, read_json
+
+
+def check_peo(adj, order):
+    """Insert vertices backwards. Existing suffix neighborhoods are already cliques."""
+    active = set()
+    newest_neighbor = {}
+    for v in reversed(order):
+        parent = newest_neighbor.pop(v, None)
+        if parent is not None:
+            # The other active neighbors of v all follow parent in the order.
+            # If they touch parent, the already-checked clique at parent contains them.
+            missing = (adj[v] & active) - adj[parent]
+            missing.discard(parent)
+            if missing:
+                raise ValueError(f"removing {v!r} leaves nonadjacent neighbors {parent!r}, {min(missing)!r}")
+        for u in adj[v] - active:
+            newest_neighbor[u] = v
+        active.add(v)
 
 
 def verify(adj, proof):
@@ -33,14 +50,7 @@ def verify(adj, proof):
         if kind == "peo":
             if members != groups[index]:
                 raise ValueError("ordering omits part of the component")
-            # Check the mathematical definition, independent of MCS or its parent test.
-            remaining = members.copy()
-            for v in seq:
-                remaining.remove(v)
-                later = adj[v] & remaining
-                for a, b in combinations(sorted(later), 2):
-                    if b not in adj[a]:
-                        raise ValueError(f"removing {v!r} leaves nonadjacent neighbors {a!r}, {b!r}")
+            check_peo(adj, seq)
         elif kind == "hole":
             if len(seq) < 4:
                 raise ValueError("hole requires at least four vertices")

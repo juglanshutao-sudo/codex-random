@@ -50,18 +50,29 @@ def trace_path(base, change):
               "events": [], "regions": []}
     if disc.is_zero:
         return {**result, "branch_identity": "persistent_multiple"}
-    events = disc.intervals(inf=0, sup=1, eps=Q(1, 2**48))
+    # Distinct isolators may share an endpoint, including a rational root
+    # isolated as a single point. Tighten until each open parameter region
+    # admits a strictly interior rational witness. Positive separation of
+    # finitely many distinct events and non-event boundaries ensures termination.
+    tolerance = Q(1, 2**48)
+    while True:
+        events = disc.intervals(inf=0, sup=1, eps=tolerance)
+        bands = [box for box, _ in events]
+        if not bands or bands[0] != (0, 0):
+            bands.insert(0, (Q(0), Q(0)))
+        if bands[-1] != (1, 1):
+            bands.append((Q(1), Q(1)))
+        if all(left[1] < right[0] for left, right in zip(bands, bands[1:])):
+            break
+        tolerance *= tolerance
     result["events"] = [{"lo":str(lo), "hi":str(hi), "order":int(order)}
                          for (lo,hi), order in events]
-    # Every open portion between events has constant discriminant sign. Even
-    # when two isolators touch, their shared rational endpoint can be a witness.
-    bands = [(Q(0),Q(0)), *(box for box, _ in events), (Q(1),Q(1))]
     for (_,last), (first,_) in zip(bands,bands[1:]):
         witness = (last+first)/2
         value = disc.eval(witness)
-        if value:
-            result["regions"].append({"sample_t":str(witness), "sign":int(sp.sign(value)),
-                                      "real_roots":base.degree() if value > 0 else base.degree()-2})
+        assert value != 0
+        result["regions"].append({"sample_t":str(witness), "sign":int(sp.sign(value)),
+                                  "real_roots":base.degree() if value > 0 else base.degree()-2})
     result["branch_identity"] = "collision_on_path" if events else "certified_order"
     return result
 

@@ -55,6 +55,27 @@ class ConditionTests(unittest.TestCase):
         at_start = compare([Q(0),Q(0),Q(0)], [Q(-1),Q(0),Q(0)])
         self.assertEqual(at_start["path"]["events"], [{"lo":"0","hi":"0","order":2}])
 
+    def test_nearby_events_have_a_strictly_interior_witness(self):
+        e = Q(1, 2**100)
+        row = compare([Q(0), e, Q(1)], [Q(0), -2*e, Q(2)])
+        events = row["path"]["events"]
+        self.assertEqual([v["order"] for v in events], [2, 2])
+        self.assertLess(Q(events[0]["hi"]), Q(events[1]["lo"]))
+        samples = [Q(region["sample_t"]) for region in row["path"]["regions"]]
+        self.assertEqual(len(samples), 3)
+        for lo, sample, hi in zip((0,(1-e)/2,Q(1,2)), samples, ((1-e)/2,Q(1,2),1)):
+            self.assertLess(lo,sample)
+            self.assertLess(sample,hi)
+
+    def test_close_events_at_path_boundaries(self):
+        e = Q(1, 2**120)
+        for start in (e, 1-e):
+            # (x-start)(x-1+t) crosses at t=1-start.
+            row = compare([start, Q(1)], [-start, Q(1)])
+            samples = [Q(reg["sample_t"]) for reg in row["path"]["regions"]]
+            self.assertEqual(len(samples), 2)
+            self.assertTrue(0 < samples[0] < 1-start < samples[1] < 1)
+
     def test_safe_continuation(self):
         row = compare([Q(-1),Q(1)], [-Q(3),Q(0)])
         self.assertEqual(row["path"]["events"], [])

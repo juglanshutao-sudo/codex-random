@@ -60,4 +60,5 @@ python -m unittest -v
 - V1 提供输入到带界输出的 CLI、288 个扰动案例、8 个重根案例和重放命令。单元测试核对有理数输入、基线、实根合并、共轭对和固定根。[验证](evidence/tests-v1.txt)
 - V2 按 P09、P12 复审意见补充最近根间距和最坏例，改用向上舍入。标准库审计器在原 564 个相对上界中发现 236 个向下舍入，修复后为零；绝对上界相应从 287 个降至零。[独立复核入口](../_lab/batches/20261202-ef739a/reviews/P03/) · [原始 V1 输出](evidence/v1/) · [复验输出](evidence/v2-bounds-audit.txt)
 - V3 依据 P13 的交叉反例检查全路径的判别式，覆盖中点共轭、偶数阶交叉和起终点重根。11 个测试通过；全部网格决策保持。运行 `python audit_bounds.py evidence/cases.jsonl.gz` 可校验 1128 个导出界。[测试输出](evidence/tests-v3.txt) · [终端实例](evidence/terminal.txt)
+- V4 复现 P13 给出的近碰撞反例。当两个判别式零点仅相距 2^-101 时，V3 的两个有理区间共享端点，使中间参数段漏掉见证点。现在逐次缩紧精度，直到相邻隔离区间与非事件端点严格分开，再给每个开段取样。反例得到两个碰撞、三个严格内部的有理见证点；另覆盖距离起点或终点 2^-120 的碰撞。13 项测试通过，重新生成的四份网格数据与 V3 逐字节相同。[可重放输入](examples/nearby-events.json) · [修正后的输出](evidence/nearby-events.txt) · [测试](evidence/tests-v4.txt) · [版本指纹](evidence/v4-sha256.txt)
 - 项目编号 P03，批次 20261202-ef739a，负责人 p03。旧选题的探针在 superseded/ 留存。
