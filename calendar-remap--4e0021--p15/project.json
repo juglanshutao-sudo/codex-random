@@ -7,11 +7,11 @@
   "owner": "/root/calendar",
   "purpose": "For climate analysts aggregating quantities defined over incompatible model calendars.",
   "main_user_action": "Transfer interval totals or means between explicitly bounded calendars, inspect conservation, coverage and unobserved intervals.",
-  "core_mechanism": "Compute overlap in a declared fractional model year or matched date policy and propagate quantities by covered duration with diagnostics.",
+  "core_mechanism": "Intersect bounded intervals using exact rational year fractions, preserve totals or interval means on observed support, and trace selected outputs to individual inputs.",
   "inputs_outputs": "Binned CF-style data plus source/target calendar definitions → rebinned series, mass budget and coverage.",
   "project_path": "calendar-remap--4e0021--p15",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V3",
   "keywords": [
     "CF conventions",
     "NetCDF3",
@@ -27,8 +27,15 @@
     "evidence/tests.txt",
     "evidence/comparison.txt",
     "examples/rain-leap/budget.json",
-    "examples/temperature-monthly/budget.json"
+    "examples/temperature-monthly/budget.json",
+    "evidence/v2-replay.txt",
+    "evidence/v2-tests.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-rain-trace.json",
+    "evidence/v3-boundaries.json"
   ],
-  "review": [],
+  "review": [
+    "reviews/independent.md"
+  ],
   "name": "Calendar Remap"
 }

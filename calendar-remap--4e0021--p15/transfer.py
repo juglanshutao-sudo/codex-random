@@ -1,10 +1,22 @@
 """Two sorted interval streams are intersected in exact year-fraction coordinates."""
 from collections import defaultdict
+from dataclasses import dataclass
 from fractions import Fraction as F
+
 from calendar_axis import first, segments
 
 
-def remap(src_cal, src, values, method, dst_cal, dst):
+@dataclass(frozen=True)
+class Intersection:
+    source_index: int
+    year: int
+    left_phase: F
+    right_phase: F
+    target_days: F
+    source_cell_fraction: F
+
+
+def remap(src_cal, src, values, method, dst_cal, dst, *, trace=None):
     target_parts = list(segments(dst_cal, dst))
     coverage = [F(0) for _ in dst]
     integrals = coverage.copy()
@@ -15,17 +27,16 @@ def remap(src_cal, src, values, method, dst_cal, dst):
     for year, left, right, i in segments(src_cal, src):
         budget = budgets[year]
         value = values[i]
-        if value is None:
+        if value is None and not trace:
             continue
         src_days = first(src_cal, year+1) - first(src_cal, year)
         dst_days = first(dst_cal, year+1) - first(dst_cal, year)
-        if method == "sum":
-            density = F(value) * src_days / (src[i][1] - src[i][0])
-        else:
-            density = F(value) * dst_days
-        whole = density * (right-left)
-        budget["input"] += whole
-        budget["absolute_input"] += abs(whole)
+        source_width = src[i][1] - src[i][0]
+        if value is not None:
+            density = F(value) * (F(src_days, source_width) if method == "sum" else dst_days)
+            whole = density * (right-left)
+            budget["input"] += whole
+            budget["absolute_input"] += abs(whole)
         covered = F(0)
         while j < len(target_parts) and (target_parts[j][0], target_parts[j][2]) <= (year, left):
             j += 1
@@ -34,17 +45,23 @@ def remap(src_cal, src, values, method, dst_cal, dst):
             ty, tl, tr, n = target_parts[k]
             if ty != year or tl >= right:
                 break
-            overlap = min(right, tr) - max(left, tl)
+            start, stop = max(left, tl), min(right, tr)
+            overlap = stop-start
             if overlap > 0:
-                coverage[n] += overlap * dst_days
-                integrals[n] += density * overlap
-                budget["allocated"] += density * overlap
-                covered += overlap
-                if last_source[n] != i:
-                    counts[n] += 1
-                    last_source[n] = i
+                if trace is not None and n in trace:
+                    trace[n].append(Intersection(i, year, start, stop, overlap * dst_days,
+                                                 overlap * src_days / source_width))
+                if value is not None:
+                    coverage[n] += overlap * dst_days
+                    integrals[n] += density * overlap
+                    budget["allocated"] += density * overlap
+                    covered += overlap
+                    if last_source[n] != i:
+                        counts[n] += 1
+                        last_source[n] = i
             k += 1
-        budget["outside"] += density * (right-left-covered)
+        if value is not None:
+            budget["outside"] += density * (right-left-covered)
     for year, *_ in target_parts:
         budgets[year]
     rows = []

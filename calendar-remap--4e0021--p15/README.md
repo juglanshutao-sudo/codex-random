@@ -40,7 +40,7 @@ One NetCDF3 file, `time(time)`, explicit `time.calendar`, `time.units` and `time
 
 A series has exactly one `time` dimension. `time: sum` accepts `mm`, `m`, `kg m-2`, or `1`. `time: mean` accepts `K`, `degC`, `degree_Celsius`, `mm day-1`, `kg m-2 s-1`, or `1`. This is an explicit units vocabulary. A mean flux is treated as a state on normalized phase and retains its magnitude. An analyst who needs conserved physical water from a flux must first integrate each source interval into an amount. Fill, missing_value, valid range and NaN remove support.
 
-Split both axes at every January 1. In each year intersect source and target intervals as exact rational fractions of their respective year lengths. If their intersection spans fraction `p`, a source amount `A` covering `d` whole source days contributes `A × p × source_year_days / d`. A source mean `M` contributes `M × p × target_year_days` to the numerator and `p × target_year_days` to the observed duration. This assumes uniform accumulation or constant state inside each source cell. A January-crossing source amount is divided by the entire cell's duration. A remaining gap contributes neither value nor support. Date events and maxima can shift. Internal rational arithmetic uses the decimal string representation of stored numeric inputs. Exports use float64.
+Split both axes at every January 1. In each year intersect source and target intervals as exact rational fractions of their respective year lengths. If their intersection spans fraction `p`, a source amount `A` covering `d` whole source days contributes `A × p × source_year_days / d`. A source mean `M` contributes `M × p × target_year_days` to the numerator and `p × target_year_days` to the observed duration. This assumes uniform accumulation or constant state inside each source cell. A January-crossing source amount is divided by the entire cell's duration. A remaining gap contributes neither value nor support. Date events and maxima can shift. Internal rational arithmetic uses the decimal string representation of stored numeric inputs. Quantity exports use float64. Custom target grids retain their original time coordinate type, epoch, units, centers and edges.
 
 ## Reproduction, provenance and chronology
 
@@ -49,4 +49,25 @@ Original synthetic forcing and both output NetCDFs are included. Rebuild the sou
 - V0, 2026-12-01. The standalone rational pulse probe established the 1/61 and 60/61 split. [Probe receipt](evidence/v0.txt)
 - V1, 2026-12-02. Added cross-year interval sweep, bounded NetCDF3 input and output, custom target grids, separate sum/mean semantics, missing coverage and reopened export budgets. Eight tests include an exhaustive independent integer-tick oracle over four calendar pairs, cross-year deduplication, failure diagnostics and custom-grid clipping. [Test receipt](evidence/tests.txt)
 - Run `python compare.py` for a pulse comparison with same-date relabeling and linear interpolation between endpoint-aligned day-of-year coordinates. These are explicit local reference algorithms. The external xarray/xclim packages are documented workflow comparators. [Measured results](evidence/comparison.txt)
-- Remaining comparison gap for a later edition: trace a disputed target cell to individual source indices, exact weights and source/target bounds. V1 stores counts and coverage.
+- V1 comparison gap: a disputed target cell had counts and coverage, but the analyst could not identify its contributing source rows. V3 adds selected-cell tracing.
+
+## V2 · 可重新读取的自定义时间边界
+
+独立复核构造了以 2001-12-30 为起点、每格仅 10⁻¹⁰ 秒的两格数据。V1 将数据改用年初为起点的双精度天数，导致两个区间都退化成 [359,359]，尽管总量检查仍然通过。V2 对自定义网格保留原有数值类型、坐标原点、中心及边界。写出后按完整输入规则重读取时间轴，逐区间核对实际边界，再验证总量。复核者的原始样例经过两次连续转换，边界仍为 [0,10⁻¹⁰] 和 [10⁻¹⁰,2×10⁻¹⁰] 秒，对应 4 mm 和 9 mm。[独立评审](reviews/independent.md) · [复测原始输出](evidence/v2-replay.txt) · [9 项 V2 测试](evidence/v2-tests.txt)
+
+## V3 · 解释某个目标区间
+
+```bash
+python calendar_remap.py examples/forcing.nc rain --calendar proleptic_gregorian --years 2000 2000 --trace 59 60 132 183 --out /tmp/calendar-traced-rain
+python boundary_study.py
+```
+
+In the resulting `trace.json`, target and source indices start at zero. Each record carries its calendar-year label and exact rational bounds. Source and target cell edges are expressed as days elapsed from January 1 of the indicated year. Intersection endpoints use a common fraction of the labeled year. Each intersection includes its source value, overlap length, weight and contribution. A source cell that crosses New Year can appear as two pieces with one contributor ID. A sum uses the fraction of the source cell. A mean uses the fraction of observed target duration. For partially observed means the weights of observed pieces add up to one. Exact JSON quantities are strings such as `"1/61"`; missing quantities are null.
+
+The published example isolates two distinct causes of lost support. Target row 132 is dry over the observed sixth of its day and has no source interval for the other five sixths. Row 183 has an explicitly missing source value throughout. Source row 59, the 61 mm storm on model February 30, supplies 1 mm to target row 59 and 60 mm to target row 60. The two exact weights are 1/61 and 60/61. [Selected-cell trace](evidence/v3-rain-trace.json) · [12 regression tests](evidence/v3-tests.txt)
+
+The accompanying experiment enumerates the destination weights of every possible isolated one-unit daily pulse for five calendar/year pairs. With a 360-day source mapped into Gregorian 2001, all 360 pulses conserve annual amount. Sixteen of them send some water across a named month boundary and five send the entire pulse across. In leap year 2000 the corresponding counts are nine and zero. The noleap identity grid moves no pulse across a month boundary. A zero annual budget residual therefore cannot by itself validate monthly storm attribution. These are properties of the chosen year-fraction policy, measured on idealized daily pulses. [Five-calendar-pair comparison](evidence/v3-boundaries.json)
+
+### Reuse
+
+Original source code and synthetic sample generators are available under the [MIT license](LICENSE). The project also releases the original synthetic fixtures and example results under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The external CF, xarray and xclim publications retain their respective rights.

@@ -1,5 +1,6 @@
 """Conservative bounded CF-style time-series remapping for NetCDF3."""
 import argparse
+from dataclasses import dataclass
 from fractions import Fraction as F
 import json
 import math
@@ -12,6 +13,7 @@ import tempfile
 import numpy as np
 from scipy.io import netcdf_file
 
+from cell_trace import explain
 from calendar_axis import axis_units, canonical, first, regular, year_of
 from transfer import remap
 
@@ -113,21 +115,42 @@ def read_source(path, name):
     return cal, bounds, method, units, values
 
 
-def write_series(path, cal, dst, name, method, units, rows):
-    origin_year = year_of(cal, dst[0][0])
-    origin = first(cal, origin_year)
+@dataclass
+class AxisEncoding:
+    units: str
+    centers: np.ndarray
+    edges: np.ndarray
+
+
+def read_grid(path):
+    with netcdf_file(path, "r", mmap=False) as nc:
+        cal, bounds = read_axis(nc)
+        time = variable(nc, "time")
+        edges = variable(nc, attr(time, "bounds"))
+        encoding = AxisEncoding(attr(time, "units"), time[:].copy(), edges[:].copy())
+    return cal, bounds, encoding
+
+
+def regular_encoding(cal, dst):
+    year = year_of(cal, dst[0][0])
+    origin = first(cal, year)
+    edges = np.asarray([(a-origin, z-origin) for a, z in dst], dtype=np.float64)
+    return AxisEncoding(f"days since {year:04d}-01-01", edges.mean(axis=1), edges)
+
+
+def write_series(path, cal, dst, name, method, units, rows, encoding):
     with netcdf_file(path, "w") as nc:
         nc.Conventions = "CF-1.12"
         nc.title = "Fractional model year interval transfer"
         nc.calendar_alignment = "January 1 aligned; linear year phase; uniform source cell"
         nc.createDimension("time", len(dst))
         nc.createDimension("nv", 2)
-        t = nc.createVariable("time", "d", ("time",))
+        t = nc.createVariable("time", encoding.centers.dtype.char, ("time",))
         t.standard_name, t.axis = "time", "T"
-        t.units, t.calendar, t.bounds = f"days since {origin_year:04d}-01-01", cal, "time_bounds"
-        b = nc.createVariable("time_bounds", "d", ("time", "nv"))
-        b[:] = [[float(a-origin), float(z-origin)] for a, z in dst]
-        t[:] = [float((F(a) + z)/2-origin) for a, z in dst]
+        t.units, t.calendar, t.bounds = encoding.units, cal, "time_bounds"
+        b = nc.createVariable("time_bounds", encoding.edges.dtype.char, ("time", "nv"))
+        b[:] = encoding.edges
+        t[:] = encoding.centers
         v = nc.createVariable(name, "d", ("time",))
         v.units, v.cell_methods, v._FillValue = units, f"time: {method}", np.float64(FILL)
         v.ancillary_variables = "known_component coverage contributor_count"
@@ -147,14 +170,17 @@ def write_series(path, cal, dst, name, method, units, rows):
             var[:] = vals
 
 
-def verify_export(path, method, budgets):
+def verify_export(path, method, budgets, dst_cal, dst):
     with netcdf_file(path, "r", mmap=False) as nc:
         vals = nc.variables["known_component"][:].copy()
         cov = nc.variables["coverage"][:].copy()
-        edges = nc.variables["time_bounds"][:].copy()
+        actual_cal, actual_bounds = read_axis(nc)
+        if actual_cal != dst_cal or actual_bounds != dst:
+            raise ValueError("reopened target calendar or interval bounds differ from requested grid")
         use = vals != FILL
         if method == "mean":
-            vals = vals * cov * (edges[:,1]-edges[:,0])
+            durations = np.array([float(z-a) for a, z in actual_bounds])
+            vals = vals * cov * durations
         measured = math.fsum(float(v) for v in vals[use])
     expected = float(sum(a["input"]-a["outside"] for a in budgets.values()))
     tolerance = 1e-10 * max(1, float(sum(a["absolute_input"] for a in budgets.values())))
@@ -170,21 +196,24 @@ def execute(args):
     if args.grid:
         if args.years or args.frequency:
             raise ValueError("--grid supplies its own years and bounds")
-        with netcdf_file(args.grid, "r", mmap=False) as nc:
-            dst_cal, dst = read_axis(nc)
+        dst_cal, dst, encoding = read_grid(args.grid)
     else:
         if not args.years:
             raise ValueError("--calendar requires --years FIRST LAST")
         dst_cal = canonical(args.calendar)
         dst = regular(dst_cal, *args.years, args.frequency or "daily")
+        encoding = regular_encoding(dst_cal, dst)
     if args.out.exists():
         raise ValueError(f"output directory already exists: {args.out}")
-    rows, budgets = remap(src_cal, src, values, method, dst_cal, dst)
+    trace = {i: [] for i in args.trace} if args.trace else None
+    if trace is not None and any(i < 0 or i >= len(dst) for i in trace):
+        raise ValueError(f"trace index outside target grid; valid indices 0..{len(dst)-1}")
+    rows, budgets = remap(src_cal, src, values, method, dst_cal, dst, trace=trace)
     stage = Path(tempfile.mkdtemp(prefix=".calendar-remap-", dir=args.out.parent))
     try:
         fn = stage/"series.nc"
-        write_series(fn, dst_cal, dst, args.variable, method, units, rows)
-        check = verify_export(fn, method, budgets)
+        write_series(fn, dst_cal, dst, args.variable, method, units, rows, encoding)
+        check = verify_export(fn, method, budgets, dst_cal, dst)
         annual = {}
         for year, b in sorted(budgets.items()):
             annual[str(year)] = {k: float(v) for k,v in b.items()}
@@ -197,6 +226,9 @@ def execute(args):
                       partial=sum(0 < r[2] < 1 for r in rows), empty=sum(r[2] == 0 for r in rows),
                       annual=annual, export_check=check)
         (stage/"budget.json").write_text(json.dumps(report, indent=2, allow_nan=False)+"\n")
+        if trace is not None:
+            audit = explain(trace, src_cal, src, values, method, dst_cal, dst, rows, units)
+            (stage/"trace.json").write_text(json.dumps(audit, indent=2, allow_nan=False)+"\n")
         stage.rename(args.out)
     finally:
         if stage.exists():
@@ -213,6 +245,8 @@ def main(argv=None):
     grid.add_argument("--calendar", help="construct daily or monthly target cells")
     parser.add_argument("--years", nargs=2, type=int, metavar=("FIRST", "LAST"))
     parser.add_argument("--frequency", choices=("daily","monthly"))
+    parser.add_argument("--trace", nargs="+", type=int, metavar="INDEX",
+                        help="include exact source weights for selected zero-based target rows")
     parser.add_argument("--out", required=True, type=Path, help="new output directory")
     args = parser.parse_args(argv)
     try:
