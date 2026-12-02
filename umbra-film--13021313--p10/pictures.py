@@ -4,7 +4,7 @@ import random
 from functools import lru_cache
 
 import numpy as np
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw
 
 W, H = 800, 450
 INK = '#252e35'
@@ -129,9 +129,23 @@ def willow(d, season, x, y, scale, seed):
             ex = ax2+rng.uniform(-32,32)
             ey = ay2+rng.uniform(-31,-10)
             limb([(ax2,ay2),(ex,ey)],1.3,ink)
+            if season == 'spring':
+                # Catkins sit on the twig itself, leaving open sky between the buds.
+                for q in (.48,.8,.98):
+                    px,py = point(ax2+q*(ex-ax2),ay2+q*(ey-ay2))
+                    d.ellipse((px-2*scale,py-4*scale,px+2*scale,py+scale),
+                              fill='#d7c9a6')
+                continue
             if season == 'winter':
                 continue
-            hang = rng.uniform(24,85)
+            if season == 'summer':
+                # Four or five overlapping masses read as a crown even at print size.
+                radius = rng.uniform(15,27)
+                xx,yy=point(ex,ey)
+                d.ellipse((xx-radius*scale,yy-radius*scale,
+                           xx+radius*scale,yy+radius*.8*scale),
+                          fill=mix(ink,pale,rng.uniform(.15,.8)))
+            hang = rng.uniform(42,96)
             strand = bez((ex,ey),(ex-5,ey+hang*.45),(ex-18,ey+hang))
             limb(strand,1,pale)
             for q,(xx,yy) in enumerate(strand[:-1]):
@@ -142,11 +156,15 @@ def willow(d, season, x, y, scale, seed):
         limb([(a,-18),(a+2,-47),(a+2,-81)],1,pale)
 
 
+def canopy_y(tip, radius, u):
+    return tip + radius*.43*(1-math.sqrt(max(0,1-u*u))) + abs(u)*radius*.028
+
+
 def umbrella(d, cx, tip, radius):
     """Red oilpaper canopy viewed in profile. Every rib ends at a scallop cusp."""
     h = radius*.43
     def upper(u):
-        return tip + h*(1-math.sqrt(max(0,1-u*u))) + abs(u)*radius*.028
+        return canopy_y(tip,radius,u)
     us = [-1,-.82,-.51,-.14,.21,.55,.83,1]
     cols = ['#9b4235','#b95740','#c76849','#d68158','#c76d4c','#b95e42','#a64d38']
     for j,(ul,ur,col) in enumerate(zip(us,us[1:],cols)):
@@ -284,12 +302,36 @@ def frame(shot,t):
                 yy = tip+rad*.43*(1-math.sqrt(max(0,1-((xx-cx)/rad)**2)))
                 d.line((xx,yy,xx+4,yy-.5),fill='#d6d7c9',width=2)
     if kind=='shelter':
-        cx = -70+ease((u-.1)/.67)*423
-        tip,rad=26,278
+        cx = -25+ease(u/.49)*287
+        tip,rad=135,255
         d.line((cx,tip,cx,454),fill='#76563d',width=8)
         edge=umbrella(d,cx,tip,rad)
         dry=(cx,edge,rad)
-        bird(d,493,372-5*max(0,math.sin(t*4))**10,1.5,face=-1)
+        # A textured bank stone gives the feet an uninterrupted horizon contact.
+        base_x=493
+        ground=375
+        d.polygon([(443,390),(457,378),(479,ground-1),(510,ground-1),
+                   (531,381),(541,392),(518,397),(455,397)],fill='#6a7770')
+        d.line([(457,378),(479,ground-1),(510,ground-1),(530,381)],fill='#adb1a0',width=2)
+        d.line([(467,388),(483,384),(499,385)],fill='#86928a',width=2)
+        # The outer arc clears the canopy hem, then the bird turns onto the roof.
+        launch,land_on_roof=.55,.88
+        progress=max(0,min(1,(u-launch)/(land_on_roof-launch)))
+        perch_x=cx+rad*.77
+        perch_y=canopy_y(tip,rad,.77)
+        if progress <= .48:
+            h=ease(progress/.48)
+            bx=base_x+h*97
+            by=ground+h*(perch_y-ground-46)
+        else:
+            h=ease((progress-.48)/.52)
+            bx=base_x+97+h*(perch_x-base_x-97)
+            by=perch_y-46*(1-h)
+        face=1 if progress<.46 else -1
+        if progress == 0:
+            face=-1 if u<.45 else 1
+        bird(d,bx,by,1.4-.25*progress,-math.cos(progress*math.pi*5),face,
+             flying=0<progress<1)
     if kind in ('ride','leave','return'):
         cx,tip,rad = (111-move*.5,185+math.sin(t*2.7)*2,290) if kind=='ride' else (93-move*.35,238,287)
         if kind=='return': cx,tip,rad = 143-move*.35,239,252
@@ -297,7 +339,7 @@ def frame(shot,t):
         edge=umbrella(d,cx,tip,rad)
         dry=(cx,edge,rad)
         perchx=cx+rad*.82
-        perchy=tip+rad*.43*(1-math.sqrt(1-.82**2))+.82*rad*.028
+        perchy=canopy_y(tip,rad,.82)
         if kind=='ride':
             bird(d,perchx,perchy,1.02)
         elif kind=='leave':

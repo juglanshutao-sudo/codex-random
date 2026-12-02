@@ -38,11 +38,14 @@ def label(value, context):
     return value
 
 
+CHANNEL_NAME = r"[A-Za-z0-9][A-Za-z0-9_.-]*"
+
+
 def named(obj, context):
     if not isinstance(obj, dict) or not obj:
         raise ValueError(f"{context} must be a nonempty object")
     for key in obj:
-        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", key):
+        if not re.fullmatch(CHANNEL_NAME, key):
             raise ValueError(f"invalid {context} name: {key}")
     return obj
 
@@ -160,6 +163,17 @@ def replay(framefile, t):
         header = next(reader, [])
         if len(header) < 2 or header[0] != "time_ms":
             raise ValueError("expected a Cuefade frames.csv header")
+        names = set()
+        last_address = 0
+        for column in header[1:]:
+            match = re.fullmatch(rf"U1\.([0-9]{{3}}) ({CHANNEL_NAME})", column)
+            if not match:
+                raise ValueError(f"invalid frame column: {column!r}")
+            address, name = int(match[1]), match[2]
+            if not last_address < address <= 512 or name in names:
+                raise ValueError("frame columns require unique names and ascending addresses 1..512")
+            last_address = address
+            names.add(name)
         last = None
         previous = -1
         for row in reader:

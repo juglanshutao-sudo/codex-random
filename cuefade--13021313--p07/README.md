@@ -25,3 +25,5 @@ The sampler starts at zero, includes the exact show endpoint once, and rounds ha
 ## Production notes
 
 Read [design, workflow and references](METHOD.md) and [the stage log](STAGES.md). The scope is a single linear cue stack with predetermined rehearsal GO times. Physical dimmer response, operator reaction time, HTP mixing and console import are outside the verified model.
+
+The frame header begins with `time_ms`, followed by columns such as `U1.001 pier.wash`. Addresses must be three ASCII digits, in increasing order within 001–512. Channel names follow the patch naming rules. Each name and each address appears once. The first data row starts at zero and subsequent timestamps increase strictly.

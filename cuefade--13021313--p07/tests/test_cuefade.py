@@ -76,3 +76,14 @@ class Rehearsal(unittest.TestCase):
     def test_duplicate_json_keys(self):
         with self.assertRaises(ValueError):
             json.loads('{"lamp": 0, "lamp": 100}', object_pairs_hook=unique_keys)
+
+    def test_invalid_replay_headers(self):
+        bad = ("U1.001 A,U1.001 A", "time_ms", "", "U1.001 A,U1.001 B",
+               "U1.001 A,U1.002 A", "U1.000 A", "U1.513 A", "U1.002 B,U1.001 A")
+        for columns in bad:
+            with self.subTest(columns=columns):
+                path = self.out.parent / "bad.csv"
+                values = ",".join("240" for _ in columns.split(","))
+                path.write_text(f"time_ms,{columns}\n0,{values}\n")
+                with self.assertRaises(ValueError):
+                    replay(path, 0)
