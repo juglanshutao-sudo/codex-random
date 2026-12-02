@@ -6879,6 +6879,36 @@
     "path": "projects/edge-folio--a77c75db--p12"
   },
   {
+    "title": "EmbossFold",
+    "summary": "Repack PEF sections subject to sheet budgets, recto starts and geometry, retaining embossed rows.",
+    "category": "C",
+    "status": "verified",
+    "source": "projects/emboss-fold--b50fa832--p04/project.json",
+    "source_sha256": "2ff9d0362d46aafacab18c60d80f3c43db4c48134e093004f3f6da87f78832ed",
+    "project_id": "20261201-b50fa832-P04",
+    "version": "V3",
+    "review": "reviews/",
+    "demo": "evidence/replacements",
+    "run": "README.md",
+    "batch_id": "20261201-b50fa832",
+    "path": "projects/emboss-fold--b50fa832--p04"
+  },
+  {
+    "title": "EpochWeave",
+    "summary": "Intersect sample-clock intervals with StationXML channel epochs and classify uncovered, multiply covered and boundary samples.",
+    "category": "C",
+    "status": "verified",
+    "source": "projects/epoch-weave--b50fa832--p01/project.json",
+    "source_sha256": "093199eac00dc4d91a9234065e0a2c889da8412ea45724da371b54f1cba98acd",
+    "project_id": "20261201-b50fa832-P01",
+    "version": "V3",
+    "review": "reviews/",
+    "demo": "evidence/v3-gap.json",
+    "run": "README.md",
+    "batch_id": "20261201-b50fa832",
+    "path": "projects/epoch-weave--b50fa832--p01"
+  },
+  {
     "title": "Readalong Atlas",
     "summary": "Resolve each narrated EPUB text anchor to a DOM span and audit reading-order, duplicates and unnarrated text coverage against the book spine, retaining clip evidence.",
     "category": "C",
@@ -6952,6 +6982,21 @@
     "path": "projects/heat-compass--a77c75db--p02"
   },
   {
+    "title": "Hidden Peak Quadrature",
+    "summary": "Compare nested/adaptive and coverage-first quadrature on finite narrow-pulse families against analytic integrals; record missed mass, budget and failure examples.",
+    "category": "F",
+    "status": "verified",
+    "source": "projects/hidden-peak--b50fa832--p05/project.json",
+    "source_sha256": "b57ca214f7396117e7aa7cf671571ba9fdb873e5be0f1c19493270cc429ca528",
+    "project_id": "20261201-b50fa832-P05",
+    "version": "V3",
+    "review": "reviews/",
+    "demo": "evidence/atlas.png",
+    "run": "README.md",
+    "batch_id": "20261201-b50fa832",
+    "path": "projects/hidden-peak--b50fa832--p05"
+  },
+  {
     "title": "Hinge Harbor",
     "summary": "Rotate overlapping four-cell rings with direction constraints; invert permutations and recover shortest solutions for authored boards.",
     "category": "B",
@@ -6980,6 +7025,21 @@
     "run": "python3 daybook.py samples/midnight.igc",
     "batch_id": "20261201-7cd83307",
     "path": "projects/igc-daybook--7cd83307--p15"
+  },
+  {
+    "title": "Index00",
+    "summary": "Allocate INDEX 00/01 sectors across file and track boundaries with explicit pregap attribution.",
+    "category": "C",
+    "status": "verified",
+    "source": "projects/index00--b50fa832--p03/project.json",
+    "source_sha256": "d158cc667a08bb2fcfea703950a0bffb8cea147c7a0fc8eb9355b285b052ba18",
+    "project_id": "20261201-b50fa832-P03",
+    "version": "V3",
+    "review": "reviews/",
+    "demo": "evidence/v3-real-deliveries.txt",
+    "run": "README.md",
+    "batch_id": "20261201-b50fa832",
+    "path": "projects/index00--b50fa832--p03"
   },
   {
     "title": "Inversion Toll · 错序损失账本",
@@ -7032,6 +7092,21 @@
     "run": "python3 -m http.server 3000",
     "batch_id": "20261202-3eeb2655",
     "path": "projects/lantern-ferry--3eeb--p14"
+  },
+  {
+    "title": "The Last Seat",
+    "summary": "Find minimum integral population perturbations under a declared change model that alter allocation, with exact priority comparisons and witnesses.",
+    "category": "F",
+    "status": "verified",
+    "source": "projects/last-seat--b50fa832--p08/project.json",
+    "source_sha256": "56bda0fb51739a0941bc3d0d11fbad4cff9fd4ec4ea1a26598c49bb51ecab8fb",
+    "project_id": "20261201-b50fa832-P08",
+    "version": "V3",
+    "review": "reviews/",
+    "demo": "evidence/study.png",
+    "run": "README.md",
+    "batch_id": "20261201-b50fa832",
+    "path": "projects/last-seat--b50fa832--p08"
   },
   {
     "title": "最后三墩",
@@ -7227,6 +7302,21 @@
     "path": "projects/noisy-compass--3eeb--p02"
   },
   {
+    "title": "OCR Jury",
+    "summary": "Train an offline statistical character-error model from aligned labeled data, fuse multiple OCR hypotheses and expose uncertainty and provenance.",
+    "category": "E",
+    "status": "verified",
+    "source": "projects/ocr-jury--b50fa832--p16/project.json",
+    "source_sha256": "1ed6b62ec1ffb637c1e8793ce043145e4504100e9bbe4e01fba6e077b0a0d57c",
+    "project_id": "20261201-b50fa832-P16",
+    "version": "V3",
+    "review": "reviews/",
+    "demo": "evidence/crop-audit.json",
+    "run": "README.md",
+    "batch_id": "20261201-b50fa832",
+    "path": "projects/ocr-jury--b50fa832--p16"
+  },
+  {
     "title": "Surveyor's Sum",
     "summary": "Separate coordinate quantization from cancellation with translated shoelace, compensated sums and exact rational input and binary-float oracles.",
     "category": "F",
@@ -7246,6 +7336,21 @@
       "error attribution"
     ],
     "path": "projects/origin-area--7cd83307--p02"
+  },
+  {
+    "title": "Understudy at the Orpheum",
+    "summary": "Plan understudy substitutions, preparation and cue timing across a scored show with mutually exclusive resource choices.",
+    "category": "B",
+    "status": "verified",
+    "source": "projects/orpheum--b50fa832--p09/project.json",
+    "source_sha256": "b22252c2cf5daac08be190bb399e77cc578899c07c8dca7cae7ff3a219cca7a6",
+    "project_id": "20261201-b50fa832-P09",
+    "version": "V3",
+    "review": "reviews/",
+    "demo": "index.html",
+    "run": "README.md",
+    "batch_id": "20261201-b50fa832",
+    "path": "projects/orpheum--b50fa832--p09"
   },
   {
     "title": "Deficit Clock",
@@ -7281,6 +7386,21 @@
     "run": "README.md",
     "batch_id": "20261201-3b56c536",
     "path": "projects/panel-rank-weighting--3b56c536--p01"
+  },
+  {
+    "title": "PEG Revision Witness",
+    "summary": "Bounded differential search over ordered-choice parsers produces minimized concrete parse or tree differences.",
+    "category": "G",
+    "status": "verified",
+    "source": "projects/peg-witness--b50fa832--p13/project.json",
+    "source_sha256": "c76a36340185480ec792ae05c8b17d55885f9f6f5d6202217d5bebf08410b4ee",
+    "project_id": "20261201-b50fa832-P13",
+    "version": "V3",
+    "review": "reviews/",
+    "demo": "evidence/quoted-cover.txt",
+    "run": "README.md",
+    "batch_id": "20261201-b50fa832",
+    "path": "projects/peg-witness--b50fa832--p13"
   },
   {
     "title": "摆写信笺",
@@ -7401,6 +7521,21 @@
     "path": "projects/plural-witness--3eeb--p06"
   },
   {
+    "title": "Porcelain Hours",
+    "summary": "Synthesize an original evolving ceramic ensemble with resonator voices, an intentional formal arc and a deterministic score.",
+    "category": "A",
+    "status": "verified",
+    "source": "projects/porcelain-hours--b50fa832--p10/project.json",
+    "source_sha256": "4e7730236eacc7138e5d7e061803fd4851cdb3b0255914fdc35ac7816e108c39",
+    "project_id": "20261201-b50fa832-P10",
+    "version": "V3",
+    "review": "reviews/",
+    "demo": "edition/porcelain-hours.flac",
+    "run": "README.md",
+    "batch_id": "20261201-b50fa832",
+    "path": "projects/porcelain-hours--b50fa832--p10"
+  },
+  {
     "title": "Portglass",
     "summary": "从边界探测推断隐镜方向，计算最坏情况下信息量最大的下一次探测。",
     "category": "B",
@@ -7444,6 +7579,21 @@
     "path": "projects/proof-press--7cd83307--p14"
   },
   {
+    "title": "Quadrat Richness Under Clustering",
+    "summary": "Control occupancy clustering and compare incidence-based richness estimators against known populations.",
+    "category": "F",
+    "status": "verified",
+    "source": "projects/quadrat-richness--b50fa832--p06/project.json",
+    "source_sha256": "0c6b90d1c8bcbf13f25c25f611e6b80f7a46c0d27d9019cffc601dffe0b02e8d",
+    "project_id": "20261201-b50fa832-P06",
+    "version": "V3",
+    "review": "reviews/",
+    "demo": "evidence/contrasts.png",
+    "run": "README.md",
+    "batch_id": "20261201-b50fa832",
+    "path": "projects/quadrat-richness--b50fa832--p06"
+  },
+  {
     "title": "Queue Glass · 队列剖面镜",
     "summary": "在同一有限到达序列中比较非抢占 FCFS、真时长 SJF 及受控对数相关性的预测 SJF",
     "category": "F",
@@ -7464,6 +7614,21 @@
       "配对仿真"
     ],
     "path": "projects/queue-glass--88bb--p04"
+  },
+  {
+    "title": "Where Did the Rain Fall?",
+    "summary": "Compute sharp per-bin feasible accumulation bounds under finite maximum intensity; compare point estimates with alternative compatible rain histories.",
+    "category": "F",
+    "status": "verified",
+    "source": "projects/rain-interval--b50fa832--p07/project.json",
+    "source_sha256": "6e585585d6728262e20378dcc1c0c600fcbc5e6f3e3203f2d2ad6cb80e52c2bd",
+    "project_id": "20261201-b50fa832-P07",
+    "version": "V3",
+    "review": "reviews/",
+    "demo": "results/identification.png",
+    "run": "README.md",
+    "batch_id": "20261201-b50fa832",
+    "path": "projects/rain-interval--b50fa832--p07"
   },
   {
     "title": "Rank Bracket · 缺赛名次实验",
@@ -7562,6 +7727,21 @@
     "path": "projects/relation-rings--88bb--p06"
   },
   {
+    "title": "RevisitCarry",
+    "summary": "Resolve WARC revisit records against their payload origins, trace dependencies, surface missing or ambiguous records and export a self-contained subset.",
+    "category": "C",
+    "status": "verified",
+    "source": "projects/revisit-carry--b50fa832--p11/project.json",
+    "source_sha256": "988c0db5cdcf7d05cd9bf953dc8b5f137af148a37460fd0a7bb8603d5669d8c9",
+    "project_id": "20261201-b50fa832-P11",
+    "version": "V3",
+    "review": "reviews/",
+    "demo": "evidence/source-audit.json",
+    "run": "README.md",
+    "batch_id": "20261201-b50fa832",
+    "path": "projects/revisit-carry--b50fa832--p11"
+  },
+  {
     "title": "Rounded Bootstrap Coverage",
     "summary": "用秩统计量和离散化后的总体概率，区分仪器中位数与潜在中位数。",
     "category": "F",
@@ -7620,6 +7800,21 @@
     "run": "python3 scene_eighths.py examples/tide.fountain",
     "batch_id": "20261202-3eeb2655",
     "path": "projects/scene-eighths--3eeb--p05"
+  },
+  {
+    "title": "SeamSheet",
+    "summary": "Recover shuffled and missing tiles from overlap features, check ambiguity, assemble a physical-scale page with diagnostics.",
+    "category": "D",
+    "status": "verified",
+    "source": "projects/seam-sheet--b50fa832--p15/project.json",
+    "source_sha256": "6f39a128dcfd1f719840b03844cfd819b76b760667748ad864229fe85f39ad94",
+    "project_id": "20261201-b50fa832-P15",
+    "version": "V4",
+    "review": "reviews/",
+    "demo": "examples/hole/assembled.pdf",
+    "run": "README.md",
+    "batch_id": "20261201-b50fa832",
+    "path": "projects/seam-sheet--b50fa832--p15"
   },
   {
     "title": "sf-zone-atlas",
@@ -7689,6 +7884,21 @@
     "path": "projects/split-journal--88bb--p07"
   },
   {
+    "title": "SpreadLedger",
+    "summary": "Resolve METS file groups and physical/logical structMap references into a provenance-preserving page crosswalk.",
+    "category": "C",
+    "status": "verified",
+    "source": "projects/spread-ledger--b50fa832--p02/project.json",
+    "source_sha256": "ed3226d1caa245bceab70ef2029ef38596b5debe90209a15ea1cea3393349d53",
+    "project_id": "20261201-b50fa832-P02",
+    "version": "V3",
+    "review": "reviews/",
+    "demo": "evidence/tribune/review.html",
+    "run": "README.md",
+    "batch_id": "20261201-b50fa832",
+    "path": "projects/spread-ledger--b50fa832--p02"
+  },
+  {
     "title": "Sprigtrace",
     "summary": "Compile a branching grammar into a vector specimen, pick a visible segment, and trace its rewrites to exact source columns.",
     "category": "G",
@@ -7742,6 +7952,21 @@
     "demo": "evidence/night-quay.txt",
     "batch_id": "20261201-7cd83307",
     "path": "projects/stl-caption-ledger--7cd83307--p05"
+  },
+  {
+    "title": "The Street Reads Both Ways",
+    "summary": "Traverse a reversible authored sequence with direction-sensitive text, remembered details and distinct endings.",
+    "category": "A",
+    "status": "verified",
+    "source": "projects/street-both-ways--b50fa832--p12/project.json",
+    "source_sha256": "ef50a504637fead2d2b0f9227e8c7abe3adae17aac8ad52c3528cd2e3401ab10",
+    "project_id": "20261201-b50fa832-P12",
+    "version": "V3",
+    "review": "reviews/",
+    "demo": "index.html",
+    "run": "README.md",
+    "batch_id": "20261201-b50fa832",
+    "path": "projects/street-both-ways--b50fa832--p12"
   },
   {
     "title": "Tar Pax Map · 归档块图",
@@ -7846,6 +8071,21 @@
     "run": "python variation_press.py verify examples/lesson.pgn examples/book",
     "batch_id": "20261201-a77c75db",
     "path": "projects/variation-press--a77c75db--p08"
+  },
+  {
+    "title": "Vintage Ledger",
+    "summary": "Store observations with reference and release dates and reconstruct as-of views with revision attribution.",
+    "category": "G",
+    "status": "verified",
+    "source": "projects/vintage-ledger--b50fa832--p14/project.json",
+    "source_sha256": "3ab474f0ce9f61ead32a83a8db784c0100251b0723b3255652f82640e052e04a",
+    "project_id": "20261201-b50fa832-P14",
+    "version": "V3",
+    "review": "reviews/",
+    "demo": "evidence/v3-workbook-audit.txt",
+    "run": "README.md",
+    "batch_id": "20261201-b50fa832",
+    "path": "projects/vintage-ledger--b50fa832--p14"
   },
   {
     "title": "轮包择验",
