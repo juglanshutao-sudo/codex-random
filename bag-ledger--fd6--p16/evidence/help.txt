@@ -1,0 +1,25 @@
+usage: bagledger.py [-h] [-q QUERY] [--list] [--check] [--json] [--groups]
+                    [--why WHY] [--why-limit WHY_LIMIT]
+                    workbook
+
+Explore a typed relational algebra workbook.
+
+positional arguments:
+  workbook              JSON workbook with named tables and queries, or - for
+                        stdin
+
+options:
+  -h, --help            show this help message and exit
+  -q QUERY, --query QUERY
+                        query name; optional for a single-query workbook
+  --list                list named queries
+  --check               check query schema without evaluating the plan
+  --json                emit structured JSON
+  --groups              include each node's distinct rows and counts
+  --why WHY             explain the multiplicity of one result tuple, supplied
+                        as JSON
+  --why-limit WHY_LIMIT
+                        maximum witness nodes (default 64)
+
+Example: python3 bagledger.py examples/transit.json --query zone_load --why
+'["North"]'
