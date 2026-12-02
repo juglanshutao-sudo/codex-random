@@ -11,7 +11,7 @@
   "inputs_outputs": "Rational directed polygon walks and orientation families → exact areas per winding multiplicity and disagreement witnesses.",
   "project_path": "winding-census--4e0021--p04",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V3",
   "keywords": [
     "winding number",
     "fill rule",
@@ -27,8 +27,9 @@
     "evidence/v0.txt",
     "evidence/study.json",
     "evidence/star-bands.json",
-    "evidence/fill-classes.png"
+    "evidence/fill-classes.png",
+    "evidence/boundary-study.json"
   ],
-  "review": [],
+  "review": "reviews/replication.md",
   "name": "Winding Fill Census"
 }
