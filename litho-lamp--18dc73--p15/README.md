@@ -1,21 +1,21 @@
 # 透光浮雕制版 · 夜鹭
 
-把灰度图变成具有实际毫米尺寸的透光浮雕。用自己的厚度阶梯测得材料曲线后，程序为每个采样点寻找能产生目标亮度的厚度，并报告有多少像素超出材料可达范围。
+把灰度图变成具有实际毫米尺寸的透光浮雕。用自己的厚度阶梯测得材料曲线后，程序为每个采样点寻找能产生目标亮度的厚度，并在原图坐标上标出超出材料可达范围的像素。
 
 ![夜鹭浮雕的 STL 斜光渲染、从 STL 厚度重建的背光预测，以及七阶示范曲线](demo/proof.jpg)
 
-[浮雕 STL](demo/heron/panel.stl) · [七阶标定片 STL](demo/staircase.stl) · [机器可读报告](demo/heron/report.json) · [背光预测 PGM](demo/heron/predicted.pgm)
+[浮雕 STL](demo/heron/panel.stl) · [七阶标定片 STL](demo/staircase.stl) · [机器可读报告](demo/heron/report.json) · [背光预测 PGM](demo/heron/predicted.pgm) · [原尺寸裁切位置图](demo/heron/clipping.png)
 
 ## 用附带样本制版
 
-需要 Python 3.10+ 和 NumPy。以下命令从项目目录运行。最后一个位置参数应为尚未创建的输出目录。
+需要 Python 3.10+ 、NumPy 和 Pillow。以下命令从项目目录运行。最后一个位置参数应为尚未创建的输出目录。
 
 ```bash
 python -m pip install -r requirements.txt
 python src/litho.py examples/night-heron.pgm examples/illustrative.csv my-plate --width-mm 78 --z-step-mm 0.1
 ```
 
-输出目录包含 `panel.stl`、`predicted.pgm`、`report.json`。浮雕的平面背侧在 Z=0，从 +Z 方向看时，+Y 朝向原图上方。STL 本身没有单位，在切片软件中以毫米导入。指定 `--height-mm` 可独立改变高度，省略时 X、Y 两个方向的网格间距相等。
+输出目录包含 `panel.stl`、`predicted.pgm`、`clipping.png` 和 `report.json`。裁切图与输入尺寸、方向一致。深蓝为过暗，灰绿为可达，琥珀色为过亮。报告中的 `clipping_map.rgb` 提供三类像素的精确 RGB 值。判别比较原始线性目标与有效区间，包含两个恰好可达的端点；厚度量化后预测灰度相同的像素仍可能有不同归类。浮雕的平面背侧在 Z=0，从 +Z 方向看时，+Y 朝向原图上方。STL 本身没有单位，在切片软件中以毫米导入。指定 `--height-mm` 可独立改变高度，省略时 X、Y 两个方向的网格间距相等。
 
 ## 录入自己材料的测值
 
@@ -58,6 +58,8 @@ python src/litho.py examples/night-heron.pgm my-curve.csv my-second-plate --widt
 
 ```bash
 python tools/test_cli.py
+python evidence/endpoint-probe.py
+python tools/check_clipping.py
 # 以下可选步骤需额外安装 requirements-audit.txt 中的 Python 包
 python tools/inspect_stl.py
 # 重做斜光几何渲染与制版样张，需 Blender 4.3 与 Noto CJK 字体
@@ -65,6 +67,6 @@ blender -b --python-exit-code 1 -t 4 -P tools/render_blender.py
 python tools/proof_sheet.py
 ```
 
-[项目参照](registration.md) · [实际阶段与差距](evidence/stages.md) · [独立网格检查](evidence/mesh-inspection.json) · [CLI 测试](evidence/cli-tests.txt) · [模型渲染](evidence/studio.png) · [从 STL 恢复的预测图](evidence/stl-readback.png)
+[项目参照](registration.md) · [实际阶段与差距](evidence/stages.md) · [独立网格检查](evidence/mesh-inspection.json) · [CLI 测试](evidence/cli-tests.txt) · [端点与非整层回归](evidence/v2-endpoint-fix.txt) · [裁切图逐点回读](evidence/v3-map.txt) · [模型渲染](evidence/studio.png) · [从 STL 恢复的预测图](evidence/stl-readback.png)
 
 标定片源文件为 [OpenSCAD 脚本](examples/staircase.scad)。需要改阶数或厚度时可直接编辑其参数，再导出 STL 并使用对应的实测数据。夜鹭的[矢量原稿](examples/night-heron.svg)与[直接可用的 PGM](examples/night-heron.pgm)均已附带。

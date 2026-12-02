@@ -1,57 +1,68 @@
-"""Compose the proof sheet from the actual studio render and STL readback."""
+"""Compose a print proof from the exported files and the synthetic coupon readings."""
 import csv
 import json
 from pathlib import Path
-
 from PIL import Image, ImageDraw, ImageFont
 
 root = Path(__file__).resolve().parents[1]
-report = json.loads((root/"demo/heron/report.json").read_text())
-paper = Image.new("RGB",(1256,966),"#f4f1e8")
+edition = root / "demo/heron"
+report = json.loads((edition / "report.json").read_text())
+paper = Image.new("RGB", (1370, 1040), "#f4f1e8")
 draw = ImageDraw.Draw(paper)
-ink, muted, accent, rule = "#203234","#526665","#a45b37","#c0c5bb"
+ink, muted, rule = "#203234", "#526665", "#afb8ae"
 
-def text(x,y,s,sz,kind="sans",color=ink):
-    paths = {"serif":"/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc",
-             "sans":"/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
-             "mono":"/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"}
-    font = ImageFont.truetype(paths[kind],sz,index=2 if kind!="mono" else 0)
-    draw.text((x,y),s,font=font,fill=color,anchor="lt")
+def text(x, y, value, size, face="sans", color=ink):
+    paths = {"serif": "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc",
+             "sans": "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+             "mono": "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"}
+    font = ImageFont.truetype(paths[face], size, index=0 if face == "mono" else 2)
+    draw.text((x, y), value, font=font, fill=color, anchor="lt")
 
-text(44,28,"透光浮雕制版",19)
-text(950,32,"LITHOPHANE  /  PLATE PROOF",16,"mono",muted)
-draw.line((44,67,1212,67),fill=ink,width=2)
-text(43,89,"夜鹭",74,"serif")
-text(242,120,"Night heron",37,"serif",muted)
-text(853,119,"单色平板   /   七阶示范标定",21)
-render = Image.open(root/"evidence/studio.png").convert("RGB").resize((770,689),Image.Resampling.LANCZOS)
-paper.paste(render,(44,186))
-text(44,889,"斜光下的浮雕面与七阶标定片",22,"sans")
-text(44,928,"Blender 读取 STL 后渲染   ·   78 × 103.5 mm   ·   网格间距 0.75 mm",17,"sans",muted)
+def panel(path, xy, size, sampling):
+    with Image.open(path) as im:
+        paper.paste(im.convert("RGB").resize(size, sampling), xy)
 
-draw.line((845,186,845,942),fill=rule)
-text(875,189,"背光预测",30,"serif")
-text(877,237,"从导出网格读取各采样点厚度",17,"sans",muted)
-panel = Image.open(root/"evidence/stl-readback.png").convert("L").resize((236,312),Image.Resampling.BICUBIC)
-panel = Image.merge("RGB",(panel,panel,panel))
-draw.rectangle((875,277,1211,613),fill="#253739")
-paper.paste(panel,(925,289))
-text(875,639,"厚度与透光率",26,"serif")
+text(48,29,"透光浮雕制版",20)
+text(1025,31,"LITHOPHANE  /  PLATE PROOF",17,"mono",muted)
+draw.line((48,67,1321,67), fill=ink, width=2)
+text(44,90,"夜鹭",68,"serif")
+text(224,116,"Night heron",34,"serif",muted)
+text(1012,115,"单色平板   /   七阶示范标定",22)
+panel(root/"evidence/studio.png",(48,182),(636,564),Image.Resampling.LANCZOS)
+text(48,761,"斜光下的浮雕面与七阶试片",22)
+text(48,800,"78 × 103.5 mm    /    网格步距 0.75 mm    /    STL 实体渲染",16,"sans",muted)
+
+draw.line((716,182,716,822), fill=rule)
+for x, title, caption, source, sample in [
+        (753,"背光预测","由导出网格恢复厚度",root/"evidence/stl-readback.png",Image.Resampling.BICUBIC),
+        (1047,"目标裁切位置","与原图逐像素对齐",edition/"clipping.png",Image.Resampling.NEAREST)]:
+    text(x,186,title,29,"serif")
+    text(x,231,caption,17,"sans",muted)
+    draw.rectangle((x,272,x+272,630), fill=ink)
+    panel(source,(x+5,277),(263,348),sample)
+text(753,655,"原稿线性透光目标 · 有效区间含两端",20)
+low, high = report["usable_linear_transmission"]
+legend = [("clipped_dark","过暗",f"< {low:.2f}"),("in_range","可达",f"{low:.2f} – {high:.2f}"),
+          ("clipped_bright","过亮",f"> {high:.2f}")]
+for i,(key,label,interval) in enumerate(legend):
+    y = 704+i*40
+    draw.rectangle((754,y,777,y+21),fill=tuple(report["clipping_map"]["rgb"][key]),outline=muted)
+    text(792,y,label,18)
+    text(930,y,interval,17,"mono",muted)
+    text(1125,y,f"{report[key]:,} px",17,"mono")
+
+draw.line((48,845,1321,845), fill=ink, width=2)
+text(48,871,"七阶试片",30,"serif")
+text(48,923,"薄端 → 厚端",18,"sans",muted)
+text(48,969,"合成读数",17,"sans",muted)
+with (root/"examples/synthetic-readings.csv").open() as f:
+    readings = list(csv.DictReader(f))
 with (root/"examples/illustrative.csv").open() as f:
-    values = [(float(row["thickness_mm"]),float(row["transmission"])) for row in csv.DictReader(f)]
-def xy(t,r):
-    return (round(927+(t-.8)/2.4*259),round(803-r*120))
-for val in (0,.5,1):
-    x,y = xy(.8,val)
-    draw.line((x,y,1186,y),fill=rule)
-    text(875,y-6,str(round(val*100))+"%",12,"mono",muted)
-coords = [xy(*p) for p in values]
-draw.line(coords,fill=accent,width=3)
-for x,y in coords:
-    draw.ellipse((x-4,y-4,x+4,y+4),fill=accent)
-text(919,816,"0.8",14,"mono",muted)
-text(1148,816,"3.2 mm",14,"mono",muted)
-draw.line((875,853,1211,853),fill=rule)
-text(875,873,f"过暗 {report['clipped_dark']:,}   /   过亮 {report['clipped_bright']:,} 像素",19)
-text(875,921,"标定数据为合成示例，实物未测。",16,"sans",muted)
-paper.save(root/"demo/proof.jpg",quality=90,optimize=True)
+    curve = list(csv.DictReader(f))
+for i, (row, point) in enumerate(zip(readings, curve)):
+    x = 275 + 151*i
+    draw.line((x-15,872,x-15,1003),fill=rule)
+    text(x,872,f"{i+1:02d}   {float(row['thickness_mm']):.1f} mm",16,"mono")
+    text(x,914,f"{float(point['transmission']):.0%}",28,"serif")
+    text(x,969,f"信号 {row['signal']}",15,"sans",muted)
+paper.save(root/"demo/proof.jpg", quality=93, optimize=True)

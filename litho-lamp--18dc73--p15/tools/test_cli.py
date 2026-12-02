@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 import numpy as np
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 class CliTests(unittest.TestCase):
@@ -36,6 +37,25 @@ class CliTests(unittest.TestCase):
         self.assertEqual(self.top_heights(),{(0,2):3,(2,2):2.5,(4,2):2,(0,0):1.5,(2,0):1,(4,0):1})
         d = json.loads((self.out/"report.json").read_text())
         self.assertEqual([d["clipped_dark"],d["clipped_bright"],d["in_range"]],[1,1,4])
+
+    def test_registered_clip_map(self):
+        # Two reachable targets quantize to extreme predicted grey levels.
+        self.image.write_text("P2\n3 2\n100\n9 10 12\n88 90 91\n")
+        self.run_plate("--z-step-mm","1")
+        with Image.open(self.out/"clipping.png") as file:
+            self.assertEqual(file.mode,"RGB")
+            rgb = np.asarray(file)
+        report = json.loads((self.out/"report.json").read_text())
+        keys = ["clipped_dark", "in_range", "clipped_bright"]
+        colors = report["clipping_map"]["rgb"]
+        expected = [[keys[0],keys[1],keys[1]], [keys[1],keys[1],keys[2]]]
+        self.assertEqual(rgb.tolist(),[[colors[name] for name in row] for row in expected])
+        with Image.open(self.out/"predicted.pgm") as file:
+            predicted = np.asarray(file)
+        self.assertEqual(predicted[0,0],predicted[0,2])
+        self.assertEqual(predicted[1,0],predicted[1,2])
+        for key in keys:
+            self.assertEqual(np.all(rgb == colors[key],axis=2).sum(),report[key])
 
     def test_plateau_exact_and_adjacent(self):
         self.curve.write_text("thickness_mm,transmission\n1,0.9\n1.6,0.5\n2,0.5\n3,0.1\n")

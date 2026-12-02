@@ -1,6 +1,7 @@
 """Calibrate a single-channel relief in millimetres and export a binary STL."""
 import argparse
 import csv
+from fractions import Fraction
 import hashlib
 import json
 import math
@@ -9,12 +10,14 @@ import re
 import tempfile
 
 import numpy as np
+from PIL import Image
 
 
 TOKEN = re.compile(rb"(?:[\x09-\x0d ]+|\#[^\r\n]*(?=[\r\n]|$))*([^\s#]+)")
 PIXEL_LIMIT = 512 * 512
 STL_RECORD = np.dtype([("normal", "<f4", 3), ("points", "<f4", (3, 3)), ("attr", "<u2")])
-OUTPUTS = ("panel.stl", "predicted.pgm", "report.json")
+CLIP_COLORS = {"clipped_dark": [32, 63, 88], "in_range": [204, 211, 198],
+               "clipped_bright": [227, 147, 53]}
 
 
 def read_pgm(path):
@@ -77,18 +80,33 @@ def read_curve(path):
     return t, r
 
 
+def response_at_bound(mm, thickness, response):
+    """Exact decimal interpolation is only needed at the two classification thresholds."""
+    pos = int(np.searchsorted(thickness, float(mm), side="left"))
+    if float(mm) == thickness[pos]:
+        return float(response[pos])
+    left_mm, right_mm = (Fraction(str(x)) for x in thickness[pos-1:pos+1])
+    left_t, right_t = (Fraction(str(x)) for x in response[pos-1:pos+1])
+    fraction = (mm - left_mm) / (right_mm - left_mm)
+    return float(left_t + fraction * (right_t - left_t))
+
+
 def optical_map(encoded, t, r, encoding, zstep):
     target = encoded
     if encoding == "bt709":
         target = np.where(encoded < .081, encoded / 4.5, ((encoded + .099) / 1.099)**(1/.45))
+    lower, upper = t[0], t[-1]
+    bright, dark = r[0], r[-1]
     if zstep:
-        lower = math.ceil(round(t[0] / zstep, 10)) * zstep
-        upper = math.floor(round(t[-1] / zstep, 10)) * zstep
-        if upper < lower or np.interp(lower, t, r) == np.interp(upper, t, r):
+        # The CSV and layer height specify decimal millimetres. Calculate the
+        # two lattice bounds exactly so an integral layer hits its measured knot.
+        step = Fraction(str(zstep))
+        lo = math.ceil(Fraction(str(lower)) / step) * step
+        hi = math.floor(Fraction(str(upper)) / step) * step
+        lower, upper = float(lo), float(hi)
+        bright, dark = (response_at_bound(mm, t, r) for mm in (lo, hi)) if lo <= hi else (0, 0)
+        if bright <= dark:
             raise ValueError("layer step leaves no usable brightness range within calibration")
-    else:
-        lower, upper = t[0], t[-1]
-    bright, dark = np.interp([lower, upper], t, r)
     clipped = np.clip(target, dark, bright)
     # First exact match chooses the thin side of a flat; interpolation on
     # either side uses the two observations enclosing the target.
@@ -160,9 +178,13 @@ def build(args):
         raise ValueError("layer step must be finite and nonnegative")
     target, z, predicted, (dark, bright) = optical_map(image, t, r, args.encoding, args.z_step_mm)
     triangles = surface(z, args.width_mm, height_mm)
-    outside = (target < dark) | (target > bright)
+    classes = np.ones(target.shape, dtype="u1")
+    classes[target < dark] = 0
+    classes[target > bright] = 2
+    counts = np.bincount(classes.ravel(), minlength=3)
+    clip_map = np.asarray(list(CLIP_COLORS.values()), dtype="u1")[classes]
     err = predicted-target
-    inside = err[~outside]
+    inside = err[classes == 1]
     report = {
         "model": "piecewise linear transmission; independent grid samples",
         "source_name": args.image.name, "source_sha256": hashlib.sha256(args.image.read_bytes()).hexdigest(),
@@ -172,8 +194,11 @@ def build(args):
         "grid_pitch_xy_mm": [args.width_mm/(image.shape[1]-1), height_mm/(image.shape[0]-1)],
         "z_step_mm": args.z_step_mm, "thickness_range_mm": [float(z.min()), float(z.max())],
         "usable_linear_transmission": [float(dark), float(bright)], "pixels": int(image.size),
-        "clipped_dark": int((target < dark).sum()), "clipped_bright": int((target > bright).sum()),
-        "in_range": int(inside.size), "rmse_linear_all": float(np.sqrt(np.mean(err**2))),
+        **{name: int(count) for name, count in zip(CLIP_COLORS, counts)},
+        "clipping_map": {"file": "clipping.png", "rgb": CLIP_COLORS,
+                         "orientation": "input coordinates, top-left origin",
+                         "criterion": "source linear target vs usable transmission; inclusive endpoints"},
+        "rmse_linear_all": float(np.sqrt(np.mean(err**2))),
         "rmse_linear_in_range": float(np.sqrt(np.mean(inside**2))) if inside.size else None,
         "triangles": len(triangles), "measurement_status": "prediction; validate physically with the actual print and light",
     }
@@ -182,9 +207,10 @@ def build(args):
     with tempfile.TemporaryDirectory(dir=args.out.parent) as temp:
         staging = Path(temp)/"plate"
         staging.mkdir()
-        write_stl(staging/OUTPUTS[0], triangles)
-        write_pgm(staging/OUTPUTS[1], predicted, args.encoding)
-        (staging/OUTPUTS[2]).write_text(json.dumps(report, indent=2, allow_nan=False)+"\n")
+        write_stl(staging/"panel.stl", triangles)
+        write_pgm(staging/"predicted.pgm", predicted, args.encoding)
+        Image.fromarray(clip_map).save(staging/"clipping.png")
+        (staging/"report.json").write_text(json.dumps(report, indent=2, allow_nan=False)+"\n")
         if args.out.exists():
             raise ValueError(f"output path already exists: {args.out}; choose a new directory")
         staging.rename(args.out)

@@ -28,8 +28,30 @@
   ],
   "pixels": 14595,
   "clipped_dark": 1977,
-  "clipped_bright": 1202,
   "in_range": 11416,
+  "clipped_bright": 1202,
+  "clipping_map": {
+    "file": "clipping.png",
+    "rgb": {
+      "clipped_dark": [
+        32,
+        63,
+        88
+      ],
+      "in_range": [
+        204,
+        211,
+        198
+      ],
+      "clipped_bright": [
+        227,
+        147,
+        53
+      ]
+    },
+    "orientation": "input coordinates, top-left origin",
+    "criterion": "source linear target vs usable transmission; inclusive endpoints"
+  },
   "rmse_linear_all": 0.0258064256971409,
   "rmse_linear_in_range": 0.010510870002978692,
   "triangles": 30156,

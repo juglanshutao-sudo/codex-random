@@ -6,8 +6,8 @@
   "core_mechanism": "反演厚度与线性透光率的分段标定曲线，将逐像素结果三角化为闭合实体，并从输出厚度正向预测亮度与端点裁切。",
   "run": "python src/litho.py examples/night-heron.pgm examples/illustrative.csv my-plate --width-mm 78 --z-step-mm 0.1",
   "demo": "demo/proof.jpg",
-  "version": "V1",
-  "status": "ready for independent review",
+  "version": "V3",
+  "status": "ready for independent re-review",
   "owner": "/root/p15",
   "registration_commit": "f316340",
   "source_evidence": "registration.md",
@@ -15,5 +15,7 @@
   "model": "demo/heron/panel.stl",
   "calibration_coupon": "demo/staircase.stl",
   "validation": "evidence/mesh-inspection.json",
-  "physical_status": "Synthetic illustration curve; no physical print or photometric measurement."
+  "physical_status": "Synthetic illustration curve; no physical print or photometric measurement.",
+  "clipping_map": "demo/heron/clipping.png",
+  "revision_evidence": "evidence/stages.md"
 }
