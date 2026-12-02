@@ -147,32 +147,69 @@ class Roll:
             defects=sorted(self.events,key=lambda e:(Fraction(e["at_yd"]),e["id"])), yards=ledger)
 
 
-def inspect(manifest, defects, contract_path):
-    cfg = contract_from(contract_path)
+def observation_rows(path):
+    """Keep the start and end physical lines even when the CSV parser rejects a record."""
+    with path.open(encoding="utf-8-sig", newline="") as source:
+        reader = csv.reader(source, strict=True)
+        headers = None
+        while True:
+            start = reader.line_num + 1
+            try:
+                cells = next(reader)
+            except StopIteration:
+                if headers is None:
+                    raise ValueError(f"{path.name} line 1: missing CSV header")
+                return
+            except csv.Error as err:
+                end = max(start, reader.line_num)
+                where = f"line {start}" if end == start else f"lines {start}–{end}"
+                raise ValueError(f"{path.name} {where}: {err}") from err
+            if headers is None:
+                if sorted(cells) != sorted(FIELDS):
+                    raise ValueError(f"{path.name} line {start}: header requires "+",".join(FIELDS))
+                headers = cells
+            elif cells:
+                if len(cells) != len(headers):
+                    raise ValueError(f"{path.name} line {start}: wrong number of CSV cells")
+                yield start, dict(zip(headers,cells))
+
+
+def roll_index(records):
+    rolls = {}
+    for item in records:
+        roll = Roll(item)
+        if roll.id in rolls:
+            raise ValueError(f"duplicate roll {roll.id}")
+        rolls[roll.id] = roll
+    return rolls
+
+
+def inspect(manifest, defects, contract_path, candidate_path=None):
+    configs = [contract_from(contract_path)]
+    if candidate_path is not None:
+        configs.append(contract_from(candidate_path))
     data = json_file(manifest)
     keys(data, ["lot","inspector","rolls"], "manifest")
     lot, inspector = (label(data[k],k) for k in ("lot","inspector"))
     if not isinstance(data["rolls"],list) or not data["rolls"]:
         raise ValueError("lot requires at least one inspected roll")
-    rolls = {}
-    for item in data["rolls"]:
-        roll = Roll(item)
-        if roll.id in rolls:
-            raise ValueError(f"duplicate roll {roll.id}")
-        rolls[roll.id] = roll
-    with defects.open(encoding="utf-8-sig",newline="") as f:
-        reader = csv.DictReader(f, strict=True)
-        if sorted(reader.fieldnames or []) != sorted(FIELDS):
-            raise ValueError("CSV header requires: "+",".join(FIELDS))
-        for row in reader:
-            try:
-                if None in row or None in row.values():
-                    raise ValueError("wrong number of CSV cells")
+    scenarios = [(cfg, roll_index(data["rolls"])) for cfg in configs]
+    for line, row in observation_rows(defects):
+        try:
+            for cfg, rolls in scenarios:
                 if row["roll"] not in rolls:
                     raise ValueError(f"unknown roll {row['roll']}")
                 rolls[row["roll"]].add(row, cfg)
-            except ValueError as err:
-                raise ValueError(f"{defects.name} line {reader.line_num}: {err}") from err
+        except ValueError as err:
+            raise ValueError(f"{defects.name} line {line}: {err}") from err
+    grades = [grade_lot(lot, inspector, cfg, rolls) for cfg, rolls in scenarios]
+    selected = grades[0]
+    if len(grades) == 2:
+        selected["comparison"] = compare_contracts(selected, grades[1])
+    return selected
+
+
+def grade_lot(lot, inspector, cfg, rolls):
     results = [r.grade(cfg) for r in rolls.values()]
     points = sum(r["points"] for r in results)
     area = sum(r.area for r in rolls.values())
@@ -186,3 +223,22 @@ def inspect(manifest, defects, contract_path):
         decision, reason = "ACCEPT", "All rolls and the area-weighted lot meet their limits."
     return dict(lot=lot,inspector=inspector,contract=cfg,points=points,area_yd2=str(area),
                 score_exact=str(score),decision=decision,reason=reason,rolls=results)
+
+def compare_contracts(selected, candidate):
+    def outcome(result):
+        return {key: result[key] for key in ("points","score_exact","decision")}
+
+    rolls = []
+    empty = dict(entries=[],raw=0,points=0)
+    for before, after in zip(selected["rolls"], candidate["rolls"]):
+        a = {v["yard"]: v for v in before["yards"]}
+        b = {v["yard"]: v for v in after["yards"]}
+        changes = []
+        for yard in sorted(a.keys() | b.keys()):
+            left, right = a.get(yard,empty), b.get(yard,empty)
+            if left != right:
+                changes.append(dict(yard=yard,
+                    selected={k:left[k] for k in empty},candidate={k:right[k] for k in empty}))
+        rolls.append(dict(id=before["id"],selected=outcome(before),candidate=outcome(after),yards=changes))
+    return dict(contract=candidate["contract"],selected=outcome(selected),candidate=outcome(candidate),
+                candidate_reason=candidate["reason"],rolls=rolls)

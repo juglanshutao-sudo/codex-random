@@ -23,3 +23,13 @@ V-Trust 的示例为 120 码 × 45 英寸，五个 1 分、三个 2 分、一个
 第二卷以米和厘米记录，前 10 码宽 36 英寸，后 10 码宽 54 英寸，合计 25 平方码。连续疵点跨 [1,3) 码，第一受影响码还有一个 25 mm 的洞。两码各计 4 分，总计 8 分。批次面积 175 平方码、总分 30，得 120/7 ≈ 17.1429。若直接平均两卷得分会得到 23.3333。
 
 [需求、参照与边界](evidence/research.md) · [试验、端到端与阶段记录](evidence/stages.md) · [精确机器结果](examples/packet/inspection.json)
+
+## 比较候选合同
+
+```sh
+python3 roll_inspect.py examples/lot.json examples/defects.csv --contract examples/contract.json --compare examples/alternative-contract.json --out negotiating-27
+```
+
+同一批现场记录只读取一次。首页仍按 `--contract` 判定，末页列出双方规则的差异、各卷判定和被改变的线性码。示例候选将破洞一律计 4 分，连续疵点只在起点计 4 分。第二卷第 2 码名义分从 6 变为 8，封顶后仍为 4；第 3 码从 4 变为 0。该卷得分从 32 降到 16，批次从复检变为候选条件下可接收。CSV 中的旗标 ID 可直接对回两列扣分。[合同对照样单](examples/comparison/report.html) · [机器可读差异](examples/comparison/inspection.json)
+
+图上的 G 编号表示一个小范围内的旗标组，引线指向实际记录位置。同一点的多处疵点共用编号，图例逐一列出 ID，原始坐标与测量值保存在观察表中。Chromium 的 A4 打印页眉显示批号、卷号或合同对照页标题，页脚显示页码。每卷签核框另带合同号、复核人和日期。[四页打印样本](evidence/sample-print.pdf) · [三处同点的实印图例](evidence/coincident-map.png)

@@ -17,11 +17,12 @@ def main(argv=None):
     parser.add_argument("manifest", type=Path, help="Lot, rolls and measured width segments (JSON)")
     parser.add_argument("defects", type=Path, help="Observed flags (UTF-8 CSV)")
     parser.add_argument("--contract", type=Path, required=True, help="Selected buyer rules (JSON)")
+    parser.add_argument("--compare", type=Path, help="Evaluate an alternative contract on the same flags")
     parser.add_argument("--out", type=Path, required=True, help="New inspection packet directory")
     opts = parser.parse_args(argv)
     temp = None
     try:
-        data = inspect(opts.manifest, opts.defects, opts.contract)
+        data = inspect(opts.manifest, opts.defects, opts.contract, opts.compare)
         if opts.out.exists():
             raise ValueError(f"{opts.out} already exists; choose a new packet name")
         opts.out.parent.mkdir(parents=True, exist_ok=True)
@@ -38,6 +39,9 @@ def main(argv=None):
     print(f'{data["lot"]} | {data["decision"]} | {data["points"]} pts / {fmt(data["area_yd2"])} yd² | {fmt(data["score_exact"],4)} pts/100 yd²')
     for r in data["rolls"]:
         print(f'  {r["id"]}: {r["decision"]} · {r["points"]} points · {fmt(r["score_exact"],4)} pts/100 yd²')
+    if "comparison" in data:
+        candidate = data["comparison"]["candidate"]
+        print(f'  Comparison only: {candidate["decision"]} · {candidate["points"]} points · {fmt(candidate["score_exact"],4)} pts/100 yd²')
     print(opts.out/"report.html")
     return 0
 
