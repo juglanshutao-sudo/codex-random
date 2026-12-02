@@ -19,12 +19,14 @@
   "v1_code_commit": "24b25c035f6a2e447c1d6ca214162d875582f429",
   "demo": "evidence/comb.png",
   "evidence": "evidence/inkscape.txt",
+  "iterations": "docs/iterations.md",
   "demand_evidence": "docs/references.md",
   "run": "python folio.py show examples/demo/birch.json",
   "checks": [
     "python -B -m unittest discover -s tests -v"
   ],
   "review": "REVIEW.md",
+  "version": "V1+",
   "review_files": [
     "reviews/P15-independent.md"
   ]
