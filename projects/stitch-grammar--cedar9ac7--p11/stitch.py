@@ -5,6 +5,8 @@ import json
 import re
 import sys
 import tempfile
+import textwrap
+import unicodedata
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
@@ -33,15 +35,15 @@ class Atom:
 @dataclass(frozen=True)
 class Group:
     items: tuple
-    count: int
+    count: int | None
     column: int
 
 
-def number(s, line, column, allow_zero=False):
+def number(s, line, column):
     if not re.fullmatch(r"[0-9]{1,5}", s):
         raise PatternError(line, column, f"expected a number in range 1..{LIMIT}")
     value = int(s)
-    if not int(not allow_zero) <= value <= LIMIT:
+    if not 1 <= value <= LIMIT:
         raise PatternError(line, column, f"number outside the supported range (maximum {LIMIT})")
     return value
 
@@ -77,10 +79,16 @@ class Parser:
                     raise PatternError(self.line, self.peek()[1], "expected closing ]")
                 self.take()
                 repeat, at = self.peek()
-                if not re.fullmatch(r"[xX][0-9]+", repeat):
-                    raise PatternError(self.line, at, "expected xN after ]")
+                if repeat == "*":
+                    if depth:
+                        raise PatternError(self.line, at, "a fill group must be at the top level of its row")
+                    count = None
+                elif re.fullmatch(r"[xX][0-9]+", repeat):
+                    count = number(repeat[1:], self.line, at)
+                else:
+                    raise PatternError(self.line, at, "expected xN or * after ]")
                 self.take()
-                items.append(Group(children, number(repeat[1:], self.line, at), col))
+                items.append(Group(children, count, col))
             else:
                 code = token.upper()
                 run = re.fullmatch(r"([KP])([0-9]+)", code)
@@ -96,6 +104,33 @@ class Parser:
             if token != ",":
                 raise PatternError(self.line, col, "expected a comma between instructions")
             self.take()
+
+
+def input_cost(item):
+    if isinstance(item, Group):
+        return item.count * sum(input_cost(child) for child in item.items)
+    return item.count * OPS[item.operation][0]
+
+
+def resolve_fill(items, available, line):
+    fills = [i for i, item in enumerate(items) if item.count is None]
+    if not fills:
+        return items, None
+    if len(fills) > 1:
+        raise PatternError(line, items[fills[1]].column, "only one fill is permitted per row")
+    index = fills[0]
+    fill = items[index]
+    fixed = sum(input_cost(item) for i, item in enumerate(items) if i != index)
+    stride = sum(input_cost(item) for item in fill.items)
+    if not stride:
+        raise PatternError(line, fill.column, "fill consumes no old stitches; use a fixed repeat xN")
+    if fixed > available:
+        raise PatternError(line, fill.column, f"fixed instructions need {fixed} stitches, but row starts with {available}")
+    count, remainder = divmod(available - fixed, stride)
+    if remainder:
+        raise PatternError(line, fill.column, f"fill has {available-fixed} old stitches in groups of {stride}, remainder {remainder}")
+    resolved = Group(fill.items, count, fill.column)
+    return items[:index] + (resolved,) + items[index+1:], count
 
 
 def expand(items, context=()):
@@ -114,6 +149,7 @@ class Row:
     before: int
     live: list
     groups: list
+    fill_count: int | None
 
 
 @dataclass
@@ -149,6 +185,7 @@ def work_row(index, side, live, items, expected, line, end, budget):
     cursor = 0
     groups = []
     new_loops = []
+    items, fill_count = resolve_fill(items, len(live), line)
     for atom, context in expand(items):
         used, made = OPS[atom.operation]
         remaining = len(previous) - cursor
@@ -172,7 +209,7 @@ def work_row(index, side, live, items, expected, line, end, budget):
         new_loops.reverse()
         groups.reverse()
     keys = [f"{index}:{i}" for i in range(1, len(new_loops) + 1)]
-    return Row(index, side, len(live), keys, groups), dict(zip(keys, new_loops))
+    return Row(index, side, len(live), keys, groups, fill_count), dict(zip(keys, new_loops))
 
 
 def compile_pattern(source):
@@ -224,7 +261,13 @@ def draw(fabric, title):
     grid_width = cell * widest
     width = max(780, grid_width + 220)
     left = (width - grid_width) / 2
-    bottom = 120 + len(fabric.rows) * step
+    # Use a conservative per-character width and reserve vertical space before the grid.
+    # Wide script fallback glyphs may occupy a full em even in a monospace face.
+    title = "".join(" " if unicodedata.category(ch) in ("Cc", "Cs") or ch in "\ufffe\uffff" else ch for ch in title)
+    max_advance = 31 if any(unicodedata.east_asian_width(ch) in ("W", "F") for ch in title) else 19
+    lines = textwrap.wrap(title, width=(width - 72) // max_advance, break_on_hyphens=False) or ["Pattern"]
+    extra_height = (len(lines) - 1) * 32
+    bottom = 120 + extra_height + len(fabric.rows) * step
     root = ET.Element("svg", xmlns="http://www.w3.org/2000/svg",
                       width=str(width), height=str(bottom + 124),
                       viewBox=f"0 0 {width} {bottom+124}", role="img")
@@ -233,12 +276,17 @@ def draw(fabric, title):
     def rect(parent, x, y, w, h, fill, stroke="none"):
         ET.SubElement(parent, "rect", x=str(x), y=str(y), width=str(w), height=str(h), fill=fill, stroke=stroke)
     def label(parent, x, y, text, size=15, color="#203d3b", anchor="start", weight="normal"):
-        ET.SubElement(parent, "text", x=str(x), y=str(y), fill=color,
+        element = ET.SubElement(parent, "text", x=str(x), y=str(y), fill=color,
                       attrib={"font-family":"sans-serif", "font-size":str(size), "text-anchor":anchor,
-                              "font-weight":weight}).text = text
+                              "font-weight":weight})
+        element.text = text
+        return element
     rect(root, 0, 0, width, bottom + 124, "#faf9f2")
-    label(root, 36, 42, title, 26, weight="bold")
-    label(root, 36, 72, f"Flat knitting    /    Cast on {fabric.cast}    /    {len(fabric.rows)} rows")
+    for i, line in enumerate(lines):
+        heading = label(root, 36, 42 + 32*i, line, 26, weight="bold")
+        heading.set("data-role", "title")
+        heading.set("font-family", "monospace")
+    label(root, 36, 72 + extra_height, f"Flat knitting    /    Cast on {fabric.cast}    /    {len(fabric.rows)} rows")
     palette = {"K": "#f9f7ed", "P": "#ddede9", "YO": "#fbd6a0", "KFB": "#c9e2c4",
                "K2TOG": "#d5d4e9", "SSK": "#d5d4e9"}
     for row in fabric.rows:
@@ -285,7 +333,8 @@ def main():
         if args.command == "check":
             print(f"Cast on {fabric.cast}  |  {len(fabric.rows)} flat rows")
             for row in fabric.rows:
-                print(f"Row {row.index:>3} {row.side}   {row.before} -> {len(row.live)}   ({len(row.live)-row.before:+d})")
+                fill_note = "" if row.fill_count is None else f"   fill ×{row.fill_count}"
+                print(f"Row {row.index:>3} {row.side}   {row.before} -> {len(row.live)}   ({len(row.live)-row.before:+d}){fill_note}")
         elif args.command == "trace":
             print(json.dumps(fabric.lineage(args.coordinate), indent=2, ensure_ascii=False))
         else:

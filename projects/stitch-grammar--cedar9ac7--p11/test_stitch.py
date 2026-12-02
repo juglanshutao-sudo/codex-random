@@ -67,6 +67,49 @@ class CompilerTests(unittest.TestCase):
         row_y = {g.get("data-row"): float(g.find("{*}rect").get("y")) for g in groups}
         self.assertGreater(row_y["1"], row_y["3"])
 
+    def test_long_title_wraps_and_reserves_title_height(self):
+        title = "Double eyelet border and tapered rib swatch for the winter sleeve alteration - size medium"
+        pattern = self.source.with_name(title + ".knit")
+        pattern.write_text(CASE)
+        dest = pattern.with_suffix(".svg")
+        proc = self.run_cli("chart", pattern, "-o", dest)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        doc = ET.parse(dest)
+        heading = doc.findall(".//{*}text[@data-role='title']")
+        self.assertGreater(len(heading), 1)
+        self.assertEqual(" ".join(x.text for x in heading), title)
+        self.assertLess(float(heading[-1].get("y")), min(float(rect.get("y")) for rect in
+                        doc.findall(".//{*}g[@data-op]/{*}rect")) - 40)
+
+    def test_fill_keeps_both_edges_across_sizes_and_counts_consumed_loops(self):
+        for cast, repeats in [(2, 0), (6, 1), (10, 2), (14, 3)]:
+            with self.subTest(cast=cast):
+                self.source.write_text(f"CO {cast}\n1 RS: K, [[YO, K2TOG]x2]*, P\n")
+                proc = self.run_cli("check", self.source)
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                self.assertIn(f"fill ×{repeats}", proc.stdout)
+                self.assertIn(f"{cast} -> {cast}", proc.stdout)
+                result = json.loads(self.run_cli("trace", self.source, "1:1").stdout)
+                self.assertEqual(result["nodes"]["1:1"]["operation"], "P")
+                self.assertEqual(result["origins"], ["0:1"])
+
+    def test_fill_solves_using_inputs_even_when_output_grows(self):
+        self.source.write_text("CO 5\n1 RS: K, [KFB]*, K => 8\n2 WS: [P]* => 8\n")
+        proc = self.run_cli("check", self.source)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("fill ×3", proc.stdout)
+        self.assertIn("fill ×8", proc.stdout)
+
+    def test_ambiguous_and_impossible_fills_explain_failure(self):
+        for row, reason in [("K, [K2]*, K", "remainder 1"), ("[YO]*, K5", "consumes no old"),
+                            ("[K]*, [P]*", "one fill"), ("[[K]*]x2", "top level"),
+                            ("K5, [P]*, P", "fixed instructions need 6")]:
+            with self.subTest(row=row):
+                self.source.write_text("CO 5\n1 RS: " + row + "\n")
+                proc = self.run_cli("check", self.source)
+                self.assertEqual(proc.returncode, 2)
+                self.assertIn(reason, proc.stderr)
+
     def test_demo_and_invalid_trace(self):
         self.assertIn("11 -> 9", self.run_cli("check", ROOT / "examples/alder.knit").stdout)
         self.assertEqual(self.run_cli("trace", self.source, "3:0").returncode, 2)
