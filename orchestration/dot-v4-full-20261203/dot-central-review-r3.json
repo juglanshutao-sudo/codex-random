@@ -1,0 +1,20 @@
+{
+  "revision": 3,
+  "task_id": "dot-v4-full-20261203",
+  "coordinator": "Dot only",
+  "latest_scope": "No more bulk prompt delivery; verified original Codex sessions receive bounded work orders only. Do not duplicate the work already delivered or running.",
+  "observed_broadcast": "10 confirmed before stop; three attempted submissions not confirmed, no retry",
+  "terminal_reviews": [
+    {
+      "task_id": "dot-v4-hex-dialog-01",
+      "candidate": "07fba114af0c93c7469822942de8dc597cd0bba7",
+      "review": "independent reviewer requested; ordinary project"
+    },
+    {
+      "task_id": "dot-v4-decay-metadata-01",
+      "candidate": "5c15edf32c1bd7d2ee04d3edd5fc6012024829c7",
+      "review": "metadata-only consistency review; no algorithm or experimental claim changes; public index regeneration serial"
+    }
+  ],
+  "preserve": "Do not overwrite other batches; no speculative changes; verified handoffs only."
+}
