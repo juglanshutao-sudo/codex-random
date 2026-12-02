@@ -1,0 +1,44 @@
+{
+  "col": 0,
+  "row": 0,
+  "x": 10.0,
+  "y": 22.0,
+  "phase": 1,
+  "indexed": true,
+  "valid_neighbors": 2,
+  "kam_deg": 0.5000000000000063,
+  "edges": [
+    {
+      "direction": "left",
+      "col": -1,
+      "row": 0,
+      "phase": null,
+      "angle_deg": null,
+      "reason": "outside"
+    },
+    {
+      "direction": "right",
+      "col": 1,
+      "row": 0,
+      "phase": 1,
+      "angle_deg": 1.2722218725854067e-14,
+      "reason": "included"
+    },
+    {
+      "direction": "up",
+      "col": 0,
+      "row": -1,
+      "phase": null,
+      "angle_deg": null,
+      "reason": "outside"
+    },
+    {
+      "direction": "down",
+      "col": 0,
+      "row": 1,
+      "phase": 1,
+      "angle_deg": 1.0,
+      "reason": "included"
+    }
+  ]
+}

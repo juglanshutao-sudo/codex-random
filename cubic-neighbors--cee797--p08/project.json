@@ -2,10 +2,20 @@
   "title": "双相钢邻点取向差",
   "category": "C",
   "core_mechanism": "解析相号、方形网格坐标及 Bunge 欧拉角，把取向转为旋转，在立方晶系 24 个正旋转对称操作下求代表等价类的最小夹角，再按显式四邻域与角阈值对同相有效邻点求均值。",
-  "status": "在研",
+  "status": "待独立评审",
   "project_id": "20261202-cee797083aff-P08",
   "batch_id": "20261202-cee797083aff",
-  "version": "立项",
+  "version": "V1",
   "owner": "/root/p08",
-  "path": "cubic-neighbors--cee797--p08"
+  "path": "cubic-neighbors--cee797--p08",
+  "run": "python kam.py inspect data/sdss.ang --at 5 0 --threshold 5",
+  "demo": "examples/steel-5deg/audit.json",
+  "keywords": [
+    "EBSD",
+    "KAM",
+    "Bunge 欧拉角",
+    "立方对称群",
+    "双相钢",
+    "ANG"
+  ]
 }

@@ -1,0 +1,33 @@
+{
+  "input_sha256": "ac2fc2fc2b8c9c598703c96f9888677bccc9cd88cddd5e78735653fd5504e371",
+  "width": 117,
+  "height": 100,
+  "xstep": 1.5,
+  "ystep": 1.5,
+  "phases": {
+    "1": {
+      "MATERIALNAME": "austenite/austenite",
+      "SYMMETRY": "43"
+    },
+    "2": {
+      "MATERIALNAME": "ferrite/ferrite",
+      "SYMMETRY": "43"
+    }
+  },
+  "threshold_deg": 5.0,
+  "directed_edge_counts": {
+    "included": 40970,
+    "outside": 434,
+    "center_unindexed": 0,
+    "neighbor_unindexed": 0,
+    "different_phase": 3736,
+    "above_threshold": 1660
+  },
+  "valid_neighbor_histogram": {
+    "0": 10,
+    "1": 179,
+    "2": 1611,
+    "3": 2031,
+    "4": 7869
+  }
+}
