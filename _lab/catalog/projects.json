@@ -3781,11 +3781,11 @@
   },
   {
     "title": "Decay Room · 宽带脉冲响应衰减分析",
-    "summary": "向后积分逐频或全带声能并按EDT、T20、T30区间拟合，报告噪底与拟合限制",
+    "summary": "对选定的整数 PCM 声道做宽带 Schroeder 反向能量积分，按 EDT、T20、T30 的衰减区间拟合混响时间，并标明因噪声余量不足而排除的估计。",
     "category": "F",
     "status": "独立复核通过",
     "source": "decay-room--a27f--p11/project.json",
-    "source_sha256": "af6a7c47310e817ac6453836a93ae0cfff86f3092671517b9475284f28899b94",
+    "source_sha256": "7afd938826c55e5d41be378646726b5bbf7504881ae7827de1bd27ac0e98c148",
     "project_id": "20261201-a27f6d49-P11",
     "version": "11549167759de7651167649ff8020d3b8ec7aab4",
     "review": "docs/review.md",
