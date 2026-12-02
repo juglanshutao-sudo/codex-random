@@ -1,0 +1,79 @@
+{
+  "trial": 0,
+  "true_size_nm": 80,
+  "true_strain_ue": 400,
+  "standard_bias_mrad": 0,
+  "peaks": [
+    {
+      "two_theta_deg": 20.0,
+      "intrinsic_rad": 0.00204203518718862,
+      "instrument_rad": 0.0007440817451771163,
+      "sample_rad": 0.0027395088505068124,
+      "standard_rad": 0.0007960292562012906,
+      "corrected_rad": 0.0019434795943055218
+    },
+    {
+      "two_theta_deg": 40.0,
+      "intrinsic_rad": 0.0024267586856368626,
+      "instrument_rad": 0.0007909925585665505,
+      "sample_rad": 0.003190042393666016,
+      "standard_rad": 0.000868510636787069,
+      "corrected_rad": 0.002321531756878947
+    },
+    {
+      "two_theta_deg": 60.0,
+      "intrinsic_rad": 0.00292505853630886,
+      "instrument_rad": 0.0008443375672974064,
+      "sample_rad": 0.003589238353306046,
+      "standard_rad": 0.0009925892736785816,
+      "corrected_rad": 0.0025966490796274647
+    },
+    {
+      "two_theta_deg": 80.0,
+      "intrinsic_rad": 0.00360505868857212,
+      "instrument_rad": 0.0009097749077943199,
+      "sample_rad": 0.004644996304846978,
+      "standard_rad": 0.0008509100304100131,
+      "corrected_rad": 0.003794086274436965
+    },
+    {
+      "two_theta_deg": 100.0,
+      "intrinsic_rad": 0.00460314739176953,
+      "instrument_rad": 0.0009979383981485524,
+      "sample_rad": 0.005559813423823165,
+      "standard_rad": 0.001008149116072927,
+      "corrected_rad": 0.004551664307750238
+    },
+    {
+      "two_theta_deg": 120.0,
+      "intrinsic_rad": 0.006237631292110201,
+      "instrument_rad": 0.0011330127018922191,
+      "sample_rad": 0.007428337290650841,
+      "standard_rad": 0.0012066407912354746,
+      "corrected_rad": 0.006221696499415366
+    }
+  ],
+  "fits": {
+    "corrected": {
+      "reason": "ok",
+      "intercept_rad": 0.0015511484978879186,
+      "slope_rad": 0.001817458331937995,
+      "size_nm": 89.38796007525691,
+      "strain_ue": 454.3645829844987
+    },
+    "uncorrected": {
+      "reason": "ok",
+      "intercept_rad": 0.0024539539093152317,
+      "slope_rad": 0.0014971523574081403,
+      "size_nm": 56.502283711877446,
+      "strain_ue": 374.28808935203506
+    },
+    "single": {
+      "reason": "ok",
+      "intercept_rad": 0.0019139537722930985,
+      "slope_rad": 0.0,
+      "size_nm": 72.44375596066739,
+      "strain_ue": 0.0
+    }
+  }
+}
