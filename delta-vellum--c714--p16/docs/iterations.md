@@ -64,3 +64,7 @@ python3 -B -m unittest discover -s tests -v
 ```
 
 Both comparisons exited 0. [Range output](../demo/transition.json), [forward](evidence/v3-forward.json), [rollback](evidence/v3-rollback.json) and [16-test log](evidence/v3-tests.txt) capture the results. Bounded matching remains heuristic. A one-way patch and its target alone cannot recover deleted bytes. The frozen baseline is independently reviewable. This file records author verification.
+
+## V2 · 独立审查结案
+
+完整记录见 [独立审查](independent-review/README.md)。本项目受审源码提交为 `f6130fd710bc9f822ce0a40ddfa2e24e3f0d99ff`。各份评审列有自己实际检查的版本、附加输入、观察与问题处理。

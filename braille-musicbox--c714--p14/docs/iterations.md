@@ -21,3 +21,7 @@ java evidence/MidiInspect.java examples/arc/arrangement.mid examples/second-bass
 ```
 
 [Tests](../evidence/v3-tests.txt) · [PCM measurements](../evidence/wave-readback.txt) · [Java decoding](../evidence/java-readback.txt). Audio measurements confirm content and timing. Listener preference has not been measured. V2 findings are managed by the independent review lane.
+
+## V2 · 独立审查结案
+
+完整记录见 [独立审查](independent-review/README.md)。本项目受审源码提交为 `39676b8525a95add84ea56b17d8dea4ed75ed1c2`。各份评审列有自己实际检查的版本、附加输入、观察与问题处理。

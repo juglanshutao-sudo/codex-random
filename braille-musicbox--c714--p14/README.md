@@ -33,3 +33,5 @@ python spike.py
 适用于同节奏的和弦音练习。未建模调性、经过音、倾向音解决、声部重叠、连续反向纯音程或同音异名的音程拼写。分数只评价上述约定。试听与人工判断仍有价值。
 
 [需求与参照](docs/design.md) · [迭代记录](docs/iterations.md) · [MIDI 回读](evidence/midi-readback.txt)
+
+[独立审查、反例与复验记录](docs/independent-review/README.md)

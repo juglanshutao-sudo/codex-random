@@ -13,7 +13,7 @@
     "clipped target-to-origin byte map"
   ],
   "entrypoint": "delta_vellum.py",
-  "status": "V3 frozen for independent review",
+  "status": "研发及独立复验通过",
   "purpose": "Teach version-storage mechanics by creating and replaying compact checked binary deltas.",
   "demo": "demo/update.vlm",
   "evidence": [
@@ -25,5 +25,13 @@
     "docs/evidence/v3-tests.txt",
     "docs/evidence/v3-rollback.json",
     "demo/transition.json"
-  ]
+  ],
+  "batch_id": "20261201-c7149f02",
+  "core_mechanism": "对滚动块匹配产生 COPY/ADD 指令，按源和结果摘要验证、原子输出",
+  "review": "docs/independent-review/README.md",
+  "reviewed_source_commit": "f6130fd710bc9f822ce0a40ddfa2e24e3f0d99ff",
+  "reviewers": [
+    "/root/history"
+  ],
+  "version": "3.0"
 }
