@@ -5,7 +5,7 @@
   "category": "C",
   "purpose": "Local pre-delivery inspection of ESRI shapefile companions.",
   "core_mechanism": "Sequential SHP geometry scan compared with SHX record addresses and physical DBF slots.",
-  "status": "V3",
+  "status": "研发与独立复验通过，批次分支待整合",
   "version": "3.0",
   "keywords": [
     "shapefile",
@@ -17,5 +17,6 @@
   "directory": "shapeledger--13021313--p08",
   "run": "shapeledger.py",
   "demo": "data/ne_110m_geographic_lines.shp",
-  "review": "reviews/ordinary.md"
+  "review": "reviews/final.md",
+  "source_commit": "8faa1205bc9fbaed8fab0b3080eae2b69346a8c6"
 }
