@@ -4,7 +4,7 @@
 
 ![实物文件的 PDF 光栅预览](evidence/plate.png)
 
-[五页示例画册 PDF](examples/orchid/folio.pdf) · [可编辑主版 SVG](examples/orchid/plate.svg) · [第一股分解图](examples/orchid/strand-01-01.svg) · [种子配方](examples/orchid/recipe.json) · [交点记录](examples/orchid/crossings.csv)
+[五页示例画册 PDF](examples/orchid/folio.pdf) · [省墨单色版 PDF](examples/orchid/plate-ink.pdf) · [可编辑主版 SVG](examples/orchid/plate.svg) · [第一股分解图](examples/orchid/strand-01-01.svg) · [种子配方](examples/orchid/recipe.json) · [交点记录](examples/orchid/crossings.csv)
 
 ## 运行
 
@@ -17,8 +17,8 @@ python3 press.py make --seed hand --tiles examples/twin-gate.tiles --border turn
 python3 press.py replay examples/sable.json --out my-sable --pdf
 ```
 
-1. 打开 `plate.svg` 或 `folio.pdf` 第一页查看整幅。打印纸张选 A4，100% 原尺寸。PDF 的字已经转成路径。直接编辑 SVG 可保留文本。
-2. 打开一张 `strand-NN-PP.svg`。深色是当前股，浅色是其余股。起点箭头指出行进方向。编号在同一画册内固定，正号上穿，负号下穿。自交通常让同一个编号在这张表中出现两次。
+1. 打开 `plate.svg` 或 `folio.pdf` 第一页查看整幅。要打印单色稿，单独打开 `plate-ink.svg` 或 `plate-ink.pdf`。打印纸张选 A4，100% 原尺寸。PDF 的字已经转成路径。直接编辑 SVG 可保留文本。
+2. 打开一张 `strand-NN-PP.svg`。深色是当前股，浅色是其余股。起点箭头指出行进方向。每张续页用独立的箭头、入口和首个编号承接当页序列，只标出本页经过的交点。编号在同一画册内固定，正号上穿，负号下穿。自交通常让同一个编号在这张表中出现两次。
 3. 例如 orchid 第一股走到的前三次为 +1、−2、+12；第 11 号交点在这一股的第 11 次及最后一次出现在相反层。另查 `crossings.csv` 能找到每次通过的瓦片和方向。`structure.json` 还保留零交点闭环及其起始端口。
 4. 保存 `recipe.json` 便能重开原作。它同时锁定瓦片、边框、版本和种子；replay 直接使用保存的排列。源码版本相同，SVG、JSON 和 CSV 逐字节复现。PDF 装订器可能写入新的文件标识。
 
@@ -51,20 +51,29 @@ python3 press.py replay examples/sable.json --out my-sable --pdf
 3. 将局部转弯映射到有轻微扭角的极坐标网格，以三次 Bézier 段逼近中心线。按已解出的上穿方向局部重画带间留白和描线，使同一股可以在不同交点交替压在上方。
 4. 分股页复用相同中心线，记录起始端口。超过 90 次访问自动续页。每页最多 15 个词一行，保留实际读序。完整数据和画页共享一个八位配方指纹。
 
+## 单色线版
+
+![同一配方的单色线版](evidence/ink.png)
+
+每份配方会同时输出独立的白底单色画页。彩色版保留金色重描边，单色版则把笔尖在下穿处实际抬起。程序依交叉角度、线宽与必要空白算出断开区间，用 SVG 的移动指令跨过这段距离。上穿笔画完整。可以更换背景、在矢量编辑器中隐藏底纸或提取各股的笔画。开口属于原始路径几何，分股和读序仍使用完整的拓扑闭路。
+
+示例由 PDF 按 2100 × 2970 像素生成灰阶图。整页平均变暗量从彩色版的 49.47% 降为单色版的 4.68%。这个数字衡量数字图像的亮度；实际纸张和墨耗仍需打样。22 个交点全部检测到上穿线完整、下穿两侧留白。6 × 32 全交叉场的 192 个交点也通过，最短可检白段为 1.12 个画布单位（约 0.34 mm）。[单色 SVG](examples/orchid/plate-ink.svg) · [像素核验结果](evidence/print.txt)
+
 ## 核验与边界
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python3 check.py
 PYTHONDONTWRITEBYTECODE=1 python3 verify_export.py
+PYTHONDONTWRITEBYTECODE=1 python3 verify_print.py
 pdfinfo examples/orchid/folio.pdf
 pdfimages -list examples/orchid/folio.pdf
 ```
 
-[拓扑结果](evidence/topology.txt) · [导出结果](evidence/export.txt) · [分股页实渲](evidence/strand.png) · [阶段与待验项](evidence/stages.md)
+[拓扑结果](evidence/topology.txt) · [导出结果](evidence/export.txt) · [分股页实渲](evidence/strand.png) · [续页 2 实渲](evidence/dense-folio-2.png) · [续页 3 实渲](evidence/dense-folio-3.png) · [阶段与待验项](evidence/stages.md)
 
-核心检查覆盖 2,403 个瓦片场与折返组合；全部端口恰走一次，交点各有上下两次，闭环首尾交替。真实命令行测试覆盖重开、拒绝非法输入、保护已有目录、零交点、跨页，以及导出的 CSV 与遍历记录一致。示例 orchid 有 240 个端口、四股、22 个交点、44 次到访、五张 A4 页。Poppler 检查 PDF 全五页均无位图对象。已打开真实 PDF 渲染和两张异种子主版预览自查。真纸、打样机色准与分色印刷未测试。
+核心检查覆盖 2,403 个瓦片场与折返组合；全部端口恰走一次，交点各有上下两次，闭环首尾交替。真实命令行测试覆盖重开、拒绝非法输入、保护已有目录、零交点、跨页，以及导出的 CSV 与遍历记录一致。示例 orchid 有 240 个端口、四股、22 个交点、44 次到访、五张 A4 页。Poppler 检查彩色五页画册及独立一页单色 PDF 均无位图对象。verify_print.py 还需 Inkscape、pdfunite、pdftoppm，用实际 PDF 像素检验边界和断线。已打开真实 PDF 渲染和两张异种子主版预览自查。真纸、打样机色准与分色印刷未测试。
 
-此版面限制在环形格及相邻边界折返。所得交点序列用于逐股核对，缺少有向交点的手性与拓扑等价判定。独立评审状态由批次记录维护。
+此版面限制在环形格及相邻边界折返。所得交点序列用于逐股核对，缺少有向交点的手性与拓扑等价判定。V1 独立读图审查发现了多页续读起点错误，修正和进一步的独立复验由批次记录维护。
 
 ## 三个参照
 

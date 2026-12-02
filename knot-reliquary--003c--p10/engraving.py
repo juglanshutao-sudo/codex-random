@@ -35,10 +35,10 @@ def text(x,y,s,size=10,color=INK,font=MONO,align="start",spacing=0,italic=False)
     return f'<text x="{n(x)}" y="{n(y)}" font-family="{font}" font-size="{size}" fill="{color}" text-anchor="{align}" letter-spacing="{spacing}" font-style="{style}">{escape(str(s))}</text>'
 
 
-def page(title, body):
+def page(title, body, paper=PAPER):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
             f'width="210mm" height="297mm" viewBox="0 0 700 990"><title>{escape(title)}</title>'
-            f'<rect width="700" height="990" fill="{PAPER}"/>' + ''.join(body) + '</svg>\n')
+            f'<rect width="700" height="990" fill="{paper}"/>' + ''.join(body) + '</svg>\n')
 
 
 def bezier_path(fn, parts, start=0, stop=1):
@@ -102,7 +102,41 @@ class Engraving:
         bulge = min(22 if p == N else 15, (238 if p == N else 100)*pi/self.d.cols)
         return lambda t: self.pos(c + sign*(.5-.5*cos(pi*t)), base + outside*bulge*sin(pi*t)/self.step)
 
-    def draw(self, selected=None):
+    @property
+    def pen_width(self):
+        return max(2.0, self.width * .28)
+
+    def ink_paths(self):
+        """Move the pen over the middle of every underpass; keep overpasses continuous."""
+        result = []
+        for index, loop in enumerate(self.d.loops):
+            path = ["M" + xy(self.tile(loop[0])(0))]
+            gaps = 0
+            for step in loop:
+                fn = self.tile(step)
+                if step.crossing and self.d.over[step.crossing][1] != step:
+                    over = self.tile(self.d.over[step.crossing][1])
+                    # Normal speed controls how far the lower path must move to clear the upper ink.
+                    ox, oy = (b-a for a,b in zip(over(.499),over(.501)))
+                    ux, uy = ((b-a)/.002 for a,b in zip(fn(.499),fn(.501)))
+                    normal_speed = abs(ux*oy - uy*ox)/hypot(ox,oy)
+                    clearance = self.pen_width/2 + max(1.6, self.pen_width*.60)
+                    half = min(.44, clearance/normal_speed)
+                    path += [bezier_path(fn, 2, 0, .5-half), "M"+xy(fn(.5+half)),
+                             bezier_path(fn, 2, .5+half, 1)]
+                    gaps += 1
+                else:
+                    path.append(bezier_path(fn, 3))
+                cap = self.cap(step)
+                if cap:
+                    path.append(bezier_path(cap, 6))
+            if not gaps:
+                path.append("Z")
+            result.append(f'<path id="ink-strand-{index+1}" d="{"".join(path)}"/>')
+        return (f'<g fill="none" stroke="#151515" stroke-width="{n(self.pen_width)}" '
+                f'stroke-linecap="butt" stroke-linejoin="round">{"".join(result)}</g>')
+
+    def draw(self, selected=None, start=None, visits=()):
         is_study = selected is not None
         bg = PAPER if is_study else DARK
         parts = ['<defs>']
@@ -129,16 +163,17 @@ class Engraving:
         for key,(i,_) in self.bridges.items():
             ribbon(f"b{key}",i, True)
         if is_study:
-            for number in sorted(set(map(abs,self.d.words[selected]))):
+            for number in sorted(set(map(abs,visits))):
                 r,c = self.d.crossings[number-1]
                 x,y = self.pos(c,r)
-                parts.append(circle(x,y,6.6,PAPER,INK,.7))
-                parts.append(text(x,y+2.6,str(number),7.4,align="middle"))
-            s = self.d.loops[selected][0]
-            fn = self.tile(s)
-            a, b = fn(.015), fn(.1)
+                radius = 10.0 if number >= 100 else 8.4
+                parts.append(circle(x,y,radius,PAPER,INK,.85))
+                parts.append(text(x,y+3.2,str(number),9.2,align="middle"))
+            fn = self.tile(start)
+            a, b = fn(0), fn(.07)
             angle = degrees(atan2(b[1]-a[1],b[0]-a[0]))
-            parts.append(f'<path transform="translate({xy(a)}) rotate({n(angle)})" d="M8 0L-6 -4.5L-6 4.5Z" fill="#ab482e" stroke="{PAPER}" stroke-width="1.3"/>')
+            parts.append(f'<path id="entry-arrow" transform="translate({xy(a)}) rotate({n(angle)})" '
+                         f'd="M0 0L-15 -7L-11 0L-15 7Z" fill="#923e25" stroke="{PAPER}" stroke-width="1.5"/>')
         return ''.join(parts)
 
 
@@ -209,19 +244,58 @@ def edition(art, seed, idcode):
     return page("The Moth Vault · " + seed,parts)
 
 
+def ink_edition(art, seed, idcode):
+    """A white-paper companion plate; open geometric breaks survive vector editing."""
+    black, grey = "#151515", "#575757"
+    d = art.d
+    # The center vignette is re-inked with white wings and hatched veins.
+    etched = moth()
+    palette = {
+        "#ca9b6a":"#ffffff", "#c98f70":"#ffffff", "#efcb90":black, "#efd1a3":black,
+        "#5a4234":grey, "#624736":grey, "#614735":black, "#534838":black,
+        "#f1d3a4":black, "#c6af84":"#ffffff", "#413e35":black, "#f0d7ab":grey,
+        "#dfc9a2":grey, "#dabe89":"#ffffff", "#3b382d":black, "#7b644b":grey,
+        "#d8bc93":black,
+    }
+    for src, dst in palette.items():
+        etched = etched.replace(src,dst)
+    parts = [text(33,44,"K N O T   R E L I Q U A R Y",11,black),
+             text(667,44,"ANNULAR STUDIES   /   SERIES I",10,black,align="end"),
+             line(33,56,667,56,black,.8), text(30,124,"The Moth Vault",73,black,SERIF),
+             text(33,152,"A study in pen and open space",20,grey,SERIF,italic=True),
+             text(667,150,idcode,11,grey,align="end"),
+             f'<g transform="translate(350 500)">{circle(0,0,275,"none",grey,.8)}'
+             f'{circle(0,0,77,"none",grey,.7)}{etched}{art.ink_paths()}</g>',
+             text(34,859,"FIG. 1b",10,grey), text(106,863,"One ink, continuous overpasses",25,black,SERIF,italic=True),
+             text(665,858,"LINE PROOF",10,grey,align="end"),
+             line(33,878,667,878,grey,.65),text(34,901,f"{len(d.loops):02} CLOSED STRANDS",11,black),
+             text(256,901,f"{len(d.crossings):03} CROSSINGS",11,black),
+             text(665,901,f"{d.cols} SECTORS  /  {d.rows} RINGS",11,black,align="end"),
+             line(33,942,667,942,grey,.8),text(33,959,f"KR / {idcode}    SEED {seed}",9,grey),
+             text(667,959,"INK PLATE",9,grey,align="end")]
+    return page("The Moth Vault · ink proof · " + seed, parts, "#ffffff")
+
+
 def study(art, seed, idcode, strand, part=0):
     d = art.d
     word = d.words[strand]
     chunksize = 90
     chunks = max(1, (len(word)+chunksize-1)//chunksize)
     chunk = word[part*chunksize:(part+1)*chunksize]
-    s = d.loops[strand][0]
+    loop = d.loops[strand]
+    s = [step for step in loop if step.crossing][part*chunksize] if part else loop[0]
+    location = f"ring {s.row+1}, sector {s.col+1}, port {'NESW'[s.enter]}"
+    instruction = ("Resume" if part else "Start") + f" at {location}."
+    if chunk:
+        instruction += f" Follow the arrow to {chunk[0]:+d}."
+    else:
+        instruction += " Follow the arrow."
     parts = [text(33,43,"K N O T   R E L I Q U A R Y",11),
              text(667,43,"COMPONENT ATLAS",11,align="end"),line(33,55,667,55,INK,.8),
              text(32,115,f"Strand {strand+1:02}",63,font=SERIF),
              text(667,109,f"FOLIO {part+1} / {chunks}",11,MUTED,align="end"),
-             text(34,146,f"Start at ring {s.row+1}, sector {s.col+1}, port {'NESW'[s.enter]}. Follow the arrow.",12),
-             f'<g transform="translate(350 420)">{art.draw(strand)}</g>',
+             text(34,146,instruction,12),
+             f'<g transform="translate(350 420)">{art.draw(strand,s,chunk)}</g>',
              line(33,687,667,687,MUTED,.7),
              text(33,715,"Crossing sequence",26,INK,SERIF),
              text(667,713,f"{len(word)} VISITS",11,MUTED,align="end"),
@@ -232,6 +306,6 @@ def study(art, seed, idcode, strand, part=0):
         for k in range(0,len(chunk),15):
             parts.append(text(34,771+k//15*22," ".join(f"{v:+4d}".replace("-","−") for v in chunk[k:k+15]),11.5))
         parts.append(text(34,915,f"Visits {part*chunksize+1}–{part*chunksize+len(chunk)} of {len(word)}.  "
-                          + ("Return to the starting arrow." if part==chunks-1 else "Continue on the next folio."),10,MUTED))
+                          + ("Return to the arrow on folio 1." if part==chunks-1 else "Continue on the next folio."),10,MUTED))
     parts += colophon(seed,idcode,f"STRAND {strand+1:02}")
     return page(f"Strand {strand+1} of The Moth Vault",parts)

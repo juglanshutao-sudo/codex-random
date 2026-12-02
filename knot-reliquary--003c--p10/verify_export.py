@@ -3,6 +3,7 @@ import csv
 import json
 import math
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -36,6 +37,33 @@ def geometry():
                     maximum = max(maximum,*errors)
     assert maximum < 1e-9
     print(f"Maximum computed centreline join distance: {maximum:.3g} artwork units across nine fields.")
+
+
+def continuation(tmp):
+    grid = tmp/"all-x.tiles"
+    grid.write_text(("X"*32+"\n")*6)
+    out = tmp/"dense"
+    run("make","--tiles",grid,"--out",out)
+    with (out/"crossings.csv").open() as f:
+        rows = [row for row in csv.DictReader(f) if row["strand"] == "1"]
+    for i, expected in enumerate((1,176,31)):
+        row = rows[i*90]
+        assert (int(row["crossing"]),row["pass"]) == (expected,"over")
+        xml = ET.parse(out/f"strand-01-{i+1:02}.svg")
+        location = f"ring {row['ring']}, sector {row['sector']}, port {row['enter']}"
+        assert f"{location}. Follow the arrow to +{expected}." in "".join(xml.getroot().itertext())
+        arrow = xml.find(".//*[@id='entry-arrow']")
+        x,y,ang = map(float,re.findall(r"[-+]?\d+(?:\.\d+)?",arrow.get("transform")))
+        ex,ey = {"N":(0,.5),"E":(.5,0),"S":(0,-.5),"W":(-.5,0)}[row["enter"]]
+        def chart(t):
+            c = int(row["sector"])-1 + ex*(1-2*t)
+            r = 100+(int(row["ring"])-.5+ey*(1-2*t))*23
+            a = (c+.5)*math.tau/32-math.pi/2 + .36*(r-100)/138
+            return r*math.cos(a),r*math.sin(a)
+        a,b = chart(0),chart(.07)
+        wanted = math.degrees(math.atan2(b[1]-a[1],b[0]-a[0]))
+        assert math.dist(a,(x,y)) < .008 and abs(wanted-ang) < .006
+    print("Dense 6 × 32: all three entry arrows, actual coordinates, directions, ports and local crossing headers agree with visits 1 / 91 / 181 (+1 / +176 / +31).")
 
 
 def run_checks(tmp):
@@ -87,3 +115,4 @@ if __name__ == "__main__":
     geometry()
     with tempfile.TemporaryDirectory() as directory:
         run_checks(Path(directory))
+        continuation(Path(directory))
