@@ -14,18 +14,20 @@
   "name": "小字解码室",
   "description": "语音序列学习者理解空白对齐和候选转录",
   "status": "研发验收通过",
-  "version": "94b8230eaa4528d0cb0bf48dbf09b41ea44c1fc4",
+  "version": "34e191a78346e5887dc925f0101a44e7fda5ed12",
   "exploratory": false,
   "demand_evidence": [],
   "reviewers": [
     "p16",
-    "reaudit15"
+    "reaudit15",
+    "v4_pilot_audit"
   ],
   "run": "python ledger.py decode examples/frame-model.json examples/repeat.wav",
   "demo": "examples/repeat.decode.json",
   "review": "reviews/",
   "review_files": [
     "reviews/p16.md",
-    "reviews/reaudit15.md"
+    "reviews/reaudit15.md",
+    "reviews/v4/final-r1.md"
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "task": "3eeb-P15-final",
+  "revision": 1,
+  "reviewer": "/root/v4_pilot_audit",
+  "result": "pass",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "candidate": "34e191a78346e5887dc925f0101a44e7fda5ed12",
+  "candidate_tree": "94988a9f1a1f1e86c482c0aa20b03e9fcf819e79",
+  "sha256": {"frozen_recheck":"80a01bbea3954aabe500c723bab7e8dcc05029716f4226f1d506312ce0b39f7f","frozen_prior_audit":"2b9a7f72acb2fcd17c6ea0ab821f7fc678fd4d480da0d4aaffe793d9fc3d3ae6","frozen_original_tests":"87503832d51d89797c1ccbe2774b2ba74328180aa47d4f2659b75452d4012143"},
+  "exits": {"frozen_recheck_base":1,"frozen_recheck_candidate":0,"frozen_prior_audit_candidate":0,"frozen_original_tests_candidate":0,"candidate_tests":0},
+  "modes": {"columns":["operation","file","umask","before","baseline","candidate","expected"],"rows":[["create","frames.csv","0022","absent","0644","0644","0644"],["create","report.json","0022","absent","0644","0644","0644"],["replace-decode","frames.csv","0022","0600","0644","0600","0600"],["replace-decode","report.json","0022","0664","0644","0664","0664"],["create","frames.csv","0077","absent","0600","0600","0600"],["create","report.json","0077","absent","0600","0600","0600"],["replace-decode","frames.csv","0077","0600","0600","0600","0600"],["replace-decode","report.json","0077","0664","0600","0664","0664"],["replace-synth","score.wav","0077","0660","0600","0660","0660"],["create-synth-with-force","truth.json","0077","absent","0600","0600","0600"],["replace-train","model.json","0022","0600","0644","0600","0600"]]},
+  "failure_controls": [{"case":"existing second file, default","returncode":2,"first":"absent","second":"unchanged content, 0640","extra_files":0},{"case":"missing second parent, force","returncode":2,"first":"unchanged content, 0600","extra_files":0}],
+  "frozen_prior_audit": {"exhaustive":{"matrices":19,"paths":3277,"transcripts":1497,"largest_mass_error":1.6653345369377348e-16,"largest_best_path_error":0.0},"command_line":{"failed_exports_preserved":16,"original_and_retrained":["CCDAGE","AGGEDC"],"noisy_reference":"DDAGDE","checked_log_mass":-1.0424625532092138,"zero_sample_exit":2,"one_sample_end_s":0.000125}},
+  "tests_passed": {"original":15,"candidate":16},
+  "supplemental_retry": {"base":{"first_failure":2,"before":"0440","after_failure":"0440","retry":0,"after_retry":"0640","new_mode":"0640","notes":"CCDAGE","extra_files":0},"candidate":{"first_failure":2,"before":"0440","after_failure":"0440","retry":0,"after_retry":"0440","new_mode":"0640","notes":"CCDAGE","extra_files":0}}
+}
