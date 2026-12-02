@@ -33,3 +33,5 @@ python3 -B -m unittest -v
 | --- | --- |
 | V0 | 使用本机 libarchive 3.7.4 写入两个同 inode 的名字，原始头的偏移为 0、128，264 处为 trailer。[生成器](evidence/probe.py)可以在装有 libarchive 的机器上通过 `python3 evidence/probe.py sample.cpio` 复现。[原始记录](evidence/v0.txt) |
 | V1 | 实现 newc/CRC 逐条扫描、分段、来源回填、异常发现与 CLI。对独立样本、设备/段边界、载荷覆盖、CRC、名称补零、空与缺员组、错误退出进行真实子进程验收。[测试原始输出](evidence/v1-tests.txt) |
+
+V2 根据独立评审的两种输入做了修正。同组同类型的硬链接设备记录若指向不同设备号，清单保留两个原值并发出 rdev-conflict，严格模式返回 1。含内嵌 NUL 的符号链接目标附原始记录偏移报错，返回 2。新增测试同时覆盖合法的同设备别名。修正前有两项测试失败，修正后八项通过。[独立评审](../_lab/batches/20261202-ef739a/reviews/P06/p08.md) · [测试记录](evidence/v2-tests.txt)

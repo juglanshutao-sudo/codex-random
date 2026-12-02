@@ -90,6 +90,8 @@ class Reader:
         if kind in ('file', 'symlink'):
             row.update(logical_size=size, source=index, sha256=digest.hexdigest(), stored_sha256=digest.hexdigest())
         if kind == 'symlink':
+            if b'\0' in target:
+                raise InvalidArchive(f'offset {offset}: symlink target contains a NUL byte')
             row['target'] = target.decode('utf-8', 'surrogateescape')
         if kind in ('block', 'char'):
             row['rdev'] = [rmajor, rminor]
@@ -121,6 +123,10 @@ def resolve(segment, findings):
             flag('type-conflict', rows, 'one device/inode tuple declares multiple file types')
         for kind in sorted(kinds):
             same_kind = [r for r in rows if r['kind'] == kind]
+            if kind in ('block', 'char'):
+                devices = {tuple(r['rdev']) for r in same_kind}
+                if len(devices) > 1:
+                    flag('rdev-conflict', same_kind, f'linked device numbers disagree: {sorted(devices)}')
             carriers = [r for r in same_kind if r['stored_size']]
             if len({r['stored_sha256'] for r in carriers}) > 1:
                 flag('payload-replaced', carriers, 'later nonempty data replaces an earlier version')

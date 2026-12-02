@@ -11,11 +11,11 @@ SAMPLE = (ROOT / 'evidence/libarchive-rescue.cpio').read_bytes()
 
 
 def entry(name, data=b'', inode=3, links=1, device=0, mode=0o100644,
-          magic=b'070701', checksum=None, name_padding=0):
+          magic=b'070701', checksum=None, name_padding=0, rdev=(0, 0)):
     name = name.encode() + bytes(1 + name_padding)
     if checksum is None:
         checksum = sum(data) if magic == b'070702' else 0
-    fields = (inode, mode, 0, 0, links, 0, len(data), device, 0, 0, 0, len(name), checksum)
+    fields = (inode, mode, 0, 0, links, 0, len(data), device, 0, *rdev, len(name), checksum)
     record = magic + b''.join(('%08x' % n).encode() for n in fields) + name
     record += bytes(-len(record) % 4) + data
     return record + bytes(-len(record) % 4)
@@ -34,6 +34,20 @@ class LedgerTest(unittest.TestCase):
         result = run(raw, '--json', *args)
         self.assertEqual(result.returncode, exit_code, result.stderr)
         return json.loads(result.stdout)
+
+    def test_device_numbers_identify_the_same_linked_device(self):
+        raw = entry('tty0', links=2, mode=0o020600, rdev=(4, 0))
+        same = entry('console', links=2, mode=0o020600, rdev=(4, 0))
+        changed = entry('console', links=2, mode=0o020600, rdev=(4, 1))
+        self.assertEqual(self.report(raw + same, '--strict')['findings'], [])
+        finding = self.report(raw + changed, '--strict', exit_code=1)['findings'][0]
+        self.assertEqual((finding['code'], finding['members']), ('rdev-conflict', [1, 2]))
+
+    def test_symlink_target_cannot_contain_nul(self):
+        result = run(entry('link', b'one\x00two', mode=0o120777), '--strict')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('offset 0', result.stderr)
+        self.assertIn('NUL', result.stderr)
 
     def test_real_writer_last_carrier(self):
         result = self.report(SAMPLE)
