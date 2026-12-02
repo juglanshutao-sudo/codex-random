@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fit weighted isotonic curves or reproduce the prespecified experiment."""
+"""Rank the influence of deleting each station in an ordered calibration series."""
 import argparse
 import csv
 import json
@@ -7,6 +7,8 @@ from pathlib import Path
 import sys
 from calibration import calibrate, predict
 from study import write_study
+from influence import ranking, stations
+from influence_study import publish
 
 
 def read_observations(path):
@@ -26,6 +28,11 @@ def read_observations(path):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="command",required=True)
+    infl = sub.add_parser("influence",help="rank stations and compare exact vs local deletion refits")
+    infl.add_argument("csv")
+    infl.add_argument("--station",type=float,help="include full survivor details only for this coordinate")
+    panel = sub.add_parser("panel",help="rebuild the registered station-influence study")
+    panel.add_argument("directory")
     fit = sub.add_parser("fit",help="write calibration and optional query predictions as JSON")
     fit.add_argument("csv")
     fit.add_argument("--audit",action="store_true", help="include exact pooled-prefix constraint diagnostics")
@@ -34,6 +41,13 @@ def main():
     exp.add_argument("directory")
     args = p.parse_args()
     try:
+        if args.command == "influence":
+            result = ranking(stations(read_observations(args.csv)),args.station)
+            print(json.dumps(result,allow_nan=False,indent=2))
+            return
+        if args.command == "panel":
+            print(json.dumps(publish(args.directory)))
+            return
         if args.command == "study":
             summary = write_study(args.directory)
             print(json.dumps({"directory":args.directory,"H1":summary["hypothesis_supported"]}))

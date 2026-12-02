@@ -25,3 +25,12 @@ rows=list(csv.DictReader((p/"results/trials.csv").open()))
 assert len({(r["curve"],r["sigma"],r["seed"],r["method"]) for r in rows}) == len(rows) == 576
 print("Weighted pool, clipping flags, all 576 trial rows and retained study verified.")
 PY
+python3 -m unittest -v test_influence
+python3 ledger.py influence leverage.csv --station 2 > "$tmp/leverage.json"
+cmp "$tmp/leverage.json" evidence/leverage.json
+python3 ledger.py panel "$tmp/panel"
+for file in cases.csv rankings.csv summary.json; do
+    cmp "$tmp/panel/$file" "evidence/influence/$file"
+done
+if python3 ledger.py panel "$tmp/panel"; then exit 1; fi
+if python3 ledger.py influence leverage.csv --station 9; then exit 1; fi
