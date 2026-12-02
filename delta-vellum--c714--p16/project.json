@@ -1,0 +1,12 @@
+{
+  "name": "差分书页 · Delta Vellum",
+  "project_id": "20261201-c7149f02-P16",
+  "owner": "/root/p16",
+  "category": "G",
+  "mechanisms": ["rolling source-block matching", "bounded exact COPY/ADD selection", "dual SHA-256 reconstruction verification", "atomic output replacement"],
+  "entrypoint": "delta_vellum.py",
+  "status": "V1 frozen for independent review",
+  "purpose": "Teach version-storage mechanics by creating and replaying compact checked binary deltas.",
+  "demo": "demo/update.vlm",
+  "evidence": ["docs/iterations.md", "docs/sources.md", "docs/evidence/v1-tests.txt", "demo/inspection.json", "demo/rebuilt.bin"]
+}
