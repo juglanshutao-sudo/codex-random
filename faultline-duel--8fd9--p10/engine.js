@@ -68,7 +68,27 @@
     const legal=moves(game);
     return legal.find(m=>value(play(game,m.r,m.x))===0) || legal[0] || null;
   }
-  const api={sections,create,rocks,segments,options,moves,play,validate,value,best};
+  // 在完整棋谱中按实战顺序找最早让出必胜局面的着手。
+  // 双方均保持胜机时，用第一手正确保胜的实战切割教学。
+  function lesson(game) {
+    if (!game.moves.length || moves(game).length) return null;
+    let before={...game,moves:[]}, firstKept=null;
+    for (let index=0;index<game.moves.length;index++) {
+      const recorded=game.moves[index];
+      const actual=moves(before).find(m=>m.r===recorded.r && m.x===recorded.x);
+      const after=play(before,actual.r,actual.x);
+      const startValue=value(before);
+      if (startValue!==0) {
+        const missed=value(after)!==0;
+        const sample={index,before,startValue,actual,missed,alternative:missed?best(before):actual};
+        if (missed) return sample;
+        if (!firstKept) firstKept=sample;
+      }
+      before=after;
+    }
+    return firstKept;
+  }
+  const api={sections,create,rocks,segments,options,moves,play,validate,value,best,lesson};
   if(typeof module!=='undefined' && module.exports) module.exports=api;
   else root.Faultline=api;
 })(globalThis);
