@@ -1,0 +1,12 @@
+{
+  "task_id": "dot-v4-a93e6c-p16-recover",
+  "revision": 2,
+  "mode": "deepen_existing",
+  "batch_id": "20261201-a93e6c",
+  "executor": "/root/p16",
+  "scope": "graft-table--a93e6c--p16/",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "event": "04-p16-repair-r2",
+  "detail": "Supersedes r1, preserves all its recovery/data-integrity goals. Same original owner, baseline and directory. New evidence: verified handoff preview in B stays actionable after A advances; pressing accept silently has no effect. Also a recipient must replace an active game even just to view a finished shared game. Add a read-only board/turn history view for a verified exchange, preserve local state, reconcile modal and visibly disable stale accept/provide sync or close action; test 13 frames incl terminal, cancelling/exiting intact, keyboard/mobile and concurrent handoff. Do not replace old work; retain earlier changes and switch revision with new acknowledgement.",
+  "time_utc": "2026-12-02T17:58:00+00:00"
+}
