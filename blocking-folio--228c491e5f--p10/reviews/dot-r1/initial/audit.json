@@ -1,0 +1,105 @@
+{
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "origin": "http://127.0.0.1:34775",
+  "events": [
+    {
+      "event": "A edits first actor and sees saved",
+      "status": "定点已更新 · 已存本机",
+      "cues": [
+        "A\n守灯人\n钟声刚响。",
+        "B\n旅客\n把行李放下。",
+        "C\n报时员\n第三声汽笛。",
+        "A\n守灯人\nA排练定稿：铃响后守灯人先走。",
+        "B\n旅客\n船还没有走。"
+      ]
+    },
+    {
+      "event": "B edits second actor and sees saved",
+      "status": "定点已更新 · 已存本机",
+      "cues": [
+        "A\n守灯人\n钟声刚响。",
+        "B\n旅客\n把行李放下。",
+        "C\n报时员\n第三声汽笛。",
+        "A\n守灯人\n把灯交给我。",
+        "B\n旅客\nB排练定稿：旅客听到第二声再移步。"
+      ]
+    },
+    {
+      "event": "A still open after B wrote",
+      "status": "定点已更新 · 已存本机",
+      "cues": [
+        "A\n守灯人\n钟声刚响。",
+        "B\n旅客\n把行李放下。",
+        "C\n报时员\n第三声汽笛。",
+        "A\n守灯人\nA排练定稿：铃响后守灯人先走。",
+        "B\n旅客\n船还没有走。"
+      ]
+    },
+    {
+      "event": "Close both edited tabs and reopen from original URL",
+      "status": "已恢复本机草稿。",
+      "cues": [
+        "A\n守灯人\n钟声刚响。",
+        "B\n旅客\n把行李放下。",
+        "C\n报时员\n第三声汽笛。",
+        "A\n守灯人\n把灯交给我。",
+        "B\n旅客\nB排练定稿：旅客听到第二声再移步。"
+      ]
+    },
+    {
+      "event": "Three successive edits then reload",
+      "status": "已恢复本机草稿。",
+      "cues": [
+        "A\n守灯人\n钟声刚响。",
+        "B\n旅客\n把行李放下。",
+        "C\n报时员\n第三声汽笛。",
+        "B\n旅客\n第二声再让半步。",
+        "A\n守灯人\n快改 2",
+        "B\n旅客\n船还没有走。"
+      ]
+    }
+  ],
+  "chromium": "156.0.8078.79",
+  "two_tab_result": {
+    "A_survived": false,
+    "B_survived": true
+  },
+  "mobile": {
+    "selections": [
+      {
+        "name": "守灯人",
+        "choices": [
+          "A\n守灯人\n6, 3.5 m",
+          "B\n旅客\n6, 3.5 m"
+        ],
+        "point_px": [
+          180,
+          408
+        ]
+      },
+      {
+        "name": "旅客",
+        "choices": [
+          "A\n守灯人\n6, 3.5 m",
+          "B\n旅客\n6, 3.5 m"
+        ],
+        "point_px": [
+          180,
+          408
+        ]
+      }
+    ],
+    "saved_reload_matches": true
+  },
+  "legacy_and_quick_edits": {
+    "migrated_equal": true,
+    "latest": [
+      "A\n守灯人\n钟声刚响。",
+      "B\n旅客\n把行李放下。",
+      "C\n报时员\n第三声汽笛。",
+      "B\n旅客\n第二声再让半步。",
+      "A\n守灯人\n快改 2",
+      "B\n旅客\n船还没有走。"
+    ]
+  }
+}
