@@ -43,7 +43,15 @@
         "common",
         "credit"
       ],
-      "status": "blocked"
+      "status": "blocked",
+      "blocked_by": {
+        "resource_path": [
+          "light",
+          "common",
+          "credit"
+        ],
+        "diagnostic_index": 0
+      }
     },
     {
       "organization": "visitors",
@@ -61,7 +69,15 @@
         "common",
         "credit"
       ],
-      "status": "blocked"
+      "status": "blocked",
+      "blocked_by": {
+        "resource_path": [
+          "shadow",
+          "common",
+          "credit"
+        ],
+        "diagnostic_index": 0
+      }
     },
     {
       "organization": "guides",
@@ -78,7 +94,15 @@
         "common",
         "credit"
       ],
-      "status": "blocked"
+      "status": "blocked",
+      "blocked_by": {
+        "resource_path": [
+          "light",
+          "common",
+          "credit"
+        ],
+        "diagnostic_index": 0
+      }
     },
     {
       "organization": "guides",

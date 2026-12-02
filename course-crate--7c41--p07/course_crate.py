@@ -1,7 +1,7 @@
 """Inspect SCORM launch routes and declared package members. Requires only Python 3.10+."""
 import argparse
 import csv
-from collections import Counter
+from collections import Counter, defaultdict, deque
 import json
 from pathlib import PurePosixPath
 import re
@@ -155,15 +155,17 @@ class Inspector:
     def __init__(self, archive, report):
         self.archive, self.report = archive, report
         self.resources = report["resources"]
-        self.bad = set()
+        self.error_routes = {}
         self.remote = set()
         self.closures = {}
         self.count = 0
 
     def issue(self, code, where, detail, resource=None, severity="error"):
         self.report["diagnostics"].append(dict(code=code, severity=severity, where=where, message=detail))
-        if resource and severity=="error":
-            self.bad.add(resource)
+        index = len(self.report["diagnostics"]) - 1
+        if resource and severity == "error":
+            self.error_routes.setdefault(resource, (None, index))
+        return index
 
     def walk(self, xml):
         root = ET.fromstring(xml, parser=ET.XMLParser(target=ManifestTree()))
@@ -202,6 +204,7 @@ class Inspector:
         if len(self.resources)>2000:
             raise Problem("limit","More than 2,000 resources")
         self.validate_graph()
+        self.index_error_routes()
         orgs = root.findall(tag("organizations"))
         if len(orgs)!=1 or not orgs[0].findall(tag("organization")):
             raise Problem("invalid_organizations", "Expected one organizations with course organizations")
@@ -262,8 +265,7 @@ class Inspector:
                     continue
                 if colors.get(rid)==1:
                     cycle=path[positions[rid]:]
-                    self.bad.update(cycle)
-                    self.issue("dependency_cycle",path[-1]," -> ".join(cycle+[rid]))
+                    self.issue("dependency_cycle", path[-1], " -> ".join(cycle + [rid]), path[-1])
                     continue
                 if colors.get(rid)==2:
                     continue
@@ -276,6 +278,31 @@ class Inspector:
                         stack.append((dep,False))
                     else:
                         self.issue("unknown_dependency",rid,f"Unknown dependency {dep!r}",rid)
+
+    def index_error_routes(self):
+        """Point upstream callers toward their nearest declaration with an error."""
+        callers = defaultdict(list)
+        for caller, resource in self.resources.items():
+            for dependency in resource["dependencies"]:
+                callers[dependency].append(caller)
+        # All direct failures start at distance zero. Manifest/diagnostic order
+        # breaks ties. No cycle enumeration or per-activity graph search needed.
+        queue = deque(self.error_routes)
+        while queue:
+            target = queue.popleft()
+            _, index = self.error_routes[target]
+            for caller in callers[target]:
+                if caller not in self.error_routes:
+                    self.error_routes[caller] = (target, index)
+                    queue.append(caller)
+
+    def failure_witness(self, resource):
+        path = [resource]
+        next_resource, index = self.error_routes[resource]
+        while next_resource is not None:
+            path.append(next_resource)
+            next_resource, _ = self.error_routes[next_resource]
+        return {"resource_path": path, "diagnostic_index": index}
 
     def closure(self,start):
         if start not in self.closures:
@@ -308,8 +335,8 @@ class Inspector:
                 continue
             where=f"{oid}/{iid}"
             if rid not in self.resources:
-                self.issue("unknown_resource",where,f"Unknown identifierref {rid!r}")
-                a.update(kind="unknown",status="blocked")
+                index = self.issue("unknown_resource", where, f"Unknown identifierref {rid!r}")
+                a.update(kind="unknown", status="blocked", blocked_by={"resource_path": [], "diagnostic_index": index})
                 continue
             res=self.resources[rid]
             closure=self.closure(rid)
@@ -321,8 +348,11 @@ class Inspector:
             launch=res["launch"]
             status="blocked"
             if launch is None:
-                self.issue("missing_launch",where,f"Activity resource {rid!r} has no launch href")
-            elif not self.bad.intersection(closure):
+                index = self.issue("missing_launch", where, f"Activity resource {rid!r} has no launch href")
+                a["blocked_by"] = {"resource_path": [rid], "diagnostic_index": index}
+            elif rid in self.error_routes:
+                a["blocked_by"] = self.failure_witness(rid)
+            else:
                 if launch["status"] == "external":
                     status = "external"
                 elif self.remote.intersection(closure):
@@ -371,6 +401,11 @@ def display_text(report):
             print(f"{indent}{a['title']} [{a['item']}]  {a['status']}  {a['kind']}")
             if a["resource"] is not None:
                 print(f"{indent}  {a['launch'] or '(no launch)'}  |  resources: {', '.join(a['closure'])}")
+            if "blocked_by" in a:
+                reason = a["blocked_by"]
+                diagnostic = report["diagnostics"][reason["diagnostic_index"]]
+                route = " -> ".join(reason["resource_path"]) or "(no matching resource)"
+                print(f"{indent}  blocked by: {route}  |  {diagnostic['where']}  |  {diagnostic['message']}")
             activity=next(rows,None)
     for d in report["diagnostics"]:
         print(f"[{d['severity']}] {d['where']} · {d['code']} · {d['message']}")
@@ -388,10 +423,16 @@ def main(argv=None):
         print(json.dumps(report,indent=2,ensure_ascii=False))
     elif args.format=="csv":
         out=csv.writer(sys.stdout,lineterminator="\n")
-        out.writerow(("organization","trail_json","item","title","status","kind","resource","launch","closure_json"))
+        out.writerow(("organization","trail_json","item","title","status","kind","resource","launch","closure_json","blocked_by_json"))
         for a in report["activities"]:
+            witness = a.get("blocked_by")
+            csv_reason = ""
+            if witness:
+                diagnostic = report["diagnostics"][witness["diagnostic_index"]]
+                csv_reason = json.dumps({"resource_path": witness["resource_path"], **diagnostic}, ensure_ascii=False)
             out.writerow((a["organization"],json.dumps(a["trail"],ensure_ascii=False),a["item"],a["title"],
-                          a["status"],a["kind"],a["resource"],a["launch"],json.dumps(a["closure"],ensure_ascii=False)))
+                          a["status"],a["kind"],a["resource"],a["launch"],json.dumps(a["closure"],ensure_ascii=False),
+                          csv_reason))
         for d in report["diagnostics"]:
             print(f"{d['code']} {d['where']}: {d['message']}",file=sys.stderr)
     else:

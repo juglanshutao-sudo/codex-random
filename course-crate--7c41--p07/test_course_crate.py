@@ -1,4 +1,6 @@
 import io
+import csv
+import json
 import subprocess
 import sys
 import unittest
@@ -47,6 +49,78 @@ class CourseTest(unittest.TestCase):
         r = inspect(SAMPLES / "museum-missing.zip")
         self.assertEqual([a["item"] for a in r["activities"] if a["status"]=="blocked"], ["item-light","item-shadow","repeat"])
         self.assertIn("missing_file", self.codes(r))
+
+    def test_missing_shared_evidence(self):
+        report = inspect(SAMPLES / "museum-missing.zip")
+        blocked = [a for a in report["activities"] if a["status"] == "blocked"]
+        for activity in blocked:
+            witness = activity["blocked_by"]
+            self.assertEqual(witness["resource_path"], [activity["resource"], "common", "credit"])
+            d = report["diagnostics"][witness["diagnostic_index"]]
+            self.assertEqual((d["code"], d["where"]), ("missing_file", "credit/file[1]"))
+        self.assertFalse(any(a.get("blocked_by") for a in report["activities"] if a["status"] != "blocked"))
+
+    def test_shortest_shared_error(self):
+        from evidence.v3_probe import branching
+        report = inspect(branching())
+        for activity in report["activities"]:
+            self.assertEqual(activity["closure"], ["A", "B", "C", "M"])
+            self.assertEqual(activity["blocked_by"]["resource_path"], ["A", "M"])
+
+    def test_paths_against_exhaustive_dag_oracle(self):
+        from itertools import combinations
+        nodes = "ABCD"
+        possible_edges = list(combinations(nodes, 2))
+        items = "".join(f'<item identifier="item{n}" identifierref="{n}"/>' for n in nodes)
+        for mask in range(1 << len(possible_edges)):
+            edges = {edge for bit, edge in enumerate(possible_edges) if mask & (1 << bit)}
+            entries = []
+            for node in nodes:
+                deps = "".join(f'<dependency identifierref="{dst}"/>' for src, dst in sorted(edges) if src == node)
+                missing = '<file href="absent"/>' if node in "CD" else ""
+                entries.append(f'<resource identifier="{node}" href="start">{deps}{missing}</resource>')
+            manifest = (f'<manifest identifier="m"><organizations default="o"><organization identifier="o">'
+                        f'{items}</organization></organizations><resources>{"".join(entries)}</resources></manifest>')
+            report = self.modified(manifest, {"start": "ready"})
+            for activity in report["activities"]:
+                start = activity["resource"]
+                # Enumerate every increasing path to a known bad declaration independently of the inspector.
+                all_paths = [(start,)]
+                for node in nodes:
+                    prefixes = [path for path in all_paths if path[-1] == node]
+                    for src, dst in edges:
+                        if src == node:
+                            all_paths.extend((*prefix, dst) for prefix in prefixes)
+                paths = [path for path in all_paths if path[-1] in "CD"]
+                with self.subTest(edges=edges, start=start):
+                    if not paths:
+                        self.assertEqual(activity["status"], "ready")
+                        continue
+                    witness = activity["blocked_by"]
+                    path = tuple(witness["resource_path"])
+                    self.assertIn(path, paths)
+                    self.assertEqual(len(path), min(map(len, paths)))
+                    diagnostic = report["diagnostics"][witness["diagnostic_index"]]
+                    self.assertEqual((diagnostic["code"], diagnostic["where"]), ("missing_file", path[-1] + "/file[1]"))
+
+    def test_direct_item_witnesses(self):
+        xml = GRAPH.replace('identifierref="light"', 'identifierref="nowhere"')
+        xml = xml.replace('xml:base="shadow/" href="start.html"', 'xml:base="shadow/"')
+        report = self.modified(xml)
+        for index, path, code in [(1, [], "unknown_resource"), (2, ["shadow"], "missing_launch")]:
+            witness = report["activities"][index]["blocked_by"]
+            self.assertEqual(witness["resource_path"], path)
+            self.assertEqual(report["diagnostics"][witness["diagnostic_index"]]["code"], code)
+
+    def test_cycle_witness(self):
+        xml = GRAPH.replace('<file xml:base="credits/"', '<dependency identifierref="common"/><file xml:base="credits/"')
+        report = self.modified(xml)
+        for activity in report["activities"]:
+            if activity["status"] != "blocked":
+                continue
+            witness = activity["blocked_by"]
+            self.assertEqual(witness["resource_path"], [activity["resource"], "common", "credit"])
+            self.assertEqual(report["diagnostics"][witness["diagnostic_index"]]["code"], "dependency_cycle")
 
     def test_moodle(self):
         for f,code in [("invalid","missing_manifest"),("badscorm","misplaced_manifest"),("validscorm","invalid_xml")]:
@@ -120,6 +194,21 @@ class CourseTest(unittest.TestCase):
     def test_namespace_isolation(self):
         r = self.modified(GRAPH.replace('<file href="光.html"/>', '<extra:file xmlns:extra="urn:meta" href="noise"/><file href="光.html"/>'))
         self.assertEqual(r["summary"]["errors"], 0)
+
+    def test_cli_blocked_witness(self):
+        path = str(SAMPLES / "museum-missing.zip")
+        text = subprocess.run([sys.executable, "course_crate.py", path], cwd=SAMPLES.parent,
+                              capture_output=True, text=True)
+        self.assertEqual(text.returncode, 1)
+        self.assertIn("light -> common -> credit", text.stdout)
+        rows = subprocess.run([sys.executable, "course_crate.py", path, "--format", "csv"],
+                              cwd=SAMPLES.parent, capture_output=True, text=True)
+        self.assertEqual(rows.returncode, 1)
+        activity = list(csv.DictReader(io.StringIO(rows.stdout)))[1]
+        reason = json.loads(activity["blocked_by_json"])
+        self.assertEqual(reason["resource_path"], ["light", "common", "credit"])
+        self.assertEqual(reason["code"], "missing_file")
+        self.assertIn("作者.txt", reason["message"])
 
     def test_cli(self):
         for name, expected in [("museum.zip",0),("museum-missing.zip",1),("missing-input.zip",2)]:
