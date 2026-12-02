@@ -459,6 +459,24 @@
       "value": "每一项样本可回放，既能解释特征 2 的普通二阶导数为何消失，也能生成在所有观测点处不可区分的两个具体多项式。",
       "terms": "Hasse.deriv|Hasse.jet|Hermite.interpol|multiplicity.code|confluent.Vandermonde|哈塞导数|哈斯导数|合流插值|重节点插值|重根插值|重数码|crossing-drift|gear-almanac",
       "category": "F"
+    },
+    {
+      "slug": "tropical-double",
+      "title": "并列的指派",
+      "category": "G",
+      "goal": "用整数代价方阵判定热带行列式是否在多个置换取到，重放两个最优指派之间的交替环。",
+      "mechanism": "按已用列子集递推最小代价、最优路径数并保留可恢复的并列前驱，拆解两个最优置换的差异环。",
+      "io": "成本矩阵或不可用边→最优权、重数、两条带权证书或不可行证书",
+      "difference": "普通加权配对只输出最优解，本题检测热带奇异性并展示绑定最小单项式的同价交换；查重词未检出。",
+      "difficulties": [
+        "指数状态的输入容量边界",
+        "禁止边与并列路径的计数、证书一致性"
+      ],
+      "uncertainty": "只枚举前两解可能遗漏并列结构，计数路径和证书恢复需分开。",
+      "verify": "与小阶全排列对照，行列平移不改变并列性，证书总权及差异环逐边核验。",
+      "needs": "Python整数与位掩码，无专用硬件。",
+      "value": "精确展示 tropical singularity 的线性代数教学实验。",
+      "terms": "tropical.determinant|tropical.rank|热带行列式|指派永久式"
     }
   ],
   "matched": [
