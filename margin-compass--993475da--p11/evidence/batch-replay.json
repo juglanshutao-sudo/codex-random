@@ -1,0 +1,328 @@
+{
+  "model_sha256": "03993312e4567be9e1e47a26bfdacbb2b1fd7d51fa5d1bf8cf35785f9ccd2335",
+  "decision_maker": "scripted workflow replay",
+  "intake_seconds": 0.583,
+  "retry_seconds": 0.354,
+  "first_release": {
+    "pages": [
+      {
+        "id": "p0001",
+        "name": "page.png",
+        "result": "exported"
+      },
+      {
+        "id": "p0002",
+        "name": "press-sheet.jpg",
+        "result": "error",
+        "message": "Input changed since intake; inspect the new source in a new queue"
+      },
+      {
+        "id": "p0003",
+        "name": "split-direction.png",
+        "result": "error",
+        "message": "Manual review required; choose --angle and provide --note"
+      },
+      {
+        "id": "p0004",
+        "name": "blank.png",
+        "result": "pending"
+      }
+    ],
+    "errors": 2,
+    "pending": 1
+  },
+  "after_restoring_source_and_reviewing": {
+    "pages": [
+      {
+        "id": "p0001",
+        "name": "page.png",
+        "result": "already_final"
+      },
+      {
+        "id": "p0002",
+        "name": "press-sheet.jpg",
+        "result": "exported"
+      },
+      {
+        "id": "p0003",
+        "name": "split-direction.png",
+        "result": "skipped"
+      },
+      {
+        "id": "p0004",
+        "name": "blank.png",
+        "result": "exported"
+      }
+    ],
+    "errors": 0,
+    "pending": 0
+  },
+  "unchanged_retry": {
+    "pages": [
+      {
+        "id": "p0001",
+        "name": "page.png",
+        "result": "already_final"
+      },
+      {
+        "id": "p0002",
+        "name": "press-sheet.jpg",
+        "result": "already_final"
+      },
+      {
+        "id": "p0003",
+        "name": "split-direction.png",
+        "result": "already_final"
+      },
+      {
+        "id": "p0004",
+        "name": "blank.png",
+        "result": "already_final"
+      }
+    ],
+    "errors": 0,
+    "pending": 0
+  },
+  "evidence": [
+    {
+      "id": "p0001",
+      "review": {
+        "schema": 1,
+        "kind": "margin-compass-review",
+        "created_utc": "2026-12-01T18:57:26+00:00",
+        "source_name": "page.png",
+        "input_sha256": "341a6f0a61557662b02734a9b6e56ec33a915b2c41886b97509dedf2a43b47a3",
+        "source_size": [
+          384,
+          191
+        ],
+        "model_sha256": "03993312e4567be9e1e47a26bfdacbb2b1fd7d51fa5d1bf8cf35785f9ccd2335",
+        "preview_sha256": "f83cc4893515f8ce370673bcace5fa5851c14b4c2030f07d5ec8a06b2d6137c5",
+        "status": "suggested",
+        "reasons": [],
+        "source_skew_ccw_deg": -0.499,
+        "diagnostics": {
+          "components": 255,
+          "ink_fraction": 0.11337,
+          "thumbnail_size": [
+            384,
+            191
+          ],
+          "peak_deg": -0.5,
+          "peak_ratio": 7.979,
+          "line_peaks": 7,
+          "band_peaks_deg": [
+            -0.5,
+            -1.0
+          ]
+        }
+      },
+      "final": {
+        "schema": 1,
+        "kind": "margin-compass-export",
+        "created_utc": "2026-12-01T18:57:26+00:00",
+        "review_sha256": "3f0042b66e06649b0f4a22fc3640cb59c5ceed90732bfccc7deb9018c6d330d8",
+        "source_name": "page.png",
+        "input_sha256": "341a6f0a61557662b02734a9b6e56ec33a915b2c41886b97509dedf2a43b47a3",
+        "model_sha256": "03993312e4567be9e1e47a26bfdacbb2b1fd7d51fa5d1bf8cf35785f9ccd2335",
+        "suggested_source_skew_ccw_deg": -0.499,
+        "review_status": "suggested",
+        "review_reasons": [],
+        "decision": "accepted",
+        "reviewer": "replay",
+        "note": null,
+        "confirmed_source_skew_ccw_deg": -0.499,
+        "applied_rotation_ccw_deg": 0.499,
+        "resampling": "bicubic / expand / white",
+        "source_size": [
+          384,
+          191
+        ],
+        "output_size": [
+          386,
+          195
+        ],
+        "output_sha256": "24f1cd0185de5a1bec5e7f91d8bb4a0045b8f2997c82fb462f71ff50a97c90ae"
+      },
+      "readback_size": [
+        386,
+        195
+      ]
+    },
+    {
+      "id": "p0002",
+      "review": {
+        "schema": 1,
+        "kind": "margin-compass-review",
+        "created_utc": "2026-12-01T18:57:26+00:00",
+        "source_name": "press-sheet.jpg",
+        "input_sha256": "daa1c69f33896f2e9c94ba061329fe3396b5231f0e466b082753f7c45470ab66",
+        "source_size": [
+          860,
+          1000
+        ],
+        "model_sha256": "03993312e4567be9e1e47a26bfdacbb2b1fd7d51fa5d1bf8cf35785f9ccd2335",
+        "preview_sha256": "9447525f754c4c01bce1ed4aa36dba6a4e3479421a8aca708448fd30193a4a7a",
+        "status": "suggested",
+        "reasons": [],
+        "source_skew_ccw_deg": 3.2084,
+        "diagnostics": {
+          "components": 418,
+          "ink_fraction": 0.03985,
+          "thumbnail_size": [
+            568,
+            660
+          ],
+          "peak_deg": 3.0,
+          "peak_ratio": 17.924,
+          "line_peaks": 15,
+          "band_peaks_deg": [
+            3.0,
+            3.0
+          ]
+        }
+      },
+      "final": {
+        "schema": 1,
+        "kind": "margin-compass-export",
+        "created_utc": "2026-12-01T18:57:27+00:00",
+        "review_sha256": "21f0d177dd9313afa4c4d57a0e32ac0b94f217be71ca54423fb9524a4d55c593",
+        "source_name": "press-sheet.jpg",
+        "input_sha256": "daa1c69f33896f2e9c94ba061329fe3396b5231f0e466b082753f7c45470ab66",
+        "model_sha256": "03993312e4567be9e1e47a26bfdacbb2b1fd7d51fa5d1bf8cf35785f9ccd2335",
+        "suggested_source_skew_ccw_deg": 3.2084,
+        "review_status": "suggested",
+        "review_reasons": [],
+        "decision": "override",
+        "reviewer": "replay",
+        "note": "Known synthetic rotation.",
+        "confirmed_source_skew_ccw_deg": 3.2,
+        "applied_rotation_ccw_deg": -3.2,
+        "resampling": "bicubic / expand / white",
+        "source_size": [
+          860,
+          1000
+        ],
+        "output_size": [
+          916,
+          1048
+        ],
+        "output_sha256": "4106a81e7a23c5f41a748c91bcc675c48a85e2970a0b147b7ae1ee6ed96e5f54"
+      },
+      "readback_size": [
+        916,
+        1048
+      ]
+    },
+    {
+      "id": "p0003",
+      "review": {
+        "schema": 1,
+        "kind": "margin-compass-review",
+        "created_utc": "2026-12-01T18:57:26+00:00",
+        "source_name": "split-direction.png",
+        "input_sha256": "2de1920d294c9623f13db203255ef4fd46aa0f4316e1ce4eedc8ee205e74e575",
+        "source_size": [
+          860,
+          1000
+        ],
+        "model_sha256": "03993312e4567be9e1e47a26bfdacbb2b1fd7d51fa5d1bf8cf35785f9ccd2335",
+        "preview_sha256": "86cd0c87b0dff7bde9f0877eebfb8d8f32ebda132b5c4839d68fcbc8d6d7ead8",
+        "status": "review",
+        "reasons": [
+          "bands_disagree"
+        ],
+        "source_skew_ccw_deg": -3.1961,
+        "diagnostics": {
+          "components": 418,
+          "ink_fraction": 0.03911,
+          "thumbnail_size": [
+            568,
+            660
+          ],
+          "peak_deg": -3.0,
+          "peak_ratio": 5.77,
+          "line_peaks": 14,
+          "band_peaks_deg": [
+            3.0,
+            -3.0
+          ]
+        }
+      },
+      "final": {
+        "input_sha256": "2de1920d294c9623f13db203255ef4fd46aa0f4316e1ce4eedc8ee205e74e575",
+        "review_sha256": "c24ae5d4efaf99df66a858f5187ad915a10b06c425ac3da6d24738d79397fda0",
+        "decision": {
+          "action": "skip",
+          "source_angle": null,
+          "reviewer": "replay",
+          "note": "Two baseline directions."
+        },
+        "created_utc": "2026-12-01T18:57:27+00:00"
+      },
+      "readback_size": null
+    },
+    {
+      "id": "p0004",
+      "review": {
+        "schema": 1,
+        "kind": "margin-compass-review",
+        "created_utc": "2026-12-01T18:57:26+00:00",
+        "source_name": "blank.png",
+        "input_sha256": "646cd250284fe299a4fdee4c0c5ec356ce5960a46b220f469aa283f67195f7af",
+        "source_size": [
+          350,
+          220
+        ],
+        "model_sha256": "03993312e4567be9e1e47a26bfdacbb2b1fd7d51fa5d1bf8cf35785f9ccd2335",
+        "preview_sha256": "38f72174b61588cd2d18211f63385a88f00bf9072ad59fe0408df60d62581e81",
+        "status": "review",
+        "reasons": [
+          "insufficient_text"
+        ],
+        "source_skew_ccw_deg": null,
+        "diagnostics": {
+          "components": 0,
+          "ink_fraction": 0.0,
+          "thumbnail_size": [
+            350,
+            220
+          ]
+        }
+      },
+      "final": {
+        "schema": 1,
+        "kind": "margin-compass-export",
+        "created_utc": "2026-12-01T18:57:27+00:00",
+        "review_sha256": "15fb782e9b2cc759eb3cf858e6688e8d8d6bb699884520034ff8e19c9fcf47a6",
+        "source_name": "blank.png",
+        "input_sha256": "646cd250284fe299a4fdee4c0c5ec356ce5960a46b220f469aa283f67195f7af",
+        "model_sha256": "03993312e4567be9e1e47a26bfdacbb2b1fd7d51fa5d1bf8cf35785f9ccd2335",
+        "suggested_source_skew_ccw_deg": null,
+        "review_status": "review",
+        "review_reasons": [
+          "insufficient_text"
+        ],
+        "decision": "override",
+        "reviewer": "replay",
+        "note": "Intentional separator page.",
+        "confirmed_source_skew_ccw_deg": 0.0,
+        "applied_rotation_ccw_deg": -0.0,
+        "resampling": "bicubic / expand / white",
+        "source_size": [
+          350,
+          220
+        ],
+        "output_size": [
+          350,
+          220
+        ],
+        "output_sha256": "851e95a96dc212ae74265c86b13559e7bb381cc85704d5992d702771b4208b1c"
+      },
+      "readback_size": [
+        350,
+        220
+      ]
+    }
+  ]
+}

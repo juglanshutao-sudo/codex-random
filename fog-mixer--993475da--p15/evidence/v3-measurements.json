@@ -1,0 +1,35 @@
+{
+  "seed": 153153,
+  "cases": 242,
+  "fog_cases": 35,
+  "below_liquid_range": 3,
+  "handbook_chart": {
+    "dry_bulb_c": 19.5,
+    "wet_bulb_c": 14.6
+  },
+  "handbook_comparison": {
+    "case_json": "{\"pressure_kpa\":101.325,\"streams\":[{\"temperature_c\":4,\"wet_bulb_c\":2,\"volume_flow_m3_s\":2},{\"temperature_c\":25,\"rh_percent\":50,\"volume_flow_m3_s\":6.25}]}",
+    "model_phase": "unsaturated",
+    "model_wet_bulb_c": 14.561125000892474,
+    "reference_wet_bulb_c": 14.561776623541117,
+    "model_temperature_c": 19.628094470220134,
+    "reference_temperature_c": 19.628093133378904,
+    "reference_dry_flow_kg_s": 9.816884272390329,
+    "dry_flow_error_kg_s": -2.0306166597094943e-05,
+    "dry_bulb_error_c": 1.3368412297154464e-06,
+    "wet_bulb_error_c": -0.0006516226486432686,
+    "liquid_error_g_kg_da": 0.0
+  },
+  "tolerances": {
+    "dry_bulb_error_c": 0.005,
+    "wet_bulb_error_c": 0.005,
+    "dry_flow_error_kg_s": 0.005,
+    "liquid_error_g_kg_da": 0.01
+  },
+  "maximum_absolute_errors": {
+    "dry_bulb_error_c": 0.0007391578902407048,
+    "wet_bulb_error_c": 0.0010461623961752764,
+    "dry_flow_error_kg_s": 0.0003967096748240806,
+    "liquid_error_g_kg_da": 0.00031221326582658165
+  }
+}

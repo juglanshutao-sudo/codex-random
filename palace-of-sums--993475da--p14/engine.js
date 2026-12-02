@@ -67,11 +67,38 @@
       return {incoming,outgoing:carry,total,result,status};
     });
   }
+  // Local possibilities use the player's known digits and carry only. They
+  // deliberately include rows that other unsolved columns may later rule out.
+  function columnCases(p, map, index) {
+    const cols=columns(p), col=cols[index];
+    if (!col) return [];
+    const [x,y,z]=col, known=audit(p,map)[index].incoming;
+    const incomingValues=known===null?[0,1]:[known];
+    const choices=symbol=>symbol===undefined?[0]:
+      map[symbol]===undefined?Array.from({length:p.base},(_,d)=>d):[map[symbol]];
+    const rows=[];
+    for(const incoming of incomingValues) for(const a of choices(x)) for(const b of choices(y)) {
+      const total=a+b+incoming, digit=total%p.base, outgoing=Math.floor(total/p.base);
+      if (index===cols.length-1 && outgoing) continue;
+      const trial={...map}, bindings={};
+      function matches(k,v) {
+        if(k===undefined) return v===0;
+        if(trial[k]!==undefined) return trial[k]===v;
+        if(validEntry(p,trial,k,v)) return false;
+        trial[k]=v;
+        bindings[k]=v;
+        return true;
+      }
+      if(matches(x,a) && matches(y,b) && matches(z,digit))
+        rows.push({a,b,digit,incoming,outgoing,bindings});
+    }
+    return rows;
+  }
   function isSolved(p,map) {
     return letters(p).every(k => validEntry(p,map,k,map[k]) === '') &&
       audit(p,map).every((col,i,all) => col.status === 'balanced' && (i < all.length-1 || col.outgoing === 0));
   }
-  const api = {letters,leaders,columns,validEntry,solve,audit,isSolved};
+  const api = {letters,leaders,columns,validEntry,solve,audit,columnCases,isSolved};
   if (typeof module !== 'undefined') module.exports = api;
   else window.PalaceEngine = api;
 })();

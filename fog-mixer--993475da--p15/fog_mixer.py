@@ -30,6 +30,32 @@ def gas_enthalpy(t, vapor):
     return CP_DRY * t + vapor * (H_VAPOR_0 + CP_VAPOR * t)
 
 
+def humidity_from_bulbs(dry, wet, pressure):
+    """Gas humidity from adiabatic saturation with supply liquid at wet °C."""
+    latent = H_VAPOR_0 + (CP_VAPOR - CP_LIQUID)*wet
+    return (latent*ratio(wet, 1, pressure) - CP_DRY*(dry-wet)) / (
+        H_VAPOR_0 + CP_VAPOR*dry - CP_LIQUID*wet)
+
+
+def liquid_wet_bulb(dry, vapor, pressure):
+    """Invert the adiabatic-saturator balance on the liquid range [0, dry]."""
+    low, high = 0.0, dry
+    minimum = humidity_from_bulbs(dry, low, pressure)
+    if vapor < minimum - 1e-15:
+        return None
+    if vapor <= minimum:
+        return 0.0
+    for _ in range(60):
+        middle = (low + high) / 2
+        if middle in (low, high):
+            break
+        if humidity_from_bulbs(dry, middle, pressure) < vapor:
+            low = middle
+        else:
+            high = middle
+    return (low + high) / 2
+
+
 def finite_sum(terms):
     try:
         value = math.fsum(terms)
@@ -64,14 +90,36 @@ def mix(case):
     if not isinstance(streams, list) or len(streams) < 2:
         raise ValueError("case.streams must be an array of at least two streams")
     inlets = []
+    normalized = []
     for i, stream in enumerate(streams):
         path = f"streams[{i}]"
-        check_keys(stream, ("temperature_c", "rh_percent", "dry_flow_kg_s"), path)
+        if not isinstance(stream, dict):
+            raise ValueError(f"{path} must be an object")
+        humidity_fields = stream.keys() & {"rh_percent", "wet_bulb_c"}
+        flow_fields = stream.keys() & {"dry_flow_kg_s", "volume_flow_m3_s"}
+        if len(humidity_fields) != 1 or len(flow_fields) != 1:
+            raise ValueError(f"{path} needs exactly one of rh_percent/wet_bulb_c "
+                             "and one of dry_flow_kg_s/volume_flow_m3_s")
+        humidity_key, = humidity_fields
+        flow_key, = flow_fields
+        check_keys(stream, ("temperature_c", humidity_key, flow_key), path)
         t = number(stream, "temperature_c", path, 0, 60)
-        rh = number(stream, "rh_percent", path, 0, 100)
-        m = number(stream, "dry_flow_kg_s", path, 0)
-        w = ratio(t, rh / 100, pressure)
+        if humidity_key == "rh_percent":
+            rh = number(stream, humidity_key, path, 0, 100)
+            w = ratio(t, rh / 100, pressure)
+        else:
+            wet = number(stream, humidity_key, path, 0, t)
+            w = humidity_from_bulbs(t, wet, pressure)
+            if w < -1e-15:
+                raise ValueError(f"{path}.wet_bulb_c implies negative humidity at this dry bulb and pressure")
+            w = max(0.0, w)
+        # SI ideal-gas specific volume per kg of dry air. R_da is in kPa m³/(kg K).
+        specific_volume = 0.287042*(t + 273.15)*(1 + w/EPSILON)/pressure
+        flow = number(stream, flow_key, path, 0)
+        m = flow if flow_key == "dry_flow_kg_s" else flow / specific_volume
         inlets.append((m, t, w, gas_enthalpy(t, w)))
+        normalized.append({"temperature_c": t, "vapor_kg_kg_da": w,
+                           "specific_volume_m3_kg_da": specific_volume, "dry_flow_kg_s": m})
     total = finite_sum(state[0] for state in inlets)
     if total == 0:
         raise ValueError("at least one dry_flow_kg_s must be positive")
@@ -112,10 +160,12 @@ def mix(case):
     heat_in = finite_sum(m*h for m, t0, w, h in inlets)
     water_out = finite_sum([total*vapor, total*liquid])
     heat_out = finite_sum([total*h_gas, total*h_liquid])
+    wet = t if phase != "unsaturated" else liquid_wet_bulb(t, vapor, pressure)
     return {
-        "pressure_kpa": pressure, "total_dry_flow_kg_s": total,
+        "pressure_kpa": pressure, "total_dry_flow_kg_s": total, "normalized_inlets": normalized,
         "all_vapor_trial": {"temperature_c": trial, "rh_percent": trial_rh},
-        "outlet": {"phase": phase, "temperature_c": t,
+        "outlet": {"phase": phase, "temperature_c": t, "wet_bulb_c": wet,
+                   "wet_bulb_status": "below_liquid_range" if wet is None else "liquid_water",
                    "rh_percent": trial_rh if phase == "unsaturated" else 100.0,
                    "vapor_kg_kg_da": vapor, "liquid_kg_kg_da": liquid,
                    "liquid_kg_s": liquid*total, "gas_enthalpy_kj_kg_da": h_gas,
@@ -143,14 +193,22 @@ def load_case(filename):
 
 def report(result):
     o, trial, b = (result[k] for k in ("outlet", "all_vapor_trial", "balance"))
+    wet = o["wet_bulb_c"]
+    wet_reading = "below 0 °C liquid-water range" if wet is None else f"{wet:.4f} °C"
+    notes = []
+    if o["phase"] != "saturated" and abs(trial["rh_percent"] - 100) < .01:
+        margin = trial["rh_percent"] - 100
+        notes.append(f"Near saturation (trial RH minus 100%: {margin:+.3e} percentage points). "
+                     "Phase can depend on the saturation-pressure model. See sensitivity.py.")
     return "\n".join([
         f"Pressure {result['pressure_kpa']:g} kPa   |   Dry air {result['total_dry_flow_kg_s']:.6g} kg/s",
         f"All-vapor trial   {trial['temperature_c']:.4f} °C   {trial['rh_percent']:.3f}% RH",
         f"Outlet ({o['phase']})   {o['temperature_c']:.4f} °C   {o['rh_percent']:.3f}% RH",
+        f"Thermodynamic wet bulb   {wet_reading}",
         f"Vapor {1000*o['vapor_kg_kg_da']:.5f} g/kg dry air   |   Liquid {1000*o['liquid_kg_kg_da']:.5f} g/kg dry air",
         f"Condensate {o['liquid_kg_s']:.8g} kg/s",
         f"Outlet minus inlet   water {b['water_residual_kg_s']:+.3e} kg/s   enthalpy {b['enthalpy_residual_kw']:+.3e} kW",
-    ])
+    ] + notes)
 
 
 def main():

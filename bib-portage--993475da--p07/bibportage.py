@@ -314,7 +314,10 @@ def run(args):
 
 
 def main():
-    cli = argparse.ArgumentParser(description=__doc__)
+    if sys.argv[1:2] in (['verify'], ['restore']):
+        from bibaudit import main as audit_main
+        raise SystemExit(audit_main(sys.argv[1], sys.argv[2:]))
+    cli = argparse.ArgumentParser(description=__doc__, epilog='For a saved package use verify --help or restore --help.')
     cli.add_argument('aux', type=Path, help='top-level LaTeX .aux file')
     cli.add_argument('-o','--output', type=Path, required=True, help='new directory for references.bib and sources.json')
     cli.add_argument('--bib', type=Path, nargs='+', help='override AUX database paths in BibTeX processing order')
