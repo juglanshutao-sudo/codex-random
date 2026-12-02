@@ -11,6 +11,7 @@ import tempfile
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime
+from decimal import Decimal
 from pathlib import Path
 
 from PIL import Image
@@ -121,6 +122,8 @@ class Audit:
     def __init__(self, pattern, tolerance, max_gap):
         self.pattern = pattern
         self.tolerance = tolerance
+        self.slot_centers = [Decimal(str(value)) for value in pattern]
+        self.slot_radius = Decimal(str(tolerance))
         self.max_gap = max_gap
         self.records = []
 
@@ -168,8 +171,9 @@ class Audit:
             indexes.clear()
 
         for frame in frames:
-            index = next((i for i, v in enumerate(self.pattern)
-                          if abs(v - frame.bias) <= self.tolerance), None)
+            offset = Decimal(str(frame.bias))
+            index = next((i for i, center in enumerate(self.slot_centers)
+                          if abs(center - offset) <= self.slot_radius), None)
             if index is None:
                 flush()
                 self.record([frame], "review", ["unexpected_offset"], offsets_ev=[frame.bias])
@@ -308,8 +312,12 @@ def main(argv=None):
         if not paths:
             parser.error("no JPEG/TIFF files found")
         frames = [read_frame(path, args.directory, args.single_camera) for path in paths]
-        if args.single_camera and len({(f.raw.get("camera_make", ""), f.raw["serial"]) for f in frames if f.raw.get("serial")}) > 1:
-            parser.error("single-camera assertion contradicts multiple tagged camera identities")
+        if args.single_camera:
+            for tag in ("serial", "camera_make", "camera_model"):
+                identified = {f.raw[tag].casefold() if tag != "serial" else f.raw[tag]
+                              for f in frames if f.raw.get(tag)}
+                if len(identified) > 1:
+                    parser.error(f"single-camera assertion contradicts tagged {tag} values")
         audit = Audit(args.pattern, args.tolerance, args.max_gap)
         report = audit.run(frames)
         report["settings"]["single_camera_assertion"] = args.single_camera
