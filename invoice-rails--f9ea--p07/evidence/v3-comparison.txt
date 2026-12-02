@@ -1,0 +1,11 @@
+rule | raw target | declared | strict pass | within published ±0.02
+R040 | 2 | 1.97 | False | False
+R040 | 2 | 1.98 | False | True
+R040 | 2 | 2 | True | True
+R040 | 2 | 2.02 | False | True
+R040 | 2 | 2.03 | False | False
+R120 | 18.275 | 18.25 | False | False
+R120 | 18.275 | 18.26 | False | True
+R120 | 18.275 | 18.28 | True | True
+R120 | 18.275 | 18.29 | False | True
+R120 | 18.275 | 18.30 | False | False
