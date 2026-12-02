@@ -10,8 +10,8 @@
 | P04 | [Strata Draw](../../../strata-draw--33f78d6c--p04/README.md) | F | 从已知有限总体分层抽取并计入先导样本成本 | 独立审查中 | [运行说明](../../../strata-draw--33f78d6c--p04/README.md) |
 | P05 | [Runfold](../../../runfold--33f78d6c--p05/README.md) | C | 按 RIFF 分块对照 cue 与 adtl 并保留无关内容 | 独立审查中 | [运行说明](../../../runfold--33f78d6c--p05/README.md) |
 | P06 | [Sheet Provenance](../../../sheet-provenance--33f78d6c--p06/README.md) | C | 用逐行来源标识连接统一表与各源的结构描述 | 独立审查中 | [运行说明](../../../sheet-provenance--33f78d6c--p06/README.md) |
-| P07 | Spine Walk | C | 在 EPUB 容器、包清单、spine 与导航内部目标间解析有向引用 | 候选已登记，待版本冻结 | — |
-| P08 | Plural Press | C | 按 PO 条目上下文及复数槽逐项比较带格式标志的占位符签名 | 候选已登记，待版本冻结 | — |
+| P07 | [Spine Walk](../../../spine-walk--33f78d6c--p07/README.md) | C | 在 EPUB 容器、包清单、spine 与导航内部目标间解析有向引用 | 独立审查中 | [运行说明](../../../spine-walk--33f78d6c--p07/README.md) |
+| P08 | [Plural Press](../../../plural-press--33f78d6c--p08/README.md) | C | 按 PO 条目上下文及复数槽逐项比较带格式标志的占位符签名 | 独立审查中 | [运行说明](../../../plural-press--33f78d6c--p08/README.md) |
 | P09 | [Fault Garden](../../../fault-garden--33f78d6c--p09/README.md) | B | 沿六角地块定向释放裂隙并在有限操作内触及目标、保全保护区 | 独立审查中 | [体验](../../../fault-garden--33f78d6c--p09/index.html) · [验证](../../../fault-garden--33f78d6c--p09/evidence/desktop-v1.png) |
 | P10 | [Bridgecut Studio](../../../bridgecut-studio--33f78d6c--p10/README.md) | D | 在二值图案中标记悬空岛、建议连接桥并手工调整雕刻模板 | 独立审查中 | [体验](../../../bridgecut-studio--33f78d6c--p10/index.html) · [验证](../../../bridgecut-studio--33f78d6c--p10/evidence/v1-browser.json) |
 | P11 | [Tag Loom](../../../tag-loom--33f78d6c--p11/README.md) | E | 从有标签样本训练统计文本分类器、显示影响词并记录人工更正 | 独立审查中 | [体验](../../../tag-loom--33f78d6c--p11/examples/inbox.jsonl) · [验证](../../../tag-loom--33f78d6c--p11/evidence/holdout.json) |
