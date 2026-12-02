@@ -1,6 +1,6 @@
 # 自主研发实验室 · 批次 20261201-af1d1e5384
 
-**16/16 项均已完成开发与独立复验**，覆盖七类。P01–P04 完成四项探索研究，P05–P08 完成四项有公开工作流或用户问题依据的工具。每个项目的可运行命令和冻结提交汇在[验收记录](verification.md)。
+**16/16 项均已完成开发、独立复验，并已合入默认分支 `main`**，覆盖七类。P01–P04 完成四项探索研究，P05–P08 完成四项有公开工作流或用户问题依据的工具。每个项目的可运行命令和冻结提交汇在[验收记录](verification.md)。
 
 ## 先体验这三项
 
@@ -51,3 +51,7 @@
 复验关闭了本批全部关键问题。Ladder Fit 的功耗结论以给定额定值和线性直流模型为界，纸艺精度来自导出的矢量图及 PDF 测量，真实材料和打印机仍会影响装配。Stem Apprentice 的持出样本来自合成敲击，同音色声源的分离收益为零。
 
 各项目负责人依次为 /root/p01 至 /root/p16。四项研究的理论、方法和独立复现职责分别由 /root/research_theory、/root/research_method、/root/research_reproduce 承担，四份冻结版本的末次复跑由 /root/p12 承担。普通项目按项目借调其他负责人或由未参加该项目实现的主智能体评审。各目录的 project.json 保存作者与全部评审任务身份。
+
+## 远端交付回执
+
+推送后重新 fetch，读回 16 个项目目录的全部 324 个跟踪文件。发布分支与默认分支的 16 棵项目树逐项相同，根 README 可进入统一目录。此次生成的 858 个目录条目保留了整合前的所有项目。本批 16 份展示和复验链接均已核查，共同登记中的选题序号 990–1005 均已更新为 completed。[源码发布提交](https://github.com/juglanshutao-sudo/codex-random/commit/8517d0362a25b5856b7b138b4cd961fb3a4a9b1f) · [默认分支整合提交](https://github.com/juglanshutao-sudo/codex-random/commit/b18784db7d19107ad59402952ddc1042b49a1cfc) · [登记结项提交](https://github.com/juglanshutao-sudo/codex-random/commit/a9ffd8897a6e19dce949c6e77c912f86dc3a0594) · [逐项目树与版本回执](delivery.json)
