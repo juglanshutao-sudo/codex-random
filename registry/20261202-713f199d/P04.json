@@ -1,0 +1,24 @@
+{
+  "protocol_version": "4.1",
+  "batch_id": "20261202-713f199d",
+  "project_id": "20261202-713f199d-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "name": "等容极限",
+  "category": "F",
+  "claim_event_id": "20261202-713f199d-claim-P04",
+  "transaction_id": "20261202-713f199d-claim",
+  "based_on_coordination_commit": "7b1f7482411f9314e35edc10d0f2539105eff683",
+  "claim_sequence": 1663,
+  "purpose": "热工数值开发者量化近等热容率时有效度精度损失",
+  "main_user_action": "热工数值开发者量化近等热容率时有效度精度损失",
+  "core_mechanism": "同一浮点输入上比较直接逆流ε–NTU、平衡极限、expm1改写与高精度参照，定位误差地带",
+  "inputs_outputs": "NTU和容量比邻点→最坏样例与高精度证据",
+  "distinct_from_related_projects": [
+    "pinch-mean比较平均端温差求功率，本项检验容量比趋1的分子分母相消"
+  ],
+  "project_path": "capacity-limit--713f--p04",
+  "work_branch": "lab/create-20261202-713f199d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:48:02.597810+00:00"
+}

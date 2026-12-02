@@ -1,0 +1,24 @@
+{
+  "protocol_version": "4.1",
+  "batch_id": "20261202-713f199d",
+  "project_id": "20261202-713f199d-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "name": "判别式约化台",
+  "category": "G",
+  "claim_event_id": "20261202-713f199d-claim-P06",
+  "transaction_id": "20261202-713f199d-claim",
+  "based_on_coordination_commit": "7b1f7482411f9314e35edc10d0f2539105eff683",
+  "claim_sequence": 1665,
+  "purpose": "数论学习者检验两个正定整二元二次型的真等价性",
+  "main_user_action": "数论学习者检验两个正定整二元二次型的真等价性",
+  "core_mechanism": "用SL2整数基变换规范约化，回放变换并枚举负判别式的本原约化类",
+  "inputs_outputs": "二元型或负判别式→变换证书、类代表与可验分类",
+  "distinct_from_related_projects": [
+    "刚体旋转四元数二次目标不涉及整二元型的真等价与类代表"
+  ],
+  "project_path": "discriminant-desk--713f--p06",
+  "work_branch": "lab/create-20261202-713f199d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:48:02.598383+00:00"
+}

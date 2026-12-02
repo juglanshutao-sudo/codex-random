@@ -1,0 +1,24 @@
+{
+  "protocol_version": "4.1",
+  "batch_id": "20261202-713f199d",
+  "project_id": "20261202-713f199d-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "name": "轮廓对位",
+  "category": "D",
+  "claim_event_id": "20261202-713f199d-claim-P07",
+  "transaction_id": "20261202-713f199d-claim",
+  "based_on_coordination_commit": "7b1f7482411f9314e35edc10d0f2539105eff683",
+  "claim_sequence": 1666,
+  "purpose": "字体设计者修复两母版的点与轮廓对应",
+  "main_user_action": "字体设计者修复两母版的点与轮廓对应",
+  "core_mechanism": "匹配兼容闭合轮廓及循环起点，保留曲线拓扑且将不唯一映射显式呈现",
+  "inputs_outputs": "GLIF母版对→对应补丁、中间字形与复核表",
+  "distinct_from_related_projects": [
+    "ufo-dependencies提取组件闭包，不处理轮廓插值对应关系"
+  ],
+  "project_path": "glif-correspondence--713f--p07",
+  "work_branch": "lab/create-20261202-713f199d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:48:02.598604+00:00"
+}

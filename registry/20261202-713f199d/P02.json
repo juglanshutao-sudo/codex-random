@@ -1,0 +1,24 @@
+{
+  "protocol_version": "4.1",
+  "batch_id": "20261202-713f199d",
+  "project_id": "20261202-713f199d-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "name": "一个坏测点",
+  "category": "F",
+  "claim_event_id": "20261202-713f199d-claim-P02",
+  "transaction_id": "20261202-713f199d-claim",
+  "based_on_coordination_commit": "7b1f7482411f9314e35edc10d0f2539105eff683",
+  "claim_sequence": 1661,
+  "purpose": "空间统计读者改变测点污染，定位变差函数误差",
+  "main_user_action": "空间统计读者改变测点污染，定位变差函数误差",
+  "core_mechanism": "以已知理论半变异的平稳剖面配对比较Matheron与Cressie–Hawkins抗异常能力",
+  "inputs_outputs": "剖面与污染位置→按滞后估计、配对误差及适用边界",
+  "distinct_from_related_projects": [
+    "已有均值和区间稳健估计未跟踪异常点在空间距离箱的重复影响"
+  ],
+  "project_path": "lag-contamination--713f--p02",
+  "work_branch": "lab/create-20261202-713f199d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:48:02.597123+00:00"
+}
