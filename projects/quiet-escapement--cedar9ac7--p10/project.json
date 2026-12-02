@@ -9,7 +9,7 @@
   "main_user_action": "聆听原创机械节拍作品与重编变奏",
   "core_mechanism": "按实际齿圈取模触发擒纵、蓄放弦噪声和空间声像，分幕混音",
   "category": "A",
-  "title": "quiet-escapement",
+  "title": "上弦以后的房间",
   "inputs_outputs": "齿列与种子→立体声WAV和事件谱",
   "status": "已通过研发与独立审查",
   "version": "V3",
@@ -27,5 +27,10 @@
     "evidence/wire-ab.json",
     "evidence/wire-ab.wav"
   ],
-  "verified_tree_commit": "e0faee6f151e71da3e11c19a83dc05830fbefca8"
+  "verified_tree_commit": "e0faee6f151e71da3e11c19a83dc05830fbefca8",
+  "quota": {
+    "research": false,
+    "documented_demand": false
+  },
+  "coordination_event": "9f11beb9d436e73e77a58911bd070b1983a6f748"
 }

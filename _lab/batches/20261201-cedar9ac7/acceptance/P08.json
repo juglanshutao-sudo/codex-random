@@ -1,0 +1,19 @@
+{
+  "project": "20261201-cedar9ac7-P08",
+  "archive_commit": "7a6e4327",
+  "independent_run": "fresh directory from git archive; Linux x86_64",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-v"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_actual_samples_raster_consistency (test_pcxproof.DecoderTests.test_actual_samples_raster_consistency) ... ok\ntest_damaged_files_have_offset (test_pcxproof.DecoderTests.test_damaged_files_have_offset) ... ok\ntest_literal_and_escaped_token (test_pcxproof.DecoderTests.test_literal_and_escaped_token) ... ok\ntest_mono_has_no_stored_color_source (test_pcxproof.DecoderTests.test_mono_has_no_stored_color_source) ... ok\ntest_palette_cannot_complete_damaged_row (test_pcxproof.DecoderTests.test_palette_cannot_complete_damaged_row) ... ok\ntest_palette_dump_matches_source (test_pcxproof.DecoderTests.test_palette_dump_matches_source) ... ok\ntest_raw_high_values_and_nonzero_padding (test_pcxproof.DecoderTests.test_raw_high_values_and_nonzero_padding) ... ok\ntest_reverse_original_files_and_palette_regions (test_pcxproof.DecoderTests.test_reverse_original_files_and_palette_regions) ... ok\ntest_reverse_shared_run_visible_and_padding (test_pcxproof.DecoderTests.test_reverse_shared_run_visible_and_padding) ... ok\ntest_shared_run_and_origin (test_pcxproof.DecoderTests.test_shared_run_and_origin) ... ok\ntest_upstream_odd_stride_and_pixel_bounds (test_pcxproof.DecoderTests.test_upstream_odd_stride_and_pixel_bounds) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.163s\n\nOK\n"
+    }
+  ]
+}

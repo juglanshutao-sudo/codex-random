@@ -1,0 +1,19 @@
+{
+  "project": "20261201-cedar9ac7-P02",
+  "archive_commit": "7a6e4327",
+  "independent_run": "fresh directory from git archive; Linux x86_64",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-v"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_census (test_mass_round.Research.test_census) ... ok\ntest_grid (test_mass_round.Research.test_grid) ... ok\ntest_order_dependence (test_mass_round.Research.test_order_dependence) ... ok\ntest_reader_errors (test_mass_round.Research.test_reader_errors) ... ok\ntest_tiny_interval (test_mass_round.Research.test_tiny_interval) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.092s\n\nOK\n"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "project": "20261201-cedar9ac7-P07",
+  "archive_commit": "7a6e4327",
+  "independent_run": "fresh directory from git archive; Linux x86_64",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-v"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_both_endians_against_python (test_mo_trail.TrailTests.test_both_endians_against_python) ... ok\ntest_collision_and_physical_offsets (test_mo_trail.TrailTests.test_collision_and_physical_offsets) ... ok\ntest_format_errors (test_mo_trail.TrailTests.test_format_errors) ... ok\ntest_index_disagreements_and_cycles (test_mo_trail.TrailTests.test_index_disagreements_and_cycles) ... ok\ntest_invalid_pointer_and_order (test_mo_trail.TrailTests.test_invalid_pointer_and_order) ... ok\ntest_layout_replay_and_valid_alternative (test_mo_trail.TrailTests.test_layout_replay_and_valid_alternative) ... ok\ntest_mime_charset_parameter_name_and_fold (test_mo_trail.TrailTests.test_mime_charset_parameter_name_and_fold) ... ok\ntest_missing_and_hashless (test_mo_trail.TrailTests.test_missing_and_hashless) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.004s\n\nOK\n"
+    }
+  ]
+}

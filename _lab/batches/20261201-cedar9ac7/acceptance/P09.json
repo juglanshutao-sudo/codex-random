@@ -1,0 +1,16 @@
+{
+  "project": "20261201-cedar9ac7-P09",
+  "archive_commit": "7a6e4327",
+  "independent_run": "fresh directory from git archive; Linux x86_64",
+  "checks": [
+    {
+      "command": [
+        "node",
+        "tests/rules.cjs"
+      ],
+      "exit": 0,
+      "stdout": "{\"shifts\":420,\"ties\":173,\"fatigue\":316,\"outcomes\":[-1,1,0]}\nOne-point transfers compared to real resubmission: 12\nEqual opening margin +1; final best margins after fatigue: +4 or -1.\n",
+      "stderr": ""
+    }
+  ]
+}

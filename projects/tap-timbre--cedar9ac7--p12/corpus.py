@@ -42,9 +42,13 @@ class RemoteZip(io.RawIOBase):
         return data
 
 
-def fetch(out):
+def fetch(out, only=None):
     out.mkdir(parents=True, exist_ok=True)
     rows = list(csv.DictReader((BASE / "data/sources.csv").open()))
+    if only:
+        rows = [r for r in rows if r["id"] == only]
+        if not rows:
+            raise ValueError(f"unknown source ID {only}")
     with zipfile.ZipFile(RemoteZip()) as archive:
         for row in rows:
             sid = row["id"]
@@ -71,4 +75,6 @@ def fetch(out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache", type=Path)
-    fetch(parser.parse_args().cache)
+    parser.add_argument("--only", help="download one recording by its source ID")
+    args = parser.parse_args()
+    fetch(args.cache, args.only)
