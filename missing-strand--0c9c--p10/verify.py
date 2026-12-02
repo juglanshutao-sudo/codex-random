@@ -12,6 +12,68 @@ def load(path):
 def need(ok,msg):
     if not ok: raise ValueError(msg)
 def rms(x): return np.sqrt(np.mean(x.astype(float)**2))
+def soundtrack_check(movie, master, excisions):
+    decoded=subprocess.check_output(['ffmpeg','-v','error','-i',str(movie),'-map','0:a:0',
+                                     '-ac','1','-ar','32000','-f','s16le','-'])
+    audio=np.frombuffer(decoded,dtype='<i2').astype(float)
+    need(len(master)<=len(audio)<len(master)+1024,'AAC alignment or length mismatch')
+    def metric(x,y):
+        energy=np.linalg.norm(x)*np.linalg.norm(y)
+        return float(np.dot(x,y)/energy) if energy else 0.
+    full=metric(master.astype(float),audio[:len(master)])
+    local=min(metric(master[a:b].astype(float),audio[a:b]) for a,b in excisions)
+    error_rms=rms(master-audio[:len(master)])
+    error_ratio=error_rms/rms(master)
+    need(full>.996 and local>.985 and error_ratio<.085,'Movie soundtrack differs from WAV master')
+    return {'zero_lag_cosine':round(full,7),'worst_cut_cosine':round(local,7),
+            'relative_rms_error':round(error_ratio,7),'decoder_tail_frames':len(audio)-len(master)}
+
+def comparison_check(folder,sr):
+    quick=load(folder/'quick-comparison.wav')
+    with (folder/'quick-cues.csv').open() as f: rows=list(csv.DictReader(f))
+    need([r['take'] for r in rows]==['02-unbroken','03-silent-gaps','01-missing-strand']*3,'Wrong comparison sequence')
+    prev=0
+    for r in rows:
+        a,b,p,q=[int(r[k]) for k in ['source_first','source_stop','reel_first','reel_stop']]
+        source=load(folder/(r['take']+'.wav'))
+        margin=round(.015*sr)
+        need(0<=prev<=p<q<=len(quick) and b-a==q-p,'Invalid comparison placement')
+        need(not np.any(quick[prev:p]),'Comparison spacer contains audio')
+        need(np.array_equal(source[a+margin:b-margin],quick[p+margin:q-margin]),'Comparison excerpt mismatch')
+        prev=q
+    need(prev==len(quick),'Unexpected comparison tail')
+    return {'takes':len(rows),'frames':prev}
+
+def reverse_check(folder,dry,cut,original):
+    key=json.loads((folder/'reverse-key.json').read_text())
+    reel=load(folder/'reverse-side.wav')
+    clips={}
+    a,b=key['source_frames']; u,v=key['gap_within_clip']
+    need((a,b,u,v)==(51200,85120,16640,22400),'Wrong coda excerpt')
+    for row in key['key']:
+        k=(row['target'],row['mask'])
+        pos=row['first_frame']
+        clip=reel[pos:pos+b-a]
+        for _ in range(2):
+            pos+=b-a+key['loop_gap_frames']
+            need(np.array_equal(clip,reel[pos:pos+b-a]),'Coda repeat changed')
+        need(pos+b-a==row['stop_frame'],'Coda group alignment mismatch')
+        clips[k]=clip
+    need(set(clips)=={(t,s) for t in ('cut','unbroken') for s in ('full-band','notched')},'Missing coda condition')
+    for spectrum in ('full-band','notched'):
+        need(np.array_equal(clips['unbroken',spectrum]-clips['cut',spectrum],dry[a:b]-cut[a:b]),'Coda target residual mismatch')
+    plain=clips['cut','full-band'][u:v]
+    filtered=clips['cut','notched'][u:v]
+    need(np.array_equal(plain,original[a+u:a+v]),'Coda full-band gap differs from original mask')
+    energy_difference=20*np.log10(rms(filtered)/rms(plain))
+    bins=np.fft.rfftfreq(v-u,1/32000)
+    target=(bins>=387)&(bins<=493)
+    def energy(x): return np.sum(np.abs(np.fft.rfft(x*np.hanning(len(x)))[target])**2)
+    band_difference=10*np.log10(energy(filtered)/energy(plain))
+    need(abs(energy_difference)<.02 and band_difference < -20,'Coda spectral matching failed')
+    return dict(reel_frames=len(reel),conditions=len(clips),rms_difference_db=round(energy_difference,6),
+                target_band_difference_db=round(band_difference,2))
+
 def verify(folder):
     tracks=[load(folder/(s+'.wav')) for s in ('01-missing-strand','02-unbroken','03-silent-gaps','04-mask')]
     mix,dry,cut,noise=tracks
@@ -45,7 +107,10 @@ def verify(folder):
     need(any(s['codec_type']=='audio' for s in video['streams']),'No movie audio')
     return dict(rate_hz=32000,frames=len(mix),removed_frames=sum(r['frames'] for r in rows),
                 mix_peak_dbfs=round(20*np.log10(np.max(np.abs(mix))/32768),2),
-                residual_outside_edits=0,events=rows,movie=video['streams'])
+                residual_outside_edits=0,events=rows,movie=video['streams'],
+                soundtrack=soundtrack_check(folder/'moving-score.mp4',mix,expected),
+                comparisons=comparison_check(folder,32000),
+                reverse_side=reverse_check(folder,dry,cut,noise))
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--out',type=Path,default=ROOT/'release')

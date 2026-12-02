@@ -1,0 +1,56 @@
+{
+  "order_seed": 61319,
+  "rate": 32000,
+  "source_frames": [
+    51200,
+    85120
+  ],
+  "gap_within_clip": [
+    16640,
+    22400
+  ],
+  "clip_frames": 33920,
+  "repeats": 3,
+  "take_gap_frames": 23040,
+  "loop_gap_frames": 5440,
+  "target_band_hz": [
+    387,
+    493
+  ],
+  "notch_minus_full_band_rms_db": -1e-05,
+  "notch_minus_full_target_band_db": -86.62,
+  "key": [
+    {
+      "take": "A",
+      "first_frame": 0,
+      "stop_frame": 112640,
+      "seconds": 0.0,
+      "target": "unbroken",
+      "mask": "notched"
+    },
+    {
+      "take": "B",
+      "first_frame": 135680,
+      "stop_frame": 248320,
+      "seconds": 4.24,
+      "target": "unbroken",
+      "mask": "full-band"
+    },
+    {
+      "take": "C",
+      "first_frame": 271360,
+      "stop_frame": 384000,
+      "seconds": 8.48,
+      "target": "cut",
+      "mask": "full-band"
+    },
+    {
+      "take": "D",
+      "first_frame": 407040,
+      "stop_frame": 519680,
+      "seconds": 12.72,
+      "target": "cut",
+      "mask": "notched"
+    }
+  ]
+}

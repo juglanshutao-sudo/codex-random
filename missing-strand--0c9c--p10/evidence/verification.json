@@ -139,5 +139,21 @@
       "duration": "36.000000",
       "nb_frames": "1126"
     }
-  ]
+  ],
+  "soundtrack": {
+    "zero_lag_cosine": 0.9999929,
+    "worst_cut_cosine": 0.9999912,
+    "relative_rms_error": 0.0038226,
+    "decoder_tail_frames": 0
+  },
+  "comparisons": {
+    "takes": 9,
+    "frames": 525120
+  },
+  "reverse_side": {
+    "reel_frames": 519680,
+    "conditions": 4,
+    "rms_difference_db": -1.4e-05,
+    "target_band_difference_db": -86.62
+  }
 }
