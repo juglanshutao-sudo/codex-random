@@ -4,10 +4,38 @@
   "category": "F",
   "use": "Compare bearings across the compass seam and opposing mixtures, then decide whether to report a direction.",
   "mechanism": "Unit-vector averaging, resultant-length abstention, paired errors and coverage across fixed mixtures and noise.",
-  "status": "in_review",
-  "version": "V1",
-  "keywords": ["directional statistics", "circular mean", "abstention", "compass"],
+  "status": "已通过独立验收",
+  "version": "V3",
+  "keywords": [
+    "directional statistics",
+    "circular mean",
+    "abstention",
+    "compass"
+  ],
   "run": "python compass.py estimate examples/seam.json",
-  "demo": ["examples/seam.json", "examples/opposing.json", "evidence/v1/coverage.png"],
-  "evidence": ["PREREGISTRATION.md", "evidence/v0_trials.csv", "evidence/v1/trials.csv", "evidence/v1/summary.json", "evidence/v1/grid.csv", "evidence/refs_output.txt", "evidence/verify.txt"]
+  "demo": "evidence/v1/coverage.png",
+  "evidence": [
+    "PREREGISTRATION.md",
+    "evidence/v0_trials.csv",
+    "evidence/v1/trials.csv",
+    "evidence/v1/summary.json",
+    "evidence/v1/grid.csv",
+    "evidence/refs_output.txt",
+    "evidence/verify.txt",
+    "evidence/v3/membership_summary.csv",
+    "evidence/v3/membership_trials.csv.gz",
+    "reviews/final.md"
+  ],
+  "project_id": "20261201-7ef6eccb27-P03",
+  "batch_id": "20261201-7ef6eccb27",
+  "owner": "/root/p03",
+  "slot": "P03",
+  "core_mechanism": "Unit-vector averaging, resultant-length abstention, paired errors and coverage across fixed mixtures and noise.",
+  "verified_commit": "18465a20d6c38eed9e7b9ea2892bb4acf0b37cb4",
+  "review": "reviews/final.md",
+  "demos": [
+    "examples/seam.json",
+    "examples/opposing.json",
+    "evidence/v1/coverage.png"
+  ]
 }

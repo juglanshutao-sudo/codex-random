@@ -4,7 +4,7 @@
   "category": "G",
   "use": "Load a local frequency lexicon and inspect complete fuzzy-word neighborhoods, ties and concrete edits.",
   "mechanism": "Exact NFC lookup at radius zero and BK-tree pruning over extended-grapheme Levenshtein distance, with tie-aware ranking and script witnesses.",
-  "status": "in_review",
+  "status": "已通过独立验收",
   "version": "V3",
   "keywords": [
     "BK-tree",
@@ -23,7 +23,18 @@
     "evidence/v2-review-raw.txt",
     "evidence/v3-oracle-raw.json",
     "evidence/v3-dense-raw.json",
-    "evidence/v3-verify-raw.txt"
+    "evidence/v3-verify-raw.txt",
+    "reviews/final.md"
   ],
-  "demo": "examples/demo.sh"
+  "demo": "examples/demo.sh",
+  "project_id": "20261201-7ef6eccb27-P12",
+  "batch_id": "20261201-7ef6eccb27",
+  "owner": "/root/p12",
+  "slot": "P12",
+  "core_mechanism": "Exact NFC lookup at radius zero and BK-tree pruning over extended-grapheme Levenshtein distance, with tie-aware ranking and script witnesses.",
+  "verified_commit": "da354ed01579e2bb8232731a041492b2af9bb7f3",
+  "review": "reviews/final.md",
+  "demos": [
+    "examples/demo.sh"
+  ]
 }

@@ -4,7 +4,7 @@
   "category": "D",
   "use": "Choreograph flat cut-paper silhouettes and a moving point light, then export a vector loop and timed contact sheet.",
   "mechanism": "Ray–plane intersection converts keyed lamp and cutout depth to screen-space transforms. Adaptive subdivision bounds geometry error in standalone SVG playback.",
-  "status": "in_review",
+  "status": "已通过独立验收",
   "version": "V3",
   "keywords": [
     "projection",
@@ -16,13 +16,7 @@
     "contact sheet"
   ],
   "run": "python3 umbra.py render examples/bellwether.json --out build/crossing",
-  "demo": [
-    "demo/loop.svg",
-    "demo/contact.svg",
-    "examples/bellwether.json",
-    "examples/minimal.json",
-    "examples/depth-stress.json"
-  ],
+  "demo": "demo/loop.svg",
   "evidence": [
     "evidence/v0-plan.md",
     "evidence/v0.txt",
@@ -33,6 +27,21 @@
     "evidence/browser-v3.json",
     "evidence/crossing-t2.62.png",
     "evidence/contact.png",
-    "verify.py"
+    "verify.py",
+    "reviews/final.md"
+  ],
+  "project_id": "20261201-7ef6eccb27-P15",
+  "batch_id": "20261201-7ef6eccb27",
+  "owner": "/root/p15",
+  "slot": "P15",
+  "core_mechanism": "Ray–plane intersection converts keyed lamp and cutout depth to screen-space transforms. Adaptive subdivision bounds geometry error in standalone SVG playback.",
+  "verified_commit": "da354ed01579e2bb8232731a041492b2af9bb7f3",
+  "review": "reviews/final.md",
+  "demos": [
+    "demo/loop.svg",
+    "demo/contact.svg",
+    "examples/bellwether.json",
+    "examples/minimal.json",
+    "examples/depth-stress.json"
   ]
 }

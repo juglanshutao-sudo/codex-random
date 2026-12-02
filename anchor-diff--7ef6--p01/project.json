@@ -4,10 +4,36 @@
   "category": "G",
   "use": "Compare edit quality and dynamic-programming work for two text revisions, then replay the certified patch.",
   "mechanism": "Unique common lines are ordered by LIS. Linear-space Hirschberg LCS solves gaps, with global LCS and SequenceMatcher baselines.",
-  "status": "in_review",
-  "version": "V1",
-  "keywords": ["diff", "LCS", "patience", "text alignment", "benchmark", "patch replay"],
+  "status": "已通过独立验收",
+  "version": "V3",
+  "keywords": [
+    "diff",
+    "LCS",
+    "patience",
+    "text alignment",
+    "benchmark",
+    "patch replay"
+  ],
   "run": "python anchor_diff.py compare examples/before.txt examples/after.txt",
   "demo": "examples/report.json",
-  "evidence": ["evidence/V0-plan.md", "evidence/v0.json", "evidence/V1-plan.md", "evidence/v1.csv", "verify.py"]
+  "evidence": [
+    "evidence/V0-plan.md",
+    "evidence/v0.json",
+    "evidence/V1-plan.md",
+    "evidence/v1.csv",
+    "verify.py",
+    "evidence/v3.csv",
+    "evidence/v3.json",
+    "reviews/final.md"
+  ],
+  "project_id": "20261201-7ef6eccb27-P01",
+  "batch_id": "20261201-7ef6eccb27",
+  "owner": "/root/p01",
+  "slot": "P01",
+  "core_mechanism": "Unique common lines are ordered by LIS. Linear-space Hirschberg LCS solves gaps, with global LCS and SequenceMatcher baselines.",
+  "verified_commit": "18465a20d6c38eed9e7b9ea2892bb4acf0b37cb4",
+  "review": "reviews/final.md",
+  "demos": [
+    "examples/report.json"
+  ]
 }

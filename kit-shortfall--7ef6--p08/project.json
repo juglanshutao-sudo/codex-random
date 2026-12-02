@@ -4,7 +4,7 @@
   "category": "C",
   "use": "Find the maximum number of complete kits from a flat BOM and bin stock.",
   "mechanism": "Integer bipartite flow with binary search, deterministic bin picks and an independently verifiable minimum cut. Optional minimum-unit restock plan with a complete feasible next pick list.",
-  "status": "in_review",
+  "status": "已通过独立验收",
   "version": "V3",
   "keywords": [
     "BOM",
@@ -20,7 +20,18 @@
     "evidence/workbench.json",
     "evidence/v2.txt",
     "evidence/v3.txt",
-    "evidence/xy-restock.json"
+    "evidence/xy-restock.json",
+    "reviews/final.md"
   ],
-  "demo": "examples/workbench.json"
+  "demo": "evidence/xy-restock.json",
+  "project_id": "20261201-7ef6eccb27-P08",
+  "batch_id": "20261201-7ef6eccb27",
+  "owner": "/root/p08",
+  "slot": "P08",
+  "core_mechanism": "Integer bipartite flow with binary search, deterministic bin picks and an independently verifiable minimum cut. Optional minimum-unit restock plan with a complete feasible next pick list.",
+  "verified_commit": "a4f284d71e04136394bcf2b3414084ae88714700",
+  "review": "reviews/final.md",
+  "demos": [
+    "examples/workbench.json"
+  ]
 }

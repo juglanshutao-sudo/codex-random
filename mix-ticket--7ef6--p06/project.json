@@ -4,7 +4,7 @@
   "category": "C",
   "use": "Scale a bread formula to a piece order and print preferment and final-mix weigh sheets.",
   "mechanism": "Rational baker percentages, staged mass subtraction and largest-remainder scale-unit apportionment.",
-  "status": "in_review",
+  "status": "已通过独立验收",
   "version": "V3",
   "keywords": [
     "bread",
@@ -20,7 +20,18 @@
     "evidence/v1.txt",
     "verify.py",
     "evidence/v2-coarse.json",
-    "evidence/v3.txt"
+    "evidence/v3.txt",
+    "reviews/final.md"
   ],
-  "demo": "evidence/rye-ticket.txt"
+  "demo": "evidence/rye-ticket.txt",
+  "project_id": "20261201-7ef6eccb27-P06",
+  "batch_id": "20261201-7ef6eccb27",
+  "owner": "/root/p06",
+  "slot": "P06",
+  "core_mechanism": "Rational baker percentages, staged mass subtraction and largest-remainder scale-unit apportionment.",
+  "verified_commit": "a4f284d71e04136394bcf2b3414084ae88714700",
+  "review": "reviews/final.md",
+  "demos": [
+    "evidence/rye-ticket.txt"
+  ]
 }

@@ -1,0 +1,7 @@
+seed=20261201 versions=1801 bidirectional_offsets=20657
+append_stress pieces=64 height=7 shared_nodes=120 previous_nodes=127
+validation, fork, export, save/reopen, failed save integrity: passed
+16 input/output alias cases and duplicate JSON fields rejected
+Unicode block-boundary fork oracle: 1034 retained versions
+demo byte exports, two parent links, and fresh-process checkout verified
+46 independent CLI operations match a string oracle, including empty root, CRLF, combining and astral scalars

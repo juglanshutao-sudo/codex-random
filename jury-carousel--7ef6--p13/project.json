@@ -4,7 +4,7 @@
   "category": "B",
   "use": "Guide a festival theatre jury through three public ballots.",
   "mechanism": "Adjacent seat exchanges rewire five directed preferences. Votes resolve simultaneously and each juror carries an opinion into the next act.",
-  "status": "in_review",
+  "status": "已通过独立验收",
   "version": "V3",
   "keywords": [
     "strategy puzzle",
@@ -27,6 +27,17 @@
     "evidence/v3-phone.png",
     "evidence/desktop-read-ahead.png",
     "evidence/phone-read-ahead.png",
-    "evidence/v3-branches.json"
+    "evidence/v3-branches.json",
+    "reviews/final.md"
+  ],
+  "project_id": "20261201-7ef6eccb27-P13",
+  "batch_id": "20261201-7ef6eccb27",
+  "owner": "/root/p13",
+  "slot": "P13",
+  "core_mechanism": "Adjacent seat exchanges rewire five directed preferences. Votes resolve simultaneously and each juror carries an opinion into the next act.",
+  "verified_commit": "c80984bf1ba439701f9f4e634b186be7629beab6",
+  "review": "reviews/final.md",
+  "demos": [
+    "index.html"
   ]
 }

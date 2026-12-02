@@ -4,7 +4,7 @@
   "category": "E",
   "use": "Train a reference-art palette, lock or edit selected colors, refit, and recolor a second image.",
   "mechanism": "Deterministic pixel-weighted RGB8 centroid or fixed-point CIELAB source-medoid fitting, immutable user centers and a reopenable indexed codebook.",
-  "status": "in_review",
+  "status": "已通过独立验收",
   "version": "V3",
   "keywords": [
     "palette",
@@ -26,9 +26,18 @@
     "evidence/V2.md",
     "evidence/V3.md",
     "evidence/v3-verify.txt",
-    "examples/perceptual/summary.json"
+    "examples/perceptual/summary.json",
+    "reviews/final.md"
   ],
-  "demo": [
+  "demo": "examples/perceptual/distance-plate.png",
+  "project_id": "20261201-7ef6eccb27-P16",
+  "batch_id": "20261201-7ef6eccb27",
+  "owner": "/root/p16",
+  "slot": "P16",
+  "core_mechanism": "Deterministic pixel-weighted RGB8 centroid or fixed-point CIELAB source-medoid fitting, immutable user centers and a reopenable indexed codebook.",
+  "verified_commit": "da354ed01579e2bb8232731a041492b2af9bb7f3",
+  "review": "reviews/final.md",
+  "demos": [
     "examples/comparison-plate.png",
     "examples/models/refitted.json",
     "examples/related/transfer.png",

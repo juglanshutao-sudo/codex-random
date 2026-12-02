@@ -4,7 +4,7 @@
   "category": "D",
   "use": "Turn a personal phrase into a four-shaft loom work order and recoverable vector textile study.",
   "mechanism": "Letter-group shaft mapping, minimum cyclic parity bridges and two-face cyclic float enumeration",
-  "status": "in_review",
+  "status": "已通过独立验收",
   "version": "V3",
   "keywords": [
     "namedraft",
@@ -23,9 +23,18 @@
     "evidence/v2.json",
     "evidence/v3.json",
     "evidence/seam-worksheet.png",
-    "title_check.py"
+    "title_check.py",
+    "reviews/final.md"
   ],
-  "demo": [
+  "demo": "examples/seam/loom.svg",
+  "project_id": "20261201-7ef6eccb27-P09",
+  "batch_id": "20261201-7ef6eccb27",
+  "owner": "/root/p09",
+  "slot": "P09",
+  "core_mechanism": "Letter-group shaft mapping, minimum cyclic parity bridges and two-face cyclic float enumeration",
+  "verified_commit": "a4f284d71e04136394bcf2b3414084ae88714700",
+  "review": "reviews/final.md",
+  "demos": [
     "examples/bracken/plate.svg",
     "examples/reed/plate.svg",
     "examples/bracken/instructions.txt",
