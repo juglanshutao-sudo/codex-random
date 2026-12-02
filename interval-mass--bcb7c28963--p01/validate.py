@@ -1,9 +1,13 @@
 """Independent hand calculations for interval support and CDF boundary behavior."""
+import json
 import math
+from pathlib import Path
+import subprocess
+import sys
 import random
 import unittest
 
-from interval_mass import fit, cdf
+from interval_mass import fit, cdf, sorted_midpoints
 
 
 class TurnbullTests(unittest.TestCase):
@@ -55,6 +59,25 @@ class TurnbullTests(unittest.TestCase):
             for a, b in zip((lower, rep, upper), cdf(moved, 3*q+9)):
                 self.assertAlmostEqual(a, b)
         self.assertFalse(fit(rows, tol=1e-12, max_iter=1)["converged"])
+
+    def test_adjacent_float_cli(self):
+        path = Path(__file__).resolve().parent
+        result = subprocess.run([sys.executable, "-B", str(path/"interval_mass.py"),
+                                 str(path/"data"/"adjacent.csv"), "--times", "1",
+                                 "1.0000000000000002"], capture_output=True, check=True)
+        points = json.loads(result.stdout)["cdf"]
+        for point, expected in zip(points, [0.0, 1.0]):
+            for field in ("lower", "uniform", "upper", "midpoint_ecdf"):
+                self.assertEqual(point[field], expected, (field, point["t"]))
+
+    def test_midpoint_at_binary_extremes(self):
+        from bisect import bisect_right
+        for l in (0.0, 1.0, math.nextafter(sys.float_info.max, 0.0)):
+            r = math.nextafter(l, math.inf)
+            mid = sorted_midpoints([(l, r)])
+            self.assertEqual(bisect_right(mid, l), 0)
+            self.assertEqual(bisect_right(mid, r), 1)
+        self.assertEqual(bisect_right(sorted_midpoints([(1., 3.)]), 2.), 1)
 
     def test_invalid_input(self):
         for rows in ([], [(1, 1)], [(-1, 0)], [(1, math.inf)], [(math.nan, 1)]):

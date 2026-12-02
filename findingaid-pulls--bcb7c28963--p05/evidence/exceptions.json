@@ -26,6 +26,28 @@
           "selected_by": [
             "@0"
           ],
+          "source_path": [
+            {
+              "component": "@0",
+              "id": "",
+              "level": "collection",
+              "otherlevel": "",
+              "title": "Container exceptions",
+              "unitids": [
+                {
+                  "value": "QC"
+                }
+              ]
+            },
+            {
+              "component": "@4",
+              "id": "sound",
+              "level": "file",
+              "otherlevel": "",
+              "title": "Documented box",
+              "unitids": []
+            }
+          ],
           "access_notes": [],
           "containers": [
             {
@@ -45,29 +67,113 @@
     {
       "component": "@1",
       "id": "broken",
+      "title": "Missing enclosure",
+      "unitid": "",
+      "description_path": "Container exceptions / Missing enclosure",
       "selected_by": [
         "@0"
       ],
+      "source_path": [
+        {
+          "component": "@0",
+          "id": "",
+          "level": "collection",
+          "otherlevel": "",
+          "title": "Container exceptions",
+          "unitids": [
+            {
+              "value": "QC"
+            }
+          ]
+        },
+        {
+          "component": "@1",
+          "id": "broken",
+          "level": "file",
+          "otherlevel": "",
+          "title": "Missing enclosure",
+          "unitids": []
+        }
+      ],
+      "access_notes": [],
       "code": "BROKEN_PARENT",
       "detail": "Parent 'gone' does not resolve to a container."
     },
     {
       "component": "@2",
       "id": "either",
+      "title": "Unverified enclosure",
+      "unitid": "",
+      "description_path": "Container exceptions / Unverified enclosure",
       "selected_by": [
         "@0"
       ],
+      "source_path": [
+        {
+          "component": "@0",
+          "id": "",
+          "level": "collection",
+          "otherlevel": "",
+          "title": "Container exceptions",
+          "unitids": [
+            {
+              "value": "QC"
+            }
+          ]
+        },
+        {
+          "component": "@2",
+          "id": "either",
+          "level": "file",
+          "otherlevel": "",
+          "title": "Unverified enclosure",
+          "unitids": []
+        }
+      ],
+      "access_notes": [],
       "code": "MULTIPLE_PARENTS",
       "detail": "folder 3 names parents a b."
     },
     {
       "component": "@3",
       "id": "loop",
+      "title": "Circular parent links",
+      "unitid": "",
+      "description_path": "Container exceptions / Circular parent links",
       "selected_by": [
         "@0"
       ],
+      "source_path": [
+        {
+          "component": "@0",
+          "id": "",
+          "level": "collection",
+          "otherlevel": "",
+          "title": "Container exceptions",
+          "unitids": [
+            {
+              "value": "QC"
+            }
+          ]
+        },
+        {
+          "component": "@3",
+          "id": "loop",
+          "level": "file",
+          "otherlevel": "",
+          "title": "Circular parent links",
+          "unitids": []
+        }
+      ],
+      "access_notes": [],
       "code": "CYCLE",
       "detail": "Container cycle through 'x'."
     }
-  ]
+  ],
+  "receipt": {
+    "version": 1,
+    "xml_sha256": "54f83bcb0a132271a4456c19ea3dc37da78ab1739438e8eae34b231618c1a4d2",
+    "exact": false,
+    "trust_series_labels": false
+  }
 }

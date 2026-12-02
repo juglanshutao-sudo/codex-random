@@ -11,11 +11,63 @@
   "claim_event_id": "009c109719da4b3da879ff3ea9c1087c",
   "title": "Thermal Ridge Atlas · 热响应反演",
   "run": "python3 -B experiment.py --out reproduced",
-  "demo": "README.md",
-  "status": "审查中",
-  "version": "V1",
-  "code_revision": "73eb2002a5f797a46a9af6fc0f800d40b8563b82",
+  "demo": "results/calibration.png",
+  "status": "已完成",
+  "version": "V3",
+  "code_revision": "9633e3dc03f0166d5d676351d4470ee5670d1f93",
   "exploratory": true,
   "demand_evidence": "",
-  "reviewers": []
+  "reviewers": [
+    {
+      "agent": "/root/research_questions",
+      "role": "研究问题与推广范围",
+      "report": "docs/reviews/questions.md",
+      "version": "c221391cc7c2576ad7c3f058ed5466ced2765308"
+    },
+    {
+      "agent": "/root/research_methods",
+      "role": "独立方法与基线",
+      "report": "docs/reviews/methods.md",
+      "version": "c221391cc7c2576ad7c3f058ed5466ced2765308"
+    },
+    {
+      "agent": "/root/research_reproduce",
+      "role": "独立复现及破坏性样例",
+      "report": "docs/reviews/reproduce.md",
+      "version": "c221391cc7c2576ad7c3f058ed5466ced2765308"
+    }
+  ],
+  "verified_source_commit": "6fb15820e52d5c214f94ed8092e087166d663b44",
+  "verified_project_tree": "63a08b2b8838240ac1588b280aadc8f85f3adb9d",
+  "review": "docs/reviews/README.md",
+  "evidence": [
+    {
+      "path": "results/calibration.png",
+      "sha256": "3bfc7935a2ee176e406220150eb48c3575dc9d8655c3062cc646c51da024621a"
+    },
+    {
+      "path": "results/gain_summary.csv",
+      "sha256": "dca9f916f648af29323bd6f0b6d8bc2306a2644afb3d7726bb1fdeaf96e1c9f3"
+    },
+    {
+      "path": "results/grid_refinement.csv",
+      "sha256": "0c722e22218153ceea6dc49a72356c2126d14513a58cdd0c092c276271a0106f"
+    },
+    {
+      "path": "results/paired.png",
+      "sha256": "444bff780c0e2380b70ac79e8071f8fcaf03899c453aa771d6fc197b9d1c558d"
+    },
+    {
+      "path": "docs/reviews/questions.md",
+      "sha256": "33c350dfba0f1bd20b0f4849abeb272b10eb71811d1c28b462cfe569365da819"
+    },
+    {
+      "path": "docs/reviews/methods.md",
+      "sha256": "e6caed72fbc2efe1c1ac6cc3eb10a916509075aec143bf103d5016005f27913d"
+    },
+    {
+      "path": "docs/reviews/reproduce.md",
+      "sha256": "186bc4c36667e08d21c3355a2ff65832c25c8fe226ac0703590311608d03db07"
+    }
+  ]
 }

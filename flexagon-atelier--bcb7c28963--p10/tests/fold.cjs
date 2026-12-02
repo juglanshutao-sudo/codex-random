@@ -22,3 +22,8 @@ for(const a of [0,1,2]) for(const b of [0,1,2].filter(i=>i!==a)){
   assert.equal(new Set(visible.map(e=>e.slot)).size,6);
   assert.ok(visible.every(e=>e.face===a&&new Set(e.order).size===3));
 }
+for(const a of [0,1,2])for(const b of [0,1,2].filter(i=>i!==a)){
+  const corners=m.exposed(a,b).map(e=>e.pinch);
+  assert.equal(corners.filter(Boolean).length,3);
+  assert.ok(corners.every((pinch,i)=>pinch!==corners[(i+1)%6]));
+}

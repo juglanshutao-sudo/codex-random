@@ -1,0 +1,17 @@
+rf 2 999 -> exit 2 error: duplicate JSON field 'rf'
+rf 999 2 -> exit 2 error: duplicate JSON field 'rf'
+rf 2 2 -> exit 2 error: duplicate JSON field 'rf'
+shared 1 999 -> exit 2 error: duplicate JSON field 'shared'
+shared 999 1 -> exit 2 error: duplicate JSON field 'shared'
+shared 1 1 -> exit 2 error: duplicate JSON field 'shared'
+incompatible_partners 1 999 -> exit 2 error: duplicate JSON field 'incompatible_partners'
+incompatible_partners 999 1 -> exit 2 error: duplicate JSON field 'incompatible_partners'
+incompatible_partners 1 1 -> exit 2 error: duplicate JSON field 'incompatible_partners'
+original -> exit 0 OK  RF=2  certificates=1
+six-leaf left.nwk right.nwk export/verify
+exit 0 
+exit 0 OK  RF=4  certificates=4
+six-leaf right.nwk left.nwk export/verify
+exit 0 
+exit 0 OK  RF=4  certificates=4
+changed input bytes -> exit 2 error: input SHA-256 mismatch (left/right order and original bytes matter)

@@ -126,3 +126,44 @@ def alignment(model, src, tgt):
     return {"source": src, "target": tgt, "forward": forward, "reverse": reverse,
             "forward_links": sorted(f), "reverse_links": sorted(r),
             "intersection": sorted(f & r), "disagreement": sorted(f ^ r)}
+
+
+def symmetrize(forward, reverse, method):
+    """Return selected edges and the stage that first admitted each extra edge."""
+    f, r = set(forward), set(reverse)
+    selected = f & r
+    if method == "intersection":
+        return sorted(selected), {}
+    if method == "union":
+        return sorted(f | r), {"union": sorted(f ^ r)}
+    if method != "grow-diag-final":
+        raise ValueError(f"未知对称化方法 {method!r}")
+
+    occupied_src = {i for i, _ in selected}
+    occupied_tgt = {j for _, j in selected}
+    stages = {"grow-diag": [], "final-forward": [], "final-reverse": []}
+
+    def add(edge, stage):
+        i, j = edge
+        selected.add(edge)
+        occupied_src.add(i)
+        occupied_tgt.add(j)
+        stages[stage].append(edge)
+
+    # Scan candidate positions in source-major order, as in fast_align's atools.
+    candidates = sorted(f ^ r)
+    while True:
+        previous_size = len(selected)
+        for i, j in candidates:
+            if i in occupied_src and j in occupied_tgt:
+                continue
+            if any((i + dx, j + dy) in selected for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+                   if dx or dy):
+                add((i, j), "grow-diag")
+        if len(selected) == previous_size:
+            break
+    for stage, direction in (("final-forward", f), ("final-reverse", r)):
+        for i, j in sorted(direction):
+            if i not in occupied_src or j not in occupied_tgt:
+                add((i, j), stage)
+    return sorted(selected), stages

@@ -30,12 +30,22 @@ class Component:
     key: str
     identifier: str
     title: str
-    call_number: str
+    unitids: list
     level: str
+    otherlevel: str
     parent: str
     restrictions: list
     children: list = field(default_factory=list)
     containers: list = field(default_factory=list)
+
+
+    @property
+    def call_number(self):
+        return self.unitids[0]["value"] if self.unitids else ""
+
+    def source(self):
+        return {"component": self.key, "id": self.identifier, "level": self.level,
+                "otherlevel": self.otherlevel, "title": self.title, "unitids": self.unitids}
 
 
 @dataclass
@@ -71,8 +81,15 @@ class FindingAid:
             def did_text(name):
                 return text(did.find(NS + name)) if did is not None else ""
             restrictions = [text(n) for n in node.findall(NS + "accessrestrict") if text(n)]
-            unit = Component(key, node.get("id", ""), did_text("unittitle"),
-                             did_text("unitid"), node.get("level", ""), parent, restrictions)
+            numbers = []
+            for unitid in [] if did is None else did.findall(NS + "unitid"):
+                number = {"value": text(unitid)}
+                for attr in ("localtype", "label", "identifier", "countrycode", "repositorycode"):
+                    if unitid.get(attr):
+                        number[attr] = unitid.get(attr)
+                numbers.append(number)
+            unit = Component(key, node.get("id", ""), did_text("unittitle"), numbers,
+                             node.get("level", ""), node.get("otherlevel", ""), parent, restrictions)
             self.units[key] = unit
             if parent:
                 self.units[parent].children.append(key)
@@ -159,11 +176,18 @@ class FindingAid:
             paths.append((list(reversed(path)), list(reversed(methods))))
         return [(p, m) for p, m in paths if p[-1] not in used_parents]
 
-    def series(self, key):
-        for unit in reversed(self.ancestry(key)):
-            if unit.level in ("series", "accession", "fonds"):
-                return unit.key
-        return "@0"
+    def label_scope(self, key):
+        series = "@0"
+        accessions = []
+        for unit in self.ancestry(key):
+            if unit.level in ("series", "fonds") or unit.otherlevel.casefold() == "accession":
+                series = unit.key
+            for number in unit.unitids:
+                if number.get("localtype", "").casefold() in ("accession", "accessionnumber"):
+                    value = (number["value"], number.get("identifier", ""))
+                    if any(value) and value not in accessions:
+                        accessions.append(value)
+        return series, tuple(accessions)
 
 
 def make_slip(aid, selectors, *, exact=False, trust_labels=False):
@@ -191,7 +215,7 @@ def make_slip(aid, selectors, *, exact=False, trust_labels=False):
     for i, c in enumerate(aid.containers):
         if c.parents or c.kind.casefold() == "folder":
             continue
-        label = (aid.series(c.owner), c.kind.casefold(), c.indicator)
+        label = (aid.label_scope(c.owner), c.kind.casefold(), c.indicator)
         labels[label].append(i)
         if c.physical_id:
             physical[c.physical_id].add(label[1:])
@@ -203,7 +227,7 @@ def make_slip(aid, selectors, *, exact=False, trust_labels=False):
         ancestry = aid.ancestry(key)
         source = {"component": key, "id": unit.identifier, "title": unit.title,
                   "unitid": unit.call_number, "description_path": aid.path_label(key),
-                  "selected_by": targets[key],
+                  "selected_by": targets[key], "source_path": [u.source() for u in ancestry],
                   "access_notes": [note for u in ancestry for note in u.restrictions]}
         try:
             if not unit.containers:
@@ -211,7 +235,7 @@ def make_slip(aid, selectors, *, exact=False, trust_labels=False):
             resolved = []
             for path, methods in aid.paths(unit):
                 top = aid.containers[path[0]]
-                label = (aid.series(top.owner), top.kind.casefold(), top.indicator)
+                label = (aid.label_scope(top.owner), top.kind.casefold(), top.indicator)
                 if top.physical_id:
                     if len(physical[top.physical_id]) > 1:
                         raise Problem("PHYSICAL_CONFLICT", f"Conflicting type or indicator for {top.physical_id!r}.")
@@ -221,22 +245,24 @@ def make_slip(aid, selectors, *, exact=False, trust_labels=False):
                 elif trust_labels and not any(aid.containers[i].physical_id for i in labels[label]):
                     identity = ("series-label",) + label
                 else:
-                    raise Problem("AMBIGUOUS_LABEL", f"Repeated {top.kind} {top.indicator!r} in series {label[0]}; verify the physical id.")
+                    raise Problem("AMBIGUOUS_LABEL", f"Repeated {top.kind} {top.indicator!r} in scope {label[0][0]}; verify the physical id.")
                 trail = [{"type": aid.containers[i].kind, "indicator": aid.containers[i].indicator,
                           "physical_id": aid.containers[i].physical_id,
                           "declaration": aid.containers[i].identifier, "owner": aid.containers[i].owner}
                          for i in path]
-                resolved.append((identity, trail, methods))
+                resolved.append((identity, trail, methods, top.owner))
         except Problem as error:
-            issues.append({"component": key, "id": unit.identifier, "selected_by": targets[key],
-                           "code": error.code, "detail": str(error)})
+            issues.append(dict(source, code=error.code, detail=str(error)))
             continue
-        for identity, trail, methods in resolved:
+        for identity, trail, methods, owner in resolved:
             if identity not in pulls:
                 pulls[identity] = {"type": trail[0]["type"], "indicator": trail[0]["indicator"],
                                    "physical_id": trail[0]["physical_id"], "identity_basis": identity[0],
                                    "locations": []}
-            pulls[identity]["locations"].append(dict(source, containers=trail, links=methods))
+            location = dict(source, containers=trail, links=methods)
+            if owner != key:
+                location["physical_source_path"] = [u.source() for u in aid.ancestry(owner)]
+            pulls[identity]["locations"].append(location)
     collection = aid.units["@0"]
     return {"schema": "findingaid-pulls/1", "collection": {"recordid": aid.recordid,
             "unitid": collection.call_number, "title": collection.title, "repository": aid.repository},

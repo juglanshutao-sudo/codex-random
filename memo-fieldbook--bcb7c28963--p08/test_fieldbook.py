@@ -52,6 +52,28 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(rows[5]['fields'][4]['status'], 'blank')
         self.assertEqual(self.run_cli('verify', self.bundle)['verified_sha256_members'], 5)
 
+    def test_date_null_is_exact_and_malformed_dates_stay_visible(self):
+        raw = bytearray(self.dbf_raw)
+        head = int.from_bytes(raw[8:10], 'little')
+        stride = int.from_bytes(raw[10:12], 'little')
+        dates = [b'00000000', b'        ', b'19910614', b'19910229',
+                 b'00000001', b'0000    ', b'1991XY14', b'19920229']
+        offset = 1 + 12 + 6
+        for i, token in enumerate(dates):
+            start = head + i * stride + offset
+            raw[start:start+8] = token
+        self.dbf.write_bytes(raw)
+        self.export('--encoding', 'cp850')
+        values = [row['fields'][2] for row in self.stream('rows')]
+        self.assertEqual([v['status'] for v in values],
+                         ['blank', 'blank', 'valid', 'invalid_value', 'invalid_value',
+                          'invalid_value', 'invalid_value', 'valid'])
+        self.assertEqual([values[i]['value'] for i in (2, 7)], ['1991-06-14', '1992-02-29'])
+        faults = [issue for issue in self.stream('issues') if issue['code'] == 'invalid_value']
+        self.assertEqual([(f['row'], f['field'], f['at']) for f in faults],
+                         [(i+1, 3, head+i*stride+offset) for i in (3, 4, 5, 6)])
+        self.assertEqual((self.bundle/'source.dbf').read_bytes(), raw)
+
     def test_unmarked_encoding_and_bad_explicit_encoding(self):
         summary = self.export()
         self.assertEqual(summary['issues']['encoding_required'], 2)
@@ -83,6 +105,32 @@ class ExportTests(unittest.TestCase):
         memo = self.stream('memos')
         self.assertEqual(memo[0]['status'], 'scan_limit')
         self.assertEqual(memo[3]['reading']['text'], 'Confirmed separate site.')
+
+    def test_third_party_writer_and_loss_of_last_terminator(self):
+        fixture = APP.parent/'examples/third-party-db3'
+        table = (fixture/'transects.dbf').read_bytes()
+        memo = (fixture/'transects.dbt').read_bytes()
+        self.dbf.write_bytes(table)
+        self.dbt.write_bytes(memo)
+        summary = self.export('--encoding', 'cp850')
+        self.assertEqual(summary['rows'], {'active': 3, 'deleted': 1})
+        self.assertEqual(summary['issues'], {})
+        self.assertEqual(summary['memo_blocks'], {'terminated': 5})
+        layout = json.loads((self.bundle/'manifest.json').read_text())['dbt_layout']
+        self.assertEqual(layout['tail'], 'ends_at_memo_terminator')
+        self.assertEqual(layout['trailing_bytes_after_whole_blocks'], len(memo) % 512)
+        self.assertGreater(len(self.stream('memos')[0]['reading']['text']), 1024)
+        self.assertEqual(self.stream('memos')[1]['reading']['text'], 'é'*511)
+        self.assertNotIn(b'Obsolete measurement.', (self.bundle/'memos.jsonl').read_bytes())
+        self.assertIn(b'Obsolete measurement.', (self.bundle/'source.dbt').read_bytes())
+        self.dbt.write_bytes(memo[:-1])
+        self.bundle = self.root/'short'
+        short = self.export('--encoding', 'cp850')
+        self.assertEqual(short['memo_blocks'], {'terminated': 4, 'unterminated': 1})
+        self.assertEqual(short['issues'], {'unterminated': 1, 'partial_dbt_block': 1})
+        layout = json.loads((self.bundle/'manifest.json').read_text())['dbt_layout']
+        self.assertEqual(layout['tail'], 'unclassified_partial_block')
+        self.assertNotIn('reading', self.stream('memos')[-1])
 
     def test_ambiguous_end_marker(self):
         raw = bytearray(self.dbt_raw)

@@ -1,9 +1,45 @@
 """Independent checker for the minimality proof and its two bytecode witnesses."""
+from dataclasses import dataclass
+
 from language import Problem, parse
 from machine import inspect_code
 
 
-def verify(package):
+@dataclass
+class Witness:
+    heights: list[int]
+    end_pc: list[int]
+    first: list[str]
+
+
+def decode_witness(code, nodes, mode):
+    """Match the postfix instruction stream to individual source occurrences."""
+    heights = inspect_code(code)
+    if len(code) != len(nodes):
+        raise Problem(f"{mode}: instruction count differs from source")
+    pending = [len(nodes) - 1]
+    end_pc = [0] * len(nodes)
+    first = ["-"] * len(nodes)
+    # A postfix subtree ends at its operator. Reading backwards exposes the
+    # second-evaluated child before the first; an R opcode identifies which.
+    for pc in reversed(range(len(code))):
+        i = pending.pop()
+        node = nodes[i]
+        ins = code[pc]
+        reverse = ins[0].startswith("R")
+        op = ins[0][1:] if reverse else ins[0]
+        if op != node.op or not node.children and ins[1] != node.value:
+            raise Problem(f"{mode} pc {pc}: subtree differs from source node {i}")
+        if reverse and mode == "left":
+            raise Problem(f"left pc {pc}: reverse operator in fixed order")
+        end_pc[i] = pc
+        if len(node.children) == 2:
+            first[i] = "right" if reverse else "left"
+        pending.extend(reversed(node.children) if reverse else node.children)
+    return Witness(heights, end_pc, first)
+
+
+def check_package(package):
     keys = {"format", "source", "proof", "left", "optimal"}
     if type(package) is not dict or set(package) != keys or package["format"] != "stack-contours/1":
         raise Problem("invalid stack-contours/1 package fields or version")
@@ -11,11 +47,7 @@ def verify(package):
     proof = package["proof"]
     if type(proof) is not list or len(proof) != len(nodes):
         raise Problem("proof length differs from syntax tree")
-    # Canonical integers avoid hashing deep Python tuples or comparing hashes alone.
-    intern, shapes = {}, []
     for i, node in enumerate(nodes):
-        key = (node.op, node.value, *(shapes[c] for c in node.children))
-        shapes.append(intern.setdefault(key, len(intern)))
         row = proof[i]
         fields = {"min", "left"}
         if len(node.children) == 2:
@@ -36,28 +68,15 @@ def verify(package):
                        and row["left"] == max(l["left"], 1 + r["left"]))
         if not correct:
             raise Problem(f"node {i}: invalid lower bound or child-order costs")
+    witnesses = {}
     for mode, field in (("left", "left"), ("optimal", "min")):
-        code = package[mode]
-        heights = inspect_code(code)
-        if max(heights) != proof[-1][field]:
+        witness = decode_witness(package[mode], nodes, mode)
+        if max(witness.heights) != proof[-1][field]:
             raise Problem(f"{mode} peak disagrees with proof")
-        stack = []
-        for pc, ins in enumerate(code):
-            op = ins[0]
-            if op in ("LOAD", "PUSH"):
-                key = (op, ins[1])
-            elif op in ("NEG", "POS"):
-                key = (op, "", stack.pop())
-            else:
-                second, first = stack.pop(), stack.pop()
-                if op.startswith("R"):
-                    if mode == "left":
-                        raise Problem(f"left pc {pc}: reverse operator in fixed order")
-                    op, first, second = op[1:], second, first
-                key = (op, "", first, second)
-            if key not in intern:
-                raise Problem(f"{mode} pc {pc}: subtree differs from source")
-            stack.append(intern[key])
-        if stack != [shapes[-1]]:
-            raise Problem(f"{mode}: final symbolic result differs from source")
+        witnesses[mode] = witness
+    return nodes, witnesses
+
+
+def verify(package):
+    nodes, _ = check_package(package)
     return nodes

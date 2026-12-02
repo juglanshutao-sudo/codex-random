@@ -10,12 +10,44 @@
   "main_user_action": "编排三面的十八块图样并按胶接、折叠与翻面顺序组装和核对",
   "claim_event_id": "17c850c8fd95499db36e5b3ba4c2a8f5",
   "title": "Fold Atelier · 屈折纸工坊",
-  "run": "index.html",
+  "run": "在本目录运行 python3 -m http.server 8000 --bind 127.0.0.1，用浏览器打开 http://127.0.0.1:8000/",
   "demo": "evidence/print-A4.pdf",
-  "status": "审查中",
-  "version": "V1",
-  "code_revision": "a5c04160b31051b0115f7bddcf6d168ef04c14a3",
+  "status": "已完成",
+  "version": "V3",
+  "code_revision": "6d4ce70a54ca58c2cf7e2fbbb7774f8027676af2",
   "exploratory": false,
-  "demand_evidence": "",
-  "reviewers": []
+  "demand_evidence": "https://www.auntannie.com/patterns/geometric/tri-hexaflexagon/",
+  "reviewers": [
+    {
+      "agent": "/root/visual_review",
+      "role": "截图盲评及浏览器实操",
+      "report": "docs/reviews/visual.md",
+      "version": "6d4ce70a54ca58c2cf7e2fbbb7774f8027676af2"
+    }
+  ],
+  "verified_source_commit": "6fb15820e52d5c214f94ed8092e087166d663b44",
+  "verified_project_tree": "641ca62c6d5658f067fb59adb6b2014714a41e9c",
+  "review": "docs/reviews/README.md",
+  "evidence": [
+    {
+      "path": "evidence/print-A4.pdf",
+      "sha256": "32724741ce612c272bf653ef70afb169a9921f145c537d5f6d0a9b3ca27172e3"
+    },
+    {
+      "path": "evidence/calibration-cases.json",
+      "sha256": "416a6760ed125f727a025a780dc1ec31fe79dd539f7d0b8a025f8cc3b2ce8ffd"
+    },
+    {
+      "path": "evidence/assembly.png",
+      "sha256": "eaa35175c57396570d066990bd79a275366cd6b5ddd03fb4cea145194d6bbdc5"
+    },
+    {
+      "path": "evidence/mobile.png",
+      "sha256": "d0b5d2a868d5ddb09d4b7383fc72ce6f56f621b4efce1d0745d074dbcd50f7f9"
+    },
+    {
+      "path": "docs/reviews/visual.md",
+      "sha256": "b92ee8a406de95e0bb949c901e892fcefea003e49417c3c1701b435a590eaa03"
+    }
+  ]
 }

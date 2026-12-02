@@ -52,6 +52,34 @@ class PullFlow(unittest.TestCase):
         for label in ["box 007", "folder 218", "1976-002 / 007 / 218", "air 6"]:
             self.assertIn(label, result.stdout)
 
+    def test_accession_hierarchy_in_both_formats(self):
+        xml = HERE / "examples/accession-levels.xml"
+        result = cli("pull", xml, "air6", "--format", "json")
+        path = json.loads(result.stdout)["pulls"][0]["locations"][0]["source_path"]
+        self.assertEqual([(n["component"], n["level"], [u["value"] for u in n["unitids"]]) for n in path],
+                         [("@0", "fonds", ["F0266"]), ("@1", "series", ["1976-002", "PP"]),
+                          ("@1.1", "file", ["218"])])
+        self.assertEqual(path[1]["unitids"][0]["localtype"], "accession")
+        self.assertIn("@1 series [accession=1976-002, series=PP]", cli("pull", xml, "air6").stdout)
+        self.assertIn("@1.1", cli("list", xml, "--query", "1976-002").stdout)
+
+    def test_accession_numbers_bound_label_merges(self):
+        branch = '<c level="subseries"><did><unitid localtype="accession">{}</unitid></did>{}</c>'
+        loc = '<container localtype="box">007</container>'
+        aid = archive(branch.format("A-01", file_unit("a", loc) + file_unit("b", loc))
+                      + branch.format("A-02", file_unit("c", loc)))
+        slip = make_slip(aid, ["@0"], trust_labels=True)
+        self.assertTrue(slip["ready"])
+        self.assertEqual([[l["id"] for l in p["locations"]] for p in slip["pulls"]], [["a", "b"], ["c"]])
+
+    def test_container_and_description_have_different_owners(self):
+        slip = make_slip(FindingAid(GOOD), ["letters"])
+        loc = slip["pulls"][0]["locations"][0]
+        self.assertEqual(loc["source_path"][-1]["id"], "letters")
+        self.assertEqual(loc["physical_source_path"][-1]["id"], "posters")
+        text = cli("pull", GOOD, "letters").stdout
+        self.assertIn("Outer container declared at @1.1", text)
+
     def test_review_batches(self):
         result = cli("pull", BAD, "@0", "--format", "json")
         self.assertEqual(result.returncode, 2)

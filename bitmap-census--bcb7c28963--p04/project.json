@@ -12,10 +12,62 @@
   "title": "Bitmap Census · 倒排集合交集实验",
   "run": "python3 -B experiment.py --out reproduced --repeats 5",
   "demo": "evidence/primary.csv",
-  "status": "审查中",
-  "version": "V1",
-  "code_revision": "0e443cc38d3b35aba9243d1ec7ce388ed91c1f32",
+  "status": "已完成",
+  "version": "V3",
+  "code_revision": "7435b924811ea492a1190dce8a367b7622fa2d3a",
   "exploratory": true,
   "demand_evidence": "",
-  "reviewers": []
+  "reviewers": [
+    {
+      "agent": "/root/research_questions",
+      "role": "研究问题与推广范围",
+      "report": "docs/reviews/questions.md",
+      "version": "7435b924811ea492a1190dce8a367b7622fa2d3a"
+    },
+    {
+      "agent": "/root/research_methods",
+      "role": "独立方法与基线",
+      "report": "docs/reviews/methods.md",
+      "version": "7435b924811ea492a1190dce8a367b7622fa2d3a"
+    },
+    {
+      "agent": "/root/research_reproduce",
+      "role": "独立复现及破坏性样例",
+      "report": "docs/reviews/reproduce.md",
+      "version": "7435b924811ea492a1190dce8a367b7622fa2d3a"
+    }
+  ],
+  "verified_source_commit": "6fb15820e52d5c214f94ed8092e087166d663b44",
+  "verified_project_tree": "b753a1e0ac36f0dde6f867ffde52bfa3777de0fb",
+  "review": "docs/reviews/README.md",
+  "evidence": [
+    {
+      "path": "evidence/primary.csv",
+      "sha256": "83b7150bb0e9f1488f24cb2b41d2d3e4a6618b2eb2568f0314e297768a4ea695"
+    },
+    {
+      "path": "evidence/sparse_queries.csv",
+      "sha256": "54ac9596ace2e4363c2f4932df9df956b81151d09c305dd43ad691a723c116c3"
+    },
+    {
+      "path": "evidence/timings.csv",
+      "sha256": "bf390a7e6a9d4a0374729b76be7f280b971157d34f9c7ae8845c3c3535fe864a"
+    },
+    {
+      "path": "docs/research.md",
+      "sha256": "c077aadd1953bd2a08df6dae01d74f0d0b72e6039523c11b6731a923cf3b3847"
+    },
+    {
+      "path": "docs/reviews/questions.md",
+      "sha256": "96dfdc10ae9d0cfc1d58fcc3d4e02e64ae2ad552db8296811e98f8e7d101e633"
+    },
+    {
+      "path": "docs/reviews/methods.md",
+      "sha256": "579725dc65024044a840f99d59b2e0cefcc594075cb50257ccbd0d7f33adf6b4"
+    },
+    {
+      "path": "docs/reviews/reproduce.md",
+      "sha256": "23f1692d4359a47e7aa52775013c0bf7605f197d03aec7a7b60b5db9a8c0f06b"
+    }
+  ]
 }

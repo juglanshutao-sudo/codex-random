@@ -11,11 +11,39 @@
   "claim_event_id": "7d630272ac94485a8c903972cceabcba",
   "title": "绣框内的每一针 · Stitch Envelope",
   "run": "python3 preflight.py examples/Star.DST --hoop 65 65 --out proof",
-  "demo": "evidence/star-offset.json",
-  "status": "审查中",
-  "version": "V1",
-  "code_revision": "73eb2002a5f797a46a9af6fc0f800d40b8563b82",
+  "demo": "evidence/v2-corner.svg",
+  "status": "已完成",
+  "version": "V3",
+  "code_revision": "2d953a689a149d058152fb2ddd288c4ea0fe896d",
   "exploratory": false,
-  "demand_evidence": "https://inkstitch.org/docs/simulate/",
-  "reviewers": []
+  "demand_evidence": "https://inkstitch.org/docs/visualize/",
+  "reviewers": [
+    {
+      "agent": "/root/tools_review",
+      "role": "档案、生产与设计工具实操",
+      "report": "docs/reviews/tools.md",
+      "version": "e513a1e8d8a507ae34851c56ec87d88fa1414c16"
+    }
+  ],
+  "verified_source_commit": "6fb15820e52d5c214f94ed8092e087166d663b44",
+  "verified_project_tree": "2207e7545d9f39f1a2aed0442ecc402f66bd726d",
+  "review": "docs/reviews/README.md",
+  "evidence": [
+    {
+      "path": "evidence/v2-corner.svg",
+      "sha256": "9e35bf00222e1ddfcaded11300ccc3ba58d7b076335d69b942537218a9c990e9"
+    },
+    {
+      "path": "evidence/v3-placement-check.txt",
+      "sha256": "0078ff6a446d08e89afbe105f7178639e5f01e189491fd5f65337f363f93783e"
+    },
+    {
+      "path": "evidence/shamrock-centered.json",
+      "sha256": "ac8904761226dfade82dde8d4a2ad489e83a73e2645cb064ef87c0b82538d32f"
+    },
+    {
+      "path": "docs/reviews/tools.md",
+      "sha256": "3635beac07505b69f09aa715e68622587e3684f8d99df2d6d89529632cfed663"
+    }
+  ]
 }

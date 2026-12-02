@@ -39,8 +39,11 @@ def inspect_code(code):
 
 def check_budget(heights, budget):
     peak = max(heights)
+    if budget is not None and budget < 0:
+        raise Problem("budget must be nonnegative")
     if budget is not None and budget < peak:
-        raise Problem(f"requires {peak} slots, budget {budget}")
+        pc = next(i for i, height in enumerate(heights) if height > budget)
+        raise Problem(f"requires {peak} slots, budget {budget}; first excess at pc {pc} (height {heights[pc]})")
     return peak
 
 

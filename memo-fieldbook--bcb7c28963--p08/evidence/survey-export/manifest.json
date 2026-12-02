@@ -72,6 +72,13 @@
   "sidecar_selection": "same_stem",
   "encoding": "cp850",
   "memo_payload_limit": 1048576,
+  "dbt_layout": {
+    "block_bytes": 512,
+    "terminator_hex": "1a1a",
+    "bytes": 3584,
+    "trailing_bytes_after_whole_blocks": 0,
+    "tail": "block_aligned"
+  },
   "summary": {
     "rows": {
       "active": 6,

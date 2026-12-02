@@ -1,0 +1,98 @@
+{
+  "schema": "folio-splits/1",
+  "mode": "unrooted-unweighted",
+  "labels": [
+    "C",
+    "D",
+    "E",
+    "MS,1",
+    "O'Brien"
+  ],
+  "left": {
+    "quoted_leaves": 2,
+    "internal_labels": 1,
+    "branch_lengths": 3,
+    "comments": 1,
+    "unary_nodes": 0,
+    "root_degree": 3
+  },
+  "right": {
+    "quoted_leaves": 2,
+    "internal_labels": 0,
+    "branch_lengths": 0,
+    "comments": 1,
+    "unary_nodes": 0,
+    "root_degree": 3
+  },
+  "same_root_partition": false,
+  "relation": "incompatible",
+  "rf": 2,
+  "counts": {
+    "left": 2,
+    "right": 2,
+    "shared": 1,
+    "left_only": 1,
+    "right_only": 1,
+    "incompatible_pairs": 1
+  },
+  "splits": [
+    {
+      "id": "S1",
+      "side": [
+        "C",
+        "D"
+      ],
+      "present": "left",
+      "incompatible_partners": 1
+    },
+    {
+      "id": "S2",
+      "side": [
+        "C",
+        "E"
+      ],
+      "present": "right",
+      "incompatible_partners": 1
+    },
+    {
+      "id": "S3",
+      "side": [
+        "MS,1",
+        "O'Brien"
+      ],
+      "present": "both",
+      "incompatible_partners": 0
+    }
+  ],
+  "witness_limit": 12,
+  "certificates": [
+    {
+      "left_split": "S1",
+      "right_split": "S2",
+      "left_quartet": [
+        [
+          "C",
+          "D"
+        ],
+        [
+          "E",
+          "MS,1"
+        ]
+      ],
+      "right_quartet": [
+        [
+          "C",
+          "E"
+        ],
+        [
+          "D",
+          "MS,1"
+        ]
+      ]
+    }
+  ],
+  "input_sha256": [
+    "5879ffd63afa594242ba0f70d1b915ad1a03716db15cd8631407358ae717ae8b",
+    "1ad18d38097bd3a1f4b47fca5d6cbc493d872c7712e95338d4d3abcd80d010a6"
+  ]
+}
