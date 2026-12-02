@@ -1,0 +1,443 @@
+{
+  "project": "miss-tree--ad33--p01",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "results": {
+    "tests": {
+      "cmd": [
+        "-m",
+        "unittest",
+        "-v",
+        "test_obst"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": "test_cli (test_obst.TreeTests.test_cli) ... ok\ntest_empty_and_zero (test_obst.TreeTests.test_empty_and_zero) ... ok\ntest_exhaustive_oracle (test_obst.TreeTests.test_exhaustive_oracle) ... ok\ntest_large_exact_integers (test_obst.TreeTests.test_large_exact_integers) ... ok\ntest_two_cost_conventions (test_obst.TreeTests.test_two_cost_conventions) ... ok\ntest_validation (test_obst.TreeTests.test_validation) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.333s\n\nOK\n"
+    },
+    "demo": {
+      "cost": 16,
+      "mean": "16/13",
+      "candidates": {
+        "knuth": 9,
+        "full": 10
+      }
+    },
+    "invalid": {
+      "cmd": [
+        "obst.py",
+        "examples/invalid.json"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "输入错误：频数必须为非负整数\n"
+    },
+    "inputs": {
+      "p": [
+        1,
+        6,
+        8,
+        0,
+        3,
+        5,
+        3
+      ],
+      "q": [
+        3,
+        8,
+        7,
+        2,
+        6,
+        3,
+        7,
+        4
+      ],
+      "gap": 3
+    },
+    "shapes": 429,
+    "sweep": [
+      {
+        "t": 0,
+        "cost": 172,
+        "root": 2,
+        "gap_depth": 4,
+        "optimal_slopes": [
+          4
+        ]
+      },
+      {
+        "t": 1,
+        "cost": 176,
+        "root": 2,
+        "gap_depth": 4,
+        "optimal_slopes": [
+          4
+        ]
+      },
+      {
+        "t": 2,
+        "cost": 180,
+        "root": 2,
+        "gap_depth": 4,
+        "optimal_slopes": [
+          4
+        ]
+      },
+      {
+        "t": 3,
+        "cost": 184,
+        "root": 2,
+        "gap_depth": 4,
+        "optimal_slopes": [
+          4
+        ]
+      },
+      {
+        "t": 4,
+        "cost": 188,
+        "root": 2,
+        "gap_depth": 3,
+        "optimal_slopes": [
+          3,
+          4
+        ]
+      },
+      {
+        "t": 5,
+        "cost": 191,
+        "root": 2,
+        "gap_depth": 3,
+        "optimal_slopes": [
+          3
+        ]
+      },
+      {
+        "t": 6,
+        "cost": 194,
+        "root": 2,
+        "gap_depth": 3,
+        "optimal_slopes": [
+          3
+        ]
+      },
+      {
+        "t": 7,
+        "cost": 197,
+        "root": 2,
+        "gap_depth": 3,
+        "optimal_slopes": [
+          3
+        ]
+      },
+      {
+        "t": 8,
+        "cost": 200,
+        "root": 2,
+        "gap_depth": 3,
+        "optimal_slopes": [
+          3
+        ]
+      },
+      {
+        "t": 9,
+        "cost": 203,
+        "root": 2,
+        "gap_depth": 3,
+        "optimal_slopes": [
+          3
+        ]
+      },
+      {
+        "t": 10,
+        "cost": 206,
+        "root": 2,
+        "gap_depth": 3,
+        "optimal_slopes": [
+          3
+        ]
+      },
+      {
+        "t": 11,
+        "cost": 209,
+        "root": 2,
+        "gap_depth": 3,
+        "optimal_slopes": [
+          3
+        ]
+      },
+      {
+        "t": 12,
+        "cost": 212,
+        "root": 2,
+        "gap_depth": 3,
+        "optimal_slopes": [
+          3
+        ]
+      },
+      {
+        "t": 13,
+        "cost": 215,
+        "root": 2,
+        "gap_depth": 3,
+        "optimal_slopes": [
+          3
+        ]
+      },
+      {
+        "t": 14,
+        "cost": 218,
+        "root": 2,
+        "gap_depth": 3,
+        "optimal_slopes": [
+          3
+        ]
+      },
+      {
+        "t": 15,
+        "cost": 221,
+        "root": 2,
+        "gap_depth": 3,
+        "optimal_slopes": [
+          3
+        ]
+      },
+      {
+        "t": 16,
+        "cost": 224,
+        "root": 2,
+        "gap_depth": 3,
+        "optimal_slopes": [
+          3
+        ]
+      },
+      {
+        "t": 17,
+        "cost": 227,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2,
+          3
+        ]
+      },
+      {
+        "t": 18,
+        "cost": 229,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      },
+      {
+        "t": 19,
+        "cost": 231,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      },
+      {
+        "t": 20,
+        "cost": 233,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      },
+      {
+        "t": 21,
+        "cost": 235,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      },
+      {
+        "t": 22,
+        "cost": 237,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      },
+      {
+        "t": 23,
+        "cost": 239,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      },
+      {
+        "t": 24,
+        "cost": 241,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      },
+      {
+        "t": 25,
+        "cost": 243,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      },
+      {
+        "t": 26,
+        "cost": 245,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      },
+      {
+        "t": 27,
+        "cost": 247,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      },
+      {
+        "t": 28,
+        "cost": 249,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      },
+      {
+        "t": 29,
+        "cost": 251,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      },
+      {
+        "t": 30,
+        "cost": 253,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      },
+      {
+        "t": 31,
+        "cost": 255,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      },
+      {
+        "t": 32,
+        "cost": 257,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      },
+      {
+        "t": 33,
+        "cost": 259,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      },
+      {
+        "t": 34,
+        "cost": 261,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      },
+      {
+        "t": 35,
+        "cost": 263,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      },
+      {
+        "t": 36,
+        "cost": 265,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      },
+      {
+        "t": 37,
+        "cost": 267,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      },
+      {
+        "t": 38,
+        "cost": 269,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      },
+      {
+        "t": 39,
+        "cost": 271,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      },
+      {
+        "t": 40,
+        "cost": 273,
+        "root": 2,
+        "gap_depth": 2,
+        "optimal_slopes": [
+          2
+        ]
+      }
+    ],
+    "bounded_inputs_growing_output": {
+      "cmd": [
+        "obst.py",
+        "-"
+      ],
+      "code": 1,
+      "stdout_chars": 0,
+      "traceback": true,
+      "last_stderr": [
+        "ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit"
+      ]
+    }
+  }
+}

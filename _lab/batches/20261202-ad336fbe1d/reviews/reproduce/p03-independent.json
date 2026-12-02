@@ -1,0 +1,916 @@
+{
+  "project": "leash-grid--ad33--p03",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "seed": 202612021114,
+  "oracle": [
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 0,
+      "optimum": 65,
+      "greedy": 65
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 1,
+      "optimum": 157,
+      "greedy": 157
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 2,
+      "optimum": 148,
+      "greedy": 148
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 3,
+      "optimum": 269,
+      "greedy": 269
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 4,
+      "optimum": 53,
+      "greedy": 53
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 5,
+      "optimum": 146,
+      "greedy": 146
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 6,
+      "optimum": 136,
+      "greedy": 136
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 7,
+      "optimum": 122,
+      "greedy": 122
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 8,
+      "optimum": 164,
+      "greedy": 164
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 9,
+      "optimum": 53,
+      "greedy": 53
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 10,
+      "optimum": 169,
+      "greedy": 169
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 11,
+      "optimum": 245,
+      "greedy": 245
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 12,
+      "optimum": 242,
+      "greedy": 242
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 13,
+      "optimum": 116,
+      "greedy": 116
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 14,
+      "optimum": 208,
+      "greedy": 208
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 15,
+      "optimum": 193,
+      "greedy": 193
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 16,
+      "optimum": 233,
+      "greedy": 233
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 17,
+      "optimum": 200,
+      "greedy": 200
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 18,
+      "optimum": 113,
+      "greedy": 113
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 19,
+      "optimum": 170,
+      "greedy": 170
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 20,
+      "optimum": 157,
+      "greedy": 157
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 21,
+      "optimum": 85,
+      "greedy": 85
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 22,
+      "optimum": 208,
+      "greedy": 208
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 23,
+      "optimum": 58,
+      "greedy": 58
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 24,
+      "optimum": 116,
+      "greedy": 116
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 25,
+      "optimum": 196,
+      "greedy": 196
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 26,
+      "optimum": 160,
+      "greedy": 160
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 27,
+      "optimum": 164,
+      "greedy": 164
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 28,
+      "optimum": 80,
+      "greedy": 80
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 29,
+      "optimum": 90,
+      "greedy": 90
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 30,
+      "optimum": 290,
+      "greedy": 290
+    },
+    {
+      "n": 1,
+      "m": 7,
+      "rep": 31,
+      "optimum": 202,
+      "greedy": 202
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 0,
+      "optimum": 73,
+      "greedy": 212
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 1,
+      "optimum": 338,
+      "greedy": 338
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 2,
+      "optimum": 146,
+      "greedy": 146
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 3,
+      "optimum": 137,
+      "greedy": 137
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 4,
+      "optimum": 65,
+      "greedy": 100
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 5,
+      "optimum": 109,
+      "greedy": 125
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 6,
+      "optimum": 82,
+      "greedy": 82
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 7,
+      "optimum": 169,
+      "greedy": 173
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 8,
+      "optimum": 85,
+      "greedy": 85
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 9,
+      "optimum": 117,
+      "greedy": 146
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 10,
+      "optimum": 85,
+      "greedy": 116
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 11,
+      "optimum": 122,
+      "greedy": 122
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 12,
+      "optimum": 125,
+      "greedy": 137
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 13,
+      "optimum": 65,
+      "greedy": 185
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 14,
+      "optimum": 130,
+      "greedy": 225
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 15,
+      "optimum": 148,
+      "greedy": 148
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 16,
+      "optimum": 25,
+      "greedy": 25
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 17,
+      "optimum": 164,
+      "greedy": 164
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 18,
+      "optimum": 136,
+      "greedy": 157
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 19,
+      "optimum": 170,
+      "greedy": 170
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 20,
+      "optimum": 50,
+      "greedy": 50
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 21,
+      "optimum": 85,
+      "greedy": 85
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 22,
+      "optimum": 145,
+      "greedy": 169
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 23,
+      "optimum": 97,
+      "greedy": 200
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 24,
+      "optimum": 242,
+      "greedy": 242
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 25,
+      "optimum": 221,
+      "greedy": 221
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 26,
+      "optimum": 106,
+      "greedy": 106
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 27,
+      "optimum": 130,
+      "greedy": 130
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 28,
+      "optimum": 130,
+      "greedy": 146
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 29,
+      "optimum": 72,
+      "greedy": 100
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 30,
+      "optimum": 82,
+      "greedy": 82
+    },
+    {
+      "n": 4,
+      "m": 9,
+      "rep": 31,
+      "optimum": 205,
+      "greedy": 265
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 0,
+      "optimum": 290,
+      "greedy": 290
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 1,
+      "optimum": 242,
+      "greedy": 242
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 2,
+      "optimum": 148,
+      "greedy": 148
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 3,
+      "optimum": 149,
+      "greedy": 149
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 4,
+      "optimum": 80,
+      "greedy": 80
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 5,
+      "optimum": 137,
+      "greedy": 169
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 6,
+      "optimum": 65,
+      "greedy": 136
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 7,
+      "optimum": 106,
+      "greedy": 181
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 8,
+      "optimum": 178,
+      "greedy": 178
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 9,
+      "optimum": 100,
+      "greedy": 100
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 10,
+      "optimum": 61,
+      "greedy": 61
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 11,
+      "optimum": 136,
+      "greedy": 136
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 12,
+      "optimum": 100,
+      "greedy": 193
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 13,
+      "optimum": 61,
+      "greedy": 61
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 14,
+      "optimum": 157,
+      "greedy": 157
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 15,
+      "optimum": 170,
+      "greedy": 170
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 16,
+      "optimum": 116,
+      "greedy": 116
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 17,
+      "optimum": 81,
+      "greedy": 125
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 18,
+      "optimum": 169,
+      "greedy": 180
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 19,
+      "optimum": 58,
+      "greedy": 58
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 20,
+      "optimum": 149,
+      "greedy": 149
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 21,
+      "optimum": 100,
+      "greedy": 100
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 22,
+      "optimum": 68,
+      "greedy": 200
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 23,
+      "optimum": 113,
+      "greedy": 113
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 24,
+      "optimum": 164,
+      "greedy": 200
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 25,
+      "optimum": 81,
+      "greedy": 130
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 26,
+      "optimum": 85,
+      "greedy": 97
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 27,
+      "optimum": 130,
+      "greedy": 130
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 28,
+      "optimum": 121,
+      "greedy": 122
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 29,
+      "optimum": 221,
+      "greedy": 265
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 30,
+      "optimum": 290,
+      "greedy": 290
+    },
+    {
+      "n": 9,
+      "m": 4,
+      "rep": 31,
+      "optimum": 106,
+      "greedy": 106
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 0,
+      "optimum": 180,
+      "greedy": 233
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 1,
+      "optimum": 73,
+      "greedy": 125
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 2,
+      "optimum": 101,
+      "greedy": 101
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 3,
+      "optimum": 106,
+      "greedy": 106
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 4,
+      "optimum": 130,
+      "greedy": 144
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 5,
+      "optimum": 244,
+      "greedy": 244
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 6,
+      "optimum": 221,
+      "greedy": 221
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 7,
+      "optimum": 185,
+      "greedy": 244
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 8,
+      "optimum": 160,
+      "greedy": 160
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 9,
+      "optimum": 160,
+      "greedy": 160
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 10,
+      "optimum": 145,
+      "greedy": 145
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 11,
+      "optimum": 113,
+      "greedy": 153
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 12,
+      "optimum": 109,
+      "greedy": 109
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 13,
+      "optimum": 233,
+      "greedy": 290
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 14,
+      "optimum": 61,
+      "greedy": 85
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 15,
+      "optimum": 109,
+      "greedy": 137
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 16,
+      "optimum": 81,
+      "greedy": 81
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 17,
+      "optimum": 160,
+      "greedy": 160
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 18,
+      "optimum": 58,
+      "greedy": 106
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 19,
+      "optimum": 121,
+      "greedy": 121
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 20,
+      "optimum": 80,
+      "greedy": 157
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 21,
+      "optimum": 109,
+      "greedy": 170
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 22,
+      "optimum": 82,
+      "greedy": 82
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 23,
+      "optimum": 149,
+      "greedy": 149
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 24,
+      "optimum": 117,
+      "greedy": 145
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 25,
+      "optimum": 72,
+      "greedy": 90
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 26,
+      "optimum": 100,
+      "greedy": 100
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 27,
+      "optimum": 98,
+      "greedy": 101
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 28,
+      "optimum": 61,
+      "greedy": 61
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 29,
+      "optimum": 85,
+      "greedy": 170
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 30,
+      "optimum": 104,
+      "greedy": 104
+    },
+    {
+      "n": 9,
+      "m": 9,
+      "rep": 31,
+      "optimum": 169,
+      "greedy": 169
+    }
+  ],
+  "boundary": {
+    "args": [
+      "leash.py",
+      "g.json",
+      "--certificate"
+    ],
+    "code": 2,
+    "out": "",
+    "error": [
+      "输入错误：Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit"
+    ]
+  }
+}

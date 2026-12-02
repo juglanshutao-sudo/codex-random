@@ -1,0 +1,143 @@
+test_bad_input (test_leash.FrechetTests.test_bad_input) ... ok
+test_cli (test_leash.FrechetTests.test_cli) ... ok
+test_greedy_trap_and_certificate (test_leash.FrechetTests.test_greedy_trap_and_certificate) ... ok
+test_huge_singleton_and_unequal_lengths (test_leash.FrechetTests.test_huge_singleton_and_unequal_lengths) ... ok
+test_observed_calls_match_reported_cells (test_leash.FrechetTests.test_observed_calls_match_reported_cells) ... ok
+test_reference_example (test_leash.FrechetTests.test_reference_example) ... ok
+test_reverse_and_gate (test_leash.FrechetTests.test_reverse_and_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.127s
+
+OK
+{
+  "threshold_sq": 1,
+  "reachable": true,
+  "first_dead_row": null,
+  "visited_cells": 20,
+  "total_cells": 20,
+  "exact_sq": 1,
+  "greedy": {
+    "path": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "maximum_sq": 36,
+    "first_bottleneck": {
+      "indices": [
+        3,
+        3
+      ],
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          0
+        ]
+      ]
+    }
+  },
+  "certificate": {
+    "path": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "maximum_sq": 1,
+    "first_bottleneck": {
+      "indices": [
+        1,
+        1
+      ],
+      "points": [
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ]
+      ]
+    }
+  },
+  "certificate_scan_cells": 20
+}
+{
+  "alphabet": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "exhaustive": {
+    "pairs": 1521,
+    "enumerated_couplings": 12375,
+    "threshold_checks": 4470,
+    "greedy_suboptimal": 42,
+    "symmetry_checks": 1521,
+    "repeat_insertions": 7956
+  },
+  "seed": 33603,
+  "random": {
+    "pairs": 400,
+    "enumerated_couplings": 9798,
+    "threshold_checks": 1200,
+    "greedy_suboptimal": 51,
+    "symmetry_checks": 400,
+    "repeat_insertions": 2305
+  }
+}
+archive comparison: evidence/timings.csv 420 rows, replay 420, columns skipped ['cpu_ns'], all other fields equal: True
+输入错误：a 应为非空点序列
+invalid entry exit=2

@@ -1,0 +1,96 @@
+{
+  "project": "leash-grid--ad33--p03",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "results": {
+    "tests": {
+      "cmd": [
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": "test_bad_input (test_leash.FrechetTests.test_bad_input) ... ok\ntest_cli (test_leash.FrechetTests.test_cli) ... ok\ntest_greedy_trap_and_certificate (test_leash.FrechetTests.test_greedy_trap_and_certificate) ... ok\ntest_huge_singleton_and_unequal_lengths (test_leash.FrechetTests.test_huge_singleton_and_unequal_lengths) ... ok\ntest_observed_calls_match_reported_cells (test_leash.FrechetTests.test_observed_calls_match_reported_cells) ... ok\ntest_reference_example (test_leash.FrechetTests.test_reference_example) ... ok\ntest_reverse_and_gate (test_leash.FrechetTests.test_reverse_and_gate) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.157s\n\nOK\n"
+    },
+    "demo": {
+      "opt": 1,
+      "greedy": 36
+    },
+    "invalid": {
+      "cmd": [
+        "leash.py",
+        "examples/invalid.json"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "输入错误：a 应为非空点序列\n"
+    },
+    "transpose": {
+      "AB": {
+        "optimum_sq": 4,
+        "decision": [
+          false,
+          16640,
+          64
+        ]
+      },
+      "BA": {
+        "optimum_sq": 4,
+        "decision": [
+          false,
+          65536,
+          null
+        ]
+      }
+    },
+    "greedy_exponential": [
+      {
+        "n": 4,
+        "exact_sq": 8100,
+        "greedy_sq": 18225,
+        "length_ratio": "3/2",
+        "predicted": "3/2"
+      },
+      {
+        "n": 6,
+        "exact_sq": 129600,
+        "greedy_sq": 1476225,
+        "length_ratio": "27/8",
+        "predicted": "27/8"
+      },
+      {
+        "n": 8,
+        "exact_sq": 2073600,
+        "greedy_sq": 119574225,
+        "length_ratio": "243/32",
+        "predicted": "243/32"
+      },
+      {
+        "n": 12,
+        "exact_sq": 530841600,
+        "greedy_sq": 784526490225,
+        "length_ratio": "19683/512",
+        "predicted": "19683/512"
+      },
+      {
+        "n": 16,
+        "exact_sq": 135895449600,
+        "greedy_sq": 5147278302366225,
+        "length_ratio": "1594323/8192",
+        "predicted": "1594323/8192"
+      }
+    ],
+    "bounded_inputs_growing_output": {
+      "cmd": [
+        "leash.py"
+      ],
+      "code": 2,
+      "stdout_chars": 0,
+      "traceback": false,
+      "last_stderr": [
+        "输入错误：Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit"
+      ]
+    }
+  }
+}

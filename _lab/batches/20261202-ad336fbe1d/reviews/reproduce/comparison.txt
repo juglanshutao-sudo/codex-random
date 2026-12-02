@@ -1,0 +1,19 @@
+p01 v0.json content equal True
+p01 demo.json content equal True
+p01 exhaustive.csv 682 682 non-timing rows equal True
+p01 timings.csv 448 448 non-timing rows equal True
+p01 study replay bytes [('replay/exhaustive.csv', 18886), ('replay/results.json', 8653), ('replay/timings.csv', 14642)]
+p02 v0.json content equal True
+p02 layers.csv 649 649 non-timing rows equal True
+p02 study.json content equal True
+p02 demo.txt content equal True
+p02 study replay bytes [('replay/layers.csv', 124370), ('replay/study.json', 39230)]
+p03 v0.json content equal True
+p03 trap.json content equal True
+p03 validation.json content equal True
+p03 timings.csv 420 420 non-timing rows equal True
+p03 study replay bytes []
+p04 v0.json content equal True
+p04 study/raw.csv.gz 20388 20388 non-timing rows equal True
+p04 study/scale.csv 12 12 non-timing rows equal True
+p04 study replay bytes [('replay/raw.csv.gz', 413389), ('replay/scale.csv', 981), ('replay/summary.json', 706)]
