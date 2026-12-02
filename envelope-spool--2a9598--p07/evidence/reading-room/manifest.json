@@ -1,0 +1,69 @@
+{
+  "format": "envelope-spool/mboxrd-1",
+  "archive": {
+    "bytes": 676,
+    "sha256": "e90aa4292613fde0cff8e501120d4a7c97afa93350432c0d818fba6fa1350e2b"
+  },
+  "messages": [
+    {
+      "ordinal": 1,
+      "file": "000001.eml",
+      "offset": 0,
+      "envelope_b64": "RnJvbSBhcmNoaXZpc3RAZXhhbXBsZS50ZXN0IEZyaSBKdW4gMTQgMDk6MDA6MDAgMjAyNA0K",
+      "eml": {
+        "bytes": 213,
+        "sha256": "53862b6dfeaadafbe23e28bd1e7058be3544c55d00b442815610750afa6d76fc"
+      },
+      "record": {
+        "bytes": 270,
+        "sha256": "8808a203a8f2c6d7c1a384f93903d413623ab66272fa218c259c005679f3b54a"
+      },
+      "lines": {
+        "lf": 1,
+        "crlf": 8,
+        "unterminated": 0,
+        "unquoted": 3
+      }
+    },
+    {
+      "ordinal": 2,
+      "file": "000002.eml",
+      "offset": 270,
+      "envelope_b64": "RnJvbSBsYWJAZXhhbXBsZS50ZXN0IEZyaSBKdW4gMTQgMTA6MDA6MDAgMjAyNAo=",
+      "eml": {
+        "bytes": 182,
+        "sha256": "af97c9f60f72e3f3d3ef0d9dd72a18f0ee7914c926c6637a160c3cd8c7e09ffa"
+      },
+      "record": {
+        "bytes": 229,
+        "sha256": "b08ee51fbbf2ad62a67816548453c071997766f859b8780986e1d9ab7c583d8c"
+      },
+      "lines": {
+        "lf": 9,
+        "crlf": 0,
+        "unterminated": 0,
+        "unquoted": 0
+      }
+    },
+    {
+      "ordinal": 3,
+      "file": "000003.eml",
+      "offset": 499,
+      "envelope_b64": "RnJvbSBjdXJhdG9yQGV4YW1wbGUudGVzdCBGcmkgSnVuIDE0IDExOjAwOjAwIDIwMjQK",
+      "eml": {
+        "bytes": 125,
+        "sha256": "9639b9ca440b967c0bae3ea9e924373a7d941a66d1d15be5f65dcef9d107bbd7"
+      },
+      "record": {
+        "bytes": 177,
+        "sha256": "57a5d8c087eff69379e21e8d1bbf74b32bb15c8c7a9d74482c738b12f79c12a7"
+      },
+      "lines": {
+        "lf": 4,
+        "crlf": 0,
+        "unterminated": 1,
+        "unquoted": 1
+      }
+    }
+  ]
+}
