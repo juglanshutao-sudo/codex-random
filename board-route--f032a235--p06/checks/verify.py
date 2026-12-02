@@ -108,6 +108,19 @@ with tempfile.TemporaryDirectory() as tmp:
         assert page.locator('img').count()==1 and page.locator('img').evaluate('el=>el.complete && el.naturalWidth===1')
         with fitz.open(stream=page.pdf(prefer_css_page_size=True),filetype='pdf') as doc:
             assert all(doc[0].search_for(word) for word in ('Doctor','@@OPTIONS@@','@@WORDS@@'))
+        page.set_content((day/'word-index.html').read_text())
+        assert page.locator('article').count()==17
+        assert page.locator('article h2').all_inner_texts().count('水')==2
+        assert '目标页缺失' in page.locator('article',has=page.get_by_role('heading',name='公园',exact=True)).inner_text()
+        idx_pdf=OUT/'word-index.pdf'
+        page.pdf(path=str(idx_pdf),prefer_css_page_size=True)
+        with fitz.open(idx_pdf) as doc:
+            assert len(doc)>1
+            pages=[''.join(p.get_text().split()) for p in doc]
+            for w in table(day/'index.tsv'):
+                assert any(''.join(w['route'].split()) in text for text in pages), w
+            doc[0].get_pixmap(matrix=fitz.Matrix(.95,.95)).save(OUT/'word-index.png')
+            print(f'Printed vocabulary index: {len(doc)} A4 portrait pages; all 17 routes complete on a single page each.')
         print('Broken link marked in both searches; truncated GIF audited, valid GIF decoded; literal template labels preserved in PDF.')
         assert external==[],external
         print('Chromium',browser.version,'offline: 7 boards, 34 slots, PDF pagination, images, keyboard, empty search, 390px layout OK')

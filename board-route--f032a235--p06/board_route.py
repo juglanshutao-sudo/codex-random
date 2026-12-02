@@ -243,6 +243,17 @@ def render(boards,pages,words):
     parts = {'BOOK': ''.join(sections), 'OPTIONS': options, 'WORDS': results}
     return re.sub(r'@@(BOOK|OPTIONS|WORDS)@@', lambda match: parts[match[1]], (ROOT/'template.html').read_text())
 
+def render_index(root_name, words):
+    entries = []
+    for w in sorted(words, key=lambda w: (w['label'].casefold(), w['presses'], w['page'], w['row'], w['column'])):
+        voice = f' · {E(w["vocalization"])}' if w['vocalization'] else ''
+        warning = '<p class="warning">目标页缺失</p>' if w['kind']=='broken' else ''
+        entries.append(f'<article><h2>{E(w["label"])}</h2><p class="origin">{E(w["board"])}'
+                       f' · {w["presses"]} 次按键{voice}</p><p>{E(w["route"])}</p>{warning}</article>')
+    parts = {'NAME': E(root_name), 'COUNT':str(len(words)), 'ENTRIES':''.join(entries)}
+    template=(ROOT/'index-template.html').read_text()
+    return re.sub(r'@@(NAME|COUNT|ENTRIES)@@', lambda m: parts[m[1]], template)
+
 def main():
     p = argparse.ArgumentParser(description='离线沟通板纸册与词汇路径')
     group = p.add_subparsers(dest='cmd',required=True)
@@ -261,6 +272,7 @@ def main():
     boards,pages,words,notes = analyze(args.input)
     keys=['type','board_id','row','column','detail']
     outputs={'book.html':render(boards,pages,words),'index.tsv':tsv(words,FIELDS),
+             'word-index.html':render_index(boards[next(iter(pages))]['name'],words),
              'audit.tsv':tsv([dict(zip(keys,n)) for n in notes],keys)}
     args.output.mkdir(parents=True,exist_ok=True)
     for name,content in outputs.items(): (args.output/name).write_text(content,encoding='utf-8')

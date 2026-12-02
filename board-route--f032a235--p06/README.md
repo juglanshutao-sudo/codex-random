@@ -6,7 +6,7 @@
 
 ## 导入、找词、打印
 
-在此目录用 Python 3.10 或更高版本执行。生成器仅用标准库。选择新输出目录；同一目录中的 book.html、index.tsv、audit.tsv 会被覆盖。打包的图片随 HTML 一起携带。
+在此目录用 Python 3.10 或更高版本执行。生成器仅用标准库。选择新输出目录；同一目录中的 book.html、word-index.html、index.tsv、audit.tsv 会被覆盖。打包的图片随 HTML 一起携带。
 
 ```sh
 python board_route.py build examples/daybook.obz /tmp/my-board-book
@@ -60,3 +60,7 @@ Chromium 156.0.8078.79 offline: 7 boards, 34 slots, PDF pagination, images, keyb
 查词路径的每一步同时给出纸页、行和列。搜索“公园”会在 CLI 和网页结果显示“目标页缺失”，方便在翻册前确认该键。第 02 页的“苹果”在第 1 行第 2 列，可与纸样核对。页眉页码和翻页键标签在常规格数提升到 15pt，密集页的键标签会按格数缩小。[第 2 页样张](artifacts/verified/paper-2.png) · [第 4 页样张](artifacts/verified/paper-4.png)
 
 新增的索引列 kind 区分说词、翻页和断链。旧索引仍可查词，重新导入即可取得状态标记。图片嵌入前检查基本容器边界，截断 GIF 回退文字并进审计；受损的内部压缩数据仍可能需要人工查看。含模板标记的词项可原样打印。验证使用可解码 GIF、只有六字节的 GIF、无图键、两个特殊标签和非对角格，另核对了两份 PDF 及五幅屏幕和纸样。[复验输出](artifacts/v2-verify.txt)
+
+## 带着词汇索引找纸上的键
+
+build 同时生成可单独打印的 word-index.html，按词项的 Unicode 顺序排列，同词优先列出较短路径；每条包含目的板、按键次数、可用的发音文本和从首页出发的步骤。先打印横向沟通页，再用“打印词汇索引”纵向打印随册附页。附页独立装订，不会改变沟通页码。示例的 17 个词键分布在两页，逐一从打印 PDF 抽取并复核，每条路径在同一页完整出现。未做实物装订试用。[可印索引](artifacts/daybook/word-index.html) · [示例 PDF](artifacts/verified/word-index.pdf) · [V3 验证](artifacts/v3-verify.txt)
