@@ -1,0 +1,18 @@
+{
+  "slot": "P02",
+  "stage": "V1",
+  "commit": "2fc75bfb49c00a89fead1aeba49bdf60d377abff",
+  "tree": "7147318c79fe90299df482ad1d49f46c99694f3f",
+  "executor": "/root",
+  "working_directory": "lexicon-restarts--deda--p02",
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "-v"
+  ],
+  "exit_code": 0,
+  "output": "test_lookup (test_lexicon.FormatTests.test_lookup) ... ok\ntest_reject_invalid (test_lexicon.FormatTests.test_reject_invalid) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.013s\n\nOK\n",
+  "timestamp_utc": "2026-12-01T18:40:11.238019+00:00"
+}

@@ -1,0 +1,38 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cases": [
+    {
+      "intervals": 8,
+      "given": 7,
+      "trace_steps": 28,
+      "visited": 1,
+      "closure_seconds": 0.000211,
+      "exact_seconds": 4.5e-05
+    },
+    {
+      "intervals": 16,
+      "given": 15,
+      "trace_steps": 120,
+      "visited": 1,
+      "closure_seconds": 0.001054,
+      "exact_seconds": 4.9e-05
+    },
+    {
+      "intervals": 32,
+      "given": 31,
+      "trace_steps": 496,
+      "visited": 1,
+      "closure_seconds": 0.00633,
+      "exact_seconds": 7.9e-05
+    },
+    {
+      "intervals": 64,
+      "given": 63,
+      "trace_steps": 2016,
+      "visited": 1,
+      "closure_seconds": 0.04784,
+      "exact_seconds": 0.000212
+    }
+  ]
+}

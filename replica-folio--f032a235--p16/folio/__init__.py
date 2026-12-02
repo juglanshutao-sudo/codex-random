@@ -221,29 +221,32 @@ class Replica:
         incoming = self._envelope(packet, LOG, "ops")
         if not isinstance(incoming, list):
             raise Invalid("ops must be an array")
-        # A single ready append cannot introduce a backwards dependency into an
-        # already integrated DAG. Validate its reference before committing.
-        if len(incoming) == 1 and len(self._rank) == len(self._ops):
-            op = Op.read(incoming[0])
-            previous = self._ops.get(op.key)
-            if previous is not None:
-                if previous != op:
-                    raise Invalid(f"conflicting operation ID {op.key}")
-                return
-            if all(dep in self._rank for dep in op.needs()):
-                if op.ref and self._ops[op.ref].char is None:
-                    raise Invalid(f"{op.key} uses a deletion as a character")
-                self._ops[op.key] = op
-                self._integrate(op)
-                return
-        union = self._ops.copy()
+        additions = {}
         for raw in incoming:
             op = Op.read(raw)
-            previous = union.setdefault(op.key, op)
-            if previous != op:
+            old = additions.get(op.key) or self._ops.get(op.key)
+            if old is None:
+                additions[op.key] = op
+            elif old != op:
                 raise Invalid(f"conflicting operation ID {op.key}")
-        if len(union) == len(self._ops):
+        if not additions:
             return
+        # Preflight the whole append before changing state. A topologically
+        # ordered packet cannot affect integrated dependencies retroactively.
+        if len(self._rank) == len(self._ops):
+            available = set()
+            for op in additions.values():
+                if not all(dep in self._rank or dep in available for dep in op.needs()):
+                    break
+                if op.ref and (additions.get(op.ref) or self._ops[op.ref]).char is None:
+                    raise Invalid(f"{op.key} uses a deletion as a character")
+                available.add(op.key)
+            else:
+                self._ops.update(additions)
+                for op in additions.values():
+                    self._integrate(op)
+                return
+        union = self._ops | additions
         # Traverse known dependency edges even for blocked nodes, so a closed
         # cycle is rejected independently of unrelated missing dependencies.
         children = defaultdict(list)
@@ -275,6 +278,16 @@ class Replica:
         if processed < len(union):
             raise Invalid("cyclic causal dependencies")
         self.__dict__.update(candidate.__dict__)
+
+    def receive_many(self, packets):
+        """Merge several log envelopes as one transaction, in any delivery order."""
+        operations = []
+        for packet in packets:
+            ops = self._envelope(packet, LOG, "ops")
+            if not isinstance(ops, list):
+                raise Invalid("ops must be an array")
+            operations.extend(ops)
+        self.receive({"format":LOG,"doc":self.doc,"ops":operations})
 
     def snapshot(self):
         return {"format": STATE, "actor": self.actor, "log": self.export()}

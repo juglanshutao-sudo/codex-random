@@ -1,6 +1,6 @@
 # 实验室批次 20261201-993475da
 
-**交付结果：16/16 项完成独立终验。** 其中 4 项探索研究、8 项有公开需求依据。各项运行方法、成品及审查见[分项结果](#批次终验)。
+**交付结果：16/16 项完成独立终验。** 其中 4 项探索研究、8 项有公开需求依据。各项运行方法、成品及审查见[分项结果](#批次终验)。[GitHub 远端核对回执](remote-receipt.json)
 
 ## 登记与分工
 
@@ -60,3 +60,11 @@
 网页游戏采用真实 Chromium 和手机触摸仿真。音频经过波形、频谱与播放器解码校验；物理扬声器及商业 DAW 未测。SVG 有实际导出和重开，未实物打印。存储验证针对 POSIX 文件、进程退出及写入故障注入。工程模型采用手册与数值对照，未在真实空调或断电硬件上试验。实图倾斜角的绝对真值和真实馆藏总体精度仍未知。各项适用边界见对应评审。
 
 [逐项目命令、输出与退出状态](verification.json) · [交付结构检查脚本](check_delivery.py) · [共同选题登记](https://github.com/juglanshutao-sudo/codex-random/tree/lab/coordination/registry/20261201-993475da) · [全仓按类别索引](../../catalog/README.md)
+
+## GitHub 交付回执
+
+源码、独立终验和复现记录的工作分支提交为 [ec77adf](https://github.com/juglanshutao-sudo/codex-random/commit/ec77adf71d535a4167c0d48b82f80016c28e10df)。成果已通过普通推送合入 [main 的 9acb86a](https://github.com/juglanshutao-sudo/codex-random/commit/9acb86a170fbe75bf3f380e280b146df185547d9)。该次整合从 564 项记录生成并校验了索引。共同登记中序号 225–240 均已转为 `integrated`，每条包含被审代码、主分支提交、成果及评审路径。[登记更新](https://github.com/juglanshutao-sudo/codex-random/commit/1613adc327b83e54d9ad48b11c85d5d178c6bb30)
+
+重新获取远端后，仅使用远端引用逐项核对。16 个目录共 540 个受版本控制的文件。每个目录的完整 Git 树与工作分支相同，索引记录的元数据 SHA-256 均正确；验收提交相对被审代码的变化仅限说明、规范元数据和审查材料。此时 `main` 已由同期团队推进，索引共有 679 项，本批 16 项及启动时的 63 个历史作品仍在。[完整对象编号与文件数](remote-receipt.json) · [回读时的主分支](https://github.com/juglanshutao-sudo/codex-random/commit/de1508ef5a90ddebcb1170147715953b12082170)
+
+要从交付点复现，取上列主分支合入提交，进入相应项目 README 安装依赖并运行其中的命令。在仓库根运行 `python _lab/batches/20261201-993475da/check_delivery.py` 可核对 16 项的证据、版本、责任及配额。

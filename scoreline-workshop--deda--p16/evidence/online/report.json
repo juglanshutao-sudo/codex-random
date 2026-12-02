@@ -1,0 +1,80 @@
+{
+  "cutoff": "2023-08-01",
+  "dataset_sha256": "361b944fc4983fadc2be79f9a3fe63f51991e6b21fe27d13f991b4a40c6cb896",
+  "initial_train": 380,
+  "test_n": 380,
+  "dates": 120,
+  "currently_cold": 3,
+  "all": {
+    "n": 380,
+    "daily_team": {
+      "score_nll": 3.110119002407369,
+      "result_nll": 0.9460942131085449,
+      "brier": 0.5586625967789008
+    },
+    "daily_baseline": {
+      "score_nll": 3.235814161970293,
+      "result_nll": 1.057063971594774,
+      "brier": 0.6388942098487738
+    },
+    "frozen_team": {
+      "score_nll": 3.219770235865068,
+      "result_nll": 1.0009176036550158,
+      "brier": 0.5969082775493193
+    },
+    "frozen_baseline": {
+      "score_nll": 3.2514169242832724,
+      "result_nll": 1.0574174724235141,
+      "brier": 0.6389684908516494
+    },
+    "daily_team_worse_score_nll_matches": 164
+  },
+  "initial_cold": {
+    "n": 108,
+    "daily_team": {
+      "score_nll": 3.037177808374781,
+      "result_nll": 0.8591467849429661,
+      "brier": 0.5021734269354673
+    },
+    "daily_baseline": {
+      "score_nll": 3.336838693585969,
+      "result_nll": 1.0724048176735137,
+      "brier": 0.6502807122082332
+    },
+    "frozen_team": {
+      "score_nll": 3.2987896640368586,
+      "result_nll": 1.030779353134536,
+      "brier": 0.6198312610863886
+    },
+    "frozen_baseline": {
+      "score_nll": 3.3669019526010118,
+      "result_nll": 1.0743005559190506,
+      "brier": 0.6515608881185551
+    },
+    "daily_team_worse_score_nll_matches": 40
+  },
+  "initial_known": {
+    "n": 272,
+    "daily_team": {
+      "score_nll": 3.1390809470967787,
+      "result_nll": 0.9806174566448779,
+      "brier": 0.5810921200990876
+    },
+    "daily_baseline": {
+      "score_nll": 3.195701480299363,
+      "result_nll": 1.0509727532988038,
+      "brier": 0.6343730986178118
+    },
+    "frozen_team": {
+      "score_nll": 3.18839487467921,
+      "result_nll": 0.9890607325381476,
+      "brier": 0.5878065046743065
+    },
+    "frozen_baseline": {
+      "score_nll": 3.20556257480417,
+      "result_nll": 1.0507138951532278,
+      "brier": 0.633968568407437
+    },
+    "daily_team_worse_score_nll_matches": 124
+  }
+}

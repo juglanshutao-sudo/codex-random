@@ -1,0 +1,32 @@
+{
+  "project_id": "20261201-ece7f16465-P02",
+  "title": "平移面积台",
+  "category": "F",
+  "purpose": "诊断整数或有理平面坐标转为双精度后多边形面积的漂移",
+  "main_user_action": "复现 352 条试验，或输入坐标环和平移量以查看分项误差",
+  "core_mechanism": "全局或首点坐标与普通或多部分累加的因子对照，分别以原始坐标和已读入坐标的精确面积为基线",
+  "keywords": [
+    "计算几何",
+    "浮点数",
+    "鞋带公式",
+    "数值误差",
+    "可复现实验"
+  ],
+  "status": "研发及独立复验通过",
+  "version": "V4",
+  "run": "python -B study.py run --out reproduced",
+  "review": "REVIEW.md",
+  "evidence": [
+    "PROTOCOL.md",
+    "results/rows.csv",
+    "results/report.md",
+    "results/v0.txt",
+    "results/example.csv",
+    "test_area.py",
+    "ITERATIONS.md",
+    "results/starting-points.csv"
+  ],
+  "batch_id": "20261201-ece7f16465",
+  "verified_version": "813c4bf783f583c8468708cdae0a93c1df032cb9",
+  "demo": "results/report.md"
+}

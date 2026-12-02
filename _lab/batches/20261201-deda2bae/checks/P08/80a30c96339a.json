@@ -1,0 +1,16 @@
+{
+  "slot": "P08",
+  "stage": "V1",
+  "commit": "80a30c96339a04b9450b4370d83eb8a0c2c1ee07",
+  "tree": "b477e381800164cb0c0ab878d8d1403e338ea30b",
+  "executor": "/root",
+  "working_directory": "playlist-resettle--deda--p08",
+  "command": [
+    "python",
+    "-B",
+    "examples/demo.py"
+  ],
+  "exit_code": 0,
+  "output": "$ scan \nL3 [root-relative] M:\\Music\\现场\\晨雾.wav\n   * 现场/晨雾.wav\nL4 [suffix/2] file:///old/Studio/Blue%20Hour.wav\n   * Studio/Blue Hour.wav\nL6 [suffix/1] lost/合奏.wav\n   ? Studio/合奏.wav\n   ? 现场/合奏.wav\nL7 [suffix/2] \\\\nas\\share\\现场\\晨雾.wav\n   * 现场/晨雾.wav\nL8 [stream] https://example.invalid/live\n$ export \n错误：L6 没有已确定的文件；请检查 show 或补全新库\n$ choose \nL3 [root-relative] M:\\Music\\现场\\晨雾.wav\n   * 现场/晨雾.wav\nL4 [suffix/2] file:///old/Studio/Blue%20Hour.wav\n   * Studio/Blue Hour.wav\nL6 [suffix/1] lost/合奏.wav\n   ? Studio/合奏.wav\n   * 现场/合奏.wav\nL7 [suffix/2] \\\\nas\\share\\现场\\晨雾.wav\n   * 现场/晨雾.wav\nL8 [stream] https://example.invalid/live\n$ export \n已导出 5 条；其中 4 条本地引用已验证\n$ verify \n重开成功，本地引用 4 条\n$ export \n错误：[Errno 17] File exists: '/tmp/tmp6hmfs7j_/搬动后/tmpp3hmn88a' -> '/tmp/tmp6hmfs7j_/搬动后/旅途.m3u8'\n$ export \n错误：候选文件已变化，请重新 scan\nPASS: duplicate occurrence, metadata, decoded PCM, move/reopen, no overwrite, stale plan\n",
+  "timestamp_utc": "2026-12-01T18:40:12.096031+00:00"
+}
