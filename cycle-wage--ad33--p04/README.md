@@ -1,0 +1,70 @@
+# 环均值凭证
+
+给定整数边权有向多重图，本工具找出每走一条边平均代价最低的环，同时给出其他人可以独立核验的最优性证书。例图中，两条平行边走向相同，走便宜的一条再返回只花 −3，两步平均 −3/2。证书覆盖全部九条边，包含通往其他分量以及死路的边。
+
+## 运行
+
+使用 Python 3.10 或以上版本和标准库，实测版本为 3.12.14。无需安装依赖。在项目根目录运行以下命令。
+
+```sh
+python -B solve.py examples/multigraph.json --stats > result.json
+python -B verify.py examples/multigraph.json result.json
+python -B solve.py examples/dag.json
+```
+
+第一条命令将可交付的证书写入 `result.json`，将计时和松弛计数写入标准错误。第二条命令输出 `valid=true`、最优值 `[-3,2]`、环长 2、总权 −3 和逐边核验数 9。输入有错时求解器以 2 退出，检查器收到无效证书或无效图时以 1 退出。两者成功均以 0 退出。无算法实现的一方只需 `graph_io.py`、`verify.py`、输入图和证书即可复核。
+
+- [演示图](examples/multigraph.json)有两个并列最优环。预存的[完整证书](examples/multigraph.cert.json)选择 `out-cheap → return`，另一环 `forward → back` 也达界。
+- [大整数近并列](examples/near-tie.json)和[无环图](examples/dag.json)分别演示精确分数与拓扑证书。[重复 ID 输入](examples/invalid.json)可复现输入错误。
+- 查看[最优证书的核验结果](evidence/demo-check.json)和[求解阶段统计](evidence/demo-stats.json)。
+
+## 输入与输出
+
+UTF-8 JSON 顶层对象有非负整数 `n` 和数组 `edges`。顶点编号从 0 到 `n−1`。每条边有唯一非空字符串 `id`、整数端点 `u` 与 `v`、整数权 `w`。零个顶点、孤立点、自环和重边均可输入。解析器检查字段、重复键、越界、布尔值冒充整数等错误。只读原图，不会重排输入文件。
+
+有环时，`mean=[a,b]` 是既约分数，`cycle` 是按行走次序排列的边 ID，`potential[i]` 是顶点 i 的整数势，`slack` 按边 ID 记录以 b 为单位放大后的约化成本，`min_slack` 是这些成本的最小值。无环时返回 `status="acyclic"` 和顶点排列 `order`。检查器确认每个点恰好一次，且每条边都沿排列向前。
+
+## 一个环怎样证明全图最优
+
+1. 迭代 Kosaraju 分解强连通分量（SCC）。对每个含环分量，任选源点 s。若分量有 r 个点，动态规划第 k 行 `D[k,v]` 存从 s 到 v 恰好走 k 步的最小总权。只设 `D[0,s]=0`，显式跳过不可达状态。
+2. 对每个终点 v，取所有可达 k < r 的 `(D[r,v]−D[k,v])/(r−k)` 的最大值。仅比较第 r 步可达的 v，再对 v 和各分量取最小值。整个过程用整数及约分分数。
+3. 设结果为 a/b，将边权变为 `t(u,v)=b·w−a`。所有环的变换总权非负。把所有点视为通过零权边连到同一虚源，以零初始化势并进行至多 n−1 轮 Bellman–Ford。最短距离 h 满足 `h[v] ≤ h[u]+t(u,v)`。
+4. 检查器独立重算每条边的 `s=t(u,v)+h[u]−h[v] ≥ 0`。沿任一环求和，势差相消，得到 `b·总权 ≥ a·环长`。这证明 a/b 是全局下界。最优环上诸 s 之和为零，每条必为零，因此可以在零成本边上用 DFS 找真实的环。检查器按 ID 回放环，要求首尾闭合、无重复顶点，并验证 `b·总权 = a·环长`。两项证据合起来确定最优值。
+
+分量 i 的点数和内部边数分别为 rᵢ 和 mᵢ。求值需要 O(n+m+Σrᵢmᵢ) 次基本算术操作，最大 DP 表占 O(max rᵢ²) 个条目。势计算最坏 O(nm)，紧边搜索 O(n+m)。核验只需 O(n+m) 次基本操作及 O(n+m) 辅助空间。大整数运算的单次开销随位数增长。计数项 `dp_scans` 和 `bf_scans` 表示两阶段检查的边数，`*_updates` 表示成功写入更低有限值或首次可达的次数。
+
+## 实验与验收
+
+```sh
+python -B experiments/v0.py
+python -B -m unittest discover -s tests -v
+python -B experiments/challenges.py
+python -B experiments/study.py --output replay
+```
+
+末条命令将完整原始表写入 `replay/`。在空输出目录运行即可复算。[原始逐图 CSV（gzip）](evidence/study/raw.csv.gz)每行保存输入有序边（ID、起点、终点、权）、图族、样本号、环边序列、求解值、枚举值、简单环数量、两种权变换后的求解值、分阶段计时和松弛次数。空值表示无环。新运行的耗时随机器负载变化。
+
+| 样本 | 数量 | 实际比对 |
+| --- | ---: | --- |
+| 三点图九个有序点对各选缺边、−1 或 2，含自环 | 19,683 | 穷尽三态空间；均值和无环状态逐图与枚举一致 |
+| n=1…7，每个 n 的 100 个随机多重图，权在 [−30,30] | 700 | 每条平行边独立参与简单环枚举，逐图一致 |
+| 固定例图和空图 | 5 | 含负权 DAG、跨分量负边、并列环、近并列大整数及取环反例 |
+| 强连通稀疏图，32、64、128、256 点，m=4n | 4 图 × 3 次 | 各次重新求解和核验，登记计时与松弛计数 |
+
+独立基线从环的最小编号顶点开始深搜，只访问较大的未访问顶点，沿不同边分别计数。20,388 个小图中有 20,149 个有环，239 个无环，枚举差异数为零。每图都另跑 `w↦w+13` 和 `w↦3w−7`，均值相应变换且证书均被接受。随机种子和三类样本的求值、构证、验算、枚举中位耗时见[汇总](evidence/study/summary.json)。
+
+对 256 点、1,024 边的固定稀疏图，最优均值为 −89。三次运行的中位耗时约为求值 85.25 ms、构证 0.59 ms、验算 0.23 ms。每次均做 262,144 次 DP 边扫描和 3,072 次势松弛边扫描。规模实验只测这四张图，无全枚举基线；三点穷尽仅覆盖所列三态，不含重边。小图随机样本中独立枚举的中位耗时约 5.84 微秒，完整的求值和构证成本更高。[规模实验原始值](evidence/study/scale.csv)
+
+### 反例与篡改
+
+- 图中目标 g 有 `D[8,g]=9` 和 `D[6,g]=7`，确实给出比值 1。然而全图没有两边环，按差值 8−6 强取长度 2 会失败。紧边 DFS 找到三边环 `s-a, a-b, b-s`，均值为 1。[改权反例](examples/backpointer.json)
+- 另一图的竞争均值为 18014398509481985 和 36028797018963969/2，后者小 1/2。它们转成 binary64 均为 `0x1.0000000000000p+54`。整数域内的分数比较和核验给出两边环。[近并列输入](examples/near-tie.json)
+- 检查器拒绝 16 份故意篡改的证书，包括将便宜的平行边换成较贵者、删掉仅入汇点的边、改动势造成负约化成本、合法下界配错误上界、假拓扑序等。测试同时接受另一条并列最优环及整体加常数的势。[各次篡改与错误信息](evidence/challenges.json) · [单元与命令行测试记录](evidence/tests.txt)
+
+## 研究依据、参照差距与许可
+
+- Karp 的技术报告给出定长游走的极小极大公式和强连通分量处理法。本项目采用同一求值方法，并将全图可交换证书作为输出。[Karp, A Characterization of the Minimum Cycle Mean in a Digraph](https://www2.eecs.berkeley.edu/Pubs/TechRpts/1977/Archive/ERL-m-77-47.pdf)
+- LEMON 的 `findCycleMean()` 与 `findCycle()` 分开求值和找环。这里使用 Python 整数、等号边搜索与独立检查器。尚未与 LEMON C++ 做同机性能竞测。[LEMON 1.3.1，karp_mmc.h](https://sources.debian.org/src/liblemon/1.3.1%2Bdfsg-2/lemon/karp_mmc.h)
+- Chaturvedi 与 McConnell 的图 1 展示将最优化下标差直接当作可提取环长的问题。随附反例沿用该图拓扑，重新选择权值；附有实际定长代价及等号环。其论文还提出了沿 DP 路径识别最优环的方法，本项目选用全图对偶势核验。[A Note On Finding Minimum Mean Cycle](https://www.cs.colostate.edu/~rmm/minCycleMean.pdf)
+
+项目源码与自制示例使用 [MIT 许可证](LICENSE)。外部参考资料保留各自版权。运行仅用 Python 标准库，无第三方图算法依赖。

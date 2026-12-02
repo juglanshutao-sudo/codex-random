@@ -1,0 +1,32 @@
+{
+  "status": "optimal",
+  "mean": [
+    -3,
+    2
+  ],
+  "cycle": [
+    "out-cheap",
+    "return"
+  ],
+  "potential": [
+    -15,
+    -24,
+    -35,
+    -34,
+    0,
+    -37,
+    0
+  ],
+  "slack": {
+    "out-cheap": 0,
+    "out-costly": 2,
+    "return": 0,
+    "one-way": 0,
+    "loop": 3,
+    "forward": 0,
+    "back": 0,
+    "inlet": 0,
+    "sink": 0
+  },
+  "min_slack": 0
+}
