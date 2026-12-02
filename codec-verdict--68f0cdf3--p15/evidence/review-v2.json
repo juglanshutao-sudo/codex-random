@@ -1,0 +1,133 @@
+{
+  "repeat_ff": {
+    "bytes": 80,
+    "status": "review",
+    "reason": "字节分布信息量过低",
+    "group": {
+      "encodings": [
+        "cp1251"
+      ],
+      "score_profile": "ru/cp1251",
+      "bits_per_byte": 6.23319,
+      "preview": "яяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяя"
+    },
+    "risks": [
+      {
+        "kind": "low_information",
+        "start": 0,
+        "end": 80,
+        "distinct_bytes": 1,
+        "entropy_bits": 0.0
+      }
+    ]
+  },
+  "cp1251_koi8r": {
+    "bytes": 280,
+    "status": "review",
+    "reason": "局部译文与整篇候选分歧",
+    "group": {
+      "encodings": [
+        "cp1251"
+      ],
+      "score_profile": "ru/cp1251",
+      "bits_per_byte": 6.76118,
+      "preview": "Записи журнала аудита отсутствуют. Записи журнала аудита отсутствуют. Записи журнала аудита отсутств"
+    },
+    "risks": [
+      {
+        "kind": "segment_conflict",
+        "start": 168,
+        "end": 217,
+        "encodings": [
+          "koi8-r"
+        ],
+        "score_profile": "ru/koi8-r",
+        "bits_per_byte": 4.76812,
+        "preview": "РБСЧР. Записи журнала аудита отсутствуют. Записи ",
+        "global_preview": "твуют. ъБРЙУЙ ЦХТОБМБ БХДЙФБ ПФУХФУФЧХАФ. ъБРЙУЙ ",
+        "global_profile": "ru/cp1251",
+        "global_bits_per_byte": 10.62351,
+        "gain_bits_per_byte": 5.85539,
+        "runner_margin": 5.85539
+      },
+      {
+        "kind": "segment_conflict",
+        "start": 190,
+        "end": 245,
+        "encodings": [
+          "koi8-r"
+        ],
+        "score_profile": "ru/koi8-r",
+        "bits_per_byte": 3.87521,
+        "preview": "аудита отсутствуют. Записи журнала аудита отсутствуют. ",
+        "global_preview": "БХДЙФБ ПФУХФУФЧХАФ. ъБРЙУЙ ЦХТОБМБ БХДЙФБ ПФУХФУФЧХАФ. ",
+        "global_profile": "ru/cp1251",
+        "global_bits_per_byte": 11.33365,
+        "gain_bits_per_byte": 7.45844,
+        "runner_margin": 7.45844
+      },
+      {
+        "kind": "segment_conflict",
+        "start": 217,
+        "end": 267,
+        "encodings": [
+          "koi8-r"
+        ],
+        "score_profile": "ru/koi8-r",
+        "bits_per_byte": 3.92298,
+        "preview": "журнала аудита отсутствуют. Записи журнала аудита ",
+        "global_preview": "ЦХТОБМБ БХДЙФБ ПФУХФУФЧХАФ. ъБРЙУЙ ЦХТОБМБ БХДЙФБ ",
+        "global_profile": "ru/cp1251",
+        "global_bits_per_byte": 11.34984,
+        "gain_bits_per_byte": 7.42686,
+        "runner_margin": 7.42686
+      },
+      {
+        "kind": "segment_conflict",
+        "start": 232,
+        "end": 280,
+        "encodings": [
+          "koi8-r"
+        ],
+        "score_profile": "ru/koi8-r",
+        "bits_per_byte": 3.88325,
+        "preview": "отсутствуют. Записи журнала аудита отсутствуют. ",
+        "global_preview": "ПФУХФУФЧХАФ. ъБРЙУЙ ЦХТОБМБ БХДЙФБ ПФУХФУФЧХАФ. ",
+        "global_profile": "ru/cp1251",
+        "global_bits_per_byte": 11.33142,
+        "gain_bits_per_byte": 7.44818,
+        "runner_margin": 7.44818
+      },
+      {
+        "kind": "segment_conflict",
+        "start": 245,
+        "end": 280,
+        "encodings": [
+          "koi8-r"
+        ],
+        "score_profile": "ru/koi8-r",
+        "bits_per_byte": 3.90213,
+        "preview": "Записи журнала аудита отсутствуют. ",
+        "global_preview": "ъБРЙУЙ ЦХТОБМБ БХДЙФБ ПФУХФУФЧХАФ. ",
+        "global_profile": "ru/cp1251",
+        "global_bits_per_byte": 11.26077,
+        "gain_bits_per_byte": 7.35865,
+        "runner_margin": 7.35865
+      }
+    ]
+  },
+  "same_utf8_multilingual": {
+    "bytes": 576,
+    "status": "review",
+    "reason": "最佳候选也超出模型熟悉范围",
+    "group": {
+      "encodings": [
+        "utf-8"
+      ],
+      "score_profile": "ja/utf-8",
+      "bits_per_byte": 7.66108,
+      "preview": "Записи журнала аудита отсутствуют. Записи журнала аудита отсутствуют. Записи журнала аудита отсутств"
+    },
+    "risks": []
+  }
+}
