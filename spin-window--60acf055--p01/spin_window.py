@@ -5,7 +5,6 @@ import gzip
 import io
 import json
 import math
-import sys
 from contextlib import ExitStack
 from itertools import product
 from pathlib import Path
@@ -105,8 +104,71 @@ def validate(settings):
         raise ValueError("epsilon must be between zero and one")
 
 
-def settle(last_outside, horizon):
-    return None if last_outside == horizon else last_outside + 1
+class InfiniteTemperatureBand:
+    """Exact integer tests using hypercube shells about any fixed starting state.
+
+    path_counts[d] counts paths to one particular vertex at Hamming distance d.
+    All vertices in a shell have equal probability.
+    """
+
+    def __init__(self, ring, initial_state, kernel, epsilon):
+        n = ring.length
+        self.n = n
+        self.holds = n if kernel == "heatbath" else 0
+        self.branches = n + self.holds
+        self.shell_sizes = [math.comb(n, d) for d in range(n+1)]
+        self.path_counts = [1] + [0]*n
+        self.den = 1
+        self.e_num = ring.bonds[initial_state]
+        self.m_num = 2*initial_state.bit_count()-n
+        self.eps_num, self.eps_den = epsilon.as_integer_ratio()
+
+    def labels(self):
+        states = 1 << self.n
+        tv_num = sum(size*abs(count*states-self.den)
+                     for size, count in zip(self.shell_sizes, self.path_counts))
+        unit_den = self.n*self.den
+        exact = ((abs(self.e_num), unit_den), (abs(self.m_num), unit_den),
+                 (tv_num, 2*states*self.den))
+        return tuple("out" if num*self.eps_den > den*self.eps_num else "in"
+                     for num, den in exact)
+
+    def advance(self):
+        n = self.n
+        counts = [0, *self.path_counts, 0]
+        self.path_counts = [d*counts[d] + self.holds*counts[d+1] + (n-d)*counts[d+2]
+                            for d in range(n+1)]
+        self.den *= self.branches
+        self.e_num *= self.branches-4
+        self.m_num *= self.branches-2
+
+
+def classify_float(value, epsilon, n, step):
+    # Numerical screening allowance, deliberately exposed, not an interval proof.
+    guard = 64*(n+1)*(step+1)*math.ulp(1.0)
+    if value > epsilon + guard:
+        return "out"
+    if value < epsilon - guard:
+        return "in"
+    return "near"
+
+
+def window_label(bounds, horizon):
+    lo, hi = bounds
+    if lo == hi:
+        return "" if lo > horizon else str(lo)
+    upper = ">T" if hi > horizon else str(hi)
+    return f"uncertain[{lo},{upper}]"
+
+
+def window_order(energy, magnetization, horizon):
+    if energy[1] < magnetization[0]:
+        return "energy_first"
+    if magnetization[1] < energy[0]:
+        return "magnetization_first"
+    if energy == magnetization and energy[0] == energy[1] <= horizon:
+        return "tie"
+    return "undetermined"
 
 
 def compressed_writer(stack, path):
@@ -122,11 +184,11 @@ def execute(settings, out, trace_states=False):
     # Refuse replacement so an edited input or existing results cannot be lost.
     out.mkdir(parents=True, exist_ok=False)
     (out/"settings.json").write_text(json.dumps(settings, indent=2, ensure_ascii=False)+"\n")
-    print(f"Horizon {steps} proposals | epsilon {eps:g} | >T = right censored")
+    print(f"Horizon {steps} proposals | epsilon {eps} | >T = right censored")
     print(" L  betaJ initial       kernel        E       M      TV")
     with ExitStack() as stack:
         raw = compressed_writer(stack, out/"curves.csv.gz")
-        raw.writerow((*KEYS, "step", *READINGS))
+        raw.writerow((*KEYS, "step", *READINGS, "energy_band", "magnetization_band", "tv_band"))
         snapshot = compressed_writer(stack, out/"states.csv.gz")
         snapshot.writerow((*KEYS, "step", "bits", "probability", "equilibrium"))
         summary = csv.writer(stack.enter_context((out/"summary.csv").open("w", newline="")))
@@ -140,32 +202,36 @@ def execute(settings, out, trace_states=False):
                 for initial in settings["initials"]:
                     label = (n, beta, initial, kernel)
                     prob = [0.0]*len(rows)
-                    prob[int(initial_bits(initial, n), 2)] = 1
-                    outside = [-1]*3
+                    source = int(initial_bits(initial, n), 2)
+                    prob[source] = 1
+                    exact = InfiniteTemperatureBand(ring, source, kernel, eps) if beta == 0 else None
+                    certain_out = [-1]*3
+                    possible_out = [-1]*3
                     max_drift = 0.0
                     for step in range(steps+1):
                         e, m, eb, mb, tv, drift = ring.observe(prob)
-                        raw.writerow((*label, step, e, m, eb, mb, tv, drift))
+                        bands = (exact.labels() if exact else
+                                 tuple(classify_float(v, eps, n, step) for v in (eb, mb, tv)))
+                        raw.writerow((*label, step, e, m, eb, mb, tv, drift, *bands))
                         max_drift = max(max_drift, drift)
-                        for j, value in enumerate((eb, mb, tv)):
-                            if value > eps:
-                                outside[j] = step
+                        for j, band in enumerate(bands):
+                            if band == "out":
+                                certain_out[j] = step
+                            if band != "in":
+                                possible_out[j] = step
                         if step == steps or trace_states:
                             snapshot.writerows((*label, step, format(s, f"0{n}b"), p, ring.pi[s])
                                                for s, p in enumerate(prob))
                         if step < steps:
                             prob = advance(prob, rows)
-                    times = [settle(t, steps) for t in outside]
-                    et, mt, _ = times
-                    if et == mt:
-                        order = "undetermined" if et is None else "tie"
-                    elif mt is None or (et is not None and et < mt):
-                        order = "energy_first"
-                    else:
-                        order = "magnetization_first"
+                            if exact:
+                                exact.advance()
+                    bounds = [(a+1, b+1) for a, b in zip(certain_out, possible_out)]
+                    times = [window_label(pair, steps) for pair in bounds]
+                    order = window_order(bounds[0], bounds[1], steps)
                     summary.writerow((*label, steps, eps, ring.eq_energy, *times, order,
                                       eb, mb, tv, max_drift))
-                    times_text = [" >T" if t is None else str(t) for t in times]
+                    times_text = [t or ">T" for t in times]
                     print(f"{n:2}  {beta:5g} {initial:13} {kernel:11} "
                           + " ".join(f"{x:>6}" for x in times_text))
 

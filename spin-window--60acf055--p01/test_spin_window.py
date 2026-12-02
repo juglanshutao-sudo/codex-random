@@ -1,5 +1,8 @@
 import csv
 import gzip
+import io
+from fractions import Fraction
+from analytic_check import verify
 import math
 import subprocess
 import sys
@@ -7,7 +10,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from spin_window import KERNELS, Ring, advance, settle
+from spin_window import (KERNELS, Ring, InfiniteTemperatureBand, advance,
+                         window_label, window_order, classify_float)
 
 
 class RingTest(unittest.TestCase):
@@ -53,9 +57,70 @@ class RingTest(unittest.TestCase):
                 p = advance(p, rows)
 
     def test_window_boundaries(self):
-        self.assertEqual(settle(-1, 0), 0)
-        self.assertEqual(settle(9, 10), 10)
-        self.assertIsNone(settle(10, 10))
+        self.assertEqual(window_label((0, 0), 0), "0")
+        self.assertEqual(window_label((10, 10), 10), "10")
+        self.assertEqual(window_label((11, 11), 10), "")
+        self.assertEqual(window_label((4, 11), 10), "uncertain[4,>T]")
+        self.assertEqual(window_order((4, 7), (6, 6), 10), "undetermined")
+        self.assertEqual(classify_float(0.5+2e-16, 0.5, 5, 30), "near")
+
+    def test_zero_beta_equality_with_full_fraction_oracle(self):
+        n = 5
+        ring = Ring(n, 0)
+        for kernel in KERNELS:
+            for eps in (0.5, math.nextafter(0.5, 0), math.nextafter(0.5, 1)):
+                source = 31
+                p = [Fraction(int(s == source)) for s in range(2**n)]
+                exact = InfiniteTemperatureBand(ring, source, kernel, eps)
+                tv_labels = []
+                for t in range(61):
+                    ref = (abs(sum(v*e/n for v, e in zip(p, ring.bonds))),
+                           abs(sum(v*(2*s.bit_count()-n)/n for s, v in enumerate(p))),
+                           sum(abs(v-Fraction(1, 2**n)) for v in p)/2)
+                    labels = tuple("out" if v > eps else "in" for v in ref)
+                    self.assertEqual(exact.labels(), labels)
+                    tv_labels.append(labels[-1])
+                    # Enumerate paths for every vertex, independently of Hamming shells.
+                    next_p = [sum(p[s ^ (1<<j)] for j in range(n))/n for s in range(2**n)]
+                    p = [(v+w)/2 for v, w in zip(p, next_p)] if kernel == "heatbath" else next_p
+                    exact.advance()
+                if kernel == "metropolis":
+                    last_out = max(i for i, v in enumerate(tv_labels) if v == "out")
+                    self.assertEqual(last_out, 60 if eps < 0.5 else 3)
+
+    def test_positive_temperature_boundary_is_reported(self):
+        ring = Ring(5, 0.45)
+        epsilon = 1-ring.pi[31]
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)/"case"
+            subprocess.run([sys.executable, "-B", str(Path(__file__).with_name("spin_window.py")),
+                            "-L", "5", "--beta-j", ".45", "--steps", "0", "--epsilon",
+                            str(epsilon), "--out", str(path)], capture_output=True, check=True)
+            with (path/"summary.csv").open() as source:
+                for row in csv.DictReader(source):
+                    self.assertEqual(row["tv_t"], "uncertain[0,>T]")
+            with gzip.open(path/"curves.csv.gz", "rt") as source:
+                self.assertTrue(all(row["tv_band"] == "near" for row in csv.DictReader(source)))
+
+    def test_independent_correlation_audit_detects_corrupted_energy(self):
+        script = Path(__file__).with_name("spin_window.py")
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)/"case"
+            subprocess.run([sys.executable, "-B", str(script), "-L", "5", "--beta-j", ".45",
+                            "--initial", "10110", "--steps", "12", "--out", str(path)],
+                           capture_output=True, check=True)
+            verify(path, io.StringIO())
+            curve = path/"curves.csv.gz"
+            with gzip.open(curve, "rt") as f:
+                reader = csv.DictReader(f)
+                names, rows = reader.fieldnames, list(reader)
+            rows[-1]["energy"] = str(float(rows[-1]["energy"]) + 0.001)
+            with gzip.open(curve, "wt") as f:
+                writer = csv.DictWriter(f, names)
+                writer.writeheader()
+                writer.writerows(rows)
+            with self.assertRaisesRegex(ValueError, "discrepancies"):
+                verify(path, io.StringIO())
 
     def test_cli_full_distribution_and_input_preservation(self):
         script = Path(__file__).with_name("spin_window.py")
