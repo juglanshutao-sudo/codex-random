@@ -1,0 +1,108 @@
+{
+  "source_blob": "03175963dc492883ba451b2844653710020130c3",
+  "observed": "key-down durations (ms); no key-up gaps supplied",
+  "train_records": 356,
+  "holdout_records": 94,
+  "correct": {
+    "trained": 91,
+    "fixed": 92
+  },
+  "errors": [
+    {
+      "model": "trained",
+      "row": 60,
+      "expected": "B",
+      "guess": "C"
+    },
+    {
+      "model": "fixed",
+      "row": 60,
+      "expected": "B",
+      "guess": "C"
+    },
+    {
+      "model": "trained",
+      "row": 428,
+      "expected": "J",
+      "guess": "F"
+    },
+    {
+      "model": "trained",
+      "row": 433,
+      "expected": "J",
+      "guess": "F"
+    },
+    {
+      "model": "fixed",
+      "row": 433,
+      "expected": "J",
+      "guess": "F"
+    }
+  ],
+  "fixed_unit_ms": 156.08049209456811,
+  "classes": {
+    "dot": {
+      "mu": 5.01364624748726,
+      "sigma": 0.27689918720533746,
+      "n": 714
+    },
+    "dash": {
+      "mu": 6.213890275397471,
+      "sigma": 0.27339696475613934,
+      "n": 404
+    }
+  },
+  "observed_example": {
+    "source_row": 81,
+    "label": "C",
+    "choices": [
+      {
+        "text": "C",
+        "log_likelihood": -21.345263803809637,
+        "share": 0.9845637324652374
+      },
+      {
+        "text": "F",
+        "log_likelihood": -25.520578360329104,
+        "share": 0.015133095120749684
+      },
+      {
+        "text": "B",
+        "log_likelihood": -29.44616948137982,
+        "share": 0.0002985830842403353
+      },
+      {
+        "text": "H",
+        "log_likelihood": -33.621484037899286,
+        "share": 4.58932831492993e-06
+      },
+      {
+        "text": "J",
+        "log_likelihood": -48.5838728867254,
+        "share": 1.4576934910749438e-12
+      }
+    ],
+    "presses": [
+      {
+        "index": 0,
+        "ms": 358.121,
+        "class": "dash"
+      },
+      {
+        "index": 1,
+        "ms": 142.844,
+        "class": "dot"
+      },
+      {
+        "index": 2,
+        "ms": 459.678,
+        "class": "dash"
+      },
+      {
+        "index": 3,
+        "ms": 124.999,
+        "class": "dot"
+      }
+    ]
+  }
+}
