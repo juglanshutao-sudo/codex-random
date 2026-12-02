@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>看不见的谐波 · 三探头圆度实验</title><link rel="stylesheet" href="style.css"><script src="lab.js" defer></script></head>
+<body><main>
+<header><div class="mast"><span class="icon" aria-hidden="true">◎</span> 圆度测量研究 <span class="en">ROUNDNESS METROLOGY</span></div><a href="../evidence/experiment.png">留出实验图 ↗</a></header>
+<section class="title"><div><h1>看不见的谐波</h1><p>改变探头位置，观察工件的几何误差在哪些阶次消失。</p></div><span class="method">三探头误差分离<br><span>3-PROBE METHOD</span></span></section>
+<section class="presets" aria-label="探头布局"><strong>探头布局</strong><div id="presets"><button data-a="120" data-b="240" aria-pressed="true">等距三角</button><button data-a="119" data-b="240">近盲布局</button><button data-a="110" data-b="245">偏置布局</button><button data-a="60" data-b="200">频带选角</button></div></section>
+<div class="workbench">
+<section class="plate"><div class="plate-head"><h2>探头与工件</h2><span class="tag">俯视图</span></div><canvas id="polar" role="img" aria-label="三探头角位置与合成真值轮廓"></canvas><div class="legend"><i></i>合成真值轮廓 <span>径向偏差放大显示</span></div></section>
+<section class="lab"><div class="plate-head"><h2>频阶增益</h2><span class="tag">|Hₖ|</span></div><div class="spectrum" id="spectrum" aria-label="点击频阶选择观测"></div><div class="spectrum-axis">阶次 k <span>1 至 12 次 / 转</span></div>
+<div class="metrics" aria-live="polite"><div><small>当前增益</small><b id="gain"></b></div><div><small>逆增益 1 / |Hₖ|</small><b id="inverse"></b></div><div><small>估计振幅 <em>µm</em></small><b id="amp"></b></div></div>
+<div class="finding"><strong id="verdict"></strong><p id="reason"></p></div></section>
+</div>
+<section class="adjust"><h2>调节实验</h2><div class="ranges">
+<label>探头 B <output for="a" id="ao"></output><input id="a" type="range" min="30" max="150" value="120"></label>
+<label>探头 C <output for="b" id="bo"></output><input id="b" type="range" min="190" max="320" value="240"></label>
+<label>谐波阶次 <output for="k" id="ko"></output><input id="k" type="range" min="1" max="12" value="2"></label>
+<label>探头噪声 σ <output for="noise" id="no"></output><input id="noise" type="range" min="0" max="0.20" step="0.01" value=".06"></label>
+</div></section>
+<details><summary>读数与计算约定</summary><p>探头 A 固定为 0°。每转同步采样 256 点，工件含单个峰值 1 µm、初相 0.4 rad 的谐波。每个探头同时感受两个方向的主轴平移，三个通道叠加固定种子的独立高斯噪声。切换布局时使用同一噪声序列。</p><p>单位长度权向量与两个平移方向正交。增益小于 10⁻¹⁰ 视为零，低于 0.08 时拒绝反演。图中增益、逆增益均无量纲。浏览器固定用自己的伪随机序列；完整留出研究及矩阵条件数可通过项目中的 Python 命令复验。</p></details>
+<footer>合成实验 · 位移单位 µm <span>每转 256 点同步采样</span></footer></main></body></html>
