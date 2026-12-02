@@ -187,7 +187,7 @@
       "/root/p12": "reviews/P11-review.md"
     },
     "exploratory": false,
-    "demand": false,
+    "demand": true,
     "evidence": [
       "evidence/meteorology-options.json",
       "REVIEW.md"
@@ -250,21 +250,18 @@
     "code_commit": "2d1d8bf18c9168aee97f78426cd657c15299cc2e",
     "code_sha256": {
       "app.js": "f7e7694614d24bc600d803b235a2884e588b3dbb6664f267c636a88d8b40691c",
-      "browser_check.py": "e56de3a792aede04598c41be201344d98e5dcca508c2f80b563a058c416e02eb",
       "cut.js": "a2a533d24a052b46aa5775ae410771c3b8e5ca304b9adefe71e974f410d98c95",
       "index.html": "a67f46e226ff05248aaf8e2bd692c7aa48a83356bf6dd76d14794e6942382e92",
       "marks.js": "7f587bdebdc53010fe03f0faf948c631da27069c7903cff0ce7d6f5b619dd605",
       "planner.js": "8327be94cebd2dfbf8f06a975a51beffaf8387146888bc617d0c907b312a395c",
       "proof.js": "677a6b1aa0ccf99a95885f2c52c120da45d66198727b59c6dfc514484ac1dca5",
-      "proof_check.py": "ed7c1b102559bb273b4b22e4c7c7ce80948d8b47c91a5c4e1cba184783444506",
-      "style.css": "95dccd45b09348adb71e32fa2423e467b392576eab3c0deea8b50fbbf981a5b6",
-      "test.js": "e4ba354df41f2220d03a507a6b715e75e7ff1d9bb947dbb21b1ccd5e80e424a7"
+      "style.css": "95dccd45b09348adb71e32fa2423e467b392576eab3c0deea8b50fbbf981a5b6"
     },
     "reviewers": {
       "/root/p16": "reviews/P15-review.md"
     },
     "exploratory": false,
-    "demand": false,
+    "demand": true,
     "evidence": [
       "index.html",
       "REVIEW.md"
@@ -273,6 +270,10 @@
   "P16": {
     "code_commit": "64b40df2febb217d7fd065cf6d640cadbc175abe",
     "code_sha256": {
+      "data/annotations.csv": "21a9cd879a9c9e8cefbdbcdb298c75b128cf31e8e9d388807b8448e47999fbc7",
+      "data/provenance.csv": "d2dcd951f0e826e70932c7cdf5f0cf0a41add85556dbb09be05e7e8ab9c418d2",
+      "data/samples.csv": "1b186642ff204d37e8d84fc7915f6aa54a7ddeb4ef6781566fd89b82cbd5e8ed",
+      "model.json": "8d8c62467c0e41fde1324a68de4d55b9ac7ac0afe6084888859c42cc607ed387",
       "motif.py": "3780d14265c7996a779c9813f62e875dda73b800dd252bfc84472983f157b387",
       "phase.py": "a05989468892c98f37326b6b79a320f48e10afa4ae0427c0e7cb2b9ba7480278",
       "run.py": "a5cfbe53913e9c7d9b50b0106727e71d681a3bbd389c473a4397d0840251b8ac",

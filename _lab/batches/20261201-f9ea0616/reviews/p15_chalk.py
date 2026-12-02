@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 import fitz
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 # None selects the browser installed by Playwright.
 chromium = os.environ.get("CHROMIUM") or shutil.which("chromium") or shutil.which("google-chrome")
@@ -59,7 +59,10 @@ with tempfile.TemporaryDirectory() as tmp:
         saved=d/'saved.json';dl.value.save_as(saved)
         assert json.loads(saved.read_text())['chalkStarts']==[0,6180,2880,9000]
         pg.select_option('#example','manila'); pg.locator('#file').set_input_files(saved)
-        assert pg.locator('#audit').is_checked() and '60 mm' in pg.locator('#markIssues').inner_text()
+        expect(pg.locator('#marks')).to_have_value('0 6180 2880 9000')
+        expect(pg.locator('#audit')).to_be_checked()
+        expect(pg.locator('#markIssues')).to_contain_text('+60 mm')
+        expect(pg.locator('#markIssues')).to_contain_text('-60 mm')
         assert pg.evaluate('document.documentElement.scrollWidth <= innerWidth')
         pdf=d/'mobile-job.pdf';pg.pdf(path=pdf,print_background=True,prefer_css_page_size=True)
         with fitz.open(pdf) as doc: lines=' '.join(p.get_text() for p in doc)

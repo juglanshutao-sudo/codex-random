@@ -16,7 +16,7 @@ def git(*args):
     return subprocess.check_output(["git", "-C", str(ROOT), *args])
 
 
-def validate(records, receipts):
+def validate(records, receipts, runs):
     by_slot = {r["slot"]: r for r in records}
     slots = {f"P{i:02}" for i in range(1, 17)}
     if set(by_slot) != slots or len(records) != 16:
@@ -24,8 +24,8 @@ def validate(records, receipts):
     for key in ("owner", "project_path", "project_id", "claim_sequence"):
         if len({r[key] for r in records}) != 16:
             raise ValueError(f"duplicate registration field {key}")
-    if set(receipts) != slots:
-        raise ValueError("expected one release receipt per slot")
+    if set(receipts) != slots or set(runs) != slots:
+        raise ValueError("expected one release receipt and one test record per slot")
     counts = {"verified": 0, "exploratory": 0, "demand": 0}
     for slot, row in sorted(receipts.items()):
         claim = by_slot[slot]
@@ -33,6 +33,13 @@ def validate(records, receipts):
         meta = json.loads((directory / "project.json").read_text())
         if meta["project_id"] != claim["project_id"] or meta["category"] != claim["category"]:
             raise ValueError(f"{slot}: identity or category mismatch")
+        if meta["version"] != "V3" or meta["status"] != "已通过独立复验":
+            raise ValueError(f"{slot}: unexpected release status")
+        run = runs[slot]
+        if run["project"] != claim["project_path"] or not run["passed"] or not run["commands"]:
+            raise ValueError(f"{slot}: absent or failed integration tests")
+        if any(not c["command"] or c["exit"] != 0 for c in run["commands"]):
+            raise ValueError(f"{slot}: failed integration command")
         reviewers = row["reviewers"]
         minimum = 3 if row["exploratory"] else 1
         if len(reviewers) < minimum or claim["owner"] in reviewers:
@@ -49,9 +56,10 @@ def validate(records, receipts):
             path = (directory / relative).resolve()
             if not path.is_relative_to(directory) or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
                 raise ValueError(f"{slot}: evidence no longer matches {relative}")
-            blob = git("show", f"{row['code_commit']}:{path.relative_to(ROOT)}")
-            if hashlib.sha256(blob).hexdigest() != digest:
-                raise ValueError(f"{slot}: incorrect Git receipt for {relative}")
+            for commit in {row["code_commit"], run["checkout"]}:
+                blob = git("show", f"{commit}:{path.relative_to(ROOT)}")
+                if hashlib.sha256(blob).hexdigest() != digest:
+                    raise ValueError(f"{slot}: incorrect Git receipt for {relative} at {commit}")
         if not row["evidence"] or not row["code_sha256"]:
             raise ValueError(f"{slot}: empty evidence")
         counts["verified"] += 1
@@ -65,4 +73,5 @@ def validate(records, receipts):
 if __name__ == "__main__":
     claims = json.loads((HERE / "claims.json").read_text())
     receipts = json.loads((HERE / "receipts.json").read_text())
-    print(json.dumps(validate(claims, receipts), indent=2))
+    runs = json.loads((HERE / "validation.json").read_text())
+    print(json.dumps(validate(claims, receipts, runs), indent=2))

@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 # None selects the browser installed by Playwright.
 chromium = os.environ.get("CHROMIUM") or shutil.which("chromium") or shutil.which("google-chrome")
@@ -36,8 +36,8 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
     f=Path(tmp)/'job.json';dl.value.save_as(f)
     pg.select_option('#example','manila')
     pg.locator('#file').set_input_files(f)
-    assert pg.get_by_text('Fits this roll',exact=True).is_visible()
-    assert pg.locator('[name=roll]').input_value() == '11600'
+    expect(pg.locator('[name=roll]')).to_have_value('11600')
+    expect(pg.get_by_text('Fits this roll',exact=True)).to_be_visible()
     with pg.expect_download() as dl: pg.locator('#svg').click()
     svg=Path(tmp)/'job.svg';dl.value.save_as(svg);assert ET.parse(svg).getroot().tag.endswith('svg')
     pdf=Path(tmp)/'ticket.pdf';pg.pdf(path=pdf,print_background=True,prefer_css_page_size=True)

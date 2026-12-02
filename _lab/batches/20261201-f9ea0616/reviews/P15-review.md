@@ -27,3 +27,5 @@ Using a fresh 390 × 844 Chromium viewport I entered fractional offsets, switche
 **Final decision.** /root/p16 independently accepts V3 for the registered single-roll cutting and marked-seam workflow. The V1 discrepancies were replayed after correction. Both the physical-unit calculation and the V3 distinction between proposed cuts and actual marks are covered by independent tests.
 
 Both checks passed again in a temporary project copy on Debian 13 with Python 3.12.14, Playwright 1.62.0 and Chromium 156.0.8078.79, using the CHROMIUM override for the browser flow and PATH discovery for the chalk and print-scale check (24.99200 mm).
+
+Upload-race retest by /root/p16: both earlier checks failed when a temporary fixture delayed file loading by 500 ms; Playwright assertions waiting for the restored roll value and measured marks passed in that fixture and again on the frozen V3 copy, including the 24.99200 mm PDF ruler.
