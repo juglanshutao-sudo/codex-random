@@ -1,0 +1,410 @@
+{
+  "bag": {
+    "A": 4,
+    "B": 3,
+    "C": 2,
+    "D": 1
+  },
+  "slots": 2,
+  "threshold": 2,
+  "distinct_orders": 12600,
+  "outcomes": [
+    {
+      "algorithm": "Misra-Gries",
+      "policy": "certified",
+      "tp": [],
+      "fp": [],
+      "fn": [
+        "A",
+        "B"
+      ],
+      "count": 11258,
+      "replay": {
+        "events": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "B",
+          "B",
+          "B",
+          "C",
+          "C",
+          "D"
+        ],
+        "slots": 2,
+        "threshold": 2
+      }
+    },
+    {
+      "algorithm": "Misra-Gries",
+      "policy": "certified",
+      "tp": [
+        "A"
+      ],
+      "fp": [],
+      "fn": [
+        "B"
+      ],
+      "count": 1342,
+      "replay": {
+        "events": [
+          "A",
+          "B",
+          "B",
+          "B",
+          "C",
+          "C",
+          "D",
+          "A",
+          "A",
+          "A"
+        ],
+        "slots": 2,
+        "threshold": 2
+      }
+    },
+    {
+      "algorithm": "Misra-Gries",
+      "policy": "possible",
+      "tp": [
+        "A"
+      ],
+      "fp": [],
+      "fn": [
+        "B"
+      ],
+      "count": 8760,
+      "replay": {
+        "events": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "B",
+          "B",
+          "B",
+          "C",
+          "C",
+          "D"
+        ],
+        "slots": 2,
+        "threshold": 2
+      }
+    },
+    {
+      "algorithm": "Misra-Gries",
+      "policy": "possible",
+      "tp": [
+        "A",
+        "B"
+      ],
+      "fp": [],
+      "fn": [],
+      "count": 3840,
+      "replay": {
+        "events": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "B",
+          "C",
+          "C",
+          "D",
+          "B",
+          "B"
+        ],
+        "slots": 2,
+        "threshold": 2
+      }
+    },
+    {
+      "algorithm": "SpaceSaving",
+      "policy": "certified",
+      "tp": [],
+      "fp": [],
+      "fn": [
+        "A",
+        "B"
+      ],
+      "count": 7676,
+      "replay": {
+        "events": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "B",
+          "B",
+          "B",
+          "C",
+          "C",
+          "D"
+        ],
+        "slots": 2,
+        "threshold": 2
+      }
+    },
+    {
+      "algorithm": "SpaceSaving",
+      "policy": "certified",
+      "tp": [
+        "A"
+      ],
+      "fp": [],
+      "fn": [
+        "B"
+      ],
+      "count": 3591,
+      "replay": {
+        "events": [
+          "A",
+          "B",
+          "B",
+          "B",
+          "C",
+          "A",
+          "A",
+          "A",
+          "C",
+          "D"
+        ],
+        "slots": 2,
+        "threshold": 2
+      }
+    },
+    {
+      "algorithm": "SpaceSaving",
+      "policy": "certified",
+      "tp": [
+        "A",
+        "B"
+      ],
+      "fp": [],
+      "fn": [],
+      "count": 413,
+      "replay": {
+        "events": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "C",
+          "C",
+          "D",
+          "B",
+          "B",
+          "B"
+        ],
+        "slots": 2,
+        "threshold": 2
+      }
+    },
+    {
+      "algorithm": "SpaceSaving",
+      "policy": "certified",
+      "tp": [
+        "B"
+      ],
+      "fp": [],
+      "fn": [
+        "A"
+      ],
+      "count": 920,
+      "replay": {
+        "events": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "C",
+          "C",
+          "B",
+          "B",
+          "B",
+          "D"
+        ],
+        "slots": 2,
+        "threshold": 2
+      }
+    },
+    {
+      "algorithm": "SpaceSaving",
+      "policy": "possible",
+      "tp": [],
+      "fp": [
+        "C",
+        "D"
+      ],
+      "fn": [
+        "A",
+        "B"
+      ],
+      "count": 483,
+      "replay": {
+        "events": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "B",
+          "B",
+          "B",
+          "C",
+          "C",
+          "D"
+        ],
+        "slots": 2,
+        "threshold": 2
+      }
+    },
+    {
+      "algorithm": "SpaceSaving",
+      "policy": "possible",
+      "tp": [
+        "A"
+      ],
+      "fp": [
+        "C"
+      ],
+      "fn": [
+        "B"
+      ],
+      "count": 3232,
+      "replay": {
+        "events": [
+          "A",
+          "A",
+          "A",
+          "B",
+          "B",
+          "B",
+          "C",
+          "C",
+          "D",
+          "A"
+        ],
+        "slots": 2,
+        "threshold": 2
+      }
+    },
+    {
+      "algorithm": "SpaceSaving",
+      "policy": "possible",
+      "tp": [
+        "A"
+      ],
+      "fp": [
+        "D"
+      ],
+      "fn": [
+        "B"
+      ],
+      "count": 1562,
+      "replay": {
+        "events": [
+          "A",
+          "A",
+          "A",
+          "B",
+          "B",
+          "C",
+          "B",
+          "C",
+          "A",
+          "D"
+        ],
+        "slots": 2,
+        "threshold": 2
+      }
+    },
+    {
+      "algorithm": "SpaceSaving",
+      "policy": "possible",
+      "tp": [
+        "A",
+        "B"
+      ],
+      "fp": [],
+      "fn": [],
+      "count": 4941,
+      "replay": {
+        "events": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "C",
+          "C",
+          "D",
+          "B",
+          "B",
+          "B"
+        ],
+        "slots": 2,
+        "threshold": 2
+      }
+    },
+    {
+      "algorithm": "SpaceSaving",
+      "policy": "possible",
+      "tp": [
+        "B"
+      ],
+      "fp": [
+        "C"
+      ],
+      "fn": [
+        "A"
+      ],
+      "count": 1625,
+      "replay": {
+        "events": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "B",
+          "B",
+          "C",
+          "D",
+          "B",
+          "C"
+        ],
+        "slots": 2,
+        "threshold": 2
+      }
+    },
+    {
+      "algorithm": "SpaceSaving",
+      "policy": "possible",
+      "tp": [
+        "B"
+      ],
+      "fp": [
+        "D"
+      ],
+      "fn": [
+        "A"
+      ],
+      "count": 757,
+      "replay": {
+        "events": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "B",
+          "B",
+          "C",
+          "C",
+          "B",
+          "D"
+        ],
+        "slots": 2,
+        "threshold": 2
+      }
+    }
+  ]
+}

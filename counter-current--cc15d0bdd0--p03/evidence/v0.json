@@ -1,0 +1,84 @@
+[
+  {
+    "events": [
+      "X",
+      "Z",
+      "Y",
+      "Y"
+    ],
+    "exact": {
+      "X": 1,
+      "Y": 2,
+      "Z": 1
+    },
+    "minimum": 1,
+    "keys": {
+      "X": {
+        "actual": 1,
+        "resident": false,
+        "low": 0,
+        "high": 1
+      },
+      "Y": {
+        "actual": 2,
+        "resident": true,
+        "low": 2,
+        "high": 3
+      },
+      "Z": {
+        "actual": 1,
+        "resident": true,
+        "low": 1,
+        "high": 1
+      }
+    },
+    "possible": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  {
+    "events": [
+      "X",
+      "Y",
+      "Y",
+      "Z"
+    ],
+    "exact": {
+      "X": 1,
+      "Y": 2,
+      "Z": 1
+    },
+    "minimum": 2,
+    "keys": {
+      "X": {
+        "actual": 1,
+        "resident": false,
+        "low": 0,
+        "high": 2
+      },
+      "Y": {
+        "actual": 2,
+        "resident": true,
+        "low": 2,
+        "high": 2
+      },
+      "Z": {
+        "actual": 1,
+        "resident": true,
+        "low": 1,
+        "high": 2
+      }
+    },
+    "possible": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0
+    }
+  }
+]

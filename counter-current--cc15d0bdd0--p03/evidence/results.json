@@ -1,0 +1,32 @@
+{
+  "n": 2000,
+  "distinct": 117,
+  "true_heavy": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "strict_threshold": 160,
+  "large_orders": 83,
+  "paired_rows": 1328,
+  "exhaustive_orders": 12600,
+  "observed": {
+    "hot-first": 7,
+    "hot-last": 3
+  },
+  "H1": {
+    "fp_gap": 4,
+    "supported": true
+  },
+  "H2": {
+    "shuffled_fp_median": 5.0,
+    "max_block_fp": 7,
+    "supported": true
+  },
+  "H3": {
+    "cases": 332,
+    "missed_total": 0,
+    "supported": true
+  }
+}

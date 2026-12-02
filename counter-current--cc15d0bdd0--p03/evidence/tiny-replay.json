@@ -1,0 +1,137 @@
+{
+  "replay": {
+    "events": [
+      "A",
+      "A",
+      "A",
+      "A",
+      "B",
+      "B",
+      "B",
+      "C",
+      "C",
+      "D"
+    ],
+    "slots": 2,
+    "threshold": 2
+  },
+  "stream_sha256": "7909da2e42b6bbe1cbaf2aaeae61be3f3a3108e5718b313ef525bc466c617b04",
+  "exact": {
+    "A": 4,
+    "B": 3,
+    "C": 2,
+    "D": 1
+  },
+  "truth": [
+    "A",
+    "B"
+  ],
+  "algorithms": {
+    "SpaceSaving": {
+      "keys": {
+        "A": {
+          "actual": 4,
+          "resident": false,
+          "low": 0,
+          "high": 5
+        },
+        "B": {
+          "actual": 3,
+          "resident": false,
+          "low": 0,
+          "high": 5
+        },
+        "C": {
+          "actual": 2,
+          "resident": true,
+          "low": 2,
+          "high": 5
+        },
+        "D": {
+          "actual": 1,
+          "resident": true,
+          "low": 1,
+          "high": 5
+        }
+      },
+      "reports": {
+        "possible": {
+          "tp": [],
+          "fp": [
+            "C",
+            "D"
+          ],
+          "fn": [
+            "A",
+            "B"
+          ]
+        },
+        "certified": {
+          "tp": [],
+          "fp": [],
+          "fn": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "absent_ceiling": 5,
+      "midpoint_mae": "11/8",
+      "max_midpoint_error": 2.0,
+      "occupancy": 2,
+      "evictions": 2
+    },
+    "Misra-Gries": {
+      "keys": {
+        "A": {
+          "actual": 4,
+          "resident": true,
+          "low": 1,
+          "high": 4
+        },
+        "B": {
+          "actual": 3,
+          "resident": false,
+          "low": 0,
+          "high": 3
+        },
+        "C": {
+          "actual": 2,
+          "resident": false,
+          "low": 0,
+          "high": 3
+        },
+        "D": {
+          "actual": 1,
+          "resident": false,
+          "low": 0,
+          "high": 3
+        }
+      },
+      "reports": {
+        "possible": {
+          "tp": [
+            "A"
+          ],
+          "fp": [],
+          "fn": [
+            "B"
+          ]
+        },
+        "certified": {
+          "tp": [],
+          "fp": [],
+          "fn": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "absent_ceiling": 3,
+      "midpoint_mae": "1",
+      "max_midpoint_error": 1.5,
+      "occupancy": 1,
+      "cancellations": 3
+    }
+  }
+}
