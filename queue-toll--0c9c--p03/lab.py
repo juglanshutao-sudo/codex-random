@@ -134,6 +134,11 @@ def main():
         if args.mode == 'case':
             tickets = load(args.input) if args.input else generate(args.scene, args.seed, args.people)
             simulate(tickets, 'static', args.walk)  # Validate external input before creating files.
+            if args.input:
+                for name in ('tickets.csv', 'people.csv', 'events.csv', 'scores.csv'):
+                    target = args.out / name
+                    if target.exists() and target.samefile(args.input):
+                        raise ValueError(f"input is also output {target}; choose a different --out")
         args.out.mkdir(parents=True, exist_ok=True)
         if args.mode == 'case':
             replay(tickets, args.walk, args.out)

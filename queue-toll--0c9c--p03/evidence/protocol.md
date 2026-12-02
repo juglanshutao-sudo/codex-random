@@ -2,7 +2,7 @@
 
 负责人 /root/p03。实验听众为需要解释换队利弊的运筹教学人员。参照查阅日期 2026-12-02。
 
-1. Winston, 1977, Journal of Applied Probability 14, pp. 181–189。原文摘要的最短队结果要求独立队列、同质指数窗口、禁止再择队。本实验将最短入队后留队设为基线。https://doi.org/10.2307/3213271
+1. Winston, 1977, Journal of Applied Probability 14, pp. 181–189。原文摘要的最短队结果要求每台窗口各有一队、同质指数窗口、禁止再择队。本实验将最短入队后留队设为基线。https://doi.org/10.2307/3213271
 2. Adan, Wessels & Zijm, 1993, Operations Research Letters 13, pp. 107–112。原文第 1 页用最大、最小队长之差触发最长队向最短队转移。这里将走路和尾部重新入队显式放入事件时钟。https://ris.utwente.nl/ws/files/6505190/Zijm93matrix.pdf
 3. Glasserman & Yao, 1992, Management Science 38, pp. 884–908。作者页解释公用随机数在特定条件下减小方差。本实验按种子预先生成每人到达与服务要求，用于跨策略逐人比较。https://business.columbia.edu/faculty/research/some-guidelines-and-guarantees-common-random-numbers
 
