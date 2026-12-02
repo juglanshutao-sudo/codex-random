@@ -1,0 +1,21 @@
+{
+  "task_id": "3eeb-P10-repair",
+  "revision": 1,
+  "batch": "20261202-3eeb2655",
+  "mode": "deepen_existing",
+  "baseline": "c1f5c7923a524167cfa536bb393e26ff6a3187db",
+  "projects": [
+    {
+      "slot": "P10",
+      "path": "projects/mirror-verse--3eeb--p10",
+      "tree": "c8b29a6627c81f7ed31dc59c0a419d2ce4d42f67"
+    }
+  ],
+  "acceptance": "对 README 支持的自制谱册，读者视图的作品数、读本数及读法说明须与实际编译文集一致。原装双篇作品保留恰当的逐篇读法、折镜与导航体验。以一篇自制《新渡》和原装两篇在真实浏览器分别核查。",
+  "allowed_writes": "仅 projects/mirror-verse--3eeb--p10/ 内相关实现、必要测试和说明。",
+  "dependency": "3eeb-screen-arts r1",
+  "dispatch": "prepared",
+  "target": "/root/p10",
+  "mapping": "原批 P10 负责人，原主会话定向恢复。",
+  "evidence": "一篇合法谱稿的浏览器页脚仍称二首四读，且说明引用未收录的《退信》《针脚》，与编译产物和导航冲突。"
+}
