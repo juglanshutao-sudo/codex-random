@@ -1,0 +1,6 @@
+CASE DIRECTORY /tmp/lord-v8pnig76
+reject {'worked': 150, 'logged': 150, 'exclusive': 150, 'contested': 0, 'excess': 0} [(4, 'ambiguous'), (6, 'ambiguous'), (8, 'nonexistent')]
+earlier {'worked': 150, 'logged': 240, 'exclusive': 100, 'contested': 50, 'excess': 90} [(4, 'fold-resolved'), (6, 'fold-resolved'), (6, 'duration-mismatch'), (8, 'nonexistent')]
+later {'worked': 150, 'logged': 180, 'exclusive': 130, 'contested': 20, 'excess': 30} [(4, 'fold-resolved'), (4, 'duration-mismatch'), (6, 'fold-resolved'), (8, 'nonexistent')]
+(0, 'day,worked,logged,exclusive,contested,excess\n2024-07-01,120,120,120,0,0\n2024-07-02,70,70,70,0,0\n', '')
+(2, '', "usage: clock_fold.py [-h] --tz TZ [--fold {reject,earlier,later}]\n                     [--format {text,json,csv}]\n                     input\nclock_fold.py: error: Unknown IANA timezone 'Invalid/NoSuch'. Check spelling and system tzdata.\n")

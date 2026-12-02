@@ -51,11 +51,19 @@ def render_html():
         if (ROOT / folder / 'README.md').exists() and record.get('run'):
             links.append(f'<a href="{escape(prefix)}README.md">运行说明</a>')
         run = f'<code class="run">{escape(record["run"])}</code>' if record.get('run') else ''
+        preview = ''
+        if record.get('preview'):
+            image_url = escape(prefix + record['preview'])
+            dest = escape(prefix + (record.get('demo') or record['preview']))
+            preview = (f'<a class="thumb" href="{dest}"><img src="{image_url}" loading="lazy" '
+                       f'alt="{escape(record["title"])}演示画面"></a>')
+        if str(record.get('demo', '')).lower().endswith(('.ogg', '.opus', '.mp3', '.wav', '.flac')):
+            links.append(f'<audio controls preload="none" aria-label="试听" src="{escape(prefix + record["demo"])}"></audio>')
         key = record['category']
         rows.append(f'<article data-category="{key}"><span class="slot">{item["slot"]}</span><div>'
                     f'<h2>{escape(record["title"])}</h2><p>{escape(record["core_mechanism"])}</p>'
                     f'<nav class="links">{"".join(links)}</nav>{run}</div>'
-                    f'<div class="state"><strong>{categories[key]}</strong>{escape(record["status"])}</div></article>')
+                    f'<div class="state">{preview}<strong>{categories[key]}</strong>{escape(record["status"])}</div></article>')
     return (HERE / 'gallery-template.html').read_text().replace('@@OPTIONS@@', ''.join(options)).replace('@@ROWS@@', '\n'.join(rows))
 
 

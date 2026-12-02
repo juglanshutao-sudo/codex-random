@@ -1,0 +1,8 @@
+CASE DIRECTORY /tmp/stencil-ec03hj5r
+(0, '/tmp/stencil-ec03hj5r/60: 17/81 centers selected; 0 removed from base\n', '')
+probe 60 (0, '{"x": 7, "y": 5, "selected": true, "matches": [{"line": 1, "operation": "include", "kind": "box"}]}\n', '')
+(0, '/tmp/stencil-ec03hj5r/240: 15/81 centers selected; 0 removed from base\n', '')
+probe 240 (0, '{"x": 7, "y": 5, "selected": false, "matches": []}\n', '')
+changed pixels [(3, 5, 1, 0), (7, 5, 1, 0)]
+bad (2, '', "aperture-stencil: line 1: unsupported coordinate frame 'physical'; export in image coordinates\n") False
+integrity (2, '', 'aperture-stencil: edition integrity check failed: mask or region source changed\n')
