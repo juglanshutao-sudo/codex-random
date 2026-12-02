@@ -1,0 +1,93 @@
+[
+  {
+    "case": "reference",
+    "source": [
+      140,
+      80,
+      60,
+      20
+    ],
+    "crop": [
+      100,
+      50,
+      400,
+      300
+    ],
+    "scale": 0.5,
+    "clockwise": 90,
+    "lit_pixels": 300,
+    "bbox": [
+      125,
+      20,
+      10,
+      30
+    ]
+  },
+  {
+    "case": "partial",
+    "source": [
+      90,
+      60,
+      40,
+      20
+    ],
+    "crop": [
+      100,
+      50,
+      400,
+      300
+    ],
+    "scale": 0.5,
+    "clockwise": 90,
+    "lit_pixels": 150,
+    "bbox": [
+      135,
+      0,
+      10,
+      15
+    ]
+  },
+  {
+    "case": "outside",
+    "source": [
+      10,
+      10,
+      20,
+      10
+    ],
+    "crop": [
+      100,
+      50,
+      400,
+      300
+    ],
+    "scale": 0.5,
+    "clockwise": 90,
+    "lit_pixels": 0,
+    "bbox": null
+  },
+  {
+    "case": "identity",
+    "source": [
+      7,
+      3,
+      13,
+      9
+    ],
+    "crop": [
+      0,
+      0,
+      30,
+      20
+    ],
+    "scale": 1.0,
+    "clockwise": 0,
+    "lit_pixels": 117,
+    "bbox": [
+      7,
+      3,
+      13,
+      9
+    ]
+  }
+]

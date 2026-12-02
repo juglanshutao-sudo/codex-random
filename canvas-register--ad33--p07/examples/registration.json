@@ -1,0 +1,34 @@
+{
+  "base": "http://127.0.0.1:8765/demo",
+  "pages": [
+    {
+      "canvas": "http://127.0.0.1:8765/canvas/edition-1",
+      "image": "http://127.0.0.1:8765/examples/display.png",
+      "alto": "scan.xml",
+      "page": "page_0",
+      "unit": "pixel",
+      "source": [
+        1000,
+        520
+      ],
+      "crop": [
+        55,
+        95,
+        820,
+        250
+      ],
+      "resized": [
+        410,
+        125
+      ],
+      "mirror": true,
+      "clockwise": 90,
+      "paint": [
+        20,
+        12,
+        125,
+        410
+      ]
+    }
+  ]
+}
