@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f1e7"><title>Inkdie — a rolling print puzzle</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap"><header><a class="brand" href="./" aria-label="Inkdie home"><img src="icon.svg" width="32" height="32" alt="">Inkdie</a><nav><button id="library">Plate library <span>↗</span></button><button id="help">How to play <span>?</span></button></nav></header>
+<main><section class="intro"><div><p class="micro" id="edition"></p><h1 id="title"></h1></div><p class="lead">Roll the block. Ink its faces. <br>Print each mark in order.</p></section>
+<div class="work"><section class="station" aria-label="Game board">
+<div class="bed"><div class="bedbar"><span><i></i> Press bed</span><span id="coords"></span></div>
+<svg id="board" viewBox="0 0 620 400" role="group" aria-label="Rolling board, tap a neighboring tile to roll"></svg>
+<div class="bedfoot"><span><b class="sample pad"></b>Ink pad</span><span><b class="sample target"></b>Print mark</span><span><b class="sample cube"></b>Block</span></div></div>
+<div class="controls"><div class="dpad" aria-label="Roll the block"><button data-d="W" aria-label="Roll west">←</button><div><button data-d="N" aria-label="Roll north">↑</button><button data-d="S" aria-label="Roll south">↓</button></div><button data-d="E" aria-label="Roll east">→</button></div>
+<div class="rolls"><span class="micro">Rolls</span><strong id="rolls"></strong></div><div class="tools"><button id="undo">↶ Undo</button><button id="reset">Reset</button></div></div>
+<div id="notice" role="status" aria-live="polite"></div>
+</section><aside><section class="order"><div class="sectionhead"><span class="micro">Print order</span><span class="smallnum" id="count"></span></div><div id="order"></div></section>
+<section class="block"><div class="sectionhead"><span class="micro">Block faces</span><span class="smallnum" id="down"></span></div><div id="net" aria-label="Current orientation of six physical faces"></div><p class="netnote">The face that lands picks up ink.</p></section>
+<section class="route"><button id="replay">Route viewer <span>→</span></button></section>
+</aside></div></main><footer><span>Inkdie / a rolling print puzzle</span><span id="save"></span></footer></div>
+<dialog id="modal"><div class="dialoghead"><span class="micro" id="dialog-label"></span><button id="close" aria-label="Close dialog">×</button></div><div id="content"></div></dialog>
+<script src="engine.js"></script><script src="levels.js"></script><script src="board.js"></script><script src="game.js"></script></body></html>

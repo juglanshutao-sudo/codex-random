@@ -12,6 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from pictures import W,H,frame
 from sound import synthesize
+from motion import WINDOWS, window
 
 ROOT=Path(__file__).resolve().parent
 STAGES={'bank':'spring','shelter':'spring','ride':'summer','leave':'autumn','wait':'winter','return':'winter'}
@@ -34,6 +35,10 @@ def read_score(path):
             raise ValueError('duration must be 0.25–60 s and land on a frame boundary')
         if not 0<=s['truck']<=120:
             raise ValueError('truck must be between 0 and 120 camera pixels')
+        if s['id'] in WINDOWS:
+            takeoff,landing=window(s)
+            if not 0<=takeoff<landing<=1:
+                raise ValueError('airborne fractions must increase between 0 and 1')
         for onset,note in s['notes']:
             if not 0<=onset<duration or type(note) is not int or not 0<=note<=127:
                 raise ValueError('note onset or pitch out of range')
@@ -49,7 +54,7 @@ def render(shots,fps,out):
     with tempfile.TemporaryDirectory(dir=out.parent) as scratch:
         wav=Path(scratch)/'original.wav'
         mp4=Path(scratch)/'film.mp4'
-        synthesize(shots,wav)
+        synthesize(shots,wav,fps)
         cmd=['ffmpeg','-v','error','-nostdin','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(fps),'-i','pipe:0','-i',str(wav),'-c:v','libx264','-threads','2','-preset','veryfast','-crf','22','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-movflags','+faststart',str(mp4)]
         with subprocess.Popen(cmd,stdin=subprocess.PIPE) as encoder:
             for shot in shots:

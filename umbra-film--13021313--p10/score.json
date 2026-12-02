@@ -3,10 +3,10 @@
   "fps": 20,
   "shots": [
     {"id":"bank","season":"spring","seconds":4.0,"truck":82,"action":"A red umbrella crosses the wet towpath. A small bird waits in the weeds.","notes":[[0.4,50],[2.75,57]],"calls":[2.65]},
-    {"id":"shelter","season":"spring","seconds":3.6,"truck":32,"action":"At bird height, the red edge slides over its head. The bird pauses on a bank stone, clears the hem and lands on the roof.","notes":[[1.1,62],[2.75,57]],"calls":[2.45]},
+    {"id":"shelter","airborne":[0.55,0.875],"season":"spring","seconds":3.6,"truck":32,"action":"At bird height, the red edge slides over its head. The bird pauses on a bank stone, clears the hem and lands on the roof.","notes":[[1.1,62],[2.75,57]],"calls":[2.45]},
     {"id":"ride","season":"summer","seconds":4.4,"truck":110,"action":"Summer reeds pass the ribs of the umbrella. The bird rides its tip.","notes":[[0.28,54],[1.12,57],[2.6,62],[3.15,64]],"calls":[0.85,2.96]},
-    {"id":"leave","season":"autumn","seconds":3.6,"truck":46,"action":"On a gust, the bird releases the canopy and climbs out of frame.","notes":[[0.4,57],[1.45,62],[2.35,69]],"calls":[1.45]},
+    {"id":"leave","airborne":[0.35,0.95],"season":"autumn","seconds":3.6,"truck":46,"action":"On a gust, the bird releases the canopy and climbs out of frame.","notes":[[0.4,57],[1.45,62],[2.35,69]],"calls":[1.45]},
     {"id":"wait","season":"winter","seconds":4.8,"truck":24,"action":"On the empty bank the walker waits under the red canopy. Snow collects quietly.","notes":[[0.8,47],[3.7,54]],"calls":[]},
-    {"id":"return","season":"winter","seconds":4.8,"truck":14,"action":"Wings cross the empty sky and settle on the canopy. The familiar call sounds twice.","notes":[[0.25,50],[1.8,57],[3.4,62]],"calls":[2.9,3.65]}
+    {"id":"return","airborne":[0,0.5625],"season":"winter","seconds":4.8,"truck":14,"action":"Wings cross the empty sky and settle on the canopy. The familiar call sounds twice.","notes":[[0.25,50],[1.8,57],[3.4,62]],"calls":[2.9,3.65]}
   ]
 }

@@ -56,7 +56,7 @@ class Dataset(unittest.TestCase):
         self.pack(".shp",148,"<i",2000000000)
         self.assertEqual(self.report(1)["diagnostics"][0]["code"], "geometry_size")
 
-    def test_null_deleted_and_point(self):
+    def make_null_and_point(self):
         data = self.base.read_bytes()
         bodies = [struct.pack("<i",0),struct.pack("<idd",1,2.,3.)]
         shp = bytearray(data[:100])
@@ -67,12 +67,15 @@ class Dataset(unittest.TestCase):
         for blob, ext in [(shp,".shp"), (shx,".shx")]:
             struct.pack_into(">i",blob,24,len(blob)//2)
             struct.pack_into("<i",blob,32,1)
+            struct.pack_into("<4d", blob, 36, 2., 3., 2., 3.)
             self.base.with_suffix(ext).write_bytes(blob)
         path = self.base.with_suffix(".dbf")
         data = bytearray(path.read_bytes()[:1185+2*6321])
         struct.pack_into("<I",data,4,2)
         data[1185] = 42
         path.write_bytes(data)
+    def test_null_deleted_and_point(self):
+        self.make_null_and_point()
         self.assertEqual([(r["type"],r["attribute_state"]) for r in self.report(0)["records"]],
                          [("Null","deleted"),("Point","active")])
 
@@ -83,6 +86,47 @@ class Dataset(unittest.TestCase):
         path.write_bytes(path.read_bytes()[:-12])
         codes = {d["code"] for d in self.report(1)["diagnostics"]}
         self.assertTrue({"record_length","missing_file","dbf_partial","attribute_count"} <= codes)
+
+    def test_compensated_zero_width(self):
+        self.pack(".dbf", 48, "B", 0)
+        self.pack(".dbf", 80, "B", 60)
+        ds = self.report(1)["diagnostics"]
+        self.assertEqual([(d["code"], d["byte"]) for d in ds], [("dbf_field_width", 48)])
+
+    def test_nonfinite_coordinate_address(self):
+        for geom, slot, start in [("line",1,156), ("point",2,124)]:
+            if geom == "point":
+                self.make_null_and_point()
+            before = self.base.read_bytes()
+            for axis in (0, 1):
+                with self.subTest(geom=geom, axis=axis):
+                    at = start + axis*8
+                    self.pack(".shp", at, "<d", float("nan"))
+                    ds = self.report(1)["diagnostics"]
+                    self.assertEqual([(d["byte"],d["record"]) for d in ds if d["code"]=="nonfinite_xy"],
+                                     [(at, slot)])
+                    self.base.write_bytes(before)
+
+    def test_recomputed_record_and_header_extent(self):
+        self.pack(".shp", 112, "<d", -222.)
+        self.pack(".shp", 52, "<d", 200.)
+        self.pack(".shx", 44, "<d", float("inf"))
+        rep = self.report(1)
+        fields = [(d["file"],d["byte"],d["record"],d["code"]) for d in rep["diagnostics"]]
+        self.assertCountEqual(fields, [("shp",112,1,"extent_xmin"),("shp",52,None,"extent_xmax"),
+                                       ("shx",44,None,"extent_ymin")])
+        self.assertEqual(rep["records"][0]["xmin"], -180.)
+        self.assertAlmostEqual(rep["measured_extent"]["xmax"], 180.0033129137219)
+        self.assertEqual(next(d["actual"] for d in rep["diagnostics"] if d["file"]=="shx"), "inf")
+
+    def test_incomplete_coordinate_scan_withholds_layer_extent(self):
+        self.pack(".shp", 164, "<d", float("nan"))
+        self.pack(".shp", 52, "<d", 200.)
+        report = self.report(1)
+        self.assertIsNone(report["measured_extent"])
+        self.assertNotIn("xmin",report["records"][0])
+        self.assertIn("xmin",report["records"][1])
+        self.assertEqual([d["code"] for d in report["diagnostics"]], ["nonfinite_xy"])
 
     def test_input_preserved(self):
         before = self.base.read_bytes()

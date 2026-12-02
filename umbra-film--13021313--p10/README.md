@@ -15,6 +15,13 @@ python render.py --sheet-only
 python evidence/probe.py
 ```
 
-[镜头谱](score.json) 的数组顺序决定剪辑顺序。每一项包含时长（秒，必须落在整帧上）、横移量（像素）、场记、音符（本镜秒数与 MIDI 音高）和鸟鸣起点（本镜秒数）。每一镜可单独渲染，图片由编码后的交付文件抽出。节奏和声音由同一时间轴驱动。复制该谱并传入 `--score my-score.json` 和 `--output my-film.mp4 --sheet my-print.jpg` 可制作自己的剪辑。编辑已有镜头可调整声画节奏；新画面需要在绘图源码中作画。
+[镜头谱](score.json) 的数组顺序决定剪辑顺序。每一项包含时长（秒，必须落在整帧上）、横移量（像素）、场记、音符（本镜秒数与 MIDI 音高）和鸟鸣起点（本镜秒数）。飞行镜头的 `airborne` 为离地、落脚或离开画面的相对时刻，0 对应本镜开始，1 对应结束；两个值可随节奏调整。落脚帧同时触发伞骨回弹与落脚拟音。每一镜可单独渲染，图片由编码后的交付文件抽出。节奏和声音由同一时间轴驱动。复制该谱并传入 `--score my-score.json` 和 `--output my-film.mp4 --sheet my-print.jpg` 可制作自己的剪辑。编辑已有镜头可调整声画节奏；新画面需要在绘图源码中作画。
 
 [pictures.py](pictures.py) 绘制纸纹、活动景片、树木、雨雪、防雨区域与角色。[sound.py](sound.py) 用噪声、弦音泛音和滑音生成全部声轨。[制作与参考记录](making.md) 收录取舍和检验标准。
+
+
+## 观片与核验
+
+当前电影和主联系表为 V3。独立评审所看的 V1、作者返修的 V2、以及当前版本在 `evidence/` 各有独立命名的抽帧和摘要。使用 `python evidence/check.py` 检查镜头谱的边界和两个落脚点。使用 `python evidence/sync.py` 测量成片解码声轨在落脚时刻的频带能量。
+
+[无字起飞连帧](evidence/v3-flight.jpg) · [灰阶季节对照](evidence/v3-seasons.jpg) · [独立评审](reviews/ordinary.md)

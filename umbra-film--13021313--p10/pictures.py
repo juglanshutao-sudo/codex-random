@@ -4,7 +4,9 @@ import random
 from functools import lru_cache
 
 import numpy as np
-from PIL import Image, ImageChops, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
+
+from motion import flight_phase, roof_dip
 
 W, H = 800, 450
 INK = '#252e35'
@@ -139,12 +141,19 @@ def willow(d, season, x, y, scale, seed):
             if season == 'winter':
                 continue
             if season == 'summer':
-                # Four or five overlapping masses read as a crown even at print size.
-                radius = rng.uniform(15,27)
-                xx,yy=point(ex,ey)
-                d.ellipse((xx-radius*scale,yy-radius*scale,
-                           xx+radius*scale,yy+radius*.8*scale),
-                          fill=mix(ink,pale,rng.uniform(.15,.8)))
+                # Torn, pendant clumps have a scalloped crown and tapered willow tips.
+                radius = rng.uniform(14,26)
+                blade = [(ex-radius,ey),(ex-radius*.82,ey-radius*.37),
+                         (ex-radius*.48,ey-radius*.57),(ex-radius*.12,ey-radius*.71),
+                         (ex+radius*.39,ey-radius*.66),(ex+radius*.81,ey-radius*.41),
+                         (ex+radius,ey-radius*.13),(ex+radius*.71,ey+radius*.57),
+                         (ex+radius*.48,ey+radius*.27),(ex+radius*.23,ey+radius*.94),
+                         (ex+radius*.1,ey+radius*.47),(ex-radius*.28,ey+radius*1.17),
+                         (ex-radius*.38,ey+radius*.49),(ex-radius*.8,ey+radius*.79)]
+                d.polygon([point(a,b) for a,b in blade],fill=mix(ink,pale,rng.uniform(.16,.88)))
+                for frac in (-.58,-.22,.05,.46):
+                    xx=ex+frac*radius
+                    limb([(xx,ey-radius*.12),(xx-2,ey+radius*.3)],1,pale)
             hang = rng.uniform(42,96)
             strand = bez((ex,ey),(ex-5,ey+hang*.45),(ex-18,ey+hang))
             limb(strand,1,pale)
@@ -156,28 +165,33 @@ def willow(d, season, x, y, scale, seed):
         limb([(a,-18),(a+2,-47),(a+2,-81)],1,pale)
 
 
-def canopy_y(tip, radius, u):
-    return tip + radius*.43*(1-math.sqrt(max(0,1-u*u))) + abs(u)*radius*.028
+def rib_dip(u,dip):
+    # Weight acts locally at the landing rib (77–82% of canopy half-span).
+    return dip*math.exp(-((u-.79)/.24)**2)
 
 
-def umbrella(d, cx, tip, radius):
+def canopy_y(tip, radius, u, dip=0):
+    return tip + radius*.43*(1-math.sqrt(max(0,1-u*u))) + abs(u)*radius*.028 + rib_dip(u,dip)
+
+
+def umbrella(d, cx, tip, radius, dip=0):
     """Red oilpaper canopy viewed in profile. Every rib ends at a scallop cusp."""
     h = radius*.43
     def upper(u):
-        return canopy_y(tip,radius,u)
+        return canopy_y(tip,radius,u,dip)
     us = [-1,-.82,-.51,-.14,.21,.55,.83,1]
     cols = ['#9b4235','#b95740','#c76849','#d68158','#c76d4c','#b95e42','#a64d38']
     for j,(ul,ur,col) in enumerate(zip(us,us[1:],cols)):
         top = [(cx+radius*u,upper(u)) for u in np.linspace(ul,ur,16)]
-        yl = tip+h+radius*.028+((1-abs(ul))*.02*radius)
-        yr = tip+h+radius*.028+((1-abs(ur))*.02*radius)
+        yl = tip+h+radius*.028+((1-abs(ul))*.02*radius)+rib_dip(ul,dip)
+        yr = tip+h+radius*.028+((1-abs(ur))*.02*radius)+rib_dip(ur,dip)
         left = (cx+radius*ul,yl)
         right = (cx+radius*ur,yr)
         bottom = bez(right,((right[0]+left[0])/2, min(yl,yr)-radius*.078),left)
         d.polygon([*top,*bottom],fill=col)
         d.line(bottom,fill='#72392f',width=max(1,round(radius*.009)))
     for i,u in enumerate(us[1:-1]):
-        edge = (cx+radius*u,tip+h+radius*.028+(1-abs(u))*.02*radius)
+        edge = (cx+radius*u,tip+h+radius*.028+(1-abs(u))*.02*radius+rib_dip(u,dip))
         pts = bez((cx,tip+1),(cx+radius*u*.77,tip+radius*.07),edge,23)
         d.line(pts,fill='#8b493a',width=max(1,round(radius*.006)))
         for t in (.59,.65,.71):
@@ -266,6 +280,41 @@ def particles(d,season,t,dry=None):
             d.polygon([(x,y),(x+3+f*4,y-2),(x+1,y+2+f*2)],fill='#d7a062' if season=='autumn' else '#ddd4a1')
 
 
+@lru_cache(maxsize=1)
+def overhead_leaves():
+    # Two boughs outside the summer frame cast a soft, much larger moving near cel.
+    layer=Image.new('L',(1000,320))
+    d=ImageDraw.Draw(layer)
+    rng=random.Random(228)
+    for x0,width in [(180,130),(640,108)]:
+        for i in range(9):
+            ax=x0+rng.uniform(-width*.65,width*.65)
+            ex=ax+rng.uniform(28,75)
+            ey=rng.uniform(202,288)
+            stem=bez((ax,0),(ax+51,86),(ex,ey),20)
+            d.line(stem,fill=55,width=2)
+            for j,(px,py) in enumerate(stem[4:]):
+                sign=1 if j%2 else -1
+                dx=sign*rng.uniform(5,16)
+                dy=rng.uniform(12,29)
+                d.polygon([(px,py),(px+dx,py+dy*.4),(px+dx*.85,py+dy),
+                           (px+dx*.24,py+dy*.45)],fill=rng.randint(35,65))
+    return layer.filter(ImageFilter.GaussianBlur(1.3))
+
+
+def passing_bough(image,t,move):
+    # The projected foliage crosses dyed paper while the sky stays luminous.
+    # Reuse the actual roof ink to cut the shape: hue excludes bird, bank and pole.
+    arr=np.asarray(image)
+    red,green,blue=[arr[:,:,i].astype(np.int16) for i in range(3)]
+    cloth=Image.fromarray(np.uint8((red>green+41)&(green>blue+11)&(red>132))*255)
+    shift=int(-70+move*1.25+15*math.sin(t*1.7))
+    sh=Image.new('L',image.size)
+    sh.paste(overhead_leaves(),(-shift,0))
+    sh=ImageChops.multiply(sh,cloth)
+    image.paste('#393f36',(0,0,W,H),sh)
+
+
 def frame(shot,t):
     s = shot['season']
     kind = shot['id']
@@ -305,7 +354,8 @@ def frame(shot,t):
         cx = -25+ease(u/.49)*287
         tip,rad=135,255
         d.line((cx,tip,cx,454),fill='#76563d',width=8)
-        edge=umbrella(d,cx,tip,rad)
+        dip=roof_dip(shot,t)
+        edge=umbrella(d,cx,tip,rad,dip)
         dry=(cx,edge,rad)
         # A textured bank stone gives the feet an uninterrupted horizon contact.
         base_x=493
@@ -315,10 +365,9 @@ def frame(shot,t):
         d.line([(457,378),(479,ground-1),(510,ground-1),(530,381)],fill='#adb1a0',width=2)
         d.line([(467,388),(483,384),(499,385)],fill='#86928a',width=2)
         # The outer arc clears the canopy hem, then the bird turns onto the roof.
-        launch,land_on_roof=.55,.88
-        progress=max(0,min(1,(u-launch)/(land_on_roof-launch)))
+        progress=flight_phase(shot,t)
         perch_x=cx+rad*.77
-        perch_y=canopy_y(tip,rad,.77)
+        perch_y=canopy_y(tip,rad,.77,dip)
         if progress <= .48:
             h=ease(progress/.48)
             bx=base_x+h*97
@@ -336,18 +385,23 @@ def frame(shot,t):
         cx,tip,rad = (111-move*.5,185+math.sin(t*2.7)*2,290) if kind=='ride' else (93-move*.35,238,287)
         if kind=='return': cx,tip,rad = 143-move*.35,239,252
         d.line((cx,tip,cx,450),fill='#775740',width=7)
-        edge=umbrella(d,cx,tip,rad)
+        dip=roof_dip(shot,t) if kind=='return' else 0
+        edge=umbrella(d,cx,tip,rad,dip)
         dry=(cx,edge,rad)
         perchx=cx+rad*.82
-        perchy=canopy_y(tip,rad,.82)
+        perchy=canopy_y(tip,rad,.82,dip)
         if kind=='ride':
             bird(d,perchx,perchy,1.02)
         elif kind=='leave':
-            flight=ease((u-.35)/.6)
-            bird(d,perchx+flight*525,perchy-218*flight-17*math.sin(math.pi*flight),1.1-flight*.35,math.sin((t-shot['seconds']*.35)*14),flying=flight>0)
+            phase=flight_phase(shot,t)
+            flight=ease(phase)
+            bird(d,perchx+flight*525,perchy-218*flight-17*math.sin(math.pi*flight),1.1-flight*.35,-math.cos(phase*math.pi*9),flying=flight>0)
         else:
-            flight=1-ease(u/.58)
-            bird(d,perchx+flight*525,perchy-flight*192-24*math.sin(math.pi*flight),1.22-flight*.55,math.sin(t*14),face=-1,flying=flight>.002)
+            phase=flight_phase(shot,t)
+            flight=1-ease(phase)
+            bird(d,perchx+flight*525,perchy-flight*192-24*math.sin(math.pi*flight),1.22-flight*.55,-math.cos(phase*math.pi*10),face=-1,flying=phase<1)
+    if kind=='ride':
+        passing_bough(image, t, move)
     particles(d,s,t,dry)
     # Fast near cel partially wipes the banks and creates frame-edge silhouettes.
     for j,(x,scale) in enumerate([(-8,1.25),(98,.66),(682,.9),(798,1.28),(928,.85)]):

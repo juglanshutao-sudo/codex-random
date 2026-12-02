@@ -19,6 +19,32 @@ def field(data, fmt, offset):
     return struct.unpack_from(fmt, data, offset)[0]
 
 
+LIMITS = ("xmin", "ymin", "xmax", "ymax")
+
+
+def measured_xy(body, start, flag):
+    bounds = [math.inf, math.inf, -math.inf, -math.inf]
+    valid = len(body) > start
+    for i, pair in enumerate(struct.iter_unpack("<2d", body[start:])):
+        for axis, coordinate in enumerate(pair):
+            if not math.isfinite(coordinate):
+                valid = False
+                flag("nonfinite_xy", start + 16*i + 8*axis,
+                     "finite " + "XY"[axis], str(coordinate))
+        x, y = pair
+        bounds = [min(bounds[0], x), min(bounds[1], y),
+                  max(bounds[2], x), max(bounds[3], y)]
+    return dict(zip(LIMITS, bounds)) if valid else {}
+
+
+def check_bounds(data, start, bounds, flag):
+    for i, key in enumerate(LIMITS):
+        pos = start + 8*i
+        actual = field(data, "<d", pos)
+        if actual != bounds[key]:
+            flag("extent_" + key, pos, bounds[key], actual if math.isfinite(actual) else str(actual))
+
+
 def layout(body, kind, flag):
     """flag(code, local byte, expected, observed) refers to SHP content start."""
     if kind not in TYPES:
@@ -28,9 +54,10 @@ def layout(body, kind, flag):
         size = 4 if kind == 0 else 20
         if len(body) != size:
             flag("geometry_size", 0, size, len(body))
-        if kind == 1 and len(body) >= size and not all(math.isfinite(x) for x in struct.unpack_from("<2d", body, 4)):
-            flag("nonfinite_xy", 4, "finite XY", "nonfinite")
-        return {"points": int(kind == 1)}
+        summary = {"points": int(kind == 1)}
+        if kind == 1 and len(body) == size:
+            summary.update(measured_xy(body, 4, flag))
+        return summary
     multipart = kind in (3, 5)
     head = 44 if multipart else 40
     if len(body) < head:
@@ -57,10 +84,10 @@ def layout(body, kind, flag):
                 flag("part_range", head + 4 * idx, "ordered in-range part with enough points", [lo, hi])
             elif kind == 5 and struct.unpack_from("<2d", body, start+lo*16) != struct.unpack_from("<2d", body, start+(hi-1)*16):
                 flag("ring_open", start + (hi-1)*16, "closed ring", "different endpoints")
-    for i, xy in enumerate(struct.iter_unpack("<2d", body[start:])):
-        if not all(math.isfinite(x) for x in xy):
-            flag("nonfinite_xy", start + 16*i, "finite XY", "nonfinite")
-            break
+    bounds = measured_xy(body, start, flag)
+    if bounds:
+        check_bounds(body, 4, bounds, flag)
+        summary.update(bounds)
     return summary
 
 
@@ -132,6 +159,20 @@ def audit(paths):
             row.update(layout(memoryview(data)[base:base+length], kind, local))
             pos = base + length
 
+    extent = None
+    complete = ("shp" in types and pos == len(blobs["shp"]) and
+                2*field(blobs["shp"], ">i", 24) == pos)
+    if complete and all(row.get("type") == "Null" or "xmin" in row for row in shapes):
+        measured = [row for row in shapes if "xmin" in row]
+        if measured:
+            extent = {key: op(row[key] for row in measured)
+                      for key, op in zip(LIMITS, (min, min, max, max))}
+            for ext in types:
+                def header_issue(code, byte, expected, observed):
+                    flag(code, ext, byte, expected, observed)
+
+                check_bounds(blobs[ext], 36, extent, header_issue)
+
     entries = []
     if "shx" in types:
         data = blobs["shx"]
@@ -164,7 +205,7 @@ def audit(paths):
             if idx < len(collection):
                 row.update(collection[idx])
         records.append(row)
-    return dict(schema="shapeledger/1", files=files, records=records, diagnostics=errors,
+    return dict(schema="shapeledger/1", measured_extent=extent, files=files, records=records, diagnostics=errors,
                 counts=dict(shp=len(shapes), shx=len(entries), dbf=len(dbrows), findings=len(errors)))
 
 
@@ -184,7 +225,14 @@ def dbf(data, flag):
         return
     if data[start-1] != 13:
         issue("field_terminator", start-1, 13, data[start-1])
-    summed = 1 + sum(data[p+16] for p in range(32, start-1, 32))
+    summed = 1  # deletion marker precedes the fields
+    for descriptor in range(32, start-1, 32):
+        width_offset = descriptor + 16
+        field_width = data[width_offset]
+        summed += field_width
+        if not field_width:
+            name = data[descriptor:descriptor+11].split(b"\0", 1)[0].decode("ascii", errors="replace")
+            issue("dbf_field_width", width_offset, f"positive field width for {name!r}", 0)
     if width != summed:
         issue("dbf_record_width", 10, summed, width)
     if not width:
@@ -233,7 +281,7 @@ def main(argv=None):
             output = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
         elif args.format == "csv":
             stream = io.StringIO(newline="")
-            writer = csv.DictWriter(stream, fieldnames=["slot","number","type","parts","points","shp_byte","shp_length","shx_byte","target_byte","indexed_length","dbf_byte","attribute_state"])
+            writer = csv.DictWriter(stream, fieldnames=["slot","number","type","parts","points","shp_byte","shp_length","shx_byte","target_byte","indexed_length","dbf_byte","attribute_state",*LIMITS])
             writer.writeheader()
             writer.writerows(result["records"])
             output = stream.getvalue()
