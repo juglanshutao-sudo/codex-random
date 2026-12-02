@@ -1,0 +1,202 @@
+{
+  "format": "rds-typesetter/edition-1",
+  "capture_sha256": "706c624b76235d1588bcf03c24a00ec4b34db659a1198829d78602887452091d",
+  "messages": [
+    {
+      "id": "A501.1",
+      "pi": "A501",
+      "group": "2A",
+      "flag": 0,
+      "start_line": 3,
+      "start_reason": "first",
+      "last_line": 6,
+      "closed_by_line": 9,
+      "close_reason": "flag",
+      "group_count": 2,
+      "status": "ready",
+      "boundary": "CR",
+      "text": "NEWS PM",
+      "preview": "NEWS PM",
+      "missing_addresses": [],
+      "conflict_offsets": [],
+      "unsupported_offsets": [],
+      "cells": [
+        {
+          "offset": 0,
+          "address": 0,
+          "wire": "C.hi",
+          "display": "N",
+          "choices": [
+            {
+              "hex": "4E",
+              "lines": [
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "offset": 1,
+          "address": 0,
+          "wire": "C.lo",
+          "display": "E",
+          "choices": [
+            {
+              "hex": "45",
+              "lines": [
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "offset": 2,
+          "address": 0,
+          "wire": "D.hi",
+          "display": "W",
+          "choices": [
+            {
+              "hex": "57",
+              "lines": [
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "offset": 3,
+          "address": 0,
+          "wire": "D.lo",
+          "display": "S",
+          "choices": [
+            {
+              "hex": "53",
+              "lines": [
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "offset": 4,
+          "address": 1,
+          "wire": "C.hi",
+          "display": " ",
+          "choices": [
+            {
+              "hex": "20",
+              "lines": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "offset": 5,
+          "address": 1,
+          "wire": "C.lo",
+          "display": "P",
+          "choices": [
+            {
+              "hex": "50",
+              "lines": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "offset": 6,
+          "address": 1,
+          "wire": "D.hi",
+          "display": "M",
+          "choices": [
+            {
+              "hex": "4D",
+              "lines": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "offset": 7,
+          "address": 1,
+          "wire": "D.lo",
+          "display": "CR",
+          "choices": [
+            {
+              "hex": "0D",
+              "lines": [
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B702.1",
+      "pi": "B702",
+      "group": "2B",
+      "flag": 0,
+      "start_line": 4,
+      "start_reason": "first",
+      "last_line": 7,
+      "closed_by_line": null,
+      "close_reason": null,
+      "group_count": 2,
+      "status": "ready",
+      "boundary": "CR",
+      "text": "HI",
+      "preview": "HI",
+      "missing_addresses": [],
+      "conflict_offsets": [],
+      "unsupported_offsets": [],
+      "cells": [
+        {
+          "offset": 0,
+          "address": 0,
+          "wire": "D.hi",
+          "display": "H",
+          "choices": [
+            {
+              "hex": "48",
+              "lines": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "offset": 1,
+          "address": 0,
+          "wire": "D.lo",
+          "display": "I",
+          "choices": [
+            {
+              "hex": "49",
+              "lines": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "offset": 2,
+          "address": 1,
+          "wire": "D.hi",
+          "display": "CR",
+          "choices": [
+            {
+              "hex": "0D",
+              "lines": [
+                7
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
