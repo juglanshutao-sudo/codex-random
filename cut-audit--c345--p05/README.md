@@ -50,3 +50,5 @@ python3 verify.py
 预定条件见 [验收约定](evidence/PLAN.md)，实测见 [阶段记录](evidence/STAGES.md)，可直接比对 [逐镜头 JSON](evidence/handoff.json)、[CSV](evidence/handoff.csv) 和 [实际外部样本诊断](evidence/upstream-gap.txt)。附带的上游样本与 Apache-2.0 许可说明见 [来源](evidence/upstream/SOURCES.md)。
 
 V2 将紧随已确认纯音轨事件的 `AUD 3` 等通道说明关联到该事件，原始行号和文字写入 JSON。未归属或不合法的通道行仍隔断画面检查。V3 另给每个可比较连续段计算净覆盖、未覆盖帧以及超出一层的重复图层帧数，三层叠占一帧时有两帧额外图层。各段独立计算，避免跨未知转场累加。运行 `python3 cut_audit.py evidence/audio-layback.edl --rate 24` 可看到两个镜头合计覆盖 48 帧，中间缺 12 帧。[交接原单](evidence/audio-layback.edl) · [逐段和逐行证据](evidence/audio-layback.json)
+
+本项目自编审计程序与生成的样例随仓库交付，未另行指定开源许可。四份外部 EDL 样本的 Apache-2.0 授权见[上游来源与许可](evidence/upstream/SOURCES.md)。

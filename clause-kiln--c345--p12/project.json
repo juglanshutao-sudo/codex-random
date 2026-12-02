@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-c345d13252-P12",
+  "batch_id": "20261201-c345d13252",
+  "slot": "P12",
+  "title": "推导窑",
+  "category": "G",
+  "purpose": "语言与数据库学习者",
+  "core_mechanism": "正 Datalog 的有限集合不动点和有限推导见证",
+  "main_user_action": "运行递归关系规则并追查某个事实的由来",
+  "inputs_outputs": "事实、规则、查询→解集与推导树",
+  "path": "clause-kiln--c345--p12",
+  "status": "研发与独立复验通过",
+  "keywords": [
+    "语言与数据库学习者",
+    "推导窑"
+  ],
+  "version": "eebaa22f72cbcc655e03923363378be8eea86624",
+  "verified_snapshot": "eebaa22f72cbcc655e03923363378be8eea86624",
+  "owner": "/root/p12",
+  "research": false,
+  "demand_evidence": null,
+  "review": "review/README.md",
+  "reviewers": [
+    "/root/resume_systems_final",
+    "/root/review_systems"
+  ],
+  "reverified_by": [
+    "/root/resume_systems_final"
+  ],
+  "demo": "evidence/missing.txt",
+  "run": "README.md",
+  "verify": "python3 verify.py"
+}
