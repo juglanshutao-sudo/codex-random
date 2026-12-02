@@ -1,0 +1,27 @@
+比较 2 个终端名，其中 1 个受到影响（包含别名）。
+
+ci-desk  生效值改变  [ci-station → ci-station]
+  dch1         缺失 → 「\E[P」
+  dl1          缺失 → 「\E[M」
+  il1          缺失 → 「\E[L」
+  rmir         缺失 → 「\E[4l」
+  smir         缺失 → 「\E[4h」
+
+ci-locked  生效值一致  [ci-locked → ci-locked]
+
+每项能力受影响的终端名
+  dch1         ci-desk
+  dl1          ci-desk
+  il1          ci-desk
+  rmir         ci-desk
+  smir         ci-desk
+
+源内声明与继承（每侧均从选定终端向上追溯）
+before
+  ci-locked        use=ci-station (ci-station)  dch1@  dl1@  il1@  rmir@  smir@
+  ci-station       use=vt100 (vt100)
+  vt100            —
+after
+  ci-locked        use=ci-station (ci-station)  dch1@  dl1@  il1@  rmir@  smir@
+  ci-station       use=vt102 (vt102)
+  vt102            dch1=\E[P  dl1=\E[M  il1=\E[L  rmir=\E[4l  smir=\E[4h

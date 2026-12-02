@@ -1,0 +1,41 @@
+比较 7 个终端名，其中 6 个受到影响（包含别名）。
+
+ci-base  生效值改变  [ci-base → ci-base]
+  bel          「^G」 → 缺失
+  cols         80 → 132
+
+ci-field  生效值改变  [ci-field → ci-field]
+  bel          「^G」 → 缺失
+  cols         80 → 132
+
+ci-kiosk  生效值一致  [ci-kiosk → ci-kiosk]
+
+ci-new  新增  [无 → ci-new]
+  cols         缺失 → 132
+
+ci-old  移除  [ci-old → 无]
+  cols         40 → 缺失
+
+ci-site  生效值改变  [ci-field → ci-field]
+  bel          「^G」 → 缺失
+  cols         80 → 132
+
+ci-vt  生效值改变  [ci-base → ci-base]
+  bel          「^G」 → 缺失
+  cols         80 → 132
+
+每项能力受影响的终端名
+  bel          ci-base, ci-field, ci-site, ci-vt
+  cols         ci-base, ci-field, ci-new, ci-old, ci-site, ci-vt
+
+源内声明与继承（每侧均从选定终端向上追溯）
+before
+  ci-base          bel=^G  cols#80
+  ci-field         use=ci-vt (ci-base)
+  ci-kiosk         use=ci-base (ci-base)  bel@  cols#80
+  ci-old           cols#40
+after
+  ci-base          cols#132
+  ci-field         use=ci-vt (ci-base)
+  ci-kiosk         use=ci-base (ci-base)  bel@  cols#80
+  ci-new           cols#132
