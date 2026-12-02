@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import json, mimetypes
 from urllib.parse import urlsplit
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 HERE=Path(__file__).resolve().parent
 E=HERE/'evidence'
 with sync_playwright() as api, TemporaryDirectory() as tmp:
@@ -36,7 +36,7 @@ with sync_playwright() as api, TemporaryDirectory() as tmp:
     assert j==json.loads((HERE/'examples/manila.json').read_text())
     page.select_option('#example','studio')
     page.locator('#file').set_input_files(path)
-    assert page.locator('#title').inner_text()==j['name']
+    expect(page.locator('#title')).to_have_text(j['name'])
     with page.expect_download() as svg: page.locator('#svg').click()
     path=Path(tmp)/'proof.svg';svg.value.save_as(path)
     page.goto(origin+'proof.svg')
@@ -54,9 +54,9 @@ with sync_playwright() as api, TemporaryDirectory() as tmp:
     assert '11,730' in page.locator('#used').inner_text()
     page.set_viewport_size(dict(width=1180,height=860))
     page.locator('#file').set_input_files(HERE/'examples/chalk-error.json')
-    assert page.locator('#audit').is_checked()
-    assert 'Chalk marks conflict' in page.locator('#markStatus').inner_text()
-    assert page.locator('#markIssues li').count()==2
+    expect(page.locator('#audit')).to_be_checked()
+    expect(page.locator('#markStatus')).to_contain_text('Chalk marks conflict')
+    expect(page.locator('#markIssues li')).to_have_count(2)
     page.locator('.chalk').screenshot(path=E/'chalk-check.png')
     with page.expect_download() as marked:page.locator('#saveMarks').click()
     checked_file=Path(tmp)/'marked.svg';marked.value.save_as(checked_file)
@@ -65,7 +65,7 @@ with sync_playwright() as api, TemporaryDirectory() as tmp:
     saved_path=Path(tmp)/'marks.json';marked_job.value.save_as(saved_path)
     page.select_option('#example','wisteria')
     page.locator('#file').set_input_files(saved_path)
-    assert page.locator('#markIssues li').count()==2
+    expect(page.locator('#markIssues li')).to_have_count(2)
     page.locator('#resetMarks').click()
     assert 'Marks verified' in page.locator('#markStatus').inner_text()
     page.locator('#marks').fill('incorrect')
