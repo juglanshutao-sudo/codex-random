@@ -29,6 +29,8 @@ class Web:
     lumens_per_lamp: float
     factors: dict
     warnings: list
+    coverage: dict
+    poles: dict
 
 
 def increasing(values, label):
@@ -36,7 +38,7 @@ def increasing(values, label):
         raise ValueError(f"{label} must be strictly increasing")
 
 
-def parse(raw):
+def parse(raw, assume_periodic=False):
     # Numbers and field markers use ASCII. Preserve old fixture metadata as Latin-1.
     try:
         text = raw.decode("utf-8-sig")
@@ -95,6 +97,7 @@ def parse(raw):
         warnings.append("Unmeasured hemisphere assumed dark.")
         if any(row[horizon] > 0 for row in rows):
             warnings.append("Nonzero horizon intensity; confirm hemisphere coverage with the fixture supplier.")
+    coverage = {"measured_span_deg": h[-1]-h[0], "inferred_seam_deg": 0.0}
     interval = h[0], h[-1]
     if interval == (0, 0):
         symmetry, avg = "axisymmetric", list(rows[0])
@@ -109,9 +112,13 @@ def parse(raw):
             raise ValueError("unsupported horizontal coverage; use 0, 0–90, 0–180, 90–270 or a full circle")
         azimuth = list(h)
         if symmetry == "full" and h[-1] < 360:
+            gap = 360 - h[-1]
+            if edition == 2019 and not assume_periodic:
+                raise ValueError(f"2019 open azimuth web has a {gap:g} degree seam; verify source or use --assume-periodic")
+            coverage["inferred_seam_deg"] = gap
             azimuth.append(360.0)
             rows.append(rows[0])
-            warnings.append("Open full-circle grid closed periodically at 360 degrees using plane 0.")
+            warnings.append(f"Open azimuth grid closed periodically through {gap:g} unmeasured degrees using plane 0.")
         elif symmetry == "full" and rows[0] != rows[-1]:
             warnings.append("0 and 360 degree planes differ; each supplied endpoint retained.")
         width = azimuth[-1] - azimuth[0]
@@ -122,8 +129,19 @@ def parse(raw):
     avg = [sample*scale for sample in avg]
     if not all(map(math.isfinite, avg)) or not math.isfinite(scale):
         raise ValueError("scaled candela exceeds finite numeric range")
+    coverage["model"] = "periodic_interpolation" if coverage["inferred_seam_deg"] else symmetry
+    poles = {}
+    for k in (0, -1):
+        if v[k] in (0, 180):
+            values = [row[k] * scale for row in rows]
+            low, high = min(values), max(values)
+            if not math.isfinite(high):
+                raise ValueError("scaled pole intensity exceeds finite numeric range")
+            poles[str(int(v[k]))] = {"min": low, "max": high}
+            if low != high:
+                warnings.append(f"Pole {v[k]:g}° varies by C-plane: {low:g}–{high:g} cd.")
     factors["effective_multiplier"] = scale
-    return Web(edition, labels, v, h, avg, symmetry, int(lamps), rated, factors, warnings)
+    return Web(edition, labels, v, h, avg, symmetry, int(lamps), rated, factors, warnings, coverage, poles)
 
 
 def ring(angle_a, angle_b, intensity_a, intensity_b):
@@ -138,11 +156,40 @@ def ring(angle_a, angle_b, intensity_a, intensity_b):
                      + intensity_b*(area_weight+math.cos(mid)*slope_weight))
 
 
-def ledger(raw, filename, bounds):
+def flux_cones(web, percentages):
+    """Invert cumulative emitted flux using the same continuous angular interpolant."""
+    if any(not math.isfinite(q) or not 0 < q < 100 for q in percentages):
+        raise ValueError("cone percentages must be strictly between 0 and 100")
+    segments = list(zip(web.vertical, web.vertical[1:], web.average_cd, web.average_cd[1:]))
+    fluxes = [ring(*segment) for segment in segments]
+    total = math.fsum(fluxes)
+    cones = []
+    for q in percentages:
+        target = total * (q/100)
+        cumulative = 0.0
+        angle = None
+        for (a,b,ia,ib), flux in zip(segments, fluxes):
+            if total and flux > 0 and cumulative + flux >= target:
+                lo, hi = a, b
+                for _ in range(60):
+                    mid = (lo + hi) / 2
+                    t = (mid-a)/(b-a)
+                    if cumulative + ring(a,mid,ia,(1-t)*ia+t*ib) >= target:
+                        hi = mid
+                    else:
+                        lo = mid
+                angle = hi
+                break
+            cumulative += flux
+        cones.append({"percent": q, "half_angle_deg": angle})
+    return cones
+
+
+def ledger(raw, filename, bounds, *, assume_periodic=False, percentiles=()):
     if len(bounds) < 2 or not all(map(math.isfinite, bounds)) or bounds[0] != 0 or bounds[-1] != 180:
         raise ValueError("zone boundaries must be finite, starting at 0 and ending at 180")
     increasing(bounds, "zone boundaries")
-    web = parse(raw)
+    web = parse(raw, assume_periodic)
     zones = []
     # Sweep the two sorted partitions; a measurement interval may span multiple requested zones.
     cursor = 0
@@ -174,7 +221,8 @@ def ledger(raw, filename, bounds):
         web.warnings.append("Total flux is zero; percentages are undefined.")
     return {"source":filename, "sha256":hashlib.sha256(raw).hexdigest(), "edition":web.edition,
             "metadata":web.labels, "photometric_type":"C", "symmetry":web.symmetry,
-            "horizontal_deg":web.horizontal, "vertical_deg":web.vertical,
+            "horizontal_coverage":web.coverage, "pole_readings_cd":web.poles,
+            "flux_cones":flux_cones(web, percentiles), "horizontal_deg":web.horizontal, "vertical_deg":web.vertical,
             "photometry":"absolute" if web.lumens_per_lamp == -1 else "relative",
             "lamp_count":web.lamp_count, "lumens_per_lamp":web.lumens_per_lamp,
             "factors":web.factors, "total_flux_lm":total, "zones":zones, "warnings":web.warnings}
@@ -190,6 +238,10 @@ def table(result):
         lines.append(f"{label:>16}  {row['solid_angle_sr']:10.5f}  {row['flux_lm']:14.3f}  {pct:>10}")
     lines.append(f"Total flux  {result['total_flux_lm']:.3f} lm")
     lines.extend(f"Note  {message}" for message in result["warnings"])
+    for cone in result["flux_cones"]:
+        angle = cone["half_angle_deg"]
+        value = "undefined at zero flux" if angle is None else f"{angle:.4f}° from nadir"
+        lines.append(f'{cone["percent"]:g}% flux cone  {value}')
     return "\n".join(lines)
 
 
@@ -199,10 +251,14 @@ def main():
     cli.add_argument("--zones", metavar="0,30,...,180", help="increasing boundaries in degrees; default every 10°")
     cli.add_argument("--format", choices=("table","json"), default="table")
     cli.add_argument("-o", "--output", type=Path, help="save the complete result atomically (default stdout)")
+    cli.add_argument("--assume-periodic", action="store_true", help="explicitly close an incomplete 2019 azimuth web")
+    cli.add_argument("--cones", default="", help="comma-separated flux percentages, e.g. 10,50,90")
     args = cli.parse_args()
     try:
         bounds = DEFAULT_BOUNDS if args.zones is None else [float(x) for x in args.zones.split(",")]
-        result = ledger(args.input.read_bytes(), args.input.name, bounds)
+        percentiles = [float(p) for p in args.cones.split(",")] if args.cones else []
+        result = ledger(args.input.read_bytes(), args.input.name, bounds,
+                        assume_periodic=args.assume_periodic, percentiles=percentiles)
         output = (json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False)
                   if args.format == "json" else table(result)) + "\n"
         if args.output is None:
