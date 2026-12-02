@@ -9,10 +9,11 @@
   "purpose": "离线协作者在不同副本编辑文本后交换日志",
   "core_mechanism": "稳定字符标识、因果依赖与可重放删除合并离线编辑并验证收敛",
   "inputs_outputs": "原文与各副本编辑日志 → 合并文本、因果状态与可回放记录",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "V2 修正已保存，待复验",
+  "version": "V2",
   "verified_code_versions": {
-    "V1": "06e13ccad12dc5d31a95b676741eb806b5b7df51"
+    "V1": "06e13ccad12dc5d31a95b676741eb806b5b7df51",
+    "V2": "78fa9402243f0b335b9891b1b9c9cdb3bb4d1a2c"
   },
   "owner": "/root/p16",
   "review": "reviews/README.md",

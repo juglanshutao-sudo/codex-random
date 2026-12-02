@@ -1,0 +1,18 @@
+SHA 6c17cf2d8da425e40624913cee5b333021c71c23
+test_bootstrap_constant_sample_multimodal (test_diagnostics.Modes.test_bootstrap_constant_sample_multimodal) ... ok
+test_bootstrap_respects_strata_and_seed (test_diagnostics.Modes.test_bootstrap_respects_strata_and_seed) ... ok
+test_single_rolls_identified (test_diagnostics.Modes.test_single_rolls_identified) ... ok
+test_three_nearly_equivalent_models (test_diagnostics.Modes.test_three_nearly_equivalent_models) ... ok
+test_all_count_marginals_against_ordered_outcomes (test_studio.Inference.test_all_count_marginals_against_ordered_outcomes) ... ok
+test_max_rolls_and_tiny_probabilities (test_studio.Inference.test_max_rolls_and_tiny_probabilities) ... ok
+test_regularized_fit_on_single_rolls_known_solution (test_studio.Inference.test_regularized_fit_on_single_rolls_known_solution) ... ok
+test_correction_retrain_and_holdout (test_studio.Workflow.test_correction_retrain_and_holdout) ... ok
+test_rejections_preserve_existing_files (test_studio.Workflow.test_rejections_preserve_existing_files) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.869s
+
+OK
+
+P(7),P(2) derived from 36 ordered outcomes for each candidate: [[0.49449794698676425, 0.24724515786375167], [0.49449794698676425, 1.907814815224073e-06], [0.49449794698676425, 1.907814815224073e-06]]
+40 resampled envelopes match saved JSON.
