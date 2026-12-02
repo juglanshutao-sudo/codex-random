@@ -1,0 +1,14 @@
+{
+  "project_id": "20261201-ece7f16465-P10",
+  "title": "狭缝舞谱",
+  "category": "A",
+  "purpose": "将短舞的动作变成可以从左至右阅读的条带摄影作品",
+  "main_user_action": "编辑动作谱与扫描谱，从原片或自己的图像序列洗印成片",
+  "core_mechanism": "在源时间和狭缝两端之间分段插值，逐行反查像素并记录各列映射",
+  "keywords": ["狭缝摄影", "原创舞蹈", "生成艺术", "取样映射"],
+  "status": "v1_ready_for_review",
+  "version": "V1",
+  "run": "python ballet.py scan works/the-pleated-hour.gif examples/needle.json my-print",
+  "review": "独立评审待执行",
+  "evidence": ["works/contact-print.jpg", "works/the-pleated-hour.gif", "works/needle/print.png", "works/needle/map.csv", "evidence/v1.txt", "tests/verify_editions.py"]
+}

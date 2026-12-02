@@ -1,0 +1,56 @@
+[
+  {
+    "source": "harbor.eaf",
+    "source_row": 4,
+    "tier": "词义",
+    "participant": null,
+    "id": "g1",
+    "value": "tide",
+    "kind": "REF_ANNOTATION",
+    "parent_id": "w1",
+    "previous_id": null,
+    "sibling_rank": 1,
+    "group_size": 1,
+    "unit": "milliseconds",
+    "chain": [
+      "g1",
+      "w1",
+      "u1"
+    ],
+    "root_id": "u1",
+    "root_tier": "话语",
+    "begin_slot": "ts1",
+    "end_slot": "ts2",
+    "begin": 1250,
+    "end": 3120,
+    "timing": "inherited",
+    "issues": []
+  },
+  {
+    "source": "harbor.eaf",
+    "source_row": 5,
+    "tier": "词义",
+    "participant": null,
+    "id": "g2",
+    "value": "recede\tPFV",
+    "kind": "REF_ANNOTATION",
+    "parent_id": "w2",
+    "previous_id": null,
+    "sibling_rank": 1,
+    "group_size": 1,
+    "unit": "milliseconds",
+    "chain": [
+      "g2",
+      "w2",
+      "u1"
+    ],
+    "root_id": "u1",
+    "root_tier": "话语",
+    "begin_slot": "ts1",
+    "end_slot": "ts2",
+    "begin": 1250,
+    "end": 3120,
+    "timing": "inherited",
+    "issues": []
+  }
+]

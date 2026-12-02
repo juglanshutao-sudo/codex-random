@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5efe3"><title>炉班 · 面包房排程游戏</title><link rel="stylesheet" href="style.css"></head>
+<body><main><header class="mast"><div class="brand"><span class="mark" aria-hidden="true">♨</span>炉班 <small>OVEN TIDE</small></div><div class="tools"><label for="shift">换班</label><select id="shift"><option value="0">01 · 早班</option><option value="1">02 · 集市</option><option value="2">03 · 晚班</option></select><button id="help">玩法</button></div></header>
+<section class="headline"><div><div class="folio" id="folio"></div><h1 id="title"></h1><p id="goal"></p></div><div class="clock"><small>班次时钟</small><strong id="time"></strong><span id="remaining"></span></div></section>
+<section id="result" hidden aria-live="polite"></section>
+<div class="columns">
+<section class="workstation" aria-label="烤炉工作台"><div class="oven"><div class="ovenHead"><div><span class="micro">炉膛实温</span><div class="reading"><b id="temp"></b><small>°C</small></div></div><div class="load"><b id="load"></b><small>炉位</small></div></div><div id="drawing" aria-hidden="true"></div><div class="racks" id="racks"></div></div>
+<div class="controls"><div class="thermo"><span>目标炉温</span><div id="thermostat" role="group" aria-label="目标炉温"></div></div><div class="turn"><span id="drift"></span><button id="wait" data-action="wait">等待一轮 <span aria-hidden="true">→</span></button></div></div>
+</section>
+<section class="orders" aria-labelledby="orderTitle"><div class="orderHead"><h2 id="orderTitle">发酵单</h2><span id="count"></span></div><div class="tickets" id="tickets"></div></section>
+</div>
+<footer><div class="last" role="status"><b>班记</b><span id="log"></span></div><div class="footerActions"><button id="undo">撤销上轮</button><button id="reset">重开本班</button></div></footer><p id="saveNote" role="status"></p>
+</main>
+<dialog id="dialog"><div class="dialogIn"><h2 id="dialogTitle"></h2><div id="dialogText"></div><div id="dialogActions"></div></div></dialog>
+<script src="oven.js"></script><script src="art.js"></script><script src="app.js"></script></body></html>
