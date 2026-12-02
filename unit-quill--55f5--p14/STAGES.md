@@ -11,3 +11,7 @@ Observed 432 unique, 97 parametric and 200 inconsistent cases. [Raw counts](evid
 Added a source-positioned equation and SI annotation parser, seven-component reports, human-readable and JSON CLI, a 34-symbol unit vocabulary, rational powers and dimensionless function constraints. Compiled five complete model files through the public CLI. Four produced solutions and the intentionally inconsistent one exited 1, identifying the time annotation and both definitions of speed. The diffusion family became unique after adding seconds as an anchor. The RC circuit recovered four missing annotations.
 
 Run `python3 -B -m unittest -v` (14 test methods, including invalid source subcases and CLI exit codes) and the five commands in [observed output](evidence/v1-models.json). Remaining limits include scale conversion, numerical validation, model derivatives and rich user-defined functions. Witnesses expose one conflict at a time. Independent review pending.
+
+## V2 · 终端列号与定位
+
+独立评审在装有制表符的行上发现错误标记偏离变量。按八格制表位同时展开上下文与指示符；JSON 继续保留原文及从 1 开始的字符列。通过 stdin 输入带制表符的 x = y，实际报行 2、字符列 6，屏幕第 13 列的 y 与指示符对齐。

@@ -93,7 +93,8 @@ def main():
         if args.json:
             print(json.dumps(report, ensure_ascii=False))
         elif isinstance(exc, ModelError):
-            print(f"{args.model}:{exc.line}:{exc.col}: {exc}\n{exc.source}\n{' '*(exc.col-1)}^", file=sys.stderr)
+            display_column = len(exc.source[:exc.col - 1].expandtabs(8))
+            print(f"{args.model}:{exc.line}:{exc.col}: {exc}\n{exc.source.expandtabs(8)}\n{' '*display_column}^", file=sys.stderr)
         else:
             print(str(exc), file=sys.stderr)
         return 2
