@@ -72,3 +72,12 @@ python3 checks/demo.py
 `cross_slot.py` 为命令行及会话，`audit.py` 为抽槽、传播与搜索，`matching.py` 为匹配内核，`examples/` 为四个原创演示，`checks/` 可重跑全部验证，`evidence/` 保留运行结果。[阶段记录](STAGES.md) · [项目元数据](project.json)
 
 负责人为本批 P15 的独立项目负责人。源码、原创词表选择、题面及测试按 [MIT](LICENSE) 发布。引用材料只作比较，未随项目分发第三方词库、软件或报刊题目。
+
+### 哪些词能出现在某个全异分配里
+
+```sh
+python cross_slot.py examples/two-bays.json --slot 2A
+python checks/edge_oracle.py
+```
+
+在局部交点检查后，2A 仍有 AT、GO 两个候选；另一槽必须用 AT，所以任何全异分配都只能把 GO 留给 2A。报告中的 `distinct_support` 单列这组可用词。当全异覆盖本身不存在时，该项为 null，可查看 Hall 不足见证。全异分配只证明用词互异，判断整盘可填仍需独立满足交点字母。[样例检查结果](evidence/two-bays.txt)

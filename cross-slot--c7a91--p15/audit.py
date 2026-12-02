@@ -1,7 +1,7 @@
 """Crossword audit engine. Coordinates and character positions are one-based in reports."""
 from collections import defaultdict, deque
 import re
-from matching import maximum_matching
+from matching import maximum_matching, supported_words
 
 WORD = re.compile(r'[A-Za-z]+', re.ASCII)
 ROW = re.compile(r'[.#A-Za-z]+', re.ASCII)
@@ -205,16 +205,21 @@ def audit(prepared, style='open', budget=0):
     trace = []
     propagate(domains, arcs, trace)
     match = maximum_matching(domains)
+    supported = None if match["hall"] else supported_words(domains, match["assignment"])
+    emptied = {step["slot"]: step for step in trace}
     checked = {cell for a,i,b,j,cell in crossings}
     diagnostics = []
     slot_reports = {}
     for s, data in slots.items():
         unchecked = [coord for coord in data['cells'] if coord not in checked]
         slot_reports[s] = dict(**data, unchecked=unchecked, initial=initial[s], domain=sorted(domains[s]))
+        slot_reports[s]["distinct_support"] = sorted(supported[s]) if supported is not None else None
         if not initial[s]:
             diagnostics.append(dict(code='no-initial-candidate', slot=s, cell=data['cells'][0]))
         elif not domains[s]:
-            diagnostics.append(dict(code='crossing-wipeout', slot=s, cell=data['cells'][0]))
+            cause = emptied[s]
+            diagnostics.append(dict(code='crossing-wipeout', slot=s, cell=cause['cell'],
+                                    trace_step=cause['step'], neighbor=cause['neighbor']))
         if style == 'fully-checked' and unchecked:
             diagnostics.append(dict(code='unchecked-letters', slot=s, cells=unchecked))
     for cell in orphan:

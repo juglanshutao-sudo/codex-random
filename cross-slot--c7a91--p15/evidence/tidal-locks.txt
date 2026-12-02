@@ -3,12 +3,12 @@ Cross Slot | Tidal ledger: two incompatible locks
 Local checks = inconsistent   Distinct assignment = 0/6
 Hall shortage 6: {1A, 1D, 2D, 3D, 4A, 5A} needs 6 distinct words, neighborhood = {}
 Style = open   Diagnostics = 6
-  crossing-wipeout 1A @ r1c1
-  crossing-wipeout 1D @ r1c1
-  crossing-wipeout 2D @ r1c2
-  crossing-wipeout 3D @ r1c3
-  crossing-wipeout 4A @ r2c1
-  crossing-wipeout 5A @ r3c1
+  crossing-wipeout 1A @ r1c2 (step 1, neighbor 2D)
+  crossing-wipeout 1D @ r1c1 (step 2, neighbor 1A)
+  crossing-wipeout 2D @ r1c2 (step 3, neighbor 1A)
+  crossing-wipeout 3D @ r1c3 (step 4, neighbor 1A)
+  crossing-wipeout 4A @ r2c1 (step 5, neighbor 1D)
+  crossing-wipeout 5A @ r3c1 (step 6, neighbor 1D)
 Exact search = inconsistent   Nodes = 0/0
 1A  C..  r1c1–r1c3  locked=CAT
 Unchecked cells = none

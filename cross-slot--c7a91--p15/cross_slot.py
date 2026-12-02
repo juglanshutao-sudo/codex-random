@@ -58,7 +58,8 @@ def summary(report):
     print(f"Style = {report['style']}   Diagnostics = {len(report['diagnostics'])}")
     for d in report['diagnostics']:
         positions = d.get('cells') or [d['cell']]
-        print(f"  {d['code']} {d.get('slot', '')} @ {', '.join(map(label, positions))}")
+        cause = f" (step {d['trace_step']}, neighbor {d['neighbor']})" if 'trace_step' in d else ''
+        print(f"  {d['code']} {d.get('slot', '')} @ {', '.join(map(label, positions))}{cause}")
     print(f"Exact search = {exact['status']}   Nodes = {exact['nodes']}/{exact['budget']}")
     if exact['solution']:
         print('\n'.join('  ' + line for line in exact['solution']['grid']))
@@ -77,6 +78,8 @@ def inspect_slot(report, slot):
     print('Unchecked cells = ' + (', '.join(map(label, data['unchecked'])) or 'none'))
     print('Initial = ' + (', '.join(data['initial']) or '∅'))
     print('Surviving = ' + (', '.join(data['domain']) or '∅'))
+    if data["distinct_support"] is not None:
+        print("Supported by a distinct assignment = " + ", ".join(data["distinct_support"]))
     for cross in report['crossings']:
         if slot in (cross['a'], cross['b']):
             print(f"  {label(cross['cell'])}  {cross['a']}[{cross['a_pos']}] = {cross['b']}[{cross['b_pos']}]")

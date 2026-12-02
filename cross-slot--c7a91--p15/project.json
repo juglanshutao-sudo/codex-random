@@ -11,14 +11,31 @@
   "main_user_action": "检查槽位、锁定或解锁候选词，追踪冲突、重算并导出报告或修复后的格盘。",
   "core_mechanism": "双向交叉字母弧一致性固定点、最大二分匹配和交替路径 Hall 见证、可选定额分支搜索。",
   "technical_form": "Python 标准库批处理 CLI 和交互会话",
-  "keywords": ["crossword", "arc-consistency", "matching", "Hall witness", "editor"],
+  "keywords": [
+    "crossword",
+    "arc-consistency",
+    "matching",
+    "Hall witness",
+    "editor"
+  ],
   "project_path": "cross-slot--c7a91--p15",
   "entrypoint": "cross_slot.py",
   "run": "python3 cross_slot.py examples/harbor.json --solve 200 --slot 1A",
-  "version": "V1",
+  "version": "3.0.0",
   "status": "review",
   "owner": "/root/p15",
   "license": "MIT",
-  "evidence": ["evidence/v0-matching.json", "evidence/v1-oracle.json", "evidence/v1-tests.txt", "evidence/session.txt", "evidence/session-report.json"],
-  "stage_log": "STAGES.md"
+  "evidence": [
+    "evidence/v0-matching.json",
+    "evidence/v1-oracle.json",
+    "evidence/v1-tests.txt",
+    "evidence/session.txt",
+    "evidence/session-report.json",
+    "evidence/edge-support.json",
+    "evidence/two-bays.json"
+  ],
+  "stage_log": "STAGES.md",
+  "stage": "V3",
+  "review": "reviews/review_systems.md",
+  "demo": "evidence/session.txt"
 }

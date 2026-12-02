@@ -42,3 +42,60 @@ def maximum_matching(domains):
         witness = dict(slots=sorted(reached), words=neighbors,
                        shortage=len(reached) - len(neighbors))
     return dict(size=len(assigned), assignment=assigned, hall=witness)
+
+
+def supported_words(domains, assignment):
+    """Return edges that occur in some covering matching, given one such matching.
+
+    Contract matched word/slot pairs. Giving a slot a different occupied word
+    displaces that word's owner. The displacement succeeds on an alternating
+    cycle or when the displaced owner can reach an unused word.
+    """
+    owners = {word: slot for slot, word in assignment.items()}
+    neighbors = {s: set() for s in domains}
+    reverse = {s: set() for s in domains}
+    can_exit = set()
+    for s, words in domains.items():
+        for word in words:
+            if word not in owners:
+                can_exit.add(s)
+            elif owners[word] != s:
+                neighbors[s].add(owners[word])
+                reverse[owners[word]].add(s)
+    queue = deque(can_exit)
+    while queue:
+        for parent in reverse[queue.popleft()]:
+            if parent not in can_exit:
+                can_exit.add(parent)
+                queue.append(parent)
+
+    # Iterative Kosaraju traversal avoids Python recursion limits on large grids.
+    finish, visited = [], set()
+    for start in domains:
+        if start in visited:
+            continue
+        visited.add(start)
+        stack = [(start, iter(neighbors[start]))]
+        while stack:
+            node, children = stack[-1]
+            child = next(children, None)
+            if child is None:
+                finish.append(node)
+                stack.pop()
+            elif child not in visited:
+                visited.add(child)
+                stack.append((child, iter(neighbors[child])))
+    component = {}
+    for start in reversed(finish):
+        if start in component:
+            continue
+        component[start] = start
+        pending = [start]
+        while pending:
+            for parent in reverse[pending.pop()]:
+                if parent not in component:
+                    component[parent] = start
+                    pending.append(parent)
+    return {s: {w for w in words if w not in owners or owners[w] in can_exit
+                or component[s] == component[owners[w]]}
+            for s, words in domains.items()}
