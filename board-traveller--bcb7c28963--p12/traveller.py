@@ -12,6 +12,7 @@ import re
 import sys
 import tempfile
 
+from corrections import correction_report, render_corrections
 from scoring import comparisons, contract_parts
 
 
@@ -224,10 +225,20 @@ def main(args=None):
     check.add_argument("seat", choices=list("NESW"))
     check.add_argument("tricks", type=int)
     check.add_argument("vul", choices=["NONE", "NS", "EW", "BOTH"])
+    compare = sub.add_parser("compare", help="trace corrections through matchpoints and ranks")
+    compare.add_argument("plan", type=Path)
+    compare.add_argument("before", type=Path, help="original complete results CSV")
+    compare.add_argument("after", type=Path, help="corrected complete results CSV")
+    compare.add_argument("--out", type=Path, metavar="CHANGES.json")
     a = parser.parse_args(args)
     try:
         if a.command == "contract":
             print(json.dumps(contract_parts(a.bid.upper(), a.seat, a.tricks, a.vul), indent=2))
+        elif a.command == "compare":
+            doc = correction_report(report(a.plan, a.before), report(a.plan, a.after))
+            if a.out:
+                export(doc, a.out, (a.plan, a.before, a.after))
+            render_corrections(doc)
         else:
             doc = report(a.plan, a.results)
             if a.out:

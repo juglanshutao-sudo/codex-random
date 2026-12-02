@@ -1,0 +1,24 @@
+Expected exact result from independent arithmetic: 952/135
+
+compile (gross - (fee - reserve / quantity)) / (scale * -sign) -o price.json
+exit 0
+
+verify price.json
+verified  nodes=12  left=4  minimum=3  saved=1
+exit 0
+
+run price.json --plan left --var gross=17/3 --var fee=3/5 --var reserve=2 --var quantity=9 --var scale=3/4 --var sign=-1
+value=952/135  plan=left  peak=4
+exit 0
+
+run price.json --plan left --budget 3
+error: requires 4 slots, budget 3; first excess at pc 3 (height 4)
+exit 2
+
+run price.json --plan optimal --var gross=17/3 --var fee=3/5 --var reserve=2 --var quantity=9 --var scale=3/4 --var sign=-1
+value=952/135  plan=optimal  peak=3
+exit 0
+
+run price.json --plan optimal --budget 2
+error: requires 3 slots, budget 2; first excess at pc 8 (height 3)
+exit 2

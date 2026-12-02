@@ -51,3 +51,18 @@ cmp /tmp/club-a.json evidence/v1.json
 
 - V0 针对定约分段与符号，按独立提供的 12 个手算向量核对庄家得分及南北方向，同时检查一个包含平分的 MP 例。实际输出见 [v0.txt](evidence/v0.txt)。本阶段尚无跨桌输入与整场排名。
 - V1 加入排桌与成绩交叉校验、分场汇总、明细与安全导出。验收覆盖公开定约例、完整九桌次、跨场复用、并列、未打/单例、拒绝坏输入后原报告保留以及输入路径保护。输出见 [旅行表](evidence/v1-recap.txt) 和 [机器可读明细](evidence/v1.json)。不同牌号集合取得统一名次仍取决于赛事规程。
+- V2 独立评审在归档中核对七桌单牌、两个 +420 平局以及改成非法 14 墩时原报告的完整性，未发现需修正的计分问题。评审提供的排桌、成绩保存在 `tests/seven/`，运行 `python3 -B tests/seven_tables.py` 可核对每桌原分、双方向 MP 与两张排名表。复跑结果见 [七桌回归记录](evidence/v2.txt)。本阶段未修改评分规则。
+- V3 为记分主任加入更正复核，重用同一套排桌校验与评分逻辑。修订前后各进行一次全场计分，按场次及牌桌对齐。只改成绩单行序不会产生差异。即使定约改动恰好同分，也会记录那张单据。四项更正工作流验收见 [测试记录](evidence/v3-tests.txt)，原 V1 旅行表、JSON 均逐字节复验通过。
+
+## 一桌改分会影响谁
+
+ACBL 第 79C 条说明了对约定成绩的记录、计算错误进行更正的情形。赛事主任确认应登记的成绩后，另存一份完整的修订 CSV。是否接受更正以及时限由赛事方裁定。[ACBL 第 79 条](https://web2.acbl.org/documentlibrary/play/Laws-of-Duplicate-Bridge.pdf)
+
+```sh
+python3 -B traveller.py compare examples/movement.csv examples/results.csv examples/corrected.csv --out /tmp/club-a-changes.json
+python3 -B tests/correction_workflow.py
+```
+
+示例把第 1 轮第 1 桌的南家 4♥ 从 10 墩更正为 9 墩。该桌南北原分从 +420 降至 −50，比赛分从 1.5 降至 0。第 3 轮第 2 桌仍为 +420，原本并列的对手现在落后，该桌从 1.5 升至 2。东西 1 号的全场总分由 3/6 增至 4.5/6，名次从第二升至第一。见[更正前后逐桌对照](evidence/v3-correction.txt)与[完整 JSON](evidence/v3-correction.json)。
+
+每个变化的牌号下，`corrected slip` 标出直接更改的成绩单，`same-board comparison` 标出同牌受影响的其他桌。W/T/L 是该桌南北与其他南北结果比较的胜、平、负桌数。每对的汇总列出贡献改变的牌号、前后得分与名次。若其自身分数不动但被其他对赶上，记录名次变化；若改为未打导致可比较牌号集合不同，显示整场排名暂停的原因。没有实质变化时输出空的场次列表并保留两份成绩单的散列。更正对照只接受同一排桌表，适用于普通成绩录入复核。裁判调整分和排桌表修订仍须依赛事程序单独处理。

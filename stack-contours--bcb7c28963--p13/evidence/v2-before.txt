@@ -1,0 +1,13 @@
+verified  nodes=3  left=2  minimum=2  saved=0
+node offset  operator/operand   children    fixed   LR   RL  min  first
+   0      0  LOAD a             -             1 -    -       1  -
+   1      2  LOAD b             -             1 -    -       1  -
+   2      1  SUB                0,1           2    2    2    2  left
+left  pc  instruction -> height
+        0  LOAD a             -> 1
+        1  LOAD b             -> 2
+        2  SUB                -> 1
+optimal  pc  instruction -> height
+        0  LOAD b             -> 1
+        1  LOAD a             -> 2
+        2  RSUB               -> 1

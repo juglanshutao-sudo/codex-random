@@ -3,6 +3,7 @@ from copy import deepcopy
 import itertools
 import json
 import os
+import random
 from pathlib import Path
 import subprocess
 import sys
@@ -11,6 +12,7 @@ import unittest
 
 from folio import compare, verify
 from newick import InputError, parse
+from splits import candidate_pairs, crossing, span
 
 BASE = Path(__file__).resolve().parent
 EXAMPLES = BASE / "examples"
@@ -125,6 +127,74 @@ class Acceptance(unittest.TestCase):
         bad["counts"]["shared"] = False
         with self.assertRaisesRegex(InputError, "recomputed"):
             verify(bad,lt,rt,hashes)
+
+    def test_range_index_preserves_crossing_order(self):
+        rng = random.Random(276)
+        n = 256
+        full = (1 << n) - 1
+        for layout in ["local", "mixed", "interleaved"]:
+            def masks():
+                result = set()
+                while len(result) < 70:
+                    if layout == "local":
+                        lo = rng.randrange(n - 10)
+                        bits = rng.sample(range(lo, lo + 10), 3)
+                    elif layout == "interleaved":
+                        bits = [rng.randrange(32), rng.randrange(n - 32, n)]
+                    else:
+                        bits = rng.sample(range(n), rng.randint(2, 24))
+                    result.add(sum(1 << bit for bit in bits))
+                return sorted(result)
+            left, right = masks(), masks()
+            reference, overlapping = [], []
+            for a, b in itertools.product(left, right):
+                if crossing(a, b, full):
+                    reference.append((a, b))
+                lo, hi = span(a)
+                start, end = span(b)
+                if max(lo, start) <= min(hi, end):
+                    overlapping.append((a, b))
+            candidates = list(candidate_pairs(left, right))
+            self.assertEqual(candidates, overlapping)
+            self.assertEqual(reference, [(a,b) for a,b in candidates if crossing(a,b,full)])
+            if layout == "local":
+                self.assertLess(len(candidates), len(left) * len(right) // 5)
+            elif layout == "interleaved":
+                self.assertEqual(len(candidates), len(left) * len(right))
+
+    def test_scoped_reports_and_both_input_orders(self):
+        trees = [parse("((Aa,Bb),(Cc,Dd),(Ee,Ff));"),
+                 parse("((Aa,Cc),(Bb,Dd),(Ee,Ff));")]
+        for left, right in itertools.permutations(trees):
+            full = compare(left, right)
+            small = compare(left, right, differences_only=True)
+            self.assertEqual(small.pop("split_scope"), "differences")
+            self.assertEqual(small["splits"], [s for s in full["splits"] if s["present"] != "both"])
+            small["splits"] = full["splits"]
+            self.assertEqual(small, full)
+            self.assertEqual(full["rf"], 4)
+            self.assertEqual(len(full["certificates"]), 4)
+            for flag in [False, True]:
+                report = compare(left, right, differences_only=flag)
+                report["input_sha256"] = ["first", "second"]
+                verify(report, left, right, report["input_sha256"])
+        self.assertEqual(compare(trees[0], trees[0], differences_only=True)["splits"], [])
+
+    def test_duplicate_report_fields(self):
+        source = (BASE/"evidence"/"comparison.json").read_text()
+        for field, valid in [("rf", 2), ("shared", 1), ("incompatible_partners", 1)]:
+            token = f'"{field}": {valid}'
+            self.assertIn(token, source)
+            for first, last in [(valid,999), (999,valid), (valid,valid)]:
+                with self.subTest(field=field, first=first, last=last):
+                    edited = source.replace(token, f'"{field}": {first}, "{field}": {last}', 1)
+                    process = subprocess.run(
+                        [sys.executable, "-B", str(BASE/"folio.py"), "verify", "-",
+                         str(EXAMPLES/"left.nwk"), str(EXAMPLES/"right.nwk")],
+                        text=True, input=edited, capture_output=True)
+                    self.assertEqual(process.returncode, 2)
+                    self.assertIn(f"duplicate JSON field {field!r}", process.stderr)
+                    self.assertEqual(process.stdout, "")
 
     def test_cli_export_reopen_verify_misuse(self):
         def cli(*args, stdin=None):
