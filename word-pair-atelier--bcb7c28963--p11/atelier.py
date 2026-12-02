@@ -5,7 +5,7 @@ import json
 import sqlite3
 import sys
 
-from aligner import alignment, digest, links, read_pairs, tokens, train
+from aligner import alignment, digest, links, read_pairs, symmetrize, tokens, train
 from storage import load_model, review_key, revisions, revise, save_model
 
 
@@ -22,6 +22,9 @@ def show_alignment(result):
         print(f"{name}   " + "   ".join(f"{i} {w}" for i, w in enumerate(result[key])))
     print("交集   " + (edges_text(result["intersection"]) or "∅"))
     print("单向   " + (edges_text(result["disagreement"]) or "∅"))
+    if result["method"] != "intersection":
+        for stage, extra in result["additions"].items():
+            print(f"{stage} 新增   " + (edges_text(extra) or "∅"))
     for label, key, candidates in [("目标 ← 源", "forward", result["source"]),
                                    ("源 ← 目标", "reverse", result["target"])]:
         print(f"\n{label}    词 / 状态 / 概率最高的三个位置")
@@ -49,9 +52,11 @@ def metrics(counts):
             "f1": 2 * tp / (predicted + gold) if predicted + gold else None}
 
 
-def score(model, heldout):
+def score(model, heldout, compare=False):
     train_ids = set(model["train_pair_ids"])
     systems = ["intersection", "forward_links", "reverse_links", "diagonal_baseline"]
+    methods = ["grow-diag-final", "union"] if compare else []
+    systems.extend(methods)
     totals = {name: [0, 0, 0] for name in systems}
     rows = []
     for lineno, (src, tgt, gold) in enumerate(heldout, 1):
@@ -59,6 +64,13 @@ def score(model, heldout):
             raise ValueError(f"留出集第 {lineno} 行和训练句对重合")
         result = alignment(model, src, tgt)
         result["diagonal_baseline"] = {(i, i) for i in range(min(len(src), len(tgt)))}
+        comparison = {}
+        for method in methods:
+            chosen, additions = symmetrize(result["forward_links"], result["reverse_links"], method)
+            result[method] = chosen
+            extra = set(chosen) - set(result["intersection"])
+            comparison[method] = {"added_correct": sorted(extra & gold), "added_wrong": sorted(extra - gold),
+                                  "stages": additions}
         for name in systems:
             proposed = set(result[name])
             counts = [len(proposed & gold), len(proposed), len(gold)]
@@ -67,6 +79,8 @@ def score(model, heldout):
         rows.append({"line": lineno, "source": src, "target": tgt,
                      "intersection": sorted(chosen), "missing": sorted(gold - chosen),
                      "extra": sorted(chosen - gold)})
+        if compare:
+            rows[-1]["comparison"] = comparison
     return {"sentence_count": len(rows), "scores": {k: metrics(v) for k,v in totals.items()},
             "details": rows}
 
@@ -85,6 +99,8 @@ def main():
         cmd.add_argument("source", help="引号包围的源句")
         cmd.add_argument("target", help="引号包围的目标句")
         cmd.add_argument("--reviews", required=cmd is edit, help="SQLite 修订库路径")
+    align.add_argument("--sym", choices=["intersection", "grow-diag-final", "union"],
+                       default="intersection", help="自动候选生成方法；已保存修订优先采用")
     align.add_argument("--format", choices=["text", "json", "pharaoh"], default="text")
     edit.add_argument("--edges", required=True, help="完整的 i-j 词边，用空文本表示清空")
     edit.add_argument("--base", default=0, type=int, help="读取时的修订版本")
@@ -92,6 +108,7 @@ def main():
     evaluate = cmds.add_parser("score", help="以三列金标 TSV 评分")
     evaluate.add_argument("model")
     evaluate.add_argument("heldout")
+    evaluate.add_argument("--compare", action="store_true", help="增加两种扩边方法及逐句增边得失")
     evaluate.add_argument("--check-train", metavar="TSV", help="另读训练 TSV 核对句数和全部去重指纹")
     lex = cmds.add_parser("lexicon", help="查询某词的训练词汇概率")
     lex.add_argument("model")
@@ -112,7 +129,7 @@ def main():
             ids = {digest([s, t]) for s, t in pairs}
             if len(pairs) != model["sentence_count"] or ids != set(model["train_pair_ids"]):
                 raise ValueError("给定训练语料与模型记载的句数或指纹集合不符")
-        show_json(score(model, read_pairs(args.heldout, gold=True)))
+        show_json(score(model, read_pairs(args.heldout, gold=True), compare=args.compare))
         return
     if args.command == "lexicon":
         word = tokens(args.word) if args.word else [""]
@@ -132,8 +149,10 @@ def main():
         print(f"已保存修订 v{version}   {edges_text(sorted(chosen)) or '∅'}")
         return
     history = revisions(args.reviews, key) if args.reviews else []
+    suggested, additions = symmetrize(result["forward_links"], result["reverse_links"], args.sym)
+    result.update(method=args.sym, suggested=suggested, additions=additions)
     result.update(model_id=model_id, history=history, version=history[-1]["version"] if history else 0,
-                  effective=history[-1]["edges"] if history else result["intersection"])
+                  effective=history[-1]["edges"] if history else suggested)
     if args.format == "json":
         show_json(result)
     elif args.format == "pharaoh":

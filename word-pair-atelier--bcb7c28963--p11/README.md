@@ -88,3 +88,36 @@ python3 atelier.py score evidence/demo-model.json data/heldout.tsv --check-train
 ```
 
 有原训练 TSV 时，`--check-train` 重新计算规范化句对的全部指纹，并核对总行数。仅靠模型自述无法发现格式正确的替换指纹。即使有 TSV，上述核对也只证明去重集合和行数一致；行顺序、相同总数下重复句的频数分配，以及模型训练者的身份均不在验证范围。实测原模型拒绝重合句，畸形指纹、错误计数、轨迹长度冲突和与给定语料不符的合法指纹均在评分前报错。原始留出 JSON 逐项相同。见 [CLI 复验记录](evidence/v2-verification.json) 和 [元信息回归](tests/test_metadata.py)。
+
+## V3 · 比较自动扩边
+
+先用默认交集查看高一致性的词边，再用 `--sym grow-diag-final` 看单向候选能补回哪些位置。它从交集出发，在并集的八邻域内反复加入至少有一端尚未连线的边；停止生长后，再按正向、反向各扫一次，补入至少一端空缺的候选。`--sym union` 则采纳所有单向候选。三种方法都先按原来的规则处理 NULL、并列和词表外词。若两方向都未提出某条边，三种方法都无法自动找回它。
+
+```bash
+python3 atelier.py align evidence/demo-model.json \
+  'open the blue box and fill the blue bowl' 'ouvre la boîte bleue et remplis le bol bleu' \
+  --sym grow-diag-final
+python3 atelier.py score evidence/demo-model.json data/heldout.tsv --check-train data/train.tsv --compare
+python3 atelier.py score evidence/demo-model.json data/coordination-probes.tsv --check-train data/train.tsv --compare
+```
+
+同一句中有两处 blue。正向后验分不清它们的位置，反向则把两处都指向同一个 bleu。扩边的邻域步骤找回正确的 `7-8`，最后的反向扫描多连了 `2-8`。在 JSON 里，`suggested` 是当前方法的建议，`additions` 给出新边来自哪个步骤，`effective` 是实际导出结果。复核同一模型、同一句对时，无论切换哪种方法，都优先采用已保存的完整人工边集，清空的修订也会保留。[复核往返测试](tests/test_symmetry.py)
+
+| 数据与方法 | 命中/预测/金标 | 精确率 | 召回率 | F1 |
+|---|---:|---:|---:|---:|
+| 原始冻结留出 10 句，交集、grow-diag-final、并集各自结果 | 30/30/40 | 1.000 | 0.750 | 0.857 |
+| 补充并列句 5 句，交集 | 19/19/40 | 1.000 | 0.475 | 0.644 |
+| 补充并列句，grow-diag-final | 21/23/40 | 0.913 | 0.525 | 0.667 |
+| 补充并列句，并集 | 21/23/40 | 0.913 | 0.525 | 0.667 |
+| 补充并列句，同序基线 | 34/40/40 | 0.850 | 0.850 | 0.850 |
+
+原始十句的两方向候选完全相同。为观察相异候选，另编了五个含并列动作、重复词和连词的句对，在执行比较前写好金标，训练仍只用原来的 40 句。补充例中扩边找回 2 个正确对应，也多出 2 个错误对应。同序基线在这组同序成分较多的句子上获得最高 F1。这五句只用于说明算法在特定结构上的行为，没有据此选择参数；其成绩与原留出分开报告。[原留出比较](evidence/v3-heldout.json) · [补充样例及金标](data/coordination-probes.tsv) · [补充逐句得失](evidence/v3-coordination.json)
+
+2026-12-02 UTC 核读并实际编译了 fast_align 的 `atools`，固定提交为 `cab1e9aac8d3bb02ff5ae58218d8d225a039fa11`。本实现与该版按源、目标下标顺序扫描单向候选，区分邻域生长、正向最终扫描和反向最终扫描。将同一批正反向词边分别交给两个独立可执行入口，在 10 个原留出句、5 个并列句及 500 个固定种子随机位置矩阵上，515 次逐边比较全部相同。此比较验证给定方向边后的对称化流程；两个工具的训练模型不同。[固定版本上游源码](https://github.com/clab/fast_align/blob/cab1e9aac8d3bb02ff5ae58218d8d225a039fa11/src/atools.cc#L146-L264) · [比较脚本](tests/atools_parity.py) · [比较结果](evidence/v3-atools-parity.json)
+
+如需重跑参照实验，在该固定提交的 fast_align 源码根目录编译，再回到本项目目录执行第二条命令。普通训练、评分及七项回归用例均可仅用 Python 运行。
+
+```bash
+g++ -O2 -std=c++11 -I. src/atools.cc src/alignment_io.cc -o /tmp/p11-atools
+python3 -B tests/atools_parity.py /tmp/p11-atools
+```

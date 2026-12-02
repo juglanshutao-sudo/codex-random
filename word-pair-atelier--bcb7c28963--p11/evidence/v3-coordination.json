@@ -1,0 +1,523 @@
+{
+  "sentence_count": 5,
+  "scores": {
+    "intersection": {
+      "correct": 19,
+      "predicted": 19,
+      "gold": 40,
+      "precision": 1.0,
+      "recall": 0.475,
+      "f1": 0.6440677966101694
+    },
+    "forward_links": {
+      "correct": 19,
+      "predicted": 19,
+      "gold": 40,
+      "precision": 1.0,
+      "recall": 0.475,
+      "f1": 0.6440677966101694
+    },
+    "reverse_links": {
+      "correct": 21,
+      "predicted": 23,
+      "gold": 40,
+      "precision": 0.9130434782608695,
+      "recall": 0.525,
+      "f1": 0.6666666666666666
+    },
+    "diagonal_baseline": {
+      "correct": 34,
+      "predicted": 40,
+      "gold": 40,
+      "precision": 0.85,
+      "recall": 0.85,
+      "f1": 0.85
+    },
+    "grow-diag-final": {
+      "correct": 21,
+      "predicted": 23,
+      "gold": 40,
+      "precision": 0.9130434782608695,
+      "recall": 0.525,
+      "f1": 0.6666666666666666
+    },
+    "union": {
+      "correct": 21,
+      "predicted": 23,
+      "gold": 40,
+      "precision": 0.9130434782608695,
+      "recall": 0.525,
+      "f1": 0.6666666666666666
+    }
+  },
+  "details": [
+    {
+      "line": 1,
+      "source": [
+        "open",
+        "the",
+        "blue",
+        "box",
+        "and",
+        "fill",
+        "the",
+        "blue",
+        "bowl"
+      ],
+      "target": [
+        "ouvre",
+        "la",
+        "boîte",
+        "bleue",
+        "et",
+        "remplis",
+        "le",
+        "bol",
+        "bleu"
+      ],
+      "intersection": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          8,
+          7
+        ]
+      ],
+      "missing": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "extra": [],
+      "comparison": {
+        "grow-diag-final": {
+          "added_correct": [
+            [
+              7,
+              8
+            ]
+          ],
+          "added_wrong": [
+            [
+              2,
+              8
+            ]
+          ],
+          "stages": {
+            "grow-diag": [
+              [
+                7,
+                8
+              ]
+            ],
+            "final-forward": [],
+            "final-reverse": [
+              [
+                2,
+                8
+              ]
+            ]
+          }
+        },
+        "union": {
+          "added_correct": [
+            [
+              7,
+              8
+            ]
+          ],
+          "added_wrong": [
+            [
+              2,
+              8
+            ]
+          ],
+          "stages": {
+            "union": [
+              [
+                2,
+                8
+              ],
+              [
+                7,
+                8
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "line": 2,
+      "source": [
+        "carry",
+        "the",
+        "small",
+        "basket",
+        "and",
+        "wash",
+        "the",
+        "small",
+        "cup"
+      ],
+      "target": [
+        "porte",
+        "le",
+        "petit",
+        "panier",
+        "et",
+        "lave",
+        "la",
+        "petite",
+        "tasse"
+      ],
+      "intersection": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "missing": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "extra": [],
+      "comparison": {
+        "grow-diag-final": {
+          "added_correct": [
+            [
+              2,
+              2
+            ]
+          ],
+          "added_wrong": [
+            [
+              7,
+              2
+            ]
+          ],
+          "stages": {
+            "grow-diag": [
+              [
+                2,
+                2
+              ]
+            ],
+            "final-forward": [],
+            "final-reverse": [
+              [
+                7,
+                2
+              ]
+            ]
+          }
+        },
+        "union": {
+          "added_correct": [
+            [
+              2,
+              2
+            ]
+          ],
+          "added_wrong": [
+            [
+              7,
+              2
+            ]
+          ],
+          "stages": {
+            "union": [
+              [
+                2,
+                2
+              ],
+              [
+                7,
+                2
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "line": 3,
+      "source": [
+        "open",
+        "the",
+        "door",
+        "and",
+        "close",
+        "the",
+        "window"
+      ],
+      "target": [
+        "ouvre",
+        "la",
+        "porte",
+        "et",
+        "ferme",
+        "la",
+        "fenêtre"
+      ],
+      "intersection": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "missing": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "extra": [],
+      "comparison": {
+        "grow-diag-final": {
+          "added_correct": [],
+          "added_wrong": [],
+          "stages": {
+            "grow-diag": [],
+            "final-forward": [],
+            "final-reverse": []
+          }
+        },
+        "union": {
+          "added_correct": [],
+          "added_wrong": [],
+          "stages": {
+            "union": []
+          }
+        }
+      }
+    },
+    {
+      "line": 4,
+      "source": [
+        "fold",
+        "the",
+        "paper",
+        "then",
+        "cut",
+        "the",
+        "cloth"
+      ],
+      "target": [
+        "plie",
+        "le",
+        "papier",
+        "puis",
+        "coupe",
+        "le",
+        "tissu"
+      ],
+      "intersection": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "missing": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "extra": [],
+      "comparison": {
+        "grow-diag-final": {
+          "added_correct": [],
+          "added_wrong": [],
+          "stages": {
+            "grow-diag": [],
+            "final-forward": [],
+            "final-reverse": []
+          }
+        },
+        "union": {
+          "added_correct": [],
+          "added_wrong": [],
+          "stages": {
+            "union": []
+          }
+        }
+      }
+    },
+    {
+      "line": 5,
+      "source": [
+        "empty",
+        "the",
+        "bowl",
+        "and",
+        "lift",
+        "the",
+        "empty",
+        "basket"
+      ],
+      "target": [
+        "vide",
+        "le",
+        "bol",
+        "et",
+        "soulève",
+        "le",
+        "panier",
+        "vide"
+      ],
+      "intersection": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "missing": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "extra": [],
+      "comparison": {
+        "grow-diag-final": {
+          "added_correct": [],
+          "added_wrong": [],
+          "stages": {
+            "grow-diag": [],
+            "final-forward": [],
+            "final-reverse": []
+          }
+        },
+        "union": {
+          "added_correct": [],
+          "added_wrong": [],
+          "stages": {
+            "union": []
+          }
+        }
+      }
+    }
+  ]
+}
