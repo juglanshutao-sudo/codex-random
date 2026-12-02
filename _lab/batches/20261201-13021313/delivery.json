@@ -6,7 +6,7 @@
       "title": "细梁锁定实验",
       "category": "F",
       "owner": "/root/p01",
-      "status": "研发与独立复验通过，等待主分支整合",
+      "status": "已交付主分支并核对远端",
       "exploration": true,
       "reviews": [
         "reviews/final.md",
@@ -16,14 +16,17 @@
       ],
       "tested_commit": "7a2236b6f8a6f269f160ff487b861d07cd2a2441",
       "source_commit": "7a2236b6f8a6f269f160ff487b861d07cd2a2441",
-      "evidence": "results/graded.csv"
+      "evidence": "results/graded.csv",
+      "integrated_verified": true,
+      "delivery_commit": "9a3d003a904a7ff91bdcd6f66528eee07842952b",
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
     },
     "P02": {
       "directory": "posting-run--13021313--p02",
       "title": "倒排表的交叉点",
       "category": "G",
       "owner": "/root/p02",
-      "status": "研发与独立复验通过，等待主分支整合",
+      "status": "已交付主分支并核对远端",
       "exploration": true,
       "reviews": [
         "reviews/final.md",
@@ -33,14 +36,17 @@
       ],
       "tested_commit": "89f48d21674477f5355a5982dbafae7f8d60c551",
       "source_commit": "89f48d21674477f5355a5982dbafae7f8d60c551",
-      "evidence": "evidence/sensitivity.txt"
+      "evidence": "evidence/sensitivity.txt",
+      "integrated_verified": true,
+      "delivery_commit": "9a3d003a904a7ff91bdcd6f66528eee07842952b",
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
     },
     "P03": {
       "directory": "shockband--13021313--p03",
       "title": "变点后的预测带",
       "category": "F",
       "owner": "/root/p03",
-      "status": "研发与独立复验通过，等待主分支整合",
+      "status": "已交付主分支并核对远端",
       "exploration": true,
       "reviews": [
         "reviews/final.md",
@@ -50,14 +56,17 @@
       ],
       "tested_commit": "7715b29ac4f17906aab7bc178a6bc1f96e053c1b",
       "source_commit": "7715b29ac4f17906aab7bc178a6bc1f96e053c1b",
-      "evidence": "recovery.md"
+      "evidence": "recovery.md",
+      "integrated_verified": true,
+      "delivery_commit": "9a3d003a904a7ff91bdcd6f66528eee07842952b",
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
     },
     "P04": {
       "directory": "tickwheel--13021313--p04",
       "title": "同刻排队实验",
       "category": "G",
       "owner": "/root/p04",
-      "status": "研发与独立复验通过，等待主分支整合",
+      "status": "已交付主分支并核对远端",
       "exploration": true,
       "reviews": [
         "reviews/final.md",
@@ -67,7 +76,10 @@
       ],
       "tested_commit": "e92c0eba53051722d9f3edfded68fc2830302f75",
       "source_commit": "e92c0eba53051722d9f3edfded68fc2830302f75",
-      "evidence": "evidence/current/transitions.md"
+      "evidence": "evidence/current/transitions.md",
+      "integrated_verified": true,
+      "delivery_commit": "9a3d003a904a7ff91bdcd6f66528eee07842952b",
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
     },
     "P05": {
       "directory": "dwc-link--13021313--p05",
@@ -112,7 +124,7 @@
       "title": "灯光走谱",
       "category": "D",
       "owner": "/root/p07",
-      "status": "研发与独立复验通过，等待主分支整合",
+      "status": "已交付主分支并核对远端",
       "exploration": false,
       "reviews": [
         "reviews/final.md",
@@ -121,7 +133,10 @@
       "tested_commit": "a5d62a72bf4282acccb141add07ec9118be26af1",
       "source_commit": "a5d62a72bf4282acccb141add07ec9118be26af1",
       "evidence": "evidence/v3/comparison.txt",
-      "demand_evidence": "METHOD.md"
+      "demand_evidence": "METHOD.md",
+      "integrated_verified": true,
+      "delivery_commit": "9a3d003a904a7ff91bdcd6f66528eee07842952b",
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
     },
     "P08": {
       "directory": "shapeledger--13021313--p08",
@@ -195,7 +210,7 @@
       "title": "环针谱",
       "category": "D",
       "owner": "/root/p13",
-      "status": "研发与独立复验通过，等待主分支整合",
+      "status": "已交付主分支并核对远端",
       "exploration": false,
       "reviews": [
         "reviews/final.md",
@@ -204,7 +219,10 @@
       "tested_commit": "1dbf4b04f7c5618f621708ba2c53c953b2171aa5",
       "source_commit": "1dbf4b04f7c5618f621708ba2c53c953b2171aa5",
       "evidence": "evidence/visual/tidepool.pdf",
-      "demand_evidence": "evidence/design.md"
+      "demand_evidence": "evidence/design.md",
+      "integrated_verified": true,
+      "delivery_commit": "9a3d003a904a7ff91bdcd6f66528eee07842952b",
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
     },
     "P14": {
       "directory": "inkdie--13021313--p14",
