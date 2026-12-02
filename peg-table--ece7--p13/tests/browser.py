@@ -55,6 +55,17 @@ def run():
             page.keyboard.press(str(i))
         assert page.locator("#finishTitle").inner_text()=="结算 · 未达目标"
         assert page.locator("#score").inner_text()=="11"
+        page.locator("#replayBtn").click()
+        page.locator("#step").focus()
+        page.keyboard.press("Home")
+        page.locator("#next").click()
+        assert "改走列 4 可得 21 分，多 5 分" in page.locator("#comparison").inner_text()
+        page.locator("[data-option='3']").click()
+        assert "4 → 1 → 2 → 1 → 4 → 3 → 2 → 3" in page.locator("#witness").inner_text()
+        assert "15 点 +2 · 5 张顺子 +5" in page.locator("#witness").inner_text()
+        page.screenshot(path=OUT/"comparison.png", animations="disabled")
+        page.keyboard.press("Escape")
+        assert page.locator("#score").inner_text()=="11"
         page.locator("#new").click()
         page.locator("#mode").select_option("table")
         page.locator("#seedInput").fill("0317")
@@ -109,8 +120,16 @@ def run():
         finish_rect = small.locator("#finish").bounding_box()
         assert finish_rect["y"] >= 0 and finish_rect["y"] + finish_rect["height"] <= 844
         small.screenshot(path=OUT/"mobile-win.png", animations="disabled")
+        small.locator("#replayBtn").tap()
+        small.locator("#step").focus()
+        small.keyboard.press("Home")
+        small.locator("#next").tap()
+        small.locator("[data-option='0']").tap()
+        assert "列 1 的一条最优续法" in small.locator("#witness").inner_text()
+        assert small.locator("#dialog").evaluate("(el)=>el.scrollWidth<=el.clientWidth")
+        small.screenshot(path=OUT/"comparison-mobile.png", animations="disabled")
         assert not errors, errors
-        results={"browser":"Chromium "+browser.version,"mobileWin":{"focus":"finish","bounds":finish_rect},"checks":["35 target visible on same board as 2 points; initial mobile rules open","separate blocked 4♣ at 29 and next A♠ at step 17","52 keyboard plays for 36 points, replay import, completed reload and 0–52 history","8-card win 21 and loss 11 using keyboard","two plays, saved reload, export round-trip fields, invalid import kept current game","390×844 touch play; 320px overflow and minimum card width"],"desktop":"1280×850","mobile":"390×844","pageErrors":errors}
+        results={"browser":"Chromium "+browser.version,"mobileWin":{"focus":"finish","bounds":finish_rect},"checks":["counterfactual first move ceilings 16 vs 21, alternate legal witness and +7 combination, original score preserved","35 target visible on same board as 2 points; initial mobile rules open","separate blocked 4♣ at 29 and next A♠ at step 17","52 keyboard plays for 36 points, replay import, completed reload and 0–52 history","8-card win 21 and loss 11 using keyboard","two plays, saved reload, export round-trip fields, invalid import kept current game","390×844 touch play; 320px overflow and minimum card width"],"desktop":"1280×850","mobile":"390×844","pageErrors":errors}
         print(json.dumps(results,ensure_ascii=False,indent=2))
         browser.close()
     server.shutdown()

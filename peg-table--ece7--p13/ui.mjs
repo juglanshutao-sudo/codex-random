@@ -7,6 +7,7 @@ import {
   legal,
   replay,
   targetFor,
+  endgameChoices,
 } from './engine.mjs'
 
 const $ = (id) => document.getElementById(id)
@@ -643,6 +644,76 @@ $('exportBtn').onclick = () => {
   link.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
+function compareEndgame(position, actual, step) {
+  const section = $('comparison')
+  const choices = endgameChoices(position)
+  const best = choices.reduce((leader, choice) =>
+    choice.score > leader.score ? choice : leader,
+  )
+  const played = choices.find((choice) => choice.col === actual)
+  let summary = '发牌后最高可得 ' + best.score + ' 分。'
+  if (played) {
+    summary =
+      played.score === best.score
+        ? '实走列 ' + (actual + 1) + ' 保留了最高终分 ' + best.score + ' 分。'
+        : '实走列 ' +
+          (actual + 1) +
+          ' 最多 ' +
+          played.score +
+          ' 分，改走列 ' +
+          (best.col + 1) +
+          ' 可得 ' +
+          best.score +
+          ' 分，多 ' +
+          (best.score - played.score) +
+          ' 分。'
+  }
+  section.innerHTML =
+    '<h3>第 ' +
+    step +
+    ' 手出牌前</h3><p>' +
+    summary +
+    '</p><small>选一列，查看从这一步可达到的最高终分。</small><div class="alternatives" id="options"></div><div class="witness" id="witness" aria-live="polite"></div>'
+  for (const choice of choices) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.dataset.option = String(choice.col)
+    button.innerHTML =
+      '<small>列 ' +
+      (choice.col + 1) +
+      (actual === choice.col ? '·实走' : '') +
+      '</small><b>' +
+      printed(choice.line[0].card) +
+      '</b><span>' +
+      choice.score +
+      ' 分</span>'
+    button.onclick = () => select(choice)
+    $('options').append(button)
+  }
+  function select(choice) {
+    for (const button of $('options').children) {
+      button.setAttribute(
+        'aria-pressed',
+        String(Number(button.dataset.option) === choice.col),
+      )
+    }
+    const peak = choice.line.reduce((leader, e) =>
+      e.delta > leader.delta ? e : leader,
+    )
+    $('witness').innerHTML =
+      '<strong>列 ' +
+      (choice.col + 1) +
+      ' 的一条最优续法</strong><p>列序　' +
+      choice.line.map((e) => e.col + 1).join(' → ') +
+      '</p><p>单手最高　' +
+      printed(peak.card) +
+      ' · ' +
+      awards(peak) +
+      '</p>'
+  }
+  select(played || best)
+}
+
 $('replayBtn').onclick = () => {
   const n = state.log.length
   dialog(
@@ -651,7 +722,7 @@ $('replayBtn').onclick = () => {
       n +
       '" value="' +
       n +
-      '"><div class="button-row"><button id="prev" class="secondary">上一手</button><button id="next" class="secondary">下一手</button></div>',
+      '"><div class="button-row"><button id="prev" class="secondary">上一手</button><button id="next" class="secondary">下一手</button></div><section id="comparison" aria-label="残局选择推演"></section>',
   )
   const moves = state.log.map((e) => e.col)
   function show(i) {
@@ -674,6 +745,10 @@ $('replayBtn').onclick = () => {
       '<p><small>列顶　' +
       s.columns.map((c) => (c[0] ? face(c[0]) : '—')).join('　') +
       '</small></p>'
+    if (spec.mode === 'lesson') {
+      const before = replay(spec, moves.slice(0, Math.max(0, i - 1)))
+      compareEndgame(before, e?.col, Math.max(i, 1))
+    }
     $('stepLabel').textContent = i + ' / ' + n
     $('step').value = i
     $('prev').disabled = i === 0

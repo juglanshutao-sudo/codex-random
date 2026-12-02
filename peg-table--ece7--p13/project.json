@@ -12,10 +12,10 @@
     "四列残局",
     "确定性回放"
   ],
-  "status": "v2_awaiting_recheck",
-  "version": "V2",
+  "status": "v3_awaiting_recheck",
+  "version": "V3",
   "run": "python3 -m http.server 8013 --bind 127.0.0.1（在本目录运行，然后访问 http://localhost:8013/）",
-  "review": "已修复视觉盲审与独立功能评审的问题，已实操自验，待独立复验",
+  "review": "视觉与功能审查的问题已修正，新增残局反事实推演与实测。等待独立复验。",
   "evidence": [
     "examples/v0.mjs",
     "evidence/v0.json",
@@ -27,6 +27,8 @@
     "examples/end-08.json",
     "DEVELOPMENT.md",
     "evidence/blocked.png",
-    "evidence/mobile-win.png"
+    "evidence/mobile-win.png",
+    "evidence/comparison.png",
+    "evidence/comparison-mobile.png"
   ]
 }

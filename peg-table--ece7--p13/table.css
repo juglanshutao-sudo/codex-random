@@ -885,3 +885,58 @@ dialog small {
     height: calc(12px + 21px * var(--peg-rows, 4));
   }
 }
+#comparison:not(:empty) {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.alternatives {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 8px 0;
+}
+.alternatives button {
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+  padding: 8px;
+  background: #faf7ed;
+  border: 1px solid #babca9;
+  border-radius: 4px;
+}
+.alternatives button[aria-pressed='true'] {
+  border: 2px solid var(--green);
+  background: #e1eadb;
+  padding: 7px;
+}
+.alternatives b {
+  font: 700 23px Georgia;
+}
+.alternatives small,
+.alternatives span {
+  font-size: 12px;
+}
+.witness {
+  padding: 10px 12px;
+  border-left: 3px solid #a4884b;
+  background: var(--pale);
+  font-size: 13px;
+}
+.witness p {
+  margin: 3px 0;
+}
+.replay-step {
+  accent-color: var(--green);
+  min-height: 24px;
+}
+.alternatives button {
+  -webkit-tap-highlight-color: transparent;
+}
+.alternatives small {
+  white-space: nowrap;
+}
+@media (max-width: 390px) {
+  .alternatives small {
+    font-size: 10px;
+  }
+}

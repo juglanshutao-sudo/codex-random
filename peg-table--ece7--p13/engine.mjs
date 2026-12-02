@@ -161,3 +161,22 @@ export function replay(spec, moves) {
   for (const col of moves) state = play(state, col)
   return state
 }
+
+// All eight cards are public in the lesson. Each row has an attainable witness:
+// tied continuations keep the first route in ascending column order.
+export function endgameChoices(state) {
+  if (state.left > 8) throw Error('精确推演仅用于不超过八张的残局')
+  function bestLeaf(position) {
+    if (!position.left) return position
+    let best = null
+    for (const col of legal(position)) {
+      const leaf = bestLeaf(play(position, col))
+      if (!best || leaf.score > best.score) best = leaf
+    }
+    return best
+  }
+  return legal(state).map((col) => {
+    const leaf = bestLeaf(play(state, col))
+    return { col, score: leaf.score, line: leaf.log.slice(state.log.length) }
+  })
+}

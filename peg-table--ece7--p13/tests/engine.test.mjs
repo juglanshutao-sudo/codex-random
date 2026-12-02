@@ -11,6 +11,7 @@ import {
   finishGreedy,
   endgame,
   targetFor,
+  endgameChoices,
   replay,
   deal,
 } from '../engine.mjs'
@@ -123,4 +124,29 @@ test('invalid replay data rejected', () => {
     { mode: 'table', seed: 'x'.repeat(49) },
   ])
     assert.throws(() => deal(invalid))
+})
+
+test('counterfactual ceilings have playable optimal witnesses at each step', () => {
+  const spec = { mode: 'lesson', seed: 'END-08' }
+  let s = deal(spec)
+  assert.deepEqual(
+    endgameChoices(s).map((c) => c.score),
+    [16, 16, 18, 21],
+  )
+  const win = [3, 0, 1, 0, 3, 2, 1, 2]
+  for (let step = 0; step < win.length; step++) {
+    const choices = endgameChoices(s)
+    for (const choice of choices) {
+      const terminal = replay(spec, [
+        ...win.slice(0, step),
+        ...choice.line.map((e) => e.col),
+      ])
+      assert.equal(terminal.left, 0)
+      assert.equal(terminal.score, choice.score)
+      assert.equal(choice.line[0].col, choice.col)
+    }
+    s = play(s, win[step])
+  }
+  assert.deepEqual(endgameChoices(s), [])
+  assert.throws(() => endgameChoices(deal({ mode: 'table', seed: '0317' })))
 })
