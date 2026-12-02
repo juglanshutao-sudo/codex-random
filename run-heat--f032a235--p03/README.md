@@ -64,3 +64,19 @@ python -B run_heat.py replay /tmp/run-heat-seed114.csv --policy heat
 在 drift 种子 100，两策略在事件 1792 后首次作出不同选择。两个候选均需 3,072 字节；文件 16 的交集覆盖 1,151 个整数键，文件 3 的交集覆盖 959 个。窗口最近 217 次负查中，各自都只有 12 次落入交集。cold 选文件 16，heat 同分后选较早创建的文件 3。该种子最终负查 p95 分别为 3 和 4。这个共同状态展示了有限窗口如何使不同候选同分；单个决策不能量化它对整条轨迹的因果贡献。[决策快照](results/decision.json)
 
 运行 `python -B ablation.py results/grid.csv /tmp` 从主网格和种子生成器重建次要消融的 CSV、摘要和共同状态。此次分析回应独立方法、文献评审，采用相同主数据。
+
+## 加入文件级 Bloom 过滤器后，热点优势还剩多少？
+
+在三个合成族各取 6 个种子，每条 20,000 次操作，四种策略逐一重放完全相同的轨迹。热点族中，heat 相对 overlap 每个种子的负查 p95 平均少探测 2.33 个文件（关闭）、1.50 个文件（4 位/键）、0.33 个文件（10 位/键）。在 10 位预算下，只有 2/6 个种子仍严格改善，另外 4 个持平。与此同时，均匀族在 10 位下四策略的 p95 均为 1。这里的重复单位是种子，窗口比主网格短；两个网格的无过滤器对照分别报告。[附加协议](docs/bloom-protocol.md) · [四策略、三种位图预算汇总](results/bloom.md) · [全部 216 次回放](results/bloom.csv)
+
+每个不可变文件的位图写入所有实际键，包括墓碑。查询任一对应位为零即可跳过文件；各位均置位时才访问文件取得版本。两种非零预算各检查 2,676,677 个范围内候选，4 位和 10 位的缺键文件假阳性率分别为 14.83%、0.94%。两个预算都保持相同的真实文件键命中数和逻辑结果。每组写放大只计数据记录，位图累计构建字节另列，未测过滤器 CPU 或设备 I/O。
+
+```sh
+python -B run_heat.py replay examples/drift.csv --rows 4 --bloom-bits 10
+python -B bloom_study.py --jobs 3 --out /tmp/run-heat-bloom
+cmp results/bloom.csv /tmp/run-heat-bloom/bloom.csv
+cmp results/bloom.md /tmp/run-heat-bloom/bloom.md
+sh verify.sh
+```
+
+第一条命令对 24 个文件候选排除 16 个，8 个真实存在，0 个假阳性；最终 94 个可见键，负查 p95 为 0。参数接受 0–32 的整数，0 为默认关闭。[位图源码](bloom.py) · [敏感性实验脚本](bloom_study.py)
