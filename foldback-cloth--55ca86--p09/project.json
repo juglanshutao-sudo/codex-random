@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-55ca865826",
+  "project_id": "20261202-55ca865826-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "title": "双面家书",
+  "category": "D",
+  "purpose": "双层织物设计者",
+  "main_user_action": "把双面图案映射为换层织物并查看翻面和织造顺序",
+  "core_mechanism": "以两套经纬与换层约束求逐综提花和镜读反面，以交织回算检验织稿",
+  "inputs_outputs": "图案、纱色和重复单元→双面图、提综表与织稿",
+  "distinct_from_related_projects": [
+    "inverse-weave-lab反推单层，本项约束双层互补且可交叉换层"
+  ],
+  "project_path": "foldback-cloth--55ca86--p09",
+  "work_branch": "batch/20261202-55ca865826",
+  "transaction_id": "55ca865826-intake",
+  "attempt_id": "f4c4d18523ce4810aa54726e8ad4ed82",
+  "claim_event_id": "55ca865826-intake-P09",
+  "claim_sequence": 1328,
+  "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
+  "status": "v1_frozen_for_review",
+  "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "独立视觉与功能评审；尚无实物试织",
+  "run": "python3 -m http.server 8049 --bind 127.0.0.1",
+  "demo": "demo/weaving-workbook.pdf",
+  "entry": "index.html",
+  "review": "等待独立评审",
+  "version": "1.0.0",
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/model-check.json",
+    "evidence/browser.json",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/print-contact.png"
+  ]
+}
