@@ -1,0 +1,9 @@
+Eligible count N=3 | label endpoint L=9 | k=2 | subsets=3
+maximum   rank    subsets   probability
+      5      2          1   1/3
+      9      3          2   2/3
+estimator   target             mean         bias          mse
+maximum     eligible_count      23/3         14/3         76/3
+maximum     label_endpoint      23/3         -4/3         16/3
+corrected   eligible_count      21/2         15/2        257/4
+corrected   label_endpoint      21/2          3/2         41/4
