@@ -3,7 +3,7 @@
   "project_id": "20261201-7cd83307-P02",
   "slot": "P02",
   "owner": "/root/p02",
-  "status": "awaiting_independent_retest",
+  "status": "已通过研发与独立复验",
   "version": "V3",
   "title": "Surveyor's Sum",
   "category": "F",
@@ -41,13 +41,13 @@
     "evidence/v3.sha256",
     "evidence/tests-v3.txt"
   ],
-  "review": [
-    "reviews/p05-v1.md",
-    "reviews/p06-v1.md",
-    "reviews/p07-v1.md"
-  ],
+  "review": "reviews/README.md",
   "hypothesis_status": "supported within the prespecified grid",
   "review_paths": [
     "reviews"
-  ]
+  ],
+  "batch_id": "20261201-7cd83307",
+  "core_mechanism": "Separate coordinate quantization from cancellation with translated shoelace, compensated sums and exact rational input and binary-float oracles.",
+  "validated_commit": "ffdbfc50823c45737a6f4299e65e5f9a2bc56b31",
+  "demo": "evidence/frontier.png"
 }
