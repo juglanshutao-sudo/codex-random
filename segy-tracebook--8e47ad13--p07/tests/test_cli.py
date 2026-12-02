@@ -76,6 +76,23 @@ class Workflow(unittest.TestCase):
                 self.assertEqual(self.build(sample_file(ext=-1, blocks=blocks))["first_trace"], 10000)
                 self.book.unlink()
 
+    def test_spaced_endtext_and_column_one(self):
+        for codec in ("ascii", "cp500"):
+            marker = "(( S E G : End Text ))".ljust(78) + "\r\n"
+            rest = (" " * 78 + "\r\n") * 39
+            self.build(sample_file(ext=-1, blocks=[(marker+rest).encode(codec)]))
+            self.book.unlink()
+            self.src.write_bytes(sample_file(ext=-1, blocks=[(" "+marker[:-1]+rest).encode(codec)]))
+            self.cli("build", self.src, self.book, ok=False)
+
+    def test_audit_detects_same_length_geometry_change(self):
+        data = bytearray(sample_file())
+        self.build(data)
+        self.assertEqual(json.loads(self.cli("audit", self.book, self.src))["checked_traces"], 3)
+        data[6800 + 75] ^= 1
+        self.src.write_bytes(data)
+        self.assertIn("trace 1, sx_raw", self.cli("audit", self.book, self.src, ok=False))
+
     def test_formats_and_valid_fixed_length(self):
         for fmt, width in [(1, 4), (2, 4), (3, 2), (4, 4), (5, 4), (8, 1)]:
             with self.subTest(fmt=fmt):

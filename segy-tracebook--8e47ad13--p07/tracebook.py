@@ -5,6 +5,7 @@ import csv
 from contextlib import closing
 from decimal import Decimal
 import json
+from itertools import zip_longest
 import os
 from pathlib import Path
 import re
@@ -40,7 +41,10 @@ def endtext(block):
             text = block.decode(encoding)
         except UnicodeDecodeError:
             continue
-        if re.fullmatch(r" *(?:\(\(SEG: *EndText\)\))[ \r\n]*", text, re.IGNORECASE):
+        first = text[:80].rstrip(" \r\n")
+        if (first.startswith("((") and first.endswith("))")
+                and first[2:-2].replace(" ", "").upper() == "SEG:ENDTEXT"
+                and not text[80:].strip(" \r\n")):
             return True
     return False
 
@@ -181,6 +185,29 @@ def locate(db, info, number, first, count):
                 start_byte=a, end_byte=a + count * info["width"], format=info["format"])
 
 
+def audit(db, info, source):
+    """Compare every indexed field and byte window, without reading the sample payloads."""
+    with source.open("rb") as src:
+        st = os.fstat(src.fileno())
+        observed = file_header(src, st.st_size, info["revision"] == "0")
+        for field, value in observed.items():
+            if value != info[field]:
+                raise FormatError(f"reel field {field}: catalog {info[field]}, source {value}")
+        if st.st_size != info["file_bytes"]:
+            raise FormatError(f"file size: catalog {info['file_bytes']}, source {st.st_size}")
+        records = db.execute("SELECT * FROM traces ORDER BY trace")
+        count = 0
+        for count, (stored, actual) in enumerate(zip_longest(records, trace_rows(src, st.st_size, observed)), 1):
+            if stored is None or actual is None:
+                raise FormatError(f"trace count mismatch at trace {count}")
+            for field, value in zip(COLUMNS, actual):
+                if stored[field] != value:
+                    raise FormatError(f"trace {count}, {field}: catalog {stored[field]}, source {value}")
+        if count != info["trace_count"] or signature(st) != signature(os.fstat(src.fileno())):
+            raise FormatError("catalog count mismatch or source changed during audit")
+        return dict(checked_traces=count, file_bytes=st.st_size, scope="indexed fields and windows")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -190,6 +217,9 @@ def main():
     b.add_argument("--allow-rev0", action="store_true", help="also accept traditional big-endian revision 0")
     sub.add_parser("info", help="read survey metadata from a catalog").add_argument("book", type=Path)
     sub.add_parser("list", help="write CSV geometry and half-open byte ranges").add_argument("book", type=Path)
+    check = sub.add_parser("audit", help="compare an existing catalog with current source trace headers")
+    check.add_argument("book", type=Path)
+    check.add_argument("source", type=Path)
     loc = sub.add_parser("locate", help="locate a sample window; trace and first sample are one-based")
     loc.add_argument("book", type=Path)
     loc.add_argument("trace", type=int)
@@ -206,7 +236,12 @@ def main():
                 if args.cmd == "list":
                     export(db, info, sys.stdout)
                     return 0
-                result = info if args.cmd == "info" else locate(db, info, args.trace, args.first_sample, args.count)
+                if args.cmd == "audit":
+                    result = audit(db, info, args.source)
+                elif args.cmd == "locate":
+                    result = locate(db, info, args.trace, args.first_sample, args.count)
+                else:
+                    result = info
         print(json.dumps(result, ensure_ascii=False))
         return 0
     except (OSError, sqlite3.Error, ValueError, OverflowError) as e:

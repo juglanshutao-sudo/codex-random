@@ -15,3 +15,4 @@ python3 tracebook.py list "$work/field.sqlite" > "$work/field.csv"
 cmp evidence/field.csv "$work/field.csv"
 python3 tracebook.py locate "$work/field.sqlite" 2 100 1
 python3 -m unittest discover -s tests -v
+python3 tracebook.py audit "$work/field.sqlite" examples/sos4-prefix.sgy
