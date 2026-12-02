@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-cedar9ac7-P14",
+  "batch_id": "20261201-cedar9ac7",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "project_path": "projects/eclipse-ballot--cedar9ac7--p14",
+  "purpose": "检查多人偏好中的多数循环和间接胜出",
+  "main_user_action": "检查多人偏好中的多数循环和间接胜出",
+  "core_mechanism": "按有权重的偏序票聚合两两偏好，计算Schulze最强路径与见证",
+  "category": "G",
+  "title": "eclipse-ballot",
+  "inputs_outputs": "选票→间接胜者、瓶颈路径和矩阵",
+  "status": "已通过研发与独立审查",
+  "version": "V3",
+  "research": false,
+  "run": "python eclipse.py tally examples/classic45.json",
+  "demo": "evidence/classic45.txt",
+  "review": "reviews/p13.md",
+  "reviews": [
+    "reviews/p13.md"
+  ],
+  "evidence": [
+    "evidence/A-B.json",
+    "evidence/E-C.json",
+    "evidence/brief.md",
+    "evidence/classic45.txt",
+    "evidence/debian-ledger.json",
+    "evidence/debian_histogram.tsv",
+    "evidence/debian_replay.py",
+    "evidence/debian_replay.txt",
+    "evidence/reference.txt",
+    "evidence/v0.py",
+    "evidence/v0.txt",
+    "evidence/v2-listed.txt",
+    "evidence/workshop-ledger.json"
+  ],
+  "verified_tree_commit": "ee5495f6795b97b22c8436e9c3bb89e572c66f96"
+}
