@@ -57,11 +57,15 @@ class Ramp:
     origin: Fraction
     target: int
     owner: str
+    delay: int = 0
 
     def value(self, t):
         if t >= self.end:
             return Fraction(self.target)
-        return self.origin + (self.target - self.origin) * Fraction(t - self.start, self.end - self.start)
+        motion_at = self.start + self.delay
+        if t <= motion_at:
+            return self.origin
+        return self.origin + (self.target - self.origin) * Fraction(t - motion_at, self.end - motion_at)
 
 
 def dmx(value):
@@ -96,8 +100,12 @@ def compile_score(data, dest):
     seen, previous = set(), -1
     sheet = [f"{title} | LIGHTING CALLS", "Universe 1 | times in milliseconds", ""]
     events = []
+    discrete = any(isinstance(cue, dict) and "timing" in cue for cue in data["cues"])
     for cue in data["cues"]:
-        fields(cue, "cue", "id", "at_ms", "fade_ms", "scene", "call")
+        keys = ["id", "at_ms", "fade_ms", "scene", "call"]
+        if isinstance(cue, dict) and "timing" in cue:
+            keys.append("timing")
+        fields(cue, "cue", *keys)
         cid = label(cue["id"], "cue.id")
         if cid == "@patch" or cid in seen:
             raise ValueError(f"duplicate or reserved cue ID: {cid}")
@@ -110,6 +118,15 @@ def compile_score(data, dest):
         scene = label(cue["scene"], cid + ".scene")
         if scene not in scenes:
             raise ValueError(f"{cid} uses unknown scene {scene}")
+        timing = {}
+        if "timing" in cue:
+            for ch, times in named(cue["timing"], cid + ".timing").items():
+                if ch not in scenes[scene]:
+                    raise ValueError(f"{cid}: discrete timing requires a move for {ch}")
+                fields(times, cid + "." + ch, "delay_ms", "fade_ms")
+                delay = number(times["delay_ms"], cid + "." + ch + ".delay_ms", 0, end - at)
+                span = number(times["fade_ms"], cid + "." + ch + ".fade_ms", 0, end - at - delay)
+                timing[ch] = delay, span
         call = label(cue["call"], cid + ".call")
         sheet.append(f"{at:>8} ms   {cid} GO   {call}   [{scene}, {fade} ms]")
         for ch in channels:
@@ -118,12 +135,18 @@ def compile_score(data, dest):
             action = "track"
             new = old
             if ch in scenes[scene]:
-                action = "snap" if fade == 0 else "fade"
-                new = Ramp(at, at + fade, value, scenes[scene][ch], cid)
+                delay, span = timing.get(ch, (0, fade))
+                action = "snap" if span == 0 else "fade"
+                new = Ramp(at, at + delay + span, value, scenes[scene][ch], cid, delay)
                 tracks[ch].append(new)
             events.append([cid, at, scene, ch, patch[ch]["address"], action, old.owner,
                            str(value), new.owner, new.target, new.end])
-            sheet.append(f"    {ch:<20} {action:<5} {value} -> {new.target}   source {new.owner}   ends {new.end} ms")
+            timing_text = ""
+            if discrete:
+                motion_at = new.start + new.delay
+                events[-1].append(motion_at)
+                timing_text = f"   motion {motion_at} ms"
+            sheet.append(f"    {ch:<20} {action:<5} {value} -> {new.target}   source {new.owner}{timing_text}   ends {new.end} ms")
         sheet.append("")
     frame_count = end // step + 1 + bool(end % step)
     if frame_count * len(channels) > 10_000_000:
@@ -137,8 +160,11 @@ def compile_score(data, dest):
         folder.mkdir()
         with (folder / "trace.csv").open("w", encoding="utf-8", newline="") as fd:
             writer = csv.writer(fd)
-            writer.writerow(["cue", "at_ms", "scene", "channel", "address", "action", "previous_source",
-                             "before_exact", "source", "target_dmx", "nominal_end_ms"])
+            header = ["cue", "at_ms", "scene", "channel", "address", "action", "previous_source",
+                      "before_exact", "source", "target_dmx", "nominal_end_ms"]
+            if discrete:
+                header.append("motion_at_ms")
+            writer.writerow(header)
             writer.writerows(events)
         (folder / "calls.txt").write_text("\n".join(sheet) + "\n", encoding="utf-8")
         with (folder / "frames.csv").open("w", encoding="utf-8", newline="") as fd:

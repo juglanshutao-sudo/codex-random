@@ -5,8 +5,8 @@
   "category": "D",
   "purpose": "Rehearse a stage lighting cue stack offline and inspect DMX values and call provenance.",
   "core_mechanism": "Sparse channel tracking with exact rational handoff at interrupted fades, then sampled DMX readback.",
-  "status": "v1-review",
-  "version": "1.0",
+  "status": "v3-review",
+  "version": "3.0",
   "keywords": [
     "lighting",
     "DMX",
@@ -16,5 +16,6 @@
   ],
   "directory": "cuefade--13021313--p07",
   "run": "cuefade.py",
-  "demo": "examples/last-ferry.json"
+  "demo": "examples/last-ferry.json",
+  "review": "reviews/ordinary.md"
 }

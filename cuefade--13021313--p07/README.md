@@ -27,3 +27,15 @@ The sampler starts at zero, includes the exact show endpoint once, and rounds ha
 Read [design, workflow and references](METHOD.md) and [the stage log](STAGES.md). The scope is a single linear cue stack with predetermined rehearsal GO times. Physical dimmer response, operator reaction time, HTP mixing and console import are outside the verified model.
 
 The frame header begins with `time_ms`, followed by columns such as `U1.001 pier.wash`. Addresses must be three ASCII digits, in increasing order within 001–512. Channel names follow the patch naming rules. Each name and each address appears once. The first data row starts at zero and subsequent timestamps increase strictly.
+
+## Run three kinds of change on one GO
+
+In [Departure](examples/departure.json) the gangway dims in two seconds, the sign snaps on after one second and the sky color waits three seconds before a four-second fade. Put overrides in the cue's optional `timing` object. Each key must name a channel moved by that scene. Provide both `delay_ms` and `fade_ms`. A new instruction takes ownership at GO, holds the exact incoming value through its delay, then moves. A subsequent instruction can replace a waiting move. Omitted channels keep their previous owner. The discrete calling sheet and trace include the owner's planned motion start alongside its completion.
+
+```sh
+python3 cuefade.py compile examples/departure.json departure-run
+python3 cuefade.py replay departure-run/frames.csv 5000
+python3 -B evidence/v3/compare.py
+```
+
+The 5000-ms frame reads gangway 0, sky blue 120 and sign 200. [Calling sheet](evidence/v3/departure/calls.txt) · [Timed levels](evidence/v3/departure/frames.csv) · [Discrete cue comparison](evidence/v3/comparison.txt)

@@ -87,3 +87,34 @@ class Rehearsal(unittest.TestCase):
                 path.write_text(f"time_ms,{columns}\n0,{values}\n")
                 with self.assertRaises(ValueError):
                     replay(path, 0)
+
+    def test_discrete_timing_from_go(self):
+        self.show = json.loads((ROOT / "examples/departure.json").read_text())
+        self.compile()
+        self.assertEqual(self.frame(500), [500, 135, 0, 0])
+        self.assertEqual(self.frame(1000), [1000, 90, 0, 200])
+        self.assertEqual(self.frame(3000), [3000, 0, 0, 200])
+        self.assertEqual(self.frame(5000), [5000, 0, 120, 200])
+        self.assertEqual(self.frame(7000), [7000, 0, 240, 200])
+
+    def test_delayed_move_supersedes_running_fade(self):
+        self.show["cues"][1]["timing"] = {"pier.wash": {"delay_ms": 250, "fade_ms": 500}}
+        self.compile()
+        self.assertEqual(self.frame(500), [500, 96, 96, 32])
+        self.assertEqual(self.frame(750), [750, 72, 144, 240])
+
+    def test_takeover_cancels_delayed_move(self):
+        self.show["cues"][0]["timing"] = {"pier.wash": {"delay_ms": 750, "fade_ms": 250}}
+        self.compile()
+        self.assertEqual(self.frame(750), [750, 0, 144, 240])
+
+    def test_discrete_timing_validation(self):
+        for timing in ({"boat.rim": {"delay_ms": 1, "fade_ms": 1}},
+                       {"pier.wash": {"delay_ms": 1500, "fade_ms": 500}},
+                       {"pier.wash": {"delay_ms": -1, "fade_ms": 0}},
+                       {"pier.wash": {"fade_ms": 100}}):
+            with self.subTest(timing=timing):
+                self.show["cues"][1]["timing"] = timing
+                with self.assertRaises(ValueError):
+                    self.compile()
+                self.assertFalse(self.out.exists())
