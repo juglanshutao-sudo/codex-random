@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-5abd1a",
+  "project_id": "20261201-5abd1a-P16",
+  "slot": "P16",
+  "name": "OrbitCover",
+  "title": "OrbitCover · 拼板印刷工坊",
+  "owner": "/root/p16",
+  "project_path": "orbit-cover--5abd1a--p16",
+  "category": "D",
+  "summary": "拼板作者将格子轮廓与库存编译成可印题面、答案及可复核的铺法计数。",
+  "main_user_action": "编辑轮廓与拼板库存，穷举铺法，印制并复用题目。",
+  "core_mechanism": "多格形旋转与镜像规范化、同形库存计数及精确覆盖枚举。",
+  "status": "已通过独立评审",
+  "research": false,
+  "demand_driven": true,
+  "keywords": [
+    "polyomino",
+    "exact cover",
+    "puzzle authoring",
+    "tiling",
+    "SVG"
+  ],
+  "version": "V3",
+  "entry": "README.md",
+  "run": "python3 orbitcover.py compile examples/tidal-gate.json --out /tmp/orbitcover-tide",
+  "preview": "evidence/v1-solution.png",
+  "evidence": [
+    "evidence/stages.md",
+    "examples/tidal-gate/certificate.json",
+    "evidence/v3.txt",
+    "evidence/v3-gallery.json",
+    "evidence/v3.sha256",
+    "evidence/p16-review.md"
+  ],
+  "versions": {
+    "V0": "evidence/v0.txt",
+    "V1": "evidence/v1.sha256",
+    "V2": "evidence/v2.sha256",
+    "V3": "evidence/v3.sha256"
+  },
+  "reviews": [
+    "evidence/p16-review.md"
+  ],
+  "registration_commit": "423745d37550be7bddb980a685633062058c80a6",
+  "result": "作者 11 项测试通过。独立评审复验两项修正、138 个独立见证及整版对称类；经典 3×20 基准为八个固定棋盘解、两个对称类。",
+  "demand_evidence": "https://puzzling.stackexchange.com/questions/116131/how-to-solve-this-pentomino-puzzle/116134",
+  "review": "../_lab/batches/20261201-5abd1a/reviews/p16-product.md",
+  "review_reports": [
+    "../_lab/batches/20261201-5abd1a/reviews/p16-product.md"
+  ],
+  "demo": "examples/tidal-gate/puzzle.svg",
+  "verified_source_commit": "5cd538dbf65dfec27297b0202d9f7c1546b42a94"
+}

@@ -1,0 +1,43 @@
+// Tide Clock — an original eight-bar study for flute, clarinet and pizzicato bass.
+// Beats are counted from zero. A semitone axis at D4 reflects around MIDI 62.
+title Tide Clock
+tempo 108
+meter 4/4
+voice Flute program=73 velocity=80
+voice Clarinet program=71 velocity=72
+voice PizzBass program=45 velocity=88
+
+motif ripple D4:1 A4:1/2 G4:1/2 F4:1 E4:1/2 D4:1/2
+motif hinge A4:3/2 G4:1/2 F4:1 E4:1
+motif tide D3:1 R:1/2 A3:1/2 F3:1 E3:1
+motif answer F4:1 G4:1/2 A4:1/2 C5:1 A4:1
+motif alight F4:1 E4:1 D4:2
+motif return A3:1 C#4:1 D4:2
+motif keel G2:1 A2:1 D3:2
+
+// Exposition. The clarinet enters an octave below, one bar after the flute.
+place Flute ripple at 0 shift=12
+place Flute hinge at 4 shift=12
+place Clarinet ripple at 4 shift=0
+place PizzBass tide at 8
+place Flute answer at 8 shift=12
+place Clarinet hinge at 8
+place Flute hinge at 12 reverse shift=12
+place Clarinet ripple at 12 reverse
+place PizzBass tide at 12 reverse
+
+// The subject turns about its opening note. The bass takes it in augmentation.
+place Flute ripple at 16 invert=D4 shift=12
+place Clarinet answer at 16
+place PizzBass ripple at 16 shift=-12 stretch=2
+place Flute answer at 20 shift=12
+place Clarinet hinge at 20 reverse
+place Flute hinge at 24 shift=12
+place Clarinet ripple at 24 stretch=1/2
+place Clarinet ripple at 26 reverse stretch=1/2
+place PizzBass tide at 24
+
+// Three written cadential phrases converge on D in different registers.
+place Flute alight at 28 shift=12 tune=2:C#5
+place Clarinet return at 28
+place PizzBass keel at 28

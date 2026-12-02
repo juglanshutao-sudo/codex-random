@@ -1,0 +1,8 @@
+{
+  "name": "London teaching model",
+  "zone": "Europe/London",
+  "currency": "GBP",
+  "rates": {"base": "0.20", "clock-window": "0.50", "evening": "0.35"},
+  "weekday": [["00:00", "base"], ["16:00", "evening"], ["20:00", "base"]],
+  "weekend": [["00:00", "base"], ["01:15", "clock-window"], ["01:45", "base"]]
+}

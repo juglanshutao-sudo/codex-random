@@ -1,0 +1,21 @@
+test_known_fields_of_partial_records (test_samledger.Coordinates.test_known_fields_of_partial_records) ... FAIL
+
+======================================================================
+FAIL: test_known_fields_of_partial_records (test_samledger.Coordinates.test_known_fields_of_partial_records)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/sam-ledger--5abd1a--p07/test_samledger.py", line 59, in test_known_fields_of_partial_records
+    self.assertEqual([d["code"] for d in report["diagnostics"]],
+AssertionError: Lists differ: [] != ['out_of_bounds', 'bad_cigar', 'query_length']
+
+Second list contains 3 additional elements.
+First extra element 0:
+'out_of_bounds'
+
+- []
++ ['out_of_bounds', 'bad_cigar', 'query_length']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

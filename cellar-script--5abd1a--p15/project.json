@@ -1,0 +1,39 @@
+{
+  "id": "P15",
+  "batch": "20261201-5abd1a",
+  "project_id": "20261201-5abd1a-P15",
+  "title": "可逆栈工坊 · CellarScript",
+  "directory": "cellar-script--5abd1a--p15",
+  "category": "G",
+  "owner": "/root/p15",
+  "status": "已通过独立评审",
+  "version": "V3",
+  "purpose": "语言学习者编写可逆栈程序并逆向执行",
+  "operation": "编写小程序，查看逐步栈值、检验正逆栈高，保存逆源码并从结果还原输入",
+  "mechanism": "将具名调用、逆调用与定长重复编译为带源位置的部分双射指令序列",
+  "keywords": [
+    "reversible programming",
+    "stack machine",
+    "stack effects",
+    "bytecode",
+    "source provenance"
+  ],
+  "entry": "README.md",
+  "run": "python3 cellar.py roundtrip examples/fibonacci.cell '[0,1]' --trace",
+  "demo": "evidence/fibonacci-trace.jsonl",
+  "source": "cellar.py",
+  "evidence": "evidence/v3-tests.txt",
+  "iterations": "ITERATIONS.md",
+  "review": "../_lab/batches/20261201-5abd1a/reviews/p15-product.md",
+  "batch_id": "20261201-5abd1a",
+  "slot": "P15",
+  "project_path": "cellar-script--5abd1a--p15",
+  "review_reports": [
+    "../_lab/batches/20261201-5abd1a/reviews/p15-product.md"
+  ],
+  "core_mechanism": "可逆指令与组合块编译出正向逆向解释",
+  "summary": "语言学习者编写可逆栈程序并逆向执行",
+  "name": "CellarScript",
+  "verified_source_commit": "efcf526f049393976ca36bff723379861cd8b3fe",
+  "registration_commit": "423745d37550be7bddb980a685633062058c80a6"
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-5abd1a",
+  "project_id": "20261201-5abd1a-P07",
+  "slot": "P07",
+  "name": "SamLedger",
+  "title": "SamLedger · SAM 坐标核对器",
+  "owner": "/root/p07",
+  "category": "C",
+  "project_path": "sam-ledger--5abd1a--p07",
+  "core_mechanism": "CIGAR 双游标核对与稀疏端点扫描，支持线性及圆形参考。",
+  "summary": "审计已有文本 SAM 的坐标、长度与标志，保存含行号诊断、参考深度统计、等深度非零区段的 JSON。",
+  "status": "已通过独立评审",
+  "research": false,
+  "demand_driven": true,
+  "result": "240 组虚构输入、2880 条记录与逐列坐标参照一致。",
+  "entry": "README.md",
+  "run": "python3 samledger.py examples/toy.sam",
+  "preview": "evidence/toy.json",
+  "evidence": [
+    "docs/references.md",
+    "docs/stages.md",
+    "evidence/columns.json",
+    "evidence/compact.json",
+    "evidence/errors.json",
+    "evidence/v3-tests.txt",
+    "evidence/v3.sha256"
+  ],
+  "reviews": [
+    "../_lab/batches/20261201-5abd1a/reviews/p07-product.md"
+  ],
+  "versions": {
+    "V0": "evidence/v0.txt",
+    "V1": "bd27322",
+    "V2": "evidence/v2.sha256",
+    "V3": "evidence/v3.sha256"
+  },
+  "registration_commit": "423745d37550be7bddb980a685633062058c80a6",
+  "version": "V3",
+  "review": "../_lab/batches/20261201-5abd1a/reviews/p07-product.md",
+  "review_reports": [
+    "../_lab/batches/20261201-5abd1a/reviews/p07-product.md"
+  ],
+  "demo": "README.md",
+  "verified_source_commit": "f3f360daf7879adadff86def4caa325a3a8e3341"
+}

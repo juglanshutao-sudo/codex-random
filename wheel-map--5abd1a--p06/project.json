@@ -1,0 +1,39 @@
+{
+  "batch": "20261201-5abd1a",
+  "slot": "P06",
+  "project_id": "20261201-5abd1a-P06",
+  "name": "安装前清单 · WheelMap",
+  "category": "C",
+  "owner": "/root/p06",
+  "entry": "README.md",
+  "runtime": "Python 3.9+ standard library",
+  "purpose": "在同一 POSIX 前缀中核对多个本地 wheel 的 RECORD 完整性与目标路径归属",
+  "mechanism": "按归档成员流式验算哈希，将 wheel scheme 与入口声明映射到虚拟安装前缀，比较实际内容与文件祖先关系",
+  "keywords": [
+    "wheel",
+    "RECORD",
+    "Python packaging",
+    "CLI",
+    "offline inventory"
+  ],
+  "usage": "python3 wheelmap.py --python 3.12 evidence/sample/*.whl",
+  "version": "V3",
+  "status": "已通过独立评审",
+  "source_sha256": "57c69835da1edacfd6984adbccd3ff9862851c202d71662ee6974d740d135c52",
+  "evidence": "evidence/iterations.md",
+  "real_case": "evidence/real-pair.json",
+  "independent_review": [
+    "../_lab/batches/20261201-5abd1a/reviews/p06-product.md"
+  ],
+  "batch_id": "20261201-5abd1a",
+  "project_path": "wheel-map--5abd1a--p06",
+  "review": "../_lab/batches/20261201-5abd1a/reviews/p06-product.md",
+  "review_reports": [
+    "../_lab/batches/20261201-5abd1a/reviews/p06-product.md"
+  ],
+  "core_mechanism": "校验 RECORD 并映射 wheel 安装方案",
+  "summary": "打包者安装前核对 wheel 内清单与潜在同路径冲突",
+  "demo": "evidence/real-pair.json",
+  "verified_source_commit": "5a1da2d814e91a99c49cc17416c86c7f5cb02bea",
+  "registration_commit": "423745d37550be7bddb980a685633062058c80a6"
+}

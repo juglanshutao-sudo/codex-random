@@ -1,0 +1,50 @@
+{
+  "rule": "parcelvote.irv.strict-active.parallel-ties.v1",
+  "input_sha256": "38520307d3ee9eaf218bce875d2a446655488f385a36bcd3bb99c28ae2a18fff",
+  "state_limit": 4096,
+  "total": "68",
+  "root": "7",
+  "nodes": {
+    "7": {
+      "counts": {
+        "Candidate 1": "31",
+        "Candidate 2": "3",
+        "Candidate 3": "34"
+      },
+      "active_weight": "68",
+      "exhausted": "0",
+      "winner": null,
+      "edges": [
+        {
+          "drop": "Candidate 2",
+          "child": "5",
+          "transfers": [
+            {
+              "to": "Candidate 3",
+              "weight": "3"
+            }
+          ]
+        }
+      ]
+    },
+    "5": {
+      "counts": {
+        "Candidate 1": "31",
+        "Candidate 3": "37"
+      },
+      "active_weight": "68",
+      "exhausted": "0",
+      "winner": "Candidate 3",
+      "edges": []
+    }
+  },
+  "frontier": [],
+  "complete": true,
+  "confirmed": [
+    "Candidate 3"
+  ],
+  "possible_upper": [
+    "Candidate 3"
+  ],
+  "no_active_terminal": false
+}

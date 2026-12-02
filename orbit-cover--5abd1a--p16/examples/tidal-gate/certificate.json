@@ -1,0 +1,76 @@
+{
+  "solution_count": 1,
+  "exhaustive": true,
+  "verdict": "unique",
+  "stop_reason": "search_exhausted",
+  "nodes": 66,
+  "placements": 102,
+  "board_cells": 24,
+  "inventory_area": 24,
+  "equivalence": "fixed board coordinates; identical tile copies interchangeable",
+  "inventory": [
+    {
+      "tile": "A",
+      "aliases": [
+        "Hinge"
+      ],
+      "count": 1,
+      "orientations": 4
+    },
+    {
+      "tile": "B",
+      "aliases": [
+        "Stair"
+      ],
+      "count": 1,
+      "orientations": 4
+    },
+    {
+      "tile": "C",
+      "aliases": [
+        "Mast"
+      ],
+      "count": 1,
+      "orientations": 2
+    },
+    {
+      "tile": "D",
+      "aliases": [
+        "Crown"
+      ],
+      "count": 1,
+      "orientations": 4
+    },
+    {
+      "tile": "E",
+      "aliases": [
+        "Keel"
+      ],
+      "count": 1,
+      "orientations": 8
+    },
+    {
+      "tile": "F",
+      "aliases": [
+        "Dock"
+      ],
+      "count": 1,
+      "orientations": 1
+    },
+    {
+      "tile": "G",
+      "aliases": [
+        "Post"
+      ],
+      "count": 1,
+      "orientations": 2
+    }
+  ],
+  "schema": "orbitcover-certificate/1",
+  "limits": {
+    "max_nodes": null,
+    "max_solutions": null,
+    "timeout": null
+  },
+  "source_sha256": "59af9e68c3f0e049d57d4fb724629ac490150bb6a38c70b47a14a5bbb3b3af6c"
+}

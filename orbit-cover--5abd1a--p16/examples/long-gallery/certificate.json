@@ -1,0 +1,116 @@
+{
+  "solution_count": 8,
+  "exhaustive": true,
+  "verdict": "multiple",
+  "stop_reason": "search_exhausted",
+  "nodes": 61851,
+  "placements": 1236,
+  "board_cells": 60,
+  "inventory_area": 60,
+  "equivalence": "fixed board coordinates; identical tile copies interchangeable",
+  "inventory": [
+    {
+      "tile": "A",
+      "aliases": [
+        "F"
+      ],
+      "count": 1,
+      "orientations": 8
+    },
+    {
+      "tile": "B",
+      "aliases": [
+        "I"
+      ],
+      "count": 1,
+      "orientations": 2
+    },
+    {
+      "tile": "C",
+      "aliases": [
+        "L"
+      ],
+      "count": 1,
+      "orientations": 8
+    },
+    {
+      "tile": "D",
+      "aliases": [
+        "N"
+      ],
+      "count": 1,
+      "orientations": 8
+    },
+    {
+      "tile": "E",
+      "aliases": [
+        "P"
+      ],
+      "count": 1,
+      "orientations": 8
+    },
+    {
+      "tile": "F",
+      "aliases": [
+        "T"
+      ],
+      "count": 1,
+      "orientations": 4
+    },
+    {
+      "tile": "G",
+      "aliases": [
+        "U"
+      ],
+      "count": 1,
+      "orientations": 4
+    },
+    {
+      "tile": "H",
+      "aliases": [
+        "V"
+      ],
+      "count": 1,
+      "orientations": 4
+    },
+    {
+      "tile": "I",
+      "aliases": [
+        "W"
+      ],
+      "count": 1,
+      "orientations": 4
+    },
+    {
+      "tile": "J",
+      "aliases": [
+        "X"
+      ],
+      "count": 1,
+      "orientations": 1
+    },
+    {
+      "tile": "K",
+      "aliases": [
+        "Y"
+      ],
+      "count": 1,
+      "orientations": 8
+    },
+    {
+      "tile": "L",
+      "aliases": [
+        "Z"
+      ],
+      "count": 1,
+      "orientations": 4
+    }
+  ],
+  "schema": "orbitcover-certificate/1",
+  "limits": {
+    "max_nodes": null,
+    "max_solutions": null,
+    "timeout": null
+  },
+  "source_sha256": "b5c94741c56aa08c4de8c23920dcb061bf18482916dd40d442b22c91884d460a"
+}

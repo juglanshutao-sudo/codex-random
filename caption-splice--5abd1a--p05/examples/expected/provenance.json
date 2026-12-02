@@ -1,0 +1,234 @@
+{
+  "schema": "caption-splice/1",
+  "units": "decimal seconds; srt_ms in integer milliseconds",
+  "duration_s": "9.75",
+  "source_cue_count": 4,
+  "segments": [
+    {
+      "segment": 1,
+      "csv_line": 1,
+      "label": "Result first",
+      "source_s": [
+        "7",
+        "10"
+      ],
+      "timeline_s": [
+        "0",
+        "3"
+      ]
+    },
+    {
+      "segment": 2,
+      "csv_line": 2,
+      "label": "Setup",
+      "source_s": [
+        "0",
+        "3"
+      ],
+      "timeline_s": [
+        "3",
+        "6"
+      ]
+    },
+    {
+      "segment": 3,
+      "csv_line": 3,
+      "label": "Tone, first excerpt",
+      "source_s": [
+        "4.5",
+        "5.25"
+      ],
+      "timeline_s": [
+        "6",
+        "6.75"
+      ]
+    },
+    {
+      "segment": 4,
+      "csv_line": 5,
+      "label": "Tone tail and silence",
+      "source_s": [
+        "6.25",
+        "7.25"
+      ],
+      "timeline_s": [
+        "6.75",
+        "7.75"
+      ]
+    },
+    {
+      "segment": 5,
+      "csv_line": 6,
+      "label": "Repeat result",
+      "source_s": [
+        "7.5",
+        "9.5"
+      ],
+      "timeline_s": [
+        "7.75",
+        "9.75"
+      ]
+    }
+  ],
+  "markers_skipped": [
+    {
+      "csv_line": 4,
+      "label": "Editor's marker",
+      "source_s": "5.5"
+    }
+  ],
+  "cues": [
+    {
+      "output_id": 1,
+      "source_ordinal": 4,
+      "source_id": "4",
+      "segment": 1,
+      "source_cue_s": [
+        "7.5",
+        "9.5"
+      ],
+      "kept_source_s": [
+        "7.5",
+        "9.5"
+      ],
+      "timeline_s": [
+        "0.5",
+        "2.5"
+      ],
+      "srt_ms": [
+        500,
+        2500
+      ],
+      "clipped": false
+    },
+    {
+      "output_id": 2,
+      "source_ordinal": 1,
+      "source_id": "1",
+      "segment": 2,
+      "source_cue_s": [
+        "0.5",
+        "2.3"
+      ],
+      "kept_source_s": [
+        "0.5",
+        "2.3"
+      ],
+      "timeline_s": [
+        "3.5",
+        "5.3"
+      ],
+      "srt_ms": [
+        3500,
+        5300
+      ],
+      "clipped": false
+    },
+    {
+      "output_id": 3,
+      "source_ordinal": 2,
+      "source_id": "2",
+      "segment": 2,
+      "source_cue_s": [
+        "2.5",
+        "4"
+      ],
+      "kept_source_s": [
+        "2.5",
+        "3"
+      ],
+      "timeline_s": [
+        "5.5",
+        "6"
+      ],
+      "srt_ms": [
+        5500,
+        6000
+      ],
+      "clipped": true
+    },
+    {
+      "output_id": 4,
+      "source_ordinal": 3,
+      "source_id": "3",
+      "segment": 3,
+      "source_cue_s": [
+        "4",
+        "7"
+      ],
+      "kept_source_s": [
+        "4.5",
+        "5.25"
+      ],
+      "timeline_s": [
+        "6",
+        "6.75"
+      ],
+      "srt_ms": [
+        6000,
+        6750
+      ],
+      "clipped": true
+    },
+    {
+      "output_id": 5,
+      "source_ordinal": 3,
+      "source_id": "3",
+      "segment": 4,
+      "source_cue_s": [
+        "4",
+        "7"
+      ],
+      "kept_source_s": [
+        "6.25",
+        "7"
+      ],
+      "timeline_s": [
+        "6.75",
+        "7.5"
+      ],
+      "srt_ms": [
+        6750,
+        7500
+      ],
+      "clipped": true
+    },
+    {
+      "output_id": 6,
+      "source_ordinal": 4,
+      "source_id": "4",
+      "segment": 5,
+      "source_cue_s": [
+        "7.5",
+        "9.5"
+      ],
+      "kept_source_s": [
+        "7.5",
+        "9.5"
+      ],
+      "timeline_s": [
+        "7.75",
+        "9.75"
+      ],
+      "srt_ms": [
+        7750,
+        9750
+      ],
+      "clipped": false
+    }
+  ],
+  "collapsed": [],
+  "source_ordinals_without_output": [],
+  "inputs": {
+    "srt": {
+      "name": "meter.srt",
+      "sha256": "29be32d56078459b512e82e8fc5f1f759783ff6068a4ebb3df77982b8293bbd6",
+      "encoding": "utf-8-sig"
+    },
+    "csv": {
+      "name": "highlights.csv",
+      "sha256": "8509a2448d13af44c1acfc8e55015f1d3e44e4da31515a453a4af84cd2ad82eb"
+    }
+  },
+  "output_sha256": "dc5328935ef475e0659d6316f5226d587830cd8294266aaf6e4734a08c6998fd"
+}

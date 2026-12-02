@@ -1,0 +1,10 @@
+# Use a fresh zero as scratch, preserve the input, return a transformed byte.
+def lift
+  push 0
+  add
+  rol
+  plus 9
+end
+run
+  call lift
+end

@@ -1,0 +1,12 @@
+{
+  "candidates": ["Candidate 1", "Candidate 2", "Candidate 3"],
+  "ballots": [
+    {"weight":14, "rank":["Candidate 3","Candidate 2","Candidate 1"]},
+    {"weight":13, "rank":["Candidate 1","Candidate 3","Candidate 2"]},
+    {"weight":13, "rank":["Candidate 1"]},
+    {"weight":10, "rank":["Candidate 3","Candidate 1","Candidate 2"]},
+    {"weight":10, "rank":["Candidate 3"]},
+    {"weight":5, "rank":["Candidate 1","Candidate 2","Candidate 3"]},
+    {"weight":3, "rank":["Candidate 2","Candidate 3","Candidate 1"]}
+  ]
+}

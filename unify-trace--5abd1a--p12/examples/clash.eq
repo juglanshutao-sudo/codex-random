@@ -1,0 +1,2 @@
+pair(?x, ?y) = pair(red, blue)
+?x = ?y
