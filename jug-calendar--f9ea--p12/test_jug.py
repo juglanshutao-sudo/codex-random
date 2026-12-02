@@ -101,6 +101,31 @@ class JugTest(unittest.TestCase):
         with self.assertRaisesRegex(jug.Invalid, "digest"):
             jug.verify(q, proof, 10)
 
+    def test_ranking_complete_paths(self):
+        # Enumerate full paths using the independent pair relation. Sort them
+        # by the documented reverse volume history and match every rank.
+        cases = [model([1]*4,[0]*4,["fill"],{"volumes": dict.fromkeys("ABCD",1)}),
+                 model([1]*3,[0]*3,["fill"],{"any":1}),
+                 model([2]*3,[2,1,0],["empty","pour"],{"volumes":{"A":0,"B":0,"C":1}})]
+        for p in cases:
+            states = list(itertools.product(*(range(c+1) for c in p.caps)))
+            paths = [(p.start,)]
+            while not any(p.goal(path[-1]) for path in paths):
+                paths = [path+(s,) for path in paths for s in states
+                         if s not in path and edge(path[-1],s,p.caps,p.ops)]
+            answers = sorted((tuple(reversed(path[1:])) for path in paths if p.goal(path[-1])))
+            self.assertGreater(len(answers),1)
+            for rank, expected in enumerate(answers):
+                result = jug.solve(p, len(states), rank)
+                backwards = tuple(tuple(s["after"]) for s in reversed(result["route"]))
+                self.assertEqual(backwards,expected)
+                self.assertEqual(jug.verify(p,result,len(states))["route_rank"],str(rank))
+            with self.assertRaisesRegex(jug.Invalid, "rank must be"):
+                jug.solve(p,len(states),len(answers))
+            result["route_rank"] = "0"
+            with self.assertRaisesRegex(jug.Invalid, "rank"):
+                jug.verify(p,result,len(states))
+
     def test_end_to_end(self):
         def run(*args, code=0, stdin=None):
             r = subprocess.run([sys.executable, str(ROOT / "jug.py"), *args],

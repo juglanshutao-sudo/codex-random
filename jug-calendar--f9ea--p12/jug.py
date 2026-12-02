@@ -114,25 +114,56 @@ def step_record(puzzle, move, after, amount):
             "amount": amount, "after": list(after)}
 
 
-def solve(puzzle, budget):
+def ranked_route(puzzle, goals, layers, counts, rank):
+    """Unrank by terminal volume tuple, then recursively by predecessor tuple."""
+    for state in sorted(goals):
+        if rank < counts[state]:
+            break
+        rank -= counts[state]
+    route = []
+    for layer in reversed(layers[:-1]):
+        for previous in sorted(layer):
+            edge = next(((move, amount) for move, after, amount in moves(puzzle, previous)
+                         if after == state), None)
+            if edge is None:
+                continue
+            if rank >= counts[previous]:
+                rank -= counts[previous]
+                continue
+            move, amount = edge
+            route.append(step_record(puzzle, move, state, amount))
+            state = previous
+            break
+    return route[::-1]
+
+
+def solve(puzzle, budget, rank=None):
+    require(rank is None or integer(rank), "rank must be a nonnegative integer")
     require(integer(budget, 1), "budget must be positive")
     frontier = [puzzle.start]
     counts = {puzzle.start: 1}
     parent = {}
+    layers = []
     depth = 0
     base = {"format": "jug-proof/1", "puzzle_sha256": puzzle.digest}
     while frontier:
+        if rank is not None:
+            layers.append(frontier)
         goals = [state for state in frontier if puzzle.goal(state)]
         if goals:
+            total = sum(counts[g] for g in goals)
+            result = dict(base, status="solved", distance=depth, shortest_routes=str(total))
+            if rank is not None:
+                require(rank < total, f"rank must be in 0..{total-1}")
+                return dict(result, route_rank=str(rank),
+                            route=ranked_route(puzzle, goals, layers, counts, rank))
             at = goals[0]
             route = []
             while at != puzzle.start:
                 prev, move, amount = parent[at]
                 route.append(step_record(puzzle, move, at, amount))
                 at = prev
-            return dict(base, status="solved", distance=depth,
-                        shortest_routes=str(sum(counts[g] for g in goals)),
-                        route=route[::-1])
+            return dict(result, route=route[::-1])
         following = {}
         for state in frontier:
             for move, after, amount in moves(puzzle, state):
@@ -143,7 +174,8 @@ def solve(puzzle, budget):
                         return dict(base, status="budget_exhausted", retained_states=budget,
                                     budget=budget, excluded_goal_through_depth=depth)
                     following[after] = 0
-                    parent[after] = (state, move, amount)
+                    if rank is None:
+                        parent[after] = (state, move, amount)
                 following[after] += counts[state]
         counts.update(following)
         frontier = list(following)
@@ -211,14 +243,17 @@ def checked_steps(puzzle, route):
     return trace, state
 
 
-def audit_layers(puzzle, max_depth, budget):
+def audit_layers(puzzle, max_depth, budget, witness=None):
     frontier = {puzzle.start: 1}
     seen = {puzzle.start}
     actions = tuple(all_actions(puzzle))
+    ordinal = 0
     for depth in range(max_depth + 1):
-        count = sum(n for state, n in frontier.items() if puzzle.goal(state))
-        if count:
-            return depth, count
+        goals = [state for state in frontier if puzzle.goal(state)]
+        if goals:
+            if witness is not None:
+                ordinal += sum(frontier[g] for g in goals if g < witness[depth])
+            return depth, sum(frontier[g] for g in goals), ordinal
         if depth == max_depth or not frontier:
             break
         following = {}
@@ -226,6 +261,8 @@ def audit_layers(puzzle, max_depth, budget):
             for move in actions:
                 after, amount = settle(puzzle, state, move)
                 if amount and after not in seen:
+                    if witness is not None and after == witness[depth+1] and state < witness[depth]:
+                        ordinal += multiplicity
                     if after not in following and len(seen) + len(following) >= budget:
                         return None
                     following[after] = following.get(after, 0) + multiplicity
@@ -247,13 +284,23 @@ def verify(puzzle, proof, budget):
                 "certificate requires complete step records")
         steps, end = checked_steps(puzzle, route)
         require(puzzle.goal(end) and len(steps) == distance, "route/goal or distance mismatch")
-        audit = audit_layers(puzzle, distance, budget)
+        witness = None
+        if "route_rank" in proof:
+            rank = proof["route_rank"]
+            require(isinstance(rank, str) and rank.isascii() and rank.isdecimal()
+                    and (rank == "0" or not rank.startswith("0")), "invalid route_rank")
+            witness = [puzzle.start] + [tuple(step["after"]) for step in steps]
+        audit = audit_layers(puzzle, distance, budget, witness)
         if audit is None:
             return {"status": "budget_exhausted", "phase": "audit_optimality", "budget": budget}
-        best, count = audit
+        best, count, ordinal = audit
         require(distance == best and proof.get("shortest_routes") == str(count),
                 "claimed optimal distance or shortest route count is wrong")
-        return {"verified": "solved", "distance": best, "shortest_routes": str(count)}
+        result = {"verified": "solved", "distance": best, "shortest_routes": str(count)}
+        if witness is not None:
+            require(str(ordinal) == rank, "route rank does not match its witness")
+            result["route_rank"] = rank
+        return result
     require(status == "unreachable", "only solved or unreachable results certify an answer")
     rows = proof.get("closed_set")
     require(isinstance(rows, list) and all(puzzle.state(row) for row in rows),
@@ -282,7 +329,9 @@ def main():
                              ("verify", "independently certify a saved result")):
         sub = commands.add_parser(cmd, help=description)
         sub.add_argument("puzzle", help="JSON puzzle file (or - for stdin)")
-        if cmd != "solve":
+        if cmd == "solve":
+            sub.add_argument("--rank", type=int, help="select a zero-based shortest route ordinal")
+        else:
             sub.add_argument("document", help="JSON move list or result file")
         if cmd != "replay":
             sub.add_argument("--budget", type=int, default=100000, help="maximum distinct states (default 100000)")
@@ -290,7 +339,7 @@ def main():
     try:
         puzzle = parse(read_json(args.puzzle))
         if args.command == "solve":
-            result = solve(puzzle, args.budget)
+            result = solve(puzzle, args.budget, args.rank)
         else:
             require(args.document != "-" or args.puzzle != "-", "only one input may use stdin")
             document = read_json(args.document)
