@@ -1,0 +1,16 @@
+{
+  "task_id": "dot-v4-atlas-p11-save-01-final-review",
+  "revision": 1,
+  "candidate": "94bfe487d4b6b1a989623382713982e67bca9145",
+  "reviewer_independent_of_implementation": true,
+  "verdict": "pass within tested scope",
+  "independent": [
+    "11 files all in P11, unchanged puzzle engine",
+    "Executed candidate application with individually controlled stale flip, undo, retry, same-order and cross-order divergence, queued lock writers and old queued inputs",
+    "Legacy, read/write-denied and no-Web-Locks fallback, ordinary play/reload/replay",
+    "Verified source hashes match pinned Chromium evidence and inspected actual committed screenshot"
+  ],
+  "author_runtime": "Real dual-tab Chromium 156 baseline reproductions and 14 candidate scenarios; not an independent Chromium rerun.",
+  "limitation": "Independent runtime harness at JS/application layer; browser environment unavailable. No independently observed blocker.",
+  "integration": "ready for serialized remote merge pending verification"
+}
