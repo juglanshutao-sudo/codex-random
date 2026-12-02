@@ -13,7 +13,7 @@
   "id": "20261202-c7a91-P13",
   "description": "由时间与经度推算当地平均恒星时，双半球极投影和独立球面高度检验连接交互观测与双层纸样。",
   "version": "3.0.0",
-  "status": "review",
+  "status": "已完成",
   "stage": "V3",
   "entrypoint": "index.html",
   "run": "python -m http.server 8013 --bind 127.0.0.1",
@@ -57,8 +57,9 @@
     "evidence/v3/calendar.png",
     "evidence/v3/source-sha256.txt"
   ],
-  "review": [
-    "reviews/review_systems.md"
-  ],
-  "review_status": "Pinned V1 reviewed; V2 fixes and V3 annual paper conversion card exercised by author; final independent retest pending."
+  "review": "reviews/README.md",
+  "review_status": "Pinned V1 reviewed; V2 fixes and V3 annual paper conversion card exercised by author; final independent retest pending.",
+  "independent_review_records": [
+    "reviews/final-systems.md"
+  ]
 }

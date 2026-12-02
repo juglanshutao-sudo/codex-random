@@ -66,3 +66,5 @@ python tools/review_check.py --out reproduced
 ```
 
 脚本在本机临时端口启动静态服务。浏览器检查会进行真实的键盘、拖动、触屏、错误输入、导出、打印窗口和 PDF 量测并生成截图。浏览器自带打印 UI 和 PDF 时间戳随平台变化，复核以几何值、交互行为与主要画面为准。代码和原创制图用 [MIT](LICENSE)；PyEphem 表及通知见 [上游许可](data/PYEPHEM-LICENSE.txt)。
+
+[最终独立复验与首轮问题记录](reviews/README.md)
