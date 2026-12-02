@@ -19,6 +19,13 @@ def compare(a,b):
 
 
 class LineageTests(unittest.TestCase):
+    def test_pid_requires_unquoted_decimal_components(self):
+        normal = card("EMAIL;PID=1.2:a", "CLIENTPIDMAP:2;urn:x:y")
+        quoted = card('EMAIL;PID="1.2";TYPE="work":b', "CLIENTPIDMAP:2;urn:x:y")
+        report = compare(normal, quoted)
+        self.assertEqual(report["counts"], {"left-only": 1, "unresolved": 1})
+        self.assertEqual([item["code"] for item in report["diagnostics"]], ["invalid-pid"])
+
     def test_rfc_multisource(self):
         report=compare(*( (HERE/"examples"/f"rfc-{s}.vcf").read_bytes() for s in ("left","right")))
         event,=report["events"]

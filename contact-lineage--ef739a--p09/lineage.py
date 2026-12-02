@@ -150,6 +150,10 @@ def field(line, number):
         if not sep or not NAME.fullmatch(key):
             raise ValueError("malformed parameter")
         for elem in split_quoted(encoded, ","):
+            if key.upper() == "PID":
+                # RFC 6350 section 5.5 defines its own unquoted digits grammar.
+                params["PID"].append(elem)
+                continue
             if elem.startswith('"') and elem.endswith('"') and len(elem)>=2:
                 elem = elem[1:-1]
             if '"' in elem:
