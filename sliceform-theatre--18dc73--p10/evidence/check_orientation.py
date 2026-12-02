@@ -268,7 +268,10 @@ def run_defaults():
         assert {p.name:hashlib.sha256(p.read_bytes()).digest() for p in variant.iterdir()}==before
         invalid = subprocess.run([*cli,str(base/'invalid'),'--spacing','13','--pdf'],capture_output=True)
         assert invalid.returncode==2 and b'edge bridge' in invalid.stderr and not (base/'invalid').exists()
-        print('CLI protection: repeat preserved every original file; invalid narrow bridge left no output.')
+        subprocess.run([*cli,str(base/'invalid'),'--aspect','1.15','--pdf'],check=True,capture_output=True)
+        with fitz.open(base/'invalid'/'templates.pdf') as retry:
+            assert len(retry)==4 and 'NEAR' in retry[0].get_text()
+        print('CLI protection: repeat preserved every file; invalid narrow bridge left no output; corrected retry at the same path produced four PDF pages.')
 
 
 if __name__=='__main__':
