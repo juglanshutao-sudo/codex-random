@@ -47,3 +47,5 @@ The acceptance script checks small signed windows by enumeration, deep continued
 * [Charter](docs/charter.md) · [Stage history](docs/stages.md)
 
 The project used Python, exact integer arithmetic, the public reference pages and automated terminal checks. The verification-before-completion skill guided the recorded rerun. No runtime network or package installation is needed.
+
+For a step-by-step teaching example, run `python3 -B lantern.py explain '[3.1415925,3.1415935)'`. The [complete trace](evidence/pi-trace.txt) shows how 21 individual bracket moves fit in two jumps and why the minimum denominator is 113.

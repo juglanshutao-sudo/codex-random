@@ -137,6 +137,11 @@ def examples():
     cli("check", "[0,1]", "-", data='{"x":1,"x":2}', ok=False)
     cli("check", "[0,1]", "-", data="", ok=False)
     cli("solve", "[1,0]", ok=False)
+    trace = cli("explain", "[3.1415925,3.1415935)")
+    require(trace == (ROOT / "evidence/pi-trace.txt").read_text(), "verified teaching trace")
+    require("106 + 7 = 113" in trace and "last excluded 22/7" in trace, "π arithmetic")
+    require("Empty interval" in cli("explain", "[1,1)"), "empty trace")
+    require("All winners" in cli("explain", "[-2,2]"), "integers trace")
     print(f"{len(cases)} examples solved and checked in separate CLI processes; saved certificates agree.")
 
 
