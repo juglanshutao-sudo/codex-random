@@ -6,11 +6,10 @@ from pathlib import Path
 import re
 from xml.sax.saxutils import escape
 
-from paper import signed_area, unfold
+from paper import unfold
+from witness import witness_svg
 
-SERIF = "Georgia, DejaVu Serif, serif"
-SANS = "Arial, Liberation Sans, sans-serif"
-MONO = "Courier New, Liberation Mono, monospace"
+from letterpress import SERIF, SANS, MONO, label, mix, path, text
 
 
 def validate(score):
@@ -20,11 +19,13 @@ def validate(score):
         item = score.get(name)
         if not isinstance(item, str) or not 0 < len(item) <= limit or any(ord(c)<32 for c in item):
             raise ValueError(f'{name} must be 1–{limit} printable characters')
+    if not isinstance(score.get('palette'), dict):
+        raise ValueError('palette must be an object')
     for key in ('paper','light','mount','type','back','heart','rim'):
         if not re.fullmatch(r'#[\da-fA-F]{6}', str(score.get('palette',{}).get(key,''))):
             raise ValueError(f'palette requires a six-digit hex color for {key}')
     def numbers(values):
-        return all(type(n) in (int,float) and math.isfinite(n) and abs(n)<=1000 for n in values)
+        return all(type(n) in (int,float) and abs(n)<=1000 and math.isfinite(n) for n in values)
     folds, punches = score.get('folds'), score.get('punches')
     if not isinstance(folds, list) or len(folds) > 7:
         raise ValueError('use a list of up to seven folds')
@@ -37,23 +38,6 @@ def validate(score):
         if (not isinstance(p,list) or len(p)!=6 or p[0] not in ('lens','oval','diamond','nib')
                 or not numbers(p[1:]) or min(p[3:5]) <= 0):
             raise ValueError(f'invalid punch {i}')
-
-
-def path(poly):
-    return 'M'+' '.join(f'{x:.4f},{y:.4f}' for x,y in poly)+'Z'
-
-
-def text(x,y,label,size,font,extra=''):
-    return f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" {extra}>{escape(str(label))}</text>'
-
-
-def label(x,y,s,extra=''):
-    return text(x,y,s,12,MONO,'letter-spacing="1" '+extra)
-
-
-def mix(a,b,t):
-    channels = (round(int(a[i:i+2],16)*(1-t)+int(b[i:i+2],16)*t) for i in (1,3,5))
-    return '#'+''.join(f'{c:02x}' for c in channels)
 
 
 def svg(score, stages, pieces, key=False):
@@ -115,19 +99,24 @@ def svg(score, stages, pieces, key=False):
     return '\n'.join(parts)+'\n'
 
 
-def generate(score, out):
+def generate(score, out, follow=None):
     validate(score)
+    if follow is None:
+        follow = score.get('follow', 1)
+    if type(follow) is not int or not 1 <= follow <= len(score['punches']):
+        raise ValueError('follow must identify a punch, numbered from one')
     stages,pieces = unfold(score)
     data = {'title':score['title'], 'units':'sheet spans -100 to 100; y increases upward',
             'folds':score['folds'], 'punches':score['punches'],
             'faces':[{ 'layer':f.history or '-', 'folded':f.poly, 'source':f.source(f.poly)} for f in stages[-1]],
-            'fragments':pieces}
+            'follow':follow, 'fragments':pieces}
     def rounded(value):
         if isinstance(value, float): return round(value,6)
         if isinstance(value,(tuple,list)): return [rounded(v) for v in value]
         if isinstance(value,dict): return {k:rounded(v) for k,v in value.items()}
         return value
     files = {'print.svg':svg(score,stages,pieces), 'key.svg':svg(score,stages,pieces,True),
+             'witness.svg':witness_svg(score,stages,pieces,follow),
              'trace.json':json.dumps(rounded(data),separators=(',',':'),allow_nan=False)+'\n'}
     out.mkdir(parents=True,exist_ok=True)
     for name,contents in files.items():
@@ -139,10 +128,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('score',type=Path)
     parser.add_argument('output',type=Path)
+    parser.add_argument('--follow',type=int,metavar='N',help='show punch N on the witness plate (one-based)')
     args=parser.parse_args()
     try:
         score=json.loads(args.score.read_text(encoding='utf-8'))
-        faces,cuts=generate(score,args.output)
+        faces,cuts=generate(score,args.output,args.follow)
     except (OSError,ValueError) as error:
         parser.exit(2,f'press: {error}\n')
     print(f'{score["title"]} · {faces} faces · {cuts} cut fragments → {args.output}')

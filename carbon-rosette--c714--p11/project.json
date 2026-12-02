@@ -2,10 +2,26 @@
   "name": "Carbon Rosette · 复写花盘",
   "project_id": "20261201-c7149f02-P11",
   "category": "A",
-  "mechanisms": ["directed half-plane folding", "finite die clipping per layer", "inverse source maps", "two-stock vector impressions"],
+  "mechanisms": [
+    "directed half-plane folding",
+    "finite die clipping per layer",
+    "inverse source maps",
+    "two-stock vector impressions",
+    "fold-sequence and selected punch witness plates"
+  ],
   "entrypoint": "python press.py scores/moth-hour.json proof/moth-hour",
-  "status": "V1 ready for independent review",
+  "status": "V3 owner verified, independent review tracked separately",
   "purpose": "A paper-art edition in which viewers can trace a single folded cut into its unfolded repeats.",
   "demo": "editions/moth-hour/print.svg",
-  "evidence": ["evidence/moth-hour.png", "evidence/source-key.png", "evidence/tests-v1.txt", "editions/moth-hour/trace.json", "docs/iterations.md"]
+  "evidence": [
+    "evidence/moth-hour.png",
+    "evidence/source-key.png",
+    "evidence/tests-v1.txt",
+    "editions/moth-hour/trace.json",
+    "docs/iterations.md",
+    "evidence/tests-v3.txt",
+    "evidence/tidal-comb.png",
+    "evidence/tidal-witness.png",
+    "editions/tidal-comb/trace.json"
+  ]
 }

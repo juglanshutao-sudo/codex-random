@@ -6,9 +6,13 @@ An edition of folded-paper prints made from an ideal square sheet, a sequence of
 
 **Moth hour, plate 01.** Four folds compress the sheet to a narrow sector. Sixteen punches form a family of petals, pinpricks and pointed nib marks. The openings reveal a warm backing, from persimmon at the heart to pale gold at the outer tips. The slight alternation in the violet stock registers the parity of the face reflections.
 
+**Tidal comb, plate 02.** Three off-centre folds run a row of narrow incisions into a set of broken combs. Punch 14 crosses six faces. Two of the impressions retain only part of the original nib. Its red [witness plate](editions/tidal-comb/witness.svg) shows the folded die, each unfolded location and the proportion of the opening on each face.
+
+[![Tidal comb, a teal sheet cut into uneven pale-green ribs](evidence/tidal-comb.png)](editions/tidal-comb/print.svg)
+
 ## Open or print
 
-The [finished impression](editions/moth-hour/print.svg) and [source key](editions/moth-hour/key.svg) are standalone SVGs. Open them in a browser or vector editor. The page measures 200 × 252 mm at 100% scale. Each key labels the original pieces by fold history. The [trace](editions/moth-hour/trace.json) pairs the folded and unfolded vertices of each clipped fragment.
+For Moth hour, the [finished impression](editions/moth-hour/print.svg) and [source key](editions/moth-hour/key.svg) are standalone SVGs. Open them in a browser or vector editor. The page measures 200 × 252 mm at 100% scale. Each key labels the original pieces by fold history. The [witness](editions/moth-hour/witness.svg) follows die 6 through the packet. The [trace](editions/moth-hour/trace.json) pairs the folded and unfolded vertices of each clipped fragment.
 
 ## Make an impression
 
@@ -16,10 +20,11 @@ Python 3.10+ with its standard library. Run from this directory.
 
 ```sh
 python press.py scores/moth-hour.json proof/moth-hour
+python press.py scores/tidal-comb.json proof/tidal-comb --follow 14
 python -m unittest discover -s tests -v
 ```
 
-To make a variation, copy the [original score](scores/moth-hour.json). Move the last oval toward the edge or change the offset of the last fold, then print to a fresh directory and compare the keys. The three named files in the destination are replaced on rerun. Inkscape is optional for raster previews.
+To make a variation, copy the [original score](scores/moth-hour.json). Move the last oval toward the edge or change the offset of the last fold, then print to a fresh directory and compare the keys. Use `--follow N` to highlight a different punch on the witness sheet. The third plate shows up to eight sample faces ordered by coverage and all intersections appear in the trace. The four named files in the destination are replaced on rerun. Inkscape is optional for raster previews.
 
 ```sh
 inkscape proof/moth-hour/print.svg --export-filename=proof/moth-hour.png --export-width=1000
@@ -35,6 +40,6 @@ The analytic model assumes zero thickness and full straight folds across the pac
 
 ## Workshop record
 
-The value of this print edition is artistic and educational. Its visual rhythm is constrained by executable folds. No audience or market study is claimed. The core tests cover independent hand-computed coordinates, crease grazing, slight overhang, conservation of sheet area, oblique forward replay and deterministic SVG/JSON export. See [workshop iterations](docs/iterations.md), [related work](docs/references.md), and [test output](evidence/tests-v1.txt).
+The value of this print edition is artistic and educational. Its visual rhythm is constrained by executable folds. No audience or market study is claimed. The core tests cover independent hand-computed coordinates, crease grazing, slight overhang, conservation of sheet area, oblique forward replay and deterministic SVG/JSON export. See [workshop iterations](docs/iterations.md), [related work](docs/references.md), and [test output](evidence/tests-v3.txt).
 
 Author `/root/p11`. Original code, scores and artwork are available under the MIT license.
