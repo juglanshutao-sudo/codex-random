@@ -122,7 +122,13 @@ def motif(group, name, t, tone, design):
                  stroke=mark,weight=.32)
 
 
-def render(name, tiles, edge, center, register, palette):
+def detail_halo(edge, register):
+    # The diagonal coordinates span the diamond |x|+|y| <= 1. All motif
+    # control points have norm <= 1.16; round caps/seed dots add <= .73 mm.
+    return .16*edge + .74 + max(abs(register.real),abs(register.imag))
+
+
+def render(name, tiles, edge, center, register, palette, detail_tiles=None):
     inks = EDITIONS[palette]
     design = replace(EDITIONS[name],paper=inks.paper,key=inks.key,colors=inks.colors,chalk=inks.chalk)
     root = E.Element(f'{{{SVG}}}svg',{'width':'210mm','height':'297mm','viewBox':'0 0 210 297',
@@ -145,7 +151,10 @@ def render(name, tiles, edge, center, register, palette):
         tone=color_index(name,t,center,edge)
         color=design.colors[tone]
         node(blocks,'polygon',id=t.key,points=' '.join(map(coord,t.corners)),fill=color,stroke=color,stroke_width='.07')
-        motif(shifted,name,t,tone,design)
+    for t in tiles if detail_tiles is None else detail_tiles:
+        tone=color_index(name,t,center,edge)
+        tile_ink=node(shifted,'g',id=f'mark-{t.key}')
+        motif(tile_ink,name,t,tone,design)
     key=layer(root,'furniture','Key · type and scale')
     key.set('fill',design.key)
     def rule(x,y,end):
