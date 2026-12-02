@@ -9,10 +9,21 @@
   "core_mechanism": "一人将异质物品划成三包、对手以有限行动先取或延后，连续轮资源延续",
   "inputs_outputs": "种子货单与选择→回放计分和策略解",
   "project_path": "split-pot--a9e47c31--p15",
-  "title": "split-pot",
+  "title": "Split Pot · 分港",
   "claim_event_id": "95944465-26bf-468c-8608-73da809d47da",
   "research": false,
   "claim_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
-  "status": "已登记",
-  "version": "立项"
+  "status": "已通过独立评审与复验",
+  "version": "V3",
+  "format": "离线单人对电脑六轮策略桌游",
+  "summary": "把六件渔获分进三箱，用潮汐印交换未来先取权，终局按双合同和剩余货单复盘最优分差。",
+  "run": "python3 -m http.server 4115 --bind 127.0.0.1",
+  "demo": "evidence/v3/desktop.png",
+  "value_evidence": "docs/design.md",
+  "source_and_evidence": "同目录版本；复验报告绑定提交或代码 SHA-256",
+  "review": "docs/review-review15.md",
+  "review_baseline": "e19b6c0",
+  "reviews": [
+    "docs/review-review15.md"
+  ]
 }
