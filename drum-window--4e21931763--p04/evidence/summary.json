@@ -1,0 +1,347 @@
+{
+  "counterflow": {
+    "training": "train",
+    "placements": 2520,
+    "ties": 21,
+    "tie_ranges": {
+      "train": [
+        52,
+        52
+      ],
+      "holdout": [
+        308,
+        308
+      ]
+    },
+    "floors": {
+      "train": 52,
+      "holdout": 52
+    },
+    "layouts": {
+      "source": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 4,
+        "F": 5
+      },
+      "greedy": {
+        "A": 0,
+        "B": 5,
+        "C": 4,
+        "D": 3,
+        "E": 2,
+        "F": 1
+      },
+      "exact": {
+        "A": 0,
+        "B": 5,
+        "C": 4,
+        "D": 3,
+        "E": 2,
+        "F": 1
+      }
+    },
+    "profiles": {
+      "train": {
+        "source": {
+          "wait": 308,
+          "edges": 60,
+          "active": 60,
+          "ticks": 368,
+          "cycles": 10,
+          "wait_per_edge": 5.133333333333334,
+          "turns_per_cycle": 4.6,
+          "gap": 256
+        },
+        "greedy": {
+          "wait": 52,
+          "edges": 60,
+          "active": 60,
+          "ticks": 112,
+          "cycles": 10,
+          "wait_per_edge": 0.8666666666666667,
+          "turns_per_cycle": 1.4,
+          "gap": 0
+        },
+        "exact": {
+          "wait": 52,
+          "edges": 60,
+          "active": 60,
+          "ticks": 112,
+          "cycles": 10,
+          "wait_per_edge": 0.8666666666666667,
+          "turns_per_cycle": 1.4,
+          "gap": 0
+        }
+      },
+      "holdout": {
+        "source": {
+          "wait": 52,
+          "edges": 60,
+          "active": 60,
+          "ticks": 112,
+          "cycles": 10,
+          "wait_per_edge": 0.8666666666666667,
+          "turns_per_cycle": 1.4,
+          "gap": 0
+        },
+        "greedy": {
+          "wait": 308,
+          "edges": 60,
+          "active": 60,
+          "ticks": 368,
+          "cycles": 10,
+          "wait_per_edge": 5.133333333333334,
+          "turns_per_cycle": 4.6,
+          "gap": 256
+        },
+        "exact": {
+          "wait": 308,
+          "edges": 60,
+          "active": 60,
+          "ticks": 368,
+          "cycles": 10,
+          "wait_per_edge": 5.133333333333334,
+          "turns_per_cycle": 4.6,
+          "gap": 256
+        }
+      }
+    },
+    "verified_traces": 5040
+  },
+  "fork": {
+    "training": "train",
+    "placements": 5040,
+    "ties": 274,
+    "tie_ranges": {
+      "train": [
+        70,
+        70
+      ],
+      "holdout": [
+        70,
+        70
+      ]
+    },
+    "floors": {
+      "train": 70,
+      "holdout": 70
+    },
+    "layouts": {
+      "source": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 4,
+        "F": 5,
+        "G": 6
+      },
+      "greedy": {
+        "A": 0,
+        "B": 2,
+        "C": 3,
+        "D": 4,
+        "E": 6,
+        "F": 5,
+        "G": 1
+      },
+      "exact": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 5,
+        "F": 4,
+        "G": 7
+      }
+    },
+    "profiles": {
+      "train": {
+        "source": {
+          "wait": 150,
+          "edges": 50,
+          "active": 90,
+          "ticks": 240,
+          "cycles": 10,
+          "wait_per_edge": 3.0,
+          "turns_per_cycle": 3.0,
+          "gap": 80
+        },
+        "greedy": {
+          "wait": 86,
+          "edges": 50,
+          "active": 90,
+          "ticks": 176,
+          "cycles": 10,
+          "wait_per_edge": 1.72,
+          "turns_per_cycle": 2.2,
+          "gap": 16
+        },
+        "exact": {
+          "wait": 70,
+          "edges": 50,
+          "active": 90,
+          "ticks": 160,
+          "cycles": 10,
+          "wait_per_edge": 1.4,
+          "turns_per_cycle": 2.0,
+          "gap": 0
+        }
+      },
+      "holdout": {
+        "source": {
+          "wait": 150,
+          "edges": 50,
+          "active": 90,
+          "ticks": 240,
+          "cycles": 10,
+          "wait_per_edge": 3.0,
+          "turns_per_cycle": 3.0,
+          "gap": 80
+        },
+        "greedy": {
+          "wait": 134,
+          "edges": 50,
+          "active": 90,
+          "ticks": 224,
+          "cycles": 10,
+          "wait_per_edge": 2.68,
+          "turns_per_cycle": 2.8,
+          "gap": 64
+        },
+        "exact": {
+          "wait": 70,
+          "edges": 50,
+          "active": 90,
+          "ticks": 160,
+          "cycles": 10,
+          "wait_per_edge": 1.4,
+          "turns_per_cycle": 2.0,
+          "gap": 0
+        }
+      }
+    },
+    "verified_traces": 10080
+  },
+  "full": {
+    "training": "train",
+    "placements": 5040,
+    "ties": 2,
+    "tie_ranges": {
+      "train": [
+        54,
+        54
+      ],
+      "holdout": [
+        36,
+        36
+      ]
+    },
+    "floors": {
+      "train": 54,
+      "holdout": 36
+    },
+    "layouts": {
+      "source": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 4,
+        "F": 5,
+        "G": 6,
+        "H": 7
+      },
+      "greedy": {
+        "A": 0,
+        "B": 4,
+        "C": 1,
+        "D": 6,
+        "E": 2,
+        "F": 5,
+        "G": 3,
+        "H": 7
+      },
+      "exact": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 5,
+        "F": 4,
+        "G": 6,
+        "H": 7
+      }
+    },
+    "profiles": {
+      "train": {
+        "source": {
+          "wait": 86,
+          "edges": 50,
+          "active": 154,
+          "ticks": 240,
+          "cycles": 10,
+          "wait_per_edge": 1.72,
+          "turns_per_cycle": 3.0,
+          "gap": 32
+        },
+        "greedy": {
+          "wait": 70,
+          "edges": 50,
+          "active": 154,
+          "ticks": 224,
+          "cycles": 10,
+          "wait_per_edge": 1.4,
+          "turns_per_cycle": 2.8,
+          "gap": 16
+        },
+        "exact": {
+          "wait": 54,
+          "edges": 50,
+          "active": 154,
+          "ticks": 208,
+          "cycles": 10,
+          "wait_per_edge": 1.08,
+          "turns_per_cycle": 2.6,
+          "gap": 0
+        }
+      },
+      "holdout": {
+        "source": {
+          "wait": 84,
+          "edges": 50,
+          "active": 156,
+          "ticks": 240,
+          "cycles": 10,
+          "wait_per_edge": 1.68,
+          "turns_per_cycle": 3.0,
+          "gap": 48
+        },
+        "greedy": {
+          "wait": 100,
+          "edges": 50,
+          "active": 156,
+          "ticks": 256,
+          "cycles": 10,
+          "wait_per_edge": 2.0,
+          "turns_per_cycle": 3.2,
+          "gap": 64
+        },
+        "exact": {
+          "wait": 36,
+          "edges": 50,
+          "active": 156,
+          "ticks": 192,
+          "cycles": 10,
+          "wait_per_edge": 0.72,
+          "turns_per_cycle": 2.4,
+          "gap": 0
+        }
+      }
+    },
+    "verified_traces": 10080
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "逆向与顺向环",
+  "slots": 8,
+  "instructions": {"A": 0, "B": 0, "C": 0, "D": 0, "E": 0, "F": 0},
+  "paths": {"reverse": ["A","F","E","D","C","B","A"], "forward": ["A","B","C","D","E","F","A"]},
+  "profiles": {"train": {"reverse":9, "forward":1}, "holdout":{"reverse":1, "forward":9}}
+}

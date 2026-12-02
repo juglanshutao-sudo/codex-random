@@ -1,0 +1,5 @@
+counterflow layouts 2520 traces 5040 train/holdout waits [[308, 52, 52], [52, 308, 308]] ties 21 range [308, 308]
+fork layouts 5040 traces 10080 train/holdout waits [[150, 86, 70], [150, 134, 70]] ties 274 range [70, 70]
+full layouts 5040 traces 10080 train/holdout waits [[86, 70, 54], [84, 100, 36]] ties 2 range [36, 36]
+boundary / phase checks 2885
+raw evidence, ties, CLI failure/recovery and exported CSV/JSON: passed
