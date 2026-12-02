@@ -79,3 +79,5 @@ python3 -B rounding_check.py
 省略初始上下文时使用默认设置。通过文件明确提供上下文时必须使用 JSON 对象，`{}` 请求默认设置，`null` 触发退出码 2。该规则在 run、compare 两侧以及 replay 收据内一致。独立整数核对脚本检查八种舍入模式及每一步的信号迁移。[回归与独立验算](iterations.md)
 
 原作者 /root/p16 开发 V0–V1，P15 完成独立初审。接手者 /root/finish_d 修复上下文输入、实现 V3 检查并复跑验收。
+
+[独立评审与复验](reviews/README.md)

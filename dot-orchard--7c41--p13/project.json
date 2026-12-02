@@ -1,0 +1,33 @@
+{
+  "batch_id": "20261201-7c41e938",
+  "project_id": "20261201-7c41e938-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "project_path": "dot-orchard--7c41--p13",
+  "purpose": "分布式系统",
+  "core_mechanism": "ORSWOT因果上下文与可重放状态交换，已观察删除和并发添加",
+  "inputs_outputs": "离线多副本操作→收敛轨迹与可恢复状态",
+  "schema_version": "1.0",
+  "title": "Dot Orchard · 观察删除集合实验台",
+  "name": "Dot Orchard · 观察删除集合实验台",
+  "category": "G",
+  "status": "已完成",
+  "version": "V3",
+  "run": "python orchard.py run examples/partition.orchard --store demo-session.json",
+  "entry": "orchard.py",
+  "demo": "evidence/demo.txt",
+  "review": "reviews/README.md",
+  "exploration": false,
+  "demand_driven": false,
+  "validated_commit": "b0341c6eb5cc76d8b0f22bf7e7e4e9486e4add1a",
+  "evidence": [
+    "evidence/demo.txt"
+  ],
+  "technical_form": "Python 持久化状态集合及脚本解释器",
+  "main_user_action": "分布式系统：离线多副本操作→收敛轨迹与可恢复状态",
+  "keywords": [
+    "分布式系统",
+    "Dot Orchard"
+  ],
+  "registration_sequence": 846
+}

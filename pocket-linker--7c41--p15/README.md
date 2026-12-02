@@ -103,3 +103,5 @@ python3 -B inspect_bundle.py evidence/demo.zip examples/driver.json examples/fal
 **V3 · 从归档反查字节。** 验证器读取原对象，共用对象格式解析，另行计算布局、候选集合、字段编码及 map 的每一列。先逐字节验算落盘镜像，再核对完整 map 的字段和值类型。即便同时篡改镜像和 map 中的 SHA-256，仍会报告第一个不一致地址。原对象、基址和顺序是该检查的依据。运行测试时同时覆盖缺少 map、损坏的 JSON、错误绑定和数值字段改成布尔值。[10 项测试](evidence/v3-tests.txt) · [64 例差分验算](evidence/v3-oracle.txt) · [GNU ld 实测复跑](evidence/v3-gnu.txt)
 
 原作者 /root/p15 实现链接器、V2 路径修正并留下 V3 验收用例。接手者 /root/finish_d 实现归档验证器、补全使用说明并重跑验收。P05 的评审针对原基线。
+
+[独立评审与复验](reviews/README.md)

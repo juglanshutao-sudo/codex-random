@@ -10,10 +10,10 @@
   "schema_version": "1.0",
   "title": "Decimal Witness · 十进制逐笔复演",
   "category": "G",
-  "status": "in_review",
+  "status": "已完成",
   "version": "V3",
   "entry": "witness.py",
-  "run": "python3 witness.py run examples/settlement.dw",
+  "run": "python witness.py run examples/settlement.dw",
   "evidence": [
     "evidence/settlement.txt",
     "evidence/trap.txt",
@@ -25,5 +25,18 @@
     "evidence/rounded-history.json",
     "evidence/v3-replay.txt"
   ],
-  "continuation_owner": "/root/finish_d"
+  "continuation_owner": "/root/finish_d",
+  "name": "Decimal Witness · 十进制逐笔复演",
+  "demo": "evidence/comparison.json",
+  "review": "reviews/README.md",
+  "exploration": false,
+  "demand_driven": false,
+  "validated_commit": "97e4d0bc57fc202a308db27aec73ffd55084d188",
+  "technical_form": "Python decimal 算术解释器及 JSON 收据",
+  "main_user_action": "算术语言：算式与上下文→值、逐步标志、失败见证",
+  "keywords": [
+    "算术语言",
+    "Decimal Witness"
+  ],
+  "registration_sequence": 849
 }

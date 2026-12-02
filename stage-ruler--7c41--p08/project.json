@@ -1,0 +1,33 @@
+{
+  "batch_id": "20261201-7c41e938",
+  "project_id": "20261201-7c41e938-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "project_path": "stage-ruler--7c41--p08",
+  "purpose": "显微成像计量",
+  "core_mechanism": "按倍率与轴向拟合测微尺及传播拟合不确定度",
+  "inputs_outputs": "标尺刻线像素与样品线段→实际尺寸和不确定度",
+  "schema_version": "1.0",
+  "title": "Stage Ruler · 显微刻尺量测",
+  "name": "Stage Ruler · 显微刻尺量测",
+  "category": "C",
+  "status": "已完成",
+  "version": "V3",
+  "run": "python stage_ruler.py replay evidence/v3-report.json",
+  "entry": "stage_ruler.py",
+  "demo": "evidence/v3-measurements.csv",
+  "review": "reviews/README.md",
+  "exploration": false,
+  "demand_driven": true,
+  "validated_commit": "28f340d13929acc661a8c54184c02d2d0439ac17",
+  "evidence": [
+    "evidence/v3-measurements.csv"
+  ],
+  "technical_form": "Python 标准库计量命令行",
+  "main_user_action": "显微成像计量：标尺刻线像素与样品线段→实际尺寸和不确定度",
+  "keywords": [
+    "显微成像计量",
+    "Stage Ruler"
+  ],
+  "registration_sequence": 841
+}

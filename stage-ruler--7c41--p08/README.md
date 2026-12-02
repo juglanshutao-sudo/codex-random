@@ -82,3 +82,5 @@ python -B evidence/budget_check.py
 ```
 
 `oracle.py` 需要 SciPy，标准库测试在缺少 SciPy 时跳过对应对照项。`budget_check.py` 使用标准库的有理数计算检查端点差值及共同间距扰动。项目负责人为 P08。[V0 数值实验](evidence/v0.txt) · [V1 测试](evidence/v1-tests.txt) · [V2/V3 对照](evidence/v3-budget-check.txt) · [全套测试](evidence/v3-tests.txt) · [迭代记录](iterations.md)
+
+[独立评审与复验](reviews/README.md)

@@ -83,3 +83,5 @@ python3 -B scale_probe.py
 [迭代与限制记录](iterations.md)
 
 批次 `20261201-7c41e938`，登记 P14，负责人 `/root/p14`。命令入口 `state_lens.py`，示例在 `examples/`，复验脚本为 `test_state_lens.py`、`oracle.py`，运行记录保存在 `evidence/`。
+
+[独立评审与复验](reviews/README.md)
