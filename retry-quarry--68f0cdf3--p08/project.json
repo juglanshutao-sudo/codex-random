@@ -1,0 +1,24 @@
+{
+  "batch_id": "20261201-68f0cdf3",
+  "slot": "P08",
+  "project_id": "20261201-68f0cdf3-P08",
+  "project_path": "retry-quarry--68f0cdf3--p08",
+  "title": "重试采石场",
+  "category": "C",
+  "owner": "/root/p08",
+  "purpose": "CI 维护者定位反复失败和重试掩盖的失败",
+  "core_mechanism": "解析同项历史与显式重试扩展，区分矛盾与缺失运行",
+  "inputs_outputs": "报告序列 → 测试轨迹、机器报告、门禁结果",
+  "exploratory": false,
+  "version": "V1",
+  "status": "独立评审中",
+  "release_ready": false,
+  "verified_commit": null,
+  "code_commits": {
+    "V1": "87bd830158876f2072532025c01c4a915a159510"
+  },
+  "demo": "evidence/demo.txt",
+  "run": "python3 quarry.py examples/history.json",
+  "demand_evidence": "README.md",
+  "review": "REVIEW.md"
+}

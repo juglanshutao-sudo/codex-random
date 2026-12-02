@@ -1,0 +1,13 @@
+﻿at_ms,action,from,to,duration_ms,curve,operator
+0,OPEN,BLACK,A01,900,linear,两机已对光，首片已预装；起 A 灯
+2500,DISSOLVE,A01,B01,1200,smooth,前灯降至零，后灯升至满光
+3700,ADVANCE,A01,A02,1150,,A 灯已暗，向前走一孔
+5550,DISSOLVE,B01,A02,1400,smooth,前灯降至零，后灯升至满光
+6950,ADVANCE,B01,B02,1350,,B 灯已暗，向前走一孔
+8600,DISSOLVE,A02,B02,1800,linear,前灯降至零，后灯升至满光
+10400,ADVANCE,A02,A03,1150,,A 灯已暗，向前走一孔
+12350,DISSOLVE,B02,A03,1600,smooth,前灯降至零，后灯升至满光
+13950,ADVANCE,B02,B03,1350,,B 灯已暗，向前走一孔
+15750,DISSOLVE,A03,B03,2000,smooth,前灯降至零，后灯升至满光
+20350,CLOSE,B03,BLACK,1650,smooth,收末灯
+22000,END,BLACK,BLACK,0,,两灯归零，结束

@@ -1,0 +1,24 @@
+{
+  "master": 20261201,
+  "dimensions": [
+    2,
+    8
+  ],
+  "budgets": [
+    4,
+    16,
+    64
+  ],
+  "shares": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "replicates": 1024,
+  "resamples": 511,
+  "interval": "paired percentile, linear quantiles 0.025 and 0.975",
+  "python": "3.12.14",
+  "truth": 2.0,
+  "rng": "random.Random; SHA-256 UTF-8 slash-delimited labels, first 128 bits",
+  "rows": 18432
+}

@@ -1,0 +1,21 @@
+test_ambiguous_encodings_have_no_single_family_owner (test_rollcall.Delivery.test_ambiguous_encodings_have_no_single_family_owner) ... ok
+test_collection_indices_and_real_face_count (test_rollcall.Delivery.test_collection_indices_and_real_face_count) ... ok
+test_different_content_with_same_names_still_collides (test_rollcall.Delivery.test_different_content_with_same_names_still_collides) ... ok
+test_empty_directory_reports_json (test_rollcall.Delivery.test_empty_directory_reports_json) ... ok
+test_identical_bytes_classified_as_duplicate_file (test_rollcall.Delivery.test_identical_bytes_classified_as_duplicate_file) ... ok
+test_invalid_font_is_input_error_and_valid_peer_survives (test_rollcall.Delivery.test_invalid_font_is_input_error_and_valid_peer_survives) ... ok
+test_invalid_postscript_chars_and_missing_id (test_rollcall.Delivery.test_invalid_postscript_chars_and_missing_id) ... ok
+test_legacy_and_typographic_families_are_separate (test_rollcall.Delivery.test_legacy_and_typographic_families_are_separate) ... ok
+test_locale_views_compare_ttc_and_loose_file_without_guessing (test_rollcall.Delivery.test_locale_views_compare_ttc_and_loose_file_without_guessing) ... ok
+test_localized_id6_conflict_warning_can_gate_ci (test_rollcall.Delivery.test_localized_id6_conflict_warning_can_gate_ci) ... ok
+test_oblique_independent_but_incompatible_regular_bit_detected (test_rollcall.Delivery.test_oblique_independent_but_incompatible_regular_bit_detected) ... fsSelection bit 0 (italic) and head table macStyle bit 1 (italic) should match
+fsSelection bit 6 (regular) is set, bits 0 (italic) and 5 (bold) must be clear
+ok
+test_original_family_and_repeated_argument (test_rollcall.Delivery.test_original_family_and_repeated_argument) ... ok
+test_same_chinese_id1_in_distinct_english_families (test_rollcall.Delivery.test_same_chinese_id1_in_distinct_english_families) ... ok
+test_unrelated_locales_never_share_a_slot (test_rollcall.Delivery.test_unrelated_locales_never_share_a_slot) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.310s
+
+OK

@@ -761,6 +761,21 @@
     "path": "coastal-rain-ledger--52f415bb--p04"
   },
   {
+    "title": "字节译判台",
+    "summary": "平滑字节 n-gram 似然与严格解码候选相结合，列出竞争编码和逐段证据，隔离源文留出评估",
+    "category": "E",
+    "status": "独立评审中",
+    "source": "codec-verdict--68f0cdf3--p15/project.json",
+    "source_sha256": "54479335f3dc9856610f5c7d928deb261377992554d73a1c87e05e1bbb02b53c",
+    "project_id": "20261201-68f0cdf3-P15",
+    "version": "V1",
+    "review": "REVIEW.md",
+    "demo": "examples/archive-note.bin",
+    "run": "python3 cli.py inspect examples/archive-note.bin",
+    "batch_id": "20261201-68f0cdf3",
+    "path": "codec-verdict--68f0cdf3--p15"
+  },
+  {
     "title": "碰撞计数台",
     "summary": "在等宽等深同哈希的 Count-Min Sketch 上对照普通加一与仅提升最小值的 conservative update，按频率阶层量化碰撞误差",
     "category": "G",
@@ -1573,6 +1588,21 @@
     "path": "folio-sort--c1d9afb7--p05"
   },
   {
+    "title": "字体点名册",
+    "summary": "跨字体聚合 name ID 1/2/6/16/17 与 OS/2、head 样式位，分辨重复文件、同名异体与粗斜体重位",
+    "category": "C",
+    "status": "独立复验通过",
+    "source": "font-rollcall--68f0cdf3--p05/project.json",
+    "source_sha256": "26b21640f028b5adf2aecf459a818fb442f29b450e9aac82ff143cd561bf3853",
+    "project_id": "20261201-68f0cdf3-P05",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/demo.txt",
+    "run": "python3 rollcall.py samples",
+    "batch_id": "20261201-68f0cdf3",
+    "path": "font-rollcall--68f0cdf3--p05"
+  },
+  {
     "title": "岔页 · Forkbook",
     "summary": "清晨，一张观鸟记录贴上了你的鞋。纸角沾着面粉，背面画着三只鸟。是先去问面包师，还是沿着画上的电线找？《街角寻鸟》有八页、三个结局。你可以在浏览器里走一遍，也可以把选择和目标页码印在纸上，带一本能自己决定走向的小书出门。",
     "category": "历史",
@@ -1891,6 +1921,21 @@
     "run": "python -B hduatlas.py cutout samples/kplr008644288-2009131105131_llc.fits APERTURE 4 3 7 5",
     "batch_id": "20261201-fe49a5ab",
     "path": "hduatlas--fe49a5ab--p07"
+  },
+  {
+    "title": "气容测密账",
+    "summary": "理想气体等温双腔体积平衡标定，求样品排气体积、重复测量离散和非物理解诊断",
+    "category": "F",
+    "status": "独立复验通过",
+    "source": "helium-cup--68f0cdf3--p06/project.json",
+    "source_sha256": "07cd449f1b74f1caa0e761806981a0c9789317b3b3e95c26b202ea5f99941ead",
+    "project_id": "20261201-68f0cdf3-P06",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/repeats-report.json",
+    "run": "python3 helium_cup.py examples/published.json",
+    "batch_id": "20261201-68f0cdf3",
+    "path": "helium-cup--68f0cdf3--p06"
   },
   {
     "title": "Hex Strata · 固件档案地址核对",
@@ -2417,6 +2462,21 @@
     "path": "landmark-detour--228c491e5f--p03"
   },
   {
+    "title": "双机幻灯谱",
+    "summary": "按各投影机暗场换片约束编译并检查亮度与换片时间，渲染双路光强叠加",
+    "category": "D",
+    "status": "独立评审中",
+    "source": "lantern-dissolve--68f0cdf3--p10/project.json",
+    "source_sha256": "9226d800af9d18dbcfad2e02172ded565a2276e6e35dc5cf6b557672f3c15b39",
+    "project_id": "20261201-68f0cdf3-P10",
+    "version": "V1",
+    "review": "REVIEW.md",
+    "demo": "demo/print/projection.mp4",
+    "run": "参见 README.md 的编排与预演命令",
+    "batch_id": "20261201-68f0cdf3",
+    "path": "lantern-dissolve--68f0cdf3--p10"
+  },
+  {
     "title": "双墨灯谜",
     "summary": "双色相邻异色无需留白，同色须分隔，行列可行串传播与证据提示，通关解锁灯画",
     "category": "B",
@@ -2722,6 +2782,21 @@
     "path": "match-folio--33bd978d--p12"
   },
   {
+    "title": "网格折边",
+    "summary": "边面关联分解边界链、非流形和同向接缝",
+    "category": "C",
+    "status": "独立评审中",
+    "source": "mesh-hem--68f0cdf3--p09/project.json",
+    "source_sha256": "03cac675002dfdc012be9fa51bea97578f00aefa3884afa1e0b622b698f3d914",
+    "project_id": "20261201-68f0cdf3-P09",
+    "version": "V1",
+    "review": "REVIEW.md",
+    "demo": "examples/collar.obj",
+    "run": "python3 mesh_hem.py examples/collar.obj --allow-boundary",
+    "batch_id": "20261201-68f0cdf3",
+    "path": "mesh-hem--68f0cdf3--p09"
+  },
+  {
     "title": "Mileage Intervals",
     "summary": "训练集拟合岭回归和插补，独立分割共形绝对残差校准及固定模型的跨年覆盖审计",
     "category": "E",
@@ -2735,6 +2810,21 @@
     "run": "python -B mileage.py predict evidence/model.json examples/citroen.json",
     "batch_id": "20261201-f33702",
     "path": "mileage-intervals--f33702--p10"
+  },
+  {
+    "title": "圆镜摹印",
+    "summary": "按指定虚拟图像面向圆柱求交、镜面反射和平面交点，反采样输出纸上扭曲图案",
+    "category": "D",
+    "status": "独立评审中",
+    "source": "mirror-annulus--68f0cdf3--p14/project.json",
+    "source_sha256": "7786b716d19fd66d38fccbe368d7421aa3a10497daa7ff1b994649bff02b3379",
+    "project_id": "20261201-68f0cdf3-P14",
+    "version": "V1",
+    "review": "REVIEW.md",
+    "demo": "evidence/kingfisher/plate.pdf",
+    "run": "依 README 生成版画与回读；成品纸样按 100% 比例打印。",
+    "batch_id": "20261201-68f0cdf3",
+    "path": "mirror-annulus--68f0cdf3--p14"
   },
   {
     "title": "错综 · Mispick",
@@ -3183,6 +3273,21 @@
     "source_sha256": "485562fe9ffa652ad826338a0d93bcc552955ddcc685f7c547803acfa2508520",
     "version": "V1",
     "path": "parquet-sieve--993475da--p08"
+  },
+  {
+    "title": "句法层台",
+    "summary": "CYK 动态规划在共享森林中精确计数，按序号提取不同树",
+    "category": "G",
+    "status": "独立评审中",
+    "source": "parse-terrace--68f0cdf3--p13/project.json",
+    "source_sha256": "20b5078690d58c4ca62fcec88d4c5ccf4e9e8548ed044039adab142f099d2be0",
+    "project_id": "20261201-68f0cdf3-P13",
+    "version": "V1",
+    "review": "REVIEW.md",
+    "demo": "examples/attachment.json",
+    "run": "参见 README.md 的双树对照命令",
+    "batch_id": "20261201-68f0cdf3",
+    "path": "parse-terrace--68f0cdf3--p13"
   },
   {
     "title": "多趟测井拼接 · Pass Splice",
@@ -4459,6 +4564,21 @@
     "path": "range-reel--c792--p08"
   },
   {
+    "title": "消去秩册",
+    "summary": "二分图最大匹配给结构上界，以有限域消元和可枚举填值统计抵消，与匹配见证对照",
+    "category": "G",
+    "status": "深化版本待复验",
+    "source": "rank-cancellation--68f0cdf3--p03/project.json",
+    "source_sha256": "362a4c15110b8274a3cc45bc895053004370f378dd9aced7de9df1b6d7b71739",
+    "project_id": "20261201-68f0cdf3-P03",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/cancel-certificate.json",
+    "run": "python3 ledger.py verify evidence/cancel-certificate.json",
+    "batch_id": "20261201-68f0cdf3",
+    "path": "rank-cancellation--68f0cdf3--p03"
+  },
+  {
     "title": "图幅落界",
     "summary": "六参 world file 像素中心仿射映射、半格边界和可逆性诊断",
     "category": "C",
@@ -4713,6 +4833,21 @@
     "path": "resistance-ledger--33bd978d--p01"
   },
   {
+    "title": "重试采石场",
+    "summary": "解析同项历史与显式重试扩展，区分矛盾与缺失运行",
+    "category": "C",
+    "status": "独立评审中",
+    "source": "retry-quarry--68f0cdf3--p08/project.json",
+    "source_sha256": "3b439634fcfb90159b7b45ba54500bc8a4543d6a088fa5c246c8bc70759ba14a",
+    "project_id": "20261201-68f0cdf3-P08",
+    "version": "V1",
+    "review": "REVIEW.md",
+    "demo": "evidence/demo.txt",
+    "run": "python3 quarry.py examples/history.json",
+    "batch_id": "20261201-68f0cdf3",
+    "path": "retry-quarry--68f0cdf3--p08"
+  },
+  {
     "title": "逆页机 · Reverse Leaf",
     "summary": "用指令级逆向增量恢复栈机状态，以输入和状态摘要验证历史分支",
     "category": "G",
@@ -4911,6 +5046,27 @@
     "run": "python3 -m http.server 4411 --bind 127.0.0.1",
     "batch_id": "20261201-43268cd3",
     "path": "running-thread--4326--p11"
+  },
+  {
+    "title": "盐场值班",
+    "summary": "用有限回合与到期蒸发的暂存池决定逐骰入池及精确配方出货",
+    "category": "B",
+    "status": "completed",
+    "source": "salt-cairn--68f0cdf3--p11/project.json",
+    "source_sha256": "c26132bf1bb80c99f858924184436503791545c0903247842bfec86ea187c1a1",
+    "project_id": "20261201-68f0cdf3-P11",
+    "version": "V1",
+    "review": {
+      "reviewer": "experience_review",
+      "version": "V1",
+      "frozen_commit": "10bdbbecd8a8a872c32968c8407ddac4a26de5c4",
+      "record": "../_lab/batches/20261201-68f0cdf3/reviews/P11/experience-v1.md",
+      "resolution": "STAGES.md"
+    },
+    "demo": "index.html",
+    "run": "使用现代浏览器打开 index.html。",
+    "batch_id": "20261201-68f0cdf3",
+    "path": "salt-cairn--68f0cdf3--p11"
   },
   {
     "title": "同岁线 · Ring Register",
@@ -5298,6 +5454,21 @@
     "path": "sieve-passport--a93e6c--p07"
   },
   {
+    "title": "正弦规量块组",
+    "summary": "在整数微米库存上组合高度，传播高度与中心距误差界到倾角，处理不可达值",
+    "category": "F",
+    "status": "独立评审中",
+    "source": "sine-stack--68f0cdf3--p16/project.json",
+    "source_sha256": "6001d69dfacd7a997eb949eb9d440c2575fa3a61fa5f5801d42b73bc5c73f417",
+    "project_id": "20261201-68f0cdf3-P16",
+    "version": "V1",
+    "review": "REVIEW.md",
+    "demo": "examples/bench.json",
+    "run": "python3 sine_stack.py examples/bench.json",
+    "batch_id": "20261201-68f0cdf3",
+    "path": "sine-stack--68f0cdf3--p16"
+  },
+  {
     "title": "寄存器普查",
     "summary": "固定寄存器预算比较原始 HLL 与线性计数修正并测哈希位宽碰撞",
     "category": "G",
@@ -5309,6 +5480,21 @@
     "review": [],
     "batch_id": "20261202-8fd9f3ac07",
     "path": "sketch-census--8fd9--p02"
+  },
+  {
+    "title": "天际线题册",
+    "summary": "行候选置换与列约束、唯一解计数及线索最小化",
+    "category": "B",
+    "status": "独立评审中",
+    "source": "skyline-folio--68f0cdf3--p12/project.json",
+    "source_sha256": "4e149f0d1ac905381228203c72e68bceb720c8aa0dd3af4c3cf51b2c809131f7",
+    "project_id": "20261201-68f0cdf3-P12",
+    "version": "V1",
+    "review": "REVIEW.md",
+    "demo": "print/puzzle.pdf",
+    "run": "打开 print/puzzle.pdf；print/answer.pdf 可独立核对。",
+    "batch_id": "20261201-68f0cdf3",
+    "path": "skyline-folio--68f0cdf3--p12"
   },
   {
     "title": "层面序册",
@@ -5408,6 +5594,21 @@
     "source": "spindle-atlas/README.md",
     "source_sha256": "62af1f59cfe425b09cae3a17db618f353d01b7a5e08fa71b90d9a798e643aad7",
     "path": "spindle-atlas"
+  },
+  {
+    "title": "旋树迁徙",
+    "summary": "自底向上 splay 的 zig/zig-zig/zig-zag 旋转，对照固定平衡树，分报比较次数与旋转成本",
+    "category": "G",
+    "status": "深化版本待复验",
+    "source": "splay-migration--68f0cdf3--p01/project.json",
+    "source_sha256": "779b46400d160c3fc0d5d1dcd4511bdd9ac9a7eafdba1943a94a034230c985be",
+    "project_id": "20261201-68f0cdf3-P01",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/threshold.json",
+    "run": "python3 price_frontier.py 4 4 4 --price 5/3",
+    "batch_id": "20261201-68f0cdf3",
+    "path": "splay-migration--68f0cdf3--p01"
   },
   {
     "title": "Splice Folio",
@@ -5665,6 +5866,21 @@
     "demo": null,
     "batch_id": "20261201-33f78d6c",
     "path": "strata-draw--33f78d6c--p04"
+  },
+  {
+    "title": "分层果园",
+    "summary": "各维独立随机排列的拉丁超立方对照 IID，在解析期望上测方差",
+    "category": "F",
+    "status": "深化版本待复验",
+    "source": "strata-orchard--68f0cdf3--p02/project.json",
+    "source_sha256": "359910b009b07a518cdc962ea0a94a03af24fb0b0f2d1ba3c468f4a0421cfa9c",
+    "project_id": "20261201-68f0cdf3-P02",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/variance-ratios.svg",
+    "run": "python3 study.py run output",
+    "batch_id": "20261201-68f0cdf3",
+    "path": "strata-orchard--68f0cdf3--p02"
   },
   {
     "title": "Strata Press",
@@ -5944,6 +6160,21 @@
     "run": "python tempo_cli.py examples/cue.mid --tick 480",
     "batch_id": "20261201-a27f6d49",
     "path": "tempo-inverse--a27f--p07"
+  },
+  {
+    "title": "时距带",
+    "summary": "带约束 DTW 对比全 DTW、时钟对角线，已知真值与不可辨识反例",
+    "category": "F",
+    "status": "深化版本待复验",
+    "source": "tempo-ribbon--68f0cdf3--p04/project.json",
+    "source_sha256": "1dd2f02ac69f0b069e6bbc86e0e56a6282f654e6882c0f27153c67cc8364b887",
+    "project_id": "20261201-68f0cdf3-P04",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/paths.png",
+    "run": "python3 run.py grid --out replay",
+    "batch_id": "20261201-68f0cdf3",
+    "path": "tempo-ribbon--68f0cdf3--p04"
   },
   {
     "title": "Term Ferry",
@@ -6614,6 +6845,21 @@
     "run": "python -B wavecue.py info examples/flute-g6.wav",
     "batch_id": "20261201-fe49a5ab",
     "path": "wavecue--fe49a5ab--p14"
+  },
+  {
+    "title": "感光楔账本",
+    "summary": "底片底灰扣除、对数曝光插值、未覆盖阈值和不单调诊断",
+    "category": "C",
+    "status": "独立复验通过",
+    "source": "wedge-ledger--68f0cdf3--p07/project.json",
+    "source_sha256": "8bdf1179ee07c154277ccb379ecc15d589af48a6f6c6030216141e37b49bf33c",
+    "project_id": "20261201-68f0cdf3-P07",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/paired/curve.svg",
+    "run": "python3 wedge.py reopen evidence/paired/session.json",
+    "batch_id": "20261201-68f0cdf3",
+    "path": "wedge-ledger--68f0cdf3--p07"
   },
   {
     "title": "鲸跃机 · Whale Lift",

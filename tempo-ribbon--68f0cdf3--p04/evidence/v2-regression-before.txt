@@ -1,0 +1,73 @@
+======================================================================
+ERROR: test_unrepresentable_optima (test_review.CostRangeTests.test_unrepresentable_optima) (method='dtw', values=[1e+200])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-68f0cdf3/tempo-ribbon--68f0cdf3--p04/test_review.py", line 20, in test_unrepresentable_optima
+    fn(x,y)
+  File "/workspace/lab-68f0cdf3/tempo-ribbon--68f0cdf3--p04/alignment.py", line 55, in dtw
+    local = (x - query[j]) ** 2
+            ~~~~~~~~~~~~~~~^~~~
+OverflowError: (34, 'Numerical result out of range')
+
+======================================================================
+ERROR: test_unrepresentable_optima (test_review.CostRangeTests.test_unrepresentable_optima) (method='linear', values=[1e+200])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-68f0cdf3/tempo-ribbon--68f0cdf3--p04/test_review.py", line 20, in test_unrepresentable_optima
+    fn(x,y)
+  File "/workspace/lab-68f0cdf3/tempo-ribbon--68f0cdf3--p04/alignment.py", line 34, in linear
+    sum((x - y) ** 2 for x, y in zip(reference, query)), n)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-68f0cdf3/tempo-ribbon--68f0cdf3--p04/alignment.py", line 34, in <genexpr>
+    sum((x - y) ** 2 for x, y in zip(reference, query)), n)
+        ~~~~~~~~^~~~
+OverflowError: (34, 'Numerical result out of range')
+
+======================================================================
+FAIL: test_cli_error_and_recovery (test_review.CostRangeTests.test_cli_error_and_recovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-68f0cdf3/tempo-ribbon--68f0cdf3--p04/test_review.py", line 38, in test_cli_error_and_recovery
+    self.assertIn(expected,run.stderr)
+AssertionError: 'finite float' not found in "usage: run.py [-h] {grid,trace} ...\nrun.py: error: argument action: invalid choice: 'align' (choose from grid, trace)\n"
+
+======================================================================
+FAIL: test_unrepresentable_optima (test_review.CostRangeTests.test_unrepresentable_optima) (method='dtw', values=[1e+308])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-68f0cdf3/tempo-ribbon--68f0cdf3--p04/test_review.py", line 19, in test_unrepresentable_optima
+    with self.assertRaisesRegex(ValueError,"finite float"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_unrepresentable_optima (test_review.CostRangeTests.test_unrepresentable_optima) (method='dtw', values=[1e+154, 1e+154, 1e+154])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-68f0cdf3/tempo-ribbon--68f0cdf3--p04/test_review.py", line 19, in test_unrepresentable_optima
+    with self.assertRaisesRegex(ValueError,"finite float"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_unrepresentable_optima (test_review.CostRangeTests.test_unrepresentable_optima) (method='linear', values=[1e+308])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-68f0cdf3/tempo-ribbon--68f0cdf3--p04/test_review.py", line 19, in test_unrepresentable_optima
+    with self.assertRaisesRegex(ValueError,"finite float"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_unrepresentable_optima (test_review.CostRangeTests.test_unrepresentable_optima) (method='linear', values=[1e+154, 1e+154, 1e+154])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-68f0cdf3/tempo-ribbon--68f0cdf3--p04/test_review.py", line 19, in test_unrepresentable_optima
+    with self.assertRaisesRegex(ValueError,"finite float"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.048s
+
+FAILED (failures=5, errors=2)

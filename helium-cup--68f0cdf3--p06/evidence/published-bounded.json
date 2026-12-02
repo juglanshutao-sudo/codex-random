@@ -1,0 +1,151 @@
+{
+  "schema": "helium-cup/1",
+  "name": "US4699002A / 1350–1360 ft cutting",
+  "fill_first": "reference",
+  "pressure_assessment": {
+    "status": "bounded",
+    "reading_error_bound": 0.5,
+    "calibration_gap_range": [
+      0.24914118495271215,
+      0.25991511263718786
+    ],
+    "reference_cm3_range": [
+      1.546658814568996,
+      1.6135429398246661
+    ],
+    "empty_sample_cell_cm3_range": [
+      2.477485515327911,
+      2.5750377053366247
+    ],
+    "cycles": {
+      "test-ball": {
+        "displaced_cm3_range": [
+          0.6160996163989451,
+          0.6400345666687466
+        ],
+        "check_error_cm3_range": [
+          -0.009900383601054868,
+          0.014034566668746529
+        ]
+      },
+      "rock-1": {
+        "displaced_cm3_range": [
+          0.8923320813740868,
+          0.9271336026408034
+        ],
+        "density_g_cm3_range": [
+          2.636081782645593,
+          2.738890656308721
+        ]
+      }
+    },
+    "mean_sample_cm3_range": [
+      0.8923320813740868,
+      0.9271336026408034
+    ],
+    "mass_over_mean_volume_g_cm3_range": [
+      2.636081782645593,
+      2.738890656308721
+    ],
+    "check_mean_error_cm3_range": [
+      -0.009900383601054868,
+      0.014034566668746529
+    ],
+    "check_comparison": "within_reading_bound"
+  },
+  "pressure_unit": "ADC count (linear gauge signal)",
+  "mass_g": 2.444,
+  "standard_cm3": 0.402,
+  "calibration": {
+    "blank_ratio": {
+      "n": 1,
+      "mean": 1.5988571428571428,
+      "sd": null,
+      "min": 1.5988571428571428,
+      "max": 1.5988571428571428,
+      "rsd_percent": null
+    },
+    "standard_ratio": {
+      "n": 1,
+      "mean": 1.3443298969072166,
+      "sd": null,
+      "min": 1.3443298969072166,
+      "max": 1.3443298969072166,
+      "rsd_percent": null
+    },
+    "ratio_gap": 0.25452724594992615,
+    "reference_cm3": 1.579398694625748,
+    "empty_sample_cell_cm3": 2.5252328843216243
+  },
+  "sample": {
+    "skeletal_volume_cm3": {
+      "n": 1,
+      "mean": 0.909364948079296,
+      "sd": null,
+      "min": 0.909364948079296,
+      "max": 0.909364948079296,
+      "rsd_percent": null
+    },
+    "cycle_density_g_cm3": {
+      "n": 1,
+      "mean": 2.6875898451573974,
+      "sd": null,
+      "min": 2.6875898451573974,
+      "max": 2.6875898451573974,
+      "rsd_percent": null
+    },
+    "mass_over_mean_volume_g_cm3": 2.6875898451573974
+  },
+  "cycles": [
+    {
+      "id": "blank-1",
+      "kind": "blank",
+      "base": 0,
+      "high": 2274,
+      "equilibrium": 875,
+      "free_to_reference_ratio": 1.5988571428571428,
+      "displaced_cm3": 0.0
+    },
+    {
+      "id": "steel-1",
+      "kind": "standard",
+      "base": 0,
+      "high": 2274,
+      "equilibrium": 970,
+      "free_to_reference_ratio": 1.3443298969072166,
+      "displaced_cm3": 0.402
+    },
+    {
+      "id": "test-ball",
+      "kind": "check",
+      "base": 0,
+      "high": 2274,
+      "equilibrium": 1033,
+      "free_to_reference_ratio": 1.2013552758954502,
+      "displaced_cm3": 0.6278139297905949,
+      "error_from_check_cm3": 0.0018139297905949148
+    },
+    {
+      "id": "rock-1",
+      "kind": "sample",
+      "base": 0,
+      "high": 2278,
+      "equilibrium": 1126,
+      "free_to_reference_ratio": 1.0230905861456483,
+      "displaced_cm3": 0.909364948079296,
+      "density_g_cm3": 2.6875898451573974
+    }
+  ],
+  "check": {
+    "known_cm3": 0.626,
+    "observed_cm3": {
+      "n": 1,
+      "mean": 0.6278139297905949,
+      "sd": null,
+      "min": 0.6278139297905949,
+      "max": 0.6278139297905949,
+      "rsd_percent": null
+    },
+    "mean_error_cm3": 0.0018139297905949148
+  }
+}
