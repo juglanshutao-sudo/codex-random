@@ -9,3 +9,9 @@
 共享总览有 1,183 条记录（含历史作品），规范登记中有 70 个批次的 1,120 个槽位。候选调研员按机制检索已保存索引与在研登记，仅对最近邻进一步检查。Linux 环境具备 Python 3.12.14、Git 2.56.1、GCC、Node、Chromium 156 与 FFmpeg 7.1.5。工具允许包括主智能体在内七个并发角色。选题阶段实派 numerics、formats、systems、creative 四名任务负责人及 catalog、design 两名专项助手。各自工作标识以 /root 为前缀。
 
 [索引核验记录](catalog-baseline.md) · [设计参考与工具实测](design-baseline.md)
+
+## 选题与登记
+
+最终的 16 份登记和 16 份题目事件已从远端回读，目录树无差异。成功事务基线为 `c8451f2d0a0f4f49f68b9e75f0837bfcfdf35a38`，接纳提交为 `020f59118c867ff2003fb1f02f0c60a91e8e9dd3`，序号 1630–1645。上一次推送因另一组先登记被拒，本次重新读取最新记录、比较机制并分配序号。洗牌投影、行列式估计、自组织列表和生态推断界为探索项。年轮、棋谱、探空和 EBSD 四项以实测输入和工作流文件作为需求依据。候选池保留字串竞赛、中断面法、双耳交错和棒槌蕾丝与同期项目的碰撞记录。
+
+[候选池与来源](selection.json) · [共同登记](https://github.com/juglanshutao-sudo/codex-random/tree/020f59118c867ff2003fb1f02f0c60a91e8e9dd3/registry/20261202-cee797083aff)
