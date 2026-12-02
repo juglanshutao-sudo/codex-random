@@ -1,0 +1,15 @@
+reachable 3x3 states: 199
+✔ known answers on 3 by 2 and 2 by 2; terminal includes pivots (3.369489ms)
+✔ pivot spends only mover's pin, leaves other endpoint free and preserves ownership (0.910039ms)
+✔ independent exhaustive minimax reproduces all curated winning sets (17.646223ms)
+✔ every reachable 3x3 position agrees with independent legality and successor states (6.149701ms)
+✔ bounded analysis never relabels a partial search as a proof (3.556761ms)
+✔ portable record reconstructs all five moves and rejects corrupted/extra/oversize records (1.068195ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39.46031
