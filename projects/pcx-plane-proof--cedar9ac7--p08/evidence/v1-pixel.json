@@ -1,0 +1,107 @@
+{
+  "xy": [
+    0,
+    0
+  ],
+  "file_xy": [
+    0,
+    0
+  ],
+  "scanline_span": [
+    128,
+    136
+  ],
+  "planes": [
+    {
+      "plane": 0,
+      "row_byte": 0,
+      "bit_shift": 7,
+      "bit_count": 1,
+      "sample": 1,
+      "run": {
+        "file_span": [
+          128,
+          129
+        ],
+        "encoded_hex": "80",
+        "row_byte_span": [
+          0,
+          1
+        ],
+        "count": 1,
+        "value": 128
+      }
+    },
+    {
+      "plane": 1,
+      "row_byte": 2,
+      "bit_shift": 7,
+      "bit_count": 1,
+      "sample": 1,
+      "run": {
+        "file_span": [
+          130,
+          131
+        ],
+        "encoded_hex": "80",
+        "row_byte_span": [
+          2,
+          3
+        ],
+        "count": 1,
+        "value": 128
+      }
+    },
+    {
+      "plane": 2,
+      "row_byte": 4,
+      "bit_shift": 7,
+      "bit_count": 1,
+      "sample": 0,
+      "run": {
+        "file_span": [
+          132,
+          133
+        ],
+        "encoded_hex": "00",
+        "row_byte_span": [
+          4,
+          5
+        ],
+        "count": 1,
+        "value": 0
+      }
+    },
+    {
+      "plane": 3,
+      "row_byte": 6,
+      "bit_shift": 7,
+      "bit_count": 1,
+      "sample": 0,
+      "run": {
+        "file_span": [
+          134,
+          135
+        ],
+        "encoded_hex": "00",
+        "row_byte_span": [
+          6,
+          7
+        ],
+        "count": 1,
+        "value": 0
+      }
+    }
+  ],
+  "index": 3,
+  "palette_source": "header-rgb",
+  "palette_rgb_span": [
+    25,
+    28
+  ],
+  "rgb": [
+    255,
+    0,
+    0
+  ]
+}
