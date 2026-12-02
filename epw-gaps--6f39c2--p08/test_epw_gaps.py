@@ -69,6 +69,52 @@ class WeatherAudit(unittest.TestCase):
         self.assertEqual([FIELDS["direct_normal"].status(k) for k in ["0","-1","10000"]],
                          ["ok","invalid","sentinel"])
 
+    def test_original_ascii_numbers(self):
+        s = FIELDS["dry_bulb"].status
+        self.assertEqual([s(x) for x in ["1_2", "１２", "١٢", "0x2", "1e", "-.5e+1", "+2."]],
+                         ["invalid"] * 5 + ["ok"] * 2)
+        for value in ("0_2", "２", "٢"):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "line 9"):
+                audit(modified(lambda rows: rows[8].__setitem__(3, value)), ["dry_bulb"], ALL)
+
+    def test_strict_physical_lines(self):
+        template = INPUT.read_bytes().replace(b"Original synthetic", b"Original\x85synthetic")
+        for sep in (b"\n", b"\r", b"\r\n"):
+            with self.subTest(sep=sep):
+                report = audit(template.replace(b"\n", sep), ["dry_bulb"], ALL)
+                self.assertEqual(report["source"]["input_rows"], 48)
+                self.assertEqual(report["issues"][-1]["start_lines"], [31])
+                self.assertEqual(report["issues"][-1]["end_lines"], [33])
+
+    def test_ranked_repair_sheet(self):
+        fields = ["dry_bulb", "global_horizontal", "wind_speed"]
+        sheet = list(csv.DictReader(io.StringIO(audit(INPUT.read_bytes(), fields, ALL, repairs=True))))
+        self.assertEqual([r["slot"] for r in sheet],
+                         ["01/31 H23", "01/31 H24", "02/01 H01", "02/01 H02",
+                          "02/01 H04", "02/01 H03", "02/01 H07"])
+        self.assertEqual([int(r["window_rank"]) for r in sheet], [1,1,1,2,3,4,5])
+        self.assertEqual([int(r["window_affected_field_hours"]) for r in sheet], [3,3,3,3,3,1,1])
+        self.assertEqual([sheet[3][k] for k in ("previous_lines","next_lines")], ["33","34"])
+        values = json.loads(sheet[4]["source_rows_json"])
+        self.assertEqual([(r["line"],r["raw"]["dry_bulb"]) for r in values], [(35,"16"),(36,"99.9")])
+        # With only wind selected in January the downloadable sheet still has its schema.
+        clean = audit(INPUT.read_bytes(), ["wind_speed"], [1], repairs=True)
+        self.assertEqual(len(clean.splitlines()), 1)
+        self.assertIn("window_rank", clean)
+
+    def test_month_selection_splits_windows(self):
+        # A December-to-February declared cycle with no input rows: omitting January
+        # must yield separate windows for each selected month, in chronological tie order.
+        def blank(rows):
+            rows[7][5:] = ["12/31", "2/1"]
+            del rows[8:]
+        data = modified(blank)
+        r = list(csv.DictReader(io.StringIO(audit(data, ["wind_speed"], [12,2], repairs=True))))
+        self.assertEqual([(r[i]["window_rank"],r[i]["window_hours"]) for i in (0,24)],
+                         [("1","24"),("2","24")])
+        self.assertEqual([r[i]["slot"] for i in (0,24)],["12/31 H01","02/01 H01"])
+        self.assertTrue(all(not row["previous_lines"] and not row["next_lines"] for row in r))
+
     def test_unsorted(self):
         def swap(rows):
             rows[8],rows[9] = rows[9],rows[8]

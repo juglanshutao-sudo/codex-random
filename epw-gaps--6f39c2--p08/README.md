@@ -5,6 +5,7 @@
 ```sh
 python3 epw_gaps.py examples/month-seam.epw --fields dry_bulb,global_horizontal,wind_speed
 python3 epw_gaps.py examples/month-seam.epw --months 2 --fields dry_bulb --format json -o audit.json
+python3 epw_gaps.py examples/month-seam.epw --fields dry_bulb,global_horizontal,wind_speed --format repair-csv -o repairs.csv
 python3 -B -m unittest discover -v
 ```
 
@@ -27,6 +28,12 @@ python3 -B -m unittest discover -v
 
 支持八行表头、35 列数据、单期、逐小时、M/D 起讫日期，最多一轮气象年。闰日以头部声明为准。接受 UTF-8（含 BOM）和 Latin-1，逐物理行读取 CSV。分钟接受 60 和真实 TMY3 文件使用的 0。多段、亚小时、带年份的多年度时段及未支持的日期写法均给出诊断。其他 25 列与全部地理字段未做内容质检。结构正常的空时段按声明日期全列缺席。
 
+## 给供应方的逐小时修复表
+
+`--format repair-csv` 输出每个受影响时槽的一行。先把连续且“变量与原因”完全相同的小时并为窗口，再按 **窗口小时数 × 受影响变量数** 降序排列，同分时先列靠前的时段。假设每个选定变量权重相同；选择更少变量或月份会重新计算排序。此分数衡量原始可用数据量，无法推断对具体建筑的能耗影响。
+
+`window_rank` 和 `window_affected_field_hours` 在同一窗口各行重复，让表格可逐行筛选。一个三小时三变量窗口影响九个字段小时。干净文件仅输出表头。每个受影响时槽的 `source_rows_json` 包含全部对应物理行号、来源年和原始单元格文本；`reasons_json` 逐变量记录诊断。整行缺席时给出时间轴前后最近的物理行号，边界缺邻居时留空。该表采用 UTF-8 与 CSV 双引号转义，可在电子表格内按 rank、slot 或 affected_fields 筛选。[两日实际修复表](examples/repairs.csv)
+
 ## 真实天气文件复核
 
 Phoenix Sky Harbor TMY3 的 8,760 个时槽按月取自 10 个不同年份。独立逐日枚举确认时序完全覆盖；十个目标变量均通过此次检查。文件有 4,154 个全球水平辐射为零的小时。逐月分母、日历和原值均用本地真实样本核查。[复核结果](evidence/phoenix.json) · [EnergyPlus 固定版源文件](https://raw.githubusercontent.com/NatLabRockies/EnergyPlus/b10606f1eca4a281ea92fb60980b9b3d2f697036/weather/USA_AZ_Phoenix-Sky.Harbor.Intl.AP.722780_TMY3.epw)
@@ -35,6 +42,8 @@ Phoenix Sky Harbor TMY3 的 8,760 个时槽按月取自 10 个不同年份。独
 curl -fL https://raw.githubusercontent.com/NatLabRockies/EnergyPlus/b10606f1eca4a281ea92fb60980b9b3d2f697036/weather/USA_AZ_Phoenix-Sky.Harbor.Intl.AP.722780_TMY3.epw -o /tmp/phoenix.epw
 python3 -B evidence/phoenix_check.py /tmp/phoenix.epw
 ```
+
+在同一个年度文件分别以 17、31、73 三个种子选择故障位置。每次删除 4 小时并重复另外 4 小时，在三个连续小时埋入气温和全球水平辐射的阈值故障，另做一次空单元格和一次负风速。三变量合计每次 32 个已知异常字段小时。行数核查每次均显示 8,760 行，逐字段扫描缺测阈值每次定位 6 个；修复表三次都精确定位 32 个，额外标记 0 个。连续窗口分数均为 12、12、6、1、1。这个受控试验检验定位能力，不能估计真实站点缺测发生率。复跑 `python3 -B evidence/damage_study.py /tmp/phoenix.epw`。[独立注入、原行复核与基线](evidence/damage_study.py) · [逐种子原始输出](evidence/damage.json)
 
 ## 需求、参照与来源
 

@@ -7,6 +7,7 @@ import csv
 from dataclasses import dataclass
 from datetime import date, timedelta
 import hashlib
+import io
 import itertools
 import json
 import math
@@ -15,6 +16,18 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+
+
+# EPW values are ASCII decimals, independent of Python's literal syntax.
+DECIMAL = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?")
+INTEGER = re.compile(r"[+-]?[0-9]+")
+
+
+def ascii_integer(raw):
+    token = raw.strip()
+    if not INTEGER.fullmatch(token):
+        raise ValueError(f"expected an ASCII integer, got {raw!r}")
+    return int(token)
 
 
 @dataclass(frozen=True)
@@ -27,12 +40,12 @@ class Field:
     open_bounds: bool = False
 
     def status(self, raw):
-        if not raw.strip():
+        token = raw.strip()
+        if not token:
             return "blank"
-        try:
-            value = float(raw)
-        except ValueError:
+        if not DECIMAL.fullmatch(token):
             return "invalid"
+        value = float(token)
         if not math.isfinite(value):
             return "invalid"
         if value >= self.threshold:
@@ -69,7 +82,7 @@ def period_axis(start, end, leap):
     year = 2000 if leap else 2001
 
     def day_number(token):
-        match = re.fullmatch(r"\s*(\d{1,2})\s*/\s*(\d{1,2})\s*", token)
+        match = re.fullmatch(r"\s*([0-9]{1,2})\s*/\s*([0-9]{1,2})\s*", token)
         if not match:
             raise ValueError(f"line 8: expected M/D for a single typical cycle, got {token!r}")
         try:
@@ -91,7 +104,9 @@ def parse(data):
         source = data.decode("utf-8-sig")
     except UnicodeDecodeError:
         source = data.decode("latin-1")
-    lines = source.splitlines()
+    lines = re.split(r"\r\n|[\r\n]", source)
+    if lines[-1] == "":
+        lines.pop()
 
     def row_at(number):
         try:
@@ -128,7 +143,7 @@ def parse(data):
         if len(row) != 35:
             raise ValueError(f"line {number}: expected 35 EPW columns, found {len(row)}")
         try:
-            year, m, d, h, minute = map(int, row[:5])
+            year, m, d, h, minute = map(ascii_integer, row[:5])
         except ValueError as error:
             raise ValueError(f"line {number}: noninteger time coordinate") from error
         key = (m, d, h)
@@ -149,7 +164,7 @@ def parse(data):
     return info, axis, records, inversions
 
 
-def audit(data, fields, months):
+def audit(data, fields, months, *, repairs=False):
     info, axis, records, inversions = parse(data)
     occupied = sorted(records)
     chosen = [i for i, key in enumerate(axis) if key[0] in months]
@@ -192,6 +207,7 @@ def audit(data, fields, months):
                 for n, y, row in recs]))
     issues = grouped(topology.items(), None)
     monthly = []
+    plan = defaultdict(dict)
     for name in fields:
         counts = defaultdict(Counter)
         field_status = []
@@ -200,6 +216,8 @@ def audit(data, fields, months):
             status = structural
             if status == "present":
                 status = spec.status(records[idx][0][2][spec.column])
+            if repairs and status != "ok":
+                plan[idx][name] = status
             counts[axis[idx][0]][status] += 1
             field_status.append((idx, status if structural == "present" else "ok"))
         issues.extend(grouped(field_status, name))
@@ -208,10 +226,50 @@ def audit(data, fields, months):
             monthly.append(dict(month=month, field=name, expected=total,
                                 **{key: counter[key] for key in STATES},
                                 coverage_pct=round(100 * counter["ok"] / total, 3)))
+    if repairs:
+        return repair_csv(plan, axis, records)
     return dict(source=info, fields={f: dict(column=FIELDS[f].column + 1, unit=FIELDS[f].unit)
                                     for f in fields},
                 monthly=monthly, issues=issues, duplicates=duplicates,
                 file_order_reversals=inversions)
+
+
+def repair_csv(plan, axis, records):
+    """One supplier worksheet row per affected hour, ranked in contiguous windows."""
+    occupied = sorted(records)
+    grouped_windows = []
+    # Equal signatures separated by a healthy (or filtered) hour form distinct windows.
+    ordered = sorted(plan)
+    for (_, signature), group in itertools.groupby(
+            enumerate(ordered), key=lambda p: (p[1] - p[0], tuple(plan[p[1]].items()))):
+        indices = [idx for _, idx in group]
+        group_size = len(indices) * len(signature)
+        grouped_windows.append((group_size, indices, dict(signature)))
+    grouped_windows.sort(key=lambda w: (-w[0], w[1][0]))
+
+    out = io.StringIO(newline="")
+    writer = csv.writer(out, lineterminator="\n")
+    writer.writerow(["window_rank", "window_affected_field_hours", "window_hours", "slot",
+                     "affected_fields", "reasons_json", "source_rows_json",
+                     "previous_lines", "next_lines"])
+    for rank, (impact, indices, reasons) in enumerate(grouped_windows, 1):
+        for idx in indices:
+            source_rows = []
+            for n, year, raw in records.get(idx, ()):
+                source_rows.append(dict(line=n, year=year, raw={
+                    name: raw[FIELDS[name].column] for name in reasons}))
+            before = after = ""
+            if not source_rows:
+                pos = bisect_left(occupied, idx)
+                if pos:
+                    before = " ".join(str(n) for n, _, _ in records[occupied[pos - 1]])
+                if pos < len(occupied):
+                    after = " ".join(str(n) for n, _, _ in records[occupied[pos]])
+            writer.writerow([rank, impact, len(indices), label(axis[idx]), len(reasons),
+                             json.dumps(reasons, separators=(",", ":")),
+                             json.dumps(source_rows, ensure_ascii=False, separators=(",", ":")),
+                             before, after])
+    return out.getvalue()
 
 
 def render(report):
@@ -254,19 +312,23 @@ def main(argv=None):
     parser.add_argument("--fields", metavar="NAME,...", default=",".join(FIELDS),
                         help="comma separated: " + ", ".join(FIELDS))
     parser.add_argument("--months", metavar="M,...", default=",".join(map(str, range(1, 13))))
-    parser.add_argument("--format", choices=["text", "json"], default="text")
+    parser.add_argument("--format", choices=["text", "json", "repair-csv"], default="text")
     parser.add_argument("-o", "--output", type=Path, help="UTF-8 report (default: stdout)")
     args = parser.parse_args(argv)
     try:
         fields = list(dict.fromkeys(x.strip() for x in args.fields.split(",")))
         if any(f not in FIELDS for f in fields):
             raise ValueError("unknown field; choices: " + ", ".join(FIELDS))
-        months = {int(m) for m in args.months.split(",")}
+        months = {ascii_integer(m) for m in args.months.split(",")}
         if not months <= set(range(1, 13)):
             raise ValueError("months must be 1..12")
-        report = audit(args.epw.read_bytes(), fields, months)
-        content = (json.dumps(report, ensure_ascii=False, indent=2)
-                   if args.format == "json" else render(report)) + "\n"
+        data = args.epw.read_bytes()
+        if args.format == "repair-csv":
+            content = audit(data, fields, months, repairs=True)
+        else:
+            report = audit(data, fields, months)
+            content = (json.dumps(report, ensure_ascii=False, indent=2)
+                       if args.format == "json" else render(report)) + "\n"
         if args.output:
             write_report(args.output, content, args.epw)
         else:
