@@ -1,0 +1,12 @@
+{
+  "task_id": "3eeb-P15-repair",
+  "revision": 1,
+  "batch": "20261202-3eeb2655",
+  "writer": "/root/finish15",
+  "dispatch": "宿主 followup 定向投递到原开发任务，收到修订、基线、工作区及第一项复现动作的明确回执。",
+  "development": "已开始",
+  "review": "独立基线审查确认 11 次普通模式检查中 5 次不符，诊断范围为成功覆盖。失败恢复对照通过。",
+  "storage": "研发中",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "first_action": "在两种 umask 下比较 0600 和 0664 的 --force 更新并查看暂存/回滚路径。"
+}
