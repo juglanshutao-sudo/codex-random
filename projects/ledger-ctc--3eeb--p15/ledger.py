@@ -51,6 +51,9 @@ def publish(outputs, *, force=False):
             with fresh.open("wb") as stream:
                 stream.write(body)
                 stream.flush()
+                if old is not None:
+                    # Apply only ordinary rwx bits before the replacement becomes visible.
+                    fresh.chmod(old.stat().st_mode & 0o777)
                 os.fsync(stream.fileno())
             staged.append((path, fresh, old))
         try:
