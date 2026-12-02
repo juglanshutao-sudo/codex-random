@@ -39,7 +39,7 @@ def inverse(matrix):
     return [r[n:] for r in rows]
 
 
-def candidate(system, seed, neighborhood, bits, steps):
+def candidate(system, seed, neighborhood, bits, steps, form):
     n, scale = len(system), 2**bits
     quantize = lambda a: Q(round(a*scale), scale)
     x = [quantize(v) for v in seed]
@@ -57,6 +57,8 @@ def candidate(system, seed, neighborhood, bits, steps):
         if all(abs(v - target) + size <= neighborhood for v, target in zip(x, seed)):
             witness = {'center': list(map(str, x)), 'radius': [str(size)]*n,
                        'preconditioner': [list(map(str, row)) for row in mat]}
+            if form == 'combined':
+                witness['form'] = form
             bounds, _ = derive(system, witness)
             if number(bounds['q']) < 1 and all(number(z) > 0 for z in bounds['margin']):
                 return {'status': 'certified', 'witness': witness, 'bounds': bounds}
@@ -71,11 +73,13 @@ def candidate(system, seed, neighborhood, bits, steps):
     return {'status': 'inconclusive', 'reason': reason}
 
 
-def propose(data, bits=64, steps=8):
+def propose(data, bits=64, steps=8, form='combined'):
     if not 2 <= bits <= 256 or not 0 <= steps <= 32:
         raise ValueError('precision must be 2..256 bits, steps must be 0..32')
+    if form not in ('direct','combined'):
+        raise ValueError('unknown interval form')
     system, seeds = decode(data)
-    records = [{'label': label, **candidate(system, seed, distance, bits, steps)}
+    records = [{'label': label, **candidate(system, seed, distance, bits, steps, form)}
                for label, (seed, distance) in seeds.items()]
     return {'schema': 'rootbox.proof.v1', 'system_sha256': fingerprint(data), 'records': records}
 
@@ -86,15 +90,19 @@ def main():
     parser.add_argument('proof')
     parser.add_argument('--bits', type=int, default=64, help='fractional bits on the Newton grid')
     parser.add_argument('--steps', type=int, default=8)
+    parser.add_argument('--form', choices=('direct','combined'), default='combined',
+                        help='enclose before or after exact equation combination')
     args = parser.parse_args()
     try:
         source, dest = Path(args.system), Path(args.proof)
         if source.resolve() == dest.resolve() or (dest.exists() and source.samefile(dest)):
             raise ValueError('choose a proof path different from the input')
         data = read_json(source)
-        proof = propose(data, args.bits, args.steps)
+        proof = propose(data, args.bits, args.steps, args.form)
         summary = replay(data, proof)
         payload = json.dumps(proof, indent=2) + '\n'
+        if len(payload.encode()) > 16 * 1024 * 1024:
+            raise ValueError('proof exceeds the 16 MiB replay limit; split the candidates')
         with NamedTemporaryFile(mode='w', dir=dest.parent, delete=False) as out:
             temp = out.name
             try:

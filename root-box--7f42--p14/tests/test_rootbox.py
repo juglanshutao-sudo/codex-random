@@ -36,6 +36,26 @@ class RootBox(unittest.TestCase):
         self.assertEqual(summary['overlapping_pairs'], [['first','second']])
         self.assertFalse(check.separated([(0,1)],[(1,2)]))
 
+    def test_row_combination_closes_conditioning_gap(self):
+        data = load('mixed')
+        old = check.replay(data, propose(data, bits=16, form='direct'))
+        new = check.replay(data, propose(data, bits=16, form='combined'))
+        self.assertEqual((old['verified_boxes'],new['verified_boxes']), (0,1))
+        with self.assertRaises(ValueError):
+            propose(data, form='undefined')
+
+    def test_existing_direct_proof_is_still_portable(self):
+        data = load('published')
+        saved = check.read_json(ROOT/'evidence'/'published.proof.json')
+        self.assertEqual(check.replay(data,saved)['distinct_lower_bound'], 4)
+
+    def test_unrecognized_certificate_form(self):
+        data = load('overlap')
+        proof = propose(data)
+        proof['records'][0]['witness']['form'] = 'not-implemented'
+        with self.assertRaisesRegex(ValueError, 'unknown interval form'):
+            check.replay(data,proof)
+
     def test_exact_powers(self):
         self.assertEqual(check.power((-3,2),2), (0,9))
         self.assertEqual(check.power((-3,-2),2), (4,9))

@@ -28,7 +28,7 @@ def numeric_strings(tree):
 
 def trial(family, k, bits, data, method):
     system, seeds = decode(data)
-    proof = propose(data, bits=bits)
+    proof = propose(data, bits=bits, form=method)
     verified = replay(data, proof)
     rows = []
     for rec in proof['records']:
@@ -42,7 +42,8 @@ def trial(family, k, bits, data, method):
                    record_bytes=len(json.dumps(rec,separators=(',',':')).encode()),
                    max_num_bits='',max_den_bits='',q='',exact_root_in_box='')
         if rec['status'] == 'certified':
-            vals = list(numeric_strings(rec['witness'])) + list(numeric_strings(rec['bounds']))
+            w = rec['witness']
+            vals = list(numeric_strings([w['center'], w['radius'], w['preconditioner'], rec['bounds']]))
             row.update(max_num_bits=max(abs(a.numerator).bit_length() for a in vals),
                        max_den_bits=max(a.denominator.bit_length() for a in vals), q=rec['bounds']['q'])
             if family == 'near':
@@ -65,12 +66,15 @@ def main():
     for family, generate in [('near',close_pair),('mixed',mixed)]:
         for k in [8,20,40,70]:
             for bits in [8,16,32,64,96,128]:
-                rows.extend(trial(family,k,bits,generate(k),'direct'))
+                for method in ['direct', 'combined']:
+                    rows.extend(trial(family,k,bits,generate(k),method))
     for name in ['translated','published','singular','overlap']:
-        rows.extend(trial(name,'',64,read_json(ROOT/'examples'/f'{name}.json'),'direct'))
+        for method in ['direct', 'combined']:
+            rows.extend(trial(name,'',64,read_json(ROOT/'examples'/f'{name}.json'),method))
     neg = read_json(ROOT/'examples'/'singular.json')
     neg['equations'][0].append(['1/1000000000000',0,0])
-    rows.extend(trial('no_real','',64,neg,'direct'))
+    for method in ['direct', 'combined']:
+        rows.extend(trial('no_real','',64,neg,method))
     with (args.out/'trials.csv').open('w',newline='') as out:
         writer = csv.DictWriter(out, fieldnames=rows[0])
         writer.writeheader()

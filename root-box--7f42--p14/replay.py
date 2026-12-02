@@ -136,10 +136,25 @@ def det(matrix):
                for j, a in enumerate(matrix[0]))
 
 
+def preconditioned_system(matrix, system):
+    """Form AF symbolically, allowing shared monomials to cancel exactly."""
+    result = []
+    for row in matrix:
+        terms = {}
+        for weight, poly in zip(row, system):
+            for powers, coeff in poly.items():
+                terms[powers] = terms.get(powers, Q(0)) + weight * coeff
+        result.append({exps: coeff for exps, coeff in terms.items() if coeff})
+    return result
+
+
 def derive(system, w):
     """Mean-value bound on G(c+h), in the radius-weighted infinity norm."""
     n = len(system)
-    fields(w, 'center radius preconditioner')
+    has_form = type(w) is dict and 'form' in w
+    fields(w, 'center radius preconditioner form' if has_form else 'center radius preconditioner')
+    form = w.get('form', 'direct')
+    require(form in ('direct','combined'), 'unknown interval form')
     c = vector(w['center'], n)
     r = vector(w['radius'], n)
     require(all(v > 0 for v in r), "radii must be strictly positive")
@@ -148,13 +163,18 @@ def derive(system, w):
     box = [(x-v, x+v) for x, v in zip(c, r)]
     fixed = [(x, x) for x in c]
     residual = [enclose(p, fixed)[0] for p in system]
-    jac = [[enclose(p, box, j) for j in range(n)] for p in system]
+    if form == 'combined':
+        jac = [[enclose(p, box, j) for j in range(n)]
+               for p in preconditioned_system(a, system)]
+    else:
+        raw = [[enclose(p, box, j) for j in range(n)] for p in system]
+        jac = [[scaled_sum(row, [v[j] for v in raw]) for j in range(n)] for row in a]
     image, margins, rows = [], [], []
     for i, row in enumerate(a):
         newton = c[i] - sum(v*z for v, z in zip(row, residual))
         spread = Q(0)
         for j in range(n):
-            low, high = scaled_sum(row, [v[j] for v in jac])
+            low, high = jac[i][j]
             identity = int(i == j)
             spread += max(abs(identity-high), abs(identity-low)) * r[j]
         rows.append(spread / r[i])

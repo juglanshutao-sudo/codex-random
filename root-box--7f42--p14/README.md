@@ -12,6 +12,7 @@ python3 -B replay.py examples/published.json published.proof.json
 python3 -B replay.py examples/singular.json evidence/singular.proof.json
 python3 -B -m unittest discover -s tests -v
 python3 -B experiment.py measured
+python3 -B examples/recover_published.py
 ```
 
 首例是 HomotopyContinuation.jl 文档的一组六次、三次曲线。输入中四个候选分别在 A (−1.67142, 0.65521)、B (−0.93690, 0.31228)、C (0.82098, −0.69713)、D (0.89992, −1.24418) 附近。验证器检查四个局部证明，输出 `verified_boxes=4`、`distinct_lower_bound=4`。文档记录该系统有 18 个复解（含四个实解）；此处的四个箱只证明实根数至少为四。两个箱相交时，输出所有相交标签对，并按输入顺序选择一组互不相交的闭箱作为下界。相交本身不能证明两个箱含同一根。
@@ -24,11 +25,24 @@ python3 -B experiment.py measured
 
 ## 证明依据
 
-令 B=c+[-r,r]（各坐标半径 rᵢ>0），A 为可逆有理矩阵，T(x)=x−AF(x)。在 B 上逐项区间求导得各 Jᵢⱼ 的包围。记 E 包围 I−AJ(B)，sᵢ=Σⱼ max(|Eᵢⱼ.low|,|Eᵢⱼ.high|)rⱼ。由线段积分，T(B) 包含于以 T(c) 为中心、s 为半径的箱。验证每维 rᵢ−|T(c)ᵢ−cᵢ|−sᵢ>0，再验证 q=maxᵢ sᵢ/rᵢ<1。在半径加权无穷范数下，T 是闭箱到自身的压缩映射。Banach 定理给出唯一不动点，A 可逆使其等价于 F 的零点。闭箱都含有其边界，因此独立计数用严格正间隔。
+令 B=c+[-r,r]（各坐标半径 rᵢ>0），A 为可逆有理矩阵，T(x)=x−AF(x)。默认先用有理数合并 AF 中同幂次单项式，再在 B 上逐项包围其雅可比；`--form direct` 切换为先对每个原方程包围导数再乘 A。两者都给出 AJ(B) 的有效包围。记 E 包围 I−AJ(B)，sᵢ=Σⱼ max(|Eᵢⱼ.low|,|Eᵢⱼ.high|)rⱼ。由线段积分，T(B) 包含于以 T(c) 为中心、s 为半径的箱。验证每维 rᵢ−|T(c)ᵢ−cᵢ|−sᵢ>0，再验证 q=maxᵢ sᵢ/rᵢ<1。在半径加权无穷范数下，T 是闭箱到自身的压缩映射。Banach 定理给出唯一不动点，A 可逆使其等价于 F 的零点。闭箱都含有其边界，因此独立计数用严格正间隔。
 
 ## 实验、依据与范围
 
-[实验协议](PROTOCOL.md)定义精度、病态族、精确参考根、数值残量基线和失败条件。[逐候选原始数据](evidence/v1/trials.csv)包含所有未判定结果；[汇总](evidence/v1/summary.json)记录位宽和字节数。默认范围限于2、3个实变量，512 项/方程、512 个候选、16 MiB JSON。区间依赖可导致验证失效；固定精度提议器仅在给定邻域中搜索。研究结论局限于列出的确定性条件。
+[实验协议](PROTOCOL.md)定义精度、病态族、精确参考根、数值残量基线和失败条件。[逐候选原始数据](evidence/v3/trials.csv)包含所有未判定结果；[汇总](evidence/v3/summary.json)记录位宽和字节数。默认范围限于2、3个实变量，512 项/方程、512 个候选、16 MiB JSON。区间依赖可导致验证失效；固定精度提议器仅在给定邻域中搜索。研究结论局限于列出的确定性条件。
+
+在声明范围内，H1、H2、H3 均获得支持。固定四档根距，每档两个已知实根；近邻族每个成功箱还通过了解析根的精确代入。病态混合族的 24 次成对比较使用同一组候选、预条件矩阵计算规则及箱半径提议。每格记录已证候选数。
+
+| Newton 小数位 | 近邻根族，共 8（两种包围相同） | 病态混合，共 4（先求区间） | 病态混合，共 4（先合并） |
+|---:|---:|---:|---:|
+|8|0|0|4|
+|16|2|0|4|
+|32|4|1|4|
+|64|6|2|4|
+|96|8|3|4|
+|128|8|3|4|
+
+先消去相同单项式的区间相关性，使混合族的成功数从 9/24 升至 24/24。坐标网格对相邻实根的分辨能力仍有限，近邻族仍只有 28/48 个条件成功。公开方程的新证书包含最长 3,213 位的分子和分母，单候选紧凑记录最大 15,194 字节。无实根控制 (x²+10⁻¹²,y) 在 (0,0) 的残量为 10⁻¹²，可通过 10⁻⁸ 的残量筛选；两个候选都没有取得证明。对每种算法单独计算，重根两个候选均未判定，三维重叠例两个证书只贡献一个下界。完整 172 条观测的[资源实测](evidence/v3-resource.txt)随硬件而变。未评估通用求根器的召回率；位宽是序列化证书的最大值，瞬时中间分数可能更长。
 
 - HomotopyContinuation.jl 能产生复候选并判定实性。这里使用其官方示例的数学方程，并自行通过有限初值网格 Newton 生成四个实候选；只需 Python 即可复验证书。示例无外部软件运行依赖。[官方认证示例](https://www.juliahomotopycontinuation.org/HomotopyContinuation.jl/stable/certification/)
 - Breiding、Rose、Timme 的区间算法处理孤立非奇异解。RootBox 采用同类预条件不动点方法，关注小系统的有理证书交换，尚未评估大型复杂系统的吞吐量。[Certifying zeros of polynomial systems using interval arithmetic](https://arxiv.org/abs/2011.05000)

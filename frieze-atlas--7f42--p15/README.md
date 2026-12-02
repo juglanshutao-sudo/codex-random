@@ -13,7 +13,15 @@ python3 atlas.py show my-atlas.json
 python3 atlas.py solve examples/hexagon-quiddity.json -o from-row.json
 ```
 
-读入的五条边界邻接关系与 F–A 自动闭合为六边形。内弦 A–C、C–F、C–E 导出 `[2,1,4,1,2,2]`。B 只属于三角形 ABC，删去 B 后，A 与 C 的计数各减一；下一步才轮到 A。证书倒读时，从 CEF 开始，依次把 D、A、B 接回暴露的边。终端会报告 3 次接耳、30 个行列式均通过。样例 [输入](examples/hexagon.json)、[输出图册](examples/hexagon.atlas.json) 和 [可印文本](examples/hexagon.txt) 均可直接打开。
+顶点 A 到 F 按顺序连边，最后由 F–A 闭合为六边形。内弦 A–C、C–F、C–E 导出 `[2,1,4,1,2,2]`。B 只属于三角形 ABC，删去 B 后，A 与 C 的计数各减一；下一步才轮到 A。证书倒读时，从 CEF 开始，依次把 D、A、B 接回暴露的边。终端会报告 3 次接耳、30 个行列式均通过。样例 [输入](examples/hexagon.json)、[输出图册](examples/hexagon.atlas.json) 和 [可印文本](examples/hexagon.txt) 均可直接打开。
+
+## 在三角形中找出 34
+
+```sh
+python3 atlas.py trace examples/decagon.json F A
+```
+
+从 F 看向 A，先标 F 为 0，跟 F 有边相连的 E、G 为 1。三角形 EGH 给出 H=2；沿三角形向前接力，D、I、C、J、B 得到 3、5、8、13、21，最终 A=34。相同的数字在菱形里可由 (13×21−1)/8 算出。换成任意两个原始标签，就能得到这条弦在两个方向上的下标、所需的三角形和数值。[十边形原始数据](examples/decagon.json) · [完整数字推导](examples/decagon-proof.txt)
 
 ## 文件和定位
 

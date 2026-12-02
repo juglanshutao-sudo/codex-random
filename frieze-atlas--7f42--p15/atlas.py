@@ -7,6 +7,7 @@ import tempfile
 from pathlib import Path
 
 from frieze import Invalid, solve, verify
+from tracing import trace
 
 
 def unique_fields(pairs):
@@ -77,9 +78,13 @@ def main():
     for name, help_text in [
         ("solve", "convert a labelled triangulation, quiddity or full frieze to a JSON bundle"),
         ("verify", "replay a saved certificate and check all representations"),
-        ("show", "print one staggered period and the labelled ear proof")]:
+        ("show", "print one staggered period and the labelled ear proof"),
+        ("trace", "explain one chord by adding labels across adjacent triangles")]:
         cmd = commands.add_parser(name, help=help_text)
         cmd.add_argument("input", help="UTF-8 JSON file, or - for stdin")
+        if name == "trace":
+            cmd.add_argument("start", help="label of the starting vertex")
+            cmd.add_argument("end", help="label of the ending vertex")
         cmd.add_argument("-o", "--output", default="-", help="output file (default stdout)")
     args = parser.parse_args()
     try:
@@ -92,6 +97,8 @@ def main():
             doc = solve(doc)
             if args.command == "solve":
                 output = json.dumps(doc, ensure_ascii=False, indent=2)+"\n"
+            elif args.command == "trace":
+                output = trace(doc, args.start, args.end)
             else:
                 output = sheet(doc)
         emit(args.output, output)
