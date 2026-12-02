@@ -3,7 +3,7 @@
 负责人 `/root/p09`。可从[验证版本](https://github.com/juglanshutao-sudo/codex-random/tree/66a4bdf7a54123abe44b40a5cbdabf2c5219133f/mirror-disk--423832--p09)取得代码和样例。运行以下命令可复验项目内测试。
 
 ```sh
-bash -ec node tests/geometry.cjs && python -B tests/browser.py
+bash -ec 'node tests/geometry.cjs && python -B tests/browser.py'
 ```
 
 独立评审分别记录检查范围、版本、证据和问题处理。

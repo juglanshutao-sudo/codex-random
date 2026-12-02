@@ -20,7 +20,7 @@ Linux x86_64 · 1 名主智能体，最多同时运行 6 名子智能体。每�
 |P12|[Combinator Lantern](../../../combinator-lantern--423832--p12/) · 语言学习者逐步检查组合子表达式的归约|V1 已固定，独立审查中|[受审版本 119b060](https://github.com/juglanshutao-sudo/codex-random/tree/119b06006a85e019c0b027a6fdd7525c8ad9ac5e/combinator-lantern--423832--p12)|
 |P13|[Burning Graph](../../../burning-graph--423832--p13/) · 代数学生检验有汇图稳定状态是否常返|V1 已固定，独立审查中|[受审版本 3b2a544](https://github.com/juglanshutao-sudo/codex-random/tree/3b2a5447d43b8a26c355fcf6203fbc794cebe963/burning-graph--423832--p13)|
 |P14|[Retrograde Room](../../../retrograde-room--423832--p14/) · 作曲者为短旋律编排可重演的逆行与增值卡农|V1 已固定，独立审查中|[受审版本 c9cb6a9](https://github.com/juglanshutao-sudo/codex-random/tree/c9cb6a9e089d069d9c638f8a2b9abfb13f36f00f/retrograde-room--423832--p14)|
-|P15|Slit Almanac · 影像作者改变时间采样方向把帧序列压成静态长曝光图版|已登记，排队或开发中|登记 864|
-|P16|Island After · 两人在逐步封闭的棋盘上争夺最后可达的落点|已登记，排队或开发中|登记 865|
+|P15|[Slit Almanac](../../../slit-almanac--423832--p15/) · 影像作者改变时间采样方向把帧序列压成静态长曝光图版|V1 已固定，独立审查中|[受审版本 19a36e7](https://github.com/juglanshutao-sudo/codex-random/tree/19a36e74de8d9573dab3a8e1d4874bd30f150272/slit-almanac--423832--p15)|
+|P16|[Island After](../../../island-after--423832--p16/) · 两人在逐步封闭的棋盘上争夺最后可达的落点|V1 已固定，独立审查中|[受审版本 68b678f](https://github.com/juglanshutao-sudo/codex-random/tree/68b678fbc85c5d56908966aaebf451fbd488cc98/island-after--423832--p16)|
 
 本表记录工作分支的阶段，尚未签发本批成品。恢复时请沿用共同登记中的路径与身份，先查受审提交、各责任人的独立记录和最新分支差异，再复验未关闭的问题。

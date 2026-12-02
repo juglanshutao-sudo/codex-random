@@ -8,3 +8,7 @@ Reviewer /root/p11. V1 source was the frozen batch snapshot in /tmp/423snap/V1/k
 * Material replay defect: “Rehearse from this cue / Fork the sheet” at cue 2 of 13 immediately overwrites the autosaved original. Opening Replay again shows a maximum of 2; neither the previous branch nor a recovery/confirmation control is available. A player who trusts “fork” loses a finished game unless they independently exported it first. Retain a separate copy, or explicitly label as rewind/replace with confirmation and offer an export before replacement.
 
 Reverification should repeat these actions, inspect the compact selected-pair state and verify the old 13-cue sheet is still available, or confirm the player can cancel or export before replacing it.
+
+## V2 recheck
+
+Extracted the owner's frozen v2-source.tar.gz and replayed the entire 13-cue house game in Chromium. At cue 2 the rewind prompt identified exactly 11 later cues. “Keep the complete line” retained the 13-cue slider; the pre-rewind export was byte-equivalent as parsed JSON to the earlier full export. Only after selecting “Rewind and discard 11 cues” did the timeline become two cues. The compact V2 pair screenshot was opened separately: C3 and C4 both carry a checkmark and border; the prompt and commit button agree on the pair; all three chevrons render cleanly. Lamp numbers are clearly placed on dark blocks under the base. These revisions close the V1 functional and visual findings.

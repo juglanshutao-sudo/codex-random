@@ -8,15 +8,74 @@
   "title": "Retrograde Room",
   "category": "D",
   "purpose": "作曲者为短旋律编排可重演的逆行与增值卡农",
-  "main_user_action": "编辑短谱、试听指定声部或段落，然后导出多轨 MIDI 对照逐拍台账",
-  "core_mechanism": "用分数时值组合延迟、逆行、增减值、镜像与移调，编译精确 MIDI、立体声试听和声部走向表",
-  "keywords": ["卡农", "counterpoint", "逆行", "MIDI", "分数节拍"],
+  "main_user_action": "作曲者为短旋律编排可重演的逆行与增值卡农",
+  "core_mechanism": "分数时值、逆序与延迟叠置，导出可试听的多轨 MIDI 和逐事件对位表",
+  "keywords": [
+    "卡农",
+    "counterpoint",
+    "逆行",
+    "MIDI",
+    "分数节拍"
+  ],
   "version": "V3",
-  "status": "V3 已构建，V2 已独立复验",
+  "status": "研发与独立复验通过",
   "demo": "demo/mix.wav",
-  "run": "python room.py build examples/threading-water.canon -o take-one",
-  "evidence": ["evidence/V0.txt", "evidence/V1-midi.txt", "evidence/V2-tests.txt", "evidence/V3-tests.txt", "evidence/V3-crosscheck.txt", "docs/iterations.md"],
-  "review": "../_lab/batches/20261201-423832b170/reviews/P14-functional.md",
+  "run": "python room.py inspect examples/threading-water.canon",
+  "evidence": [
+    "evidence/V0.txt",
+    "evidence/V1-midi.txt",
+    "evidence/V2-tests.txt",
+    "evidence/V3-tests.txt",
+    "evidence/V3-crosscheck.txt",
+    "docs/iterations.md"
+  ],
+  "review": "REVIEW.md",
   "exploration": false,
-  "demand_evidence": {"source":"https://musescore.org/en/comment/25582","scope":"A musician describes reversing a copied phrase for use when writing canons. A second contributor discusses a MIDI round trip.","assessment":"docs/design.md"}
+  "demand_evidence": "docs/design.md",
+  "inputs_outputs": "音符短谱 → 精确节拍的多声部乐曲",
+  "exploratory": false,
+  "verified_code_commit": "4930e664213c8a6501eb612d6dfe9f0d8a488c8b",
+  "verified_files": {
+    ".gitignore": "6feaded4e28ea86e001a6751b4e3d960e8b7c31b9616ff9936b79297086e809b",
+    "demo/mix.wav": "1983d5cd47a28bdd6e343283b4c0ff5cdf087f8d7f071fb49c2355b72d39cd0a",
+    "demo/score.canon": "bacfb2b06fbd722847700108026ed7dfc10b0fee89e4f5c203613b05a315449b",
+    "demo/timeline.tsv": "b97194d2818a7a5221b4a8705e04e78dc54ee4bd0a3c3f99e35c4deec7515149",
+    "demo/voices.mid": "3f56c9e178a2d3e36539f215b92a71d21544319380aeec2fe8c10371cf2912f4",
+    "evidence/V0.txt": "bc9903f8c8a3c817d36e2babbf5cd65b970351ded24e47edd9b260369980cd0c",
+    "evidence/V1-audio.txt": "cdb98a905629bc1e99e94d2a1b26b980f9c20c3ef78d67fb201c04bb6bb67ee7",
+    "evidence/V1-midi.txt": "97ce0d2863ef5ab21ec55ecd8c0637dd3330bd4fb79c2e65f55eb749b5c81cc7",
+    "evidence/V1-tests.txt": "3599ee33edd18f6a5328f0827bea97b3e5bde23015c2d8535509bfebaac17106",
+    "evidence/V2-tests.txt": "ba1626bd29843b9a32de8c1b665041a1814eddbe1bccf33a0b7a2b4914458fce",
+    "evidence/V3-crosscheck.txt": "9dd790b1747e15a8de8ea6fdeabf1a41e01ddaa6219a5b4d19961959847cd77d",
+    "evidence/V3-tests.txt": "c9ead6cae9115cb5eb00d795828527c972af7ec8745bc2b0188c9b40d038a5ec",
+    "evidence/check_demo.py": "b2d513021d9d8e013c999722c62826ec415f9eb364463b04400c197e9f96e4ff",
+    "evidence/pilot.py": "7b9f8260f9e0f2217086d1fb0f8727fda36aa6762fe467082a08d9e298f41461",
+    "examples/glass-corner.canon": "d35e40ffeb03e4ed351aa870b34974cfe751a21afdc558c19a88ed3581b4935b",
+    "examples/threading-water.canon": "bacfb2b06fbd722847700108026ed7dfc10b0fee89e4f5c203613b05a315449b",
+    "room.py": "1ab5342cd2892c1bb6e6dd27f4c3e4e80e521bc6024d944b743afcb2b359a9af",
+    "room_audio.py": "c30d03d317e987852a3a03128da06e2177ab61121408b5e525a48ef2c40605aa",
+    "room_export.py": "62aac6fbf6e22c56fa099295edd5a2e6bc5ac569caa577f88e11d869a6bcf38d",
+    "room_score.py": "9530aa8ca5bf27d7075d15d6fff96c1a9a4c7291501f2edce9f28bafb4330090",
+    "tests/MidiProbe.java": "879913d99bef612c87da3dc79dd8b17f74fd0f31e65767854337d4b4ed08e531",
+    "tests/test_export.py": "0b3a6190edab8ce280abdb220a77685050a58d8001ee541bdafa438002ea8fac",
+    "tests/test_score.py": "8d7994166269d0c3c67d54ecfddd8b8c10a364c9e8ff40241c1030767805a93c",
+    "tests/test_study.py": "9d158cf9e95385bf76f849981c4e936c999c963830a51e66044e24262cc5ed17"
+  },
+  "test_command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p13",
+      "role": "functional",
+      "path": "_lab/batches/20261201-423832b170/reviews/P14-functional.md"
+    }
+  ]
 }
