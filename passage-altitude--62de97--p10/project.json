@@ -1,0 +1,41 @@
+{
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P10",
+  "slot": "P10",
+  "name": "passage-altitude",
+  "category": "A",
+  "purpose": "戴耳机沿合成山地剖面辨认旅程中的地标",
+  "core_mechanism": "由可重现多尺度地势生成坡度声线、垭口事件与双声道声景",
+  "inputs_outputs": "种子和旅行参数→WAV、地标与剖面记录",
+  "project_path": "passage-altitude--62de97--p10",
+  "owner": "/root/p10",
+  "claim_sequence": 282,
+  "schema_version": "1.0",
+  "title": "地形之声",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code_commit": "ceaeb2d3ed05b1079e2f0b412a9144acfd26b992",
+  "initial_review_commit": "d6b428201204d8cfeb092ede94fc49b029eaa133",
+  "initial_reviewers": [
+    "/root/sound_review"
+  ],
+  "final_reviewer": "/root/close_av",
+  "development_assistants": [
+    "/root"
+  ],
+  "exploration": false,
+  "demand_evidence": [],
+  "references": [
+    "https://github.com/lmas/opensimplex",
+    "https://github.com/supercollider/supercollider",
+    "https://github.com/MarcTheSpark/scamp"
+  ],
+  "run": "python passage.py mountain --profile examples/shoulder.csv --seconds 12 --relief 35 --audition 1 3",
+  "demo": "examples/evening/journey.wav",
+  "review": "reviews/README.md",
+  "evidence": [
+    "examples/evening/journey.wav",
+    "reviews/P10-final.md"
+  ],
+  "finding": "12 秒原创立体声，三个地标的原始帧与逐个试听位置可对照。"
+}

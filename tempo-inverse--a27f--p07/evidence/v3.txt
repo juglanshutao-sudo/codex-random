@@ -1,0 +1,19 @@
+test_cli_exposes_exact_bounds (test_tempo.BoundTests.test_cli_exposes_exact_bounds) ... ok
+test_extrema_include_mixed_choices (test_tempo.BoundTests.test_extrema_include_mixed_choices) ... ok
+test_cli_success_and_failure (test_tempo.FileTests.test_cli_success_and_failure) ... ok
+test_examples_round_trip (test_tempo.FileTests.test_examples_round_trip) ... ok
+test_invalid_track_events (test_tempo.FileTests.test_invalid_track_events) ... ok
+test_rejects_truncations (test_tempo.FileTests.test_rejects_truncations) ... ok
+test_running_status_changes_event_boundaries (test_tempo.FileTests.test_running_status_changes_event_boundaries) ... ok
+test_unsupported_modes (test_tempo.FileTests.test_unsupported_modes) ... ok
+test_boundary_integral_and_inverse (test_tempo.TimingTests.test_boundary_integral_and_inverse) ... ok
+test_conflict_preserves_provenance (test_tempo.TimingTests.test_conflict_preserves_provenance) ... ok
+test_equal_simultaneous_events (test_tempo.TimingTests.test_equal_simultaneous_events) ... ok
+test_fractional_inverse_and_signed_residual (test_tempo.TimingTests.test_fractional_inverse_and_signed_residual) ... ok
+test_filter_precedes_conflict_and_format_zero_is_canonical (test_tempo.TrackPolicyTests.test_filter_precedes_conflict_and_format_zero_is_canonical) ... ok
+test_unique_off_conductor_tempo_is_visible_even_when_ignored (test_tempo.TrackPolicyTests.test_unique_off_conductor_tempo_is_visible_even_when_ignored) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.207s
+
+OK

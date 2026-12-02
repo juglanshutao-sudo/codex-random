@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "name": "分度轮手册",
+  "category": "F",
+  "project_id": "20261201-2791e7e3-P14",
+  "batch_id": "20261201-2791e7e3",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "purpose": "机构学教学者",
+  "main_user_action": "按槽数和主动轮转速生成外啮合槽轮一个周期的动停规律",
+  "core_mechanism": "根据销钉几何计算啮入啮出、从动轴角位移与速度加速度，跨周期保持槽序",
+  "inputs_outputs": "槽数、中心距、转速和时间→解析 CSV、坐标轨迹与动停扇区",
+  "project_path": "geneva-motion--2791--p14",
+  "title": "分度轮手册",
+  "version": "V3",
+  "status": "已完成",
+  "exploratory": false,
+  "demo": "examples/six-slot/plate.png",
+  "run": "python3 geneva.py --slots 6 --rpm 30 --start-s -.4 --end-s 2.8 --intervals 24 --out six-slot-output",
+  "validation_evidence": "evidence/v3/verify.txt",
+  "v1_source_commit": "8f40480214cb381b6dc60625ce4697e4341132e4",
+  "review": "reviews/README.md",
+  "final_recheck": "reviews/final-p11.md",
+  "verified_source_commit": "288361b26dd20ceafcc5e1b8954249bb2490db8b",
+  "verified_source_tree": "03b6820c108b3e9ae5f8423d9525752212a65d99",
+  "independent_reviews": [
+    {
+      "task": "/root/p11",
+      "role": "最终复验",
+      "report": "reviews/final-p11.md"
+    },
+    {
+      "task": "/root/p11",
+      "role": "独立功能与边界审查",
+      "report": "reviews/review-p11.md"
+    }
+  ],
+  "acceptance_commands": [
+    [
+      "sh",
+      "verify.sh"
+    ]
+  ],
+  "need_driven": false
+}

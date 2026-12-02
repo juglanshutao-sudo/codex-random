@@ -1,0 +1,40 @@
+播客迁移清单  |  3 → 3 集
+快照 潮汐笔记 · 上线复核 → 潮汐笔记 · 上线复核
+分组 unchanged 1  media-url-changed 1  media-attributes-changed 1
+优先核对 3 组
+
+[media-attributes-changed] 同一媒体地址的长度或类型声明已变更，核查是否替换了录音。
+  关联依据 GUID 和媒体地址一致
+  old:3  暗流
+    GUID tide/2
+    URL  https://media.example/two.mp3
+  new:3  暗流
+    GUID tide/2
+    URL  https://media.example/two.mp3
+    length: 1000 → 2048
+    type: audio/mpeg → audio/aac
+    = enclosure https://media.example/two.mp3 ↔ old:3, new:3
+    = guid tide/2 ↔ old:3, new:3
+
+[media-url-changed] 定位缺少身份字段的源记录，核对原发布 GUID 与可播放的媒体地址。
+  关联依据 仅 GUID 一致
+  old:2  海面以下
+    GUID tide/1
+    URL  https://media.example/one.mp3
+  new:2  海面以下
+    ! 缺少有效媒体地址
+    GUID tide/1
+    URL  ∅
+    = guid tide/1 ↔ old:2, new:2
+
+[unchanged] 定位缺少身份字段的源记录，核对原发布 GUID 与可播放的媒体地址。
+  关联依据 仅媒体地址一致
+  old:1  潮声先导
+    ! 缺少 GUID
+    GUID ∅
+    URL  https://media.example/trailer.mp3
+  new:1  潮声先导
+    ! 缺少 GUID
+    GUID ∅
+    URL  https://media.example/trailer.mp3
+    = enclosure https://media.example/trailer.mp3 ↔ old:1, new:1

@@ -1,0 +1,59 @@
+$ calendar_fold.py audit examples/autumn.json --fold late --issues-only
+overnight-desk | 2024-10-27 through 2024-11-10 | gap=skip fold=late
+6 requested | 6 scheduled | 0 skipped | 2 conflicts
+
+INSTANCES · local request → actual start/end in Etc/UTC
+  2024-11-03 01:30  America/New_York  [fold-late]  New York dispatch (Desk 7)
+    possible UTC: 2024-11-03T05:30:00Z or 2024-11-03T06:30:00Z
+    2024-11-03T06:30+00:00 → 2024-11-03T07:15+00:00  (45m)
+  2024-11-03 06:15  Europe/London  [normal]  London handoff (Desk 7)
+    2024-11-03T06:15+00:00 → 2024-11-03T06:45+00:00  (30m)
+  2024-11-10 01:30  America/New_York  [normal]  New York dispatch (Desk 7)
+    2024-11-10T06:30+00:00 → 2024-11-10T07:15+00:00  (45m)
+  2024-11-10 06:15  Europe/London  [normal]  London handoff (Desk 7)
+    2024-11-10T06:15+00:00 → 2024-11-10T06:45+00:00  (30m)
+
+RESOURCE CONFLICTS · UTC intersections
+  Desk 7: 2024-11-03T06:30:00Z → 2024-11-03T06:45:00Z (15m)
+    overnight-desk.handoff.20241103@calendarfold.local × overnight-desk.dispatch.20241103@calendarfold.local
+  Desk 7: 2024-11-10T06:30:00Z → 2024-11-10T06:45:00Z (15m)
+    overnight-desk.handoff.20241110@calendarfold.local × overnight-desk.dispatch.20241110@calendarfold.local 
+
+$ calendar_fold.py audit examples/lord-howe.json --view-zone Australia/Lord_Howe
+island-crew | 2024-10-06 through 2024-10-06 | gap=shift fold=early
+1 requested | 1 scheduled | 0 skipped | 0 conflicts
+
+INSTANCES · local request → actual start/end in Australia/Lord_Howe
+  2024-10-06 02:15  Australia/Lord_Howe  [gap-shift]  Lord Howe morning relief (Harbour)
+    gap +30m → 2024-10-06T02:45+11:00
+    2024-10-06T02:45+11:00 → 2024-10-06T03:45+11:00  (60m)
+
+RESOURCE CONFLICTS · UTC intersections
+  None. 
+
+$ calendar_fold.py export examples/autumn.json /tmp/tmpfgwaekt7/shifts.ics
+Wrote 6 instances to /tmp/tmpfgwaekt7/shifts.ics (0 skipped) 
+
+$ calendar_fold.py verify examples/autumn.json /tmp/tmpfgwaekt7/shifts.ics
+Verified 6 instances · UID, titles, resource, zone, policy and timestamps match. 
+
+$ calendar_fold.py verify examples/autumn.json /tmp/tmpfgwaekt7/shifts.ics --fold late
+4 differences
+overnight-desk.dispatch.20241103@calendarfold.local actual: expected '2024-11-03T01:30:00-05:00', got '2024-11-03T01:30:00-04:00'
+overnight-desk.dispatch.20241103@calendarfold.local policy: expected 'fold-late', got 'fold-early'
+overnight-desk.dispatch.20241103@calendarfold.local start_utc: expected '2024-11-03T06:30:00Z', got '2024-11-03T05:30:00Z'
+overnight-desk.dispatch.20241103@calendarfold.local end_utc: expected '2024-11-03T07:15:00Z', got '2024-11-03T06:15:00Z' 
+
+$ calendar_fold.py export examples/autumn.json /tmp/tmpfgwaekt7/shifts.csv
+Wrote 6 instances to /tmp/tmpfgwaekt7/shifts.csv (0 skipped) 
+
+$ calendar_fold.py verify examples/autumn.json /tmp/tmpfgwaekt7/shifts.csv
+Verified 6 instances · UID, titles, resource, zone, policy and timestamps match. 
+
+$ calendar_fold.py verify examples/autumn.json /tmp/tmpfgwaekt7/shifts.csv --fold late
+4 differences
+overnight-desk.dispatch.20241103@calendarfold.local actual: expected '2024-11-03T01:30:00-05:00', got '2024-11-03T01:30:00-04:00'
+overnight-desk.dispatch.20241103@calendarfold.local policy: expected 'fold-late', got 'fold-early'
+overnight-desk.dispatch.20241103@calendarfold.local start_utc: expected '2024-11-03T06:30:00Z', got '2024-11-03T05:30:00Z'
+overnight-desk.dispatch.20241103@calendarfold.local end_utc: expected '2024-11-03T07:15:00Z', got '2024-11-03T06:15:00Z' 
+

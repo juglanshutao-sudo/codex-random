@@ -1,0 +1,71 @@
+{
+  "cutoff": "2024-01-01",
+  "groups": {
+    "all": {
+      "eligible": 3415,
+      "events": 5531,
+      "readers": 1843,
+      "repeat_training_item": 307,
+      "unseen_catalog": 1809
+    },
+    "cold": {
+      "eligible": 2038,
+      "events": 3080,
+      "readers": 1315,
+      "repeat_training_item": 0,
+      "unseen_catalog": 1042
+    },
+    "warm": {
+      "eligible": 1377,
+      "events": 2451,
+      "readers": 528,
+      "repeat_training_item": 307,
+      "unseen_catalog": 767
+    }
+  },
+  "k": 10,
+  "methods": {
+    "neighbor": {
+      "all": {
+        "hit_at_k": 0.0072319652865666245,
+        "hits": 40,
+        "mrr_at_k": 0.002665854505485675
+      },
+      "catalog_coverage": 0.18650241737863435,
+      "cold": {
+        "hit_at_k": 0.0022727272727272726,
+        "hits": 7,
+        "mrr_at_k": 0.00040481344052772624
+      },
+      "distinct_recommended": 2816,
+      "warm": {
+        "hit_at_k": 0.01346389228886169,
+        "hits": 33,
+        "mrr_at_k": 0.005507146419019123
+      }
+    },
+    "popularity": {
+      "all": {
+        "hit_at_k": 0.0012655939251491593,
+        "hits": 7,
+        "mrr_at_k": 0.00022542494970627315
+      },
+      "catalog_coverage": 0.0007285250678852904,
+      "cold": {
+        "hit_at_k": 0.0022727272727272726,
+        "hits": 7,
+        "mrr_at_k": 0.00040481344052772624
+      },
+      "distinct_recommended": 11,
+      "warm": {
+        "hit_at_k": 0.0,
+        "hits": 0,
+        "mrr_at_k": 0.0
+      }
+    }
+  },
+  "train_events": 46863,
+  "train_items": 15099,
+  "train_pairs": 115467,
+  "train_readers": 12833
+}

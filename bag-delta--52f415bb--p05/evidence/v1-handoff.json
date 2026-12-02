@@ -1,0 +1,167 @@
+{
+  "exit_codes": [
+    1,
+    2,
+    1
+  ],
+  "terminal": [
+    "payload_paths: +5 -4 changed=1 unchanged=1",
+    "  added \"data/accession\"",
+    "  added \"data/bin 1\"",
+    "  added \"data/bin 2\"",
+    "  added \"data/bin 3\"",
+    "  added \"data/maps/route 100%.txt\"",
+    "  removed \"data/box A/label\"",
+    "  removed \"data/box B/label\"",
+    "  removed \"data/draft\"",
+    "  removed \"data/old route.txt\"",
+    "  changed \"data/specimen.csv\"",
+    "tag_paths: +1 -1 changed=2 unchanged=1",
+    "  added \"manifest-sha256.txt\"",
+    "  removed \"manifest-sha512.txt\"",
+    "  changed \"bag-info.txt\"",
+    "  changed \"tagmanifest-sha256.txt\"",
+    "duplicate_content 552033a595d1 [\"data/box A/label\", \"data/box B/label\"] -> [\"data/bin 1\", \"data/bin 2\", \"data/bin 3\"]",
+    "absent 6c1f1bf27b3d [\"data/specimen.csv\"] -> []",
+    "unique_relocation_candidate 6ddaec018996 [\"data/old route.txt\"] -> [\"data/maps/route 100%.txt\"]",
+    "introduced 81a0f0240588 [] -> [\"data/specimen.csv\"]",
+    "absent adc767436093 [\"data/draft\"] -> []",
+    "introduced d8c3e909aff3 [] -> [\"data/accession\"]"
+  ],
+  "reopened_report": {
+    "schema": "bag-delta/1",
+    "before": {
+      "path": "before",
+      "checks_passed": true,
+      "errors": [],
+      "payload_files": 6,
+      "payload_bytes": 58,
+      "manifest_algorithms": [
+        "sha512"
+      ]
+    },
+    "after": {
+      "path": "after",
+      "checks_passed": true,
+      "errors": [],
+      "payload_files": 7,
+      "payload_bytes": 60,
+      "manifest_algorithms": [
+        "sha256"
+      ]
+    },
+    "comparison": {
+      "payload_paths": {
+        "added": [
+          "data/accession",
+          "data/bin 1",
+          "data/bin 2",
+          "data/bin 3",
+          "data/maps/route 100%.txt"
+        ],
+        "removed": [
+          "data/box A/label",
+          "data/box B/label",
+          "data/draft",
+          "data/old route.txt"
+        ],
+        "changed": [
+          {
+            "path": "data/specimen.csv",
+            "before": "6c1f1bf27b3d19c8c2623a0e90b9e46858613ea94c17f030ed677313007bf677",
+            "after": "81a0f02405880f447df522d4ce26148f32a98f85cff7dbe3d8244eec8353fb9b"
+          }
+        ],
+        "unchanged_count": 1
+      },
+      "content_groups": [
+        {
+          "sha256": "552033a595d1fc21cd30a78fb1814eb92531532336ca71d248d0647c30227b4b",
+          "kind": "duplicate_content",
+          "before": [
+            "data/box A/label",
+            "data/box B/label"
+          ],
+          "after": [
+            "data/bin 1",
+            "data/bin 2",
+            "data/bin 3"
+          ],
+          "copy_count_change": 1
+        },
+        {
+          "sha256": "6c1f1bf27b3d19c8c2623a0e90b9e46858613ea94c17f030ed677313007bf677",
+          "kind": "absent",
+          "before": [
+            "data/specimen.csv"
+          ],
+          "after": [],
+          "copy_count_change": -1
+        },
+        {
+          "sha256": "6ddaec018996e31c99e2ee1782d441de2832d93d8efa3808f17166e8919eba34",
+          "kind": "unique_relocation_candidate",
+          "before": [
+            "data/old route.txt"
+          ],
+          "after": [
+            "data/maps/route 100%.txt"
+          ],
+          "copy_count_change": 0
+        },
+        {
+          "sha256": "81a0f02405880f447df522d4ce26148f32a98f85cff7dbe3d8244eec8353fb9b",
+          "kind": "introduced",
+          "before": [],
+          "after": [
+            "data/specimen.csv"
+          ],
+          "copy_count_change": 1
+        },
+        {
+          "sha256": "adc76743609381fba8b57f1dc7c45c16c159d95c44869419379e5d0084c85c36",
+          "kind": "absent",
+          "before": [
+            "data/draft"
+          ],
+          "after": [],
+          "copy_count_change": -1
+        },
+        {
+          "sha256": "d8c3e909aff3e8c58d9ac0ef66eb4562be6832b8431b5bf487712dd3bb84e72b",
+          "kind": "introduced",
+          "before": [],
+          "after": [
+            "data/accession"
+          ],
+          "copy_count_change": 1
+        }
+      ],
+      "tag_paths": {
+        "added": [
+          "manifest-sha256.txt"
+        ],
+        "removed": [
+          "manifest-sha512.txt"
+        ],
+        "changed": [
+          {
+            "path": "bag-info.txt",
+            "before": "ef2c10511503a8e1730bb148855ad6f1065ea3b0968e04b62d80f50cafdcb6c7",
+            "after": "0979a8385d228721405dc3f0daa99bc7075d6004a13839bf007f59343843a978"
+          },
+          {
+            "path": "tagmanifest-sha256.txt",
+            "before": "7d32299e7bd6cf5cb9cb3eeb4cd8881d64313839e900b98a31fdbfa4ce23f191",
+            "after": "b21ca7b9d072a76c038adb0823c9af9bf38d5c5fd96b7f20c54b0747598d2804"
+          }
+        ],
+        "unchanged_count": 1
+      }
+    }
+  },
+  "corruption": [
+    "manifest-sha256.txt: checksum mismatch 'data/bin 1'; expected 552033a595d1fc21cd30a78fb1814eb92531532336ca71d248d0647c30227b4b, got 552b67a3517a1ccb3912a5c70cb5d10a23480f9b905e2b551fc7a4c3584e9a0d"
+  ],
+  "recovered_report_identical": true
+}

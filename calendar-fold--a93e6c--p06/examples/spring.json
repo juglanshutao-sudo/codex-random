@@ -1,0 +1,11 @@
+{
+  "id": "spring-coverage",
+  "from": "2024-03-03",
+  "through": "2024-03-17",
+  "gap": "shift",
+  "fold": "early",
+  "rules": [
+    {"id": "chicago", "title": "Chicago overnight check", "resource": "Bridge", "zone": "America/Chicago", "weekday": 7, "at": "02:15", "minutes": 45},
+    {"id": "utc-desk", "title": "UTC relief desk", "resource": "Bridge", "zone": "Etc/UTC", "weekday": 7, "at": "08:30", "minutes": 30}
+  ]
+}

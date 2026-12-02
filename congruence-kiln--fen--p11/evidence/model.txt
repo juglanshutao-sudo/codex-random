@@ -1,0 +1,13 @@
+Domain: 0, 3, 6, 8, 9
+  ash -> 0
+  brick -> 3
+  cast(0) -> 9
+  clay -> 0
+  fire(0) -> 3
+  mold(0) -> 8
+  shale -> 0
+  tray(3, 0) -> 6
+  otherwise -> 0 (every omitted argument tuple)
+mold(ash) = class 8
+cast(ash) = class 9
+fire(fire(shale)) = class 0

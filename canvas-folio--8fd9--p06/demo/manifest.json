@@ -1,0 +1,241 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "http://127.0.0.1:8765/manifest.json",
+  "type": "Manifest",
+  "label": {
+    "zh-Hans": [
+      "港口观测手册"
+    ],
+    "en": [
+      "Harbor observation notebook"
+    ]
+  },
+  "rights": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "behavior": [
+    "paged"
+  ],
+  "viewingDirection": "left-to-right",
+  "items": [
+    {
+      "id": "http://127.0.0.1:8765/canvas/a-recto",
+      "type": "Canvas",
+      "label": {
+        "zh-Hans": [
+          "1r · 晨光"
+        ],
+        "en": [
+          "1r · First light"
+        ]
+      },
+      "width": 620,
+      "height": 820,
+      "items": [
+        {
+          "id": "http://127.0.0.1:8765/page/a-recto/image",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "http://127.0.0.1:8765/annotation/a-recto/image",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "id": "http://127.0.0.1:8765/images/a-recto.png",
+                "type": "Image",
+                "format": "image/png",
+                "width": 620,
+                "height": 820
+              },
+              "target": "http://127.0.0.1:8765/canvas/a-recto"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "http://127.0.0.1:8765/page/a-recto/text",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "http://127.0.0.1:8765/annotation/a-recto/text/en/1",
+              "type": "Annotation",
+              "motivation": "supplementing",
+              "body": {
+                "type": "TextualBody",
+                "format": "text/plain",
+                "value": "06:20   East pier\nThe lower step is dry.\nA pale band marks yesterday's tide.",
+                "language": "en"
+              },
+              "target": "http://127.0.0.1:8765/canvas/a-recto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "http://127.0.0.1:8765/canvas/a-verso",
+      "type": "Canvas",
+      "label": {
+        "zh-Hans": [
+          "1v · 涨潮"
+        ],
+        "en": [
+          "1v · Turning tide"
+        ]
+      },
+      "width": 700,
+      "height": 820,
+      "items": [
+        {
+          "id": "http://127.0.0.1:8765/page/a-verso/image",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "http://127.0.0.1:8765/annotation/a-verso/image",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "id": "http://127.0.0.1:8765/images/a-verso.jpg",
+                "type": "Image",
+                "format": "image/jpeg",
+                "width": 700,
+                "height": 820
+              },
+              "target": "http://127.0.0.1:8765/canvas/a-verso"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "http://127.0.0.1:8765/page/a-verso/text",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "http://127.0.0.1:8765/annotation/a-verso/text/en/1",
+              "type": "Annotation",
+              "motivation": "supplementing",
+              "body": {
+                "type": "TextualBody",
+                "format": "text/plain",
+                "value": "11:45   East pier\nFoam crosses the lower step.\nA red float drifts north.",
+                "language": "en"
+              },
+              "target": "http://127.0.0.1:8765/canvas/a-verso"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "http://127.0.0.1:8765/canvas/b-recto",
+      "type": "Canvas",
+      "label": {
+        "zh-Hans": [
+          "2r · 晚间观察"
+        ],
+        "en": [
+          "2r · Late watch"
+        ]
+      },
+      "width": 620,
+      "height": 820,
+      "items": [
+        {
+          "id": "http://127.0.0.1:8765/page/b-recto/image",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "http://127.0.0.1:8765/annotation/b-recto/image",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "id": "http://127.0.0.1:8765/images/b-recto.png",
+                "type": "Image",
+                "format": "image/png",
+                "width": 620,
+                "height": 820
+              },
+              "target": "http://127.0.0.1:8765/canvas/b-recto"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "http://127.0.0.1:8765/page/b-recto/text",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "http://127.0.0.1:8765/annotation/b-recto/text/en/1",
+              "type": "Annotation",
+              "motivation": "supplementing",
+              "body": {
+                "type": "TextualBody",
+                "format": "text/plain",
+                "value": "17:10   West pier\nMooring ropes are slack.\nThe rail casts a long shadow.",
+                "language": "en"
+              },
+              "target": "http://127.0.0.1:8765/canvas/b-recto"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "structures": [
+    {
+      "id": "http://127.0.0.1:8765/range/observations",
+      "type": "Range",
+      "label": {
+        "zh-Hans": [
+          "观测目录"
+        ],
+        "en": [
+          "Observations"
+        ]
+      },
+      "items": [
+        {
+          "id": "http://127.0.0.1:8765/range/east-pier",
+          "type": "Range",
+          "label": {
+            "zh-Hans": [
+              "东码头"
+            ],
+            "en": [
+              "East pier"
+            ]
+          },
+          "items": [
+            {
+              "id": "http://127.0.0.1:8765/canvas/a-recto",
+              "type": "Canvas"
+            },
+            {
+              "id": "http://127.0.0.1:8765/canvas/a-verso",
+              "type": "Canvas"
+            }
+          ]
+        },
+        {
+          "id": "http://127.0.0.1:8765/range/west-pier",
+          "type": "Range",
+          "label": {
+            "zh-Hans": [
+              "西码头"
+            ],
+            "en": [
+              "West pier"
+            ]
+          },
+          "items": [
+            {
+              "id": "http://127.0.0.1:8765/canvas/b-recto",
+              "type": "Canvas"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

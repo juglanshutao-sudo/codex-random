@@ -1,0 +1,19 @@
+test_boundary (test_atlas.MergeTests.test_boundary) ... ok
+test_certificate_tampering (test_atlas.MergeTests.test_certificate_tampering) ... ok
+test_cli (test_atlas.MergeTests.test_cli) ... ok
+test_counterexamples (test_atlas.MergeTests.test_counterexamples) ... ok
+test_disk (test_atlas.MergeTests.test_disk) ... ok
+test_unrestricted_matches_exact (test_atlas.MergeTests.test_unrestricted_matches_exact) ... ok
+test_bad_receipts (test_receipts.ReceiptTests.test_bad_receipts) ... ok
+test_cli_scope (test_receipts.ReceiptTests.test_cli_scope) ... ok
+test_malformed_json (test_receipts.ReceiptTests.test_malformed_json) ... ok
+test_forged_consistent_hash (test_replay.PhysicalReplay.test_forged_consistent_hash) ... ok
+test_replay_requires_attached_receipt (test_replay.PhysicalReplay.test_replay_requires_attached_receipt) ... ok
+test_unavailable_budgets (test_replay.PhysicalReplay.test_unavailable_budgets) ... ok
+test_witness_replay (test_replay.PhysicalReplay.test_witness_replay) ... ok
+test_write_budget_and_run_count (test_replay.PhysicalReplay.test_write_budget_and_run_count) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.042s
+
+OK

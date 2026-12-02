@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14251f">
+<title>Double Bastion</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><a href="./">DOUBLE BASTION</a><button id="new" type="button">New match</button></header>
+<main>
+  <section class="arena" aria-labelledby="title">
+    <div class="arena-head"><div><h1 id="title">Double Bastion</h1><p>Cross the board on a line your anchors can support.</p></div></div>
+    <div class="board-frame">
+      <div class="goal moss">Moss <span>↘</span> North to south</div>
+      <div id="board" aria-label="Hexagonal game board"></div>
+      <div class="goal brass">Brass <span>→</span> West to east</div>
+    </div>
+    <div class="replay" aria-label="Replay controls">
+      <button id="back" type="button" aria-label="Previous turn">←</button>
+      <output id="frame"></output>
+      <button id="ahead" type="button" aria-label="Next turn">→</button>
+      <button id="live" type="button">Latest</button>
+    </div>
+  </section>
+  <aside aria-label="Match controls">
+    <div class="configuration">
+      <label>Opponent<select id="opponent"><option value="cpu">Computer</option><option value="local">Local player</option></select></label>
+      <label>Board<select id="size"><option value="5">5 × 5</option><option value="7">7 × 7</option></select></label>
+    </div>
+    <section class="dispatch" aria-label="Current turn">
+      <p class="kicker" id="turn"></p>
+      <h2 id="state"></h2>
+      <p id="instruction" role="status" aria-live="polite"></p>
+      <div class="actions"><button id="commit" class="primary" type="button">Commit turn</button><button id="clear" type="button">Clear</button></div>
+      <button id="undo" type="button">Undo turn</button>
+    </section>
+    <details open><summary>Field manual</summary>
+      <p><span class="mark">○</span> Plate. Choose this site first. A plate carries the route only beside a friendly anchor.</p>
+      <p><span class="mark">✚</span> Anchor. Choose this site second. An anchor carries the route by itself and supports its six neighbors.</p>
+      <p>Commit both sites together. The first continuous supported line between your edges wins. The final lone site takes a plate. A full board without a line is a draw.</p>
+    </details>
+    <div class="records"><button id="save" type="button">Export replay</button><input id="load" type="file" accept=".json,application/json" class="visually-hidden"><label class="import" for="load">Import replay</label></div>
+    <p id="error" role="alert"></p>
+  </aside>
+</main>
+</body>
+</html>

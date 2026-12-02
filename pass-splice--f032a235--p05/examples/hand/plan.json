@@ -1,0 +1,30 @@
+{
+  "well": "HAND-1",
+  "datum": "KB",
+  "depth_unit": "M",
+  "sources": {
+    "up": {
+      "file": "up.las"
+    },
+    "down": {
+      "file": "down.las"
+    }
+  },
+  "channels": [
+    {
+      "name": "gamma",
+      "unit": "GAPI",
+      "priority": [
+        {
+          "source": "up",
+          "curve": "GR",
+          "occurrence": 1
+        },
+        {
+          "source": "down",
+          "curve": "GR"
+        }
+      ]
+    }
+  ]
+}

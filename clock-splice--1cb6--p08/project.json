@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-1cb6b284-P08",
+  "batch_id": "20261201-1cb6b284",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "project_path": "clock-splice--1cb6--p08",
+  "category": "C",
+  "claim_sequence": 184,
+  "purpose": "字幕编辑",
+  "main_user_action": "合并流媒体字幕片段",
+  "inputs_outputs": "HLS 播放列表及 VTT→单一时间轴 VTT、来源账",
+  "distinct_from_related_projects": [
+    "邻近 EDL 分析记录视频剪辑，本题处理字幕时钟及跨片重复"
+  ],
+  "core_mechanism": "按 WebVTT LOCAL/MPEGTS 映射展开 33 位环绕、去重跨片字幕",
+  "outcome": "把分片字幕和逐词时间标签还原到同一时钟；100 段公开样本的 600 个区间由 ffprobe 回读核对。",
+  "demo": "evidence/karaoke/track.vtt",
+  "run": "python clock_splice.py examples/tide-clock/index.m3u8 result",
+  "exploration": false,
+  "demand_counted": true,
+  "title": "字幕时钟拼接",
+  "name": "字幕时钟拼接",
+  "version": "V3",
+  "review": "review/README.md",
+  "verified_code_commit": "b03f185eee3cdc32b42f2f5b461c7f8f574276f8",
+  "status": "已完成研发与独立复验",
+  "verification": "review/verification.txt",
+  "coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "independent_reviewers": [
+    "/root/p07"
+  ],
+  "references": [
+    "https://github.com/yt-dlp/yt-dlp/issues/474",
+    "https://github.com/video-dev/hls.js/blob/master/src/utils/webvtt-parser.ts",
+    "https://datatracker.ietf.org/doc/html/rfc8216#section-3.5",
+    "https://ffmpeg.org/ffprobe.html"
+  ],
+  "demand_evidence": [
+    "https://github.com/yt-dlp/yt-dlp/issues/474",
+    "https://github.com/yt-dlp/yt-dlp/issues/18127"
+  ],
+  "technology": "Python 命令行与可复现制品",
+  "keywords": [
+    "C",
+    "合并流媒体字幕片段"
+  ],
+  "evidence": [
+    "evidence/karaoke/track.vtt",
+    "review/verification.txt",
+    "review/README.md"
+  ]
+}

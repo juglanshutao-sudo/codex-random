@@ -1,0 +1,44 @@
+{
+  "name": "热量格点 · Mesh Heat",
+  "project_id": "20261201-c7149f02-P04",
+  "category": "F",
+  "owner": "/root/p04",
+  "project_path": "mesh-heat--c714--p04",
+  "purpose": "让数值传热研究者比较分层导热界面的面导率、通量准确度和局部守恒。",
+  "main_user_action": "输入分层、网格及边界温度，比较收敛表与解析解。",
+  "mechanisms": [
+    "cell-centred finite volume",
+    "weighted face conductance",
+    "tridiagonal solve",
+    "series resistance reference"
+  ],
+  "keywords": [
+    "finite volume",
+    "heat conduction",
+    "material interface",
+    "reproducible experiment"
+  ],
+  "entrypoint": "mesh_heat.py",
+  "status": "研发及独立复验通过",
+  "version": "3.0",
+  "demo": "examples/study.json",
+  "evidence": [
+    "docs/protocol.md",
+    "docs/references.md",
+    "docs/iterations.md",
+    "results/decision.txt",
+    "results/study/summary.csv",
+    "docs/refinement.md",
+    "results/barrier/summary.csv",
+    "results/barrier-decision.txt"
+  ],
+  "batch_id": "20261201-c7149f02",
+  "core_mechanism": "分层一维导热离散，调和及算术面导率与串联热阻解对照",
+  "review": "docs/independent-review/README.md",
+  "reviewed_source_commit": "d2d9362df91333a090d0d2f58391395441927cc5",
+  "reviewers": [
+    "/root/discovery",
+    "/root/methods",
+    "/root/history"
+  ]
+}

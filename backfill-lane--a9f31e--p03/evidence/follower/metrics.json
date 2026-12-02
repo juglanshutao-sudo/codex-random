@@ -1,0 +1,32 @@
+{
+  "fifo": {
+    "horizon": 25,
+    "util": 0.9,
+    "mean_wait": 4,
+    "p95_wait": 6,
+    "backfills": 0,
+    "promises": 0,
+    "violations": 0,
+    "narrow_n": 2,
+    "narrow_p95": 6,
+    "narrow_util": 0.26,
+    "wide_n": 3,
+    "wide_p95": 6,
+    "wide_util": 0.64
+  },
+  "easy": {
+    "horizon": 38,
+    "util": 0.5921052631578947,
+    "mean_wait": 8,
+    "p95_wait": 19,
+    "backfills": 1,
+    "promises": 4,
+    "violations": 0,
+    "narrow_n": 2,
+    "narrow_p95": 0,
+    "narrow_util": 0.17105263157894737,
+    "wide_n": 3,
+    "wide_p95": 19,
+    "wide_util": 0.42105263157894735
+  }
+}

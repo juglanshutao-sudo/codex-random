@@ -1,0 +1,171 @@
+2026-12-01T18:19:34+00:00
+Linux 6.18.64 x86_64 GNU/Linux
+Python 3.12.14
+Repository /workspace/lab-a93e6c, archive 6bea2cf2572bace04bc3250d494e32b59d97679e:pitch-ledger--a93e6c--p04 in private empty /tmp/a93e6c-rrepro/pitch-ledger--a93e6c--p04
+931948230743dec80ff63dd262652c0b74034b28
+SQLite 3.53.1 NumPy 2.3.5 Matplotlib 3.10.8 SciPy 1.17.0
+import csv, pathlib, math, wave, hashlib, json, subprocess, sys
+from collections import Counter
+import numpy as np
+from study import classify
+base=pathlib.Path("evidence/reference")
+with (base/"cases.csv").open() as f: rows=list(csv.DictReader(f))
+counts=Counter(); nearest=1e12
+for row in rows:
+    ref,est=(float(row[x]) if row[x] else None for x in ["reference_hz","estimate_hz"])
+    if ref and est:
+        c=1200*math.log2(est/ref)
+        assert abs(c-float(row["signed_cents"]))<1e-6
+        label=next((name for mid,name in [(0,"correct"),(1200,"octave_up"),(-1200,"octave_down")] if abs(c-mid)<=50),"other_pitch")
+        nearest=min(nearest,min(abs(abs(c-mid)-50) for mid in [-1200,0,1200]))
+    elif ref:label="miss"
+    elif est:label="false_alarm"
+    else:label="correct_unvoiced"
+    assert label==row["outcome"]
+    counts[row["kind"],row["method"],label]+=1; counts["ALL",row["method"],label]+=1
+    if row["wav"]:
+        with wave.open(str(base/row["wav"])) as w:
+            assert (w.getframerate(),w.getnframes(),w.getsampwidth(),w.getnchannels())==(16000,16000,2,1)
+            assert hashlib.sha256(w.readframes(16000)).hexdigest()==row["pcm_sha256"]
+with (base/"summary.csv").open() as f: summary=list(csv.DictReader(f))
+for row in summary:
+    for label in ("correct","octave_up","octave_down","other_pitch","miss","false_alarm","correct_unvoiced"):
+        assert int(row[label])==counts[row["kind"],row["method"],label]
+print("Independent reclassification",len(rows),"rows and",len(summary),"group totals, nearest actual classification boundary:",nearest,"cents")
+print("Reported H1/H2",json.loads((base/"hypotheses.json").read_text()))
+for target in (-50.,50.):
+    print("Exact mathematical tolerance, synthesized binary64 via specified formula:",target,classify(220,220*2**(target/1200)))
+for f0 in (60.,61.,996.,999.,1000.):
+    path=pathlib.Path("/tmp/a93e6c-rrepro/p04-tone-"+str(f0)+".wav")
+    x=.5*np.sin(2*np.pi*f0*np.arange(1024)/16000)
+    pcm=np.rint(32767*x).astype("<i2")
+    with wave.open(str(path),"wb") as w:
+        w.setparams((1,2,16000,0,"NONE","not compressed"));w.writeframes(pcm.tobytes())
+    proc=subprocess.run([sys.executable,"study.py","measure",str(path)],capture_output=True,check=True,text=True)
+    print("Independent 1024-point PCM pure tone",f0,"Hz\n"+proc.stdout.strip())
+p=subprocess.run([sys.executable,"study.py","export","missing_f0-p2-r3","/tmp/a93e6c-rrepro/p04-export.wav"],check=True,text=True,capture_output=True)
+with wave.open("/tmp/a93e6c-rrepro/p04-export.wav") as w:
+    got=hashlib.sha256(w.readframes(w.getnframes())).hexdigest()
+assert next(r["pcm_sha256"] for r in rows if r["case"]=="missing_f0-p2-r3")==got
+print("Exported nonbundled ID and reopened PCM:",got)
+path=pathlib.Path("/tmp/a93e6c-rrepro/p04-short.wav")
+with wave.open(str(path),"wb") as w:
+    w.setparams((1,2,16000,0,"NONE","not compressed"));w.writeframes(bytes(2046))
+err=subprocess.run([sys.executable,"study.py","measure",str(path)],capture_output=True,text=True)
+assert err.returncode==2;print("Short 1023-sample input:",err.returncode,err.stderr.splitlines()[-1])
++ python -B docs/v0.py
++ cmp ../p04-v0.txt evidence/v0.txt
++ python -B -m unittest -v
+test_analytic_period (test_pitch.PitchTests.test_analytic_period) ... ok
+test_curve_against_direct_time_domain (test_pitch.PitchTests.test_curve_against_direct_time_domain) ... ok
+test_matched_noise_and_quantization (test_pitch.PitchTests.test_matched_noise_and_quantization) ... ok
+test_periodic_control_has_true_doubled_pitch (test_pitch.PitchTests.test_periodic_control_has_true_doubled_pitch) ... ok
+test_score_bins_and_denominators (test_pitch.PitchTests.test_score_bins_and_denominators) ... ok
+test_unvoiced_silence_and_dc (test_pitch.PitchTests.test_unvoiced_silence_and_dc) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.034s
+
+OK
++ python -B verify.py
+248 readings · 124 clips · /tmp/a93e6c-rrepro/pitch-ledger--a93e6c--p04/tmpyyjg5reb/report.md
+124 PCM hashes, 248 case/method pairs, 22 summary rows, three harmonic-spectrum checks and bytewise reproduction verified.
++ python -B study.py run --out ../p04-results
+248 readings · 124 clips · ../p04-results/report.md
++ diff -qr evidence/reference ../p04-results
++ sha256sum evidence/v0.txt ../p04-results/cases.csv ../p04-results/summary.csv ../p04-results/report.md ../p04-results/environment.json ../p04-results/hypotheses.json ../p04-results/wav/even_only-p3-r1.wav ../p04-results/wav/harmonic-p3-r1.wav ../p04-results/wav/missing_f0-p3-r1.wav ../p04-results/wav/noise-r1.wav ../p04-results/wav/silence.wav ../p04-results/wav/snr0-p3-r1.wav ../p04-results/wav/snr12-p3-r1.wav ../p04-results/wav/snr20-p3-r1.wav ../p04-results/wav/snr6-p3-r1.wav ../p04-results/wav/weak_odd-p3-r1.wav
+9ad0cca7d784a173fcde058688d568a30350f4fc5b708e0d59a263060771224f  evidence/v0.txt
+a91bf4f7f6b6e61b1fa6ef8a0213681a2c4c58a3c724d54d4f7e27090909be08  ../p04-results/cases.csv
+9d684a455b0abb8359fd78bd51354a4912b81f4d4ce4cdf420bf025446bc30c4  ../p04-results/summary.csv
+ec059145fc922b780737079b8e1410c79367fb3877f9ead529e469975e69512f  ../p04-results/report.md
+a9a44c836201b65acfbbdff9bf1a1087e88b2b505d9aa01a8ebeb3deae144b10  ../p04-results/environment.json
+0ba69abf64593b62767e34103552d09d6c0dcc1362d59e036e6f3da051cc6825  ../p04-results/hypotheses.json
+d37a63c8487d271037182ea4789ca7cadd0e5d69ee90be5cf0b66c7739a25300  ../p04-results/wav/even_only-p3-r1.wav
+229b4b1b00725deac2a2565f1c22d00efdd948b7d907bf36a53656401c04c853  ../p04-results/wav/harmonic-p3-r1.wav
+902df0cd27ddde8b49431946f0022cb0139ef784223a7d3a02de2150264a301f  ../p04-results/wav/missing_f0-p3-r1.wav
+76e593be77f7f972742b77f633481ad3e3976efd8b7f81ce160d52e468467848  ../p04-results/wav/noise-r1.wav
+643f8a8dc8bd9c19225afffad2becfec5426180b3749cb208abdf1a6c8354efc  ../p04-results/wav/silence.wav
+426379b01a811bed2ac1cd973607095dd446d9d631f5f822a4b1aa5c216e9200  ../p04-results/wav/snr0-p3-r1.wav
+1f2780190a326ce54b0c630575e862383f77928a9c75f901cf1ad62a81921676  ../p04-results/wav/snr12-p3-r1.wav
+b72214553c6023dc671a7d5db35ebab919d13a859f6920818bbde49bed2c4128  ../p04-results/wav/snr20-p3-r1.wav
+604178dad9064e9bf651572b23fad5619ccb37eb3672ca9492aad179cbc7ae83  ../p04-results/wav/snr6-p3-r1.wav
+f990cc58eaa37d6960da9ea995c12d93f6f7784476c04b11f3be59861e3de06e  ../p04-results/wav/weak_odd-p3-r1.wav
++ python -B study.py measure ../p04-results/wav/weak_odd-p3-r1.wav
+yin  392.096585 Hz     first_trough
+acf  65.333249 Hz      strongest_peak
++ python -B study.py measure ../p04-results/wav/even_only-p3-r1.wav
+yin  392.095483 Hz     first_trough
+acf  78.400281 Hz      strongest_peak
++ python -B study.py run --seed 27 --out ../p04-seed27
+248 readings · 124 clips · ../p04-seed27/report.md
++ cat ../p04-seed27/hypotheses.json
+{
+  "H1": {
+    "yin_correct": 30,
+    "acf_correct": 12,
+    "n_pairs": 30,
+    "only_yin": 18,
+    "only_acf": 0,
+    "both_correct": 12,
+    "neither_correct": 0,
+    "supported": true
+  },
+  "H2": {
+    "snr0": {
+      "miss": 15,
+      "n": 15
+    },
+    "snr20": {
+      "miss": 0,
+      "n": 15
+    },
+    "supported": true
+  }
+}
++ python -B ../check-p04.py
+Independent reclassification 248 rows and 22 group totals, nearest actual classification boundary: 33.312654411872906 cents
+Reported H1/H2 {'H1': {'yin_correct': 30, 'acf_correct': 12, 'n_pairs': 30, 'only_yin': 18, 'only_acf': 0, 'both_correct': 12, 'neither_correct': 0, 'supported': True}, 'H2': {'snr0': {'miss': 15, 'n': 15}, 'snr20': {'miss': 0, 'n': 15}, 'supported': True}}
+Exact mathematical tolerance, synthesized binary64 via specified formula: -50.0 ('other_pitch', -50.000000000000014)
+Exact mathematical tolerance, synthesized binary64 via specified formula: 50.0 ('other_pitch', 50.00000000000008)
+Independent 1024-point PCM pure tone 60.0 Hz
+yin  60.000199 Hz      first_trough
+acf  unvoiced          no_extremum
+Independent 1024-point PCM pure tone 61.0 Hz
+yin  61.000286 Hz      first_trough
+acf  60.999907 Hz      strongest_peak
+Independent 1024-point PCM pure tone 996.0 Hz
+yin  997.919855 Hz     first_trough
+acf  62.250090 Hz      strongest_peak
+Independent 1024-point PCM pure tone 999.0 Hz
+yin  499.733697 Hz     first_trough
+acf  998.954647 Hz     strongest_peak
+Independent 1024-point PCM pure tone 1000.0 Hz
+yin  500.225436 Hz     first_trough
+acf  999.926456 Hz     strongest_peak
+Exported nonbundled ID and reopened PCM: 1e4e776a6fb756f1c9a1c930477d2fbe8d05038992ba8d92811c695c11a1691b
+Short 1023-sample input: 2 study.py: error: need at least 1024 samples
+from collections import defaultdict
+from estimators import FRAME, candidates, curves, read_candidate, estimate
+from signals import RATE, cases, central, synthesize
+from study import classify
+for seed in (8401,27):
+    data=defaultdict(lambda: [0,0,0])
+    for case in cases():
+        pcm,_=synthesize(case,seed)
+        x=central(pcm,FRAME)
+        if case.reference is None: continue
+        y,rho=curves(x,268)
+        peaks=candidates(-rho,RATE)
+        high=max((rho[k] for k,lag in peaks),default=0)
+        alternative=next((p for p in peaks if rho[p[0]] >= high-.02),None)
+        changed=read_candidate(alternative,rho,RATE,"first_within_.02_of_strongest")
+        original=estimate(x,RATE)
+        metrics=data[case.kind]
+        for i,reading in enumerate([original["yin"],original["acf"],changed]):
+            metrics[i]+=classify(case.reference,reading.hz)[0]=="correct"
+    print("seed",seed,"YIN/original ACF/first near-maximum ACF per group",dict(data))
+    print("pooled primary H1 YIN/original ACF/first near-maximum ACF",[sum(data[group][i] for group in ('harmonic','missing_f0')) for i in range(3)])
+seed 8401 YIN/original ACF/first near-maximum ACF per group {'harmonic': [15, 6, 15], 'missing_f0': [15, 6, 15], 'weak_odd': [0, 6, 0], 'even_only': [15, 0, 15], 'snr20': [15, 4, 15], 'snr12': [15, 4, 15], 'snr6': [4, 4, 15], 'snr0': [0, 0, 0]}
+pooled primary H1 YIN/original ACF/first near-maximum ACF [30, 12, 30]
+seed 27 YIN/original ACF/first near-maximum ACF per group {'harmonic': [15, 6, 15], 'missing_f0': [15, 6, 15], 'weak_odd': [0, 6, 0], 'even_only': [15, 0, 15], 'snr20': [15, 4, 15], 'snr12': [15, 4, 15], 'snr6': [6, 4, 14], 'snr0': [0, 0, 0]}
+pooled primary H1 YIN/original ACF/first near-maximum ACF [30, 12, 30]

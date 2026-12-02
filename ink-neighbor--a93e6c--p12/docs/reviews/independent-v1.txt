@@ -1,0 +1,76 @@
+/tmp/a93e6c-visual-p12-wa92Cb
+train.py
+verify.py
+index.html
+examples/digit-129.png
+examples/digit-0.png
+examples/digit-18.png
+project.json
+README.md
+DATA-LICENSE.md
+docs/protocol.md
+requirements.txt
+web/model.js
+web/style.css
+web/app.js
+evidence/splits.json
+evidence/test-predictions.csv
+evidence/desktop.png
+evidence/mobile.png
+evidence/metrics.json
+evidence/v0.json
+Python 3.12.14
+v24.22.3
+/usr/bin/chromium
+Verified 1,800 prediction rows against 5 summaries, 4 disjoint index sets, and 360 independent nearest neighbors.
+browser 156.0.8078.79
+Traceback (most recent call last):
+  File "/tmp/a93e6c-vbrowser-p12.py", line 8, in <module>
+    page=b.new_page(viewport={'width':390,'height':844},accept_downloads=True);page.goto((root/'index.html').as_uri())
+                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 9875, in goto
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_page.py", line 560, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 156, in goto
+    await self._channel.send(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/a93e6c-visual-p12-wa92Cb/index.html
+Call log:
+  - navigating to "file:///tmp/a93e6c-visual-p12-wa92Cb/index.html", waiting until "load"
+
+numpy/scipy/sklearn 2.3.5 1.17.0 1.8.0
+4 disjoint groups & pixel hashes {'train': 1077, 'temperature': 180, 'rule': 180, 'test': 360}
+independent refit weight max diff 0.0 temperature cutoff radius 0.42227950787832563 0.9397595363166077 1.8100565590563105
+all clean predictions match; raw vs calibrated NLL 0.13767727241890854 0.13021059417120162
+clean wrong/accepted/accepted errors 15 330 4
+original held-out #129 guess 1 confidence 0.982576 distance 1.318439 accepted True
+same image translated right one pixel guess 3 confidence 0.815959 distance 1.828592 accepted False
+negative-polarity raw input guess 4 confidence 0.998677 distance 5.553363 accepted False
+browser 156.0.8078.79
+Wrong · accepted {'source': 'HELD-OUT IMAGE #129', 'guess': '1', 'truth': 'Reference label 8', 'status': 'ACCEPTED', 'confidence': '98.3%', 'distance': '1.318', 'reason': 'Both thresholds pass, yet the label disagrees. This is an accepted error. Row 3, col 4 adds 2.87 to the raw logit gap for 1 over 8 (net gap 1.96).'}
+Low evidence · held {'source': 'HELD-OUT IMAGE #18', 'guess': '8', 'truth': 'Reference label 8', 'status': 'HELD FOR REVIEW', 'confidence': '91.1%', 'distance': '1.168', 'reason': 'Score falls below the 94.0% cutoff.'}
+right 1 px {'source': 'HELD-OUT IMAGE #0', 'guess': '6', 'truth': 'Reference label 0', 'status': 'HELD FOR REVIEW', 'confidence': '76.2%', 'distance': '2.425', 'reason': 'Score falls below the 94.0% cutoff. Closest training image exceeds the 1.810 distance limit. Row 8, col 6 adds 1.18 to the raw logit gap for 6 over 0 (net gap 1.80).'}
+upload {'source': 'LOCAL IMAGE · MY-STRANGE-NAME-6.PNG', 'guess': '1', 'truth': 'Reference label unknown', 'status': 'ACCEPTED', 'confidence': '98.3%', 'distance': '1.318', 'reason': 'Score and distance both pass the calibration thresholds.'}
+inverted.png {'source': 'LOCAL IMAGE · INVERTED.PNG', 'guess': '1', 'truth': 'Reference label unknown', 'status': 'ACCEPTED', 'confidence': '98.3%', 'distance': '1.318', 'reason': 'Score and distance both pass the calibration thresholds.'}
+zoomed.png {'source': 'LOCAL IMAGE · ZOOMED.PNG', 'guess': '1', 'truth': 'Reference label unknown', 'status': 'ACCEPTED', 'confidence': '98.3%', 'distance': '1.318', 'reason': 'Score and distance both pass the calibration thresholds.'}
+one-pixel.png {'source': 'LOCAL IMAGE · ONE-PIXEL.PNG', 'guess': '4', 'truth': 'Reference label unknown', 'status': 'HELD FOR REVIEW', 'confidence': '99.4%', 'distance': '3.141', 'reason': 'The image has no usable ink contrast. Closest training image exceeds the 1.810 distance limit.'}
+padded.png {'source': 'LOCAL IMAGE · PADDED.PNG', 'guess': '4', 'truth': 'Reference label unknown', 'status': 'HELD FOR REVIEW', 'confidence': '99.4%', 'distance': '3.046', 'reason': 'Closest training image exceeds the 1.810 distance limit.'}
+bad PNG The source image could not be decoded.
+CSV reopened 1800 {'clean': (360, 4), 'down 1 px': (360, 9), 'right 1 px': (360, 7), 'rotate +15°': (360, 12), 'rotate −15°': (360, 17)}
+reload/reopen {'source': 'LOCAL IMAGE · REOPEN.PNG', 'guess': '1', 'truth': 'Reference label unknown', 'status': 'ACCEPTED', 'confidence': '98.3%', 'distance': '1.318', 'reason': 'Score and distance both pass the calibration thresholds.'}
+390px layout {'width': 390, 'scroll': 390}
+fresh evidence/v0.json 08a1e43d39f36afa20eda9b58f193032aad683065e36ca18f28cca4ce25b90c9 exact match True
+fresh evidence/metrics.json f730119aa3f62480349fac97dc988516c966a674fe14d441b02a1ada67511038 exact match True
+fresh evidence/test-predictions.csv 80583867a8114d36c4d10df57ddeb4efae7a41fe4a92d49a6ae470ac811585dc exact match True
+fresh evidence/splits.json 4454471ac4fe9cf0d61dd0566164bc7a4c59be47133486de90a489ad99d5c459 exact match True
+fresh web/model.js 0acbf3e754c714427f28536d08760648c3ae7a9633c95dcaf4f55b49c67f5bec exact match True
+fresh examples/digit-129.png f363e2b4a7b6c6e52194ac326110c6f4f78a86d19defe148731eeb170c33e98b exact match True

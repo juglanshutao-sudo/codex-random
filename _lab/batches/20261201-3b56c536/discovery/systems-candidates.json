@@ -1,0 +1,243 @@
+[
+  {
+    "title": "Sprigtrace",
+    "slug": "sprigtrace",
+    "role": "primary",
+    "category": "creative compiler / interpreter",
+    "user": "A generative illustrator who needs to explain which rewrite caused a stray stroke in a branching drawing.",
+    "action": "Write a small deterministic L-system, compile generations to a plot, and inspect a stroke number to walk back to the source rule.",
+    "core_mechanism": "Parse an axiom, simultaneous single-symbol productions, a turn angle and step. Evaluate a depth-bounded expansion with an explicit frame stack; interpret pen movement and branch push/pop, preserving production line and replacement offset for each stroke.",
+    "inputs_outputs": "UTF-8 rule file, generation depth and optional queried stroke → SVG polylines, dimensions and stroke count, plus an inspectable rule-ancestry trace or source-located error.",
+    "hard_parts": [
+      "Keep sibling symbols from being rewritten an extra generation, and restore both turtle position and heading when leaving nested branches.",
+      "Estimate capped expansion work before evaluating exponential rules, then map stroke indices to reproducible generation ancestry without holding every intermediate string."
+    ],
+    "risk": "Silent explosive growth, corrupted ancestry across reused rules, and stray connecting strokes when returning from a branch.",
+    "acceptance": [
+      "Axiom F, F→F+F, angle 90, step 1 at depth 2 draws four strokes and returns to origin within 1e-8. The independent oracle expands eagerly and evaluates a small command stream.",
+      "F[+F]F at angle 90 draws the final stroke from the end of the first to the forward-axis point 2 units from the origin. Each emitted stroke maps to a source character, and an untouched symbol preserves its ancestry.",
+      "Malformed brackets, duplicate rules, unknown directives and excessive expansion fail before publishing SVG. A repeated render matches byte-for-byte on the same interpreter."
+    ],
+    "conditions": "2D deterministic context-free single-symbol productions, single-character alphabet, bound depth and total terminals, tracing only requested strokes. Document angle direction, root heading, branch semantics and SVG coordinate conversion.",
+    "value": "An artist can alter the grammar at the line responsible for a visible stroke. A growing specimen and a hand-plotted fork expose the mechanism immediately.",
+    "real_need": "The Nature of Code teaches grammar expansion separately from drawing, and L-studio accepts model files to produce visual models. Stroke-level ancestry is the proposed teaching and debugging interaction.",
+    "references": [
+      [
+        "The Nature of Code, Fractals",
+        "https://natureofcode.com/fractals/",
+        "The L-system section explains axioms, simultaneous generations, and a string-replacement example."
+      ],
+      [
+        "Algorithmic Botany, L-studio",
+        "https://algorithmicbotany.org/lstudio/whatis.html",
+        "cpfg and lpfg consume L-system model files and produce a visual representation; L-studio includes editors and models."
+      ],
+      [
+        "Python turtle",
+        "https://docs.python.org/3/library/turtle.html",
+        "The drawing API executes forward movement and relative turns and exposes position and heading to inspect."
+      ]
+    ]
+  },
+  {
+    "title": "Detentbench",
+    "slug": "detentbench",
+    "role": "primary",
+    "category": "embedded engineering / simulation",
+    "user": "A keyboard firmware maker diagnosing a rotary knob that occasionally drops a detent.",
+    "action": "Replay captured A/B edges or synthesize a knob turn, then sweep polling intervals and inspect the first sample that made travel ambiguous.",
+    "core_mechanism": "A discrete-event signal timeline emits Gray-code position changes and reversible contact bounce. A periodic sampler feeds a four-state transition decoder. Compare direct edge observations with every sampled sequence and with declared ground truth only when available.",
+    "inputs_outputs": "Integer-microsecond CSV of A/B levels or a signed motion recipe plus sample period and phase → decoded trajectory, illegal transitions, per-period counts and first divergence. Generated traces can be saved for replay.",
+    "hard_parts": [
+      "Handle direction reversals and contact chatter without promoting a partial sequence to a complete detent.",
+      "Make aliasing observable even when whole cycles disappear between identical samples; distinguish model truth, high-resolution capture reference, and unknowable absolute physical travel."
+    ],
+    "risk": "A skipped pair may look illegal but a whole lost cycle can look completely valid. A confident assertion of physical travel on a measured trace would mislead.",
+    "acceptance": [
+      "Explicit A/B sequence 00,01,11,10,00 increments four quarter-steps; reversing that sequence decrements four; an adjacent reversal followed by a return nets zero.",
+      "Add three forward detents then one reverse to get +2 clean detents. At a sample period equal to one full uniform detent, aligned first/last states alias and report 0 observed plus truth delta 2, even without an illegal transition.",
+      "A direct 00→11 is an ambiguous diagonal and contributes no signed count under the declared discard rule. A capture with no independent truth labels differences relative to the supplied capture. Test edge coincident with a sample, partial detent at end, malformed timestamps and absent initial level."
+    ],
+    "conditions": "Single knob and binary channels, fixed integer time, positive polling interval, declared tie policy that applies events at or before sample time, selectable 2/4 edges per detent. No live hardware or electrical performance claims.",
+    "value": "Makes a missed step independently reproducible from a short waveform while showing which sampling assumptions caused it.",
+    "real_need": "QMK documents resolution changes and skipped pulses when reversing direction. PJRC explains incorrect counts after interrupt latency, and Wokwi warns that infrequent polling can miss rotations. These are concrete firmware troubleshooting tasks.",
+    "references": [
+      [
+        "QMK encoder configuration",
+        "https://docs.qmk.fm/features/encoders",
+        "QMK allows per-encoder resolution, direction flipping and a default position to address a skipped pulse at reversal."
+      ],
+      [
+        "PJRC Encoder",
+        "https://www.pjrc.com/teensy/td_libs_Encoder.html",
+        "Its 4X counting library documents missed changes under interrupt latency and the risk that following counts are wrong."
+      ],
+      [
+        "Wokwi KY-040 model",
+        "https://docs.wokwi.com/parts/wokwi-ky-040",
+        "The reference describes clockwise versus counterclockwise CLK/DT timing and recommends interrupts when a loop reads the pins too infrequently."
+      ]
+    ]
+  },
+  {
+    "title": "Portglass",
+    "slug": "portglass",
+    "role": "primary",
+    "category": "finite-state deduction puzzle",
+    "user": "A solo puzzle player or puzzle setter composing a small logic challenge for another person.",
+    "action": "Probe the labelled perimeter of a hidden mirror box, record where each ray exits, and deduce orientations of the marked mirror sockets. Request the probe whose worst-case response leaves the least ambiguity.",
+    "core_mechanism": "Trace the discrete grid by (cell, direction); enumerate both mirror diagonals over fixed sockets. Partition candidates by observed port pairs, deduplicate equivalent responses and rank remaining probes by maximum bucket size, with stable ties.",
+    "inputs_outputs": "ASCII level with known socket positions, visible fixed elements and hidden orientations, plus interactive or scripted probe/guess/hint commands → port clues, board, surviving candidate count and solved or ambiguous outcome.",
+    "hard_parts": [
+      "Exact ray reflection and edge numbering on non-square boards, preserving directional state for explicit interior-cycle diagnostics.",
+      "Model information, not hidden truth, for advice. A hint depends only on observed exits, recognizes observationally equivalent arrangements, and deterministic tie handling can be checked."
+    ],
+    "risk": "Unseen or isolated mirrors may never affect boundary rays, causing impossible uniqueness goals. Picking a hidden solution to generate advice would leak information.",
+    "acceptance": [
+      "On a 1×1 socket, fire from left. A slash exits at top and a backslash exits at bottom. Every boundary link has a reverse partner on a lossless mirror board.",
+      "Across all 2^k assignments in tested authored levels, compare hint ranking against an independent direct partition oracle. Every probe preserves the hidden solution and never increases survivor count.",
+      "Ship at least three original levels of ascending complexity, each checked for its stated unique answer from all ports. A deliberately observationally equivalent fixture yields a distinct ambiguity message and accepts any fully equivalent solution when equivalence mode is enabled. Include repeat probes and invalid entries."
+    ],
+    "conditions": "Bound k, e.g. 12 unknown sockets. Mirrors are fixed-location two-sided 90-degree reflectors. Specify exact guessing and equivalence behavior, offer fixed authored challenges and a noninteractive script for headless review.",
+    "value": "Players can reason about the value of an experiment and replay a full deduction. Setters can detect invisible ambiguities before sharing a puzzle.",
+    "real_need": "ThinkFun and Lazors demonstrate demand for mirror-routing play. Simon Tatham's Black Box explicitly handles multiple arrangements with identical peripheral responses. This work makes ambiguity and probe selection part of play.",
+    "references": [
+      [
+        "Simon Tatham, Black Box rules",
+        "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/blackbox.html",
+        "The game infers hidden balls from perimeter observations and accepts equivalent beam behavior where placement can be ambiguous."
+      ],
+      [
+        "ThinkFun Laser Maze",
+        "https://www.ravensburger.us/en-US/pdp/44001014",
+        "The published game uses challenge cards and physical mirrors, splitters, checkpoints and targets to shape beam paths."
+      ],
+      [
+        "Pyrosphere, Lazors",
+        "https://store.steampowered.com/app/341290/Lazors/",
+        "Players move blocks with different ray behavior, including mirrors and portals, to hit targets on the board."
+      ]
+    ]
+  },
+  {
+    "title": "Phasechime",
+    "slug": "phasechime",
+    "role": "rejected",
+    "rejection_reason": "The 1cb6 batch registered phase-score with the same pulse-scheduling and coincidence mechanism before this candidate was registered.",
+    "category": "creative audio instrument",
+    "user": "A percussion student or composer practicing cross-rhythms who wants to hear precisely when separate hands coincide.",
+    "action": "Set a common bar length, pulse counts, fractional phase offsets and timbres; render an audible study plus an onset score showing exactly which strikes coincide.",
+    "core_mechanism": "Generate rational-time onset fractions on a half-open bar, add cyclic offsets, group exact intersections, then place the events on absolute rounded PCM frames and synthesize short, enveloped percussion voices with peak-controlled summation.",
+    "inputs_outputs": "Local score or CLI specifying BPM, beats per bar, bars, voice/pulses/phase and sample rate → playable PCM WAV, exact event table with per-voice onset and sample index, plus an SVG or text coincidence score.",
+    "hard_parts": [
+      "Use absolute rational timing so subdivisions remain aligned across long runs and exact coincidences stay distinct from different times that round to the same sample.",
+      "Retain audibly contrasting timbres while bounding overlap, clipping and note tails at the declared output endpoint."
+    ],
+    "risk": "Synthesis can clip on simultaneous hits, rounding each interval accumulates drift, and equating rounded frames with musical coincidence gives false hits.",
+    "acceptance": [
+      "3-against-4 at zero phase on [0,1) has six distinct onset times, seven voice events and one exact coincidence per bar. A 1/12-bar delay of the four-hit track gives a shared event at 1/3 with the three-hit track.",
+      "For 31 bars at 137 BPM, every sample offset agrees with an independent Fraction-based nearest-frame oracle; each is within half a frame of its target. Distinct times quantized to the same frame retain separate exact groups.",
+      "Open resulting WAV with an independent WAV decoder; confirm header, duration, nonzero waveform, no clipped samples and differing timbres. Ship two authored examples with distinct musical intents and their text score."
+    ],
+    "conditions": "Finite duration, reasonable sample rates, documented tie rounding and bar boundaries, fixed synthesis parameters or reproducible seed. No dependency on sound hardware to render.",
+    "value": "Players can practice from one audible and visual score and distinguish a musical alignment from sample quantization. Ratios, offsets and contrasting voices define the artistic material.",
+    "real_need": "TidalCycles documents simultaneous patterns and cycle transformations; Sonic Pi teaches synchronized loops and synth envelopes; Rhythm Necklace is an artist's sequencer for exploring rhythmic grouping. The proposed deliverable is an exportable exact-onset study.",
+    "references": [
+      [
+        "TidalCycles workshop",
+        "https://tidalcycles.org/docs/patternlib/tutorials/workshop/",
+        "Mini-notation layers simultaneous patterns and can stretch or subdivide cycles."
+      ],
+      [
+        "Sonic Pi tutorial",
+        "https://sonic-pi.net/tutorial.html",
+        "The curriculum covers envelopes, multiple live loops, thread synchronization and sample playback."
+      ],
+      [
+        "Meara O’Reilly, Rhythm Necklace",
+        "https://mearaoreilly.com/Rhythm-Necklace",
+        "The sequencer composes and perceptually mixes geometric rhythm patterns based on grouping principles."
+      ]
+    ]
+  },
+  {
+    "title": "Floatmend",
+    "slug": "floatmend",
+    "role": "alternate",
+    "category": "textile craft engineering",
+    "user": "A shaft-loom weaver checking a repeating draft before threading a loom.",
+    "action": "Set a maximum allowable float for a fabric, inspect the worst front/back runs across the repeat boundary, then ask for a small tie-up change that leaves protected motifs intact.",
+    "core_mechanism": "Expand threading, tie-up and treadling into a binary repeat. Compute circular run lengths on both faces, flag unbound warp ends and picks, then enumerate allowed tie-up flips by edit distance and rank tied repairs by changed intersections.",
+    "inputs_outputs": "Small draft with shaft and treadle indices, maximum float, allowed edit budget and protected area → rendered drawdown, indexed seam-crossing warnings, ranked repair edits and proof statistics.",
+    "hard_parts": [
+      "Runs span both periodic seams and may be unbounded when an entire yarn never interlaces.",
+      "A change to one tie-up bit can alter many intersections. Preserve protected cells, count physical edits and check every candidate against both faces."
+    ],
+    "risk": "Counting only the isolated tile misses long floats at boundaries. A universal threshold would be inappropriate because yarn and purpose matter.",
+    "acceptance": [
+      "Plain weave has maximum one on every axis and face. A periodic row 1101 has a three-cell cross-seam run; an all-identical row reports the corresponding unbound strand.",
+      "For a finite editable set of ≤12 tie-up bits, compare the reported minimum edit count and all tied best solutions with a brute-force independent oracle. Protect the original problem spot to construct a no-feasible-repair case.",
+      "Render before/after for a known repair and list the exact tie-up coordinates and changed draft cells. Rank and report incomplete results if the search is explicitly budget-limited."
+    ],
+    "conditions": "Single-shaft threading and single-treadle picks in a periodic rising-shed draft, 1-based document coordinates, user-defined limit. Reject invalid references and ragged tie-up.",
+    "value": "A proposed repair names physical tie-up changes and the intersections they affect, so the weaver can check the motif before tying it onto the loom.",
+    "real_need": "WeaveIt's detailed screen documents discovering unsuitable floats after beginning to weave, with acceptable length chosen for yarn and use. WeavePoint and weaveDraft both expose float measurement and drawdown analysis.",
+    "references": [
+      [
+        "Mac WeaveIt Pro",
+        "https://weaveit.com/MacMoreDetails.aspx",
+        "Users choose a suitable float length, inspect its location, and modify a drawdown cell to change the tie-up or lift plan."
+      ],
+      [
+        "WeavePoint features",
+        "https://www.weavepoint.com/feature.html",
+        "The software recomputes related draft quadrants and reports float lengths, with a visual float analysis tool."
+      ],
+      [
+        "weaveDraft package",
+        "https://cran.r-project.org/web/packages/weaveDraft/refman/weaveDraft.html",
+        "Provides drawdown generation, directional float statistics and metrics, including how absence of a face float is represented."
+      ]
+    ]
+  },
+  {
+    "title": "Typecase Census",
+    "slug": "typecase-census",
+    "role": "primary",
+    "category": "G · font engineering / combinatorial optimization",
+    "user": "A font or localization engineer preparing a finite bundle for an offline document with a known Unicode repertoire.",
+    "action": "Submit text or a code-point list and actual font files, then inspect the smallest set covering every coverable scalar and the characters still missing from the bundle.",
+    "core_mechanism": "Extract the preferred Unicode cmap from each sfnt face, discard glyph ID zero, intersect with the requested scalar set, and solve minimum-cardinality set cover exactly over the reachable union. Use an admissible lower bound and deterministic lexicographic tie-breaking. Construct a private witness for each selected face and bind its evidence to font bytes.",
+    "inputs_outputs": "UTF-8 corpus or code-point repertoire and local TTF/OTF files → selected face IDs and SHA-256 digests, uncovered scalars, per-font private scalar with positive and negative membership across the selected set, explicit optimization status, deterministic attribution, and verifiable per-font witness records. In signed mode sign canonical evidence with a caller-supplied private key and verify separately with the trusted public key.",
+    "hard_parts": [
+      "Read actual Unicode mappings from format 4 and 12 correctly, distinguish gid zero from an intentionally blank mapped glyph, support supplementary-plane scalars, and document the preferred-subtable policy for conflicting cmaps.",
+      "Guarantee minimum count and stable ties despite overlaps, duplicated candidates and missing targets. An irredundant cover's private scalar proves necessity within that selection only; use an independent exhaustive oracle or global lower-bound search to establish optimality."
+    ],
+    "risk": "Scalar coverage alone cannot predict shaped ligatures, combining-cluster rendering or variation-selector sequences. If a search bound interrupts optimization, the result must display the incumbent, proven lower bound and incomplete status. A hash can identify bytes, while signature authenticity requires the verifier to trust a separate public key.",
+    "acceptance": [
+      "Create real fixture fonts A={1,2,3,4}, B={1,2,5}, C={3,4,6}, mapping the numbers to six ordinary Unicode scalars. Greedy coverage first chooses A and requires three faces; an exhaustive subset oracle returns the unique optimum B,C. Add an unmapped target and verify it appears only under unresolved.",
+      "Make equivalent candidate faces with different IDs and verify the specified tie rule on shuffled inputs. Include a format 12 supplementary scalar, a space mapped to a nonzero blank glyph, gid-zero mapping, empty repertoire, an absent Unicode cmap and invalid surrogate ranges.",
+      "Independently reopen every selected font, verify its digest, recompute its positive and negative private-witness memberships, and check union coverage. Verify canonical signed records against the trusted public key and fail verification after mutation. Include a combining sequence that is reported as scalar membership only, and an interrupted search that cannot claim optimality."
+    ],
+    "conditions": "Document scalar extraction and normalization (default literal text, optional explicit normalization), supported single-face Unicode sfnt files, disclosed handling of variation selectors and controls, bounded exact search and tie policy. Synthetic fonts can be produced locally with fontTools and an openly licensed installed face provides a smoke case. Keyed evidence uses a documented standard algorithm such as Ed25519 and a separate public verification key.",
+    "value": "The engineer receives an inspectable minimum file count for the supplied repertoire, a missing-character list, and font-bound evidence explaining why each chosen face is needed.",
+    "real_need": "CSS Fonts asks authors to tailor font choice to their content, including normalization, and describes the missing-glyph behavior when no candidate supplies a character. Fontconfig already trims later fonts adding zero new Unicode coverage in its match-ranked order, demonstrating a real coverage-deduplication task. The proposed audit answers the separate minimum-count question for a supplied repertoire.",
+    "references": [
+      [
+        "fontTools cmap documentation",
+        "https://fonttools.readthedocs.io/en/latest/ttLib/tables/_c_m_a_p.html",
+        "getBestCmap returns the preferred available Unicode cmap or None and orders full-repertoire tables ahead of BMP alternatives."
+      ],
+      [
+        "Fontconfig developers reference, FcFontSort",
+        "https://fontconfig.pages.freedesktop.org/fontconfig/fontconfig-devel/",
+        "FcFontSort ranks by match closeness and optionally elides fonts adding no coverage beyond earlier fonts. It can also return the union of the fonts' Unicode coverage."
+      ],
+      [
+        "W3C CSS Fonts Module Level 4, matching clusters and character handling",
+        "https://www.w3.org/TR/css-fonts-4/#cluster-matching",
+        "CSS specifies cluster and variation-sequence matching and notes that font authors may need distinct repertoires for composed and decomposed text. Those rules establish why scalar evidence has explicit limits."
+      ]
+    ]
+  }
+]

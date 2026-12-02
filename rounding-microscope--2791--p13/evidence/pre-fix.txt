@@ -1,0 +1,30 @@
+test_bracket_order (test_microscope.Boundaries.test_bracket_order) ... ok
+test_even_both_sides (test_microscope.Boundaries.test_even_both_sides) ... ok
+test_invalid_inputs (test_microscope.Boundaries.test_invalid_inputs) ... ok
+test_overflow (test_microscope.Boundaries.test_overflow) ... ok
+test_signs (test_microscope.Boundaries.test_signs) ... FAIL
+test_special_arithmetic (test_microscope.Boundaries.test_special_arithmetic) ... FAIL
+test_subnormal_carry (test_microscope.Boundaries.test_subnormal_carry) ... ok
+
+======================================================================
+FAIL: test_signs (test_microscope.Boundaries.test_signs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 16, in test_signs
+    self.check("-0.0", "up", 0x80)
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 8, in check
+    self.assertEqual(convert(F, text, mode)["result"]["raw"], expected)
+AssertionError: 176 != 128
+
+======================================================================
+FAIL: test_special_arithmetic (test_microscope.Boundaries.test_special_arithmetic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 44, in test_special_arithmetic
+    self.assertEqual(calculate(F, op, a, b, mode)["result"]["raw"], result)
+AssertionError: 176 != 128
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+FAILED (failures=2)

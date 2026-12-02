@@ -1,0 +1,97 @@
+{
+  "max_bits": 4,
+  "used_max_bits": 4,
+  "symbol_count": 1504,
+  "payload_bits": 4508,
+  "symbols": [
+    {
+      "byte": "00",
+      "count": 576,
+      "length": 2,
+      "code": "00",
+      "cost_bits": 1152
+    },
+    {
+      "byte": "01",
+      "count": 356,
+      "length": 3,
+      "code": "010",
+      "cost_bits": 1068
+    },
+    {
+      "byte": "02",
+      "count": 220,
+      "length": 4,
+      "code": "0110",
+      "cost_bits": 880
+    },
+    {
+      "byte": "03",
+      "count": 136,
+      "length": 4,
+      "code": "0111",
+      "cost_bits": 544
+    },
+    {
+      "byte": "10",
+      "count": 84,
+      "length": 4,
+      "code": "1000",
+      "cost_bits": 336
+    },
+    {
+      "byte": "11",
+      "count": 52,
+      "length": 4,
+      "code": "1001",
+      "cost_bits": 208
+    },
+    {
+      "byte": "7f",
+      "count": 32,
+      "length": 4,
+      "code": "1010",
+      "cost_bits": 128
+    },
+    {
+      "byte": "80",
+      "count": 20,
+      "length": 4,
+      "code": "1011",
+      "cost_bits": 80
+    },
+    {
+      "byte": "81",
+      "count": 12,
+      "length": 4,
+      "code": "1100",
+      "cost_bits": 48
+    },
+    {
+      "byte": "a0",
+      "count": 8,
+      "length": 4,
+      "code": "1101",
+      "cost_bits": 32
+    },
+    {
+      "byte": "fe",
+      "count": 4,
+      "length": 4,
+      "code": "1110",
+      "cost_bits": 16
+    },
+    {
+      "byte": "ff",
+      "count": 4,
+      "length": 4,
+      "code": "1111",
+      "cost_bits": 16
+    }
+  ],
+  "format": "PPF1",
+  "header_bytes": 51,
+  "padding_bits": 4,
+  "crc32": "9fde0ab5",
+  "frame_bytes": 615
+}

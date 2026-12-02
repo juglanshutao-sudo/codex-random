@@ -1,0 +1,322 @@
+[
+  {
+    "slot": "P01",
+    "title": "Ratio Compass",
+    "path": "ratio-compass--d87c50--p01",
+    "owner": "/root/p01",
+    "category": "F",
+    "value": "research",
+    "target": "Metrology students quantify uncertainty in the ratio of two correlated mean measurements",
+    "mechanism": "Compare Fieller confidence sets and first-order delta intervals against known Gaussian mean ratios as denominator signal-to-noise falls; retain unbounded and disconnected sets",
+    "input_output": "Known means/covariance and seeded observations → empirical coverage, topology, uncertainty and failure examples",
+    "novelty": "Prior monotone interpolation compares reconstruction on held-out knots; this studies confidence-set geometry for ratios",
+    "difficulties": [
+      "Inverting a quadratic robustly",
+      "counting unbounded sets without deleting hard cases"
+    ],
+    "uncertainty": "Delta coverage can look acceptable when the denominator is well separated and deteriorate when weak",
+    "acceptance": "Predeclare strong/weak denominator regimes, independent score-inversion oracle, correlated normal coverage and analytic degeneracies",
+    "conditions": "Python; Gaussian synthetic measurements",
+    "claim_sequence": 449
+  },
+  {
+    "slot": "P02",
+    "title": "Forward Ledger",
+    "path": "forward-ledger--d87c50--p02",
+    "owner": "/root/p02",
+    "category": "F",
+    "value": "research",
+    "target": "Sequence modelers evaluate long discrete observation sequences",
+    "mechanism": "Compare probability, scaled and log-sum-exp forward recurrences against high precision with sparse and dense models",
+    "input_output": "Transition/emission matrices and sequence → likelihood, failure thresholds and edge counts",
+    "novelty": "Historical moth recapture estimates population from marked observations; no latent-state forward recurrences",
+    "difficulties": [
+      "Representable inputs with unrepresentable products",
+      "exact likelihood of structural zeros"
+    ],
+    "uncertainty": "Scaling may fail before normalization",
+    "acceptance": "Exact short oracle, high precision long sweeps, rare observations and impossible paths",
+    "conditions": "Python; discrete finite models and Decimal oracle",
+    "claim_sequence": 450
+  },
+  {
+    "slot": "P03",
+    "title": "Arc Calipers",
+    "path": "arc-calipers--d87c50--p03",
+    "owner": "/root/p03",
+    "category": "F",
+    "value": "research",
+    "target": "Metrology students infer a circle radius from noisy partial arc measurements",
+    "mechanism": "Compare algebraic Kåsa least squares and geometric radial-residual fits across arc coverage, coordinate translation and noise with known true radius",
+    "input_output": "Seeded point clouds and subtended angles → fit failure rate, radius bias/error and conditioning",
+    "novelty": "Pendulum integration and thermal transport address dynamical trajectories; this is identifiability of a static circle on short observed arcs",
+    "difficulties": [
+      "Near-collinear samples",
+      "convergence and coordinate centering"
+    ],
+    "uncertainty": "Geometric refinement may reduce residual without improving radius accuracy",
+    "acceptance": "Predeclare paired known-radius arc-angle sweep and exact circle/line fixtures, expose failed fits and outlier tails",
+    "conditions": "Python/NumPy/SciPy; synthetic arcs",
+    "claim_sequence": 451
+  },
+  {
+    "slot": "P04",
+    "title": "Competing Clocks",
+    "path": "competing-clocks--d87c50--p04",
+    "owner": "/root/p04",
+    "category": "F",
+    "value": "research",
+    "target": "Reliability analysts estimate the chance of a specific failure mode with another competing mode and right censoring",
+    "mechanism": "Compare Aalen–Johansen cumulative incidence to one-minus-Kaplan–Meier that censors competing events against analytically known competing-exponential incidence",
+    "input_output": "Synthetic independent failure and censor clocks → paired bias, error and risk sets",
+    "novelty": "Moth Census estimates population size; no historical competing-risk estimator with known cause-specific incidence",
+    "difficulties": [
+      "Same-time risk sets",
+      "censoring and realistic finite sample variation"
+    ],
+    "uncertainty": "The apparent bias can change with censoring and rare events",
+    "acceptance": "Predeclare primary horizon and trials; hand-compute tied fixture; stress weak competition and administrative cutoff",
+    "conditions": "Python; synthetic independent failure clocks",
+    "claim_sequence": 452
+  },
+  {
+    "slot": "P05",
+    "title": "Frame Reliquary",
+    "path": "frame-reliquary--d87c50--p05",
+    "owner": "/root/p05",
+    "category": "C",
+    "value": "documented demand",
+    "target": "Animation archivists recover full still frames from APNG artwork",
+    "mechanism": "Decode APNG frame rectangles, blend SOURCE/OVER then restore NONE/BACKGROUND/PREVIOUS, exporting exactly displayed PNGs and frame durations",
+    "input_output": "An animated PNG → composited PNG sequence plus timing manifest",
+    "novelty": "Sprite atlas packing and EDL timeline validation do not replay disposal/blend operations",
+    "difficulties": [
+      "Prior framebuffer restore",
+      "alpha compositing and default image exclusion"
+    ],
+    "uncertainty": "Reader APIs may expose already composited frames or lose timing",
+    "acceptance": "Compare independent decoder on deliberately partial transparent frames for each disposal and blend",
+    "conditions": "PNG codecs; original APNG fixtures",
+    "claim_sequence": 453
+  },
+  {
+    "slot": "P06",
+    "title": "Block Atlas",
+    "path": "block-atlas--d87c50--p06",
+    "owner": "/root/p06",
+    "category": "C",
+    "value": "documented demand",
+    "target": "Data engineers rebuild a binary random-access index for BGZF streams",
+    "mechanism": "Parse BGZF extra fields, verify member CRC and ISIZE, build .gzi offsets and use them for bounded decompressed slices",
+    "input_output": "BGZF stream and byte queries → compatible .gzi and exact slices",
+    "novelty": "Archive manifest hashing or wheel installation do not map concatenated compressed member addresses",
+    "difficulties": [
+      "Terminator and extra fields",
+      "exact boundary/empty range random access"
+    ],
+    "uncertainty": "A damaged member could produce a plausible downstream index",
+    "acceptance": "Compare against sequential gzip output and known index offset pairs, reject corrupted blocks",
+    "conditions": "gzip/zlib; synthetic BGZF stream",
+    "claim_sequence": 454
+  },
+  {
+    "slot": "P07",
+    "title": "Invite Ledger",
+    "path": "invite-ledger--d87c50--p07",
+    "owner": "/root/p07",
+    "category": "C",
+    "value": "documented demand",
+    "target": "Calendar maintainers reconcile out-of-order meeting updates for one recipient",
+    "mechanism": "Resolve supported iTIP REQUEST/CANCEL records by UID, recurrence identity, SEQUENCE and DTSTAMP, expose conflicting revisions",
+    "input_output": "Calendar message files → current event decisions, tombstones, conflict/provenance report",
+    "novelty": "Shared interval availability and recurrence expansion do not accept or reject revision messages",
+    "difficulties": [
+      "Cancellation persistence",
+      "equal-rank conflicts and timezone scope"
+    ],
+    "uncertainty": "Stale invitations may silently revive canceled instances",
+    "acceptance": "Exercise shuffled and duplicated messages, re-invitations, conflicts and a recurrence exception",
+    "conditions": "RFC 5546; small calendar message fixtures",
+    "claim_sequence": 455
+  },
+  {
+    "slot": "P08",
+    "title": "Hunk Compass",
+    "path": "hunk-compass--d87c50--p08",
+    "owner": "/root/p08",
+    "category": "G",
+    "value": "documented demand",
+    "target": "Maintainers investigate a patch against a drifted single text file",
+    "mechanism": "Relocate unified diff hunks by exact context under drift, detect competing placements, produce attributable plan before safe apply",
+    "input_output": "Source and unified patch → location diagnostics and reconstructed file",
+    "novelty": "Historical repair tools act on fixed motifs; this maps contiguous code context after line drift",
+    "difficulties": [
+      "Repeated context",
+      "multiple hunks and partial failure"
+    ],
+    "uncertainty": "Ambiguous matches could silently corrupt a file",
+    "acceptance": "Test uniquely shifted, missing and ambiguous old context; transactional failure",
+    "conditions": "Git and textual source/patch fixtures",
+    "claim_sequence": 456
+  },
+  {
+    "slot": "P09",
+    "title": "Latch Garden",
+    "path": "latch-garden--d87c50--p09",
+    "owner": "/root/p09",
+    "category": "B",
+    "value": "game experience",
+    "target": "Puzzle players steer a keeper through chambers whose gates remember prior steps",
+    "mechanism": "Enter pressure switches to flip gate groups, plan reversible routes, undo, solve a progression and replay",
+    "input_output": "Player moves and level → state history, solution and clear results",
+    "novelty": "Rail shunting moves wagons; here group-latched floor traversal changes connectivity",
+    "difficulties": [
+      "Level solvability and depth",
+      "accessible/touch input and undo"
+    ],
+    "uncertainty": "A puzzle may collapse to a trivial route",
+    "acceptance": "Solve all levels via independent state search, play browser on desktop and mobile",
+    "conditions": "Chromium keyboard and touch emulation; browser game",
+    "claim_sequence": 457
+  },
+  {
+    "slot": "P10",
+    "title": "Ink Archipelago",
+    "path": "ink-archipelago--d87c50--p10",
+    "owner": "/root/p10",
+    "category": "A",
+    "value": "expression",
+    "target": "Printmakers grow a reproducible stippled archipelago from a seeded density field",
+    "mechanism": "Use weighted centroidal Voronoi relaxation to redistribute point masses, then etch original print editions with local marks",
+    "input_output": "Seed, plate parameters, density → SVG prints and reproducible provenance",
+    "novelty": "Marching squares produces isolines; this partitions sampled mass and moves the printing points",
+    "difficulties": [
+      "Empty cells and mass integration",
+      "keeping tonal density legible at print scale"
+    ],
+    "uncertainty": "Relaxation may erase deliberate fine detail",
+    "acceptance": "Render editions, inspect real rasterizations, measure energy and seed determinism",
+    "conditions": "Vector/raster renderer; seeded field",
+    "claim_sequence": 458
+  },
+  {
+    "slot": "P11",
+    "title": "Endless Stair Score",
+    "path": "endless-stair-score--d87c50--p11",
+    "owner": "/root/p11",
+    "category": "D",
+    "value": "creative tool",
+    "target": "Sound artists design editable auditory staircases with an apparent continuous rise or fall",
+    "mechanism": "Compile a score of octave-spaced Shepard–Risset components with register envelopes, phase-continuous glides and independent timbral controls",
+    "input_output": "Editable section score → rendered stereo WAV, timing ledger and spectral checks",
+    "novelty": "Euclidean rhythm and historical punched strips encode pulses; this composes a pitch illusion through shifting octave components",
+    "difficulties": [
+      "Phase continuity between sections",
+      "gain normalization and alias limits"
+    ],
+    "uncertainty": "A seam or top-register hiss can break the illusion",
+    "acceptance": "Reopen WAV, analyze octave-crossing spectrum and section boundaries, play original rendered composition",
+    "conditions": "WAV synthesis and local audio decoder; editable score",
+    "claim_sequence": 459
+  },
+  {
+    "slot": "P12",
+    "title": "Prefix Pottery",
+    "path": "prefix-pottery--d87c50--p12",
+    "owner": "/root/p12",
+    "category": "G",
+    "value": "system semantics",
+    "target": "Codec designers build optimal binary prefix codes under an explicit decode length cap",
+    "mechanism": "Solve bounded-depth code length optimization, assign canonical codewords and encode/decode exact bit streams with auditable weighted cost",
+    "input_output": "Symbol counts, length cap and data → codebook, packed bytes, bit lengths and decoded bytes",
+    "novelty": "Prior erasure coding reconstructs missing shards; bounded prefix optimization minimizes bit cost subject to Kraft constraints",
+    "difficulties": [
+      "Feasibility at cap and ties",
+      "independently verifying optimality and bit padding"
+    ],
+    "uncertainty": "Naively truncating long lengths can invalidate the prefix property",
+    "acceptance": "Enumerate small feasible lengths to verify optimality, round-trip skewed binary alphabets and reject malformed streams",
+    "conditions": "Python and byte fixtures; optimal cost oracle",
+    "claim_sequence": 460
+  },
+  {
+    "slot": "P13",
+    "title": "Ninefold Dice",
+    "path": "ninefold-dice--d87c50--p13",
+    "owner": "/root/p13",
+    "category": "B",
+    "value": "game experience",
+    "target": "Players draft nontransitive dice into three consecutive duels with limited information and reroll options",
+    "mechanism": "Choose a die order and spend a finite reroll reserve across visible matchups; opponent changes tactics over seeded campaign rounds",
+    "input_output": "Drafts, reroll decisions and campaign seed → duel results, progression, replay",
+    "novelty": "No heap splitting, deck inference or auction; players manage nontransitive face distributions and option value",
+    "difficulties": [
+      "Fair seeded draws and transparent odds",
+      "opponent policy and tactical variance"
+    ],
+    "uncertainty": "One draft order may dominate all encounters",
+    "acceptance": "Compute pairwise odds independently, exercise full campaign win/loss, replay and alternate strategies",
+    "conditions": "CLI or browser with replay fixtures",
+    "claim_sequence": 461
+  },
+  {
+    "slot": "P14",
+    "title": "Swing Chamber",
+    "path": "swing-chamber--d87c50--p14",
+    "owner": "/root/p14",
+    "category": "F",
+    "value": "knowledge",
+    "target": "Civics students explain why voting weight and coalition power diverge in threshold bodies",
+    "mechanism": "Compute exact Banzhaf swing and Shapley–Shubik pivotal counts with coalition-size dynamic programming and reconstruct named winning/losing witness pairs",
+    "input_output": "Integer weights, quota and labels → power fractions, witness coalitions and quota sweep",
+    "novelty": "Placement stability and exact instant-runoff concern different inputs and outcomes; this counts pivotal coalitions under weighted binary voting",
+    "difficulties": [
+      "Exclude each voter without double counts",
+      "handle veto players, dummies and symmetry"
+    ],
+    "uncertainty": "Nominal seat share can conceal zero pivotal power",
+    "acceptance": "Check hand-verified assemblies and permutation enumeration, extremes and quota sweeps",
+    "conditions": "Python integer arithmetic; small assemblies",
+    "claim_sequence": 462
+  },
+  {
+    "slot": "P15",
+    "title": "Version Weir",
+    "path": "version-weir--d87c50--p15",
+    "owner": "/root/p15",
+    "category": "G",
+    "value": "system semantics",
+    "target": "Database students replay two concurrent transactions and explain a write-skew anomaly",
+    "mechanism": "Implement explicit snapshot isolation with first-committer-wins for common writes and compare serial replay of the same transaction programs",
+    "input_output": "Programmed reads/conditional writes and interleaved schedule → versions, decisions and invariant witness",
+    "novelty": "Vintage Ledger reconstructs publication as-of values; here concurrent conditional writes and conflicts drive observable violations",
+    "difficulties": [
+      "Distinguishing uncommitted/stale versions",
+      "matching serial outcomes"
+    ],
+    "uncertainty": "Blind serial check may mislabel an anomaly if reads are not replayed",
+    "acceptance": "Reproduce canonical write skew, reject same-key concurrent commits and test abort/visibility cases",
+    "conditions": "Python; transaction schedules and initial store",
+    "claim_sequence": 463
+  },
+  {
+    "slot": "P16",
+    "title": "Array Bearings",
+    "path": "array-bearings--d87c50--p16",
+    "owner": "/root/p16",
+    "category": "F",
+    "value": "engineering education",
+    "target": "Signal processing students locate a far-field synthetic acoustic source using an array",
+    "mechanism": "Generate fractional-delay multichannel signals and scan delay-and-sum steered response; characterize ambiguity",
+    "input_output": "Array geometry, simulated signal/direction → angle scan, estimate and error",
+    "novelty": "Echo Survey assigns wall reflections; here estimate incidence angle on a microphone array without reflectors",
+    "difficulties": [
+      "Delay sign and fractional interpolation",
+      "spatial alias or mirror ambiguity"
+    ],
+    "uncertainty": "Pure tones may yield a plausible wrong bearing",
+    "acceptance": "Compare known-angle broadband and tonal scenes, boundary geometries and sample-rate effects",
+    "conditions": "Python/NumPy; synthetic source and array",
+    "claim_sequence": 464
+  }
+]

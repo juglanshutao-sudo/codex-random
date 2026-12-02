@@ -1,0 +1,24 @@
+{
+  "slot": "P02",
+  "source_commit": "331dfdb2ffb93d98e7b905fae37b405854fce7fd",
+  "source_tree": "481f2cafa93201489bd9cc12b542031966e893a1",
+  "commands": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-q"
+    ],
+    [
+      "python",
+      "-B",
+      "audit.py"
+    ]
+  ],
+  "exit_code": 0,
+  "output_sha256": "341a65d47acc540b244bfb62e72759ffb8c6d5acecc5d4aafadf5542583ac2e5"
+}

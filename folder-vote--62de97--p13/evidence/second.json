@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "training_sha256": "3326c859efbf31093a7380968208281a246299f9f9eab24ab65a2de3f9c1901f",
+  "labels": [
+    "Accounts",
+    "Design",
+    "Meetings"
+  ],
+  "items": [
+    {
+      "path": "inbox/monotype-b.pdf",
+      "suggestion": null,
+      "reason": "low similarity",
+      "top": "Design",
+      "runner_up": "Accounts",
+      "similarity": 0.087519,
+      "margin": 0.035137,
+      "unknown": [
+        "stem=b"
+      ],
+      "evidence": [
+        [
+          "stem=monotype",
+          0.072785
+        ],
+        [
+          "dir=inbox",
+          -0.037914
+        ],
+        [
+          "ext=pdf",
+          0.000266
+        ]
+      ],
+      "decision": null
+    },
+    {
+      "path": "incoming/scan-2049.pdf",
+      "suggestion": null,
+      "reason": "low similarity",
+      "top": "Design",
+      "runner_up": "Accounts",
+      "similarity": 0.18039,
+      "margin": 0.000848,
+      "unknown": [],
+      "evidence": [
+        [
+          "dir=incoming",
+          0.003383
+        ],
+        [
+          "stem=scan",
+          -0.002867
+        ],
+        [
+          "ext=pdf",
+          0.000331
+        ]
+      ],
+      "decision": null
+    }
+  ]
+}

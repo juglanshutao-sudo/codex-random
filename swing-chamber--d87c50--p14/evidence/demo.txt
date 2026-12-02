@@ -1,0 +1,16 @@
+River council | 6 votes to pass, 9 available
+
+Member  Weight  Seat share  Swings  Banzhaf share  Pivotal orders  Shapley–Shubik  Role
+Harbor  4       4/9         2       1/2            3               1/2             veto
+Hill    4       4/9         2       1/2            3               1/2             veto
+Vale    1       1/9         0       0              0               0               dummy
+
+Each Banzhaf share divides a member's swings by 4 swings across all members.
+Each Shapley–Shubik share divides their pivotal orders by 6 equally weighted roll calls.
+
+When does one member change the outcome?
+  Add Harbor to [Hill] (4 votes, loses) → [Hill, Harbor] (8 votes, wins).
+  Add Hill to [Harbor] (4 votes, loses) → [Harbor, Hill] (8 votes, wins).
+  Vale has no losing coalition that its votes can turn into a winner.
+
+A veto member must belong to every winning coalition.

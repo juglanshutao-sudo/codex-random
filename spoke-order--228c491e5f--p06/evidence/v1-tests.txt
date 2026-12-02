@@ -1,0 +1,21 @@
+test_bench_oracle (test_geometry.WheelGeometry.test_bench_oracle) ... ok
+test_independent_cartesian_oracle (test_geometry.WheelGeometry.test_independent_cartesian_oracle) ... ok
+test_pcd_interval_interior_minimum (test_geometry.WheelGeometry.test_pcd_interval_interior_minimum) ... ok
+test_bad_measurements_are_actionable (test_workflow.Workflow.test_bad_measurements_are_actionable) ... ok
+test_catalog_conflict (test_workflow.Workflow.test_catalog_conflict) ... ok
+test_choice_must_cover_the_whole_interval (test_workflow.Workflow.test_choice_must_cover_the_whole_interval) ... ok
+test_compare_new_rim_after_remeasurement (test_workflow.Workflow.test_compare_new_rim_after_remeasurement) ... ok
+test_confirm_order_and_changed_measurement (test_workflow.Workflow.test_confirm_order_and_changed_measurement) ... ok
+test_interval_changes_the_nearest_offered_sku (test_workflow.Workflow.test_interval_changes_the_nearest_offered_sku) ... ok
+test_manual_decision_required (test_workflow.Workflow.test_manual_decision_required) ... ok
+test_manufacturer_observed_centerline_values (test_workflow.Workflow.test_manufacturer_observed_centerline_values) ... ok
+test_matching_sku_merges_sides_and_spares (test_workflow.Workflow.test_matching_sku_merges_sides_and_spares) ... ok
+test_missing_length_and_unknown_geometry (test_workflow.Workflow.test_missing_length_and_unknown_geometry) ... ok
+test_mixed_series_half_mm_stock_and_asymmetric_crosses (test_workflow.Workflow.test_mixed_series_half_mm_stock_and_asymmetric_crosses) ... ok
+test_revised_ticket_revalidated (test_workflow.Workflow.test_revised_ticket_revalidated) ... ok
+test_swapping_sides_swaps_geometry_and_demand (test_workflow.Workflow.test_swapping_sides_swaps_geometry_and_demand) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.843s
+
+OK

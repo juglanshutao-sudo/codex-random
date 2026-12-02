@@ -1,0 +1,171 @@
+{
+  "separate_process_start_witnesses": [
+    {
+      "arrival_order": [
+        "cup",
+        "paper"
+      ],
+      "ready": [],
+      "chair": null
+    },
+    {
+      "arrival_order": [
+        "cup",
+        "paper"
+      ],
+      "ready": [
+        "cup"
+      ],
+      "chair": null
+    },
+    {
+      "arrival_order": [
+        "cup",
+        "paper"
+      ],
+      "ready": [
+        "cup",
+        "paper"
+      ],
+      "chair": "open"
+    },
+    {
+      "arrival_order": [
+        "paper",
+        "cup"
+      ],
+      "ready": [],
+      "chair": null
+    },
+    {
+      "arrival_order": [
+        "paper",
+        "cup"
+      ],
+      "ready": [
+        "paper"
+      ],
+      "chair": null
+    },
+    {
+      "arrival_order": [
+        "paper",
+        "cup"
+      ],
+      "ready": [
+        "paper",
+        "cup"
+      ],
+      "chair": "open"
+    }
+  ],
+  "start_ready_permutations": 2,
+  "no_move_before_downbeat": true,
+  "three_process_rehearsals": [
+    "CCC",
+    "CCP",
+    "CCT",
+    "CPC",
+    "CPP",
+    "CPT",
+    "CTC",
+    "CTP",
+    "CTT",
+    "PCC",
+    "PCP",
+    "PCT",
+    "PPC",
+    "PPP",
+    "PPT",
+    "PTC",
+    "PTP",
+    "PTT",
+    "TCC",
+    "TCP",
+    "TCT",
+    "TPC",
+    "TPP",
+    "TPT",
+    "TTC",
+    "TTP",
+    "TTT"
+  ],
+  "endings_checked": 27,
+  "missed_cue_scenarios": [
+    "1:cup",
+    "1:paper",
+    "1:both",
+    "2:cup",
+    "2:paper",
+    "2:both",
+    "3:cup",
+    "3:paper",
+    "3:both"
+  ],
+  "duplicate_and_early_moves_rejected": [
+    "cup/place",
+    "paper/place",
+    "chair/hold",
+    "chair/repeat"
+  ],
+  "hold_pairs_checked": 3,
+  "private_point_sizes": {
+    "cup": [
+      8.7,
+      9.0,
+      10.2,
+      10.3,
+      10.8,
+      11.3,
+      11.4,
+      11.8,
+      12.1,
+      13.0,
+      14.8,
+      16.0,
+      19.0,
+      34.0
+    ],
+    "paper": [
+      8.7,
+      9.0,
+      10.2,
+      10.3,
+      10.8,
+      11.3,
+      11.4,
+      11.8,
+      12.1,
+      13.0,
+      14.8,
+      16.0,
+      19.0,
+      34.0
+    ],
+    "chair": [
+      8.7,
+      9.0,
+      10.2,
+      10.3,
+      10.8,
+      11.3,
+      11.4,
+      11.8,
+      12.1,
+      13.0,
+      14.8,
+      16.0,
+      19.0,
+      34.0
+    ]
+  },
+  "public_pages_identical": true,
+  "quiet_and_passed_actions": 6,
+  "role_text_isolation": 3,
+  "A4_pages": {
+    "cup": 2,
+    "paper": 2,
+    "chair": 2,
+    "after": 1
+  }
+}

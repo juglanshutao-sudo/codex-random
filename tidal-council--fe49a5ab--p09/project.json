@@ -1,0 +1,50 @@
+{
+  "batch_id": "20261201-fe49a5ab",
+  "project_id": "20261201-fe49a5ab-P09",
+  "slot": "P09",
+  "name": "Tidal Council",
+  "path": "tidal-council--fe49a5ab--p09",
+  "category": "B",
+  "owner": "/root/p09",
+  "purpose": "在一季八个潮次中，用有限闸门动作经营候鸟停歇地",
+  "operations": [
+    "查看潮情和到鸟预报",
+    "预演水位，接收鸟群",
+    "续玩、查看季末日志并重放种子",
+    "逐轮比较可负担的备选闸位并从历史决策重玩"
+  ],
+  "mechanism": "天然潮位与持久闸门共同决定三区容量，有限闸门行程跨轮消耗",
+  "form": "离线资源浏览器回合制游戏，原生 ES modules、Canvas 图鉴与程序化等高图",
+  "keywords": [
+    "turn-based strategy",
+    "migration",
+    "estuary",
+    "resource management",
+    "seeded replay"
+  ],
+  "status": "独立复验通过",
+  "version": "V3",
+  "entry": "index.html",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/model.txt",
+    "evidence/browser.txt",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/terminal.png",
+    "evidence/review.png"
+  ],
+  "iterations": "docs/iterations.md",
+  "run": "python -m http.server 3039 --bind 127.0.0.1",
+  "references": "docs/design.md",
+  "core_mechanism": "调度水位和栖地容量，权衡不同鸟群需求，逐轮揭示潮情",
+  "user_action": "玩家在有限轮内经营潮口候鸟停歇地",
+  "summary": "从八潮季节中的某次决策重新分支，看水位和剩余闸门预算怎样改变后续栖息地。",
+  "demo": "index.html",
+  "review": "REVIEW.md",
+  "reviewed_code_commit": "bf85386119463b54490274c83cdfaf14f7320fd1",
+  "verification_command": "node tests/model.test.mjs",
+  "exploratory": false,
+  "documented_demand_quota": false,
+  "batch_report": "../_lab/batches/20261201-fe49a5ab/report.md"
+}

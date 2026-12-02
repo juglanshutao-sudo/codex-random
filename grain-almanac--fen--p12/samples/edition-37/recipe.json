@@ -1,0 +1,114 @@
+{
+  "engine": "grain-almanac/2",
+  "source_sha256": "8d2920dddc316853c8aa068001c19c725926b5cb225ea085148040ebf1adf30e",
+  "seed": 37,
+  "score": {
+    "title": "雨尺 · Rain Ruler",
+    "sections": [
+      {
+        "name": "I · 点刻 / Etching",
+        "seconds": 3.6,
+        "density": 9,
+        "grain_ms": 108,
+        "scan": [
+          0.01,
+          0.38
+        ],
+        "scatter": 0.016,
+        "speed": 1,
+        "window": "sine",
+        "pan": [
+          -0.85,
+          0.25
+        ],
+        "spread": 0.16,
+        "gain": 0.9,
+        "fade_ms": [
+          35,
+          260
+        ]
+      },
+      {
+        "name": "II · 细雨 / Filament",
+        "seconds": 4.2,
+        "density": 33,
+        "grain_ms": 174,
+        "scan": [
+          0.39,
+          0.78
+        ],
+        "scatter": 0.022,
+        "speed": 0.67,
+        "window": "hann",
+        "pan": [
+          -0.1,
+          0.84
+        ],
+        "spread": 0.3,
+        "gain": 0.94,
+        "fade_ms": [
+          220,
+          260
+        ]
+      },
+      {
+        "name": "III · 回声 / Recoil",
+        "seconds": 3.2,
+        "density": 13,
+        "grain_ms": 215,
+        "scan": [
+          0.95,
+          0.58
+        ],
+        "scatter": 0.01,
+        "speed": -0.75,
+        "window": "triangle",
+        "pan": [
+          0.85,
+          -0.7
+        ],
+        "spread": 0.17,
+        "gain": 0.82,
+        "fade_ms": [
+          120,
+          740
+        ]
+      }
+    ]
+  },
+  "sample_rate": 22050,
+  "sections": [
+    {
+      "name": "I · 点刻 / Etching",
+      "frames": 79380,
+      "grains": 33,
+      "peak_pcm": 18656,
+      "rms_pcm": [
+        2555.606,
+        1434.254
+      ]
+    },
+    {
+      "name": "II · 细雨 / Filament",
+      "frames": 92610,
+      "grains": 139,
+      "peak_pcm": 8202,
+      "rms_pcm": [
+        684.649,
+        1484.379
+      ]
+    },
+    {
+      "name": "III · 回声 / Recoil",
+      "frames": 70560,
+      "grains": 42,
+      "peak_pcm": 7917,
+      "rms_pcm": [
+        1121.578,
+        1362.661
+      ]
+    }
+  ],
+  "wav_sha256": "72f60a3b81d8089b523f5212ec1ec0186bffeee7f715eded548dc07ee6a430d5",
+  "channel_used": "mono"
+}

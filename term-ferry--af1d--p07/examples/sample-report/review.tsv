@@ -1,0 +1,7 @@
+record	source_line	input_id	status	output_id	reasons	endpoints	consider	context_json
+2	3	GO:9000003	review	GO:9000003	consider_only		GO:0005634|GO:0005829	"{""observation"":""slide-17/B"",""assigned_by"":""imaging-core"",""evidence"":""diffuse signal overlapping nuclear stain""}"
+3	4	GO:9000003	review	GO:9000003	consider_only		GO:0005634|GO:0005829	"{""observation"":""slide-19/A"",""assigned_by"":""imaging-core"",""evidence"":""signal excluded from the nuclear region""}"
+5	6	GO:9000004	review	GO:9000004	multiple_replacements	GO:0005634|GO:0005829		"{""observation"":""slide-21/A"",""assigned_by"":""imaging-core"",""evidence"":""reinspect localization notes""}"
+6	7	GO:9000005	review	GO:9000005	cycle			"{""observation"":""slide-23/D"",""assigned_by"":""archive"",""evidence"":""historical migration inconsistent""}"
+7	8	GO:9000007	review	GO:9000007	missing_target			"{""observation"":""fraction-7"",""assigned_by"":""archive"",""evidence"":""follow up imported vocabulary""}"
+8	9	GO:9000008	review	GO:9000008	no_replacement			"{""observation"":""fraction-9"",""assigned_by"":""archive"",""evidence"":""revisit primary report""}"

@@ -1,0 +1,35 @@
+{
+  "doc": "harbor-notes",
+  "format": "replica-folio/log-v1",
+  "ops": [
+    {
+      "after": [
+        "lin",
+        1
+      ],
+      "char": "林",
+      "deps": {
+        "lin": 2
+      },
+      "id": [
+        "lin",
+        3
+      ],
+      "kind": "insert"
+    },
+    {
+      "deps": {
+        "lin": 3
+      },
+      "id": [
+        "lin",
+        4
+      ],
+      "kind": "delete",
+      "target": [
+        "lin",
+        2
+      ]
+    }
+  ]
+}

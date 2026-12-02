@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f4e9"><meta name="description" content="A two-player orchard division game against a private-contract rival."><title>Parcel Divide · Orchard survey game</title><link rel="stylesheet" href="style.css"><link rel="icon" href="mark.svg"></head>
+<body><div class="shell">
+<header class="mast"><a class="brand" href="./" aria-label="Parcel Divide home"><img src="mark.svg" alt="">Parcel Divide</a><nav aria-label="Game navigation"><button id="contracts">Orchards</button><button id="rules"><span aria-hidden="true">?</span> How to play</button></nav></header>
+<main><section class="hero"><div class="herotext"><div class="eyebrow" id="issue"></div><h1 id="name"></h1><p id="mission"></p></div><img class="panorama" src="landscape.svg" alt=""></section>
+<div id="notice" role="status" hidden></div>
+<div class="work"><section class="map-pane" aria-labelledby="map-title"><header class="sectiontop"><h2 id="map-title">Field survey</h2><span class="smallcaps" id="mapsize"></span></header>
+<div class="chart"><div id="boardwrap"><div id="cols"></div><div id="rows"></div><div id="board" aria-label="Orchard survey"></div></div></div>
+<div id="map-key"></div>
+<div class="pricebox"><div><span class="smallcaps">Your tariff</span><small>points per tree</small></div><div id="tariff"></div></div>
+</section>
+<aside aria-label="Turn controls"><section class="action"><div class="sectiontop"><span class="smallcaps" id="turn"></span><span id="pips" aria-hidden="true"></span></div><h2 id="actiontitle"></h2><p id="instruction"></p><div id="control"></div></section>
+<section class="tally"><div class="sectiontop"><h2>Harvest ledger</h2><span class="smallcaps">Points</span></div><div class="scoreline"><span><i class="swatch you"></i>You</span><strong id="you"></strong></div><div class="scoreline"><span><i class="swatch mill"></i>The mill</span><strong id="mill"></strong></div><div id="ledger-note"></div></section>
+</aside></div><section id="historyarea"></section></main>
+<footer>Parcel Divide <span>Orchard surveys</span></footer></div><dialog id="dialog"><div id="dialogbody"></div><button class="close" id="close" aria-label="Close dialog">×</button></dialog>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+<script src="engine.js"></script><script src="art.js"></script><script src="app.js"></script></body></html>

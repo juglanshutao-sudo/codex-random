@@ -1,0 +1,16 @@
+test_naive_merge_is_a_real_collision (test_ledger.LedgerTests.test_naive_merge_is_a_real_collision) ... ok
+test_merge_keeps_both_values_and_page_widgets (test_ledger.LedgerTests.test_merge_keeps_both_values_and_page_widgets) ... FAIL
+
+======================================================================
+FAIL: test_merge_keeps_both_values_and_page_widgets (test_ledger.LedgerTests.test_merge_keeps_both_values_and_page_widgets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/lab-1202-7e32a9/form-collision-ledger--7e32a9--p09/test_ledger.py", line 49, in test_merge_keeps_both_values_and_page_widgets
+    self.assertEqual(response.returncode, 0, response.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/work/lab-1202-7e32a9/form-collision-ledger--7e32a9--p09/ledger.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.029s
+
+FAILED (failures=1)

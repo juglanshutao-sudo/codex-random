@@ -1,0 +1,27 @@
+{
+  "status": "covered",
+  "arm": 5,
+  "members": [
+    {
+      "arm": 2,
+      "label": "first switch off",
+      "private_witness": [
+        "()",
+        "Off",
+        "Off"
+      ],
+      "original_first_arm": 1
+    },
+    {
+      "arm": 3,
+      "label": "first switch on",
+      "private_witness": [
+        "()",
+        "On",
+        "Off"
+      ],
+      "original_first_arm": 3
+    }
+  ],
+  "work": 42
+}

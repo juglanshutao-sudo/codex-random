@@ -1,0 +1,58 @@
+{
+  "project_id": "20261201-fen-781d-P07",
+  "batch_id": "20261201-fen-781d",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "title": "缩略图集巡检 · vtt-spritesheet",
+  "category": "C",
+  "directory": "vtt-spritesheet--fen--p07",
+  "purpose": "视频编辑",
+  "core_mechanism": "联合解析媒体片段 xywh、图像头尺寸和提示时间覆盖",
+  "inputs_outputs": "VTT 与图集 → 溢出、链路和空窗定位报告",
+  "status": "已完成",
+  "version": "V3",
+  "reviewed_candidate": "3e6d213f2c297648bb6ebba2bc7be7c64ef35d3a",
+  "run": "python3 atlas_audit.py examples/ready.vtt --end 00:10.000",
+  "demo": "examples/preview-2.500.png",
+  "exploratory": false,
+  "review": "../_lab/batches/20261201-fen-781d/reviews/P07-final.md",
+  "verification": {
+    "independent_reviewers": [
+      "/root/p13"
+    ],
+    "commands": [
+      [
+        "python3",
+        "-m",
+        "unittest",
+        "-v"
+      ]
+    ],
+    "sha256": {
+      "STAGES.md": "be5403cb6466c90a9b6d69b0558c8b206442cfd2a3f1ae056266dd9520099295",
+      "atlas_audit.py": "910d0773a2009becab4b7fb918ab18d67ac829626fe44966385596596d94b4e2",
+      "evidence/plyr.sha256": "3b627e1617c01533e94a9e953dad18f0b3c6f2c12ce058aaa1a3964e97228ec5",
+      "evidence/v0.txt": "3b43038141833d3a2e182ed43624f64260e7d848a2ac7b3a59fca93a3f3c64ea",
+      "evidence/v0_probe.py": "a5e88954040b65b8b8b810e8de8a708bfa8abf38ec00ce68c33b563c0532ba7b",
+      "evidence/v1-damaged.txt": "7906be37cdd10c5cb58369ae822b8656c742c90ac28c685db3eb3331ea9cc35c",
+      "evidence/v1-plyr.txt": "5e1ca4bd373b50ad03fd958e23707153ae49ee2cc4418a587314e58054ed8956",
+      "evidence/v1-ready.txt": "596f690af6b469f9c320eb36a6bc698a7a75f036cc4df2257baa7aba47b3134d",
+      "evidence/v1-tests.txt": "9a250c797be0b78a7b06e43d638b67c9870f48f86d37d8f344ef6a6d041a29db",
+      "evidence/v2-after.txt": "32f831afe970e4e0d5361e3feaba1ead100b515c7da4b95ed44d298720dcb0b2",
+      "evidence/v2-before.txt": "416c5320d052087aba09d26649cd8150c45399ef346a49742300db187644f9c0",
+      "evidence/v3-damaged.txt": "5d5587360758db8cb37b8e14fd26c89271a4e3b054486842c1c2cab2728e2804",
+      "evidence/v3-plyr-pixels.txt": "0b3baad57e90e63d9cfbf08c23e791581dfbc891839a8484e877f9e7e98149dd",
+      "evidence/v3-tests.txt": "3246860986b444ba33487acd13f5ed4a5bdb41d0d7c1729a71955f37fb17ecb2",
+      "evidence/verify_plyr_pixels.py": "b8bc0e6cfaa2093e20cad5c84ab162c997f8e0ff7cd87d0c5b389d7992644057",
+      "examples/atlases/Field Notes.jpg": "1a571df469c55458d258b8fda2c2efabce82034c05502db4c759eb806c2d2fc4",
+      "examples/damaged.vtt": "a66656a8da6af9d7e6116c5b7d77360ad934fac5302a300bf0415c54f03fc212",
+      "examples/preview-2.500.png": "d91de9f5728cb3259243e967111a68e0389e42ee7e552f43663358855c011e53",
+      "examples/ready.vtt": "3d8926472493929d06efd1a0a6c83962af3b6c42be62ce06d7f000532ef1559a",
+      "requirements.txt": "53233e8dfbed17a27fb6404f34b68fe2a8d00d68c743c4e6f4ac073b2833bab2",
+      "test_atlas.py": "c6012eb8399c4e2f918a0b07fa924da5ceb6e6b9881f4ba7886fb71438c3f911"
+    }
+  },
+  "demand_validated": true,
+  "demand_evidence": "README.md",
+  "integrated_code": "e7df920af3f9c57a88b87d2d8b68592818f49e4a"
+}

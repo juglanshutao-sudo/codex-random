@@ -1,0 +1,48 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "conditions": {
+    "primary": {
+      "seeds": 20,
+      "min_ratio": 0.021220321051453682,
+      "median_ratio": 0.22279560222027783,
+      "max_ratio": 0.33757402491321215,
+      "median_including_initial": 0.2386391083985344,
+      "descriptive_median_time_ratio": 1.2926550408519721
+    },
+    "bridge": {
+      "seeds": 4,
+      "min_ratio": 0.4,
+      "median_ratio": 0.4843580311788404,
+      "max_ratio": 0.6162162162162163,
+      "median_including_initial": 0.5326827966312311,
+      "descriptive_median_time_ratio": 3.393011109894818
+    },
+    "sparse": {
+      "seeds": 4,
+      "min_ratio": 0.07126348228043143,
+      "median_ratio": 0.3486679276360444,
+      "max_ratio": 0.49761526232114467,
+      "median_including_initial": 0.39805036153670104,
+      "descriptive_median_time_ratio": 1.8946036636957566
+    },
+    "global": {
+      "seeds": 4,
+      "min_ratio": 1.4685534591194969,
+      "median_ratio": 1.4923005515734704,
+      "max_ratio": 1.494140625,
+      "median_including_initial": 1.4546376558343308,
+      "descriptive_median_time_ratio": 11.324746671203364
+    },
+    "equal": {
+      "seeds": 4,
+      "min_ratio": 0.0,
+      "median_ratio": 0.005877446782203941,
+      "max_ratio": 0.010471204188481676,
+      "median_including_initial": 0.08255574265118593,
+      "descriptive_median_time_ratio": 0.15011587114409475
+    }
+  },
+  "checked_states": 1188,
+  "supported_within_registered_conditions": true
+}

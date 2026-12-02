@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-8fd9f3ac07",
+  "project_id": "20261202-8fd9f3ac07-P01",
+  "slot": "P01",
+  "title": "编号尽头",
+  "name": "编号尽头",
+  "slug": "serial-horizon",
+  "category": "F",
+  "purpose": "统计学习者由抽到的无重复编号估计总体末号",
+  "summary": "统计学习者由抽到的无重复编号估计总体末号。有限均匀总体的最大次序统计量、无偏修正与精确覆盖区间，测试缺号和偏抽反例。",
+  "core_mechanism": "有限均匀总体的最大次序统计量、无偏修正与精确覆盖区间，测试缺号和偏抽反例",
+  "inputs_outputs": "观测编号及样本量 → 上界估计、覆盖率与偏差",
+  "project_path": "serial-horizon--8fd9--p01",
+  "owner": "/root/p01",
+  "claim_sequence": 97,
+  "coordination_commit": "53696282a16ee0cac2bb663534ac790f1d99a23b",
+  "status": "reviewed",
+  "version": "V3",
+  "exploration": true,
+  "demand_evidence": [],
+  "references": [
+    "https://arxiv.org/abs/2101.08162",
+    "https://d-nb.info/1382323751/34",
+    "https://web.williams.edu/Mathematics/sjmiller/public_html/math/papers/GermanTankProblem_MultipleFactories_v42.pdf"
+  ],
+  "review": "../_lab/batches/20261202-8fd9f3ac07/reviews/P01/science_methods.md",
+  "evidence": [
+    "serial-horizon--8fd9--p01/evidence/sequential.csv",
+    "serial-horizon--8fd9--p01/evidence/gap-placement.csv"
+  ],
+  "v1_commit": "fca6fc4155f7fbb38dcb39435fe41eefe20ecea0",
+  "verified_code_commit": "1b535c3cce1b91119666fa4dc8eab2619119b0ce",
+  "run": "python3 -B serial.py estimate 3 14 15",
+  "demo": "evidence/coverage.png",
+  "reviews": [
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P01/science_methods.md",
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P01/science_repro.md",
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P01/science_sources.md"
+  ],
+  "reviewers": [
+    "/root/science_methods",
+    "/root/science_repro",
+    "/root/science_sources"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "stage": "V0",
+  "upstream": "OTIO 0.18.1 conform.py",
+  "candidate_names": [
+    "select.mp4",
+    "select.mov"
+  ],
+  "baseline_target": "select.mp4",
+  "baseline_available_range": null,
+  "probe": {
+    "frames": 48,
+    "first_pts": 0,
+    "last_pts": 47047,
+    "deltas": [
+      1001
+    ],
+    "time_base": "1/24000"
+  },
+  "finding": "48 video frames at 24000/1001. A half-open range ending at frame 48 fits; ending at 49 misses one frame."
+}

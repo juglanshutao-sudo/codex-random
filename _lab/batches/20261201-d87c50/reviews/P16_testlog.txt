@@ -1,0 +1,51 @@
+Independent clean Git archive. Reviewer /root. array-bearings--d87c50--p16 992bbc23bf112c1140f36a43e308e0d19d834674
+$ python -B bearings.py examples/classroom.json --out recheck
+board-8k           single-peak  candidates [37]
+board-16k          single-peak  candidates [37]
+line-chord         ambiguous    candidates [-60, 60]
+line-whistle       ambiguous    candidates [-120, -60, 60, 120]
+compact-8k         single-peak  candidates [37]
+zero-aperture      flat         candidates []
+exit 0
+
+$ python -B verify.py recheck
+board-8k PASS 360 angles, 5 800 mic × frames
+board-16k PASS 360 angles, 5 1600 mic × frames
+line-chord PASS 360 angles, 4 800 mic × frames
+line-whistle PASS 360 angles, 4 800 mic × frames
+compact-8k PASS 360 angles, 5 800 mic × frames
+zero-aperture PASS 360 angles, 3 800 mic × frames
+PASS: sample-rate scaling, aperture change and ambiguous first-choice error
+exit 0
+
+$ python -B translation_check.py recheck
+board-8k fractional relative curve difference 5.61e-16 maximizers 37…37 (1 grid points) -> 37…37 (1 grid points)
+board-8k integer relative curve difference 0 maximizers 21…57 (37 grid points) -> 21…57 (37 grid points)
+board-16k fractional relative curve difference 3.36e-16 maximizers 37…37 (1 grid points) -> 37…37 (1 grid points)
+board-16k integer relative curve difference 0 maximizers 33…36 (4 grid points) -> 33…36 (4 grid points)
+line-chord fractional relative curve difference 3.36e-16 maximizers -60…60 (2 grid points) -> -60…60 (2 grid points)
+line-chord integer relative curve difference 0 maximizers -69…69 (20 grid points) -> -69…69 (20 grid points)
+line-whistle fractional relative curve difference 9.99e-16 maximizers -120…120 (4 grid points) -> -120…120 (4 grid points)
+line-whistle integer relative curve difference 0 maximizers -120…120 (40 grid points) -> -120…120 (40 grid points)
+compact-8k fractional relative curve difference 4.49e-16 maximizers 37…37 (1 grid points) -> 37…37 (1 grid points)
+compact-8k integer relative curve difference 0 maximizers -180…179 (360 grid points) -> -180…179 (360 grid points)
+zero-aperture fractional relative curve difference 4.49e-16 maximizers -180…179 (360 grid points) -> -180…179 (360 grid points)
+zero-aperture integer relative curve difference 0 maximizers -180…179 (360 grid points) -> -180…179 (360 grid points)
+exit 0
+
+$ python -B calibration.py examples/calibration.json --out recheck-calibration
+clean     layout RMS   0.000 mm  bearing MAE   0.00°  nominal 5.50°
+10dB      layout RMS   2.427 mm  bearing MAE   0.83°  nominal 5.50°
+-5dB      layout RMS  13.563 mm  bearing MAE   5.06°  nominal 5.50°
+-15dB     layout RMS  42.408 mm  bearing MAE  24.84°  nominal 5.50°
+exit 0
+
+$ python -B verify_calibration.py recheck-calibration
+clean: 8 held-out bearings, mean absolute error 0.000°
+10dB: 128 held-out bearings, mean absolute error 0.828°
+-5dB: 128 held-out bearings, mean absolute error 5.062°
+-15dB: 128 held-out bearings, mean absolute error 24.836°
+Rejected control: pilot directions must independently resolve x and y (condition <= 20)
+Rejected control: reference distance bound must be less than half a pilot wavelength
+Orthogonal pilot phase and fitted coordinates agree; decoded figure: (1120, 476)
+exit 0

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33f78d6c-P03",
+  "batch_id": "20261201-33f78d6c",
+  "slot": "P03",
+  "name": "Clock Orchard",
+  "category": "F",
+  "project_path": "clock-orchard--33f78d6c--p03",
+  "summary": "测量软件作者估计离线时钟漂移。成对时间戳拟合稳健仿射映射并测量少数与多数迟到标记的影响。",
+  "purpose": "测量软件作者估计离线时钟漂移",
+  "core_mechanism": "成对时间戳拟合稳健仿射映射并测量少数与多数迟到标记的影响",
+  "inputs_outputs": "观测对→斜率、截距、留出误差",
+  "conditions": "Python",
+  "owner": "/root/p03",
+  "research": true,
+  "keywords": [
+    "研究",
+    "F",
+    "clock-orchard"
+  ],
+  "status": "独立审查中",
+  "version": "V1",
+  "verified_code_commit": "3565899872cb7901187c07f7810504dc7453df13",
+  "source": "README.md",
+  "review": null,
+  "evidence": null,
+  "demo": null
+}

@@ -1,0 +1,10 @@
+Pine Hollow validated against IOF.xsd.
+Men Elite-1: ['501', '219', '98', '318', '457', '408']
+Men Elite-2: ['693', '888', '339', None, None, None]
+Both independently hand-calculated IOF example vectors matched.
+Retrieved 2026-12-01 from international-orienteering-federation/datastandard-v3 using GitHub file contents.
+examples/ResultList1.xml Git blob 422d6b8c308bb8d836382ee51025a039e7f13c64
+IOF.xsd Git blob e1660590a548f4e5ffd3219117f36fa58af03526
+Reproduce with Python and lxml (optional external validation dependency).
+Download the two referenced files from the IOF repository. Run:
+python evidence/verify_external.py /path/to/ResultList1.xml /path/to/IOF.xsd

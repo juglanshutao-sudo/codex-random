@@ -1,0 +1,36 @@
+{
+  "batch_id": "20261202-a9f31e",
+  "project_id": "20261202-a9f31e-P14",
+  "slot": "P14",
+  "project_path": "hazard-relay--a9f31e--p14",
+  "category": "G",
+  "purpose": "数字逻辑学生：改变门延迟并回放组合电路中的竞争毛刺",
+  "main_user_action": "改变门延迟并回放组合电路中的竞争毛刺",
+  "core_mechanism": "事件堆、同步事件分批、惯性延迟与传输延迟比较",
+  "inputs_outputs": "门网表和输入沿→逻辑波形、窄脉冲证据",
+  "claim_event_id": "20261202-a9f31e-P14-1",
+  "claim_sequence": 206,
+  "title": "毛刺时序台 · Hazard Relay",
+  "owner_task": "/root/p14",
+  "status": "完成",
+  "version": "V3",
+  "coordination_commit": "c2774e3c3628ae9d1398e23b61cb61213a52bbd9",
+  "v1_commit": "e11aa1a3582ef55303f0b095bc3e06c6372d54f0",
+  "research": false,
+  "demand": false,
+  "release_candidate": "e97f4cdf96dfeffad06975648699c3a14de123bc",
+  "run": "python3 waveform.py evidence/reconvergent.vcd --signals out_t out_i --between 14 16",
+  "demo": "evidence/waveform.png",
+  "iteration_record": "NOTES.md",
+  "review": "docs/review.md",
+  "review_tasks": [
+    "/root/p15"
+  ],
+  "verified_files": {
+    "hazard.py": "d64125d940755441e4fbfa2f21f62cd0280519aee82c17b03c3da2e20c7b9b13",
+    "waveform.py": "9bc894ae49c052da132212fb5b5f48ad733b4da3d15680309ff7d2a219c610eb",
+    "evidence/plot.py": "3ecc14f81261f103ba5e5c5eb6c76e3862e7917d5036fa903c3fd18f5f782912",
+    "evidence/ghdl.txt": "b194a01187dfc8a452733587129c7cd3f42774ae547ebbb402698dd689f5541a",
+    "evidence/retimed.png": "4aebecebbee908dfd4b579ebbe67ff4b2757a72553136b21f4d51600dbccc667"
+  }
+}

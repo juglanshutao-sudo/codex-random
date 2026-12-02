@@ -1,0 +1,24 @@
+test_competing_termination (test_desk.Assembly.test_competing_termination) ... ok
+test_control_character_stays_visible (test_desk.Assembly.test_control_character_stays_visible) ... ok
+test_cr_at_zero (test_desk.Assembly.test_cr_at_zero) ... ok
+test_every_jack_order (test_desk.Assembly.test_every_jack_order) ... ok
+test_flag_toggles_back (test_desk.Assembly.test_flag_toggles_back) ... ok
+test_interleaved_flag_and_width (test_desk.Assembly.test_interleaved_flag_and_width) ... ok
+test_real_broadcasts (test_desk.Assembly.test_real_broadcasts) ... ok
+test_rejects_truncated_block (test_desk.Assembly.test_rejects_truncated_block) ... ok
+test_repeats_and_tail_after_cr (test_desk.Assembly.test_repeats_and_tail_after_cr) ... ok
+test_replay_cursor (test_desk.Assembly.test_replay_cursor) ... ok
+test_held_selection_does_not_publish_partial_file (test_desk.Workflow.test_held_selection_does_not_publish_partial_file) ... ok
+test_verify_and_reject_tampering (test_desk.Workflow.test_verify_and_reject_tampering) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.211s
+
+OK
+MESSAGE      TYPE FLAG  LINES        STATUS       END       COPY
+C954.1       2A   1        2–4     ready        CR        "JACK 96.9"
+MESSAGE      TYPE FLAG  LINES        STATUS       END       COPY
+9423.1       2B   0        2–17    ready        capacity  "PRIJETNO POSLUSANJE RADIA KRKA"
+MESSAGE      TYPE FLAG  LINES        STATUS       END       COPY
+6205.1       2A   0        2–17    ready        capacity  "Vega Kväll"
+Verified 2 selected message(s) against 706c624b76235d1588bcf03c24a00ec4b34db659a1198829d78602887452091d

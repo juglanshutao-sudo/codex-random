@@ -1,0 +1,41 @@
+✔ Memphis §2.8 seven printed values and three independently read diameters (3.464053ms)
+✔ Memphis Table 2 bottom fraction and independently reported passing (0.501853ms)
+✔ exact thresholds, both censored tails and nonunique inverse (1.609819ms)
+✔ mass gain and loss on inclusive checkbox boundary, no normalization of QA (0.513572ms)
+✔ invalid inputs never generate a report; single sieve supported (2.342349ms)
+✔ file round trip reanalyses input, ignores stale conclusions (3.086451ms)
+✔ all committed reports reproduce directly from current implementation (1.733119ms)
+✔ V2 accepts earlier oversized exports, normalizes digits and preserves foreign metadata (15.287272ms)
+✔ 128 weighed sieves with near-budget UTF-8 extensions survive edits and a full round trip (81.475176ms)
+✔ V3 exact tare arithmetic, rejection of negative or conflicting measurements (1.675149ms)
+✔ V3.1 top-level metadata round trips independently of the regenerated report fields (2.29465ms)
+✔ V3.1 report-level and input-level metadata share the 1 MiB cap (67.295153ms)
+✖ V3.2 rejects lossy numeric metadata at every supported level, preserving quoted identifiers (1.988201ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 196.336025
+
+✖ failing tests:
+
+test at tests/model.cjs:113:1
+✖ V3.2 rejects lossy numeric metadata at every supported level, preserving quoted identifiers (1.988201ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (/workspace/lab-a93e6c/sieve-passport--a93e6c--p07/tests/model.cjs:124:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /长编号.*双引号/,
+    operator: 'throws',
+    diff: 'simple'
+  }

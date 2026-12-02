@@ -1,0 +1,11 @@
+{
+  "types": {"Bit": {"Off": [], "On": []}},
+  "subject": ["Bit", "Bit"],
+  "arms": [
+    {"label": "advance notice for both off", "pattern": ["()", "Off", "Off"]},
+    {"label": "first switch off", "pattern": ["()", "Off", "_"]},
+    {"label": "first switch on", "pattern": ["()", "On", "_"]},
+    {"label": "second switch on", "pattern": ["()", "_", "On"]},
+    {"label": "candidate fallback", "pattern": "_"}
+  ]
+}

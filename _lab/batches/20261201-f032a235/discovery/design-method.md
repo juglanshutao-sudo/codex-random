@@ -1,0 +1,9 @@
+# f032 批次设计负责人交接
+
+读取日期 2026-12-01。GitHub fetch_commit 将 feat/codex-wish-native 解析为 8485e3bc873d5c6395afc0cfbcbae52560ca8ce3。GitHub fetch_file 已读取该分支 SKILL、README、design-methodology、wish-toolkit、craft-patterns、examples/README、delivery 与完整 Wish 提示。可按此固定版本复查。[提交](https://github.com/juglanshutao-sudo/codex-designer/commit/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3) [核心流程](https://github.com/juglanshutao-sudo/codex-designer/blob/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3/SKILL.md)
+
+1. **选题与试错。** 自主选题先看已有机制，比较至少六项、三类，记录受众、因果机制、相对新意、最大不确定性、可验证结果与舍弃理由。同批统一发散后，项目负责人从分配题目的最大风险着手。为一次小实验预写成功标准、时间或尝试预算、失败后的收缩范围。实际结果录进入项目 README。实用项目用真实工作流程或具体请求举证，趣味艺术写明表达目标。
+2. **四种组织方式。** 新界面各用一两句比较四个真正不同的主视觉、操作入口、信息密度和取舍。确定一项，再约定首屏动作、文字字号和实际中文回退、焦点、触屏目标、空态与错误、减少动态效果时的等价信息。首屏直接操作核心对象；说明只写一次。[设计方法](https://github.com/juglanshutao-sudo/codex-designer/blob/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3/references/design-methodology.md) [视觉与运行检查](https://github.com/juglanshutao-sudo/codex-designer/blob/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3/references/craft-patterns.md)
+3. **用核心输出决定工具。** PM 方法适合排定假设，algorithmic-art 可参考种子与可复现生成，Remotion 仅当成片是目的。Nature of Code / Build Your Own X 属参考。浏览器自动化需实际有运行时和浏览器。Superpowers 和 GSD 至多选一套主编排。README 各自写清「读过」「实际执行」「替代」。本次交接只使用 GitHub、公开资料检索和 shell 写笔记。[Wish 工具参考](https://github.com/juglanshutao-sudo/codex-designer/blob/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3/references/wish-toolkit.md)
+4. **验收。** 先以真实文件、固定样例或不变量检查主路径，再试重新打开、错误恢复、导出回读。浏览器实操后等待稳定，保存桌面、小屏与有意义的状态截图。独立视觉评审代理仅收目标与截图，必须打开图像；之后实现者复现、修正、复验。无照片或代理如实标记。每轮写位置、证据、影响、改动、复测。Wish 的最多两轮视觉修整仅针对视觉收敛，批次 v3 的研发与独立评审计数另随批次计划执行。
+5. **保存。** 项目目录写清启动、取舍、实验、来源/许可证、验证命令、证据和限制。根索引按需追加。真正保存以再次读取远端提交及关键文件为准。[完整 Wish](https://github.com/juglanshutao-sudo/codex-designer/blob/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3/prompts/wish-mode-full.zh-CN.md) [验收格式](https://github.com/juglanshutao-sudo/codex-designer/blob/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3/references/delivery.md)

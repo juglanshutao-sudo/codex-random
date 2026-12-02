@@ -1,0 +1,5 @@
+Clean rerun: orders.csv.gz, summary.json, examples.json byte-identical.
+pristine: exit 0, Verified 99708 rows, 598248 fixed-order outcomes, 4 minimal examples, all histograms and identity-preserving seat allocations.
+order_outcome: exit 1, AssertionError: ((1, 1, 6), 3)
+summary: exit 1, AssertionError: summary
+example: exit 1, AssertionError: minimum case or detailed counterfactual

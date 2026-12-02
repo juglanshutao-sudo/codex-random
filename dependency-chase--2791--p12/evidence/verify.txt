@@ -1,0 +1,52 @@
+Python 3.12.14
+test_input_errors (test_cli.Interface.test_input_errors) ... ok
+test_instance_empty_mixed_and_invalid (test_cli.Interface.test_instance_empty_mixed_and_invalid) ... ok
+test_instance_surplus_and_violations (test_cli.Interface.test_instance_surplus_and_violations) ... ok
+test_json_pipe_and_replay (test_cli.Interface.test_json_pipe_and_replay) ... ok
+test_book_three_part_example (test_desk.Analysis.test_book_three_part_example) ... ok
+test_empty_key_and_empty_determinant (test_desk.Analysis.test_empty_key_and_empty_determinant) ... ok
+test_independent_verdicts (test_desk.Analysis.test_independent_verdicts) ... ok
+test_indirect_projection_chain (test_desk.Analysis.test_indirect_projection_chain) ... ok
+test_key_minimality_and_query_order (test_desk.Analysis.test_key_minimality_and_query_order) ... ok
+test_tampered_or_incomplete_chase_rejected (test_desk.Analysis.test_tampered_or_incomplete_chase_rejected) ... ok
+test_validation (test_desk.Analysis.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.915s
+
+OK
+fd=None legal=256 joins_with_extra=156 first=([(0, 0, 0), (1, 0, 1)], [(0, 0, 1), (1, 0, 0)])
+fd=(0, 1) legal=49 joins_with_extra=12 first=([(0, 0, 0), (1, 0, 1)], [(0, 0, 1), (1, 0, 0)])
+fd=(1, 2) legal=49 joins_with_extra=0 first=None
+binary schemas=3 attributes; domain=2; distinct relations=256
+FD sets=64; decompositions=4; plans=256; legal relation/plan pairs=6460
+lossless,preserved -> plan counts: [((False, False), 87), ((False, True), 10), ((True, False), 18), ((True, True), 141)]
+verified 2048 query closures, 256 key sets, both verdicts, witnesses and replay
+重放通过，合并步骤、饱和表与判定一致。
+重放通过，合并步骤、饱和表与判定一致。
+重放通过，合并步骤、饱和表与判定一致。
+重放通过，合并步骤、饱和表与判定一致。
+重放通过，合并步骤、饱和表与判定一致。
+重放通过，合并步骤、饱和表与判定一致。
+{
+  "legal": true,
+  "violations": [],
+  "distinct_rows": 2,
+  "projection_sizes": [
+    2,
+    2
+  ],
+  "joined_rows": 4,
+  "extra": [
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ]
+  ]
+}

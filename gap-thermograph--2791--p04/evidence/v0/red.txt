@@ -1,0 +1,77 @@
+test_exponential_truth_against_known_crossing (test_thermograph.Experiment.test_exponential_truth_against_known_crossing) ... FAIL
+test_hidden_peak (test_thermograph.Experiment.test_hidden_peak) ... FAIL
+test_identical_observations_and_lower_bound (test_thermograph.Experiment.test_identical_observations_and_lower_bound) ... FAIL
+test_invalid_points_and_nonfinite_threshold (test_thermograph.Experiment.test_invalid_points_and_nonfinite_threshold) ... FAIL
+test_oracle_dense_quadrature (test_thermograph.Experiment.test_oracle_dense_quadrature) ... FAIL
+test_strict_plateau_and_clipping (test_thermograph.Experiment.test_strict_plateau_and_clipping) ... FAIL
+test_summary_contains_paired_tests (test_thermograph.Experiment.test_summary_contains_paired_tests) ... FAIL
+test_two_samples_linear_limit_and_hold (test_thermograph.Experiment.test_two_samples_linear_limit_and_hold) ... FAIL
+
+======================================================================
+FAIL: test_exponential_truth_against_known_crossing (test_thermograph.Experiment.test_exponential_truth_against_known_crossing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/gap-thermograph--2791--p04/test_thermograph.py", line 9, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("thermograph"), "missing thermograph implementation")
+AssertionError: unexpectedly None : missing thermograph implementation
+
+======================================================================
+FAIL: test_hidden_peak (test_thermograph.Experiment.test_hidden_peak)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/gap-thermograph--2791--p04/test_thermograph.py", line 9, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("thermograph"), "missing thermograph implementation")
+AssertionError: unexpectedly None : missing thermograph implementation
+
+======================================================================
+FAIL: test_identical_observations_and_lower_bound (test_thermograph.Experiment.test_identical_observations_and_lower_bound)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/gap-thermograph--2791--p04/test_thermograph.py", line 9, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("thermograph"), "missing thermograph implementation")
+AssertionError: unexpectedly None : missing thermograph implementation
+
+======================================================================
+FAIL: test_invalid_points_and_nonfinite_threshold (test_thermograph.Experiment.test_invalid_points_and_nonfinite_threshold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/gap-thermograph--2791--p04/test_thermograph.py", line 9, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("thermograph"), "missing thermograph implementation")
+AssertionError: unexpectedly None : missing thermograph implementation
+
+======================================================================
+FAIL: test_oracle_dense_quadrature (test_thermograph.Experiment.test_oracle_dense_quadrature)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/gap-thermograph--2791--p04/test_thermograph.py", line 9, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("thermograph"), "missing thermograph implementation")
+AssertionError: unexpectedly None : missing thermograph implementation
+
+======================================================================
+FAIL: test_strict_plateau_and_clipping (test_thermograph.Experiment.test_strict_plateau_and_clipping)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/gap-thermograph--2791--p04/test_thermograph.py", line 9, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("thermograph"), "missing thermograph implementation")
+AssertionError: unexpectedly None : missing thermograph implementation
+
+======================================================================
+FAIL: test_summary_contains_paired_tests (test_thermograph.Experiment.test_summary_contains_paired_tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/gap-thermograph--2791--p04/test_thermograph.py", line 9, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("thermograph"), "missing thermograph implementation")
+AssertionError: unexpectedly None : missing thermograph implementation
+
+======================================================================
+FAIL: test_two_samples_linear_limit_and_hold (test_thermograph.Experiment.test_two_samples_linear_limit_and_hold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/gap-thermograph--2791--p04/test_thermograph.py", line 9, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("thermograph"), "missing thermograph implementation")
+AssertionError: unexpectedly None : missing thermograph implementation
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+FAILED (failures=8)

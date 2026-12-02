@@ -1,0 +1,45 @@
+{
+  "python": "3.12.14",
+  "rows": 480,
+  "file_digests": {
+    "runs.csv": "27cc145a996aef10a62be3907378835e749e9ebdc7d6c86bebc29f5930a64884",
+    "summary.csv": "29a2d8d7def793d6c2bfcfe8a18dc7b93018475713f608fdbd930b6a2fb0e1bd",
+    "verdict.json": "ca19c656bb3f5f125b88ff729019796d8c2b403f23be6ce9e13119dbd70300da"
+  },
+  "primary_wins_medae_anchor_ols_lp": {
+    "-40": [
+      32,
+      0.05607433143264373,
+      33.98410925059463,
+      0.0009831704046554535
+    ],
+    "0": [
+      32,
+      0.056077321390537255,
+      33.98546871093904,
+      0.0009828782529189607
+    ],
+    "40": [
+      32,
+      0.05608031134843117,
+      33.986828171283456,
+      0.0009825861011769632
+    ]
+  },
+  "h2_fraction_exact_pairs": 600,
+  "other_physical_truths_ppm": [
+    0,
+    -70
+  ],
+  "other_positive_min_ns": 5285160.0,
+  "other_estimates_ppm": {
+    "ols_ppm": -69.99962694487594,
+    "anchor_ppm": -70.0,
+    "lp_ppm": -70.0
+  },
+  "exact_path_drift_estimates_ppm": {
+    "ols_ppm": 80.0,
+    "anchor_ppm": 80.0,
+    "lp_ppm": 80.0
+  }
+}

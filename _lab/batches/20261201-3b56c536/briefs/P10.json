@@ -1,0 +1,53 @@
+{
+  "title": "Pinch Recorder",
+  "slug": "pinch-recorder",
+  "category": "D",
+  "audience": "Audio artists exploring how source dynamics affect groove spacing on a record side",
+  "action": "Load a real PCM sample, set cutting level and spacing policy, render and inspect a groove-spacing proof and collision/clearance diagnostics",
+  "mechanism": "Map waveform displacement to neighboring turns of a constant-speed spiral and derive a variable-pitch centerline using lookahead envelope or per-angle constraints; compare fixed pitch with validated clearances",
+  "io": "PCM wave and calibrated demonstration geometry → SVG groove proof, per-turn clearances, duration/radius report",
+  "difference": [
+    "Registered Foley event synthesizers and BWF tools operate in time; this authors a physical-space spiral from source samples with an adjacent-turn clearance test."
+  ],
+  "project_id": "20261201-3b56c536-P10",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "batch_id": "20261201-3b56c536",
+  "project_path": "projects/pinch-recorder--3b56c536--p10",
+  "card": {
+    "slug": "pinch-recorder",
+    "title": "Pinch Recorder / 唱纹纸样",
+    "category": "D",
+    "status": "recommended",
+    "user_action": "Select a short mono PCM passage and choose a displacement scale, RPM, radial pitch bounds and blank width. Compare a fixed-pitch layout with adaptive spacing, zoom the least-clear angular sectors, and export the spiral as a print and annotated proof.",
+    "mechanism": "Map time to revolution and angular sector via RPM. Each sector retains the maximum absolute normalized PCM amplitude of its entire interval; use a declared scale in micrometres/full scale, plus a base half-width, to obtain a conservative lateral envelope. For turn k, center radius inside a revolution is R[k]-f*p[k], with R[k+1]=R[k]-p[k]. Adjacent centers at equal phase f are separated by (1-f)*p[k]+f*p[k+1]. In each angular bin use the smaller endpoint separation minus both same-angle half-envelopes as a certified lower bound on the modeled radial land. Feed neighboring-turn envelope bounds into a bounded variable-pitch authoring strategy; report remaining deficits if even maximum pitch cannot accommodate them. Option: use a conservative max-adjacent-demand schedule and identify that it need not be optimally tight. Compare with fixed pitch at equal declared criteria.",
+    "inputs_outputs": "Mono PCM WAV, RPM, base half-width, micrometres-per-unit displacement, land target, min/max pitch and radial band → model SVG paper proof, per-sector CSV/JSON containing both source time windows, envelope, separation and modeled land, plus used/available band and any shortfall.",
+    "hard_parts": [
+      "Keep turn-to-turn angular bins aligned through noninteger samples per revolution; cover every sample, handle a final partial turn, and keep stereo conversion or rejection explicit.",
+      "Variable pitch makes centerline spacing interpolate two neighboring pitch values. A bound using only the current pitch is wrong when pitch changes; compare an independent equal-angle sampler with the exported lower bounds, paying attention to adjacent turn boundaries."
+    ],
+    "uncertainty": "Independent maximum amplitudes in adjacent windows can overestimate required clearance for anti-phased peaks. The comparison should reveal this conservatism. Raw PCM is not cutter displacement without an explicit scale and model.",
+    "acceptance": "On silence and constant amplitude, reproduce analytic fixed-pitch land p - 2*(base_half_width + scale*abs_amplitude). A brief impulse affects only source bins sharing that angular neighborhood and their paired neighbors. Test two RPMs and a noninteger samples-per-revolution case, plus an inadequate maximum pitch and a final partial turn. Independently rederive phase-indexed separation from exported radii and compare to reported lower bounds. A mixed quiet/loud piece must yield visibly different artwork under fixed/adaptive layouts and show the space/clearance tradeoff; if adaptive uses more band in a case, report it.",
+    "conditions": "Offline. Offline PCM treated as abstract radial displacement; output is a quantitative paper proof of this discrete mono envelope model. Real cutting applies velocity/EQ, depth, stylus geometry and machine limits; field validation would require specialist equipment. Export no machine-control files or claims about playable/masterable media. Provide audio-derived examples plus a readable print.",
+    "value": "Recorded disc cutting uses advance signals to budget spacing before loud passages and visual inspection to check available land. Musicians and print artists can turn that real editing decision into an inspectable, reproducible work on paper and compare the radial cost of design decisions.",
+    "novelty": "Prior indexed foley mixes and timing tools place recordings on timelines. This project takes an existing recording as geometry-driving material, resolves adjacent revolutions at equal angle and turns their clearance constraints into a printable proof.",
+    "resources": "Standard PCM and a small authored sound passage; deterministic CPU geometry and SVG generation; NumPy/Pillow optional. Documents a simplified amplitude-to-displacement convention, not reproduction of a commercial simulation.",
+    "references": [
+      {
+        "name": "Professional studio workflow, Neptune Mastering",
+        "url": "https://neptunemastering.com/process-cutting-lacquers/",
+        "observation": "The studio describes an advance signal reaching pitch/depth controls ahead of cutting, and relates radial band width, lines per mm and RPM to playing time. It distinguishes average planning pitch from real controller settings."
+      },
+      {
+        "name": "TDR SimuLathe CUT",
+        "url": "https://www.tokyodawn.net/tdr-simulathe-cut/",
+        "observation": "The manufacturer exposes groove excursion, width, velocity, a virtual microscope and disc heatmaps including land. A manual playhead supports inspecting a selected position."
+      },
+      {
+        "name": "Haynes and Brennan, db Magazine, November 1979",
+        "url": "https://www.worldradiohistory.com/Archive-All-Audio/Archive-DB-Magazine/70s/DB-1979-11.pdf#page=50",
+        "observation": "The original technical article describes separate preview and delayed program signals for the spacing servo and cutter, and explains why louder passages take more lateral space."
+      }
+    ]
+  }
+}

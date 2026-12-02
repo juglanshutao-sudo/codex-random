@@ -1,0 +1,14 @@
+upstream corpus SHA256 9392bd6e14b2f34ebc31d2ba4eddb7d1266bf563bfd89c6161f63cfd7f00ef5c
+unique word partitions {'train': 1234, 'dev': 160, 'test': 359} test/train shared first-five groups = 0
+cross-fold direct +s pairs: 0 []
+fresh training == bundled model byte-for-byte 25cb4997070af33aeb6f4e815b5df979452ff7a612a4502e7ce84e4c55c57e5e
+model (TP,FP,FN,exact,F1) (371, 192, 296, 97, 0.60325)
+adjacent_majority (TP,FP,FN,exact,F1) (89, 100, 578, 12, 0.20794)
+unseen qua-si-ver-dant   [模型候选]
+manual correction survives independent reload: QUAS-IVERD-ANT   [人工勘误]
+held-out correction evaluation guard: 错误 · 此模型的人工勘误已覆盖测试组。请用原始发布模型运行独立评估
+huge integer exit 1 traceback True stderr last line OverflowError: int too large to convert to float
+bad format exit 1 traceback False stderr last line 错误 · 模型格式或版本不受支持
+bad source exit 1 traceback False stderr last line 错误 · 模型对应的源词表与本地版本不同
+conflict 0 published True
+invalid batch preceding stdout: 'pres-ti-digi-ta-tor   [模型候选]\n'

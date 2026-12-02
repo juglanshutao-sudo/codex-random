@@ -1,0 +1,18 @@
+{
+  "slot": "P05",
+  "source_commit": "e685c1ec8bf90f416fcd1321e4896e270f39ea1a",
+  "source_tree": "3cde54d1fbc7a274710aefa683cede3a3874f318",
+  "commands": [
+    [
+      "bash",
+      "verify.sh"
+    ],
+    [
+      "python",
+      "-B",
+      "experiments/printcheck.py"
+    ]
+  ],
+  "exit_code": 0,
+  "output_sha256": "e863a9888c015dad0d791c708b5b2796fc2b52339f0eaa17c2d0c75a26ac2ba0"
+}

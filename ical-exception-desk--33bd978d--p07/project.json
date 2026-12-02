@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P07",
+  "slot": "P07",
+  "title": "日历例外对账",
+  "name": "日历例外对账",
+  "version": "V3+",
+  "category": "C",
+  "project_path": "ical-exception-desk--33bd978d--p07",
+  "owner": "/root/p07",
+  "status": "研发与独立审查通过",
+  "purpose": "日历迁移人员核对重复会议迁移后的变化",
+  "main_user_action": "在指定本地日期窗口展开两份 iCalendar 并逐次对照",
+  "core_mechanism": "保留原始 RECURRENCE-ID，合并取消、改期、排除日期和夏令时",
+  "inputs_outputs": "两份 ICS 与窗口 → 各次会议实际起止变化及原因",
+  "research": false,
+  "demand_evidenced": true,
+  "claim_sequence": 87,
+  "code_revision": "b04296c625c708f494a550339ea65254ddcb0c35",
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "run": "README.md",
+  "review": "reviews/README.md",
+  "demo": "evidence/migration.json",
+  "stage_log": "evidence/stages.md",
+  "result": "真实日历导出和迁移演练按原始实例对账，区分取消、恢复和改期。审查复核跨窗口双向改期、春秋换时、精确时长与日历日。",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p08",
+      "role": "日历数据、夏令时、迁移窗口及独立复验",
+      "path": "reviews/P07-p08.md"
+    }
+  ],
+  "verified_artifacts": {
+    "evidence/migration.json": "bf6b8c4d752a18ae387961c578151bcb476d589a85e8a92e2985539dac4f4886",
+    "evidence/google-export.json": "d6b10d6f72c8db5671c324e54d910949f7b9ea019c2920d98ddf21aa44c2a86f",
+    "evidence/v0.txt": "ff0c378a11db95a24b78bd0f611cd0abb1cad16c3776d0bd459a1d30ce3d2e55"
+  }
+}

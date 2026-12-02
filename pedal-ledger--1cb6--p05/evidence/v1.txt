@@ -1,0 +1,11 @@
+SMF 1 · 4 tracks · 480 PPQN
+  # port/ch note     key ms   sound ms   tail ms   evidence (on / key up / pedal down / end)
+  1   0/1    60 250.00     375.00     125.00      T2E1 / T2E3 / T3E1 / T2E5 [same_pitch_restrike]
+  2   0/2    48 750.00     750.00     0.00        T4E1 / T4E2 / — / T4E2 [key_up]
+  3   0/1    64 187.50     1125.00    937.50      T2E2 / T2E4 / T3E1 / T3E2 [pedal_up]
+  4   0/1    60 375.00     875.00     500.00      T2E5 / T2E6 / T3E1 / T3E2 [pedal_up]
+  5   0/1    71 500.00     500.00     0.00        T2E7 / T2E8 / — / T2E8 [key_up]
+  6   0/2    55 750.00     750.00     0.00        T4E3 / T4E4 / — / T4E4 [key_up]
+  7   0/1    69 625.00     ?          ?           T2E9 / T2E10 / T3E3 / — [open_at_eof]
+! code=pedal_still_down event=T3E3 port=0 channel=1
+! code=open_at_eof event=T2E9 note_id=7 waiting_for=pedal_up_or_restrike

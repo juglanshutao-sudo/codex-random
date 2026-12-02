@@ -1,0 +1,35 @@
+{
+  "protocol_version": 1,
+  "batch": "20261201-c79237b0b4",
+  "sample_rate_hz": 8192,
+  "length": 256,
+  "base_bin": 37,
+  "windows": ["hann", "rectangular"],
+  "seed": 732932,
+  "replicates_per_offset": 48,
+  "off_bin_offsets": [-0.45, -0.30, -0.15, 0.15, 0.30, 0.45],
+  "conditions": [
+    {"name": "clean", "offsets": "off_bin", "snr_db": null},
+    {"name": "moderate", "offsets": "off_bin", "snr_db": 10},
+    {"name": "buried", "offsets": "off_bin", "snr_db": -15},
+    {"name": "on_grid", "offsets": [0.0], "snr_db": 10},
+    {"name": "unresolved", "offsets": [0.0], "snr_db": 30, "neighbor_offset_bins": 0.75, "neighbor_amplitude": 0.75}
+  ],
+  "primary": {
+    "condition": "moderate", "window": "hann", "metric": "MAE bins",
+    "criterion": "quadratic MAE / integer MAE <= 0.25",
+    "ratio_max": 0.25
+  },
+  "counterexample": {
+    "condition": "unresolved", "window": "hann",
+    "criterion": "At least one replicate has quadratic absolute error > integer absolute error by >= 0.10 bin",
+    "excess_min_bins": 0.10
+  },
+  "notes": [
+    "Run an unpadded whole-record real FFT. Both methods choose the same globally largest raw magnitude bin including endpoints; nearest local three log magnitudes yield the candidate fractional shift. Edge bins revert to the integer.",
+    "Use unit-peak real cosine, random uniform phases, independent white Gaussian samples with population sigma set from nominal target mean power 1/2. For each condition, offset and replicate use the same frame for both methods and windows.",
+    "Each replicate is a phase/noise block with its own independent RNG per condition, offset and replicate. Fixed equal counts per offset. Descriptive per-condition results retain gross peak-selection misses and endpoints.",
+    "The secondary counterexample tests the estimate of the unit-amplitude target in a mixture with a weaker, nearby line. It is not a two-component estimation task.",
+    "Report absolute-error mean, 95th percentile, signed mean error, gross misses (>1 bin), paired win rate, inclusive of ties in denominator and the integer bin's coherent-gain-corrected amplitude."
+  ]
+}

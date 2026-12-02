@@ -1,0 +1,7 @@
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader><fileDesc><titleStmt><title>Training sheet</title></titleStmt><publicationStmt><p>Local example.</p></publicationStmt>
+    <sourceDesc><listWit><listWit xml:id="North"><witness xml:id="A">Copy A</witness><witness xml:id="B">Copy B</witness></listWit><witness xml:id="C">Copy C</witness></listWit></sourceDesc>
+  </fileDesc><encodingDesc><variantEncoding method="parallel-segmentation" location="internal"/></encodingDesc></teiHeader>
+  <text><body><p n="1">The <app xml:id="verb"><lem>light</lem><rdg wit="#A">lamp</rdg></app>
+    <app xml:id="time"><rdgGrp><rdg wit="#North">shines</rdg><rdg wit="#B" hand="#late">shone</rdg></rdgGrp><rdg wit="#C"/></app>.</p></body></text>
+</TEI>

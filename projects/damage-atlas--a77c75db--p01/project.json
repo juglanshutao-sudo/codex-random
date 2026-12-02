@@ -1,0 +1,89 @@
+{
+  "batch_id": "20261201-a77c75db",
+  "project_id": "20261201-a77c75db-P01",
+  "slot": "P01",
+  "title": "重绘面积实验",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_sequence": 561,
+  "project_path": "projects/damage-atlas--a77c75db--p01",
+  "purpose": "渲染工程师决定何时合并失效矩形",
+  "core_mechanism": "对比逐矩形、包围盒与考虑调用成本的贪心/精确分组，以真实覆盖并集与重复绘制像素计代价",
+  "inputs_outputs": "矩形轨迹和调用代价→覆盖损耗、分组及小规模最优差距",
+  "schema_version": "1.0",
+  "name": "重绘面积实验",
+  "coordination_commit": "13ce8dd7f113e12b36bb5dc7ae630baf314104aa",
+  "status": "已完成",
+  "version": "V3",
+  "exploration": true,
+  "demand_evidence": [
+    {
+      "url": "https://doc.qt.io/qt-6/qgraphicsview.html#ViewportUpdateMode-enum",
+      "use": "Qt 记录了多块很小的变化中搜索更新区的开销，以及用一次外包框进行重绘的权衡。",
+      "checked": "2026-12-01 UTC"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/direct3ddxgi/dxgi-1-2-presentation-improvements",
+      "use": "DXGI 应用须决定并正确更新脏区以节省内存传输。",
+      "checked": "2026-12-01 UTC"
+    },
+    {
+      "url": "https://wiki.libsdl.org/SDL2/SDL_UpdateWindowSurfaceRects",
+      "use": "SDL 调用者可提交矩形数组，但后端可以扩大更新面积，因此需区分请求区域与实测成本。",
+      "checked": "2026-12-01 UTC"
+    }
+  ],
+  "references": [
+    "https://doc.qt.io/qt-6/qgraphicsview.html#ViewportUpdateMode-enum",
+    "https://learn.microsoft.com/en-us/windows/win32/direct3ddxgi/dxgi-1-2-presentation-improvements",
+    "https://wiki.libsdl.org/SDL2/SDL_UpdateWindowSurfaceRects"
+  ],
+  "reviews": [
+    {
+      "role": "问题与已有工作",
+      "reviewer": "/root/research_sources",
+      "report": "reviews/sources.md",
+      "commits": [
+        "24d3793c3affd901839f9562e5f8dbc12ca9acc5",
+        "937eae9e46e21786ac92b23424c4ff6a0dcf8802",
+        "7f59b569775e8f4417e15a20fc8e6ea02bf769e6",
+        "2fda9ab479b96b1b97dca4c03ba0ac5eeaca47dd",
+        "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9"
+      ]
+    },
+    {
+      "role": "方法与实现",
+      "reviewer": "/root/research_method",
+      "report": "reviews/method.md",
+      "commits": [
+        "24d3793c3affd901839f9562e5f8dbc12ca9acc5",
+        "2fda9ab479b96b1b97dca4c03ba0ac5eeaca47dd",
+        "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9"
+      ]
+    },
+    {
+      "role": "复现与反例",
+      "reviewer": "/root/research_reproduce",
+      "report": "reviews/reproduction.md",
+      "commits": [
+        "24d3793c3affd901839f9562e5f8dbc12ca9acc5",
+        "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9"
+      ]
+    }
+  ],
+  "evidence": [
+    "evidence/conditions.csv",
+    "evidence/summary.json",
+    "evidence/frames.json",
+    "evidence/protocol.md"
+  ],
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9",
+  "demo": "evidence/damage-atlas.png",
+  "verified_tree": "211a86f120969493fc4041cd208897fe72cc5cb6",
+  "counts_toward_demand_quota": false,
+  "review": "reviews/README.md",
+  "run": "python damage.py examples/four-pixels.json --penalty 24 --frontier",
+  "verified_result": "四点反例的贪心成本为 79，精确分组为 68。主实验只有 7/320 个条件相差至少 5%，低于预设的 32 个，主假设被反驳。",
+  "limitations": "半开整数矩形每帧至多 12 个，每个原框整体归入一组。λ 是假定的设置开销，设备耗时需另行实测。",
+  "research_conclusion": "主假设被反驳"
+}

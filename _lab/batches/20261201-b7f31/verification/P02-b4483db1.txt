@@ -1,0 +1,68 @@
+P02 source commit b82793b8c783e620a12f9d92c7fc78352f227155 tree b4483db1149534f29305be6a6977ad5f0b09d58c
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14
+$ python3 -B verify.py
+test_cli_json (test_cabinet.CollectionTests.test_cli_json) ... ok
+test_invalid_inputs (test_cabinet.CollectionTests.test_invalid_inputs) ... ok
+test_limited_horizon (test_cabinet.CollectionTests.test_limited_horizon) ... ok
+test_one_type_and_exact_target (test_cabinet.CollectionTests.test_one_type_and_exact_target) ... ok
+test_published_die_example (test_cabinet.CollectionTests.test_published_die_example) ... ok
+test_scaling_and_permutation (test_cabinet.CollectionTests.test_scaling_and_permutation) ... ok
+test_uniform_chain (test_cabinet.CollectionTests.test_uniform_chain) ... ok
+test_weighted_face_enumeration (test_cabinet.CollectionTests.test_weighted_face_enumeration) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.047s
+
+OK
+{
+  "study": "CC6-01",
+  "uniform_q90": 23,
+  "scenarios": {
+    "uniform": {
+      "q50": 13,
+      "q90": 23,
+      "q95": 27,
+      "gap_at_q90": 0,
+      "actual_at_uniform_q90": 0.9107645582651482
+    },
+    "mild": {
+      "q50": 14,
+      "q90": 24,
+      "q95": 28,
+      "gap_at_q90": 1,
+      "actual_at_uniform_q90": 0.8907524389278231
+    },
+    "one": {
+      "q50": 18,
+      "q90": 46,
+      "q95": 59,
+      "gap_at_q90": 23,
+      "actual_at_uniform_q90": 0.6566909073534358
+    },
+    "twins": {
+      "q50": 25,
+      "q90": 58,
+      "q95": 72,
+      "gap_at_q90": 35,
+      "actual_at_uniform_q90": 0.46524260418136776
+    },
+    "spike": {
+      "q50": 39,
+      "q90": 93,
+      "q95": 119,
+      "gap_at_q90": 70,
+      "actual_at_uniform_q90": 0.19521962289722541
+    }
+  },
+  "simultaneous_bound": 0.031262434181824846,
+  "max_observed": 0.01853310652657536,
+  "trials": 61440,
+  "hypotheses_supported_in_scope": {
+    "H1": true,
+    "H2": true,
+    "H3": true
+  }
+}
+Reproduced 61,440 trials and 3,015 paired CDF rows.
+
+exit 0

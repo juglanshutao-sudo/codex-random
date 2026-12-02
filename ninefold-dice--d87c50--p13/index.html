@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f38">
+  <title>Ninefold Dice · Traveling Dice Club</title>
+  <link rel="stylesheet" href="club.css">
+  <script defer src="engine.js"></script>
+  <script defer src="analysis.js"></script>
+  <script defer src="club.js"></script>
+</head>
+<body>
+<header><div class="top">
+  <a class="brand" href="#play" aria-label="Ninefold Dice Club, go to play"><span class="brand-mark" aria-hidden="true">⁙</span> Ninefold Dice Club</a>
+  <nav aria-label="Club resources"><button id="rules">Rules &amp; odds</button><button id="archive">Scorecards</button></nav>
+</div></header>
+<main>
+  <section class="mast"><div class="mast-copy"><div class="eyebrow"><i></i> The three-table tour</div><h1>Ninefold Dice<span>.</span></h1>
+  <p>Draft three dice. Read the rival. Win two of three tables to take the tour.</p></div>
+  <canvas id="hero-art" width="510" height="185" aria-hidden="true"></canvas></section>
+  <div id="replaybar" hidden></div>
+  <section id="play" tabindex="-1" aria-label="Game table"></section>
+  <div class="foot"><span id="seed-label"></span><button id="new">New tour</button></div>
+</main>
+<dialog id="dialog"><div id="dialog-content"></div><button id="close" autofocus>Close</button></dialog>
+<p class="sr" id="announce" role="status" aria-live="polite"></p>
+</body>
+</html>

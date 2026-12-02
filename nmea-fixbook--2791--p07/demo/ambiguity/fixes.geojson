@@ -1,0 +1,263 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 1,
+      "properties": {
+        "state": "ambiguous",
+        "utc": "2024-12-31T23:59:59.900000Z",
+        "gga_minus_rmc_ms": null,
+        "separation_m": null,
+        "sources": [
+          {
+            "line": 1,
+            "raw": "$GPRMC,235959.900,A,4800.000,N,00230.000,E,0,0,311224,,,A*6C",
+            "talker": "GP",
+            "kind": "RMC",
+            "clock": "235959.900",
+            "defects": [],
+            "coordinates": [
+              2.5,
+              48.0
+            ],
+            "date": "2024-12-31",
+            "status": "A",
+            "mode": "A",
+            "nav_status": ""
+          }
+        ]
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": 2,
+      "properties": {
+        "state": "ambiguous",
+        "utc": null,
+        "gga_minus_rmc_ms": null,
+        "separation_m": null,
+        "sources": [
+          {
+            "line": 2,
+            "raw": "$GPGGA,000000.050,4800.000,N,00230.000,E,1,07,1.2,42.5,M,47.0,M,,*60",
+            "talker": "GP",
+            "kind": "GGA",
+            "clock": "000000.050",
+            "defects": [],
+            "coordinates": [
+              2.5,
+              48.0
+            ],
+            "quality": 1,
+            "satellites": 7,
+            "hdop": 1.2,
+            "alt_msl_m": 42.5,
+            "geoid_m": 47.0
+          }
+        ]
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": 3,
+      "properties": {
+        "state": "ambiguous",
+        "utc": "2025-01-02T00:00:00.100000Z",
+        "gga_minus_rmc_ms": null,
+        "separation_m": null,
+        "sources": [
+          {
+            "line": 3,
+            "raw": "$GPRMC,000000.100,A,4800.000,N,00230.000,E,0,0,020125,,,A*66",
+            "talker": "GP",
+            "kind": "RMC",
+            "clock": "000000.100",
+            "defects": [],
+            "coordinates": [
+              2.5,
+              48.0
+            ],
+            "date": "2025-01-02",
+            "status": "A",
+            "mode": "A",
+            "nav_status": ""
+          }
+        ]
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": 4,
+      "properties": {
+        "state": "ambiguous",
+        "utc": null,
+        "gga_minus_rmc_ms": null,
+        "separation_m": null,
+        "sources": [
+          {
+            "line": 4,
+            "raw": "$GPGGA,120000.100,4800.000,N,00230.000,E,1,07,1.2,42.5,M,47.0,M,,*67",
+            "talker": "GP",
+            "kind": "GGA",
+            "clock": "120000.100",
+            "defects": [],
+            "coordinates": [
+              2.5,
+              48.0
+            ],
+            "quality": 1,
+            "satellites": 7,
+            "hdop": 1.2,
+            "alt_msl_m": 42.5,
+            "geoid_m": 47.0
+          }
+        ]
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": 5,
+      "properties": {
+        "state": "ambiguous",
+        "utc": "2025-01-01T12:00:00.200000Z",
+        "gga_minus_rmc_ms": null,
+        "separation_m": null,
+        "sources": [
+          {
+            "line": 5,
+            "raw": "$GPRMC,120000.200,A,4800.000,N,00230.000,E,0,0,010125,,,A*65",
+            "talker": "GP",
+            "kind": "RMC",
+            "clock": "120000.200",
+            "defects": [],
+            "coordinates": [
+              2.5,
+              48.0
+            ],
+            "date": "2025-01-01",
+            "status": "A",
+            "mode": "A",
+            "nav_status": ""
+          }
+        ]
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": 6,
+      "properties": {
+        "state": "ambiguous",
+        "utc": "2025-01-01T12:00:00Z",
+        "gga_minus_rmc_ms": null,
+        "separation_m": null,
+        "sources": [
+          {
+            "line": 6,
+            "raw": "$GPRMC,120000.000,A,4800.000,N,00230.000,E,0,0,010125,,,A*67",
+            "talker": "GP",
+            "kind": "RMC",
+            "clock": "120000.000",
+            "defects": [],
+            "coordinates": [
+              2.5,
+              48.0
+            ],
+            "date": "2025-01-01",
+            "status": "A",
+            "mode": "A",
+            "nav_status": ""
+          }
+        ]
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": 7,
+      "properties": {
+        "state": "ambiguous",
+        "utc": null,
+        "gga_minus_rmc_ms": null,
+        "separation_m": null,
+        "sources": [
+          {
+            "line": 7,
+            "raw": "$GPGGA,180000.100,4800.000,N,00230.000,E,1,07,1.2,42.5,M,47.0,M,,*6D",
+            "talker": "GP",
+            "kind": "GGA",
+            "clock": "180000.100",
+            "defects": [],
+            "coordinates": [
+              2.5,
+              48.0
+            ],
+            "quality": 1,
+            "satellites": 7,
+            "hdop": 1.2,
+            "alt_msl_m": 42.5,
+            "geoid_m": 47.0
+          }
+        ]
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": 8,
+      "properties": {
+        "state": "paired",
+        "utc": "2025-01-01T18:00:00Z",
+        "gga_minus_rmc_ms": 0.0,
+        "separation_m": 0.0,
+        "sources": [
+          {
+            "line": 8,
+            "raw": "$GPRMC,180000.000,A,4800.000,N,00230.000,E,0,0,010125,,,A*6D",
+            "talker": "GP",
+            "kind": "RMC",
+            "clock": "180000.000",
+            "defects": [],
+            "coordinates": [
+              2.5,
+              48.0
+            ],
+            "date": "2025-01-01",
+            "status": "A",
+            "mode": "A",
+            "nav_status": ""
+          },
+          {
+            "line": 9,
+            "raw": "$GPGGA,180000.000,4800.000,N,00230.000,E,1,07,1.2,42.5,M,47.0,M,,*6C",
+            "talker": "GP",
+            "kind": "GGA",
+            "clock": "180000.000",
+            "defects": [],
+            "coordinates": [
+              2.5,
+              48.0
+            ],
+            "quality": 1,
+            "satellites": 7,
+            "hdop": 1.2,
+            "alt_msl_m": 42.5,
+            "geoid_m": 47.0
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.5,
+          48.0
+        ]
+      }
+    }
+  ]
+}

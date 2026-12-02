@@ -1,0 +1,35 @@
+{
+  "batch_id": "20261202-a9f31e",
+  "project_id": "20261202-a9f31e-P08",
+  "slot": "P08",
+  "project_path": "score-tie--a9f31e--p08",
+  "category": "C",
+  "purpose": "瑞士制棋赛记分员：复核同分选手排名和对手分贡献",
+  "main_user_action": "复核同分选手排名和对手分贡献",
+  "core_mechanism": "根据实际对局和结果重算 Buchholz、Sonneborn-Berger 和逐局贡献",
+  "inputs_outputs": "对局表→排名、同分组、可追溯明细",
+  "claim_event_id": "20261202-a9f31e-P08-1",
+  "claim_sequence": 200,
+  "title": "Score Tie · 瑞士制同分复核",
+  "owner_task": "/root/p08",
+  "status": "完成",
+  "version": "V3",
+  "coordination_commit": "c2774e3c3628ae9d1398e23b61cb61213a52bbd9",
+  "v1_commit": "ed733205ce4ef03a018a61d8c4d19ffa3aa44d1f",
+  "research": false,
+  "demand": true,
+  "release_candidate": "9c5bb00c2676966d70d2e1f9e314c6e827145cba",
+  "run": "python3 score_tie.py examples/sepadu.csv --rounds 3 --order BH --compare examples/sepadu-published.csv",
+  "demo": "evidence/v3-published-check.txt",
+  "iteration_record": "evidence/v3-reconciliation.md",
+  "review": "docs/review.md",
+  "review_tasks": [
+    "/root/p16"
+  ],
+  "verified_files": {
+    "score_tie.py": "6c308544a5a74b8f9c50d3c4a1825d58afb5a49b6d89a76be65a97f53ca4181d",
+    "evidence/v3-published-check.txt": "53d7e6144618aa87a721d61b8025f8bdb12e40d38fcc04541ddb2f4c7d459b22",
+    "examples/sepadu.csv": "9b030f3e4ea3ad8f141a16ba66f0e3811c02f345bebc771dec75109870218ebe"
+  },
+  "demand_evidence": "evidence/proposal.md"
+}

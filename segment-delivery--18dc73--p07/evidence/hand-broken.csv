@@ -1,0 +1,7 @@
+kind,image_id,file_name,segment_id,category_id,issues,declared_area,pixel_area,declared_bbox,pixel_bbox,witness_x,witness_y,detail
+void,10,10.png,0,,declared_void,,8,,"[0,0,4,3]",0,0,
+segment,10,10.png,222,1,json_only,1,,"[3,2,1,1]",,,,
+segment,10,10.png,257,99,unknown_category|area_mismatch|bbox_mismatch,2,3,"[1,0,1,2]","[1,0,2,2]",1,0,
+segment,10,10.png,65537,,png_only,,1,,"[3,2,1,1]",3,2,
+void,11,11.png,0,,,,1,,"[1,0,1,1]",1,0,
+segment,11,11.png,65537,1,,1,1,"[0,0,1,1]","[0,0,1,1]",0,0,

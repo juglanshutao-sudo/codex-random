@@ -1,0 +1,63 @@
+✔ Memphis §2.8 seven printed values and three independently read diameters (31.596501ms)
+✔ Memphis Table 2 bottom fraction and independently reported passing (1.255039ms)
+✔ exact thresholds, both censored tails and nonunique inverse (20.311178ms)
+✔ mass gain and loss on inclusive checkbox boundary, no normalization of QA (1.638233ms)
+✔ invalid inputs never generate a report; single sieve supported (1.224997ms)
+✔ file round trip reanalyses input, ignores stale conclusions (2.351873ms)
+✔ all committed reports reproduce directly from current implementation (5.539461ms)
+✔ V2 accepts earlier oversized exports, normalizes digits and preserves foreign metadata (209.758791ms)
+✔ 128 weighed sieves with near-budget UTF-8 extensions survive edits and a full round trip (38.078466ms)
+✔ V3 exact tare arithmetic, rejection of negative or conflicting measurements (1.24579ms)
+✖ V3.1 top-level metadata round trips independently of the regenerated report fields (1.616876ms)
+✖ V3.1 report-level and input-level metadata share the 1 MiB cap (4.514587ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 10
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 344.562489
+
+✖ failing tests:
+
+test at tests/model.cjs:85:1
+✖ V3.1 top-level metadata round trips independently of the regenerated report fields (1.616876ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'LAB-712'
+  
+      at TestContext.<anonymous> (/workspace/lab-a93e6c/sieve-passport--a93e6c--p07/tests/model.cjs:93:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'LAB-712',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/model.cjs:107:1
+✖ V3.1 report-level and input-level metadata share the 1 MiB cap (4.514587ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (/workspace/lab-a93e6c/sieve-passport--a93e6c--p07/tests/model.cjs:109:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /1 MiB/,
+    operator: 'throws',
+    diff: 'simple'
+  }

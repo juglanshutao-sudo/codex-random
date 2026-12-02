@@ -1,0 +1,34 @@
+Python 3.12.14
+
+$ python3 citation_hop.py samples/manuscript.json samples/library.json samples/merge.json
+5 citation occurrences | 3 distinct bibliography IDs | 1 missing | 1 duplicate | 1 unused
+MISSING "harbor-2024"
+  samples/manuscript.json#/blocks/1/c/12/c/0/1/citationId (body)
+  samples/manuscript.json#/blocks/3/c/9/c/0/c/6/c/0/0/citationId (body)
+DUPLICATES "transect-2018"
+  samples/library.json#/0/id
+  samples/merge.json#/0/id
+UNUSED "archived-dune"
+  samples/library.json#/2/id
+exit 1
+
+$ python3 citation_hop.py samples/manuscript.json samples/reconciled.json --strict-unused
+5 citation occurrences | 3 distinct bibliography IDs | 0 missing | 0 duplicate | 0 unused
+exit 0
+
+$ python3 -B -m unittest discover -s tests -v
+test_cli_exit_and_no_clobber (test_audit.ManuscriptTest.test_cli_exit_and_no_clobber) ... ok
+test_fresh_pandoc_ast (test_audit.ManuscriptTest.test_fresh_pandoc_ast) ... ok
+test_integer_ids_case_and_invalid_values (test_audit.ManuscriptTest.test_integer_ids_case_and_invalid_values) ... ok
+test_invalid_input_outputs_nothing (test_audit.ManuscriptTest.test_invalid_input_outputs_nothing) ... ok
+test_malformed_document_rejected (test_audit.ManuscriptTest.test_malformed_document_rejected) ... ok
+test_metadata_key_escaping_and_occurrences_inside_affixes (test_audit.ManuscriptTest.test_metadata_key_escaping_and_occurrences_inside_affixes) ... ok
+test_metastr_and_code_do_not_activate_wildcard (test_audit.ManuscriptTest.test_metastr_and_code_do_not_activate_wildcard) ... ok
+test_sample_occurrences_and_definitions_resolve (test_audit.ManuscriptTest.test_sample_occurrences_and_definitions_resolve) ... ok
+test_wildcard_scoped_to_nocite_and_still_checks_explicit_keys (test_audit.ManuscriptTest.test_wildcard_scoped_to_nocite_and_still_checks_explicit_keys) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.321s
+
+OK
+exit 0

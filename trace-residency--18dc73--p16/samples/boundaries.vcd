@@ -1,0 +1,43 @@
+$timescale 10 ps $end
+$scope module chip $end
+$var wire 1 ! flag $end
+$var wire 3 " bus [2:0] $end
+$var wire 1 # late $end
+$scope module tap $end
+$var wire 1 ! mirrored $end
+$var wire 3 " pins [0:2] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+0!
+b1 "
+$end
+#3
+1!
+#4
+x!
+#4
+0! 1!
+#5
+bX1 "
+#6
+z!
+1#
+#7
+$dumpoff
+x!
+bx "
+x#
+$end
+#8
+$dumpon
+0!
+bz "
+$end
+#9
+1!
+#10
+x!
+#11

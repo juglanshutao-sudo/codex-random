@@ -1,0 +1,5 @@
+# Specialize the same composition function twice.
+let compose = fun f -> fun g -> fun x -> f (g x) in
+let addTwo = compose succ succ in
+let unchangedBool = compose not not in
+(addTwo 40, unchangedBool false)

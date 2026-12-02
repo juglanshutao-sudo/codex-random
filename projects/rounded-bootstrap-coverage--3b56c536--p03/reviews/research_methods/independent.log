@@ -1,0 +1,7 @@
+raw theoretical covered probability 0.95112611
+shifted latent theoretical covered probability 0.08113199
+shifted rounded theoretical covered probability 0.99999997
+raw/rounded paired hit categories {(0, 0): 36, (0, 1): 16, (1, 0): 883, (1, 1): 65} loss 0.867 SE 0.012143
+raw sign 0 1 coverage 1.0 collapse 0.0 first record [('lo', '-1.351188508088634'), ('hi', '0.6667801775581687'), ('latent_median', '0.0'), ('covers_latent', '1')]
+raw sign .1 1e-20 coverage 0.0 collapse 1.0 first record [('lo', '0.1'), ('hi', '0.1'), ('latent_median', '0.1'), ('covers_latent', '0')]
+bad sample size 2 study.py: error: each sample size must be odd and between 7 and 201

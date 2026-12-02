@@ -1,0 +1,20 @@
+Auto MPG · city-cycle MPG · seed 554
+Fit 185   calibration 62   nominal 90.0%   rank 57   half-width 4.551 MPG
+sample         raw hits / n    raw %    MAE   baseline   served hits/n (coverage)   abstained   unknown
+historical        60 / 62     96.8%    1.60    5.66     60/62 (96.8%)   0   0
+  1970             6 / 6     100.0%    1.24    6.03     6/6 (100.0%)   0   0
+  1971             5 / 6      83.3%    2.06    7.73     5/6 (83.3%)   0   0
+  1972             6 / 6     100.0%    1.07    6.77     6/6 (100.0%)   0   0
+  1973             7 / 7     100.0%    1.82    6.77     7/7 (100.0%)   0   0
+  1974             2 / 2     100.0%    2.50   10.70     2/2 (100.0%)   0   0
+  1975             7 / 8      87.5%    2.42    4.33     7/8 (87.5%)   0   0
+  1976             7 / 7     100.0%    1.34    4.41     7/7 (100.0%)   0   0
+  1977             8 / 8     100.0%    0.88    5.01     8/8 (100.0%)   0   0
+  1978             4 / 4     100.0%    0.84    3.08     4/4 (100.0%)   0   0
+  1979             8 / 8     100.0%    2.03    5.14     8/8 (100.0%)   0   0
+future            57 / 89     64.0%    4.13   11.23     57/89 (64.0%)   0   0
+  1980            14 / 29     48.3%    6.13   13.01     14/29 (48.3%)   0   0
+  1981            20 / 29     69.0%    2.90    9.80     20/29 (69.0%)   0   0
+  1982            23 / 31     74.2%    3.42   10.91     23/31 (74.2%)   0   0
+Raw includes every held-out record. Served conditions on an emitted interval; unknown marks legacy records without support data.
+The historical test is from 1970–79. Future years 1980+ stress transfer; their coverage is empirical.

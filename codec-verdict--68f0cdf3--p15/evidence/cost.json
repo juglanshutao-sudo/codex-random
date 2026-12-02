@@ -1,0 +1,20 @@
+{
+  "python": "3.12.14",
+  "machine": "x86_64",
+  "system": "Linux",
+  "artifact_bytes": 246097,
+  "operations": {
+    "train_in_memory": {
+      "seconds": 0.1311,
+      "max_rss_platform_units": 18080
+    },
+    "inspect": {
+      "seconds": 0.0784,
+      "max_rss_platform_units": 21224
+    },
+    "holdout": {
+      "seconds": 0.2383,
+      "max_rss_platform_units": 24576
+    }
+  }
+}

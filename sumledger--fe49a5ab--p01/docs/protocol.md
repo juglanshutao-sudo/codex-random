@@ -1,0 +1,13 @@
+# Fixed protocol before the sweep
+
+Audience: numerical programmers choosing a binary64 reduction for data with cancellation. Research value: a short vector can produce several answers from identical inputs in different orders. The experiment measures accuracy against exact dyadic arithmetic and sensitivity to operand order separately.
+
+**H1.** On 32 repetitions of [2^54, 1, −2^54] at scale 1, Neumaier obtains the correctly rounded sum on every registered order, and sequential addition misses on at least one. Either failure refutes H1.
+
+**H2.** On the same multiset at scale 1, a balanced adjacent-pair tree obtains strictly more correctly rounded results than sequential addition across 32 seeded shuffles. Equality or reversal refutes H2. Do not count deterministic orders in H2.
+
+**H3.** For each vector, method and order, changing the common scale by 2^−500 or 2^500 preserves its correctly-rounded yes/no result. A single mismatch refutes H3 within the registered sweep. This experiment keeps finite intermediates and normal-range nonzero operands.
+
+Use original, reversed, stable ascending absolute value, stable descending absolute value, and 32 shuffles per vector, seeds 0–31. Same ordering of operand indices for each method and scale. Five inputs: repeated sandwich above, positive mixed magnitudes [2^54,1,1] repeated 32 times, exact zero [2^54,1,−2^54,−1] repeated 24 times, a two-level cancellation witness [2^110,2^54,1,−2^110,−2^54], and the exactly representable moderate-integer control [3,−2,7,−4] repeated 24 times. Pairwise adds neighbors with an unpaired tail carried forward. Kahan and Neumaier use one binary64 correction each. Include math.fsum as a measured external comparator. Oracle sums each input's exact binary64 rational value, then rounds the exact total once. Report exact absolute forward error and condition number (sum of magnitudes over absolute total), correctness of rounding, and number of different numeric outputs across orders. The power-of-two scales repeat arithmetic structure; do not pool them as independent replicates. Scope is finite, deterministic scalar binary64, these sequences and orders, and round-to-nearest ties-to-even. We make no runtime or universal ranking claim.
+
+Acceptance: runnable standard-library CLI, raw per-order evidence, exact-oracle and adversarial tests, fixed-source comparison, report of all three hypotheses even if refuted, and reproduction from a clean directory. Main uncertainties are whether grouping helps on these shuffles and whether a single correction survives two scales of cancellation. Owner P01, batch 20261201-fe49a5ab.

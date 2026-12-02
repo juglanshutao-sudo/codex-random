@@ -1,0 +1,47 @@
+{
+  "rows": 5760,
+  "independent_clouds": 1440,
+  "decisions": [
+    {
+      "hypothesis": "H1",
+      "decision": "30\u00b0 K\u00e5sa median signed error < \u22120.20",
+      "left": -0.42355200289515343,
+      "right": -0.2,
+      "measured_difference": -0.22355200289515342,
+      "supported": true
+    },
+    {
+      "hypothesis": "H2",
+      "decision": "60\u00b0 geometric median absolute error < K\u00e5sa",
+      "left": 0.021445735582805492,
+      "right": 0.04994864091399476,
+      "measured_difference": -0.028502905331189266,
+      "supported": true
+    },
+    {
+      "hypothesis": "H3",
+      "decision": "10\u00b0 geometric q95 absolute error > K\u00e5sa",
+      "left": 32.57511490327518,
+      "right": 0.9482032776889363,
+      "measured_difference": 31.626911625586242,
+      "supported": true
+    }
+  ],
+  "failures": 0,
+  "translation": {
+    "kasa": {
+      "pairs": 1440,
+      "finite_pairs": 1440,
+      "status_mismatches": 0,
+      "p95_radius_difference": 1.8022796588468282e-08,
+      "max_radius_difference": 1.5300218947356115e-07
+    },
+    "geometric": {
+      "pairs": 1440,
+      "finite_pairs": 1440,
+      "status_mismatches": 0,
+      "p95_radius_difference": 9.205716289262256e-08,
+      "max_radius_difference": 2475.3548476903197
+    }
+  }
+}

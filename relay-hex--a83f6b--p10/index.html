@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173332">
+<link rel="icon" href="data:,"><title>Relay Hex — connection game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header class="mast">
+<div class="identity"><svg class="brand" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 45 26 14h12L20 45zm22 6 18-31h12L42 51z" fill="currentColor"/><path d="M14 43h28" stroke="currentColor" stroke-width="8"/></svg><h1>Relay <i>Hex</i></h1></div>
+<nav aria-label="Match tools"><button id="rules" class="text-button">How to play</button><button id="new" class="primary"><span aria-hidden="true">＋</span> New match</button></nav>
+</header>
+<p class="intro">A game of connections. Link your two matching edges with a chain of relays.</p>
+<div class="layout">
+<section class="instrument" aria-labelledby="table-heading">
+<div class="face-head"><div class="table-name"><h2 id="table-heading">Switchboard</h2><span>7 × 7</span></div><span class="indicator" id="phase"></span></div>
+<div class="board-view"><svg id="board" viewBox="-46 -46 493 334" role="group" aria-label="Hex board, seven rows and seven columns. Arrow keys move focus, Enter places a relay."></svg></div>
+<div class="face-foot"><span><i class="line copper"></i> Copper <b>top / bottom</b></span><span><i class="line mint"></i> Mint <b>left / right</b></span></div>
+</section>
+<aside aria-label="Match controls">
+<div class="status-pane">
+<div class="eyebrow"><span class="live-dot"></span><span id="mode"></span></div>
+<h2 id="status" aria-live="polite"></h2><p id="instruction"></p>
+<button id="swap" hidden>Exchange sides <span aria-hidden="true">⇄</span></button>
+<div class="players"><div><i class="disc copper"></i><span>Copper</span><strong id="seat1"></strong></div><div><i class="disc mint"></i><span>Mint</span><strong id="seat2"></strong></div></div>
+</div>
+<section class="log"><header><h2>Move record</h2><span id="log-count"></span></header><ol id="moves"></ol><p id="no-moves">The opening move starts the record.</p></section>
+</aside>
+</div>
+<section class="playback" aria-label="Replay">
+<div class="replay-title"><h2>Replay</h2><output id="at"></output></div>
+<button id="prev" class="step" aria-label="Previous turn">‹</button><input id="scrub" type="range" min="0" value="0" aria-label="Replay turn"><button id="next" class="step" aria-label="Next turn">›</button><button id="live" class="return">Latest</button>
+</section>
+<footer><button id="save">Export record</button><button id="open">Open record</button><button id="example">Example match</button><input type="file" id="upload" accept=".json,application/json" hidden><span role="status" id="notice"></span></footer>
+</main>
+<dialog id="new-dialog"><form method="dialog"><h2>New match</h2><p>The new match replaces the table. Export the current record to keep a copy.</p><fieldset><legend>Choose the seats</legend><label><input type="radio" name="format" value="solo-first" checked> You open <small>Against the computer</small></label><label><input type="radio" name="format" value="solo-second"> Computer opens <small>You get the swap decision</small></label><label><input type="radio" name="format" value="local"> Two players <small>Share this device</small></label></fieldset><div class="dialog-actions"><button value="cancel">Cancel</button><button value="begin" class="primary">Start match</button></div></form></dialog>
+<dialog id="help-dialog"><form method="dialog"><h2>How to play</h2><p>Copper plays first and connects the top and bottom rails. Mint connects left and right. Each corner touches both adjoining rails.</p><p>Place one relay on an empty hex each turn. Each relay joins friendly relays on any of its six sides. The first unbroken chain between matching rails wins.</p><h3>Exchange the opening</h3><p>After the first placement, the second player may take Copper instead of placing Mint. The relay stays where it is and the original opener now plays Mint.</p><h3>Review a match</h3><p>Use Replay or select a move in the record. Latest returns to play. On a keyboard, Tab to the board, use the arrow keys to select a cell, then press Enter or Space.</p><button class="primary">Back to match</button></form></dialog>
+<dialog id="replace-dialog"><form method="dialog"><h2>Open example match?</h2><p>This replaces the current table with a finished two-player game. Export the current record to keep a copy.</p><div class="dialog-actions"><button value="cancel">Cancel</button><button value="example" class="primary">Open example</button></div></form></dialog>
+<script src="engine.js"></script><script src="match.js"></script><script src="app.js"></script>
+</body></html>

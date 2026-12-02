@@ -1,0 +1,164 @@
+Linux 6.18.64 x86_64 GNU/Linux
+Python 3.12.14
+0a4adfbb4153a2ca20b6f33bc91729edb84bf5f5
+13.0.0
+ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers
+built with gcc 14 (Debian 14.2.0-19)
+{
+  "pillow": "13.0.0",
+  "source_frames": 3,
+  "pillow_apng_frames": 2,
+  "source_ms": [
+    41,
+    62,
+    89
+  ],
+  "pillow_ms": [
+    103.0,
+    89.0
+  ],
+  "alpha_boxes": [
+    [
+      1,
+      1,
+      2,
+      2
+    ],
+    [
+      1,
+      1,
+      2,
+      2
+    ],
+    [
+      3,
+      1,
+      4,
+      2
+    ]
+  ],
+  "unique_crops": 1
+}
+{
+  "moth": {
+    "source_grid_pixels": 12288,
+    "atlas_pixels": 1846,
+    "area_reduction_percent": 84.98,
+    "duration_ms": 858,
+    "atlas_json_bytes": 2033,
+    "atlas_png_bytes": 921,
+    "frames": 8,
+    "tiles": 3,
+    "ffprobe_start_ms": [
+      0,
+      187,
+      280,
+      347,
+      428,
+      540,
+      683,
+      754
+    ]
+  },
+  "adversarial": {
+    "input_frames": 5,
+    "unique_tiles": 2,
+    "revised_unique_tiles": 3,
+    "exact_delays": [
+      41,
+      62,
+      89,
+      13,
+      65535
+    ],
+    "hidden_rgb_roundtrip": true,
+    "corrupt_offset_rejected": true,
+    "edit_ms": 107
+  },
+  "all_empty": "one-frame APNG, 1 ms, 1 × 1 empty atlas"
+}
+$ quilt.py new edit in0.png in1.png in2.png in3.png --ms 260 => 0 
+$ quilt.py build edit/quilt.json bundle --max-side 3 => 0 4 frames, 1 tiles, 3 × 3 atlas, 66112 ms
+$ quilt.py check bundle --source edit/quilt.json => 0 Verified 4 RGBA frames and delays against source, atlas and APNG.
+APNG fcTL exact ms [1, 65, 511, 65535] one tile [[1, 1, 1, 1]] offsets [[2, 4], [2, 4], [11, 0], [0, 0]]
+$ quilt.py restore bundle again => 0 
+all 4 reopened RGBA byte strings match incl. hidden RGB; source and preview inaccessible
+$ quilt.py build again/quilt.json bad-fit --max-side 2 => 1 quilt: tile plus gutter exceeds max-side
+$ quilt.py build again/quilt.json bad-fit --max-side 6 => 0 4 frames, 2 tiles, 3 × 6 atlas, 65618 ms
+$ quilt.py check bad-fit --source again/quilt.json => 0 Verified 4 RGBA frames and delays against source, atlas and APNG.
+revision changed frame order, color and ms; new unique tile count 2
+$ quilt.py restore bundle retry => 1 quilt: tile outside canvas
+$ quilt.py restore bundle retry => 0 
+$ quilt.py new one in0.png --ms 1001 => 0 
+$ quilt.py build one/quilt.json onebundle => 0 1 frames, 1 tiles, 3 × 3 atlas, 1001 ms
+$ quilt.py check onebundle --source one/quilt.json => 1 quilt: APNG frame 1: duration mismatch
+fcTL exact delay ms [Fraction(1001, 1)] Pillow ms 1000.9999999999999
+float duration false negatives 1472 of 65535; first 10 [1001, 1003, 1005, 1007, 1009, 1011, 1013, 1015, 1017, 1019]
+Independent P11 observations reproduced.
+
+--- Independent review script; place beside the extracted project directory ---
+import json, struct, subprocess, shutil, sys, tempfile, zlib
+from fractions import Fraction
+from pathlib import Path
+from PIL import Image
+root=Path(__file__).parent
+app=root/'sprite-quilt--a93e6c--p11'/'quilt.py'
+def command(wd,*args,code=0):
+    cmd=[sys.executable,'-B',str(app),*map(str,args)]
+    r=subprocess.run(cmd,cwd=wd,capture_output=True,text=True)
+    print('$ quilt.py',*args,'=>',r.returncode,(r.stdout+r.stderr).strip())
+    assert r.returncode==code
+def meta(f): return json.loads(f.read_text())
+def save(f,data): f.write_text(json.dumps(data,ensure_ascii=False))
+def delays(f):
+    data=f.read_bytes(); i=8; out=[]
+    while i<len(data):
+        n,=struct.unpack('>I',data[i:i+4]); kind=data[i+4:i+8]; body=data[i+8:i+8+n]
+        assert zlib.crc32(kind+body)==int.from_bytes(data[i+8+n:i+12+n])
+        if kind==b'fcTL': out.append(Fraction(*struct.unpack_from('>HH',body,20))*1000)
+        i+=n+12
+    return out
+with tempfile.TemporaryDirectory() as work:
+    wd=Path(work)
+    a=Image.new('RGBA',(13,7)); a.putpixel((2,4),(223,41,89,1)); a.putpixel((0,0),(4,13,64,0))
+    b=Image.new('RGBA',(13,7)); b.putpixel((11,0),(223,41,89,1)); b.putpixel((6,5),(55,44,33,0))
+    blank=Image.new('RGBA',(13,7)); blank.putpixel((12,6),(18,37,56,0))
+    initial=[a,a,b,blank]
+    for i,f in enumerate(initial): f.save(wd/f'in{i}.png')
+    command(wd,'new','edit',*[f'in{i}.png' for i in range(4)],'--ms','260')
+    m=meta(wd/'edit/quilt.json')
+    ms=[1,65,511,65535]; names=['灯','灯','shift','blank']
+    for row,delay,name in zip(m['frames'],ms,names): row.update(ms=delay,name=name)
+    save(wd/'edit/quilt.json',m)
+    command(wd,'build','edit/quilt.json','bundle','--max-side',3)
+    command(wd,'check','bundle','--source','edit/quilt.json')
+    v=meta(wd/'bundle/atlas.json')
+    assert v['tiles']==[[1,1,1,1]] and v['sheet']==[3,3]
+    assert [(f['tile'],f['offset']) for f in v['frames']]==[(0,[2,4]),(0,[2,4]),(0,[11,0]),(None,[0,0])]
+    assert delays(wd/'bundle/preview.png')==ms
+    print('APNG fcTL exact ms',ms,'one tile',v['tiles'],'offsets',[f['offset'] for f in v['frames']])
+    (wd/'bundle/preview.png').unlink(); (wd/'edit').rename(wd/'retired')
+    command(wd,'restore','bundle','again')
+    fr=meta(wd/'again/quilt.json')['frames']
+    assert [(f['name'],f['ms']) for f in fr]==list(zip(names,ms))
+    for orig,f in zip(initial,fr): assert Image.open(wd/'again'/f['file']).convert('RGBA').tobytes()==orig.tobytes()
+    print('all 4 reopened RGBA byte strings match incl. hidden RGB; source and preview inaccessible')
+    img=Image.open(wd/'again'/fr[2]['file']).convert('RGBA'); img.putpixel((11,0),(31,122,227,255)); img.save(wd/'again'/fr[2]['file'])
+    fr[2]['ms']=17; q=meta(wd/'again/quilt.json'); q['frames']=[fr[3],fr[2],fr[1],fr[0]]; save(wd/'again/quilt.json',q)
+    command(wd,'build','again/quilt.json','bad-fit','--max-side','2',code=1)
+    assert not (wd/'bad-fit').exists()
+    command(wd,'build','again/quilt.json','bad-fit','--max-side','6')
+    command(wd,'check','bad-fit','--source','again/quilt.json')
+    assert delays(wd/'bad-fit/preview.png')==[65535,17,65,1]
+    assert len(meta(wd/'bad-fit/atlas.json')['tiles'])==2
+    print('revision changed frame order, color and ms; new unique tile count 2')
+    broken=meta(wd/'bundle/atlas.json'); broken['frames'][0]['offset']=[13,0]; save(wd/'bundle/atlas.json',broken)
+    command(wd,'restore','bundle','retry',code=1); assert not (wd/'retry').exists()
+    save(wd/'bundle/atlas.json',v); command(wd,'restore','bundle','retry')
+    command(wd,'new','one','in0.png','--ms','1001')
+    command(wd,'build','one/quilt.json','onebundle')
+    command(wd,'check','onebundle','--source','one/quilt.json',code=1)
+    print('fcTL exact delay ms',delays(wd/'onebundle/preview.png'),'Pillow ms',repr(Image.open(wd/'onebundle/preview.png').info['duration']))
+    miss=[i for i in range(1,65536) if i/1000*1000!=i]
+    print('float duration false negatives',len(miss),'of 65535; first 10',miss[:10])
+print('Independent P11 observations reproduced.')

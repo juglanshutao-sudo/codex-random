@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P09",
+  "slot": "P09",
+  "name": "Form Collision Ledger",
+  "category": "C",
+  "path": "form-collision-ledger--7e32a9--p09",
+  "purpose": "帮助 PDF 表单维护者在合并前发现同名字段，保护可录入数据",
+  "core_mechanism": "按 AcroForm 字段树归并多页控件，命名空间合并后重读检查字段与页面定位",
+  "status": "已完成",
+  "version": "V3",
+  "run": "python -B ledger.py --help",
+  "demand_evidence": [
+    "https://pypdf.readthedocs.io/en/stable/user/merging-pdfs.html"
+  ],
+  "references": [
+    "https://pdfcpu.io/form/form_list",
+    "https://pdfbox.apache.org/docs/2.0.13/javadocs/org/apache/pdfbox/pdmodel/interactive/form/PDAcroForm.html",
+    "https://www.pdflabs.com/docs/pdftk-man-page/"
+  ],
+  "evidence": [
+    "evidence/v0-red.txt",
+    "evidence/v1.txt",
+    "evidence/merge.json",
+    "evidence/v2-red.txt",
+    "evidence/v2.txt",
+    "evidence/v3-red.txt",
+    "evidence/v3.txt"
+  ],
+  "review": "REVIEW.md",
+  "verified_revision": "c7459fc"
+}

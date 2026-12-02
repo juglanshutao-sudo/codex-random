@@ -1,0 +1,20 @@
+Input  sealamp     Count denominator  15
+
+ 1. seal amp    log score -3.33666    share 53.982%
+    [0,4)  'seal'             lexical       count     2   -2.01490
+    [4,7)  'amp'              lexical       count     4   -1.32176
+
+ 2. sea lamp    log score -3.62434    share 40.486%
+    [0,3)  'sea'              lexical       count     3   -1.60944
+    [3,7)  'lamp'             lexical       count     2   -2.01490
+
+Remaining model share  5.532%
+Shares normalize over every legal split under this unigram model. Human correctness is uncalibrated.
+
+  offset   cut share   entropy (bits)
+       1     0.068%    0.0081
+       2     0.068%    0.0081
+       3    45.958%    0.9953
+       4    59.454%    0.9741
+       5     0.066%    0.0079
+       6     0.066%    0.0079

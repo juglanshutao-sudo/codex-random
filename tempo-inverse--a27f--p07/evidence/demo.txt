@@ -1,0 +1,16 @@
+PPQN 480   end tick 1440   duration 1583333 us
+Tempo changes
+tick	start_us	us_per_quarter	source
+0	0	500000	SMF default
+480	500000	750000	track 0 event 0 byte 24
+960	1250000	333333	track 0 event 1 byte 32
+
+Tick to time
+tick	quarter_notes	time_us	segment_tick
+480	1	500000	480
+960	2	1250000	960
+
+Time to tick (nearest)
+requested_us	exact_tick	tick	quarter_notes	actual_us	residual_us	requested_segment_tick	rounded_segment_tick
+499900	59988/125	480	1	500000	100	0	480
+1250347	106722080/111111	960	2	1250000	-347	960	960

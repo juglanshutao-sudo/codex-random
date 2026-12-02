@@ -1,0 +1,135 @@
+{
+  "schema": "glaze-balance/1",
+  "source_sha256": "0f0848b9a7623474fd03e75b0c204abfab3e24da400736f6fdd2582b96a7656e",
+  "results": [
+    {
+      "recipe": "textbook",
+      "flux_oxides": [
+        "BaO",
+        "CaO",
+        "K2O",
+        "Li2O",
+        "MgO",
+        "Na2O",
+        "SrO",
+        "ZnO"
+      ],
+      "flux_mol": 0.2722719319724651,
+      "batch_g": 100.0,
+      "oxide_g": 90.01,
+      "loi_g": 10.03,
+      "residual_g": -0.03999999999999915,
+      "oxides": {
+        "Al2O3": {
+          "g": 11.34,
+          "g_per_mol": 101.961,
+          "mol": 0.11121899549827875,
+          "umf": 0.40848498298211056,
+          "known_oxide_wt_pct": 12.598600155538273
+        },
+        "CaO": {
+          "g": 11.22,
+          "g_per_mol": 56.077,
+          "mol": 0.20008203006580239,
+          "umf": 0.7348610215394392,
+          "known_oxide_wt_pct": 12.465281635373847
+        },
+        "K2O": {
+          "g": 6.8,
+          "g_per_mol": 94.196,
+          "mol": 0.0721899019066627,
+          "umf": 0.26513897846056084,
+          "known_oxide_wt_pct": 7.5547161426508165
+        },
+        "SiO2": {
+          "g": 60.650000000000006,
+          "g_per_mol": 60.084,
+          "mol": 1.0094201451301512,
+          "umf": 3.7073970049627962,
+          "known_oxide_wt_pct": 67.38140206643708
+        }
+      },
+      "materials": {
+        "Potash": {
+          "input_g": 40,
+          "source": "https://help.glazy.org/concepts/analyses textbook illustrative analysis",
+          "basis": "dry",
+          "closure_basis_pct": 100.1,
+          "loi_g": 0.0,
+          "oxide_g": 40.04,
+          "residual_g": -0.03999999999999915,
+          "contributions": {
+            "SiO2": {
+              "g": 25.92,
+              "mol": 0.4313960455362493,
+              "umf": 1.5844308387244135
+            },
+            "Al2O3": {
+              "g": 7.32,
+              "mol": 0.07179215582428576,
+              "umf": 0.2636781371630555
+            },
+            "K2O": {
+              "g": 6.8,
+              "mol": 0.0721899019066627,
+              "umf": 0.26513897846056084
+            }
+          }
+        },
+        "Silica": {
+          "input_g": 30,
+          "source": "https://help.glazy.org/concepts/analyses textbook idealized analysis",
+          "basis": "dry",
+          "closure_basis_pct": 100.0,
+          "loi_g": 0.0,
+          "oxide_g": 30.0,
+          "residual_g": 0.0,
+          "contributions": {
+            "SiO2": {
+              "g": 30.0,
+              "mol": 0.49930097862991807,
+              "umf": 1.833831989264367
+            }
+          }
+        },
+        "Whiting": {
+          "input_g": 20,
+          "source": "https://help.glazy.org/concepts/analyses textbook idealized analysis",
+          "basis": "dry",
+          "closure_basis_pct": 100.0,
+          "loi_g": 8.78,
+          "oxide_g": 11.22,
+          "residual_g": 0.0,
+          "contributions": {
+            "CaO": {
+              "g": 11.22,
+              "mol": 0.20008203006580239,
+              "umf": 0.7348610215394392
+            }
+          }
+        },
+        "Kaolin": {
+          "input_g": 10,
+          "source": "https://help.glazy.org/concepts/analyses textbook illustrative analysis",
+          "basis": "dry",
+          "closure_basis_pct": 100.0,
+          "loi_g": 1.25,
+          "oxide_g": 8.75,
+          "residual_g": 0.0,
+          "contributions": {
+            "SiO2": {
+              "g": 4.73,
+              "mol": 0.07872312096398376,
+              "umf": 0.2891341769740153
+            },
+            "Al2O3": {
+              "g": 4.02,
+              "mol": 0.03942683967399299,
+              "umf": 0.14480684581905504
+            }
+          }
+        }
+      }
+    }
+  ]
+}

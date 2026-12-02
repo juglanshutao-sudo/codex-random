@@ -1,0 +1,9 @@
+All four default result files match the recorded bytes.
+open bfs trees 60 median p95 15.0 largest edge trip 19
+open wilson trees 60 median p95 19.0 largest edge trip 43
+perforated bfs trees 60 median p95 15.0 largest edge trip 25
+perforated wilson trees 60 median p95 19.0 largest edge trip 47
+['case                    Wilson median p95    BFS median p95', 'ladder                                3                 3']
+Independently verified ladder routes 78000 Wilson frequency by exact tree [195, 215, 185, 213, 186, 209, 202, 237, 202, 193, 204, 211, 174, 200, 174]
+Pearson diagnostic over 15 equiprobable outcomes 19.18
+Disconnected ladder error: ladder is disconnected; component sizes [2, 2]

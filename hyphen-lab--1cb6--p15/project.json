@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-1cb6b284-P15",
+  "batch_id": "20261201-1cb6b284",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "project_path": "hyphen-lab--1cb6--p15",
+  "category": "E",
+  "claim_sequence": 191,
+  "purpose": "排印语料维护者",
+  "main_user_action": "用标注断词样本训练模型并逐词检查边界",
+  "inputs_outputs": "标注词表→可重开模型、候选断点、误差审计",
+  "distinct_from_related_projects": [
+    "同期 OCR 融合与文档排名解决识别和检索，本题预测排版断点"
+  ],
+  "core_mechanism": "从有监督断点学习字符上下文的平均感知机，按词切分留出数据和错误归因，对未见词预测断点",
+  "title": "断词工坊",
+  "name": "断词工坊",
+  "version": "V3",
+  "outcome": "用 1,753 个真实排版例外词训练和验证断词模型，可追查特征、纠正标注并在版面宽度内选择断点。",
+  "demo": "evidence/workflow.txt",
+  "run": "python hyphen_lab.py predict proofreader --explain",
+  "exploration": false,
+  "demand_counted": true,
+  "status": "已完成研发与独立复验",
+  "review": "review/README.md",
+  "verification": "review/verification.txt",
+  "independent_reviewers": [
+    "/root/p16"
+  ],
+  "verified_code_commit": "41e206e2651631370a406144bb868de2c7e276f4",
+  "coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "references": [
+    "https://ctan.org/pkg/hyphenex",
+    "https://www.tug.org/docs/liang/liang-thesis.pdf",
+    "https://pyphen.org/"
+  ],
+  "demand_evidence": [
+    "https://ctan.org/pkg/hyphenex",
+    "https://pyphen.org/"
+  ],
+  "technology": "Python、离线平均感知机",
+  "keywords": [
+    "E",
+    "用标注断词样本训练模型并逐词检查边界"
+  ],
+  "evidence": [
+    "evidence/workflow.txt",
+    "review/verification.txt",
+    "review/README.md"
+  ]
+}

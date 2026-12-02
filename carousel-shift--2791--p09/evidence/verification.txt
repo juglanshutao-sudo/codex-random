@@ -1,0 +1,24 @@
+[0] [(5, 5, 5)] {'minimum': 3, 'route': 'OTI', 'expanded': 6}
+[0, None, 3] [(4, 5, 10)] {'minimum': 5, 'route': 'OOITI', 'expanded': 14}
+[0, None, 3] [(5, 5, 11), (2, 2, 14)] {'minimum': 5, 'route': 'OITTI', 'expanded': 20}
+[0] [(4, 5, 2)] {'minimum': None, 'route': None, 'expanded': 3}
+✔ first route and inclusive deadline (2.007751ms)
+✔ invalid transfer and invalid replay are atomic (1.440333ms)
+✔ replay envelope binds revision, level and accepted actions (0.593585ms)
+✔ two cargoes cannot enter the same inner slot (0.405108ms)
+✔ all chapters fit budget and each returned path ends exactly on a win (451.800712ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 486.020246
+01 node optimum 3 OTI reference OTI frontier expansions 6
+02 node optimum 6 OOIITI reference OOIITI frontier expansions 20
+03 node optimum 7 OOOOOTI reference OOOOOTI frontier expansions 27
+04 node optimum 8 TOOIIITI reference TOOIIITI frontier expansions 133
+05 node optimum 9 IITOIITII reference IITOIITII frontier expansions 165
+06 node optimum 11 OOTWTOIITII reference OOTWTOIITII frontier expansions 606
+Browser 156.0.8078.79

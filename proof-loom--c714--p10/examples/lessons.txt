@@ -1,0 +1,15 @@
+Verified proof · 5 nodes
+Step 1.1.1   (p -> q), p ⊢ q
+impL on (p -> q)
+Use the assumed implication in two premises. First establish its antecedent among the possible conclusions. Then assume its consequent and recover the original conclusions.
+  premise 1.1.1.1   p ⊢ p, q
+  premise 1.1.1.2   p, q ⊢ q
+Verified countermodel · formula is false · 2 variables
+Assignment   p=false, q=true
+  1.1.1.1   p = false   (from assignment)
+  1.1.1.2   q = true   (from assignment)
+  1.1.1     (p -> q) = true   (implication is false exactly when its antecedent is true and consequent false)
+  1.1.2     q = true   (from assignment)
+  1.1       ((p -> q) & q) = true   (conjunction requires both operands to be true)
+  1.2       p = false   (from assignment)
+  1         (((p -> q) & q) -> p) = false   (implication is false exactly when its antecedent is true and consequent false)

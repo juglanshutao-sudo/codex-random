@@ -1,0 +1,42 @@
+{
+  "batch_id": "20261202-a9f31e",
+  "project_id": "20261202-a9f31e-P07",
+  "slot": "P07",
+  "project_path": "variant-folio--a9f31e--p07",
+  "category": "C",
+  "purpose": "数字校勘编辑：选择手稿见证并读回其异文、定位缺失的见证",
+  "main_user_action": "选择手稿见证并读回其异文、定位缺失的见证",
+  "core_mechanism": "解释 TEI critical apparatus 的 lemma/reading/witness 列表，构建多见证并列文本",
+  "inputs_outputs": "TEI XML→重建读本、异文表和出处",
+  "claim_event_id": "20261202-a9f31e-P07-1",
+  "claim_sequence": 199,
+  "title": "Variant Folio · 见证读本与校勘表",
+  "owner_task": "/root/p07",
+  "status": "完成",
+  "version": "V3",
+  "research": false,
+  "demand": true,
+  "demand_evidence": "evidence/sources.md",
+  "run": "python3 variant_folio.py compare examples/chaucer.xml La Hg",
+  "demo": "evidence/chaucer-comparison.json",
+  "iteration_record": "evidence/iterations.md",
+  "review_tasks": [
+    "/root/p06"
+  ],
+  "keywords": [
+    "TEI",
+    "critical apparatus",
+    "witness",
+    "textual criticism"
+  ],
+  "v1_commit": "d6d8ee8a096aa726063012366eb30ae245c978fc",
+  "coordination_commit": "c2774e3c3628ae9d1398e23b61cb61213a52bbd9",
+  "release_candidate": "e4e50f18118f09867fb8bcdf259347ff7bc95f5c",
+  "review": "docs/review.md",
+  "verified_files": {
+    "variant_folio.py": "28b4048beed48104561bc20c84b1b3c50e8a768e8fb5fdf5b349dda9a69011b7",
+    "examples/chaucer.xml": "331c68f5c597a4ee4cc6db07da261c831c0a47b35a249b70a74a82d5da79bc17",
+    "evidence/chaucer-comparison.json": "c4a723b8bccaee855ec2aec4bcae774f1175ce40b3d10ac7435695a4eb0bf6d7",
+    "evidence/release.sha256": "9daeba356c537253cd604f7bac2d11f7ac8de5c6b095889967a601d8cc490573"
+  }
+}

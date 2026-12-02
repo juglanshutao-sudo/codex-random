@@ -1,0 +1,52 @@
+Python 3.12.14
+test_large_type_in_error_does_not_mask_mismatch (test_limits.Limits.test_large_type_in_error_does_not_mask_mismatch) ... ok
+test_parser_depth_is_distinct (test_limits.Limits.test_parser_depth_is_distinct) ... ok
+test_rendering_limit_locates_result (test_limits.Limits.test_rendering_limit_locates_result) ... ok
+test_cli_errors_and_stdin (test_lineage.InferenceTests.test_cli_errors_and_stdin) ... ok
+test_finite_model_shared_or_fresh (test_lineage.InferenceTests.test_finite_model_shared_or_fresh) ... ok
+test_generated_ground_types_and_alpha_renaming (test_lineage.InferenceTests.test_generated_ground_types_and_alpha_renaming) ... ok
+test_principal_types (test_lineage.InferenceTests.test_principal_types) ... ok
+test_rejection_spans (test_lineage.InferenceTests.test_rejection_spans) ... ok
+test_captured_alias_points_to_earlier_use (test_provenance.Provenance.test_captured_alias_points_to_earlier_use) ... ok
+test_captured_constraint_survives_fresh_instantiation (test_provenance.Provenance.test_captured_constraint_survives_fresh_instantiation) ... ok
+test_consequent_origin_for_branch_mismatch (test_provenance.Provenance.test_consequent_origin_for_branch_mismatch) ... ok
+test_fresh_calls_do_not_share_notes_or_types (test_provenance.Provenance.test_fresh_calls_do_not_share_notes_or_types) ... ok
+test_huge_conflicts_retain_their_site_and_kind (test_provenance.Provenance.test_huge_conflicts_retain_their_site_and_kind) ... ok
+test_named_literal_binding_retains_origin (test_provenance.Provenance.test_named_literal_binding_retains_origin) ... ok
+test_noncallable_shares_earlier_constraint (test_provenance.Provenance.test_noncallable_shares_earlier_constraint) ... ok
+test_prior_integer_call_imposes_function_domain (test_provenance.Provenance.test_prior_integer_call_imposes_function_domain) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.146s
+
+OK
+$ python3 lineage.py examples/capture-error.lin
+examples/capture-error.lin:4:20: type-mismatch: argument requires Bool, found Int
+  (succ alias, not alias)
+                   ^^^^^
+examples/capture-error.lin:4:9: note: earlier argument constraint
+  (succ alias, not alias)
+        ^^^^^
+exit 1
+$ python3 lineage.py examples/composition.lin
+(Int, Bool)
+exit 0
+$ python3 lineage.py examples/constraint-trail-error.lin
+examples/constraint-trail-error.lin:5:6: type-mismatch: argument requires Bool, found Int
+   g 2)
+     ^
+examples/constraint-trail-error.lin:4:6: note: earlier argument constraint
+  (g true,
+     ^^^^
+exit 1
+$ python3 lineage.py examples/infinite.lin
+examples/infinite.lin:2:8: infinite-type: argument would equate 'a with 'a -> 'b
+  self self
+       ^^^^
+examples/infinite.lin:2:3: note: earlier use as a function
+  self self
+  ^^^^
+exit 1
+$ python3 lineage.py examples/principal.lin
+'a -> ('a, 'a)
+exit 0

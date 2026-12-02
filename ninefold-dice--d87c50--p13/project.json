@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "project_id": "20261201-d87c50-P13",
+  "slot": "P13",
+  "title": "九面骰局 · Ninefold Dice",
+  "category": "B",
+  "owner": "/root/p13",
+  "path": "ninefold-dice--d87c50--p13",
+  "core_mechanism": "在非传递骰子的多场对决里排阵、重掷并保存可重放的决定。",
+  "purpose": "Players draft nontransitive dice into three consecutive duels with limited information and reroll options",
+  "inputs_outputs": "Drafts, reroll decisions and campaign seed → duel results, progression, replay",
+  "status": "已完成",
+  "version": "V3",
+  "code_commit": "acb547bdf68d1dd0c49ac5aa8af7722789ef4909",
+  "exploratory": false,
+  "demand_evidence": false,
+  "run": "Open index.html or serve the directory over local HTTP",
+  "demo": "evidence/v3/desktop-last-token.png",
+  "review": "REVIEW.md",
+  "independent_reviewers": [
+    "/root/blind",
+    "/root"
+  ]
+}

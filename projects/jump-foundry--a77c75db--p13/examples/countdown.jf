@@ -1,0 +1,7 @@
+set 4
+loop: out
+      add -1
+      jnz loop
+      jz end
+      set -99
+end:  halt

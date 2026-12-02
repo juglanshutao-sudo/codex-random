@@ -1,0 +1,166 @@
+[
+  {
+    "title": "First impression",
+    "start": "AMES",
+    "orders": [
+      "AM",
+      "ME"
+    ],
+    "solution": [
+      0,
+      "L",
+      1
+    ],
+    "budget": 5
+  },
+  {
+    "title": "Return address",
+    "start": "EASM",
+    "orders": [
+      "AE",
+      "SE"
+    ],
+    "solution": [
+      "X",
+      0,
+      "L",
+      "X",
+      1
+    ],
+    "budget": 7
+  },
+  {
+    "title": "Night shift",
+    "start": "MESA",
+    "orders": [
+      "SM",
+      "ES",
+      "AE"
+    ],
+    "solution": [
+      "R",
+      "X",
+      "L",
+      2,
+      "L",
+      1,
+      "L",
+      0
+    ],
+    "budget": 10
+  },
+  {
+    "title": "Blind emboss",
+    "start": "SAEM",
+    "orders": [
+      "*E",
+      "SE",
+      "AM"
+    ],
+    "solution": [
+      "L",
+      0,
+      "X",
+      "L",
+      2,
+      "L",
+      "L",
+      1
+    ],
+    "budget": 9
+  },
+  {
+    "title": "Mirror writing",
+    "start": "ASME",
+    "orders": [
+      "EA",
+      "AE",
+      "MS",
+      "SM"
+    ],
+    "solution": [
+      "L",
+      3,
+      "X",
+      2,
+      "L",
+      "L",
+      0,
+      "X",
+      1
+    ],
+    "budget": 11
+  },
+  {
+    "title": "Field notes",
+    "start": "ESAM",
+    "orders": [
+      "S*",
+      "*M",
+      "MA",
+      "EM"
+    ],
+    "solution": [
+      "R",
+      "X",
+      1,
+      3,
+      "L",
+      "X",
+      0,
+      "L",
+      2
+    ],
+    "budget": 10
+  },
+  {
+    "title": "The long edition",
+    "start": "MASE",
+    "orders": [
+      "AM",
+      "MS",
+      "ES",
+      "SE",
+      "EA"
+    ],
+    "solution": [
+      "X",
+      0,
+      "L",
+      1,
+      "L",
+      3,
+      "L",
+      4,
+      "R",
+      "X",
+      2
+    ],
+    "budget": 12
+  },
+  {
+    "title": "Master's proof",
+    "start": "SEMA",
+    "orders": [
+      "MA",
+      "AM",
+      "ES",
+      "SM",
+      "A*",
+      "*E"
+    ],
+    "solution": [
+      5,
+      "X",
+      2,
+      "L",
+      3,
+      "L",
+      0,
+      "X",
+      1,
+      4
+    ],
+    "budget": 10
+  }
+]

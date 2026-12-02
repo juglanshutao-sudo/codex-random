@@ -1,0 +1,76 @@
+{
+  "source": "https://handbook.ashrae.org/Handbooks/F25/SI/f25_ch01/f25_ch01_si.aspx",
+  "table": 5,
+  "psychrolib": "2.5.0",
+  "saturated_at_101_325_kpa": [
+    {
+      "temperature_c": 0,
+      "model_w_kg_kg_da": 0.0037744650338254883,
+      "table_w_kg_kg_da": 0.00379,
+      "model_minus_table_g_kg_da": -0.015534966174511698,
+      "error_relative_to_table_percent": -0.4098935666098073
+    },
+    {
+      "temperature_c": 20,
+      "model_w_kg_kg_da": 0.01469769547915607,
+      "table_w_kg_kg_da": 0.014761,
+      "model_minus_table_g_kg_da": -0.06330452084393062,
+      "error_relative_to_table_percent": -0.4288633618584827
+    },
+    {
+      "temperature_c": 30,
+      "model_w_kg_kg_da": 0.027206968629897958,
+      "table_w_kg_kg_da": 0.027333,
+      "model_minus_table_g_kg_da": -0.12603137010204143,
+      "error_relative_to_table_percent": -0.4610960015440729
+    },
+    {
+      "temperature_c": 50,
+      "model_w_kg_kg_da": 0.08633796658363481,
+      "table_w_kg_kg_da": 0.086863,
+      "model_minus_table_g_kg_da": -0.5250334163651865,
+      "error_relative_to_table_percent": -0.6044385024293273
+    },
+    {
+      "temperature_c": 60,
+      "model_w_kg_kg_da": 0.1524368889278386,
+      "table_w_kg_kg_da": 0.15354,
+      "model_minus_table_g_kg_da": -1.1031110721614057,
+      "error_relative_to_table_percent": -0.7184519162181878
+    }
+  ],
+  "fog_boundary_estimates": [
+    {
+      "if97_warm_share": 0.09390128260246144,
+      "psychrolib_warm_share": 0.09388972895688114,
+      "spread_percentage_points": 0.0011553645580308913
+    },
+    {
+      "if97_warm_share": 0.6874518790769996,
+      "psychrolib_warm_share": 0.6874945980004833,
+      "spread_percentage_points": 0.0042718923483731075
+    }
+  ],
+  "near_onset": {
+    "case": {
+      "pressure_kpa": 101.325,
+      "streams": [
+        {
+          "temperature_c": 5,
+          "rh_percent": 80,
+          "dry_flow_kg_s": 0.9061
+        },
+        {
+          "temperature_c": 35,
+          "rh_percent": 80,
+          "dry_flow_kg_s": 0.0939
+        }
+      ]
+    },
+    "if97_phase": "unsaturated",
+    "if97_trial_rh_percent": 99.99980025451981,
+    "if97_liquid_g_kg_da": 0.0,
+    "psychrolib_phase": "fog",
+    "psychrolib_liquid_g_kg_da": 5.072048930030229e-05
+  }
+}

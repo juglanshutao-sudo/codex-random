@@ -1,0 +1,41 @@
+{
+  "title": "归航灯",
+  "size": [
+    360,
+    202
+  ],
+  "colors": 50,
+  "index_sha256": "7a16c757aef40d6737be476121476dd402f3950a113d83010d359bc9de65a964",
+  "bands": [
+    {
+      "name": "潮纹",
+      "first": 32,
+      "last": 39,
+      "step": 1,
+      "every": 1,
+      "phase": 0,
+      "period_ticks": 8
+    },
+    {
+      "name": "晚照",
+      "first": 40,
+      "last": 45,
+      "step": -1,
+      "every": 2,
+      "phase": 1,
+      "period_ticks": 12
+    },
+    {
+      "name": "引航灯",
+      "first": 46,
+      "last": 49,
+      "step": 1,
+      "every": 3,
+      "phase": 2,
+      "period_ticks": 12
+    }
+  ],
+  "period_ticks": 24,
+  "tick_cs": 8,
+  "duration_cs": 192
+}

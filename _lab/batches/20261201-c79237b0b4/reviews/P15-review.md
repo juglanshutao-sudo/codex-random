@@ -1,0 +1,18 @@
+# P15 independent terminal and play review
+
+Reviewer `/root/field_review`, implementation owner `/root/p15`. V1 SHA-256 values were `a33b0a773a3d752ecbecc8dea63ac00d35228ff87a3bbf1faf43894633561c13` for play.py, `1c05efa514a51ffbd1edcfb73e6af709e4ad1706e3b060bc5c2adf87ee9fa188` for journal.py, and `f93f53accef3f3262abc1dd0fc658e6dcdaf9aa5fa6119edb45f026dc9034906` for kalah.py.
+
+Opened `python3 -B play.py` in a live pseudo-terminal before reading the visual rationale or README. North's descending labels, South's ascending labels, opposite sow arrows, and two stores let me read the first move and distinguish pit numbers from stone counts. I entered `help`, invalid `9`, `3`, `preview 1`, `1`, `undo`, `save /tmp/c792-p15-study.json`, `redo`, `history`, `quit`. Invalid input retained the state. South 3 left a seed in the store and earned a bonus. South 1 handed play to the computer. Undo took the journal back from move 3 to move 1 and redo restored both subsequent sows. The UI was inspected directly as terminal text.
+
+Ran `python3 -B -m unittest -v` (nine passed) and `python3 -B play.py --replay evidence/match.json` (22 sows, South won 35–13, including the final capture and sweep). Changed the saved redo move after cursor 1 to pit 44. `python3 -B play.py --load BAD.json` rejected move 3 with exit 2.
+
+- **R1, save clobbers unrelated data.** From a new session, `save FILE` silently replaced a pre-existing plain text field notebook containing `Prior field notebook` with an opening-game JSON. Requested a recoverable, explicit route for replacing previous game saves and preservation of unrelated contents.
+- **R2, preview handoff.** The help says preview shows the next turn. After South 3, typing `preview 1` returned only “South 1 lands in South 5.” The unchanged board following it says South to sow. Requested an explicit next mover in the hypothetical result.
+
+## Independent V2 and V3 retests
+
+The V2 save path and normal handoff were rechecked with play.py `da39893861bc5dde8342c4fbdee308971bad9ea07b7b88ca28a2e2d1319d9dbb` and journal.py `51aa298f5c016543230a176aea137aa717bcb57365d361b7821c35514fbaabcc`. I issued both `save` and `resave` against a fresh plain text notebook and checked its original bytes after both attempts. Then saved a fresh opening, played South 3 then South 1 against the CPU, explicitly resaved the resulting three sows, and loaded the updated journal successfully. The same preview reported “North would sow next.” R1 and R2 closed.
+
+Final V3 hashes were `d783363f322239c5370455b4318daaf5806082a2860dd8e1bf1313866ccc04b7` for play.py and `a900ef4c075c482196f5f1ad2766e7465a1236f0bb380bef6d630ba7cb2149fc` for endgame.py. The final `python3 -B -m unittest -q` run passed all 15 tests. Ran both `python3 -B play.py --endgame evidence/endgame.json` and `python3 -B play.py --load evidence/endgame.json --linear` followed by `study`. Both selected North 5 for a 20–16 finish. An opening with 36 active seeds and the completed game each returned exit 2 and a specific explanation.
+
+I wrote an [independent endgame oracle](assets/P15-endgame-oracle.py) that imports no product code. From the project root run `python3 -B ../_lab/batches/20261201-c79237b0b4/reviews/assets/P15-endgame-oracle.py`. With a separate ring representation, capture/sweep implementation and exhaustive search, it generated 26 reachable positions from game starts, 11 with South to move and 15 with North, with four to eight active seeds. It compared all 71 reported move outcomes and every step of each optimal continuation against its own 12,117 cached states. Best markers, rank order, final scores and terminal sweeps matched. V3 endgame review passed for this sample.

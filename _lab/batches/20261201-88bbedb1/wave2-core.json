@@ -1,0 +1,32 @@
+{
+  "P06": {
+    "path": "projects/relation-rings--88bb--p06/evidence/v0.txt",
+    "sha256": "18c0de9e63708ffaf106f86622645345267605be942907d537567daf4e680caf",
+    "result": "test_bad_degrees (test_stitch.IdentityWalk.test_bad_degrees) ... ok\ntest_every_order_and_direction (test_stitch.IdentityWalk.test_every_order_and_direction) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nOK\n"
+  },
+  "P07": {
+    "path": "projects/split-journal--88bb--p07/evidence/pilot.txt",
+    "sha256": "2944e804e8b3a7cfa25ad2bfa014d82f726a8874e48632ac4a51c8a3d9605994",
+    "result": "-50.10 less ['-60.10', '10.00'] = 0.00\n120.09 less ['150', '-30'] = 0.09\nA B -100 review\nA B -100 review\nB A 100 review\nB C -991 unique\nC B 991 unique\n"
+  },
+  "P08": {
+    "path": "projects/perforation-log--88bb--p08/evidence/v0.txt",
+    "sha256": "554dd7fd6a0b661593ff66dc0c184eba9c54520c97dde96faa9a0496586182a3",
+    "result": "y= 31 note spans = [(445, 479)]\ny= 96 note spans = [(107, 226), (289, 366)]\ny=129 note spans = [(36, 69)]\ny=263 note spans = [(36, 69), (177, 211), (332, 352), (512, 542)]\ny=361 note spans = [(106, 140), (246, 280), (387, 420)]\ny=428 note spans = [(442, 476)]\ny=494 note spans = [(134, 224), (332, 364)]\nDetected 14 runs; published reference: 14 notes.\n"
+  },
+  "P09": {
+    "path": "projects/counterseal--88bb--p09/evidence/v0.txt",
+    "sha256": "a53a90c33125bf9eecdf279cdba33ebeadf796884e815d1ae45e76ba6cc28a29",
+    "result": "1 AMES AM ME 0 L 1 3 5\n2 EASM AE SE X 0 L X 1 5 7\n3 MESA SM ES AE R X L 2 L 1 L 0 8 10\n4 SAEM *E SE AM L 0 X L 2 L L 1 8 9\n5 ASME EA AE MS SM L 3 X 2 L L 0 X 1 9 11\n6 ESAM S* *M MA EM R X 1 3 L X 0 L 2 9 10\n7 MASE AM MS ES SE EA X 0 L 1 L 3 L 4 R X 2 11 12\n8 SEMA MA AM ES SM A* *E 5 X 2 L 3 L 0 X 1 4 10 10\n"
+  },
+  "P10": {
+    "path": "projects/meniscus-alphabet--88bb--p10/evidence/v0.txt",
+    "sha256": "8c9c79dce48a9159ca24db0687a4f7fdb5fad1c3615bd681f5214157f28dc932",
+    "result": "r=0.5 mm, theta=  0 degrees, h= +29.748 mm, wall=+0.500 mm\nr=0.5 mm, theta= 45 degrees, h= +21.035 mm, wall=+0.207 mm\nr=0.5 mm, theta= 90 degrees, h=  +0.000 mm, wall=+0.000 mm\nr=0.5 mm, theta=135 degrees, h= -21.035 mm, wall=-0.207 mm\nr=0.5 mm, theta=180 degrees, h= -29.748 mm, wall=-0.500 mm\nPass: radius ratio, wetting symmetry, flat interface, opposite curvature.\n"
+  },
+  "P11": {
+    "path": "projects/pleat-score--88bb--p11/evidence/v0.txt",
+    "sha256": "a30241c2d1cb3fb29c74114d0cbfd7a682b1bd92881c6679467d5cea7935a72e",
+    "result": "test_local_tie_requires_lookahead (__main__.Core.test_local_tie_requires_lookahead) ... ok\ntest_oracle (__main__.Core.test_oracle) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.010s\n\nOK\n"
+  }
+}

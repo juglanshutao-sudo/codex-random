@@ -1,0 +1,43 @@
+{
+  "name": "Knot Cabinet",
+  "category": "A",
+  "description": "An interactive print studio for engraved, reproducible portraits of spatial knots.",
+  "mechanism": "Orthographic curve projection, depth-ordered segment intersections and cyclic arc-length gaps generate a vector engraving.",
+  "entrypoint": "index.html",
+  "status": "已完成 · 独立终验通过",
+  "project_id": "20261201-993475da-P10",
+  "batch_id": "20261201-993475da",
+  "path": "knot-cabinet--993475da--p10",
+  "owner": "/root/p10",
+  "demo": "evidence/trefoil-final.svg",
+  "review": "reviews/README.md",
+  "slot": "P10",
+  "core_mechanism": "投影分段空间闭曲线，判定二维投影交叉的深度次序，按弧长切出下穿缺口",
+  "version": "V3",
+  "run": "打开 index.html",
+  "assurance": {
+    "exploratory": false,
+    "demand_counted": false,
+    "demand_source": null,
+    "decision": "accepted",
+    "reviewers": [
+      {
+        "role": "visual",
+        "agent": "/root/visual_review",
+        "report": "reviews/visual.md",
+        "revision": "b9439574a79c142a0b5c026722e3becf5f747a54"
+      },
+      {
+        "role": "acceptance",
+        "agent": "/root/visual_review",
+        "report": "reviews/acceptance.md",
+        "revision": "b9439574a79c142a0b5c026722e3becf5f747a54"
+      }
+    ],
+    "verification": [
+      "evidence/browser-final.json",
+      "evidence/trefoil-final.svg"
+    ],
+    "final_code_commit": "b9439574a79c142a0b5c026722e3becf5f747a54"
+  }
+}

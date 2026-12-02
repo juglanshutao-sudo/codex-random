@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "name": "家谱证据链",
+  "category": "C",
+  "project_id": "20261201-2791e7e3-P08",
+  "batch_id": "20261201-2791e7e3",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "purpose": "整理 GEDCOM 的家史研究者",
+  "main_user_action": "从两个人的记录查带出处的亲缘路径并检查家庭指针",
+  "core_mechanism": "解析层级及家族双向指针，以亲子或配偶有类型边枚举最短关系链，保留行号和收养限定",
+  "inputs_outputs": "GEDCOM 与个体 ID→可复核链、关系类型及不一致诊断",
+  "project_path": "kinship-trail--2791--p08",
+  "title": "家谱证据链",
+  "version": "V3",
+  "status": "已完成",
+  "exploratory": false,
+  "demo": "evidence/v3-adoption.txt",
+  "run": "python3 kinship.py path examples/harbor.ged LIN JO",
+  "validation_evidence": "evidence/distribution-verify.txt",
+  "v1_source_commit": "3bf05482481a427ebe27a14d80d88a9f9aa8a041",
+  "review": "reviews/README.md",
+  "final_recheck": "reviews/final-p14.md",
+  "verified_source_commit": "05d83946401832eacf6ee54943780e851b8a6d6a",
+  "verified_source_tree": "4e75935852c32bae761aa4733326cab9b9e7fa0b",
+  "independent_reviews": [
+    {
+      "task": "/root/p14",
+      "role": "最终复验",
+      "report": "reviews/final-p14.md"
+    },
+    {
+      "task": "/root/p01",
+      "role": "独立功能与边界审查",
+      "report": "reviews/review-p01.md"
+    }
+  ],
+  "acceptance_commands": [
+    [
+      "sh",
+      "verify.sh"
+    ]
+  ],
+  "need_driven": true,
+  "need_evidence": "RESEARCH.md"
+}

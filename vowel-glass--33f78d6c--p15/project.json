@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33f78d6c-P15",
+  "batch_id": "20261201-33f78d6c",
+  "slot": "P15",
+  "name": "Vowel Glass",
+  "category": "A",
+  "project_path": "vowel-glass--33f78d6c--p15",
+  "summary": "可手写元音谱的离线独奏乐器，配原创作品《出窑以后》。",
+  "purpose": "声音创作者用渐变元音路径编写可复现的声音小品",
+  "core_mechanism": "逐采样插值声源、基频与三个复数谐振器的中心频率",
+  "inputs_outputs": "时序配方与种子→WAV 和参数 CSV",
+  "conditions": "Python 3.11+、NumPy、SciPy",
+  "owner": "/root/p15",
+  "research": false,
+  "keywords": [
+    "元音",
+    "共振峰",
+    "艺术",
+    "作曲"
+  ],
+  "status": "独立审查中",
+  "version": "V1",
+  "verified_code_commit": "775682b2e2607e753cb950a02c9ed154b27b24c0",
+  "source": "README.md",
+  "review": null,
+  "evidence": "evidence/v1.json",
+  "demo": "performance/voice.wav",
+  "references": [
+    "https://praat.org/manual/KlattGrid.html",
+    "https://csound.com/docs/manual/fof.html",
+    "https://github.com/thestk/stk/blob/master/src/VoicForm.cpp"
+  ]
+}

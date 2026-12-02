@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eee9dc"><link rel="icon" href="data:,"><title>Amber Vault · A mineral puzzle</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="bar"><a class="brand" href="./index.html"><span class="mark" aria-hidden="true">◈</span>Amber Vault</a><nav aria-label="Game"><button id="chambers">Chambers <span>▦</span></button><button id="guide">Field guide <span>?</span></button></nav></div></header>
+<main><div class="heading"><div><p class="over"><i></i><span id="chapter"></span></p><h1 id="name"></h1></div><div class="index" id="index" aria-label="Chamber navigation"></div></div>
+<div class="layout"><section class="play" aria-label="Game board and controls"><div class="stage"><div class="stagehead"><span><i></i> Vault floor</span><span class="boardtools"><span id="coordinates"></span><button id="hint" aria-expanded="false" aria-controls="advice">Route hint <kbd>H</kbd></button></span></div><canvas id="board" tabindex="0" aria-label="Chamber grid. Use arrow keys to move."></canvas><div class="stagefoot"><span id="status" role="status"></span><span id="record"></span></div><div id="advice" hidden><span id="hintText" role="status"></span><button id="rewind" hidden></button></div></div>
+<div class="controls"><div class="dpad" aria-label="Move keeper"><button data-d="L" aria-label="Move left">←</button><div><button data-d="U" aria-label="Move up">↑</button><button data-d="D" aria-label="Move down">↓</button></div><button data-d="R" aria-label="Move right">→</button></div><div class="actions"><button id="undo" disabled>↶ <span>Undo</span></button><button id="restart">↺ <span>Restart</span></button></div></div>
+<div id="result" hidden><h2 id="resultTitle"></h2><p id="resultDesc"></p><button id="follow"></button></div></section>
+<aside><section class="specimen"><canvas id="plate" aria-label="Illustrated amber sample"></canvas><div class="platecap"><span>Fig. 01</span><em>Baltic amber</em></div></section>
+<section class="mission"><p class="over">Chamber objective</p><h2>Seal the amber.</h2><p id="note"></p></section>
+<section class="readings" aria-label="Turn counters"><div><span>Samples sealed</span><strong id="sealed"></strong></div><div><span>Steps remaining</span><strong id="steps"></strong></div></section>
+<section class="bloom"><div><strong>Next bloom</strong><span id="countdown"></span></div><div id="ticks"></div><p>The marked cells crystallize on the next pulse.</p></section>
+</aside></div>
+<section class="legend" aria-label="Map legend"><span class="over">Map key</span><span><canvas data-icon="keeper"></canvas>Keeper</span><span><canvas data-icon="gem"></canvas>Amber</span><span><canvas data-icon="seal"></canvas>Seal</span><span><canvas data-icon="crystal"></canvas>Bloom</span></section>
+</main>
+<dialog id="dialog"><div class="dialog-head"><p class="over" id="dialogType"></p><button id="close" aria-label="Close dialog">×</button></div><h2 id="dialogTitle"></h2><div id="dialogBody"></div></dialog>
+<script src="engine.js"></script><script src="chambers.js"></script><script src="art.js"></script><script src="storage.js"></script><script src="game.js"></script></body></html>

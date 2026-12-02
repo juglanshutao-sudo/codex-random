@@ -1,0 +1,28 @@
+{
+  "scenario": {
+    "source_depth_m": 500.0,
+    "receiver_depth_m": 500.0,
+    "offset_m": 1500.0,
+    "source_speed_mps": 1500.0,
+    "receiver_speed_mps": 6000.0
+  },
+  "result": {
+    "crossing_m": 120.90158645480457,
+    "source_run_m": 120.90158645480457,
+    "receiver_run_m": 1379.0984135451954,
+    "best_seconds": 0.5874296754209299,
+    "straight_crossing_m": 750.0,
+    "straight_seconds": 0.7511565157216644,
+    "straight_penalty_percent": 27.87173463502912,
+    "source_angle_deg": 13.593380632736269,
+    "receiver_angle_deg": 70.07159833506597,
+    "normalized_snell_residual": 0.0
+  },
+  "audit": {
+    "reference_crossing_m": "120.90158645480458091240221691242",
+    "reference_seconds": "0.58742967542092992530581729550982",
+    "scaled_crossing_error": 5.496365617718041e-18,
+    "relative_time_error": 2.8491196755845835e-17,
+    "within_tolerance": true
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "project_id": "20261201-a93e6c-P15",
+  "batch_id": "20261201-a93e6c",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "category": "A",
+  "purpose": "观众观看由诗行结构驱动的无声动态字体短片",
+  "core_mechanism": "字形遮罩、排版运动与逐镜连续时间合成",
+  "main_user_action": "渲染原创分镜或从时间线抽取海报",
+  "inputs_outputs": "原创诗与分镜时间线→可播放影片和接触印样",
+  "project_path": "type-tide--a93e6c--p15",
+  "title": "Type Tide",
+  "summary": "观众观看由诗行结构驱动的无声动态字体短片。字形遮罩、排版运动与逐镜连续时间合成。",
+  "version": "V3",
+  "status": "独立评审中",
+  "claim_event_id": "20261201-a93e6c-P15-01",
+  "claim_commit": "7465ba0bbc726bf0fa4a92091b818a9692fb80c0",
+  "research": false,
+  "keywords": [
+    "type",
+    "tide"
+  ],
+  "v1_commit": "42c7c5e9b5240dce00bdb57664849da08ab71492",
+  "demo": "film/salt-in-the-teeth.mp4",
+  "evidence": "evidence/v3/handoff.jpg",
+  "verification": "python3 -B make.py check && python3 -B verify.py && python3 -B handoff.py && python3 -B reprint.py",
+  "code_version": "18975e72b98a4f40a439850be8627bcd2831e0d4",
+  "v3_commit": "18975e72b98a4f40a439850be8627bcd2831e0d4",
+  "run": "播放 film/salt-in-the-teeth.mp4",
+  "verify_commands": [
+    [
+      "python3",
+      "-B",
+      "make.py",
+      "check"
+    ],
+    [
+      "python3",
+      "-B",
+      "verify.py"
+    ],
+    [
+      "python3",
+      "-B",
+      "handoff.py"
+    ],
+    [
+      "python3",
+      "-B",
+      "reprint.py"
+    ]
+  ],
+  "demand_sources": []
+}

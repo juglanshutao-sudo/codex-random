@@ -1,0 +1,10 @@
+Ancestry of <leaf@field.invalid>
+Archive SHA-256 c15654514c3b761705d7e35030ff3999cebb320cfdc21efdf422b20019c1a9c6
+<leaf@field.invalid>  #1
+  parent from #1, byte 0, References
+<branch@field.invalid>  #3
+  parent from #3, byte 422, In-Reply-To
+<alternate@field.invalid>  #5
+! {"kind": "duplicate-id", "source": 4, "id": "<branch@field.invalid>", "first_source": 3}
+! {"kind": "cycle", "source": 5, "child": "<alternate@field.invalid>", "proposed": "<leaf@field.invalid>", "field": "In-Reply-To"}
+! {"kind": "conflicting-parent", "source": 1, "child": "<branch@field.invalid>", "proposed": "<gap@field.invalid>", "kept": "<alternate@field.invalid>", "field": "References adjacency"}

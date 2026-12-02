@@ -1,0 +1,14 @@
+test_default_conflict_refusal_and_scope (test_hexstrata.Workflows.test_default_conflict_refusal_and_scope) ... ok
+test_duplicate_records_within_file_and_ordered_inputs (test_hexstrata.Workflows.test_duplicate_records_within_file_and_ordered_inputs) ... ok
+test_eof_only_inspection_and_blank_window (test_hexstrata.Workflows.test_eof_only_inspection_and_blank_window) ... ok
+test_export_writes_window_bytes_and_selected_source (test_hexstrata.Workflows.test_export_writes_window_bytes_and_selected_source) ... ok
+test_limits_ranges_and_existing_output_preserved (test_hexstrata.Workflows.test_limits_ranges_and_existing_output_preserved) ... ok
+test_malformed_records_rejected_even_outside_window (test_hexstrata.Workflows.test_malformed_records_rejected_even_outside_window) ... ok
+test_report_separates_identical_and_different_overlap_and_holes (test_hexstrata.Workflows.test_report_separates_identical_and_different_overlap_and_holes) ... ok
+test_streamed_report_can_cross_zip64_limit (test_hexstrata.Workflows.test_streamed_report_can_cross_zip64_limit) ... ok
+test_wrapping_depends_on_record_mode_and_base_resets_between_files (test_hexstrata.Workflows.test_wrapping_depends_on_record_mode_and_base_resets_between_files) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.578s
+
+OK

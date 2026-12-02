@@ -1,0 +1,217 @@
+{
+  "perfect": [
+    {
+      "shift": "Morning desk",
+      "beats": 17,
+      "served": 3,
+      "peak": 2,
+      "blocked": 0,
+      "callbacks": 0,
+      "actions": [
+        {
+          "type": "answer",
+          "call": 0
+        },
+        {
+          "type": "patch",
+          "call": 0,
+          "port": 3
+        },
+        {
+          "type": "ring",
+          "call": 0
+        },
+        {
+          "type": "answer",
+          "call": 1
+        },
+        {
+          "type": "patch",
+          "call": 1,
+          "port": 5
+        },
+        {
+          "type": "ring",
+          "call": 1
+        },
+        {
+          "type": "wait"
+        },
+        {
+          "type": "clear",
+          "call": 0
+        },
+        {
+          "type": "answer",
+          "call": 2
+        },
+        {
+          "type": "patch",
+          "call": 2,
+          "port": 3
+        },
+        {
+          "type": "ring",
+          "call": 2
+        },
+        {
+          "type": "clear",
+          "call": 1
+        },
+        {
+          "type": "wait"
+        },
+        {
+          "type": "wait"
+        },
+        {
+          "type": "wait"
+        },
+        {
+          "type": "wait"
+        },
+        {
+          "type": "clear",
+          "call": 2
+        }
+      ]
+    },
+    {
+      "shift": "Market rush",
+      "beats": 31,
+      "served": 6,
+      "peak": 2,
+      "blocked": 0,
+      "callbacks": 0,
+      "actions": [
+        {
+          "type": "answer",
+          "call": 0
+        },
+        {
+          "type": "patch",
+          "call": 0,
+          "port": 5
+        },
+        {
+          "type": "ring",
+          "call": 0
+        },
+        {
+          "type": "answer",
+          "call": 1
+        },
+        {
+          "type": "patch",
+          "call": 1,
+          "port": 1
+        },
+        {
+          "type": "ring",
+          "call": 1
+        },
+        {
+          "type": "wait"
+        },
+        {
+          "type": "wait"
+        },
+        {
+          "type": "clear",
+          "call": 0
+        },
+        {
+          "type": "answer",
+          "call": 2
+        },
+        {
+          "type": "patch",
+          "call": 2,
+          "port": 5
+        },
+        {
+          "type": "ring",
+          "call": 2
+        },
+        {
+          "type": "clear",
+          "call": 1
+        },
+        {
+          "type": "answer",
+          "call": 3
+        },
+        {
+          "type": "patch",
+          "call": 3,
+          "port": 1
+        },
+        {
+          "type": "ring",
+          "call": 3
+        },
+        {
+          "type": "clear",
+          "call": 2
+        },
+        {
+          "type": "answer",
+          "call": 4
+        },
+        {
+          "type": "patch",
+          "call": 4,
+          "port": 4
+        },
+        {
+          "type": "ring",
+          "call": 4
+        },
+        {
+          "type": "wait"
+        },
+        {
+          "type": "clear",
+          "call": 3
+        },
+        {
+          "type": "answer",
+          "call": 5
+        },
+        {
+          "type": "patch",
+          "call": 5,
+          "port": 0
+        },
+        {
+          "type": "ring",
+          "call": 5
+        },
+        {
+          "type": "clear",
+          "call": 4
+        },
+        {
+          "type": "wait"
+        },
+        {
+          "type": "wait"
+        },
+        {
+          "type": "wait"
+        },
+        {
+          "type": "wait"
+        },
+        {
+          "type": "clear",
+          "call": 5
+        }
+      ]
+    }
+  ],
+  "unattended": {
+    "beats": 29,
+    "missed": 3
+  }
+}

@@ -1,0 +1,13 @@
+Python 3.12.14, netCDF4 1.7.3, cftime 1.6.5, NumPy 2.3.5
+ordered | 2 readable shard(s) | row indices start at 0
+standard: 8 rows | ordered
+  examples/air-north.nc rows 0..3
+  examples/air-south.nc rows 0..3
+report: evidence/air-order.json
+Reopened evidence; ordered NOAA temperatures (K): [241.2, 242.1, 242.3, 241.89, 243.2, 244.1, 243.3, 243.8]
+inspect | 3 readable shard(s) | row indices start at 0
+proleptic_gregorian: 4 rows | overlap
+  overlap 2001-01-02T03:00:00 .. 2001-01-02T05:00:00: [('examples/inset.nc', 0), ('examples/red.nc', 1)]
+report: evidence/nested.json
+Observed variable-array reads {'time': 2, 'edges': 2}
+Independent midpoint oracle: 100 serialized multi-file cases, 1214 hourly cells matched

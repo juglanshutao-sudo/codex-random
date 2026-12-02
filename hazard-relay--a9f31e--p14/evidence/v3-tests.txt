@@ -1,0 +1,20 @@
+test_cli_errors_are_recoverable (test_hazard.CommandTests.test_cli_errors_are_recoverable) ... ok
+test_cli_export_watch_and_override (test_hazard.CommandTests.test_cli_export_watch_and_override) ... ok
+test_all_binary_truth_tables (test_hazard.TimingTests.test_all_binary_truth_tables) ... ok
+test_deadline_and_cancelled_ticket (test_hazard.TimingTests.test_deadline_and_cancelled_ticket) ... ok
+test_hand_computed_reconvergence (test_hazard.TimingTests.test_hand_computed_reconvergence) ... ok
+test_invalid_inputs (test_hazard.TimingTests.test_invalid_inputs) ... ok
+test_logical_target_unchanged_preserves_deadline (test_hazard.TimingTests.test_logical_target_unchanged_preserves_deadline) ... ok
+test_seeded_differential_and_order (test_hazard.TimingTests.test_seeded_differential_and_order) ... ok
+test_simultaneous_zero_fanin_and_time_zero (test_hazard.TimingTests.test_simultaneous_zero_fanin_and_time_zero) ... ok
+test_sparse_time_and_deep_unordered_network (test_hazard.TimingTests.test_sparse_time_and_deep_unordered_network) ... ok
+test_all_integral_cursor_pairs_against_direct_samples (test_waveform.CursorTests.test_all_integral_cursor_pairs_against_direct_samples) ... ok
+test_closed_pulses_have_two_observed_edges (test_waveform.CursorTests.test_closed_pulses_have_two_observed_edges) ... ok
+test_invalid_waveform (test_waveform.CursorTests.test_invalid_waveform) ... ok
+test_default_and_retimed_vcd (test_waveform.DiagnosticTests.test_default_and_retimed_vcd) ... ok
+test_late_stimulus_custom_names_and_trailing_difference (test_waveform.DiagnosticTests.test_late_stimulus_custom_names_and_trailing_difference) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.787s
+
+OK

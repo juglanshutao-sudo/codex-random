@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#271a2a"><meta name="description" content="A seven-chamber cryptarithm game. Decode letter sums in bases four through ten.">
+<title>Palace of Sums</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="campaign.js"></script><script defer src="game.js"></script>
+</head>
+<body>
+<div class="night">
+<header><div class="wrap mast">
+  <a class="brand" href="./index.html" aria-label="Palace of Sums home"><span class="seal" aria-hidden="true">✦</span>Palace of Sums</a>
+  <nav aria-label="Game tools"><button id="chambers"><span class="map-icon" aria-hidden="true">▦</span> Chambers <span id="overall"></span></button><button id="rules"><span class="question" aria-hidden="true">?</span> Rules</button></nav>
+</div></header>
+<div class="wrap hero"><div class="hero-text"><p class="overline" id="chapter"></p><h1 id="title"></h1><p class="meta"><span id="radix"></span><i>·</i><span id="symbol-count"></span></p></div></div>
+</div>
+<main class="wrap">
+<section class="play" aria-label="Puzzle workbench">
+  <div class="tablet"><div class="plate-top"><h2>The inscription</h2><button id="show-carries" aria-pressed="true">Carries on</button></div>
+    <div id="equation" aria-label="Cryptarithm inscription"></div>
+    <div class="plate-base"><span id="formula"></span><button id="study">Study a column</button></div>
+  </div>
+  <section class="key" aria-labelledby="key-title">
+    <div class="keyhead"><h2 id="key-title">The cipher key</h2><span id="assigned"></span></div>
+    <p class="guide">Choose a letter, then give it a digit.</p>
+    <div id="letters" role="group" aria-label="Select a letter"></div>
+    <div class="small-label" id="digit-label"></div><div id="digits" role="group" aria-labelledby="digit-label"></div>
+    <div class="actions"><button id="check">Check inscription <span aria-hidden="true">→</span></button><button id="undo" title="Undo last edit">↶ Undo</button><button id="erase" title="Clear selected letter">Clear</button></div>
+    <p id="feedback" role="status"></p>
+  </section>
+</section>
+<section class="notebook" aria-labelledby="notes-title">
+  <span class="hint-star" aria-hidden="true">✧</span><div class="hint-body"><h2 id="notes-title">Chamber notes</h2><p id="hint-text" aria-live="polite">Ask for a clue when you need a way in.</p></div>
+  <button id="hint">Request a hint</button>
+</section>
+<p id="storage" role="status" hidden>Browser storage is unavailable. Progress can be kept for this visit.</p>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="dialog-body"></div></dialog>
+<noscript>Enable JavaScript to decode the inscriptions.</noscript>
+</body></html>

@@ -1,0 +1,174 @@
++ date -u -Is
+2026-12-01T18:48:43+00:00
++ git -C /workspace/lab-a93e6c rev-parse ba1cfdb0518f93a053353281649110ea3180b521:pitch-ledger--a93e6c--p04
+489c30048cd7d0987977da20e7912246e11db3b0
++ uname -srmo
+Linux 6.18.64 x86_64 GNU/Linux
++ python -V
+Python 3.12.14
++ export PYTHONPATH=/tmp/a93e6c-rrepro-final/pitch-ledger--a93e6c--p04 PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 MPLCONFIGDIR=/tmp/a93e6c-rrepro-final/mpl-p04 XDG_CACHE_HOME=/tmp/a93e6c-rrepro-final/cache-p04
++ PYTHONPATH=/tmp/a93e6c-rrepro-final/pitch-ledger--a93e6c--p04
++ PYTHONDONTWRITEBYTECODE=1
++ OPENBLAS_NUM_THREADS=1
++ MPLCONFIGDIR=/tmp/a93e6c-rrepro-final/mpl-p04
++ XDG_CACHE_HOME=/tmp/a93e6c-rrepro-final/cache-p04
++ python -B -m unittest -v
+test_analytic_period (test_pitch.PitchTests.test_analytic_period) ... ok
+test_both_peak_priorities_on_identical_pcm (test_pitch.PitchTests.test_both_peak_priorities_on_identical_pcm) ... ok
+test_curve_against_direct_time_domain (test_pitch.PitchTests.test_curve_against_direct_time_domain) ... ok
+test_inclusive_bin_endpoints (test_pitch.PitchTests.test_inclusive_bin_endpoints) ... ok
+test_matched_noise_and_quantization (test_pitch.PitchTests.test_matched_noise_and_quantization) ... ok
+test_periodic_control_has_true_doubled_pitch (test_pitch.PitchTests.test_periodic_control_has_true_doubled_pitch) ... ok
+test_score_bins_and_denominators (test_pitch.PitchTests.test_score_bins_and_denominators) ... ok
+test_search_limits_on_quantized_sinusoids (test_pitch.PitchTests.test_search_limits_on_quantized_sinusoids) ... ok
+test_unvoiced_silence_and_dc (test_pitch.PitchTests.test_unvoiced_silence_and_dc) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.068s
+
+OK
++ python -B verify.py
+372 readings · 124 clips · /tmp/a93e6c-rrepro-final/pitch-ledger--a93e6c--p04/tmpsx9oma8a/report.md
+Seed 8401: 124 PCM hashes, 372 case/method pairs, 33 summary rows, three harmonic-spectrum checks and bytewise reproduction verified.
+372 readings · 124 clips · /tmp/a93e6c-rrepro-final/pitch-ledger--a93e6c--p04/tmpuobbyqh6/report.md
+Seed 217: 124 PCM hashes, 372 case/method pairs, 33 summary rows, three harmonic-spectrum checks and bytewise reproduction verified.
+372 readings · 124 clips · /tmp/a93e6c-rrepro-final/pitch-ledger--a93e6c--p04/tmpkx86uh_7/report.md
+Seed 27: 124 PCM hashes, 372 case/method pairs, 33 summary rows, three harmonic-spectrum checks and bytewise reproduction verified.
+384 measurements in /tmp/a93e6c-rrepro-final/pitch-ledger--a93e6c--p04/tmpgvzcl5uv
+248 frozen primary records unchanged; 384 phase-sweep rows and the sensitivity appendix reproduced.
++ python -B docs/v0.py
++ cmp ../p04-v0.txt evidence/v0.txt
++ for seed in 8401 217 27
++ python -B study.py run --seed 8401 --out ../p04-run/8401
+372 readings · 124 clips · ../p04-run/8401/report.md
++ for seed in 8401 217 27
++ python -B study.py run --seed 217 --out ../p04-run/217
+372 readings · 124 clips · ../p04-run/217/report.md
++ for seed in 8401 217 27
++ python -B study.py run --seed 27 --out ../p04-run/27
+372 readings · 124 clips · ../p04-run/27/report.md
++ diff -qr ../p04-run evidence/v3
++ python -B study.py measure evidence/edges-v3/edge-999hz.wav
+yin  1000.000000 Hz    first_trough
+acf  998.954677 Hz     strongest_peak
+acf_early  998.954677 Hz     earliest_near_peak
++ python -B boundary_probe.py --out ../p04-edges
+384 measurements in ../p04-edges
++ diff -qr ../p04-edges evidence/edges-v3
++ python -B appendix.py --evidence evidence
++ cmp ../p04-appendix.md evidence/sensitivity.md
++ mkdir ../p04-old
++ cp /tmp/a93e6c-rrepro/pitch-ledger--a93e6c--p04/estimators.py /tmp/a93e6c-rrepro/pitch-ledger--a93e6c--p04/signals.py /tmp/a93e6c-rrepro/pitch-ledger--a93e6c--p04/study.py ../p04-old/
++ cp boundary_probe.py ../p04-old/
++ python -B ../p04-old/boundary_probe.py --out ../p04-old-edges
+256 measurements in ../p04-old-edges
++ diff -qr ../p04-old-edges evidence/edges-v1
++ python -B /tmp/a93e6c-rrepro/check-p04.py
+Independent reclassification 248 rows and 22 group totals, nearest actual classification boundary: 33.312654411872906 cents
+Reported H1/H2 {'H1': {'yin_correct': 30, 'acf_correct': 12, 'n_pairs': 30, 'only_yin': 18, 'only_acf': 0, 'both_correct': 12, 'neither_correct': 0, 'supported': True}, 'H2': {'snr0': {'miss': 15, 'n': 15}, 'snr20': {'miss': 0, 'n': 15}, 'supported': True}}
+Exact mathematical tolerance, synthesized binary64 via specified formula: -50.0 ('correct', -50.000000000000014)
+Exact mathematical tolerance, synthesized binary64 via specified formula: 50.0 ('correct', 50.00000000000008)
+Independent 1024-point PCM pure tone 60.0 Hz
+yin  60.000199 Hz      first_trough
+acf  60.000000 Hz      strongest_peak
+acf_early  60.000000 Hz      earliest_near_peak
+Independent 1024-point PCM pure tone 61.0 Hz
+yin  61.000286 Hz      first_trough
+acf  60.999907 Hz      strongest_peak
+acf_early  60.999907 Hz      earliest_near_peak
+Independent 1024-point PCM pure tone 996.0 Hz
+yin  997.919855 Hz     first_trough
+acf  62.250090 Hz      strongest_peak
+acf_early  996.051535 Hz     earliest_near_peak
+Independent 1024-point PCM pure tone 999.0 Hz
+yin  1000.000000 Hz    first_trough
+acf  998.954647 Hz     strongest_peak
+acf_early  998.954647 Hz     earliest_near_peak
+Independent 1024-point PCM pure tone 1000.0 Hz
+yin  1000.000000 Hz    first_trough
+acf  999.926456 Hz     strongest_peak
+acf_early  999.926456 Hz     earliest_near_peak
+Exported nonbundled ID and reopened PCM: 1e4e776a6fb756f1c9a1c930477d2fbe8d05038992ba8d92811c695c11a1691b
+Short 1023-sample input: 2 study.py: error: need at least 1024 samples
++ export PYTHONPATH=/tmp/a93e6c-rrepro-final/pitch-ledger--a93e6c--p04 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
++ PYTHONPATH=/tmp/a93e6c-rrepro-final/pitch-ledger--a93e6c--p04
++ OPENBLAS_NUM_THREADS=1
++ PYTHONDONTWRITEBYTECODE=1
++ python -B -c 'import numpy,scipy,matplotlib,sqlite3; print("NumPy",numpy.__version__,"SciPy",scipy.__version__,"Matplotlib",matplotlib.__version__,"SQLite",sqlite3.sqlite_version)'
+mkdir -p failed for path /home/agent/.config/matplotlib: [Errno 30] Read-only file system: '/home/agent/.config/matplotlib'
+Matplotlib created a temporary cache directory at /tmp/matplotlib-32579329 because there was an issue with the default path (/home/agent/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+NumPy 2.3.5 SciPy 1.17.0 Matplotlib 3.10.8 SQLite 3.53.1
++ cat ../independent04.py
+import csv,math,subprocess,sys,wave
+from pathlib import Path
+from collections import Counter
+from study import classify
+import numpy as np
+from estimators import estimate
+for seed in (8401,217,27):
+    path=Path('evidence/v3')/str(seed)
+    with (path/'cases.csv').open() as f: rows=list(csv.DictReader(f))
+    count=Counter()
+    for r in rows:
+        v=float(r['estimate_hz']) if r['estimate_hz'] else None
+        h=float(r['reference_hz']) if r['reference_hz'] else None
+        if h and v:
+            c=1200*math.log2(v/h)
+            expected=next((name for mid,name in [(0,'correct'),(1200,'octave_up'),(-1200,'octave_down')] if abs(mid-c)<=50+1e-10),'other_pitch')
+        elif h: expected='miss'
+        elif v: expected='false_alarm'
+        else: expected='correct_unvoiced'
+        assert expected==r['outcome']
+        count[r['method'],r['kind'],expected]+=1
+    methods=('yin','acf','acf_early')
+    primary=[sum(count[m,g,'correct'] for g in ('harmonic','missing_f0')) for m in methods]
+    noise=[count[m,'snr6','correct'] for m in methods]
+    assert primary==[30,12,30] and count['acf_early','weak_odd','octave_up']==15
+    print("independent raw Hz reclassification",seed,len(rows),"correct primary",primary,"at 6dB",noise)
+# Mathematically exact endpoints at three references for every bin, plus outside each limit.
+for ref in [110,196,220]:
+    for mid,label in [(0,'correct'),(1200,'octave_up'),(-1200,'octave_down')]:
+        for sign in [-1,1]:
+            for increment,aim in [(0,label),(1e-6,'other_pitch')]:
+                cent=mid+sign*(50+increment); hz=ref*2**(cent/1200)
+                assert classify(ref,hz)[0]==aim
+print("36 signed boundary/just-outside cases passed, including V1 +50 & -50 at 220 Hz.")
+for v in (60.,61.,996.,999.,1000.):
+    x=np.rint(32767*.5*np.sin(2*np.pi*v*np.arange(1024)/16000)).astype('<i2')
+    path=Path('../p04-extra.wav')
+    with wave.open(str(path),'wb') as w: w.setparams((1,2,16000,0,'NONE','not compressed'));w.writeframes(x.tobytes())
+    p=subprocess.run([sys.executable,'study.py','measure',str(path)],capture_output=True,check=True,text=True)
+    print("original 1024-point challenge",v,p.stdout.replace('\n',' | '))
+for v in [59.99,1000.01]:
+    x=np.rint(32767*.5*np.sin(2*np.pi*v*np.arange(1024)/16000))/32768
+    res=estimate(x,16000)
+    print("near but outside search band",v,[(k,y.hz) for k,y in res.items()])
++ python -B ../independent04.py
+independent raw Hz reclassification 8401 372 correct primary [30, 12, 30] at 6dB [4, 4, 15]
+independent raw Hz reclassification 217 372 correct primary [30, 12, 30] at 6dB [6, 8, 15]
+independent raw Hz reclassification 27 372 correct primary [30, 12, 30] at 6dB [6, 4, 14]
+36 signed boundary/just-outside cases passed, including V1 +50 & -50 at 220 Hz.
+original 1024-point challenge 60.0 yin  60.000199 Hz      first_trough | acf  60.000000 Hz      strongest_peak | acf_early  60.000000 Hz      earliest_near_peak | 
+original 1024-point challenge 61.0 yin  61.000286 Hz      first_trough | acf  60.999907 Hz      strongest_peak | acf_early  60.999907 Hz      earliest_near_peak | 
+original 1024-point challenge 996.0 yin  997.919855 Hz     first_trough | acf  62.250090 Hz      strongest_peak | acf_early  996.051535 Hz     earliest_near_peak | 
+original 1024-point challenge 999.0 yin  1000.000000 Hz    first_trough | acf  998.954647 Hz     strongest_peak | acf_early  998.954647 Hz     earliest_near_peak | 
+original 1024-point challenge 1000.0 yin  1000.000000 Hz    first_trough | acf  999.926456 Hz     strongest_peak | acf_early  999.926456 Hz     earliest_near_peak | 
+near but outside search band 59.99 [('yin', 60), ('acf', 60), ('acf_early', 60)]
+near but outside search band 1000.01 [('yin', 1000), ('acf', np.float64(999.9361992492546)), ('acf_early', np.float64(999.9361992492546))]
++ cmp /tmp/a93e6c-rrepro-p04.md docs/reviews/reproduction-v1.md
++ cmp /tmp/a93e6c-rrepro-p04.txt docs/reviews/reproduction-v1.txt
++ git -C /workspace/lab-a93e6c diff --exit-code 6bea2cf2572bace04bc3250d494e32b59d97679e ba1cfdb0518f93a053353281649110ea3180b521 -- pitch-ledger--a93e6c--p04/evidence/reference pitch-ledger--a93e6c--p04/evidence/v0.txt
++ export PYTHONPATH=/tmp/a93e6c-rrepro-final/pitch-ledger--a93e6c--p04 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR=/tmp/a93e6c-rrepro-final/mpl-p04 XDG_CACHE_HOME=/tmp/a93e6c-rrepro-final/cache-p04
++ PYTHONPATH=/tmp/a93e6c-rrepro-final/pitch-ledger--a93e6c--p04
++ OPENBLAS_NUM_THREADS=1
++ PYTHONDONTWRITEBYTECODE=1
++ MPLCONFIGDIR=/tmp/a93e6c-rrepro-final/mpl-p04
++ XDG_CACHE_HOME=/tmp/a93e6c-rrepro-final/cache-p04
++ sed 's/(8401,27)/(8401,217,27)/' /tmp/a93e6c-rrepro/p04-secondary.py
++ python -B ../p04-secondary.py
+seed 8401 YIN/original ACF/first near-maximum ACF per group {'harmonic': [15, 6, 15], 'missing_f0': [15, 6, 15], 'weak_odd': [0, 6, 0], 'even_only': [15, 0, 15], 'snr20': [15, 4, 15], 'snr12': [15, 4, 15], 'snr6': [4, 4, 15], 'snr0': [0, 0, 0]}
+pooled primary H1 YIN/original ACF/first near-maximum ACF [30, 12, 30]
+seed 217 YIN/original ACF/first near-maximum ACF per group {'harmonic': [15, 6, 15], 'missing_f0': [15, 6, 15], 'weak_odd': [0, 6, 0], 'even_only': [15, 0, 15], 'snr20': [15, 4, 15], 'snr12': [15, 5, 15], 'snr6': [6, 8, 15], 'snr0': [0, 0, 0]}
+pooled primary H1 YIN/original ACF/first near-maximum ACF [30, 12, 30]
+seed 27 YIN/original ACF/first near-maximum ACF per group {'harmonic': [15, 6, 15], 'missing_f0': [15, 6, 15], 'weak_odd': [0, 6, 0], 'even_only': [15, 0, 15], 'snr20': [15, 4, 15], 'snr12': [15, 4, 15], 'snr6': [6, 4, 14], 'snr0': [0, 0, 0]}
+pooled primary H1 YIN/original ACF/first near-maximum ACF [30, 12, 30]

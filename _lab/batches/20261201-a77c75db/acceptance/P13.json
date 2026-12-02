@@ -1,0 +1,62 @@
+{
+  "slot": "P13",
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9",
+  "project": "projects/jump-foundry--a77c75db--p13",
+  "source_tree": "b28092ea1e6b0a16e30acb4a1c4479e7bfb61962",
+  "utc": "2026-12-02T02:01:52+00:00",
+  "kind": "batch delivery acceptance",
+  "environment": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "git": "git version 2.56.1"
+  },
+  "setup": {
+    "source": "git archive <source_commit> -- <project>",
+    "cwd": "projects/jump-foundry--a77c75db--p13",
+    "output_directory": "replay",
+    "python_no_user_site": true,
+    "blas_threads": 1,
+    "matplotlib_backend": "Agg",
+    "caches": "fresh temporary directory"
+  },
+  "commands": [
+    {
+      "command": "python -m unittest -v",
+      "exit_code": 0,
+      "output": "test_cascade (test_foundry.AssemblerTests.test_cascade) ... ok\ntest_countdown (test_foundry.AssemblerTests.test_countdown) ... ok\ntest_errors (test_foundry.AssemblerTests.test_errors) ... ok\ntest_long_edges (test_foundry.AssemblerTests.test_long_edges) ... ok\ntest_short_edges (test_foundry.AssemblerTests.test_short_edges) ... ok\ntest_full_workflow (test_foundry.CommandTests.test_full_workflow) ... ok\ntest_exact_instruction_budget (test_foundry.LimitTests.test_exact_instruction_budget) ... ok\ntest_failed_assembly_preserves_destination (test_foundry.LimitTests.test_failed_assembly_preserves_destination) ... ok\ntest_image_limit (test_foundry.LimitTests.test_image_limit) ... ok\ntest_last_step_falls_off (test_foundry.LimitTests.test_last_step_falls_off) ... ok\ntest_hand_encoded (test_foundry.MachineTests.test_hand_encoded) ... ok\ntest_invalid_binary (test_foundry.MachineTests.test_invalid_binary) ... ok\ntest_vm_faults (test_foundry.MachineTests.test_vm_faults) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.549s\n\nOK"
+    },
+    {
+      "command": "python foundry.py explain examples/cascade.jf",
+      "exit_code": 0,
+      "output": "round 1 | 261 bytes\n  line   2  pc     0  width 2  target near@129  delta +127  keep\n  line   3  pc     2  width 2  target far@260  delta +256  widen\n  symbols {\"entry\": 0, \"near\": 129, \"far\": 260}\nround 2 | 262 bytes\n  line   2  pc     0  width 2  target near@130  delta +128  widen\n  line   3  pc     2  width 3  target far@261  delta +256  keep\n  symbols {\"entry\": 0, \"near\": 130, \"far\": 261}\nround 3 | 263 bytes\n  line   2  pc     0  width 3  target near@131  delta +128  keep\n  line   3  pc     3  width 3  target far@262  delta +256  keep\n  symbols {\"entry\": 0, \"near\": 131, \"far\": 262}\nline addresses across rounds\n  source line 2: jmp      0 -> 0 -> 0\n  source line 3: jmp      2 -> 2 -> 3\n  source line 4: .pad     4 -> 5 -> 6\n  source line 5: nop      129 -> 130 -> 131\n  source line 6: .pad     130 -> 131 -> 132\n  source line 7: halt     260 -> 261 -> 262"
+    },
+    {
+      "command": "python foundry.py asm examples/countdown.jf -o replay/countdown.jfb",
+      "exit_code": 0,
+      "output": "12 bytes, 1 layout round(s)"
+    },
+    {
+      "command": "python foundry.py dis replay/countdown.jfb",
+      "exit_code": 0,
+      "output": "0000  10 04     set  +4\n0002  20        out\n0003  11 ff     add  -1\n0005  34 fb     jnz  -5 -> 0002\n0007  32 02     jz   +2 -> 000b\n0009  10 9d     set  -99\n000b  ff        halt"
+    },
+    {
+      "command": "python foundry.py run replay/countdown.jfb",
+      "exit_code": 0,
+      "output": "{\"acc\": 0, \"output\": [4, 3, 2, 1], \"steps\": 15}"
+    },
+    {
+      "command": "python experiment.py --check",
+      "exit_code": 0,
+      "output": "loop: 128 cases, 2048 width vectors, 30035 relaxed / 30239 long bytes, max 2 rounds\ngraph: 128 cases, 8192 width vectors, 82577 relaxed / 82824 long bytes, max 3 rounds\n2699 reference steps compared per encoding"
+    }
+  ],
+  "artifacts": {
+    "replay/countdown.jfb": {
+      "bytes": 12,
+      "sha256": "c4047894b0c9c0dd820a46a5eca8cfa3d25d62742b4fd6a8bd31975757396f5a"
+    }
+  },
+  "passed": true
+}

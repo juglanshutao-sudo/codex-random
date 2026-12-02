@@ -1,0 +1,49 @@
+{
+  "slot": "P09",
+  "project_path": "table-of-pauses--228c491e5f--p09",
+  "claim_event_id": "20261201-228c491e5f/P09/1",
+  "claim_sequence": 906,
+  "core_mechanism": "私有角色谱以杯、纸、空椅的可见状态和可交换事件推进三幕",
+  "purpose": "三名参与者在桌边用普通物件演一位缺席者的故事",
+  "category": "A",
+  "batch_id": "20261201-228c491e5f",
+  "project_id": "20261201-228c491e5f-P09",
+  "owner_agent": "/root/p09",
+  "title": "空椅",
+  "name": "空椅 · Table of Pauses",
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "exploratory": false,
+  "demand_driven": false,
+  "main_user_action": "三人分别领取私谱，根据对方记号选择台词并在空椅前共同收幕。",
+  "keywords": [
+    "动作剧",
+    "event score",
+    "分角读谱",
+    "纸本演出"
+  ],
+  "entry": "README.md",
+  "run": "python rehearse.py --order CPT",
+  "demo": "print/cup.pdf",
+  "evidence": [
+    "evidence/stages.md",
+    "evidence/V0.json",
+    "evidence/V1-check.json",
+    "evidence/sample-rehearsal.txt",
+    "print/cup.pdf",
+    "print/paper.pdf",
+    "print/chair.pdf",
+    "print/after.pdf",
+    "evidence/V2-initial.txt",
+    "evidence/V2-check.json",
+    "evidence/V3-check.json",
+    "evidence/V3-missed-cues.txt",
+    "evidence/V3-chair.png"
+  ],
+  "research_validated": true,
+  "review": "reviews/README.md",
+  "verified_revision": "f0bec64e7080be383e7cc0a46b79a66c623a94ad",
+  "independent_reviewers": [
+    "/root/creative_review"
+  ]
+}

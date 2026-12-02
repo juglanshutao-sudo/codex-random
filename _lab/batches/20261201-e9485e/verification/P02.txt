@@ -1,0 +1,17 @@
+P02 · tilepatch--e9485e--p02
+Reviewed code fef67199d830127b0afb4de3a5c3911f684f8996
+git archive of this project only, fresh temporary directory.
+$ python -B verify.py
+Unit, CLI, atomic failure, cold I/O and synthetic reproduction passed.
+{
+  "primary_pairs": 15,
+  "median_saving": 0.38104928457869636,
+  "min_saving": 0.14685913511529758,
+  "max_saving": 0.4711988210418402,
+  "h1_supported": true,
+  "archive_trials": 174,
+  "cold_window_trials": 696,
+  "zlib_runtime": "1.3.2"
+}
+
+Exit 0

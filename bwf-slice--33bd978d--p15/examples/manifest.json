@@ -1,0 +1,82 @@
+{
+  "schema": "bwf-slice/1",
+  "source": "foley-reel.wav",
+  "frames": 205126,
+  "rate": 96000,
+  "channels": 1,
+  "container_bits": 16,
+  "time_reference": "4294935296",
+  "markers": [
+    {
+      "frame": 0,
+      "cues": [
+        {
+          "id": 1,
+          "label": "Bell"
+        }
+      ]
+    },
+    {
+      "frame": 13390,
+      "cues": [
+        {
+          "id": 2,
+          "label": "Camera shutter"
+        }
+      ]
+    },
+    {
+      "frame": 97124,
+      "cues": [
+        {
+          "id": 3,
+          "label": "Empty bin"
+        }
+      ]
+    }
+  ],
+  "prefix_bytes": 654,
+  "source_sha256": "bf772b6816de088fa793904b16e5d1098c7e5637f172ae6d4799d88d78bad2f2",
+  "pcm_sha256": "6bd93632c600cd16386503ff01a1bde5d65e578ae4a3f5e90bfcfe469ceff0b2",
+  "segments": [
+    {
+      "file": "take-0001.wav",
+      "start": 0,
+      "end": 13390,
+      "time_reference": "4294935296",
+      "cues": [
+        {
+          "id": 1,
+          "label": "Bell"
+        }
+      ],
+      "pcm_sha256": "4b3dec2ea37be5fca05eb0bf51ffc864b6f5a88fb7e75d8f0d58841cdc7e87f7"
+    },
+    {
+      "file": "take-0002.wav",
+      "start": 13390,
+      "end": 97124,
+      "time_reference": "4294948686",
+      "cues": [
+        {
+          "id": 2,
+          "label": "Camera shutter"
+        }
+      ],
+      "pcm_sha256": "79d8d20010096f8670bac07aad465c069a18704584e564a211b78ad11429f7fb"
+    },
+    {
+      "file": "take-0003.wav",
+      "start": 97124,
+      "end": 205126,
+      "time_reference": "4295032420",
+      "cues": [
+        {
+          "id": 3,
+          "label": "Empty bin"
+        }
+      ],
+      "pcm_sha256": "57c186299d2d4ec9a80a29e05f06a2ee4c36c43ed69f4210a558b4977737792f"
+    }
+  ]
+}

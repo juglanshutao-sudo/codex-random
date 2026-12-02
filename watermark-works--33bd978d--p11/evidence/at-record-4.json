@@ -1,0 +1,27 @@
+{
+  "checksum": "9fea587ffedf6c480b88e10ccbdff0f18a131dd04b7f0ed0d3400db293dba15f",
+  "prefix": "eebc44732d17cfbbee73dd07446314e1fa1380c91676bea850cb4e3ea984f910",
+  "state": {
+    "grace": 5,
+    "offset": 4,
+    "watermark": 10,
+    "width": 10,
+    "windows": [
+      {
+        "count": 2,
+        "key": "east",
+        "revision": 1,
+        "start": 0,
+        "total": 7
+      },
+      {
+        "count": 1,
+        "key": "west",
+        "revision": 0,
+        "start": 10,
+        "total": 6
+      }
+    ]
+  },
+  "version": 1
+}

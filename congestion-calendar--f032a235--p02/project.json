@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P02",
+  "slot": "P02",
+  "title": "资源拥塞排程 · Congestion Calendar",
+  "category": "F",
+  "path": "congestion-calendar--f032a235--p02",
+  "purpose": "项目计划员比较有限可再生资源下的调度",
+  "core_mechanism": "串行排程在资源拥塞与剩余关键链排序之间切换，与固定规则及小规模精确解比较",
+  "inputs_outputs": "优先关系 DAG、工期、资源容量 → 可行日程、逐时占用和完工期",
+  "status": "V3 已保存，待终验",
+  "version": "V3",
+  "verified_code_versions": {
+    "V1": "46e88f82c7ed6b411abe1f394da0d6a899f8ceee",
+    "V2": "510b701943d9242e1d16bd43f29a8ff72ec9c813",
+    "V3": "ca1dcb54376c2ec7041da14b9ad388ece1169529"
+  },
+  "owner": "/root/p02",
+  "review": "reviews/README.md",
+  "run": "见 README 的复现命令",
+  "demo": "README.md",
+  "research": true
+}

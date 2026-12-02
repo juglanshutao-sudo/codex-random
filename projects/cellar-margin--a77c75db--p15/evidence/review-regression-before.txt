@@ -1,0 +1,245 @@
+test_alternative_validates_integer_indices (test_review.ReviewRegressions.test_alternative_validates_integer_indices) ... 
+  test_alternative_validates_integer_indices (test_review.ReviewRegressions.test_alternative_validates_integer_indices) (label=True) ... FAIL
+  test_alternative_validates_integer_indices (test_review.ReviewRegressions.test_alternative_validates_integer_indices) (label=1.0) ... ERROR
+  test_alternative_validates_integer_indices (test_review.ReviewRegressions.test_alternative_validates_integer_indices) (label=np.True_) ... FAIL
+  test_alternative_validates_integer_indices (test_review.ReviewRegressions.test_alternative_validates_integer_indices) (ids=[True]) ... ERROR
+  test_alternative_validates_integer_indices (test_review.ReviewRegressions.test_alternative_validates_integer_indices) (ids=[1.0]) ... ERROR
+  test_alternative_validates_integer_indices (test_review.ReviewRegressions.test_alternative_validates_integer_indices) (ids=[[0]]) ... ERROR
+  test_alternative_validates_integer_indices (test_review.ReviewRegressions.test_alternative_validates_integer_indices) (ids=None) ... ERROR
+test_full_space_extrapolation_has_nearest_witness (test_review.ReviewRegressions.test_full_space_extrapolation_has_nearest_witness) ... 
+  test_full_space_extrapolation_has_nearest_witness (test_review.ReviewRegressions.test_full_space_extrapolation_has_nearest_witness) (magnitude=1000000.0) ... FAIL
+test_precision_failure_never_reported_as_empty (test_review.ReviewRegressions.test_precision_failure_never_reported_as_empty) ... FAIL
+test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) ... 
+  test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (column='alcohol') ... FAIL
+  test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (column='ash') ... FAIL
+  test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (column='proline') ... FAIL
+  test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (key='weights') ... FAIL
+  test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (key='mean') ... FAIL
+  test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (key='scale') ... FAIL
+  test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (key='low') ... FAIL
+  test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (key='high') ... FAIL
+  test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (key='bias') ... FAIL
+  test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (label=True) ... FAIL
+  test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (label=1.0) ... FAIL
+  test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (label=np.True_) ... FAIL
+test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) ... ERROR
+
+======================================================================
+ERROR: test_alternative_validates_integer_indices (test_review.ReviewRegressions.test_alternative_validates_integer_indices) (label=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_review.py", line 42, in test_alternative_validates_integer_indices
+    alternative(self.model, raw, label, range(13))
+  File "boundary.py", line 101, in alternative
+    A = (model.weights[target] - model.weights[others])[:, movable]
+         ~~~~~~~~~~~~~^^^^^^^^
+IndexError: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices
+
+======================================================================
+ERROR: test_alternative_validates_integer_indices (test_review.ReviewRegressions.test_alternative_validates_integer_indices) (ids=[True])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_review.py", line 45, in test_alternative_validates_integer_indices
+    alternative(self.model, raw, 1, ids)
+  File "boundary.py", line 101, in alternative
+    A = (model.weights[target] - model.weights[others])[:, movable]
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+IndexError: boolean index did not match indexed array along axis 1; size of axis is 13 but size of corresponding boolean axis is 1
+
+======================================================================
+ERROR: test_alternative_validates_integer_indices (test_review.ReviewRegressions.test_alternative_validates_integer_indices) (ids=[1.0])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_review.py", line 45, in test_alternative_validates_integer_indices
+    alternative(self.model, raw, 1, ids)
+  File "boundary.py", line 101, in alternative
+    A = (model.weights[target] - model.weights[others])[:, movable]
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+IndexError: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices
+
+======================================================================
+ERROR: test_alternative_validates_integer_indices (test_review.ReviewRegressions.test_alternative_validates_integer_indices) (ids=[[0]])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_review.py", line 45, in test_alternative_validates_integer_indices
+    alternative(self.model, raw, 1, ids)
+  File "boundary.py", line 96, in alternative
+    if len(movable) != len(set(movable)) or any(i not in range(13) for i in movable):
+                           ^^^^^^^^^^^^
+TypeError: unhashable type: 'list'
+
+======================================================================
+ERROR: test_alternative_validates_integer_indices (test_review.ReviewRegressions.test_alternative_validates_integer_indices) (ids=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_review.py", line 45, in test_alternative_validates_integer_indices
+    alternative(self.model, raw, 1, ids)
+  File "boundary.py", line 96, in alternative
+    if len(movable) != len(set(movable)) or any(i not in range(13) for i in movable):
+       ^^^^^^^^^^^^
+TypeError: object of type 'NoneType' has no len()
+
+======================================================================
+ERROR: test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_review.py", line 34, in test_types_before_numeric_promotion
+    valid = Model(dict(self.state, classes=np.array([1, 2, 3], dtype=np.int64)))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "boundary.py", line 44, in __init__
+    or state.get("features") != list(FEATURES) or state.get("classes") != [1, 2, 3]):
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+
+======================================================================
+FAIL: test_alternative_validates_integer_indices (test_review.ReviewRegressions.test_alternative_validates_integer_indices) (label=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_review.py", line 41, in test_alternative_validates_integer_indices
+    with self.subTest(label=label), self.assertRaises(ValueError):
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_alternative_validates_integer_indices (test_review.ReviewRegressions.test_alternative_validates_integer_indices) (label=np.True_)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_review.py", line 41, in test_alternative_validates_integer_indices
+    with self.subTest(label=label), self.assertRaises(ValueError):
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_full_space_extrapolation_has_nearest_witness (test_review.ReviewRegressions.test_full_space_extrapolation_has_nearest_witness) (magnitude=1000000.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_review.py", line 57, in test_full_space_extrapolation_has_nearest_witness
+    self.assertEqual(a["status"], "verified")
+AssertionError: 'unreachable' != 'verified'
+- unreachable
++ verified
+
+
+======================================================================
+FAIL: test_precision_failure_never_reported_as_empty (test_review.ReviewRegressions.test_precision_failure_never_reported_as_empty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_review.py", line 78, in test_precision_failure_never_reported_as_empty
+    self.assertEqual(result["status"], "verified")
+AssertionError: 'unreachable' != 'verified'
+- unreachable
++ verified
+
+
+======================================================================
+FAIL: test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (column='alcohol')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_review.py", line 23, in test_types_before_numeric_promotion
+    with self.subTest(column=column), self.assertRaises(ValueError):
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (column='ash')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_review.py", line 23, in test_types_before_numeric_promotion
+    with self.subTest(column=column), self.assertRaises(ValueError):
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (column='proline')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_review.py", line 23, in test_types_before_numeric_promotion
+    with self.subTest(column=column), self.assertRaises(ValueError):
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (key='weights')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_review.py", line 29, in test_types_before_numeric_promotion
+    with self.subTest(key=key), self.assertRaises(ValueError):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (key='mean')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_review.py", line 29, in test_types_before_numeric_promotion
+    with self.subTest(key=key), self.assertRaises(ValueError):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (key='scale')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_review.py", line 29, in test_types_before_numeric_promotion
+    with self.subTest(key=key), self.assertRaises(ValueError):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (key='low')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_review.py", line 29, in test_types_before_numeric_promotion
+    with self.subTest(key=key), self.assertRaises(ValueError):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (key='high')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_review.py", line 29, in test_types_before_numeric_promotion
+    with self.subTest(key=key), self.assertRaises(ValueError):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (key='bias')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_review.py", line 29, in test_types_before_numeric_promotion
+    with self.subTest(key=key), self.assertRaises(ValueError):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (label=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_review.py", line 32, in test_types_before_numeric_promotion
+    with self.subTest(label=invalid), self.assertRaises(ValueError):
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (label=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_review.py", line 32, in test_types_before_numeric_promotion
+    with self.subTest(label=invalid), self.assertRaises(ValueError):
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) (label=np.True_)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_review.py", line 32, in test_types_before_numeric_promotion
+    with self.subTest(label=invalid), self.assertRaises(ValueError):
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.016s
+
+FAILED (failures=16, errors=6)

@@ -1,0 +1,42 @@
+{
+  "file": "examples/django-pl.po",
+  "plural_entries": 5,
+  "fuzzy_skipped": 0,
+  "forms": [
+    {
+      "index": 0,
+      "witness": 1
+    },
+    {
+      "index": 1,
+      "witness": 2
+    },
+    {
+      "index": 2,
+      "witness": 0
+    },
+    {
+      "index": 3,
+      "witness": null
+    }
+  ],
+  "coverage": {
+    "mode": "sampled",
+    "tested": 201,
+    "prefix_end": 200
+  },
+  "at": {},
+  "diagnostics": [
+    {
+      "code": "unobserved",
+      "severity": "warning",
+      "line": 20,
+      "message": "no witness in tested counts",
+      "index": 3
+    }
+  ],
+  "rule": {
+    "nplurals": 4,
+    "plural": "(n==1 ? 0 : (n%10>=2 && n%10<=4) && (n%100<12 || n%100>14) ? 1 : n!=1 && (n%10>=0 && n%10<=1) || (n%10>=5 && n%10<=9) || (n%100>=12 && n%100<=14) ? 2 : 3)"
+  }
+}

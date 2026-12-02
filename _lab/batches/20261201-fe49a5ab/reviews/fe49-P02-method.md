@@ -1,0 +1,5 @@
+# Calibridge V1 · 方法与实现独立审查
+评审 /root/p08，2026-12-01 UTC，CPython 3.12.14。使用 `git archive c8cb883cf30f38c9c626a8b8ce5c64fb740f0017 calibridge--fe49a5ab--p02` 在 /tmp 展开；未修改目标。阅读 README、docs/design、源码、5 项单测。
+- `python -B -m unittest discover -s tests -v` 5/5。按 README 全量运行 `python -B calibridge.py run --out /tmp/fe49-p02review/rerun`，与 evidence/main 做 diff -qr，四份文件逐字节一致。stable 1024 的 PAV−identity 为 −0.011568，32 时 +0.018848。
+- 代码路径检查：estimates 只依赖源域 n、h；独立种子域 fit/test；拟合器共用源/目标样本、对数损失同截断、Brier 不截断。主比较公平且无可见目标泄漏。离散缺值 nearest/tie-low 是明示选择，不能推至连续插值。用 random.Random(991) 生成 1000 份 41 档稀疏频数（每档样本数 0..5、hits 均匀 0..n），对比 SciPy isotonic_regression 在观测档的加权拟合，所有误差 <1e-13。
+- **需要修正：小重复数下的区间展示。** 正常 CLI 接受 `python -B calibridge.py run --sizes 32 --seeds 2 --test-size 2 --out /tmp/fe49-p02review/n2`，仍将 1.96×样本标准误差标作 MC 95%。独立用 stable/32 的 seeds 2000..3999 取真均值近似 0.0153679518；seeds 0..1999 两两组对，区间 abs((a+b)/2−mu)<=1.96*abs(a−b)/2 仅 663/1000 包含参考均值。参考均值是估计值，此实验足以揭示区间语义风险。建议小重复数拒绝给区间、或提供小样本区间与明确近似条件；保留原始重复和差值。维护者 P02；需复核 2、32 seeds 用户输出及原主结论。其余主实验在所述范围内通过。

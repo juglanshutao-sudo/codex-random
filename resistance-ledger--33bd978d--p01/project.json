@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P01",
+  "slot": "P01",
+  "title": "热阻账本",
+  "name": "热阻账本",
+  "version": "V3+",
+  "category": "F",
+  "project_path": "resistance-ledger--33bd978d--p01",
+  "owner": "/root/p01",
+  "status": "研发与独立审查通过",
+  "purpose": "研究分层材料上的稳态热传导",
+  "main_user_action": "比较网格面参数与热流误差",
+  "core_mechanism": "非均匀半单元串联热阻、算术面值和闭式误差归因",
+  "inputs_outputs": "层厚、导率、边温 → 温度与逐面热阻缺口",
+  "research": true,
+  "demand_evidenced": false,
+  "claim_sequence": 81,
+  "code_revision": "2469ea68898a40b9e05737cba1d16cc6d21edf3e",
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "run": "README.md",
+  "review": "reviews/README.md",
+  "demo": "evidence/results.png",
+  "stage_log": "evidence/stages.md",
+  "result": "14 个算例比较四种界面方法；512 次薄层平移揭示网格采样遗漏。文献评审另记明预注册文件首次入 Git 晚于第一份原始面板。",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p03",
+      "role": "问题与已有工作",
+      "path": "reviews/P01-p03.md"
+    },
+    {
+      "reviewer": "/root/p04",
+      "role": "方法与实现",
+      "path": "reviews/P01-p04.md"
+    },
+    {
+      "reviewer": "/root/p02",
+      "role": "独立复现与高对比反例",
+      "path": "reviews/P01-p02.md"
+    }
+  ],
+  "verified_artifacts": {
+    "evidence/results.png": "c4013ec701208ae299dd2e898acfd31c6d1f45fbf22c0f5048deafe8cc7cd706",
+    "evidence/panel/hypotheses.json": "238a8dd185e94c2ee836a6e06cd3d7f016591bd63912257b2f789a2ef35f139f",
+    "evidence/phase.csv": "3ad8d4a85d4851bbc44ad0c3dddbd664e80abf589013abe9938bc1206a137bbe"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "equivalent": false,
+  "witness": [
+    "0",
+    "0"
+  ],
+  "left": {
+    "accepted": false,
+    "states": [
+      "start",
+      "zero",
+      null
+    ]
+  },
+  "right": {
+    "accepted": true,
+    "states": [
+      "start",
+      "zero",
+      "integer"
+    ]
+  },
+  "examined_pairs": 7
+}

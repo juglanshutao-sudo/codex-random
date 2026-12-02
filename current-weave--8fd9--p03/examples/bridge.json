@@ -1,0 +1,42 @@
+{
+  "source": "s",
+  "sink": "t",
+  "nodes": [
+    "s",
+    "a",
+    "b",
+    "t"
+  ],
+  "edges": [
+    [
+      "upper-in",
+      "s",
+      "a",
+      1
+    ],
+    [
+      "upper-out",
+      "a",
+      "t",
+      1
+    ],
+    [
+      "lower-in",
+      "s",
+      "b",
+      1
+    ],
+    [
+      "lower-out",
+      "b",
+      "t",
+      2
+    ],
+    [
+      "cross",
+      "a",
+      "b",
+      1
+    ]
+  ]
+}

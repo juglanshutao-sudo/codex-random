@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "project_id": "20261201-d87c50-P07",
+  "slot": "P07",
+  "title": "邀约修订簿 · Invite Ledger",
+  "category": "C",
+  "owner": "/root/p07",
+  "path": "invite-ledger--d87c50--p07",
+  "core_mechanism": "按组织者邀请、取消消息的修订顺序还原当前版本及冲突。",
+  "purpose": "Calendar maintainers reconcile out-of-order meeting updates for one recipient",
+  "inputs_outputs": "Calendar message files → current event decisions, tombstones, conflict/provenance report",
+  "status": "已完成",
+  "version": "V3",
+  "code_commit": "2f918cdc5f3aefcfbeaeb1913fb607b5a7a2716a",
+  "exploratory": false,
+  "demand_evidence": true,
+  "run": "python invite.py examples/inbox/*.ics",
+  "demo": "evidence/bundles.txt",
+  "review": "REVIEW.md",
+  "independent_reviewers": [
+    "/root/p15",
+    "/root"
+  ],
+  "demand_reference": {
+    "batch_note": "discovery/needs.md",
+    "heading": "P07. Reconcile iTIP invitation updates and cancellations",
+    "source": "https://bugzilla.mozilla.org/show_bug.cgi?id=1756547"
+  }
+}

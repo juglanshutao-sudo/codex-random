@@ -1,0 +1,156 @@
+V3 independent methods review a93e6c P03 • ba1cfdb0518f93a053353281649110ea3180b521
+$ cd /tmp/a93e6c-rmethods-final-snapshot/quorum-dice--a93e6c--p03
+$ OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python -B /tmp/a93e6c-rmethods-final-p03.py
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+N 8 a 8 alpha 1/9 step 3 look 1 fixed orders 256 max composite null risk 0
+N 8 a 8 alpha 1/9 step 3 look 1 peek orders 256 max composite null risk 1/14
+N 8 a 8 alpha 1/9 step 3 look 1 lr orders 256 max composite null risk 1/14
+N 11 a 6 alpha 3/11 step 2 look 9 fixed orders 2048 max composite null risk 3/11
+N 11 a 6 alpha 3/11 step 2 look 9 peek orders 2048 max composite null risk 5/14
+N 11 a 6 alpha 3/11 step 2 look 9 lr orders 2048 max composite null risk 1/77
+N 11 a 10 alpha 1/3 step 11 look 3 fixed orders 2048 max composite null risk 2/33
+N 11 a 10 alpha 1/3 step 11 look 3 peek orders 2048 max composite null risk 0
+N 11 a 10 alpha 1/3 step 11 look 3 lr orders 2048 max composite null risk 0
+N 12 a 9 alpha 7/37 step 3 look 8 fixed orders 4096 max composite null risk 1/33
+N 12 a 9 alpha 7/37 step 3 look 8 peek orders 4096 max composite null risk 157/924
+N 12 a 9 alpha 7/37 step 3 look 8 lr orders 4096 max composite null risk 37/924
+N24 true K16 with fixed look varied, otherwise main design
+10 fixed mean 20.71718939291964 risk 0.01803742091802396
+12 fixed mean 19.99892313904967 risk 0.019562850663940985
+15 fixed mean 17.9923273657289 risk 0.04468972943868623
+16 fixed mean 19.574460447794678 risk 0.013595369497913581
+18 fixed mean 19.91470771791138 risk 0.006864988558352402
+20 fixed mean 20.0 risk 0.046583850931677016
+N24 lr primary mean 16.2383139511959
+quorum.py --n 11 --alt 6 --step 11 --look 8 --blue 6 exit 0 N=11, H0: K<=5, K1=6, alpha=1/20, fixed look=8, sequential spacing=11
+true K  rule   early confirmation  false confirm   mean draws
+     6  fixed            6.0606%        0.0000%      10.8182
+     6  peek             0.0000%        0.0000%      11.0000
+     6  lr               0.0000%        0.0000%      11.0000
+quorum.py --n 11 --replay BB? exit 2 usage: quorum.py [-h] [--n N] [--alt ALT] [--alpha ALPHA] [--step STEP]
+                 [--look LOOK] [--blue BLUE] [--replay BY...]
+quorum.py: error: sequence must contain exactly N letters, B or Y
+9 5 1/101 (1, 4, 7) 7 tail cut risk next next-risk, mean 1/126 1/126 1/6 1/6 37/6
+9 5 1/101 (1, 4, 7) 7 inverse_lr cut risk next next-risk, mean 1/5 1/126 1/2 43/126 37/6
+10 8 2/9 (2, 3, 7, 9) 6 tail cut risk next next-risk, mean 1/12 1/7 2/9 67/252 8
+10 8 2/9 (2, 3, 7, 9) 6 inverse_lr cut risk next next-risk, mean 5/28 1/7 5/14 67/252 8
+11 9 4/13 (3, 8) 2 tail cut risk next next-risk, mean 4/33 37/231 14/33 106/231 11
+11 9 4/13 (3, 8) 2 inverse_lr cut risk next next-risk, mean 5/42 2/33 5/6 14/33 11
+8 8 3/4 (1,) 7 tail cut risk next next-risk, mean 1/2 1/2 1 1 15/8
+8 8 3/4 (1,) 7 inverse_lr cut risk next next-risk, mean 1 1/2 None None 15/8
+published/live match 12 tail 52901/2704156 52901/2704156 148572/7429
+published/live match 12 inverse_lr 55/728 52901/2704156 148572/7429
+published/live match every tail 134/7429 30624/676039 3644132/245157
+published/live match every inverse_lr 55/728 126099/2704156 11129374/735471
+reopened exact CSV rows 108
+independent transfer risk 52901/2704156 180679/2704156
+
+exit=0
+
+===== SELF-CONTAINED PROBE (save as probe.py and run in snapshot project) =====
+import itertools, math, os, platform, subprocess, sys
+from collections import Counter
+from fractions import Fraction as F
+sys.path.insert(0,os.getcwd())
+from quorum import Design, distributions, metrics
+print(platform.platform(),sys.version)
+# Build frequencies by complete physical color order (small N); no combinatorial PMF,
+# threshold function or DP from the implementation. Memoize per (t,s) frequencies.
+def direct(d):
+    paths=list(itertools.product((0,1),repeat=d.n))
+    ks=list(map(sum,paths)); denom=Counter(ks)
+    frequencies={k:Counter() for k in (d.n//2,d.alt)}
+    for p,k in zip(paths,ks):
+        if k in frequencies:
+            for t,s in enumerate(itertools.accumulate(p),1):frequencies[k][t,s]+=1
+    curves={}
+    for t in range(1,d.n):
+        for s in range(t+1):
+            fb,fa=frequencies.values()
+            b=d.n//2; a=d.alt
+            tail=F(sum(fb[t,v] for v in range(s,t+1)),denom[b])
+            p0=F(fb[t,s],denom[b]);p1=F(fa[t,s],denom[a])
+            curves[t,s]=(tail<=d.alpha,s>b or (p0>0 and p1/p0>=1/d.alpha))
+    for rule in ('fixed','peek','lr'):
+        bins=Counter()
+        for p,k in zip(paths,ks):
+            stop=d.n
+            for t,s in enumerate(itertools.accumulate(p[:-1]),1):
+                if (t==d.look if rule=='fixed' else t%d.step==0) and curves[t,s][rule=='lr']:
+                    stop=t;break
+            bins[k,stop]+=1
+        observed=distributions(d,rule)
+        assert all(bins[k,t]==val for k,row in enumerate(observed) for t,val in enumerate(row))
+        risk=[metrics(row)[0] for row in observed[:d.n//2+1]]
+        assert risk==sorted(risk)
+        if rule!='peek':assert max(risk)<=d.alpha
+        print('N',d.n,'a',d.alt,'alpha',d.alpha,'step',d.step,'look',d.look,rule,
+              'orders',len(paths),'max composite null risk',max(risk))
+for spec in [(8,8,F(1,9),3,1),(11,6,F(3,11),2,9),(11,10,F(1,3),11,3),(12,9,F(7,37),3,8)]:
+    direct(Design(*spec))
+print('N24 true K16 with fixed look varied, otherwise main design')
+for l in (10,12,15,16,18,20):
+    d=Design(24,16,F(1,20),1,l)
+    counts=distributions(d,'fixed')
+    print(l,'fixed mean',float(metrics(counts[16])[1]),'risk',float(metrics(counts[12])[0]))
+print('N24 lr primary mean',float(metrics(distributions(Design(24,16,F(1,20),1,12),'lr')[16])[1]))
+for opts in [('--n','11','--alt','6','--step','11','--look','8','--blue','6'),('--n','11','--replay','BB?')]:
+    p=subprocess.run([sys.executable,'quorum.py',*opts],capture_output=True,text=True)
+    print('quorum.py',*opts,'exit',p.returncode,(p.stdout+p.stderr).strip())
+import csv, io
+from pathlib import Path
+from paired import compare
+def independent_calibrate(n,alt,alpha,looks,target):
+    paths={k:[] for k in range(n+1)}
+    for x in itertools.product((0,1),repeat=n):
+        prefix=list(itertools.accumulate(x));paths[sum(x)].append(tuple(prefix[t-1] for t in looks))
+    b=n//2
+    fs={k:[Counter(p[j] for p in paths[k]) for j in range(len(looks))] for k in {b,alt}}
+    for mode in ['tail','inverse_lr']:
+        states={}
+        for j,t in enumerate(looks):
+            for s in range(t+1):
+                p0=F(fs[b][j][s],len(paths[b])); p1=F(fs[alt][j][s],len(paths[alt]))
+                if mode=='tail':
+                    value=F(sum(v for x,v in fs[b][j].items() if x>=s),len(paths[b]))
+                elif s>b: value=F(0)
+                elif p0 and p1: value=p0/p1
+                else:continue
+                if value<=1: states[j,s]=value
+        grid=sorted({F(0),F(1),*states.values()})
+        def outcomes(k,cut):
+            stops=[next((looks[j] for j,s in enumerate(p) if states.get((j,s),2)<=cut),n) for p in paths[k]]
+            return F(sum(v<n for v in stops),len(stops)),F(sum(stops),len(stops))
+        actual={cut:max(outcomes(k,cut)[0] for k in range(b+1)) for cut in grid}
+        cutoff=max(v for v in grid if actual[v]<=alpha);u=next((v for v in grid if v>cutoff),None)
+        row=next(r for r in compare(Design(n,alt,alpha,1,n//2),target,looks,'probe') if r['statistic']==mode and r['cutoff_mode']=='calibrated')
+        assert (row['score_cutoff'],row['max_null_risk'],row['early_confirm'],row['mean_draws'],row['next_cutoff'],row['next_boundary_risk'])==(cutoff,actual[cutoff],*outcomes(target,cutoff),u,actual.get(u))
+        print(n,alt,alpha,looks,target,mode,'cut risk next next-risk, mean',cutoff,actual[cutoff],u,actual.get(u),row['mean_draws'])
+for spec in [(9,5,F(1,101),(1,4,7),7),(10,8,F(2,9),(2,3,7,9),6),(11,9,F(4,13),(3,8),2),(8,8,F(3,4),(1,),7)]:
+    independent_calibrate(*spec)
+live=subprocess.check_output([sys.executable,'-B','paired.py','--sweep'])
+assert live==Path('evidence/matched-v3.csv').read_bytes()
+tab=list(csv.DictReader(io.StringIO(live.decode())))
+for r in tab:
+    if r['schedule'] in ('12','every') and r['cutoff_mode']=='calibrated':
+        print('published/live match',r['schedule'],r['statistic'],r['score_cutoff'],r['max_null_risk'],r['mean_draws'])
+print('reopened exact CSV rows',len(tab))
+# Propagate probabilities under K=12 without replacement; count mass crossing
+# the single-look tail cutoff when it is moved to a new schedule.
+def transferred(looks,cutoff):
+    live={0:F(1)};total=F(0)
+    for t in range(1,24):
+        dest=Counter()
+        for s,prob in live.items():
+            avail_b=12-s;avail_y=12-(t-1-s)
+            if avail_b: dest[s+1]+=prob*F(avail_b,25-t)
+            if avail_y: dest[s]+=prob*F(avail_y,25-t)
+        live={}
+        for s,prob in dest.items():
+            tail=F(sum(math.comb(12,x)*math.comb(12,t-x) for x in range(s,min(12,t)+1) if t-x<=12),math.comb(24,t))
+            if t in looks and tail<=cutoff: total+=prob
+            else:live[s]=prob
+    return total
+cutoff=F(52901,2704156)
+print('independent transfer risk',transferred([12],cutoff),transferred(range(1,24),cutoff))
+assert transferred(range(1,24),cutoff)==F(180679,2704156)

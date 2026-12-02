@@ -1,0 +1,11 @@
+# P08 final independent recheck
+
+Reviewer /root/p14. Frozen candidate 4eab4b16eab6030033d870738a366ee6985e4e73 compared with b993cbfc014322437024f256d01edf8cf5f46d0a. Linux, CPython 3.12.14. Read the changed streaming reporter and channel reduction code. Eight bundled test groups passed with `python3 -B -m unittest -v`.
+
+**Closed P08-R14-1.** Reran the open-producer reproduction in [the initial review](P08-review.md) with the ImageMagick red–blue fixture. Select reported stdout ready while the producer remained open (True), and the consumer obtained both JSON records when the stream completed (2). The dedicated pipe test also read and decoded a full record before EOF. The ImageMagick 16-bit and 8-bit frame ranges and hashes matched the initial review. A truncated second frame again diagnosed the first missing byte (347) and left no split directory.
+
+**Channel and invalid-sample oracle.** In new 311×101×5 one-byte and 201×89×7 big-endian two-byte frames, pixel n, plane p has value `(29*n + 17*(p+1)) % (MAXVAL-21*p+1)`. All channel slices span the 65536-byte input block boundary at different phases. For MAXVAL 210 the five maxima were [210,189,168,147,126], for 4095 the seven maxima were [4095,4074,4053,4032,4011,3990,3969]; every minimum was zero. All matched independent whole-array slicing and the raw hashes matched. At index i=65536/sample_size+3 and again at i+2, inserted MAXVAL+1 and MAXVAL+18 respectively. Both commands rejected the physically first invalid sample: byte 65589, pixel (45,42), plane 4 for one-byte samples; byte 65592, pixel (58,23), plane 4 for two-byte samples.
+
+**Measured comparison.** Used 700×500×5 frames of values 0…249 or their multiples of 251, repeated in raster order. Timed three full CLI stdin inspections per version with perf_counter and compared all output bytes. Median V1 → final was 166.1 → 74.4 ms (2.23×) for 8-bit and 243.6 → 131.7 ms (1.85×) for 16-bit. Timing includes interpreter launch and pipe transfer. Confirmed the claimed direction on independently chosen dimensions and content. The measured benefit is specific to this machine and these inputs.
+
+P08 passes the reviewed functional, fidelity, live-stream, boundary and final change checks. No issue remains open from this review.

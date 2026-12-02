@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261201-228c491e5f",
+  "project_id": "20261201-228c491e5f-P05",
+  "slot": "P05",
+  "owner_agent": "/root/p05",
+  "project_path": "punch-desk--228c491e5f--p05",
+  "title": "指卡复核台",
+  "category": "C",
+  "purpose": "定向赛计时员核对控制点打卡",
+  "core_mechanism": "按有序赛道匹配指卡序列保留重复点错序及补打证据",
+  "exploratory": false,
+  "demand_driven": true,
+  "version": "V3",
+  "status": "研发与独立复验通过",
+  "research_validated": true,
+  "review": "reviews/README.md",
+  "demo": "evidence/v3-example/appeals.html",
+  "run": "python punch_desk.py card examples/club-night --bib 001",
+  "verified_revision": "6324d15bbfc0d5980d5ac85b8008bef5056d8885",
+  "independent_reviewers": [
+    "/root/ordinary"
+  ]
+}

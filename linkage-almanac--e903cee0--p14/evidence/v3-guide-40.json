@@ -1,0 +1,55 @@
+{
+  "name": "Lift guide",
+  "unit": "mm",
+  "branch": "open",
+  "geometry": {
+    "ground": 100.0,
+    "crank": 45.0,
+    "coupler": 72.0,
+    "rocker": 52.0,
+    "point": [
+      38.0,
+      16.0
+    ]
+  },
+  "samples": 181,
+  "counts": {
+    "impossible": 70,
+    "regular": 111
+  },
+  "operating_windows": {
+    "min_acute_transmission_deg": 40.0,
+    "intervals_one_turn": [
+      {
+        "from_deg": 0.0,
+        "to_deg": 100.23478992728785,
+        "include_from": true,
+        "include_to": true
+      },
+      {
+        "from_deg": 259.76521007271214,
+        "to_deg": 360.0,
+        "include_from": true,
+        "include_to": true
+      }
+    ]
+  },
+  "segments": 1,
+  "limits_one_turn": [
+    {
+      "angle_deg": 111.85959215021533,
+      "geometry": "external",
+      "continuation_switch": false
+    },
+    {
+      "angle_deg": 248.14040784978465,
+      "geometry": "external",
+      "continuation_switch": false
+    }
+  ],
+  "minimum_sampled_transmission": {
+    "angle_deg": -110.0,
+    "transmission_deg": 15.513838997103434
+  },
+  "max_sampled_closure_error": 2.842170943040401e-14
+}

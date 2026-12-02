@@ -1,0 +1,11 @@
+# Batch 20261201-d87c50 · contributor handoff
+
+The batch lead owns Git and the coordination branch. Each project lead owns only its registered project directory. Python 3 and standard library or installed subject-specific tools are available. Build standalone commands with relative paths. Do not depend on this handoff or sibling works for runtime.
+
+## Acceptance
+
+Record the chosen goal, actual target audience and end-to-end behavior. Record at least three inspected comparable works with specific URLs, what you inspected, which benchmark capability you pursued and what still differs. Cite direct demand evidence with date for practical tools. For research, prespecify the method, independent baseline, testable claim, inputs and counterexamples before measuring. State each conclusion at the strength supported by the data. Ship the raw runs, sample input, output and a repeatable command. Give dependencies and actual tool versions, and clarify origins and license terms without making unsupported licensing claims.
+
+Identify stages in a rounds ledger. V0 establishes a risky mechanism with executable evidence. V1 completes the promised user workflow. V2 addresses independently reported findings, with the original finding, affected version, change and independent re-run. V3 measurably narrows a major remaining gap against references (correctness under hard conditions, reliability, quality or performance). Handle further significant actionable gaps. A repeated unchanged check is a verification, not an iteration. Do not manufacture findings. Signal V0 and V1 to the batch lead and stop editing the reviewed files until review snapshot is taken. Independent reviewers do not change those files. The batch lead records exact commits and arranges separate verification.
+
+For UI projects, use the native Designer sources and local tooling documented in designer.md. Compare four distinct layout/design directions, choose autonomously; operate the built interface and capture desktop/mobile states. Independent screenshot reviews happen before design explanation or code access. For generated visual or audio artifacts render or decode the actual output and inspect it. Use original assets or clearly documented redistributable sources.

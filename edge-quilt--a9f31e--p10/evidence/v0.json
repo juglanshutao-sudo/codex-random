@@ -1,0 +1,90 @@
+{
+  "trials": 700,
+  "feasible": 540,
+  "impossible": 160,
+  "backtrackExample": {
+    "input": {
+      "format": "edge-quilt",
+      "version": 1,
+      "title": "Fenland study",
+      "width": 2,
+      "height": 2,
+      "seed": "probe-84",
+      "tiles": [
+        {
+          "id": "t1",
+          "name": "Reed bed",
+          "edges": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "motif": "reed"
+        },
+        {
+          "id": "t2",
+          "name": "Alder grove",
+          "edges": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "motif": "grove"
+        },
+        {
+          "id": "t3",
+          "name": "Field station",
+          "edges": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "motif": "croft"
+        },
+        {
+          "id": "t4",
+          "name": "East bend",
+          "edges": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "motif": "grove"
+        }
+      ],
+      "pins": {}
+    },
+    "output": {
+      "status": "solved",
+      "map": [
+        "t1",
+        "t3",
+        "t1",
+        "t4"
+      ],
+      "witness": null,
+      "stats": {
+        "decisions": 3,
+        "backtracks": 1,
+        "reductions": 7
+      }
+    }
+  },
+  "pinnedConflict": {
+    "from": 0,
+    "to": 1,
+    "direction": 1,
+    "fromEdges": [
+      1
+    ],
+    "toEdges": [
+      0
+    ]
+  },
+  "maximumSheet": "18 by 18 valid",
+  "zeroDecisions": "limit"
+}

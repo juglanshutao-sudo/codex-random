@@ -1,0 +1,69 @@
+{
+  "status": "between_reachable_heights",
+  "target_height_fm": 5000000000000,
+  "recommended_count": 1,
+  "search": "bitset",
+  "by_count": [
+    {
+      "count": 0,
+      "abs_height_error_fm": 5000000000000,
+      "nearest_heights_nm": [
+        0
+      ],
+      "stacks": [
+        {
+          "pieces": [],
+          "height_nm": 0,
+          "height_bound_nm": 0,
+          "angle_deg": 0.0,
+          "signed_angle_error_arcsec": -108000.0,
+          "angle_interval_deg": [
+            0.0,
+            0.0
+          ],
+          "interval_domain_clipped": false
+        }
+      ],
+      "more_stacks": false
+    },
+    {
+      "count": 1,
+      "abs_height_error_fm": 1000000000,
+      "nearest_heights_nm": [
+        4999000,
+        5001000
+      ],
+      "stacks": [
+        {
+          "pieces": [
+            "low"
+          ],
+          "height_nm": 4999000,
+          "height_bound_nm": 25,
+          "angle_deg": 29.993384273757098,
+          "signed_angle_error_arcsec": -23.816614474448272,
+          "angle_interval_deg": [
+            29.992888183179936,
+            29.99388037673552
+          ],
+          "interval_domain_clipped": false
+        },
+        {
+          "pieces": [
+            "high"
+          ],
+          "height_nm": 5001000,
+          "height_bound_nm": 25,
+          "angle_deg": 30.006616167306024,
+          "signed_angle_error_arcsec": 23.818202301687563,
+          "angle_interval_deg": [
+            30.006119878254104,
+            30.0071124687665
+          ],
+          "interval_domain_clipped": false
+        }
+      ],
+      "more_stacks": false
+    }
+  ]
+}

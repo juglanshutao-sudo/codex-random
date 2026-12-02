@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261201-228c491e5f",
+  "project_id": "20261201-228c491e5f-P07",
+  "slot": "P07",
+  "owner_agent": "/root/p07",
+  "project_path": "wing-preset--228c491e5f--p07",
+  "title": "侧台道具预置簿",
+  "category": "C",
+  "purpose": "剧务按场次管理实物道具流转",
+  "core_mechanism": "逐提示检查带副本标识的道具保管人与位置及复位链",
+  "exploratory": false,
+  "demand_driven": true,
+  "version": "V3",
+  "status": "研发与独立复验通过",
+  "research_validated": true,
+  "review": "reviews/README.md",
+  "demo": "examples/right-change.html",
+  "run": "python wing_preset.py audit examples/dress-1.json",
+  "verified_revision": "859c1856d53d14e4be092c1f7a6da657466337c7",
+  "independent_reviewers": [
+    "/root/ordinary"
+  ]
+}

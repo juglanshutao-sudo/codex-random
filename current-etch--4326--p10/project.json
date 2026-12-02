@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-43268cd3-P10",
+  "batch_id": "20261201-43268cd3",
+  "slot": "P10",
+  "category": "A",
+  "owner": "/root/p10",
+  "project_path": "current-etch--4326--p10",
+  "purpose": "图形艺术读者",
+  "main_user_action": "改变场与版次，生成可复印的流线作品",
+  "core_mechanism": "向量场双向积分与空间间隔抑制使墨线疏密显形",
+  "title": "流线版画",
+  "keywords": [
+    "流线",
+    "向量场",
+    "双笔",
+    "SVG"
+  ],
+  "run": "python3 -m http.server 4410 --bind 127.0.0.1",
+  "demand_evidence": null,
+  "demo": "fixtures/plate-42.svg",
+  "version": "V3",
+  "exploration": false,
+  "verified_code": "94bea5aa04547a971bf2be18c8b6ca52da2ff6aa",
+  "evidence": [
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/pen-travel.json",
+    "evidence/browser.json"
+  ],
+  "independent_reviews": [
+    {
+      "role": "visual",
+      "reviewer": "/root/p15",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P10-visual.md"
+    },
+    {
+      "role": "review",
+      "reviewer": "/root/p15",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P10-review.md"
+    },
+    {
+      "role": "final",
+      "reviewer": "/root/p15",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P10-final.md"
+    }
+  ],
+  "review": "../_lab/batches/20261201-43268cd3/reviews/P10-final.md",
+  "status": "已完成 · 已整合验证"
+}

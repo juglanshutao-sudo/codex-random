@@ -1,0 +1,11 @@
+const assert = require('node:assert/strict');
+const {initial,at,nearest} = require('../growth.js');
+const base = {...initial,frame:91,events:[]};
+const point = {x:688,y:292};
+const edit={...base,events:[{at:47,tool:'add',...point}]};
+const a=at(base), b=at(edit);
+const inside=s=>s.nodes.filter(n=>Math.hypot(n.x-point.x,n.y-point.y)<=42).length;
+assert.deepEqual(b.nodes,at(edit).nodes);
+assert(inside(b)-inside(a)>=5,'edge intervention must measurably change topology');
+assert.deepEqual(nearest({x:0,y:1},[{x:-1,y:0},{x:1,y:0}]),{best:0,d2:2});
+console.log(JSON.stringify({experiment:'V0 edge colony, same initial field',seed:base.seed,at:47,readAt:91,point,controlNodes:inside(a),treatedNodes:inside(b),controlTotal:a.nodes.length,treatedTotal:b.nodes.length,identicalReplay:true,tieOwner:0},null,2));

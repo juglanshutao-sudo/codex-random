@@ -1,0 +1,23 @@
+!Account
+NChecking
+TBank
+^
+!Type:Bank
+D10/01/2025
+T-207.50
+PCard payoff and fee
+S[Card]
+$-200.00
+SBank Charges
+$-7.50
+^
+!Account
+NCard
+TCCard
+^
+!Type:CCard
+D10/02/2025
+T200.00
+PDirect payment
+L[Checking]
+^

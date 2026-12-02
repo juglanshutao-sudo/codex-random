@@ -1,0 +1,25 @@
+{
+  "slot": "P06",
+  "source_commit": "e433cbf2ab15f1b7311b994088f1340725cdbce3",
+  "source_tree": "34a3542b28ada423710162d58bc510a17a4af076",
+  "commands": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-q"
+    ],
+    [
+      "python",
+      "-B",
+      "tests/read_midi.py",
+      "demo/first-entry"
+    ]
+  ],
+  "exit_code": 0,
+  "output_sha256": "56bc22d98d981ff79255e8df5101b51f2fecd7595b017a0b5ed87ad70fe31630"
+}

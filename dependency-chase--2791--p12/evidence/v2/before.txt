@@ -1,0 +1,13 @@
+....F
+======================================================================
+FAIL: test_punctuation_distinguishes_one_attribute_from_two (test_cli.Interface.test_punctuation_distinguishes_one_attribute_from_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/dependency-chase--2791--p12/tests/test_cli.py", line 31, in test_punctuation_distinguishes_one_attribute_from_two
+    self.assertIn('{"A, B"}', report.stdout)
+AssertionError: '{"A, B"}' not found in '关系 {A, B, A, B}\n候选键  {A, B}、{A, B}\n无损连接  是\n依赖保持  是\n\n属性闭包\n  未指定查询\n\n多表 chase（行、FD 从 1 编号；各列的 0 为目标值）\n  行 1 {A, B, A, B}  [0, 0, 0]\n  行 1 已全为 0\n\n逐条检查局部依赖\n  FD1 {A, B} → {A, B}  保持\n    子表 1  {A, B} → {A, B}（完整 F 的推导为 FD1）\n  FD2 {A, B} → {A, B}  保持\n    子表 1  {A, B} → {A, B}（完整 F 的推导为 FD2）\n'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.741s
+
+FAILED (failures=1)

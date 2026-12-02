@@ -1,0 +1,18 @@
+test_cascade (test_foundry.AssemblerTests.test_cascade) ... ok
+test_countdown (test_foundry.AssemblerTests.test_countdown) ... ok
+test_errors (test_foundry.AssemblerTests.test_errors) ... ok
+test_long_edges (test_foundry.AssemblerTests.test_long_edges) ... ok
+test_short_edges (test_foundry.AssemblerTests.test_short_edges) ... ok
+test_full_workflow (test_foundry.CommandTests.test_full_workflow) ... ok
+test_exact_instruction_budget (test_foundry.LimitTests.test_exact_instruction_budget) ... ok
+test_failed_assembly_preserves_destination (test_foundry.LimitTests.test_failed_assembly_preserves_destination) ... ok
+test_image_limit (test_foundry.LimitTests.test_image_limit) ... ok
+test_last_step_falls_off (test_foundry.LimitTests.test_last_step_falls_off) ... ok
+test_hand_encoded (test_foundry.MachineTests.test_hand_encoded) ... ok
+test_invalid_binary (test_foundry.MachineTests.test_invalid_binary) ... ok
+test_vm_faults (test_foundry.MachineTests.test_vm_faults) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.221s
+
+OK

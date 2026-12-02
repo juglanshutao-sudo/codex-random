@@ -1,0 +1,193 @@
+{
+  "format": "e5m2",
+  "traces": [
+    {
+      "exact": "61440",
+      "mode": "even",
+      "bracket": [
+        {
+          "raw": 123,
+          "bits": "01111011",
+          "sign": 0,
+          "exponent": 30,
+          "fraction": 3,
+          "kind": "normal",
+          "value": "57344"
+        },
+        {
+          "raw": 124,
+          "bits": "01111100",
+          "sign": 0,
+          "exponent": 31,
+          "fraction": 0,
+          "kind": "infinity",
+          "value": "inf"
+        }
+      ],
+      "result": {
+        "raw": 124,
+        "bits": "01111100",
+        "sign": 0,
+        "exponent": 31,
+        "fraction": 0,
+        "kind": "infinity",
+        "value": "inf"
+      },
+      "error": null,
+      "grid": {
+        "unit": "8192",
+        "quotient": 7,
+        "remainder": 1,
+        "denominator": 2,
+        "increment": true,
+        "half_on_grid": true
+      },
+      "tie": true,
+      "virtual_successor": "65536",
+      "beyond_finite_range": true,
+      "overflow": true,
+      "tiny_inexact_after": false
+    },
+    {
+      "exact": "61440",
+      "mode": "zero",
+      "bracket": [
+        {
+          "raw": 123,
+          "bits": "01111011",
+          "sign": 0,
+          "exponent": 30,
+          "fraction": 3,
+          "kind": "normal",
+          "value": "57344"
+        },
+        {
+          "raw": 124,
+          "bits": "01111100",
+          "sign": 0,
+          "exponent": 31,
+          "fraction": 0,
+          "kind": "infinity",
+          "value": "inf"
+        }
+      ],
+      "result": {
+        "raw": 123,
+        "bits": "01111011",
+        "sign": 0,
+        "exponent": 30,
+        "fraction": 3,
+        "kind": "normal",
+        "value": "57344"
+      },
+      "error": "-4096",
+      "grid": {
+        "unit": "8192",
+        "quotient": 7,
+        "remainder": 1,
+        "denominator": 2,
+        "increment": false,
+        "half_on_grid": true
+      },
+      "tie": true,
+      "virtual_successor": "65536",
+      "beyond_finite_range": true,
+      "overflow": false,
+      "tiny_inexact_after": false
+    },
+    {
+      "exact": "61440",
+      "mode": "up",
+      "bracket": [
+        {
+          "raw": 123,
+          "bits": "01111011",
+          "sign": 0,
+          "exponent": 30,
+          "fraction": 3,
+          "kind": "normal",
+          "value": "57344"
+        },
+        {
+          "raw": 124,
+          "bits": "01111100",
+          "sign": 0,
+          "exponent": 31,
+          "fraction": 0,
+          "kind": "infinity",
+          "value": "inf"
+        }
+      ],
+      "result": {
+        "raw": 124,
+        "bits": "01111100",
+        "sign": 0,
+        "exponent": 31,
+        "fraction": 0,
+        "kind": "infinity",
+        "value": "inf"
+      },
+      "error": null,
+      "grid": {
+        "unit": "8192",
+        "quotient": 7,
+        "remainder": 1,
+        "denominator": 2,
+        "increment": true,
+        "half_on_grid": true
+      },
+      "tie": true,
+      "virtual_successor": "65536",
+      "beyond_finite_range": true,
+      "overflow": true,
+      "tiny_inexact_after": false
+    },
+    {
+      "exact": "61440",
+      "mode": "down",
+      "bracket": [
+        {
+          "raw": 123,
+          "bits": "01111011",
+          "sign": 0,
+          "exponent": 30,
+          "fraction": 3,
+          "kind": "normal",
+          "value": "57344"
+        },
+        {
+          "raw": 124,
+          "bits": "01111100",
+          "sign": 0,
+          "exponent": 31,
+          "fraction": 0,
+          "kind": "infinity",
+          "value": "inf"
+        }
+      ],
+      "result": {
+        "raw": 123,
+        "bits": "01111011",
+        "sign": 0,
+        "exponent": 30,
+        "fraction": 3,
+        "kind": "normal",
+        "value": "57344"
+      },
+      "error": "-4096",
+      "grid": {
+        "unit": "8192",
+        "quotient": 7,
+        "remainder": 1,
+        "denominator": 2,
+        "increment": false,
+        "half_on_grid": true
+      },
+      "tie": true,
+      "virtual_successor": "65536",
+      "beyond_finite_range": true,
+      "overflow": false,
+      "tiny_inexact_after": false
+    }
+  ]
+}

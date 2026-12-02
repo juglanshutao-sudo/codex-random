@@ -1,0 +1,27 @@
+Python 3.12.14
+test_cli_errors_and_stdin (test_lineage.InferenceTests.test_cli_errors_and_stdin) ... ok
+test_finite_model_shared_or_fresh (test_lineage.InferenceTests.test_finite_model_shared_or_fresh) ... ok
+test_generated_ground_types_and_alpha_renaming (test_lineage.InferenceTests.test_generated_ground_types_and_alpha_renaming) ... ok
+test_principal_types (test_lineage.InferenceTests.test_principal_types) ... ok
+test_rejection_spans (test_lineage.InferenceTests.test_rejection_spans) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.130s
+
+OK
+$ python3 lineage.py examples/capture-error.lin
+examples/capture-error.lin:4:20: type-mismatch: argument requires Bool, found Int
+  (succ alias, not alias)
+                   ^^^^^
+exit 1
+$ python3 lineage.py examples/composition.lin
+(Int, Bool)
+exit 0
+$ python3 lineage.py examples/infinite.lin
+examples/infinite.lin:2:8: infinite-type: argument would equate 'a with 'a -> 'b
+  self self
+       ^^^^
+exit 1
+$ python3 lineage.py examples/principal.lin
+'a -> ('a, 'a)
+exit 0

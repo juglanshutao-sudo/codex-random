@@ -1,0 +1,11 @@
+Owner verification following V3 changes on Linux / Python 3.12.14
+HSL feed version 2026-12-01 05:43:27. See examples/hsl/ATTRIBUTION.md.
+Input ZIP bytes 90859087
+Input ZIP SHA-256 66a44f736d33a3c5ca9dc5b93eaadad0351e2387ca9959367144102fdffec149
+python -B servicefold.py audit /tmp/p06-hsl.zip 1001_20261130_Ke_1_0537 --json > /tmp/p06-final-full.json
+python -B servicefold.py audit examples/hsl 1001_20261130_Ke_1_0537 --json > evidence/hsl.json
+cmp evidence/hsl.json /tmp/p06-final-full.json
+cmp exited 0
+Full and reduced output SHA-256 eb59602b99977eeb68426ae95041f1b27f083926d80ab422e6c1ff4847e8aa43
+Stops 27 anchors 241 RMS m 2.99
+Maximum absolute producer-fit chainage difference (m) 18.44

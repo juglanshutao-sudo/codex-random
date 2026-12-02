@@ -1,0 +1,23 @@
+{
+  "project_id": "20261201-3b56c536-P14",
+  "batch_id": "20261201-3b56c536",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "title": "Detentbench",
+  "category": "F",
+  "mechanism": "Integer-time A/B trace replay, reversible contact bounce and periodic quadrature decoding against edge and motion references",
+  "summary": "Find the first polling interval that hides a rotary encoder detent, in a motion recipe or a recorded pair of logic levels.",
+  "status": "review_pending",
+  "version": "V3",
+  "entry": "detentbench.py",
+  "evidence": [
+    "evidence/reversal_samples.csv",
+    "evidence/blackout.json",
+    "ITERATIONS.md"
+  ],
+  "verify_argv": [
+    "python3",
+    "-B",
+    "verify.py"
+  ]
+}

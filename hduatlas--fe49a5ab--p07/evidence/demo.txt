@@ -1,0 +1,14 @@
+HDU	TYPE	NAME	AXES	BITPIX	HEADER	DATA	BYTES	UNIT
+0	PRIMARY	PRIMARY	-	8	0	5760	0	
+1	BINTABLE	LIGHTCURVE	100x476	8	5760	20160	47600	
+2	IMAGE	APERTURE	10x7	32	69120	74880	280	
+hdu,x,y,stored,physical,status,unit
+2,5,4,3,3,ok,
+hdu,x,y,stored,physical,status,unit
+0,1,1,-4,9.00,ok,adu/s
+0,2,1,0,10.00,ok,adu/s
+0,3,1,4,11.00,ok,adu/s
+0,1,2,-32768,,blank,adu/s
+0,2,2,257,74.25,ok,adu/s
+0,3,2,-2,9.50,ok,adu/s
+Optimal-aperture pixels in exported 4..7 by 3..5 window: [(5, 4), (6, 4), (7, 4), (5, 5), (6, 5), (7, 5)]

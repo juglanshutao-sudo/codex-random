@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "title": "潮尺  /  Soundings",
+  "opening_ms": 900,
+  "projectors": {
+    "A": {
+      "advance_ms": 1150,
+      "capacity": 80
+    },
+    "B": {
+      "advance_ms": 1350,
+      "capacity": 80
+    }
+  },
+  "slides": [
+    {
+      "title": "退潮刻线",
+      "image": "assets/tide-01.jpg",
+      "hold_ms": 1600,
+      "fade_ms": 1200,
+      "curve": "smooth"
+    },
+    {
+      "title": "岸灯未点",
+      "image": "assets/tide-02.jpg",
+      "hold_ms": 1850,
+      "fade_ms": 1400,
+      "curve": "smooth"
+    },
+    {
+      "title": "过橹",
+      "image": "assets/tide-03.jpg",
+      "hold_ms": 1650,
+      "fade_ms": 1800,
+      "curve": "linear"
+    },
+    {
+      "title": "回水",
+      "image": "assets/tide-04.jpg",
+      "hold_ms": 1950,
+      "fade_ms": 1600,
+      "curve": "smooth"
+    },
+    {
+      "title": "灯室初明",
+      "image": "assets/tide-05.jpg",
+      "hold_ms": 1800,
+      "fade_ms": 2000,
+      "curve": "smooth"
+    },
+    {
+      "title": "夜航",
+      "image": "assets/tide-06.jpg",
+      "hold_ms": 2600,
+      "fade_ms": 1650,
+      "curve": "smooth"
+    }
+  ]
+}

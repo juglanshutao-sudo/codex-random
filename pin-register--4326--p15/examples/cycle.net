@@ -1,0 +1,5 @@
+# Tail is downstream and must not appear in the cycle witness.
+gate tail buf y
+gate x not z
+gate y and x 1
+gate z buf y
