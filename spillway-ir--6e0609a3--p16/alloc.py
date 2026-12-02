@@ -1,4 +1,5 @@
 """Whole-interval linear scan, stack-slot coloring and lowering."""
+from collections import defaultdict, deque
 import heapq
 
 
@@ -51,29 +52,69 @@ def allocate(block, registers):
     return spans, homes, slots
 
 
-def build(source, registers):
+class ReloadPlanner:
+    """Plan two scratch reads before a possibly aliasing scratch write."""
+
+    def __init__(self, block, homes, registers, reuse):
+        self.homes = homes
+        self.scratch = (registers - 2, registers - 1)
+        self.cached = {}
+        self.future = defaultdict(deque)
+        self.reuse = reuse
+        if reuse:
+            for i, stmt in enumerate(block):
+                for name in set(stmt.uses()):
+                    self.future[name].append(i)
+
+    def victim(self, candidates):
+        def distance(r):
+            name = self.cached.get(r)
+            uses = self.future.get(name)
+            return uses[0] if uses else float("inf")
+        return max(candidates, key=distance)
+
+    def operands(self, stmt, code):
+        used = dict.fromkeys(stmt.uses())
+        if self.reuse:
+            for name in used:
+                self.future[name].popleft()
+        else:
+            self.cached.clear()
+        # Pin all hits before choosing victims, including hits for a right
+        # operand which follows a missing left operand.
+        regs = {name: reg for reg, name in self.cached.items() if name in used}
+        for name in used:
+            kind, loc = self.homes[name]
+            if kind == "reg":
+                regs[name] = loc
+            elif name not in regs:
+                available = [r for r in self.scratch if r not in regs.values()]
+                reg = self.victim(available) if self.reuse else available[0]
+                code.append(["LD", reg, loc])
+                self.cached[reg] = name
+                regs[name] = reg
+        return [regs[name] for name in stmt.uses()]
+
+    def destination(self, name):
+        reg = self.victim(self.scratch) if self.reuse else self.scratch[0]
+        self.cached[reg] = name
+        return reg
+
+
+def build(source, registers, reuse_reloads=False):
     from ir import parse
     block = parse(source)
     spans, homes, slots = allocate(block, registers)
     lengths, code = [], []
+    reloads = ReloadPlanner(block, homes, registers, reuse_reloads)
     for stmt in block:
         begin = len(code)
-        materialized = {}
-        operands = []
-        for name in stmt.uses():
-            kind, number = homes[name]
-            if kind == "slot":
-                if name not in materialized:
-                    scratch = registers - 2 + len(materialized)
-                    code.append(["LD", scratch, number])
-                    materialized[name] = scratch
-                number = materialized[name]
-            operands.append(number)
+        operands = reloads.operands(stmt, code)
         if stmt.op == "ret":
             code.append(["RET", stmt.bits, operands[0]])
         else:
             kind, home = homes[stmt.name]
-            dest = home if kind == "reg" else registers - 2
+            dest = home if kind == "reg" else reloads.destination(stmt.name)
             if stmt.op in ("const", "arg"):
                 code.append(["IMM" if stmt.op == "const" else "ARG",
                              stmt.bits, dest, stmt.args[0]])

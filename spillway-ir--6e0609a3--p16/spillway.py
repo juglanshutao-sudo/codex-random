@@ -92,6 +92,7 @@ def main(argv=None):
         p = sub.add_parser(name)
         p.add_argument("path", type=Path)
         if name != "run":
+            p.add_argument("--reuse-reloads", action="store_true", help="reuse valid scratch copies across groups")
             p.add_argument("-k", type=int, default=3, help="total physical registers, 2..32")
         if name == "compile":
             p.add_argument("-o", dest="output", type=Path, required=True)
@@ -105,7 +106,7 @@ def main(argv=None):
         if args.cmd == "run":
             run(json.loads(text), args.args, args.trace, args.timeline)
         else:
-            package = build(text, args.k)
+            package = build(text, args.k, args.reuse_reloads)
             if args.cmd == "demo":
                 run(package, args.args, args.trace, args.timeline)
             else:

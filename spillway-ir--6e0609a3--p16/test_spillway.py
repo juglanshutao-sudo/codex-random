@@ -29,6 +29,26 @@ class SpillwayTests(unittest.TestCase):
         self.assertEqual(result, interpret(block, [101, -41, 23]))
         self.assertEqual(artifact, build(PRESSURE, 3))
 
+    def test_reuse_pins_right_input_during_left_reload(self):
+        base = build(PRESSURE, 3)
+        optimized = build(PRESSURE, 3, reuse_reloads=True)
+        self.assertEqual(base["homes"], optimized["homes"])
+        self.assertEqual(optimized, build(PRESSURE, 3, reuse_reloads=True))
+        block = verify(optimized)
+        image = optimized["target"]
+        # %a must be reloaded. %b survives in r2 across the load and the
+        # subtraction result which formerly occupied r1 is dead.
+        self.assertEqual(image["code"][9:12],
+                         [["LD", 1, 0], ["XOR", 8, 1, 1, 2], ["ST", 0, 1]])
+        stats = pressure(image)
+        self.assertEqual((stats["loads"], stats["stores"], stats["peak_registers"]), (1, 4, 3))
+        for v in ([101, -41, 23], [0, 0, 0], [-99999, 1024, 127]):
+            self.assertEqual(execute(image, v)[0], interpret(block, v))
+
+    def test_equal_cost_when_no_spills(self):
+        text = (ROOT/"examples/clear.ssa").read_text()
+        self.assertEqual(build(text, 4), build(text, 4, reuse_reloads=True))
+
     def test_no_spill_and_reused_register(self):
         bundle = build((ROOT/"examples/clear.ssa").read_text(), 4)
         verify(bundle)
@@ -122,6 +142,10 @@ class SpillwayTests(unittest.TestCase):
             replay = cmd("run", dest, "--args", 101, -41, 23, "--trace")
             self.assertEqual(replay.returncode, 0)
             self.assertIn("SSA 54   TARGET 54", replay.stdout)
+            optimized = Path(tmp)/"optimized.json"
+            self.assertEqual(cmd("compile", ROOT/"examples/pressure.ssa", "--reuse-reloads",
+                                 "-o", optimized).returncode, 0)
+            self.assertIn("LD=1  ST=4", cmd("run", optimized, "--args", 101,-41,23).stdout)
             before = dest.read_bytes()
             self.assertEqual(cmd("compile", ROOT/"examples/bad-type.ssa", "-o", dest).returncode, 2)
             self.assertEqual(dest.read_bytes(), before)
