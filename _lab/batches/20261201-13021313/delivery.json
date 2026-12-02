@@ -162,7 +162,7 @@
       "title": "黄铜信使",
       "category": "B",
       "owner": "/root/p09",
-      "status": "研发与独立复验通过，等待主分支整合",
+      "status": "已交付主分支并核对远端",
       "exploration": false,
       "reviews": [
         "reviews/final.md",
@@ -170,7 +170,10 @@
       ],
       "tested_commit": "9a01faaca24ec25f3d1249b04b01c25c732fc5ed",
       "source_commit": "9a01faaca24ec25f3d1249b04b01c25c732fc5ed",
-      "evidence": "evidence/strategy.csv"
+      "evidence": "evidence/strategy.csv",
+      "integrated_verified": true,
+      "delivery_commit": "e7be0cbdfad7bd424a735c5c8629593889ffca04",
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
     },
     "P10": {
       "directory": "umbra-film--13021313--p10",
@@ -262,7 +265,7 @@
       "title": "工期约束证书",
       "category": "G",
       "owner": "/root/p16",
-      "status": "研发与独立复验通过，等待主分支整合",
+      "status": "已交付主分支并核对远端",
       "exploration": false,
       "reviews": [
         "reviews/final.md",
@@ -271,7 +274,10 @@
       "tested_commit": "728b69d60db18598452c76cf28b6c63f5f4e0875",
       "source_commit": "728b69d60db18598452c76cf28b6c63f5f4e0875",
       "evidence": "evidence/v3-demo.txt",
-      "demand_evidence": "evidence/sources.md"
+      "demand_evidence": "evidence/sources.md",
+      "integrated_verified": true,
+      "delivery_commit": "e7be0cbdfad7bd424a735c5c8629593889ffca04",
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
     }
   },
   "integration": {}
