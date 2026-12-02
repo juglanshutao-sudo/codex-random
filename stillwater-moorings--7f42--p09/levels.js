@@ -37,7 +37,7 @@ const Campaign = [
   {
     name: "Last Light",
     district: "Beacon reach",
-    note: "Three letters before the last light goes out. The north berth is open only after the final delivery.",
+    note: "Three letters before the last light goes out. Finish at the north berth after the final delivery.",
     recipients: ["East lookout", "Chandlery", "Harbormaster"],
     rows: ["#D.#^#.", "##v.M#*", "v^#.^#.", "*S*>...", "><.####"],
   },
