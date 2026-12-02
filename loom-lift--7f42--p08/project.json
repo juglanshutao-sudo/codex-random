@@ -1,0 +1,34 @@
+{
+  "project_id": "20261201-7f42d6a9-P08",
+  "batch_id": "20261201-7f42d6a9",
+  "slot": "P08",
+  "name": "Loom Lift",
+  "category": "D",
+  "purpose": "手工织工",
+  "main_user_action": "把实际 WIF 织谱转换成逐纬提综清单",
+  "core_mechanism": "解析穿综、绑脚与踏盘，展开升降梭口并定位经纬浮长",
+  "inputs_outputs": "WIF 文件 → 提综、组织图和浮长坐标",
+  "distinct_from_related_projects": [
+    "与由目标图反演穿综、缺梭修补不同，面向已有 WIF 文件的机器语义和浮长审计"
+  ],
+  "title": "经纬提综单 · Loom Lift",
+  "owner_task": "/root/p08",
+  "path": "loom-lift--7f42--p08",
+  "technical_form": "WIF 1.1 / Python / PDF",
+  "status": "待独立复验",
+  "version": "209e129e1c90",
+  "source_commit": "209e129e1c904568c5494d29c41f55460249126b",
+  "entrypoint": "loom_lift.py",
+  "run": "python loom_lift.py examples/point-sampler.wif --out packet --mode repeat --limit 2",
+  "demo": "examples/packet/pick-sheet.pdf",
+  "evidence": [
+    "evidence/v1-check.txt"
+  ],
+  "discovery": "../_lab/batches/20261201-7f42d6a9/report.md",
+  "registered_commit": "303e0586a4ca26ce331d4f6aa68608c3780433b1",
+  "keywords": [
+    "WIF",
+    "提综",
+    "浮长"
+  ]
+}
