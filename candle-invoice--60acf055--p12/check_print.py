@@ -4,7 +4,7 @@ from wick import BASE
 
 for pdf, signatures in {
     'shop-ledgers.pdf':['渡口蜡铺','后台蜡铺','抄经蜡铺'],
-    'rulebook.pdf':['灯芯账','今晚先别交'],
+    'rulebook.pdf':['灯芯账','今晚先别交','刚好够续租'],
     'closed-ledgers.pdf':['渡口蜡铺','后台蜡铺','抄经蜡铺']
 }.items():
     with fitz.open(BASE/'print'/pdf) as book:

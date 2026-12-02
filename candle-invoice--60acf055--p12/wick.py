@@ -109,6 +109,14 @@ def display(shop, trace):
           + ('柜台续租。' if net >= shop['target'] else '柜台未续租。'))
 
 
+def table_roll():
+    while True:
+        raw = input('实骰点数（例 2 6） > ').split()
+        if len(raw) == 2 and all(d in '123456' and len(d)==1 for d in raw):
+            return [int(d) for d in raw]
+        print('请抄录两枚 1–6 的点数，两数之间留空格。')
+
+
 def play(args):
     shop = SHOPS[args.shop]
     if args.save and args.save.exists():
@@ -120,7 +128,7 @@ def play(args):
     for code, name, lo, hi, cost, reward in shop['orders']:
         print(f'{code} {name}  燃线 {lo}–{hi}  用蜡 {cost}  收 {reward}')
     for night in range(6):
-        pair = [rng.randint(1, 6), rng.randint(1, 6)]
+        pair = table_roll() if args.table else [rng.randint(1, 6), rng.randint(1, 6)]
         print(f'第 {night+1} 夜 · 骰 {pair} · 燃线 {state.wick} · 结存 {state.wax} · 已交 {state.sold or "无"}')
         variants = list(moves(shop, state, night, pair))
         for step in sorted(set(pair)):
@@ -128,7 +136,14 @@ def play(args):
             m = group[0]
             print(f'  燃骰 {step} → 燃线 {m.state.wick}，入库后 {m.before}；可选', *[m.order for m in group])
         while True:
-            raw = input('燃骰及单号（例 3 A 或 3 -） > ').split()
+            prompt = '燃骰及单号（例 3 A 或 3 -）'
+            if night >= 3:
+                prompt += '；? 算平均净收，?租 算续租率'
+            raw = input(prompt + ' > ').split()
+            if night >= 3 and raw in (['?'], ['?租']):
+                from endgame import show
+                show(shop,state,night,pair,'lease' if raw==['?租'] else 'coins')
+                continue
             try:
                 if len(raw) != 2:
                     raise ValueError()
@@ -151,7 +166,9 @@ def main():
     commands = p.add_subparsers(dest='mode', required=True)
     game = commands.add_parser('play', help='逐夜掷骰，选择燃骰和订单')
     game.add_argument('shop', choices=SHOPS)
-    game.add_argument('--seed', type=int)
+    rolls = game.add_mutually_exclusive_group()
+    rolls.add_argument('--seed', type=int)
+    rolls.add_argument('--table', action='store_true', help='逐夜抄入两枚实骰的点数')
     game.add_argument('--save', type=Path)
     review = commands.add_parser('replay', help='复核已填六夜账本')
     review.add_argument('record', type=Path)

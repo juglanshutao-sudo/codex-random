@@ -242,6 +242,56 @@ def rules(p):
     foot(p,'R2')
 
 
+def odds_lesson(p):
+    from endgame import forecast, revealed
+    record=json.loads((BASE/'examples/loft-return.json').read_text())
+    shop,state,night,pair=revealed(record,5)
+    choices=forecast(shop,state,night,pair)
+    deal=next(m for m,_ in choices if (m.step,m.order)==(1,'C'))
+    hold=next(m for m,_ in choices if (m.step,m.order)==(1,'-'))
+    p.page()
+    heading(p,'R3','终局练习','刚好够续租','后台蜡铺，第五夜。拿 1 作燃骰，今晚该交换景手烛，还是等？','stage')
+    p.box(LEFT,135,RIGHT-LEFT,39,PALE,None)
+    p.t(LEFT+12,160,'当前账面　已交 A、B　 ／　燃线 8　 ／　结存 5　 ／　今夜掷出 4、1',12,'serif')
+    section(p,214,'押一笔小单','Take the five-coin commission')
+    p.t(LEFT,244,'选 1 烧，燃线到 9，余骰 4 入库，共 9 蜡。交 C 用 3，今夜熔 2，带 4 蜡过夜。',11)
+    p.t(LEFT,265,'最后一夜还能交 D 吗？纵横各取一枚点数，格中是该掷按最佳选择结账的净收。',11)
+    x,y,size=LEFT+27,317,34
+    p.t(x,297,'甲骰 ↓　乙骰 →',10.5,'body',MUTED)
+    for j in range(6):
+        p.t(x+(j+.5)*size,y-8,j+1,11,'hebo',MUTED,'center')
+        p.t(x-14,y+(j+.62)*size,j+1,11,'hebo',MUTED,'center')
+    scores=[]
+    guaranteed=[]
+    for a in range(1,7):
+        for b in range(1,7):
+            value=max(out.coins for _,out in forecast(shop,deal.state,5,(a,b)))
+            guaranteed.append(max(out.coins for _,out in forecast(shop,hold.state,5,(a,b))))
+            scores.append(value)
+            left,top=x+(b-1)*size,y+(a-1)*size
+            p.box(left,top,size,size,PALE if value>=shop['target'] else None)
+            p.t(left+size/2,top+23,value,15,'tibo',INK,'center')
+    assert sorted(set(scores))==[9,22] and scores.count(22)==27 and set(guaranteed)=={15}
+    tx=LEFT+279
+    p.t(tx,337,'末夜要补至少 4 蜡',15,'serif')
+    p.t(tx,365,'只要一骰 ≥ 4，就让它入库。',11)
+    p.t(tx,386,'另一骰烧 1–6，都会落在 D 的窗口。',10.7)
+    p.t(tx,426,'两骰皆 ≤ 3 的九格',15,'serif')
+    p.t(tx,454,'交不起 D，最后只能收 9 枚。',11)
+    p.t(tx,475,'其余 27 格收 22 枚，超过续租线。',10.7)
+    p.t(tx,512,'平均净收　18.75 枚',13,'serif',RED)
+    section(p,571,'把单留在柜上','Wait one night')
+    p.t(LEFT,600,'改为不交 C：9 蜡扣损额 2，结存 7。末夜任一骰入库，都凑得够 D 的 8 蜡。',11)
+    p.t(LEFT,621,'另一骰让燃线落在 10–15，仍在窗口。只交 D，三单收款 3 + 7 + 11，扣 6。',11)
+    p.box(LEFT,650,RIGHT-LEFT,75,PALE,None)
+    p.t(LEFT+14,676,'求最高平均收入　→　交 C',15,'serif')
+    p.t(LEFT+14,705,'求稳续租　→　等一夜',15,'serif')
+    p.t(RIGHT-14,676,'27 / 36 种掷法续租',11,'body',INK,'right')
+    p.t(RIGHT-14,705,'36 / 36 种掷法恰收 15',11,'body',INK,'right')
+    p.t(LEFT,753,'两枚公平骰独立掷出，36 个格等可能。交换甲乙算两种结果；对角格各算一次。',10)
+    foot(p,'R3')
+
+
 FONT_WIDTHS={}
 def make_fonts(tmp):
     source=Path(__file__).read_text()+json.dumps(SHOPS,ensure_ascii=False)
@@ -297,6 +347,7 @@ if __name__=='__main__':
         pages.save(OUT/'shop-ledgers.pdf')
         manual=Press(fonts)
         rules(manual)
+        odds_lesson(manual)
         manual.save(OUT/'rulebook.pdf')
         filled=Press(fonts)
         for key in SHOPS:
@@ -304,5 +355,5 @@ if __name__=='__main__':
             sheet(filled,*replay(record),record['dice'])
         filled.save(OUT/'closed-ledgers.pdf')
     previews(OUT/'shop-ledgers.pdf',[f'ledger-{key}.png' for key in SHOPS])
-    previews(OUT/'rulebook.pdf',['rules.png','worked-example.png'])
+    previews(OUT/'rulebook.pdf',['rules.png','worked-example.png','odds-lesson.png'])
     previews(OUT/'closed-ledgers.pdf',['closed-ferry.png','closed-theatre.png','closed-archive.png'])
