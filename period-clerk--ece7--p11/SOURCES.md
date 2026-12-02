@@ -18,3 +18,5 @@ Amir Zeldes (2017), “The GUM Corpus: Creating Multilayer Resources in the Clas
 数据生成不需要下载才能复验模型。若要由上游重新提取，相应文件是 [train](https://raw.githubusercontent.com/UniversalDependencies/UD_English-GUM/r2.16/en_gum-ud-train.conllu) 和 [test](https://raw.githubusercontent.com/UniversalDependencies/UD_English-GUM/r2.16/en_gum-ud-test.conllu)。原始 SHA-256 分别为 `4c00aca285e0f3845bd811dd1fb61a67322bebf5d0317af005d774d167f50c52` 与 `fe95c0e744f81cdf2a307ce522604ecc05cd359c7c6d1abaa3a46c85d024f34c`。用 `python3 tools/import_gum.py 上游文件 输出.jsonl` 转换两次，与 `data/train.jsonl` 和 `data/holdout.jsonl` 对比。
 
 排练例稿、回灌示例中的编辑决定、测试小样和程序为本项目原创。核对资料采用本地文档、PDF 文本抽取、Python 标准库训练与 unittest。没有载入通用大模型、云接口或外部托管推理。
+
+V3 独立文档检验新增同一 r2.16 版本的 [官方 dev 划分](https://raw.githubusercontent.com/UniversalDependencies/UD_English-GUM/r2.16/en_gum-ud-dev.conllu)。原文件 SHA-256 为 `581997015a2d878ad49619032d265a9753e1b6b03d75ca18b04a00bb9ee8991d`；以同一转换器生成 `data/independent.jsonl`，SHA-256 为 `1a32dccaf27c957922ba61b818c7ef607aa14bc7103eafd6e93fb6415ba610df`。此文件、扩展模型和含原文摘录的 `evidence/v3.json` 沿用上述 CC BY-NC-SA 4.0。玻璃温室简讯为原创。

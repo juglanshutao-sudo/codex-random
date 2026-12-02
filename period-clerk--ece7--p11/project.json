@@ -5,10 +5,28 @@
   "purpose": "语料编辑训练并纠正带缩写文本的句界模型",
   "main_user_action": "标注文档训练、按不确定性复核句点、导出句段并回灌已确认标签",
   "core_mechanism": "稀疏逻辑回归估计内部候选的句界概率，保留源字符偏移和文本指纹，支持稀疏标签回灌与原文改判",
-  "keywords": ["句界识别", "语料编辑", "监督学习", "缩写", "可追溯偏移"],
-  "status": "v1_ready_for_review",
-  "version": "V1",
-  "run": "python3 clerk.py segment examples/model.json examples/dispatch.txt --id rehearsal-notes --limit 4",
-  "review": "作者已验证，待独立审查",
-  "evidence": ["evidence/protocol.md", "evidence/v0.json", "evidence/tests.txt", "examples/feedback.json", "examples/accepted.json", "SOURCES.md", "ITERATIONS.md"]
+  "keywords": [
+    "句界识别",
+    "语料编辑",
+    "监督学习",
+    "缩写",
+    "可追溯偏移"
+  ],
+  "status": "v3_ready_for_retest",
+  "version": "V3",
+  "run": "python3 clerk.py segment examples/model-v3.json examples/bulletin.txt --id glasshouse",
+  "review": "V1 独立评审指出规范等价泄漏及命令不一致，V2 修正、V3 深化完成；待独立复验",
+  "evidence": [
+    "evidence/protocol.md",
+    "evidence/v0.json",
+    "evidence/tests.txt",
+    "examples/feedback.json",
+    "examples/accepted.json",
+    "SOURCES.md",
+    "ITERATIONS.md",
+    "evidence/extension-plan.md",
+    "evidence/v3.json",
+    "evidence/tests-current.txt",
+    "examples/model-v3.json"
+  ]
 }

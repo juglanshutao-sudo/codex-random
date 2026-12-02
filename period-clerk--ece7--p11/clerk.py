@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from core import SCHEMA, candidates, dump, evaluate, fit, probability, read_documents, source_hash
+from core import IDENTITY_SCHEME, LEGACY_SCHEMA, SCHEMA, PROFILES, active_candidates, candidate_weights, dump, evaluate, fit, probability, read_documents, source_hash
 
 
 def read_text(path):
@@ -37,13 +37,20 @@ def save(value, filename):
 
 def load_model(path):
     model = json.loads(read_text(path))
-    if not isinstance(model, dict) or model.get("schema") != SCHEMA:
+    if not isinstance(model, dict) or model.get("schema") not in (SCHEMA, LEGACY_SCHEMA):
         raise ValueError("unrecognized model format")
-    weights = model.get("weights")
-    if not isinstance(weights, dict) or not weights or any(
-        type(v) not in (int, float) or not math.isfinite(v) for v in weights.values()
-    ):
-        raise ValueError("invalid model weights")
+    if model["schema"] == SCHEMA and model.get("identity_scheme") != IDENTITY_SCHEME:
+        raise ValueError("unknown training identity scheme")
+    profile = model.get("candidate_profile", "punctuation")
+    if profile not in PROFILES or (model["schema"] == LEGACY_SCHEMA and profile != "punctuation"):
+        raise ValueError("unknown candidate profile")
+    fields = ["weights", "structure_weights"] if profile == "structure" else ["weights"]
+    for field in fields:
+        weights = model.get(field)
+        if not isinstance(weights, dict) or not weights or any(
+            type(v) not in (int, float) or not math.isfinite(v) for v in weights.values()
+        ):
+            raise ValueError("invalid model weights")
     train = model.get("training")
     if not isinstance(train, list) or not train or any(
         not isinstance(row, dict) or any(not isinstance(row.get(k), str)
@@ -63,19 +70,26 @@ def segment(model, doc_id, text, limit, corrections=()):
         overrides.update(edit["labels"])
     decisions = []
     span_ends = []
-    for c in candidates(text):
+    profile = model.get("candidate_profile", "punctuation")
+    confirmed = 0
+    for c in active_candidates(text, profile):
         e = c["end"]
-        p = probability(model["weights"], c["features"])
+        weights = candidate_weights(model, c)
+        p = probability(weights, c["features"])
+        confirmed += int(e in overrides)
         predicted = int(p >= .5)
         if overrides.get(e, predicted):
             span_ends.append(e)
-        weights = model["weights"]
         contributions = sorted(((key, weights.get(key, 0.0)) for key in c["features"]),
                                key=lambda item: -abs(item[1]))[:3]
         decisions.append({"end": e, "mark_start": c["mark_start"], "mark_end": c["mark_end"],
                           "left": text[max(0, e-38):e], "right": text[e:e+38],
                           "p_boundary": p, "prediction": predicted, "decision": overrides.get(e),
                           "largest_logit_terms": dict(contributions)})
+        if "kind" in c:
+            decisions[-1]["kind"] = c["kind"]
+    if confirmed != len(overrides):
+        raise ValueError("feedback contains an offset outside this candidate profile")
     if text:
         span_ends.append(len(text))
     spans = []
@@ -100,7 +114,7 @@ def validated_edits(review, text):
     items = review.get("review")
     if not isinstance(items, list):
         raise ValueError("invalid review items")
-    positions = {c["end"]: (c["mark_start"], c["mark_end"]) for c in candidates(text)}
+    positions = {c["end"]: (c["mark_start"], c["mark_end"]) for c in active_candidates(text, "structure")}
     labels = {}
     for item in items:
         if not isinstance(item, dict):
@@ -134,7 +148,7 @@ def load_edits(paths):
             raise ValueError("invalid feedback source")
         if record.get("sha256") != source_hash(text) or not isinstance(labels, list) or not labels:
             raise ValueError("feedback source hash mismatch or empty labels")
-        allowed = {c["end"] for c in candidates(text)}
+        allowed = {c["end"] for c in active_candidates(text, "structure")}
         parsed = {}
         for row in labels:
             if not isinstance(row, dict):
@@ -156,6 +170,7 @@ def main(argv=None):
     tr = subs.add_parser("train", help="train on fully labelled JSONL documents")
     tr.add_argument("data")
     tr.add_argument("model")
+    tr.add_argument("--candidates", choices=PROFILES, default="structure", help="structure includes punctuation plus editorial anchors (default)")
     tr.add_argument("--feedback", action="append", default=[], metavar="JSON")
     seg = subs.add_parser("segment", help="return lossless spans and a review queue")
     seg.add_argument("model")
@@ -189,7 +204,7 @@ def main(argv=None):
                 if destination.resolve() == Path(name).resolve() or (destination.exists() and Path(name).exists() and destination.samefile(name)):
                     raise ValueError("output would overwrite an input")
         if a.command == "train":
-            save(fit(read_documents(a.data), load_edits(a.feedback)), a.model)
+            save(fit(read_documents(a.data), load_edits(a.feedback), a.candidates), a.model)
         elif a.command == "segment":
             if a.limit is not None and a.limit < 0:
                 raise ValueError("limit must be nonnegative")

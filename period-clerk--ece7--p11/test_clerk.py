@@ -30,7 +30,7 @@ class ClerkTests(unittest.TestCase):
 
     def test_repeat_training_and_scores(self):
         output = self.temp / "model"
-        self.run_cli("train", TRAIN, output)
+        self.run_cli("train", TRAIN, output, "--candidates", "punctuation")
         self.assertEqual(output.read_bytes(), MODEL.read_bytes())
         result = self.run_cli("score", output, HOLDOUT)
         self.assertEqual(result.stdout, (ROOT / "evidence/v0.json").read_bytes())
@@ -40,7 +40,7 @@ class ClerkTests(unittest.TestCase):
         feedback, model = self.temp / "feedback", self.temp / "model"
         self.run_cli("correct", SAMPLE, ROOT / "examples/checked.json", feedback)
         self.assertEqual(feedback.read_bytes(), (ROOT / "examples/feedback.json").read_bytes())
-        self.run_cli("train", TRAIN, model, "--feedback", feedback)
+        self.run_cli("train", TRAIN, model, "--candidates", "punctuation", "--feedback", feedback)
         after = self.run_cli("segment", model, SAMPLE, "--id", "rehearsal-notes")
         self.assertEqual(after.stdout, (ROOT / "examples/after.json").read_bytes())
         accepted = self.run_cli("segment", model, SAMPLE, "--id", "rehearsal-notes", "--apply", feedback)
