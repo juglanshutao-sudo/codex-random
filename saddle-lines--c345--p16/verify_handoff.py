@@ -27,8 +27,8 @@ def main():
             return subprocess.run([sys.executable, "-B", str(ROOT/"saddle.py"), str(source),
                                    "--out", str(dest), *options], capture_output=True, text=True)
 
-        def make(dest, rows):
-            source.write_text("{" + AXES + ',"z":' + rows + "}")
+        def make(dest, rows, axes=AXES):
+            source.write_text("{" + axes + ',"z":' + rows + "}")
             result = call(dest, "--level=0", "--map")
             assert result.returncode == 0, result.stderr
             return ET.parse(dest/"map.svg")
@@ -39,6 +39,26 @@ def main():
         assert path == "382.500,540.000 382.500,126.000", path
         geo = json.loads((job/"lines.geojson").read_text())["features"]
         assert geo[0]["geometry"]["coordinates"] == [[1., 0.], [1., 2e-17]]
+        def tick_text(chart, anchor):
+            return [t.text for t in chart.findall("s:text", NS)
+                    if t.get("text-anchor") == anchor and t.get("font-size") == "12"
+                    and t.get("class") == "mono"]
+
+        def origins(chart):
+            return [t.text for t in chart.findall("s:text", NS) if "origin =" in (t.text or "")]
+
+        assert tick_text(svg, "middle") == ["0", "+2e-17"]
+        assert tick_text(svg, "end") == ["0", "2e-17"]
+        assert origins(svg) == ["X origin = 1.0000000000000001  (ticks show offsets)"]
+        two_axes = AXES.replace("[0,0.00000000000000002]", "[1.00000000000000010,1.00000000000000012]")
+        both = make(work/"offset-both", "[[-1,1],[-1,1]]", two_axes)
+        assert tick_text(both, "end") == tick_text(both, "middle") == ["0", "+2e-17"]
+        assert origins(both) == [f"{axis} origin = 1.0000000000000001  (ticks show offsets)" for axis in "XY"]
+        packed = ('"x":[1.000000001,1.000000002,1.0000000020001,1.000000003],'
+                  '"y":[0,0.000000002]')
+        crowded = make(work/"offset-crowded", "[[-1,0,1,2],[-1,0,1,2]]", packed)
+        assert tick_text(crowded, "middle") == ["0", "+1e-9", "+2e-9"]
+        print("PASS axis labels: distinct 0/+2e-17 on narrow axes; exact origin 1.0000000000000001; crowded offsets thinned")
         cross = make(work/"cross", "[[6,-2],[-3,1]]")
         center = cross.find("s:circle", NS)
         assert (center.get("cx"), center.get("cy")) == ("486.00", "264.00")
