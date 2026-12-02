@@ -60,3 +60,7 @@ python3 -B experiment.py --out reproduced --check
 
 - [逐例输入](evidence/instances.jsonl) 和[逐策略发货与缺货清单](evidence/plans.jsonl) 均为每行一条 JSON，可按 `id` 关联。[逐例指标](evidence/runs.csv) 提供四种策略的成本、绝对及相对最优缺口、满足率和启运路线数。
 - [阶段记录](docs/stages.md) 保存 V0 与 V1 的验收入口。模型忽略跨日补货、线路串联、随机到达与实际运输时间。所有输入均人工生成，未使用企业订单。
+
+### 用多个起点复核调拨决定
+
+`python3 freight.py examples/conflict.json --policy multistart` 会枚举可获正收益的首条批运路线，再按原策略完成余下调拨。在这个反例中，第一车走不同路线使成本从 26 降至 8。运行 `python3 holdout.py trial.csv` 可核查另外 128 次留出比较和单列的评审反例。23 次严格改善，合计最优差距从 88 降至 15。此策略计算量随路线数增长；各方案仍以综合成本排序，满足率可能下降。[逐例成本与满足率](evidence/holdout.csv)

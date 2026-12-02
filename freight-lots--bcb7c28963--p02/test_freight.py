@@ -34,6 +34,12 @@ class FreightTests(unittest.TestCase):
         self.assertEqual([solve(THRESHOLD, p)["total"] for p in ("none", "unit", "batch", "exact")],
                          [15, 15, 12, 12])
 
+    def test_exact_service_fraction_and_first_route_choices(self):
+        case = dict(supply=[1], demand=[10**17], penalty=[2], routes=[[0, 0, 1, 0, 1]])
+        self.assertEqual(solve(case, "exact")["fill_rate"], 1e-17)
+        self.assertEqual(solve(CONFLICT, "multistart")["total"], 8)
+        self.assertEqual(solve(THRESHOLD, "multistart")["total"], 12)
+
     def test_network_conflict(self):
         self.assertEqual(solve(CONFLICT, "batch")["total"], 26)
         self.assertEqual(solve(CONFLICT, "exact")["total"], 8)

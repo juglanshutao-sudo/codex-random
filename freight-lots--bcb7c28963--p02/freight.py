@@ -53,13 +53,21 @@ def score(case, flow):
     penalty = sum(n * p for n, p in zip(unmet, case["penalty"]))
     demand = sum(case["demand"])
     return dict(total=fixed + variable + penalty, fixed=fixed, variable=variable, shortage=penalty,
-                fill_rate=1 - sum(unmet) / demand if demand else None, shipments=sorted(shipments),
+                fill_rate=(demand - sum(unmet)) / demand if demand else None, shipments=sorted(shipments),
                 leftover=left, unmet=unmet)
 
 
-def greedy(case, policy):
+def greedy(case, policy, first_route=None):
     left, unmet = case["supply"].copy(), case["demand"].copy()
     flow = [0] * len(case["routes"])
+    if first_route is not None:
+        i, j, cap, setup, unit = case["routes"][first_route]
+        quantity = min(left[i], unmet[j], cap)
+        if quantity * (case["penalty"][j] - unit) <= setup:
+            return None
+        flow[first_route] = quantity
+        left[i] -= quantity
+        unmet[j] -= quantity
     while True:
         best_gain = 0
         for index, (i, j, cap, setup, unit) in enumerate(case["routes"]):
@@ -127,6 +135,16 @@ def exact(case):
 def solve(case, policy):
     check_case(case)
     case = dict(case, routes=sorted(case["routes"]))
+    if policy == "multistart":
+        # Start with the ordinary batch so a rerun cannot worsen its cost.
+        incumbent = score(case, greedy(case, "batch"))
+        for index in range(len(case["routes"])):
+            flow = greedy(case, "batch", first_route=index)
+            if flow is not None:
+                trial = score(case, flow)
+                if trial["total"] < incumbent["total"]:
+                    incumbent = trial
+        return incumbent
     if policy == "none":
         flow = [0] * len(case["routes"])
     elif policy == "exact":
@@ -141,7 +159,7 @@ def solve(case, policy):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("instance", type=Path)
-    parser.add_argument("--policy", choices=POLICIES, default="exact")
+    parser.add_argument("--policy", choices=(*POLICIES, "multistart"), default="exact")
     args = parser.parse_args()
     try:
         result = solve(json.loads(args.instance.read_text()), args.policy)
