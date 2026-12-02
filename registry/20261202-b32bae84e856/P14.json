@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-b32bae84e856",
+  "project_id": "20261202-b32bae84e856-P14",
+  "slot": "P14",
+  "owner": "20261202-b32bae84e856/P14",
+  "title": "留一个空孔",
+  "category": "A",
+  "claim_event_id": "20261202-b32bae84e856-P14-v1",
+  "transaction_id": "20261202-b32bae84e856-initial",
+  "attempt_id": "20261202-b32bae84e856-3dd0d5994d",
+  "claim_sequence": 1737,
+  "based_on_coordination_commit": "3dd0d5994d10bc13a64805f0e7fff1b3228e8b34",
+  "purpose": "声音创作者改变旋转孔盘的孔距、孔宽与吹气时段，编排可复放的原创三段小品",
+  "main_user_action": "声音创作者改变旋转孔盘的孔距、孔宽与吹气时段，编排可复放的原创三段小品",
+  "core_mechanism": "把转速积分成连续圆周相位，读取不同圆轨孔掩模，过采样合成脉冲，区分几何周期与频谱峰",
+  "inputs_outputs": "孔布局/转速谱/分轨气门→WAV、孔盘图、吹奏谱与周期证据",
+  "distinct_from_related_projects": [
+    "不同于直线光学声轨，旋转孔列能在不改变孔数的条件下分裂几何周期与峰值"
+  ],
+  "project_path": "empty-aperture--b32bae--p14",
+  "work_branch": "batch/20261202-b32bae84e856",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:49:55.308565+00:00",
+  "replaces_claim_event": null
+}

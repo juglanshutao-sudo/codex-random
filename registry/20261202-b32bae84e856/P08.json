@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-b32bae84e856",
+  "project_id": "20261202-b32bae84e856-P08",
+  "slot": "P08",
+  "owner": "20261202-b32bae84e856/P08",
+  "title": "封底书号校样",
+  "category": "C",
+  "claim_event_id": "20261202-b32bae84e856-P08-v1",
+  "transaction_id": "20261202-b32bae84e856-initial",
+  "attempt_id": "20261202-b32bae84e856-3dd0d5994d",
+  "claim_sequence": 1731,
+  "based_on_coordination_commit": "3dd0d5994d10bc13a64805f0e7fff1b3228e8b34",
+  "purpose": "出版社核对版次、登记 ISBN 与封底扫码",
+  "main_user_action": "出版社核对版次、登记 ISBN 与封底扫码",
+  "core_mechanism": "在用户提供的 ISBN 两级范围规则中解析边界，以 SKU 清单追溯错换的有效码",
+  "inputs_outputs": "版次 CSV/范围 XML/封底值→逐 SKU 校样与来源证据",
+  "distinct_from_related_projects": [
+    "MARC 查重、像素条码质量均无法定位版次错换"
+  ],
+  "project_path": "edition-number-proof--b32bae--p08",
+  "work_branch": "batch/20261202-b32bae84e856",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:49:55.308565+00:00",
+  "replaces_claim_event": null
+}

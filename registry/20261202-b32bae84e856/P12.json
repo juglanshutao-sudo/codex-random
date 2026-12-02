@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-b32bae84e856",
+  "project_id": "20261202-b32bae84e856-P12",
+  "slot": "P12",
+  "owner": "20261202-b32bae84e856/P12",
+  "title": "第三颗星",
+  "category": "F",
+  "claim_event_id": "20261202-b32bae84e856-P12-v1",
+  "transaction_id": "20261202-b32bae84e856-initial",
+  "attempt_id": "20261202-b32bae84e856-3dd0d5994d",
+  "claim_sequence": 1735,
+  "based_on_coordination_commit": "3dd0d5994d10bc13a64805f0e7fff1b3228e8b34",
+  "purpose": "导航学习者用两颗星的高度求可能位置，再选择第三次观测",
+  "main_user_action": "导航学习者用两颗星的高度求可能位置，再选择第三次观测",
+  "core_mechanism": "以单位球上两个平面的小圆交点解双位置，预测第三星判别能力和退化",
+  "inputs_outputs": "天体地理位置/观测高度→候选经纬、诊断与第三星预测",
+  "distinct_from_related_projects": [
+    "与纯星图、历算不同，交付两解及退化诊断"
+  ],
+  "project_path": "third-star--b32bae--p12",
+  "work_branch": "batch/20261202-b32bae84e856",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:49:55.308565+00:00",
+  "replaces_claim_event": null
+}

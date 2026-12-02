@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-b32bae84e856",
+  "project_id": "20261202-b32bae84e856-P02",
+  "slot": "P02",
+  "owner": "20261202-b32bae84e856/P02",
+  "title": "余角测速",
+  "category": "F",
+  "claim_event_id": "20261202-b32bae84e856-P02-v1",
+  "transaction_id": "20261202-b32bae84e856-initial",
+  "attempt_id": "20261202-b32bae84e856-3dd0d5994d",
+  "claim_sequence": 1725,
+  "based_on_coordination_commit": "3dd0d5994d10bc13a64805f0e7fff1b3228e8b34",
+  "purpose": "编码器实验者切换采样节拍，观察哪些转速不可区分",
+  "main_user_action": "编码器实验者切换采样节拍，观察哪些转速不可区分",
+  "core_mechanism": "用不同整数节拍的缠绕角观测枚举整圈别名类，在噪声和共因子下拒判",
+  "inputs_outputs": "节拍/相位/误差→候选转速与歧义证书",
+  "distinct_from_related_projects": [
+    "Anchored Phase 在稀疏锚点与速度上界下重建变速轨迹；这里对恒速采样实验设计分析整数节拍对速度等价类及拒判率的影响"
+  ],
+  "project_path": "residue-tach--b32bae--p02",
+  "work_branch": "batch/20261202-b32bae84e856",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:49:55.308565+00:00",
+  "replaces_claim_event": null
+}

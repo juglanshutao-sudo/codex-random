@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-b32bae84e856",
+  "project_id": "20261202-b32bae84e856-P05",
+  "slot": "P05",
+  "owner": "20261202-b32bae84e856/P05",
+  "title": "符号依赖下限",
+  "category": "C",
+  "claim_event_id": "20261202-b32bae84e856-P05-v1",
+  "transaction_id": "20261202-b32bae84e856-initial",
+  "attempt_id": "20261202-b32bae84e856-3dd0d5994d",
+  "claim_sequence": 1728,
+  "based_on_coordination_commit": "3dd0d5994d10bc13a64805f0e7fff1b3228e8b34",
+  "purpose": "Debian 维护者解释消费者链接过的符号为何抬高某个包版本下限",
+  "main_user_action": "Debian 维护者解释消费者链接过的符号为何抬高某个包版本下限",
+  "core_mechanism": "将二进制使用的版本化动态符号与按架构/快照选取的 Debian symbols 条目关联，计算 dpkg 版本排序下限和决定它的符号，比较两份结果",
+  "inputs_outputs": "消费者符号+两份 symbols 快照→最小依赖、归因及缺失诊断",
+  "distinct_from_related_projects": [
+    "与 Git mailmap 无关；关注二进制消费者的导入证据与包版本，不是静态符号表列举"
+  ],
+  "project_path": "symbol-floor--b32bae--p05",
+  "work_branch": "batch/20261202-b32bae84e856",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:49:55.308565+00:00",
+  "replaces_claim_event": null
+}

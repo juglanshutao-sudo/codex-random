@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-b32bae84e856",
+  "project_id": "20261202-b32bae84e856-P09",
+  "slot": "P09",
+  "owner": "20261202-b32bae84e856/P09",
+  "title": "拆到哪一针",
+  "category": "D",
+  "claim_event_id": "20261202-b32bae84e856-P09-v1",
+  "transaction_id": "20261202-b32bae84e856-initial",
+  "attempt_id": "20261202-b32bae84e856-3dd0d5994d",
+  "claim_sequence": 1732,
+  "based_on_coordination_commit": "3dd0d5994d10bc13a64805f0e7fff1b3228e8b34",
+  "purpose": "花边学习者观察端线与针位，诊断漏做的梭芯动作",
+  "main_user_action": "花边学习者观察端线与针位，诊断漏做的梭芯动作",
+  "core_mechanism": "回放交叉和扭转的有色线序，枚举漏步候选并求最具区分力的下次观测",
+  "inputs_outputs": "动作谱/可见端线证据→漏步候选和辨识问题",
+  "distinct_from_related_projects": [
+    "Pillow Pricking 与 Lace Walk 正向生成针位线路；本题用局部有色观测逆诊漏掉的动作，选择下一项辨别性观测"
+  ],
+  "project_path": "bobbin-backtrack--b32bae--p09",
+  "work_branch": "batch/20261202-b32bae84e856",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:49:55.308565+00:00",
+  "replaces_claim_event": null
+}

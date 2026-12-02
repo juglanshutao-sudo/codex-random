@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-b32bae84e856",
+  "project_id": "20261202-b32bae84e856-P16",
+  "slot": "P16",
+  "owner": "20261202-b32bae84e856/P16",
+  "title": "绳结账房",
+  "category": "G",
+  "claim_event_id": "20261202-b32bae84e856-P16-v1",
+  "transaction_id": "20261202-b32bae84e856-initial",
+  "attempt_id": "20261202-b32bae84e856-3dd0d5994d",
+  "claim_sequence": 1739,
+  "based_on_coordination_commit": "3dd0d5994d10bc13a64805f0e7fff1b3228e8b34",
+  "purpose": "参与者阅读数字结绳并在账目损坏时查出可能的数字",
+  "main_user_action": "参与者阅读数字结绳并在账目损坏时查出可能的数字",
+  "core_mechanism": "限定数值型 khipu 的位结解码和具有显式总分关系的残缺位约束求解",
+  "inputs_outputs": "绳列/结型/总分声明→账目、多解或矛盾及见证",
+  "distinct_from_related_projects": [
+    "区分普通绳结拓扑，保存位置数制、缺位与合计关系"
+  ],
+  "project_path": "cord-accounts--b32bae--p16",
+  "work_branch": "batch/20261202-b32bae84e856",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:49:55.308565+00:00",
+  "replaces_claim_event": null
+}

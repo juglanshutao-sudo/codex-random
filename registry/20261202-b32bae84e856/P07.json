@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-b32bae84e856",
+  "project_id": "20261202-b32bae84e856-P07",
+  "slot": "P07",
+  "owner": "20261202-b32bae84e856/P07",
+  "title": "晶胞体积复核台",
+  "category": "C",
+  "claim_event_id": "20261202-b32bae84e856-P07-v1",
+  "transaction_id": "20261202-b32bae84e856-initial",
+  "attempt_id": "20261202-b32bae84e856-3dd0d5994d",
+  "claim_sequence": 1730,
+  "based_on_coordination_commit": "3dd0d5994d10bc13a64805f0e7fff1b3228e8b34",
+  "purpose": "投稿者追踪 CIF 晶胞体积及标准不确定度警告",
+  "main_user_action": "投稿者追踪 CIF 晶胞体积及标准不确定度警告",
+  "core_mechanism": "保留数字表示精度、晶胞约束经导数传播，分别分解申报体积与不确定度差异",
+  "inputs_outputs": "CIF/约束→分块定位、方差来源和核验报告",
+  "distinct_from_related_projects": [
+    "电桥比值项目没有 CIF 读数、晶胞几何和参数等价约束"
+  ],
+  "project_path": "cell-volume-desk--b32bae--p07",
+  "work_branch": "batch/20261202-b32bae84e856",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:49:55.308565+00:00",
+  "replaces_claim_event": null
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-b32bae84e856",
+  "project_id": "20261202-b32bae84e856-P11",
+  "slot": "P11",
+  "owner": "20261202-b32bae84e856/P11",
+  "title": "合键裁决",
+  "category": "G",
+  "claim_event_id": "20261202-b32bae84e856-P11-v1",
+  "transaction_id": "20261202-b32bae84e856-initial",
+  "attempt_id": "20261202-b32bae84e856-3dd0d5994d",
+  "claim_sequence": 1734,
+  "based_on_coordination_commit": "3dd0d5994d10bc13a64805f0e7fff1b3228e8b34",
+  "purpose": "键盘作者回放两三个手指的时序并查看究竟触发哪种组合键",
+  "main_user_action": "键盘作者回放两三个手指的时序并查看究竟触发哪种组合键",
+  "core_mechanism": "计时窗口、子集与共享键竞争构成事件模拟，显示触发或回退普通键的判据",
+  "inputs_outputs": "组合表/按放轨迹→已触发动作和竞争判据",
+  "distinct_from_related_projects": [
+    "区别于通用键位布局及按键热图，研究竞争组合的执行时序"
+  ],
+  "project_path": "chord-verdict--b32bae--p11",
+  "work_branch": "batch/20261202-b32bae84e856",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:49:55.308565+00:00",
+  "replaces_claim_event": null
+}
