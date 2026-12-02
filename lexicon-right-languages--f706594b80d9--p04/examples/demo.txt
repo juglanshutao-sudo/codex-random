@@ -1,0 +1,17 @@
+trie      49 states      48 edges      595 bytes
+dfa       22 states      31 edges      321 bytes
+trie verified against all 22 distinct input words
+dfa verified against all 22 distinct input words
+{"word": "", "present": true}
+{"word": "bake", "present": true}
+{"word": "baked", "present": true}
+{"word": "biked", "present": true}
+{"word": "hiking", "present": true}
+{"word": "bak", "present": false}
+{"word": "bikedx", "present": false}
+{"word": "café", "present": true}
+{"word": "café", "present": false}
+{"word": "é", "present": true}
+{"word": "é", "present": true}
+{"word": "白鹭", "present": true}
+{"word": "鹭", "present": false}
