@@ -1,0 +1,20 @@
+{
+  "batch_id": "20261201-a27f6d49",
+  "slot": "P16",
+  "project_id": "20261201-a27f6d49-P16",
+  "title": "Life Orbit · 生命游戏轨道判别器",
+  "category": "G",
+  "purpose": "元胞自动机爱好者区分平移周期与振子",
+  "owner": "/root/p16",
+  "path": "life-orbit--a27f--p16",
+  "core_mechanism": "无界稀疏 Life 演化、精确平移规范形、首次重复与位移证书",
+  "version": "V3",
+  "status": "独立复核通过",
+  "run": "python3 orbit.py classify examples/glider.rle",
+  "demo": "evidence/demo.txt",
+  "reviews": [
+    "docs/review.md"
+  ],
+  "review": "docs/review.md",
+  "review_status": "独立复核通过"
+}

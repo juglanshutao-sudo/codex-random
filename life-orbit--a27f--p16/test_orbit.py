@@ -94,3 +94,57 @@ class Reader(unittest.TestCase):
     def test_blank_rows_and_comments(self):
         raw = b"#N two cells\r\nx = 3, y = 6, rule=b3/s23\r\n$bo3$\r\n#C gap\r\n2bo2$!\n"
         self.assertEqual(decode(raw, 2).cells, {(1,1),(2,4)})
+
+
+class ReviewRegressions(unittest.TestCase):
+    def test_digest_and_version_precede_simulation(self):
+        from unittest.mock import patch
+        raw = fixture("glider")
+        document = report(raw, DEFAULTS)
+        with patch("orbit.classify", side_effect=AssertionError("unexpected simulation")):
+            with self.assertRaisesRegex(ValueError, "digest"):
+                verify(raw + b"\n", document)
+            with self.assertRaisesRegex(ValueError, "format"):
+                verify(raw, document | {"format":"life-orbit/2"})
+
+    def test_indent_column(self):
+        with self.assertRaisesRegex(ValueError, "line 2, column 5"):
+            decode(b"x=3,y=1\n   bx!", 2)
+
+    def test_header_numeric_value(self):
+        self.assertEqual(decode(b"x=00000000001,y=1\no!", 1).cells, {(0, 0)})
+
+
+class Sample(unittest.TestCase):
+    def test_all_phases_and_transients(self):
+        from dense_oracle import Frame
+        from orbit import sample_verified
+        for name in ("glider", "blinker", "single", "empty", "block-and-speck", "lwss", "ten-cell-line"):
+            raw = fixture(name)
+            document = report(raw, DEFAULTS)
+            result = verify(raw, document)
+            frame = Frame.from_cells(decode(raw, 20).cells)
+            for t in range(28):
+                with self.subTest(name=name, generation=t):
+                    points = sample_verified(raw, document, result, t)["cells"]
+                    self.assertEqual({tuple(p) for p in points}, frame.cells())
+                frame = frame.advance()
+
+    def test_large_target_and_unproved(self):
+        from orbit import sample_verified
+        raw = fixture("glider")
+        document = report(raw, DEFAULTS)
+        big = 10**18
+        sample = sample_verified(raw, document, verify(raw, document), big)
+        self.assertEqual(sample["cells"], sorted([x + big//4, y + big//4] for x, y in decode(raw, 5).cells))
+        with self.assertRaises(ValueError):
+            sample_verified(raw, document, document["result"], big+1)
+        unknown = report(raw, DEFAULTS | {"generations": 3})
+        with self.assertRaisesRegex(ValueError, "requires"):
+            sample_verified(raw, unknown, verify(raw, unknown), 4)
+
+    def test_legacy_conway_rule(self):
+        cells = decode(b"x=2,y=1,rule=23/3\n2o!", 2).cells
+        self.assertEqual(cells, {(0, 0), (1, 0)})
+        with self.assertRaises(ValueError):
+            decode(b"x=2,y=1,rule=23/36\n2o!", 2)

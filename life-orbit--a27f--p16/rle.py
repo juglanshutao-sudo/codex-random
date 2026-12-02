@@ -18,6 +18,7 @@ def bounded_read(path, maximum):
 
 
 def number(s):
+    s = s.lstrip("0") or "0"
     if len(s) > 10 or int(s) > DIMENSION:
         raise ValueError(f"dimension or run exceeds {DIMENSION}")
     return int(s)
@@ -37,7 +38,8 @@ def decode(data, live_limit):
     x = y = population = 0
     cells = set()
     for line_no, raw in enumerate(data.decode("utf-8").split("\n"), start=1):
-        line = raw.strip(" \r\t")
+        indent = len(raw) - len(raw.lstrip(" \t"))
+        line = raw[indent:].rstrip(" \r\t")
         if not line:
             continue
         if line.startswith("#"):
@@ -50,13 +52,13 @@ def decode(data, live_limit):
                 raise ValueError(f"line {line_no}: expected x, y and optional B3/S23 rule")
             width, height = (number(s) for s in match.group(1, 2))
             rule = match.group(3)
-            if rule and rule.upper() != "B3/S23":
-                raise ValueError(f"line {line_no}: only B3/S23 is supported")
+            if rule and rule.upper() not in ("B3/S23", "23/3"):
+                raise ValueError(f"line {line_no}: expected the Conway rule B3/S23 or 23/3")
             continue
         index = 0
         while index < len(line):
             token = TOKEN.match(line, index)
-            location = f"line {line_no}, column {index + 1}"
+            location = f"line {line_no}, column {indent + index + 1}"
             if not token:
                 raise ValueError(f"{location}: invalid run")
             index = token.end()

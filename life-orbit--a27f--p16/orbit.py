@@ -4,7 +4,7 @@ import hashlib
 import json
 import sys
 
-from engine import classify
+from engine import classify, evolve
 from rle import FILE_BYTES, bounded_read, decode
 
 DEFAULTS = {"generations": 512, "cells": 4096, "history": 100_000}
@@ -43,11 +43,37 @@ def unique(pairs):
 def verify(data, document):
     if not isinstance(document, dict):
         raise ValueError("expected a JSON object")
+    if document.get("format") != "life-orbit/1" or document.get("rule") != "B3/S23":
+        raise ValueError("unsupported certificate format or rule")
+    if document.get("input_sha256") != hashlib.sha256(data).hexdigest():
+        raise ValueError("certificate input digest differs from supplied RLE")
     limits = document.get("limits")
     expected = report(data, limits)
     if canonical_json(document) != canonical_json(expected):
         raise ValueError("certificate differs from replay of the supplied RLE")
     return expected["result"]
+
+
+def sample_verified(data, document, result, generation):
+    """Sample a proven orbit in time independent of the target's cycle count."""
+    if not 0 <= generation <= 10**18:
+        raise ValueError("sample generation must be between 0 and 10^18")
+    if result["classification"] == "unknown":
+        raise ValueError("sampling requires a recurrence or extinction certificate")
+    dx = dy = 0
+    if result["classification"] == "extinct" and generation >= result["generation"]:
+        cells, steps = set(), 0
+    elif "period" in result and generation >= result["first_generation"]:
+        cycles, steps = divmod(generation - result["first_generation"], result["period"])
+        dx, dy = (amount * cycles for amount in result["displacement"])
+        cells = {tuple(point) for point in result["first_cells"]}
+    else:
+        cells = decode(data, document["limits"]["cells"]).cells
+        steps = generation
+    for _ in range(steps):
+        cells = evolve(cells)
+    return {"input_sha256": document["input_sha256"], "generation": generation,
+            "cells": sorted([x + dx, y + dy] for x, y in cells)}
 
 
 def summary(result):
@@ -73,6 +99,10 @@ def main(argv=None):
     check = sub.add_parser("verify", help="recompute and compare the complete certificate")
     check.add_argument("rle")
     check.add_argument("certificate")
+    sample = sub.add_parser("sample", help="verify a certificate and emit absolute live cells at a target generation")
+    sample.add_argument("rle")
+    sample.add_argument("certificate")
+    sample.add_argument("generation", type=int)
     args = parser.parse_args(argv)
     try:
         data = bounded_read(args.rle, FILE_BYTES)
@@ -83,7 +113,10 @@ def main(argv=None):
             raw = bounded_read(args.certificate, REPORT_BYTES)
             document = json.loads(raw, object_pairs_hook=unique)
             result = verify(data, document)
-            print("verified  " + summary(result))
+            if args.action == "sample":
+                print(canonical_json(sample_verified(data, document, result, args.generation)))
+            else:
+                print("verified  " + summary(result))
     except (ValueError, OSError, RecursionError) as exc:
         print(f"life-orbit: {exc}", file=sys.stderr)
         return 2
