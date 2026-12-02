@@ -1,0 +1,69 @@
+INPUT
+show 1A
+lock 1A ABSENT
+unlock 2D
+undo
+unlock 2D
+solve 200
+save evidence/session-puzzle.json
+export evidence/session-report.json
+quit
+
+OUTPUT
+Cross Slot | Tidal ledger: two incompatible locks
+6 slots / 9 crossings / 11 unique words (0 duplicates removed)
+Local checks = inconsistent   Distinct assignment = 0/6
+Hall shortage 6: {1A, 1D, 2D, 3D, 4A, 5A} needs 6 distinct words, neighborhood = {}
+Style = open   Diagnostics = 6
+  crossing-wipeout 1A @ r1c1
+  crossing-wipeout 1D @ r1c1
+  crossing-wipeout 2D @ r1c2
+  crossing-wipeout 3D @ r1c3
+  crossing-wipeout 4A @ r2c1
+  crossing-wipeout 5A @ r3c1
+Exact search = inconsistent   Nodes = 0/0
+summary | slots | show ID | lock ID WORD | unlock ID | undo | solve N | export REPORT.json | save PUZZLE.json | quit
+1A  C..  r1c1–r1c3  locked=CAT
+Unchecked cells = none
+Initial = CAT
+Surviving = ∅
+  r1c1  1A[1] = 1D[1]
+  r1c2  1A[2] = 2D[1]
+  r1c3  1A[3] = 3D[1]
+  Step 1 @ r1c2: 2D[1] offers O; removed CAT
+  Hall witness member: 1A, 1D, 2D, 3D, 4A, 5A share ∅
+Command rejected: ABSENT is absent from the active lexicon
+Cross Slot | Tidal ledger: two incompatible locks
+6 slots / 9 crossings / 11 unique words (0 duplicates removed)
+Local checks = checks-pass   Distinct assignment = 6/6
+Style = open   Diagnostics = 0
+Exact search = not-requested   Nodes = 0/0
+A covering matching only certifies distinct choices. A complete fill requires all crossings to agree.
+Cross Slot | Tidal ledger: two incompatible locks
+6 slots / 9 crossings / 11 unique words (0 duplicates removed)
+Local checks = inconsistent   Distinct assignment = 0/6
+Hall shortage 6: {1A, 1D, 2D, 3D, 4A, 5A} needs 6 distinct words, neighborhood = {}
+Style = open   Diagnostics = 6
+  crossing-wipeout 1A @ r1c1
+  crossing-wipeout 1D @ r1c1
+  crossing-wipeout 2D @ r1c2
+  crossing-wipeout 3D @ r1c3
+  crossing-wipeout 4A @ r2c1
+  crossing-wipeout 5A @ r3c1
+Exact search = inconsistent   Nodes = 0/0
+Cross Slot | Tidal ledger: two incompatible locks
+6 slots / 9 crossings / 11 unique words (0 duplicates removed)
+Local checks = checks-pass   Distinct assignment = 6/6
+Style = open   Diagnostics = 0
+Exact search = not-requested   Nodes = 0/0
+A covering matching only certifies distinct choices. A complete fill requires all crossings to agree.
+Cross Slot | Tidal ledger: two incompatible locks
+6 slots / 9 crossings / 11 unique words (0 duplicates removed)
+Local checks = checks-pass   Distinct assignment = 6/6
+Style = open   Diagnostics = 0
+Exact search = completed   Nodes = 1/200
+  CAT
+  ORE
+  DEN
+Wrote evidence/session-puzzle.json
+Wrote evidence/session-report.json

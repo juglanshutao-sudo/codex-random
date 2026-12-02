@@ -1,0 +1,444 @@
+{
+  "schema": "cross-slot.audit/1",
+  "puzzle": {
+    "title": "Tidal ledger: two incompatible locks",
+    "grid": [
+      "C..",
+      ".R.",
+      "..N"
+    ],
+    "words": [
+      "ARE",
+      "ARM",
+      "CAN",
+      "CAP",
+      "CAT",
+      "COD",
+      "COT",
+      "DEN",
+      "ORE",
+      "TEA",
+      "TEN"
+    ],
+    "locks": {
+      "1A": "CAT",
+      "2D": "ORE"
+    }
+  },
+  "duplicate_words_removed": 0,
+  "slots": {
+    "1A": {
+      "cells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "pattern": "C..",
+      "unchecked": [],
+      "initial": [
+        "CAT"
+      ],
+      "domain": []
+    },
+    "1D": {
+      "cells": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "pattern": "C..",
+      "unchecked": [],
+      "initial": [
+        "CAN",
+        "CAP",
+        "CAT",
+        "COD",
+        "COT"
+      ],
+      "domain": []
+    },
+    "2D": {
+      "cells": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "pattern": ".R.",
+      "unchecked": [],
+      "initial": [
+        "ORE"
+      ],
+      "domain": []
+    },
+    "3D": {
+      "cells": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "pattern": "..N",
+      "unchecked": [],
+      "initial": [
+        "CAN",
+        "DEN",
+        "TEN"
+      ],
+      "domain": []
+    },
+    "4A": {
+      "cells": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "pattern": ".R.",
+      "unchecked": [],
+      "initial": [
+        "ARE",
+        "ARM",
+        "ORE"
+      ],
+      "domain": []
+    },
+    "5A": {
+      "cells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "pattern": "..N",
+      "unchecked": [],
+      "initial": [
+        "CAN",
+        "DEN",
+        "TEN"
+      ],
+      "domain": []
+    }
+  },
+  "crossings": [
+    {
+      "a": "1A",
+      "a_pos": 1,
+      "b": "1D",
+      "b_pos": 1,
+      "cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "a": "1A",
+      "a_pos": 2,
+      "b": "2D",
+      "b_pos": 1,
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "a": "1A",
+      "a_pos": 3,
+      "b": "3D",
+      "b_pos": 1,
+      "cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "a": "1D",
+      "a_pos": 2,
+      "b": "4A",
+      "b_pos": 1,
+      "cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "a": "2D",
+      "a_pos": 2,
+      "b": "4A",
+      "b_pos": 2,
+      "cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "a": "3D",
+      "a_pos": 2,
+      "b": "4A",
+      "b_pos": 3,
+      "cell": [
+        2,
+        3
+      ]
+    },
+    {
+      "a": "1D",
+      "a_pos": 3,
+      "b": "5A",
+      "b_pos": 1,
+      "cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "a": "2D",
+      "a_pos": 3,
+      "b": "5A",
+      "b_pos": 2,
+      "cell": [
+        3,
+        2
+      ]
+    },
+    {
+      "a": "3D",
+      "a_pos": 3,
+      "b": "5A",
+      "b_pos": 3,
+      "cell": [
+        3,
+        3
+      ]
+    }
+  ],
+  "style": "open",
+  "orphan_cells": [],
+  "diagnostics": [
+    {
+      "code": "crossing-wipeout",
+      "slot": "1A",
+      "cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "code": "crossing-wipeout",
+      "slot": "1D",
+      "cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "code": "crossing-wipeout",
+      "slot": "2D",
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "code": "crossing-wipeout",
+      "slot": "3D",
+      "cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "code": "crossing-wipeout",
+      "slot": "4A",
+      "cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "code": "crossing-wipeout",
+      "slot": "5A",
+      "cell": [
+        3,
+        1
+      ]
+    }
+  ],
+  "propagation": [
+    {
+      "step": 1,
+      "slot": "1A",
+      "position": 2,
+      "neighbor": "2D",
+      "neighbor_position": 1,
+      "cell": [
+        1,
+        2
+      ],
+      "supported_letters": [
+        "O"
+      ],
+      "removed": [
+        "CAT"
+      ]
+    },
+    {
+      "step": 2,
+      "slot": "1D",
+      "position": 1,
+      "neighbor": "1A",
+      "neighbor_position": 1,
+      "cell": [
+        1,
+        1
+      ],
+      "supported_letters": [],
+      "removed": [
+        "CAN",
+        "CAP",
+        "CAT",
+        "COD",
+        "COT"
+      ]
+    },
+    {
+      "step": 3,
+      "slot": "2D",
+      "position": 1,
+      "neighbor": "1A",
+      "neighbor_position": 2,
+      "cell": [
+        1,
+        2
+      ],
+      "supported_letters": [],
+      "removed": [
+        "ORE"
+      ]
+    },
+    {
+      "step": 4,
+      "slot": "3D",
+      "position": 1,
+      "neighbor": "1A",
+      "neighbor_position": 3,
+      "cell": [
+        1,
+        3
+      ],
+      "supported_letters": [],
+      "removed": [
+        "CAN",
+        "DEN",
+        "TEN"
+      ]
+    },
+    {
+      "step": 5,
+      "slot": "4A",
+      "position": 1,
+      "neighbor": "1D",
+      "neighbor_position": 2,
+      "cell": [
+        2,
+        1
+      ],
+      "supported_letters": [],
+      "removed": [
+        "ARE",
+        "ARM",
+        "ORE"
+      ]
+    },
+    {
+      "step": 6,
+      "slot": "5A",
+      "position": 1,
+      "neighbor": "1D",
+      "neighbor_position": 3,
+      "cell": [
+        3,
+        1
+      ],
+      "supported_letters": [],
+      "removed": [
+        "CAN",
+        "DEN",
+        "TEN"
+      ]
+    }
+  ],
+  "matching": {
+    "size": 0,
+    "assignment": {},
+    "hall": {
+      "slots": [
+        "1A",
+        "1D",
+        "2D",
+        "3D",
+        "4A",
+        "5A"
+      ],
+      "words": [],
+      "shortage": 6
+    }
+  },
+  "local_status": "inconsistent",
+  "exact": {
+    "status": "inconsistent",
+    "nodes": 0,
+    "budget": 0,
+    "solution": null
+  }
+}

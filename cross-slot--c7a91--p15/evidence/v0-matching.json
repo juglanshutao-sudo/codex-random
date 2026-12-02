@@ -1,0 +1,30 @@
+{
+  "experiment": "all four-slot, three-word bipartite graphs",
+  "graphs": 4096,
+  "graph_count_by_oracle_maximum_size": [
+    1,
+    61,
+    909,
+    3125
+  ],
+  "checked": "maximum size, assignment edges, distinct words, exact deficient neighborhood",
+  "three_slots_two_words": {
+    "size": 2,
+    "assignment": {
+      "W": "ELM",
+      "X": "OAK"
+    },
+    "hall": {
+      "slots": [
+        "W",
+        "X",
+        "Y"
+      ],
+      "words": [
+        "ELM",
+        "OAK"
+      ],
+      "shortage": 1
+    }
+  }
+}
