@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#203c31"><title>Orbit Etch · 轨迹版画工坊</title>
+<link rel="stylesheet" href="./style.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<header><div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Orbit <em>Etch</em></span><small>轨迹版画工坊</small></div>
+<nav aria-label="工程操作"><button id="open">打开工程</button><button id="save">保存工程</button><button class="solid" id="export">导出 PNG</button><input hidden type="file" id="file" accept=".json,application/json"></nav></header>
+<main><section class="work" aria-label="印样预览"><div class="workhead"><div><div class="kicker"><span class="dot"></span> 印样台 <span>/ LIVE PROOF</span></div><h1 id="name">Salt stair <em>盐阶</em></h1></div><div class="catalog">PLATE <strong id="num">01</strong></div></div>
+<div class="board"><div class="boardtop"><span>ORBIT ETCH</span><span>PROOF REGISTER</span></div><div class="sheet"><canvas id="art" width="780" height="660" aria-label="当前参数生成的轨迹版画"></canvas></div><div class="boardbottom"><span id="stamp">SEED 071823</span><span class="registration" aria-hidden="true">⊕</span><span>26 : 22</span></div></div>
+<div class="readout" id="readout" role="status">正在准备印样…</div>
+<section class="presets"><div class="subhead"><h2>版库</h2><span>PLATE LIBRARY</span></div><div id="library"></div></section></section>
+<aside><div class="kicker sidekick">参数台 <span>/ PLATE SETTINGS</span></div>
+<div class="subhead setting"><h2>转移与变换</h2></div>
+<div class="tabs" role="group" aria-label="选择参数"><button data-tab="weights" aria-pressed="true">转移权重</button><button data-tab="maps" aria-pressed="false">仿射变换</button></div>
+<section id="weights"><p>从行走向列。权重越大，下一步越常抵达该列。</p><div class="matrix" id="weightGrid"></div><div class="legend"><span><i></i>禁止转移</span><span>各行独立归一</span></div></section>
+<section id="maps" hidden><p>四个变换决定轨迹的落点。选中一组编辑系数。</p><div id="mapSelectors" role="group" aria-label="选择变换"></div><div class="formula">x′ = ax + by + e<br>y′ = cx + dy + f</div><div class="coeffs" id="mapGrid"></div></section>
+<section class="impression"><div class="subhead"><h2>压印</h2><span>IMPRESSION</span></div>
+<label class="slide" for="exposure">墨色曝光 <output id="exposureOut"></output></label><input type="range" id="exposure" min=".35" max="1.8" step=".01">
+<label class="slide" for="density">采样密度 <output id="densityOut"></output></label><input type="range" id="density" min=".5" max="4" step=".1">
+<div class="inkrow"><span>纸与墨</span><div id="colors"></div></div>
+</section>
+<section class="seedrow"><label for="seed">随机种子</label><div><input type="number" id="seed" min="0" max="4294967295" step="1"><button id="shuffle">换种</button></div></section>
+<div id="notice" aria-live="polite"></div>
+</aside></main>
+<footer><span>Orbit Etch · 轨迹版画工坊</span><span id="local">印样保存在当前浏览器</span></footer>
+<dialog id="exportDialog"><form method="dialog"><h2>导出印样</h2><p>按所选像素重新采样，输出纸与墨的完整印版。</p><label for="size">印版尺寸</label><select id="size"><option value="1300">1300 × 1100 px</option><option value="2600" selected>2600 × 2200 px</option></select><p id="exportState" role="status"></p><div class="actions"><button value="cancel" id="cancel">关闭</button><button type="button" class="solid" id="download">生成并下载</button></div></form></dialog>
+<script type="module" src="./app.js"></script>
+</body></html>
