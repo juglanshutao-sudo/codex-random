@@ -171,9 +171,9 @@ def digest(image):
 
 def thin(image):
     initial = current = metrics(image)
-    report = dict(schema=1, algorithm="Guo-Hall, clockwise N-first, west guard first",
+    report = dict(schema=2, algorithm="Guo-Hall, clockwise N-first, west guard first",
                   adjacency=dict(foreground=8, background=4, exterior="white"),
-                  size=[image.w,image.h], input_sha256=digest(image), before=initial, steps=[])
+                  size=[image.w,image.h], input_p4_sha256=digest(image), before=initial, steps=[])
     iteration = 0
     while True:
         iteration += 1
@@ -191,20 +191,25 @@ def thin(image):
                                         runs=runs(image, indices), after=current))
         if not removed:
             break
-    report.update(after=current, output_sha256=digest(image))
+    report.update(after=current, output_p4_sha256=digest(image))
     return report
 
 
-def read_image(path):
+def source_bytes(path):
     with path.open("rb") as stream:
-        return decode(stream.read(MAX_BYTES+1))
+        data = stream.read(MAX_BYTES+1)
+    if len(data) > MAX_BYTES:
+        raise ValueError("input exceeds 32 MiB")
+    return data
 
 
 def create_bundle(source, target):
     if target.exists():
         raise ValueError("output directory already exists")
-    image = read_image(source)
+    data = source_bytes(source)
+    image = decode(data)
     report = thin(image)
+    report["source_file_sha256"] = hashlib.sha256(data).hexdigest()
     with tempfile.TemporaryDirectory(dir=target.parent, prefix=".thin-witness-") as temp:
         stage = Path(temp)/"result"
         stage.mkdir()

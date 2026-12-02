@@ -1,0 +1,22 @@
+{
+  "batch_id": "20261201-a27f6d49",
+  "project_id": "20261201-a27f6d49-P15",
+  "slot": "P15",
+  "title": "Thin Witness · 笔画细化见证",
+  "path": "thin-witness--a27f--p15",
+  "category": "C",
+  "owner": "/root/p15",
+  "purpose": "文档图像处理者核对笔画细化的拓扑变化",
+  "main_user_action": "细化单张 PBM 并回看每轮删除和分量、孔洞、端点计数",
+  "core_mechanism": "Guo–Hall 并行子迭代、前景八连通与背景四连通计数、逐点重放",
+  "keywords": ["细化","PBM","数字拓扑","孔洞","骨架"],
+  "entrypoint": "python3 thinwitness.py --help",
+  "run": "python3 replay.py examples/typeproof.pbm evidence/result --frame 1 0",
+  "preview": "evidence/typeproof.png",
+  "demo": "evidence/demo.txt",
+  "review": "docs/review.md",
+  "reviews": ["docs/review.md"],
+  "status": "独立复核通过",
+  "review_status": "独立复核通过",
+  "evidence": ["docs/stages.md","evidence/v0.txt","evidence/v1-demo.txt","evidence/v2-tests.txt","evidence/v3-tests.txt","evidence/comparison.txt","evidence/result/witness.json","evidence/v3.sha256"]
+}
