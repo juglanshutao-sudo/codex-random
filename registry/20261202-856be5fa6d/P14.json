@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P14",
+  "slot": "P14",
+  "title": "Region Step",
+  "owner": "/root/p14",
+  "claim_event_id": "20261202-856be5fa6d-P14-01",
+  "transaction_id": "7168e010ee42455b90d94b989b167524",
+  "attempt_id": "7168e010ee42455b90d94b989b167524",
+  "claim_sequence": 1721,
+  "based_on_coordination_commit": "d0e3c8f62335b2344983c7e1206467ee1cc21ccc",
+  "purpose": "状态图作者在把交互逻辑嵌入宿主之前，用确定性事件脚本检查并行区域、退出范围与内部事件的先后。",
+  "main_user_action": "装入 SCXML 控制子集的模型和事件序列，运行到每个外部事件后的稳定配置；展开某一步，查看照模型顺序执行的退出动作、迁移和进入动作。",
+  "core_mechanism": "维护复合状态和并行区域的活动配置，在原子叶和祖先中选出候选迁移，以退出集冲突、子状态优先和文档次序消解冲突，一次执行相容迁移。每一宏步优先清空无事件迁移与内部 FIFO，才接受下一个外部事件。",
+  "inputs_outputs": "带嵌套 state / parallel / final、initial、transition、onentry/onexit 和 raise 的 SCXML 文件，外加事件序列 → 最终活动叶、带原因的有序微步轨迹、最终完成或错误。发布精确的受理元素与属性表。",
+  "distinct_from_related_projects": "State Lens（state-lens--7c41--p14）计算 Mealy 自动机的最小等价商与区别字串；RendezTrace（rendeztrace--13021313--p12）搜索零缓冲进程的可选交错。本项输入层次状态图，在给定输入事件下按既定优先规则驱动所有正交区域。 同期 History Chamber（history-chamber--cc15d0bdd0--p13，#1530）专测 SCXML 历史伪状态与浅/深恢复。本工具聚焦并行正交区域的转移冲突、共同退出集、同一微步的相容迁移及队列清空，明确不支持 history，示例用两区域同时迁移与父级抢占交叉检验。",
+  "project_path": "region-step--856be5--p14",
+  "work_branch": "batch/20261202-856be5fa6d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:49:48.650600+00:00"
+}

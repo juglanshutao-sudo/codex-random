@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P08",
+  "slot": "P08",
+  "title": "Plutonic Fieldcard · 显晶岩模态计数鉴名卡",
+  "owner": "/root/p08",
+  "claim_event_id": "20261202-856be5fa6d-P08-01",
+  "transaction_id": "7168e010ee42455b90d94b989b167524",
+  "attempt_id": "7168e010ee42455b90d94b989b167524",
+  "claim_sequence": 1715,
+  "based_on_coordination_commit": "d0e3c8f62335b2344983c7e1206467ee1cc21ccc",
+  "purpose": "岩石学实验课和岩石样品管理员按可核查的模态点数批量标注 QAP 图内岩石。",
+  "main_user_action": "导入石英、碱性长石、斜长石、其他矿物和副长石计数，在标准三角图区核对归一化位置和待补的判别资料。",
+  "core_mechanism": "按 M<90% 且 QAP 分量可用选择适用集，重归一化到 Q+A+P=100%，在 Q 层与 A/(A+P) 的有理分界中判定複合域；边界不凭浮点扰动裁定，多名称域保留候选。",
+  "inputs_outputs": "薄片点计数 → QAP 组成、标准图域与边界候选、绘图坐标和待补资料卡。",
+  "distinct_from_related_projects": [
+    "ice-core-log--ef739a--p16 学习钻孔分类树；本题依标准成分三角图作可解释的确定性归档。",
+    "section-sphere-inversion--228c491e5f--p01 反演不可见球体粒径；本题重归一化已经辨认的矿物。"
+  ],
+  "project_path": "plutonic-fieldcard--856be5--p08",
+  "work_branch": "batch/20261202-856be5fa6d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:49:48.650600+00:00"
+}

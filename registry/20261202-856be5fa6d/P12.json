@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P12",
+  "slot": "P12",
+  "title": "只许一声",
+  "owner": "/root/p12",
+  "claim_event_id": "20261202-856be5fa6d-P12-01",
+  "transaction_id": "7168e010ee42455b90d94b989b167524",
+  "attempt_id": "7168e010ee42455b90d94b989b167524",
+  "claim_sequence": 1719,
+  "based_on_coordination_commit": "d0e3c8f62335b2344983c7e1206467ee1cc21ccc",
+  "purpose": "给小剧场空腔排一个听得见的暗号，听出敲击与迟到回声如何相合或抵消。",
+  "main_user_action": "在有限的谱格安排敲击，切换两间各有独特延迟的回音廊，试听分轨并让目标拍只留下指定的亮灭状态。",
+  "core_mechanism": "每次敲击产生即时翻转和预设若干拍后的翻转；同一时刻的到达按奇偶切换灯铃。两种回音廊有不同有限冲激核，库存限制每类的敲击数。以逐拍展开的前沿动态规划找可行谱/最少敲击，提示指出第一处分歧。",
+  "inputs_outputs": "回响延迟、两类敲击库存、目标节拍 → 可播放的来源分轨、答案、最省击数与关后复盘",
+  "distinct_from_related_projects": [
+    "历史声学工具模拟连续声压或反射声场；本作品是有限拍集合上有库存约束的两轨奇偶排谱解谜。"
+  ],
+  "project_path": "one-ring-only--856be5--p12",
+  "work_branch": "batch/20261202-856be5fa6d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:49:48.650600+00:00"
+}

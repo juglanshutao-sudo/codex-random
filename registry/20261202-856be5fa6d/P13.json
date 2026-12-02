@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P13",
+  "slot": "P13",
+  "title": "Rational Word Witness · 权序列等价台",
+  "owner": "/root/p13",
+  "claim_event_id": "20261202-856be5fa6d-P13-01",
+  "transaction_id": "7168e010ee42455b90d94b989b167524",
+  "attempt_id": "7168e010ee42455b90d94b989b167524",
+  "claim_sequence": 1720,
+  "based_on_coordination_commit": "d0e3c8f62335b2344983c7e1206467ee1cc21ccc",
+  "purpose": "为实现同一加权字串函数的两个模型核对所有输入；有差异时交给模型作者一个最短的可重放字串。",
+  "main_user_action": "提交同字母表上的两组有理初向量、逐字母矩阵和终向量，运行 compare；在 evaluate 中重放返回字串，或在 verify 中独立核验等价证书。",
+  "core_mechanism": "在有理数域取两个线性表示的差直和，按字长分层探索可达行向量。保留线性独立的前缀扩展，在闭包各基向量上检查终泛函。非零投影给出最短区别词及两侧精确值；闭包成立后给出矩阵作用的基坐标与终向量湮灭证书。",
+  "inputs_outputs": "JSON 有理矩阵模型、共用有序字母表（含空词） → 确切等价证书，或最短区别词及分数输出和逐字母状态；可单独验算模型与证书。",
+  "distinct_from_related_projects": "State Lens（state-lens--7c41--p14，#847）用确定 Mealy 状态对搜索区别串。此题允许多个并行路径、负有理权及路径抵消，判定全部字串的数值级数相等，需要线性可达空间闭包。Hankel Decay（#786）从观测估计极点，此题用给定精确模型作全称判定。",
+  "project_path": "rational-word-witness--856be5--p13",
+  "work_branch": "batch/20261202-856be5fa6d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:49:48.650600+00:00"
+}

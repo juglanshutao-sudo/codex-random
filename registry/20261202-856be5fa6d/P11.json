@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P11",
+  "slot": "P11",
+  "title": "夜班词典",
+  "owner": "/root/p11",
+  "claim_event_id": "20261202-856be5fa6d-P11-01",
+  "transaction_id": "7168e010ee42455b90d94b989b167524",
+  "attempt_id": "7168e010ee42455b90d94b989b167524",
+  "claim_sequence": 1718,
+  "based_on_coordination_commit": "d0e3c8f62335b2344983c7e1206467ee1cc21ccc",
+  "purpose": "读者沿一班末班车读三组原创短诗，探索固定替换约束如何改变同一句子的城市、身体和记忆三层含义。",
+  "main_user_action": "拨动词典位移，钉住一处名词，逐行对照原文与新诗；保存一张仍能重放全部选择的诗笺。",
+  "core_mechanism": "受 Oulipo 的 S+7 启发，在作者给定、有明确次序的三册短词典内作带符号的循环位移。每个可变词有稳定身份及语法位；分册、各行偏移和钉词构成可逆演奏谱。每个新词可追查来源及走过的词距。",
+  "inputs_outputs": "三套原作、位移、钉词和切册顺序 → 可读变体、逐词对应、可重新加载的诗谱与打印诗笺。",
+  "distinct_from_related_projects": [
+    "spine-poem--6f39c2--p12 选原文中的脊字组成另一文本；本作以词典序为乐谱，通过读者固定或偏移原作的词位改变意象。",
+    "mirror-verse 按镜像行序双读，不计算词典序替换。"
+  ],
+  "project_path": "dictionary-night-shift--856be5--p11",
+  "work_branch": "batch/20261202-856be5fa6d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:49:48.650600+00:00"
+}

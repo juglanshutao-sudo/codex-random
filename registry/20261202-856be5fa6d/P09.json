@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P09",
+  "slot": "P09",
+  "title": "借步过街",
+  "owner": "/root/p09",
+  "claim_event_id": "20261202-856be5fa6d-P09-01",
+  "transaction_id": "7168e010ee42455b90d94b989b167524",
+  "attempt_id": "7168e010ee42455b90d94b989b167524",
+  "claim_sequence": 1716,
+  "based_on_coordination_commit": "d0e3c8f62335b2344983c7e1206467ee1cc21ccc",
+  "purpose": "两位步行者同时争过窄街，把自己没有使用的步法留给对手，体验眼前路线和交给对方的机会之间的取舍。",
+  "main_user_action": "在每回合一对公开步法里选一张走自己的棋子，另一张成为对方下一回合出发前必须执行的借步；落点、障碍和余牌事先可预览。",
+  "core_mechanism": "交替回合的确定性借步协议：先应用上回合留下的强制位移，再从公共成对位移中择一自走，把另一张传给对手。碰固定路障的步法原地停步；安全进站得分或轮数终局。方向从各自视角解释；有限局面完整可重演。",
+  "inputs_outputs": "带障碍路网、成对步法队列与选择 → 强制和自由两段路线、借步回执、终局及复盘",
+  "distinct_from_related_projects": [
+    "Pivot Domino 是方向铺砖，Loop Harbour 是循环轨道吃子；本作没有铺砖或捕获。另一张未选步法会直接决定对手下一次强制位移。"
+  ],
+  "project_path": "borrowed-stride--856be5--p09",
+  "work_branch": "batch/20261202-856be5fa6d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:49:48.650600+00:00"
+}

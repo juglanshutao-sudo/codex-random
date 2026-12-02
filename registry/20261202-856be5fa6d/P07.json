@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P07",
+  "slot": "P07",
+  "title": "Pollen Sumbook · 古生态花粉计数核算簿",
+  "owner": "/root/p07",
+  "claim_event_id": "20261202-856be5fa6d-P07-01",
+  "transaction_id": "7168e010ee42455b90d94b989b167524",
+  "attempt_id": "7168e010ee42455b90d94b989b167524",
+  "claim_sequence": 1714,
+  "based_on_coordination_commit": "d0e3c8f62335b2344983c7e1206467ee1cc21ccc",
+  "purpose": "古生态研究人员以化石花粉计数和已知数量的石松标记粒计算丰度，归档百分比和每体积浓度。",
+  "main_user_action": "导入样点、镜检计数、标记片批次与计数范围，声明各分类群是否进入花粉和，核对某个深度的估值来源。",
+  "core_mechanism": "按样品汇总镜检范围；百分比使用用户声明的分类群和，浓度使用目标颗数/观察到的标记数×批次标记总数/样本体积，两类分母独立。输出分母组成及有效性；同一体积、同份制样的计数重复可归并。",
+  "inputs_outputs": "样点深度/体积、片数与批次平均标记数、逐分类群原始计数、分母分类表 → 百分比及 grains/cm³ 剖面、逐项核算表、缺失原因表。",
+  "distinct_from_related_projects": [
+    "bottle-flags--8e47ad13--p06 配对海洋瓶样字段与质量旗；本题把原始计数、标记与体积转成两个有不同定义的指标。",
+    "rare-count--7e91ac--p04 检验异质失效概率近似，没有标记比值或分类群分母。"
+  ],
+  "project_path": "pollen-sumbook--856be5--p07",
+  "work_branch": "batch/20261202-856be5fa6d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:49:48.650600+00:00"
+}

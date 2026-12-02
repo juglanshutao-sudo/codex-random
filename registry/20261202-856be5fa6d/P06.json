@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P06",
+  "slot": "P06",
+  "title": "Brevet Window · 长途骑行检查站工作单",
+  "owner": "/root/p06",
+  "claim_event_id": "20261202-856be5fa6d-P06-01",
+  "transaction_id": "7168e010ee42455b90d94b989b167524",
+  "attempt_id": "7168e010ee42455b90d94b989b167524",
+  "claim_sequence": 1713,
+  "based_on_coordination_commit": "d0e3c8f62335b2344983c7e1206467ee1cc21ccc",
+  "purpose": "美国 RUSA 活动组织者为标准距离 ACP 长途骑行生成控制卡与志愿者值守表。",
+  "main_user_action": "选标准距离、出发时间/时区，导入含累计里程与服务站信息的路线表，算出各站时间并比对实际支援时段。",
+  "core_mechanism": "按累计距离跨段积分最快/最慢配速，处理起点、短距离中间站、超出名义里程的终点和不同距离的固定完赛上限；历时映射本地日历，求实际服务时段与参考时窗的交与差。",
+  "inputs_outputs": "标准距离、带时区的出发时间、路线站点 km、支援时间 → 含日期的骑手控制卡、站长工作单、未覆盖区间与规则依据 CSV。",
+  "distinct_from_related_projects": [
+    "control-splits--c792--p07 用已赛 IOF 过站时间回算排名；本题为赛前编排指南和服务窗口。",
+    "pursuit-line--7e91ac--p13 模拟场地追逐；本题从组织规则生成非竞速活动工作文件。"
+  ],
+  "project_path": "brevet-window--856be5--p06",
+  "work_branch": "batch/20261202-856be5fa6d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:49:48.650600+00:00"
+}

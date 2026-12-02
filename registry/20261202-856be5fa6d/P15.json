@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P15",
+  "slot": "P15",
+  "title": "Omega Marking Tree · 无界网覆盖树",
+  "owner": "/root/p15",
+  "claim_event_id": "20261202-856be5fa6d-P15-01",
+  "transaction_id": "7168e010ee42455b90d94b989b167524",
+  "attempt_id": "7168e010ee42455b90d94b989b167524",
+  "claim_sequence": 1722,
+  "based_on_coordination_commit": "d0e3c8f62335b2344983c7e1206467ee1cc21ccc",
+  "purpose": "并发流程建模者判断普通 P/T 网能否积累到给定资源门槛，识别无界资源库所，保存可由另一工具复算的覆盖依据。",
+  "main_user_action": "编写含初标识和前/后关联弧的网，请求一个或多个非负目标；查看哪条分支先引入 ω、对应哪条祖先支配关系，导出树及其检查记录。",
+  "core_mechanism": "由 Karp–Miller 覆盖树在祖先链上比较扩展标识，沿严格增长坐标加速为 ω，分支遇到相同祖先标识时终止。用树节点的向下闭包判定有限目标是否可覆盖，逐库所说明有界性。保留同路径的祖先、转移和加速依据，核验器重算使能、射击、加速及所有分支闭合。",
+  "inputs_outputs": "普通非负整数加权 P/T 网、初标识及有限目标向量 → 覆盖/不可覆盖/预算未决，各库所有界性、带 ω 的可复算树和有限样例的真实 firing 序列。",
+  "distinct_from_related_projects": "Token Reach（token-reach--8fd9--p13，#109）在有界网上逐标识 BFS 找死锁；Trace Alignment（trace-alignment--f032a235--p13，#541）通过模型与日志的乘积求代价。本题对允许无界增长的网构造有限加速树，判定目标向量的逐分量下界与库所有界性。",
+  "project_path": "omega-marking-tree--856be5--p15",
+  "work_branch": "batch/20261202-856be5fa6d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:49:48.650600+00:00"
+}
