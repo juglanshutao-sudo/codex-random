@@ -17,3 +17,7 @@ Limits at this stage include variable instances, shape positioning, pixel render
 ## V2 · 字符编码归属
 
 评审发现在只有 Windows Symbol (3,0) 子表的字体中，symbol slots 被误标为 Unicode。专项修正给符号槽独立的 windows_symbol_slots 字段，保留真正的 Unicode 别名；文本输出也标明 Symbol。真实字体和原八项回归外，新增仅符号及混合子表测试，各自检查同一字形的映射来源。
+
+## V3 · 实际两行字形复核
+
+依照 P07 负责人提出的实际光栅验证，主智能体实现独立可运行的 pairproof CLI。比较同一字体、字号和基线下两个水平位置；位图通过 Pillow + FreeType 实际生成，JSON 记录版本、位置、垂直行数及共享像素。两例的 15 行垂直交集相同，真实像素交集从 60 变为 0。11 项测试通过，含 PNG 重开、空白和未编码字符。用于补充轮廓检查，不外推到其他光栅器、整形引擎或 ppem。

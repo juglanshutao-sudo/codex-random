@@ -57,3 +57,9 @@ python ascenderscope.py examples/DejaVuSansMono.ttf --limit 3
 ```
 
 审计范围为水平排版中的静态轮廓。孤立字形的轮廓范围不能覆盖 GPOS 叠加重音、替换后的字串布局、逐像素 hinting 或光栅器边缘。彩色位图、SVG 与 COLR 绘图均不计入，检测到相应表时会显示。退化零面积轮廓或重叠抵消也会使几何范围大于实际着墨范围。原始证据与各阶段边界见 [阶段记录](evidence/stages.md)。
+
+## 实际字形相交的像素证据
+
+安装 requirements.txt 后，运行 `python pairproof.py examples/adversary.ttf B D --ppem 100 --png pair.png`。蓝色为上一行，橙色为下一行，紫红色为同时被两者覆盖的像素。此次 FreeType 2.14.3 的两行在 15 行像素上有垂直交叠，共 60 个共享像素。再加 `--dx 70`，垂直交叠仍为 15 行，共享像素降为 0。可用 `--policy hhea` 或 `typo` 选择基线间距。工具核查一个已编码字符对、指定字号与整数像素偏移；复杂脚本整形、行内上下文和其他渲染引擎仍须在目标应用复核。
+
+[实际字形证据](evidence/raster-pair.png) · [同列](evidence/v3-aligned.json) · [错列](evidence/v3-shifted.json)

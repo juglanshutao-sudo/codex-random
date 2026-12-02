@@ -8,6 +8,20 @@
   "project_id": "20261201-55f5acddbf-P07",
   "entry": "ascenderscope.py",
   "run": "python ascenderscope.py examples/adversary.ttf",
-  "evidence": ["evidence/stages.md", "evidence/adversary.txt", "evidence/dejavu.txt", "evidence/tests.txt"],
-  "facts": ["DejaVu Sans Mono 2.37: 415 Win-window findings among 3377 glyphs.", "Nested point-attached fixture reaches 980 while an unrelated quadratic control point reaches 1500.", "Complete JSON and optional CI exit status."]
+  "evidence": [
+    "evidence/stages.md",
+    "evidence/adversary.txt",
+    "evidence/dejavu.txt",
+    "evidence/tests.txt",
+    "evidence/v3-aligned.json",
+    "evidence/v3-shifted.json",
+    "evidence/raster-pair.png"
+  ],
+  "facts": [
+    "DejaVu Sans Mono 2.37: 415 Win-window findings among 3377 glyphs.",
+    "Nested point-attached fixture reaches 980 while an unrelated quadratic control point reaches 1500.",
+    "Complete JSON and optional CI exit status."
+  ],
+  "status": "candidate for independent retest",
+  "version": "V3"
 }
