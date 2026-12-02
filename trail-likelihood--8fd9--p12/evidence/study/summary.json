@@ -1,0 +1,44 @@
+{
+  "kind": "synthetic",
+  "train_traces": 24,
+  "test_traces": 72,
+  "holdout_seeds": [
+    81001,
+    82001,
+    83001,
+    84001
+  ],
+  "data_hash": "b9a0a7739aad97c87b61ee568998d31d7de80cb0dea52fc02ab4aa55a34602b2",
+  "results": {
+    "original": {
+      "model_hash": "1b2af4237c211d1b36faf000cc353d30bfe278ae8bf5029823ac6dc461c7a077",
+      "test_hash": "7a861a942b897208f0558486f78aca4bed9649b801f8b4db9ee89f125db7b253",
+      "points": 1649,
+      "nearest_accuracy": 0.8010915706488781,
+      "viterbi_accuracy": 0.9169193450576106,
+      "ambiguous": 163,
+      "traces_improved": 65,
+      "traces_worsened": 3
+    },
+    "revised": {
+      "model_hash": "52230c32f8724aa8b75843812a7d16a8dd6ebcde1c566d815c9d573ccec42002",
+      "test_hash": "7a861a942b897208f0558486f78aca4bed9649b801f8b4db9ee89f125db7b253",
+      "points": 1649,
+      "nearest_accuracy": 0.8010915706488781,
+      "viterbi_accuracy": 0.9169193450576106,
+      "ambiguous": 158,
+      "traces_improved": 65,
+      "traces_worsened": 3
+    },
+    "no-edge-prior": {
+      "model_hash": "7ce5ddfd6c71ed0cfd565f3e9c729f63c3ffa59b10f696f85451127bb04a55ee",
+      "test_hash": "7a861a942b897208f0558486f78aca4bed9649b801f8b4db9ee89f125db7b253",
+      "points": 1649,
+      "nearest_accuracy": 0.8010915706488781,
+      "viterbi_accuracy": 0.8599151000606429,
+      "ambiguous": 308,
+      "traces_improved": 49,
+      "traces_worsened": 10
+    }
+  }
+}

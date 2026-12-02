@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 import subprocess
 import sys
 import unittest
@@ -13,6 +14,14 @@ class CensusTest(unittest.TestCase):
         for family, case, p, a, b, expected in cases():
             with self.subTest(case=(family,case)):
                 verify(isolate(p, a, b, F(1, 1024)), expected, F(1, 1024))
+
+    def test_oracle_rejects_incomplete_certificates_and_wrong_total(self):
+        width = F(1, 1024)
+        _, _, polynomial, left, right, expected = next(cases())
+        result = isolate(polynomial, left, right, width)
+        for changed in [dict(result, roots=[]), dict(result, with_multiplicity=-1)]:
+            with self.subTest(changed=changed), self.assertRaises((AssertionError, ValueError)):
+                verify(changed, expected, width)
 
     def test_reference_chain(self):
         expected = [poly(q) for q in [[-3,1,-2,1], [1,-4,3], [F(25,9), F(2,9)], [F(-2079,4)]]]
@@ -39,7 +48,7 @@ class CensusTest(unittest.TestCase):
         self.assertEqual(result["work"]["horner_steps"], 9 * 7)
 
     def test_cli(self):
-        cmd = [sys.executable, "-B", "census.py"]
+        cmd = [sys.executable, "-B", str(Path(__file__).with_name("census.py"))]
         run = subprocess.run(cmd + ["--coeffs=9,-6,1"], capture_output=True, check=True)
         result = json.loads(run.stdout)
         self.assertEqual(result["exact"]["with_multiplicity"], 2)

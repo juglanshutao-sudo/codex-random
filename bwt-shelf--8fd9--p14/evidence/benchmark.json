@@ -1,0 +1,80 @@
+{
+  "source": "cc0-1.0.txt",
+  "source_bytes": 7048,
+  "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+  "python": "3.12.14",
+  "machine": "x86_64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "seed": 819,
+  "rounds": 7,
+  "queries": 32,
+  "total_hits": 248,
+  "naive_locate_us": 4.352,
+  "configs": [
+    {
+      "rank_stride": 16,
+      "sample_stride": 4,
+      "file_bytes": 16464,
+      "resident_python_bytes": 321137,
+      "built_python_bytes": 318241,
+      "build_peak_python_bytes": 994243,
+      "reopen_peak_python_bytes": 543647,
+      "build_save_ms": 24.038,
+      "verified_reopen_ms": 4.291,
+      "count_us": 4.506,
+      "locate_us": 10.001
+    },
+    {
+      "rank_stride": 64,
+      "sample_stride": 4,
+      "file_bytes": 11990,
+      "resident_python_bytes": 228529,
+      "built_python_bytes": 226661,
+      "build_peak_python_bytes": 994243,
+      "reopen_peak_python_bytes": 359445,
+      "build_save_ms": 19.104,
+      "verified_reopen_ms": 3.044,
+      "count_us": 4.664,
+      "locate_us": 10.42
+    },
+    {
+      "rank_stride": 64,
+      "sample_stride": 16,
+      "file_bytes": 8624,
+      "resident_python_bytes": 91253,
+      "built_python_bytes": 89709,
+      "build_peak_python_bytes": 994243,
+      "reopen_peak_python_bytes": 213515,
+      "build_save_ms": 18.857,
+      "verified_reopen_ms": 3.214,
+      "count_us": 4.663,
+      "locate_us": 27.219
+    },
+    {
+      "rank_stride": 64,
+      "sample_stride": 64,
+      "file_bytes": 7733,
+      "resident_python_bytes": 56849,
+      "built_python_bytes": 55397,
+      "build_peak_python_bytes": 994243,
+      "reopen_peak_python_bytes": 176900,
+      "build_save_ms": 18.851,
+      "verified_reopen_ms": 2.819,
+      "count_us": 4.633,
+      "locate_us": 95.421
+    },
+    {
+      "rank_stride": 256,
+      "sample_stride": 64,
+      "file_bytes": 5285,
+      "resident_python_bytes": 33545,
+      "built_python_bytes": 33129,
+      "build_peak_python_bytes": 994243,
+      "reopen_peak_python_bytes": 96468,
+      "build_save_ms": 18.617,
+      "verified_reopen_ms": 2.658,
+      "count_us": 5.455,
+      "locate_us": 113.821
+    }
+  ]
+}
