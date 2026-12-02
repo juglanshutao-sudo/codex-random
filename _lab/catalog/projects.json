@@ -1530,6 +1530,20 @@
     "path": "endless-stair-score--d87c50--p11"
   },
   {
+    "title": "Epoch Ribbon · 测站历元覆盖审计",
+    "summary": "按 RINEX 3 定长历元标志读取普通观测、断电与特殊记录，以 100 ns 整数格点和容差映射生成覆盖段、缺口与重复记录。",
+    "category": "C",
+    "status": "已完成并通过独立复验",
+    "source": "epoch-ribbon--60acf055--p05/project.json",
+    "source_sha256": "d23b95298a10ef079e71eee197b417cf91ae2011a91bf7a9020b35ead8b15176",
+    "project_id": "20261201-60acf055-P05",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/cli.txt",
+    "batch_id": "20261201-60acf055",
+    "path": "epoch-ribbon--60acf055--p05"
+  },
+  {
     "title": "Escapement Room",
     "summary": "Route periodic pulses through configurable ratio wheels and gated pawls, match chimes against multiple deadlines and replay event trace",
     "category": "B",

@@ -96,7 +96,7 @@
 - [耳语席 · Whisper Table](../../whisper-table--f032a235--p09/) · 独立审查中。座次约束、按回合的邻座耳语传播和可回放的胜负判定 [体验](../../whisper-table--f032a235--p09/README.md) [审查](../../whisper-table--f032a235--p09/reviews/README.md)
 - [烛影小剧场](../../wick-press--4326--p16/) · 已完成 · 已整合验证。Mastermind 重复色的双重计数、候选集缩减及信息提示，种子挑战和解局回放 [体验](../../wick-press--4326--p16/evidence/desktop.png) [审查](../../wick-press--4326--p16/../_lab/batches/20261201-43268cd3/reviews/P16-final.md)
 
-## 实用独立软件（130）
+## 实用独立软件（131）
 
 - [音色循环账 · aiff-loopledger](../../aiff-loopledger--fen--p06/) · 已完成。按 MARK 的 Pascal 名称和 INST 前后向循环交叉检查 COMM/SSND 的采样位置 [体验](../../aiff-loopledger--fen--p06/samples/release.wav) [审查](../../aiff-loopledger--fen--p06/../_lab/batches/20261201-fen-781d/reviews/P06-final.md)
 - [Axis Cabinet](../../axis-cabinet--e903cee0--p08/) · 研发及独立复验通过。Parse sfnt fvar, avar and multilingual name tables, map designer coordinates to normalized axis positions and diagnose inconsistent records [体验](../../axis-cabinet--e903cee0--p08/examples/inspect.txt) [审查](../../axis-cabinet--e903cee0--p08/REVIEW.md)
@@ -129,6 +129,7 @@
 - [Drill Register](../../drill-register--7e32a9--p06/) · 已完成。绝对十进制 Excellon 状态机与名义胶囊钻切冲突检查 [体验](../../drill-register--7e32a9--p06/evidence/sample.svg) [审查](../../drill-register--7e32a9--p06/review.md)
 - [标本附表对账 · DwC Link](../../dwc-link--13021313--p05/) · 已完成并通过独立复验。Descriptor-driven dialects, exact foreign-key lookup, row provenance and fingerprinted reviewer decisions [体验](../../dwc-link--13021313--p05/evidence/estuary-handoff.json) [审查](../../dwc-link--13021313--p05/reviews/final.md)
 - [DXF Arcbook · 多段线圆弧账本](../../dxf-arcbook--a27f--p08/) · 独立复核通过。读取LWPOLYLINE弓高系数，逐段推导圆心、扫角和带弓形的有向面积 [体验](../../dxf-arcbook--a27f--p08/evidence/workshop.png) [审查](../../dxf-arcbook--a27f--p08/docs/review.md)
+- [Epoch Ribbon · 测站历元覆盖审计](../../epoch-ribbon--60acf055--p05/) · 已完成并通过独立复验。按 RINEX 3 定长历元标志读取普通观测、断电与特殊记录，以 100 ns 整数格点和容差映射生成覆盖段、缺口与重复记录。 [体验](../../epoch-ribbon--60acf055--p05/evidence/cli.txt) [审查](../../epoch-ribbon--60acf055--p05/REVIEW.md)
 - [影像坐标翻面簿](../../exif-frames--4326--p06/) · 已完成 · 已整合验证。应用 EXIF 八种取向在矩形边界或像素中心上的二面体变换 [体验](../../exif-frames--4326--p06/examples/display.json) [审查](../../exif-frames--4326--p06/../_lab/batches/20261201-43268cd3/reviews/P06-final.md)
 - [双端口夹具去嵌 · Fixture Peel](../../fixture-peel--f032a235--p08/) · 独立审查中。按频点和端口方向将双端口散射参数转成可级联表示，对两侧已知夹具求逆再恢复 DUT [体验](../../fixture-peel--f032a235--p08/README.md)
 - [页标簿 · Folio Map](../../folio-map--993475da--p05/) · V1_review_pending。 [体验](../../folio-map--993475da--p05/examples/north-inlet-labelled.pdf)
