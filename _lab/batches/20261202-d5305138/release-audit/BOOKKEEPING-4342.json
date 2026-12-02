@@ -1,0 +1,426 @@
+{
+  "schema": "lab-bookkeeping-audit-v1",
+  "batch_id": "20261202-d5305138",
+  "auditor": "/root/release_audit",
+  "implementation_participation": false,
+  "verdict": "pass",
+  "checked_at_utc": "2026-12-02T16:48:31.832687+00:00",
+  "bookkeeping_candidate_commit": "4342bf333bf1ca397be95e38ac483ca78232f02d",
+  "bookkeeping_candidate_tree": "834ce493935d6ee2a6b9d0f33de79dfb7e014280",
+  "remote_candidate_commit": "1db992eca54cb8198d0ace552e8ff58a602dff61",
+  "remote_candidate_whole_tree_equal": true,
+  "parent_actual_main_payload": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+  "changed_files": [
+    "_lab/batches/20261202-d5305138/build_gallery.py",
+    "_lab/batches/20261202-d5305138/delivery/coordination-complete-readback.json",
+    "_lab/batches/20261202-d5305138/delivery/finalization-applied.json",
+    "_lab/batches/20261202-d5305138/delivery/finalization-check.json",
+    "_lab/batches/20261202-d5305138/delivery/main-payload-readback.json",
+    "_lab/batches/20261202-d5305138/finalize_delivery.py",
+    "_lab/batches/20261202-d5305138/gallery.md",
+    "_lab/batches/20261202-d5305138/progress.md",
+    "_lab/batches/20261202-d5305138/release-audit/CANDIDATE-D3AE4C.md",
+    "_lab/batches/20261202-d5305138/release-audit/FINAL-9C3BD8.json",
+    "_lab/batches/20261202-d5305138/release-audit/FINAL-9C3BD8.md",
+    "_lab/batches/20261202-d5305138/release-audit/PREFLIGHT.md",
+    "_lab/batches/20261202-d5305138/release-audit/audit_integration.py",
+    "_lab/batches/20261202-d5305138/release-audit/audit_main_payload.py",
+    "_lab/batches/20261202-d5305138/release-audit/integration-d3ae4c/audit.json",
+    "_lab/batches/20261202-d5305138/release-audit/integration-d3ae4c/gallery-status.json",
+    "_lab/batches/20261202-d5305138/release-audit/integration-d3ae4c/root-readme.diff",
+    "_lab/batches/20261202-d5305138/release-audit/remote-final/commit-observation.json",
+    "_lab/batches/20261202-d5305138/release-audit/remote-final/default-file-0.json",
+    "_lab/batches/20261202-d5305138/release-audit/remote-final/default-file-1.json",
+    "_lab/batches/20261202-d5305138/release-audit/remote-final/ls-remote.json",
+    "_lab/batches/20261202-d5305138/release-audit/remote-final/payload.commit.txt",
+    "_lab/batches/20261202-d5305138/release-audit/remote-final/repository-metadata.json",
+    "_lab/batches/20261202-d5305138/release-notes.md",
+    "_lab/batches/20261202-d5305138/state.json",
+    "_lab/batches/20261202-d5305138/transfers/final-source-ae36e2.json",
+    "_lab/batches/20261202-d5305138/transfers/final-text-tree-progress.json",
+    "_lab/batches/20261202-d5305138/transfers/staged-20261202T164146Z.json",
+    "_lab/catalog/README.md",
+    "_lab/catalog/projects.json",
+    "asset-turn--d5305138--p05/project.json",
+    "borrow-lens--d5305138--p10/project.json",
+    "boundary-vault--d5305138--p11/project.json",
+    "bridge-ratio--d5305138--p01/project.json",
+    "constraint-rig--d5305138--p03/project.json",
+    "history-witness--d5305138--p12/project.json",
+    "interlock-forge--d5305138--p15/project.json",
+    "pinjoint-score--d5305138--p14/project.json",
+    "plate-layout--d5305138--p07/project.json",
+    "roster-repair--d5305138--p06/project.json",
+    "shutterwatch--d5305138--p13/project.json",
+    "singularity-route--d5305138--p04/project.json",
+    "sqrt-observer--d5305138--p02/project.json",
+    "vorticity-triptych--d5305138--p16/project.json",
+    "window-courier--d5305138--p09/project.json",
+    "wrench-fixture--d5305138--p08/project.json"
+  ],
+  "scope_violations": [],
+  "production_and_all_project_files_except_metadata_unchanged": true,
+  "production_files_unchanged": 3406,
+  "final_domain_reports_unchanged": 24,
+  "original_final_json_sha256": "7854ee61d39bf0d34bbe13669efd60d8e0564f6babacbd4bc28b2c6b816eb3f5",
+  "original_final_markdown_sha256": "a3a84df2e391c7d8302bfab10b8a364a7dc1e5c29d6da06c08215942de864cc9",
+  "main_readback_receipt_sha256": "4778fec1042b697bec1da42d3725bc9778ae9c38d18324c208fc4d36cff55844",
+  "metadata_delivered": 16,
+  "state_completed_projects": 16,
+  "state_final_reviews": 24,
+  "historical_state_records_preserved": true,
+  "projects": [
+    {
+      "slot": "P01",
+      "path": "bridge-ratio--d5305138--p01",
+      "status": "delivered",
+      "payload_project_tree": "1f6513a010f6667a0a3a6dccb6b89bed69c3af95",
+      "canonical_sha256": "d4a56cabbd0a7844cb208276f6e54ecff9eb995b0eee5cdce219b1d3fcbd9b1c",
+      "canonical_files": 57,
+      "review_history_unchanged": true,
+      "only_allowed_fact_recording_fields_changed": true,
+      "metadata_sha256": "9313bbb87af93a31df09db35e811a842bac6d0cedfad004c9fc027bb3debf177"
+    },
+    {
+      "slot": "P02",
+      "path": "sqrt-observer--d5305138--p02",
+      "status": "delivered",
+      "payload_project_tree": "a92aef48eecfb1e74c124a740a398dafb112f46d",
+      "canonical_sha256": "2b623e5872147170b6adf0e21e979bf9737cc77c311172504f67811f41ec0556",
+      "canonical_files": 32,
+      "review_history_unchanged": true,
+      "only_allowed_fact_recording_fields_changed": true,
+      "metadata_sha256": "7ee9b336711aea80094be9bc79bacb1ad5e350f6ba68892d0214d900a847439c"
+    },
+    {
+      "slot": "P03",
+      "path": "constraint-rig--d5305138--p03",
+      "status": "delivered",
+      "payload_project_tree": "82f57644134678c0323e0693cdd258af289d1535",
+      "canonical_sha256": "a696207fdb06d56eb1e59d6ea351022b0bb755c42cd7a8cc1beba3d87faac189",
+      "canonical_files": 65,
+      "review_history_unchanged": true,
+      "only_allowed_fact_recording_fields_changed": true,
+      "metadata_sha256": "d684783da5b2f212e97ba7fd148c57a51b048870a82a0f77b08a42dfd2c520e8"
+    },
+    {
+      "slot": "P04",
+      "path": "singularity-route--d5305138--p04",
+      "status": "delivered",
+      "payload_project_tree": "f5fe51d544648a6dfeb1d0d18afa2113c4ef17e0",
+      "canonical_sha256": "17168cc1437a213cfd7376a6577e4b180c84d92329bf0f5a89abcec750c48112",
+      "canonical_files": 85,
+      "review_history_unchanged": true,
+      "only_allowed_fact_recording_fields_changed": true,
+      "metadata_sha256": "1c1a71a0f295eacb1392ebf3d7dedfc7ea2003d3e01a151649fa0f89aeb32c03"
+    },
+    {
+      "slot": "P05",
+      "path": "asset-turn--d5305138--p05",
+      "status": "delivered",
+      "payload_project_tree": "be64dc5c9bb4135002fafe601d6e1fe9c5da3f88",
+      "canonical_sha256": "10d67315a6aa859f0bc93898445a48e59f92257f2b40a9c0e77cea98f957ed5b",
+      "canonical_files": 21,
+      "review_history_unchanged": true,
+      "only_allowed_fact_recording_fields_changed": true,
+      "metadata_sha256": "0c9d4ae3ddcc50fdfb5ccb7bdfbd3c2cc4e7d6fb816748cd0d8aafa0a5799c12"
+    },
+    {
+      "slot": "P06",
+      "path": "roster-repair--d5305138--p06",
+      "status": "delivered",
+      "payload_project_tree": "d190be27ef2c339117ddcabeb3b488f5d7128445",
+      "canonical_sha256": "06534168c6ebfb16a1df730895c9c35ddba3756a359ddb6f02cc03160f7306b9",
+      "canonical_files": 77,
+      "review_history_unchanged": true,
+      "only_allowed_fact_recording_fields_changed": true,
+      "metadata_sha256": "208eb87a395e7325b85bd4337fbdfec0fec94d2902d81d4993e6a9e7ce6ac815"
+    },
+    {
+      "slot": "P07",
+      "path": "plate-layout--d5305138--p07",
+      "status": "delivered",
+      "payload_project_tree": "43b738924564024b5fdac35ada6375ebcf7dd911",
+      "canonical_sha256": "93d970503ac5dcdd9e2f4cbce61c5b2360c0ce524b6a15b121011adf96f33a4e",
+      "canonical_files": 578,
+      "review_history_unchanged": true,
+      "only_allowed_fact_recording_fields_changed": true,
+      "metadata_sha256": "e349e5a9b5a4cc7ffa7cf099f3ac4d5eace0758b717e0c715562d73912dba7bf"
+    },
+    {
+      "slot": "P08",
+      "path": "wrench-fixture--d5305138--p08",
+      "status": "delivered",
+      "payload_project_tree": "8f4fbfb57eb3755104cc60c194fabcd707484eb0",
+      "canonical_sha256": "fc6035e4143dd02a3692ebe9ede20d4265c7e5a333e3f64f049bc0f60b6a529b",
+      "canonical_files": 354,
+      "review_history_unchanged": true,
+      "only_allowed_fact_recording_fields_changed": true,
+      "metadata_sha256": "433eff10a7ae0c0087a9b22a35465c7ea3be92c785e91335d68a2f6713452015"
+    },
+    {
+      "slot": "P09",
+      "path": "window-courier--d5305138--p09",
+      "status": "delivered",
+      "payload_project_tree": "123209a3e44266ca7c338eea3225ccfb6c83e4b2",
+      "canonical_sha256": "345a815d281d6c82681544c273e0416c0916c9bab8ccab66e68ac051d8f968f4",
+      "canonical_files": 789,
+      "review_history_unchanged": true,
+      "only_allowed_fact_recording_fields_changed": true,
+      "metadata_sha256": "b61996f98fe34ea0411ee694b7da29b808880d09dda7557375ccd27da8d12084"
+    },
+    {
+      "slot": "P10",
+      "path": "borrow-lens--d5305138--p10",
+      "status": "delivered",
+      "payload_project_tree": "74ca1c8f148fb782cc014e1818a2d2efd57b38af",
+      "canonical_sha256": "8a207bf19f62859907a38a7948f522075de287a1ed9b63a75416dcb200b22b3b",
+      "canonical_files": 124,
+      "review_history_unchanged": true,
+      "only_allowed_fact_recording_fields_changed": true,
+      "metadata_sha256": "7deb4956c575c0d13c862264ea1d9b47ae5e08ea1298b90d39a8e3b92d8a10e3"
+    },
+    {
+      "slot": "P11",
+      "path": "boundary-vault--d5305138--p11",
+      "status": "delivered",
+      "payload_project_tree": "a31c6104999e1f422764c38a758614836de66f0e",
+      "canonical_sha256": "05d4fa15246998846917de8431d31f6d2223954e10b789334015f3a7dd6f34b1",
+      "canonical_files": 77,
+      "review_history_unchanged": true,
+      "only_allowed_fact_recording_fields_changed": true,
+      "metadata_sha256": "2defdba596014a1b4cc5d1a6e4b3648bab024b68a9c05163e3084f7fd965ea70"
+    },
+    {
+      "slot": "P12",
+      "path": "history-witness--d5305138--p12",
+      "status": "delivered",
+      "payload_project_tree": "6cb3943ccb3c9e28299d85bd1cc95071fcdfcc4c",
+      "canonical_sha256": "fe03a035b7409c354c44ad326a4e97bd72e8fd1e772630c6d3202c56650487b3",
+      "canonical_files": 203,
+      "review_history_unchanged": true,
+      "only_allowed_fact_recording_fields_changed": true,
+      "metadata_sha256": "3f0a731d31ab56da8c7d94b40eb76bb4bcd7e70ded4679de9dcb1f97478354c0"
+    },
+    {
+      "slot": "P13",
+      "path": "shutterwatch--d5305138--p13",
+      "status": "delivered",
+      "payload_project_tree": "e244e376cfc324afe85ec74817d283200c9f16f4",
+      "canonical_sha256": "c469b85b640f855598f52478d40f87124d01c52ed089dd59f6e5ed2f0fd79886",
+      "canonical_files": 141,
+      "review_history_unchanged": true,
+      "only_allowed_fact_recording_fields_changed": true,
+      "metadata_sha256": "8fcd1f19b9568972baf818283880e4053d53683a89f614495dfe4081150ccde4"
+    },
+    {
+      "slot": "P14",
+      "path": "pinjoint-score--d5305138--p14",
+      "status": "delivered",
+      "payload_project_tree": "50bba0ffcf0f47df875f4e337a1eba9aa5a6b7a3",
+      "canonical_sha256": "2eda0a10777512c1997b4032547a3e7e59931999e1564e07476bfdae61040ae2",
+      "canonical_files": 192,
+      "review_history_unchanged": true,
+      "only_allowed_fact_recording_fields_changed": true,
+      "metadata_sha256": "94038809dc6c4f449e261243c647167e1035245082e3805aac607d876a66f967"
+    },
+    {
+      "slot": "P15",
+      "path": "interlock-forge--d5305138--p15",
+      "status": "delivered",
+      "payload_project_tree": "b2046eded4a02268d3e5c1010686e3df84c7eb5b",
+      "canonical_sha256": "a20cd23dd210afd23677f292c3bfa2399c80a741563840d7c9b1edc403f0d9f0",
+      "canonical_files": 328,
+      "review_history_unchanged": true,
+      "only_allowed_fact_recording_fields_changed": true,
+      "metadata_sha256": "2dbf6f94ffaf0cfd422277eb6aaf5d000928b65e97ae7fb2ef1bb6efdf020fec"
+    },
+    {
+      "slot": "P16",
+      "path": "vorticity-triptych--d5305138--p16",
+      "status": "delivered",
+      "payload_project_tree": "af041b6dd131f41daee8013b2c14849d96d8f339",
+      "canonical_sha256": "50fffbe2f1f1e7621021340bcdde15cb220cb3793f7e30801e9663e44c831158",
+      "canonical_files": 283,
+      "review_history_unchanged": true,
+      "only_allowed_fact_recording_fields_changed": true,
+      "metadata_sha256": "5bb169871adc704c700e01419c0941ad4cf142a06c6e5293b2aea4c964a610d9"
+    }
+  ],
+  "finalizer_execution_records": {
+    "check_only_writes_applied": false,
+    "apply_writes_applied": true,
+    "apply_file_count": 20,
+    "canonical_source_bytes": 290555592,
+    "scope": "Independently inspected fixed helper source and both saved command result JSONs; did not rerun or reapply the one-time transition."
+  },
+  "catalog": {
+    "total": 1183,
+    "other_rows_unchanged": 1167,
+    "other_keywords_preserved": 417,
+    "own_rows_changed_only_status_and_metadata_sha": true,
+    "original_builder_check_exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "fixed_worktree_head_before_and_after": "4342bf333bf1ca397be95e38ac483ca78232f02d",
+    "tracked_worktree_clean_before_and_after": true
+  },
+  "gallery": {
+    "status": "16/16 actual payload delivered",
+    "final_audit_and_both_readbacks_linked": true,
+    "sha256": "f6497eb6c23ec77774dabfcbe6f6e47b72df9172f91a3a16b1e3df2ee8876abc"
+  },
+  "coordination": {
+    "branch": "lab/coordination",
+    "base_commit": "64d382866a9da51c3b0dab8a1dad86aa3b2ad21b",
+    "commit": "2e9d7cc6f82a83abcbee0a06ef2f8af0e123940d",
+    "tree": "f58732843b325f09ba72d614e3820dfab1c23086",
+    "receipt_sha256": "c71570904974847418c947f8f44da140139a2c39c616f561c57c253de55cd127",
+    "changed_records_exactly": 16,
+    "other_registry_and_all_event_files_unchanged": true,
+    "original_claim_sequence_range": [
+      1124,
+      1139
+    ],
+    "records": [
+      {
+        "slot": "P01",
+        "path": "registry/20261202-d5305138/P01.json",
+        "claim_sequence": 1124,
+        "status": "completed",
+        "sha256": "6329908f27f8262d2f031529e769a474d86ddf990be407c784975ffc4b23c85f",
+        "original_claim_identity_unchanged": true
+      },
+      {
+        "slot": "P02",
+        "path": "registry/20261202-d5305138/P02.json",
+        "claim_sequence": 1125,
+        "status": "completed",
+        "sha256": "254a8b7194e8644ab69ded84581cf7214c604d1451dc95a661375ab49853ddac",
+        "original_claim_identity_unchanged": true
+      },
+      {
+        "slot": "P03",
+        "path": "registry/20261202-d5305138/P03.json",
+        "claim_sequence": 1126,
+        "status": "completed",
+        "sha256": "8226632054b67e347130198f84eac45c052296d3604a70e748b107a512b94193",
+        "original_claim_identity_unchanged": true
+      },
+      {
+        "slot": "P04",
+        "path": "registry/20261202-d5305138/P04.json",
+        "claim_sequence": 1127,
+        "status": "completed",
+        "sha256": "d6da1347f350190894243e346ef6cc0e2e13aa0328c3403d68f1151c53891cf7",
+        "original_claim_identity_unchanged": true
+      },
+      {
+        "slot": "P05",
+        "path": "registry/20261202-d5305138/P05.json",
+        "claim_sequence": 1128,
+        "status": "completed",
+        "sha256": "9fa365458fc240efa4f31683d96eade1790a07c733a730b84bf450f82448e447",
+        "original_claim_identity_unchanged": true
+      },
+      {
+        "slot": "P06",
+        "path": "registry/20261202-d5305138/P06.json",
+        "claim_sequence": 1129,
+        "status": "completed",
+        "sha256": "aca4b1c5ce288090b3a9fb7968fa788a10878c38c94e6a7a0ccc682bbfcfa60e",
+        "original_claim_identity_unchanged": true
+      },
+      {
+        "slot": "P07",
+        "path": "registry/20261202-d5305138/P07.json",
+        "claim_sequence": 1130,
+        "status": "completed",
+        "sha256": "17ce4652238805f7898730560c215968b80bfa0feb23df52e07bc28181bbed2f",
+        "original_claim_identity_unchanged": true
+      },
+      {
+        "slot": "P08",
+        "path": "registry/20261202-d5305138/P08.json",
+        "claim_sequence": 1131,
+        "status": "completed",
+        "sha256": "3bdc26a957605f3f66d0f9ccbe7be08cc0872259fa7ab9a0979c1a935e40c66d",
+        "original_claim_identity_unchanged": true
+      },
+      {
+        "slot": "P09",
+        "path": "registry/20261202-d5305138/P09.json",
+        "claim_sequence": 1132,
+        "status": "completed",
+        "sha256": "793b7edf8cc08bc5038d073d8db75d3580c1251f1a8ce785e72455ebfbe2bb81",
+        "original_claim_identity_unchanged": true
+      },
+      {
+        "slot": "P10",
+        "path": "registry/20261202-d5305138/P10.json",
+        "claim_sequence": 1133,
+        "status": "completed",
+        "sha256": "9e64b23522a4805d75a2babbc76be1d9b67992cc0a7fe2b1398c7a51983dc295",
+        "original_claim_identity_unchanged": true
+      },
+      {
+        "slot": "P11",
+        "path": "registry/20261202-d5305138/P11.json",
+        "claim_sequence": 1134,
+        "status": "completed",
+        "sha256": "de6485ee6ecfd3e688c515946995af9c5bccb5af3a1e8d7516261504e2efe902",
+        "original_claim_identity_unchanged": true
+      },
+      {
+        "slot": "P12",
+        "path": "registry/20261202-d5305138/P12.json",
+        "claim_sequence": 1135,
+        "status": "completed",
+        "sha256": "6b902af3ffb9c6710764528ea8f869a4d0abc808054630b4c0fa452d77903108",
+        "original_claim_identity_unchanged": true
+      },
+      {
+        "slot": "P13",
+        "path": "registry/20261202-d5305138/P13.json",
+        "claim_sequence": 1136,
+        "status": "completed",
+        "sha256": "b315d013f70c108c29bc16db6287cbd88139b512eadfb9a9b00420557382ea4c",
+        "original_claim_identity_unchanged": true
+      },
+      {
+        "slot": "P14",
+        "path": "registry/20261202-d5305138/P14.json",
+        "claim_sequence": 1137,
+        "status": "completed",
+        "sha256": "aade77c05faeca78b8c70b3a9d8382e0b8eb73ebd3ed2558c8eda454f74e75dc",
+        "original_claim_identity_unchanged": true
+      },
+      {
+        "slot": "P15",
+        "path": "registry/20261202-d5305138/P15.json",
+        "claim_sequence": 1138,
+        "status": "completed",
+        "sha256": "16e38a20f8971d46374f5a254986361f0fbe644eea35a45c1d2e77e71b1b7976",
+        "original_claim_identity_unchanged": true
+      },
+      {
+        "slot": "P16",
+        "path": "registry/20261202-d5305138/P16.json",
+        "claim_sequence": 1139,
+        "status": "completed",
+        "sha256": "0386782c2a708bfe356c543470f5372c5254353596b948ba862d6f68d6ffd8bd",
+        "original_claim_identity_unchanged": true
+      }
+    ]
+  },
+  "independent_remote_ref_readback": {
+    "exit_code": 0,
+    "stdout": "2e9d7cc6f82a83abcbee0a06ef2f8af0e123940d\trefs/heads/lab/coordination\n9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9\trefs/heads/main\n",
+    "stderr": "",
+    "observed_main": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+    "observed_coordination": "2e9d7cc6f82a83abcbee0a06ef2f8af0e123940d"
+  },
+  "open_findings": [],
+  "bookkeeping_main_publication": "pending; main still points to the already verified payload at this audit",
+  "next_step": "Publish the fixed bookkeeping tree normally with an expected current main lease, then independently read back that actual main commit; preserve this and the original final audit as immutable evidence."
+}

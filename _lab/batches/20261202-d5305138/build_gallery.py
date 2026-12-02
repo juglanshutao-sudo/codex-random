@@ -61,7 +61,9 @@ def main():
              '下方图像均为实际运行、计算或渲染所得。源码、输入、失败案例、原始结果和评审脚本可从每项入口继续查看。'
              '原始 README 或历史报告中的阶段状态保留当时事实；当前状态以项目元数据、最终评审和批次交付回执为准。', '',
              '[完整交付说明](release-notes.md) · [原人最终发布审计](release-audit/FINAL-9C3BD8.md) · '
-             '[主分支回读](delivery/main-payload-readback.json) · [完成登记回读](delivery/coordination-complete-readback.json) · '
+             '[交付闭环终核](release-audit/CLOSURE-1DB992.md) · '
+             '[成果载荷回读](delivery/main-payload-readback.json) · [16/16交付状态回读](delivery/bookkeeping-readback.json) · '
+             '[记账独立复核](release-audit/BOOKKEEPING-4342.md) · [完成登记回读](delivery/coordination-complete-readback.json) · '
              '[首次认领回执](coordination-receipt.json) · [阶段与验证记录](state.json) · [原始批次计划](plan.md)', '',
              '| 槽位 | 项目 / 版本 | 核心机制 | 最终领域评审 |', '|---|---|---|---|']
     details = []

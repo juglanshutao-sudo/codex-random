@@ -1,6 +1,6 @@
 # 独立交付预检 · 20261202-d5305138
 
-最新实际远端门见 [FINAL-9C3BD8.md](FINAL-9C3BD8.md) 及 [固定机器签署](FINAL-9C3BD8.json)：原人独立回读 main payload 9c3bd8e4，完整根树与已审候选相同，16 项与 24 份最终报告通过；后续完成状态与共同登记回写仍须另行保存、核验。此前固定候选见 [CANDIDATE-D3AE4C.md](CANDIDATE-D3AE4C.md)：17 个本批目录完整等价，1,167 条新基线旧目录与 417 条 keywords 完整保留，新增 16 项形成 1,183 条目录。领域冻结见 [PREINTEGRATION-684161.md](PREINTEGRATION-684161.md)：六项 Important 与三项 Minor 原人 closed，RA-M001 已由本原审计员关闭。前一检查点见 [FOLLOWUP-95c8a6.md](FOLLOWUP-95c8a6.md)。以下保留初次预检的明确版本快照。
+最新实际交付闭环见 [CLOSURE-1DB992.md](CLOSURE-1DB992.md) 及 [闭环机器记录](CLOSURE-1DB992.json)：原人实际回读 main 1db992ec，16 项 delivered、24 份最终报告、共同登记2e9d7cc6及统一目录均闭合。该签署后的证据追加归档不在原报告内预填。原payload签署见 [FINAL-9C3BD8.md](FINAL-9C3BD8.md)，事实回写审计见 [BOOKKEEPING-4342.md](BOOKKEEPING-4342.md)。此前固定候选见 [CANDIDATE-D3AE4C.md](CANDIDATE-D3AE4C.md)：17 个本批目录完整等价，1,167 条新基线旧目录与 417 条 keywords 完整保留，新增 16 项形成 1,183 条目录。领域冻结见 [PREINTEGRATION-684161.md](PREINTEGRATION-684161.md)：六项 Important 与三项 Minor 原人 closed，RA-M001 已由本原审计员关闭。前一检查点见 [FOLLOWUP-95c8a6.md](FOLLOWUP-95c8a6.md)。以下保留初次预检的明确版本快照。
 
 审计员：`/root/release_audit`。本审计员未参与 16 个项目的生产实现，也未替代项目作者或原独立评审修正内容。所有本次写入限于 `release-audit/`；未执行 Git 写操作。审计使用 `verification-before-completion` 工作流。
 

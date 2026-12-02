@@ -21,6 +21,10 @@
 
 共同登记在 `2e9d7cc6f82a83abcbee0a06ef2f8af0e123940d` 完成正常条件更新，随后实际获取并逐字节核对本批16份记录。原负责人、机制、claim事件及1124—1139原序号保持不变；其他批次与历史事件没有变化。[完成登记回执](delivery/coordination-complete-readback.json)。
 
+## 交付记账已进入主分支并回读
+
+交付元数据、16/16完成状态、最终审计原件、统一展示和全局目录已在 `1db992eca54cb8198d0ace552e8ff58a602dff61` 保存，并实际获取远端main验证。项目生产文件与24份领域终审报告相对成果载荷均未改动。[实际记账回读](delivery/bookkeeping-readback.json)；[原人记账审计](release-audit/BOOKKEEPING-4342.md)。 [实际主分支交付闭环终核](release-audit/CLOSURE-1DB992.md)。本批所有交付门已闭合；后续证据归档提交只保存本次真实回读，不要求报告自含其所在commit。
+
 ## 交付前记录（保留历史）
 
 下面保留交付前快照及当时的 0/16 或待回读表述；当前交付事实以本页上方的固定证明为准。

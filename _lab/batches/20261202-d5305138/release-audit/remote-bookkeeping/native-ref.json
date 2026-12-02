@@ -1,0 +1,21 @@
+{
+  "schema": "lab-auditor-bookkeeping-native-readback-v1",
+  "auditor": "/root/release_audit",
+  "observed_at_utc": "2026-12-02T16:50:26.080Z",
+  "command": [
+    "git",
+    "ls-remote",
+    "--symref",
+    "origin",
+    "HEAD",
+    "refs/heads/main",
+    "refs/heads/lab/coordination"
+  ],
+  "result": {
+    "chunk_id": "a56fad",
+    "wall_time_seconds": 0.000021613,
+    "exit_code": 0,
+    "original_token_count": 50,
+    "output": "ref: refs/heads/main\tHEAD\n1db992eca54cb8198d0ace552e8ff58a602dff61\tHEAD\n2e9d7cc6f82a83abcbee0a06ef2f8af0e123940d\trefs/heads/lab/coordination\n1db992eca54cb8198d0ace552e8ff58a602dff61\trefs/heads/main\n"
+  }
+}
