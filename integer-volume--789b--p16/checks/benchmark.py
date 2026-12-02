@@ -1,6 +1,5 @@
 """Report raw wall-clock timings on identical deterministic inputs, with correctness checks."""
 import csv
-import os
 import platform
 import sys
 import time
@@ -25,7 +24,7 @@ for n, bits in [(8,8),(24,8),(24,32),(48,16),(64,8)]:
         order = ["crt", "bareiss"] if run % 2 == 0 else ["bareiss", "crt"]
         for name in order:
             start = time.perf_counter()
-            results[name] = solve(a) if name == "crt" else bareiss(a)
+            results[name] = solve(a, factor=False) if name == "crt" else bareiss(a)
             timing[name] = time.perf_counter() - start
         cert = results["crt"]
         value = results["bareiss"]

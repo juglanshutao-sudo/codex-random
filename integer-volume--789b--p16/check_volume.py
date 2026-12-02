@@ -38,28 +38,72 @@ def exact_bound(rows):
     return min(math.isqrt(row_sq), math.isqrt(col_sq))
 
 
+def decimal(value, field, max_digits=42_000):
+    require(type(value) is str and len(value) <= max_digits and DECIMAL.fullmatch(value),
+            f"invalid canonical decimal {field}")
+    return int(value)
+
+
+def check_factorization(rows, data):
+    keys = {"row_divisors", "column_divisors", "quotient_bound", "quotient", "quotient_residues"}
+    require(type(data) is dict and data.keys() == keys, "invalid factorization fields")
+    factors = []
+    for field in ("row_divisors", "column_divisors"):
+        items = data[field]
+        require(type(items) is list and len(items) == len(rows), f"invalid {field} length")
+        group = [decimal(x, field, 310) for x in items]
+        require(all(x > 0 and x.bit_length() <= 1024 for x in group), "invalid divisor")
+        factors.append(group)
+    row_factors, col_factors = factors
+    primitive = []
+    for row, dr in zip(rows, row_factors):
+        new_row = []
+        for x, dc in zip(row, col_factors):
+            value, remainder = divmod(x, dr*dc)
+            require(remainder == 0, "factorization does not divide an input entry")
+            new_row.append(value)
+        primitive.append(new_row)
+    limit = exact_bound(primitive)
+    require(decimal(data["quotient_bound"], "quotient_bound") == limit, "quotient bound mismatch")
+    actual = bareiss(primitive)
+    require(actual == decimal(data["quotient"], "quotient"), "Bareiss quotient mismatch")
+    return actual, limit, math.prod(row_factors)*math.prod(col_factors)
+
+
 def check(rows, proof):
     keys = {"format", "dimension", "matrix_sha256", "prime_residues",
             "modulus", "hadamard_bound", "determinant"}
-    require(type(proof) is dict and proof.keys() == keys, "incorrect certificate fields")
-    require(proof["format"] == "integer-volume/1", "unknown format")
+    require(type(proof) is dict, "incorrect certificate fields")
+    version = proof.get("format")
+    require(version in ("integer-volume/1", "integer-volume/2"), "unknown format")
+    factored = version == "integer-volume/2"
+    if factored:
+        keys.add("factorization")
+    require(proof.keys() == keys, "incorrect certificate fields")
     require(type(proof["dimension"]) is int and proof["dimension"] == len(rows), "dimension mismatch")
     require(proof["matrix_sha256"] == digest(rows), "matrix fingerprint mismatch")
-    for field in ("hadamard_bound", "modulus", "determinant"):
-        value = proof[field]
-        require(type(value) is str and len(value) <= 42_000 and DECIMAL.fullmatch(value),
-                f"invalid canonical decimal {field}")
-    limit, modulus, det = map(int, (proof["hadamard_bound"], proof["modulus"], proof["determinant"]))
+    limit, modulus, det = (decimal(proof[key], key) for key in ("hadamard_bound", "modulus", "determinant"))
     require(limit == exact_bound(rows), "Hadamard bound mismatch")
     require(abs(det) <= limit, "determinant outside interval")
-    require(type(proof["prime_residues"]) is list, "invalid prime-residue list")
-    actual = bareiss(rows)
+    steps = proof["prime_residues"]
+    require(type(steps) is list, "invalid prime-residue list")
+    if factored:
+        data = proof["factorization"]
+        quotient, limit, multiplier = check_factorization(rows, data)
+        residues = data["quotient_residues"]
+        require(type(residues) is list and len(residues) == len(steps), "invalid quotient residue list")
+    else:
+        quotient, multiplier = bareiss(rows), 1
+    actual = quotient*multiplier
     product, used = 1, set()
-    for i, pair in enumerate(proof["prime_residues"]):
+    for i, pair in enumerate(steps):
         require(type(pair) is list and len(pair) == 2, f"invalid pair at index {i}")
         p, r = pair
         require(type(p) is int and 2 <= p < 2**31 and p not in used, f"invalid or duplicate prime at {i}")
         require(all(p % q for q in range(2, math.isqrt(p)+1)), f"composite modulus at {i}")
+        if factored:
+            q = residues[i]
+            require(type(q) is int and q == quotient % p, f"incorrect quotient residue at index {i}")
         require(type(r) is int and 0 <= r < p and actual % p == r and det % p == r,
                 f"incorrect residue at index {i}")
         used.add(p)

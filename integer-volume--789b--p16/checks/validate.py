@@ -53,7 +53,8 @@ for n in range(7):
 print(f"Leibniz expansion matched {count} matrices (dimensions 0–6), {count*5} prime residues")
 
 basis, det = oriented_basis()
-proof = certify(basis, det)
+certify(basis, det)
+proof = solve(basis, factor=False)
 assert proof["prime_residues"][0] == [1_000_000_007, 0] and det < 0
 assert basis == matrix_from(ROOT/"examples/oriented-basis.json")
 assert grid_cofactor(4) == matrix_from(ROOT/"examples/grid-4x4.json")
@@ -89,7 +90,7 @@ with tempfile.TemporaryDirectory(dir=ROOT) as directory:
         inp.write_text(raw)
         rejected(lambda: matrix_from(inp), msg)
     inp.write_text(json.dumps([[str(x) for x in row] for row in basis], indent=4))
-    subprocess.run([sys.executable, ROOT/"volume.py", inp, "-o", out], check=True)
+    subprocess.run([sys.executable, ROOT/"volume.py", inp, "--direct", "-o", out], check=True)
     report = subprocess.check_output([sys.executable, ROOT/"check_volume.py", inp, out], text=True)
     assert json.loads(report)["determinant"] == str(det)
     assert json.loads(out.read_text()) == proof
