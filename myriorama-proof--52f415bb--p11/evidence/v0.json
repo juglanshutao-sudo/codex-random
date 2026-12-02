@@ -1,0 +1,76 @@
+{
+  "bad_pairs": [
+    [
+      "Island",
+      "Inlet"
+    ],
+    [
+      "Lantern",
+      "Inlet"
+    ],
+    [
+      "Bridge",
+      "Island"
+    ],
+    [
+      "Bridge",
+      "Lantern"
+    ]
+  ],
+  "passing_orders": [
+    [
+      "Island",
+      "Lantern",
+      "Bridge",
+      "Inlet"
+    ],
+    [
+      "Island",
+      "Bridge",
+      "Inlet",
+      "Lantern"
+    ],
+    [
+      "Lantern",
+      "Island",
+      "Bridge",
+      "Inlet"
+    ],
+    [
+      "Lantern",
+      "Bridge",
+      "Inlet",
+      "Island"
+    ],
+    [
+      "Bridge",
+      "Inlet",
+      "Island",
+      "Lantern"
+    ],
+    [
+      "Bridge",
+      "Inlet",
+      "Lantern",
+      "Island"
+    ],
+    [
+      "Inlet",
+      "Island",
+      "Lantern",
+      "Bridge"
+    ],
+    [
+      "Inlet",
+      "Lantern",
+      "Island",
+      "Bridge"
+    ]
+  ],
+  "knife_samples": 441,
+  "max_gap_mm": 0.375,
+  "witness_mm": [
+    0.5,
+    0.5
+  ]
+}
