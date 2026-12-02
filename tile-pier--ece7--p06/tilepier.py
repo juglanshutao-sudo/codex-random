@@ -35,8 +35,6 @@ def metadata(db):
 
 
 def suffix(declared, data):
-    if declared:
-        return declared
     if data.startswith(b"\x89PNG\r\n\x1a\n"):
         return "png"
     if data.startswith(b"\xff\xd8\xff"):
@@ -44,16 +42,19 @@ def suffix(declared, data):
     if data.startswith(b"RIFF") and data[8:12] == b"WEBP":
         return "webp"
     if data.startswith(b"\x1f\x8b"):
-        return "gz"
-    return "bin"
+        return "pbf" if declared == "pbf" else "gz"
+    if data[4:12] in (b"ftypavif", b"ftypavis"):
+        return "avif"
+    return declared or "bin"
 
 
-def scan(db, z, areas, tile_file, missing_file, tile_dir, extension):
+def scan(db, z, areas, tile_file, missing_file, tile_dir, extension, check_formats=False):
     n = 1 << z
     present = 0
     rect_count = 0
     total_bytes = 0
-    payload = ", tile_data" if tile_dir is not None else ""
+    conflicts = unverified = 0
+    payload = ", tile_data" if tile_dir is not None else (", substr(tile_data,1,16)" if check_formats else "")
     sql = f"""SELECT tile_column,tile_row,typeof(tile_data),length(tile_data){payload}
               FROM tiles WHERE zoom_level=? AND tile_column BETWEEN ? AND ?
               AND tile_row BETWEEN ? AND ? ORDER BY tile_column,tile_row"""
@@ -82,6 +83,16 @@ def scan(db, z, areas, tile_file, missing_file, tile_dir, extension):
             entry = {"z": z, "x": x, "y": y, "tms_row": row, "bytes": size,
                      "bounds": bounds(z, x, x, y, y)}
             if data:
+                detected = suffix(None, data[0])
+                raster = {"png", "jpg", "avif", "webp"}
+                mismatch = (extension in raster and detected not in (extension, "bin")) or (
+                    extension == "pbf" and detected in raster)
+                if mismatch:
+                    entry["format_conflict"] = {"declared": extension, "signature": detected}
+                    conflicts += 1
+                if detected == "bin" or detected == "gz":
+                    unverified += 1
+            if tile_dir is not None:
                 relative = Path(str(z), str(x), f"{y}.{suffix(extension, data[0])}")
                 target = tile_dir / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -93,12 +104,15 @@ def scan(db, z, areas, tile_file, missing_file, tile_dir, extension):
             total_bytes += size
         rect_count += record_gap(cursor, area.size)
     expected = sum(area.size for area in areas)
-    return {"z": z, "windows": [asdict(w) for w in areas], "expected": expected,
+    report = {"z": z, "windows": [asdict(w) for w in areas], "expected": expected,
             "present": present, "missing": expected - present, "missing_rectangles": rect_count,
             "payload_bytes": total_bytes}
+    if check_formats or conflicts or unverified:
+        report.update(format_conflicts=conflicts, unverified_signatures=unverified)
+    return report
 
 
-def process(source, out, zooms, bbox, extract):
+def process(source, out, zooms, bbox, extract, check_formats=False):
     plans = [(z, windows(z, bbox)) for z in sorted(set(zooms))]
     uri = source.resolve(strict=True).as_uri() + "?mode=ro"
     with closing(sqlite3.connect(uri, uri=True)) as db:
@@ -114,7 +128,7 @@ def process(source, out, zooms, bbox, extract):
                 tile_dir.mkdir()
             with (out / "present.jsonl").open("w", encoding="utf-8") as present, \
                  (out / "missing.jsonl").open("w", encoding="utf-8") as missing:
-                levels = [scan(db, z, areas, present, missing, tile_dir, ext)
+                levels = [scan(db, z, areas, present, missing, tile_dir, ext, check_formats)
                           for z, areas in plans]
             report = {"schema": "tilepier/1", "mode": "extract" if extract else "audit",
                       "source_file": source.name, "metadata": meta,
@@ -144,9 +158,11 @@ def main(argv=None):
                              default=[-180, -90, 180, 90], help="经纬度，西经界大于东经界表示跨日界线")
         command.add_argument("--require-complete", action="store_true",
                              help="有缺瓦时写完报告后以 3 退出")
+        command.add_argument("--check-formats", action="store_true",
+                             help="核对已知载荷头与声明；确认冲突写入清单并以 4 退出")
     args = parser.parse_args(argv)
     try:
-        report = process(args.source, args.output, args.zoom, args.bbox, args.mode == "extract")
+        report = process(args.source, args.output, args.zoom, args.bbox, args.mode == "extract", args.check_formats)
     except (OSError, sqlite3.Error, ValueError) as err:
         print(f"tilepier: {err}", file=sys.stderr)
         return 2
@@ -154,6 +170,8 @@ def main(argv=None):
         print("z={z}  present={present}/{expected}  missing={missing}  bytes={payload_bytes}"
               .format(**level))
     print(args.output / "summary.json")
+    if args.check_formats and any(row["format_conflicts"] for row in report["levels"]):
+        return 4
     return 3 if args.require_complete and not report["complete"] else 0
 
 
