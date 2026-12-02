@@ -19,16 +19,16 @@ COMMANDS = [
     ["python -m unittest -v", "python slot_census.py experiment regenerated", "python sensitivity.py heldout"],
     ["python example.py", "python packing_check.py"],
     ["python -m unittest -v", "python test_join.py", "python verify.py --real"],
-    ["python -m unittest -v", "python course_crate.py samples/museum.zip"],
-    ["python -m unittest -v", "python oracle.py"],
+    ["python -m unittest -v", "python course_crate.py samples/museum.zip", "python evidence/v2_source_probe.py", "python evidence/v3_probe.py --deep"],
+    ["python -m unittest -v", "python oracle.py", "python evidence/budget_check.py"],
     ["node tools/check.mjs", "python tools/browser_check.py"],
     ["node test.cjs", "python verify_ui.py"],
     ["node tools/core-check.cjs", "python tools/check-audio.py", "node tools/check-stems.cjs", "python tools/browser-check.py"],
     ["python verify.py", "python score_check.py"],
+    ["python -m unittest -v", "python oracle.py", "python evidence/archive_scale.py"],
+    ["python -m unittest -v", "python oracle.py", "python scale_probe.py"],
     ["python -m unittest -v", "python oracle.py"],
-    ["python -m unittest -v", "python oracle.py"],
-    ["python -m unittest -v", "python oracle.py"],
-    ["python -m unittest -v", "python witness.py run examples/settlement.dw"],
+    ["python -m unittest -v", "python witness.py run examples/settlement.dw", "python rounding_check.py"],
 ]
 
 
