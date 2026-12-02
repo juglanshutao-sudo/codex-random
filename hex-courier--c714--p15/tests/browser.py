@@ -2,9 +2,11 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
+import json
 import os
+import subprocess
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 root = Path(__file__).resolve().parents[1]
 server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(root)))
@@ -31,6 +33,7 @@ with sync_playwright() as pw:
     for action in ["NE","E","E","E","E","SE"]:
         page.locator(f"[data-action='{action}']").click()
     assert "Shortest route certified" in page.locator("#status").inner_text()
+    assert page.locator("#note").inner_text().startswith("Every dispatch is stamped.")
     with page.expect_download() as dl:
         page.locator("#export").click()
     dl.value.save_as(root / "demo/saltmere.json")
@@ -40,14 +43,64 @@ with sync_playwright() as pw:
     page.wait_for_function("document.querySelector('h1').textContent==='Saltmere Sound'")
     assert page.locator("#best").inner_text() == "7"
     page.screenshot(path=root / "evidence/certified.png", full_page=True)
+    page.locator("#replay").click()
+    page.locator("#fastest").click()
+    assert page.locator("#turn").inner_text() == "0"
+    page.locator("#nextturn").click()
+    assert page.locator("#turn").inner_text() == "1"
+    page.locator("#scrub").fill("3")
+    assert "collected" in page.locator("#status").inner_text()
+    page.screenshot(path=root / "evidence/replay.png", full_page=True)
+    page.locator("#prevturn").click()
+    page.locator("#backlive").click()
+    assert page.locator("#turn").inner_text() == "7"
+    damaged = json.loads((root/"demo/saltmere.json").read_bytes())
+    damaged["certificate"]["minimum"] += 1
+    page.locator("#file").set_input_files({"name":"wrong.json","mimeType":"application/json","buffer":json.dumps(damaged).encode()})
+    expect(page.locator("#reason")).to_have_text("Certificate does not verify.")
+    page.locator("#close").click()
+    assert page.locator("#turn").inner_text() == "7"
+    for content, expected in [(b"null", "Expected a Hex Courier route object."), (b"[]", "Expected a Hex Courier route object."), (b"12", "Expected a Hex Courier route object."), (b'{"broken"', "This file does not contain valid route JSON."), (b"{}", "Unknown chart or format.")]:
+        page.locator("#file").set_input_files({"name":"invalid.json","mimeType":"application/json","buffer":content})
+        expect(page.locator("#reason")).to_have_text(expected)
+        page.locator("#close").click()
+        assert page.locator("#turn").inner_text() == "7"
+    page.locator("#charts").click()
+    page.locator("[data-level='5']").click()
+    def travel(action):
+        page.locator("#wait" if action=="WAIT" else f"[data-action='{action}']").click()
+    for action in ["SE","SE","WAIT","WAIT","WAIT","E","E"]:
+        travel(action)
+    assert page.locator("#recover").is_visible()
+    page.locator("#recover").click()
+    assert page.locator("#turn").inner_text()=="6"
+    routes = json.loads(subprocess.check_output(["node","-p",
+        "JSON.stringify(require('./levels').map(l=>require('./engine').solve(l).witness))"], cwd=root))
+    for i, route in enumerate(routes):
+        page.locator("#charts").click()
+        page.locator(f"[data-level='{i}']").click()
+        if page.locator("#restart").is_enabled():
+            page.locator("#restart").click()
+        for action in route:
+            travel(action)
+        assert "Shortest route certified" in page.locator("#status").inner_text()
+    assert "6 / 6 charts delivered · 6 shortest" == page.locator("#progress").text_content()
+    page.locator("#next").click()
+    assert page.locator("dialog .pick").count()==6
     mobile = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     mobile.goto(url)
     mobile.screenshot(path=root / "evidence/mobile.png", full_page=True)
     assert mobile.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    mobile.locator("#hint").tap()
+    assert mobile.locator("#status").inner_text().startswith("Hint:")
+    box = mobile.locator("#status").bounding_box()
+    assert 0 <= box["y"] and box["y"] + box["height"] <= 844
+    print(f"Mobile hint occupied y={box['y']:.0f}–{box['y']+box['height']:.0f} in the 844px viewport.")
+    mobile.screenshot(path=root / "evidence/mobile-hint.png")
     mobile.locator("[data-action='E']").tap()
     assert mobile.locator("#turn").inner_text() == "1"
     mobile.locator("#rules").tap()
     assert mobile.locator("dialog").is_visible()
     assert not errors, errors
-    print("Chromium",browser.version,"desktop 1280x900, mobile 390x844. Route completed, persisted, exported and reopened. Illegal click, keyboard, touch, undo and help verified.")
+    print("Chromium",browser.version,"desktop 1280x900, mobile 390x844. Route completed, persisted, exported and reopened. Illegal click, keyboard, touch, undo and help verified. Stepped and scrubbed witness, rejected a forged import, recovered a stranded route, completed six charts and opened the final index.")
     browser.close()
