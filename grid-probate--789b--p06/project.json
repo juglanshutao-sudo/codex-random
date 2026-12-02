@@ -9,7 +9,7 @@
   "version": "V3",
   "run": "python3 grid_probate.py samples/corner-1.3.puz",
   "demo": "evidence/demo.txt",
-  "review": "awaiting_review",
+  "review": "REVIEW.md",
   "evidence": [
     "evidence/v0.json",
     "evidence/oracle.jsonl",
@@ -18,5 +18,7 @@
     "evidence/iterations.md",
     "evidence/v1.sha256"
   ],
-  "owner": "/root/p06"
+  "owner": "/root/p06",
+  "batch_id": "20261201-789b5e3a",
+  "core_mechanism": "按原文件字节计算多类校验和、给黑白格编号并将提示关联到交叉槽"
 }

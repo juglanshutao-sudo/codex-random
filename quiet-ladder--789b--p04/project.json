@@ -9,7 +9,7 @@
   "version": "V3",
   "run": "bash verify.sh",
   "demo": "evidence/sweep.png",
-  "review": "awaiting_review",
+  "review": "REVIEW.md",
   "evidence": "evidence/run.json",
   "owner": "/root/p04",
   "project_path": "quiet-ladder--789b--p04",
@@ -19,5 +19,7 @@
     "quantization",
     "SQNR"
   ],
-  "research": true
+  "research": true,
+  "batch_id": "20261201-789b5e3a",
+  "core_mechanism": "固定满量程的 8 位 μ-law 和线性量化在扫幅与过载上比较信噪比"
 }

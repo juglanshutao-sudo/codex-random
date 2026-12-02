@@ -10,7 +10,9 @@
   "version": "V1",
   "run": "bash run.sh render examples/phantom.dcm result",
   "demo": "evidence/demo/image.png",
-  "review": "awaiting_review",
+  "review": "REVIEW.md",
   "evidence": "evidence/iterations.md",
-  "verify": "bash verify.sh"
+  "verify": "bash verify.sh",
+  "batch_id": "20261201-789b5e3a",
+  "core_mechanism": "按储存位深、符号、模态线性变换与 VOI 窗函数输出灰阶样带和可溯源像素"
 }
