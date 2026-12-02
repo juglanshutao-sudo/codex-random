@@ -1,5 +1,6 @@
 """Inspect the payload received from a GS1 scanner."""
 import string
+import json
 
 GS = chr(29)
 SPECS = {
@@ -24,9 +25,9 @@ def fixed(ai):
 
 
 class ScanError(ValueError):
-    def __init__(self, code, start, end, message):
+    def __init__(self, code, start, end, message, **details):
         super().__init__(message)
-        self.detail = dict(code=code, span=[start, end], message=message)
+        self.detail = dict(code=code, span=[start, end], message=message, **details)
 
 
 def interpret(ai, value, offsets, reference_year):
@@ -96,6 +97,10 @@ def read_raw(source, pos):
     return ai, (pos, start), source[start:end], range(start, end + 1)
 
 
+def occurrence(field):
+    return {key: field[key] for key in ("value", "span", "value_span")}
+
+
 def parse(source, reference_year, required=()):
     bracketed = source.startswith("(")
     prefix = ""
@@ -106,7 +111,7 @@ def parse(source, reference_year, required=()):
     pos = len(prefix)
     if pos == len(source):
         raise ScanError("empty", pos, pos, "No element string")
-    fields, warnings = [], []
+    fields, warnings, first_seen = [], [], {}
     while pos < len(source):
         if source[pos] == GS:
             raise ScanError("unexpected_gs", pos, pos+1, "Unexpected group separator")
@@ -115,6 +120,15 @@ def parse(source, reference_year, required=()):
         fields.append(dict(ai=ai, title=SPECS[ai][0], value=value,
                            interpreted=interpret(ai, value, offsets, reference_year),
                            ai_span=list(ai_span), value_span=[offsets[0], end], span=[pos, end]))
+        current = occurrence(fields[-1])
+        if ai in first_seen:
+            pair = [first_seen[ai], current]
+            if pair[0]["value"] != value:
+                raise ScanError("conflicting_ai", pos, end, f"AI {ai} has conflicting values",
+                                ai=ai, occurrences=pair)
+            warnings.append(dict(code="repeated_ai", ai=ai, span=[pos, end], occurrences=pair))
+        else:
+            first_seen[ai] = current
         pos = end
         if not bracketed and pos < len(source) and source[pos] == GS:
             if fixed(ai) or pos + 1 == len(source):
@@ -134,19 +148,88 @@ def parse(source, reference_year, required=()):
                 reference_year=reference_year, fields=fields, warnings=warnings,
                 bracketed="".join(hri), scan=prefix + "".join(scan))
 
+# Projected onto the receiving AIs supported by crate_ai. Unsupported AIs
+# fail at decode time, so alternatives outside this subset cannot satisfy a rule.
+REQUIRES_ONE = {
+    "02": ("37",), "37": ("02",), "21": ("01",),
+    **{ai: ("01", "02") for ai in ("10", "11", "13", "15", "16", "17", "30")},
+}
+EXCLUDES = (("01", "02"), ("01", "37"))
+
+
+class PalletError(ValueError):
+    def __init__(self, details):
+        super().__init__("Pallet reconciliation failed")
+        self.detail = {"code": "invalid_pallet", "issues": details}
+
+
+def reconcile(source, year, required=()):
+    """Accept one JSON array; carrier numbers are one-based array positions."""
+    try:
+        records = json.loads(source)
+    except (ValueError, RecursionError) as exc:
+        raise PalletError([{"code": "manifest_json", "message": str(exc)}]) from exc
+    if not isinstance(records, list) or not records:
+        raise PalletError([{"code": "manifest_type", "message": "Provide a nonempty array of scan strings"}])
+    observations, issues, warnings = {}, [], []
+    carriers = []
+    for carrier, record in enumerate(records, 1):
+        if not isinstance(record, str):
+            issues.append({"code": "carrier_type", "carrier": carrier, "message": "Expected scan text"})
+            continue
+        try:
+            report = parse(record, year)
+        except ScanError as exc:
+            issues.append({"carrier": carrier, **exc.detail})
+            continue
+        carriers.append({"carrier": carrier, "aim": report["aim"], "bracketed": report["bracketed"]})
+        warnings.extend(dict(carrier=carrier, **w) for w in report["warnings"])
+        for field in report["fields"]:
+            origin = {"carrier": carrier, "span": field["span"], "value_span": field["value_span"]}
+            variants = observations.setdefault(field["ai"], {})
+            data = variants.setdefault(field["value"], {"interpreted": field["interpreted"], "origins": []})
+            data["origins"].append(origin)
+    if issues:
+        raise PalletError(issues)
+
+    def origins(ai):
+        return [dict(value=value, **origin)
+                for value, facts in observations[ai].items() for origin in facts["origins"]]
+
+    for ai, variants in observations.items():
+        if len(variants) > 1:
+            issues.append({"code": "conflicting_ai", "ai": ai, "occurrences": origins(ai)})
+    for ai in sorted({"00", *required} - observations.keys()):
+        issues.append({"code": "missing_ai", "ai": ai})
+    for ai, choices in REQUIRES_ONE.items():
+        if ai in observations and all(choice not in observations for choice in choices):
+            issues.append({"code": "missing_association", "ai": ai, "requires_one_of": list(choices),
+                           "occurrences": origins(ai)})
+    for a, b in EXCLUDES:
+        if a in observations and b in observations:
+            issues.append({"code": "excluded_pair", "ais": [a, b], "occurrences": {
+                a: origins(a), b: origins(b)}})
+    if issues:
+        raise PalletError(issues)
+    fields = {}
+    for ai, variants in observations.items():
+        value, data = next(iter(variants.items()))
+        fields[ai] = {"value": value, **data}
+    return {"sscc": fields["00"]["value"], "reference_year": year, "carriers": carriers,
+            "fields": fields, "warnings": warnings}
+
 
 def main():
     import argparse
     import datetime
-    import json
     import sys
-    cli = argparse.ArgumentParser(description="Inspect a single GS1 scan, or transcode its element strings.")
-    cli.add_argument("command", choices=["inspect", "encode", "bracket"],
-                     help="JSON report, normalized scan bytes, or escaped bracketed form")
+    cli = argparse.ArgumentParser(description="Inspect or transcode GS1 scans and reconcile the carriers on one pallet.")
+    cli.add_argument("command", choices=["inspect", "encode", "bracket", "pallet"],
+                     help="JSON report, scan bytes, bracketed form, or reconcile one JSON array of scans")
     cli.add_argument("input", nargs="?", help="source text; omit to read one UTF-8 record on stdin")
     cli.add_argument("--year", type=int, default=datetime.date.today().year,
                      help="reference year for the GS1 rolling 100-year window")
-    cli.add_argument("--require", default="", help="comma-separated expected AIs in this record")
+    cli.add_argument("--require", default="", help="comma-separated expected AIs in this scan or pallet")
     args = cli.parse_args()
     if not 50 <= args.year <= 9949:
         cli.error("--year must be between 50 and 9949")
@@ -162,14 +245,17 @@ def main():
             elif data.endswith(b"\n"):
                 data = data[:-1]
             source = data.decode("utf-8")
-        result = parse(source, args.year, required)
+        if args.command == "pallet":
+            result = reconcile(source, args.year, required)
+        else:
+            result = parse(source, args.year, required)
     except UnicodeDecodeError as exc:
         print(json.dumps({"error": {"code": "utf8", "byte_span": [exc.start, exc.end]}}), file=sys.stderr)
         return 2
-    except ScanError as exc:
+    except (ScanError, PalletError) as exc:
         print(json.dumps({"error": exc.detail}, ensure_ascii=True), file=sys.stderr)
         return 2
-    if args.command == "inspect":
+    if args.command in ("inspect", "pallet"):
         print(json.dumps(result, indent=2))
     elif args.command == "encode":
         sys.stdout.buffer.write(result["scan"].encode("ascii"))
