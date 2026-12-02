@@ -1,0 +1,13 @@
+{
+  "task_id": "dot-v4-cedar-p11-fix",
+  "revision": 1,
+  "batch_id": "20261201-8c7d55fa",
+  "scope": "P11",
+  "parent_intent": "d052cf6f48c379e1bf48592986e7290ff1a24775",
+  "recipient": "/root/p11, original author from project.json and previous batch’s messages",
+  "delivery": "collaboration.followup_task invoked on original /root/p11, then list_agents reported running. No fallback created.",
+  "acceptance": "/root/p11 explicitly accepted r1, dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2, P11-only implementation and two regression targets. Began by reading the pinned work order and reproductions.",
+  "writer": "/root/p11 working under original batch main coordinator, no other implementation writer",
+  "independence": "/root/cedar_p11_audit has not changed the implementation",
+  "save": "base on main; no new revision signed or delivered at this stage"
+}

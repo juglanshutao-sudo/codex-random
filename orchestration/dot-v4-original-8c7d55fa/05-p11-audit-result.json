@@ -1,0 +1,17 @@
+{
+  "batch_id": "20261201-8c7d55fa",
+  "task_id": "dot-v4-cedar-p11-audit",
+  "revision": 1,
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "independent": "/root/cedar_p11_audit",
+  "result": "requires correction",
+  "measured": "At 254 dpi printed NFC/NFD keys occupy 57 and 150 pixels, with 863 different ink pixels. Swapping title only or subtitle only in source passed check (exit 0). Original specimen and altered 72-mm wheel/5-mm pivot/8-stop preview controls passed.",
+  "evidence": "Isolated git archive of original tree 40581a265224ab15973363059b773ddcebe83df0. Report and project-independent Poppler replay retained for archival under P11 reviews on completion.",
+  "fix_order": "dot-v4-cedar-p11-fix r1",
+  "states": {
+    "dispatch": "initial review completed",
+    "development": "owner reproduced and implementing",
+    "review": "new code not yet verified",
+    "save": "original edition on main"
+  }
+}
