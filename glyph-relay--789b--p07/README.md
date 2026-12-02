@@ -4,11 +4,12 @@
 
 ## 试用
 
-需要 Python 3.10+、fontTools 和含完整 ICU 的 Node.js（验测版本分别为 3.12.14、4.61.1、24.22.3）。示例字体均随项目分发，运行不访问网络。从本目录执行下列命令。若缺 Python 依赖，先执行 `python -m pip install -r requirements.txt`。
+需要 Python 3.10+、fontTools 和含完整 ICU 的 Node.js（验测版本分别为 3.12.14、4.61.1、24.22.3）。实测整形及完整验证另需系统 HarfBuzz 动态库（Debian 包 libharfbuzz0b，本次 10.2.0）。单独执行 audit、inspect、replay 只需前述 Python 与 Node 依赖。示例字体均随项目分发，运行不访问网络。从本目录执行下列命令。若缺 Python 依赖，先执行 `python -m pip install -r requirements.txt`。
 
 ```bash
 bash demo.sh /tmp/invitation.audit.json
 python glyph_relay.py inspect /tmp/invitation.audit.json --cluster 24
+python shape_run.py /tmp/invitation.audit.json --run 14 --font examples/fonts/Signals.ttf
 bash verify.sh
 ```
 
@@ -37,6 +38,20 @@ python glyph_relay.py replay /tmp/desk.json --text examples/invitation.txt \
 
 随附邀请函含英语、希腊语、阿拉伯语、日语地名与 emoji，为本项目原创。四张小型真实字体故意保留不同范围。64 簇合并为 22 段，58 簇匹配、3 簇为布局输入，缺失的 3 簇是箭头、“東”和“京”。阿拉伯词内的字母可合成一段，是否实际连写取决于排版器。可直接打开[演示输出](evidence/demo.txt)或[逐簇报告](evidence/invitation.audit.json)。
 
+## 交付报告的核对与实测整形
+
+接收者拿到 JSON 后即可执行 `inspect`。在显示内容前，程序核对字体编号、连续且完整的区间、字节与标量偏移、原文散列、逐簇候选顺序、区段合并及摘要。报告内的字段矛盾时退出 2 并指出位置。独立于报告的数据真实性仍需使用原文和原字体执行 `replay`。
+
+`inspect` 输出从 0 起算的 run 编号。从候选区段选择一段，传入审计时使用的同一字体，工具先核对文件 SHA-256，再用 HarfBuzz 按该段文字在原文中的上下文执行整形。输出 JSON 包含字体、方向、脚本、语言、em 单位、glyph ID、相对基线的偏移和原文 UTF-8 簇起点。整形默认使用字体的默认特性、默认变化轴和语言 und。混合脚本的同字体段可用 `--clusters FIRST END` 选取子范围，必要时明确给出方向、脚本及语言。
+
+```bash
+python shape_run.py evidence/invitation.audit.json --run 9 \
+  --font examples/fonts/NaskhDesk.ttf --direction rtl --script Arab --language ar
+python tools/shape_compare.py
+```
+
+两份 cmap 逐字节相同的字体都接受了“👩‍🔬”。原字体返回 glyph 14；从副本移除 GSUB 后返回 glyph 8 和 9。对应前进量由 2550 增到总计 5100 字体单位。用户可以据此定位名义覆盖与整形输出分歧，最终外观仍取决于目标渲染器的字体参数及光栅化。该单段接口保留逻辑次序和上下文，段落级双向排版与自动脚本分段由调用方处理。[emoji 对照原始输出](evidence/v3-gsub.json) · [阿拉伯文 RTL 原始输出](evidence/v3-arabic.json)
+
 ## 判据和边界
 
 Node 的 `Intl.Segmenter` 使用 ICU 的扩展字素边界。Python 只按返回的标量长度切片，不做 NFC/NFD 转换、视觉重排、行断或自动增加系统字体。字体输入为独立的 SFNT TrueType/OpenType 文件。使用 fontTools 的 `getBestCmap()` 选择一个 Unicode 基本子表，演示实测格式 4、12；平台 0 编码 5 的格式 14 专门处理 U+FE00–FE0F 与 U+E0100–E01EF。默认 UVS 还须有有效基本字形，非默认 UVS 查独立的目标字形。未列在该表的变体严格报告为缺口，即使某个平台可能忽略选择符继续显示。蒙古文 FVS 按上下文整形输入处理。TTC、WOFF、WOFF2 需先另行提取独立字体。
@@ -53,6 +68,6 @@ Node 的 `Intl.Segmenter` 使用 ICU 的扩展字素边界。Python 只按返回
 
 ## 验收、来源与责任
 
-验收由同一文件导出、重开并重算；在组合重音、显式变体、没有任何单张能覆盖的簇上逐条比对人工预期，同时检查缺字与无效文件的退出行为。第一阶段的实验、实现变化和剩余问题记录在[迭代证据](evidence/iterations.md)。负责人为 `/root/p07`。当前评审状态见[项目记录](project.json)。
+验收由同一文件导出、重开并重算；在组合重音、显式变体、没有任何单张能覆盖的簇上逐条比对人工预期，同时检查缺字与无效文件的退出行为。V0 至 V3 的实验、独立评审发现的损坏报告问题、修正结果和剩余边界记录在[迭代证据](evidence/iterations.md)。负责人为 `/root/p07`。当前评审状态见[项目记录](project.json)。
 
 源码和邀请函按 [MIT](LICENSE) 分发。四个字体是从 Debian Noto Sans、Noto Sans Arabic、Noto Color Emoji 制作并改名的 SIL OFL 1.1 子集；`tools/make_fonts.py` 保留了来源文件名、筛选字符及名称处理，可选重建。原上游和完整许可见[文字字体版权](examples/fonts/NOTO-COPYRIGHT.txt)及[emoji 字体版权](examples/fonts/EMOJI-COPYRIGHT.txt)。项目没有复制参考产品的代码。

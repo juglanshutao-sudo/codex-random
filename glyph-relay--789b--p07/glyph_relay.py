@@ -12,6 +12,7 @@ import sys
 from tempfile import NamedTemporaryFile
 import unicodedata
 
+from report_checks import check_report
 from fontTools import __version__ as fonttools_version
 from fontTools.ttLib import TTFont, TTLibError
 
@@ -151,17 +152,17 @@ def quote(value):
                    for c in encoded)
 
 def display(report, detail=None):
+    if detail is not None and not 0 <= detail < len(report['clusters']):
+        raise ValueError('cluster index outside report')
     counts = report['summary']
     print(f"{counts['clusters']} clusters / {counts['runs']} runs / {counts['missing']} missing")
     for face in report['fonts']:
         print(f"  {face['id']}  {quote(face['file'])}  {face['sha256'][:12]}")
-    for run in report['runs']:
+    for ordinal, run in enumerate(report['runs']):
         first, last = run['clusters']
         text = ''.join(r['text'] for r in report['clusters'][first:last])
-        print(f"{first:4}..{last:<4} {run['font'] or '-':<3} {run['status']:<14} {quote(text)}")
+        print(f"run {ordinal:>2}  {first:4}..{last:<4} {run['font'] or '-':<3} {run['status']:<14} {quote(text)}")
     if detail is not None:
-        if not 0 <= detail < len(report['clusters']):
-            raise ValueError('cluster index outside report')
         print(json.dumps(report['clusters'][detail], indent=2, ensure_ascii=True))
 
 def save_json(path, report):
@@ -180,6 +181,7 @@ def read_report(path):
     report = json.loads(path.read_text(encoding='utf8'))
     if not isinstance(report, dict) or report.get('schema') != SCHEMA:
         raise ValueError('unrecognized report schema')
+    check_report(report)
     return report
 
 def main():

@@ -5,11 +5,14 @@
   "category": "C",
   "mechanism": "按 Unicode 扩展字素边界检查有序 OpenType cmap 链，核对显式变体并合并相邻同字体区段",
   "purpose": "为排字者交付可追溯的多语文字及字体覆盖报告",
-  "status": "awaiting_review",
-  "version": "V1",
+  "status": "awaiting_reverification",
+  "version": "V3",
   "run": "bash demo.sh /tmp/invitation.audit.json",
   "demo": "evidence/demo.txt",
-  "review": "awaiting_review",
+  "review": "awaiting_reverification",
   "evidence": "evidence/iterations.md",
-  "owner": "/root/p07"
+  "owner": "/root/p07",
+  "verify": "bash verify.sh",
+  "shape_demo": "evidence/v3-gsub.json",
+  "source_manifest": "evidence/v3-sha256.txt"
 }
