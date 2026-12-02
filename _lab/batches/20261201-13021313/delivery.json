@@ -111,7 +111,7 @@
       "title": "灯光走谱",
       "category": "D",
       "owner": "/root/p07",
-      "status": "V1 已冻结并独立评审，正在修正",
+      "status": "V1 已冻结，独立评审与修正中",
       "exploration": false,
       "reviews": [
         "reviews/ordinary.md"
@@ -125,7 +125,7 @@
       "title": "形档验收台",
       "category": "C",
       "owner": "/root/p08",
-      "status": "V1 已冻结，独立评审中",
+      "status": "V1 已冻结，独立评审与修正中",
       "exploration": false,
       "reviews": [],
       "tested_commit": null,
@@ -137,57 +137,67 @@
       "title": "黄铜信使",
       "category": "B",
       "owner": "/root/p09",
-      "status": "负责人开发中",
+      "status": "V1 已冻结，独立评审与修正中",
       "exploration": false,
       "reviews": [],
-      "tested_commit": null
+      "tested_commit": null,
+      "source_commit": "8bccd76c8a3a58e0c40e5d838e4d855f23f9fd35",
+      "evidence": "README.md"
     },
     "P10": {
       "directory": "umbra-film--13021313--p10",
       "title": "伞骨下的四时",
       "category": "A",
       "owner": "/root/p10",
-      "status": "负责人开发中",
+      "status": "V1 已冻结，独立评审与修正中",
       "exploration": false,
       "reviews": [],
-      "tested_commit": null
+      "tested_commit": null,
+      "source_commit": "8676584d557c8f1c73d6839ffd5210b86765f246",
+      "evidence": "README.md"
     },
     "P11": {
       "directory": "pairseat--13021313--p11",
       "title": "展件偏好标尺",
       "category": "E",
       "owner": "/root/p11",
-      "status": "负责人开发中",
+      "status": "V1 已冻结，独立评审与修正中",
       "exploration": false,
       "reviews": [],
-      "tested_commit": null
+      "tested_commit": null,
+      "source_commit": "5ce5ec389151014d504326521082df9f09e987da",
+      "evidence": "README.md"
     },
     "P12": {
       "directory": "rendeztrace--13021313--p12",
       "title": "会合轨迹机",
       "category": "G",
       "owner": "/root/p12",
-      "status": "负责人开发中",
+      "status": "V1 已冻结，独立评审与修正中",
       "exploration": false,
       "reviews": [],
-      "tested_commit": null
+      "tested_commit": null,
+      "source_commit": "7a2236b6f8a6f269f160ff487b861d07cd2a2441",
+      "evidence": "README.md"
     },
     "P13": {
       "directory": "stitchround--13021313--p13",
       "title": "环针谱",
       "category": "D",
-      "owner": null,
-      "status": "已登记，等待派发",
+      "owner": "/root/p13",
+      "status": "V1 已冻结，独立评审与修正中",
       "exploration": false,
       "reviews": [],
-      "tested_commit": null
+      "tested_commit": null,
+      "source_commit": "c9a7e031213a15bd820076d1823b043911e82f56",
+      "evidence": "README.md"
     },
     "P14": {
       "directory": "inkdie--13021313--p14",
       "title": "六面墨旅",
       "category": "B",
-      "owner": null,
-      "status": "已登记，等待派发",
+      "owner": "/root/p14",
+      "status": "开发中，已恢复中断的负责人任务",
       "exploration": false,
       "reviews": [],
       "tested_commit": null
@@ -196,21 +206,25 @@
       "directory": "seamorder--13021313--p15",
       "title": "拼布落缝序",
       "category": "D",
-      "owner": null,
-      "status": "已登记，等待派发",
+      "owner": "/root/p15",
+      "status": "V1 已冻结，独立评审与修正中",
       "exploration": false,
       "reviews": [],
-      "tested_commit": null
+      "tested_commit": null,
+      "source_commit": "efc5fc73032537e67e890413fd44354f1e79cee7",
+      "evidence": "README.md"
     },
     "P16": {
       "directory": "timewitness--13021313--p16",
       "title": "工期约束证书",
       "category": "G",
-      "owner": null,
-      "status": "已登记，等待派发",
+      "owner": "/root/p16",
+      "status": "V1 已冻结，独立评审与修正中",
       "exploration": false,
       "reviews": [],
-      "tested_commit": null
+      "tested_commit": null,
+      "source_commit": "669c736af2abf3d3a4b1e8ce3b0ff4ae359eea73",
+      "evidence": "README.md"
     }
   },
   "integration": {}
