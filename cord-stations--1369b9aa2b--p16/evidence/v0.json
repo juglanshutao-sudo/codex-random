@@ -1,0 +1,22 @@
+{
+  "line_chord": 8,
+  "line_polygon": 8,
+  "naive_t": "1/8",
+  "naive_arc": "1/64",
+  "naive_residual": "63/64",
+  "prefix_bisection": [
+    [
+      "0",
+      "1",
+      "1/2",
+      "1"
+    ]
+  ],
+  "verified_t": "1/2",
+  "retrace": {
+    "endpoint_chord": 0,
+    "polygon": 2,
+    "split_chords": "3/2",
+    "true_length": "3/2"
+  }
+}
