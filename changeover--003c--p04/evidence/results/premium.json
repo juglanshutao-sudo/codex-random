@@ -1,0 +1,793 @@
+{
+  "input": {
+    "setup": [
+      [
+        0,
+        9
+      ],
+      [
+        9,
+        0
+      ]
+    ],
+    "jobs": [
+      {
+        "id": "b0",
+        "start": 0,
+        "end": 1,
+        "value": 8,
+        "color": 1
+      },
+      {
+        "id": "r0",
+        "start": 0,
+        "end": 1,
+        "value": 9,
+        "color": 0
+      },
+      {
+        "id": "b1",
+        "start": 1,
+        "end": 2,
+        "value": 9,
+        "color": 1
+      },
+      {
+        "id": "r1",
+        "start": 1,
+        "end": 2,
+        "value": 8,
+        "color": 0
+      },
+      {
+        "id": "b2",
+        "start": 2,
+        "end": 3,
+        "value": 8,
+        "color": 1
+      },
+      {
+        "id": "r2",
+        "start": 2,
+        "end": 3,
+        "value": 9,
+        "color": 0
+      },
+      {
+        "id": "b3",
+        "start": 3,
+        "end": 4,
+        "value": 9,
+        "color": 1
+      },
+      {
+        "id": "r3",
+        "start": 3,
+        "end": 4,
+        "value": 8,
+        "color": 0
+      },
+      {
+        "id": "b4",
+        "start": 4,
+        "end": 5,
+        "value": 8,
+        "color": 1
+      },
+      {
+        "id": "r4",
+        "start": 4,
+        "end": 5,
+        "value": 9,
+        "color": 0
+      },
+      {
+        "id": "b5",
+        "start": 5,
+        "end": 6,
+        "value": 9,
+        "color": 1
+      },
+      {
+        "id": "r5",
+        "start": 5,
+        "end": 6,
+        "value": 8,
+        "color": 0
+      },
+      {
+        "id": "b6",
+        "start": 6,
+        "end": 7,
+        "value": 8,
+        "color": 1
+      },
+      {
+        "id": "r6",
+        "start": 6,
+        "end": 7,
+        "value": 9,
+        "color": 0
+      },
+      {
+        "id": "b7",
+        "start": 7,
+        "end": 8,
+        "value": 9,
+        "color": 1
+      },
+      {
+        "id": "r7",
+        "start": 7,
+        "end": 8,
+        "value": 8,
+        "color": 0
+      }
+    ]
+  },
+  "schedules": {
+    "exact": {
+      "value": 68,
+      "path": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ],
+      "transition_slack": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "feasible": true,
+      "first_divergence": null
+    },
+    "repair": {
+      "value": 36,
+      "path": [
+        "r0",
+        "r2",
+        "r4",
+        "r6"
+      ],
+      "transition_slack": [
+        1,
+        1,
+        1
+      ],
+      "feasible": true,
+      "first_divergence": {
+        "position": 0,
+        "exact": "b0",
+        "selected": "r0"
+      }
+    },
+    "density": {
+      "value": 68,
+      "path": [
+        "r0",
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7"
+      ],
+      "transition_slack": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "feasible": true,
+      "first_divergence": {
+        "position": 0,
+        "exact": "b0",
+        "selected": "r0"
+      }
+    },
+    "weight": {
+      "value": 68,
+      "path": [
+        "r0",
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7"
+      ],
+      "transition_slack": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "feasible": true,
+      "first_divergence": {
+        "position": 0,
+        "exact": "b0",
+        "selected": "r0"
+      }
+    }
+  },
+  "relaxed_upper_bound": 72,
+  "relaxed_path": [
+    "r0",
+    "b1",
+    "r2",
+    "b3",
+    "r4",
+    "b5",
+    "r6",
+    "b7"
+  ],
+  "trace": {
+    "exact": [
+      {
+        "job": "b0",
+        "candidates": [
+          {
+            "color": 0,
+            "cutoff": -9,
+            "id": null,
+            "value": 0
+          },
+          {
+            "color": 1,
+            "cutoff": 0,
+            "id": null,
+            "value": 0
+          }
+        ],
+        "predecessor": null,
+        "value": 8
+      },
+      {
+        "job": "r0",
+        "candidates": [
+          {
+            "color": 0,
+            "cutoff": 0,
+            "id": null,
+            "value": 0
+          },
+          {
+            "color": 1,
+            "cutoff": -9,
+            "id": null,
+            "value": 0
+          }
+        ],
+        "predecessor": null,
+        "value": 9
+      },
+      {
+        "job": "b1",
+        "candidates": [
+          {
+            "color": 0,
+            "cutoff": -8,
+            "id": null,
+            "value": 0
+          },
+          {
+            "color": 1,
+            "cutoff": 1,
+            "id": "b0",
+            "value": 8
+          }
+        ],
+        "predecessor": "b0",
+        "value": 17
+      },
+      {
+        "job": "r1",
+        "candidates": [
+          {
+            "color": 0,
+            "cutoff": 1,
+            "id": "r0",
+            "value": 9
+          },
+          {
+            "color": 1,
+            "cutoff": -8,
+            "id": null,
+            "value": 0
+          }
+        ],
+        "predecessor": "r0",
+        "value": 17
+      },
+      {
+        "job": "b2",
+        "candidates": [
+          {
+            "color": 0,
+            "cutoff": -7,
+            "id": null,
+            "value": 0
+          },
+          {
+            "color": 1,
+            "cutoff": 2,
+            "id": "b1",
+            "value": 17
+          }
+        ],
+        "predecessor": "b1",
+        "value": 25
+      },
+      {
+        "job": "r2",
+        "candidates": [
+          {
+            "color": 0,
+            "cutoff": 2,
+            "id": "r1",
+            "value": 17
+          },
+          {
+            "color": 1,
+            "cutoff": -7,
+            "id": null,
+            "value": 0
+          }
+        ],
+        "predecessor": "r1",
+        "value": 26
+      },
+      {
+        "job": "b3",
+        "candidates": [
+          {
+            "color": 0,
+            "cutoff": -6,
+            "id": null,
+            "value": 0
+          },
+          {
+            "color": 1,
+            "cutoff": 3,
+            "id": "b2",
+            "value": 25
+          }
+        ],
+        "predecessor": "b2",
+        "value": 34
+      },
+      {
+        "job": "r3",
+        "candidates": [
+          {
+            "color": 0,
+            "cutoff": 3,
+            "id": "r2",
+            "value": 26
+          },
+          {
+            "color": 1,
+            "cutoff": -6,
+            "id": null,
+            "value": 0
+          }
+        ],
+        "predecessor": "r2",
+        "value": 34
+      },
+      {
+        "job": "b4",
+        "candidates": [
+          {
+            "color": 0,
+            "cutoff": -5,
+            "id": null,
+            "value": 0
+          },
+          {
+            "color": 1,
+            "cutoff": 4,
+            "id": "b3",
+            "value": 34
+          }
+        ],
+        "predecessor": "b3",
+        "value": 42
+      },
+      {
+        "job": "r4",
+        "candidates": [
+          {
+            "color": 0,
+            "cutoff": 4,
+            "id": "r3",
+            "value": 34
+          },
+          {
+            "color": 1,
+            "cutoff": -5,
+            "id": null,
+            "value": 0
+          }
+        ],
+        "predecessor": "r3",
+        "value": 43
+      },
+      {
+        "job": "b5",
+        "candidates": [
+          {
+            "color": 0,
+            "cutoff": -4,
+            "id": null,
+            "value": 0
+          },
+          {
+            "color": 1,
+            "cutoff": 5,
+            "id": "b4",
+            "value": 42
+          }
+        ],
+        "predecessor": "b4",
+        "value": 51
+      },
+      {
+        "job": "r5",
+        "candidates": [
+          {
+            "color": 0,
+            "cutoff": 5,
+            "id": "r4",
+            "value": 43
+          },
+          {
+            "color": 1,
+            "cutoff": -4,
+            "id": null,
+            "value": 0
+          }
+        ],
+        "predecessor": "r4",
+        "value": 51
+      },
+      {
+        "job": "b6",
+        "candidates": [
+          {
+            "color": 0,
+            "cutoff": -3,
+            "id": null,
+            "value": 0
+          },
+          {
+            "color": 1,
+            "cutoff": 6,
+            "id": "b5",
+            "value": 51
+          }
+        ],
+        "predecessor": "b5",
+        "value": 59
+      },
+      {
+        "job": "r6",
+        "candidates": [
+          {
+            "color": 0,
+            "cutoff": 6,
+            "id": "r5",
+            "value": 51
+          },
+          {
+            "color": 1,
+            "cutoff": -3,
+            "id": null,
+            "value": 0
+          }
+        ],
+        "predecessor": "r5",
+        "value": 60
+      },
+      {
+        "job": "b7",
+        "candidates": [
+          {
+            "color": 0,
+            "cutoff": -2,
+            "id": null,
+            "value": 0
+          },
+          {
+            "color": 1,
+            "cutoff": 7,
+            "id": "b6",
+            "value": 59
+          }
+        ],
+        "predecessor": "b6",
+        "value": 68
+      },
+      {
+        "job": "r7",
+        "candidates": [
+          {
+            "color": 0,
+            "cutoff": 7,
+            "id": "r6",
+            "value": 60
+          },
+          {
+            "color": 1,
+            "cutoff": -2,
+            "id": null,
+            "value": 0
+          }
+        ],
+        "predecessor": "r6",
+        "value": 68
+      }
+    ],
+    "density": [
+      {
+        "job": "r0",
+        "accepted": true,
+        "conflict": null,
+        "slack": null
+      },
+      {
+        "job": "b1",
+        "accepted": false,
+        "conflict": [
+          "r0",
+          "b1"
+        ],
+        "slack": -9
+      },
+      {
+        "job": "r2",
+        "accepted": true,
+        "conflict": null,
+        "slack": null
+      },
+      {
+        "job": "b3",
+        "accepted": false,
+        "conflict": [
+          "r2",
+          "b3"
+        ],
+        "slack": -9
+      },
+      {
+        "job": "r4",
+        "accepted": true,
+        "conflict": null,
+        "slack": null
+      },
+      {
+        "job": "b5",
+        "accepted": false,
+        "conflict": [
+          "r4",
+          "b5"
+        ],
+        "slack": -9
+      },
+      {
+        "job": "r6",
+        "accepted": true,
+        "conflict": null,
+        "slack": null
+      },
+      {
+        "job": "b7",
+        "accepted": false,
+        "conflict": [
+          "r6",
+          "b7"
+        ],
+        "slack": -9
+      },
+      {
+        "job": "b0",
+        "accepted": false,
+        "conflict": [
+          "b0",
+          "r0"
+        ],
+        "slack": -10
+      },
+      {
+        "job": "r1",
+        "accepted": true,
+        "conflict": null,
+        "slack": null
+      },
+      {
+        "job": "b2",
+        "accepted": false,
+        "conflict": [
+          "r1",
+          "b2"
+        ],
+        "slack": -9
+      },
+      {
+        "job": "r3",
+        "accepted": true,
+        "conflict": null,
+        "slack": null
+      },
+      {
+        "job": "b4",
+        "accepted": false,
+        "conflict": [
+          "r3",
+          "b4"
+        ],
+        "slack": -9
+      },
+      {
+        "job": "r5",
+        "accepted": true,
+        "conflict": null,
+        "slack": null
+      },
+      {
+        "job": "b6",
+        "accepted": false,
+        "conflict": [
+          "r5",
+          "b6"
+        ],
+        "slack": -9
+      },
+      {
+        "job": "r7",
+        "accepted": true,
+        "conflict": null,
+        "slack": null
+      }
+    ],
+    "weight": [
+      {
+        "job": "r0",
+        "accepted": true,
+        "conflict": null,
+        "slack": null
+      },
+      {
+        "job": "b1",
+        "accepted": false,
+        "conflict": [
+          "r0",
+          "b1"
+        ],
+        "slack": -9
+      },
+      {
+        "job": "r2",
+        "accepted": true,
+        "conflict": null,
+        "slack": null
+      },
+      {
+        "job": "b3",
+        "accepted": false,
+        "conflict": [
+          "r2",
+          "b3"
+        ],
+        "slack": -9
+      },
+      {
+        "job": "r4",
+        "accepted": true,
+        "conflict": null,
+        "slack": null
+      },
+      {
+        "job": "b5",
+        "accepted": false,
+        "conflict": [
+          "r4",
+          "b5"
+        ],
+        "slack": -9
+      },
+      {
+        "job": "r6",
+        "accepted": true,
+        "conflict": null,
+        "slack": null
+      },
+      {
+        "job": "b7",
+        "accepted": false,
+        "conflict": [
+          "r6",
+          "b7"
+        ],
+        "slack": -9
+      },
+      {
+        "job": "b0",
+        "accepted": false,
+        "conflict": [
+          "b0",
+          "r0"
+        ],
+        "slack": -10
+      },
+      {
+        "job": "r1",
+        "accepted": true,
+        "conflict": null,
+        "slack": null
+      },
+      {
+        "job": "b2",
+        "accepted": false,
+        "conflict": [
+          "r1",
+          "b2"
+        ],
+        "slack": -9
+      },
+      {
+        "job": "r3",
+        "accepted": true,
+        "conflict": null,
+        "slack": null
+      },
+      {
+        "job": "b4",
+        "accepted": false,
+        "conflict": [
+          "r3",
+          "b4"
+        ],
+        "slack": -9
+      },
+      {
+        "job": "r5",
+        "accepted": true,
+        "conflict": null,
+        "slack": null
+      },
+      {
+        "job": "b6",
+        "accepted": false,
+        "conflict": [
+          "r5",
+          "b6"
+        ],
+        "slack": -9
+      },
+      {
+        "job": "r7",
+        "accepted": true,
+        "conflict": null,
+        "slack": null
+      }
+    ]
+  }
+}
