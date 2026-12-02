@@ -1,0 +1,698 @@
+{
+  "research": [
+    {
+      "slug": "facet-envelope",
+      "user": "Materials-science students",
+      "action": "Change directional crystal edge energies and watch facet families appear or disappear.",
+      "mechanism": "Construct a two-dimensional equilibrium Wulff polygon by intersecting positive-energy support half-planes. Trace active edge lengths through a directional-energy sweep.",
+      "io": "Facet normals in degrees and positive line energies to polygon vertices, scaled area, active facet lengths and transition brackets.",
+      "difference": "The measured quantity is equilibrium facet survival under competing directional surface energies. Registry and catalog searches for Wulff, facet energy, surface energy and Chinese equivalents found no same mechanism.",
+      "hard": [
+        "Identify boundedness from the cyclic normal gaps and handle parallel or redundant constraints without artificial bounding-box facets.",
+        "Locate changes of active families under an energy sweep with scale-aware zero-length tolerances."
+      ],
+      "uncertainty": "Small energy differences near a vanishing facet cause discrete changes in inferred morphology.",
+      "test": "A square with face supports 1 has area 4. Adding four diagonal supports has a transition at sqrt(2); below it the square becomes an octagon. Scaling every energy by two quadruples area.",
+      "requirements": "Positive finite energies; normals spanning the plane; a numeric tolerance; synthetic square and clipped-square fixtures.",
+      "value": "Distinguishes energy anisotropy that changes visible crystal edges from changes that leave a facet absent.",
+      "keywords": [
+        "Wulff",
+        "facet energy",
+        "surface energy",
+        "crystal morphology",
+        "乌尔夫",
+        "晶面能",
+        "晶体形貌"
+      ]
+    },
+    {
+      "slug": "rater-budget",
+      "user": "Researchers designing rating studies",
+      "action": "Enter a crossed subject-by-rater table and compare panel sizes for ranking subjects and judging absolute scores.",
+      "mechanism": "Decompose balanced crossed ANOVA mean squares into subject, rater and residual variance, then project relative generalizability and absolute dependability under different numbers of independent raters.",
+      "io": "Balanced score matrix and requested panel sizes to ANOVA terms, raw and bounded variance estimates, relative and absolute coefficients, and threshold crossings.",
+      "difference": "The output estimates how adding raters changes two specific reliability targets. Keyword searches yielded unrelated classification or crater projects and no matching reliability study.",
+      "hard": [
+        "Preserve negative method-of-moments component estimates while clearly exposing any truncation used for projection.",
+        "Separate ranking error from rater-severity error and define degenerate zero-variance cases explicitly."
+      ],
+      "uncertainty": "A small panel can produce negative variance estimates; systematic rater-by-subject interactions are pooled with error when each cell has one rating.",
+      "test": "For score=subject effect+rater effect, the residual vanishes. With a nonconstant subject effect, relative reliability is one, while absolute reliability increases toward one as panel size increases. Constant matrices report undefined coefficients.",
+      "requirements": "At least two subjects and two fully crossed raters, one finite score per cell; use a balanced synthetic fixture.",
+      "value": "Quantifies the extra panel size required for agreement on absolute scores.",
+      "keywords": [
+        "generalizability",
+        "generalisability",
+        "G-theory",
+        "decision study",
+        "rater",
+        "概化理论",
+        "评分者",
+        "信度"
+      ]
+    },
+    {
+      "slug": "zone-plate-focus",
+      "user": "Optics laboratory students",
+      "action": "Choose transparent and opaque Fresnel zones, adjust wavelength or remove a ring and scan the on-axis response.",
+      "mechanism": "Analytically integrate scalar paraxial Fresnel phase across each open annulus, sum the complex endpoint differences coherently and compute axial intensity relative to incident irradiance.",
+      "io": "Design wavelength, focal length, zone count, annular transmission mask and scan coordinates to axial intensity, peak positions and contributions by zone.",
+      "difference": "Searches for Fresnel zone plates and equivalent Chinese terms returned no matching registered or cataloged experiment.",
+      "hard": [
+        "Preserve phase cancellation during annulus endpoint integration, including narrow rings and dark configurations.",
+        "Separate sampled peak positions from the designed focal plane and track loss of sampling resolution near narrow peaks."
+      ],
+      "uncertainty": "Paraxial accuracy degrades for large outer radius relative to propagation distance and coarse axial grids miss narrow maxima.",
+      "test": "With paraxial boundaries r_n^2=n lambda f, m transparent odd rings give design-plane intensity 4m^2. An even number of fully transparent zones cancels there; masking removes that ring's complex amplitude.",
+      "requirements": "Positive wavelength and distances, finite binary ring mask, bounded scan, synthetic concentric annuli.",
+      "value": "Shows how ring masks and chromatic detuning change the coherent focal response.",
+      "keywords": [
+        "Fresnel zone",
+        "zone plate",
+        "annular diffraction",
+        "菲涅尔区板",
+        "波带片",
+        "菲涅耳区板"
+      ]
+    },
+    {
+      "slug": "depletion-passes",
+      "user": "Ecology field-course instructors",
+      "action": "Enter removal counts from repeated equal-effort passes, fit abundance and inspect weak identification as counts flatten.",
+      "mechanism": "Profile the repeated-removal binomial likelihood across admissible integer initial population sizes, using the conditional detection estimate total caught divided by total individuals exposed across passes.",
+      "io": "Counts and population search cap to profile likelihood, population and detection estimates, likelihood-support set and upper-bound warnings.",
+      "difference": "The inference targets unobserved initial abundance in a closed population from sequential depletion. Searches for Zippin and removal/depletion sampling returned no matching mechanism.",
+      "hard": [
+        "Compute likelihoods with stable combinatorial terms and explicit zero-catch and perfect-detection boundaries.",
+        "Flag searches whose maximum or likelihood-support region stays open at the user cap; never imply a finite upper endpoint without evidence."
+      ],
+      "uncertainty": "Equal effort, constant detection and population closure govern interpretation; flat or rising catches leave abundance weakly identified.",
+      "test": "Cross-check small-population likelihoods against direct products of binomial probabilities. All animals removed on pass one yields N equal to that catch and p=1, while no catches produce a nonidentifiable profile.",
+      "requirements": "Two or more equal-effort passes; nonnegative integer counts; cap at least the total catch; closed-population synthetic examples.",
+      "value": "Shows when a count survey supports an abundance estimate and when a flat likelihood leaves it unresolved.",
+      "keywords": [
+        "Zippin",
+        "removal sampling",
+        "depletion sampling",
+        "catch depletion",
+        "移除取样",
+        "移除抽样",
+        "捕捞耗竭"
+      ]
+    },
+    {
+      "slug": "overtone-load",
+      "user": "Quartz microbalance laboratory trainees",
+      "action": "Compare baseline-corrected harmonic frequency shifts and dissipation changes before inferring rigid-film mass loading.",
+      "mechanism": "Normalize shifts by overtone number, calculate apparent areal mass using the calibrated Sauerbrey coefficient, and compare per-overtone disagreement and dissipation against explicit user thresholds.",
+      "io": "Baseline and loaded frequency/dissipation series, harmonic index and calibration coefficient to per-overtone apparent loading, spread and consistency flags.",
+      "difference": "Nearby harmonic applications tune strings, model a vibrating bridge or infer spoke tension. This experiment tests rigid-film response across quartz crystal harmonics.",
+      "hard": [
+        "Subtract baselines within each overtone and distinguish a raw frequency shift from shift divided by harmonic order.",
+        "Surface model disagreement and noisy near-zero shifts using dimensioned thresholds."
+      ],
+      "uncertainty": "Overtone consistency alone cannot establish film rigidity; fluid coupling and viscoelastic loading can bias apparent mass.",
+      "test": "Synthetic shifts proportional to harmonic number should yield identical apparent masses. Perturb one harmonic alone and recover the magnitude of its deviation.",
+      "requirements": "Calibrated mass sensitivity, matched before/after windows, at least two harmonics and documented tolerances.",
+      "value": "Shows when the harmonic observations support a common apparent loading.",
+      "keywords": [
+        "quartz crystal microbalance",
+        "Sauerbrey",
+        "dissipation monitoring",
+        "石英晶体微天平",
+        "泛音",
+        "微天平"
+      ]
+    },
+    {
+      "slug": "magnitude-tail",
+      "user": "Seismology students",
+      "action": "Sweep an earthquake magnitude cutoff and inspect the stability and sample size of the estimated Gutenberg–Richter slope.",
+      "mechanism": "Use the discrete geometric likelihood for integer-binned magnitude excess above each cutoff, estimate the b value exactly for the bin model and compare fitted and empirical tails.",
+      "io": "Magnitude-bin counts, bin width and cutoffs to fitted slope, retained event count, tail CDF discrepancy and a per-cutoff diagnostic table.",
+      "difference": "The experiment tests magnitude truncation and catalog completeness through a binned tail likelihood. No matching Richter, Gutenberg or completeness project was found.",
+      "hard": [
+        "Use an exact discrete-bin likelihood preserving ties without a continuous half-bin approximation.",
+        "Handle a degenerate zero-excess tail and declining sample sizes without inventing a completeness threshold."
+      ],
+      "uncertainty": "An apparent plateau depends on sample size, cutoff range and magnitude quantization.",
+      "test": "For counts with mean excess exactly one bin the fitted geometric ratio is one half, giving b=log10(2)/bin_width; shifting all magnitudes and cutoffs equally preserves the slope.",
+      "requirements": "Uniform bin width and nonnegative integral counts; synthetic geometric and low-magnitude-depleted fixtures.",
+      "value": "Relates missing small earthquakes to systematic distortion of the magnitude-frequency slope.",
+      "keywords": [
+        "Richter",
+        "Gutenberg",
+        "magnitude of completeness",
+        "b-value",
+        "震级完备",
+        "完备震级"
+      ]
+    }
+  ],
+  "practical": [
+    {
+      "slug": "slot-season",
+      "user": "Furniture makers fitting a floating panel into opposing frame grooves",
+      "action": "Enter shop moisture, dry and wet design limits, panel stock and measured frame dimensions to select a cut width and check a trial cut.",
+      "mechanism": "Apply species- and grain-specific USDA movement coefficients to opposite moisture extremes. Invert both dry-edge engagement and wet-bottom clearance inequalities to produce an admissible interval, then snap inward to the shop cutting increment.",
+      "io": "A JSON job with panel, frame, tolerance and moisture measurements produces an interval of acceptable cut widths, a proposed cut and per-endpoint engagement and free space in JSON and a readable shop ticket.",
+      "difference": "Segment Ring Press (20261201-f33702/P09) lays out mitred bowl segments from ring geometry. This project sizes a floating panel against two seasonal limits on fit.",
+      "hard": [
+        "Derive lower and upper constraints separately and propagate opposing worst-case frame and cut tolerances.",
+        "Round lower and upper bounds inward onto an exact cutting grid, reporting a witness when the continuous or discretized feasible set is empty."
+      ],
+      "uncertainty": "The USDA coefficient approximation is intended for 6 to 14 percent moisture content. Grain orientation, the stationary frame and centered panel are declared assumptions. A missing species coefficient is an unresolved input.",
+      "test": "Check the USDA white fir worked example (232 mm, 8 to 11 percent). Check a feasible cut independently in both weather states, a shallow groove yielding no feasible cut and a continuous interval with no valid shop increment.",
+      "requirements": [
+        "Accept measured dry/wet limits, face opening, groove depths, minimum edge engagement, bottom clearance and cutter increment in one unit.",
+        "Disclose coefficient basis, grain, assumptions, intermediate widths and margins.",
+        "Generate a worksheet for a real example and diagnostics for contradictory input."
+      ],
+      "value": "A maker can see whether a cut will stay engaged in the dry season and avoid bottoming out in the wet season before milling the board.",
+      "source": "https://www.searson.com/wood-movement-calculator",
+      "sources": [
+        "https://www.searson.com/wood-movement-calculator",
+        "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_13_fpl_gtr282.pdf"
+      ],
+      "evidence": "A working furniture maker publishes a movement calculator for furniture design. The USDA Wood Handbook supplies tabulated coefficients, applicability limits and a worked example.",
+      "keywords": [
+        "wood movement",
+        "wood shrinkage",
+        "floating panel",
+        "woodwork",
+        "timber",
+        "季节胀缩",
+        "浮动面板",
+        "木工"
+      ]
+    },
+    {
+      "slug": "yardstick-finish",
+      "user": "Volunteer dinghy-club race officers scoring mixed-class finishes",
+      "action": "Load start groups, timed finish sheets and local Portsmouth numbers, choose ordinary or average-lap scoring, and reconcile finishing order against corrected order.",
+      "mechanism": "Match each sail entry to its start group and locally supplied handicap. Derive elapsed time per boat, scale eligible entries to common lap count in average-lap mode, apply 1000/PN with exact arithmetic, and apply the announced timing precision for ties.",
+      "io": "Start times, entries with local PN values and finish observations in CSV plus a scoring policy produce a table with line order, actual laps, elapsed time, normalization, corrected time, place and reason for each excluded boat.",
+      "difference": "Wind Triangle (20261201-3bac1db6/P16) reconstructs wind vectors for crews. This program reconciles a race officer's timing sheets to publish a mixed-fleet finish order.",
+      "hard": [
+        "Resolve different start groups and disambiguate next-day timestamps while retaining the original line observation.",
+        "Distinguish nonfinishers, boats without a local handicap and repeated observations from eligible boats when deriving common laps, tied positions and elapsed time."
+      ],
+      "uncertainty": "Clubs use different average-lap and precision policies. Name the supported formula and require local PN values. Do not infer league points or optional same-PN adjustments.",
+      "test": "In an average-lap race a boat sailing three laps in 1800 seconds at PN 1000 ties a boat sailing two laps in 1320 seconds at PN 1100 (both 1800). Verify a later start, a RET with many laps, a missing PN and a finish across midnight.",
+      "requirements": [
+        "Use explicit dates or day offsets and document rounding and tie policy.",
+        "Keep the source finish and all factors visible for disputes.",
+        "Export machine-readable rows and a printable or plain-text provisional result."
+      ],
+      "value": "Officers can audit why a slower boat placed higher and identify missing or inconsistent observations before publishing the result.",
+      "source": "https://www.rya.org.uk/racing/portsmouth-yardstick",
+      "sources": [
+        "https://www.rya.org.uk/racing/portsmouth-yardstick",
+        "https://www.iossc.org.uk/rrs/manual.php"
+      ],
+      "evidence": "The RYA describes elapsed-time correction as required to score handicap races. Isle of Sheppey Sailing Club documents the common-lap formula in its results system manual.",
+      "keywords": [
+        "Portsmouth",
+        "yardstick",
+        "average lap",
+        "regatta",
+        "mixed fleet",
+        "帆船",
+        "让时",
+        "圈数折算"
+      ]
+    },
+    {
+      "slug": "reel-cuecard",
+      "user": "Cinema projectionists programming the lights and checking credit cues for a showing",
+      "action": "Read a local SMPTE CPL and an optional show start, then print a reel-by-reel cue card with composition and wall-clock times.",
+      "mechanism": "Parse namespace-qualified XML for MainPicture and MainMarkers. Derive each reel's play length from its trimmed picture asset, accumulate rational durations, and map reel-relative marker units onto the composition and source picture timeline.",
+      "io": "SMPTE 429-7 CPL XML plus a show-start timestamp produces a projection-booth cue card and JSON rows with reel identity, marker label and scope, source picture unit, reel offset and show time.",
+      "difference": "Splicemark BWF (20261201-c1d9afb7/P06) deals with broadcast WAV cues and sample positions. This tool aligns standard multi-reel digital cinema package markers with the actual show clock.",
+      "hard": [
+        "Separate the trimmed MainPicture source EntryPoint from the reel-relative MainMarkers Offset, using the appropriate edit rate for each.",
+        "Preserve marker scope and duplicate labels, validate playable ranges, and carry exact elapsed time and midnight transitions across reels."
+      ],
+      "uncertainty": "Support the documented SMPTE CPL marker profile and explicitly report unrecognized structures, ambiguous timing, and absent credit labels. Marker presence is independent of actual on-screen credits.",
+      "test": "Use a 240-frame opening reel at 24 fps with a nonzero picture EntryPoint and a second reel whose FFEC is at frame 48. Show start 23:59:53 gives cue 00:00:05 the next day. Inject duplicate scope labels, a missing Duration and an out-of-range marker.",
+      "requirements": [
+        "Treat marker scope as part of identity and keep the originating reel ID.",
+        "Read the CPL directly without requiring MXF assets, encryption keys or a cinema server.",
+        "Expose the picture duration derivation and missing or questionable markers."
+      ],
+      "value": "The projectionist can program and cross-check a credit cue without scrubbing every reel or copying cue offsets by hand.",
+      "source": "https://www.dcpomatic.com/manual/html/ch11s17.html",
+      "sources": [
+        "https://www.dcpomatic.com/manual/html/ch11s17.html",
+        "https://pub.smpte.org/latest/st429-7/st0429-7-2006.pdf",
+        "https://doc.smpte-doc.org/st429-2-private/main/",
+        "https://dcpomatic.com/forum/viewtopic.php?t=1617"
+      ],
+      "evidence": "DCP-o-matic exposes credit markers on projection cover sheets, and a projectionist in its support forum describes hunting for credits offsets when programming.",
+      "keywords": [
+        "DCP",
+        "digital cinema",
+        "SMPTE 429-7",
+        "reel marker",
+        "MainMarkers",
+        "FFEC",
+        "影院放映",
+        "组合播放列表"
+      ]
+    },
+    {
+      "slug": "poster-seams",
+      "user": "Teachers and makers printing a full-size raster stencil or classroom poster on an ordinary printer",
+      "action": "Set physical width, stock, printer margins and overlap for an image. Print numbered tiles with shared registration marks and an assembly map at actual size.",
+      "mechanism": "Map one source image into fixed physical page coordinates with a globally consistent scale. Compute a covering tile grid using printable extents and overlap, compare page orientation, and place matching trim and registration marks in every neighbouring pair.",
+      "io": "Local PNG or JPEG plus target width in millimetres, paper dimensions, margins and overlap yields a multipage actual-size PDF, numbered assembly map and tile-coordinate manifest.",
+      "difference": "SVG Viewport Lens (20261202-7e32a9/P08) inspects SVG viewport transforms. This project produces physical page tiles for assembling one full-size paper image on a small printer.",
+      "hard": [
+        "Plan a gap-free physical crop grid at nonintegral pixel boundaries without cumulatively rounding page origins.",
+        "Keep page clipping, asymmetric margins, PDF's bottom-up coordinates and matching seam marks consistent across portrait and landscape orientations."
+      ],
+      "uncertainty": "The printer driver can scale output. Include an actual-size calibration ruler and record the assumed printable area instead of reporting physical testing.",
+      "test": "Use a checkerboard with an asymmetric motif and fiducials crossing horizontal and vertical seams. Reconstruct from the crop manifest, compare all overlap coordinates, and check exact-fit, slight oversize, one-row and asymmetric-margin cases.",
+      "requirements": [
+        "Use a common offline image format and generate a valid multipage PDF.",
+        "Provide a reproducible local image example, overview map, named tiles, registration marks, and a scale ruler.",
+        "Verify the number and physical dimensions of PDF pages plus seam coverage with independent checks."
+      ],
+      "value": "A maker can reproduce an oversized stencil at the required physical scale and align sheets without redrawing or estimating the overlap.",
+      "source": "https://helpx.adobe.com/au/acrobat/desktop/print-documents/set-up-and-print-pdfs/large-documents.html",
+      "sources": [
+        "https://helpx.adobe.com/au/acrobat/desktop/print-documents/set-up-and-print-pdfs/large-documents.html"
+      ],
+      "evidence": "Adobe documents the routine poster-tiling workflow, including dividing a single oversized design across sheets, setting overlap and printing trim marks.",
+      "keywords": [
+        "poster print",
+        "tile printing",
+        "poster tiling",
+        "tiled print",
+        "cut marks",
+        "拼接打印",
+        "海报拼印",
+        "分页打印"
+      ]
+    },
+    {
+      "slug": "tank-exchange",
+      "user": "Aquarium keepers reconciling repeated partial water changes against measured nitrate concentration",
+      "action": "Replay measured changes and compare fixed weekly schedules using the user's own tank volume, replacement-water measurements and accumulation rate.",
+      "mechanism": "Conserve total dissolved mass while draining and refilling with nonzero source concentration. Compose complete cycles as affine maps, solve the steady cycle and distinguish reachable targets from asymptotic limits.",
+      "io": "Tank volume, dated events, source readings, target and periodic candidate schedules -> CSV ledger of pre/post readings, litres exchanged, residuals, and predicted peak and trough per cycle.",
+      "difference": "Adjacent water-volume accounting tools track reservoir inventory. This program reconstructs concentration after replacement and finds the fixed point of a repeated tank-care schedule.",
+      "hard": [
+        "Retain the measured source concentration, changing volumes and loading during each interval.",
+        "Detect zero-exchange, unreachable-target and asymptote cases and verify analytic limiting values against iteration."
+      ],
+      "uncertainty": "Perfect mixing and constant loading are modeled assumptions. The keeper supplies the target.",
+      "test": "A 25 percent change from 60 mg/L using 10 mg/L replacement yields 47.5 mg/L. A 5 mg/L weekly increase with 25 percent exchanges and 5 mg/L source converges to 25 before and 20 after each exchange.",
+      "requirements": [
+        "Accept input from a file and emit a reproducible ledger.",
+        "Distinguish timed samples immediately before and after an exchange.",
+        "Report feasibility and compare two schedules using identical assumptions."
+      ],
+      "value": "The keeper can budget replacement water and see how much a measured nitrate source limits the selected target.",
+      "source": "https://beananimal.com/tools/aquarium-water-change-calculator/",
+      "sources": [
+        "https://beananimal.com/tools/aquarium-water-change-calculator/",
+        "https://aquariumhq.app/learn/water-change-arithmetic"
+      ],
+      "evidence": "Aquarium keepers already use calculators to track water parameters across repeated changes; published examples include nonzero tap concentrations.",
+      "keywords": [
+        "aquarium",
+        "tank water",
+        "water changes",
+        "nitrate",
+        "换水",
+        "水族",
+        "硝酸盐"
+      ]
+    },
+    {
+      "slug": "rolag-portions",
+      "user": "Handspinners weighing a run of color-gradient fiber batches for a blending board",
+      "action": "Specify color stops, batch weights, fiber stocks and scale resolution. Print one exact weigh card per batch and review where a scale increment altered the intended gradient.",
+      "mechanism": "Interpolate intended mass fractions along authored gradient stops and solve a two-dimensional constrained integer apportionment under batch totals and material inventory caps, preserving weighable batches and minimizing deviation.",
+      "io": "Gradient and stock JSON -> ordered batch weigh cards in CSV and a report of actual composition error, remaining stock and binding constraints.",
+      "difference": "Yarn Grade (20261201-c79237b0b4/P05) evaluates color pooling during knitting. This program calculates repeatable fiber portions before the yarn is spun.",
+      "hard": [
+        "Quantize without losing row totals or collectively spending more fiber than a source bin contains.",
+        "Minimize rounding deviations jointly across batches and produce an explicit deficit when stock cannot meet the total."
+      ],
+      "uncertainty": "The weight blend approximates the authored proportions. Appearance will depend on fiber and preparation, and stock caps can force deviations.",
+      "test": "Enumerate every feasible allocation for small two-color cases to certify the objective. Include a midpoint tie, a one-tick stock deficit, a single-color gradient endpoint and reversed stops.",
+      "requirements": [
+        "Supply a fully offline multicolor example and print ordered cards suitable for use at the scale.",
+        "State and verify the integer objective and tie-breaking rule.",
+        "Report each batch total, each material total and actual deviations."
+      ],
+      "value": "The spinner can prepare all batches on the available scale without discovering a last-batch shortage caused by independent rounding.",
+      "source": "https://www.majacraft.co.nz/wp-content/uploads/2018/05/Hackles-Up_Jenny-Hart_2011.pdf",
+      "sources": [
+        "https://www.majacraft.co.nz/wp-content/uploads/2018/05/Hackles-Up_Jenny-Hart_2011.pdf",
+        "https://www.datocms-assets.com/75073/1687894888-spin_off_1997_fall.pdf"
+      ],
+      "evidence": "Majacraft's combing and blending instruction calls for weighing and planning each batch. Spin Off explains why blend amounts are traditionally measured by weight.",
+      "keywords": [
+        "handspinner",
+        "fiber blending",
+        "blending board",
+        "gradient rolag",
+        "spinning wheel",
+        "纺线",
+        "纱支",
+        "捻度",
+        "纤维混配"
+      ]
+    }
+  ],
+  "creative": [
+    {
+      "slot": "P09",
+      "slug": "cairn-drift",
+      "title": "Cairn Drift",
+      "user": "Two tabletop players or a solo endgame solver.",
+      "action": "Select a controlled stack, see its straight-line destinations, and jump onto another stack. Predict which islands will lose their last connection to an anchor.",
+      "mechanism": "A stack must travel exactly its current height along a hex axis and land occupied. Its top counter controls the resulting stack. After a jump, flood-fill occupied hexes from all stacks containing an anchor and clear disconnected components simultaneously. Pass when immobilized and score controlled heights after consecutive passes. Use original small pre-dealt scenarios inspired by DVONN.",
+      "io": "Scenario, ordered stacks and turn choices -> branching legal jumps, loss overlay, final scores and shareable move replay.",
+      "difference": "Relay Hex searches for a completed edge-to-edge path and Island After closes landing cells. Here one move changes stack height, ownership, mobility and the survival of distant components through buried anchors.",
+      "hard": [
+        "Preserve bottom-to-top counter identities through merges so buried anchors remain live.",
+        "Resolve simultaneous disconnected islands before checking passes and terminal scoring."
+      ],
+      "uncertainty": "Players may struggle to predict remote removals from board color alone.",
+      "test": "Replay a position with a buried anchor, a bridge move removing two islands, a jump over an empty intermediate hex, a forced pass and a terminal double pass. Compare score and complete stack inventories against hand-worked tables.",
+      "requirements": [
+        "Offline browser board with pointer and keyboard play",
+        "Three hand-built scenarios with distinct tactical objectives",
+        "Hot-seat play, threat preview, undo and JSON replay import/export",
+        "Written rules state setup, empty-cell jumps and scoring"
+      ],
+      "value": "A bridge move can sacrifice one's own material to isolate a taller opposing tower, creating a visible endgame reversal.",
+      "keywords": [
+        "DVONN",
+        "anchor stone",
+        "buried anchor",
+        "stack height",
+        "红锚",
+        "堆叠棋",
+        "六角连通",
+        "Relay Hex",
+        "Island After"
+      ]
+    },
+    {
+      "slot": "P10",
+      "slug": "dusk-pins",
+      "title": "Dusk Pins",
+      "user": "Stop-motion artists and viewers of a short, original moving-image work.",
+      "action": "Play a short about the last open window, scrub between shots, then press or rake a bank of pins and relight the changed frame.",
+      "mechanism": "Brush strokes raise or lower bounded pin heights. A low-angle light projects occlusion onto neighboring rows. Keyframes record height maps and light position separately so a moving shadow can reveal a second drawing from the same relief.",
+      "io": "Brush strokes, height keyframes and light cues -> deterministic shadow frames, playable short, contact-sheet PNG and editable scene file.",
+      "difference": "Carbon Rubbing accumulates graphite on a fixed relief. Transmission Relief infers printable thickness from transmitted light. The moving image here is made from editable cast shadows and changing relief in a staged sequence.",
+      "hard": [
+        "Compute occlusion from deeper neighboring pins for both left and right lighting, including self-shadow exclusion and edges.",
+        "Keep relief interpolation, stepped changes, light cues and still-frame export synchronized with the playhead."
+      ],
+      "uncertainty": "A low-density pin surface may lose window frames and the silhouettes of small characters.",
+      "test": "Use an isolated post, paired posts and a flat bed to check shadow direction, length and occlusion. Reopen the scene and compare three named frames and its exported contact sheet against independent samples.",
+      "requirements": [
+        "Three authored shots with a beginning, turn and ending",
+        "Browser player, scrubbing, pause, brush and light-angle controls",
+        "Editable scene round-trip and contact-sheet export",
+        "Distinguish pin height from luminance in an inspection view"
+      ],
+      "value": "The window can appear to close when only the lamp moves, which gives the artist two independently controllable ways to stage a transition.",
+      "keywords": [
+        "pinscreen",
+        "pin-bed animation",
+        "cast shadow",
+        "针幕",
+        "针屏",
+        "钉幕",
+        "浮雕",
+        "carbon-rubbing",
+        "transmission-relief"
+      ]
+    },
+    {
+      "slot": "P11",
+      "slug": "pillow-pricking",
+      "title": "Pillow Pricking",
+      "user": "Bobbin-lace teachers preparing a narrow practice strip.",
+      "action": "Arrange pin rows and working pairs, place cloth or half stitches, then follow one named thread from its start to the finished edge.",
+      "mechanism": "Execute cross (exchange the middle two threads) and twist (exchange the two threads within each pair) on four live bobbins. Route outgoing pairs to the next stitch in work order and anchor turns at pin coordinates. Compile the working diagram, printable pinholes and individual thread paths.",
+      "io": "Pricking coordinates, connected stitch sites and named starting pairs -> printable SVG, numbered stitch instructions, thread trace and a diagnostic for invalid pair reuse.",
+      "difference": "Knotfolio traces arbitrary Artin braid words on a single sequence of lanes. This design routes paired bobbins through a spatial graph of working sites, changes pairing at half stitches and produces an actual pricking for a lace pillow.",
+      "hard": [
+        "Maintain physical thread identities when a half stitch sends a bobbin into a different outgoing pair.",
+        "Validate pair availability and route order at turn pins without drawing impossible duplicate uses."
+      ],
+      "uncertainty": "The printed pricking and screen work order must remain readable when successive rows alternate direction.",
+      "test": "Hand-trace four distinct colors through C, T, CT and CTC. For a two-row sampler compare every exit pair, pin coordinates and work order; reject a fork consuming one live pair twice.",
+      "requirements": [
+        "Editable self-contained practice sampler",
+        "Color-isolated trace with step forward/back",
+        "Original-scale printable SVG with scale bar and numbered pins",
+        "Save/reopen pattern and report the first invalid site"
+      ],
+      "value": "A teacher can identify exactly where two colored threads change partners and hand a student a matching physical pin pattern.",
+      "keywords": [
+        "bobbin lace",
+        "pricking",
+        "half stitch",
+        "cloth stitch",
+        "cross twist",
+        "棒槌花边",
+        "梭棒",
+        "Knotfolio"
+      ]
+    },
+    {
+      "slot": "P12",
+      "slug": "custos-desk",
+      "title": "Custos Desk",
+      "user": "Singers and music teachers preparing a short monophonic chant reading exercise.",
+      "action": "Syllabify a text, attach pitched groups, resize the print line and move a clef while following the same pitches by ear.",
+      "mechanism": "Store diatonic pitches independently of clef position, shape single notes and two-note ascending/descending neumes, align each group with its text syllable, and wrap only at permitted boundaries. The custos at each line end anticipates the next sounding pitch using the outgoing line's clef.",
+      "io": "Syllables, note groups, C/F clefs and page width -> reflowable four-line square-note score, sung-pitch rehearsal playback, printable SVG and editable score.",
+      "difference": "Pleat Score optimizes physical concertina fingering and Bell Orbit generates pitched counterpoint. The editorial task here is syllable-bound neume grouping, clef-aware reflow and a correct next-line pitch guide.",
+      "hard": [
+        "Calculate pitch placement across C/F clef changes and derive each custos correctly when the next line changes clef.",
+        "Allocate space for long syllables and grouped notes while preserving permitted line breaks and synchronizing playback highlighting."
+      ],
+      "uncertainty": "Very narrow pages can leave no room for an indivisible group plus the custos.",
+      "test": "Compare a hand-transcribed two-line exercise in two clefs against a fixed pitch list and expected staff positions. Reflow at three widths, inspect each custos and assert identical playback pitch order; flag an unfit group explicitly.",
+      "requirements": [
+        "Browser editor with an original syllabified chant and accessible pitch-event list",
+        "Punctum, ascending pair, descending pair and multi-group syllables",
+        "C/F clef support, explicit line overrides and width-sensitive layout",
+        "Print-quality SVG and round-trip score JSON"
+      ],
+      "value": "Teachers can make large-print and compact copies while preserving the melody and the guide singers use to enter the next line.",
+      "keywords": [
+        "custos",
+        "neume",
+        "clef",
+        "melisma",
+        "plainchant",
+        "纽姆",
+        "方块谱",
+        "圣咏",
+        "Pleat Score",
+        "Bell Orbit"
+      ]
+    },
+    {
+      "slot": "reserve",
+      "slug": "quotation-transfer",
+      "title": "Quotation Transfer",
+      "user": "A puzzle editor preparing an original double-crostic for solvers.",
+      "action": "Pair an original quotation with clue answers, pin selected letter transfers and test-solve either side before printing.",
+      "mechanism": "Assign every answer-letter occurrence bijectively to an equal quotation letter, preserve locked pairings and distribute repeated letters across clue words. Answer initials reveal the byline. Solver edits propagate bidirectionally through numbered one-to-one links.",
+      "io": "Original quote, answer list, clues, byline and pins -> puzzle sheet, clue sheet, conflict witnesses and separate solution sheet.",
+      "difference": "Cross Slot constrains words at geometric crossword intersections. Double-crostics need exact occurrence inventory and a reversible transfer across different orderings of the whole text.",
+      "hard": [
+        "Detect and localize inventory shortages, incompatible pins and pins claiming the same occurrence.",
+        "Keep repeated letters distinct and honor locks when an answer bank is rearranged."
+      ],
+      "uncertainty": "A legal mapping can still give a poor solving experience if a clue reveals a contiguous stretch of quotation.",
+      "test": "Use a hand-made printable miniature with repeated letters, edit through both sheets, then introduce one extra letter and two incompatible pins. Validate the byline and reconstruct the complete quotation independently.",
+      "requirements": [
+        "Original example with authored clues",
+        "Explain every unassigned or conflicting occurrence",
+        "Solver mode with keyed propagation and erase",
+        "Print puzzle and key separately and reopen the source file"
+      ],
+      "value": "Editors can change the clue order without manually renumbering dozens of letter transfers.",
+      "keywords": [
+        "double-crostic",
+        "acrostic puzzle",
+        "quotation puzzle",
+        "letter inventory",
+        "引文填字",
+        "双重藏头",
+        "Cross Slot"
+      ]
+    }
+  ],
+  "systems": [
+    {
+      "slot": "P13",
+      "slug": "resumption-room",
+      "user": "A programming-languages instructor teaching algebraic effects and handlers.",
+      "action": "Write a small expression with nested handlers, perform an operation and inspect what each invocation of its resumption computes.",
+      "mechanism": "A call-by-value expression machine captures explicit evaluation frames up to the nearest matching handler. Immutable captured frames can be reinstated several times under the original deep handler. Operation bodies run outside that handler. Each event records the source node and matching handler.",
+      "io": "A local JSON expression tree with integers, addition, variables, let, perform, handle and resume goes in. The CLI emits a result or source-located runtime error plus ordered capture and resume events.",
+      "difference": "Binder Trace (20261201-60acf055-P13) reduces lambda terms through de Bruijn substitution. Thunk Ledger (20261201-fd6c785e3e-P11) models shared lazy forcing. This machine captures delimited control, reinstalls handlers and supports independent repeated invocation.",
+      "hard": [
+        "Implement correct forwarding through handlers that do not recognize the operation while retaining their return clauses inside the captured segment.",
+        "Keep lexical bindings and the resumption caller's continuation separate so repeated resumes never consume one another's saved state."
+      ],
+      "uncertainty": "A fixture with an intervening unmatched handler and an outer matching handler will reveal whether return transformations are reinstated at the correct boundary.",
+      "test": "Use independent hand reductions for a two-resume choice, a discarded continuation, nested shadowing and a forwarded operation with a nonidentity return clause. Check pure expressions against a separate direct evaluator. Verify an unhandled operation's location.",
+      "requirements": [
+        "Runnable offline with source fixtures, human-readable and JSON traces, and an explicit step budget.",
+        "Document deep handler return and clause-body scope; demonstrate zero, one and two resumes and one failure."
+      ],
+      "value": "Shows exactly where an expression resumes and why invoking the same suspended calculation twice can produce two answers.",
+      "keywords": [
+        "algebraic effect",
+        "deep handler",
+        "resumption",
+        "continuation",
+        "代数效应",
+        "续延",
+        "抽象机",
+        "惰性求值",
+        "de Bruijn"
+      ]
+    },
+    {
+      "slot": "P14",
+      "slug": "zone-reclaimer",
+      "user": "A storage engineer choosing spare-zone capacity for an append-only block appliance.",
+      "action": "Replay block overwrites and trims, select a victim zone, then inspect which live sectors must be copied before resetting it.",
+      "mechanism": "Logical blocks map to physical append slots. Zones move among empty, open, closed and full states with monotonically advancing write pointers. A cleaning operation first reserves capacity outside the victim, copies only still-current sectors, switches their mappings and resets the victim. Readback and counter deltas expose wasted writes.",
+      "io": "A JSON geometry and trace of writes, reads, trims, closes and cleans produce read values, write pointers, state transitions, migration counts, write amplification and structured failed-operation evidence.",
+      "difference": "Ordered-layer experiments (20261201-891262b57f-P15, 20261201-f032a235-P03) merge key-sorted files. Sparse Image Map (20261201-423832b170-P08) interprets static image chunks. This simulation obeys physical zone append locations, open-zone limits and whole-zone destructive reset.",
+      "hard": [
+        "Respect an open-zone budget and exclude the victim from the set of potential destinations even when it has unused space.",
+        "Preserve every live mapping and keep failed cleans atomic when a victim has more live sectors than all usable destination capacity."
+      ],
+      "uncertainty": "Increasing free raw slots can still leave a clean blocked by zone state. Explicitly define opening and closing policy and exhibit the first blocking resource.",
+      "test": "Compare all logical reads after each operation with a plain dictionary on seeded traces. Demonstrate an exact-fit clean with two live migrations, a zero-copy reset, a failed clean with byte-for-byte identical state and a forced open-limit failure.",
+      "requirements": [
+        "Define simulated operations, write amplification numerator and denominator, and the zero-host-write case.",
+        "Ship an offline CLI, a diverging workload and replayable snapshots showing mapping, zone state and validity of each physical slot."
+      ],
+      "value": "Quantifies how invalidated blocks, spare zones and reclamation choices affect physical writes and the success of future appends.",
+      "keywords": [
+        "zoned block",
+        "zone append",
+        "zone reset",
+        "SMR",
+        "写放大",
+        "块映射",
+        "叠瓦",
+        "压实",
+        "顺序写",
+        "扇区"
+      ]
+    },
+    {
+      "slot": "P15",
+      "slug": "annulus-witness",
+      "user": "A dimensional metrology engineer reviewing a sparse circular cross-section scan.",
+      "action": "Supply planar probe hits, a permitted center box and a tolerance. Read the thinnest annulus certified within that box and the point IDs defining its radii.",
+      "mechanism": "Minimize the difference between the greatest and least sample-to-center distance. A rectangle branch-and-bound solver combines interval minimum and maximum distance bounds with a feasible center's annular width. It tracks a global lower bound and returns the verified objective gap on convergence or budget exhaustion.",
+      "io": "A CSV of labeled x,y hits and a rectangular center domain produce best center, inner and outer touching samples, radii, width bounds, termination reason and optional plotted circles.",
+      "difference": "Arc Design (20261201-3bac1db6-P01) compares point sampling designs for precision of a fixed fitted radius. Annulus Witness accepts one fixed scan and certifies a minimum radial spread over a bounded region of possible centers.",
+      "hard": [
+        "Retain a valid global lower bound across subdivision, pruning and iteration-limit exit, including coincident points and tied active samples.",
+        "Use outward conservative arithmetic or a documented error allowance, and show how a constrained center domain can move the optimum to a boundary."
+      ],
+      "uncertainty": "Sparse contacts can admit several equally good centers. Report an objective interval and one feasible center without claiming uniqueness or certifying unsampled portions of the part.",
+      "test": "Use a centered symmetric scan with analytical zero width, a singleton center box with independently computed nonzero width, and a single-axis paired-radius scan whose optimal width is nonzero on a degenerate horizontal center box. Cross-check bounds on randomized boxes against an independent fine-grid sweep and verify translation invariance.",
+      "requirements": [
+        "Local CLI accepts custom probe coordinates and a nonnegative stop tolerance. Budget exhaustion must produce a valid remaining gap.",
+        "Ship annotated fixtures with units and a renderer or CSV audit of the radii and active contacts. Document that the certificate applies only to the chosen box and sample."
+      ],
+      "value": "Lets a reviewer distinguish measured roundness variation from uncertainty remaining in the numerical search.",
+      "keywords": [
+        "roundness",
+        "minimum zone",
+        "annulus",
+        "圆度",
+        "同心圆",
+        "圆拟合",
+        "拟合圆",
+        "三坐标",
+        "坐标测量"
+      ]
+    },
+    {
+      "slot": "P16",
+      "slug": "register-retimer",
+      "user": "A digital design student balancing a small synchronous feedback network.",
+      "action": "Enter operation delays and register counts, request a target clock period and inspect a legal register reassignment or a cycle of contradictory constraints.",
+      "mechanism": "For each ordered vertex pair compute the least register count W along any path and the greatest delay D among paths attaining W. Translate requested timing and nonnegative edge-register requirements into integer difference constraints. Bellman-Ford potentials yield retimed edge counts, while a negative constraint cycle explains infeasibility.",
+      "io": "JSON edge list with nonnegative register counts, positive vertex delays and target period returns potentials, before/after edge registers, recomputed combinational critical paths, or a negative-cycle witness linked to the original timing requirements.",
+      "difference": "Issue Clock (20261201-fadabdc2-P03) schedules issued operations using latencies. Rate Rehearsal (20261202-a83f6b-P14) solves actor rates and token scheduling. This tool moves registers across vertices while preserving the number on every directed cycle.",
+      "hard": [
+        "Derive path delay without double-counting shared endpoint delays, handle unreachable pairs and detect illegal zero-register cycles.",
+        "Preserve parallel-edge identities and recover a checkable negative cycle when a target violates timing despite individually legal edge counts."
+      ],
+      "uncertainty": "Several retimings can satisfy a target. Evaluate the register assignment and attained clock period directly instead of comparing potentials to a single golden assignment.",
+      "test": "Independently enumerate bounded integer retimings of small strongly connected graphs, setting a reference potential to zero and using directed path register sums as safe bounds. Compare target feasibility, recompute critical delay on the zero-register-edge DAG, sum each negative-cycle witness and verify cycle-register preservation.",
+      "requirements": [
+        "Deliver an offline CLI, valid and impossible target fixtures and a malformed zero-register cycle fixture.",
+        "Document the vertex-delay convention and how fixed external timing or reset initialization falls outside this closed-network model."
+      ],
+      "value": "Explains when moving existing pipeline boundaries changes an achievable clock period and provides a concrete obstruction when it cannot.",
+      "keywords": [
+        "retiming",
+        "register movement",
+        "重定时",
+        "寄存器迁移",
+        "零寄存器",
+        "关键路径",
+        "时序约束",
+        "同步数据流",
+        "时钟周期"
+      ]
+    },
+    {
+      "slot": "reserve",
+      "slug": "gray-cavity",
+      "user": "A heat-transfer instructor evaluating reflective walls in a closed diffuse-gray enclosure.",
+      "action": "Enter surface areas, emissivities, temperatures and view factors; compare individual net heat rates and inspect inter-reflection contributions.",
+      "mechanism": "Validate enclosure closure and area-weighted reciprocity, form the gray-surface radiosity linear system and solve for outgoing radiosities. Recompute incoming irradiation from the view-factor matrix and assemble a signed, pairwise antisymmetric heat exchange table.",
+      "io": "A JSON enclosure model yields per-surface radiosity, irradiation, net heat rate, pairwise wattage, closure and energy residuals, or a specific input error.",
+      "difference": "20261202-a9f31e-P01 studies transient Stefan-Boltzmann cooling and fixed linearization error. This tool solves a simultaneous steady enclosure equilibrium with reflected radiation and pairwise energy exchange.",
+      "hard": [
+        "Validate area-weighted reciprocity for unequal-area surfaces and permit physical self-view where the matrix specifies it.",
+        "Detect disconnected perfectly reflecting components where the absolute radiosity is undetermined without inventing an emitting boundary."
+      ],
+      "uncertainty": "Very low emissivity can make the linear system ill-conditioned. Report the balance residual alongside the solution and exercise a nearly reflecting case against its two-plate analytical result.",
+      "test": "Verify the gray parallel-plate formula, equal-temperature enclosure, black-surface exchange, and a perfectly reflecting disconnected component. Independently check pairwise antisymmetry and total power conservation.",
+      "requirements": [
+        "Ship an offline CLI, unequal-area coupled case and native-unit definitions for K, m², W/m² and W.",
+        "Return clear diagnostics for missing closure, mismatched reciprocity, unphysical values and indeterminate components."
+      ],
+      "value": "Exposes how a reflecting wall redistributes heat between surfaces in an enclosure.",
+      "keywords": [
+        "radiosity",
+        "view factor",
+        "辐射度",
+        "角系数",
+        "视角系数",
+        "辐射换热",
+        "封闭腔",
+        "Stefan-Boltzmann"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-7cefd08fc5-P15",
+  "slot": "P15",
+  "batch_id": "20261202-7cefd08fc5",
+  "title": "圆度见证",
+  "category": "F",
+  "status": "已登记",
+  "version": "selection",
+  "core_mechanism": "Minimize the difference between the greatest and least sample-to-center distance. A rectangle branch-and-bound solver combines interval minimum and maximum distance bounds with a feasible center's annular width. It tracks a global lower bound and returns the verified objective gap on convergence or budget exhaustion.",
+  "owner": "/root/p15",
+  "project_path": "annulus-witness--7cefd08fc5--p15",
+  "keywords": [
+    "annulus-witness"
+  ],
+  "review_status": "未审"
+}
