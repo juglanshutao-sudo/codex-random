@@ -1,0 +1,37 @@
+Fluent Ripples | 6 changed field(s)
+old: 3 FTL, 10 fields, 6 refs
+new: 3 FTL, 10 fields, 6 refs
+
+removed -legacy
+  old value @ terms.ftl:4:11 "Account"
+  old | 1 public field(s)
+    summary @ dialog.ftl:3:1 --[value @ dialog.ftl:3:33]--> account --[value @ menu.ftl:7:13]--> -legacy
+
+added -member
+  new value @ terms.ftl:3:11 "Member"
+  new | 1 public field(s)
+    summary @ dialog.ftl:3:1 --[value @ dialog.ftl:3:33]--> account --[value @ menu.ftl:7:13]--> -member
+
+modified -product
+  old value @ terms.ftl:2:12 "Harbor"
+  new value @ terms.ftl:1:12 "Lighthouse"
+  old | 1 public field(s)
+    summary @ dialog.ftl:3:1 --[value @ dialog.ftl:3:13]--> welcome.title --[value @ dialog.ftl:2:16]--> navigation.label --[value/s1[no] @ menu.ftl:4:22]--> -product
+  new | 1 public field(s)
+    summary @ dialog.ftl:3:1 --[value @ dialog.ftl:3:13]--> welcome.title --[value @ dialog.ftl:2:16]--> navigation.label --[value/s1[no] @ menu.ftl:4:22]--> -product
+
+modified account
+  old value @ menu.ftl:7:11 "{ -legacy }"
+  new value @ menu.ftl:7:11 "{ -member }"
+  old | 1 public field(s)
+    summary @ dialog.ftl:3:1 --[value @ dialog.ftl:3:33]--> account
+  new | 1 public field(s)
+    summary @ dialog.ftl:3:1 --[value @ dialog.ftl:3:33]--> account
+
+modified navigation.label
+  old value/s1[yes] @ menu.ftl:3:15 "Home"
+  new value/s1[yes] @ menu.ftl:3:15 "Start"
+  old | 1 public field(s)
+    summary @ dialog.ftl:3:1 --[value @ dialog.ftl:3:13]--> welcome.title --[value @ dialog.ftl:2:16]--> navigation.label
+  new | 1 public field(s)
+    summary @ dialog.ftl:3:1 --[value @ dialog.ftl:3:13]--> welcome.title --[value @ dialog.ftl:2:16]--> navigation.label

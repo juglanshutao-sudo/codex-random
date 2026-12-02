@@ -1,0 +1,448 @@
+{
+  "sha256": "26a1101581545398cfa82efd628fbca95385ab7b1ca1bdd1ef303513027d3732",
+  "report": {
+    "format": "fluent-ripples/1",
+    "changes": {
+      "-legacy": {
+        "kind": "removed",
+        "scopes": [
+          {
+            "scope": "value",
+            "old": {
+              "fingerprint": "6e81568543c99e3ada1ef43a0c1cda7ebc08ad4efd41d0f0d4a9411f5bc2f787",
+              "site": {
+                "file": "terms.ftl",
+                "line": 4,
+                "column": 11
+              },
+              "excerpt": "Account"
+            },
+            "new": null
+          }
+        ]
+      },
+      "-member": {
+        "kind": "added",
+        "scopes": [
+          {
+            "scope": "value",
+            "old": null,
+            "new": {
+              "fingerprint": "18a990d581579a87c5dd969c5ab60807bf5538ae36295cd6ac01118826a6cbed",
+              "site": {
+                "file": "terms.ftl",
+                "line": 3,
+                "column": 11
+              },
+              "excerpt": "Member"
+            }
+          }
+        ]
+      },
+      "-product": {
+        "kind": "modified",
+        "scopes": [
+          {
+            "scope": "value",
+            "old": {
+              "fingerprint": "58559a1a8f1de5f532c6a3ace87fef2b27fbf24fbf1ddd872bb468437905aeb5",
+              "site": {
+                "file": "terms.ftl",
+                "line": 2,
+                "column": 12
+              },
+              "excerpt": "Harbor"
+            },
+            "new": {
+              "fingerprint": "7e454ef3978ced016974e11dbc83a190632e545000d95945d8fbb7dc82b5c8b3",
+              "site": {
+                "file": "terms.ftl",
+                "line": 1,
+                "column": 12
+              },
+              "excerpt": "Lighthouse"
+            }
+          }
+        ]
+      },
+      "-product.category": {
+        "kind": "modified",
+        "scopes": [
+          {
+            "scope": "value",
+            "old": {
+              "fingerprint": "5ac445eb0c6654fd4b5fcb207b6ad7713931f8561d05e91ab960bfd77dad652c",
+              "site": {
+                "file": "terms.ftl",
+                "line": 3,
+                "column": 17
+              },
+              "excerpt": "service"
+            },
+            "new": {
+              "fingerprint": "9127d6e031654775eaff12467e487a5725f605ed5fa5f44c93fff72e6b4596ea",
+              "site": {
+                "file": "terms.ftl",
+                "line": 2,
+                "column": 17
+              },
+              "excerpt": "platform"
+            }
+          }
+        ]
+      },
+      "account": {
+        "kind": "modified",
+        "scopes": [
+          {
+            "scope": "value",
+            "old": {
+              "fingerprint": "41c3b32420bd6e73523c86ceff0cbf7b5ef279bd08507695512f06b417569e3a",
+              "site": {
+                "file": "menu.ftl",
+                "line": 7,
+                "column": 11
+              },
+              "excerpt": "{ -legacy }"
+            },
+            "new": {
+              "fingerprint": "da9b54f79e1957d0c49a06813ddcfb0f62ca21d44a7fea43e914c88726784456",
+              "site": {
+                "file": "menu.ftl",
+                "line": 7,
+                "column": 11
+              },
+              "excerpt": "{ -member }"
+            }
+          }
+        ]
+      },
+      "navigation.label": {
+        "kind": "modified",
+        "scopes": [
+          {
+            "scope": "value/s1[yes]",
+            "old": {
+              "fingerprint": "c7d3784230e5463329e44a588a1695ecea32e21bb972241ef95d520b1d7716f0",
+              "site": {
+                "file": "menu.ftl",
+                "line": 3,
+                "column": 15
+              },
+              "excerpt": "Home"
+            },
+            "new": {
+              "fingerprint": "4e10bb9a46cfcb78577ce5dd4454622bed2e2be8f842abe2e2d64d246fb4de75",
+              "site": {
+                "file": "menu.ftl",
+                "line": 3,
+                "column": 15
+              },
+              "excerpt": "Start"
+            }
+          }
+        ]
+      }
+    },
+    "graphs": {
+      "old": {
+        "files": [
+          "dialog.ftl",
+          "menu.ftl",
+          "terms.ftl"
+        ],
+        "definitions": {
+          "welcome": {
+            "file": "dialog.ftl",
+            "line": 1,
+            "column": 1
+          },
+          "welcome.title": {
+            "file": "dialog.ftl",
+            "line": 2,
+            "column": 6
+          },
+          "summary": {
+            "file": "dialog.ftl",
+            "line": 3,
+            "column": 1
+          },
+          "navigation.label": {
+            "file": "menu.ftl",
+            "line": 2,
+            "column": 6
+          },
+          "navigation.accesskey": {
+            "file": "menu.ftl",
+            "line": 6,
+            "column": 6
+          },
+          "account": {
+            "file": "menu.ftl",
+            "line": 7,
+            "column": 1
+          },
+          "category": {
+            "file": "menu.ftl",
+            "line": 8,
+            "column": 1
+          },
+          "-product": {
+            "file": "terms.ftl",
+            "line": 2,
+            "column": 2
+          },
+          "-product.category": {
+            "file": "terms.ftl",
+            "line": 3,
+            "column": 6
+          },
+          "-legacy": {
+            "file": "terms.ftl",
+            "line": 4,
+            "column": 2
+          }
+        },
+        "edges": [
+          {
+            "from": "account",
+            "to": "-legacy",
+            "scope": "value",
+            "site": {
+              "file": "menu.ftl",
+              "line": 7,
+              "column": 13
+            }
+          },
+          {
+            "from": "category",
+            "to": "-product.category",
+            "scope": "value",
+            "site": {
+              "file": "menu.ftl",
+              "line": 8,
+              "column": 14
+            }
+          },
+          {
+            "from": "navigation.label",
+            "to": "-product",
+            "scope": "value/s1[no]",
+            "site": {
+              "file": "menu.ftl",
+              "line": 4,
+              "column": 22
+            }
+          },
+          {
+            "from": "summary",
+            "to": "account",
+            "scope": "value",
+            "site": {
+              "file": "dialog.ftl",
+              "line": 3,
+              "column": 33
+            }
+          },
+          {
+            "from": "summary",
+            "to": "welcome.title",
+            "scope": "value",
+            "site": {
+              "file": "dialog.ftl",
+              "line": 3,
+              "column": 13
+            }
+          },
+          {
+            "from": "welcome.title",
+            "to": "navigation.label",
+            "scope": "value",
+            "site": {
+              "file": "dialog.ftl",
+              "line": 2,
+              "column": 16
+            }
+          }
+        ],
+        "unresolved": []
+      },
+      "new": {
+        "files": [
+          "dialog.ftl",
+          "menu.ftl",
+          "terms.ftl"
+        ],
+        "definitions": {
+          "welcome": {
+            "file": "dialog.ftl",
+            "line": 1,
+            "column": 1
+          },
+          "welcome.title": {
+            "file": "dialog.ftl",
+            "line": 2,
+            "column": 6
+          },
+          "summary": {
+            "file": "dialog.ftl",
+            "line": 3,
+            "column": 1
+          },
+          "navigation.label": {
+            "file": "menu.ftl",
+            "line": 2,
+            "column": 6
+          },
+          "navigation.accesskey": {
+            "file": "menu.ftl",
+            "line": 6,
+            "column": 6
+          },
+          "account": {
+            "file": "menu.ftl",
+            "line": 7,
+            "column": 1
+          },
+          "category": {
+            "file": "menu.ftl",
+            "line": 8,
+            "column": 1
+          },
+          "-product": {
+            "file": "terms.ftl",
+            "line": 1,
+            "column": 2
+          },
+          "-product.category": {
+            "file": "terms.ftl",
+            "line": 2,
+            "column": 6
+          },
+          "-member": {
+            "file": "terms.ftl",
+            "line": 3,
+            "column": 2
+          }
+        },
+        "edges": [
+          {
+            "from": "account",
+            "to": "-member",
+            "scope": "value",
+            "site": {
+              "file": "menu.ftl",
+              "line": 7,
+              "column": 13
+            }
+          },
+          {
+            "from": "category",
+            "to": "-product.category",
+            "scope": "value",
+            "site": {
+              "file": "menu.ftl",
+              "line": 8,
+              "column": 14
+            }
+          },
+          {
+            "from": "navigation.label",
+            "to": "-product",
+            "scope": "value/s1[no]",
+            "site": {
+              "file": "menu.ftl",
+              "line": 4,
+              "column": 22
+            }
+          },
+          {
+            "from": "summary",
+            "to": "account",
+            "scope": "value",
+            "site": {
+              "file": "dialog.ftl",
+              "line": 3,
+              "column": 33
+            }
+          },
+          {
+            "from": "summary",
+            "to": "welcome.title",
+            "scope": "value",
+            "site": {
+              "file": "dialog.ftl",
+              "line": 3,
+              "column": 13
+            }
+          },
+          {
+            "from": "welcome.title",
+            "to": "navigation.label",
+            "scope": "value",
+            "site": {
+              "file": "dialog.ftl",
+              "line": 2,
+              "column": 16
+            }
+          }
+        ],
+        "unresolved": []
+      }
+    },
+    "routes": {
+      "old": {
+        "-legacy": {
+          "-legacy": null,
+          "account": 0,
+          "summary": 3
+        },
+        "-product": {
+          "-product": null,
+          "navigation.label": 2,
+          "welcome.title": 5,
+          "summary": 4
+        },
+        "-product.category": {
+          "-product.category": null,
+          "category": 1
+        },
+        "account": {
+          "account": null,
+          "summary": 3
+        },
+        "navigation.label": {
+          "navigation.label": null,
+          "welcome.title": 5,
+          "summary": 4
+        }
+      },
+      "new": {
+        "-member": {
+          "-member": null,
+          "account": 0,
+          "summary": 3
+        },
+        "-product": {
+          "-product": null,
+          "navigation.label": 2,
+          "welcome.title": 5,
+          "summary": 4
+        },
+        "-product.category": {
+          "-product.category": null,
+          "category": 1
+        },
+        "account": {
+          "account": null,
+          "summary": 3
+        },
+        "navigation.label": {
+          "navigation.label": null,
+          "welcome.title": 5,
+          "summary": 4
+        }
+      }
+    }
+  }
+}
