@@ -9,7 +9,7 @@
   "project_path": "token-seam--8e47ad13--p04",
   "inputs_outputs": "token序列→脚本、重放、时间内存数据",
   "owner": "/root/p04",
-  "status": "V3复验中",
+  "status": "已完成",
   "claim_sequence": 965,
   "exploratory": true,
   "version": "78110037e8348e228f248fd796ce253cb95a2097",
@@ -21,5 +21,13 @@
     "reviews/research_l.md",
     "reviews/research_m.md",
     "reviews/research_r.md"
+  ],
+  "main_user_action": "从两份词序列生成最优编辑脚本，再重放修订",
+  "technical_form": "Python 对齐命令行与性能实验",
+  "keywords": [
+    "序列对齐",
+    "Hirschberg",
+    "编辑距离",
+    "峰值内存"
   ]
 }

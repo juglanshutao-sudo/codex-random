@@ -15,3 +15,10 @@ Reviewer p10 supplied a valid two-sample module whose PCM bytes spell ADPCM only
 ## V3 · Trace explicit instrument references back to each cell
 
 Added a slot inspection mode with the four original bytes, file offset, row, channel, order positions, period and effect fields for each occurrence. Repeated orders point back to one physical cell. The decoded upstream test fixture's slot-1 ledger is frozen and reconstructed through the CLI in verify.sh. Inherited instruments and playback control flow are beyond this static ledger.
+
+
+### Attribution and original-author cross-check · 2026-12-02
+
+`/root/p08` authored V0/V1. `/root` implemented V2/V3 after `/root/p10` supplied the counterexample. The [independent retest](reviews/p10.md) covers the corrected program SHA-256 `172a43ca137fbf44fda6f202095c5f31c9a8644f879e18b0ebcfb365bbb92694`.
+
+On the pinned Nebulos source, `/root/p08` compared `python3 paula_map.py /tmp/nebulos.mod --slot 7` against a second parser, the local libopenmpt.so.0 C API. Iterating its 58 patterns × 64 rows × 4 channels and selecting `openmpt_module_get_pattern_row_channel_command(..., 1) == 7` returned exactly the same 115 (pattern, row, channel) positions. Enumerating all 96 orders with `openmpt_module_get_order_pattern` reproduced every occurrence’s order list, totalling 339 entries. All 115 reported hex strings matched four bytes read at their reported file offsets. The first was `00f07000` at 6240 (pattern 5, row 2, channel 2); the last was `02807000` at 46056 (pattern 43, row 58, channel 4). Project verification also passed all eight tests plus CLI snapshots. This is an additional author check.

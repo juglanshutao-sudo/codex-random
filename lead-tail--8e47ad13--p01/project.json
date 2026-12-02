@@ -9,7 +9,7 @@
   "project_path": "lead-tail--8e47ad13--p01",
   "inputs_outputs": "需求及交期概率表→服务水平曲线、精确分位数、反例",
   "owner": "/root/p01",
-  "status": "V3复验中",
+  "status": "已完成",
   "claim_sequence": 962,
   "exploratory": true,
   "version": "4ee5e5a4a503a0bfdb2bf7af403cb8d95c2e3838",
@@ -21,5 +21,13 @@
     "reviews/research_l.md",
     "reviews/research_m.md",
     "reviews/research_r.md"
+  ],
+  "main_user_action": "修改交期和需求分布，比较服务曲线与库存分位数",
+  "technical_form": "Python 精确有理数实验与 CSV",
+  "keywords": [
+    "库存",
+    "交期",
+    "服务水平",
+    "矩约束"
   ]
 }

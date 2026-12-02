@@ -26,7 +26,17 @@ python3 vault.py solve 03 --capacity 2
 
 第一条产生 JSON。第二条显示 9 手的占位变化；第三条返回状态码 2 和无解原因。可手写 JSON，如 `{"level":"01","capacity":3,"moves":["+A","+B","+C","-A","+D"]}`，保存后同样能回放。附[四份逐手证书](proofs)用于复查。
 
-`python3 build.py` 从 web/ 与关卡源重建 HTML、解证。可选发布工具 `python3 render.py` 需要 Python Playwright、可执行的 Chromium 和中文字体（本次用 Noto CJK）。它在本机回环地址加载页面，操作四个关卡，验证重开、撤回与键盘完成后生成 PDF、桌面与窄屏实图。主流程验证用 Linux / Python 3.12；本次已检查 PDF 栅格成像，实体打印手感未实测。参见[桌面](evidence/desktop.png)、[手机](evidence/mobile.png)、[纸页](evidence/print.png)与[阶段记录](STAGES.md)。
+`python3 build.py` 从 web/ 与关卡源重建 HTML、解证。可选发布工具 `python3 render.py` 需要 Python Playwright、可执行的 Chromium 和中文字体（实测 Playwright 1.62.0、Chromium 156.0.8078.79、Noto CJK）。它在本机回环地址加载页面，操作四个关卡，验证重开、撤回与键盘完成后生成 PDF、桌面与窄屏实图。主流程验证用 Linux / Python 3.12；本次已检查 PDF 栅格成像，实体打印手感未实测。参见[桌面](evidence/desktop.png)、[手机](evidence/mobile.png)、[纸页](evidence/print.png)与[阶段记录](STAGES.md)。
+
+## 偏离最短路线时
+
+屏上点「问下一手」，会告诉你当前占位的一种最短续走以及剩余手数。纸上可以将已走手记输入求解器，例如：
+
+```sh
+python3 vault.py coach 04 '+A +B +C -A'
+```
+
+此时只剩 B、C 在图上，已走 4 手，建议重新放 A。从当前局面到终点至少再走 15 手，这条路线总长至少 19，比从空图的最短解多 2 手。生成器先枚举从空局可达的状态，再从全部胜局沿反向边广搜，为四关共 105 个状态建立提示表。测试从每个状态重新做正向搜索核对剩余手数，并验证提示能让距离减少一手。
 
 ## 参照与创作
 
@@ -34,4 +44,4 @@ python3 vault.py solve 03 --capacity 2
 - 查阅 Simon Tatham 谜题手册的存取、撤回和打印行为，并据此制作同一关卡的屏幕与纸面版本。这里提供四幅手编图，未实现其随机题库。[手册第 2 章](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/common.html)
 - 查阅 Graphviz dot 的分层与减交叉边布局说明。四图手工安排节点和弧线，以纸面可跟线为审查对象，范围限于内置关卡。[布局说明](https://graphviz.org/docs/layouts/dot/)
 
-本项以体验和数学学习立项。/root/p09 自行设计四张关卡、规则呈现、源码和图形；参考资料仅作查阅，未复制论文图版或第三方程序。本次采用 Codex Designer 设计方法，Chromium 打印使用系统字体并嵌入字形子集（Noto CJK 为 SIL OFL 1.1）。三份参考均为查阅文档，本项目的运行操作另有上述证据。代码与原创图文按 [MIT](LICENSE) 提供。
+本项以体验和数学学习立项。/root/p09 自行设计四张关卡、规则呈现、源码和图形；参考资料仅作查阅，未复制论文图版或第三方程序。本次采用 Codex Designer 设计方法，Chromium 打印使用系统字体并嵌入字形子集（见[嵌入字体许可](FONT-NOTICES.txt)）。三份参考均为查阅文档，本项目的运行操作另有上述证据。代码与原创图文按 [MIT](LICENSE) 提供。

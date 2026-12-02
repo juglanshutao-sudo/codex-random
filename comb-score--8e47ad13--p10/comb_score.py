@@ -27,6 +27,7 @@ class Voice:
     decay: float
     pan: float
     level: float
+    pickup: float | None = None
 
 
 @dataclass
@@ -90,13 +91,15 @@ def parse(source):
                 else:
                     score.seed = int(args[0])
             elif key == "voice":
-                if len(args) != 6:
-                    raise ValueError("voice NAME PICK DAMP T60 PAN LEVEL")
+                if len(args) not in (6, 7):
+                    raise ValueError("voice NAME PICK DAMP T60 PAN LEVEL [PICKUP]")
                 name, *settings = args
                 if not re.fullmatch(r"[a-z][a-z0-9_-]{0,23}", name) or name in score.voices:
                     raise ValueError("invalid or duplicate voice name")
                 bounds = [(.03, .97, "pick"), (0, 1, "damp"), (.1, 6, "T60"),
                           (-1, 1, "pan"), (.01, 1, "level")]
+                if len(settings) == 6:
+                    bounds.append((.03, .97, "pickup"))
                 score.voices[name] = Voice(*(bounded(s, *b) for s, b in zip(settings, bounds)))
             elif key == "@":
                 if not args or (score.chapters and score.chapters[-1].bars == 0):
@@ -141,12 +144,15 @@ def pluck(midi, voice, strength, seed):
     hz = 440 * 2 ** ((midi - 69) / 12)
     period = RATE / hz
     damping = .5 * voice.damping
-    delay = int(period - damping)
-    frac = period - damping - delay
+    omega = 2 * math.pi / period
+    filter_delay = math.atan2(damping * math.sin(omega),
+                              1 - damping + damping * math.cos(omega)) / omega
+    # A 0.5..1.5 sample allpass stays away from marginal coefficients.
+    delay = int(period - filter_delay - .5)
+    frac = period - filter_delay - delay
+    ratio = math.tan(frac * omega / 2) / math.tan(omega / 2)
+    allpass = (1 - ratio) / (1 + ratio)
     feedback = 10 ** (-3 / (hz * voice.decay))
-    a = (1 - damping) * (1 - frac) * feedback
-    b = (damping * (1 - frac) + frac * (1 - damping)) * feedback
-    c = damping * frac * feedback
     count = round(voice.decay * RATE)
     size = delay + 2
     rng = random.Random(seed)
@@ -160,10 +166,28 @@ def pluck(midi, voice, strength, seed):
         history.append((triangle - .5) * 1.45 + .19 * strike)
     mean = sum(history) / size
     x = [v - mean for v in history] + [0.] * count
+    prev_filtered = (1 - damping) * x[size-delay-1] + damping * x[size-delay-2]
+    prev_delayed = x[-1]
+    out = np.empty(count)
+    # Excitation and fractional phase need not join at identical levels. Remove
+    # the resulting DC mode at the pickup, outside the tuned feedback loop.
+    pole = math.exp(-2 * math.pi * 18 / RATE)
+    prev_pickup = 0.
     for i in range(size, len(x)):
         j = i - delay
-        x[i] = a*x[j] + b*x[j-1] + c*x[j-2]
-    signal = np.asarray(x[size:]) * (voice.level * strength)
+        filtered = (1 - damping) * x[j] + damping * x[j-1]
+        delayed = allpass * (filtered - prev_delayed) + prev_filtered
+        x[i] = delayed * feedback
+        prev_pickup = x[i] - x[i-1] + pole * prev_pickup
+        out[i-size] = prev_pickup
+        prev_delayed, prev_filtered = delayed, filtered
+    if voice.pickup is not None:
+        # The outgoing and reflected waves pass the selected point at
+        # different times. Their difference cancels modes with a node there.
+        lag = period * voice.pickup
+        shifted = np.interp(np.arange(count) - lag, np.arange(count), out, left=0.)
+        out = .5 * (out - shifted)
+    signal = out * (voice.level * strength)
     attack, release = round(.0015 * RATE), round(.012 * RATE)
     signal[:attack] *= np.linspace(0, 1, attack)
     signal[-release:] *= np.linspace(1, 0, release)

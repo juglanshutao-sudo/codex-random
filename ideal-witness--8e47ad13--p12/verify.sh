@@ -12,3 +12,5 @@ for id in member nonmember sage-lift; do
   cmp "$tmp/$id.proof.json" "examples/$id.proof.json"
   python3 witness.py check "examples/$id.json" "$tmp/$id.proof.json"
 done
+python3 evidence/compact.py > "$tmp/compact"
+cmp evidence/compact.tsv "$tmp/compact"

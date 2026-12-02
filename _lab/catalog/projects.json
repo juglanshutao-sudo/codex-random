@@ -450,15 +450,21 @@
     "title": "TeX 字偶账",
     "summary": "沿TeX TFM的lig_kern跳转解析定点字宽、联字与字偶距，定位非法索引与终止",
     "category": "C",
-    "status": "V3复验中",
+    "status": "已完成",
     "source": "bdf-kerntable--8e47ad13--p05/project.json",
-    "source_sha256": "fec9f30b4f0dd3f2f300263343eb263990388040a31e719fb38fa2ac2c034c6a",
+    "source_sha256": "6076c3c901d101c704c69ad76ce6533a81355bc27c13a4d13110122a903b09bd",
     "project_id": "20261201-8e47ad13-P05",
-    "version": "227441e6ca29e37317fc8c5238ddf7a20a6ca2fc",
-    "review": "reviews/p07.md",
+    "version": "69f6a35a7bdff9482f8700f318b6ffe14abe9751",
+    "review": "reviews/",
     "demo": "evidence/changed-kern7.csv",
     "run": "./verify.sh",
     "batch_id": "20261201-8e47ad13",
+    "keywords": [
+      "TeX",
+      "TFM",
+      "字偶距",
+      "联字"
+    ],
     "path": "bdf-kerntable--8e47ad13--p05"
   },
   {
@@ -673,12 +679,21 @@
     "title": "纹章印版工坊",
     "summary": "编译盾面分割、普通纹、图案的层次语法，约束裁剪和朝向，生成带源位置的矢量盾牌",
     "category": "D",
-    "status": "开发中",
+    "status": "已完成",
     "source": "blazon-block--8e47ad13--p16/project.json",
-    "source_sha256": "648be83efdbba196074b79dec83e448f369b11e0c1a9e2a33863441dfba3aeca",
+    "source_sha256": "287dabdfe8690eed9180f3e65300a2c4864b0584d875524114a517c4548c3a2e",
     "project_id": "20261201-8e47ad13-P16",
-    "version": "立项",
+    "version": "69f6a35a7bdff9482f8700f318b6ffe14abe9751",
+    "review": "reviews/p14.md",
+    "demo": "examples/fieldbook.svg",
+    "run": "./verify.sh",
     "batch_id": "20261201-8e47ad13",
+    "keywords": [
+      "纹章",
+      "嵌套裁剪",
+      "反色",
+      "SVG"
+    ],
     "path": "blazon-block--8e47ad13--p16"
   },
   {
@@ -824,15 +839,21 @@
     "title": "海洋瓶采质量清册",
     "summary": "按WHP Exchange参数名与单位行配对，绑定CTD和瓶样质量旗及采站瓶号，保留缺测逐单元格来源",
     "category": "C",
-    "status": "V3复验中",
+    "status": "已完成",
     "source": "bottle-flags--8e47ad13--p06/project.json",
-    "source_sha256": "10e2a6b870a0533acf1bf7a7081d9718abe7798d79dcfbe0df41f3abe13c8c8b",
+    "source_sha256": "b815970a2cf9d1680f28e9ce0707a9ab954c27ada92767aa9f628ee3d7999871",
     "project_id": "20261201-8e47ad13-P06",
     "version": "6f8a331b3b234e3979ccd19c61a93553334b6f8c",
-    "review": "reviews/p08.md",
+    "review": "reviews/",
     "demo": "examples/salinity-joint.csv",
     "run": "./verify.sh",
     "batch_id": "20261201-8e47ad13",
+    "keywords": [
+      "CCHDO",
+      "瓶采",
+      "质量旗",
+      "海洋水文"
+    ],
     "path": "bottle-flags--8e47ad13--p06"
   },
   {
@@ -2236,15 +2257,21 @@
     "title": "上水 · 拨弦乐谱",
     "summary": "按音符激励和反馈滤波调度Karplus–Strong弦组，控制衰减、拨点与阻尼并核对能量包络",
     "category": "D",
-    "status": "独立评审中",
+    "status": "已完成",
     "source": "comb-score--8e47ad13--p10/project.json",
-    "source_sha256": "733df50157131cbd2e4f97ad988162581c9fa8dd6c02e6fbf8d0386aaae8ac07",
+    "source_sha256": "453e0110ca222579b41c60c9c0dcf89d2ffd2badf3f7e1b6144f6a6db700c915",
     "project_id": "20261201-8e47ad13-P10",
-    "version": "53e9b5d362b30c3f40e88ce5bcffc9cfa2192fac",
+    "version": "fc66239b421d09ef45d54ff8cde41fe045cd094e",
     "review": "reviews/p12.md",
     "demo": "examples/take/master.wav",
     "run": "./verify.sh",
     "batch_id": "20261201-8e47ad13",
+    "keywords": [
+      "Karplus–Strong",
+      "乐谱",
+      "拾音点",
+      "PCM"
+    ],
     "path": "comb-score--8e47ad13--p10"
   },
   {
@@ -5552,14 +5579,21 @@
     "title": "多项式理想见证",
     "summary": "有理数二元多项式的Buchberger完备化同步追踪生成元组合，检验标准余式及乘子",
     "category": "G",
-    "status": "独立评审中",
+    "status": "已完成",
     "source": "ideal-witness--8e47ad13--p12/project.json",
-    "source_sha256": "e5480b45b573aace8af97df9e3e7aec885f8854fbae981ec405a7ed0676f5ad5",
+    "source_sha256": "b22c5e9781de9bf307b88bc93883ed1dbc24c42406651d5c012a43c9d7aa6f8e",
     "project_id": "20261201-8e47ad13-P12",
-    "version": "905092768fb1049017bfc05371a5738a96ea14e7",
+    "version": "85bbaa7fa2b3dd3ce8221b64f34a34e8a48a5879",
+    "review": "reviews/p14.md",
     "demo": "examples/sage-lift.proof.json",
     "run": "./verify.sh",
     "batch_id": "20261201-8e47ad13",
+    "keywords": [
+      "Gröbner 基",
+      "Buchberger",
+      "多项式理想",
+      "证书"
+    ],
     "path": "ideal-witness--8e47ad13--p12"
   },
   {
@@ -6730,30 +6764,45 @@
     "path": "late-apex"
   },
   {
-    "title": "lattice-passport",
+    "title": "整数格护照",
     "summary": "对二维整数格构造保留幺模变换的Hermite基，给出原向量整数系数或不可表示的余数证书",
     "category": "G",
-    "status": "已登记，待开发",
+    "status": "已完成",
     "source": "lattice-passport--8e47ad13--p15/project.json",
-    "source_sha256": "80b896372549b3b2a12c0459aa71339555da929fdf373426a4763d469c657547",
+    "source_sha256": "a225b7dbb87a3f8314714e643d5eedfffbc39f5c89209ce92a0e23bea29a9832",
     "project_id": "20261201-8e47ad13-P15",
-    "version": "立项",
+    "version": "588a787dea6b9555637d00eef174bb16fc52a462",
+    "review": "reviews/research_m.md",
+    "demo": "evidence/sage-module.json",
+    "run": "./verify.sh",
     "batch_id": "20261201-8e47ad13",
+    "keywords": [
+      "整数格",
+      "Hermite 标准形",
+      "成员判定",
+      "同余"
+    ],
     "path": "lattice-passport--8e47ad13--p15"
   },
   {
     "title": "交期尾部与安全库存",
     "summary": "固定交期均值与方差，用离散随机和精确分布对照正态安全库存和模拟缺货率",
     "category": "F",
-    "status": "V3复验中",
+    "status": "已完成",
     "source": "lead-tail--8e47ad13--p01/project.json",
-    "source_sha256": "99b02ec985ea8afff8dc84dd89c369e1e3257de637d539d1cdef09a0f9702cc2",
+    "source_sha256": "5ca6669eee5d717bba86fa5094fadd04374c6e0411efce1363a67bb491500622",
     "project_id": "20261201-8e47ad13-P01",
     "version": "4ee5e5a4a503a0bfdb2bf7af403cb8d95c2e3838",
     "review": "reviews/",
     "demo": "evidence/service.png",
     "run": "./verify.sh",
     "batch_id": "20261201-8e47ad13",
+    "keywords": [
+      "库存",
+      "交期",
+      "服务水平",
+      "矩约束"
+    ],
     "path": "lead-tail--8e47ad13--p01"
   },
   {
@@ -7290,15 +7339,21 @@
     "title": "直方图距离的排名边界",
     "summary": "按积分CDF距离与总变差对候选排名，检验质量移动分歧边界",
     "category": "F",
-    "status": "V3已复验",
+    "status": "已完成",
     "source": "mass-ruler--8e47ad13--p03/project.json",
-    "source_sha256": "8e6dda68b49062f3e2ced4ca678d5307d63e764ef3495130f0c4c29208efc644",
+    "source_sha256": "fbdf1cd6f45b86838d2d244ca907af31451a4ac2ddeeead7e805cb1578797df1",
     "project_id": "20261201-8e47ad13-P03",
-    "version": "3aa9fe0fc94a7b656c87167e0b24a634c0731f0c",
+    "version": "69f6a35a7bdff9482f8700f318b6ffe14abe9751",
     "review": "reviews/",
     "demo": "evidence/rank-boundary.png",
     "run": "./verify.sh",
     "batch_id": "20261201-8e47ad13",
+    "keywords": [
+      "直方图",
+      "Wasserstein",
+      "总变差",
+      "有限样本"
+    ],
     "path": "mass-ruler--8e47ad13--p03"
   },
   {
@@ -7798,14 +7853,21 @@
     "title": "词袋排列的精确索引",
     "summary": "多项式系数分块进行多重集精确rank和unrank及前缀范围",
     "category": "G",
-    "status": "独立评审中",
+    "status": "已完成",
     "source": "necklace-rank--8e47ad13--p13/project.json",
-    "source_sha256": "97b0c20b3e24f468aa4dd3304c6c59d99194ba5829b8ae49b786c1a558afb979",
+    "source_sha256": "c5ff737488c0b9322024319906e4fe60e327da61ffb9f7196b2374848d5247fa",
     "project_id": "20261201-8e47ad13-P13",
-    "version": "53e9b5d362b30c3f40e88ce5bcffc9cfa2192fac",
+    "version": "3ac21d95884d8fc63fe2d2a58f4bb122aff9231f",
+    "review": "reviews/p15.md",
     "demo": "evidence/demo.json",
     "run": "./verify.sh",
     "batch_id": "20261201-8e47ad13",
+    "keywords": [
+      "多重集排列",
+      "字典序",
+      "Fenwick 树",
+      "组合计数"
+    ],
     "path": "necklace-rank--8e47ad13--p13"
   },
   {
@@ -7834,15 +7896,21 @@
     "title": "根的交换 · Newton Portraits",
     "summary": "为原创多项式画根盆，按轨道绕行方向着色，以连续根置换编排三幅画",
     "category": "A",
-    "status": "开发中",
+    "status": "已完成",
     "source": "newton-portraits--8e47ad13--p14/project.json",
-    "source_sha256": "5ef0ead75671399d862b263037d96001918729a4d7cdbe74738c0c308c7ef7b2",
+    "source_sha256": "c6184d2b55c3cf8ee936b14e21b038fe3cf09fd33f09d02b828df6285fef10e8",
     "project_id": "20261201-8e47ad13-P14",
-    "version": "立项",
+    "version": "fc66239b421d09ef45d54ff8cde41fe045cd094e",
     "review": "reviews/p16.md",
     "demo": "edition/triptych.png",
     "run": "./verify.sh",
     "batch_id": "20261201-8e47ad13",
+    "keywords": [
+      "牛顿迭代",
+      "复平面",
+      "根吸引域",
+      "版画"
+    ],
     "path": "newton-portraits--8e47ad13--p14"
   },
   {
@@ -8615,30 +8683,42 @@
     "title": "ProTracker 采样档案",
     "summary": "循ProTracker序列表索引图样，解包四字节单元和乐器号，定位样本循环并交叉核对被引用的乐器",
     "category": "C",
-    "status": "V3复验中",
+    "status": "已完成",
     "source": "paula-map--8e47ad13--p08/project.json",
-    "source_sha256": "5af5ba429a873ed7578084e81a1fd059b3498b5172ea8e50f8605e6a7a79e37c",
+    "source_sha256": "584c7cb5177333e89fe785c0939e296462e4a57d0d38b70c3a1f64ea619f8b1e",
     "project_id": "20261201-8e47ad13-P08",
-    "version": "fd7c1f5e1fd4c560ca79730d952c918336aaafc4",
+    "version": "588a787dea6b9555637d00eef174bb16fc52a462",
     "review": "reviews/p10.md",
     "demo": "evidence/slot1.json",
     "run": "./verify.sh",
     "batch_id": "20261201-8e47ad13",
+    "keywords": [
+      "MOD",
+      "ProTracker",
+      "采样循环",
+      "音乐档案"
+    ],
     "path": "paula-map--8e47ad13--p08"
   },
   {
     "title": "石库 · Pebble Vault",
     "summary": "仅当前驱齐备可放石，释放重算以在石数约束内到达目标，搜索最优操作",
     "category": "B",
-    "status": "独立评审中",
+    "status": "已完成",
     "source": "pebble-vault--8e47ad13--p09/project.json",
-    "source_sha256": "21fcdf2eac5f765f7bb628a8346752697f16adb16e77d4146bb98c9456d503b9",
+    "source_sha256": "dc413a84a77b72c3aa7a43ab3da8c01b44f716d5839bab24a196f1db55748c93",
     "project_id": "20261201-8e47ad13-P09",
-    "version": "215cc075ef88069c20dfef90df78609b291767d4",
-    "review": "reviews/p11.md",
+    "version": "fc66239b421d09ef45d54ff8cde41fe045cd094e",
+    "review": "reviews/",
     "demo": "campaign.pdf",
     "run": "./verify.sh",
     "batch_id": "20261201-8e47ad13",
+    "keywords": [
+      "依赖图",
+      "搬石游戏",
+      "最短路径",
+      "纸笔"
+    ],
     "path": "pebble-vault--8e47ad13--p09"
   },
   {
@@ -12810,15 +12890,21 @@
     "title": "文稿交接复核台",
     "summary": "分作者训练平滑字符N元模型，在切换代价下解码段落作者并对自有留出文本复核",
     "category": "E",
-    "status": "独立评审中",
+    "status": "已完成",
     "source": "scribe-split--8e47ad13--p11/project.json",
-    "source_sha256": "0f1492ab93c8b272517208be507793d5c277a905446873c54932fb7312dcfd79",
+    "source_sha256": "f4a3ddc71fbb275bc2a66d41f96c8d07bc4d2427e0768a1fdd0a295e5517d7db",
     "project_id": "20261201-8e47ad13-P11",
-    "version": "53e9b5d362b30c3f40e88ce5bcffc9cfa2192fac",
+    "version": "c5825f0c929550b9cd81a54ca1be2a78bb587ba8",
     "review": "reviews/p13.md",
     "demo": "evidence/review.tsv",
     "run": "./verify.sh",
     "batch_id": "20261201-8e47ad13",
+    "keywords": [
+      "文体计量",
+      "字符模型",
+      "作者归属",
+      "留出评估"
+    ],
     "path": "scribe-split--8e47ad13--p11"
   },
   {
@@ -13059,15 +13145,21 @@
     "title": "地震道档案索引",
     "summary": "解析 SEG-Y rev1 大端文件头与每道样本数、坐标倍率，构建可定位的道目录",
     "category": "C",
-    "status": "V3已复验",
+    "status": "已完成",
     "source": "segy-tracebook--8e47ad13--p07/project.json",
-    "source_sha256": "cb10fdec5f03eb504db961abbce8b1938acae299db50e632cb0d8cafe4e80a06",
+    "source_sha256": "83ca1ab0af9a45bba9f5a562070cb09bcdbc3b47cd5ab8265088c04d83eae3ef",
     "project_id": "20261201-8e47ad13-P07",
-    "version": "20575b62599f98ce27b4edd7e25fb310770922db",
+    "version": "69f6a35a7bdff9482f8700f318b6ffe14abe9751",
     "review": "reviews/p09.md",
     "demo": "evidence/field.csv",
     "run": "./verify.sh",
     "batch_id": "20261201-8e47ad13",
+    "keywords": [
+      "SEG-Y",
+      "地震道",
+      "道头",
+      "坐标倍率"
+    ],
     "path": "segy-tracebook--8e47ad13--p07"
   },
   {
@@ -15682,15 +15774,21 @@
     "title": "线性空间文本对齐",
     "summary": "中列分割重建全局最优路径，对照全矩阵空间及代价",
     "category": "G",
-    "status": "V3复验中",
+    "status": "已完成",
     "source": "token-seam--8e47ad13--p04/project.json",
-    "source_sha256": "c76d9c7ff94aa6ed1d3e13b9f0323d680cbefc4ca4fd9780efc4d4758e22b72a",
+    "source_sha256": "58800596dcb899b6facbf58ce630edfe659e42a089247a3e6aa9071137c195ac",
     "project_id": "20261201-8e47ad13-P04",
     "version": "78110037e8348e228f248fd796ce253cb95a2097",
     "review": "reviews/",
     "demo": "evidence/leaf-summary.csv",
     "run": "./verify.sh",
     "batch_id": "20261201-8e47ad13",
+    "keywords": [
+      "序列对齐",
+      "Hirschberg",
+      "编辑距离",
+      "峰值内存"
+    ],
     "path": "token-seam--8e47ad13--p04"
   },
   {
@@ -16720,15 +16818,21 @@
     "title": "SQLite 快照与检查点",
     "summary": "双读者按相反顺序释放，比较检查点回填帧与截断字节",
     "category": "G",
-    "status": "V3已复验",
+    "status": "已完成",
     "source": "wal-readmark--8e47ad13--p02/project.json",
-    "source_sha256": "1d2e708fd76133ee786fede9e3e41a10fdf3473e9fdd5bc9d365d15f34960de0",
+    "source_sha256": "ffe2e0859d56f20816f3f9837b319a635e6ef79e19d1d8a8c46dc5e69add9797",
     "project_id": "20261201-8e47ad13-P02",
-    "version": "1b8c98f90cb5a2f79d525b7a2c9fbc114e4ceda6",
+    "version": "69f6a35a7bdff9482f8700f318b6ffe14abe9751",
     "review": "reviews/",
     "demo": "evidence/modes.json",
     "run": "./verify.sh",
     "batch_id": "20261201-8e47ad13",
+    "keywords": [
+      "SQLite",
+      "WAL",
+      "快照",
+      "检查点"
+    ],
     "path": "wal-readmark--8e47ad13--p02"
   },
   {
