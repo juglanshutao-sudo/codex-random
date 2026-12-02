@@ -8,13 +8,27 @@
   "purpose": "For mystery readers investigating a misbound early printed book.",
   "main_user_action": "Inspect textual catchwords, signatures and conjugate leaves; reconstruct gatherings to recover the missing narrative.",
   "core_mechanism": "A physical-conjugacy constraint solver checks shuffled or missing leaf evidence against an authored story; cases have testable editorial solutions.",
-  "inputs_outputs": "Shuffled witness leaves and observed marks → checked collation, narrative evidence and solved casebook.",
+  "inputs_outputs": "Shuffled witness leaves and observed marks \u2192 checked collation, narrative evidence and solved casebook.",
   "project_path": "catchword--4e0021--p11",
-  "status": "registered",
-  "version": "claim",
-  "keywords": [],
-  "run": null,
-  "demo": null,
-  "evidence": [],
+  "status": "review_pending",
+  "version": "V1",
+  "keywords": [
+    "bifolium",
+    "collation",
+    "deduction",
+    "literary game",
+    "catchword",
+    "conjugate leaves"
+  ],
+  "run": "python -m http.server 8111 --bind 127.0.0.1",
+  "demo": "index.html",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/assemblies.txt",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/filed.png",
+    "evidence/browser.txt"
+  ],
   "review": []
 }

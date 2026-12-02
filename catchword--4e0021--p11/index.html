@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173c35"><title>Catchword · The Ferry Papers</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="cases.js"></script><script defer src="engine.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="mast"><div class="mast-inner"><a class="brand" href="#top"><span class="mark" aria-hidden="true">C</span>Catchword</a>
+<div class="tools"><button id="guide">Field guide</button><button id="files">Casebook</button></div></div></header>
+<main id="top">
+<section class="intro"><div><span class="eyebrow" id="place"></span><h1 id="title"></h1><p id="premise"></p></div>
+<label class="dossier-label">Open dossier<select id="dossier"></select></label></section>
+<div class="workbench">
+<section class="desk" aria-label="Sheet inspection table">
+  <div class="deskhead"><div><span class="eyebrow light">Inspection table</span><h2 id="sheet-name"></h2></div><button id="turn" class="desk-btn">Turn sheet ↻</button></div>
+  <div class="spread" id="spread"></div>
+  <div class="deskfoot"><span id="face-state"></span><a href="#observations">Read observations ↓</a></div>
+</section>
+<aside class="tray" aria-labelledby="traytitle"><div class="tray-head"><span class="eyebrow">Binding bench</span><h2 id="traytitle">Nesting tray</h2><p>Choose a sheet. Set its depth and which leaf comes first.</p></div>
+<div id="slots" class="slots"></div>
+<div class="tray-actions"><button id="outward">↑ Outward</button><button id="inward">↓ Inward</button><button id="reverse">⇄ Reverse fold</button></div>
+</aside></div>
+<section class="order-band"><h3>Reading order</h3><div id="order"></div></section>
+<div class="records"><section id="observations"><span class="eyebrow">Surviving marks &amp; text</span><h2>Observations</h2><p>Read the evidence. Cite one material observation and one textual observation in your finding.</p><div id="clues"></div></section>
+<section id="filing"><span class="eyebrow">Editorial finding</span><h2>Whose account holds?</h2><div id="witnesses"></div>
+<div id="file-controls"><button class="primary" id="file">File reconstruction</button><button id="test">Check folds</button></div>
+<p id="message" role="status" aria-live="polite"></p><div id="resolution"></div></section></div>
+<footer><span>The Ferry Papers · An original fictional collection</span><span id="save-status"></span></footer>
+</main>
+<dialog id="modal"><div id="modal-body"></div><form method="dialog"><button class="primary">Return to table</button></form></dialog>
+<input hidden type="file" id="import-file" accept=".json,application/json">
+</body></html>

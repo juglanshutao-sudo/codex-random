@@ -10,11 +10,27 @@
   "core_mechanism": "Model erased bits, one-way programming, erase sectors, wrap and commit markers; enumerate interrupted write prefixes and compare against an independent durability oracle.",
   "inputs_outputs": "Geometry and append trace → recovered records, cut-point matrix and replayable failing states.",
   "project_path": "flash-ledger--4e0021--p13",
-  "status": "registered",
-  "version": "claim",
-  "keywords": [],
-  "run": null,
-  "demo": null,
-  "evidence": [],
+  "status": "review_pending",
+  "version": "V1",
+  "keywords": [
+    "NOR flash",
+    "power-cut replay",
+    "circular event journal",
+    "durability oracle",
+    "retention window"
+  ],
+  "run": "python ledger.py sweep examples/oven.json --output /tmp/flash-good.csv",
+  "demo": "python ledger.py recover examples/oven.json evidence/first-failure.bin",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/commit-last.csv",
+    "evidence/commit-last.json",
+    "evidence/publish-first.csv",
+    "evidence/publish-first.json",
+    "evidence/first-failure.bin",
+    "evidence/first-failure.json",
+    "evidence/remount.json",
+    "evidence/tests.txt"
+  ],
   "review": []
 }

@@ -1,0 +1,7 @@
+# Final replication · exact demand intervals
+
+Independent reviewer /root/catchword, 2026-12-02. Archived 0a41133e14a5f3aa839bdc6e4a79a0224fe44cd5:braess-court--4e0021--p02 into /tmp/cw-final02. CPython 3.12.14, SciPy 1.17.0, NumPy 2.3.5. Targeted V3 and prior schema repair.
+
+Ran `python regimes.py fixtures/diamond.json --low 1/100 --high 4` and repeated for fixtures/asymmetric.json. The 4 and 6 reported segments had harmful interiors joining to (2/3,2) and (33/38,23/8) respectively, with zero delta at both endpoints of each harmful range. Independently assembled route incidence matrices with outer routes (rise,upper), (lower,fall) and optional (rise,bridge,fall). Used SLSQP to minimize b·x + ½a·x² subject to nonnegative route flow summing to each demand. Took minimum actual route cost at each solution. For every interval I evaluated its endpoints and 20%, 50% and 80% interior positions. Largest independent discrepancy from the rational delta line across the 20 classical evaluations was 8.89e−16; across 30 asymmetric evaluations it was 1.17e−8. This is a numerical spot check of both piecewise expressions and breakpoints. It complements the source support-enumeration and V1 fixed grid.
+
+I passed the original malformed file with unquoted decimal source/from identifiers to `python lab.py compare /tmp/cw-replica02/bad-label.json`. Status 2, “source must be a nonempty string.” The prior defect remains closed. Disposition: scoped V3 interval findings reproduced on both supplied fixtures.

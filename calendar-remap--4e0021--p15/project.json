@@ -10,11 +10,25 @@
   "core_mechanism": "Compute overlap in a declared fractional model year or matched date policy and propagate quantities by covered duration with diagnostics.",
   "inputs_outputs": "Binned CF-style data plus source/target calendar definitions → rebinned series, mass budget and coverage.",
   "project_path": "calendar-remap--4e0021--p15",
-  "status": "registered",
-  "version": "claim",
-  "keywords": [],
-  "run": null,
-  "demo": null,
-  "evidence": [],
-  "review": []
+  "status": "review_pending",
+  "version": "V1",
+  "keywords": [
+    "CF conventions",
+    "NetCDF3",
+    "climate model",
+    "calendar conversion",
+    "interval overlap",
+    "conservative rebinning"
+  ],
+  "run": "python calendar_remap.py examples/forcing.nc rain --calendar proleptic_gregorian --years 2000 2000 --out /tmp/calendar-rain-run",
+  "demo": "examples/rain-leap/series.nc",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/tests.txt",
+    "evidence/comparison.txt",
+    "examples/rain-leap/budget.json",
+    "examples/temperature-monthly/budget.json"
+  ],
+  "review": [],
+  "name": "Calendar Remap"
 }
