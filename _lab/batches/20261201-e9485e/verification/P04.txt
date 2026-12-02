@@ -1,0 +1,9 @@
+P04 · inkgap--e9485e--p04
+Reviewed code 5291905a9ac72c6c3eff41dade6ccaba7115a578
+git archive of this project only, fresh temporary directory.
+$ python -B verify.py --retrain
+PASS 31,482 paired rows, nine conditions, 54 review policies, trace validation and CLI adjudication
+PASS budget/rank/route integrity, single predictions, 72 equal-budget block comparisons
+PASS full three-seed training reproduced summaries, counterexamples and raw ledger byte-for-byte
+
+Exit 0

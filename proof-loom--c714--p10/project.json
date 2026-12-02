@@ -1,0 +1,30 @@
+{
+  "name": "Proof Loom · 序列推演机",
+  "project_id": "20261201-c7149f02-P10",
+  "category": "G",
+  "mechanisms": [
+    "cut-free classical sequent search",
+    "atomic branch countermodel extraction",
+    "independent rule-table replay",
+    "addressed proof lessons and bottom-up witness evaluation"
+  ],
+  "entrypoint": "python -B loom.py",
+  "status": "研发及独立复验通过",
+  "purpose": "Give logic learners a locally checkable derivation or a falsifying assignment for a propositional formula.",
+  "demo": "examples/detachment.json",
+  "evidence": [
+    "examples/session.txt",
+    "docs/iterations.md",
+    "test_loom.py",
+    "docs/references.md",
+    "examples/lessons.txt"
+  ],
+  "batch_id": "20261201-c7149f02",
+  "core_mechanism": "无割经典命题序列演算，独立证明树检查器与反例赋值",
+  "review": "docs/independent-review/README.md",
+  "reviewed_source_commit": "06f8895454092867bd5727865f6c036fc39e8b77",
+  "reviewers": [
+    "/root/practical_review"
+  ],
+  "version": "3.0"
+}

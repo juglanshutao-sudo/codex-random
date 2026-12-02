@@ -1,0 +1,520 @@
++ uname -srmo
+Linux 6.18.64 x86_64 GNU/Linux
++ python --version
+Python 3.12.14
++ git -C /workspace/lab-a93e6c rev-parse 'e85730127f3029986a3fda0f5f3e0ec0fadcfea2^{commit}'
+e85730127f3029986a3fda0f5f3e0ec0fadcfea2
++ ./verify.sh
+Python 3.12.14
+test_all_interval_pairs_and_all_budget_values (test_demand.DemandAnalysis.test_all_interval_pairs_and_all_budget_values) ... ok
+test_cli_certificates_and_invalid_queries (test_demand.DemandAnalysis.test_cli_certificates_and_invalid_queries) ... ok
+test_create_only_race_and_preserved_files (test_demand.DemandAnalysis.test_create_only_race_and_preserved_files) ... ok
+test_latest_start_for_equal_excess_and_horizon_cut (test_demand.DemandAnalysis.test_latest_start_for_equal_excess_and_horizon_cut) ... ok
+test_no_positive_budget_and_simultaneous_audit_selection (test_demand.DemandAnalysis.test_no_positive_budget_and_simultaneous_audit_selection) ... ok
+test_offset_review_workload_repeats_external_predictions (test_demand.DemandAnalysis.test_offset_review_workload_repeats_external_predictions) ... ok
+test_scaled_course_question_and_independent_grid (test_demand.DemandAnalysis.test_scaled_course_question_and_independent_grid) ... ok
+test_sweep_at_job_cap (test_demand.DemandAnalysis.test_sweep_at_job_cap) ... ok
+test_export_replay_and_invalid_records (test_glass.EndToEnd.test_export_replay_and_invalid_records) ... ok
+test_500_seeded_scenarios_two_policies (test_glass.Simulator.test_500_seeded_scenarios_two_policies) ... ok
+test_horizon_completion_meets_deadline_and_no_release (test_glass.Simulator.test_horizon_completion_meets_deadline_and_no_release) ... ok
+test_invalid_input (test_glass.Simulator.test_invalid_input) ... ok
+test_no_release_and_observation_end (test_glass.Simulator.test_no_release_and_observation_end) ... ok
+test_overlapping_instances_and_service_evidence (test_glass.Simulator.test_overlapping_instances_and_service_evidence) ... ok
+test_simultaneous_misses_and_truncation (test_glass.Simulator.test_simultaneous_misses_and_truncation) ... ok
+test_sparse_horizon_uses_five_boundaries (test_glass.Simulator.test_sparse_horizon_uses_five_boundaries) ... ok
+test_tie_stability_and_absolute_deadlines (test_glass.Simulator.test_tie_stability_and_absolute_deadlines) ... ok
+test_uppsala_comparison_and_independent_fp_response (test_glass.Simulator.test_uppsala_comparison_and_independent_fp_response) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 7.817s
+
+OK
+EDF   window [0,35]   CPU busy 34/35
+No deadline miss observed through 35.
+task  released  completed  missed  pending  max completed response
+A  7  7  0  0  4
+B  5  5  0  0  6
+
+FP   window [0,35]   CPU busy 34/35
+First deadline miss at 7   B#1 (owed 1)
+task  released  completed  missed  pending  max completed response
+A  7  7  0  0  2
+B  5  5  1  0  8
+
+First different dispatch at 5   EDF B#1   FP A#2
+FP   window [0,9]   CPU busy 9/9
+First deadline miss at 7   B#1 (owed 1)
+task  released  completed  missed  pending  max completed response
+A  2  2  0  0  2
+B  2  1  1  1  8
+FP events [5,8]
+     5  deadline_met  A#1
+     5  release       A#2 deadline=10
+     5  preempt       B#1 by=A#2 remaining=1
+     5  dispatch      A#2
+     7  complete      A#2 response=2
+     7  miss          B#1 remaining=1
+     7  release       B#2 deadline=14
+     7  dispatch      B#1
+     8  complete      B#1 response=8
+     8  dispatch      B#2
+CPU intervals [5,8)
+  [5,7)  A#2
+  [7,8)  B#1
+t=7   CPU B#1
+Ready in dispatch order (including running job)
+  B#1  remaining=1  rank=(2,0,B)  MISSED
+  B#2  remaining=4  rank=(2,7,B)
+B#1   released 0   absolute deadline 7   demand 4
+CPU account over [0,7)
+  interference A#1  2
+  self         B#1  3
+  interference A#2  2
+Service received 3 / 4
+Deadline missed at 7, owed 1.
+Finish 8   response 8   tardiness 1
+job  release  due  finish  response  remaining  owed-at-deadline
+B#1  0  7  8  8  0  1
+B#2  7  14  —  —  3  —
+EDF   window [0,12]   CPU busy 11/12
+No deadline miss observed through 12.
+task  released  completed  missed  pending  max completed response
+T1  2  2  0  0  4
+T2  4  4  0  0  2
+T3  3  3  0  0  2
+EDF   window [0,15]   CPU busy 15/15
+First deadline miss at 4   ingest#1 (owed 1), sync#1 (owed 2)
+task  released  completed  missed  pending  max completed response
+ingest  5  2  4  3  9
+sync  3  1  2  2  5
+
+FP   window [0,15]   CPU busy 15/15
+First deadline miss at 4   ingest#1 (owed 3)
+task  released  completed  missed  pending  max completed response
+ingest  5  2  4  3  11
+sync  3  2  0  1  2
+
+First different dispatch at 2   EDF ingest#1   FP sync#1
+FP   window [0,13]   CPU busy 13/13
+First deadline miss at 4   α#1 (owed 2)
+task  released  completed  missed  pending  max completed response
+A  3  3  0  0  2
+B  4  2  2  2  6
+OUT  0  0  0  0  —
+α  2  0  2  2  —
+First miss at 4, cohort: α#1
+Audit α#1 under FP   release=1   due=4   demand=2
+CPU occupancy while the selected job was pending:
+  [1,3)  A#1  2  priority: 0 < 2
+  [3,4)  B#1  1  priority: 1 < 2
+Window 3 = self 0 + other jobs 3
+Demand 2 = self 0 + owed 2
+  FP  α#1  owed at 4=2  finish=pending at H  response=unknown
+  EDF  α#1  owed at 4=0  finish=3  response=2
+No interval with excess contained demand through 4 (job deadlines in the window: 1).
+Earliest overload endpoint through 13: 5
+Interval [0,5)   demand 7   capacity 5
+  A  #1..#1  1 x 2 = 2
+  B  #1..#1  1 x 3 = 3
+  α  #1..#1  1 x 2 = 2
+Overload witness: at least 2 units cannot fit by 5 on one CPU.
+No interval with excess contained demand through 35 (job deadlines in the window: 12).
+Finite-window demand budget for T3, through 12. All other costs fixed.
+Maximum integer execution cost satisfying all interval demand inequalities: 1
+First failing cost 2:
+Interval [0,12)   demand 14   capacity 12
+  T1  #1..#2  2 x 2 = 4
+  T2  #1..#4  4 x 1 = 4
+  T3  #1..#3  3 x 2 = 6
+Overload witness: at least 2 units cannot fit by 12 on one CPU.
+Finite-window demand budget for T3, through 36. All other costs fixed.
+Maximum integer execution cost satisfying all interval demand inequalities: 4
+First failing cost 5:
+Interval [0,36)   demand 39   capacity 36
+  T1  #1..#2  2 x 6 = 12
+  T2  #1..#4  4 x 3 = 12
+  T3  #1..#3  3 x 5 = 15
+Overload witness: at least 3 units cannot fit by 36 on one CPU.
+independent scenario {"horizon": 13, "tasks": [{"id": "B", "execution": 3, "period": 4, "deadline": 5, "priority": 1}, {"id": "α", "execution": 2, "period": 6, "deadline": 3, "offset": 1, "priority": 2}, {"id": "A", "execution": 2, "period": 5, "deadline": 4, "offset": 1, "priority": 0}, {"id": "OUT", "execution": 600, "period": 1, "deadline": 1, "offset": 13, "priority": 0}]}
+$ glass.py compare new.json => 0 
+EDF   window [0,13]   CPU busy 13/13
+First deadline miss at 5   A#1 (owed 2)
+task  released  completed  missed  pending  max completed response
+A  3  2  2  1  6
+B  4  2  2  2  6
+OUT  0  0  0  0  —
+α  2  1  1  1  2
+
+FP   window [0,13]   CPU busy 13/13
+First deadline miss at 4   α#1 (owed 2)
+task  released  completed  missed  pending  max completed response
+A  3  3  0  0  2
+B  4  2  2  2  6
+OUT  0  0  0  0  —
+α  2  0  2  2  —
+
+First different dispatch at 1   EDF α#1   FP A#1
+$ glass.py run new.json --policy edf --out edf.json => 0 
+EDF   window [0,13]   CPU busy 13/13
+First deadline miss at 5   A#1 (owed 2)
+task  released  completed  missed  pending  max completed response
+A  3  2  2  1  6
+B  4  2  2  2  6
+OUT  0  0  0  0  —
+α  2  1  1  1  2
+independent tick CPU ['B#1', 'α#1', 'α#1', 'B#1', 'B#1', 'A#1', 'A#1', 'B#2', 'B#2', 'B#2', 'A#2', 'A#2', 'α#2'] all 9 jobs compared
+$ glass.py at edf.json 13 => 0 
+t=13   CPU END OF WINDOW
+Ready in dispatch order (including running job)
+  α#2  remaining=1  rank=(10,7,α)  MISSED
+  B#3  remaining=3  rank=(13,8,B)  MISSED
+  A#3  remaining=2  rank=(15,11,A)
+  B#4  remaining=3  rank=(17,12,B)
+$ glass.py at edf.json 4 => 0 
+t=4   CPU B#1
+Ready in dispatch order (including running job)
+  B#1  remaining=1  rank=(5,0,B)
+  A#1  remaining=2  rank=(5,1,A)
+  B#2  remaining=3  rank=(9,4,B)
+$ glass.py explain edf.json => 0 
+A#1   released 1   absolute deadline 5   demand 2
+CPU account over [1,5)
+  interference α#1  2
+  interference B#1  2
+Service received 0 / 2
+Deadline missed at 5, owed 2.
+Finish 7   response 6   tardiness 2
+$ glass.py jobs edf.json --task α => 0 
+job  release  due  finish  response  remaining  owed-at-deadline
+α#1  1  4  3  2  0  —
+α#2  7  10  —  —  1  2
+$ glass.py run new.json --policy fp --out fp.json => 0 
+FP   window [0,13]   CPU busy 13/13
+First deadline miss at 4   α#1 (owed 2)
+task  released  completed  missed  pending  max completed response
+A  3  3  0  0  2
+B  4  2  2  2  6
+OUT  0  0  0  0  —
+α  2  0  2  2  —
+independent tick CPU ['B#1', 'A#1', 'A#1', 'B#1', 'B#1', 'B#2', 'A#2', 'A#2', 'B#2', 'B#2', 'B#3', 'A#3', 'A#3'] all 9 jobs compared
+$ glass.py at fp.json 13 => 0 
+t=13   CPU END OF WINDOW
+Ready in dispatch order (including running job)
+  B#3  remaining=2  rank=(1,8,B)  MISSED
+  B#4  remaining=3  rank=(1,12,B)
+  α#1  remaining=2  rank=(2,1,α)  MISSED
+  α#2  remaining=2  rank=(2,7,α)  MISSED
+$ glass.py at fp.json 4 => 0 
+t=4   CPU B#1
+Ready in dispatch order (including running job)
+  B#1  remaining=1  rank=(1,0,B)
+  B#2  remaining=3  rank=(1,4,B)
+  α#1  remaining=2  rank=(2,1,α)  MISSED
+$ glass.py explain fp.json => 0 
+α#1   released 1   absolute deadline 4   demand 2
+CPU account over [1,4)
+  interference A#1  2
+  interference B#1  1
+Service received 0 / 2
+Deadline missed at 4, owed 2.
+Unfinished at horizon; remaining 2, response unknown.
+$ glass.py jobs fp.json --task α => 0 
+job  release  due  finish  response  remaining  owed-at-deadline
+α#1  1  4  —  —  2  2
+α#2  7  10  —  —  2  2
+$ glass.py run /tmp/a93e6c-rruntime-final-Si3v1V/deadline-glass--a93e6c--p14/examples/uppsala.json --policy fp --horizon 9 --out saved.json => 0 
+FP   window [0,9]   CPU busy 9/9
+First deadline miss at 7   B#1 (owed 1)
+task  released  completed  missed  pending  max completed response
+A  2  2  0  0  2
+B  2  1  1  1  8
+Uppsala regenerated JSON byte-identical to archive
+$ glass.py replay corrupt.json => 2 
+error: recorded trace disagrees with its scenario; regenerate it with run
+$ glass.py at saved.json 10 => 2 
+error: time must be in [0, 9]
+$ glass.py run new.json --policy fp --out saved.json => 2 
+error: horizon must be an integer >= 1
+existing trace preserved after invalid request
+$ glass.py run new.json --policy fp --out saved.json => 2 
+error: output already exists: saved.json; choose a new file or use --replace
+$ glass.py run new.json --policy fp --out saved.json --replace => 0 
+FP   window [0,7]   CPU busy 7/7
+First deadline miss at 4   α#1 (owed 2)
+task  released  completed  missed  pending  max completed response
+A  2  1  0  1  2
+B  2  1  0  1  5
+OUT  0  0  0  0  —
+α  1  0  1  1  —
+$ glass.py replay saved.json --from 4 --to 4 => 0 
+FP events [4,4]
+     4  miss          α#1 remaining=2
+     4  release       B#2 deadline=9
+CPU intervals [4,4)
+Independent P14 observations reproduced.
+fresh demand scenario 0 {"horizon": 6, "tasks": [{"id": "x", "execution": 1, "period": 2, "deadline": 2, "offset": 3, "priority": 0}, {"id": "y", "execution": 4, "period": 3, "deadline": 8, "offset": 2, "priority": 1}, {"id": "z", "execution": 1, "period": 5, "deadline": 2, "offset": 2, "priority": 2}]}
+$ glass.py pressure trial.json => 0 
+No interval with excess contained demand through 6 (job deadlines in the window: 2).
+$ glass.py budget trial.json --task y --through 6 => 0 
+Finite-window demand budget for y, through 6. All other costs fixed.
+No selected job has a deadline in this window; these inequalities impose no finite upper bound.
+fresh demand scenario 1 {"horizon": 9, "tasks": [{"id": "x", "execution": 1, "period": 3, "deadline": 9, "offset": 0, "priority": 0}, {"id": "y", "execution": 4, "period": 2, "deadline": 9, "offset": 3, "priority": 1}, {"id": "z", "execution": 3, "period": 2, "deadline": 4, "offset": 1, "priority": 2}]}
+$ glass.py pressure trial.json => 0 
+Earliest overload endpoint through 9: 9
+Interval [1,9)   demand 9   capacity 8
+  z  #1..#3  3 x 3 = 9
+Overload witness: at least 1 units cannot fit by 9 on one CPU.
+$ glass.py budget trial.json --task y --through 9 => 0 
+Finite-window demand budget for y, through 9. All other costs fixed.
+Other work already exceeds capacity with the selected task's cost set to 0.
+Interval [1,9)   demand 9   capacity 8
+  z  #1..#3  3 x 3 = 9
+Overload witness: at least 1 units cannot fit by 9 on one CPU.
+fresh demand scenario 2 {"horizon": 12, "tasks": [{"id": "x", "execution": 2, "period": 6, "deadline": 3, "offset": 0, "priority": 0}, {"id": "y", "execution": 3, "period": 7, "deadline": 3, "offset": 4, "priority": 1}, {"id": "z", "execution": 4, "period": 7, "deadline": 5, "offset": 1, "priority": 2}]}
+$ glass.py pressure trial.json => 0 
+Earliest overload endpoint through 12: 7
+Interval [0,7)   demand 9   capacity 7
+  x  #1..#1  1 x 2 = 2
+  y  #1..#1  1 x 3 = 3
+  z  #1..#1  1 x 4 = 4
+Overload witness: at least 2 units cannot fit by 7 on one CPU.
+$ glass.py budget trial.json --task y --through 12 => 0 
+Finite-window demand budget for y, through 12. All other costs fixed.
+Maximum integer execution cost satisfying all interval demand inequalities: 1
+First failing cost 2:
+Interval [0,7)   demand 8   capacity 7
+  x  #1..#1  1 x 2 = 2
+  y  #1..#1  1 x 2 = 2
+  z  #1..#1  1 x 4 = 4
+Overload witness: at least 1 units cannot fit by 7 on one CPU.
+fresh demand scenario 3 {"horizon": 9, "tasks": [{"id": "x", "execution": 4, "period": 3, "deadline": 3, "offset": 0, "priority": 0}, {"id": "y", "execution": 3, "period": 7, "deadline": 6, "offset": 0, "priority": 1}, {"id": "z", "execution": 3, "period": 4, "deadline": 9, "offset": 0, "priority": 2}]}
+$ glass.py pressure trial.json => 0 
+Earliest overload endpoint through 9: 3
+Interval [0,3)   demand 4   capacity 3
+  x  #1..#1  1 x 4 = 4
+Overload witness: at least 1 units cannot fit by 3 on one CPU.
+$ glass.py budget trial.json --task y --through 9 => 0 
+Finite-window demand budget for y, through 9. All other costs fixed.
+Other work already exceeds capacity with the selected task's cost set to 0.
+Interval [0,3)   demand 4   capacity 3
+  x  #1..#1  1 x 4 = 4
+Overload witness: at least 1 units cannot fit by 3 on one CPU.
+fresh demand scenario 4 {"horizon": 18, "tasks": [{"id": "x", "execution": 1, "period": 7, "deadline": 4, "offset": 0, "priority": 0}, {"id": "y", "execution": 3, "period": 5, "deadline": 7, "offset": 3, "priority": 1}, {"id": "z", "execution": 4, "period": 5, "deadline": 3, "offset": 3, "priority": 2}]}
+$ glass.py pressure trial.json => 0 
+Earliest overload endpoint through 18: 6
+Interval [3,6)   demand 4   capacity 3
+  z  #1..#1  1 x 4 = 4
+Overload witness: at least 1 units cannot fit by 6 on one CPU.
+$ glass.py budget trial.json --task y --through 18 => 0 
+Finite-window demand budget for y, through 18. All other costs fixed.
+Other work already exceeds capacity with the selected task's cost set to 0.
+Interval [3,6)   demand 4   capacity 3
+  z  #1..#1  1 x 4 = 4
+Overload witness: at least 1 units cannot fit by 6 on one CPU.
+fresh demand scenario 5 {"horizon": 18, "tasks": [{"id": "x", "execution": 4, "period": 3, "deadline": 3, "offset": 4, "priority": 0}, {"id": "y", "execution": 2, "period": 4, "deadline": 7, "offset": 3, "priority": 1}, {"id": "z", "execution": 1, "period": 6, "deadline": 2, "offset": 4, "priority": 2}]}
+$ glass.py pressure trial.json => 0 
+Earliest overload endpoint through 18: 7
+Interval [4,7)   demand 5   capacity 3
+  x  #1..#1  1 x 4 = 4
+  z  #1..#1  1 x 1 = 1
+Overload witness: at least 2 units cannot fit by 7 on one CPU.
+$ glass.py budget trial.json --task y --through 18 => 0 
+Finite-window demand budget for y, through 18. All other costs fixed.
+Other work already exceeds capacity with the selected task's cost set to 0.
+Interval [4,7)   demand 5   capacity 3
+  x  #1..#1  1 x 4 = 4
+  z  #1..#1  1 x 1 = 1
+Overload witness: at least 2 units cannot fit by 7 on one CPU.
+fresh demand scenario 6 {"horizon": 11, "tasks": [{"id": "x", "execution": 4, "period": 2, "deadline": 9, "offset": 2, "priority": 0}, {"id": "y", "execution": 3, "period": 3, "deadline": 6, "offset": 2, "priority": 1}, {"id": "z", "execution": 2, "period": 6, "deadline": 9, "offset": 2, "priority": 2}]}
+$ glass.py pressure trial.json => 0 
+Earliest overload endpoint through 11: 11
+Interval [2,11)   demand 12   capacity 9
+  x  #1..#1  1 x 4 = 4
+  y  #1..#2  2 x 3 = 6
+  z  #1..#1  1 x 2 = 2
+Overload witness: at least 3 units cannot fit by 11 on one CPU.
+$ glass.py budget trial.json --task y --through 11 => 0 
+Finite-window demand budget for y, through 11. All other costs fixed.
+Maximum integer execution cost satisfying all interval demand inequalities: 1
+First failing cost 2:
+Interval [2,11)   demand 10   capacity 9
+  x  #1..#1  1 x 4 = 4
+  y  #1..#2  2 x 2 = 4
+  z  #1..#1  1 x 2 = 2
+Overload witness: at least 1 units cannot fit by 11 on one CPU.
+fresh demand scenario 7 {"horizon": 13, "tasks": [{"id": "x", "execution": 4, "period": 3, "deadline": 2, "offset": 1, "priority": 0}, {"id": "y", "execution": 2, "period": 2, "deadline": 4, "offset": 4, "priority": 1}, {"id": "z", "execution": 4, "period": 7, "deadline": 4, "offset": 1, "priority": 2}]}
+$ glass.py pressure trial.json => 0 
+Earliest overload endpoint through 13: 3
+Interval [1,3)   demand 4   capacity 2
+  x  #1..#1  1 x 4 = 4
+Overload witness: at least 2 units cannot fit by 3 on one CPU.
+$ glass.py budget trial.json --task y --through 13 => 0 
+Finite-window demand budget for y, through 13. All other costs fixed.
+Other work already exceeds capacity with the selected task's cost set to 0.
+Interval [1,3)   demand 4   capacity 2
+  x  #1..#1  1 x 4 = 4
+Overload witness: at least 2 units cannot fit by 3 on one CPU.
+fresh demand scenario 8 {"horizon": 8, "tasks": [{"id": "x", "execution": 4, "period": 4, "deadline": 8, "offset": 3, "priority": 0}, {"id": "y", "execution": 4, "period": 2, "deadline": 6, "offset": 0, "priority": 1}, {"id": "z", "execution": 2, "period": 7, "deadline": 9, "offset": 3, "priority": 2}]}
+$ glass.py pressure trial.json => 0 
+No interval with excess contained demand through 8 (job deadlines in the window: 2).
+$ glass.py budget trial.json --task y --through 8 => 0 
+Finite-window demand budget for y, through 8. All other costs fixed.
+Maximum integer execution cost satisfying all interval demand inequalities: 4
+First failing cost 5:
+Interval [0,8)   demand 10   capacity 8
+  y  #1..#2  2 x 5 = 10
+Overload witness: at least 2 units cannot fit by 8 on one CPU.
+$ glass.py run trial.json --policy fp --out ties.json => 0 
+FP   window [0,8]   CPU busy 6/8
+First deadline miss at 2   B#1 (owed 2), C#1 (owed 2)
+task  released  completed  missed  pending  max completed response
+A  1  1  0  0  2
+B  1  1  1  0  4
+C  1  1  1  0  6
+$ glass.py audit ties.json --job C#1 => 0 
+First miss at 2, cohort: B#1, C#1
+Audit C#1 under FP   release=0   due=2   demand=2
+CPU occupancy while the selected job was pending:
+  [0,2)  A#1  2  task ID: A < C
+Window 2 = self 0 + other jobs 2
+Demand 2 = self 0 + owed 2
+  FP  C#1  owed at 2=2  finish=6  response=6
+  EDF  C#1  owed at 2=2  finish=6  response=6
+$ glass.py pressure trial.json --through 1 => 0 
+No interval with excess contained demand through 1 (job deadlines in the window: 0).
+$ glass.py pressure trial.json --interval 0 2 => 0 
+Interval [0,2)   demand 6   capacity 2
+  A  #1..#1  1 x 2 = 2
+  B  #1..#1  1 x 2 = 2
+  C  #1..#1  1 x 2 = 2
+Overload witness: at least 4 units cannot fit by 2 on one CPU.
+$ glass.py pressure trial.json --interval 3 2 => 2 
+error: interval must satisfy 0 <= start < end <= 8
+$ glass.py pressure trial.json --through 10 => 2 
+error: through must be in [0, 8]
+$ glass.py audit ties.json --job A#1 => 2 
+error: choose a first-miss job from B#1, C#1
+$ glass.py budget /tmp/a93e6c-rruntime-final-Si3v1V/deadline-glass--a93e6c--p14/examples/dresden-thirds.json --task T3 => 0 
+Finite-window demand budget for T3, through 36. All other costs fixed.
+Maximum integer execution cost satisfying all interval demand inequalities: 4
+First failing cost 5:
+Interval [0,36)   demand 39   capacity 36
+  T1  #1..#2  2 x 6 = 12
+  T2  #1..#4  4 x 3 = 12
+  T3  #1..#3  3 x 5 = 15
+Overload witness: at least 3 units cannot fit by 36 on one CPU.
+all independently enumerated interval witnesses, budgets and audit ties matched
+
+--- Independent reviewer script; place beside the extracted project and run with python -B ---
+import json, subprocess, sys, tempfile
+from pathlib import Path
+app=Path(__file__).parent/'deadline-glass--a93e6c--p14'/'glass.py'
+ex=app.parent/'examples'
+def call(wd,*args,code=0):
+    r=subprocess.run([sys.executable,'-B',str(app),*map(str,args)],cwd=wd,text=True,capture_output=True)
+    print('$ glass.py',*args,'=>',r.returncode,'\n'+(r.stdout+r.stderr).strip()); assert r.returncode==code
+    return r.stdout
+def dump(path,o): path.write_text(json.dumps(o,ensure_ascii=False))
+# Interval results computed by repeatedly scanning all static releases at each tick.
+def oracle(spec,policy):
+    H=spec['horizon']
+    jobs={}
+    for t in spec['tasks']:
+        for num,r in enumerate(range(t.get('offset',0),H,t['period']),1):
+            job=t['id']+'#'+str(num)
+            jobs[job]={'release':r,'deadline':r+t['deadline'],'remaining':t['execution'],'finish':None,'miss_remaining':None,'task':t['id'],'priority':t['priority']}
+    cpu=[]
+    for now in range(H+1):
+        for j in jobs.values():
+            if j['deadline']==now and j['remaining']: j['miss_remaining']=j['remaining']
+        candidates=[(name,j) for name,j in jobs.items() if j['release']<=now and j['remaining']]
+        if now<H:
+            if not candidates: cpu.append(None); continue
+            col='deadline' if policy=='edf' else 'priority'
+            name,j=min(candidates,key=lambda p:(p[1][col],p[1]['release'],p[1]['task']))
+            cpu.append(name); j['remaining']-=1
+            if not j['remaining']: j['finish']=now+1
+    return jobs,cpu
+with tempfile.TemporaryDirectory() as tmp:
+    wd=Path(tmp); scenario=wd/'new.json'
+    spec={'horizon':13,'tasks':[{'id':'B','execution':3,'period':4,'deadline':5,'priority':1},{'id':'α','execution':2,'period':6,'deadline':3,'offset':1,'priority':2},{'id':'A','execution':2,'period':5,'deadline':4,'offset':1,'priority':0},{'id':'OUT','execution':600,'period':1,'deadline':1,'offset':13,'priority':0}]}
+    dump(scenario,spec);print('independent scenario',json.dumps(spec,ensure_ascii=False))
+    call(wd,'compare','new.json')
+    for policy in ['edf','fp']:
+        call(wd,'run','new.json','--policy',policy,'--out',policy+'.json')
+        trace=json.loads((wd/(policy+'.json')).read_text())
+        expected,cpu=oracle(spec,policy)
+        got=[s['job'] for s in trace['segments'] for _ in range(s['start'],s['end'])]
+        assert got==cpu
+        assert {j['id'] for j in trace['jobs']}==set(expected)
+        for j in trace['jobs']:
+            e=expected[j['id']]
+            for k in ['release','deadline','remaining','finish','miss_remaining']:
+                assert e[k]==j[k]
+            assert j['response']==(e['finish']-e['release'] if e['finish'] is not None else None)
+        print('independent tick CPU',cpu,'all',len(expected),'jobs compared')
+        call(wd,'at',policy+'.json','13')
+        call(wd,'at',policy+'.json','4')
+        call(wd,'explain',policy+'.json')
+        call(wd,'jobs',policy+'.json','--task','α')
+    call(wd,'run',ex/'uppsala.json','--policy','fp','--horizon',9,'--out','saved.json')
+    original=(wd/'saved.json').read_bytes(); assert original==(app.parent/'evidence/uppsala-fp-h9.json').read_bytes(); print('Uppsala regenerated JSON byte-identical to archive')
+    broken=json.loads(original); broken['jobs'][0]['response']=999; dump(wd/'corrupt.json',broken)
+    call(wd,'replay','corrupt.json',code=2)
+    call(wd,'at','saved.json',10,code=2)
+    spec['horizon']=False; dump(scenario,spec)
+    call(wd,'run','new.json','--policy','fp','--out','saved.json',code=2); assert (wd/'saved.json').read_bytes()==original; print('existing trace preserved after invalid request')
+    spec['horizon']=7; dump(scenario,spec)
+    call(wd,'run','new.json','--policy','fp','--out','saved.json',code=2)
+    assert (wd/'saved.json').read_bytes()==original
+    call(wd,'run','new.json','--policy','fp','--out','saved.json','--replace')
+    call(wd,'replay','saved.json','--from',4,'--to',4)
+print('Independent P14 observations reproduced.')
+import random,re
+def intervals(spec,H,name=None,candidate=None):
+    jobs=[]
+    for x in spec['tasks']:
+        for r in range(x.get('offset',0),H,x['period']):
+            jobs.append((r,r+x['deadline'],candidate if x['id']==name else x['execution']))
+    for b in range(1,H+1):
+        excess=[(sum(c for r,d,c in jobs if r>=a and d<=b)-(b-a),a) for a in range(b)]
+        value,start=max(excess)
+        if value>0:return (start,b,value)
+def result(wit,output):
+    if wit is None: assert 'No interval with excess' in output; return
+    a,b,e=wit
+    assert f'[{a},{b})   demand {b-a+e}   capacity {b-a}' in output
+    assert f'at least {e} units' in output
+def auditbud(spec,H,name,path,wd):
+    found=call(wd,'budget',path.name,'--task',name,'--through',H)
+    base=intervals(spec,H,name,0)
+    if base:
+        assert 'Other work already exceeds' in found
+        result(base,found); return
+    task=next(x for x in spec['tasks'] if x['id']==name)
+    if task.get('offset',0)+task['deadline']>H:
+        assert 'no finite upper bound' in found; return
+    first=next(c for c in range(1,task['deadline']+2) if intervals(spec,H,name,c))
+    assert f'all interval demand inequalities: {first-1}' in found
+    result(intervals(spec,H,name,first),found)
+with tempfile.TemporaryDirectory() as tmp:
+    wd=Path(tmp); path=wd/'trial.json'
+    rng=random.Random(637884)
+    for k in range(9):
+        H=rng.randint(5,18)
+        tasks=[{'id':name,'execution':rng.randint(1,4),'period':rng.randint(2,7),'deadline':rng.randint(2,9),'offset':rng.randint(0,4),'priority':idx} for idx,name in enumerate(['x','y','z'])]
+        spec={'horizon':H,'tasks':tasks}; dump(path,spec)
+        print('fresh demand scenario',k,json.dumps(spec))
+        v=call(wd,'pressure',path.name);result(intervals(spec,H),v)
+        auditbud(spec,H,'y',path,wd)
+    s={'horizon':8,'tasks':[{'id':name,'execution':2,'period':9,'deadline':2,'priority':0} for name in ['A','B','C']]}
+    dump(path,s);call(wd,'run',path.name,'--policy','fp','--out','ties.json')
+    report=call(wd,'audit','ties.json','--job','C#1')
+    assert 'cohort: B#1, C#1' in report and 'task ID: A < C' in report and 'Window 2 = self 0 + other jobs 2' in report
+    v=call(wd,'pressure',path.name,'--through',1);result(None,v)
+    v=call(wd,'pressure',path.name,'--interval',0,2);result((0,2,4),v)
+    call(wd,'pressure',path.name,'--interval',3,2,code=2)
+    call(wd,'pressure',path.name,'--through',10,code=2)
+    twin=call(wd,'audit','ties.json','--job','A#1',code=2)
+    call(wd,'budget',ex/'dresden-thirds.json','--task','T3')
+    print('all independently enumerated interval witnesses, budgets and audit ties matched')

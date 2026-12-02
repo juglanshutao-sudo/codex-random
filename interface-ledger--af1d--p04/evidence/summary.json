@@ -1,0 +1,155 @@
+{
+  "criteria": {
+    "at_least_80_percent_strict_wins": true,
+    "at_least_10x_median_gain": true,
+    "at_least_2x_over_aligned_uniform_p0.25": true,
+    "at_least_2x_over_aligned_uniform_p0.5": true
+  },
+  "supported": true,
+  "plain_comparison": {
+    "cases": 78,
+    "wins": 78,
+    "ties": 0,
+    "losses": 0,
+    "baseline_median": 0.0012185986074097488,
+    "candidate_median": 2.0218928391546598e-06,
+    "median_paired_difference": -0.0012185760426223213
+  },
+  "aligned_comparison_by_power": {
+    "0.25": {
+      "cases": 26,
+      "wins": 26,
+      "ties": 0,
+      "losses": 0,
+      "baseline_median": 0.00010130257471913096,
+      "candidate_median": 6.7448063775232825e-06,
+      "median_paired_difference": -9.441383610586662e-05
+    },
+    "0.5": {
+      "cases": 26,
+      "wins": 26,
+      "ties": 0,
+      "losses": 0,
+      "baseline_median": 2.490316035369533e-05,
+      "candidate_median": 2.0218928391546598e-06,
+      "median_paired_difference": -2.2935323779949002e-05
+    },
+    "1.5": {
+      "cases": 26,
+      "wins": 26,
+      "ties": 0,
+      "losses": 0,
+      "baseline_median": 6.366003321711666e-08,
+      "candidate_median": 2.7073041336533876e-08,
+      "median_paired_difference": -3.724914041103311e-08
+    }
+  },
+  "median_error_by_budget": {
+    "44": {
+      "uniform": 0.0038743430646583366,
+      "aligned-uniform": 0.0001414004882006048,
+      "adaptive": 0.0026169992624181515,
+      "aligned-adaptive": 0.00021570673354115444
+    },
+    "76": {
+      "uniform": 0.0022672009601694965,
+      "aligned-uniform": 6.227730141317167e-05,
+      "adaptive": 9.993944468500437e-05,
+      "aligned-adaptive": 2.8457014059179997e-05
+    },
+    "140": {
+      "uniform": 0.0012185986074097488,
+      "aligned-uniform": 2.490316035369533e-05,
+      "adaptive": 0.0001093912526473062,
+      "aligned-adaptive": 2.0218928391546598e-06
+    },
+    "268": {
+      "uniform": 0.0006822704110753253,
+      "aligned-uniform": 9.404586285732819e-06,
+      "adaptive": 2.4897984461924594e-06,
+      "aligned-adaptive": 1.1980715491910487e-07
+    }
+  },
+  "shifted_vs_exact_hint": {
+    "-0.0078125": {
+      "aligned-uniform": {
+        "cases": 78,
+        "wins": 0,
+        "ties": 0,
+        "losses": 78,
+        "baseline_median": 2.490316035369533e-05,
+        "candidate_median": 0.0005746569092377474,
+        "median_paired_difference": 0.0005535080401754544
+      },
+      "aligned-adaptive": {
+        "cases": 78,
+        "wins": 11,
+        "ties": 0,
+        "losses": 67,
+        "baseline_median": 2.0218928391546598e-06,
+        "candidate_median": 2.3272031770660284e-05,
+        "median_paired_difference": 1.9724736854520586e-05
+      }
+    },
+    "-0.0009765625": {
+      "aligned-uniform": {
+        "cases": 78,
+        "wins": 0,
+        "ties": 0,
+        "losses": 78,
+        "baseline_median": 2.490316035369533e-05,
+        "candidate_median": 0.000692460677856499,
+        "median_paired_difference": 0.0006675717514416646
+      },
+      "aligned-adaptive": {
+        "cases": 78,
+        "wins": 8,
+        "ties": 0,
+        "losses": 70,
+        "baseline_median": 2.0218928391546598e-06,
+        "candidate_median": 4.141814535990607e-05,
+        "median_paired_difference": 3.6146931646219294e-05
+      }
+    },
+    "0.0009765625": {
+      "aligned-uniform": {
+        "cases": 78,
+        "wins": 0,
+        "ties": 0,
+        "losses": 78,
+        "baseline_median": 2.490316035369533e-05,
+        "candidate_median": 0.0006747271211667849,
+        "median_paired_difference": 0.0006498442552816952
+      },
+      "aligned-adaptive": {
+        "cases": 78,
+        "wins": 8,
+        "ties": 0,
+        "losses": 70,
+        "baseline_median": 2.0218928391546598e-06,
+        "candidate_median": 3.569384630003336e-05,
+        "median_paired_difference": 3.214366915205158e-05
+      }
+    },
+    "0.0078125": {
+      "aligned-uniform": {
+        "cases": 78,
+        "wins": 3,
+        "ties": 0,
+        "losses": 75,
+        "baseline_median": 2.490316035369533e-05,
+        "candidate_median": 0.00034725074185182336,
+        "median_paired_difference": 0.0003240994064389602
+      },
+      "aligned-adaptive": {
+        "cases": 78,
+        "wins": 11,
+        "ties": 0,
+        "losses": 67,
+        "baseline_median": 2.0218928391546598e-06,
+        "candidate_median": 2.143934979437212e-05,
+        "median_paired_difference": 2.0270387889015362e-05
+      }
+    }
+  }
+}

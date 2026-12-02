@@ -1,0 +1,35 @@
+{
+  "rate": 12000,
+  "samples": 39600,
+  "iterations": 60,
+  "names": [
+    "glass",
+    "reed",
+    "wood"
+  ],
+  "frames": 311,
+  "mix_peak_fs": 0.288970947265625,
+  "wave_sum_max_abs_error": 1.1175870895385742e-08,
+  "relative_magnitude_fit_error": 0.09743751277529705,
+  "ambiguous_energy_fraction": 0.028951029534464594,
+  "max_cross_source_atom_cosine": 0.8633246191399532,
+  "tracks": {
+    "glass": {
+      "rms_fs": 0.030812564575638048,
+      "peak_fs": 0.16900907456874847,
+      "mask_energy_share": 0.23833689999441054
+    },
+    "reed": {
+      "rms_fs": 0.0495781122362978,
+      "peak_fs": 0.15190789103507996,
+      "mask_energy_share": 0.604716124237885
+    },
+    "wood": {
+      "rms_fs": 0.02338367814056188,
+      "peak_fs": 0.15740036964416504,
+      "mask_energy_share": 0.15694697576770428
+    }
+  },
+  "input_sha256": "999318b7b62b293c2dd6b2e869b3e25bc5d42fc6385b5caa57d6e049a7e21e67",
+  "model_sha256": "e78843811e59815486fbce8f3a6011f1235cd94e702098d1f80a6c5106644747"
+}

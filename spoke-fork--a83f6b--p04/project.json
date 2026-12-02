@@ -1,0 +1,50 @@
+{
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P04",
+  "slot": "P04",
+  "name": "Spoke Fork",
+  "category": "F",
+  "purpose": "机械振动实验者从弦的一阶与二阶共振频率估算张力，核验弯曲刚度偏差",
+  "main_user_action": "在明确的简支张紧梁模型中比较理想弦、双谐波修正和多阶拟合，扫描频率测量误差",
+  "core_mechanism": "利用不同模态中张力项按阶数平方而刚度项按四次方增长，解耦线密度已知时的张力与刚度并构造模型失配反例",
+  "inputs_outputs": "有单位的模拟模态频率 → 张力偏差、噪声放大、失效区域与原始试验表",
+  "path": "spoke-fork--a83f6b--p04",
+  "owner": "/root/p04",
+  "exploratory": true,
+  "status": "研发与独立复验通过",
+  "acceptance": "passed",
+  "registration_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
+  "claim_event": "ff32d78f-c998-409d-a62d-f564da1074c9",
+  "versions": {
+    "v1": "1d7701fe6cff2b611b64efdaabc54f844fd22a2c",
+    "final": "2b47754d4104ef5ed782dd3c922630695e1fb8ad"
+  },
+  "demo": "docs/bounded-geometry.md",
+  "version": "2b47754d4104ef5ed782dd3c922630695e1fb8ad",
+  "source": "README.md",
+  "run": "python example.py",
+  "review": "docs/reviews/README.md",
+  "reviews": [
+    {
+      "reviewer": "/root/literature",
+      "role": "literature",
+      "revision": "2b47754d4104ef5ed782dd3c922630695e1fb8ad",
+      "verdict": "pass",
+      "report": "docs/reviews/P04-literature-final.md"
+    },
+    {
+      "reviewer": "/root/method",
+      "role": "method",
+      "revision": "2b47754d4104ef5ed782dd3c922630695e1fb8ad",
+      "verdict": "pass",
+      "report": "docs/reviews/P04-method-final.md"
+    },
+    {
+      "reviewer": "/root/replication",
+      "role": "replication",
+      "revision": "2b47754d4104ef5ed782dd3c922630695e1fb8ad",
+      "verdict": "pass",
+      "report": "docs/reviews/P04-replication-final.md"
+    }
+  ]
+}

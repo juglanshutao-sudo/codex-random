@@ -1,0 +1,36 @@
+{
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P14",
+  "slot": "P14",
+  "name": "Rate Rehearsal",
+  "category": "G",
+  "purpose": "信号处理图设计者验证固定速率数据流能否周期运行",
+  "main_user_action": "输入 actor 与有初始令牌的 FIFO，求最简重复次数、执行表及逐边峰值",
+  "core_mechanism": "用有理数传播同步数据流平衡方程，在限定执行次数下逐次调度使能 actor，回放周期净变化和阻塞证据",
+  "inputs_outputs": "生产消费率图 → 重复向量、周期调度、缓冲峰与停滞见证",
+  "path": "rate-rehearsal--a83f6b--p14",
+  "owner": "/root/p14",
+  "exploratory": false,
+  "status": "研发与独立复验通过",
+  "acceptance": "passed",
+  "registration_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
+  "claim_event": "90f83c90-3ed8-442f-974c-240cbb177540",
+  "versions": {
+    "v1": "c0706b111cada7f228c0c148f7efa8dde4cace66",
+    "final": "189c2a349ab558105cf956681fbf9bb2d235f15b"
+  },
+  "version": "189c2a349ab558105cf956681fbf9bb2d235f15b",
+  "demo": "evidence/batching.txt",
+  "source": "README.md",
+  "run": "python -B rate.py optimize examples/batching.json --trace",
+  "review": "docs/reviews/README.md",
+  "reviews": [
+    {
+      "reviewer": "/root/systems",
+      "role": "systems",
+      "revision": "189c2a349ab558105cf956681fbf9bb2d235f15b",
+      "verdict": "pass",
+      "report": "docs/reviews/P14-systems-final.md"
+    }
+  ]
+}

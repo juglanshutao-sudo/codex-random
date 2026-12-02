@@ -1,0 +1,21 @@
+{
+  "policy": {
+    "mode": "deadline",
+    "capacity": 4,
+    "window_us": 60
+  },
+  "setup_us": 100,
+  "per_record_us": 10,
+  "close_us": 1000,
+  "requests": 4,
+  "flushes": 2,
+  "p50_us": 160,
+  "p99_us": 210,
+  "max_us": 210,
+  "peak_queued": 3,
+  "device_busy_us": 240,
+  "elapsed_us": 300,
+  "end_to_end_per_s": 13333.333,
+  "total_busy_wait_us": 100,
+  "total_idle_wait_us": 90
+}

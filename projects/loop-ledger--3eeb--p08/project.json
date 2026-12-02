@@ -1,0 +1,32 @@
+{
+  "batch_id": "20261202-3eeb2655",
+  "project_id": "20261202-3eeb2655-P08",
+  "slot": "P08",
+  "title": "环点账簿",
+  "category": "D",
+  "owner": "/root/p08",
+  "purpose": "采样制作者检查或改写WAVE乐器循环标记",
+  "main_user_action": "采样制作者检查或改写WAVE乐器循环标记",
+  "core_mechanism": "解析RIFF smpl循环并保留音频与未知块，导出可核对的区间",
+  "project_path": "projects/loop-ledger--3eeb--p08",
+  "inputs_outputs": "PCM WAV及循环定义→带元数据的WAV和校验",
+  "validation": "合成音频回读逐字节核对",
+  "name": "环点账簿",
+  "description": "采样制作者检查或改写WAVE乐器循环标记",
+  "status": "研发验收通过",
+  "version": "0eb0268",
+  "exploratory": false,
+  "demand_evidence": [
+    "https://mbsi.org/plaintextjournal/volume-69-no-1-january-february-2023/",
+    "https://storage.korg.com/korgms/support/Sample_Builder/Sample_Builder_OM_E.pdf"
+  ],
+  "reviewers": [
+    "p07"
+  ],
+  "run": "python loop_ledger.py inspect examples/instrument.wav",
+  "demo": "examples/audition.wav",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/p07.md"
+  ]
+}

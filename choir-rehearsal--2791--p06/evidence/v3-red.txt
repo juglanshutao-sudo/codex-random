@@ -1,0 +1,27 @@
+test_rehearse_final_bar_rearticulates_sustained_note (test_cli.CliTest.test_rehearse_final_bar_rearticulates_sustained_note) ... FAIL
+test_rehearse_middle_bar_excludes_next_tempo (test_cli.CliTest.test_rehearse_middle_bar_excludes_next_tempo) ... FAIL
+
+======================================================================
+FAIL: test_rehearse_final_bar_rearticulates_sustained_note (test_cli.CliTest.test_rehearse_final_bar_rearticulates_sustained_note)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/choir-rehearsal--2791--p06/tests/test_cli.py", line 166, in test_rehearse_final_bar_rearticulates_sustained_note
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : usage: choir.py [-h] {inspect,export} ...
+choir.py: error: unrecognized arguments: --bars 3-3
+
+
+======================================================================
+FAIL: test_rehearse_middle_bar_excludes_next_tempo (test_cli.CliTest.test_rehearse_middle_bar_excludes_next_tempo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/choir-rehearsal--2791--p06/tests/test_cli.py", line 177, in test_rehearse_middle_bar_excludes_next_tempo
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : usage: choir.py [-h] {inspect,export} ...
+choir.py: error: unrecognized arguments: --bars 2-2
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.270s
+
+FAILED (failures=2)

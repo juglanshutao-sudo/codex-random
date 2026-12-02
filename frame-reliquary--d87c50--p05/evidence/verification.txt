@@ -1,0 +1,17 @@
+test_invalid_metadata_leaves_no_stills (test_metadata.MetadataTests.test_invalid_metadata_leaves_no_stills) ... ok
+test_reopen_every_metadata_bearing_still (test_metadata.MetadataTests.test_reopen_every_metadata_bearing_still) ... ok
+test_corruption_and_existing_output (test_reliquary.ExportTests.test_corruption_and_existing_output) ... ok
+test_ffmpeg_both_poster_modes (test_reliquary.ExportTests.test_ffmpeg_both_poster_modes) ... ok
+test_low_depth_grayscale_transparency (test_reliquary.ExportTests.test_low_depth_grayscale_transparency) ... ok
+test_partial_first_frame_from_blank_and_first_previous (test_reliquary.ExportTests.test_partial_first_frame_from_blank_and_first_previous) ... ok
+test_semantics_and_exact_timeline (test_reliquary.ExportTests.test_semantics_and_exact_timeline) ... ok
+test_every_sample (test_verify.ArchiveAudit.test_every_sample) ... ok
+test_mutated_frame_digest_and_source (test_verify.ArchiveAudit.test_mutated_frame_digest_and_source) ... ok
+test_rehashed_pixel_change_detected_by_decoder (test_verify.ArchiveAudit.test_rehashed_pixel_change_detected_by_decoder) ... ok
+test_source_control_forgery_and_unexpected_member (test_verify.ArchiveAudit.test_source_control_forgery_and_unexpected_member) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.020s
+
+OK
+Verified 7 frames, 228,480 RGBA pixels and 97/60 seconds against source controls and FFmpeg.

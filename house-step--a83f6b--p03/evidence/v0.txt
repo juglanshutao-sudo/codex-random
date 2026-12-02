@@ -1,0 +1,11 @@
+test_even_split_cutoff_tie (test_house.FormulaTests.test_even_split_cutoff_tie) ... ok
+test_exact_allocation (test_house.FormulaTests.test_exact_allocation) ... ok
+test_known_hamilton (test_house.FormulaTests.test_known_hamilton) ... ok
+test_webster_tie (test_house.FormulaTests.test_webster_tie) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+weights (2560, 3315, 995, 5012) seats 20 Hamilton allocation, residues, tie ((4, 6, 2, 8), (3672, 6890, 8018, 5184), 'strict') Webster (4, 6, 2, 8)
+weights (1, 1, 1) seats 4 Hamilton allocation, residues, tie ((2, 1, 1), (1, 1, 1), 'cutoff') Webster (2, 1, 1)

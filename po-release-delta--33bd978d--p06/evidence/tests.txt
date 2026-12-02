@@ -1,0 +1,22 @@
+test_equal_translation_counts_hide_new_losses (test_cli.ReleaseCheck.test_equal_translation_counts_hide_new_losses) ... ok
+test_self_comparison_does_not_block_on_existing_debt (test_cli.ReleaseCheck.test_self_comparison_does_not_block_on_existing_debt) ... ok
+test_default_review_and_opt_in_gate (test_contracts.ReleaseGuardrails.test_default_review_and_opt_in_gate) ... ok
+test_explicit_format_opt_out_without_template_is_respected (test_contracts.ReleaseGuardrails.test_explicit_format_opt_out_without_template_is_respected) ... ok
+test_missing_format_flag_cannot_hide_newly_mistyped_translation (test_contracts.ReleaseGuardrails.test_missing_format_flag_cannot_hide_newly_mistyped_translation) ... ok
+test_plain_empty_file_does_not_pass_as_retired_catalog (test_contracts.ReleaseGuardrails.test_plain_empty_file_does_not_pass_as_retired_catalog) ... ok
+test_known_invalid_contract_blocks_unimplemented_extension_advisory (test_contracts.ReleaseSemantics.test_known_invalid_contract_blocks_unimplemented_extension_advisory) ... ok
+test_plural_nonnumeric_omission_blocks (test_contracts.ReleaseSemantics.test_plural_nonnumeric_omission_blocks) ... ok
+test_required_removal_gates_without_charging_retirements (test_contracts.ReleaseSemantics.test_required_removal_gates_without_charging_retirements) ... ok
+test_same_key_fixed_and_introduced_independently (test_contracts.ReleaseSemantics.test_same_key_fixed_and_introduced_independently) ... ok
+test_template_format_authoritative_even_if_both_po_miss_flag (test_contracts.ReleaseSemantics.test_template_format_authoritative_even_if_both_po_miss_flag) ... ok
+test_two_locales_never_compared (test_contracts.ReleaseSemantics.test_two_locales_never_compared) ... ok
+test_comments_obsolete_previous_and_multiline (test_contracts.Syntax.test_comments_obsolete_previous_and_multiline) ... ok
+test_duplicate_and_malformed_inputs (test_contracts.Syntax.test_duplicate_and_malformed_inputs) ... ok
+test_dynamic_width_precision_reordering (test_contracts.Syntax.test_dynamic_width_precision_reordering) ... ok
+test_empty_context_absence_are_distinct (test_contracts.Syntax.test_empty_context_absence_are_distinct) ... ok
+test_one_byte_escapes_spanning_lines (test_contracts.Syntax.test_one_byte_escapes_spanning_lines) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.094s
+
+OK

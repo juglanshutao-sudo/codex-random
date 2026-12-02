@@ -1,0 +1,36 @@
+{
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P11",
+  "slot": "P11",
+  "name": "Filter Folio",
+  "category": "D",
+  "purpose": "图像作者要把两幅灰度图叠在同一张可分色阅读的印版上",
+  "main_user_action": "设置红青观察滤镜和墨色范围，编译并分别预演两幅图",
+  "core_mechanism": "在标定的线性滤镜透过矩阵和色域内逐像素解受约束的双图编码并输出残差",
+  "inputs_outputs": "双灰度图、滤镜系数 → 合成图、双通道观察校样及误差",
+  "path": "filter-folio--a83f6b--p11",
+  "owner": "/root/p11",
+  "exploratory": false,
+  "status": "研发与独立复验通过",
+  "acceptance": "passed",
+  "registration_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
+  "claim_event": "c6445d9c-773a-4ffa-b0e0-8eada68ef7be",
+  "versions": {
+    "v1": "d0b1d159c6bd5866242188d80b1ecf3658383368",
+    "final": "cb40cc9206640258c083aab5fb85c04cc40772e1"
+  },
+  "version": "cb40cc9206640258c083aab5fb85c04cc40772e1",
+  "demo": "preview.png",
+  "source": "README.md",
+  "run": "python folio.py render examples/calibrated-tide my-tide-proofs",
+  "review": "docs/reviews/README.md",
+  "reviews": [
+    {
+      "reviewer": "/root/systems",
+      "role": "systems",
+      "revision": "cb40cc9206640258c083aab5fb85c04cc40772e1",
+      "verdict": "pass",
+      "report": "docs/reviews/P11-systems-final.md"
+    }
+  ]
+}

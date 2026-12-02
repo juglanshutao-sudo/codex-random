@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "attributes": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "keys": [
+    [
+      "A",
+      "D"
+    ],
+    [
+      "B",
+      "D"
+    ],
+    [
+      "C",
+      "D"
+    ]
+  ],
+  "closures": [
+    {
+      "seed": [
+        "C",
+        "D"
+      ],
+      "result": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "steps": [
+        {
+          "fd": 3,
+          "added": [
+            "A"
+          ]
+        },
+        {
+          "fd": 1,
+          "added": [
+            "B"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": [
+        "D"
+      ],
+      "result": [
+        "D"
+      ],
+      "steps": []
+    }
+  ],
+  "preservation": {
+    "preserved": false,
+    "checks": [
+      {
+        "fd": 1,
+        "ok": false,
+        "reached": [
+          "A",
+          "C"
+        ],
+        "missing": [
+          "B"
+        ],
+        "steps": [
+          {
+            "part": 2,
+            "seed": [
+              "A"
+            ],
+            "added": [
+              "C"
+            ],
+            "derivation": [
+              {
+                "fd": 1,
+                "added": [
+                  "B"
+                ]
+              },
+              {
+                "fd": 2,
+                "added": [
+                  "C"
+                ]
+              }
+            ]
+          }
+        ],
+        "witness": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "fd": 2,
+        "ok": true,
+        "reached": [
+          "B",
+          "C"
+        ],
+        "missing": [],
+        "steps": [
+          {
+            "part": 3,
+            "seed": [
+              "B"
+            ],
+            "added": [
+              "C"
+            ],
+            "derivation": [
+              {
+                "fd": 2,
+                "added": [
+                  "C"
+                ]
+              }
+            ]
+          }
+        ],
+        "witness": null
+      },
+      {
+        "fd": 3,
+        "ok": false,
+        "reached": [
+          "B",
+          "C",
+          "D"
+        ],
+        "missing": [
+          "A"
+        ],
+        "steps": [
+          {
+            "part": 3,
+            "seed": [
+              "C",
+              "D"
+            ],
+            "added": [
+              "B"
+            ],
+            "derivation": [
+              {
+                "fd": 3,
+                "added": [
+                  "A"
+                ]
+              },
+              {
+                "fd": 1,
+                "added": [
+                  "B"
+                ]
+              }
+            ]
+          }
+        ],
+        "witness": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "chase": {
+    "initial": [
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        2
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "steps": [
+      {
+        "fd": 1,
+        "rows": [
+          1,
+          2
+        ],
+        "column": "B",
+        "old": 2,
+        "new": 1
+      },
+      {
+        "fd": 2,
+        "rows": [
+          1,
+          2
+        ],
+        "column": "C",
+        "old": 1,
+        "new": 0
+      },
+      {
+        "fd": 3,
+        "rows": [
+          1,
+          3
+        ],
+        "column": "A",
+        "old": 3,
+        "new": 0
+      },
+      {
+        "fd": 1,
+        "rows": [
+          1,
+          3
+        ],
+        "column": "B",
+        "old": 1,
+        "new": 0
+      }
+    ],
+    "final": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "lossless": true,
+    "witness_row": 1,
+    "counterexample": null
+  }
+}

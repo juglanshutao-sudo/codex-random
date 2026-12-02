@@ -1,0 +1,49 @@
+{
+  "project_id": "20261201-fen-781d-P08",
+  "batch_id": "20261201-fen-781d",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "title": "PAM 元组巡检 · pam-tuplecheck",
+  "category": "C",
+  "directory": "pam-tuplecheck--fen--p08",
+  "purpose": "图像管道开发者",
+  "core_mechanism": "识别 P7 帧头和二字节大端样本，逐帧计算按通道的栅格统计",
+  "inputs_outputs": "拼接 PAM → 分帧输出、像素范围和错误偏移",
+  "status": "已完成",
+  "version": "V3",
+  "reviewed_candidate": "4eab4b16eab6030033d870738a366ee6985e4e73",
+  "run": "python3 tuplecheck.py inspect examples/mixed.pam",
+  "demo": "evidence/mixed.jsonl",
+  "exploratory": false,
+  "review": "../_lab/batches/20261201-fen-781d/reviews/P08-final.md",
+  "verification": {
+    "independent_reviewers": [
+      "/root/p14"
+    ],
+    "commands": [
+      [
+        "python3",
+        "-m",
+        "unittest",
+        "-v"
+      ]
+    ],
+    "sha256": {
+      "STAGES.md": "4d6ae7f4d1f307d39b3a43c8c8ac10e5267c4a4a330cbb0e0fdc1a4a99ae2265",
+      "evidence/bench.py": "167c6b6a6b6a5c66d7ebb2d6b0fe56e7419a0b091fbb59066fcfa74a6403f956",
+      "evidence/chunk-benchmark.txt": "370feb34ab1367c89c7a5398cb2877aa678628105b327498fb1219c0bf3c571d",
+      "evidence/ffmpeg-rgb48.jsonl": "f2865aa07749cf91173e4af2d05ccd0973043714f010f59336e7b67a19048456",
+      "evidence/mixed.jsonl": "5a5a6b456b01729891fe773c336b3187061df7e1f1ce43789df3f0315db069ea",
+      "evidence/v0.txt": "6e2677a690e31eb573e904955bef0353907c65e85c2431fec93e9beeb5fe5583",
+      "evidence/v0_probe.py": "5a672574d405a88a29d3b008a02a6742d5c4b694e551ee3bafd125441ae84316",
+      "examples/make_stream.py": "8936ec1729a337ef35d8fd755244d6047f5a6a7b4596d81da48672bbf486474d",
+      "examples/mixed.pam": "e1b971fc8876b279f86fa8c91e42eee141e4c4a48aa67ef932e765d7a66fc337",
+      "test_live.py": "b50f4e00b5d2826e3bb247e0eab5fc379a6713c2e1ca5c3b5ee75a4d4baada7c",
+      "test_tuplecheck.py": "7ae0d09a6ae0ea1d777822f9e952281744af05456cb8eb0834a4c52b2ea717b2",
+      "tuplecheck.py": "bce19f4e9a1ef61a37da2809e7e5f8e4fdfad2f97d95a1fe173659b904510d3a"
+    }
+  },
+  "demand_validated": true,
+  "demand_evidence": "README.md",
+  "integrated_code": "e7df920af3f9c57a88b87d2d8b68592818f49e4a"
+}

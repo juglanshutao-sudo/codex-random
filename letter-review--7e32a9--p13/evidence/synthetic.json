@@ -1,0 +1,212 @@
+{
+  "seed": "letter-review-v1",
+  "grouping": {
+    "rows": 16,
+    "normalized_groups": 16,
+    "retained_groups": 16,
+    "conflicting_groups": 0
+  },
+  "splits": [
+    12,
+    2,
+    2
+  ],
+  "spam_by_split": [
+    6,
+    1,
+    1
+  ],
+  "calibration": {
+    "slope": 0.7004083343926031,
+    "intercept": -0.04921309460864279
+  },
+  "majority_prior": {
+    "confusion": {
+      "tp": 1,
+      "fp": 1,
+      "tn": 0,
+      "fn": 0
+    },
+    "brier": 0.25,
+    "log_loss": 0.6931471805599453,
+    "ece_10": 0.0,
+    "bins": [
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 2,
+        "sum_probability": 1.0,
+        "spam_count": 1
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      }
+    ]
+  },
+  "raw": {
+    "confusion": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 1,
+      "fn": 0
+    },
+    "brier": 0.056355555555555506,
+    "log_loss": 0.22314355131420965,
+    "ece_10": 0.1866666666666665,
+    "bins": [
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 1,
+        "sum_probability": 0.3333333333333332,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 1,
+        "sum_probability": 0.9600000000000002,
+        "spam_count": 1
+      }
+    ]
+  },
+  "calibrated": {
+    "confusion": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 1,
+      "fn": 0
+    },
+    "brier": 0.07342391208916203,
+    "log_loss": 0.28427373686268353,
+    "ece_10": 0.23564097498067513,
+    "bins": [
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 1,
+        "sum_probability": 0.36942155279120364,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 1,
+        "sum_probability": 0.8981396028298534,
+        "spam_count": 1
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      }
+    ]
+  }
+}

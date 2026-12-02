@@ -1,0 +1,17 @@
+{
+  "total": 2,
+  "recovered": 2,
+  "failed": 0,
+  "dut": "dut.s2p",
+  "z0_ohm": 50.0,
+  "left_outer": 1,
+  "right_outer": 1,
+  "min_transmission": 1e-12,
+  "max_condition": 100000000.0,
+  "max_residual": 1e-09,
+  "inputs": {
+    "measured": "examples/hand/measured.s2p",
+    "left": "examples/hand/left.s2p",
+    "right": "examples/hand/right.s2p"
+  }
+}

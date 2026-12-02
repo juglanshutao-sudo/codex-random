@@ -1,0 +1,10 @@
+# Running balance of two entries; the existing cell is overwritten.
+READ
+STORE balance
+READ
+LOAD balance
+ADD
+DUP
+STORE balance
+EMIT
+HALT

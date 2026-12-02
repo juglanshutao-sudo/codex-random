@@ -1,0 +1,35 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calframe.py --lights /tmp/tmpexb0g2n3/lights --masters sample/masters/common --profile sample/profile.json --format json 
+case baseline exit 0
+summary {'ready': True, 'lights': 2, 'covered': 2, 'masters': 3, 'problems': 0} needs [] problems []
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calframe.py --lights /tmp/tmpexb0g2n3/lights --masters sample/masters/common --profile sample/profile.json --format json 
+case facts exit 0
+summary {'ready': True, 'lights': 2, 'covered': 2, 'masters': 3, 'problems': 0} needs [] problems []
+input metadata [('kind', 'light'), ('detector', 'CCD-A/West'), ('bin_x', '1'), ('bin_y', '1'), ('gain', '100'), ('offset', '20'), ('filter', 'R'), ('train', 'RC8/reducer A'), ('exposure_s', '60'), ('temperature_C', '-10'), ('width', '48'), ('height', '32')]
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calframe.py --lights /tmp/tmpexb0g2n3/lights --masters sample/masters/common --profile sample/profile.json --format json 
+case two other-detector lights exit 1
+summary {'ready': False, 'lights': 2, 'covered': 0, 'masters': 3, 'problems': 0} needs [('bias', 2), ('dark', 2), ('flat', 2)] problems []
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calframe.py --lights /tmp/tmpexb0g2n3/lights --masters sample/masters/common --profile sample/profile.json --format json 
+case mixed malformed SIMPLE exit 1
+Traceback (most recent call last):
+  File "/tmp/review-tools-C401/projects/calframe-match--3b56c536--p06/calframe.py", line 188, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/tmp/review-tools-C401/projects/calframe-match--3b56c536--p06/calframe.py", line 180, in main
+    report = audit([args.lights], args.masters, load_profile(args.profile))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/review-tools-C401/projects/calframe-match--3b56c536--p06/calframe.py", line 95, in audit
+    lights = scan(light_dirs, "lights", profile, errors, inventory)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/review-tools-C401/projects/calframe-match--3b56c536--p06/calframe.py", line 41, in scan
+    facts = extract(read_primary(path), profile)
+                    ^^^^^^^^^^^^^^^^^^
+  File "/tmp/review-tools-C401/projects/calframe-match--3b56c536--p06/fits_primary.py", line 59, in read_primary
+    if values["SIMPLE"] != ["T"] or integer("NAXIS") != 2 or "T" in values.get("GROUPS", []):
+       ~~~~~~^^^^^^^^^^
+KeyError: 'SIMPLE'
+
+Traceback (most recent call last):
+  File "/workspace/scratch/reviews/P06/review_tools/probe.py", line 34, in <module>
+    assert mixed and mixed['summary']['covered']==2 and not mixed['summary']['ready'] and len(mixed['input_problems'])==1, 'expected completed partial audit'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: expected completed partial audit

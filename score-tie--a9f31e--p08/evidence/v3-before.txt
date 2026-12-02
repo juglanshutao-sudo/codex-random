@@ -1,0 +1,112 @@
+test_2026_both_caps (test_score_tie.AuditTests.test_2026_both_caps) ... ok
+test_cli_errors (test_score_tie.AuditTests.test_cli_errors) ... ok
+test_compare_discrepancies_and_roster (test_score_tie.AuditTests.test_compare_discrepancies_and_roster) ... FAIL
+test_compare_invalid_publications (test_score_tie.AuditTests.test_compare_invalid_publications) ... 
+  test_compare_invalid_publications (test_score_tie.AuditTests.test_compare_invalid_publications) (data='player\nA\n') ... FAIL
+  test_compare_invalid_publications (test_score_tie.AuditTests.test_compare_invalid_publications) (data='player,BH,BH\nA,1,1\n') ... FAIL
+  test_compare_invalid_publications (test_score_tie.AuditTests.test_compare_invalid_publications) (data='player,GP\nA,1\n') ... FAIL
+  test_compare_invalid_publications (test_score_tie.AuditTests.test_compare_invalid_publications) (data='player,BH\nA,NaN\n') ... FAIL
+  test_compare_invalid_publications (test_score_tie.AuditTests.test_compare_invalid_publications) (data='player,BH\nA,0\nA,0\n') ... FAIL
+  test_compare_invalid_publications (test_score_tie.AuditTests.test_compare_invalid_publications) (data='player,rank\nA,1.5\n') ... FAIL
+  test_compare_invalid_publications (test_score_tie.AuditTests.test_compare_invalid_publications) (data='player,BH\nA,\n') ... FAIL
+  test_compare_invalid_publications (test_score_tie.AuditTests.test_compare_invalid_publications) (data='player,BH\n') ... FAIL
+test_compare_published_all (test_score_tie.AuditTests.test_compare_published_all) ... FAIL
+test_csv_and_json_and_order (test_score_tie.AuditTests.test_csv_and_json_and_order) ... ok
+test_invalid_rows (test_score_tie.AuditTests.test_invalid_rows) ... ok
+test_other_unplayed_results (test_score_tie.AuditTests.test_other_unplayed_results) ... ok
+test_real_standings_all_8 (test_score_tie.AuditTests.test_real_standings_all_8) ... ok
+test_requested_then_forfeit_win_or_loss (test_score_tie.AuditTests.test_requested_then_forfeit_win_or_loss) ... ok
+test_ticket_preserves_seat_and_personal_outcome (test_score_tie.AuditTests.test_ticket_preserves_seat_and_personal_outcome) ... ok
+
+======================================================================
+FAIL: test_compare_discrepancies_and_roster (test_score_tie.AuditTests.test_compare_discrepancies_and_roster)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/score-tie--a9f31e--p08/tests/test_score_tie.py", line 143, in test_compare_discrepancies_and_roster
+    self.assertEqual(result.returncode, 1, result.stderr)
+AssertionError: 2 != 1 : usage: score_tie.py [-h] [--rounds ROUNDS] [--order {BH,SB,SB,BH,BH,SB}]
+                    [--detail ID | --json]
+                    path
+score_tie.py: error: unrecognized arguments: --compare /workspace/codex-random/score-tie--a9f31e--p08/tests/tmphsnjp69f/posted.csv
+
+
+======================================================================
+FAIL: test_compare_invalid_publications (test_score_tie.AuditTests.test_compare_invalid_publications) (data='player\nA\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/score-tie--a9f31e--p08/tests/test_score_tie.py", line 170, in test_compare_invalid_publications
+    self.assertIn("published",result.stderr)
+AssertionError: 'published' not found in 'usage: score_tie.py [-h] [--rounds ROUNDS] [--order {BH,SB,SB,BH,BH,SB}]\n                    [--detail ID | --json]\n                    path\nscore_tie.py: error: unrecognized arguments: --compare /workspace/codex-random/score-tie--a9f31e--p08/tests/tmp0ic6hane/table.csv\n'
+
+======================================================================
+FAIL: test_compare_invalid_publications (test_score_tie.AuditTests.test_compare_invalid_publications) (data='player,BH,BH\nA,1,1\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/score-tie--a9f31e--p08/tests/test_score_tie.py", line 170, in test_compare_invalid_publications
+    self.assertIn("published",result.stderr)
+AssertionError: 'published' not found in 'usage: score_tie.py [-h] [--rounds ROUNDS] [--order {BH,SB,SB,BH,BH,SB}]\n                    [--detail ID | --json]\n                    path\nscore_tie.py: error: unrecognized arguments: --compare /workspace/codex-random/score-tie--a9f31e--p08/tests/tmp7jbz2cd8/table.csv\n'
+
+======================================================================
+FAIL: test_compare_invalid_publications (test_score_tie.AuditTests.test_compare_invalid_publications) (data='player,GP\nA,1\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/score-tie--a9f31e--p08/tests/test_score_tie.py", line 170, in test_compare_invalid_publications
+    self.assertIn("published",result.stderr)
+AssertionError: 'published' not found in 'usage: score_tie.py [-h] [--rounds ROUNDS] [--order {BH,SB,SB,BH,BH,SB}]\n                    [--detail ID | --json]\n                    path\nscore_tie.py: error: unrecognized arguments: --compare /workspace/codex-random/score-tie--a9f31e--p08/tests/tmpu85zkvg7/table.csv\n'
+
+======================================================================
+FAIL: test_compare_invalid_publications (test_score_tie.AuditTests.test_compare_invalid_publications) (data='player,BH\nA,NaN\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/score-tie--a9f31e--p08/tests/test_score_tie.py", line 170, in test_compare_invalid_publications
+    self.assertIn("published",result.stderr)
+AssertionError: 'published' not found in 'usage: score_tie.py [-h] [--rounds ROUNDS] [--order {BH,SB,SB,BH,BH,SB}]\n                    [--detail ID | --json]\n                    path\nscore_tie.py: error: unrecognized arguments: --compare /workspace/codex-random/score-tie--a9f31e--p08/tests/tmp967wh6u7/table.csv\n'
+
+======================================================================
+FAIL: test_compare_invalid_publications (test_score_tie.AuditTests.test_compare_invalid_publications) (data='player,BH\nA,0\nA,0\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/score-tie--a9f31e--p08/tests/test_score_tie.py", line 170, in test_compare_invalid_publications
+    self.assertIn("published",result.stderr)
+AssertionError: 'published' not found in 'usage: score_tie.py [-h] [--rounds ROUNDS] [--order {BH,SB,SB,BH,BH,SB}]\n                    [--detail ID | --json]\n                    path\nscore_tie.py: error: unrecognized arguments: --compare /workspace/codex-random/score-tie--a9f31e--p08/tests/tmppbu7t5kr/table.csv\n'
+
+======================================================================
+FAIL: test_compare_invalid_publications (test_score_tie.AuditTests.test_compare_invalid_publications) (data='player,rank\nA,1.5\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/score-tie--a9f31e--p08/tests/test_score_tie.py", line 170, in test_compare_invalid_publications
+    self.assertIn("published",result.stderr)
+AssertionError: 'published' not found in 'usage: score_tie.py [-h] [--rounds ROUNDS] [--order {BH,SB,SB,BH,BH,SB}]\n                    [--detail ID | --json]\n                    path\nscore_tie.py: error: unrecognized arguments: --compare /workspace/codex-random/score-tie--a9f31e--p08/tests/tmpjvccivkt/table.csv\n'
+
+======================================================================
+FAIL: test_compare_invalid_publications (test_score_tie.AuditTests.test_compare_invalid_publications) (data='player,BH\nA,\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/score-tie--a9f31e--p08/tests/test_score_tie.py", line 170, in test_compare_invalid_publications
+    self.assertIn("published",result.stderr)
+AssertionError: 'published' not found in 'usage: score_tie.py [-h] [--rounds ROUNDS] [--order {BH,SB,SB,BH,BH,SB}]\n                    [--detail ID | --json]\n                    path\nscore_tie.py: error: unrecognized arguments: --compare /workspace/codex-random/score-tie--a9f31e--p08/tests/tmproxss3wd/table.csv\n'
+
+======================================================================
+FAIL: test_compare_invalid_publications (test_score_tie.AuditTests.test_compare_invalid_publications) (data='player,BH\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/score-tie--a9f31e--p08/tests/test_score_tie.py", line 170, in test_compare_invalid_publications
+    self.assertIn("published",result.stderr)
+AssertionError: 'published' not found in 'usage: score_tie.py [-h] [--rounds ROUNDS] [--order {BH,SB,SB,BH,BH,SB}]\n                    [--detail ID | --json]\n                    path\nscore_tie.py: error: unrecognized arguments: --compare /workspace/codex-random/score-tie--a9f31e--p08/tests/tmpmfhpydr2/table.csv\n'
+
+======================================================================
+FAIL: test_compare_published_all (test_score_tie.AuditTests.test_compare_published_all)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/score-tie--a9f31e--p08/tests/test_score_tie.py", line 134, in test_compare_published_all
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : usage: score_tie.py [-h] [--rounds ROUNDS] [--order {BH,SB,SB,BH,BH,SB}]
+                    [--detail ID | --json]
+                    path
+score_tie.py: error: unrecognized arguments: --compare /workspace/codex-random/score-tie--a9f31e--p08/examples/sepadu-published.csv
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.263s
+
+FAILED (failures=10)

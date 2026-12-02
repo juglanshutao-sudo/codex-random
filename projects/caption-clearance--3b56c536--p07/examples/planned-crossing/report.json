@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "profile": "horizontal-640x360-v1",
+  "coordinates": "normalized xyxy",
+  "intervals": "start inclusive, end exclusive",
+  "cost": 0,
+  "regions": [
+    {
+      "label": "Name strap",
+      "start_ms": 0,
+      "end_ms": 4000,
+      "rect": [
+        0,
+        0.67,
+        1,
+        1
+      ]
+    },
+    {
+      "label": "Top chart",
+      "start_ms": 4000,
+      "end_ms": 8000,
+      "rect": [
+        0,
+        0,
+        1,
+        0.33
+      ]
+    }
+  ],
+  "review_count": 1,
+  "joint_conflicts": [],
+  "cues": [
+    {
+      "number": 1,
+      "id": "crossing",
+      "start_ms": 3000,
+      "end_ms": 5000,
+      "mode": "automatic",
+      "candidates": [
+        {
+          "pose": "lower",
+          "rect": [
+            0.095,
+            0.775,
+            0.905,
+            0.85
+          ],
+          "conflicts": [
+            {
+              "label": "Name strap",
+              "start_ms": 3000,
+              "end_ms": 4000
+            }
+          ],
+          "outside": false
+        },
+        {
+          "pose": "upper",
+          "rect": [
+            0.095,
+            0.075,
+            0.905,
+            0.15
+          ],
+          "conflicts": [
+            {
+              "label": "Top chart",
+              "start_ms": 4000,
+              "end_ms": 5000
+            }
+          ],
+          "outside": false
+        }
+      ],
+      "status": "review",
+      "pose": null,
+      "reason": "cue 1 has no individually admissible constant position"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+[0] [(5, 5, 5)] {'minimum': 3, 'route': 'OTI', 'expanded': 6}
+[0, None, 3] [(4, 5, 10)] {'minimum': 5, 'route': 'OOITI', 'expanded': 14}
+[0, None, 3] [(5, 5, 11), (2, 2, 14)] {'minimum': 5, 'route': 'OITTI', 'expanded': 20}
+[0] [(4, 5, 2)] {'minimum': None, 'route': None, 'expanded': 3}
+✔ first route and inclusive deadline (1.29653ms)
+✔ invalid transfer and invalid replay are atomic (2.114156ms)
+✔ replay envelope binds revision, level and accepted actions (0.471527ms)
+✔ two cargoes cannot enter the same inner slot (0.19296ms)
+✔ all chapters fit budget and each returned path ends exactly on a win (18.742803ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30.377439
+✔ migration validates wins and ignores mismatched score keys (2.551999ms)
+✔ unavailable storage permits volatile best replay (1.919001ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11.563791
+01 node optimum 3 OTI reference OTI frontier expansions 6
+02 node optimum 6 OOIITI reference OOIITI frontier expansions 20
+03 node optimum 7 OOOOOTI reference OOOOOTI frontier expansions 27
+04 node optimum 8 TOOIIITI reference TOOIIITI frontier expansions 133
+05 node optimum 9 IITOIITII reference IITOIITII frontier expansions 165
+06 node optimum 11 OOTWTOIITII reference OOTWTOIITII frontier expansions 606
+Browser 156.0.8078.79
+Stale tab wait preserved the winning route; latest workspace resumed at tick 2
+Same-chapter simultaneous 4/3-tick wins retained 3; two chapters propagated live; one-click best replay survived reset and reload
+Legacy partial route and 4-tick best migrated; corrupted and nonwinning legacy records ignored; new 3-tick best persisted independently
+Illegal transfer, deadline loss, undo, unreachable hint and reload recovery passed
+Shift 01: all 3 actions, victory, frame-by-frame replay and invalid record passed
+Shift 02: all 6 actions, victory, frame-by-frame replay and invalid record passed
+Shift 03: all 7 actions, victory, frame-by-frame replay and invalid record passed
+Shift 04: all 8 actions, victory, frame-by-frame replay and invalid record passed
+Shift 05: all 9 actions, victory, frame-by-frame replay and invalid record passed
+Shift 06: all 11 actions, victory, frame-by-frame replay and invalid record passed
+Mobile 375x812 touch finale, no horizontal overflow; six completed records persisted; no browser errors

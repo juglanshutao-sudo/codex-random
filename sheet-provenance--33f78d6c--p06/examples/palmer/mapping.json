@@ -1,0 +1,62 @@
+{
+  "fields": [
+    "species",
+    "island",
+    "bill_length_mm",
+    "bill_depth_mm",
+    "flipper_length_mm",
+    "body_mass_g",
+    "sex",
+    "year"
+  ],
+  "sources": [
+    {
+      "id": "2007",
+      "path": "season-2007.csv",
+      "delimiter": ",",
+      "encoding": "utf-8-sig",
+      "map": {
+        "species": "species",
+        "island": "island",
+        "bill_length_mm": "bill_length_mm",
+        "bill_depth_mm": "bill_depth_mm",
+        "flipper_length_mm": "flipper_length_mm",
+        "body_mass_g": "body_mass_g",
+        "sex": "sex",
+        "year": "year"
+      }
+    },
+    {
+      "id": "2008",
+      "path": "season-2008.tsv",
+      "delimiter": "\t",
+      "encoding": "utf-8",
+      "map": {
+        "Année": "year",
+        "sex": null,
+        "Body mass (g)": "body_mass_g",
+        "flipper_length_mm": "flipper_length_mm",
+        "bill_depth_mm": "bill_depth_mm",
+        "Culmen length (mm)": "bill_length_mm",
+        "Localité": "island",
+        "species": "species"
+      }
+    },
+    {
+      "id": "2009",
+      "path": "season-2009.txt",
+      "delimiter": ";",
+      "encoding": "latin-1",
+      "map": {
+        "Année": "year",
+        "sex": "sex",
+        "Body mass (g)": "body_mass_g",
+        "flipper_length_mm": "flipper_length_mm",
+        "bill_depth_mm": "bill_depth_mm",
+        "Culmen length (mm)": "bill_length_mm",
+        "Localité": "island",
+        "species": "species"
+      }
+    }
+  ]
+}

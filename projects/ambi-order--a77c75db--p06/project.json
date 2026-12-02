@@ -1,0 +1,64 @@
+{
+  "batch_id": "20261201-a77c75db",
+  "project_id": "20261201-a77c75db-P06",
+  "slot": "P06",
+  "title": "声场换序台",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_sequence": 566,
+  "project_path": "projects/ambi-order--a77c75db--p06",
+  "purpose": "全景音频编辑将一阶 B 格式录音交给 AmbiX 工作流",
+  "core_mechanism": "解析四声道 PCM WAV，以显式旧式 FuMa 和 ACN/SN3D 排列及归一化转换、报告量化与溢出",
+  "inputs_outputs": "四声道 WAV 加输入输出约定→转换音频与逐通道峰值报告",
+  "schema_version": "1.0",
+  "name": "声场换序台",
+  "coordination_commit": "13ce8dd7f113e12b36bb5dc7ae630baf314104aa",
+  "status": "已完成",
+  "version": "V3",
+  "exploration": false,
+  "demand_evidence": [
+    {
+      "url": "https://www.reddit.com/r/LocationSound/comments/15m7w57/zoom_f8n_pro_ambisonic_format_and_rode_sound/",
+      "use": "录音者在 Zoom F8n Pro、RØDE SoundField 与 Wwise 之间交接时，需要确定四轨是否已编码以及如何声明源制式。",
+      "checked": "2026-12-01 UTC"
+    },
+    {
+      "url": "https://cdn.sounddevices.com/wp-content/uploads/2019/11/Ambisonics_User_Guide_11.26.19.pdf#page=6",
+      "use": "Sound Devices 的制作手册列出两种四轨 B-format 录制模式，制作方需要显式标记制式后交接。",
+      "checked": "2026-12-01 UTC"
+    }
+  ],
+  "references": [
+    "https://plugins.iem.at/docs/compatibility/",
+    "https://www.ambisonictoolkit.net/publications/2016/07/24/atk-reaper-1.0.0b9.html",
+    "https://iem-projects.github.io/ambix/apiref/FAQ.html",
+    "https://github.com/s-e-a-m/seam-ltm"
+  ],
+  "reviews": [
+    {
+      "role": "独立功能与交付审查",
+      "reviewer": "/root/media_tools_review",
+      "report": "reviews/functional.md",
+      "commits": [
+        "8cfaed5f7d8c87399ab8e6e7f54f134a16c8c179",
+        "72152d20bef5a329585e90e912ba29567449b69d",
+        "ad9e9f3057c672c21e5fcdd45324d1e73855425d",
+        "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9"
+      ]
+    }
+  ],
+  "evidence": [
+    "examples/audit.json",
+    "evidence/roundtrip.json",
+    "evidence/precision.json",
+    "evidence/probe.json"
+  ],
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9",
+  "demo": "examples/linecheck-ambix.wav",
+  "verified_tree": "a0f8de60c75ef8d9a112fb265cd05143afd944f7",
+  "counts_toward_demand_quota": true,
+  "review": "reviews/README.md",
+  "run": "python3 ambi_order.py scan examples/linecheck-fuma.wav --from fuma",
+  "verified_result": "四轨换序并量化 W 增益，独立解码示例 144,000 个采样无差异。两向各穷举 65,536 个 16 位 W 码位，首次转换均吻合十进制参照。",
+  "limitations": "限一阶四轨整数 PCM WAV；必须指定 FuMa 或 AmbiX。默认拒绝削波，反向量化可产生 1 LSB 往返差。"
+}

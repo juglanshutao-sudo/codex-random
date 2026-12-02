@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-1cb6b284",
+  "project_id": "20261201-1cb6b284-P05",
+  "slot": "P05",
+  "name": "踏板音符账",
+  "category": "C",
+  "project_path": "pedal-ledger--1cb6--p05",
+  "owner": "/root/p05",
+  "reviewer": "/root/p06",
+  "purpose": "钢琴 MIDI 转录整理者",
+  "main_user_action": "将琴键按放与延音踏板事件转成可核对尾音",
+  "core_mechanism": "独立端口/通道状态机，分段整数速度时钟，跨轨同刻双序复算",
+  "technology": "Python 3.10+ 标准库命令行",
+  "keywords": [
+    "MIDI",
+    "SMF",
+    "CC64",
+    "sustain",
+    "tempo map",
+    "note release"
+  ],
+  "status": "已完成研发与独立复验",
+  "version": "V3",
+  "entry": "pedal_ledger.py",
+  "readme": "README.md",
+  "preview": "evidence/study.svg",
+  "evidence": [
+    "evidence/study.json",
+    "evidence/boundary.txt",
+    "evidence/fluidsynth.txt",
+    "evidence/independent-review.md",
+    "evidence/v3-tests.txt"
+  ],
+  "demand_evidence": [
+    "https://midi.org/community/getting-started-with-midi-1/repairing-midis"
+  ],
+  "research": false,
+  "claim_sequence": 181,
+  "inputs_outputs": "标准 MIDI 文件→键长和踏板延音清单、原事件依据",
+  "distinct_from_related_projects": [
+    "纸带改编不保留踏板释放的响音证据，另批调律改变音高"
+  ],
+  "outcome": "读同一 MIDI 文件可分别看到松键、踏板释放和同刻轨序分歧；边界样本给出 250 与 500 毫秒两个尾音模型。",
+  "exploration": false,
+  "demand_counted": true,
+  "demo": "evidence/boundary.txt",
+  "run": "python pedal_ledger.py examples/study.mid",
+  "title": "踏板音符账",
+  "review": "review/README.md",
+  "verified_code_commit": "596f3bb51b28bb009e6b8f35237b4e0cc4a99ad0",
+  "verification": "review/verification.txt",
+  "coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "independent_reviewers": [
+    "/root/p06"
+  ],
+  "references": [
+    "https://midi.org/midi-1-0-control-change-messages",
+    "https://mido.readthedocs.io/en/1.3.1/files/midi.html",
+    "https://craffel.github.io/pretty-midi/_modules/pretty_midi/instrument.html",
+    "https://github.com/magenta/magenta-js/blob/master/music/src/core/sequences.ts",
+    "https://www.fluidsynth.org/api/group__midi__player.html"
+  ]
+}

@@ -1,0 +1,30 @@
+P05 c7bbf345c8fc36df4e8dd87c8f26f99bb3d77b31
+
+$ python3 -B -m unittest discover -s tests -v
+test_dangling_voice_reports_errors_human_and_json (test_cli.CommandLine.test_dangling_voice_reports_errors_human_and_json) ... ok
+test_invalid_input_and_unsafe_archive_are_actionable (test_cli.CommandLine.test_invalid_input_and_unsafe_archive_are_actionable) ... ok
+test_json_archive_and_xml_have_same_result (test_cli.CommandLine.test_json_archive_and_xml_have_same_result) ... ok
+test_strict_policies_for_public_engraving_only_score (test_cli.CommandLine.test_strict_policies_for_public_engraving_only_score) ... ok
+test_ambiguous_identity_preserves_known_endpoint_counts (test_ledger.IndependentReviewCases.test_ambiguous_identity_preserves_known_endpoint_counts) ... ok
+test_later_all_staff_transposition_resets_specific_staff (test_ledger.IndependentReviewCases.test_later_all_staff_transposition_resets_specific_staff) ... ok
+test_later_ambiguous_groups_cannot_repair_earlier_deficit (test_ledger.IndependentReviewCases.test_later_ambiguous_groups_cannot_repair_earlier_deficit) ... ok
+test_arpeggio_enharmonic_cross_voice_and_let_ring_in_published_score (test_ledger.InterchangeTests.test_arpeggio_enharmonic_cross_voice_and_let_ring_in_published_score) ... ok
+test_dangling_ends_are_located_even_on_wrong_pitch (test_ledger.InterchangeTests.test_dangling_ends_are_located_even_on_wrong_pitch) ... ok
+test_middle_note_joins_chain_and_cross_staff_enharmonic (test_ledger.InterchangeTests.test_middle_note_joins_chain_and_cross_staff_enharmonic) ... ok
+test_numbered_engraving_ties_disambiguate_parallel_unisons (test_ledger.InterchangeTests.test_numbered_engraving_ties_disambiguate_parallel_unisons) ... ok
+test_one_note_printed_ties_and_continue (test_ledger.InterchangeTests.test_one_note_printed_ties_and_continue) ... ok
+test_parallel_unisons_choose_respective_voices_across_reordered_xml (test_ledger.InterchangeTests.test_parallel_unisons_choose_respective_voices_across_reordered_xml) ... ok
+test_unison_is_ambiguous_and_lists_both_candidate_refs (test_ledger.InterchangeTests.test_unison_is_ambiguous_and_lists_both_candidate_refs) ... ok
+test_two_whole_notes_form_two_matching_cross_bar_chains (test_ledger.PublishedScores.test_two_whole_notes_form_two_matching_cross_bar_chains) ... ok
+test_a_grace_note_can_start_a_printed_tie_into_its_principal_note (test_ledger.ScoreOrderEdges.test_a_grace_note_can_start_a_printed_tie_into_its_principal_note) ... ok
+test_cross_staff_enharmonic_edge_has_explanation_and_time (test_ledger.ScoreOrderEdges.test_cross_staff_enharmonic_edge_has_explanation_and_time) ... ok
+test_repeat_pass_selects_only_requested_sound_markers (test_ledger.ScoreOrderEdges.test_repeat_pass_selects_only_requested_sound_markers) ... ok
+test_second_stop_of_unresolved_unison_does_not_become_an_orphan (test_ledger.ScoreOrderEdges.test_second_stop_of_unresolved_unison_does_not_become_an_orphan) ... ok
+test_staff_transposition_changes_sounding_match (test_ledger.ScoreOrderEdges.test_staff_transposition_changes_sounding_match) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.585s
+
+OK
+
+exit 0

@@ -1,0 +1,59 @@
+{
+  "project_id": "20261201-68f0cdf3-P11",
+  "batch_id": "20261201-68f0cdf3",
+  "slot": "P11",
+  "name": "盐场值班 · Salt Cairn",
+  "category": "B",
+  "type": "solo_strategy_game",
+  "path": "salt-cairn--68f0cdf3--p11",
+  "version": "V1",
+  "status": "completed",
+  "owner": "/root/p11",
+  "purpose": "骰子单人策略游戏，按潮汐交付指定盐配方",
+  "action": "选骰分池，预判每批蒸发与船只离港，整池精确装船",
+  "mechanism": "八潮、三骰取二、三种寿命的盐批、每两潮换船、提前交货奖励、确定性动作回放",
+  "technology": "原生 HTML、CSS、JavaScript、Canvas 2D，离线本机存档",
+  "keywords": [
+    "骰子",
+    "单人桌游",
+    "资源调度",
+    "精确配方",
+    "游戏回放"
+  ],
+  "entry": "index.html",
+  "run": "使用现代浏览器打开 index.html。",
+  "demo": "index.html",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/rules.txt",
+    "evidence/browser.json",
+    "evidence/sample-shift.json",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/terminal.png",
+    "evidence/restart.png",
+    "evidence/replay-end.png",
+    "STAGES.md",
+    "evidence/v2/mobile.png",
+    "evidence/preview-eligible.png",
+    "evidence/preview-risk.png"
+  ],
+  "data_version": "salt-cairn/1",
+  "project_path": "salt-cairn--68f0cdf3--p11",
+  "title": "盐场值班",
+  "core_mechanism": "用有限回合与到期蒸发的暂存池决定逐骰入池及精确配方出货",
+  "inputs_outputs": "种子和动作 → 合约、得分与可回放的终局",
+  "exploratory": false,
+  "release_ready": false,
+  "verified_commit": null,
+  "code_commits": {
+    "V1": "10bdbbecd8a8a872c32968c8407ddac4a26de5c4"
+  },
+  "review": {
+    "reviewer": "experience_review",
+    "version": "V1",
+    "frozen_commit": "10bdbbecd8a8a872c32968c8407ddac4a26de5c4",
+    "record": "../_lab/batches/20261201-68f0cdf3/reviews/P11/experience-v1.md",
+    "resolution": "STAGES.md"
+  }
+}

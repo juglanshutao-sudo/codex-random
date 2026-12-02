@@ -1,0 +1,72 @@
+{
+  "slot": "P15",
+  "source_commit": "f66cffd7fa80f1afe345a7c014609b5441b023bc",
+  "project": "projects/cellar-margin--a77c75db--p15",
+  "source_tree": "c48d685f66bfb3d309213b25d8ac8774dd5c6bc1",
+  "utc": "2026-12-02T02:02:00+00:00",
+  "kind": "batch delivery acceptance",
+  "environment": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "git": "git version 2.56.1",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0"
+  },
+  "setup": {
+    "source": "git archive <source_commit> -- <project>",
+    "cwd": "projects/cellar-margin--a77c75db--p15",
+    "output_directory": "replay",
+    "python_no_user_site": true,
+    "blas_threads": 1,
+    "matplotlib_backend": "Agg",
+    "caches": "fresh temporary directory"
+  },
+  "commands": [
+    {
+      "command": "python -m unittest -v",
+      "exit_code": 0,
+      "output": "test_feature_controls (test_cellar.Geometry.test_feature_controls) ... ok\ntest_intersection_requires_two_faces (test_cellar.Geometry.test_intersection_requires_two_faces) ... ok\ntest_parallel_faces_and_impossible_intervals (test_cellar.Geometry.test_parallel_faces_and_impossible_intervals) ... ok\ntest_bad_model_and_sample (test_cellar.Workflow.test_bad_model_and_sample) ... ok\ntest_raw_input_cli_roundtrip (test_cellar.Workflow.test_raw_input_cli_roundtrip) ... ok\ntest_roundtrip_pipeline_and_split (test_cellar.Workflow.test_roundtrip_pipeline_and_split) ... ok\ntest_units_and_gap_accounting (test_cellar.Workflow.test_units_and_gap_accounting) ... ok\ntest_alternative_validates_integer_indices (test_review.ReviewRegressions.test_alternative_validates_integer_indices) ... ok\ntest_cli_rejects_json_boolean_without_writing_report (test_review.ReviewRegressions.test_cli_rejects_json_boolean_without_writing_report) ... ok\ntest_full_space_extrapolation_has_nearest_witness (test_review.ReviewRegressions.test_full_space_extrapolation_has_nearest_witness) ... ok\ntest_precision_failure_never_reported_as_empty (test_review.ReviewRegressions.test_precision_failure_never_reported_as_empty) ... ok\ntest_types_before_numeric_promotion (test_review.ReviewRegressions.test_types_before_numeric_promotion) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 8.508s\n\nOK"
+    },
+    {
+      "command": "python cellar.py train --model replay/model.json",
+      "exit_code": 0,
+      "output": "{\n  \"train\": 133,\n  \"holdout\": 45,\n  \"correct\": 45,\n  \"accuracy\": 1.0,\n  \"majority_class\": 2,\n  \"majority_accuracy\": 0.4,\n  \"confusion_true_by_pred\": [\n    [\n      15,\n      0,\n      0\n    ],\n    [\n      0,\n      18,\n      0\n    ],\n    [\n      0,\n      0,\n      12\n    ]\n  ]\n}"
+    },
+    {
+      "command": "python cellar.py predict --model replay/model.json --row 26",
+      "exit_code": 0,
+      "output": "{\n  \"origin\": {\n    \"row\": 26,\n    \"observed_label\": 1\n  },\n  \"sample\": {\n    \"alcohol\": 13.05,\n    \"malic_acid\": 2.05,\n    \"ash\": 3.22,\n    \"alcalinity_of_ash\": 25.0,\n    \"magnesium\": 124.0,\n    \"total_phenols\": 2.63,\n    \"flavanoids\": 2.68,\n    \"nonflavanoid_phenols\": 0.47,\n    \"proanthocyanins\": 1.92,\n    \"color_intensity\": 3.58,\n    \"hue\": 1.13,\n    \"od280/od315_of_diluted_wines\": 3.2,\n    \"proline\": 830.0\n  },\n  \"prediction\": 1,\n  \"scores\": [\n    1.7602412912651235,\n    0.4160386993102389,\n    -2.176279990575365\n  ]\n}"
+    },
+    {
+      "command": "python cellar.py audit --model replay/model.json --row 26 --target 3 --out replay/report.json",
+      "exit_code": 0,
+      "output": "{\n  \"origin\": {\n    \"row\": 26,\n    \"observed_label\": 1\n  },\n  \"sample\": {\n    \"alcohol\": 13.05,\n    \"malic_acid\": 2.05,\n    \"ash\": 3.22,\n    \"alcalinity_of_ash\": 25.0,\n    \"magnesium\": 124.0,\n    \"total_phenols\": 2.63,\n    \"flavanoids\": 2.68,\n    \"nonflavanoid_phenols\": 0.47,\n    \"proanthocyanins\": 1.92,\n    \"color_intensity\": 3.58,\n    \"hue\": 1.13,\n    \"od280/od315_of_diluted_wines\": 3.2,\n    \"proline\": 830.0\n  },\n  \"prediction\": 1,\n  \"scores\": [\n    1.7602412912651235,\n    0.4160386993102389,\n    -2.176279990575365\n  ],\n  \"movable\": [\n    \"alcohol\",\n    \"malic_acid\",\n    \"ash\",\n    \"alcalinity_of_ash\",\n    \"magnesium\",\n    \"total_phenols\",\n    \"flavanoids\",\n    \"nonflavanoid_phenols\",\n    \"proanthocyanins\",\n    \"color_intensity\",\n    \"hue\",\n    \"od280/od315_of_diluted_wines\",\n    \"proline\"\n  ],\n  \"required_score_lead\": 1e-05,\n  \"scope\": \"model_only_unbounded_continuous_features\",\n  \"alternatives\": [\n    {\n      \"target\": 3,\n      \"source\": 1,\n      \"pair_lower_bound\": 1.350229041963672,\n      \"pair_prediction\": 2,\n      \"original_gap\": 3.9365212818404887,\n      \"gap_intercept\": 1.4\n[…]\nance\": 1.3675234679828894,\n      \"candidate\": {\n        \"alcohol\": 12.93618452805393,\n        \"malic_acid\": 2.092272995932749,\n        \"ash\": 3.227912671111032,\n        \"alcalinity_of_ash\": 26.499372763504258,\n        \"magnesium\": 124.01440896998142,\n        \"total_phenols\": 2.4988148240576593,\n        \"flavanoids\": 1.8725964432076272,\n        \"nonflavanoid_phenols\": 0.4809727264483963,\n        \"proanthocyanins\": 1.7620622161205575,\n        \"color_intensity\": 4.388778818538056,\n        \"hue\": 1.029332724348719,\n        \"od280/od315_of_diluted_wines\": 2.7232726230285915,\n        \"proline\": 755.5526845036451\n      },\n      \"raw_change\": {\n        \"alcohol\": -0.11381547194607045,\n        \"malic_acid\": 0.04227299593274925,\n        \"ash\": 0.007912671111031777,\n        \"alcalinity_of_ash\": 1.4993727635042582,\n        \"magnesium\": 0.014408969981417385,\n        \"total_phenols\": -0.13118517594234058,\n        \"flavanoids\": -0.807403556792373,\n        \"nonflavanoid_phenols\": 0.010972726448396308,\n        \"proanthocyanins\": -0.15793778387944246,\n        \"color_intensity\": 0.8087788185380562,\n        \"hue\": -0.10066727565128097,\n        \"od280/od315_of_diluted_wines\": -0.47672737697140866,\n        \"proline\": -74.44731549635492\n      },\n      \"prediction\": 3,\n      \"target_lead\": 1.0000000000398579e-05,\n      \"scores\": [\n        -3.3333333347984606e-06,\n        -3.333333335353572e-06,\n        6.666666665600118e-06\n      ],\n      \"outside_training_range\": [\n        \"ash\"\n      ]\n    }\n  ]\n}"
+    },
+    {
+      "command": "python check_sweep.py --model replay/model.json --out replay/sweep",
+      "exit_code": 0,
+      "output": "{\n  \"cases\": 1350,\n  \"correct_original_rows\": 45,\n  \"verified\": 909,\n  \"verified_out_of_range\": 773,\n  \"unreachable\": 441,\n  \"pair_intercepted\": 413,\n  \"interceptions_recovered\": 62,\n  \"max_reference_distance_error\": 2.2737367544323206e-13\n}"
+    }
+  ],
+  "artifacts": {
+    "replay/model.json": {
+      "bytes": 4461,
+      "sha256": "cfa654259f0fa6ee030bd48e6c0730ec1fa390366552f8de15a24602fbb30499"
+    },
+    "replay/report.json": {
+      "bytes": 3278,
+      "sha256": "b3ae3e4f5944d9e1280e05f70c0eed13a3db6de6205cab1ad09045eadd7fe112"
+    },
+    "replay/sweep/cases.csv": {
+      "bytes": 106140,
+      "sha256": "06a8245c4db2b1475e5bc7f0f0d38c04520af4e37e4e88185d32d045402acf93"
+    },
+    "replay/sweep/sweep.json": {
+      "bytes": 242,
+      "sha256": "eaedf195f054b55ca1abe7fc035d4709f3a398a4f50bc69cfabbe9a3f22b5da7"
+    }
+  },
+  "passed": true
+}

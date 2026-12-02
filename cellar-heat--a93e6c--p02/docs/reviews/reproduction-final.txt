@@ -1,0 +1,156 @@
++ date -u -Is
+2026-12-01T18:48:43+00:00
++ git -C /workspace/lab-a93e6c rev-parse ba1cfdb0518f93a053353281649110ea3180b521:cellar-heat--a93e6c--p02
+27449e1d1242cf6e3d18e5dbfccb38a1b686f18f
++ uname -srmo
+Linux 6.18.64 x86_64 GNU/Linux
++ python -V
+Python 3.12.14
++ export PYTHONPATH=/tmp/a93e6c-rrepro-final/cellar-heat--a93e6c--p02 PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 MPLCONFIGDIR=/tmp/a93e6c-rrepro-final/mpl-p02 XDG_CACHE_HOME=/tmp/a93e6c-rrepro-final/cache-p02
++ PYTHONPATH=/tmp/a93e6c-rrepro-final/cellar-heat--a93e6c--p02
++ PYTHONDONTWRITEBYTECODE=1
++ OPENBLAS_NUM_THREADS=1
++ MPLCONFIGDIR=/tmp/a93e6c-rrepro-final/mpl-p02
++ XDG_CACHE_HOME=/tmp/a93e6c-rrepro-final/cache-p02
++ cp -a . ../p02-rerun
++ cd ../p02-rerun
++ ./reproduce.sh
+test_full_matrix_and_split (test_conduction.ConductionTests.test_full_matrix_and_split) ... ok
+test_independent_shooting_for_robin_boundaries (test_conduction.ConductionTests.test_independent_shooting_for_robin_boundaries) ... ok
+test_invalid_inputs (test_conduction.ConductionTests.test_invalid_inputs) ... ok
+test_one_cell_is_2r1c (test_conduction.ConductionTests.test_one_cell_is_2r1c) ... ok
+test_period_crossing (test_conduction.ConductionTests.test_period_crossing) ... ok
+test_series_resistance (test_conduction.ConductionTests.test_series_resistance) ... ok
+test_surface_closed_form (test_conduction.ConductionTests.test_surface_closed_form) ... ok
+test_cli_domain_and_user_resolution (test_diagnostics.RevisionTests.test_cli_domain_and_user_resolution) ... ok
+test_independent_roots_for_fixed_surfaces_and_mixed_boundary (test_diagnostics.RevisionTests.test_independent_roots_for_fixed_surfaces_and_mixed_boundary) ... ok
+test_low_frequency_reference_and_film_dominated_grid (test_diagnostics.RevisionTests.test_low_frequency_reference_and_film_dominated_grid) ... ok
+test_thresholds_and_nonmonotone_counterexample (test_diagnostics.RevisionTests.test_thresholds_and_nonmonotone_counterexample) ... ok
+test_unfolding_multiple_turns (test_diagnostics.RevisionTests.test_unfolding_multiple_turns) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.351s
+
+OK
+Rows read back: 144. Cases: 18. FV rows: 108.
+128-cell maximum complex relative error: 0.200529%.
+128-cell maximum lag error / period: 0.021403%.
+Fine-grid failures: 0. Maximum energy-balance residual: 2.716e-15.
+Order for 0.18 m / 24 h / air films, 32→64 and 64→128: 1.99953, 1.99988.
+2R1C cases within joint 10% amplitude and 2%-of-period peak tolerance: 6 / 18.
+Read back 25 teaching thresholds and 164 frequency samples.
+Modal product: 1024 eigenvalues; max phase interval width 0.000183596 rad; max log-attenuation interval width 1.4424e-06.
+Shortest period 0.5 h: folded 0.545959 cycles, continued 3.545959 cycles.
++ diff -qr ../cellar-heat--a93e6c--p02/evidence evidence
++ sha256sum evidence/v3/acceptance.txt evidence/v3/diagnostics.txt evidence/v3/example.txt evidence/v3/phase-and-thresholds.png evidence/v3/phase-sweep.csv evidence/v3/pilot-v0.txt evidence/v3/responses.csv evidence/v3/thresholds.csv evidence/v3/wall-response.png
+9e9891569025be39da4e9e21786fae6f75f17f8fb777b93c75f4632bb96328ff  evidence/v3/acceptance.txt
+ec8197a62520451d214b02701a91f18884403e216dc259613c80430824b5b1b4  evidence/v3/diagnostics.txt
+9bbcf0920c1d03f4637912f0ca14777e8caaa6db333ded74c90b43e59e3683c2  evidence/v3/example.txt
+cb4e237d1f41a2f5415854c248203454684e1bf4027d831d4a96f6a1a28d7a34  evidence/v3/phase-and-thresholds.png
+ec46f94575f275d56c440c065a14818b686ba4ed4c062c0fe4a20765234b61b2  evidence/v3/phase-sweep.csv
+ed8a4df56b58ea44e67de36367b3acef6bb0137a2da8d6103fb621136926b7d0  evidence/v3/pilot-v0.txt
+2cc32a916993aa66696c0a65d29f6734c5cedcac34d71126215d4ff803469c7f  evidence/v3/responses.csv
+f91df3ec369bf68a47f0e3c6c9fcdaa65dd5c5f8b1b240e68f2e61903e5029c0  evidence/v3/thresholds.csv
+154ebab450072e6ce1f9a19ebf7033e80021e23ae6dce0cff2ae12814699d6ec  evidence/v3/wall-response.png
++ python -B case.py --thickness .36 --period .5 --flux-resolution .001
+Indoor heat flux under a sinusoidal outdoor load; indoor air held constant.
+Thickness 0.36 m | Period 0.5 h | U 1.4925 W/(m² K)
+method        peak W/m²     gain/U      lag h   amplitude err %   lag err h
+continuum    1.4847e-09    0.00000     0.2730             0.000      0.0000
+2R1C          0.0047759    0.00320     0.1247     321670762.783     -0.1482
+FV(64)        1.202e-09    0.00000     0.2543           -19.039     -0.0187
+Reference amplitude 1.48471e-09 W/m² is below the specified resolution 0.001 W/m²; peak timing is unresolved at that resolution.
+FV storage balance residual 6.21e-16; lag refers to a single cycle.
++ python -B case.py --thickness .0001 --conductivity 1000 --capacity 1000 --ro 10 --ri 10 --cells 4096 --period 876600
+Indoor heat flux under a sinusoidal outdoor load; indoor air held constant.
+Thickness 0.0001 m | Period 876600 h | U 0.05 W/(m² K)
+method        peak W/m²     gain/U      lag h   amplitude err %   lag err h
+continuum          0.05    1.00000     0.0001             0.000      0.0000
+2R1C               0.05    1.00000     0.0001             0.000      0.0000
+FV(4096)           0.05    1.00000     0.0001             0.000     -0.0000
+FV storage balance residual 1.41e-16; lag refers to a single cycle.
++ sed 's@open("evidence/responses.csv")@open("evidence/v3/responses.csv")@' /tmp/a93e6c-rrepro/check-p02.py
++ python -B ../p02-core.py
+Independent matrix exponential, storage balance at central node and dense linear solve: 144 rows; relative discrepancy per method [np.float64(1.2010979898589981e-15), 2.668644028324481e-16, np.float64(1.0375531553932112e-13)]
+Independent threshold pass: 6 / 18 ; max 128-cell complex error % 0.2005293943382793
+Reversed mixed surface/film; 0.27m, period 0.5 hours; transmission asymmetries [0.0, 2.220446049250313e-16, 7.299933047054378e-16] 2R1C amplitude error % 85387508.1954857 shortest lag error h -0.05733711756284266
+Reversed mixed surface/film; 0.27m, period 12 hours; transmission asymmetries [0.0, 0.0, 5.453316606539519e-16] 2R1C amplitude error % 19.551601863995938 shortest lag error h -5.009331282405792
+Reversed mixed surface/film; 0.27m, period 2000 hours; transmission asymmetries [0.0, 1.0400177451268012e-17, 6.713003016581921e-16] 2R1C amplitude error % -0.1778015860660398 shortest lag error h 4.1738883217284775
+CLI ['--period', '0'] 2 case.py: error: Period in hours must be finite and positive.
+CLI ['--cells', '4097'] 2 case.py: error: Choose an integer grid size between 1 and 4096.
++ export PYTHONPATH=/tmp/a93e6c-rrepro-final/cellar-heat--a93e6c--p02 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
++ PYTHONPATH=/tmp/a93e6c-rrepro-final/cellar-heat--a93e6c--p02
++ OPENBLAS_NUM_THREADS=1
++ PYTHONDONTWRITEBYTECODE=1
++ python -B -c 'import numpy,scipy,matplotlib,sqlite3; print("NumPy",numpy.__version__,"SciPy",scipy.__version__,"Matplotlib",matplotlib.__version__,"SQLite",sqlite3.sqlite_version)'
+mkdir -p failed for path /home/agent/.config/matplotlib: [Errno 30] Read-only file system: '/home/agent/.config/matplotlib'
+Matplotlib created a temporary cache directory at /tmp/matplotlib-vhb4c0ix because there was an issue with the default path (/home/agent/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+NumPy 2.3.5 SciPy 1.17.0 Matplotlib 3.10.8 SQLite 3.53.1
++ cat ../independent02.py
+import csv,math,subprocess,sys
+from collections import Counter
+import numpy as np
+from scipy.linalg import expm
+from PIL import Image
+from conduction import Wall,exact,frequency,lag_hours
+from pathlib import Path
+root=Path("evidence/v3")
+def tab(file):
+    with (root/file).open() as f:return list(csv.DictReader(f))
+rs=tab("responses.csv"); base=[r for r in rs if r['method']=='2R1C']
+for row in tab("thresholds.csv"):
+    a=float(row['amplitude_limit_pct']);p=float(row['phase_limit_pct_period'])
+    metrics=[]
+    for r in base:
+        m=complex(float(r['real_gain']),float(r['imag_gain']))
+        ref=next(s for s in rs if s['method']=='continuum' and all(s[k]==r[k] for k in ['boundary','thickness_m','period_h']))
+        h=complex(float(ref['real_gain']),float(ref['imag_gain']))
+        metrics.append((abs(abs(m/h)-1)<=a/100,abs(np.angle(m/h))/math.tau<=p/100,f"{r['boundary']}/{float(r['thickness_m']):g}m/{float(r['period_h']):g}h"))
+    chosen=[rid for x,y,rid in metrics if x and y]
+    assert [sum(x for x,y,rid in metrics),sum(y for x,y,rid in metrics),len(chosen),chosen]==[int(row['amplitude_pass']),int(row['phase_pass']),int(row['joint_pass']),row['cases'].split(' | ')]
+sw=tab('phase-sweep.csv')
+periods=[float(r['period_h']) for r in sw]
+def gain(p):
+    om=2*math.pi/3600/p
+    transfer=expm(np.array([[0,1/.72],[1j*om*1512000,0]])*.36)
+    return 1/(np.array([1,.04])@transfer@np.array([.13,1]))
+angles=-np.unwrap(np.angle([gain(p) for p in periods]),period=math.tau)
+amp_err=phase_err=0.0
+for p,angle,r in zip(periods,angles,sw):
+    amp=abs(gain(p)); decay=math.log(1/(.04+.36/.72+.13)/amp)
+    phase_err=max(phase_err,abs(angle/math.tau-float(r['continued_cycles'])))
+    amp_err=max(amp_err,abs(amp/float(r['reference_W_m2K'])-1))
+    assert float(r['phase_lo_rad'])-1e-11<=angle<=float(r['phase_hi_rad'])+1e-11
+    assert float(r['log_decay_lo'])-1e-11<=decay<=float(r['log_decay_hi'])+1e-11
+assert amp_err<1e-11 and phase_err<1e-11
+print("25 tolerance rows including IDs, 164 matrix-exponential sweep and modal certificates agree; max relative magnitude / cycles error",amp_err,phase_err,"last cycles",angles[-1]/math.tau)
+w=Wall(); const=w.capacity*w.thickness*(w.resistance**2/6+(w.outside_film+w.inside_film)*w.resistance/2+w.outside_film*w.inside_film)*w.steady_gain/3600
+for hours in [1e10,1e100,1e308]:
+    lag=lag_hours(exact(w,frequency(hours)),hours); print("asymptotic lag",hours,lag,"series expectation",const);assert abs(lag-const)<1e-9
+for file in sorted(root.glob("*.png")):
+    with Image.open(file) as im: im.load(); print("Decoded scientific plot",file,im.size,im.mode)
++ python -B ../independent02.py
+25 tolerance rows including IDs, 164 matrix-exponential sweep and modal certificates agree; max relative magnitude / cycles error 9.769962616701378e-15 8.881784197001252e-16 last cycles 3.545958612351096
+asymptotic lag 10000000000.0 6.635999999999999 series expectation 6.636000000000001
+asymptotic lag 1e+100 6.635999999999998 series expectation 6.636000000000001
+asymptotic lag 1e+308 6.6359999999997115 series expectation 6.636000000000001
+Decoded scientific plot evidence/v3/phase-and-thresholds.png (1800, 840) RGBA
+Decoded scientific plot evidence/v3/wall-response.png (1860, 1317) RGBA
++ cmp /tmp/a93e6c-rrepro-p02.md docs/reviews/reproduction-v1.md
++ cmp /tmp/a93e6c-rrepro-p02.txt docs/reviews/reproduction-v1.txt
++ git -C /workspace/lab-a93e6c diff --exit-code 6bea2cf2572bace04bc3250d494e32b59d97679e ba1cfdb0518f93a053353281649110ea3180b521 -- cellar-heat--a93e6c--p02/evidence/acceptance.txt cellar-heat--a93e6c--p02/evidence/example.txt cellar-heat--a93e6c--p02/evidence/pilot-v0.txt cellar-heat--a93e6c--p02/evidence/responses.csv cellar-heat--a93e6c--p02/evidence/wall-response.png
++ export PYTHONPATH=/tmp/a93e6c-rrepro-final/cellar-heat--a93e6c--p02 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR=/tmp/a93e6c-rrepro-final/mpl-p02 XDG_CACHE_HOME=/tmp/a93e6c-rrepro-final/cache-p02
++ PYTHONPATH=/tmp/a93e6c-rrepro-final/cellar-heat--a93e6c--p02
++ OPENBLAS_NUM_THREADS=1
++ PYTHONDONTWRITEBYTECODE=1
++ MPLCONFIGDIR=/tmp/a93e6c-rrepro-final/mpl-p02
++ XDG_CACHE_HOME=/tmp/a93e6c-rrepro-final/cache-p02
++ python -B case.py --period 1e100
++ code=2
++ test 2 -eq 2
++ cat ../p02-range-out.txt
+usage: case.py [-h] [--thickness THICKNESS] [--period PERIOD]
+               [--conductivity CONDUCTIVITY] [--capacity CAPACITY] [--ro RO]
+               [--ri RI] [--amplitude AMPLITUDE] [--cells CELLS]
+               [--flux-resolution FLUX_RESOLUTION]
+case.py: error: Supported period (h) range: [0.0166667, 876600].

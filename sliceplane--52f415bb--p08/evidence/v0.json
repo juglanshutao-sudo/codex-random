@@ -1,0 +1,71 @@
+{
+  "pydicom": "3.0.2",
+  "SimpleITK": "2.5.5",
+  "workloads": {
+    "regular": {
+      "name_order": [
+        "a.dcm",
+        "m.dcm",
+        "z.dcm"
+      ],
+      "GDCM_order": [
+        "z.dcm",
+        "a.dcm",
+        "m.dcm"
+      ],
+      "raw": {
+        "a.dcm": {
+          "patient_x": 2.0,
+          "patient_z": 9.0,
+          "instance": 97
+        },
+        "m.dcm": {
+          "patient_x": 4.0,
+          "patient_z": 9.0,
+          "instance": 96
+        },
+        "z.dcm": {
+          "patient_x": 0.0,
+          "patient_z": 9.0,
+          "instance": 98
+        }
+      }
+    },
+    "shifted": {
+      "name_order": [
+        "a.dcm",
+        "b.dcm",
+        "c.dcm",
+        "d.dcm"
+      ],
+      "GDCM_order": [
+        "a.dcm",
+        "c.dcm",
+        "b.dcm",
+        "d.dcm"
+      ],
+      "raw": {
+        "a.dcm": {
+          "patient_x": 6.0,
+          "patient_z": 0.0,
+          "instance": 85
+        },
+        "b.dcm": {
+          "patient_x": 2.0,
+          "patient_z": 0.0,
+          "instance": 87
+        },
+        "c.dcm": {
+          "patient_x": 2.0,
+          "patient_z": 0.0,
+          "instance": 86
+        },
+        "d.dcm": {
+          "patient_x": 0.0,
+          "patient_z": 0.0,
+          "instance": 88
+        }
+      }
+    }
+  }
+}

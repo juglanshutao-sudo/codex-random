@@ -1,0 +1,12 @@
+# Reference bench · inspected 2026-12-01
+
+The edition is an artistic study of the relationship between one puncture and its several impressions. The references support the mathematical and print language. They provide no audience-size estimate.
+
+| Source inspected | Specific capability | Edition comparison |
+|---|---|---|
+| [FOLD specification project, README and MIT license](https://github.com/edemaine/fold) | A face mesh may carry 2D/3D geometry and a topological stacking order. Multiple frames can describe different configurations. | The kernel maintains an ordered stack of convex fragments across successive half-plane splits. A stable binary word links each terminal fragment to its source. The custom trace is specific to piercing and lacks FOLD interchange. |
+| [Amanda Ghassaei, Origami Simulator, README and MIT license](https://github.com/amandaghassaei/OrigamiSimulator) | The GPU solver takes small force-driven steps and attempts many simultaneous folds. The project explains why its mechanism differs from sequential folds. | Our artist specifies completed flat folds in strict order. This gives a reversible source map for each cut. There is no intermediate 3D shape or mechanical stress calculation. |
+| [W3C, CSS Masking Module Level 1, abstract and masking model](https://www.w3.org/TR/css-masking-1/) | Luminance masks can use another graphical element to control the coverage of a group. | A white sheet with black die fragments masks the stock and reveals a separate backing. Two overlapping holes stay open in their overlap. The key exposes individual path contours in a vector editor. |
+| [Erik Demaine, The Fold-and-Cut Problem](https://erikdemaine.org/foldcut/) | The research asks what planar shapes can be produced by folding and then making one straight cut. | In this edition a small alphabet of finite die shapes creates a visible family of unfolded impressions. A score describes how to make its print. The engine does not find a folding for a requested target outline. |
+
+Sources were read as web documents. No referenced code, illustrations, photographs, fonts or sample crease patterns were redistributed. The workshop used the Codex Designer design-methodology notes for the print comparison and inspected the actual exported PNGs. Python generated the vector files, and installed Inkscape rendered the proof images. Each SVG chooses a locally available serif, sans and monospace fallback.

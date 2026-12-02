@@ -1,0 +1,16 @@
+{
+  "batch_id": "20261201-8e47ad13",
+  "project_id": "20261201-8e47ad13-P07",
+  "slot": "P07",
+  "name": "segy-tracebook",
+  "category": "C",
+  "purpose": "读取地震档案定位逐道样本位置",
+  "core_mechanism": "解析 SEG-Y rev1 大端文件头与每道样本数、坐标倍率，构建可定位的道目录",
+  "project_path": "segy-tracebook--8e47ad13--p07",
+  "inputs_outputs": "地球物理数据文件→字节区间和逐道几何清册",
+  "owner": "/root/p07",
+  "status": "开发中",
+  "claim_sequence": 968,
+  "exploratory": false,
+  "version": "立项"
+}

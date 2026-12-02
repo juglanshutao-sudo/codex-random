@@ -1,0 +1,22 @@
+PPQN 480   end tick 1440   duration 1583333 us
+Possible duration: 1433333 to 1583333 us
+Format 1 compatibility: off-conductor tempo included, track 1 event 4 byte 69, tick 480, 600000 us/quarter
+Tempo changes
+tick	start_us	us_per_quarter	source
+0	0	500000	SMF default
+480	500000	750000	track 0 event 0 byte 24
+  conflict	750000	track 0 event 0 byte 24
+  conflict	600000	track 1 event 4 byte 69
+960	1250000	333333	track 0 event 1 byte 32
+
+Tick to time
+tick	quarter_notes	time_us	segment_tick
+960	2	1250000	960
+  possible time: 1100000 to 1250000 us
+
+Time to tick (nearest)
+requested_us	exact_tick	tick	quarter_notes	actual_us	residual_us	requested_segment_tick	rounded_segment_tick
+1100000	864	864	9/5	1100000	0	480	480
+  possible tick: 864 to 960
+1500000	146666560/111111	1320	11/4	5999999/4	-1/4	960	960
+  some maps end before this time; earliest tick 146666560/111111

@@ -1,0 +1,18 @@
+Python 3.12.14, Linux x86_64, Matplotlib 3.10.8
+
+python3 boundary.py .review-boundary
+6 conditions, 4096 replicates per budget -> .review-boundary
+diff -r .review-boundary evidence/boundary
+exit 0, no differences
+
+python3 study.py run .review-main
+18 conditions × 1024 paired replicates -> .review-main
+diff -r .review-main evidence/main
+exit 0, no differences
+
+The custom data were generated with:
+python3 study.py run evidence/custom --dimensions 4 --budgets 7 --seed 43 --replicates 128 --resamples 127
+python3 plot.py evidence/custom/summary.csv evidence/custom/variance-ratios.svg
+Both the standard and d=4,n=7 figures were opened as rendered images.
+test_plot.FigureTest checks that the custom SVG contains an estimated point
+and the horizontal label 7 in all three panels.

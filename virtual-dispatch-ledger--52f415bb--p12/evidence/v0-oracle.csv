@@ -1,0 +1,17 @@
+left,right,reverse,direct,outcome
+0,0,0,0,default
+0,0,0,1,Ticket
+0,0,1,0,default
+0,0,1,1,Ticket
+0,1,0,0,Right
+0,1,0,1,Ticket
+0,1,1,0,Right
+0,1,1,1,Ticket
+1,0,0,0,Left
+1,0,0,1,Ticket
+1,0,1,0,Left
+1,0,1,1,Ticket
+1,1,0,0,ambiguous
+1,1,0,1,Ticket
+1,1,1,0,ambiguous
+1,1,1,1,Ticket

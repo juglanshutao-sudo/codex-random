@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "project_id": "20261201-d87c50-P08",
+  "slot": "P08",
+  "title": "补丁罗盘 · Hunk Compass",
+  "category": "G",
+  "owner": "/root/p08",
+  "path": "hunk-compass--d87c50--p08",
+  "core_mechanism": "在已漂移的源文件中寻找统一差异的完整上下文，歧义时列出多个位置。",
+  "purpose": "Maintainers investigate a patch against a drifted single text file",
+  "inputs_outputs": "Source and unified patch → location diagnostics and reconstructed file",
+  "status": "已完成",
+  "version": "V3",
+  "code_commit": "2f918cdc5f3aefcfbeaeb1913fb607b5a7a2716a",
+  "exploratory": false,
+  "demand_evidence": true,
+  "run": "python compass.py fixtures/current.ini fixtures/tune.patch",
+  "demo": "evidence/plan.json",
+  "review": "REVIEW.md",
+  "independent_reviewers": [
+    "/root/p15",
+    "/root"
+  ],
+  "demand_reference": {
+    "batch_note": "discovery/needs.md",
+    "heading": "Unified-diff relocation after source drift",
+    "source": "https://docs.yoctoproject.org/5.2.4/ref-manual/qa-checks.html#patch-fuzz"
+  }
+}

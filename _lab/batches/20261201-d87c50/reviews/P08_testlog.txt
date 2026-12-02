@@ -1,0 +1,142 @@
+Independent clean Git archive. Reviewer /root. hunk-compass--d87c50--p08 2f918cdc5f3aefcfbeaeb1913fb607b5a7a2716a
+$ python -B -m unittest discover -v
+test_changed_context_fails (test_locator.LocatorTests.test_changed_context_fails) ... ok
+test_empty_anchor_cannot_locate (test_locator.LocatorTests.test_empty_anchor_cannot_locate) ... ok
+test_full_context_relocates (test_locator.LocatorTests.test_full_context_relocates) ... ok
+test_overlapping_matches_are_distinct (test_locator.LocatorTests.test_overlapping_matches_are_distinct) ... ok
+test_every_small_binary_line_sequence (test_locator.SearchRegressionTests.test_every_small_binary_line_sequence) ... ok
+test_linear_work_on_long_shared_prefix (test_locator.SearchRegressionTests.test_linear_work_on_long_shared_prefix) ... ok
+test_ambiguity_witness_bounded_without_losing_candidates (test_workflow.WorkflowTests.test_ambiguity_witness_bounded_without_losing_candidates) ... ok
+test_basic_git_diff_headers (test_workflow.WorkflowTests.test_basic_git_diff_headers) ... ok
+test_competing_candidates_even_at_declared_position (test_workflow.WorkflowTests.test_competing_candidates_even_at_declared_position) ... ok
+test_context_free_insertion_is_unanchored (test_workflow.WorkflowTests.test_context_free_insertion_is_unanchored) ... ok
+test_gnu_bare_blank_context (test_workflow.WorkflowTests.test_gnu_bare_blank_context) ... ok
+test_inspect_then_reconstruct_multi_hunk (test_workflow.WorkflowTests.test_inspect_then_reconstruct_multi_hunk) ... ok
+test_late_context_mismatch_blocks_entire_file (test_workflow.WorkflowTests.test_late_context_mismatch_blocks_entire_file) ... ok
+test_missing_final_newlines_and_crlf (test_workflow.WorkflowTests.test_missing_final_newlines_and_crlf) ... ok
+test_new_side_eof_marker_cannot_join_unrelated_suffix (test_workflow.WorkflowTests.test_new_side_eof_marker_cannot_join_unrelated_suffix) ... ok
+test_out_of_order_uniques_and_overlap_block (test_workflow.WorkflowTests.test_out_of_order_uniques_and_overlap_block) ... ok
+test_reject_existing_destinations_and_input_aliases (test_workflow.WorkflowTests.test_reject_existing_destinations_and_input_aliases) ... ok
+test_reject_malformed_counts_multiple_files_and_binary (test_workflow.WorkflowTests.test_reject_malformed_counts_multiple_files_and_binary) ... ok
+test_shift_by_two_in_four_line_file (test_workflow.WorkflowTests.test_shift_by_two_in_four_line_file) ... ok
+test_witness_spans_full_anchor (test_workflow.WorkflowTests.test_witness_spans_full_anchor) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.471s
+
+OK
+exit 0
+
+$ python -B bench_locator.py
+{
+  "python": "3.12.14",
+  "workload": "long equal prefix, single final match",
+  "records": [
+    {
+      "source_lines": 4096,
+      "anchor_lines": 128,
+      "expected_matches": [
+        3969
+      ],
+      "v1": {
+        "matches": [
+          3969
+        ],
+        "line_equalities": 512001,
+        "samples_ms": [
+          1.184981,
+          1.284121,
+          1.166967,
+          1.176823,
+          1.195406
+        ],
+        "median_ms": 1.184981
+      },
+      "v3": {
+        "matches": [
+          3969
+        ],
+        "line_equalities": 12537,
+        "samples_ms": [
+          0.358134,
+          0.328296,
+          0.323774,
+          0.33832,
+          0.332594
+        ],
+        "median_ms": 0.332594
+      }
+    },
+    {
+      "source_lines": 8192,
+      "anchor_lines": 256,
+      "expected_matches": [
+        7937
+      ],
+      "v1": {
+        "matches": [
+          7937
+        ],
+        "line_equalities": 2039809,
+        "samples_ms": [
+          4.577665,
+          4.548498,
+          4.486759,
+          4.625306,
+          4.668336
+        ],
+        "median_ms": 4.577665
+      },
+      "v3": {
+        "matches": [
+          7937
+        ],
+        "line_equalities": 25081,
+        "samples_ms": [
+          0.750247,
+          0.68429,
+          0.665291,
+          0.768939,
+          0.671278
+        ],
+        "median_ms": 0.68429
+      }
+    },
+    {
+      "source_lines": 16384,
+      "anchor_lines": 512,
+      "expected_matches": [
+        15873
+      ],
+      "v1": {
+        "matches": [
+          15873
+        ],
+        "line_equalities": 8142849,
+        "samples_ms": [
+          20.931372,
+          20.379153,
+          20.280575,
+          20.245494,
+          19.9092
+        ],
+        "median_ms": 20.280575
+      },
+      "v3": {
+        "matches": [
+          15873
+        ],
+        "line_equalities": 50169,
+        "samples_ms": [
+          1.64481,
+          1.627524,
+          1.760056,
+          1.713261,
+          1.619136
+        ],
+        "median_ms": 1.64481
+      }
+    }
+  ]
+}
+exit 0

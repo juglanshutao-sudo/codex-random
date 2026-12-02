@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f1e6"><title>Vein Garden · 叶脉花园</title><link rel="stylesheet" href="style.css"><script defer src="growth.js"></script><script defer src="plate.js"></script><script defer src="studio.js"></script></head>
+<body>
+<header><div class="wordmark"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 34Q6 10 34 5Q33 31 9 33M4 36L32 8M11 28L11 19m5 4v-9m5 4v-7m-9 17 11-1m-6-4 11-2m-7-3 9-3"/></g></svg><span>植物图版室</span></div><nav><button id="open">打开档案 <span aria-hidden="true">↗</span></button><button id="guide">操作指南 <span aria-hidden="true">?</span></button></nav></header>
+<main><div class="intro"><div><h1>Vein <i>Garden</i><span>叶脉花园</span></h1><p>在叶缘点下一滴养分。对照同一枚种子，看分枝如何改道。</p></div><div class="edition">INTERACTIVE HERBARIUM<br><b>图 版 生 成 实 验</b></div></div>
+<div class="studio">
+<section class="gallery" aria-label="图版"><div id="mount"><svg id="plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" tabindex="0" role="application" aria-label="交互叶片图版，方向键定位，回车施作，空格播放。"><title>当前生长图版</title><g id="bed"></g><g id="living"></g><g id="comparison"></g><g id="cursor" pointer-events="none" visibility="hidden" fill="none" stroke="#ffb587"><circle r="34" stroke-dasharray="3 5"/><path d="M-7 0H7M0-7V7"/></g></svg></div>
+<div class="caption"><div><span class="fig">FIG. <b id="fig">01</b></span><strong id="specimen">裂缘叶</strong><i id="latin">Lobata</i></div><span class="counts"><b id="nodes">0</b> 脉点 <b id="events">0</b> 次干预</span></div>
+<div class="printbar"><div class="views" role="group" aria-label="印版视图"><button id="plain" aria-pressed="true">标本图</button><button id="diff" aria-pressed="false">干预对照</button></div><div id="legend" hidden><span class="added">培育独有 <b id="addedCount">0</b></span><span class="absent">原生独有 <b id="absentCount">0</b></span></div></div>
+</section>
+<aside aria-label="培育台"><div class="bar"><h2>培育台</h2><span>GROWTH STUDIO</span></div>
+<div class="playrow"><button id="play" class="primary">▶ 继续生长</button><button id="replay" title="从第零帧回放全部干预" aria-label="从头回放">↶ 回放</button></div>
+<label class="row" for="frame">生长进度 <output id="clock">055 / 096</output></label><input id="frame" aria-label="生长进度" type="range" min="0" max="96" value="55">
+<div class="line"></div><div class="row"><h3>干预笔刷</h3><button id="undo" class="text" disabled>撤销</button></div>
+<div class="brushes" role="group" aria-label="干预笔刷"><button id="add" aria-pressed="true"><span>＋</span> 投放养分</button><button id="erase" aria-pressed="false"><span>−</span> 吸去养分</button></div>
+<p class="hint" id="brushInfo">轻点图版投放一簇养分，再播放生长。</p>
+<label class="toggle"><input id="sources" type="checkbox"> 显示剩余养分</label>
+<div class="line"></div><div class="settings"><label>叶形<select id="form"><option value="lobata">裂缘叶 · Lobata</option><option value="lancea">披针叶 · Lancea</option><option value="undula">波缘叶 · Undula</option></select></label><label>种子<div class="seedrow"><input id="seed" type="number" min="0" max="999999" step="1" value="1847"><button id="shuffle" aria-label="抽取新种子" title="抽取新种子">换种</button></div></label></div>
+<details><summary>生长参数</summary><label class="row" for="density">初始养分数 <output id="dval"></output></label><input id="density" type="range" min="500" max="2200" step="1"><label class="row" for="reach">感应半径 <output id="rval"></output></label><input id="reach" type="range" min="20" max="70" step="1"></details>
+</aside>
+<section class="archive" aria-label="档案与导出"><div class="archTitle"><span>保存此刻</span><output id="status" role="status" aria-live="polite">种子和干预可随档案一同重放。</output></div><div class="archBtns"><button id="save">保存档案 <small>JSON ↓</small></button><button id="export">导出图版 <small>SVG ↓</small></button></div></section>
+</div></main>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<dialog id="help"><form method="dialog"><button class="close" aria-label="关闭操作指南">×</button></form><h2>如何培育一枚叶脉</h2><p>选择笔刷，轻点叶片或旁边的空地。金色散点是新放的养分，一条稀疏的养分带把它们接到最近的脉点。点击「继续生长」看能感知到它们的分枝争夺空间。</p><p>吸去养分会清理半径 44 单位内尚未消耗的散点。拖动进度查看过去；在较早帧投放会保留后来的干预。撤销会移除最后施作的一笔。</p><p>用 Tab 进入图版，方向键移动十字光标（按住 Shift 大步移动），Enter 施作，空格切换播放。各滑杆可用方向键微调。更换叶形、种子和参数会重算整张图版。</p><p>「干预对照」把相同种子、参数和帧的原生脉网与当前图版叠印。琥珀实线代表培育图独有的线段，蓝色虚线代表原生图独有的线段。放大圈跟随当前帧已发生的最近一笔；回放可以看见差异何时出现。</p><p>保存档案会下载带种子、参数、当前帧和干预记录的 JSON。打开档案可接着培育。SVG 保存当前画面，可用浏览器打开或放大打印。</p></dialog>
+</body></html>

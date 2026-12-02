@@ -1,0 +1,388 @@
+{
+  "bank_count": 8,
+  "bounds": {
+    "combinations_per_bank": 1,
+    "currency_decimal_places": {},
+    "date_window_days": 3,
+    "default_decimal_places": 2,
+    "max_group": 3,
+    "search_steps_per_component": 100000
+  },
+  "complete": false,
+  "components": [
+    {
+      "alternatives": [],
+      "banks": [
+        "DEP-11",
+        "DEP-12"
+      ],
+      "enumeration_complete": false,
+      "optimizer_finished": true,
+      "primary": {
+        "DEP-11": [],
+        "DEP-12": [
+          "CARD-X"
+        ]
+      },
+      "score_lower": 1,
+      "score_upper": 2,
+      "search_steps": 3
+    },
+    {
+      "alternatives": [],
+      "banks": [
+        "DEP-21",
+        "DEP-22"
+      ],
+      "enumeration_complete": false,
+      "optimizer_finished": true,
+      "primary": {
+        "DEP-21": [
+          "KIOSK-EAST"
+        ],
+        "DEP-22": []
+      },
+      "score_lower": 1,
+      "score_upper": 2,
+      "search_steps": 4
+    },
+    {
+      "alternatives": [],
+      "banks": [
+        "DEP-31",
+        "RET-32"
+      ],
+      "enumeration_complete": false,
+      "optimizer_finished": true,
+      "primary": {
+        "DEP-31": [],
+        "RET-32": []
+      },
+      "score_lower": 0,
+      "score_upper": 2,
+      "search_steps": 2
+    },
+    {
+      "alternatives": [],
+      "banks": [
+        "DEP-41"
+      ],
+      "enumeration_complete": true,
+      "optimizer_finished": true,
+      "primary": {
+        "DEP-41": []
+      },
+      "score_lower": 0,
+      "score_upper": 0,
+      "search_steps": 1
+    },
+    {
+      "alternatives": [],
+      "banks": [
+        "DEP-US"
+      ],
+      "enumeration_complete": true,
+      "optimizer_finished": true,
+      "primary": {
+        "DEP-US": [
+          "US-GROSS"
+        ]
+      },
+      "score_lower": 1,
+      "score_upper": 1,
+      "search_steps": 3
+    }
+  ],
+  "enumeration": {
+    "DEP-11": {
+      "combinations_checked": 1,
+      "complete": false,
+      "eligible": 3,
+      "exact_groups_found": 0
+    },
+    "DEP-12": {
+      "combinations_checked": 1,
+      "complete": false,
+      "eligible": 3,
+      "exact_groups_found": 1
+    },
+    "DEP-21": {
+      "combinations_checked": 1,
+      "complete": false,
+      "eligible": 2,
+      "exact_groups_found": 1
+    },
+    "DEP-22": {
+      "combinations_checked": 1,
+      "complete": false,
+      "eligible": 2,
+      "exact_groups_found": 1
+    },
+    "DEP-31": {
+      "combinations_checked": 1,
+      "complete": false,
+      "eligible": 3,
+      "exact_groups_found": 0
+    },
+    "DEP-41": {
+      "combinations_checked": 0,
+      "complete": true,
+      "eligible": 0,
+      "exact_groups_found": 0
+    },
+    "DEP-US": {
+      "combinations_checked": 1,
+      "complete": true,
+      "eligible": 1,
+      "exact_groups_found": 1
+    },
+    "RET-32": {
+      "combinations_checked": 1,
+      "complete": false,
+      "eligible": 3,
+      "exact_groups_found": 0
+    }
+  },
+  "locks": {},
+  "matched_lower": 3,
+  "matched_upper": 7,
+  "objective": "maximum number of allocated bank rows, respecting locks",
+  "posting_count": 12,
+  "postings": [
+    {
+      "account": "FESTIVAL-EU",
+      "amount": "60.00",
+      "currency": "EUR",
+      "date": "2026-10-03",
+      "id": "CARD-X"
+    },
+    {
+      "account": "FESTIVAL-EU",
+      "amount": "40.00",
+      "currency": "EUR",
+      "date": "2026-10-03",
+      "id": "CARD-Y"
+    },
+    {
+      "account": "FESTIVAL-EU",
+      "amount": "100.00",
+      "currency": "EUR",
+      "date": "2026-10-04",
+      "id": "CARD-Z"
+    },
+    {
+      "account": "FESTIVAL-EU",
+      "amount": "-0.50",
+      "currency": "EUR",
+      "date": "2026-10-18",
+      "id": "FEE-31"
+    },
+    {
+      "account": "FESTIVAL-EU",
+      "amount": "100.50",
+      "currency": "EUR",
+      "date": "2026-10-17",
+      "id": "GROSS-31"
+    },
+    {
+      "account": "FESTIVAL-EU",
+      "amount": "72.00",
+      "currency": "EUR",
+      "date": "2026-10-11",
+      "id": "KIOSK-EAST"
+    },
+    {
+      "account": "FESTIVAL-EU",
+      "amount": "72.00",
+      "currency": "EUR",
+      "date": "2026-10-11",
+      "id": "KIOSK-WEST"
+    },
+    {
+      "account": "FESTIVAL-EU",
+      "amount": "35.00",
+      "currency": "EUR",
+      "date": "2026-11-05",
+      "id": "LATE-DETAIL"
+    },
+    {
+      "account": "GALLERY-EU",
+      "amount": "35.00",
+      "currency": "EUR",
+      "date": "2026-10-28",
+      "id": "OTHER-BOOK"
+    },
+    {
+      "account": "FESTIVAL-EU",
+      "amount": "35.00",
+      "currency": "USD",
+      "date": "2026-10-28",
+      "id": "OTHER-FX"
+    },
+    {
+      "account": "FESTIVAL-EU",
+      "amount": "-18.75",
+      "currency": "EUR",
+      "date": "2026-10-20",
+      "id": "REFUND-32"
+    },
+    {
+      "account": "FESTIVAL-US",
+      "amount": "24.00",
+      "currency": "USD",
+      "date": "2026-10-27",
+      "id": "US-GROSS"
+    }
+  ],
+  "residuals_in_primary": {
+    "bank_totals": [
+      {
+        "account": "FESTIVAL-EU",
+        "currency": "EUR",
+        "rows": 5,
+        "signed_net": "288.25"
+      }
+    ],
+    "ledger_totals": [
+      {
+        "account": "FESTIVAL-EU",
+        "currency": "EUR",
+        "rows": 7,
+        "signed_net": "328.25"
+      },
+      {
+        "account": "FESTIVAL-EU",
+        "currency": "USD",
+        "rows": 1,
+        "signed_net": "35.00"
+      },
+      {
+        "account": "GALLERY-EU",
+        "currency": "EUR",
+        "rows": 1,
+        "signed_net": "35.00"
+      }
+    ],
+    "unmatched_bank": [
+      "DEP-11",
+      "DEP-22",
+      "DEP-31",
+      "DEP-41",
+      "RET-32"
+    ],
+    "unused_postings": [
+      "CARD-Y",
+      "CARD-Z",
+      "FEE-31",
+      "GROSS-31",
+      "KIOSK-WEST",
+      "LATE-DETAIL",
+      "OTHER-BOOK",
+      "OTHER-FX",
+      "REFUND-32"
+    ]
+  },
+  "schema_version": 1,
+  "statements": [
+    {
+      "account": "FESTIVAL-EU",
+      "amount": "100.00",
+      "chosen_postings": [],
+      "chosen_sum": "0.00",
+      "currency": "EUR",
+      "date": "2026-10-05",
+      "day_offsets": [],
+      "id": "DEP-11",
+      "status": "incomplete"
+    },
+    {
+      "account": "FESTIVAL-EU",
+      "amount": "60.00",
+      "chosen_postings": [
+        "CARD-X"
+      ],
+      "chosen_sum": "60.00",
+      "currency": "EUR",
+      "date": "2026-10-05",
+      "day_offsets": [
+        -2
+      ],
+      "id": "DEP-12",
+      "status": "incomplete"
+    },
+    {
+      "account": "FESTIVAL-EU",
+      "amount": "72.00",
+      "chosen_postings": [
+        "KIOSK-EAST"
+      ],
+      "chosen_sum": "72.00",
+      "currency": "EUR",
+      "date": "2026-10-12",
+      "day_offsets": [
+        -1
+      ],
+      "id": "DEP-21",
+      "status": "incomplete"
+    },
+    {
+      "account": "FESTIVAL-EU",
+      "amount": "72.00",
+      "chosen_postings": [],
+      "chosen_sum": "0.00",
+      "currency": "EUR",
+      "date": "2026-10-12",
+      "day_offsets": [],
+      "id": "DEP-22",
+      "status": "incomplete"
+    },
+    {
+      "account": "FESTIVAL-EU",
+      "amount": "100.00",
+      "chosen_postings": [],
+      "chosen_sum": "0.00",
+      "currency": "EUR",
+      "date": "2026-10-19",
+      "day_offsets": [],
+      "id": "DEP-31",
+      "status": "incomplete"
+    },
+    {
+      "account": "FESTIVAL-EU",
+      "amount": "35.00",
+      "chosen_postings": [],
+      "chosen_sum": "0.00",
+      "currency": "EUR",
+      "date": "2026-10-28",
+      "day_offsets": [],
+      "id": "DEP-41",
+      "status": "unmatched"
+    },
+    {
+      "account": "FESTIVAL-US",
+      "amount": "24.00",
+      "chosen_postings": [
+        "US-GROSS"
+      ],
+      "chosen_sum": "24.00",
+      "currency": "USD",
+      "date": "2026-10-28",
+      "day_offsets": [
+        -1
+      ],
+      "id": "DEP-US",
+      "status": "forced"
+    },
+    {
+      "account": "FESTIVAL-EU",
+      "amount": "-18.75",
+      "chosen_postings": [],
+      "chosen_sum": "0.00",
+      "currency": "EUR",
+      "date": "2026-10-20",
+      "day_offsets": [],
+      "id": "RET-32",
+      "status": "incomplete"
+    }
+  ]
+}

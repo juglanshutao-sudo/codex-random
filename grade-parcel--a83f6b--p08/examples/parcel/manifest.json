@@ -1,0 +1,97 @@
+{
+  "format": "grade-parcel/1",
+  "sources": {
+    "shots_csv": {
+      "name": "shots.csv",
+      "sha256": "25f2287250d9640531bdf4eee3f4dc86a51ee2fa3cdf9ac4edbcbab2abd9c01a"
+    },
+    "collection_ccc": {
+      "name": "night-train.ccc",
+      "sha256": "ea93511944b954613b4b5ba1a0972a815683a41c8506ca6e90590d0732b19929"
+    }
+  },
+  "collection_metadata_xml": [
+    "<InputDescription xmlns=\"urn:ASC:CDL:v1.2\" xmlns:lab=\"urn:gradeparcel:illustrative-metadata\">LogC3 / ALEXA Wide Gamut 3</InputDescription>",
+    "<ViewingDescription xmlns=\"urn:ASC:CDL:v1.2\" xmlns:lab=\"urn:gradeparcel:illustrative-metadata\">Editorial monitor / Rec.709</ViewingDescription>"
+  ],
+  "assignments": [
+    {
+      "shot": "NT_021A",
+      "grade_id": "cabin/warm",
+      "file": "NT_021A.cc",
+      "values": {
+        "Slope": [
+          "1.125",
+          "1.01",
+          "0.89"
+        ],
+        "Offset": [
+          "0.012",
+          "-0.004",
+          "-0.021"
+        ],
+        "Power": [
+          "0.96",
+          "1.01",
+          "1.07"
+        ],
+        "Saturation": [
+          "1.08"
+        ]
+      },
+      "sha256": "b93471823d2aaf616ce3d11e530d9a13123e9143e2dfcaadd233f8b0a63db959"
+    },
+    {
+      "shot": "NT_034B",
+      "grade_id": "platform/cool",
+      "file": "NT_034B.cc",
+      "values": {
+        "Slope": [
+          "0.910",
+          "1.03",
+          "1.14"
+        ],
+        "Offset": [
+          "-0.018",
+          "0.005",
+          "0.024"
+        ],
+        "Power": [
+          "1.04",
+          "0.97",
+          "1.02"
+        ],
+        "Saturation": [
+          "0.83"
+        ]
+      },
+      "sha256": "0f2fa0be37173508103ac804af793b64a8978d27e5820dcf5b5e01bd72bea1fe"
+    },
+    {
+      "shot": "NT_041A",
+      "grade_id": "cabin/warm",
+      "file": "NT_041A.cc",
+      "values": {
+        "Slope": [
+          "1.125",
+          "1.01",
+          "0.89"
+        ],
+        "Offset": [
+          "0.012",
+          "-0.004",
+          "-0.021"
+        ],
+        "Power": [
+          "0.96",
+          "1.01",
+          "1.07"
+        ],
+        "Saturation": [
+          "1.08"
+        ]
+      },
+      "sha256": "b93471823d2aaf616ce3d11e530d9a13123e9143e2dfcaadd233f8b0a63db959"
+    }
+  ]
+}

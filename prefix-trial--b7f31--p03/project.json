@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b7f31",
+  "slot": "P03",
+  "project_id": "20261201-b7f31-P03",
+  "name": "prefix-trial",
+  "title": "前缀压缩的收益边界",
+  "category": "G",
+  "owner": "/root/p03",
+  "project_path": "prefix-trial--b7f31--p03",
+  "purpose": "字典实现者寻找前缀压缩收益边界",
+  "mechanism": "构造等长受控字典，用两种静态索引配对测量节点、分派、标签比较，并以集合核对成员关系",
+  "version": "V3",
+  "status": "研发及独立复验通过",
+  "commands": {
+    "demo": "python3 -B trial.py inspect examples/lexicon.json",
+    "experiment": "python3 -B trial.py run my-results",
+    "verify": "python3 -B -m unittest -v",
+    "positions": "python3 -B sweep.py my-position-results"
+  },
+  "entry": "README.md",
+  "results": "evidence/main/results.json",
+  "figure": "evidence/curves.png",
+  "core_mechanism": "构造等长受控字典，用两种静态索引配对测量节点、分派、标签比较，并以集合核对成员关系",
+  "verified_commit": "a04a6a8faae4095d26b7635210a7bbeb5f2990f7",
+  "verified_project_tree": "443534ab5374a3f63be9fe5aab4b1d3c0bef6ef0",
+  "review": "../_lab/batches/20261201-b7f31/report.md",
+  "independent_reviews": [
+    "../_lab/batches/20261201-b7f31/reviews/P03-p01.md",
+    "../_lab/batches/20261201-b7f31/reviews/P03-p02.md",
+    "../_lab/batches/20261201-b7f31/reviews/P03-p04.md"
+  ],
+  "demo": "evidence/curves.png"
+}

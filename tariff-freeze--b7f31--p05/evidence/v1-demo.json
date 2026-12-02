@@ -1,0 +1,99 @@
+{
+  "changes": [
+    {
+      "categories": [
+        "owner",
+        "payload",
+        "time"
+      ],
+      "delta": {
+        "mtime": [
+          "1700000000",
+          "1700000500"
+        ],
+        "sha256": [
+          "5dfd6f17cfa1016566508f77df96770c09dcd29c8589d6d60d6007ff9ae78067",
+          "6b23e08b03955cb9dfd607458d604da681ecd50f7e40eeed6f2d7f6f7476e97d"
+        ],
+        "uid": [
+          0,
+          1001
+        ]
+      },
+      "kind": "changed",
+      "left": {
+        "index": 1,
+        "occurrence": 1
+      },
+      "pairing": "occurrence",
+      "path": "VERSION",
+      "right": {
+        "index": 2,
+        "occurrence": 1
+      }
+    },
+    {
+      "categories": [
+        "owner",
+        "time"
+      ],
+      "delta": {
+        "mtime": [
+          "1700000000",
+          "1700000500"
+        ],
+        "uid": [
+          0,
+          1001
+        ]
+      },
+      "kind": "changed",
+      "left": {
+        "index": 2,
+        "occurrence": 1
+      },
+      "pairing": "content",
+      "path": "tariff_freeze.py",
+      "right": {
+        "index": 1,
+        "occurrence": 1
+      }
+    }
+  ],
+  "counts": {
+    "order": 1,
+    "owner": 2,
+    "payload": 1,
+    "time": 2
+  },
+  "left": {
+    "compression": "tar",
+    "members": 2,
+    "name": "/tmp/tariff-freeze-b7-p05/build-a.tar",
+    "sha256": "5098ead531dbac9895402ca727387cd2f22fe9f0a623cf6af2f2320670ca423d"
+  },
+  "order": {
+    "minimum_moves": 1,
+    "witness": [
+      {
+        "left": {
+          "index": 1,
+          "occurrence": 1
+        },
+        "path": "VERSION",
+        "right": {
+          "index": 2,
+          "occurrence": 1
+        }
+      }
+    ]
+  },
+  "right": {
+    "compression": "tar",
+    "members": 2,
+    "name": "/tmp/tariff-freeze-b7-p05/build-b.tar",
+    "sha256": "2dad357bc8378a3d6cc43f260f59289bc1a15aa99a2613214558a53a6cbd059f"
+  },
+  "schema": "tariff-freeze/1",
+  "verdict": "member-differences"
+}

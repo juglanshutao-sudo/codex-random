@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "source_name": "lesson.pgn",
+  "source_sha256": "8eaced6e6c1865063f6455f79c828866a15389df7a4b645ddc0039ca5c7a3043",
+  "games": [
+    {
+      "game": 1,
+      "tags": {
+        "Event": "Coach notebook",
+        "Site": "Club room",
+        "Annotator": "Club coach",
+        "Source": "Original lesson, page 4",
+        "Result": "*"
+      }
+    },
+    {
+      "game": 2,
+      "tags": {
+        "Event": "Three choices for White",
+        "SetUp": "1",
+        "FEN": "r3k2r/8/8/3pP3/8/8/8/R3K2R w KQkq d6 0 14",
+        "Result": "*"
+      }
+    },
+    {
+      "game": 3,
+      "tags": {
+        "Event": "Black to promote",
+        "SetUp": "1",
+        "FEN": "7K/8/8/8/8/8/1p6/6k1 b - - 5 41",
+        "Result": "*"
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "g001-v001",
+      "game": 1,
+      "child_path": [
+        0
+      ],
+      "source_line": 8,
+      "source_column": 4,
+      "prefix_san": [],
+      "sibling_moves_san": [
+        "e4"
+      ],
+      "line_san": [
+        "e4",
+        "e5",
+        "Nf3"
+      ],
+      "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "end_fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+      "question": "questions/g001-v001.pgn",
+      "answer": "answers/g001-v001.pgn"
+    },
+    {
+      "id": "g001-v002",
+      "game": 1,
+      "child_path": [
+        0,
+        1
+      ],
+      "source_line": 8,
+      "source_column": 16,
+      "prefix_san": [
+        "e4"
+      ],
+      "sibling_moves_san": [
+        "e5",
+        "c5",
+        "e6"
+      ],
+      "line_san": [
+        "c5",
+        "Nf3",
+        "d6"
+      ],
+      "start_fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+      "end_fen": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+      "question": "questions/g001-v002.pgn",
+      "answer": "answers/g001-v002.pgn"
+    },
+    {
+      "id": "g001-v003",
+      "game": 1,
+      "child_path": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "source_line": 9,
+      "source_column": 26,
+      "prefix_san": [
+        "e4",
+        "c5",
+        "Nf3"
+      ],
+      "sibling_moves_san": [
+        "d6",
+        "Nc6"
+      ],
+      "line_san": [
+        "Nc6",
+        "Bb5"
+      ],
+      "start_fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+      "end_fen": "r1bqkbnr/pp1ppppp/2n5/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "question": "questions/g001-v003.pgn",
+      "answer": "answers/g001-v003.pgn"
+    },
+    {
+      "id": "g001-v004",
+      "game": 1,
+      "child_path": [
+        0,
+        2
+      ],
+      "source_line": 9,
+      "source_column": 48,
+      "prefix_san": [
+        "e4"
+      ],
+      "sibling_moves_san": [
+        "e5",
+        "c5",
+        "e6"
+      ],
+      "line_san": [
+        "e6",
+        "d4"
+      ],
+      "start_fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+      "end_fen": "rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq d3 0 2",
+      "question": "questions/g001-v004.pgn",
+      "answer": "answers/g001-v004.pgn"
+    },
+    {
+      "id": "g002-v001",
+      "game": 2,
+      "child_path": [
+        0
+      ],
+      "source_line": 16,
+      "source_column": 5,
+      "prefix_san": [],
+      "sibling_moves_san": [
+        "O-O",
+        "exd6",
+        "O-O-O"
+      ],
+      "line_san": [
+        "O-O",
+        "O-O-O"
+      ],
+      "start_fen": "r3k2r/8/8/3pP3/8/8/8/R3K2R w KQkq d6 0 14",
+      "end_fen": "2kr3r/8/8/3pP3/8/8/8/R4RK1 w - - 2 15",
+      "question": "questions/g002-v001.pgn",
+      "answer": "answers/g002-v001.pgn"
+    },
+    {
+      "id": "g002-v002",
+      "game": 2,
+      "child_path": [
+        1
+      ],
+      "source_line": 16,
+      "source_column": 14,
+      "prefix_san": [],
+      "sibling_moves_san": [
+        "O-O",
+        "exd6",
+        "O-O-O"
+      ],
+      "line_san": [
+        "exd6",
+        "O-O-O"
+      ],
+      "start_fen": "r3k2r/8/8/3pP3/8/8/8/R3K2R w KQkq d6 0 14",
+      "end_fen": "2kr3r/8/3P4/8/8/8/8/R3K2R w KQ - 1 15",
+      "question": "questions/g002-v002.pgn",
+      "answer": "answers/g002-v002.pgn"
+    },
+    {
+      "id": "g002-v003",
+      "game": 2,
+      "child_path": [
+        2
+      ],
+      "source_line": 16,
+      "source_column": 53,
+      "prefix_san": [],
+      "sibling_moves_san": [
+        "O-O",
+        "exd6",
+        "O-O-O"
+      ],
+      "line_san": [
+        "O-O-O",
+        "O-O"
+      ],
+      "start_fen": "r3k2r/8/8/3pP3/8/8/8/R3K2R w KQkq d6 0 14",
+      "end_fen": "r4rk1/8/8/3pP3/8/8/8/2KR3R w - - 2 15",
+      "question": "questions/g002-v003.pgn",
+      "answer": "answers/g002-v003.pgn"
+    },
+    {
+      "id": "g003-v001",
+      "game": 3,
+      "child_path": [
+        0
+      ],
+      "source_line": 23,
+      "source_column": 7,
+      "prefix_san": [],
+      "sibling_moves_san": [
+        "b1=Q",
+        "b1=N"
+      ],
+      "line_san": [
+        "b1=Q"
+      ],
+      "start_fen": "7K/8/8/8/8/8/1p6/6k1 b - - 5 41",
+      "end_fen": "7K/8/8/8/8/8/8/1q4k1 w - - 0 42",
+      "question": "questions/g003-v001.pgn",
+      "answer": "answers/g003-v001.pgn"
+    },
+    {
+      "id": "g003-v002",
+      "game": 3,
+      "child_path": [
+        1
+      ],
+      "source_line": 23,
+      "source_column": 19,
+      "prefix_san": [],
+      "sibling_moves_san": [
+        "b1=Q",
+        "b1=N"
+      ],
+      "line_san": [
+        "b1=N"
+      ],
+      "start_fen": "7K/8/8/8/8/8/1p6/6k1 b - - 5 41",
+      "end_fen": "7K/8/8/8/8/8/8/1n4k1 w - - 0 42",
+      "question": "questions/g003-v002.pgn",
+      "answer": "answers/g003-v002.pgn"
+    }
+  ]
+}

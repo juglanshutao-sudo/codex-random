@@ -1,0 +1,41 @@
+{
+  "actor": "witness",
+  "doc": "harbor-notes",
+  "nodes": [],
+  "pending": [
+    {
+      "id": [
+        "mei",
+        1
+      ],
+      "waiting_for": [
+        [
+          "lin",
+          1
+        ],
+        [
+          "lin",
+          2
+        ]
+      ]
+    },
+    {
+      "id": [
+        "mei",
+        2
+      ],
+      "waiting_for": [
+        [
+          "lin",
+          2
+        ],
+        [
+          "mei",
+          1
+        ]
+      ]
+    }
+  ],
+  "text": "",
+  "version": {}
+}

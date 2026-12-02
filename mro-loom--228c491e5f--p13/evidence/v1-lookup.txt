@@ -1,0 +1,12 @@
+Merge Writer
+  MRO(Audit) = Audit > Store > object
+  MRO(Compress) = Compress > Store > object
+  bases(Writer) = Audit > Compress
+  take Audit from MRO(Audit), bases(Writer)
+    Store blocked: MRO(Compress) requires Compress first
+  take Compress from MRO(Compress), bases(Writer)
+  take Store from MRO(Audit), MRO(Compress)
+  take object from MRO(Audit), MRO(Compress)
+MRO Writer > Audit > Compress > Store > object
+write owner Audit
+  declaration chain Audit > Compress > Store

@@ -1,0 +1,26 @@
+{
+  "job": "车间 17 / 通勤后轮",
+  "rim": "样圈 R32",
+  "hub": "样毂 H135",
+  "nipple": "12 mm 黄铜辐帽 + 本次使用的垫圈",
+  "measured_by": "林师傅 · 2026-12-01 · 两根量杆旋到槽底，取对径读数",
+  "layout": "equal-j-bend-centered",
+  "erd_reference": "spoke-end",
+  "bore_correction": "half-hole",
+  "rim_holes": 32,
+  "hub_holes": 32,
+  "erd_mm": {"value": 600, "plus_minus": 0.8},
+  "fit_mm": {"max_short": 1.8, "max_long": 1.5},
+  "left": {
+    "pcd_mm": {"value": 44, "plus_minus": 0.15},
+    "center_mm": {"value": 36, "plus_minus": 0.2},
+    "bore_mm": {"value": 2.6, "plus_minus": 0.1},
+    "crosses": 3, "series": "S14-black", "spares": 2
+  },
+  "right": {
+    "pcd_mm": {"value": 44, "plus_minus": 0.15},
+    "center_mm": {"value": 18, "plus_minus": 0.2},
+    "bore_mm": {"value": 2.6, "plus_minus": 0.1},
+    "crosses": 3, "series": "S14-black", "spares": 1
+  }
+}

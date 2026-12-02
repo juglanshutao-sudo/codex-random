@@ -1,0 +1,29 @@
+samples/turnaround.vcd
+0 31 ScalarChange(id_code='"', value='z')
+0 32 VectorChange(id_code='!', value='z')
+5 39 ScalarChange(id_code='"', value='x')
+5 40 VectorChange(id_code='!', value='0xxx')
+8 43 ScalarChange(id_code='"', value='0')
+8 44 VectorChange(id_code='!', value=4)
+10 DUMPOFF 47
+10 52 ScalarChange(id_code='"', value='x')
+10 53 VectorChange(id_code='!', value='x')
+13 DUMPON 56
+13 61 ScalarChange(id_code='"', value='z')
+13 62 VectorChange(id_code='!', value='z')
+aliased declarations: {'"': ['data', 'data']}
+samples/boundaries.vcd
+0 14 ScalarChange(id_code='!', value='0')
+0 15 VectorChange(id_code='"', value=1)
+4 20 ScalarChange(id_code='!', value='x')
+4 22 ScalarChange(id_code='!', value='0')
+4 22 ScalarChange(id_code='!', value='1')
+5 24 VectorChange(id_code='"', value='X1')
+7 DUMPOFF 29
+7 30 ScalarChange(id_code='!', value='x')
+7 31 VectorChange(id_code='"', value='x')
+8 DUMPON 35
+8 36 ScalarChange(id_code='!', value='0')
+8 37 VectorChange(id_code='"', value='z')
+10 42 ScalarChange(id_code='!', value='x')
+aliased declarations: {'!': ['flag', 'mirrored'], '"': ['bus[2:0]', 'pins[0:2]']}

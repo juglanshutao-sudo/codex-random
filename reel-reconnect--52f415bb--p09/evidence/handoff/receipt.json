@@ -1,0 +1,58 @@
+{
+  "timeline_sha256": "f9143995b71a6d371491898270342ac369c4fa5183f3d39a4ce0893c37735433",
+  "output_sha256": "0af9a59878f7a2ab500306ea07776a9d3e5ffcb000817efe54926a4757ea1c99",
+  "reopened_clips": 5,
+  "decisions": [
+    {
+      "group": "G001",
+      "status": "linked",
+      "original": "file:///offline/CARD-A/C0001.mov",
+      "target": "../../examples/night-shift/media/CARD-A/C0001.mov",
+      "sha256": "224e4d42e7bfb987169d902002cc36fac6257d8b45afc014c977c9404b2a2d2c",
+      "uses": [
+        {
+          "location": "tracks/0/0",
+          "clip": "Door opens",
+          "reel": "A",
+          "start": "86400",
+          "end": "86406",
+          "rate": "24000/1001",
+          "origin": "86400"
+        },
+        {
+          "location": "tracks/0/1/0/0",
+          "clip": "Same roll, later cut",
+          "reel": "A",
+          "start": "86442",
+          "end": "86448",
+          "rate": "24000/1001",
+          "origin": "86400"
+        }
+      ]
+    },
+    {
+      "group": "G002",
+      "status": "linked",
+      "original": "file:///offline/CARD-A/Slate%20%2520.mov",
+      "target": "../../examples/night-shift/media/CARD-A/Slate%20%2520.mov",
+      "sha256": "a243e440ab05f4a7fd6bd48201aa09081b4ca1fea9c8fdcf9d06ee0f08d582c6",
+      "uses": [
+        {
+          "location": "tracks/0/2",
+          "clip": "Sign",
+          "reel": "A",
+          "start": "86402",
+          "end": "86404",
+          "rate": "24000/1001",
+          "origin": "86400"
+        }
+      ]
+    },
+    {
+      "group": "G003",
+      "status": "kept offline",
+      "original": "file:///offline/CARD-A/missing.mov"
+    }
+  ],
+  "rebased": []
+}

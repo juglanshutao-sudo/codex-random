@@ -1,0 +1,34 @@
+{
+  "batch_id": "20261202-a9f31e",
+  "project_id": "20261202-a9f31e-P12",
+  "slot": "P12",
+  "project_path": "quantile-weft--a9f31e--p12",
+  "category": "G",
+  "purpose": "压缩索引课程学生：为整数序列建索引后在任意子区间查询第 k 小及数值范围计数",
+  "main_user_action": "为整数序列建索引后在任意子区间查询第 k 小及数值范围计数",
+  "core_mechanism": "坐标压缩、wavelet matrix 逐层稳定重排、位向量 rank 和区间下映",
+  "inputs_outputs": "整数流、区间→索引文件、分位数和逐层查询见证",
+  "claim_event_id": "20261202-a9f31e-P12-1",
+  "claim_sequence": 204,
+  "title": "区间分位索引 · Quantile Weft",
+  "owner_task": "/root/p12",
+  "status": "完成",
+  "version": "V3",
+  "coordination_commit": "c2774e3c3628ae9d1398e23b61cb61213a52bbd9",
+  "v1_commit": "6ef9945d1817c9e3401f46aa6205a2681ea75d7c",
+  "research": false,
+  "demand": false,
+  "release_candidate": "5e2c0da3cad995809755f666820e2b5559e4f2b4",
+  "run": "python3 weft.py batch evidence/skew.qwf --explain < sample-skew.queries",
+  "demo": "evidence/skew.jsonl",
+  "iteration_record": "MEASUREMENTS.md",
+  "review": "docs/review.md",
+  "review_tasks": [
+    "/root/p14"
+  ],
+  "verified_files": {
+    "weft.py": "2430d97650b89f107d91a50209072bcaf4d31b1e4bbdf4308bb2591b61ef4ab8",
+    "evidence/bench-storage.json": "8ed15c605bb7e840de4fcf9acd89e834285f39ea4a1488fbd1b8f3d451dcd8c8",
+    "evidence/skew.qwf": "4e0db10a0c8ec924aff81421d5daa6ac17c1cff9935a1b63f5b2f6f393e8a8a8"
+  }
+}

@@ -1,0 +1,36 @@
+test_local_agreement_distinguishes_nonuniform_arc (test_diagnostics.Diagnostics.test_local_agreement_distinguishes_nonuniform_arc) ... ERROR
+test_repeat_conflict_and_unmatched_positions (test_diagnostics.Diagnostics.test_repeat_conflict_and_unmatched_positions) ... ERROR
+test_slope_violation_witness_across_nonadjacent_k (test_diagnostics.Diagnostics.test_slope_violation_witness_across_nonadjacent_k) ... ERROR
+test_thinning_bounds_widen_projection (test_diagnostics.Diagnostics.test_thinning_bounds_widen_projection) ... ok
+
+======================================================================
+ERROR: test_local_agreement_distinguishes_nonuniform_arc (test_diagnostics.Diagnostics.test_local_agreement_distinguishes_nonuniform_arc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/span-micrometer--228c491e5f--p15/tests/test_diagnostics.py", line 16, in test_local_agreement_distinguishes_nonuniform_arc
+    self.assertEqual(r["inverse"]["lower_bound_row"], 3)
+                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+KeyError: 'lower_bound_row'
+
+======================================================================
+ERROR: test_repeat_conflict_and_unmatched_positions (test_diagnostics.Diagnostics.test_repeat_conflict_and_unmatched_positions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/span-micrometer--228c491e5f--p15/tests/test_diagnostics.py", line 32, in test_repeat_conflict_and_unmatched_positions
+    p, = r["pitch_checks"]
+         ~^^^^^^^^^^^^^^^^
+KeyError: 'pitch_checks'
+
+======================================================================
+ERROR: test_slope_violation_witness_across_nonadjacent_k (test_diagnostics.Diagnostics.test_slope_violation_witness_across_nonadjacent_k)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/span-micrometer--228c491e5f--p15/tests/test_diagnostics.py", line 23, in test_slope_violation_witness_across_nonadjacent_k
+    p, = r["pitch_checks"]
+         ~^^^^^^^^^^^^^^^^
+KeyError: 'pitch_checks'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (errors=3)

@@ -1,0 +1,27 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "runs": [
+    {
+      "stations": 6,
+      "states": 64,
+      "labeled_edges": 384,
+      "shortest_to_all_b": 6,
+      "seconds": 0.0011
+    },
+    {
+      "stations": 9,
+      "states": 512,
+      "labeled_edges": 4608,
+      "shortest_to_all_b": 9,
+      "seconds": 0.0084
+    },
+    {
+      "stations": 12,
+      "states": 4096,
+      "labeled_edges": 49152,
+      "shortest_to_all_b": 12,
+      "seconds": 0.0771
+    }
+  ]
+}

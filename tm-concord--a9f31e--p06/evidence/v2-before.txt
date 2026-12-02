@@ -1,0 +1,14 @@
+....E.....
+======================================================================
+ERROR: test_localized_properties_survive_public_exports (test_concord.ConcordTest.test_localized_properties_survive_public_exports)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/tm-concord--a9f31e--p06/tests/test_concord.py", line 99, in test_localized_properties_survive_public_exports
+    self.assertEqual([p['lang'] for p in item['props']], ['en', 'fr'])
+                      ~^^^^^^^^
+KeyError: 'lang'
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.553s
+
+FAILED (errors=1)

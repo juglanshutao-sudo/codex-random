@@ -1,0 +1,29 @@
+{
+  "batch_id": "20261202-3eeb2655",
+  "project_id": "20261202-3eeb2655-P11",
+  "slot": "P11",
+  "title": "苇管图谱",
+  "category": "A",
+  "owner": "/root/p11",
+  "purpose": "听者体验一段用虚拟风箱塑形的原创管风琴乐章",
+  "main_user_action": "听者体验一段用虚拟风箱塑形的原创管风琴乐章",
+  "core_mechanism": "声部管列与有限风箱压力互相调制，确定性离线渲染",
+  "project_path": "projects/reed-organ--3eeb--p11",
+  "inputs_outputs": "谱面、音栓与种子→WAV与分段声部清单",
+  "validation": "渲染回读、复现与声压消融",
+  "name": "苇管图谱",
+  "description": "听者体验一段用虚拟风箱塑形的原创管风琴乐章",
+  "status": "研发验收通过",
+  "version": "3d1945a",
+  "exploratory": false,
+  "demand_evidence": [],
+  "reviewers": [
+    "p08"
+  ],
+  "run": "python organ.py take",
+  "demo": "audio/intake.wav",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/p08.md"
+  ]
+}

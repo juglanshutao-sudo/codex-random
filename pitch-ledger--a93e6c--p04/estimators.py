@@ -9,7 +9,9 @@ LOW_HZ = 60
 HIGH_HZ = 1000
 MIN_STRENGTH = 0.65
 YIN_FIRST = 0.10
-METHODS = ("yin", "acf")
+PRIMARY = ("yin", "acf")
+METHODS = (*PRIMARY, "acf_early")
+NEAR_PEAK = 0.02
 
 
 @dataclass(frozen=True)
@@ -55,8 +57,12 @@ def candidates(curve, rate):
     for k in possible:
         if math.floor(rate / HIGH_HZ) <= k <= math.ceil(rate / LOW_HZ):
             lag = turn(curve, k)
-            if rate / HIGH_HZ <= lag <= rate / LOW_HZ:
-                result.append((int(k), lag))
+            shortest = rate / HIGH_HZ
+            longest = rate / LOW_HZ
+            # Keep a boundary extremum whose sub-sample vertex overshoots by
+            # at most the integer lag grid's half-sample resolution.
+            if shortest - 0.5 <= lag <= longest + 0.5:
+                result.append((int(k), min(longest, max(shortest, lag))))
     return result
 
 
@@ -66,7 +72,8 @@ def read_candidate(candidate, score, rate, decision):
     k, lag = candidate
     strength = float(score[k])
     accepted = strength >= MIN_STRENGTH
-    return Reading(rate/lag if accepted else None, lag, strength,
+    hz = min(HIGH_HZ, max(LOW_HZ, rate / lag)) if accepted else None
+    return Reading(hz, lag, strength,
                    decision if accepted else "weak_periodicity")
 
 
@@ -84,7 +91,12 @@ def estimate(frame, rate):
     first = next((p for p in troughs if cmnd[p[0]] < YIN_FIRST), None)
     best_yin = first or min(troughs, key=lambda p: cmnd[p[0]], default=None)
     best_acf = max(peaks, key=lambda p: rho[p[0]], default=None)
+    early_acf = None
+    if best_acf:
+        floor = rho[best_acf[0]] - NEAR_PEAK
+        early_acf = next(p for p in peaks if rho[p[0]] >= floor)
     return {
         "yin": read_candidate(best_yin, 1 - cmnd, rate, "first_trough" if first else "deepest_trough"),
         "acf": read_candidate(best_acf, rho, rate, "strongest_peak"),
+        "acf_early": read_candidate(early_acf, rho, rate, "earliest_near_peak"),
     }

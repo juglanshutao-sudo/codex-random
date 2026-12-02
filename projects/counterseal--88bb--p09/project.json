@@ -1,0 +1,33 @@
+{
+  "project_id": "20261201-88bbedb1-P09",
+  "batch_id": "20261201-88bbedb1",
+  "slot": "P09",
+  "title": "Counterseal · 轮印作坊",
+  "owner": "/root/p09",
+  "category": "B",
+  "category_code": "B",
+  "purpose": "用有限工步完成八份相邻双模盖印委托并取得战役结局",
+  "main_user_action": "旋转四模机架、交换读头相邻两模，选择订单行并盖印",
+  "core_mechanism": "可变环排列与未完工订单构成状态图，玩家选择落印顺序，通配订单产生重叠机会，BFS给出全局最优回放",
+  "inputs_outputs": "八个委托与动作序列 → 实际印单 PNG、步数评分、最佳回放及结局证书",
+  "technical_form": "原生 HTML、Canvas 2D、JavaScript，Python/Node 独立算法校验与 Playwright 浏览器验收",
+  "keywords": [
+    "印章",
+    "轮盘",
+    "环排列",
+    "通配委托",
+    "有限步数",
+    "最短路",
+    "印单"
+  ],
+  "project_path": "projects/counterseal--88bb--p09",
+  "status": "研发及独立复验通过",
+  "version": "V3；五个运行文件的 SHA-256 在 evidence/v3.sha256",
+  "run": "README.md",
+  "entrypoint": "index.html",
+  "demo": "evidence/v3-desktop.png",
+  "review": "docs/review.md",
+  "evidence": "evidence/browser-verification.txt",
+  "research": false,
+  "demand_driven": false
+}

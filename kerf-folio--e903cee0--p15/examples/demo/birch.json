@@ -1,0 +1,38 @@
+{
+  "schema": "kerf-folio/1",
+  "unit": "mm",
+  "machine": "Demo bed 02",
+  "material": "Birch, sample lot B",
+  "source": "Illustrative dimensions; no physical cut",
+  "stock_mm": 3.0,
+  "kerf_mm": 0.16,
+  "step_mm": 0.04,
+  "count": 7,
+  "observations": [
+    {
+      "slot": 3,
+      "fit": "tight",
+      "opening_mm": null,
+      "source": "Illustrative test result"
+    },
+    {
+      "slot": 4,
+      "fit": "snug",
+      "opening_mm": 3.0,
+      "source": "Illustrative caliper reading, no physical cut"
+    },
+    {
+      "slot": 5,
+      "fit": "slip",
+      "opening_mm": null,
+      "source": "Illustrative test result"
+    }
+  ],
+  "selection": {
+    "observation": 2,
+    "kerf_source": "measured opening, observation 2",
+    "full_kerf_mm": 0.16,
+    "finished_clearance_mm": 0.0,
+    "stock_slot_path_mm": 2.84
+  }
+}

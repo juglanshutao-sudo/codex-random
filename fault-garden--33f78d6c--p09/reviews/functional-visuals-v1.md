@@ -1,0 +1,11 @@
+# P09 Fault Garden — independent functional review
+
+**Reviewed revision.** `0b1cf3c916024ae044de26858c63fe8594591162`, freshly extracted with `git archive`. I inspected the engine, rendering and session code after completing the blind image review. Reran `node tests/engine.test.cjs` and `TEST_PORT=0 python tests/browser.py` in the isolated copy, using Chromium 156.0.8078.79.
+
+**Acceptance results.** The five plots demonstrated distinct minimum move counts of 1, 2, 2, 3 and 4. The node suite verified failure precedence, reversing the order of two particular casts, handling exhausted shots, terminating a redirect loop and enforcing the budgets. The browser completed all five boards using live controls, revisited stored progress, damaged a forest, undid casts, replayed a route, opened the rules by keyboard, operated shale by touch and recovered from corrupt storage. All supplied assertions passed.
+
+**Reproduced finding.** On the third plot, select B / northwest and release. The shale opens and one of two crystals wakes. The selected buttons show B / northwest. Reload. The same crystal and the same solid track from B remain, but the highlighted map well and the control selection switch to A / east. Replaying restores the mismatched view at the end. Pressing release without touching the selections now casts A / east. The SVG track started at exactly `M418 311.18553881513014` before and after reload. The session initialization resets the selections while the previous action supplies the solid trail.
+
+**Closure target.** Keep track source, map marker, selected buttons and the action that will execute in agreement when an in-progress plot is restored or revisited. If an uncommitted selection is retained, show its preview explicitly while retaining the past move in a separately labeled state. Verify both reload and atlas re-entry on a two-well board. The touch-board well labels and preview requested in the blind report can be checked on the same case.
+
+**Evidence.** Independent Chromium reproduction is in `independent_probes.py` and its machine-readable output in `run-output.json` in this directory. This review establishes a saved-state presentation defect. The actual saved actions, completion record and propagation engine survived the check.

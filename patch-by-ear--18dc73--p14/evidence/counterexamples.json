@@ -1,0 +1,45 @@
+{
+  "noise": {
+    "status": "abstained",
+    "reasons": [
+      "Sustained pitch is outside MIDI 48\u201372 or more than 20 cents off grid."
+    ]
+  },
+  "long_attack": {
+    "status": "abstained",
+    "reasons": [
+      "Reconstructed spectrum and envelope exceed the calibrated residual."
+    ],
+    "residual": 0.319304670177452,
+    "residual_max": 0.023333334934423165,
+    "second_harmonic_ratio": 0.49981992164044786,
+    "second_ratio_min": 0.03140381433984991
+  },
+  "ambiguous_sine": {
+    "status": "abstained",
+    "reasons": [
+      "Second harmonic is too weak to identify the cutoff reliably.",
+      "Reconstructed spectrum and envelope exceed the calibrated residual."
+    ],
+    "residual": 0.05101591947459176,
+    "residual_max": 0.023333334934423165,
+    "second_harmonic_ratio": 2.3643774207320676e-07,
+    "second_ratio_min": 0.03140381433984991
+  },
+  "chord": {
+    "status": "abstained",
+    "reasons": [
+      "Reconstructed spectrum and envelope exceed the calibrated residual."
+    ],
+    "residual": 0.6993573692515839,
+    "residual_max": 0.023333334934423165,
+    "second_harmonic_ratio": 0.6360157114539045,
+    "second_ratio_min": 0.03140381433984991
+  },
+  "silence": {
+    "status": "abstained",
+    "reasons": [
+      "Too little signal to measure a stable fundamental."
+    ]
+  }
+}

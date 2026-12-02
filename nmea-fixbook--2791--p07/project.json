@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "name": "航迹对钟簿",
+  "category": "C",
+  "project_id": "20261201-2791e7e3-P07",
+  "batch_id": "20261201-2791e7e3",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "purpose": "航迹数据整理者",
+  "main_user_action": "从 NMEA 接收机日志核对带日期与只有时分秒的位置，导出带质量证据的航迹",
+  "core_mechanism": "检查语句校验和，把 GGA 和 RMC 的 UTC 时刻、日期跨午夜配对，保留无效或冲突的固定解",
+  "inputs_outputs": "NMEA 文本→GeoJSON 和逐条异常清单",
+  "project_path": "nmea-fixbook--2791--p07",
+  "title": "航迹对钟簿",
+  "version": "V3",
+  "status": "已完成",
+  "exploratory": false,
+  "demo": "demo/ambiguity/issues.jsonl",
+  "run": "python fixbook.py fixtures/midnight.nmea --out OUTPUT",
+  "validation_evidence": "evidence/v3-public.txt",
+  "v1_source_commit": "8367fa2c166ad8b2632b42c164ae01cdd9559c19",
+  "review": "reviews/README.md",
+  "final_recheck": "reviews/final-p08.md",
+  "verified_source_commit": "7edf8d945d87b15210557b19fab706c82d91eef1",
+  "verified_source_tree": "2bf676e50c010dc0a9ee05bfa6f97d005724dc85",
+  "independent_reviews": [
+    {
+      "task": "/root/p08",
+      "role": "最终复验",
+      "report": "reviews/final-p08.md"
+    },
+    {
+      "task": "/root/p01",
+      "role": "独立功能与边界审查",
+      "report": "reviews/review-p01.md"
+    }
+  ],
+  "acceptance_commands": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "-q"
+    ],
+    [
+      "python",
+      "-B",
+      "fixbook.py",
+      "fixtures/ambiguity.nmea",
+      "--out",
+      "verified"
+    ]
+  ],
+  "need_driven": true,
+  "need_evidence": "research/brief.md"
+}

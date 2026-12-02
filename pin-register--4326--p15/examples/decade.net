@@ -1,0 +1,19 @@
+# Ten-state counter with synchronous reset. q0 is the least significant bit.
+input reset
+reg q0 0 d0
+reg q1 0 d1
+reg q2 0 d2
+reg q3 0 d3
+gate d0 mux clear sum0 0
+gate d1 mux clear sum1 0
+gate d2 mux clear sum2 0
+gate d3 mux clear sum3 0
+gate sum0 not q0
+gate sum1 xor q1 q0
+gate sum2 xor q2 carry2
+gate sum3 xor q3 carry3
+gate carry3 and carry2 q2
+gate carry2 and q1 q0
+# For reachable BCD states, q3 & q0 identifies 9.
+gate clear or reset nine
+gate nine and q3 q0

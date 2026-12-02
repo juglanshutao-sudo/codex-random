@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "name": "归并账本",
+  "category": "G",
+  "project_id": "20261201-2791e7e3-P03",
+  "batch_id": "20261201-2791e7e3",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "purpose": "存储系统研究者",
+  "main_user_action": "输入段长比较多路归并计划",
+  "core_mechanism": "精确枚举与广义最短优先、顺序策略比较写放大与最大深度",
+  "inputs_outputs": "段长→归并树、实际写字节和帕累托对比",
+  "project_path": "run-merge-atlas--2791--p03",
+  "title": "归并账本",
+  "version": "V3",
+  "status": "已完成",
+  "exploratory": true,
+  "demo": "evidence/v3-replay-study.json",
+  "run": "python atlas.py plan --fanin 2 --disk 1 1 2 5",
+  "validation_evidence": "evidence/v3-study-check.txt",
+  "v1_source_commit": "e5da26a49da4fc56c880977007d8d9c8a6cb3a7f",
+  "verified_source_commit": "e433cbf2ab15f1b7311b994088f1340725cdbce3",
+  "review": "reviews/README.md",
+  "final_recheck": "reviews/final-review_repro.md",
+  "verified_source_tree": "0e856305cf360079d4207fd6adcd8d73b51f73b9",
+  "independent_reviews": [
+    {
+      "task": "/root/review_repro",
+      "role": "最终复验",
+      "report": "reviews/final-review_repro.md"
+    },
+    {
+      "task": "/root/review_methods",
+      "role": "方法、实现与基线",
+      "report": "reviews/review_methods.md"
+    },
+    {
+      "task": "/root/review_repro",
+      "role": "独立复现与反例",
+      "report": "reviews/review_repro.md"
+    },
+    {
+      "task": "/root/review_sources",
+      "role": "已有工作、假设与适用范围",
+      "report": "reviews/review_sources.md"
+    }
+  ],
+  "acceptance_commands": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "-q"
+    ],
+    [
+      "python",
+      "-B",
+      "reproduce.py",
+      "--check"
+    ],
+    [
+      "python",
+      "-B",
+      "replay_study.py",
+      "--check"
+    ]
+  ],
+  "need_driven": false,
+  "research_evidence": "STUDY.md"
+}

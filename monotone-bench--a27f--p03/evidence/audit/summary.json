@@ -1,0 +1,112 @@
+{
+  "adaptive_audit_rows": 1323,
+  "largest_abs_rms_disagreement": {
+    "truth": "sigmoid",
+    "method": "pchip",
+    "n": 6,
+    "jitter": 0.45,
+    "seed": "10",
+    "registered_rms": 0.03679780213410757,
+    "adaptive_rms": 0.036797802133623894,
+    "abs_delta": 4.836755995718534e-13
+  },
+  "posthoc_paired_cases": 288,
+  "posthoc_cells": [
+    {
+      "power": 2,
+      "n": 6,
+      "jitter": 0.2,
+      "pairs": 24,
+      "natural_lower": 0,
+      "median_paired_ratio": 1.6204917102704153
+    },
+    {
+      "power": 2,
+      "n": 6,
+      "jitter": 0.45,
+      "pairs": 24,
+      "natural_lower": 5,
+      "median_paired_ratio": 1.5129357508274692
+    },
+    {
+      "power": 2,
+      "n": 10,
+      "jitter": 0.2,
+      "pairs": 24,
+      "natural_lower": 0,
+      "median_paired_ratio": 1.3384431789413358
+    },
+    {
+      "power": 2,
+      "n": 10,
+      "jitter": 0.45,
+      "pairs": 24,
+      "natural_lower": 13,
+      "median_paired_ratio": 0.9936170643302579
+    },
+    {
+      "power": 2,
+      "n": 18,
+      "jitter": 0.2,
+      "pairs": 24,
+      "natural_lower": 9,
+      "median_paired_ratio": 1.0185248822383806
+    },
+    {
+      "power": 2,
+      "n": 18,
+      "jitter": 0.45,
+      "pairs": 24,
+      "natural_lower": 23,
+      "median_paired_ratio": 0.5423411215960173
+    },
+    {
+      "power": 4,
+      "n": 6,
+      "jitter": 0.2,
+      "pairs": 24,
+      "natural_lower": 0,
+      "median_paired_ratio": 3.2352501990132128
+    },
+    {
+      "power": 4,
+      "n": 6,
+      "jitter": 0.45,
+      "pairs": 24,
+      "natural_lower": 2,
+      "median_paired_ratio": 2.4067112259668573
+    },
+    {
+      "power": 4,
+      "n": 10,
+      "jitter": 0.2,
+      "pairs": 24,
+      "natural_lower": 0,
+      "median_paired_ratio": 3.3109151669065313
+    },
+    {
+      "power": 4,
+      "n": 10,
+      "jitter": 0.45,
+      "pairs": 24,
+      "natural_lower": 5,
+      "median_paired_ratio": 1.8769865978062652
+    },
+    {
+      "power": 4,
+      "n": 18,
+      "jitter": 0.2,
+      "pairs": 24,
+      "natural_lower": 1,
+      "median_paired_ratio": 2.3492088490471352
+    },
+    {
+      "power": 4,
+      "n": 18,
+      "jitter": 0.45,
+      "pairs": 24,
+      "natural_lower": 13,
+      "median_paired_ratio": 0.773859332934226
+    }
+  ]
+}

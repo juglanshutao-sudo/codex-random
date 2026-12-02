@@ -1,0 +1,92 @@
+CAIRN PASS  /  Kalah
+Classic opening | human: south | search: guide
+Enter a pit, or type help.
+
+          NORTH  <--- sow
+ Pit       6   5   4   3   2   1
+           4   4   4   4   4   4
+[N  0]  --------------------------  [S  0]
+           4   4   4   4   4   4
+ Pit       1   2   3   4   5   6
+          SOUTH  sow --->
+South to sow | legal pits 1 2 3 4 5 6
+South > preview 3
+Preview: South 3 lands in South store. South plays again.
+
+          NORTH  <--- sow
+ Pit       6   5   4   3   2   1
+           4   4   4   4   4   4
+[N  0]  --------------------------  [S  0]
+           4   4   4   4   4   4
+ Pit       1   2   3   4   5   6
+          SOUTH  sow --->
+South to sow | legal pits 1 2 3 4 5 6
+South > 3
+South 3 lands in South store. South plays again.
+
+          NORTH  <--- sow
+ Pit       6   5   4   3   2   1
+           4   4   4   4   4   4
+[N  0]  --------------------------  [S  1]
+           4   4   0   5   5   5
+ Pit       1   2   3   4   5   6
+          SOUTH  sow --->
+South to sow | legal pits 1 2 4 5 6
+South > 1
+South 1 lands in South 5.
+
+          NORTH  <--- sow
+ Pit       6   5   4   3   2   1
+           4   4   4   4   4   4
+[N  0]  --------------------------  [S  1]
+           0   5   1   6   6   5
+ Pit       1   2   3   4   5   6
+          SOUTH  sow --->
+North to sow | legal pits 1 2 3 4 5 6
+
+Computer: North 6 lands in South 3.
+
+          NORTH  <--- sow
+ Pit       6   5   4   3   2   1
+           0   4   4   4   4   4
+[N  1]  --------------------------  [S  1]
+           1   6   2   6   6   5
+ Pit       1   2   3   4   5   6
+          SOUTH  sow --->
+South to sow | legal pits 1 2 3 4 5 6
+South > undo
+Move 1 of 3.
+
+          NORTH  <--- sow
+ Pit       6   5   4   3   2   1
+           4   4   4   4   4   4
+[N  0]  --------------------------  [S  1]
+           4   4   0   5   5   5
+ Pit       1   2   3   4   5   6
+          SOUTH  sow --->
+South to sow | legal pits 1 2 4 5 6
+South > redo
+Move 3 of 3.
+
+          NORTH  <--- sow
+ Pit       6   5   4   3   2   1
+           0   4   4   4   4   4
+[N  1]  --------------------------  [S  1]
+           1   6   2   6   6   5
+ Pit       1   2   3   4   5   6
+          SOUTH  sow --->
+South to sow | legal pits 1 2 3 4 5 6
+South > history
+  1. South 3 lands in South store. South plays again.
+  2. South 1 lands in South 5.
+  3. North 6 lands in South 3.
+
+          NORTH  <--- sow
+ Pit       6   5   4   3   2   1
+           0   4   4   4   4   4
+[N  1]  --------------------------  [S  1]
+           1   6   2   6   6   5
+ Pit       1   2   3   4   5   6
+          SOUTH  sow --->
+South to sow | legal pits 1 2 3 4 5 6
+South > quit

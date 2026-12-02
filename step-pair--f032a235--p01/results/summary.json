@@ -1,0 +1,44 @@
+{
+  "checks": {
+    "far_classification": true,
+    "far_growth": true,
+    "identity": true,
+    "linear": true,
+    "mean": true,
+    "one_period": true,
+    "swapping": true,
+    "unstable": true
+  },
+  "far_count": 1426,
+  "far_exponential": 242,
+  "far_misses": 0,
+  "finite_windows": {
+    "32": {
+      "correct": 1481,
+      "unresolved": 40,
+      "wrong": 0
+    },
+    "128": {
+      "correct": 1517,
+      "unresolved": 4,
+      "wrong": 0
+    },
+    "512": {
+      "correct": 1521,
+      "unresolved": 0,
+      "wrong": 0
+    }
+  },
+  "grid_size": 1521,
+  "labels": {
+    "bounded": 1235,
+    "exponential": 282,
+    "linear": 4
+  },
+  "linear_norm_ratio": 1.9999676979737713,
+  "max_c_error": 7.216449660063518e-16,
+  "max_det_error": 6.661338147750939e-16,
+  "max_far_exp_slope_error": 5.828670879282072e-16,
+  "sqrt2_numeric_norm": 1.414213562373095,
+  "swap_misses": 0
+}

@@ -1,0 +1,107 @@
+{
+  "samples": 4,
+  "curve": [
+    {
+      "budget": 2,
+      "segments": 1,
+      "knots": [
+        {
+          "index": 0,
+          "source_row": 2,
+          "time": "0",
+          "value": "0"
+        },
+        {
+          "index": 3,
+          "source_row": 5,
+          "time": "3",
+          "value": "3"
+        }
+      ],
+      "max_error": "1",
+      "witness": {
+        "index": 1,
+        "source_row": 3,
+        "time": "1",
+        "value": "0",
+        "fitted": "1",
+        "segment_indices": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "budget": 3,
+      "segments": 1,
+      "knots": [
+        {
+          "index": 0,
+          "source_row": 2,
+          "time": "0",
+          "value": "0"
+        },
+        {
+          "index": 3,
+          "source_row": 5,
+          "time": "3",
+          "value": "3"
+        }
+      ],
+      "max_error": "1",
+      "witness": {
+        "index": 1,
+        "source_row": 3,
+        "time": "1",
+        "value": "0",
+        "fitted": "1",
+        "segment_indices": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "budget": 4,
+      "segments": 3,
+      "knots": [
+        {
+          "index": 0,
+          "source_row": 2,
+          "time": "0",
+          "value": "0"
+        },
+        {
+          "index": 1,
+          "source_row": 3,
+          "time": "1",
+          "value": "0"
+        },
+        {
+          "index": 2,
+          "source_row": 4,
+          "time": "2",
+          "value": "3"
+        },
+        {
+          "index": 3,
+          "source_row": 5,
+          "time": "3",
+          "value": "3"
+        }
+      ],
+      "max_error": "0",
+      "witness": {
+        "index": 0,
+        "source_row": 2,
+        "time": "0",
+        "value": "0",
+        "fitted": "0",
+        "segment_indices": [
+          0,
+          1
+        ]
+      }
+    }
+  ]
+}

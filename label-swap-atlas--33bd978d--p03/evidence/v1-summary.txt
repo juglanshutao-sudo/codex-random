@@ -1,0 +1,171 @@
+{
+  "cohorts": {
+    "cluster": {
+      "maps": 20,
+      "total": {
+        "first_fit": 165,
+        "swap": 180,
+        "low_degree": 188,
+        "exact": 195
+      },
+      "deficit": 30,
+      "recovered": 15,
+      "recovery": 0.5,
+      "improved": 10,
+      "reached_optimum": 9,
+      "median_remaining_gap": 1.0,
+      "worst_remaining_gap": 2,
+      "worst_examples": [
+        "cluster-03",
+        "cluster-05",
+        "cluster-09",
+        "cluster-18"
+      ],
+      "median_solve_ns": {
+        "first_fit": 3485.5,
+        "swap": 10816.0,
+        "low_degree": 28983.0,
+        "exact": 87113.5
+      },
+      "median_swap_to_first_time_ratio": 3.159021137249498,
+      "median_build_ns": 107073.0
+    },
+    "corridor": {
+      "maps": 20,
+      "total": {
+        "first_fit": 158,
+        "swap": 177,
+        "low_degree": 181,
+        "exact": 185
+      },
+      "deficit": 27,
+      "recovered": 19,
+      "recovery": 0.7037037037037037,
+      "improved": 12,
+      "reached_optimum": 13,
+      "median_remaining_gap": 0.0,
+      "worst_remaining_gap": 2,
+      "worst_examples": [
+        "corridor-17"
+      ],
+      "median_solve_ns": {
+        "first_fit": 3199.5,
+        "swap": 12012.5,
+        "low_degree": 25682.5,
+        "exact": 95821.0
+      },
+      "median_swap_to_first_time_ratio": 3.6910368904156012,
+      "median_build_ns": 86847.5
+    },
+    "sparse": {
+      "maps": 20,
+      "total": {
+        "first_fit": 239,
+        "swap": 240,
+        "low_degree": 240,
+        "exact": 240
+      },
+      "deficit": 1,
+      "recovered": 1,
+      "recovery": 1.0,
+      "improved": 1,
+      "reached_optimum": 20,
+      "median_remaining_gap": 0.0,
+      "worst_remaining_gap": 0,
+      "worst_examples": [
+        "sparse-00",
+        "sparse-01",
+        "sparse-02",
+        "sparse-03",
+        "sparse-04",
+        "sparse-05",
+        "sparse-06",
+        "sparse-07",
+        "sparse-08",
+        "sparse-09",
+        "sparse-10",
+        "sparse-11",
+        "sparse-12",
+        "sparse-13",
+        "sparse-14",
+        "sparse-15",
+        "sparse-16",
+        "sparse-17",
+        "sparse-18",
+        "sparse-19"
+      ],
+      "median_solve_ns": {
+        "first_fit": 4176.0,
+        "swap": 14080.5,
+        "low_degree": 64495.0,
+        "exact": 47921.0
+      },
+      "median_swap_to_first_time_ratio": 3.3354011988270384,
+      "median_build_ns": 144758.5
+    },
+    "witness": {
+      "maps": 2,
+      "total": {
+        "first_fit": 3,
+        "swap": 4,
+        "low_degree": 5,
+        "exact": 5
+      },
+      "deficit": 2,
+      "recovered": 1,
+      "recovery": 0.5,
+      "improved": 1,
+      "reached_optimum": 1,
+      "median_remaining_gap": 0.5,
+      "worst_remaining_gap": 1,
+      "worst_examples": [
+        "two-blockers"
+      ],
+      "median_solve_ns": {
+        "first_fit": 1156.0,
+        "swap": 3109.5,
+        "low_degree": 2854.5,
+        "exact": 7285.5
+      },
+      "median_swap_to_first_time_ratio": 2.708291314513394,
+      "median_build_ns": 8317.5
+    },
+    "crowded": {
+      "maps": 40,
+      "total": {
+        "first_fit": 323,
+        "swap": 357,
+        "low_degree": 369,
+        "exact": 380
+      },
+      "deficit": 57,
+      "recovered": 34,
+      "recovery": 0.5964912280701754,
+      "improved": 22,
+      "reached_optimum": 22,
+      "median_remaining_gap": 0.0,
+      "worst_remaining_gap": 2,
+      "worst_examples": [
+        "corridor-17",
+        "cluster-03",
+        "cluster-05",
+        "cluster-09",
+        "cluster-18"
+      ],
+      "median_solve_ns": {
+        "first_fit": 3325.0,
+        "swap": 11607.0,
+        "low_degree": 28562.0,
+        "exact": 91374.5
+      },
+      "median_swap_to_first_time_ratio": 3.6910368904156012,
+      "median_build_ns": 95290.5
+    }
+  },
+  "reversal_changed_seeded_counts": {
+    "first_fit": 27,
+    "swap": 22,
+    "low_degree": 0,
+    "exact": 0
+  }
+}

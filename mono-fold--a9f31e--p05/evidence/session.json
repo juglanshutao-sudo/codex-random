@@ -1,0 +1,32 @@
+{
+  "format": "monofold/1",
+  "file": "session.wav",
+  "sha256": "0fc294d8328edc5ec7e897ffe9054a6c7ed7f66299ecdbc37b6f7874da3b52b4",
+  "sample_rate": 16000,
+  "frames": 64000,
+  "active_frames": 64000,
+  "settings": {
+    "window_frames": 1600,
+    "minimum_event_frames": 3200,
+    "loss_db": 6,
+    "gate_dbfs": -60
+  },
+  "events": [
+    {
+      "id": 1,
+      "start_s": 2.0,
+      "end_s": 3.0,
+      "start_frame": 32000,
+      "end_frame": 48000,
+      "worst_window": {
+        "start_frame": 32000,
+        "end_frame": 33600,
+        "loss_db": null,
+        "complete_null": true,
+        "mid_dbfs": null,
+        "side_dbfs": -16.044774,
+        "correlation": -1.0
+      }
+    }
+  ]
+}

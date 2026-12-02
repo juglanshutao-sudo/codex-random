@@ -1,0 +1,320 @@
+{
+  "schema": "mesh-hem/1",
+  "source": {
+    "name": "book.obj",
+    "sha256": "574383e0013da5d00130b7419980ef6ac00ad0481574c94ebb2ddf8364a96a28"
+  },
+  "allow_boundary": false,
+  "status": "findings",
+  "summary": {
+    "vertex_records": 5,
+    "face_records": 3,
+    "faces_analyzed": 3,
+    "edges": 7,
+    "boundary": 6,
+    "nonmanifold": 1,
+    "same_direction": 0,
+    "singular_vertices": 2,
+    "duplicate_groups": 0
+  },
+  "vertices": {
+    "1": {
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "line": 3
+    },
+    "2": {
+      "xyz": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "line": 4
+    },
+    "3": {
+      "xyz": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "line": 5
+    },
+    "4": {
+      "xyz": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "line": 6
+    },
+    "5": {
+      "xyz": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "line": 7
+    }
+  },
+  "faces": {
+    "1": {
+      "vertices": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        9,
+        9
+      ],
+      "object": "folded_proof",
+      "groups": [
+        "north",
+        "east"
+      ]
+    },
+    "2": {
+      "vertices": [
+        2,
+        1,
+        4
+      ],
+      "lines": [
+        10,
+        10
+      ],
+      "object": "folded_proof",
+      "groups": [
+        "north",
+        "east"
+      ]
+    },
+    "3": {
+      "vertices": [
+        1,
+        2,
+        5
+      ],
+      "lines": [
+        12,
+        12
+      ],
+      "object": "folded_proof",
+      "groups": [
+        "third_leaf"
+      ]
+    }
+  },
+  "problem_edges": [
+    {
+      "vertices": [
+        1,
+        2
+      ],
+      "kind": "nonmanifold",
+      "uses": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          3,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "vertices": [
+        1,
+        3
+      ],
+      "kind": "boundary",
+      "uses": [
+        [
+          1,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "vertices": [
+        1,
+        4
+      ],
+      "kind": "boundary",
+      "uses": [
+        [
+          2,
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "vertices": [
+        1,
+        5
+      ],
+      "kind": "boundary",
+      "uses": [
+        [
+          3,
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "vertices": [
+        2,
+        3
+      ],
+      "kind": "boundary",
+      "uses": [
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "vertices": [
+        2,
+        4
+      ],
+      "kind": "boundary",
+      "uses": [
+        [
+          2,
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "vertices": [
+        2,
+        5
+      ],
+      "kind": "boundary",
+      "uses": [
+        [
+          3,
+          2,
+          5
+        ]
+      ]
+    }
+  ],
+  "boundary_chains": [
+    {
+      "vertices": [
+        1,
+        3,
+        2
+      ],
+      "closed": false
+    },
+    {
+      "vertices": [
+        1,
+        4,
+        2
+      ],
+      "closed": false
+    },
+    {
+      "vertices": [
+        1,
+        5,
+        2
+      ],
+      "closed": false
+    }
+  ],
+  "duplicate_faces": [],
+  "singular_vertices": [
+    {
+      "vertex": 1,
+      "fans": [
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "vertex": 2,
+      "fans": [
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "orientation": {
+    "components": [
+      {
+        "faces": [
+          1
+        ],
+        "status": "consistent",
+        "flip_faces": [],
+        "boundary_edges": 2,
+        "nonmanifold_edges": [
+          [
+            1,
+            2
+          ]
+        ],
+        "conflict_cycle": null
+      },
+      {
+        "faces": [
+          2
+        ],
+        "status": "consistent",
+        "flip_faces": [],
+        "boundary_edges": 2,
+        "nonmanifold_edges": [
+          [
+            1,
+            2
+          ]
+        ],
+        "conflict_cycle": null
+      },
+      {
+        "faces": [
+          3
+        ],
+        "status": "consistent",
+        "flip_faces": [],
+        "boundary_edges": 2,
+        "nonmanifold_edges": [
+          [
+            1,
+            2
+          ]
+        ],
+        "conflict_cycle": null
+      }
+    ]
+  },
+  "diagnostics": []
+}

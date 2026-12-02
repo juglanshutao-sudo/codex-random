@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "title": "归航灯",
+  "image": "source.png",
+  "tick_cs": 8,
+  "bands": [
+    {
+      "name": "潮纹",
+      "first": 32,
+      "last": 39,
+      "step": 1,
+      "every": 1,
+      "phase": 0
+    },
+    {
+      "name": "晚照",
+      "first": 40,
+      "last": 45,
+      "step": -1,
+      "every": 2,
+      "phase": 1
+    },
+    {
+      "name": "引航灯",
+      "first": 46,
+      "last": 49,
+      "step": 1,
+      "every": 3,
+      "phase": 2
+    }
+  ]
+}

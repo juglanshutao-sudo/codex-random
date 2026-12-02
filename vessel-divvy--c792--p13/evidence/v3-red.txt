@@ -1,0 +1,38 @@
+test_bad_tail_prevents_even_first_step_output (test_replay.Narration.test_bad_tail_prevents_even_first_step_output) ... FAIL
+test_indexed_step_omits_other_events_and_shows_candidates (test_replay.Narration.test_indexed_step_omits_other_events_and_shows_candidates) ... FAIL
+test_replay_reports_hands_utilities_and_pair_arithmetic (test_replay.Narration.test_replay_reports_hands_utilities_and_pair_arithmetic) ... FAIL
+
+======================================================================
+FAIL: test_bad_tail_prevents_even_first_step_output (test_replay.Narration.test_bad_tail_prevents_even_first_step_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/vessel-divvy--c792--p13/tests/test_replay.py", line 41, in test_bad_tail_prevents_even_first_step_output
+    self.assertEqual(run.returncode,1,run.stderr)
+AssertionError: 2 != 1 : usage: divvy.py [-h] {allocate,verify} ...
+divvy.py: error: argument command: invalid choice: 'replay' (choose from allocate, verify)
+
+
+======================================================================
+FAIL: test_indexed_step_omits_other_events_and_shows_candidates (test_replay.Narration.test_indexed_step_omits_other_events_and_shows_candidates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/vessel-divvy--c792--p13/tests/test_replay.py", line 29, in test_indexed_step_omits_other_events_and_shows_candidates
+    self.assertEqual(run.returncode,0,run.stderr)
+AssertionError: 2 != 0 : usage: divvy.py [-h] {allocate,verify} ...
+divvy.py: error: argument command: invalid choice: 'replay' (choose from allocate, verify)
+
+
+======================================================================
+FAIL: test_replay_reports_hands_utilities_and_pair_arithmetic (test_replay.Narration.test_replay_reports_hands_utilities_and_pair_arithmetic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/vessel-divvy--c792--p13/tests/test_replay.py", line 20, in test_replay_reports_hands_utilities_and_pair_arithmetic
+    self.assertEqual(run.returncode,0,run.stderr)
+AssertionError: 2 != 0 : usage: divvy.py [-h] {allocate,verify} ...
+divvy.py: error: argument command: invalid choice: 'replay' (choose from allocate, verify)
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.168s
+
+FAILED (failures=3)

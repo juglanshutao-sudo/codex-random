@@ -1,0 +1,38 @@
+{
+  "slot": "P10",
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9",
+  "project": "projects/last-trick--a77c75db--p10",
+  "source_tree": "1d96a6e9497f0768768f6c9e34f601520e319b51",
+  "utc": "2026-12-02T02:01:50+00:00",
+  "kind": "batch delivery acceptance",
+  "environment": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "git": "git version 2.56.1",
+    "node": "v24.22.3"
+  },
+  "setup": {
+    "source": "git archive <source_commit> -- <project>",
+    "cwd": "projects/last-trick--a77c75db--p10",
+    "output_directory": "replay",
+    "python_no_user_site": true,
+    "blas_threads": 1,
+    "matplotlib_backend": "Agg",
+    "caches": "fresh temporary directory"
+  },
+  "commands": [
+    {
+      "command": "python tests/oracle.py",
+      "exit_code": 0,
+      "output": "Independent whole-trick oracle agrees with JS on 540 prefix states.\nImmutability, follow-suit restriction, and 10 invalid input checks passed.\nOff-suit ace at NT, overruff, and optional ruff verified.\n1 trick(s): 100 prefix states, 80 legal action values\n2 trick(s): 180 prefix states, 224 legal action values\n3 trick(s): 260 prefix states, 389 legal action values\n60 seeded deals, 5 strains × 4 opening seats × 3 sizes, seed 92384\nBoard 01 南座的两张大牌: target 3, CK=1, CA=1, H5=3\nBoard 02 北座的入口: target 3, H6=3, C6=1, C7=1\nBoard 03 两条回程路: target 3, DA=3, C9=2, S7=3\nBoard 04 只争一墩: target 1, D2=0, D9=0, CA=1\nBoard 05 西家的缺门: target 3, C6=3, CJ=3, D5=2\nBoard 06 黑桃的回声: target 2, SQ=2, D5=1, D9=1"
+    },
+    {
+      "command": "python verify.py evidence/trump-win.json evidence/trump-loss.json evidence/nt-win.json evidence/nt-loss.json",
+      "exit_code": 0,
+      "output": "trump-win.json | H | target 3 | NS can force 3\n  1. S H5 W HJ N HK E H9 | winner N | NS 1\n  2. N CQ E S7 S CK W CJ | winner S | NS 2\n  3. S CA W C6 N S2 E S3 | winner S | NS 3\n  made, 3/3. First lost opportunity: none\ntrump-loss.json | H | target 3 | NS can force 3\n  1. S CA W CJ N CQ E H9 | winner E | NS 0\n  2. E S7 S CK W HJ N S2 | winner W | NS 0\n  3. W C6 N HK E S3 S H5 | winner N | NS 1\n  down, 1/3. First lost opportunity: play 1 S CA: 3 -> 1\nnt-win.json | N | target 3 | NS can force 3\n  1. N H6 E H3 S H9 W H8 | winner S | NS 1\n  2. S S4 W S3 N C6 E C9 | winner S | NS 2\n  3. S S8 W C2 N C7 E CT | winner S | NS 3\n  made, 3/3. First lost opportunity: none\nnt-loss.json | N | target 3 | NS can force 3\n  1. N C6 E C9 S S4 W C2 | winner E | NS 0\n  2. E CT S S8 W S3 N C7 | winner E | NS 0\n  3. E H3 S H9 W H8 N H6 | winner S | NS 1\n  down, 1/3. First lost opportunity: play 1 N C6: 3 -> 1"
+    }
+  ],
+  "artifacts": {},
+  "passed": true
+}

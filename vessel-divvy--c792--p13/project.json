@@ -1,0 +1,59 @@
+{
+  "project_id": "20261201-c79237b0b4-P13",
+  "batch_id": "20261201-c79237b0b4",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "category": "G",
+  "purpose": "Operations students",
+  "core_mechanism": "通过消除嫉妒环分配不可分物品，逐对验证 EF1 见证",
+  "main_user_action": "Compute auditable fair allocations of indivisible goods",
+  "inputs_outputs": "additive valuations → assignment and step certificate",
+  "project_path": "vessel-divvy--c792--p13",
+  "title": "公平分物账本",
+  "status": "研发与独立复验通过",
+  "source_revision": "677c95a162bae8c6c6d478bdfe12059bcd42d9fd",
+  "readme": "README.md",
+  "reviews": [
+    "_lab/batches/20261201-c79237b0b4/reviews/P13-review.md"
+  ],
+  "claim": "20261201-c79237b0b4/P13/1",
+  "evidence": [
+    "evidence/red.txt",
+    "evidence/releases.sha256",
+    "evidence/v0.py",
+    "evidence/v0.sha256",
+    "evidence/v0.txt",
+    "evidence/v1-source.tar.gz",
+    "evidence/v1.sha256",
+    "evidence/v1.txt",
+    "evidence/v2-red.txt",
+    "evidence/v2-source.tar.gz",
+    "evidence/v2.sha256",
+    "evidence/v2.txt",
+    "evidence/v3-red.txt",
+    "evidence/v3.sha256",
+    "evidence/v3.txt"
+  ],
+  "review": "../_lab/batches/20261201-c79237b0b4/reviews/P13-review.md",
+  "reviewers": [
+    "/root/p14"
+  ],
+  "version": "V3",
+  "summary": "通过消除嫉妒环分配不可分物品，逐对验证 EF1 见证",
+  "demo": "examples/expedition.replay.txt",
+  "run": "python3 divvy.py verify examples/expedition.json examples/expedition.cert.json",
+  "exploratory": false,
+  "demand_evidence": "RESEARCH.md",
+  "verification": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-q"
+    ]
+  ]
+}

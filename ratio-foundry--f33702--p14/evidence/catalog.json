@@ -1,0 +1,205 @@
+{
+  "schema": "ratio-foundry/1",
+  "name": "Change-gear set 3938 / 127:100 target",
+  "stock": {
+    "30": 1,
+    "35": 1,
+    "40": 2,
+    "45": 2,
+    "50": 1,
+    "55": 1,
+    "57": 1,
+    "60": 1,
+    "65": 1,
+    "80": 2
+  },
+  "target": "127/100",
+  "min_stages": 1,
+  "max_stages": 3,
+  "direction": "either",
+  "status": "nearest",
+  "visits": 1225,
+  "witness_limit_per_ratio": 2,
+  "by_stage": [
+    {
+      "stages": 1,
+      "direction": "opposite",
+      "allocations": 93,
+      "relative_error": "1/381",
+      "best_ratios": {
+        "19/15": 1
+      },
+      "witnesses": [
+        {
+          "pairs": [
+            [
+              45,
+              57
+            ]
+          ],
+          "used": {
+            "45": 1,
+            "57": 1
+          },
+          "reduction": "19/15",
+          "signed_output_per_input": "-15/19"
+        }
+      ],
+      "pareto": true
+    },
+    {
+      "stages": 2,
+      "direction": "same",
+      "allocations": 1701,
+      "relative_error": "1/8001",
+      "best_ratios": {
+        "80/63": 1
+      },
+      "witnesses": [
+        {
+          "pairs": [
+            [
+              35,
+              40
+            ],
+            [
+              45,
+              50
+            ]
+          ],
+          "used": {
+            "35": 1,
+            "40": 1,
+            "45": 1,
+            "50": 1
+          },
+          "reduction": "80/63",
+          "signed_output_per_input": "63/80"
+        }
+      ],
+      "pareto": true
+    },
+    {
+      "stages": 3,
+      "direction": "opposite",
+      "allocations": 10339,
+      "relative_error": "1/8001",
+      "best_ratios": {
+        "80/63": 4
+      },
+      "witnesses": [
+        {
+          "pairs": [
+            [
+              30,
+              40
+            ],
+            [
+              35,
+              40
+            ],
+            [
+              60,
+              50
+            ]
+          ],
+          "used": {
+            "30": 1,
+            "35": 1,
+            "40": 2,
+            "50": 1,
+            "60": 1
+          },
+          "reduction": "80/63",
+          "signed_output_per_input": "-63/80"
+        },
+        {
+          "pairs": [
+            [
+              35,
+              30
+            ],
+            [
+              45,
+              50
+            ],
+            [
+              45,
+              60
+            ]
+          ],
+          "used": {
+            "30": 1,
+            "35": 1,
+            "45": 2,
+            "50": 1,
+            "60": 1
+          },
+          "reduction": "80/63",
+          "signed_output_per_input": "-63/80"
+        }
+      ],
+      "pareto": false
+    }
+  ],
+  "frontier": [
+    {
+      "stages": 1,
+      "direction": "opposite",
+      "allocations": 93,
+      "relative_error": "1/381",
+      "best_ratios": {
+        "19/15": 1
+      },
+      "witnesses": [
+        {
+          "pairs": [
+            [
+              45,
+              57
+            ]
+          ],
+          "used": {
+            "45": 1,
+            "57": 1
+          },
+          "reduction": "19/15",
+          "signed_output_per_input": "-15/19"
+        }
+      ],
+      "pareto": true
+    },
+    {
+      "stages": 2,
+      "direction": "same",
+      "allocations": 1701,
+      "relative_error": "1/8001",
+      "best_ratios": {
+        "80/63": 1
+      },
+      "witnesses": [
+        {
+          "pairs": [
+            [
+              35,
+              40
+            ],
+            [
+              45,
+              50
+            ]
+          ],
+          "used": {
+            "35": 1,
+            "40": 1,
+            "45": 1,
+            "50": 1
+          },
+          "reduction": "80/63",
+          "signed_output_per_input": "63/80"
+        }
+      ],
+      "pareto": true
+    }
+  ]
+}

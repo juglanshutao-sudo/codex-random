@@ -1,0 +1,57 @@
+{
+  "batch_id": "20261201-a77c75db",
+  "project_id": "20261201-a77c75db-P15",
+  "slot": "P15",
+  "title": "酒样分类边界簿",
+  "category": "E",
+  "owner": "/root/p15",
+  "claim_sequence": 575,
+  "project_path": "projects/cellar-margin--a77c75db--p15",
+  "purpose": "分析学习者为化学测量的分类逐一审阅替代类别",
+  "core_mechanism": "离线训练可重载多类线性模型，求选择性锁定特征下跨过成对判别面的最小标准化改变量，重新预测验证候选",
+  "inputs_outputs": "UCI Wine 与可动列→类别、系数贡献、替代样本与重新分类证据",
+  "schema_version": "1.0",
+  "name": "酒样分类边界簿",
+  "coordination_commit": "13ce8dd7f113e12b36bb5dc7ae630baf314104aa",
+  "status": "已完成",
+  "version": "V3",
+  "exploration": false,
+  "demand_evidence": [
+    {
+      "url": "https://events.asc.ac.at/event/229/attachments/192/711/20260112_XAI-2026-01.pdf#page=20",
+      "use": "AIT 的 XAI 课程把原样本、替代样本与预测并列，供学习者检查输入变化和目标类别。项目提供可重放的多类别边界反例。",
+      "checked": "2026-12-01 UTC"
+    }
+  ],
+  "references": [
+    "https://scikit-learn.org/stable/auto_examples/preprocessing/plot_scaling_importance.html",
+    "https://interpret.ml/DiCE/notebooks/DiCE_multiclass_classification_and_regression.html",
+    "https://christophm.github.io/interpretable-ml-book/counterfactual.html",
+    "https://archive.ics.uci.edu/dataset/109/wine"
+  ],
+  "reviews": [
+    {
+      "role": "独立功能与交付审查",
+      "reviewer": "/root/systems_review",
+      "report": "reviews/functional.md",
+      "commits": [
+        "c3973ec50962205b376071b85d203577923f3ab5",
+        "f66cffd7fa80f1afe345a7c014609b5441b023bc"
+      ]
+    }
+  ],
+  "evidence": [
+    "evidence/holdout.json",
+    "evidence/sweep.json",
+    "evidence/row26.json",
+    "evidence/review-extrapolation.json"
+  ],
+  "source_commit": "f66cffd7fa80f1afe345a7c014609b5441b023bc",
+  "verified_tree": "c48d685f66bfb3d309213b25d8ac8774dd5c6bc1",
+  "counts_toward_demand_quota": true,
+  "review": "reviews/README.md",
+  "demo": "evidence/row26.json",
+  "run": "python cellar.py audit --model evidence/wine-model.json --row 26 --target 3",
+  "verified_result": "Wine 固定留出集命中 45/45。1,350 组可动特征约束中，909 组找到重预测命中的候选、441 组不可达。第 26 行只越过成对边界时会落入第三类。",
+  "limitations": "优化域取连续无界特征，909 个候选中 773 个越出至少一个训练范围。结果解释这一个已存模型的分数，未验证化学因果性。"
+}

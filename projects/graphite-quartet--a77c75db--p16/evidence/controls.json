@@ -1,0 +1,100 @@
+{
+  "rate": 32000,
+  "channel_metrics": "mono average except stereo peak",
+  "samples": {
+    "lift": {
+      "rms": 0.0,
+      "peak": 0.0,
+      "centroid_hz": null,
+      "above_3khz_percent": 0
+    },
+    "light": {
+      "rms": 0.0352747,
+      "peak": 0.2073787,
+      "centroid_hz": 672.7,
+      "above_3khz_percent": 0.061
+    },
+    "firm": {
+      "rms": 0.105824,
+      "peak": 0.6221361,
+      "centroid_hz": 672.7,
+      "above_3khz_percent": 0.061
+    },
+    "slow": {
+      "rms": 0.0475974,
+      "peak": 0.3201447,
+      "centroid_hz": 489.11,
+      "above_3khz_percent": 0.033
+    },
+    "fast": {
+      "rms": 0.1085955,
+      "peak": 0.6743903,
+      "centroid_hz": 804.59,
+      "above_3khz_percent": 0.564
+    },
+    "turn_off": {
+      "rms": 0.1143713,
+      "peak": 0.853139,
+      "centroid_hz": 778.79,
+      "above_3khz_percent": 0.537
+    },
+    "turn_on": {
+      "rms": 0.1148636,
+      "peak": 0.8531101,
+      "centroid_hz": 794.98,
+      "above_3khz_percent": 0.807
+    },
+    "other_sheet": {
+      "rms": 0.1111578,
+      "peak": 0.7824217,
+      "centroid_hz": 654.47,
+      "above_3khz_percent": 0.056
+    }
+  },
+  "firm_light_rms_ratio": 3.0,
+  "fast_slow_centroid_ratio": 1.645,
+  "turn_difference_peak": 0.3248544,
+  "repeat_equal": true,
+  "chapters": [
+    {
+      "condition": "lift",
+      "start_s": 0.0,
+      "duration_s": 1.2
+    },
+    {
+      "condition": "light",
+      "start_s": 1.55,
+      "duration_s": 1.2
+    },
+    {
+      "condition": "firm",
+      "start_s": 3.1,
+      "duration_s": 1.2
+    },
+    {
+      "condition": "slow",
+      "start_s": 4.65,
+      "duration_s": 2.4
+    },
+    {
+      "condition": "fast",
+      "start_s": 7.4,
+      "duration_s": 0.6
+    },
+    {
+      "condition": "turn_off",
+      "start_s": 8.35,
+      "duration_s": 1.2
+    },
+    {
+      "condition": "turn_on",
+      "start_s": 9.9,
+      "duration_s": 1.2
+    },
+    {
+      "condition": "other_sheet",
+      "start_s": 11.45,
+      "duration_s": 1.2
+    }
+  ]
+}

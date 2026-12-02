@@ -1,0 +1,14 @@
+test_call_and_response (__main__.ScoreRendering.test_call_and_response) ... FAIL
+test_duet_listening_cue (__main__.ScoreRendering.test_duet_listening_cue) ... FAIL
+test_rest_only (__main__.ScoreRendering.test_rest_only) ... FAIL
+test_zero_force (__main__.ScoreRendering.test_zero_force) ... ERROR
+ERROR: test_zero_force (__main__.ScoreRendering.test_zero_force)
+ValueError: invalid JSON constant Infinity
+FAIL: test_call_and_response (__main__.ScoreRendering.test_call_and_response)
+AssertionError: 1 != 0 : ['ValueError: no common ensemble contact in I']
+FAIL: test_duet_listening_cue (__main__.ScoreRendering.test_duet_listening_cue)
+AssertionError: '13.28–13.92' not found in README.md
+FAIL: test_rest_only (__main__.ScoreRendering.test_rest_only)
+AssertionError: 1 != 0 : ['ValueError: no common ensemble contact in I']
+Ran 4 tests in 2.894s
+FAILED (failures=3, errors=1)

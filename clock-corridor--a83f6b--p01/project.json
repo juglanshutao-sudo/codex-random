@@ -1,0 +1,50 @@
+{
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P01",
+  "slot": "P01",
+  "name": "Clock Corridor",
+  "category": "F",
+  "purpose": "系统计时研究者估计双向链路时钟偏移",
+  "main_user_action": "在一组延迟条件下比较可行区间与中点估计",
+  "core_mechanism": "四时间戳导出上下界并在时窗内相交，分析偏差和覆盖",
+  "inputs_outputs": "合成链路时间戳 → 偏差、覆盖、误差表",
+  "path": "clock-corridor--a83f6b--p01",
+  "owner": "/root/p01",
+  "exploratory": true,
+  "status": "研发与独立复验通过",
+  "acceptance": "passed",
+  "registration_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
+  "claim_event": "ccdee1b5-9a7e-47f0-a42e-780b776d101c",
+  "versions": {
+    "v1": "391977fa5d3fedee7d2049ae9621a4c9a2eb8aee",
+    "final": "e4c9ef5b554f68e864c5495c625881614935427b"
+  },
+  "demo": "docs/analytic-benchmark.md",
+  "version": "e4c9ef5b554f68e864c5495c625881614935427b",
+  "run": "python -B experiment.py inspect examples/two-worlds.csv",
+  "source": "README.md",
+  "review": "docs/reviews/README.md",
+  "reviews": [
+    {
+      "reviewer": "/root/literature",
+      "role": "literature",
+      "revision": "e4c9ef5b554f68e864c5495c625881614935427b",
+      "verdict": "pass",
+      "report": "docs/reviews/P01-literature-final.md"
+    },
+    {
+      "reviewer": "/root/method",
+      "role": "method",
+      "revision": "e4c9ef5b554f68e864c5495c625881614935427b",
+      "verdict": "pass",
+      "report": "docs/reviews/P01-method-final.md"
+    },
+    {
+      "reviewer": "/root/replication",
+      "role": "replication",
+      "revision": "e4c9ef5b554f68e864c5495c625881614935427b",
+      "verdict": "pass",
+      "report": "docs/reviews/P01-replication-final.md"
+    }
+  ]
+}

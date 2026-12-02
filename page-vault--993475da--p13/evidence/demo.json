@@ -1,0 +1,141 @@
+{
+  "before_A_through_B": [
+    [
+      "A-01",
+      "13"
+    ],
+    [
+      "A-02",
+      "6"
+    ],
+    [
+      "A-03",
+      "9"
+    ],
+    [
+      "A-04",
+      "2"
+    ],
+    [
+      "B-01",
+      "5"
+    ],
+    [
+      "B-02",
+      "8"
+    ],
+    [
+      "B-03",
+      "1"
+    ]
+  ],
+  "recovered_A_through_B": [
+    [
+      "A-01",
+      "13"
+    ],
+    [
+      "A-02",
+      "6"
+    ],
+    [
+      "A-03",
+      "9"
+    ],
+    [
+      "A-04",
+      "2"
+    ],
+    [
+      "B-01",
+      "5"
+    ],
+    [
+      "B-02",
+      "8"
+    ],
+    [
+      "B-03",
+      "1"
+    ]
+  ],
+  "check_after_half_root": {
+    "generation": 1,
+    "keys": 12,
+    "slots": [
+      {
+        "slot": 0,
+        "valid": false,
+        "reason": "page 0: length or SHA-256 mismatch"
+      },
+      {
+        "slot": 1,
+        "valid": true,
+        "generation": 1,
+        "root": 4,
+        "keys": 12,
+        "reachable_pages": 3,
+        "height": 2
+      }
+    ],
+    "file_pages": 8,
+    "trailing_bytes": 0
+  },
+  "replay_receipt": {
+    "generation": 2,
+    "root": 10,
+    "keys": 11
+  },
+  "after_A_through_B": [
+    [
+      "A-01",
+      "10"
+    ],
+    [
+      "A-02",
+      "6"
+    ],
+    [
+      "A-03",
+      "9"
+    ],
+    [
+      "A-04",
+      "2"
+    ],
+    [
+      "B-01",
+      "8"
+    ],
+    [
+      "B-02",
+      "8"
+    ]
+  ],
+  "final_check": {
+    "generation": 2,
+    "keys": 11,
+    "slots": [
+      {
+        "slot": 0,
+        "valid": true,
+        "generation": 2,
+        "root": 10,
+        "keys": 11,
+        "reachable_pages": 3,
+        "height": 2
+      },
+      {
+        "slot": 1,
+        "valid": true,
+        "generation": 1,
+        "root": 4,
+        "keys": 12,
+        "reachable_pages": 3,
+        "height": 2
+      }
+    ],
+    "file_pages": 11,
+    "trailing_bytes": 0
+  }
+}

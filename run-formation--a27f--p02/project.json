@@ -1,0 +1,38 @@
+{
+  "batch_id": "20261201-a27f6d49",
+  "project_id": "20261201-a27f6d49-P02",
+  "title": "段长、合并轮数与写入量",
+  "path": "run-formation--a27f--p02",
+  "purpose": "排序工程师比较输入有序度与临时游程",
+  "main_user_action": "生成固定分布的记录文件，用相同槽位和分路运行两种段生成策略，再复现实验",
+  "core_mechanism": "相同记录槽数下冻结替换选择与固定长度切块，观察跨越归并层数阈值",
+  "category": "F",
+  "keywords": [
+    "外部排序",
+    "置换选择",
+    "合并阈值",
+    "文件 I/O"
+  ],
+  "entrypoint": "python3 runsort.py --help",
+  "evidence": [
+    "evidence/design.md",
+    "evidence/primary.jsonl",
+    "evidence/sensitivity.jsonl",
+    "evidence/tables.md",
+    "evidence/stages.md"
+  ],
+  "preview": "evidence/thresholds.png",
+  "review_status": "独立复核通过",
+  "status": "独立复核通过",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "version": "9e5356cc9eba6d2ff60f1d471e1057b964c0bdd5",
+  "run": "python study.py",
+  "demo": "evidence/thresholds.png",
+  "review": "docs/review-question.md",
+  "reviews": [
+    "docs/review-question.md",
+    "docs/review-method.md",
+    "docs/review-reproduce.md"
+  ]
+}

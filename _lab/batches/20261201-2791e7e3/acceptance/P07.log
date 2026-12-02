@@ -1,0 +1,7 @@
+$ python -B -m unittest -q
+----------------------------------------------------------------------
+Ran 16 tests in 2.214s
+
+OK
+$ python -B fixbook.py fixtures/ambiguity.nmea --out verified
+{"blank": 0, "features": 8, "ignored": 0, "ignored_by_type": {}, "input_sha256": "4ce9ed9904a7926f4e04874dbc560d30c51888faec92e7d443981996709c710a", "issue_count": 7, "lines": 9, "mapped": 1, "settings": {"conflict_m": 25, "line_window": 64, "tolerance_ms": 350.0}, "states": {"ambiguous": 7, "paired": 1}}

@@ -1,0 +1,7 @@
+{"status":"encoded","k":3,"m":2,"length":104,"sha256":"e761392a2fe136b5a8f6882bfdccac83bb91752f3f9bc4e750eaf2dd7d94b008","manifest_sha256":"5e32775d5ee91ed20629b088cdc4758b290d1a0e393d44feea3422a070874443"}
+{"status":"inspected","k":3,"m":2,"missing":[0],"corrupt":[4],"unreadable":[],"valid":[1,2,3],"recoverable_by_count":true,"manifest_sha256":"5e32775d5ee91ed20629b088cdc4758b290d1a0e393d44feea3422a070874443"}
+{"status":"recovered","basis":[1,2,3],"length":104,"sha256":"e761392a2fe136b5a8f6882bfdccac83bb91752f3f9bc4e750eaf2dd7d94b008","k":3,"m":2,"missing":[0],"corrupt":[4],"unreadable":[],"valid":[1,2,3],"recoverable_by_count":true,"manifest_sha256":"5e32775d5ee91ed20629b088cdc4758b290d1a0e393d44feea3422a070874443"}
+{"status":"repaired","basis":[1,2,3],"length":104,"sha256":"e761392a2fe136b5a8f6882bfdccac83bb91752f3f9bc4e750eaf2dd7d94b008","k":3,"m":2,"missing":[0],"corrupt":[4],"unreadable":[],"valid":[1,2,3],"recoverable_by_count":true,"manifest_sha256":"5e32775d5ee91ed20629b088cdc4758b290d1a0e393d44feea3422a070874443"}
+Recovered payload and rebuilt bundle match original bytes.
+stripe-salvage: insufficient verified shards: 2 available, 3 required; missing=[0, 2], corrupt=[4], unreadable=[]
+Beyond tolerance: no output path appeared.

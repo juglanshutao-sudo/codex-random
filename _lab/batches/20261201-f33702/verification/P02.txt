@@ -1,0 +1,18 @@
+P02 c7bbf345c8fc36df4e8dd87c8f26f99bb3d77b31
+
+$ python -m unittest -v
+test_cli_write_read_and_failure (test_bench.FiniteVolumeTests.test_cli_write_read_and_failure) ... ok
+test_far_wall_and_invalid_input (test_bench.FiniteVolumeTests.test_far_wall_and_invalid_input) ... ok
+test_one_step_boundary_energy_and_melt (test_bench.FiniteVolumeTests.test_one_step_boundary_energy_and_melt) ... ok
+test_profile_bounds_order_and_closure (test_bench.FiniteVolumeTests.test_profile_bounds_order_and_closure) ... ok
+test_analytic_continuity_and_heat_flux_match (test_bench.ReferenceTests.test_analytic_continuity_and_heat_flux_match) ... ok
+test_integrated_energy_and_volume_by_independent_midpoint_quadrature (test_bench.ReferenceTests.test_integrated_energy_and_volume_by_independent_midpoint_quadrature) ... ok
+test_scaled_tail (test_bench.ReferenceTests.test_scaled_tail) ... ok
+test_sharp_benchmark_against_tabulated_lambda (test_bench.ReferenceTests.test_sharp_benchmark_against_tabulated_lambda) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.240s
+
+OK
+
+exit 0

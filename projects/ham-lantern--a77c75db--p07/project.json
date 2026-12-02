@@ -1,0 +1,58 @@
+{
+  "batch_id": "20261201-a77c75db",
+  "project_id": "20261201-a77c75db-P07",
+  "slot": "P07",
+  "title": "旧图逐点校样",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_sequence": 567,
+  "project_path": "projects/ham-lantern--a77c75db--p07",
+  "purpose": "数字艺术馆修复人员查看 Amiga HAM6 图像的单个像素为何影响其后颜色",
+  "core_mechanism": "解析 IFF ILBM 位平面和 ByteRun1，逐行解出 HAM6 基色或单分量修改链，追踪每个 RGB 分量的来源横坐标",
+  "inputs_outputs": "ILBM/HAM6→全幅 PNG、像素谱系与行边界诊断",
+  "schema_version": "1.0",
+  "name": "旧图逐点校样",
+  "coordination_commit": "13ce8dd7f113e12b36bb5dc7ae630baf314104aa",
+  "status": "已完成",
+  "version": "V3",
+  "exploration": false,
+  "demand_evidence": [
+    {
+      "url": "https://www.mercuryvapour.co.uk/2022/03/13/opening-files-from-amiga-disks-on-the-pc/",
+      "use": "数字化者记录了从 Amiga 盘提取 ILBM/HAM、在现代电脑打开原图的操作和困难。归档人员可在全图比对后追踪单个颜色分量。",
+      "checked": "2026-12-01 UTC"
+    }
+  ],
+  "references": [
+    "https://wiki.amigaos.net/wiki/ILBM_IFF_Interleaved_Bitmap",
+    "https://ffmpeg.org/doxygen/4.4/libavcodec_2iff_8c_source.html",
+    "https://netpbm.sourceforge.net/doc/ilbmtoppm.html"
+  ],
+  "reviews": [
+    {
+      "role": "独立功能与交付审查",
+      "reviewer": "/root/media_tools_review",
+      "report": "reviews/functional.md",
+      "commits": [
+        "8cfaed5f7d8c87399ab8e6e7f54f134a16c8c179",
+        "72152d20bef5a329585e90e912ba29567449b69d",
+        "ad9e9f3057c672c21e5fcdd45324d1e73855425d",
+        "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9"
+      ]
+    }
+  ],
+  "evidence": [
+    "evidence/trace.json",
+    "evidence/historical.json",
+    "evidence/comparison.txt",
+    "evidence/probe.txt"
+  ],
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9",
+  "demo": "examples/harbor.png",
+  "verified_tree": "0748b2b72caae3528e41e9f3b55769365cf1f07a",
+  "counts_toward_demand_quota": true,
+  "review": "reviews/README.md",
+  "run": "python ham_lantern.py trace examples/harbor.iff 82 40",
+  "verified_result": "分别追出 RGB 最后写入的像素及平面行。原创图与 FFmpeg 对照 60,216 个 RGB 字节，Aminet 历史图对照 491,520 字节，全部相符。",
+  "limitations": "仅支持明确标记的静态六平面 HAM ILBM。历史验证只覆盖一份真实样本，色彩未在 Amiga 硬件上校准。"
+}

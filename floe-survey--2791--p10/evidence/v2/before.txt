@@ -1,0 +1,21 @@
+FF
+======================================================================
+FAIL: test_outcomes_use_distinct_settlement_text (test_paper.PaperTests.test_outcomes_use_distinct_settlement_text) (route='EABCDHL')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/floe-survey--2791--p10/test_paper.py", line 41, in test_outcomes_use_distinct_settlement_text
+    self.assertIn(word,text)
+AssertionError: '终局记录' not found in 'FLOESURVEY/FIELDCARTOGRAPHYFL1/9冰湖测线/单人野外调查册FIELD/01白桦浅湾浅湾补给充足，先试着带回两份样本。测区图/出发口粮6份三角营地圆标样值方标补给LAKESECTORA5B+2C3D+2EF7GH4IJ8KL航迹记录每步写下到达站与剩余口粮，在走过的线上划两道斜杠。SE601A502B603C504D605H506L407080910站号余粮返航核算首次回E立即结算。至少带回两个不同样点才可记分。样值合计回营余粮入库总分+=1240分冰线已断路线EABCDHL离线核对pythonfloe.pyreplay9E…'
+
+======================================================================
+FAIL: test_outcomes_use_distinct_settlement_text (test_paper.PaperTests.test_outcomes_use_distinct_settlement_text) (route='EAB')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/floe-survey--2791--p10/test_paper.py", line 41, in test_outcomes_use_distinct_settlement_text
+    self.assertIn(word,text)
+AssertionError: '途中记录' not found in 'FLOESURVEY/FIELDCARTOGRAPHYFL1/9冰湖测线/单人野外调查册FIELD/01白桦浅湾浅湾补给充足，先试着带回两份样本。测区图/出发口粮6份三角营地圆标样值方标补给LAKESECTORA5B+2C3D+2EF7GH4IJ8KL航迹记录每步写下到达站与剩余口粮，在走过的线上划两道斜杠。SE601A502B60304050607080910站号余粮返航核算首次回E立即结算。至少带回两个不同样点才可记分。样值合计回营余粮入库总分+=560分在湖面路线EAB离线核对pythonfloe.pyreplay9E…'
+
+----------------------------------------------------------------------
+Ran 1 test in 1.115s
+
+FAILED (failures=2)

@@ -1,0 +1,41 @@
+{
+  "slot": "P16",
+  "source_commit": "ad9e9f3057c672c21e5fcdd45324d1e73855425d",
+  "project": "projects/graphite-quartet--a77c75db--p16",
+  "source_tree": "050dbcd3568670f4f625fcc48db4828b0a477e84",
+  "utc": "2026-12-02T02:01:53+00:00",
+  "kind": "batch delivery acceptance",
+  "environment": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "git": "git version 2.56.1",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers"
+  },
+  "setup": {
+    "source": "git archive <source_commit> -- <project>",
+    "cwd": "projects/graphite-quartet--a77c75db--p16",
+    "output_directory": "replay",
+    "python_no_user_site": true,
+    "blas_threads": 1,
+    "matplotlib_backend": "Agg",
+    "caches": "fresh temporary directory"
+  },
+  "commands": [
+    {
+      "command": "python verify.py",
+      "exit_code": 0,
+      "output": "铅笔四重奏 / 60.00 s / 72 strokes / graphite-quartet.flac\n{\"firm_light_rms_ratio\": 3.0, \"fast_slow_centroid_ratio\": 1.645, \"turn_difference_peak\": 0.3248544, \"repeat_equal\": true}\nMatched solo/ensemble strip: 8.50 dB spread, max PCM delta 1.\nPASS: lossless PCM e8e06a643717a20e8f638a9ee55515bf58aaddd1726c7e4712f45b79fb80673e\nPASS: 72 contacts, 4 movements, 12.27 s true silence; matching WAV, FLAC, diagrams, indexes and listening aids"
+    },
+    {
+      "command": "ffprobe -v error -show_entries stream=codec_name,channels,sample_rate,duration -of json media/graphite-quartet.flac",
+      "exit_code": 0,
+      "output": "{\n    \"programs\": [\n\n    ],\n    \"stream_groups\": [\n\n    ],\n    \"streams\": [\n        {\n            \"codec_name\": \"flac\",\n            \"sample_rate\": \"32000\",\n            \"channels\": 2,\n            \"duration\": \"60.000000\"\n        }\n    ]\n}"
+    }
+  ],
+  "artifacts": {},
+  "passed": true
+}

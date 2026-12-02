@@ -1,0 +1,14 @@
+digraph reachability {
+  rankdir=LR;
+  node [shape=ellipse];
+  n0 [label="a_idle=1, b_idle=1, x_free=1, y_free=1", shape=ellipse];
+  n1 [label="b_idle=1, a_wait=1, y_free=1", shape=ellipse];
+  n2 [label="a_idle=1, b_wait=1, x_free=1", shape=ellipse];
+  n3 [label="a_wait=1, b_wait=1", shape=doublecircle];
+  n0 -> n1 [label="a_get_x"];
+  n0 -> n2 [label="b_get_y"];
+  n1 -> n3 [label="b_get_y"];
+  n1 -> n0 [label="a_finish"];
+  n2 -> n3 [label="a_get_x"];
+  n2 -> n0 [label="b_finish"];
+}

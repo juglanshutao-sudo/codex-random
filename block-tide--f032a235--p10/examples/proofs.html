@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mother plate proofs — Block Tide</title><style>
+body{margin:0;background:#e6e3d7;color:#24312c;font-family:Georgia,serif}
+main{max-width:1380px;margin:auto;padding:28px}
+h1{font-size:36px;font-weight:normal;margin:0 0 18px}
+#prints{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+figure{margin:0}figure>svg{width:100%;height:auto;display:block}
+figcaption{font:13px/1.6 monospace;margin-top:8px}
+@media(max-width:640px){#prints{grid-template-columns:1fr}}
+</style></head><body><main><h1>Mother plate proofs</h1><div id="prints"></div></main><script type="module">
+import {MOTIFS, newPlate} from '../core.mjs';
+import {artwork} from '../print.mjs';
+for (const [i, motif] of MOTIFS.entries()) {
+  const plate = newPlate(motif, 42);
+  plate.ink = ['Prussian tide', 'Kelp bed', 'Carbon wash'][i];
+  const figure = document.createElement('figure');
+  figure.innerHTML = artwork(plate) + '<figcaption>' + plate.ink + ' · seed 0042</figcaption>';
+  document.getElementById('prints').append(figure);
+}
+</script></body></html>

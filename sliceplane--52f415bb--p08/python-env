@@ -1,0 +1,10 @@
+#!/bin/sh
+# Choose an environment with the declared DICOM library.
+export PYTHONDONTWRITEBYTECODE=1
+for interpreter in "${SLICEPLANE_PYTHON:-python3}" PythonSlicer /opt/slicer/*/bin/PythonSlicer; do
+    if "$interpreter" -c 'import pydicom; assert int(pydicom.__version__.split(".")[0]) >= 3' >/dev/null 2>&1; then
+        exec "$interpreter" -B "$@"
+    fi
+done
+echo 'Install requirements.txt or set SLICEPLANE_PYTHON to a Python with pydicom >= 3.' >&2
+exit 2

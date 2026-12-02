@@ -1,0 +1,90 @@
+{
+  "source": "capture",
+  "resolution": 4,
+  "duration_us": 115,
+  "input_rows": 7,
+  "runs": [
+    {
+      "period_us": 5,
+      "phase_us": 0,
+      "samples": 24,
+      "last_sample_us": 115,
+      "observed_edges": 3,
+      "observed_detents": {
+        "whole": 0,
+        "residual_edges": 3
+      },
+      "reference_edges": 3,
+      "reference_minus_observed_edges": 0,
+      "truth_edges": null,
+      "truth_minus_observed_edges": null,
+      "sample_diagonals": 1,
+      "reference_diagonals": 1,
+      "collapsed_intervals": 0,
+      "first": {
+        "diagonal": {
+          "period_us": 5,
+          "phase_us": 0,
+          "time_us": 35,
+          "previous_us": 30,
+          "previous_ab": "00",
+          "ab": "11",
+          "source_changes": 1,
+          "sample_step": 0,
+          "diagonal": true,
+          "observed_edges": 1,
+          "reference_edges": 1,
+          "truth_edges": null
+        }
+      }
+    },
+    {
+      "period_us": 50,
+      "phase_us": 0,
+      "samples": 4,
+      "last_sample_us": 150,
+      "observed_edges": 1,
+      "observed_detents": {
+        "whole": 0,
+        "residual_edges": 1
+      },
+      "reference_edges": 3,
+      "reference_minus_observed_edges": 2,
+      "truth_edges": null,
+      "truth_minus_observed_edges": null,
+      "sample_diagonals": 0,
+      "reference_diagonals": 1,
+      "collapsed_intervals": 2,
+      "first": {
+        "collapsed": {
+          "period_us": 50,
+          "phase_us": 0,
+          "time_us": 50,
+          "previous_us": 0,
+          "previous_ab": "10",
+          "ab": "11",
+          "source_changes": 2,
+          "sample_step": -1,
+          "diagonal": false,
+          "observed_edges": -1,
+          "reference_edges": 1,
+          "truth_edges": null
+        },
+        "reference_gap": {
+          "period_us": 50,
+          "phase_us": 0,
+          "time_us": 50,
+          "previous_us": 0,
+          "previous_ab": "10",
+          "ab": "11",
+          "source_changes": 2,
+          "sample_step": -1,
+          "diagonal": false,
+          "observed_edges": -1,
+          "reference_edges": 1,
+          "truth_edges": null
+        }
+      }
+    }
+  ]
+}

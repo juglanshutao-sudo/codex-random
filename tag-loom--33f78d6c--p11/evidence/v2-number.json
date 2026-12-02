@@ -1,0 +1,61 @@
+{
+  "base_documents": 109,
+  "numeric": {
+    "document": {
+      "group": "number",
+      "id": "number",
+      "source": "paper register",
+      "text": "123-456/2026"
+    },
+    "prediction": {
+      "candidate": "digitization",
+      "coverage": 0,
+      "evidence": [],
+      "known": 0,
+      "margin": 0.0,
+      "proposal": null,
+      "reasons": [
+        "too_few_known_terms",
+        "low_vocabulary_coverage",
+        "ambiguous_labels"
+      ],
+      "runner_up": "disposition",
+      "terms": 0,
+      "unknown": []
+    },
+    "training_use": "audit_only_no_terms",
+    "model_id": "5b7080e4ba1944c1ab6fe0b7cfdc7a964e36a189f77d9d9509c3a9bfbfb57f38",
+    "received": "2026-12-02T02:03:05.525575+00:00",
+    "history": [
+      {
+        "revision": 1,
+        "label": "disposition",
+        "reason": "Signed paper request checked",
+        "actor": "desk-A",
+        "stamp": "2026-12-02T02:03:05.614055+00:00"
+      }
+    ],
+    "revision": 1
+  },
+  "next": {
+    "engine": "nb-binary-counts-v1",
+    "policy": {
+      "min_known": 2,
+      "min_coverage": 0.35,
+      "min_margin": 1.0
+    },
+    "training_digest": "587e8b79a992070a8f3e56bc1d12d412d34f2e95b212a4d8a71360e4ee4f8094",
+    "model_id": "2b3327ea8600db16f730364f5b36b0f56537c25927c0f6776825a24b0a5e020b",
+    "labels": [
+      "digitization",
+      "disposition",
+      "facilities"
+    ],
+    "documents": 111,
+    "vocabulary": 882,
+    "learned_documents": 110,
+    "audit_only_ids": [
+      "number"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+P16 source commit aaf0c08c7a598caff0ab89f640fa183a6c62fd4d tree 91d3e85616cf042846e93363cf79eebbc2b0b4b0
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14
+$ python3 -B probe.py
+canonical pairs=3025 compatible=2127 impossible=898
+Checked complete period and signed inclusive window [-61, 36].
+
+exit 0
+$ python3 -B -m unittest -v
+test_known_reference_examples (test_almanac.ArithmeticTests.test_known_reference_examples) ... ok
+test_powers_and_period_one (test_almanac.ArithmeticTests.test_powers_and_period_one) ... ok
+test_random_against_two_independent_invariants (test_almanac.ArithmeticTests.test_random_against_two_independent_invariants) ... ok
+test_empty_conjunction_with_thousands_of_digits (test_almanac.WorkflowTests.test_empty_conjunction_with_thousands_of_digits) ... ok
+test_frozen_native_workflows (test_almanac.WorkflowTests.test_frozen_native_workflows) ... ok
+test_input_errors (test_almanac.WorkflowTests.test_input_errors) ... ok
+test_outside_window_and_last_page (test_almanac.WorkflowTests.test_outside_window_and_last_page) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.651s
+
+OK
+
+exit 0
+$ sha256sum -c evidence/v1.sha256
+cycles.py: OK
+almanac.py: OK
+test_almanac.py: OK
+probe.py: OK
+reference_check.py: OK
+examples/calendar-round.json: OK
+examples/conflict.json: OK
+examples/workshop.json: OK
+evidence/big-window.json: OK
+evidence/conflict.json: OK
+evidence/workshop.json: OK
+evidence/calendar-round.txt: OK
+evidence/sympy.txt: OK
+evidence/v0.txt: OK
+evidence/v1-tests.txt: OK
+
+exit 0

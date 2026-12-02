@@ -1,0 +1,13 @@
+# Pre-observation protocol · 2026-12-01
+
+Written before implementing the simulator or collecting study observations. We ask when an occupancy reading at the instant of a customer's arrival estimates the fraction of clock time that a single server is busy.
+
+Measure the two distributions on each *same* FCFS trace with unlimited waiting room. Keep jobs in service in the population. The trace starts empty at time 0. Use [400,2400) after processing the complete pre-window history. Departures at an arrival timestamp occur first; concurrent arrivals then enter in CSV order and observe their immediate predecessor. This is an explicit recorded-event convention. Simulated continuous processes have zero probability of ties. All conditions have 20 independent repetitions, seed indices 3100–3119, separate PRNG streams for interarrivals and services. Report signed paired gap (arrival busy fraction minus clock busy fraction), both occupancy histograms, and a two-sided approximate 95% Student interval over independent paired gaps (t=2.093, df=19). Do not treat individual arrivals as independent replications.
+
+| Condition | Arrivals | Service | Prediction and rejection rule |
+| --- | --- | --- | --- |
+| Poisson baseline | iid exponential intervals, rate 0.65 | independent exponential, mean 1 | P1. Entire interval for mean paired gap inside [-0.025,0.025] and both mean busy fractions within 0.035 of 0.65. Failure of either rejects this finite-run calibration. |
+| Renewal | iid uniform intervals in [1.6,2.4] | constant 1.4 | P2. Arrival busy fraction zero in every run and mean clock busy fraction within 0.015 of 0.70. Reject if either fails. No services overlap because each interval exceeds service. |
+| Alternating load | piecewise Poisson, rate 1.20 for 20 units then 0.10 for 20, repeating | independent exponential, mean 1 | P3. Paired interval lower bound above +0.07. Reject the directional effect of this magnitude otherwise. Long-run average offered work equals baseline's 0.65. |
+
+Also run a deterministic trace with arrivals every 10 units and service 9, over four complete cycles. The known clock busy fraction is 0.9, the arrival busy fraction zero. Report worst absolute baseline discrepancy across seeds and results for a short [400,420) observation window on the same traces as exploratory failure analysis. In the short window, a missing arrival estimator is undefined and excluded explicitly from paired summaries. Do not retune prediction bounds, seeds, or sample sizes after inspection. Analyze absolute occupancy state mass differences for the Poisson theoretical distribution (1−0.65)·0.65^k descriptively.

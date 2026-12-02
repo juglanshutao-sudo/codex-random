@@ -1,0 +1,52 @@
+{
+  "status": "blocked",
+  "source": "fixtures/repeated-blank.txt",
+  "source_sha256": "640fb7ff2568ea02173881de41dabe2fbb0a1e17a0acc319a86fd82c04f2fabe",
+  "patch": "fixtures/gnu-blank.patch",
+  "patch_sha256": "69baf4625293bb67b0d9a378557ce0da896b6c96c2efb12d9861fd5c585425d2",
+  "patch_labels": [
+    "old",
+    "new"
+  ],
+  "hunks": [
+    {
+      "number": 1,
+      "header": "@@ -1,4 +1,4 @@",
+      "declared_old_start": 1,
+      "old_lines": 4,
+      "new_lines": 4,
+      "status": "ambiguous",
+      "candidates": [
+        1,
+        5
+      ],
+      "offset": null,
+      "candidate_context": [
+        {
+          "first_line": 1,
+          "last_line": 4,
+          "before": null,
+          "after": {
+            "line": 5,
+            "text": "a",
+            "truncated": false
+          }
+        },
+        {
+          "first_line": 5,
+          "last_line": 8,
+          "before": {
+            "line": 4,
+            "text": "end",
+            "truncated": false
+          },
+          "after": null
+        }
+      ],
+      "context_omitted": 0
+    }
+  ],
+  "problems": [
+    "hunk 1: ambiguous"
+  ]
+}

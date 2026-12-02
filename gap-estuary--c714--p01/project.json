@@ -1,0 +1,34 @@
+{
+  "project_id": "20261201-c7149f02-P01",
+  "name": "频谱缺口实验 · Gap Estuary",
+  "category": "F",
+  "purpose": "在固定观测预算下比较观测日历对日混叠的影响，复现可定位与不可定位的合成案例",
+  "mechanisms": [
+    "配对随机日历",
+    "逐频浮动均值正弦拟合",
+    "谱窗与远距并列识别"
+  ],
+  "entrypoint": "python estuary.py --help",
+  "status": "研发及独立复验通过",
+  "demo": "examples/reflected/case.json",
+  "evidence": [
+    "docs/preregistration.md",
+    "evidence/v0.json",
+    "evidence/study/primary.json",
+    "evidence/study/trials.csv",
+    "docs/iterations.md",
+    "evidence/scipy-crosscheck.json",
+    "examples/diagnosed/alias.png",
+    "evidence/large-intercept.json"
+  ],
+  "version": "V3",
+  "batch_id": "20261201-c7149f02",
+  "core_mechanism": "在相同观测预算下比较周期采样与抖动采样的正弦频率辨识，保留配对试验和谱窗",
+  "review": "docs/independent-review/README.md",
+  "reviewed_source_commit": "dfade51b4e39f39bedca5b20d7120dd0455e4e65",
+  "reviewers": [
+    "/root/discovery",
+    "/root/methods",
+    "/root/history"
+  ]
+}

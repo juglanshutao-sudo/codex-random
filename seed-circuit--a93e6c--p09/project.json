@@ -11,13 +11,28 @@
   "project_path": "seed-circuit--a93e6c--p09",
   "title": "Seed Circuit",
   "summary": "玩家在有限个回合内播种、分配库存并完成收成契约。逐粒播种、末粒触发与可消费的收成合约形成回合策略。",
-  "version": "登记",
-  "status": "已登记，研发中",
+  "version": "V3",
+  "status": "独立评审中",
   "claim_event_id": "20261201-a93e6c-P09-01",
   "claim_commit": "7465ba0bbc726bf0fa4a92091b818a9692fb80c0",
   "research": false,
   "keywords": [
     "seed",
     "circuit"
-  ]
+  ],
+  "v1_commit": "117d0242150a4ad1c4b4364ff490acdea3ac857a",
+  "demo": "index.html",
+  "evidence": "evidence/browser-v3.json",
+  "run": "浏览器打开 index.html，播种并完成八轮。",
+  "review": "docs/reviews/independent-v1.md",
+  "code_version": "f3acc51b6072461c028a220166e521252b306ae3",
+  "v3_commit": "f3acc51b6072461c028a220166e521252b306ae3",
+  "verify_commands": [
+    [
+      "sh",
+      "check.sh"
+    ]
+  ],
+  "verification": "sh check.sh",
+  "demand_sources": []
 }

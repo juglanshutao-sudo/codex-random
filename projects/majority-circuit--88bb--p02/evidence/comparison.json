@@ -1,0 +1,216 @@
+{
+  "primary_odd_sizes": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15
+  ],
+  "H1_failed_sizes": [],
+  "H2_failed_transitions_ending_at": [],
+  "culture_weight_identity": [
+    {
+      "n": 3,
+      "labelled_arrangements_per_cyclic_histogram": "6",
+      "labelled_arrangements_per_histogram": "27/7",
+      "ic_over_iac": "14/9"
+    },
+    {
+      "n": 5,
+      "labelled_arrangements_per_cyclic_histogram": "45",
+      "labelled_arrangements_per_histogram": "216/7",
+      "ic_over_iac": "35/24"
+    },
+    {
+      "n": 6,
+      "labelled_arrangements_per_cyclic_histogram": "90",
+      "labelled_arrangements_per_histogram": "7776/77",
+      "ic_over_iac": "385/432"
+    },
+    {
+      "n": 7,
+      "labelled_arrangements_per_cyclic_histogram": "500",
+      "labelled_arrangements_per_histogram": "3888/11",
+      "ic_over_iac": "1375/972"
+    },
+    {
+      "n": 8,
+      "labelled_arrangements_per_cyclic_histogram": "1120",
+      "labelled_arrangements_per_histogram": "186624/143",
+      "ic_over_iac": "5005/5832"
+    },
+    {
+      "n": 9,
+      "labelled_arrangements_per_cyclic_histogram": "28065/4",
+      "labelled_arrangements_per_histogram": "5038848/1001",
+      "ic_over_iac": "9364355/6718464"
+    },
+    {
+      "n": 10,
+      "labelled_arrangements_per_cyclic_histogram": "16950",
+      "labelled_arrangements_per_histogram": "20155392/1001",
+      "ic_over_iac": "2827825/3359232"
+    },
+    {
+      "n": 11,
+      "labelled_arrangements_per_cyclic_histogram": "114906",
+      "labelled_arrangements_per_histogram": "7558272/91",
+      "ic_over_iac": "1742741/1259712"
+    },
+    {
+      "n": 12,
+      "labelled_arrangements_per_cyclic_histogram": "1174239/4",
+      "labelled_arrangements_per_histogram": "544195584/1547",
+      "ic_over_iac": "201838637/241864704"
+    },
+    {
+      "n": 13,
+      "labelled_arrangements_per_cyclic_histogram": "2100813",
+      "labelled_arrangements_per_histogram": "181398528/119",
+      "ic_over_iac": "83332249/60466176"
+    },
+    {
+      "n": 14,
+      "labelled_arrangements_per_cyclic_histogram": "5609604",
+      "labelled_arrangements_per_histogram": "2176782336/323",
+      "ic_over_iac": "150991841/181398528"
+    },
+    {
+      "n": 15,
+      "labelled_arrangements_per_cyclic_histogram": "292011876/7",
+      "labelled_arrangements_per_histogram": "9795520512/323",
+      "ic_over_iac": "2619995443/1904684544"
+    }
+  ],
+  "simulation_comparison": [
+    {
+      "n": 3,
+      "culture": "IC",
+      "seed": 7,
+      "error": -0.0017555555555555519,
+      "covered": true
+    },
+    {
+      "n": 3,
+      "culture": "IC",
+      "seed": 29,
+      "error": -0.0006555555555555551,
+      "covered": true
+    },
+    {
+      "n": 3,
+      "culture": "IC",
+      "seed": 101,
+      "error": 0.0002444444444444499,
+      "covered": true
+    },
+    {
+      "n": 3,
+      "culture": "IAC",
+      "seed": 7,
+      "error": 0.003085714285714289,
+      "covered": true
+    },
+    {
+      "n": 3,
+      "culture": "IAC",
+      "seed": 29,
+      "error": 0.0006857142857142895,
+      "covered": true
+    },
+    {
+      "n": 3,
+      "culture": "IAC",
+      "seed": 101,
+      "error": -0.001514285714285711,
+      "covered": true
+    },
+    {
+      "n": 9,
+      "culture": "IC",
+      "seed": 7,
+      "error": 0.0022238435451912703,
+      "covered": true
+    },
+    {
+      "n": 9,
+      "culture": "IC",
+      "seed": 29,
+      "error": 0.0001238435451912795,
+      "covered": true
+    },
+    {
+      "n": 9,
+      "culture": "IC",
+      "seed": 101,
+      "error": 0.0027238435451912707,
+      "covered": true
+    },
+    {
+      "n": 9,
+      "culture": "IAC",
+      "seed": 7,
+      "error": 0.005055944055944055,
+      "covered": false
+    },
+    {
+      "n": 9,
+      "culture": "IAC",
+      "seed": 29,
+      "error": 0.0025559440559440594,
+      "covered": true
+    },
+    {
+      "n": 9,
+      "culture": "IAC",
+      "seed": 101,
+      "error": -0.002444055944055945,
+      "covered": true
+    },
+    {
+      "n": 15,
+      "culture": "IC",
+      "seed": 7,
+      "error": 0.0007204198422896407,
+      "covered": true
+    },
+    {
+      "n": 15,
+      "culture": "IC",
+      "seed": 29,
+      "error": -0.0027795801577103485,
+      "covered": true
+    },
+    {
+      "n": 15,
+      "culture": "IC",
+      "seed": 101,
+      "error": 0.0015204198422896498,
+      "covered": true
+    },
+    {
+      "n": 15,
+      "culture": "IAC",
+      "seed": 7,
+      "error": 0.0019024767801857564,
+      "covered": true
+    },
+    {
+      "n": 15,
+      "culture": "IAC",
+      "seed": 29,
+      "error": 0.0004024767801857551,
+      "covered": true
+    },
+    {
+      "n": 15,
+      "culture": "IAC",
+      "seed": 101,
+      "error": 0.0029024767801857573,
+      "covered": true
+    }
+  ]
+}

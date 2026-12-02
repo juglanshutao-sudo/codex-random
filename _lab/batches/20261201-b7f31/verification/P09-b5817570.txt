@@ -1,0 +1,8 @@
+P09 source commit 6ec2f0db7863bacdb7cf7e40e76d80fd5c197a90 tree b5817570a094137cbab905b22af4957264f64c28
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14
+$ node tests/verify.js
+PASS: blocked move, double-push, simultaneous propagation, seal insulation, keeper/sample loss, timeout, last-step win; every chamber matched explicit wave simulation.
+PASS: five shortest-path certificates reproduced and replayed; steps 6, 9, 9, 15, 16.
+PASS: 55 live hints match a time-expanded BFS; active dead end and terminal loss recover to nearest winnable turn.
+
+exit 0

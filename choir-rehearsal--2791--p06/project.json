@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "name": "合唱分谱台",
+  "category": "C",
+  "project_id": "20261201-2791e7e3-P06",
+  "batch_id": "20261201-2791e7e3",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "purpose": "合唱排练者",
+  "main_user_action": "选 MusicXML 谱表、声部生成练习轨",
+  "core_mechanism": "处理声部游标回退和和弦时值，将目标音符写入 SMF",
+  "inputs_outputs": "乐谱→练习 MIDI、排练时间线",
+  "project_path": "choir-rehearsal--2791--p06",
+  "title": "合唱分谱台",
+  "version": "V3",
+  "status": "已完成",
+  "exploratory": false,
+  "demo": "demo/section-b/lane-001.mid",
+  "run": "python choir.py export examples/rehearsal.musicxml OUTPUT",
+  "validation_evidence": "evidence/v3-finale.txt",
+  "v1_source_commit": "02e79eae75d50e9683e0d69654f18bae025f3876",
+  "verified_source_commit": "e433cbf2ab15f1b7311b994088f1340725cdbce3",
+  "review": "reviews/README.md",
+  "final_recheck": "reviews/final-review_repro.md",
+  "verified_source_tree": "34a3542b28ada423710162d58bc510a17a4af076",
+  "independent_reviews": [
+    {
+      "task": "/root/review_repro",
+      "role": "最终复验",
+      "report": "reviews/final-review_repro.md"
+    },
+    {
+      "task": "/root/review_repro",
+      "role": "独立复现与反例",
+      "report": "reviews/review_repro.md"
+    }
+  ],
+  "acceptance_commands": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-q"
+    ],
+    [
+      "python",
+      "-B",
+      "tests/read_midi.py",
+      "demo/first-entry"
+    ]
+  ],
+  "need_driven": true,
+  "need_evidence": "research/brief.md"
+}

@@ -1,0 +1,82 @@
+{
+  "slot": "P03",
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9",
+  "project": "projects/drift-chopper--a77c75db--p03",
+  "source_tree": "9db8efdca52037e43acdf18dee5f0828ca4c1a2e",
+  "utc": "2026-12-02T02:01:45+00:00",
+  "kind": "batch delivery acceptance",
+  "environment": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "git": "git version 2.56.1",
+    "matplotlib": "3.10.8"
+  },
+  "setup": {
+    "source": "git archive <source_commit> -- <project>",
+    "cwd": "projects/drift-chopper--a77c75db--p03",
+    "output_directory": "replay",
+    "python_no_user_site": true,
+    "blas_threads": 1,
+    "matplotlib_backend": "Agg",
+    "caches": "fresh temporary directory"
+  },
+  "commands": [
+    {
+      "command": "python -m unittest -v",
+      "exit_code": 0,
+      "output": "test_csv_and_cli (test_drift.DesignTests.test_csv_and_cli) ... ok\ntest_independent_exact_regression (test_drift.DesignTests.test_independent_exact_regression) ... ok\ntest_invalid_inputs (test_drift.DesignTests.test_invalid_inputs) ... ok\ntest_irregular_balanced_time_centroids (test_drift.DesignTests.test_irregular_balanced_time_centroids) ... ok\ntest_malformed_csv_rejected (test_drift.DesignTests.test_malformed_csv_rejected) ... ok\ntest_registered_linear_curvature_and_noise (test_drift.DesignTests.test_registered_linear_curvature_and_noise) ... ok\ntest_time_unit_and_origin (test_drift.DesignTests.test_time_unit_and_origin) ... ok\ntest_exact_scenario_correction_fails_on_curvature (test_study.StudyTests.test_exact_scenario_correction_fails_on_curvature) ... ok\ntest_example_trace_uses_same_innovations_for_all_methods (test_study.StudyTests.test_example_trace_uses_same_innovations_for_all_methods) ... ok\ntest_fixed_clock_window_and_crossover (test_study.StudyTests.test_fixed_clock_window_and_crossover) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.198s\n\nOK"
+    },
+    {
+      "command": "python exact_check.py > replay/v0-exact.txt",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "python drift.py experiment --out replay",
+      "exit_code": 0,
+      "output": "{\n  \"seed\": 4107,\n  \"stochastic_repeats\": 10000,\n  \"independent_readings_per_cycle\": 4,\n  \"conditions\": 9,\n  \"method_condition_rows\": 27,\n  \"accepted_rows\": 27,\n  \"generating_voltage_uv\": 10.0,\n  \"offset_uv\": 12.0,\n  \"noise_distribution\": \"independent standard Gaussian per reading; paired across methods\",\n  \"reading_excerpt\": \"all four readings of first three trials (one for noiseless rows)\"\n}"
+    },
+    {
+      "command": "python drift.py analyze examples/delayed-abba.csv --sigma 1 > replay/analyzed-example.json",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "for f in conditions.csv readings.csv timing-sweep.csv timing-sweep.svg summary.json v0-exact.txt analyzed-example.json; do cmp \"evidence/$f\" \"replay/$f\" || exit 1; done",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "artifacts": {
+    "replay/analyzed-example.json": {
+      "bytes": 742,
+      "sha256": "64379ef7cfb78d72b7024af4fd0d3d07082f751f7d090c9d3deb50d290619547"
+    },
+    "replay/conditions.csv": {
+      "bytes": 4101,
+      "sha256": "8c9a48f0bdf00812c107ed8d43c688980684b12f7c84f1f80a503a7939e3513d"
+    },
+    "replay/readings.csv": {
+      "bytes": 17313,
+      "sha256": "6fad8459bd0d5ac873a3a96ee568bac31893f8810a7941e26a576d77c2d6ff01"
+    },
+    "replay/summary.json": {
+      "bytes": 397,
+      "sha256": "f68a4dad31c1d95cf60071ee56d2472ef422938c1b216ada12aba1e4bb4d5ae1"
+    },
+    "replay/timing-sweep.csv": {
+      "bytes": 2399,
+      "sha256": "fbd6bc067d1dfa831ca7dbff09bcb617f58ae05c9f6064d8ac19b89ac0422b99"
+    },
+    "replay/timing-sweep.svg": {
+      "bytes": 27881,
+      "sha256": "862c3a9bd56b9a850dca809aaf3afd91bde5883447f12f78c43f900cf62fbaac"
+    },
+    "replay/v0-exact.txt": {
+      "bytes": 231,
+      "sha256": "c93ff39ec5f2d24408428f9c51abf5ed1294081923871151da51406665f08d27"
+    }
+  },
+  "passed": true
+}
