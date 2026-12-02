@@ -1,0 +1,42 @@
+{
+  "seed": 40721,
+  "bootstrap_seed": 40722,
+  "candidates": 357,
+  "templates": 8,
+  "replicates": 128,
+  "calibration_per_template": 399,
+  "H1": {
+    "difference": 0.974609375,
+    "ci95": [
+      0.96484375,
+      0.9833984375
+    ],
+    "target": 0.2,
+    "positive_pairs": 998,
+    "negative_pairs": 0,
+    "verdict": "supported"
+  },
+  "H2": {
+    "difference": 0.419921875,
+    "ci95": [
+      0.3886474609375,
+      0.4501953125
+    ],
+    "target": 0.15,
+    "positive_pairs": 430,
+    "negative_pairs": 0,
+    "verdict": "supported"
+  },
+  "controls": {
+    "max_gls_error": 4.614364446098307e-16,
+    "max_fourier_error": 4.163336342344337e-17,
+    "integer_day_twin_max_error": 1.0658141036401503e-14,
+    "uniform_clean_truth": 1.3125,
+    "uniform_clean_peaks": {
+      "gls": 1.3125,
+      "interpolated": 1.3125
+    }
+  }
+}
+Scoring time (seconds, including validation probes, excluding basis construction): {'gls': 0.11432803200011676, 'interpolated': 0.31366483200031325}
+Simulation loop 0.63 s; NumPy 2.3.5
