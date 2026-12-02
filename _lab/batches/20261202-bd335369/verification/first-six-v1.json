@@ -1,0 +1,71 @@
+[
+  {
+    "slot": "P01",
+    "command": [
+      "python3",
+      "-B",
+      "audit.py",
+      "results"
+    ],
+    "exit": 0,
+    "output": "780 rows, 49400 Gram entries, 12 factorizations checked with exact fractions\n",
+    "tested_code": "c9f7a46740685775edc88229b54351a579486925"
+  },
+  {
+    "slot": "P02",
+    "command": [
+      "python3",
+      "-B",
+      "verify.py"
+    ],
+    "exit": 0,
+    "output": "162 rows; H1=True; H2=True (27/27); >=10x in 25/25 resolved pairs\nworst end residual -2.88229, two-step, rate=1, length=64, tilt=40\nPASS: max conditional convolution discrepancy 3.584e-16\nPASS: max analytic stride discrepancy 2.776e-17\n",
+    "tested_code": "de5bb4817fff1010cffd789eb754bfa53cd4d2da"
+  },
+  {
+    "slot": "P03",
+    "command": [
+      "python3",
+      "-B",
+      "junction.py",
+      "verify"
+    ],
+    "exit": 0,
+    "output": "{\n  \"symmetric_cells\": 66,\n  \"tie_boundary_cells\": 6,\n  \"perturbed_oracles\": 64,\n  \"sparse_oracles\": 100,\n  \"renamed_graphs\": 100,\n  \"invalid_graphs\": 5,\n  \"shared_path_costs\": [\n    32,\n    20\n  ],\n  \"two_hub_exact\": 9,\n  \"passed\": true\n}\n",
+    "tested_code": "d48e44cf2d92abd3c45cb44c0be852e6b7fa931c"
+  },
+  {
+    "slot": "P04",
+    "command": [
+      "python3",
+      "-B",
+      "reproduce.py",
+      "--check"
+    ],
+    "exit": 0,
+    "output": "grid=160 valid, 40 inadmissible\npaths=133568 joint probability mass and marginal checks passed\nexhaustive_stop_masks_cases=128\nstrictly_better_than_every_suffix=3\ngain_at_least_10_percentage_points=32\nVerified 5 evidence files\n",
+    "tested_code": "c9f7a46740685775edc88229b54351a579486925"
+  },
+  {
+    "slot": "P05",
+    "command": [
+      "python3",
+      "-B",
+      "tests/check.py"
+    ],
+    "exit": 0,
+    "output": "13 events, 7 features, 9 rows to review\nPASS interpolation, interior vertices, forward/reverse, gaps, missing M, plateau, multiple candidates, bounds, invalid input, overwrite guard\n",
+    "tested_code": "97e6c2dbd808ac1f2211b0164d15174ab2cb4fc3"
+  },
+  {
+    "slot": "P06",
+    "command": [
+      "python3",
+      "-B",
+      "tests/verify.py"
+    ],
+    "exit": 0,
+    "output": "atomic: failure after first DOCX cleaned; retry succeeded; prior 3 file hashes unchanged\nferry: 9 revisions, 3 edited parts, stable image, same relationships; Pandoc and python-docx agree\nunsupported: paragraph mark, table row, property change, movement, non-story revision; no outputs\nwriter: original RTF via LibreOffice, 2 decisions; python-docx distribution template: 0 decisions\ntest_atomic_failure (__main__.Exports.test_atomic_failure) ... ok\ntest_ferry_delivery (__main__.Exports.test_ferry_delivery) ... ok\ntest_structural_errors_have_location (__main__.Exports.test_structural_errors_have_location) ... ok\ntest_writer_and_no_changes (__main__.Exports.test_writer_and_no_changes) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 1.055s\n\nOK\n",
+    "tested_code": "c9f7a46740685775edc88229b54351a579486925"
+  }
+]
