@@ -42,3 +42,19 @@ Each simulation writes its effective rig, a summary and one trajectory row per a
 In the study, fixed.csv holds 36 runs, matched.csv 12 forward/reverse comparisons, and stress.csv all six toggle attempts. frontier.csv retains nondominated configurations within each forcing/assembly case. Cost sums four counted operations with unit weights; force-only matched budgets and the individual counts remain available. Trajectory diagnostics are outside solver costs. Reference evaluation count is bounded separately. See [frozen protocol](docs/protocol.md), [model derivation](docs/design.md), [references](docs/references.md), and [measured results](docs/owner-report.md).
 
 ![Measured cost and Cartesian endpoint error](evidence/study/cost.png)
+
+## V3 · Signed three-substep RATTLE
+
+The `triple` method combines three RATTLE solves with positive, negative, positive time increments. It checks the assembly and Cartesian rank at each internal endpoint. A signed step can evaluate the sinusoid outside its enclosing output interval. On failure, the summary gives the attempted stage endpoint, its stage number, the enclosing macrostep endpoint and the number of completed stages. The trajectory contains only fully accepted macrosteps.
+
+```sh
+python -m constraint_rig simulate examples/rig.json --method triple --out composed-run
+python -m constraint_rig replay composed-run --out composed-motion.gif
+OPENBLAS_NUM_THREADS=1 python -m constraint_rig composition-study --out composition-out
+```
+
+![Three solvers on the frozen accuracy grid](evidence/composition/convergence.png)
+
+At matched force budgets, three-stage RATTLE reduced endpoint error relative to ordinary RATTLE on all 12 tight-tolerance comparisons. Projected RK4 had the smallest endpoint error in each. The finest observed composition slopes were 4.002–4.004 at a 1e−12 m constraint tolerance, whereas the negative assembly achieved only 0.225 at 1e−8 m. All three methods failed every fixed-step near-toggle stress case. [Protocol and assumptions](docs/protocol-v3.md) · [Raw experiment tables](evidence/composition/) · [Driven replay](evidence/composed-motion.gif).
+
+The V3 study's reverse pass advances from T to 0 with negative time increments and terminal velocities unchanged. This tests the inverse numerical map, including the driven force's original clock. The V1 autonomous velocity-flip experiment remains available. Per-cell wall measurements in timings.csv cover the forward simulation including initialization and diagnostics, with reference, plotting and file export excluded. Elapsed times vary on rerun.

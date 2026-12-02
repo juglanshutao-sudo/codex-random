@@ -1,0 +1,223 @@
+{
+  "payload": {
+    "actions": [
+      {
+        "command": "start 0",
+        "digest": "1ae53c36f19314897feedbed26f206f423727de2a32875d0abff756c06aa77c0",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "brief",
+              "text": "馆长带走了钥匙，老同事留给你一张地毯路线。先从无人值守的附楼学会进出。",
+              "tick": 0
+            },
+            {
+              "kind": "hint",
+              "text": "你在 (2,8)。沿地毯走到灯 (7,6) 旁，用 use lamp0 关灯；到门 (10,6) 旁 peek e，再 use annex。取回 X (13,8)，回入口 E 输入 extract。o 是自选挑战。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "进入 0 · 最后一课。",
+              "tick": 0
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,S,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,@,,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            2,
+            8
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 0,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "throw 4 8",
+        "digest": "e1c795d2c6d3049ed98fb2b46730a365f56968bdaa6e95e8f142d6bf45f806ea",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "brief",
+              "text": "馆长带走了钥匙，老同事留给你一张地毯路线。先从无人值守的附楼学会进出。",
+              "tick": 0
+            },
+            {
+              "kind": "hint",
+              "text": "你在 (2,8)。沿地毯走到灯 (7,6) 旁，用 use lamp0 关灯；到门 (10,6) 旁 peek e，再 use annex。取回 X (13,8)，回入口 E 输入 extract。o 是自选挑战。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "进入 0 · 最后一课。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "硬币落在 (4,8)；噪声 16。守卫只听见落点。",
+              "tick": 1
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 5,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,S,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,@,,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            2,
+            8
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 1,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "retreat",
+        "digest": "edbac9a2894834e816ba47ab043359610b38a730b6bf1e7943d80ae3c31b6a3b",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "进入 0 · 最后一课。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "硬币落在 (4,8)；噪声 16。守卫只听见落点。",
+              "tick": 1
+            },
+            {
+              "kind": "result",
+              "text": "你从入口撤退；没有带回任务结果，已经使用的装备记入消耗。",
+              "tick": 2
+            },
+            {
+              "kind": "hint",
+              "text": "restart 恢复本关出发时的物资并重来；hub 保留已消耗物资返回任务间。",
+              "tick": 2
+            },
+            {
+              "kind": "action",
+              "text": "撤退结束。",
+              "tick": 2
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 5,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,S,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,@,,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            2,
+            8
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "creep",
+          "status": "retreated",
+          "support": 0,
+          "tick": 2,
+          "visible_guards": [],
+          "weight": 0
+        }
+      }
+    ],
+    "config": {
+      "practice": null,
+      "seed": 13
+    },
+    "content": "ebc1cc1fc4cb8b00b7d990aa7f720c9688c0c56f0679efc8ff1d6aa77c58b1cc",
+    "final_digest": "edbac9a2894834e816ba47ab043359610b38a730b6bf1e7943d80ae3c31b6a3b",
+    "format": "shutterwatch-replay",
+    "rules": 1,
+    "version": "1.0.1"
+  },
+  "sha256": "a9fb5f59239b567b67a9f056571310d4b87abd8c388acc9831cc7584f4cc9709"
+}

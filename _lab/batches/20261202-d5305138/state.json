@@ -47,7 +47,7 @@
       "slot": "P03",
       "path": "constraint-rig--d5305138--p03",
       "owner": "/root/p03",
-      "stage": "V3-active",
+      "stage": "V3-ready-A-C-B-recheck-pending",
       "review_assignments": [
         {
           "reviewer": "/root/research_b",
@@ -67,7 +67,7 @@
       "slot": "P04",
       "path": "singularity-route--d5305138--p04",
       "owner": "/root/p04",
-      "stage": "V3-active",
+      "stage": "V3-ready-A-C-B-recheck-pending",
       "review_assignments": [
         {
           "reviewer": "/root/research_b",
@@ -127,7 +127,7 @@
       "slot": "P09",
       "path": "window-courier--d5305138--p09",
       "owner": "/root/p09",
-      "stage": "V1-reconstruction-active",
+      "stage": "V1-restored-ready",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -180,7 +180,7 @@
       "slot": "P13",
       "path": "shutterwatch--d5305138--p13",
       "owner": "/root/p13",
-      "stage": "unpublished-V1-reconstruction-pending",
+      "stage": "V1-restored-ready",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -196,7 +196,7 @@
       "slot": "P15",
       "path": "interlock-forge--d5305138--p15",
       "owner": "/root/p15",
-      "stage": "unpublished-V1-reconstruction-pending",
+      "stage": "V1-restored-ready",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -224,5 +224,6 @@
     "remote_head_when_checked": "af33b82f3fff367ef3a86b4080caaeaf7e571533",
     "verified_blob_receipts_recovered": 80,
     "uncertain_three_blobs_checked_absent_before_retry": true
-  }
+  },
+  "orchestration_resets_after_recovery": 2
 }

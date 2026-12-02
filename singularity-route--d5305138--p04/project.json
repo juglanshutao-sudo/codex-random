@@ -4,11 +4,11 @@
   "slot": "P04",
   "title": "Singularity Route · 奇异位形走线",
   "category": "F",
-  "core_mechanism": "Planar 3R Jacobian SVD tracking under identical joint boxes with calibrated fixed and adaptive damping",
+  "core_mechanism": "Planar 3R Jacobian tracking with paired calibrated damping and optional bounded null-space polling at stationary responses",
   "path": "singularity-route--d5305138--p04",
   "owner": "/root/p04",
   "status": "implemented_pending_review",
-  "version": "1.0",
+  "version": "3.0",
   "run": "python -m singularity_route track examples/arm.json examples/path.csv --method adaptive-dls",
   "demo": "evidence/demo/replay.svg",
   "review": "docs/reviews/README.md",
@@ -22,6 +22,7 @@
   "references": [
     "https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-1-of-2/",
     "https://math.ucsd.edu/~sbuss/ResearchWeb/ikmethods/iksurvey.pdf",
-    "https://moveit.picknik.ai/main/doc/examples/realtime_servo/realtime_servo_tutorial.html"
+    "https://moveit.picknik.ai/main/doc/examples/realtime_servo/realtime_servo_tutorial.html",
+    "https://www.kolda.net/publication/SIAM-42889.pdf"
   ]
 }

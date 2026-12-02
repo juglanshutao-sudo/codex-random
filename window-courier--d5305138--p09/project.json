@@ -1,0 +1,29 @@
+{
+  "project_id": "20261202-d5305138-P09",
+  "batch_id": "20261202-d5305138",
+  "slot": "P09",
+  "title": "Window Courier · 有序信使",
+  "category": "G",
+  "core_mechanism": "有限seq与显式有限epoch的Selective Repeat实际字节传输，故障注入、精确wire决策重放、独立端到端oracle及陈旧DATA/ACK跨回绕反例",
+  "path": "window-courier--d5305138--p09",
+  "owner": "/root/p09",
+  "status": "implemented_pending_review",
+  "version": "1.0.1",
+  "freeze_label": "recovered-v1-1.0.1",
+  "run": "python3 -m window_courier simulate examples/payload.bin --output out/demo --faults examples/mixed-faults.json --seq-bits 2 --window 2 --chunk-size 16 --seed 7",
+  "demo": "evidence/recovery/demo/preview.png",
+  "review": "docs/reviews/README.md",
+  "research": false,
+  "demand_evidence": [
+    {"url": "https://gaia.cs.umass.edu/kurose_ross/knowledgechecks/problem.php?c=3&q=11&s=4", "observed": "作者练习直接讨论SR乱序缓存和重复确认", "inference": "实际字节与可反驳故障见证有教学价值；没有虚构访谈或采用率"},
+    {"url": "https://www2.nsnam.org/docs/release/3.44/models/html/tcp.html", "observed": "官方模型分别验证丢包、RTO、字节和关闭", "inference": "可重放和独立核验符合明确协议调试流程"}
+  ],
+  "references": [
+    "https://www.rfc-editor.org/rfc/rfc2018",
+    "https://gaia.cs.umass.edu/kurose_ross/knowledgechecks/problem.php?c=3&q=11&s=4",
+    "https://www2.nsnam.org/docs/release/3.44/models/html/tcp.html",
+    "https://www.rfc-editor.org/rfc/rfc1982.txt"
+  ],
+  "keywords": ["selective-repeat", "finite-sequence", "epoch", "ARQ", "replay", "independent-oracle", "protocol-simulation"],
+  "verification": {"environment": "replaced environment, freshly executed", "unittest_passed": 21, "matrix_passed": 288, "matrix_total": 288, "cli_demo_commands": 12, "independent_review": "pending", "browser_tested": false}
+}

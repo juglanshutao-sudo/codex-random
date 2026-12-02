@@ -19,7 +19,9 @@
       }
     }
     const text = parts.join("");
-    if (text.length !== count) throw Error(`Text length mismatch ${text.length}/${count}`);
+    // Python's slices/count use Unicode code points, not UTF-16 code units.
+    const codepoints = Array.from(text).length;
+    if (codepoints !== count) throw Error(`Text length mismatch ${codepoints}/${count}`);
     return text;
   }
 

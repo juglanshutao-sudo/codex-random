@@ -4,13 +4,13 @@
   "slot": "P03",
   "title": "Constraint Rig · 闭链约束台",
   "category": "F",
-  "core_mechanism": "Four-bar Cartesian RATTLE and projected RK4 against a reduced-angle reference",
+  "core_mechanism": "Signed three-substep Cartesian RATTLE, ordinary RATTLE and projected RK4 against independent four-bar angular dynamics",
   "path": "constraint-rig--d5305138--p03",
   "owner": "/root/p03",
   "status": "implemented_pending_review",
-  "version": "1.0",
-  "run": "python -m constraint_rig simulate examples/rig.json --method rattle",
-  "demo": "evidence/motion.gif",
+  "version": "3.0",
+  "run": "python -m constraint_rig simulate examples/rig.json --method triple",
+  "demo": "evidence/composed-motion.gif",
   "review": "docs/reviews/README.md",
   "research": true,
   "demand_evidence": [
@@ -20,6 +20,7 @@
   "references": [
     "https://docs.lammps.org/fix_shake.html",
     "https://manual.gromacs.org/documentation/2025-current/reference-manual/algorithms/constraint-algorithms.html",
-    "https://sundials.readthedocs.io/en/latest/ida/Mathematics_link.html"
+    "https://sundials.readthedocs.io/en/latest/ida/Mathematics_link.html",
+    "https://doi.org/10.1016/0375-9601(90)90092-3"
   ]
 }

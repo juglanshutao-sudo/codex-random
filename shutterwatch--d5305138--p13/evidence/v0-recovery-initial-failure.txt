@@ -1,0 +1,19 @@
+test_core_probe (unittest.loader._FailedTest.test_core_probe) ... ERROR
+
+======================================================================
+ERROR: test_core_probe (unittest.loader._FailedTest.test_core_probe)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_core_probe
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/tests/test_core_probe.py", line 4, in <module>
+    from shutterwatch.perception import line_of_sight, sound_field
+ModuleNotFoundError: No module named 'shutterwatch.perception'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

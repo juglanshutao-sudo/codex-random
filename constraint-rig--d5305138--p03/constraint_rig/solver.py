@@ -3,6 +3,10 @@ from collections import Counter
 import numpy as np
 
 
+OUTER = 1/(2-2**(1/3))
+WEIGHTS = (OUTER,1-2*OUTER,OUTER)
+
+
 class Stop(ValueError):
     """A classified model/solver boundary."""
 
@@ -76,39 +80,61 @@ class Work:
         return next_q,self.project_velocity(next_q,raw[4:])
 
 
-def simulate(rig,method,initial=None):
-    if method not in ('rattle','rk4'):
+def checked_geometry(rig,q,v,counts):
+    if not np.all(np.isfinite(np.r_[q,v])):
+        raise Stop('nonfinite_state')
+    orientation = rig.orientation(q)
+    if abs(orientation)<=1e-10:
+        raise Stop('assembly_tangency')
+    if orientation*rig.sign<0:
+        raise Stop('assembly_switch')
+    jac = rig.jac(q)
+    counts['diagnostic_jacobians'] += 1
+    condition = np.linalg.cond((jac*rig.inv_mass)@jac.T)
+    if condition >= 1/np.finfo(float).eps:
+        raise Stop('cartesian_rank_loss')
+    return orientation,jac,condition
+
+
+def simulate(rig,method,initial=None,*,backward=False,audit=False):
+    if method not in ('rattle','rk4','triple'):
         raise ValueError('unknown method')
+    if backward and initial is None:
+        raise ValueError('a backward run requires a terminal state')
     work = Work(rig)
     rows = []
-    step = getattr(work,method)
-    dt = rig.duration/rig.steps
+    weights = WEIGHTS if method=='triple' else (1.,)
+    step = work.rk4 if method=='rk4' else work.rattle
+    dt = rig.duration/rig.steps*(-1 if backward else 1)
+    origin = rig.duration if backward else 0
     drive_work = 0.
-    diag_jac = 0
-    attempted = 0
+    counts = Counter()
+    attempted = origin
+    substage = 0
+    def initialization_solve(matrix,rhs):
+        counts['initialization_solves'] += 1
+        return np.linalg.solve(matrix,rhs)
+
     try:
-        q,v = rig.initial() if initial is None else initial
+        q,v = rig.initial(solve=initialization_solve) if initial is None else initial
         initial_energy = rig.energy(q,v)
         last_power = 0.
         for index in range(rig.steps+1):
-            t = index*dt
-            attempted = t
+            t = origin+index*dt
             before = work.count['newton']
             if index:
-                q,v = step((index-1)*dt,q,v,dt)
-            if not np.all(np.isfinite(np.r_[q,v])):
-                raise Stop('nonfinite_state')
-            orientation = rig.orientation(q)
-            if abs(orientation)<=1e-10:
-                raise Stop('assembly_tangency')
-            if orientation*rig.sign<0:
-                raise Stop('assembly_switch')
-            jac = rig.jac(q)
-            diag_jac += 1
-            gram = (jac*rig.inv_mass)@jac.T
-            condition = np.linalg.cond(gram)
-            if condition >= 1/np.finfo(float).eps:
-                raise Stop('cartesian_rank_loss')
+                clock = origin+(index-1)*dt
+                for substage,weight in enumerate(weights,1):
+                    h = weight*dt
+                    attempted = clock+h
+                    counts['substeps_attempted'] += 1
+                    q,v = step(clock,q,v,h)
+                    geometry = checked_geometry(rig,q,v,counts)
+                    counts['substeps_completed'] += 1
+                    clock = attempted
+            else:
+                geometry = checked_geometry(rig,q,v,counts)
+            orientation,jac,condition = geometry
             rods = rig.rods(q)
             lengths = np.linalg.norm(rods,axis=1)
             power = rig.drive*np.sin(rig.frequency*t)*v[2]
@@ -124,7 +150,12 @@ def simulate(rig,method,initial=None):
         error = ''
     except (ValueError,FloatingPointError,np.linalg.LinAlgError) as exc:
         error = str(exc)
-    return rows,dict(method=method,status='failed' if error else 'ok',reason=error,
-                     failure_time=attempted if error else None,accepted_steps=max(0,len(rows)-1),
-                     **work.count,diagnostic_jacobians=diag_jac,diagnostic_lengths=len(rows),
+    extra = {}
+    if audit or method=='triple' or backward:
+        extra = {key:counts[key] for key in ('initialization_solves','substeps_attempted','substeps_completed')}
+        extra.update(failed_substage=substage if error else None,
+                     failure_macro_endpoint=t if error and substage else None)
+    return rows,dict(**extra,method=method,status='failed' if error else 'ok',reason=error,
+                     failure_time=(t if substage and method!='triple' else attempted) if error else None,accepted_steps=max(0,len(rows)-1),
+                     **work.count,diagnostic_jacobians=counts['diagnostic_jacobians'],diagnostic_lengths=len(rows),
                      cost=sum(work.count[k] for k in ('force','constraint','jacobian','solve')))

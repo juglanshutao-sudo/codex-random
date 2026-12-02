@@ -63,3 +63,24 @@ def cost_plot(cells,front,out):
     fig.suptitle('Four-bar accuracy at measured cost',fontsize=16,color=INK)
     fig.savefig(out,dpi=145)
     plt.close(fig)
+
+
+def composition_plot(cells,out):
+    fig,axes=plt.subplots(1,3,figsize=(10,3.7),sharey=True,layout='constrained',facecolor=PAPER)
+    for ax,(sign,drive) in zip(axes,[(-1,0.),(1,0.),(1,2.)]):
+        ax.set_facecolor(PAPER)
+        for method,color,style in [('rattle',ORANGE,'o-'),('rk4',TEAL,'s--'),('triple',INK,'^:')]:
+            group=sorted((i for i in cells if (i['sign'],i['drive'],i['method'])==(sign,drive,method)
+                          and i['endpoint_m'] is not None),key=lambda i:i['force'])
+            ax.loglog([i['force'] for i in group],[i['endpoint_m'] for i in group],style,color=color,
+                      label={'rattle':'RATTLE','rk4':'Projected RK4','triple':'Triple RATTLE'}[method])
+        ax.set_xticks([120,240,480,960],labels=['120','240','480','960'])
+        ax.tick_params(axis='x',which='minor',labelbottom=False)
+        ax.set_title(f"Branch {sign:+d} · {'driven' if drive else 'conservative'}")
+        ax.set_xlabel('Forward force calls')
+        ax.grid(alpha=.15)
+    axes[0].set_ylabel('Endpoint position error (m)')
+    axes[-1].legend(fontsize=8)
+    fig.suptitle('Signed composition at equal force budgets',color=INK)
+    fig.savefig(out,dpi=145)
+    plt.close(fig)

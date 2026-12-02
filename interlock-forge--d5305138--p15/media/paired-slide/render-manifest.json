@@ -1,0 +1,184 @@
+{
+  "assets": [
+    "poster.png",
+    "assembly-atlas.png",
+    "piece-catalog.png",
+    "exploded.png",
+    "blender-hero.png",
+    "assembly.mp4"
+  ],
+  "blender_generated_this_run": true,
+  "recipe_hash": "6520ac141e08c823c12dcfe548b26fac0e100790019d053bb87b30e570b999f2",
+  "renderer": "exact manufacturing triangles; CPU orthographic z-buffer; optional Blender Cycles CPU",
+  "schema": 1,
+  "validation": {
+    "box_pair_checks": 13816,
+    "errors": [],
+    "method": "continuous swept unit boxes per integer substep; strict overlap; removed pieces set aside until reverse replay",
+    "reassembly_exact": true,
+    "recipe_hash": "6520ac141e08c823c12dcfe548b26fac0e100790019d053bb87b30e570b999f2",
+    "removal_order": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "removed_count": 4,
+    "substeps_checked_including_reverse": 32,
+    "valid": true
+  },
+  "video": {
+    "duration_seconds": 16.666666666666668,
+    "fps": 12,
+    "frames": 200,
+    "motion_interpolation": "smoothstep along independently verified straight axial segments",
+    "recipe_hash": "6520ac141e08c823c12dcfe548b26fac0e100790019d053bb87b30e570b999f2",
+    "schema": 1,
+    "silent": true,
+    "timeline": [
+      {
+        "end_frame_exclusive": 28,
+        "move": {
+          "axis": "z",
+          "distance": -1,
+          "kind": "prepare",
+          "pieces": [
+            "A",
+            "C"
+          ]
+        },
+        "phase": "disassembly",
+        "source_move": 1,
+        "start_frame": 12
+      },
+      {
+        "end_frame_exclusive": 46,
+        "move": {
+          "axis": "x",
+          "distance": 4,
+          "kind": "remove",
+          "pieces": [
+            "A"
+          ]
+        },
+        "phase": "disassembly",
+        "source_move": 2,
+        "start_frame": 28
+      },
+      {
+        "end_frame_exclusive": 64,
+        "move": {
+          "axis": "y",
+          "distance": 5,
+          "kind": "remove",
+          "pieces": [
+            "B"
+          ]
+        },
+        "phase": "disassembly",
+        "source_move": 3,
+        "start_frame": 46
+      },
+      {
+        "end_frame_exclusive": 82,
+        "move": {
+          "axis": "x",
+          "distance": 4,
+          "kind": "remove",
+          "pieces": [
+            "C"
+          ]
+        },
+        "phase": "disassembly",
+        "source_move": 4,
+        "start_frame": 64
+      },
+      {
+        "end_frame_exclusive": 100,
+        "move": {
+          "axis": "x",
+          "distance": 2,
+          "kind": "remove",
+          "pieces": [
+            "D"
+          ]
+        },
+        "phase": "disassembly",
+        "source_move": 5,
+        "start_frame": 82
+      },
+      {
+        "end_frame_exclusive": 118,
+        "move": {
+          "axis": "x",
+          "distance": 2,
+          "kind": "remove",
+          "pieces": [
+            "D"
+          ]
+        },
+        "phase": "assembly",
+        "source_move": 5,
+        "start_frame": 100
+      },
+      {
+        "end_frame_exclusive": 136,
+        "move": {
+          "axis": "x",
+          "distance": 4,
+          "kind": "remove",
+          "pieces": [
+            "C"
+          ]
+        },
+        "phase": "assembly",
+        "source_move": 4,
+        "start_frame": 118
+      },
+      {
+        "end_frame_exclusive": 154,
+        "move": {
+          "axis": "y",
+          "distance": 5,
+          "kind": "remove",
+          "pieces": [
+            "B"
+          ]
+        },
+        "phase": "assembly",
+        "source_move": 3,
+        "start_frame": 136
+      },
+      {
+        "end_frame_exclusive": 172,
+        "move": {
+          "axis": "x",
+          "distance": 4,
+          "kind": "remove",
+          "pieces": [
+            "A"
+          ]
+        },
+        "phase": "assembly",
+        "source_move": 2,
+        "start_frame": 154
+      },
+      {
+        "end_frame_exclusive": 188,
+        "move": {
+          "axis": "z",
+          "distance": -1,
+          "kind": "prepare",
+          "pieces": [
+            "A",
+            "C"
+          ]
+        },
+        "phase": "assembly",
+        "source_move": 1,
+        "start_frame": 172
+      }
+    ]
+  },
+  "video_generated_this_run": true
+}

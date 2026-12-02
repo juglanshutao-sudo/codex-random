@@ -1,0 +1,60 @@
+{
+  "audit": {
+    "bad_edges": 0,
+    "bad_winding_edges": 0,
+    "bounds_mm": [
+      [
+        12.12,
+        24.120001,
+        0.12
+      ],
+      [
+        47.880001,
+        47.880001,
+        47.880001
+      ]
+    ],
+    "degenerate_triangles": 0,
+    "euler_characteristic": 2,
+    "nonmanifold_vertices": 0,
+    "surface_components": 1,
+    "triangles": 156,
+    "vertices": 80,
+    "volume_mm3": 16630.260587,
+    "watertight": true
+  },
+  "command": [
+    "openscad",
+    "--export-format",
+    "binstl",
+    "-o",
+    "evidence/scad-roundtrip-A.stl",
+    "examples/exports/paired-slide/A.scad"
+  ],
+  "same_bounds": true,
+  "source_audit": {
+    "bad_edges": 0,
+    "bad_winding_edges": 0,
+    "bounds_mm": [
+      [
+        12.12,
+        24.120001,
+        0.12
+      ],
+      [
+        47.880001,
+        47.880001,
+        47.880001
+      ]
+    ],
+    "degenerate_triangles": 0,
+    "euler_characteristic": 2,
+    "nonmanifold_vertices": 0,
+    "surface_components": 1,
+    "triangles": 156,
+    "vertices": 80,
+    "volume_mm3": 16630.260587,
+    "watertight": true
+  },
+  "volume_difference_mm3": 0.0
+}

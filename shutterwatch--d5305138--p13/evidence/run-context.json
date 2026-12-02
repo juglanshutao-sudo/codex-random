@@ -1,0 +1,37 @@
+{
+  "version": "1.0.1",
+  "recorded_utc": "2026-12-02T07:47:32.034176+00:00",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "content_sha256": "ebc1cc1fc4cb8b00b7d990aa7f720c9688c0c56f0679efc8ff1d6aa77c58b1cc",
+  "fresh_recovery_runs": true,
+  "historical_outputs_copied": false,
+  "tests": {
+    "command": "python3 -m unittest discover -v",
+    "passed": 33,
+    "log": "unit-tests.txt"
+  },
+  "core_probe": {
+    "initial": "v0-recovery-initial-failure.txt",
+    "passed": "v0-recovery-passed.txt"
+  },
+  "pty": {
+    "command": "python3 tools/check_pty.py",
+    "record": "keyboard-check.json"
+  },
+  "playthroughs": {
+    "command": "python3 tools/verify_playthroughs.py",
+    "record": "verification-summary.json"
+  },
+  "campaign_digest": "1457900843b1e2de43e6641c360552e241bf5499891a039894b759bb20b0ecc0",
+  "previews": {
+    "method": "Pillow rendering of actual captured terminal text",
+    "inspected_with_view_image": true,
+    "browser_or_desktop_screenshot": false,
+    "files": [
+      "terminal-preview.png",
+      "tactical-preview.png"
+    ]
+  },
+  "independent_review": "pending"
+}

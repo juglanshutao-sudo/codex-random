@@ -3,7 +3,9 @@ import numpy as np
 from scipy.integrate import solve_ivp
 
 
-def chart(anchor, pivot, lengths, angle, sign):
+def chart(anchor, pivot, lengths, angle, sign, *, solve=None):
+    if solve is None:
+        solve = np.linalg.solve
     a, b, c = lengths
     radial = a * np.array([np.cos(angle), np.sin(angle)])
     crank = np.asarray(anchor) + radial
@@ -22,9 +24,9 @@ def chart(anchor, pivot, lengths, angle, sign):
     link, rocker = joint-crank, joint-pivot
     normals = np.stack([link,rocker])
     crank_d = np.array([-radial[1],radial[0]])
-    joint_d = np.linalg.solve(normals,[link@crank_d,0])
+    joint_d = solve(normals,[link@crank_d,0])
     delta = joint_d-crank_d
-    joint_dd = np.linalg.solve(normals,[-link@radial-delta@delta,-joint_d@joint_d])
+    joint_dd = solve(normals,[-link@radial-delta@delta,-joint_d@joint_d])
     return np.r_[crank,joint], np.r_[crank_d,joint_d], np.r_[-radial,joint_dd]
 
 

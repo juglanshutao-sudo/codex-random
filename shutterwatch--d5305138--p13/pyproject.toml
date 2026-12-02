@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shutterwatch"
+version = "1.0.1"
+description = "After closing time: an original deterministic terminal stealth campaign"
+requires-python = ">=3.11"
+dependencies = []
+license = {text = "MIT"}
+
+[project.scripts]
+shutterwatch = "shutterwatch.cli:main"
+
+[tool.setuptools]
+packages = ["shutterwatch"]

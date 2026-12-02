@@ -42,8 +42,8 @@ class Rig:
         self.mass = np.repeat(self.masses,2)
         self.inv_mass = 1/self.mass
 
-    def initial(self):
-        q, tangent, _ = chart(self.anchor,self.pivot,self.lengths,self.angle,self.sign)
+    def initial(self, *, solve=None):
+        q, tangent, _ = chart(self.anchor,self.pivot,self.lengths,self.angle,self.sign,solve=solve)
         return q,tangent*self.speed
 
     def force(self,t):

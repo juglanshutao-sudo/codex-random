@@ -1,0 +1,151 @@
+{
+  "project_id": "20261202-d5305138-P13",
+  "owner": "/root/p13",
+  "version": "1.0.1",
+  "generated_utc": "2026-12-02T07:50:43.736429+00:00",
+  "scope": "Production bytes only: source, tests, tools, examples and stable docs. Not the root canonical Git source manifest.",
+  "scope_sha256": "6697bfe97b9eb205ecbff54173094f5d08e59773b1a4060dc62634a55d4f386a",
+  "file_count": 26,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 55,
+      "sha256": "8914a308cda6ad71bc295e949c2f6e3cc6f250971722558eb89af56af6d2e8f4"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1082,
+      "sha256": "18d4a78c2c24d86af07e8313cdbfd694bb733e0fcc058a1b74d523949855c890"
+    },
+    {
+      "path": "README.md",
+      "bytes": 14191,
+      "sha256": "c9f044951a1f4b893beb2ebdd5acca1f79cd4579cb1d8313ba8a191296df16cb"
+    },
+    {
+      "path": "docs/design.md",
+      "bytes": 6074,
+      "sha256": "eb1604f89761ca328d4a03ee1a3923899c19a0c69ac4be0f546510a4c21a8542"
+    },
+    {
+      "path": "docs/recovery.md",
+      "bytes": 1849,
+      "sha256": "d43ee50ac076b719cba506a6ff882e5953c497197c4239f944107ed0f5e84041"
+    },
+    {
+      "path": "docs/references.md",
+      "bytes": 4945,
+      "sha256": "5dbd9bfc934b5fa949bc22a3c348afbe8eae740eaf551f0e9f0bf66765a966d6"
+    },
+    {
+      "path": "examples/campaign.commands",
+      "bytes": 5705,
+      "sha256": "227858880aad38bd2542350a6753fcbbe8d1661265c21fca70832906f0cbe156"
+    },
+    {
+      "path": "examples/capture.commands",
+      "bytes": 205,
+      "sha256": "21e120958a474834c3ec88d7e10102f45a74eba027dd191b8965ded4632ab08f"
+    },
+    {
+      "path": "examples/retreat.commands",
+      "bytes": 87,
+      "sha256": "a679a5a5fed0fac5f4fea1dfdf393ce80e4abc1fc67d69c6db5a218ed65f9e4b"
+    },
+    {
+      "path": "examples/tutorial.commands",
+      "bytes": 356,
+      "sha256": "0c044f4460ebe09c1bae75ba6d5ce805dce6026b16c3a8868572299384a5f147"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 399,
+      "sha256": "fea136279820a0fe3cdbec53eb7dd216f66b34f40138b106b550ab1506974769"
+    },
+    {
+      "path": "shutterwatch/__init__.py",
+      "bytes": 118,
+      "sha256": "d245fefe73af934897262c53cdd70bd4d9d2c0ac8f2b91ebbdadd716ee366789"
+    },
+    {
+      "path": "shutterwatch/__main__.py",
+      "bytes": 48,
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+    },
+    {
+      "path": "shutterwatch/ai.py",
+      "bytes": 4146,
+      "sha256": "ccba9750972d8717bfe533de2d3de1f322a236586bdc650e2165730c2f172ee8"
+    },
+    {
+      "path": "shutterwatch/cli.py",
+      "bytes": 13336,
+      "sha256": "e772150096ad2b386313b1756da30762adcfc98ccb818deab70dbd5039d469db"
+    },
+    {
+      "path": "shutterwatch/content.py",
+      "bytes": 15181,
+      "sha256": "b18473f1dbe63458e8105658cb2c88113ad8739a2462eb0be3080d6564108a2b"
+    },
+    {
+      "path": "shutterwatch/engine.py",
+      "bytes": 31696,
+      "sha256": "9f0c15f4d4dc6bc24a81c199d5ee019aeb9bf6f9ea5d589f179e885573cad030"
+    },
+    {
+      "path": "shutterwatch/perception.py",
+      "bytes": 4052,
+      "sha256": "d2486f5dc3677baf4066a1861cdf8cc2f78d1a097f6db936d1c61bb85f0875a5"
+    },
+    {
+      "path": "shutterwatch/render.py",
+      "bytes": 14055,
+      "sha256": "24fe29986cda18509048c34dd2d92fe9baba329a8ed27caea9c5918dd2814e70"
+    },
+    {
+      "path": "shutterwatch/storage.py",
+      "bytes": 5922,
+      "sha256": "48dc1b030313dbab1c79b77a0d615fd0920cd701c2e289bf560fb1c3af9349ea"
+    },
+    {
+      "path": "tests/__init__.py",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "tests/test_core_probe.py",
+      "bytes": 941,
+      "sha256": "abce362f86e77669a7e5b81335cc4e919f1c3fe4dd17918fc226fc4d87fad105"
+    },
+    {
+      "path": "tests/test_semantics.py",
+      "bytes": 13634,
+      "sha256": "7bfff4fde0728a278ad475a6edb442fecd39246a1e81ae9a23464a2842a41c03"
+    },
+    {
+      "path": "tools/check_pty.py",
+      "bytes": 3339,
+      "sha256": "76013a7eae6f3ac0c60169bad1b848a7460816a4ad334bb075dc891c9d7005ce"
+    },
+    {
+      "path": "tools/render_terminal.py",
+      "bytes": 2078,
+      "sha256": "5351015a7535c37517929021cc2656aa1e75ccbf6dd62ddcb36507bf9c13cf2c"
+    },
+    {
+      "path": "tools/verify_playthroughs.py",
+      "bytes": 3317,
+      "sha256": "563feb23955e10a054b662053150497dc477e5d25f89c54c0aad4f18aa4085fe"
+    }
+  ],
+  "excluded": [
+    "project.json",
+    "docs/owner-report.md",
+    "docs/iterations.md",
+    "docs/reviews/**",
+    "evidence/**",
+    ".runs/**",
+    "**/__pycache__/**"
+  ],
+  "historical_version": "Lost 1.0.0 bytes are not represented by this manifest; no byte identity asserted."
+}

@@ -13,16 +13,21 @@ def main():
     sub=cli.add_subparsers(dest='command',required=True)
     sim=sub.add_parser('simulate')
     sim.add_argument('rig',type=Path)
-    sim.add_argument('--method',choices=['rattle','rk4'],default='rattle')
+    sim.add_argument('--method',choices=['rattle','rk4','triple'],default='rattle')
     sim.add_argument('--out',type=Path,default=Path('run'))
     study=sub.add_parser('study')
     study.add_argument('--out',type=Path,default=Path('study-out'))
+    composition=sub.add_parser('composition-study')
+    composition.add_argument('--out',type=Path,default=Path('composition-out'))
     play=sub.add_parser('replay')
     play.add_argument('run',type=Path)
     play.add_argument('--out',type=Path,default=Path('motion.gif'))
     cli_args=cli.parse_args()
     try:
-        if cli_args.command=='study':
+        if cli_args.command=='composition-study':
+            from .composition_study import run
+            print(json.dumps(run(cli_args.out),indent=2))
+        elif cli_args.command=='study':
             print(json.dumps(run_study(cli_args.out),indent=2))
         elif cli_args.command=='replay':
             from .visual import replay

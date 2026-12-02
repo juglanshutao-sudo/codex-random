@@ -1,0 +1,50 @@
+{
+  "project_id": "20261202-d5305138-P13",
+  "batch_id": "20261202-d5305138",
+  "slot": "P13",
+  "title": "闭馆之后 · Shutterwatch",
+  "category": "B",
+  "core_mechanism": "视锥照明与材质加权声音传播驱动局部证据警戒状态机，在完整原创终端潜行战役中改变巡逻、协作调查和撤离",
+  "path": "shutterwatch--d5305138--p13",
+  "owner": "/root/p13",
+  "status": "implemented_pending_review",
+  "version": "1.0.1",
+  "run": "python3 -m shutterwatch",
+  "demo": "evidence/terminal-preview.png",
+  "review": "docs/reviews/README.md",
+  "research": false,
+  "demand_evidence": {
+    "kind": "creative_experience_design",
+    "practical_demand_quota": false,
+    "statement": "依据三项一手设计参照与原生终端潜行体验目标；未声称用户访谈、市场验证或真实需求配额。",
+    "reading_record": "docs/references.md"
+  },
+  "reference_urls": [
+    "https://anaseto.itch.io/harmonist",
+    "https://github.com/anaseto/harmonist/blob/master/harmonist.6",
+    "https://www.klei.com/games/invisible-inc/",
+    "https://www.gamedeveloper.com/design/game-design-deep-dive-alarm-systems-in-klei-s-i-invisible-inc-i-",
+    "https://www.gridsagegames.com/cogmind/faq.html",
+    "https://www.gridsagegames.com/blog/2020/06/audio-accessibility-features-roguelikes/"
+  ],
+  "verification": {
+    "tests": "evidence/unit-tests.txt",
+    "playthroughs": "evidence/verification-summary.json",
+    "keyboard": "evidence/keyboard-check.json",
+    "replay": "evidence/campaign-replay.json",
+    "author_route": "examples/campaign.commands",
+    "independent_review": "pending"
+  },
+  "recovery": {
+    "reason": "execution environment replacement removed unpushed original files",
+    "same_author_and_project": true,
+    "byte_identity_with_1_0_0": false,
+    "record": "docs/recovery.md"
+  },
+  "iterations": {
+    "V0": "current failure and passed probe retained",
+    "V1": "complete restored campaign with current verification",
+    "V2": "pending independent review",
+    "V3": "pending substantive deepening after review"
+  }
+}
