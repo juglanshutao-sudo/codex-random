@@ -52,6 +52,9 @@ def check_project(d, project, complete, remote_ref):
         roles.add(record["role"])
         artifact(project, record["report"])
         git("cat-file", "-e", record["code_commit"]+":"+relative)
+        text = (project / record["report"]).read_text()
+        if who not in text or record["code_commit"] not in text:
+            raise ValueError("initial review attribution or source differs from the report")
     if d["exploratory"]:
         if len(reviewers)<3 or not RESEARCH_ROLES <= roles:
             raise ValueError("missing distinct research review responsibilities")
