@@ -1,0 +1,212 @@
+{
+  "format": 1,
+  "title": "Lantern / 灯尽",
+  "timing": {
+    "bpm": 96,
+    "ticks_per_beat": 4
+  },
+  "machine": {
+    "width_mm": 41,
+    "row_pitch_mm": 2,
+    "low_edge_mm": 6.5,
+    "hole_mm": 2,
+    "gap_mm": 9,
+    "tick_mm": 3,
+    "reverse": false
+  },
+  "notes": [
+    {
+      "id": "arrival",
+      "pitch": "C5",
+      "tick": 0,
+      "window": 0,
+      "locked": true,
+      "omit": false
+    },
+    {
+      "id": "middle",
+      "pitch": "C5",
+      "tick": 4,
+      "window": 1,
+      "locked": false,
+      "omit": false
+    },
+    {
+      "id": "reply",
+      "pitch": "C5",
+      "tick": 6,
+      "window": 1,
+      "locked": false,
+      "omit": false
+    },
+    {
+      "id": "accent",
+      "pitch": "C5",
+      "tick": 9,
+      "window": 0,
+      "locked": true,
+      "omit": false
+    },
+    {
+      "id": "bass1",
+      "pitch": "C4",
+      "tick": 0,
+      "window": 0,
+      "locked": true,
+      "omit": false
+    },
+    {
+      "id": "bell1",
+      "pitch": "E5",
+      "tick": 12,
+      "window": 1,
+      "locked": false,
+      "omit": false
+    },
+    {
+      "id": "bell2",
+      "pitch": "G5",
+      "tick": 16,
+      "window": 1,
+      "locked": false,
+      "omit": false
+    },
+    {
+      "id": "bass2",
+      "pitch": "G4",
+      "tick": 16,
+      "window": 0,
+      "locked": true,
+      "omit": false
+    },
+    {
+      "id": "turn",
+      "pitch": "A5",
+      "tick": 20,
+      "window": 1,
+      "locked": false,
+      "omit": false
+    },
+    {
+      "id": "turn2",
+      "pitch": "G5",
+      "tick": 24,
+      "window": 1,
+      "locked": false,
+      "omit": false
+    },
+    {
+      "id": "cadence",
+      "pitch": "E5",
+      "tick": 28,
+      "window": 2,
+      "locked": false,
+      "omit": false
+    },
+    {
+      "id": "bass3",
+      "pitch": "F4",
+      "tick": 32,
+      "window": 0,
+      "locked": true,
+      "omit": false
+    },
+    {
+      "id": "echo1",
+      "pitch": "F5",
+      "tick": 32,
+      "window": 1,
+      "locked": false,
+      "omit": false
+    },
+    {
+      "id": "echo2",
+      "pitch": "F5",
+      "tick": 34,
+      "window": 1,
+      "locked": false,
+      "omit": false
+    },
+    {
+      "id": "echo3",
+      "pitch": "F5",
+      "tick": 36,
+      "window": 1,
+      "locked": false,
+      "omit": false
+    },
+    {
+      "id": "answer",
+      "pitch": "E5",
+      "tick": 40,
+      "window": 1,
+      "locked": false,
+      "omit": false
+    },
+    {
+      "id": "down",
+      "pitch": "D5",
+      "tick": 44,
+      "window": 0,
+      "locked": false,
+      "omit": false
+    },
+    {
+      "id": "return",
+      "pitch": "C5",
+      "tick": 48,
+      "window": 0,
+      "locked": true,
+      "omit": false
+    },
+    {
+      "id": "bass4",
+      "pitch": "C4",
+      "tick": 48,
+      "window": 0,
+      "locked": true,
+      "omit": false
+    },
+    {
+      "id": "last1",
+      "pitch": "G4",
+      "tick": 56,
+      "window": 1,
+      "locked": false,
+      "omit": false
+    },
+    {
+      "id": "last2",
+      "pitch": "D5",
+      "tick": 60,
+      "window": 1,
+      "locked": false,
+      "omit": false
+    },
+    {
+      "id": "end1",
+      "pitch": "C5",
+      "tick": 64,
+      "window": 0,
+      "locked": true,
+      "omit": false
+    },
+    {
+      "id": "end2",
+      "pitch": "E5",
+      "tick": 64,
+      "window": 0,
+      "locked": true,
+      "omit": false
+    },
+    {
+      "id": "end3",
+      "pitch": "G5",
+      "tick": 64,
+      "window": 0,
+      "locked": true,
+      "omit": false
+    }
+  ],
+  "window_cap": 96
+}

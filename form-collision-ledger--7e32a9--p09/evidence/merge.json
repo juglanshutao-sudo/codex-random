@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source": "samples/one.pdf",
+      "namespace": "doc1",
+      "page_count": 1,
+      "fields": [
+        {
+          "name": "person",
+          "type": "/Tx",
+          "value": "Ada",
+          "default": "Ada",
+          "flags": 0,
+          "default_appearance_fonts": [
+            "/Helv"
+          ],
+          "widgets": [
+            {
+              "page": 1,
+              "rect": [
+                50.0,
+                660.0,
+                170.0,
+                696.0
+              ],
+              "appearance_state": null,
+              "default_appearance_fonts": [
+                "/Helv"
+              ],
+              "has_normal_appearance": true,
+              "appearance_sha256": "97ea64ec39c1d2555c170db2ff3dbbd60f4e91ebf1347e83e0b6931bf80819c9"
+            }
+          ]
+        },
+        {
+          "name": "approved",
+          "type": "/Btn",
+          "value": {
+            "name": "/Yes"
+          },
+          "default": null,
+          "flags": 2,
+          "default_appearance_fonts": [
+            "/Helv"
+          ],
+          "widgets": [
+            {
+              "page": 1,
+              "rect": [
+                50.0,
+                610.0,
+                70.0,
+                630.0
+              ],
+              "appearance_state": {
+                "name": "/Yes"
+              },
+              "default_appearance_fonts": [
+                "/Helv"
+              ],
+              "has_normal_appearance": true,
+              "appearance_sha256": "6b1b9fa3e127c865a4bbea84d309e143e09536941353221c41a3525c07868376"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "samples/two.pdf",
+      "namespace": "doc2",
+      "page_count": 1,
+      "fields": [
+        {
+          "name": "person",
+          "type": "/Tx",
+          "value": "Grace",
+          "default": "Grace",
+          "flags": 0,
+          "default_appearance_fonts": [
+            "/Cour"
+          ],
+          "widgets": [
+            {
+              "page": 1,
+              "rect": [
+                50.0,
+                660.0,
+                170.0,
+                696.0
+              ],
+              "appearance_state": null,
+              "default_appearance_fonts": [
+                "/Cour"
+              ],
+              "has_normal_appearance": true,
+              "appearance_sha256": "d8bffbc022df5735e2eff298a180843f9152d299d4f8e6bf429f8d7a905d690d"
+            }
+          ]
+        },
+        {
+          "name": "approved",
+          "type": "/Btn",
+          "value": {
+            "name": "/Off"
+          },
+          "default": null,
+          "flags": 2,
+          "default_appearance_fonts": [
+            "/Cour"
+          ],
+          "widgets": [
+            {
+              "page": 1,
+              "rect": [
+                50.0,
+                610.0,
+                70.0,
+                630.0
+              ],
+              "appearance_state": {
+                "name": "/Off"
+              },
+              "default_appearance_fonts": [
+                "/Cour"
+              ],
+              "has_normal_appearance": true,
+              "appearance_sha256": "6b1b9fa3e127c865a4bbea84d309e143e09536941353221c41a3525c07868376"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "collisions": {
+    "person": [
+      "doc1",
+      "doc2"
+    ],
+    "approved": [
+      "doc1",
+      "doc2"
+    ]
+  },
+  "output": "samples/merged.pdf",
+  "fields_verified": 4,
+  "widgets_verified": 4,
+  "output_fields": [
+    {
+      "name": "doc1.person",
+      "type": "/Tx",
+      "value": "Ada",
+      "default": "Ada",
+      "flags": 0,
+      "default_appearance_fonts": [
+        "/Helv"
+      ],
+      "widgets": [
+        {
+          "page": 1,
+          "rect": [
+            50.0,
+            660.0,
+            170.0,
+            696.0
+          ],
+          "appearance_state": null,
+          "default_appearance_fonts": [
+            "/Helv"
+          ],
+          "has_normal_appearance": true,
+          "appearance_sha256": "97ea64ec39c1d2555c170db2ff3dbbd60f4e91ebf1347e83e0b6931bf80819c9"
+        }
+      ]
+    },
+    {
+      "name": "doc1.approved",
+      "type": "/Btn",
+      "value": {
+        "name": "/Yes"
+      },
+      "default": null,
+      "flags": 2,
+      "default_appearance_fonts": [
+        "/Helv"
+      ],
+      "widgets": [
+        {
+          "page": 1,
+          "rect": [
+            50.0,
+            610.0,
+            70.0,
+            630.0
+          ],
+          "appearance_state": {
+            "name": "/Yes"
+          },
+          "default_appearance_fonts": [
+            "/Helv"
+          ],
+          "has_normal_appearance": true,
+          "appearance_sha256": "6b1b9fa3e127c865a4bbea84d309e143e09536941353221c41a3525c07868376"
+        }
+      ]
+    },
+    {
+      "name": "doc2.person",
+      "type": "/Tx",
+      "value": "Grace",
+      "default": "Grace",
+      "flags": 0,
+      "default_appearance_fonts": [
+        "/Cour"
+      ],
+      "widgets": [
+        {
+          "page": 2,
+          "rect": [
+            50.0,
+            660.0,
+            170.0,
+            696.0
+          ],
+          "appearance_state": null,
+          "default_appearance_fonts": [
+            "/Cour"
+          ],
+          "has_normal_appearance": true,
+          "appearance_sha256": "d8bffbc022df5735e2eff298a180843f9152d299d4f8e6bf429f8d7a905d690d"
+        }
+      ]
+    },
+    {
+      "name": "doc2.approved",
+      "type": "/Btn",
+      "value": {
+        "name": "/Off"
+      },
+      "default": null,
+      "flags": 2,
+      "default_appearance_fonts": [
+        "/Cour"
+      ],
+      "widgets": [
+        {
+          "page": 2,
+          "rect": [
+            50.0,
+            610.0,
+            70.0,
+            630.0
+          ],
+          "appearance_state": {
+            "name": "/Off"
+          },
+          "default_appearance_fonts": [
+            "/Cour"
+          ],
+          "has_normal_appearance": true,
+          "appearance_sha256": "6b1b9fa3e127c865a4bbea84d309e143e09536941353221c41a3525c07868376"
+        }
+      ]
+    }
+  ],
+  "font_aliases_verified": [
+    "/Cour",
+    "/Helv"
+  ]
+}

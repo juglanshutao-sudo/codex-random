@@ -1,0 +1,12 @@
+{
+  "seed": 4107,
+  "stochastic_repeats": 10000,
+  "independent_readings_per_cycle": 4,
+  "conditions": 9,
+  "method_condition_rows": 27,
+  "accepted_rows": 27,
+  "generating_voltage_uv": 10.0,
+  "offset_uv": 12.0,
+  "noise_distribution": "independent standard Gaussian per reading; paired across methods",
+  "reading_excerpt": "all four readings of first three trials (one for noiseless rows)"
+}

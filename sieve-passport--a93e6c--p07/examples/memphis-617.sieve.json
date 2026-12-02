@@ -1,0 +1,171 @@
+{
+  "format": "sieve-passport/1",
+  "input": {
+    "name": "CIVL 1101 · §2.8",
+    "initial_g": 617,
+    "tolerance_pct": 0.5,
+    "pan_g": 24,
+    "target_pct": 50,
+    "sieves": [
+      {
+        "mm": 4.75,
+        "retained_g": 28
+      },
+      {
+        "mm": 2,
+        "retained_g": 42
+      },
+      {
+        "mm": 0.85,
+        "retained_g": 48
+      },
+      {
+        "mm": 0.425,
+        "retained_g": 128
+      },
+      {
+        "mm": 0.25,
+        "retained_g": 221
+      },
+      {
+        "mm": 0.15,
+        "retained_g": 86
+      },
+      {
+        "mm": 0.075,
+        "retained_g": 40
+      }
+    ]
+  },
+  "result": {
+    "basis": "recovered_mass",
+    "initial_g": 617,
+    "recovered_g": 617,
+    "pan_g": 24,
+    "delta_g": 0,
+    "delta_pct": 0,
+    "tolerance_pct": 0.5,
+    "status": "within_tolerance",
+    "rows": [
+      {
+        "mm": 4.75,
+        "retained_g": 28,
+        "cumulative_retained_g": 28,
+        "passing_pct": 95.46191247974068
+      },
+      {
+        "mm": 2,
+        "retained_g": 42,
+        "cumulative_retained_g": 70,
+        "passing_pct": 88.6547811993517
+      },
+      {
+        "mm": 0.85,
+        "retained_g": 48,
+        "cumulative_retained_g": 118,
+        "passing_pct": 80.87520259319287
+      },
+      {
+        "mm": 0.425,
+        "retained_g": 128,
+        "cumulative_retained_g": 246,
+        "passing_pct": 60.12965964343598
+      },
+      {
+        "mm": 0.25,
+        "retained_g": 221,
+        "cumulative_retained_g": 467,
+        "passing_pct": 24.311183144246353
+      },
+      {
+        "mm": 0.15,
+        "retained_g": 86,
+        "cumulative_retained_g": 553,
+        "passing_pct": 10.372771474878444
+      },
+      {
+        "mm": 0.075,
+        "retained_g": 40,
+        "cumulative_retained_g": 593,
+        "passing_pct": 3.8897893030794166
+      }
+    ],
+    "percentiles": [
+      {
+        "percent": 10,
+        "kind": "interpolated",
+        "mm": 0.14413917576915508,
+        "points": [
+          {
+            "mm": 0.075,
+            "passing_pct": 3.8897893030794166
+          },
+          {
+            "mm": 0.15,
+            "passing_pct": 10.372771474878444
+          }
+        ]
+      },
+      {
+        "percent": 30,
+        "kind": "interpolated",
+        "mm": 0.2719823486446699,
+        "points": [
+          {
+            "mm": 0.25,
+            "passing_pct": 24.311183144246353
+          },
+          {
+            "mm": 0.425,
+            "passing_pct": 60.12965964343598
+          }
+        ]
+      },
+      {
+        "percent": 50,
+        "kind": "interpolated",
+        "mm": 0.36577727806126914,
+        "points": [
+          {
+            "mm": 0.25,
+            "passing_pct": 24.311183144246353
+          },
+          {
+            "mm": 0.425,
+            "passing_pct": 60.12965964343598
+          }
+        ]
+      },
+      {
+        "percent": 60,
+        "kind": "interpolated",
+        "mm": 0.42418443237712633,
+        "points": [
+          {
+            "mm": 0.25,
+            "passing_pct": 24.311183144246353
+          },
+          {
+            "mm": 0.425,
+            "passing_pct": 60.12965964343598
+          }
+        ]
+      },
+      {
+        "percent": 90,
+        "kind": "interpolated",
+        "mm": 2.3728390517390268,
+        "points": [
+          {
+            "mm": 2,
+            "passing_pct": 88.6547811993517
+          },
+          {
+            "mm": 4.75,
+            "passing_pct": 95.46191247974068
+          }
+        ]
+      }
+    ]
+  }
+}

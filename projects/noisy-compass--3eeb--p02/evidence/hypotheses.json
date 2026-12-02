@@ -1,0 +1,40 @@
+{
+  "seed": 41527,
+  "trials_per_cell": 1024,
+  "interval_order": [
+    "estimate",
+    "lower",
+    "upper"
+  ],
+  "H1": {
+    "paired_mae_improvement": {
+      "uniform": [
+        2.640625,
+        2.1858513798006327,
+        3.0953986201993673
+      ],
+      "front": [
+        1.6552734375,
+        1.3053836802467476,
+        2.0051631947532527
+      ]
+    },
+    "outcome": "supported"
+  },
+  "H2": {
+    "paired_coverage_difference": [
+      0.109375,
+      0.0896821549289054,
+      0.1290678450710946
+    ],
+    "outcome": "supported"
+  },
+  "H3": {
+    "block_coverage": [
+      0.8115234375,
+      0.7864211797060756,
+      0.8342970321273431
+    ],
+    "outcome": "supported"
+  }
+}

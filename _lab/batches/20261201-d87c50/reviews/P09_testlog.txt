@@ -1,0 +1,143 @@
+Independent clean Git archive. Reviewer /root. latch-garden--d87c50--p09 acb547bdf68d1dd0c49ac5aa8af7722789ef4909
+$ python -B checks/solve.py
+[
+  {
+    "chamber": "First Bloom",
+    "shortest": 14,
+    "unlatched_distance": 6,
+    "reachable_states": 48,
+    "plate_visits": "a",
+    "route": "LUULURURRDDRRR"
+  },
+  {
+    "chamber": "Divided Bed",
+    "shortest": 26,
+    "unlatched_distance": 4,
+    "reachable_states": 49,
+    "plate_visits": "a",
+    "route": "LLDLLULLUURURURRDDRRDDLLLU"
+  },
+  {
+    "chamber": "Iris Walk",
+    "shortest": 29,
+    "unlatched_distance": 11,
+    "reachable_states": 98,
+    "plate_visits": "ba",
+    "route": "RRDDRDDLLRRUULUULLLLDDLDDRRRU"
+  },
+  {
+    "chamber": "Briar Knot",
+    "shortest": 29,
+    "unlatched_distance": 9,
+    "reachable_states": 102,
+    "plate_visits": "bab",
+    "route": "RDDLRUULULLULLRRDRRDRDDLLLLLD"
+  },
+  {
+    "chamber": "Reed Hollow",
+    "shortest": 33,
+    "unlatched_distance": 5,
+    "reachable_states": 172,
+    "plate_visits": "acba",
+    "route": "ULLDURRDDRDRDDLRUULULUURLLLDLDDRD"
+  },
+  {
+    "chamber": "Night Orchard",
+    "shortest": 31,
+    "unlatched_distance": 5,
+    "reachable_states": 183,
+    "plate_visits": "bcbac",
+    "route": "DRRUDLLLLRRRRUULULLULLRRDDLDDLD"
+  }
+]
+exit 0
+
+$ python -B checks/depth.py
+[
+  {
+    "chamber": "First Bloom",
+    "minimum_plate_entries": 1,
+    "necessary_families": [
+      "a"
+    ],
+    "possible_without_repeat": true
+  },
+  {
+    "chamber": "Divided Bed",
+    "minimum_plate_entries": 1,
+    "necessary_families": [
+      "a"
+    ],
+    "possible_without_repeat": true
+  },
+  {
+    "chamber": "Iris Walk",
+    "minimum_plate_entries": 2,
+    "necessary_families": [
+      "a",
+      "b"
+    ],
+    "possible_without_repeat": true
+  },
+  {
+    "chamber": "Briar Knot",
+    "minimum_plate_entries": 3,
+    "necessary_families": [
+      "a",
+      "b"
+    ],
+    "possible_without_repeat": false
+  },
+  {
+    "chamber": "Reed Hollow",
+    "minimum_plate_entries": 4,
+    "necessary_families": [
+      "a",
+      "b",
+      "c"
+    ],
+    "possible_without_repeat": false
+  },
+  {
+    "chamber": "Night Orchard",
+    "minimum_plate_entries": 5,
+    "necessary_families": [
+      "a",
+      "b",
+      "c"
+    ],
+    "possible_without_repeat": false
+  }
+]
+exit 0
+
+$ python -B checks/browser.py --out recheck-browser
+{
+  "browser": "156.0.8078.79",
+  "desktop": {
+    "cleared_using_keyboard": 6,
+    "journal_rgba_frames_matched": 168,
+    "detour_observed": {
+      "steps": 18,
+      "minimum_steps": 14,
+      "flips": 3,
+      "minimum_flips": 1
+    },
+    "saved_best_study_preserves_live_walk": true,
+    "result_reopened": true,
+    "save_reload_and_undo": true,
+    "runtime_errors": [],
+    "failed_requests": []
+  },
+  "mobile": {
+    "viewport": "390\u00d7844",
+    "cleared_using_touch": 6,
+    "tap_stone": true,
+    "touch_undo_reload": true,
+    "three_family_dpad_inside_viewport": true,
+    "touch_journal_navigation": true,
+    "overflow": false,
+    "runtime_errors": []
+  }
+}
+exit 0

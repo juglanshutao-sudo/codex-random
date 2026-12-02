@@ -1,0 +1,25 @@
+{
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P16",
+  "slot": "P16",
+  "name": "Shadow Foundry",
+  "category": "D",
+  "purpose": "雕塑创作者从三个正交剪影生成可检验的体素造型",
+  "main_user_action": "加载或绘制三个二值图，雕刻兼容体素并导出造型和冲突像素",
+  "core_mechanism": "三向投影约束求最大视觉外壳，回投影定位无支撑像素，导出外表面 OBJ",
+  "inputs_outputs": "三张遮罩 → 网格雕塑、正交校样和不一致诊断",
+  "path": "shadow-foundry--a83f6b--p16",
+  "owner": "/root/p16",
+  "exploratory": false,
+  "status": "V1 独立审查中",
+  "acceptance": "pending",
+  "registration_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
+  "claim_event": "d79cafe7-70de-43b2-b507-efb574d33e98",
+  "versions": {
+    "v1": "17ecf8e1e4f4201be7359814f5b1ca31f829a540"
+  },
+  "version": "17ecf8e1e4f4201be7359814f5b1ca31f829a540",
+  "demo": "docs/tide-gate.png",
+  "source": "README.md",
+  "run": "python3 foundry.py examples/tide-gate.json my-gate"
+}

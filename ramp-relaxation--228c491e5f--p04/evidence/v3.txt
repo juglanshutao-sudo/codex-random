@@ -1,0 +1,28 @@
+test_named_metadata_and_column_order (test_relax.CommandLine.test_named_metadata_and_column_order) ... ok
+test_non_finite_and_equal_taus_rejected (test_relax.CommandLine.test_non_finite_and_equal_taus_rejected) ... ok
+test_nonfinite_instrument_readout_has_line_location (test_relax.CommandLine.test_nonfinite_instrument_readout_has_line_location) ... ok
+test_recovers_known_ramp_from_physical_stress (test_relax.CommandLine.test_recovers_known_ramp_from_physical_stress) ... ok
+test_rejects_ambiguous_or_incomplete_csv (test_relax.CommandLine.test_rejects_ambiguous_or_incomplete_csv) ... ok
+test_step_limit_and_negative_estimates (test_relax.CommandLine.test_step_limit_and_negative_estimates) ... ok
+test_unidentifiable_times_rejected (test_relax.CommandLine.test_unidentifiable_times_rejected) ... ok
+test_independent_reviewers_values (test_risk.ExactRisk.test_independent_reviewers_values) ... ok
+test_perfect_timing_and_no_noise (test_risk.ExactRisk.test_perfect_timing_and_no_noise) ... ok
+test_thresholds_hit_target_on_each_cell (test_risk.ExactRisk.test_thresholds_hit_target_on_each_cell) ... ok
+test_paired_bootstrap_preserves_exact_ratio (test_study.Study.test_paired_bootstrap_preserves_exact_ratio) ... ok
+test_three_way_decision_including_boundary (test_study.Study.test_three_way_decision_including_boundary) ... ok
+test_two_branches_both_count_and_equilibrium_ignored (test_study.Study.test_two_branches_both_count_and_equilibrium_ignored) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.207s
+
+OK
+{"maximum_ratio": 0.4472897314895121, "maximum_upper_bound": 0.4722515695943476, "decision": "supported"}
+ 1049 evidence/exploratory/sensitivity.csv
+    5 evidence/exploratory/thresholds.csv
+ 1054 total
+846999316ba4b3788eba191c996960c41ca58cd0d0431bd79822edf9621270cb  evidence/formal/curves.csv.gz
+f3019db79846029a850083c7bd289b1564791a4a20146a9ba5a686b728d36bc8  evidence/formal/resamples.csv.gz
+2d00bc4c4b1f909504bc01d684c17cb4dcecf7c7796e1423329fe89fbc03c8b8  evidence/formal/summary.json
+127b4ec2d5553da3df8fa216624bee21939399317a669da38e537b87bb49d4fb  evidence/exploratory/sensitivity.csv
+9f0cb1175aa65785c051ac0c2813b9d55d264f06176c2d700a52cba4061ec9b2  evidence/exploratory/sensitivity.png
+29fbf0d1a45ea8a26ca327d3d26d146265c171e45bf7deb78807f06f510b4959  evidence/exploratory/thresholds.csv

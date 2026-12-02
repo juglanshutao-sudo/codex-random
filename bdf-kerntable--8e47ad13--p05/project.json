@@ -1,0 +1,18 @@
+{
+  "batch_id": "20261201-8e47ad13",
+  "project_id": "20261201-8e47ad13-P05",
+  "slot": "P05",
+  "name": "bdf-kerntable",
+  "category": "C",
+  "purpose": "给TeX旧字体维护者对账字符间距表",
+  "core_mechanism": "沿TeX TFM的lig_kern跳转解析定点字宽、联字与字偶距，定位非法索引与终止",
+  "project_path": "bdf-kerntable--8e47ad13--p05",
+  "inputs_outputs": "TFM文件与字符代码→逐步间距解释和字偶清单",
+  "owner": "/root/p05",
+  "status": "独立评审中",
+  "claim_sequence": 966,
+  "exploratory": false,
+  "version": "8d32a694da4ae8d7629aa6c01e537600eab6d7f5",
+  "run": "./verify.sh",
+  "demo": "README.md"
+}

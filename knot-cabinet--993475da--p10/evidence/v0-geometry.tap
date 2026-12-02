@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: axial projection gives the tabulated 3, 4, 5 and 8 crossings at two resolutions
+ok 1 - axial projection gives the tabulated 3, 4, 5 and 8 crossings at two resolutions
+  ---
+  duration_ms: 32.491289
+  type: 'test'
+  ...
+# Subtest: mirror reverses signs, reversing camera depth swaps each under and over
+ok 2 - mirror reverses signs, reversing camera depth swaps each under and over
+  ---
+  duration_ms: 10.563541
+  type: 'test'
+  ...
+# Subtest: cyclic, nested, disjoint and complete gaps
+ok 3 - cyclic, nested, disjoint and complete gaps
+  ---
+  duration_ms: 0.374133
+  type: 'test'
+  ...
+# Subtest: one bow-tie interpolation and unresolved, collinear fixtures
+ok 4 - one bow-tie interpolation and unresolved, collinear fixtures
+  ---
+  duration_ms: 0.336868
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51.355142

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bridge Resonance</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="model.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body><main>
+<header><div><h1>Bridge Resonance</h1><p>Two strings share a bridge. Pluck one and hear the other answer.</p></div>
+<div class="transport"><button id="play">Play phrase</button><button id="stop" disabled>Stop</button></div></header>
+<section class="instrument" aria-labelledby="instrument-title">
+<div class="scope">
+<div class="scope-head"><h2 id="instrument-title">Phrase waveforms</h2><p id="duration"></p></div>
+<canvas id="scope" width="1000" height="280" role="img" aria-label="Stereo waveforms, string A above string B"></canvas>
+<div class="axis" aria-hidden="true"><span>0 s</span><span id="mid-time"></span><span id="end-time"></span></div>
+<div class="lanes"><button id="pluck-a" class="a">Pluck string A</button><button id="pluck-b" class="b">Pluck string B</button><button id="dry">Replay A disconnected</button></div>
+</div>
+<div class="settings">
+<h2>Tuning</h2>
+<label><span class="track-a">String A</span><input id="pitch-a" type="number" min="70" max="620" step="any" required> Hz</label>
+<label><span class="track-b">String B</span><input id="pitch-b" type="number" min="70" max="620" step="any" required> Hz</label>
+<label>Bridge coupling <output id="coupling-output"></output><input id="coupling" type="range" min="0" max=".75" step="any"></label>
+<label>Reflection gain <output id="loss-output"></output><input id="loss" type="range" min=".98" max=".9999" step="any"></label>
+</div>
+</section>
+<section class="score" aria-labelledby="phrase-title">
+<div class="score-head"><div><h2 id="phrase-title">Phrase</h2><p>Set the onset and strength of each pluck.</p></div><button id="add">Add pluck</button></div>
+<div id="events"></div>
+<div class="files"><button id="wav">Export WAV</button><button id="save">Save phrase</button><label class="opening">Open phrase <input id="open" type="file" accept=".json,application/json"></label></div>
+<p id="status" role="status" aria-live="polite"></p></section>
+</main></body></html>

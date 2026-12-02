@@ -1,0 +1,5 @@
+2026-12-01 · V2 修复前在 V1 growth.js 用 Node 24.22.3 执行
+const G=require('./growth');
+for (const form of ['undula',['undula']]) console.log(JSON.stringify(form),G.at(G.validate({...G.initial,seed:71,form,frame:87})).nodes.length);
+"undula" 1305
+["undula"] 1353

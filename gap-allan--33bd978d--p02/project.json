@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P02",
+  "slot": "P02",
+  "title": "缺测频稳谱",
+  "name": "缺测频稳谱",
+  "version": "V3+",
+  "category": "F",
+  "project_path": "gap-allan--33bd978d--p02",
+  "owner": "/root/p02",
+  "status": "研发与独立审查通过",
+  "purpose": "研究时钟频率观测缺口对 Allan 偏差的影响",
+  "main_user_action": "对比完整频率序列和三种缺失样本处理规则",
+  "core_mechanism": "按连续窗口计算重叠 Allan 偏差并与前值填充、压缩时间及完整真值对照",
+  "inputs_outputs": "带种子时钟序列和缺口模式 → 各尺度偏差、有效样本对数与反例",
+  "research": true,
+  "demand_evidenced": false,
+  "claim_sequence": 82,
+  "code_revision": "634d2905498ae298e504da72f6b710842f79e27d",
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "run": "README.md",
+  "review": "reviews/README.md",
+  "demo": "evidence/findings.png",
+  "stage_log": "STAGES.md",
+  "result": "128 条合成记录、21504 个估计。在预定白频噪声块缺测条件下，连续窗口法相对前值填充的平均绝对相对误差降低 12.10 个百分点。",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p03",
+      "role": "问题与已有工作",
+      "path": "reviews/P02-p03.md"
+    },
+    {
+      "reviewer": "/root/p04",
+      "role": "方法与实现",
+      "path": "reviews/P02-p04.md"
+    },
+    {
+      "reviewer": "/root/p01",
+      "role": "独立复现与反例",
+      "path": "reviews/P02-p01.md"
+    }
+  ],
+  "verified_artifacts": {
+    "evidence/findings.png": "f3f662a12eaed9cd0fdf6948b55c254c031d638c2403521c00cfbaabd38d1c78",
+    "evidence/trials.csv.gz": "603befe1df5beb38a5e127a954e0db44804181b50277fb170cff19756eb15915",
+    "evidence/result.json": "4e26f7c616ccd87dffbcd0bae6957707a04a23d3e3255dc8ac46b5302bccbef7",
+    "evidence/matched.csv": "4c64e9253e2de610b3ab20a3850720d224ccf4731fbb1c3d8ee05c37dbe466b9"
+  }
+}

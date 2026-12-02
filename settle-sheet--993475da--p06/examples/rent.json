@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "title": "Three roommates, one rent receipt",
+  "currency": "USD",
+  "digits": 2,
+  "members": {"alex":"Alex", "bryan":"Bryan", "julia":"Julia"},
+  "events":[
+    {"id":"rent","type":"expense","note":"One month of rent","paid":{"alex":"1050.00"},"weights":{"alex":8,"bryan":7,"julia":6}}
+  ]
+}

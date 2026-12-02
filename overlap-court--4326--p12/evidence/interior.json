@@ -1,0 +1,40 @@
+{
+  "mode": "check",
+  "status": "nonconfluent",
+  "limit": 10000,
+  "peaks": [
+    {
+      "source": "abc",
+      "kind": "inclusion",
+      "paths": [
+        [
+          {
+            "rule": "whole",
+            "at": 0,
+            "to": "u"
+          }
+        ],
+        [
+          {
+            "rule": "erase-b",
+            "at": 1,
+            "to": "ac"
+          }
+        ]
+      ],
+      "seen": [
+        1,
+        1
+      ],
+      "complete": [
+        true,
+        true
+      ],
+      "status": "separated",
+      "normal_forms": [
+        "u",
+        "ac"
+      ]
+    }
+  ]
+}

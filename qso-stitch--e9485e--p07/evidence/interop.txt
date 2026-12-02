@@ -1,0 +1,18 @@
+adif-io 0.6.1 wheel SHA-256: faae716959dadd288943a57ce54e507daf94d44e48bb3de0e7d90948df3610d3
+samples/spec-wn4azy.adi: 1 records; omitted by adif-io: []; differing values: []
+samples/field.adi: 5 records; omitted by adif-io: ['1/RIG NOTE']; differing values: []
+samples/shack.adi: 5 records; omitted by adif-io: ['1/RIG WATTS']; differing values: []
+evidence/initial/merged.adi: 9 records; omitted by adif-io: ['1/RIG NOTE', '1/RIG WATTS']; differing values: []
+evidence/adjudicated/merged.adi: 7 records; omitted by adif-io: ['1/RIG NOTE', '1/RIG WATTS']; differing values: []
+evidence/interval-checked/merged.adi: 4 records; omitted by adif-io: []; differing values: []
+  call    QSO Stitch seconds | adif-io.time_off minus time_on (s)
+  K1AA         5 | 5
+  K2BB         5 | 5
+  K3CC        10 | 10
+  K4DD         0 | 86400
+evidence/interval-explicit/merged.adi: 4 records; omitted by adif-io: []; differing values: []
+  call    QSO Stitch seconds | adif-io.time_off minus time_on (s)
+  K1AA         5 | 5
+  K2BB         5 | 5
+  K3CC        10 | 10
+  K4DD         0 | 0

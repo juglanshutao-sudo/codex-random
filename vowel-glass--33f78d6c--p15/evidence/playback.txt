@@ -1,0 +1,37 @@
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "pcm_s16le",
+            "sample_rate": "24000",
+            "channels": 1,
+            "duration": "8.960000"
+        }
+    ]
+}
+  Integrated loudness:
+    I:         -12.1 LUFS
+    Threshold: -22.5 LUFS
+
+  Loudness range:
+    LRA:         1.6 LU
+    Threshold: -32.3 LUFS
+    LRA low:   -13.1 LUFS
+    LRA high:  -11.5 LUFS
+
+  True peak:
+    Peak:       -1.6 dBFS
+[out#0/null @ 0x560a91968740] video:0KiB audio:420KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:00:08.96 bitrate=N/A speed= 253x    
+SDL_AUDIODRIVER=dummy ffplay -nodisp -autoexit -loglevel error performance/voice.wav returned 0. No /dev/snd in this environment.
+
+主智能体独立播放记录（主智能体回传，本段非作者运行）：Chromium 156，
+HTMLMediaElement 播放 performance/voice.wav 至 ended；时长和最终进度均为
+8.96 秒。90 个采样窗中有 88 个 RMS > 0.001，最高窗 RMS 为 0.43860。
+无实体音响与可听音频输入，主观听感、元音听辨和硬件回放未验证。

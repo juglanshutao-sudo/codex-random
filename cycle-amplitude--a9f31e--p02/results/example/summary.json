@@ -1,0 +1,56 @@
+{
+  "samples": 512,
+  "step_mpa": "5",
+  "origin_mpa": "0",
+  "matrix_bin_width_mpa": "2",
+  "metrics": [
+    {
+      "series": "raw",
+      "m": 3,
+      "proxy": 6632.57071100847,
+      "ratio_to_raw": 1.0,
+      "half_proxy_share": 0.9930106547787995,
+      "equivalent_cycles": 132.5
+    },
+    {
+      "series": "raw",
+      "m": 5,
+      "proxy": 2021528.6276523054,
+      "ratio_to_raw": 1.0,
+      "half_proxy_share": 0.9999476697163732,
+      "equivalent_cycles": 132.5
+    },
+    {
+      "series": "raw",
+      "m": 8,
+      "proxy": 11665571490.77757,
+      "ratio_to_raw": 1.0,
+      "half_proxy_share": 0.9999999407034168,
+      "equivalent_cycles": 132.5
+    },
+    {
+      "series": "measured",
+      "m": 3,
+      "proxy": 7953.125,
+      "ratio_to_raw": 1.1991014263594246,
+      "half_proxy_share": 0.962671905697446,
+      "equivalent_cycles": 20.5
+    },
+    {
+      "series": "measured",
+      "m": 5,
+      "proxy": 2575097.65625,
+      "ratio_to_raw": 1.2738368485241685,
+      "half_proxy_share": 0.9992794569380712,
+      "equivalent_cycles": 20.5
+    },
+    {
+      "series": "measured",
+      "m": 8,
+      "proxy": 17496246337.890625,
+      "ratio_to_raw": 1.4998190488757965,
+      "half_proxy_share": 0.99999834297605,
+      "equivalent_cycles": 20.5
+    }
+  ]
+}

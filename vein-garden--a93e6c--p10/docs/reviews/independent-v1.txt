@@ -1,0 +1,64 @@
+/tmp/a93e6c-visual-p10-HEpjNo
+index.html
+examples/edge-colony.json
+examples/edge-colony.svg
+style.css
+project.json
+README.md
+growth.js
+docs/charter.md
+studio.js
+plate.js
+tests/browser.py
+tests/invariants.cjs
+tests/spike.cjs
+evidence/browser.json
+evidence/desktop.png
+evidence/mobile.png
+evidence/v0.json
+Python 3.12.14
+v24.22.3
+/usr/bin/chromium
+3 seeds: nearest-owner oracle, parent ordering, saved replay, invalid inputs passed
+browser 156.0.8078.79
+Traceback (most recent call last):
+  File "/tmp/a93e6c-vbrowser-p10.py", line 12, in <module>
+    page.goto(url); page.locator('#living path').first.wait_for()
+    ^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 9875, in goto
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_page.py", line 560, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 156, in goto
+    await self._channel.send(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/a93e6c-visual-p10-HEpjNo/index.html
+Call log:
+  - navigating to "file:///tmp/a93e6c-visual-p10-HEpjNo/index.html", waiting until "load"
+
+sample [] nodes 1305 within42 8 node digest ff2c5eba3335feef603afa91176421c2c2acbe54a9340443a65a172ea9e6ca87
+sample [{"at":35,"x":640,"y":355,"tool":"add"}] nodes 1350 within42 49 node digest a22132052b73099b00b74125b8c519cc235fdafdf35fada82bb0218a60692943
+sample [{"at":35,"x":640,"y":355,"tool":"add"},{"at":52,"x":620,"y":348,"tool":"erase"}] nodes 1301 within42 1 node digest 023bed9d1b7e00bd96609ff9b5aa21fcea54c4313b70892be3268236f1e895d7
+pre-add nodes unchanged true immediate node count unchanged true fresh nutrient count 79
+after-frame erase remaining 8
+validates form "undula" nodes 1305 sha ff2c5eba3335feef603afa91176421c2c2acbe54a9340443a65a172ea9e6ca87
+validates form ["undula"] nodes 1353 sha 60f9377b4962363f32f372680fe897e8aa57c25279804a6ab3d090fe4147dd9b
+browser 156.0.8078.79
+add 第 35 帧 · 投放 79 个养分点
+erase 第 52 帧 · 吸去 67 个养分点
+download {'format': 'vein-garden/1', 'seed': 71, 'form': 'undula', 'density': 1300, 'reach': 38, 'frame': 87, 'field': False, 'events': [{'at': 35, 'tool': 'add', 'x': 639, 'y': 354}, {'at': 52, 'tool': 'erase', 'x': 619, 'y': 348}]} geometry ce6c9c5622d470d9bae988137f78efea4240bf609519a47dc80dda0140f0fc31
+reopened SVG 124409 bytes 21 paths
+reload+replay same geometry ce6c9c5622d470d9bae988137f78efea4240bf609519a47dc80dda0140f0fc31
+after undo nodes 1,354 geometry 8962d45e94b1c600460dc4f068716dd3da95f897b4ca4af48d6eb6446fe0d6bf
+wrong-type form 已打开档案，恢复到第 87 帧。 undula a493c0af68aabf065ab01aa61a987edc03d40a6b20c475ddef645c9f9b9dd57d
+saved bad type ['undula']
+sample reopen 091 / 096 1,245 1
+mobile {'page': 390, 'width': 390}

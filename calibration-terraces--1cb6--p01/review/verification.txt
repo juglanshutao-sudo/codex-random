@@ -1,0 +1,17 @@
+Code commit 0772cf36f035b32fc3bd9f28e27b9de0c39f2e29
+Project calibration-terraces--1cb6--p01
+Fresh git archive, Linux x86_64
+$ python -B -m unittest -v
+test_band_variances_center_within_knot (test_calibration.CoreCheck.test_band_variances_center_within_knot) ... ok
+test_design_grid_and_shift (test_calibration.CoreCheck.test_design_grid_and_shift) ... ok
+test_exhaustive_oracle (test_calibration.CoreCheck.test_exhaustive_oracle) ... ok
+test_input_checks (test_calibration.CoreCheck.test_input_checks) ... ok
+test_known_weighted_pool (test_calibration.CoreCheck.test_known_weighted_pool) ... ok
+test_precision_ablation_uses_sigma_and_count (test_calibration.CoreCheck.test_precision_ablation_uses_sigma_and_count) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.018s
+
+OK
+
+Exit code 0

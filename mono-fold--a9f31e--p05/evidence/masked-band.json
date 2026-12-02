@@ -1,0 +1,36 @@
+{
+  "format": "monofold/1",
+  "file": "masked.wav",
+  "sha256": "503b75c2dc0c2e062d2aaec70a0832c3c94e4bf1da395eeee2ad1af07b84d997",
+  "sample_rate": 8000,
+  "frames": 8000,
+  "active_frames": 8000,
+  "settings": {
+    "window_frames": 800,
+    "minimum_event_frames": 1600,
+    "loss_db": 6,
+    "gate_dbfs": -60,
+    "band_hz": [
+      1200.0,
+      1600.0
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "start_s": 0.0,
+      "end_s": 1.0,
+      "start_frame": 0,
+      "end_frame": 8000,
+      "worst_window": {
+        "start_frame": 0,
+        "end_frame": 800,
+        "loss_db": 86.280285,
+        "complete_null": false,
+        "mid_dbfs": -110.056954,
+        "side_dbfs": -23.776669,
+        "correlation": -1.0
+      }
+    }
+  ]
+}

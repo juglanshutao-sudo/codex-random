@@ -1,0 +1,22 @@
+P01 · alias-observatory--e9485e--p01
+Reviewed code f33dd929d60880061db89f875e088f06bba80f5d
+git archive of this project only, fresh temporary directory.
+$ python -B verify.py --full
+test_analytic_signal_and_prediction_error (test_observatory.FitTests.test_analytic_signal_and_prediction_error) ... ok
+test_epoch_offset_scaling_permutation (test_observatory.FitTests.test_epoch_offset_scaling_permutation) ... ok
+test_equal_aliases_from_strictly_integer_days (test_observatory.FitTests.test_equal_aliases_from_strictly_integer_days) ... ok
+test_errors_and_rank_failure (test_observatory.FitTests.test_errors_and_rank_failure) ... ok
+test_independent_heteroscedastic_fixture (test_observatory.IntegrationTests.test_independent_heteroscedastic_fixture) ... ok
+test_numerical_group_order_and_diagnostics (test_observatory.IntegrationTests.test_numerical_group_order_and_diagnostics) ... ok
+test_public_csv_cli_replays_failure (test_observatory.IntegrationTests.test_public_csv_cli_replays_failure) ... ok
+test_reject_invalid_cli_data (test_observatory.IntegrationTests.test_reject_invalid_cli_data) ... ok
+test_reviewer_alias_and_constant_cases_reverse_order (test_observatory.IntegrationTests.test_reviewer_alias_and_constant_cases_reverse_order) ... ok
+test_zero_window_identical_potential_outcomes (test_observatory.IntegrationTests.test_zero_window_identical_potential_outcomes) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.879s
+
+OK
+8192 strategy trajectories verified; every aggregate matches. 4096 holdout pairs verified.
+
+Exit 0

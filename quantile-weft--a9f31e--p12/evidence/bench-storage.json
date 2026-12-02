@@ -1,0 +1,1261 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "seed": 71629,
+  "sizes": [
+    8192,
+    131072
+  ],
+  "queries_per_batch": 64,
+  "repeats": 3,
+  "cases": [
+    {
+      "storage": "packed",
+      "shape": "uniform",
+      "n": 8192,
+      "build_ns": 13310761,
+      "file_bytes": 40852,
+      "sizes": {
+        "length": 8192,
+        "distinct": 3564,
+        "levels": 12,
+        "format": "QWF1",
+        "sparse_levels": 0,
+        "position_bytes": 0,
+        "dictionary_bytes": 28512,
+        "bitvector_bytes": 12288,
+        "rank_directory_bytes": 1632
+      },
+      "before_build": {
+        "VmHWM": 13983744,
+        "VmRSS": 13983744
+      },
+      "after_build": {
+        "VmHWM": 14213120,
+        "VmRSS": 14213120
+      },
+      "fresh_loader": {
+        "before": {
+          "VmHWM": 13959168,
+          "VmRSS": 13959168
+        },
+        "after": {
+          "VmHWM": 14000128,
+          "VmRSS": 14000128
+        },
+        "index_object_bytes": 46944,
+        "load_ns": 6866180
+      },
+      "runs": [
+        {
+          "op": "kth",
+          "width": 16,
+          "indexed_ns": [
+            770246,
+            718268,
+            802045
+          ],
+          "direct_ns": [
+            71318,
+            31097,
+            20291
+          ],
+          "median_speedup": 0.04,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 16,
+          "indexed_ns": [
+            1650370,
+            1806567,
+            1530628
+          ],
+          "direct_ns": [
+            83036,
+            57547,
+            56735
+          ],
+          "median_speedup": 0.035,
+          "mismatches": 0
+        },
+        {
+          "op": "kth",
+          "width": 4096,
+          "indexed_ns": [
+            817599,
+            796517,
+            935547
+          ],
+          "direct_ns": [
+            25220190,
+            24951822,
+            25206217
+          ],
+          "median_speedup": 30.83,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 4096,
+          "indexed_ns": [
+            1858745,
+            1549717,
+            1551891
+          ],
+          "direct_ns": [
+            13440948,
+            13441408,
+            13445986
+          ],
+          "median_speedup": 8.661,
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "storage": "auto",
+      "shape": "uniform",
+      "n": 8192,
+      "build_ns": 11794895,
+      "file_bytes": 40852,
+      "sizes": {
+        "length": 8192,
+        "distinct": 3564,
+        "levels": 12,
+        "format": "QWF1",
+        "sparse_levels": 0,
+        "position_bytes": 0,
+        "dictionary_bytes": 28512,
+        "bitvector_bytes": 12288,
+        "rank_directory_bytes": 1632
+      },
+      "before_build": {
+        "VmHWM": 13983744,
+        "VmRSS": 13983744
+      },
+      "after_build": {
+        "VmHWM": 14217216,
+        "VmRSS": 14217216
+      },
+      "fresh_loader": {
+        "before": {
+          "VmHWM": 13955072,
+          "VmRSS": 13955072
+        },
+        "after": {
+          "VmHWM": 13996032,
+          "VmRSS": 13996032
+        },
+        "index_object_bytes": 46944,
+        "load_ns": 4977900
+      },
+      "runs": [
+        {
+          "op": "kth",
+          "width": 16,
+          "indexed_ns": [
+            888786,
+            754773,
+            822716
+          ],
+          "direct_ns": [
+            54553,
+            28734,
+            20992
+          ],
+          "median_speedup": 0.035,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 16,
+          "indexed_ns": [
+            1591030,
+            1553072,
+            2180272
+          ],
+          "direct_ns": [
+            61723,
+            60672,
+            58739
+          ],
+          "median_speedup": 0.038,
+          "mismatches": 0
+        },
+        {
+          "op": "kth",
+          "width": 4096,
+          "indexed_ns": [
+            851520,
+            848796,
+            752490
+          ],
+          "direct_ns": [
+            26904200,
+            25742360,
+            26263980
+          ],
+          "median_speedup": 30.943,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 4096,
+          "indexed_ns": [
+            2681461,
+            1727216,
+            1583057
+          ],
+          "direct_ns": [
+            12420151,
+            12260500,
+            16064433
+          ],
+          "median_speedup": 7.191,
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "storage": "packed",
+      "shape": "constant",
+      "n": 8192,
+      "build_ns": 826362,
+      "file_bytes": 60,
+      "sizes": {
+        "length": 8192,
+        "distinct": 1,
+        "levels": 0,
+        "format": "QWF1",
+        "sparse_levels": 0,
+        "position_bytes": 0,
+        "dictionary_bytes": 8,
+        "bitvector_bytes": 0,
+        "rank_directory_bytes": 0
+      },
+      "before_build": {
+        "VmHWM": 13955072,
+        "VmRSS": 13955072
+      },
+      "after_build": {
+        "VmHWM": 13963264,
+        "VmRSS": 13963264
+      },
+      "fresh_loader": {
+        "before": {
+          "VmHWM": 13955072,
+          "VmRSS": 13955072
+        },
+        "after": {
+          "VmHWM": 13979648,
+          "VmRSS": 13979648
+        },
+        "index_object_bytes": 252,
+        "load_ns": 55544
+      },
+      "runs": [
+        {
+          "op": "kth",
+          "width": 16,
+          "indexed_ns": [
+            26660,
+            25488,
+            62284
+          ],
+          "direct_ns": [
+            85399,
+            13150,
+            12579
+          ],
+          "median_speedup": 0.493,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 16,
+          "indexed_ns": [
+            42895,
+            39960,
+            41283
+          ],
+          "direct_ns": [
+            52360,
+            51939,
+            51338
+          ],
+          "median_speedup": 1.258,
+          "mismatches": 0
+        },
+        {
+          "op": "kth",
+          "width": 4096,
+          "indexed_ns": [
+            38548,
+            104418,
+            27582
+          ],
+          "direct_ns": [
+            1287310,
+            1315832,
+            1571750
+          ],
+          "median_speedup": 34.135,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 4096,
+          "indexed_ns": [
+            91048,
+            65590,
+            66010
+          ],
+          "direct_ns": [
+            11219524,
+            14576899,
+            15352713
+          ],
+          "median_speedup": 220.829,
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "storage": "auto",
+      "shape": "constant",
+      "n": 8192,
+      "build_ns": 1424548,
+      "file_bytes": 60,
+      "sizes": {
+        "length": 8192,
+        "distinct": 1,
+        "levels": 0,
+        "format": "QWF1",
+        "sparse_levels": 0,
+        "position_bytes": 0,
+        "dictionary_bytes": 8,
+        "bitvector_bytes": 0,
+        "rank_directory_bytes": 0
+      },
+      "before_build": {
+        "VmHWM": 13959168,
+        "VmRSS": 13959168
+      },
+      "after_build": {
+        "VmHWM": 13967360,
+        "VmRSS": 13967360
+      },
+      "fresh_loader": {
+        "before": {
+          "VmHWM": 13955072,
+          "VmRSS": 13955072
+        },
+        "after": {
+          "VmHWM": 13979648,
+          "VmRSS": 13979648
+        },
+        "index_object_bytes": 252,
+        "load_ns": 54613
+      },
+      "runs": [
+        {
+          "op": "kth",
+          "width": 16,
+          "indexed_ns": [
+            27291,
+            26360,
+            26390
+          ],
+          "direct_ns": [
+            13470,
+            13130,
+            12669
+          ],
+          "median_speedup": 0.498,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 16,
+          "indexed_ns": [
+            44928,
+            41853,
+            39540
+          ],
+          "direct_ns": [
+            52600,
+            51418,
+            51027
+          ],
+          "median_speedup": 1.229,
+          "mismatches": 0
+        },
+        {
+          "op": "kth",
+          "width": 4096,
+          "indexed_ns": [
+            29825,
+            26330,
+            26500
+          ],
+          "direct_ns": [
+            1432770,
+            1262933,
+            1219357
+          ],
+          "median_speedup": 47.658,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 4096,
+          "indexed_ns": [
+            89635,
+            70827,
+            69145
+          ],
+          "direct_ns": [
+            10115140,
+            10861141,
+            15315528
+          ],
+          "median_speedup": 153.347,
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "storage": "packed",
+      "shape": "skew97",
+      "n": 8192,
+      "build_ns": 9977021,
+      "file_bytes": 9972,
+      "sizes": {
+        "length": 8192,
+        "distinct": 216,
+        "levels": 8,
+        "format": "QWF1",
+        "sparse_levels": 0,
+        "position_bytes": 0,
+        "dictionary_bytes": 1728,
+        "bitvector_bytes": 8192,
+        "rank_directory_bytes": 1088
+      },
+      "before_build": {
+        "VmHWM": 13955072,
+        "VmRSS": 13955072
+      },
+      "after_build": {
+        "VmHWM": 13967360,
+        "VmRSS": 13967360
+      },
+      "fresh_loader": {
+        "before": {
+          "VmHWM": 13950976,
+          "VmRSS": 13950976
+        },
+        "after": {
+          "VmHWM": 13991936,
+          "VmRSS": 13991936
+        },
+        "index_object_bytes": 12996,
+        "load_ns": 370412
+      },
+      "runs": [
+        {
+          "op": "kth",
+          "width": 16,
+          "indexed_ns": [
+            514520,
+            473196,
+            529432
+          ],
+          "direct_ns": [
+            20290,
+            13881,
+            13090
+          ],
+          "median_speedup": 0.027,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 16,
+          "indexed_ns": [
+            1257064,
+            1047046,
+            1240168
+          ],
+          "direct_ns": [
+            52559,
+            51397,
+            114453
+          ],
+          "median_speedup": 0.042,
+          "mismatches": 0
+        },
+        {
+          "op": "kth",
+          "width": 4096,
+          "indexed_ns": [
+            609634,
+            496682,
+            507719
+          ],
+          "direct_ns": [
+            4540447,
+            3472871,
+            3266848
+          ],
+          "median_speedup": 6.84,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 4096,
+          "indexed_ns": [
+            1258316,
+            1087998,
+            980965
+          ],
+          "direct_ns": [
+            11073793,
+            10517180,
+            9978314
+          ],
+          "median_speedup": 9.667,
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "storage": "auto",
+      "shape": "skew97",
+      "n": 8192,
+      "build_ns": 13366986,
+      "file_bytes": 3636,
+      "sizes": {
+        "length": 8192,
+        "distinct": 216,
+        "levels": 8,
+        "format": "QWF2",
+        "sparse_levels": 8,
+        "position_bytes": 1784,
+        "dictionary_bytes": 1728,
+        "bitvector_bytes": 1784,
+        "rank_directory_bytes": 0
+      },
+      "before_build": {
+        "VmHWM": 13959168,
+        "VmRSS": 13959168
+      },
+      "after_build": {
+        "VmHWM": 13975552,
+        "VmRSS": 13975552
+      },
+      "fresh_loader": {
+        "before": {
+          "VmHWM": 13955072,
+          "VmRSS": 13955072
+        },
+        "after": {
+          "VmHWM": 13991936,
+          "VmRSS": 13991936
+        },
+        "index_object_bytes": 5444,
+        "load_ns": 340425
+      },
+      "runs": [
+        {
+          "op": "kth",
+          "width": 16,
+          "indexed_ns": [
+            411222,
+            323811,
+            286304
+          ],
+          "direct_ns": [
+            23676,
+            13611,
+            12879
+          ],
+          "median_speedup": 0.042,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 16,
+          "indexed_ns": [
+            607510,
+            578366,
+            603924
+          ],
+          "direct_ns": [
+            54202,
+            51778,
+            51018
+          ],
+          "median_speedup": 0.086,
+          "mismatches": 0
+        },
+        {
+          "op": "kth",
+          "width": 4096,
+          "indexed_ns": [
+            327516,
+            292312,
+            284320
+          ],
+          "direct_ns": [
+            3406570,
+            3985016,
+            8257507
+          ],
+          "median_speedup": 13.633,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 4096,
+          "indexed_ns": [
+            694883,
+            630325,
+            600480
+          ],
+          "direct_ns": [
+            9580972,
+            9348219,
+            10170094
+          ],
+          "median_speedup": 15.2,
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "storage": "packed",
+      "shape": "uniform",
+      "n": 131072,
+      "build_ns": 172783362,
+      "file_bytes": 229428,
+      "sizes": {
+        "length": 131072,
+        "distinct": 4096,
+        "levels": 12,
+        "format": "QWF1",
+        "sparse_levels": 0,
+        "position_bytes": 0,
+        "dictionary_bytes": 32768,
+        "bitvector_bytes": 196608,
+        "rank_directory_bytes": 24672
+      },
+      "before_build": {
+        "VmHWM": 18726912,
+        "VmRSS": 18726912
+      },
+      "after_build": {
+        "VmHWM": 23457792,
+        "VmRSS": 18984960
+      },
+      "fresh_loader": {
+        "before": {
+          "VmHWM": 13955072,
+          "VmRSS": 13955072
+        },
+        "after": {
+          "VmHWM": 14053376,
+          "VmRSS": 13996032
+        },
+        "index_object_bytes": 259696,
+        "load_ns": 5659222
+      },
+      "runs": [
+        {
+          "op": "kth",
+          "width": 16,
+          "indexed_ns": [
+            731097,
+            762906,
+            789546
+          ],
+          "direct_ns": [
+            48093,
+            23736,
+            22013
+          ],
+          "median_speedup": 0.031,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 16,
+          "indexed_ns": [
+            1601776,
+            1587755,
+            1595336
+          ],
+          "direct_ns": [
+            63206,
+            55614,
+            56595
+          ],
+          "median_speedup": 0.035,
+          "mismatches": 0
+        },
+        {
+          "op": "kth",
+          "width": 65536,
+          "indexed_ns": [
+            1935912,
+            804209,
+            849957
+          ],
+          "direct_ns": [
+            541976272,
+            578259151,
+            546227496
+          ],
+          "median_speedup": 642.653,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 65536,
+          "indexed_ns": [
+            1959605,
+            1532441,
+            2178906
+          ],
+          "direct_ns": [
+            199927560,
+            211505352,
+            220721880
+          ],
+          "median_speedup": 107.933,
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "storage": "auto",
+      "shape": "uniform",
+      "n": 131072,
+      "build_ns": 170629843,
+      "file_bytes": 229428,
+      "sizes": {
+        "length": 131072,
+        "distinct": 4096,
+        "levels": 12,
+        "format": "QWF1",
+        "sparse_levels": 0,
+        "position_bytes": 0,
+        "dictionary_bytes": 32768,
+        "bitvector_bytes": 196608,
+        "rank_directory_bytes": 24672
+      },
+      "before_build": {
+        "VmHWM": 18726912,
+        "VmRSS": 18726912
+      },
+      "after_build": {
+        "VmHWM": 23457792,
+        "VmRSS": 18989056
+      },
+      "fresh_loader": {
+        "before": {
+          "VmHWM": 13955072,
+          "VmRSS": 13955072
+        },
+        "after": {
+          "VmHWM": 14053376,
+          "VmRSS": 13996032
+        },
+        "index_object_bytes": 259696,
+        "load_ns": 6636628
+      },
+      "runs": [
+        {
+          "op": "kth",
+          "width": 16,
+          "indexed_ns": [
+            757462,
+            709449,
+            730041
+          ],
+          "direct_ns": [
+            36435,
+            25378,
+            20481
+          ],
+          "median_speedup": 0.035,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 16,
+          "indexed_ns": [
+            1484448,
+            1550568,
+            1485550
+          ],
+          "direct_ns": [
+            63596,
+            58979,
+            53261
+          ],
+          "median_speedup": 0.04,
+          "mismatches": 0
+        },
+        {
+          "op": "kth",
+          "width": 65536,
+          "indexed_ns": [
+            1187371,
+            760907,
+            741137
+          ],
+          "direct_ns": [
+            567952637,
+            509431778,
+            543730427
+          ],
+          "median_speedup": 714.582,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 65536,
+          "indexed_ns": [
+            1780232,
+            1552577,
+            1563744
+          ],
+          "direct_ns": [
+            211341966,
+            204444237,
+            202580920
+          ],
+          "median_speedup": 130.74,
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "storage": "packed",
+      "shape": "constant",
+      "n": 131072,
+      "build_ns": 13743230,
+      "file_bytes": 60,
+      "sizes": {
+        "length": 131072,
+        "distinct": 1,
+        "levels": 0,
+        "format": "QWF1",
+        "sparse_levels": 0,
+        "position_bytes": 0,
+        "dictionary_bytes": 8,
+        "bitvector_bytes": 0,
+        "rank_directory_bytes": 0
+      },
+      "before_build": {
+        "VmHWM": 15007744,
+        "VmRSS": 15007744
+      },
+      "after_build": {
+        "VmHWM": 16936960,
+        "VmRSS": 15015936
+      },
+      "fresh_loader": {
+        "before": {
+          "VmHWM": 13955072,
+          "VmRSS": 13955072
+        },
+        "after": {
+          "VmHWM": 13979648,
+          "VmRSS": 13979648
+        },
+        "index_object_bytes": 252,
+        "load_ns": 66070
+      },
+      "runs": [
+        {
+          "op": "kth",
+          "width": 16,
+          "indexed_ns": [
+            26560,
+            25799,
+            67753
+          ],
+          "direct_ns": [
+            13531,
+            12939,
+            12438
+          ],
+          "median_speedup": 0.487,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 16,
+          "indexed_ns": [
+            43285,
+            40161,
+            74833
+          ],
+          "direct_ns": [
+            52249,
+            51227,
+            51178
+          ],
+          "median_speedup": 1.183,
+          "mismatches": 0
+        },
+        {
+          "op": "kth",
+          "width": 65536,
+          "indexed_ns": [
+            38558,
+            26229,
+            26560
+          ],
+          "direct_ns": [
+            24318778,
+            22604216,
+            22960224
+          ],
+          "median_speedup": 864.466,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 65536,
+          "indexed_ns": [
+            72209,
+            44948,
+            41904
+          ],
+          "direct_ns": [
+            174607797,
+            172322079,
+            163067018
+          ],
+          "median_speedup": 3833.81,
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "storage": "auto",
+      "shape": "constant",
+      "n": 131072,
+      "build_ns": 13565550,
+      "file_bytes": 60,
+      "sizes": {
+        "length": 131072,
+        "distinct": 1,
+        "levels": 0,
+        "format": "QWF1",
+        "sparse_levels": 0,
+        "position_bytes": 0,
+        "dictionary_bytes": 8,
+        "bitvector_bytes": 0,
+        "rank_directory_bytes": 0
+      },
+      "before_build": {
+        "VmHWM": 15007744,
+        "VmRSS": 15007744
+      },
+      "after_build": {
+        "VmHWM": 16977920,
+        "VmRSS": 15015936
+      },
+      "fresh_loader": {
+        "before": {
+          "VmHWM": 13955072,
+          "VmRSS": 13955072
+        },
+        "after": {
+          "VmHWM": 13979648,
+          "VmRSS": 13979648
+        },
+        "index_object_bytes": 252,
+        "load_ns": 51688
+      },
+      "runs": [
+        {
+          "op": "kth",
+          "width": 16,
+          "indexed_ns": [
+            357811,
+            27181,
+            26540
+          ],
+          "direct_ns": [
+            15834,
+            12740,
+            101453
+          ],
+          "median_speedup": 0.583,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 16,
+          "indexed_ns": [
+            43116,
+            40080,
+            41913
+          ],
+          "direct_ns": [
+            51067,
+            50507,
+            50076
+          ],
+          "median_speedup": 1.205,
+          "mismatches": 0
+        },
+        {
+          "op": "kth",
+          "width": 65536,
+          "indexed_ns": [
+            40181,
+            26961,
+            27381
+          ],
+          "direct_ns": [
+            24649829,
+            22033053,
+            21375829
+          ],
+          "median_speedup": 804.684,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 65536,
+          "indexed_ns": [
+            275066,
+            43226,
+            43125
+          ],
+          "direct_ns": [
+            159087480,
+            187961606,
+            154482267
+          ],
+          "median_speedup": 3680.366,
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "storage": "packed",
+      "shape": "skew97",
+      "n": 131072,
+      "build_ns": 169949423,
+      "file_bytes": 216820,
+      "sizes": {
+        "length": 131072,
+        "distinct": 2520,
+        "levels": 12,
+        "format": "QWF1",
+        "sparse_levels": 0,
+        "position_bytes": 0,
+        "dictionary_bytes": 20160,
+        "bitvector_bytes": 196608,
+        "rank_directory_bytes": 24672
+      },
+      "before_build": {
+        "VmHWM": 15007744,
+        "VmRSS": 15007744
+      },
+      "after_build": {
+        "VmHWM": 18014208,
+        "VmRSS": 16117760
+      },
+      "fresh_loader": {
+        "before": {
+          "VmHWM": 13955072,
+          "VmRSS": 13955072
+        },
+        "after": {
+          "VmHWM": 14053376,
+          "VmRSS": 13996032
+        },
+        "index_object_bytes": 246296,
+        "load_ns": 4003663
+      },
+      "runs": [
+        {
+          "op": "kth",
+          "width": 16,
+          "indexed_ns": [
+            710555,
+            2854496,
+            750675
+          ],
+          "direct_ns": [
+            40321,
+            17136,
+            14632
+          ],
+          "median_speedup": 0.023,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 16,
+          "indexed_ns": [
+            1779250,
+            1604296,
+            1478906
+          ],
+          "direct_ns": [
+            79290,
+            51718,
+            77727
+          ],
+          "median_speedup": 0.048,
+          "mismatches": 0
+        },
+        {
+          "op": "kth",
+          "width": 65536,
+          "indexed_ns": [
+            1054775,
+            811397,
+            729232
+          ],
+          "direct_ns": [
+            69151413,
+            66813968,
+            77848331
+          ],
+          "median_speedup": 85.225,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 65536,
+          "indexed_ns": [
+            1965441,
+            2353648,
+            1550594
+          ],
+          "direct_ns": [
+            173465899,
+            167341590,
+            162764169
+          ],
+          "median_speedup": 85.142,
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "storage": "auto",
+      "shape": "skew97",
+      "n": 131072,
+      "build_ns": 207785318,
+      "file_bytes": 108292,
+      "sizes": {
+        "length": 131072,
+        "distinct": 2520,
+        "levels": 12,
+        "format": "QWF2",
+        "sparse_levels": 12,
+        "position_bytes": 87972,
+        "dictionary_bytes": 20160,
+        "bitvector_bytes": 87972,
+        "rank_directory_bytes": 0
+      },
+      "before_build": {
+        "VmHWM": 15007744,
+        "VmRSS": 15007744
+      },
+      "after_build": {
+        "VmHWM": 18014208,
+        "VmRSS": 16121856
+      },
+      "fresh_loader": {
+        "before": {
+          "VmHWM": 13955072,
+          "VmRSS": 13955072
+        },
+        "after": {
+          "VmHWM": 14000128,
+          "VmRSS": 14000128
+        },
+        "index_object_bytes": 117400,
+        "load_ns": 4345771
+      },
+      "runs": [
+        {
+          "op": "kth",
+          "width": 16,
+          "indexed_ns": [
+            623122,
+            570873,
+            592706
+          ],
+          "direct_ns": [
+            18739,
+            15634,
+            14401
+          ],
+          "median_speedup": 0.026,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 16,
+          "indexed_ns": [
+            1398814,
+            1233845,
+            1411213
+          ],
+          "direct_ns": [
+            55224,
+            54172,
+            52850
+          ],
+          "median_speedup": 0.039,
+          "mismatches": 0
+        },
+        {
+          "op": "kth",
+          "width": 65536,
+          "indexed_ns": [
+            702282,
+            666508,
+            610583
+          ],
+          "direct_ns": [
+            65664380,
+            65710401,
+            66464991
+          ],
+          "median_speedup": 98.589,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 65536,
+          "indexed_ns": [
+            1430237,
+            1299189,
+            1882449
+          ],
+          "direct_ns": [
+            158501257,
+            159541565,
+            158360605
+          ],
+          "median_speedup": 110.822,
+          "mismatches": 0
+        }
+      ]
+    }
+  ]
+}

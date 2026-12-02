@@ -1,0 +1,11 @@
+Game 1 · ? — ? · Incomplete move history with conflicting elapsed time
+TimeControl 60+0 | fixed | opening base | seconds
+  MOVE  SAN       CLOCK      EMT  ELAPSED  BASIS     CLOCK EVIDENCE
+    1.  e4            ·       12       12  emt       aggregate #2
+  1...  e5           55        ·        5  clock     single #1
+    2.  Nf3          56        ·        ·  unknown   aggregate #2 · interval_emt_disagreement
+  2...  Nc6          50        ·        5  clock     single #3
+  #2 white plies [1,3]: 60 + 2 × 0 − 56 = 4 s (aggregate)
+     EMT 12 s; remaining -8 s for plies [3] (conflict)
+Coverage: 2 clock / 1 reported / 1 unresolved · 1 issues
+

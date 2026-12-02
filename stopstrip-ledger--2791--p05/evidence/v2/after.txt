@@ -1,0 +1,61 @@
+Python 3.12.14
+Third-stop target seconds: 8.0 10.1 12.7 16.0
+Lamp bursts: 8.0 2.1 2.6 3.3
+Replayed seconds: 8.0 10.1 12.7 16.0
+Covered from left: [0, 1, 2, 3] => [2, 4, 8, 16]
+Covered from left: [0, 3, 2, 1] => [2, 10, 14, 16]
+test_bad_plan_and_quantization_collision (test_cli.Workflow.test_bad_plan_and_quantization_collision) ... ok
+test_bound_journal_matches_paper_and_rejects_another_plan (test_cli.Workflow.test_bound_journal_matches_paper_and_rejects_another_plan) ... ok
+test_card_quantized_thirds_and_spatial_masks (test_cli.Workflow.test_card_quantized_thirds_and_spatial_masks) ... ok
+test_early_stop_and_fully_covered_burst (test_cli.Workflow.test_early_stop_and_fully_covered_burst) ... ok
+test_ilford_replay_from_disk (test_cli.Workflow.test_ilford_replay_from_disk) ... ok
+test_invalid_journal_diagnostic (test_cli.Workflow.test_invalid_journal_diagnostic) ... ok
+test_legacy_journal_indicates_unconfirmed_plan (test_cli.Workflow.test_legacy_journal_indicates_unconfirmed_plan) ... ok
+test_overwrite_guard (test_cli.Workflow.test_overwrite_guard) ... ok
+test_rounding_drift (test_cli.Workflow.test_rounding_drift) ... ok
+test_wrong_order_and_extra_burst (test_cli.Workflow.test_wrong_order_and_extra_burst) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.154s
+
+OK
+STOPSTRIP / STOPWATCH SHEET    Plan F5D67A-742C00
+Left to right: A B C D
+Lamp OFF to set opaque card. Cover from LEFT. Reset timer for each burst.
+Step | Cover left | Open bands | Lamp on (s) | Cumulative on (s)
+   1 |          0 | ABCD       |           2 |                 2
+   2 |          1 | BCD        |           2 |                 4
+   3 |          2 | CD         |           4 |                 8
+   4 |          3 | D          |           8 |                16
+Log actual lamp seconds and number covered from left after each burst.
+STOPSTRIP / STOPWATCH SHEET    Plan F5D67A-742C00
+Left to right: A B C D
+Lamp OFF to set opaque card. Cover from LEFT. Reset timer for each burst.
+Step | Cover left | Open bands | Lamp on (s) | Cumulative on (s)
+   1 |          0 | ABCD       |           2 |                 2
+   2 |          1 | BCD        |           2 |                 4
+   3 |          2 | CD         |           4 |                 8
+   4 |          3 | D          |           8 |                16
+Log actual lamp seconds and number covered from left after each burst.
+/tmp/tmp.dom8W6CwEm/card.svg
+ilford
+band,planned_s,actual_s,delta_s
+A,2,2,0
+B,4,4,0
+C,8,8,0
+D,16,16,0
+reversed
+band,planned_s,actual_s,delta_s
+A,2,2,0
+B,4,10,+6
+C,8,14,+6
+D,16,16,0
+interrupted
+band,planned_s,actual_s,delta_s
+A,2,2,0
+B,4,4.35,+0.35
+C,8,4.35,-3.65
+D,16,4.35,-11.65
+stopstrip: legacy journal; plan identity unconfirmed
+stopstrip: line 3: covered_left must be an integer from 0 to 4
+/tmp/tmp.dom8W6CwEm/thirds.svg

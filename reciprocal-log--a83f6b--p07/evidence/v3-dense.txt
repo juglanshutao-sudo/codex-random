@@ -1,0 +1,11 @@
+3675 exhaustive cases agree on objective, all partners and optional endpoints.
+120 seeded medium cases agree with the original exact row DP.
+45x45 identical: 45 pairs, 0 min, 2025 candidate row pairs; 0 left and 0 right optionally unmatched; bucket 0.0005s; V1 default manual
+    forced V1 row solver agrees on every edge and free endpoint (1.0603s).
+30x36 mixed repeated minutes: 30 pairs, 15 min, 510 candidate row pairs; 0 left and 6 right optionally unmatched; bucket 0.0003s; V1 default exact
+    forced V1 row solver agrees on every edge and free endpoint (0.2370s).
+55x55 distinct minute keys: 55 pairs, 55 min, 216 candidate row pairs; 0 left and 0 right optionally unmatched; bucket 0.0055s; V1 default manual
+    forced V1 row solver agrees on every edge and free endpoint (0.2656s).
+180x180 offset and mixed counts: 155 pairs, 155 min, 16500 candidate row pairs; 120 left and 85 right optionally unmatched; bucket 0.0035s; V1 default manual
+300x250 tied rows: 250 pairs, 0 min, 75000 candidate row pairs; 300 left and 0 right optionally unmatched; bucket 0.0125s; V1 default manual
+501x501 exceeds the 250,000 candidate-row output bound; manual review retained.

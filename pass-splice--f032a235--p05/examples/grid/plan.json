@@ -1,0 +1,10 @@
+{
+  "well": "GRID-TEST",
+  "datum": "KB",
+  "depth_unit": "M",
+  "grid": {"origin": "0", "step": "1", "tolerance": "0.55"},
+  "sources": {"survey": {"file": "survey.las"}},
+  "channels": [
+    {"name": "gamma", "unit": "GAPI", "priority": [{"source": "survey", "curve": "GR"}]}
+  ]
+}

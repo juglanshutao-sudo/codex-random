@@ -1,0 +1,36 @@
+{
+  "mode": "check",
+  "status": "unknown",
+  "limit": 1,
+  "peaks": [
+    {
+      "source": "abc",
+      "kind": "overlap",
+      "paths": [
+        [
+          {
+            "rule": "ab",
+            "at": 0,
+            "to": "pc"
+          }
+        ],
+        [
+          {
+            "rule": "bc",
+            "at": 1,
+            "to": "aq"
+          }
+        ]
+      ],
+      "seen": [
+        1,
+        1
+      ],
+      "complete": [
+        false,
+        false
+      ],
+      "status": "unknown"
+    }
+  ]
+}

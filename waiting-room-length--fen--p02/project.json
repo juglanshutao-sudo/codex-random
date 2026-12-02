@@ -1,0 +1,62 @@
+{
+  "project_id": "20261201-fen-781d-P02",
+  "batch_id": "20261201-fen-781d",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "title": "候间长度 · waiting-room-length",
+  "category": "F",
+  "directory": "waiting-room-length--fen--p02",
+  "purpose": "排队论研究者",
+  "core_mechanism": "普通与长度偏倚间隔抽样对照解析剩余寿命",
+  "inputs_outputs": "离散到达间隔与观测时刻 → 等待分布与偏差",
+  "status": "已完成",
+  "version": "V3",
+  "reviewed_candidate": "572d35056e9f9e23407ca8f07c30c47f65647380",
+  "run": "python3 experiment.py --out results",
+  "demo": "evidence/startup.csv",
+  "exploratory": true,
+  "review": "../_lab/batches/20261201-fen-781d/reviews/P02-final.md",
+  "verification": {
+    "independent_reviewers": [
+      "/root/p10",
+      "/root/p11",
+      "/root/p12"
+    ],
+    "commands": [
+      [
+        "python3",
+        "-m",
+        "unittest",
+        "-v"
+      ]
+    ],
+    "sha256": {
+      "PREREGISTRATION.md": "991e8f0d5d5284fb79cde7a0c2b220bf8b8503de1b5cff2524d80891a8728d25",
+      "STAGES.md": "c22c12b54f2b05d424258afba2f688fd359084e4f40be18bc33907527418eec8",
+      "evidence/mc_uncertainty.csv": "403770d147f7789e2944ab2ce2397aa0ad78da36c363dcf040c9cf91f3bb917c",
+      "evidence/observations.csv.gz": "9f11f8874d744803c79f4152c86f09b5501546fa0a49c82682cea9db7d1ebd7d",
+      "evidence/per_seed.csv": "ecb24c153dc4af175dd8b3e5eaa01e3397df6c3443e18d15af5cb86917d217c1",
+      "evidence/results.json": "3a500b00f804a63a9ac05e960b31623f1042aded14736fa7563b38f53f08545c",
+      "evidence/startup.csv": "91a4cec253096e873f7504b013dd899e7dd7b31319ed20711a266fd581770afe",
+      "evidence/startup.png": "4ef198f656c9ce6ca445f6c327bbb62b3b1b3b3bbf7615a6d0621164a2541148",
+      "evidence/startup_draws.csv.gz": "ded7b8323f22ab90570f56c8a2c28b5149c5043693c278160d7809fdb452cc35",
+      "experiment.py": "d5a35b1a727985f58b1d08d6cbd61dc457cf88c1671b8a2ee6bd9897b1180881",
+      "figure.py": "8dc1bbc0c606395610593ecb8ee0b4d161b0f7d7f68c645169b449b02ea98153",
+      "renewal.py": "f222c2d77d6a2b16fc87d710d07cc2dcc402f3f53568f2a5924f1ba825dc1153",
+      "stages/v0.py": "eee5fcc18efc306981fd019764bf0b007a2f2397695a269278e37b0f4b4c3dbd",
+      "stages/v0_output.txt": "4db3ce9561ec48013075b76d92ef42dde907b0b83b9e6b1776220d90d8b5effd",
+      "stages/v1_run.txt": "737069315b381ac5a84ebf1fdeaf9b9c828b761fc72661da9965774ffb28542e",
+      "stages/v1_sha256.txt": "e01547b8bdbae74a98af698fd4d42cdf3ebe744a996a5effb29775fb0b15a290",
+      "stages/v1_tests.txt": "e4f26155ff6499861365a6090c3b96545495b25b218a8aef7596231212412518",
+      "stages/v3_protocol.md": "b4503d06325961c0904e45a0ffdbb8868375a3518bf38d3f6749a611027f7439",
+      "stages/v3_run.txt": "34f7eac4737c8d1056bfbc8e11cd370105889fdfd87d9e44fbeaaeceacec4ea1",
+      "stages/v3_sha256.txt": "63ca16e0485352603e156fa5f8908b065948563f4c59b75dbdf735c0555a42fa",
+      "stages/v3_tests.txt": "1273ecd3e0342cfa95aff57f14353e758ae10ce973bf15a1d7ef59bc1f3d8316",
+      "startup.py": "9f745c39514813008a91cdd156438de648a183fb2a2c02be7af567260b03e5fd",
+      "test_renewal.py": "aee88cfd3ac2c3071ac55c6b4e96e251f52e0cc2d8ed72437416cec1d7432c26",
+      "test_startup.py": "d87f3e6e721eb6a63c00f7e5d0c979edc9e3bc3eaabeeae8b316e97a87ed4396",
+      "uncertainty.py": "7701cd67aea1f3d2959049df3a9d832bfcda9c0621f8f63dc9f6956e0e5cfa3e"
+    }
+  },
+  "integrated_code": "e7df920af3f9c57a88b87d2d8b68592818f49e4a"
+}

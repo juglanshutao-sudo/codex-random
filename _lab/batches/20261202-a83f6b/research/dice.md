@@ -1,0 +1,33 @@
+# Dice Census · Which equal-mean dice cycles survive a change of rules?
+
+A game designer who offers three dice with equal expected scores may still give the second chooser a systematic advantage. We will find the largest guaranteed pairwise advantage around a three-die cycle, ask whether the answer changes when tied rolls are rerolled, and measure what happens after redistributing a pip between two faces of one die. The deliverable is an exact finite census, a verifiable example for each optimum and a proof of the counting check. No external dataset or stochastic fitting is required.
+
+## Verified research
+
+- Conrey, Gabbard, Grant, Liu and Morrison define a proper die as a sorted multiset of n integers from 1 through n, summing to n(n+1)/2. They report 32 six-sided dice, 4,960 unordered distinct triples, 577 cycles, 1,756 acyclic triples with all three comparisons decided and 2,627 triples containing an undecided comparison. These unordered counts form our reproduction baseline. Their table also gives die counts for other n and the paper reports 19,929 cycles for n=7. [Intransitive Dice, pp. 2–5](https://arxiv.org/pdf/1311.6511)
+- Schaefer and Schweig use three disjoint label sets partitioning 1 through 3n and define balance by equal cyclic win probabilities. Their explicit A=(1,5,9), B=(3,4,8), C=(2,6,7) has three 5/9 wins. It supplies a tie-free, hand-checkable score fixture outside our main domain. [Balanced Non-Transitive Dice, example 2.3](https://arxiv.org/pdf/1602.00969)
+- Sah and Sawhney prove an asymptotic cycle probability of 1/4 in the multiset model. Our finite, without-replacement scores and marginal robustness concern a different scale and sampling convention. We make no extrapolation to the limit. [The intransitive dice kernel](https://arxiv.org/abs/2302.11293)
+
+## Frozen study
+
+Enumerate n=4,5,6,7. Each die has n equally likely faces, labels 1…n with repetitions and face sum n(n+1)/2. Give every sorted face multiset equal weight. Take three *distinct* dice without replacement and count each unordered triple once. A cycle witness records the orientation A→B→C→A and starts with the lexicographically smallest die. Reflection of labels i→n+1−i stays in the census and reverses every edge. Cases with no cycle use zero counts and a null maximum.
+
+For each ordered die pair, count exactly W face-pair wins, L losses and T tied rolls among n² pairs. Declare an edge if the relevant score exceeds 1/2 strictly. Compare three rules:
+
+1. Split a tied roll evenly, giving score (2W+T)/(2n²).
+2. Reroll ties, giving score W/(W+L). The all-ties diagonal of a constant die is undefined under this rule and gives no edge.
+3. Require an outright win in one roll, giving score W/n². Both directions can fail the majority test.
+
+For the first two rules, majority is equivalent to W>L whenever W+L>0. Thus their edge sets agree exactly, although their bottleneck scores and maximizers can differ. The third rule may erase edges. For each rule enumerate all directed cycles, maximize the minimum of the three edge scores, retain every tied optimizer and provide a lexicographically canonical witness. Count triads as cyclic, transitive with all edges decided, or incomplete. Report all counts over C(d,3) and the cycle proportion conditional on three decided edges. Characterize each champion by its face tuples, edge W/L/T, equal-edge status and robustness. Use rational arithmetic or integer cross-products for all equality and ordering.
+
+For each optimizer and each distinct replacement formed by increasing one face of one die by 1 and decreasing a different face on the same die by 1, remain within the label bounds, sort and deduplicate. Exclude a replacement equal to the original multiset. Treat a replacement that becomes identical to a second die as a broken orientation. Count the fraction of unique (die slot, replacement) choices preserving the original cycle under its original rule. For the primary n=6 split optimum, compare this with the pooled survival of all cycles, weighting each cycle equally by its own surviving fraction. Report smallest, largest and median optimizer survival where optimizers tie.
+
+**H1.** For n=6 the split and reroll maximizing sets differ. Record exact set cardinalities, their intersection and a witness to the symmetric difference when nonempty. **H2.** For n=6 every split-rule optimizer retains its original cycle under at least three quarters of allowable replacements. Compute the worst optimizer survival and an example of a breaking edit when one exists. Either prediction can fail. Other sizes and the outright-win rule are prespecified sensitivity studies. No confidence intervals are needed for a full enumeration. Uncertainty concerns scope across alternative label ranges, face probabilities and edit distributions.
+
+## Independent verification and outputs
+
+Generate sorted dice and independently confirm their counts as coefficients of y^n x^(n(n+1)/2) in the product over face labels j of 1/(1−y x^j). Each choice of multiplicity for label j contributes its face count and pip total once. Verify all histogram-prefix W/L/T entries by comparing the n² face pairs directly. Require W+L+T=n², W(A,B)=L(B,A), T(A,B)=T(B,A), and valid behavior on all-equal and reflected dice. Test the published tie-free 5/9 fixture and the published six-sided unordered counts. Distinguish tied rolls T from an undecided matchup W=L.
+
+Primary triangle counting uses ascending lexicographic vertex triples and inspects both cyclic orientations. An independent graph count uses the adjacency matrix M with zero diagonal and the integer identity trace(M³)/3. A length-three closed walk visits three distinct vertices, and a directed triangle contributes one walk from each of its three starting vertices. At most one orientation survives for a given triple because both directions cannot be strict majorities. For each rule verify equality of the two cycle counts. For each reported maximum q also apply this count on the threshold graphs with score ≥q and score >q (intersected with the rule’s strict-majority graph). The first graph returns exactly the optimizer count and the second returns zero. Fail the result if any certificate disagrees.
+
+Preserve the command, machine-readable pair counts, all optimal dice triples, score histogram, perturbation counts and exact-rational witness table beside the report. Resource envelope is deterministic CPU-only Python, n≤7, with at most 94 eligible dice and 134,044 unordered triples at the largest size. The exact census is useful even if the optimizer hypotheses fail because it shows which rule and edits actually change an equal-mean game.

@@ -1,0 +1,18 @@
+Code commit e0d80bba6327d454ea147bb792d8a2dd10e9f70b
+Project collision-counter--1cb6--p03
+Fresh git archive, Linux x86_64
+$ python -B -m unittest -v
+test_audit_detects_edited_estimate (test_study.EvidenceTests.test_audit_detects_edited_estimate) ... ok
+test_collision_witness_partial_update (test_study.EvidenceTests.test_collision_witness_partial_update) ... ok
+test_all_collide (test_study.SketchTests.test_all_collide) ... ok
+test_multiset_unchanged (test_study.SketchTests.test_multiset_unchanged) ... ok
+test_no_collision_single_row (test_study.SketchTests.test_no_collision_single_row) ... ok
+test_pointwise_bounds_at_every_prefix (test_study.SketchTests.test_pointwise_bounds_at_every_prefix) ... ok
+test_ties_raise_all_minima (test_study.SketchTests.test_ties_raise_all_minima) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.364s
+
+OK
+
+Exit code 0

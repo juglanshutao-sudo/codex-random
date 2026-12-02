@@ -1,0 +1,25 @@
+{
+  "source_sha256": "566ade46491aee5f3d872889c5e5be78e17e80fe06ab25bb468341ac4b32fb36",
+  "locale": "fr",
+  "keys": 401,
+  "self_comparison": {
+    "added": 0,
+    "removed": 0,
+    "introduced": 0,
+    "fixed": 0,
+    "inherited": 1,
+    "blocking": 0
+  },
+  "mutation": "insert fuzzy flag before active msgid None in a temporary copy",
+  "baseline_translated": 400,
+  "candidate_translated": 399,
+  "mutation_counts": {
+    "added": 0,
+    "removed": 0,
+    "introduced": 1,
+    "fixed": 0,
+    "inherited": 1,
+    "blocking": 1
+  },
+  "mutation_exit": 1
+}

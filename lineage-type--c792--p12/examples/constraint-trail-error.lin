@@ -1,0 +1,5 @@
+# Both calls pass through 'g' to a shared outer parameter 'f'.
+fun f ->
+  let g = fun y -> (f y, y) in
+  (g true,
+   g 2)

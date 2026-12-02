@@ -1,0 +1,45 @@
+FFFFF
+======================================================================
+FAIL: test_cli_errors_and_stdin (test_lineage.InferenceTests.test_cli_errors_and_stdin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/lineage-type--c792--p12/tests/test_lineage.py", line 20, in setUp
+    self.assertIsNotNone(lineage, "inference module is missing")
+AssertionError: unexpectedly None : inference module is missing
+
+======================================================================
+FAIL: test_finite_model_shared_or_fresh (test_lineage.InferenceTests.test_finite_model_shared_or_fresh)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/lineage-type--c792--p12/tests/test_lineage.py", line 20, in setUp
+    self.assertIsNotNone(lineage, "inference module is missing")
+AssertionError: unexpectedly None : inference module is missing
+
+======================================================================
+FAIL: test_generated_ground_types_and_alpha_renaming (test_lineage.InferenceTests.test_generated_ground_types_and_alpha_renaming)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/lineage-type--c792--p12/tests/test_lineage.py", line 20, in setUp
+    self.assertIsNotNone(lineage, "inference module is missing")
+AssertionError: unexpectedly None : inference module is missing
+
+======================================================================
+FAIL: test_principal_types (test_lineage.InferenceTests.test_principal_types)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/lineage-type--c792--p12/tests/test_lineage.py", line 20, in setUp
+    self.assertIsNotNone(lineage, "inference module is missing")
+AssertionError: unexpectedly None : inference module is missing
+
+======================================================================
+FAIL: test_rejection_spans (test_lineage.InferenceTests.test_rejection_spans)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/lineage-type--c792--p12/tests/test_lineage.py", line 20, in setUp
+    self.assertIsNotNone(lineage, "inference module is missing")
+AssertionError: unexpectedly None : inference module is missing
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=5)

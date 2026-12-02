@@ -1,0 +1,171 @@
+{
+  "source_commit": "db33251299277db077d5327ca31cea7484b6529a",
+  "entries": [
+    {
+      "slot": "P01",
+      "command": "python -B sumledger.py inspect nested",
+      "evidence": {
+        "exit": 0,
+        "stdout_bytes": 1893,
+        "stderr_bytes": 0,
+        "new_files": []
+      }
+    },
+    {
+      "slot": "P02",
+      "command": "python -B calibridge.py run --out results",
+      "evidence": {
+        "exit": 0,
+        "stdout_bytes": 706,
+        "stderr_bytes": 0,
+        "new_files": [
+          "results/contrasts.csv",
+          "results/design.json",
+          "results/groups.csv",
+          "results/trials.csv"
+        ]
+      }
+    },
+    {
+      "slot": "P03",
+      "command": "python -B fillfront.py demo",
+      "evidence": {
+        "exit": 0,
+        "stdout_bytes": 394,
+        "stderr_bytes": 0,
+        "new_files": []
+      }
+    },
+    {
+      "slot": "P04",
+      "command": "python -B tickcarry.py study",
+      "evidence": {
+        "exit": 0,
+        "stdout_bytes": 25243,
+        "stderr_bytes": 0,
+        "new_files": []
+      }
+    },
+    {
+      "slot": "P05",
+      "command": "python -B cuepair.py align examples/en.srt examples/zh.srt -o porch.json",
+      "evidence": {
+        "exit": 0,
+        "stdout_bytes": 41,
+        "stderr_bytes": 0,
+        "new_files": [
+          "porch.json"
+        ]
+      }
+    },
+    {
+      "slot": "P06",
+      "command": "python -B servicefold.py audit examples/hairpin fold",
+      "evidence": {
+        "exit": 0,
+        "stdout_bytes": 480,
+        "stderr_bytes": 0,
+        "new_files": []
+      }
+    },
+    {
+      "slot": "P07",
+      "command": "python -B hduatlas.py cutout samples/kplr008644288-2009131105131_llc.fits APERTURE 4 3 7 5",
+      "evidence": {
+        "exit": 0,
+        "stdout_bytes": 204,
+        "stderr_bytes": 0,
+        "new_files": []
+      }
+    },
+    {
+      "slot": "P08",
+      "command": "python -B brickbill.py examples/10030-1.mpd --catalog examples/10030-parts.txt --trace 4274.dat --trace-limit 3",
+      "evidence": {
+        "exit": 0,
+        "stdout_bytes": 39528,
+        "stderr_bytes": 0,
+        "new_files": []
+      }
+    },
+    {
+      "slot": "P09",
+      "command": "python -m http.server 3039 --bind 127.0.0.1",
+      "evidence": {
+        "http": 200,
+        "index_bytes": 3231,
+        "index_sha256": "bbc8eb16b0c6eb6bac4422edf3b0013be2a567fc81e4d657388309feb7d0b4da"
+      }
+    },
+    {
+      "slot": "P10",
+      "command": "python -m http.server 3040 --bind 127.0.0.1",
+      "evidence": {
+        "http": 200,
+        "index_bytes": 4823,
+        "index_sha256": "0be91c87558292345249115eef8ad0e0280cf15b7e2bfb9be9292b05a963c745"
+      }
+    },
+    {
+      "slot": "P11",
+      "command": "python -B fretwalk.py examples/frere-jacques.mel --routes 1",
+      "evidence": {
+        "exit": 0,
+        "stdout_bytes": 2159,
+        "stderr_bytes": 0,
+        "new_files": []
+      }
+    },
+    {
+      "slot": "P12",
+      "command": "python -B replygrove.py examples/field-notes.mbox",
+      "evidence": {
+        "exit": 0,
+        "stdout_bytes": 666,
+        "stderr_bytes": 0,
+        "new_files": []
+      }
+    },
+    {
+      "slot": "P13",
+      "command": "python -B desk.py new creek.sqlite examples/records.csv bank",
+      "evidence": {
+        "exit": 0,
+        "stdout_bytes": 82,
+        "stderr_bytes": 0,
+        "new_files": [
+          "creek.sqlite"
+        ]
+      }
+    },
+    {
+      "slot": "P14",
+      "command": "python -B wavecue.py info examples/flute-g6.wav",
+      "evidence": {
+        "exit": 0,
+        "stdout_bytes": 55,
+        "stderr_bytes": 0,
+        "new_files": []
+      }
+    },
+    {
+      "slot": "P15",
+      "command": "python -m http.server 3045 --bind 127.0.0.1",
+      "evidence": {
+        "http": 200,
+        "index_bytes": 2025,
+        "index_sha256": "6cf5352a35fe03c08baec84f984f1ebe8533872627dfa22de00a7b20222fa934"
+      }
+    },
+    {
+      "slot": "P16",
+      "command": "python -B finiteglass.py minimize examples/json-number.json",
+      "evidence": {
+        "exit": 0,
+        "stdout_bytes": 3851,
+        "stderr_bytes": 0,
+        "new_files": []
+      }
+    }
+  ]
+}

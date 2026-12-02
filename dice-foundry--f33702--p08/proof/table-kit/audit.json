@@ -1,0 +1,196 @@
+{
+  "target_met": true,
+  "matrix": [
+    {
+      "left": "Ember",
+      "right": "Ember",
+      "wins": 13,
+      "ties": 10,
+      "losses": 13,
+      "raw_win": "13/36",
+      "decisive_win": "1/2",
+      "required": false,
+      "advantage": false
+    },
+    {
+      "left": "Ember",
+      "right": "Tide",
+      "wins": 20,
+      "ties": 0,
+      "losses": 16,
+      "raw_win": "5/9",
+      "decisive_win": "5/9",
+      "required": true,
+      "advantage": true
+    },
+    {
+      "left": "Ember",
+      "right": "Moss",
+      "wins": 15,
+      "ties": 2,
+      "losses": 19,
+      "raw_win": "5/12",
+      "decisive_win": "15/34",
+      "required": false,
+      "advantage": false
+    },
+    {
+      "left": "Tide",
+      "right": "Ember",
+      "wins": 16,
+      "ties": 0,
+      "losses": 20,
+      "raw_win": "4/9",
+      "decisive_win": "4/9",
+      "required": false,
+      "advantage": false
+    },
+    {
+      "left": "Tide",
+      "right": "Tide",
+      "wins": 12,
+      "ties": 12,
+      "losses": 12,
+      "raw_win": "1/3",
+      "decisive_win": "1/2",
+      "required": false,
+      "advantage": false
+    },
+    {
+      "left": "Tide",
+      "right": "Moss",
+      "wins": 20,
+      "ties": 0,
+      "losses": 16,
+      "raw_win": "5/9",
+      "decisive_win": "5/9",
+      "required": true,
+      "advantage": true
+    },
+    {
+      "left": "Moss",
+      "right": "Ember",
+      "wins": 19,
+      "ties": 2,
+      "losses": 15,
+      "raw_win": "19/36",
+      "decisive_win": "19/34",
+      "required": true,
+      "advantage": true
+    },
+    {
+      "left": "Moss",
+      "right": "Tide",
+      "wins": 16,
+      "ties": 0,
+      "losses": 20,
+      "raw_win": "4/9",
+      "decisive_win": "4/9",
+      "required": false,
+      "advantage": false
+    },
+    {
+      "left": "Moss",
+      "right": "Moss",
+      "wins": 13,
+      "ties": 10,
+      "losses": 13,
+      "raw_win": "13/36",
+      "decisive_win": "1/2",
+      "required": false,
+      "advantage": false
+    }
+  ],
+  "inventory": [
+    {
+      "label": 1,
+      "available": 2,
+      "allocated": 2,
+      "by_die": {
+        "Ember": 2,
+        "Tide": 0,
+        "Moss": 0
+      }
+    },
+    {
+      "label": 2,
+      "available": 2,
+      "allocated": 2,
+      "by_die": {
+        "Ember": 0,
+        "Tide": 2,
+        "Moss": 0
+      }
+    },
+    {
+      "label": 3,
+      "available": 2,
+      "allocated": 2,
+      "by_die": {
+        "Ember": 1,
+        "Tide": 0,
+        "Moss": 1
+      }
+    },
+    {
+      "label": 4,
+      "available": 2,
+      "allocated": 2,
+      "by_die": {
+        "Ember": 0,
+        "Tide": 0,
+        "Moss": 2
+      }
+    },
+    {
+      "label": 5,
+      "available": 2,
+      "allocated": 2,
+      "by_die": {
+        "Ember": 0,
+        "Tide": 0,
+        "Moss": 2
+      }
+    },
+    {
+      "label": 6,
+      "available": 2,
+      "allocated": 2,
+      "by_die": {
+        "Ember": 0,
+        "Tide": 2,
+        "Moss": 0
+      }
+    },
+    {
+      "label": 7,
+      "available": 2,
+      "allocated": 2,
+      "by_die": {
+        "Ember": 0,
+        "Tide": 2,
+        "Moss": 0
+      }
+    },
+    {
+      "label": 8,
+      "available": 2,
+      "allocated": 2,
+      "by_die": {
+        "Ember": 2,
+        "Tide": 0,
+        "Moss": 0
+      }
+    },
+    {
+      "label": 9,
+      "available": 2,
+      "allocated": 2,
+      "by_die": {
+        "Ember": 1,
+        "Tide": 0,
+        "Moss": 1
+      }
+    }
+  ]
+}

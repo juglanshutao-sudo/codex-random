@@ -1,0 +1,12 @@
+Game 1 · ? — ? · Recorded mover time and one missing move
+TimeControl 60+2 | fischer | opening base | seconds
+  MOVE  SAN       CLOCK      EMT  ELAPSED  BASIS     CLOCK EVIDENCE
+    1.  e4            ·        2        2  emt       aggregate #1
+  1...  e5            ·        ·        ·  unknown   missing_clock
+    2.  Nf3           ·        4        4  emt       aggregate #1
+  2...  Nc6           ·        ·        ·  unknown   missing_clock
+    3.  Bb5          51        ·        9  interval_residual  sole_unreported_move #1
+  #1 white plies [1,3,5]: 60 + 3 × 2 − 51 = 15 s (aggregate)
+     EMT 6 s; remaining 9 s for plies [5] (partial)
+Coverage: 0 clock / 2 reported / 1 interval residual / 2 unresolved · 0 issues
+

@@ -1,0 +1,25 @@
+{
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P10",
+  "slot": "P10",
+  "name": "Relay Hex",
+  "category": "B",
+  "purpose": "玩家在六角盘连接对边，权衡第一手交换",
+  "main_user_action": "落子、交换阵营、对弈并回放连接路径",
+  "core_mechanism": "无平局双边连接博弈，交换开局、路径搜索和计算机对手",
+  "inputs_outputs": "局面与走子 → 连边胜局及棋谱",
+  "path": "relay-hex--a83f6b--p10",
+  "owner": "/root/p10",
+  "exploratory": false,
+  "status": "V3 待独立复验",
+  "acceptance": "pending",
+  "registration_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
+  "claim_event": "446785c9-ef80-4df3-b74d-7a6014f5c621",
+  "versions": {
+    "v1": "6630a3784a2bc7a00fe222adbaa59ee96c768856"
+  },
+  "version": "ab995157690c1403b587d3f289f974c13ac896a2",
+  "demo": "evidence/desktop.png",
+  "source": "README.md",
+  "run": "打开 index.html"
+}

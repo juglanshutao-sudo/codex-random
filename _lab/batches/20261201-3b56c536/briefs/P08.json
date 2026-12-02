@@ -1,0 +1,76 @@
+{
+  "title": "Batch Balance",
+  "slug": "batch-balance",
+  "category": "C",
+  "audience": "Treasurers resolving a payout into constituent ledger entries",
+  "action": "Inspect alternative lump-sum-to-posting matches and export a reconciliation decision",
+  "mechanism": "Find globally exclusive subsets under currency and date constraints, distinguish forced allocations from ambiguity and disclose search bounds",
+  "io": "Bank sums and itemized postings → allocation witnesses, ambiguity and unresolved totals",
+  "difference": [
+    "Previous ledger projects reconstruct vintage datasets or mosaic inventory; no older pooled payment allocation tool."
+  ],
+  "project_id": "20261201-3b56c536-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "batch_id": "20261201-3b56c536",
+  "project_path": "projects/batch-balance--3b56c536--p08",
+  "card": {
+    "slug": "batch-balance",
+    "title": "Batch Balance",
+    "audience": "Bookkeepers and finance operations staff who compare bank deposits to signed postings exported by a ledger or payment processor.",
+    "purpose": "Find exact single- and multiple-posting explanations of statement lines, and flag competing assignments with witnesses before an operator records a reconciliation.",
+    "main_user_action": "Load two CSV exports, set currency precision/date window/group size, apply any known locks, and review unique matches, alternatives, and residuals.",
+    "core_mechanism": "Normalize signed fixed-point amounts and partition by account/currency/date eligibility. Enumerate bounded subset sums and construct connected conflict components using posting IDs. Solve an exact disjoint allocation maximizing matched statement count, reporting uniqueness across all optimal solutions by re-solving with an alternative forced. Emit two witnesses whenever an ambiguity exists and incomplete when search budgets run out.",
+    "inputs_outputs": "Bank/ledger CSV with stable ID, date, amount, account and currency, optional pinned matches → JSON and CSV containing statement-to-posting links, competing allocations, unused rows, date evidence, exact sums, and completeness status.",
+    "hard_parts": [
+      "Prevent the same posting from explaining two statement lines, preserve negative fees as signed values, and distinguish identical amounts on genuine separate postings.",
+      "Avoid exponential enumeration presenting a false unique answer. Bound group size and component search, track exhausted regions, and produce auditable ambiguity witnesses."
+    ],
+    "uncertainty": "A mathematically unique allocation within the supplied rows and bounds can still be an accounting coincidence. Data exports vary in amount sign, currency scale, reference quality, and settlement delays.",
+    "acceptance": "With bank A=100.00 and B=60.00 and ledger IDs x=60.00,y=40.00,z=100.00 (same currency/date), only the global full-cardinality solution A→z,B→x survives, though A alone also fits x+y. Add w=60.00 and verify ambiguity has two disjoint witness assignments. Separate a 100.50 + (−0.50) net deposit case. Row order must not alter canonical output. A capped search says incomplete, cross-account/currency pairs are ineligible, and locked conflicting IDs get a diagnostic.",
+    "conditions": "Single account/currency per match, fixed-point amounts with configured decimal scale, one-to-many signed postings, configurable date window and group limit. Output is a proposed reconciliation and does not post to accounts.",
+    "value": "Shows why a plausible greedy match would consume an item required elsewhere, helping a reviewer separate genuine ambiguity from missing deposits.",
+    "differentiation": "Documented enterprise and desktop matching solutions are strong incumbents. The proposed portable read-only tool supplies explicit competing whole-component allocations and budget-aware proof status for CSV exports; the registry's Vintage Ledger concerns provenance of revised economic statistics.",
+    "alternatives": [
+      "Greedy oldest/closest-date assignment. Easy to explain locally; the A/B fixture shows it can miss a complete reconciliation.",
+      "Use the accounting system's existing manual match picker. Effective inside that installation, but may require imports and manual combinatorial review."
+    ],
+    "evidence": [
+      {
+        "title": "GnuCash 5 manual, Importing Transactions from Files",
+        "url": "https://www.gnucash.org/docs/v5/C/gnucash-manual/trans-import.html",
+        "accessed_utc": "2026-12-01",
+        "observation": "The Match Picker presents multiple existing candidate transactions, confidence and a recommended row, and allows an operator to override it.",
+        "limitation": "Documents import-time candidate review, not the proposed global optimization."
+      },
+      {
+        "title": "Microsoft Dynamics 365 Finance, Set up bank reconciliation matching rules",
+        "url": "https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/set-up-bank-reconciliation-matching-rules",
+        "accessed_utc": "2026-12-01",
+        "observation": "The documented default selects the first matching bank document; a setting requires manual review when several match on amount.",
+        "limitation": "Specific Dynamics behavior, not evidence that every incumbent resolves ties this way."
+      },
+      {
+        "title": "Adyen, Batch-level reconciliation",
+        "url": "https://docs.adyen.com/reporting/settlement-reconciliation/batch-level/",
+        "accessed_utc": "2026-12-01",
+        "observation": "An actual settlement workflow compares batch information with the bank statement, calculates net payments/fees and checks separate acquirers or unsettled weekend transactions when numbers differ.",
+        "limitation": "Reference-rich merchant settlements may usually be reconciled by direct ID and should use those links when present."
+      },
+      {
+        "title": "Microsoft Business Central, Match Bank Rec. Lines",
+        "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/codeunit/microsoft.bank.reconciliation.match-bank-rec.-lines",
+        "accessed_utc": "2026-12-01",
+        "observation": "Its application API documents one-to-many/many-to-one relationships and date/amount/text criteria, confirming this is a shipping workflow.",
+        "limitation": "It is an API description and does not characterize the provider's global search strategy."
+      },
+      {
+        "title": "hledger, Import command",
+        "url": "https://github.com/hledgerorg/hledger/blob/main/hledger/Hledger/Cli/Commands/Import.md",
+        "accessed_utc": "2026-12-01",
+        "observation": "The importer documents overlapping bank CSV exports, import state, manual fixups and post-import balance reconciliation.",
+        "limitation": "Overlap detection is an upstream concern; actual IDs and provenance need a declared input contract."
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "original_rows": {
+    "main": 11187,
+    "repeat": 400
+  },
+  "depth_range_ft": [
+    "2970.5000",
+    "8563.5000"
+  ],
+  "overlap_depths": 400,
+  "union_depths": 11187,
+  "cells_checked": 33561,
+  "candidate_statuses_checked": 67122,
+  "events": {
+    "conflict": 786,
+    "fallback": 10709,
+    "no_source": 11265
+  },
+  "winner_counts": {
+    "caliper/main": 10709,
+    "caliper/repeat": 400,
+    "gamma/main": 11187
+  },
+  "grid": {
+    "depth_unit": "M",
+    "grid": {
+      "origin": "0",
+      "step": "0.1524",
+      "tolerance": "0.0001"
+    },
+    "mergeable": true,
+    "sources": {
+      "main": {
+        "file": "main.las",
+        "sha256": "fdcab17aabd4a978a8405bac9db01c00b51921d40cda043b7f7928896ba10a7a",
+        "rows": 11187,
+        "max_abs_nearest_shift": "0",
+        "states": {
+          "exact": 11187
+        }
+      },
+      "repeat": {
+        "file": "repeat.las",
+        "sha256": "24843cb1ceae8fac6ebfb8fba4bc6727a69cb8f65237604e9c64b378059a13af",
+        "rows": 400,
+        "max_abs_nearest_shift": "0",
+        "states": {
+          "exact": 400
+        }
+      }
+    }
+  },
+  "report_sha256": {
+    "result/depth.csv": "b9a1a7a22fa727951ab6b56c8c8ef027fb7c743b2b8c60679f6910018ea9f593",
+    "result/issues.csv": "87ae68ffcbf085616649d5fc25b19d37876df33bb504153700c443a97c49827f",
+    "result/manifest.json": "76418a29901fc5633935753a27add8bb9066eb5dca83c136c53ace6efc0737b2",
+    "result/sources.csv": "25c01004a8cc3e309195177d796cc9923df276f2e25d7e1c8a486d5684898f77",
+    "diagnosis/grid.csv": "0ba0d360a96261ca26443c4d7072e64d9a6f2b0e7375a23c7a86dbc3d1867ee8",
+    "diagnosis/summary.json": "d3d505a2d97a01c9cb6f9e4e40d5e0b56c450ad44763cd17f3c65091fa4cdfc0"
+  }
+}

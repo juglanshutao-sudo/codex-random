@@ -1,0 +1,31 @@
+{
+  "accepted": true,
+  "output": "-.- .- -.",
+  "state": "p3",
+  "consumed": 2,
+  "reason": null,
+  "trace": [
+    {
+      "kind": "step",
+      "index": 0,
+      "state": "p0",
+      "input": "か",
+      "emit": "-.- .-",
+      "target": "p1"
+    },
+    {
+      "kind": "step",
+      "index": 1,
+      "state": "p1",
+      "input": "ん",
+      "emit": "",
+      "target": "p3"
+    },
+    {
+      "kind": "final",
+      "index": 2,
+      "state": "p3",
+      "emit": " -."
+    }
+  ]
+}

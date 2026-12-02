@@ -1,0 +1,35 @@
+{
+  "batch_id": "20261202-a9f31e",
+  "project_id": "20261202-a9f31e-P05",
+  "slot": "P05",
+  "project_path": "mono-fold--a9f31e--p05",
+  "category": "C",
+  "purpose": "播客后期编辑：检查立体声节目折叠到单声道后哪些片段丢失人声或音效",
+  "main_user_action": "检查立体声节目折叠到单声道后哪些片段丢失人声或音效",
+  "core_mechanism": "分窗 Mid/Side 能量、声道相关性及导出同一时间范围的单声道试听",
+  "inputs_outputs": "双声道 PCM WAV→定位报告、试听 WAV",
+  "claim_event_id": "20261202-a9f31e-P05-1",
+  "claim_sequence": 197,
+  "title": "单声道折叠检查 · Mono Fold",
+  "owner_task": "/root/p05",
+  "status": "完成",
+  "version": "V3",
+  "coordination_commit": "c2774e3c3628ae9d1398e23b61cb61213a52bbd9",
+  "v1_commit": "556bbff59d627d9f84ebd610786de345ca8091df",
+  "research": false,
+  "demand": true,
+  "release_candidate": "cd6ebfc06441634647fd82ef71e8cb600fdc4420",
+  "run": "python monofold.py scan examples/session.wav -o review.json",
+  "demo": "examples/audition.wav",
+  "iteration_record": "evidence/iterations.md",
+  "review": "docs/review.md",
+  "review_tasks": [
+    "/root/p06"
+  ],
+  "verified_files": {
+    "monofold.py": "ebdd3cdc1dfb9148d62049f04aee9d6e8121236154cc29ee14b4f6ee9c57443a",
+    "examples/audition.wav": "42e0db3f903aba876383ffd8375961e1749001dbbd8cae9f43cd1e7117537fa9",
+    "evidence/masked-band.json": "849db9d062a1f9b03f92e1e9006fed6b0d06d733861df3cece9235c7676236fc"
+  },
+  "demand_evidence": "evidence/proposal.md"
+}

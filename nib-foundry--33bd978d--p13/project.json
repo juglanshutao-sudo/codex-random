@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P13",
+  "slot": "P13",
+  "title": "宽尖字样铸坊",
+  "name": "宽尖字样铸坊",
+  "version": "V3+",
+  "category": "D",
+  "project_path": "nib-foundry--33bd978d--p13",
+  "owner": "/root/p13",
+  "status": "研发与独立审查通过",
+  "purpose": "书写者把中心线制成可缩放宽尖笔字样",
+  "main_user_action": "编排笔画轨迹、调整笔尖角度和端点、导出",
+  "core_mechanism": "沿折线扫掠扁笔尖并合成封闭墨迹轮廓",
+  "inputs_outputs": "带宽度/角度的笔画 → 透明矢量字样、校样",
+  "research": false,
+  "demand_evidenced": false,
+  "claim_sequence": 93,
+  "code_revision": "338c0153ee540621e9228132d028de871cdc8a24",
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "run": "README.md",
+  "review": "reviews/README.md",
+  "demo": "evidence/press-proof.png",
+  "stage_log": "evidence/development.md",
+  "result": "笔画可编辑、保存、重开和导出。4 倍渲染墨迹面积与模型相差 0.003%，裁边笔印保留 12 平方单位。",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p16",
+      "role": "截图盲审、几何边界与手机节点编辑",
+      "path": "reviews/P13-p16.md"
+    }
+  ],
+  "verified_artifacts": {
+    "examples/folio.svg": "1326cc35f785031b5789d7370dc66b499ee432a9e3aa36418ba4d969f8b26883",
+    "examples/press-proof.svg": "8867040b08fa296cedeb98475c5d763731f98172d387936d3bf155e1b490fced",
+    "evidence/press-proof.png": "d2ae490bb65aa1741b8baab5e273fc0b92dc0dece9f4a192d115f850e7ec9669",
+    "evidence/node-inspector.png": "bac1087a608077f262ab38821d5db7d0e6c006b69b051464898bec8bf02ad51f"
+  }
+}

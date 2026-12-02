@@ -1,0 +1,5 @@
+let inlet = degF(65)
+let outlet = degF(105)
+show inlet -> [degC]
+let rise = outlet + inlet
+show rise -> [dF]

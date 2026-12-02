@@ -1,0 +1,30 @@
+{
+  "project_id": "20261201-88bbedb1-P11",
+  "batch_id": "20261201-88bbedb1",
+  "slot": "P11",
+  "title": "Pleat Score",
+  "owner": "/root/p11",
+  "category": "D",
+  "purpose": "手风琴修谱者编写可奏风箱练习",
+  "main_user_action": "手风琴修谱者编写可奏风箱练习；旋律与按钮布局→推拉指法和无解定位",
+  "core_mechanism": "优化双向异音琴的推拉和钮位序列，受可用气量、换向和指距约束，输出分段练习谱",
+  "inputs_outputs": "旋律与按钮布局→推拉指法和无解定位",
+  "project_path": "projects/pleat-score--88bb--p11",
+  "technical_form": "Python 3 标准库 CLI / 乐谱动态规划 / 标准 MIDI",
+  "keywords": [
+    "双向异音手风琴",
+    "风箱",
+    "指法",
+    "练习谱",
+    "MIDI"
+  ],
+  "version": "V3",
+  "status": "研发及独立复验通过",
+  "run": "README.md",
+  "demo": "evidence/quay-waltz.txt",
+  "review": "docs/review.md",
+  "evidence": "evidence/v3.txt",
+  "research": false,
+  "demand_driven": true,
+  "demand_evidence": "docs/sources.md"
+}

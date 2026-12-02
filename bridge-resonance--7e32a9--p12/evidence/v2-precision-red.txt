@@ -1,0 +1,12 @@
+127.0.0.1 - - [02/Dec/2026 03:51:35] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:51:35] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:51:35] "GET /model.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:51:35] "GET /style.css HTTP/1.1" 200 -
+Chromium 156.0.8078.79
+Traceback (most recent call last):
+  File "/workspace/work/lab-1202-7e32a9/bridge-resonance--7e32a9--p12/browser_test.py", line 101, in <module>
+    run(browser, 1440, 1000, "desktop.png")
+  File "/workspace/work/lab-1202-7e32a9/bridge-resonance--7e32a9--p12/browser_test.py", line 79, in run
+    assert page.locator("#coupling").input_value() == '0.2201'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

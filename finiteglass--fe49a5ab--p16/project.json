@@ -1,0 +1,47 @@
+{
+  "batch_id": "20261201-fe49a5ab",
+  "project_id": "20261201-fe49a5ab-P16",
+  "slot": "P16",
+  "name": "Finiteglass",
+  "path": "finiteglass--fe49a5ab--p16",
+  "category": "G",
+  "owner": "/root/p16",
+  "purpose": "为词法表和协议识别器检验全部输入上的行为一致性",
+  "operations": [
+    "压缩状态表并追溯原态",
+    "定位最短分歧",
+    "逐符号重放双侧轨迹"
+  ],
+  "mechanism": "可达状态划分最小化与乘积自动机 BFS，支持部分转移和不同字母表",
+  "form": "Python 标准库 CLI",
+  "keywords": [
+    "DFA",
+    "minimization",
+    "equivalence",
+    "lexer",
+    "counterexample"
+  ],
+  "status": "独立复验通过",
+  "version": "V3",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/difference.json",
+    "evidence/minimal.json",
+    "evidence/equivalent.json",
+    "evidence/tests-v1.txt",
+    "evidence/tests-v2.txt",
+    "evidence/chain-timing.csv",
+    "evidence/tests-v3.txt"
+  ],
+  "core_mechanism": "可达状态划分最小化及乘积自动机 BFS 生成最短区分词，支持部分转移",
+  "user_action": "语言工具开发者压缩有限自动机并找出两个识别器何时分歧",
+  "summary": "两个识别器行为不同，就返回可回放的最短反例；RFC 8259 样例为 00。",
+  "run": "python -B finiteglass.py minimize examples/json-number.json",
+  "demo": "evidence/difference.json",
+  "review": "REVIEW.md",
+  "reviewed_code_commit": "734104a6ed7b8007763af4a0a680b307729577e8",
+  "verification_command": "python -B -m unittest discover -s tests -q",
+  "exploratory": false,
+  "documented_demand_quota": false,
+  "batch_report": "../_lab/batches/20261201-fe49a5ab/report.md"
+}

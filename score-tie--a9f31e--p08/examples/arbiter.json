@@ -1,0 +1,16 @@
+{
+  "rounds": 3,
+  "players": ["A", "B", "C", "D", "E", "F"],
+  "games": [
+    {"round": 1, "white": "A", "black": "B", "result": "1-0"},
+    {"round": 1, "white": "C", "black": "D", "result": "1/2-1/2"},
+    {"round": 1, "white": "E", "black": "F", "result": "1/2-1/2"},
+    {"round": 2, "white": "A", "black": "C", "result": "+-"},
+    {"round": 2, "white": "B", "black": "E", "result": "1-0"},
+    {"round": 2, "white": "D", "black": "F", "result": "0-1"},
+    {"round": 3, "white": "A", "black": "", "result": "PAB"},
+    {"round": 3, "white": "C", "black": "", "result": "ZPB"},
+    {"round": 3, "white": "B", "black": "D", "result": "1/2-1/2"},
+    {"round": 3, "white": "F", "black": "E", "result": "+-"}
+  ]
+}

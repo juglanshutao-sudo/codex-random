@@ -1,0 +1,50 @@
+{
+  "part": "P1",
+  "written_measures": 8,
+  "performed_measures": 13,
+  "first_side": "right",
+  "minimum_seconds": 4.0,
+  "tempo": "score",
+  "bpm_override": null,
+  "layout": "explicit",
+  "page_starts": [
+    "1",
+    "2",
+    "5",
+    "8"
+  ],
+  "warnings": [],
+  "turns": [
+    {
+      "visit": 2,
+      "from": "1",
+      "to": "2",
+      "from_page": 1,
+      "to_page": 2,
+      "direction": "forward",
+      "leaves": 1,
+      "boundary_seconds": 4.0,
+      "before_seconds": 4.0,
+      "after_seconds": 0.0,
+      "seconds": 4.0,
+      "shared_turns": 1,
+      "result": "window"
+    },
+    {
+      "visit": 13,
+      "from": "7",
+      "to": "8",
+      "from_page": 3,
+      "to_page": 4,
+      "direction": "forward",
+      "leaves": 1,
+      "boundary_seconds": 48.0,
+      "before_seconds": 4.0,
+      "after_seconds": 0.0,
+      "seconds": 4.0,
+      "shared_turns": 1,
+      "result": "window"
+    }
+  ],
+  "suggestions": []
+}

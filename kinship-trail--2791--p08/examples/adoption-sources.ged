@@ -1,0 +1,47 @@
+0 HEAD
+1 GEDC
+2 VERS 7.0
+0 @C@ INDI
+1 NAME An /Lu/
+1 FAMC @F1@
+1 FAMC @F2@
+1 ADOP
+2 FAMC @F1@
+3 ADOP WIFE
+2 SOUR @S1@
+3 PAGE 5
+1 ADOP
+2 FAMC @F2@
+3 ADOP HUSB
+2 SOUR @S2@
+3 PAGE 8
+2 SOUR @BAD@
+3 PAGE 9
+1 ADOP
+2 FAMC @F2@
+3 ADOP WIFE
+2 SOUR @S3@
+3 PAGE 12
+0 @A@ INDI
+1 FAMS @F1@
+0 @B@ INDI
+1 FAMS @F1@
+0 @D@ INDI
+1 FAMS @F2@
+0 @E@ INDI
+1 FAMS @F2@
+0 @F1@ FAM
+1 HUSB @A@
+1 WIFE @B@
+1 CHIL @C@
+0 @F2@ FAM
+1 HUSB @D@
+1 WIFE @E@
+1 CHIL @C@
+0 @S1@ SOUR
+1 TITL District One register
+0 @S2@ SOUR
+1 TITL Regional adoption index
+0 @S3@ SOUR
+1 TITL Court register
+0 TRLR

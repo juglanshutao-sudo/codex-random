@@ -1,0 +1,29 @@
+{
+  "slot": "P16",
+  "source_commit": "cda51f5d0412f823aa5ac546688cecc9ced0246b",
+  "source_tree": "74b33ffe1673aa9b28331e73b8e6ec44bb512014",
+  "commands": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-q"
+    ],
+    [
+      "python",
+      "-B",
+      "reproduce.py"
+    ],
+    [
+      "python",
+      "-B",
+      "calibration_study.py"
+    ]
+  ],
+  "exit_code": 0,
+  "output_sha256": "f01d092d4a012aef11f0486ffccc8b14938422d54f439ff61fd244bd261ac1a9"
+}

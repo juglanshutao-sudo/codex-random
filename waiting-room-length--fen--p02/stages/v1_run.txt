@@ -1,0 +1,10 @@
+constant     W= 16  mean full    2.517  observed    2.366  exact shortfall   6.25%  observed shortfall   5.36%
+constant     W= 64  mean full    2.490  observed    2.448  exact shortfall   1.56%  observed shortfall   2.08%
+constant     W=256  mean full    2.514  observed    2.502  exact shortfall   0.39%  observed shortfall  -0.08%
+two_point    W= 16  mean full    4.901  observed    3.494  exact shortfall  28.15%  observed shortfall  28.27%
+two_point    W= 64  mean full    4.843  observed    4.485  exact shortfall   7.04%  observed shortfall   7.92%
+two_point    W=256  mean full    4.834  observed    4.749  exact shortfall   1.76%  observed shortfall   2.50%
+capped_power W= 16  mean full    8.288  observed    2.642  exact shortfall  68.83%  observed shortfall  68.92%
+capped_power W= 64  mean full    8.839  observed    4.574  exact shortfall  46.67%  observed shortfall  46.19%
+capped_power W=256  mean full    8.322  observed    6.844  exact shortfall  18.50%  observed shortfall  19.48%
+Thresholds met: True  Registered cohort: True

@@ -1,0 +1,15 @@
+{
+  "id": "two-person-invoice-review",
+  "places": ["inbox", "finance_wait", "order_wait", "finance_ok", "order_ok", "payable", "paid"],
+  "initial": {"inbox":1}, "final": {"paid":1},
+  "costs": {"sync":0, "model":2, "log":1, "tau":0},
+  "transitions": [
+    {"id":"open","label":"Register","pre":{"inbox":1},"post":{"finance_wait":1,"order_wait":1}},
+    {"id":"finance","label":"Check amount","pre":{"finance_wait":1},"post":{"finance_ok":1}},
+    {"id":"po-auto","label":"Check order","pre":{"order_wait":1},"post":{"order_ok":1}},
+    {"id":"po-manual","label":"Check order","pre":{"order_wait":1},"post":{"order_ok":1}},
+    {"id":"wait","label":null,"pre":{"finance_wait":1},"post":{"finance_wait":1}},
+    {"id":"join","label":null,"pre":{"finance_ok":1,"order_ok":1},"post":{"payable":1}},
+    {"id":"pay","label":"Pay","pre":{"payable":1},"post":{"paid":1}}
+  ]
+}

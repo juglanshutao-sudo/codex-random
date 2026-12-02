@@ -1,0 +1,59 @@
++ set -e
++ python -B verify.py
+N=2, K1=2, alpha=1/2, step=1, look=1: 12 path/method checks
+N=9, K1=5, alpha=1/5, step=1, look=4: 1536 path/method checks
+N=10, K1=10, alpha=1/3, step=3, look=7: 3072 path/method checks
+N=12, K1=8, alpha=1/20, step=1, look=6: 12288 path/method checks
+N=13, K1=9, alpha=1/10, step=4, look=5: 24576 path/method checks
+Three V0 tie risks matched exactly.
+first_hits.csv: 278 records reproduced byte for byte
+sweep.csv: 846 records reproduced byte for byte
+Matched schedule N=6, K1=6, looks=(1, 4, 5): 64 complete paths; all four policies and every K agreed
+Matched schedule N=8, K1=6, looks=(4,): 256 complete paths; all four policies and every K agreed
+Matched schedule N=9, K1=5, looks=(2, 5, 8): 512 complete paths; all four policies and every K agreed
+Matched schedule N=10, K1=7, looks=(1, 2, 3, 4, 5, 6, 7, 8, 9): 1024 complete paths; all four policies and every K agreed
+Transferring the one-look tail cutoff to every draw yields 180679/2704156 (6.6815%).
+matched-v3.csv: 108 records reproduced byte for byte.
++ python -B paired.py --looks every
+N=24; K1=16; true K=16; risk budget=1/20; looks=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23)
+statistic    cutoff mode   score cutoff     worst null   early confirm   mean draws
+tail         nominal      1/20             16.3295%      100.0000%      11.6795
+tail         calibrated   134/7429          4.5299%      100.0000%      14.8645
+inverse_lr   nominal      1/20              2.2418%      100.0000%      16.2383
+inverse_lr   calibrated   55/728            4.6632%      100.0000%      15.1323
++ python -B paired.py --looks 12
+N=24; K1=16; true K=16; risk budget=1/20; looks=(12,)
+statistic    cutoff mode   score cutoff     worst null   early confirm   mean draws
+tail         nominal      1/20              1.9563%       33.3423%      19.9989
+tail         calibrated   52901/2704156     1.9563%       33.3423%      19.9989
+inverse_lr   nominal      1/20              0.1664%        9.6514%      22.8418
+inverse_lr   calibrated   55/728            1.9563%       33.3423%      19.9989
++ python -B paired.py --sweep
++ cmp /tmp/a93e6c-rsources-final-quorum.csv evidence/matched-v3.csv
++ PYTHONPATH=.
++ python -B /tmp/a93e6c-rsources-p03.py
+step 1 rule fixed null risk 52901/2704156 max null 52901/2704156 mean at K16 148572/7429 success at K16 2477/7429
+step 1 rule peek null risk 31541/193154 max null 31541/193154 mean at K16 780905/66861 success at K16 1
+step 1 rule lr null risk 1783/79534 max null 1783/79534 mean at K16 11942809/735471 success at K16 1
+step 8 rule fixed null risk 52901/2704156 max null 52901/2704156 mean at K16 148572/7429 success at K16 2477/7429
+step 8 rule peek null risk 4863/193154 max null 4863/193154 mean at K16 13439336/735471 success at K16 140702/245157
+step 8 rule lr null risk 2719/193154 max null 2719/193154 mean at K16 4762232/245157 success at K16 135902/245157
+step 12 rule fixed null risk 52901/2704156 max null 52901/2704156 mean at K16 148572/7429 success at K16 2477/7429
+step 12 rule peek null risk 52901/2704156 max null 52901/2704156 mean at K16 148572/7429 success at K16 2477/7429
+step 12 rule lr null risk 643/386308 max null 643/386308 mean at K16 169692/7429 success at K16 717/7429
+step 24 rule fixed null risk 52901/2704156 max null 52901/2704156 mean at K16 148572/7429 success at K16 2477/7429
+step 24 rule peek null risk 0 max null 0 mean at K16 24 success at K16 0
+step 24 rule lr null risk 0 max null 0 mean at K16 24 success at K16 0
++ PYTHONPATH=.
++ python -B /tmp/a93e6c-rsources-final-probe-p03.py
+12 tail nominal 1/20 risk 52901/2704156 E[T] 148572/7429
+12 tail calibrated 52901/2704156 risk 52901/2704156 E[T] 148572/7429
+12 inverse_lr nominal 1/20 risk 643/386308 E[T] 169692/7429
+12 inverse_lr calibrated 55/728 risk 52901/2704156 E[T] 148572/7429
+every tail nominal 1/20 risk 31541/193154 E[T] 780905/66861
+every tail calibrated 134/7429 risk 30624/676039 E[T] 3644132/245157
+every inverse_lr nominal 1/20 risk 1783/79534 E[T] 11942809/735471
+every inverse_lr calibrated 55/728 risk 126099/2704156 E[T] 11129374/735471
+rows matched by independent conditional probability propagation 108
+transfer single-look p threshold to every draw: 180679/2704156
+Final archive integrity verified against ba1cfdb0518f93a053353281649110ea3180b521: 27 tracked blobs.

@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "old": {
+    "project": "Harbor",
+    "version": "1.4",
+    "entries": 6,
+    "sha256": "16ba241080f603535562c6df0b23026a2dcb4692ca6012bf25ad960b91b30984"
+  },
+  "new": {
+    "project": "Harbor",
+    "version": "2.0",
+    "entries": 6,
+    "sha256": "3ff5b1463951b6b90868977d93c7bba1f4b741072537a63e05268ddbd5aa24dd"
+  },
+  "scope": "watch",
+  "fail_on": "loss",
+  "counts": {
+    "removed": 1,
+    "absent": 0,
+    "moved": 1,
+    "added": 0,
+    "unchanged": 2
+  },
+  "blockers": 1,
+  "results": [
+    {
+      "type": "py:class",
+      "name": "harbor.open",
+      "status": "unchanged",
+      "before": "classes.html#harbor.open",
+      "after": "classes.html#harbor.open",
+      "blocking": false,
+      "same_uri_additions": [],
+      "watches": [
+        {
+          "line": 5,
+          "consumer": "docs/types.rst:51"
+        }
+      ]
+    },
+    {
+      "type": "py:function",
+      "name": "harbor.open",
+      "status": "removed",
+      "before": "api.html#reader",
+      "after": null,
+      "blocking": true,
+      "same_uri_additions": [
+        "harbor.read"
+      ],
+      "watches": [
+        {
+          "line": 2,
+          "consumer": "docs/quickstart.rst:24"
+        },
+        {
+          "line": 3,
+          "consumer": "docs/import.md:18"
+        }
+      ]
+    },
+    {
+      "type": "py:function",
+      "name": "harbor.save",
+      "status": "unchanged",
+      "before": "api.html#harbor.save",
+      "after": "api.html#harbor.save",
+      "blocking": false,
+      "same_uri_additions": [],
+      "watches": [
+        {
+          "line": 6,
+          "consumer": "docs/storage.md:12"
+        }
+      ]
+    },
+    {
+      "type": "std:label",
+      "name": "Getting started",
+      "status": "moved",
+      "before": "getting-started.html",
+      "after": "guide/intro.html",
+      "blocking": false,
+      "same_uri_additions": [],
+      "watches": [
+        {
+          "line": 4,
+          "consumer": "docs/index.md:9"
+        }
+      ]
+    }
+  ]
+}

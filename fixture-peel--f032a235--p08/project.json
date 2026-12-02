@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P08",
+  "slot": "P08",
+  "title": "双端口夹具去嵌 · Fixture Peel",
+  "category": "C",
+  "path": "fixture-peel--f032a235--p08",
+  "purpose": "射频实验人员从测量数据中去除两侧已知测试夹具",
+  "core_mechanism": "按频点和端口方向将双端口散射参数转成可级联表示，对两侧已知夹具求逆再恢复 DUT",
+  "inputs_outputs": "测量及左右夹具 Touchstone 文件 → DUT 文件、往返残差及失败频点",
+  "status": "独立审查中",
+  "version": "V1",
+  "verified_code_versions": {
+    "V1": "96cd39f959b7a0ef726d1f9fabe456da6b3c9c1b"
+  },
+  "owner": "/root/p08",
+  "review": "",
+  "run": "见 README 的复现命令",
+  "demo": "README.md",
+  "research": false
+}

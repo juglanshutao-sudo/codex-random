@@ -1,0 +1,4 @@
+# Keep original NetCDF bytes and detached receipts valid on all checkouts.
+data/*.nc -text
+evidence/v3-*/samples.csv -text
+evidence/v3-*/summary.json -text

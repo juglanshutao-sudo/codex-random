@@ -1,0 +1,53 @@
+{
+  "title": "Salt Negative",
+  "slug": "salt-negative",
+  "category": "A",
+  "audience": "Print and generative-art enthusiasts",
+  "action": "Grow, replay and regenerate a seeded pigment plate",
+  "mechanism": "Diffusion-limited particle attachment to art-directed seed geometries; pigment encodes attachment history",
+  "io": "Seed, plate and growth settings → reproducible growth and exportable composition",
+  "difference": [
+    "No bilinear contour extraction or ink-advection mechanism from Saddle Lines or Float Ink; particles attach to growing boundaries."
+  ],
+  "project_id": "20261201-3b56c536-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "batch_id": "20261201-3b56c536",
+  "project_path": "projects/salt-negative--3b56c536--p11",
+  "card": {
+    "slug": "salt-negative",
+    "title": "Salt Negative / 盐影三联",
+    "category": "A",
+    "status": "recommended",
+    "user_action": "Render three named mineral prints from a shared edition seed, change one nucleation mask, and compare where branches grew and when each ink appeared.",
+    "mechanism": "Random walkers attach by four-neighbor contact to an initial line, arc or island seed. Store arrival order and parent cell at every attachment. Use the evolving skeleton, elapsed growth and a designed pigment sequence to produce negative-space plates from the same recorded history.",
+    "inputs_outputs": "Edition number, named mask, particle target and pigment score → triptych artwork, individual vector/raster plates and a compressed growth log or replay strip.",
+    "hard_parts": [
+      "Keep walkers productive near a sparse aggregate without introducing wraparound or disconnected attachments; bound attempts and launch geometry.",
+      "Design distinct silhouettes and visible age layers at print size; reproducible randomness and stable serialization must survive re-renders."
+    ],
+    "uncertainty": "Unconstrained walkers may overgrow the frame or make all three plates visually interchangeable.",
+    "acceptance": "Generate a fixed edition twice with matching artifact digests. Verify every nonseed pixel is unique, in bounds and adjacent to an earlier deposited cell. Independently inspect the three prints at print resolution and check that mask changes alter geometry. Include at least one completed ensemble.",
+    "conditions": "Offline render with a hard attempt budget and a visible partial-result/error diagnostic for exhausted budgets. The work is algorithmic art, without mineral-physics validation claims.",
+    "value": "The space the crystals failed to reach becomes the subject; the successive colors preserve the history of an irreversible event.",
+    "novelty": "Float Ink deforms existing pigment under brush actions, Roulette Press builds periodic curves and the registered contour project extracts isolines. Here the result is an irreversible discrete growth history controlled by seed boundaries.",
+    "resources": "Seeded PRNG, integer occupancy, Python SVG writer and optional Pillow preview. All plate geometry and pigment choices original.",
+    "references": [
+      {
+        "name": "Witten & Sander, Diffusion-limited aggregation",
+        "url": "https://journals.aps.org/prb/abstract/10.1103/PhysRevB.27.5686",
+        "observation": "The paper defines DLA as irreversible attachment limited by diffusion and describes branching scale-invariant objects; it supports the mechanism, not a quantitative mineral claim."
+      },
+      {
+        "name": "NetLogo Models Library DLA",
+        "url": "https://ccl.northwestern.edu/netlogo/models/DLA",
+        "observation": "Its seed starts at the center, new particles replace stuck ones, and walkers may launch near the aggregate's enclosing circle to reduce waiting; it stops before wraparound distorts the result."
+      },
+      {
+        "name": "The Coding Train DLA",
+        "url": "https://thecodingtrain.com/challenges/34-diffusion-limited-aggregation",
+        "observation": "The visual coding challenge demonstrates random walkers forming clusters around one or multiple seed points; using different artist-designed seed boundaries is technically plausible."
+      }
+    ]
+  }
+}

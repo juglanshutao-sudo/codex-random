@@ -1,0 +1,234 @@
+{
+  "changed": true,
+  "declarations_changed": [
+    {
+      "class": "Layout",
+      "change": "modified",
+      "bases": {
+        "before": [
+          "Stamp",
+          "Preview"
+        ],
+        "after": [
+          "Preview",
+          "Stamp"
+        ],
+        "reordered_only": true
+      }
+    }
+  ],
+  "candidate_count": 4,
+  "outside_closure_count": 5,
+  "receivers_changed": [
+    {
+      "class": "Combined",
+      "changed": true,
+      "status_changed": true,
+      "mro_changed": true,
+      "diagnosis_changed": true,
+      "before": {
+        "class": "Combined",
+        "status": "ok",
+        "mro": [
+          "Combined",
+          "Layout",
+          "Archive",
+          "Stamp",
+          "Preview",
+          "Document",
+          "object"
+        ]
+      },
+      "after": {
+        "class": "Combined",
+        "status": "invalid",
+        "error": {
+          "kind": "precedence_conflict",
+          "at": "Combined",
+          "prefix": [
+            "Combined",
+            "Layout",
+            "Archive"
+          ],
+          "remaining": {
+            "mro:Layout": [
+              "Preview",
+              "Stamp",
+              "Document",
+              "object"
+            ],
+            "mro:Archive": [
+              "Stamp",
+              "Preview",
+              "Document",
+              "object"
+            ]
+          },
+          "cycle": [
+            {
+              "before": "Preview",
+              "after": "Stamp",
+              "sources": [
+                "mro:Layout"
+              ]
+            },
+            {
+              "before": "Stamp",
+              "after": "Preview",
+              "sources": [
+                "mro:Archive"
+              ]
+            }
+          ]
+        }
+      },
+      "dispatch_changes": [
+        {
+          "method": "render",
+          "before": {
+            "owner": "Stamp",
+            "calls": [
+              "Stamp",
+              "Preview"
+            ],
+            "end": "return"
+          },
+          "after": null
+        }
+      ]
+    },
+    {
+      "class": "Layout",
+      "changed": true,
+      "status_changed": false,
+      "mro_changed": true,
+      "diagnosis_changed": false,
+      "before": {
+        "class": "Layout",
+        "status": "ok",
+        "mro": [
+          "Layout",
+          "Stamp",
+          "Preview",
+          "Document",
+          "object"
+        ]
+      },
+      "after": {
+        "class": "Layout",
+        "status": "ok",
+        "mro": [
+          "Layout",
+          "Preview",
+          "Stamp",
+          "Document",
+          "object"
+        ]
+      },
+      "dispatch_changes": [
+        {
+          "method": "render",
+          "before": {
+            "owner": "Stamp",
+            "calls": [
+              "Stamp",
+              "Preview"
+            ],
+            "end": "return"
+          },
+          "after": {
+            "owner": "Preview",
+            "calls": [
+              "Preview"
+            ],
+            "end": "return"
+          }
+        }
+      ]
+    },
+    {
+      "class": "Manual",
+      "changed": true,
+      "status_changed": false,
+      "mro_changed": true,
+      "diagnosis_changed": false,
+      "before": {
+        "class": "Manual",
+        "status": "ok",
+        "mro": [
+          "Manual",
+          "Layout",
+          "Stamp",
+          "Preview",
+          "Document",
+          "object"
+        ]
+      },
+      "after": {
+        "class": "Manual",
+        "status": "ok",
+        "mro": [
+          "Manual",
+          "Layout",
+          "Preview",
+          "Stamp",
+          "Document",
+          "object"
+        ]
+      },
+      "dispatch_changes": []
+    },
+    {
+      "class": "Sheet",
+      "changed": true,
+      "status_changed": false,
+      "mro_changed": true,
+      "diagnosis_changed": false,
+      "before": {
+        "class": "Sheet",
+        "status": "ok",
+        "mro": [
+          "Sheet",
+          "Layout",
+          "Stamp",
+          "Preview",
+          "Document",
+          "object"
+        ]
+      },
+      "after": {
+        "class": "Sheet",
+        "status": "ok",
+        "mro": [
+          "Sheet",
+          "Layout",
+          "Preview",
+          "Stamp",
+          "Document",
+          "object"
+        ]
+      },
+      "dispatch_changes": [
+        {
+          "method": "render",
+          "before": {
+            "owner": "Stamp",
+            "calls": [
+              "Stamp",
+              "Preview"
+            ],
+            "end": "return"
+          },
+          "after": {
+            "owner": "Preview",
+            "calls": [
+              "Preview"
+            ],
+            "end": "return"
+          }
+        }
+      ]
+    }
+  ],
+  "unchanged_candidates": []
+}

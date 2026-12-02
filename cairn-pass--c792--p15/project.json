@@ -1,0 +1,58 @@
+{
+  "project_id": "20261201-c79237b0b4-P15",
+  "batch_id": "20261201-c79237b0b4",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "category": "B",
+  "purpose": "Abstract strategy players",
+  "core_mechanism": "在双岸播棋中连续行棋、吃子和收官，与搜索对手竞技",
+  "main_user_action": "Play a finite sowing game on two banks with stores",
+  "inputs_outputs": "moves → game state, result and saved replay",
+  "project_path": "cairn-pass--c792--p15",
+  "title": "双岸播棋",
+  "status": "研发与独立复验通过",
+  "source_revision": "e53c97d607334b3c5fbd5265106a8d477417e9c8",
+  "readme": "README.md",
+  "reviews": [
+    "_lab/batches/20261201-c79237b0b4/reviews/P15-review.md"
+  ],
+  "claim": "20261201-c79237b0b4/P15/1",
+  "evidence": [
+    "evidence/endgame-terminal.txt",
+    "evidence/endgame.json",
+    "evidence/endgame.txt",
+    "evidence/linear-terminal.txt",
+    "evidence/match.json",
+    "evidence/match.txt",
+    "evidence/record.py",
+    "evidence/v0.txt",
+    "evidence/v0_ring.py",
+    "evidence/v1-tests.txt",
+    "evidence/v1.sha256",
+    "evidence/v2-tests.txt",
+    "evidence/v2.sha256",
+    "evidence/v3-tests.txt",
+    "evidence/v3.sha256",
+    "evidence/wide-terminal.txt"
+  ],
+  "review": "../_lab/batches/20261201-c79237b0b4/reviews/P15-review.md",
+  "reviewers": [
+    "/root/field_review"
+  ],
+  "version": "V3",
+  "summary": "在双岸播棋中连续行棋、吃子和收官，与搜索对手竞技",
+  "demo": "evidence/match.txt",
+  "run": "python3 play.py --replay evidence/match.json",
+  "exploratory": false,
+  "demand_evidence": null,
+  "verification": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-q"
+    ]
+  ]
+}

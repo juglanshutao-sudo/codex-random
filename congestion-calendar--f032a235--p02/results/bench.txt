@@ -1,0 +1,9 @@
+makespan 8  |  lower bound 8  |  feasible
+job                    start   end
+calibrate                  0     3
+prepare                    0     3
+measure                    3     6
+signoff                    6     8
+resource               peak / cap    full-capacity intervals [start,end)
+bench                    2 / 2      [0,6)
+technician               1 / 1      [0,3) [6,8)

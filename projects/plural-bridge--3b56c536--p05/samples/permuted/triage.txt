@@ -1,0 +1,21 @@
+Plural Bridge release worksheet
+Old selector  nplurals=2; plural=(n != 1);
+New selector  nplurals=2; plural=(n == 1 ? 1 : 0);
+Checked all nonnegative counts using a prefix of 2 and period 1.
+Unresolved slots: 3. Copied slots requiring split review: 0.
+
+Resolve before clearing the fuzzy flag
+--------------------------------------
+Context null | msgid "day" | plural "days"
+  New slot 0 (source_fuzzy, entry fuzzy) = ""
+    n=0  old[1] = "jours"
+Context null | msgid "day" | plural "days"
+  New slot 1 (source_fuzzy, entry fuzzy) = ""
+    n=1  old[0] = "jour"
+Context null | msgid "fare" | plural "fares"
+  New slot 0 (source_incomplete, entry fuzzy) = ""
+    n=0  old[1] = ""
+
+Check wording of copied split classes
+-------------------------------------
+None.

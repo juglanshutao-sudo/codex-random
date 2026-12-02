@@ -1,0 +1,379 @@
+{
+  "transactions": [
+    {
+      "id": "T7",
+      "line": 7,
+      "account": "Checking",
+      "date": "2025-10-01",
+      "date_line": 7,
+      "amount_cents": 190860,
+      "amount_lines": [
+        8
+      ],
+      "memo_line": 10,
+      "payee": "North Quay payroll",
+      "memo": "October first pay period",
+      "reference": "",
+      "split": true,
+      "difference_cents": 0,
+      "allocations": [
+        {
+          "line": 12,
+          "category_line": 12,
+          "amount_lines": [
+            14
+          ],
+          "memo_line": 13,
+          "category": "Income:Gross/Studio",
+          "class": "Studio",
+          "target": null,
+          "amount_cents": 250000,
+          "memo": "Gross pay"
+        },
+        {
+          "line": 15,
+          "category_line": 15,
+          "amount_lines": [
+            17
+          ],
+          "memo_line": 16,
+          "category": "Tax:Withholding",
+          "class": "",
+          "target": null,
+          "amount_cents": -41140,
+          "memo": "Federal and state"
+        },
+        {
+          "line": 18,
+          "category_line": 18,
+          "amount_lines": [
+            20
+          ],
+          "memo_line": 19,
+          "category": "[Reserve]/Studio",
+          "class": "Studio",
+          "target": "Reserve",
+          "amount_cents": -18000,
+          "memo": "Regular savings"
+        }
+      ]
+    },
+    {
+      "id": "T22",
+      "line": 22,
+      "account": "Checking",
+      "date": "2025-10-04",
+      "date_line": 22,
+      "amount_cents": -4315,
+      "amount_lines": [
+        23
+      ],
+      "memo_line": null,
+      "payee": "River Market",
+      "memo": "",
+      "reference": "",
+      "split": true,
+      "difference_cents": -1,
+      "allocations": [
+        {
+          "line": 25,
+          "category_line": 25,
+          "amount_lines": [
+            26
+          ],
+          "memo_line": null,
+          "category": "Groceries",
+          "class": "",
+          "target": null,
+          "amount_cents": -4000,
+          "memo": ""
+        },
+        {
+          "line": 27,
+          "category_line": 27,
+          "amount_lines": [
+            28
+          ],
+          "memo_line": null,
+          "category": "Household",
+          "class": "",
+          "target": null,
+          "amount_cents": -314,
+          "memo": ""
+        }
+      ]
+    },
+    {
+      "id": "T30",
+      "line": 30,
+      "account": "Checking",
+      "date": "2025-10-07",
+      "date_line": 30,
+      "amount_cents": -6000,
+      "amount_lines": [
+        31
+      ],
+      "memo_line": null,
+      "payee": "Card payment A",
+      "memo": "",
+      "reference": "",
+      "split": false,
+      "difference_cents": 0,
+      "allocations": [
+        {
+          "line": 33,
+          "category_line": 33,
+          "amount_lines": [
+            31
+          ],
+          "memo_line": null,
+          "category": "[Travel Card]",
+          "class": "",
+          "target": "Travel Card",
+          "amount_cents": -6000,
+          "memo": ""
+        }
+      ]
+    },
+    {
+      "id": "T35",
+      "line": 35,
+      "account": "Checking",
+      "date": "2025-10-07",
+      "date_line": 35,
+      "amount_cents": -6000,
+      "amount_lines": [
+        36
+      ],
+      "memo_line": null,
+      "payee": "Card payment B",
+      "memo": "",
+      "reference": "",
+      "split": false,
+      "difference_cents": 0,
+      "allocations": [
+        {
+          "line": 38,
+          "category_line": 38,
+          "amount_lines": [
+            36
+          ],
+          "memo_line": null,
+          "category": "[Travel Card]",
+          "class": "",
+          "target": "Travel Card",
+          "amount_cents": -6000,
+          "memo": ""
+        }
+      ]
+    },
+    {
+      "id": "T40",
+      "line": 40,
+      "account": "Checking",
+      "date": "2025-10-08",
+      "date_line": 40,
+      "amount_cents": -2200,
+      "amount_lines": [
+        41
+      ],
+      "memo_line": null,
+      "payee": "Reimburse lunch",
+      "memo": "",
+      "reference": "",
+      "split": false,
+      "difference_cents": 0,
+      "allocations": [
+        {
+          "line": 43,
+          "category_line": 43,
+          "amount_lines": [
+            41
+          ],
+          "memo_line": null,
+          "category": "[Petty Cash]",
+          "class": "",
+          "target": "Petty Cash",
+          "amount_cents": -2200,
+          "memo": ""
+        }
+      ]
+    },
+    {
+      "id": "T50",
+      "line": 50,
+      "account": "Reserve",
+      "date": "2025-10-02",
+      "date_line": 50,
+      "amount_cents": 18000,
+      "amount_lines": [
+        51
+      ],
+      "memo_line": null,
+      "payee": "Payroll transfer",
+      "memo": "",
+      "reference": "",
+      "split": false,
+      "difference_cents": 0,
+      "allocations": [
+        {
+          "line": 53,
+          "category_line": 53,
+          "amount_lines": [
+            51
+          ],
+          "memo_line": null,
+          "category": "[Checking]",
+          "class": "",
+          "target": "Checking",
+          "amount_cents": 18000,
+          "memo": ""
+        }
+      ]
+    },
+    {
+      "id": "T60",
+      "line": 60,
+      "account": "Travel Card",
+      "date": "2025-10-07",
+      "date_line": 60,
+      "amount_cents": 6000,
+      "amount_lines": [
+        61
+      ],
+      "memo_line": null,
+      "payee": "Online payment",
+      "memo": "",
+      "reference": "",
+      "split": false,
+      "difference_cents": 0,
+      "allocations": [
+        {
+          "line": 63,
+          "category_line": 63,
+          "amount_lines": [
+            61
+          ],
+          "memo_line": null,
+          "category": "[Checking]",
+          "class": "",
+          "target": "Checking",
+          "amount_cents": 6000,
+          "memo": ""
+        }
+      ]
+    }
+  ],
+  "transfers": [
+    {
+      "id": "T7.3",
+      "line": 18,
+      "date": "2025-10-01",
+      "account": "Checking",
+      "target": "Reserve",
+      "amount_cents": -18000,
+      "transaction": "T7",
+      "candidate_count": 1,
+      "candidates": [
+        "T50.1"
+      ],
+      "status": "matched"
+    },
+    {
+      "id": "T30.1",
+      "line": 33,
+      "date": "2025-10-07",
+      "account": "Checking",
+      "target": "Travel Card",
+      "amount_cents": -6000,
+      "transaction": "T30",
+      "candidate_count": 0,
+      "candidates": [],
+      "status": "unmatched"
+    },
+    {
+      "id": "T35.1",
+      "line": 38,
+      "date": "2025-10-07",
+      "account": "Checking",
+      "target": "Travel Card",
+      "amount_cents": -6000,
+      "transaction": "T35",
+      "candidate_count": 0,
+      "candidates": [],
+      "status": "matched"
+    },
+    {
+      "id": "T40.1",
+      "line": 43,
+      "date": "2025-10-08",
+      "account": "Checking",
+      "target": "Petty Cash",
+      "amount_cents": -2200,
+      "transaction": "T40",
+      "candidate_count": 0,
+      "candidates": [],
+      "status": "unmatched"
+    },
+    {
+      "id": "T50.1",
+      "line": 53,
+      "date": "2025-10-02",
+      "account": "Reserve",
+      "target": "Checking",
+      "amount_cents": 18000,
+      "transaction": "T50",
+      "candidate_count": 1,
+      "candidates": [
+        "T7.3"
+      ],
+      "status": "matched"
+    },
+    {
+      "id": "T60.1",
+      "line": 63,
+      "date": "2025-10-07",
+      "account": "Travel Card",
+      "target": "Checking",
+      "amount_cents": 6000,
+      "transaction": "T60",
+      "candidate_count": 0,
+      "candidates": [],
+      "status": "matched"
+    }
+  ],
+  "pairs": [
+    {
+      "legs": [
+        "T35.1",
+        "T60.1"
+      ],
+      "method": "manual",
+      "reason": "Synthetic receipt RP-28 lists payment B as the posted transfer.",
+      "gap_days": 0
+    },
+    {
+      "legs": [
+        "T7.3",
+        "T50.1"
+      ],
+      "method": "reciprocal",
+      "gap_days": 1
+    }
+  ],
+  "summary": {
+    "transactions": 7,
+    "imbalances": 1,
+    "matched_pairs": 2,
+    "unmatched_legs": 2,
+    "ambiguous_legs": 0,
+    "withheld_legs": 0
+  },
+  "input_sha256": "e3e62acb9681ce848afcb23910bed40263955f567da8670c88314d6386afa924",
+  "policy": {
+    "days": 3,
+    "date_order": "mdy",
+    "account": null,
+    "encoding": "utf-8-sig"
+  }
+}

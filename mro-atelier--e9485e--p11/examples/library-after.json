@@ -1,0 +1,13 @@
+{
+  "classes": {
+    "Document": {"methods": {"render": "return"}},
+    "Stamp": {"bases": ["Document"], "methods": {"render": "super"}},
+    "Preview": {"bases": ["Document"], "methods": {"render": "return"}},
+    "Layout": {"bases": ["Preview", "Stamp"]},
+    "Sheet": {"bases": ["Layout"]},
+    "Manual": {"bases": ["Layout"], "methods": {"render": "return"}},
+    "Archive": {"bases": ["Stamp", "Preview"]},
+    "Combined": {"bases": ["Layout", "Archive"]},
+    "Index": {}
+  }
+}

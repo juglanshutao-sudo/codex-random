@@ -1,0 +1,136 @@
+test_bad_calendar_time_and_coordinates_are_auditable (test_fixbook.FixbookTests.test_bad_calendar_time_and_coordinates_are_auditable) ... FAIL
+test_cannot_replace_existing_output (test_fixbook.FixbookTests.test_cannot_replace_existing_output) ... ok
+test_checked_quality_zero_with_empty_position (test_fixbook.FixbookTests.test_checked_quality_zero_with_empty_position) ... FAIL
+test_invalid_and_conflict_keep_both_source_rows (test_fixbook.FixbookTests.test_invalid_and_conflict_keep_both_source_rows) ... FAIL
+test_midnight_both_ways (test_fixbook.FixbookTests.test_midnight_both_ways) ... FAIL
+test_noise_and_empty_stream (test_fixbook.FixbookTests.test_noise_and_empty_stream) ... FAIL
+test_open_fixture_has_expected_point_and_sources (test_fixbook.FixbookTests.test_open_fixture_has_expected_point_and_sources) ... FAIL
+test_receiving_status_and_modes (test_fixbook.FixbookTests.test_receiving_status_and_modes) ... FAIL
+test_talker_and_line_window_limit_anchors (test_fixbook.FixbookTests.test_talker_and_line_window_limit_anchors) ... FAIL
+test_ties_and_repeated_days_have_no_artificial_pair (test_fixbook.FixbookTests.test_ties_and_repeated_days_have_no_artificial_pair) ... FAIL
+test_untrusted_checksum_cannot_anchor (test_fixbook.FixbookTests.test_untrusted_checksum_cannot_anchor) ... FAIL
+
+======================================================================
+FAIL: test_bad_calendar_time_and_coordinates_are_auditable (test_fixbook.FixbookTests.test_bad_calendar_time_and_coordinates_are_auditable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 90, in test_bad_calendar_time_and_coordinates_are_auditable
+    fs, issues, _= self.run_log([rmc("120000","300225"),gga("240000"),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 22, in run_log
+    self.assertEqual(proc.returncode, 0, proc.stderr.decode())
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-2791/nmea-fixbook--2791--p07/fixbook.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_checked_quality_zero_with_empty_position (test_fixbook.FixbookTests.test_checked_quality_zero_with_empty_position)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 96, in test_checked_quality_zero_with_empty_position
+    fs, issues, _=self.run_log([frame("GPGGA,120000,,,,,0,00,99.9,,,,,,"),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 22, in run_log
+    self.assertEqual(proc.returncode, 0, proc.stderr.decode())
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-2791/nmea-fixbook--2791--p07/fixbook.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_invalid_and_conflict_keep_both_source_rows (test_fixbook.FixbookTests.test_invalid_and_conflict_keep_both_source_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 61, in test_invalid_and_conflict_keep_both_source_rows
+    fs, issues, _ = self.run_log([rmc("123000","010125",status="V"),gga("123000",q="0"),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 22, in run_log
+    self.assertEqual(proc.returncode, 0, proc.stderr.decode())
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-2791/nmea-fixbook--2791--p07/fixbook.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_midnight_both_ways (test_fixbook.FixbookTests.test_midnight_both_ways)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 47, in test_midnight_both_ways
+    f = self.run_log(records)[0][0]["properties"]
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 22, in run_log
+    self.assertEqual(proc.returncode, 0, proc.stderr.decode())
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-2791/nmea-fixbook--2791--p07/fixbook.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_noise_and_empty_stream (test_fixbook.FixbookTests.test_noise_and_empty_stream)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 103, in test_noise_and_empty_stream
+    fs, issues, s=self.run_log(b'\xff\nnoise\n\n')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 22, in run_log
+    self.assertEqual(proc.returncode, 0, proc.stderr.decode())
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-2791/nmea-fixbook--2791--p07/fixbook.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_open_fixture_has_expected_point_and_sources (test_fixbook.FixbookTests.test_open_fixture_has_expected_point_and_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 31, in test_open_fixture_has_expected_point_and_sources
+    feats, issues, s = self.run_log(b"", path=HERE/"fixtures/pynmeagps-nmea4sm.nmea")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 22, in run_log
+    self.assertEqual(proc.returncode, 0, proc.stderr.decode())
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-2791/nmea-fixbook--2791--p07/fixbook.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_receiving_status_and_modes (test_fixbook.FixbookTests.test_receiving_status_and_modes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 85, in test_receiving_status_and_modes
+    fs, issues, _=self.run_log([a,b])
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 22, in run_log
+    self.assertEqual(proc.returncode, 0, proc.stderr.decode())
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-2791/nmea-fixbook--2791--p07/fixbook.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_talker_and_line_window_limit_anchors (test_fixbook.FixbookTests.test_talker_and_line_window_limit_anchors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 76, in test_talker_and_line_window_limit_anchors
+    fs, _, _=self.run_log([rmc("123000","010125"),other,"",gga("123000")],"--line-window","2")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 22, in run_log
+    self.assertEqual(proc.returncode, 0, proc.stderr.decode())
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-2791/nmea-fixbook--2791--p07/fixbook.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_ties_and_repeated_days_have_no_artificial_pair (test_fixbook.FixbookTests.test_ties_and_repeated_days_have_no_artificial_pair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 69, in test_ties_and_repeated_days_have_no_artificial_pair
+    fs, issues, _=self.run_log([rmc("123000","010125"),gga("123000"),rmc("123000","020125")])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 22, in run_log
+    self.assertEqual(proc.returncode, 0, proc.stderr.decode())
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-2791/nmea-fixbook--2791--p07/fixbook.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_untrusted_checksum_cannot_anchor (test_fixbook.FixbookTests.test_untrusted_checksum_cannot_anchor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 54, in test_untrusted_checksum_cannot_anchor
+    fs, issues, _ = self.run_log([bad, good, good[:-2]+"00",good[:-3]])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 22, in run_log
+    self.assertEqual(proc.returncode, 0, proc.stderr.decode())
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-2791/nmea-fixbook--2791--p07/fixbook.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.193s
+
+FAILED (failures=10)

@@ -1,0 +1,47 @@
+{
+  "batch_id": "20261201-fe49a5ab",
+  "project_id": "20261201-fe49a5ab-P08",
+  "slot": "P08",
+  "name": "Brickbill",
+  "path": "brickbill--fe49a5ab--p08",
+  "category": "C",
+  "owner": "/root/p08",
+  "purpose": "积木模型作者核对 LDraw MPD 模型的逐色零件及子组件用量",
+  "operations": [
+    "按颜色导出采购表",
+    "追到引用行号",
+    "核对库存缺口"
+  ],
+  "mechanism": "多文件子模型解析、按实例传递颜色、实际库存抵扣和装配路径",
+  "form": "Python 标准库 CLI",
+  "keywords": [
+    "LDraw",
+    "MPD",
+    "BOM",
+    "inventory"
+  ],
+  "status": "独立复验通过",
+  "version": "V3",
+  "evidence": [
+    "evidence/rocket.csv",
+    "evidence/dock.json",
+    "evidence/v0.txt",
+    "evidence/star-destroyer.csv",
+    "evidence/star-check.txt",
+    "evidence/tests-v3.txt",
+    "evidence/scale-v2.txt",
+    "evidence/scale-v3.txt"
+  ],
+  "core_mechanism": "解析多文件子模型实例、颜色继承、重复实例的数量与装配路径",
+  "user_action": "积木模型作者核对 LDraw MPD 模型的逐色零件及子组件用量",
+  "summary": "逐行核准真实帝国歼星舰模型的 3037 个零件、205 个件色组合，可回溯指定零件的装配路径。",
+  "run": "python -B brickbill.py examples/10030-1.mpd --catalog examples/10030-parts.txt --trace 4274.dat --trace-limit 3",
+  "demo": "evidence/star-destroyer.csv",
+  "review": "REVIEW.md",
+  "reviewed_code_commit": "fd810e57bd5e850208832d876e20e343bfe50401",
+  "verification_command": "python -B -m unittest discover -s tests -q",
+  "exploratory": false,
+  "documented_demand_quota": true,
+  "demand_evidence": "docs/sources.md",
+  "batch_report": "../_lab/batches/20261201-fe49a5ab/report.md"
+}

@@ -1,0 +1,17 @@
+{
+  "project_id": "20261201-993475da-P16",
+  "batch_id": "20261201-993475da",
+  "path": "patch-parlor--993475da--p16",
+  "owner": "/root/p16",
+  "name": "Patch Parlor",
+  "category": "D",
+  "description": "从摄影纹理裁样制作更大的素材图，保留逐块决策、成品与随机直贴对照。",
+  "mechanism": "固定种子抽取候选，按重叠区域 RGB 平方差选样，在双侧切缝汇合点通过动态规划求出最低总成本路径。",
+  "entrypoint": "patch_parlor.py",
+  "demo": "evidence/contact-sheet.png",
+  "review": "evidence/review.md",
+  "version": "V1",
+  "status": "V1 complete; ready for independent acceptance",
+  "demand_source": "https://screamingbrainstudios.com/texture-basics/",
+  "verification": ["evidence/verification.json", "evidence/tests.txt"]
+}

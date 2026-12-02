@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P10",
+  "slot": "P10",
+  "title": "生长版画",
+  "name": "生长版画",
+  "version": "V3+",
+  "category": "A",
+  "project_path": "growth-press--33bd978d--p10",
+  "owner": "/root/p10",
+  "status": "研发与独立审查通过",
+  "purpose": "策划一组可复刻的生长线雕版",
+  "main_user_action": "从种子和生长参数生成系列图版",
+  "core_mechanism": "受自间斥力、边长重采样与边界约束驱动的封闭曲线",
+  "inputs_outputs": "种子与版式 → 多时刻可缩放艺术印样",
+  "research": false,
+  "demand_evidenced": false,
+  "claim_sequence": 90,
+  "code_revision": "e3b26c97a0e1f7459784aa6db45f2b919ef03d61",
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "run": "README.md",
+  "review": "reviews/README.md",
+  "demo": "examples/proof.png",
+  "stage_log": "evidence/stages.md",
+  "result": "三个高密度压力样本的自交数从 4271、1127 和 2943 降为零。作品提供分色印版和可复刻的多阶段样张。",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p11",
+      "role": "独立印版复现、长标题与暗色线条复验",
+      "path": "reviews/P10-p11.md"
+    }
+  ],
+  "verified_artifacts": {
+    "examples/proof.png": "006650332e550f59d26b72e4ab01d2336e114938db30dda9aabc2e48e85de2fe",
+    "examples/night-reef.png": "17c1b44d3be29eb7c49eb567dbb7dad9cf48a3875ad9eb4ef624fc0a663a4770",
+    "evidence/v3-stress.json": "51fb0c7d05384f404ce79acd6f6a71fb5b18e770c16d50e2219c03839c98253b"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format": "loopledger.catalog.v1",
+  "target": "trinity-pbs",
+  "files": 1,
+  "totals": {
+    "ok": 0,
+    "review": 1,
+    "error": 0
+  },
+  "scan_errors": [],
+  "entries": [
+    {
+      "path": "bell.aiff",
+      "status": "review",
+      "active_loops": {
+        "sustain": {
+          "mode": "forward",
+          "begin_id": 7,
+          "end_id": 19,
+          "start": 4000,
+          "end": 12000,
+          "frames": 8000
+        },
+        "release": {
+          "mode": "alternating",
+          "begin_id": 22,
+          "end_id": 36,
+          "start": 14800,
+          "end": 22000,
+          "frames": 7200
+        }
+      },
+      "instrument": {
+        "base_note": 57,
+        "detune_cents": -3,
+        "low_note": 36,
+        "high_note": 84,
+        "low_velocity": 1,
+        "high_velocity": 127,
+        "gain_db": -2
+      },
+      "warnings": [],
+      "playback_differences": [
+        {
+          "role": "release",
+          "effect": "release loop ignored"
+        }
+      ]
+    }
+  ]
+}

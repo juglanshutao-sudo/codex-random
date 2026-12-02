@@ -1,0 +1,25 @@
+{
+  "observations": [
+    {
+      "side": "old",
+      "declared": "sha256",
+      "paths": [
+        "a %25.txt",
+        "b\nc.txt"
+      ],
+      "common_sha256": "a8dba88c9dd976298e2f9f1e184e525f4aa6b0c7bfbae1d2be8148fb511254ba"
+    },
+    {
+      "side": "new",
+      "declared": "sha512",
+      "paths": [
+        "field \u00e1.txt",
+        "field a\u0301.txt",
+        "box 2.txt"
+      ],
+      "common_sha256": "a8dba88c9dd976298e2f9f1e184e525f4aa6b0c7bfbae1d2be8148fb511254ba"
+    }
+  ],
+  "possible_source_destination_pairs": 6,
+  "observed_copy_count_change": 1
+}

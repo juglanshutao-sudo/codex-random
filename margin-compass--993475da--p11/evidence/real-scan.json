@@ -1,0 +1,118 @@
+{
+  "kind": "real scan replay",
+  "source_url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/page.png",
+  "absolute_ground_truth_deg": null,
+  "review": {
+    "schema": 1,
+    "kind": "margin-compass-review",
+    "created_utc": "2026-12-01T18:25:09+00:00",
+    "source_name": "page.png",
+    "input_sha256": "341a6f0a61557662b02734a9b6e56ec33a915b2c41886b97509dedf2a43b47a3",
+    "source_size": [
+      384,
+      191
+    ],
+    "model_sha256": "03993312e4567be9e1e47a26bfdacbb2b1fd7d51fa5d1bf8cf35785f9ccd2335",
+    "preview_sha256": "f83cc4893515f8ce370673bcace5fa5851c14b4c2030f07d5ec8a06b2d6137c5",
+    "status": "suggested",
+    "reasons": [],
+    "source_skew_ccw_deg": -0.499,
+    "diagnostics": {
+      "components": 255,
+      "ink_fraction": 0.11337,
+      "thumbnail_size": [
+        384,
+        191
+      ],
+      "peak_deg": -0.5,
+      "peak_ratio": 7.979,
+      "line_peaks": 7,
+      "band_peaks_deg": [
+        -0.5,
+        -1.0
+      ]
+    }
+  },
+  "export": {
+    "schema": 1,
+    "kind": "margin-compass-export",
+    "created_utc": "2026-12-01T18:25:09+00:00",
+    "review_sha256": "bf1c67ba771257495e001e607026552661d8ba079fbdbbc526d6bea8980d85ab",
+    "source_name": "page.png",
+    "input_sha256": "341a6f0a61557662b02734a9b6e56ec33a915b2c41886b97509dedf2a43b47a3",
+    "model_sha256": "03993312e4567be9e1e47a26bfdacbb2b1fd7d51fa5d1bf8cf35785f9ccd2335",
+    "suggested_source_skew_ccw_deg": -0.499,
+    "review_status": "suggested",
+    "review_reasons": [],
+    "decision": "override",
+    "reviewer": "Scripted replay",
+    "note": "Exercise override using one-decimal rounding.",
+    "confirmed_source_skew_ccw_deg": -0.5,
+    "applied_rotation_ccw_deg": 0.5,
+    "resampling": "bicubic / expand / white",
+    "source_size": [
+      384,
+      191
+    ],
+    "output_size": [
+      386,
+      195
+    ],
+    "output_sha256": "da300d9d925b60192ed832003ad3ae66b7a2d0c667ac05cf5a6792969721962a"
+  },
+  "verified_output_hash": true,
+  "reestimated_after_export": {
+    "status": "suggested",
+    "reasons": [],
+    "source_skew_ccw_deg": 0.0207,
+    "diagnostics": {
+      "components": 257,
+      "ink_fraction": 0.11824,
+      "thumbnail_size": [
+        386,
+        195
+      ],
+      "peak_deg": 0.0,
+      "peak_ratio": 8.132,
+      "line_peaks": 8,
+      "band_peaks_deg": [
+        0.0,
+        -0.5
+      ]
+    }
+  },
+  "perturbations": [
+    {
+      "injected_ccw_deg": -3,
+      "source_estimate_deg": -3.4451,
+      "observed_change_deg": -2.9461,
+      "change_error_deg": 0.0539,
+      "status": "suggested",
+      "reasons": []
+    },
+    {
+      "injected_ccw_deg": -1.5,
+      "source_estimate_deg": -1.9729,
+      "observed_change_deg": -1.4739,
+      "change_error_deg": 0.0261,
+      "status": "suggested",
+      "reasons": []
+    },
+    {
+      "injected_ccw_deg": 1.5,
+      "source_estimate_deg": 0.9875,
+      "observed_change_deg": 1.4865,
+      "change_error_deg": -0.0135,
+      "status": "suggested",
+      "reasons": []
+    },
+    {
+      "injected_ccw_deg": 3,
+      "source_estimate_deg": 2.538,
+      "observed_change_deg": 3.037,
+      "change_error_deg": 0.037,
+      "status": "suggested",
+      "reasons": []
+    }
+  ]
+}

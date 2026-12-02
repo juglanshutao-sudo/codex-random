@@ -1,0 +1,25 @@
+{
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P15",
+  "slot": "P15",
+  "name": "Cadence Gears",
+  "category": "E",
+  "purpose": "骑行数据分析者无电子档位日志时从踏频和轮速复原传动状态",
+  "main_user_action": "用标定骑行记录学习档位簇，对新骑行标记换挡与低证据段，纠正后复核",
+  "core_mechanism": "在有踏频有效段按轮速与踏频比无监督训练一维混合分布，拒绝滑行与不确定区间，导出换挡轨迹",
+  "inputs_outputs": "带速度和踏频的时间序列 → 保存模型、逐行档位证据与换挡区段",
+  "path": "cadence-gears--a83f6b--p15",
+  "owner": "/root/p15",
+  "exploratory": false,
+  "status": "V1 独立评审已完成",
+  "acceptance": "pending",
+  "registration_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
+  "claim_event": "507e36c1-4cc3-4268-bb83-33de0ee5569f",
+  "versions": {
+    "v1": "5705e508c3dd721e25ca61a2d8e2de852cbd0a86"
+  },
+  "version": "5705e508c3dd721e25ca61a2d8e2de852cbd0a86",
+  "demo": "examples/evaluation.json",
+  "source": "README.md",
+  "run": "python cadence.py infer examples/labeled.json examples/holdout.csv review.csv"
+}

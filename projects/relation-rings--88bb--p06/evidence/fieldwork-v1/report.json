@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "selected": 3,
+    "exported": 1,
+    "rejected": 2
+  },
+  "relations": [
+    {
+      "relation_id": 91,
+      "name": "Nested islands",
+      "member_count": 5,
+      "status": "exported",
+      "issues": [],
+      "rings": [
+        {
+          "outer": [
+            10,
+            13
+          ],
+          "inner": [
+            [
+              17
+            ]
+          ]
+        },
+        {
+          "outer": [
+            19
+          ],
+          "inner": [
+            [
+              22
+            ]
+          ]
+        }
+      ],
+      "auxiliary_members": []
+    },
+    {
+      "relation_id": 92,
+      "name": "Review the role of the north edge",
+      "member_count": 2,
+      "status": "rejected",
+      "issues": [
+        {
+          "code": "open_endpoint",
+          "role": "outer",
+          "node_id": 1,
+          "point": [
+            0.0,
+            0.0
+          ],
+          "way_ids": [
+            10
+          ]
+        },
+        {
+          "code": "open_endpoint",
+          "role": "outer",
+          "node_id": 3,
+          "point": [
+            10.0,
+            10.0
+          ],
+          "way_ids": [
+            10
+          ]
+        },
+        {
+          "code": "open_endpoint",
+          "role": "inner",
+          "node_id": 1,
+          "point": [
+            0.0,
+            0.0
+          ],
+          "way_ids": [
+            13
+          ]
+        },
+        {
+          "code": "open_endpoint",
+          "role": "inner",
+          "node_id": 3,
+          "point": [
+            10.0,
+            10.0
+          ],
+          "way_ids": [
+            13
+          ]
+        }
+      ],
+      "rings": [],
+      "auxiliary_members": []
+    },
+    {
+      "relation_id": 93,
+      "name": "Coincident endpoints, distinct IDs",
+      "member_count": 2,
+      "status": "rejected",
+      "issues": [
+        {
+          "code": "open_endpoint",
+          "role": "outer",
+          "node_id": 1,
+          "point": [
+            0.0,
+            0.0
+          ],
+          "way_ids": [
+            10
+          ]
+        },
+        {
+          "code": "open_endpoint",
+          "role": "outer",
+          "node_id": 21,
+          "point": [
+            0.0,
+            0.0
+          ],
+          "way_ids": [
+            26
+          ]
+        }
+      ],
+      "rings": [],
+      "auxiliary_members": []
+    }
+  ]
+}

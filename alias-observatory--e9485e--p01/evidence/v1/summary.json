@@ -1,0 +1,241 @@
+{
+  "first_seed": 41000,
+  "trials_per_condition": 512,
+  "conditions": {
+    "nominal": {
+      "n_paired_trials": 512,
+      "recovery_by_budget": {
+        "disagreement": [
+          0.53125,
+          0.736328125,
+          0.828125
+        ],
+        "random": [
+          0.53125,
+          0.64453125,
+          0.701171875
+        ],
+        "center": [
+          0.53125,
+          0.5390625,
+          0.537109375
+        ],
+        "alternating_edges": [
+          0.53125,
+          0.701171875,
+          0.818359375
+        ]
+      },
+      "final_by_true_frequency": {
+        "0.22": {
+          "disagreement": 0.8359375,
+          "random": 0.6953125,
+          "center": 0.54296875,
+          "alternating_edges": 0.82421875
+        },
+        "0.78": {
+          "disagreement": 0.8203125,
+          "random": 0.70703125,
+          "center": 0.53125,
+          "alternating_edges": 0.8125
+        }
+      },
+      "final_ties": {
+        "disagreement": 0,
+        "random": 0,
+        "center": 0,
+        "alternating_edges": 0
+      },
+      "paired_difference": 0.126953125,
+      "paired_ci95": [
+        0.076171875,
+        0.177734375
+      ],
+      "discordant": {
+        "design_better": 123,
+        "random_better": 58
+      },
+      "paired_outcomes": {
+        "-1.0": 58,
+        "0.0": 331,
+        "1.0": 123
+      }
+    },
+    "narrow": {
+      "n_paired_trials": 512,
+      "recovery_by_budget": {
+        "disagreement": [
+          0.53125,
+          0.5625,
+          0.58984375
+        ],
+        "random": [
+          0.53125,
+          0.55078125,
+          0.568359375
+        ],
+        "center": [
+          0.53125,
+          0.5390625,
+          0.537109375
+        ],
+        "alternating_edges": [
+          0.53125,
+          0.560546875,
+          0.6015625
+        ]
+      },
+      "final_by_true_frequency": {
+        "0.22": {
+          "disagreement": 0.5390625,
+          "random": 0.57421875,
+          "center": 0.54296875,
+          "alternating_edges": 0.5859375
+        },
+        "0.78": {
+          "disagreement": 0.640625,
+          "random": 0.5625,
+          "center": 0.53125,
+          "alternating_edges": 0.6171875
+        }
+      },
+      "final_ties": {
+        "disagreement": 0,
+        "random": 0,
+        "center": 0,
+        "alternating_edges": 0
+      },
+      "paired_difference": 0.021484375,
+      "paired_ci95": [
+        -0.037109375,
+        0.078125
+      ],
+      "discordant": {
+        "design_better": 117,
+        "random_better": 106
+      },
+      "paired_outcomes": {
+        "-1.0": 106,
+        "0.0": 289,
+        "1.0": 117
+      }
+    },
+    "zero": {
+      "n_paired_trials": 512,
+      "recovery_by_budget": {
+        "disagreement": [
+          0.53125,
+          0.54296875,
+          0.5390625
+        ],
+        "random": [
+          0.53125,
+          0.54296875,
+          0.5390625
+        ],
+        "center": [
+          0.53125,
+          0.54296875,
+          0.5390625
+        ],
+        "alternating_edges": [
+          0.53125,
+          0.54296875,
+          0.5390625
+        ]
+      },
+      "final_by_true_frequency": {
+        "0.22": {
+          "disagreement": 0.55859375,
+          "random": 0.55859375,
+          "center": 0.55859375,
+          "alternating_edges": 0.55859375
+        },
+        "0.78": {
+          "disagreement": 0.51953125,
+          "random": 0.51953125,
+          "center": 0.51953125,
+          "alternating_edges": 0.51953125
+        }
+      },
+      "final_ties": {
+        "disagreement": 0,
+        "random": 0,
+        "center": 0,
+        "alternating_edges": 0
+      },
+      "paired_difference": 0.0,
+      "paired_ci95": [
+        0.0,
+        0.0
+      ],
+      "discordant": {
+        "design_better": 0,
+        "random_better": 0
+      },
+      "paired_outcomes": {
+        "0.0": 512
+      }
+    },
+    "noisy_edges": {
+      "n_paired_trials": 512,
+      "recovery_by_budget": {
+        "disagreement": [
+          0.53125,
+          0.634765625,
+          0.681640625
+        ],
+        "random": [
+          0.53125,
+          0.61328125,
+          0.626953125
+        ],
+        "center": [
+          0.53125,
+          0.5390625,
+          0.537109375
+        ],
+        "alternating_edges": [
+          0.53125,
+          0.611328125,
+          0.646484375
+        ]
+      },
+      "final_by_true_frequency": {
+        "0.22": {
+          "disagreement": 0.640625,
+          "random": 0.6171875,
+          "center": 0.54296875,
+          "alternating_edges": 0.62890625
+        },
+        "0.78": {
+          "disagreement": 0.72265625,
+          "random": 0.63671875,
+          "center": 0.53125,
+          "alternating_edges": 0.6640625
+        }
+      },
+      "final_ties": {
+        "disagreement": 0,
+        "random": 0,
+        "center": 0,
+        "alternating_edges": 0
+      },
+      "paired_difference": 0.0546875,
+      "paired_ci95": [
+        -0.00390625,
+        0.111328125
+      ],
+      "discordant": {
+        "design_better": 123,
+        "random_better": 95
+      },
+      "paired_outcomes": {
+        "-1.0": 95,
+        "0.0": 294,
+        "1.0": 123
+      }
+    }
+  },
+  "nominal_10pp_hypothesis": "inconclusive"
+}

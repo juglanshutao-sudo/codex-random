@@ -1,0 +1,14 @@
+E
+======================================================================
+ERROR: test_debrief_compares_returnable_and_dead_end_branches (test_floe.ExpeditionTests.test_debrief_compares_returnable_and_dead_end_branches)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/floe-survey--2791--p10/test_floe.py", line 45, in test_debrief_compares_returnable_and_dead_end_branches
+    options = floe.alternatives(lake, floe.replay(lake,prefix)[-1])
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'floe' has no attribute 'alternatives'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

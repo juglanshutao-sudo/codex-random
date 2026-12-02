@@ -1,0 +1,21 @@
+{
+  "batch_id": "20261202-3eeb2655",
+  "project_id": "20261202-3eeb2655-P07",
+  "slot": "P07",
+  "title": "轮包择验",
+  "category": "C",
+  "owner": "/root/p07",
+  "purpose": "发布维护者检查离线Python轮包能否覆盖目标解释器",
+  "main_user_action": "发布维护者检查离线Python轮包能否覆盖目标解释器",
+  "core_mechanism": "展开wheel压缩兼容标签并按每个目标有序标签计算最佳可用包与空缺",
+  "project_path": "projects/wheel-tags--3eeb--p07",
+  "inputs_outputs": "wheel文件名及目标标签→覆盖矩阵与诊断",
+  "validation": "packaging标准和真实文件名",
+  "name": "轮包择验",
+  "description": "发布维护者检查离线Python轮包能否覆盖目标解释器",
+  "status": "独立评审中",
+  "version": "728d57c",
+  "exploratory": false,
+  "demand_evidence": [],
+  "reviewers": []
+}

@@ -1,0 +1,172 @@
+{
+  "file": "examples/sorted.parquet",
+  "predicates": [
+    "meter (int32) ge 120",
+    "meter (int32) lt 135"
+  ],
+  "verified": true,
+  "summary": {
+    "groups": 8,
+    "skipped_groups": 6,
+    "rows": 256,
+    "skipped_rows": 192,
+    "skipped_compressed_column_bytes": 5343,
+    "matching_rows": 15,
+    "wrongly_skipped_rows": 0,
+    "kept_empty_groups": 0
+  },
+  "row_groups": [
+    {
+      "group": 0,
+      "rows": 32,
+      "compressed_column_bytes": 711,
+      "decision": "skip",
+      "rules": [
+        {
+          "predicate": 0,
+          "excluded": true,
+          "reason": "[0, 31] excludes all matches"
+        },
+        {
+          "predicate": 1,
+          "excluded": false,
+          "reason": "[0, 31] allows a match"
+        }
+      ],
+      "matching_rows": 0
+    },
+    {
+      "group": 1,
+      "rows": 32,
+      "compressed_column_bytes": 924,
+      "decision": "skip",
+      "rules": [
+        {
+          "predicate": 0,
+          "excluded": true,
+          "reason": "[32, 63] excludes all matches"
+        },
+        {
+          "predicate": 1,
+          "excluded": false,
+          "reason": "[32, 63] allows a match"
+        }
+      ],
+      "matching_rows": 0
+    },
+    {
+      "group": 2,
+      "rows": 32,
+      "compressed_column_bytes": 919,
+      "decision": "skip",
+      "rules": [
+        {
+          "predicate": 0,
+          "excluded": true,
+          "reason": "[64, 95] excludes all matches"
+        },
+        {
+          "predicate": 1,
+          "excluded": false,
+          "reason": "[64, 95] allows a match"
+        }
+      ],
+      "matching_rows": 0
+    },
+    {
+      "group": 3,
+      "rows": 32,
+      "compressed_column_bytes": 930,
+      "decision": "keep",
+      "rules": [
+        {
+          "predicate": 0,
+          "excluded": false,
+          "reason": "[96, 127] allows a match"
+        },
+        {
+          "predicate": 1,
+          "excluded": false,
+          "reason": "[96, 127] allows a match"
+        }
+      ],
+      "matching_rows": 8
+    },
+    {
+      "group": 4,
+      "rows": 32,
+      "compressed_column_bytes": 923,
+      "decision": "keep",
+      "rules": [
+        {
+          "predicate": 0,
+          "excluded": false,
+          "reason": "[128, 159] allows a match"
+        },
+        {
+          "predicate": 1,
+          "excluded": false,
+          "reason": "[128, 159] allows a match"
+        }
+      ],
+      "matching_rows": 7
+    },
+    {
+      "group": 5,
+      "rows": 32,
+      "compressed_column_bytes": 925,
+      "decision": "skip",
+      "rules": [
+        {
+          "predicate": 0,
+          "excluded": false,
+          "reason": "[160, 191] allows a match"
+        },
+        {
+          "predicate": 1,
+          "excluded": true,
+          "reason": "[160, 191] excludes all matches"
+        }
+      ],
+      "matching_rows": 0
+    },
+    {
+      "group": 6,
+      "rows": 32,
+      "compressed_column_bytes": 929,
+      "decision": "skip",
+      "rules": [
+        {
+          "predicate": 0,
+          "excluded": false,
+          "reason": "[192, 223] allows a match"
+        },
+        {
+          "predicate": 1,
+          "excluded": true,
+          "reason": "[192, 223] excludes all matches"
+        }
+      ],
+      "matching_rows": 0
+    },
+    {
+      "group": 7,
+      "rows": 32,
+      "compressed_column_bytes": 935,
+      "decision": "skip",
+      "rules": [
+        {
+          "predicate": 0,
+          "excluded": false,
+          "reason": "[224, 255] allows a match"
+        },
+        {
+          "predicate": 1,
+          "excluded": true,
+          "reason": "[224, 255] excludes all matches"
+        }
+      ],
+      "matching_rows": 0
+    }
+  ]
+}

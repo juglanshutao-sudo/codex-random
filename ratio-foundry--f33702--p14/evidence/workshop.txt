@@ -1,0 +1,18 @@
+Sixteen distinct loose wheels / five-stage study stock  |  nearest
+Target |input speed/output speed| = 1001/673 ; direction = either
+Stock (teeth x copies): 18x1, 20x1, 21x1, 24x1, 27x1, 28x1, 30x1, 32x1, 35x1, 36x1, 40x1, 42x1, 45x1, 48x1, 50x1, 54x1
+Relative error limit 1/4000: first met at 5 stage(s).
+
+Pareto choices (fewer external meshes, lower relative error)
+1 stage(s)  |  opposite output  |  relative error 107/27027
+  reduction 40/27  (1 optimal allocation(s))
+    driver->driven: 27->40   signed output/input = -27/40
+2 stage(s)  |  same output  |  relative error 127/490490
+  reduction 729/490  (1 optimal allocation(s))
+    driver->driven: 28->27 / 35->54   signed output/input = 490/729
+5 stage(s)  |  opposite output  |  relative error 1895/8444007
+  reduction 87808/59049  (2 optimal allocation(s))
+    driver->driven: 18->28 / 27->32 / 30->35 / 45->40 / 54->42   signed output/input = -59049/87808
+    driver->driven: 18->28 / 27->32 / 36->35 / 45->42 / 54->48   signed output/input = -59049/87808
+
+3090236 feasible allocations across 5 eligible stage count(s).

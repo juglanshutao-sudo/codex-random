@@ -1,0 +1,6 @@
+# Iterations
+
+| Stage | Goal | Change | Executed test and outcome | Remaining |
+|---|---|---|---|---|
+| V0 | Determine whether preferred cmap extraction plus exact subsets can beat greedy on real font files. | Built seven real fonts and a direct enumeration probe, including conflicting subtables and supplementary scalars. | `python3 -B probe_v0.py` produced greedy A,B,C and unique optimum B,C. The conflict excluded A and the legacy-only face yielded no positive mapping. [Raw outcomes](../evidence/v0.json) | Add byte-bound evidence, a bounded optimizer, verification and a usable CLI. |
+| V1 | Make the direct probe usable offline on user fonts and corpora. | Added explicit extraction, cardinality search, lower bounds, deterministic tie-breaking, per-face witnesses and signed report verification. Added reference and generated examples. | `python3 -B verify.py` ran 10 tests, including 512 enumerated small instances, 128 seeded trials, input permutation, interrupted search and evidence mutation. [Execution log](../evidence/verification-v1.txt) | Independent review pending. A document engineer with an existing priority list still cannot inspect how much request-specific coverage each face contributes in that order, an important part of the Fontconfig reference workflow. |

@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-43268cd3-P11",
+  "batch_id": "20261201-43268cd3",
+  "slot": "P11",
+  "category": "D",
+  "owner": "/root/p11",
+  "project_path": "running-thread--4326--p11",
+  "purpose": "刺子绣图案创作者",
+  "main_user_action": "编辑每行每列的起针相位，检查封闭区域并导出可数针的实体图纸",
+  "core_mechanism": "Hitomezashi 横纵跑针奇偶规则、平面格区连通标号和分步针谱",
+  "title": "走针格谱",
+  "keywords": [
+    "Hitomezashi",
+    "刺子绣",
+    "平面格区",
+    "实尺寸印版"
+  ],
+  "version": "V3",
+  "status": "独立复验通过",
+  "run": "python3 -m http.server 4411 --bind 127.0.0.1",
+  "demo": "fixtures/handkerchief.svg",
+  "exploration": false,
+  "demand_evidence": "https://sakepuppets.com/2013/10/02/hitomezashi-sashiko-a-tutorial/",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "fixtures/handkerchief.svg",
+    "fixtures/handkerchief.txt",
+    "evidence/mobile-edit.png",
+    "evidence/return-route.png",
+    "evidence/v3-core.txt",
+    "evidence/v3-print.txt",
+    "evidence/regions.png",
+    "fixtures/handkerchief-return.txt"
+  ],
+  "independent_reviews": [
+    {
+      "role": "visual",
+      "reviewer": "/root/p16",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P11-visual.md"
+    },
+    {
+      "role": "review",
+      "reviewer": "/root/p16",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P11-review.md"
+    },
+    {
+      "role": "final",
+      "reviewer": "/root/p16",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P11-final.md"
+    }
+  ],
+  "verified_code": "8bec75ed9d544044e60ca5c4558371622f4916e5",
+  "review": "../_lab/batches/20261201-43268cd3/reviews/P11-final.md"
+}

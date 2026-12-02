@@ -1,0 +1,9 @@
+[
+  {"op":"read"},
+  {"op":"dup"},
+  {"op":"jz","arg":5},
+  {"op":"push","arg":3},
+  {"op":"add"},
+  {"op":"out"},
+  {"op":"halt"}
+]

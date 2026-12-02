@@ -1,0 +1,12 @@
+{
+  "initial": {"x": 1, "y": 1},
+  "transactions": {
+    "A": [{"read": "y", "as": "r"}, {"write": "x", "from": "r"}],
+    "B": [{"read": "x", "as": "r"}, {"write": "y", "from": "r"}]
+  },
+  "schedule": [
+    ["A", "begin"], ["B", "begin"], ["A", "next"], ["B", "next"],
+    ["A", "next"], ["B", "next"], ["A", "commit"], ["B", "commit"]
+  ],
+  "invariant": {"sum": ["x", "y"], "at_least": 1}
+}

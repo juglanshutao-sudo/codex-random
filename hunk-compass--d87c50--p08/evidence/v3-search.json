@@ -1,0 +1,111 @@
+{
+  "python": "3.12.14",
+  "workload": "long equal prefix, single final match",
+  "records": [
+    {
+      "source_lines": 4096,
+      "anchor_lines": 128,
+      "expected_matches": [
+        3969
+      ],
+      "v1": {
+        "matches": [
+          3969
+        ],
+        "line_equalities": 512001,
+        "samples_ms": [
+          1.472682,
+          1.224328,
+          1.319094,
+          1.258359,
+          3.1631
+        ],
+        "median_ms": 1.319094
+      },
+      "v3": {
+        "matches": [
+          3969
+        ],
+        "line_equalities": 12537,
+        "samples_ms": [
+          0.364298,
+          0.404568,
+          0.358018,
+          0.328376,
+          0.328477
+        ],
+        "median_ms": 0.358018
+      }
+    },
+    {
+      "source_lines": 8192,
+      "anchor_lines": 256,
+      "expected_matches": [
+        7937
+      ],
+      "v1": {
+        "matches": [
+          7937
+        ],
+        "line_equalities": 2039809,
+        "samples_ms": [
+          4.792615,
+          4.643473,
+          4.588644,
+          4.634264,
+          4.943504
+        ],
+        "median_ms": 4.643473
+      },
+      "v3": {
+        "matches": [
+          7937
+        ],
+        "line_equalities": 25081,
+        "samples_ms": [
+          0.689319,
+          0.661142,
+          0.645175,
+          0.706677,
+          0.652833
+        ],
+        "median_ms": 0.661142
+      }
+    },
+    {
+      "source_lines": 16384,
+      "anchor_lines": 512,
+      "expected_matches": [
+        15873
+      ],
+      "v1": {
+        "matches": [
+          15873
+        ],
+        "line_equalities": 8142849,
+        "samples_ms": [
+          16.595298,
+          17.090448,
+          16.939589,
+          16.791943,
+          16.948149
+        ],
+        "median_ms": 16.939589
+      },
+      "v3": {
+        "matches": [
+          15873
+        ],
+        "line_equalities": 50169,
+        "samples_ms": [
+          1.755158,
+          1.845888,
+          2.202412,
+          1.637169,
+          1.721041
+        ],
+        "median_ms": 1.755158
+      }
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "model_part": "Models/assembly.model",
+  "source_unit": "centimeter",
+  "bed_mm": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      80.0,
+      80.0,
+      80.0
+    ]
+  ],
+  "tolerance_mm": 1e-07,
+  "status": "outside",
+  "build_items": 1,
+  "outside_instances": 1,
+  "instances": [
+    {
+      "path": "build[1]#3/component[1]#2/component[1]#1",
+      "object_id": 1,
+      "name": "wedge",
+      "bounds_mm": [
+        [
+          -10.0,
+          40.0,
+          0.0
+        ],
+        [
+          10.0,
+          70.0,
+          20.0
+        ]
+      ],
+      "size_mm": [
+        20.0,
+        30.0,
+        20.0
+      ],
+      "extreme_vertices": {
+        "min": [
+          1,
+          2,
+          0
+        ],
+        "max": [
+          0,
+          1,
+          3
+        ]
+      },
+      "vertices_used": 4,
+      "violations": [
+        {
+          "face": "x_min",
+          "excess_mm": 10.0,
+          "vertex": 1,
+          "world_mm": [
+            -10.0,
+            70.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "placement": {
+    "whole_build": {
+      "bounds_mm": [
+        [
+          -10.0,
+          40.0,
+          0.0
+        ],
+        [
+          10.0,
+          70.0,
+          20.0
+        ]
+      ],
+      "shift_interval_mm": [
+        [
+          10.0,
+          70.0
+        ],
+        [
+          -40.0,
+          10.0
+        ],
+        [
+          0.0,
+          60.0
+        ]
+      ],
+      "blocked_axes": [],
+      "nearest_shift_mm": [
+        10.0,
+        0.0,
+        0.0
+      ]
+    },
+    "build_items": [
+      {
+        "build_index": 1,
+        "bounds_mm": [
+          [
+            -10.0,
+            40.0,
+            0.0
+          ],
+          [
+            10.0,
+            70.0,
+            20.0
+          ]
+        ],
+        "shift_interval_mm": [
+          [
+            10.0,
+            70.0
+          ],
+          [
+            -40.0,
+            10.0
+          ],
+          [
+            0.0,
+            60.0
+          ]
+        ],
+        "blocked_axes": [],
+        "nearest_shift_mm": [
+          10.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  }
+}

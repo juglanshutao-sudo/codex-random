@@ -1,0 +1,22 @@
+{
+  "batch_id": "20261201-a27f6d49",
+  "slot": "P03",
+  "project_id": "20261201-a27f6d49-P03",
+  "title": "阈间 · Monotone Bench",
+  "category": "F",
+  "purpose": "标定人员比较已知单调真值的拟合失真",
+  "owner": "/root/p03",
+  "path": "monotone-bench--a27f--p03",
+  "core_mechanism": "三种插值在抖动网格的区间极值、倒退与积分误差",
+  "version": "08f1da5d6136bcda7ccfad50aeb6bf11b7606db3",
+  "status": "独立复核通过",
+  "run": "python bench.py run --out results",
+  "demo": "evidence/registered/study.png",
+  "review": "docs/review-question.md",
+  "reviews": [
+    "docs/review-question.md",
+    "docs/review-method.md",
+    "docs/review-reproduce.md"
+  ],
+  "review_status": "独立复核通过"
+}

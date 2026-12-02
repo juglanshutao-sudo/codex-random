@@ -1,0 +1,47 @@
+FF
+======================================================================
+FAIL: test_just_off_half_grid (test_core.CoreTests.test_just_off_half_grid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/cycle-amplitude--a9f31e--p02/test_core.py", line 37, in test_just_off_half_grid
+    self.assertEqual(list(measured(samples, D(1))), list(map(D, ["1","-1","1","-1"])))
+AssertionError: Lists differ: [Decimal('0'), Decimal('0'), Decimal('2'), Decimal('-2')] != [Decimal('1'), Decimal('-1'), Decimal('1'), Decimal('-1')]
+
+First differing element 0:
+Decimal('0')
+Decimal('1')
+
+- [Decimal('0'), Decimal('0'), Decimal('2'), Decimal('-2')]
++ [Decimal('1'), Decimal('-1'), Decimal('1'), Decimal('-1')]
+
+======================================================================
+FAIL: test_fine_grid_at_large_origin (test_core.CoreTests.test_fine_grid_at_large_origin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/cycle-amplitude--a9f31e--p02/test_core.py", line 46, in test_fine_grid_at_large_origin
+    self.assertEqual(list(measured(data, step, origin)),
+AssertionError: Lists differ: [Deci[29 chars]00000'), Decimal('100.000000000000000000000000[83 chars]00')] != [Deci[29 chars]0000000001'), Decimal('100.0000000000000000000[102 chars]99')]
+
+First differing element 0:
+Decimal('100.0000000000000000000000000')
+Decimal('100.000000000000000000000000000001')
+
+- [Decimal('100.0000000000000000000000000'),
++ [Decimal('100.000000000000000000000000000001'),
+?                                        +++++
+
+-  Decimal('100.0000000000000000000000000'),
++  Decimal('100.000000000000000000000000000003'),
+?                                        +++++
+
+-  Decimal('100.0000000000000000000000000'),
++  Decimal('100.000000000000000000000000000001'),
+?                                        +++++
+
+-  Decimal('100.0000000000000000000000000')]
++  Decimal('99.999999999999999999999999999999')]
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=2)

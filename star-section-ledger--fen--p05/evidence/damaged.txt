@@ -1,0 +1,7 @@
+data_fault
+  loop at line 2 | 1 complete rows | _a  _b  _c
+  _after = "complete"
+  _A = "duplicate"
+L5 C1  incomplete-row  Row 2 is missing _c.
+L7 C1  duplicate-tag  _A previously declared at [3, 1].
+1 blocks, 2 diagnostics

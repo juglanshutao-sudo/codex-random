@@ -1,0 +1,40 @@
+{
+  "project_id": "20261201-228c491e5f-P02",
+  "name": "索的自重 · Catenary Bias",
+  "slot": "P02",
+  "category": "F",
+  "owner": "20261201-228c491e5f/P02-lead",
+  "project_path": "catenary-bias--228c491e5f--p02",
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "exploratory": true,
+  "demand_driven": false,
+  "purpose": "结构工程学习者用垂跨测量反推索的水平张力",
+  "main_user_action": "正演垂度、反演水平张力、导出实验扫描",
+  "core_mechanism": "悬链线解析真值与小垂度抛物模型的误差随垂跨比改变",
+  "keywords": [
+    "catenary",
+    "horizontal tension",
+    "structural mechanics",
+    "uncertainty"
+  ],
+  "entry": "cable.py",
+  "evidence": [
+    "evidence/v1/summary.json",
+    "evidence/v1/sweep.csv",
+    "evidence/stages.md"
+  ],
+  "batch_id": "20261201-228c491e5f",
+  "owner_agent": "/root/p02",
+  "title": "索的自重",
+  "run": "python cable.py --help",
+  "demo": "evidence/crossings.png",
+  "research_validated": true,
+  "review": "reviews/README.md",
+  "verified_revision": "6dd2d989e7ddae99769b609cca9d72b5e08d22b4",
+  "independent_reviewers": [
+    "/root/literature",
+    "/root/methods",
+    "/root/reproduce"
+  ]
+}

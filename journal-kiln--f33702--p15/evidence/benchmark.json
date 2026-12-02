@@ -1,0 +1,62 @@
+{
+  "batches_per_run": 100,
+  "median": {
+    "after_bytes": 1067,
+    "append_100_ms": 260.01,
+    "before_bytes": 26200,
+    "compact_ms": 5.459,
+    "live_keys": 37,
+    "replay_after_ms": 0.181,
+    "replay_before_ms": 2.292
+  },
+  "ops_per_batch": 8,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "runs": [
+    {
+      "after_bytes": 1067,
+      "append_100_ms": 204.51,
+      "before_bytes": 26200,
+      "compact_ms": 4.719,
+      "live_keys": 37,
+      "replay_after_ms": 0.147,
+      "replay_before_ms": 2.096
+    },
+    {
+      "after_bytes": 1067,
+      "append_100_ms": 260.01,
+      "before_bytes": 26200,
+      "compact_ms": 4.961,
+      "live_keys": 37,
+      "replay_after_ms": 0.189,
+      "replay_before_ms": 2.91
+    },
+    {
+      "after_bytes": 1067,
+      "append_100_ms": 299.817,
+      "before_bytes": 26200,
+      "compact_ms": 5.459,
+      "live_keys": 37,
+      "replay_after_ms": 0.341,
+      "replay_before_ms": 3.695
+    },
+    {
+      "after_bytes": 1067,
+      "append_100_ms": 301.341,
+      "before_bytes": 26200,
+      "compact_ms": 6.305,
+      "live_keys": 37,
+      "replay_after_ms": 0.151,
+      "replay_before_ms": 2.292
+    },
+    {
+      "after_bytes": 1067,
+      "append_100_ms": 202.741,
+      "before_bytes": 26200,
+      "compact_ms": 6.284,
+      "live_keys": 37,
+      "replay_after_ms": 0.181,
+      "replay_before_ms": 1.608
+    }
+  ]
+}

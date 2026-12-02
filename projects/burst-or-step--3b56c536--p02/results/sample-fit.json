@@ -1,0 +1,50 @@
+{
+  "squared": {
+    "objective": 19.905876332451744,
+    "cuts": [
+      12,
+      13,
+      36
+    ],
+    "segments": [
+      {
+        "start": 0,
+        "stop": 12,
+        "level": 0
+      },
+      {
+        "start": 12,
+        "stop": 13,
+        "level": 5
+      },
+      {
+        "start": 13,
+        "stop": 36,
+        "level": 0
+      },
+      {
+        "start": 36,
+        "stop": 64,
+        "level": 2
+      }
+    ]
+  },
+  "capped": {
+    "objective": 14.139572994782638,
+    "cuts": [
+      36
+    ],
+    "segments": [
+      {
+        "start": 0,
+        "stop": 36,
+        "level": 0
+      },
+      {
+        "start": 36,
+        "stop": 64,
+        "level": 2
+      }
+    ]
+  }
+}

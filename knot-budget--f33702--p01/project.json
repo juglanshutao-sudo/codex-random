@@ -1,0 +1,32 @@
+{
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P01",
+  "slot": "P01",
+  "title": "KnotBudget · 节点预算实验室",
+  "category": "G",
+  "purpose": "核验不规则时序保留点，实测在线切段的成本及时间坐标敏感性",
+  "mechanism": "有理数斜率约束、有向捷径图、固定预算极小极大动态规划和全子集小样本基线",
+  "path": "knot-budget--f33702--p01",
+  "owner": "P01",
+  "status": "reviewed",
+  "run": "python3 -B knot.py fit examples/four.csv --epsilon 1",
+  "verify": "python3 -B -m unittest -q && python3 -B study.py --check",
+  "demo": "README.md",
+  "research": true,
+  "demand": false,
+  "docs": "docs/stages.md",
+  "core_mechanism": "有理数斜率约束、有向捷径图、固定预算极小极大动态规划和全子集小样本基线",
+  "review": "docs/reviews/README.md",
+  "reviewed_commit": "0f84a3ebae6b33cb4e3713ce56485dc062ff0be6",
+  "version": "V3 · 独立复验",
+  "reviewers": [
+    "p06",
+    "research_a",
+    "research_b"
+  ],
+  "acceptance": {
+    "delivered": false,
+    "demand": false,
+    "research": true
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "project_id": "20261201-3b56c536-P09",
+  "batch_id": "20261201-3b56c536",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "title": "Domino Scorebook",
+  "category": "B",
+  "mechanism": "Two-ended domino placement burns the adjacent live rack tile in the direction determined by placement side.",
+  "summary": "Three finite solitaire chapters with complete enumeration, point and sacrifice previews, and validated move-by-move replay.",
+  "status": "review_pending",
+  "version": "V1",
+  "entry": "index.html",
+  "evidence": ["evidence/probe.json", "evidence/browser.json", "evidence/desktop.png", "evidence/mobile.png", "evidence/completed.png", "METHODS.md"],
+  "screenshot": "evidence/desktop.png",
+  "verify_argv": ["python3", "tools/verify.py"]
+}

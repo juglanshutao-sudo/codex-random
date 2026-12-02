@@ -1,0 +1,35 @@
+Independent clean Git archive. Reviewer /root. competing-clocks--d87c50--p04 1d89a820487df2b4e6d7c14a570ab92608d0fe44
+$ python -B -m unittest discover -v
+test_hand_computed_simultaneous_events (test_clocks.RiskSetTests.test_hand_computed_simultaneous_events) ... ok
+test_inputs_and_horizon (test_clocks.RiskSetTests.test_inputs_and_horizon) ... ok
+test_seed_draw_order_and_truth (test_clocks.RiskSetTests.test_seed_draw_order_and_truth) ... ok
+test_single_cause_reduces_to_product_limit (test_clocks.RiskSetTests.test_single_cause_reduces_to_product_limit) ... ok
+test_uncensored_empirical_incidence (test_clocks.RiskSetTests.test_uncensored_empirical_incidence) ... ok
+test_unknown_tail_and_exhausted_mass (test_clocks.RiskSetTests.test_unknown_tail_and_exhausted_mass) ... ok
+test_all_competitor_fleet_keeps_aj_endpoint_in_registered_decision (test_study.DecisionTests.test_all_competitor_fleet_keeps_aj_endpoint_in_registered_decision) ... ok
+test_boundaries_do_not_sneak_through (test_study.DecisionTests.test_boundaries_do_not_sneak_through) ... ok
+test_intervals_measure_uncertainty_of_mean (test_study.DecisionTests.test_intervals_measure_uncertainty_of_mean) ... ok
+test_nested_caps_preserve_on_time_failures (test_support_stress.FollowUpTests.test_nested_caps_preserve_on_time_failures) ... ok
+test_probability_of_an_empty_risk_set (test_support_stress.FollowUpTests.test_probability_of_an_empty_risk_set) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.054s
+
+OK
+exit 0
+
+$ python -B study.py recheck
+id,scenario,quantity,mean,lower,upper,margin_low,margin_high,decision
+H1,strong,aj_bias,0.0026312250947407973,-0.00039108857657938574,0.00565353876606098,-0.01,0.01,supported
+H2,strong,mae_gain,0.13337095415093353,0.1286785229836727,0.13806338531819437,0.04,,supported
+H3,weak,estimate_gap,0.0051491069411152175,0.004867557578722369,0.005430656303508066,-0.01,0.01,supported
+H4,staggered,aj_bias,0.0006466040678376543,-0.003846836193278403,0.005140044328953711,-0.015,0.015,supported
+exit 0
+
+$ python -B support_stress.py stress-reproduction
+retained,fleets,risk_mean,risk_expected,empty_fleets,empty_fraction,empty_probability,aj_supported,km_supported,aj_zero_risk_tail,km_zero_risk_tail,available_aj_bias,available_aj_rmse
+1.0,2048,8.1435546875,8.135205575974565,0,0.0,0.00013449867033254523,2048,2048,0,0,0.0014025950398027086,0.0670421110761998
+0.25,2048,2.02197265625,2.0338013939936412,247,0.12060546875,0.12516211310759698,2026,1880,225,79,0.001344878613024279,0.11281283744161173
+0.1,2048,0.82763671875,0.8135205575974565,873,0.42626953125,0.44021441300725855,1796,1413,621,238,-0.0013913686515944722,0.16734553355587756
+0.0,2048,0.0,0.0,2048,1.0,1.0,0,0,0,0,,
+exit 0

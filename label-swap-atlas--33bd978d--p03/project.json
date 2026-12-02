@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P03",
+  "slot": "P03",
+  "title": "标注交换图谱",
+  "name": "标注交换图谱",
+  "version": "V3+",
+  "category": "F",
+  "project_path": "label-swap-atlas--33bd978d--p03",
+  "owner": "/root/p03",
+  "status": "研发与独立审查通过",
+  "purpose": "研究拥挤点图放置标签",
+  "main_user_action": "用确切最优值衡量局部交换挽回的标签数",
+  "core_mechanism": "矩形冲突图、1换2局部搜索、分支限界预言机",
+  "inputs_outputs": "坐标和候选框 → 布局、最优差距及反例",
+  "research": true,
+  "demand_evidenced": false,
+  "claim_sequence": 83,
+  "code_revision": "fd9b0ac9fbeb326e09b1458d835516e5f8ee51be",
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "run": "README.md",
+  "review": "reviews/README.md",
+  "demo": "evidence/atlas.html",
+  "stage_log": "docs/stages.md",
+  "result": "40 张拥挤图上换回 34/57 个缺失标注。最小度贪心得到 369 个，交换法 357 个，精确最优 380 个。桌面和手机的观察与复验均有截图。",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p05",
+      "role": "问题、资料与 MILP 预言机",
+      "path": "reviews/P03-p05.md"
+    },
+    {
+      "reviewer": "/root/p06",
+      "role": "方法与实现",
+      "path": "reviews/P03-p06.md"
+    },
+    {
+      "reviewer": "/root/p07",
+      "role": "独立重现与穷举反例",
+      "path": "reviews/P03-p07.md"
+    },
+    {
+      "reviewer": "/root/p14",
+      "role": "截图盲审及复验",
+      "path": "reviews/P03-p14-visual.md"
+    }
+  ],
+  "verified_artifacts": {
+    "evidence/summary.json": "42bf1f20043c7d7c486dc795feebe4656671fe17fdafb5d0e1a04c317631dc8f",
+    "evidence/escape-depth.json": "85d77224097f4cd41be402f6dbcfd092aa1edd822cc467e0fa23538d17617933",
+    "evidence/desktop.png": "aa0903476ad1f350bf65eff9af7ab2720189a1a9f1f834b890e6930da961ad59",
+    "evidence/mobile.png": "afc3687ffc85f5714983b9d3583dc3a569d5362ae2c0f2cba5272a667d9bed00"
+  }
+}

@@ -1,0 +1,7 @@
+# Repeated lateral shoots turn away from the main stem.
+axiom A
+angle 23
+heading 72
+rule A -> F[+B]F[-B]+A
+rule B -> F[-B]F+B
+rule F -> FF

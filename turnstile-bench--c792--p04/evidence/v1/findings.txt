@@ -1,0 +1,20 @@
+H1  fixed completed chips | 32 independent rotor configurations
+graph       chips   rotor RMSE   iid exact   MC RMSE
+path          127     0.003851    0.044093  0.040946
+path          509     0.000508    0.022025  0.020668
+ladder        127     0.003821    0.032161  0.031040
+ladder        509     0.000603    0.016065  0.015850
+grid          127     0.004901    0.043873  0.043905
+grid          509     0.001012    0.021915  0.022118
+H1 supported cells: 6/6
+
+H2  one transition kernel | 64 starting offsets
+chips    grouped RMSE    alternating RMSE    iid exact
+    8        0.457148            0.000000     0.176777
+   64        0.000000            0.000000     0.062500
+H2 conditions met: True
+
+H3  gate | 16 edge moves
+zero-phase: 1/1 undefined
+random walks: 101/256 undefined; conditional RMSE 0.448197; mean completions 1.296875
+H3 conditions met: True

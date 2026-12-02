@@ -1,0 +1,19 @@
+test_paraxial (unittest.loader._FailedTest.test_paraxial) ... ERROR
+
+======================================================================
+ERROR: test_paraxial (unittest.loader._FailedTest.test_paraxial)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_paraxial
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/lab-1202-7e32a9/refracted-arrival--7e32a9--p03/test_paraxial.py", line 3, in <module>
+    from paraxial import compare
+ModuleNotFoundError: No module named 'paraxial'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

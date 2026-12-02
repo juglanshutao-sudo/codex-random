@@ -1,0 +1,40 @@
+{
+  "status": "written",
+  "source": "fixtures/current.ini",
+  "source_sha256": "055e53849038ebb266ac86cf8fff4954c1acfdaa508c2f6d758e5337aed298f0",
+  "patch": "fixtures/tune.patch",
+  "patch_sha256": "c7bc4d8469375a0b54ff88ab2089ba07658ccaac10ce57583066be58ef672628",
+  "patch_labels": [
+    "a/maintenance.ini",
+    "b/maintenance.ini"
+  ],
+  "hunks": [
+    {
+      "number": 1,
+      "header": "@@ -2,3 +2,4 @@",
+      "declared_old_start": 2,
+      "old_lines": 3,
+      "new_lines": 4,
+      "status": "unique",
+      "candidates": [
+        4
+      ],
+      "offset": 2
+    },
+    {
+      "number": 2,
+      "header": "@@ -10,3 +11,3 @@",
+      "declared_old_start": 10,
+      "old_lines": 3,
+      "new_lines": 3,
+      "status": "unique",
+      "candidates": [
+        13
+      ],
+      "offset": 3
+    }
+  ],
+  "problems": [],
+  "result_sha256": "38cd8ab1c28713020fee0da0bae84c6bf75af368e142a4cfb448062f5d1d6e7c",
+  "output": "evidence/reconstructed.ini"
+}

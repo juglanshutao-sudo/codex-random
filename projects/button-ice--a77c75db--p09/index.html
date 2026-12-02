@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冰壶末局 · Button Ice</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="wrap brandbar"><div class="brand"><i class="stone-logo" aria-hidden="true"></i>BUTTON ICE</div><button id="rulesBtn" class="quiet">比赛规则 <span>?</span></button></div></header>
+<main class="wrap"><div class="heading"><div><p class="eyebrow">CURLING / SHORT MATCH</p><h1>冰壶末局</h1></div><span class="format">两局短赛 <b>/</b> 每队每局 3 壶</span></div>
+<div class="layout"><section class="rinkpanel"><div class="scorebar"><div class="team"><i class="team-mark red"></i><div>珊瑚队<small>玩家</small></div><strong id="redScore">0</strong></div>
+<div class="period"><span>局次</span><b id="endNo">01 / 02</b></div><div class="team away"><strong id="blueScore">0</strong><div>海蓝队<small>电脑</small></div><i class="team-mark blue"></i></div></div>
+<div class="icebox"><canvas id="ice" aria-label="俯视冰场，点击可调整投壶方向">冰场图</canvas></div>
+<div class="rinkfoot"><span id="situation"></span><span class="linemark">空场预计轨迹</span><button id="zoom" aria-pressed="false">放大营圈</button></div></section>
+<section class="console" aria-label="投壶控制"><div class="consoleTop"><p class="eyebrow" id="ctlTag">DELIVERY</p><span class="pill" id="turnPill"></span></div>
+<h2 id="ctlTitle">准备投壶</h2><p id="hint" class="hint" aria-live="polite"></p>
+<div id="controls"><div class="control"><label for="angle">瞄准角度</label><output id="angleVal" for="angle"></output><input id="angle" type="range" min="-18" max="18" step=".5" value="0"><div class="rangeends"><span>左侧 −18°</span><span>右侧 +18°</span></div></div>
+<div class="control"><label for="power">投掷力度</label><output id="powerVal" for="power"></output><input id="power" type="range" min="0" max="100" step="1" value="42"><div class="rangeends"><span>轻</span><span>重</span></div></div>
+<fieldset><legend>旋向</legend><div class="spin"><button data-spin="-1">左旋</button><button data-spin="0" aria-pressed="true">直推</button><button data-spin="1">右旋</button></div></fieldset></div>
+<div id="summary" hidden></div><button class="primary" id="action">投出冰壶 <span>→</span></button>
+<div class="speed"><label><input id="fast" type="checkbox"> 快速滑行</label><span id="hammer"></span></div>
+</section></div>
+<section class="record"><div class="recordhead"><div><p class="eyebrow">MATCH RECORD</p><h2>比赛记录</h2></div><div class="tools"><button id="replayBtn">逐投回放</button><button id="exportBtn">导出</button><button id="importBtn">导入</button><input id="file" type="file" accept=".json,application/json" hidden><button id="restart">新比赛</button></div></div>
+<p id="logLine"></p><div id="scoreSheet"></div></section>
+<p class="storage" aria-live="polite" id="message"></p>
+</main>
+<dialog id="rules"><div class="modalHead"><p class="eyebrow">RULEBOOK</p><button class="close" aria-label="关闭">×</button></div><h2>短赛规则</h2>
+<ol><li>每场两局，每局各投三壶。你执珊瑚红，首次先投。得分方下一局先投，空局保留后手。</li><li>调角度、力度与旋向后投出。虚线预览空场滑行，遇壶会改变路线。力度约 42 可靠近圆心，重投适合击打。</li><li>壶边触侧线、整壶越后线，或停稳后未完全越过前卫线，均移除。短赛省略扫冰、自由防守区保护和投短碰壶豁免。</li><li>压到营圈外缘即可入围。比对方最近入围壶更靠近圆心的己壶，每枚得一分。异队并列最近为空局。两局累计，平分则握手。</li></ol><button class="primary close">返回冰场</button></dialog>
+<dialog id="confirmNew"><h2>开始新比赛？</h2><p>当前比赛将被替换。可先导出，稍后再导入续赛。</p><div class="tools"><button class="close">继续当前比赛</button><button id="newOk">重新开赛</button></div></dialog>
+<script type="module" src="ui.mjs"></script></body></html>

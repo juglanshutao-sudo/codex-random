@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-43268cd3",
+  "project_id": "20261201-43268cd3-P03",
+  "slot": "P03",
+  "category": "F",
+  "owner": "/root/p03",
+  "project_path": "intermittent-desk--4326--p03",
+  "title": "断续需求试验场",
+  "purpose": "库存预测研究者",
+  "main_user_action": "按预测时点比较间歇序列的需求率",
+  "core_mechanism": "无前视滚动回测 Croston、SBA 与基线，区分稳态和变点",
+  "keywords": [
+    "间歇需求",
+    "Croston",
+    "SBA",
+    "滚动预测"
+  ],
+  "version": "V3",
+  "status": "独立复验通过",
+  "run": "python3 -B desk.py benchmark --out reproduced",
+  "demo": "evidence/weekly-policy.csv",
+  "verified_code": "d42e64dfdd9bc8b62b88cbca402bbea6ec32cac4",
+  "evidence": [
+    "PROTOCOL.md",
+    "reference/hypotheses.json",
+    "reference/seeds.csv",
+    "reference/summary.csv",
+    "evidence/weekly-policy.csv"
+  ],
+  "exploration": true,
+  "demand_evidence": null,
+  "independent_reviews": [
+    {
+      "role": "literature",
+      "reviewer": "/root/p01",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P03-literature.md"
+    },
+    {
+      "role": "method",
+      "reviewer": "/root/p06",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P03-method.md"
+    },
+    {
+      "role": "reproduce",
+      "reviewer": "/root/p04",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P03-reproduce.md"
+    },
+    {
+      "role": "final",
+      "reviewer": "/root/p12",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P03-final.md"
+    }
+  ],
+  "review": "../_lab/batches/20261201-43268cd3/reviews/P03-final.md"
+}
