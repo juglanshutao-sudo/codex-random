@@ -10,15 +10,20 @@
   "core_mechanism": "解析同项历史与显式重试扩展，区分矛盾与缺失运行",
   "inputs_outputs": "报告序列 → 测试轨迹、机器报告、门禁结果",
   "exploratory": false,
-  "version": "V1",
-  "status": "独立评审中",
-  "release_ready": false,
-  "verified_commit": null,
+  "version": "V3",
+  "status": "独立复验通过",
+  "release_ready": true,
+  "verified_commit": "f1baace4b0049f063b1fbaed1ef32d068e0b7af8",
   "code_commits": {
-    "V1": "87bd830158876f2072532025c01c4a915a159510"
+    "V1": "87bd830158876f2072532025c01c4a915a159510",
+    "final": "f1baace4b0049f063b1fbaed1ef32d068e0b7af8"
   },
   "demo": "evidence/demo.txt",
   "run": "python3 quarry.py examples/history.json",
   "demand_evidence": "README.md",
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "verified_result": "禁用后失败被正确识别为一次失败，Surefire 的一次恢复和三次耗尽均可追溯。",
+  "reviewers": [
+    "/root"
+  ]
 }
