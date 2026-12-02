@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 
 import trace_study as study
 import numpy as np
+from threadpoolctl import threadpool_info, threadpool_limits
 
 ROOT = Path(__file__).resolve().parent
 PLAN = json.loads((ROOT / "docs/preregistration.json").read_text())["implementation_freeze"]
@@ -42,9 +43,22 @@ def parse(argv=None):
     return args
 
 
-def registered(args):
-    return (args.dim, args.rank, args.budget, args.spikes, args.trials, args.bootstrap,
-            args.seed, args.orientation) == (256, 4, 48, DEFAULT_SPIKES, 512, 5000, 20261202, "random")
+def runtime_environment():
+    pools = [{k: p.get(k) for k in ("internal_api", "version", "num_threads", "architecture")}
+             for p in threadpool_info() if p["user_api"] == "blas"]
+    return {"numpy": np.__version__, "blas_pools": pools}
+
+
+def registered(args, runtime=None):
+    runtime = runtime_environment() if runtime is None else runtime
+    pools = runtime["blas_pools"]
+    matches_numerics = (runtime["numpy"] == "2.3.5" and bool(pools)
+                        and all(p["num_threads"] == 1 for p in pools))
+    return matches_numerics and (
+        args.dim, args.rank, args.budget, args.spikes, args.trials, args.bootstrap,
+        args.seed, args.orientation
+    ) == (PLAN["dimension"], PLAN["rank"], PLAN["budget"], DEFAULT_SPIKES, PLAN["trials"],
+          PLAN["bootstrap_draws"], PLAN["seed"], "random")
 
 
 def ratio_intervals(errors, draws, seed, defined):
@@ -64,7 +78,7 @@ def ratio_intervals(errors, draws, seed, defined):
     return ratios
 
 
-def summarize(args, groups):
+def summarize(args, groups, is_registered):
     ordered = sorted(groups)
     data = np.array([[[r["hutch_rel"], r["hutchpp_rel"]] for r in groups[s]] for s in ordered])
     errors = data.transpose(1, 0, 2)
@@ -79,11 +93,21 @@ def summarize(args, groups):
         stat = {"spike":s, "trace":rows[0]["truth"], "hutch_rrmse":float(rms[0]),
                 "hutchpp_rrmse":float(rms[1]), "ratio":None, "ratio_ci":None,
                 "endpoint":"descriptive", "decision":None}
+        theory = study.analytic_hutch_rrmse(args.dim, args.rank, args.budget, s, args.orientation)
+        squared = errors[:, i, 0] ** 2
+        mse_se = float(np.std(squared, ddof=1) / np.sqrt(args.trials))
+        stat.update(hutch_rrmse_theory=float(theory),
+                    hutch_rrmse_over_theory=float(rms[0] / theory) if theory else None,
+                    hutch_mse_standard_error=mse_se,
+                    hutch_mse_calibration_z=float((squared.mean() - theory**2) / mse_se) if mse_se else None,
+                    ratio_grid95_ci=None)
         if defined[i]:
             stat["ratio"] = float(rms[1] / rms[0])
             if np.all(np.isfinite(ratio_draws[:, i])):
                 stat["ratio_ci"] = np.quantile(ratio_draws[:, i], [0.0125, 0.9875]).tolist()
-        if registered(args) and s in (0.25, 256):
+                tail = 0.05 / (2 * len(ordered))
+                stat["ratio_grid95_ci"] = np.quantile(ratio_draws[:, i], [tail, 1-tail]).tolist()
+        if is_registered and s in (0.25, 256):
             stat["endpoint"] = "primary"
             if stat["ratio_ci"]:
                 lo, hi = stat["ratio_ci"]
@@ -109,18 +133,29 @@ def chart(summary, args, directory):
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.4), layout="constrained")
     for field, name, color in (("hutch_rrmse","Hutchinson","#216783"),("hutchpp_rrmse","Hutch++","#ac471d")):
         axes[0].plot(x, 100*np.array([v[field] for v in summary]), "o-", color=color, label=name)
+    axes[0].plot(x, [100*v["hutch_rrmse_theory"] for v in summary], "x--", color="#303a3e",
+                 label="Hutchinson theory", markersize=6, linewidth=.9)
     axes[0].set_ylabel("Relative RMSE (%)")
-    axes[0].set_yscale("symlog", linthresh=0.01)
+    measured = [v[k] for v in summary for k in ("hutch_rrmse", "hutchpp_rrmse") if v[k] > 0]
+    if measured and max(measured) / min(measured) > 10:
+        axes[0].set_yscale("symlog", linthresh=0.01)
+    else:
+        axes[0].set_ylim(bottom=0)
     axes[0].legend(frameon=False)
     for i, row in enumerate(summary):
-        ci, point = row["ratio_ci"], row["ratio"]
+        ci, point = row["ratio_grid95_ci"], row["ratio"]
         if ci:
             axes[1].vlines(i, *ci, color="#283e70", lw=2)
         if point is not None:
             axes[1].plot(i, point, "o", color="#283e70")
     axes[1].axhline(1, ls="--", color="#555555", label="Equal RMSE")
     axes[1].set_ylabel("Hutch++ / Hutchinson RMSE")
-    axes[1].set_yscale("symlog", linthresh=.1)
+    axes[1].set_title("95% simultaneous grid intervals", fontsize=10)
+    bounds = [v for row in summary if row["ratio_grid95_ci"] for v in row["ratio_grid95_ci"] if v > 0]
+    if bounds and max(bounds) / min(bounds) > 10:
+        axes[1].set_yscale("symlog", linthresh=.1)
+    else:
+        axes[1].set_ylim(bottom=0)
     axes[1].legend(frameon=False)
     if all(row["ratio"] is None for row in summary):
         axes[1].text(.5, .7, "Ratio undefined", transform=axes[1].transAxes, ha="center")
@@ -135,6 +170,14 @@ def chart(summary, args, directory):
 
 
 def write_run(args, directory):
+    # Limit pools already loaded by a host process and restore their settings at exit.
+    with threadpool_limits(limits=1, user_api="blas"):
+        runtime = runtime_environment()
+        return _write_limited(args, directory, runtime)
+
+
+def _write_limited(args, directory, runtime):
+    is_registered = registered(args, runtime)
     groups = {s: [] for s in args.spikes}
     for trial in range(args.trials):
         inputs = study.inputs(args.dim, args.rank, args.budget, args.seed, trial, args.orientation)
@@ -143,7 +186,7 @@ def write_run(args, directory):
     rows = [row for group in groups.values() for row in group]
     with (directory / "trials.csv").open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=rows[0]); writer.writeheader(); writer.writerows(rows)
-    summary = summarize(args, groups)
+    summary = summarize(args, groups, is_registered)
     primary = [r["decision"] for r in summary if r["endpoint"]=="primary"]
     if not primary:
         decision = "descriptive only"
@@ -153,11 +196,13 @@ def write_run(args, directory):
         decision = "conjunction supported in registered setting"
     else:
         decision = "conjunction inconclusive"
-    metadata = {"study":"trace-spectrum-crossover","protocol":"registered" if registered(args) else "exploratory",
+    metadata = {"study":"trace-spectrum-crossover","protocol":"registered" if is_registered else "exploratory",
                 "decision":decision,"configuration":{k:v for k,v in vars(args).items() if k!="out"},
                 "versions":{"python":platform.python_version(),"numpy":np.__version__},
                 "blas_build":np.show_config(mode="dicts").get("Build Dependencies",{}).get("blas",{}),
-                "single_thread_env":{k:os.environ[k] for k in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS")},
+                "runtime":runtime,
+                "calibration":"The theoretical baseline is marginal over Haar subspaces and probes. MSE standard error uses independent replicate squared errors.",
+                "grid_interval":"95% approximate familywise paired percentile intervals; Bonferroni across all sampled amplitudes",
                 "interval":"97.5% paired replicate bootstrap percentile; intermediate levels descriptive",
                 "results":summary}
     (directory/"summary.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2, allow_nan=False)+"\n")

@@ -1,9 +1,4 @@
 """Fixed-budget implicit trace estimators and independent numerical controls."""
-import os
-for _thread_var in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS",
-                    "BLIS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
-    os.environ[_thread_var] = "1"
-
 from dataclasses import dataclass
 from time import perf_counter_ns
 import numpy as np
@@ -41,6 +36,14 @@ class CountedOperator:
 
 def spike_operator(basis, spike):
     return lambda x: x + spike * (basis @ (basis.T @ x))
+
+
+def analytic_hutch_rrmse(dimension, rank, budget, spike, orientation):
+    """Marginal Rademacher RRMSE for a Haar subspace or coordinate spike."""
+    if orientation == "diagonal":
+        return 0.0
+    variance_factor = 2 * rank * (dimension - rank) / ((dimension + 2) * budget)
+    return spike * np.sqrt(variance_factor) / (dimension + rank * spike)
 
 
 def hutchinson(op, probes):

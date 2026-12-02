@@ -13,7 +13,7 @@
   "id": "20261202-c7a91-P01",
   "study_id": "trace-spectrum-crossover",
   "description": "在相同矩阵向量乘预算下，对比两种隐式迹估计器的误差与 QR 开销，保存配对试验、置信区间和对角反例。",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "status": "review",
   "entrypoint": "run.py",
   "run": "python run.py --out reproduced",
@@ -24,7 +24,7 @@
     "配对试验"
   ],
   "technology": "Python / NumPy / Matplotlib",
-  "stage": "V1",
+  "stage": "V3",
   "evidence": [
     "docs/preregistration.json",
     "evidence/main/summary.json",
@@ -32,8 +32,23 @@
     "evidence/main/crossover.png",
     "evidence/v0-controls.json",
     "evidence/tests-v1.txt",
-    "docs/stages.md"
+    "docs/stages.md",
+    "docs/grid-plan.json",
+    "evidence/v2-runtime.json",
+    "evidence/v2-v1-comparison.txt",
+    "evidence/tests-v3.txt",
+    "evidence/replay-v3.txt",
+    "evidence/crossover-grid/comparison.json",
+    "evidence/crossover-grid/trials.csv",
+    "evidence/crossover-grid/crossover.png",
+    "evidence/v3-sha256.txt"
   ],
-  "demo": "evidence/main/crossover.png",
-  "license": "MIT"
+  "demo": "evidence/crossover-grid/crossover.png",
+  "license": "MIT",
+  "review": [
+    "reviews/review_literature.md",
+    "reviews/review_method.md",
+    "reviews/review_replay.md"
+  ],
+  "review_status": "V1 independently reviewed; V3 awaiting independent retest"
 }

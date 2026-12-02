@@ -1,0 +1,28 @@
+{
+  "seed": 601193,
+  "trials": 768,
+  "budget": 48,
+  "orientation": "random",
+  "grid_size": 9,
+  "familywise_coverage_target": 0.95,
+  "above_one": [
+    4.0
+  ],
+  "below_one": [
+    5.5,
+    6.0,
+    7.0,
+    8.0,
+    12.0,
+    16.0
+  ],
+  "closest_oppositely_ranked_sampled_pair": [
+    4.0,
+    5.5
+  ],
+  "unresolved_on_grid": [
+    4.5,
+    5.0
+  ],
+  "scope": "Signs at sampled points; uniqueness, monotonicity and a continuous crossing location are untested."
+}
