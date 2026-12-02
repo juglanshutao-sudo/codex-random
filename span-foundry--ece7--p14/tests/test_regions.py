@@ -16,6 +16,9 @@ OPS = {"union": set.union, "intersection": set.intersection, "difference": set.d
 
 
 def raster(doc):
+    if "raw_bands" in doc:
+        return {(x, y) for y0, y1, spans in doc["raw_bands"] for lo, hi in spans
+                for x in range(lo, hi) for y in range(y0, y1)}
     if "rects" in doc:
         return {(x, y) for x0, y0, x1, y1 in doc["rects"] for x in range(x0, x1) for y in range(y0, y1)}
     a, b = map(raster, doc["args"])
@@ -96,6 +99,22 @@ class Regions(unittest.TestCase):
         for doc in fixtures:
             check_dense(self, doc)
         self.assertEqual(evaluate(fixtures[0])["bands"], [[0, 2, [[0, 5]]]])
+
+    def test_normalization_import_and_strict_storage(self):
+        pairs = [[0, 1, [[0, 1], [1, 2]]]]
+        stacked = [[0, 1, [[0, 2]]], [1, 2, [[0, 2]]]]
+        for bands, expected in ((pairs, [[0, 1, [[0, 2]]]]), (stacked, [[0, 2, [[0, 2]]]])):
+            with self.assertRaises(RegionError):
+                evaluate({"bands": bands})
+            self.assertEqual(evaluate({"raw_bands": bands})["bands"], expected)
+        raw = [[2, 3, [[8, 8], [4, 6]]], [-2, 2, [[5, 7], [3, 6], [3, 6]]],
+               [1, 4, [[0, 5]]], [2, 2, [[8, 9]]], [0, 1, []]]
+        check_dense(self, {"raw_bands": raw})
+        for op in OPS:
+            check_dense(self, {"op": op, "args": [{"raw_bands": raw}, {"rects": [[3, 0, 9, 2]]}]})
+        for bands in ([[2, 1, []]], [[0, 0, [[2, 1]]]], [[0, 1, [[False, 2]]]], [[2, 3, 4]]):
+            with self.assertRaises(RegionError):
+                evaluate({"raw_bands": bands})
 
     def test_invalid(self):
         invalid = [{}, {"rects": None}, {"rects": [[True, 0, 1, 2]]}, {"rects": [[2,0,1,2]]},

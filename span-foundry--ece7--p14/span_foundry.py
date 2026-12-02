@@ -39,6 +39,12 @@ def _add_band(bands, y0, y1, runs):
     bands.append((y0, y1, runs))
 
 
+def _record(changes, x0, y0, x1, y1):
+    if x0 < x1 and y0 < y1:
+        changes[y0].append((x0, x1, 1))
+        changes[y1].append((x0, x1, -1))
+
+
 def _from_rectangles(rectangles, where):
     changes = defaultdict(list)
     for i, rect in enumerate(_array(rectangles, where)):
@@ -46,10 +52,29 @@ def _from_rectangles(rectangles, where):
         x0, y0, x1, y1 = (_integer(v, at) for v in _array(rect, at, 4))
         if x0 > x1 or y0 > y1:
             raise RegionError(f"{at}: reversed endpoints")
-        if x0 == x1 or y0 == y1:
-            continue
-        changes[y0].append((x0, x1, 1))
-        changes[y1].append((x0, x1, -1))
+        _record(changes, x0, y0, x1, y1)
+    return _sweep(changes)
+
+
+def _from_raw_bands(value, where):
+    changes = defaultdict(list)
+    for i, band in enumerate(_array(value, where)):
+        at = f"{where}[{i}]"
+        y0, y1, spans = _array(band, at, 3)
+        _integer(y0, at + "[0]")
+        _integer(y1, at + "[1]")
+        if y0 > y1:
+            raise RegionError(f"{at}: reversed band endpoints")
+        for j, pair in enumerate(_array(spans, at + "[2]")):
+            pos = f"{at}[2][{j}]"
+            lo, hi = (_integer(x, pos) for x in _array(pair, pos, 2))
+            if lo > hi:
+                raise RegionError(f"{pos}: reversed span endpoints")
+            _record(changes, lo, y0, hi, y1)
+    return _sweep(changes)
+
+
+def _sweep(changes):
     bands = []
     deltas = {}
     levels = sorted(changes)
@@ -170,6 +195,8 @@ def _evaluate(node, where, depth):
     keys = set(node)
     if keys == {"rects"}:
         return _from_rectangles(node["rects"], where + ".rects")
+    if keys == {"raw_bands"}:
+        return _from_raw_bands(node["raw_bands"], where + ".raw_bands")
     if keys == {"bands"} or keys == {"bands", "area", "perimeter"}:
         bands = _read_bands(node["bands"], where + ".bands")
         if "area" in node:
@@ -184,7 +211,7 @@ def _evaluate(node, where, depth):
         args = _array(node["args"], where + ".args", 2)
         a, b = (_evaluate(arg, f"{where}.args[{i}]", depth + 1) for i, arg in enumerate(args))
         return _combine(a, b, name)
-    raise RegionError(f"{where}: expected rects, bands, a saved result, or op with args")
+    raise RegionError(f"{where}: expected rects, raw_bands, bands, a saved result, or op with args")
 
 
 def evaluate(document):
