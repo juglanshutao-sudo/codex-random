@@ -1,0 +1,688 @@
+[
+  {
+    "label": "build",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "build"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"compiler\": \"g++\",\n  \"executable\": \"/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code/boundary_vault/_bin/bv-chunker\",\n  \"profile\": \"bv-fastcdc-1\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "targeted-recovery-path-tests",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "test_recovery",
+      "test_paths",
+      "-v"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "",
+    "stderr": "test_all_six_capture_residues_dry_run_apply_and_idempotence (test_recovery.RecoveryContract.test_all_six_capture_residues_dry_run_apply_and_idempotence) ... ok\ntest_cleanup_crashes_leave_reachable_snapshots_and_resume (test_recovery.RecoveryContract.test_cleanup_crashes_leave_reachable_snapshots_and_resume) ... ok\ntest_corrupt_live_chunk_refuses_all_deletions (test_recovery.RecoveryContract.test_corrupt_live_chunk_refuses_all_deletions) ... ok\ntest_invalid_live_graph_and_tree_hash_refuse_all_deletions (test_recovery.RecoveryContract.test_invalid_live_graph_and_tree_hash_refuse_all_deletions) ... ok\ntest_live_temporary_hardlink_does_not_claim_freed_inode_bytes (test_recovery.RecoveryContract.test_live_temporary_hardlink_does_not_claim_freed_inode_bytes) ... ok\ntest_lock_modes_enforced_and_apply_requires_exclusive_handle (test_recovery.RecoveryContract.test_lock_modes_enforced_and_apply_requires_exclusive_handle) ... ok\ntest_new_snapshot_invalidates_expected_plan_and_preserves_promoted_objects (test_recovery.RecoveryContract.test_new_snapshot_invalidates_expected_plan_and_preserves_promoted_objects) ... ok\ntest_partial_repository_before_first_snapshot_can_be_cleaned (test_recovery.RecoveryContract.test_partial_repository_before_first_snapshot_can_be_cleaned) ... ok\ntest_replaced_candidate_shard_and_lock_invalidate_plan (test_recovery.RecoveryContract.test_replaced_candidate_shard_and_lock_invalidate_plan) ... ok\ntest_replacement_during_cleanup_stops_before_touching_replacement (test_recovery.RecoveryContract.test_replacement_during_cleanup_stops_before_touching_replacement) ... ok\ntest_shard_symlink_is_never_followed (test_recovery.RecoveryContract.test_shard_symlink_is_never_followed) ... ok\ntest_symlink_fifo_and_unknown_names_are_not_cleaned (test_recovery.RecoveryContract.test_symlink_fifo_and_unknown_names_are_not_cleaned) ... ok\ntest_ascii_and_utf8_file_and_directory_boundaries (test_paths.CompletePathBoundary.test_ascii_and_utf8_file_and_directory_boundaries) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 22.290s\n\nOK\n"
+  },
+  {
+    "label": "path-init-4096",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "init",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"chunker\": {\n    \"avg\": 8192,\n    \"max\": 65536,\n    \"min\": 2048,\n    \"mode\": \"fastcdc\",\n    \"normalization\": 2,\n    \"profile\": \"bv-fastcdc-1\"\n  },\n  \"encrypted\": false,\n  \"format\": 1,\n  \"message\": \"Local unencrypted snapshot repository initialized.\",\n  \"repository\": \"/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "path-verify-4096",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "verify",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096",
+      "47f32560660f57dd0213a0f2a16c377b20c10f66fad43ec05896cf713a673bfe"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"checked_files\": 1,\n  \"checked_reference_bytes\": 0,\n  \"issues\": [],\n  \"ok\": true,\n  \"snapshots\": 1,\n  \"unique_chunks\": 0,\n  \"verified_files\": 1\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "path-restore-4096",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "restore",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096",
+      "47f32560660f57dd0213a0f2a16c377b20c10f66fad43ec05896cf713a673bfe",
+      "--into",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-target-4096"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"bytes\": 0,\n  \"files\": 1,\n  \"published\": true,\n  \"snapshot\": \"47f32560660f57dd0213a0f2a16c377b20c10f66fad43ec05896cf713a673bfe\",\n  \"target\": \"/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-target-4096\",\n  \"verified\": true\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "path-init-4097",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "init",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"chunker\": {\n    \"avg\": 8192,\n    \"max\": 65536,\n    \"min\": 2048,\n    \"mode\": \"fastcdc\",\n    \"normalization\": 2,\n    \"profile\": \"bv-fastcdc-1\"\n  },\n  \"encrypted\": false,\n  \"format\": 1,\n  \"message\": \"Local unencrypted snapshot repository initialized.\",\n  \"repository\": \"/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "path-verify-4097",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "verify",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097",
+      "9abd31e999a6d117de1eda396cc69f4d295453083ace7fb9c44acab4ee0d8f88"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 3,
+    "expected_exit_code": 3,
+    "stdout": "{\n  \"checked_files\": 0,\n  \"checked_reference_bytes\": 0,\n  \"issues\": [\n    {\n      \"entry_type\": \"file\",\n      \"error\": \"snapshot path exceeds 4096 bytes\",\n      \"kind\": \"path\",\n      \"object\": \"1a80fb18953b40d45bcf45859d73dca9101788337a0877e6da46358ca556b608\",\n      \"path\": \"\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9x/\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9x/\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9x/\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9x/\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9x/\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9x/\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9x/\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9x/\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9x/\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9x/\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9x/\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9x/\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9x/\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9x/\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9x/\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9x/x\",\n      \"snapshot\": \"9abd31e999a6d117de1eda396cc69f4d295453083ace7fb9c44acab4ee0d8f88\"\n    }\n  ],\n  \"ok\": false,\n  \"snapshots\": 1,\n  \"unique_chunks\": 0,\n  \"verified_files\": 0\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "path-restore-4097",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "restore",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097",
+      "9abd31e999a6d117de1eda396cc69f4d295453083ace7fb9c44acab4ee0d8f88",
+      "--into",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-target-4097"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 3,
+    "expected_exit_code": 3,
+    "stdout": "",
+    "stderr": "{\"error\": \"integrity\", \"message\": \"snapshot path exceeds 4096 bytes\"}\n"
+  },
+  {
+    "label": "init",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "init",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"chunker\": {\n    \"avg\": 8192,\n    \"max\": 65536,\n    \"min\": 2048,\n    \"mode\": \"fastcdc\",\n    \"normalization\": 2,\n    \"profile\": \"bv-fastcdc-1\"\n  },\n  \"encrypted\": false,\n  \"format\": 1,\n  \"message\": \"Local unencrypted snapshot repository initialized.\",\n  \"repository\": \"/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "snapshot-0",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "snapshot",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/source"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"average_chunk_bytes\": 8259.0,\n  \"bytes\": 33036,\n  \"chunk_references\": 4,\n  \"compression_cpu_seconds\": 0.0005730859999999727,\n  \"cpu_seconds\": 0.011890386999999988,\n  \"directories\": 2,\n  \"elapsed_seconds\": 0.03038280000009763,\n  \"files\": 3,\n  \"new_object_bytes\": 33088,\n  \"new_objects\": 4,\n  \"new_raw_bytes\": 33036,\n  \"new_snapshot_bytes\": 442,\n  \"new_tree_bytes\": 1105,\n  \"reused_bytes\": 0,\n  \"snapshot\": \"b0f2cd56db2059cb319932e2a9f2f607aa66f19b733afefdd8b4811cc97eab76\",\n  \"tree\": \"b45775a42018061b4eed78438d1762d4cdc50f14307deaabf25caeb85b6c3e6a\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "snapshot-1",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "snapshot",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/source"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"average_chunk_bytes\": 6812.0,\n  \"bytes\": 34060,\n  \"chunk_references\": 5,\n  \"compression_cpu_seconds\": 0.0006313210000000041,\n  \"cpu_seconds\": 0.010195125,\n  \"directories\": 2,\n  \"elapsed_seconds\": 0.02469854499986468,\n  \"files\": 3,\n  \"new_object_bytes\": 34093,\n  \"new_objects\": 4,\n  \"new_raw_bytes\": 34041,\n  \"new_snapshot_bytes\": 442,\n  \"new_tree_bytes\": 1122,\n  \"reused_bytes\": 19,\n  \"snapshot\": \"1e087eb77f7e6df3ca7c9b2a4ea5321a02b9620baf743b0acaf2765a63f384b2\",\n  \"tree\": \"1032a6d857c6ea9eb3de0e18929922c484768402f9f21a8c3b29fd1ca60bd2f5\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "real-snapshot-crash",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "snapshot",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/source"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 86,
+    "expected_exit_code": 86,
+    "stdout": "",
+    "stderr": "fault injection: snapshot_temp_fsync\n"
+  },
+  {
+    "label": "base-dry-plan",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "recover",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"blockers\": [],\n  \"can_apply\": true,\n  \"candidate_count\": 6,\n  \"candidate_file_bytes\": 40647,\n  \"candidates\": [\n    {\n      \"file_bytes\": 442,\n      \"kind\": \"temporary\",\n      \"path\": \"snapshots/.tmp-2a42cbee90554d07bf35ae7951b83990\",\n      \"raw_sha256\": \"8531b500cf37401ca9dd7b91175f1ac8a6a86bb5eeb4fb805323d4286141665c\"\n    },\n    {\n      \"file_bytes\": 1122,\n      \"kind\": \"orphan_tree\",\n      \"path\": \"trees/4a9a33ecf0d4cb509216f7b61f4ee88dfa98cb33ee29767e9867fd629ffd2de7.json\",\n      \"raw_sha256\": \"4a9a33ecf0d4cb509216f7b61f4ee88dfa98cb33ee29767e9867fd629ffd2de7\"\n    },\n    {\n      \"file_bytes\": 8392,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/45/45bdd020d465b2bf34f721e65f4c985a69227e626cd7e0fa6a27e685354a0feb\",\n      \"raw_sha256\": \"1252dc52722a9158a105d2923f06224a245de5e97cc4c104312fdecd51bfeb6a\"\n    },\n    {\n      \"file_bytes\": 12711,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/5e/5e34c53cb85bd09b0c1d28673023a12f589ec985272358cd64d35ca28b6909aa\",\n      \"raw_sha256\": \"64e8c533a415d277ef901bcdda0bd580b3ee5d6891e9dfb239a037f9af198b9b\"\n    },\n    {\n      \"file_bytes\": 8306,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/7c/7c258c301f24d5777243db77ed3a241a372ac1aa13b3f1f43241b05af046b213\",\n      \"raw_sha256\": \"75b4bda5a9a029dcd78b49b8597513135873259f09f7657c2b0758c56f62f675\"\n    },\n    {\n      \"file_bytes\": 9674,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/ba/ba1a0d1e1d3caacf58a5c667b87bdabb589bcc34e7855b1cd3348908b20446e5\",\n      \"raw_sha256\": \"cc08bf3bff3f94cc9bcc5d3487c915344a97e39591f11703402f7ec1686a4762\"\n    }\n  ],\n  \"completed\": false,\n  \"estimated_reclaimable_allocated_bytes\": 61440,\n  \"estimated_reclaimable_file_bytes\": 40647,\n  \"graph_verified\": true,\n  \"live_verification\": {\n    \"checked_files\": 6,\n    \"checked_reference_bytes\": 67096,\n    \"issues\": [],\n    \"ok\": true,\n    \"snapshots\": 2,\n    \"unique_chunks\": 8,\n    \"verified_files\": 6\n  },\n  \"mode\": \"dry-run\",\n  \"ok\": true,\n  \"plan_token\": \"baae0417353fc9c38d5a486d6b5740981912fefc4bfcfc1cb64638cfcb5c7324\",\n  \"reachable\": {\n    \"object_ids\": [\n      \"0ea16744e4d020b2554359af0fbc9ab73c091694210a688815becd3618691cc0\",\n      \"22c39b98fed22fb068ff0ab89c2efd00ed2efbdd0dc5b4bfbdfeb9e36162066b\",\n      \"29a1967c54f0329d4ed0e41e63bd00575d3a21663063d5c710c1ccd8bb218631\",\n      \"3b2ba346f4c70630054a38eb09039413b12a01a771b9ca6fe4d6f5dc7753f8da\",\n      \"c697510e99381588d681e1d225033a432a524ab5f3915f9f523cb9398c3e33da\",\n      \"da1ad1a0d81bdcaf22b7edcbbe5a2f4979b54ffbb12d5a12ff5e19744ece2208\",\n      \"e1d4296171b43ded30666a785f41adff948865f1317281625cbaa80a43dd01ce\",\n      \"e8bbb54eadc162159509f8fd0bad553e58a4b292ba0e98f7a0f8edb859418dec\"\n    ],\n    \"objects\": 8,\n    \"snapshot_ids\": [\n      \"1e087eb77f7e6df3ca7c9b2a4ea5321a02b9620baf743b0acaf2765a63f384b2\",\n      \"b0f2cd56db2059cb319932e2a9f2f607aa66f19b733afefdd8b4811cc97eab76\"\n    ],\n    \"snapshots\": 2,\n    \"tree_ids\": [\n      \"1032a6d857c6ea9eb3de0e18929922c484768402f9f21a8c3b29fd1ca60bd2f5\",\n      \"b45775a42018061b4eed78438d1762d4cdc50f14307deaabf25caeb85b6c3e6a\",\n      \"c7a5a5b4f05e8bcf746e6dd29d42a9c3e0b6e6b82f48e5456542b640e1336d0d\"\n    ],\n    \"trees\": 3,\n    \"verified_files\": 6\n  },\n  \"removed\": [],\n  \"removed_entries\": 0,\n  \"unlinked_file_bytes\": 0\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "dry-run-hardlink",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "recover",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"blockers\": [],\n  \"can_apply\": true,\n  \"candidate_count\": 7,\n  \"candidate_file_bytes\": 40679,\n  \"candidates\": [\n    {\n      \"file_bytes\": 32,\n      \"kind\": \"temporary\",\n      \"path\": \"objects/e1/.tmp-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"raw_sha256\": \"d1175a0b5650ef9bc75fd72cec4264f7478cc8e1eaf585b6ead4e483a2fa59c6\"\n    },\n    {\n      \"file_bytes\": 442,\n      \"kind\": \"temporary\",\n      \"path\": \"snapshots/.tmp-2a42cbee90554d07bf35ae7951b83990\",\n      \"raw_sha256\": \"8531b500cf37401ca9dd7b91175f1ac8a6a86bb5eeb4fb805323d4286141665c\"\n    },\n    {\n      \"file_bytes\": 1122,\n      \"kind\": \"orphan_tree\",\n      \"path\": \"trees/4a9a33ecf0d4cb509216f7b61f4ee88dfa98cb33ee29767e9867fd629ffd2de7.json\",\n      \"raw_sha256\": \"4a9a33ecf0d4cb509216f7b61f4ee88dfa98cb33ee29767e9867fd629ffd2de7\"\n    },\n    {\n      \"file_bytes\": 8392,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/45/45bdd020d465b2bf34f721e65f4c985a69227e626cd7e0fa6a27e685354a0feb\",\n      \"raw_sha256\": \"1252dc52722a9158a105d2923f06224a245de5e97cc4c104312fdecd51bfeb6a\"\n    },\n    {\n      \"file_bytes\": 12711,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/5e/5e34c53cb85bd09b0c1d28673023a12f589ec985272358cd64d35ca28b6909aa\",\n      \"raw_sha256\": \"64e8c533a415d277ef901bcdda0bd580b3ee5d6891e9dfb239a037f9af198b9b\"\n    },\n    {\n      \"file_bytes\": 8306,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/7c/7c258c301f24d5777243db77ed3a241a372ac1aa13b3f1f43241b05af046b213\",\n      \"raw_sha256\": \"75b4bda5a9a029dcd78b49b8597513135873259f09f7657c2b0758c56f62f675\"\n    },\n    {\n      \"file_bytes\": 9674,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/ba/ba1a0d1e1d3caacf58a5c667b87bdabb589bcc34e7855b1cd3348908b20446e5\",\n      \"raw_sha256\": \"cc08bf3bff3f94cc9bcc5d3487c915344a97e39591f11703402f7ec1686a4762\"\n    }\n  ],\n  \"completed\": false,\n  \"estimated_reclaimable_allocated_bytes\": 61440,\n  \"estimated_reclaimable_file_bytes\": 40647,\n  \"graph_verified\": true,\n  \"live_verification\": {\n    \"checked_files\": 6,\n    \"checked_reference_bytes\": 67096,\n    \"issues\": [],\n    \"ok\": true,\n    \"snapshots\": 2,\n    \"unique_chunks\": 8,\n    \"verified_files\": 6\n  },\n  \"mode\": \"dry-run\",\n  \"ok\": true,\n  \"plan_token\": \"915c8097f67608f465814e89ba00748a49bc8f875da865f7cf029a0d81f96c26\",\n  \"reachable\": {\n    \"object_ids\": [\n      \"0ea16744e4d020b2554359af0fbc9ab73c091694210a688815becd3618691cc0\",\n      \"22c39b98fed22fb068ff0ab89c2efd00ed2efbdd0dc5b4bfbdfeb9e36162066b\",\n      \"29a1967c54f0329d4ed0e41e63bd00575d3a21663063d5c710c1ccd8bb218631\",\n      \"3b2ba346f4c70630054a38eb09039413b12a01a771b9ca6fe4d6f5dc7753f8da\",\n      \"c697510e99381588d681e1d225033a432a524ab5f3915f9f523cb9398c3e33da\",\n      \"da1ad1a0d81bdcaf22b7edcbbe5a2f4979b54ffbb12d5a12ff5e19744ece2208\",\n      \"e1d4296171b43ded30666a785f41adff948865f1317281625cbaa80a43dd01ce\",\n      \"e8bbb54eadc162159509f8fd0bad553e58a4b292ba0e98f7a0f8edb859418dec\"\n    ],\n    \"objects\": 8,\n    \"snapshot_ids\": [\n      \"1e087eb77f7e6df3ca7c9b2a4ea5321a02b9620baf743b0acaf2765a63f384b2\",\n      \"b0f2cd56db2059cb319932e2a9f2f607aa66f19b733afefdd8b4811cc97eab76\"\n    ],\n    \"snapshots\": 2,\n    \"tree_ids\": [\n      \"1032a6d857c6ea9eb3de0e18929922c484768402f9f21a8c3b29fd1ca60bd2f5\",\n      \"b45775a42018061b4eed78438d1762d4cdc50f14307deaabf25caeb85b6c3e6a\",\n      \"c7a5a5b4f05e8bcf746e6dd29d42a9c3e0b6e6b82f48e5456542b640e1336d0d\"\n    ],\n    \"trees\": 3,\n    \"verified_files\": 6\n  },\n  \"removed\": [],\n  \"removed_entries\": 0,\n  \"unlinked_file_bytes\": 0\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "token-without-apply",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "recover",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+      "--expect-plan",
+      "915c8097f67608f465814e89ba00748a49bc8f875da865f7cf029a0d81f96c26"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 2,
+    "expected_exit_code": 2,
+    "stdout": "",
+    "stderr": "{\"error\": \"invalid\", \"message\": \"--expect-plan is only valid with --apply\"}\n"
+  },
+  {
+    "label": "stale-token",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "recover",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+      "--apply",
+      "--expect-plan",
+      "915c8097f67608f465814e89ba00748a49bc8f875da865f7cf029a0d81f96c26"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 2,
+    "expected_exit_code": 2,
+    "stdout": "",
+    "stderr": "{\"error\": \"invalid\", \"message\": \"recovery plan changed; run a new dry-run before applying that plan\"}\n"
+  },
+  {
+    "label": "unknown-directory",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "recover",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+      "--apply"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 3,
+    "expected_exit_code": 3,
+    "stdout": "{\n  \"blockers\": [\n    {\n      \"error\": \"unrecognized repository entry; nothing will be removed\",\n      \"kind\": \"namespace\",\n      \"path\": \"unknown-directory\"\n    }\n  ],\n  \"can_apply\": false,\n  \"candidate_count\": 0,\n  \"candidate_file_bytes\": 0,\n  \"candidates\": [],\n  \"completed\": false,\n  \"estimated_reclaimable_allocated_bytes\": 0,\n  \"estimated_reclaimable_file_bytes\": 0,\n  \"graph_verified\": false,\n  \"live_verification\": null,\n  \"mode\": \"apply\",\n  \"ok\": false,\n  \"plan_token\": null,\n  \"reachable\": null,\n  \"removed\": [],\n  \"removed_entries\": 0,\n  \"unlinked_file_bytes\": 0\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "symlink",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "recover",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+      "--apply"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 3,
+    "expected_exit_code": 3,
+    "stdout": "{\n  \"blockers\": [\n    {\n      \"error\": \"recovery refuses symbolic links and non-regular entries\",\n      \"kind\": \"namespace\",\n      \"path\": \".tmp-cccccccccccccccccccccccccccccccc\"\n    }\n  ],\n  \"can_apply\": false,\n  \"candidate_count\": 0,\n  \"candidate_file_bytes\": 0,\n  \"candidates\": [],\n  \"completed\": false,\n  \"estimated_reclaimable_allocated_bytes\": 0,\n  \"estimated_reclaimable_file_bytes\": 0,\n  \"graph_verified\": false,\n  \"live_verification\": null,\n  \"mode\": \"apply\",\n  \"ok\": false,\n  \"plan_token\": null,\n  \"reachable\": null,\n  \"removed\": [],\n  \"removed_entries\": 0,\n  \"unlinked_file_bytes\": 0\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "new-root-verify",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "verify",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/new-root",
+      "--all"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"checked_files\": 9,\n  \"checked_reference_bytes\": 106146,\n  \"issues\": [],\n  \"ok\": true,\n  \"snapshots\": 3,\n  \"unique_chunks\": 12,\n  \"verified_files\": 9\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "new-root-restore-0",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "restore",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/new-root",
+      "b0f2cd56db2059cb319932e2a9f2f607aa66f19b733afefdd8b4811cc97eab76",
+      "--into",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/new-root-0"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"bytes\": 33036,\n  \"files\": 3,\n  \"published\": true,\n  \"snapshot\": \"b0f2cd56db2059cb319932e2a9f2f607aa66f19b733afefdd8b4811cc97eab76\",\n  \"target\": \"/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/new-root-0\",\n  \"verified\": true\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "new-root-restore-1",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "restore",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/new-root",
+      "1e087eb77f7e6df3ca7c9b2a4ea5321a02b9620baf743b0acaf2765a63f384b2",
+      "--into",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/new-root-1"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"bytes\": 34060,\n  \"files\": 3,\n  \"published\": true,\n  \"snapshot\": \"1e087eb77f7e6df3ca7c9b2a4ea5321a02b9620baf743b0acaf2765a63f384b2\",\n  \"target\": \"/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/new-root-1\",\n  \"verified\": true\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "new-root-restore-2",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "restore",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/new-root",
+      "8531b500cf37401ca9dd7b91175f1ac8a6a86bb5eeb4fb805323d4286141665c",
+      "--into",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/new-root-2"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"bytes\": 39050,\n  \"files\": 3,\n  \"published\": true,\n  \"snapshot\": \"8531b500cf37401ca9dd7b91175f1ac8a6a86bb5eeb4fb805323d4286141665c\",\n  \"target\": \"/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/new-root-2\",\n  \"verified\": true\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "corrupt-live-graph",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "recover",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/damaged",
+      "--apply"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 3,
+    "expected_exit_code": 3,
+    "stdout": "{\n  \"blockers\": [\n    {\n      \"error\": \"chunk SHA-256 mismatch: e1d4296171b43ded30666a785f41adff948865f1317281625cbaa80a43dd01ce\",\n      \"kind\": \"namespace\",\n      \"path\": \"objects/e1/e1d4296171b43ded30666a785f41adff948865f1317281625cbaa80a43dd01ce\"\n    }\n  ],\n  \"can_apply\": false,\n  \"candidate_count\": 0,\n  \"candidate_file_bytes\": 0,\n  \"candidates\": [],\n  \"completed\": false,\n  \"estimated_reclaimable_allocated_bytes\": 0,\n  \"estimated_reclaimable_file_bytes\": 0,\n  \"graph_verified\": false,\n  \"live_verification\": null,\n  \"mode\": \"apply\",\n  \"ok\": false,\n  \"plan_token\": null,\n  \"reachable\": null,\n  \"removed\": [],\n  \"removed_entries\": 0,\n  \"unlinked_file_bytes\": 0\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "cooperative-lock",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "recover",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+      "--apply"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 5,
+    "expected_exit_code": 5,
+    "stdout": "",
+    "stderr": "{\"error\": \"busy\", \"message\": \"repository is in use; retry after the current command finishes\"}\n"
+  },
+  {
+    "label": "pre-cleanup-crash-plan",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "recover",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"blockers\": [],\n  \"can_apply\": true,\n  \"candidate_count\": 8,\n  \"candidate_file_bytes\": 40690,\n  \"candidates\": [\n    {\n      \"file_bytes\": 11,\n      \"kind\": \"temporary\",\n      \"path\": \".tmp-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\n      \"raw_sha256\": \"dc46a4ff11869dd631dba17519bd9dbbaa3623e7ee88534c0bc206b8b24ccf57\"\n    },\n    {\n      \"file_bytes\": 32,\n      \"kind\": \"temporary\",\n      \"path\": \"objects/e1/.tmp-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"raw_sha256\": \"d1175a0b5650ef9bc75fd72cec4264f7478cc8e1eaf585b6ead4e483a2fa59c6\"\n    },\n    {\n      \"file_bytes\": 442,\n      \"kind\": \"temporary\",\n      \"path\": \"snapshots/.tmp-2a42cbee90554d07bf35ae7951b83990\",\n      \"raw_sha256\": \"8531b500cf37401ca9dd7b91175f1ac8a6a86bb5eeb4fb805323d4286141665c\"\n    },\n    {\n      \"file_bytes\": 1122,\n      \"kind\": \"orphan_tree\",\n      \"path\": \"trees/4a9a33ecf0d4cb509216f7b61f4ee88dfa98cb33ee29767e9867fd629ffd2de7.json\",\n      \"raw_sha256\": \"4a9a33ecf0d4cb509216f7b61f4ee88dfa98cb33ee29767e9867fd629ffd2de7\"\n    },\n    {\n      \"file_bytes\": 8392,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/45/45bdd020d465b2bf34f721e65f4c985a69227e626cd7e0fa6a27e685354a0feb\",\n      \"raw_sha256\": \"1252dc52722a9158a105d2923f06224a245de5e97cc4c104312fdecd51bfeb6a\"\n    },\n    {\n      \"file_bytes\": 12711,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/5e/5e34c53cb85bd09b0c1d28673023a12f589ec985272358cd64d35ca28b6909aa\",\n      \"raw_sha256\": \"64e8c533a415d277ef901bcdda0bd580b3ee5d6891e9dfb239a037f9af198b9b\"\n    },\n    {\n      \"file_bytes\": 8306,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/7c/7c258c301f24d5777243db77ed3a241a372ac1aa13b3f1f43241b05af046b213\",\n      \"raw_sha256\": \"75b4bda5a9a029dcd78b49b8597513135873259f09f7657c2b0758c56f62f675\"\n    },\n    {\n      \"file_bytes\": 9674,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/ba/ba1a0d1e1d3caacf58a5c667b87bdabb589bcc34e7855b1cd3348908b20446e5\",\n      \"raw_sha256\": \"cc08bf3bff3f94cc9bcc5d3487c915344a97e39591f11703402f7ec1686a4762\"\n    }\n  ],\n  \"completed\": false,\n  \"estimated_reclaimable_allocated_bytes\": 65536,\n  \"estimated_reclaimable_file_bytes\": 40658,\n  \"graph_verified\": true,\n  \"live_verification\": {\n    \"checked_files\": 6,\n    \"checked_reference_bytes\": 67096,\n    \"issues\": [],\n    \"ok\": true,\n    \"snapshots\": 2,\n    \"unique_chunks\": 8,\n    \"verified_files\": 6\n  },\n  \"mode\": \"dry-run\",\n  \"ok\": true,\n  \"plan_token\": \"ddf867093af59855f7d20fefb240be5599caff0dc12609b78a1e2ead9729e577\",\n  \"reachable\": {\n    \"object_ids\": [\n      \"0ea16744e4d020b2554359af0fbc9ab73c091694210a688815becd3618691cc0\",\n      \"22c39b98fed22fb068ff0ab89c2efd00ed2efbdd0dc5b4bfbdfeb9e36162066b\",\n      \"29a1967c54f0329d4ed0e41e63bd00575d3a21663063d5c710c1ccd8bb218631\",\n      \"3b2ba346f4c70630054a38eb09039413b12a01a771b9ca6fe4d6f5dc7753f8da\",\n      \"c697510e99381588d681e1d225033a432a524ab5f3915f9f523cb9398c3e33da\",\n      \"da1ad1a0d81bdcaf22b7edcbbe5a2f4979b54ffbb12d5a12ff5e19744ece2208\",\n      \"e1d4296171b43ded30666a785f41adff948865f1317281625cbaa80a43dd01ce\",\n      \"e8bbb54eadc162159509f8fd0bad553e58a4b292ba0e98f7a0f8edb859418dec\"\n    ],\n    \"objects\": 8,\n    \"snapshot_ids\": [\n      \"1e087eb77f7e6df3ca7c9b2a4ea5321a02b9620baf743b0acaf2765a63f384b2\",\n      \"b0f2cd56db2059cb319932e2a9f2f607aa66f19b733afefdd8b4811cc97eab76\"\n    ],\n    \"snapshots\": 2,\n    \"tree_ids\": [\n      \"1032a6d857c6ea9eb3de0e18929922c484768402f9f21a8c3b29fd1ca60bd2f5\",\n      \"b45775a42018061b4eed78438d1762d4cdc50f14307deaabf25caeb85b6c3e6a\",\n      \"c7a5a5b4f05e8bcf746e6dd29d42a9c3e0b6e6b82f48e5456542b640e1336d0d\"\n    ],\n    \"trees\": 3,\n    \"verified_files\": 6\n  },\n  \"removed\": [],\n  \"removed_entries\": 0,\n  \"unlinked_file_bytes\": 0\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "real-cleanup-crash",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "recover",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+      "--apply",
+      "--expect-plan",
+      "ddf867093af59855f7d20fefb240be5599caff0dc12609b78a1e2ead9729e577"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 86,
+    "expected_exit_code": 86,
+    "stdout": "",
+    "stderr": "fault injection: recover_after_unlink\n"
+  },
+  {
+    "label": "post-cleanup-crash-plan",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "recover",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"blockers\": [],\n  \"can_apply\": true,\n  \"candidate_count\": 7,\n  \"candidate_file_bytes\": 40679,\n  \"candidates\": [\n    {\n      \"file_bytes\": 32,\n      \"kind\": \"temporary\",\n      \"path\": \"objects/e1/.tmp-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"raw_sha256\": \"d1175a0b5650ef9bc75fd72cec4264f7478cc8e1eaf585b6ead4e483a2fa59c6\"\n    },\n    {\n      \"file_bytes\": 442,\n      \"kind\": \"temporary\",\n      \"path\": \"snapshots/.tmp-2a42cbee90554d07bf35ae7951b83990\",\n      \"raw_sha256\": \"8531b500cf37401ca9dd7b91175f1ac8a6a86bb5eeb4fb805323d4286141665c\"\n    },\n    {\n      \"file_bytes\": 1122,\n      \"kind\": \"orphan_tree\",\n      \"path\": \"trees/4a9a33ecf0d4cb509216f7b61f4ee88dfa98cb33ee29767e9867fd629ffd2de7.json\",\n      \"raw_sha256\": \"4a9a33ecf0d4cb509216f7b61f4ee88dfa98cb33ee29767e9867fd629ffd2de7\"\n    },\n    {\n      \"file_bytes\": 8392,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/45/45bdd020d465b2bf34f721e65f4c985a69227e626cd7e0fa6a27e685354a0feb\",\n      \"raw_sha256\": \"1252dc52722a9158a105d2923f06224a245de5e97cc4c104312fdecd51bfeb6a\"\n    },\n    {\n      \"file_bytes\": 12711,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/5e/5e34c53cb85bd09b0c1d28673023a12f589ec985272358cd64d35ca28b6909aa\",\n      \"raw_sha256\": \"64e8c533a415d277ef901bcdda0bd580b3ee5d6891e9dfb239a037f9af198b9b\"\n    },\n    {\n      \"file_bytes\": 8306,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/7c/7c258c301f24d5777243db77ed3a241a372ac1aa13b3f1f43241b05af046b213\",\n      \"raw_sha256\": \"75b4bda5a9a029dcd78b49b8597513135873259f09f7657c2b0758c56f62f675\"\n    },\n    {\n      \"file_bytes\": 9674,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/ba/ba1a0d1e1d3caacf58a5c667b87bdabb589bcc34e7855b1cd3348908b20446e5\",\n      \"raw_sha256\": \"cc08bf3bff3f94cc9bcc5d3487c915344a97e39591f11703402f7ec1686a4762\"\n    }\n  ],\n  \"completed\": false,\n  \"estimated_reclaimable_allocated_bytes\": 61440,\n  \"estimated_reclaimable_file_bytes\": 40647,\n  \"graph_verified\": true,\n  \"live_verification\": {\n    \"checked_files\": 6,\n    \"checked_reference_bytes\": 67096,\n    \"issues\": [],\n    \"ok\": true,\n    \"snapshots\": 2,\n    \"unique_chunks\": 8,\n    \"verified_files\": 6\n  },\n  \"mode\": \"dry-run\",\n  \"ok\": true,\n  \"plan_token\": \"915c8097f67608f465814e89ba00748a49bc8f875da865f7cf029a0d81f96c26\",\n  \"reachable\": {\n    \"object_ids\": [\n      \"0ea16744e4d020b2554359af0fbc9ab73c091694210a688815becd3618691cc0\",\n      \"22c39b98fed22fb068ff0ab89c2efd00ed2efbdd0dc5b4bfbdfeb9e36162066b\",\n      \"29a1967c54f0329d4ed0e41e63bd00575d3a21663063d5c710c1ccd8bb218631\",\n      \"3b2ba346f4c70630054a38eb09039413b12a01a771b9ca6fe4d6f5dc7753f8da\",\n      \"c697510e99381588d681e1d225033a432a524ab5f3915f9f523cb9398c3e33da\",\n      \"da1ad1a0d81bdcaf22b7edcbbe5a2f4979b54ffbb12d5a12ff5e19744ece2208\",\n      \"e1d4296171b43ded30666a785f41adff948865f1317281625cbaa80a43dd01ce\",\n      \"e8bbb54eadc162159509f8fd0bad553e58a4b292ba0e98f7a0f8edb859418dec\"\n    ],\n    \"objects\": 8,\n    \"snapshot_ids\": [\n      \"1e087eb77f7e6df3ca7c9b2a4ea5321a02b9620baf743b0acaf2765a63f384b2\",\n      \"b0f2cd56db2059cb319932e2a9f2f607aa66f19b733afefdd8b4811cc97eab76\"\n    ],\n    \"snapshots\": 2,\n    \"tree_ids\": [\n      \"1032a6d857c6ea9eb3de0e18929922c484768402f9f21a8c3b29fd1ca60bd2f5\",\n      \"b45775a42018061b4eed78438d1762d4cdc50f14307deaabf25caeb85b6c3e6a\",\n      \"c7a5a5b4f05e8bcf746e6dd29d42a9c3e0b6e6b82f48e5456542b640e1336d0d\"\n    ],\n    \"trees\": 3,\n    \"verified_files\": 6\n  },\n  \"removed\": [],\n  \"removed_entries\": 0,\n  \"unlinked_file_bytes\": 0\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "after-crash-verify",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "verify",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+      "--all"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"checked_files\": 6,\n  \"checked_reference_bytes\": 67096,\n  \"issues\": [],\n  \"ok\": true,\n  \"snapshots\": 2,\n  \"unique_chunks\": 8,\n  \"verified_files\": 6\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "after-crash-restore-0",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "restore",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+      "b0f2cd56db2059cb319932e2a9f2f607aa66f19b733afefdd8b4811cc97eab76",
+      "--into",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/after-crash-0"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"bytes\": 33036,\n  \"files\": 3,\n  \"published\": true,\n  \"snapshot\": \"b0f2cd56db2059cb319932e2a9f2f607aa66f19b733afefdd8b4811cc97eab76\",\n  \"target\": \"/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/after-crash-0\",\n  \"verified\": true\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "after-crash-restore-1",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "restore",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+      "1e087eb77f7e6df3ca7c9b2a4ea5321a02b9620baf743b0acaf2765a63f384b2",
+      "--into",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/after-crash-1"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"bytes\": 34060,\n  \"files\": 3,\n  \"published\": true,\n  \"snapshot\": \"1e087eb77f7e6df3ca7c9b2a4ea5321a02b9620baf743b0acaf2765a63f384b2\",\n  \"target\": \"/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/after-crash-1\",\n  \"verified\": true\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "resume-fresh-plan",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "recover",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+      "--apply",
+      "--expect-plan",
+      "915c8097f67608f465814e89ba00748a49bc8f875da865f7cf029a0d81f96c26"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"blockers\": [],\n  \"can_apply\": true,\n  \"candidate_count\": 7,\n  \"candidate_file_bytes\": 40679,\n  \"candidates\": [\n    {\n      \"file_bytes\": 32,\n      \"kind\": \"temporary\",\n      \"path\": \"objects/e1/.tmp-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"raw_sha256\": \"d1175a0b5650ef9bc75fd72cec4264f7478cc8e1eaf585b6ead4e483a2fa59c6\"\n    },\n    {\n      \"file_bytes\": 442,\n      \"kind\": \"temporary\",\n      \"path\": \"snapshots/.tmp-2a42cbee90554d07bf35ae7951b83990\",\n      \"raw_sha256\": \"8531b500cf37401ca9dd7b91175f1ac8a6a86bb5eeb4fb805323d4286141665c\"\n    },\n    {\n      \"file_bytes\": 1122,\n      \"kind\": \"orphan_tree\",\n      \"path\": \"trees/4a9a33ecf0d4cb509216f7b61f4ee88dfa98cb33ee29767e9867fd629ffd2de7.json\",\n      \"raw_sha256\": \"4a9a33ecf0d4cb509216f7b61f4ee88dfa98cb33ee29767e9867fd629ffd2de7\"\n    },\n    {\n      \"file_bytes\": 8392,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/45/45bdd020d465b2bf34f721e65f4c985a69227e626cd7e0fa6a27e685354a0feb\",\n      \"raw_sha256\": \"1252dc52722a9158a105d2923f06224a245de5e97cc4c104312fdecd51bfeb6a\"\n    },\n    {\n      \"file_bytes\": 12711,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/5e/5e34c53cb85bd09b0c1d28673023a12f589ec985272358cd64d35ca28b6909aa\",\n      \"raw_sha256\": \"64e8c533a415d277ef901bcdda0bd580b3ee5d6891e9dfb239a037f9af198b9b\"\n    },\n    {\n      \"file_bytes\": 8306,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/7c/7c258c301f24d5777243db77ed3a241a372ac1aa13b3f1f43241b05af046b213\",\n      \"raw_sha256\": \"75b4bda5a9a029dcd78b49b8597513135873259f09f7657c2b0758c56f62f675\"\n    },\n    {\n      \"file_bytes\": 9674,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/ba/ba1a0d1e1d3caacf58a5c667b87bdabb589bcc34e7855b1cd3348908b20446e5\",\n      \"raw_sha256\": \"cc08bf3bff3f94cc9bcc5d3487c915344a97e39591f11703402f7ec1686a4762\"\n    }\n  ],\n  \"completed\": true,\n  \"estimated_reclaimable_allocated_bytes\": 61440,\n  \"estimated_reclaimable_file_bytes\": 40647,\n  \"graph_verified\": true,\n  \"live_verification\": {\n    \"checked_files\": 6,\n    \"checked_reference_bytes\": 67096,\n    \"issues\": [],\n    \"ok\": true,\n    \"snapshots\": 2,\n    \"unique_chunks\": 8,\n    \"verified_files\": 6\n  },\n  \"live_verification_after\": {\n    \"checked_files\": 6,\n    \"checked_reference_bytes\": 67096,\n    \"issues\": [],\n    \"ok\": true,\n    \"snapshots\": 2,\n    \"unique_chunks\": 8,\n    \"verified_files\": 6\n  },\n  \"mode\": \"apply\",\n  \"ok\": true,\n  \"plan_token\": \"915c8097f67608f465814e89ba00748a49bc8f875da865f7cf029a0d81f96c26\",\n  \"reachable\": {\n    \"object_ids\": [\n      \"0ea16744e4d020b2554359af0fbc9ab73c091694210a688815becd3618691cc0\",\n      \"22c39b98fed22fb068ff0ab89c2efd00ed2efbdd0dc5b4bfbdfeb9e36162066b\",\n      \"29a1967c54f0329d4ed0e41e63bd00575d3a21663063d5c710c1ccd8bb218631\",\n      \"3b2ba346f4c70630054a38eb09039413b12a01a771b9ca6fe4d6f5dc7753f8da\",\n      \"c697510e99381588d681e1d225033a432a524ab5f3915f9f523cb9398c3e33da\",\n      \"da1ad1a0d81bdcaf22b7edcbbe5a2f4979b54ffbb12d5a12ff5e19744ece2208\",\n      \"e1d4296171b43ded30666a785f41adff948865f1317281625cbaa80a43dd01ce\",\n      \"e8bbb54eadc162159509f8fd0bad553e58a4b292ba0e98f7a0f8edb859418dec\"\n    ],\n    \"objects\": 8,\n    \"snapshot_ids\": [\n      \"1e087eb77f7e6df3ca7c9b2a4ea5321a02b9620baf743b0acaf2765a63f384b2\",\n      \"b0f2cd56db2059cb319932e2a9f2f607aa66f19b733afefdd8b4811cc97eab76\"\n    ],\n    \"snapshots\": 2,\n    \"tree_ids\": [\n      \"1032a6d857c6ea9eb3de0e18929922c484768402f9f21a8c3b29fd1ca60bd2f5\",\n      \"b45775a42018061b4eed78438d1762d4cdc50f14307deaabf25caeb85b6c3e6a\",\n      \"c7a5a5b4f05e8bcf746e6dd29d42a9c3e0b6e6b82f48e5456542b640e1336d0d\"\n    ],\n    \"trees\": 3,\n    \"verified_files\": 6\n  },\n  \"remaining_planned_entries\": 0,\n  \"removed\": [\n    {\n      \"file_bytes\": 32,\n      \"kind\": \"temporary\",\n      \"path\": \"objects/e1/.tmp-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"raw_sha256\": \"d1175a0b5650ef9bc75fd72cec4264f7478cc8e1eaf585b6ead4e483a2fa59c6\"\n    },\n    {\n      \"file_bytes\": 442,\n      \"kind\": \"temporary\",\n      \"path\": \"snapshots/.tmp-2a42cbee90554d07bf35ae7951b83990\",\n      \"raw_sha256\": \"8531b500cf37401ca9dd7b91175f1ac8a6a86bb5eeb4fb805323d4286141665c\"\n    },\n    {\n      \"file_bytes\": 1122,\n      \"kind\": \"orphan_tree\",\n      \"path\": \"trees/4a9a33ecf0d4cb509216f7b61f4ee88dfa98cb33ee29767e9867fd629ffd2de7.json\",\n      \"raw_sha256\": \"4a9a33ecf0d4cb509216f7b61f4ee88dfa98cb33ee29767e9867fd629ffd2de7\"\n    },\n    {\n      \"file_bytes\": 8392,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/45/45bdd020d465b2bf34f721e65f4c985a69227e626cd7e0fa6a27e685354a0feb\",\n      \"raw_sha256\": \"1252dc52722a9158a105d2923f06224a245de5e97cc4c104312fdecd51bfeb6a\"\n    },\n    {\n      \"file_bytes\": 12711,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/5e/5e34c53cb85bd09b0c1d28673023a12f589ec985272358cd64d35ca28b6909aa\",\n      \"raw_sha256\": \"64e8c533a415d277ef901bcdda0bd580b3ee5d6891e9dfb239a037f9af198b9b\"\n    },\n    {\n      \"file_bytes\": 8306,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/7c/7c258c301f24d5777243db77ed3a241a372ac1aa13b3f1f43241b05af046b213\",\n      \"raw_sha256\": \"75b4bda5a9a029dcd78b49b8597513135873259f09f7657c2b0758c56f62f675\"\n    },\n    {\n      \"file_bytes\": 9674,\n      \"kind\": \"orphan_object\",\n      \"path\": \"objects/ba/ba1a0d1e1d3caacf58a5c667b87bdabb589bcc34e7855b1cd3348908b20446e5\",\n      \"raw_sha256\": \"cc08bf3bff3f94cc9bcc5d3487c915344a97e39591f11703402f7ec1686a4762\"\n    }\n  ],\n  \"removed_entries\": 7,\n  \"unlinked_file_bytes\": 40679\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "idempotent",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "recover",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+      "--apply"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"blockers\": [],\n  \"can_apply\": true,\n  \"candidate_count\": 0,\n  \"candidate_file_bytes\": 0,\n  \"candidates\": [],\n  \"completed\": true,\n  \"estimated_reclaimable_allocated_bytes\": 0,\n  \"estimated_reclaimable_file_bytes\": 0,\n  \"graph_verified\": true,\n  \"live_verification\": {\n    \"checked_files\": 6,\n    \"checked_reference_bytes\": 67096,\n    \"issues\": [],\n    \"ok\": true,\n    \"snapshots\": 2,\n    \"unique_chunks\": 8,\n    \"verified_files\": 6\n  },\n  \"live_verification_after\": {\n    \"checked_files\": 6,\n    \"checked_reference_bytes\": 67096,\n    \"issues\": [],\n    \"ok\": true,\n    \"snapshots\": 2,\n    \"unique_chunks\": 8,\n    \"verified_files\": 6\n  },\n  \"mode\": \"apply\",\n  \"ok\": true,\n  \"plan_token\": \"64dc5b3aae56346ed99ecc5c5a2f91a59739830e59658bf9c1cf763a2f1b5fa9\",\n  \"reachable\": {\n    \"object_ids\": [\n      \"0ea16744e4d020b2554359af0fbc9ab73c091694210a688815becd3618691cc0\",\n      \"22c39b98fed22fb068ff0ab89c2efd00ed2efbdd0dc5b4bfbdfeb9e36162066b\",\n      \"29a1967c54f0329d4ed0e41e63bd00575d3a21663063d5c710c1ccd8bb218631\",\n      \"3b2ba346f4c70630054a38eb09039413b12a01a771b9ca6fe4d6f5dc7753f8da\",\n      \"c697510e99381588d681e1d225033a432a524ab5f3915f9f523cb9398c3e33da\",\n      \"da1ad1a0d81bdcaf22b7edcbbe5a2f4979b54ffbb12d5a12ff5e19744ece2208\",\n      \"e1d4296171b43ded30666a785f41adff948865f1317281625cbaa80a43dd01ce\",\n      \"e8bbb54eadc162159509f8fd0bad553e58a4b292ba0e98f7a0f8edb859418dec\"\n    ],\n    \"objects\": 8,\n    \"snapshot_ids\": [\n      \"1e087eb77f7e6df3ca7c9b2a4ea5321a02b9620baf743b0acaf2765a63f384b2\",\n      \"b0f2cd56db2059cb319932e2a9f2f607aa66f19b733afefdd8b4811cc97eab76\"\n    ],\n    \"snapshots\": 2,\n    \"tree_ids\": [\n      \"1032a6d857c6ea9eb3de0e18929922c484768402f9f21a8c3b29fd1ca60bd2f5\",\n      \"b45775a42018061b4eed78438d1762d4cdc50f14307deaabf25caeb85b6c3e6a\",\n      \"c7a5a5b4f05e8bcf746e6dd29d42a9c3e0b6e6b82f48e5456542b640e1336d0d\"\n    ],\n    \"trees\": 3,\n    \"verified_files\": 6\n  },\n  \"remaining_planned_entries\": 0,\n  \"removed\": [],\n  \"removed_entries\": 0,\n  \"unlinked_file_bytes\": 0\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "after-cleanup-verify",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "verify",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+      "--all"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"checked_files\": 6,\n  \"checked_reference_bytes\": 67096,\n  \"issues\": [],\n  \"ok\": true,\n  \"snapshots\": 2,\n  \"unique_chunks\": 8,\n  \"verified_files\": 6\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "after-cleanup-restore-0",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "restore",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+      "b0f2cd56db2059cb319932e2a9f2f607aa66f19b733afefdd8b4811cc97eab76",
+      "--into",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/after-cleanup-0"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"bytes\": 33036,\n  \"files\": 3,\n  \"published\": true,\n  \"snapshot\": \"b0f2cd56db2059cb319932e2a9f2f607aa66f19b733afefdd8b4811cc97eab76\",\n  \"target\": \"/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/after-cleanup-0\",\n  \"verified\": true\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "after-cleanup-restore-1",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "restore",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+      "1e087eb77f7e6df3ca7c9b2a4ea5321a02b9620baf743b0acaf2765a63f384b2",
+      "--into",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/after-cleanup-1"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"bytes\": 34060,\n  \"files\": 3,\n  \"published\": true,\n  \"snapshot\": \"1e087eb77f7e6df3ca7c9b2a4ea5321a02b9620baf743b0acaf2765a63f384b2\",\n  \"target\": \"/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/after-cleanup-1\",\n  \"verified\": true\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "offline-install",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--no-build-isolation",
+      "--no-deps",
+      "--no-cache-dir",
+      "--target",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/installed",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "Processing ./.\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: boundary-vault\n  Building wheel for boundary-vault (pyproject.toml): started\n  Building wheel for boundary-vault (pyproject.toml): finished with status 'done'\n  Created wheel for boundary-vault: filename=boundary_vault-1.1.0-py3-none-linux_x86_64.whl size=46678 sha256=06b04a83d3c567f11e37e6152eb5637286d8ee503d1a32df5da771af151f32cc\n  Stored in directory: /workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/tmp/pip-ephem-wheel-cache-d1_gd04u/wheels/aa/cb/86/bb2a3937b53fa367192561ebd01553365cbcf13750c34604e8\nSuccessfully built boundary-vault\nInstalling collected packages: boundary-vault\nSuccessfully installed boundary-vault-1.1.0\n",
+    "stderr": ""
+  },
+  {
+    "label": "installed-dry-run",
+    "argv": [
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/installed/bin/boundary-vault",
+      "recover",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"blockers\": [],\n  \"can_apply\": true,\n  \"candidate_count\": 0,\n  \"candidate_file_bytes\": 0,\n  \"candidates\": [],\n  \"completed\": false,\n  \"estimated_reclaimable_allocated_bytes\": 0,\n  \"estimated_reclaimable_file_bytes\": 0,\n  \"graph_verified\": true,\n  \"live_verification\": {\n    \"checked_files\": 6,\n    \"checked_reference_bytes\": 67096,\n    \"issues\": [],\n    \"ok\": true,\n    \"snapshots\": 2,\n    \"unique_chunks\": 8,\n    \"verified_files\": 6\n  },\n  \"mode\": \"dry-run\",\n  \"ok\": true,\n  \"plan_token\": \"64dc5b3aae56346ed99ecc5c5a2f91a59739830e59658bf9c1cf763a2f1b5fa9\",\n  \"reachable\": {\n    \"object_ids\": [\n      \"0ea16744e4d020b2554359af0fbc9ab73c091694210a688815becd3618691cc0\",\n      \"22c39b98fed22fb068ff0ab89c2efd00ed2efbdd0dc5b4bfbdfeb9e36162066b\",\n      \"29a1967c54f0329d4ed0e41e63bd00575d3a21663063d5c710c1ccd8bb218631\",\n      \"3b2ba346f4c70630054a38eb09039413b12a01a771b9ca6fe4d6f5dc7753f8da\",\n      \"c697510e99381588d681e1d225033a432a524ab5f3915f9f523cb9398c3e33da\",\n      \"da1ad1a0d81bdcaf22b7edcbbe5a2f4979b54ffbb12d5a12ff5e19744ece2208\",\n      \"e1d4296171b43ded30666a785f41adff948865f1317281625cbaa80a43dd01ce\",\n      \"e8bbb54eadc162159509f8fd0bad553e58a4b292ba0e98f7a0f8edb859418dec\"\n    ],\n    \"objects\": 8,\n    \"snapshot_ids\": [\n      \"1e087eb77f7e6df3ca7c9b2a4ea5321a02b9620baf743b0acaf2765a63f384b2\",\n      \"b0f2cd56db2059cb319932e2a9f2f607aa66f19b733afefdd8b4811cc97eab76\"\n    ],\n    \"snapshots\": 2,\n    \"tree_ids\": [\n      \"1032a6d857c6ea9eb3de0e18929922c484768402f9f21a8c3b29fd1ca60bd2f5\",\n      \"b45775a42018061b4eed78438d1762d4cdc50f14307deaabf25caeb85b6c3e6a\",\n      \"c7a5a5b4f05e8bcf746e6dd29d42a9c3e0b6e6b82f48e5456542b640e1336d0d\"\n    ],\n    \"trees\": 3,\n    \"verified_files\": 6\n  },\n  \"removed\": [],\n  \"removed_entries\": 0,\n  \"unlinked_file_bytes\": 0\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "installed-apply",
+    "argv": [
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/installed/bin/boundary-vault",
+      "recover",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+      "--apply"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"blockers\": [],\n  \"can_apply\": true,\n  \"candidate_count\": 0,\n  \"candidate_file_bytes\": 0,\n  \"candidates\": [],\n  \"completed\": true,\n  \"estimated_reclaimable_allocated_bytes\": 0,\n  \"estimated_reclaimable_file_bytes\": 0,\n  \"graph_verified\": true,\n  \"live_verification\": {\n    \"checked_files\": 6,\n    \"checked_reference_bytes\": 67096,\n    \"issues\": [],\n    \"ok\": true,\n    \"snapshots\": 2,\n    \"unique_chunks\": 8,\n    \"verified_files\": 6\n  },\n  \"live_verification_after\": {\n    \"checked_files\": 6,\n    \"checked_reference_bytes\": 67096,\n    \"issues\": [],\n    \"ok\": true,\n    \"snapshots\": 2,\n    \"unique_chunks\": 8,\n    \"verified_files\": 6\n  },\n  \"mode\": \"apply\",\n  \"ok\": true,\n  \"plan_token\": \"64dc5b3aae56346ed99ecc5c5a2f91a59739830e59658bf9c1cf763a2f1b5fa9\",\n  \"reachable\": {\n    \"object_ids\": [\n      \"0ea16744e4d020b2554359af0fbc9ab73c091694210a688815becd3618691cc0\",\n      \"22c39b98fed22fb068ff0ab89c2efd00ed2efbdd0dc5b4bfbdfeb9e36162066b\",\n      \"29a1967c54f0329d4ed0e41e63bd00575d3a21663063d5c710c1ccd8bb218631\",\n      \"3b2ba346f4c70630054a38eb09039413b12a01a771b9ca6fe4d6f5dc7753f8da\",\n      \"c697510e99381588d681e1d225033a432a524ab5f3915f9f523cb9398c3e33da\",\n      \"da1ad1a0d81bdcaf22b7edcbbe5a2f4979b54ffbb12d5a12ff5e19744ece2208\",\n      \"e1d4296171b43ded30666a785f41adff948865f1317281625cbaa80a43dd01ce\",\n      \"e8bbb54eadc162159509f8fd0bad553e58a4b292ba0e98f7a0f8edb859418dec\"\n    ],\n    \"objects\": 8,\n    \"snapshot_ids\": [\n      \"1e087eb77f7e6df3ca7c9b2a4ea5321a02b9620baf743b0acaf2765a63f384b2\",\n      \"b0f2cd56db2059cb319932e2a9f2f607aa66f19b733afefdd8b4811cc97eab76\"\n    ],\n    \"snapshots\": 2,\n    \"tree_ids\": [\n      \"1032a6d857c6ea9eb3de0e18929922c484768402f9f21a8c3b29fd1ca60bd2f5\",\n      \"b45775a42018061b4eed78438d1762d4cdc50f14307deaabf25caeb85b6c3e6a\",\n      \"c7a5a5b4f05e8bcf746e6dd29d42a9c3e0b6e6b82f48e5456542b640e1336d0d\"\n    ],\n    \"trees\": 3,\n    \"verified_files\": 6\n  },\n  \"remaining_planned_entries\": 0,\n  \"removed\": [],\n  \"removed_entries\": 0,\n  \"unlinked_file_bytes\": 0\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "installed-verify",
+    "argv": [
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/installed/bin/boundary-vault",
+      "verify",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+      "--all"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\n  \"checked_files\": 6,\n  \"checked_reference_bytes\": 67096,\n  \"issues\": [],\n  \"ok\": true,\n  \"snapshots\": 2,\n  \"unique_chunks\": 8,\n  \"verified_files\": 6\n}\n",
+    "stderr": ""
+  },
+  {
+    "label": "installed-import",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-c",
+      "import boundary_vault;print(boundary_vault.__file__)"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/installed/boundary_vault/__init__.py\n",
+    "stderr": ""
+  }
+]

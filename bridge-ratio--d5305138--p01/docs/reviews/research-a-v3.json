@@ -1,0 +1,72 @@
+{
+  "project_id": "P01",
+  "reviewer": "/root/research_a",
+  "role": "A",
+  "implementation_participation": false,
+  "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+  "reviewed_tree": "145fdfc94cb8c54cb2203149739e99c285511eb6",
+  "reviewed_source_sha256": "d4a56cabbd0a7844cb208276f6e54ecff9eb995b0eee5cdce219b1d3fcbd9b1c",
+  "verdict": "pass",
+  "review_date": "2026-12-02",
+  "source_file_count": 57,
+  "source_mismatches": [],
+  "findings": [],
+  "checks": [
+    {
+      "id": "P01-A3-C01",
+      "result": "pass",
+      "subject": "physical covariance and latent GUM variance"
+    },
+    {
+      "id": "P01-A3-C02",
+      "result": "pass",
+      "subject": "pure gain exact cancellation and atom mass"
+    },
+    {
+      "id": "P01-A3-C03",
+      "result": "pass",
+      "subject": "six independent conditional-integral masses and seven fresh reruns"
+    },
+    {
+      "id": "P01-A3-C04",
+      "result": "pass",
+      "subject": "pole moment existence and independent legacy H2"
+    }
+  ],
+  "commands": [
+    {
+      "command": "python _lab/batches/20261202-d5305138/source_manifest.py a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c bridge-ratio--d5305138--p01 --summary",
+      "outcome": "exit 0; 57 source files; local SHA256 all match"
+    },
+    {
+      "command": "python docs/reviews/research-a-v3/independent.py",
+      "outcome": "exit 0; all independent assertions pass"
+    },
+    {
+      "command": "python docs/reviews/research-a-v3/legacy-audit.py",
+      "outcome": "exit 0; H1 witnesses and H2 reproduced independently"
+    },
+    {
+      "command": "initial heredoc with duplicated project path / read bridge_ratio/study.py",
+      "outcome": "path errors; corrected, no production modifications"
+    }
+  ],
+  "limitations": [
+    "No real hardware calibration validation",
+    "Numerical quadrature refinement is not a rigorous quadrature bound",
+    "V3 confidence adjustment is per case, not seven-case joint guarantee",
+    "No fresh full 24-cell study rerun",
+    "No full CLI CSV byte round-trip rerun"
+  ],
+  "report": "docs/reviews/research-a-v3.md",
+  "evidence": [
+    "docs/reviews/research-a-v3/independent-results.json",
+    "docs/reviews/research-a-v3/independent.py",
+    "docs/reviews/research-a-v3/independent.stdout",
+    "docs/reviews/research-a-v3/initial-visual-observations.md",
+    "docs/reviews/research-a-v3/legacy-audit.json",
+    "docs/reviews/research-a-v3/legacy-audit.py",
+    "docs/reviews/research-a-v3/legacy-audit.stdout",
+    "docs/reviews/research-a-v3/source-manifest.json"
+  ]
+}

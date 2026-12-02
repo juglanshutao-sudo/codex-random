@@ -7,7 +7,7 @@
       "slot": "P01",
       "path": "bridge-ratio--d5305138--p01",
       "owner": "/root/p01",
-      "stage": "V3-ready-A-C-B-recheck-pending",
+      "stage": "V3-A-pass-C-and-B-delta-pending",
       "review_assignments": [
         {
           "reviewer": "/root/research_b",
@@ -27,7 +27,7 @@
       "slot": "P02",
       "path": "sqrt-observer--d5305138--p02",
       "owner": "/root/p02",
-      "stage": "V3-ready-A-C-B-recheck-pending",
+      "stage": "V3-A-pass-C-and-B-delta-pending",
       "review_assignments": [
         {
           "reviewer": "/root/research_b",
@@ -127,7 +127,7 @@
       "slot": "P07",
       "path": "plate-layout--d5305138--p07",
       "owner": "/root/p07",
-      "stage": "V1-restored-ready",
+      "stage": "source-preserved-binary-rehydration-and-V3-pending",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -135,7 +135,7 @@
       "slot": "P08",
       "path": "wrench-fixture--d5305138--p08",
       "owner": "/root/p08",
-      "stage": "V1-restored-ready",
+      "stage": "source-preserved-binary-rehydration-and-V3-pending",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -143,7 +143,7 @@
       "slot": "P09",
       "path": "window-courier--d5305138--p09",
       "owner": "/root/p09",
-      "stage": "V1-restored-ready",
+      "stage": "source-preserved-binary-rehydration-and-V3-pending",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -173,7 +173,7 @@
       "slot": "P11",
       "path": "boundary-vault--d5305138--p11",
       "owner": "/root/p11",
-      "stage": "V3-ready-independent-recheck-pending",
+      "stage": "final-independent-review-pass-awaiting-integration",
       "review_assignments": [
         {
           "reviewer": "/root/review_systems",
@@ -188,7 +188,7 @@
       "slot": "P12",
       "path": "history-witness--d5305138--p12",
       "owner": "/root/p12",
-      "stage": "V3-ready-independent-recheck-pending",
+      "stage": "final-independent-review-pass-awaiting-integration",
       "review_assignments": [
         {
           "reviewer": "/root/review_systems",
@@ -203,7 +203,7 @@
       "slot": "P13",
       "path": "shutterwatch--d5305138--p13",
       "owner": "/root/p13",
-      "stage": "V1-restored-ready",
+      "stage": "source-preserved-binary-rehydration-and-V3-pending",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -211,7 +211,7 @@
       "slot": "P14",
       "path": "pinjoint-score--d5305138--p14",
       "owner": "/root/p14",
-      "stage": "V1-ready",
+      "stage": "V2-V3-active-after-independent-Important-findings",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -219,7 +219,7 @@
       "slot": "P15",
       "path": "interlock-forge--d5305138--p15",
       "owner": "/root/p15",
-      "stage": "V1-restored-ready",
+      "stage": "source-preserved-binary-rehydration-and-V3-pending",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -227,7 +227,7 @@
       "slot": "P16",
       "path": "vorticity-triptych--d5305138--p16",
       "owner": "/root/p16",
-      "stage": "V1-ready",
+      "stage": "V2-V3-active-after-independent-Important-findings",
       "review_assignments": [],
       "remote_delivery": null
     }
@@ -249,6 +249,12 @@
     "uncertain_three_blobs_checked_absent_before_retry": true
   },
   "orchestration_resets_after_recovery": 2,
-  "final_reviews_passed": 1,
-  "latest_coordination_progress_commit": "e54f7003da7fb0ceb36f2df8a2deb1732e7dc0d2"
+  "final_reviews_passed": 3,
+  "latest_coordination_progress_commit": "e54f7003da7fb0ceb36f2df8a2deb1732e7dc0d2",
+  "second_filesystem_recovery": {
+    "observed_utc": "2026-12-02T10:37:27Z",
+    "remote_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+    "source_directories_preserved": 16,
+    "inherited_missing_artifacts_tracked_separately": true
+  }
 }

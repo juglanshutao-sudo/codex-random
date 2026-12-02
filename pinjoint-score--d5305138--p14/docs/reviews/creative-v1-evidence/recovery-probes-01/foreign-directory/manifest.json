@@ -1,0 +1,44 @@
+{
+  "format": "pinjoint-export/v1",
+  "tool_version": "1.0.0",
+  "title": "01 / A greeting through the window",
+  "settings": {
+    "start": 0,
+    "end": 5.0,
+    "fps": 1,
+    "formats": [
+      "sheet"
+    ],
+    "diagnostic": false,
+    "loose_svg": false
+  },
+  "first_score_time": 0.0,
+  "last_score_time": 4.0,
+  "frame_count": 5,
+  "encoded_duration": 5.0,
+  "range_semantics": "global frame grid, start inclusive/end exclusive; prefix solved for deterministic continuity",
+  "source_sha256": "c554d034e7ad2326be6393c1edb38181ccb8862f7ecad426595920029ae8fe88",
+  "audit_passed": false,
+  "files": {
+    "audit.json": {
+      "bytes": 1005,
+      "sha256": "71604198da1362f567421426d3eb0a44c74860ca871b3dd96f62fabc177c5901"
+    },
+    "contact-sheet.png": {
+      "bytes": 91761,
+      "sha256": "f9dcfd1a47514d84691d87cedeb7fc1197d995178a47ec9028621de37ebd7728"
+    },
+    "diagnostics.csv": {
+      "bytes": 2553,
+      "sha256": "0202f22c0566040c562897d65fd502b3476591f5c21eca839162635b8e012258"
+    },
+    "poses.json": {
+      "bytes": 10071,
+      "sha256": "2f8ae8599f53a85042466bb20a108641e893859c45391b43bb7a28d367dba8c8"
+    },
+    "recipe.json": {
+      "bytes": 5965,
+      "sha256": "c554d034e7ad2326be6393c1edb38181ccb8862f7ecad426595920029ae8fe88"
+    }
+  }
+}

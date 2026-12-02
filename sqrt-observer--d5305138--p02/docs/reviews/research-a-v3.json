@@ -1,0 +1,72 @@
+{
+  "project_id": "P02",
+  "reviewer": "/root/research_a",
+  "role": "A",
+  "implementation_participation": false,
+  "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+  "reviewed_tree": "4d950e9ff9016be7d75deca8715a13ba43ab2895",
+  "reviewed_source_sha256": "2b623e5872147170b6adf0e21e979bf9737cc77c311172504f67811f41ec0556",
+  "verdict": "pass",
+  "review_date": "2026-12-02",
+  "source_file_count": 32,
+  "source_mismatches": [],
+  "findings": [],
+  "checks": [
+    {
+      "id": "P02-A3-C01",
+      "result": "pass",
+      "subject": "QR block orientation and actual represented model"
+    },
+    {
+      "id": "P02-A3-C02",
+      "result": "pass",
+      "subject": "42 independent block Gaussian conditionings at 110 digits"
+    },
+    {
+      "id": "P02-A3-C03",
+      "result": "pass",
+      "subject": "exact indefinite P0 audits and suppression of Gaussian attribution"
+    },
+    {
+      "id": "P02-A3-C04",
+      "result": "pass",
+      "subject": "full replay byte equality and raw metric regrouping"
+    }
+  ],
+  "commands": [
+    {
+      "command": "python _lab/batches/20261202-d5305138/source_manifest.py a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c sqrt-observer--d5305138--p02 --summary",
+      "outcome": "exit 0; all 32 current source hashes match"
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 python -m sqrt_observer attribution --out docs/reviews/research-a-v3/replay",
+      "outcome": "exit 0; five files byte identical"
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 python docs/reviews/research-a-v3/independent.py",
+      "outcome": "initial reviewer slice IndexError fixed; final exit 0"
+    }
+  ],
+  "maximum_reference_relative_difference": 3.38485955710338e-86,
+  "limitations": [
+    "No fresh 288-run V1 rerun",
+    "Oracle checks selected conditions only",
+    "No rigorous interval arithmetic",
+    "No new CPU or embedded real-time verification",
+    "No population inference from duplicated scenarios"
+  ],
+  "report": "docs/reviews/research-a-v3.md",
+  "evidence": [
+    "docs/reviews/research-a-v3/independent-results.json",
+    "docs/reviews/research-a-v3/independent.py",
+    "docs/reviews/research-a-v3/independent.stdout",
+    "docs/reviews/research-a-v3/initial-visual-observations.md",
+    "docs/reviews/research-a-v3/replay/attribution.csv",
+    "docs/reviews/research-a-v3/replay/cases.json",
+    "docs/reviews/research-a-v3/replay/dominance.json",
+    "docs/reviews/research-a-v3/replay/inputs.json",
+    "docs/reviews/research-a-v3/replay/summary.json",
+    "docs/reviews/research-a-v3/replay.stdout",
+    "docs/reviews/research-a-v3/source-manifest.json"
+  ]
+}

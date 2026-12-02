@@ -7,22 +7,707 @@
   "reviewed_remote_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
   "reviewed_tree": "a6b3a82fc5bddd09e94135a4484ec456de39b126",
   "reviewed_source_sha256": "05d4fa15246998846917de8431d31f6d2223954e10b789334015f3a7dd6f34b1",
-  "verdict": "unable_to_verify",
-  "review_status": "recovery rerun in progress; temporary checkpoint, not a final negative verdict",
+  "equivalent_previous_remote_commit": "3d52f04c32a92bd41324b67fe8599c7467603468",
+  "verdict": "pass",
+  "review_status": "final fresh post-loss rerun",
+  "data_loss_note": "Prior V3 raw logs/reports were lost. Current counts refer only to new actual execution; original V1 evidence is preserved.",
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/original-path_length_probe.py",
+        "--code",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/original-path-probe.json"
+      ],
+      "exit_code": 1,
+      "stdout": "original-probe.stdout.txt",
+      "stderr": "original-probe.stderr.txt",
+      "output": "original-path-probe.json",
+      "note": "Original probe asserts obsolete buggy behavior; interpret actual behavior before classifying exit1.",
+      "result": "old-bug assertion exits1; actual verify/restore exit3 and target absent"
+    },
+    {
+      "label": "build",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "build"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "targeted-recovery-path-tests",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "test_recovery",
+        "test_paths",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "path-init-4096",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "init",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "path-verify-4096",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "verify",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096",
+        "47f32560660f57dd0213a0f2a16c377b20c10f66fad43ec05896cf713a673bfe"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "path-restore-4096",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "restore",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096",
+        "47f32560660f57dd0213a0f2a16c377b20c10f66fad43ec05896cf713a673bfe",
+        "--into",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-target-4096"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "path-init-4097",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "init",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "path-verify-4097",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "verify",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097",
+        "9abd31e999a6d117de1eda396cc69f4d295453083ace7fb9c44acab4ee0d8f88"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "path-restore-4097",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "restore",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097",
+        "9abd31e999a6d117de1eda396cc69f4d295453083ace7fb9c44acab4ee0d8f88",
+        "--into",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-target-4097"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "init",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "init",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "snapshot-0",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "snapshot",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/source"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "snapshot-1",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "snapshot",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/source"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "real-snapshot-crash",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "snapshot",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/source"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 86,
+      "expected_exit_code": 86,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "base-dry-plan",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "recover",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "dry-run-hardlink",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "recover",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "token-without-apply",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "recover",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+        "--expect-plan",
+        "915c8097f67608f465814e89ba00748a49bc8f875da865f7cf029a0d81f96c26"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "stale-token",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "recover",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+        "--apply",
+        "--expect-plan",
+        "915c8097f67608f465814e89ba00748a49bc8f875da865f7cf029a0d81f96c26"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "unknown-directory",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "recover",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+        "--apply"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "symlink",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "recover",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+        "--apply"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "new-root-verify",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "verify",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/new-root",
+        "--all"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "new-root-restore-0",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "restore",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/new-root",
+        "b0f2cd56db2059cb319932e2a9f2f607aa66f19b733afefdd8b4811cc97eab76",
+        "--into",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/new-root-0"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "new-root-restore-1",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "restore",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/new-root",
+        "1e087eb77f7e6df3ca7c9b2a4ea5321a02b9620baf743b0acaf2765a63f384b2",
+        "--into",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/new-root-1"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "new-root-restore-2",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "restore",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/new-root",
+        "8531b500cf37401ca9dd7b91175f1ac8a6a86bb5eeb4fb805323d4286141665c",
+        "--into",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/new-root-2"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "corrupt-live-graph",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "recover",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/damaged",
+        "--apply"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "cooperative-lock",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "recover",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+        "--apply"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 5,
+      "expected_exit_code": 5,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "pre-cleanup-crash-plan",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "recover",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "real-cleanup-crash",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "recover",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+        "--apply",
+        "--expect-plan",
+        "ddf867093af59855f7d20fefb240be5599caff0dc12609b78a1e2ead9729e577"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 86,
+      "expected_exit_code": 86,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "post-cleanup-crash-plan",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "recover",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "after-crash-verify",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "verify",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+        "--all"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "after-crash-restore-0",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "restore",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+        "b0f2cd56db2059cb319932e2a9f2f607aa66f19b733afefdd8b4811cc97eab76",
+        "--into",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/after-crash-0"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "after-crash-restore-1",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "restore",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+        "1e087eb77f7e6df3ca7c9b2a4ea5321a02b9620baf743b0acaf2765a63f384b2",
+        "--into",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/after-crash-1"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "resume-fresh-plan",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "recover",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+        "--apply",
+        "--expect-plan",
+        "915c8097f67608f465814e89ba00748a49bc8f875da865f7cf029a0d81f96c26"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "idempotent",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "recover",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+        "--apply"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "after-cleanup-verify",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "verify",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+        "--all"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "after-cleanup-restore-0",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "restore",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+        "b0f2cd56db2059cb319932e2a9f2f607aa66f19b733afefdd8b4811cc97eab76",
+        "--into",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/after-cleanup-0"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "after-cleanup-restore-1",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "restore",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+        "1e087eb77f7e6df3ca7c9b2a4ea5321a02b9620baf743b0acaf2765a63f384b2",
+        "--into",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/after-cleanup-1"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "offline-install",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-build-isolation",
+        "--no-deps",
+        "--no-cache-dir",
+        "--target",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/installed",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "installed-dry-run",
+      "argv": [
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/installed/bin/boundary-vault",
+        "recover",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "installed-apply",
+      "argv": [
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/installed/bin/boundary-vault",
+        "recover",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+        "--apply"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "installed-verify",
+      "argv": [
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/installed/bin/boundary-vault",
+        "verify",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo",
+        "--all"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "installed-import",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-c",
+        "import boundary_vault;print(boundary_vault.__file__)"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    }
+  ],
+  "validation_summary": {
+    "execution": "fresh post-filesystem-loss rerun",
+    "commands": 40,
+    "assertions": 35,
+    "all_passed": true
+  },
+  "targeted_tests": {
+    "tests": 13,
+    "seconds": 22.29,
+    "result": "OK",
+    "evidence": "systems-v3-evidence/commands.json#targeted-recovery-path-tests"
+  },
   "findings": [
     {
       "id": "P11-SYS-001",
       "severity": "Important",
-      "status": "recheck_pending",
+      "status": "closed",
+      "location": "format.py shared full-path validation; snapshots.py verify/load_tree",
       "owner": "/root/p11",
+      "recheck_pending": false,
+      "impact": "Historical false integrity success for an unrestorable file leaf over4096UTF8bytes is fixed.",
+      "recommendation": "Retain shared full UTF-8 byte validation and file-leaf regression coverage.",
       "evidence": [
-        "docs/reviews/systems-v1.md"
+        "systems-v3-evidence/original-probe-run.json",
+        "systems-v3-evidence/original-path-probe.json",
+        "systems-v3-evidence/path-byte-boundaries.json"
       ],
-      "historical_recheck": "Before filesystem loss reviewer observed fixed behavior; new current raw rerun pending."
+      "recheck_result": "Byte-identical original trigger now verify3/restore3/target absent. Original assertion exit1 is expected. Independent UTF8 4096 succeeds,4097 rejects."
     }
   ],
-  "commands": [],
-  "evidence": "docs/reviews/systems-v3-evidence",
+  "new_open_findings": [],
   "report": "docs/reviews/systems-v3.md",
-  "data_loss_note": "The previous V3 review completed, but its new raw logs and reports were lost in the second filesystem loss before remote preservation. V1 evidence is intact. Only new rerun logs can substantiate current counts."
+  "reproduction": "docs/reviews/systems-v3-evidence/recheck.py",
+  "evidence": "docs/reviews/systems-v3-evidence"
 }

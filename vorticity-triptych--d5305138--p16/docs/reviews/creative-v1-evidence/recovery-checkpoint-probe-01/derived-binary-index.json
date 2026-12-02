@@ -1,0 +1,35 @@
+{
+  "reason": "Root-directed removal of reproducible full-array reviewer fixtures; original committed checkpoint retained untouched.",
+  "source_path": "outputs/master/checkpoints/frame-0864.npz",
+  "source_bytes": 4260192,
+  "source_sha256": "c4d454d93976278a0d1b849f3e551116ca259b6841245102428b58db6d80cb10",
+  "reproduction_script": "docs/reviews/creative-v1-evidence/checkpoint_integrity_probe.py",
+  "derived": [
+    {
+      "path": "changed-aperture-checkpoint.npz",
+      "bytes": 4260192,
+      "actual_sha256": "a1d9ef7ef498be6ce44fda51dca4ad268ea1e6dd913d4e4c261534de1b4d73d9",
+      "metadata_difference": {
+        "gap": {
+          "original": 0.52,
+          "derived": 0.0
+        }
+      },
+      "state_hash": "4ca8c53f2f3a8d30b15a92638201cc7aafafe95e8b643f4977219e2deb882723",
+      "retention": "removed after recording hashes/size/difference; reproducible from original with saved script"
+    },
+    {
+      "path": "resaved-changed-aperture.npz",
+      "bytes": 4260192,
+      "actual_sha256": "a1d9ef7ef498be6ce44fda51dca4ad268ea1e6dd913d4e4c261534de1b4d73d9",
+      "metadata_difference": {
+        "gap": {
+          "original": 0.52,
+          "derived": 0.0
+        }
+      },
+      "state_hash": "4ca8c53f2f3a8d30b15a92638201cc7aafafe95e8b643f4977219e2deb882723",
+      "retention": "removed after recording hashes/size/difference; reproducible from original with saved script"
+    }
+  ]
+}

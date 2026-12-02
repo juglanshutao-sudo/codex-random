@@ -1,0 +1,92 @@
+{
+  "checks": 2,
+  "claims_causal_replay": false,
+  "claims_global_minimum": false,
+  "closure_preserved": true,
+  "dependencies": {
+    "format": "history-witness-dependencies/v1",
+    "history_sha256": "fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747",
+    "requires": {
+      "one": [
+        "stale"
+      ],
+      "stale": [
+        "two"
+      ],
+      "two": [
+        "one"
+      ]
+    }
+  },
+  "dependencies_sha256": "55c0dd46e0167229b1ccb159387eae9fe594f3c543ed94615133193744c29187",
+  "elapsed_seconds": 0.177735,
+  "final_trials": [
+    {
+      "candidate_operations": 0,
+      "candidate_sha256": "af412c5822d44061d9a1ea53188c592f9be8c51cd13b2c6496693db8f2ee37d0",
+      "reason": "witness_found",
+      "removed_ids": [
+        "one",
+        "two",
+        "stale"
+      ],
+      "roots": [
+        "one",
+        "two",
+        "stale"
+      ],
+      "status": "linearizable"
+    }
+  ],
+  "format": "history-witness-reduction/v2",
+  "minimality": "dependency_closed_one_minimal",
+  "minimality_scope": "single_root_dependency_closure",
+  "mode": "declared_dependencies",
+  "operations": 3,
+  "original_operations": 3,
+  "original_sha256": "fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747",
+  "projected_dependencies": {
+    "format": "history-witness-dependencies/v1",
+    "history_sha256": "fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747",
+    "requires": {
+      "one": [
+        "stale"
+      ],
+      "stale": [
+        "two"
+      ],
+      "two": [
+        "one"
+      ]
+    }
+  },
+  "reason": "dependency_closure_reduction",
+  "reduced_sha256": "fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747",
+  "retained_ids": [
+    "one",
+    "two",
+    "stale"
+  ],
+  "status": "nonlinearizable",
+  "trials": [
+    {
+      "candidate_operations": 0,
+      "candidate_sha256": "af412c5822d44061d9a1ea53188c592f9be8c51cd13b2c6496693db8f2ee37d0",
+      "from_operations": 3,
+      "from_sha256": "fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747",
+      "reason": "witness_found",
+      "removed": "one",
+      "removed_ids": [
+        "one",
+        "two",
+        "stale"
+      ],
+      "roots": [
+        "one",
+        "two",
+        "stale"
+      ],
+      "status": "linearizable"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "name": "nan-residual",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "audit",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/nan-residual"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "exit_code": 0,
+    "seconds": 1.0919398389996786
+  },
+  {
+    "name": "nan-rotation",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "audit",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/nan-rotation"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "exit_code": 0,
+    "seconds": 0.8995330849998027
+  },
+  {
+    "name": "foreign-manifest-overwrite",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "render",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/outputs/wave/recipe.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/foreign-directory",
+      "--fps",
+      "1",
+      "--formats",
+      "sheet",
+      "--force"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "exit_code": 0,
+    "seconds": 0.8457356140002048
+  }
+]

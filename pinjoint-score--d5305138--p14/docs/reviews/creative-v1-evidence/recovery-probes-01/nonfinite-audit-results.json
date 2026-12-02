@@ -1,0 +1,68 @@
+[
+  {
+    "case": "nan-residual",
+    "exit_code": 0,
+    "passed": true,
+    "audit": {
+      "frame_count": 1,
+      "chain_samples": 4,
+      "checks": {
+        "complete_pose_structure": true,
+        "fixed_bone_lengths": true,
+        "joint_angle_limits": true,
+        "rig_attachment": true,
+        "source_targets_consistent": true,
+        "honest_residuals": true,
+        "contact_lock": true,
+        "frame_continuity": true
+      },
+      "passed": true,
+      "max_bone_length_error": 0.0,
+      "max_angle_violation_degrees": 0.0,
+      "max_anchor_error": 0.0,
+      "max_source_target_error": 0.0,
+      "max_contact_error": 3.4021815010030383e-16,
+      "max_residual_report_error": 0.0,
+      "max_joint_step": 0.0,
+      "step_threshold": 0.18,
+      "worst_joint_step": null,
+      "max_root_correction": 0.0,
+      "unresolved_chain_samples": 0,
+      "structure_errors": [],
+      "interpretation": "Checks apply to these sampled poses only. Unresolved targets are reported, not hidden. Contact-first and authored continuity are evaluated separately from bone rigidity."
+    }
+  },
+  {
+    "case": "nan-rotation",
+    "exit_code": 0,
+    "passed": true,
+    "audit": {
+      "frame_count": 1,
+      "chain_samples": 4,
+      "checks": {
+        "complete_pose_structure": true,
+        "fixed_bone_lengths": true,
+        "joint_angle_limits": true,
+        "rig_attachment": true,
+        "source_targets_consistent": true,
+        "honest_residuals": true,
+        "contact_lock": true,
+        "frame_continuity": true
+      },
+      "passed": true,
+      "max_bone_length_error": 0.0,
+      "max_angle_violation_degrees": 0.0,
+      "max_anchor_error": 0.0,
+      "max_source_target_error": 0.0,
+      "max_contact_error": 3.4021815010030383e-16,
+      "max_residual_report_error": 0.0,
+      "max_joint_step": 0.0,
+      "step_threshold": 0.18,
+      "worst_joint_step": null,
+      "max_root_correction": 0.0,
+      "unresolved_chain_samples": 0,
+      "structure_errors": [],
+      "interpretation": "Checks apply to these sampled poses only. Unresolved targets are reported, not hidden. Contact-first and authored continuity are evaluated separately from bone rigidity."
+    }
+  }
+]

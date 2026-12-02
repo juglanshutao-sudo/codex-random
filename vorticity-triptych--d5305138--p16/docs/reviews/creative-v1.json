@@ -1,0 +1,111 @@
+{
+  "project_id": "20261202-d5305138-P16",
+  "project_directory": "vorticity-triptych--d5305138--p16",
+  "reviewer": "/root/review_creative",
+  "role": "independent creative, numerical boundary and checkpoint reviewer",
+  "implementation_participation": false,
+  "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+  "reviewed_remote_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+  "reviewed_tree": "18db002b710cbf720679ab5461a3161358d7fd08",
+  "reviewed_source_sha256": "10ed816e0df69e580c8716c921d1048f54717b564823dc45d30ca5cc01027453",
+  "verdict": "changes_required",
+  "review_scope": "Fresh fixed-source checkpoint counterexample and byte binding; explicitly reconstructed historical visual and numerical observations",
+  "historical_review": {
+    "reviewed_commit": "232a981f5040e809bd32fcb35ebc4169e627021e",
+    "reviewed_tree": "18db002b710cbf720679ab5461a3161358d7fd08",
+    "reviewed_source_sha256": "10ed816e0df69e580c8716c921d1048f54717b564823dc45d30ca5cc01027453",
+    "formal_report_completed_before_loss": false,
+    "raw_review_logs_available": false,
+    "reviewer_generated_scripts_images_and_results_lost": true
+  },
+  "commands": [
+    {
+      "name": "source-manifest-binding",
+      "argv": [
+        "python3",
+        "_lab/batches/20261202-d5305138/source_manifest.py",
+        "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+        "vorticity-triptych--d5305138--p16"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random",
+      "exit_code": 0,
+      "observed": "All 102 bound files match working tree; current canonical source equals the historically reviewed source."
+    },
+    {
+      "name": "fresh-checkpoint-integrity-probe",
+      "argv": [
+        "python3",
+        "docs/reviews/creative-v1-evidence/checkpoint_integrity_probe.py"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16",
+      "exit_code": 0,
+      "observed": "Assertions confirm the actual defect; not a pass of the checkpoint assurance boundary"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "tidal",
+        "resume",
+        "--checkpoint",
+        "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v1-evidence/recovery-checkpoint-probe-01/changed-aperture-checkpoint.npz",
+        "--frames",
+        "0",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v1-evidence/recovery-checkpoint-probe-01/resaved-changed-aperture.npz"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16",
+      "exit_code": 0,
+      "seconds": 1.1744096769998578,
+      "stdout": "{\n  \"frame\": 864,\n  \"state_sha256\": \"4ca8c53f2f3a8d30b15a92638201cc7aafafe95e8b643f4977219e2deb882723\",\n  \"checkpoint\": \"/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v1-evidence/recovery-checkpoint-probe-01/resaved-changed-aperture.npz\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "movie-byte-hash",
+      "operation": "hashlib.sha256(outputs/master/tidemarks.mp4 bytes)",
+      "exit_code": 0,
+      "observed": "6c126cb2f92ca1ccaeb7901be7c90956fc5b01406a742df5517f8f19fe4a3358",
+      "scope": "Byte identity only, not a fresh decode"
+    }
+  ],
+  "findings": [
+    {
+      "id": "P16-CR-001",
+      "severity": "Important",
+      "status": "open",
+      "title": "Checkpoint state checksum does not bind the loaded aperture and boundary state",
+      "location": "tidal/core.py Fluid.state_hash(), Fluid.load() and Fluid.save()",
+      "input": "Copy committed frame-0864.npz; keep u/v/p/dye, recipe/config/frame and original state_hash unchanged; change metadata.gap from 0.52 to 0.0",
+      "observed": "Fresh actual Fluid.load accepts identical state hash with 564 changed fluid cells, components 1 to 2, max velocity 0.267745324234366 on newly closed faces and 10152 nonzero dye samples inside the new solid mask. Real resume --frames 0 exits 0 and saves this state.",
+      "expected": "Bind aperture/geometry to the verified checkpoint, or reconstruct and validate it from exact score/frame semantics; reject inconsistent boundary state before returning or resaving a verified checkpoint.",
+      "impact": "A damaged aperture field can pass the advertised complete-state integrity boundary and produce a physically inconsistent loaded/displayed state with the same state identity. Original committed checkpoints are not alleged to contain this corruption.",
+      "scope_limit": "Probe directly covers loading and zero-step resaving. It does not claim that the current next normal step retains the corrupted gap: step() may reconstruct the scheduled geometry.",
+      "correction_owner": "/root/p16",
+      "recheck": "pending corrected owner version; replay trigger and legitimate checkpoints including immediately-before/after aperture transitions",
+      "evidence": [
+        "docs/reviews/creative-v1-evidence/checkpoint_integrity_probe.py",
+        "docs/reviews/creative-v1-evidence/recovery-checkpoint-probe-01/result.json",
+        "docs/reviews/creative-v1-evidence/recovery-checkpoint-probe-01/stdout.txt",
+        "docs/reviews/creative-v1-evidence/recovery-checkpoint-probe-01/stderr.txt"
+      ]
+    }
+  ],
+  "fresh_evidence_paths": [
+    "docs/reviews/creative-v1-evidence/recovery-source-payload.json",
+    "docs/reviews/creative-v1-evidence/recovery-source-binding.json",
+    "docs/reviews/creative-v1-evidence/recovery-working-tree-check.json",
+    "docs/reviews/creative-v1-evidence/recovery-movie-byte-check.json",
+    "docs/reviews/creative-v1-evidence/checkpoint_integrity_probe.py",
+    "docs/reviews/creative-v1-evidence/recovery-checkpoint-probe-01/",
+    "docs/reviews/creative-v1-evidence/recovery-checkpoint-probe-01/derived-binary-index.json"
+  ],
+  "report": "docs/reviews/creative-v1.md",
+  "current_full_v3_verification_pending": true,
+  "limitations": [
+    "Historical full-decode logs, 288-step replay logs, independent mathematical scripts, screenshots and results were lost in the second filesystem reset; history is not presented as current raw evidence.",
+    "No real-time video playback or physical print proof is claimed.",
+    "Only the corrupted-gap counterexample and source/movie byte checks were freshly rebuilt in this initial review recovery; all expensive final-version evidence must be rebuilt on V3.",
+    "Model is two-dimensional closed/slip-boundary fluid with non-mass-conservative passive dye, not calibrated pigment/material physics or native-4K simulation."
+  ],
+  "derived_binary_retention": "Removed after recording exact bytes/SHA256/metadata differences in derived-binary-index.json on root instruction; original source checkpoint remains. All actual CLI stdout/stderr are retained."
+}

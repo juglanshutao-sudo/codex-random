@@ -1,0 +1,25 @@
+{
+  "reason": "Root-directed reviewer-output reduction; manifest, one sheet, before/after hashes, source inputs and actual CLI logs retained",
+  "removed": [
+    {
+      "path": "foreign-directory/poses.json",
+      "bytes": 10071,
+      "sha256": "2f8ae8599f53a85042466bb20a108641e893859c45391b43bb7a28d367dba8c8"
+    },
+    {
+      "path": "foreign-directory/diagnostics.csv",
+      "bytes": 2553,
+      "sha256": "0202f22c0566040c562897d65fd502b3476591f5c21eca839162635b8e012258"
+    },
+    {
+      "path": "foreign-directory/recipe.json",
+      "bytes": 5965,
+      "sha256": "c554d034e7ad2326be6393c1edb38181ccb8862f7ecad426595920029ae8fe88"
+    },
+    {
+      "path": "foreign-directory/audit.json",
+      "bytes": 1005,
+      "sha256": "71604198da1362f567421426d3eb0a44c74860ca871b3dd96f62fabc177c5901"
+    }
+  ]
+}

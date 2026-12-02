@@ -1,0 +1,35 @@
+{
+  "h1_witnesses_recomputed": [
+    0,
+    3,
+    8,
+    11,
+    16
+  ],
+  "h2_independent": [
+    {
+      "cell": 18,
+      "independent_sd": 12.925303799272788,
+      "gum_u": 12.922847983320086,
+      "relative_error": -0.0001900006368005247
+    },
+    {
+      "cell": 19,
+      "independent_sd": 7.767687358987232,
+      "gum_u": 7.767453465154029,
+      "relative_error": -3.0111128627385852e-05
+    }
+  ],
+  "reciprocal_uniform_exact": {
+    "mean": 4394.449154672439,
+    "sd": 1422.0231926139663
+  },
+  "production_quadrature": {
+    "order": 32,
+    "nodes": 32,
+    "mean_ohm": 4394.44915467244,
+    "sd_ohm": 1422.0231926139704
+  },
+  "mean_error": 9.094947017729282e-13,
+  "sd_error": 4.092726157978177e-12
+}

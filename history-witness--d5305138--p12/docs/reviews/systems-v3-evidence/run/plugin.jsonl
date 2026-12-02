@@ -1,0 +1,7 @@
+{"clock":"logical","format":"history-witness/v1","initial":0,"model":"python:review_plugin:make_model","type":"meta"}
+{"args":{"value":1},"client":"one","id":"one","op":"write","time":0,"type":"invoke"}
+{"client":"one","id":"one","result":null,"time":1,"type":"ok"}
+{"args":{"value":2},"client":"two","id":"two","op":"write","time":2,"type":"invoke"}
+{"client":"two","id":"two","result":null,"time":3,"type":"ok"}
+{"args":{},"client":"stale","id":"stale","op":"read","time":4,"type":"invoke"}
+{"client":"stale","id":"stale","result":1,"time":5,"type":"ok"}

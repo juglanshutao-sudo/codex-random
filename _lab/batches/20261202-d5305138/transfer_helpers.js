@@ -79,7 +79,7 @@
     }
     if (tree !== (transfer.uploaded_projection_tree || transfer.inline_tree)) throw Error("Projection tree mismatch: " + tree);
     const remaining = transfer.pending_blobs.length - attached.length;
-    const commit = await tools.mcp__codex_apps__github_create_commit({repository_full_name: repository, parent_sha: transfer.base_commit, tree_sha: tree, message: label + "\n\nDevelopment checkpoint; " + remaining + " artifact paths remain pending. Local snapshot " + transfer.target_commit + "; expected complete tree " + transfer.target_tree + ". This is not final delivery."});
+    const commit = await tools.mcp__codex_apps__github_create_commit({repository_full_name: repository, parent_sha: transfer.base_commit, tree_sha: tree, message: label + "\n\nDevelopment checkpoint; " + remaining + " artifact paths in this delta remain pending. Local snapshot " + transfer.target_commit + "; expected snapshot tree " + transfer.target_tree + ". Inherited missing artifacts, if any, are tracked separately. This is not final delivery."});
     const sha = commit.structuredContent?.sha;
     if (!sha) throw Error("Commit creation failed: " + JSON.stringify(commit).slice(0, 700));
     const update = await tools.mcp__codex_apps__github_update_ref({repository_full_name: repository, branch_name: "lab/20261202-d5305138", sha, expected_sha: transfer.base_commit, force: false});

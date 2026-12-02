@@ -1,0 +1,64 @@
+{
+  "dropped": [],
+  "final_state": 2,
+  "format": "history-witness-certificate/v1",
+  "history": [
+    {
+      "clock": "monotonic_ns",
+      "format": "history-witness/v1",
+      "initial": 0,
+      "model": "cas-register",
+      "type": "meta"
+    },
+    {
+      "args": {
+        "expected": 0,
+        "value": 2
+      },
+      "client": "worker2",
+      "id": "op0",
+      "op": "cas",
+      "time": 467102,
+      "type": "invoke"
+    },
+    {
+      "client": "worker2",
+      "id": "op0",
+      "result": true,
+      "time": 549453,
+      "type": "ok"
+    },
+    {
+      "args": {
+        "expected": 0,
+        "value": 1
+      },
+      "client": "worker1",
+      "id": "op1",
+      "op": "cas",
+      "time": 661147,
+      "type": "invoke"
+    },
+    {
+      "client": "worker1",
+      "id": "op1",
+      "result": false,
+      "time": 700669,
+      "type": "ok"
+    }
+  ],
+  "history_sha256": "75e38961874c38f0954c016f527b9946ec655806308374c83ee763e2d754508f",
+  "model": "cas-register",
+  "order": [
+    {
+      "completion": "ok",
+      "id": "op0",
+      "result": true
+    },
+    {
+      "completion": "ok",
+      "id": "op1",
+      "result": false
+    }
+  ]
+}

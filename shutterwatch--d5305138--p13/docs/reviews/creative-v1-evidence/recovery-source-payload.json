@@ -1,0 +1,344 @@
+{
+  "commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+  "project": "shutterwatch--d5305138--p13",
+  "project_tree": "e63bf19b9fe03e95770d4ea2b1f5dafe30848602",
+  "source_sha256": "0c59125182e2ec2d6922f1aa143473b42e5630c7a6aa04e142079f44cee79b6c",
+  "files": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "sha256": "8914a308cda6ad71bc295e949c2f6e3cc6f250971722558eb89af56af6d2e8f4",
+      "bytes": 55
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "sha256": "18d4a78c2c24d86af07e8313cdbfd694bb733e0fcc058a1b74d523949855c890",
+      "bytes": 1082
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "sha256": "c9f044951a1f4b893beb2ebdd5acca1f79cd4579cb1d8313ba8a191296df16cb",
+      "bytes": 14191
+    },
+    {
+      "path": "docs/design.md",
+      "mode": "100644",
+      "sha256": "eb1604f89761ca328d4a03ee1a3923899c19a0c69ac4be0f546510a4c21a8542",
+      "bytes": 6074
+    },
+    {
+      "path": "docs/recovery.md",
+      "mode": "100644",
+      "sha256": "d43ee50ac076b719cba506a6ff882e5953c497197c4239f944107ed0f5e84041",
+      "bytes": 1849
+    },
+    {
+      "path": "docs/references.md",
+      "mode": "100644",
+      "sha256": "5dbd9bfc934b5fa949bc22a3c348afbe8eae740eaf551f0e9f0bf66765a966d6",
+      "bytes": 4945
+    },
+    {
+      "path": "evidence/README.md",
+      "mode": "100644",
+      "sha256": "f476076f02886fd647c22089c7229c07d680c3d64ebedb31cb0a3023748cfc90",
+      "bytes": 4545
+    },
+    {
+      "path": "evidence/author-route-construction.txt",
+      "mode": "100644",
+      "sha256": "80e5f0f1e2f05b79080cd3f8a7eae53f9f701a320b71de9148dad748b4a62405",
+      "bytes": 5762
+    },
+    {
+      "path": "evidence/campaign-terminal.txt",
+      "mode": "100644",
+      "sha256": "cbd3eb3ae6a3624746603e16be93e1116695d089ba5489d080b6b51ef71ff073",
+      "bytes": 2635
+    },
+    {
+      "path": "evidence/campaign-verification.txt",
+      "mode": "100644",
+      "sha256": "b511ae2842dc5ce4a559a3485ebc3a72c4da1b86ed4258df8579c98e7efc93b4",
+      "bytes": 313
+    },
+    {
+      "path": "evidence/capture-initial-run.txt",
+      "mode": "100644",
+      "sha256": "4c1baa424b5835a926c7200f0b4f255e024b31ca98f814945ddaaec0676e46e3",
+      "bytes": 1378
+    },
+    {
+      "path": "evidence/capture-replay.json",
+      "mode": "100644",
+      "sha256": "7b1b4be74606f221516f1f7e5fd1162a08f127a276ce75ffcf96c6f8919a8b0d",
+      "bytes": 44411
+    },
+    {
+      "path": "evidence/capture-terminal.txt",
+      "mode": "100644",
+      "sha256": "8eabedb185d1dcb836d7602b2ad4e5a25bb6fa7e0aed65543521c1fbaf2344ec",
+      "bytes": 1755
+    },
+    {
+      "path": "evidence/capture-verification.txt",
+      "mode": "100644",
+      "sha256": "07c8fe98927a6ef5c87e24a1bf8ac29746b804bc3cb8d8fab5e1844245cdbefe",
+      "bytes": 311
+    },
+    {
+      "path": "evidence/key-session.ans",
+      "mode": "100644",
+      "sha256": "d0469a946d744c12bd0751bf64b797736e65dcc2987844ae5dafb0392827f559",
+      "bytes": 11605
+    },
+    {
+      "path": "evidence/keyboard-check.json",
+      "mode": "100644",
+      "sha256": "73ed5ea7615e99f7dfcef971e5ba1334705a4727b8a417bf979849edd42d51fd",
+      "bytes": 433
+    },
+    {
+      "path": "evidence/midpoint-terminal.txt",
+      "mode": "100644",
+      "sha256": "e64d7e4b623e2da4221abb9b31c5c65a043fe28f9b536ed187c95aad4628bfd0",
+      "bytes": 2157
+    },
+    {
+      "path": "evidence/recovery-production-v1.0.1.json",
+      "mode": "100644",
+      "sha256": "da54aca260bcaa8b7df4731766aeabe5137ed71c4684d642dec274340198ba8f",
+      "bytes": 4710
+    },
+    {
+      "path": "evidence/render-selection.json",
+      "mode": "100644",
+      "sha256": "7bd979a1300eef7a309003753addb0b82292e95c7dab4c8f5e6f9913eebec26e",
+      "bytes": 501
+    },
+    {
+      "path": "evidence/resume-terminal.txt",
+      "mode": "100644",
+      "sha256": "da3f157479372a04c59d692b9e8da48685920ff7f1d404d5c7c68bbed2616ea0",
+      "bytes": 2737
+    },
+    {
+      "path": "evidence/retreat-replay.json",
+      "mode": "100644",
+      "sha256": "3e71e43fb458395e095bd633d2a6a136f8a95e85600787c0bf123a7532a782f1",
+      "bytes": 6678
+    },
+    {
+      "path": "evidence/retreat-terminal.txt",
+      "mode": "100644",
+      "sha256": "0300d84eb3faef359ffd104294349e7ccf78ea456aaad1d9298d62f79de18a8e",
+      "bytes": 1741
+    },
+    {
+      "path": "evidence/retreat-verification.txt",
+      "mode": "100644",
+      "sha256": "49c55678a3184573b8e9b8dee2e5cd53054851ce85c963d6b4a831f18d0880f3",
+      "bytes": 310
+    },
+    {
+      "path": "evidence/run-context.json",
+      "mode": "100644",
+      "sha256": "cc85b637b20f94f5ef701d8912933788c15725cdf524ecba6b62b6350f61f93c",
+      "bytes": 1132
+    },
+    {
+      "path": "evidence/tactical-preview.txt",
+      "mode": "100644",
+      "sha256": "4daa17b2f3d7a39ac7e599e53ebefe4d56bea838153043a5120f8cc65642bf95",
+      "bytes": 1737
+    },
+    {
+      "path": "evidence/terminal-preview.txt",
+      "mode": "100644",
+      "sha256": "b4a4e0dd9ace496c4c3205fa364db2a33daa2962b6a2f285d94491f2a8cdaf10",
+      "bytes": 1575
+    },
+    {
+      "path": "evidence/tutorial-initial-run.txt",
+      "mode": "100644",
+      "sha256": "a96ff1c8c8583a5f65e9d06f7fb0e6e29e8efa050789072b1927fa2c63e633e6",
+      "bytes": 1247
+    },
+    {
+      "path": "evidence/tutorial-replay.json",
+      "mode": "100644",
+      "sha256": "4895e55995eda8e650bf3e70c3fae24970aaaacab6a86287faac2034a63b1cf8",
+      "bytes": 84255
+    },
+    {
+      "path": "evidence/tutorial-terminal.txt",
+      "mode": "100644",
+      "sha256": "a8bd423e0fc3f96009a615e3e0cb2f44446a68ef615cfe8e077f69255adbd39e",
+      "bytes": 1621
+    },
+    {
+      "path": "evidence/tutorial-verification.txt",
+      "mode": "100644",
+      "sha256": "7cb2ea200002811d36dbbaf455b6c5c443c0d641eec72ec00a422bf0fc0d3c2d",
+      "bytes": 312
+    },
+    {
+      "path": "evidence/unit-tests.txt",
+      "mode": "100644",
+      "sha256": "f5615ee1743c6749feb904820ad5728345d04f9b0bc285013326a41a56f4223e",
+      "bytes": 4328
+    },
+    {
+      "path": "evidence/v0-recovery-initial-failure.txt",
+      "mode": "100644",
+      "sha256": "62cdccea80c142d48515b2958ef58435c429490970efdb6bae3a1e1121104d5d",
+      "bytes": 960
+    },
+    {
+      "path": "evidence/v0-recovery-passed.txt",
+      "mode": "100644",
+      "sha256": "ce952c7f08397c3a8206921a695aefc2078d786fd3ba5a6a71cc6a9a827565ff",
+      "bytes": 421
+    },
+    {
+      "path": "evidence/verification-run.txt",
+      "mode": "100644",
+      "sha256": "2cea3bd0ec8200c2c116e0a4ee335b5a638b1044d44d6fc22527da287b3969cd",
+      "bytes": 1042
+    },
+    {
+      "path": "evidence/verification-summary.json",
+      "mode": "100644",
+      "sha256": "89f54350125b8254fd562594f485092fe0cb38aca2bce40d603a5205897a1a1e",
+      "bytes": 2679
+    },
+    {
+      "path": "examples/campaign.commands",
+      "mode": "100644",
+      "sha256": "227858880aad38bd2542350a6753fcbbe8d1661265c21fca70832906f0cbe156",
+      "bytes": 5705
+    },
+    {
+      "path": "examples/capture.commands",
+      "mode": "100644",
+      "sha256": "21e120958a474834c3ec88d7e10102f45a74eba027dd191b8965ded4632ab08f",
+      "bytes": 205
+    },
+    {
+      "path": "examples/retreat.commands",
+      "mode": "100644",
+      "sha256": "a679a5a5fed0fac5f4fea1dfdf393ce80e4abc1fc67d69c6db5a218ed65f9e4b",
+      "bytes": 87
+    },
+    {
+      "path": "examples/tutorial.commands",
+      "mode": "100644",
+      "sha256": "0c044f4460ebe09c1bae75ba6d5ce805dce6026b16c3a8868572299384a5f147",
+      "bytes": 356
+    },
+    {
+      "path": "pyproject.toml",
+      "mode": "100644",
+      "sha256": "fea136279820a0fe3cdbec53eb7dd216f66b34f40138b106b550ab1506974769",
+      "bytes": 399
+    },
+    {
+      "path": "shutterwatch/__init__.py",
+      "mode": "100644",
+      "sha256": "d245fefe73af934897262c53cdd70bd4d9d2c0ac8f2b91ebbdadd716ee366789",
+      "bytes": 118
+    },
+    {
+      "path": "shutterwatch/__main__.py",
+      "mode": "100644",
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "bytes": 48
+    },
+    {
+      "path": "shutterwatch/ai.py",
+      "mode": "100644",
+      "sha256": "ccba9750972d8717bfe533de2d3de1f322a236586bdc650e2165730c2f172ee8",
+      "bytes": 4146
+    },
+    {
+      "path": "shutterwatch/cli.py",
+      "mode": "100644",
+      "sha256": "e772150096ad2b386313b1756da30762adcfc98ccb818deab70dbd5039d469db",
+      "bytes": 13336
+    },
+    {
+      "path": "shutterwatch/content.py",
+      "mode": "100644",
+      "sha256": "b18473f1dbe63458e8105658cb2c88113ad8739a2462eb0be3080d6564108a2b",
+      "bytes": 15181
+    },
+    {
+      "path": "shutterwatch/engine.py",
+      "mode": "100644",
+      "sha256": "9f0c15f4d4dc6bc24a81c199d5ee019aeb9bf6f9ea5d589f179e885573cad030",
+      "bytes": 31696
+    },
+    {
+      "path": "shutterwatch/perception.py",
+      "mode": "100644",
+      "sha256": "d2486f5dc3677baf4066a1861cdf8cc2f78d1a097f6db936d1c61bb85f0875a5",
+      "bytes": 4052
+    },
+    {
+      "path": "shutterwatch/render.py",
+      "mode": "100644",
+      "sha256": "24fe29986cda18509048c34dd2d92fe9baba329a8ed27caea9c5918dd2814e70",
+      "bytes": 14055
+    },
+    {
+      "path": "shutterwatch/storage.py",
+      "mode": "100644",
+      "sha256": "48dc1b030313dbab1c79b77a0d615fd0920cd701c2e289bf560fb1c3af9349ea",
+      "bytes": 5922
+    },
+    {
+      "path": "tests/__init__.py",
+      "mode": "100644",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    {
+      "path": "tests/test_core_probe.py",
+      "mode": "100644",
+      "sha256": "abce362f86e77669a7e5b81335cc4e919f1c3fe4dd17918fc226fc4d87fad105",
+      "bytes": 941
+    },
+    {
+      "path": "tests/test_semantics.py",
+      "mode": "100644",
+      "sha256": "7bfff4fde0728a278ad475a6edb442fecd39246a1e81ae9a23464a2842a41c03",
+      "bytes": 13634
+    },
+    {
+      "path": "tools/check_pty.py",
+      "mode": "100644",
+      "sha256": "76013a7eae6f3ac0c60169bad1b848a7460816a4ad334bb075dc891c9d7005ce",
+      "bytes": 3339
+    },
+    {
+      "path": "tools/render_terminal.py",
+      "mode": "100644",
+      "sha256": "5351015a7535c37517929021cc2656aa1e75ccbf6dd62ddcb36507bf9c13cf2c",
+      "bytes": 2078
+    },
+    {
+      "path": "tools/verify_playthroughs.py",
+      "mode": "100644",
+      "sha256": "563feb23955e10a054b662053150497dc477e5d25f89c54c0aad4f18aa4085fe",
+      "bytes": 3317
+    }
+  ],
+  "excluded_bookkeeping": [
+    "docs/iterations.md",
+    "docs/owner-report.md",
+    "project.json",
+    "docs/reviews/**"
+  ]
+}

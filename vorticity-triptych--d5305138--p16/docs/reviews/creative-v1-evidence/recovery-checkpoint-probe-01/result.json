@@ -1,0 +1,43 @@
+{
+  "reviewer": "/root/review_creative",
+  "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+  "fresh_execution_after_recovery": true,
+  "source_path": "outputs/master/checkpoints/frame-0864.npz",
+  "source_file_sha256": "c4d454d93976278a0d1b849f3e551116ca259b6841245102428b58db6d80cb10",
+  "source_frame": 864,
+  "original_gap": 0.52,
+  "modified_metadata_gap": 0.0,
+  "array_bytes_untouched": true,
+  "stored_state_hash_untouched": true,
+  "original_state_hash": "4ca8c53f2f3a8d30b15a92638201cc7aafafe95e8b643f4977219e2deb882723",
+  "modified_state_hash": "4ca8c53f2f3a8d30b15a92638201cc7aafafe95e8b643f4977219e2deb882723",
+  "equal_hash": true,
+  "different_fluid_cells": 564,
+  "original_fluid_components": 1,
+  "modified_fluid_components": 2,
+  "modified_closed_face_max": 0.267745324234366,
+  "modified_dye_samples_inside_solid": 10152,
+  "mutated_file_sha256": "a1d9ef7ef498be6ce44fda51dca4ad268ea1e6dd913d4e4c261534de1b4d73d9",
+  "cli": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "tidal",
+      "resume",
+      "--checkpoint",
+      "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v1-evidence/recovery-checkpoint-probe-01/changed-aperture-checkpoint.npz",
+      "--frames",
+      "0",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v1-evidence/recovery-checkpoint-probe-01/resaved-changed-aperture.npz"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16",
+    "exit_code": 0,
+    "seconds": 1.1744096769998578,
+    "stdout": "{\n  \"frame\": 864,\n  \"state_sha256\": \"4ca8c53f2f3a8d30b15a92638201cc7aafafe95e8b643f4977219e2deb882723\",\n  \"checkpoint\": \"/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v1-evidence/recovery-checkpoint-probe-01/resaved-changed-aperture.npz\"\n}\n",
+    "stderr": ""
+  },
+  "expected": "Reject a checkpoint whose aperture differs from the hashed or reconstructable state before returning a verified Fluid or saving a resumed checkpoint.",
+  "scope": "Does not assert original committed checkpoints are damaged; tests corrupted metadata handling.",
+  "derived_binary_retention": "Removed after recording exact bytes/SHA256/metadata differences in derived-binary-index.json on root instruction; original source checkpoint remains. All actual CLI stdout/stderr are retained."
+}

@@ -1,0 +1,84 @@
+{
+  "checks": 4,
+  "claims_causal_replay": false,
+  "claims_global_minimum": false,
+  "closure_preserved": null,
+  "dependencies": null,
+  "dependencies_sha256": null,
+  "elapsed_seconds": 0.367607,
+  "final_trials": [
+    {
+      "candidate_operations": 0,
+      "candidate_sha256": "cff4ed372eadaf1a2b5497190a15746200a51d1f3b450fea6de5388ea96ac280",
+      "reason": "witness_found",
+      "removed_ids": [
+        "stale"
+      ],
+      "roots": [
+        "stale"
+      ],
+      "status": "linearizable"
+    }
+  ],
+  "format": "history-witness-reduction/v2",
+  "minimality": "one_minimal",
+  "minimality_scope": "single_operation",
+  "mode": "formal",
+  "operations": 1,
+  "original_operations": 3,
+  "original_sha256": "3421074b51ea69b984a50b0e8aa3f4a6431503ce37076dd36b6f58f91842065e",
+  "projected_dependencies": null,
+  "reason": "deletion_reduction",
+  "reduced_sha256": "178c8f24a50cd6fab0ae0a13d31192983a07f82606997c0e74622cab85de1ddb",
+  "retained_ids": [
+    "stale"
+  ],
+  "status": "nonlinearizable",
+  "trials": [
+    {
+      "candidate_operations": 2,
+      "candidate_sha256": "87d231e242395f6233288464bdb1db84093a3423136d1079858c49d23ecd9160",
+      "from_operations": 3,
+      "from_sha256": "3421074b51ea69b984a50b0e8aa3f4a6431503ce37076dd36b6f58f91842065e",
+      "reason": "search_exhausted",
+      "removed": "one",
+      "removed_ids": [
+        "one"
+      ],
+      "roots": [
+        "one"
+      ],
+      "status": "nonlinearizable"
+    },
+    {
+      "candidate_operations": 1,
+      "candidate_sha256": "178c8f24a50cd6fab0ae0a13d31192983a07f82606997c0e74622cab85de1ddb",
+      "from_operations": 2,
+      "from_sha256": "87d231e242395f6233288464bdb1db84093a3423136d1079858c49d23ecd9160",
+      "reason": "search_exhausted",
+      "removed": "two",
+      "removed_ids": [
+        "two"
+      ],
+      "roots": [
+        "two"
+      ],
+      "status": "nonlinearizable"
+    },
+    {
+      "candidate_operations": 0,
+      "candidate_sha256": "cff4ed372eadaf1a2b5497190a15746200a51d1f3b450fea6de5388ea96ac280",
+      "from_operations": 1,
+      "from_sha256": "178c8f24a50cd6fab0ae0a13d31192983a07f82606997c0e74622cab85de1ddb",
+      "reason": "witness_found",
+      "removed": "stale",
+      "removed_ids": [
+        "stale"
+      ],
+      "roots": [
+        "stale"
+      ],
+      "status": "linearizable"
+    }
+  ]
+}

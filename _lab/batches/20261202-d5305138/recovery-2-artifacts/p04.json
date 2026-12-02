@@ -1,0 +1,108 @@
+{
+  "source_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+  "kind": "root artifact rehydration, not independent review",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "singularity_route",
+        "escape-study",
+        "--out",
+        "evidence/escape"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "singularity_route",
+        "track",
+        "evidence/escape/known/arm.json",
+        "evidence/escape/known/path.csv",
+        "--method",
+        "adaptive-dls",
+        "--amplitude",
+        ".025",
+        "--threshold",
+        ".05",
+        "--policy",
+        "evidence/escape/poll.json",
+        "--out",
+        "evidence/escape-cli",
+        "--mp4"
+      ],
+      "exit": 0
+    }
+  ],
+  "existing_byte_equal": [
+    "evidence/escape/observe.json",
+    "evidence/escape/summary.csv",
+    "evidence/escape/poll.json",
+    "evidence/escape-cli/policy.json",
+    "evidence/escape-cli/events.jsonl",
+    "evidence/escape-cli/replay.svg",
+    "evidence/escape-cli/metrics.json",
+    "evidence/escape-cli/trace.csv",
+    "evidence/escape/outward/arm.json",
+    "evidence/escape/outward/fixed-dls-poll.csv",
+    "evidence/escape/outward/pinv-poll.csv",
+    "evidence/escape/outward/adaptive-dls-observe.csv",
+    "evidence/escape/outward/path.csv",
+    "evidence/escape/outward/fixed-dls-observe.csv",
+    "evidence/escape/outward/pinv-observe.csv",
+    "evidence/escape/outward/adaptive-dls-poll.csv",
+    "evidence/escape/known/arm.json",
+    "evidence/escape/known/fixed-dls-poll.csv",
+    "evidence/escape/known/pinv-poll.csv",
+    "evidence/escape/known/adaptive-dls-observe.csv",
+    "evidence/escape/known/path.csv",
+    "evidence/escape/known/replay.svg",
+    "evidence/escape/known/fixed-dls-observe.csv",
+    "evidence/escape/known/pinv-observe.csv",
+    "evidence/escape/known/adaptive-dls-poll.csv",
+    "evidence/escape/tight/arm.json",
+    "evidence/escape/tight/fixed-dls-poll.csv",
+    "evidence/escape/tight/pinv-poll.csv",
+    "evidence/escape/tight/adaptive-dls-observe.csv",
+    "evidence/escape/tight/path.csv",
+    "evidence/escape/tight/fixed-dls-observe.csv",
+    "evidence/escape/tight/pinv-observe.csv",
+    "evidence/escape/tight/adaptive-dls-poll.csv",
+    "evidence/escape/rotated/arm.json",
+    "evidence/escape/rotated/fixed-dls-poll.csv",
+    "evidence/escape/rotated/pinv-poll.csv",
+    "evidence/escape/rotated/adaptive-dls-observe.csv",
+    "evidence/escape/rotated/path.csv",
+    "evidence/escape/rotated/fixed-dls-observe.csv",
+    "evidence/escape/rotated/pinv-observe.csv",
+    "evidence/escape/rotated/adaptive-dls-poll.csv",
+    "evidence/escape/ordinary/arm.json",
+    "evidence/escape/ordinary/fixed-dls-poll.csv",
+    "evidence/escape/ordinary/pinv-poll.csv",
+    "evidence/escape/ordinary/adaptive-dls-observe.csv",
+    "evidence/escape/ordinary/path.csv",
+    "evidence/escape/ordinary/fixed-dls-observe.csv",
+    "evidence/escape/ordinary/pinv-observe.csv",
+    "evidence/escape/ordinary/adaptive-dls-poll.csv"
+  ],
+  "existing_mismatches_not_overwritten": [],
+  "missing_artifacts_restored": [
+    {
+      "path": "evidence/escape/radial.png",
+      "bytes": 60022,
+      "sha256": "0cd19dbdc1d03205d286972788ee124d479620683f4d5cc2514a275ffe1393c5"
+    },
+    {
+      "path": "evidence/escape-cli/frame.png",
+      "bytes": 35408,
+      "sha256": "f1e1d96d5f6f1e8e26954d31be8be38db6c1a65310e65e7ad03b2895d0848c92"
+    },
+    {
+      "path": "evidence/escape-cli/replay.mp4",
+      "bytes": 17603,
+      "sha256": "b84016bdd0773c580241b01132c57484812474b2cf5b9a065a8d4e5a7d9a9af0"
+    }
+  ]
+}

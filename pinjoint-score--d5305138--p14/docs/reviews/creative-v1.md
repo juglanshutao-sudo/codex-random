@@ -1,6 +1,6 @@
 # P14 独立初审 V1 — 事故后历史重建记录
 
-**本文件由原独立评审员重建。历史初审结论为 `changes_required`；当前恢复版的完整最终验收尚未完成。**
+**当前固定 V1 结论：`changes_required`。两项 Important 已在恢复后的 a5fb 冻结源重新实际复现。下方保留明确标注的历史完整初审；旧 raw 日志丢失，不能冒充本轮全量复验。**
 
 2026-12-02 执行文件系统第二次丢失，原先已实际完成的 creative-v1 报告及所有评审员新建 raw 日志未进入远端并已丢失。本记录依据同一评审员的此前真实执行及保留对话重建，不把历史操作称作本轮新执行，也不捏造已不存在的证据路径。现在重新生成的 recovery-source-* 仅证明当前字节绑定，不补足旧功能日志。
 
@@ -29,3 +29,18 @@
 ## 限制与后续
 
 这是 JSON/CLI 动作编排工具，未承诺 GUI、重力、平衡或碰撞。片段复用和与脚锁一致的局部手势编排可拓展能力上限，但不冒充已经实现的 V3。两项 Important 需对修改后的固定源独立复跑原触发器，不能由作者自测预先关闭。
+
+## 本轮新执行的缺陷复现 — 真实证据已重建
+
+当前提交 `a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c`，tree `96a20c7a563a9ae9ee06f258d6d58a74f3a3060f`，canonical SHA `9c41d9b021247018779ccc04178378786c18b279497083bc512915e42126e0e2`。本轮对所有78个绑定文件逐项实际核对，工作树没有差异。这些字节与历史源 canonical 相同，且当前从远端固定提交恢复；未声称本人完成推送或主分支集成。
+
+实际执行 `PYTHONDONTWRITEBYTECODE=1 python3 docs/reviews/creative-v1-evidence/recovery_probes.py`，脚本退出0。该脚本在仅属于评审的新目录内构造输入并调用3个独立CLI进程，原作品保持只读。
+
+| 稳定ID | 新输入与实际结果 | 本轮证据 |
+|---|---|---|
+| P14-CR-001 | 合法wave首帧，分别仅改right_arm.residual=NaN、rotation=NaN。两个 audit 命令均退出0，passed=true，所有检查true。 | recovery-probes-01/nonfinite-audit-results.json；nan-residual与nan-rotation目录保存实际recipe/poses；各自stdout/stderr单独保存。 |
+| P14-CR-002 | 新建无关目录，manifest仅为name=Unrelated application/version=1，另有precious.txt。真实render wave --fps1 --formats sheet --force退出0，precious.txt被删除。 | recovery-probes-01/foreign-before.json保存原数据文本和哈希；foreign-directory-overwrite.json记录前后哈希与删除事实；标准输出/错误保存。 |
+
+因此两项不再只是历史回忆，均为当前固定源上的**重新实证 Important / open**。所有文件仅为评审合成假数据，没有操作用户真实目录。当前需要原作者修复；新版本上必须独立重跑两个NaN输入、无关manifest输入及合法导出正常路径后再关闭。此次小组没有重新跑历史全部384帧、完整编辑工作流或视频解码，不能把本轮3条触发命令扩大描述成全量重新验收。
+
+新目录复现：`PYTHONDONTWRITEBYTECODE=1 python3 docs/reviews/creative-v1-evidence/recovery_probes.py --run-name replay-v1`。原默认目录保留本次证据，重复默认命令拒绝覆盖。foreign-directory派生poses/CSV/recipe/audit按主智能体要求记录字节数与哈希后清理，记录在recovery-probes-01/derived-output-index.json；实际输入、stdout/stderr、前后哈希、manifest和一张contact-sheet仍保留。
