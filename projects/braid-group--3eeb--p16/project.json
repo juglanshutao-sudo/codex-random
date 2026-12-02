@@ -13,9 +13,19 @@
   "validation": "Artin关系和逆运算测试",
   "name": "辫词档案",
   "description": "数学学习者验证两份编辫操作是否代表同一辫",
-  "status": "核心验证通过",
-  "version": "1bc91bd",
+  "status": "研发验收通过",
+  "version": "f94e99ad13ba84e8f3f0014ac650e28b9b78d40a",
   "exploratory": false,
   "demand_evidence": [],
-  "reviewers": []
+  "reviewers": [
+    "p14",
+    "reaudit16"
+  ],
+  "run": "python braid.py verify examples/compact.json",
+  "demo": "examples/compact.json",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/p14.md",
+    "reviews/reaudit16.md"
+  ]
 }
