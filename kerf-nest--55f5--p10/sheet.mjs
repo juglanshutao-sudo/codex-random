@@ -29,13 +29,23 @@ export function sheet(settings) {
       return {...face, bounds:box, dx:x-box.left, dy:y-box.top, length, extent:height};
     });
   });
+  panels.forEach(checkResolution);
   return {panels, width:nextX-gap+margin,height:rows[0]+rows[1]+gap+margin*2};
 }
+// Many SVG viewers store path data in 32-bit coordinates. Protect the
+// submitted contour against a collapsed feature after placement on the sheet.
+export function checkResolution(panel) {
+  const coords=panel.cut.map(([x,y])=>[Math.fround(x+panel.dx),Math.fround(y+panel.dy)]);
+  if(coords.some(([x,y],i)=>{
+    const next=coords[(i+1)%coords.length];
+    return x===next[0] && y===next[1];
+  })) throw new Error('A compensated feature is too narrow at this drawing scale. Reduce kerf or the segment count.');
+}
 export function path(points,dx=0,dy=0) {
-  return points.map(([x,y],i)=>(i?'L':'M')+format(x+dx)+' '+format(y+dy)).join(' ')+' Z';
+  return points.map(([x,y],i)=>(i?'L':'M')+String(x+dx)+' '+String(y+dy)).join(' ')+' Z';
 }
 export function exportSVG(plan) {
-  const w=format(plan.width), h=format(plan.height);
+  const w=String(plan.width), h=String(plan.height);
   const shapes=plan.panels.map(p=>'  <path id="'+p.name.toLowerCase()+'" d="'+path(p.cut,p.dx,p.dy)+'"/>').join('\n');
   return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'mm" height="'+h+'mm" viewBox="0 0 '+w+' '+h+'">\n<title>KerfNest box cut sheet</title>\n<g fill="none" stroke="#000" stroke-width="0.05" stroke-linejoin="miter">\n'+shapes+'\n</g>\n</svg>\n';
 }

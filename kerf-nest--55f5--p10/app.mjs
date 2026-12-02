@@ -17,6 +17,7 @@ for(const [name,title,container,unit] of fields){
   row.innerHTML='<label for="'+name+'">'+title+'</label><div class="input-wrap"><input id="'+name+'" type="number" step="'+(name==='fingers'?'2':'any')+'" inputmode="'+(name==='fingers'?'numeric':'decimal')+'"><span>'+unit+'</span></div>';
   $(container).append(row);
   inputs[name]=$(name);
+  if(name==='fingers'){inputs[name].min=3;inputs[name].max=51;}
   inputs[name].value=initial[name];
   inputs[name].addEventListener('input',update);
 }

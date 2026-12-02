@@ -32,6 +32,17 @@ with served() as url, sync_playwright() as pw, TemporaryDirectory() as temp:
     errors=[]
     desk.on('pageerror', lambda error:errors.append(str(error)))
     desk.goto(url)
+    count=desk.locator('#fingers')
+    assert count.evaluate('el => el.validity.valid')
+    count.press('ArrowUp')
+    assert count.input_value()=='9'
+    count.press('ArrowDown')
+    assert count.input_value()=='7'
+    for endpoint,key in [('3','ArrowDown'),('51','ArrowUp')]:
+        count.fill(endpoint)
+        count.press(key)
+        assert count.input_value()==endpoint and count.evaluate('el => el.validity.valid')
+    count.fill('7')
     desk.locator('#width').fill('135')
     desk.locator('#panel').select_option('Front')
     assert desk.locator('#outside').inner_text()=='141 × 86 × 61 mm'
