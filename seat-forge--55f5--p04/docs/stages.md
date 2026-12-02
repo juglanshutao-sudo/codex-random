@@ -10,6 +10,13 @@ Implemented separate IA and DA assignment routines, fixed complete priorities, s
 
 Run `python -m unittest discover -s tests -v`, `python study.py --out /tmp/seatforge-reproduction` and the three comparisons in the README. Seven tests passed on Python 3.12.14. Across 4,500 exhaustive and 120 seeded markets we observed zero DA stability exceptions or beneficial adjacent reports. The primary paired effect on Boston was +4.14 percentage points, below the protocol's +10 point threshold. The evidence includes all per-seed negative and zero effects, raw exhaustive outcomes, inputs and separate denominators. Restricting the report set to single adjacent swaps is the main methodological gap for the next research phase.
 
-## V2 and V3
+## V2 · Replay a missed gain from independent review
 
-Independent review and its separate retest are pending at this V1 snapshot. The proposed V3 analytic frontier and proof are in `frontier-design.md`.
+Three independent reviewers assessed fixed V1 commit f843ec1e91d215313b5f676cd75ed59bdec72b54, project tree 357aef0a02748690788d7b11dff9539686da3cab. Methods checked separate IA/DA and blocking oracles on 240 markets and reconstructed both bootstrap intervals. Scholar also checked that moving S0 before truncation changed 236 acceptable sets in 720 paired rows. Replica reproduced all three evidence files and found 69 adjacent beneficiaries versus 79 beneficiaries under unrestricted same-list permutations in 400 additional four-student markets. The archived corpus, preregistration and H1 decision remain reproducible.
+
+Replica's market 59 is now an executable fixture. The new CLI replays an arbitrary strict partial report by one student, computes both outcomes from their true rank and flags benefits missed by their adjacent scan. Replay student 1 at the command below. Boston changed from unmatched (true rank 4) to school 0 (true rank 3); both adjacent swaps gave no improvement. DA remained unmatched. The additional tests cover malformed reports, omissions and empty reports. Nine tests passed at V2. This replay demonstrates that a gain exists for a given changed report; the set of all reachable outcomes needs a separate diagnostic.
+
+```sh
+python -B seatforge.py examples/missed-adjacent.json --replay 1 '["0","2","1"]'
+python -B -m unittest discover -s tests -v
+```

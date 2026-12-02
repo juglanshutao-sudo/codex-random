@@ -1,6 +1,6 @@
 {
   "name": "SeatForge",
-  "category": "F",
+  "category": "research",
   "mechanism": "Paired unilateral adjacent-report audit of Boston immediate acceptance and student-proposing deferred acceptance",
   "summary": "在固定优先序和学位容量下测量相邻志愿改报机会，复核真实名次、阻挡对及有限市场中的提议方最优性。",
   "slot": "P04",
@@ -8,14 +8,7 @@
   "project_id": "20261201-55f5acddbf-P04",
   "entry": "seatforge.py",
   "run": "python seatforge.py examples/crossing.json",
-  "evidence": [
-    "evidence/witness.json",
-    "evidence/summary.json",
-    "evidence/panel.jsonl",
-    "evidence/exhaustive.jsonl.gz",
-    "docs/preregistration.md",
-    "docs/stages.md"
-  ],
+  "evidence": ["evidence/witness.json", "evidence/summary.json", "evidence/panel.jsonl", "evidence/exhaustive.jsonl.gz", "docs/preregistration.md", "docs/stages.md"],
   "facts": {
     "unit": "paired synthetic school-choice market",
     "seeded_markets": 120,
@@ -23,7 +16,5 @@
     "registered_threshold_pp": 10,
     "observed_primary_effect_pp": 4.138959867052477,
     "primary_hypothesis_passed": false
-  },
-  "status": "V1 已验证，待审查修订",
-  "version": "V1"
+  }
 }

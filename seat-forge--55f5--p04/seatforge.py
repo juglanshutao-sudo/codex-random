@@ -178,14 +178,55 @@ def describe(market, rule):
             "adjacent": adjacent(market, rule, assignment)}
 
 
+def replay(market, student, reported):
+    if student not in market.students:
+        raise ValueError(f"unknown student {student!r}")
+    i = market.students.index(student)
+    true_order = market.prefs[i]
+    acceptable = {market.schools[s]: s for s in true_order}
+    strict_list(reported, acceptable, "replayed report")
+    new_preferences = list(market.prefs)
+    new_preferences[i] = tuple(acceptable[s] for s in reported)
+    out = {"student": student, "true_order": [market.schools[s] for s in true_order],
+           "report": reported}
+    for name, rule in MECHANISMS.items():
+        original = rule(market, market.prefs)
+        before, after = original[i], rule(market, new_preferences)[i]
+        rank_before, rank_after = true_rank(true_order, before), true_rank(true_order, after)
+        has_local_gain = False
+        for j in range(len(true_order) - 1):
+            swapped = list(true_order)
+            swapped[j], swapped[j + 1] = swapped[j + 1], swapped[j]
+            local = list(market.prefs)
+            local[i] = swapped
+            if true_rank(true_order, rule(market, local)[i]) < rank_before:
+                has_local_gain = True
+                break
+        out[name] = {
+            "truthful_assignment": None if before is None else market.schools[before],
+            "replayed_assignment": None if after is None else market.schools[after],
+            "true_rank_before": rank_before, "true_rank_after": rank_after,
+            "has_profitable_adjacent_report": has_local_gain,
+            "gain_missed_by_adjacent_audit": rank_after < rank_before and not has_local_gain,
+        }
+    return out
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("market", type=Path, help="UTF-8 JSON with students, capacities and priorities")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--replay", nargs=2, metavar=("STUDENT", "JSON_LIST"),
+                       help="replay a strict partial report over one student's acceptable schools")
     args = parser.parse_args(argv)
     try:
         market = parse_market(json.loads(args.market.read_text(encoding="utf-8"), object_pairs_hook=unique_fields))
-        print(json.dumps({key: describe(market, rule) for key, rule in MECHANISMS.items()},
-                         indent=2, ensure_ascii=False))
+        if args.replay:
+            student, raw_report = args.replay
+            output = replay(market, student, json.loads(raw_report))
+        else:
+            output = {key: describe(market, rule) for key, rule in MECHANISMS.items()}
+        print(json.dumps(output, indent=2, ensure_ascii=False))
     except (OSError, ValueError) as error:
         parser.exit(2, f"seatforge: {error}\n")
 
