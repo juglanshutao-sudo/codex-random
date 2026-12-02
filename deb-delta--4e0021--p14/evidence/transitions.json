@@ -1,0 +1,349 @@
+{
+  "schema": "deb-delta/1",
+  "identical": false,
+  "first_package_difference": 122,
+  "first_decoded_differences": {
+    "control": 2048,
+    "data": null
+  },
+  "inputs": [
+    {
+      "path": "examples/before.deb",
+      "sha256": "eb97b4bc8b4c5692625e5874dddbcd0deac0b4e9441caced25563beedc0be9c7",
+      "bytes": 756,
+      "ar": [
+        {
+          "name": "debian-binary",
+          "occurrence": 1,
+          "role": "version",
+          "header_offset": 8,
+          "data_offset": 68,
+          "size": 4,
+          "mtime": 1700000000,
+          "uid": 0,
+          "gid": 0,
+          "mode": 33188,
+          "sha256": "d526eb4e878a23ef26ae190031b4efd2d58ed66789ac049ea3dbaf74c9df7402"
+        },
+        {
+          "name": "control.tar.gz",
+          "occurrence": 1,
+          "role": "control",
+          "header_offset": 72,
+          "data_offset": 132,
+          "size": 329,
+          "mtime": 1700000000,
+          "uid": 0,
+          "gid": 0,
+          "mode": 33188,
+          "sha256": "1bbc02493b9fa7d3a48f8c56a3ba0704822bb84a380783980665bf576d8c1953"
+        },
+        {
+          "name": "data.tar.gz",
+          "occurrence": 1,
+          "role": "data",
+          "header_offset": 462,
+          "data_offset": 522,
+          "size": 233,
+          "mtime": 1700000000,
+          "uid": 0,
+          "gid": 0,
+          "mode": 33188,
+          "sha256": "4b3b50da10d00a9e099e0226b768b627b25256701c136c169ff47c4712236e4e"
+        }
+      ],
+      "decoded": {
+        "control": {
+          "sha256": "e8dd57d3ca836014f25edd66b75afc7b0e84bb6d84afd5a617988cbe7a577cab",
+          "bytes": 10240,
+          "entries": 3
+        },
+        "data": {
+          "sha256": "3cab940c1f00eab77f851d892ef252cee41fd5e5522f2662ce75d259c70c9182",
+          "bytes": 10240,
+          "entries": 8
+        }
+      },
+      "audit": {
+        "fields": {
+          "package": "lantern-checks",
+          "version": "1",
+          "architecture": "all",
+          "maintainer": "Deb Delta <example@invalid.example>",
+          "description": "local checksum transition sample"
+        },
+        "conffiles": {},
+        "md5sums": {
+          "present": true,
+          "checks": [
+            {
+              "path": "/usr/share/checks/a",
+              "line": 1,
+              "expected": "60b725f10c9c85c70d97880dfe8191b3",
+              "actual": "60b725f10c9c85c70d97880dfe8191b3",
+              "status": "match"
+            },
+            {
+              "path": "/usr/share/checks/b",
+              "line": 2,
+              "expected": "00000000000000000000000000000000",
+              "actual": "3b5d5c3712955042212316173ccf37be",
+              "status": "mismatch"
+            },
+            {
+              "path": "/usr/share/checks/c",
+              "line": 3,
+              "expected": "00000000000000000000000000000000",
+              "actual": "2cd6ee2c70b0bde53fbe6cac3c8b8bb1",
+              "status": "mismatch"
+            }
+          ],
+          "unlisted_paths": [
+            "/usr/share/checks/d"
+          ]
+        },
+        "issues": [
+          {
+            "source": "md5sums",
+            "path": "/usr/share/checks/b",
+            "line": 2,
+            "issue": "mismatch"
+          },
+          {
+            "source": "md5sums",
+            "path": "/usr/share/checks/c",
+            "line": 3,
+            "issue": "mismatch"
+          }
+        ]
+      }
+    },
+    {
+      "path": "examples/after.deb",
+      "sha256": "18901a1ba34f3ccf40ba6a306e437571410cb0ceb87e4145a14cc69dd58d6ae6",
+      "bytes": 754,
+      "ar": [
+        {
+          "name": "debian-binary",
+          "occurrence": 1,
+          "role": "version",
+          "header_offset": 8,
+          "data_offset": 68,
+          "size": 4,
+          "mtime": 1700000000,
+          "uid": 0,
+          "gid": 0,
+          "mode": 33188,
+          "sha256": "d526eb4e878a23ef26ae190031b4efd2d58ed66789ac049ea3dbaf74c9df7402"
+        },
+        {
+          "name": "control.tar.gz",
+          "occurrence": 1,
+          "role": "control",
+          "header_offset": 72,
+          "data_offset": 132,
+          "size": 327,
+          "mtime": 1700000000,
+          "uid": 0,
+          "gid": 0,
+          "mode": 33188,
+          "sha256": "4cdf2711bb84a9af2ae1aba3d847974812e86518d4003f203192522bd8acf65a"
+        },
+        {
+          "name": "data.tar.gz",
+          "occurrence": 1,
+          "role": "data",
+          "header_offset": 460,
+          "data_offset": 520,
+          "size": 233,
+          "mtime": 1700000000,
+          "uid": 0,
+          "gid": 0,
+          "mode": 33188,
+          "sha256": "4b3b50da10d00a9e099e0226b768b627b25256701c136c169ff47c4712236e4e"
+        }
+      ],
+      "decoded": {
+        "control": {
+          "sha256": "3aa4788d7e38a6f5a1027bab78cce198d304517c46ec61050b37697fd602ec92",
+          "bytes": 10240,
+          "entries": 3
+        },
+        "data": {
+          "sha256": "3cab940c1f00eab77f851d892ef252cee41fd5e5522f2662ce75d259c70c9182",
+          "bytes": 10240,
+          "entries": 8
+        }
+      },
+      "audit": {
+        "fields": {
+          "package": "lantern-checks",
+          "version": "1",
+          "architecture": "all",
+          "maintainer": "Deb Delta <example@invalid.example>",
+          "description": "local checksum transition sample"
+        },
+        "conffiles": {},
+        "md5sums": {
+          "present": true,
+          "checks": [
+            {
+              "path": "/usr/share/checks/b",
+              "line": 1,
+              "expected": "3b5d5c3712955042212316173ccf37be",
+              "actual": "3b5d5c3712955042212316173ccf37be",
+              "status": "match"
+            },
+            {
+              "path": "/usr/share/checks/d",
+              "line": 2,
+              "expected": "00000000000000000000000000000000",
+              "actual": "e29311f6f1bf1af907f9ef9f44b8328b",
+              "status": "mismatch"
+            },
+            {
+              "path": "/usr/share/checks/a",
+              "line": 3,
+              "expected": "00000000000000000000000000000000",
+              "actual": "60b725f10c9c85c70d97880dfe8191b3",
+              "status": "mismatch"
+            }
+          ],
+          "unlisted_paths": [
+            "/usr/share/checks/c"
+          ]
+        },
+        "issues": [
+          {
+            "source": "md5sums",
+            "path": "/usr/share/checks/d",
+            "line": 2,
+            "issue": "mismatch"
+          },
+          {
+            "source": "md5sums",
+            "path": "/usr/share/checks/a",
+            "line": 3,
+            "issue": "mismatch"
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "kind": "control-content",
+      "source": "control",
+      "path": "/md5sums",
+      "occurrence": 1,
+      "header_offsets": [
+        1536,
+        1536
+      ],
+      "fields": {
+        "sha256": [
+          "a61eda75779aae101db72f92515173f64ad824612cc9f04d35c9d0e567ca6086",
+          "5fc3e41de040c3862edefc0e209c2ae366936b300a5051e02836b8b5109597eb"
+        ]
+      }
+    }
+  ],
+  "checksum_transitions": [
+    {
+      "path": "/usr/share/checks/a",
+      "change": "introduced-mismatch",
+      "left": {
+        "status": "match",
+        "rows": [
+          {
+            "path": "/usr/share/checks/a",
+            "line": 1,
+            "expected": "60b725f10c9c85c70d97880dfe8191b3",
+            "actual": "60b725f10c9c85c70d97880dfe8191b3",
+            "status": "match"
+          }
+        ]
+      },
+      "right": {
+        "status": "mismatch",
+        "rows": [
+          {
+            "path": "/usr/share/checks/a",
+            "line": 3,
+            "expected": "00000000000000000000000000000000",
+            "actual": "60b725f10c9c85c70d97880dfe8191b3",
+            "status": "mismatch"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/usr/share/checks/b",
+      "change": "repaired-mismatch",
+      "left": {
+        "status": "mismatch",
+        "rows": [
+          {
+            "path": "/usr/share/checks/b",
+            "line": 2,
+            "expected": "00000000000000000000000000000000",
+            "actual": "3b5d5c3712955042212316173ccf37be",
+            "status": "mismatch"
+          }
+        ]
+      },
+      "right": {
+        "status": "match",
+        "rows": [
+          {
+            "path": "/usr/share/checks/b",
+            "line": 1,
+            "expected": "3b5d5c3712955042212316173ccf37be",
+            "actual": "3b5d5c3712955042212316173ccf37be",
+            "status": "match"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/usr/share/checks/c",
+      "change": "mismatch-no-longer-verifiable",
+      "left": {
+        "status": "mismatch",
+        "rows": [
+          {
+            "path": "/usr/share/checks/c",
+            "line": 3,
+            "expected": "00000000000000000000000000000000",
+            "actual": "2cd6ee2c70b0bde53fbe6cac3c8b8bb1",
+            "status": "mismatch"
+          }
+        ]
+      },
+      "right": {
+        "status": "undeclared",
+        "rows": []
+      }
+    },
+    {
+      "path": "/usr/share/checks/d",
+      "change": "newly-observed-mismatch",
+      "left": {
+        "status": "undeclared",
+        "rows": []
+      },
+      "right": {
+        "status": "mismatch",
+        "rows": [
+          {
+            "path": "/usr/share/checks/d",
+            "line": 2,
+            "expected": "00000000000000000000000000000000",
+            "actual": "e29311f6f1bf1af907f9ef9f44b8328b",
+            "status": "mismatch"
+          }
+        ]
+      }
+    }
+  ]
+}

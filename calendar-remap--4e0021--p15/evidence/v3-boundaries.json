@@ -1,0 +1,87 @@
+[
+  {
+    "source": "noleap",
+    "target": "noleap",
+    "year": 2001,
+    "unit_pulses": 365,
+    "annual_residual_every_pulse": "0",
+    "pulses_with_any_amount_outside_named_month": 0,
+    "pulses_entirely_outside_named_month": 0,
+    "sum_outside_month_across_unit_pulses": "0",
+    "furthest_affected_source_day_from_nearest_month_edge": null,
+    "smallest_largest_daily_share": "1",
+    "first_worst_source_date": [
+      1,
+      1
+    ],
+    "first_worst_outside_month_fraction": "0"
+  },
+  {
+    "source": "360_day",
+    "target": "proleptic_gregorian",
+    "year": 2001,
+    "unit_pulses": 360,
+    "annual_residual_every_pulse": "0",
+    "pulses_with_any_amount_outside_named_month": 16,
+    "pulses_entirely_outside_named_month": 5,
+    "sum_outside_month_across_unit_pulses": "768/73",
+    "furthest_affected_source_day_from_nearest_month_edge": 1,
+    "smallest_largest_daily_share": "37/73",
+    "first_worst_source_date": [
+      2,
+      30
+    ],
+    "first_worst_outside_month_fraction": "1"
+  },
+  {
+    "source": "360_day",
+    "target": "proleptic_gregorian",
+    "year": 2000,
+    "unit_pulses": 360,
+    "annual_residual_every_pulse": "0",
+    "pulses_with_any_amount_outside_named_month": 9,
+    "pulses_entirely_outside_named_month": 0,
+    "sum_outside_month_across_unit_pulses": "360/61",
+    "furthest_affected_source_day_from_nearest_month_edge": 0,
+    "smallest_largest_daily_share": "31/61",
+    "first_worst_source_date": [
+      2,
+      30
+    ],
+    "first_worst_outside_month_fraction": "60/61"
+  },
+  {
+    "source": "proleptic_gregorian",
+    "target": "360_day",
+    "year": 2000,
+    "unit_pulses": 366,
+    "annual_residual_every_pulse": "0",
+    "pulses_with_any_amount_outside_named_month": 9,
+    "pulses_entirely_outside_named_month": 3,
+    "sum_outside_month_across_unit_pulses": "6",
+    "furthest_affected_source_day_from_nearest_month_edge": 0,
+    "smallest_largest_daily_share": "1/2",
+    "first_worst_source_date": [
+      3,
+      1
+    ],
+    "first_worst_outside_month_fraction": "1"
+  },
+  {
+    "source": "noleap",
+    "target": "proleptic_gregorian",
+    "year": 2000,
+    "unit_pulses": 365,
+    "annual_residual_every_pulse": "0",
+    "pulses_with_any_amount_outside_named_month": 11,
+    "pulses_entirely_outside_named_month": 0,
+    "sum_outside_month_across_unit_pulses": "857/183",
+    "furthest_affected_source_day_from_nearest_month_edge": 0,
+    "smallest_largest_daily_share": "1/2",
+    "first_worst_source_date": [
+      3,
+      1
+    ],
+    "first_worst_outside_month_fraction": "51/61"
+  }
+]

@@ -1,0 +1,89 @@
+{
+  "source_pairs": {
+    "X": [
+      0,
+      0
+    ],
+    "Y": [
+      0,
+      0
+    ],
+    "luminosity": [
+      0,
+      1
+    ]
+  },
+  "pair_counts": "[reversed,equal] across all 1941 source rows",
+  "filtered_case_ids": [
+    "uci-1079",
+    "uci-1207",
+    "uci-1641",
+    "uci-1826",
+    "uci-1906",
+    "uci-1923"
+  ],
+  "commands": [
+    {
+      "command": [
+        "ingest",
+        "$DEMO/queue.sqlite",
+        "$DEMO/fit/model.json",
+        "$DEMO/fit/example.csv"
+      ],
+      "exit": 0,
+      "result": "{\n  \"added\": 12,\n  \"unchanged\": 0\n}"
+    },
+    {
+      "command": [
+        "ingest",
+        "$DEMO/queue.sqlite",
+        "$DEMO/fit/model.json",
+        "$DEMO/X_Minimum.csv"
+      ],
+      "exit": 2,
+      "result": "steel: line 3 (inverted-geometry): X_Minimum (198) exceeds X_Maximum (41); correct the measurements"
+    },
+    {
+      "command": [
+        "ingest",
+        "$DEMO/queue.sqlite",
+        "$DEMO/fit/model.json",
+        "$DEMO/Y_Minimum.csv"
+      ],
+      "exit": 2,
+      "result": "steel: line 3 (inverted-geometry): Y_Minimum (430836) exceeds Y_Maximum (430771); correct the measurements"
+    },
+    {
+      "command": [
+        "ingest",
+        "$DEMO/queue.sqlite",
+        "$DEMO/fit/model.json",
+        "$DEMO/Minimum_of_Luminosity.csv"
+      ],
+      "exit": 2,
+      "result": "steel: line 3 (inverted-geometry): Minimum_of_Luminosity (127) exceeds Maximum_of_Luminosity (54); correct the measurements"
+    },
+    {
+      "command": [
+        "show",
+        "$DEMO/queue.sqlite",
+        "first-good"
+      ],
+      "exit": 2,
+      "result": "steel: unknown case first-good"
+    },
+    {
+      "command": [
+        "export",
+        "$DEMO/queue.sqlite",
+        "$DEMO/deferred.csv",
+        "--action",
+        "defer",
+        "--max-confidence",
+        "0.95"
+      ],
+      "exit": 0,
+      "result": "{\n  \"exported\": 6,\n  \"path\": \"$DEMO/deferred.csv\"\n}"
+    }
+  ]
+}

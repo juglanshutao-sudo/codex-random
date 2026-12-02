@@ -2,6 +2,8 @@
 
 [按用途与机制浏览实验室作品索引](_lab/catalog/README.md)
 
+[Heliograph 的 16 项交付、演示与独立复验](_lab/batches/20261201-heliograph-4e0021/report.md)
+
 [潮间盐田、晚祷窗花与同批 16 项作品](_lab/batches/20261201-a9e47c31/report.md)
 
 [批次 20261201-7e91ac 的 16 项成品、运行方法与验证记录](_lab/batches/20261201-7e91ac/report.md)

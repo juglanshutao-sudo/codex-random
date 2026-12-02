@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="fr">
+  <file id="console">
+    <group id="maintenance">
+      <unit id="flash">
+        <originalData><data id="d1">{rack}</data></originalData>
+        <segment id="notice">
+          <source>Rack <ph id="rack" dataRef="d1" canDelete="no"/>: <pc id="em">hold</pc> the key<ph id="space"/>.</source>
+          <target><pc id="em">Maintenez</pc> la touche de la baie <ph id="rack" dataRef="d1" canDelete="no"/>.</target>
+        </segment>
+      </unit>
+      <unit id="span">
+        <segment id="open"><source><sc id="em"/>Keep this door</source><target><sc id="em"/>Gardez cette porte</target></segment>
+        <segment id="close"><source>closed<ec startRef="em"/>.</source><target>fermée<ec startRef="em"/>.</target></segment>
+      </unit>
+      <unit id="labels">
+        <segment><source><pc id="label">Lock and release</pc></source><target><pc id="label">Verrouiller</pc> et <pc id="l2" copyOf="label">déverrouiller</pc></target></segment>
+      </unit>
+      <unit id="ordered">
+        <segment id="measure">
+          <source>Rack <ph id="a" canCopy="no" canDelete="no" canReorder="firstNo"/> of <ph id="b" canCopy="no" canDelete="no" canReorder="no"/>; <ph id="clock"/>.</source>
+          <target><ph id="clock"/> · baie <ph id="a" canCopy="no" canDelete="no" canReorder="firstNo"/> sur <ph id="b" canCopy="no" canDelete="no" canReorder="no"/>.</target>
+        </segment>
+      </unit>
+    </group>
+  </file>
+</xliff>

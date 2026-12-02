@@ -42,3 +42,7 @@ P01–P04 各有预设假设、基线、原始数据、反例和三名独立评�
 计算环境为 Linux、CPython 3.12.14、Node 24.22.3、Chromium 156。数值、绘图、音频、字体签名及浏览器项目所用的附加依赖及复现方法，在各自 README 中列明。手机测试使用 Chromium 的触屏与视口仿真。声槽与编码器结果来自软件模型；颜料模型对馆藏图的处理缺少人工真值遮罩。字体签名的两文件发布验证覆盖普通失败与协作进程，并保留突然断电时的边界。
 
 批次以 `36bfbe02b95d71303c9b3cf0722eaac99f820d70` 的主分支为基线，在共同登记分支核对既有登记，追加序号 465–480。集成时从最新主分支重新生成公共目录。每项代码版本取自独立导出复测记录；个别修正的复验提交与整批复现提交可以不同，两处源码逐文件核对。展示与评审记录的整理不计入作品数量。[共同登记回执](registration.json) · [远端共同登记](https://github.com/juglanshutao-sudo/codex-random/tree/lab/coordination/registry/20261201-3b56c536) · [批次开发分支](https://github.com/juglanshutao-sudo/codex-random/tree/batch/20261201-3b56c536) · [全仓作品索引](https://github.com/juglanshutao-sudo/codex-random/blob/main/_lab/catalog/README.md)
+
+## 远端交付核对
+
+16 个项目的完整目录树、项目状态、全部评审入口、示例和运行链接均已从远端主分支重新读取。共同登记分支的 16 条记录均已回读为 `completed`，保留序号 465–480。[逐项回执](delivery.json) · [成品合入提交](https://github.com/juglanshutao-sudo/codex-random/commit/e7c6403a6932d6028d85cd72332c58f2cf2e037f) · [共同登记完成提交](https://github.com/juglanshutao-sudo/codex-random/commit/e90480068b43f1e798315c28ec1790ec187f66ad)

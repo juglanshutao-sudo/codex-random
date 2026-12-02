@@ -1,0 +1,32 @@
+{
+  "first_append": 2,
+  "first_cut": 1,
+  "first_image": "0b95bda3dd3cccf107587d6aea4828c7b137e87b83dd856ddc3275857c79e20e",
+  "first_window": "prior",
+  "operation": "publish",
+  "address": 144,
+  "prefix_bytes": 4,
+  "call_bytes": 4,
+  "acknowledged": 1,
+  "before": [
+    [
+      1,
+      "boot 07:00"
+    ]
+  ],
+  "after": [
+    [
+      1,
+      "boot 07:00"
+    ],
+    [
+      2,
+      "after reboot"
+    ]
+  ],
+  "observed": [],
+  "ok": false,
+  "second_append": 2,
+  "second_cut": 20,
+  "second_image": "aad1a0f8821b754da59704622adb630292848f4e06777350afb5d1d6a29706b9"
+}

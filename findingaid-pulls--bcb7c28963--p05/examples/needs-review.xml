@@ -1,0 +1,8 @@
+<ead xmlns="http://ead3.archivists.org/schema/">
+  <archdesc level="collection"><did><unitid>QC</unitid><unittitle>Container exceptions</unittitle></did><dsc>
+    <c01 id="broken" level="file"><did><unittitle>Missing enclosure</unittitle><container localtype="folder" parent="gone">12</container></did></c01>
+    <c01 id="either" level="file"><did><unittitle>Unverified enclosure</unittitle><container id="a" localtype="box">1</container><container id="b" localtype="box">2</container><container localtype="folder" parent="a b">3</container></did></c01>
+    <c01 id="loop" level="file"><did><unittitle>Circular parent links</unittitle><container localtype="box" id="x" parent="y">A</container><container localtype="case" id="y" parent="x">B</container></did></c01>
+    <c01 id="sound" level="file"><did><unittitle>Documented box</unittitle><container localtype="box" containerid="Q-99">99</container></did></c01>
+  </dsc></archdesc>
+</ead>

@@ -1,0 +1,50 @@
+{
+  "project_id": "20261201-heliograph-4e0021-P13",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P13",
+  "title": "Flash Ledger",
+  "category": "G",
+  "owner": "/root/flash",
+  "purpose": "For embedded programmers qualifying event-log recovery under interrupted writes.",
+  "main_user_action": "Append framed records to simulated NOR flash, interrupt program and sector rotation steps, recover and validate the acknowledged prefix.",
+  "core_mechanism": "Model erased bits, one-way programming, erase sectors, wrap and commit markers; enumerate interrupted write prefixes and compare against an independent durability oracle.",
+  "inputs_outputs": "Geometry and append trace → recovered records, cut-point matrix and replayable failing states.",
+  "project_path": "flash-ledger--4e0021--p13",
+  "status": "completed",
+  "version": "V3",
+  "keywords": [
+    "NOR flash",
+    "power-cut replay",
+    "circular event journal",
+    "durability oracle",
+    "retention window"
+  ],
+  "run": "python ledger.py recover examples/oven.json evidence/first-failure.bin",
+  "demo": "evidence/v3-remount.json",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/commit-last.csv",
+    "evidence/commit-last.json",
+    "evidence/publish-first.csv",
+    "evidence/publish-first.json",
+    "evidence/first-failure.bin",
+    "evidence/first-failure.json",
+    "evidence/remount.json",
+    "evidence/tests.txt",
+    "evidence/v2-tests.txt",
+    "evidence/v3-bad.csv.gz",
+    "evidence/v3-bad.json",
+    "evidence/v3-cut.bin",
+    "evidence/v3-good.csv.gz",
+    "evidence/v3-good.json",
+    "evidence/v3-remount.json",
+    "evidence/v3-replay.json",
+    "evidence/v3-tests.txt"
+  ],
+  "review": "reviews/final.md",
+  "validated_revision": "b53484c20348554af25b8aa4a70b63c87f1360e8",
+  "independent_reviews": [
+    "reviews/final.md",
+    "reviews/independent.md"
+  ]
+}
