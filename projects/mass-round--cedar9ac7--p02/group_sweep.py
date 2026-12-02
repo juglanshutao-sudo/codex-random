@@ -6,7 +6,6 @@ import json
 from math import ceil
 import sys
 
-from mass_round import fraction_map, load_rows
 
 
 def group_law(rows, group):
@@ -40,12 +39,15 @@ def group_law(rows, group):
     mean = sum(count * mass for count, mass in distribution.items())
     return {
         "group": group, "group_quota": str(group_quota),
-        "group_distribution": fraction_map(distribution), "group_mean": str(mean),
+        "group_distribution": {str(k): str(p) for k, p in sorted(distribution.items())},
+        "group_mean": str(mean),
         "group_variance": str(sum((k-mean)**2 * p for k,p in distribution.items())),
     }
 
 
 def main():
+    from mass_round import load_rows
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", help="same row JSON as mass_round.py")
     parser.add_argument("--group", required=True)

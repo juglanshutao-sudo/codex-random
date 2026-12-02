@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-cedar9ac7-P06",
+  "batch_id": "20261201-cedar9ac7",
+  "slot": "P06",
+  "name": "Tar Pax Map",
+  "title": "Tar Pax Map · 归档块图",
+  "category": "C",
+  "owner": "/root/p06",
+  "project_path": "projects/tar-pax-map--cedar9ac7--p06",
+  "purpose": "将已知 TAR 字节偏移定位到记录和受影响的逻辑成员",
+  "main_user_action": "查看物理区间，查询有效 PAX 字段、来源字节和采用该值的成员，导出 JSON",
+  "core_mechanism": "按物理记录扫描、按作用域合并带来源的属性、用半开区间与来源地址反查成员",
+  "keywords": ["TAR", "PAX", "archive", "offset", "provenance"],
+  "version": "V3",
+  "status": "reviewed",
+  "research": false,
+  "demand_driven": true,
+  "run": "python tar_map.py examples/intake.tar --byte 520 --byte 1540",
+  "reproduce": "python -B -m unittest -v",
+  "evidence": ["research.md", "evidence/stages.md", "evidence/record-query.txt", "evidence/v3-tests.txt", "evidence/kicad.txt"],
+  "reviews": ["reviews/p04.md"]
+}

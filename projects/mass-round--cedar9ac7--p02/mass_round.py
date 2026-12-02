@@ -8,12 +8,23 @@ from math import ceil, floor
 from pathlib import Path
 import sys
 
+from group_sweep import group_law
+
 F = Fraction
+
+
+def unique_fields(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"ambiguous JSON: repeated field {key!r}")
+        result[key] = value
+    return result
 
 
 def load_rows(path):
     """Read JSON decimals exactly; labels are the stable keys across reorderings."""
-    data = json.loads(Path(path).read_text(encoding="utf-8"), parse_float=F)
+    data = json.loads(Path(path).read_text(encoding="utf-8"), parse_float=F, object_pairs_hook=unique_fields)
     if not isinstance(data, list) or not data:
         raise ValueError("expected a nonempty JSON array of rows")
     rows = []
@@ -123,6 +134,35 @@ def analyze(rows, group, include_cells=False):
     return report
 
 
+def fast_report(rows, group):
+    """Exact marginal moments from circle arcs, and group law by boundary sweep."""
+    quotas = [r[2] for r in rows]
+    fractions = [q % 1 for q in quotas]
+    baseline = largest_remainder(quotas)
+    law = group_law(rows, group)
+    target = F(law["group_quota"])
+    selected_count = sum(value for value, row in zip(baseline, rows) if row[1] == group)
+    return {
+        "schema": 1, "method": "exact-arc-and-sweep",
+        "phase_intervals": len({s % 1 for s in accumulate(quotas, initial=F(0))}),
+        "total": int(sum(quotas)), "group": group, "group_quota": str(target),
+        "row_order": [r[0] for r in rows],
+        "largest_remainder": {
+            "allocation": baseline, "bias": [str(x-q) for x, q in zip(baseline, quotas)],
+            "sum_squared_error": str(sum((x-q)**2 for x, q in zip(baseline, quotas))),
+            "group_error": str(selected_count - target),
+        },
+        "systematic": {
+            "bias": ["0"] * len(rows),
+            "mean_sum_squared_error": str(sum(f*(1-f) for f in fractions)),
+            "adjacent_covariance": [str(max(0, a+b-1) - a*b)
+                                    for a, b in zip(fractions, fractions[1:])],
+            "group_distribution": law["group_distribution"],
+            "group_mean": law["group_mean"], "group_variance": law["group_variance"],
+        },
+    }
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", help='JSON array of {"id", "group", "quota"} rows')
@@ -130,7 +170,8 @@ def main(argv=None):
     parser.add_argument("--cells", action="store_true", help="include every allocation witness")
     args = parser.parse_args(argv)
     try:
-        report = analyze(load_rows(args.input), args.group, args.cells)
+        rows = load_rows(args.input)
+        report = analyze(rows, args.group, True) if args.cells else fast_report(rows, args.group)
     except (OSError, ValueError) as exc:
         parser.exit(2, f"mass-round: {exc}\n")
     json.dump(report, sys.stdout, ensure_ascii=False, indent=2)

@@ -1,3 +1,4 @@
+from dataclasses import replace
 import io
 import itertools
 import json
@@ -25,8 +26,12 @@ class TollTest(unittest.TestCase):
                     cert = toll.certificate(s, "input", 2)
                     self.assertEqual(cert["optimal_completion"], opt)
                     self.assertEqual(cert["regret"], brute_cost(s)-opt)
-                    self.assertEqual(sum(b["charge"] for b in cert["witnesses"]),
-                                     sum(q["charge"] for q in toll.pair_ledger(s,2)[2]))
+                    total, count, all_pairs = toll.pair_ledger(s, n*n)
+                    self.assertEqual((cert["regret"],cert["strict_inversions"]), (total,count))
+                    self.assertEqual(len(cert["witnesses"]), min(2,count))
+                    for witness in cert["witnesses"]:
+                        self.assertIn(witness,all_pairs)
+                    self.assertEqual(sum(j["avoidable_cost"] for j in cert["schedule"]), total)
 
     def test_ties_and_precision(self):
         t = 2**100
@@ -35,6 +40,18 @@ class TollTest(unittest.TestCase):
         self.assertEqual([j.id for j in toll.order(js,"predicted")],["a","b"])
         ties = [toll.Job("c",2,100,1),toll.Job("d",4,1,2)]
         self.assertEqual(toll.certificate(ties,"predicted",100)["strict_inversions"],0)
+
+    def test_isolated_repairs(self):
+        rng = random.Random(3391)
+        for _ in range(100):
+            jobs = [toll.Job(str(i),rng.randint(1,12),rng.randint(1,8),rng.randint(1,5))
+                    for i in range(14)]
+            before = brute_cost(toll.order(jobs, "predicted"))
+            for row in toll.isolated_repairs(jobs):
+                changed = [replace(j, estimate=j.actual) if j.id == row["id"] else j for j in jobs]
+                after = toll.order(changed, "predicted")
+                self.assertEqual(row["cost_change"], brute_cost(after)-before)
+                self.assertEqual(after[row["new_index"]].id,row["id"])
 
     def test_csv(self):
         header="id,actual,estimate,weight\n"

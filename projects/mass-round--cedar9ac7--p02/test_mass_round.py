@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from mass_round import analyze, load_rows
+from mass_round import analyze, fast_report, load_rows
 
 
 def grid_oracle(numerators, denominator):
@@ -29,6 +29,9 @@ class Research(unittest.TestCase):
             qs = [F(n, d) for n in nums]
             rows = [(str(i), "AB"[i % 2], q) for i, q in enumerate(qs)]
             report = analyze(rows, "A", True)
+            fast = fast_report(rows, "A")
+            for key in fast.keys() - {"method"}:
+                self.assertEqual(fast[key], report[key])
             cases += 1
             group_counts = Counter()
             for shift, expected in enumerate(grid_oracle(nums, d)):
@@ -64,7 +67,7 @@ class Research(unittest.TestCase):
     def test_reader_errors(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)/"in.json"
-            for payload in ["null","[]",'[{"id":"a","group":"x","quota":true}]',
+            for payload in ['[{"id":"a","group":"x","quota":0,"quota":1}]', "null","[]",'[{"id":"a","group":"x","quota":true}]',
                             '[{"id":"a","group":"x","quota":"1/0"}]',
                             '[{"id":"a","group":"x","quota":0.1}]']:
                 path.write_text(payload)

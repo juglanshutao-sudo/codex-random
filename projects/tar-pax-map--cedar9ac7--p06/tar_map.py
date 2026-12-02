@@ -41,7 +41,7 @@ def source(value, kind, pos):
     return {"value": value, "source": kind, "offset": pos}
 
 
-def header(raw, pos):
+def header(raw, pos, overrides):
     checked = raw[:148] + b" " * 8 + raw[156:]
     if number(raw[148:156], pos + 148) not in (
             sum(checked), sum(v if v < 128 else v - 256 for v in checked)):
@@ -61,7 +61,8 @@ def header(raw, pos):
     if prefix:
         fields["path"]["prefix_offset"] = pos + 345
     for key, (start, size) in NUM_FIELDS.items():
-        fields[key] = source(number(raw[start:start + size], pos + start), "header", pos + start)
+        if flag in EXT or key not in overrides:
+            fields[key] = source(number(raw[start:start + size], pos + start), "header", pos + start)
     if magic != b"\0" * 8:
         for key, start in (("uname", 265), ("gname", 297)):
             fields[key] = source(string(raw[start:start + 32]), "header", pos + start)
@@ -85,7 +86,7 @@ def pax_records(raw, start):
         except UnicodeError:
             invalid(start + pos, "invalid PAX keyword encoding")
         # Surrogate escapes round-trip raw BINARY and non-UTF-8 name bytes in JSON.
-        yield key, value.decode("utf-8", "surrogateescape"), start + pos
+        yield key, value.decode("utf-8", "surrogateescape"), start + pos, start + end
         pos = end
 
 
@@ -119,10 +120,10 @@ def inspect(stream):
                     invalid(stream.tell() - len(chunk), "nonzero data after end markers")
             span(start, length, "zero-tail")
             break
-        kind, base = header(raw, pos)
+        kind, base = header(raw, pos, global_attrs.keys() | local_attrs.keys())
         body = pos + BLOCK
-        physical = base["size"]["value"]
         if kind in EXT:
+            physical = base["size"]["value"]
             if physical < 0 or physical > EXT_LIMIT:
                 invalid(pos + 124, f"extension size outside 0..{EXT_LIMIT}")
             owner = {"extension": len(ext_headers)}
@@ -138,8 +139,8 @@ def inspect(stream):
                 key = "path" if kind == "L" else "linkpath"
                 if not content.endswith(b"\0") or b"\0" in content[:-1]:
                     invalid(body, "malformed GNU long name/link")
-                records = [(key, string(content), body)]
-            for key, value, offset in records:
+                records = [(key, string(content), body, body + physical)]
+            for key, value, offset, record_end in records:
                 if key.startswith("GNU.sparse.") or key in ("SCHILY.realsize", "SUN.holesdata") or (
                         key == "SCHILY.filetype" and value == "sparse"):
                     invalid(offset, "sparse layout unsupported")
@@ -149,7 +150,7 @@ def inspect(stream):
                 if kind != "g" and key in local_attrs and local_attrs[key]["source"] != group:
                     invalid(offset, "ambiguous mixed GNU and PAX overrides")
                 attrs[key] = entry
-                changes.append({"key": key, **entry})
+                changes.append({"key": key, "end": record_end, **entry})
             extension = {"index": len(ext_headers), "kind": group, "header": pos,
                          "declared_name": base["path"]["value"], "records": changes}
             ext_headers.append(extension)
@@ -197,6 +198,17 @@ def lookup(report, offset):
         ext = report["extensions"][row["extension"]]
         result["extension"] = ext
         member_id = ext.get("member")
+        if row["role"] == "extension-data":
+            records = ext["records"]
+            index = bisect.bisect_right(records, offset, key=lambda item: item["offset"]) - 1
+            record = records[index]
+            result["record"] = record
+            # Match the source, not just the value: later equal writes replace provenance.
+            candidates = report["members"] if member_id is None else [report["members"][member_id]]
+            result["effective_for_members"] = [
+                m["index"] for m in candidates
+                if m["attributes"].get(record["key"], {}).get("offset") == record["offset"]
+            ]
     if member_id is not None:
         result["member"] = report["members"][member_id]
     return result
@@ -222,8 +234,13 @@ def main(argv=None):
                 for hit in hits:
                     s = hit["segment"]
                     who = hit.get("member", {}).get("attributes", {}).get("path", {}).get("value")
+                    record = hit.get("record")
+                    detail = ""
+                    if record:
+                        detail = (f' {ascii(record["key"])}={ascii(record["value"])}'
+                                  f' effective for members {hit["effective_for_members"]}')
                     print(f'{hit["byte"]} [{s["start"]},{s["end"]}) {s["role"]} '
-                          f'{hit.get("extension", {}).get("kind", "")} {ascii(who)}')
+                          f'{hit.get("extension", {}).get("kind", "")} {ascii(who)}{detail}')
         elif a.json:
             print(json.dumps(report, indent=2))
         else:

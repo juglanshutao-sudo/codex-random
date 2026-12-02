@@ -44,6 +44,132 @@
       ]
     }
   ],
+  "coverage_exceptions": [
+    {
+      "key": [
+        0,
+        127
+      ],
+      "velocity": [
+        1,
+        9
+      ],
+      "paths": 0
+    },
+    {
+      "key": [
+        85,
+        127
+      ],
+      "velocity": [
+        10,
+        69
+      ],
+      "paths": 0
+    },
+    {
+      "key": [
+        0,
+        59
+      ],
+      "velocity": [
+        10,
+        90
+      ],
+      "paths": 0
+    },
+    {
+      "key": [
+        70,
+        84
+      ],
+      "velocity": [
+        70,
+        90
+      ],
+      "paths": 2
+    },
+    {
+      "key": [
+        0,
+        69
+      ],
+      "velocity": [
+        91,
+        120
+      ],
+      "paths": 0
+    },
+    {
+      "key": [
+        89,
+        127
+      ],
+      "velocity": [
+        70,
+        120
+      ],
+      "paths": 0
+    },
+    {
+      "key": [
+        0,
+        127
+      ],
+      "velocity": [
+        121,
+        127
+      ],
+      "paths": 0
+    }
+  ],
+  "ladder": {
+    "key": 72,
+    "bands": [
+      {
+        "velocity": [
+          1,
+          9
+        ],
+        "region_ids": []
+      },
+      {
+        "velocity": [
+          10,
+          69
+        ],
+        "region_ids": [
+          0
+        ]
+      },
+      {
+        "velocity": [
+          70,
+          90
+        ],
+        "region_ids": [
+          0,
+          1
+        ]
+      },
+      {
+        "velocity": [
+          91,
+          120
+        ],
+        "region_ids": [
+          1
+        ]
+      },
+      {
+        "velocity": [
+          121,
+          127
+        ],
+        "region_ids": []
+      }
+    ]
+  },
   "probe": {
     "key": 72,
     "velocity": 80,

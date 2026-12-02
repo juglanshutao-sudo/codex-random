@@ -5,7 +5,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from atlas import Bank, FormatError, grid, matches, read_hydra
+from atlas import Bank, FormatError, Region, coverage_exceptions, grid, ladder, read_hydra
 from examples.build_bank import build
 
 HERE = Path(__file__).resolve().parent
@@ -27,6 +27,23 @@ class Mapping(unittest.TestCase):
             for k in range(128):
                 expected=int(60<=k<=84 and 10<=v<=90)+int(70<=k<=88 and 70<=v<=120)
                 self.assertEqual(rows[v-1][k],expected)
+
+    def test_exception_rectangles_rebuild_every_cell(self):
+        rows = grid(list(Bank(EXAMPLE).regions(0)))
+        actual = [[1]*128 for _ in range(127)]
+        for box in coverage_exceptions(rows):
+            for velocity in range(box["velocity"][0], box["velocity"][1]+1):
+                for key in range(box["key"][0], box["key"][1]+1):
+                    self.assertEqual(actual[velocity-1][key], 1)
+                    actual[velocity-1][key] = box["paths"]
+        self.assertEqual(actual, rows)
+
+    def test_layer_identity_can_change_at_constant_count(self):
+        regions = [Region(0,0,"reeds",i,i,"tone",(42,42),vel)
+                   for i,vel in enumerate([(1,42),(43,127)])]
+        self.assertEqual(ladder(regions,42), [
+            dict(velocity=[1,42],region_ids=[0]),dict(velocity=[43,127],region_ids=[1])])
+        self.assertEqual(ladder(regions,0), [dict(velocity=[1,127],region_ids=[])])
 
     def test_incomplete_and_invalid_links(self):
         raw=build()

@@ -42,6 +42,53 @@ class TestMap(unittest.TestCase):
                 self.assertEqual(second["attributes"]["comment"]["source"], "global-pax")
                 self.assertEqual(lookup(r, 1024)["member"]["index"], 0)
 
+    def test_gnu_long_link(self):
+        buf = io.BytesIO()
+        with tarfile.open(fileobj=buf,mode="w",format=tarfile.GNU_FORMAT) as tar:
+            item = tarfile.TarInfo("a"*150)
+            item.type = tarfile.SYMTYPE
+            item.linkname = "target/"*22
+            tar.addfile(item)
+        r = inspect(io.BytesIO(buf.getvalue()))
+        m = r["members"][0]
+        for key, expected in (("path",item.name),("linkpath",item.linkname)):
+            source = m["attributes"][key]
+            self.assertEqual(source["value"],expected)
+            hit = lookup(r,source["offset"])
+            self.assertEqual(hit["record"]["key"],key)
+            self.assertEqual(hit["effective_for_members"],[0])
+        self.assertEqual(m["body_size"],0)
+
+    def test_projection_and_record_queries(self):
+        raw = archive()
+        r = inspect(io.BytesIO(raw))
+        for x in r["extensions"]:
+            for rec in x["records"]:
+                for pos in (rec["offset"], rec["end"] - 1):
+                    hit = lookup(r,pos)
+                    self.assertIs(hit["record"],rec)
+                    expected = [m["index"] for m in r["members"]
+                                if m["attributes"].get(rec["key"],{}).get("offset") == rec["offset"]]
+                    self.assertEqual(hit["effective_for_members"],expected)
+        self.assertEqual(lookup(r,512)["effective_for_members"],[1])
+
+    def test_overridden_bad_numeric_header(self):
+        out = io.BytesIO()
+        with tarfile.open(fileobj=out, mode="w",format=tarfile.PAX_FORMAT) as t:
+            info = tarfile.TarInfo("test")
+            info.size = 3
+            info.pax_headers = {"size": "3"}
+            t.addfile(info, io.BytesIO(b"abc"))
+        raw = bytearray(out.getvalue())
+        h = bytearray(raw[1024:1536])
+        h[124:136] = b"X"*12
+        h[148:156] = b" "*8
+        h[148:156] = f"{sum(h):06o}".encode() + bytes([0,32])
+        raw[1024:1536] = h
+        self.assertEqual(inspect(io.BytesIO(raw))["members"][0]["body_size"],3)
+        with self.assertRaisesRegex(MapError, "invalid octal"):
+            inspect(io.BytesIO(raw[1024:]))
+
     def test_damage(self):
         raw = archive()
         for bad in (b"", bytes(512), raw[:1537], raw[:-1], raw + bytes(511) + b"X",

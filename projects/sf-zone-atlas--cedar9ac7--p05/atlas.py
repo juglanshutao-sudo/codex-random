@@ -168,6 +168,42 @@ def matches(regions, key, velocity):
             and r.velocity[0] <= velocity <= r.velocity[1]]
 
 
+def coverage_exceptions(rows):
+    """Run-length encode each row, extending identical exceptional runs vertically."""
+    active = {}
+    finished = []
+    for velocity, row in enumerate(rows, 1):
+        current = {}
+        key = 0
+        while key < 128:
+            depth = row[key]
+            end = key + 1
+            while end < 128 and row[end] == depth:
+                end += 1
+            run = (key, end - 1, depth)
+            if depth != 1:
+                current[run] = active.pop(run, velocity)
+            key = end
+        for (low, high, depth), first in active.items():
+            finished.append(dict(key=[low, high], velocity=[first, velocity - 1], paths=depth))
+        active = current
+    for (low, high, depth), first in active.items():
+        finished.append(dict(key=[low, high], velocity=[first, 127], paths=depth))
+    return finished
+
+
+def ladder(regions, key):
+    """Partition velocities by exact identity of active regions, retaining silent bands."""
+    cuts = {1, 128}
+    paths = [(index, r) for index, r in enumerate(regions) if r.key[0] <= key <= r.key[1]]
+    for _, region in paths:
+        cuts.update((region.velocity[0], region.velocity[1] + 1))
+    edges = sorted(cuts)
+    return [dict(velocity=[a, b-1],
+                 region_ids=[i for i, r in paths if r.velocity[0] <= a <= r.velocity[1]])
+            for a, b in zip(edges, edges[1:])]
+
+
 def diagram(rows, title):
     colors = ["#eeeae1", "#478e83", "#f1be64", "#d87841", "#843c57"]
     printable = ''.join(c for c in title if ord(c)>=32)
@@ -211,13 +247,14 @@ def main():
     parser.add_argument("bank",type=Path)
     parser.add_argument("--preset",type=pair,metavar="BANK:PROGRAM",help="omit to list presets")
     parser.add_argument("--at",type=pair,metavar="KEY:VELOCITY",help="trace one note-on")
+    parser.add_argument("--key", type=int, help="show all velocity layers at one MIDI key")
     parser.add_argument("--svg",type=Path,help="write a printable coverage map")
     args=parser.parse_args()
     try:
         bank=Bank(args.bank)
         if args.preset is None:
-            if args.at or args.svg:
-                parser.error("--at and --svg require --preset")
+            if args.at or args.svg or args.key is not None:
+                parser.error("--at, --key and --svg require --preset")
             result=[dict(bank=b,program=p,name=n) for b,p,n in bank.presets]
         else:
             indices=[i for i,(b,p,_) in enumerate(bank.presets) if (b,p)==args.preset]
@@ -229,6 +266,11 @@ def main():
             counts=Counter(v for row in rows for v in row)
             result=dict(preset=bank.presets[i],note_on_cells=128*127,
                         cells_by_path_count=dict(sorted(counts.items())),regions=[asdict(r) for r in regions])
+            result["coverage_exceptions"] = coverage_exceptions(rows)
+            if args.key is not None:
+                if not 0 <= args.key <= 127:
+                    raise ValueError("key must be 0..127")
+                result["ladder"] = dict(key=args.key, bands=ladder(regions,args.key))
             if args.at:
                 k,v=args.at
                 if not 0<=k<=127 or not 1<=v<=127:
