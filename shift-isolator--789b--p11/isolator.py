@@ -18,6 +18,19 @@ def digest(value):
     return hashlib.sha256(canonical(value)).hexdigest()
 
 
+def separate_files(output, *inputs):
+    target = Path(output)
+    for source in filter(None, inputs):
+        other = Path(source)
+        if target.resolve() == other.resolve() or (target.exists() and other.exists() and target.samefile(other)):
+            raise ValueError(f'output overlaps input: {source}')
+
+
+def database_files(path):
+    base = Path(path).resolve()
+    return [base, *(Path(str(base) + suffix) for suffix in ('-journal', '-wal', '-shm'))]
+
+
 def atomic(path, content):
     path = Path(path)
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:

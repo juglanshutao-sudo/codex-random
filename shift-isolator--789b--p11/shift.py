@@ -7,8 +7,9 @@ from pathlib import Path
 import sqlite3
 import sys
 
-from isolator import atomic, canonical, compare, digest, fit, read_model, read_rows, save_json, score
+from isolator import atomic, compare, database_files, digest, fit, read_model, read_rows, save_json, score, separate_files
 from prepare import FEATURES, META
+from regimes import condition_audit
 
 STATES = ('confirmed', 'expected', 'investigate')
 
@@ -74,8 +75,12 @@ def export_csv(q, dbpath, path):
     buf = io.StringIO(newline='')
     writer = csv.writer(buf, lineterminator='\n')
     context = sorted({k for c in q['cases'] for k in c['context']})
-    writer.writerow(['rank','cycle','model','reading','iso_score','iso_alert','mad_score','mad_alert','label',
-                     *q['features'],*context,'review_revision','review_state','review_note'])
+    prefix = ['rank','cycle','model','reading','iso_score','iso_alert','mad_score','mad_alert','label']
+    suffix = [*context, 'review_revision','review_state','review_note']
+    sensor_names = q['features']
+    if set(sensor_names).intersection(prefix + suffix):
+        sensor_names = ['sensor.' + f for f in sensor_names]
+    writer.writerow([*prefix, *sensor_names, *suffix])
     for rank, c in enumerate(q['cases'], 1):
         writer.writerow([rank,c['cycle'],q['model'],c['reading'],c['iso_score'],int(c['iso_alert']),
                          c['mad_score'],int(c['mad_alert']),c['label'],*c['values'],
@@ -121,8 +126,16 @@ def main():
     report = cmds.add_parser('evaluate', help='export confusion counts and cooler strata')
     report.add_argument('queue')
     report.add_argument('out')
+    strata = cmds.add_parser('regimes', help='check calibration support and trace a case against its nearest reference')
+    strata.add_argument('model')
+    strata.add_argument('csv')
+    strata.add_argument('queue')
+    strata.add_argument('out')
+    strata.add_argument('--group', choices=['cooler','valve','accumulator'], default='cooler')
+    strata.add_argument('--cycle', type=int, required=True)
     a = p.parse_args()
     if a.command == 'fit':
+        separate_files(a.model, a.csv)
         features = a.features.split(',')
         if any(not f or f in META for f in features) or len(set(features)) != len(features):
             raise ValueError('features must be unique sensor names distinct from labels and context')
@@ -130,13 +143,32 @@ def main():
         save_json(a.model, dict(sha256=digest(m), model=m))
         print(f"fit {len(m['train_ids'])} references, calibrated on {len(m['calibration_ids'])}; {a.model}")
     elif a.command == 'score':
+        separate_files(a.queue, a.model, a.csv)
         m, mid = read_model(a.model)
         q = build_queue(m, mid, read_rows(a.csv, m['features']), a.select_future)
         save_json(a.queue, dict(sha256=digest(q), queue=q))
         print(f"ranked {len(q['cases'])} cycles; first cycle {q['cases'][0]['cycle']}")
     else:
+        if a.command == 'review':
+            for path in database_files(a.database):
+                separate_files(path, a.queue)
+        else:
+            files = [a.queue]
+            if getattr(a, 'model', None):
+                files.append(a.model)
+            if getattr(a, 'csv', None):
+                files.append(a.csv)
+            if getattr(a, 'database', None):
+                files.extend(database_files(a.database))
+            separate_files(a.out, *files)
         q = load_queue(a.queue)
-        if a.command == 'compare':
+        if a.command == 'regimes':
+            m, mid = read_model(a.model)
+            if q['model'] != mid:
+                raise ValueError('queue belongs to a different model')
+            result = condition_audit(m, q, read_rows(a.csv, m['features']), a.group, a.cycle)
+            save_json(a.out, result)
+        elif a.command == 'compare':
             m, mid = read_model(a.model)
             if q['model'] != mid:
                 raise ValueError('queue belongs to a different model')
