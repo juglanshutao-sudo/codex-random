@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2cf221aeab",
+  "project_id": "20261201-2cf221aeab-P11",
+  "slot": "P11",
+  "name": "chalkback",
+  "category": "G",
+  "owner": "/root/p11",
+  "claim_event_id": "20261201-2cf221aeab/P11/2",
+  "transaction_id": "e252606d-0dd0-40d8-9b47-39001f29431b",
+  "attempt_id": "e252606d-0dd0-40d8-9b47-39001f29431b",
+  "claim_sequence": 1123,
+  "based_on_coordination_commit": "5dcd29a5b031e736ef86b1c828b7fb69d66a0671",
+  "purpose": "教师和学生核对两份不同程序何时首次写出不同结果",
+  "main_user_action": "提交学生答案与参考答案的执行证书，找到所关注变量最早的不同写入并复原两边现场",
+  "core_mechanism": "双程序独立验证执行摘要后按命名变量的写入序号对齐，报告首个不一致见证及两个可重演的程序位置",
+  "inputs_outputs": "两份独立程序、证书和变量名→首次不同或缺失写入的双侧状态、源行与步骤",
+  "distinct_from_related_projects": [
+    "序号45 Unspool VM 与原1052登记都可撤销单个程序的执行；此项目比较独立程序的观察序列，即使控制流、地址或步数不一致也能给出差异现场"
+  ],
+  "project_path": "chalkback--2cf221aeab--p11",
+  "work_branch": "lab/20261201-2cf221aeab",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:10:42.633692+00:00",
+  "replaces_claim_event": "20261201-2cf221aeab/P11/1",
+  "blocker_or_next_action": "以双程序写入分歧为新验收目标，复核此前调试增强中形成的实现"
+}

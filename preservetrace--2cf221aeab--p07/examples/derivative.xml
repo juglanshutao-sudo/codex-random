@@ -1,0 +1,15 @@
+<premis xmlns="http://www.loc.gov/premis/v3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:p="http://www.loc.gov/premis/v3" version="3.0">
+  <object xsi:type="p:file">
+    <objectIdentifier><objectIdentifierType>local</objectIdentifierType><objectIdentifierValue>access-jpeg</objectIdentifierValue></objectIdentifier>
+  </object>
+  <event>
+    <eventIdentifier><eventIdentifierType>accession</eventIdentifierType><eventIdentifierValue>J-18</eventIdentifierValue></eventIdentifier>
+    <eventType>migration</eventType><eventDateTime>2026-03-18T09:00:00Z</eventDateTime>
+    <linkingObjectIdentifier>
+      <linkingObjectIdentifierType>local</linkingObjectIdentifierType><linkingObjectIdentifierValue>master-tiff</linkingObjectIdentifierValue><linkingObjectRole>source</linkingObjectRole>
+    </linkingObjectIdentifier>
+    <linkingObjectIdentifier>
+      <linkingObjectIdentifierType>local</linkingObjectIdentifierType><linkingObjectIdentifierValue>access-jpeg</linkingObjectIdentifierValue><linkingObjectRole>outcome</linkingObjectRole>
+    </linkingObjectIdentifier>
+  </event>
+</premis>

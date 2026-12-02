@@ -1015,6 +1015,21 @@
     "path": "cf-seams--52f415bb--p07"
   },
   {
+    "title": "Chalkback · 双程序诊断",
+    "summary": "双程序独立验证执行摘要后按命名变量的写入序号对齐，报告首个不一致见证及两个可重演的程序位置",
+    "category": "G",
+    "status": "已通过独立评审及主控复验",
+    "source": "chalkback--2cf221aeab--p11/project.json",
+    "source_sha256": "6fab91b08fa33638040688f2a05c3e81a2b92cd5ea1f9b908b6675f3328eb5a3",
+    "project_id": "20261201-2cf221aeab-P11",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/paired-context.json",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-2cf221aeab",
+    "path": "chalkback--2cf221aeab--p11"
+  },
+  {
     "title": "斜向距离 · Chamfer Compass",
     "summary": "多源 Dijkstra、八分区解析式与平方欧氏 oracle 逐点对照，使用最近源距离间隔认证归属。",
     "category": "F",
@@ -1383,6 +1398,21 @@
     "path": "cord-exchange--a83f6b--p09"
   },
   {
+    "title": "Corner Cartographer",
+    "summary": "整数半边拼接与四邻接相切环拆分",
+    "category": "G",
+    "status": "已通过独立评审及主控复验",
+    "source": "corner-cartographer--2cf221aeab--p14/project.json",
+    "source_sha256": "cbf18d2a00c7cf1de25578464e72021028a66609e9191e0764e832acf722f8de",
+    "project_id": "20261201-2cf221aeab-P14",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/atoll.wkt",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-2cf221aeab",
+    "path": "corner-cartographer--2cf221aeab--p14"
+  },
+  {
     "title": "守恒缺读账本 · Countergap Ledger",
     "summary": "历史单小时相位权重、容量截断后的整数分摊和固定总量的逐时锐界",
     "category": "F",
@@ -1561,6 +1591,21 @@
     "run": "python3 cue_measure.py examples/sintel-en.vtt output --width 33",
     "batch_id": "20261202-8fd9f3ac07",
     "path": "cue-measure--8fd9--p05"
+  },
+  {
+    "title": "Cue Splice",
+    "summary": "半开匹配区间及精确drop-frame帧算术",
+    "category": "C",
+    "status": "已通过独立评审及主控复验",
+    "source": "cue-splice--2cf221aeab--p06/project.json",
+    "source_sha256": "930885753b45477d72461562f6ea31c31a9d67db9ea7252bb10fa418df6a4ac2",
+    "project_id": "20261201-2cf221aeab-P06",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/rehearsal-edl.zip",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-2cf221aeab",
+    "path": "cue-splice--2cf221aeab--p06"
   },
   {
     "title": "灯光走谱 · Cuefade",
@@ -2045,6 +2090,21 @@
     "path": "endless-stair-score--d87c50--p11"
   },
   {
+    "title": "Epoch Ladder",
+    "summary": "Debian策略版本序与明确pin优先级的降级约束",
+    "category": "C",
+    "status": "已通过独立评审及主控复验",
+    "source": "epoch-ladder--2cf221aeab--p05/project.json",
+    "source_sha256": "39822b0f4cf2542cda0e5a58074a31817d9ba49e89c4f8fdde1dd4be5fdc53a7",
+    "project_id": "20261201-2cf221aeab-P05",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/sweep.json",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-2cf221aeab",
+    "path": "epoch-ladder--2cf221aeab--p05"
+  },
+  {
     "title": "Epoch Ribbon · 测站历元覆盖审计",
     "summary": "按 RINEX 3 定长历元标志读取普通观测、断电与特殊记录，以 100 ns 整数格点和容差映射生成覆盖段、缺口与重复记录。",
     "category": "C",
@@ -2069,6 +2129,21 @@
     "version": "claim",
     "batch_id": "20261201-af1d1e5384",
     "path": "escapement-room--af1d--p15"
+  },
+  {
+    "title": "Escrow Almanac",
+    "summary": "双方付价、承诺揭封与剩余回合安全界",
+    "category": "B",
+    "status": "已通过独立评审及主控复验",
+    "source": "escrow-almanac--2cf221aeab--p15/project.json",
+    "source_sha256": "3c21ea2ebe3a5fe91e16359f2b74700571cfd06abd70a90be488fc893691307f",
+    "project_id": "20261201-2cf221aeab-P15",
+    "version": "V4",
+    "review": "REVIEW.md",
+    "demo": "evidence/sample-match.json",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-2cf221aeab",
+    "path": "escrow-almanac--2cf221aeab--p15"
   },
   {
     "title": "夜间接线员",
@@ -2536,6 +2611,21 @@
     "run": "python lattice.py examples/three_joint.json",
     "batch_id": "20261201-c1d9afb7",
     "path": "frame-lattice--c1d9afb7--p16"
+  },
+  {
+    "title": "Frame Relay",
+    "summary": "带方向切片的像素重排与线性WCS仿射转移",
+    "category": "C",
+    "status": "已通过独立评审及主控复验",
+    "source": "frame-relay-fits--2cf221aeab--p08/project.json",
+    "source_sha256": "ddcf756e79b48543ecb02e8093da14e736751adc59b3630e33b8e74de647da4e",
+    "project_id": "20261201-2cf221aeab-P08",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/reverse.fits",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-2cf221aeab",
+    "path": "frame-relay-fits--2cf221aeab--p08"
   },
   {
     "title": "逐帧典藏 · Frame Reliquary",
@@ -3590,6 +3680,21 @@
     "run": "python3 -m http.server 8765 --bind 127.0.0.1",
     "batch_id": "20261202-7e32a9",
     "path": "label-weave--7e32a9--p07"
+  },
+  {
+    "title": "Lacuna Folio",
+    "summary": "按原文偏移分段著录与无隐藏原文的印版",
+    "category": "D",
+    "status": "已通过独立评审及主控复验",
+    "source": "lacuna-folio--2cf221aeab--p13/project.json",
+    "source_sha256": "66f2d4fe5085e096e5533dd4b33646c950772b4952237cf8b697e06fae7d588a",
+    "project_id": "20261201-2cf221aeab-P13",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/proof.png",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-2cf221aeab",
+    "path": "lacuna-folio--2cf221aeab--p13"
   },
   {
     "title": "Ladder Fit",
@@ -5186,6 +5291,21 @@
     "path": "plate-key--7e91ac--p05"
   },
   {
+    "title": "Station Influence · 删站影响账本",
+    "summary": "加权单调序列逐站删除影响；检验局部区块修复假设，与每次全量精确重拟合对照",
+    "category": "F",
+    "status": "已通过独立评审及主控复验",
+    "source": "plateau-ledger--2cf221aeab--p01/project.json",
+    "source_sha256": "d63677b7151af3afd544afeb03b248d710409262b0a2f058ceb6159ae51121d8",
+    "project_id": "20261201-2cf221aeab-P01",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/leverage.json",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-2cf221aeab",
+    "path": "plateau-ledger--2cf221aeab--p01"
+  },
+  {
     "title": "歌单迁移簿",
     "summary": "旧根映射和最长连续路径后缀排名，保留同分候选，导出前重扫和回读",
     "category": "C",
@@ -5342,6 +5462,21 @@
     "demo": "evidence/curves.png",
     "batch_id": "20261201-b7f31",
     "path": "prefix-trial--b7f31--p03"
+  },
+  {
+    "title": "Preservetrace",
+    "summary": "按type+value及源/结果角色解析PREMIS对象、事件与代理的双向关系",
+    "category": "C",
+    "status": "已通过独立评审及主控复验",
+    "source": "preservetrace--2cf221aeab--p07/project.json",
+    "source_sha256": "5c8189ccb1b68f393005ea7c7b664a7c90d3d7d604b4b933135d6d74f13f92a7",
+    "project_id": "20261201-2cf221aeab-P07",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/upstream.json",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-2cf221aeab",
+    "path": "preservetrace--2cf221aeab--p07"
   },
   {
     "title": "折光邮局 · Prism Post",
@@ -7417,6 +7552,21 @@
     "path": "running-thread--4326--p11"
   },
   {
+    "title": "Runweir",
+    "summary": "在延迟分布突变时比较固定水位与过去延迟分位数自适应水位",
+    "category": "G",
+    "status": "已通过独立评审及主控复验",
+    "source": "runweir--2cf221aeab--p02/project.json",
+    "source_sha256": "efba962a76065038e0af68a6c16f8fe08197a4c3aef5ac420038e43751fd7e6f",
+    "project_id": "20261201-2cf221aeab-P02",
+    "version": "V4",
+    "review": "REVIEW.md",
+    "demo": "evidence/study/conclusions.json",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-2cf221aeab",
+    "path": "runweir--2cf221aeab--p02"
+  },
+  {
     "title": "盐场值班",
     "summary": "用有限回合与到期蒸发的暂存池决定逐骰入池及精确配方出货",
     "category": "B",
@@ -8168,6 +8318,21 @@
     "path": "solar-emulsion--2791--p11"
   },
   {
+    "title": "Sonogram Letterpress",
+    "summary": "连续相位分音和包络插值，重开PCM作STFT重建",
+    "category": "D",
+    "status": "已通过独立评审及主控复验",
+    "source": "sonogram-letterpress--2cf221aeab--p16/project.json",
+    "source_sha256": "d6e783649f72c79fe416b6521843b1f1817339e27cdd114005c3edabf994c6d0",
+    "project_id": "20261201-2cf221aeab-P16",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/under-current/edition.wav",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-2cf221aeab",
+    "path": "sonogram-letterpress--2cf221aeab--p16"
+  },
+  {
     "title": "盲听群岛 · The Sounding Isles",
     "summary": "一款靠声音寻找灯塔的离线航海游戏。海雾遮住了三座灯塔，你要听辨各自的雾号，从两个船位记录方位，在海图的交点标出灯塔。每找到一座塔，就能读到一封守塔人的信。",
     "category": "历史",
@@ -8345,6 +8510,21 @@
     "run": "python spoke_order.py plan examples/rear.json examples/stock.csv",
     "batch_id": "20261201-228c491e5f",
     "path": "spoke-order--228c491e5f--p06"
+  },
+  {
+    "title": "Spore Toll",
+    "summary": "酶预算与邻接生长竞速及位集求解",
+    "category": "B",
+    "status": "已通过独立评审及主控复验",
+    "source": "spore-toll--2cf221aeab--p09/project.json",
+    "source_sha256": "314b9a54691a2c9d14e356cd21a63435838c0f41cf78043c62d5718a20f4c468",
+    "project_id": "20261201-2cf221aeab-P09",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "campaign/field-sheets.pdf",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-2cf221aeab",
+    "path": "spore-toll--2cf221aeab--p09"
   },
   {
     "title": "Sprite Quilt",
@@ -8671,6 +8851,21 @@
     "run": "python style_descent.py --help",
     "batch_id": "20261201-deda2bae",
     "path": "style-descent--deda--p07"
+  },
+  {
+    "title": "Stylebook Concordance",
+    "summary": "改革空档与年首分解及历法日序往返",
+    "category": "C",
+    "status": "已通过独立评审及主控复验",
+    "source": "stylebook-concordance--2cf221aeab--p12/project.json",
+    "source_sha256": "c89064c5532b3736a95fd029013d27b2870d8caf8ccff6ad4b85a1cdc5134a75",
+    "project_id": "20261201-2cf221aeab-P12",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/example.jsonl",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-2cf221aeab",
+    "path": "stylebook-concordance--2cf221aeab--p12"
   },
   {
     "title": "异读码簿",
@@ -9028,6 +9223,21 @@
     "path": "tether-depot--7e32a9--p11"
   },
   {
+    "title": "Thermal Step Atlas",
+    "summary": "用谱解区分线性稳定、能量守恒与局部正性",
+    "category": "F",
+    "status": "已通过独立评审及主控复验",
+    "source": "thermal-step-atlas--2cf221aeab--p04/project.json",
+    "source_sha256": "c272cf9b4e3627d2a7c6472085452c988d7f79b9eda001ae44b0fd9929cd909b",
+    "project_id": "20261201-2cf221aeab-P04",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/multiscale.json",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-2cf221aeab",
+    "path": "thermal-step-atlas--2cf221aeab--p04"
+  },
+  {
     "title": "热双模采样台",
     "summary": "优化最坏局部 Fisher 方差并对带噪双指数作有序反演，比对等距和对数采样",
     "category": "F",
@@ -9050,6 +9260,21 @@
     "source": "threadform/README.md",
     "source_sha256": "739e463bf5483601ac50dc8253d7836243b12c2f8fb3510cf6d235552a678b2d",
     "path": "threadform"
+  },
+  {
+    "title": "Threadletter",
+    "summary": "奇点增广与欧拉巡游保持连笔",
+    "category": "D",
+    "status": "已通过独立评审及主控复验",
+    "source": "threadletter--2cf221aeab--p10/project.json",
+    "source_sha256": "f5e0ea9e32f0b0a32ba9ef6228f648d18af61231a4bbb3dc969809b46199667b",
+    "project_id": "20261201-2cf221aeab-P10",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/tide/plate.svg",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-2cf221aeab",
+    "path": "threadletter--2cf221aeab--p10"
   },
   {
     "title": "引线 · Threadprint",
@@ -9977,6 +10202,21 @@
     "run": "README.md",
     "batch_id": "20261201-33bd978d",
     "path": "watermark-works--33bd978d--p11"
+  },
+  {
+    "title": "Watt Ledger",
+    "summary": "在线债务与逐期舍入对照精确离线最小最大前缀误差",
+    "category": "F",
+    "status": "已通过独立评审及主控复验",
+    "source": "watt-ledger--2cf221aeab--p03/project.json",
+    "source_sha256": "0f75d324d346fefbefc1fda1e632dbb9011452f7a1ad51cedcf6ecc221396bcd",
+    "project_id": "20261201-2cf221aeab-P03",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/study/report.json",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-2cf221aeab",
+    "path": "watt-ledger--2cf221aeab--p03"
   },
   {
     "title": "Wavecue",

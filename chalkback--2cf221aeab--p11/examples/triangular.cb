@@ -1,0 +1,21 @@
+# Expected sum of 1..4 is 10. Find the first extra unit.
+push 0
+store total
+push 4
+store n
+loop: load n
+jz done
+load total
+load n
+add
+push 1   # This bonus should not be here.
+add
+store total
+load n
+push 1
+sub
+store n
+jmp loop
+done: load total
+print
+halt
