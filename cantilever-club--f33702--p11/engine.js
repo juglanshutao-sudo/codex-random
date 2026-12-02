@@ -65,7 +65,29 @@
     return state;
   }
   function record(state) { return { v:1, site:state.site, seed:state.seed, moves:state.moves.map(m=>[...m]) }; }
-  const api = { sites, types, first, contacts, reach, candidate, inspect, place, replay, record };
+  function points(state) {
+    const bonus = state.status === 'won' ? 10 * (sites[state.site].limit-state.moves.length+1) : 0;
+    return state.best + bonus;
+  }
+  function forceCSV(data) {
+    // Replay from trusted inputs. Never accept a claimed reach or load in a file.
+    const final = replay(data);
+    let state = first(final.site,final.seed);
+    const lines = ['contract,seed,lift,slot,beam,offset_cm,ballast,joint,load_kg,moment_kg_cm,left_cm,right_cm,center_cm,left_torque_kg_cm,right_torque_kg_cm,margin_cm,joint_stable,attempt_reach_cm,standing_reach_cm,status,points'];
+    for (const move of final.moves) {
+      const p = inspect(state,move);
+      state = place(state,move);
+      for (const row of p.rows) {
+        const leftTorque = row.moment-row.mass*row.left, rightTorque = row.mass*row.right-row.moment;
+        lines.push([sites[state.site].name,state.seed,state.moves.length,move[0]+1,types[p.block.type].name,
+          move[1],move[2]===-1?'left':'right',row.i?'J'+row.i:'QUAY',row.mass,row.moment,
+          row.left,row.right,row.center,leftTorque,rightTorque,row.margin,row.stable,
+          p.reach,state.best,state.status,points(state)].join(','));
+      }
+    }
+    return lines.join('\n')+'\n';
+  }
+  const api = { points, forceCSV, sites, types, first, contacts, reach, candidate, inspect, place, replay, record };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Yard = api;
 })(globalThis);

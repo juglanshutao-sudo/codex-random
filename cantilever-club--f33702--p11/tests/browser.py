@@ -4,6 +4,8 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 import json
+import csv
+from io import StringIO
 import os
 import shutil
 from pathlib import Path
@@ -34,13 +36,40 @@ with sync_playwright() as playwright:
         assert page.title().startswith("Cantilever Club")
         assert page.locator("#reach").inner_text()=="12"
         assert page.locator("#prediction").inner_text()=="Stable preview"
+        assert page.locator("#previewreach").inner_text()=="Stack reach 22 cm"
         assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
         if args.screenshots:
             page.screenshot(path=str(shots / ("mobile.png" if phone else "desktop.png")),full_page=True)
         click = lambda selector: page.locator(selector).tap() if phone else page.locator(selector).click()
+        click('[data-joint="2"]')
+        assert "J2" in page.locator("#scene").text_content()
+        assert page.locator('[data-joint="2"]').get_attribute("aria-pressed")=="true"
+        if not phone:
+            for _ in range(13): page.keyboard.press("ArrowLeft")
+            click("#starboard")
+            assert page.locator("#offset").inner_text()=="-18 cm"
+            assert page.locator("#prediction").inner_text()=="Stable preview"
+            assert page.locator("#previewreach").inner_text()=="Stack reach 12 cm"
+            click("#restart");click("#again")
         click("#rules")
         for _ in range(4): click("#nextGuide")
         assert not page.locator("dialog").is_visible()
+        click("#rules");click("#nextGuide");click("#nextGuide")
+        page.get_by_role("button",name="Study a failed joint").click()
+        assert "J3 margin -0.73 cm" in page.locator("#terminal").inner_text()
+        assert page.locator("#restart").is_disabled()
+        if args.screenshots and not phone:
+            page.screenshot(path=str(shots/"joint-study.png"),full_page=True)
+        click("#compare")
+        assert "Stable" in page.locator("#terminal").inner_text()
+        assert "QUAY margin 4.84 cm" in page.locator("#terminal").inner_text()
+        with page.expect_download() as download:
+            click("#forces")
+        forces=list(csv.DictReader(StringIO(Path(download.value.path()).read_text())))
+        assert len(forces)==9 and forces[-2]["right_torque_kg_cm"]=="-8"
+        click("#compare")
+        assert "J3 margin -0.73 cm" in page.locator("#terminal").inner_text()
+        click("#exit")
         if phone:
             for _ in range(4): click("#right")
         else:
@@ -78,6 +107,9 @@ with sync_playwright() as playwright:
         assert page.locator("#prediction").inner_text()=="Will tip"
         click("#lower")
         assert "stack tipped" in page.locator("#terminal").inner_text()
+        assert page.locator("#terminal").get_attribute("class")=="failed"
+        assert "joint" in page.locator("#terminal").inner_text()
+        assert page.locator("#prediction").inner_text()=="Stack tipped"
         if args.screenshots and not phone:
             page.screenshot(path=str(shots/"tipped.png"),full_page=True)
         click("#contracts")
@@ -88,7 +120,7 @@ with sync_playwright() as playwright:
         click("#supporttab");click("summary")
         assert page.locator("tbody tr").count()==4
         assert errors==[],errors
-        print(("mobile touch" if phone else "desktop keyboard"),"passed: guide, win, loss, restore, replay, import/export, custom seed, support geometry")
+        print(("mobile touch" if phone else "desktop keyboard"),"passed: guide, win, loss, restore, replay, import/export, custom seed, contact pick, lower-joint study, opposite ballast and CSV")
         ctx.close()
     browser.close()
 
