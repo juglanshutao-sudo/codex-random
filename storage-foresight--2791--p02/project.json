@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-2791e7e3-P02",
+  "batch_id": "20261201-2791e7e3",
+  "slot": "P02",
+  "name": "库容的代价",
+  "category": "F",
+  "owner": "/root/p02",
+  "project_path": "storage-foresight--2791--p02",
+  "purpose": "水资源建模者",
+  "main_user_action": "重放不确定来水时的供水和发电选择",
+  "core_mechanism": "有限水量格点的预知上界与预测、因果储备策略同目标比较",
+  "technical_form": "Python CLI 与合成实验",
+  "keywords": [
+    "reservoir",
+    "hydropower",
+    "dynamic programming",
+    "forecast",
+    "mass balance"
+  ],
+  "exploratory": true,
+  "need_driven": false,
+  "status": "已完成",
+  "version": "V3",
+  "entry": "README.md",
+  "implementation": [
+    "reservoir.py",
+    "study.py"
+  ],
+  "evidence": [
+    "docs/design.md",
+    "docs/results.md",
+    "evidence/results/ledger.csv",
+    "evidence/results/summary.csv",
+    "evidence/results/sensitivity.csv",
+    "evidence/v1-audit.txt",
+    "evidence/v1-tests.txt",
+    "evidence/tradeoffs.png"
+  ],
+  "inputs_outputs": "来水和初始库容→分期水账、缺水弃水能量",
+  "title": "库容的代价",
+  "demo": "evidence/tradeoffs.png",
+  "run": "python study.py --output OUTPUT --sweep",
+  "validation_evidence": "evidence/v3-audit.txt",
+  "v1_source_commit": "e82bc3226864ac1cb2f0b26387cb754ca4083143",
+  "verified_source_commit": "331dfdb2ffb93d98e7b905fae37b405854fce7fd",
+  "review": "reviews/README.md",
+  "final_recheck": "reviews/final-review_repro.md",
+  "verified_source_tree": "481f2cafa93201489bd9cc12b542031966e893a1",
+  "independent_reviews": [
+    {
+      "task": "/root/review_repro",
+      "role": "最终复验",
+      "report": "reviews/final-review_repro.md"
+    },
+    {
+      "task": "/root/review_methods",
+      "role": "方法、实现与基线",
+      "report": "reviews/review_methods.md"
+    },
+    {
+      "task": "/root/review_repro",
+      "role": "独立复现与反例",
+      "report": "reviews/review_repro.md"
+    },
+    {
+      "task": "/root/review_sources",
+      "role": "已有工作、假设与适用范围",
+      "report": "reviews/review_sources.md"
+    }
+  ],
+  "acceptance_commands": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-q"
+    ],
+    [
+      "python",
+      "-B",
+      "audit.py"
+    ]
+  ],
+  "research_evidence": "docs/controlled-study.md"
+}

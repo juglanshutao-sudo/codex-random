@@ -1,0 +1,37 @@
+$ sh verify.sh
+test_old_export_falls_back_to_ambiguity_and_rejects_unrelated_mix (test_audition.ListeningExport.test_old_export_falls_back_to_ambiguity_and_rejects_unrelated_mix) ... ok
+test_reference_never_changes_region_choice_and_clip_is_sample_aligned (test_audition.ListeningExport.test_reference_never_changes_region_choice_and_clip_is_sample_aligned) ... ok
+test_all_metadata_names_are_legal_stem_labels (test_frames.FrameLabels.test_all_metadata_names_are_legal_stem_labels) ... ok
+test_current_reader_accepts_archived_v1_table (test_frames.FrameLabels.test_current_reader_accepts_archived_v1_table) ... ok
+test_upgrade_old_duplicate_header_by_position (test_frames.FrameLabels.test_upgrade_old_duplicate_header_by_position) ... ok
+test_fresh_process_can_reopen_without_examples_or_truth (test_stems.AudioWorkflow.test_fresh_process_can_reopen_without_examples_or_truth) ... ok
+test_identical_labels_split_symmetrically (test_stems.AudioWorkflow.test_identical_labels_split_symmetrically) ... ok
+test_keep_existing_output (test_stems.AudioWorkflow.test_keep_existing_output) ... ok
+test_one_sample_and_zero_mix (test_stems.AudioWorkflow.test_one_sample_and_zero_mix) ... ok
+test_reject_rate_and_stereo_without_partial_results (test_stems.AudioWorkflow.test_reject_rate_and_stereo_without_partial_results) ... ok
+test_reject_silent_training (test_stems.AudioWorkflow.test_reject_silent_training) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 66.975s
+
+OK
+round     glass    equal=  0.91 static=  7.16 learned= 15.61 dB
+round     reed     equal=  2.65 static=  7.26 learned= 10.26 dB
+round     wood     equal= -0.39 static=  1.90 learned=  4.68 dB
+crossing  glass    equal=  0.87 static=  6.14 learned= 11.21 dB
+crossing  reed     equal=  2.93 static=  7.32 learned= 10.78 dB
+crossing  wood     equal= -1.07 static=  0.96 learned=  5.01 dB
+shifted   glass    equal=  0.33 static= -0.59 learned= -0.41 dB
+shifted   reed     equal=  3.23 static=  2.56 learned=  2.61 dB
+shifted   wood     equal=  0.65 static=  2.06 learned=  2.39 dB
+isolated glass    off-target/input=0.000117
+isolated reed     off-target/input=0.000017
+isolated wood     off-target/input=0.000150
+identical labels: ambiguous=1.000000, left SNR=6.021 dB
+PASS: regenerated fixtures, V0/V1 metrics, and every exported waveform match archived evidence.
+condition   mean wood SNR dB   ambiguity   residual energy ratio
+different       31.53         0.0001          0.0011
+unison           5.45         0.0973          0.0113
+outside          0.66         0.0019          0.8247
+Window centered in worst-SNR block: ambiguity 1/6; mismatch 6/6
+PASS: 18 condition blocks, region choices, aligned clips and 17.38-second listening edition reproduced.

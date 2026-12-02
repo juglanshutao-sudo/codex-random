@@ -11,8 +11,8 @@
   "project_path": "quorum-dice--a93e6c--p03",
   "title": "Quorum Dice",
   "summary": "统计学学习者量化反复查看检验的代价。无放回顺序检验的吸收态概率递推和独立核查。",
-  "version": "V1",
-  "status": "独立评审中",
+  "version": "V3",
+  "status": "已验收",
   "claim_event_id": "20261201-a93e6c-P03-01",
   "claim_commit": "7465ba0bbc726bf0fa4a92091b818a9692fb80c0",
   "research": true,
@@ -22,6 +22,38 @@
   ],
   "v1_commit": "6bea2cf2572bace04bc3250d494e32b59d97679e",
   "demo": "evidence/first-hits.png",
-  "evidence": "evidence/first-hits.png",
-  "review": "docs/reviews/sources-v1.md"
+  "evidence": "evidence/verification-v3.txt",
+  "review": "docs/reviews/README.md",
+  "v3_commit": "ff629eefc091019cf0058508bb37de7a0675ed7b",
+  "code_version": "ff629eefc091019cf0058508bb37de7a0675ed7b",
+  "run": "python3 paired.py --looks every",
+  "verify_commands": [
+    [
+      "python3",
+      "-B",
+      "verify.py"
+    ]
+  ],
+  "verification": "python3 -B verify.py",
+  "demand_sources": [],
+  "reviewers": [
+    {
+      "agent": "/root/research_sources",
+      "role": "sources",
+      "report": "docs/reviews/sources-final.md",
+      "reviewed_commit": "ba1cfdb0518f93a053353281649110ea3180b521"
+    },
+    {
+      "agent": "/root/research_methods",
+      "role": "methods",
+      "report": "docs/reviews/methods-final.md",
+      "reviewed_commit": "ba1cfdb0518f93a053353281649110ea3180b521"
+    },
+    {
+      "agent": "/root/research_repro",
+      "role": "reproduction",
+      "report": "docs/reviews/reproduction-final.md",
+      "reviewed_commit": "ba1cfdb0518f93a053353281649110ea3180b521"
+    }
+  ]
 }

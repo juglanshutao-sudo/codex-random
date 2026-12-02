@@ -1,0 +1,19 @@
+{
+  "project_id": "20261202-52f415bb-P07",
+  "batch_id": "20261202-52f415bb",
+  "slot": "P07",
+  "title": "时间拼缝",
+  "category": "C",
+  "core_mechanism": "CF历法与原点统一后的区间扫描，保留源行证人",
+  "purpose": "气候数据员拼接前检查来自任意文件的时间覆盖",
+  "inputs_outputs": "netCDF切片 → 空档、重叠、重复时间戳与安全次序",
+  "path": "cf-seams--52f415bb--p07",
+  "owner": "/root/p07",
+  "research": false,
+  "demand_evidence": "../_lab/batches/20261202-52f415bb/research/p07.md",
+  "version": "V1",
+  "status": "独立评审中",
+  "claim_commit": "9a015bcc51482811a0ba0ba2ef058057a31e1697",
+  "review_version": "adb72699a52fcaa09a87bf50b77fcad44d70161d",
+  "next_action": "独立评审提出可复现问题后修正并复验。"
+}

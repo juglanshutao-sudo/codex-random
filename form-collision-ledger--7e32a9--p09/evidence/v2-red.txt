@@ -1,0 +1,31 @@
+test_alias_conflict_rejects_without_output (test_ledger.LedgerTests.test_alias_conflict_rejects_without_output) ... FAIL
+test_existing_output_is_left_untouched (test_ledger.LedgerTests.test_existing_output_is_left_untouched) ... ok
+test_merge_keeps_both_values_and_page_widgets (test_ledger.LedgerTests.test_merge_keeps_both_values_and_page_widgets) ... ok
+test_merge_preserves_fonts_from_both_sources (test_ledger.LedgerTests.test_merge_preserves_fonts_from_both_sources) ... ERROR
+test_naive_merge_is_a_real_collision (test_ledger.LedgerTests.test_naive_merge_is_a_real_collision) ... ok
+test_repeated_widget_is_one_field (test_ledger.LedgerTests.test_repeated_widget_is_one_field) ... ok
+
+======================================================================
+ERROR: test_merge_preserves_fonts_from_both_sources (test_ledger.LedgerTests.test_merge_preserves_fonts_from_both_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/lab-1202-7e32a9/form-collision-ledger--7e32a9--p09/test_ledger.py", line 108, in test_merge_preserves_fonts_from_both_sources
+    self.assertEqual(fonts["/Cour"]["/BaseFont"], "/Courier")
+                     ~~~~~^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/pypdf/generic/_data_structures.py", line 540, in __getitem__
+    return cast(PdfObject, dict.__getitem__(self, key).get_object())
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: '/Cour'
+
+======================================================================
+FAIL: test_alias_conflict_rejects_without_output (test_ledger.LedgerTests.test_alias_conflict_rejects_without_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/lab-1202-7e32a9/form-collision-ledger--7e32a9--p09/test_ledger.py", line 124, in test_alias_conflict_rejects_without_output
+    self.assertEqual(response.returncode, 2, response.stderr)
+AssertionError: 0 != 2 :
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.179s
+
+FAILED (failures=1, errors=1)

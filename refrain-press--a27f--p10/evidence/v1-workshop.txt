@@ -1,0 +1,37 @@
+$ python3 press.py new workshop.json --theme kitchen --seed rain
+$ python3 press.py trace workshop.json L2
+  1.2  L2     一粒米守在锅盖的缺口。
+  2.1  L2     一粒米守在锅盖的缺口。
+$ python3 press.py vary workshop.json 2.1 '那粒米，守的是谁的座位？' --why '第二次读到它，等待有了对象。'
+$ python3 press.py edit workshop.json L2 '一粒米站在锅盖的缺口。'
+$ python3 press.py trace workshop.json L2
+  1.2  L2    [locked]  一粒米站在锅盖的缺口。
+  2.1  L2    [locked]  那粒米，守的是谁的座位？
+       variant · 第二次读到它，等待有了对象。
+       based on · 一粒米守在锅盖的缺口。
+       mother now · 一粒米站在锅盖的缺口。
+$ python3 press.py read workshop.json
+末班饭
+
+一只空碗扣住桌上的光。
+一粒米站在锅盖的缺口。
+雨水顺着围裙走完最后一寸。
+楼上的脚步停在半层。
+
+那粒米，守的是谁的座位？
+竹筷才碰到它，就分开。
+楼上的脚步停在半层。
+有把伞把水留在了门外。
+
+竹筷才碰到它，就分开。
+一圈水痕，刚好放进手掌。
+有把伞把水留在了门外。
+趁热，我对门那边说。
+
+一圈水痕，刚好放进手掌。
+雨水顺着围裙走完最后一寸。
+趁热，我对门那边说。
+一只空碗扣住桌上的光。
+$ python3 press.py export workshop.json workshop.html --format html
+$ python3 press.py export workshop.json workshop-index.json --format index
+Reopened export index: 16 positions; revised mother and pinned echo both present.

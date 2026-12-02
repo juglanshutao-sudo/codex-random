@@ -1,0 +1,33 @@
+{
+  "batch_id": "20261202-3eeb2655",
+  "project_id": "20261202-3eeb2655-P03",
+  "slot": "P03",
+  "title": "时钟筛",
+  "category": "F",
+  "owner": "/root/p03",
+  "purpose": "测量工程师比较单向时间戳下可识别的时钟偏斜",
+  "main_user_action": "测量工程师比较单向时间戳下可识别的时钟偏斜",
+  "core_mechanism": "对照低分位包络与最小二乘并构造路径漂移反例",
+  "project_path": "projects/clock-sieve--3eeb--p03",
+  "inputs_outputs": "成对时间戳→斜率误差与等价轨迹",
+  "validation": "真值模拟与等价反例",
+  "name": "时钟筛",
+  "description": "测量工程师比较单向时间戳下可识别的时钟偏斜",
+  "status": "研发验收通过",
+  "version": "e3e2beb",
+  "exploratory": true,
+  "demand_evidence": [],
+  "reviewers": [
+    "p02",
+    "p11",
+    "p13"
+  ],
+  "run": "python clock_sieve.py fit evidence/example.csv",
+  "demo": "evidence/study/summary.csv",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/p02.md",
+    "reviews/p11.md",
+    "reviews/p13.md"
+  ]
+}

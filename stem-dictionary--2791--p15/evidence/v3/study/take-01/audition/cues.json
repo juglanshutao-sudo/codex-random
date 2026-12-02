@@ -1,0 +1,51 @@
+{
+  "source": "wood",
+  "rate": 12000,
+  "mix_sha256": "f9115c9f2fccbfcaa222b758927ea33ef72c977b60a0d529b3cf70ffb363970f",
+  "regions": {
+    "ambiguity": {
+      "start_sample": 18048,
+      "end_sample": 27648,
+      "score": 0.24805676829439582
+    },
+    "mismatch": {
+      "start_sample": 36864,
+      "end_sample": 46464,
+      "score": 0.8338353296804661
+    }
+  },
+  "reference_sha256": "33a690b521b35171a144e9581de859fc4753bddb2d6fd606c1b03bf651d1d281",
+  "montage_gain": 3.0169844020797227,
+  "montage_cues": [
+    {
+      "role": "ambiguity/mix",
+      "start_sample": 0,
+      "end_sample": 9600
+    },
+    {
+      "role": "ambiguity/estimate",
+      "start_sample": 12240,
+      "end_sample": 21840
+    },
+    {
+      "role": "ambiguity/reference",
+      "start_sample": 24480,
+      "end_sample": 34080
+    },
+    {
+      "role": "mismatch/mix",
+      "start_sample": 36720,
+      "end_sample": 46320
+    },
+    {
+      "role": "mismatch/estimate",
+      "start_sample": 48960,
+      "end_sample": 58560
+    },
+    {
+      "role": "mismatch/reference",
+      "start_sample": 61200,
+      "end_sample": 70800
+    }
+  ]
+}

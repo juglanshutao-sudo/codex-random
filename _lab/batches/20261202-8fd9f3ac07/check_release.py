@@ -46,9 +46,9 @@ def audit(closure):
             issue("missing comparison references")
         if record["category"] == "C" and not record["demand_evidence"]:
             issue("missing documented workflow")
-        if not record["evidence"] or not record["review"] or not record.get("demo"):
+        if not record["evidence"] or not record.get("reviews") or not record.get("demo"):
             issue("missing artifact, demonstration or review")
-        for path in record["evidence"] + record["review"] + record["demand_evidence"]:
+        for path in record["evidence"] + record.get("reviews", []) + record["demand_evidence"]:
             if not artifact(path):
                 issue("unreadable evidence file " + path)
         if record.get("demo") and not artifact(record["project_path"] + "/" + record["demo"]):

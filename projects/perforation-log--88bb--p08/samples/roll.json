@@ -1,0 +1,21 @@
+{
+  "title": "Duo-Art 5696 · resolution study excerpt",
+  "axis": "x",
+  "pixels_per_second": 600,
+  "tracks": [
+    {"label": "T00", "position": 31, "pitch": 74},
+    {"label": "T02", "position": 96, "pitch": 72},
+    {"label": "T03", "position": 129, "pitch": 71},
+    {"label": "T07", "position": 263, "pitch": 67},
+    {"label": "T10", "position": 361, "pitch": 64},
+    {"label": "T12", "position": 428, "pitch": 62},
+    {"label": "T14", "position": 494, "pitch": 60}
+  ],
+  "radius": 2,
+  "threshold": 80,
+  "minimum_length": 3,
+  "segments": [
+    {"id": "west", "image": "west.png", "offset": 0, "direction": "forward", "polarity": "dark"},
+    {"id": "east", "image": "east-reverse.png", "offset": 260, "direction": "reverse", "polarity": "light"}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "project_id": "20261201-3b56c536-P07",
+  "batch_id": "20261201-3b56c536",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "title": "Caption Clearance",
+  "category": "C",
+  "mechanism": "Full-interval pose exclusion and dynamic programming with simultaneous cue occupancy",
+  "summary": "Export a spatially repositioned subtitle track and exact conflict windows for editor-marked graphics.",
+  "status": "review_pending",
+  "version": "V3",
+  "entry": "clearance.py",
+  "evidence": "evidence/studio/measurements.json",
+  "screenshot": "evidence/studio/native-01.png",
+  "verify_argv": [
+    "python",
+    "-B",
+    "tests/check.py"
+  ]
+}
+

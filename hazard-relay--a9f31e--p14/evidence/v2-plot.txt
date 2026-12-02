@@ -1,0 +1,3 @@
+wires=sel,fast,slow,out_t,out_i end_ns=26 disagreement_ns=[(14, 16)] output=waveform.png
+wires=out_t,out_i end_ns=28 disagreement_ns=[] output=retimed.png
+wires=source end_ns=224 disagreement_ns=[(210, 223)] output=late.png

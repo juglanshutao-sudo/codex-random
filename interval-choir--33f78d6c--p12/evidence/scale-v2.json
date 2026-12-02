@@ -1,0 +1,44 @@
+{
+  "python": "3.12.14",
+  "days": 42,
+  "members": 96,
+  "zones": 4,
+  "records": 4429,
+  "oracle_counts": {
+    "fixed_windows": 28,
+    "quorum_windows": 28
+  },
+  "oracle_sha256": "37e50e6c72d39042b931e9d7ad058b652d450b344782539c1674f8bea5cca724",
+  "variants": {
+    "v1_full": {
+      "seconds": [
+        0.1771,
+        0.1868,
+        0.128
+      ],
+      "median": 0.1771,
+      "bytes": 718043,
+      "segments": 587
+    },
+    "current_full": {
+      "seconds": [
+        0.198,
+        0.1415,
+        0.1527
+      ],
+      "median": 0.1527,
+      "bytes": 718043,
+      "segments": 587
+    },
+    "current_short": {
+      "seconds": [
+        0.0886,
+        0.113,
+        0.0856
+      ],
+      "median": 0.0886,
+      "bytes": 49440,
+      "segments": 0
+    }
+  }
+}

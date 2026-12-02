@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P11",
+  "slot": "P11",
+  "title": "灯位编址 · Universe Patch",
+  "category": "D",
+  "path": "universe-patch--f032a235--p11",
+  "purpose": "灯光设计师把灯具模式分配给 DMX 地址并交接",
+  "core_mechanism": "处理多宇宙与连续通道占用、保留地址和分配冲突，输出现场补丁表",
+  "inputs_outputs": "器材与占用清单 → 可重开的补丁工程、地址表和冲突诊断",
+  "status": "V2 修正已保存，待复验",
+  "version": "V2",
+  "verified_code_versions": {
+    "V1": "bd72fc64d2c950e8edc4bb429fb1451a7e247e9f",
+    "V2": "a92e288e7e7e3f8a31badb99065ac8e8b9f29b08"
+  },
+  "owner": "/root/p11",
+  "review": "reviews/README.md",
+  "run": "python3 -m http.server 8080 --bind 127.0.0.1",
+  "demo": "evidence/field-sheet.pdf",
+  "research": false
+}

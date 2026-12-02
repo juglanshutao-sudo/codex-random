@@ -1,0 +1,24 @@
+Linux x86_64
+Python 3.12.14
+NumPy 2.3.5
+d6012995d591af218040271794c37851190aaaf25af0f1448aa5266b551a92f8  PROTOCOL.md
+75a9fccc048d9b37459bd92efd42825ec728a7b53d01d0944b9e4bbbaaeb9f10  relax.py
+5b9e496495d8a134e7ac34ecc0e57b6125c32767680866b567dfb08d731bed06  study.py
+1ed2638ff84bd5fe2d6cc6843b7a966cd2ff9f2a9e929e7f8c927f19c8c17a12  discovery/probe_p04.json
+b1b9c6d555aff617c847fc2f1916876247107280961a7992858cf906a37b23f9  examples/hold.csv
+210dfb74032494beb62d39e93ac08e71520aba94e5f86aa34636ccdfac866e4f  examples/fit.json
+846999316ba4b3788eba191c996960c41ca58cd0d0431bd79822edf9621270cb  evidence/formal/curves.csv.gz
+f3019db79846029a850083c7bd289b1564791a4a20146a9ba5a686b728d36bc8  evidence/formal/resamples.csv.gz
+2d00bc4c4b1f909504bc01d684c17cb4dcecf7c7796e1423329fe89fbc03c8b8  evidence/formal/summary.json
+test_non_finite_and_equal_taus_rejected (test_relax.CommandLine.test_non_finite_and_equal_taus_rejected) ... ok
+test_recovers_known_ramp_from_physical_stress (test_relax.CommandLine.test_recovers_known_ramp_from_physical_stress) ... ok
+test_step_limit_and_negative_estimates (test_relax.CommandLine.test_step_limit_and_negative_estimates) ... ok
+test_unidentifiable_times_rejected (test_relax.CommandLine.test_unidentifiable_times_rejected) ... ok
+test_paired_bootstrap_preserves_exact_ratio (test_study.Study.test_paired_bootstrap_preserves_exact_ratio) ... ok
+test_three_way_decision_including_boundary (test_study.Study.test_three_way_decision_including_boundary) ... ok
+test_two_branches_both_count_and_equilibrium_ignored (test_study.Study.test_two_branches_both_count_and_equilibrium_ignored) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.533s
+
+OK

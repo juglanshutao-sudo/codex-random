@@ -1,0 +1,71 @@
+{
+  "format": "stable-pair/1",
+  "profile_sha256": "d91c57211e3217aca9b22dd36924b1597f515136809bd3cbacc33f1706fd546c",
+  "side": "left",
+  "events": [
+    {
+      "from": "冬",
+      "to": "木作",
+      "previous": null,
+      "decision": "hold"
+    },
+    {
+      "from": "安",
+      "to": "版画",
+      "previous": null,
+      "decision": "hold"
+    },
+    {
+      "from": "春",
+      "to": "陶塑",
+      "previous": null,
+      "decision": "hold"
+    },
+    {
+      "from": "柏",
+      "to": "装帧",
+      "previous": null,
+      "decision": "hold"
+    },
+    {
+      "from": "竹",
+      "to": "摄影",
+      "previous": null,
+      "decision": "hold"
+    },
+    {
+      "from": "荷",
+      "to": "摄影",
+      "previous": "竹",
+      "decision": "reject"
+    },
+    {
+      "from": "荷",
+      "to": "织物",
+      "previous": null,
+      "decision": "unlisted"
+    }
+  ],
+  "pairs": [
+    [
+      "冬",
+      "木作"
+    ],
+    [
+      "安",
+      "版画"
+    ],
+    [
+      "春",
+      "陶塑"
+    ],
+    [
+      "柏",
+      "装帧"
+    ],
+    [
+      "竹",
+      "摄影"
+    ]
+  ]
+}

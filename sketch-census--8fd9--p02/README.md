@@ -34,3 +34,13 @@ my-study 必须是新目录。默认运行协议中的 64 个种子，产生 4,6
 | [阶段记录](STAGES.md) | 阶段证据、审查版本及工作边界 |
 
 作者编写的源代码、文档和生成数据采用 [MIT 许可](LICENSE)。外部资料由各自作者持权。
+
+## 在相同快照上检验两端修正
+
+```sh
+python -B paired.py evidence/study/trials.csv.gz
+python -B frontier.py study evidence/study/trials.csv.gz my-frontier
+python -B frontier.py estimate --width 10 examples/ids.txt
+```
+
+frontier 的 estimate 输出保留原始 HLL 和小范围修正，并新增 Ertl 读数、完全饱和状态与由输入约束决定的上下限。study 在新目录写出逐种子 estimates.csv 和 groups.csv。列名 all 表示全部种子，common 表示 Ertl 返回有限数值的共同子集。只要组内至少一个样本的所有寄存器都已饱和，Ertl 在全体上的 RMSE 就留空；n=0 时使用 mean_estimate。见[扩展方案](EXTENSION.md)与[研究结果](RESULTS.md)。可选制图命令为 `python -B plot_frontier.py evidence/frontier/groups.csv figure.png`，仅此命令依赖 Matplotlib。

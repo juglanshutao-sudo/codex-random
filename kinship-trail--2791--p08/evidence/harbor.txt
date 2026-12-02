@@ -1,0 +1,16 @@
+文件 examples/harbor.ged   SHA-256 d6f45f75bc67ae6e7e985b1a336227a86ec5ecbb5e59499cd0c2a9a3d3fc0923
+@LIN@ Lin /Ke/ → @JO@ Jo /Xu/
+最短步数 1   共 2 条，显示 2 条
+路径 1
+  @LIN@ 家庭伴侣 → @JO@ Jo /Xu/ (@HARBOR@ )
+    L6  1 FAMS @HARBOR@
+    L12  1 FAMS @HARBOR@
+    L28  1 HUSB @JO@
+    L29  1 WIFE @LIN@
+路径 2
+  @LIN@ 家庭伴侣 → @JO@ Jo /Xu/ (@QUAY@ )
+    L8  1 FAMS @QUAY@
+    L11  1 FAMS @QUAY@
+    L21  1 WIFE @LIN@
+    L22  1 HUSB @JO@
+诊断 0 项

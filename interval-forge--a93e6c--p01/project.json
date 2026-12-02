@@ -11,8 +11,8 @@
   "project_path": "interval-forge--a93e6c--p01",
   "title": "Interval Forge",
   "summary": "时间序列工程师比较两个区间流的等价连接计划。活动区间扫描与按起点二分的索引基线，独立暴力对账。",
-  "version": "V1",
-  "status": "独立评审中",
+  "version": "V3",
+  "status": "已验收",
   "claim_event_id": "20261201-a93e6c-P01-01",
   "claim_commit": "7465ba0bbc726bf0fa4a92091b818a9692fb80c0",
   "research": true,
@@ -21,7 +21,39 @@
     "forge"
   ],
   "v1_commit": "348e8f1870cfb3500f7d671f673f8ff4441a33b8",
-  "demo": "evidence/study.json",
-  "evidence": "evidence/study.json",
-  "review": "docs/reviews/sources-v1.md"
+  "demo": "README.md",
+  "evidence": "evidence/v3-verification.txt",
+  "review": "docs/reviews/README.md",
+  "v3_commit": "1765d224ff3e30454f2b5b1b9c2dd2c7e25abae8",
+  "code_version": "1765d224ff3e30454f2b5b1b9c2dd2c7e25abae8",
+  "run": "python3 forge.py compare examples/alerts.csv examples/releases.csv",
+  "verify_commands": [
+    [
+      "python3",
+      "-B",
+      "verify.py"
+    ]
+  ],
+  "verification": "python3 -B verify.py",
+  "demand_sources": [],
+  "reviewers": [
+    {
+      "agent": "/root/research_sources",
+      "role": "sources",
+      "report": "docs/reviews/sources-final.md",
+      "reviewed_commit": "ba1cfdb0518f93a053353281649110ea3180b521"
+    },
+    {
+      "agent": "/root/research_methods",
+      "role": "methods",
+      "report": "docs/reviews/methods-final.md",
+      "reviewed_commit": "ba1cfdb0518f93a053353281649110ea3180b521"
+    },
+    {
+      "agent": "/root/research_repro",
+      "role": "reproduction",
+      "report": "docs/reviews/reproduction-final.md",
+      "reviewed_commit": "ba1cfdb0518f93a053353281649110ea3180b521"
+    }
+  ]
 }

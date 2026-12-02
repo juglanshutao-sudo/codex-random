@@ -1,0 +1,11 @@
+{
+  "name": "和声翻页簿",
+  "project_id": "20261201-c7149f02-P14",
+  "category": "D",
+  "mechanisms": ["SATB candidate enumeration", "exact layered shortest path", "conditional alternatives", "multitrack MIDI"],
+  "entrypoint": "python arrange.py examples/arc.score my-arrangement",
+  "purpose": "Harmonize a fixed soprano and compare voice-leading choices by ear and cost.",
+  "demo": ["examples/arc.score","examples/arc/workbook.txt","examples/arc/arrangement.mid"],
+  "evidence": ["docs/design.md","docs/iterations.md","evidence/v0.txt","evidence/v1-tests.txt","evidence/midi-readback.txt"],
+  "status": "V1 available for independent review"
+}

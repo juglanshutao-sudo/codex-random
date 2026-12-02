@@ -1,0 +1,146 @@
+{
+  "stereo": {
+    "intact": {
+      "accepted": true,
+      "spatial_failures": 0
+    },
+    "silent_right": {
+      "accepted": false,
+      "spatial_failures": 23
+    },
+    "duplicated_left": {
+      "accepted": false,
+      "spatial_failures": 23
+    },
+    "swapped": {
+      "accepted": false,
+      "spatial_failures": 22
+    },
+    "centered": {
+      "accepted": true
+    },
+    "short_transition": {
+      "accepted": true
+    },
+    "pass": true
+  },
+  "edited_performance": {
+    "repeat_matches_shipped_pcm": true,
+    "curved_master_pass": true,
+    "steady_take_against_steady_score": true,
+    "steady_take_against_curved_score": false,
+    "mismatched_probes": 12,
+    "half_level_rms_change_db": -6.0206,
+    "max_error_after_doubling_half_level_pcm_counts": 1,
+    "motion_checkpoints": [
+      {
+        "section": 1,
+        "probe": "first quarter",
+        "seconds": 0.875,
+        "travel_coordinate_oct": 0.1125,
+        "measured_octave_peaks_hz": [
+          118.93,
+          237.86,
+          475.74,
+          951.58
+        ],
+        "maximum_error_cents": 0.38
+      },
+      {
+        "section": 1,
+        "probe": "section midpoint",
+        "seconds": 1.75,
+        "travel_coordinate_oct": 0.45,
+        "measured_octave_peaks_hz": [
+          150.29,
+          300.56,
+          601.12,
+          1202.2
+        ],
+        "maximum_error_cents": 0.25
+      },
+      {
+        "section": 1,
+        "probe": "third quarter",
+        "seconds": 2.625,
+        "travel_coordinate_oct": 1.0125,
+        "measured_octave_peaks_hz": [
+          111.0,
+          221.96,
+          443.87,
+          887.63,
+          1774.9
+        ],
+        "maximum_error_cents": 0.63
+      },
+      {
+        "section": 2,
+        "probe": "section midpoint",
+        "seconds": 3.8,
+        "travel_coordinate_oct": 1.8,
+        "measured_octave_peaks_hz": [
+          95.76,
+          191.52,
+          383.04,
+          766.08,
+          1532.17,
+          3064.34
+        ],
+        "maximum_error_cents": 0.01
+      },
+      {
+        "section": 3,
+        "probe": "first quarter",
+        "seconds": 5.125,
+        "travel_coordinate_oct": 0.77188,
+        "measured_octave_peaks_hz": [
+          93.94,
+          187.86,
+          375.69,
+          751.31,
+          1502.04
+        ],
+        "maximum_error_cents": 0.63
+      },
+      {
+        "section": 3,
+        "probe": "section midpoint",
+        "seconds": 6.15,
+        "travel_coordinate_oct": 0.0375,
+        "measured_octave_peaks_hz": [
+          112.92,
+          225.83,
+          451.64,
+          903.28
+        ],
+        "maximum_error_cents": 0.4
+      },
+      {
+        "section": 3,
+        "probe": "third quarter",
+        "seconds": 7.175,
+        "travel_coordinate_oct": -0.40312,
+        "measured_octave_peaks_hz": [
+          83.2,
+          166.38,
+          332.77,
+          665.63
+        ],
+        "maximum_error_cents": 0.4
+      },
+      {
+        "section": 4,
+        "probe": "section midpoint",
+        "seconds": 8.725,
+        "travel_coordinate_oct": -0.55,
+        "measured_octave_peaks_hz": [
+          75.13,
+          150.26,
+          300.53
+        ],
+        "maximum_error_cents": 0.05
+      }
+    ],
+    "pass": true
+  }
+}

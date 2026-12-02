@@ -1,0 +1,32 @@
+{
+  "hypothesis": "Halving a positive melt interval never increases absolute half-front error.",
+  "verdict": "refuted_on_declared_grid",
+  "comparisons": {
+    "half": {
+      "better": 93,
+      "worse": 15,
+      "tie": 0
+    },
+    "volume": {
+      "better": 92,
+      "worse": 16,
+      "tie": 0
+    }
+  },
+  "sharp_front_time_samples": 162,
+  "tie_tolerance": 1e-10,
+  "max_abs_conservation_residual": 3.4416913763379853e-15,
+  "max_far_reference_temperature": 3.7620900610456526e-07,
+  "largest_half_front_worsening": {
+    "ste": 3.0,
+    "cells": 32,
+    "time": 0.01,
+    "estimator": "half",
+    "wide": 0.025,
+    "narrow": 0.0125,
+    "wide_abs_error": 0.0008800608658129094,
+    "narrow_abs_error": 0.0023092353878541583,
+    "narrow_minus_wide": 0.0014291745220412488,
+    "verdict": "worse"
+  }
+}

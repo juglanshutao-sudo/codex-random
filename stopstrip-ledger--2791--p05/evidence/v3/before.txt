@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/experiments/printcheck.py", line 39, in <module>
+    assert len(labels) == bands, ('overlapping or split top labels', [w.text for w in labels])
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('overlapping or split top labels', ['8', 's', '10.1', 's', '12.7', 's', '16', 's', '20.2', 's', '25.4', 's', '32', 's'])

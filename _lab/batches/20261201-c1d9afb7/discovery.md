@@ -6,7 +6,7 @@
 
 本批开发分支为 `batch/20261201-c1d9afb7`，共同登记为 `lab/coordination`。独立登记工作树与项目源码分离。同一批由主智能体串行提交，负责人只写独占的项目目录。宿主允许主智能体和最多六名并行子智能体。
 
-Linux x86_64，Python 3.12.14 与 Node 24.22.3。已定位 GCC、G++、Go、Chromium、Playwright、FFmpeg、pdftoppm，可导入 NumPy、SciPy、Pillow、scikit-learn、Matplotlib 与 fontTools。可写磁盘起始约 30 GiB。各项目自行记录实际用到的环境、模型或外部资料。实物、外部部署和付费推理不在本批验证条件内。
+Linux x86_64，Python 3.12.14 与 Node 24.22.3。已定位 GCC、G++、Chromium、Playwright、FFmpeg、pdftoppm，可导入 NumPy、SciPy、Pillow、scikit-learn、Matplotlib 与 fontTools。G++ 版本为 Debian 14.2.0。PATH 内同名的 go 不识别 go version，并非 Go 编译器。可写磁盘起始约 30 GiB。各项目自行记录实际用到的环境、模型或外部资料。实物、外部部署和付费推理不在本批验证条件内。
 
 设计参考检出为 codex-designer feat/codex-wish-native 的 `8485e3bc873d5c6395afc0cfbcbae52560ca8ce3`。有界面作品需要四个设计方向、真实桌面和小屏操作截图、独立先看图后查实现。
 

@@ -1,0 +1,250 @@
+{
+  "schema": "variant-folio/1",
+  "version": "1.0",
+  "source": {
+    "file": "work-in-progress.xml",
+    "sha256": "3b3fec982d736707b8cec121f12eaa1ee92a07fc900edc8254ad9e70671cdff7",
+    "title": "Training sheet"
+  },
+  "policy": "negative",
+  "witnesses": {
+    "A": {
+      "label": "Copy A",
+      "source": {
+        "path": "{http://www.tei-c.org/ns/1.0}teiHeader/{http://www.tei-c.org/ns/1.0}fileDesc/{http://www.tei-c.org/ns/1.0}sourceDesc/{http://www.tei-c.org/ns/1.0}listWit/{http://www.tei-c.org/ns/1.0}listWit/{http://www.tei-c.org/ns/1.0}witness[1]",
+        "line": 3,
+        "xml_id": "A"
+      }
+    },
+    "B": {
+      "label": "Copy B",
+      "source": {
+        "path": "{http://www.tei-c.org/ns/1.0}teiHeader/{http://www.tei-c.org/ns/1.0}fileDesc/{http://www.tei-c.org/ns/1.0}sourceDesc/{http://www.tei-c.org/ns/1.0}listWit/{http://www.tei-c.org/ns/1.0}listWit/{http://www.tei-c.org/ns/1.0}witness[2]",
+        "line": 3,
+        "xml_id": "B"
+      }
+    },
+    "C": {
+      "label": "Copy C",
+      "source": {
+        "path": "{http://www.tei-c.org/ns/1.0}teiHeader/{http://www.tei-c.org/ns/1.0}fileDesc/{http://www.tei-c.org/ns/1.0}sourceDesc/{http://www.tei-c.org/ns/1.0}listWit/{http://www.tei-c.org/ns/1.0}witness",
+        "line": 3,
+        "xml_id": "C"
+      }
+    }
+  },
+  "texts": {
+    "A": "The lamp shines.",
+    "B": "The light ⟦ambiguous:time⟧.",
+    "C": "The light ."
+  },
+  "matrix": [
+    {
+      "locus": "verb",
+      "source": {
+        "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}p/{http://www.tei-c.org/ns/1.0}app[1]",
+        "line": 5,
+        "xml_id": "verb"
+      },
+      "context": [
+        {
+          "element": "p",
+          "n": "1",
+          "xml_id": null
+        }
+      ],
+      "candidates": [
+        {
+          "kind": "lem",
+          "source": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}p/{http://www.tei-c.org/ns/1.0}app[1]/{http://www.tei-c.org/ns/1.0}lem",
+            "line": 5,
+            "xml_id": null
+          },
+          "attributes": {},
+          "groups": [],
+          "members": [],
+          "nested_members": [],
+          "content": "light"
+        },
+        {
+          "kind": "rdg",
+          "source": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}p/{http://www.tei-c.org/ns/1.0}app[1]/{http://www.tei-c.org/ns/1.0}rdg",
+            "line": 5,
+            "xml_id": null
+          },
+          "attributes": {
+            "wit": "#A"
+          },
+          "groups": [],
+          "members": [
+            "A"
+          ],
+          "nested_members": [],
+          "content": "lamp"
+        }
+      ],
+      "cells": {
+        "A": {
+          "status": "explicit",
+          "text": "lamp",
+          "selected": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}p/{http://www.tei-c.org/ns/1.0}app[1]/{http://www.tei-c.org/ns/1.0}rdg",
+            "line": 5,
+            "xml_id": null
+          }
+        },
+        "B": {
+          "status": "implicit-lemma",
+          "text": "light",
+          "selected": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}p/{http://www.tei-c.org/ns/1.0}app[1]/{http://www.tei-c.org/ns/1.0}lem",
+            "line": 5,
+            "xml_id": null
+          }
+        },
+        "C": {
+          "status": "implicit-lemma",
+          "text": "light",
+          "selected": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}p/{http://www.tei-c.org/ns/1.0}app[1]/{http://www.tei-c.org/ns/1.0}lem",
+            "line": 5,
+            "xml_id": null
+          }
+        }
+      }
+    },
+    {
+      "locus": "time",
+      "source": {
+        "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}p/{http://www.tei-c.org/ns/1.0}app[2]",
+        "line": 6,
+        "xml_id": "time"
+      },
+      "context": [
+        {
+          "element": "p",
+          "n": "1",
+          "xml_id": null
+        }
+      ],
+      "candidates": [
+        {
+          "kind": "rdg",
+          "source": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}p/{http://www.tei-c.org/ns/1.0}app[2]/{http://www.tei-c.org/ns/1.0}rdgGrp/{http://www.tei-c.org/ns/1.0}rdg[1]",
+            "line": 6,
+            "xml_id": null
+          },
+          "attributes": {
+            "wit": "#North"
+          },
+          "groups": [
+            {
+              "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}p/{http://www.tei-c.org/ns/1.0}app[2]/{http://www.tei-c.org/ns/1.0}rdgGrp",
+              "line": 6,
+              "xml_id": null
+            }
+          ],
+          "members": [
+            "A",
+            "B"
+          ],
+          "nested_members": [],
+          "content": "shines"
+        },
+        {
+          "kind": "rdg",
+          "source": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}p/{http://www.tei-c.org/ns/1.0}app[2]/{http://www.tei-c.org/ns/1.0}rdgGrp/{http://www.tei-c.org/ns/1.0}rdg[2]",
+            "line": 6,
+            "xml_id": null
+          },
+          "attributes": {
+            "wit": "#B",
+            "hand": "#late"
+          },
+          "groups": [
+            {
+              "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}p/{http://www.tei-c.org/ns/1.0}app[2]/{http://www.tei-c.org/ns/1.0}rdgGrp",
+              "line": 6,
+              "xml_id": null
+            }
+          ],
+          "members": [
+            "B"
+          ],
+          "nested_members": [],
+          "content": "shone"
+        },
+        {
+          "kind": "rdg",
+          "source": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}p/{http://www.tei-c.org/ns/1.0}app[2]/{http://www.tei-c.org/ns/1.0}rdg",
+            "line": 6,
+            "xml_id": null
+          },
+          "attributes": {
+            "wit": "#C"
+          },
+          "groups": [],
+          "members": [
+            "C"
+          ],
+          "nested_members": [],
+          "content": ""
+        }
+      ],
+      "cells": {
+        "A": {
+          "status": "explicit",
+          "text": "shines",
+          "selected": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}p/{http://www.tei-c.org/ns/1.0}app[2]/{http://www.tei-c.org/ns/1.0}rdgGrp/{http://www.tei-c.org/ns/1.0}rdg[1]",
+            "line": 6,
+            "xml_id": null
+          }
+        },
+        "B": {
+          "status": "ambiguous",
+          "text": "⟦ambiguous:time⟧",
+          "selected": null
+        },
+        "C": {
+          "status": "omission",
+          "text": "",
+          "selected": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}p/{http://www.tei-c.org/ns/1.0}app[2]/{http://www.tei-c.org/ns/1.0}rdg",
+            "line": 6,
+            "xml_id": null
+          }
+        }
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "ambiguous",
+      "locus": "time",
+      "witness": "B",
+      "source": {
+        "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}p/{http://www.tei-c.org/ns/1.0}app[2]",
+        "line": 6,
+        "xml_id": "time"
+      },
+      "candidates": [
+        {
+          "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}p/{http://www.tei-c.org/ns/1.0}app[2]/{http://www.tei-c.org/ns/1.0}rdgGrp/{http://www.tei-c.org/ns/1.0}rdg[1]",
+          "line": 6,
+          "xml_id": null
+        },
+        {
+          "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}p/{http://www.tei-c.org/ns/1.0}app[2]/{http://www.tei-c.org/ns/1.0}rdgGrp/{http://www.tei-c.org/ns/1.0}rdg[2]",
+          "line": 6,
+          "xml_id": null
+        }
+      ]
+    }
+  ]
+}

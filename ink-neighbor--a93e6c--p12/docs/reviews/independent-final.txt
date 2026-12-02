@@ -1,0 +1,75 @@
+/tmp/a93e6c-vb-final-p12-Ux4wp0
+473a74af8bfff5ebbc2a28f9494a66f510a8a7ce0cf86e754331d05306d803a6  evidence/desktop.png
+1a1766ae5ed66e2345874d0450141c6665f555848c1db867d7ac2d405eb1d8be  evidence/mobile.png
+ ink-neighbor--a93e6c--p12/README.md                |   17 +-
+ ink-neighbor--a93e6c--p12/docs/iterations.md       |   20 +
+ ink-neighbor--a93e6c--p12/docs/reviews/blind-v1.md |    8 +
+ .../docs/reviews/independent-v1.md                 |   23 +
+ .../docs/reviews/independent-v1.txt                |   76 +
+ ink-neighbor--a93e6c--p12/docs/v3-method.md        |    5 +
+ ink-neighbor--a93e6c--p12/evidence/v3/desktop.png  |  Bin 0 -> 97156 bytes
+ .../evidence/v3/mobile-neighbors.png               |  Bin 0 -> 8374 bytes
+ ink-neighbor--a93e6c--p12/evidence/v3/mobile.png   |  Bin 0 -> 62281 bytes
+ .../evidence/v3/paired-metrics.json                |  246 +++
+ .../evidence/v3/paired-predictions.csv             | 1801 ++++++++++++++++++++
+ ink-neighbor--a93e6c--p12/evidence/v3/paired.png   |  Bin 0 -> 64513 bytes
+ ink-neighbor--a93e6c--p12/index.html               |   13 +-
+ ink-neighbor--a93e6c--p12/project.json             |   11 +-
+ ink-neighbor--a93e6c--p12/train.py                 |   37 +
+ ink-neighbor--a93e6c--p12/verify.py                |  111 +-
+ ink-neighbor--a93e6c--p12/web/app.js               |   97 +-
+ ink-neighbor--a93e6c--p12/web/comparison.js        |    1 +
+ ink-neighbor--a93e6c--p12/web/style.css            |    2 +
+ 19 files changed, 2448 insertions(+), 20 deletions(-)
+Recomputed all 1,800 paired predictions, 25 shared-coverage cohorts, 4 calibration cutoffs and 360 clean nearest neighbors.
+5d756ae689267e3b59c94c04f03fb4ebd8ec815f435d4ad7d1f1c33a756b03db  evidence/v3/paired-predictions.csv
+e0887c2c4e044bba295da81fb07c7400c4d8d3c14ed7233b6ba0ca29311bef37  evidence/v3/paired-metrics.json
+0acbf3e754c714427f28536d08760648c3ae7a9633c95dcaf4f55b49c67f5bec  web/model.js
+1bc0869641b72fab27635b3262035bb413cac94278af507e8855161eb1d80a56  web/comparison.js
+identical-v3-csv
+identical-v3-metrics
+d5b111f2bf256bf1e21eb609a51e106150b365159ecf323d3e38e63ba9f0b24b  /tmp/a93e6c-vb-final-p12-Ux4wp0/evidence/v3/desktop.png
+71ea475f624446efe475a1bc4dcf87578a82e738ee678436e49beb09c0018d7b  /tmp/a93e6c-vb-final-p12-Ux4wp0/evidence/v3/mobile.png
+127.0.0.1 - - [01/Dec/2026 18:56:33] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 18:56:33] "GET /web/model.js HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 18:56:33] "GET /web/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 18:56:33] "GET /web/comparison.js HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 18:56:33] "GET /web/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 18:56:43] "GET /evidence/v3/paired-predictions.csv HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 18:56:43] "GET /evidence/test-predictions.csv HTTP/1.1" 200 -
+Verified 1,800 independent paired predictions, 25 cohorts, 200 interactive policy/transform combinations, JSON and 2 CSV downloads, 3 PNG imports, invalid/blank states and final screenshots.
+Chromium 156.0.8078.79
+numpy/scipy/sklearn 2.3.5 1.17.0 1.8.0
+4 disjoint groups & pixel hashes {'train': 1077, 'temperature': 180, 'rule': 180, 'test': 360}
+independent refit weight max diff 0.0 temperature cutoff radius 0.42227950787832563 0.9397595363166077 1.8100565590563105
+all clean predictions match; raw vs calibrated NLL 0.13767727241890854 0.13021059417120162
+clean wrong/accepted/accepted errors 15 330 4
+original held-out #129 guess 1 confidence 0.982576 distance 1.318439 accepted True
+same image translated right one pixel guess 3 confidence 0.815959 distance 1.828592 accepted False
+negative-polarity raw input guess 4 confidence 0.998677 distance 5.553363 accepted False
+browser 156.0.8078.79
+Wrong · accepted {'source': 'HELD-OUT IMAGE #129', 'guess': '1', 'truth': 'Reference label 8', 'status': 'ACCEPTED', 'confidence': '98.3%', 'distance': '1.318', 'reason': 'Both thresholds pass, yet the label disagrees. This is an accepted error. Row 3, col 4 adds 2.87 to the raw logit gap for 1 over 8 (net gap 1.96).'}
+Low evidence · held {'source': 'HELD-OUT IMAGE #18', 'guess': '8', 'truth': 'Reference label 8', 'status': 'HELD FOR REVIEW', 'confidence': '91.1%', 'distance': '1.168', 'reason': 'Score falls below the 94.0% cutoff.'}
+right 1 px {'source': 'HELD-OUT IMAGE #0', 'guess': '6', 'truth': 'Reference label 0', 'status': 'HELD FOR REVIEW', 'confidence': '76.2%', 'distance': '2.425', 'reason': 'Score falls below the 94.0% cutoff. Closest training image exceeds the 1.810 distance limit. Row 8, col 6 adds 1.18 to the raw logit gap for 6 over 0 (net gap 1.80).'}
+model discrepancy {'source': 'HELD-OUT IMAGE #46', 'guess': '1', 'truth': 'Reference label 5', 'status': 'HELD FOR REVIEW', 'confidence': '69.1%', 'distance': '1.516', 'reason': 'Score falls below the 94.0% cutoff. Row 3, col 4 adds 2.18 to the raw logit gap for 1 over 5 (net gap 0.41).'} Digit 5 from training image #35 · disagrees with linear model.
+clean rules Min 93.98% · pass Max 1.810 · pass Row 3, col 4 marked
+paired JSON 129 8 3 {'guess': 1, 'id': 787, 'distance': 1.8285923547909742} {'calibrationPercentile': '90', 'maximumDistance': 1.4032532595347593, 'accepted': False}
+cohort right 1 px	18 / 360	2 / 18 (11.1%)	0 / 18 (0.0%)
+upload {'source': 'LOCAL IMAGE · MY-STRANGE-NAME-6.PNG', 'guess': '1', 'truth': 'Reference label unknown', 'status': 'ACCEPTED', 'confidence': '98.3%', 'distance': '1.318', 'reason': 'Score and distance both pass the calibration thresholds.'}
+inverted.png {'source': 'LOCAL IMAGE · INVERTED.PNG', 'guess': '1', 'truth': 'Reference label unknown', 'status': 'ACCEPTED', 'confidence': '98.3%', 'distance': '1.318', 'reason': 'Score and distance both pass the calibration thresholds.'}
+zoomed.png {'source': 'LOCAL IMAGE · ZOOMED.PNG', 'guess': '1', 'truth': 'Reference label unknown', 'status': 'ACCEPTED', 'confidence': '98.3%', 'distance': '1.318', 'reason': 'Score and distance both pass the calibration thresholds.'}
+one-pixel.png {'source': 'LOCAL IMAGE · ONE-PIXEL.PNG', 'guess': '4', 'truth': 'Reference label unknown', 'status': 'HELD FOR REVIEW', 'confidence': '99.4%', 'distance': '3.141', 'reason': 'The image has no usable ink contrast. Closest training image exceeds the 1.810 distance limit.'}
+padded.png {'source': 'LOCAL IMAGE · PADDED.PNG', 'guess': '4', 'truth': 'Reference label unknown', 'status': 'HELD FOR REVIEW', 'confidence': '99.4%', 'distance': '3.046', 'reason': 'Closest training image exceeds the 1.810 distance limit.'}
+bad PNG The source image could not be decoded.
+CSV reopened 1800 {'clean': (360, 4), 'down 1 px': (360, 9), 'right 1 px': (360, 7), 'rotate +15°': (360, 12), 'rotate −15°': (360, 17)}
+reload/reopen {'source': 'LOCAL IMAGE · REOPEN.PNG', 'guess': '1', 'truth': 'Reference label unknown', 'status': 'ACCEPTED', 'confidence': '98.3%', 'distance': '1.318', 'reason': 'Score and distance both pass the calibration thresholds.'}
+390px layout {'width': 390, 'scroll': 390}
+desktop screenshots (1280, 900) shipped vs (1280, 900) rerendered, changed pixels 0/1152000
+mobile screenshots (390, 844) shipped vs (390, 844) rerendered, changed pixels 0/329160
+paired screenshots (1000, 572) shipped vs (1000, 572) rerendered, changed pixels 0/572000
+mobile-neighbors screenshots (356, 116) shipped vs (356, 116) rerendered, changed pixels 0/41296
+independent cohort clean {'answered': 319, 'linear_wrong': 6, 'nn_wrong': 1, 'both_wrong': 1}
+independent cohort rotate +15° {'answered': 93, 'linear_wrong': 2, 'nn_wrong': 2, 'both_wrong': 1}
+independent cohort rotate −15° {'answered': 82, 'linear_wrong': 4, 'nn_wrong': 2, 'both_wrong': 0}
+independent cohort right 1 px {'answered': 18, 'linear_wrong': 2, 'nn_wrong': 0, 'both_wrong': 0}
+independent cohort down 1 px {'answered': 18, 'linear_wrong': 0, 'nn_wrong': 0, 'both_wrong': 0}

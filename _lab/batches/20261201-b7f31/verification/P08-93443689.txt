@@ -1,0 +1,17 @@
+P08 source commit 11c0491e6aff00a9d2882f132c33bbd5296c00f5 tree 93443689ecfbc75e0985f3a8a837670927c7a811
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14
+$ python3 -B -m unittest -v
+test_cli_export_and_corruption (test_milepost.ClockTest.test_cli_export_and_corruption) ... ok
+test_crop_origin (test_milepost.ClockTest.test_crop_origin) ... ok
+test_decoded_oracle_and_concatenation (test_milepost.ClockTest.test_decoded_oracle_and_concatenation) ... ok
+test_invalid_packet (test_milepost.ClockTest.test_invalid_packet) ... ok
+test_invalid_timeline (test_milepost.ClockTest.test_invalid_timeline) ... ok
+test_single_page_trim_and_crop (test_milepost.ClockTest.test_single_page_trim_and_crop) ... ok
+test_split_first_audio_packet (test_milepost.ClockTest.test_split_first_audio_packet) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.479s
+
+OK
+
+exit 0

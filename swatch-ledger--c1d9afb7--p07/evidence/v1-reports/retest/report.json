@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "verdict": "PASS",
+  "method": "CIEDE2000",
+  "parametric_factors": {
+    "kL": 1,
+    "kC": 1,
+    "kH": 1
+  },
+  "tolerance": 2.0,
+  "conditions": {
+    "illuminant": "D50",
+    "observer": "2",
+    "geometry": "45/0",
+    "backing": "white"
+  },
+  "sources": {
+    "reference": {
+      "file": "reference.csv",
+      "sha256": "75474e34ffe6ee71edebe9a42c7829c952ca6b046e6d3f016ce16bf2acabf862",
+      "patch_count": 7
+    },
+    "measured": {
+      "file": "press-retest.csv",
+      "sha256": "436b64de47f8679760964b577bb5b4f33cd5a1586fb04f77372af1586c093024",
+      "patch_count": 7
+    }
+  },
+  "summary": {
+    "counts": {
+      "PASS": 7,
+      "FAIL": 0,
+      "MISSING": 0,
+      "EXTRA": 0
+    },
+    "matched": 7,
+    "mean_delta_e_00": 0.4677647023496489,
+    "max_delta_e_00": 0.5823203350012678,
+    "worst_patch_id": "2"
+  },
+  "patches": [
+    {
+      "patch_id": "1",
+      "status": "PASS",
+      "reference_L": 95.0,
+      "reference_a": 0.0,
+      "reference_b": -2.0,
+      "measured_L": 94.8,
+      "measured_a": 0.15,
+      "measured_b": -1.6,
+      "delta_L": -0.20000000000000284,
+      "delta_a": 0.15,
+      "delta_b": 0.3999999999999999,
+      "delta_e_00": 0.44898776423811443
+    },
+    {
+      "patch_id": "2",
+      "status": "PASS",
+      "reference_L": 90.67,
+      "reference_a": 5.9,
+      "reference_b": -3.86,
+      "measured_L": 90.5,
+      "measured_a": 5.4,
+      "measured_b": -4.0,
+      "delta_L": -0.1700000000000017,
+      "delta_a": -0.5,
+      "delta_b": -0.14000000000000012,
+      "delta_e_00": 0.5823203350012678
+    },
+    {
+      "patch_id": "5",
+      "status": "PASS",
+      "reference_L": 76.42,
+      "reference_a": 25.78,
+      "reference_b": -6.91,
+      "measured_L": 76.1,
+      "measured_a": 25.4,
+      "measured_b": -7.2,
+      "delta_L": -0.3200000000000074,
+      "delta_a": -0.38000000000000256,
+      "delta_b": -0.29000000000000004,
+      "delta_e_00": 0.35988708482631027
+    },
+    {
+      "patch_id": "9",
+      "status": "PASS",
+      "reference_L": 48.0,
+      "reference_a": 74.0,
+      "reference_b": -3.0,
+      "measured_L": 48.4,
+      "measured_a": 72.9,
+      "measured_b": -2.5,
+      "delta_L": 0.3999999999999986,
+      "delta_a": -1.0999999999999943,
+      "delta_b": 0.5,
+      "delta_e_00": 0.5079982169677557
+    },
+    {
+      "patch_id": "11",
+      "status": "PASS",
+      "reference_L": 87.17,
+      "reference_a": 2.62,
+      "reference_b": -8.14,
+      "measured_L": 87.4,
+      "measured_a": 2.8,
+      "measured_b": -7.9,
+      "delta_L": 0.23000000000000398,
+      "delta_a": 0.17999999999999972,
+      "delta_b": 0.2400000000000002,
+      "delta_e_00": 0.3679692247004129
+    },
+    {
+      "patch_id": "42",
+      "status": "PASS",
+      "reference_L": 56.77,
+      "reference_a": 21.28,
+      "reference_b": -23.66,
+      "measured_L": 56.6,
+      "measured_a": 20.7,
+      "measured_b": -24.1,
+      "delta_L": -0.1700000000000017,
+      "delta_a": -0.5800000000000018,
+      "delta_b": -0.4400000000000013,
+      "delta_e_00": 0.5608955412658083
+    },
+    {
+      "patch_id": "73",
+      "status": "PASS",
+      "reference_L": 55.0,
+      "reference_a": -37.0,
+      "reference_b": -50.0,
+      "measured_L": 54.7,
+      "measured_a": -36.2,
+      "measured_b": -50.3,
+      "delta_L": -0.29999999999999716,
+      "delta_a": 0.7999999999999972,
+      "delta_b": -0.29999999999999716,
+      "delta_e_00": 0.44629474944787306
+    }
+  ]
+}

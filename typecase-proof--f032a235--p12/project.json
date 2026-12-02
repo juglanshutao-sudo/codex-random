@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P12",
+  "slot": "P12",
+  "title": "字偶校样 · Typecase Proof",
+  "category": "D",
+  "path": "typecase-proof--f032a235--p12",
+  "purpose": "字体设计师校对指定字偶与字距特性",
+  "core_mechanism": "对同一字体对照启用和禁用 kerning 的成形及定位，编排可复现校样",
+  "inputs_outputs": "字体、字偶列表 → 度量差、可打印校样和可重开的设置",
+  "status": "V3 已保存，待终验",
+  "version": "V3",
+  "verified_code_versions": {
+    "V1": "b098600bbb22fbd586e6e13c82f00c169547d53b",
+    "V2": "8ba2147124fe941b534b9bb6f433617120ce70a7",
+    "V3": "de190c2b190d1a62eedeeb370f060a996fab0f32"
+  },
+  "owner": "/root/p12",
+  "review": "reviews/README.md",
+  "run": "python3 typecase.py render example/session.json --out my-proof",
+  "demo": "example/plates/proof.pdf",
+  "research": false
+}

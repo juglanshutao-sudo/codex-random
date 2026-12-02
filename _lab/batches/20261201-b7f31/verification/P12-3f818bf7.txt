@@ -1,0 +1,29 @@
+P12 source commit 70ea058421d1d396e3243a8683b4f89d1717b462 tree 3f818bf7022b48cf7e2dc1baef423f348b84eb1d
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14
+$ python verify.py
+test_cli_atomic_errors_and_self_target (test_stack.GeometryTests.test_cli_atomic_errors_and_self_target) ... ok
+test_curves_and_close (test_stack.GeometryTests.test_curves_and_close) ... ok
+test_expansion_limit (test_stack.GeometryTests.test_expansion_limit) ... ok
+test_midpath_restore_does_not_move_old_points (test_stack.GeometryTests.test_midpath_restore_does_not_move_old_points) ... ok
+test_noncommuting (test_stack.GeometryTests.test_noncommuting) ... ok
+test_parser_and_state_diagnostics (test_stack.GeometryTests.test_parser_and_state_diagnostics) ... ok
+test_product_against_sequential_point (test_stack.GeometryTests.test_product_against_sequential_point) ... ok
+test_scope_origin_and_callsite (test_stack.GeometryTests.test_scope_origin_and_callsite) ... ok
+test_trace_and_prefix (test_stack.GeometryTests.test_trace_and_prefix) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.054s
+
+OK
+8bfca842f796dd80 examples/order.trace.json
+order replay equals direct SVG
+ca8759140eaff506 examples/iris.trace.json
+iris replay equals direct SVG
+9c05d988d839ced0 examples/iris.svg
+SVG paths 14
+432c8ccbe12661d8 examples/order.paths.json
+4415ced7c197427b evidence/order.steps
+c25bee9468c729b5 evidence/order.probe.json
+iris expanded steps 178 max symbol depth 3
+
+exit 0

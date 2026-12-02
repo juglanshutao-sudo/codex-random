@@ -1,0 +1,34 @@
+{
+  "kind": "simulated, no hardware measurements",
+  "image": "tide",
+  "pixels": 216000,
+  "reference_matrix": [
+    [
+      0.84,
+      0.115,
+      0.045
+    ],
+    [
+      0.105,
+      0.635,
+      0.26
+    ]
+  ],
+  "controls": {
+    "direct_RGB_allocation": {
+      "red_rmse": 0.04295973500981837,
+      "cyan_rmse": 0.028192326100193295,
+      "combined_rmse": 0.03633418557676402
+    },
+    "default_leaky": {
+      "red_rmse": 0.027660588051707173,
+      "cyan_rmse": 0.015822440500865773,
+      "combined_rmse": 0.02253283997601815
+    },
+    "calibrated": {
+      "red_rmse": 0.01868315739128887,
+      "cyan_rmse": 0.00798124361802198,
+      "combined_rmse": 0.014365942708327367
+    }
+  }
+}

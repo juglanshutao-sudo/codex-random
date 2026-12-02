@@ -1,0 +1,51 @@
+$ python hyphen_lab.py predict proofreader hyphenation
+proofreader   [模型候选]
+hy-phen-a-tion   [模型候选]
+
+$ python hyphen_lab.py lookup acrylaldehyde
+acryl-alde-hyde   data/ushyphex.tex:1723   [TUGboat 出版例外]
+
+$ python hyphen_lab.py predict hyphenation --explain
+hy-phen-a-tion   [模型候选]
+    1 h|yphenation  合 模型分 -17.331  bias -6.32  edge:1/4 -5.60  shape:^C|VC -1.99
+    2 hy|phenation  开 模型分 +15.318  bias -6.32  R:p +3.24  R:phe +3.15
+    3 hyp|henation  合 模型分 -16.905  shape:VC|CV +7.48  bias -6.32  R:h -5.83
+    4 hyph|enation  合 模型分 -14.471  bias -6.32  shape:CC|VC -4.37  R:en +2.66
+    5 hyphe|nation  合 模型分 -14.120  bias -6.32  shape:CV|CV +4.88  edge:4/4 +2.65
+    6 hyphen|ation  开 模型分 +10.678  bias -6.32  X:en|a +3.63  X:n|at +2.78
+    7 hyphena|tion  开 模型分 +20.700  bias -6.32  shape:CV|CV +4.88  R:tio +3.79
+    8 hyphenat|ion  合 模型分 -15.885  bias -6.32  edge:4/3 +2.28  R:i -2.19
+    9 hyphenati|on  合 模型分 -13.643  bias -6.32  edge:4/2 -3.04  X:ti|o -2.44
+   10 hyphenatio|n  合 模型分 -20.871  edge:4/1 -7.24  bias -6.32  X:io|n -2.52
+
+$ python hyphen_lab.py fit Hyphenation 7
+{
+  "word": "Hyphenation",
+  "columns": 7,
+  "left_min": 2,
+  "right_min": 3,
+  "engine": "模型与 Plain TeX 一致",
+  "candidate": "Hy-phen-a-tion",
+  "plain_tex": "Hy-phen-ation",
+  "eligible": [
+    2,
+    6
+  ],
+  "state": "按最靠右的可用断点折行",
+  "line": "Hyphen-",
+  "next_line": "ation"
+}
+
+$ python hyphen_lab.py train --labels examples/house.txt --output house.json
+已保存 1236 个训练词学习的模型 · house.json
+
+$ python hyphen_lab.py predict Proofreader Newsroom --model house.json
+Proof-read-er   [人工勘误]
+News-room   [人工勘误]
+
+$ python hyphen_lab.py correct proof-reader --model house.json --output house.json
+已重训并保存 · 2 条人工勘误 · house.json
+
+$ python hyphen_lab.py predict Proofreader --model house.json
+Proof-reader   [人工勘误]
+

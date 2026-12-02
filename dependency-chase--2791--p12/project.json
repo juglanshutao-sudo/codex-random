@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "name": "关系分解台",
+  "category": "G",
+  "project_id": "20261201-2791e7e3-P12",
+  "batch_id": "20261201-2791e7e3",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "purpose": "数据库设计学习者",
+  "main_user_action": "提交函数依赖和分表方案，核查可保存信息",
+  "core_mechanism": "属性闭包、候选键和多表 tableau chase，区别无损连接与依赖保持并给出证书",
+  "inputs_outputs": "关系模式、依赖和分解→闭包步骤及合并证书",
+  "project_path": "dependency-chase--2791--p12",
+  "title": "关系分解台",
+  "version": "V3",
+  "status": "已完成",
+  "exploratory": false,
+  "demo": "evidence/v3/witness.json",
+  "run": "python3 main.py analyze examples/textbook.json",
+  "validation_evidence": "evidence/v3/verify.txt",
+  "v1_source_commit": "d805ffb622f38c6873528f90cadd5ef77c9432b1",
+  "verified_source_commit": "71596d96781c894945ef8f4a5c5267549c83bd51",
+  "review": "reviews/README.md",
+  "final_recheck": "reviews/final-p14.md",
+  "verified_source_tree": "3894dd83bc658cbf01d4f2d6d131df140a6379de",
+  "independent_reviews": [
+    {
+      "task": "/root/p14",
+      "role": "最终复验",
+      "report": "reviews/final-p14.md"
+    },
+    {
+      "task": "/root/p03",
+      "role": "独立功能与边界审查",
+      "report": "reviews/review-p03.md"
+    }
+  ],
+  "acceptance_commands": [
+    [
+      "sh",
+      "verify.sh"
+    ]
+  ],
+  "need_driven": false
+}

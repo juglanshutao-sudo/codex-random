@@ -1,0 +1,103 @@
+{
+  "title": "铅笔四重奏",
+  "seed": 2591,
+  "sample_rate": 32000,
+  "channels": 2,
+  "samples_per_channel": 1920000,
+  "duration_s": 60.0,
+  "master_gain": 0.6430021,
+  "pcm_s16le_sha256": "e8e06a643717a20e8f638a9ee55515bf58aaddd1726c7e4712f45b79fb80673e",
+  "peak_pcm": 28507,
+  "chapters": [
+    {
+      "id": "I",
+      "title": "试页",
+      "english": "Testing the margin",
+      "seconds": 12,
+      "cue": "HB 在左手边试了三次。长的一笔折回原处，结尾两下间隔足够把纸面听空。",
+      "start_s": 0.0,
+      "end_s": 12.0,
+      "voices": [
+        "HB"
+      ],
+      "strokes": 7,
+      "all_active_s": 7.14,
+      "rms_dbfs_lr": [
+        -24.3,
+        -33.91
+      ],
+      "peak_dbfs": -6.01,
+      "centroid_hz": 769.05,
+      "energy_3k_12k_percent": 0.2778
+    },
+    {
+      "id": "II",
+      "title": "对折",
+      "english": "A crease with an answer",
+      "seconds": 13,
+      "cue": "右侧削尖的 2H 用细弧填进 HB 留下的缝。两人先问答，再在中段把弧压在折线上。",
+      "start_s": 12.0,
+      "end_s": 25.0,
+      "voices": [
+        "HB",
+        "2H"
+      ],
+      "strokes": 15,
+      "all_active_s": 3.55,
+      "rms_dbfs_lr": [
+        -24.15,
+        -26.76
+      ],
+      "peak_dbfs": -4.46,
+      "centroid_hz": 879.09,
+      "energy_3k_12k_percent": 2.0574
+    },
+    {
+      "id": "III",
+      "title": "方格里的喘息",
+      "english": "Breath in the squares",
+      "seconds": 15,
+      "cue": "中左方的 B 只管方角。听方格在长笔画底下往前挪，三人留出一块空白，HB 在换章前补上一撇。",
+      "start_s": 25.0,
+      "end_s": 40.0,
+      "voices": [
+        "HB",
+        "2H",
+        "B"
+      ],
+      "strokes": 22,
+      "all_active_s": 2.77,
+      "rms_dbfs_lr": [
+        -21.64,
+        -24.04
+      ],
+      "peak_dbfs": -2.92,
+      "centroid_hz": 656.76,
+      "energy_3k_12k_percent": 1.0693
+    },
+    {
+      "id": "IV",
+      "title": "合缝",
+      "english": "Close the seam",
+      "seconds": 20,
+      "cue": "6B 把宽软的侧锋压在四人脚下。中段四笔重叠，尾声逐支退场，只剩开篇那道折痕。",
+      "start_s": 40.0,
+      "end_s": 60.0,
+      "voices": [
+        "HB",
+        "2H",
+        "B",
+        "6B"
+      ],
+      "strokes": 28,
+      "all_active_s": 3.38,
+      "rms_dbfs_lr": [
+        -19.7,
+        -18.46
+      ],
+      "peak_dbfs": -1.21,
+      "centroid_hz": 420.68,
+      "energy_3k_12k_percent": 0.674
+    }
+  ]
+}

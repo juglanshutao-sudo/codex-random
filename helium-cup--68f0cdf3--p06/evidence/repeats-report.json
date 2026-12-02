@@ -1,0 +1,116 @@
+{
+  "schema": "helium-cup/1",
+  "name": "等温回归夹具 / 已知中心值",
+  "fill_first": "sample",
+  "pressure_unit": "kPa",
+  "mass_g": 20.0,
+  "standard_cm3": 5.0,
+  "calibration": {
+    "blank_ratio": {
+      "n": 2,
+      "mean": 2.0,
+      "sd": 0.0,
+      "min": 2.0,
+      "max": 2.0,
+      "rsd_percent": 0.0
+    },
+    "standard_ratio": {
+      "n": 2,
+      "mean": 1.5,
+      "sd": 0.0,
+      "min": 1.5,
+      "max": 1.5,
+      "rsd_percent": 0.0
+    },
+    "ratio_gap": 0.5,
+    "reference_cm3": 10.0,
+    "empty_sample_cell_cm3": 20.0
+  },
+  "sample": {
+    "skeletal_volume_cm3": {
+      "n": 3,
+      "mean": 10.0,
+      "sd": 0.09999999999999432,
+      "min": 9.900000000000006,
+      "max": 10.099999999999994,
+      "rsd_percent": 0.9999999999999432
+    },
+    "cycle_density_g_cm3": {
+      "n": 3,
+      "mean": 2.000133346668,
+      "sd": 0.020002333563910846,
+      "min": 1.9801980198019813,
+      "max": 2.020202020202019,
+      "rsd_percent": 1.0000500015277736
+    },
+    "mass_over_mean_volume_g_cm3": 2.0
+  },
+  "cycles": [
+    {
+      "id": "empty-1",
+      "kind": "blank",
+      "base": 100,
+      "high": 130,
+      "equilibrium": 120,
+      "free_to_reference_ratio": 2.0,
+      "displaced_cm3": 0.0
+    },
+    {
+      "id": "empty-2",
+      "kind": "blank",
+      "base": 99,
+      "high": 129,
+      "equilibrium": 119,
+      "free_to_reference_ratio": 2.0,
+      "displaced_cm3": 0.0
+    },
+    {
+      "id": "std-1",
+      "kind": "standard",
+      "base": 100,
+      "high": 125,
+      "equilibrium": 115,
+      "free_to_reference_ratio": 1.5,
+      "displaced_cm3": 5.0
+    },
+    {
+      "id": "std-2",
+      "kind": "standard",
+      "base": 101,
+      "high": 126,
+      "equilibrium": 116,
+      "free_to_reference_ratio": 1.5,
+      "displaced_cm3": 5.0
+    },
+    {
+      "id": "s-1",
+      "kind": "sample",
+      "base": 100,
+      "high": 120.1,
+      "equilibrium": 110.1,
+      "free_to_reference_ratio": 1.0099999999999993,
+      "displaced_cm3": 9.900000000000006,
+      "density_g_cm3": 2.020202020202019
+    },
+    {
+      "id": "s-2",
+      "kind": "sample",
+      "base": 100,
+      "high": 120,
+      "equilibrium": 110,
+      "free_to_reference_ratio": 1.0,
+      "displaced_cm3": 10.0,
+      "density_g_cm3": 2.0
+    },
+    {
+      "id": "s-3",
+      "kind": "sample",
+      "base": 100,
+      "high": 119.9,
+      "equilibrium": 109.9,
+      "free_to_reference_ratio": 0.9900000000000005,
+      "displaced_cm3": 10.099999999999994,
+      "density_g_cm3": 1.9801980198019813
+    }
+  ]
+}

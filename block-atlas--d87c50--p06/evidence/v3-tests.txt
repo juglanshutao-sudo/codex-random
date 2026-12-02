@@ -1,0 +1,15 @@
+test_append_and_foreign_sidecar (test_append.Append.test_append_and_foreign_sidecar) ... ok
+test_invalid_empty_members_and_junk (test_append.Append.test_invalid_empty_members_and_junk) ... ok
+test_leading_consecutive_and_trailing_empty_members (test_append.Append.test_leading_consecutive_and_trailing_empty_members) ... ok
+test_hand_boundaries (test_atlas.Mechanism.test_hand_boundaries) ... ok
+test_header_extra_and_limit (test_atlas.Mechanism.test_header_extra_and_limit) ... ok
+test_integrity (test_atlas.Mechanism.test_integrity) ... ok
+test_order_and_failure_atomicity (test_repeat.Repeat.test_order_and_failure_atomicity) ... ok
+test_reusable_reader_after_failed_range (test_repeat.Repeat.test_reusable_reader_after_failed_range) ... ok
+test_cli (test_workflow.Workflow.test_cli) ... ok
+test_every_interval_and_terminal_variant (test_workflow.Workflow.test_every_interval_and_terminal_variant) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.525s
+
+OK

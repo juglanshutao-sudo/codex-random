@@ -1,0 +1,9 @@
+{
+  "name": "双件消费的三槽缓冲区",
+  "places": ["free", "stock"],
+  "initial": {"free": 3},
+  "transitions": [
+    {"id": "produce", "take": {"free": 1}, "put": {"stock": 1}},
+    {"id": "consume_pair", "take": {"stock": 2}, "put": {"free": 2}}
+  ]
+}

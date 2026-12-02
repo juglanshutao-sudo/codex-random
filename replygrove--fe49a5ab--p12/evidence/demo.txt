@@ -1,0 +1,12 @@
+6 messages | 2 roots | 1 missing | 4 issues
+<start@field.invalid>  #2 Survey notes
+  record:4  #4 Archive copy with reused identifier
+  record:6  #6 Undated field note
+  <gap@field.invalid>  [missing]
+<alternate@field.invalid>  #5 Circular cross-reference
+  <branch@field.invalid>  #3 Which survey?
+    <leaf@field.invalid>  #1 Re: Survey notes, plate 8
+! #4 duplicate-id id=<branch@field.invalid>, first_source=3
+! #6 missing-id
+! #5 cycle child=<alternate@field.invalid>, proposed=<leaf@field.invalid>, field=In-Reply-To
+! #1 conflicting-parent child=<branch@field.invalid>, proposed=<gap@field.invalid>, kept=<alternate@field.invalid>, field=References adjacency

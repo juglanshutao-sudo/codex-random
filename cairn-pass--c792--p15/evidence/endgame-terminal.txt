@@ -1,0 +1,65 @@
+CAIRN PASS  /  Kalah
+Short opening | human: both | search: guide
+Enter a pit, or type help.
+
+          NORTH  <--- sow
+ Pit       6   5   4   3   2   1
+           4   1   0   2   0   0
+[N 13]  --------------------------  [S 15]
+           0   1   0   0   0   0
+ Pit       1   2   3   4   5   6
+          SOUTH  sow --->
+North to sow | legal pits 3 5 6
+North > study
+Exact endgame | North to sow
+Final scores assume best play by both sides.
+Pit 5 *: win by 4 | South 16, North 20
+  N5 S2 N3 S3 N5 S4 N4 S5 N5 S6
+Pit 3: win by 2 | South 17, North 19
+  N3 S2
+Pit 6: loss by 4 | South 20, North 16
+  N6 S2 N5
+* Best for North. S = South, N = North. 1622 distinct positions.
+
+          NORTH  <--- sow
+ Pit       6   5   4   3   2   1
+           4   1   0   2   0   0
+[N 13]  --------------------------  [S 15]
+           0   1   0   0   0   0
+ Pit       1   2   3   4   5   6
+          SOUTH  sow --->
+North to sow | legal pits 3 5 6
+North > preview 5
+Preview: North 5 lands in North 6. South would sow next.
+
+          NORTH  <--- sow
+ Pit       6   5   4   3   2   1
+           4   1   0   2   0   0
+[N 13]  --------------------------  [S 15]
+           0   1   0   0   0   0
+ Pit       1   2   3   4   5   6
+          SOUTH  sow --->
+North to sow | legal pits 3 5 6
+North > 5
+North 5 lands in North 6.
+
+          NORTH  <--- sow
+ Pit       6   5   4   3   2   1
+           5   0   0   2   0   0
+[N 13]  --------------------------  [S 15]
+           0   1   0   0   0   0
+ Pit       1   2   3   4   5   6
+          SOUTH  sow --->
+South to sow | legal pits 2
+South > undo
+Move 20 of 21.
+
+          NORTH  <--- sow
+ Pit       6   5   4   3   2   1
+           4   1   0   2   0   0
+[N 13]  --------------------------  [S 15]
+           0   1   0   0   0   0
+ Pit       1   2   3   4   5   6
+          SOUTH  sow --->
+North to sow | legal pits 3 5 6
+North > quit

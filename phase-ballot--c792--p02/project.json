@@ -1,0 +1,60 @@
+{
+  "project_id": "20261201-c79237b0b4-P02",
+  "batch_id": "20261201-c79237b0b4",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "category": "F",
+  "purpose": "Audio measurement researchers",
+  "core_mechanism": "从有限窗频谱估计非整格单音，并测量邻频干扰",
+  "main_user_action": "Estimate one tone's fractional frequency",
+  "inputs_outputs": "windowed tones → signed error and matched MAE",
+  "project_path": "phase-ballot--c792--p02",
+  "title": "谱峰之格",
+  "status": "研发与独立复验通过",
+  "source_revision": "ee56f2da58a466bff5184a7542e90ec49fb7d453",
+  "readme": "README.md",
+  "reviews": [
+    "_lab/batches/20261201-c79237b0b4/reviews/P02-literature.md",
+    "_lab/batches/20261201-c79237b0b4/reviews/P02-method.md",
+    "_lab/batches/20261201-c79237b0b4/reviews/P02-reproduction.md"
+  ],
+  "claim": "20261201-c79237b0b4/P02/1",
+  "evidence": [
+    "evidence/demo.json",
+    "evidence/figure.py",
+    "evidence/paired-errors.png",
+    "evidence/probe.py",
+    "evidence/registered/result.json",
+    "evidence/registered/summary.csv",
+    "evidence/registered/trials.csv",
+    "evidence/supplement/matched.csv",
+    "evidence/supplement/result.json",
+    "evidence/supplement/sweep-summary.csv",
+    "evidence/supplement/sweep.csv",
+    "evidence/tests-v1.txt",
+    "evidence/tests-v3.txt",
+    "evidence/v0.txt"
+  ],
+  "review": "../_lab/batches/20261201-c79237b0b4/reviews/P02-method.md",
+  "reviewers": [
+    "/root/p04",
+    "/root/p01",
+    "/root/p06"
+  ],
+  "version": "V3",
+  "summary": "从有限窗频谱估计非整格单音，并测量邻频干扰",
+  "demo": "evidence/paired-errors.png",
+  "run": "python3 ballot.py frame unresolved 0 0",
+  "exploratory": true,
+  "demand_evidence": null,
+  "verification": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-q"
+    ]
+  ]
+}

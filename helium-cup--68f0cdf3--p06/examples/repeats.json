@@ -1,0 +1,16 @@
+{
+  "name": "等温回归夹具 / 已知中心值",
+  "fill_first": "sample",
+  "pressure_unit": "kPa",
+  "standard_cm3": 5,
+  "mass_g": 20,
+  "cycles": [
+    {"id":"empty-1","kind":"blank","base":100,"high":130,"equilibrium":120},
+    {"id":"empty-2","kind":"blank","base":99,"high":129,"equilibrium":119},
+    {"id":"std-1","kind":"standard","base":100,"high":125,"equilibrium":115},
+    {"id":"std-2","kind":"standard","base":101,"high":126,"equilibrium":116},
+    {"id":"s-1","kind":"sample","base":100,"high":120.1,"equilibrium":110.1},
+    {"id":"s-2","kind":"sample","base":100,"high":120,"equilibrium":110},
+    {"id":"s-3","kind":"sample","base":100,"high":119.9,"equilibrium":109.9}
+  ]
+}

@@ -15,12 +15,32 @@
   "owner": "/root/p03",
   "claim_sequence": 99,
   "coordination_commit": "53696282a16ee0cac2bb663534ac790f1d99a23b",
-  "status": "in_review",
-  "version": "V1",
+  "status": "reviewed",
+  "version": "V3",
   "exploration": true,
   "demand_evidence": [],
-  "references": [],
-  "review": [],
-  "evidence": [],
-  "v1_commit": "c3a64ad007ba2fd3687d3b9f0d48584cbcee1e40"
+  "references": [
+    "https://www.control.utoronto.ca/~jwsimpson/papers/2017k/",
+    "https://www.cs.cmu.edu/~15859n/RelatedWork/DoyleSnell.pdf",
+    "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.distance_measures.resistance_distance.html"
+  ],
+  "review": "../_lab/batches/20261202-8fd9f3ac07/reviews/P03/science_methods.md",
+  "evidence": [
+    "current-weave--8fd9--p03/evidence/mechanism/predictions.csv",
+    "current-weave--8fd9--p03/evidence/v3-tests.txt"
+  ],
+  "v1_commit": "c3a64ad007ba2fd3687d3b9f0d48584cbcee1e40",
+  "verified_code_commit": "5f9f5a9eb2c15a85fa6fe44e885d68d307e403a1",
+  "run": "python3 -B weave.py measure examples/bridge.json",
+  "demo": "evidence/bridge.json",
+  "reviews": [
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P03/science_methods.md",
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P03/science_repro.md",
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P03/science_sources.md"
+  ],
+  "reviewers": [
+    "/root/science_methods",
+    "/root/science_repro",
+    "/root/science_sources"
+  ]
 }

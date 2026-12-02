@@ -1,0 +1,148 @@
+{
+  "old_rule": "nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 ? 1 : 2);",
+  "new_rule": "nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);",
+  "proof": {
+    "domain": "all nonnegative integers",
+    "tail_start": 2,
+    "tail_period": 100,
+    "enumerated_counts": 102,
+    "edges": [
+      {
+        "old": 0,
+        "new": 0,
+        "least_n": 1
+      },
+      {
+        "old": 1,
+        "new": 1,
+        "least_n": 2
+      },
+      {
+        "old": 1,
+        "new": 2,
+        "least_n": 12
+      },
+      {
+        "old": 2,
+        "new": 2,
+        "least_n": 0
+      }
+    ]
+  },
+  "entries": [
+    {
+      "context": "files",
+      "msgid": "file",
+      "msgid_plural": "files",
+      "candidate_fuzzy": true,
+      "source_slots": {
+        "0": "plik",
+        "1": "pliki",
+        "2": "plików"
+      },
+      "slots": [
+        {
+          "new": 0,
+          "status": "copied",
+          "split_review": false,
+          "candidates": [
+            {
+              "old": 0,
+              "least_n": 1,
+              "text": "plik"
+            }
+          ],
+          "output": "plik"
+        },
+        {
+          "new": 1,
+          "status": "copied",
+          "split_review": true,
+          "candidates": [
+            {
+              "old": 1,
+              "least_n": 2,
+              "text": "pliki"
+            }
+          ],
+          "output": "pliki"
+        },
+        {
+          "new": 2,
+          "status": "conflict",
+          "split_review": true,
+          "candidates": [
+            {
+              "old": 1,
+              "least_n": 12,
+              "text": "pliki"
+            },
+            {
+              "old": 2,
+              "least_n": 0,
+              "text": "plików"
+            }
+          ],
+          "output": ""
+        }
+      ]
+    },
+    {
+      "context": "units",
+      "msgid": "unit",
+      "msgid_plural": "units",
+      "candidate_fuzzy": false,
+      "source_slots": {
+        "0": "szt.",
+        "1": "szt.",
+        "2": "szt."
+      },
+      "slots": [
+        {
+          "new": 0,
+          "status": "copied",
+          "split_review": false,
+          "candidates": [
+            {
+              "old": 0,
+              "least_n": 1,
+              "text": "szt."
+            }
+          ],
+          "output": "szt."
+        },
+        {
+          "new": 1,
+          "status": "copied",
+          "split_review": true,
+          "candidates": [
+            {
+              "old": 1,
+              "least_n": 2,
+              "text": "szt."
+            }
+          ],
+          "output": "szt."
+        },
+        {
+          "new": 2,
+          "status": "copied",
+          "split_review": true,
+          "candidates": [
+            {
+              "old": 1,
+              "least_n": 12,
+              "text": "szt."
+            },
+            {
+              "old": 2,
+              "least_n": 0,
+              "text": "szt."
+            }
+          ],
+          "output": "szt."
+        }
+      ]
+    }
+  ]
+}

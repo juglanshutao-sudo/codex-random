@@ -1,0 +1,7 @@
+checked ablation rows 360
+bits 0 drift seed p95 differences [-3, -2, -2, -3, -2, -2] mean -2.3333333333333335
+bits 4 drift seed p95 differences [-1, -2, -1, -2, -1, -2] mean -1.5
+aggregate Counter({'checks': 2676677, 'negatives': 1972602, 'true_positives': 360547, 'false_positives': 343528}) FPR 0.1483198266073148
+bits 10 drift seed p95 differences [0, -1, 0, 0, 0, -1] mean -0.3333333333333333
+aggregate Counter({'checks': 2676677, 'negatives': 2294390, 'true_positives': 360547, 'false_positives': 21740}) FPR 0.009386347053058334
+independently predicted exact probe and visible result for GETs 15376 in 16 histories with tombstones at bits=1,4,10,32

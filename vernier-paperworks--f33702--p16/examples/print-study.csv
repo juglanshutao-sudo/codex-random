@@ -1,0 +1,17 @@
+direction,gauges,main_measured_mm,slider_measured_mm,gauge_error_mm,lower_physical_mm,upper_physical_mm,feasible
+direct,shared scale,50,,0,73/4,73/4,True
+direct,shared scale,49,,0,447/25,1789/100,True
+direct,shared scale,51,,0,,,False
+direct,shared scale,50,,0.1,18213/1000,73/4,True
+direct,separate scales,50,49.5,0,,,False
+direct,separate scales,50,50.5,0,3587/200,899/50,True
+direct,separate scales,50,50.5,0.1,4443/250,4531/250,True
+direct,separate scales,50,50,0.1,18087/1000,18277/1000,True
+retrograde,shared scale,50,,0,73/4,73/4,True
+retrograde,shared scale,49,,0,447/25,1789/100,True
+retrograde,shared scale,51,,0,,,False
+retrograde,shared scale,50,,0.1,18213/1000,73/4,True
+retrograde,separate scales,50,49.5,0,3573/200,448/25,True
+retrograde,separate scales,50,50.5,0,,,False
+retrograde,separate scales,50,50.5,0.1,,,False
+retrograde,separate scales,50,50,0.1,18133/1000,457/25,True

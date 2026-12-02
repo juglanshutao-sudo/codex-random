@@ -1,0 +1,21 @@
+UNSAT: 3 core(s), complete (exhausted).
+core-001.json: clauses 6, 7
+core-002.json: clauses 1, 2, 3
+core-003.json: clauses 1, 4, 5
+Manifest: complete/manifest.json
+Examined 128 of 128 candidate subsets.
+Verified UNSAT: 2 core clauses, 2 deletion witnesses, 2 assignments exhausted.
+Verified UNSAT: 3 core clauses, 3 deletion witnesses, 4 assignments exhausted.
+Verified UNSAT: 3 core clauses, 3 deletion witnesses, 4 assignments exhausted.
+UNSAT: 1 core(s), partial (additional-core-found).
+core-001.json: clauses 6, 7
+Manifest: one/manifest.json
+Examined 30 of 128 candidate subsets.
+Verified UNSAT: 2 core clauses, 2 deletion witnesses, 2 assignments exhausted.
+UNSAT: 0 core(s), partial (subset-budget).
+Manifest: prefix/manifest.json
+Examined 1 of 128 candidate subsets.
+After removing source clause 1:
+UNSAT: 1 core(s), complete (exhausted).
+core-001.json: clauses 5, 6
+Manifest: amended-result/manifest.json

@@ -1,0 +1,31 @@
++ python3 --version
+Python 3.12.14
++ python3 evidence/v0.py
+copies 0 top [('1/7', 'another'), ('6/49', 'an other')]
+copies 5 top [('56/289', 'an other'), ('1/17', 'another')]
++ PYTHONDONTWRITEBYTECODE=1
++ python3 -m unittest discover -s tests -v
+test_cli (test_reed.LatticeTests.test_cli) ... ok
+test_corrections_are_replayable_and_idempotent (test_reed.LatticeTests.test_corrections_are_replayable_and_idempotent) ... ok
+test_every_cut_oracle (test_reed.LatticeTests.test_every_cut_oracle) ... ok
+test_invalid_inputs (test_reed.LatticeTests.test_invalid_inputs) ... ok
+test_metrics_by_hand (test_reed.LatticeTests.test_metrics_by_hand) ... ok
+test_unknown_and_unicode (test_reed.LatticeTests.test_unknown_and_unicode) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.191s
+
+OK
++ python3 reed.py train data/train.txt --out evidence/alice.model.json
+evidence/alice.model.json  22577 base observations  0 corrections
++ python3 reed.py evaluate evidence/alice.model.json data/heldout.txt -k 3
++ python3 -c 'import json,sys; d=json.load(sys.stdin); print({k:v for k,v in d.items() if k!="errors"})'
+{'gold_in_top_k': 169, 'gold_tokens': 4029, 'heldout_sha256': '3ff8682cecc0a0259ba9de7f8089826b9fb805f49120d8af6cf66394eca3f615', 'k': 3, 'lines': 387, 'metrics': {'longest_match': {'boundary_f1': 0.803242100317162, 'exact': 116, 'exact_rate': 0.2997416020671835, 'fn': 223, 'fp': 1452, 'precision': 0.7019092588790803, 'recall': 0.9387699066447007, 'tp': 3419}, 'unigram': {'boundary_f1': 0.862953995157385, 'exact': 159, 'exact_rate': 0.4108527131782946, 'fn': 78, 'fp': 1054, 'precision': 0.7717626678215678, 'recall': 0.9785831960461285, 'tp': 3564}}, 'oov_tokens': 328}
++ python3 reed.py correct evidence/workshop.model.json sealamp 'sea lamp' --id field-001 --out evidence/corrected.model.json
+evidence/corrected.model.json  1 corrections
++ python3 reed.py train data/workshop.txt --replay-from evidence/corrected.model.json --out evidence/replayed.model.json
+evidence/replayed.model.json  14 base observations  1 corrections
++ cmp evidence/corrected.model.json evidence/replayed.model.json
++ sha256sum evidence/corrected.model.json evidence/replayed.model.json
+270ff062e2f0074d6395bb95ca89e6e571a07b4cd956c784af471b85f2311a1d  evidence/corrected.model.json
+270ff062e2f0074d6395bb95ca89e6e571a07b4cd956c784af471b85f2311a1d  evidence/replayed.model.json

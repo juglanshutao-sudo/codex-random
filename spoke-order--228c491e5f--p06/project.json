@@ -1,0 +1,39 @@
+{
+  "project_id": "20261201-228c491e5f-P06",
+  "batch_id": "20261201-228c491e5f",
+  "slot": "P06",
+  "name": "编轮备料单 · Spoke Order",
+  "title": "编轮备料单",
+  "category": "C",
+  "owner": "20261201-228c491e5f/P06-lead",
+  "owner_agent": "/root/p06",
+  "project_path": "spoke-order--228c491e5f--p06",
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "exploratory": false,
+  "demand_driven": true,
+  "purpose": "自行车轮组技师计算左右备料",
+  "main_user_action": "导入双侧量测和供货目录，复核公差跨界，签认 SKU，出具采购单并比较换圈方案。",
+  "core_mechanism": "用实测ERD、法兰几何、交叉数与量测公差求两侧可购规格",
+  "keywords": [
+    "wheelbuilding",
+    "spokes",
+    "uncertainty",
+    "procurement"
+  ],
+  "entry": "spoke_order.py",
+  "run": "python spoke_order.py plan examples/rear.json examples/stock.csv",
+  "demo": "evidence/remeasure.txt",
+  "evidence": [
+    "evidence/stages.md",
+    "evidence/order.csv",
+    "evidence/v1-tests.txt",
+    "evidence/son-observed.json"
+  ],
+  "research_validated": true,
+  "review": "reviews/README.md",
+  "verified_revision": "cc169114d4ea4b511be1dc1209c78b07372c94ad",
+  "independent_reviewers": [
+    "/root/ordinary"
+  ]
+}

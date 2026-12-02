@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33f78d6c-P07",
+  "batch_id": "20261201-33f78d6c",
+  "slot": "P07",
+  "name": "Spine Walk",
+  "category": "C",
+  "project_path": "spine-walk--33f78d6c--p07",
+  "summary": "电子书编辑检查读者能否从目录到达书内章节。在 EPUB 容器、包清单、spine 与导航内部目标间解析有向引用。",
+  "purpose": "电子书编辑检查读者能否从目录到达书内章节",
+  "core_mechanism": "在 EPUB 容器、包清单、spine 与导航内部目标间解析有向引用",
+  "inputs_outputs": "EPUB→带章节位置的诊断、机器报告",
+  "conditions": "Python",
+  "owner": "/root/p07",
+  "research": false,
+  "keywords": [
+    "需求",
+    "C",
+    "spine-walk"
+  ],
+  "status": "研发通过",
+  "version": "V3",
+  "verified_code_commit": "a92f677152004b125a44805e28eaf96197947233",
+  "source": "README.md",
+  "review": "reviews/README.md",
+  "evidence": "evidence/v3-grouped-entry.txt",
+  "demo": "examples/childrens-literature.epub",
+  "reviewers": [
+    "/root/systems_review"
+  ],
+  "run": "python spine_walk.py examples/childrens-literature.epub --entry 5",
+  "references": [
+    "https://github.com/abuseofnotation/category-theory-illustrated/issues/62",
+    "https://github.com/daisy/epub-accessibility-tests/issues/121",
+    "https://www.w3.org/TR/epub-33/",
+    "https://www.w3.org/publishing/epubcheck/docs/messages/",
+    "https://manual.calibre-ebook.com/edit.html#editing-the-table-of-contents"
+  ],
+  "demand_evidence": "README.md",
+  "code_sha256": {
+    "examples/editor_roundtrip.py": "8153004ee0a013a05b0dbe002d1b7b36bf8a025595c253cd901ebf630f48d6e3",
+    "spine_walk.py": "0f711bf76484f60a932cd589495e09641e7435e7b803722f48e8a3a90f178d20",
+    "tests/test_audit.py": "c710cd769386fce1c2c65d9deab6b61af662d8f246804c31de3127ad5621f79a"
+  }
+}

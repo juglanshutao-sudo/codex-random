@@ -1,0 +1,36 @@
+SNAPSHOT REPLAY
+Initial invariant   x=1, y=1 → sum 2, required ≥ 1 (holds)
+  1  A          begin at snapshot v0
+  2  B          begin at snapshot v0
+  3  A          read y=1 from v0 by initial store into r
+  4  B          read x=1 from v0 by initial store into r
+  5  A          buffer x=1
+  6  B          buffer y=1
+  7  A          commit v1 with x=1 | x=1, y=1 → sum 2, required ≥ 1 (holds)
+  8  B          commit v2 with y=1 | x=1, y=1 → sum 2, required ≥ 1 (holds)
+
+COMMITTED VERSIONS
+x: 1@v0(initial store) → 1@v1(A)
+y: 1@v0(initial store) → 1@v2(B)
+
+VERSION ORDER
+0/2 serial orders preserve the observed source writers and per-key version order.
+A cycle of required precedences:
+  A → B on y: read v0 at step 3, next version v2 committed at step 8
+  B → A on x: read v0 at step 4, next version v1 committed at step 7
+
+SERIAL REPLAYS OF COMMITTED PROGRAMS
+A → B: x=1, y=1 | final invariant True | match True
+  initial   x=1, y=1 → sum 2, required ≥ 1 (holds)
+  A: read y=1, write x=1
+    commit v1 (step 4) with x=1 | x=1, y=1 → sum 2, required ≥ 1 (holds)
+  B: read x=1, write y=1
+    commit v2 (step 8) with y=1 | x=1, y=1 → sum 2, required ≥ 1 (holds)
+B → A: x=1, y=1 | final invariant True | match True
+  initial   x=1, y=1 → sum 2, required ≥ 1 (holds)
+  B: read x=1, write y=1
+    commit v1 (step 4) with y=1 | x=1, y=1 → sum 2, required ≥ 1 (holds)
+  A: read y=1, write x=1
+    commit v2 (step 8) with x=1 | x=1, y=1 → sum 2, required ≥ 1 (holds)
+
+2/2 orders match committed read values, write decisions and final cells.

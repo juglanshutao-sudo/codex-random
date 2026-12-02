@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P05",
+  "slot": "P05",
+  "title": "多趟测井拼接 · Pass Splice",
+  "category": "C",
+  "path": "pass-splice--f032a235--p05",
+  "purpose": "地学资料整理员合并多趟井曲线",
+  "core_mechanism": "按深度轴、显式单位、曲线出现次序和来源解决重叠及缺失",
+  "inputs_outputs": "LAS 2.0 文件 → 深度表、逐值来源和冲突报告",
+  "status": "已通过独立终验",
+  "version": "V3",
+  "verified_code_versions": {
+    "V1": "92e8bae6765e86d8dce21c9e81e5ee556aa8fc73",
+    "V2": "1b25de68f182d8f081133ba4b61dff189b96c3a2",
+    "V3": "a8a2818e555a64e7f9bbfaf3ef24a2619b8464ec"
+  },
+  "owner": "/root/p05",
+  "review": "reviews/README.md",
+  "run": "python3 splice.py merge examples/forge/plan.json result",
+  "demo": "evidence/full-run.json",
+  "research": false
+}

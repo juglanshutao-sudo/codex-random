@@ -1,0 +1,45 @@
+P11 2f17d6db3852e349772438cf938545712cd26be5:sprite-quilt--a93e6c--p11
+$ python3 -B tests/acceptance.py
+{
+  "moth": {
+    "source_grid_pixels": 12288,
+    "atlas_pixels": 1846,
+    "area_reduction_percent": 84.98,
+    "duration_ms": 858,
+    "atlas_json_bytes": 2033,
+    "atlas_png_bytes": 921,
+    "frames": 8,
+    "tiles": 3,
+    "ffprobe_start_ms": [
+      0,
+      187,
+      280,
+      347,
+      428,
+      540,
+      683,
+      754
+    ]
+  },
+  "adversarial": {
+    "input_frames": 5,
+    "unique_tiles": 2,
+    "revised_unique_tiles": 3,
+    "exact_delays": [
+      41,
+      62,
+      89,
+      13,
+      65535
+    ],
+    "hidden_rgb_roundtrip": true,
+    "corrupt_offset_rejected": true,
+    "edit_ms": 107
+  },
+  "all_empty": "one-frame APNG, 1 ms, 1 × 1 empty atlas"
+}
+$ python3 -B tests/render_edges.py
+1001 ms exact fcTL and public check passed; all 16 clamped texels matched.
+50:50 edge/gutter blend at top-left: default alpha 127.5; extruded alpha 255.
+Atlas dimensions, tile rectangles, logical RGBA and preview bytes match between modes.
+P11 passed

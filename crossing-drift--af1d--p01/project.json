@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-af1d1e5384",
+  "project_id": "20261201-af1d1e5384-P01",
+  "title": "Crossing Drift",
+  "category": "F",
+  "core_mechanism": "Compare linear and cubic Hermite event localization on analytic versus Verlet endpoints across phases, with exact crossing clock",
+  "purpose": "Locate oscillator threshold crossings",
+  "inputs_outputs": "phase, solver, step → event-time errors and counterexamples",
+  "owner_task": "/root/p01",
+  "project_path": "crossing-drift--af1d--p01",
+  "status": "独立评审及改进中",
+  "version": "V1",
+  "research": true,
+  "evidence_commit": "60cd1f1686d97d77c675308ef4e1ad8d8c971f59",
+  "demo": "README.md",
+  "run": "README.md",
+  "review": "../_lab/batches/20261201-af1d1e5384/reviews/P01-method.md"
+}

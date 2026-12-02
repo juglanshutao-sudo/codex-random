@@ -1,0 +1,26 @@
+{
+  "batch_id": "20261201-68f0cdf3",
+  "slot": "P01",
+  "project_id": "20261201-68f0cdf3-P01",
+  "project_path": "splay-migration--68f0cdf3--p01",
+  "title": "旋树迁徙",
+  "category": "G",
+  "owner": "/root/p01",
+  "purpose": "研究时间局部性怎样改变自调整搜索树代价",
+  "core_mechanism": "自底向上 splay 的 zig/zig-zig/zig-zag 旋转，对照固定平衡树，分报比较次数与旋转成本",
+  "inputs_outputs": "键序列与局部次序 → 每步成本、树不变量、排序效应实验",
+  "exploratory": true,
+  "version": "V3",
+  "status": "深化版本待复验",
+  "release_ready": false,
+  "verified_commit": null,
+  "code_commits": {
+    "V1": "d60aa07d0f502ddff2f9eb50497c33bf5dc8bb27",
+    "final": "947b80502a154dc154debc3a09097f30351fe3ee"
+  },
+  "demo": "evidence/threshold.json",
+  "run": "python3 price_frontier.py 4 4 4 --price 5/3",
+  "verified_result": "三键各查四次的 34,650 种次序中，单旋价格 5/3 时仅 10 种打平。",
+  "demand_evidence": null,
+  "review": "REVIEW.md"
+}

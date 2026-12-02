@@ -1,0 +1,137 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.0,
+          0.0
+        ]
+      },
+      "properties": {
+        "relation_id": 92,
+        "code": "open_endpoint",
+        "role": "outer",
+        "node_id": 1,
+        "way_ids": [
+          10
+        ],
+        "other_role_way_ids": [
+          13
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.0,
+          10.0
+        ]
+      },
+      "properties": {
+        "relation_id": 92,
+        "code": "open_endpoint",
+        "role": "outer",
+        "node_id": 3,
+        "way_ids": [
+          10
+        ],
+        "other_role_way_ids": [
+          13
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.0,
+          0.0
+        ]
+      },
+      "properties": {
+        "relation_id": 92,
+        "code": "open_endpoint",
+        "role": "inner",
+        "node_id": 1,
+        "way_ids": [
+          13
+        ],
+        "other_role_way_ids": [
+          10
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.0,
+          10.0
+        ]
+      },
+      "properties": {
+        "relation_id": 92,
+        "code": "open_endpoint",
+        "role": "inner",
+        "node_id": 3,
+        "way_ids": [
+          13
+        ],
+        "other_role_way_ids": [
+          10
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.0,
+          0.0
+        ]
+      },
+      "properties": {
+        "relation_id": 93,
+        "code": "open_endpoint",
+        "role": "outer",
+        "node_id": 1,
+        "way_ids": [
+          10
+        ],
+        "coincident_node_ids": [
+          21
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.0,
+          0.0
+        ]
+      },
+      "properties": {
+        "relation_id": 93,
+        "code": "open_endpoint",
+        "role": "outer",
+        "node_id": 21,
+        "way_ids": [
+          26
+        ],
+        "coincident_node_ids": [
+          1
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+# Barograph · 节奏裁谱
+
+为打击乐排练和节奏课堂制作可裁切的小节卡。一行文字写一个小节，一到三个声部可以在同一个小节里对奏。Barograph 按音符密度和实际纸宽换行，共同起拍在各声部垂直对齐。沿虚线裁开后，小节号可用来恢复顺序。
+
+[打开 A4 印刷样张](examples/relay.pdf) · [查看可缩放 SVG](examples/relay.svg) · [编辑原创谱源](examples/relay.rhythm)
+
+![《Hand to Hand》双声部节奏卡的 A4 样张](evidence/relay-v1.png)
+
+## 第一次出谱
+
+需要 Python 3.10 或更高版本，无须安装第三方包。下面的命令在本项目目录运行。
+
+```sh
+cp examples/relay.rhythm practice.rhythm
+python3 barograph.py practice.rhythm practice.svg
+```
+
+用文本编辑器打开 `practice.rhythm`，将第一小节的 `4 4 8 8 4` 改为 `8 8 4 8 8 4`，保存并重跑同一命令。新增的两个八分音符替代原来的第一个四分音符，第二声部仍从第一拍开始。SVG 可在浏览器或矢量编辑器打开。PDF 样张适合直接交给打印机。
+
+```sh
+python3 barograph.py practice.rhythm practice.html --paper letter --margin 28
+python3 barograph.py practice.rhythm page-2.svg --paper letter --margin 28 --page 2
+```
+
+HTML 把整册 SVG 嵌入单个离线文件。用浏览器打印或另存 PDF，选择相同纸型、实际大小或 100%、无边距、关闭页眉页脚。用尺核对页底两端刻线的距离为 30 mm。单个 SVG 一次只包含一页，多页乐谱须指定页号。默认 A4、四边 16 mm，可选 Letter 及 8 至 35 mm 页边距。输入有误时命令报告行号、小节和声部，保留上一次成功的输出。
+
+## 谱源
+
+```text
+title: Two hands
+voices: Clap | Tap
+meter: 6/8
+tempo: 80
+
+8 8 8 4. | r4. 8 8 8
+4. 4. | 8 8 8 8 8 8
+```
+
+- `title`、`voices`、`meter` 必填。可另写 `subtitle` 和 `tempo`。速度数字一律表示每分钟四分音符数。以 `#` 开始的整行是注释。
+- 每行写各声部的一小节，用 `|` 分隔声部。每个声部使用空格分隔时值，每小节总时值必须与拍号完全一致。
+- `1 2 4 8 16` 分别为全、二分、四分、八分、十六分音符。前缀 `r` 表示休止，后缀 `.` 增加原时值的一半，例如 `r8.`。
+- 允许 1 至 16 个单位拍，拍号分母为 2、4、8 或 16。6/8、9/8、12/8、15/8 以三个八分音符为一组连梁，其他拍号按分母拍分组。音高、跨小节连音、连音组和中途换拍未收录于当前语法。
+
+## 排版与验证
+
+程序将声部时间合并为整数时间点。每个时间列有最小净空和按时值平方根变化的理想间距。动态规划在所有可容纳的整小节边界间选择总代价最低的路径，压缩比同等比例的拉伸代价高，末行允许留白。每张卡依其节奏获得可变宽度，内部各列按剩余弹性分配实际距离。SVG 坐标与毫米一一对应。
+
+```sh
+python3 -B -m unittest discover -s tests -v
+python3 -B tests/probe.py
+python3 -B tests/workflow.py
+```
+
+八小节穷举、失败恢复、逐页导出和实测 PDF 页面框的详情见[阶段记录](docs/iterations.md)。使用情境与三项对照见[设计依据](docs/design.md)。纸张验证覆盖数字页面框与渲染图。实际打印机的缩放须用页底校准线确认。
+
+## 来源与许可
+
+本目录的 Python、节奏语法、记谱图形及《Hand to Hand》均为本项目原创，使用 [MIT 许可证](LICENSE)。运行时仅依赖 Python 标准库。可编辑 SVG 使用系统衬线、无衬线和等宽字体；示例 PDF 由 Inkscape 渲染为路径，预览图由 Poppler 输出。没有随项目分发字体文件、第三方曲谱或教学卡。

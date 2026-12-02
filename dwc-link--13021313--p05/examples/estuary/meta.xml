@@ -1,0 +1,12 @@
+<archive xmlns="http://rs.tdwg.org/dwc/text/">
+  <core rowType="http://rs.tdwg.org/dwc/terms/Event" ignoreHeaderLines="1">
+    <files><location>events.csv</location></files><id index="1"/>
+    <field index="0" term="http://rs.tdwg.org/dwc/terms/locality"/>
+    <field index="1" term="http://rs.tdwg.org/dwc/terms/eventID"/>
+  </core>
+  <extension rowType="http://rs.tdwg.org/dwc/terms/Occurrence" fieldsTerminatedBy=";" encoding="ISO-8859-1" ignoreHeaderLines="1">
+    <files><location>specimens.csv</location></files><coreid index="2"/>
+    <field index="1" term="http://rs.tdwg.org/dwc/terms/occurrenceRemarks"/>
+    <field term="http://rs.tdwg.org/dwc/terms/basisOfRecord" default="HumanObservation"/>
+  </extension>
+</archive>

@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='utf-8'?>
+<osm version="0.6" generator="Turn Relation Book project_sample" attribution="https://www.openstreetmap.org/copyright" license="https://opendatacommons.org/licenses/odbl/1-0/">
+  <node id="270186" visible="true" version="6" timestamp="2010-07-26T15:05:48Z" lat="51.2397636" lon="-0.5714503" />
+  <node id="29529926" visible="true" version="4" timestamp="2013-10-24T15:10:17Z" lat="51.2395887" lon="-0.5714293" />
+  <node id="29529942" visible="true" version="2" timestamp="2013-10-24T15:10:17Z" lat="51.2398053" lon="-0.5708338" />
+  <node id="314899770" visible="true" version="3" timestamp="2013-10-24T15:10:18Z" lat="51.2397349" lon="-0.5727630" />
+  <node id="516650356" visible="true" version="4" timestamp="2010-07-26T15:05:49Z" lat="51.2399296" lon="-0.5714665">
+    <tag k="highway" v="traffic_signals" />
+  </node>
+  <node id="834033978" visible="true" version="3" timestamp="2022-11-27T19:25:40Z" lat="51.2396241" lon="-0.5714308">
+    <tag k="highway" v="traffic_signals" />
+  </node>
+  <node id="834033988" visible="true" version="2" timestamp="2022-11-27T19:25:40Z" lat="51.2401076" lon="-0.5714344" />
+  <node id="834034007" visible="true" version="3" timestamp="2025-11-30T22:01:18Z" lat="51.2397564" lon="-0.5716630">
+    <tag k="highway" v="traffic_signals" />
+  </node>
+  <node id="834034009" visible="true" version="3" timestamp="2025-11-30T22:01:18Z" lat="51.2397776" lon="-0.5712204">
+    <tag k="highway" v="traffic_signals" />
+  </node>
+  <node id="2507320642" visible="true" version="1" timestamp="2013-10-24T15:10:16Z" lat="51.2397491" lon="-0.5721595" />
+  <node id="10222020523" visible="true" version="1" timestamp="2022-11-27T19:25:40Z" lat="51.2401960" lon="-0.5714165" />
+  <node id="10222020524" visible="true" version="1" timestamp="2022-11-27T19:25:40Z" lat="51.2397258" lon="-0.5730271" />
+  <node id="13343390600" visible="true" version="1" timestamp="2025-11-30T22:01:18Z" lat="51.2396666" lon="-0.5714367">
+    <tag k="crossing" v="traffic_signals" />
+    <tag k="highway" v="crossing" />
+  </node>
+  <way id="4418767" visible="true" version="23" timestamp="2023-10-15T17:05:28Z">
+    <nd ref="10222020524" />
+    <nd ref="314899770" />
+    <nd ref="2507320642" />
+    <nd ref="834034007" />
+    <nd ref="270186" />
+    <tag k="highway" v="primary" />
+    <tag k="lanes" v="3" />
+    <tag k="lanes:backward" v="1" />
+    <tag k="lanes:forward" v="2" />
+    <tag k="lit" v="yes" />
+    <tag k="maxspeed" v="30 mph" />
+    <tag k="name" v="York Road" />
+    <tag k="ref" v="A246" />
+    <tag k="surface" v="asphalt" />
+  </way>
+  <way id="4641665" visible="true" version="9" timestamp="2025-11-30T22:01:18Z">
+    <nd ref="270186" />
+    <nd ref="13343390600" />
+    <nd ref="834033978" />
+    <nd ref="29529926" />
+    <tag k="highway" v="primary" />
+    <tag k="lanes" v="2" />
+    <tag k="maxspeed" v="30 mph" />
+    <tag k="name" v="Stoke Road" />
+    <tag k="oneway" v="no" />
+    <tag k="ref" v="A320" />
+    <tag k="surface" v="asphalt" />
+  </way>
+  <way id="69730877" visible="true" version="6" timestamp="2023-10-15T17:04:54Z">
+    <nd ref="270186" />
+    <nd ref="834034009" />
+    <nd ref="29529942" />
+    <tag k="highway" v="primary" />
+    <tag k="lanes" v="4" />
+    <tag k="lanes:backward" v="2" />
+    <tag k="lanes:forward" v="2" />
+    <tag k="lit" v="yes" />
+    <tag k="maxspeed" v="30 mph" />
+    <tag k="name" v="York Road" />
+    <tag k="ref" v="A246" />
+    <tag k="surface" v="asphalt" />
+    <tag k="turn:lanes:forward" v="|merge_to_left" />
+  </way>
+  <way id="1117650619" visible="true" version="1" timestamp="2022-11-27T19:25:40Z">
+    <nd ref="270186" />
+    <nd ref="516650356" />
+    <nd ref="834033988" />
+    <nd ref="10222020523" />
+    <tag k="cycleway:both" v="no" />
+    <tag k="highway" v="primary" />
+    <tag k="lanes" v="3" />
+    <tag k="lanes:backward" v="2" />
+    <tag k="lanes:forward" v="1" />
+    <tag k="maxspeed" v="30 mph" />
+    <tag k="name" v="Stoke Road" />
+    <tag k="oneway" v="no" />
+    <tag k="ref" v="A320" />
+    <tag k="surface" v="asphalt" />
+  </way>
+  <relation id="113421" visible="true" version="3" timestamp="2010-07-26T15:08:28Z">
+    <member type="node" ref="270186" role="via" />
+    <member type="way" ref="4418767" role="from" />
+    <member type="way" ref="4641665" role="to" />
+    <tag k="restriction" v="no_right_turn" />
+    <tag k="type" v="restriction" />
+  </relation>
+  <relation id="417986" visible="true" version="3" timestamp="2010-07-27T13:56:16Z">
+    <member type="way" ref="4641665" role="from" />
+    <member type="node" ref="270186" role="via" />
+    <member type="way" ref="69730877" role="to" />
+    <tag k="restriction" v="no_right_turn" />
+    <tag k="type" v="restriction" />
+  </relation>
+</osm>

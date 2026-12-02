@@ -1,0 +1,56 @@
+{
+  "batch_id": "20261201-a77c75db",
+  "project_id": "20261201-a77c75db-P14",
+  "slot": "P14",
+  "title": "改算纸",
+  "category": "G",
+  "owner": "/root/p14",
+  "claim_sequence": 574,
+  "project_path": "projects/branch-sheet--a77c75db--p14",
+  "purpose": "表格引擎学习者切换条件分支后观察实际重算范围",
+  "core_mechanism": "解析含 IF 的单元格表达式，记录实际读取边，增量失效后重连依赖并检测选中分支的环",
+  "inputs_outputs": "表格/编辑→值、重算足迹、动态依赖图与环见证",
+  "schema_version": "1.0",
+  "name": "改算纸",
+  "coordination_commit": "13ce8dd7f113e12b36bb5dc7ae630baf314104aa",
+  "status": "已完成",
+  "version": "V3",
+  "exploration": false,
+  "demand_evidence": [
+    {
+      "url": "https://github.com/handsontable/hyperformula/issues/336",
+      "use": "HyperFormula #336 的使用者在未进入的 IF 分支中放入自引用，却观察到环错误。项目让选择、闭环、撤边和恢复可以逐步重放。",
+      "checked": "2026-12-01 UTC"
+    }
+  ],
+  "references": [
+    "https://learn.microsoft.com/en-us/office/client-developer/excel/excel-recalculation",
+    "https://handsontable.com/docs/hyperformula/guide/dependency-graph.html",
+    "https://matthewhammer.org/adapton/"
+  ],
+  "reviews": [
+    {
+      "role": "独立功能与交付审查",
+      "reviewer": "/root/systems_review",
+      "report": "reviews/functional.md",
+      "commits": [
+        "c3973ec50962205b376071b85d203577923f3ab5",
+        "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9"
+      ]
+    }
+  ],
+  "evidence": [
+    "examples/switch.json",
+    "evidence/differential.json",
+    "evidence/footprint.json",
+    "evidence/demo.txt"
+  ],
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9",
+  "verified_tree": "109b4acbab654cdd484198e8ecf8f1c1d67fef95",
+  "counts_toward_demand_quota": true,
+  "review": "reviews/README.md",
+  "demo": "evidence/demo.txt",
+  "run": "python3 sheet.py examples/switch.json",
+  "verified_result": "IF 只跟踪实际读取的引用，切换后精确重算。64 个种子的 4,864 份增量／全量快照零差异；1,202 格样表中修改非活动报价只重算 1 格。",
+  "limitations": "面向单线程、单表、数值教学，计算遵循有限双精度。没有 XLSX、范围引用、跨表、日期、文本或循环迭代求解。"
+}

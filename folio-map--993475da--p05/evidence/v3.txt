@@ -1,0 +1,29 @@
+test_all_styles (test_folio.LabelTests.test_all_styles) ... ok
+test_cli_export_reopen (test_folio.LabelTests.test_cli_export_reopen) ... ok
+test_encrypted_and_signed (test_folio.LabelTests.test_encrypted_and_signed) ... ok
+test_failures_preserve_destination (test_folio.LabelTests.test_failures_preserve_destination) ... ok
+test_invalid (test_folio.LabelTests.test_invalid) ... ok
+test_revision_chain (test_folio.LabelTests.test_revision_chain) ... ok
+test_roman_limit_interior_and_control (test_folio.LabelTests.test_roman_limit_interior_and_control) ... ok
+test_roundtrip (test_folio.LabelTests.test_roundtrip) ... ok
+test_sequence_and_duplicate_matches (test_folio.LabelTests.test_sequence_and_duplicate_matches) ... ok
+test_tree (test_folio.LabelTests.test_tree) ... ok
+test_all_styles_against_page_lookup (test_reverse.ReverseLookupTests.test_all_styles_against_page_lookup) ... ok
+test_large_literal_and_multiple_adjacent_styles (test_reverse.ReverseLookupTests.test_large_literal_and_multiple_adjacent_styles) ... ok
+test_roman_bound_against_exhaustive (test_reverse.ReverseLookupTests.test_roman_bound_against_exhaustive) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.634s
+
+OK
+Poppler labels: ['Cover', 'i', 'ii', '1', '2', '3', 'Plate', 'Plate', 'App-Z', 'App-AA', 'App-BB', '1']
+Poppler 72dpi PPM page pairs identical: 12
+SHA256 of joined page hashes: 3ee90cc11ead34bb42fdfbdf2deb2eeef4cc1db508b62006193af00cdec52bf5
+pages=1000 rules=4 queries=4 exhaustive_ms=2.527 inverse_median_ms=0.010 identical=True
+pages=100000 rules=4 queries=4 exhaustive_ms=187.079 inverse_median_ms=0.006 identical=True
+pages=500000 rules=4 queries=4 exhaustive_ms=949.464 inverse_median_ms=0.008 identical=True
+68e4ee84b9af79e2757419d951a30217525a1a238aee0145dd32cf9bd5eca385  folio.py
+1215bb9bc62eacc2b943276ca8c5d10ba91028d229c0e653b3566b647d22c0b8  labels.py
+0c854568ab83edaa87989b42ef70dafd748c2e5a19944a6712ca984e9428277e  pdfio.py
+a165fabb117be231efcbcf0445dc04784045466fa4a3d4a827ef4131b3707ba6  examples/north-inlet-labelled.pdf
+7f5986ad583af97584044312c811976e50cc24c7c374a39a61d9467e2eb525cf  examples/north-inlet.pdf

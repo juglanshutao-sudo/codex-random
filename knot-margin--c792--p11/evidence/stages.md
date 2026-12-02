@@ -1,0 +1,14 @@
+# Iteration record
+
+| Stage | Goal, change and check | Residual |
+|---|---|---|
+| V0 | Tested the highest-risk corner projection on two adjacent cells. A direct chord misses the corner by 3.536 mm. Routing via the shared face gives two aligned 5 mm legs. Executable and raw output are in `v0_corner.py` and `v0.txt`. | One local fixture did not establish full-ring connectivity. |
+| V1 | Built the cylindrical grid, dedicated gate wall, tree carving, solved-path overlay, physical SVG export and botanical plate. Generated two differently sized print editions, then checked tree invariants, actual vector intersections, winding number, real gate gaps, layer registration and invalid CLI inputs. Inkscape produced a one-page A5 PDF of 419.528 × 595.276 pt. The independent 254 DPI two-mask check found zero overlapping wall/answer pixels in both samples. | The two exports are digital proofs. Actual printer scaling, stock and pencil behavior require a paper test. V1 was handed to the independent reviewer. |
+| V2 | Independent reviewer /root reproduced truncation of an edited puzzle before a failed answer write. Reproduced the failure in `v2-before.txt`, then added staging on the destination filesystem, protected existing folders, and published each complete edition by a single rename. Six test groups passed in `tests-v2.txt`. | New output names are required for new editions. |
+| V3 | Added a versioned editable recipe, repeatable reopening with selected parameter overrides, and a separate page for physical scale calibration. Included recipes for both layouts. Eight test groups verify exact byte replay, changed-seed variation, invalid recipes, simulated mid-write failure and two simultaneous exporters. Raster tests measure all 21 calibration ticks per axis, with the 20 mm span equal to exactly 200 px. | Printed ruler accuracy depends on the printer and its settings. |
+
+Opened and visually inspected `folio.png`, `a5-answer.png` and `card-answer.png`. The A5 proof shows a continuous rust route turning through all four corners. The landscape proof has the outer marker and inner opening along the left edge. Both have space between the route and nearby walls. An early folio rendering showed small stem disconnections. The revised specimen joins the branch to defined twig anchors. The border line, gates and central type remain legible in the 740 px proof.
+
+Opened the landscape calibration render. Both perpendicular scales and the center-to-center instruction are visible, with consistent ticks and no clipping.
+
+Historical V1 and V2 source identities appear in `v1.sha256` and `v2.sha256`. The three proof paths are stable across these revisions. Run `sha256sum -c evidence/v3.sha256` from the project root to verify the current code, fixtures and specimens. The batch-level reviewer maintains independent findings and retest results.

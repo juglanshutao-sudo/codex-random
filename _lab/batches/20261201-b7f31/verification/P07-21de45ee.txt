@@ -1,0 +1,18 @@
+P07 source commit a78be0b6f807ffa3dd28c44e123a2bdb95843d57 tree 21de45eeeddd6cd940094b474d3a57fd8dfc8eb5
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14
+$ python3 -B -m unittest -v
+test_broken_input (test_cli.CliTests.test_broken_input) ... ok
+test_check_exit_and_json (test_cli.CliTests.test_check_exit_and_json) ... ok
+test_demo (test_cli.CliTests.test_demo) ... ok
+test_namespaced_and_malformed_items (test_cli.CliTests.test_namespaced_and_malformed_items) ... ok
+test_cases (test_identity.IdentityTests.test_cases) ... ok
+test_feed_swap (test_identity.IdentityTests.test_feed_swap) ... ok
+test_namespace_and_case (test_identity.IdentityTests.test_namespace_and_case) ... ok
+test_same_side_collision (test_identity.IdentityTests.test_same_side_collision) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.265s
+
+OK
+
+exit 0

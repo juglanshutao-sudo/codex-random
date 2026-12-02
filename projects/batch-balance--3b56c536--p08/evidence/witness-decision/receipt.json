@@ -1,0 +1,40 @@
+{
+  "allocation": {
+    "DEP-21": [
+      "KIOSK-WEST"
+    ],
+    "DEP-22": [
+      "KIOSK-EAST"
+    ]
+  },
+  "component": 2,
+  "lock_bank_count": 2,
+  "normalized_source_sha256": {
+    "bank": "f22615497ddf90c115554fd1514287f51cc5100302468326e83404c1785864bf",
+    "ledger": "70b4684e98cff3360ca8f2c4075107b8e1ccdc283f7688f2b4d0eff20b3a7c44"
+  },
+  "replay_flags": [
+    "--window",
+    "3",
+    "--max-group",
+    "3",
+    "--combination-budget",
+    "50000",
+    "--search-budget",
+    "100000",
+    "--default-scale",
+    "2"
+  ],
+  "replay_matched_bounds": [
+    7,
+    7
+  ],
+  "retained_locks": {},
+  "review_sha256": "22f401d8f0731f664c6d76f094c88e03e002cd930c93e786a5e10b52ca240966",
+  "schema_version": 1,
+  "selected_replay_status": {
+    "DEP-21": "locked",
+    "DEP-22": "locked"
+  },
+  "witness": "alternative-1"
+}

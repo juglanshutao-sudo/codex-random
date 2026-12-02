@@ -1,0 +1,68 @@
+$ python3 -B -m unittest -v
+test_checks_registered_design_on_request (test_evidence.EvidenceChecks.test_checks_registered_design_on_request) ... ok
+test_rejects_false_registered_h2 (test_evidence.EvidenceChecks.test_rejects_false_registered_h2) ... ok
+test_rejects_forged_claim_or_input (test_evidence.EvidenceChecks.test_rejects_forged_claim_or_input) ... ok
+test_rejects_impossible_flat_cell_even_after_rehash (test_evidence.EvidenceChecks.test_rejects_impossible_flat_cell_even_after_rehash) ... ok
+test_rejects_int_as_decision (test_evidence.EvidenceChecks.test_rejects_int_as_decision) ... ok
+test_rejects_seed_mismatch (test_evidence.EvidenceChecks.test_rejects_seed_mismatch) ... ok
+test_analytic_segment_and_infeasible_requirement (test_frontier.FrontierTest.test_analytic_segment_and_infeasible_requirement) ... ok
+test_command_returns_exact_interpolated_plan (test_frontier.FrontierTest.test_command_returns_exact_interpolated_plan) ... ok
+test_degenerate_flat_objective_prefers_maximum_agreement (test_frontier.FrontierTest.test_degenerate_flat_objective_prefers_maximum_agreement) ... ok
+test_small_ground_truth_including_ties_and_zero_masses (test_frontier.FrontierTest.test_small_ground_truth_including_ties_and_zero_masses) ... ok
+test_three_corner_frontier (test_frontier.FrontierTest.test_three_corner_frontier) ... ok
+test_audit_recomputes_and_rejects_edited_summary (test_urn.FlowTest.test_audit_recomputes_and_rejects_edited_summary) ... ok
+test_inspect_external_input_and_fractions (test_urn.FlowTest.test_inspect_external_input_and_fractions) ... ok
+test_runs_are_reproducible_and_keep_existing_output (test_urn.FlowTest.test_runs_are_reproducible_and_keep_existing_output) ... ok
+test_single_repeat_is_rejected (test_urn.FlowTest.test_single_repeat_is_rejected) ... ok
+test_bad_input_is_rejected (test_urn.ModelTest.test_bad_input_is_rejected) ... ok
+test_counterexample_and_covariance (test_urn.ModelTest.test_counterexample_and_covariance) ... ok
+test_margins_match_all_fixtures_and_residual_branch (test_urn.ModelTest.test_margins_match_all_fixtures_and_residual_branch) ... ok
+test_payoff_cdf_attains_exhaustive_four_ticket_minimum (test_urn.ModelTest.test_payoff_cdf_attains_exhaustive_four_ticket_minimum) ... ok
+test_zero_variance_and_single_category (test_urn.ModelTest.test_zero_variance_and_single_category) ... ok
+test_probe_recovers_closed_form_ratios (test_urn.ProbeTest.test_probe_recovers_closed_form_ratios) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.786s
+
+OK
+exit 0
+
+$ python3 -B audit.py --require-registered evidence/registered
+Verified 10240 blocks, seed replay, joint tables, exact moments, paired summaries and hypothesis flags.
+exit 0
+
+$ python3 -B urn.py frontier --agreement 1/10
+middle-common  |  efficient frontier
+   agreement    minimum variance
+           0                6/25
+         1/5               16/25
+At least 1/10: variance 11/25, achieved agreement 1/10
+exit 0
+
+$ python3 -B urn.py frontier --input examples/frontier-bends.json --agreement 3/7
+frontier-bends  |  efficient frontier
+   agreement    minimum variance
+         1/7               48/49
+         2/7               76/49
+         4/7              244/49
+At least 3/7: variance 160/49, achieved agreement 3/7
+exit 0
+
+$ python3 -B validate_frontier.py
+SciPy 1.17.0, NumPy 2.3.5, HiGHS method
+high-overlap     k= 3  vertices= 1  LPs= 9  max_error=5.55e-17
+middle-common    k= 3  vertices= 2  LPs= 9  max_error=6.66e-16
+identical        k= 3  vertices= 1  LPs= 9  max_error=0.00e+00
+disjoint         k= 4  vertices= 1  LPs= 1  max_error=0.00e+00
+flat             k= 3  vertices= 1  LPs= 9  max_error=0.00e+00
+frontier-bends   k= 5  vertices= 3  LPs= 9  max_error=1.78e-15
+stress-2         k= 2  vertices= 1  LPs= 9  max_error=0.00e+00
+stress-3         k= 3  vertices= 1  LPs= 9  max_error=0.00e+00
+stress-4         k= 4  vertices= 2  LPs=10  max_error=2.22e-16
+stress-5         k= 5  vertices= 3  LPs=11  max_error=4.44e-16
+stress-6         k= 6  vertices= 2  LPs=10  max_error=1.11e-16
+stress-8         k= 8  vertices= 6  LPs=14  max_error=3.89e-16
+stress-10        k=10  vertices= 6  LPs=14  max_error=5.55e-16
+stress-12        k=12  vertices= 5  LPs=13  max_error=2.22e-16
+136 independent LP objectives across 14 cases; maximum absolute error 1.78e-15.
+exit 0

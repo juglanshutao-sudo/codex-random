@@ -1,0 +1,18 @@
+Code commit 41e206e2651631370a406144bb868de2c7e276f4
+Project hyphen-lab--1cb6--p15
+Fresh git archive, Linux x86_64
+$ python -B -m unittest discover -s tests -v
+test_batch_conflict_and_invalid_input (test_workflow.Workflow.test_batch_conflict_and_invalid_input) ... ok
+test_custom_reopen_and_leak_rejection (test_workflow.Workflow.test_custom_reopen_and_leak_rejection) ... ok
+test_deterministic_retraining (test_workflow.Workflow.test_deterministic_retraining) ... ok
+test_evaluation_reproducible (test_workflow.Workflow.test_evaluation_reproducible) ... ok
+test_malformed_weight (test_workflow.Workflow.test_malformed_weight) ... ok
+test_pattern_reference_and_width (test_workflow.Workflow.test_pattern_reference_and_width) ... ok
+test_source_and_partition (test_workflow.Workflow.test_source_and_partition) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.019s
+
+OK
+
+Exit code 0

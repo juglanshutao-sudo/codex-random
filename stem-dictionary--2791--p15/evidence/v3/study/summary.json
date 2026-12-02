@@ -1,0 +1,59 @@
+{
+  "per_condition": {
+    "different": {
+      "wood_snr_db": 31.53174382517191,
+      "ambiguity": 5.737084311351485e-05,
+      "mismatch": 0.0011387845212683294
+    },
+    "unison": {
+      "wood_snr_db": 5.453845959672929,
+      "ambiguity": 0.09727715465421032,
+      "mismatch": 0.011316359760776966
+    },
+    "outside": {
+      "wood_snr_db": 0.6596125874696726,
+      "ambiguity": 0.0019125659964427482,
+      "mismatch": 0.8246763913336279
+    }
+  },
+  "selected_window_centers": [
+    {
+      "ambiguity": "unison",
+      "mismatch": "outside",
+      "take": 1,
+      "worst_wood_snr": "outside"
+    },
+    {
+      "ambiguity": "unison",
+      "mismatch": "outside",
+      "take": 2,
+      "worst_wood_snr": "outside"
+    },
+    {
+      "ambiguity": "unison",
+      "mismatch": "outside",
+      "take": 3,
+      "worst_wood_snr": "outside"
+    },
+    {
+      "ambiguity": "unison",
+      "mismatch": "outside",
+      "take": 4,
+      "worst_wood_snr": "outside"
+    },
+    {
+      "ambiguity": "unison",
+      "mismatch": "outside",
+      "take": 5,
+      "worst_wood_snr": "outside"
+    },
+    {
+      "ambiguity": "outside",
+      "mismatch": "outside",
+      "take": 6,
+      "worst_wood_snr": "outside"
+    }
+  ],
+  "ambiguity_hits_worst_wood_snr": 1,
+  "mismatch_hits_worst_wood_snr": 6
+}

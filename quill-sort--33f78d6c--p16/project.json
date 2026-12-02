@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33f78d6c-P16",
+  "batch_id": "20261201-33f78d6c",
+  "slot": "P16",
+  "name": "Quill Sort",
+  "category": "G",
+  "project_path": "quill-sort--33f78d6c--p16",
+  "summary": "数据库作者观察稳定外部排序的磁盘成本。限内存生成游程并按多路归并计量 I/O。",
+  "purpose": "数据库作者观察稳定外部排序的磁盘成本",
+  "core_mechanism": "限内存生成游程并按多路归并计量 I/O",
+  "inputs_outputs": "带重复键的记录流→稳定序列与成本",
+  "conditions": "本地磁盘",
+  "owner": "/root/p16",
+  "research": false,
+  "keywords": [
+    "系统",
+    "G",
+    "quill-sort"
+  ],
+  "status": "研发通过",
+  "version": "V3",
+  "verified_code_commit": "a92f677152004b125a44805e28eaf96197947233",
+  "source": "README.md",
+  "review": "reviews/README.md",
+  "evidence": "evidence/v3-wide.json",
+  "demo": "examples/events.jsonl",
+  "reviewers": [
+    "/root/systems_review"
+  ],
+  "run": "python examples/compare.py --rows 32000",
+  "references": [
+    "https://www.gnu.org/software/coreutils/manual/html_node/sort-invocation.html",
+    "https://docs.python.org/3/library/heapq.html#heapq.merge",
+    "https://sqlite.org/eqp.html#temporary_sorting_b_trees"
+  ],
+  "demand_evidence": null,
+  "code_sha256": {
+    "examples/compare.py": "9a3b81a64b2e4ad1b764a189f6b03cc2ae1bcf4de43105efb1d9d3e116cc6154",
+    "examples/wide_records.py": "40e112ecff53c8f4f4b4774d81e6dbac1bb752b595525c523536ba658f5b0b2b",
+    "quill_sort.py": "91f15a18e1e7c49ee9bae8e6d6509d7d1c2e2443842bd3dbf2f3d64f9f305bfd",
+    "tests/test_sort.py": "8e0f362dfe8e2870c000a95d8a8ce2f4eb54b1261725f4459ad81315883a7e0e"
+  }
+}

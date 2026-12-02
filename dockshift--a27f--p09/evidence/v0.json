@@ -1,0 +1,33 @@
+{
+  "board": [
+    "#######",
+    "#@A!.a#",
+    "#######"
+  ],
+  "certificate": {
+    "status": "solved",
+    "route": "RRR",
+    "pushes": 3,
+    "steps": 3,
+    "explored": 4
+  },
+  "entered": {
+    "player": 10,
+    "boxes": [
+      11
+    ],
+    "closed": 0
+  },
+  "clear": {
+    "state": {
+      "player": 11,
+      "boxes": [
+        12
+      ],
+      "closed": 1
+    },
+    "steps": 3,
+    "pushes": 3,
+    "won": true
+  }
+}

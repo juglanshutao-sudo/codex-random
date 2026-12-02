@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<score-partwise version="4.0">
+  <movement-title>两行应答</movement-title>
+  <part-list>
+    <score-part id="S"><part-name>Soprano</part-name></score-part>
+    <score-part id="A"><part-name>Alto</part-name></score-part>
+  </part-list>
+  <part id="S">
+    <measure number="1">
+      <attributes><divisions>1</divisions><time><beats>6</beats><beat-type>8</beat-type></time></attributes>
+      <direction><direction-type><metronome><beat-unit>quarter</beat-unit><beat-unit-dot/><per-minute>60</per-minute></metronome></direction-type></direction>
+      <note><pitch><step>G</step><octave>4</octave></pitch><duration>3</duration></note>
+    </measure>
+    <measure number="2">
+      <direction><direction-type><rehearsal>答</rehearsal></direction-type></direction>
+      <note><rest measure="yes"/><duration>3</duration></note>
+    </measure>
+  </part>
+  <part id="A">
+    <measure number="1">
+      <attributes><divisions>2</divisions><time><beats>6</beats><beat-type>8</beat-type></time></attributes>
+      <note><rest measure="yes"/><duration>6</duration></note>
+    </measure>
+    <measure number="2">
+      <note><pitch><step>C</step><octave>4</octave></pitch><duration>3</duration></note>
+      <note><pitch><step>D</step><octave>4</octave></pitch><duration>3</duration></note>
+    </measure>
+  </part>
+</score-partwise>

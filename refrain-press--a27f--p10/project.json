@@ -1,0 +1,28 @@
+{
+  "batch_id": "20261201-a27f6d49",
+  "slot": "P10",
+  "project_id": "20261201-a27f6d49-P10",
+  "title": "Refrain Press · 回声排印所",
+  "category": "D",
+  "purpose": "诗人编排潘顿体并对重复诗行统一修订",
+  "owner": "/root/p10",
+  "path": "refrain-press--a27f--p10",
+  "core_mechanism": "诗节间行身份传递、闭环与有意变奏的出处",
+  "keywords": [
+    "pantoum",
+    "诗歌",
+    "编辑",
+    "生成文本",
+    "创意写作"
+  ],
+  "version": "cebfe216469171e4ea0b763d49ad42e722d74a4a",
+  "status": "独立复核通过",
+  "run": "python press.py read examples/supper.json",
+  "demo": "examples/supper.pdf",
+  "review_status": "独立复核通过",
+  "review": "docs/review.md",
+  "reviews": [
+    "docs/review.md",
+    "docs/reader-two.md"
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "groups": {
+    "clean": {
+      "rows": 147,
+      "states": {
+        "assigned": 143,
+        "ambiguous": 4
+      },
+      "eligible": 147,
+      "assigned": 143,
+      "correct": 143,
+      "baseline_correct": 147,
+      "coverage": 0.9728,
+      "accuracy_all": 0.9728,
+      "accuracy_assigned": 1.0,
+      "nearest_center_all": 1.0
+    },
+    "coasting": {
+      "rows": 10,
+      "states": {
+        "coasting": 10
+      },
+      "eligible": 0,
+      "assigned": 0,
+      "correct": 0,
+      "baseline_correct": 0,
+      "coverage": null,
+      "accuracy_all": null,
+      "accuracy_assigned": null,
+      "nearest_center_all": null
+    },
+    "G1": {
+      "rows": 20,
+      "states": {
+        "assigned": 20
+      },
+      "eligible": 20,
+      "assigned": 20,
+      "correct": 20,
+      "baseline_correct": 20,
+      "coverage": 1.0,
+      "accuracy_all": 1.0,
+      "accuracy_assigned": 1.0,
+      "nearest_center_all": 1.0
+    },
+    "missing": {
+      "rows": 4,
+      "states": {
+        "missing": 4
+      },
+      "eligible": 0,
+      "assigned": 0,
+      "correct": 0,
+      "baseline_correct": 0,
+      "coverage": null,
+      "accuracy_all": null,
+      "accuracy_assigned": null,
+      "nearest_center_all": null
+    },
+    "G2": {
+      "rows": 12,
+      "states": {
+        "assigned": 12
+      },
+      "eligible": 12,
+      "assigned": 12,
+      "correct": 12,
+      "baseline_correct": 12,
+      "coverage": 1.0,
+      "accuracy_all": 1.0,
+      "accuracy_assigned": 1.0,
+      "nearest_center_all": 1.0
+    },
+    "outside": {
+      "rows": 8,
+      "states": {
+        "outside": 8
+      },
+      "eligible": 0,
+      "assigned": 0,
+      "correct": 0,
+      "baseline_correct": 0,
+      "coverage": null,
+      "accuracy_all": null,
+      "accuracy_assigned": null,
+      "nearest_center_all": null
+    },
+    "ambiguous": {
+      "rows": 12,
+      "states": {
+        "ambiguous": 12
+      },
+      "eligible": 0,
+      "assigned": 0,
+      "correct": 0,
+      "baseline_correct": 0,
+      "coverage": null,
+      "accuracy_all": null,
+      "accuracy_assigned": null,
+      "nearest_center_all": null
+    },
+    "stopped": {
+      "rows": 5,
+      "states": {
+        "stopped": 5
+      },
+      "eligible": 0,
+      "assigned": 0,
+      "correct": 0,
+      "baseline_correct": 0,
+      "coverage": null,
+      "accuracy_all": null,
+      "accuracy_assigned": null,
+      "nearest_center_all": null
+    },
+    "scale_alias": {
+      "rows": 10,
+      "states": {
+        "assigned": 10
+      },
+      "eligible": 10,
+      "assigned": 10,
+      "correct": 0,
+      "baseline_correct": 0,
+      "coverage": 1.0,
+      "accuracy_all": 0.0,
+      "accuracy_assigned": 0.0,
+      "nearest_center_all": 0.0
+    },
+    "equivalent": {
+      "rows": 20,
+      "states": {
+        "assigned": 20
+      },
+      "eligible": 20,
+      "assigned": 20,
+      "correct": 20,
+      "baseline_correct": 20,
+      "coverage": 1.0,
+      "accuracy_all": 1.0,
+      "accuracy_assigned": 1.0,
+      "nearest_center_all": 1.0
+    },
+    "low_signal": {
+      "rows": 5,
+      "states": {
+        "low_signal": 5
+      },
+      "eligible": 0,
+      "assigned": 0,
+      "correct": 0,
+      "baseline_correct": 0,
+      "coverage": null,
+      "accuracy_all": null,
+      "accuracy_assigned": null,
+      "nearest_center_all": null
+    },
+    "lag": {
+      "rows": 16,
+      "states": {
+        "assigned": 8,
+        "outside": 8
+      },
+      "eligible": 16,
+      "assigned": 8,
+      "correct": 2,
+      "baseline_correct": 4,
+      "coverage": 0.5,
+      "accuracy_all": 0.125,
+      "accuracy_assigned": 0.25,
+      "nearest_center_all": 0.25
+    }
+  },
+  "clean_shifts": 4,
+  "matched": 4,
+  "extra_clean": 0,
+  "delay_s": [
+    2.0,
+    2.0,
+    2.0,
+    2.0
+  ],
+  "calibration_sha256": "2740f4bbf67adca4279f9eeb2ce339a5373d72222c1b7738970a631b9596ad76",
+  "holdout_sha256": "7e4fb151b43600fc3e0e1076ebb751e904b57fb4e85d95b8b9a25b91fd971eee",
+  "clean_pass": true
+}

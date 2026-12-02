@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-43268cd3",
+  "project_id": "20261201-43268cd3-P02",
+  "slot": "P02",
+  "category": "F",
+  "owner": "/root/p02",
+  "project_path": "poisson-bench--4326--p02",
+  "title": "残差之外",
+  "purpose": "数值工程学习者",
+  "main_user_action": "选择矩形网格复现求解并比较离散与代数误差",
+  "core_mechanism": "制造解和独立离散谱解对照 Jacobi 与松弛扫掠",
+  "keywords": [
+    "泊松方程",
+    "残差",
+    "网格收敛"
+  ],
+  "version": "V3",
+  "status": "已完成 · 已整合验证",
+  "run": "node bench.mjs suite --format checks",
+  "demo": "evidence/convergence.png",
+  "verified_code": "f34eae406d40d6380891b684c276916e6e722a9c",
+  "evidence": [
+    "PROTOCOL.md",
+    "evidence/checks.json",
+    "evidence/runs.csv",
+    "evidence/relaxation.csv",
+    "evidence/verification.txt"
+  ],
+  "exploration": true,
+  "demand_evidence": null,
+  "independent_reviews": [
+    {
+      "role": "literature",
+      "reviewer": "/root/p03",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P02-literature.md"
+    },
+    {
+      "role": "method",
+      "reviewer": "/root/p01",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P02-method.md"
+    },
+    {
+      "role": "reproduce",
+      "reviewer": "/root/p05",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P02-reproduce.md"
+    },
+    {
+      "role": "final",
+      "reviewer": "/root/p12",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P02-final.md"
+    }
+  ],
+  "review": "../_lab/batches/20261201-43268cd3/reviews/P02-final.md"
+}

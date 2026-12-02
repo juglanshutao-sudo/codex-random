@@ -1,0 +1,43 @@
+{
+  "slot": "P09",
+  "source_commit": "cadaafe2c6bea50d83a746f4b2c674c341ab4608",
+  "project": "projects/button-ice--a77c75db--p09",
+  "source_tree": "36a546aadafa1767b3b07a37ec0573ceca122da9",
+  "utc": "2026-12-02T02:03:58+00:00",
+  "kind": "batch delivery acceptance",
+  "environment": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "git": "git version 2.56.1",
+    "node": "v24.22.3"
+  },
+  "setup": {
+    "source": "git archive <source_commit> -- <project>",
+    "cwd": "projects/button-ice--a77c75db--p09",
+    "output_directory": "replay",
+    "python_no_user_site": true,
+    "blas_threads": 1,
+    "matplotlib_backend": "Agg",
+    "caches": "fresh temporary directory"
+  },
+  "commands": [
+    {
+      "command": "node tests/engine.mjs > replay/engine.json",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "node --input-type=module -e \"import fs from 'node:fs'; import assert from 'node:assert/strict'; import {decode, encode} from './game.mjs'; const {archive, ends, scoring}=JSON.parse(fs.readFileSync('replay/engine.json')); assert.deepEqual(encode(decode(archive)), archive); assert.equal(ends.length,2); console.log(scoring, 'ends:', ends.length, 'replayed shots:', archive.shots.length);\"",
+      "exit_code": 0,
+      "output": "six hand-scored fixtures passed ends: 2 replayed shots: 12"
+    }
+  ],
+  "artifacts": {
+    "replay/engine.json": {
+      "bytes": 3260,
+      "sha256": "5bc5d97575f49618ffc269c31757fb917f91822ad14c0fad7882e98d22a7d470"
+    }
+  },
+  "passed": true
+}

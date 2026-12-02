@@ -1,0 +1,57 @@
+{
+  "heldout": {
+    "count": 133,
+    "model": {
+      "mean": 35.766,
+      "median": 21.875,
+      "p90": 75.358,
+      "worst": 301.777
+    },
+    "baseline": {
+      "mean": 35.713,
+      "median": 18.0,
+      "p90": 95.6,
+      "worst": 299.69
+    },
+    "worst_glyph": "s_t",
+    "training": 399,
+    "groups": 299,
+    "unique_training": 399,
+    "training_groups": 235,
+    "test_groups": 64,
+    "feature_overlap": 0
+  },
+  "cross_style": {
+    "count": 528,
+    "model": {
+      "mean": 24.998,
+      "median": 14.719,
+      "p90": 56.173,
+      "worst": 254.009
+    },
+    "baseline": {
+      "mean": 21.495,
+      "median": 10.012,
+      "p90": 56.763,
+      "worst": 296.81
+    },
+    "worst_glyph": "s_t",
+    "source_sha256": "9d7583b7dc9e812afd32a14280c5cac3160012efe50c8d08938f4fea266ff67f",
+    "condition": "cross-font; shared character identities allowed"
+  },
+  "q_suggested": [
+    286,
+    537
+  ],
+  "q_corrected": [
+    323,
+    537
+  ],
+  "actual_dx_change": 37,
+  "unchanged_F": true,
+  "skipped_J": true,
+  "rejected": "coordinate must be two signed 16-bit integers",
+  "original_sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+  "workfont_sha256": "fd139242fa89ccb4d23cc3777209b7b1fffd06848be0aa13f8f79dfc7a17ffda",
+  "source_unchanged": true
+}

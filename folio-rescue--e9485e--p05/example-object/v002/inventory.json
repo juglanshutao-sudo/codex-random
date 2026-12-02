@@ -1,0 +1,60 @@
+{
+  "id": "urn:field-station:17",
+  "type": "https://ocfl.io/1.1/spec/#inventory",
+  "head": "v002",
+  "digestAlgorithm": "sha512",
+  "contentDirectory": "bits",
+  "manifest": {
+    "100beca4fa7dc0456a1ccc0f5662eb0e3e427d643c361cf3cba80245e322b247d2ed3695a00af1a084fecc3e302b982c11fbd9e931dc2d1aaddd792730d16177": [
+      "v001/bits/scan-01",
+      "v002/bits/duplicate-01"
+    ],
+    "2643803a1e914efdd8e5b00131e1959d437566b4dfdc137be60b06c3544b3baef44b43cc1c9a899f32ca76f74fdc247b5e522e58f86a4f3830a98c16657d7fcd": [
+      "v001/bits/transcript"
+    ],
+    "bcf27831fe1059a86a67c11451f6457ca670e812ef9915c5d723eb3e00799576f1c873de6aae47a7c21534f2752f0e1dcb4ebbb18bd959528f0e481dacb2f7a7": [
+      "v002/bits/transcript"
+    ],
+    "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e": [
+      "v001/bits/empty"
+    ]
+  },
+  "versions": {
+    "v001": {
+      "created": "2024-01-01T10:00:00Z",
+      "state": {
+        "100beca4fa7dc0456a1ccc0f5662eb0e3e427d643c361cf3cba80245e322b247d2ed3695a00af1a084fecc3e302b982c11fbd9e931dc2d1aaddd792730d16177": [
+          "page/original.txt"
+        ],
+        "2643803a1e914efdd8e5b00131e1959d437566b4dfdc137be60b06c3544b3baef44b43cc1c9a899f32ca76f74fdc247b5e522e58f86a4f3830a98c16657d7fcd": [
+          "catalogue/记录.txt"
+        ],
+        "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e": [
+          "unclassified"
+        ]
+      },
+      "message": "Accession",
+      "user": {
+        "name": "Field Station",
+        "address": "urn:example:field-station"
+      }
+    },
+    "v002": {
+      "created": "2024-01-02T10:00:00Z",
+      "state": {
+        "100beca4fa7dc0456a1ccc0f5662eb0e3e427d643c361cf3cba80245e322b247d2ed3695a00af1a084fecc3e302b982c11fbd9e931dc2d1aaddd792730d16177": [
+          "images/note 17.txt",
+          "readers/note.txt"
+        ],
+        "bcf27831fe1059a86a67c11451f6457ca670e812ef9915c5d723eb3e00799576f1c873de6aae47a7c21534f2752f0e1dcb4ebbb18bd959528f0e481dacb2f7a7": [
+          "catalogue/记录.txt"
+        ]
+      },
+      "message": "Rehouse and correct measurement",
+      "user": {
+        "name": "Field Station",
+        "address": "urn:example:field-station"
+      }
+    }
+  }
+}

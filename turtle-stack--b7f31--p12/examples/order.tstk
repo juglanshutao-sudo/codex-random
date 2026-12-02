@@ -1,0 +1,11 @@
+// Translate then scale. The end point of the blue line is (40, 30).
+canvas 100 70
+translate 20 20
+path sample none #356c80 3
+M 0 0
+push
+scale 2 1
+L 10 10
+pop
+L 10 20
+end

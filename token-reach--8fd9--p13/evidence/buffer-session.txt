@@ -1,0 +1,22 @@
+    0  初始  →  free=3 stock=0
+    1  produce  →  free=2 stock=1
+    2  produce  →  free=1 stock=2
+下一步
+  produce  可触发
+  consume_pair  可触发
+可达图完整  ·  4 个标识  ·  5 条已记录的触发边
+死锁不可达（已穷尽）
+目标可达，最短 3 步
+    0  初始  →  free=3 stock=0
+    1  produce  →  free=2 stock=1
+    2  produce  →  free=1 stock=2
+    3  produce  →  free=0 stock=3
+可达图截断  ·  2 个标识  ·  1 条已记录的触发边
+未纳入后继的触发边  深度上限 0  状态上限 1
+死锁未知（后继被截断）
+可达图完整  ·  5 个标识  ·  5 条已记录的触发边
+死锁可达，最短 3 步
+    0  初始  →  left=1 right=1 inspected=0 sealed=0 delivered=0
+    1  inspect  →  left=0 right=1 inspected=1 sealed=0 delivered=0
+    2  seal  →  left=0 right=0 inspected=1 sealed=1 delivered=0
+    3  ship  →  left=0 right=0 inspected=0 sealed=0 delivered=1

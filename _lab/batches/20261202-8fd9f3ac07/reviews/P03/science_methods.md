@@ -76,3 +76,42 @@ for nodes,edges in [(['s','t'],[['e','s','t',1],['alt','s','t',1]]),(['s','a','t
 ```
 
 签署 `/root/science_methods`。
+
+## V3 最终方法复核
+
+**通过，M1 已关闭。** 审查版本 `5f9f5a9eb2c15a85fa6fe44e885d68d307e403a1`。独立归档中重跑上述 V1 审计及 `python3 -B -m unittest -q`，11 项测试通过。`python3 -B weave.py mechanism --out /tmp/mech` 和 `python3 -B forest_check.py /tmp/mech` 分别逐字节重现 268 行预测表和 15 行四个新增电路的森林法对照。
+
+另以行列式比计算删前、删后以及各内部端点间的等效电阻，用四个有效电阻的极化恒等式独立恢复有向支路电流。268 行的分类包括 237 项有限绕行、28 条端口桥、2 条无负载桥、1 项原已开路。所有适用行的电流、λ、分母及删后状态/增量相符。两个初始电流均为 1/2 A 的 1 Ω 试验边，分别测得 λ=1/2 和 5/6，删边损失为 1/2 Ω 与 3/2 Ω。公式、零分母分支和浮置分量的处理覆盖了 V1 质询。结果限于正欧姆元件及所述准确算术，无实际故障频率解释。
+
+下面是独立复核代码，从本项目目录以 `python3 -B` 运行。先运行本报告 V1 部分的完整代码，再在同一 Python 会话继续执行下列代码。
+
+~~~python
+# Run after the V1 matrix-tree oracle in this review.
+from functools import lru_cache
+circuits=json.loads((p.parent/'mechanism/circuits.json').read_text())
+reports=list(csv.DictReader((p.parent/'mechanism/predictions.csv').open()))
+@lru_cache(None)
+def reff(name,u,v,removed=None):
+    if u==v: return F(0)
+    return oracle(dict(circuits[name],source=u,sink=v),skip=removed)[0]
+classes=Counter()
+for row in reports:
+    name,e=row['case'],row['edge']; c=circuits[name]; ss,tt=c['source'],c['sink']
+    _,u,v,z=next(x for x in c['edges'] if x[0]==e); z=F(z)
+    R=reff(name,ss,tt); rnew=reff(name,ss,tt,e)
+    if R is None:
+        assert row['outcome']=='already_open' and not row['predicted_delta_ohm']; classes['already_open']+=1; continue
+    f=F(0) if reff(name,u,ss) is None else (reff(name,u,tt)+reff(name,v,ss)-reff(name,u,ss)-reff(name,v,tt))/(2*z)
+    local=reff(name,u,v); leverage=local/z; d=1-leverage
+    assert (f,local,leverage,d)==tuple(F(row[k]) for k in ('current_A','endpoint_ohm','leverage','denominator'))
+    kind='finite_reroute' if d else ('terminal_bridge' if f else 'unloaded_bridge'); classes[kind]+=1
+    assert row['prediction_kind']==kind
+    if d: assert F(row['bypass_ohm'])==local/d
+    if rnew is None: assert kind=='terminal_bridge' and row['predicted_outcome']=='new_open'
+    else:
+        predicted=f*f*z/d if d else F(0)
+        assert predicted==rnew-R==F(row['predicted_delta_ohm']) and rnew==F(row['after_ohm'])
+print('268 exact comparisons',dict(classes))
+~~~
+
+最终签署 `/root/science_methods`，2026-12-02 UTC。

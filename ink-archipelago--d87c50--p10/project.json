@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "project_id": "20261201-d87c50-P10",
+  "slot": "P10",
+  "title": "墨点群岛 · Ink Archipelago",
+  "category": "A",
+  "owner": "/root/p10",
+  "path": "ink-archipelago--d87c50--p10",
+  "core_mechanism": "在岛屿密度场上松弛沃罗诺伊质心，将质量分布刻成可复刻的矢量版画。",
+  "purpose": "Printmakers grow a reproducible stippled archipelago from a seeded density field",
+  "inputs_outputs": "Seed, plate parameters, density → SVG prints and reproducible provenance",
+  "status": "已完成",
+  "version": "V3",
+  "code_commit": "acb547bdf68d1dd0c49ac5aa8af7722789ef4909",
+  "exploratory": false,
+  "demand_evidence": false,
+  "run": "python edition.py --plate narrows --seed 741 --out pulls --png",
+  "demo": "editions/narrows-741-4300m-16p-t0.42.png",
+  "review": "REVIEW.md",
+  "independent_reviewers": [
+    "/root/blind",
+    "/root"
+  ]
+}

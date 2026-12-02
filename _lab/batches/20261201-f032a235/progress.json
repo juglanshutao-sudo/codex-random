@@ -1,0 +1,681 @@
+{
+  "batch_id": "20261201-f032a235",
+  "coordination_commit": "c8b2b6e967169f762547f0782336c9e4e39d9e68",
+  "coordination_base": "88c4edb9226b922020022b83a6a71e4abb095e2c",
+  "at_registration_main": "1c11d0d8dcd36d7f764e53564519efa4b00ecc0a",
+  "initial_main": "36bfbe02b95d71303c9b3cf0722eaac99f820d70",
+  "manual_blob": "b0985ad650e3dceb96f5523b872de2f1d4c533e8",
+  "concurrent_slots_including_lead": 7,
+  "projects": [
+    {
+      "slot": "P01",
+      "project_id": "20261201-f032a235-P01",
+      "project_path": "step-pair--f032a235--p01",
+      "name": "step-pair",
+      "category": "F",
+      "owner": "/root/p01",
+      "purpose": "数值分析者测量周期变步长谐振积分的失稳带",
+      "core_mechanism": "相邻两个稳定的 Verlet 单步矩阵组合后按迹判定 Floquet 周期稳定性，并同独立时域积分及等成本固定步长对照",
+      "inputs_outputs": "振子频率和步长对 → 稳定图、谱半径、能量轨迹与反例",
+      "distinct_from_related_projects": "与单步事件定位及共轭梯度残差无关，考察线性辛积分中周期组合的稳定边界；225对照不同积分器，本题固定同一积分器，只改交替步长并给出 Floquet 带边证据",
+      "claim_sequence": 529,
+      "research": true,
+      "status": "accepted",
+      "reviews": [
+        {
+          "reviewer": "/root/science_l",
+          "role": "文献与问题",
+          "path": "reviews/science_l.md"
+        },
+        {
+          "reviewer": "/root/science_m",
+          "role": "方法与实现",
+          "path": "reviews/method-receipt.md"
+        },
+        {
+          "reviewer": "/root/science_final",
+          "role": "独立复现与反例",
+          "path": "reviews/final_reproduction.md",
+          "audited_final": "c7a2166059cb923950ca6099c47e547d1a29a765"
+        },
+        {
+          "reviewer": "/root/science_r",
+          "role": "早期独立复现",
+          "path": "reviews/science_r.md"
+        }
+      ],
+      "versions": {
+        "V1": "cba9d34410fadbe9a4111902ee6a3bd943dffea3",
+        "V2": "41fa220043be66c6d9f7757f60f1d543306e375e",
+        "V3": "c7a2166059cb923950ca6099c47e547d1a29a765"
+      },
+      "demo": "results/v3/gain_summary.json",
+      "run": "python3 step_pair.py --omega 1 --h1 0.8 --h2 1.9 --cycles 32",
+      "core_validation": {
+        "path": "evidence/v0/probe.py",
+        "first_archived_with": "cba9d34410fadbe9a4111902ee6a3bd943dffea3"
+      },
+      "documented_demand": false,
+      "additional_implementation": [
+        "/root/polish_science",
+        "/root"
+      ],
+      "next_action": "独立终验通过，登记并核对远端交付"
+    },
+    {
+      "slot": "P02",
+      "project_id": "20261201-f032a235-P02",
+      "project_path": "congestion-calendar--f032a235--p02",
+      "name": "congestion-calendar",
+      "category": "F",
+      "owner": "/root/p02",
+      "purpose": "项目计划员比较有限可再生资源下的调度",
+      "core_mechanism": "串行排程在资源拥塞与剩余关键链排序之间切换，与固定规则及小规模精确解比较",
+      "inputs_outputs": "优先关系 DAG、工期、资源容量 → 可行日程、逐时占用和完工期",
+      "distinct_from_related_projects": "现有演员替补是带互斥决策的游戏，本题测量排程启发式与精确下界",
+      "claim_sequence": 530,
+      "research": true,
+      "status": "accepted",
+      "reviews": [
+        {
+          "reviewer": "/root/science_l",
+          "role": "文献与问题",
+          "path": "reviews/science_l.md",
+          "audited_final": "ca1dcb54376c2ec7041da14b9ad388ece1169529"
+        },
+        {
+          "reviewer": "/root/science_m",
+          "role": "方法与实现",
+          "path": "reviews/method-receipt.md"
+        },
+        {
+          "reviewer": "/root/science_final",
+          "role": "独立复现与反例",
+          "path": "reviews/final_reproduction.md",
+          "audited_final": "ca1dcb54376c2ec7041da14b9ad388ece1169529"
+        }
+      ],
+      "versions": {
+        "V1": "46e88f82c7ed6b411abe1f394da0d6a899f8ceee",
+        "V2": "510b701943d9242e1d16bd43f29a8ff72ec9c813",
+        "V3": "ca1dcb54376c2ec7041da14b9ad388ece1169529"
+      },
+      "demo": "results/j30-summary.txt",
+      "run": "python3 cli.py plan examples/bench.json --rule tail --out /tmp/bench-plan.json",
+      "core_validation": {
+        "path": "results/v0.json",
+        "first_archived_with": "46e88f82c7ed6b411abe1f394da0d6a899f8ceee"
+      },
+      "documented_demand": false,
+      "additional_implementation": [
+        "/root"
+      ],
+      "next_action": "独立终验通过，登记并核对远端交付"
+    },
+    {
+      "slot": "P03",
+      "project_id": "20261201-f032a235-P03",
+      "project_path": "run-heat--f032a235--p03",
+      "name": "run-heat",
+      "category": "F",
+      "owner": "/root/p03",
+      "purpose": "存储引擎研究者比较压实策略的成本",
+      "core_mechanism": "由近期查询热度及有序段键区间重叠选择压实，结合版本和墓碑检查取值",
+      "inputs_outputs": "版本化读写轨迹 → 合并轨迹、数据正确性及读写放大",
+      "distinct_from_related_projects": "区别于已登记的缓存准入与外部归并排序，本题维护有删除的版本化键值表；登记159实现持久键值存储，此题限定读热度驱动的压实策略和对照实验",
+      "claim_sequence": 531,
+      "research": true,
+      "status": "accepted",
+      "reviews": [
+        {
+          "reviewer": "/root/science_l",
+          "role": "文献与问题",
+          "path": "reviews/science_l.md"
+        },
+        {
+          "reviewer": "/root",
+          "role": "方法与实现",
+          "path": "reviews/lead_m.md"
+        },
+        {
+          "reviewer": "/root/science_final",
+          "role": "独立复现与反例",
+          "path": "reviews/final_reproduction.md",
+          "audited_final": "58d5e9f8171f93b1639471bc679d4bb57b8f3e17"
+        }
+      ],
+      "versions": {
+        "V1": "f4e14a016ab96840a69aba8ae1e8f4d7c2630d70",
+        "V2": "58178e6be3f2192af43b1874c4917f3bde9ff582",
+        "V3": "58d5e9f8171f93b1639471bc679d4bb57b8f3e17"
+      },
+      "demo": "results/bloom.md",
+      "run": "python3 run_heat.py replay examples/drift.csv --policy heat --rows 4",
+      "core_validation": {
+        "path": "results/v0.txt",
+        "first_archived_with": "f4e14a016ab96840a69aba8ae1e8f4d7c2630d70"
+      },
+      "documented_demand": false,
+      "additional_implementation": [
+        "/root/polish_science"
+      ],
+      "next_action": "独立终验通过，登记并核对远端交付"
+    },
+    {
+      "slot": "P04",
+      "project_id": "20261201-f032a235-P04",
+      "project_path": "interval-bench--f032a235--p04",
+      "name": "interval-bench",
+      "category": "F",
+      "owner": "/root/p04",
+      "purpose": "统计研究者检验小样本分层风险差区间",
+      "core_mechanism": "对分层二项实验比较收缩区间与非收缩方法的覆盖率和宽度",
+      "inputs_outputs": "计数与概率网格 → 区间、逐条件覆盖率、宽度、反例",
+      "distinct_from_related_projects": "现有抽样研究估计有限总体或物种，本题检验两组概率差的区间校准",
+      "claim_sequence": 532,
+      "research": true,
+      "status": "accepted",
+      "reviews": [
+        {
+          "reviewer": "/root/science_l",
+          "role": "文献与问题",
+          "path": "reviews/science_l.md",
+          "audited_final": "60ec3c715d42b0eb7e88e1f68f54740c1bdb0797"
+        },
+        {
+          "reviewer": "/root/science_m",
+          "role": "方法与实现",
+          "path": "reviews/method-receipt.md"
+        },
+        {
+          "reviewer": "/root/science_final",
+          "role": "独立复现与反例",
+          "path": "reviews/final_reproduction.md",
+          "audited_final": "60ec3c715d42b0eb7e88e1f68f54740c1bdb0797"
+        }
+      ],
+      "versions": {
+        "V1": "df0325424d398ad86dbf53ddc365d0de1ba775d1",
+        "V2": "4cdb387de0b733ed0ad1b9bb5f5f68427073427e",
+        "V3": "60ec3c715d42b0eb7e88e1f68f54740c1bdb0797"
+      },
+      "demo": "results/coverage.png",
+      "run": "python3 bench.py examples/lines.csv",
+      "core_validation": {
+        "path": "results/v0.csv",
+        "first_archived_with": "df0325424d398ad86dbf53ddc365d0de1ba775d1"
+      },
+      "documented_demand": false,
+      "additional_implementation": [],
+      "next_action": "独立终验通过，登记并核对远端交付"
+    },
+    {
+      "slot": "P05",
+      "project_id": "20261201-f032a235-P05",
+      "project_path": "pass-splice--f032a235--p05",
+      "name": "pass-splice",
+      "category": "C",
+      "owner": "/root/p05",
+      "purpose": "地学资料整理员合并多趟井曲线",
+      "core_mechanism": "按深度轴、显式单位、曲线出现次序和来源解决重叠及缺失",
+      "inputs_outputs": "LAS 2.0 文件 → 深度表、逐值来源和冲突报告",
+      "distinct_from_related_projects": "不同于通用 CSV 行映射，需要处理测井头、倒序采样与通道单位",
+      "claim_sequence": 533,
+      "research": false,
+      "status": "accepted",
+      "reviews": [
+        {
+          "reviewer": "/root",
+          "role": "功能、单位与全段终验",
+          "path": "reviews/lead.md",
+          "audited_final": "a8a2818e555a64e7f9bbfaf3ef24a2619b8464ec"
+        }
+      ],
+      "versions": {
+        "V1": "92e8bae6765e86d8dce21c9e81e5ee556aa8fc73",
+        "V2": "1b25de68f182d8f081133ba4b61dff189b96c3a2",
+        "V3": "a8a2818e555a64e7f9bbfaf3ef24a2619b8464ec"
+      },
+      "demo": "evidence/full-run.json",
+      "run": "python3 splice.py merge examples/forge/plan.json result",
+      "next_action": "终验通过；以当前代码和证据更新远端展示",
+      "core_validation": {
+        "path": "evidence/v0.txt",
+        "first_archived_with": "92e8bae6765e86d8dce21c9e81e5ee556aa8fc73"
+      },
+      "documented_demand": true,
+      "additional_implementation": []
+    },
+    {
+      "slot": "P06",
+      "project_id": "20261201-f032a235-P06",
+      "project_path": "board-route--f032a235--p06",
+      "name": "board-route",
+      "category": "C",
+      "owner": "/root/p06",
+      "purpose": "沟通板使用者制作离线备用沟通册",
+      "core_mechanism": "解析 OBZ 板间跳转图、计算词汇可达路径并排出可印纸页",
+      "inputs_outputs": "Open Board 包 → 纸页、词汇索引和按键路径",
+      "distinct_from_related_projects": "区别于历史折页拼版，关注沟通词汇的图可达性及原图位置信息",
+      "claim_sequence": 534,
+      "research": false,
+      "status": "accepted",
+      "reviews": [
+        {
+          "reviewer": "/root/exchange_finish",
+          "role": "功能与实现初审",
+          "path": "reviews/exchange.md"
+        },
+        {
+          "reviewer": "/root/exchange_finish",
+          "role": "功能与变更终验",
+          "path": "reviews/final.md",
+          "audited_final": "949b9c99dbb738254f275341362df27b73e0512c"
+        },
+        {
+          "reviewer": "/root/exchange_visual",
+          "role": "纸本视觉与操作路径",
+          "path": "reviews/exchange_visual.md"
+        }
+      ],
+      "versions": {
+        "V1": "91f82734311489a4b789759ee268c8ec5eec02ee",
+        "V2": "eebd2d1c15c5c0c9783ff04d09b1841a96e30d52",
+        "V3": "949b9c99dbb738254f275341362df27b73e0512c"
+      },
+      "demo": "artifacts/verified/daybook.pdf",
+      "run": "python3 board_route.py build examples/daybook.obz book",
+      "core_validation": {
+        "path": "artifacts/v0.txt",
+        "first_archived_with": "91f82734311489a4b789759ee268c8ec5eec02ee"
+      },
+      "documented_demand": true,
+      "additional_implementation": [
+        "/root/polish_archives"
+      ],
+      "next_action": "独立终验通过，登记并核对远端交付"
+    },
+    {
+      "slot": "P07",
+      "project_id": "20261201-f032a235-P07",
+      "project_path": "decade-strip--f032a235--p07",
+      "name": "decade-strip",
+      "category": "C",
+      "owner": "/root/p07",
+      "purpose": "树轮资料员把图森十年分行测量表转为可核对的逐年表并复原",
+      "core_mechanism": "识别系列编号与十年边界、末行精度终止码，保留年距、缺测与原行来源并重新编码",
+      "inputs_outputs": "Tucson RWL → 年度环宽、单位、来源及可复读 RWL",
+      "distinct_from_related_projects": "历史木轮项目做图样配准，此题操作标准档案格式的逐年换算与无损观测值回读",
+      "claim_sequence": 535,
+      "research": false,
+      "status": "awaiting_retest",
+      "reviews": [
+        {
+          "reviewer": "/root/exchange_finish",
+          "role": "功能与实现初审",
+          "path": "reviews/exchange.md"
+        }
+      ],
+      "versions": {
+        "V1": "91f82734311489a4b789759ee268c8ec5eec02ee",
+        "V2": "907bc0455cc5d148865d25765c250ae5674026a7"
+      },
+      "demo": "artifacts/TP_BELE-annual.csv",
+      "run": "python3 decade_strip.py unpack samples/TP_BELE.rwl ledger",
+      "core_validation": {
+        "path": "artifacts/v0-probe.txt",
+        "first_archived_with": "91f82734311489a4b789759ee268c8ec5eec02ee"
+      },
+      "documented_demand": true,
+      "additional_implementation": [
+        "/root/polish_archives"
+      ]
+    },
+    {
+      "slot": "P08",
+      "project_id": "20261201-f032a235-P08",
+      "project_path": "fixture-peel--f032a235--p08",
+      "name": "fixture-peel",
+      "category": "C",
+      "owner": "/root/p08",
+      "purpose": "射频实验人员从测量数据中去除两侧已知测试夹具",
+      "core_mechanism": "按频点和端口方向将双端口散射参数转成可级联表示，对两侧已知夹具求逆再恢复 DUT",
+      "inputs_outputs": "测量及左右夹具 Touchstone 文件 → DUT 文件、往返残差及失败频点",
+      "distinct_from_related_projects": "历史电磁/光谱可视化与此不同，本题交付可重新导入的双端口测量数据；311单测量文件的指标不能恢复去除两侧夹具后的待测设备",
+      "claim_sequence": 536,
+      "research": false,
+      "status": "awaiting_retest",
+      "reviews": [
+        {
+          "reviewer": "/root/exchange_finish",
+          "role": "功能与实现初审",
+          "path": "reviews/exchange.md"
+        }
+      ],
+      "versions": {
+        "V1": "96cd39f959b7a0ef726d1f9fabe456da6b3c9c1b",
+        "V2": "f2682cca36e6720d25c011a939b4640d704114a8"
+      },
+      "demo": "evidence/v2-matched.txt",
+      "run": "python3 fixture_peel.py examples/bench/measured.s2p examples/bench/ind.s2p examples/bench/right.s2p --left-outer 1 --right-outer 1 --out recovered",
+      "core_validation": {
+        "path": "evidence/v0.txt",
+        "first_archived_with": "96cd39f959b7a0ef726d1f9fabe456da6b3c9c1b"
+      },
+      "documented_demand": true,
+      "additional_implementation": [
+        "/root/polish_archives"
+      ]
+    },
+    {
+      "slot": "P09",
+      "project_id": "20261201-f032a235-P09",
+      "project_path": "whisper-table--f032a235--p09",
+      "name": "whisper-table",
+      "category": "B",
+      "owner": "/root/p09",
+      "purpose": "玩家通过安排席位改变消息传播，达成秘密投递条件",
+      "core_mechanism": "座次约束、按回合的邻座耳语传播和可回放的胜负判定",
+      "inputs_outputs": "关卡与座次操作 → 路径、终局与复盘",
+      "distinct_from_related_projects": "区别于已有竞价与车场，控制信息的邻接路径和到达时机；269的宾客更新意见，本题两条消息各仅转发一次并要求某人永不知情",
+      "claim_sequence": 537,
+      "research": false,
+      "status": "awaiting_final_retest",
+      "reviews": [
+        {
+          "reviewer": "/root/visual",
+          "role": "视觉盲审及独立功能核对",
+          "path": "reviews/visual.md"
+        },
+        {
+          "reviewer": "/root/proof_final",
+          "role": "实际使用及终验",
+          "path": "reviews/final.md",
+          "audited_final": "57c7803955753927d5998ab9e3ae8e2bd9ffc8f0"
+        }
+      ],
+      "versions": {
+        "V1": "cc0bc2f1e4bd83e0d3d434effa07f428fab559bf",
+        "V2": "0c68b466970c87be7488a20f5d17a2f06a449118",
+        "V3": "57c7803955753927d5998ab9e3ae8e2bd9ffc8f0"
+      },
+      "demo": "evidence/route-replay.png",
+      "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+      "core_validation": {
+        "path": "evidence/v0-enumeration.jsonl",
+        "first_archived_with": "cc0bc2f1e4bd83e0d3d434effa07f428fab559bf"
+      },
+      "documented_demand": false,
+      "additional_implementation": [
+        "/root/polish_games"
+      ]
+    },
+    {
+      "slot": "P10",
+      "project_id": "20261201-f032a235-P10",
+      "project_path": "block-tide--f032a235--p10",
+      "name": "block-tide",
+      "category": "A",
+      "owner": "/root/p10",
+      "purpose": "观众干预可逆细胞版画并倒行追溯形成过程",
+      "core_mechanism": "交替偏移分块上的可逆置换，支持前进、逆转、种子和印版导出",
+      "inputs_outputs": "种子、调色与步数 → 可回放图案和版画",
+      "distinct_from_related_projects": "区别于递归文法铺图，局部块的时间反演可精确复原原态；443用二阶异或及上帧回代，本题为单格阵列的交错 Margolus 块内置换艺术",
+      "claim_sequence": 538,
+      "research": false,
+      "status": "awaiting_retest",
+      "reviews": [
+        {
+          "reviewer": "/root/visual",
+          "role": "视觉盲审及独立功能核对",
+          "path": "reviews/visual.md"
+        }
+      ],
+      "versions": {
+        "V1": "fb95f695f6cbfbdfde75854f50684c244c407f97",
+        "V2": "b188e50f533b68e221d19ff59ba822fc99db73ba"
+      },
+      "demo": "evidence/proof-series.png",
+      "run": "python3 -m http.server 8040 --bind 127.0.0.1",
+      "core_validation": {
+        "path": "evidence/v0.txt",
+        "first_archived_with": "fb95f695f6cbfbdfde75854f50684c244c407f97"
+      },
+      "documented_demand": false,
+      "additional_implementation": [
+        "/root/polish_games"
+      ]
+    },
+    {
+      "slot": "P11",
+      "project_id": "20261201-f032a235-P11",
+      "project_path": "universe-patch--f032a235--p11",
+      "name": "universe-patch",
+      "category": "D",
+      "owner": "/root/p11",
+      "purpose": "灯光设计师把灯具模式分配给 DMX 地址并交接",
+      "core_mechanism": "处理多宇宙与连续通道占用、保留地址和分配冲突，输出现场补丁表",
+      "inputs_outputs": "器材与占用清单 → 可重开的补丁工程、地址表和冲突诊断",
+      "distinct_from_related_projects": "与历史色光实验不同，此题处理实际舞台地址空间；离线，不控制实物",
+      "claim_sequence": 539,
+      "research": false,
+      "status": "awaiting_retest",
+      "reviews": [
+        {
+          "reviewer": "/root/visual",
+          "role": "视觉盲审及独立功能核对",
+          "path": "reviews/visual.md"
+        }
+      ],
+      "versions": {
+        "V1": "bd72fc64d2c950e8edc4bb429fb1451a7e247e9f",
+        "V2": "a92e288e7e7e3f8a31badb99065ac8e8b9f29b08"
+      },
+      "demo": "evidence/field-sheet.pdf",
+      "run": "python3 -m http.server 8080 --bind 127.0.0.1",
+      "core_validation": {
+        "path": "evidence/v0.txt",
+        "first_archived_with": "bd72fc64d2c950e8edc4bb429fb1451a7e247e9f"
+      },
+      "documented_demand": true,
+      "additional_implementation": [
+        "/root/polish_games"
+      ]
+    },
+    {
+      "slot": "P12",
+      "project_id": "20261201-f032a235-P12",
+      "project_path": "typecase-proof--f032a235--p12",
+      "name": "typecase-proof",
+      "category": "D",
+      "owner": "/root/p12",
+      "purpose": "字体设计师校对指定字偶与字距特性",
+      "core_mechanism": "对同一字体对照启用和禁用 kerning 的成形及定位，编排可复现校样",
+      "inputs_outputs": "字体、字偶列表 → 度量差、可打印校样和可重开的设置",
+      "distinct_from_related_projects": "相近活字游戏处理库存，此题实际读取字体并检查字对定位；登记152比较子集前后字形，本题同一字体内切换字距功能测字对位置",
+      "claim_sequence": 540,
+      "research": false,
+      "status": "awaiting_final_retest",
+      "reviews": [
+        {
+          "reviewer": "/root/visual",
+          "role": "视觉盲审及独立功能核对",
+          "path": "reviews/visual.md"
+        },
+        {
+          "reviewer": "/root/proof_final",
+          "role": "实际使用及终验",
+          "path": "reviews/final.md",
+          "audited_final": "de190c2b190d1a62eedeeb370f060a996fab0f32"
+        }
+      ],
+      "versions": {
+        "V1": "b098600bbb22fbd586e6e13c82f00c169547d53b",
+        "V2": "8ba2147124fe941b534b9bb6f433617120ce70a7",
+        "V3": "de190c2b190d1a62eedeeb370f060a996fab0f32"
+      },
+      "demo": "example/plates/proof.pdf",
+      "run": "python3 typecase.py render example/session.json --out my-proof",
+      "core_validation": {
+        "path": "evidence/v0.txt",
+        "first_archived_with": "b098600bbb22fbd586e6e13c82f00c169547d53b"
+      },
+      "documented_demand": true,
+      "additional_implementation": [
+        "/root"
+      ]
+    },
+    {
+      "slot": "P13",
+      "project_id": "20261201-f032a235-P13",
+      "project_path": "trace-alignment--f032a235--p13",
+      "name": "trace-alignment",
+      "category": "G",
+      "owner": "/root/p13",
+      "purpose": "流程分析人员定位事件日志偏离流程模型的最小见证",
+      "core_mechanism": "在工作流网标识与日志游标的乘积上搜索同步、模型和日志移动",
+      "inputs_outputs": "Petri 网与事件轨迹 → 带代价的对齐及可重放偏差证书",
+      "distinct_from_related_projects": "不同于解析器与 Datalog，验证可达标识和事件消费上的全局代价；登记109枚举死锁，本题把外部观测轨迹与网同步并给出最小偏差",
+      "claim_sequence": 541,
+      "research": false,
+      "status": "accepted",
+      "reviews": [
+        {
+          "reviewer": "/root",
+          "role": "实现与证书初审",
+          "path": "reviews/lead.md"
+        },
+        {
+          "reviewer": "/root",
+          "role": "独立工程终验",
+          "path": "reviews/final.md",
+          "audited_final": "c7a2166059cb923950ca6099c47e547d1a29a765"
+        }
+      ],
+      "versions": {
+        "V1": "cb6930aa40855c2f3d5d2e4c53b6a8293fee5532",
+        "V2": "3cd2a7621280c0d4748f38fb4b288ac31d5ca38e",
+        "V3": "c7a2166059cb923950ca6099c47e547d1a29a765"
+      },
+      "demo": "evidence/tie-alternative.json",
+      "run": "python3 trace_align.py align examples/invoice.json examples/invoices.csv -o invoice-alignment.json",
+      "core_validation": {
+        "path": "evidence/v0.json",
+        "first_archived_with": "cb6930aa40855c2f3d5d2e4c53b6a8293fee5532"
+      },
+      "documented_demand": false,
+      "additional_implementation": [
+        "/root/polish_systems"
+      ],
+      "next_action": "独立终验通过，登记并核对远端交付"
+    },
+    {
+      "slot": "P14",
+      "project_id": "20261201-f032a235-P14",
+      "project_path": "sum-die-studio--f032a235--p14",
+      "name": "sum-die-studio",
+      "category": "E",
+      "owner": "/root/p14",
+      "purpose": "概率教学者从只保留总点数的重复投掷学习同一枚骰子的面概率并解释隐藏组合",
+      "core_mechanism": "在卷积系数上训练潜在独立同分布面的 EM 模型，逐回合总点数产生条件面数后验和样本外对数似然",
+      "inputs_outputs": "每回合投掷次数、总和及人工订正 → 可保存模型、下一组总和预测和隐含面数解释",
+      "distinct_from_related_projects": "有骰子登记仅用于游戏决策，此题学习不可见面概率及核验总和卷积，不做竞技策略；区别于按两两胜负学习偏好",
+      "claim_sequence": 542,
+      "research": false,
+      "status": "awaiting_final_retest",
+      "reviews": [
+        {
+          "reviewer": "/root",
+          "role": "实现与证书初审",
+          "path": "reviews/lead.md"
+        }
+      ],
+      "versions": {
+        "V1": "1855e58adf17b4a694528a8a0022e3c4476e1dd2",
+        "V2": "c1b9219114a677bebdb68a086e15a33907a237bf",
+        "V3": "6c17cf2d8da425e40624913cee5b333021c71c23"
+      },
+      "demo": "evidence/sevens-modes.json",
+      "run": "python3 studio.py modes examples/sevens.csv 2",
+      "core_validation": {
+        "path": "evidence/v0.json",
+        "first_archived_with": "1855e58adf17b4a694528a8a0022e3c4476e1dd2"
+      },
+      "documented_demand": false,
+      "additional_implementation": [
+        "/root/polish_systems"
+      ]
+    },
+    {
+      "slot": "P15",
+      "project_id": "20261201-f032a235-P15",
+      "project_path": "pi-forge--f032a235--p15",
+      "name": "pi-forge",
+      "category": "G",
+      "owner": "/root/p15",
+      "purpose": "工程学习者从变量单位推导并检查无量纲群",
+      "core_mechanism": "用精确有理数消元构造量纲矩阵的零空间和可乘方验证证书",
+      "inputs_outputs": "变量和基本量纲指数 → 无量纲组、秩和可核对的指数矩阵",
+      "distinct_from_related_projects": "与有理数计票和类型合一不同，此题实现物理量纲等价与群基",
+      "claim_sequence": 543,
+      "research": false,
+      "status": "awaiting_retest",
+      "reviews": [
+        {
+          "reviewer": "/root",
+          "role": "实现与证书初审",
+          "path": "reviews/lead.md"
+        }
+      ],
+      "versions": {
+        "V1": "1855e58adf17b4a694528a8a0022e3c4476e1dd2",
+        "V2": "27b335d718c95cc0f1707bc28ed6582b3fa933fc"
+      },
+      "demo": "evidence/drag.certificate.json",
+      "run": "python3 -m piforge derive examples/drag.json",
+      "core_validation": {
+        "path": "evidence/v0.txt",
+        "first_archived_with": "1855e58adf17b4a694528a8a0022e3c4476e1dd2"
+      },
+      "documented_demand": false,
+      "additional_implementation": [
+        "/root/polish_systems"
+      ]
+    },
+    {
+      "slot": "P16",
+      "project_id": "20261201-f032a235-P16",
+      "project_path": "replica-folio--f032a235--p16",
+      "name": "replica-folio",
+      "category": "G",
+      "owner": "/root/p16",
+      "purpose": "离线协作者在不同副本编辑文本后交换日志",
+      "core_mechanism": "稳定字符标识、因果依赖与可重放删除合并离线编辑并验证收敛",
+      "inputs_outputs": "原文与各副本编辑日志 → 合并文本、因果状态与可回放记录",
+      "distinct_from_related_projects": "区别于版本化数值账本和可逆解释机，此题处理并发序列的合并语义",
+      "claim_sequence": 544,
+      "research": false,
+      "status": "awaiting_independent_review",
+      "reviews": [
+        {
+          "reviewer": "/root/exchange_finish",
+          "role": "功能与实现初审",
+          "path": "reviews/exchange.md"
+        }
+      ],
+      "versions": {
+        "V1": "06e13ccad12dc5d31a95b676741eb806b5b7df51"
+      },
+      "demo": "evidence/v1-demo.txt",
+      "run": "sh examples/exchange.sh draft",
+      "core_validation": {
+        "path": "evidence/v0.txt",
+        "first_archived_with": "06e13ccad12dc5d31a95b676741eb806b5b7df51"
+      },
+      "documented_demand": false,
+      "additional_implementation": [
+        "/root/polish_archives"
+      ]
+    }
+  ]
+}

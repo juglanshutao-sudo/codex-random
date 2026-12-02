@@ -1,0 +1,41 @@
+{
+  "name": "Tide Gate",
+  "status": "exact",
+  "size_xyz": [
+    7,
+    4,
+    5
+  ],
+  "row_column_origin": "zero-based, top-left",
+  "mesh": {
+    "vertices": 140,
+    "faces": 138,
+    "enclosed_voxels": 60,
+    "closed_two_manifold": true,
+    "nonmanifold_edges": 0,
+    "nonmanifold_vertices": 0,
+    "projections": {
+      "front": [
+        ".#####.",
+        "#######",
+        "##...##",
+        "##...##",
+        "##...##"
+      ],
+      "right": [
+        "...#",
+        "..##",
+        ".###",
+        "####",
+        "####"
+      ],
+      "top": [
+        "#######",
+        "##...##",
+        "##...##",
+        "##...##"
+      ]
+    }
+  },
+  "unsupported": []
+}

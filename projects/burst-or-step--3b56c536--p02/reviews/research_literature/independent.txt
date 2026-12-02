@@ -1,0 +1,19 @@
+penalty 3.375 cap 2.25
+ duration 1 squared [8, 9, 17] capped [17]
+ duration 2 squared [8, 10, 18] capped [18]
+ duration 3 squared [8, 11, 19] capped [19]
+ duration 4 squared [8, 12, 20] capped [8, 12, 20]
+ duration 5 squared [8, 13, 21] capped [8, 13, 21]
+penalty 4 cap 2.25
+ duration 1 squared [8, 9, 17] capped [17]
+ duration 2 squared [8, 10, 18] capped [18]
+ duration 3 squared [8, 11, 19] capped [19]
+ duration 4 squared [8, 12, 20] capped [8, 12, 20]
+ duration 5 squared [8, 13, 21] capped [8, 13, 21]
+penalty 5 cap 2.25
+ duration 1 squared [8, 9, 17] capped [17]
+ duration 2 squared [8, 10, 18] capped [18]
+ duration 3 squared [8, 11, 19] capped [19]
+ duration 4 squared [8, 12, 20] capped [20]
+ duration 5 squared [8, 13, 21] capped [8, 13, 21]
+custom protocol tolerance: 0 retained description: One fitted segment has the planted event level and both endpoints within one sample of truth.

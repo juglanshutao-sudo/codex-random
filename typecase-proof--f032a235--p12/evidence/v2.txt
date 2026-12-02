@@ -1,0 +1,7 @@
+PASS  fresh render and reopened session match archived PDF + JSON byte-for-byte
+PASS  12 shaped lengths vs Pillow/RAQM at 512 px/em; max error 0.0000 px
+PASS  12 A4 solid-lane ink boxes at 144 dpi; max edge error 0.445 px
+PASS  3 PDF ruler paths measure 25 mm; nonzero samples change pixels; HH masks identical
+PASS  AV origins, HH identity, office ligature and UTF-8 accent cluster
+PASS  overlay keys, fixed liga=0 and complete 750-feature paginated list
+PASS  9 validation cases, output collision and explicit liga=0 in both passes

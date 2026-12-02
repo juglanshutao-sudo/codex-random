@@ -1,0 +1,71 @@
+Independent clean Git archive. Reviewer /root. forward-ledger--d87c50--p02 999bac27bd797de5bec10c01cb86a9050b754db3
+$ python -B -m unittest discover -v
+test_empty_short_and_impossible (test_forward.ForwardTests.test_empty_short_and_impossible) ... ok
+test_logsum (test_forward.ForwardTests.test_logsum) ... ok
+test_nearly_certain_input_log (test_forward.ForwardTests.test_nearly_certain_input_log) ... ok
+test_orientation_and_terminal_sum (test_forward.ForwardTests.test_orientation_and_terminal_sum) ... ok
+test_reference_precision_for_near_certain_symbol (test_forward.ForwardTests.test_reference_precision_for_near_certain_symbol) ... ok
+test_subnormal_input_log (test_forward.ForwardTests.test_subnormal_input_log) ... ok
+test_validation (test_forward.ForwardTests.test_validation) ... ok
+test_work (test_forward.ForwardTests.test_work) ... ok
+test_zero_incoming_column (test_forward.ForwardTests.test_zero_incoming_column) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.007s
+
+OK
+exit 0
+
+$ python -B ledger.py experiment --out recheck
+{
+  "H1_all_pass": true,
+  "H1_method_cases": 744,
+  "H1_max_finite_error": 3.552713678800501e-15,
+  "H2_all_pass": true,
+  "H2_raw_first_sampled_failure": {
+    "ring_ordinary": 2048,
+    "ring_rare": 512,
+    "dense_ordinary": 2048,
+    "dense_rare": 512
+  },
+  "H2_max_finite_error": {
+    "scaled": 1.8189894035458565e-12,
+    "log": 7.312337402254343e-10
+  },
+  "H3_all_pass": true,
+  "H3_pairs": 24,
+  "C1_pass": true,
+  "trap_reference": -921.0340371976183,
+  "trap_methods": {
+    "raw": {
+      "log_likelihood": null,
+      "numeric_zero": true,
+      "steps_evaluated": 1,
+      "transition_terms": 0
+    },
+    "scaled": {
+      "log_likelihood": null,
+      "numeric_zero": true,
+      "steps_evaluated": 1,
+      "transition_terms": 0
+    },
+    "log": {
+      "log_likelihood": -921.0340371976183,
+      "numeric_zero": false,
+      "steps_evaluated": 1,
+      "transition_terms": 0
+    }
+  }
+}
+exit 0
+
+$ python -B precision_probe.py --out recheck-precision.csv
+{
+  "v1_log": 16,
+  "decimal80": 48,
+  "decimal420": 56,
+  "raw": 4,
+  "scaled": 16,
+  "log": 54
+}
+exit 0

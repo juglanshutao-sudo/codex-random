@@ -1,0 +1,10 @@
+Small-tree oracle | arbitrary child interleaving, random-access spill memory
+leaves shapes budgets   checks differences
+     1      1       3        3           0
+     2      1       3        3           0
+     3      2       3        6           0
+     4      5       3       15           0
+     5     14       3       42           0
+     6     42       3      126           0
+     7    132       3      396           0
+total=591 differences=0

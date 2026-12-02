@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universe Patch — offline DMX planner</title>
+<link rel="stylesheet" href="style.css"><script defer src="core.js"></script><script defer src="sample.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap top"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Universe Patch</div>
+<nav aria-label="Project files"><button id="new">New</button><button id="open">Open</button><button id="save">Save project</button><input type="file" id="file" accept=".json,application/json" hidden></nav></div></header>
+<main class="wrap">
+<section class="titlebar"><div><div class="kicker">DMX PATCH SHEET</div><h1 id="projectName"></h1><p class="subtitle" id="summary"></p></div>
+<div class="actions"><button id="rename" class="subtle">Rename</button><button id="undo" class="subtle">Undo</button><button id="preview" class="primary">Preview allocation <span aria-hidden="true">↗</span></button></div></section>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<div class="workspace"><section class="board">
+<div class="boardhead"><div><div class="eyebrow">ADDRESS MAP</div><h2>Universe <span id="uNum"></span></h2></div><label class="switch">View universe<select id="universe"></select></label></div>
+<div class="boardtools"><div class="stats" id="stats"></div><form id="jump"><label for="channel">Channel</label><input id="channel" type="number" min="1" max="512" required inputmode="numeric" value="1"><button>Go</button></form></div>
+<div class="mapwrap"><div class="axis"><span></span><div><span>+00</span><span>+08</span><span>+16</span><span>+24</span></div></div>
+<div id="map" tabindex="0" role="group" aria-label="DMX channel map. Use arrows to select, Enter to edit an occupied channel."></div></div>
+<div class="legend"><span><i class="free"></i>Free</span><span><i class="used"></i>Patched</span><span><i class="locked"></i>Fixed</span><span><i class="held"></i>Reserved</span><span><i class="collision"></i>Overlap</span></div>
+<div class="readout" id="readout" aria-live="polite"></div>
+</section>
+<section class="register"><div class="reghead"><div class="eyebrow">PATCH REGISTER</div><h2>Fixtures &amp; holds</h2></div>
+<div class="tools"><button id="add">+ Fixture</button><button id="reserve">+ Reservation</button></div>
+<div id="records"></div></section></div>
+<section class="handoff"><div><h2>Field handoff</h2><p id="handoffStatus"></p></div><div><button id="csv">Export CSV</button><button id="print">Print sheet</button></div></section>
+</main>
+<article id="printSheet"></article>
+<dialog id="dialog" aria-labelledby="dialogTitle"><form id="form"><div class="dhead"><h2 id="dialogTitle"></h2><button type="button" id="close" aria-label="Close dialog">×</button></div><div id="dialogBody"></div><div id="formError" role="alert" hidden></div><div class="dialogActions" id="dialogActions"></div></form></dialog>
+</body></html>

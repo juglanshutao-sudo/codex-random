@@ -1,0 +1,13 @@
+✔ cargo hand-off leaves a gate occupied until the driver leaves; undo snapshot is exact (2.272211ms)
+✔ movement cannot push a train, enter water, cross a sealed gate, or substitute another cargo (1.038859ms)
+✔ malformed yards, symbols, post-win moves and blocked certificates are rejected (0.935199ms)
+✔ search differentiates resource limit, static deadlock, already solved berth (5.230439ms)
+✔ every original yard has a verified certificate and its known optimum (46.319959ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65.088846

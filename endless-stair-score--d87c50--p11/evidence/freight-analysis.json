@@ -1,0 +1,669 @@
+{
+  "title": "The Third Landing / Freight Return",
+  "sample_rate": 32000,
+  "frames": 296000,
+  "seconds": 9.25,
+  "peak_dbfs": -10.405,
+  "rms_dbfs": [
+    -20.037,
+    -20.038
+  ],
+  "clipped_samples": 0,
+  "ledger_matches_score": true,
+  "seams": [
+    {
+      "frame": 112000,
+      "curvature": 0.05535888671875,
+      "local_p995": 0.07680206298828127,
+      "ratio": 0.7208,
+      "pass": true
+    },
+    {
+      "frame": 131200,
+      "curvature": 0.000640869140625,
+      "local_p995": 0.012519073486328126,
+      "ratio": 0.0512,
+      "pass": true
+    },
+    {
+      "frame": 262400,
+      "curvature": 0.000152587890625,
+      "local_p995": 0.00018310546875,
+      "ratio": 0.8333,
+      "pass": true
+    }
+  ],
+  "spectra": [
+    {
+      "section": 1,
+      "probe": "first quarter",
+      "score_oct": 0.1125,
+      "frame": 28000,
+      "window_frames": 4480,
+      "octave_peaks": [
+        {
+          "hz": 118.93,
+          "error_cents": 0.12,
+          "power_balance": -0.188,
+          "score_balance": -0.188
+        },
+        {
+          "hz": 237.86,
+          "error_cents": 0.15,
+          "power_balance": -0.056,
+          "score_balance": -0.056
+        },
+        {
+          "hz": 475.74,
+          "error_cents": 0.2,
+          "power_balance": 0.129,
+          "score_balance": 0.129
+        },
+        {
+          "hz": 951.58,
+          "error_cents": 0.38,
+          "power_balance": 0.211,
+          "score_balance": 0.211
+        }
+      ],
+      "spatial": {
+        "width": 0.15,
+        "centered": false,
+        "two_active_channels": true,
+        "side_mid_rms_ratio": 0.05611,
+        "peak_balance_ok": true,
+        "pass": true
+      },
+      "pass": true
+    },
+    {
+      "section": 1,
+      "probe": "section midpoint",
+      "score_oct": 0.45,
+      "frame": 56000,
+      "window_frames": 4480,
+      "octave_peaks": [
+        {
+          "hz": 150.29,
+          "error_cents": 0.25,
+          "power_balance": -0.601,
+          "score_balance": -0.601
+        },
+        {
+          "hz": 300.56,
+          "error_cents": 0.2,
+          "power_balance": -0.292,
+          "score_balance": -0.292
+        },
+        {
+          "hz": 601.12,
+          "error_cents": 0.17,
+          "power_balance": 0.31,
+          "score_balance": 0.31
+        },
+        {
+          "hz": 1202.2,
+          "error_cents": 0.13,
+          "power_balance": 0.606,
+          "score_balance": 0.606
+        }
+      ],
+      "spatial": {
+        "width": 0.48,
+        "centered": false,
+        "two_active_channels": true,
+        "side_mid_rms_ratio": 0.19481,
+        "peak_balance_ok": true,
+        "pass": true
+      },
+      "pass": true
+    },
+    {
+      "section": 1,
+      "probe": "octave 1 before",
+      "score_oct": 0.96957,
+      "frame": 82200,
+      "window_frames": 3815,
+      "octave_peaks": [
+        {
+          "hz": 107.74,
+          "error_cents": 0.56,
+          "power_balance": -0.932,
+          "score_balance": -0.932
+        },
+        {
+          "hz": 215.45,
+          "error_cents": 0.33,
+          "power_balance": -0.85,
+          "score_balance": -0.851
+        },
+        {
+          "hz": 430.86,
+          "error_cents": 0.18,
+          "power_balance": -0.342,
+          "score_balance": -0.342
+        },
+        {
+          "hz": 861.62,
+          "error_cents": -0.04,
+          "power_balance": 0.599,
+          "score_balance": 0.599
+        },
+        {
+          "hz": 1722.88,
+          "error_cents": -0.39,
+          "power_balance": 0.896,
+          "score_balance": 0.896
+        }
+      ],
+      "spatial": {
+        "width": 0.7923,
+        "centered": false,
+        "two_active_channels": true,
+        "side_mid_rms_ratio": 0.34452,
+        "peak_balance_ok": true,
+        "pass": true
+      },
+      "pass": true
+    },
+    {
+      "section": 1,
+      "probe": "third quarter",
+      "score_oct": 1.0125,
+      "frame": 84000,
+      "window_frames": 3733,
+      "octave_peaks": [
+        {
+          "hz": 111.0,
+          "error_cents": 0.63,
+          "power_balance": -0.941,
+          "score_balance": -0.941
+        },
+        {
+          "hz": 221.96,
+          "error_cents": 0.32,
+          "power_balance": -0.858,
+          "score_balance": -0.858
+        },
+        {
+          "hz": 443.87,
+          "error_cents": 0.17,
+          "power_balance": -0.326,
+          "score_balance": -0.326
+        },
+        {
+          "hz": 887.63,
+          "error_cents": -0.05,
+          "power_balance": 0.625,
+          "score_balance": 0.626
+        },
+        {
+          "hz": 1774.9,
+          "error_cents": -0.4,
+          "power_balance": 0.909,
+          "score_balance": 0.909
+        }
+      ],
+      "spatial": {
+        "width": 0.81,
+        "centered": false,
+        "two_active_channels": true,
+        "side_mid_rms_ratio": 0.35444,
+        "peak_balance_ok": true,
+        "pass": true
+      },
+      "pass": true
+    },
+    {
+      "section": 1,
+      "probe": "octave 1 after",
+      "score_oct": 1.0309,
+      "frame": 84760,
+      "window_frames": 3700,
+      "octave_peaks": [
+        {
+          "hz": 112.42,
+          "error_cents": 0.53,
+          "power_balance": -0.944,
+          "score_balance": -0.944
+        },
+        {
+          "hz": 224.8,
+          "error_cents": 0.29,
+          "power_balance": -0.86,
+          "score_balance": -0.86
+        },
+        {
+          "hz": 449.57,
+          "error_cents": 0.15,
+          "power_balance": -0.319,
+          "score_balance": -0.318
+        },
+        {
+          "hz": 899.02,
+          "error_cents": -0.07,
+          "power_balance": 0.637,
+          "score_balance": 0.637
+        },
+        {
+          "hz": 1797.67,
+          "error_cents": -0.42,
+          "power_balance": 0.914,
+          "score_balance": 0.914
+        }
+      ],
+      "spatial": {
+        "width": 0.8173,
+        "centered": false,
+        "two_active_channels": true,
+        "side_mid_rms_ratio": 0.35781,
+        "peak_balance_ok": true,
+        "pass": true
+      },
+      "pass": true
+    },
+    {
+      "section": 2,
+      "probe": "section midpoint",
+      "score_oct": 1.8,
+      "frame": 121600,
+      "window_frames": 4480,
+      "octave_peaks": [
+        {
+          "hz": 95.76,
+          "error_cents": -0.01,
+          "power_balance": -0.914,
+          "score_balance": -0.915
+        },
+        {
+          "hz": 191.52,
+          "error_cents": -0.0,
+          "power_balance": -0.852,
+          "score_balance": -0.853
+        },
+        {
+          "hz": 383.04,
+          "error_cents": 0.0,
+          "power_balance": -0.469,
+          "score_balance": -0.469
+        },
+        {
+          "hz": 766.08,
+          "error_cents": 0.0,
+          "power_balance": 0.455,
+          "score_balance": 0.456
+        },
+        {
+          "hz": 1532.17,
+          "error_cents": -0.0,
+          "power_balance": 0.851,
+          "score_balance": 0.85
+        },
+        {
+          "hz": 3064.34,
+          "error_cents": -0.0,
+          "power_balance": 0.915,
+          "score_balance": 0.914
+        }
+      ],
+      "spatial": {
+        "width": 0.755,
+        "centered": false,
+        "two_active_channels": true,
+        "side_mid_rms_ratio": 0.33916,
+        "peak_balance_ok": true,
+        "pass": true
+      },
+      "pass": true
+    },
+    {
+      "section": 3,
+      "probe": "octave 1 before",
+      "score_oct": 1.03746,
+      "frame": 154567,
+      "window_frames": 3057,
+      "octave_peaks": [
+        {
+          "hz": 112.91,
+          "error_cents": 0.28,
+          "power_balance": -0.677,
+          "score_balance": -0.677
+        },
+        {
+          "hz": 225.82,
+          "error_cents": 0.26,
+          "power_balance": -0.526,
+          "score_balance": -0.526
+        },
+        {
+          "hz": 451.61,
+          "error_cents": 0.13,
+          "power_balance": -0.006,
+          "score_balance": -0.006
+        },
+        {
+          "hz": 903.12,
+          "error_cents": -0.05,
+          "power_balance": 0.52,
+          "score_balance": 0.521
+        },
+        {
+          "hz": 1805.36,
+          "error_cents": -0.9,
+          "power_balance": 0.675,
+          "score_balance": 0.675
+        }
+      ],
+      "spatial": {
+        "width": 0.5039,
+        "centered": false,
+        "two_active_channels": true,
+        "side_mid_rms_ratio": 0.21797,
+        "peak_balance_ok": true,
+        "pass": true
+      },
+      "pass": true
+    },
+    {
+      "section": 3,
+      "probe": "octave 1 after",
+      "score_oct": 0.96298,
+      "frame": 157127,
+      "window_frames": 3131,
+      "octave_peaks": [
+        {
+          "hz": 107.25,
+          "error_cents": 0.61,
+          "power_balance": -0.669,
+          "score_balance": -0.669
+        },
+        {
+          "hz": 214.46,
+          "error_cents": 0.26,
+          "power_balance": -0.533,
+          "score_balance": -0.533
+        },
+        {
+          "hz": 428.89,
+          "error_cents": 0.14,
+          "power_balance": -0.044,
+          "score_balance": -0.044
+        },
+        {
+          "hz": 857.69,
+          "error_cents": -0.03,
+          "power_balance": 0.494,
+          "score_balance": 0.494
+        },
+        {
+          "hz": 1714.59,
+          "error_cents": -0.84,
+          "power_balance": 0.661,
+          "score_balance": 0.661
+        }
+      ],
+      "spatial": {
+        "width": 0.4941,
+        "centered": false,
+        "two_active_channels": true,
+        "side_mid_rms_ratio": 0.21309,
+        "peak_balance_ok": true,
+        "pass": true
+      },
+      "pass": true
+    },
+    {
+      "section": 3,
+      "probe": "first quarter",
+      "score_oct": 0.77188,
+      "frame": 164000,
+      "window_frames": 3350,
+      "octave_peaks": [
+        {
+          "hz": 93.94,
+          "error_cents": 0.52,
+          "power_balance": -0.642,
+          "score_balance": -0.642
+        },
+        {
+          "hz": 187.86,
+          "error_cents": 0.35,
+          "power_balance": -0.536,
+          "score_balance": -0.536
+        },
+        {
+          "hz": 375.69,
+          "error_cents": 0.19,
+          "power_balance": -0.126,
+          "score_balance": -0.126
+        },
+        {
+          "hz": 751.31,
+          "error_cents": 0.04,
+          "power_balance": 0.42,
+          "score_balance": 0.42
+        },
+        {
+          "hz": 1502.04,
+          "error_cents": -0.63,
+          "power_balance": 0.617,
+          "score_balance": 0.617
+        }
+      ],
+      "spatial": {
+        "width": 0.4641,
+        "centered": false,
+        "two_active_channels": true,
+        "side_mid_rms_ratio": 0.19634,
+        "peak_balance_ok": true,
+        "pass": true
+      },
+      "pass": true
+    },
+    {
+      "section": 3,
+      "probe": "section midpoint",
+      "score_oct": 0.0375,
+      "frame": 196800,
+      "window_frames": 4480,
+      "octave_peaks": [
+        {
+          "hz": 112.92,
+          "error_cents": 0.4,
+          "power_balance": -0.366,
+          "score_balance": -0.366
+        },
+        {
+          "hz": 225.83,
+          "error_cents": 0.26,
+          "power_balance": -0.186,
+          "score_balance": -0.186
+        },
+        {
+          "hz": 451.64,
+          "error_cents": 0.22,
+          "power_balance": 0.162,
+          "score_balance": 0.162
+        },
+        {
+          "hz": 903.28,
+          "error_cents": 0.2,
+          "power_balance": 0.359,
+          "score_balance": 0.359
+        }
+      ],
+      "spatial": {
+        "width": 0.275,
+        "centered": false,
+        "two_active_channels": true,
+        "side_mid_rms_ratio": 0.10801,
+        "peak_balance_ok": true,
+        "pass": true
+      },
+      "pass": true
+    },
+    {
+      "section": 3,
+      "probe": "octave 0 before",
+      "score_oct": 0.02241,
+      "frame": 197648,
+      "window_frames": 4480,
+      "octave_peaks": [
+        {
+          "hz": 111.75,
+          "error_cents": 0.4,
+          "power_balance": -0.36,
+          "score_balance": -0.359
+        },
+        {
+          "hz": 223.48,
+          "error_cents": 0.26,
+          "power_balance": -0.183,
+          "score_balance": -0.183
+        },
+        {
+          "hz": 446.94,
+          "error_cents": 0.22,
+          "power_balance": 0.159,
+          "score_balance": 0.158
+        },
+        {
+          "hz": 893.89,
+          "error_cents": 0.21,
+          "power_balance": 0.352,
+          "score_balance": 0.352
+        }
+      ],
+      "spatial": {
+        "width": 0.2697,
+        "centered": false,
+        "two_active_channels": true,
+        "side_mid_rms_ratio": 0.10561,
+        "peak_balance_ok": true,
+        "pass": true
+      },
+      "pass": true
+    },
+    {
+      "section": 3,
+      "probe": "octave 0 after",
+      "score_oct": -0.02196,
+      "frame": 200208,
+      "window_frames": 4480,
+      "octave_peaks": [
+        {
+          "hz": 108.37,
+          "error_cents": 0.45,
+          "power_balance": -0.339,
+          "score_balance": -0.339
+        },
+        {
+          "hz": 216.71,
+          "error_cents": 0.25,
+          "power_balance": -0.173,
+          "score_balance": -0.173
+        },
+        {
+          "hz": 433.41,
+          "error_cents": 0.23,
+          "power_balance": 0.148,
+          "score_balance": 0.148
+        },
+        {
+          "hz": 866.84,
+          "error_cents": 0.26,
+          "power_balance": 0.332,
+          "score_balance": 0.332
+        }
+      ],
+      "spatial": {
+        "width": 0.2536,
+        "centered": false,
+        "two_active_channels": true,
+        "side_mid_rms_ratio": 0.09774,
+        "peak_balance_ok": true,
+        "pass": true
+      },
+      "pass": true
+    },
+    {
+      "section": 3,
+      "probe": "third quarter",
+      "score_oct": -0.40312,
+      "frame": 229600,
+      "window_frames": 4480,
+      "octave_peaks": [
+        {
+          "hz": 83.2,
+          "error_cents": 0.25,
+          "power_balance": -0.113,
+          "score_balance": -0.113
+        },
+        {
+          "hz": 166.38,
+          "error_cents": 0.15,
+          "power_balance": -0.047,
+          "score_balance": -0.047
+        },
+        {
+          "hz": 332.77,
+          "error_cents": 0.2,
+          "power_balance": 0.062,
+          "score_balance": 0.062
+        },
+        {
+          "hz": 665.63,
+          "error_cents": 0.4,
+          "power_balance": 0.118,
+          "score_balance": 0.118
+        }
+      ],
+      "spatial": {
+        "width": 0.0859,
+        "centered": false,
+        "two_active_channels": true,
+        "side_mid_rms_ratio": 0.02994,
+        "peak_balance_ok": true,
+        "pass": true
+      },
+      "pass": true
+    },
+    {
+      "section": 4,
+      "probe": "section midpoint",
+      "score_oct": -0.55,
+      "frame": 279200,
+      "window_frames": 4480,
+      "octave_peaks": [
+        {
+          "hz": 75.13,
+          "error_cents": -0.05,
+          "power_balance": 0.0,
+          "score_balance": -0.0
+        },
+        {
+          "hz": 150.26,
+          "error_cents": -0.0,
+          "power_balance": 0.0,
+          "score_balance": -0.0
+        },
+        {
+          "hz": 300.53,
+          "error_cents": 0.0,
+          "power_balance": 0.0,
+          "score_balance": 0.0
+        }
+      ],
+      "spatial": {
+        "width": 0.0,
+        "centered": true,
+        "two_active_channels": true,
+        "side_mid_rms_ratio": 0.0,
+        "peak_balance_ok": true,
+        "pass": true
+      },
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,14 @@
+Independent quantized input enclosure, exact mixed-law yield 41417/48000
+grid_mm=0.010000 yield_lower=0.79203125 yield_upper=0.91726562
+grid_mm=0.002500 yield_lower=0.84671310 yield_upper=0.87796677
+grid_mm=0.000625 yield_lower=0.85891574 yield_upper=0.86672830
+Independent seeds 100..115, prefix sample count, yield/mean RMSE, variance MAE, Wilson coverage
+n=  512 yield_rmse=0.01080183 mean_rmse_mm=0.00342438 var_mae_mm2=0.00023408 cover=15/16
+n= 2048 yield_rmse=0.00711832 mean_rmse_mm=0.00134995 var_mae_mm2=0.00012884 cover=15/16
+n= 8192 yield_rmse=0.00352333 mean_rmse_mm=0.00060763 var_mae_mm2=0.00005877 cover=16/16
+n=32768 yield_rmse=0.00211828 mean_rmse_mm=0.00033233 var_mae_mm2=0.00002279 cover=15/16
+Design scenarios, exact support, variance, probability
+baseline range= ['-0.04', '0.42'] variance= 217/45000 yield= 41417/48000 (86.285417%)
+narrow-pocket range= ['0.01', '0.37'] variance= 209/90000 yield= 740039/768000 (96.359245%)
+narrow-slide range= ['-0.015', '0.395'] variance= 3247/720000 yield= 18849703/21504000 (87.656729%)
+shared-liner-size range= ['-0.04', '0.42'] variance= 53/9000 yield= 49/60 (81.666667%)

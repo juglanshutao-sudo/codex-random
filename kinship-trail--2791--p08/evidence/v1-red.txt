@@ -1,0 +1,96 @@
+test_audit_and_people_entrypoints (test_cli.KinshipTest.test_audit_and_people_entrypoints) ... FAIL
+test_broken_links_never_certified (test_cli.KinshipTest.test_broken_links_never_certified) ... FAIL
+test_limited_equal_shortest_paths (test_cli.KinshipTest.test_limited_equal_shortest_paths) ... FAIL
+test_public_child_edge_and_void_placeholder (test_cli.KinshipTest.test_public_child_edge_and_void_placeholder) ... FAIL
+test_remarriage_two_distinct_families_and_original_lines (test_cli.KinshipTest.test_remarriage_two_distinct_families_and_original_lines) ... FAIL
+test_scope_of_adoption_and_citation (test_cli.KinshipTest.test_scope_of_adoption_and_citation) ... FAIL
+test_zero_disconnected_and_unknown (test_cli.KinshipTest.test_zero_disconnected_and_unknown) ... FAIL
+
+======================================================================
+FAIL: test_audit_and_people_entrypoints (test_cli.KinshipTest.test_audit_and_people_entrypoints)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_cli.py", line 65, in test_audit_and_people_entrypoints
+    got = self.result("audit","examples/upstream/pedi-1.ged")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_cli.py", line 18, in result
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/kinship-trail--2791--p08/kinship.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_broken_links_never_certified (test_cli.KinshipTest.test_broken_links_never_certified)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_cli.py", line 58, in test_broken_links_never_certified
+    got = self.result("path","examples/broken.ged","A","B")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_cli.py", line 18, in result
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/kinship-trail--2791--p08/kinship.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_limited_equal_shortest_paths (test_cli.KinshipTest.test_limited_equal_shortest_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_cli.py", line 47, in test_limited_equal_shortest_paths
+    got = self.result("path","examples/mixed.ged","SIB","C","--limit","1")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_cli.py", line 18, in result
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/kinship-trail--2791--p08/kinship.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_public_child_edge_and_void_placeholder (test_cli.KinshipTest.test_public_child_edge_and_void_placeholder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_cli.py", line 31, in test_public_child_edge_and_void_placeholder
+    got = self.result("path", "examples/upstream/maximal70-tree1.ged", "I4", "I1")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_cli.py", line 18, in result
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/kinship-trail--2791--p08/kinship.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_remarriage_two_distinct_families_and_original_lines (test_cli.KinshipTest.test_remarriage_two_distinct_families_and_original_lines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_cli.py", line 22, in test_remarriage_two_distinct_families_and_original_lines
+    got = self.result("path", "examples/upstream/remarriage2.ged", "I1", "I2")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_cli.py", line 18, in result
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/kinship-trail--2791--p08/kinship.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_scope_of_adoption_and_citation (test_cli.KinshipTest.test_scope_of_adoption_and_citation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_cli.py", line 38, in test_scope_of_adoption_and_citation
+    got = self.result("path","examples/mixed.ged","C","U")["paths"][0][0]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_cli.py", line 18, in result
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/kinship-trail--2791--p08/kinship.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_zero_disconnected_and_unknown (test_cli.KinshipTest.test_zero_disconnected_and_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_cli.py", line 53, in test_zero_disconnected_and_unknown
+    self.assertEqual(self.result("path","examples/mixed.ged","Z","Z")["paths"], [[]])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_cli.py", line 18, in result
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/kinship-trail--2791--p08/kinship.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.134s
+
+FAILED (failures=7)

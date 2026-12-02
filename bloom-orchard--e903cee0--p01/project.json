@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e903cee0",
+  "project_id": "20261201-e903cee0-P01",
+  "slot": "P01",
+  "name": "Bloom Orchard",
+  "summary": "位块式布隆过滤器会多报多少次命中。Compare global versus blocked Bloom probes with analytic false-positive predictions and empirical occupancy mixing.",
+  "category": "G",
+  "purpose": "Storage researchers choosing a negative membership filter",
+  "main_user_action": "Sweep filter loads and locality partition sizes",
+  "core_mechanism": "Compare global versus blocked Bloom probes with analytic false-positive predictions and empirical occupancy mixing",
+  "inputs_outputs": "Key populations and bit budgets to load and false-positive distributions",
+  "path": "bloom-orchard--e903cee0--p01",
+  "owner": "/root/p01",
+  "status": "研发及独立复验通过",
+  "research": true,
+  "claim_sequence": 209,
+  "initial_claim_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
+  "v1_code_commit": "012e55af5dac2289aa95a50d781b9555ca1f7664",
+  "final_code_commit": "f1025c9dcbe6d269b33a9c89f20b5cb7b0676840",
+  "demo": "evidence/summary.csv",
+  "evidence": "evidence/trials.csv",
+  "run": "python bloom_orchard.py study --output /tmp/bloom-results",
+  "checks": [
+    "python -B -m unittest discover -s tests -v"
+  ],
+  "research_result": "在登记范围内获得支持",
+  "review": "REVIEW.md",
+  "review_files": [
+    "reviews/P01-final.md",
+    "reviews/P01-method.md",
+    "reviews/P01-question.md",
+    "reviews/P01-repro.md"
+  ]
+}

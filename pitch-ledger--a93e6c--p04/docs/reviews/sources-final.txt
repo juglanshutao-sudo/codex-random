@@ -1,0 +1,52 @@
++ set -e
++ python -B verify.py
+372 readings · 124 clips · /tmp/a93e6c-rsources-final-snapshot/pitch-ledger--a93e6c--p04/tmp3h5iqm76/report.md
+Seed 8401: 124 PCM hashes, 372 case/method pairs, 33 summary rows, three harmonic-spectrum checks and bytewise reproduction verified.
+372 readings · 124 clips · /tmp/a93e6c-rsources-final-snapshot/pitch-ledger--a93e6c--p04/tmpmcuwqb1v/report.md
+Seed 217: 124 PCM hashes, 372 case/method pairs, 33 summary rows, three harmonic-spectrum checks and bytewise reproduction verified.
+372 readings · 124 clips · /tmp/a93e6c-rsources-final-snapshot/pitch-ledger--a93e6c--p04/tmpvglwm8ob/report.md
+Seed 27: 124 PCM hashes, 372 case/method pairs, 33 summary rows, three harmonic-spectrum checks and bytewise reproduction verified.
+384 measurements in /tmp/a93e6c-rsources-final-snapshot/pitch-ledger--a93e6c--p04/tmpxp7r23xd
+248 frozen primary records unchanged; 384 phase-sweep rows and the sensitivity appendix reproduced.
++ python -B study.py measure evidence/v3/8401/wav/weak_odd-p3-r1.wav
+yin  392.096585 Hz     first_trough
+acf  65.333249 Hz      strongest_peak
+acf_early  391.956322 Hz     earliest_near_peak
++ python -B boundary_probe.py --out /tmp/a93e6c-rsources-final-edges
+384 measurements in /tmp/a93e6c-rsources-final-edges
++ cmp /tmp/a93e6c-rsources-final-edges/boundary.csv evidence/edges-v3/boundary.csv
++ python -B appendix.py --evidence evidence
++ cmp /tmp/a93e6c-rsources-final-appendix.md evidence/sensitivity.md
++ PYTHONPATH=.
++ python -B /tmp/a93e6c-rsources-p04.py
+8401 H1 correct yin=30 acf=12 acf earliest within 0.02=30
+8401 weak_odd octave_up yin=15 acf=0 acf earliest within 0.02=15
+8401 even_only correct yin=15 acf=0 acf earliest within 0.02=15
+8401 snr0 miss yin=15 acf=15 acf earliest within 0.02=15
+8401 snr20 miss yin=0 acf=0 acf earliest within 0.02=0
+217 H1 correct yin=30 acf=12 acf earliest within 0.02=30
+217 weak_odd octave_up yin=15 acf=0 acf earliest within 0.02=15
+217 even_only correct yin=15 acf=0 acf earliest within 0.02=15
+217 snr0 miss yin=15 acf=15 acf earliest within 0.02=15
+217 snr20 miss yin=0 acf=0 acf earliest within 0.02=0
++ PYTHONPATH=.
++ python -B /tmp/a93e6c-rsources-final-probe-p04.py
+8401 H1 {'yin': 30, 'acf': 12, 'acf_early': 30}
+8401 weak octave_up {'yin': 15, 'acf': 0, 'acf_early': 15}
+8401 even correct {'yin': 15, 'acf': 0, 'acf_early': 15}
+8401 6dB correct {'yin': 4, 'acf': 4, 'acf_early': 15}
+8401 0dB miss {'yin': 15, 'acf': 15, 'acf_early': 15}
+8401 20dB miss {'yin': 0, 'acf': 0, 'acf_early': 0}
+217 H1 {'yin': 30, 'acf': 12, 'acf_early': 30}
+217 weak octave_up {'yin': 15, 'acf': 0, 'acf_early': 15}
+217 even correct {'yin': 15, 'acf': 0, 'acf_early': 15}
+217 6dB correct {'yin': 6, 'acf': 8, 'acf_early': 15}
+217 0dB miss {'yin': 15, 'acf': 15, 'acf_early': 15}
+217 20dB miss {'yin': 0, 'acf': 0, 'acf_early': 0}
+27 H1 {'yin': 30, 'acf': 12, 'acf_early': 30}
+27 weak octave_up {'yin': 15, 'acf': 0, 'acf_early': 15}
+27 even correct {'yin': 15, 'acf': 0, 'acf_early': 15}
+27 6dB correct {'yin': 6, 'acf': 4, 'acf_early': 14}
+27 0dB miss {'yin': 15, 'acf': 15, 'acf_early': 15}
+27 20dB miss {'yin': 0, 'acf': 0, 'acf_early': 0}
+Final archive integrity verified against ba1cfdb0518f93a053353281649110ea3180b521: 90 tracked blobs.

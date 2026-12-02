@@ -1,0 +1,14 @@
+test_absent_missing_and_sealed_archive (test_flow.Flow.test_absent_missing_and_sealed_archive) ... ok
+test_an_invalid_batch_never_seals_or_scores (test_flow.Flow.test_an_invalid_batch_never_seals_or_scores) ... ok
+test_only_code_cards_serializable_and_reprintable (test_flow.Flow.test_only_code_cards_serializable_and_reprintable) ... ok
+test_received_invalid_ballots_are_audited_separately (test_flow.Flow.test_received_invalid_ballots_are_audited_separately) ... ok
+test_staff_identification_and_sample_key_are_in_repeated_header (test_flow.Flow.test_staff_identification_and_sample_key_are_in_repeated_header) ... ok
+test_zero_returns_does_not_make_a_statistical_claim (test_flow.Flow.test_zero_returns_does_not_make_a_statistical_claim) ... ok
+test_every_allocated_code_identifies_only_one_cup (test_model.Method.test_every_allocated_code_identifies_only_one_cup) ... ok
+test_independent_enumeration_of_guessing (test_model.Method.test_independent_enumeration_of_guessing) ... ok
+test_reject_invalid_statistical_inputs (test_model.Method.test_reject_invalid_statistical_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.878s
+
+OK

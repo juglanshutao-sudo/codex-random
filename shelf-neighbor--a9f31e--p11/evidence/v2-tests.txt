@@ -1,0 +1,14 @@
+test_corrupt_models_are_rejected_by_both_read_entry_points (test_reopen.ReopenTests.test_corrupt_models_are_rejected_by_both_read_entry_points) ... ok
+test_cli_returns_valid_json_and_clean_error (test_shelf.ShelfTests.test_cli_returns_valid_json_and_clean_error) ... ok
+test_empty_splits_and_exhausted_catalog (test_shelf.ShelfTests.test_empty_splits_and_exhausted_catalog) ... ok
+test_hand_count_and_contribution_ledger (test_shelf.ShelfTests.test_hand_count_and_contribution_ledger) ... ok
+test_history_is_binary_and_fit_independent_of_future (test_shelf.ShelfTests.test_history_is_binary_and_fit_independent_of_future) ... ok
+test_holdout_counts_and_cold_fallback (test_shelf.ShelfTests.test_holdout_counts_and_cold_fallback) ... ok
+test_immutable_outputs_invalid_csv_no_partial_writes (test_shelf.ShelfTests.test_immutable_outputs_invalid_csv_no_partial_writes) ... ok
+test_mark_and_restore (test_shelf.ShelfTests.test_mark_and_restore) ... ok
+test_reject_holdout_correction_missing_id_and_wrong_source (test_shelf.ShelfTests.test_reject_holdout_correction_missing_id_and_wrong_source) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.179s
+
+OK

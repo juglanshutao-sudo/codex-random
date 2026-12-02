@@ -1,0 +1,10 @@
+可达图完整  ·  4 个标识  ·  6 条已记录的触发边
+死锁可达，最短 2 步
+    0  初始  →  a_idle=1 b_idle=1 a_wait=0 b_wait=0 x_free=1 y_free=1
+    1  a_get_x  →  a_idle=0 b_idle=1 a_wait=1 b_wait=0 x_free=0 y_free=1
+    2  b_get_y  →  a_idle=0 b_idle=0 a_wait=1 b_wait=1 x_free=0 y_free=0
+重放通过  ·  2 步
+    0  初始  →  a_idle=1 b_idle=1 a_wait=0 b_wait=0 x_free=1 y_free=1
+    1  a_get_x  →  a_idle=0 b_idle=1 a_wait=1 b_wait=0 x_free=0 y_free=1
+    2  b_get_y  →  a_idle=0 b_idle=0 a_wait=1 b_wait=1 x_free=0 y_free=0
+输入网语义往返一致

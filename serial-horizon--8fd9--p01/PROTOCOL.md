@@ -16,3 +16,7 @@
 - Clark、Gonye、Miller 推导以样本最大值 M 及样本数 k 估计末号的 (1+1/k)M−1，并给出累积分布。本项目将这两个式子做成独立可检查的整数运算与枚举检验。论文还研究未知最小编号；主实验固定起始标签为 1。[Lessons from the German Tank Problem，第 2 节](https://arxiv.org/abs/2101.08162)
 - O’Neill 的有限总体次序统计量研究给出最大值的充分性、修正估计方差，并强调现实取样条件和样本量的限制。我们输出未取整的有理数估计，以及检查频率学覆盖率的逐最大值计数。[The Distribution of Order Statistics Under Sampling Without Replacement，第 5 节](https://d-nb.info/1382323751/34)
 - 多工厂推广论文把断开的号段建模成多个不相交的连续区间；最高标签和实物总数因此需要分开定义。这里保留已知缺口作反例，在同一批抽样上对两个真值分别评分；未知多号段的估计是该论文另行解决的问题。[The German Tank Problem with Multiple Factories，第 1 节](https://web.williams.edu/Mathematics/sjmiller/public_html/math/papers/GermanTankProblem_MultipleFactories_v42.pdf)
+
+## V3 补充协议（独立审查后、顺序实验运行前）
+
+审查者提出双次查看反例。保留原始 H1–H3，新增 H4：顺序均匀无放回抽样，N=20、最多看 T=2 次、置信度 4/5；首张 ≤4 就停，否则停在第二张。逐一重放 380 个有序结果，复核原固定样本上限在两次固定查看及选择性停时的命中数 304、308、264，再以每次 α/T 的区间比较。第二个设计 N=100、最多连续查看 10 次、置信度 19/20，用有序路径动态规划计算在所有查看时刻均覆盖的概率，并保存最后时刻覆盖率及区间宽度。预期未经调整的联合覆盖低于 95%，平均分摊失误预算后联合覆盖达到 95%；用小规模全排列作为独立运算基准。预算 T 须在第一张出现前固定，不对有缺号或偏抽的总体外推。

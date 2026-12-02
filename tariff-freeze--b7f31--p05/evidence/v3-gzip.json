@@ -1,0 +1,47 @@
+{
+  "attribution": {
+    "deepest_difference": "compression-only",
+    "first_gzip_header_delta": {
+      "mtime": [
+        1700000000,
+        1700000100
+      ]
+    },
+    "tar_bytes_equal": true
+  },
+  "changes": [],
+  "counts": {},
+  "equal_time_spellings": [],
+  "left": {
+    "compression": "gzip",
+    "first_gzip_header": {
+      "flags": 0,
+      "mtime": 1700000000,
+      "os": 255,
+      "xfl": 2
+    },
+    "members": 2,
+    "name": "/tmp/tariff-freeze-b7-p05-v3/wrap-a.tgz",
+    "sha256": "229f91d4b6b5179ca752c57274addd361300d5590ebe7b08e2471cb8cbeb031e",
+    "tar_sha256": "3e0077d754a9ffd61347695358574776a579a83da3dd1efc6a9687d2f9f42da8"
+  },
+  "order": {
+    "minimum_moves": 0,
+    "witness": []
+  },
+  "right": {
+    "compression": "gzip",
+    "first_gzip_header": {
+      "flags": 0,
+      "mtime": 1700000100,
+      "os": 255,
+      "xfl": 2
+    },
+    "members": 2,
+    "name": "/tmp/tariff-freeze-b7-p05-v3/wrap-b.tgz",
+    "sha256": "a366f8267b9e9488d0fb809f9c5541b46c483dc8281001f0bdd58171c3e017ed",
+    "tar_sha256": "3e0077d754a9ffd61347695358574776a579a83da3dd1efc6a9687d2f9f42da8"
+  },
+  "schema": "tariff-freeze/1",
+  "verdict": "representation-only"
+}

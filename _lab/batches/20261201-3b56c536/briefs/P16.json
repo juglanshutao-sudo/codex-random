@@ -1,0 +1,57 @@
+{
+  "title": "Typecase Census",
+  "slug": "typecase-census",
+  "category": "G",
+  "audience": "Font and document engineers distributing a limited set of typefaces",
+  "action": "Supply several font files and a required Unicode repertoire, select a small fallback collection and inspect the coverage witness",
+  "mechanism": "Extract Unicode scalar coverage from actual font cmap tables, solve exact minimum set cover with explicit limits and deterministic tied choices, verify the certificate on a second pass",
+  "io": "Font files and text/repertoire → selected file set, uncovered scalars, per-font witnesses and small-instance optimality check",
+  "difference": [
+    "Glyph Ration audits BDF glyph metrics; Glyph Proof compares shaped outputs. Here the decision selects the smallest feasible subset of actual font files covering a specified scalar repertoire."
+  ],
+  "project_id": "20261201-3b56c536-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "batch_id": "20261201-3b56c536",
+  "project_path": "projects/typecase-census--3b56c536--p16",
+  "card": {
+    "title": "Typecase Census",
+    "slug": "typecase-census",
+    "role": "primary",
+    "category": "G · font engineering / combinatorial optimization",
+    "user": "A font or localization engineer preparing a finite bundle for an offline document with a known Unicode repertoire.",
+    "action": "Submit text or a code-point list and actual font files, then inspect the smallest set covering every coverable scalar and the characters still missing from the bundle.",
+    "core_mechanism": "Extract the preferred Unicode cmap from each sfnt face, discard glyph ID zero, intersect with the requested scalar set, and solve minimum-cardinality set cover exactly over the reachable union. Use an admissible lower bound and deterministic lexicographic tie-breaking. Construct a private witness for each selected face and bind its evidence to font bytes.",
+    "inputs_outputs": "UTF-8 corpus or code-point repertoire and local TTF/OTF files → selected face IDs and SHA-256 digests, uncovered scalars, per-font private scalar with positive and negative membership across the selected set, explicit optimization status, deterministic attribution, and verifiable per-font witness records. In signed mode sign canonical evidence with a caller-supplied private key and verify separately with the trusted public key.",
+    "hard_parts": [
+      "Read actual Unicode mappings from format 4 and 12 correctly, distinguish gid zero from an intentionally blank mapped glyph, support supplementary-plane scalars, and document the preferred-subtable policy for conflicting cmaps.",
+      "Guarantee minimum count and stable ties despite overlaps, duplicated candidates and missing targets. An irredundant cover's private scalar proves necessity within that selection only; use an independent exhaustive oracle or global lower-bound search to establish optimality."
+    ],
+    "risk": "Scalar coverage alone cannot predict shaped ligatures, combining-cluster rendering or variation-selector sequences. If a search bound interrupts optimization, the result must display the incumbent, proven lower bound and incomplete status. A hash can identify bytes, while signature authenticity requires the verifier to trust a separate public key.",
+    "acceptance": [
+      "Create real fixture fonts A={1,2,3,4}, B={1,2,5}, C={3,4,6}, mapping the numbers to six ordinary Unicode scalars. Greedy coverage first chooses A and requires three faces; an exhaustive subset oracle returns the unique optimum B,C. Add an unmapped target and verify it appears only under unresolved.",
+      "Make equivalent candidate faces with different IDs and verify the specified tie rule on shuffled inputs. Include a format 12 supplementary scalar, a space mapped to a nonzero blank glyph, gid-zero mapping, empty repertoire, an absent Unicode cmap and invalid surrogate ranges.",
+      "Independently reopen every selected font, verify its digest, recompute its positive and negative private-witness memberships, and check union coverage. Verify canonical signed records against the trusted public key and fail verification after mutation. Include a combining sequence that is reported as scalar membership only, and an interrupted search that cannot claim optimality."
+    ],
+    "conditions": "Document scalar extraction and normalization (default literal text, optional explicit normalization), supported single-face Unicode sfnt files, disclosed handling of variation selectors and controls, bounded exact search and tie policy. Synthetic fonts can be produced locally with fontTools and an openly licensed installed face provides a smoke case. Keyed evidence uses a documented standard algorithm such as Ed25519 and a separate public verification key.",
+    "value": "The engineer receives an inspectable minimum file count for the supplied repertoire, a missing-character list, and font-bound evidence explaining why each chosen face is needed.",
+    "real_need": "CSS Fonts asks authors to tailor font choice to their content, including normalization, and describes the missing-glyph behavior when no candidate supplies a character. Fontconfig already trims later fonts adding zero new Unicode coverage in its match-ranked order, demonstrating a real coverage-deduplication task. The proposed audit answers the separate minimum-count question for a supplied repertoire.",
+    "references": [
+      [
+        "fontTools cmap documentation",
+        "https://fonttools.readthedocs.io/en/latest/ttLib/tables/_c_m_a_p.html",
+        "getBestCmap returns the preferred available Unicode cmap or None and orders full-repertoire tables ahead of BMP alternatives."
+      ],
+      [
+        "Fontconfig developers reference, FcFontSort",
+        "https://fontconfig.pages.freedesktop.org/fontconfig/fontconfig-devel/",
+        "FcFontSort ranks by match closeness and optionally elides fonts adding no coverage beyond earlier fonts. It can also return the union of the fonts' Unicode coverage."
+      ],
+      [
+        "W3C CSS Fonts Module Level 4, matching clusters and character handling",
+        "https://www.w3.org/TR/css-fonts-4/#cluster-matching",
+        "CSS specifies cluster and variation-sequence matching and notes that font authors may need distinct repertoires for composed and decomposed text. Those rules establish why scalar evidence has explicit limits."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "images": [
+    {
+      "id": 1,
+      "file_name": "card-6.jpg",
+      "width": 20,
+      "height": 32
+    },
+    {
+      "id": 2,
+      "file_name": "card-2.jpg",
+      "width": 32,
+      "height": 20
+    }
+  ],
+  "annotations": [
+    {
+      "id": 101,
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        10,
+        2,
+        7,
+        11
+      ],
+      "area": 77,
+      "segmentation": [
+        [
+          17,
+          2,
+          17,
+          13,
+          10,
+          13,
+          10,
+          2
+        ]
+      ],
+      "keypoints": [
+        16,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "num_keypoints": 1,
+      "iscrowd": 0
+    },
+    {
+      "id": 102,
+      "image_id": 2,
+      "category_id": 1,
+      "bbox": [
+        19,
+        3,
+        11,
+        7
+      ],
+      "area": 77,
+      "segmentation": [
+        [
+          30,
+          3,
+          19,
+          3,
+          19,
+          10,
+          30,
+          10
+        ]
+      ],
+      "keypoints": [
+        29,
+        3,
+        2,
+        0,
+        0,
+        0
+      ],
+      "num_keypoints": 1,
+      "iscrowd": 0
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "ochre card",
+      "keypoints": [
+        "corner",
+        "hidden"
+      ],
+      "skeleton": []
+    }
+  ],
+  "exif_frames": {
+    "version": 2,
+    "geometry_sha256": "24dadde3f8b9c4aaea9ed49e1b151577190e879a809ebd0e0b37996a1563fa1d",
+    "frame": "display"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name":"失效示例 / 标样读数与空白一致",
+  "fill_first":"sample","pressure_unit":"kPa","standard_cm3":5,"mass_g":20,
+  "cycles":[
+    {"id":"b","kind":"blank","base":0,"high":30,"equilibrium":20},
+    {"id":"c","kind":"standard","base":0,"high":30,"equilibrium":20},
+    {"id":"s","kind":"sample","base":0,"high":20,"equilibrium":10}
+  ]
+}

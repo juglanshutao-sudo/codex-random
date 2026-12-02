@@ -1,0 +1,58 @@
+{
+  "title": "Domino Scorebook",
+  "slug": "domino-scorebook",
+  "category": "B",
+  "audience": "Solo strategy puzzle players",
+  "action": "Extend a two-ended chain, choose the next disabled tile under the placement rule, play themed finite chapters and replay a winning route",
+  "mechanism": "Open domino tableau couples endpoint matching to a deterministic changing set of temporarily or permanently unavailable future tiles; exhaustive finite game search provides solution continuations and scored replay",
+  "io": "Authored deal and placement decisions → branching play, score, completion and verifiable replay",
+  "difference": [
+    "Previously registered time-echo game synchronizes past movements. This design uses no timing or replayed avatar, and derives its strategy from physical tile adjacency and future availability."
+  ],
+  "project_id": "20261201-3b56c536-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "batch_id": "20261201-3b56c536",
+  "project_path": "projects/domino-scorebook--3b56c536--p09",
+  "card": {
+    "slug": "domino-scorebook",
+    "title": "Domino Scorebook / 翻骨牌簿",
+    "category": "B",
+    "status": "recommended",
+    "user_action": "Choose a domino from a face-up ring and attach it to the left or right end of a chain. Preview which neighbor that direction will permanently turn down, then decide whether a quick score is worth losing that tile.",
+    "mechanism": "Single-player, full information. A fixed starting domino supplies ordered left and right ends. On each move choose a live rack position and L or R whose exposed pip matches one end of that tile; flip the tile as needed so the unused pip becomes the new endpoint. Doubles add no branch. Remove the played tile from its rack slot. A left attachment turns down the next still-face-up tile clockwise from that slot; a right attachment turns down the next still-face-up tile counterclockwise. Skip empty or face-down slots and wrap the ring. If no other tile remains, burn nothing. Burned tiles stay unavailable until restart. Pips, order and burn previews are public. Score 1 plus the newly exposed pip, plus 3 when the resulting two ends match. End immediately when no face-up tile can attach. A replay records rack IDs and placement side; a blocked hand can be reviewed or replayed.",
+    "inputs_outputs": "Ordered seed and face-up rack, player choices of tile ID and side → oriented chain, burn ledger, score and terminal status. A replay includes board ID/version, then moves; readback recomputes moves and score.",
+    "hard_parts": [
+      "Treat L and R separately even if displayed endpoint pips agree: they can burn different neighbors. Make ID, orientation, clockwise direction, wrap-around, depleted ring and undo/redos explicit.",
+      "Find authored puzzles in which a tempting high exposed pip destroys a necessary future move. Compare optimal continuation with immediate-gain greedy play on exactly the same boards, not curated score text."
+    ],
+    "uncertainty": "Optimal strategy may collapse to maximizing the new pip or never changing ends. Reject or revise boards without a validated greedy trap or genuinely distinct opposite-side outcome.",
+    "acceptance": "Three authored challenge boards teach matching, directional sacrifice, and a delayed bonus in turn; suggested rack sizes 5, 7 and 9. Independently enumerate legal terminal histories for each; record optimum, witness and one lower-scoring legal play. First board introduces play, second must have a rack tile playable on both sides with different burned IDs, final must have greedy score strictly below optimum. In playable mode finish, undo, replay to the same score, then reject a forged move for a burned piece. Provide a target score established from real solver output, and either a hint or replay of the winning line.",
+    "conditions": "Finite double-six port (integer pips 0–6) with stable position IDs, no hidden state or chance. Ring can be played with paper dominoes and an ordered table. If browser-based, use clear text labels for score/side/rack and verify keyboard and mobile play.",
+    "value": "The visible price of each move makes route planning intelligible before committing. A short campaign and witness replay turn a failed hand into an explanation of the move that burned a useful tile.",
+    "novelty": "Block and Muggins provide endpoint matching or scoring; Kingdomino assigns public choices affecting subsequent selection. This original solitaire links left/right placement to mandatory opposite-direction removal of a neighboring unplayed tile. It differs from the coordination ghost/door game, signal routing, auctions and print-shop inventory.",
+    "resources": "Original boards and rules; Python/JS finite state machine plus exhaustive small-state oracle. No game art or external platform required.",
+    "references": [
+      {
+        "name": "Block Dominoes",
+        "url": "https://www.pagat.com/domino/line/block.html",
+        "observation": "Pagat documents matching on the ends of a line and blocked hands; its strategy section explains why controlling suits at visible endpoints changes later options."
+      },
+      {
+        "name": "Muggins",
+        "url": "https://www.pagat.com/domino/line/muggins.html",
+        "observation": "After placement, Muggins scores the then-exposed ends (multiples of five). Nonspinner doubles keep a two-ended layout. This motivates legible endpoint-dependent scoring."
+      },
+      {
+        "name": "Kingdomino official rulebook",
+        "url": "https://blueorangegames.eu/wp-content/uploads/2023/04/Kingdomino-Rules-EN.pdf",
+        "observation": "A public ordered display of terrain dominoes is drafted with kings, alongside local matching and spatial score constraints. Distinguish the public choice from an unseen draw."
+      },
+      {
+        "name": "Azul, Spiel des Jahres jury",
+        "url": "https://www.spiel-des-jahres.de/en/games/azul/",
+        "observation": "Each pick takes all tiles of one type from a factory; the remaining market and overstock risk create effects beyond the chosen tile. This informs a visible cost preview."
+      }
+    ]
+  }
+}

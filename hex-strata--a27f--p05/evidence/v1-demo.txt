@@ -1,0 +1,10 @@
+Inspect the six-byte calibration window
+  [0x00010000, 0x00010001)  single
+  [0x00010001, 0x00010002)  agree
+  [0x00010002, 0x00010003)  conflict
+    input 0 line 2 byte 2 = 43 / input 1 line 2 byte 1 = 58
+  [0x00010003, 0x00010005)  hole
+  [0x00010005, 0x00010006)  single
+error: hexstrata: conflict at 0x00010002; inspect the offers or select a policy
+first: 41 42 43 2e 2e 4d  SHA-256 acfd4742b2f25df65c12d8f190871c8adeb0d62ccd9508c8b949c4f1115245f0
+last : 41 42 58 2e 2e 4d  SHA-256 86cc34a1c6a3c698ca74383d861a18f3138a9d6d4dff7988df885ee081383d0f

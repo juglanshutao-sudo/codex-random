@@ -1,0 +1,6 @@
+stanza 1: 7 logical rows; height 203px / line 29.04px
+Traceback (most recent call last):
+  File "/workspace/lab/refrain-press--a27f--p10/evidence/check_print.py", line 21, in <module>
+    assert len(lines)==4 and abs(geom[0]/geom[1]-4)<0.05, (geom,lines)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ([203, 29.04], ['一只空碗扣住桌上的光。', '', '一粒米站在锅盖的缺口。', '', '雨水顺着围裙走完最后一寸。', '', '楼上的脚步停在半层。'])

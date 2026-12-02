@@ -1,0 +1,11 @@
+Before
+MRO Writer > Audit > Compress > Store > object
+write owner Audit
+  declaration chain Audit > Compress > Store
+After
+MRO Writer > Compress > Audit > Store > object
+write owner Compress
+  declaration chain Compress > Audit > Store
+Lookup result changed
+  Compress: position 3 -> 2
+  Audit: position 2 -> 3

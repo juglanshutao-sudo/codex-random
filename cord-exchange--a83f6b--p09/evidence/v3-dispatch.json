@@ -1,0 +1,198 @@
+{
+  "stationFirst": {
+    "beats": 22,
+    "callbacks": 0,
+    "expanded": 372,
+    "actions": [
+      {
+        "type": "answer",
+        "call": 1
+      },
+      {
+        "type": "patch",
+        "call": 1,
+        "port": 3
+      },
+      {
+        "type": "ring",
+        "call": 1
+      },
+      {
+        "type": "wait"
+      },
+      {
+        "type": "wait"
+      },
+      {
+        "type": "answer",
+        "call": 0
+      },
+      {
+        "type": "clear",
+        "call": 1
+      },
+      {
+        "type": "patch",
+        "call": 0,
+        "port": 2
+      },
+      {
+        "type": "ring",
+        "call": 0
+      },
+      {
+        "type": "wait"
+      },
+      {
+        "type": "answer",
+        "call": 2
+      },
+      {
+        "type": "patch",
+        "call": 2,
+        "port": 3
+      },
+      {
+        "type": "ring",
+        "call": 2
+      },
+      {
+        "type": "clear",
+        "call": 0
+      },
+      {
+        "type": "answer",
+        "call": 3
+      },
+      {
+        "type": "patch",
+        "call": 3,
+        "port": 0
+      },
+      {
+        "type": "ring",
+        "call": 3
+      },
+      {
+        "type": "wait"
+      },
+      {
+        "type": "wait"
+      },
+      {
+        "type": "wait"
+      },
+      {
+        "type": "clear",
+        "call": 2
+      },
+      {
+        "type": "clear",
+        "call": 3
+      }
+    ]
+  },
+  "postOfficeFirst": {
+    "beats": 24,
+    "callbacks": 1,
+    "expanded": 2324,
+    "actions": [
+      {
+        "type": "answer",
+        "call": 0
+      },
+      {
+        "type": "wait"
+      },
+      {
+        "type": "wait"
+      },
+      {
+        "type": "patch",
+        "call": 0,
+        "port": 2
+      },
+      {
+        "type": "answer",
+        "call": 2
+      },
+      {
+        "type": "patch",
+        "call": 2,
+        "port": 3
+      },
+      {
+        "type": "ring",
+        "call": 2
+      },
+      {
+        "type": "wait"
+      },
+      {
+        "type": "ring",
+        "call": 0
+      },
+      {
+        "type": "wait"
+      },
+      {
+        "type": "wait"
+      },
+      {
+        "type": "clear",
+        "call": 2
+      },
+      {
+        "type": "answer",
+        "call": 3
+      },
+      {
+        "type": "clear",
+        "call": 0
+      },
+      {
+        "type": "answer",
+        "call": 1
+      },
+      {
+        "type": "patch",
+        "call": 1,
+        "port": 3
+      },
+      {
+        "type": "ring",
+        "call": 1
+      },
+      {
+        "type": "patch",
+        "call": 3,
+        "port": 0
+      },
+      {
+        "type": "ring",
+        "call": 3
+      },
+      {
+        "type": "wait"
+      },
+      {
+        "type": "wait"
+      },
+      {
+        "type": "wait"
+      },
+      {
+        "type": "clear",
+        "call": 1
+      },
+      {
+        "type": "clear",
+        "call": 3
+      }
+    ]
+  },
+  "postOfficeFirstWithoutCallbacks": {
+    "beats": null,
+    "expanded": 3
+  }
+}

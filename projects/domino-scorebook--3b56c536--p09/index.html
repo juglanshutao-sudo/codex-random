@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eee9dc"><title>Domino Scorebook</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="mast"><div class="shell mast-inner"><div class="brand"><span class="mark" aria-hidden="true"></span> Domino Scorebook</div><div class="mast-actions"><button id="rules">Rules</button><button id="desk">Replay desk</button></div></div></header>
+<main class="shell">
+<section class="intro"><div><div id="kicker" class="cap"></div><h1 id="title"></h1><p id="lesson"></p></div><nav id="chapters" aria-label="Choose chapter"></nav></section>
+<div class="play-layout">
+<section class="table" aria-label="Domino table"><div class="table-head"><h2>The table</h2><div id="live-count" class="table-cap"></div></div>
+<div id="tableau"><div class="ring-path"></div><div class="ring-path inner"></div><div class="center"><div class="table-cap">Open ends</div><div class="chain-wrap"><span id="left-end"></span><div id="chain" tabindex="0" aria-label="Oriented chain, left to right"></div><span id="right-end"></span></div></div><div id="rack" role="group" aria-label="Rack in clockwise order"></div></div>
+<div class="table-foot"><span><i class="legend-dot"></i> Playable bone</span><span>Clockwise rack <b aria-hidden="true">↻</b></span></div>
+</section>
+<section class="slip" aria-labelledby="slip-title"><div class="slip-head"><h2 id="slip-title">Score slip</h2><span class="cap" id="turn"></span></div>
+<div class="scores"><div><span class="cap">Your score</span><strong id="score">00</strong></div><div><span class="cap">Target</span><strong id="target"></strong></div></div>
+<div id="choice"></div><div class="slip-foot"><button id="undo">↶ Undo</button><button id="redo">↷ Redo</button><button id="hint">Hint</button><button id="compare">Compare moves</button></div>
+<p id="notice" role="status" aria-live="polite"></p>
+</section></div>
+<section class="ledger"><div class="ledger-heading"><h2>Move ledger</h2><button id="restart">Restart chapter <span aria-hidden="true">↺</span></button></div><div id="log"></div></section>
+</main>
+<dialog id="modal"><div class="dialog-top"><h2 id="modal-title"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="modal-body"></div></dialog>
+<script src="engine.js"></script><script src="game.js"></script></body></html>

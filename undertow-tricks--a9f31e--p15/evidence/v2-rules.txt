@@ -1,0 +1,14 @@
+✔ leader, follow, void, scoring against known examples (3.775903ms)
+✔ cannot play unseen/illegal cards or advance early; replay is atomic (11.875907ms)
+✔ AI receives fresh public data with identical decisions in concealed alternative worlds (19.301014ms)
+✔ off-suit public evidence excludes impossible cards for this tide only (0.473755ms)
+✔ 100 different deals, independent winner and points tally, all replay prefixes (90.428528ms)
+✔ unicode deal seeds use both surrogate code units; original replay remains exact (3.439962ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142.809037

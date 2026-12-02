@@ -1,0 +1,42 @@
+[
+  {
+    "line": 6,
+    "expression": "rise",
+    "value": "40",
+    "exact": "40",
+    "unit": "dF",
+    "kind": "interval"
+  },
+  {
+    "line": 7,
+    "expression": "rise",
+    "value": "22.2222222222",
+    "exact": "200/9",
+    "unit": "dK",
+    "kind": "interval"
+  },
+  {
+    "line": 8,
+    "expression": "flow",
+    "value": "7.570823568",
+    "exact": "473176473/62500000",
+    "unit": "L/min",
+    "kind": "linear"
+  },
+  {
+    "line": 14,
+    "expression": "power",
+    "value": "11.7375805391",
+    "exact": "330119452663/28125000000",
+    "unit": "kW",
+    "kind": "linear"
+  },
+  {
+    "line": 15,
+    "expression": "power * 10[min]",
+    "value": "1.95626342319",
+    "exact": "330119452663/168750000000",
+    "unit": "kWh",
+    "kind": "linear"
+  }
+]

@@ -1,0 +1,40 @@
+CALFRAME MATCH   ATTENTION
+1 of 3 lights covered   |   5 classified masters   |   West RC8 / CCD-A example
+Required: dark, flat, bias. Dark limits: ±0.1 s, ±1 °C.
+Candidate distance = |Δexposure| / exposure limit + |Δtemperature| / temperature limit.
+Exact constraints contribute zero. Equal best scores retain every candidate.
+
+COVERED  sample/lights/night-1/L001.fits
+  dark   assigned  sample/masters/common/M002.fits
+           score 0   sample/masters/common/M002.fits
+           mismatch: sample/masters/gaps/M004.fits — exposure_s 60 vs 120 (delta 60, limit 0.1), temperature_C -10 vs -4 (delta 6, limit 1)
+  flat   assigned  sample/masters/common/M003.fits
+           score 0   sample/masters/common/M003.fits
+           mismatch: sample/masters/gaps/M005.fits — bin_y unknown (light known, master absent), filter R vs B
+  bias   assigned  sample/masters/common/M001.fits
+           score 0   sample/masters/common/M001.fits
+GAP  sample/lights/night-2/L002.fit
+  dark   missing
+           mismatch: sample/masters/common/M002.fits — exposure_s 120 vs 60 (delta 60, limit 0.1)
+           mismatch: sample/masters/gaps/M004.fits — temperature_C -10 vs -4 (delta 6, limit 1)
+  flat   unknown
+           mismatch: sample/masters/common/M003.fits — filter B vs R
+           unknown: sample/masters/gaps/M005.fits — bin_y unknown (light known, master absent)
+  bias   assigned  sample/masters/common/M001.fits
+           score 0   sample/masters/common/M001.fits
+GAP  sample/lights/night-2/L003.fts
+  dark   missing
+           mismatch: sample/masters/common/M002.fits — exposure_s 120 vs 60 (delta 60, limit 0.1)
+           mismatch: sample/masters/gaps/M004.fits — temperature_C -10 vs -4 (delta 6, limit 1)
+  flat   unknown
+           mismatch: sample/masters/common/M003.fits — filter B vs R
+           unknown: sample/masters/gaps/M005.fits — bin_y unknown (light known, master absent)
+  bias   assigned  sample/masters/common/M001.fits
+           score 0   sample/masters/common/M001.fits
+
+UNCOVERED MASTER TARGETS   ·   exact nominal settings grouped across lights
+  2 light(s)  dark  detector=CCD-A/West width=48 height=32 bin_x=1 bin_y=1 gain=100 offset=20 exposure_s=120 temperature_C=-10
+    Affects sample/lights/night-2/L002.fit, sample/lights/night-2/L003.fts
+  2 light(s)  flat  detector=CCD-A/West width=48 height=32 bin_x=1 bin_y=1 gain=100 offset=20 filter=B train=RC8/reducer A
+    Affects sample/lights/night-2/L002.fit, sample/lights/night-2/L003.fts
+    Verify header before acquisition: sample/masters/gaps/M005.fits

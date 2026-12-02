@@ -1,0 +1,21 @@
+test_attribution_reconstructs_log_odds (test_letter_review.LetterReviewTests.test_attribution_reconstructs_log_odds) ... ok
+test_calibration_transform_is_identical_at_large_raw_score (test_letter_review.LetterReviewTests.test_calibration_transform_is_identical_at_large_raw_score) ... ok
+test_evaluation_contains_only_aggregates (test_letter_review.LetterReviewTests.test_evaluation_contains_only_aggregates) ... ok
+test_extreme_wrong_logits_and_bom (test_letter_review.LetterReviewTests.test_extreme_wrong_logits_and_bom) ... ERROR
+test_grouping (test_letter_review.LetterReviewTests.test_grouping) ... ok
+
+======================================================================
+ERROR: test_extreme_wrong_logits_and_bom (test_letter_review.LetterReviewTests.test_extreme_wrong_logits_and_bom)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/lab-1202-7e32a9/letter-review--7e32a9--p13/test_letter_review.py", line 45, in test_extreme_wrong_logits_and_bom
+    self.assertEqual(parse_rows('\ufeffham\thello'), [('ham', 'hello')])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/lab-1202-7e32a9/letter-review--7e32a9--p13/letter_review.py", line 34, in parse_rows
+    raise ValueError(f'invalid labeled row {number}; use ham or spam followed by a tab')
+ValueError: invalid labeled row 1; use ham or spam followed by a tab
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (errors=1)

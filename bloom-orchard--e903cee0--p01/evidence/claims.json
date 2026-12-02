@@ -1,0 +1,27 @@
+{
+  "seeds": 16,
+  "queries_per_seed": 8192,
+  "rows": 240,
+  "H1": {
+    "uniform_blocked_minus_flat_pp": 0.9429931640625,
+    "paired_95pct_interval_pp": [
+      0.79345703125,
+      1.08489990234375
+    ],
+    "supported": true
+  },
+  "H2": {
+    "skew_minus_uniform_pp": 24.29046630859375,
+    "paired_95pct_interval_pp": [
+      23.702239990234375,
+      24.94049072265625
+    ],
+    "supported": true
+  },
+  "H3": {
+    "finite_absolute_error_pp": 0.37223613870853156,
+    "naive_absolute_error_pp": 25.178818511648636,
+    "supported": true
+  },
+  "design": "preregistered"
+}

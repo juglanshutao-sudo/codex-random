@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "project_id": "20261201-d87c50-P12",
+  "slot": "P12",
+  "title": "限长码窑 · Prefix Pottery",
+  "category": "G",
+  "owner": "/root/p12",
+  "path": "prefix-pottery--d87c50--p12",
+  "purpose": "Codec designers build optimal binary prefix codes under an explicit decode length cap",
+  "core_mechanism": "在码长上限内求最优前缀码，生成规范码本并核对逐位解码。",
+  "inputs_outputs": "Symbol counts, length cap and data → codebook, packed bytes, bit lengths and decoded bytes",
+  "technology": "Python 3 standard library CLI",
+  "keywords": [
+    "package-merge",
+    "length-limited prefix code",
+    "binary format",
+    "canonical Huffman"
+  ],
+  "status": "已完成",
+  "version": "V3",
+  "code_commit": "acb547bdf68d1dd0c49ac5aa8af7722789ef4909",
+  "exploratory": false,
+  "demand_evidence": false,
+  "run": "python prefix.py audit examples/counts.json --max-bits 4",
+  "demo": "evidence/audit-costs.csv",
+  "verification": "python -B verify.py",
+  "review": "REVIEW.md",
+  "independent_reviewers": [
+    "/root/p15",
+    "/root"
+  ]
+}

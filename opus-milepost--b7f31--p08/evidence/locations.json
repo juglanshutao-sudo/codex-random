@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "sample_rate": 48000,
+  "total_samples": 18721,
+  "links": [
+    {
+      "serial": "0000000b",
+      "byte_start": 0,
+      "byte_end": 2765,
+      "channels": 1,
+      "input_rate_hint": 48000,
+      "pages": 5,
+      "packets": 8,
+      "first_granule_origin": 0,
+      "final_granule": 6889,
+      "packet_samples": 7680,
+      "pre_skip": 312,
+      "end_trim": 791,
+      "playable_samples": 6577,
+      "start_sample": 0,
+      "end_sample": 6577
+    },
+    {
+      "serial": "0000000c",
+      "byte_start": 2765,
+      "byte_end": 6692,
+      "channels": 2,
+      "input_rate_hint": 48000,
+      "pages": 7,
+      "packets": 26,
+      "first_granule_origin": 0,
+      "final_granule": 12456,
+      "packet_samples": 12480,
+      "pre_skip": 312,
+      "end_trim": 24,
+      "playable_samples": 12144,
+      "start_sample": 6577,
+      "end_sample": 18721
+    }
+  ],
+  "locations": [
+    {
+      "kind": "sample",
+      "sample": 6576,
+      "link_offset": 6576,
+      "packet": 8,
+      "offset_in_packet": 168,
+      "coded_offset": 6888,
+      "first_page": {
+        "seq": 4,
+        "byte_start": 2026,
+        "byte_end": 2765
+      },
+      "last_page": {
+        "seq": 4,
+        "byte_start": 2026,
+        "byte_end": 2765
+      },
+      "link": 1,
+      "serial": "0000000b",
+      "granule_index": 6888
+    },
+    {
+      "kind": "sample",
+      "sample": 6577,
+      "link_offset": 0,
+      "packet": 1,
+      "offset_in_packet": 312,
+      "coded_offset": 312,
+      "first_page": {
+        "seq": 2,
+        "byte_start": 2886,
+        "byte_end": 3772
+      },
+      "last_page": {
+        "seq": 2,
+        "byte_start": 2886,
+        "byte_end": 3772
+      },
+      "link": 2,
+      "serial": "0000000c",
+      "granule_index": 312
+    },
+    {
+      "kind": "end",
+      "sample": 18721,
+      "byte_end": 6692
+    }
+  ]
+}

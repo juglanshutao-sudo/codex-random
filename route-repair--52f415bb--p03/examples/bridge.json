@@ -1,0 +1,9 @@
+{
+  "width": 3, "height": 2, "start": 0, "goal": 5,
+  "edges": [[0,1,1],[1,2,1],[2,5,1],[0,3,3],[3,4,1],[1,4,2]],
+  "events": [
+    {"name":"close bridge", "set":[[2,5,null]]},
+    {"name":"restore bridge", "set":[[2,5,1]]},
+    {"name":"open bypass", "set":[[4,5,1],[1,2,8]]}
+  ]
+}

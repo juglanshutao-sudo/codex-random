@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eee9d9"><title>礁盘围界 · Reef Mosaic</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="19" fill="none" stroke="currentColor"/><path d="M5 25q7-5 15 0t17 0M6 29q7-5 15 0t15 0M13 20l8-14 9 14m-15-3 6-7 4 7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>REEF MOSAIC</span></div><nav><button id="rules">游戏规则</button><button id="new">新对局 <span aria-hidden="true">＋</span></button></nav></header>
+<main><div class="intro"><h1>礁盘围界</h1><p>封住通往外海的最后一道水路，<br class="sm">把整片潮池收入你的礁域。</p></div>
+<div class="play"><section class="chart" aria-labelledby="map-title"><div class="chart-title"><div><small id="chart-code"></small><h2 id="map-title"></h2></div><span id="map-meta"></span></div>
+<div id="map-wrap"><svg id="board" viewBox="0 0 520 345" role="group" aria-label="可交互的礁盘地图"></svg></div>
+<div class="legend"><span><i class="line open"></i>可铺礁边</span><span><i class="line selected-key"></i>当前选边</span><span><i class="line stone"></i>天然石岸</span><span><i class="num">3</i>潮池分值</span></div>
+<details id="route-box"><summary>查看潮池的出海水路</summary><div class="route-controls"><label for="pool-choice">选择潮池</label><select id="pool-choice"></select><p id="route-text" aria-live="polite"></p></div></details>
+</section><aside aria-label="对局信息"><div class="mode" id="mode"></div><h2 id="turn" aria-live="polite"></h2>
+<div class="scoreboard"><div class="score"><span><b class="symbol p0">●</b> 朱珊瑚</span><strong id="s0">0</strong></div><div class="score"><span><b class="symbol p1">◆</b> 青海藻</span><strong id="s1">0</strong></div></div>
+<div class="message"><h3 id="report-title"></h3><p id="report" aria-live="polite"></p></div>
+<div id="actions"><label for="edge-list">选边落子</label><div class="choose"><select id="edge-list"></select><button id="place">铺礁</button></div></div>
+<div class="panel-nav"><button id="history">查看棋谱 <span aria-hidden="true">↶</span></button><button id="files">棋谱文件 <span aria-hidden="true">⇩</span></button></div>
+</aside></div>
+<section id="history-panel" hidden><div class="history-head"><h2>棋谱回放</h2><button id="live">返回对局</button></div><div class="scrub"><button id="prev" aria-label="上一步">←</button><input type="range" id="timeline" min="0" value="0" aria-label="回放步数"><button id="next" aria-label="下一步">→</button><output id="counter"></output></div><p id="move-list"></p></section>
+<footer><span>REEF MOSAIC</span><span id="storage">本机自动保存</span></footer></main>
+<dialog id="rules-box"><form method="dialog"><div class="dialog-top"><h2>怎么围住潮池？</h2><button aria-label="关闭">×</button></div><ol><li>双方轮流点一条虚线铺礁。外圈虚线是海口，石岸从开局就阻水。</li><li>水能从海口穿过任意未封的边。某些潮池一旦与外海完全断开，刚落子的玩家得到这些池内的全部分值。</li><li>双方的礁边一起阻水。得分后照常换手，已经归属的池不能再计分；所有潮池都有归属即终局，分高者赢，同分和局。</li></ol><p>键盘可用 Tab 进入地图，方向键移到相邻方向的合法边，Enter 或空格铺礁。也可以从“选边落子”列表选择。打开棋谱后可回看每次得分。</p><button class="primary">开始下棋</button></form></dialog>
+<dialog id="new-box"><form id="setup"><div class="dialog-top"><h2>开一局新棋</h2><button type="button" class="dismiss" aria-label="关闭">×</button></div><label>选择海图<select id="board-choice"></select></label><label>对局方式<select id="mode-choice"><option value="solo">人机对弈 · 你执朱珊瑚</option><option value="duo">同屏双人</option></select></label><label>先手<select id="first-choice"><option value="0">朱珊瑚先手</option><option value="1">青海藻先手</option></select></label><p>开始后将替换本机当前对局。可先在“棋谱文件”中导出留存。</p><button class="primary">开始对局</button></form></dialog>
+<dialog id="file-box"><div class="dialog-top"><h2>棋谱文件</h2><button class="dismiss" aria-label="关闭">×</button></div><p>棋谱按顺序保存每一手，可在另一台设备重开或回放。导入成功会替换本机当前对局。</p><button id="download">导出 JSON 棋谱</button><label class="import-label">导入 JSON 棋谱<input type="file" id="upload" accept=".json,application/json"></label><p id="file-status" role="status"></p></dialog>
+<script type="module" src="app.mjs"></script></body></html>

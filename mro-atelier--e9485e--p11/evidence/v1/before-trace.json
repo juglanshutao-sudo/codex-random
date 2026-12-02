@@ -1,0 +1,148 @@
+{
+  "class": "Report",
+  "status": "ok",
+  "mro": [
+    "Report",
+    "Stamp",
+    "Preview",
+    "Document",
+    "object"
+  ],
+  "completed_merges": {
+    "Document": [
+      {
+        "queues": {
+          "mro:object": [
+            "object"
+          ],
+          "bases:Document": [
+            "object"
+          ]
+        },
+        "take": "object"
+      }
+    ],
+    "Stamp": [
+      {
+        "queues": {
+          "mro:Document": [
+            "Document",
+            "object"
+          ],
+          "bases:Stamp": [
+            "Document"
+          ]
+        },
+        "take": "Document"
+      },
+      {
+        "queues": {
+          "mro:Document": [
+            "object"
+          ]
+        },
+        "take": "object"
+      }
+    ],
+    "Preview": [
+      {
+        "queues": {
+          "mro:Document": [
+            "Document",
+            "object"
+          ],
+          "bases:Preview": [
+            "Document"
+          ]
+        },
+        "take": "Document"
+      },
+      {
+        "queues": {
+          "mro:Document": [
+            "object"
+          ]
+        },
+        "take": "object"
+      }
+    ],
+    "Report": [
+      {
+        "queues": {
+          "mro:Stamp": [
+            "Stamp",
+            "Document",
+            "object"
+          ],
+          "mro:Preview": [
+            "Preview",
+            "Document",
+            "object"
+          ],
+          "bases:Report": [
+            "Stamp",
+            "Preview"
+          ]
+        },
+        "take": "Stamp"
+      },
+      {
+        "queues": {
+          "mro:Stamp": [
+            "Document",
+            "object"
+          ],
+          "mro:Preview": [
+            "Preview",
+            "Document",
+            "object"
+          ],
+          "bases:Report": [
+            "Preview"
+          ]
+        },
+        "take": "Preview"
+      },
+      {
+        "queues": {
+          "mro:Stamp": [
+            "Document",
+            "object"
+          ],
+          "mro:Preview": [
+            "Document",
+            "object"
+          ]
+        },
+        "take": "Document"
+      },
+      {
+        "queues": {
+          "mro:Stamp": [
+            "object"
+          ],
+          "mro:Preview": [
+            "object"
+          ]
+        },
+        "take": "object"
+      }
+    ]
+  },
+  "dispatch": {
+    "render": {
+      "owner": "Report",
+      "calls": [
+        "Report",
+        "Stamp",
+        "Preview"
+      ],
+      "searched": [
+        "Report",
+        "Stamp",
+        "Preview"
+      ],
+      "end": "return"
+    }
+  }
+}

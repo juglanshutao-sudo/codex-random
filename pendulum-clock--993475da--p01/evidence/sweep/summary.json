@@ -1,0 +1,164 @@
+{
+  "runs": 48,
+  "H1": {
+    "passed": true,
+    "cases": [
+      {
+        "amplitude": 0.3,
+        "verlet": 3.4948004372153604e-08,
+        "rk4": 0.057981323691536635,
+        "passed": true
+      },
+      {
+        "amplitude": 1.5,
+        "verlet": 3.1281633394719677e-09,
+        "rk4": 0.07973674081732267,
+        "passed": true
+      },
+      {
+        "amplitude": 2.5,
+        "verlet": 2.651899425097984e-09,
+        "rk4": 0.4036483597500235,
+        "passed": true
+      }
+    ]
+  },
+  "H2": {
+    "passed": true,
+    "rk4": 7.484865602869206e-07,
+    "verlet": 2.5107310818284212e-05
+  },
+  "H3": {
+    "counterexample_found": true,
+    "groups": [
+      {
+        "amplitude": 0.3,
+        "calls_per_period": 32,
+        "eligible": true,
+        "energy_winner": "verlet",
+        "timing_winner": "rk4",
+        "different_winners": true
+      },
+      {
+        "amplitude": 0.3,
+        "calls_per_period": 64,
+        "eligible": true,
+        "energy_winner": "verlet",
+        "timing_winner": "rk4",
+        "different_winners": true
+      },
+      {
+        "amplitude": 0.3,
+        "calls_per_period": 128,
+        "eligible": true,
+        "energy_winner": "verlet",
+        "timing_winner": "rk4",
+        "different_winners": true
+      },
+      {
+        "amplitude": 0.3,
+        "calls_per_period": 256,
+        "eligible": true,
+        "energy_winner": "rk4",
+        "timing_winner": "rk4",
+        "different_winners": false
+      },
+      {
+        "amplitude": 1.5,
+        "calls_per_period": 32,
+        "eligible": true,
+        "energy_winner": "verlet",
+        "timing_winner": "euler",
+        "different_winners": true
+      },
+      {
+        "amplitude": 1.5,
+        "calls_per_period": 64,
+        "eligible": true,
+        "energy_winner": "verlet",
+        "timing_winner": "euler",
+        "different_winners": true
+      },
+      {
+        "amplitude": 1.5,
+        "calls_per_period": 128,
+        "eligible": true,
+        "energy_winner": "verlet",
+        "timing_winner": "euler",
+        "different_winners": true
+      },
+      {
+        "amplitude": 1.5,
+        "calls_per_period": 256,
+        "eligible": true,
+        "energy_winner": "rk4",
+        "timing_winner": "rk4",
+        "different_winners": false
+      },
+      {
+        "amplitude": 2.5,
+        "calls_per_period": 32,
+        "eligible": true,
+        "energy_winner": "verlet",
+        "timing_winner": "verlet",
+        "different_winners": false
+      },
+      {
+        "amplitude": 2.5,
+        "calls_per_period": 64,
+        "eligible": true,
+        "energy_winner": "verlet",
+        "timing_winner": "verlet",
+        "different_winners": false
+      },
+      {
+        "amplitude": 2.5,
+        "calls_per_period": 128,
+        "eligible": true,
+        "energy_winner": "verlet",
+        "timing_winner": "verlet",
+        "different_winners": false
+      },
+      {
+        "amplitude": 2.5,
+        "calls_per_period": 256,
+        "eligible": true,
+        "energy_winner": "verlet",
+        "timing_winner": "verlet",
+        "different_winners": false
+      },
+      {
+        "amplitude": 3.12,
+        "calls_per_period": 32,
+        "eligible": false,
+        "energy_winner": null,
+        "timing_winner": null,
+        "different_winners": false
+      },
+      {
+        "amplitude": 3.12,
+        "calls_per_period": 64,
+        "eligible": true,
+        "energy_winner": "verlet",
+        "timing_winner": "verlet",
+        "different_winners": false
+      },
+      {
+        "amplitude": 3.12,
+        "calls_per_period": 128,
+        "eligible": true,
+        "energy_winner": "verlet",
+        "timing_winner": "verlet",
+        "different_winners": false
+      },
+      {
+        "amplitude": 3.12,
+        "calls_per_period": 256,
+        "eligible": true,
+        "energy_winner": "verlet",
+        "timing_winner": "verlet",
+        "different_winners": false
+      }
+    ]
+  }
+}

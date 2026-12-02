@@ -1,0 +1,39 @@
+{
+  "name": "单计数标定灵敏度 / 从已发表记录构造的反例",
+  "fill_first": "reference",
+  "pressure_unit": "ADC count (linear gauge signal)",
+  "standard_cm3": 0.402,
+  "mass_g": 2.444,
+  "check_cm3": 0.626,
+  "cycles": [
+    {
+      "id": "blank-1",
+      "kind": "blank",
+      "base": 0,
+      "high": 2274,
+      "equilibrium": 875
+    },
+    {
+      "id": "steel-1",
+      "kind": "standard",
+      "base": 0,
+      "high": 2274,
+      "equilibrium": 876
+    },
+    {
+      "id": "test-ball",
+      "kind": "check",
+      "base": 0,
+      "high": 2274,
+      "equilibrium": 1033
+    },
+    {
+      "id": "rock-1",
+      "kind": "sample",
+      "base": 0,
+      "high": 2278,
+      "equilibrium": 1126
+    }
+  ],
+  "reading_error_bound": 0.5
+}

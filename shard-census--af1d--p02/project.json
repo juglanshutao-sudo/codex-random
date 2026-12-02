@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-af1d1e5384",
+  "project_id": "20261201-af1d1e5384-P02",
+  "title": "Shard Census",
+  "category": "G",
+  "core_mechanism": "Compare eager vs lazy paged ordered bottom-k merge including payload and round trips under overlapping shards",
+  "purpose": "Choose a merge protocol for distributed sketches",
+  "inputs_outputs": "shards, overlap, page size → exact signature, transport and error ledger",
+  "owner_task": "/root/p02",
+  "project_path": "shard-census--af1d--p02",
+  "status": "独立评审及改进中",
+  "version": "V1",
+  "research": true,
+  "evidence_commit": "03cb1ec9b6ac998db540876e9ea6e93ba16fc709",
+  "demo": "README.md",
+  "run": "README.md",
+  "review": "../_lab/batches/20261201-af1d1e5384/reviews/P02-method.md"
+}

@@ -1,0 +1,16 @@
+test_atomic_conflict_after_later_starter_wins (test_weir.ReplayTests.test_atomic_conflict_after_later_starter_wins) ... ok
+test_empty_committed_projection (test_weir.ReplayTests.test_empty_committed_projection) ... ok
+test_final_equality_does_not_mask_incompatible_reads (test_weir.ReplayTests.test_final_equality_does_not_mask_incompatible_reads) ... ok
+test_identical_value_still_conflicts (test_weir.ReplayTests.test_identical_value_still_conflicts) ... ok
+test_on_call_skew_and_fresh_serial_guards (test_weir.ReplayTests.test_on_call_skew_and_fresh_serial_guards) ... ok
+test_read_after_commit (test_weir.ReplayTests.test_read_after_commit) ... ok
+test_reads_see_snapshot_own_pending_and_rollback (test_weir.ReplayTests.test_reads_see_snapshot_own_pending_and_rollback) ... ok
+test_duplicate_keys_and_size (test_weir.ValidationTests.test_duplicate_keys_and_size) ... ok
+test_invalid_schedules (test_weir.ValidationTests.test_invalid_schedules) ... ok
+test_rejects_invalid_instructions_and_unbound_references (test_weir.ValidationTests.test_rejects_invalid_instructions_and_unbound_references) ... ok
+test_stdin_error_has_diagnostic_and_exit_two (test_weir.ValidationTests.test_stdin_error_has_diagnostic_and_exit_two) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.045s
+
+OK

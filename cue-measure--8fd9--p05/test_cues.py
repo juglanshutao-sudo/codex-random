@@ -17,6 +17,13 @@ class Typography(unittest.TestCase):
         self.assertEqual(arrange("high&nbsp;noon", 6, 2)[-1], "no-fit")
         self.assertEqual(arrange("somelongword", 4, 4)[-1], "no-fit")
 
+    def test_preserve_two_unspaced_speaker_lines_with_inline_tags(self):
+        for payload in ["-Coming?\n-Right here.", "<i>-Hello!</i>\n<i>-Hello.</i>",
+                        "<b><v Ada>Hello.</v></b>\n<v Sam>Goodbye.</v>"]:
+            with self.subTest(payload=payload):
+                out, _, _, reason = arrange(payload, 80, 2)
+                self.assertEqual((out, reason), (payload, "speaker-lines"))
+
     def test_spacing_and_cjk(self):
         self.assertEqual(arrange("再听一遍，试试看。", 10, 2)[0], "再听一遍，\n试试看。")
         self.assertEqual(arrange("言葉を\n選ぼう", 18, 2)[0], "言葉を選ぼう")

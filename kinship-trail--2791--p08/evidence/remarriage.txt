@@ -1,0 +1,16 @@
+文件 examples/upstream/remarriage2.ged   SHA-256 68500c3d3debeaf8c56adc4250bbdf5d135658751febd34ba5666cac62f7f32e
+@I1@ John Q /Public/ → @I2@ Jane /Doe/
+最短步数 1   共 2 条，显示 2 条
+路径 1
+  @I1@ 家庭伴侣 → @I2@ Jane /Doe/ (@F1@ )
+    L7  1 FAMS @F1@
+    L13  1 FAMS @F1@
+    L21  1 HUSB @I1@
+    L22  1 WIFE @I2@
+路径 2
+  @I1@ 家庭伴侣 → @I2@ Jane /Doe/ (@F3@ )
+    L9  1 FAMS @F3@
+    L14  1 FAMS @F3@
+    L33  1 HUSB @I1@
+    L34  1 WIFE @I2@
+诊断 0 项

@@ -1,0 +1,31 @@
+{
+  "batch_id": "20261202-3eeb2655",
+  "project_id": "20261202-3eeb2655-P06",
+  "slot": "P06",
+  "title": "复数见证",
+  "category": "C",
+  "owner": "/root/p06",
+  "purpose": "本地化维护者定位复数词形规则与条目缺口",
+  "main_user_action": "本地化维护者定位复数词形规则与条目缺口",
+  "core_mechanism": "解释受限gettext表达式并为索引给出数量见证",
+  "project_path": "projects/plural-witness--3eeb--p06",
+  "inputs_outputs": "PO→按行缺陷及反例",
+  "validation": "生产翻译样本和恶劣边界",
+  "name": "复数见证",
+  "description": "本地化维护者定位复数词形规则与条目缺口",
+  "status": "研发验收通过",
+  "version": "ccad9ae",
+  "exploratory": false,
+  "demand_evidence": [
+    "https://github.com/vslavik/poedit/issues/930"
+  ],
+  "reviewers": [
+    "p04"
+  ],
+  "run": "python3 plural_witness.py examples/django-pl.po --at 22 --at 111",
+  "demo": "evidence/django.json",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/p04.md"
+  ]
+}

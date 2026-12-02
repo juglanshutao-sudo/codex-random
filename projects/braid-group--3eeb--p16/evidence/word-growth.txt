@@ -1,0 +1,16 @@
+python 3.12.14
+motif | repetitions | status or total letters | median ms (7 runs)
+alternating | 2 | 19 | 0.006
+alternating | 4 | 135 | 0.018
+alternating | 6 | 931 | 0.076
+alternating | 8 | 6387 | 0.423
+alternating | 10 | 43783 | 3.463
+alternating | 12 | crossing 22 needs 114627 stored letters (limit 100000) | 9.357
+alternating | 16 | crossing 22 needs 114627 stored letters (limit 100000) | 8.799
+twist | 2 | 16 | 0.008
+twist | 4 | 32 | 0.018
+twist | 6 | 48 | 0.035
+twist | 8 | 64 | 0.054
+twist | 10 | 80 | 0.079
+twist | 12 | 96 | 0.110
+twist | 16 | 128 | 0.191

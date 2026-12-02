@@ -1,0 +1,9 @@
+{
+  "headroom": "3/2",
+  "seeds": [11, 23, 37, 53, 71, 89, 101, 127],
+  "virtual_nodes": [1, 8, 128],
+  "cases": [
+    {"name": "standard", "nodes": 16, "keys": 4096, "hot_share": "1/2"},
+    {"name": "sparse", "nodes": 16, "keys": 3, "hot_share": "1/2"}
+  ]
+}

@@ -1,0 +1,50 @@
+$ python -B epoch_ribbon.py examples/training.rnx --start 2026-12-01T00:00:00 --end 2026-12-01T00:00:10 --tolerance 0.002
+TRAINING | RINEX 3.05 | GPS
+planned  2026-12-01T00:00:00 .. 2026-12-01T00:00:10
+1 s grid, +/-0.002 s
+Coverage 4/11 (36.364%)
+Missing 7 slots across 4 runs
+           event  2
+   power_failure  1
+     empty_epoch  1
+    out_of_order  1
+     repeat_time  1
+  duplicate_slot  3
+        off_grid  1
+  outside_window  1
+  interior 2026-12-01T00:00:03 .. 2026-12-01T00:00:05  (3 slots)
+  trailing 2026-12-01T00:00:09 .. 2026-12-01T00:00:10  (2 slots)
+  leading  2026-12-01T00:00:00 .. 2026-12-01T00:00:00  (1 slots)
+exit 0
+
+$ python -B epoch_ribbon.py examples/CEDA00USA_R_20182100000_23H_15S_MO.rnx.gz
+ceda | RINEX 3.03 | GPS
+observed_span  2018-07-29T00:00:15 .. 2018-07-29T23:59:45
+15 s grid, +/-0 s
+Coverage 4675/5759 (81.177%)
+Missing 1084 slots across 814 runs
+Most common file spacing: 15 s (3860/4674 consecutive pairs)
+  interior 2018-07-29T00:18:45 .. 2018-07-29T00:47:15  (115 slots)
+  interior 2018-07-29T13:58:00 .. 2018-07-29T14:00:45  (12 slots)
+  interior 2018-07-29T21:24:00 .. 2018-07-29T21:26:15  (10 slots)
+exit 0
+
+$ python -B epoch_ribbon.py examples/CEDA00USA_R_20182100000_23H_15S_MO.rnx.gz --interval 30
+ceda | RINEX 3.03 | GPS
+observed_span  2018-07-29T00:00:15 .. 2018-07-29T23:59:45
+30 s grid, +/-0 s
+Coverage 2333/2880 (81.007%)
+Missing 547 slots across 424 runs
+Most common file spacing: 15 s (3860/4674 consecutive pairs)
+        off_grid  2342
+  interior 2018-07-29T00:18:45 .. 2018-07-29T00:47:15  (58 slots)
+  interior 2018-07-29T13:58:15 .. 2018-07-29T14:00:45  (6 slots)
+  interior 2018-07-29T17:09:45 .. 2018-07-29T17:11:45  (5 slots)
+Notice: Requested interval differs from initial header INTERVAL.
+Notice: Most common observed spacing is 15 s (3860/4674 file pairs); verify schedule and possible gaps.
+exit 0
+
+$ python -B epoch_ribbon.py examples/training.rnx --tolerance 0.5
+epoch-ribbon: tolerance must be strictly less than half of the interval
+exit 2
+

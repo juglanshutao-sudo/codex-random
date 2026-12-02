@@ -1,0 +1,50 @@
+{
+  "cases": 320,
+  "evaluations": 960,
+  "comparison_tolerance": 1e-12,
+  "average_apex_recall": {
+    "uniform": 0.09375,
+    "extrema": 0.95,
+    "lttb": 0.9203125
+  },
+  "paired_counts": {
+    "pulse_rmse": {
+      "lttb_lower": 128,
+      "extrema_lower": 32,
+      "ties": 0
+    },
+    "pulse_pixel_loss": {
+      "lttb_lower": 126,
+      "extrema_lower": 34,
+      "ties": 0
+    },
+    "sine_rmse": {
+      "lttb_lower": 97,
+      "extrema_lower": 59,
+      "ties": 4
+    },
+    "sine_pixel_loss": {
+      "lttb_lower": 74,
+      "extrema_lower": 82,
+      "ties": 4
+    }
+  },
+  "H1": true,
+  "H2_pulse_reversals": 135,
+  "H3_sine_reversals": 57,
+  "cases_per_family": 160,
+  "witnesses": {
+    "pulse-reversal": [
+      "pulse",
+      1,
+      0,
+      5
+    ],
+    "sine-reversal": [
+      "sine",
+      2,
+      0,
+      8
+    ]
+  }
+}

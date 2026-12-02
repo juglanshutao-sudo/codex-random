@@ -1,0 +1,283 @@
+{
+  "fresh_catalog_sha256": {
+    "binutils-es": "f4bcd7c543afaee7bbdfb0240c3e61536b1d293f80cf90bd09a84956d365b3ec",
+    "binutils-fr": "05115d5fe8370401728d3d4e0d9f754f824e2276084163e807245cde877ecde6",
+    "glib20-es": "871a0704880292b315d371f261ebfe6510fd08003441eac2b85a7ba99af26e5a",
+    "glib20-fr": "2d0aa6897ecf0c11a4a05630ad1e7ce376742ef9dc241d651bc95de736ee6245",
+    "inkscape-es": "789db08b7ba3d51bbf35dd9fd31dce376b83c5e54908ffebdc5c8906778ae9e6",
+    "inkscape-fr": "b037e76445f725a9ea1f9e9b0c4b05e00cd8a4690f4ffa587d7a3844141941bb"
+  },
+  "per-language": {
+    "calibration": {
+      "accepted": 14,
+      "confusion": {
+        "en": {
+          "ABSTAIN": 2,
+          "en": 4
+        },
+        "es": {
+          "ABSTAIN": 1,
+          "es": 5
+        },
+        "fr": {
+          "ABSTAIN": 1,
+          "fr": 5
+        },
+        "mul": {
+          "ABSTAIN": 2
+        },
+        "und": {
+          "ABSTAIN": 10
+        }
+      },
+      "correct_accepted": 14,
+      "coverage": 0.4666666666666667,
+      "documents": 13,
+      "out_of_scope": 12,
+      "out_of_scope_rejected": 12,
+      "precision_accepted": 1.0,
+      "raw_accuracy_on_known": 0.9444444444444444,
+      "segments": 30
+    },
+    "fresh_catalogs": {
+      "accepted": 69,
+      "confusion": {
+        "en": {
+          "ABSTAIN": 53,
+          "en": 1,
+          "fr": 6
+        },
+        "es": {
+          "ABSTAIN": 38,
+          "es": 21,
+          "fr": 1
+        },
+        "fr": {
+          "ABSTAIN": 20,
+          "fr": 40
+        }
+      },
+      "correct_accepted": 62,
+      "coverage": 0.38333333333333336,
+      "documents": 9,
+      "out_of_scope": 0,
+      "out_of_scope_rejected": 0,
+      "precision_accepted": 0.8985507246376812,
+      "raw_accuracy_on_known": 0.85,
+      "segments": 180
+    },
+    "leave_one_cal_doc_out": {
+      "accepted": 11,
+      "correct_accepted": 9,
+      "documents": 13,
+      "segments": 30,
+      "unfitted_folds": []
+    },
+    "original_catalogs": {
+      "accepted": 77,
+      "confusion": {
+        "en": {
+          "ABSTAIN": 50,
+          "en": 6,
+          "fr": 4
+        },
+        "es": {
+          "ABSTAIN": 44,
+          "es": 14,
+          "fr": 2
+        },
+        "fr": {
+          "ABSTAIN": 9,
+          "fr": 51
+        }
+      },
+      "correct_accepted": 71,
+      "coverage": 0.42777777777777776,
+      "documents": 9,
+      "out_of_scope": 0,
+      "out_of_scope_rejected": 0,
+      "precision_accepted": 0.922077922077922,
+      "raw_accuracy_on_known": 0.8777777777777778,
+      "segments": 180
+    },
+    "original_challenge": {
+      "accepted": 9,
+      "confusion": {
+        "en": {
+          "ABSTAIN": 2,
+          "en": 1,
+          "fr": 1
+        },
+        "es": {
+          "ABSTAIN": 2,
+          "es": 2
+        },
+        "fr": {
+          "fr": 4
+        },
+        "mul": {
+          "ABSTAIN": 1,
+          "fr": 1
+        },
+        "und": {
+          "ABSTAIN": 8
+        }
+      },
+      "correct_accepted": 7,
+      "coverage": 0.4090909090909091,
+      "documents": 9,
+      "out_of_scope": 10,
+      "out_of_scope_rejected": 9,
+      "precision_accepted": 0.7777777777777778,
+      "raw_accuracy_on_known": 0.9166666666666666,
+      "segments": 22
+    },
+    "rule": {
+      "by_language": {
+        "en": {
+          "max_bits": 8,
+          "min_letters": 4,
+          "min_margin": 1.25
+        },
+        "es": {
+          "max_bits": 3.5,
+          "min_letters": 4,
+          "min_margin": 0
+        },
+        "fr": {
+          "max_bits": 4.5,
+          "min_letters": 4,
+          "min_margin": 0
+        }
+      },
+      "max_bits": 3.5,
+      "min_letters": 4,
+      "min_margin": 0
+    }
+  },
+  "pooled": {
+    "calibration": {
+      "accepted": 9,
+      "confusion": {
+        "en": {
+          "ABSTAIN": 5,
+          "en": 1
+        },
+        "es": {
+          "ABSTAIN": 1,
+          "es": 5
+        },
+        "fr": {
+          "ABSTAIN": 3,
+          "fr": 3
+        },
+        "mul": {
+          "ABSTAIN": 2
+        },
+        "und": {
+          "ABSTAIN": 10
+        }
+      },
+      "correct_accepted": 9,
+      "coverage": 0.3,
+      "documents": 13,
+      "out_of_scope": 12,
+      "out_of_scope_rejected": 12,
+      "precision_accepted": 1.0,
+      "raw_accuracy_on_known": 0.9444444444444444,
+      "segments": 30
+    },
+    "fresh_catalogs": {
+      "accepted": 38,
+      "confusion": {
+        "en": {
+          "ABSTAIN": 58,
+          "en": 2
+        },
+        "es": {
+          "ABSTAIN": 39,
+          "es": 21
+        },
+        "fr": {
+          "ABSTAIN": 45,
+          "fr": 15
+        }
+      },
+      "correct_accepted": 38,
+      "coverage": 0.2111111111111111,
+      "documents": 9,
+      "out_of_scope": 0,
+      "out_of_scope_rejected": 0,
+      "precision_accepted": 1.0,
+      "raw_accuracy_on_known": 0.85,
+      "segments": 180
+    },
+    "leave_one_cal_doc_out": {
+      "accepted": 11,
+      "correct_accepted": 9,
+      "documents": 13,
+      "segments": 30,
+      "unfitted_folds": []
+    },
+    "original_catalogs": {
+      "accepted": 35,
+      "confusion": {
+        "en": {
+          "ABSTAIN": 56,
+          "en": 4
+        },
+        "es": {
+          "ABSTAIN": 46,
+          "es": 14
+        },
+        "fr": {
+          "ABSTAIN": 43,
+          "fr": 17
+        }
+      },
+      "correct_accepted": 35,
+      "coverage": 0.19444444444444445,
+      "documents": 9,
+      "out_of_scope": 0,
+      "out_of_scope_rejected": 0,
+      "precision_accepted": 1.0,
+      "raw_accuracy_on_known": 0.8777777777777778,
+      "segments": 180
+    },
+    "original_challenge": {
+      "accepted": 4,
+      "confusion": {
+        "en": {
+          "ABSTAIN": 4
+        },
+        "es": {
+          "ABSTAIN": 2,
+          "es": 2
+        },
+        "fr": {
+          "ABSTAIN": 2,
+          "fr": 2
+        },
+        "mul": {
+          "ABSTAIN": 2
+        },
+        "und": {
+          "ABSTAIN": 8
+        }
+      },
+      "correct_accepted": 4,
+      "coverage": 0.18181818181818182,
+      "documents": 9,
+      "out_of_scope": 10,
+      "out_of_scope_rejected": 10,
+      "precision_accepted": 1.0,
+      "raw_accuracy_on_known": 0.9166666666666666,
+      "segments": 22
+    },
+    "rule": {
+      "max_bits": 3.5,
+      "min_letters": 4,
+      "min_margin": 0
+    }
+  }
+}

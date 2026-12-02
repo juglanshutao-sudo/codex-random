@@ -1,0 +1,19 @@
+Code commit aec06531c22946c7244b915d2b3ea5a05ff5583c
+Project switch-hour--1cb6--p04
+Fresh git archive, Linux x86_64
+$ python -B -m unittest discover -s tests -v
+test_analytic_cycle (test_switch.ThermostatTests.test_analytic_cycle) ... ok
+test_endpoint_observes_clipped_horizon (test_switch.ThermostatTests.test_endpoint_observes_clipped_horizon) ... ok
+test_many_events_inside_one_step (test_switch.ThermostatTests.test_many_events_inside_one_step) ... ok
+test_no_event_controls (test_switch.ThermostatTests.test_no_event_controls) ... ok
+test_post_review_deadbands_and_horizons (test_switch.ThermostatTests.test_post_review_deadbands_and_horizons) ... ok
+test_registered_grid (test_switch.ThermostatTests.test_registered_grid) ... ok
+test_terminal_events (test_switch.ThermostatTests.test_terminal_events) ... ok
+test_trailing_partial_step (test_switch.ThermostatTests.test_trailing_partial_step) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.084s
+
+OK
+
+Exit code 0

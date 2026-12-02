@@ -1,0 +1,30 @@
+{
+  "project_id": "20261201-3b56c536-P12",
+  "batch_id": "20261201-3b56c536",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "title": "Pigment Tutor",
+  "category": "E",
+  "mechanism": "Class-balanced pixel logistic regression with RGB and neighborhood features, sparse corrective brush strokes and cross-plate validation",
+  "summary": "Offline print separation with sparse strokes, reusable logistic models, ranked uncertainty patches and a magnified original for corrective labels.",
+  "status": "review_pending",
+  "version": "V3",
+  "entry": "server.py",
+  "verify_argv": [
+    "python",
+    "verify.py"
+  ],
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/trials.json",
+    "evidence/corrected-session.json",
+    "evidence/museum-annotated.png",
+    "evidence/museum-mask.png",
+    "evidence/museum-score16.png",
+    "evidence/museum-model.json",
+    "evidence/browser.json",
+    "evidence/uncertainty.png",
+    "evidence/query-trial.json"
+  ],
+  "screenshot": "evidence/desktop.png"
+}

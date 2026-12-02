@@ -1,0 +1,19 @@
+msgfmt (GNU gettext-tools) 0.23.1
+case | expected | Plural Press | msgfmt --check-format
+Git German excerpt | 0 | 0 | 0
+Git-derived type mutation | 1 | 1 | 1
+positional reorder | 0 | 0 | 0
+numbered stars | 0 | 0 | 0
+lost precision parameter | 1 | 1 | 1
+mixed numbered and sequential | 1 | 1 | 1
+type mismatch | 1 | 1 | 1
+extra argument | 1 | 1 | 1
+missing argument | 1 | 1 | 1
+integer synonym | 0 | 0 | 0
+literal percent | 0 | 0 | 0
+unflagged prose | 0 | 0 | 0
+repeated reference | 0 | 0 | 0
+fuzzy skip | 0 | 0 | 0
+malformed target | 1 | 1 | 1
+empty translation | 0 | 0 | 0
+review fixture | 1 | 1 | 1

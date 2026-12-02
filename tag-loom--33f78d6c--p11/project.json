@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33f78d6c-P11",
+  "batch_id": "20261201-33f78d6c",
+  "slot": "P11",
+  "name": "Tag Loom",
+  "category": "E",
+  "project_path": "tag-loom--33f78d6c--p11",
+  "summary": "档案员在本机为文本分拣并复核低置信结果。从有标签样本训练统计文本分类器、显示影响词并记录人工更正。",
+  "purpose": "档案员在本机为文本分拣并复核低置信结果",
+  "core_mechanism": "从有标签样本训练统计文本分类器、显示影响词并记录人工更正",
+  "inputs_outputs": "标注语料与文稿→拟议路由、复核结果与可再训练样本",
+  "conditions": "Python",
+  "owner": "/root/p11",
+  "research": false,
+  "keywords": [
+    "需求",
+    "E",
+    "tag-loom"
+  ],
+  "status": "研发通过",
+  "version": "V3",
+  "verified_code_commit": "a92f677152004b125a44805e28eaf96197947233",
+  "source": "README.md",
+  "review": "reviews/README.md",
+  "evidence": "evidence/v3-diagnostics.json",
+  "demo": "examples/inbox.jsonl",
+  "reviewers": [
+    "/root/workflow_review"
+  ],
+  "run": "python tools/demo.py demo-output",
+  "references": [
+    "https://github.com/paperless-ngx/paperless-ngx/blob/main/docs/advanced_usage.md#automatic-matching",
+    "https://labelstud.io/guide/predictions.html",
+    "https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html"
+  ],
+  "demand_evidence": "README.md",
+  "code_sha256": {
+    "diagnostics.py": "fb94439778d3de89c2d9936bdb344a843f25737014152cfc610f8f63d21306d5",
+    "loom.py": "e9443f18593559d8dd18779878703eaa609506c0dd7b68f152193ef99b7ed5bb",
+    "model.py": "99cce1b9a58361fc937b18ed9c13075caeae98325efb71747a97547b88899dea",
+    "test_loom.py": "6a32871b82a959f5f6e42b554422b337a6879de88a8fdc7b603ced696c6c7de7",
+    "tools/demo.py": "95a7a55f82112a6e7b520914a7af254e1159652cb1c41b6341f887c3d0513160",
+    "tools/extract.py": "bdcd4daf4776c4c679e21216dd32d3492fa419485c3b5b6bd193d91223377f08",
+    "tools/v0.py": "348c3e76df2aa823cbcf6f84457a10f2f90a68fdc451a4ce65c2c1f747e25f6a"
+  }
+}

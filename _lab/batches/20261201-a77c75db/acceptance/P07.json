@@ -1,0 +1,59 @@
+{
+  "slot": "P07",
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9",
+  "project": "projects/ham-lantern--a77c75db--p07",
+  "source_tree": "0748b2b72caae3528e41e9f3b55769365cf1f07a",
+  "utc": "2026-12-02T02:01:50+00:00",
+  "kind": "batch delivery acceptance",
+  "environment": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "git": "git version 2.56.1",
+    "Pillow": "13.0.0",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "setup": {
+    "source": "git archive <source_commit> -- <project>",
+    "cwd": "projects/ham-lantern--a77c75db--p07",
+    "output_directory": "replay",
+    "python_no_user_site": true,
+    "blas_threads": 1,
+    "matplotlib_backend": "Agg",
+    "caches": "fresh temporary directory"
+  },
+  "commands": [
+    {
+      "command": "python -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "output": "test_17_pixel_stride_and_distinct_row_writers (test_lantern.LanternTests.test_17_pixel_stride_and_distinct_row_writers) ... ok\ntest_active_color_cycle_is_outside_static_profile (test_lantern.LanternTests.test_active_color_cycle_is_outside_static_profile) ... ok\ntest_all_pixel_values_modes_and_boundaries (test_lantern.LanternTests.test_all_pixel_values_modes_and_boundaries) ... ok\ntest_chunks_padding_duplicates_limits_and_dynamic_palette (test_lantern.LanternTests.test_chunks_padding_duplicates_limits_and_dynamic_palette) ... ok\ntest_cli_export_atomic_png_and_trace (test_lantern.LanternTests.test_cli_export_atomic_png_and_trace) ... ok\ntest_explicit_mask_invisible_writer_still_mutates_color (test_lantern.LanternTests.test_explicit_mask_invisible_writer_still_mutates_color) ... ok\ntest_max_runs_literal_and_repeat (test_lantern.LanternTests.test_max_runs_literal_and_repeat) ... ok\ntest_mutation_replay_matches_writer_span (test_lantern.LanternTests.test_mutation_replay_matches_writer_span) ... ok\ntest_palette_policy_mask_modes_and_unavailable_register (test_lantern.LanternTests.test_palette_policy_mask_modes_and_unavailable_register) ... ok\ntest_per_channel_provenance_and_reset (test_lantern.LanternTests.test_per_channel_provenance_and_reset) ... ok\ntest_reject_crossing_even_if_full_body_length_matches (test_lantern.LanternTests.test_reject_crossing_even_if_full_body_length_matches) ... ok\ntest_short_raw_and_late_body_failure_in_trace (test_lantern.LanternTests.test_short_raw_and_late_body_failure_in_trace) ... ok\ntest_truncation_noop_and_trailer (test_lantern.LanternTests.test_truncation_noop_and_trailer) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.372s\n\nOK"
+    },
+    {
+      "command": "python ham_lantern.py inspect examples/harbor.iff",
+      "exit_code": 0,
+      "output": "{\n  \"width\": 193,\n  \"height\": 104,\n  \"camg\": \"0x00000800\",\n  \"planes\": 6,\n  \"plane_row_bytes\": 26,\n  \"masking\": 0,\n  \"compression\": 1,\n  \"palette_policy\": \"file\",\n  \"aspect\": [\n    1,\n    1\n  ],\n  \"palette_entries\": 16,\n  \"operations\": {\n    \"palette\": 2711,\n    \"blue\": 15854,\n    \"red\": 903,\n    \"green\": 604\n  },\n  \"transparent_pixels\": 0,\n  \"source_sha256\": \"b994b3c47635fe767a66997bf8edc8b55f9d70b2391a43c09c41bc774ceb911d\",\n  \"rgb_sha256\": \"128c66e998c51844f95387079dde18633ff5527966da08747e64f297e3ba7cf7\",\n  \"rgba_sha256\": \"1bab13341414faff630dbe053cc852eacf9b95e42c2d630399520db96422ec56\",\n  \"chunks\": [\n    {\n      \"id\": \"BMHD\",\n      \"offset\": 12,\n      \"size\": 20\n    },\n    {\n      \"id\": \"CAMG\",\n      \"offset\": 40,\n      \"size\": 4\n    },\n    {\n      \"id\": \"CMAP\",\n      \"offset\": 52,\n      \"size\": 48\n    },\n    {\n      \"id\": \"BODY\",\n      \"offset\": 108,\n      \"size\": 16848\n    }\n  ]\n}"
+    },
+    {
+      "command": "python ham_lantern.py trace examples/harbor.iff 82 40",
+      "exit_code": 0,
+      "output": "{\n  \"x\": 82,\n  \"y\": 40,\n  \"code\": 22,\n  \"op\": \"blue\",\n  \"nibble\": 6,\n  \"rgba\": [\n    85,\n    68,\n    102,\n    255\n  ],\n  \"plane_bits\": [\n    {\n      \"plane\": 0,\n      \"packet_offset\": 6596,\n      \"data_offset\": 6607,\n      \"bit\": 5\n    },\n    {\n      \"plane\": 1,\n      \"packet_offset\": 6623,\n      \"data_offset\": 6634,\n      \"bit\": 5\n    },\n    {\n      \"plane\": 2,\n      \"packet_offset\": 6650,\n      \"data_offset\": 6661,\n      \"bit\": 5\n    },\n    {\n      \"plane\": 3,\n      \"packet_offset\": 6677,\n      \"data_offset\": 6688,\n      \"bit\": 5\n    },\n    {\n      \"plane\": 4,\n      \"packet_offset\": 6704,\n      \"data_offset\": 6715,\n      \"bit\": 5\n    },\n    {\n      \"plane\": 5,\n      \"packet_offset\": 6731,\n      \"data_offset\": 6742,\n      \"bit\": 5\n    }\n  ],\n  \"holds_through\": {\n    \"R\": 85,\n    \"G\": 86,\n    \"B\": 82\n  },\n  \"sources\": {\n    \"R\": {\n      \"kind\": \"red\",\n      \"channel\": \"R\",\n      \"x\": 73,\n      \"y\": 40,\n      \"code\": 37,\n      \"planes\": [\n        {\n          \"plane\": 0,\n          \"packet_offset\": 6596,\n          \"data_offset\": 6606,\n          \"bit\": 6\n        },\n        {\n          \"p\n[…]\n   \"packet_offset\": 6623,\n          \"data_offset\": 6630,\n          \"bit\": 3\n        },\n        {\n          \"plane\": 2,\n          \"packet_offset\": 6650,\n          \"data_offset\": 6657,\n          \"bit\": 3\n        },\n        {\n          \"plane\": 3,\n          \"packet_offset\": 6677,\n          \"data_offset\": 6684,\n          \"bit\": 3\n        },\n        {\n          \"plane\": 4,\n          \"packet_offset\": 6704,\n          \"data_offset\": 6711,\n          \"bit\": 3\n        },\n        {\n          \"plane\": 5,\n          \"packet_offset\": 6731,\n          \"data_offset\": 6738,\n          \"bit\": 3\n        }\n      ]\n    },\n    \"B\": {\n      \"kind\": \"blue\",\n      \"channel\": \"B\",\n      \"x\": 82,\n      \"y\": 40,\n      \"code\": 22,\n      \"planes\": [\n        {\n          \"plane\": 0,\n          \"packet_offset\": 6596,\n          \"data_offset\": 6607,\n          \"bit\": 5\n        },\n        {\n          \"plane\": 1,\n          \"packet_offset\": 6623,\n          \"data_offset\": 6634,\n          \"bit\": 5\n        },\n        {\n          \"plane\": 2,\n          \"packet_offset\": 6650,\n          \"data_offset\": 6661,\n          \"bit\": 5\n        },\n        {\n          \"plane\": 3,\n          \"packet_offset\": 6677,\n          \"data_offset\": 6688,\n          \"bit\": 5\n        },\n        {\n          \"plane\": 4,\n          \"packet_offset\": 6704,\n          \"data_offset\": 6715,\n          \"bit\": 5\n        },\n        {\n          \"plane\": 5,\n          \"packet_offset\": 6731,\n          \"data_offset\": 6742,\n          \"bit\": 5\n        }\n      ]\n    }\n  }\n}"
+    },
+    {
+      "command": "python ham_lantern.py export examples/harbor.iff replay/view.png",
+      "exit_code": 0,
+      "output": "{\n  \"path\": \"replay/view.png\",\n  \"width\": 193,\n  \"height\": 104,\n  \"rgba_sha256\": \"1bab13341414faff630dbe053cc852eacf9b95e42c2d630399520db96422ec56\"\n}"
+    },
+    {
+      "command": "python evidence/compare.py",
+      "exit_code": 0,
+      "output": "raw.iff  4x2  24 RGB bytes  ac455d8147fe25ed42ee94d12b3fb57d0e2383c09f15053b4f11d58031522ce6  identical\nbyterun.iff  4x2  24 RGB bytes  ac455d8147fe25ed42ee94d12b3fb57d0e2383c09f15053b4f11d58031522ce6  identical\nharbor.iff  193x104  60216 RGB bytes  128c66e998c51844f95387079dde18633ff5527966da08747e64f297e3ba7cf7  identical"
+    }
+  ],
+  "artifacts": {
+    "replay/view.png": {
+      "bytes": 3045,
+      "sha256": "f98161997aa23a9aa0696a0a10d9ae7a5f6fb8e64b1a404b48a22e123e5e41b4"
+    }
+  },
+  "passed": true
+}

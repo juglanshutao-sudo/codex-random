@@ -1,0 +1,65 @@
+[
+  {
+    "boundary": "append-before-write",
+    "commits": 2,
+    "status": "clean",
+    "verified_bytes": 146,
+    "reopened_append": true
+  },
+  {
+    "boundary": "append-half-body",
+    "commits": 2,
+    "status": "torn_tail",
+    "verified_bytes": 146,
+    "reopened_append": true
+  },
+  {
+    "boundary": "append-before-file-sync",
+    "commits": 3,
+    "status": "clean",
+    "verified_bytes": 223,
+    "reopened_append": true
+  },
+  {
+    "boundary": "append-after-file-sync",
+    "commits": 3,
+    "status": "clean",
+    "verified_bytes": 223,
+    "reopened_append": true
+  },
+  {
+    "boundary": "compact-before-stage-sync",
+    "commits": 2,
+    "status": "clean",
+    "verified_bytes": 146,
+    "reopened_append": true
+  },
+  {
+    "boundary": "compact-after-stage-sync",
+    "commits": 2,
+    "status": "clean",
+    "verified_bytes": 146,
+    "reopened_append": true
+  },
+  {
+    "boundary": "compact-before-replace",
+    "commits": 2,
+    "status": "clean",
+    "verified_bytes": 146,
+    "reopened_append": true
+  },
+  {
+    "boundary": "compact-after-replace",
+    "commits": 1,
+    "status": "clean",
+    "verified_bytes": 84,
+    "reopened_append": true
+  },
+  {
+    "boundary": "compact-after-directory-sync",
+    "commits": 1,
+    "status": "clean",
+    "verified_bytes": 84,
+    "reopened_append": true
+  }
+]

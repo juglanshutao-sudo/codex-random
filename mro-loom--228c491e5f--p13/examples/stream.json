@@ -1,0 +1,8 @@
+{
+  "classes": {
+    "Store": {"methods": ["write", "flush"]},
+    "Audit": {"bases": ["Store"], "methods": ["write"]},
+    "Compress": {"bases": ["Store"], "methods": ["write"]},
+    "Writer": {"bases": ["Audit", "Compress"]}
+  }
+}

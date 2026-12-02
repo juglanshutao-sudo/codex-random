@@ -11,13 +11,38 @@
   "project_path": "unit-forge--a93e6c--p13",
   "title": "Unit Forge",
   "summary": "科学计算者执行能诊断量纲及仿射温标的表达式。源码位置解析、量纲运算和绝对温度/温差类型语义。",
-  "version": "登记",
-  "status": "已登记，研发中",
+  "version": "V3",
+  "status": "已验收",
   "claim_event_id": "20261201-a93e6c-P13-01",
   "claim_commit": "7465ba0bbc726bf0fa4a92091b818a9692fb80c0",
   "research": false,
   "keywords": [
     "unit",
     "forge"
+  ],
+  "v1_commit": "8712e7ddab911494ba5618c5c261c3693f60e3ad",
+  "evidence": "evidence/v3-verification.txt",
+  "demo": "evidence/v3-contract.txt",
+  "verification": "sh verify.sh",
+  "review": "docs/reviews/README.md",
+  "code_version": "0ada8a9f5e5b9891192e85f504e6509d2b28e8b6",
+  "v3_commit": "0ada8a9f5e5b9891192e85f504e6509d2b28e8b6",
+  "run": "python3 unit_forge.py examples/acceptance.uf",
+  "verify_commands": [
+    [
+      "sh",
+      "verify.sh"
+    ]
+  ],
+  "demand_sources": [
+    "https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/measure_guide_tanklesswh.pdf#page=25"
+  ],
+  "reviewers": [
+    {
+      "agent": "/root/review_runtime",
+      "role": "independent",
+      "report": "docs/reviews/independent-final.md",
+      "reviewed_commit": "e85730127f3029986a3fda0f5f3e0ec0fadcfea2"
+    }
   ]
 }

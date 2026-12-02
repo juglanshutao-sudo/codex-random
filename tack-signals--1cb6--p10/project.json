@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-1cb6b284-P10",
+  "batch_id": "20261201-1cb6b284",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "project_path": "tack-signals--1cb6--p10",
+  "category": "B",
+  "claim_sequence": 186,
+  "purpose": "策略游戏玩家",
+  "main_user_action": "秘密选帆令再同时结算",
+  "inputs_outputs": "命令与种子→航迹、赛事结果",
+  "distinct_from_related_projects": [
+    "盲听群岛用听觉交会定位，本题以风与同步决策竞赛"
+  ],
+  "core_mechanism": "回合制航向和风向限制，两船同时选令、过浮标、抢终线",
+  "outcome": "两艇同时选旗，经过两道标门后冲线；同图重赛可逐拍比较自己上一场的航迹。",
+  "demo": "game.zip",
+  "run": "python -m http.server 3000",
+  "exploration": false,
+  "demand_counted": false,
+  "title": "风标对航",
+  "name": "风标对航",
+  "version": "V3",
+  "review": "review/README.md",
+  "verified_code_commit": "d4d0fe9803b316a6d9241baf98c602b7f7e9f6af",
+  "status": "已完成研发与独立复验",
+  "verification": "review/verification.txt",
+  "coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "independent_reviewers": [
+    "/root/p14"
+  ],
+  "references": [
+    "https://www.hasbro.com/common/instruct/yachtrace.pdf",
+    "https://nauticalcharts.noaa.gov/publications/docs/us-chart-1/ChartNo1.pdf#page=47",
+    "https://www.history.navy.mil/our-collections/artifacts/ephemera/miscellaneous-ephemera/signal-flash-cards.html"
+  ],
+  "demand_evidence": [],
+  "technology": "JavaScript、SVG 海图、HTML/CSS",
+  "keywords": [
+    "B",
+    "秘密选帆令再同时结算"
+  ],
+  "evidence": [
+    "game.zip",
+    "review/verification.txt",
+    "review/README.md"
+  ]
+}

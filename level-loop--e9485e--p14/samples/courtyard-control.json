@@ -1,0 +1,26 @@
+{
+  "route": "院区环线 04",
+  "type": "loop",
+  "datum": "练习工程局部高程系",
+  "start": {
+    "point": "BM-A",
+    "height_m": "100.000",
+    "reference": "教学基点卡 A 页 1"
+  },
+  "end": {
+    "point": "BM-A",
+    "height_m": "100.000",
+    "reference": "教学基点卡 A 页 1"
+  },
+  "rule": {
+    "label": "实习任务单 04 单路线限差",
+    "mm_per_sqrt_km": "12"
+  },
+  "checks": [
+    {
+      "point": "TP-2",
+      "height_m": "100.164",
+      "reference": "教学场地旧基点卡 TP-2，复测前独立给定"
+    }
+  ]
+}

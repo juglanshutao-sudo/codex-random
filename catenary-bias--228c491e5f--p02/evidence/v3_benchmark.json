@@ -1,0 +1,56 @@
+{
+  "method": "RK4 force equilibrium, dimensionless half span, 16/64/128 steps",
+  "published_source": "https://openohl.ch/docs/validation/textbook.html",
+  "published_cases": [
+    {
+      "case": "tbcat-001",
+      "span_m": 400,
+      "C_m": 2000,
+      "rk4_sag_m": 10.008336111607202,
+      "parabolic_sag_m": 10.0,
+      "sag_deficit_m": 0.008336111607201602,
+      "published_deficit_m": 0.00834,
+      "rounding_m": 5e-06
+    },
+    {
+      "case": "tbcat-002",
+      "span_m": 1000,
+      "C_m": 1000,
+      "rk4_sag_m": 127.62596520633431,
+      "parabolic_sag_m": 125.0,
+      "sag_deficit_m": 2.625965206334314,
+      "published_deficit_m": 2.626,
+      "rounding_m": 0.0005
+    }
+  ],
+  "crossovers": [
+    {
+      "resolution_ratio": 0.0001,
+      "analytic": 0.0422251956955083,
+      "rk4_16": 0.04222519576119841,
+      "rk4_64": 0.04222519569581196,
+      "rk4_128": 0.04222519569553042
+    },
+    {
+      "resolution_ratio": 0.0005,
+      "analytic": 0.0723824321119423,
+      "rk4_16": 0.07238243249097309,
+      "rk4_64": 0.07238243211364337,
+      "rk4_128": 0.07238243211204967
+    },
+    {
+      "resolution_ratio": 0.001,
+      "analytic": 0.09139962927248915,
+      "rk4_16": 0.0913996301201375,
+      "rk4_64": 0.09139962927622437,
+      "rk4_128": 0.09139962927272799
+    },
+    {
+      "resolution_ratio": 0.002,
+      "analytic": 0.11556987785550656,
+      "rk4_16": 0.11556987983203712,
+      "rk4_64": 0.11556987786403376,
+      "rk4_128": 0.11556987785604808
+    }
+  ]
+}

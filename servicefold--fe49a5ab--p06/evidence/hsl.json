@@ -1,0 +1,553 @@
+{
+  "trip_id": "1001_20261130_Ke_1_0537",
+  "shape_id": "1001_20261109_1",
+  "shape_length_m": 9901.19,
+  "calibration": {
+    "status": "available",
+    "anchors": 241
+  },
+  "threshold_m": 100,
+  "stops": [
+    {
+      "sequence": 1,
+      "stop_id": "1050417",
+      "name": "Telakkakatu",
+      "nearest_m": 0.25,
+      "along_m": 0.25,
+      "residual_m": 2.34,
+      "segment": [
+        1,
+        2
+      ],
+      "fraction": 0.00791326,
+      "declared": {
+        "feed_value": 0.0,
+        "along_m": 0.0,
+        "fit_minus_declared_m": 0.25,
+        "residual_m": 2.35
+      },
+      "flags": []
+    },
+    {
+      "sequence": 2,
+      "stop_id": "1050416",
+      "name": "Perämiehenkatu",
+      "nearest_m": 250.62,
+      "along_m": 250.62,
+      "residual_m": 3.83,
+      "segment": [
+        13,
+        14
+      ],
+      "fraction": 0.00148289,
+      "declared": {
+        "feed_value": 0.252,
+        "along_m": 250.25,
+        "fit_minus_declared_m": 0.38,
+        "residual_m": 3.85
+      },
+      "flags": []
+    },
+    {
+      "sequence": 3,
+      "stop_id": "1060404",
+      "name": "Eiran sairaala",
+      "nearest_m": 598.45,
+      "along_m": 598.45,
+      "residual_m": 1.63,
+      "segment": [
+        19,
+        20
+      ],
+      "fraction": 0.0031062,
+      "declared": {
+        "feed_value": 0.6,
+        "along_m": 598.23,
+        "fit_minus_declared_m": 0.22,
+        "residual_m": 1.64
+      },
+      "flags": []
+    },
+    {
+      "sequence": 4,
+      "stop_id": "1050408",
+      "name": "Viiskulma",
+      "nearest_m": 905.11,
+      "along_m": 905.11,
+      "residual_m": 1.72,
+      "segment": [
+        30,
+        31
+      ],
+      "fraction": 0.04395847,
+      "declared": {
+        "feed_value": 0.906,
+        "along_m": 904.9,
+        "fit_minus_declared_m": 0.22,
+        "residual_m": 1.73
+      },
+      "flags": []
+    },
+    {
+      "sequence": 5,
+      "stop_id": "1050413",
+      "name": "Iso Roobertinkatu",
+      "nearest_m": 1112.41,
+      "along_m": 1112.41,
+      "residual_m": 2.87,
+      "segment": [
+        35,
+        36
+      ],
+      "fraction": 0.94782439,
+      "declared": {
+        "feed_value": 1.114,
+        "along_m": 1112.72,
+        "fit_minus_declared_m": -0.3,
+        "residual_m": 2.89
+      },
+      "flags": []
+    },
+    {
+      "sequence": 6,
+      "stop_id": "1040401",
+      "name": "Fredrikinkatu",
+      "nearest_m": 1408.64,
+      "along_m": 1408.64,
+      "residual_m": 3.47,
+      "segment": [
+        41,
+        42
+      ],
+      "fraction": 0.99632571,
+      "declared": {
+        "feed_value": 1.412,
+        "along_m": 1408.95,
+        "fit_minus_declared_m": -0.31,
+        "residual_m": 3.48
+      },
+      "flags": []
+    },
+    {
+      "sequence": 7,
+      "stop_id": "1040437",
+      "name": "Erottaja",
+      "nearest_m": 1654.53,
+      "along_m": 1654.53,
+      "residual_m": 3.84,
+      "segment": [
+        42,
+        43
+      ],
+      "fraction": 0.98777986,
+      "declared": {
+        "feed_value": 1.66,
+        "along_m": 1657.56,
+        "fit_minus_declared_m": -3.04,
+        "residual_m": 4.9
+      },
+      "flags": []
+    },
+    {
+      "sequence": 8,
+      "stop_id": "1020463",
+      "name": "Ylioppilastalo",
+      "nearest_m": 1952.52,
+      "along_m": 1952.52,
+      "residual_m": 3.76,
+      "segment": [
+        55,
+        56
+      ],
+      "fraction": 0.94613266,
+      "declared": {
+        "feed_value": 1.962,
+        "along_m": 1960.1,
+        "fit_minus_declared_m": -7.58,
+        "residual_m": 8.47
+      },
+      "flags": []
+    },
+    {
+      "sequence": 9,
+      "stop_id": "1020444",
+      "name": "Lasipalatsi",
+      "nearest_m": 2276.55,
+      "along_m": 2276.55,
+      "residual_m": 3.44,
+      "segment": [
+        59,
+        60
+      ],
+      "fraction": 0.89170334,
+      "declared": {
+        "feed_value": 2.296,
+        "along_m": 2294.99,
+        "fit_minus_declared_m": -18.44,
+        "residual_m": 18.76
+      },
+      "flags": []
+    },
+    {
+      "sequence": 10,
+      "stop_id": "1130432",
+      "name": "Kansallismuseo",
+      "nearest_m": 2893.34,
+      "along_m": 2893.34,
+      "residual_m": 3.12,
+      "segment": [
+        71,
+        72
+      ],
+      "fraction": 0.95550647,
+      "declared": {
+        "feed_value": 2.899,
+        "along_m": 2897.86,
+        "fit_minus_declared_m": -4.53,
+        "residual_m": 5.5
+      },
+      "flags": []
+    },
+    {
+      "sequence": 11,
+      "stop_id": "1130434",
+      "name": "Hesperian puisto",
+      "nearest_m": 3290.93,
+      "along_m": 3290.93,
+      "residual_m": 2.74,
+      "segment": [
+        79,
+        80
+      ],
+      "fraction": 0.00188113,
+      "declared": {
+        "feed_value": 3.292,
+        "along_m": 3290.47,
+        "fit_minus_declared_m": 0.45,
+        "residual_m": 2.78
+      },
+      "flags": []
+    },
+    {
+      "sequence": 12,
+      "stop_id": "1140450",
+      "name": "Ooppera",
+      "nearest_m": 3771.93,
+      "along_m": 3771.93,
+      "residual_m": 2.84,
+      "segment": [
+        87,
+        88
+      ],
+      "fraction": 0.89819403,
+      "declared": {
+        "feed_value": 3.782,
+        "along_m": 3780.87,
+        "fit_minus_declared_m": -8.94,
+        "residual_m": 9.38
+      },
+      "flags": []
+    },
+    {
+      "sequence": 13,
+      "stop_id": "1140452",
+      "name": "Kaupunginpuutarha",
+      "nearest_m": 4080.02,
+      "along_m": 4080.02,
+      "residual_m": 2.04,
+      "segment": [
+        100,
+        101
+      ],
+      "fraction": 0.90251719,
+      "declared": {
+        "feed_value": 4.087,
+        "along_m": 4085.83,
+        "fit_minus_declared_m": -5.81,
+        "residual_m": 6.16
+      },
+      "flags": []
+    },
+    {
+      "sequence": 14,
+      "stop_id": "1121446",
+      "name": "Linnanmäki (etelä)",
+      "nearest_m": 4662.16,
+      "along_m": 4662.16,
+      "residual_m": 2.91,
+      "segment": [
+        121,
+        122
+      ],
+      "fraction": 0.7115253,
+      "declared": {
+        "feed_value": 4.671,
+        "along_m": 4669.99,
+        "fit_minus_declared_m": -7.83,
+        "residual_m": 8.35
+      },
+      "flags": []
+    },
+    {
+      "sequence": 15,
+      "stop_id": "1121482",
+      "name": "Urheilutalo",
+      "nearest_m": 5129.63,
+      "along_m": 5129.63,
+      "residual_m": 1.63,
+      "segment": [
+        131,
+        132
+      ],
+      "fraction": 0.75759918,
+      "declared": {
+        "feed_value": 5.141,
+        "along_m": 5140.47,
+        "fit_minus_declared_m": -10.83,
+        "residual_m": 10.95
+      },
+      "flags": []
+    },
+    {
+      "sequence": 16,
+      "stop_id": "1121450",
+      "name": "Helsinginkatu",
+      "nearest_m": 5361.2,
+      "along_m": 5361.2,
+      "residual_m": 2.7,
+      "segment": [
+        142,
+        143
+      ],
+      "fraction": 0.86041313,
+      "declared": {
+        "feed_value": 5.368,
+        "along_m": 5367.52,
+        "fit_minus_declared_m": -6.32,
+        "residual_m": 6.87
+      },
+      "flags": []
+    },
+    {
+      "sequence": 17,
+      "stop_id": "1121436",
+      "name": "Sörnäinen (M)",
+      "nearest_m": 5884.61,
+      "along_m": 5884.61,
+      "residual_m": 3.35,
+      "segment": [
+        160,
+        161
+      ],
+      "fraction": 0.39329461,
+      "declared": {
+        "feed_value": 5.896,
+        "along_m": 5894.91,
+        "fit_minus_declared_m": -10.3,
+        "residual_m": 10.83
+      },
+      "flags": []
+    },
+    {
+      "sequence": 18,
+      "stop_id": "1220422",
+      "name": "Lautatarhankatu",
+      "nearest_m": 6138.98,
+      "along_m": 6138.98,
+      "residual_m": 2.51,
+      "segment": [
+        169,
+        170
+      ],
+      "fraction": 0.70740605,
+      "declared": {
+        "feed_value": 6.143,
+        "along_m": 6142.09,
+        "fit_minus_declared_m": -3.11,
+        "residual_m": 3.99
+      },
+      "flags": []
+    },
+    {
+      "sequence": 19,
+      "stop_id": "1220424",
+      "name": "Vallilan kirjasto",
+      "nearest_m": 6423.12,
+      "along_m": 6423.12,
+      "residual_m": 3.63,
+      "segment": [
+        173,
+        174
+      ],
+      "fraction": 0.95540245,
+      "declared": {
+        "feed_value": 6.43,
+        "along_m": 6428.71,
+        "fit_minus_declared_m": -5.59,
+        "residual_m": 6.67
+      },
+      "flags": []
+    },
+    {
+      "sequence": 20,
+      "stop_id": "1220416",
+      "name": "Hattulantie",
+      "nearest_m": 6860.04,
+      "along_m": 6860.04,
+      "residual_m": 2.74,
+      "segment": [
+        176,
+        177
+      ],
+      "fraction": 0.99709191,
+      "declared": {
+        "feed_value": 6.86,
+        "along_m": 6860.31,
+        "fit_minus_declared_m": -0.27,
+        "residual_m": 2.75
+      },
+      "flags": []
+    },
+    {
+      "sequence": 21,
+      "stop_id": "1220420",
+      "name": "Mäkelänrinne",
+      "nearest_m": 7331.14,
+      "along_m": 7331.14,
+      "residual_m": 2.95,
+      "segment": [
+        190,
+        191
+      ],
+      "fraction": 0.82960402,
+      "declared": {
+        "feed_value": 7.34,
+        "along_m": 7339.83,
+        "fit_minus_declared_m": -8.68,
+        "residual_m": 9.17
+      },
+      "flags": []
+    },
+    {
+      "sequence": 22,
+      "stop_id": "1220405",
+      "name": "Velodromi",
+      "nearest_m": 7819.09,
+      "along_m": 7819.09,
+      "residual_m": 3.25,
+      "segment": [
+        200,
+        201
+      ],
+      "fraction": 0.96573758,
+      "declared": {
+        "feed_value": 7.822,
+        "along_m": 7821.3,
+        "fit_minus_declared_m": -2.22,
+        "residual_m": 3.93
+      },
+      "flags": []
+    },
+    {
+      "sequence": 23,
+      "stop_id": "1173423",
+      "name": "Koskelantie",
+      "nearest_m": 8584.83,
+      "along_m": 8584.83,
+      "residual_m": 3.16,
+      "segment": [
+        207,
+        208
+      ],
+      "fraction": 0.7677559,
+      "declared": {
+        "feed_value": 8.591,
+        "along_m": 8590.45,
+        "fit_minus_declared_m": -5.61,
+        "residual_m": 6.44
+      },
+      "flags": []
+    },
+    {
+      "sequence": 24,
+      "stop_id": "1250425",
+      "name": "Kimmontie",
+      "nearest_m": 8842.18,
+      "along_m": 8842.18,
+      "residual_m": 3.5,
+      "segment": [
+        208,
+        209
+      ],
+      "fraction": 0.97548636,
+      "declared": {
+        "feed_value": 8.849,
+        "along_m": 8848.51,
+        "fit_minus_declared_m": -6.33,
+        "residual_m": 7.23
+      },
+      "flags": []
+    },
+    {
+      "sequence": 25,
+      "stop_id": "1250427",
+      "name": "Käpylänaukio",
+      "nearest_m": 9126.83,
+      "along_m": 9126.83,
+      "residual_m": 1.77,
+      "segment": [
+        211,
+        212
+      ],
+      "fraction": 0.74442542,
+      "declared": {
+        "feed_value": 9.132,
+        "along_m": 9132.05,
+        "fit_minus_declared_m": -5.22,
+        "residual_m": 5.51
+      },
+      "flags": []
+    },
+    {
+      "sequence": 26,
+      "stop_id": "1250429",
+      "name": "Metsolantie",
+      "nearest_m": 9533.43,
+      "along_m": 9533.43,
+      "residual_m": 2.68,
+      "segment": [
+        218,
+        219
+      ],
+      "fraction": 1.0,
+      "declared": {
+        "feed_value": 9.533,
+        "along_m": 9533.43,
+        "fit_minus_declared_m": 0.0,
+        "residual_m": 2.68
+      },
+      "flags": []
+    },
+    {
+      "sequence": 27,
+      "stop_id": "1250431",
+      "name": "Pohjolanaukio",
+      "nearest_m": 9891.28,
+      "along_m": 9891.28,
+      "residual_m": 4.12,
+      "segment": [
+        237,
+        238
+      ],
+      "fraction": 0.9402994,
+      "declared": {
+        "feed_value": 9.901,
+        "along_m": 9901.19,
+        "fit_minus_declared_m": -9.91,
+        "residual_m": 11.64
+      },
+      "flags": []
+    }
+  ],
+  "rms_m": 2.99
+}

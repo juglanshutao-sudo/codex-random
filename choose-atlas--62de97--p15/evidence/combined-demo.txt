@@ -1,0 +1,4 @@
+Complete full plan: {"order": "lex-zero-based-v1", "n": 9, "k": 3, "universe": "sha256:9ee63a28303555d5ddc9eb1901ec184f02440acd17c2ef40015bb6b31a4349ac", "shards": 7, "start": "0", "stop": "84", "rows": "84"}
+Missing submission: choose-atlas: missing part 6
+Verified late subrange: {"order": "lex-zero-based-v1", "n": 9, "k": 3, "universe": "sha256:9ee63a28303555d5ddc9eb1901ec184f02440acd17c2ef40015bb6b31a4349ac", "shards": 3, "start": "48", "stop": "84", "rows": "36"}
+All 36 JSONL rows agree with independent itertools oracle, from rank 48 through 83.

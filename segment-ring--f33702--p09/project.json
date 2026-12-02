@@ -1,0 +1,31 @@
+{
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P09",
+  "slot": "P09",
+  "title": "Segment Ring Press · 分段木碗排料单",
+  "category": "D",
+  "purpose": "逐层设计分段木碗并核对手头短料能否切齐每一片",
+  "mechanism": "外边相切与内孔顶点约束、带斜锯缝和两端楔损的方端批料、跨板整数分配与毫米拼样",
+  "path": "segment-ring--f33702--p09",
+  "owner": "/root/p09",
+  "status": "completed",
+  "run": "python3 -B press.py examples/copper-beech.json \"$(mktemp -d)\"",
+  "verify": "python3 -B -m unittest discover -s tests -v",
+  "demo": "examples/packet/layer-02-belly.svg",
+  "research": false,
+  "demand": true,
+  "docs": "docs/stages.md",
+  "core_mechanism": "外边相切与内孔顶点约束、带斜锯缝和两端楔损的方端批料、跨板整数分配与毫米拼样",
+  "review": "docs/reviews/README.md",
+  "reviewed_commit": "2bd29ec78ac78332aaa3ec8c8516d4adae5cd0fc",
+  "version": "V3 · 独立复验",
+  "reviewers": [
+    "p11"
+  ],
+  "acceptance": {
+    "delivered": true,
+    "demand": true,
+    "research": false
+  },
+  "delivery_commit": "68cf0bec2995977aeb32c50a4edbc614ce14be87"
+}

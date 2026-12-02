@@ -1,0 +1,218 @@
+[
+  {
+    "route": "Stillwater",
+    "budget": 10,
+    "solutions": 2,
+    "best": {
+      "path": [
+        1,
+        2,
+        0
+      ],
+      "cost": 6
+    },
+    "alternate": {
+      "path": [
+        1,
+        2,
+        1
+      ],
+      "cost": 10
+    },
+    "legalDeadEnds": [
+      [
+        0,
+        1
+      ]
+    ],
+    "rejectedEdges": {
+      "hold": 6,
+      "cap": 4,
+      "budget": 7
+    }
+  },
+  {
+    "route": "Lantern Reach",
+    "budget": 16,
+    "solutions": 2,
+    "best": {
+      "path": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cost": 12
+    },
+    "alternate": {
+      "path": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "cost": 16
+    },
+    "legalDeadEnds": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "rejectedEdges": {
+      "hold": 12,
+      "cap": 4,
+      "budget": 12
+    }
+  },
+  {
+    "route": "Tern Narrows",
+    "budget": 18,
+    "solutions": 2,
+    "best": {
+      "path": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "cost": 14
+    },
+    "alternate": {
+      "path": [
+        1,
+        1,
+        0,
+        2
+      ],
+      "cost": 18
+    },
+    "legalDeadEnds": [
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        2,
+        2
+      ]
+    ],
+    "rejectedEdges": {
+      "hold": 9,
+      "cap": 11,
+      "budget": 14
+    }
+  },
+  {
+    "route": "Bellmouth",
+    "budget": 14,
+    "solutions": 2,
+    "best": {
+      "path": [
+        2,
+        0,
+        1,
+        1
+      ],
+      "cost": 10
+    },
+    "alternate": {
+      "path": [
+        2,
+        0,
+        2,
+        0
+      ],
+      "cost": 14
+    },
+    "legalDeadEnds": [
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rejectedEdges": {
+      "hold": 6,
+      "cap": 4,
+      "budget": 11
+    }
+  },
+  {
+    "route": "The Long Crossing",
+    "budget": 18,
+    "solutions": 2,
+    "best": {
+      "path": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        2
+      ],
+      "cost": 14
+    },
+    "alternate": {
+      "path": [
+        0,
+        1,
+        0,
+        1,
+        2,
+        1
+      ],
+      "cost": 18
+    },
+    "legalDeadEnds": [
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ]
+    ],
+    "rejectedEdges": {
+      "hold": 23,
+      "cap": 10,
+      "budget": 27
+    }
+  }
+]

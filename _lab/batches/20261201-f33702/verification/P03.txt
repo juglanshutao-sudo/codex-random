@@ -1,0 +1,19 @@
+P03 c7bbf345c8fc36df4e8dd87c8f26f99bb3d77b31
+
+$ python3 verify.py
+test_bad_weights (__main__.Contracts.test_bad_weights) ... ok
+test_boundary_and_message_errors (__main__.Contracts.test_boundary_and_message_errors) ... ok
+test_codebook_method_is_audited (__main__.Contracts.test_codebook_method_is_audited) ... ok
+test_file_workflow (__main__.Contracts.test_file_workflow) ... ok
+test_free_oracle (__main__.Contracts.test_free_oracle) ... ok
+test_ordered_optimisation_matches_full_search_and_skips_splits (__main__.Contracts.test_ordered_optimisation_matches_full_search_and_skips_splits) ... ok
+test_ordered_oracle (__main__.Contracts.test_ordered_oracle) ... ok
+test_singleton (__main__.Contracts.test_singleton) ... ok
+test_study (__main__.Contracts.test_study) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.587s
+
+OK
+
+exit 0

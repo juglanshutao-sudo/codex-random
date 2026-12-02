@@ -1,0 +1,53 @@
+{
+  "record_length": 64,
+  "step_index": 36,
+  "step_levels": [
+    0,
+    2
+  ],
+  "pulse_index": 12,
+  "pulse_levels": [
+    3,
+    5
+  ],
+  "levels": [
+    0,
+    2,
+    3,
+    5
+  ],
+  "noise_sd": 0.32,
+  "seed_start": 71000,
+  "seed_count": 24,
+  "min_length": 1,
+  "match_tolerance": 1,
+  "event_rule": "One fitted segment has the planted event level and both endpoints within one sample of truth.",
+  "threshold_rule": "First tested duration with event detection in at least half the replicates.",
+  "penalty_grid": [
+    2,
+    4,
+    6
+  ],
+  "cap_grid": [
+    1,
+    2.25,
+    4
+  ],
+  "duration_grid": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "condition": "artifact",
+  "loss": "capped_squared",
+  "comparison": "First tested majority duration versus floor(2*penalty/min(squared pulse displacement,cap))+1."
+}

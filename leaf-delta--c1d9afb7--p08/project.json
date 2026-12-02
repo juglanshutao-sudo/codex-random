@@ -1,0 +1,18 @@
+{
+  "project_id": "20261201-c1d9afb7-P08",
+  "batch_id": "20261201-c1d9afb7",
+  "slot": "P08",
+  "title": "目录交接 · Leaf Delta",
+  "category": "G",
+  "owner": "/root/p08",
+  "directory": "leaf-delta--c1d9afb7--p08",
+  "purpose": "档案员比较两个大目录快照",
+  "core_mechanism": "按内容寻址的 Merkle 子树差异遍历",
+  "inputs_outputs": "清单 → 移动/修改报告",
+  "status": "独立审查中",
+  "version": "V1",
+  "reviewed_candidate": "db96f62cf1d69d0037ef650e6fa441367ac95bb2",
+  "run": "python3 leafdelta.py diff examples/intake.json examples/catalogued.json",
+  "demo": "examples/difference.txt",
+  "exploratory": false
+}

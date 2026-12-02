@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f2e9"><title>Ripple Lantern · Light on water</title><link href="style.css" rel="stylesheet"><script defer src="optics.js"></script><script defer src="studio.js"></script></head>
+<body>
+<header class="mast"><a class="brand" href="./index.html"><svg viewBox="0 0 35 35" aria-hidden="true"><circle cx="17.5" cy="17.5" r="16"/><path d="M4 20q7-14 14-4t13-4M4 24q7-14 14-4t12-3M7 27q6-11 13-3t8-1"/></svg>Ripple Lantern</a>
+<nav aria-label="Work files"><button id="open"><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 3h5v5m0-5L6 10M5 4H2v10h10v-3"/></svg> Open recipe</button><button id="save"><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 2v9m-3-3 3 3 3-3M3 12v2h10v-2"/></svg> Save recipe</button><button class="ink" id="export"><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 2v8m-3-3 3 3 3-3M2 10v4h12v-4"/></svg> Export PNG</button><input type="file" id="file" accept=".json,application/json" hidden></nav></header>
+<main>
+<div class="intro"><div><p class="eyebrow"><i></i> Refractive print studio</p><h1>Light on <em>water.</em></h1></div><p class="lead">Place a wave on the water. <br>Watch its light gather on the floor.</p></div>
+<div class="bench"><section class="plate" aria-labelledby="plate-title">
+<div class="section-head"><div class="plate-heading"><h2 id="plate-title">Receiver plate</h2><span class="place-hint">Tap to add a wave</span></div><span class="live" id="state-label">Still frame</span></div>
+<div class="frame" id="frame"><canvas id="art" width="720" height="480" tabindex="0" aria-label="Receiver plate. Click or tap to place a wave. With keyboard focus use arrow keys to position a source, Enter to place."></canvas><div id="positions" aria-hidden="true"></div><div id="reticle" hidden aria-hidden="true"></div></div>
+<div class="transport"><button id="play" class="play" aria-pressed="false"><i class="play-symbol" aria-hidden="true"></i> Play</button><label class="time-label" for="time">Time</label><input type="range" id="time" min="0" max="120" step="0.05" value="2.4"><output for="time" id="time-out">2.40 s</output></div>
+<div class="plate-foot"><span>Arrow keys move the cursor · Enter adds a wave.</span><span>3 : 2 &nbsp; / &nbsp; RGB</span></div>
+</section>
+<aside aria-label="Print controls"><div class="section-head"><h2>Wave controls</h2><svg class="mini-wave" viewBox="0 0 44 14" aria-hidden="true"><path d="M0 7Q5 -3 10 7t10 0 10 0 11 0"/></svg></div>
+<div class="controls">
+<div class="block source"><div class="line"><h3>Wave sources</h3><output id="count"></output></div><div class="src-actions"><button id="add">＋ Add wave</button><button id="undo">Remove last</button></div><label class="toggle"><input id="show" type="checkbox"> Show positions</label></div>
+<div class="block parameters"><div class="line"><label for="strength">Wave strength</label><output for="strength" id="strength-out"></output></div><input id="strength" type="range" min="0" max="1" step="0.01">
+<div class="line angle"><label for="angle">Light angle</label><output for="angle" id="angle-out"></output></div><input id="angle" type="range" min="-50" max="50" step="1">
+</div>
+<div class="block paper"><h3>Print palette</h3><div id="palettes" role="group" aria-label="Print palette"></div></div>
+<div class="block recipe"><div class="line"><label for="seed">Phase seed</label><input type="number" id="seed" min="0" max="999999" step="1"></div></div>
+</div></aside></div>
+<p id="message" role="status" aria-live="polite">Ready to print.</p>
+</main></body></html>

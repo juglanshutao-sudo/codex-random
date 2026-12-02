@@ -1,0 +1,18 @@
+// Three anvil control points shown under reflection, projection and reset.
+canvas 80 80
+translate 7 11
+rotate 90
+push
+scale -2 3
+path corner none #214c52 2
+M 1 4
+L -2 1
+end
+pop
+push
+scale 0 3
+path collapsed none #b35836 2
+M 1 4
+L -2 1
+end
+pop

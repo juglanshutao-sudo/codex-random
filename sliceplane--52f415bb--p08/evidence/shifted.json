@@ -1,0 +1,253 @@
+{
+  "format": "sliceplane.geometry.v1",
+  "options": {
+    "mm": 0.01,
+    "angle_deg": 0.1,
+    "expected_mm": 2.0
+  },
+  "files_seen": 4,
+  "rejected": [],
+  "stacks": [
+    {
+      "study_uid": "2.25.224816500310114208806376358501175013.1",
+      "series_uid": "2.25.224816500310114208806376358501175013.2.2",
+      "frame_uid": "2.25.224816500310114208806376358501175013.3.1",
+      "reference": "examples/shifted/d.dcm",
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "issues": [],
+      "planes": [
+        {
+          "center_mm": 0.0,
+          "span_mm": 0.0,
+          "members": [
+            {
+              "file": "examples/shifted/d.dcm",
+              "sop_uid": "2.25.224816500310114208806376358501175013.4.11",
+              "patient_position_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "row_axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "column_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2,
+                2
+              ],
+              "pixel_spacing_mm": [
+                0.8,
+                0.8
+              ],
+              "transfer_syntax": "1.2.840.10008.1.2.1",
+              "instance_number": "88",
+              "nominal_thickness_mm": "9",
+              "axis_deviation_deg": [
+                0.0,
+                0.0
+              ],
+              "coordinate_mm": 0.0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "center_mm": 2.0,
+          "span_mm": 0.0,
+          "members": [
+            {
+              "file": "examples/shifted/b.dcm",
+              "sop_uid": "2.25.224816500310114208806376358501175013.4.12",
+              "patient_position_mm": [
+                2.0,
+                0.25,
+                0.0
+              ],
+              "row_axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "column_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2,
+                2
+              ],
+              "pixel_spacing_mm": [
+                0.8,
+                0.8
+              ],
+              "transfer_syntax": "1.2.840.10008.1.2.1",
+              "instance_number": "87",
+              "nominal_thickness_mm": "9",
+              "axis_deviation_deg": [
+                0.0,
+                0.0
+              ],
+              "coordinate_mm": 2.0
+            },
+            {
+              "file": "examples/shifted/c.dcm",
+              "sop_uid": "2.25.224816500310114208806376358501175013.4.13",
+              "patient_position_mm": [
+                2.0,
+                0.25,
+                0.0
+              ],
+              "row_axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "column_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2,
+                2
+              ],
+              "pixel_spacing_mm": [
+                0.8,
+                0.8
+              ],
+              "transfer_syntax": "1.2.840.10008.1.2",
+              "instance_number": "86",
+              "nominal_thickness_mm": "9",
+              "axis_deviation_deg": [
+                0.0,
+                0.0
+              ],
+              "coordinate_mm": 2.0
+            }
+          ],
+          "issues": [
+            "coincident_candidates"
+          ]
+        },
+        {
+          "center_mm": 6.0,
+          "span_mm": 0.0,
+          "members": [
+            {
+              "file": "examples/shifted/a.dcm",
+              "sop_uid": "2.25.224816500310114208806376358501175013.4.14",
+              "patient_position_mm": [
+                6.0,
+                0.75,
+                0.0
+              ],
+              "row_axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "column_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2,
+                2
+              ],
+              "pixel_spacing_mm": [
+                0.8,
+                0.8
+              ],
+              "transfer_syntax": "1.2.840.10008.1.2.1",
+              "instance_number": "85",
+              "nominal_thickness_mm": "9",
+              "axis_deviation_deg": [
+                0.0,
+                0.0
+              ],
+              "coordinate_mm": 6.0
+            }
+          ],
+          "issues": []
+        }
+      ],
+      "intervals": [
+        {
+          "from_files": [
+            "examples/shifted/d.dcm"
+          ],
+          "to_files": [
+            "examples/shifted/b.dcm",
+            "examples/shifted/c.dcm"
+          ],
+          "gap_mm": 2.0,
+          "gap_range_mm": [
+            2.0,
+            2.0
+          ],
+          "min_shift_mm": 0.25,
+          "max_shift_mm": 0.25,
+          "issues": [
+            "in_plane_shift"
+          ],
+          "max_shift_pair": [
+            "examples/shifted/d.dcm",
+            "examples/shifted/b.dcm"
+          ],
+          "max_shift_vector_mm": [
+            0.0,
+            0.25,
+            0.0
+          ]
+        },
+        {
+          "from_files": [
+            "examples/shifted/b.dcm",
+            "examples/shifted/c.dcm"
+          ],
+          "to_files": [
+            "examples/shifted/a.dcm"
+          ],
+          "gap_mm": 4.0,
+          "gap_range_mm": [
+            4.0,
+            4.0
+          ],
+          "min_shift_mm": 0.5,
+          "max_shift_mm": 0.5,
+          "issues": [
+            "spacing_mismatch",
+            "in_plane_shift"
+          ],
+          "max_shift_pair": [
+            "examples/shifted/b.dcm",
+            "examples/shifted/a.dcm"
+          ],
+          "max_shift_vector_mm": [
+            0.0,
+            0.5,
+            0.0
+          ]
+        }
+      ],
+      "status": "review",
+      "source_count": 4,
+      "spacing_reference_mm": 2.0,
+      "spacing_reference_source": "given"
+    }
+  ],
+  "status": "review"
+}

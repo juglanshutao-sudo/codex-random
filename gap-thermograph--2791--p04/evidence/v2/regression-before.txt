@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_threshold_relative_precision (test_thermograph.Experiment.test_threshold_relative_precision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/gap-thermograph--2791--p04/test_thermograph.py", line 23, in test_threshold_relative_precision
+    self.assertAlmostEqual(self.tool.estimate(two_points, "pchip", h, 0, 60), 40.0)
+AssertionError: 44.451059115341124 != 40.0 within 7 places (4.451059115341124 difference)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.568s
+
+FAILED (failures=1)

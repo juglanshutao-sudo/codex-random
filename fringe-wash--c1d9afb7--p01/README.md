@@ -20,7 +20,7 @@ python -m unittest -v
 
 单例可直接编辑 JSON。三个折射率依次是入射介质 `n0`、薄膜 `n1`、半无限基底 `ns`。膜厚 `thickness_nm` 和中心真空波长 `lambda0_nm` 以 nm 计；`bandwidth` 是全波数带宽除以中心波数，取值从 0 至小于 2。光源入射功率密度与探测器响应在波数带内之积取常数。以波长等间距取平均会产生不同的权重。零带宽只需计算一个点。
 
-`study` 写入所选目录的 `grid.csv` 和 `verdict.json`，同名结果会覆盖。每个参数组合对应 256、512、1024 点三行，`delta_R` 为平均反射率减非相干基线，`roundtrip_cycles_in_band` 为全带跨过的相位周期数。所有 R、T 均按入射功率归一化，0.01 的绝对差相当于一个百分点。自行选择高厚度或大带宽时，应增加采样点并检查收敛。绘图可选，若已装 Matplotlib，可用 `python docs/plot_results.py` 从归档 CSV 重画上图。
+`study` 写入所选目录的 `grid.csv` 和 `verdict.json`，同名结果会覆盖。每个参数组合对应 256、512、1024 点三行，`delta_R` 为平均反射率减非相干基线，`roundtrip_cycles_in_band` 为全带跨过的相位周期数。所有 R、T 均按入射功率归一化，0.01 的绝对差相当于一个百分点。自定义单例的顶层 R 是导出谱的中点均值。连续带平均参照见 `band_reference.R`，同时读取其截断界和 `midpoint_status`。厚膜示例在 512 与 1024 点均显示 4%，而连续平均为 20.66%。[解析参照、判定与厚膜复现](docs/phase-average.md)。绘图可选，若已装 Matplotlib，可用 `python docs/plot_results.py` 从归档 CSV 重画上图。
 
 ## 从电场到读数
 
@@ -42,7 +42,7 @@ python -m unittest -v
 
 105 组中，512 与 1024 点平均反射率最大差 1.25×10⁻⁶。全部采样点最大 |R+T−1| 为 1.11×10⁻¹⁵。零厚度控制恢复同一裸界面 R=0.04，匹配四分之一波膜在中心波长的 R 为 7.23×10⁻³³。相邻网格近似相同只构成收敛证据，不能排除网格外高频光谱的欠采样。
 
-[预注册判据](docs/preregistration.md) · [完整网格](evidence/grid.csv) · [机器判定与控制](evidence/verdict.json) · [单例输出](evidence/case-example.json) · [原始光谱点](evidence/spectrum-example.csv) · [研发与复验日志](docs/iterations.md)
+[预注册判据](docs/preregistration.md) · [完整网格](evidence/grid.csv) · [机器判定与控制](evidence/verdict.json) · [单例输出](evidence/v3/case-example.json) · [原始光谱点](evidence/spectrum-example.csv) · [研发与复验日志](docs/iterations.md)
 
 ## 参照及边界
 

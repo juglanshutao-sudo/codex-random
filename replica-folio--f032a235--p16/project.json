@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P16",
+  "slot": "P16",
+  "title": "离线副本册 · Replica Folio",
+  "category": "G",
+  "path": "replica-folio--f032a235--p16",
+  "purpose": "离线协作者在不同副本编辑文本后交换日志",
+  "core_mechanism": "稳定字符标识、因果依赖与可重放删除合并离线编辑并验证收敛",
+  "inputs_outputs": "原文与各副本编辑日志 → 合并文本、因果状态与可回放记录",
+  "status": "独立审查中",
+  "version": "V1",
+  "verified_code_versions": {
+    "V1": "06e13ccad12dc5d31a95b676741eb806b5b7df51"
+  },
+  "owner": "/root/p16",
+  "review": "reviews/README.md",
+  "run": "sh examples/exchange.sh draft",
+  "demo": "evidence/v1-demo.txt",
+  "research": false
+}

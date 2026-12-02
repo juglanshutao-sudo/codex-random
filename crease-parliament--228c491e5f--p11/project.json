@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261201-228c491e5f",
+  "project_id": "20261201-228c491e5f-P11",
+  "slot": "P11",
+  "owner_agent": "/root/p11",
+  "project_path": "crease-parliament--228c491e5f--p11",
+  "title": "折线议会",
+  "category": "B",
+  "purpose": "两位玩家轮流折一排双面符号票或挑战残局",
+  "core_mechanism": "端部连续票堆逆序翻面覆盖相邻堆，以新接缝符号分配得分并求解终局",
+  "exploratory": false,
+  "demand_driven": false,
+  "version": "V3",
+  "status": "研发与独立复验通过",
+  "research_validated": true,
+  "review": "reviews/README.md",
+  "demo": "evidence/v3-coach.txt",
+  "run": "python play.py replay examples/03-lost-majority.json --coach",
+  "verified_revision": "554e114ce9d234e4c62633dc8875c2520bebca90",
+  "independent_reviewers": [
+    "/root/creative_review"
+  ]
+}

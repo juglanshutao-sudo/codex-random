@@ -1,0 +1,13 @@
+source,station,worked,utc,khz,band,mode,sent,copied,status,peer_sources,station_minus_peer_min,optional_in_optimum,repeat_on_band,excluded_by_submitter,detail,station_clock_hint
+A.log:4,AA1TST,BB2TST,2025-11-30 0001,14025,20m,CW,599/5,599/4,confirmed,B.log:4,+2,False,False,False,,"AA1TST minus BB2TST,CC3TST: +2 min; check relative clocks"
+A.log:5,AA1TST,CC3TST,2025-11-30 0012,7020,40m,CW,579/5,599/14,exchange-mismatch,C.log:4,+2,False,False,False,A.log:5 sent report 579; C.log:4 copied 599 | A.log:5 sent zone 5; C.log:4 copied 6,"AA1TST minus BB2TST,CC3TST: +2 min; check relative clocks"
+A.log:6,AA1TST,DD4TST,2025-11-30 0015,28020,10m,CW,599/5,599/32,no-submission,,,False,False,False,no log submitted for DD4TST,"AA1TST minus BB2TST,CC3TST: +2 min; check relative clocks"
+A.log:7,AA1TST,BB2TST,2025-11-30 0050,21010,15m,CW,599/5,599/4,no-reciprocal,,,False,False,False,no reversed row within window on this band/mode,"AA1TST minus BB2TST,CC3TST: +2 min; check relative clocks"
+B.log:4,BB2TST,AA1TST,2025-11-29 2359,14028,20m,CW,599/4,599/5,confirmed,A.log:4,-2,False,False,False,,
+B.log:5,BB2TST,CC3TST,2025-11-30 0100,3525,80m,CW,599/4,599/14,ambiguous,C.log:5,+0,True,True,False,multiple equally optimal assignments,
+B.log:6,BB2TST,CC3TST,2025-11-30 0100,3525,80m,CW,599/4,599/14,ambiguous,C.log:5,+0,True,True,False,multiple equally optimal assignments,
+B.log:7,BB2TST,CC3TST,2025-11-30 0200,28100,10m,CW,599/4,599/14,unpaired-competing,C.log:6,-2,False,True,False,no partner in any optimum,
+B.log:8,BB2TST,CC3TST,2025-11-30 0202,28100,10m,CW,599/4,599/14,confirmed,C.log:6,+0,False,True,False,,
+C.log:4,CC3TST,AA1TST,2025-11-30 0010,7021,40m,CW,599/14,599/6,exchange-mismatch,A.log:5,-2,False,False,False,A.log:5 sent report 579; C.log:4 copied 599 | A.log:5 sent zone 5; C.log:4 copied 6,
+C.log:5,CC3TST,BB2TST,2025-11-30 0100,3526,80m,CW,599/14,599/4,ambiguous,B.log:5 B.log:6,+0 +0,False,False,False,multiple equally optimal assignments,
+C.log:6,CC3TST,BB2TST,2025-11-30 0202,28100,10m,CW,599/14,599/4,confirmed,B.log:8,+0,False,False,True,,

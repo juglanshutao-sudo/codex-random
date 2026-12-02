@@ -1,0 +1,79 @@
+{
+  "batch_id": "20261201-a77c75db",
+  "project_id": "20261201-a77c75db-P12",
+  "slot": "P12",
+  "title": "书口暗画工房",
+  "category": "D",
+  "owner": "/root/p12",
+  "claim_sequence": 572,
+  "project_path": "projects/edge-folio--a77c75db--p12",
+  "purpose": "制书爱好者制作翻扇书口才可读的逐页图案",
+  "core_mechanism": "把原图按页序分配到每叶带位移的边缘条纹，模拟正/反扇开与错页，导出可裁装的页边印样和重组见证",
+  "inputs_outputs": "图案与页数/扇距→工程、逐叶印件和数字扇开复原",
+  "schema_version": "1.0",
+  "name": "书口暗画工房",
+  "coordination_commit": "13ce8dd7f113e12b36bb5dc7ae630baf314104aa",
+  "status": "已完成",
+  "version": "V3",
+  "exploration": false,
+  "demand_evidence": [
+    {
+      "url": "https://graphicdesign.stackexchange.com/questions/103362/how-to-get-fore-edge-printing-on-indesign?noredirect=1",
+      "use": "书籍设计者提问如何用 InDesign 做书边图。回答者描述逐页移动遮罩、裁切和书帖爬移。",
+      "checked": "2026-12-01 UTC"
+    },
+    {
+      "url": "https://skinnerbooks.com/special-edition-book-printing-edges/",
+      "use": "Skinner 的课程样书记录了现成工具切图、外包交付和印刷偏移。工作台由此设置本地制样、回读与标尺检查。",
+      "checked": "2026-12-01 UTC"
+    },
+    {
+      "url": "https://cool.culturalheritage.org/byform/mailing-lists/cdl/2005/0095.html",
+      "use": "Johns Hopkins Sheridan Libraries 的活动通知记录了画家、装订者和修复师参加实操课的情境。",
+      "checked": "2026-12-01 UTC"
+    },
+    {
+      "url": "https://bookfoldpro.com/lenticular-book-pattern",
+      "use": "BookFoldPro 提供两图共用叶编号、A4 打印并折到书页自由边的操作流程。",
+      "checked": "2026-12-01 UTC"
+    }
+  ],
+  "references": [
+    "https://bookfoldpro.com/lenticular-book-pattern",
+    "https://www.folger.edu/blogs/collation/fore-edge-paintings/",
+    "https://museum.wales/blog/2012/Fore-edge-Paintings-in-the-Library/"
+  ],
+  "reviews": [
+    {
+      "role": "独立功能与交付审查",
+      "reviewer": "/root/visual",
+      "report": "reviews/functional.md",
+      "commits": [
+        "8cfaed5f7d8c87399ab8e6e7f54f134a16c8c179",
+        "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9"
+      ]
+    },
+    {
+      "role": "先看截图的独立视觉观察",
+      "reviewer": "/root/visual",
+      "report": "reviews/visual.md",
+      "commits": [
+        "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9"
+      ]
+    }
+  ],
+  "evidence": [
+    "examples/headland.print.html",
+    "evidence/indexed-8-leaves.pdf",
+    "evidence/browser.json",
+    "evidence/trim.csv"
+  ],
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9",
+  "verified_tree": "962a763026639982d227e69287a3229a4978a353",
+  "counts_toward_demand_quota": true,
+  "review": "reviews/README.md",
+  "demo": "index.html",
+  "run": "python3 -m http.server 8080 --bind 127.0.0.1  # 在浏览器打开 http://127.0.0.1:8080/",
+  "verified_result": "双图拆成 36 叶纸带，可试错装、下载纸样并反向重组。双面 714,240 像素逐点相同，四页 A4 PDF 抽验 128 个色点，最大单通道差 5/255。",
+  "limitations": "PDF 与数字印样已核对。实体打印、裁纸与装订尚未制作，纸张厚度、渗色及装订刚度有待实物测量。"
+}

@@ -1,0 +1,69 @@
+{
+  "project_id": "20261201-c79237b0b4-P01",
+  "batch_id": "20261201-c79237b0b4",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "category": "F",
+  "purpose": "Survey methodologists",
+  "core_mechanism": "按已知边际校准列联表，给未识别的单元格求锐界",
+  "main_user_action": "Rake paired contingency tables against known margins",
+  "inputs_outputs": "truth and biased seed → residuals and hidden-cell errors",
+  "project_path": "raking-bench--c792--p01",
+  "title": "边际校准实验台",
+  "status": "研发与独立复验通过",
+  "source_revision": "ee56f2da58a466bff5184a7542e90ec49fb7d453",
+  "readme": "README.md",
+  "reviews": [
+    "_lab/batches/20261201-c79237b0b4/reviews/P01-literature.md",
+    "_lab/batches/20261201-c79237b0b4/reviews/P01-method.md",
+    "_lab/batches/20261201-c79237b0b4/reviews/P01-reproduction.md"
+  ],
+  "claim": "20261201-c79237b0b4/P01/1",
+  "evidence": [
+    "evidence/demo-cut.json",
+    "evidence/demo-fit.json",
+    "evidence/demo-witness.json",
+    "evidence/protocol.sha256",
+    "evidence/study/metrics.csv",
+    "evidence/study/pairs.jsonl.gz",
+    "evidence/study/summary.json",
+    "evidence/v0.txt",
+    "evidence/v0_probe.py",
+    "evidence/v1-red.txt",
+    "evidence/v1-replay.txt",
+    "evidence/v1-tests.txt",
+    "evidence/v1.sha256",
+    "evidence/v2-boundaries.txt",
+    "evidence/v2-core.sha256",
+    "evidence/v2-tests.txt",
+    "evidence/v2-v3-red.txt",
+    "evidence/v3-bounds.json",
+    "evidence/v3-exhaustive.txt",
+    "evidence/v3-replay.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3.sha256",
+    "evidence/verify_v1.py"
+  ],
+  "review": "../_lab/batches/20261201-c79237b0b4/reviews/P01-method.md",
+  "reviewers": [
+    "/root/p02",
+    "/root/p04",
+    "/root/p06"
+  ],
+  "version": "V3",
+  "summary": "按已知边际校准列联表，给未识别的单元格求锐界",
+  "demo": "evidence/v3-bounds.json",
+  "run": "python3 bench.py bounds examples/identified.json",
+  "exploratory": true,
+  "demand_evidence": null,
+  "verification": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-q"
+    ]
+  ]
+}

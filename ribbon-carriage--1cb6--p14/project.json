@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-1cb6b284-P14",
+  "batch_id": "20261201-1cb6b284",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "project_path": "ribbon-carriage--1cb6--p14",
+  "category": "G",
+  "claim_sequence": 190,
+  "purpose": "历史打印设备和程序语言学习者",
+  "main_user_action": "回放打印字节并核对击针位置",
+  "inputs_outputs": "打印字节流→点阵图、含字节偏移解释轨迹",
+  "distinct_from_related_projects": [
+    "另一批可逆栈机追踪栈操作，本题模拟打印设备的机械坐标及图形字节解释"
+  ],
+  "core_mechanism": "按声明的 ESC/P 子集解释字车、行进、位图列和重复敲击，在点阵纸上保存轨迹",
+  "outcome": "从打印字节追到纸上落针，也能从同一墨点追回两次套印的源偏移；样张有 3,928 个点、5,192 次击针。",
+  "demo": "examples/proof/page-001.png",
+  "run": "python print_job.py render examples/tide.prn my-proof --paper 4 3",
+  "exploration": false,
+  "demand_counted": false,
+  "title": "色带字车",
+  "name": "色带字车",
+  "version": "V3",
+  "review": "review/README.md",
+  "verified_code_commit": "b03f185eee3cdc32b42f2f5b461c7f8f574276f8",
+  "status": "已完成研发与独立复验",
+  "verification": "review/verification.txt",
+  "coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "independent_reviewers": [
+    "/root/p13"
+  ],
+  "references": [
+    "https://files.support.epson.com/pdf/general/escp2ref.pdf#page=186",
+    "https://files.support.epson.com/pdf/fx80__/fx80__uv.pdf#page=151",
+    "https://github.com/ysard/escapy"
+  ],
+  "demand_evidence": [],
+  "technology": "Python 命令行与可复现制品",
+  "keywords": [
+    "G",
+    "回放打印字节并核对击针位置"
+  ],
+  "evidence": [
+    "examples/proof/page-001.png",
+    "review/verification.txt",
+    "review/README.md"
+  ]
+}

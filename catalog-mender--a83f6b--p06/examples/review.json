@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "active": 6,
+    "ready": 2,
+    "blocked": 4,
+    "obsolete": 2
+  },
+  "items": [
+    {
+      "line": 23,
+      "context": null,
+      "msgid": "Shelf",
+      "msgid_plural": "Shelves",
+      "issues": [
+        "incomplete-plural"
+      ],
+      "missing": [
+        1
+      ],
+      "extra": [],
+      "references": [
+        "ui/shelf.py:12"
+      ]
+    },
+    {
+      "line": 32,
+      "context": null,
+      "msgid": "Archive",
+      "msgid_plural": null,
+      "issues": [
+        "fuzzy"
+      ],
+      "missing": [],
+      "extra": [],
+      "references": [
+        "ui/actions.py:45"
+      ]
+    },
+    {
+      "line": 36,
+      "context": null,
+      "msgid": "One result",
+      "msgid_plural": "All results",
+      "issues": [
+        "untranslated"
+      ],
+      "missing": [
+        0,
+        1,
+        2
+      ],
+      "extra": [],
+      "references": [
+        "ui/results.py:90"
+      ]
+    },
+    {
+      "line": 43,
+      "context": null,
+      "msgid": "Preferences",
+      "msgid_plural": null,
+      "issues": [
+        "untranslated"
+      ],
+      "missing": [
+        0
+      ],
+      "extra": [],
+      "references": [
+        "ui/menu.py:8"
+      ]
+    }
+  ]
+}

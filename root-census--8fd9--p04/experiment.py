@@ -35,18 +35,29 @@ def cases():
 
 
 def verify(result, expected, width):
-    assert result["distinct"] == len(expected)
-    for row, (location, mult) in zip(result["roots"], expected):
+    rows = result["roots"]
+    if len(rows) != len(expected) or result["distinct"] != len(expected):
+        raise ValueError("certificate count differs from construction truth")
+    if result["with_multiplicity"] != sum(mult for _, mult in expected):
+        raise ValueError("incorrect total root multiplicity")
+    previous_right = None
+    for row, (location, mult) in zip(rows, expected):
         lo, hi = F(row["left"]), F(row["right"])
-        assert row["multiplicity"] == mult and hi - lo <= width
+        if not 0 <= hi - lo <= width or row["multiplicity"] != mult:
+            raise ValueError("invalid interval width or root multiplicity")
+        if previous_right is not None and (lo < previous_right or lo == hi == previous_right):
+            raise ValueError("certificates overlap or repeat a root")
+        previous_right = hi
         if location == "sqrt2":
-            assert 0 <= lo and lo**2 < 2 <= hi**2
+            contains = 0 <= lo and lo**2 < 2 <= hi**2
         elif location == "-sqrt2":
-            assert hi <= 0 and hi**2 <= 2 < lo**2
+            contains = hi <= 0 and hi**2 <= 2 < lo**2
         elif lo == hi:
-            assert location == lo
+            contains = location == lo
         else:
-            assert lo < location <= hi
+            contains = lo < location <= hi
+        if not contains:
+            raise ValueError(f"interval does not enclose expected root {location}")
 
 
 def export(folder):

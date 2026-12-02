@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f0e2"><title>Counterseal · Rotary printing puzzle</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top">
+  <a class="brand" href="#main" aria-label="Counterseal pressroom"><span class="monogram">✳</span> COUNTERSEAL PRESS</a>
+  <nav aria-label="Workshop"><button id="ledger">Plate ledger</button><button id="guide">How to play</button></nav>
+</header>
+<main id="main">
+  <div class="mast"><div><h1>Counterseal<span>.</span></h1><p>A rotary printing puzzle</p></div><div class="edition"><span class="smallcaps">Workshop edition</span><strong><span id="edNum">01</span> / 08</strong></div></div>
+  <div class="bench">
+    <section class="station" aria-label="Rotary press">
+      <div class="instrument"><div class="instrument-bar"><b>Rotary press</b><span class="head-controls"><span id="headSummary" aria-live="polite"></span><span id="quickInk"></span></span></div><canvas id="wheel" aria-label="Four dies arranged clockwise around the press" role="img"></canvas></div>
+      <div class="controls"><button data-move="L"><i>↶</i> Turn left</button><button data-move="R"><i>↷</i> Turn right</button><button data-move="X"><i>⇄</i> Swap top</button></div>
+    </section>
+    <section class="slip" aria-labelledby="plateTitle">
+      <div class="slip-head"><div class="smallcaps" id="plateNo"></div><h2 id="plateTitle"></h2><p id="brief"></p></div>
+      <div class="order-head"><h3>Impressions</h3><span id="orderCount"></span></div>
+      <p class="help-line">Match the top pair, then ink its row.</p><div id="orders"></div>
+      <div class="budget"><div><span class="smallcaps">Steps used</span><strong id="steps"></strong></div><div><span class="smallcaps">Perfect run</span><strong id="par"></strong></div></div>
+      <p id="notice" role="status"></p><div id="outcome"></div>
+      <div class="tools"><button id="undo">Undo</button><button id="restart">Restart</button><button id="hint">Hint</button></div>
+    </section>
+  </div>
+</main>
+<footer><span>Counterseal Printing Works</span><span id="saved"></span></footer>
+<dialog id="modal"><div class="dialog-top"><span class="smallcaps">Counterseal Press</span><button id="close" aria-label="Close dialog">✕</button></div><div id="dialogBody"></div></dialog>
+<script src="engine.js"></script><script src="engraving.js"></script><script src="app.js"></script>
+</body></html>

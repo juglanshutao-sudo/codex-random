@@ -1,0 +1,4 @@
+native Q: Inconsistent hierarchy
+native G: D
+tool exit 0 report exists True error tail []
+reopened outcomes {'G': {'status': 'selected', 'key': 'D', 'impl': 'D', 'source': 'reader'}, 'Q': {'status': 'inconsistent_hierarchy', 'candidates': ['D', 'F', 'object']}, 'D': {'status': 'selected', 'key': 'D', 'impl': 'D', 'source': 'reader'}, 'A': {'status': 'default', 'key': 'object', 'impl': 'default', 'source': 'built-in'}}

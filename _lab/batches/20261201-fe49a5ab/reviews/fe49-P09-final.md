@@ -1,0 +1,5 @@
+# Independent final recheck · P09 bf85386 · /root/p15
+
+Ran the exact original same-origin two-tab sequence in a new Chromium profile. Start B after the first committed watch, advance A four times, commit from B, reload A. V1 regressed to watch 3. V3 shows watch 7 with both tabs in sync. Also independently completed a season, opened the accessible dialog named Season log, inspected Review watch 04, set Retain in that comparison, branched and committed. The peer tab restored watch 5 with all three earlier Balance entries and the new Retain in slot 4. Four more commits completed the season with 124 sheltered. The original save-loss and unnamed-dialog findings are closed.
+
+Opened all four V3 screenshots, including the new historical comparison. The three species columns let the reader reconstruct the nine additional sheltered birds on the first watch. The season report now names the habitat shortage and links directly to the watch in question. In the 390px capture the map title and three habitat markers occupy separate readable rows and no horizontal clipping was visible. Small survey labels remain secondary, while the action, score and habitat counts are legible.

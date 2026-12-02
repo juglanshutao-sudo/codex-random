@@ -1,0 +1,41 @@
+{
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P01",
+  "slot": "P01",
+  "name": "buffer-bin",
+  "category": "F",
+  "purpose": "仓库装箱研究者比较允许延迟装箱的代价",
+  "core_mechanism": "同容量下对照即时 best-fit、有限缓冲重排与离线界",
+  "inputs_outputs": "物品流和缓冲预算→箱数、等待与反例",
+  "project_path": "buffer-bin--62de97--p01",
+  "owner": "/root/p01",
+  "claim_sequence": 273,
+  "schema_version": "1.0",
+  "title": "缓冲装箱",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code_commit": "8b9ddfc95ec0d3cc956e8ed498fb1803d3360148",
+  "initial_review_commit": "b3b26d4d27f86e7a9cde75a700d5db2361ae966d",
+  "initial_reviewers": [
+    "/root/literature",
+    "/root/method",
+    "/root/reproduce"
+  ],
+  "final_reviewer": "/root/science_close",
+  "development_assistants": [],
+  "exploration": true,
+  "demand_evidence": [],
+  "references": [
+    "https://developers.google.com/optimization/pack/bin_packing",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8550633/",
+    "https://site.unibo.it/operations-research/en/research/bpplib-a-bin-packing-problem-library"
+  ],
+  "run": "python lab.py pack demo.json --capacity 10 --batch 4 --exact",
+  "demo": "evidence/budget-tradeoffs.csv",
+  "review": "reviews/README.md",
+  "evidence": [
+    "evidence/budget-tradeoffs.csv",
+    "reviews/P01-final.md"
+  ],
+  "finding": "720 条试验，40 份互补流最优证书；B=8 平均少用 0.175–0.450 箱，部分输入反而多用。"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "20261201-b7f31-P06",
+  "slot": "P06",
+  "name": "gedcom-kin",
+  "category": "C",
+  "purpose": "迁移前核查 GEDCOM 人物与家族的交叉引用，定位单边记录、断链和祖先环。",
+  "mechanism": "合并双方直接声明、隔离歧义引用、在人物家庭二分图中查找强连通分量并回溯证据行。",
+  "version": "V3",
+  "status": "研发及独立复验通过",
+  "commands": {
+    "demo": "python3 kin.py examples/mill.ged",
+    "inspect": "python3 kin.py examples/mill.ged --show @IREN@",
+    "test": "python3 -B -m unittest discover -s tests -v",
+    "run": "python3 kin.py examples/mill.ged"
+  },
+  "project_id": "20261201-b7f31-P06",
+  "batch_id": "20261201-b7f31",
+  "owner": "/root/p06",
+  "entrypoint": "kin.py",
+  "project_path": "gedcom-kin--b7f31--p06",
+  "core_mechanism": "合并双方直接声明、隔离歧义引用、在人物家庭二分图中查找强连通分量并回溯证据行。",
+  "verified_commit": "8c1f09802416cf743e844a66bb48fe444efce5ee",
+  "verified_project_tree": "64726dd2eb3c575b8e11feb5807bcef4ee1f7fc2",
+  "review": "../_lab/batches/20261201-b7f31/report.md",
+  "independent_reviews": [
+    "../_lab/batches/20261201-b7f31/reviews/P06-accept_gedcom.md",
+    "../_lab/batches/20261201-b7f31/reviews/P06-root.md"
+  ],
+  "demo": "examples/mill.ged",
+  "title": "族谱互证 · gedcom-kin"
+}

@@ -1,0 +1,66 @@
+{
+  "pydicom": "3.0.2",
+  "SimpleITK": "2.5.5",
+  "files": [
+    {
+      "file": "CT_small.dcm",
+      "sha256": "3dd31e5cc835b3f2cdd46c9da1982f59251e78518fefa8163d914631c66437d6",
+      "gdcm_position_mm": [
+        -158.135803,
+        -179.035797,
+        -75.699997
+      ],
+      "gdcm_orientation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "status": "insufficient",
+      "same_pose_in_reopened_report": true,
+      "transfer_syntax": "1.2.840.10008.1.2.1"
+    },
+    {
+      "file": "MR_small.dcm",
+      "sha256": "3f27d1c22f1a66e80d7bb7c911e8610fd0bb70325a76746a7adb1c0ddefcf2bb",
+      "gdcm_position_mm": [
+        -83.9063,
+        -91.2,
+        6.6406
+      ],
+      "gdcm_orientation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "status": "insufficient",
+      "same_pose_in_reopened_report": true,
+      "transfer_syntax": "1.2.840.10008.1.2.1"
+    },
+    {
+      "file": "MR_small_implicit.dcm",
+      "sha256": "6077442c42a56fc7fcc7db8411a657dded9fc109e6d3275765c4de358292b299",
+      "gdcm_position_mm": [
+        -83.9063,
+        -91.2,
+        6.6406
+      ],
+      "gdcm_orientation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "status": "insufficient",
+      "same_pose_in_reopened_report": true,
+      "transfer_syntax": "1.2.840.10008.1.2"
+    }
+  ]
+}

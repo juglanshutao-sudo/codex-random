@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-18dc73-P13",
+  "batch_id": "20261202-18dc73",
+  "owner": "/root/p13",
+  "title": "遗漏的分支",
+  "category": "G",
+  "purpose": "小语言开发者检查代数类型上有序匹配分支的覆盖与漏匹配值。",
+  "core_mechanism": "用构造子专门化与默认矩阵递归求有用性，重建具体见证，并以首匹配解释器复验。",
+  "format": "Python 标准库 CLI",
+  "run": "python3 -B uncover.py cover examples/joint-cover.json 5",
+  "entry": "uncover.py",
+  "demo": "evidence/joint-cover-v3.json",
+  "evidence": [
+    "evidence/v0-enumeration.json",
+    "evidence/dispatch-report.json",
+    "evidence/verification.txt",
+    "docs/review.md",
+    "evidence/review-regression-v2.txt",
+    "evidence/replay-explained-v2.json",
+    "evidence/cover-verification-v3.txt",
+    "evidence/final-regression-v3.txt",
+    "evidence/demo.txt"
+  ],
+  "version": "V3",
+  "status": "已完成 · 独立复验通过",
+  "slot": "P13",
+  "project_path": "uncovered-case--18dc73--p13",
+  "review": "docs/retest.md",
+  "initial_reviews": [
+    "docs/review.md"
+  ],
+  "verified_commit": "3dddacea59eec359a9f0da2efa09f333642c896e"
+}

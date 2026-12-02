@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-43268cd3-P15",
+  "batch_id": "20261201-43268cd3",
+  "slot": "P15",
+  "category": "G",
+  "owner": "/root/p15",
+  "project_path": "pin-register--4326--p15",
+  "purpose": "数字逻辑学习者",
+  "main_user_action": "编写小型同步网表并逐拍检查状态与导出波形",
+  "core_mechanism": "组合依赖排序和沿触发寄存器同时采样，检测组合环",
+  "title": "节拍电路簿",
+  "keywords": [
+    "同步电路",
+    "VCD",
+    "沿前采样",
+    "数字逻辑"
+  ],
+  "run": "python3 beat.py examples/decade.net examples/decade.json --expect examples/decade.expect.csv",
+  "demand_evidence": "https://hdlbits.01xz.net/wiki/Count10",
+  "demo": "evidence/decade.csv",
+  "version": "V3",
+  "exploration": false,
+  "verified_code": "b3061d723033c73927b4fdd2189bfdbdadc007ef",
+  "evidence": [
+    "evidence/decade.vcd",
+    "evidence/early-reset.txt",
+    "tests/hdl_reference.py"
+  ],
+  "independent_reviews": [
+    {
+      "role": "review",
+      "reviewer": "/root/p10",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P15-review.md"
+    },
+    {
+      "role": "final",
+      "reviewer": "/root/p10",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P15-final.md"
+    }
+  ],
+  "review": "../_lab/batches/20261201-43268cd3/reviews/P15-final.md",
+  "status": "已完成 · 已整合验证"
+}

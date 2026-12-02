@@ -1,0 +1,87 @@
+Independent clean Git archive. Reviewer /root. block-atlas--d87c50--p06 cebf53fe454e80cc1d2b0c011eedd351d780ecdb
+$ python -B -m unittest discover -v
+test_append_and_foreign_sidecar (test_append.Append.test_append_and_foreign_sidecar) ... ok
+test_invalid_empty_members_and_junk (test_append.Append.test_invalid_empty_members_and_junk) ... ok
+test_leading_consecutive_and_trailing_empty_members (test_append.Append.test_leading_consecutive_and_trailing_empty_members) ... ok
+test_hand_boundaries (test_atlas.Mechanism.test_hand_boundaries) ... ok
+test_header_extra_and_limit (test_atlas.Mechanism.test_header_extra_and_limit) ... ok
+test_integrity (test_atlas.Mechanism.test_integrity) ... ok
+test_order_and_failure_atomicity (test_repeat.Repeat.test_order_and_failure_atomicity) ... ok
+test_reusable_reader_after_failed_range (test_repeat.Repeat.test_reusable_reader_after_failed_range) ... ok
+test_cli (test_workflow.Workflow.test_cli) ... ok
+test_every_interval_and_terminal_variant (test_workflow.Workflow.test_every_interval_and_terminal_variant) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.016s
+
+OK
+exit 0
+
+$ python -B measure_seeks.py
+{
+  "python": "3.12.14",
+  "baseline": "fresh reader per call",
+  "blocks": 8192,
+  "queries": 256,
+  "seed": 20261201,
+  "uncompressed_bytes": 2097152,
+  "index_file_bytes": 131064,
+  "archive_file_bytes": 533340,
+  "single": {
+    "index_bytes_read": 33552384,
+    "archive_bytes_read": 28005,
+    "result_sha256": "9f6be64348067ae681d3191cd306fd6c2c6a92e0754aab228397ac9e4206feb7"
+  },
+  "reused": {
+    "index_bytes_read": 131064,
+    "archive_bytes_read": 8364,
+    "result_sha256": "9f6be64348067ae681d3191cd306fd6c2c6a92e0754aab228397ac9e4206feb7"
+  }
+}
+exit 0
+
+$ env PATH=/tmp/d87c50-tabix/usr/bin:/usr/bin:/bin LD_LIBRARY_PATH=/tmp/d87c50-tabix/usr/lib/x86_64-linux-gnu /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B compare_bgzip.py
+{
+  "python": "3.12.14",
+  "zlib": "1.3.2",
+  "bgzip": "bgzip (htslib) 1.21",
+  "cases": [
+    {
+      "archive": "three.bgz",
+      "compressed_bytes": 124,
+      "inflated_bytes": 12,
+      "offset": 3,
+      "length": 6,
+      "slice_sha256": "a3df671b0820be41fa74e6258228755eeffc5b7274e94679c891992b5b465c23",
+      "atlas_gzi_bytes": 40,
+      "htslib_rebuilt_gzi_bytes": 40,
+      "identical_indexes": true,
+      "both_cross_reads_match_original": true
+    },
+    {
+      "archive": "ramp.bin.gz",
+      "compressed_bytes": 2859,
+      "inflated_bytes": 281600,
+      "offset": 65000,
+      "length": 140000,
+      "slice_sha256": "d75c8e28164bc9dfd5118502d5aaaa58e9672031b17d7843e20f881dba85440e",
+      "atlas_gzi_bytes": 72,
+      "htslib_rebuilt_gzi_bytes": 72,
+      "identical_indexes": true,
+      "both_cross_reads_match_original": true
+    },
+    {
+      "archive": "joined.bgz",
+      "compressed_bytes": 248,
+      "inflated_bytes": 24,
+      "offset": 10,
+      "length": 5,
+      "slice_sha256": "6cd9de922efc7929d7c039a4b8b50fdfdff5ee7fa97e9f7eb6bcf54877e92d1a",
+      "atlas_gzi_bytes": 88,
+      "htslib_rebuilt_gzi_bytes": 88,
+      "identical_indexes": true,
+      "both_cross_reads_match_original": true
+    }
+  ]
+}
+exit 0

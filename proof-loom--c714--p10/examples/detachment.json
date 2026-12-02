@@ -1,0 +1,1 @@
+{"format":"proof-loom/1","formula":"((p -> q) & p) -> q","kind":"proof","root":{"rule":"impR","focus":"(((p -> q) & p) -> q)","children":[{"rule":"andL","focus":"((p -> q) & p)","children":[{"rule":"impL","focus":"(p -> q)","children":[{"rule":"id","focus":"p","children":[]},{"rule":"id","focus":"q","children":[]}]}]}]}}

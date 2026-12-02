@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P09",
+  "slot": "P09",
+  "title": "四闸旱季",
+  "name": "四闸旱季",
+  "version": "V3+",
+  "category": "B",
+  "project_path": "sluice-season--33bd978d--p09",
+  "owner": "/root/p09",
+  "status": "研发与独立审查通过",
+  "purpose": "玩家在有限来水中保住下游村落",
+  "main_user_action": "选择水闸与蓄放时机完成多个水季",
+  "core_mechanism": "有延迟的离散渠道网络、预告需求、溢流与短缺、重玩",
+  "inputs_outputs": "水季与操作 → 可重放的逐轮水账和结局",
+  "research": false,
+  "demand_evidenced": false,
+  "claim_sequence": 89,
+  "code_revision": "539914a4c2659552fbd184f3d6de5cd28bc3afcc",
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "run": "README.md",
+  "review": "reviews/README.md",
+  "demo": "evidence/final/desktop.png",
+  "stage_log": "evidence/stages.md",
+  "result": "三季在 Chromium 实际通关，分别供水 17、21、22 格。2,716 个村日的试算与结算一致，终局和历史选闸回放均已复验。",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p14",
+      "role": "截图盲审、村日试算与终局回放复验",
+      "path": "reviews/P09-p14.md"
+    }
+  ],
+  "verified_artifacts": {
+    "evidence/solutions.json": "8ec83674264615513cef32d087cc433ee78b667621a697e7ea54698873eb3e2a",
+    "evidence/final/desktop.png": "543951f33d6adaa702cf6791856e6a2a02cccec71039e70eea980289851d8a12",
+    "evidence/final/mobile.png": "ec650507b7a6b48121b621c93b3d48eb3e7d8d9941aa9fa6518748e9ed7cf867",
+    "evidence/final/transit.png": "11f8cf34dd85651be8c79a7a017a6c0a9bff8f775a02034c803ba26364457050",
+    "evidence/final/win.png": "8db4f000658b4a6172a989f1b28c5b957be62595111d9822759c5ee822313d14",
+    "evidence/final/loss.png": "aeb41bfc9a90719f093e7614b2b029688523d106561a29ede5f77e71fc63bc39"
+  }
+}

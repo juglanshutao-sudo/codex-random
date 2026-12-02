@@ -1,0 +1,32 @@
+FFF......
+======================================================================
+FAIL: test_default_play_resume_and_seed_agree (test_cli.Sitting.test_default_play_resume_and_seed_agree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/crease-parliament--228c491e5f--p11/tests/test_cli.py", line 43, in test_default_play_resume_and_seed_agree
+    self.assertEqual(first.returncode,0,first.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/codex-random/crease-parliament--228c491e5f--p11/play.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_human_plays_each_side_and_replays (test_cli.Sitting.test_human_plays_each_side_and_replays)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/crease-parliament--228c491e5f--p11/tests/test_cli.py", line 20, in test_human_plays_each_side_and_replays
+    self.assertEqual(circle.returncode,0,circle.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/codex-random/crease-parliament--228c491e5f--p11/play.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_score_draw_singleton_invalid_exit (test_cli.Sitting.test_score_draw_singleton_invalid_exit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/crease-parliament--228c491e5f--p11/tests/test_cli.py", line 33, in test_score_draw_singleton_invalid_exit
+    self.assertEqual(result.returncode,0,result.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/codex-random/crease-parliament--228c491e5f--p11/play.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.062s
+
+FAILED (failures=3)

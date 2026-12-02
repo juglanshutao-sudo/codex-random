@@ -1,0 +1,70 @@
+[
+  {
+    "case": "feasible",
+    "target": [
+      0.25,
+      0.75
+    ],
+    "linear_rgb": [
+      0.25,
+      0.7499999999999999,
+      0.75
+    ],
+    "projected": [
+      0.25,
+      0.75
+    ],
+    "sse": 0.0
+  },
+  {
+    "case": "red fixed at zero",
+    "target": [
+      1,
+      0
+    ],
+    "linear_rgb": [
+      0.0,
+      1.6653345369377348e-16,
+      1.6653345369377348e-16
+    ],
+    "projected": [
+      0.0,
+      1.6653345369377348e-16
+    ],
+    "sse": 1.0
+  },
+  {
+    "case": "identical filters",
+    "target": [
+      0,
+      1
+    ],
+    "linear_rgb": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "projected": [
+      0.5,
+      0.5
+    ],
+    "sse": 0.5
+  },
+  {
+    "case": "crossed leakage",
+    "target": [
+      1,
+      0
+    ],
+    "linear_rgb": [
+      1.0,
+      0.0,
+      0.5
+    ],
+    "projected": [
+      0.8,
+      0.2
+    ],
+    "sse": 0.07999999999999999
+  }
+]

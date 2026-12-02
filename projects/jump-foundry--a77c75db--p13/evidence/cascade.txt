@@ -1,0 +1,19 @@
+round 1 | 261 bytes
+  line   2  pc     0  width 2  target near@129  delta +127  keep
+  line   3  pc     2  width 2  target far@260  delta +256  widen
+  symbols {"entry": 0, "near": 129, "far": 260}
+round 2 | 262 bytes
+  line   2  pc     0  width 2  target near@130  delta +128  widen
+  line   3  pc     2  width 3  target far@261  delta +256  keep
+  symbols {"entry": 0, "near": 130, "far": 261}
+round 3 | 263 bytes
+  line   2  pc     0  width 3  target near@131  delta +128  keep
+  line   3  pc     3  width 3  target far@262  delta +256  keep
+  symbols {"entry": 0, "near": 131, "far": 262}
+line addresses across rounds
+  source line 2: jmp      0 -> 0 -> 0
+  source line 3: jmp      2 -> 2 -> 3
+  source line 4: .pad     4 -> 5 -> 6
+  source line 5: nop      129 -> 130 -> 131
+  source line 6: .pad     130 -> 131 -> 132
+  source line 7: halt     260 -> 261 -> 262
