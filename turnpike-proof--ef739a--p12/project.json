@@ -12,7 +12,27 @@
   "claim_event_id": "20261202-ef739a/P12/1",
   "claim_sequence": 492,
   "title": "距离还原簿 · Turnpike Proof",
-  "status": "已登记，研发中",
-  "version": "登记阶段",
-  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31"
+  "status": "review_pending",
+  "version": "V1",
+  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
+  "schema_version": "1.0",
+  "name": "Turnpike Proof",
+  "form": "Python CLI",
+  "keywords": [
+    "组合数学",
+    "距离多重集",
+    "回溯",
+    "同距点集",
+    "证书核验"
+  ],
+  "entrypoint": "turnpike.py",
+  "run": "python3 turnpike.py solve examples/homometric.json",
+  "verification": "python3 -B -m unittest -v",
+  "evidence": [
+    "DESIGN.md",
+    "evidence/v0.txt",
+    "evidence/tests-v1.txt",
+    "evidence/homometric.json",
+    "evidence/verification.json"
+  ]
 }

@@ -12,11 +12,26 @@
   "main_user_action": "读取单个归档，查看或导出有分段及成员位置的清单",
   "core_mechanism": "按 trailer 分段，以设备号/inode 重建文件组，按数据携带记录回填逻辑散列",
   "form": "Python CLI",
-  "keywords": ["CPIO", "initramfs", "hard links", "Linux", "manifest"],
-  "status": "review_pending",
-  "version": "V1",
+  "keywords": [
+    "CPIO",
+    "initramfs",
+    "hard links",
+    "Linux",
+    "manifest"
+  ],
+  "status": "深化后待独立复验",
+  "version": "V3",
   "entrypoint": "inode_ledger.py",
   "run": "python3 inode_ledger.py evidence/libarchive-rescue.cpio",
   "verification": "python3 -B -m unittest -v",
-  "evidence": ["RESEARCH.md", "evidence/v0.txt", "evidence/v1-tests.txt", "evidence/demo.json", "evidence/demo.txt"]
+  "evidence": [
+    "RESEARCH.md",
+    "evidence/v0.txt",
+    "evidence/v1-tests.txt",
+    "evidence/demo.json",
+    "evidence/demo.txt"
+  ],
+  "claim_event_id": "20261202-ef739a/P06/1",
+  "claim_sequence": 486,
+  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31"
 }
