@@ -10,13 +10,13 @@ from calendar_days import Date, calendar, day_number, from_day
 PROFILES = ("england", "julian", "gregorian")
 STYLES = ("jan1", "lady-day", "civil", "unknown")
 FIELDS = ("record", "source", "expression", "profile", "year_style")
-LABEL = re.compile(r"([0-9]{4})(?:/([0-9]{1,4}))?-([0-9]{2})-([0-9]{2})")
+LABEL = re.compile(r"([0-9]{4})(?:/([0-9]{1,2}|[0-9]{4}))?-([0-9]{2})-([0-9]{2})")
 
 
 def endpoint(label, profile, policy):
     match = LABEL.fullmatch(label)
     if not match:
-        raise ValueError(f"Invalid date {label!r}; expected YYYY[-or-/YY]-MM-DD")
+        raise ValueError(f"Invalid date {label!r}; expected YYYY-MM-DD or YYYY/Y, YYYY/YY, YYYY/YYYY followed by -MM-DD")
     raw, suffix, month, day = match.groups()
     year, month, day = int(raw), int(month), int(day)
     if not 1500 <= year <= 2099:
@@ -77,23 +77,74 @@ def audit(row):
     return result
 
 
-def batch(path):
+def audited_rows(path):
     with open(path, newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f, strict=True)
         names = reader.fieldnames or []
         if len(names) != len(set(names)) or set(names) != set(FIELDS):
             raise ValueError(f"Expected precisely the CSV columns {', '.join(FIELDS)}")
-        failures = 0
         for row in reader:
             try:
                 if None in row:
                     raise ValueError("Too many CSV fields")
                 result = audit(row)
             except ValueError as exc:
-                failures += 1
                 result = {"status": "invalid", "input": row, "error": str(exc)}
-            print(json.dumps({"csv_end_line": reader.line_num, **result}, ensure_ascii=False))
-        return int(bool(failures))
+            yield {"csv_end_line": reader.line_num, **result}
+
+
+def batch(path):
+    failures = False
+    for row in audited_rows(path):
+        print(json.dumps(row, ensure_ascii=False))
+        failures |= row["status"] == "invalid"
+    return int(failures)
+
+
+def normalized(spans):
+    """Canonical union of inclusive integer-day intervals."""
+    merged = []
+    for lo, hi in sorted(spans):
+        if merged and lo <= merged[-1][1] + 1:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], hi))
+        else:
+            merged.append((lo, hi))
+    return merged
+
+
+def collate(rows):
+    """Intersect the candidate day sets, retaining each original reading."""
+    common = None
+    for row in rows:
+        if row["status"] == "invalid":
+            return {"status": "invalid", "common_days": None, "readings": rows}
+        spans = normalized((a["first"]["day_number"], a["last"]["day_number"])
+                           for a in row["alternatives"])
+        if common is None:
+            common = spans
+        else:
+            common = normalized((max(lo, start), min(hi, end))
+                                for lo, hi in common for start, end in spans
+                                if lo <= end and start <= hi)
+    ranges = [{"from_day": lo, "to_day": hi, "gregorian_from": str(from_day(lo, "gregorian")),
+               "gregorian_to": str(from_day(hi, "gregorian"))} for lo, hi in common]
+    status = "compatible" if ranges else "conflict"
+    if len(rows) == 1:
+        status = "single"
+    return {"status": status, "common_days": ranges, "readings": rows}
+
+
+def collate_file(path):
+    groups = {}
+    for row in audited_rows(path):
+        record = row.get("record", row.get("input", {}).get("record"))
+        groups.setdefault(record, []).append(row)
+    errors = False
+    for record, rows in groups.items():
+        comparison = collate(rows)
+        errors |= comparison["status"] in {"conflict", "invalid"}
+        print(json.dumps({"record": record, **comparison}, ensure_ascii=False))
+    return int(errors)
 
 
 def main():
@@ -106,12 +157,16 @@ def main():
     one.add_argument("--source", help="Verbatim transcription, defaults to the supplied expression")
     many = subs.add_parser("audit", help="Read a CSV; print one JSON audit record per row")
     many.add_argument("csv")
+    grouped = subs.add_parser("collate", help="Compare rows sharing a record key by intersecting their candidate days")
+    grouped.add_argument("csv")
     inverse = subs.add_parser("day", help="Render an integer day number with January-numbered years")
     inverse.add_argument("number", type=int)
     args = parser.parse_args()
     try:
         if args.action == "audit":
             return batch(args.csv)
+        if args.action == "collate":
+            return collate_file(args.csv)
         if args.action == "day":
             if not 2200000 <= args.number <= 2550000:
                 raise ValueError("Supported inverse day numbers are 2200000–2550000")

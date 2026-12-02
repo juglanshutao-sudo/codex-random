@@ -29,3 +29,9 @@ python3 concordance.py audit examples/ledger.csv > audit.jsonl
 ## 依据与边界
 
 [立项依据及三项参照](DESIGN.md)链接至 TEI 的 calendar/when 定义、USNO 的历日转换说明及 FamilySearch 的双年份教学示例与需求讨论。原文与规范值分离遵循 TEI 思路，固定历法映射与标准日期相对照。暂不提供 GEDCOM 或 TEI 完整文档的解析，不涉及其他地区、时间或时区。示例表为本项目编写的教学数据。实现为原创 Python。验证与改进经过见 [阶段记录](STAGES.md)。
+
+## 把两份题记放在同一条日轴上
+
+同一件事的多种读法使用同一 record 键，运行 `python3 concordance.py collate examples/readings.csv`。每行结果保存该事件的全部题记、CSV 行号、采用或排除的解释，以及各行共同允许的一个或多个公历区间。这样可比较儒略历原件和按公历编排的索引。compatible 只说明历法上有共同日期；single 是单独一条读法，conflict 表示交集为空，invalid 表示输入有误而无法判断。日期未知时的两个候选区间之间可以有很长的空白，程序不会将其填上。
+
+[样本出处](examples/SOURCES.md)区分家族圣经转引、藏品机构释读、法令摘录和教学数据。gw-birth 的两个写法均包含 1732-02-22；folio-test 有意展示一个互相排斥的例子，因此样例命令返回 1。详见[实跑逐事件结果](evidence/readings.jsonl)。分组按 record 原值精确匹配并保留出现顺序，数据集须能装入内存。多个文书恰好指向同一天，仍需人工核对是否属于同一件事。

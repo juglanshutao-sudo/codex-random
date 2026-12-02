@@ -1,7 +1,7 @@
 import datetime
 import unittest
 from calendar_days import Date, from_day, day_number
-from concordance import interpret
+from concordance import interpret, collate, audit
 
 
 class Contract(unittest.TestCase):
@@ -27,10 +27,30 @@ class Contract(unittest.TestCase):
         self.assertEqual([s["inclusive_days"] for s in a], [3,3])
         self.assertEqual(len(interpret("1699-06-03","julian","unknown")["alternatives"]), 1)
 
+    def test_dual_year_spelling(self):
+        for written in ("1731/2", "1731/32", "1731/1732"):
+            self.assertEqual(self.single(written+"-02-11")["gregorian"], "1732-02-22")
+        for written in ("1731/732", "1731/1733", "1731/032", "1731/"):
+            with self.assertRaises(ValueError):
+                self.single(written+"-02-11")
+
     def test_invalid(self):
         for label in ["1731/35-01-05","1731/32-04-09","1752-12-06..1752-12-05","1731-00-20","1732-02-30"]:
             with self.assertRaises(ValueError):
                 self.single(label)
+
+    def test_collation_intersections(self):
+        def row(date, style="jan1"):
+            return audit(dict(record="folio", source="Ms.", expression=date, profile="julian", year_style=style))
+        ambiguous = row("1699-02-01..1699-02-06","unknown")
+        wide = row("1699-02-04..1700-02-03")
+        narrowed = collate([ambiguous, wide])
+        self.assertEqual(narrowed["status"], "compatible")
+        self.assertEqual([item["to_day"]-item["from_day"]+1 for item in narrowed["common_days"]], [3,3])
+        self.assertEqual(collate([wide])["status"], "single")
+        self.assertEqual(collate([wide, {"status":"invalid"}])["common_days"], None)
+        disjoint = collate([ambiguous, row("1699-08-01")])
+        self.assertEqual(disjoint["status"], "conflict")
 
     def test_ordinal_oracle(self):
         start = datetime.date(1500,1,1)
