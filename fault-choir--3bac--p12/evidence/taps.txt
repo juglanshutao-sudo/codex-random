@@ -1,0 +1,28 @@
+Inputs  a b
+Outputs tapA tapB
+Supplied vectors: 00
+Initial classes (matching supplied responses):
+  healthy a/0 b/0 tapA/0 tapB/0
+  a/1 tapA/1
+  b/1 tapB/1
+Additional vectors: 11
+Minimum additions proven in explored pool: True
+Explored 4/4 assignments.
+Tied pairs: 12 -> 4.
+Final classes (remaining ties: equivalent):
+  healthy
+  a/0 tapA/0
+  b/0 tapB/0
+  a/1 tapA/1
+  b/1 tapB/1
+Output words and detection bits, in supplied + additional order:
+  healthy      00 11 | 00
+  a/0          00 01 | 01
+  a/1          10 11 | 10
+  b/0          00 10 | 01
+  b/1          01 11 | 10
+  tapA/0       00 01 | 01
+  tapA/1       10 11 | 10
+  tapB/0       00 10 | 01
+  tapB/1       01 11 | 10
+Pair: {"labels": ["tapA/1", "tapB/1"], "status": "distinguished", "vector": "00", "responses": ["10", "01"]}

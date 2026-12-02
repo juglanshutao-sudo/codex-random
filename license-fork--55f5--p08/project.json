@@ -1,0 +1,36 @@
+{
+  "name": "LicenseFork",
+  "category": "C",
+  "mechanism": "SPDX expression parser with exact exception binding and compositional three-valued policy witnesses",
+  "summary": "发行工程师逐包核对许可字段，按明确策略保留可选分支、审查原因和源码范围。",
+  "slot": "P08",
+  "batch_id": "20261201-55f5acddbf",
+  "project_id": "20261201-55f5acddbf-P08",
+  "entry": "licensefork.py",
+  "run": "python3 licensefork.py expr 'MIT AND (GPL-3.0-only OR Apache-2.0 WITH LLVM-exception)' --policy examples/policy.json --explain",
+  "evidence": [
+    "evidence/stages.md",
+    "evidence/v0_probe.py",
+    "test_licensefork.py",
+    "test_provenance.py",
+    "test_comparison.py",
+    "evidence/release-policy-comparison.json"
+  ],
+  "facts": [
+    "680 pinned license identifiers and 77 exceptions.",
+    "25 packages checked in the published Python 3.13.2 source release SBOM.",
+    "729 three-state assignments compared against exhaustive choices in V0.",
+    "Two policies compared on all 25 release packages, identifying CPython as the only changed decision; reports also locate changed OR alternatives."
+  ],
+  "project_path": "license-fork--55f5--p08",
+  "owner": "/root/p08",
+  "core_mechanism": "解释 SPDX 许可分支，逐包指出两套发布策略在哪里改变决定",
+  "version": "V3",
+  "status": "已完成",
+  "code_commit": "59bd4ebc934eca49e6b622adf102b91c23f7eb58",
+  "review": "../_lab/batches/20261201-55f5acddbf/reviews/P08-deskqa.md",
+  "reviews": [
+    "../_lab/batches/20261201-55f5acddbf/reviews/P08-deskqa.md"
+  ],
+  "demo": "evidence/release-policy-comparison.json"
+}

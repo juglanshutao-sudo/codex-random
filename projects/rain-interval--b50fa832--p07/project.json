@@ -1,0 +1,79 @@
+{
+  "project_id": "20261201-b50fa832-P07",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P07",
+  "title": "Where Did the Rain Fall?",
+  "category": "F",
+  "owner": "/root/p07",
+  "purpose": "Hydrologists bound how much rain can be localized inside tipping-bucket intervals.",
+  "core_mechanism": "Compute sharp per-bin feasible accumulation bounds under finite maximum intensity; compare point estimates with alternative compatible rain histories.",
+  "inputs_outputs": "Tip times, bucket depth and cap → bin bounds, baselines and identifying counterexamples.",
+  "distinct_from_related_projects": [
+    "Unlike Divide Atlas terrain flow, this studies time-sensor identifiability."
+  ],
+  "project_path": "projects/rain-interval--b50fa832--p07",
+  "schema_version": "1.0",
+  "status": "delivered",
+  "exploratory": true,
+  "review": "reviews/",
+  "version": "V3",
+  "title_zh": "雨落何时",
+  "summary_zh": "根据翻斗时间、斗容和强度上限，求每个时间窗可行降水量的上下界。",
+  "source_commit": "5063aac6d34e4b4a91d3e99518f662636e14ad9d",
+  "evidence_path": "evidence",
+  "instructions": "README.md",
+  "review_path": "reviews",
+  "run": "README.md",
+  "demo": "results/identification.png",
+  "reviews": [
+    {
+      "reviewer": "/root/r_sources",
+      "role": "sources",
+      "report": "reviews/sources.md",
+      "code_commit": "d79daac0bc3ade0994dccf04f8c4c4c1487ba0df"
+    },
+    {
+      "reviewer": "/root/r_method",
+      "role": "method",
+      "report": "reviews/method.md",
+      "code_commit": "d79daac0bc3ade0994dccf04f8c4c4c1487ba0df"
+    },
+    {
+      "reviewer": "/root/r_repro",
+      "role": "reproduction",
+      "report": "reviews/reproduction.md",
+      "code_commit": "d79daac0bc3ade0994dccf04f8c4c4c1487ba0df"
+    }
+  ],
+  "final_recheck": {
+    "reviewer": "/root/science_release",
+    "report": "reviews/final.md",
+    "code_commit": "5063aac6d34e4b4a91d3e99518f662636e14ad9d"
+  },
+  "references": [
+    {
+      "title": "Stagnaro et al., Performance of post-processing algorithms for rainfall intensity",
+      "url": "https://amt.copernicus.org/articles/9/5699/2016/",
+      "observed": "Eight events with a reference drop counter compare time-of-tip postprocessing and bucket counts; the authors distinguish sampling and mechanical error regimes.",
+      "gap": "Empirical reconstruction error is different from bounds on every physically feasible bin volume conditioned on the same tips."
+    },
+    {
+      "title": "Effect of the Resolution of Tipping-Bucket Rain Gauge and Calculation Method on Rainfall Intensities in an Andean Mountain Gradient",
+      "url": "https://www.mdpi.com/2073-4441/8/11/534",
+      "observed": "Tests instrument resolution, aggregation and intensity calculation against a reference disdrometer and discusses cumulative-curve interpolation.",
+      "gap": "Its interpolation outputs provide point-estimate baselines for the proposed identified intervals."
+    },
+    {
+      "title": "Dunkerley, Judging Rainfall Intensity from Inter-Tip Times",
+      "url": "https://www.mdpi.com/2073-4441/16/7/998",
+      "observed": "Co-located gauge measurements and controlled tests show timing perturbations from syphon cycling.",
+      "gap": "Sets a concrete boundary beyond which an ideal-bucket envelope should not be interpreted as a physical guarantee."
+    }
+  ],
+  "delivery": {
+    "branch": "lab/20261201-b50fa832",
+    "default_branch": "main",
+    "first_verified_main_commit": "82a19a1860573beff0f834a396bacd0829ef4429",
+    "verified_work_branch_commit": "d75e391d554e2bcea60a782a96f122473d10b320"
+  }
+}

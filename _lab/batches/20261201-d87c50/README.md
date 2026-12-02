@@ -62,3 +62,5 @@ python3 _lab/catalog/build.py --check
 ```
 
 16 个槽位均已闭环。每项的 REVIEW.md 链接最初发现和修正后的复验。共同登记占用序号 449 至 464；批次分支为 `lab/20261201-d87c50`，交付分支为 `main`，登记分支为 `lab/coordination`。
+
+[最终远端回执](remote-receipt.json)记录了核对时的默认分支提交、登记分支提交、每项已审源码、完整 Git 目录树、可体验文件和评审入口。运行 `git fetch origin` 后，用 [check_remote.py](check_remote.py) 从任意完整克隆核对回执。

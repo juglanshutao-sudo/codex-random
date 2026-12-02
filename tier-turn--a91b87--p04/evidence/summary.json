@@ -1,0 +1,133 @@
+{
+  "traces_per_workload": 20,
+  "predictions": {
+    "alternating_lower_reversals_and_cost_c4": 20,
+    "short_phases_instant_wins_c0": 20
+  },
+  "workloads": {
+    "stationary": {
+      "means": {
+        "instant": {
+          "fast": 11062.2,
+          "slow": 4297.8,
+          "copies": 4.0,
+          "reversals": 0.0
+        },
+        "hysteresis": {
+          "fast": 11062.2,
+          "slow": 4297.8,
+          "copies": 4.0,
+          "reversals": 0.0
+        },
+        "frozen": {
+          "fast": 11062.2,
+          "slow": 4297.8,
+          "copies": 4.0,
+          "reversals": 0.0
+        }
+      },
+      "hysteresis_vs": {
+        "instant": {
+          "relation": "equal everywhere"
+        },
+        "frozen": {
+          "relation": "equal everywhere"
+        }
+      }
+    },
+    "reversal": {
+      "means": {
+        "instant": {
+          "fast": 10953.7,
+          "slow": 4406.3,
+          "copies": 12.0,
+          "reversals": 0.0
+        },
+        "hysteresis": {
+          "fast": 10953.7,
+          "slow": 4406.3,
+          "copies": 12.0,
+          "reversals": 0.0
+        },
+        "frozen": {
+          "fast": 6166.4,
+          "slow": 9193.6,
+          "copies": 4.0,
+          "reversals": 0.0
+        }
+      },
+      "hysteresis_vs": {
+        "instant": {
+          "relation": "equal everywhere"
+        },
+        "frozen": {
+          "relation": "cross",
+          "price": 1196.8250000000003,
+          "cheaper_above": "second"
+        }
+      }
+    },
+    "alternating": {
+      "means": {
+        "instant": {
+          "fast": 6840.0,
+          "slow": 8520.0,
+          "copies": 756.0,
+          "reversals": 748.0
+        },
+        "hysteresis": {
+          "fast": 7592.0,
+          "slow": 7768.0,
+          "copies": 4.0,
+          "reversals": 0.0
+        },
+        "frozen": {
+          "fast": 7592.0,
+          "slow": 7768.0,
+          "copies": 4.0,
+          "reversals": 0.0
+        }
+      },
+      "hysteresis_vs": {
+        "instant": {
+          "relation": "first always cheaper"
+        },
+        "frozen": {
+          "relation": "equal everywhere"
+        }
+      }
+    },
+    "short-phases": {
+      "means": {
+        "instant": {
+          "fast": 8184.0,
+          "slow": 7176.0,
+          "copies": 92.0,
+          "reversals": 0.0
+        },
+        "hysteresis": {
+          "fast": 7592.0,
+          "slow": 7768.0,
+          "copies": 4.0,
+          "reversals": 0.0
+        },
+        "frozen": {
+          "fast": 7592.0,
+          "slow": 7768.0,
+          "copies": 4.0,
+          "reversals": 0.0
+        }
+      },
+      "hysteresis_vs": {
+        "instant": {
+          "relation": "cross",
+          "price": 13.454545454545455,
+          "cheaper_above": "first"
+        },
+        "frozen": {
+          "relation": "equal everywhere"
+        }
+      }
+    }
+  }
+}

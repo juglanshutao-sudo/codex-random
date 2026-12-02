@@ -181,5 +181,61 @@
         }
       ]
     }
+  ],
+  "structures": [
+    {
+      "id": "http://127.0.0.1:8765/range/observations",
+      "type": "Range",
+      "label": {
+        "zh-Hans": [
+          "观测目录"
+        ],
+        "en": [
+          "Observations"
+        ]
+      },
+      "items": [
+        {
+          "id": "http://127.0.0.1:8765/range/east-pier",
+          "type": "Range",
+          "label": {
+            "zh-Hans": [
+              "东码头"
+            ],
+            "en": [
+              "East pier"
+            ]
+          },
+          "items": [
+            {
+              "id": "http://127.0.0.1:8765/canvas/a-recto",
+              "type": "Canvas"
+            },
+            {
+              "id": "http://127.0.0.1:8765/canvas/a-verso",
+              "type": "Canvas"
+            }
+          ]
+        },
+        {
+          "id": "http://127.0.0.1:8765/range/west-pier",
+          "type": "Range",
+          "label": {
+            "zh-Hans": [
+              "西码头"
+            ],
+            "en": [
+              "West pier"
+            ]
+          },
+          "items": [
+            {
+              "id": "http://127.0.0.1:8765/canvas/b-recto",
+              "type": "Canvas"
+            }
+          ]
+        }
+      ]
+    }
   ]
 }

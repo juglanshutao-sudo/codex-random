@@ -9,14 +9,21 @@
   "purpose": "观众干预可逆细胞版画并倒行追溯形成过程",
   "core_mechanism": "交替偏移分块上的可逆置换，支持前进、逆转、种子和印版导出",
   "inputs_outputs": "种子、调色与步数 → 可回放图案和版画",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "已交付 · 独立终验通过",
+  "version": "V3",
   "verified_code_versions": {
-    "V1": "fb95f695f6cbfbdfde75854f50684c244c407f97"
+    "V1": "fb95f695f6cbfbdfde75854f50684c244c407f97",
+    "V2": "b188e50f533b68e221d19ff59ba822fc99db73ba",
+    "V3": "8031ec363b24006e2928bf385e6c8bdfccf7b016"
   },
   "owner": "/root/p10",
   "review": "reviews/README.md",
-  "run": "见 README 的复现命令",
-  "demo": "README.md",
-  "research": false
+  "run": "python3 -m http.server 8040 --bind 127.0.0.1",
+  "demo": "evidence/compare-generation12.png",
+  "research": false,
+  "delivery": {
+    "default_branch": "main",
+    "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+    "tree_at_checkpoint": "b9f1c855b175009b77d8567bae47c7fb56ce8d02"
+  }
 }

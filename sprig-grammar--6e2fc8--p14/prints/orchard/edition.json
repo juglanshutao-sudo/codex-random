@@ -1,0 +1,53 @@
+{
+  "format": "sprig-1",
+  "title": "Salt Orchard",
+  "depth": 32,
+  "budget": 30000,
+  "source_sha256": "46f0594410bc3577c93aaa25b7f92c146c050be9382ada2e5f3a3de61b519a33",
+  "plates": [
+    {
+      "seed": 23,
+      "file": "seed-23.svg",
+      "sha256": "5596d1ff6c55f93cf925383689b1448005c861cdf022df53487f3dfe4b6da0ed",
+      "marks": 711,
+      "expanded": 267,
+      "pruned": 227,
+      "actions": 1205,
+      "max_depth": 8,
+      "page_fit": {
+        "counts": {
+          "inside": 711,
+          "possible_bleed": 0,
+          "outside": 0
+        },
+        "examples": []
+      },
+      "rules": {
+        "landscape": 1,
+        "twig": 266
+      }
+    },
+    {
+      "seed": 41,
+      "file": "seed-41.svg",
+      "sha256": "da1910a1269c6c00a4bff1b6302639b6756f5bcb7d9c344c6e0e32a9f2e91a3c",
+      "marks": 580,
+      "expanded": 214,
+      "pruned": 174,
+      "actions": 968,
+      "max_depth": 8,
+      "page_fit": {
+        "counts": {
+          "inside": 580,
+          "possible_bleed": 0,
+          "outside": 0
+        },
+        "examples": []
+      },
+      "rules": {
+        "landscape": 1,
+        "twig": 213
+      }
+    }
+  ]
+}

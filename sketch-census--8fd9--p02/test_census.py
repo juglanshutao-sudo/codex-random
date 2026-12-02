@@ -55,6 +55,11 @@ class ExperimentChecks(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "line 2"):
                 read_keys(io.StringIO(tokens), 10, 0)
 
+    def test_decimal_leading_zeros_do_not_change_uint64(self):
+        normal = read_keys(io.StringIO("0\n1\n"), 10, 0)
+        padded = read_keys(io.StringIO("0" * 500 + "\n" + "0" * 22 + "1\n"), 10, 0)
+        self.assertEqual(padded, normal)
+
     def test_projection_collision_for_distinct_inputs(self):
         seen = {}
         for key in range(1025):

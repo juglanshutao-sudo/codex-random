@@ -1,0 +1,5 @@
+Partial save regression: 8 valid/inconsistent/legacy fixture shapes rendered; reconstructed best receipts persisted across reloads.
+Frame inspector: 4-step retained best vs live 3-step state; arrow-key step backward/forward; distinct first/second seam jumps in Ferry; exact turn predictions before/after; movable through zero/end; Escape restored live state. Phone touched step/jump/return on west crossing.
+Chromium 156.0.8078.79 | 1340×850 keyboard | 390×844 touch
+Desktop: real keyboard block/undo, seam, stamp, persistent reload, replay, reset/cancel, live hint, all 5 deliveries, campaign ending, retained record, corrupt save fallback, help/escape passed.
+Phone: real taps for forward, reverse-face turn, seam/stamp, delivery/advance, undo, accessible map, preserved reload passed. No horizontal overflow. No page errors.

@@ -1,0 +1,212 @@
+{
+  "source_snapshot": "a1ee24fb01f8cf2e3f4aedb3fc77d3f275bd1476",
+  "results": {
+    "P05": [
+      {
+        "command": "python -B -m unittest discover -s tests -q",
+        "rc": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "----------------------------------------------------------------------\nRan 15 tests in 2.662s\n\nOK"
+      },
+      {
+        "command": "python -B folio.py --json V1_REVIEW_FIXTURES/encoding.xml",
+        "rc": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "folio: /tmp/c1-rev-lit/encoding.xml: multi-byte encodings are not supported"
+      },
+      {
+        "command": "python -B folio.py --json V1_REVIEW_FIXTURES/nested001.xml",
+        "rc": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "folio: /tmp/c1-rev-lit/nested001.xml: 1:1 001[1] control field contains a child element"
+      },
+      {
+        "command": "python -B folio.py --json V1_REVIEW_FIXTURES/qualifier-only.xml",
+        "rc": 0,
+        "stdout_sha256": "39e77b79f5f1fd647b2b4fc0dc18186cc2eda65eb1061a725aa6ca60f1c53315",
+        "stderr": ""
+      },
+      {
+        "input": "qualifier-only",
+        "issues": [
+          {
+            "record": "1:1",
+            "field": "020[1]$q[1]",
+            "kind": "orphan_qualifier",
+            "raw": "paperback"
+          }
+        ]
+      },
+      {
+        "command": "python -B folio.py --json V1_REVIEW_FIXTURES/chabon-missing-subfield-code.xml",
+        "rc": 0,
+        "stdout_sha256": "319a2a150d6aef981694d264dbd9ddbc8e14f5da817dc1eaf8a57fcdd6bf312c",
+        "stderr": ""
+      },
+      {
+        "input": "chabon-missing-subfield-code",
+        "issues": [
+          {
+            "record": "1:1",
+            "field": "020[1]/subfield[1]",
+            "kind": "missing_subfield_code",
+            "raw": "0679450041 (acid-free paper)"
+          },
+          {
+            "record": "1:1",
+            "field": "003",
+            "kind": "missing_003",
+            "raw": []
+          }
+        ]
+      },
+      {
+        "command": "python -B tools/worksheet_demo.py",
+        "rc": 0,
+        "stdout_sha256": "a71dac65ccf04eebdb72f4b7acbd346c75e4f7c29cfee7b77116896b9988d119",
+        "stderr": ""
+      }
+    ],
+    "P07": [
+      {
+        "command": "python -B -m unittest discover -s tests -q",
+        "rc": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "----------------------------------------------------------------------\nRan 14 tests in 1.086s\n\nOK"
+      },
+      {
+        "command": "python -B -c from colour_difference import delta_e_00 as d; print(d((50,-40,20),(50,40,-20+1e-13)))",
+        "rc": 0,
+        "stdout_sha256": "be15feadbc4e0bef88af172418e4f4a602959c764b9f16ff65f01f0b4d8c6e30",
+        "stderr": ""
+      },
+      {
+        "command": "python -B swatch.py examples/FOGRA39-seven.txt examples/press-first-conditions.csv --tolerance 2 --out first",
+        "rc": 1,
+        "stdout_sha256": "0353e0df8fc2ccb6f44c7fe16db0df9c6bd4369dcbc998b8c18b4a709c2fc8e3",
+        "stderr": ""
+      },
+      {
+        "command": "diff -qr evidence/v3-first-proof first",
+        "rc": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      },
+      {
+        "command": "python -B swatch.py examples/FOGRA39-seven.txt examples/press-retest-conditions.csv --tolerance 2 --out retest",
+        "rc": 0,
+        "stdout_sha256": "c591e909563bee6e64d6eb95e755e8578f6fc349277458bf425bbeab8bdcf058",
+        "stderr": ""
+      },
+      {
+        "command": "diff -qr evidence/v3-second-proof retest",
+        "rc": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      },
+      {
+        "command": "curl --max-time 14 -fsSLo actual.txt https://registry.color.org/cmyk-registry/chardata/FOGRA39.txt",
+        "rc": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      },
+      {
+        "command": "python -B evidence/check_fogra.py actual.txt",
+        "rc": 0,
+        "stdout_sha256": "fbb9769973e7194a3b4271e5ab83f438950b046ba7bf612548fb3ddada9d08bf",
+        "stderr": ""
+      },
+      {
+        "actual_source_sha256": "b615b1d5ff43e123e71c212467ce44ff83975cf5f87175a544c62766544de350",
+        "comparison": "LittleCMS encoded version: 2160\nLittleCMS instrumentation: D50, 2 degree, geometry 45/0, no polarisation filter, white backing, according to ISO 13655\nOfficial file SHA-256: b615b1d5ff43e123e71c212467ce44ff83975cf5f87175a544c62766544de350\n1485/1485 IDs and Lab triples matched LittleCMS; report.json and patches.csv reopened.\nTolerance 0; matched 1485, max delta E00 0, missing 0, extra 0. Reversed measurement order.\n"
+      }
+    ],
+    "P08": [
+      {
+        "command": "python -B -m unittest discover -s tests -q",
+        "rc": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "----------------------------------------------------------------------\nRan 15 tests in 3.043s\n\nOK"
+      },
+      {
+        "command": "python -B tools/verify_handoff.py",
+        "rc": 0,
+        "stdout_sha256": "ef999e9b3ea66cb8244f7ed4e9533a8b34139110b6f0f92bb2778baf306a73d0",
+        "stderr": ""
+      },
+      {
+        "command": "python -B leafdelta.py scan intake customer.json",
+        "rc": 0,
+        "stdout_sha256": "a41b34a8f9c6a43a718477ec51f9b84228240808d0d56679f22db31cd34d11e5",
+        "stderr": ""
+      },
+      {
+        "command": "python -B leafdelta.py scan intake customer.json",
+        "rc": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "leafdelta: \"output already exists: 'customer.json'; use --replace to update it\""
+      },
+      {
+        "command": "python -B leafdelta.py verify customer.json --root 81c530353ebaff5047bfa933eccc3dacceb236bd0fedb09a0a7df81d12728bab --tree intake --json",
+        "rc": 1,
+        "stdout_sha256": "d2d614176bdf13ea17d634e3c04a95cca378a0a73ca6d4d97250f9a943dde1d6",
+        "stderr": ""
+      },
+      {
+        "changed": {
+          "expected_root": "81c530353ebaff5047bfa933eccc3dacceb236bd0fedb09a0a7df81d12728bab",
+          "first_difference": {
+            "change": "modified",
+            "expected": {
+              "bytes": 5,
+              "id": "8deb6687d56e34cfce56b99579c4d8ee41211955409a29723760a4de9771f35e",
+              "kind": "file",
+              "sha256": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e"
+            },
+            "observed": {
+              "bytes": 5,
+              "id": "ebf4e76aa0da5c189185b9bf60c02867f58179949a45bb2b6ac0651abf95abaa",
+              "kind": "file",
+              "sha256": "d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa"
+            },
+            "path": "ledger"
+          },
+          "format": "leaf-delta/verification-1",
+          "snapshot_root": "81c530353ebaff5047bfa933eccc3dacceb236bd0fedb09a0a7df81d12728bab",
+          "status": "tree_changed",
+          "tree_root": "777080adc703639d4f3bca9b09dde046f65b45f4b5bf6deeb958ca5aea9ff788"
+        }
+      },
+      {
+        "command": "python -B leafdelta.py verify customer.json --root ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "rc": 3,
+        "stdout_sha256": "a6f6a9546a26c7276183a92d6a0e1613059b4983291311dcac149755cf87f086",
+        "stderr": ""
+      }
+    ],
+    "P09": [
+      {
+        "command": "node tests/verify.cjs",
+        "rc": 0,
+        "stdout_sha256": "901186e3df46e0e8717b7a05b3297c170d6bdd7ffe10917781d2891b5a456c4d",
+        "stderr": ""
+      },
+      {
+        "command": "python -B tests/regressions.py",
+        "rc": 0,
+        "stdout_sha256": "884571fbd2fd9fcf985b49b13ac6db7ec2586afb425706cff414a9420117aa71",
+        "stderr": ""
+      },
+      {
+        "regression_results": "{\n  \"parallel\": [\n    \"Best 6 travel\",\n    \"At landing 1\"\n  ],\n  \"repaired\": [\n    \"Best 6 travel\",\n    \"Best 6 travel\",\n    \"Best 6 travel\"\n  ],\n  \"stop\": 0,\n  \"change\": 0,\n  \"replay\": 6,\n  \"concurrentBest\": \"Best 6 travel\",\n  \"currentExpensive\": \"This crossing \\u00a0 10 travel\\nPersonal best \\u00a0 6 travel\",\n  \"tabCheckpoints\": [\n    [\n      \"Stillwater\",\n      \"LANDING 02 / 03\"\n    ],\n    [\n      \"Lantern Reach\",\n      \"LANDING 02 / 04\"\n    ]\n  ],\n  \"writeBlocked\": \"Session-only play reached a six-travel cadence\"\n}\n"
+      },
+      {
+        "command": "python -B tests/browser.py --output FRESH_TREE/chord-ferry--c1d9afb7--p09/new-browser",
+        "rc": 0,
+        "stdout_sha256": "04ff4e633d3793e4a6f7a78dc8107e4777680b27019aeb7300760bbfaca213e1",
+        "stderr": ""
+      }
+    ]
+  },
+  "reviewer": "/root"
+}

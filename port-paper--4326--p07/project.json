@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-43268cd3-P07",
+  "batch_id": "20261201-43268cd3",
+  "slot": "P07",
+  "category": "C",
+  "owner": "/root/p07",
+  "project_path": "port-paper--4326--p07",
+  "purpose": "射频测量档案维护者",
+  "main_user_action": "把两端口 Touchstone 测量读为统一复数散射参数，查回损和互易偏差",
+  "core_mechanism": "按 Touchstone v1 两端口特殊列序和 RI/MA/DB 表示转换，逐频求有意义的质量指标",
+  "title": "双口测量单",
+  "keywords": [
+    "Touchstone",
+    "双口测量",
+    "散射矩阵",
+    "无源性"
+  ],
+  "run": "python3 portpaper.py fixtures/thru-100-excerpt.s2p measurement-sheet --passivity-tol 0.001",
+  "demand_evidence": "https://github.com/scikit-rf/scikit-rf/blob/v1.6.2/doc/source/examples/networktheory/Time%20domain%20reflectometry%2C%20measurement%20vs%20simulation.ipynb",
+  "demo": "evidence/measured/report.md",
+  "version": "V3",
+  "exploration": false,
+  "verified_code": "e3dc51596b3f230e6a8d38339aef2ce64a05a17a",
+  "evidence": [
+    "evidence/passivity.csv",
+    "evidence/scikit-rf.txt",
+    "docs/development.md"
+  ],
+  "independent_reviews": [
+    {
+      "role": "review",
+      "reviewer": "/root/p10",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P07-review.md"
+    },
+    {
+      "role": "final",
+      "reviewer": "/root/p10",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P07-final.md"
+    }
+  ],
+  "review": "../_lab/batches/20261201-43268cd3/reviews/P07-final.md",
+  "status": "已完成 · 已整合验证"
+}

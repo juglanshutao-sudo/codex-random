@@ -1,0 +1,23 @@
+test_json_finite_without_binary64_cast (test_numbers.CoordinateGrammar.test_json_finite_without_binary64_cast) ... ok
+test_obj_decimal_syntax (test_numbers.CoordinateGrammar.test_obj_decimal_syntax) ... ok
+test_disk_cylinder_tetra_torus_and_punctured_torus (test_topology.SurfaceTests.test_disk_cylinder_tetra_torus_and_punctured_torus) ... ok
+test_edge_incidence_and_cyclic_duplicates (test_topology.SurfaceTests.test_edge_incidence_and_cyclic_duplicates) ... ok
+test_flip_replay_and_mobius_odd_cycle (test_topology.SurfaceTests.test_flip_replay_and_mobius_odd_cycle) ... ok
+test_parallel_link_arcs (test_topology.SurfaceTests.test_parallel_link_arcs) ... ok
+test_pinches_and_mixed_components (test_topology.SurfaceTests.test_pinches_and_mixed_components) ... ok
+test_vertex_and_face_relabelling_rotation_and_reversal (test_topology.SurfaceTests.test_vertex_and_face_relabelling_rotation_and_reversal) ... ok
+test_input_errors (test_topology.WorkflowTests.test_input_errors) ... ok
+test_nonmanifold_gate_and_safe_output (test_topology.WorkflowTests.test_nonmanifold_gate_and_safe_output) ... ok
+test_obj_relative_indices_and_locations (test_topology.WorkflowTests.test_obj_relative_indices_and_locations) ... ok
+test_shipped_inkscape_model (test_topology.WorkflowTests.test_shipped_inkscape_model) ... ok
+test_sparse_and_empty (test_topology.WorkflowTests.test_sparse_and_empty) ... ok
+test_does_not_invoke_analyzer (test_verify.Verification.test_does_not_invoke_analyzer) ... ok
+test_duplicate_branch_and_sparse_mismatches (test_verify.Verification.test_duplicate_branch_and_sparse_mismatches) ... ok
+test_mobius_odd_cycle_and_source_mismatch (test_verify.Verification.test_mobius_odd_cycle_and_source_mismatch) ... ok
+test_orientation_and_boundary_proofs (test_verify.Verification.test_orientation_and_boundary_proofs) ... ok
+test_support_sheet_and_fan_forgery (test_verify.Verification.test_support_sheet_and_fan_forgery) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 2.958s
+
+OK

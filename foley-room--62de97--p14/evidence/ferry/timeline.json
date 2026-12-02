@@ -1,0 +1,110 @@
+{
+  "title": "末班渡船的钥匙",
+  "sample_rate": 24000,
+  "frames": 160800,
+  "pre_gain_peak": 0.912689173997939,
+  "master_gain": 1.0,
+  "peak_dbfs": -0.794,
+  "cues": [
+    {
+      "id": "mist",
+      "voice": "rain",
+      "at": 0,
+      "ms": 6700,
+      "gain": 0.27,
+      "pan": -0.8,
+      "pan_end": 0.5,
+      "start_frame": 0,
+      "end_frame": 160800
+    },
+    {
+      "id": "boots1",
+      "voice": "foot",
+      "at": 480,
+      "ms": 330,
+      "gain": 0.65,
+      "pan": -0.8,
+      "start_frame": 11520,
+      "end_frame": 19440
+    },
+    {
+      "id": "boots2",
+      "voice": "foot",
+      "from": "boots1.end",
+      "offset": 190,
+      "ms": 400,
+      "gain": 0.85,
+      "pan": -0.25,
+      "start_frame": 24000,
+      "end_frame": 33600
+    },
+    {
+      "id": "boots3",
+      "voice": "foot",
+      "from": "boots2.end",
+      "offset": 110,
+      "ms": 350,
+      "gain": 1.0,
+      "pan": 0.45,
+      "start_frame": 36240,
+      "end_frame": 44640
+    },
+    {
+      "id": "door",
+      "voice": "hinge",
+      "from": "boots3.end",
+      "offset": 160,
+      "ms": 930,
+      "gain": 0.6,
+      "pan": 0.45,
+      "pan_end": 0.9,
+      "start_frame": 48480,
+      "end_frame": 70800
+    },
+    {
+      "id": "iron",
+      "voice": "latch",
+      "from": "door.end",
+      "offset": -80,
+      "ms": 200,
+      "gain": 0.85,
+      "pan": 0.65,
+      "start_frame": 68880,
+      "end_frame": 73680
+    },
+    {
+      "id": "note",
+      "voice": "paper",
+      "from": "iron.end",
+      "offset": 160,
+      "ms": 860,
+      "gain": 0.55,
+      "pan": 0.1,
+      "start_frame": 77520,
+      "end_frame": 98160
+    },
+    {
+      "id": "boat",
+      "voice": "whistle",
+      "from": "note.end",
+      "offset": 180,
+      "ms": 720,
+      "gain": 0.52,
+      "pan": -0.65,
+      "start_frame": 102480,
+      "end_frame": 119760
+    },
+    {
+      "id": "answer",
+      "voice": "bell",
+      "from": "boat.end",
+      "offset": 210,
+      "ms": 1350,
+      "gain": 0.74,
+      "pan": 0.68,
+      "start_frame": 124800,
+      "end_frame": 157200
+    }
+  ],
+  "pcm_sha256": "99f74cd579b26c9a7e09ba889bdb1a020b5eae68d2736bf9bc07cb2d95d1d565"
+}

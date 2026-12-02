@@ -1,0 +1,108 @@
+{
+  "analysis": "post hoc, sensitivity only",
+  "seeds": [
+    0,
+    99
+  ],
+  "cells": [
+    {
+      "k": 8,
+      "condition": "one_sided",
+      "median_rmse": {
+        "OLS": 2.2700246275651583,
+        "Theil-Sen": 0.1378338518876595,
+        "Siegel": 0.07021827432918942
+      },
+      "siegel_wins_vs_theil": 100,
+      "median_paired_improvement": 0.06684813196505959
+    },
+    {
+      "k": 8,
+      "condition": "two_sided_fixed_shift",
+      "median_rmse": {
+        "OLS": 7.022558027330675,
+        "Theil-Sen": 0.03889063167803425,
+        "Siegel": 0.0423000666794136
+      },
+      "siegel_wins_vs_theil": 55,
+      "median_paired_improvement": 0.00043538069492521717
+    },
+    {
+      "k": 8,
+      "condition": "two_sided_wrong_line",
+      "median_rmse": {
+        "OLS": 2.272168946457337,
+        "Theil-Sen": 0.12811452804223492,
+        "Siegel": 0.0616844121263713
+      },
+      "siegel_wins_vs_theil": 100,
+      "median_paired_improvement": 0.06489775112091753
+    },
+    {
+      "k": 14,
+      "condition": "one_sided",
+      "median_rmse": {
+        "OLS": 2.293649802729448,
+        "Theil-Sen": 2.9156662150441894,
+        "Siegel": 0.2245859542947509
+      },
+      "siegel_wins_vs_theil": 100,
+      "median_paired_improvement": 2.678892676516683
+    },
+    {
+      "k": 14,
+      "condition": "two_sided_fixed_shift",
+      "median_rmse": {
+        "OLS": 12.269095196082164,
+        "Theil-Sen": 0.07973748865657795,
+        "Siegel": 0.08001313934713783
+      },
+      "siegel_wins_vs_theil": 42,
+      "median_paired_improvement": -0.0006312849353523747
+    },
+    {
+      "k": 14,
+      "condition": "two_sided_wrong_line",
+      "median_rmse": {
+        "OLS": 2.294427603158642,
+        "Theil-Sen": 2.155408947297659,
+        "Siegel": 0.17229244258358634
+      },
+      "siegel_wins_vs_theil": 100,
+      "median_paired_improvement": 1.9947847003764854
+    },
+    {
+      "k": 22,
+      "condition": "one_sided",
+      "median_rmse": {
+        "OLS": 2.309990971439384,
+        "Theil-Sen": 2.426737101097147,
+        "Siegel": 2.322321286924336
+      },
+      "siegel_wins_vs_theil": 81,
+      "median_paired_improvement": 0.1043508505583044
+    },
+    {
+      "k": 22,
+      "condition": "two_sided_fixed_shift",
+      "median_rmse": {
+        "OLS": 19.285035378218275,
+        "Theil-Sen": 32.62171531144355,
+        "Siegel": 32.510381031852376
+      },
+      "siegel_wins_vs_theil": 62,
+      "median_paired_improvement": 0.05432710418797271
+    },
+    {
+      "k": 22,
+      "condition": "two_sided_wrong_line",
+      "median_rmse": {
+        "OLS": 2.304113455017051,
+        "Theil-Sen": 2.2963521288438518,
+        "Siegel": 2.3030412310647392
+      },
+      "siegel_wins_vs_theil": 21,
+      "median_paired_improvement": -0.006661694900274906
+    }
+  ]
+}

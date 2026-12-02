@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-423832b170",
+  "project_id": "20261201-423832b170-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "project_path": "combinator-lantern--423832--p12",
+  "title": "Combinator Lantern",
+  "category": "G",
+  "purpose": "语言学习者逐步检查组合子表达式的归约",
+  "main_user_action": "语言学习者逐步检查组合子表达式的归约",
+  "core_mechanism": "SKI 归约路径、最左最外与最左最内策略、预算化轨迹",
+  "inputs_outputs": "组合子程序 → 步骤、正规形或明确超限",
+  "exploratory": false,
+  "version": "V3",
+  "status": "研发与独立复验通过",
+  "verified_code_commit": "96665a3c22afe6162a954033acfbc85f10733793",
+  "verified_files": {
+    "checker.py": "f5aca7ae95383679d23bceccb8b026be7fcb0890ee9a2415e5e9851b2c8f60e5",
+    "evidence/demo.txt": "8090c8c0ab84a58dbd5d8e9d672614e8788251e357e783f66fb30e0e481c11cc",
+    "evidence/lineage.txt": "55179509f1bf3359cc80d2b95cfcf7f77246a1d1c7a6b6ea2a92de09014c2762",
+    "evidence/probe.py": "8b2ba3631d6f1649285a56ec5f7c0416bba4bc5f7fe14ce5bb8f08233b786023",
+    "evidence/v0.txt": "013ee85544dc2d160e45a66b9fe5da042e507d63e84e0b89aee9dae81271fa37",
+    "evidence/v1-tests.txt": "48e52b1a4c6ac186f59aae2c953f475e695d55eb25dd6a65ab20d437b64023fd",
+    "evidence/v2-tests.txt": "5c739ccc268e75e6c477fc627fa531117154a017e914eec31e31e9ccd712bebe",
+    "evidence/v3-tests.txt": "1b73cfe410ab9ea5f6935bb378f404834f65035bd62fb8e0d0e3f771f5b472d6",
+    "examples/discard.json": "10ab3252bbb942f0ef9c58fb4f79467826c6e2d94f014d891e534d6a040773bf",
+    "lantern.py": "8dedc22f22ddc1689f1a91e824422f490b495a9ac49f8ef1e83886ef7ae00e92",
+    "lineage.py": "07fa67aa1523c282bf2971102d9c1ec7404cb1b1cd5f5bf778d00088030413f3",
+    "ski.py": "d0abaa2af880e818bc61a262ecc3762f116a48d468f2839a1b9370ca769e7f7d",
+    "tests/test_lantern.py": "1bb25a1ca2d50a018a1e8cfb399806744e05d81d5ef6571755932e0f116b2af2",
+    "tests/test_watch.py": "3bd75814d0b916148abd120a0b76da3e58c3834ad39319d6a9f0f1c06852edff"
+  },
+  "demo": "evidence/demo.txt",
+  "run": "python lantern.py compare 'K a (S I I (S I I))'",
+  "review": "REVIEW.md",
+  "test_command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p09",
+      "role": "functional",
+      "path": "_lab/batches/20261201-423832b170/reviews/P12-functional.md"
+    }
+  ],
+  "demand_evidence": null
+}

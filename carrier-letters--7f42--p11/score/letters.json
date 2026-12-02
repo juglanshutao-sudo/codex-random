@@ -1,0 +1,198 @@
+{
+  "title": "Carrier Letters",
+  "subtitle": "What the Building Said",
+  "seed": 7411,
+  "scenes": [
+    {
+      "name": "The lift motor",
+      "zh": "升降机",
+      "mark": "I",
+      "kind": "lift",
+      "voice": "slt",
+      "pan": -0.38,
+      "bands": 32,
+      "lead": 2.15,
+      "tail": 1.6,
+      "opening": [
+        "A contact closes. The lift winds up.",
+        "触点合上，升降机缓缓启动。"
+      ],
+      "closing": [
+        "The motor holds between floors.",
+        "马达停在了两层之间。"
+      ],
+      "lines": [
+        {
+          "en": "A red mitten rode up alone.",
+          "zh": "一只红手套独自上了楼。",
+          "wet": 0.12,
+          "rest": 0.65
+        },
+        {
+          "en": "Someone pinned a note beside my brass nine.",
+          "zh": "有人把启事钉在我的黄铜九字旁。",
+          "wet": 0.28,
+          "rest": 0.6
+        },
+        {
+          "en": "Found. One small hand, with the weather still inside.",
+          "zh": "招领。一只小手，里面还装着天气。",
+          "wet": 0.42,
+          "rest": 0.8
+        },
+        {
+          "en": "Each time I pass the lobby, I open.",
+          "zh": "每次经过门厅，我都把门打开。",
+          "wet": 0.56,
+          "rest": 0.0
+        }
+      ]
+    },
+    {
+      "name": "The rain gutter",
+      "zh": "雨槽",
+      "mark": "II",
+      "kind": "gutter",
+      "voice": "rms",
+      "pan": 0.48,
+      "bands": 32,
+      "lead": 1.55,
+      "tail": 2.0,
+      "opening": [
+        "Rain beads strike the east gutter.",
+        "雨点落进东侧的水槽。"
+      ],
+      "closing": [
+        "One drop rings after the others.",
+        "最后一滴雨，比其余的多响了一会儿。"
+      ],
+      "lines": [
+        {
+          "en": "At the east window I read the back of the note.",
+          "zh": "我从东窗读到启事的背面。",
+          "wet": 0.6,
+          "rest": 0.5
+        },
+        {
+          "en": "Ink comes through in little blue knees.",
+          "zh": "蓝墨从纸背渗出，像一排小小的膝盖。",
+          "wet": 0.7,
+          "rest": 0.8
+        },
+        {
+          "en": "The thumb points down the street where water goes.",
+          "zh": "拇指朝向街尾，水往那里去。",
+          "wet": 0.79,
+          "rest": 0.65
+        },
+        {
+          "en": "I send the address one drop at a time.",
+          "zh": "我把地址一滴一滴地寄走。",
+          "wet": 0.87,
+          "rest": 0.0
+        }
+      ]
+    },
+    {
+      "name": "The ventilation duct",
+      "zh": "通风管",
+      "mark": "III",
+      "kind": "duct",
+      "voice": "kal",
+      "pan": -0.12,
+      "bands": 32,
+      "lead": 2.0,
+      "tail": 3.4,
+      "opening": [
+        "The fan catches; air crosses the stairwell.",
+        "风机转动，气流穿过楼梯井。"
+      ],
+      "closing": [
+        "The fan coasts. The last breath leaves the grille.",
+        "风机慢下来，最后一口气从格栅逸出。"
+      ],
+      "lines": [
+        {
+          "en": "By night the paper curls into my grille.",
+          "zh": "入夜，纸边卷进了我的格栅。",
+          "wet": 0.9,
+          "rest": 0.65
+        },
+        {
+          "en": "Bring the other mitten when you come.",
+          "zh": "回来时，把另一只手套带来。",
+          "wet": 0.96,
+          "rest": 0.9
+        },
+        {
+          "en": "The rail remembers how your fingers fit.",
+          "zh": "扶手还记得你手指的形状。",
+          "wet": 1.0,
+          "rest": 1.25
+        },
+        {
+          "en": "Put your hand here.",
+          "zh": "把手放在这里。",
+          "wet": 1.0,
+          "rest": 0.0
+        }
+      ]
+    }
+  ],
+  "relays": [
+    {
+      "before": 1.18,
+      "after": 0.62,
+      "material": "gutter",
+      "pitches": [
+        1180,
+        1670,
+        1110
+      ],
+      "beats": [
+        0.12,
+        0.47,
+        0.69
+      ],
+      "travel": [
+        -0.28,
+        0.48
+      ],
+      "leaving": [
+        "The motor holds. Three drops answer through the wall.",
+        "马达悬停。墙里传来三滴雨声。"
+      ],
+      "arriving": [
+        "Rain beads reach the east gutter.",
+        "雨声抵达东侧的水槽。"
+      ]
+    },
+    {
+      "before": 1.24,
+      "after": 0.82,
+      "material": "duct",
+      "pitches": [
+        485,
+        715,
+        450
+      ],
+      "beats": [
+        0.15,
+        0.52,
+        0.76
+      ],
+      "travel": [
+        0.48,
+        -0.12
+      ],
+      "leaving": [
+        "Three knocks pass from the gutter to the grille.",
+        "三下轻叩从雨槽传到了格栅。"
+      ],
+      "arriving": [
+        "The last knock opens into the fan.",
+        "最后一记轻叩舒展开来，成了风声。"
+      ]
+    }
+  ]
+}

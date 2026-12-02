@@ -1,0 +1,63 @@
+{
+  "rays": [
+    {
+      "id": "mixed-sign-corner",
+      "integral": 0.0,
+      "length": 2.8284271247461903,
+      "midpoint": 19.79898987322333,
+      "samples_used": 1,
+      "chords": [
+        {
+          "cell": [
+            0,
+            1,
+            0
+          ],
+          "t": [
+            "0",
+            "1/2"
+          ],
+          "length": 1.4142135623730951,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            1,
+            0,
+            0
+          ],
+          "t": [
+            "1/2",
+            "1"
+          ],
+          "length": 1.4142135623730951,
+          "contribution": 0.0
+        }
+      ],
+      "bins": [
+        {
+          "bin": 0,
+          "cell": [
+            1,
+            1,
+            0
+          ],
+          "interval": [
+            "0",
+            "1"
+          ],
+          "estimated_weight": "7",
+          "exact_weight": "0",
+          "signed_error_weight": "7"
+        }
+      ],
+      "error_bound": {
+        "total_variation": "14",
+        "isolated_extrema": 1,
+        "max_error_weight": "7",
+        "squared_physical_bound": "392",
+        "physical_bound": 19.79898987322333
+      }
+    }
+  ]
+}

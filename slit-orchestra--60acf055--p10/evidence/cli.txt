@@ -1,0 +1,44 @@
+$ python slit.py read release/plates/01-ticket-wheel.png release/plates/02-night-corridor.png release/plates/03-last-departure.png -o /tmp/P10-60/reprint.wav
+/tmp/P10-60/reprint.wav   288000 samples at 8000 Hz
+[exit 0]
+
+$ cmp release/slit-orchestra.wav /tmp/P10-60/reprint.wav
+[exit 0]
+
+$ python slit.py edit release/plates/01-ticket-wheel.png mute 4.04 4.74 -o /tmp/P10-60/muted.png
+mute [4.04, 4.74) s → /tmp/P10-60/muted.png
+[exit 0]
+
+$ python slit.py read /tmp/P10-60/muted.png release/plates/02-night-corridor.png release/plates/03-last-departure.png -o /tmp/P10-60/muted.wav
+/tmp/P10-60/muted.wav   288000 samples at 8000 Hz
+[exit 0]
+
+$ python slit.py edit release/plates/01-ticket-wheel.png mute 4.04 4.74 -o release/plates/01-ticket-wheel.png
+slit.py: choose a new output filename to preserve the source
+[exit 2]
+
+$ pdfinfo release/folio.pdf
+Title:           Slit Orchestra — optical score in three movements
+Subject:         unspecified
+Keywords:        
+Author:          anonymous
+Creator:         anonymous
+Producer:        ReportLab PDF Library - (opensource)
+CreationDate:    Sat Jan  1 00:00:00 2000 UTC
+ModDate:         Sat Jan  1 00:00:00 2000 UTC
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           3
+Encrypted:       no
+Page size:       1190.55 x 841.89 pts (A3)
+Page rot:        0
+File size:       121592 bytes
+Optimized:       no
+PDF version:     1.4
+[exit 0]
+

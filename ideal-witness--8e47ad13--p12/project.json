@@ -9,8 +9,23 @@
   "project_path": "ideal-witness--8e47ad13--p12",
   "inputs_outputs": "生成元和查询多项式→基、余式、组合见证",
   "owner": "/root/p12",
-  "status": "已登记，待开发",
+  "status": "已完成",
   "claim_sequence": 973,
   "exploratory": false,
-  "version": "立项"
+  "version": "85bbaa7fa2b3dd3ce8221b64f34a34e8a48a5879",
+  "title": "多项式理想见证",
+  "run": "./verify.sh",
+  "demo": "examples/sage-lift.proof.json",
+  "review": "reviews/p14.md",
+  "review_files": [
+    "reviews/p14.md"
+  ],
+  "main_user_action": "输入有理多项式与生成元，导出或重验证书",
+  "technical_form": "Python 精确代数命令行工具",
+  "keywords": [
+    "Gröbner 基",
+    "Buchberger",
+    "多项式理想",
+    "证书"
+  ]
 }

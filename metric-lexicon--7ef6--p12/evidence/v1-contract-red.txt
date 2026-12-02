@@ -1,0 +1,167 @@
+✖ uses actual pivot distance beyond the radius (5.551003ms)
+✖ checks both inclusive edges and skips the out-of-band subtree (0.239201ms)
+✖ preserves the boundary distance-frequency tie and orders by Unicode scalar (0.180532ms)
+✖ aggregates NFC aliases and duplicates and preserves case (0.231119ms)
+✖ uses grapheme units and a deterministic script for ambiguous alignments (0.215115ms)
+✖ rejects invalid TSV and unsupported query parameters (0.770613ms)
+✖ CLI help and snapshot workflow load the same model and reject malformed files (58.211897ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71.1272
+
+✖ failing tests:
+
+test at tests/contract.test.mjs:43:1
+✖ uses actual pivot distance beyond the radius (5.551003ms)
+  AssertionError [ERR_ASSERTION]: Cannot find module '/workspace/lab-atlas/metric-lexicon--7ef6--p12/metric-lexicon.mjs' imported from /workspace/lab-atlas/metric-lexicon--7ef6--p12/tests/contract.test.mjs
+      at engine (file:///workspace/lab-atlas/metric-lexicon--7ef6--p12/tests/contract.test.mjs:18:10)
+      at TestContext.<anonymous> (file:///workspace/lab-atlas/metric-lexicon--7ef6--p12/tests/contract.test.mjs:44:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.mjs:50:1
+✖ checks both inclusive edges and skips the out-of-band subtree (0.239201ms)
+  AssertionError [ERR_ASSERTION]: Cannot find module '/workspace/lab-atlas/metric-lexicon--7ef6--p12/metric-lexicon.mjs' imported from /workspace/lab-atlas/metric-lexicon--7ef6--p12/tests/contract.test.mjs
+      at engine (file:///workspace/lab-atlas/metric-lexicon--7ef6--p12/tests/contract.test.mjs:18:10)
+      at TestContext.<anonymous> (file:///workspace/lab-atlas/metric-lexicon--7ef6--p12/tests/contract.test.mjs:51:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.mjs:58:1
+✖ preserves the boundary distance-frequency tie and orders by Unicode scalar (0.180532ms)
+  AssertionError [ERR_ASSERTION]: Cannot find module '/workspace/lab-atlas/metric-lexicon--7ef6--p12/metric-lexicon.mjs' imported from /workspace/lab-atlas/metric-lexicon--7ef6--p12/tests/contract.test.mjs
+      at engine (file:///workspace/lab-atlas/metric-lexicon--7ef6--p12/tests/contract.test.mjs:18:10)
+      at TestContext.<anonymous> (file:///workspace/lab-atlas/metric-lexicon--7ef6--p12/tests/contract.test.mjs:59:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.mjs:64:1
+✖ aggregates NFC aliases and duplicates and preserves case (0.231119ms)
+  AssertionError [ERR_ASSERTION]: Cannot find module '/workspace/lab-atlas/metric-lexicon--7ef6--p12/metric-lexicon.mjs' imported from /workspace/lab-atlas/metric-lexicon--7ef6--p12/tests/contract.test.mjs
+      at engine (file:///workspace/lab-atlas/metric-lexicon--7ef6--p12/tests/contract.test.mjs:18:10)
+      at TestContext.<anonymous> (file:///workspace/lab-atlas/metric-lexicon--7ef6--p12/tests/contract.test.mjs:65:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.mjs:71:1
+✖ uses grapheme units and a deterministic script for ambiguous alignments (0.215115ms)
+  AssertionError [ERR_ASSERTION]: Cannot find module '/workspace/lab-atlas/metric-lexicon--7ef6--p12/metric-lexicon.mjs' imported from /workspace/lab-atlas/metric-lexicon--7ef6--p12/tests/contract.test.mjs
+      at engine (file:///workspace/lab-atlas/metric-lexicon--7ef6--p12/tests/contract.test.mjs:18:10)
+      at TestContext.<anonymous> (file:///workspace/lab-atlas/metric-lexicon--7ef6--p12/tests/contract.test.mjs:72:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.mjs:78:1
+✖ rejects invalid TSV and unsupported query parameters (0.770613ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /line \d+/. Input:
+  
+  "AssertionError [ERR_ASSERTION]: Cannot find module '/workspace/lab-atlas/metric-lexicon--7ef6--p12/metric-lexicon.mjs' imported from /workspace/lab-atlas/metric-lexicon--7ef6--p12/tests/contract.test.mjs"
+  
+      at TestContext.<anonymous> (file:///workspace/lab-atlas/metric-lexicon--7ef6--p12/tests/contract.test.mjs:81:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [AssertionError],
+    expected: /line \d+/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.mjs:90:1
+✖ CLI help and snapshot workflow load the same model and reject malformed files (58.211897ms)
+  AssertionError [ERR_ASSERTION]: node:internal/modules/cjs/loader:1568
+    throw err;
+    ^
+  
+  Error: Cannot find module '/workspace/lab-atlas/metric-lexicon--7ef6--p12/lexicon.mjs'
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+      at Module._load (node:internal/modules/cjs/loader:1341:5)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+      at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+      at node:internal/main/run_main_module:33:47 {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: []
+  }
+  
+  Node.js v24.22.3
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/lab-atlas/metric-lexicon--7ef6--p12/tests/contract.test.mjs:98:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

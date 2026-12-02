@@ -1,0 +1,113 @@
+{
+  "source_sha256": "aa7edb5eb1adb620c703932f8b9457a092ba232a31ec47e185803b132aff2906",
+  "trials": [
+    {
+      "seed": 17,
+      "altered_sha256": "8bf4f37cd22aedb7ee787542d411f2b310131672e5d25278426fdf3a50ae4ede",
+      "altered_rows": 8760,
+      "source_row_count_delta": 0,
+      "truth": {
+        "absent": 12,
+        "blank": 1,
+        "duplicate": 12,
+        "invalid": 1,
+        "sentinel": 6
+      },
+      "affected_slots": 13,
+      "repair_window_impacts": [
+        12,
+        12,
+        6,
+        1,
+        1
+      ],
+      "row_count": {
+        "correct": 0,
+        "missed": 32,
+        "spurious": 0
+      },
+      "threshold_scan": {
+        "correct": 6,
+        "missed": 26,
+        "spurious": 0
+      },
+      "repair_csv": {
+        "correct": 32,
+        "missed": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "seed": 31,
+      "altered_sha256": "c102da00d55e02a0488533c5c8a190f780fbb839a5639c0476b684ec555a825f",
+      "altered_rows": 8760,
+      "source_row_count_delta": 0,
+      "truth": {
+        "absent": 12,
+        "blank": 1,
+        "duplicate": 12,
+        "invalid": 1,
+        "sentinel": 6
+      },
+      "affected_slots": 13,
+      "repair_window_impacts": [
+        12,
+        12,
+        6,
+        1,
+        1
+      ],
+      "row_count": {
+        "correct": 0,
+        "missed": 32,
+        "spurious": 0
+      },
+      "threshold_scan": {
+        "correct": 6,
+        "missed": 26,
+        "spurious": 0
+      },
+      "repair_csv": {
+        "correct": 32,
+        "missed": 0,
+        "spurious": 0
+      }
+    },
+    {
+      "seed": 73,
+      "altered_sha256": "33cef31515626d000d7e9af8eb984044c101681c4d32b90f1c51967c46e9414e",
+      "altered_rows": 8760,
+      "source_row_count_delta": 0,
+      "truth": {
+        "absent": 12,
+        "blank": 1,
+        "duplicate": 12,
+        "invalid": 1,
+        "sentinel": 6
+      },
+      "affected_slots": 13,
+      "repair_window_impacts": [
+        12,
+        12,
+        6,
+        1,
+        1
+      ],
+      "row_count": {
+        "correct": 0,
+        "missed": 32,
+        "spurious": 0
+      },
+      "threshold_scan": {
+        "correct": 6,
+        "missed": 26,
+        "spurious": 0
+      },
+      "repair_csv": {
+        "correct": 32,
+        "missed": 0,
+        "spurious": 0
+      }
+    }
+  ]
+}

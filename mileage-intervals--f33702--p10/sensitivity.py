@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from statistics import median
 
-from mileage import SOURCE, train
+from mileage import SOURCE, served_counts, train
 from model import conformal_radius
 
 SEEDS = (552, 553, 554, 555, 556)
@@ -21,13 +21,15 @@ def compare(bundle, levels):
             held = [r for r in bundle['held_out'] if r['partition'] == partition]
             # Positive residual means the model underestimated efficiency.
             residuals = [r['observed_mpg'] - r['point_mpg'] for r in held]
-            low = sum(r < -radius for r in residuals)
-            high = sum(r > radius for r in residuals)
-            hits = len(residuals) - high - low
+            low = sum(r['observed_mpg'] < r['point_mpg'] - radius for r in held)
+            high = sum(r['observed_mpg'] > r['point_mpg'] + radius for r in held)
+            flags = [r['point_mpg'] - radius <= r['observed_mpg'] <= r['point_mpg'] + radius for r in held]
+            hits = sum(flags)
+            policy = served_counts(held, flags)
             yield dict(seed=bundle['seed'], nominal=level, partition=partition, rank=rank,
                        radius_mpg=round(radius, 6), n=len(held), hits=hits,
                        coverage=round(hits / len(held), 6), below=low, above=high,
-                       median_observed_minus_predicted_mpg=round(median(residuals), 6))
+                       median_observed_minus_predicted_mpg=round(median(residuals), 6), **policy)
 
 
 def main():

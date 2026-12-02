@@ -1,0 +1,13 @@
+scan 0 L2 [missing] old.wav
+L3 [stream] https://example.org/radio
+map 1 错误：映射目标须为库内普通文件，不能经过符号链接
+map 1 错误：映射目标须为库内相对路径，使用正斜线
+map 1 错误：仅可为 missing 行登记映射，须填写核对依据
+map 0 L2 [missing] old.wav
+   * 人工映射 disc/#take.wav  SHA-256 04a8a3d80d8b2bfb93b88c6bcdd1fad7d30dd2db6ef07dbd7639ff091afd51d7
+     核对依据 checked master
+L3 [stream] https://example.org/radio
+export 0 已导出 2 条；其中 1 条本地引用已验证
+OUTPUT ['#EXTM3U', './../disc/#take.wav', 'https://example.org/radio']
+verify 0 重开成功，本地引用 1 条
+export 1 错误：L2 人工确认后的目标内容已变化，请重新 map

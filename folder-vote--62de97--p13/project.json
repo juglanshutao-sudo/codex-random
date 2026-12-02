@@ -1,0 +1,41 @@
+{
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P13",
+  "slot": "P13",
+  "name": "folder-vote",
+  "category": "E",
+  "purpose": "档案员训练离线路径分类器并逐条确认归类决定",
+  "core_mechanism": "从有标签路径训练词元模型、以置信度拒答、人工反馈后再估计",
+  "inputs_outputs": "标注、待整理路径→可编辑的只读归档计划和证据",
+  "project_path": "folder-vote--62de97--p13",
+  "owner": "/root/p13",
+  "claim_sequence": 285,
+  "schema_version": "1.0",
+  "title": "归档建议台",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code_commit": "59c93cebbf6ddcf6737f3fe6d5169892745837af",
+  "initial_review_commit": "b47e93c183bee0ff3b993e021e1126a52a7224e6",
+  "initial_reviewers": [
+    "/root"
+  ],
+  "final_reviewer": "/root/close_util",
+  "development_assistants": [
+    "/root/finish_ui"
+  ],
+  "exploration": false,
+  "demand_evidence": [],
+  "references": [
+    "https://github.com/paperless-ngx/paperless-ngx/blob/HEAD/docs/advanced_usage.md",
+    "https://github.com/scikit-learn/scikit-learn/blob/HEAD/examples/text/plot_document_classification_20newsgroups.py",
+    "https://github.com/facebookresearch/fastText/blob/HEAD/docs/supervised-tutorial.md"
+  ],
+  "run": "python folder_vote.py evaluate examples/labelled.json heldout.json",
+  "demo": "evidence/stress.json",
+  "review": "reviews/README.md",
+  "evidence": [
+    "evidence/stress.json",
+    "reviews/P13-final.md"
+  ],
+  "finding": "54 条合成路径留组评估，默认建议 31 条且均命中；统一前缀压力场景中 43 条仅 18 条正确。"
+}

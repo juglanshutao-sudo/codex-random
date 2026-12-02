@@ -1,0 +1,339 @@
+{
+  "method": "held-out path transforms with unchanged training paths",
+  "default_thresholds": [
+    0.3,
+    0.12
+  ],
+  "cells": [
+    {
+      "scenario": "original",
+      "similarity_floor": 0.15,
+      "margin_floor": 0.05,
+      "n": 54,
+      "untrainable_rows": 0,
+      "accepted": 43,
+      "correct_accepted": 43,
+      "majority_correct_on_accepted": 11,
+      "first_failure": {
+        "path": "incoming/agency/remittance-2019.pdf",
+        "group": "agency",
+        "label": "Accounts",
+        "evaluated_path": "incoming/agency/remittance-2019.pdf",
+        "majority": "Accounts",
+        "suggestion": null,
+        "reason": "no known filename word",
+        "top": "Accounts",
+        "runner_up": "Design",
+        "similarity": 0.395813,
+        "margin": 0.023157,
+        "unknown": [
+          "dir=agency",
+          "stem=remittance"
+        ],
+        "evidence": [
+          [
+            "dir=incoming",
+            0.016482
+          ],
+          [
+            "ext=pdf",
+            0.006675
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "original",
+      "similarity_floor": 0.3,
+      "margin_floor": 0.12,
+      "n": 54,
+      "untrainable_rows": 0,
+      "accepted": 31,
+      "correct_accepted": 31,
+      "majority_correct_on_accepted": 5,
+      "first_failure": {
+        "path": "incoming/agency/receipt-2017.pdf",
+        "group": "agency",
+        "label": "Accounts",
+        "evaluated_path": "incoming/agency/receipt-2017.pdf",
+        "majority": "Accounts",
+        "suggestion": null,
+        "reason": "low similarity",
+        "top": "Accounts",
+        "runner_up": "Design",
+        "similarity": 0.213591,
+        "margin": 0.155562,
+        "unknown": [
+          "dir=agency"
+        ],
+        "evidence": [
+          [
+            "stem=receipt",
+            0.151956
+          ],
+          [
+            "dir=incoming",
+            0.002567
+          ],
+          [
+            "ext=pdf",
+            0.001039
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "original",
+      "similarity_floor": 0.5,
+      "margin_floor": 0.25,
+      "n": 54,
+      "untrainable_rows": 0,
+      "accepted": 16,
+      "correct_accepted": 16,
+      "majority_correct_on_accepted": 5,
+      "first_failure": {
+        "path": "incoming/agency/receipt-2017.pdf",
+        "group": "agency",
+        "label": "Accounts",
+        "evaluated_path": "incoming/agency/receipt-2017.pdf",
+        "majority": "Accounts",
+        "suggestion": null,
+        "reason": "low similarity",
+        "top": "Accounts",
+        "runner_up": "Design",
+        "similarity": 0.213591,
+        "margin": 0.155562,
+        "unknown": [
+          "dir=agency"
+        ],
+        "evidence": [
+          [
+            "stem=receipt",
+            0.151956
+          ],
+          [
+            "dir=incoming",
+            0.002567
+          ],
+          [
+            "ext=pdf",
+            0.001039
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "numbered scan",
+      "similarity_floor": 0.15,
+      "margin_floor": 0.05,
+      "n": 54,
+      "untrainable_rows": 0,
+      "accepted": 0,
+      "correct_accepted": 0,
+      "majority_correct_on_accepted": 0,
+      "first_failure": {
+        "path": "incoming/agency/receipt-2017.pdf",
+        "group": "agency",
+        "label": "Accounts",
+        "evaluated_path": "scanner/0000.pdf",
+        "majority": "Accounts",
+        "suggestion": null,
+        "reason": "no known filename word",
+        "top": "Accounts",
+        "runner_up": "Design",
+        "similarity": 0.212502,
+        "margin": 0.012432,
+        "unknown": [
+          "dir=scanner"
+        ],
+        "evidence": [
+          [
+            "ext=pdf",
+            0.012432
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "numbered scan",
+      "similarity_floor": 0.3,
+      "margin_floor": 0.12,
+      "n": 54,
+      "untrainable_rows": 0,
+      "accepted": 0,
+      "correct_accepted": 0,
+      "majority_correct_on_accepted": 0,
+      "first_failure": {
+        "path": "incoming/agency/receipt-2017.pdf",
+        "group": "agency",
+        "label": "Accounts",
+        "evaluated_path": "scanner/0000.pdf",
+        "majority": "Accounts",
+        "suggestion": null,
+        "reason": "no known filename word",
+        "top": "Accounts",
+        "runner_up": "Design",
+        "similarity": 0.212502,
+        "margin": 0.012432,
+        "unknown": [
+          "dir=scanner"
+        ],
+        "evidence": [
+          [
+            "ext=pdf",
+            0.012432
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "numbered scan",
+      "similarity_floor": 0.5,
+      "margin_floor": 0.25,
+      "n": 54,
+      "untrainable_rows": 0,
+      "accepted": 0,
+      "correct_accepted": 0,
+      "majority_correct_on_accepted": 0,
+      "first_failure": {
+        "path": "incoming/agency/receipt-2017.pdf",
+        "group": "agency",
+        "label": "Accounts",
+        "evaluated_path": "scanner/0000.pdf",
+        "majority": "Accounts",
+        "suggestion": null,
+        "reason": "no known filename word",
+        "top": "Accounts",
+        "runner_up": "Design",
+        "similarity": 0.212502,
+        "margin": 0.012432,
+        "unknown": [
+          "dir=scanner"
+        ],
+        "evidence": [
+          [
+            "ext=pdf",
+            0.012432
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "invoice prefix",
+      "similarity_floor": 0.15,
+      "margin_floor": 0.05,
+      "n": 54,
+      "untrainable_rows": 0,
+      "accepted": 46,
+      "correct_accepted": 18,
+      "majority_correct_on_accepted": 18,
+      "first_failure": {
+        "path": "incoming/agency/agenda-2017.pdf",
+        "group": "agency",
+        "label": "Meetings",
+        "evaluated_path": "forwarded/invoice-agenda-2017.pdf",
+        "majority": "Accounts",
+        "suggestion": "Accounts",
+        "reason": "accepted",
+        "top": "Accounts",
+        "runner_up": "Meetings",
+        "similarity": 0.401175,
+        "margin": 0.18873,
+        "unknown": [
+          "dir=forwarded"
+        ],
+        "evidence": [
+          [
+            "stem=invoice",
+            0.386117
+          ],
+          [
+            "stem=agenda",
+            -0.198563
+          ],
+          [
+            "ext=pdf",
+            0.001176
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "invoice prefix",
+      "similarity_floor": 0.3,
+      "margin_floor": 0.12,
+      "n": 54,
+      "untrainable_rows": 0,
+      "accepted": 43,
+      "correct_accepted": 18,
+      "majority_correct_on_accepted": 18,
+      "first_failure": {
+        "path": "incoming/agency/agenda-2017.pdf",
+        "group": "agency",
+        "label": "Meetings",
+        "evaluated_path": "forwarded/invoice-agenda-2017.pdf",
+        "majority": "Accounts",
+        "suggestion": "Accounts",
+        "reason": "accepted",
+        "top": "Accounts",
+        "runner_up": "Meetings",
+        "similarity": 0.401175,
+        "margin": 0.18873,
+        "unknown": [
+          "dir=forwarded"
+        ],
+        "evidence": [
+          [
+            "stem=invoice",
+            0.386117
+          ],
+          [
+            "stem=agenda",
+            -0.198563
+          ],
+          [
+            "ext=pdf",
+            0.001176
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "invoice prefix",
+      "similarity_floor": 0.5,
+      "margin_floor": 0.25,
+      "n": 54,
+      "untrainable_rows": 0,
+      "accepted": 19,
+      "correct_accepted": 15,
+      "majority_correct_on_accepted": 15,
+      "first_failure": {
+        "path": "incoming/agency/discussion-2019.pdf",
+        "group": "agency",
+        "label": "Meetings",
+        "evaluated_path": "forwarded/invoice-discussion-2019.pdf",
+        "majority": "Accounts",
+        "suggestion": "Accounts",
+        "reason": "accepted",
+        "top": "Accounts",
+        "runner_up": "Design",
+        "similarity": 0.611953,
+        "margin": 0.590329,
+        "unknown": [
+          "dir=forwarded",
+          "stem=discussion"
+        ],
+        "evidence": [
+          [
+            "stem=invoice",
+            0.588985
+          ],
+          [
+            "ext=pdf",
+            0.001344
+          ]
+        ]
+      }
+    }
+  ]
+}

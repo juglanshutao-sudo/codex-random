@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-cedar9ac7-P08",
+  "batch_id": "20261201-cedar9ac7",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "project_path": "projects/pcx-plane-proof--cedar9ac7--p08",
+  "purpose": "数字保存人员核查旧PCX图像是否被正确展开",
+  "main_user_action": "数字保存人员核查旧PCX图像是否被正确展开",
+  "core_mechanism": "逐扫描行展开RLE后重组平面索引，区分调色板源、行填充与截断，生成带偏移的像素证据",
+  "category": "C",
+  "title": "PCX Plane Proof · 从像素查回原文件",
+  "inputs_outputs": "PCX文件与坐标→无损像素、色表与物理游程来源",
+  "status": "已通过研发与独立审查",
+  "version": "V3",
+  "research": false,
+  "run": "python pcxproof.py pixel samples/p_4_planes.pcx 0 0",
+  "demo": "evidence/hopper.png",
+  "review": "reviews/p07.md",
+  "reviews": [
+    "reviews/p07.md"
+  ],
+  "evidence": [
+    "evidence/against-decoders.json",
+    "evidence/cross-plane.pcx",
+    "evidence/final-tests.txt",
+    "evidence/hopper.png",
+    "evidence/hopper.ppm",
+    "evidence/v0.json",
+    "evidence/v0_probe.py",
+    "evidence/v1-pixel.json",
+    "evidence/v3-cross-plane.json",
+    "evidence/v3-odd-stride.json",
+    "evidence/v3-palette.json"
+  ],
+  "verified_tree_commit": "3c8e0f706dab203f0c8e2e60119c31d94e4ddab0",
+  "quota": {
+    "research": false,
+    "documented_demand": true
+  },
+  "demand_driven": true,
+  "demand_evidence": "research.md",
+  "coordination_event": "9f11beb9d436e73e77a58911bd070b1983a6f748"
+}

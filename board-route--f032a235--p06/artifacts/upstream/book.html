@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>翻页沟通册</title>
+<style>
+*{box-sizing:border-box}html{color:#203d33;background:#eaece4;font-family:"Noto Sans CJK SC","Microsoft Yahei",system-ui,sans-serif;line-height:1.45}
+body{margin:0}.bar{background:#184639;color:#faf9e9;border-bottom:4px solid #bcbf86}
+.wrap{max-width:1024px;margin:auto;padding:0 26px}.bar .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:15px;gap:12px}
+h1,h2,p{margin:0}h1{font-size:22px;font-weight:650;letter-spacing:.07em}.brand{display:flex;align-items:center;gap:12px}.mark{display:grid;grid-template-columns:repeat(2,9px);gap:3px;transform:rotate(-5deg)}.mark i{height:9px;border-radius:2px;background:#eaeabb}.mark i:last-child{background:#94b799}
+button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}.print{padding:8px 17px;background:#faf6d9;color:#184638;border:0;border-radius:6px;font-size:15px;font-weight:650}
+.tools{margin:24px auto 18px;display:flex;gap:15px;align-items:end}.field{display:grid;gap:5px;width:58%;font-size:13px;font-weight:650}.field:last-child{width:42%}input,select{width:100%;height:44px;padding:8px 12px;font-weight:450;border:1px solid #97aa9e;border-radius:6px;background:#fafbf6;font-size:16px}
+.sheet{background:#fffef6;border:1px solid #adbaaa;border-radius:12px;box-shadow:0 4px 0 #d3d9cc;padding:26px 28px 12px;margin-bottom:24px}.sheet header,.sheet footer{display:flex;align-items:end;justify-content:space-between;gap:10px}.sheet header{margin-bottom:17px;border-bottom:2px solid #2b5144;padding-bottom:13px}.folio{font-size:13px;letter-spacing:.14em;font-weight:650;color:#41644d}h2{font-family:"Noto Serif CJK SC",serif;font-size:clamp(26px,3.3vw,43px);font-weight:700;line-height:1.3;overflow-wrap:anywhere}.dims,footer{font-size:13px;color:#475e50}.pan{overflow-x:auto}.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(72px,1fr));gap:9px}.cell{min-height:clamp(100px,15vh,145px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--bg);color:var(--ink);border:1px solid #a9b5a6;border-radius:8px;text-align:center;text-decoration:none;padding:6px;overflow-wrap:anywhere}.cell img{display:block;max-width:85%;width:105px;height:67px;object-fit:contain}.cell strong{font-size:clamp(18px,2.6vw,29px);line-height:1.25}.cell small{font-weight:650;font-size:12px}.cell.link{border:2px solid #466c59}.cell.link small,.cell.broken small{border-radius:3px;background:#fffdf3;color:#224d38;padding:1px 6px}.cell.broken small{color:#783c28}.cell.empty{border:1px dashed #bbc5b7;background:repeating-linear-gradient(130deg,#f7f8ef,#f7f8ef 8px,#eff1e7 8px,#eff1e7 9px)}footer{margin-top:15px;padding-top:8px;border-top:1px solid #c4cebc}.link:hover{box-shadow:inset 0 0 0 2px #38614c}
+:focus-visible,.cell:target{outline:3px solid #964400;outline-offset:-3px}.sheet:focus{outline:none}.results{background:#fffef5;border-radius:7px;border:1px solid #a4b39e;padding:13px 16px;margin-bottom:18px}.results p{font-weight:bold}.results ul{margin:0;padding:0;list-style:none}.results a{display:block;padding:10px 4px;color:#274f39;text-decoration:none;border-top:1px solid #c9d0bf}.results span{display:block;color:#425c50;font-size:14px}.js .sheet:not(.active),[hidden]{display:none}
+@media(max-width:520px){.wrap{padding-inline:10px}.bar .wrap{padding-block:12px}.tools{margin:15px 0 12px;gap:8px}h1{font-size:19px}.sheet{padding:14px 9px 9px;border-radius:9px}.sheet header{margin-bottom:10px;padding-bottom:10px}.grid{gap:5px}.cell{min-height:103px;padding:3px}.cell img{width:74px;height:55px}.dims,footer,.folio{font-size:12px}}
+@page{size:A4 landscape;margin:10mm}
+@media print{html,body{background:white}.bar,.tools,.results{display:none!important}.wrap{max-width:none;padding:0}.js .sheet:not(.active),.sheet{display:flex!important;flex-direction:column;border:none;border-radius:0;background:white;box-shadow:none;padding:0;margin:0;height:188mm;break-after:page;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}.sheet:last-child{break-after:auto}.sheet header{margin:0 0 2mm;padding-bottom:1mm;flex:none}h2{font-size:22pt}.folio{font-size:15pt;letter-spacing:.04em}.dims,footer{font-size:10pt}.pan{flex:1;min-height:0;overflow:visible}.grid{height:100%;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(var(--rows),minmax(0,1fr));gap:1mm}.cell{min-height:0;min-width:0;padding:0.8mm;gap:0;overflow:hidden}.cell img{width:28mm;max-height:55%;height:20mm}.cell strong{font-size:min(22pt,calc(105pt / var(--rows)),calc(120pt / var(--cols)))}.cell small{font-size:min(15pt,calc(70pt / var(--rows)),calc(90pt / var(--cols)));padding:0}.cell:target,:focus-visible{outline:0}footer{margin-top:2mm;padding-top:1mm;flex:none}}
+</style>
+<body><div class="bar"><div class="wrap"><div class="brand"><div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h1>翻页沟通册</h1></div><button class="print" type="button" onclick="window.print()">打印全册</button></div></div>
+<main class="wrap"><div class="tools"><label class="field">查词 <input id="find" type="search" placeholder="输入词或读音文本" autocomplete="off"></label><label class="field">翻到 <select id="boards"><option value="page-1">01　Simple Board</option><option value="page-2">02　Simple Board 2</option><option value="page-3">03　Simple Board 3</option></select></label></div>
+<div class="results" hidden><p role="status"></p><ul><li><a href="#key-1-1-1" data-term="feelings "><b>feelings</b>　Simple Board · 第 1 页<span>第 01 页 第 1 行第 1 列 feelings</span></a></li><li><a href="#key-1-2-2" data-term="colors "><b>colors</b>　Simple Board · 第 1 页<span>第 01 页 第 2 行第 2 列 colors</span></a></li><li><a href="#key-2-1-1" data-term="happy "><b>happy</b>　Simple Board 2 · 第 2 页<span>第 01 页 第 1 行第 1 列 feelings → 第 02 页 第 1 行第 1 列 happy</span></a></li><li><a href="#key-2-1-2" data-term="sad "><b>sad</b>　Simple Board 2 · 第 2 页<span>第 01 页 第 1 行第 1 列 feelings → 第 02 页 第 1 行第 2 列 sad</span></a></li><li><a href="#key-3-2-1" data-term="green "><b>green</b>　Simple Board 3 · 第 3 页<span>第 01 页 第 2 行第 2 列 colors → 第 03 页 第 2 行第 1 列 green</span></a></li><li><a href="#key-3-2-2" data-term="blue "><b>blue</b>　Simple Board 3 · 第 3 页<span>第 01 页 第 2 行第 2 列 colors → 第 03 页 第 2 行第 2 列 blue</span></a></li></ul></div>
+<section id="page-1" class="sheet" tabindex="-1">
+<header><div><p class="folio">第 01 页 / 共 03 页</p><h2>Simple Board</h2></div><span class="dims">2 行 × 2 列</span></header>
+<div class="pan"><div class="grid" style="--rows:2;--cols:2"><a class="cell link" id="key-1-1-1" style="--bg:#faf9f3;--ink:#101e18" href="#page-2"><strong>feelings</strong><small>↗ 第 2 页</small></a><div class="cell empty" id="key-1-1-2" tabindex="-1" aria-label="空格"></div><div class="cell empty" id="key-1-2-1" tabindex="-1" aria-label="空格"></div><a class="cell link" id="key-1-2-2" style="--bg:#faf9f3;--ink:#101e18" href="#page-3"><strong>colors</strong><small>↗ 第 3 页</small></a></div></div>
+<footer><span>↗ 按标记翻页</span><span>沟通册 · 01</span></footer></section><section id="page-2" class="sheet" tabindex="-1">
+<header><div><p class="folio">第 02 页 / 共 03 页</p><h2>Simple Board 2</h2></div><span class="dims">2 行 × 2 列</span></header>
+<div class="pan"><div class="grid" style="--rows:2;--cols:2"><div class="cell word" id="key-2-1-1" tabindex="-1" style="--bg:#faf9f3;--ink:#101e18"><strong>happy</strong></div><div class="cell word" id="key-2-1-2" tabindex="-1" style="--bg:#faf9f3;--ink:#101e18"><strong>sad</strong></div><div class="cell empty" id="key-2-2-1" tabindex="-1" aria-label="空格"></div><div class="cell empty" id="key-2-2-2" tabindex="-1" aria-label="空格"></div></div></div>
+<footer><span>↗ 按标记翻页</span><span>沟通册 · 02</span></footer></section><section id="page-3" class="sheet" tabindex="-1">
+<header><div><p class="folio">第 03 页 / 共 03 页</p><h2>Simple Board 3</h2></div><span class="dims">2 行 × 2 列</span></header>
+<div class="pan"><div class="grid" style="--rows:2;--cols:2"><div class="cell empty" id="key-3-1-1" tabindex="-1" aria-label="空格"></div><div class="cell empty" id="key-3-1-2" tabindex="-1" aria-label="空格"></div><div class="cell word" id="key-3-2-1" tabindex="-1" style="--bg:#faf9f3;--ink:#101e18"><strong>green</strong></div><div class="cell word" id="key-3-2-2" tabindex="-1" style="--bg:#faf9f3;--ink:#101e18"><strong>blue</strong></div></div></div>
+<footer><span>↗ 按标记翻页</span><span>沟通册 · 03</span></footer></section></main>
+<script>
+const pages=[...document.querySelectorAll('.sheet')], search=document.querySelector('#find'),
+  results=document.querySelector('.results'), options=document.querySelector('#boards');
+function drawSearch(){
+  const q=search.value.trim().toLocaleLowerCase();let count=0;
+  for(const row of results.querySelectorAll('li')){
+    row.hidden=!q || !row.firstElementChild.dataset.term.toLocaleLowerCase().includes(q);
+    if(!row.hidden)count++;
+  }
+  results.hidden=!q;results.querySelector('p').textContent=count?count+' 个匹配键':'未找到匹配键';
+}
+function showPage(moveFocus){
+  const dest=document.getElementById(location.hash.slice(1)), active=dest?.closest('.sheet')||pages[0];
+  for(const page of pages)page.classList.toggle('active',page===active);
+  options.value=active.id;
+  if(moveFocus && dest){dest.focus({preventScroll:true});dest.scrollIntoView({block:'nearest'});}
+}
+search.addEventListener('input',drawSearch);
+search.addEventListener('keydown',e=>{if(e.key==='Escape'){search.value='';drawSearch()}});
+options.addEventListener('change',()=>{location.hash=options.value});
+results.addEventListener('click',e=>{const a=e.target.closest('a');if(a){search.value='';drawSearch();if(a.hash===location.hash)showPage(true);}});
+window.addEventListener('hashchange',()=>showPage(true));
+showPage(false);document.documentElement.classList.add('js');
+</script></body></html>

@@ -11,15 +11,27 @@
   "path": "cadence-gears--a83f6b--p15",
   "owner": "/root/p15",
   "exploratory": false,
-  "status": "V1 独立评审已完成",
-  "acceptance": "pending",
+  "status": "已交付",
+  "acceptance": "passed",
   "registration_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
   "claim_event": "507e36c1-4cc3-4268-bb83-33de0ee5569f",
   "versions": {
-    "v1": "5705e508c3dd721e25ca61a2d8e2de852cbd0a86"
+    "v1": "5705e508c3dd721e25ca61a2d8e2de852cbd0a86",
+    "final": "c40c8d95d4fd4a17ebcea1a1f7b5f85fbd34792f"
   },
-  "version": "5705e508c3dd721e25ca61a2d8e2de852cbd0a86",
-  "demo": "examples/evaluation.json",
+  "version": "c40c8d95d4fd4a17ebcea1a1f7b5f85fbd34792f",
+  "demo": "evidence/v3/summary.json",
   "source": "README.md",
-  "run": "python cadence.py infer examples/labeled.json examples/holdout.csv review.csv"
+  "run": "python cadence.py shifts examples/labeled.json evidence/v3/overlap-8180.csv shifts.csv",
+  "review": "docs/reviews/README.md",
+  "reviews": [
+    {
+      "reviewer": "/root/media",
+      "role": "media",
+      "revision": "c40c8d95d4fd4a17ebcea1a1f7b5f85fbd34792f",
+      "verdict": "pass",
+      "report": "docs/reviews/P15-media-final.md"
+    }
+  ],
+  "demand_evidence": "README.md"
 }

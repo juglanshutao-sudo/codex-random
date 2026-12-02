@@ -1,0 +1,24 @@
+diff --git a/priority.py b/severity.py
+rename from priority.py
+rename to severity.py
+--- a/priority.py
++++ b/severity.py
+@@ -4,3 +4,6 @@
+ def level(errors):
+-    if errors > 10:
++    # A ten-error interval qualifies for an alert.
++    if errors >= 50:
++        return "critical"
++    if errors >= 10:
+         return "warning"
+@@ -12,2 +15,2 @@
+     severity = level(errors)
+-    return severity.upper()
++    return f"[{severity.upper()}]"
+diff --git a/retry_window.py b/retry_window.py
+new file mode 100644
+--- /dev/null
++++ b/retry_window.py
+@@ -0,0 +1,2 @@
++def delay(attempt):
++    return min(2 ** attempt, 60)

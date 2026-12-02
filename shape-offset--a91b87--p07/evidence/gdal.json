@@ -1,0 +1,27 @@
+{
+  "gdal": "GDAL 3.10.3, released 2025/04/01",
+  "generated_features": 1024,
+  "null_count": 79,
+  "shuffled_FIDs_checked": 1024,
+  "matched_geometry_WKB_and_attribute": true,
+  "shx_byte_equal_to_GDAL": true,
+  "source_shp_sha256": "df0df42ff1b44553907cc87060c777a0bfb15b0191989b9dd4fbc6e316ea334d",
+  "unchanged_shp_and_dbf": true,
+  "preserved_stale_shx": true,
+  "stale_diagnostics": [
+    {
+      "code": "offset_words",
+      "shx_byte": 108,
+      "record": 2,
+      "actual": 50,
+      "expected": 56
+    },
+    {
+      "code": "length_words",
+      "shx_byte": 112,
+      "record": 2,
+      "actual": 2,
+      "expected": 74
+    }
+  ]
+}

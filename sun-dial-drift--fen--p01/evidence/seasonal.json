@@ -1,0 +1,75 @@
+{
+  "holdout": {
+    "orbital": {
+      "days": 365,
+      "bias_s": -0.3606657484142428,
+      "rms_s": 0.9425743306485102,
+      "max_abs_s": 2.175174413375089,
+      "worst_date": "2023-01-14"
+    },
+    "harmonic": {
+      "days": 365,
+      "bias_s": 0.602018835068514,
+      "rms_s": 21.198819841701294,
+      "max_abs_s": 40.8507514488,
+      "worst_date": "2023-03-13"
+    }
+  },
+  "harmonic_holdout_days_over_30s": 57,
+  "controls_minmax": {
+    "orbital_min": [
+      -14.202364267297495,
+      16.444561417544733
+    ],
+    "eccentricity_only_min": [
+      -7.659515525468985,
+      7.659532957688844
+    ],
+    "tilt_only_min": [
+      -9.86248065705398,
+      9.862743088715368
+    ],
+    "both_zero_min": [
+      -2.0355549961366507e-13,
+      2.0355549961366507e-13
+    ],
+    "interaction_min": [
+      -0.6179950868715827,
+      0.6188575119649378
+    ]
+  },
+  "crossings": [
+    {
+      "jpl_bracket_noon_utc": "2023-04-15",
+      "fraction_of_day": 0.36269976578507496,
+      "harmonic_offset_hours": 13.487975871180131,
+      "orbital_offset_hours": 1.9278346587194446
+    },
+    {
+      "jpl_bracket_noon_utc": "2023-06-12",
+      "fraction_of_day": 0.8156330650425663,
+      "harmonic_offset_hours": 49.32443558794681,
+      "orbital_offset_hours": 0.16457562868652786
+    },
+    {
+      "jpl_bracket_noon_utc": "2023-09-01",
+      "fraction_of_day": 0.2785826779143539,
+      "harmonic_offset_hours": 20.263125041425212,
+      "orbital_offset_hours": -0.24207491339710563
+    },
+    {
+      "jpl_bracket_noon_utc": "2023-12-25",
+      "fraction_of_day": 0.165091752426134,
+      "harmonic_offset_hours": 11.922674773170618,
+      "orbital_offset_hours": -0.18823082449751305
+    }
+  ],
+  "peak_forecast": {
+    "date": "2037-01-11",
+    "jpl_s": -480.63687880000003,
+    "harmonic_s": -427.97996173120106,
+    "orbital_s": -481.41311566305933,
+    "harmonic_minus_jpl_s": 52.656917068798975,
+    "orbital_minus_jpl_s": -0.776236863059296
+  }
+}

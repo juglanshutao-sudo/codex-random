@@ -1,0 +1,131 @@
+{
+  "format": "ledger-decode-v1",
+  "status": "decoded",
+  "reasons": [],
+  "duration_s": 1.44,
+  "hop_s": 0.02,
+  "frames": 72,
+  "labels": [
+    "_",
+    "C",
+    "D",
+    "E",
+    "G",
+    "A"
+  ],
+  "beam_width": 24,
+  "retained_mass": 1.0,
+  "outside_frame_fraction": 0.0,
+  "greedy": "CCDAGE",
+  "candidates": [
+    {
+      "notes": "CCDAGE",
+      "retained_log_mass": -3.102999179398134e-17,
+      "exact_log_mass": -3.102999179398134e-17
+    },
+    {
+      "notes": "CCDAGGE",
+      "retained_log_mass": -37.13054678991097,
+      "exact_log_mass": -37.13054678991097
+    },
+    {
+      "notes": "CCDGAGE",
+      "retained_log_mass": -43.70419056072728,
+      "exact_log_mass": -43.70419056072728
+    }
+  ],
+  "alignment": [
+    {
+      "label": "_",
+      "start_frame": 0,
+      "end_frame": 3,
+      "start_s": 0.0,
+      "end_s": 0.06
+    },
+    {
+      "label": "C",
+      "start_frame": 3,
+      "end_frame": 10,
+      "start_s": 0.06,
+      "end_s": 0.2
+    },
+    {
+      "label": "_",
+      "start_frame": 10,
+      "end_frame": 13,
+      "start_s": 0.2,
+      "end_s": 0.26
+    },
+    {
+      "label": "C",
+      "start_frame": 13,
+      "end_frame": 20,
+      "start_s": 0.26,
+      "end_s": 0.4
+    },
+    {
+      "label": "_",
+      "start_frame": 20,
+      "end_frame": 24,
+      "start_s": 0.4,
+      "end_s": 0.48
+    },
+    {
+      "label": "D",
+      "start_frame": 24,
+      "end_frame": 31,
+      "start_s": 0.48,
+      "end_s": 0.62
+    },
+    {
+      "label": "_",
+      "start_frame": 31,
+      "end_frame": 33,
+      "start_s": 0.62,
+      "end_s": 0.66
+    },
+    {
+      "label": "A",
+      "start_frame": 33,
+      "end_frame": 46,
+      "start_s": 0.66,
+      "end_s": 0.92
+    },
+    {
+      "label": "_",
+      "start_frame": 46,
+      "end_frame": 48,
+      "start_s": 0.92,
+      "end_s": 0.96
+    },
+    {
+      "label": "G",
+      "start_frame": 48,
+      "end_frame": 54,
+      "start_s": 0.96,
+      "end_s": 1.08
+    },
+    {
+      "label": "_",
+      "start_frame": 54,
+      "end_frame": 59,
+      "start_s": 1.08,
+      "end_s": 1.18
+    },
+    {
+      "label": "E",
+      "start_frame": 59,
+      "end_frame": 67,
+      "start_s": 1.18,
+      "end_s": 1.34
+    },
+    {
+      "label": "_",
+      "start_frame": 67,
+      "end_frame": 72,
+      "start_s": 1.34,
+      "end_s": 1.44
+    }
+  ],
+  "model_sha256": "156a86682d176e92ffaf50a16338db73a3cab10ab4386d49c17ce4188a462907"
+}

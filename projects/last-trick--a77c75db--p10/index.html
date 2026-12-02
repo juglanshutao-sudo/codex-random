@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#183d35"><title>最后三墩 · 残局牌室</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="topbar"><div class="brand"><span class="emblem" aria-hidden="true">♠</span>残局牌室</div><button id="rules" class="quiet">玩法说明 <b>?</b></button></div></header>
+<main>
+<section class="intro"><div><div class="eyebrow"><i></i> DOUBLE DUMMY BRIDGE</div><h1>最后三墩<span>。</span></h1><p>四手明牌。你执南北，东西方以最佳路线防守。</p></div><label class="picker" for="puzzles">选择残局<select id="puzzles"></select></label></section>
+<div class="layout">
+<section class="arena" aria-label="牌桌"><div class="arenahead"><div class="plate"><span id="number"></span><span id="strain"></span></div><span class="gamecount"><span id="goal"></span><strong id="counter"></strong></span></div><div id="table"></div><div class="tablefoot"><span class="live" id="status" aria-live="polite"></span><button id="hint" class="hint"></button></div><div id="hintbox" hidden></div></section>
+<aside class="sheet"><div class="folio"><span>竞赛记分单</span><span>♠ ♥ ♦ ♣</span></div><h2 id="title"></h2><div class="score"><div><small>南北已获</small><strong id="score"></strong></div><div><small>目标墩数</small><strong id="target"></strong></div></div>
+<div class="subhead"><h3>逐墩记录</h3><span>南北视角</span></div><div id="ledger"></div><div class="actions"><button id="review"></button><button id="restart">重新开局</button></div></aside>
+</div>
+<section class="reviewpanel" id="replaybox" hidden><div class="reviewhead"><h2>逐着复盘</h2><button id="mistake" hidden>定位首次失墩</button></div><div class="transport"><button id="prev">← 上一着</button><input id="cursor" type="range" min="0" value="0" aria-label="复盘进度"><button id="next">下一着 →</button></div><p id="analysis"></p><div id="branchbar"><button id="branch">从此处重打</button><button id="resume">返回实战</button></div></section>
+<footer><span>牌谱保存在此浏览器</span><div><button id="export">导出牌谱 ↓</button><button id="import">导入牌谱 ↑</button><input hidden id="file" type="file" accept=".json,application/json"></div></footer><div id="notice" role="status"></div></main>
+<dialog id="help"><h2>玩法说明</h2><p>在最后三墩里，你为南北两手选牌。达到记分单上的目标即获胜。四家的牌全部公开。</p><p>每墩由首引者出一张，随后按北、东、南、西的顺序轮流出牌。有首引花色必须跟，缺门可垫牌或用将牌将吃。有将牌时最大将牌赢，否则首引花色最大者赢。赢家首引下一墩。</p><p>提示列出每张合法牌面对最佳防守时南北最终能赢的总墩数。复盘可停在南北将出牌的位置，改走另一条路线。</p><form method="dialog"><button autofocus>回到牌桌</button></form></dialog>
+<script type="module" src="app.mjs"></script></body></html>

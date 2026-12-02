@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "title": "日蚀印刷",
+  "subject": "blank",
+  "angles": [
+    9,
+    54,
+    83,
+    145,
+    174,
+    32,
+    113
+  ],
+  "states": [
+    {
+      "name": "光环",
+      "tools": [
+        {
+          "image": "transit-mask.png",
+          "pressure": 0.94
+        }
+      ]
+    },
+    {
+      "name": "覆版",
+      "tools": [
+        {
+          "path": [
+            [
+              0.632,
+              0.392
+            ],
+            [
+              0.639,
+              0.41
+            ],
+            [
+              0.644,
+              0.427
+            ]
+          ],
+          "radius": 0.0025,
+          "feather": 0.0015,
+          "pressure": 0.86
+        }
+      ]
+    }
+  ],
+  "font": "fonts/ProofSubset.otf",
+  "font_license": "fonts/OFL.txt"
+}

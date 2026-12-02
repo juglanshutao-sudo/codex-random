@@ -1,0 +1,42 @@
+{
+  "action": "add",
+  "previous_label": null,
+  "id": "user-752adc50ed47c8001c65",
+  "label": "ceramic",
+  "group": "demo-synth",
+  "before_model": "ba5079fe82e8b837",
+  "after_model": "2126bb2990ee17bd",
+  "known_events": 2049,
+  "training_replay": {
+    "decision": "ceramic",
+    "candidate": "ceramic",
+    "votes": {
+      "carpet": 0.00531,
+      "ceramic": 0.9903,
+      "metal": 0.00304,
+      "wood": 0.00134
+    },
+    "margin": 0.98499,
+    "reasons": [],
+    "examples": [
+      {
+        "id": "user-752adc50ed47c8001c65",
+        "label": "ceramic",
+        "seconds": 0.084,
+        "distance": 0.0
+      },
+      {
+        "id": "2015-10-02-11-46-40-541@1",
+        "label": "carpet",
+        "seconds": 1.77174,
+        "distance": 3.01665
+      },
+      {
+        "id": "2015-09-12-04-15-35-995@57",
+        "label": "carpet",
+        "seconds": 36.409042,
+        "distance": 3.10323
+      }
+    ]
+  }
+}

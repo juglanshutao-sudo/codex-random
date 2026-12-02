@@ -189,5 +189,12 @@ def replay_sheet(record, score, stops=(0,25,50,75,100)):
         x=32+230*i
         out.extend([placed(engraving(r,SCORES[score],False),x,75,1.40),
                     text(x,354,f'{stop:3}%   /   {n:,}',14)])
-    out.append(text(32,388,"Recorded attachments shown, in arrival order",12))
+    n = len(record["events"])
+    target = record["target"]
+    status = record["status"].upper()
+    summary = f"{status}   {n:,}/{target:,} deposits"
+    if status == "PARTIAL":
+        summary += "   ·   launch budget exhausted"
+    out.extend([text(32,388,"Share of the recorded attachments",14),
+                text(w-32,388,summary,14,anchor="end")])
     return svg(w,h,"Growth replay",''.join(out))

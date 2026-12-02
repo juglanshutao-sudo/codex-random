@@ -1,0 +1,12 @@
+optional loop
+choose first-repeat ['choose']
+choose simple exit paths ['choose', 'done']
+poll first-repeat ['poll']
+poll simple exit paths ['done', 'poll']
+done first-repeat ['done']
+done simple exit paths ['done']
+closed ring
+a first-repeat ['a', 'b']
+a simple exit paths None
+b first-repeat ['a', 'b']
+b simple exit paths None

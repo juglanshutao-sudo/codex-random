@@ -1,0 +1,211 @@
+{
+  "preset": [
+    0,
+    0,
+    "Reed crossing"
+  ],
+  "note_on_cells": 16256,
+  "cells_by_path_count": {
+    "0": 13577,
+    "1": 2364,
+    "2": 315
+  },
+  "regions": [
+    {
+      "preset_bag": 1,
+      "instrument_id": 0,
+      "instrument": "Two reeds",
+      "instrument_bag": 1,
+      "sample_id": 0,
+      "sample": "Air reed",
+      "key": [
+        60,
+        84
+      ],
+      "velocity": [
+        10,
+        90
+      ]
+    },
+    {
+      "preset_bag": 1,
+      "instrument_id": 0,
+      "instrument": "Two reeds",
+      "instrument_bag": 2,
+      "sample_id": 1,
+      "sample": "Buzz reed",
+      "key": [
+        70,
+        88
+      ],
+      "velocity": [
+        70,
+        120
+      ]
+    }
+  ],
+  "coverage_exceptions": [
+    {
+      "key": [
+        0,
+        127
+      ],
+      "velocity": [
+        1,
+        9
+      ],
+      "paths": 0
+    },
+    {
+      "key": [
+        85,
+        127
+      ],
+      "velocity": [
+        10,
+        69
+      ],
+      "paths": 0
+    },
+    {
+      "key": [
+        0,
+        59
+      ],
+      "velocity": [
+        10,
+        90
+      ],
+      "paths": 0
+    },
+    {
+      "key": [
+        70,
+        84
+      ],
+      "velocity": [
+        70,
+        90
+      ],
+      "paths": 2
+    },
+    {
+      "key": [
+        0,
+        69
+      ],
+      "velocity": [
+        91,
+        120
+      ],
+      "paths": 0
+    },
+    {
+      "key": [
+        89,
+        127
+      ],
+      "velocity": [
+        70,
+        120
+      ],
+      "paths": 0
+    },
+    {
+      "key": [
+        0,
+        127
+      ],
+      "velocity": [
+        121,
+        127
+      ],
+      "paths": 0
+    }
+  ],
+  "ladder": {
+    "key": 72,
+    "bands": [
+      {
+        "velocity": [
+          1,
+          9
+        ],
+        "region_ids": []
+      },
+      {
+        "velocity": [
+          10,
+          69
+        ],
+        "region_ids": [
+          0
+        ]
+      },
+      {
+        "velocity": [
+          70,
+          90
+        ],
+        "region_ids": [
+          0,
+          1
+        ]
+      },
+      {
+        "velocity": [
+          91,
+          120
+        ],
+        "region_ids": [
+          1
+        ]
+      },
+      {
+        "velocity": [
+          121,
+          127
+        ],
+        "region_ids": []
+      }
+    ]
+  },
+  "probe": {
+    "key": 72,
+    "velocity": 80,
+    "paths": [
+      {
+        "preset_bag": 1,
+        "instrument_id": 0,
+        "instrument": "Two reeds",
+        "instrument_bag": 1,
+        "sample_id": 0,
+        "sample": "Air reed",
+        "key": [
+          60,
+          84
+        ],
+        "velocity": [
+          10,
+          90
+        ]
+      },
+      {
+        "preset_bag": 1,
+        "instrument_id": 0,
+        "instrument": "Two reeds",
+        "instrument_bag": 2,
+        "sample_id": 1,
+        "sample": "Buzz reed",
+        "key": [
+          70,
+          88
+        ],
+        "velocity": [
+          70,
+          120
+        ]
+      }
+    ]
+  }
+}

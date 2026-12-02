@@ -1,0 +1,61 @@
+{
+  "adapter": "publish-first",
+  "geometry": {
+    "sectors": 2,
+    "slots": 3,
+    "retain": 2,
+    "unit": 4
+  },
+  "events": 8,
+  "rows": 748,
+  "violations": 216,
+  "by_operation": {
+    "begin": 8,
+    "header-body": 64,
+    "publish": 16,
+    "append-body": 256,
+    "append-commit": 32,
+    "ack": 8,
+    "copy-body": 96,
+    "copy-commit": 12,
+    "erase": 256
+  },
+  "violations_by_operation": {
+    "publish": 3,
+    "copy-body": 96,
+    "copy-commit": 12,
+    "append-body": 96,
+    "append-commit": 9
+  },
+  "first_failure": {
+    "append": 4,
+    "cut": 20,
+    "operation": "publish",
+    "address": 144,
+    "prefix_bytes": 4,
+    "call_bytes": 4,
+    "acknowledged": 3,
+    "before": [
+      [
+        2,
+        "preheat 80C"
+      ],
+      [
+        3,
+        "sample A in"
+      ]
+    ],
+    "after": [
+      [
+        3,
+        "sample A in"
+      ],
+      [
+        4,
+        "hold 12m"
+      ]
+    ],
+    "observed": [],
+    "ok": false
+  }
+}

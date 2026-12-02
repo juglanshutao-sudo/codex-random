@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-af1d1e5384",
+  "project_id": "20261201-af1d1e5384-P04",
+  "title": "Interface Ledger",
+  "category": "F",
+  "core_mechanism": "将开型 Gauss 求积面板按估计界面分割，比较均匀与局部细分，并逐步偏移报告位置以测量误差变化。",
+  "purpose": "在相同函数调用预算下衡量先验材料界面位置对积分精度的影响。",
+  "inputs_outputs": "analytic profiles, interface error, call budgets → measured error and cost",
+  "owner_task": "/root/p04",
+  "project_path": "interface-ledger--af1d--p04",
+  "status": "已通过独立复验",
+  "version": "V3",
+  "research": true,
+  "evidence_commit": "f97f40de8c05a73b9cde8e08995e8050300a6657",
+  "demo": "evidence/summary.json",
+  "run": "python3 -B ledger.py case --center 0.371 --power 0.5 --budget 140 --offset 0.0009765625 --trace",
+  "review": "../_lab/batches/20261201-af1d1e5384/reviews/P04-final.md",
+  "summary": "78 个合成剖面提供解析积分；每种方法固定调用次数，偏移扫查显示界面位置给错时会损失多少收益。",
+  "keywords": [
+    "数值求积",
+    "高斯求积",
+    "材料界面",
+    "分段积分",
+    "敏感性分析",
+    "自适应细分"
+  ],
+  "reviewers": [
+    "/root/research_theory",
+    "/root/research_method",
+    "/root/research_reproduce",
+    "/root/p12"
+  ]
+}

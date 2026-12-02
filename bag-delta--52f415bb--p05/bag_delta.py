@@ -80,6 +80,27 @@ def read_manifest(path, algo, is_tag, encoding, errors):
     return entries
 
 
+def read_fetch(path, encoding, errors):
+    """Read local materialization requirements without contacting a URI."""
+    entries = {}
+    with path.open(encoding=encoding) as stream:
+        for lineno, line in enumerate(stream, 1):
+            try:
+                match = re.fullmatch(r"([^ \t]+)[ \t]+(-|[0-9]+)[ \t]+(.+)", line.rstrip("\n"))
+                if not match or not re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", match[1]):
+                    raise ValueError("expected absolute URI, byte length or -, and payload path")
+                name = decode_path(match[3], False)
+                limit = None if match[2] == "-" else int(match[2])
+                if name in entries and entries[name] is not None:
+                    if limit is not None and entries[name] != limit:
+                        raise ValueError(f"conflicting lengths for {name!r}")
+                else:
+                    entries[name] = limit
+            except ValueError as error:
+                errors.append(f"fetch.txt:{lineno}: {error}")
+    return entries
+
+
 def hash_file(path, algorithms):
     hashes = {algo: hashlib.new(algo) for algo in algorithms}
     with path.open("rb") as stream:
@@ -94,7 +115,7 @@ def hash_file(path, algorithms):
     return {a: h.hexdigest() for a, h in hashes.items()}, before.st_size
 
 
-def inspect(root):
+def inspect(root, sizes=None):
     errors = []
     claims = defaultdict(dict)
     payload = {}
@@ -109,6 +130,9 @@ def inspect(root):
         if not primary:
             errors.append("missing payload manifest")
         payload_paths = {p for p in files if p.startswith("data/")}
+        fetch = read_fetch(root / "fetch.txt", encoding, errors) if "fetch.txt" in files else {}
+        for missing in sorted(fetch.keys() - payload_paths):
+            errors.append(f"fetch.txt: missing local payload {missing!r}")
         for name in manifests:
             match = MANIFEST.fullmatch(name)
             if not match or match[2] not in ALGOS:
@@ -119,7 +143,7 @@ def inspect(root):
             if not is_tag:
                 algorithms.add(algo)
             entries = read_manifest(root / name, algo, is_tag, encoding, errors)
-            required = primary if is_tag else payload_paths
+            required = primary if is_tag else payload_paths | fetch.keys()
             for p in sorted(required - entries.keys()):
                 errors.append(f"{name}: unlisted {p!r}")
             for p, digest in entries.items():
@@ -134,7 +158,11 @@ def inspect(root):
                     errors.append(f"{source}: checksum mismatch {p!r}; expected {expected}, got {digests[algo]}")
             if p.startswith("data/"):
                 payload[p] = digests["sha256"]
+                if sizes is not None:
+                    sizes[digests["sha256"]] = length
                 size += length
+                if fetch.get(p) is not None and fetch[p] != length:
+                    errors.append(f"fetch.txt: declared {fetch[p]} bytes for {p!r}, found {length}")
             else:
                 tags[p] = digests["sha256"]
     except (OSError, LookupError, ValueError, TypeError) as error:
@@ -175,13 +203,26 @@ def content_delta(old, new):
 
 
 def compare(old_root, new_root):
-    left, old, old_tags = inspect(old_root)
-    right, new, new_tags = inspect(new_root)
+    sizes = {}
+    left, old, old_tags = inspect(old_root, sizes)
+    right, new, new_tags = inspect(new_root, sizes)
     report = dict(schema="bag-delta/1", before=left, after=right, comparison=None)
     if not (left["checks_passed"] and right["checks_passed"]):
         return report, 2
     paths = path_delta(old, new)
-    report["comparison"] = dict(payload_paths=paths, content_groups=content_delta(old, new),
+    groups = content_delta(old, new)
+    volume = dict(copy_bytes_gained=0, copy_bytes_lost=0, new_distinct_bytes=0, retired_distinct_bytes=0)
+    for group in groups:
+        size = sizes[group["sha256"]]
+        group["bytes_per_copy"] = size
+        change = group["copy_count_change"] * size
+        volume["copy_bytes_gained"] += max(0, change)
+        volume["copy_bytes_lost"] += max(0, -change)
+        if not group["before"]:
+            volume["new_distinct_bytes"] += size
+        elif not group["after"]:
+            volume["retired_distinct_bytes"] += size
+    report["comparison"] = dict(payload_paths=paths, content_groups=groups, content_volume_bytes=volume,
                                 tag_paths=path_delta(old_tags, new_tags))
     return report, int(old != new)
 
@@ -200,6 +241,8 @@ def brief(report):
         for label in ("added", "removed", "changed"):
             for item in delta[label]:
                 print(f"  {label} {json.dumps(item if isinstance(item, str) else item['path'], ensure_ascii=False)}")
+    volume = comp["content_volume_bytes"]
+    print("content_volume_bytes: " + " ".join(f"{key}={value}" for key, value in volume.items()))
     for group in comp["content_groups"]:
         print(f"{group['kind']} {group['sha256'][:12]} "
               f"{json.dumps(group['before'], ensure_ascii=False)} -> {json.dumps(group['after'], ensure_ascii=False)}")

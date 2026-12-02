@@ -1,0 +1,1141 @@
+{
+  "study": "fixed-pip-central-budgets/1",
+  "threshold": "1/9",
+  "minimum_required_repeat_cases": 6,
+  "cases_per_mode": 9,
+  "passing_repeat_cases": 9,
+  "passing_distinct_cases": 1,
+  "hypothesis_supported_on_grid": true,
+  "records": [
+    {
+      "schema": "pip-cycle-atlas/1",
+      "parameters": {
+        "sides": 4,
+        "cap": 6,
+        "total": 14,
+        "distinct": false
+      },
+      "feasible_dice": 12,
+      "candidate_triples": 220,
+      "strict_cycles": 11,
+      "cycle_histogram": {
+        "2": 6,
+        "1": 5
+      },
+      "best": {
+        "margin": 2,
+        "normalized": "1/8",
+        "dice": [
+          [
+            1,
+            1,
+            6,
+            6
+          ],
+          [
+            1,
+            4,
+            4,
+            5
+          ],
+          [
+            2,
+            3,
+            3,
+            6
+          ]
+        ],
+        "edges": [
+          {
+            "wins": 8,
+            "ties": 2,
+            "losses": 6,
+            "margin": 2
+          },
+          {
+            "wins": 9,
+            "ties": 0,
+            "losses": 7,
+            "margin": 2
+          },
+          {
+            "wins": 8,
+            "ties": 2,
+            "losses": 6,
+            "margin": 2
+          }
+        ],
+        "optimal_cycles": 6
+      },
+      "mirror_control": {
+        "dice": 6,
+        "pairs": 15,
+        "unequal_pairs": 0
+      }
+    },
+    {
+      "schema": "pip-cycle-atlas/1",
+      "parameters": {
+        "sides": 4,
+        "cap": 6,
+        "total": 14,
+        "distinct": true
+      },
+      "feasible_dice": 3,
+      "candidate_triples": 1,
+      "strict_cycles": 0,
+      "cycle_histogram": {},
+      "best": null,
+      "mirror_control": {
+        "dice": 3,
+        "pairs": 3,
+        "unequal_pairs": 0
+      },
+      "no_cycle_certificate": {
+        "strict_threshold": 1,
+        "triangles_at_or_above_threshold": 0,
+        "examined_pairs": 3
+      },
+      "complement": {
+        "status": "verified",
+        "sides": 2,
+        "sum": 7,
+        "feasible_dice": 3,
+        "corresponding_pairs": 3,
+        "edge_mismatches": 0,
+        "cycle_histogram": {},
+        "normalized_margin_multiplier": "4"
+      }
+    },
+    {
+      "schema": "pip-cycle-atlas/1",
+      "parameters": {
+        "sides": 4,
+        "cap": 8,
+        "total": 18,
+        "distinct": false
+      },
+      "feasible_dice": 24,
+      "candidate_triples": 2024,
+      "strict_cycles": 146,
+      "cycle_histogram": {
+        "2": 33,
+        "1": 113
+      },
+      "best": {
+        "margin": 2,
+        "normalized": "1/8",
+        "dice": [
+          [
+            1,
+            1,
+            8,
+            8
+          ],
+          [
+            1,
+            5,
+            5,
+            7
+          ],
+          [
+            2,
+            4,
+            4,
+            8
+          ]
+        ],
+        "edges": [
+          {
+            "wins": 8,
+            "ties": 2,
+            "losses": 6,
+            "margin": 2
+          },
+          {
+            "wins": 9,
+            "ties": 0,
+            "losses": 7,
+            "margin": 2
+          },
+          {
+            "wins": 8,
+            "ties": 2,
+            "losses": 6,
+            "margin": 2
+          }
+        ],
+        "optimal_cycles": 33
+      },
+      "mirror_control": {
+        "dice": 10,
+        "pairs": 45,
+        "unequal_pairs": 0
+      }
+    },
+    {
+      "schema": "pip-cycle-atlas/1",
+      "parameters": {
+        "sides": 4,
+        "cap": 8,
+        "total": 18,
+        "distinct": true
+      },
+      "feasible_dice": 8,
+      "candidate_triples": 56,
+      "strict_cycles": 0,
+      "cycle_histogram": {},
+      "best": null,
+      "mirror_control": {
+        "dice": 6,
+        "pairs": 15,
+        "unequal_pairs": 0
+      },
+      "no_cycle_certificate": {
+        "strict_threshold": 1,
+        "triangles_at_or_above_threshold": 0,
+        "examined_pairs": 28
+      },
+      "complement": {
+        "status": "verified",
+        "sides": 4,
+        "sum": 18,
+        "feasible_dice": 8,
+        "corresponding_pairs": 28,
+        "edge_mismatches": 0,
+        "cycle_histogram": {},
+        "normalized_margin_multiplier": "1"
+      }
+    },
+    {
+      "schema": "pip-cycle-atlas/1",
+      "parameters": {
+        "sides": 4,
+        "cap": 10,
+        "total": 22,
+        "distinct": false
+      },
+      "feasible_dice": 43,
+      "candidate_triples": 12341,
+      "strict_cycles": 931,
+      "cycle_histogram": {
+        "2": 195,
+        "1": 736
+      },
+      "best": {
+        "margin": 2,
+        "normalized": "1/8",
+        "dice": [
+          [
+            1,
+            1,
+            10,
+            10
+          ],
+          [
+            1,
+            5,
+            7,
+            9
+          ],
+          [
+            4,
+            4,
+            4,
+            10
+          ]
+        ],
+        "edges": [
+          {
+            "wins": 8,
+            "ties": 2,
+            "losses": 6,
+            "margin": 2
+          },
+          {
+            "wins": 9,
+            "ties": 0,
+            "losses": 7,
+            "margin": 2
+          },
+          {
+            "wins": 8,
+            "ties": 2,
+            "losses": 6,
+            "margin": 2
+          }
+        ],
+        "optimal_cycles": 195
+      },
+      "mirror_control": {
+        "dice": 15,
+        "pairs": 105,
+        "unequal_pairs": 0
+      }
+    },
+    {
+      "schema": "pip-cycle-atlas/1",
+      "parameters": {
+        "sides": 4,
+        "cap": 10,
+        "total": 22,
+        "distinct": true
+      },
+      "feasible_dice": 18,
+      "candidate_triples": 816,
+      "strict_cycles": 46,
+      "cycle_histogram": {
+        "2": 3,
+        "1": 43
+      },
+      "best": {
+        "margin": 2,
+        "normalized": "1/8",
+        "dice": [
+          [
+            1,
+            2,
+            9,
+            10
+          ],
+          [
+            1,
+            6,
+            7,
+            8
+          ],
+          [
+            3,
+            4,
+            5,
+            10
+          ]
+        ],
+        "edges": [
+          {
+            "wins": 9,
+            "ties": 1,
+            "losses": 6,
+            "margin": 3
+          },
+          {
+            "wins": 9,
+            "ties": 0,
+            "losses": 7,
+            "margin": 2
+          },
+          {
+            "wins": 9,
+            "ties": 1,
+            "losses": 6,
+            "margin": 3
+          }
+        ],
+        "optimal_cycles": 3
+      },
+      "mirror_control": {
+        "dice": 10,
+        "pairs": 45,
+        "unequal_pairs": 0
+      },
+      "complement": {
+        "status": "verified",
+        "sides": 6,
+        "sum": 33,
+        "feasible_dice": 18,
+        "corresponding_pairs": 153,
+        "edge_mismatches": 0,
+        "cycle_histogram": {
+          "2": 3,
+          "1": 43
+        },
+        "normalized_margin_multiplier": "4/9"
+      }
+    },
+    {
+      "schema": "pip-cycle-atlas/1",
+      "parameters": {
+        "sides": 5,
+        "cap": 6,
+        "total": 17,
+        "distinct": false
+      },
+      "feasible_dice": 20,
+      "candidate_triples": 1140,
+      "strict_cycles": 143,
+      "cycle_histogram": {
+        "5": 1,
+        "4": 1,
+        "3": 3,
+        "2": 17,
+        "1": 121
+      },
+      "best": {
+        "margin": 5,
+        "normalized": "1/5",
+        "dice": [
+          [
+            1,
+            1,
+            5,
+            5,
+            5
+          ],
+          [
+            3,
+            3,
+            3,
+            4,
+            4
+          ],
+          [
+            1,
+            2,
+            2,
+            6,
+            6
+          ]
+        ],
+        "edges": [
+          {
+            "wins": 15,
+            "ties": 0,
+            "losses": 10,
+            "margin": 5
+          },
+          {
+            "wins": 15,
+            "ties": 0,
+            "losses": 10,
+            "margin": 5
+          },
+          {
+            "wins": 14,
+            "ties": 2,
+            "losses": 9,
+            "margin": 5
+          }
+        ],
+        "optimal_cycles": 1
+      },
+      "mirror_control": {
+        "dice": 0,
+        "pairs": 0,
+        "unequal_pairs": 0
+      }
+    },
+    {
+      "schema": "pip-cycle-atlas/1",
+      "parameters": {
+        "sides": 5,
+        "cap": 6,
+        "total": 17,
+        "distinct": true
+      },
+      "feasible_dice": 1,
+      "candidate_triples": 0,
+      "strict_cycles": 0,
+      "cycle_histogram": {},
+      "best": null,
+      "mirror_control": {
+        "dice": 0,
+        "pairs": 0,
+        "unequal_pairs": 0
+      },
+      "no_cycle_certificate": {
+        "strict_threshold": 1,
+        "triangles_at_or_above_threshold": 0,
+        "examined_pairs": 0
+      },
+      "complement": {
+        "status": "verified",
+        "sides": 1,
+        "sum": 4,
+        "feasible_dice": 1,
+        "corresponding_pairs": 0,
+        "edge_mismatches": 0,
+        "cycle_histogram": {},
+        "normalized_margin_multiplier": "25"
+      }
+    },
+    {
+      "schema": "pip-cycle-atlas/1",
+      "parameters": {
+        "sides": 5,
+        "cap": 8,
+        "total": 22,
+        "distinct": false
+      },
+      "feasible_dice": 49,
+      "candidate_triples": 18424,
+      "strict_cycles": 2452,
+      "cycle_histogram": {
+        "5": 7,
+        "4": 17,
+        "3": 72,
+        "2": 276,
+        "1": 2080
+      },
+      "best": {
+        "margin": 5,
+        "normalized": "1/5",
+        "dice": [
+          [
+            1,
+            1,
+            6,
+            6,
+            8
+          ],
+          [
+            3,
+            4,
+            5,
+            5,
+            5
+          ],
+          [
+            2,
+            2,
+            2,
+            8,
+            8
+          ]
+        ],
+        "edges": [
+          {
+            "wins": 15,
+            "ties": 0,
+            "losses": 10,
+            "margin": 5
+          },
+          {
+            "wins": 15,
+            "ties": 0,
+            "losses": 10,
+            "margin": 5
+          },
+          {
+            "wins": 14,
+            "ties": 2,
+            "losses": 9,
+            "margin": 5
+          }
+        ],
+        "optimal_cycles": 7
+      },
+      "mirror_control": {
+        "dice": 0,
+        "pairs": 0,
+        "unequal_pairs": 0
+      }
+    },
+    {
+      "schema": "pip-cycle-atlas/1",
+      "parameters": {
+        "sides": 5,
+        "cap": 8,
+        "total": 22,
+        "distinct": true
+      },
+      "feasible_dice": 6,
+      "candidate_triples": 20,
+      "strict_cycles": 1,
+      "cycle_histogram": {
+        "1": 1
+      },
+      "best": {
+        "margin": 1,
+        "normalized": "1/25",
+        "dice": [
+          [
+            1,
+            2,
+            4,
+            7,
+            8
+          ],
+          [
+            1,
+            3,
+            5,
+            6,
+            7
+          ],
+          [
+            2,
+            3,
+            4,
+            5,
+            8
+          ]
+        ],
+        "edges": [
+          {
+            "wins": 12,
+            "ties": 2,
+            "losses": 11,
+            "margin": 1
+          },
+          {
+            "wins": 12,
+            "ties": 2,
+            "losses": 11,
+            "margin": 1
+          },
+          {
+            "wins": 12,
+            "ties": 3,
+            "losses": 10,
+            "margin": 2
+          }
+        ],
+        "optimal_cycles": 1
+      },
+      "mirror_control": {
+        "dice": 0,
+        "pairs": 0,
+        "unequal_pairs": 0
+      },
+      "complement": {
+        "status": "verified",
+        "sides": 3,
+        "sum": 14,
+        "feasible_dice": 6,
+        "corresponding_pairs": 15,
+        "edge_mismatches": 0,
+        "cycle_histogram": {
+          "1": 1
+        },
+        "normalized_margin_multiplier": "25/9"
+      }
+    },
+    {
+      "schema": "pip-cycle-atlas/1",
+      "parameters": {
+        "sides": 5,
+        "cap": 10,
+        "total": 27,
+        "distinct": false
+      },
+      "feasible_dice": 102,
+      "candidate_triples": 171700,
+      "strict_cycles": 23167,
+      "cycle_histogram": {
+        "5": 81,
+        "4": 142,
+        "3": 704,
+        "2": 2535,
+        "1": 19705
+      },
+      "best": {
+        "margin": 5,
+        "normalized": "1/5",
+        "dice": [
+          [
+            1,
+            1,
+            7,
+            8,
+            10
+          ],
+          [
+            4,
+            5,
+            6,
+            6,
+            6
+          ],
+          [
+            2,
+            2,
+            3,
+            10,
+            10
+          ]
+        ],
+        "edges": [
+          {
+            "wins": 15,
+            "ties": 0,
+            "losses": 10,
+            "margin": 5
+          },
+          {
+            "wins": 15,
+            "ties": 0,
+            "losses": 10,
+            "margin": 5
+          },
+          {
+            "wins": 14,
+            "ties": 2,
+            "losses": 9,
+            "margin": 5
+          }
+        ],
+        "optimal_cycles": 81
+      },
+      "mirror_control": {
+        "dice": 0,
+        "pairs": 0,
+        "unequal_pairs": 0
+      }
+    },
+    {
+      "schema": "pip-cycle-atlas/1",
+      "parameters": {
+        "sides": 5,
+        "cap": 10,
+        "total": 27,
+        "distinct": true
+      },
+      "feasible_dice": 20,
+      "candidate_triples": 1140,
+      "strict_cycles": 31,
+      "cycle_histogram": {
+        "1": 31
+      },
+      "best": {
+        "margin": 1,
+        "normalized": "1/25",
+        "dice": [
+          [
+            1,
+            2,
+            5,
+            9,
+            10
+          ],
+          [
+            1,
+            2,
+            7,
+            8,
+            9
+          ],
+          [
+            1,
+            3,
+            6,
+            7,
+            10
+          ]
+        ],
+        "edges": [
+          {
+            "wins": 12,
+            "ties": 3,
+            "losses": 10,
+            "margin": 2
+          },
+          {
+            "wins": 12,
+            "ties": 2,
+            "losses": 11,
+            "margin": 1
+          },
+          {
+            "wins": 12,
+            "ties": 2,
+            "losses": 11,
+            "margin": 1
+          }
+        ],
+        "optimal_cycles": 31
+      },
+      "mirror_control": {
+        "dice": 0,
+        "pairs": 0,
+        "unequal_pairs": 0
+      },
+      "complement": {
+        "status": "verified",
+        "sides": 5,
+        "sum": 28,
+        "feasible_dice": 20,
+        "corresponding_pairs": 190,
+        "edge_mismatches": 0,
+        "cycle_histogram": {
+          "1": 31
+        },
+        "normalized_margin_multiplier": "1"
+      }
+    },
+    {
+      "schema": "pip-cycle-atlas/1",
+      "parameters": {
+        "sides": 6,
+        "cap": 6,
+        "total": 21,
+        "distinct": false
+      },
+      "feasible_dice": 32,
+      "candidate_triples": 4960,
+      "strict_cycles": 577,
+      "cycle_histogram": {
+        "6": 1,
+        "5": 1,
+        "4": 12,
+        "3": 92,
+        "2": 133,
+        "1": 338
+      },
+      "best": {
+        "margin": 6,
+        "normalized": "1/6",
+        "dice": [
+          [
+            1,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          [
+            3,
+            3,
+            3,
+            3,
+            3,
+            6
+          ],
+          [
+            2,
+            2,
+            2,
+            5,
+            5,
+            5
+          ]
+        ],
+        "edges": [
+          {
+            "wins": 25,
+            "ties": 0,
+            "losses": 11,
+            "margin": 14
+          },
+          {
+            "wins": 21,
+            "ties": 0,
+            "losses": 15,
+            "margin": 6
+          },
+          {
+            "wins": 21,
+            "ties": 0,
+            "losses": 15,
+            "margin": 6
+          }
+        ],
+        "optimal_cycles": 1
+      },
+      "mirror_control": {
+        "dice": 10,
+        "pairs": 45,
+        "unequal_pairs": 0
+      }
+    },
+    {
+      "schema": "pip-cycle-atlas/1",
+      "parameters": {
+        "sides": 6,
+        "cap": 6,
+        "total": 21,
+        "distinct": true
+      },
+      "feasible_dice": 1,
+      "candidate_triples": 0,
+      "strict_cycles": 0,
+      "cycle_histogram": {},
+      "best": null,
+      "mirror_control": {
+        "dice": 1,
+        "pairs": 0,
+        "unequal_pairs": 0
+      },
+      "no_cycle_certificate": {
+        "strict_threshold": 1,
+        "triangles_at_or_above_threshold": 0,
+        "examined_pairs": 0
+      },
+      "complement": {
+        "status": "outside-domain",
+        "reason": "requires 0 < sides < cap"
+      }
+    },
+    {
+      "schema": "pip-cycle-atlas/1",
+      "parameters": {
+        "sides": 6,
+        "cap": 8,
+        "total": 27,
+        "distinct": false
+      },
+      "feasible_dice": 94,
+      "candidate_triples": 134044,
+      "strict_cycles": 16842,
+      "cycle_histogram": {
+        "6": 13,
+        "5": 42,
+        "4": 426,
+        "3": 1598,
+        "2": 3900,
+        "1": 10863
+      },
+      "best": {
+        "margin": 6,
+        "normalized": "1/6",
+        "dice": [
+          [
+            1,
+            1,
+            4,
+            7,
+            7,
+            7
+          ],
+          [
+            3,
+            3,
+            3,
+            6,
+            6,
+            6
+          ],
+          [
+            2,
+            2,
+            2,
+            5,
+            8,
+            8
+          ]
+        ],
+        "edges": [
+          {
+            "wins": 21,
+            "ties": 0,
+            "losses": 15,
+            "margin": 6
+          },
+          {
+            "wins": 21,
+            "ties": 0,
+            "losses": 15,
+            "margin": 6
+          },
+          {
+            "wins": 21,
+            "ties": 0,
+            "losses": 15,
+            "margin": 6
+          }
+        ],
+        "optimal_cycles": 13
+      },
+      "mirror_control": {
+        "dice": 20,
+        "pairs": 190,
+        "unequal_pairs": 0
+      }
+    },
+    {
+      "schema": "pip-cycle-atlas/1",
+      "parameters": {
+        "sides": 6,
+        "cap": 8,
+        "total": 27,
+        "distinct": true
+      },
+      "feasible_dice": 4,
+      "candidate_triples": 4,
+      "strict_cycles": 0,
+      "cycle_histogram": {},
+      "best": null,
+      "mirror_control": {
+        "dice": 4,
+        "pairs": 6,
+        "unequal_pairs": 0
+      },
+      "no_cycle_certificate": {
+        "strict_threshold": 1,
+        "triangles_at_or_above_threshold": 0,
+        "examined_pairs": 6
+      },
+      "complement": {
+        "status": "verified",
+        "sides": 2,
+        "sum": 9,
+        "feasible_dice": 4,
+        "corresponding_pairs": 6,
+        "edge_mismatches": 0,
+        "cycle_histogram": {},
+        "normalized_margin_multiplier": "9"
+      }
+    },
+    {
+      "schema": "pip-cycle-atlas/1",
+      "parameters": {
+        "sides": 6,
+        "cap": 10,
+        "total": 33,
+        "distinct": false
+      },
+      "feasible_dice": 227,
+      "candidate_triples": 1923825,
+      "strict_cycles": 254371,
+      "cycle_histogram": {
+        "6": 133,
+        "5": 544,
+        "4": 6601,
+        "3": 18310,
+        "2": 61026,
+        "1": 167757
+      },
+      "best": {
+        "margin": 6,
+        "normalized": "1/6",
+        "dice": [
+          [
+            1,
+            1,
+            4,
+            9,
+            9,
+            9
+          ],
+          [
+            3,
+            3,
+            3,
+            8,
+            8,
+            8
+          ],
+          [
+            2,
+            2,
+            2,
+            7,
+            10,
+            10
+          ]
+        ],
+        "edges": [
+          {
+            "wins": 21,
+            "ties": 0,
+            "losses": 15,
+            "margin": 6
+          },
+          {
+            "wins": 21,
+            "ties": 0,
+            "losses": 15,
+            "margin": 6
+          },
+          {
+            "wins": 21,
+            "ties": 0,
+            "losses": 15,
+            "margin": 6
+          }
+        ],
+        "optimal_cycles": 133
+      },
+      "mirror_control": {
+        "dice": 35,
+        "pairs": 595,
+        "unequal_pairs": 0
+      }
+    },
+    {
+      "schema": "pip-cycle-atlas/1",
+      "parameters": {
+        "sides": 6,
+        "cap": 10,
+        "total": 33,
+        "distinct": true
+      },
+      "feasible_dice": 18,
+      "candidate_triples": 816,
+      "strict_cycles": 46,
+      "cycle_histogram": {
+        "2": 3,
+        "1": 43
+      },
+      "best": {
+        "margin": 2,
+        "normalized": "1/18",
+        "dice": [
+          [
+            1,
+            2,
+            6,
+            7,
+            8,
+            9
+          ],
+          [
+            1,
+            4,
+            5,
+            6,
+            7,
+            10
+          ],
+          [
+            2,
+            3,
+            4,
+            5,
+            9,
+            10
+          ]
+        ],
+        "edges": [
+          {
+            "wins": 18,
+            "ties": 3,
+            "losses": 15,
+            "margin": 3
+          },
+          {
+            "wins": 18,
+            "ties": 3,
+            "losses": 15,
+            "margin": 3
+          },
+          {
+            "wins": 18,
+            "ties": 2,
+            "losses": 16,
+            "margin": 2
+          }
+        ],
+        "optimal_cycles": 3
+      },
+      "mirror_control": {
+        "dice": 10,
+        "pairs": 45,
+        "unequal_pairs": 0
+      },
+      "complement": {
+        "status": "verified",
+        "sides": 4,
+        "sum": 22,
+        "feasible_dice": 18,
+        "corresponding_pairs": 153,
+        "edge_mismatches": 0,
+        "cycle_histogram": {
+          "2": 3,
+          "1": 43
+        },
+        "normalized_margin_multiplier": "9/4"
+      }
+    }
+  ]
+}

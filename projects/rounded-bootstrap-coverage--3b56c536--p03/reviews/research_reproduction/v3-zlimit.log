@@ -1,0 +1,20 @@
+Wrote /tmp/reproduction-v3-2zo2DNKD/zlimit (config.json, summary.csv, trials.csv.gz)
+Traceback (most recent call last):
+  File "/tmp/reproduction-v3-2zo2DNKD/projects/rounded-bootstrap-coverage--3b56c536--p03/population.py", line 65, in <module>
+    writer.writerows(rows(settings))
+  File "/tmp/reproduction-v3-2zo2DNKD/projects/rounded-bootstrap-coverage--3b56c536--p03/population.py", line 53, in rows
+    format(coverage(n, grid, loc, sigma, method, target), ".15g")]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/reproduction-v3-2zo2DNKD/projects/rounded-bootstrap-coverage--3b56c536--p03/population.py", line 35, in coverage
+    left_p = recorded_probability(target + pad, True, grid, location, scale)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/reproduction-v3-2zo2DNKD/projects/rounded-bootstrap-coverage--3b56c536--p03/population.py", line 22, in recorded_probability
+    return normal_cdf(grid.center(last) + grid.width/2, location, scale)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/reproduction-v3-2zo2DNKD/projects/rounded-bootstrap-coverage--3b56c536--p03/population.py", line 13, in normal_cdf
+    z = float((x - location) / scale)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/numbers.py", line 316, in __float__
+    return int(self.numerator) / int(self.denominator)
+           ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+OverflowError: integer division result too large for a float

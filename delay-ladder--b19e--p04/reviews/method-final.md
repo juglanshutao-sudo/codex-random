@@ -1,0 +1,13 @@
+# Final independent method review
+
+Reviewer `/root/methods` reviewed `1524b6acb868e6d32a06f8474fafa12e473507dc` on 2026-12-01 from its Git archive. Owner `/root/p04`. I had no implementation role.
+
+**Verdict — pass.** M1 is closed. The custom CLI's conditional phase-chain calculation resolves the former grossly nonphysical response. Independent physical-node checks support the original study and the two-moment extension.
+
+**Original regression.** I reran the public CLI from the V1 review with `components(17,169.49821894442,0)`, captured its CSV and checked all 129 samples. Its first two positive-time voltages are now 3.98105e−20 V and 3.14640e−15 V. The peak was below 1 V and every sample increased. `OPENBLAS_NUM_THREADS=1 python3 -B check_custom.py` reproduced the archived four-case V2 JSON exactly. For the original 17-stage circuit the maximum full-trace discrepancy against the independently stamped physical ODE was 7.11e−15 V.
+
+**Independent stress test.** I exercised a different ill-conditioned 16-stage circuit, taper 157.4046452383868, through the public `case --trace` route. V1 had exported −3 V at E/32. On this revision `evaluation=phase_chain`, all 129 samples lay between zero and 0.999999999999576 V and the smallest positive step was 4.99e−19 V. I independently stamped the augmented nodal ODE at 55 decimal digits and used a direct matrix exponential at the three reported threshold times. The largest terminal-voltage residual was 1.55e−15 V.
+
+**New estimator and inference.** I independently assembled the physical deficit operator A (positive decay convention) from each circuit's resistors and capacitors. Solving A u=1 and A v=u gives terminal mean uₙ and second raw moment 2vₙ. For all 54 circuits the resulting normalized variance 2vₙ/uₙ²−1 agreed with the new component estimator to 5.56e−16 relative error. Both approaches use physical components, and these dense linear solves provide a distinct check on the prefix/suffix expression. The Gamma median improves on ln(2)E in 27/36 registered rows, with nine single-stage ties, and in all 18 supplementary rows. The README appropriately describes it as a moment approximation.
+
+**Commands and checks.** `python3 -B -m unittest -v` passed all six tests. `python3 -B ladder.py study --out ../p04study` reproduced all seven original output files. `python3 -B ladder.py compare --out ../p04v3` reproduced both CSVs and the V3 summary byte for byte. Direct 35-digit physical simulation of the 108 registered threshold times again gave a maximum residual of 5.34e−12 V. I found no unresolved method or implementation issue on this revision.

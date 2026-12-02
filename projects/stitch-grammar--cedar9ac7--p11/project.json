@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-cedar9ac7-P11",
+  "batch_id": "20261201-cedar9ac7",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "project_path": "projects/stitch-grammar--cedar9ac7--p11",
+  "purpose": "为手织者编辑并核算针数变化的花样",
+  "main_user_action": "为手织者编辑并核算针数变化的花样",
+  "core_mechanism": "解析行级针法与重复，双向推进活针占用，逐针记录祖先与成圈",
+  "category": "D",
+  "title": "Stitch Grammar · 棒针织谱校核器",
+  "inputs_outputs": "针法文本→排版织谱、活针与错误定位",
+  "status": "已通过研发与独立审查",
+  "version": "V3",
+  "research": false,
+  "run": "python stitch.py check examples/alder.knit",
+  "demo": "examples/alder.svg",
+  "review": "reviews/p12.md",
+  "reviews": [
+    "reviews/p12.md"
+  ],
+  "evidence": [
+    "evidence/alder-8-3.json",
+    "evidence/alder-ledger.txt",
+    "evidence/brief.md",
+    "evidence/final.sha256",
+    "evidence/stages.md",
+    "evidence/v0.py",
+    "evidence/v0.txt",
+    "evidence/v1-green.txt",
+    "evidence/v1-red.txt",
+    "evidence/v1.sha256",
+    "evidence/v2-green.txt",
+    "evidence/v2-red.txt",
+    "evidence/v2.sha256",
+    "evidence/v3-after.txt",
+    "evidence/v3-before.txt",
+    "evidence/v3-green.txt",
+    "evidence/v3-red.txt"
+  ],
+  "verified_tree_commit": "3ed25ed8e889929e44e24170a461a713ce97619c",
+  "quota": {
+    "research": false,
+    "documented_demand": false
+  },
+  "coordination_event": "9f11beb9d436e73e77a58911bd070b1983a6f748"
+}

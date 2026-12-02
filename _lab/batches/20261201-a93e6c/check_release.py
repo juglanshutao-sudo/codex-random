@@ -39,6 +39,22 @@ def inspect(folder, meta):
         check_file(folder, review["report"])
         git("cat-file", "-e", review["reviewed_commit"] + ":" + folder.name + "/README.md")
     source = meta["code_version"]
+    slot = meta["slot"]
+    log = BATCH / "verification" / (slot + ".txt")
+    lines = log.read_text(encoding="utf-8").splitlines()
+    if not lines or lines[0] != f"{slot} {source}:{folder.name}" or lines[-1] != f"{slot} passed":
+        raise ValueError("release log does not match tested source")
+    actual = [line for line in lines if line.startswith("$ ")]
+    expected = ["$ " + " ".join(cmd) for cmd in meta["verify_commands"]]
+    if any(cmd not in actual for cmd in expected):
+        raise ValueError("release log missing a verification command")
+    # Reviewers can check the same code at different repository-wide commits.
+    # Metadata and their appended reports are recorded after the tested version.
+    for review in reviewers:
+        delta = git("diff", "--name-only", source, review["reviewed_commit"], "--", folder.name,
+                    f":(exclude){folder.name}/project.json", f":(exclude){folder.name}/docs/reviews/**")
+        if delta:
+            raise ValueError(f"{review['agent']} reviewed different project content: {delta}")
     git("cat-file", "-e", source + ":" + folder.name + "/README.md")
     changes = git("diff", "--name-only", source, "HEAD", "--", folder.name).splitlines()
     prefix = folder.name + "/"

@@ -1,0 +1,33 @@
+ask W1
+ask W2
+ask W3
+ask W4
+read R1
+read R2
+read R3
+read R4
+file W2.B R1 R2
+next
+ask W1
+ask W2
+ask W3
+ask W4
+read R1
+read R2
+read R3
+read R4
+read R5
+file W2.A R1 R4
+next
+ask W1
+ask W2
+ask W3
+ask W4
+read R1
+read R2
+read R3
+read R4
+read R5
+read R6
+file W3.A R1 R4 R6
+next

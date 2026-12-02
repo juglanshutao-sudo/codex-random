@@ -1,0 +1,32 @@
+{
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "category": "F",
+  "core_mechanism": "平稳 AR(1) 的 IID、自助非重叠块与移动块估计，解析方差校准",
+  "purpose": "统计研究者检查均值置信区间覆盖率",
+  "main_user_action": "调整自相关与块长并核对区间覆盖",
+  "inputs_outputs": "相关参数、种子 → 覆盖率、跨度、不确定性",
+  "project_path": "block-season--6e0609a3--p04",
+  "title": "块长与覆盖率 · Block Season",
+  "version": "V3",
+  "status": "研发与独立验收通过",
+  "accepted": true,
+  "exploratory": true,
+  "v1_commit": "522b56f55c4fc267b8c75e5ce89da8688bcbc607",
+  "independent_reviewers": [
+    "/root/review_methods",
+    "/root/review_studies",
+    "/root/review_repro"
+  ],
+  "run": "python3 block_season.py fixtures/edge.csv --method moving --length 2",
+  "demo": "evidence/coverage.png",
+  "evidence": [
+    "evidence/default/paired.csv",
+    "evidence/audit-v1.txt",
+    "evidence/calibration.csv"
+  ],
+  "reviewed_commit": "96bf4506440aef4d4d4c1ea7622da53f4339496f",
+  "review": "docs/reviews/README.md"
+}

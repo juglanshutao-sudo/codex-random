@@ -1,0 +1,22 @@
+{
+  "batch_id": "20261201-a27f6d49",
+  "slot": "P04",
+  "project_id": "20261201-a27f6d49-P04",
+  "title": "Spill Order · 表达式寄存器实验台",
+  "category": "G",
+  "purpose": "编译器学习者验证交换计算顺序的访存效果",
+  "owner": "/root/p04",
+  "path": "spill-order--a27f--p04",
+  "core_mechanism": "Ershov数指导子树顺序，固定策略的最小溢出规划与语义VM复核",
+  "version": "98850344efa3e2058fd8d725807781fcbe4be3d1",
+  "status": "独立复核通过",
+  "run": "python spill.py trace",
+  "demo": "evidence/demo.txt",
+  "review": "docs/review-method.md",
+  "reviews": [
+    "docs/review-method.md",
+    "docs/review-question.md",
+    "docs/review-reproduce.md"
+  ],
+  "review_status": "独立复核通过"
+}

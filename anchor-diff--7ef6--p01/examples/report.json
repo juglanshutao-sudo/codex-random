@@ -1,0 +1,104 @@
+{
+  "schema": "anchor-diff/1",
+  "source_sha256": "97ff7815702b9300a64c845f0aefa218a4960eb57cdfc1deb1346118384cc83f",
+  "target_sha256": "9add57b9fe40ddfdfb76b3455c1e9fef81b95a74e26b020e7d1b205a0669f68f",
+  "source_lines": 5,
+  "target_lines": 5,
+  "methods": {
+    "anchor": {
+      "edits": 2,
+      "work": {
+        "dp_cells": 1,
+        "peak_row_width": 0,
+        "anchors": 3
+      },
+      "ops": [
+        [
+          "keep",
+          1
+        ],
+        [
+          "delete",
+          1
+        ],
+        [
+          "keep",
+          2
+        ],
+        [
+          "insert",
+          [
+            "Mara lifts the lantern.\n"
+          ]
+        ],
+        [
+          "keep",
+          1
+        ]
+      ],
+      "extra_edits": 0
+    },
+    "full": {
+      "edits": 2,
+      "work": {
+        "dp_cells": 48,
+        "peak_row_width": 6,
+        "anchors": 0
+      },
+      "ops": [
+        [
+          "keep",
+          1
+        ],
+        [
+          "delete",
+          1
+        ],
+        [
+          "keep",
+          2
+        ],
+        [
+          "insert",
+          [
+            "Mara lifts the lantern.\n"
+          ]
+        ],
+        [
+          "keep",
+          1
+        ]
+      ],
+      "extra_edits": 0
+    },
+    "sequence": {
+      "edits": 2,
+      "work": null,
+      "ops": [
+        [
+          "keep",
+          1
+        ],
+        [
+          "delete",
+          1
+        ],
+        [
+          "keep",
+          2
+        ],
+        [
+          "insert",
+          [
+            "Mara lifts the lantern.\n"
+          ]
+        ],
+        [
+          "keep",
+          1
+        ]
+      ],
+      "extra_edits": 0
+    }
+  }
+}

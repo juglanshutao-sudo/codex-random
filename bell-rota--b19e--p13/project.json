@@ -1,0 +1,63 @@
+{
+  "title": "Bell Rota",
+  "project_id": "20261201-b19e74a3-P13",
+  "batch_id": "20261201-b19e74a3",
+  "category": "D",
+  "path": "bell-rota--b19e--p13",
+  "version": "V3",
+  "status": "已完成",
+  "audience": "小型手铃合奏指挥与编配人员",
+  "core_mechanism": "对交接、占手和休止窗口求受约束分配，报告不可行乐句",
+  "keywords": [
+    "handbell",
+    "rehearsal",
+    "dynamic programming",
+    "Hall witness",
+    "resource scheduling"
+  ],
+  "demo": "evidence/gallery.txt",
+  "run": "python bell_rota.py plan examples/gallery.json --format chart",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/gallery-plan.json",
+    "evidence/crowded-certificate.json",
+    "evidence/v1-tests.txt",
+    "reviews/independent.md",
+    "evidence/v2-tests.txt",
+    "evidence/breath-boundary.json",
+    "evidence/revised-score.json",
+    "evidence/revised-chart.txt",
+    "evidence/v3-tests.txt"
+  ],
+  "slot": "P13",
+  "project_path": "bell-rota--b19e--p13",
+  "owner": "/root/p13",
+  "purpose": "为手铃编配人员生成可排练的换铃方案",
+  "main_user_action": "将带时间的音符和有限演奏者排为每只手的任务",
+  "inputs_outputs": "音高时刻、手和换铃耗时→换铃谱、失败时段",
+  "distinct_from_related_projects": "orpheum 分配演员，本项对有左右手的持铃状态和同一时刻的音建立排练谱",
+  "v1_source_commit": "be01b75923d3fe90c6a142e35e0cda2845452d18",
+  "research": false,
+  "review": "reviews/README.md",
+  "iterations": "README.md",
+  "verified_source_commit": "9f22de7e7bf2d5e1dcbe97cb2f1901670f484872",
+  "verified_files": {
+    "bell_rota.py": "6789c04a2ce5fb411dc67d451b618b4bf9c6ceaa8a65c3fd8c51014b00c85636",
+    "breath.py": "5a284ff40577970f4887061d5360fd35141d8dc9db40f8c006804fd96ddf8e18",
+    "rota.py": "9c6c308e3170fccb8d00fcb1e8c86dcc847fece8da85638195e2a40434698993",
+    "tests/test_breath.py": "a0add1b727f421f7ed39a972e136bce404bdd7a43e0c8cf6cecdf5591ec13773",
+    "tests/test_rota.py": "79a0a80703f57c0f9c01ae75f9ed262253c451a802c8c71071d6ccc929b28f4b"
+  },
+  "review_records": [
+    {
+      "reviewer": "/root/p11",
+      "path": "reviews/final.md"
+    }
+  ],
+  "evidence_files": [
+    "evidence/breath-boundary.json",
+    "evidence/gallery.txt"
+  ],
+  "demand_evidence": "README.md",
+  "release_summary": "在双手及换铃时限内排出排练表，拥挤和弦延后 50 毫秒即可，49 毫秒仍有可复查的瓶颈。"
+}

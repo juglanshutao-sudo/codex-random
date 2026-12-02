@@ -1,0 +1,87 @@
+[
+  {
+    "width": 240,
+    "title_and_subtitle_x": [
+      [
+        8,
+        223
+      ],
+      [
+        10,
+        200
+      ]
+    ]
+  },
+  {
+    "width": 480,
+    "title_and_subtitle_x": [
+      [
+        16,
+        460
+      ],
+      [
+        19,
+        404
+      ]
+    ]
+  },
+  {
+    "width": 960,
+    "title_and_subtitle_x": [
+      [
+        33,
+        921
+      ],
+      [
+        38,
+        871
+      ]
+    ]
+  }
+]
+{
+  "circle_257_max_chord_error": 5.763629772959078e-05,
+  "circle_513_max_chord_error": 2.041069485514413e-05,
+  "circle_1025_max_chord_error": 1.8745936996023005e-06,
+  "open_aperture_outward_and_one_leg_clips": "pass",
+  "suture_center_exposure": {
+    "rays": 401,
+    "clipped": 357,
+    "minimum_path": 0.5226596093627688
+  },
+  "comparison_mean_abs_rgb": 2.3174012933968684,
+  "pixels_changed_by_more_than_five_codes": 28059
+}
+{
+  "01-perihelion.png": {
+    "size": [
+      960,
+      1114
+    ],
+    "sha256": "cef5b5d2fdad46e1169b18513f4fbf26f8d35fc4458b6e52644768194aeb90cf"
+  },
+  "02-suture.png": {
+    "size": [
+      960,
+      1114
+    ],
+    "sha256": "5c65e2f12d20f4b00e8fca8ce6e1eb747efbc8a1ab1940cd47efdc4dca0c5e9e"
+  },
+  "03-afterimage.png": {
+    "size": [
+      960,
+      1114
+    ],
+    "sha256": "3093c84729b7ac58eaff82fda278e95f1d1777dd2e876c6e39f081e28f14700d"
+  },
+  "motion": {
+    "frames": 48,
+    "size": [
+      460,
+      534
+    ],
+    "min_adjacent_mean_abs_rgb": 0.46911698789780365,
+    "quarter_to_three_quarters_mean_abs_rgb": 8.388047213506649
+  },
+  "cli": "same recipe reproduced; edited mirror and source changed pixels; invalid recipe preserved prior output; invalid format and size rejected"
+}

@@ -1,0 +1,11 @@
+PASS  H1 aligned harmonic
+PASS  H1 aligned arithmetic positive, >15% at N=4, strictly decreasing
+PASS  Control homogeneous
+PASS  Control reversed flux
+PASS  Control isothermal
+PASS  H2 unequal widths harmonic
+PASS  H3 off-face harmonic exceeds tolerance at N=4
+PASS  H4 all scaled local balance residuals <= 1e-9
+Maximum scaled balance residual = 8.45012e-13
+Aligned arithmetic relative flux errors = 31.6131%, 13.6491%, 6.3886%, 3.0954%, 1.5241%
+Thin-barrier harmonic relative flux errors = 2997.0000%, 75.3962%, 2997.0000%, 3.8758%, 3.8758%

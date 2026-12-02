@@ -1,0 +1,42 @@
+{
+  "format": "integer-volume/2",
+  "matrix_sha256": "77da5842d70b0d46fdc6d4266381f3a709ef946d4660e7be9ca4f68fddcb2e5d",
+  "dimension": 6,
+  "hadamard_bound": "5702934135298313937306406881964464650",
+  "prime_residues": [
+    [
+      1000000007,
+      0
+    ],
+    [
+      1000000009,
+      556453769
+    ]
+  ],
+  "modulus": "1000000016000000063",
+  "determinant": "-2256197116877380316588004263",
+  "factorization": {
+    "row_divisors": [
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    "column_divisors": [
+      "1000000007",
+      "17",
+      "23",
+      "41",
+      "65537",
+      "2147483647"
+    ],
+    "quotient_bound": "1103705905",
+    "quotient": "-1",
+    "quotient_residues": [
+      1000000006,
+      1000000008
+    ]
+  }
+}

@@ -2,6 +2,8 @@
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
+import hashlib
+from io import BytesIO
 import json
 import math
 import tempfile
@@ -51,15 +53,20 @@ def utc_now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def snapshot(source):
+    data = Path(source).read_bytes()
+    return load_page(BytesIO(data)), hashlib.sha256(data).hexdigest()
+
+
 def inspect(source, target, model_path):
-    page = load_page(source)
+    page, input_hash = snapshot(source)
     proposal = estimate(page, load_model(model_path))
     angle = proposal["source_skew_ccw_deg"]
     preview = correct(page, angle or 0.0)
     with new_folder(target) as folder:
         comparison(page, preview, angle, proposal["status"]).save(folder / "preview.png")
         record = {"schema": 1, "kind": "margin-compass-review", "created_utc": utc_now(),
-                  "source_name": Path(source).name, "input_sha256": digest(source),
+                  "source_name": Path(source).name, "input_sha256": input_hash,
                   "source_size": list(page.size), "model_sha256": digest(model_path),
                   "preview_sha256": digest(folder / "preview.png"), **proposal}
         dump(folder / "review.json", record)
@@ -72,7 +79,8 @@ def export(source, review_path, target, operator, override=None, note=None):
     review = json.loads(Path(review_path).read_text())
     if review.get("kind") != "margin-compass-review" or review.get("schema") != 1:
         raise ValueError("Unrecognized review record")
-    if digest(source) != review["input_sha256"]:
+    page, input_hash = snapshot(source)
+    if input_hash != review["input_sha256"]:
         raise ValueError("Source bytes no longer match the reviewed input")
     manual = override is not None
     if manual and not (note and note.strip()):
@@ -82,7 +90,6 @@ def export(source, review_path, target, operator, override=None, note=None):
     angle = override if manual else review["source_skew_ccw_deg"]
     if not math.isfinite(angle) or abs(angle) > 45:
         raise ValueError("Source skew must be finite and within 45 degrees")
-    page = load_page(source)
     final = correct(page, angle)
     with new_folder(target) as folder:
         final.save(folder / "corrected.png")

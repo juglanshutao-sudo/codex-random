@@ -1,0 +1,75 @@
+{
+  "balances": {
+    "a": -4,
+    "b": -3,
+    "c": -3,
+    "d": 6,
+    "e": 4
+  },
+  "currency": "USD",
+  "digits": 2,
+  "entries": [
+    {
+      "amount": 10,
+      "delta": {
+        "a": -4,
+        "b": -3,
+        "c": -3,
+        "d": 6,
+        "e": 4
+      },
+      "id": "shared",
+      "note": "One receipt, two payers",
+      "paid": {
+        "d": 6,
+        "e": 4
+      },
+      "shares": {
+        "a": 4,
+        "b": 3,
+        "c": 3
+      },
+      "type": "expense",
+      "weights": {
+        "a": 4,
+        "b": 3,
+        "c": 3
+      }
+    }
+  ],
+  "format": "settle-sheet/2",
+  "members": {
+    "a": "Alex",
+    "b": "Bo",
+    "c": "Cai",
+    "d": "Dee",
+    "e": "Eli"
+  },
+  "plan": {
+    "exact_limit": 16,
+    "lower_bound": 3,
+    "method": "zero-sum-partition",
+    "nonzero": 5,
+    "proof": "participant-bound",
+    "requested": "auto"
+  },
+  "source_sha256": "0a6e4008345a013e93c6035f40478e98c986dad33d76923a714f86f77457bdb2",
+  "title": "Five travelers, ten cents",
+  "transfers": [
+    {
+      "amount": 4,
+      "from": "a",
+      "to": "e"
+    },
+    {
+      "amount": 3,
+      "from": "b",
+      "to": "d"
+    },
+    {
+      "amount": 3,
+      "from": "c",
+      "to": "d"
+    }
+  ]
+}

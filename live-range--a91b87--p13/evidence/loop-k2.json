@@ -1,0 +1,815 @@
+{
+  "registers": 2,
+  "iterations": [
+    [
+      "exit",
+      "step",
+      "even",
+      "odd",
+      "choose",
+      "head",
+      "start"
+    ],
+    [
+      "step",
+      "even",
+      "odd",
+      "choose",
+      "head"
+    ],
+    []
+  ],
+  "blocks": {
+    "start": {
+      "successors": [
+        "head"
+      ],
+      "use": [],
+      "def": [
+        "i",
+        "n",
+        "one",
+        "parity",
+        "sum"
+      ],
+      "in": [],
+      "out": [
+        "i",
+        "n",
+        "one",
+        "parity",
+        "sum"
+      ],
+      "instructions": [
+        {
+          "line": 3,
+          "instruction": "n = arg 0",
+          "before": [],
+          "after": [
+            "n"
+          ]
+        },
+        {
+          "line": 4,
+          "instruction": "i = const 0",
+          "before": [
+            "n"
+          ],
+          "after": [
+            "i",
+            "n"
+          ]
+        },
+        {
+          "line": 5,
+          "instruction": "sum = const 0",
+          "before": [
+            "i",
+            "n"
+          ],
+          "after": [
+            "i",
+            "n",
+            "sum"
+          ]
+        },
+        {
+          "line": 6,
+          "instruction": "parity = const 0",
+          "before": [
+            "i",
+            "n",
+            "sum"
+          ],
+          "after": [
+            "i",
+            "n",
+            "parity",
+            "sum"
+          ]
+        },
+        {
+          "line": 7,
+          "instruction": "one = const 1",
+          "before": [
+            "i",
+            "n",
+            "parity",
+            "sum"
+          ],
+          "after": [
+            "i",
+            "n",
+            "one",
+            "parity",
+            "sum"
+          ]
+        },
+        {
+          "line": 8,
+          "instruction": "jmp head",
+          "before": [
+            "i",
+            "n",
+            "one",
+            "parity",
+            "sum"
+          ],
+          "after": [
+            "i",
+            "n",
+            "one",
+            "parity",
+            "sum"
+          ]
+        }
+      ]
+    },
+    "head": {
+      "successors": [
+        "choose",
+        "exit"
+      ],
+      "use": [
+        "i",
+        "n"
+      ],
+      "def": [
+        "more"
+      ],
+      "in": [
+        "i",
+        "n",
+        "one",
+        "parity",
+        "sum"
+      ],
+      "out": [
+        "i",
+        "n",
+        "one",
+        "parity",
+        "sum"
+      ],
+      "instructions": [
+        {
+          "line": 10,
+          "instruction": "more = lt i n",
+          "before": [
+            "i",
+            "n",
+            "one",
+            "parity",
+            "sum"
+          ],
+          "after": [
+            "i",
+            "more",
+            "n",
+            "one",
+            "parity",
+            "sum"
+          ]
+        },
+        {
+          "line": 11,
+          "instruction": "br more choose exit",
+          "before": [
+            "i",
+            "more",
+            "n",
+            "one",
+            "parity",
+            "sum"
+          ],
+          "after": [
+            "i",
+            "n",
+            "one",
+            "parity",
+            "sum"
+          ]
+        }
+      ]
+    },
+    "choose": {
+      "successors": [
+        "odd",
+        "even"
+      ],
+      "use": [
+        "parity"
+      ],
+      "def": [],
+      "in": [
+        "i",
+        "n",
+        "one",
+        "parity",
+        "sum"
+      ],
+      "out": [
+        "i",
+        "n",
+        "one",
+        "sum"
+      ],
+      "instructions": [
+        {
+          "line": 13,
+          "instruction": "br parity odd even",
+          "before": [
+            "i",
+            "n",
+            "one",
+            "parity",
+            "sum"
+          ],
+          "after": [
+            "i",
+            "n",
+            "one",
+            "sum"
+          ]
+        }
+      ]
+    },
+    "odd": {
+      "successors": [
+        "step"
+      ],
+      "use": [
+        "i",
+        "sum"
+      ],
+      "def": [
+        "parity",
+        "sum"
+      ],
+      "in": [
+        "i",
+        "n",
+        "one",
+        "sum"
+      ],
+      "out": [
+        "i",
+        "n",
+        "one",
+        "parity",
+        "sum"
+      ],
+      "instructions": [
+        {
+          "line": 15,
+          "instruction": "sum = add sum i",
+          "before": [
+            "i",
+            "n",
+            "one",
+            "sum"
+          ],
+          "after": [
+            "i",
+            "n",
+            "one",
+            "sum"
+          ]
+        },
+        {
+          "line": 16,
+          "instruction": "parity = const 0",
+          "before": [
+            "i",
+            "n",
+            "one",
+            "sum"
+          ],
+          "after": [
+            "i",
+            "n",
+            "one",
+            "parity",
+            "sum"
+          ]
+        },
+        {
+          "line": 17,
+          "instruction": "jmp step",
+          "before": [
+            "i",
+            "n",
+            "one",
+            "parity",
+            "sum"
+          ],
+          "after": [
+            "i",
+            "n",
+            "one",
+            "parity",
+            "sum"
+          ]
+        }
+      ]
+    },
+    "even": {
+      "successors": [
+        "step"
+      ],
+      "use": [],
+      "def": [
+        "parity"
+      ],
+      "in": [
+        "i",
+        "n",
+        "one",
+        "sum"
+      ],
+      "out": [
+        "i",
+        "n",
+        "one",
+        "parity",
+        "sum"
+      ],
+      "instructions": [
+        {
+          "line": 19,
+          "instruction": "parity = const 1",
+          "before": [
+            "i",
+            "n",
+            "one",
+            "sum"
+          ],
+          "after": [
+            "i",
+            "n",
+            "one",
+            "parity",
+            "sum"
+          ]
+        },
+        {
+          "line": 20,
+          "instruction": "jmp step",
+          "before": [
+            "i",
+            "n",
+            "one",
+            "parity",
+            "sum"
+          ],
+          "after": [
+            "i",
+            "n",
+            "one",
+            "parity",
+            "sum"
+          ]
+        }
+      ]
+    },
+    "step": {
+      "successors": [
+        "head"
+      ],
+      "use": [
+        "i",
+        "one"
+      ],
+      "def": [
+        "i"
+      ],
+      "in": [
+        "i",
+        "n",
+        "one",
+        "parity",
+        "sum"
+      ],
+      "out": [
+        "i",
+        "n",
+        "one",
+        "parity",
+        "sum"
+      ],
+      "instructions": [
+        {
+          "line": 22,
+          "instruction": "i = add i one",
+          "before": [
+            "i",
+            "n",
+            "one",
+            "parity",
+            "sum"
+          ],
+          "after": [
+            "i",
+            "n",
+            "one",
+            "parity",
+            "sum"
+          ]
+        },
+        {
+          "line": 23,
+          "instruction": "jmp head",
+          "before": [
+            "i",
+            "n",
+            "one",
+            "parity",
+            "sum"
+          ],
+          "after": [
+            "i",
+            "n",
+            "one",
+            "parity",
+            "sum"
+          ]
+        }
+      ]
+    },
+    "exit": {
+      "successors": [],
+      "use": [
+        "sum"
+      ],
+      "def": [],
+      "in": [
+        "sum"
+      ],
+      "out": [],
+      "instructions": [
+        {
+          "line": 25,
+          "instruction": "ret sum",
+          "before": [
+            "sum"
+          ],
+          "after": []
+        }
+      ]
+    }
+  },
+  "peak_live": 6,
+  "edges": [
+    {
+      "pair": [
+        "i",
+        "more"
+      ],
+      "line": 11,
+      "reason": "live before"
+    },
+    {
+      "pair": [
+        "i",
+        "n"
+      ],
+      "line": 8,
+      "reason": "live before"
+    },
+    {
+      "pair": [
+        "i",
+        "one"
+      ],
+      "line": 8,
+      "reason": "live before"
+    },
+    {
+      "pair": [
+        "i",
+        "parity"
+      ],
+      "line": 8,
+      "reason": "live before"
+    },
+    {
+      "pair": [
+        "i",
+        "sum"
+      ],
+      "line": 8,
+      "reason": "live before"
+    },
+    {
+      "pair": [
+        "more",
+        "n"
+      ],
+      "line": 11,
+      "reason": "live before"
+    },
+    {
+      "pair": [
+        "more",
+        "one"
+      ],
+      "line": 11,
+      "reason": "live before"
+    },
+    {
+      "pair": [
+        "more",
+        "parity"
+      ],
+      "line": 11,
+      "reason": "live before"
+    },
+    {
+      "pair": [
+        "more",
+        "sum"
+      ],
+      "line": 11,
+      "reason": "live before"
+    },
+    {
+      "pair": [
+        "n",
+        "one"
+      ],
+      "line": 8,
+      "reason": "live before"
+    },
+    {
+      "pair": [
+        "n",
+        "parity"
+      ],
+      "line": 8,
+      "reason": "live before"
+    },
+    {
+      "pair": [
+        "n",
+        "sum"
+      ],
+      "line": 8,
+      "reason": "live before"
+    },
+    {
+      "pair": [
+        "one",
+        "parity"
+      ],
+      "line": 8,
+      "reason": "live before"
+    },
+    {
+      "pair": [
+        "one",
+        "sum"
+      ],
+      "line": 8,
+      "reason": "live before"
+    },
+    {
+      "pair": [
+        "parity",
+        "sum"
+      ],
+      "line": 8,
+      "reason": "live before"
+    }
+  ],
+  "simplify": [
+    {
+      "variable": "i",
+      "degree": 5,
+      "optimistic": true
+    },
+    {
+      "variable": "more",
+      "degree": 4,
+      "optimistic": true
+    },
+    {
+      "variable": "n",
+      "degree": 3,
+      "optimistic": true
+    },
+    {
+      "variable": "one",
+      "degree": 2,
+      "optimistic": true
+    },
+    {
+      "variable": "parity",
+      "degree": 1,
+      "optimistic": false
+    },
+    {
+      "variable": "sum",
+      "degree": 0,
+      "optimistic": false
+    }
+  ],
+  "homes": {
+    "i": "s3",
+    "more": "s2",
+    "n": "s1",
+    "one": "s0",
+    "parity": "r1",
+    "sum": "r0"
+  },
+  "spill_slots": 4,
+  "machine": {
+    "start": [
+      [
+        [
+          "arg",
+          "t0",
+          "0"
+        ],
+        [
+          "store",
+          "s1",
+          "t0"
+        ]
+      ],
+      [
+        [
+          "const",
+          "t0",
+          "0"
+        ],
+        [
+          "store",
+          "s3",
+          "t0"
+        ]
+      ],
+      [
+        [
+          "const",
+          "r0",
+          "0"
+        ]
+      ],
+      [
+        [
+          "const",
+          "r1",
+          "0"
+        ]
+      ],
+      [
+        [
+          "const",
+          "t0",
+          "1"
+        ],
+        [
+          "store",
+          "s0",
+          "t0"
+        ]
+      ],
+      [
+        [
+          "jmp",
+          "head"
+        ]
+      ]
+    ],
+    "head": [
+      [
+        [
+          "load",
+          "t0",
+          "s3"
+        ],
+        [
+          "load",
+          "t1",
+          "s1"
+        ],
+        [
+          "lt",
+          "t0",
+          "t0",
+          "t1"
+        ],
+        [
+          "store",
+          "s2",
+          "t0"
+        ]
+      ],
+      [
+        [
+          "load",
+          "t0",
+          "s2"
+        ],
+        [
+          "br",
+          "t0",
+          "choose",
+          "exit"
+        ]
+      ]
+    ],
+    "choose": [
+      [
+        [
+          "br",
+          "r1",
+          "odd",
+          "even"
+        ]
+      ]
+    ],
+    "odd": [
+      [
+        [
+          "load",
+          "t0",
+          "s3"
+        ],
+        [
+          "add",
+          "r0",
+          "r0",
+          "t0"
+        ]
+      ],
+      [
+        [
+          "const",
+          "r1",
+          "0"
+        ]
+      ],
+      [
+        [
+          "jmp",
+          "step"
+        ]
+      ]
+    ],
+    "even": [
+      [
+        [
+          "const",
+          "r1",
+          "1"
+        ]
+      ],
+      [
+        [
+          "jmp",
+          "step"
+        ]
+      ]
+    ],
+    "step": [
+      [
+        [
+          "load",
+          "t0",
+          "s3"
+        ],
+        [
+          "load",
+          "t1",
+          "s0"
+        ],
+        [
+          "add",
+          "t0",
+          "t0",
+          "t1"
+        ],
+        [
+          "store",
+          "s3",
+          "t0"
+        ]
+      ],
+      [
+        [
+          "jmp",
+          "head"
+        ]
+      ]
+    ],
+    "exit": [
+      [
+        [
+          "ret",
+          "r0"
+        ]
+      ]
+    ]
+  }
+}

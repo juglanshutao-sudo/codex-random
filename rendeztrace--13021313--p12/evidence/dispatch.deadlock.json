@@ -1,0 +1,17 @@
+{
+  "format": "rendeztrace-witness-1",
+  "program": "95d28a64a3be357dd9f83f13032ba85d34410b6a64e74648ab5b1171738a6f7e",
+  "outcome": "deadlock",
+  "events": [
+    {
+      "send": "Dispatch",
+      "receive": "Display",
+      "channel": "job"
+    }
+  ],
+  "pc": [
+    1,
+    0,
+    1
+  ]
+}

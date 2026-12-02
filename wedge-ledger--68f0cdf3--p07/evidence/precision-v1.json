@@ -1,0 +1,98 @@
+{
+  "schema": "wedge-ledger/1",
+  "settings": {
+    "name": "感光楔试片",
+    "scale": "相对 logH",
+    "base": "0",
+    "base_source": "边界构造",
+    "targets": [
+      "1.9"
+    ],
+    "gradient": [
+      "1",
+      "1.9"
+    ]
+  },
+  "csv": "step,logH,density\nA,0,0\nB,0.000000000001,2\nC,0.000000000002,0\n",
+  "sha256": "460a268e85be945e048ff286010863b0afa6c22e34c77f8087fbb3091b0e61a9",
+  "result": {
+    "base": "0",
+    "curve": [
+      {
+        "step": "A",
+        "logH": "0",
+        "raw": "0",
+        "net": "0"
+      },
+      {
+        "step": "B",
+        "logH": "0.000000000001",
+        "raw": "2",
+        "net": "2"
+      },
+      {
+        "step": "C",
+        "logH": "0.000000000002",
+        "raw": "0",
+        "net": "0"
+      }
+    ],
+    "targets": [
+      {
+        "density": "1.9",
+        "status": "multiple",
+        "logH_ranges": [
+          [
+            "0.000000000001",
+            "0.000000000001"
+          ],
+          [
+            "0.000000000001",
+            "0.000000000001"
+          ]
+        ]
+      }
+    ],
+    "gradient": {
+      "low": {
+        "density": "1",
+        "status": "multiple",
+        "logH_ranges": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0.000000000002",
+            "0.000000000002"
+          ]
+        ]
+      },
+      "high": {
+        "density": "1.9",
+        "status": "multiple",
+        "logH_ranges": [
+          [
+            "0.000000000001",
+            "0.000000000001"
+          ],
+          [
+            "0.000000000001",
+            "0.000000000001"
+          ]
+        ]
+      },
+      "status": "unresolved_endpoints",
+      "value": null
+    },
+    "diagnostics": [
+      {
+        "code": "reversal",
+        "steps": [
+          "B",
+          "C"
+        ]
+      }
+    ]
+  }
+}

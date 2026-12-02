@@ -1,0 +1,12 @@
+First light · exact mode
+       01  02  03
+12  |   .  A?   . | 04
+11  |  B?   .   / | 05
+10  |   .   .  C? | 06
+       09  08  07
+8 layouts; 8 exit patterns.
+Error: Probe this port first to record its exit.
+01 ↔ 03; 4 left.
+Hypothesis 01 → 11; recorded 03. Cells (row,column): (1,1) → (2,1).
+Hypothesis 03 → 09; recorded 01. Cells (row,column): (1,3) → (2,3) → (2,2) → (2,1) → (3,1).
+Error: Enter one slash or backslash for every lettered socket.

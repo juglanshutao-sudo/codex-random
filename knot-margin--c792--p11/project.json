@@ -1,0 +1,62 @@
+{
+  "project_id": "20261201-c79237b0b4-P11",
+  "batch_id": "20261201-c79237b0b4",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "category": "D",
+  "purpose": "Book artists",
+  "core_mechanism": "把可解迷宫绕在书页四边，打印题纸和对位答案",
+  "main_user_action": "Compose a printable labyrinth border with a traceable single entrance/exit",
+  "inputs_outputs": "page dimensions, seed → physical SVG and independent solution overlay",
+  "project_path": "knot-margin--c792--p11",
+  "title": "纸边迷宫工坊",
+  "status": "研发与独立复验通过",
+  "source_revision": "f4c12b22e558292718f40acb6f7521f2e9a330ba",
+  "readme": "README.md",
+  "reviews": [
+    "_lab/batches/20261201-c79237b0b4/reviews/P11-exhibit.md",
+    "_lab/batches/20261201-c79237b0b4/reviews/P11-review.md"
+  ],
+  "claim": "20261201-c79237b0b4/P11/1",
+  "evidence": [
+    "evidence/a5-answer.png",
+    "evidence/card-answer.png",
+    "evidence/card-calibration.png",
+    "evidence/design.md",
+    "evidence/folio.png",
+    "evidence/raster-v1.txt",
+    "evidence/raster-v3.txt",
+    "evidence/raster_check.py",
+    "evidence/stages.md",
+    "evidence/tests-v1.txt",
+    "evidence/tests-v2.txt",
+    "evidence/tests-v3.txt",
+    "evidence/v0.txt",
+    "evidence/v0_corner.py",
+    "evidence/v1.sha256",
+    "evidence/v2-before.txt",
+    "evidence/v2.sha256",
+    "evidence/v3.sha256"
+  ],
+  "review": "../_lab/batches/20261201-c79237b0b4/reviews/P11-review.md",
+  "reviewers": [
+    "/root",
+    "/root/exhibit_review"
+  ],
+  "version": "V3",
+  "summary": "把可解迷宫绕在书页四边，打印题纸和对位答案",
+  "demo": "samples/a5/border.pdf",
+  "run": "python3 knot_margin.py my-leaf --recipe samples/a5/edition.json",
+  "exploratory": false,
+  "demand_evidence": "evidence/design.md",
+  "verification": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-q"
+    ]
+  ]
+}

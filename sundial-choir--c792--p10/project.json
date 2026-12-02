@@ -1,0 +1,60 @@
+{
+  "project_id": "20261201-c79237b0b4-P10",
+  "batch_id": "20261201-c79237b0b4",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "category": "A",
+  "purpose": "Listeners and composers",
+  "core_mechanism": "由三个质数周期编成铜钟卡农，可分声部试听",
+  "main_user_action": "Render a bell canon from prime-length change cycles",
+  "inputs_outputs": "seed and movement → WAV and annotated score",
+  "project_path": "sundial-choir--c792--p10",
+  "title": "日晷钟鸣",
+  "status": "研发与独立复验通过",
+  "source_revision": "dc7a221c11c5756df7629e99e2caae49d804e622",
+  "readme": "README.md",
+  "reviews": [
+    "_lab/batches/20261201-c79237b0b4/reviews/P10-review.md"
+  ],
+  "claim": "20261201-c79237b0b4/P10/1",
+  "evidence": [
+    "evidence/STAGES.md",
+    "evidence/check_stems.py",
+    "evidence/loudness.txt",
+    "evidence/playback-device.txt",
+    "evidence/playback.py",
+    "evidence/playback.txt",
+    "evidence/stems.txt",
+    "evidence/tests-v1.txt",
+    "evidence/tests-v2.txt",
+    "evidence/tests-v3.txt",
+    "evidence/v0.txt",
+    "evidence/v0_probe.py",
+    "evidence/v1-source.tar.gz",
+    "evidence/v1.sha256",
+    "evidence/v2.sha256",
+    "evidence/v3.sha256"
+  ],
+  "review": "../_lab/batches/20261201-c79237b0b4/reviews/P10-review.md",
+  "reviewers": [
+    "/root"
+  ],
+  "version": "V3",
+  "summary": "由三个质数周期编成铜钟卡农，可分声部试听",
+  "demo": "recording/listen.mp3",
+  "run": "python3 sundial.py --stems --out my-edition",
+  "exploratory": false,
+  "demand_evidence": null,
+  "verification": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-q"
+    ]
+  ]
+}

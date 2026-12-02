@@ -1,0 +1,34 @@
+{
+  "project_id": "20261201-ece7f16465-P05",
+  "title": "叠画验版",
+  "category": "C",
+  "purpose": "供画师交接前核对 OpenRaster 图层和嵌入的整图预览",
+  "main_user_action": "对 ORA 运行命令并在差异坐标检查逐层像素",
+  "core_mechanism": "解析 stack.xml 次序、透明度与组隔离，在声明的三种混合模式内重建后比较预乘色与 alpha",
+  "keywords": [
+    "OpenRaster",
+    "图层合成",
+    "像素差异",
+    "图像验版",
+    "创作工具"
+  ],
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "run": "python3 ora_proof.py examples/harbor.ora harbor-check",
+  "review": "REVIEW.md",
+  "evidence": [
+    "evidence/research.md",
+    "evidence/iterations.md",
+    "evidence/v0.txt",
+    "evidence/tests.txt",
+    "evidence/editor.txt",
+    "evidence/shift/report.json",
+    "evidence/shift/composite.png",
+    "evidence/shift/difference.png",
+    "evidence/peak.json",
+    "evidence/legacy-gimp.txt"
+  ],
+  "batch_id": "20261201-ece7f16465",
+  "verified_version": "a961a84b5df34cbeba889a443c36a222d076f154",
+  "demo": "evidence/shift/difference.png"
+}

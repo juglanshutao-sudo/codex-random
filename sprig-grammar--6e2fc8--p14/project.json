@@ -1,0 +1,31 @@
+{
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P14",
+  "slot": "P14",
+  "category": "D",
+  "owner": "/root/p14",
+  "purpose": "程序版画作者",
+  "main_user_action": "从可编辑的规则生成并重印一组版画",
+  "core_mechanism": "加权递归形状文法、仿射组合与有界展开",
+  "inputs_outputs": "规则/种子 → 可复现 SVG 及展开统计",
+  "project_path": "sprig-grammar--6e2fc8--p14",
+  "claim_event_id": "20261201-atlas-6e2fc8-P14-1",
+  "claim_sequence": 828,
+  "title": "枝谱版画机",
+  "research": false,
+  "version": "V3",
+  "status": "完成",
+  "run": "python3 sprig.py examples/kiln-type.sprig my-press --seeds 23 --separate",
+  "demo": "prints/proof.jpg",
+  "demand_evidence": "STUDIO.md",
+  "review": "REVIEW.md",
+  "verified_commit": "af17e8d3b890dcde0efc2c86eedc883d633fd102",
+  "reviewers": [
+    "/root/systems_accept_final"
+  ],
+  "evidence": [
+    "prints/proof.jpg",
+    "prints/registration.jpg",
+    "prints/kiln/edition.json"
+  ]
+}

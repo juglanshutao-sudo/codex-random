@@ -1,0 +1,213 @@
+[
+  {
+    "slug": "epochweave",
+    "name": "EpochWeave · 地震波形仪器响应时间段切分",
+    "domain": "地震台网 / 信号预处理",
+    "checked": "2026-12-01",
+    "user": "台网数据工程师或离线校正地震波形的研究者",
+    "demand": {
+      "date": "2024-06-18",
+      "url": "https://github.com/EIDA/userfeedback/issues/167",
+      "observation": "AdriaArray 与 ORFEUS 的实测记录给出 6 月 7 日下载的 StationXML 中具体通道的 epoch 重叠；另有研究者附上三次台站迁移的 XML 与多响应警告。",
+      "extra": "https://discourse.obspy.org/t/get-response-neglecting-station-start-enddate-in-inventory/830"
+    },
+    "references": [
+      {
+        "name": "ObsPy",
+        "repo": "https://github.com/obspy/obspy",
+        "url": "https://docs.obspy.org/packages/autogen/obspy.core.stream.Stream.get_gaps.html",
+        "compare": "get_gaps 比较 trace 边界和缺失样本；用户仍需把响应 epoch 对齐到连续波形内部。"
+      },
+      {
+        "name": "IRIS StationXML Validator",
+        "repo": "https://github.com/iris-edu/stationxml-validator",
+        "url": "https://iris-edu.github.io/stationxml-validator/tests.html",
+        "compare": "规则检查台站时间包含子通道等 XML 内约束；本工具另从实测样本取覆盖证据。"
+      },
+      {
+        "name": "EarthScope mseedindex",
+        "repo": "https://github.com/EarthScope/mseedindex",
+        "url": "https://github.com/EarthScope/mseedindex",
+        "compare": "索引文件标识、时间范围和字节位置至 SQLite/Postgres/JSON，可提供输入定位；切分清单另外要求每段响应归属。"
+      }
+    ],
+    "spec": "https://docs.fdsn.org/projects/stationxml/en/latest/reference.html",
+    "mechanism": "按网络、台站、位置、通道建索引。求父子 epoch 有效交集，并在每个 miniSEED 记录的整数样本网格上做扫描线分段；分类为唯一、缺失、歧义、采样率矛盾或同一瞬间的边界待审。",
+    "io": "MiniSEED 2 + StationXML → intervals.csv / JSON，含文件/记录、样本起止下标、响应 XML 路径或候选列表；输出可执行的分段选择，不修改波形。",
+    "difficulties": [
+      "20/3 Hz 等采样率在半开区间中取整；两个元数据 epoch 共用端点时保留歧义政策及原始时间。",
+      "台站重复使用代码、开放尾期或父级迁移时限定候选；读头信息时保留每条记录，避免预先 merge 掩盖重叠。"
+    ],
+    "uncertainty": "EIDA 记录的是元数据质检；需要验证用户是否直接消费按样本的切分清单，以及其边界政策。历史 ObsPy 报告不代表目前仍有同一 bug。",
+    "v0": "需 Python+ObsPy（或 libmseed）。构造 10 Hz 的 100 样本与一次非网格内部换仪器，断言两段长度之和 100，原始样本无漏无重；另测无响应、父台站迁移、相邻端点及重叠。"
+  },
+  {
+    "slug": "spreadledger",
+    "name": "SpreadLedger · 历史报纸逐页核配",
+    "domain": "馆藏数字化 / 报刊校勘",
+    "checked": "2026-12-01",
+    "user": "接收外包扫描批次的报刊馆藏质检员",
+    "demand": {
+      "date": "2026-11-03（指南更新）",
+      "url": "https://guides.loc.gov/directory-of-us-newspapers/collation-bibliographic-preparation",
+      "observation": "美国国会图书馆要求逐页记录错页、印刷异常、空白及源件缺失，摄制后用原始校勘表区分实物缺陷和摄影错误。NDNP 说明每批交付，并提供可下载的验证通过的 issue METS。",
+      "extra": "https://www.loc.gov/ndnp/guidelines/examples.html"
+    },
+    "references": [
+      {
+        "name": "Library of Congress DVV",
+        "repo": "https://github.com/LibraryOfCongress/DVV",
+        "url": "https://www.loc.gov/ndnp/tools/DVV2UserGuide_04_07_2023.pdf",
+        "compare": "对批目录/元数据/图像做技术验证并供人工查看；原件独立校勘表可指出技术上合格但内容项错位。"
+      },
+      {
+        "name": "University of Oregon Newspaper Curation App",
+        "repo": "https://github.com/uoregon-libraries/newspaper-curation-app",
+        "url": "https://uoregon-libraries.github.io/newspaper-curation-app/workflow/technical/",
+        "compare": "文件分割、质检、审批后生成 issue XML，可作为上游；独立接收方持有的是交付件和自己的校勘记录。"
+      },
+      {
+        "name": "Open ONI",
+        "repo": "https://github.com/open-oni/open-oni",
+        "url": "https://github.com/open-oni/open-oni/wiki/Create-Your-Own-Batch",
+        "compare": "使用 NDNP 批目录、METS/ALTO 与页面资产构建上线包；本工具对照源册记录生成逐页返工证据。"
+      }
+    ],
+    "spec": "https://loc.gov/ndnp/guidelines/NDNP_202628TechNotes.pdf",
+    "mechanism": "解析 NDNP issue METS/MODS 的页序、印页号、分区和 reel/frame；将馆方 CSV 中的 section、label、source_status、可选 frame 与交付页做带锚点的序列对齐，保留同分支、源件本缺及未期待扫描的空白页。",
+    "io": "METS XML + 扫描批目录 + collation.csv → crosswalk.csv 与 review.html（原册行、交付页、引用资产和异常理由）。",
+    "difficulties": [
+      "各版、各副刊都可从第 1 页重新编号；期内序号、印刷页号、卷轴帧号须分列。",
+      "重复页号造成多个最优匹配；空白/残缺原件与扫描漏拍分别计数，条件不足输出候选组。"
+    ],
+    "uncertainty": "各馆纸质校勘单的粒度和电子转录成本尚需验证；意外增页/调序只能由馆员复核。",
+    "v0": "Python 标准库，限定 NDNP 与一种 CSV 模板。采用 LOC 的 National Tribune 验证 XML 加人工编制的独立六条校勘记录；植入一页漏扫、已知空白、两个副刊同页号及孤立 FILEID，检验定位、候选保留、输入顺序确定性。"
+  },
+  {
+    "slug": "index00",
+    "name": "Index00 · 光盘镜像分轨交付对证",
+    "domain": "音频典藏 / PCM 信号比较",
+    "checked": "2026-12-01",
+    "user": "需证明光盘单镜像与分轨交付件一致的数字音频管理员",
+    "demand": {
+      "date": "2026-11-24",
+      "url": "https://github.com/popamp/popamp/issues/74",
+      "observation": "Popamp 用户提交 EAC 风格 CUE 跨 FILE 的 INDEX 00/01 实例，导致前一轨文件被误播。维护者 11 月 25 日确认修复。EAC 也明确支持把轨间间隔追加、前置或丢弃。",
+      "extra": "https://www.exactaudiocopy.org/gap-technology/"
+    },
+    "references": [
+      {
+        "name": "CUETools",
+        "repo": "https://github.com/gchudov/cuetools.net",
+        "url": "https://cue.tools/wiki/CUETools",
+        "compare": "支持多种 CUE 结构、转换与 AccurateRip 偏移验证；这里用持有的两个本地交付件逐区间对证。"
+      },
+      {
+        "name": "wavcmp",
+        "repo": "https://github.com/zholos/wavcmp",
+        "url": "https://github.com/zholos/wavcmp",
+        "compare": "按样本绝对差估计两个音频文件的相对偏移；跨文件 INDEX 归属与声明静音另须解析。"
+      },
+      {
+        "name": "pysplitcue",
+        "repo": "https://github.com/jeanslack/pysplitcue",
+        "url": "https://github.com/jeanslack/pysplitcue",
+        "compare": "该项目已归档，文档展示依据 CUE 分割并处理字符编码的原有工作流；拆轨完成后仍需比较两个布局。"
+      }
+    ],
+    "spec": "https://www.galaco.me/docs/cuesplit/en/command-line/commands/",
+    "mechanism": "在每个 INDEX 指令处记录当前 FILE，按每 CD 帧 588 个双声道采样帧构建规范化时间轴。两侧逐段流读 PCM，分别比较时间轴音频、索引位置以及实录与合成间隔的来源。",
+    "io": "两份 .cue + 16-bit/44.1-kHz stereo PCM WAV → JSON/TSV，逐段列出两侧文件/本地下标、数字样本是否相等、首次差异与索引或来源差异。",
+    "difficulties": [
+      "EAC 允许同一 TRACK 的 INDEX 00 和 01 跨两个 FILE，文件时间从零重启。",
+      "PREGAP 声明的是合成间隔；与真实零采样字节相同也保留来源差异；超出比较范围的尾样本单列。"
+    ],
+    "uncertainty": "用户可能已用 CUETools 生成统一镜像后自行对比；实际机会在带追溯行的双件验收，尚待馆方需求验证。",
+    "v0": "Python wave；两轨已知测试信号分别生成整盘和跨 FILE 分轨，要求等值且轨界正确。改变一个声道的一个样本应给出确切文件/采样帧；再测实录零值与 PREGAP 标记差异。FLAC、重采样和自动纠正读盘偏移不在首版范围。"
+  },
+  {
+    "slug": "embossfold",
+    "name": "EmbossFold · 盲文点印补张单",
+    "domain": "无障碍出版 / 纸张生产",
+    "checked": "2026-12-01",
+    "user": "为学校或图书馆点印多卷盲文的工作人员",
+    "demand": {
+      "date": "2015-02-22（Index V4 手册）；PEF 2011-09-12 修订",
+      "url": "https://www.indexbraille.com/getmedia/d9bed4d5-b318-4df6-9377-c4eb22ffedb0/User-manual-V4-eng-1_5_4_BL.pdf?ext=.pdf",
+      "observation": "设备说明记录卡纸传感器和重印文档/选区；BrailleBlaster 以页范围点印。PEF 规定每个 section 必须另起新纸，单面/双面的混排造成页号与物理纸张编号偏离。",
+      "extra": "https://braillespecs.github.io/pef/pef-specification.html"
+    },
+    "references": [
+      {
+        "name": "APH BrailleBlaster",
+        "repo": "https://github.com/aphtech/brailleblaster",
+        "url": "https://www.brailleblaster.org/docs/manual/manualV2.php",
+        "compare": "输出 PEF、管理分卷、按页选择点印范围，面向编校与驱动设置。"
+      },
+      {
+        "name": "Dotify CLI",
+        "repo": "https://github.com/brailleapps/dotify-cli",
+        "url": "https://github.com/brailleapps/dotify-cli",
+        "compare": "验证 PEF、驱动点印并按卷拆分；补张以既有纸本的物理纸号为目标。"
+      },
+      {
+        "name": "DAISY Pipeline Braille",
+        "repo": "https://github.com/daisy/pipeline-modules",
+        "url": "https://daisy.github.io/pipeline/modules/braille/zedai-to-pef/doc/",
+        "compare": "将 ZedAI 文字排版至 PEF，包括断行和页布局；补张文件要保持原页点字不变。"
+      }
+    ],
+    "spec": "https://braillespecs.github.io/pef/pef-specification.html",
+    "mechanism": "解析 PEF 的 volume→section→page，继承布局属性；对普通平张单/双面（非骑马订）建立物理纸张正反面映射。按卷与坏纸纸号抽取成对面页，为空背标注隐含空白，写出同布局补印 PEF。",
+    "io": "PEF 1.0 + 一组卷内纸号 → sheets.csv 与 replacement.pef；含原卷、区段、页序、正背、实际点字行；不需专用硬件即可核对文件。",
+    "difficulties": [
+      "单/双面可按区段覆盖，奇数页 section 结束必须空背，下一 section 从新纸开始。",
+      "不能把选定区间压成新页序导致反面跑到正面；剔除其余页仍需保留继承的行距、空行和 6/8 点字符。"
+    ],
+    "uncertainty": "部分机器控制台可直接重印选区；跨设备及混合 section 的频率须请操作员验证。物理点印效果需另行用选定硬件确认。",
+    "v0": "Python XML；构造 3 页双面 + 2 页单面 + 2 页双面，恰为 5 张纸。抽取纸 2、4、5；验证其分别为 [p3,空]、[p5,空]、[p6,p7]，与原页点字行逐字相同，导出 PEF 通过 Relax NG（可选 lxml 或 Jing）。"
+  },
+  {
+    "slug": "revisitcarry",
+    "name": "RevisitCarry · 按记录交付可解引用的 WARC 子集",
+    "domain": "网页档案 / 记录依赖图",
+    "checked": "2026-12-01",
+    "backup": true,
+    "user": "为研究者导出选定抓取记录而需保留去重正文的网络档案员",
+    "demand": {
+      "date": "2022-08-05（斯坦福调试页编辑日期）",
+      "url": "https://github.com/sul-dlss/was-pywb/wiki/Debugging",
+      "observation": "斯坦福文档记录 replay 故障的排查，提及 revisit 可能妨碍正文查找；Common Crawl CDX Toolkit 的 TODO 直接指出生成 WARC 时应改进 revisit 处理。",
+      "extra": "https://github.com/commoncrawl/cdx_toolkit"
+    },
+    "references": [
+      {
+        "name": "National Library of Norway Warchaeology",
+        "repo": "https://github.com/NationalLibraryOfNorway/warchaeology",
+        "url": "https://github.com/NationalLibraryOfNorway/warchaeology",
+        "compare": "强近邻：redupe 已支持审计和按年月日重组为可独立回放的集合；机会只在任意原始 record-ID 选择及保留原记录身份的交付清单。"
+      },
+      {
+        "name": "pywb",
+        "repo": "https://github.com/webrecorder/pywb",
+        "url": "https://github.com/webrecorder/pywb/wiki/PyWb-Record-Lookup-and-Revisits",
+        "compare": "回放时结合 revisit 头和原记录正文，无法找到时失败；可用作离线验收参照。"
+      },
+      {
+        "name": "warcio",
+        "repo": "https://github.com/webrecorder/warcio",
+        "url": "https://warcio.readthedocs.io/en/latest/",
+        "compare": "提供流式读写与按偏移提取单条记录；导出要对多份文件的目标记录求闭包并记录入选理由。"
+      }
+    ],
+    "spec": "https://iipc.github.io/warc-specifications/specifications/warc-format/warc-1.1/",
+    "mechanism": "两遍扫描建立 Record-ID、URI+date、payload digest 索引，从用户选择的种子按显式引用查找原 payload，保留来源记录头和身份，输出最小已解析依赖集以及冲突和缺失。",
+    "io": "本地 WARC/WARC.GZ + seeds.txt → subset.warc.gz + manifest.json；manifest 区分请求记录、依赖、未解析和歧义。",
+    "difficulties": [
+      "同一摘要可对应不同 URI 或不同 HTTP 响应头；只在匹配规则无冲突时认定正文归属。",
+      "重复 ID、循环、悬空引用和跨 gzip 成员的记录位置都需处理；筛选时不能遗漏记录自己的 revisit 头。"
+    ],
+    "uncertainty": "近邻已覆盖定期重组；若馆员只按日期切分即无独立开发理由。这里的闭包只保证支持的 revisit 正文可解引用，不保证网页子资源完整。",
+    "v0": "Python+warcio，限 identical-payload-digest profile。跨两个输入文件构造一个响应和两个 revisit，单选 revisit 后只输出它与必要原文；导出后离线解引用应同 SHA 摘要，删原文必须报告未解决并返回非零。"
+  }
+]

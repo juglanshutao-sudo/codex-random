@@ -1,0 +1,116 @@
+{
+  "source_revision": "https://raw.githubusercontent.com/pymatchmaker/matchmaker-benchmark-data/07f176614f2b00a3373e772ba684ba896ff44a41/asap/match/",
+  "source_sha256": {
+    "Bach_Fugue_bwv_858_VuV01M.match": "4ea41e45624197d60d85fd8045d00c65b3ee86e8f154127e8d854de3617d86f0",
+    "Bach_Fugue_bwv_862_Song04M.match": "5880c6ce188798606a85452604fde7f17c4d47f9c5c61a49909df42bae92bf00",
+    "Bach_Fugue_bwv_863_LeeN01M.match": "26a84add9defaff7d25b9711a138ba35faa5ae5b91dd703a304720f437d7f4fc"
+  },
+  "automatic": {
+    "learned": {
+      "true_pairs": 59,
+      "reference_pairs": 63,
+      "predicted_pairs": 63,
+      "exact_takes": 2,
+      "pair_f1": 0.9365079365079365
+    },
+    "baseline": {
+      "true_pairs": 61,
+      "reference_pairs": 63,
+      "predicted_pairs": 63,
+      "exact_takes": 2,
+      "pair_f1": 0.9682539682539683
+    }
+  },
+  "excerpts": [
+    {
+      "source": "Bach_Fugue_bwv_858_VuV01M.match",
+      "n_score": 24,
+      "reference_pairs": 20,
+      "reference_path": "DDMMDDMMMMMMMMMMMMMMMMMM",
+      "confirmed_pair": [
+        8,
+        4
+      ],
+      "systems": {
+        "fixed": {
+          "path": "DDDDMMMMMMMMMMMMMMMMMMMM",
+          "correct_pairs": 18,
+          "predicted_pairs": 20,
+          "other_pair_f1": 0.8947368421052632
+        },
+        "learned": {
+          "path": "MMMMDDDDMMMMMMMMMMMMMMMM",
+          "correct_pairs": 16,
+          "predicted_pairs": 20,
+          "other_pair_f1": 0.8205128205128205
+        },
+        "one_confirmed_pair": {
+          "path": "MMMDDDDMMMMMMMMMMMMMMMMM",
+          "correct_pairs": 17,
+          "predicted_pairs": 20,
+          "other_pair_f1": 0.8421052631578947
+        }
+      }
+    },
+    {
+      "source": "Bach_Fugue_bwv_862_Song04M.match",
+      "n_score": 24,
+      "reference_pairs": 24,
+      "reference_path": "MMMMMMMMMMMMMMMMMMMMMMMM",
+      "confirmed_pair": [
+        8,
+        8
+      ],
+      "systems": {
+        "fixed": {
+          "path": "MMMMMMMMMMMMMMMMMMMMMMMM",
+          "correct_pairs": 24,
+          "predicted_pairs": 24,
+          "other_pair_f1": 1.0
+        },
+        "learned": {
+          "path": "MMMMMMMMMMMMMMMMMMMMMMMM",
+          "correct_pairs": 24,
+          "predicted_pairs": 24,
+          "other_pair_f1": 1.0
+        },
+        "one_confirmed_pair": {
+          "path": "MMMMMMMMMMMMMMMMMMMMMMMM",
+          "correct_pairs": 24,
+          "predicted_pairs": 24,
+          "other_pair_f1": 1.0
+        }
+      }
+    },
+    {
+      "source": "Bach_Fugue_bwv_863_LeeN01M.match",
+      "n_score": 21,
+      "reference_pairs": 19,
+      "reference_path": "MMMMMMMMMMMMMMMMMMMDD",
+      "confirmed_pair": [
+        8,
+        8
+      ],
+      "systems": {
+        "fixed": {
+          "path": "MMMMMMMMMMMMMMMMMMMDD",
+          "correct_pairs": 19,
+          "predicted_pairs": 19,
+          "other_pair_f1": 1.0
+        },
+        "learned": {
+          "path": "MMMMMMMMMMMMMMMMMMMDD",
+          "correct_pairs": 19,
+          "predicted_pairs": 19,
+          "other_pair_f1": 1.0
+        },
+        "one_confirmed_pair": {
+          "path": "MMMMMMMMMMMMMMMMMMMDD",
+          "correct_pairs": 19,
+          "predicted_pairs": 19,
+          "other_pair_f1": 1.0
+        }
+      }
+    }
+  ]
+}

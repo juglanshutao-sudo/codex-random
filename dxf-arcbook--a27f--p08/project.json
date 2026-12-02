@@ -1,0 +1,42 @@
+{
+  "batch_id": "20261201-a27f6d49",
+  "project_id": "20261201-a27f6d49-P08",
+  "title": "DXF Arcbook · 多段线圆弧账本",
+  "path": "dxf-arcbook--a27f--p08",
+  "category": "C",
+  "owner": "/root/p08",
+  "purpose": "制图人员核对二维闭合轮廓的弧长和面积",
+  "main_user_action": "导入 DXF，经原句柄定位图元，将逐段圆心、扫角、长度和面积输出为 JSON 或 CSV",
+  "core_mechanism": "读取LWPOLYLINE弓高系数，逐段推导圆心、扫角和带弓形的有向面积",
+  "keywords": [
+    "ASCII DXF",
+    "LWPOLYLINE",
+    "bulge",
+    "OCS",
+    "圆弧有向面积",
+    "来源行号"
+  ],
+  "entrypoint": "python3 arcbook.py --help",
+  "preview": "evidence/workshop.png",
+  "evidence": [
+    "docs/stages.md",
+    "examples/workshop.dxf",
+    "evidence/workshop.json",
+    "evidence/workshop.csv",
+    "evidence/v0.txt",
+    "evidence/v1-tests.txt",
+    "evidence/v2-tests.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-comparison.txt"
+  ],
+  "review_status": "独立复核通过",
+  "status": "独立复核通过",
+  "slot": "P08",
+  "version": "91d4fd6502cdc7682cd1cfbf61f183df5ac83cb0",
+  "run": "python arcbook.py examples/workshop.dxf",
+  "demo": "evidence/workshop.png",
+  "review": "docs/review.md",
+  "reviews": [
+    "docs/review.md"
+  ]
+}

@@ -1,0 +1,4 @@
+arr_date,arr_time,arr_trip,arr_route,arr_service,arr_seq,dep_date,dep_time,dep_trip,dep_route,dep_service,dep_seq,wait_s,minimum_s,slack_s,rule,status
+2025-01-03,24:04:00,IN,F,FRI,2,2025-01-04,00:07:00,NEXT,G,ADD,1,180,,,transfers.txt#3/type=4,review_linked_trips
+2025-01-03,24:04:00,IN,F,FRI,2,2025-01-03,24:08:00,LATE,J,FRI,1,240,300,-60,transfers.txt#2/type=2,short
+2025-01-03,24:04:00,IN,F,FRI,2,2025-01-04,00:09:00,BLOCK,K,ADD,1,300,300,0,transfers.txt#2/type=2,sufficient

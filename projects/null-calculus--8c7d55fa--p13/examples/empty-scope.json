@@ -1,0 +1,7 @@
+{
+  "title": "工时筛选：当前抽取域中没有满足先决条件的记录",
+  "domains": {"hours": [null, -1]},
+  "assume": "hours >= 0",
+  "left": "hours > 40",
+  "right": "FALSE"
+}

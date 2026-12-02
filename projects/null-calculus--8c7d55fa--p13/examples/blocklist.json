@@ -1,0 +1,6 @@
+{
+  "title": "风控报表：删除屏蔽列表中的空值",
+  "domains": {"country": ["US", null, "CN", "FR"]},
+  "left": "country NOT IN ('US', NULL)",
+  "right": "country <> 'US'"
+}

@@ -1,0 +1,1318 @@
+{
+  "reference_sha256": "fbb9137277814f6d41fbe703ab75fa3b9b230c05913bbfe1616350ca2e02f7b4",
+  "corpus_sha256": "ff6fe2ee132a08318d4ae646a062ff6f421c83db2bcea12438b46ca355406a54",
+  "reference_seed": 1301,
+  "holdout_paragraphs": 166,
+  "comparisons": [
+    {
+      "mode": "seed",
+      "seed": 17,
+      "omitted_groups": [],
+      "train_groups": 67,
+      "fit": {
+        "iterations": 193,
+        "converged": true
+      },
+      "relative_error": 0.9692746243999447,
+      "matched_topics": [
+        {
+          "reference": 1,
+          "alternative": 4,
+          "cosine": 0.9818241727294532,
+          "top10_jaccard": 0.8181818181818182
+        },
+        {
+          "reference": 2,
+          "alternative": 6,
+          "cosine": 0.9903438462408243,
+          "top10_jaccard": 0.8181818181818182
+        },
+        {
+          "reference": 3,
+          "alternative": 2,
+          "cosine": 0.3106452470947385,
+          "top10_jaccard": 0.05263157894736842
+        },
+        {
+          "reference": 4,
+          "alternative": 3,
+          "cosine": 0.8766841241987291,
+          "top10_jaccard": 0.5384615384615384
+        },
+        {
+          "reference": 5,
+          "alternative": 1,
+          "cosine": 0.9964800888246587,
+          "top10_jaccard": 1.0
+        },
+        {
+          "reference": 6,
+          "alternative": 5,
+          "cosine": 0.9402898355093132,
+          "top10_jaccard": 0.5384615384615384
+        }
+      ],
+      "paired_holdout": 166,
+      "unassigned_in_either": 0,
+      "top1_agreement": 0.8012048192771084,
+      "changed": [
+        {
+          "id": "F15-p10",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F20-p07",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 2
+        },
+        {
+          "id": "F20-p08",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F20-p12",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F25-p01",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F25-p04",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 2
+        },
+        {
+          "id": "F25-p05",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F25-p06",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F25-p07",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F25-p08",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F25-p09",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F30-p01",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 2
+        },
+        {
+          "id": "F30-p08",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F30-p09",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F35-p02",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F35-p04",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F35-p08",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F45-p04",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F45-p07",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F50-p04",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F50-p10",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F55-p01",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F55-p02",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F55-p03",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F55-p04",
+          "reference_topic": 5,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F55-p05",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F55-p06",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F60-p03",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F60-p07",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F60-p08",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F65-p06",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F70-p09",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F75-p05",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        }
+      ]
+    },
+    {
+      "mode": "seed",
+      "seed": 59,
+      "omitted_groups": [],
+      "train_groups": 67,
+      "fit": {
+        "iterations": 465,
+        "converged": true
+      },
+      "relative_error": 0.9695331025834872,
+      "matched_topics": [
+        {
+          "reference": 1,
+          "alternative": 6,
+          "cosine": 0.903159447963547,
+          "top10_jaccard": 0.25
+        },
+        {
+          "reference": 2,
+          "alternative": 1,
+          "cosine": 0.9479654793293004,
+          "top10_jaccard": 0.6666666666666666
+        },
+        {
+          "reference": 3,
+          "alternative": 5,
+          "cosine": 0.28856185394061595,
+          "top10_jaccard": 0.0
+        },
+        {
+          "reference": 4,
+          "alternative": 2,
+          "cosine": 0.8506748277026464,
+          "top10_jaccard": 0.5384615384615384
+        },
+        {
+          "reference": 5,
+          "alternative": 3,
+          "cosine": 0.9961268206566516,
+          "top10_jaccard": 0.8181818181818182
+        },
+        {
+          "reference": 6,
+          "alternative": 4,
+          "cosine": 0.9903646743605079,
+          "top10_jaccard": 0.8181818181818182
+        }
+      ],
+      "paired_holdout": 166,
+      "unassigned_in_either": 0,
+      "top1_agreement": 0.6506024096385542,
+      "changed": [
+        {
+          "id": "F05-p02",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F05-p06",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F05-p07",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F10-p05",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 5
+        },
+        {
+          "id": "F15-p02",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F15-p04",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F15-p05",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F15-p07",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F15-p10",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F20-p07",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 2
+        },
+        {
+          "id": "F20-p08",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F25-p04",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 2
+        },
+        {
+          "id": "F25-p05",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F25-p06",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F25-p07",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F25-p08",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F25-p09",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F25-p10",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F30-p01",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 2
+        },
+        {
+          "id": "F30-p05",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F30-p06",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F30-p08",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F30-p09",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F35-p04",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F40-p07",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F40-p09",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F40-p10",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F45-p02",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F45-p03",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F45-p04",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F45-p05",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F45-p09",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F50-p01",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F50-p04",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F50-p10",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F55-p02",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F55-p04",
+          "reference_topic": 5,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F55-p05",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F55-p06",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F55-p08",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F60-p05",
+          "reference_topic": 5,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F60-p07",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F60-p08",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F65-p04",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 6
+        },
+        {
+          "id": "F65-p06",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F70-p01",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F70-p03",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F70-p09",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F70-p10",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 5
+        },
+        {
+          "id": "F75-p03",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F80-p05",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F80-p10",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 2
+        },
+        {
+          "id": "F85-p01",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F85-p02",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F85-p03",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F85-p05",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F85-p06",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F85-p09",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        }
+      ]
+    },
+    {
+      "mode": "seed",
+      "seed": 211,
+      "omitted_groups": [],
+      "train_groups": 67,
+      "fit": {
+        "iterations": 259,
+        "converged": true
+      },
+      "relative_error": 0.9695330025789274,
+      "matched_topics": [
+        {
+          "reference": 1,
+          "alternative": 3,
+          "cosine": 0.9034859202229744,
+          "top10_jaccard": 0.25
+        },
+        {
+          "reference": 2,
+          "alternative": 1,
+          "cosine": 0.9479922248193389,
+          "top10_jaccard": 0.6666666666666666
+        },
+        {
+          "reference": 3,
+          "alternative": 4,
+          "cosine": 0.28819250219778814,
+          "top10_jaccard": 0.0
+        },
+        {
+          "reference": 4,
+          "alternative": 5,
+          "cosine": 0.8508006531646203,
+          "top10_jaccard": 0.5384615384615384
+        },
+        {
+          "reference": 5,
+          "alternative": 6,
+          "cosine": 0.996132023282068,
+          "top10_jaccard": 0.8181818181818182
+        },
+        {
+          "reference": 6,
+          "alternative": 2,
+          "cosine": 0.9903790069219242,
+          "top10_jaccard": 0.8181818181818182
+        }
+      ],
+      "paired_holdout": 166,
+      "unassigned_in_either": 0,
+      "top1_agreement": 0.6506024096385542,
+      "changed": [
+        {
+          "id": "F05-p02",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F05-p06",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F05-p07",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F10-p05",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 5
+        },
+        {
+          "id": "F15-p02",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F15-p04",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F15-p05",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F15-p07",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F15-p10",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F20-p07",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 2
+        },
+        {
+          "id": "F20-p08",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F25-p04",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 2
+        },
+        {
+          "id": "F25-p05",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F25-p06",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F25-p07",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F25-p08",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F25-p09",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F25-p10",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F30-p01",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 2
+        },
+        {
+          "id": "F30-p05",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F30-p06",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F30-p08",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F30-p09",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F35-p04",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F40-p07",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F40-p09",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F40-p10",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F45-p02",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F45-p03",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F45-p04",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F45-p05",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F45-p09",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F50-p01",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F50-p04",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F50-p10",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F55-p02",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F55-p04",
+          "reference_topic": 5,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F55-p05",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F55-p06",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F55-p08",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F60-p05",
+          "reference_topic": 5,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F60-p07",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F60-p08",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F65-p04",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F65-p06",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F70-p01",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F70-p03",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F70-p09",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F70-p10",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 5
+        },
+        {
+          "id": "F75-p03",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F80-p05",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F80-p10",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 2
+        },
+        {
+          "id": "F85-p01",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F85-p02",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F85-p03",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F85-p05",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F85-p06",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F85-p09",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        }
+      ]
+    },
+    {
+      "mode": "omit_groups",
+      "seed": 1301,
+      "omitted_groups": [
+        "F31",
+        "F77",
+        "F69",
+        "F59",
+        "F81",
+        "F08",
+        "F33",
+        "F66",
+        "F67",
+        "F56",
+        "F36",
+        "F13",
+        "F24"
+      ],
+      "train_groups": 54,
+      "fit": {
+        "iterations": 230,
+        "converged": true
+      },
+      "relative_error": 0.9688227100241471,
+      "matched_topics": [
+        {
+          "reference": 1,
+          "alternative": 5,
+          "cosine": 0.7986722781677651,
+          "top10_jaccard": 0.25
+        },
+        {
+          "reference": 2,
+          "alternative": 1,
+          "cosine": 0.9016462007204823,
+          "top10_jaccard": 0.42857142857142855
+        },
+        {
+          "reference": 3,
+          "alternative": 3,
+          "cosine": 0.527208511644792,
+          "top10_jaccard": 0.0
+        },
+        {
+          "reference": 4,
+          "alternative": 4,
+          "cosine": 0.9459284651027753,
+          "top10_jaccard": 0.6666666666666666
+        },
+        {
+          "reference": 5,
+          "alternative": 2,
+          "cosine": 0.9801585990188331,
+          "top10_jaccard": 0.8181818181818182
+        },
+        {
+          "reference": 6,
+          "alternative": 6,
+          "cosine": 0.6968907816111423,
+          "top10_jaccard": 0.25
+        }
+      ],
+      "paired_holdout": 166,
+      "unassigned_in_either": 0,
+      "top1_agreement": 0.5963855421686747,
+      "changed": [
+        {
+          "id": "F05-p02",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F05-p05",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F05-p08",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F10-p02",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 6
+        },
+        {
+          "id": "F10-p05",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F10-p11",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F15-p01",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F15-p02",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F15-p04",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F15-p05",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F15-p10",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F20-p01",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 2
+        },
+        {
+          "id": "F20-p04",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 2
+        },
+        {
+          "id": "F20-p07",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 2
+        },
+        {
+          "id": "F25-p01",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F25-p03",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F25-p04",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 2
+        },
+        {
+          "id": "F25-p06",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 5
+        },
+        {
+          "id": "F25-p07",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F25-p08",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F25-p10",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F30-p02",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F30-p03",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F30-p05",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F30-p06",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F30-p08",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F30-p10",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F35-p05",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 6
+        },
+        {
+          "id": "F35-p08",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 6
+        },
+        {
+          "id": "F40-p07",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F40-p09",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F40-p10",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F45-p01",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F45-p02",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F45-p03",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F45-p04",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F45-p06",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F45-p09",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F45-p10",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F50-p01",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F50-p10",
+          "reference_topic": 3,
+          "aligned_alternative_topic": 6
+        },
+        {
+          "id": "F55-p01",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 6
+        },
+        {
+          "id": "F55-p03",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 6
+        },
+        {
+          "id": "F55-p04",
+          "reference_topic": 5,
+          "aligned_alternative_topic": 6
+        },
+        {
+          "id": "F55-p07",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 6
+        },
+        {
+          "id": "F55-p09",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F60-p01",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F60-p02",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F60-p03",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 6
+        },
+        {
+          "id": "F65-p01",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 5
+        },
+        {
+          "id": "F65-p08",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F65-p09",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 2
+        },
+        {
+          "id": "F70-p01",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F70-p02",
+          "reference_topic": 5,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F70-p03",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F70-p09",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F75-p03",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F75-p04",
+          "reference_topic": 6,
+          "aligned_alternative_topic": 1
+        },
+        {
+          "id": "F75-p05",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 6
+        },
+        {
+          "id": "F75-p06",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F80-p05",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 4
+        },
+        {
+          "id": "F80-p09",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F80-p10",
+          "reference_topic": 4,
+          "aligned_alternative_topic": 2
+        },
+        {
+          "id": "F85-p01",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F85-p02",
+          "reference_topic": 2,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F85-p03",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        },
+        {
+          "id": "F85-p06",
+          "reference_topic": 1,
+          "aligned_alternative_topic": 3
+        }
+      ]
+    }
+  ]
+}

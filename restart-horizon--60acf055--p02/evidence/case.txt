@@ -1,0 +1,19 @@
+bimodal   deadline=12   restart cost=8   fixed cut=4   Luby scale=2
+policy                 P(finish)      percent
+never                        1/3     33.333%
+fixed                        1/3     33.333%
+luby                         5/9     55.556%
+preset winner(s): luby
+fixed-family oracle: 5/9   tied cuts in 1..D: 2
+
+never    try   start     cap    work   cost*        P(first hit)        P(still out)
+          1       0      12      12       0                 1/3                 2/3
+
+fixed    try   start     cap    work   cost*        P(first hit)        P(still out)
+          1       0       4       4       8                 1/3                 2/3
+
+luby    try   start     cap    work   cost*        P(first hit)        P(still out)
+          1       0       2       2       8                 1/3                 2/3
+          2      10       2       2       0                 2/9                 4/9
+
+* Wall ticks charged if this attempt fails, clipped at deadline. Work is the available window.

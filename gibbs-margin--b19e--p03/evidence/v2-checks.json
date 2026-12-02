@@ -1,0 +1,70 @@
+{
+  "custom_widths": [
+    {
+      "budget": 14,
+      "method": "dirichlet",
+      "points": 30,
+      "width": 0.04515666728192037,
+      "refinement": {
+        "status": "refined",
+        "points": 960,
+        "width": 0.02970423553821068,
+        "delta_from_requested_grid": -0.015452431743709687,
+        "threshold_availability_agrees": true
+      }
+    },
+    {
+      "budget": 14,
+      "method": "fejer",
+      "points": 30,
+      "width": 0.08170928925290377,
+      "refinement": {
+        "status": "refined",
+        "points": 960,
+        "width": 0.07193932187944865,
+        "delta_from_requested_grid": -0.009769967373455118,
+        "threshold_availability_agrees": true
+      }
+    },
+    {
+      "budget": 31,
+      "method": "dirichlet",
+      "points": 64,
+      "width": 0.021215942973902405,
+      "refinement": {
+        "status": "refined",
+        "points": 2048,
+        "width": 0.014159617870993723,
+        "delta_from_requested_grid": -0.007056325102908682,
+        "threshold_availability_agrees": true
+      }
+    },
+    {
+      "budget": 31,
+      "method": "fejer",
+      "points": 64,
+      "width": 0.037756914498449354,
+      "refinement": {
+        "status": "refined",
+        "points": 2048,
+        "width": 0.033488116109567936,
+        "delta_from_requested_grid": -0.004268798388881417,
+        "threshold_availability_agrees": true
+      }
+    }
+  ],
+  "fejer_in_range_ripple": {
+    "duty": "1/3",
+    "budget": 31,
+    "phase": [
+      0.36363636363636365,
+      0.3654833722,
+      0.3675
+    ],
+    "value": [
+      0.046233894229703004,
+      0.04626875108751639,
+      0.04608561249567217
+    ]
+  }
+}

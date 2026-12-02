@@ -1,0 +1,53 @@
+{
+  "project_id": "20261201-d389ba24-P12",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "path": "rose-lathe--d389ba24--p12",
+  "title": "玑镂车床",
+  "category": "A",
+  "purpose": "根据轮形和传动比制作可重绘的玑镂版画",
+  "main_user_action": "组合机械玫瑰花轮和传动比渲刻原创线画",
+  "core_mechanism": "让有理传动比产生闭合刻线，按曲线误差采样，再为每条封闭线选择起笔顶点以缩短组内抬笔行程。",
+  "inputs_outputs": "轮形/传动配方→可复现矢量版画",
+  "technology": "Python 标准库、SVG 矢量版画",
+  "keywords": [
+    "玑镂",
+    "封闭曲线",
+    "绘图仪"
+  ],
+  "run": "python lathe.py recipes/two-tides.json pen.svg --bare --pen-order",
+  "demo": "prints/two-tides.png",
+  "review": "reviews/final.md",
+  "review_sources": [
+    "reviews/A.md"
+  ],
+  "version": "V3",
+  "source_commit": "61afe625692af72ea6b0cd543125c3253c0c5e91",
+  "status": "完成",
+  "research": false,
+  "demand": false,
+  "quota": {
+    "research": false,
+    "demand": false,
+    "basis": "《两潮》双轮图版可从配方重制。独立回读两版坐标，画线总长均为 24,088.8703 mm，组内抬笔行程由 18.8284 mm 降至 15.8444 mm。",
+    "evidence": []
+  },
+  "evidence": [
+    "evidence/compare_ink.py",
+    "evidence/ink-comparison.txt",
+    "evidence/nocturne-travel.json",
+    "evidence/nocturne.json",
+    "evidence/seed-bank-travel.json",
+    "evidence/seed-bank.json",
+    "evidence/tests.txt",
+    "evidence/two-tides-travel.json",
+    "evidence/two-tides.json",
+    "evidence/v0.txt",
+    "prints/two-tides.svg",
+    "recipes/two-tides.json",
+    "prints/two-tides.png"
+  ],
+  "limitations": "距离排除了入场、离场和换色移动，节省时间尚无实机测量。",
+  "audience": "几何版画创作者"
+}

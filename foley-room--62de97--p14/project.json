@@ -1,0 +1,41 @@
+{
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P14",
+  "slot": "P14",
+  "name": "foley-room",
+  "category": "D",
+  "purpose": "声剧作者将场景脚本编排为可回听的拟音片段",
+  "core_mechanism": "逐事件调度、合成拟音与声像混合，输出带时间点的制作清单",
+  "inputs_outputs": "自定义场景脚本→音频母带与 cue sheet",
+  "project_path": "foley-room--62de97--p14",
+  "owner": "/root/p14",
+  "claim_sequence": 286,
+  "schema_version": "1.0",
+  "title": "无声放映",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code_commit": "ceaeb2d3ed05b1079e2f0b412a9144acfd26b992",
+  "initial_review_commit": "ef05ac97249535718a56e1290ab80ae2cc71afbc",
+  "initial_reviewers": [
+    "/root"
+  ],
+  "final_reviewer": "/root/close_av",
+  "development_assistants": [
+    "/root/finish_art"
+  ],
+  "exploration": false,
+  "demand_evidence": [],
+  "references": [
+    "https://github.com/audacity/audacity",
+    "https://github.com/csound/csound",
+    "https://github.com/MarcTheSpark/scamp"
+  ],
+  "run": "python foley.py scores/last-key.json take-01",
+  "demo": "evidence/ferry/master.wav",
+  "review": "reviews/README.md",
+  "evidence": [
+    "evidence/ferry/master.wav",
+    "reviews/P14-final.md"
+  ],
+  "finding": "两部原创声剧可编辑、独奏与分轨。9/6 轨重组逐样本误差均至多 1 个 PCM16 量化单位。"
+}

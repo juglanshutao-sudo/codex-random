@@ -15,11 +15,40 @@
   "owner": "/root/p16",
   "claim_sequence": 112,
   "coordination_commit": "53696282a16ee0cac2bb663534ac790f1d99a23b",
-  "status": "registered",
-  "version": null,
+  "status": "completed",
+  "version": "V3",
   "exploration": false,
-  "demand_evidence": [],
-  "references": [],
-  "review": [],
-  "evidence": []
+  "demand_evidence": [
+    "stereofold--8fd9--p16/docs/design.md",
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P16/formats_review.md"
+  ],
+  "references": [
+    "https://netpbm.sourceforge.net/doc/pamstereogram.html",
+    "https://hdl.handle.net/10289/47",
+    "https://giantpand2000.github.io/stereogen-docs/guide/en-US/",
+    "https://github.com/Scherlac/stereogram",
+    "https://netpbm.sourceforge.net/doc/pgm.html",
+    "https://www.libpng.org/pub/png/spec/iso/index-object.html"
+  ],
+  "review": "../_lab/batches/20261202-8fd9f3ac07/reviews/P16/formats_review.md",
+  "evidence": [
+    "stereofold--8fd9--p16/evidence/v2-oracle-rerun.txt",
+    "stereofold--8fd9--p16/evidence/v3-plate-trials.json",
+    "stereofold--8fd9--p16/examples/bell-recovery/recovered.png"
+  ],
+  "v1_commit": "f4db4646a4ef46efee646683e65217ed54b836ee",
+  "verified_code_commit": "39313107e3f151e5b2906d51043923eda4582f4a",
+  "run": "python3 stereofold.py verify examples/pelagic-bell",
+  "demo": "examples/pelagic-bell/sheet.pdf",
+  "reviews": [
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P16/formats_review.md"
+  ],
+  "reviewers": [
+    "/root/formats_review"
+  ],
+  "comparison_document": "docs/design.md",
+  "preview": "evidence/print-preview.png",
+  "verified_delivery_commit": "812d2421bdaee8dad481f348e792b280bac903c9",
+  "coordination_completion_commit": "4fd896cb62152d7afb46e6c42b1410a2b1921291",
+  "featured_result": "examples/pelagic-bell/sheet.pdf"
 }

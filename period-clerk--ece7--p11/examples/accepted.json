@@ -1,0 +1,283 @@
+{
+  "candidate_count": 15,
+  "confirmed_count": 4,
+  "id": "rehearsal-notes",
+  "offsets": "Unicode code points, zero-based [start,end)",
+  "review": [
+    {
+      "decision": null,
+      "end": 112,
+      "largest_logit_terms": {
+        "gap/right=gap/other": -1.231570944004149,
+        "innerdot=False": 1.1311604570776181,
+        "rs=other": -2.0321100517542265
+      },
+      "left": "ylophone came first.\n“Wait... really?”",
+      "mark_end": 111,
+      "mark_start": 110,
+      "p_boundary": 0.5065377934675751,
+      "prediction": 1,
+      "right": " she asked. Capt. Moss nodded. Cue No."
+    },
+    {
+      "decision": 0,
+      "end": 41,
+      "largest_logit_terms": {
+        "gap/right=gap/title": 1.2119614481723169,
+        "innerdot=True": -1.7672559463770703,
+        "rs=title": 1.2119614481723169
+      },
+      "left": "记录 🎭】 Director’s notebook\nAt 3.45 p.m.",
+      "mark_end": 41,
+      "mark_start": 40,
+      "p_boundary": 0.5926387342932233,
+      "prediction": 1,
+      "right": " Iris checked the deck. Cue No. Xyloph"
+    },
+    {
+      "decision": 0,
+      "end": 72,
+      "largest_logit_terms": {
+        "gap/right=gap/title": 1.2119614481723169,
+        "innerdot=False": 1.1311604570776181,
+        "rs=title": 1.2119614481723169
+      },
+      "left": "45 p.m. Iris checked the deck. Cue No.",
+      "mark_end": 72,
+      "mark_start": 71,
+      "p_boundary": 0.323096357806057,
+      "prediction": 0,
+      "right": " Xylophone came first.\n“Wait... really"
+    },
+    {
+      "decision": 0,
+      "end": 150,
+      "largest_logit_terms": {
+        "gap/right=gap/title": 1.2119614481723169,
+        "innerdot=False": 1.1311604570776181,
+        "rs=title": 1.2119614481723169
+      },
+      "left": " she asked. Capt. Moss nodded. Cue No.",
+      "mark_end": 150,
+      "mark_start": 149,
+      "p_boundary": 0.32076579823081425,
+      "prediction": 0,
+      "right": " Lantern followed.\nThe chalk read “fin"
+    },
+    {
+      "decision": 0,
+      "end": 129,
+      "largest_logit_terms": {
+        "gap/right=gap/title": 1.2119614481723169,
+        "innerdot=False": 1.1311604570776181,
+        "rs=title": 1.2119614481723169
+      },
+      "left": "st.\n“Wait... really?” she asked. Capt.",
+      "mark_end": 129,
+      "mark_start": 128,
+      "p_boundary": 0.8218765791422299,
+      "prediction": 1,
+      "right": " Moss nodded. Cue No. Lantern followed"
+    },
+    {
+      "decision": null,
+      "end": 103,
+      "largest_logit_terms": {
+        "gap/right=gap/other": -1.231570944004149,
+        "innerdot=False": 1.1311604570776181,
+        "rs=other": -2.0321100517542265
+      },
+      "left": "Cue No. Xylophone came first.\n“Wait...",
+      "mark_end": 103,
+      "mark_start": 100,
+      "p_boundary": 0.03912988905197643,
+      "prediction": 0,
+      "right": " really?” she asked. Capt. Moss nodded"
+    },
+    {
+      "decision": null,
+      "end": 34,
+      "largest_logit_terms": {
+        "gap=adjacent": -1.652955596636835,
+        "innerdot=False": 1.1311604570776181,
+        "len=1": -1.9844023194981502
+      },
+      "left": "【排练记录 🎭】 Director’s notebook\nAt 3.",
+      "mark_end": 34,
+      "mark_start": 33,
+      "p_boundary": 0.027460296959739332,
+      "prediction": 0,
+      "right": "45 p.m. Iris checked the deck. Cue No."
+    },
+    {
+      "decision": null,
+      "end": 190,
+      "largest_logit_terms": {
+        "gap/right=gap/title": 1.2119614481723169,
+        "innerdot=False": 1.1311604570776181,
+        "rs=title": 1.2119614481723169
+      },
+      "left": "antern followed.\nThe chalk read “fin.”",
+      "mark_end": 189,
+      "mark_start": 188,
+      "p_boundary": 0.980490234761369,
+      "prediction": 1,
+      "right": " Then the lamps went out. No curtain c"
+    },
+    {
+      "decision": null,
+      "end": 215,
+      "largest_logit_terms": {
+        "gap/right=gap/title": 1.2119614481723169,
+        "innerdot=False": 1.1311604570776181,
+        "rs=title": 1.2119614481723169
+      },
+      "left": "k read “fin.” Then the lamps went out.",
+      "mark_end": 215,
+      "mark_start": 214,
+      "p_boundary": 0.9941142077596963,
+      "prediction": 1,
+      "right": " No curtain call\n"
+    },
+    {
+      "decision": null,
+      "end": 64,
+      "largest_logit_terms": {
+        "gap/right=gap/title": 1.2119614481723169,
+        "innerdot=False": 1.1311604570776181,
+        "rs=title": 1.2119614481723169
+      },
+      "left": "ok\nAt 3.45 p.m. Iris checked the deck.",
+      "mark_end": 64,
+      "mark_start": 63,
+      "p_boundary": 0.9944740846932386,
+      "prediction": 1,
+      "right": " Cue No. Xylophone came first.\n“Wait.."
+    },
+    {
+      "decision": null,
+      "end": 142,
+      "largest_logit_terms": {
+        "gap/right=gap/title": 1.2119614481723169,
+        "innerdot=False": 1.1311604570776181,
+        "rs=title": 1.2119614481723169
+      },
+      "left": "really?” she asked. Capt. Moss nodded.",
+      "mark_end": 142,
+      "mark_start": 141,
+      "p_boundary": 0.9966424268879058,
+      "prediction": 1,
+      "right": " Cue No. Lantern followed.\nThe chalk r"
+    },
+    {
+      "decision": null,
+      "end": 39,
+      "largest_logit_terms": {
+        "gap=adjacent": -1.652955596636835,
+        "len=1": -1.9844023194981502,
+        "rs=other": -2.0321100517542265
+      },
+      "left": "排练记录 🎭】 Director’s notebook\nAt 3.45 p.",
+      "mark_end": 39,
+      "mark_start": 38,
+      "p_boundary": 0.0028987764015345418,
+      "prediction": 0,
+      "right": "m. Iris checked the deck. Cue No. Xylo"
+    },
+    {
+      "decision": null,
+      "end": 123,
+      "largest_logit_terms": {
+        "gap/right=gap/title": 1.2119614481723169,
+        "innerdot=False": 1.1311604570776181,
+        "rs=title": 1.2119614481723169
+      },
+      "left": "me first.\n“Wait... really?” she asked.",
+      "mark_end": 123,
+      "mark_start": 122,
+      "p_boundary": 0.9973315922915621,
+      "prediction": 1,
+      "right": " Capt. Moss nodded. Cue No. Lantern fo"
+    },
+    {
+      "decision": null,
+      "end": 94,
+      "largest_logit_terms": {
+        "gap/right=gap/title": 1.2119614481723169,
+        "innerdot=False": 1.1311604570776181,
+        "rs=title": 1.2119614481723169
+      },
+      "left": "he deck. Cue No. Xylophone came first.",
+      "mark_end": 94,
+      "mark_start": 93,
+      "p_boundary": 0.9973676735754107,
+      "prediction": 1,
+      "right": "\n“Wait... really?” she asked. Capt. Mo"
+    },
+    {
+      "decision": null,
+      "end": 168,
+      "largest_logit_terms": {
+        "gap/right=gap/title": 1.2119614481723169,
+        "r=the": 1.2038498803209774,
+        "rs=title": 1.2119614481723169
+      },
+      "left": "Moss nodded. Cue No. Lantern followed.",
+      "mark_end": 168,
+      "mark_start": 167,
+      "p_boundary": 0.9989902311048721,
+      "prediction": 1,
+      "right": "\nThe chalk read “fin.” Then the lamps "
+    }
+  ],
+  "schema": "period-clerk.review.v1",
+  "segments": [
+    {
+      "end": 64,
+      "start": 0,
+      "text": "【排练记录 🎭】 Director’s notebook\nAt 3.45 p.m. Iris checked the deck."
+    },
+    {
+      "end": 94,
+      "start": 64,
+      "text": " Cue No. Xylophone came first."
+    },
+    {
+      "end": 112,
+      "start": 94,
+      "text": "\n“Wait... really?”"
+    },
+    {
+      "end": 123,
+      "start": 112,
+      "text": " she asked."
+    },
+    {
+      "end": 142,
+      "start": 123,
+      "text": " Capt. Moss nodded."
+    },
+    {
+      "end": 168,
+      "start": 142,
+      "text": " Cue No. Lantern followed."
+    },
+    {
+      "end": 190,
+      "start": 168,
+      "text": "\nThe chalk read “fin.”"
+    },
+    {
+      "end": 215,
+      "start": 190,
+      "text": " Then the lamps went out."
+    },
+    {
+      "end": 232,
+      "start": 215,
+      "text": " No curtain call\n"
+    }
+  ],
+  "sha256": "344a6a7eb69bfd6490cbc67f189b06d6b3ecb6fc0ef4894ca9ffd864079d8967",
+  "source_length": 232
+}

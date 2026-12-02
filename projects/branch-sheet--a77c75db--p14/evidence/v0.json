@@ -1,0 +1,40 @@
+[
+  {
+    "switch": 0,
+    "value": 8,
+    "read_edges": [
+      [
+        "B1",
+        "A1"
+      ]
+    ]
+  },
+  {
+    "switch": 1,
+    "value": "B1 -> C1 -> B1",
+    "read_edges": [
+      [
+        "B1",
+        "A1"
+      ],
+      [
+        "B1",
+        "C1"
+      ],
+      [
+        "C1",
+        "B1"
+      ]
+    ]
+  },
+  {
+    "switch": 0,
+    "value": 8,
+    "read_edges": [
+      [
+        "B1",
+        "A1"
+      ]
+    ]
+  }
+]

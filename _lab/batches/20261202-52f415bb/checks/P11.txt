@@ -1,0 +1,169 @@
+Git archive cff2307bd95f9984d5f4d1c35155e4fb10b80427 myriorama-proof--52f415bb--p11
+$ node test.cjs
+30 directed pairs, 5 failed; 60 independent offset-grid comparisons; threshold equality, missing registration and invalid geometry checked.
+
+Exit 0
+$ python -B regression_ui.py
+{
+  "V2": {
+    "37": {
+      "forward": "河岸　最差 0 mm　·　标称 0 mm　·　切向差 0°　合格",
+      "reverse": "河岸　最差 5 mm　·　标称 5 mm　·　切向差 0°　需校对",
+      "mid": 37,
+      "reopened": true
+    },
+    "72": {
+      "forward": "河岸　最差 35 mm　·　标称 35 mm　·　切向差 0°　需校对",
+      "reverse": "河岸　最差 30 mm　·　标称 30 mm　·　切向差 0°　需校对",
+      "mid": 72,
+      "reopened": true
+    },
+    "0": {
+      "forward": "河岸　最差 37 mm　·　标称 37 mm　·　切向差 0°　需校对",
+      "reverse": "河岸　最差 42 mm　·　标称 42 mm　·　切向差 0°　需校对",
+      "mid": 0,
+      "reopened": true
+    },
+    "legacy_signature_recovered": true,
+    "unrelated_invalid_height_rejected": true
+  },
+  "V3": {
+    "pair": [
+      0,
+      1
+    ],
+    "cut_mm": 0.8,
+    "nominal_before_after_mm": [
+      0,
+      0
+    ],
+    "worst_before_after_mm": [
+      1.44,
+      0.72
+    ],
+    "mismatched_pairs_before_after": [
+      2,
+      0
+    ],
+    "changed_directed_contours": 2,
+    "sample_points_per_geometry": 289,
+    "tolerance_only_transition": [
+      0.75,
+      0.7
+    ],
+    "tolerance_only_failures": [
+      0,
+      1
+    ],
+    "missing_label_checked": true
+  }
+}
+
+Exit 0
+$ python -B verify_ui.py
+{
+  "chromium": "156.0.8078.79",
+  "viewport": [
+    [
+      1280,
+      900
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "original_bad": 5,
+  "repaired_bad": 0,
+  "csv_rows": 90,
+  "reopen": "geometry + embedded PNG",
+  "broken_json": "retained prior project",
+  "actions": [
+    "select",
+    "repair",
+    "export CSV",
+    "save",
+    "reopen",
+    "shuffle",
+    "create",
+    "delete",
+    "import PNG",
+    "print deck and blank"
+  ],
+  "page_errors": []
+}
+
+Exit 0
+$ python -B verify_pdf.py
+[
+  {
+    "file": "estuary-a4.pdf",
+    "media_box_mm": [
+      209.889,
+      297.011
+    ],
+    "crop_mm": [
+      [
+        49.9992,
+        71.9988
+      ],
+      [
+        49.9992,
+        71.9988
+      ],
+      [
+        49.9992,
+        71.9988
+      ],
+      [
+        49.9992,
+        71.9988
+      ],
+      [
+        49.9992,
+        71.9988
+      ],
+      [
+        49.9992,
+        71.9988
+      ]
+    ],
+    "scale_bar_mm": 49.9992
+  },
+  {
+    "file": "blank-a4.pdf",
+    "media_box_mm": [
+      209.889,
+      297.011
+    ],
+    "crop_mm": [
+      [
+        49.9992,
+        71.9988
+      ],
+      [
+        49.9992,
+        71.9988
+      ],
+      [
+        49.9992,
+        71.9988
+      ],
+      [
+        49.9992,
+        71.9988
+      ],
+      [
+        49.9992,
+        71.9988
+      ],
+      [
+        49.9992,
+        71.9988
+      ]
+    ],
+    "scale_bar_mm": 49.9992
+  }
+]
+
+Exit 0

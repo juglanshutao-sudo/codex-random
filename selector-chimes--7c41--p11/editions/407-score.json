@@ -1,0 +1,663 @@
+{
+  "format": "selector-chimes/1",
+  "rate": 24000,
+  "channels": 2,
+  "config": {
+    "number": "407",
+    "trunks": "1100",
+    "terminal": "answer",
+    "seed": 1898
+  },
+  "trunk": 3,
+  "outcome": "answer",
+  "frames": 330312,
+  "events": [
+    {
+      "frame": 0,
+      "length": 6720,
+      "lane": 0,
+      "kind": "lift"
+    },
+    {
+      "frame": 5040,
+      "length": 30480,
+      "lane": 2,
+      "kind": "dial"
+    },
+    {
+      "frame": 36960,
+      "length": 7728,
+      "lane": 0,
+      "kind": "wind",
+      "group": 0,
+      "value": 4
+    },
+    {
+      "frame": 46128,
+      "length": 1320,
+      "lane": 0,
+      "kind": "pulse",
+      "group": 0,
+      "step": 1
+    },
+    {
+      "frame": 46584,
+      "length": 3144,
+      "lane": 1,
+      "kind": "rise",
+      "group": 0,
+      "step": 1
+    },
+    {
+      "frame": 47568,
+      "length": 864,
+      "lane": 0,
+      "kind": "make",
+      "group": 0,
+      "step": 1
+    },
+    {
+      "frame": 48528,
+      "length": 1320,
+      "lane": 0,
+      "kind": "pulse",
+      "group": 0,
+      "step": 2
+    },
+    {
+      "frame": 48984,
+      "length": 3144,
+      "lane": 1,
+      "kind": "rise",
+      "group": 0,
+      "step": 2
+    },
+    {
+      "frame": 49968,
+      "length": 864,
+      "lane": 0,
+      "kind": "make",
+      "group": 0,
+      "step": 2
+    },
+    {
+      "frame": 50928,
+      "length": 1320,
+      "lane": 0,
+      "kind": "pulse",
+      "group": 0,
+      "step": 3
+    },
+    {
+      "frame": 51384,
+      "length": 3144,
+      "lane": 1,
+      "kind": "rise",
+      "group": 0,
+      "step": 3
+    },
+    {
+      "frame": 52368,
+      "length": 864,
+      "lane": 0,
+      "kind": "make",
+      "group": 0,
+      "step": 3
+    },
+    {
+      "frame": 53328,
+      "length": 1320,
+      "lane": 0,
+      "kind": "pulse",
+      "group": 0,
+      "step": 4
+    },
+    {
+      "frame": 53784,
+      "length": 3144,
+      "lane": 1,
+      "kind": "rise",
+      "group": 0,
+      "step": 4
+    },
+    {
+      "frame": 54768,
+      "length": 864,
+      "lane": 0,
+      "kind": "make",
+      "group": 0,
+      "step": 4
+    },
+    {
+      "frame": 64128,
+      "length": 6480,
+      "lane": 1,
+      "kind": "hunt",
+      "port": 1,
+      "blocked": true
+    },
+    {
+      "frame": 71088,
+      "length": 6480,
+      "lane": 1,
+      "kind": "hunt",
+      "port": 2,
+      "blocked": true
+    },
+    {
+      "frame": 78048,
+      "length": 6480,
+      "lane": 1,
+      "kind": "hunt",
+      "port": 3,
+      "blocked": false
+    },
+    {
+      "frame": 85008,
+      "length": 7920,
+      "lane": 1,
+      "kind": "seize",
+      "port": 3
+    },
+    {
+      "frame": 98208,
+      "length": 11040,
+      "lane": 0,
+      "kind": "wind",
+      "group": 1,
+      "value": 10
+    },
+    {
+      "frame": 110688,
+      "length": 1320,
+      "lane": 0,
+      "kind": "pulse",
+      "group": 1,
+      "step": 1
+    },
+    {
+      "frame": 111144,
+      "length": 3144,
+      "lane": 1,
+      "kind": "level",
+      "group": 1,
+      "step": 1
+    },
+    {
+      "frame": 112128,
+      "length": 864,
+      "lane": 0,
+      "kind": "make",
+      "group": 1,
+      "step": 1
+    },
+    {
+      "frame": 113088,
+      "length": 1320,
+      "lane": 0,
+      "kind": "pulse",
+      "group": 1,
+      "step": 2
+    },
+    {
+      "frame": 113544,
+      "length": 3144,
+      "lane": 1,
+      "kind": "level",
+      "group": 1,
+      "step": 2
+    },
+    {
+      "frame": 114528,
+      "length": 864,
+      "lane": 0,
+      "kind": "make",
+      "group": 1,
+      "step": 2
+    },
+    {
+      "frame": 115488,
+      "length": 1320,
+      "lane": 0,
+      "kind": "pulse",
+      "group": 1,
+      "step": 3
+    },
+    {
+      "frame": 115944,
+      "length": 3144,
+      "lane": 1,
+      "kind": "level",
+      "group": 1,
+      "step": 3
+    },
+    {
+      "frame": 116928,
+      "length": 864,
+      "lane": 0,
+      "kind": "make",
+      "group": 1,
+      "step": 3
+    },
+    {
+      "frame": 117888,
+      "length": 1320,
+      "lane": 0,
+      "kind": "pulse",
+      "group": 1,
+      "step": 4
+    },
+    {
+      "frame": 118344,
+      "length": 3144,
+      "lane": 1,
+      "kind": "level",
+      "group": 1,
+      "step": 4
+    },
+    {
+      "frame": 119328,
+      "length": 864,
+      "lane": 0,
+      "kind": "make",
+      "group": 1,
+      "step": 4
+    },
+    {
+      "frame": 120288,
+      "length": 1320,
+      "lane": 0,
+      "kind": "pulse",
+      "group": 1,
+      "step": 5
+    },
+    {
+      "frame": 120744,
+      "length": 3144,
+      "lane": 1,
+      "kind": "level",
+      "group": 1,
+      "step": 5
+    },
+    {
+      "frame": 121728,
+      "length": 864,
+      "lane": 0,
+      "kind": "make",
+      "group": 1,
+      "step": 5
+    },
+    {
+      "frame": 122688,
+      "length": 1320,
+      "lane": 0,
+      "kind": "pulse",
+      "group": 1,
+      "step": 6
+    },
+    {
+      "frame": 123144,
+      "length": 3144,
+      "lane": 1,
+      "kind": "level",
+      "group": 1,
+      "step": 6
+    },
+    {
+      "frame": 124128,
+      "length": 864,
+      "lane": 0,
+      "kind": "make",
+      "group": 1,
+      "step": 6
+    },
+    {
+      "frame": 125088,
+      "length": 1320,
+      "lane": 0,
+      "kind": "pulse",
+      "group": 1,
+      "step": 7
+    },
+    {
+      "frame": 125544,
+      "length": 3144,
+      "lane": 1,
+      "kind": "level",
+      "group": 1,
+      "step": 7
+    },
+    {
+      "frame": 126528,
+      "length": 864,
+      "lane": 0,
+      "kind": "make",
+      "group": 1,
+      "step": 7
+    },
+    {
+      "frame": 127488,
+      "length": 1320,
+      "lane": 0,
+      "kind": "pulse",
+      "group": 1,
+      "step": 8
+    },
+    {
+      "frame": 127944,
+      "length": 3144,
+      "lane": 1,
+      "kind": "level",
+      "group": 1,
+      "step": 8
+    },
+    {
+      "frame": 128928,
+      "length": 864,
+      "lane": 0,
+      "kind": "make",
+      "group": 1,
+      "step": 8
+    },
+    {
+      "frame": 129888,
+      "length": 1320,
+      "lane": 0,
+      "kind": "pulse",
+      "group": 1,
+      "step": 9
+    },
+    {
+      "frame": 130344,
+      "length": 3144,
+      "lane": 1,
+      "kind": "level",
+      "group": 1,
+      "step": 9
+    },
+    {
+      "frame": 131328,
+      "length": 864,
+      "lane": 0,
+      "kind": "make",
+      "group": 1,
+      "step": 9
+    },
+    {
+      "frame": 132288,
+      "length": 1320,
+      "lane": 0,
+      "kind": "pulse",
+      "group": 1,
+      "step": 10
+    },
+    {
+      "frame": 132744,
+      "length": 3144,
+      "lane": 1,
+      "kind": "level",
+      "group": 1,
+      "step": 10
+    },
+    {
+      "frame": 133728,
+      "length": 864,
+      "lane": 0,
+      "kind": "make",
+      "group": 1,
+      "step": 10
+    },
+    {
+      "frame": 143088,
+      "length": 9384,
+      "lane": 0,
+      "kind": "wind",
+      "group": 2,
+      "value": 7
+    },
+    {
+      "frame": 153912,
+      "length": 1320,
+      "lane": 0,
+      "kind": "pulse",
+      "group": 2,
+      "step": 1
+    },
+    {
+      "frame": 154368,
+      "length": 3144,
+      "lane": 1,
+      "kind": "rotate",
+      "group": 2,
+      "step": 1
+    },
+    {
+      "frame": 155352,
+      "length": 864,
+      "lane": 0,
+      "kind": "make",
+      "group": 2,
+      "step": 1
+    },
+    {
+      "frame": 156312,
+      "length": 1320,
+      "lane": 0,
+      "kind": "pulse",
+      "group": 2,
+      "step": 2
+    },
+    {
+      "frame": 156768,
+      "length": 3144,
+      "lane": 1,
+      "kind": "rotate",
+      "group": 2,
+      "step": 2
+    },
+    {
+      "frame": 157752,
+      "length": 864,
+      "lane": 0,
+      "kind": "make",
+      "group": 2,
+      "step": 2
+    },
+    {
+      "frame": 158712,
+      "length": 1320,
+      "lane": 0,
+      "kind": "pulse",
+      "group": 2,
+      "step": 3
+    },
+    {
+      "frame": 159168,
+      "length": 3144,
+      "lane": 1,
+      "kind": "rotate",
+      "group": 2,
+      "step": 3
+    },
+    {
+      "frame": 160152,
+      "length": 864,
+      "lane": 0,
+      "kind": "make",
+      "group": 2,
+      "step": 3
+    },
+    {
+      "frame": 161112,
+      "length": 1320,
+      "lane": 0,
+      "kind": "pulse",
+      "group": 2,
+      "step": 4
+    },
+    {
+      "frame": 161568,
+      "length": 3144,
+      "lane": 1,
+      "kind": "rotate",
+      "group": 2,
+      "step": 4
+    },
+    {
+      "frame": 162552,
+      "length": 864,
+      "lane": 0,
+      "kind": "make",
+      "group": 2,
+      "step": 4
+    },
+    {
+      "frame": 163512,
+      "length": 1320,
+      "lane": 0,
+      "kind": "pulse",
+      "group": 2,
+      "step": 5
+    },
+    {
+      "frame": 163968,
+      "length": 3144,
+      "lane": 1,
+      "kind": "rotate",
+      "group": 2,
+      "step": 5
+    },
+    {
+      "frame": 164952,
+      "length": 864,
+      "lane": 0,
+      "kind": "make",
+      "group": 2,
+      "step": 5
+    },
+    {
+      "frame": 165912,
+      "length": 1320,
+      "lane": 0,
+      "kind": "pulse",
+      "group": 2,
+      "step": 6
+    },
+    {
+      "frame": 166368,
+      "length": 3144,
+      "lane": 1,
+      "kind": "rotate",
+      "group": 2,
+      "step": 6
+    },
+    {
+      "frame": 167352,
+      "length": 864,
+      "lane": 0,
+      "kind": "make",
+      "group": 2,
+      "step": 6
+    },
+    {
+      "frame": 168312,
+      "length": 1320,
+      "lane": 0,
+      "kind": "pulse",
+      "group": 2,
+      "step": 7
+    },
+    {
+      "frame": 168768,
+      "length": 3144,
+      "lane": 1,
+      "kind": "rotate",
+      "group": 2,
+      "step": 7
+    },
+    {
+      "frame": 169752,
+      "length": 864,
+      "lane": 0,
+      "kind": "make",
+      "group": 2,
+      "step": 7
+    },
+    {
+      "frame": 179112,
+      "length": 48000,
+      "lane": 2,
+      "kind": "ring"
+    },
+    {
+      "frame": 238632,
+      "length": 7920,
+      "lane": 1,
+      "kind": "answer"
+    },
+    {
+      "frame": 242952,
+      "length": 28800,
+      "lane": 2,
+      "kind": "voice",
+      "note": 9,
+      "phrase": 1
+    },
+    {
+      "frame": 255432,
+      "length": 28800,
+      "lane": 2,
+      "kind": "voice",
+      "note": 0,
+      "phrase": 2
+    },
+    {
+      "frame": 267912,
+      "length": 28800,
+      "lane": 2,
+      "kind": "voice",
+      "note": 16,
+      "phrase": 3
+    },
+    {
+      "frame": 302712,
+      "length": 7200,
+      "lane": 1,
+      "kind": "drop"
+    },
+    {
+      "frame": 306552,
+      "length": 4560,
+      "lane": 1,
+      "kind": "home",
+      "step": 4
+    },
+    {
+      "frame": 308160,
+      "length": 4560,
+      "lane": 1,
+      "kind": "home",
+      "step": 3
+    },
+    {
+      "frame": 309768,
+      "length": 4560,
+      "lane": 1,
+      "kind": "home",
+      "step": 2
+    },
+    {
+      "frame": 311376,
+      "length": 4560,
+      "lane": 1,
+      "kind": "home",
+      "step": 1
+    },
+    {
+      "frame": 318072,
+      "length": 6720,
+      "lane": 0,
+      "kind": "hook"
+    }
+  ]
+}

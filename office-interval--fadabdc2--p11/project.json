@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "slot": "P11",
+  "project_id": "20261201-fadabdc2-P11",
+  "batch_id": "20261201-fadabdc2",
+  "title": "Office Interval",
+  "path": "office-interval--fadabdc2--p11",
+  "category": "E",
+  "owner": "/root/p11",
+  "audience": "楼宇数据维护者",
+  "main_user_action": "从有独立占用标签的室内读数训练概率模型并复核未来时间段的预测误判",
+  "core_mechanism": "用真实温湿光照CO2传感器序列训练标准化分类器，时间分离校准和评估，逐项解释与反馈可重训",
+  "inputs_outputs": "公开标注传感器文件及用户复核→模型、带置信度的占用判读与时间段误差",
+  "version": "V3",
+  "status": "已完成",
+  "research": false,
+  "demand_driven": true,
+  "code_commit": "deaa9eebdffbe2f32984edba07958270bc9a9bd0",
+  "run": "python3 -B office.py diagnose --out diagnostic-run",
+  "verify_command": "OPENBLAS_NUM_THREADS=1 python3 -B verify.py",
+  "demo": "evidence/diagnostics/comparison.json",
+  "evidence": "evidence/diagnostics/intervals.csv",
+  "stages": "docs/stages.md",
+  "review": "docs/review.md",
+  "reviews": [
+    {
+      "reviewer": "/root/audit_alpha",
+      "initial_record": "docs/reviews/P11-alpha.md",
+      "record": "docs/reviews/P11-alpha-final.md",
+      "source_commit": "deaa9eebdffbe2f32984edba07958270bc9a9bd0"
+    }
+  ],
+  "result": "9,752 条读数中有 615 条判读分歧；光照规则单独判对 602 条，全模型单独判对 13 条。",
+  "limitation": "观测来自单一办公场所，不能由此推定其他建筑的表现。"
+}

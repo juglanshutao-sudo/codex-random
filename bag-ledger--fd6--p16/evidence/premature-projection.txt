@@ -1,0 +1,21 @@
+premature_projection  |  result multiplicities
+       2 × ["Alder"]
+       2 × ["Birch"]
+
+Logical plan
+premature_projection  except_all  |  4 copies / 2 groups  |  (depot text)
+  premature_projection.left  project  |  50 copies / 2 groups  |  (depot text)
+    premature_projection.left.input  scan  |  50 copies / 4 groups  |  (day text, depot text, crate text)
+  premature_projection.right  project  |  46 copies / 2 groups  |  (depot text)
+    premature_projection.right.input  scan  |  46 copies / 4 groups  |  (day text, depot text, crate text)
+
+Tuple explanation
+premature_projection ["Alder"] × 2  subtract and clamp at zero
+  premature_projection.left ["Alder"] × 38  sum of input groups projecting here
+    premature_projection.left.input ["2026-11-19", "Alder", "dry"] × 9  requested
+    premature_projection.left.input ["2026-11-19", "Alder", "produce"] × 14  requested
+    premature_projection.left.input ["2026-11-20", "Alder", "produce"] × 15  requested
+  premature_projection.right ["Alder"] × 36  sum of input groups projecting here
+    premature_projection.right.input ["2026-11-19", "Alder", "dry"] × 10  received
+    premature_projection.right.input ["2026-11-19", "Alder", "produce"] × 11  received
+    premature_projection.right.input ["2026-11-20", "Alder", "produce"] × 15  received

@@ -39,6 +39,49 @@ def suffix(style, n):
         text = "".join(parts)
     return text.lower() if style.endswith("lower") else text
 
+# The ones, tens and hundreds digits have the same Roman length pattern.
+_DIGIT_LENGTHS = (0, 1, 2, 3, 2, 1, 2, 3, 4, 2)
+_ROMAN_TAIL = tuple(sum(_DIGIT_LENGTHS[d] for d in (n//100, n//10 % 10, n % 10))
+                    for n in range(1000))
+
+def longest_roman(first, last):
+    # A larger number with the same residue adds an M, so only the final
+    # 1,000 consecutive numbers could attain the maximum.
+    first = max(first, last - 999)
+    left, lo = divmod(first, 1000)
+    right, hi = divmod(last, 1000)
+    if left == right:
+        return left + max(_ROMAN_TAIL[lo:hi + 1])
+    return max(left + max(_ROMAN_TAIL[lo:]), right + max(_ROMAN_TAIL[:hi + 1]))
+
+_ROMAN_VALUE = dict(I=1, V=5, X=10, L=50, C=100, D=500, M=1000)
+
+def parse_suffix(style, text):
+    """Return the canonical number, or None if this text cannot be generated."""
+    if not text or not text.isascii():
+        return None
+    if style == "decimal":
+        return int(text) if text.isdecimal() and text[0] != "0" else None
+    if style.endswith("upper") and not text.isupper():
+        return None
+    if style.endswith("lower") and not text.islower():
+        return None
+    upper = text.upper()
+    if style.startswith("alpha"):
+        letter = upper[0]
+        if not "A" <= letter <= "Z" or upper != letter * len(upper):
+            return None
+        return (len(upper) - 1) * 26 + ord(letter) - ord("A") + 1
+    n = previous = 0
+    for ch in reversed(upper):
+        value = _ROMAN_VALUE.get(ch)
+        if value is None:
+            return None
+        n += -value if value < previous else value
+        previous = value
+    # Non-canonical strings such as IIX must never match a valid page label.
+    return n if n > 0 and suffix(style, n) == text else None
+
 @dataclass(frozen=True)
 class Section:
     page: int
@@ -74,7 +117,13 @@ class LabelMap:
                 raise FolioError("prefix contains an invalid Unicode surrogate") from exc
             if s.style == "literal" and s.start != 1:
                 raise FolioError("literal ranges cannot specify a start other than 1")
-            s.label(self.end(i))
+            end = self.end(i)
+            if s.style.startswith("roman"):
+                last = s.start + end - s.page
+                if len(s.prefix) + longest_roman(s.start, last) > MAX_LABEL:
+                    raise FolioError("page label exceeds the 4096-character limit")
+            else:
+                s.label(end)
 
     def end(self, index):
         return self.starts[index + 1] - 1 if index + 1 < len(self.sections) else self.pages
@@ -87,12 +136,27 @@ class LabelMap:
 
     def find(self, label):
         spans = []
-        for page in range(1, self.pages + 1):
-            if self.label(page) == label:
-                if spans and spans[-1][1] == page - 1:
-                    spans[-1][1] = page
-                else:
-                    spans.append([page, page])
+        if len(label) > MAX_LABEL:
+            return spans
+        for i, section in enumerate(self.sections):
+            if not label.startswith(section.prefix):
+                continue
+            tail = label[len(section.prefix):]
+            if section.style == "literal":
+                if tail:
+                    continue
+                first, last = section.page, self.end(i)
+            else:
+                number = parse_suffix(section.style, tail)
+                if number is None:
+                    continue
+                first = last = section.page + number - section.start
+                if first < section.page or last > self.end(i):
+                    continue
+            if spans and spans[-1][1] + 1 == first:
+                spans[-1][1] = last
+            else:
+                spans.append([first, last])
         return spans
 
     def record(self):

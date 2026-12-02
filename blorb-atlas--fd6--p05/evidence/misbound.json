@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "bytes": 7258,
+  "form_end": 7258,
+  "index_ready": true,
+  "issues": [
+    {
+      "code": "bad_target",
+      "offset": 80,
+      "message": "Offset 1560 points to payload of 'FORM/AIFF' at 1552",
+      "severity": "error"
+    }
+  ],
+  "cover": {
+    "header": 7246,
+    "field_at": 7254,
+    "status": "resolved",
+    "number": 7,
+    "rows": [
+      60
+    ],
+    "target": 1306
+  },
+  "lookup": {
+    "usage": "Snd ",
+    "number": 3,
+    "rows": [
+      {
+        "usage": "Snd ",
+        "number": 3,
+        "row_at": 72,
+        "start_field_at": 80,
+        "target": 1560,
+        "region": "payload",
+        "status": "invalid",
+        "chunk": {
+          "ordinal": 5,
+          "kind": "FORM",
+          "header": 1552,
+          "size": 5646,
+          "subtype": "AIFF",
+          "payload_start": 1560,
+          "payload_end": 7206,
+          "pad_at": null
+        }
+      }
+    ],
+    "status": "invalid"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2cf221aeab",
+  "project_id": "20261201-2cf221aeab-P05",
+  "slot": "P05",
+  "name": "epoch-ladder",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-2cf221aeab/P05/1",
+  "claim_sequence": 1046,
+  "purpose": "打包发布工程师",
+  "main_user_action": "对比多个优先级包候选",
+  "core_mechanism": "Debian策略版本序与明确pin优先级的降级约束",
+  "inputs_outputs": "状态与Packages→选择清单及排除原因",
+  "distinct_from_related_projects": [
+    "不同于共享登记中gettext产品规则与包清单静态扫描"
+  ],
+  "project_path": "epoch-ladder--2cf221aeab--p05",
+  "work_branch": "lab/20261201-2cf221aeab",
+  "status": "已通过独立评审及主控复验",
+  "title": "Epoch Ladder",
+  "version": "V3",
+  "review": "REVIEW.md",
+  "demo": "evidence/sweep.json",
+  "run": "bash verify.sh",
+  "validation": "evidence/primary.log",
+  "design": "DESIGN.md",
+  "development": "STAGES.md",
+  "source_revision": "6b9892ac867d2049631114ee971e5d2f04d76691"
+}

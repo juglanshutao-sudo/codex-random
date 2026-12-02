@@ -1,0 +1,80 @@
+{
+  "at_ms": 720,
+  "original_failure": {
+    "at_ms": 720,
+    "frontier_states": 1,
+    "prefix_sizes": [
+      1
+    ],
+    "reason": "no_matching",
+    "hall_groups": [
+      {
+        "attacks": [
+          4,
+          5
+        ],
+        "hands": [],
+        "states": 1,
+        "example_delays": [
+          {
+            "attack": 4,
+            "later_ready_ms": {
+              "Ada.L": 810,
+              "Ada.R": 760
+            }
+          },
+          {
+            "attack": 5,
+            "later_ready_ms": {
+              "Ada.R": 760,
+              "Bo.L": 1200,
+              "Bo.R": 770
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "saturation_ms": 480,
+  "status": "repaired",
+  "minimum_delay_ms": 50,
+  "changes": 8,
+  "one_ms_shorter": {
+    "status": "impossible",
+    "delay_ms": 49,
+    "at_ms": 769,
+    "frontier_states": 1,
+    "prefix_sizes": [
+      1
+    ],
+    "reason": "no_matching",
+    "hall_groups": [
+      {
+        "attacks": [
+          4,
+          5
+        ],
+        "hands": [
+          "Ada.R"
+        ],
+        "states": 1,
+        "example_delays": [
+          {
+            "attack": 4,
+            "later_ready_ms": {
+              "Ada.L": 810
+            }
+          },
+          {
+            "attack": 5,
+            "later_ready_ms": {
+              "Bo.L": 1200,
+              "Bo.R": 770
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "probes": 11
+}

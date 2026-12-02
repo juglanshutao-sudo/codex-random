@@ -35,3 +35,7 @@ python3 -B detentbench.py synth --moves=+1,-2 --edge-us 100 --bounce-us 15 --pha
 python3 -B detentbench.py capture examples/capture_diagonal.csv --periods 5,50 --json
 python3 -B verify.py
 ```
+
+## A single pending change interrupt
+
+Outside a supplied blackout, a change to either input immediately triggers one read of both pins. During the blackout a shared one-bit latch records that at least one change occurred. The handler reads the latest level exactly once on resume if the latch fired. With ties, masking begins before the event at START and the event at RESUME is applied before service. Equal-level input rows do not fire the latch. The initial row gives reset levels. Disjoint windows can extend past the final sample, where the last electrical level is held. The event-driven reader shares the direction table with periodic polling but observes a different sequence. Real interrupt controllers may have multiple pending bits, debounce filters, or an edge FIFO; measure the target before interpreting this model as firmware timing.

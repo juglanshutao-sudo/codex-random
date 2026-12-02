@@ -1,0 +1,30 @@
+{
+  "batch_id": "20261201-68f0cdf3",
+  "slot": "P15",
+  "project_id": "20261201-68f0cdf3-P15",
+  "project_path": "codec-verdict--68f0cdf3--p15",
+  "title": "字节译判台",
+  "category": "E",
+  "owner": "/root/p15",
+  "purpose": "文本保管员修复字符编码缺失的历史资料",
+  "core_mechanism": "平滑字节 n-gram 似然与严格解码候选相结合，列出竞争编码和逐段证据，隔离源文留出评估",
+  "inputs_outputs": "已知文本、候选编码与原始字节 → 模型、候选解码、人工复核清单",
+  "exploratory": false,
+  "version": "V3",
+  "status": "独立复验通过",
+  "release_ready": true,
+  "verified_commit": "1b2b56ce7f16de72595e6c7d42c4ad3adc2af050",
+  "code_commits": {
+    "V1": "74a7d4e117c212f34cd4dd3b902b5afef45ab0d3",
+    "final": "1b2b56ce7f16de72595e6c7d42c4ad3adc2af050"
+  },
+  "demo": "evidence/mixed-demo-v3.txt",
+  "run": "python3 cli.py inspect examples/mixed-note.bin",
+  "demand_evidence": "README.md",
+  "review": "REVIEW.md",
+  "verified_result": "660 个来源隔离的留出样本中受理 556 个，译文全部正确；342 个构造混合输入仍误受理 72 个。",
+  "reviewers": [
+    "/root",
+    "/root/audit_replication"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "slot": "P12",
+  "project_id": "20261201-6f39c2-P12",
+  "name": "字脊诗摺",
+  "project_path": "spine-poem--6f39c2--p12",
+  "purpose": "让诗歌作者从自己的文本中选出贯穿诗行中央的一个名字，并查明每个片段的原句。",
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "category": "D",
+  "discipline": "约束文学创作",
+  "core_mechanism": "按原词序选择脊字，用动态规划保留可续接路径，重组翼词；逐对脊字复核禁用字母。",
+  "main_user_action": "输入一段英文和一个名字；选择 50% 或 100% 规则，对照两张字脊诗及出处。",
+  "inputs_outputs": "来源文本、字脊、规则→可阅读的等宽诗版/打印作品、词位溯源及首个不可成行字母",
+  "owner": "/root/p12",
+  "is_research": false,
+  "demand_source": "宾大实际维护的 mesostic 生成器列出翼词、50% 与 100% 功能和应用；本作增加可核查的词位和失败诊断。",
+  "references": [
+    "https://mesostics.sas.upenn.edu/about.html",
+    "https://writing.upenn.edu/epc/authors/perloff/cage.html",
+    "https://johncage.org/cage-autobiographical-statement"
+  ],
+  "status": "独立复验通过",
+  "version": "V3",
+  "review": "reviews/README.md",
+  "run": "在浏览器打开 index.html",
+  "demo": "index.html",
+  "evidence": [
+    "index.html",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/nightfall.pdf",
+    "evidence/browser.json"
+  ],
+  "research_conclusion": null,
+  "implementation_commit": "06190ce3536c2a43d1fc5620860ae9fb4413357d",
+  "v1_review_commit": "8da49ace24272a66e1ca4de3fd626f0315b5ea80",
+  "reviewers": [
+    "p11"
+  ],
+  "final_reviewers": [
+    "p11"
+  ]
+}

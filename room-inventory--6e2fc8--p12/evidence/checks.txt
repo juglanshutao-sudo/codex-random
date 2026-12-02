@@ -1,0 +1,51 @@
+Python 3.12.14
+51/51 signed rotations recover the marked word. Literal 线路图 stays fixed.
+test_edits_to_both_protected_words_and_new_slots (test_collation.CopyDesk.test_edits_to_both_protected_words_and_new_slots) ... ok
+test_inclusive_coordinates_after_length_change (test_collation.CopyDesk.test_inclusive_coordinates_after_length_change) ... ok
+test_inventory_change_and_unaligned_drafts (test_collation.CopyDesk.test_inventory_change_and_unaligned_drafts) ... ok
+test_author_new_work_long_lines_multiple_spreads_and_xml (test_inventory.Authoring.test_author_new_work_long_lines_multiple_spreads_and_xml) ... ok
+test_bad_input_names_line_and_slot (test_inventory.Authoring.test_bad_input_names_line_and_slot) ... ok
+test_cli_reopen_shift_export_reject_overwrite_and_recover (test_inventory.Authoring.test_cli_reopen_shift_export_reject_overwrite_and_recover) ... ok
+test_edit_saved_right_then_verify_detects_gloss_change (test_inventory.Authoring.test_edit_saved_right_then_verify_detects_gloss_change) ... ok
+test_edition_has_all_authored_lines_and_readings (test_inventory.Authoring.test_edition_has_all_authored_lines_and_readings) ... ok
+test_escaped_values_across_classes_and_gloss (test_inventory.Authoring.test_escaped_values_across_classes_and_gloss) ... ok
+test_reject_ambiguous_ring_and_duplicate_keys (test_inventory.Authoring.test_reject_ambiguous_ring_and_duplicate_keys) ... ok
+test_six_readings_hand_transcribed (test_inventory.Authoring.test_six_readings_hand_transcribed) ... ok
+test_changed_length_stays_paired_across_pages (test_print.ChineseTypesetting.test_changed_length_stays_paired_across_pages) ... ok
+test_golden_breaks_for_opening_closing_and_couplets (test_print.ChineseTypesetting.test_golden_breaks_for_opening_closing_and_couplets) ... ok
+test_long_run_keeps_text_and_width (test_print.ChineseTypesetting.test_long_run_keeps_text_and_width) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.934s
+
+OK
+{
+  "stride": 1,
+  "source_sha256": "cd7c2dd9df620a0e16b105dd21f31324c8d8c28e0efd03863f621fef8ea4f95f",
+  "companion_sha256": "fd722bccb1917e64254b8eec106a2190dfcbf0fe2e7a8e8da85b09e89e0005fd",
+  "restored_sha256": "cd7c2dd9df620a0e16b105dd21f31324c8d8c28e0efd03863f621fef8ea4f95f",
+  "forward_equal": true,
+  "inverse_equal": true
+}
+Pages:           1
+Page size:       841.89 x 595.276 pts (A4)
+File size:       655117 bytes
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+HPHGZV+NotoSerifCJKsc-Regular        CID Type 0C       Identity-H       yes yes yes      7  0
+BSKJTH+DejaVuSansMono                TrueType          WinAnsi          yes yes yes      8  0
+UFSUAQ+NotoSerifCJKsc-Bold           CID Type 0C       Identity-H       yes yes yes      9  0
+ZXVWCW+NotoSansCJKsc-Bold            CID Type 0C       Identity-H       yes yes yes     10  0
+PRUAXO+NotoSansCJKsc-Regular         CID Type 0C       Identity-H       yes yes yes     11  0
+/tmp/p12-trial-record/impression  ·  2 张双联  ·  还原校验通过
+2 A4 pages; 4 matched continuation lines; 2 clocks, 2 dials; copydesk coordinates verified.
+recovered d01522559857bf590c69ef8cf119cf2f7282ceb7d799bdd8119cdeddd29f9b37
+b86e3aef9c5584106aafbcfa11cf491517f392509277e7c2f9352309a67bc876  inventory.py
+37c641e611f33627313827f52b91400eb33b39bb322e97af06df6d27d8638f13  loom.py
+0c0f15cb430060ed04e88fdc9a8f1878c0040388b735cf9e88a49636903da523  press.py
+38db5dc6f1db42018f7dfcaf73fde9e5301878a1b2679a3325239101d23f8043  collation.py
+eba8e21912dd4d7c71b91f6f160feb98bba914043a5415fa780a0e2077b3b000  room.json
+f7713b8be845e23b77a1c58751ee3c43086de78756760999a3afc8f45c1cc919  edition/collation.txt
+f801acfbffef17a52d827eae5fb92005998b027b38a8af49fa90438e69cabc12  edition/sheet-01.svg
+aef8bbf6c926eba0d07aec82b49ff3a480137f7e5feef43e50651b7501a4b22b  edition/diptych.pdf
+8f067f55aea57f37835e9458cbd6e4517041b90fab7c3e6ba709b5fb792adca1  evidence/plate.png

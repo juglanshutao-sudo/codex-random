@@ -1,0 +1,49 @@
+{
+  "project_id": "20261201-b7f31-P12",
+  "batch_id": "20261201-b7f31",
+  "slot": "P12",
+  "name": "turtle-stack",
+  "category": "G",
+  "owner": "/root/p12",
+  "project_path": "turtle-stack--b7f31--p12",
+  "purpose": "字体和绘图语言学习者检查仿射变换栈",
+  "main_user_action": "编写局部轮廓程序，检查指定执行步控制点的变换来源，导出并重播设备路径",
+  "core_mechanism": "二维仿射矩阵级联、局部 push/pop、片段调用栈、逐指令来源链与重执行校验",
+  "inputs_outputs": "UTF-8 .tstk 绘图程序 → 设备路径 JSON、SVG、含源码矩阵轨迹",
+  "keywords": [
+    "drawing-language",
+    "affine-transforms",
+    "device-path",
+    "trace-replay",
+    "SVG"
+  ],
+  "version": "V3",
+  "status": "研发及独立复验通过",
+  "research": false,
+  "commands": {
+    "run": "python turtle_stack.py run examples/iris.tstk",
+    "verify": "python verify.py",
+    "inverse": "python turtle_stack.py explain examples/inverse.trace.json --step 7 --device-point -5 9",
+    "bounds": "python turtle_stack.py run examples/arch.tstk --format bounds"
+  },
+  "demo": "examples/iris.svg",
+  "preview": "evidence/iris.png",
+  "evidence": [
+    "evidence/stages.md",
+    "evidence/v1.txt",
+    "evidence/v0.txt",
+    "evidence/performance-v1.txt",
+    "evidence/v2.txt",
+    "evidence/v3.txt",
+    "evidence/bounds-oracle.csv",
+    "evidence/v3.sha256"
+  ],
+  "verified_commit": "03d16920f161fa5c38bfda3fa941b634b4f0b5ef",
+  "verified_project_tree": "276a152370a1af0ffdafe9466acf8ba849687769",
+  "review": "../_lab/batches/20261201-b7f31/report.md",
+  "independent_reviews": [
+    "../_lab/batches/20261201-b7f31/reviews/P12-p08.md",
+    "../_lab/batches/20261201-b7f31/reviews/P12-root.md"
+  ],
+  "title": "矩阵栈画室 · turtle-stack"
+}

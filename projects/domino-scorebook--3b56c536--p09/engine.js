@@ -62,6 +62,13 @@
     }
     return best;
   }
+  function compareMoves(state) {
+    const branches=moves(state).map(move=>({
+      ...move, best:solve(play(state,move)).score
+    }));
+    const ceiling=branches.reduce((highest,row)=>Math.max(highest,row.best),state.score);
+    return branches.map(row=>({...row,loss:ceiling-row.best}));
+  }
   function replay(board,route) {return route.reduce(play,start(board));}
   function readReplay(text) {
     let doc;
@@ -79,7 +86,7 @@
   function writeReplay(state) {
     return JSON.stringify({version:1,board:state.board.id,moves:state.history.map(({tile,side})=>({tile,side}))});
   }
-  const api={boards,letter,start,ends,preview,moves,play,solve,replay,readReplay,writeReplay};
+  const api={boards,letter,start,ends,preview,moves,play,solve,compareMoves,replay,readReplay,writeReplay};
   if(typeof module!=="undefined" && module.exports) module.exports=api;
   else globalThis.Domino=api;
 })();

@@ -1,0 +1,23 @@
+{
+  "source": "examples/media/reader A.mp3",
+  "source_us": 11500000,
+  "source_known": true,
+  "matches": [
+    {
+      "occurrence": 1,
+      "document": "examples/01.smil",
+      "anchor": "start",
+      "book_us": 1500000,
+      "source": "examples/media/reader A.mp3",
+      "source_us": 11500000
+    },
+    {
+      "occurrence": 3,
+      "document": "examples/part-two/02.smil",
+      "anchor": "reprise",
+      "book_us": 3500000,
+      "source": "examples/media/reader A.mp3",
+      "source_us": 11500000
+    }
+  ]
+}

@@ -1,0 +1,2554 @@
+{
+  "holdout_check": "ids-and-observations",
+  "model_hash": "e15e0d53e611241d271b2549687b2d5035e533f57b283794492fe252a329222d",
+  "test_hash": "65df94a1f6183178f0f9b903e086987aa2a194a1b97639c96d0fe71342e13814",
+  "points": 1286,
+  "nearest_accuracy": 0.6360808709175739,
+  "viterbi_accuracy": 0.8017107309486781,
+  "traces": [
+    {
+      "trace": "noisy-abcfeg-0",
+      "n": 39,
+      "nearest_correct": 30,
+      "viterbi_correct": 34,
+      "model_errors": 5,
+      "ambiguous": 6,
+      "queued": 11,
+      "errors_reviewed": 4,
+      "errors": [
+        {
+          "index": 0,
+          "truth": "lower0",
+          "matched": "westLo",
+          "nearest": "westLo",
+          "margin_nats": 2.0862025,
+          "queued": false
+        },
+        {
+          "index": 11,
+          "truth": "lower0",
+          "matched": "lower1",
+          "nearest": "bridge",
+          "margin_nats": 0.0109502,
+          "queued": true
+        },
+        {
+          "index": 21,
+          "truth": "east",
+          "matched": "lower1",
+          "nearest": "east",
+          "margin_nats": 0.3088161,
+          "queued": true
+        },
+        {
+          "index": 22,
+          "truth": "east",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 0.4689273,
+          "queued": true
+        },
+        {
+          "index": 32,
+          "truth": "upper1",
+          "matched": "bridge",
+          "nearest": "bridge",
+          "margin_nats": 0.1216526,
+          "queued": true
+        }
+      ],
+      "route": "abcfeg",
+      "seed": 901301
+    },
+    {
+      "trace": "noisy-abcfeg-1",
+      "n": 36,
+      "nearest_correct": 20,
+      "viterbi_correct": 30,
+      "model_errors": 6,
+      "ambiguous": 5,
+      "queued": 18,
+      "errors_reviewed": 5,
+      "errors": [
+        {
+          "index": 9,
+          "truth": "lower1",
+          "matched": "lower0",
+          "nearest": "lower1",
+          "margin_nats": 0.235897,
+          "queued": true
+        },
+        {
+          "index": 10,
+          "truth": "lower1",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 0.235897,
+          "queued": true
+        },
+        {
+          "index": 17,
+          "truth": "east",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 6.7617523,
+          "queued": false
+        },
+        {
+          "index": 19,
+          "truth": "upper1",
+          "matched": "lower1",
+          "nearest": "east",
+          "margin_nats": 0.2492192,
+          "queued": true
+        },
+        {
+          "index": 20,
+          "truth": "upper1",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 0.2492192,
+          "queued": true
+        },
+        {
+          "index": 30,
+          "truth": "spur",
+          "matched": "upper1",
+          "nearest": "lower1",
+          "margin_nats": 3.1747815,
+          "queued": true
+        }
+      ],
+      "route": "abcfeg",
+      "seed": 901302
+    },
+    {
+      "trace": "noisy-abcfeg-2",
+      "n": 36,
+      "nearest_correct": 27,
+      "viterbi_correct": 29,
+      "model_errors": 7,
+      "ambiguous": 10,
+      "queued": 13,
+      "errors_reviewed": 6,
+      "errors": [
+        {
+          "index": 9,
+          "truth": "lower0",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 0.6381861,
+          "queued": true
+        },
+        {
+          "index": 11,
+          "truth": "lower1",
+          "matched": "bridge",
+          "nearest": "lower1",
+          "margin_nats": 0.4413354,
+          "queued": true
+        },
+        {
+          "index": 17,
+          "truth": "lower1",
+          "matched": "east",
+          "nearest": "upper1",
+          "margin_nats": 0.6927469,
+          "queued": true
+        },
+        {
+          "index": 18,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "lower1",
+          "margin_nats": 0.6927469,
+          "queued": true
+        },
+        {
+          "index": 19,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "lower1",
+          "margin_nats": 0.6927469,
+          "queued": true
+        },
+        {
+          "index": 20,
+          "truth": "east",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 2.2793987,
+          "queued": false
+        },
+        {
+          "index": 31,
+          "truth": "spur",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 0.7647162,
+          "queued": true
+        }
+      ],
+      "route": "abcfeg",
+      "seed": 901303
+    },
+    {
+      "trace": "noisy-abcfeg-3",
+      "n": 40,
+      "nearest_correct": 30,
+      "viterbi_correct": 36,
+      "model_errors": 4,
+      "ambiguous": 2,
+      "queued": 13,
+      "errors_reviewed": 3,
+      "errors": [
+        {
+          "index": 0,
+          "truth": "lower0",
+          "matched": "westLo",
+          "nearest": "westLo",
+          "margin_nats": 1.7078652,
+          "queued": false
+        },
+        {
+          "index": 22,
+          "truth": "east",
+          "matched": "lower1",
+          "nearest": "east",
+          "margin_nats": 0.5358804,
+          "queued": true
+        },
+        {
+          "index": 34,
+          "truth": "spur",
+          "matched": "upper1",
+          "nearest": "spur",
+          "margin_nats": 2.9675805,
+          "queued": true
+        },
+        {
+          "index": 35,
+          "truth": "spur",
+          "matched": "upper1",
+          "nearest": "spur",
+          "margin_nats": 2.9675805,
+          "queued": true
+        }
+      ],
+      "route": "abcfeg",
+      "seed": 901304
+    },
+    {
+      "trace": "noisy-abcfeg-4",
+      "n": 37,
+      "nearest_correct": 24,
+      "viterbi_correct": 34,
+      "model_errors": 3,
+      "ambiguous": 6,
+      "queued": 15,
+      "errors_reviewed": 1,
+      "errors": [
+        {
+          "index": 10,
+          "truth": "lower0",
+          "matched": "bridge",
+          "nearest": "spur",
+          "margin_nats": 4.0448645,
+          "queued": true
+        },
+        {
+          "index": 11,
+          "truth": "lower1",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 6.9755808,
+          "queued": false
+        },
+        {
+          "index": 32,
+          "truth": "spur",
+          "matched": "upper0",
+          "nearest": "upper0",
+          "margin_nats": 2.3900489,
+          "queued": false
+        }
+      ],
+      "route": "abcfeg",
+      "seed": 901305
+    },
+    {
+      "trace": "noisy-abcfeg-5",
+      "n": 41,
+      "nearest_correct": 26,
+      "viterbi_correct": 33,
+      "model_errors": 8,
+      "ambiguous": 6,
+      "queued": 17,
+      "errors_reviewed": 5,
+      "errors": [
+        {
+          "index": 9,
+          "truth": "lower0",
+          "matched": "bridge",
+          "nearest": "upper0",
+          "margin_nats": 1.4930577,
+          "queued": true
+        },
+        {
+          "index": 10,
+          "truth": "lower0",
+          "matched": "bridge",
+          "nearest": "lower0",
+          "margin_nats": 1.4930577,
+          "queued": true
+        },
+        {
+          "index": 11,
+          "truth": "lower0",
+          "matched": "spur",
+          "nearest": "spur",
+          "margin_nats": 7.8880333,
+          "queued": false
+        },
+        {
+          "index": 12,
+          "truth": "lower0",
+          "matched": "bridge",
+          "nearest": "lower1",
+          "margin_nats": 0.4317242,
+          "queued": true
+        },
+        {
+          "index": 13,
+          "truth": "lower1",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 5.6462977,
+          "queued": false
+        },
+        {
+          "index": 25,
+          "truth": "east",
+          "matched": "lower1",
+          "nearest": "east",
+          "margin_nats": 0.3088161,
+          "queued": true
+        },
+        {
+          "index": 26,
+          "truth": "east",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 8.5297027,
+          "queued": false
+        },
+        {
+          "index": 35,
+          "truth": "spur",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 0.0724543,
+          "queued": true
+        }
+      ],
+      "route": "abcfeg",
+      "seed": 901306
+    },
+    {
+      "trace": "noisy-hdebcf-0",
+      "n": 26,
+      "nearest_correct": 13,
+      "viterbi_correct": 18,
+      "model_errors": 8,
+      "ambiguous": 7,
+      "queued": 13,
+      "errors_reviewed": 6,
+      "errors": [
+        {
+          "index": 0,
+          "truth": "westUp",
+          "matched": "westLo",
+          "nearest": "westLo",
+          "margin_nats": 3.2035881,
+          "queued": false
+        },
+        {
+          "index": 1,
+          "truth": "westUp",
+          "matched": "upper0",
+          "nearest": "upper0",
+          "margin_nats": 1.0939584,
+          "queued": true
+        },
+        {
+          "index": 11,
+          "truth": "bridge",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 1.3765798,
+          "queued": false
+        },
+        {
+          "index": 12,
+          "truth": "bridge",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 0.055436,
+          "queued": true
+        },
+        {
+          "index": 13,
+          "truth": "lower1",
+          "matched": "lower0",
+          "nearest": "upper0",
+          "margin_nats": 2.8553328,
+          "queued": true
+        },
+        {
+          "index": 23,
+          "truth": "lower1",
+          "matched": "east",
+          "nearest": "lower1",
+          "margin_nats": 0.5759546,
+          "queued": true
+        },
+        {
+          "index": 24,
+          "truth": "east",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 0.5759546,
+          "queued": true
+        },
+        {
+          "index": 25,
+          "truth": "east",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 0.8740863,
+          "queued": true
+        }
+      ],
+      "route": "hdebcf",
+      "seed": 901401
+    },
+    {
+      "trace": "noisy-hdebcf-1",
+      "n": 28,
+      "nearest_correct": 17,
+      "viterbi_correct": 18,
+      "model_errors": 10,
+      "ambiguous": 4,
+      "queued": 13,
+      "errors_reviewed": 7,
+      "errors": [
+        {
+          "index": 2,
+          "truth": "westUp",
+          "matched": "upper0",
+          "nearest": "westUp",
+          "margin_nats": 0.5807208,
+          "queued": true
+        },
+        {
+          "index": 13,
+          "truth": "bridge",
+          "matched": "upper0",
+          "nearest": "spur",
+          "margin_nats": 0.565729,
+          "queued": true
+        },
+        {
+          "index": 14,
+          "truth": "bridge",
+          "matched": "upper0",
+          "nearest": "upper1",
+          "margin_nats": 0.565729,
+          "queued": true
+        },
+        {
+          "index": 19,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "upper0",
+          "margin_nats": 1.8412395,
+          "queued": true
+        },
+        {
+          "index": 20,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "lower1",
+          "margin_nats": 2.8492809,
+          "queued": true
+        },
+        {
+          "index": 21,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 2.8492809,
+          "queued": false
+        },
+        {
+          "index": 22,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 2.8492809,
+          "queued": false
+        },
+        {
+          "index": 23,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 2.8492809,
+          "queued": false
+        },
+        {
+          "index": 24,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "lower1",
+          "margin_nats": 2.3135535,
+          "queued": true
+        },
+        {
+          "index": 25,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "lower1",
+          "margin_nats": 1.6399244,
+          "queued": true
+        }
+      ],
+      "route": "hdebcf",
+      "seed": 901402
+    },
+    {
+      "trace": "noisy-hdebcf-2",
+      "n": 32,
+      "nearest_correct": 17,
+      "viterbi_correct": 20,
+      "model_errors": 12,
+      "ambiguous": 3,
+      "queued": 14,
+      "errors_reviewed": 5,
+      "errors": [
+        {
+          "index": 0,
+          "truth": "westUp",
+          "matched": "westLo",
+          "nearest": "westUp",
+          "margin_nats": 1.9240614,
+          "queued": true
+        },
+        {
+          "index": 1,
+          "truth": "westUp",
+          "matched": "westLo",
+          "nearest": "westUp",
+          "margin_nats": 2.6196463,
+          "queued": true
+        },
+        {
+          "index": 2,
+          "truth": "westUp",
+          "matched": "westLo",
+          "nearest": "westLo",
+          "margin_nats": 1.4564412,
+          "queued": false
+        },
+        {
+          "index": 3,
+          "truth": "upper0",
+          "matched": "westUp",
+          "nearest": "westUp",
+          "margin_nats": 2.0953979,
+          "queued": false
+        },
+        {
+          "index": 15,
+          "truth": "upper0",
+          "matched": "spur",
+          "nearest": "upper0",
+          "margin_nats": 2.6467719,
+          "queued": true
+        },
+        {
+          "index": 17,
+          "truth": "bridge",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 4.0488092,
+          "queued": false
+        },
+        {
+          "index": 24,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 7.224631,
+          "queued": false
+        },
+        {
+          "index": 25,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 7.224631,
+          "queued": false
+        },
+        {
+          "index": 26,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 7.224631,
+          "queued": false
+        },
+        {
+          "index": 27,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "lower1",
+          "margin_nats": 7.224631,
+          "queued": true
+        },
+        {
+          "index": 28,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 7.224631,
+          "queued": false
+        },
+        {
+          "index": 30,
+          "truth": "east",
+          "matched": "lower1",
+          "nearest": "east",
+          "margin_nats": 0.5964982,
+          "queued": true
+        }
+      ],
+      "route": "hdebcf",
+      "seed": 901403
+    },
+    {
+      "trace": "noisy-hdebcf-3",
+      "n": 26,
+      "nearest_correct": 15,
+      "viterbi_correct": 21,
+      "model_errors": 5,
+      "ambiguous": 5,
+      "queued": 9,
+      "errors_reviewed": 2,
+      "errors": [
+        {
+          "index": 0,
+          "truth": "westUp",
+          "matched": "upper0",
+          "nearest": "upper0",
+          "margin_nats": 0.5062123,
+          "queued": true
+        },
+        {
+          "index": 1,
+          "truth": "westUp",
+          "matched": "upper0",
+          "nearest": "upper0",
+          "margin_nats": 1.4586184,
+          "queued": false
+        },
+        {
+          "index": 12,
+          "truth": "bridge",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 1.9161495,
+          "queued": false
+        },
+        {
+          "index": 13,
+          "truth": "bridge",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 1.0878026,
+          "queued": true
+        },
+        {
+          "index": 25,
+          "truth": "east",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 1.6502556,
+          "queued": false
+        }
+      ],
+      "route": "hdebcf",
+      "seed": 901404
+    },
+    {
+      "trace": "noisy-hdebcf-4",
+      "n": 26,
+      "nearest_correct": 21,
+      "viterbi_correct": 25,
+      "model_errors": 1,
+      "ambiguous": 7,
+      "queued": 10,
+      "errors_reviewed": 1,
+      "errors": [
+        {
+          "index": 14,
+          "truth": "bridge",
+          "matched": "lower1",
+          "nearest": "bridge",
+          "margin_nats": 0.6446999,
+          "queued": true
+        }
+      ],
+      "route": "hdebcf",
+      "seed": 901405
+    },
+    {
+      "trace": "noisy-hdebcf-5",
+      "n": 27,
+      "nearest_correct": 15,
+      "viterbi_correct": 23,
+      "model_errors": 4,
+      "ambiguous": 4,
+      "queued": 13,
+      "errors_reviewed": 3,
+      "errors": [
+        {
+          "index": 1,
+          "truth": "westUp",
+          "matched": "upper0",
+          "nearest": "westLo",
+          "margin_nats": 0.0463609,
+          "queued": true
+        },
+        {
+          "index": 11,
+          "truth": "bridge",
+          "matched": "upper0",
+          "nearest": "lower0",
+          "margin_nats": 4.4911314,
+          "queued": true
+        },
+        {
+          "index": 12,
+          "truth": "bridge",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 1.0137581,
+          "queued": true
+        },
+        {
+          "index": 25,
+          "truth": "east",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 3.5571841,
+          "queued": false
+        }
+      ],
+      "route": "hdebcf",
+      "seed": 901406
+    },
+    {
+      "trace": "noisy-gedhabc-0",
+      "n": 44,
+      "nearest_correct": 30,
+      "viterbi_correct": 39,
+      "model_errors": 5,
+      "ambiguous": 2,
+      "queued": 13,
+      "errors_reviewed": 2,
+      "errors": [
+        {
+          "index": 6,
+          "truth": "upper0",
+          "matched": "spur",
+          "nearest": "upper0",
+          "margin_nats": 2.6108192,
+          "queued": true
+        },
+        {
+          "index": 7,
+          "truth": "upper0",
+          "matched": "spur",
+          "nearest": "spur",
+          "margin_nats": 4.0274836,
+          "queued": false
+        },
+        {
+          "index": 20,
+          "truth": "westLo",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 1.3884258,
+          "queued": false
+        },
+        {
+          "index": 32,
+          "truth": "lower0",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 0.0846607,
+          "queued": true
+        },
+        {
+          "index": 33,
+          "truth": "lower0",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 1.6106434,
+          "queued": false
+        }
+      ],
+      "route": "gedhabc",
+      "seed": 901501
+    },
+    {
+      "trace": "noisy-gedhabc-1",
+      "n": 44,
+      "nearest_correct": 30,
+      "viterbi_correct": 37,
+      "model_errors": 7,
+      "ambiguous": 2,
+      "queued": 13,
+      "errors_reviewed": 5,
+      "errors": [
+        {
+          "index": 3,
+          "truth": "spur",
+          "matched": "bridge",
+          "nearest": "upper0",
+          "margin_nats": 0.6699367,
+          "queued": true
+        },
+        {
+          "index": 6,
+          "truth": "upper0",
+          "matched": "spur",
+          "nearest": "upper1",
+          "margin_nats": 2.9856551,
+          "queued": true
+        },
+        {
+          "index": 7,
+          "truth": "upper0",
+          "matched": "bridge",
+          "nearest": "bridge",
+          "margin_nats": 1.8610576,
+          "queued": false
+        },
+        {
+          "index": 16,
+          "truth": "upper0",
+          "matched": "westUp",
+          "nearest": "westUp",
+          "margin_nats": 2.8789722,
+          "queued": false
+        },
+        {
+          "index": 17,
+          "truth": "westUp",
+          "matched": "westLo",
+          "nearest": "lower0",
+          "margin_nats": 1.8906618,
+          "queued": true
+        },
+        {
+          "index": 18,
+          "truth": "westUp",
+          "matched": "westLo",
+          "nearest": "westUp",
+          "margin_nats": 2.2802084,
+          "queued": true
+        },
+        {
+          "index": 19,
+          "truth": "westUp",
+          "matched": "westLo",
+          "nearest": "westLo",
+          "margin_nats": 0.0764584,
+          "queued": true
+        }
+      ],
+      "route": "gedhabc",
+      "seed": 901502
+    },
+    {
+      "trace": "noisy-gedhabc-2",
+      "n": 39,
+      "nearest_correct": 26,
+      "viterbi_correct": 33,
+      "model_errors": 6,
+      "ambiguous": 9,
+      "queued": 17,
+      "errors_reviewed": 5,
+      "errors": [
+        {
+          "index": 7,
+          "truth": "upper0",
+          "matched": "spur",
+          "nearest": "upper0",
+          "margin_nats": 0.5129463,
+          "queued": true
+        },
+        {
+          "index": 8,
+          "truth": "upper0",
+          "matched": "bridge",
+          "nearest": "lower0",
+          "margin_nats": 3.3213713,
+          "queued": true
+        },
+        {
+          "index": 15,
+          "truth": "westUp",
+          "matched": "upper0",
+          "nearest": "westUp",
+          "margin_nats": 0.4678355,
+          "queued": true
+        },
+        {
+          "index": 18,
+          "truth": "westLo",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 0.9684775,
+          "queued": true
+        },
+        {
+          "index": 19,
+          "truth": "westLo",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 18.0013884,
+          "queued": false
+        },
+        {
+          "index": 30,
+          "truth": "lower1",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 1.0809097,
+          "queued": true
+        }
+      ],
+      "route": "gedhabc",
+      "seed": 901503
+    },
+    {
+      "trace": "noisy-gedhabc-3",
+      "n": 42,
+      "nearest_correct": 27,
+      "viterbi_correct": 33,
+      "model_errors": 9,
+      "ambiguous": 3,
+      "queued": 11,
+      "errors_reviewed": 3,
+      "errors": [
+        {
+          "index": 3,
+          "truth": "spur",
+          "matched": "bridge",
+          "nearest": "spur",
+          "margin_nats": 2.7701512,
+          "queued": true
+        },
+        {
+          "index": 4,
+          "truth": "spur",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 2.7701512,
+          "queued": false
+        },
+        {
+          "index": 5,
+          "truth": "upper0",
+          "matched": "bridge",
+          "nearest": "spur",
+          "margin_nats": 2.7701512,
+          "queued": true
+        },
+        {
+          "index": 6,
+          "truth": "upper0",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 1.8720181,
+          "queued": false
+        },
+        {
+          "index": 7,
+          "truth": "upper0",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 1.8720181,
+          "queued": false
+        },
+        {
+          "index": 14,
+          "truth": "westUp",
+          "matched": "upper0",
+          "nearest": "upper0",
+          "margin_nats": 1.2277384,
+          "queued": false
+        },
+        {
+          "index": 18,
+          "truth": "westLo",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 1.1968196,
+          "queued": false
+        },
+        {
+          "index": 30,
+          "truth": "lower0",
+          "matched": "lower1",
+          "nearest": "bridge",
+          "margin_nats": 0.1710018,
+          "queued": true
+        },
+        {
+          "index": 41,
+          "truth": "lower1",
+          "matched": "east",
+          "nearest": "east",
+          "margin_nats": 1.3862944,
+          "queued": false
+        }
+      ],
+      "route": "gedhabc",
+      "seed": 901504
+    },
+    {
+      "trace": "noisy-gedhabc-4",
+      "n": 40,
+      "nearest_correct": 28,
+      "viterbi_correct": 33,
+      "model_errors": 7,
+      "ambiguous": 4,
+      "queued": 14,
+      "errors_reviewed": 5,
+      "errors": [
+        {
+          "index": 4,
+          "truth": "spur",
+          "matched": "upper0",
+          "nearest": "upper0",
+          "margin_nats": 7.0251425,
+          "queued": false
+        },
+        {
+          "index": 5,
+          "truth": "spur",
+          "matched": "upper0",
+          "nearest": "spur",
+          "margin_nats": 5.9387454,
+          "queued": true
+        },
+        {
+          "index": 17,
+          "truth": "westUp",
+          "matched": "upper0",
+          "nearest": "westUp",
+          "margin_nats": 2.0524908,
+          "queued": true
+        },
+        {
+          "index": 18,
+          "truth": "westUp",
+          "matched": "upper0",
+          "nearest": "upper0",
+          "margin_nats": 2.0524908,
+          "queued": false
+        },
+        {
+          "index": 19,
+          "truth": "westLo",
+          "matched": "lower0",
+          "nearest": "westLo",
+          "margin_nats": 0.0015685,
+          "queued": true
+        },
+        {
+          "index": 20,
+          "truth": "westLo",
+          "matched": "lower0",
+          "nearest": "westLo",
+          "margin_nats": 0.6813033,
+          "queued": true
+        },
+        {
+          "index": 29,
+          "truth": "lower0",
+          "matched": "lower1",
+          "nearest": "bridge",
+          "margin_nats": 0.051787,
+          "queued": true
+        }
+      ],
+      "route": "gedhabc",
+      "seed": 901505
+    },
+    {
+      "trace": "noisy-gedhabc-5",
+      "n": 40,
+      "nearest_correct": 25,
+      "viterbi_correct": 35,
+      "model_errors": 5,
+      "ambiguous": 6,
+      "queued": 15,
+      "errors_reviewed": 3,
+      "errors": [
+        {
+          "index": 5,
+          "truth": "upper0",
+          "matched": "bridge",
+          "nearest": "lower1",
+          "margin_nats": 0.3007834,
+          "queued": true
+        },
+        {
+          "index": 6,
+          "truth": "upper0",
+          "matched": "spur",
+          "nearest": "spur",
+          "margin_nats": 3.8048416,
+          "queued": false
+        },
+        {
+          "index": 7,
+          "truth": "upper0",
+          "matched": "bridge",
+          "nearest": "lower0",
+          "margin_nats": 0.0999632,
+          "queued": true
+        },
+        {
+          "index": 14,
+          "truth": "westUp",
+          "matched": "upper0",
+          "nearest": "upper0",
+          "margin_nats": 0.6421556,
+          "queued": true
+        },
+        {
+          "index": 29,
+          "truth": "lower1",
+          "matched": "bridge",
+          "nearest": "bridge",
+          "margin_nats": 1.4723409,
+          "queued": false
+        }
+      ],
+      "route": "gedhabc",
+      "seed": 901506
+    },
+    {
+      "trace": "noisy-dhabef-0",
+      "n": 28,
+      "nearest_correct": 14,
+      "viterbi_correct": 15,
+      "model_errors": 13,
+      "ambiguous": 8,
+      "queued": 13,
+      "errors_reviewed": 7,
+      "errors": [
+        {
+          "index": 1,
+          "truth": "westUp",
+          "matched": "upper0",
+          "nearest": "upper0",
+          "margin_nats": 0.6772579,
+          "queued": true
+        },
+        {
+          "index": 2,
+          "truth": "westUp",
+          "matched": "westLo",
+          "nearest": "westLo",
+          "margin_nats": 1.1255622,
+          "queued": false
+        },
+        {
+          "index": 4,
+          "truth": "westLo",
+          "matched": "westUp",
+          "nearest": "upper0",
+          "margin_nats": 1.1255622,
+          "queued": true
+        },
+        {
+          "index": 14,
+          "truth": "bridge",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 3.3724769,
+          "queued": false
+        },
+        {
+          "index": 15,
+          "truth": "bridge",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 1.6379629,
+          "queued": false
+        },
+        {
+          "index": 16,
+          "truth": "upper1",
+          "matched": "spur",
+          "nearest": "bridge",
+          "margin_nats": 0.4918391,
+          "queued": true
+        },
+        {
+          "index": 17,
+          "truth": "upper1",
+          "matched": "spur",
+          "nearest": "spur",
+          "margin_nats": 1.7413835,
+          "queued": false
+        },
+        {
+          "index": 18,
+          "truth": "upper1",
+          "matched": "spur",
+          "nearest": "spur",
+          "margin_nats": 1.7413835,
+          "queued": false
+        },
+        {
+          "index": 19,
+          "truth": "upper1",
+          "matched": "spur",
+          "nearest": "upper1",
+          "margin_nats": 0.4179333,
+          "queued": true
+        },
+        {
+          "index": 24,
+          "truth": "upper1",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 0.7973901,
+          "queued": true
+        },
+        {
+          "index": 25,
+          "truth": "upper1",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 2.2177758,
+          "queued": false
+        },
+        {
+          "index": 26,
+          "truth": "upper1",
+          "matched": "east",
+          "nearest": "upper1",
+          "margin_nats": 2.2177758,
+          "queued": true
+        },
+        {
+          "index": 27,
+          "truth": "upper1",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 6.9658785,
+          "queued": true
+        }
+      ],
+      "route": "dhabef",
+      "seed": 901601
+    },
+    {
+      "trace": "noisy-dhabef-1",
+      "n": 30,
+      "nearest_correct": 14,
+      "viterbi_correct": 19,
+      "model_errors": 11,
+      "ambiguous": 0,
+      "queued": 7,
+      "errors_reviewed": 1,
+      "errors": [
+        {
+          "index": 2,
+          "truth": "westLo",
+          "matched": "westUp",
+          "nearest": "westUp",
+          "margin_nats": 1.1851011,
+          "queued": false
+        },
+        {
+          "index": 3,
+          "truth": "westLo",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 1.1861718,
+          "queued": false
+        },
+        {
+          "index": 4,
+          "truth": "westLo",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 1.9600169,
+          "queued": false
+        },
+        {
+          "index": 6,
+          "truth": "lower0",
+          "matched": "westLo",
+          "nearest": "westLo",
+          "margin_nats": 3.370776,
+          "queued": false
+        },
+        {
+          "index": 15,
+          "truth": "bridge",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 4.8763209,
+          "queued": false
+        },
+        {
+          "index": 16,
+          "truth": "bridge",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 8.0153407,
+          "queued": false
+        },
+        {
+          "index": 17,
+          "truth": "upper1",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 11.8857982,
+          "queued": false
+        },
+        {
+          "index": 18,
+          "truth": "upper1",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 10.6553503,
+          "queued": false
+        },
+        {
+          "index": 19,
+          "truth": "upper1",
+          "matched": "bridge",
+          "nearest": "upper1",
+          "margin_nats": 2.1419805,
+          "queued": true
+        },
+        {
+          "index": 20,
+          "truth": "upper1",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 2.1419805,
+          "queued": false
+        },
+        {
+          "index": 21,
+          "truth": "upper1",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 2.1419805,
+          "queued": false
+        }
+      ],
+      "route": "dhabef",
+      "seed": 901602
+    },
+    {
+      "trace": "noisy-dhabef-2",
+      "n": 27,
+      "nearest_correct": 16,
+      "viterbi_correct": 19,
+      "model_errors": 8,
+      "ambiguous": 3,
+      "queued": 11,
+      "errors_reviewed": 4,
+      "errors": [
+        {
+          "index": 0,
+          "truth": "westUp",
+          "matched": "upper0",
+          "nearest": "upper0",
+          "margin_nats": 2.3917379,
+          "queued": false
+        },
+        {
+          "index": 2,
+          "truth": "westLo",
+          "matched": "westUp",
+          "nearest": "westLo",
+          "margin_nats": 3.6241123,
+          "queued": true
+        },
+        {
+          "index": 3,
+          "truth": "westLo",
+          "matched": "westUp",
+          "nearest": "westLo",
+          "margin_nats": 2.879057,
+          "queued": true
+        },
+        {
+          "index": 4,
+          "truth": "lower0",
+          "matched": "westLo",
+          "nearest": "westLo",
+          "margin_nats": 1.556504,
+          "queued": false
+        },
+        {
+          "index": 16,
+          "truth": "bridge",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 4.8261962,
+          "queued": false
+        },
+        {
+          "index": 17,
+          "truth": "bridge",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 4.1210889,
+          "queued": false
+        },
+        {
+          "index": 18,
+          "truth": "upper1",
+          "matched": "upper0",
+          "nearest": "lower0",
+          "margin_nats": 4.4202798,
+          "queued": true
+        },
+        {
+          "index": 26,
+          "truth": "upper1",
+          "matched": "east",
+          "nearest": "lower1",
+          "margin_nats": 0.6844856,
+          "queued": true
+        }
+      ],
+      "route": "dhabef",
+      "seed": 901603
+    },
+    {
+      "trace": "noisy-dhabef-3",
+      "n": 27,
+      "nearest_correct": 14,
+      "viterbi_correct": 22,
+      "model_errors": 5,
+      "ambiguous": 2,
+      "queued": 13,
+      "errors_reviewed": 3,
+      "errors": [
+        {
+          "index": 2,
+          "truth": "westLo",
+          "matched": "westUp",
+          "nearest": "westUp",
+          "margin_nats": 1.1482312,
+          "queued": false
+        },
+        {
+          "index": 3,
+          "truth": "westLo",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 1.6429716,
+          "queued": false
+        },
+        {
+          "index": 12,
+          "truth": "lower0",
+          "matched": "bridge",
+          "nearest": "upper0",
+          "margin_nats": 0.0460952,
+          "queued": true
+        },
+        {
+          "index": 13,
+          "truth": "bridge",
+          "matched": "upper1",
+          "nearest": "lower1",
+          "margin_nats": 1.465682,
+          "queued": true
+        },
+        {
+          "index": 14,
+          "truth": "bridge",
+          "matched": "upper1",
+          "nearest": "lower1",
+          "margin_nats": 1.465682,
+          "queued": true
+        }
+      ],
+      "route": "dhabef",
+      "seed": 901604
+    },
+    {
+      "trace": "noisy-dhabef-4",
+      "n": 30,
+      "nearest_correct": 25,
+      "viterbi_correct": 24,
+      "model_errors": 6,
+      "ambiguous": 1,
+      "queued": 5,
+      "errors_reviewed": 3,
+      "errors": [
+        {
+          "index": 2,
+          "truth": "westLo",
+          "matched": "westUp",
+          "nearest": "westLo",
+          "margin_nats": 3.439377,
+          "queued": true
+        },
+        {
+          "index": 3,
+          "truth": "westLo",
+          "matched": "westUp",
+          "nearest": "westLo",
+          "margin_nats": 2.9791794,
+          "queued": true
+        },
+        {
+          "index": 4,
+          "truth": "westLo",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 1.7544381,
+          "queued": false
+        },
+        {
+          "index": 15,
+          "truth": "lower0",
+          "matched": "bridge",
+          "nearest": "lower0",
+          "margin_nats": 0.0062916,
+          "queued": true
+        },
+        {
+          "index": 18,
+          "truth": "bridge",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 4.0757018,
+          "queued": false
+        },
+        {
+          "index": 19,
+          "truth": "bridge",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 1.499938,
+          "queued": false
+        }
+      ],
+      "route": "dhabef",
+      "seed": 901605
+    },
+    {
+      "trace": "noisy-dhabef-5",
+      "n": 31,
+      "nearest_correct": 19,
+      "viterbi_correct": 26,
+      "model_errors": 5,
+      "ambiguous": 14,
+      "queued": 20,
+      "errors_reviewed": 3,
+      "errors": [
+        {
+          "index": 0,
+          "truth": "westUp",
+          "matched": "westLo",
+          "nearest": "westLo",
+          "margin_nats": 2.4460032,
+          "queued": false
+        },
+        {
+          "index": 1,
+          "truth": "westUp",
+          "matched": "westLo",
+          "nearest": "westUp",
+          "margin_nats": 2.4900195,
+          "queued": true
+        },
+        {
+          "index": 4,
+          "truth": "lower0",
+          "matched": "westLo",
+          "nearest": "westLo",
+          "margin_nats": 1.9611811,
+          "queued": false
+        },
+        {
+          "index": 17,
+          "truth": "bridge",
+          "matched": "lower0",
+          "nearest": "upper0",
+          "margin_nats": 7.2121353,
+          "queued": true
+        },
+        {
+          "index": 18,
+          "truth": "bridge",
+          "matched": "lower0",
+          "nearest": "lower1",
+          "margin_nats": 0.343632,
+          "queued": true
+        }
+      ],
+      "route": "dhabef",
+      "seed": 901606
+    },
+    {
+      "trace": "noisy-fcbahde-0",
+      "n": 37,
+      "nearest_correct": 21,
+      "viterbi_correct": 30,
+      "model_errors": 7,
+      "ambiguous": 5,
+      "queued": 15,
+      "errors_reviewed": 4,
+      "errors": [
+        {
+          "index": 2,
+          "truth": "lower1",
+          "matched": "east",
+          "nearest": "east",
+          "margin_nats": 1.2858351,
+          "queued": false
+        },
+        {
+          "index": 12,
+          "truth": "lower0",
+          "matched": "bridge",
+          "nearest": "upper1",
+          "margin_nats": 0.7749623,
+          "queued": true
+        },
+        {
+          "index": 20,
+          "truth": "westLo",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 4.8737115,
+          "queued": false
+        },
+        {
+          "index": 22,
+          "truth": "westUp",
+          "matched": "westLo",
+          "nearest": "lower0",
+          "margin_nats": 0.7381969,
+          "queued": true
+        },
+        {
+          "index": 23,
+          "truth": "westUp",
+          "matched": "westLo",
+          "nearest": "westUp",
+          "margin_nats": 1.844541,
+          "queued": true
+        },
+        {
+          "index": 24,
+          "truth": "upper0",
+          "matched": "westLo",
+          "nearest": "westLo",
+          "margin_nats": 3.0266673,
+          "queued": false
+        },
+        {
+          "index": 36,
+          "truth": "upper0",
+          "matched": "upper1",
+          "nearest": "lower1",
+          "margin_nats": 0.7795144,
+          "queued": true
+        }
+      ],
+      "route": "fcbahde",
+      "seed": 901701
+    },
+    {
+      "trace": "noisy-fcbahde-1",
+      "n": 33,
+      "nearest_correct": 20,
+      "viterbi_correct": 20,
+      "model_errors": 13,
+      "ambiguous": 4,
+      "queued": 18,
+      "errors_reviewed": 10,
+      "errors": [
+        {
+          "index": 0,
+          "truth": "east",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 3.7820962,
+          "queued": false
+        },
+        {
+          "index": 12,
+          "truth": "lower1",
+          "matched": "bridge",
+          "nearest": "upper1",
+          "margin_nats": 0.9094982,
+          "queued": true
+        },
+        {
+          "index": 13,
+          "truth": "lower0",
+          "matched": "bridge",
+          "nearest": "lower0",
+          "margin_nats": 0.9094982,
+          "queued": true
+        },
+        {
+          "index": 14,
+          "truth": "lower0",
+          "matched": "upper0",
+          "nearest": "upper0",
+          "margin_nats": 1.3477594,
+          "queued": false
+        },
+        {
+          "index": 15,
+          "truth": "lower0",
+          "matched": "upper0",
+          "nearest": "lower0",
+          "margin_nats": 1.3477594,
+          "queued": true
+        },
+        {
+          "index": 16,
+          "truth": "lower0",
+          "matched": "upper0",
+          "nearest": "lower0",
+          "margin_nats": 1.3477594,
+          "queued": true
+        },
+        {
+          "index": 17,
+          "truth": "lower0",
+          "matched": "upper0",
+          "nearest": "lower0",
+          "margin_nats": 1.3477594,
+          "queued": true
+        },
+        {
+          "index": 18,
+          "truth": "lower0",
+          "matched": "upper0",
+          "nearest": "upper0",
+          "margin_nats": 1.3477594,
+          "queued": false
+        },
+        {
+          "index": 19,
+          "truth": "lower0",
+          "matched": "upper0",
+          "nearest": "lower0",
+          "margin_nats": 1.3477594,
+          "queued": true
+        },
+        {
+          "index": 20,
+          "truth": "lower0",
+          "matched": "upper0",
+          "nearest": "lower0",
+          "margin_nats": 1.3477594,
+          "queued": true
+        },
+        {
+          "index": 21,
+          "truth": "westLo",
+          "matched": "upper0",
+          "nearest": "lower0",
+          "margin_nats": 1.3477594,
+          "queued": true
+        },
+        {
+          "index": 22,
+          "truth": "westLo",
+          "matched": "westUp",
+          "nearest": "westLo",
+          "margin_nats": 1.5866951,
+          "queued": true
+        },
+        {
+          "index": 25,
+          "truth": "upper0",
+          "matched": "westUp",
+          "nearest": "lower0",
+          "margin_nats": 1.6927407,
+          "queued": true
+        }
+      ],
+      "route": "fcbahde",
+      "seed": 901702
+    },
+    {
+      "trace": "noisy-fcbahde-2",
+      "n": 40,
+      "nearest_correct": 24,
+      "viterbi_correct": 25,
+      "model_errors": 15,
+      "ambiguous": 9,
+      "queued": 19,
+      "errors_reviewed": 10,
+      "errors": [
+        {
+          "index": 0,
+          "truth": "east",
+          "matched": "lower1",
+          "nearest": "east",
+          "margin_nats": 1.9827925,
+          "queued": true
+        },
+        {
+          "index": 1,
+          "truth": "east",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 3.1577578,
+          "queued": false
+        },
+        {
+          "index": 3,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 2.9181813,
+          "queued": false
+        },
+        {
+          "index": 4,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 0.5520946,
+          "queued": true
+        },
+        {
+          "index": 5,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "lower1",
+          "margin_nats": 0.5520946,
+          "queued": true
+        },
+        {
+          "index": 6,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 0.5520946,
+          "queued": true
+        },
+        {
+          "index": 7,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "lower1",
+          "margin_nats": 0.5520946,
+          "queued": true
+        },
+        {
+          "index": 8,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "lower1",
+          "margin_nats": 0.5520946,
+          "queued": true
+        },
+        {
+          "index": 9,
+          "truth": "lower1",
+          "matched": "lower0",
+          "nearest": "lower1",
+          "margin_nats": 0.5520946,
+          "queued": true
+        },
+        {
+          "index": 19,
+          "truth": "lower0",
+          "matched": "westLo",
+          "nearest": "westLo",
+          "margin_nats": 1.241445,
+          "queued": false
+        },
+        {
+          "index": 22,
+          "truth": "westLo",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 3.6781453,
+          "queued": false
+        },
+        {
+          "index": 23,
+          "truth": "westLo",
+          "matched": "lower0",
+          "nearest": "westLo",
+          "margin_nats": 0.4142453,
+          "queued": true
+        },
+        {
+          "index": 25,
+          "truth": "westUp",
+          "matched": "westLo",
+          "nearest": "westUp",
+          "margin_nats": 3.3992651,
+          "queued": true
+        },
+        {
+          "index": 26,
+          "truth": "westUp",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 4.4470587,
+          "queued": false
+        },
+        {
+          "index": 27,
+          "truth": "westUp",
+          "matched": "westLo",
+          "nearest": "westUp",
+          "margin_nats": 0.2021748,
+          "queued": true
+        }
+      ],
+      "route": "fcbahde",
+      "seed": 901703
+    },
+    {
+      "trace": "noisy-fcbahde-3",
+      "n": 37,
+      "nearest_correct": 27,
+      "viterbi_correct": 31,
+      "model_errors": 6,
+      "ambiguous": 0,
+      "queued": 7,
+      "errors_reviewed": 2,
+      "errors": [
+        {
+          "index": 0,
+          "truth": "east",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 1.8687296,
+          "queued": false
+        },
+        {
+          "index": 8,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 1.2099823,
+          "queued": false
+        },
+        {
+          "index": 9,
+          "truth": "lower1",
+          "matched": "lower0",
+          "nearest": "lower0",
+          "margin_nats": 8.242168,
+          "queued": false
+        },
+        {
+          "index": 23,
+          "truth": "westLo",
+          "matched": "westUp",
+          "nearest": "westUp",
+          "margin_nats": 2.1987951,
+          "queued": false
+        },
+        {
+          "index": 24,
+          "truth": "westLo",
+          "matched": "westUp",
+          "nearest": "westLo",
+          "margin_nats": 4.1489762,
+          "queued": true
+        },
+        {
+          "index": 28,
+          "truth": "upper0",
+          "matched": "westLo",
+          "nearest": "lower0",
+          "margin_nats": 4.7872109,
+          "queued": true
+        }
+      ],
+      "route": "fcbahde",
+      "seed": 901704
+    },
+    {
+      "trace": "noisy-fcbahde-4",
+      "n": 37,
+      "nearest_correct": 25,
+      "viterbi_correct": 33,
+      "model_errors": 4,
+      "ambiguous": 3,
+      "queued": 14,
+      "errors_reviewed": 2,
+      "errors": [
+        {
+          "index": 0,
+          "truth": "east",
+          "matched": "upper1",
+          "nearest": "east",
+          "margin_nats": 1.6928195,
+          "queued": true
+        },
+        {
+          "index": 1,
+          "truth": "east",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 6.6016004,
+          "queued": false
+        },
+        {
+          "index": 21,
+          "truth": "westLo",
+          "matched": "lower0",
+          "nearest": "westLo",
+          "margin_nats": 1.3133511,
+          "queued": true
+        },
+        {
+          "index": 22,
+          "truth": "westLo",
+          "matched": "westUp",
+          "nearest": "westUp",
+          "margin_nats": 2.1172849,
+          "queued": false
+        }
+      ],
+      "route": "fcbahde",
+      "seed": 901705
+    },
+    {
+      "trace": "noisy-fcbahde-5",
+      "n": 37,
+      "nearest_correct": 26,
+      "viterbi_correct": 30,
+      "model_errors": 7,
+      "ambiguous": 4,
+      "queued": 12,
+      "errors_reviewed": 4,
+      "errors": [
+        {
+          "index": 0,
+          "truth": "east",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 2.4058346,
+          "queued": false
+        },
+        {
+          "index": 1,
+          "truth": "east",
+          "matched": "lower1",
+          "nearest": "east",
+          "margin_nats": 1.4574508,
+          "queued": true
+        },
+        {
+          "index": 14,
+          "truth": "lower0",
+          "matched": "lower1",
+          "nearest": "lower0",
+          "margin_nats": 1.4806539,
+          "queued": true
+        },
+        {
+          "index": 15,
+          "truth": "lower0",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 1.4806539,
+          "queued": false
+        },
+        {
+          "index": 26,
+          "truth": "westUp",
+          "matched": "westLo",
+          "nearest": "westLo",
+          "margin_nats": 1.0820782,
+          "queued": true
+        },
+        {
+          "index": 27,
+          "truth": "westUp",
+          "matched": "westLo",
+          "nearest": "westLo",
+          "margin_nats": 3.149883,
+          "queued": false
+        },
+        {
+          "index": 28,
+          "truth": "westUp",
+          "matched": "lower0",
+          "nearest": "westLo",
+          "margin_nats": 1.5983136,
+          "queued": true
+        }
+      ],
+      "route": "fcbahde",
+      "seed": 901706
+    },
+    {
+      "trace": "noisy-gebcfed-0",
+      "n": 47,
+      "nearest_correct": 26,
+      "viterbi_correct": 34,
+      "model_errors": 13,
+      "ambiguous": 2,
+      "queued": 16,
+      "errors_reviewed": 5,
+      "errors": [
+        {
+          "index": 5,
+          "truth": "spur",
+          "matched": "upper0",
+          "nearest": "upper0",
+          "margin_nats": 7.3808803,
+          "queued": false
+        },
+        {
+          "index": 6,
+          "truth": "spur",
+          "matched": "upper0",
+          "nearest": "upper0",
+          "margin_nats": 8.8917782,
+          "queued": false
+        },
+        {
+          "index": 7,
+          "truth": "bridge",
+          "matched": "upper0",
+          "nearest": "upper0",
+          "margin_nats": 15.5909639,
+          "queued": false
+        },
+        {
+          "index": 8,
+          "truth": "bridge",
+          "matched": "upper0",
+          "nearest": "upper0",
+          "margin_nats": 6.3460825,
+          "queued": false
+        },
+        {
+          "index": 16,
+          "truth": "lower1",
+          "matched": "east",
+          "nearest": "lower1",
+          "margin_nats": 0.2048021,
+          "queued": true
+        },
+        {
+          "index": 17,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 3.1417451,
+          "queued": false
+        },
+        {
+          "index": 18,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 5.5456173,
+          "queued": false
+        },
+        {
+          "index": 19,
+          "truth": "lower1",
+          "matched": "upper1",
+          "nearest": "lower1",
+          "margin_nats": 5.5456173,
+          "queued": true
+        },
+        {
+          "index": 20,
+          "truth": "east",
+          "matched": "upper1",
+          "nearest": "east",
+          "margin_nats": 0.4826138,
+          "queued": true
+        },
+        {
+          "index": 31,
+          "truth": "upper1",
+          "matched": "bridge",
+          "nearest": "lower1",
+          "margin_nats": 3.2888707,
+          "queued": true
+        },
+        {
+          "index": 32,
+          "truth": "upper1",
+          "matched": "spur",
+          "nearest": "spur",
+          "margin_nats": 1.2475222,
+          "queued": false
+        },
+        {
+          "index": 33,
+          "truth": "upper1",
+          "matched": "upper0",
+          "nearest": "lower0",
+          "margin_nats": 5.1401941,
+          "queued": true
+        },
+        {
+          "index": 46,
+          "truth": "upper0",
+          "matched": "westUp",
+          "nearest": "westUp",
+          "margin_nats": 1.9426449,
+          "queued": false
+        }
+      ],
+      "route": "gebcfed",
+      "seed": 901801
+    },
+    {
+      "trace": "noisy-gebcfed-1",
+      "n": 39,
+      "nearest_correct": 26,
+      "viterbi_correct": 36,
+      "model_errors": 3,
+      "ambiguous": 7,
+      "queued": 15,
+      "errors_reviewed": 2,
+      "errors": [
+        {
+          "index": 6,
+          "truth": "bridge",
+          "matched": "spur",
+          "nearest": "upper0",
+          "margin_nats": 0.6816507,
+          "queued": true
+        },
+        {
+          "index": 17,
+          "truth": "lower1",
+          "matched": "east",
+          "nearest": "east",
+          "margin_nats": 2.0015906,
+          "queued": false
+        },
+        {
+          "index": 19,
+          "truth": "east",
+          "matched": "upper1",
+          "nearest": "east",
+          "margin_nats": 0.8071863,
+          "queued": true
+        }
+      ],
+      "route": "gebcfed",
+      "seed": 901802
+    },
+    {
+      "trace": "noisy-gebcfed-2",
+      "n": 45,
+      "nearest_correct": 32,
+      "viterbi_correct": 39,
+      "model_errors": 6,
+      "ambiguous": 5,
+      "queued": 11,
+      "errors_reviewed": 3,
+      "errors": [
+        {
+          "index": 5,
+          "truth": "spur",
+          "matched": "upper0",
+          "nearest": "upper0",
+          "margin_nats": 2.4472441,
+          "queued": false
+        },
+        {
+          "index": 6,
+          "truth": "spur",
+          "matched": "upper0",
+          "nearest": "upper0",
+          "margin_nats": 6.5974803,
+          "queued": false
+        },
+        {
+          "index": 7,
+          "truth": "bridge",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 4.099537,
+          "queued": false
+        },
+        {
+          "index": 10,
+          "truth": "lower1",
+          "matched": "bridge",
+          "nearest": "spur",
+          "margin_nats": 3.6440333,
+          "queued": true
+        },
+        {
+          "index": 22,
+          "truth": "east",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 0.9767452,
+          "queued": true
+        },
+        {
+          "index": 23,
+          "truth": "east",
+          "matched": "lower1",
+          "nearest": "east",
+          "margin_nats": 0.3088161,
+          "queued": true
+        }
+      ],
+      "route": "gebcfed",
+      "seed": 901803
+    },
+    {
+      "trace": "noisy-gebcfed-3",
+      "n": 43,
+      "nearest_correct": 24,
+      "viterbi_correct": 38,
+      "model_errors": 5,
+      "ambiguous": 8,
+      "queued": 22,
+      "errors_reviewed": 5,
+      "errors": [
+        {
+          "index": 5,
+          "truth": "bridge",
+          "matched": "spur",
+          "nearest": "spur",
+          "margin_nats": 0.875789,
+          "queued": true
+        },
+        {
+          "index": 22,
+          "truth": "upper1",
+          "matched": "east",
+          "nearest": "east",
+          "margin_nats": 0.8501819,
+          "queued": true
+        },
+        {
+          "index": 33,
+          "truth": "upper0",
+          "matched": "bridge",
+          "nearest": "upper1",
+          "margin_nats": 0.0972942,
+          "queued": true
+        },
+        {
+          "index": 34,
+          "truth": "upper0",
+          "matched": "spur",
+          "nearest": "spur",
+          "margin_nats": 0.7374529,
+          "queued": true
+        },
+        {
+          "index": 41,
+          "truth": "upper0",
+          "matched": "westUp",
+          "nearest": "westUp",
+          "margin_nats": 0.0135071,
+          "queued": true
+        }
+      ],
+      "route": "gebcfed",
+      "seed": 901804
+    },
+    {
+      "trace": "noisy-gebcfed-4",
+      "n": 37,
+      "nearest_correct": 21,
+      "viterbi_correct": 28,
+      "model_errors": 9,
+      "ambiguous": 1,
+      "queued": 12,
+      "errors_reviewed": 4,
+      "errors": [
+        {
+          "index": 4,
+          "truth": "spur",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 15.5491331,
+          "queued": false
+        },
+        {
+          "index": 5,
+          "truth": "spur",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 15.5491331,
+          "queued": false
+        },
+        {
+          "index": 7,
+          "truth": "bridge",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 5.7012764,
+          "queued": false
+        },
+        {
+          "index": 8,
+          "truth": "lower1",
+          "matched": "bridge",
+          "nearest": "spur",
+          "margin_nats": 3.8797848,
+          "queued": true
+        },
+        {
+          "index": 17,
+          "truth": "east",
+          "matched": "lower1",
+          "nearest": "east",
+          "margin_nats": 1.7257613,
+          "queued": true
+        },
+        {
+          "index": 18,
+          "truth": "east",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 3.4063221,
+          "queued": false
+        },
+        {
+          "index": 19,
+          "truth": "upper1",
+          "matched": "lower1",
+          "nearest": "east",
+          "margin_nats": 0.3088161,
+          "queued": true
+        },
+        {
+          "index": 26,
+          "truth": "upper1",
+          "matched": "bridge",
+          "nearest": "lower1",
+          "margin_nats": 4.7394874,
+          "queued": true
+        },
+        {
+          "index": 27,
+          "truth": "upper1",
+          "matched": "spur",
+          "nearest": "spur",
+          "margin_nats": 1.8500865,
+          "queued": false
+        }
+      ],
+      "route": "gebcfed",
+      "seed": 901805
+    },
+    {
+      "trace": "noisy-gebcfed-5",
+      "n": 38,
+      "nearest_correct": 23,
+      "viterbi_correct": 31,
+      "model_errors": 7,
+      "ambiguous": 5,
+      "queued": 13,
+      "errors_reviewed": 4,
+      "errors": [
+        {
+          "index": 4,
+          "truth": "spur",
+          "matched": "bridge",
+          "nearest": "lower1",
+          "margin_nats": 2.0750181,
+          "queued": true
+        },
+        {
+          "index": 5,
+          "truth": "bridge",
+          "matched": "spur",
+          "nearest": "spur",
+          "margin_nats": 1.7538663,
+          "queued": false
+        },
+        {
+          "index": 18,
+          "truth": "upper1",
+          "matched": "east",
+          "nearest": "east",
+          "margin_nats": 2.4499261,
+          "queued": false
+        },
+        {
+          "index": 26,
+          "truth": "upper1",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 0.6230397,
+          "queued": true
+        },
+        {
+          "index": 27,
+          "truth": "upper1",
+          "matched": "lower1",
+          "nearest": "lower1",
+          "margin_nats": 0.6230397,
+          "queued": true
+        },
+        {
+          "index": 30,
+          "truth": "upper0",
+          "matched": "upper1",
+          "nearest": "upper1",
+          "margin_nats": 0.3380229,
+          "queued": true
+        },
+        {
+          "index": 31,
+          "truth": "upper0",
+          "matched": "spur",
+          "nearest": "spur",
+          "margin_nats": 6.1331221,
+          "queued": false
+        }
+      ],
+      "route": "gebcfed",
+      "seed": 901806
+    }
+  ]
+}

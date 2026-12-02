@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-423832b170",
+  "project_id": "20261201-423832b170-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "project_path": "burning-graph--423832--p13",
+  "title": "Burning Graph",
+  "category": "G",
+  "purpose": "代数学生检验有汇图稳定状态是否常返",
+  "main_user_action": "代数学生检验有汇图稳定状态是否常返",
+  "core_mechanism": "无向多重图消稳、Dhar 燃烧判据和小图矩阵树计数交叉验证",
+  "inputs_outputs": "图和构型 → 燃烧序列、沙粒守恒与计数验证",
+  "exploratory": false,
+  "version": "V3",
+  "status": "研发与独立复验通过",
+  "verified_code_commit": "db2d3ad2c9fafd3b770188bc6abcbcee2b1fe837",
+  "verified_files": {
+    "burning.py": "d8b1df7a80d4aadd10f1a29ca127c8f3ed56277d909a8ce9af715b1e968f5399",
+    "evidence/blocked.json": "7d9c7aa98e918aeb0913d60b4c08167d86812f6de12dd645c1b8e404fdf55947",
+    "evidence/bottleneck.csv": "0425f6bf49cfe62a1b104d489e38ec2f95ee657f6a5b4725797d6294aa4fa3bf",
+    "evidence/bottleneck.py": "f6c1b00e3e75eee5f6e2f65c079505003e89878ba3715d6091236ac62dad582a",
+    "evidence/bridge.json": "2fc5fb3e051793b07a121bf6bf6e12b47a904097edae2d0ca261768873d19143",
+    "evidence/inverse.json": "ead918eaff1f217a654f971e7401b47d08059d079b9972ca7e96fd4856afc614",
+    "evidence/tree.json": "819db588d54ac03832a93e52b3e17c5cb574f9031ddda2a8ec2763df50784bc5",
+    "evidence/v0.py": "b08a9bd15fbcb6c045db583e06e34a71dbf0b55b3d241c557ccd5a5d89024d3b",
+    "evidence/v0.txt": "5fbe625539bbf574e1db85c14d0921b3b08da4753ba215146c3963c1f71abfe4",
+    "evidence/v1-tests.txt": "57227e143f60905dfe5e7fc9c39f7b6ac667683d7f1b5cfbdfb9d04cef914298",
+    "evidence/v2-tests.txt": "adeabd555712abe18d62d1ae9038db9e9fae7712fcbcd77a0ac90ce827677867",
+    "evidence/v3-tests.txt": "f8109b1f05b19e8bd523457c88414ec7aebbb30c79a3f78a27812651ed28e79e",
+    "examples/blocked.json": "43388ab758d52c26eaa0159c72dbb8852cc4676d4069b76f844885cd30c0b70d",
+    "examples/bridge-tree.json": "a2d25f6cbfd5acfa552531708bb24e3b0361d9b3af89286ce43eb4e569f4e607",
+    "examples/bridge.json": "f3844cf278f10a5bb4b29c77e042454edb28a3c525e9ebb4f66bf4c7cfdd3d98",
+    "test_burning.py": "20b1a8d3beb18835376bddf015fe76e846c80f58fb0828aec8e102a975faf902",
+    "test_stabilize.py": "698c5e31a7592a857eb60481a1ea0eee3ff4931d8be1daf37119c6b20ddc4d57",
+    "test_trees.py": "cfd7a4ec8346fc88e8fe0138fee088adc178a19168b1e13352940525b8bbe7f2"
+  },
+  "demo": "evidence/bridge.json",
+  "run": "python burning.py examples/bridge.json --count",
+  "review": "REVIEW.md",
+  "test_command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "-v"
+  ],
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p14",
+      "role": "functional",
+      "path": "_lab/batches/20261201-423832b170/reviews/P13-functional.md"
+    }
+  ],
+  "demand_evidence": null
+}

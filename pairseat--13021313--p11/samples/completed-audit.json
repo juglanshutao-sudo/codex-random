@@ -1,0 +1,218 @@
+{
+  "format": "pairseat-audit-1",
+  "session": {
+    "question": "Which work would you open a wall on proximity and isolation with?",
+    "created_utc": "2026-12-01T18:54:15.297+00:00"
+  },
+  "candidates": [
+    {
+      "id": "diner",
+      "label": "Nighthawks",
+      "detail": "Edward Hopper • nighttime café"
+    },
+    {
+      "id": "park",
+      "label": "A Sunday on La Grande Jatte—1884",
+      "detail": "Georges Seurat • crowd beside the water"
+    },
+    {
+      "id": "house",
+      "label": "American Gothic",
+      "detail": "Grant Wood • pair before a farmhouse"
+    },
+    {
+      "id": "still",
+      "label": "Untitled #92",
+      "detail": "Cindy Sherman • staged photograph"
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "time_utc": "2026-12-01T18:54:15.343+00:00",
+      "kind": "vote",
+      "winner": "diner",
+      "loser": "park",
+      "target": null,
+      "note": "The diner window separates the viewer from people at the counter."
+    },
+    {
+      "id": 2,
+      "time_utc": "2026-12-01T18:54:20.915+00:00",
+      "kind": "vote",
+      "winner": "house",
+      "loser": "still",
+      "target": null,
+      "note": "The sitters occupy one frame yet look in different directions."
+    },
+    {
+      "id": 3,
+      "time_utc": "2026-12-01T18:54:28.786+00:00",
+      "kind": "vote",
+      "winner": "diner",
+      "loser": "house",
+      "target": null,
+      "note": "The empty street makes the contrast visible before the visitor reads a label."
+    },
+    {
+      "id": 4,
+      "time_utc": "2026-12-01T18:54:28.832+00:00",
+      "kind": "vote",
+      "winner": "still",
+      "loser": "park",
+      "target": null,
+      "note": "Study correction example: selected the wrong catalogue ID."
+    },
+    {
+      "id": 5,
+      "time_utc": "2026-12-01T18:54:28.876+00:00",
+      "kind": "undo",
+      "winner": null,
+      "loser": null,
+      "target": 4,
+      "note": "Corrected the reversed card entry."
+    },
+    {
+      "id": 6,
+      "time_utc": "2026-12-01T18:54:28.918+00:00",
+      "kind": "vote",
+      "winner": "park",
+      "loser": "still",
+      "target": null,
+      "note": "The group gives visitors several relationships to compare."
+    },
+    {
+      "id": 7,
+      "time_utc": "2026-12-01T18:54:28.957+00:00",
+      "kind": "vote",
+      "winner": "park",
+      "loser": "house",
+      "target": null,
+      "note": "For this wall the crowded bank raises the question more directly."
+    }
+  ],
+  "active_vote_ids": [
+    1,
+    2,
+    3,
+    6,
+    7
+  ],
+  "model": {
+    "name": "Bradley-Terry MAP",
+    "gaussian_prior_precision": 1.0,
+    "uncertainty": "Laplace inverse Hessian",
+    "rank_scope": "within connected comparison components",
+    "selection": "bridge first, then local log-determinant gain"
+  },
+  "analysis": {
+    "components": [
+      [
+        "diner",
+        "park",
+        "house",
+        "still"
+      ]
+    ],
+    "rankings": [
+      {
+        "group": 1,
+        "rank": 1,
+        "id": "diner",
+        "label": "Nighthawks",
+        "score": 0.6781698696245921,
+        "score_sd": 0.8542620151922109,
+        "votes": 2,
+        "interval95": [
+          -0.9961836801521411,
+          2.3525234194013254
+        ]
+      },
+      {
+        "group": 1,
+        "rank": 2,
+        "id": "park",
+        "label": "A Sunday on La Grande Jatte—1884",
+        "score": 0.2585166289461586,
+        "score_sd": 0.8029423519302544,
+        "votes": 3,
+        "interval95": [
+          -1.31525038083714,
+          1.8322836387294574
+        ]
+      },
+      {
+        "group": 1,
+        "rank": 3,
+        "id": "house",
+        "label": "American Gothic",
+        "score": -0.2585166289461586,
+        "score_sd": 0.8029423519302544,
+        "votes": 3,
+        "interval95": [
+          -1.8322836387294574,
+          1.31525038083714
+        ]
+      },
+      {
+        "group": 1,
+        "rank": 4,
+        "id": "still",
+        "label": "Untitled #92",
+        "score": -0.6781698696245922,
+        "score_sd": 0.8542620151922109,
+        "votes": 2,
+        "interval95": [
+          -2.3525234194013254,
+          0.996183680152141
+        ]
+      }
+    ],
+    "suggested": {
+      "a": "diner",
+      "b": "park",
+      "bridge": false,
+      "logdet_gain": 0.11934644530929614,
+      "difference_sd": 1.0613821603572047,
+      "fitted_p_a": 0.603400270427879,
+      "previous_comparisons": 1
+    },
+    "direct": [
+      {
+        "a": "diner",
+        "b": "park",
+        "a_wins": 1,
+        "b_wins": 0
+      },
+      {
+        "a": "diner",
+        "b": "house",
+        "a_wins": 1,
+        "b_wins": 0
+      },
+      {
+        "a": "park",
+        "b": "house",
+        "a_wins": 1,
+        "b_wins": 0
+      },
+      {
+        "a": "park",
+        "b": "still",
+        "a_wins": 1,
+        "b_wins": 0
+      },
+      {
+        "a": "house",
+        "b": "still",
+        "a_wins": 1,
+        "b_wins": 0
+      }
+    ],
+    "opposing": [],
+    "majority_cycle": [],
+    "active_votes": 5,
+    "iterations": 3,
+    "max_abs_gradient": 5.302402961149255e-11
+  }
+}

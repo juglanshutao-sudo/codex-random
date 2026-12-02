@@ -8,7 +8,7 @@ import unittest
 from bridge_probe import fixed_voltage_bridge
 from cases import bridge, circuit, study_cases
 from network import deletions, measure, parse_circuit
-from weave import run_study
+from weave import dump_json, run_study
 
 
 class Verification(unittest.TestCase):
@@ -66,10 +66,20 @@ class Verification(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_circuit(data)
 
+    def test_reports_exact_fractions_larger_than_decimal_conversion_limit(self):
+        numerator = 10**5100 + 7
+        denominator = 10**5200 + 9
+        value = F(-numerator, denominator)
+        text = json.loads(dump_json({"delta": value}))["delta"]
+        self.assertEqual(text, "-1" + "0" * 5099 + "7/1" + "0" * 5199 + "9")
+        self.assertEqual(json.loads(dump_json(F(2))), "2")
+
     def test_recreate_grid(self):
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp)
             s = run_study(out)
+            self.assertEqual(s["deletion_outcomes"], {"already_open": 1, "new_open": 28,
+                                                       "increased": 219, "unchanged": 5})
             self.assertEqual((s["cases"], s["branches"], s["deletions"]), (27,253,253))
             self.assertTrue(s["H1_supported"] and s["H2_supported"] and s["invariants_supported"])
             self.assertEqual(json.loads((out/"summary.json").read_text()), s)

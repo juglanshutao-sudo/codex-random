@@ -1,0 +1,100 @@
+{
+  "schema": "bracket-manifest/1",
+  "settings": {
+    "ordered_pattern_ev": [
+      -2.0,
+      0.0,
+      2.0
+    ],
+    "tolerance_ev": 0.12,
+    "max_gap_seconds": 3.0,
+    "single_camera_assertion": null
+  },
+  "summary": {
+    "frames": 3,
+    "complete_groups": 0,
+    "review_frames": 3
+  },
+  "groups": [
+    {
+      "id": 1,
+      "camera": [
+        "exif",
+        "Bench",
+        "D-204"
+      ],
+      "status": "review",
+      "reasons": [
+        "settings_disagree_with_bias"
+      ],
+      "paths": [
+        "fixed-0.jpg",
+        "fixed-1.jpg",
+        "fixed-2.jpg"
+      ],
+      "method": "ExposureBiasValue",
+      "offsets_ev": [
+        -2.0,
+        0.0,
+        2.0
+      ],
+      "missing_ev": [],
+      "repeated_ev": [],
+      "settings_check": {
+        "relative_to": "fixed-0.jpg",
+        "comparisons": [
+          {
+            "path": "fixed-1.jpg",
+            "tag_delta_ev": 2.0,
+            "settings_delta_ev": 0.0,
+            "agrees": false
+          },
+          {
+            "path": "fixed-2.jpg",
+            "tag_delta_ev": 4.0,
+            "settings_delta_ev": 0.0,
+            "agrees": false
+          }
+        ]
+      }
+    }
+  ],
+  "frames": {
+    "fixed-0.jpg": {
+      "exif": {
+        "camera_make": "Bench",
+        "camera_model": "Atlas",
+        "serial": "D-204",
+        "captured": "2025:11:18 08:59:58",
+        "bias_ev": "-2.0",
+        "seconds": "0.0025",
+        "f_number": "4.0",
+        "iso": "100"
+      }
+    },
+    "fixed-1.jpg": {
+      "exif": {
+        "camera_make": "Bench",
+        "camera_model": "Atlas",
+        "serial": "D-204",
+        "captured": "2025:11:18 08:59:59",
+        "bias_ev": "0.0",
+        "seconds": "0.0025",
+        "f_number": "4.0",
+        "iso": "100"
+      }
+    },
+    "fixed-2.jpg": {
+      "exif": {
+        "camera_make": "Bench",
+        "camera_model": "Atlas",
+        "serial": "D-204",
+        "captured": "2025:11:18 09:00:00",
+        "bias_ev": "2.0",
+        "seconds": "0.0025",
+        "f_number": "4.0",
+        "iso": "100"
+      }
+    }
+  }
+}

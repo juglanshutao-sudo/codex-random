@@ -1,0 +1,69 @@
+{
+  "input": {
+    "x_left_m": 0.0,
+    "y_left_m": 1.6,
+    "x_right_m": 2.4,
+    "y_right_m": 2.25,
+    "length_m": 2.7,
+    "weight_N_per_m": 1.96
+  },
+  "segments": 12,
+  "chord_m": 2.4864633518312713,
+  "slack_m": 0.21353664816872878,
+  "relative_slack": 0.08587966840993648,
+  "a_m": 1.6377294650328513,
+  "horizontal_tension_N": 3.2099497514643884,
+  "total_weight_N": 5.292,
+  "arc_spacing_m": 0.225,
+  "extended_vertex": {
+    "x_m": 0.7978386999909205,
+    "y_m": 1.4017878645044184
+  },
+  "lowest_on_cable": {
+    "location": "interior",
+    "x_m": 0.7978386999909205,
+    "y_m": 1.4017878645044184
+  },
+  "max_vertical_chord_gap": {
+    "x_m": 1.236139498303093,
+    "gap_m": 0.47399842506117984
+  },
+  "max_tension_N": 4.872445537035729,
+  "supports": [
+    {
+      "support": "left",
+      "x_m": 0.0,
+      "y_m": 1.6,
+      "rx_N": -3.2099497514643884,
+      "ry_N": 1.6263557040469543,
+      "tension_N": 3.5984455370357287
+    },
+    {
+      "support": "right",
+      "x_m": 2.4,
+      "y_m": 2.25,
+      "rx_N": 3.2099497514643884,
+      "ry_N": 3.665644295953046,
+      "tension_N": 4.872445537035729
+    }
+  ],
+  "near_taut": false,
+  "audit": {
+    "passed": true,
+    "stations_increasing": true,
+    "integrated_length_m": 2.7,
+    "integrated_rise_m": 0.6499999999999997,
+    "max_mark_arc_error_m": 4.440892098500626e-16,
+    "max_mark_y_error_m": 2.220446049250313e-16,
+    "endpoint_error_m": 3.3306690738754696e-16,
+    "max_mark_force_error_N": 1.3322676295501878e-15,
+    "force_x_N": 0.0,
+    "force_y_N": 4.440892098500626e-16,
+    "moment_about_left_Nm": -4.440892098500626e-16,
+    "tolerances": {
+      "length_m": 5.400000000000001e-10,
+      "force_N": 1.0584e-09,
+      "moment_Nm": 2.54016e-09
+    }
+  }
+}

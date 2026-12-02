@@ -1,0 +1,194 @@
+{
+  "runtime": "v24.22.3",
+  "icu": "78.3",
+  "unicode": "17.0",
+  "totalFullSearches": 2960,
+  "totalLimitedSearches": 5920,
+  "totalWitnessReplays": 179536,
+  "totalTieExpansions": 968,
+  "fixtures": [
+    {
+      "name": "exhaustive short strings",
+      "inputRows": 39,
+      "uniqueTerms": 39,
+      "queries": 40,
+      "orderings": 4,
+      "witnessReplays": 19104,
+      "limitTieExpansions": 448,
+      "cells": [
+        {
+          "radius": 0,
+          "searches": 160,
+          "visited": 655,
+          "scan": 6240,
+          "pruned": 5585,
+          "minVisits": 1,
+          "maxVisits": 9,
+          "distinctVisitCountsAcrossOrders": 39
+        },
+        {
+          "radius": 1,
+          "searches": 160,
+          "visited": 4300,
+          "scan": 6240,
+          "pruned": 1940,
+          "minVisits": 8,
+          "maxVisits": 39,
+          "distinctVisitCountsAcrossOrders": 40
+        },
+        {
+          "radius": 2,
+          "searches": 160,
+          "visited": 6155,
+          "scan": 6240,
+          "pruned": 85,
+          "minVisits": 25,
+          "maxVisits": 39,
+          "distinctVisitCountsAcrossOrders": 16
+        },
+        {
+          "radius": 3,
+          "searches": 160,
+          "visited": 6240,
+          "scan": 6240,
+          "pruned": 0,
+          "minVisits": 39,
+          "maxVisits": 39,
+          "distinctVisitCountsAcrossOrders": 0
+        },
+        {
+          "radius": 4,
+          "searches": 160,
+          "visited": 6240,
+          "scan": 6240,
+          "pruned": 0,
+          "minVisits": 39,
+          "maxVisits": 39,
+          "distinctVisitCountsAcrossOrders": 0
+        }
+      ]
+    },
+    {
+      "name": "seed 5183",
+      "inputRows": 264,
+      "uniqueTerms": 236,
+      "queries": 54,
+      "orderings": 4,
+      "witnessReplays": 82440,
+      "limitTieExpansions": 180,
+      "cells": [
+        {
+          "radius": 0,
+          "searches": 216,
+          "visited": 1175,
+          "scan": 50976,
+          "pruned": 49801,
+          "minVisits": 1,
+          "maxVisits": 14,
+          "distinctVisitCountsAcrossOrders": 54
+        },
+        {
+          "radius": 1,
+          "searches": 216,
+          "visited": 17468,
+          "scan": 50976,
+          "pruned": 33508,
+          "minVisits": 1,
+          "maxVisits": 142,
+          "distinctVisitCountsAcrossOrders": 54
+        },
+        {
+          "radius": 2,
+          "searches": 216,
+          "visited": 35225,
+          "scan": 50976,
+          "pruned": 15751,
+          "minVisits": 3,
+          "maxVisits": 223,
+          "distinctVisitCountsAcrossOrders": 54
+        },
+        {
+          "radius": 4,
+          "searches": 216,
+          "visited": 48715,
+          "scan": 50976,
+          "pruned": 2261,
+          "minVisits": 146,
+          "maxVisits": 236,
+          "distinctVisitCountsAcrossOrders": 39
+        },
+        {
+          "radius": 7,
+          "searches": 216,
+          "visited": 50976,
+          "scan": 50976,
+          "pruned": 0,
+          "minVisits": 236,
+          "maxVisits": 236,
+          "distinctVisitCountsAcrossOrders": 0
+        }
+      ]
+    },
+    {
+      "name": "seed 9179",
+      "inputRows": 264,
+      "uniqueTerms": 233,
+      "queries": 54,
+      "orderings": 4,
+      "witnessReplays": 77992,
+      "limitTieExpansions": 340,
+      "cells": [
+        {
+          "radius": 0,
+          "searches": 216,
+          "visited": 1158,
+          "scan": 50328,
+          "pruned": 49170,
+          "minVisits": 1,
+          "maxVisits": 14,
+          "distinctVisitCountsAcrossOrders": 53
+        },
+        {
+          "radius": 1,
+          "searches": 216,
+          "visited": 18192,
+          "scan": 50328,
+          "pruned": 32136,
+          "minVisits": 1,
+          "maxVisits": 132,
+          "distinctVisitCountsAcrossOrders": 54
+        },
+        {
+          "radius": 2,
+          "searches": 216,
+          "visited": 36135,
+          "scan": 50328,
+          "pruned": 14193,
+          "minVisits": 1,
+          "maxVisits": 222,
+          "distinctVisitCountsAcrossOrders": 54
+        },
+        {
+          "radius": 4,
+          "searches": 216,
+          "visited": 47380,
+          "scan": 50328,
+          "pruned": 2948,
+          "minVisits": 19,
+          "maxVisits": 233,
+          "distinctVisitCountsAcrossOrders": 43
+        },
+        {
+          "radius": 7,
+          "searches": 216,
+          "visited": 50328,
+          "scan": 50328,
+          "pruned": 0,
+          "minVisits": 233,
+          "maxVisits": 233,
+          "distinctVisitCountsAcrossOrders": 0
+        }
+      ]
+    }
+  ]
+}

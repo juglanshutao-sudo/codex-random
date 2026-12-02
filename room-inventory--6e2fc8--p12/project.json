@@ -1,0 +1,31 @@
+{
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P12",
+  "slot": "P12",
+  "category": "D",
+  "owner": "/root/p12",
+  "purpose": "实验诗歌作者",
+  "main_user_action": "在搬家记忆与遗物清单间可逆改写同一组句子",
+  "core_mechanism": "标记槽位的循环词库置换与受保护字面量",
+  "inputs_outputs": "带标记原作/词库 → 双联作品、还原证明与印刷文件",
+  "project_path": "room-inventory--6e2fc8--p12",
+  "claim_event_id": "20261201-atlas-6e2fc8-P12-1",
+  "claim_sequence": 826,
+  "title": "空房间的两份清单",
+  "research": false,
+  "version": "V3",
+  "status": "完成",
+  "run": "python3 inventory.py read room.json --by 1",
+  "demo": "edition/diptych.pdf",
+  "demand_evidence": "evidence/references.md",
+  "review": "REVIEW.md",
+  "verified_commit": "6fcc070ceef9e65e2fd1135613553c4125bf5d9c",
+  "reviewers": [
+    "/root/arts_accept"
+  ],
+  "evidence": [
+    "edition/diptych.pdf",
+    "edition/collation.txt",
+    "evidence/checks.txt"
+  ]
+}

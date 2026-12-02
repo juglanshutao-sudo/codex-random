@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from fractions import Fraction
 from ledger import fields, normalize, require
+from plans import EXACT_LIMIT
 
 def same(actual, expected, where):
     # JSON booleans and numbers compare equal in Python. Enforce exact value types.
@@ -20,9 +21,11 @@ def same(actual, expected, where):
 
 def check(raw, digest, result):
     events = normalize(raw)
-    meta = {"format":"settle-sheet/1","title":raw["title"],"currency":raw["currency"],
+    require(isinstance(result,dict) and result.get("format") in ("settle-sheet/1","settle-sheet/2"), "unsupported report format")
+    current = result["format"] == "settle-sheet/2"
+    meta = {"format":result["format"],"title":raw["title"],"currency":raw["currency"],
             "digits":raw["digits"],"members":raw["members"],"source_sha256":digest}
-    fields(result, [*meta, "entries","balances","transfers"])
+    fields(result, [*meta, "entries","balances","transfers"] + (["plan"] if current else []))
     for k,v in meta.items():
         same(result[k], v, k)
     rows = result["entries"]
@@ -89,6 +92,7 @@ def check(raw, digest, result):
             balances[p] += n
     same(result["balances"],balances,"balances")
     require(isinstance(result["transfers"],list), "transfers must be an array")
+    opening = balances.copy()
     for i,move in enumerate(result["transfers"]):
         fields(move, ("from","to","amount"))
         a,b,n = move["from"],move["to"],move["amount"]
@@ -97,3 +101,45 @@ def check(raw, digest, result):
         balances[a] += n
         balances[b] -= n
     require(all(n==0 for n in balances.values()), "transfers leave a residual balance")
+    if current:
+        check_plan(opening,result["plan"],len(result["transfers"]))
+
+def independently_count(values):
+    """Forward paths through subsets, counting completed zero-sum blocks."""
+    size = 1 << len(values)
+    best = [0] * size
+    totals = [0] * size
+    full = size - 1
+    for subset in range(size):
+        remaining = full ^ subset
+        while remaining:
+            bit = remaining & -remaining
+            new = subset | bit
+            total = totals[subset] + values[bit.bit_length()-1]
+            totals[new] = total
+            best[new] = max(best[new],best[subset]+int(total == 0))
+            remaining -= bit
+    return len(values) - best[full]
+
+def check_plan(balances, info, count):
+    fields(info, ("requested","method","proof","nonzero","lower_bound","exact_limit"))
+    vals = [v for v in balances.values() if v]
+    bound = max(sum(v < 0 for v in vals), sum(v > 0 for v in vals))
+    same(info["exact_limit"], EXACT_LIMIT, "plan/exact_limit")
+    same(info["nonzero"],len(vals),"plan/nonzero")
+    mode,method,proof = info["requested"],info["method"],info["proof"]
+    require(mode in ("auto","exact","greedy"), "unknown requested method")
+    require(mode != "exact" or len(vals) <= EXACT_LIMIT,"exact over size limit")
+    require(method in ("greedy","zero-sum-partition"), "unknown plan method")
+    eligible = mode != "greedy" and len(vals) <= EXACT_LIMIT
+    require(method != "zero-sum-partition" or eligible,"ineligible exact plan")
+    if count == bound:
+        same(proof,"participant-bound","plan/proof")
+    elif eligible:
+        same(method,"zero-sum-partition","plan/method")
+        same(proof,"zero-sum-partition","plan/proof")
+        bound = independently_count(vals)
+        require(count == bound, "plan exceeds optimal count")
+    else:
+        same(proof,"none","plan/proof")
+    same(info["lower_bound"],bound,"plan/lower_bound")

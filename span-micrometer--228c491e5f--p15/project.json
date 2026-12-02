@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261201-228c491e5f",
+  "project_id": "20261201-228c491e5f-P15",
+  "slot": "P15",
+  "owner_agent": "/root/p15",
+  "project_path": "span-micrometer--228c491e5f--p15",
+  "title": "跨齿测量册",
+  "category": "F",
+  "purpose": "机械加工人员据跨齿量测核对齿轮参数",
+  "core_mechanism": "用公法线与基节约束反算表观变位、识别量测不可辨性",
+  "exploratory": false,
+  "demand_driven": true,
+  "version": "V3",
+  "status": "研发与独立复验通过",
+  "research_validated": true,
+  "review": "reviews/README.md",
+  "demo": "examples/work-order.txt",
+  "run": "python span_micrometer.py inspect examples/pinion.json examples/readings.csv",
+  "verified_revision": "826afd5643258a89c2ca35a4ce2056a3cbc09448",
+  "independent_reviewers": [
+    "/root/systems_review"
+  ]
+}

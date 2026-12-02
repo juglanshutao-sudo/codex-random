@@ -1,0 +1,8 @@
+runs[0].font -> exit 2, glyph-relay: inconsistent report: runs[0].font is unknown
+runs[0].clusters -> exit 2, glyph-relay: inconsistent report: runs[0].clusters range must begin at 0 and end within 64
+runs[0].font -> exit 2, glyph-relay: inconsistent report: runs[0] differs from cluster font or status
+runs[1].clusters -> exit 2, glyph-relay: inconsistent report: runs[1].clusters range must begin at 20 and end within 64
+runs[0].utf8 -> exit 2, glyph-relay: inconsistent report: runs[0].utf8 range
+clusters[1].scalars -> exit 2, glyph-relay: inconsistent report: clusters[1].scalars range
+summary[None].missing -> exit 2, glyph-relay: inconsistent report: summary differs from cluster and run counts
+original report -> exit 0, cluster 24 retains its combining accent

@@ -1,0 +1,13 @@
+P13  Press Trace
+Git commit 4c5efed31dced02e540a60cd8cd7a33e10b7e043
+
+$ python -B verify.py
+PASS · 80 seeded piecewise trajectories vs independent convex search • asymmetric crossing / parallel tie / boundary
+PASS · 3 reopened scores, 6 parsed stage maps + 16 performer sheets, 3 deterministic report/booklet packets and sampled rehearsal
+PASS · strict threshold equality, duplicate-key handling, 8 invalid scores and no partial exports
+exit 0
+
+$ python -B verify_print.py
+PASS · 8 real A4 PDF pages, 66 exact Lee count/x/y triples read back across 6 call cards, 2 Paz positions and a zero-pace hold
+PASS · distinct count-2/count-6 call sheets and map annotations, large-count bounds and interior nanocount witness in actual PDF text
+exit 0

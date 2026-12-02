@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<smil><head><meta name="ncc:timeInThisSmil" content="00:00:03"/></head><body>
+  <seq id="intro" dur="3s">
+    <par id="start" endsync="last"><text src="book.html#start"/>
+      <audio src="media/reader%20A.mp3" clip-begin="npt=10.000s" clip-end="npt=12.000s"/>
+    </par>
+    <par id="break"><text src="book.html#break"/>
+      <seq><audio src="media/bell.mp3" clip-begin="npt=1s" clip-end="npt=2s"/></seq>
+    </par>
+  </seq>
+</body></smil>

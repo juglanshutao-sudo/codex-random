@@ -11,9 +11,18 @@
   "owner": "/root/p06",
   "research": false,
   "demand_evidence": "../_lab/batches/20261202-52f415bb/research/p06.md",
-  "version": "V1",
-  "status": "独立评审中",
+  "version": "V3",
+  "status": "已交付",
   "claim_commit": "9a015bcc51482811a0ba0ba2ef058057a31e1697",
-  "review_version": "b9764e72df70db77c3ac88036561d5488624bdc7",
-  "next_action": "独立评审提出可复现问题后修正并复验。"
+  "review_version": "4c6c0cc38b80b2e136f0017d8165d51283046e0e",
+  "next_action": "按 README 可从已发布的冻结版复现。",
+  "initial_review_version": "b9764e72df70db77c3ac88036561d5488624bdc7",
+  "verified_code": "4c6c0cc38b80b2e136f0017d8165d51283046e0e",
+  "demo": "evidence/lantern/pages.pdf",
+  "run": "python -B stripwright.py render examples/lantern.json my-strip",
+  "review": "reviews/acceptance.md",
+  "review_reports": [
+    "reviews/acceptance.md"
+  ],
+  "verified_main": "f68b46a22fc0ed7f21e26790b4e94dbff18b3a14"
 }

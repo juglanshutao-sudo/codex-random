@@ -1,0 +1,32 @@
+{
+  "cases": 36,
+  "slowest_share_at_least_98_percent": {
+    "rows": 20,
+    "unique_circuits": 14,
+    "minimum_abs_rel_error": 0.0,
+    "maximum_abs_rel_error": 0.006864416247546634
+  },
+  "slowest_share_at_most_75_percent": {
+    "rows": 3,
+    "unique_circuits": 3,
+    "minimum_abs_rel_error": 0.13408604448855665,
+    "maximum_abs_rel_error": 0.24906576750482678
+  },
+  "unclassified_rows": 13,
+  "maximum_moment_rel_residual": 1.539968152997062e-11,
+  "benchmarks": {
+    "single_rel_error": 0.0,
+    "pair_expected_ns": 2.224919162728869,
+    "pair_actual_ns": 2.2249191627287193,
+    "pair_rel_error": 6.727951529228449e-14
+  },
+  "checks": {
+    "known_elmore_bound": true,
+    "ordered_crossings": true,
+    "moment_identity": true,
+    "single_pole": true,
+    "two_pole": true,
+    "time_refinement": true
+  },
+  "conclusion": "supported within declared sweep"
+}

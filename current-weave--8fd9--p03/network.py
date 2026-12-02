@@ -153,6 +153,56 @@ def deletions(circuit, base):
         delta = None
         if base["status"] == after["status"] == "connected":
             delta = after["effective_ohm"] - base["effective_ohm"]
-        result.append({"edge": e.name, "after_status": after["status"],
+        if base["status"] == "open":
+            outcome = "already_open"
+        elif after["status"] == "open":
+            outcome = "new_open"
+        elif delta == 0:
+            outcome = "unchanged"
+        else:
+            outcome = "increased"
+        result.append({"edge": e.name, "before_status": base["status"], "outcome": outcome,
+                       "after_status": after["status"],
                        "after_ohm": after["effective_ohm"], "delta_ohm": delta})
     return result
+
+
+def predict_deletions(circuit, base):
+    """Predict outages using only the intact network's port currents and endpoint resistances."""
+    pair_resistance = {}
+    predictions = []
+    for e in circuit.edges:
+        current = base["current_A"].get(e.name)
+        endpoint_r = leverage = denominator = bypass_r = delta = None
+        kind = "already_open"
+        outcome = "already_open"
+        if current is not None:
+            pair = tuple(sorted((e.u, e.v)))
+            if pair not in pair_resistance:
+                # Measure the original graph with different external terminals; keep e in place.
+                if set(pair) == {circuit.source, circuit.sink}:
+                    pair_resistance[pair] = base["effective_ohm"]
+                else:
+                    local = Circuit(circuit.nodes, circuit.edges, *pair)
+                    pair_resistance[pair] = measure(local)["effective_ohm"]
+            endpoint_r = pair_resistance[pair]
+            leverage = endpoint_r / e.r
+            denominator = 1 - leverage
+            if denominator:
+                bypass_r = endpoint_r / denominator
+                delta = current**2 * e.r / denominator
+                kind = "finite_reroute"
+                outcome = "increased" if delta else "unchanged"
+            elif current:
+                kind = "terminal_bridge"
+                outcome = "new_open"
+            else:
+                kind = "unloaded_bridge"
+                outcome = "unchanged"
+                delta = Fraction(0)
+        predictions.append({"edge": e.name, "edge_ohm": e.r, "current_A": current,
+                            "endpoint_ohm": endpoint_r, "leverage": leverage,
+                            "denominator": denominator, "bypass_ohm": bypass_r,
+                            "prediction_kind": kind, "predicted_outcome": outcome,
+                            "predicted_delta_ohm": delta})
+    return predictions

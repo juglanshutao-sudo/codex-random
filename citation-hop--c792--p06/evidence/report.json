@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "document": "samples/manuscript.json",
+  "pandoc_api_version": [
+    1,
+    23,
+    1
+  ],
+  "libraries": [
+    "samples/library.json",
+    "samples/merge.json"
+  ],
+  "wildcard": false,
+  "occurrences": [
+    {
+      "id": "field-protocol",
+      "role": "nocite",
+      "file": "samples/manuscript.json",
+      "pointer": "/meta/nocite/c/0/c/0/c/0/0/citationId"
+    },
+    {
+      "id": "transect-2018",
+      "role": "body",
+      "file": "samples/manuscript.json",
+      "pointer": "/blocks/1/c/12/c/0/0/citationId"
+    },
+    {
+      "id": "harbor-2024",
+      "role": "body",
+      "file": "samples/manuscript.json",
+      "pointer": "/blocks/1/c/12/c/0/1/citationId"
+    },
+    {
+      "id": "transect-2018",
+      "role": "body",
+      "file": "samples/manuscript.json",
+      "pointer": "/blocks/3/c/6/c/0/0/citationId"
+    },
+    {
+      "id": "harbor-2024",
+      "role": "body",
+      "file": "samples/manuscript.json",
+      "pointer": "/blocks/3/c/9/c/0/c/6/c/0/0/citationId"
+    }
+  ],
+  "definitions": {
+    "archived-dune": [
+      {
+        "file": "samples/library.json",
+        "pointer": "/2/id"
+      }
+    ],
+    "field-protocol": [
+      {
+        "file": "samples/library.json",
+        "pointer": "/1/id"
+      }
+    ],
+    "transect-2018": [
+      {
+        "file": "samples/library.json",
+        "pointer": "/0/id"
+      },
+      {
+        "file": "samples/merge.json",
+        "pointer": "/0/id"
+      }
+    ]
+  },
+  "missing": [
+    "harbor-2024"
+  ],
+  "unused": [
+    "archived-dune"
+  ],
+  "duplicates": [
+    "transect-2018"
+  ]
+}

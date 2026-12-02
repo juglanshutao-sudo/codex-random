@@ -1,0 +1,17 @@
+P06 source commit b82793b8c783e620a12f9d92c7fc78352f227155 tree 915c5bcaad4d666a248a1724926cb412c2aa147c
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14
+$ python3 -B -m unittest discover -s tests -v
+test_cli_roundtrip (test_kin.AuditTests.test_cli_roundtrip) ... ok
+test_deep_graph (test_kin.AuditTests.test_deep_graph) ... ok
+test_disjoint_components_and_diamond (test_kin.AuditTests.test_disjoint_components_and_diamond) ... ok
+test_duplicates_wrong_type_dangling_bad_pointer (test_kin.AuditTests.test_duplicates_wrong_type_dangling_bad_pointer) ... ok
+test_invalid_file_and_encoding (test_kin.AuditTests.test_invalid_file_and_encoding) ... ok
+test_mill (test_kin.AuditTests.test_mill) ... ok
+test_multipedigree_and_event_pointer (test_kin.AuditTests.test_multipedigree_and_event_pointer) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.187s
+
+OK
+
+exit 0

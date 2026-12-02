@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33f78d6c-P10",
+  "batch_id": "20261201-33f78d6c",
+  "slot": "P10",
+  "name": "纸桥工房 · Bridgecut Studio",
+  "category": "D",
+  "project_path": "bridgecut-studio--33f78d6c--p10",
+  "summary": "纸刻创作者让孤立图形留在整张模板上。在二值图案中标记悬空岛、建议连接桥并手工调整雕刻模板。",
+  "purpose": "纸刻创作者让孤立图形留在整张模板上",
+  "core_mechanism": "在二值图案中标记悬空岛、建议连接桥并手工调整雕刻模板",
+  "inputs_outputs": "图案及桥宽、桥位→可重开设计和实际可切 SVG",
+  "conditions": "浏览器",
+  "owner": "/root/p10",
+  "research": false,
+  "keywords": [
+    "创作",
+    "D",
+    "bridgecut-studio"
+  ],
+  "status": "已交付",
+  "version": "V3",
+  "verified_code_commit": "a92f677152004b125a44805e28eaf96197947233",
+  "source": "README.md",
+  "review": "reviews/README.md",
+  "evidence": "evidence/v3/widths.json",
+  "demo": "offline.zip",
+  "reviewers": [
+    "/root/visual_review"
+  ],
+  "run": "解压 offline.zip，运行 python -m http.server 8000 --bind 127.0.0.1，访问 http://127.0.0.1:8000",
+  "references": [
+    "https://stencilstop.com/en-es/blogs/diy/weeknd-stencil-download-tutorial",
+    "https://stencilstop.com/en-gb/blogs/diy/stencil-bridges-lettering-design",
+    "https://inkscape-manuals.readthedocs.io/en/latest/tracing-an-image.html",
+    "https://stencilmaker.io/stencil-bridges",
+    "https://github.com/juglanshutao-sudo/codex-designer/tree/feat/codex-wish-native"
+  ],
+  "demand_evidence": "README.md",
+  "code_sha256": {
+    "checks/browser.py": "4dca63f36bc321e0860638ae8ffbab953e0e28b4d60e9c597bcf685ef73666ba",
+    "checks/spike.cjs": "67fbddf7651c9d5a63d1bef49ab5ac86427795a71f1adbe7ee5d20fa7c55dc44",
+    "checks/stroke.cjs": "5d883c4fcd55176fcae3c4954f599cd4dfdee89a0a479262736dccdfac648970",
+    "checks/widths.py": "824656cbf24948b3b4001813b0071628653ef54f6374da80660667bfd9d64c4d",
+    "geometry.js": "2eaf94c7693b073a47805ae349c7fb91eb56984b5831219a93d5e047f20e6159",
+    "index.html": "1290f2d7df96ab7977dc081f7dfde6dbabe572680acf71e1c45c68250c093377",
+    "specimens.js": "7f94705fcfa09d5fa1a8d3de7fae6011e4d7b530db0c2a06cbb3b9aa9b1996d7",
+    "studio.js": "144d3005d5848962a881c5f0e90a98cb88e8573ed8ab50f95f93d315df95ec4a",
+    "style.css": "86b15592f70e13d415bcd765357e404d00fa7881410416da734ee87cd83f7dd0",
+    "viewport.js": "c5d3e3baec2c633dea752b5d661b84701181d6258cd3e2f618e70b7465d8a9c4"
+  },
+  "remote_receipt": "https://github.com/juglanshutao-sudo/codex-random/commit/8c249adb80afaa4bff627dcefe4866187ec54bc7"
+}

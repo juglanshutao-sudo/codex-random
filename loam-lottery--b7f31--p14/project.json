@@ -1,0 +1,36 @@
+{
+  "project_id": "20261201-b7f31-P14",
+  "batch_id": "20261201-b7f31",
+  "slot": "P14",
+  "name": "loam-lottery",
+  "category": "B",
+  "owner": "/root/p14",
+  "purpose": "在三块田之间权衡轮作、天气与六季交储目标",
+  "mechanism": "共用概率天气、逐块前茬与地力、播种开支、收成后的有限仓容分粮、双门槛终局",
+  "version": "V3",
+  "status": "研发及独立复验通过",
+  "entry": "index.html",
+  "commands": {
+    "run": "python3 -m http.server 8014 --bind 127.0.0.1",
+    "test": "node verify.mjs",
+    "demo": "node replay.mjs demo.json",
+    "browser": "python browser_check.py"
+  },
+  "screenshots": [
+    "evidence/v3-desktop.png",
+    "evidence/v3-mobile.png",
+    "evidence/v3-compare.png",
+    "evidence/v3-allocation.png"
+  ],
+  "project_path": "loam-lottery--b7f31--p14",
+  "core_mechanism": "共用概率天气、逐块前茬与地力、播种开支、收成后的有限仓容分粮、双门槛终局",
+  "verified_commit": "c37aef5acd3baaf469fe6687b3b486eb28feff35",
+  "verified_project_tree": "5006e2abfbfdf6290d1d75d43a9a6e7db8583a50",
+  "review": "../_lab/batches/20261201-b7f31/report.md",
+  "independent_reviews": [
+    "../_lab/batches/20261201-b7f31/reviews/P14-p04.md",
+    "../_lab/batches/20261201-b7f31/reviews/P14-root.md"
+  ],
+  "demo": "index.html",
+  "title": "六季粮仓 · loam-lottery"
+}

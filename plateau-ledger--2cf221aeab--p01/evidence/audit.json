@@ -1,0 +1,79 @@
+{
+  "protocol": "plateau-ledger-fit/1",
+  "levels": [
+    0.0,
+    1.0,
+    2.0,
+    3.0
+  ],
+  "models": {
+    "means": [
+      1.0,
+      3.0,
+      2.0,
+      4.4
+    ],
+    "running": [
+      1.0,
+      3.0,
+      3.0,
+      4.4
+    ],
+    "pava": [
+      1.0,
+      2.75,
+      2.75,
+      4.4
+    ]
+  },
+  "blocks": [
+    {
+      "first": 0.0,
+      "last": 0.0,
+      "samples": 2,
+      "mean": 1.0
+    },
+    {
+      "first": 1.0,
+      "last": 2.0,
+      "samples": 4,
+      "mean": 2.75
+    },
+    {
+      "first": 3.0,
+      "last": 3.0,
+      "samples": 1,
+      "mean": 4.4
+    }
+  ],
+  "queries": [],
+  "pool_certificates": [
+    {
+      "first": 0.0,
+      "last": 0.0,
+      "levels": 1,
+      "prefix_nonnegative": true,
+      "mass_balanced": true,
+      "strongest_prefix_ends_at": null,
+      "normalized_peak": 0.0
+    },
+    {
+      "first": 1.0,
+      "last": 2.0,
+      "levels": 2,
+      "prefix_nonnegative": true,
+      "mass_balanced": true,
+      "strongest_prefix_ends_at": 1.0,
+      "normalized_peak": 0.020833333333333332
+    },
+    {
+      "first": 3.0,
+      "last": 3.0,
+      "levels": 1,
+      "prefix_nonnegative": true,
+      "mass_balanced": true,
+      "strongest_prefix_ends_at": null,
+      "normalized_peak": 0.0
+    }
+  ]
+}

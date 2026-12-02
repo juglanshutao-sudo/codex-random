@@ -72,6 +72,21 @@
     const event={turn:s.turn,choice,at,gain:p.gain,points:p.points,fee:p.fee,shown:p.wall,returned,total:s.total+p.gain,work:choice===null?null:p.wall[at].work};
     return {...s,turn:s.turn+1,total:event.total,wall,history:[...s.history,event]};
   }
+  // Compare two possible openings. In each branch future months keep the surviving hang.
+  function compareHang(s,choice,at){
+    if(choice===null)throw Error('Choose a loan to compare');
+    let keep=s,draft=s;
+    const rows=[];
+    while(keep.turn<=maxTurns && rows.length<3){
+      const first=rows.length===0;
+      keep=close(keep,null,null);
+      draft=close(draft,first?choice:null,first?at:null);
+      const standing=keep.history.at(-1),proposed=draft.history.at(-1);
+      rows.push({turn:standing.turn,keep:standing,draft:proposed,delta:proposed.gain-standing.gain});
+    }
+    if(!rows.length)throw Error('Season has ended');
+    return {rows,keep:keep.total-s.total,draft:draft.total-s.total,delta:draft.total-keep.total};
+  }
   function pack(s){return {v:1,seed:s.seed,moves:s.history.map(h=>[h.choice,h.at])};}
   function restore(data){
     if(!data || !Number.isInteger(data.seed) || data.v!==1||!Array.isArray(data.moves)||data.moves.length>maxTurns)throw Error('Invalid season record');
@@ -82,7 +97,7 @@
     }
     return s;
   }
-  const api={works,families,months,edges,keys,maxTurns,initial,focus,offers,tally,project,close,pack,restore};
+  const api={works,families,months,edges,keys,maxTurns,initial,focus,offers,tally,project,close,compareHang,pack,restore};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   root.Loans=api;
 })(globalThis);

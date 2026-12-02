@@ -1,0 +1,19 @@
+{
+  "title": "Crofton Gauge · 栅格周长量规",
+  "category": "F",
+  "slug": "crofton-gauge",
+  "batch_id": "20261201-60acf055",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "version": "V3",
+  "status": "已完成并通过独立复验",
+  "mechanism": "连续几何逐姿态采样、四族全线交叉计数与带线距权重的离散 Crofton 积分",
+  "demo": "evidence/v3-cli.txt",
+  "entry": "python3 -B gauge.py measure ellipse --width 32 --height 8 --pitch 2 --angle 45 --phase 0 0 --explain",
+  "review": "REVIEW.md",
+  "evidence": "evidence/study/raw.csv",
+  "conclusion": "H1 在预定网格内获得支持，逐样本普遍优越的 H2 被反驳",
+  "project_id": "20261201-60acf055-P03",
+  "core_mechanism": "连续几何逐姿态采样、四族全线交叉计数与带线距权重的离散 Crofton 积分",
+  "verified_source_commit": "6140b4f0a9786efeeb64f2500e346594c2e57c34"
+}

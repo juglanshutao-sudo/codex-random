@@ -1,0 +1,41 @@
+{
+  "format": "eclipse-pair-v1",
+  "profile_sha256": "e21fc6bcdb48fa1432f5aa2ee5deb153e7a5ed02d154dd3efcc3bf272b7e12ff",
+  "forward": {
+    "from": "E",
+    "to": "C",
+    "strength": 28,
+    "path": [
+      "E",
+      "D",
+      "C"
+    ],
+    "edge_strengths": [
+      31,
+      28
+    ],
+    "source_side": [
+      "D",
+      "E"
+    ]
+  },
+  "reverse": {
+    "from": "C",
+    "to": "E",
+    "strength": 24,
+    "path": [
+      "C",
+      "E"
+    ],
+    "edge_strengths": [
+      24
+    ],
+    "source_side": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "result": "forward"
+}

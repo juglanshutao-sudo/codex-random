@@ -1,0 +1,15 @@
+Constant exposure at 127/255: silence, peak 0.
+Black/white period 32 rows, decoded dominant frequency 250.0 Hz.
+1000 Hz bars, slit 1→9 rows: 29417.00 → 3269.00 PCM RMS (ratio 0.1111).
+Single bright row: five positive samples for a five-row slit, center 11649 expected 11649
+01-ticket-wheel.png: 1152×8000, 96000 samples, peak 15979, RMS 4003.5, 99% energy below 1160.2 Hz
+02-night-corridor.png: 1152×8000, 96000 samples, peak 19119, RMS 6432.6, 99% energy below 586.0 Hz
+03-last-departure.png: 1152×8000, 96000 samples, peak 16985, RMS 4101.1, 99% energy below 1026.6 Hz
+36.000 s PCM reconstructed byte for byte from three released plates.
+mute [4.04, 4.74): interior RMS 0.0; changed 5984 samples; outside ±201 rows delta 0.
+comb [4.04, 4.74): interior RMS 27193.6; changed 6002 samples; outside ±201 rows delta 0.
+widen [4.04, 4.74): interior RMS 5272.7; changed 1356 samples; outside ±201 rows delta 0.
+Rejected input overwrite, even slit and wrong geometry. Original plate SHA-256 unchanged.
+Example session: three cuts, 288000 decoded samples, WAV SHA-256 0edcc5d1f11578038dc716998fcac5140e396173bc884cb5be5b26820fd6a3e1.
+Invalid source hash: rejected; no output directory created.
+Invalid final cut: rejected; no output directory created.

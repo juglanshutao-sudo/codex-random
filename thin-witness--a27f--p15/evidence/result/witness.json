@@ -1,0 +1,310 @@
+{
+  "schema": 2,
+  "algorithm": "Guo-Hall, clockwise N-first, west guard first",
+  "adjacency": {
+    "foreground": 8,
+    "background": 4,
+    "exterior": "white"
+  },
+  "size": [
+    21,
+    11
+  ],
+  "input_p4_sha256": "8e1a1269a8c7935b73299310ce95aa1d446be4fe70f5d460c2363304330f2455",
+  "before": {
+    "pixels": 93,
+    "components": 2,
+    "holes": 2,
+    "endpoints": 2
+  },
+  "steps": [
+    {
+      "round": 1,
+      "phase": 0,
+      "removed": 35,
+      "runs": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          11,
+          12
+        ],
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          4,
+          6
+        ],
+        [
+          2,
+          11,
+          12
+        ],
+        [
+          2,
+          14,
+          16
+        ],
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          3,
+          6,
+          7
+        ],
+        [
+          3,
+          11,
+          12
+        ],
+        [
+          3,
+          16,
+          17
+        ],
+        [
+          4,
+          1,
+          2
+        ],
+        [
+          4,
+          6,
+          7
+        ],
+        [
+          4,
+          16,
+          17
+        ],
+        [
+          5,
+          1,
+          2
+        ],
+        [
+          5,
+          6,
+          7
+        ],
+        [
+          5,
+          9,
+          11
+        ],
+        [
+          5,
+          16,
+          17
+        ],
+        [
+          6,
+          1,
+          2
+        ],
+        [
+          6,
+          11,
+          12
+        ],
+        [
+          7,
+          1,
+          8
+        ],
+        [
+          7,
+          11,
+          13
+        ],
+        [
+          7,
+          16,
+          18
+        ],
+        [
+          8,
+          13,
+          14
+        ],
+        [
+          9,
+          14,
+          15
+        ]
+      ],
+      "after": {
+        "pixels": 58,
+        "components": 2,
+        "holes": 2,
+        "endpoints": 3
+      }
+    },
+    {
+      "round": 1,
+      "phase": 1,
+      "removed": 18,
+      "runs": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          6,
+          8
+        ],
+        [
+          1,
+          12,
+          13
+        ],
+        [
+          1,
+          16,
+          18
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          7,
+          8
+        ],
+        [
+          2,
+          13,
+          14
+        ],
+        [
+          2,
+          17,
+          18
+        ],
+        [
+          4,
+          12,
+          13
+        ],
+        [
+          5,
+          8,
+          9
+        ],
+        [
+          5,
+          12,
+          13
+        ],
+        [
+          6,
+          7,
+          8
+        ],
+        [
+          6,
+          13,
+          15
+        ],
+        [
+          6,
+          17,
+          18
+        ],
+        [
+          7,
+          15,
+          16
+        ]
+      ],
+      "after": {
+        "pixels": 40,
+        "components": 2,
+        "holes": 2,
+        "endpoints": 3
+      }
+    },
+    {
+      "round": 2,
+      "phase": 0,
+      "removed": 2,
+      "runs": [
+        [
+          4,
+          7,
+          8
+        ],
+        [
+          6,
+          2,
+          3
+        ]
+      ],
+      "after": {
+        "pixels": 38,
+        "components": 2,
+        "holes": 2,
+        "endpoints": 3
+      }
+    },
+    {
+      "round": 2,
+      "phase": 1,
+      "removed": 0,
+      "runs": [],
+      "after": {
+        "pixels": 38,
+        "components": 2,
+        "holes": 2,
+        "endpoints": 3
+      }
+    },
+    {
+      "round": 3,
+      "phase": 0,
+      "removed": 0,
+      "runs": [],
+      "after": {
+        "pixels": 38,
+        "components": 2,
+        "holes": 2,
+        "endpoints": 3
+      }
+    },
+    {
+      "round": 3,
+      "phase": 1,
+      "removed": 0,
+      "runs": [],
+      "after": {
+        "pixels": 38,
+        "components": 2,
+        "holes": 2,
+        "endpoints": 3
+      }
+    }
+  ],
+  "after": {
+    "pixels": 38,
+    "components": 2,
+    "holes": 2,
+    "endpoints": 3
+  },
+  "output_p4_sha256": "ecc19eca2e90284bd4b672283053c5a82170fffd0c7379ffdff4e6250b8b7bf3",
+  "source_file_sha256": "e968c0ea4fccd51ab431f941e99000177389eaf5bff8aed38e4b8d850f9f16bf"
+}

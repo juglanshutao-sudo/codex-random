@@ -1,0 +1,58 @@
+--- a/folio.py
++++ b/folio.py
+@@ -70,19 +70,31 @@
+         stem = f"{tag}[{counts[tag]}]"
+         if field.tag == N + "controlfield":
+             if tag in control:
++                if len(field):
++                    raise InputError(f"{ref} {stem} control field contains a child element")
+                 control[tag].append({"field": stem, "raw": field.text or ""})
+             continue
+         if tag not in {"020", "245"}:
+             continue
+         subs = []
+-        for child in field:
++        for position, child in enumerate(field, 1):
+             if child.tag != N + "subfield" or len(child):
+                 raise InputError(f"{ref} {stem} expected a MARCXML text subfield")
+-            subs.append((child.get("code"), child.text or ""))
++            code = child.get("code", "")
++            value = child.text or ""
++            if not code.strip():
++                issues.append({"record": ref, "field": f"{stem}/subfield[{position}]",
++                               "kind": "missing_subfield_code", "raw": value})
++            else:
++                subs.append((code, value))
+         if tag == "245":
+             titles.extend(value for code, value in subs if code in {"a", "b", "n", "p"})
+             continue
+         qualifiers = [value for code, value in subs if code == "q"]
++        if not any(code in {"a", "z"} for code, _ in subs):
++            for occurrence, value in enumerate(qualifiers, 1):
++                issues.append({"record": ref, "field": f"{stem}$q[{occurrence}]",
++                               "kind": "orphan_qualifier", "raw": value})
+         subcounts = Counter()
+         for code, value in subs:
+             if code not in {"a", "z"}:
+@@ -116,7 +128,11 @@
+ 
+ def read_records(path, source):
+     try:
+-        root = ET.parse(path, parser=ET.XMLParser(target=MarcBuilder())).getroot()
++        try:
++            root = ET.parse(path, parser=ET.XMLParser(target=MarcBuilder())).getroot()
++        except (ValueError, LookupError) as exc:
++            # Expat uses ValueError for an encoding it recognizes but cannot read.
++            raise InputError(str(exc)) from exc
+         if root.tag == N + "record":
+             records = [root]
+         elif root.tag == N + "collection":
+@@ -127,7 +143,7 @@
+             if element.tag != N + "record":
+                 raise InputError(f"expected record in collection, found {element.tag!r}")
+             yield extract(element, source, number)
+-    except (ET.ParseError, InputError, LookupError) as exc:
++    except (ET.ParseError, InputError) as exc:
+         raise InputError(f"{path}: {exc}") from exc
+ 
+ 

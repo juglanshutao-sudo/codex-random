@@ -1,0 +1,23 @@
+p12 quorum-map--a9e47c31--p12
+Code snapshot eebec1ac12ebb72e3656c6c420bb7e2329f13d0d
+Extracted from git archive into a fresh temporary directory.
+$ python3 -B -m unittest discover -s tests -v
+test_balanced_majority_practical (test_quorum.QuorumTests.test_balanced_majority_practical) ... ok
+test_cli_replay (test_quorum.QuorumTests.test_cli_replay) ... ok
+test_malformed_policies (test_quorum.QuorumTests.test_malformed_policies) ... ok
+test_mutated_certificates (test_quorum.QuorumTests.test_mutated_certificates) ... ok
+test_nested_shared_oracle (test_quorum.QuorumTests.test_nested_shared_oracle) ... ok
+test_repeated_vote_and_overlapping_groups_with_small_support (test_quorum.QuorumTests.test_repeated_vote_and_overlapping_groups_with_small_support) ... ok
+test_seeded_comparison (test_quorum.QuorumTests.test_seeded_comparison) ... ok
+test_small_oracle_cli_rejects_forged_family (test_quorum.QuorumTests.test_small_oracle_cli_rejects_forged_family) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.178s
+
+OK
+
+exit 0
+$ python3 -B quorum.py verify examples/shared.json evidence/shared.certificate.json
+certificate verified
+
+exit 0

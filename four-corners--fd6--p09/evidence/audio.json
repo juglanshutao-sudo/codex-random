@@ -1,0 +1,52 @@
+[
+  {
+    "file": "square.mp3",
+    "samples_per_channel": 882000,
+    "seconds": 40.0,
+    "peak": 0.8176,
+    "rms": 0.244,
+    "test_entry_seconds": 0.0,
+    "expected_fundamental_hz": 196,
+    "measured_peak_hz": 196.154
+  },
+  {
+    "file": "treble.mp3",
+    "samples_per_channel": 937125,
+    "seconds": 42.5,
+    "peak": 0.8195,
+    "rms": 0.3609,
+    "test_entry_seconds": 17.5,
+    "expected_fundamental_hz": 392,
+    "measured_peak_hz": 391.972
+  },
+  {
+    "file": "alto.mp3",
+    "samples_per_channel": 937125,
+    "seconds": 42.5,
+    "peak": 0.8209,
+    "rms": 0.3329,
+    "test_entry_seconds": 20.0,
+    "expected_fundamental_hz": 293.665,
+    "measured_peak_hz": 293.726
+  },
+  {
+    "file": "tenor.mp3",
+    "samples_per_channel": 937125,
+    "seconds": 42.5,
+    "peak": 0.8187,
+    "rms": 0.3312,
+    "test_entry_seconds": 12.5,
+    "expected_fundamental_hz": 196,
+    "measured_peak_hz": 196.154
+  },
+  {
+    "file": "bass.mp3",
+    "samples_per_channel": 937125,
+    "seconds": 42.5,
+    "peak": 0.8171,
+    "rms": 0.3519,
+    "test_entry_seconds": 15.0,
+    "expected_fundamental_hz": 98,
+    "measured_peak_hz": 97.909
+  }
+]

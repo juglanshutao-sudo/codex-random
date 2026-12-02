@@ -15,11 +15,34 @@
   "owner": "/root/p14",
   "claim_sequence": 110,
   "coordination_commit": "53696282a16ee0cac2bb663534ac790f1d99a23b",
-  "status": "registered",
-  "version": null,
+  "status": "completed",
+  "version": "V3",
   "exploration": false,
   "demand_evidence": [],
-  "references": [],
-  "review": [],
-  "evidence": []
+  "references": [
+    "https://doi.org/10.1109/SFCS.2000.892127",
+    "https://doi.org/10.1137/0222058",
+    "https://github.com/simongog/sdsl-lite",
+    "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
+    "https://packages.debian.org/base-files"
+  ],
+  "review": "../_lab/batches/20261202-8fd9f3ac07/reviews/P14/formats_review.md",
+  "evidence": [
+    "bwt-shelf--8fd9--p14/evidence/batch-process.json",
+    "bwt-shelf--8fd9--p14/evidence/per-query-process.json"
+  ],
+  "v1_commit": "0e237797d69c9c53476e85594c87ca466bbed527",
+  "verified_code_commit": "5aa88cb4a0ee777a8efca7a074080a17a7d6e8a8",
+  "run": "python3 shelf.py locate examples/cc0.bws Commons",
+  "demo": "evidence/batch-demo.jsonl",
+  "reviews": [
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P14/formats_review.md"
+  ],
+  "reviewers": [
+    "/root/formats_review"
+  ],
+  "comparison_document": "README.md",
+  "verified_delivery_commit": "812d2421bdaee8dad481f348e792b280bac903c9",
+  "coordination_completion_commit": "4fd896cb62152d7afb46e6c42b1410a2b1921291",
+  "featured_result": "evidence/batch-process.json"
 }

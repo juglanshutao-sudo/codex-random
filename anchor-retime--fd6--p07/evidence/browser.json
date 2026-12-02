@@ -1,0 +1,105 @@
+{
+  "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "sources": [
+    "river.vtt",
+    "river-release.vtt"
+  ],
+  "cues": [
+    [
+      {
+        "id": "departure",
+        "start": 0,
+        "end": 3600,
+        "text": "<v Mira><c.radio>Lock gate open.</c></v>",
+        "align": "center",
+        "line": "auto",
+        "position": "auto",
+        "inline": []
+      },
+      {
+        "id": "over-the-cut",
+        "start": 4000,
+        "end": 8600,
+        "text": "<v Mira>Water at <00:05.200>six <00:06.000>marks.\n<00:07.400>Steady.</v>",
+        "align": "start",
+        "line": "auto",
+        "position": 12,
+        "inline": [
+          "00:00:05.200",
+          "00:00:06.000",
+          "00:00:07.400"
+        ]
+      },
+      {
+        "id": "response",
+        "start": 8000,
+        "end": 10500,
+        "text": "<v Ivo>Copy &amp; hold. <00:09.000>Bell clear.</v>",
+        "align": "center",
+        "line": 75,
+        "position": "auto",
+        "inline": [
+          "00:00:09.000"
+        ]
+      },
+      {
+        "id": "",
+        "start": 10500,
+        "end": 12000,
+        "text": "<i>One boat passes.</i>",
+        "align": "center",
+        "line": "auto",
+        "position": "auto",
+        "inline": []
+      }
+    ],
+    [
+      {
+        "id": "departure",
+        "start": 1000,
+        "end": 5500,
+        "text": "<v Mira><c.radio>Lock gate open.</c></v>",
+        "align": "center",
+        "line": "auto",
+        "position": "auto",
+        "inline": []
+      },
+      {
+        "id": "over-the-cut",
+        "start": 6000,
+        "end": 11100,
+        "text": "<v Mira>Water at <00:07.500>six <00:08.500>marks.\n<00:09.900>Steady.</v>",
+        "align": "start",
+        "line": "auto",
+        "position": 12,
+        "inline": [
+          "00:00:07.500",
+          "00:00:08.500",
+          "00:00:09.900"
+        ]
+      },
+      {
+        "id": "response",
+        "start": 10500,
+        "end": 13000,
+        "text": "<v Ivo>Copy &amp; hold. <00:11.500>Bell clear.</v>",
+        "align": "center",
+        "line": 75,
+        "position": "auto",
+        "inline": [
+          "00:00:11.500"
+        ]
+      },
+      {
+        "id": "",
+        "start": 13000,
+        "end": 14500,
+        "text": "<i>One boat passes.</i>",
+        "align": "center",
+        "line": "auto",
+        "position": "auto",
+        "inline": []
+      }
+    ]
+  ]
+}

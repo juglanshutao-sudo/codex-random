@@ -1,0 +1,31 @@
+{
+  "input_order": [
+    "receive",
+    "inspect",
+    "send",
+    "draft"
+  ],
+  "clock_columns": [
+    "editor",
+    "press"
+  ],
+  "clocks": {
+    "receive": [
+      2,
+      2
+    ],
+    "inspect": [
+      0,
+      1
+    ],
+    "send": [
+      2,
+      0
+    ],
+    "draft": [
+      1,
+      0
+    ]
+  },
+  "assertions_passed": 3
+}

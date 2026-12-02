@@ -1,0 +1,162 @@
+$ python3 -B uncover.py check examples/dispatch.json
+  1  fresh     hot path
+     newly reaches this arm  ["()","On","None"]
+  2  partial   payload
+     newly reaches this arm  ["()","Off",["Some","Off"]]
+     already hits arm 1  ["()","On",["Some","Off"]]
+  3  redundant old special case
+     already hits arm 1  ["()","On",["Some","Off"]]
+INCOMPLETE
+  missing  ["()","Off","None"]
+exit 0
+
+$ python3 -B uncover.py check examples/dispatch.json --json --trace 4
+{
+  "status": "incomplete",
+  "missing_witness": [
+    "()",
+    "Off",
+    "None"
+  ],
+  "rows": [
+    {
+      "arm": 1,
+      "label": "hot path",
+      "status": "fresh",
+      "new_witness": [
+        "()",
+        "On",
+        "None"
+      ],
+      "overlap_witness": null,
+      "overlap_first_arm": null
+    },
+    {
+      "arm": 2,
+      "label": "payload",
+      "status": "partial",
+      "new_witness": [
+        "()",
+        "Off",
+        [
+          "Some",
+          "Off"
+        ]
+      ],
+      "overlap_witness": [
+        "()",
+        "On",
+        [
+          "Some",
+          "Off"
+        ]
+      ],
+      "overlap_first_arm": 1
+    },
+    {
+      "arm": 3,
+      "label": "old special case",
+      "status": "redundant",
+      "new_witness": null,
+      "overlap_witness": [
+        "()",
+        "On",
+        [
+          "Some",
+          "Off"
+        ]
+      ],
+      "overlap_first_arm": 1
+    }
+  ],
+  "work": 37,
+  "trace": [
+    {
+      "phase": "arm 1",
+      "depth": 0,
+      "action": "specialize",
+      "rows": 0,
+      "columns": 1,
+      "tag": "()",
+      "retained": 0
+    },
+    {
+      "phase": "arm 1",
+      "depth": 1,
+      "action": "specialize",
+      "rows": 0,
+      "columns": 2,
+      "tag": "On",
+      "retained": 0
+    },
+    {
+      "phase": "arm 1",
+      "depth": 2,
+      "action": "default",
+      "rows": 0,
+      "columns": 1,
+      "tag": "None",
+      "retained": 0
+    },
+    {
+      "phase": "arm 1",
+      "depth": 3,
+      "action": "open",
+      "rows": 0,
+      "columns": 0
+    }
+  ],
+  "omitted_events": 14
+}
+exit 0
+
+$ python3 -B uncover.py replay examples/dispatch.json '["()","Off","None"]'
+{
+  "value": [
+    "()",
+    "Off",
+    "None"
+  ],
+  "first_arm": null,
+  "label": null
+}
+exit 0
+
+$ python3 -B uncover.py check examples/dispatch-repaired.json
+  1  fresh     hot path
+     newly reaches this arm  ["()","On","None"]
+  2  partial   payload
+     newly reaches this arm  ["()","Off",["Some","Off"]]
+     already hits arm 1  ["()","On",["Some","Off"]]
+  3  redundant old special case
+     already hits arm 1  ["()","On",["Some","Off"]]
+  4  fresh     cold path without payload
+     newly reaches this arm  ["()","Off","None"]
+EXHAUSTIVE
+exit 0
+
+$ python3 -B uncover.py replay examples/dispatch-repaired.json '["()","Off","None"]'
+{
+  "value": [
+    "()",
+    "Off",
+    "None"
+  ],
+  "first_arm": 4,
+  "label": "cold path without payload"
+}
+exit 0
+
+$ python3 -B uncover.py check examples/cycle.json
+invalid input: recursive type cycle reaches Stream
+exit 2
+
+$ python3 -B uncover.py check examples/dispatch.json --budget 1 --json
+{
+  "status": "undecided",
+  "reason": "work budget 1 reached during arm 1",
+  "rows": [],
+  "work": 1
+}
+exit 3
+

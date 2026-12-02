@@ -1,0 +1,38 @@
+{
+  "project_id": "20261201-7f42d6a9-P07",
+  "batch_id": "20261201-7f42d6a9",
+  "slot": "P07",
+  "name": "Trace Breaks",
+  "category": "C",
+  "purpose": "野外测绘者",
+  "main_user_action": "找出记录中断处并保存拆分轨迹",
+  "core_mechanism": "对 GPX 轨迹段做时间和球面距离连续性检查，保留扩展和非轨迹对象",
+  "inputs_outputs": "GPX 与阈值 → 审计和新轨迹",
+  "distinct_from_related_projects": [
+    "与按班次时刻检查站点换乘不同，处理实测轨迹段"
+  ],
+  "title": "断迹簿 · Trace Breaks",
+  "owner_task": "/root/p07",
+  "path": "trace-breaks--7f42--p07",
+  "technical_form": "Python CLI / lxml",
+  "status": "研发与独立复验通过",
+  "version": "c43c2a211d6e",
+  "source_commit": "c43c2a211d6ea6148f5d7e0bd8e1b07fb4cfcfc5",
+  "entrypoint": "trace_breaks.py",
+  "run": "python trace_breaks.py scan samples/field-log.gpx --seconds 300 --meters 500 -o scan.json",
+  "demo": "evidence/drive-both.json",
+  "evidence": [
+    "evidence/v3-tests.txt"
+  ],
+  "discovery": "../_lab/batches/20261201-7f42d6a9/report.md",
+  "registered_commit": "303e0586a4ca26ce331d4f6aa68608c3780433b1",
+  "keywords": [
+    "GPX",
+    "轨迹连续性",
+    "分段"
+  ],
+  "review": "reviews/README.md",
+  "independent_review_tasks": [
+    "/root/review_workflows"
+  ]
+}

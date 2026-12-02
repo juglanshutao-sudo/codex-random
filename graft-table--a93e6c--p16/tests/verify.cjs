@@ -1,5 +1,4 @@
 const assert=require('node:assert/strict');
-const fs=require('node:fs');
 const G=require('../engine.js');
 
 // Independent evaluation: form undirected edges by scanning the right/bottom
@@ -67,6 +66,8 @@ function choose(s,policy) {
   }
   return bestMove;
 }
+module.exports={oracle,moves};
+if(require.main===module) {
 const zero=G.start(0);
 assert.deepEqual(zero,G.start(0));
 assert.notDeepEqual(zero.plan,G.start(1).plan);
@@ -141,3 +142,5 @@ const wins=Object.fromEntries(['fruit','network'].map(p=>[p,all.filter(x=>x[p].t
 assert.ok(all.some(x=>x.network.sites>x.fruit.sites && x.fruit.fruit>x.network.fruit));
 assert.ok(wins.network);
 console.log(JSON.stringify({seeds:'1..40',turnChecks:960,summary,wins,ties:40-wins.fruit-wins.network,examples:all.filter(r=>r.seed===1||r.seed===2)},null,2));
+
+}

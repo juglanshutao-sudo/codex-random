@@ -1,0 +1,33 @@
+{
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P10",
+  "slot": "P10",
+  "title": "回声地砖",
+  "owner": "/root/p10",
+  "category": "B",
+  "purpose": "玩家通过局部声响解开盲廊",
+  "main_user_action": "在格点回声探测与有限步数间分配资源",
+  "core_mechanism": "回声给出各方向到墙距离，观察更新候选位置并向出口行动",
+  "inputs_outputs": "迷宫、探测与行走 → 定位推理及结局",
+  "project_path": "echo-tiles--a91b87--p10",
+  "claim_event_id": "20261201-a91b87-P10-1",
+  "schema_version": 1,
+  "version": "V3",
+  "status": "V3 验证通过 · 批次分支",
+  "research": false,
+  "keywords": [
+    "回声地砖",
+    "B"
+  ],
+  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P10.json",
+  "review": "reviews/README.md",
+  "delivery_gate": "accepted",
+  "verified_revision": "f5ca6f292739b6de902e813d03d59aeb51edd4a2",
+  "demo": "evidence/debrief-win.png",
+  "run": "python3 -m http.server 3000 --bind 127.0.0.1",
+  "reviewers": [
+    "/root"
+  ],
+  "demand_quota": false,
+  "evidence_summary": "在已知迷宫用回声反推未知起点；三章 24 个起点均有获胜策略，终局可逐回合复盘。"
+}

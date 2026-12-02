@@ -1,0 +1,21 @@
+# Delay Ladder preregistration
+
+2026-12-01 UTC. Batch 20261201-b19e74a3, P04. Owner /root/p04. Frozen before implementation or measurements.
+
+**Question.** Where does the single-pole estimate ln(2)E accurately predict the far-end 50% step delay of an unbuffered passive RC ladder? E is the Elmore first impulse moment. Its known upper-bound property does not imply that using E as the crossing time is accurate.
+
+**Hypothesis.** On this fixed sweep, ln(2)E has absolute relative error at most 2% in every case where the slowest pole contributes at least 98% of E, and exceeds 5% in every case where it contributes at most 75%. Define contribution as (1/lambda_min)/E. Relative error always uses the numerical 50% crossing as denominator. Either failed threshold refutes the joint hypothesis. Empty groups are inconclusive. Additionally check the published E upper bound within relative tolerance 1e-8 in every case. This is a replication and parameter study, not a new bound.
+
+**Prespecified cases.** N = 1, 2, 4, 8 series resistors, each followed by a grounded capacitor. Ideal 0→1 V step, capacitors initially discharged, terminal output unloaded apart from the stated shunt capacitance. With zero-based i from source to output, allocate total 1000 ohm proportional to g^i and total 1 pF proportional to g^(-i), g = 0.25, 1, 4. Add load 0, 1 or 5 pF to the final node. All 36 combinations enter the CSV, including deliberately equivalent one-node taper labels. Report unique circuit counts within each group. Fixing total R and intrinsic C holds budgets constant as geometry changes. N refers to different lumped circuits, not approximation of one distributed line.
+
+**Method.** Use E = sum_i R_i sum_(j>=i) C_j from physical components. Compute the nodal continuous-time response independently by diagonalizing the symmetric transform of the conductance/capacitance matrix, then find the 0.5 crossing by a bracketed scalar root. Record both predictors, signed errors, pole share, individual components and raw traces. Check physically ordered 10/50/90% crossings and the spectral first-moment identity on all cases. Do not use E as the upper root bracket, since the bound itself will be checked.
+
+**Verification.** Verify the one-pole crossing against RC ln(2). For two identical resistors R and capacitors C, compare voltage at t/(RC)=0.3, 1, 3, 7 and the crossing against the exact pole pair (3±sqrt(5))/(2RC); maximum absolute voltage error and relative crossing error must be below 1e-9. Independently integrate the 8-stage unloaded g=4 physical node equations, backward Euler with interpolated crossing, at dt=E/40, E/80, E/160, E/320. Final relative t50 error must be below 1%, decrease on each refinement, and last observed order exceed 0.8. Support for the main hypothesis requires these implementation checks.
+
+**Deliverable and limits.** A reproducible CLI with component-level custom cases, full grid, trace data, benchmarks, convergence and scoped interpretation. Intended for electronics teaching and checking early circuit-timing estimates. Synthetic ideal linear circuits only; no wire extraction, finite driver slew, branching, inductance, transistor switching or hardware measurements. Core challenges are separating a bound from a predictor, avoiding circular validation and resolving both clustered and separated poles.
+
+**Primary sources inspected.** Read the linked passages on 2026-12-01. No third-party circuit datasets or source code copied.
+
+- Penfield & Rubinstein, [Signal Delay in RC Tree Networks](https://caltechconf.library.caltech.edu/237/1/PaulPenfield.pdf), 1981, pp. 272–273, downstream resistance weights, impulse moment and monotonicity.
+- Gupta et al., [The Elmore Delay as a Bound for RC Trees with Generalized Input Signals](https://www.cecs.uci.edu/~papers/compendium94-03/papers/1995/dac95/pdffiles/21_2.pdf), DAC 1995, abstract and §II, distinguishes the first moment from the 50% time and establishes the upper bound.
+- The SciPy community, [eigh_tridiagonal](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.eigh_tridiagonal.html), solver contract for real symmetric tridiagonal eigensystems and normalized eigenvectors. Use explicit analytic physics checks beside the numerical library.

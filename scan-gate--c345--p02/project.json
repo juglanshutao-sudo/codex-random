@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-c345d13252-P02",
+  "batch_id": "20261201-c345d13252",
+  "slot": "P02",
+  "title": "缓存准入实验",
+  "category": "G",
+  "purpose": "缓存工程研究者",
+  "core_mechanism": "在缓存预算中计入准入历史并测扫描结束后的恢复",
+  "main_user_action": "回放热点和扫描轨迹比较策略",
+  "inputs_outputs": "访问轨迹与容量→分段命中率及字节预算",
+  "path": "scan-gate--c345--p02",
+  "status": "研发与独立复验通过",
+  "keywords": [
+    "LRU",
+    "缓存准入",
+    "扫描污染"
+  ],
+  "version": "e29c1698843e1cfcafe163a2e075a0f2d98367db",
+  "verified_snapshot": "004d7cd326fcb1a11fa95704897e8b42fdc82f12",
+  "owner": "/root/p02",
+  "research": true,
+  "demand_evidence": null,
+  "review": "review/README.md",
+  "reviewers": [
+    "/root/review_method",
+    "/root/review_reproduce",
+    "/root/review_sources"
+  ],
+  "reverified_by": [
+    "/root/review_reproduce"
+  ],
+  "demo": "evidence/sensitivity.csv",
+  "run": "README.md",
+  "verify": "python3 verify.py"
+}

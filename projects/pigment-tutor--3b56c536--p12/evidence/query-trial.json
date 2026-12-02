@@ -1,0 +1,223 @@
+{
+  "baseline": [
+    {
+      "seed": 67,
+      "intersection": 10847,
+      "union": 15405,
+      "iou": 0.7041220382992535,
+      "thin_hits": 1764,
+      "thin_count": 1775,
+      "thin_recall": 0.9938028169014085
+    },
+    {
+      "seed": 71,
+      "intersection": 10860,
+      "union": 15990,
+      "iou": 0.6791744840525328,
+      "thin_hits": 1716,
+      "thin_count": 1717,
+      "thin_recall": 0.9994175888177053
+    },
+    {
+      "seed": 83,
+      "intersection": 10749,
+      "union": 14139,
+      "iou": 0.76023764056864,
+      "thin_hits": 1660,
+      "thin_count": 1761,
+      "thin_recall": 0.9426462237365133
+    }
+  ],
+  "arms": {
+    "uncertainty": {
+      "queries": [
+        {
+          "step": 1,
+          "xy": [
+            0,
+            37
+          ],
+          "label": "pigment",
+          "score": 0.49953043706867717,
+          "prior_center_error": true
+        },
+        {
+          "step": 2,
+          "xy": [
+            101,
+            115
+          ],
+          "label": "paper",
+          "score": 0.4994767225662699,
+          "prior_center_error": false
+        },
+        {
+          "step": 3,
+          "xy": [
+            18,
+            115
+          ],
+          "label": "paper",
+          "score": 0.499881979089499,
+          "prior_center_error": false
+        },
+        {
+          "step": 4,
+          "xy": [
+            176,
+            95
+          ],
+          "label": "pigment",
+          "score": 0.49985855673393254,
+          "prior_center_error": true
+        },
+        {
+          "step": 5,
+          "xy": [
+            191,
+            152
+          ],
+          "label": "pigment",
+          "score": 0.4998825409742547,
+          "prior_center_error": true
+        },
+        {
+          "step": 6,
+          "xy": [
+            102,
+            92
+          ],
+          "label": "paper",
+          "score": 0.4999049457568637,
+          "prior_center_error": false
+        }
+      ],
+      "heldout": [
+        {
+          "seed": 67,
+          "intersection": 10850,
+          "union": 16135,
+          "iou": 0.6724511930585684,
+          "thin_hits": 1767,
+          "thin_count": 1775,
+          "thin_recall": 0.9954929577464788
+        },
+        {
+          "seed": 71,
+          "intersection": 10861,
+          "union": 16749,
+          "iou": 0.6484566242760762,
+          "thin_hits": 1717,
+          "thin_count": 1717,
+          "thin_recall": 1.0
+        },
+        {
+          "seed": 83,
+          "intersection": 10779,
+          "union": 14931,
+          "iou": 0.7219208358448865,
+          "thin_hits": 1681,
+          "thin_count": 1761,
+          "thin_recall": 0.9545712663259511
+        }
+      ],
+      "unpainted": 55267,
+      "changed_outside": 716
+    },
+    "uniform": {
+      "queries": [
+        {
+          "step": 1,
+          "xy": [
+            181,
+            30
+          ],
+          "label": "pigment",
+          "score": 0.5703006346413967,
+          "prior_center_error": false
+        },
+        {
+          "step": 2,
+          "xy": [
+            58,
+            135
+          ],
+          "label": "paper",
+          "score": 0.01253981111492149,
+          "prior_center_error": false
+        },
+        {
+          "step": 3,
+          "xy": [
+            140,
+            121
+          ],
+          "label": "paper",
+          "score": 0.05090170464910783,
+          "prior_center_error": false
+        },
+        {
+          "step": 4,
+          "xy": [
+            11,
+            127
+          ],
+          "label": "paper",
+          "score": 0.05584877196743197,
+          "prior_center_error": false
+        },
+        {
+          "step": 5,
+          "xy": [
+            72,
+            50
+          ],
+          "label": "paper",
+          "score": 0.01226847639498374,
+          "prior_center_error": false
+        },
+        {
+          "step": 6,
+          "xy": [
+            69,
+            13
+          ],
+          "label": "paper",
+          "score": 0.008959610909852284,
+          "prior_center_error": false
+        }
+      ],
+      "heldout": [
+        {
+          "seed": 67,
+          "intersection": 10855,
+          "union": 16494,
+          "iou": 0.6581181035528071,
+          "thin_hits": 1772,
+          "thin_count": 1775,
+          "thin_recall": 0.9983098591549295
+        },
+        {
+          "seed": 71,
+          "intersection": 10861,
+          "union": 16827,
+          "iou": 0.6454507636536518,
+          "thin_hits": 1717,
+          "thin_count": 1717,
+          "thin_recall": 1.0
+        },
+        {
+          "seed": 83,
+          "intersection": 10817,
+          "union": 15618,
+          "iou": 0.692598284031246,
+          "thin_hits": 1722,
+          "thin_count": 1761,
+          "thin_recall": 0.9778534923339012
+        }
+      ],
+      "unpainted": 55266,
+      "changed_outside": 2147
+    }
+  }
+}

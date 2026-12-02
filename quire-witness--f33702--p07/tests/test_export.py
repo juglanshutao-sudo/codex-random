@@ -44,6 +44,22 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(json.loads(result.stdout)["hits"][0]["relations"][0]["mate"],"2")
         self.assertEqual(run("locate","examples/cabinet.json","--folio","999").returncode,1)
 
+    def test_wide_labels_are_bounded_and_full_values_survive_export(self):
+        data = json.loads((ROOT / "examples/cabinet.json").read_text())
+        data["object"] = "MS " + "M" * 43
+        data["quires"][0]["leaves"][0]["folio"] = "W" * 12
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "wide.json"
+            source.write_text(json.dumps(data))
+            out = Path(tmp) / "packet"
+            self.assertEqual(run("export", source, out).returncode, 0)
+            svg = ET.parse(out / "q001-01.svg")
+            labels = [e.text for e in svg.findall(".//s:text", NS)]
+            self.assertNotIn(data["object"], labels)
+            self.assertNotIn("W"*12, labels)
+            self.assertIn("W"*12, (out / "materials.csv").read_text())
+            self.assertEqual(json.loads((out / "input.json").read_text()), data)
+
     def test_bad_input_leaves_no_packet(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "bad.json"

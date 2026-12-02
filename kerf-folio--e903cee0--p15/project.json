@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e903cee0",
+  "project_id": "20261201-e903cee0-P15",
+  "slot": "P15",
+  "name": "Kerf Folio",
+  "summary": "用实尺试片校准激光切割接缝。",
+  "category": "D",
+  "purpose": "Laser-cut designers calibrating press-fit joints",
+  "main_user_action": "Generate labeled coupon combs, record fits, choose compensation and regenerate mating profiles",
+  "core_mechanism": "Calibrated slot-width series and explicit centerline/tool-removal geometry",
+  "inputs_outputs": "Stock/kerf/fit measurements to 1:1 SVG and calibration record",
+  "path": "kerf-folio--e903cee0--p15",
+  "owner": "/root/p15",
+  "status": "研发及独立复验通过",
+  "research": false,
+  "claim_sequence": 223,
+  "initial_claim_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
+  "v1_code_commit": "24b25c035f6a2e447c1d6ca214162d875582f429",
+  "final_code_commit": "f38716324aa5c5f58ae51485d8d5e094680276f4",
+  "demo": "evidence/comb.png",
+  "evidence": "evidence/v3-range.json",
+  "iterations": "docs/iterations.md",
+  "demand_evidence": "docs/references.md",
+  "run": "python folio.py show examples/demo/birch.json",
+  "checks": [
+    "python -B -m unittest discover -s tests -v",
+    "python tools/envelope.py"
+  ],
+  "review": "REVIEW.md",
+  "version": "V3",
+  "review_files": [
+    "reviews/P15-final.md",
+    "reviews/P15-independent.md"
+  ]
+}

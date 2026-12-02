@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "ok": true,
+  "error": null,
+  "messages": [
+    {
+      "line": 14,
+      "code": "drop",
+      "message": "f0 released 1 loop(s)"
+    }
+  ],
+  "state": {
+    "rack": "-1",
+    "needles": {}
+  },
+  "events": [
+    {
+      "line": 4,
+      "op": "tuck",
+      "needle": "f3",
+      "direction": "+",
+      "carriers": [
+        "A"
+      ],
+      "created": 1
+    },
+    {
+      "line": 5,
+      "op": "tuck",
+      "needle": "f3",
+      "direction": "-",
+      "carriers": [
+        "B"
+      ],
+      "created": 2
+    },
+    {
+      "line": 6,
+      "op": "tuck",
+      "needle": "b1",
+      "direction": "+",
+      "carriers": [
+        "A"
+      ],
+      "created": 3
+    },
+    {
+      "line": 7,
+      "op": "rack",
+      "rack": "2"
+    },
+    {
+      "line": 8,
+      "op": "xfer",
+      "src": "f3",
+      "dst": "b1",
+      "moved": [
+        1,
+        2
+      ]
+    },
+    {
+      "line": 9,
+      "op": "knit",
+      "needle": "b1",
+      "direction": "-",
+      "carriers": [
+        "A",
+        "B"
+      ],
+      "created": 4
+    },
+    {
+      "line": 10,
+      "op": "rack",
+      "rack": "-1"
+    },
+    {
+      "line": 11,
+      "op": "xfer",
+      "src": "b1",
+      "dst": "f0",
+      "moved": [
+        4
+      ]
+    },
+    {
+      "line": 12,
+      "op": "tuck",
+      "needle": "f0",
+      "direction": "+",
+      "carriers": [
+        "B"
+      ],
+      "created": 5
+    },
+    {
+      "line": 13,
+      "op": "knit",
+      "needle": "f0",
+      "direction": "-",
+      "carriers": [
+        "A"
+      ],
+      "created": 6
+    },
+    {
+      "line": 14,
+      "op": "drop",
+      "needle": "f0",
+      "dropped": [
+        6
+      ]
+    }
+  ],
+  "loops": [
+    {
+      "id": 1,
+      "line": 4,
+      "needle": "f3",
+      "direction": "+",
+      "carriers": [
+        "A"
+      ],
+      "parents": [],
+      "moves": [
+        {
+          "line": 8,
+          "src": "f3",
+          "dst": "b1"
+        }
+      ],
+      "end": {
+        "line": 9,
+        "reason": "knit",
+        "child": 4
+      }
+    },
+    {
+      "id": 2,
+      "line": 5,
+      "needle": "f3",
+      "direction": "-",
+      "carriers": [
+        "B"
+      ],
+      "parents": [],
+      "moves": [
+        {
+          "line": 8,
+          "src": "f3",
+          "dst": "b1"
+        }
+      ],
+      "end": {
+        "line": 9,
+        "reason": "knit",
+        "child": 4
+      }
+    },
+    {
+      "id": 3,
+      "line": 6,
+      "needle": "b1",
+      "direction": "+",
+      "carriers": [
+        "A"
+      ],
+      "parents": [],
+      "moves": [],
+      "end": {
+        "line": 9,
+        "reason": "knit",
+        "child": 4
+      }
+    },
+    {
+      "id": 4,
+      "line": 9,
+      "needle": "b1",
+      "direction": "-",
+      "carriers": [
+        "A",
+        "B"
+      ],
+      "parents": [
+        3,
+        1,
+        2
+      ],
+      "moves": [
+        {
+          "line": 11,
+          "src": "b1",
+          "dst": "f0"
+        }
+      ],
+      "end": {
+        "line": 13,
+        "reason": "knit",
+        "child": 6
+      }
+    },
+    {
+      "id": 5,
+      "line": 12,
+      "needle": "f0",
+      "direction": "+",
+      "carriers": [
+        "B"
+      ],
+      "parents": [],
+      "moves": [],
+      "end": {
+        "line": 13,
+        "reason": "knit",
+        "child": 6
+      }
+    },
+    {
+      "id": 6,
+      "line": 13,
+      "needle": "f0",
+      "direction": "-",
+      "carriers": [
+        "A"
+      ],
+      "parents": [
+        4,
+        5
+      ],
+      "moves": [],
+      "end": {
+        "line": 14,
+        "reason": "drop"
+      }
+    }
+  ],
+  "through": 14
+}

@@ -1,0 +1,15 @@
+{
+  "batch_id": "20261201-8c7d55fa",
+  "project_id": "20261201-8c7d55fa-P02",
+  "title": "摆顶余角 · Saddle Gap",
+  "category": "F",
+  "core_mechanism": "比较同一 RK4 在常规角和余角坐标下的过底计时，与解析周期、独立求积和相同表示起点对照。",
+  "path": "projects/saddle-gap--8c7d55fa--p02",
+  "purpose": "测量近倒立单摆的初值量化、轨迹积分及过底定位怎样影响周期估计。",
+  "owner": "/root/p02",
+  "status": "已通过独立验收",
+  "version": "1.0-review",
+  "run": "python3 -B saddle.py case",
+  "demo": "evidence/period-and-stall.png",
+  "review": "reviews/README.md"
+}

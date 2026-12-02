@@ -1,0 +1,57 @@
+GC document_open
+  wave 0   Cache, Editor, File
+    Cache <- root
+    Editor <- root
+    File <- strong Editor -> File
+  wave 1   AST, Memo, Token
+    AST <- Cache[File] -> AST
+    Memo <- strong AST -> Memo
+    Token <- strong AST -> Token
+  wave 2   IR
+    IR <- Memo[Token] -> IR
+  wave 3   Preview
+    Preview <- Cache[IR] -> Preview
+  fixed point: AST, Cache, Editor, File, IR, Memo, Preview, Token
+  swept: ClosedFile, Notes, Orphan, Stats
+    blocked Cache[ClosedFile] -> Notes (unmarked key)
+    blocked Orphan[File] -> Stats (unmarked table)
+    cleared weak Editor -> ClosedFile
+    removed Cache[ClosedFile] -> Notes
+  one snapshot wave misses: IR, Preview
+  one in-place pass misses: IR, Preview
+  strong table retains extra: ClosedFile, Notes
+    ClosedFile <- strong-key from Cache
+    Notes <- strong-value from Cache
+
+GC document_closed
+  wave 0   Cache, Editor
+    Cache <- root
+    Editor <- root
+  fixed point: Cache, Editor
+  swept: AST, File, IR, Memo, Preview, Token
+    blocked Cache[File] -> AST (unmarked key)
+    blocked Cache[IR] -> Preview (unmarked key)
+    blocked Memo[Token] -> IR (unmarked table, key)
+    cleared weak Editor -> Preview
+    removed Cache[File] -> AST
+    removed Cache[IR] -> Preview
+  one snapshot wave misses: ∅
+  one in-place pass misses: ∅
+  strong table retains extra: AST, File, IR, Memo, Preview, Token
+    AST <- strong-value from Cache
+    File <- strong-key from Cache
+    IR <- strong-key from Cache
+    Memo <- strong AST -> Memo
+    Preview <- strong-value from Cache
+    Token <- strong AST -> Token
+
+GC document_reopened
+  wave 0   Cache, Editor, File
+    Cache <- root
+    Editor <- root
+    File <- strong Editor -> File
+  fixed point: Cache, Editor, File
+  swept: ∅
+  one snapshot wave misses: ∅
+  one in-place pass misses: ∅
+  strong table retains extra: ∅

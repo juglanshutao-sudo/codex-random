@@ -1,0 +1,38 @@
+EEE
+======================================================================
+ERROR: test_impossible_context (test_context.ContextTests.test_impossible_context)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_context.py", line 17, in test_impossible_context
+    r = check({"domains": {"x": [None, 2]}, "assume": "x <> x",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "checker.py", line 40, in check
+    raise InputError(f"未知案例字段：{', '.join(sorted(unknown))}")
+grammar.InputError: 未知案例字段：assume
+
+======================================================================
+ERROR: test_independent_minima (test_context.ContextTests.test_independent_minima)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_context.py", line 25, in test_independent_minima
+    r = check({"domains": {"x": [1, None, -1, 0]}, "assume": "x <> -1 OR x IS NULL",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "checker.py", line 40, in check
+    raise InputError(f"未知案例字段：{', '.join(sorted(unknown))}")
+grammar.InputError: 未知案例字段：assume
+
+======================================================================
+ERROR: test_skip_false_and_unknown_keep_true (test_context.ContextTests.test_skip_false_and_unknown_keep_true)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_context.py", line 9, in test_skip_false_and_unknown_keep_true
+    r = check(case, verify=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "checker.py", line 40, in check
+    raise InputError(f"未知案例字段：{', '.join(sorted(unknown))}")
+grammar.InputError: 未知案例字段：assume
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (errors=3)

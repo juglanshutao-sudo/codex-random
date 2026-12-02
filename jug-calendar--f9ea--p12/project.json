@@ -1,0 +1,26 @@
+{
+  "batch_id": "20261201-f9ea0616",
+  "project_id": "20261201-f9ea0616-P12",
+  "category": "G",
+  "title": "容器量取证明器 · Jug Calendar",
+  "directory": "jug-calendar--f9ea--p12",
+  "owner": "/root/p12",
+  "purpose": "供离散算法课教学与可复核的水壶最短路线作业使用。",
+  "main_user_action": "输入容量、起态与具名或任意杯目标，求最短操作序列，再回放与独立检查。",
+  "core_mechanism": "按层精确计数并按逆向水位序列选取任意最短路径，独立前向核验序号、封闭集证明不可达。",
+  "keywords": [
+    "广度优先搜索",
+    "最短路计数",
+    "水壶问题",
+    "不可达证明",
+    "回放"
+  ],
+  "artifact": "jug.py",
+  "run": "python3 jug.py solve examples/uva571.json",
+  "evidence": "README.md",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "review": "REVIEW.md",
+  "slot": "P12",
+  "demo": "evidence/divide-eight-proof.json"
+}

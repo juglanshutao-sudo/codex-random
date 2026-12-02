@@ -1,0 +1,78 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cli_source_sha256": {
+    "folio.py": "a2b34b7c97d3544f1c95c2bf595d218299994c583999ec01dd9b2fed0bf65bc2",
+    "newick.py": "2432f3acf778107c332732248fa45552c6d9268ec2e6317beece1488d0956523",
+    "splits.py": "052427279cdab0c115ebe205d6050b1c3244ac88eaf5975d115ea7c6ea194065"
+  },
+  "packages": {
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0"
+  },
+  "leaves": 4572,
+  "manifest_sha256_uncompressed": "69951b3f20a1bf693e3136223fe9000d8f6f09fec91b863f7f99eb84a5f8c977",
+  "repeats_per_mode": 3,
+  "witness_limit": 12,
+  "timings": "median wall seconds; fresh CLI processes, warm/cold filesystem cache uncontrolled",
+  "data": "real installed module paths; directory hierarchy plus synthetic local four-leaf comparisons",
+  "cases": {
+    "sparse": {
+      "edited_directories": 8,
+      "shared_splits": 444,
+      "unique_per_side": 8,
+      "possible_exclusive_pairs": 64,
+      "expected_rf": 16,
+      "expected_incompatible_pairs": 8,
+      "source_sha256": [
+        "e3ffe0488571f12871c6d04590a4bd6626780c6ef5621a22bf83fba80d8d1fcd",
+        "067e7893fb0da1ab01d73adba236e36ee34631103ef79697ca1eeaa43cfb0c29"
+      ],
+      "v3_candidate_pairs": 64,
+      "full": {
+        "report_bytes": 932974,
+        "split_rows": 460,
+        "compare_median_s": 0.1986,
+        "verify_median_s": 0.2542,
+        "verification": "OK  RF=16  certificates=8"
+      },
+      "differences_only": {
+        "report_bytes": 207602,
+        "split_rows": 16,
+        "compare_median_s": 0.1664,
+        "verify_median_s": 0.1639,
+        "verification": "OK  RF=16  certificates=8"
+      }
+    },
+    "all_eligible": {
+      "edited_directories": 325,
+      "shared_splits": 444,
+      "unique_per_side": 325,
+      "possible_exclusive_pairs": 105625,
+      "expected_rf": 650,
+      "expected_incompatible_pairs": 325,
+      "source_sha256": [
+        "1a3643a44c0f1a83b5ee03875f12c57789363daeda18d4f7969b4ea6a93eba61",
+        "4b1c738ebe0f3111b5a235c2cabd0e32b6d9e3d0aeb69eab3b4a6b3c62c40f23"
+      ],
+      "v3_candidate_pairs": 596,
+      "full": {
+        "report_bytes": 1067748,
+        "split_rows": 1094,
+        "compare_median_s": 0.2129,
+        "verify_median_s": 0.2491,
+        "verification": "OK  RF=650  certificates=12"
+      },
+      "differences_only": {
+        "report_bytes": 342284,
+        "split_rows": 650,
+        "compare_median_s": 0.1865,
+        "verify_median_s": 0.233,
+        "verification": "OK  RF=650  certificates=12"
+      }
+    }
+  }
+}

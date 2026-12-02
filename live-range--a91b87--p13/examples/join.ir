@@ -1,0 +1,13 @@
+entry:
+  c = arg 0
+  x = const 7
+  br c left right
+left:
+  v = add x x
+  jmp join
+right:
+  v = sub x x
+  jmp join
+join:
+  out = add v x
+  ret out

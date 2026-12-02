@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f3ed"><title>同色异谱灯箱 · Metamer Lamp</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="shell mast"><a class="brand" href="#main"><svg viewBox="0 0 40 32" width="37" height="30" aria-hidden="true"><path d="M2 23C9 23 8 5 16 5S24 27 37 7M2 26C13 26 17 4 24 4S31 18 38 14" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>METAMER LAMP</a><nav><button id="open">打开实验</button><button id="save" class="save">保存实验 <span aria-hidden="true">↓</span></button></nav><input id="loadfile" type="file" accept=".json,application/json" hidden></div></header>
+<main id="main" class="shell">
+<section class="intro"><div><h1>同色异谱灯箱<span aria-hidden="true">.</span></h1><p>在参考光下配出同色样片，再换一盏灯比较它们。</p></div><div class="observer"><span>STANDARD OBSERVER</span><strong>CIE 1931 <b>／</b> 2°</strong></div></section>
+<p id="notice" role="status"></p>
+<div class="top-grid">
+<section class="booth" aria-label="观察舱"><div class="booth-head"><div class="mono cap"><i class="lamp-dot"></i> 观察舱 <span>/ VIEWING BOOTH</span></div><output id="boothLamp">D65</output></div>
+<div class="chamber"><div class="luminaire" aria-hidden="true"><i></i></div><div class="stage">
+<div class="specimen"><div class="chip" id="chip0"></div><span><b>Ⅰ</b> 样片 1</span></div>
+<div class="specimen"><div class="chip" id="chip1"></div><span><b>Ⅱ</b> 样片 2</span></div></div></div>
+<div class="meter"><div class="meter-label">两片色差<small>CIE ΔE*76</small></div><output id="difference">—</output><div class="meter-state"><span id="stateDot"></span><span id="stateText">载入中</span></div></div>
+</section>
+<section class="control panel"><div class="heading"><h2>照明控制</h2><span class="mono">ILLUMINANT</span></div>
+<div class="field-line"><label for="mix">观测光源</label><output id="mixture">D65</output></div>
+<div class="endpoints"><button id="day" class="lamp-btn" aria-pressed="true"><span class="icon" aria-hidden="true">☼</span><span><b>D65</b><small>日光</small></span></button><button id="tung" class="lamp-btn" aria-pressed="false"><span class="icon" aria-hidden="true">☷</span><span><b>A</b><small>钨丝灯</small></span></button></div>
+<input type="range" id="mix" min="0" max="100" step="1" value="0"><div class="range-ends"><span>100% D65</span><span>100% A</span></div>
+<div class="control-bottom"><div class="build"><div><label for="ref">匹配参考光</label><select id="ref"><option value="D65">D65 日光</option><option value="A">A 钨丝灯</option></select></div><div><label for="target">中性目标反射率</label><select id="target"></select></div></div>
+<div class="newrow"><button id="new">换一对光谱 <span aria-hidden="true">↻</span></button><span id="variant" class="mono"></span></div></div>
+</section></div>
+<div class="bottom-grid">
+<section class="plot panel"><div class="heading"><h2>光谱分析</h2><span class="mono">360–830 nm</span></div>
+<div class="modes" role="group" aria-label="光谱视图"><button id="spectrumMode" aria-pressed="true">反射率</button><button id="bandMode" aria-pressed="false">换灯贡献</button></div>
+<div id="spectrumView"><div class="plot-meta"><span><i class="key one"></i>样片 1</span><span><i class="key two"></i>样片 2</span><span>反射率 / %</span></div>
+<svg id="graph" role="img" aria-label="两片材料的波长对反射率曲线" viewBox="0 0 620 180" preserveAspectRatio="none"></svg>
+<div class="probe"><label for="probe">波长探针</label><input id="probe" type="range" min="360" max="830" value="550"><output id="probeValue"></output></div><div class="probe-reads"><span id="r0"></span><span id="r1"></span></div>
+</div>
+<div id="bandView" hidden>
+<div class="band-control"><label for="axis">分析坐标</label><select id="axis"><option>X</option><option>Y</option><option>Z</option></select><span>样片 1 减样片 2 · 白 Y = 100</span></div>
+<table class="band-table"><caption class="sr-only">各波段在参考光与观测光下对所选 XYZ 坐标差的贡献</caption><thead><tr><th scope="col">波段 / nm</th><th scope="col" id="refCol">参考</th><th scope="col">观测</th><th scope="col">换灯改变量</th></tr></thead><tbody id="bandRows"></tbody><tfoot><tr><th scope="row">合计</th><td id="sumRef"></td><td id="sumView"></td><td id="sumShift"></td></tr></tfoot></table>
+<p id="bandExplanation" class="band-note"></p></div>
+</section><section class="readings panel"><div class="heading"><h2>观测读数</h2><span class="mono">COLORIMETRY</span></div><table><caption class="sr-only">当前光源下的样片三刺激值和色度</caption><thead><tr><th>坐标</th><th>样片 1</th><th>样片 2</th></tr></thead><tbody id="readout"></tbody></table><label class="check"><input id="adapted" type="checkbox" checked>屏幕预览适应当前白点</label><p class="fine" id="gamut"></p></section></div>
+<section class="data-foot"><details><summary>计算方法与数据来源</summary><div><p>样片是数学构造的漫反射材料。每条谱有 471 个反射率，参考光下的 X、Y、Z 均与所选中性目标一致。光源滑杆按光谱功率混合 D65 和 A，参考光只决定制片条件。每次观测以当前灯的理想白漫反射体归一到 Y = 100。</p><p>ΔE*76 是同一白点下 Lab 空间中的欧氏距离。数值使用完整精度；屏幕预览可选择 Bradford 白点适应，将线性 sRGB 越界分量裁剪后编码。显示器、环境光和个人色觉会影响实际观感。0% 或 100% 目标使两片退化为同一条平谱。</p><p>CIE 数据按 1 nm 原始采样使用，作者为国际照明委员会，许可为 CC BY-SA 4.0。CSV 包含观测函数、两种标准光谱、混合光谱、反射率和每 1 nm 对两片 ΔX、ΔY、ΔZ 的带符号贡献，可分波段求和复算。</p><p class="source-links"><a href="https://doi.org/10.25039/CIE.DS.xvudnb9b">1931 观察函数 ↗</a><a href="https://doi.org/10.25039/CIE.DS.hjfjmt59">D65 ↗</a><a href="https://doi.org/10.25039/CIE.DS.8jsxjrsn">A ↗</a><a href="https://creativecommons.org/licenses/by-sa/4.0/">数据许可 ↗</a></p></div></details><button id="csv">导出光谱 CSV <span aria-hidden="true">↓</span></button></section>
+</main><script type="module" src="src/app.mjs"></script></body></html>

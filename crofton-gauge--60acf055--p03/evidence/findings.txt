@@ -1,0 +1,12 @@
+Primary | physical width 32, pitch 1, 128 angle/phase cases per ellipse
+shape         method      mean abs %   worst abs %    worst angle, px, py
+oval_2_1      edges         27.4069       34.1804    (33.75, 0.0, 0.0)
+oval_2_1      crofton2       2.0692        5.3851    (33.75, 0.0, 0.0)
+oval_2_1      crofton4       0.6242        1.8359    (22.5, 0.0, 0.5)
+oval_4_1      edges         26.8626       39.8859    (45.0, 0.5, 0.5)
+oval_4_1      crofton2       4.5457       10.7338    (0.0, 0.0, 0.25)
+oval_4_1      crofton4       1.0824        3.5755    (0.0, 0.0, 0.5)
+H1: supported on the specified grid
+H2: refuted; 462/1920 cases where four fails strict improvement
+Largest reversal (shape, pitch, degrees, px, py): ('oval_4_1', 2.0, 45.0, 0.0, 0.0)
+two=0.7106% four=7.5642%  gap=6.8536 percentage points

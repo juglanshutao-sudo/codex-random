@@ -1,0 +1,13 @@
+# Development and experiment record
+
+**Question.** Can the compact batch preserve every output distinction in the explored input domain, including a selector fault reaching two reconvergent paths? A single missing pair, false equivalence certificate or incorrect output at a claimed witness would refute the corresponding result. The scalar reference enumerates Boolean assignments and injects a single fault by substituting a constant in the circuit equations.
+
+| Stage | Change and evidence | Remaining question |
+|---|---|---|
+| V0 | Wrote a direct scalar probe for the selector, comparing the healthy response, the frozen selector stem, and two separately frozen arm outputs. All four start with the same response at `000`. Their eight-bit truth tables are distinct. See [probe](risk_probe.py) and [recorded outputs](risk_probe.txt). | This fixed experiment evaluates only four hypotheses at one output. |
+| V1 | Implemented acyclic netlist parsing, simulation of every named stem, full-word partitioning, candidate-vector search, pair queries and a reusable batch. Keeping each first vector that split a class reduced the mux's 61 tied pairs to 7, using five additions. The [original CLI run](v1-first-split.txt) shows the witness and matrix. | Retaining every early split can waste vectors. The bounded prefix search can neglect high-order pins. |
+| V3 reference-gap improvement | Added pair-set covering, exact minimum additional count for small pools, redundant-vector removal and balanced early polarities for incomplete sweeps. On the taps fixture the ordered baseline requires two additions and the cover needs one. On the mux, both need five. Their partitions agree on both circuits. A scalar subset enumeration separately confirms the mux minimum under four different starting batches. [Comparison script](compare.py) · [results](compare.txt) | Larger mask sets receive a heuristic batch. Equivalence certificates require complete input enumeration. The test harness exercises models through four inputs against the generated scalar oracle, with additional focused cases at other widths. |
+
+**Author verification.** The unit suite checks response words, class membership, bounded uncertainty, witness replay, malformed circuits and vectors, search order and output-file reuse. The compaction comparison uses the same simulator for both selection methods to isolate the choice of vectors. The oracle tests use a separate Boolean evaluator to check simulation. This is software validation of the stated fault model.
+
+Independent review and its V2 correction record are maintained with the batch's review evidence. This author record describes the changes available for that review.

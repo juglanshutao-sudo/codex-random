@@ -1,0 +1,55 @@
+{
+  "slot": "P04",
+  "project_id": "20261201-6f39c2-P04",
+  "name": "异质计数的尾部抽样",
+  "project_path": "tail-tilt-bench--6f39c2--p04",
+  "purpose": "测量指定计数阈值在朴素抽样预算内不可见时，指数倾斜能否给出可校准估计。",
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "category": "F",
+  "discipline": "随机模拟研究",
+  "core_mechanism": "用二分求统一 log-odds 偏移令新分布期望落在阈值处，以对数似然比回权；动态规划独立计算尾概率和估计器二阶矩。",
+  "main_user_action": "输入一组成功概率和阈值，比较等预算抽样、倾斜强度与精确尾概率。",
+  "inputs_outputs": "独立伯努利概率、阈值和预算 → 尾概率、零命中率、重复试验误差与理论方差。",
+  "owner": "/root/p04",
+  "is_research": true,
+  "demand_source": "Python 标准库、独立试验模型、动态规划。",
+  "references": [
+    {
+      "title": "Art Owen, Importance sampling",
+      "url": "https://artowen.su.domains/mc/Ch-var-is.pdf",
+      "note": "介绍似然权重、方差和指数倾斜。"
+    },
+    {
+      "title": "Peres、Lee、Keich",
+      "url": "https://arxiv.org/abs/2004.07429",
+      "note": "讨论泊松二项尾部数值精度与指数平移；其主算法为卷积。"
+    },
+    {
+      "title": "SciPy poisson_binom",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.poisson_binom.html",
+      "note": "用于核对分布定义和 survival function 的阈值语义。"
+    }
+  ],
+  "status": "独立复验通过",
+  "version": "V3",
+  "review": "reviews/README.md",
+  "run": "python3 -B bench.py",
+  "demo": "evidence/optimal.txt",
+  "evidence": [
+    "evidence/optimal.txt",
+    "evidence/v3-audit.json",
+    "evidence/suite.json.gz"
+  ],
+  "research_conclusion": "九个稀有条件通过原门槛，理论界解释这一保证；第五种倾斜对三个均值门槛条件再降标准误差 18.11%–20.20%。",
+  "implementation_commit": "ba47b527cc374c46617882b55f6efbf1e97954f5",
+  "v1_review_commit": "8d10a8a0b838ca229c9ebbdae3913dd69cca3ee2",
+  "reviewers": [
+    "research_methods",
+    "research_repro",
+    "research_sources"
+  ],
+  "final_reviewers": [
+    "p06"
+  ]
+}

@@ -1,0 +1,167 @@
+/tmp/a93e6c-vb-final-p10-dY6xrG
+42dc5f749809c8da469e1b256cb98df0d3ca6428b1bc86f2fb2b4f593c3acaa2  evidence/desktop.png
+9bff0a4c9861ca3ebe4780f2d8df60e76754d1124a5126f252ab34ef58fa2606  evidence/mobile.png
+ vein-garden--a93e6c--p10/README.md                 |  21 +++--
+ vein-garden--a93e6c--p10/docs/iterations.md        |  28 +++++++
+ vein-garden--a93e6c--p10/docs/reviews/blind-v1.md  |   8 ++
+ .../docs/reviews/independent-v1.md                 |  22 +++++
+ .../docs/reviews/independent-v1.txt                |  64 +++++++++++++++
+ vein-garden--a93e6c--p10/evidence/v3/browser.json  |  49 ++++++++++++
+ vein-garden--a93e6c--p10/evidence/v3/desktop.png   | Bin 0 -> 449118 bytes
+ .../evidence/v3/mobile-controls.png                | Bin 0 -> 137818 bytes
+ vein-garden--a93e6c--p10/evidence/v3/mobile.png    | Bin 0 -> 166402 bytes
+ .../evidence/v3/paired-growth.json                 |  51 ++++++++++++
+ .../evidence/v3/paired-impression.json             |  18 +++++
+ .../evidence/v3/paired-impression.svg              |  41 ++++++++++
+ .../evidence/v3/treated-frame75.png                | Bin 0 -> 340560 bytes
+ vein-garden--a93e6c--p10/evidence/v3/v2-repro.txt  |   5 ++
+ .../evidence/v3/wild-frame75.png                   | Bin 0 -> 337162 bytes
+ vein-garden--a93e6c--p10/growth.js                 |  23 +++++-
+ vein-garden--a93e6c--p10/index.html                |   9 ++-
+ vein-garden--a93e6c--p10/plate.js                  |  37 ++++++++-
+ vein-garden--a93e6c--p10/project.json              |   3 +-
+ vein-garden--a93e6c--p10/studio.js                 |  49 ++++++++++--
+ vein-garden--a93e6c--p10/style.css                 |   7 ++
+ vein-garden--a93e6c--p10/tests/browser.py          |  89 +++++++++++++++++++--
+ vein-garden--a93e6c--p10/tests/comparison.cjs      |  27 +++++++
+ 23 files changed, 518 insertions(+), 33 deletions(-)
+{
+  "experiment": "V0 edge colony, same initial field",
+  "seed": 1847,
+  "at": 47,
+  "readAt": 91,
+  "point": {
+    "x": 688,
+    "y": 292
+  },
+  "controlNodes": 0,
+  "treatedNodes": 53,
+  "controlTotal": 1175,
+  "treatedTotal": 1245,
+  "identicalReplay": true,
+  "tieOwner": 0
+}
+3 seeds: nearest-owner oracle, parent ordering, saved replay, invalid inputs passed
+{
+  "seed": 1847,
+  "quantization": 0.1,
+  "event": {
+    "at": 37,
+    "tool": "add",
+    "x": 680,
+    "y": 292
+  },
+  "samples": [
+    {
+      "frame": 36,
+      "currentNodes": 599,
+      "controlNodes": 599,
+      "addedEdges": 0,
+      "absentEdges": 0
+    },
+    {
+      "frame": 37,
+      "currentNodes": 625,
+      "controlNodes": 625,
+      "addedEdges": 0,
+      "absentEdges": 0
+    },
+    {
+      "frame": 38,
+      "currentNodes": 653,
+      "controlNodes": 653,
+      "addedEdges": 1,
+      "absentEdges": 1
+    },
+    {
+      "frame": 51,
+      "currentNodes": 1005,
+      "controlNodes": 998,
+      "addedEdges": 50,
+      "absentEdges": 43
+    },
+    {
+      "frame": 75,
+      "currentNodes": 1249,
+      "controlNodes": 1175,
+      "addedEdges": 119,
+      "absentEdges": 45
+    }
+  ],
+  "eraseOnly": {
+    "addedEdges": 518,
+    "absentEdges": 590
+  }
+}
+071cf6250d8c0376e52be82c6459eabd00a1324564863a78d7938d794e0b8191  /tmp/a93e6c-vb-final-p10-dY6xrG/evidence/v3/desktop.png
+9f5742db73a29babbbc0d72dfb6bb0187107048782e13f28ab0dccd18f73ff5d  /tmp/a93e6c-vb-final-p10-dY6xrG/evidence/v3/mobile.png
+{
+  "browser": "156.0.8078.79",
+  "desktop": [
+    1280,
+    900
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "touchEdit": true,
+  "keyboardEdit": true,
+  "svgPaths": 22,
+  "recipe": {
+    "format": "vein-garden/1",
+    "seed": 1847,
+    "form": "lobata",
+    "density": 1301,
+    "reach": 39,
+    "frame": 96,
+    "field": true,
+    "view": "specimen",
+    "events": [
+      {
+        "at": 55,
+        "tool": "add",
+        "x": 720,
+        "y": 282
+      }
+    ]
+  },
+  "savedAndReplayedGeometrySHA256": "480121c4301f4185b7f13308b794dcc8dd0fb56b8aaceff8140b253fe49268b2",
+  "pairedPrintSHA256": "c832ebf665a8e5fee79e21c8334245a3e88ff9c2558c086293c5daf186937017",
+  "loupeEvent": {
+    "at": 75,
+    "tool": "add",
+    "x": 680,
+    "y": 292
+  },
+  "malformedFormOriginalIntact": true,
+  "mobilePlateAtArchive": {
+    "x": 16,
+    "y": 0,
+    "width": 358,
+    "height": 250.59375
+  },
+  "320pxNoOverflow": true,
+  "browserErrors": []
+}
+browser 156.0.8078.79
+opening paired 75,37,38 [(119, 45), (0, 0), (1, 1)]
+add 第 35 帧 · 投放 79 个养分点
+erase 第 52 帧 · 吸去 67 个养分点
+download {'format': 'vein-garden/1', 'seed': 71, 'form': 'undula', 'density': 1300, 'reach': 38, 'frame': 87, 'field': False, 'view': 'difference', 'events': [{'at': 35, 'tool': 'add', 'x': 639, 'y': 354}, {'at': 52, 'tool': 'erase', 'x': 619, 'y': 348}]} geometry 5c74626e08751390769a6f08610ef79f360e5799ac75a1aa4e1ee1e9c0d9a73a
+reopened SVG 130740 bytes 26 paths
+reload+replay same geometry 5c74626e08751390769a6f08610ef79f360e5799ac75a1aa4e1ee1e9c0d9a73a
+desktop screenshots (1280, 987) shipped vs (1280, 987) rerendered, changed pixels 0/1263360
+mobile screenshots (390, 1138) shipped vs (390, 1138) rerendered, changed pixels 0/443820
+mobile-controls screenshots (390, 844) shipped vs (390, 844) rerendered, changed pixels 15752/329160
+after undo nodes 1,354 geometry f0780c0b6ec366d4d43043f1ff6502bf1fe74c9c58fc812b2dfb4c6f7251576e
+rejected and preserved {'form': ['undula']} 无法打开档案。档案格式或生长参数无效
+rejected and preserved {'form': [['undula']]} 无法打开档案。档案格式或生长参数无效
+rejected and preserved {'form': {}} 无法打开档案。档案格式或生长参数无效
+rejected and preserved {'view': ['difference']} 无法打开档案。印版视图无效
+independent saved paired counts 108 94 view difference
+sample reopen 091 / 096 1,245 1
+mobile pinned after scroll {'x': 16, 'y': 0, 'width': 358, 'height': 250.59375} {'x': 16, 'y': 779.96875, 'width': 358, 'height': 25}
+mobile {'page': 390, 'width': 390}
+mobile-controls differing bbox (16, 528, 374, 572)
+independent geometry oracle custom recipe 108 94

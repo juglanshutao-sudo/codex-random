@@ -1,0 +1,235 @@
+{
+  "format": "lacuna-type/session-v1",
+  "model_sha256": "5642ab5e4aaa52452c1b4e94dd4c77e44d3b1c50f0905cb60454d8a0a1b22b3c",
+  "manuscript": "十二月初三　汐湾值守札\n一、灯亮之前，见[[1]]旗缓行。\n二、雾稀了也敲[[2]]一下。\n三、山[[1]]落在刚刷好的木桩上。\n四、货单末尾还有[[2]]，纸面已经起毛。\n",
+  "manuscript_sha256": "770b7bfd3a9565447320f1f6549e9e060f4255777f0ee1366d710d91da378a0d",
+  "gaps": [
+    {
+      "id": 1,
+      "start": 20,
+      "end": 25,
+      "length": 1,
+      "left": "一、灯亮之前，见",
+      "right": "旗缓行。",
+      "candidates": [
+        {
+          "text": "青",
+          "delta_log": 0.0,
+          "source": [
+            "alphabet"
+          ],
+          "left_log": -1.52754,
+          "right_log": -0.25908
+        },
+        {
+          "text": "红",
+          "delta_log": -0.49959,
+          "source": [
+            "alphabet"
+          ],
+          "left_log": -0.76019,
+          "right_log": -2.0256
+        },
+        {
+          "text": "。",
+          "delta_log": -3.56258,
+          "source": [
+            "alphabet"
+          ],
+          "left_log": -3.86291,
+          "right_log": -5.04887
+        },
+        {
+          "text": "，",
+          "delta_log": -3.63761,
+          "source": [
+            "alphabet"
+          ],
+          "left_log": -3.93795,
+          "right_log": -5.1239
+        },
+        {
+          "text": "灯",
+          "delta_log": -4.68558,
+          "source": [
+            "alphabet"
+          ],
+          "left_log": -4.98592,
+          "right_log": -6.17187
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": 37,
+      "end": 42,
+      "length": 2,
+      "left": "二、雾稀了也敲",
+      "right": "一下。",
+      "candidates": [
+        {
+          "text": "木鱼",
+          "delta_log": 0.0,
+          "source": [
+            "left-beam",
+            "right-beam"
+          ],
+          "left_log": -1.1472,
+          "right_log": -0.91887
+        },
+        {
+          "text": "木桩",
+          "delta_log": -4.30444,
+          "source": [
+            "left-beam"
+          ],
+          "left_log": -3.15732,
+          "right_log": -7.51762
+        },
+        {
+          "text": "木闩",
+          "delta_log": -4.30444,
+          "source": [
+            "left-beam"
+          ],
+          "left_log": -3.15732,
+          "right_log": -7.51762
+        },
+        {
+          "text": "铃，",
+          "delta_log": -4.55975,
+          "source": [
+            "left-beam",
+            "right-beam"
+          ],
+          "left_log": -6.27698,
+          "right_log": -4.90859
+        },
+        {
+          "text": "苔，",
+          "delta_log": -4.61365,
+          "source": [
+            "right-beam"
+          ],
+          "left_log": -7.96049,
+          "right_log": -3.33288
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "start": 49,
+      "end": 54,
+      "length": 1,
+      "left": "三、山",
+      "right": "落在刚刷好的木桩上。",
+      "candidates": [
+        {
+          "text": "。",
+          "delta_log": 0.0,
+          "source": [
+            "alphabet"
+          ],
+          "left_log": -2.72793,
+          "right_log": -3.3033
+        },
+        {
+          "text": "，",
+          "delta_log": -0.07504,
+          "source": [
+            "alphabet"
+          ],
+          "left_log": -2.80297,
+          "right_log": -3.37833
+        },
+        {
+          "text": "影",
+          "delta_log": -0.16387,
+          "source": [
+            "alphabet"
+          ],
+          "left_log": -5.53733,
+          "right_log": -0.82163
+        },
+        {
+          "text": "灯",
+          "delta_log": -1.123,
+          "source": [
+            "alphabet"
+          ],
+          "left_log": -3.85094,
+          "right_log": -4.4263
+        },
+        {
+          "text": "潮",
+          "delta_log": -1.37432,
+          "source": [
+            "alphabet"
+          ],
+          "left_log": -4.10225,
+          "right_log": -4.67761
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "start": 73,
+      "end": 78,
+      "length": 2,
+      "left": "四、货单末尾还有",
+      "right": "，纸面已经起毛。",
+      "candidates": [
+        {
+          "text": "铜铃",
+          "delta_log": 0.0,
+          "source": [
+            "left-beam",
+            "right-beam"
+          ],
+          "left_log": -5.07803,
+          "right_log": -2.76365
+        },
+        {
+          "text": "水位",
+          "delta_log": -0.40068,
+          "source": [
+            "left-beam",
+            "right-beam"
+          ],
+          "left_log": -5.38451,
+          "right_log": -3.25853
+        },
+        {
+          "text": "灯芯",
+          "delta_log": -0.48885,
+          "source": [
+            "left-beam",
+            "right-beam"
+          ],
+          "left_log": -5.51961,
+          "right_log": -3.29977
+        },
+        {
+          "text": "潮表",
+          "delta_log": -0.5115,
+          "source": [
+            "left-beam",
+            "right-beam"
+          ],
+          "left_log": -5.56329,
+          "right_log": -3.3014
+        },
+        {
+          "text": "船名",
+          "delta_log": -0.52179,
+          "source": [
+            "left-beam",
+            "right-beam"
+          ],
+          "left_log": -5.58333,
+          "right_log": -3.30194
+        }
+      ]
+    }
+  ]
+}

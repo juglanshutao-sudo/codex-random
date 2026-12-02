@@ -1,0 +1,31 @@
+SPAN MICROMETER   |   GB-30 / drawing revision C   |   SIMULATED
+Instrument: Demo bench / disc micrometer 0–25 mm   range (mm): 0.000000 … 25.000000
+Drawing: z=30  m=1.0 mm  α=20.0°  x=0.25  reference thinning=0.1 mm
+Base radius 14.095389 mm  |  base pitch 2.952131 mm
+Unmodified active radius (mm): 14.350000 … 15.950000
+Recommended k: 4 | reference-circle target k: 4 | available integer interval: [3, 5]
+  k     nominal mm    contact r mm   nominal contact
+  3       7.877536      14.635364   inside-active-flank
+  4      10.829667      15.099683   inside-active-flank
+  5      13.781798      15.689630   inside-active-flank
+Use parallel faces on unmodified flanks. Verify access, alignment and gauge setup at the bench.
+
+SPAN READINGS   |   drawing residual limits (mm): -0.015000 … 0.012000
+position           k     W mm       ± mm      nominal     Δ mm       contact / decision
+0 deg              4   10.83000   0.00300    10.82967   +0.00033   inside-active-flank / within-limits
+90 deg             4   10.83200   0.00300    10.82967   +0.00233   inside-active-flank / within-limits
+180 deg            4   10.82800   0.00300    10.82967   -0.00167   inside-active-flank / within-limits
+270 deg            4   10.83100   0.00300    10.82967   +0.00133   inside-active-flank / within-limits
+0 deg              3    7.87800   0.00300     7.87754   +0.00046   inside-active-flank / within-limits
+180 deg            3    7.87700   0.00300     7.87754   -0.00054   inside-active-flank / within-limits
+Usable: 6/6 | mean residual 0.000377 mm | peak-to-peak residual 0.004000 mm
+
+SAME-POSITION SPAN DIFFERENCES   |   expected base pitch (mm): 2.952131
+0 deg  k=3→4  pitch (mm): 2.946000 … 2.958000  compatible  [rows [5] / [1]]
+180 deg  k=3→4  pitch (mm): 2.945000 … 2.957000  compatible  [rows [6] / [3]]
+
+COMMON OFFSET / INVERSE   |  conditional
+Compatible offset (mm): 0.076374 … 0.078374
+Mean-fit family: x = 0.113177 + 1.373739 × thinning_mm
+External thinning assumption (mm): 0.100000 … 0.100000  |  conditional x: 0.249025 … 0.251949
+Local wear, reference tooth thinning and rack shift can share a span signature.

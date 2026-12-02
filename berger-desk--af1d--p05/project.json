@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-af1d1e5384",
+  "project_id": "20261201-af1d1e5384-P05",
+  "title": "Berger Desk",
+  "category": "C",
+  "core_mechanism": "按 Berger 表重建轮次、执白执黑与轮空，逐行核对对手及成绩，再生成积分、交叉表和逐轮排名。",
+  "purpose": "让国际象棋循环赛裁判从抽签名单编排赛程并复核成绩单。",
+  "inputs_outputs": "seeded roster and rounds CSV → discrepancy witnesses and standings",
+  "owner_task": "/root/p05",
+  "project_path": "berger-desk--af1d--p05",
+  "status": "已通过独立复验",
+  "version": "V3",
+  "research": false,
+  "evidence_commit": "6f4bc897c7a36286d7faf09d55aa5dda948ceedd",
+  "demo": "evidence/final.txt",
+  "run": "python3 berger.py audit data/roster.csv data/final.csv --require-final --timeline",
+  "review": "../_lab/batches/20261201-af1d1e5384/reviews/P05-final.md",
+  "summary": "适用于单循环与双循环。俱乐部五人赛样例展示如何从 CSV 找出颜色抄反、重复出场或漏录对局，并查看已完赛的名次。",
+  "keywords": [
+    "国际象棋",
+    "循环赛",
+    "Berger",
+    "排轮",
+    "裁判",
+    "轮空",
+    "交叉表",
+    "积分"
+  ],
+  "reviewers": [
+    "/root",
+    "/root/p11"
+  ],
+  "demand_source": "https://chess.stackexchange.com/questions/24559/how-do-i-determine-the-bye-player-in-a-given-round-of-a-round-robin-tournament"
+}

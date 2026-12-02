@@ -49,6 +49,26 @@
     return arr.flatMap((n,i)=>n ? [n+' '+names[i].toLowerCase()] : []).join(', ');
   }
 
+  function renderAnalysis(s, step, archived) {
+    const show=archived && step<moves.length;
+    $('analysis').hidden=!show;
+    if (!show) return;
+    const player=s.turn;
+    const options=analyst.branches(s);
+    const lead=s.scores[player]-s.scores[1-player];
+    const margin=action=>lead + (player===0 ? 1 : -1)*options[action];
+    const action=moves[step], chosen=margin(action);
+    const best=Math.max(...Object.keys(options).map(margin));
+    const label=player===0?'You':'Rival';
+    const moveLabel=action==='take'?'took the pot':'passed';
+    $('analysis-text').textContent=label+' '+moveLabel+'. '+(chosen===best?'This preserved the best final margin.':'The other move improves the guaranteed margin by '+(best-chosen)+' points.');
+    $('analysis-body').innerHTML=Object.keys(options).map(option=>'<tr><th>'+ (option==='take'?'Take':'Pass')+(action===option?' · played':'')+'</th><td>'+signed(option==='take'?G.claim(deal,s,player):0)+'</td><td>'+signed(margin(option))+'</td></tr>').join('');
+    $('analysis-foot').textContent='* '+(player===0?'Your':'Rival’s')+' score minus the opponent’s at settlement, assuming best play after this move.';
+  }
+  function enterReplay() {
+    clearTimeout(timer);cursor=0;render();
+    $('replay-actions').scrollIntoView({block:'center'});$('forward').focus();
+  }
   function render() {
     const step=cursor===null ? moves.length : cursor, s=states[step];
     const ended=s.lot===G.lotCount, archived=cursor!==null;
@@ -72,6 +92,8 @@
     $('moves').hidden=ended || archived;
     $('end-actions').hidden=!ended || archived;
     $('replay-actions').hidden=!archived;
+    $('finish-review').hidden=!ended || archived;
+    renderAnalysis(s,step,archived);
     if (!ended) {
       $('take-detail').textContent=pointText(G.claim(deal,s,0))+' for you';
       $('pass-detail').textContent=s.stock[0]?'Spend 1 brass reserve':'No brass remaining';
@@ -111,9 +133,7 @@
   }
   $('new').onclick=()=>reset((seed + 1 + Math.floor(Math.random()*999998) - 1)%999999+1);
   $('retry').onclick=()=>reset(seed);
-  $('review').onclick=()=>{
-    clearTimeout(timer);cursor=0;render();$('replay-actions').scrollIntoView({block:'center'});$('forward').focus();
-  };
+  $('review').onclick=$('finish-review').onclick=enterReplay;
   $('back').onclick=()=>{if (cursor>0) cursor--;render();};
   $('forward').onclick=()=>{if (cursor<moves.length) cursor++;render();};
   $('live').onclick=()=>{cursor=null;render();scheduleCpu();if (!latest().turn && latest().lot<G.lotCount) $('take').focus();};

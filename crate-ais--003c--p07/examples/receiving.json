@@ -1,0 +1,9 @@
+[
+  {"label":"GS1 §10.1 / SSCC", "source":"]C100006141411234567890", "require":"00"},
+  {"label":"GS1 §10.2 / case count", "source":"(02)06400001111196(37)36", "require":"02,37"},
+  {"label":"Zint §4.11.3 / item, batch, serial", "source":"(01)09520123456788(10)BCH4(21)07", "require":"01,10,21"},
+  {"label":"Local scanner replay / missing GS", "source":"]d2010952012345678810BCH42107", "require":"01,10,21"},
+  {"label":"Local scanner replay / restored GS", "source":"]d2010952012345678810BCH4\u001d2107", "require":"01,10,21"},
+  {"label":"Local receiving test / lot and best before", "source":"]C11528020010COLD-04", "require":"10,15"},
+  {"label":"Local receiving test / transposed SSCC", "source":"]C100006141411234567809", "require":"00"}
+]

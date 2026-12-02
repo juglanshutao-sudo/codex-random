@@ -1,0 +1,104 @@
+{
+  "steps": [
+    {
+      "scope": "choose",
+      "path": "body/then",
+      "line": 2,
+      "column": 13,
+      "word": "drop",
+      "transition": "ρ t1 -- ρ"
+    },
+    {
+      "scope": "choose",
+      "path": "body/else",
+      "line": 2,
+      "column": 23,
+      "word": "swap",
+      "transition": "ρ t1 t2 -- ρ t2 t1"
+    },
+    {
+      "scope": "choose",
+      "path": "body/else",
+      "line": 2,
+      "column": 28,
+      "word": "drop",
+      "transition": "ρ t1 t2 -- ρ t1"
+    },
+    {
+      "scope": "choose",
+      "path": "body",
+      "line": 2,
+      "column": 10,
+      "word": "if",
+      "transition": "ρ t1 t1 Bool -- ρ t1"
+    },
+    {
+      "scope": "entry",
+      "path": "body",
+      "line": 3,
+      "column": 1,
+      "word": "8",
+      "transition": "ρ -- ρ Int"
+    },
+    {
+      "scope": "entry",
+      "path": "body",
+      "line": 3,
+      "column": 3,
+      "word": "13",
+      "transition": "ρ Int -- ρ Int Int"
+    },
+    {
+      "scope": "entry",
+      "path": "body",
+      "line": 3,
+      "column": 6,
+      "word": "false",
+      "transition": "ρ Int Int -- ρ Int Int Bool"
+    },
+    {
+      "scope": "entry",
+      "path": "body",
+      "line": 3,
+      "column": 12,
+      "word": "choose",
+      "transition": "ρ Int Int Bool -- ρ Int"
+    },
+    {
+      "scope": "entry",
+      "path": "body",
+      "line": 4,
+      "column": 1,
+      "word": "true",
+      "transition": "ρ Int -- ρ Int Bool"
+    },
+    {
+      "scope": "entry",
+      "path": "body",
+      "line": 4,
+      "column": 6,
+      "word": "false",
+      "transition": "ρ Int Bool -- ρ Int Bool Bool"
+    },
+    {
+      "scope": "entry",
+      "path": "body",
+      "line": 4,
+      "column": 12,
+      "word": "true",
+      "transition": "ρ Int Bool Bool -- ρ Int Bool Bool Bool"
+    },
+    {
+      "scope": "entry",
+      "path": "body",
+      "line": 4,
+      "column": 17,
+      "word": "choose",
+      "transition": "ρ Int Bool Bool Bool -- ρ Int Bool"
+    }
+  ],
+  "contracts": {
+    "choose": "ρ t1 t1 Bool -- ρ t1"
+  },
+  "entry": "ρ -- ρ Int Bool"
+}

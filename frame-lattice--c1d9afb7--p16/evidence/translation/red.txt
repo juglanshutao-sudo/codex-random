@@ -1,0 +1,77 @@
+test_collinear_unchanged_by_translation_and_units (test_translation.Translation.test_collinear_unchanged_by_translation_and_units) ... 
+  test_collinear_unchanged_by_translation_and_units (test_translation.Translation.test_collinear_unchanged_by_translation_and_units) (offset=9007199254740992, units='m-N-Pa') ... FAIL
+  test_collinear_unchanged_by_translation_and_units (test_translation.Translation.test_collinear_unchanged_by_translation_and_units) (offset=9007199254740992, units='mm-N-MPa') ... FAIL
+test_out_of_range_span (test_translation.Translation.test_out_of_range_span) ... FAIL
+test_stable_v_preserves_displacements_and_moments (test_translation.Translation.test_stable_v_preserves_displacements_and_moments) ... 
+  test_stable_v_preserves_displacements_and_moments (test_translation.Translation.test_stable_v_preserves_displacements_and_moments) (offset=9007199254740992, units='m-N-Pa') ... FAIL
+  test_stable_v_preserves_displacements_and_moments (test_translation.Translation.test_stable_v_preserves_displacements_and_moments) (offset=10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, units='m-N-Pa') ... FAIL
+  test_stable_v_preserves_displacements_and_moments (test_translation.Translation.test_stable_v_preserves_displacements_and_moments) (offset=9007199254740992, units='mm-N-MPa') ... FAIL
+  test_stable_v_preserves_displacements_and_moments (test_translation.Translation.test_stable_v_preserves_displacements_and_moments) (offset=10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, units='mm-N-MPa') ... FAIL
+
+======================================================================
+FAIL: test_collinear_unchanged_by_translation_and_units (test_translation.Translation.test_collinear_unchanged_by_translation_and_units) (offset=9007199254740992, units='m-N-Pa')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/frame-lattice--c1d9afb7--p16/tests/test_translation.py", line 25, in test_collinear_unchanged_by_translation_and_units
+    self.assertEqual(code,2,error)
+AssertionError: 0 != 2 : {'input_units': 'm-N-Pa', 'free_dofs': 2, 'condition_Kff': 3.574329190217506, 'warning': None, 'cases': {'down': {'displacement_m': {'a': [0.0, 0.0], 'b': [0.025, -0.05], 'c': [0.0, 0.0]}, 'reaction_N': {'a': [0.0, 1.0], 'b': [0.0, 0.0], 'c': [0.0, 0.0]}, 'axial_N': {'ab': -1.0, 'bc': 0.0}, 'extension_m': {'ab': -0.05, 'bc': 0.0}, 'strain_energy_J': 0.025, 'force_residual_N': [0.0, 0.0], 'moment_residual_Nm': 0.0, 'free_residual_max_N': 0.0}}}
+
+======================================================================
+FAIL: test_collinear_unchanged_by_translation_and_units (test_translation.Translation.test_collinear_unchanged_by_translation_and_units) (offset=9007199254740992, units='mm-N-MPa')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/frame-lattice--c1d9afb7--p16/tests/test_translation.py", line 25, in test_collinear_unchanged_by_translation_and_units
+    self.assertEqual(code,2,error)
+AssertionError: 0 != 2 : {'input_units': 'mm-N-MPa', 'free_dofs': 2, 'condition_Kff': 3.574329190217506, 'warning': None, 'cases': {'down': {'displacement_m': {'a': [0.0, 0.0], 'b': [0.025, -0.05], 'c': [0.0, 0.0]}, 'reaction_N': {'a': [0.0, 0.0], 'b': [0.0, 0.0], 'c': [0.0, 1.0]}, 'axial_N': {'ab': 0.0, 'bc': 1.0}, 'extension_m': {'ab': 0.0, 'bc': 0.05}, 'strain_energy_J': 0.025, 'force_residual_N': [0.0, 0.0], 'moment_residual_Nm': 0.0, 'free_residual_max_N': 0.0}}}
+
+======================================================================
+FAIL: test_out_of_range_span (test_translation.Translation.test_out_of_range_span)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/frame-lattice--c1d9afb7--p16/tests/test_translation.py", line 47, in test_out_of_range_span
+    self.assertEqual(json.loads(out)["kind"],"coordinate_range")
+AssertionError: 'error' != 'coordinate_range'
+- error
++ coordinate_range
+
+
+======================================================================
+FAIL: test_stable_v_preserves_displacements_and_moments (test_translation.Translation.test_stable_v_preserves_displacements_and_moments) (offset=9007199254740992, units='m-N-Pa')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/frame-lattice--c1d9afb7--p16/tests/test_translation.py", line 40, in test_stable_v_preserves_displacements_and_moments
+    self.assertEqual(case,base)
+AssertionError: {'dis[33 chars]b': [-0.025, -0.05], 'c': [0.0, 0.0]}, 'reacti[244 chars] 0.0} != {'dis[33 chars]b': [1.839477736234474e-18, -0.070710678118654[439 chars]e-16}
+Diff is 1034 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_stable_v_preserves_displacements_and_moments (test_translation.Translation.test_stable_v_preserves_displacements_and_moments) (offset=10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, units='m-N-Pa')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/frame-lattice--c1d9afb7--p16/tests/test_translation.py", line 38, in test_stable_v_preserves_displacements_and_moments
+    self.assertEqual(code,0,out)
+AssertionError: 2 != 0 : {"kind": "ill_conditioned", "message": "exact coordinate rank exceeds the resolved numerical rank; displacement unavailable", "rank": 2, "nullity": 0, "components": [{"nodes": ["a", "b", "c"], "members": ["ab", "bc"], "fixed_dofs": ["a.x", "a.y", "c.x", "c.y"], "free_dofs": 2, "numerical_rank": 1, "rank_method": "exact_rational", "rank": 2, "nullity": 0, "modes": []}]}
+
+
+======================================================================
+FAIL: test_stable_v_preserves_displacements_and_moments (test_translation.Translation.test_stable_v_preserves_displacements_and_moments) (offset=9007199254740992, units='mm-N-MPa')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/frame-lattice--c1d9afb7--p16/tests/test_translation.py", line 40, in test_stable_v_preserves_displacements_and_moments
+    self.assertEqual(case,base)
+AssertionError: {'dis[33 chars]b': [0.025, -0.05], 'c': [0.0, 0.0]}, 'reactio[243 chars] 0.0} != {'dis[33 chars]b': [1.839477736234474e-18, -0.070710678118654[439 chars]e-16}
+Diff is 1020 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_stable_v_preserves_displacements_and_moments (test_translation.Translation.test_stable_v_preserves_displacements_and_moments) (offset=10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, units='mm-N-MPa')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/frame-lattice--c1d9afb7--p16/tests/test_translation.py", line 38, in test_stable_v_preserves_displacements_and_moments
+    self.assertEqual(code,0,out)
+AssertionError: 2 != 0 : {"kind": "ill_conditioned", "message": "exact coordinate rank exceeds the resolved numerical rank; displacement unavailable", "rank": 2, "nullity": 0, "components": [{"nodes": ["a", "b", "c"], "members": ["ab", "bc"], "fixed_dofs": ["a.x", "a.y", "c.x", "c.y"], "free_dofs": 2, "numerical_rank": 1, "rank_method": "exact_rational", "rank": 2, "nullity": 0, "modes": []}]}
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.446s
+
+FAILED (failures=7)

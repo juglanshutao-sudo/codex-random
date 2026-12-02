@@ -77,3 +77,5 @@ cmp evidence/exploratory/sensitivity.csv replay/risk/sensitivity.csv
 - [V1 复验](evidence/v1.txt) 记录正式数据、样例和代码摘要。负责人为批次 228c491e5f 的 P04，项目目录为 `ramp-relaxation--228c491e5f--p04`。
 
 重绘图时可另装 Matplotlib 3.10.8，再运行 `python risk.py --out replay/risk --plot`。三个独立评审分别从原始曲线复算、核查文献并测试数据导入，记录了预设条件下的复现和高噪声、延迟采样的反例。[方法审查](reviews/methods.md) · [文献审查](reviews/literature.md) · [复现审查](reviews/reproduce.md) · [阶段记录](STAGES.md)
+
+[本批来源与使用条件](../_lab/batches/20261201-228c491e5f/sources.md) · [独立审查](reviews/README.md)

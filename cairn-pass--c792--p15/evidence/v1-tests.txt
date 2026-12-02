@@ -1,0 +1,14 @@
+test_corrupt_journal_rejected (test_cairn.Persistence.test_corrupt_journal_rejected) ... ok
+test_entrypoint_save_resume_and_replay (test_cairn.Persistence.test_entrypoint_save_resume_and_replay) ... ok
+test_rewind_ai_and_fork (test_cairn.Persistence.test_rewind_ai_and_fork) ... ok
+test_differential_complete_games (test_cairn.Rules.test_differential_complete_games) ... ok
+test_empty_opposite_and_own_restart (test_cairn.Rules.test_empty_opposite_and_own_restart) ... ok
+test_published_bonus_and_capture (test_cairn.Rules.test_published_bonus_and_capture) ... ok
+test_terminal_suppresses_bonus_and_draw (test_cairn.Rules.test_terminal_suppresses_bonus_and_draw) ... ok
+test_alpha_beta_matches_exhaustive_search (test_cairn.Search.test_alpha_beta_matches_exhaustive_search) ... ok
+test_bonus_chain_solver_both_seats (test_cairn.Search.test_bonus_chain_solver_both_seats) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.316s
+
+OK

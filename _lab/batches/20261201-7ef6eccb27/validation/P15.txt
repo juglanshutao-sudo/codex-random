@@ -1,0 +1,41 @@
+test_blank_degenerate_invalid_svg_and_unknown_values_fail (test_umbra.InputTests.test_blank_degenerate_invalid_svg_and_unknown_values_fail) ... ok
+test_concave_polygon_accepts_collinear_and_explicit_closing_vertex (test_umbra.InputTests.test_concave_polygon_accepts_collinear_and_explicit_closing_vertex) ... ok
+test_duplicate_json_keys_fail_in_loader (test_umbra.InputTests.test_duplicate_json_keys_fail_in_loader) ... ok
+test_nonfinite_and_boolean_coordinates_fail_at_the_field (test_umbra.InputTests.test_nonfinite_and_boolean_coordinates_fail_at_the_field) ... ok
+test_oversized_json_integer_uses_author_facing_error (test_umbra.InputTests.test_oversized_json_integer_uses_author_facing_error) ... ok
+test_seam_and_order_constraints_identify_track (test_umbra.InputTests.test_seam_and_order_constraints_identify_track) ... ok
+test_self_intersections_and_retraces_report_a_polygon_edge (test_umbra.InputTests.test_self_intersections_and_retraces_report_a_polygon_edge) ... ok
+test_cli_invalid_score_leaves_existing_output_intact (test_umbra.OutputTests.test_cli_invalid_score_leaves_existing_output_intact) ... ok
+test_cli_writes_identical_bytes_for_same_score (test_umbra.OutputTests.test_cli_writes_identical_bytes_for_same_score) ... ok
+test_excessive_adaptive_budget_preserves_existing_pair (test_umbra.OutputTests.test_excessive_adaptive_budget_preserves_existing_pair) ... ok
+test_exports_are_self_contained_and_animate_both_occluders (test_umbra.OutputTests.test_exports_are_self_contained_and_animate_both_occluders) ... ok
+test_fast_depth_diagnostic_identifies_the_object_and_interval (test_umbra.OutputTests.test_fast_depth_diagnostic_identifies_the_object_and_interval) ... ok
+test_adaptive_export_bounds_moving_lamp_rotation_and_scale (test_umbra.ProjectionTests.test_adaptive_export_bounds_moving_lamp_rotation_and_scale) ... ok
+test_adaptive_export_controls_the_reviewers_depth_ramp (test_umbra.ProjectionTests.test_adaptive_export_controls_the_reviewers_depth_ramp) ... ok
+test_angles_use_shortest_arc (test_umbra.ProjectionTests.test_angles_use_shortest_arc) ... ok
+test_depth_by_itself_changes_projection (test_umbra.ProjectionTests.test_depth_by_itself_changes_projection) ... ok
+test_displaced_lamp_reverses_shadow_and_preserves_width (test_umbra.ProjectionTests.test_displaced_lamp_reverses_shadow_and_preserves_width) ... ok
+test_positive_but_unsafe_plane_gap_is_rejected (test_umbra.ProjectionTests.test_positive_but_unsafe_plane_gap_is_rejected) ... ok
+test_sampler_includes_still_and_authored_times (test_umbra.ProjectionTests.test_sampler_includes_still_and_authored_times) ... ok
+test_wrong_plane_between_unsynchronized_keys_is_rejected (test_umbra.ProjectionTests.test_wrong_plane_between_unsynchronized_keys_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.645s
+
+OK
+V0 rational calculations agree with the archive
+/tmp/umbra-verify-u_0d9peq/bellwether/loop.svg
+/tmp/umbra-verify-u_0d9peq/bellwether/contact.svg
+The Bellwether Crossing | 2 occluders | 204 samples | 6 contact frames
+Projection bound 0.004119 px (tolerance 0.5 px), 0 adaptive samples
+demo/loop.svg 69,760 bytes  sha256 3645503237179f1ec1d56ab396359490c9c92baf87fdb77f4595eb684146b1db
+demo/contact.svg 38,403 bytes  sha256 aec87e3f44cf527456a5103bfd9e879c351a2a53e5453f9d854274c13e4d0dbc
+/tmp/umbra-verify-u_0d9peq/minimal/loop.svg
+/tmp/umbra-verify-u_0d9peq/minimal/contact.svg
+Lamp sweep | 2 occluders | 73 samples | 4 contact frames
+Projection bound 0 px (tolerance 0.5 px), 0 adaptive samples
+/tmp/umbra-verify-u_0d9peq/depth-stress/loop.svg
+/tmp/umbra-verify-u_0d9peq/depth-stress/contact.svg
+Depth ramp stress test | 1 occluders | 29 samples | 2 contact frames
+Projection bound 0.4926 px (tolerance 0.5 px), 23 adaptive samples
+Base grid bound 42.32 px for 'square' at 0–0.24s

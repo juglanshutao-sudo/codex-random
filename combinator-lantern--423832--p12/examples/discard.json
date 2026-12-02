@@ -1,0 +1,26 @@
+{
+  "format": "lantern/1",
+  "initial": "..Ka...SII..SII",
+  "strategy": "applicative",
+  "steps": 64,
+  "nodes": 1023,
+  "moves": [
+    [
+      "R",
+      "S"
+    ],
+    [
+      "RL",
+      "I"
+    ],
+    [
+      "RR",
+      "I"
+    ]
+  ],
+  "final": "..Ka...SII..SII",
+  "stop": {
+    "kind": "cycle",
+    "back_to": 0
+  }
+}

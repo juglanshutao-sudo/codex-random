@@ -1,0 +1,19 @@
+$ python3 -B shelf.py rescan evidence/catalog-plan.json examples/rescan-incomplete.csv
+9 scanned | 9 expected | 8 matched
+Missing D-015 [QA76.3155 .B45] at target position 3.
+Unexpected LOAN-441 at rescan position 4 (line 5).
+Minimum relocations among matched books alone: 1.
+Reconcile the inventory and rescan to obtain a full move list.
+[exit 1]
+
+$ python3 -B shelf.py rescan evidence/catalog-plan.json examples/rescan-pending.csv
+9 scanned | 9 expected | 9 matched
+Minimum relocations remaining to reach the saved target: 1.
+1. Lift D-102 [QA 76.3155 .B45 2008] and place it immediately before D-088 [QA76.3155 .B45 M47].
+[exit 1]
+
+$ python3 -B shelf.py rescan evidence/catalog-plan.json examples/rescan-confirmed.csv
+9 scanned | 9 expected | 9 matched
+Verified. Every barcode is in its saved target position.
+[exit 0]
+

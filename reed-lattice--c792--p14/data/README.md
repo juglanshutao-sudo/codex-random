@@ -1,0 +1,7 @@
+# Data provenance
+
+Lewis Carroll's *Alice's Adventures in Wonderland* (1865) is public domain in the United States. The two included text files derive from NLTK's copy of the Project Gutenberg transcription. NLTK identifies this edition in the archive README. The SHA-256 of the unmodified archive member `gutenberg/carroll-alice.txt` is `5ce9042c0d8536b072b61d4c7c4e6d70c72d9dbb5f3d816261326d9280749266`. [NLTK Gutenberg archive](https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/gutenberg.zip) · [Project Gutenberg edition](https://www.gutenberg.org/ebooks/11)
+
+To reproduce both files, download the NLTK archive and run `python3 data/prepare.py /path/to/gutenberg.zip` from the project directory. The script checks the source digest, excludes the title and chapter headings, lowercases, extracts alphabetic words with internal apostrophes, and keeps nonempty physical lines. Hyphenation yields separate tokens. A physical line defines one evaluation example. Reconstruction includes no punctuation or capitalization beyond these rules. The CLI itself treats input literally.
+
+Chapters I–X supply all 2,069 training lines. Chapters XI–XII supply all 387 held-out lines. Common words and phrases can naturally occur in both passages. The test edition contains 4,029 gold tokens, including 328 absent from the training vocabulary. No feedback was applied to the book model. The separate workshop file is a small, project-authored vocabulary for a reproducible ambiguity correction, released with the code under MIT.

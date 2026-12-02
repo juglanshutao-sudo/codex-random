@@ -1,0 +1,36 @@
+{
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P01",
+  "slot": "P01",
+  "category": "F",
+  "owner": "/root/p01",
+  "purpose": "抽检方案研究者",
+  "main_user_action": "比较固定、单边和双边提前停止的有限批抽样计划",
+  "core_mechanism": "无放回超几何路径概率递推与穷举决策等价证书",
+  "inputs_outputs": "批量/次品/样本量/接收数 → 停止位置分布、平均节省及决策概率",
+  "project_path": "lot-curtail--6e2fc8--p01",
+  "claim_event_id": "20261201-atlas-6e2fc8-P01-1",
+  "claim_sequence": 815,
+  "title": "抽检停表",
+  "research": true,
+  "version": "V3",
+  "status": "完成",
+  "run": "python3 curtail.py --lot 40 --defects 6 --sample 15 --accept 2",
+  "demo": "preview.svg",
+  "demand_evidence": null,
+  "review": "REVIEW.md",
+  "verified_commit": "af17e8d3b890dcde0efc2c86eedc883d633fd102",
+  "reviewers": [
+    "/root/research_sources",
+    "/root/research_methods",
+    "/root/research_reproduce",
+    "/root/sources_final",
+    "/root/methods_final",
+    "/root/repro_final"
+  ],
+  "evidence": [
+    "results/certificate.json",
+    "results/v2-order.json",
+    "results/v3-shift.json"
+  ]
+}

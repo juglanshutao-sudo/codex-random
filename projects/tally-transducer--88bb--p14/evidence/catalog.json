@@ -1,0 +1,58 @@
+{
+  "status": "match",
+  "input": "catalogue",
+  "cost": "0.4",
+  "paths": "multiple",
+  "outputs": "multiple",
+  "best": {
+    "output": "catalog",
+    "cost": "0.4",
+    "final_state": "done",
+    "final_cost": "0.1",
+    "steps": [
+      {
+        "id": "catalogue",
+        "src": "scan",
+        "dst": "done",
+        "read": "catalogue",
+        "write": "catalog",
+        "span": [
+          0,
+          9
+        ],
+        "output_span": [
+          0,
+          7
+        ],
+        "cost": "0.3",
+        "running_cost": "0.3"
+      }
+    ]
+  },
+  "alternative": {
+    "output": "catalogue",
+    "cost": "0.4",
+    "final_state": "done",
+    "final_cost": "0.1",
+    "steps": [
+      {
+        "id": "preserve",
+        "src": "scan",
+        "dst": "done",
+        "read": "catalogue",
+        "write": "catalogue",
+        "span": [
+          0,
+          9
+        ],
+        "output_span": [
+          0,
+          9
+        ],
+        "cost": "0.3",
+        "running_cost": "0.3"
+      }
+    ]
+  },
+  "pump": null
+}

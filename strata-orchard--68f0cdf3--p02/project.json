@@ -1,0 +1,31 @@
+{
+  "batch_id": "20261201-68f0cdf3",
+  "slot": "P02",
+  "project_id": "20261201-68f0cdf3-P02",
+  "project_path": "strata-orchard--68f0cdf3--p02",
+  "title": "分层果园",
+  "category": "F",
+  "owner": "/root/p02",
+  "purpose": "研究抽样设计与多维交互",
+  "core_mechanism": "各维独立随机排列的拉丁超立方对照 IID，在解析期望上测方差",
+  "inputs_outputs": "样本量、维数、积分模型 → 逐种子估计与误差比",
+  "exploratory": true,
+  "version": "V3",
+  "status": "独立复验通过",
+  "release_ready": true,
+  "verified_commit": "ce284f184e0ed857e20cc6e1b82ff90dd087c2f9",
+  "code_commits": {
+    "V1": "f9142397d50566ee7708dea6f087d35ad68181d0",
+    "final": "ce284f184e0ed857e20cc6e1b82ff90dd087c2f9"
+  },
+  "demo": "evidence/variance-ratios.svg",
+  "run": "python3 study.py run output",
+  "verified_result": "在棋盘积分的三个有限样本条件下，分层与简单随机抽样的方差比分别为 2、11/9、4/3。",
+  "demand_evidence": null,
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root/audit_sources",
+    "/root/audit_method",
+    "/root/audit_replication"
+  ]
+}

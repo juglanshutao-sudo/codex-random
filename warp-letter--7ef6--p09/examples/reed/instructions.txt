@@ -1,0 +1,14 @@
+芦月回舟
+Four-shaft rising shed. Thread left to right; first pick at bottom.
+Letter order: 芦 月 回 舟
+Encoded shafts: 1 2 3 4
+Thread this unit 5 times: 1 2 3 4
+Treadle 1: lift 1 2
+Treadle 2: lift 2 3
+Treadle 3: lift 3 4
+Treadle 4: lift 4 1
+Cycle treadles: 1 2 3 4 1 4 3 2
+Parity bridges (1-based):
+No bridges required.
+Float ledger: see draft.json. Length null = unbounded across repeats.
+Warp line = end numbered from left; start = pick from bottom. Weft line = pick from bottom; start = end from left.

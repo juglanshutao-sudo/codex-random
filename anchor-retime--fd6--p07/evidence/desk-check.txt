@@ -1,0 +1,11 @@
+check  4 cues, 4 inline timestamps
+1 cues cross landmarks, 1 start during an earlier cue
+band       slope      marks   cue spans
+before     1              0           0
+1          5/4            4           2
+2          1              8           3
+after      1              0           0
+line 17 departure  [0, 3600] -> [1000, 5500] ms, inline []
+line 21 over-the-cut  [4000, 8600] -> [6000, 11100] ms, inline [[5200, 7500], [6000, 8500], [7400, 9900]]
+line 26 response  [8000, 10500] -> [10500, 13000] ms, inline [[9000, 11500]]
+line 32 (anonymous)  [10500, 12000] -> [13000, 14500] ms, inline []

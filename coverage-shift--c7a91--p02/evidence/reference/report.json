@@ -1,0 +1,214 @@
+{
+  "mode": "exploratory-normalized-score",
+  "config": {
+    "command": "reference",
+    "seed": 115621,
+    "n_cal": 256,
+    "n_target": 512,
+    "blocks": 400,
+    "bootstrap": 5000,
+    "bootstrap_seed": 91439,
+    "shifts": [
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ]
+  },
+  "expected_normalized_coverage": 0.9027237354085603,
+  "reference_design_sha256": "a9ff95bc80996a1e88afde625dfa9be3975d086a35620eacb27517e5fb0f9e6b",
+  "results": [
+    {
+      "shift": 0.0,
+      "blocks": 400,
+      "targets": 204800,
+      "median_ess": 256.0,
+      "plain": {
+        "coverage": 0.904443359375,
+        "finite": 1.0,
+        "conditional_law_coverage": 0.9037147560912148,
+        "median_finite_width": 4.629935864407802,
+        "quartiles": [
+          0.9998633959760358,
+          0.9919895277728934,
+          0.9319304020691277,
+          0.6945926993649928
+        ]
+      },
+      "weighted": {
+        "coverage": 0.904443359375,
+        "finite": 1.0,
+        "conditional_law_coverage": 0.9037147560912148,
+        "median_finite_width": 4.629935864407802,
+        "quartiles": [
+          0.9998633959760358,
+          0.9919895277728934,
+          0.9319304020691277,
+          0.6945926993649928
+        ]
+      },
+      "normalized": {
+        "coverage": 0.9045166015625,
+        "finite": 1.0,
+        "conditional_law_coverage": 0.9037919921033724,
+        "median_finite_width": 3.3349243459182736,
+        "quartiles": [
+          0.9029135686825518,
+          0.905105210714495,
+          0.9054392977506074,
+          0.9046125676886517
+        ]
+      },
+      "q4_gain_normalized_vs_weighted": {
+        "estimate": 0.21001986832365888,
+        "lower": 0.20479964407818058,
+        "upper": 0.21510316305528188,
+        "usable_draws": 5000
+      }
+    },
+    {
+      "shift": 0.5,
+      "blocks": 400,
+      "targets": 204800,
+      "median_ess": 200.05204613773043,
+      "plain": {
+        "coverage": 0.8307763671875,
+        "finite": 1.0,
+        "conditional_law_coverage": 0.8296745736531617,
+        "median_finite_width": 4.629935864407802,
+        "quartiles": [
+          0.9978338504771384,
+          0.9542426196197956,
+          0.8201661572223529,
+          0.5514823327749425
+        ]
+      },
+      "weighted": {
+        "coverage": 0.9071484375,
+        "finite": 1.0,
+        "conditional_law_coverage": 0.9062813407899294,
+        "median_finite_width": 6.465054623835311,
+        "quartiles": [
+          0.9998633959760358,
+          0.9911689428130434,
+          0.9321067481777568,
+          0.7060267248431961
+        ]
+      },
+      "normalized": {
+        "coverage": 0.9045166015625,
+        "finite": 1.0,
+        "conditional_law_coverage": 0.9037919921033725,
+        "median_finite_width": 4.615637496778204,
+        "quartiles": [
+          0.9029135686825518,
+          0.905105210714495,
+          0.9054392977506074,
+          0.9046125676886517
+        ]
+      },
+      "q4_gain_normalized_vs_weighted": {
+        "estimate": 0.1985858428454556,
+        "lower": 0.19172179437303688,
+        "upper": 0.20548392160115567,
+        "usable_draws": 5000
+      }
+    },
+    {
+      "shift": 1.0,
+      "blocks": 400,
+      "targets": 204800,
+      "median_ess": 101.68589535897111,
+      "plain": {
+        "coverage": 0.7327978515625,
+        "finite": 1.0,
+        "conditional_law_coverage": 0.7321724678352962,
+        "median_finite_width": 4.629935864407802,
+        "quartiles": [
+          0.9805827137365104,
+          0.8607154719340406,
+          0.6693706403323144,
+          0.42099419533289184
+        ]
+      },
+      "weighted": {
+        "coverage": 0.9163818359375,
+        "finite": 0.9976953125,
+        "conditional_law_coverage": 0.9160139650742483,
+        "median_finite_width": 8.969017305194631,
+        "quartiles": [
+          0.9997463068126379,
+          0.987573999179415,
+          0.9287169840896622,
+          0.7499318243796018
+        ]
+      },
+      "normalized": {
+        "coverage": 0.9045166015625,
+        "finite": 1.0,
+        "conditional_law_coverage": 0.9037919921033724,
+        "median_finite_width": 6.388183746278915,
+        "quartiles": [
+          0.9029135686825518,
+          0.905105210714495,
+          0.9054392977506074,
+          0.9046125676886517
+        ]
+      },
+      "q4_gain_normalized_vs_weighted": {
+        "estimate": 0.15468074330904982,
+        "lower": 0.14522384565801205,
+        "upper": 0.1644136916921104,
+        "usable_draws": 5000
+      }
+    },
+    {
+      "shift": 1.5,
+      "blocks": 400,
+      "targets": 204800,
+      "median_ess": 43.444871485703004,
+      "plain": {
+        "coverage": 0.62201171875,
+        "finite": 1.0,
+        "conditional_law_coverage": 0.6195239562240635,
+        "median_finite_width": 4.629935864407802,
+        "quartiles": [
+          0.9269753917608259,
+          0.7218607740851455,
+          0.5244533270632494,
+          0.31504928123417353
+        ]
+      },
+      "weighted": {
+        "coverage": 0.9388134765625,
+        "finite": 0.9304931640625,
+        "conditional_law_coverage": 0.9386479478526074,
+        "median_finite_width": 11.888051939746296,
+        "quartiles": [
+          0.9982046328278984,
+          0.9749721587245765,
+          0.9083979935731641,
+          0.8737192722739491
+        ]
+      },
+      "normalized": {
+        "coverage": 0.9045166015625,
+        "finite": 1.0,
+        "conditional_law_coverage": 0.9037919921033724,
+        "median_finite_width": 8.841442077006143,
+        "quartiles": [
+          0.9029135686825518,
+          0.905105210714495,
+          0.9054392977506074,
+          0.9046125676886517
+        ]
+      },
+      "q4_gain_normalized_vs_weighted": {
+        "estimate": 0.030893295414702558,
+        "lower": 0.022701478033133684,
+        "upper": 0.03918087040131874,
+        "usable_draws": 5000
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "n": 4,
+  "sold_out": 2,
+  "naive": 3,
+  "sample_quantile_bounds": {
+    "rank": 4,
+    "lower": 3,
+    "upper": null
+  },
+  "km": null,
+  "status": "unreached",
+  "final_cdf": "2/3",
+  "risk_table": [
+    {
+      "t": 1,
+      "risk": 3,
+      "exact": 1,
+      "censored": 1,
+      "cdf": "1/3"
+    },
+    {
+      "t": 2,
+      "risk": 2,
+      "exact": 1,
+      "censored": 0,
+      "cdf": "2/3"
+    },
+    {
+      "t": 3,
+      "risk": 0,
+      "exact": 0,
+      "censored": 1,
+      "cdf": "2/3"
+    }
+  ]
+}

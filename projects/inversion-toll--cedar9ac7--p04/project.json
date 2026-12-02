@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-cedar9ac7-P04",
+  "batch_id": "20261201-cedar9ac7",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "project_path": "projects/inversion-toll--cedar9ac7--p04",
+  "purpose": "在同时释放的加权批作业中核算估时误排增加的等待成本",
+  "main_user_action": "载入真值与预报，查询逐对损失、完工轨迹及单项校准的反事实效果",
+  "core_mechanism": "用确切交叉乘积逐对证明超额成本，按真值比率的前缀树汇总并直接定位有界证人",
+  "category": "F",
+  "title": "Inversion Toll · 错序损失账本",
+  "inputs_outputs": "预测与真值→按对损失账和排序实验",
+  "name": "Inversion Toll",
+  "keywords": [
+    "scheduling",
+    "Smith rule",
+    "prediction error",
+    "weighted regret",
+    "Fenwick tree"
+  ],
+  "version": "V3",
+  "status": "reviewed",
+  "research": true,
+  "demand_driven": false,
+  "result": "预注册 H1 在记录范围内支持，H2 部分支持，H3 有构造性反例",
+  "run": "python toll.py examples/press.csv --repairs",
+  "reproduce": "python -B study.py --out /tmp/inversion-toll-reproduction",
+  "evidence": [
+    "protocol.md",
+    "evidence/raw.csv",
+    "evidence/summary.json",
+    "evidence/single-swaps.csv",
+    "evidence/stages.md",
+    "evidence/benchmark.txt"
+  ],
+  "reviews": [
+    "reviews/p01.md",
+    "reviews/p03.md",
+    "reviews/p06.md",
+    "reviews/root.md"
+  ],
+  "verified_code_sha256": {
+    "toll.py": "f85ca8f08468941cc5ac2e7fb7fdf8f098720009b9c7c15dda2b1dd50f134295",
+    "study.py": "6960180fde0c5db146b1fe4d1da0ae98686c9a5d3d28985c3be480dc21b3774f"
+  },
+  "demo": "evidence/press.json",
+  "review": "reviews/p01.md",
+  "verified_tree_commit": "fcb615133561957b3422d6e15fa1cf173c2e04a5",
+  "quota": {
+    "research": true,
+    "documented_demand": false
+  },
+  "coordination_event": "9f11beb9d436e73e77a58911bd070b1983a6f748"
+}

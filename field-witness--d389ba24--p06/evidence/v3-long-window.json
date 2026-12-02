@@ -1,0 +1,66 @@
+{
+  "schema": "field-witness/2",
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "window_seconds": 5,
+  "policy": {
+    "min_motion_y": 1.0,
+    "min_decisive_frames": 6,
+    "min_decisive_fraction": 0.4,
+    "min_dominance": 0.9
+  },
+  "transition_run_frames": 6,
+  "sources": [
+    {
+      "source_name": "splice.mkv",
+      "sha256": "b9a29e7d858c40432297e33525d6d5c5158e2a48d06611a4d4a4999c1654d3a8",
+      "stream": {
+        "index": 0,
+        "codec_name": "ffv1",
+        "width": 320,
+        "height": 240,
+        "field_order": "progressive",
+        "avg_frame_rate": "25/1"
+      },
+      "order_changes": [
+        {
+          "from": "tff",
+          "to": "bff",
+          "last_old_us": 1960000,
+          "first_new_us": 2000000,
+          "last_old_frame": 49,
+          "first_new_frame": 50,
+          "unresolved_frames": 0,
+          "confirmed_at_us": 2200000
+        }
+      ],
+      "windows": [
+        {
+          "window_start_us": 0,
+          "window_end_us": 5000000,
+          "first_pts_us": 0,
+          "last_pts_us": 3960000,
+          "frames": 100,
+          "raw": {
+            "tff": 50,
+            "bff": 50,
+            "progressive": 0,
+            "undetermined": 0
+          },
+          "moving": {
+            "tff": 49,
+            "bff": 50,
+            "progressive": 0,
+            "undetermined": 0
+          },
+          "decisive": 99,
+          "dominance": 0.5051,
+          "observed": "divided",
+          "assessment": "review-evidence"
+        }
+      ],
+      "observed_orders": [],
+      "frames": 100,
+      "source_locator": "splice.mkv"
+    }
+  ]
+}

@@ -7,10 +7,30 @@
   "category": "B",
   "mechanism": "Two-ended domino placement burns the adjacent live rack tile in the direction determined by placement side.",
   "summary": "Three finite solitaire chapters with complete enumeration, point and sacrifice previews, and validated move-by-move replay.",
-  "status": "review_pending",
-  "version": "V1",
+  "status": "已完成",
+  "version": "V3",
   "entry": "index.html",
-  "evidence": ["evidence/probe.json", "evidence/browser.json", "evidence/desktop.png", "evidence/mobile.png", "evidence/completed.png", "METHODS.md"],
+  "evidence": [
+    "evidence/probe.json",
+    "evidence/browser.json",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/completed.png",
+    "METHODS.md",
+    "evidence/comparison.png"
+  ],
   "screenshot": "evidence/desktop.png",
-  "verify_argv": ["python3", "tools/verify.py"]
+  "verify_argv": [
+    "python3",
+    "tools/verify.py"
+  ],
+  "verified_commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "review": "reviews/README.md",
+  "reviews": [
+    "reviews/review_creative/report.md",
+    "reviews/review_creative/retest-715604eb.md"
+  ],
+  "demo": "evidence/comparison.png",
+  "run": "README.md",
+  "core_mechanism": "向牌链一端落子会烧掉环形牌架上的相邻牌，可比较每步的终局代价。"
 }

@@ -22,6 +22,7 @@
 ```bash
 python3 -m unittest -v
 python3 experiment.py reproduced
+python3 certify.py 24 > reproduced/continuous.json
 diff -qr evidence reproduced
 ```
 
@@ -53,4 +54,10 @@ print(interpolate(basis, map(runge, grid.nodes)), runge(x), fsum(map(abs, basis)
 | [environment.json](evidence/environment.json) | 解释器、架构、次数、扰动幅度及种子 |
 | [test_interpolate.py](test_interpolate.py) | 90 位 Decimal 普通拉格朗日乘积的独立参照、节点重现、相邻浮点数、三次多项式与输入校验 |
 
-实验数据、图表和实现均由本项目生成。研究参照包括 Berrut 与 Trefethen 的重心插值论文、SciPy 的权重说明和 Chebfun 的 Lebesgue 函数实验；未引入这些项目的源码或数据。图表使用可选的 Matplotlib，可执行 `python3 figure.py` 重绘。当前实现适用于所列两种布局和至多 24 次的一维插值，不提供自适应选点或连续区间误差证明。[研究协议与来源](PROTOCOL.md) · [迭代记录](ITERATIONS.md)
+实验数据、图表和实现均由本项目生成。研究参照包括 Berrut 与 Trefethen 的重心插值论文、SciPy 的权重说明和 Chebfun 的 Lebesgue 函数实验；未引入这些项目的源码或数据。图表使用可选的 Matplotlib，可执行 `python3 figure.py` 重绘。当前实现适用于所列两种布局和至多 24 次的一维插值，主实验不计算自适应节点或连续逼近误差上界。[研究协议与来源](PROTOCOL.md) · [迭代记录](ITERATIONS.md)
+
+## 两个网格点之间还会更坏吗
+
+运行 `python3 certify.py 24` 可对**精确等距节点**计算连续区间的 Lebesgue 常数界。对 24 次多项式，39 次二分后得到约 **137851.979064**，有理数上下界相距小于 0.000000057。8193 点扫描给出约 137851.8；两种方法使用的数据精度、结论与计算成本各自记录。这里的界针对插值算子的数据放大，不是某个函数的逼近误差。[精确上下界与达到下界的横坐标](evidence/continuous.json)
+
+每个相邻节点之间，拉格朗日基函数的符号固定，绝对值之和成为一个多项式。程序以有理数构造其 Bernstein 系数。系数最大值给出该区间上界，实际取样给出下界。每次平分上界最大的子区间，直到全局间隙不超过 10⁻⁶。二次情形可手算得到 5/4，测试还把多组区间中点逐项与直接乘积法比较。此项为预注册后的深化试验。

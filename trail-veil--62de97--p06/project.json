@@ -1,0 +1,43 @@
+{
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P06",
+  "slot": "P06",
+  "name": "trail-veil",
+  "category": "C",
+  "purpose": "出行者分享不经过隐私区域的轨迹片段",
+  "core_mechanism": "按保护圆裁剪轨迹边并切分输出段、清除元数据",
+  "inputs_outputs": "GPX 与保护圆→可分享 GPX 与统计",
+  "project_path": "trail-veil--62de97--p06",
+  "owner": "/root/p06",
+  "claim_sequence": 278,
+  "schema_version": "1.0",
+  "title": "轨迹分享裁剪器",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code_commit": "72503aaaa15725fb5d028e3f3ed0f031c7f9e81f",
+  "initial_review_commit": "fb0e566a3677277a3c4a1d38eaf9f8c2bb1221b7",
+  "initial_reviewers": [
+    "/root"
+  ],
+  "final_reviewer": "/root/close_util",
+  "development_assistants": [
+    "/root/finish_tools"
+  ],
+  "exploration": false,
+  "demand_evidence": [
+    "https://partners.strava.com/pb/resources/managing-the-visibility-of-your-data-on-strava"
+  ],
+  "references": [
+    "https://partners.strava.com/pb/resources/managing-the-visibility-of-your-data-on-strava",
+    "https://www.gpsbabel.org/htmldoc-development/filter_radius.html",
+    "https://github.com/tkrajina/gpxpy"
+  ],
+  "run": "python trailveil.py examples/fieldwalk.gpx shared.gpx --zones-file examples/demo-zones.json",
+  "demo": "evidence/shared.gpx",
+  "review": "reviews/README.md",
+  "evidence": [
+    "evidence/shared.gpx",
+    "reviews/P06-final.md"
+  ],
+  "finding": "6 点样例拆成 3 条轨迹；可复查两个圆外端点之间的整条边是否进入保护区。"
+}

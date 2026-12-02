@@ -1,0 +1,24 @@
+{
+  "config": {
+    "generator": "stockout-lens-v1",
+    "over": 1,
+    "regimes": [
+      "open",
+      "mixed",
+      "closed",
+      "informative"
+    ],
+    "seed_start": 0,
+    "seeds": 32,
+    "short": 4,
+    "test": 2048,
+    "train": [
+      32,
+      192
+    ]
+  },
+  "sha256": {
+    "summary.csv": "c7abae745eb2461a2a92a07d1497c720f9735ceb28b76edf0c09beee90124a37",
+    "trials.csv": "6188661258b632abf2cf7801e80d3aa1575ffbd3d238871eca253f83d7570c71"
+  }
+}

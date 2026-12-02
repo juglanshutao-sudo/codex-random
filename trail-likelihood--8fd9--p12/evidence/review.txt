@@ -1,0 +1,10 @@
+轨迹 train-000 · synthetic-walk-v1
+模型 1b2af4237c211d1b   坐标 ee37619b14ced519
+共 24 个点，6 个待核对。序号从 0 起。
+index  匹配边       最近边       备选边       差值/nat  残差/m  训练标签   复核依据
+    0  westLo       westUp       lower0         0.69    4.96  westLo     近似并列, 连续路径改判
+    1  lower0       lower0       westLo         0.76    4.00  westLo     近似并列, 标注有分歧
+    2  lower0       lower0       westLo         2.23    0.49  upper0     标注有分歧
+    7  lower0       upper0       westLo        38.38    8.15  lower0     连续路径改判
+   21  lower1       east         east           5.15    3.07  lower1     连续路径改判
+   22  lower1       lower1       east           5.85    1.39  east       标注有分歧

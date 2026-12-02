@@ -1,0 +1,94 @@
+[
+  {
+    "case": "requirement-0166-001",
+    "sha256": "73ae383f7994151357c829a66d2c50bc2a8a01d306452d6ea4a6af92b99e0bf8",
+    "expected": " ¡¢£$¥§‘“«←↑→↓",
+    "observed": " ¡¢£$¥§‘“«←↑→↓",
+    "private_payload_matches": null,
+    "diagnostics": [],
+    "exit": 0,
+    "pass": true
+  },
+  {
+    "case": "requirement-0166-002",
+    "sha256": "834de37484ef27ce959b153a08171c28f19bed7ed493bd950b8fa6347954534e",
+    "expected": "°±²³×µ¶·÷’”»¼½¾¿",
+    "observed": "°±²³×µ¶·÷’”»¼½¾¿",
+    "private_payload_matches": null,
+    "diagnostics": [],
+    "exit": 0,
+    "pass": true
+  },
+  {
+    "case": "requirement-0166-003",
+    "sha256": "0ed844d9ece35c2d781a771261d07de1150b493756e31d65e6ad1f5dc2e7ba46",
+    "expected": "ìúâãāăȧëåçḇőęžJ́",
+    "observed": "ìúâãāăȧëåçḇőęžJ́",
+    "private_payload_matches": null,
+    "diagnostics": [],
+    "exit": 0,
+    "pass": true
+  },
+  {
+    "case": "requirement-0166-004",
+    "sha256": "d9feebc08c63c602961a36005e63cef62bd01efae980f68dd96f902b70ad1298",
+    "expected": "―¹®©™♪¬¦⅛⅜⅝⅞",
+    "observed": "―¹®©™♪¬¦⅛⅜⅝⅞",
+    "private_payload_matches": null,
+    "diagnostics": [],
+    "exit": 0,
+    "pass": true
+  },
+  {
+    "case": "requirement-0166-005",
+    "sha256": "cae679ec13f94a18c40574b4dabc790824f0430a594424de83a576cabfa6972b",
+    "expected": "ΩÆĐạĦĲĿŁØŒọÞŦŊŉ",
+    "observed": "ΩÆĐạĦĲĿŁØŒọÞŦŊŉ",
+    "private_payload_matches": null,
+    "diagnostics": [],
+    "exit": 0,
+    "pass": true
+  },
+  {
+    "case": "requirement-0166-006",
+    "sha256": "25c8733f3aea8ab3848f34fbf85014819fe1c660af9a93ea8cf59a3a4bc0f7b2",
+    "expected": "ĸæđðħıĳŀłøœßþŧŋ­",
+    "observed": "ĸæđðħıĳŀłøœßþŧŋ­",
+    "private_payload_matches": null,
+    "diagnostics": [],
+    "exit": 0,
+    "pass": true
+  },
+  {
+    "case": "requirement-0208-001",
+    "sha256": "8e76ca469c5d6dfdcec1c5cbef9ed308393b3f23e37ce2076012aae707a905af",
+    "expected": "Block_FF",
+    "observed": "Block_FF",
+    "private_payload_matches": null,
+    "diagnostics": [],
+    "exit": 0,
+    "pass": true
+  },
+  {
+    "case": "requirement-0208-002",
+    "sha256": "5f4ab202faa0139bd639cbc6891c32c63544b182ac987d59699032395b3ed19f",
+    "expected": "Block_00Block_FF",
+    "observed": "Block_00Block_FF",
+    "private_payload_matches": true,
+    "diagnostics": [],
+    "exit": 0,
+    "pass": true
+  },
+  {
+    "case": "requirement-0208-003",
+    "sha256": "51e2d839dbfb6661c22cb0b72518ad4e5fabb0c183de2fc950fad3474c799b42",
+    "expected": "Block_00Block_FF",
+    "observed": "Block_00Block_FF",
+    "private_payload_matches": null,
+    "diagnostics": [
+      "reserved_extension"
+    ],
+    "exit": 2,
+    "pass": true
+  }
+]

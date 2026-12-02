@@ -31,21 +31,28 @@ def decode(received, mode):
     if mode not in ("hard", "soft"):
         raise ValueError("mode must be hard or soft")
 
-    scores = [0, math.inf, math.inf, math.inf]
+    if mode == "soft":
+        # Every binary64 value is exactly n / 2**k. Express one frame in
+        # common units before adding metrics, retaining even subnormal evidence.
+        ratios = [value.as_integer_ratio() for value in rx]
+        bits = max(den.bit_length() for _, den in ratios)
+        samples = [num << (bits - den.bit_length()) for num, den in ratios]
+    else:
+        samples = [1 if value >= 0 else -1 for value in rx]
+
+    scores = [0, None, None, None]
     survivors = []
-    for first, second in zip(rx[::2], rx[1::2]):
-        if mode == "hard":
-            # Relative cost of bit 1 versus 0 for each Hamming comparison.
-            first = 1 if first >= 0 else -1
-            second = 1 if second >= 0 else -1
+    for first, second in zip(samples[::2], samples[1::2]):
         # For soft observations the difference of squared distances is 4*y.
         # Removing path-independent constants and a positive factor preserves ML.
         costs = ((0, second), (first, first + second))
-        upcoming = [math.inf] * 4
+        upcoming = [None] * 4
         parents = [0] * 4
         for old, new, (a, b) in EDGES:
+            if scores[old] is None:
+                continue
             candidate = scores[old] + costs[a][b]
-            if candidate < upcoming[new]:
+            if upcoming[new] is None or candidate < upcoming[new]:
                 upcoming[new] = candidate
                 parents[new] = old
         survivors.append(parents)

@@ -1,0 +1,66 @@
+[
+  {
+    "version": "v1",
+    "trial": "wrong",
+    "recorded": 5,
+    "duration": "9.000",
+    "last_chapter_phrase": "We marked the bridge.",
+    "codes": [],
+    "report_sha256": "fe34b2f36ca0fee320028a111259d9091629ecf6124a8be6baf55b4de4fc2f93"
+  },
+  {
+    "version": "v2",
+    "trial": "wrong",
+    "recorded": 0,
+    "duration": null,
+    "last_chapter_phrase": "We marked the bridge.",
+    "codes": [
+      "invalid-audio",
+      "invalid-audio",
+      "invalid-audio"
+    ],
+    "report_sha256": "98f1e0b89c648695c94716e62e099a6b4c46cafc25a2613bbf66ee336e4339c0"
+  },
+  {
+    "version": "v1",
+    "trial": "block",
+    "recorded": 6,
+    "duration": "9.000",
+    "last_chapter_phrase": "RiverClosing",
+    "codes": [],
+    "report_sha256": "d8ab64a69e2217d169f062b0e1eb5884bcd2cb5cf1b9c55694f8a5f43adad586"
+  },
+  {
+    "version": "v2",
+    "trial": "block",
+    "recorded": 6,
+    "duration": "9.000",
+    "last_chapter_phrase": "River Closing",
+    "codes": [],
+    "report_sha256": "1d4e2bb343d888be55ba0c0abda25ff3b7c5deb29d052d2b94e74ba7e12c1f57"
+  },
+  {
+    "version": "v1",
+    "trial": "w3c",
+    "recorded": 5,
+    "duration": "36.266",
+    "last_chapter_phrase": "Chapter 2",
+    "codes": [
+      "repeated-text",
+      "unmapped-text"
+    ],
+    "report_sha256": "0afaea91576d5a90ad1a94dd787ef43781568c5da29e592784de5030fb45c4d0"
+  },
+  {
+    "version": "v2",
+    "trial": "w3c",
+    "recorded": 5,
+    "duration": "36.266",
+    "last_chapter_phrase": "Chapter 2",
+    "codes": [
+      "repeated-text",
+      "unmapped-text"
+    ],
+    "report_sha256": "49aef3cf932be7366b6114a4b3629159a9963a58f554b1770ce044a0b2b23464"
+  }
+]

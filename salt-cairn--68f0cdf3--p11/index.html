@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#eeece2"><title>盐场值班 · Salt Cairn</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="sheet">
+<header><div class="wordmark"><i class="mark" aria-hidden="true">≋</i> 潮汐盐务所 <span>SALTWORKS</span></div><nav aria-label="工具"><button id="help">值班手册</button><button id="archive">班次档案 <b aria-hidden="true">↗</b></button></nav></header>
+<section class="hero" aria-labelledby="title"><canvas id="coast" aria-hidden="true"></canvas><div class="hero-copy"><div class="kicker"><i></i> COASTAL SALTWORKS</div><h1 id="title">盐场值班</h1><div class="latin">Salt Cairn</div></div><div class="hero-caption" id="plate"></div></section>
+<section id="bar" aria-label="班次进度"></section>
+<main><div class="operations"><section class="dispatch"><div class="heading"><div><span class="rubric">DICE TRAY</span><h2>本潮盐骰</h2></div><div id="jobs"></div></div><div id="dice"></div><p id="guide"></p></section>
+<section class="basins"><div class="heading"><div><span class="rubric">EVAPORATION PANS</span><h2>蒸发池</h2></div><button class="small" id="drain">排空盐池</button></div><div id="pools"></div></section></div>
+<aside class="orders"><div class="heading"><div><span class="rubric">SHIPPING MANIFEST</span><h2>靠港船单</h2></div><span id="boat-tag"></span></div><div id="orders"></div><button id="forecast" class="small"></button></aside></main>
+<div class="bottom"><div class="ticker"><strong>值班记录</strong><span id="feedback" role="status" aria-live="polite"></span></div><div class="bottom-actions"><button id="undo" class="small">撤回一步</button><button class="primary" id="end">结束本潮 <span>→</span></button></div></div>
+<section id="summary" hidden></section><footer><span id="seedText"></span><span id="saveState"></span></footer>
+</div><dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialog-wrap"><div class="dialog-heading"><h2 id="dialogTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="dialogContent"></div></div></dialog>
+<script src="engine.js"></script><script src="art.js"></script><script src="app.js"></script></body></html>

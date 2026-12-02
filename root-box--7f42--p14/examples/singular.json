@@ -1,0 +1,39 @@
+{
+  "schema": "rootbox.system.v1",
+  "variables": [
+    "x",
+    "y"
+  ],
+  "equations": [
+    [
+      [
+        1,
+        2,
+        0
+      ]
+    ],
+    [
+      [
+        1,
+        0,
+        1
+      ]
+    ]
+  ],
+  "candidates": [
+    {
+      "label": "exact",
+      "point": [
+        0,
+        0
+      ]
+    },
+    {
+      "label": "offset",
+      "point": [
+        "0.001",
+        0
+      ]
+    }
+  ]
+}

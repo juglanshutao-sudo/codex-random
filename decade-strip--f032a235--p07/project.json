@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P07",
+  "slot": "P07",
+  "title": "十年条带 · Decade Strip",
+  "category": "C",
+  "path": "decade-strip--f032a235--p07",
+  "purpose": "树轮资料员把图森十年分行测量表转为可核对的逐年表并复原",
+  "core_mechanism": "识别系列编号与十年边界、末行精度终止码，保留年距、缺测与原行来源并重新编码",
+  "inputs_outputs": "Tucson RWL → 年度环宽、单位、来源及可复读 RWL",
+  "status": "已交付 · 独立终验通过",
+  "version": "V3",
+  "verified_code_versions": {
+    "V1": "91f82734311489a4b789759ee268c8ec5eec02ee",
+    "V2": "907bc0455cc5d148865d25765c250ae5674026a7",
+    "V3": "c16aa898a3554ab4c99e877b7297912625253283"
+  },
+  "owner": "/root/p07",
+  "review": "reviews/README.md",
+  "run": "python3 decade_strip.py unpack samples/TP_BELE.rwl ledger",
+  "demo": "artifacts/v3-bce.txt",
+  "research": false,
+  "delivery": {
+    "default_branch": "main",
+    "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+    "tree_at_checkpoint": "e00b29b3e02ffdc40a43666dd060b72040202ac3"
+  }
+}

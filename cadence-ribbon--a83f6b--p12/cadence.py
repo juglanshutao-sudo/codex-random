@@ -59,8 +59,8 @@ def synth(row):
     return row["gain"] * edge * signal
 
 
-def mix(rows, seconds, tail):
-    frames = round(RATE * (seconds + tail))
+def soundfield(rows, frames):
+    """Unmastered linear stereo mix including the original room response."""
     stereo = np.zeros((frames, 2))
     for row in rows:
         mono = synth(row)
@@ -74,9 +74,17 @@ def mix(rows, seconds, tail):
     for delay, amount in ((.031, .075), (.053, .047), (.079, .031)):
         offset = round(delay * RATE)
         reflected[offset:] += amount * stereo[:-offset, ::-1]
-    peak = np.max(np.abs(reflected))
-    gain = float(.84 / peak)
-    return np.rint(reflected * (32767 * gain)).astype("<i2"), gain
+    return reflected
+
+
+def quantize(field, gain):
+    return np.rint(field * (32767 * gain)).astype("<i2")
+
+
+def mix(rows, seconds, tail):
+    field = soundfield(rows, round(RATE * (seconds + tail)))
+    gain = float(.84 / np.max(np.abs(field)))
+    return quantize(field, gain), gain
 
 
 def render(slug, seed, seconds, out):
@@ -86,7 +94,7 @@ def render(slug, seed, seconds, out):
     out.parent.mkdir(parents=True, exist_ok=True)
     rows = events(slug, seed, seconds)
     pcm, gain = mix(rows, seconds, m.tail)
-    # Publish all three files together, on this filesystem.
+    # Publish all take files together, on this filesystem.
     with tempfile.TemporaryDirectory(prefix=".cadence-", dir=out.parent) as temp:
         album = Path(temp) / "take"
         album.mkdir()
@@ -97,11 +105,15 @@ def render(slug, seed, seconds, out):
             writer = csv.DictWriter(f, fieldnames=rows[0].keys())
             writer.writeheader()
             writer.writerows(rows)
-        info = dict(version=1, movement=slug, title=m.title, seed=seed, beats=m.beats,
+        info = dict(version=2, movement=slug, title=m.title, seed=seed, beats=m.beats,
                     clock_seconds=seconds, tail_seconds=m.tail, sample_rate=RATE, frames=len(pcm),
                     attacks=len(rows), master_gain=gain, parts=[asdict(p) for p in m.parts],
                     pcm_sha256=hashlib.sha256(pcm.tobytes()).hexdigest())
         (album / "score.json").write_text(json.dumps(info, indent=2, ensure_ascii=False) + "\n")
+        fingerprints = {name: hashlib.sha256((album / name).read_bytes()).hexdigest()
+                        for name in ("audio.wav", "beats.csv", "score.json")}
+        receipt = {"format": "cadence-take/1", "sha256": fingerprints}
+        (album / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
         album.rename(out)
     return info
 

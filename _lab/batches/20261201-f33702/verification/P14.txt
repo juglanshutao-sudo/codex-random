@@ -1,0 +1,20 @@
+P14 c7bbf345c8fc36df4e8dd87c8f26f99bb3d77b31
+
+$ python3 -B -m unittest discover -s tests -v
+test_committed_example_outputs_are_reproducible (test_cli.CLI.test_committed_example_outputs_are_reproducible) ... ok
+test_errors_and_no_partial_results (test_cli.CLI.test_errors_and_no_partial_results) ... ok
+test_first_acceptable_stage_and_inclusive_threshold (test_cli.CLI.test_first_acceptable_stage_and_inclusive_threshold) ... ok
+test_published_examples (test_cli.CLI.test_published_examples) ... ok
+test_saved_and_reopened (test_cli.CLI.test_saved_and_reopened) ... ok
+test_repeated_gears_change_exact_feasibility (test_core.Core.test_repeated_gears_change_exact_feasibility) ... ok
+test_reverse_direction_and_speed_ratio (test_core.Core.test_reverse_direction_and_speed_ratio) ... ok
+test_deep_workshop_stock_with_complete_counts (test_index.IndexedSearch.test_deep_workshop_stock_with_complete_counts) ... ok
+test_two_sided_tie_and_sub_ulp_distance (test_index.IndexedSearch.test_two_sided_tie_and_sub_ulp_distance) ... ok
+test_small_random_and_counterexamples (test_oracle.Oracle.test_small_random_and_counterexamples) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.653s
+
+OK
+
+exit 0

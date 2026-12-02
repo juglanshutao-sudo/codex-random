@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?OFX OFXHEADER="200" VERSION="201" SECURITY="NONE" OLDFILEUID="NONE" NEWFILEUID="NONE"?>
+<OFX>
+  <SIGNONMSGSRSV1>
+    <SONRS>
+      <STATUS>
+        <CODE>0</CODE>
+        <SEVERITY>INFO</SEVERITY>
+      </STATUS>
+      <DTSERVER>20260220160000</DTSERVER>
+      <LANGUAGE>ENG</LANGUAGE>
+    </SONRS>
+  </SIGNONMSGSRSV1>
+  <BANKMSGSRSV1>
+    <STMTTRNRS>
+      <TRNUID>1</TRNUID>
+      <STATUS>
+        <CODE>0</CODE>
+        <SEVERITY>INFO</SEVERITY>
+      </STATUS>
+      <STMTRS>
+        <CURDEF>USD</CURDEF>
+        <BANKACCTFROM>
+          <BANKID>000000001</BANKID>
+          <ACCTID>0001</ACCTID>
+          <ACCTTYPE>CHECKING</ACCTTYPE>
+        </BANKACCTFROM>
+        <BANKTRANLIST>
+          <DTSTART>20260201</DTSTART>
+          <DTEND>20260220</DTEND>
+          <STMTTRN>
+            <TRNTYPE>DEBIT</TRNTYPE>
+            <DTPOSTED>20260201120000.000[-5:EST]</DTPOSTED>
+            <TRNAMT>-3.75</TRNAMT>
+            <FITID>C-9</FITID>
+            <CORRECTFITID>C-8</CORRECTFITID>
+            <CORRECTACTION>REPLACE</CORRECTACTION>
+            <NAME>Coffee &amp; bagel</NAME>
+          </STMTTRN>
+          <STMTTRN>
+            <TRNTYPE>DEBIT</TRNTYPE>
+            <DTPOSTED>20260201120000.000[-5:EST]</DTPOSTED>
+            <TRNAMT>-3.95</TRNAMT>
+            <FITID>C-8</FITID>
+            <CORRECTFITID>C-7</CORRECTFITID>
+            <CORRECTACTION>REPLACE</CORRECTACTION>
+            <NAME>Coffee &amp; bagel</NAME>
+          </STMTTRN>
+        </BANKTRANLIST>
+        <LEDGERBAL>
+          <BALAMT>1046.35</BALAMT>
+          <DTASOF>20260220</DTASOF>
+        </LEDGERBAL>
+      </STMTRS>
+    </STMTTRNRS>
+  </BANKMSGSRSV1>
+</OFX>

@@ -1,0 +1,47 @@
+{
+  "case1": {
+    "source_sha256": "554ec01bf308f98b8cee642882398c305cbf1a406de88e0cde6a553ebdf0945c",
+    "rows": [
+      "Aya: Go",
+      "Bo: Go"
+    ],
+    "note": "earlier decisions establish different speakers; a full display hold is incompatible",
+    "intervals": [
+      {
+        "start_ms": 0,
+        "end_ms": 2000,
+        "line_ids": [
+          1
+        ]
+      },
+      {
+        "start_ms": 2000,
+        "end_ms": 3000,
+        "line_ids": [
+          2
+        ]
+      }
+    ],
+    "stderr": "3 snapshot(s), 2 recovered row(s), 2 review note(s), 0 unresolved",
+    "contradictory_hold": {
+      "exit": 2,
+      "stderr": "rollup: window 3: earlier decisions establish different speakers; set decision to repeat or null, or revise the earlier decision"
+    }
+  },
+  "case2": {
+    "source_sha256": "ed2e49d4b93499fd403885b4b39f829ac7b800f30c8618ee8ceb86f896db863e",
+    "original_windows": [
+      2
+    ],
+    "new_windows": [
+      2,
+      3
+    ],
+    "strict_exit": 2,
+    "strict_stderr": "rollup: unresolved review windows: [3]; fill decision with hold or repeat",
+    "final_rows": [
+      "Aya: Go",
+      "Bo: Go"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+test_bad_inputs (test_causal_post.BroadcastTests.test_bad_inputs) ... ok
+test_cli_checkpoint_failed_suffix_preserves_file (test_causal_post.BroadcastTests.test_cli_checkpoint_failed_suffix_preserves_file) ... ok
+test_every_restart_boundary (test_causal_post.BroadcastTests.test_every_restart_boundary) ... ok
+test_oracle_rejects_causal_reversal_and_duplicate (test_causal_post.BroadcastTests.test_oracle_rejects_causal_reversal_and_duplicate) ... ok
+test_received_but_held_messages_do_not_influence_new_post (test_causal_post.BroadcastTests.test_received_but_held_messages_do_not_influence_new_post) ... ok
+test_reunion_and_concurrency (test_causal_post.BroadcastTests.test_reunion_and_concurrency) ... ok
+test_self_retries_equal_bodies_and_sequence_range (test_causal_post.BroadcastTests.test_self_retries_equal_bodies_and_sequence_range) ... ok
+test_snapshot_rejects_inconsistent_states_and_histories (test_causal_post.BroadcastTests.test_snapshot_rejects_inconsistent_states_and_histories) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.015s
+
+OK

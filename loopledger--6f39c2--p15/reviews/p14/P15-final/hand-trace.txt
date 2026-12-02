@@ -1,0 +1,3 @@
+stacked.k by /root/p14: 4 births (lines 4,5,6,9), peak held 3. At rack=-3, b1 aligns f-2. First transfer puts all three prior loops on b1. Line 9 consumes all three; new loop goes back to f-2 on line 10, then drops from f-2. End no live loops. Membership of all three ancestors is essential; this challenge does not assert yarn ordering.
+skew.k: at -3, b1 aligns f-2; f4 is wrong. Error line 6 must retain b1's loop, and following drop cannot execute.
+carrierless.k: spec equivalence tuck + f0 is a-miss and knit - f0 drops; if deliberately outside documented grammar, rejecting is acceptable. 

@@ -1,0 +1,18 @@
+test_asymmetric_wedge_matches_by_label_and_survives_reopen (test_calibration.CalibrationTests.test_asymmetric_wedge_matches_by_label_and_survives_reopen) ... ok
+test_mismatch_and_equal_steps_rejected_before_export (test_calibration.CalibrationTests.test_mismatch_and_equal_steps_rejected_before_export) ... ok
+test_pairing_controls_required (test_calibration.CalibrationTests.test_pairing_controls_required) ... ok
+test_corrupt_session_and_malformed_csv_fail_cleanly (test_cli.CLITests.test_corrupt_session_and_malformed_csv_fail_cleanly) ... ok
+test_measurements_reopen_without_source_and_export_again (test_cli.CLITests.test_measurements_reopen_without_source_and_export_again) ... ok
+test_affine_known_answer_and_order (test_core.InverseTests.test_affine_known_answer_and_order) ... ok
+test_plateau_ambiguous_single_component (test_core.InverseTests.test_plateau_ambiguous_single_component) ... ok
+test_plateau_joins_vertices_and_preserves_disconnected_roots (test_core.InverseTests.test_plateau_joins_vertices_and_preserves_disconnected_roots) ... ok
+test_reject_duplicate_or_nonfinite_and_reversed_bounds (test_core.InverseTests.test_reject_duplicate_or_nonfinite_and_reversed_bounds) ... ok
+test_reversal_inside_gradient_span (test_core.InverseTests.test_reversal_inside_gradient_span) ... ok
+test_legacy_colliding_archive_validated_then_recomputed (test_precision.PrecisionTests.test_legacy_colliding_archive_validated_then_recomputed) ... ok
+test_reviewers_close_roots (test_precision.PrecisionTests.test_reviewers_close_roots) ... ok
+test_single_intersections_of_different_targets_and_boundaries_separated (test_precision.PrecisionTests.test_single_intersections_of_different_targets_and_boundaries_separated) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.095s
+
+OK

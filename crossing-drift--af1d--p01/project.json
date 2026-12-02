@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-af1d1e5384",
+  "project_id": "20261201-af1d1e5384-P01",
+  "title": "Crossing Drift",
+  "category": "F",
+  "core_mechanism": "在解析轨迹和速度 Verlet 轨迹上分别以线性、三次 Hermite 插值定位阈值穿越，并与精确时钟对照。",
+  "purpose": "估计振荡器向上穿越阈值的时间，并区分轨迹误差与事件定位误差。",
+  "inputs_outputs": "phase, solver, step → event-time errors and counterexamples",
+  "owner_task": "/root/p01",
+  "project_path": "crossing-drift--af1d--p01",
+  "status": "已通过独立复验",
+  "version": "V3",
+  "research": true,
+  "evidence_commit": "70b51edc3b5d1c66cb709cdee38b5f367f6d86de",
+  "demo": "evidence/crossing-drift.png",
+  "run": "python3 crossing.py trace --source verlet --phase-id 0 --step 0.0625",
+  "review": "../_lab/batches/20261201-af1d1e5384/reviews/P01-final.md",
+  "summary": "比较第八次穿越的时刻。解析端点上的三次插值显著减小误差，预设两种步长下的 Verlet 端点仅带来不到 2% 的中位误差变化。",
+  "keywords": [
+    "振荡器",
+    "阈值穿越",
+    "事件定位",
+    "Hermite",
+    "速度Verlet",
+    "数值积分",
+    "插值误差"
+  ],
+  "reviewers": [
+    "/root/research_theory",
+    "/root/research_method",
+    "/root/research_reproduce",
+    "/root/p12"
+  ]
+}

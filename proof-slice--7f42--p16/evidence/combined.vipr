@@ -1,0 +1,20 @@
+% ProofSlice: closed derivation for combined
+VER 1.1
+VAR 2
+shift cost
+INT 1
+0
+OBJ min
+1 1 1
+CON 3 0
+early G 1 2 0 2 1 1
+late G -1 2 0 -2 1 1
+floor G -8 OBJ
+RTP range 1 inf
+SOL 0
+DER 5
+left L 0 1 0 1 { asm } 7
+right G 1 1 0 1 { asm } 7
+leftcost G 1 OBJ { lin 2 0 1 3 -2 } 7
+rightcost G 1 OBJ { lin 2 1 1 4 2 } 7
+combined G 1 OBJ { uns 5 3 6 4 } -1

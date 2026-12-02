@@ -1,0 +1,75 @@
+{
+  "design": {
+    "seeds": 80,
+    "start_seed": 0,
+    "particles": 96,
+    "steps": 24,
+    "threshold": 0.5,
+    "bootstrap_replicates": 2000,
+    "rmse_margin": 0.01,
+    "baseline": "always multinomial",
+    "comparison": "adaptive minus always"
+  },
+  "regimes": {
+    "weak": {
+      "rmse": {
+        "always": 0.06014592551534755,
+        "adaptive": 0.053485710147646026,
+        "delta": -0.006660215367701524,
+        "ci95": [
+          -0.010690359136862998,
+          -0.002286709249499991
+        ]
+      },
+      "founders": {
+        "always": 7.0875,
+        "adaptive": 39.8375,
+        "delta": 32.75,
+        "ci95": [
+          30.2375,
+          35.3878125
+        ]
+      },
+      "resamples": {
+        "always": 24.0,
+        "adaptive": 1.45,
+        "delta": -22.55,
+        "ci95": [
+          -22.675,
+          -22.4375
+        ]
+      },
+      "meets_joint_criterion": true
+    },
+    "pulsed": {
+      "rmse": {
+        "always": 0.05360038894507644,
+        "adaptive": 0.044576218260291844,
+        "delta": -0.009024170684784599,
+        "ci95": [
+          -0.01213341551838138,
+          -0.005980071883380784
+        ]
+      },
+      "founders": {
+        "always": 6.3,
+        "adaptive": 23.0125,
+        "delta": 16.7125,
+        "ci95": [
+          15.7875,
+          17.6878125
+        ]
+      },
+      "resamples": {
+        "always": 24.0,
+        "adaptive": 2.3125,
+        "delta": -21.6875,
+        "ci95": [
+          -21.8,
+          -21.575
+        ]
+      },
+      "meets_joint_criterion": true
+    }
+  }
+}

@@ -1,0 +1,97 @@
+family,change,metric,lower,tied,higher
+controls,average; code match,linear_rgb_mse,8,16,0
+controls,average; code match,resolved_de76_rms,4,16,4
+controls,average; code match,seam_gradient_mae,2,13,9
+controls,average; code match,tile_y_mae,8,16,0
+controls,average; linear match,linear_rgb_mse,10,14,0
+controls,average; linear match,resolved_de76_rms,6,14,4
+controls,average; linear match,seam_gradient_mae,3,16,5
+controls,average; linear match,tile_y_mae,10,14,0
+controls,both stages,linear_rgb_mse,12,12,0
+controls,both stages,resolved_de76_rms,4,12,8
+controls,both stages,seam_gradient_mae,1,17,6
+controls,both stages,tile_y_mae,12,12,0
+controls,free average,linear_rgb_mse,4,4,0
+controls,free average,resolved_de76_rms,0,4,4
+controls,free average,seam_gradient_mae,1,4,3
+controls,free average,tile_y_mae,4,4,0
+controls,match; code average,linear_rgb_mse,4,16,4
+controls,match; code average,resolved_de76_rms,1,16,7
+controls,match; code average,seam_gradient_mae,1,20,3
+controls,match; code average,tile_y_mae,5,16,3
+controls,match; linear average,linear_rgb_mse,5,19,0
+controls,match; linear average,resolved_de76_rms,1,19,4
+controls,match; linear average,seam_gradient_mae,4,19,1
+controls,match; linear average,tile_y_mae,4,19,1
+edge,average; code match,linear_rgb_mse,47,36,7
+edge,average; code match,resolved_de76_rms,4,36,50
+edge,average; code match,seam_gradient_mae,0,90,0
+edge,average; code match,tile_y_mae,47,36,7
+edge,average; linear match,linear_rgb_mse,52,38,0
+edge,average; linear match,resolved_de76_rms,10,38,42
+edge,average; linear match,seam_gradient_mae,0,90,0
+edge,average; linear match,tile_y_mae,52,38,0
+edge,both stages,linear_rgb_mse,47,43,0
+edge,both stages,resolved_de76_rms,4,43,43
+edge,both stages,seam_gradient_mae,0,90,0
+edge,both stages,tile_y_mae,47,43,0
+edge,free average,linear_rgb_mse,26,4,0
+edge,free average,resolved_de76_rms,0,4,26
+edge,free average,seam_gradient_mae,0,30,0
+edge,free average,tile_y_mae,26,4,0
+edge,match; code average,linear_rgb_mse,0,78,12
+edge,match; code average,resolved_de76_rms,3,78,9
+edge,match; code average,seam_gradient_mae,0,90,0
+edge,match; code average,tile_y_mae,0,78,12
+edge,match; linear average,linear_rgb_mse,13,77,0
+edge,match; linear average,resolved_de76_rms,12,77,1
+edge,match; linear average,seam_gradient_mae,0,90,0
+edge,match; linear average,tile_y_mae,13,77,0
+random,average; code match,linear_rgb_mse,24,0,12
+random,average; code match,resolved_de76_rms,9,0,27
+random,average; code match,seam_gradient_mae,18,0,18
+random,average; code match,tile_y_mae,24,0,12
+random,average; linear match,linear_rgb_mse,34,2,0
+random,average; linear match,resolved_de76_rms,12,2,22
+random,average; linear match,seam_gradient_mae,5,2,29
+random,average; linear match,tile_y_mae,33,2,1
+random,both stages,linear_rgb_mse,36,0,0
+random,both stages,resolved_de76_rms,14,0,22
+random,both stages,seam_gradient_mae,13,0,23
+random,both stages,tile_y_mae,36,0,0
+random,free average,linear_rgb_mse,12,0,0
+random,free average,resolved_de76_rms,0,0,12
+random,free average,seam_gradient_mae,0,0,12
+random,free average,tile_y_mae,12,0,0
+random,match; code average,linear_rgb_mse,13,3,20
+random,match; code average,resolved_de76_rms,17,3,16
+random,match; code average,seam_gradient_mae,24,3,9
+random,match; code average,tile_y_mae,12,3,21
+random,match; linear average,linear_rgb_mse,34,2,0
+random,match; linear average,resolved_de76_rms,31,2,3
+random,match; linear average,seam_gradient_mae,21,2,13
+random,match; linear average,tile_y_mae,20,2,14
+scene,average; code match,linear_rgb_mse,16,10,10
+scene,average; code match,resolved_de76_rms,13,10,13
+scene,average; code match,seam_gradient_mae,11,10,15
+scene,average; code match,tile_y_mae,19,10,7
+scene,average; linear match,linear_rgb_mse,27,9,0
+scene,average; linear match,resolved_de76_rms,10,9,17
+scene,average; linear match,seam_gradient_mae,10,9,17
+scene,average; linear match,tile_y_mae,24,9,3
+scene,both stages,linear_rgb_mse,35,1,0
+scene,both stages,resolved_de76_rms,14,1,21
+scene,both stages,seam_gradient_mae,13,1,22
+scene,both stages,tile_y_mae,29,1,6
+scene,free average,linear_rgb_mse,12,0,0
+scene,free average,resolved_de76_rms,2,0,10
+scene,free average,seam_gradient_mae,6,0,6
+scene,free average,tile_y_mae,12,0,0
+scene,match; code average,linear_rgb_mse,24,3,9
+scene,match; code average,resolved_de76_rms,15,3,18
+scene,match; code average,seam_gradient_mae,15,3,18
+scene,match; code average,tile_y_mae,21,3,12
+scene,match; linear average,linear_rgb_mse,35,1,0
+scene,match; linear average,resolved_de76_rms,13,1,22
+scene,match; linear average,seam_gradient_mae,12,1,23
+scene,match; linear average,tile_y_mae,27,1,8

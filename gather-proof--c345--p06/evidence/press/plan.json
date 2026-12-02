@@ -1,0 +1,67 @@
+{
+  "schema": "gather-proof/1",
+  "pages": 19,
+  "capacity": 4,
+  "policy": "balance",
+  "gatherings": [
+    [
+      {
+        "front": [
+          12,
+          1
+        ],
+        "back": [
+          2,
+          11
+        ]
+      },
+      {
+        "front": [
+          10,
+          3
+        ],
+        "back": [
+          4,
+          9
+        ]
+      },
+      {
+        "front": [
+          8,
+          5
+        ],
+        "back": [
+          6,
+          7
+        ]
+      }
+    ],
+    [
+      {
+        "front": [
+          null,
+          13
+        ],
+        "back": [
+          14,
+          19
+        ]
+      },
+      {
+        "front": [
+          18,
+          15
+        ],
+        "back": [
+          16,
+          17
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "9c355808303adc34f78bcd7f38c4843782652962d1f27f6ee939af4c0ee7114e",
+  "print_objects": {},
+  "paper": "a4",
+  "source": "walk-notes.pdf",
+  "print_sha256": "50f145c5c35887d8bec818dac63bf96adf889437caace031a9a523fe4c674dbf"
+}

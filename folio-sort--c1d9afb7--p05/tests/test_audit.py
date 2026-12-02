@@ -35,7 +35,7 @@ class AuditTests(unittest.TestCase):
         self.xml.write_bytes(ET.tostring(col, encoding="utf-8"))
 
     def cli(self, *args):
-        return subprocess.run([sys.executable, str(ROOT/"folio.py"), *map(str, args)],
+        return subprocess.run([sys.executable, "-B", str(ROOT/"folio.py"), *map(str, args)],
                               capture_output=True, text=True, cwd=self.base)
 
     def report(self, *paths):

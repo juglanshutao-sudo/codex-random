@@ -1,0 +1,229 @@
+{
+  "checked": "2026-12-01",
+  "status": "discovery and acceptance proposals; tests not yet performed by discovery researcher",
+  "projects": [
+    {
+      "slot": "P05",
+      "name": "Symbol Shelf",
+      "observed_date": "2025-10-13",
+      "observed": "systemd issue 39288 records a test whose symbols moved out of the binary into a distribution debug package. Its namespace/path behavior affected trace symbolization. KDE’s heaptrack has an actual portable symbolication test sysroot.",
+      "inference": "Release maintainers can benefit from a portable bundle assembled from explicitly supplied build artifacts, with a manifest explaining rejected candidates.",
+      "audience": "Release engineers maintaining their own builds",
+      "io": "Locally built ELF binaries and candidate debug files -> .build-id tree, resolution manifest, addr2line source mapping",
+      "hard": [
+        "Distinguish build identity from file content; reject inconsistent CRC when both metadata are present; deduplicate byte-identical companions.",
+        "Handle mixed ELF class/endianness, malformed debug links, alias collisions and partial filesystem outputs deterministically."
+      ],
+      "uncertainty": "A build ID is opaque; equal IDs alone do not prove bytewise identity. Pack only unambiguous debug-bearing candidates within declared matching policy.",
+      "method": "Index note build IDs and extract target-endian GNU debuglink CRC; compare source executable against candidates, group identical candidates by SHA-256, package selected bytes under canonical names. Resolve known addresses in controlled own fixtures.",
+      "accept": "Compile test source, split using objcopy, strip, bundle and run addr2line against selected companion. Expect named function and exact source line; wrong build rejected, modified candidate retains note yet fails CRC, equal-ID ambiguity fails closed. Package and relocate offline.",
+      "value": "Prevent accidental shipment of the wrong source mapping alongside a release.",
+      "refs": [
+        {
+          "name": "systemd issue #39288",
+          "url": "https://github.com/systemd/systemd/issues/39288",
+          "observed": "Dated concrete packaging/lookup failure with separate debug info.",
+          "gap": "Different namespace issue; this project does not fix systemd."
+        },
+        {
+          "name": "GNU GDB, Separate Debug Files",
+          "url": "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Separate-Debug-Files.html",
+          "observed": "Describes matching methods, target-endian checksum, and build-ID tree.",
+          "gap": "Specifies lookup, not release inventory or ambiguity reports."
+        },
+        {
+          "name": "GNU objcopy",
+          "url": "https://sourceware.org/binutils/docs/binutils/objcopy.html",
+          "observed": "Supports extraction, stripping, and debug-link addition.",
+          "gap": "Operates individual files, without cross-candidate reconciliation."
+        },
+        {
+          "name": "KDE Heaptrack portable test sysroot",
+          "url": "https://raw.githubusercontent.com/KDE/heaptrack/master/tests/auto/test_sysroot/README.md",
+          "observed": "Test prepares debuglink resolution using stripped files and corresponding debug data.",
+          "gap": "Fixture preparation, rather than a reusable release bundle."
+        }
+      ]
+    },
+    {
+      "slot": "P06",
+      "name": "Station Thread",
+      "observed_date": "2025-06-24",
+      "observed": "MBTA Office of Performance Management and Innovation describes platform-accessibility measurement, redundant elevators and the impact of a single outage on multiple platforms. The original GTFS use case explicitly includes step-free entrance-to-platform journeys and equipment outages.",
+      "inference": "An offline, repeatable pathway audit could give editors path witnesses for each reachable entrance/platform pair and isolate pairs lost under declared closures.",
+      "audience": "Transit data and station accessibility analysts",
+      "io": "GTFS stops.txt and pathways.txt, station, closure pathway IDs -> directional path witnesses, lost/gained pair matrix and graph coverage",
+      "hard": [
+        "Enforce directionality, exclude inaccessible movement modes and distinguish access from egress.",
+        "Resolve parent hierarchies; distinguish missing survey data from demonstrated disconnection, retain provenance and parallel edges."
+      ],
+      "uncertainty": "The data describes modeled pathways. A modeled step-free path does not establish width, ramp slope, boarding access, or present-day usability. Pathway IDs may need explicit many-to-one mapping to physical elevator facilities.",
+      "method": "Select station vertices, preserve directed edges, traverse from each entrance on full and step-free graphs before and after user-supplied closures.",
+      "accept": "Install offline fixtures with stair-only route, one-way gate, redundant lift and platform isolated by a cut. Validate returned edge sequence for each path and exact set of lost pairs. Omission of pathways must report unknown.",
+      "value": "Localizes which platforms a maintenance scenario affects and whether alternative entrances remain modeled.",
+      "refs": [
+        {
+          "name": "MBTA platform-accessibility methods",
+          "url": "https://www.opmidatablog.com/latest-posts/measuring-access",
+          "observed": "Dated agency workflow, platform-hours and redundancy.",
+          "gap": "Agency performance metric; no claim that this CLI reproduces that measure."
+        },
+        {
+          "name": "GTFS Pathways examples",
+          "url": "https://gtfs.org/documentation/schedule/examples/pathways/",
+          "observed": "Shows a station graph using stairs, escalators, elevators, and pathways.",
+          "gap": "Example feed, without closure comparison output."
+        },
+        {
+          "name": "OpenTripPlanner in-station navigation",
+          "url": "https://docs.opentripplanner.org/en/latest/In-Station-Navigation/",
+          "observed": "Describes graph-based routing and dependence on infrastructure and stop location data.",
+          "gap": "General routing system; reachability of a station graph under an explicit scenario is a separate artifact."
+        },
+        {
+          "name": "Pathways extension discussion",
+          "url": "https://github.com/google/transit/issues/108",
+          "observed": "5 October 2018 proposal articulates use of closures and step-free routes.",
+          "gap": "Original use case, not proof a proposed closure interchange format became a standard."
+        }
+      ]
+    },
+    {
+      "slot": "P07",
+      "name": "Script Link",
+      "observed_date": "2007-10 (LoC 880); OCLC support page undated; inspected 2026-12-01",
+      "observed": "OCLC documents a paired-field failure in Connexion. MARC21 defines reciprocal $6 references, a regular field with one or more alternate scripts, and reserved orphan occurrence 00.",
+      "inference": "A read-only catalog-conversion QA tool could give cataloguers a per-record, subfield-preserving concordance and distinguish a permitted 00 from a broken link.",
+      "audience": "Cataloguers reviewing multilingual collections",
+      "io": "Bibliographic MARCXML collection -> source-addressed parallel-script JSON concordance and diagnostics",
+      "hard": [
+        "Check occurrence identity across all linked sets within each individual record; verify reciprocal target tags rather than relying on equal digits.",
+        "Respect repeated alternatives and intentional 00, direction and script suffixes, multiple repeated ordered subfields."
+      ],
+      "uncertainty": "Physical script detection or transliteration equivalence cannot be inferred reliably from tag linkage; OCLC application-specific checks differ from generic MARC rules.",
+      "method": "Index regular and 880 field occurrences in each record, validate $6 structure, compare target/occurrence, emit each rich field and list all associated alternates.",
+      "accept": "Use synthetic UTF-8 MARCXML with one base/multiple different scripts, independent records sharing occurrence number, reserved 00, missing reciprocal, contradictory tag and duplicate bases. Assert exact diagnostic path and retained subfield repeat order.",
+      "value": "Prevents false orphan findings and exposes otherwise silent pairing errors before catalog indexing.",
+      "refs": [
+        {
+          "name": "OCLC paired-field support",
+          "url": "https://help.oclc.org/Metadata_Services/Connexion/Connexion_troubleshooting/Why_are_my_paired_fields_not_linking",
+          "observed": "Connexion provides guidance on non-Latin script in both sides of a pair.",
+          "gap": "Product troubleshooting, not universal MARC syntax."
+        },
+        {
+          "name": "MARC 21 bibliographic field 880",
+          "url": "https://www.loc.gov/marc/bibliographic/bd880.html",
+          "observed": "Documents 00 and both directions of linkage; dated October 2007.",
+          "gap": "Normative field description, not a batch QA output."
+        },
+        {
+          "name": "LoC Appendix A",
+          "url": "https://www.loc.gov/marc/bibliographic/ecbdcntf.html#subfield6",
+          "observed": "$6 is first. Notes one-to-many, record-local occurrence sets, optional script and direction.",
+          "gap": "Normative details only."
+        },
+        {
+          "name": "pymarc get_linked_fields source",
+          "url": "https://pymarc.readthedocs.io/en/stable/_modules/pymarc/record.html",
+          "observed": "Inspected implementation filters 880s by occurrence; raises when a numbered base has no result.",
+          "gap": "Helper alone does not expose all reciprocal-tag, ambiguity or intentional-unlinked findings."
+        }
+      ]
+    },
+    {
+      "slot": "P08",
+      "name": "Inline Vow",
+      "observed_date": "2014-08-05 (XLIFF 2 OASIS); Okapi QA workflow inspected 2026-12-01",
+      "observed": "Okapi documents checks for source/target code discrepancies and bad nesting. Angular's XLIFF2 serializer fixtures include actual pc and ph codes for bold formatting and interpolation. OASIS 2.0 specifies source permissions for deleting, copying and reordering.",
+      "inference": "A release-time, source-anchored inline audit could distinguish an allowed code move from a violated constraint per unit and reduce manual comparison work.",
+      "audience": "Localization engineers, translation QA",
+      "io": "XLIFF 2.0 file with source/target units -> ordered code lineage and rule-specific diagnostics",
+      "hard": [
+        "Use code kind, identity/copyOf and logical start/end linkage rather than comparing placeholder strings or XML element counts.",
+        "Honor constrained reorder groups and defaults, and distinguish cross-segment spanning codes and isolated codes from local breakage."
+      ],
+      "uncertainty": "XLIFF permits deletions and independent segment edits. An implementation must declare exactly which core features are covered and return explicit unsupported status for the rest.",
+      "method": "Read namespaced units in document order; construct ordered source/target code event sequences, track aliases and start/end pairs, then test policy-specific invariants and explicitly supported cases.",
+      "accept": "Fixtures show required ph disappearance, legal optional deletion, source-constrained order inversion, movable formatting, same ID across separate units and corrupt end linkage. Assert exact rule ID and unit/segment location plus clean result for legal input.",
+      "value": "Produces reproducible evidence for a localization handoff before merge back to source formats.",
+      "refs": [
+        {
+          "name": "OASIS XLIFF 2.0",
+          "url": "https://docs.oasis-open.org/xliff/xliff-core/v2.0/os/xliff-core-v2.0-os.html",
+          "observed": "5 August 2014 standard contains explicit canCopy/canDelete/canReorder rules including firstNo.",
+          "gap": "Standard defines many more features than an explicitly scoped CLI."
+        },
+        {
+          "name": "Okapi Quality Check Step",
+          "url": "https://okapiframework.org/wiki/index.php/Quality_Check_Step",
+          "observed": "Documents optional code-content/type/ID comparisons and opening/closing sequence checks.",
+          "gap": "General pipeline QA; this proposal explains specific XLIFF 2 source constraints per finding."
+        },
+        {
+          "name": "Angular serializer fixtures",
+          "url": "https://raw.githubusercontent.com/angular/angular/main/packages/compiler/test/i18n/serializers/xliff2_spec.ts",
+          "observed": "Fixture includes paired formatting and interpolation placeholders.",
+          "gap": "Framework-specific examples, not generic XLIFF QA."
+        },
+        {
+          "name": "memoQ XLIFF 2 interchange workflow",
+          "url": "https://docs.memoq.com/current/en/Workspace/xliff-2-files.html",
+          "observed": "Documents bilingual segment import/export with embedded tags and skeletons.",
+          "gap": "CAT-tool guidance, rather than portable command-line audit."
+        }
+      ]
+    }
+  ],
+  "rejected": [
+    [
+      "Antimeridian line cutting",
+      "#312",
+      "2024-03-18",
+      "https://gis.stackexchange.com/questions/478646/arcgis-pro-points-to-line-issues-with-the-date-line",
+      "Field-track analyst observed global wrap; RFC 7946 and GDAL -wrapdateline already describe splitting."
+    ],
+    [
+      "Effective GTFS release comparison",
+      "#438",
+      "2026-12-01 inspected",
+      "https://data-tools-docs.ibi-transit.com/en/dev/user/feed-version-summary/",
+      "Per-date route/trip summaries are an established QA workflow; collision in the registry."
+    ],
+    [
+      "M3U path relinking",
+      "#584",
+      "2019-10-09",
+      "https://github.com/jellyfin/jellyfin/issues/1874",
+      "Users observed playlist path rewriting; listFix and PlaylistFixer also implement relocation."
+    ],
+    [
+      "FITS aligned cutouts",
+      "#119",
+      "2026-12-01 inspected",
+      "https://hst-docs.stsci.edu/stisdhb/chapter-2-stis-data-structure/2-3-stis-file-structures",
+      "Data handbook defines SCI/ERR/DQ; Astrocut provides selectable multi-extension cutouts."
+    ],
+    [
+      "TEI witness extraction",
+      "#199",
+      "2026-07-28 guidelines",
+      "https://digitalmitford.org/v-machine/samples.html",
+      "Published sample TEI corpus and Versioning Machine already reconstruct variant text."
+    ],
+    [
+      "BWF cue export",
+      "runfold",
+      "2022-08",
+      "https://blogs.loc.gov/thesignal/2022/08/collaborations-with-embedded-audio-metadata-reusing-cue-chunk-data-for-iiif-web-annotations/",
+      "Library of Congress describes a real AudiAnnotate workflow overlapping in-flight BWF cue extraction."
+    ],
+    [
+      "Detached accession fixity",
+      "bag-witness",
+      "2026-12-01 inspected",
+      "https://github.com/uga-libraries/born-digital-accessioning/blob/main/fixity.md",
+      "University of Georgia Libraries checks bags and stores an external manifest, overlapping existing registration."
+    ]
+  ]
+}

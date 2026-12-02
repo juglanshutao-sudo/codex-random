@@ -11,15 +11,40 @@
   "path": "house-step--a83f6b--p03",
   "owner": "/root/p03",
   "exploratory": true,
-  "status": "V3 待独立复验",
-  "acceptance": "pending",
+  "status": "已交付",
+  "acceptance": "passed",
   "registration_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
   "claim_event": "757329a0-62a0-45e4-a3a9-09c33d97ee84",
   "versions": {
-    "v1": "df2dae11e5334276b462fe9e6701539af8196263"
+    "v1": "df2dae11e5334276b462fe9e6701539af8196263",
+    "final": "73e974402a71175cafbbeaed0cbe65ceed235de7"
   },
   "demo": "evidence/v3/summary.json",
   "version": "73e974402a71175cafbbeaed0cbe65ceed235de7",
   "source": "README.md",
-  "run": "python3 census.py case 1 3 5 4"
+  "run": "python3 census.py case 1 3 5 4",
+  "review": "docs/reviews/README.md",
+  "reviews": [
+    {
+      "reviewer": "/root/literature",
+      "role": "literature",
+      "revision": "73e974402a71175cafbbeaed0cbe65ceed235de7",
+      "verdict": "pass",
+      "report": "docs/reviews/P03-literature-final.md"
+    },
+    {
+      "reviewer": "/root/method",
+      "role": "method",
+      "revision": "73e974402a71175cafbbeaed0cbe65ceed235de7",
+      "verdict": "pass",
+      "report": "docs/reviews/P03-method-final.md"
+    },
+    {
+      "reviewer": "/root/replication",
+      "role": "replication",
+      "revision": "73e974402a71175cafbbeaed0cbe65ceed235de7",
+      "verdict": "pass",
+      "report": "docs/reviews/P03-replication-final.md"
+    }
+  ]
 }

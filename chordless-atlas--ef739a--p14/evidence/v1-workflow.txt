@@ -1,0 +1,47 @@
+reading-room
+12 vertices, 16 edges; chordal=false
+
+Component 'A' | 7 vertices
+  MCS selection (already selected neighbors):
+  'A' (0), 'B' (1), 'hub' (2), 'C' (2), 'D' (2), 'E' (3), 'index' (1)
+  Reverse order fails at 'E': later neighbors 'D' and 'A' have no edge.
+  Induced 5-cycle: 'E' -- 'A' -- 'B' -- 'C' -- 'D' -- 'E'
+
+Component 'K' | 4 vertices
+  MCS selection (already selected neighbors):
+  'K' (0), 'L' (1), 'M' (2), 'N' (2)
+  Remove in this order; each remaining neighborhood is a clique:
+    'N': ['L', 'M']
+    'M': ['K', 'L']
+    'L': ['K']
+    'K': []
+
+Component 'quiet desk' | 1 vertices
+  MCS selection (already selected neighbors):
+  'quiet desk' (0)
+  Remove in this order; each remaining neighborhood is a clique:
+    'quiet desk': []
+valid: 3 components, 1 with an induced cycle, chordal=false
+joined-cliques
+6 vertices, 10 edges; chordal=true
+
+Component '1' | 6 vertices
+  MCS selection (already selected neighbors):
+  '1' (0), '2' (1), '3' (2), '4' (2), '5' (2), '6' (3)
+  Remove in this order; each remaining neighborhood is a clique:
+    '6': ['3', '4', '5']
+    '5': ['3', '4']
+    '4': ['2', '3']
+    '3': ['1', '2']
+    '2': ['1']
+    '1': []
+valid: 1 components, 0 with an induced cycle, chordal=true
+petersen
+10 vertices, 15 edges; chordal=false
+
+Component 'I0' | 10 vertices
+  MCS selection (already selected neighbors):
+  'I0' (0), 'I2' (1), 'I3' (1), 'I1' (1), 'I4' (2), 'O0' (1), 'O1' (2), 'O2' (2), 'O3' (2), 'O4' (3)
+  Reverse order fails at 'O4': later neighbors 'O3' and 'I4' have no edge.
+  Induced 5-cycle: 'O4' -- 'I4' -- 'I1' -- 'O1' -- 'O0' -- 'O4'
+valid: 1 components, 1 with an induced cycle, chordal=false

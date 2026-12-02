@@ -1,0 +1,58 @@
+[
+  {
+    "title": "散场铃",
+    "earliest": 8,
+    "path": [
+      "wait",
+      "board-a",
+      "up",
+      "board-b",
+      "up",
+      "board-c",
+      "down",
+      "down"
+    ],
+    "score": 300,
+    "discovered_states": 59
+  },
+  {
+    "title": "逆向客流",
+    "earliest": 11,
+    "path": [
+      "wait",
+      "board-a",
+      "down",
+      "board-b",
+      "down",
+      "down",
+      "board-d",
+      "up",
+      "board-c",
+      "up",
+      "up"
+    ],
+    "score": 400,
+    "discovered_states": 87
+  },
+  {
+    "title": "午夜谢幕",
+    "earliest": 13,
+    "path": [
+      "board-a",
+      "up",
+      "board-b",
+      "up",
+      "board-c",
+      "down",
+      "board-d",
+      "down",
+      "board-e",
+      "down",
+      "board-f",
+      "up",
+      "up"
+    ],
+    "score": 600,
+    "discovered_states": 61
+  }
+]

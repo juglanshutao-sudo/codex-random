@@ -1,0 +1,39 @@
+p15 split-pot--a9e47c31--p15
+Code snapshot 085d5e873d58986348dbec2c023b7e98fb5211f5
+Extracted from git archive into a fresh temporary directory.
+$ node tests/probe.mjs
+{
+  "partitions": 90,
+  "dividerFirstMargin": 13,
+  "dividerSecondMargin": 0,
+  "experiment": "equal valuations; 6 goods; exhaustive legal partitions; future priority can offset a four-point concession"
+}
+
+exit 0
+$ node tests/game.mjs
+{
+  "seasons": 600,
+  "rounds": 3600,
+  "wins": {
+    "human": 4,
+    "marlow": 596,
+    "shared": 0
+  },
+  "defers": [
+    345,
+    724
+  ],
+  "forcedFirst": [
+    345,
+    724
+  ],
+  "policy": "uniform legal partition, uniform available crate, defer with probability 1/3 when eligible",
+  "seedPrefix": "P15-CHECK-"
+}
+
+exit 0
+$ python3 -B tests/browser.py
+desktop passed initial board, defer, draft resume, six-round finish, export/import and new seed
+mobile passed initial board, defer, draft resume, six-round finish, export/import and new seed
+
+exit 0

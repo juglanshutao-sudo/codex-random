@@ -1,0 +1,20 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: queue/view.c:21
+#, c-format
+msgctxt "operator-panel"
+msgid "One job for %s"
+msgid_plural "%1$s has %2$d jobs"
+msgstr[0] "Ein Auftrag"
+msgstr[1] "%1$s hat %2$d Aufträge"
+
+#: queue/export.c:39
+#, c-format
+msgctxt "report"
+msgid "One job for %s"
+msgid_plural "%1$s has %2$d jobs"
+msgstr[0] "Ein Auftrag für %s"
+msgstr[1] "%1$s hat %2$d Aufträge"

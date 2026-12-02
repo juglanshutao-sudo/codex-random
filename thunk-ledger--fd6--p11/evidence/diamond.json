@@ -1,0 +1,788 @@
+{
+  "schema": 1,
+  "source": "; Share one leaf across two branches, then demand their sum twice.\n(letrec ((leaf (probe leaf-work (+ 3 4)))\n         (left (+ leaf 1))\n         (right (* leaf 2))\n         (twice (fn x (+ x x))))\n  (twice (+ left right)))\n",
+  "runs": [
+    {
+      "strategy": "need",
+      "status": "ok",
+      "result": 44,
+      "error": null,
+      "steps": 37,
+      "budget": 10000,
+      "probes": {
+        "leaf-work": 1
+      },
+      "cells": [
+        {
+          "id": 0,
+          "name": "leaf",
+          "site": [
+            2,
+            11
+          ],
+          "state": "evaluated",
+          "forces": 2,
+          "evaluations": 1,
+          "hits": 1
+        },
+        {
+          "id": 1,
+          "name": "left",
+          "site": [
+            3,
+            11
+          ],
+          "state": "evaluated",
+          "forces": 1,
+          "evaluations": 1,
+          "hits": 0
+        },
+        {
+          "id": 2,
+          "name": "right",
+          "site": [
+            4,
+            11
+          ],
+          "state": "evaluated",
+          "forces": 1,
+          "evaluations": 1,
+          "hits": 0
+        },
+        {
+          "id": 3,
+          "name": "twice",
+          "site": [
+            5,
+            11
+          ],
+          "state": "evaluated",
+          "forces": 1,
+          "evaluations": 1,
+          "hits": 0
+        },
+        {
+          "id": 4,
+          "name": "x",
+          "site": [
+            5,
+            21
+          ],
+          "state": "evaluated",
+          "forces": 2,
+          "evaluations": 1,
+          "hits": 1
+        }
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "event": "alloc",
+          "site": [
+            2,
+            11
+          ],
+          "active": null,
+          "cell": 0,
+          "name": "leaf",
+          "rhs": [
+            2,
+            16
+          ]
+        },
+        {
+          "step": 1,
+          "event": "alloc",
+          "site": [
+            3,
+            11
+          ],
+          "active": null,
+          "cell": 1,
+          "name": "left",
+          "rhs": [
+            3,
+            16
+          ]
+        },
+        {
+          "step": 1,
+          "event": "alloc",
+          "site": [
+            4,
+            11
+          ],
+          "active": null,
+          "cell": 2,
+          "name": "right",
+          "rhs": [
+            4,
+            17
+          ]
+        },
+        {
+          "step": 1,
+          "event": "alloc",
+          "site": [
+            5,
+            11
+          ],
+          "active": null,
+          "cell": 3,
+          "name": "twice",
+          "rhs": [
+            5,
+            17
+          ]
+        },
+        {
+          "step": 3,
+          "event": "force",
+          "site": [
+            6,
+            4
+          ],
+          "active": null,
+          "cell": 3,
+          "demand": 1,
+          "state": "suspended"
+        },
+        {
+          "step": 5,
+          "event": "finish",
+          "site": [
+            6,
+            4
+          ],
+          "active": 1,
+          "cell": 3,
+          "demand": 1,
+          "state": "evaluated"
+        },
+        {
+          "step": 6,
+          "event": "alloc",
+          "site": [
+            5,
+            21
+          ],
+          "active": null,
+          "cell": 4,
+          "name": "x",
+          "rhs": [
+            6,
+            10
+          ]
+        },
+        {
+          "step": 8,
+          "event": "force",
+          "site": [
+            5,
+            26
+          ],
+          "active": null,
+          "cell": 4,
+          "demand": 2,
+          "state": "suspended"
+        },
+        {
+          "step": 10,
+          "event": "force",
+          "site": [
+            6,
+            13
+          ],
+          "active": 2,
+          "cell": 1,
+          "demand": 3,
+          "state": "suspended"
+        },
+        {
+          "step": 12,
+          "event": "force",
+          "site": [
+            3,
+            19
+          ],
+          "active": 3,
+          "cell": 0,
+          "demand": 4,
+          "state": "suspended"
+        },
+        {
+          "step": 13,
+          "event": "probe",
+          "site": [
+            2,
+            16
+          ],
+          "active": 4,
+          "label": "leaf-work"
+        },
+        {
+          "step": 19,
+          "event": "finish",
+          "site": [
+            3,
+            19
+          ],
+          "active": 4,
+          "cell": 0,
+          "demand": 4,
+          "state": "evaluated"
+        },
+        {
+          "step": 23,
+          "event": "finish",
+          "site": [
+            6,
+            13
+          ],
+          "active": 3,
+          "cell": 1,
+          "demand": 3,
+          "state": "evaluated"
+        },
+        {
+          "step": 25,
+          "event": "force",
+          "site": [
+            6,
+            18
+          ],
+          "active": 2,
+          "cell": 2,
+          "demand": 5,
+          "state": "suspended"
+        },
+        {
+          "step": 27,
+          "event": "force",
+          "site": [
+            4,
+            20
+          ],
+          "active": 5,
+          "cell": 0,
+          "demand": 6,
+          "state": "evaluated"
+        },
+        {
+          "step": 27,
+          "event": "hit",
+          "site": [
+            4,
+            20
+          ],
+          "active": 5,
+          "cell": 0,
+          "demand": 6
+        },
+        {
+          "step": 31,
+          "event": "finish",
+          "site": [
+            6,
+            18
+          ],
+          "active": 5,
+          "cell": 2,
+          "demand": 5,
+          "state": "evaluated"
+        },
+        {
+          "step": 33,
+          "event": "finish",
+          "site": [
+            5,
+            26
+          ],
+          "active": 2,
+          "cell": 4,
+          "demand": 2,
+          "state": "evaluated"
+        },
+        {
+          "step": 35,
+          "event": "force",
+          "site": [
+            5,
+            28
+          ],
+          "active": null,
+          "cell": 4,
+          "demand": 7,
+          "state": "evaluated"
+        },
+        {
+          "step": 35,
+          "event": "hit",
+          "site": [
+            5,
+            28
+          ],
+          "active": null,
+          "cell": 4,
+          "demand": 7
+        }
+      ],
+      "omitted_events": 0
+    },
+    {
+      "strategy": "name",
+      "status": "ok",
+      "result": 44,
+      "error": null,
+      "steps": 76,
+      "budget": 10000,
+      "probes": {
+        "leaf-work": 4
+      },
+      "cells": [
+        {
+          "id": 0,
+          "name": "leaf",
+          "site": [
+            2,
+            11
+          ],
+          "state": "suspended",
+          "forces": 4,
+          "evaluations": 4,
+          "hits": 0
+        },
+        {
+          "id": 1,
+          "name": "left",
+          "site": [
+            3,
+            11
+          ],
+          "state": "suspended",
+          "forces": 2,
+          "evaluations": 2,
+          "hits": 0
+        },
+        {
+          "id": 2,
+          "name": "right",
+          "site": [
+            4,
+            11
+          ],
+          "state": "suspended",
+          "forces": 2,
+          "evaluations": 2,
+          "hits": 0
+        },
+        {
+          "id": 3,
+          "name": "twice",
+          "site": [
+            5,
+            11
+          ],
+          "state": "suspended",
+          "forces": 1,
+          "evaluations": 1,
+          "hits": 0
+        },
+        {
+          "id": 4,
+          "name": "x",
+          "site": [
+            5,
+            21
+          ],
+          "state": "suspended",
+          "forces": 2,
+          "evaluations": 2,
+          "hits": 0
+        }
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "event": "alloc",
+          "site": [
+            2,
+            11
+          ],
+          "active": null,
+          "cell": 0,
+          "name": "leaf",
+          "rhs": [
+            2,
+            16
+          ]
+        },
+        {
+          "step": 1,
+          "event": "alloc",
+          "site": [
+            3,
+            11
+          ],
+          "active": null,
+          "cell": 1,
+          "name": "left",
+          "rhs": [
+            3,
+            16
+          ]
+        },
+        {
+          "step": 1,
+          "event": "alloc",
+          "site": [
+            4,
+            11
+          ],
+          "active": null,
+          "cell": 2,
+          "name": "right",
+          "rhs": [
+            4,
+            17
+          ]
+        },
+        {
+          "step": 1,
+          "event": "alloc",
+          "site": [
+            5,
+            11
+          ],
+          "active": null,
+          "cell": 3,
+          "name": "twice",
+          "rhs": [
+            5,
+            17
+          ]
+        },
+        {
+          "step": 3,
+          "event": "force",
+          "site": [
+            6,
+            4
+          ],
+          "active": null,
+          "cell": 3,
+          "demand": 1,
+          "state": "suspended"
+        },
+        {
+          "step": 5,
+          "event": "finish",
+          "site": [
+            6,
+            4
+          ],
+          "active": 1,
+          "cell": 3,
+          "demand": 1,
+          "state": "suspended"
+        },
+        {
+          "step": 6,
+          "event": "alloc",
+          "site": [
+            5,
+            21
+          ],
+          "active": null,
+          "cell": 4,
+          "name": "x",
+          "rhs": [
+            6,
+            10
+          ]
+        },
+        {
+          "step": 8,
+          "event": "force",
+          "site": [
+            5,
+            26
+          ],
+          "active": null,
+          "cell": 4,
+          "demand": 2,
+          "state": "suspended"
+        },
+        {
+          "step": 10,
+          "event": "force",
+          "site": [
+            6,
+            13
+          ],
+          "active": 2,
+          "cell": 1,
+          "demand": 3,
+          "state": "suspended"
+        },
+        {
+          "step": 12,
+          "event": "force",
+          "site": [
+            3,
+            19
+          ],
+          "active": 3,
+          "cell": 0,
+          "demand": 4,
+          "state": "suspended"
+        },
+        {
+          "step": 13,
+          "event": "probe",
+          "site": [
+            2,
+            16
+          ],
+          "active": 4,
+          "label": "leaf-work"
+        },
+        {
+          "step": 19,
+          "event": "finish",
+          "site": [
+            3,
+            19
+          ],
+          "active": 4,
+          "cell": 0,
+          "demand": 4,
+          "state": "suspended"
+        },
+        {
+          "step": 23,
+          "event": "finish",
+          "site": [
+            6,
+            13
+          ],
+          "active": 3,
+          "cell": 1,
+          "demand": 3,
+          "state": "suspended"
+        },
+        {
+          "step": 25,
+          "event": "force",
+          "site": [
+            6,
+            18
+          ],
+          "active": 2,
+          "cell": 2,
+          "demand": 5,
+          "state": "suspended"
+        },
+        {
+          "step": 27,
+          "event": "force",
+          "site": [
+            4,
+            20
+          ],
+          "active": 5,
+          "cell": 0,
+          "demand": 6,
+          "state": "suspended"
+        },
+        {
+          "step": 28,
+          "event": "probe",
+          "site": [
+            2,
+            16
+          ],
+          "active": 6,
+          "label": "leaf-work"
+        },
+        {
+          "step": 34,
+          "event": "finish",
+          "site": [
+            4,
+            20
+          ],
+          "active": 6,
+          "cell": 0,
+          "demand": 6,
+          "state": "suspended"
+        },
+        {
+          "step": 38,
+          "event": "finish",
+          "site": [
+            6,
+            18
+          ],
+          "active": 5,
+          "cell": 2,
+          "demand": 5,
+          "state": "suspended"
+        },
+        {
+          "step": 40,
+          "event": "finish",
+          "site": [
+            5,
+            26
+          ],
+          "active": 2,
+          "cell": 4,
+          "demand": 2,
+          "state": "suspended"
+        },
+        {
+          "step": 42,
+          "event": "force",
+          "site": [
+            5,
+            28
+          ],
+          "active": null,
+          "cell": 4,
+          "demand": 7,
+          "state": "suspended"
+        },
+        {
+          "step": 44,
+          "event": "force",
+          "site": [
+            6,
+            13
+          ],
+          "active": 7,
+          "cell": 1,
+          "demand": 8,
+          "state": "suspended"
+        },
+        {
+          "step": 46,
+          "event": "force",
+          "site": [
+            3,
+            19
+          ],
+          "active": 8,
+          "cell": 0,
+          "demand": 9,
+          "state": "suspended"
+        },
+        {
+          "step": 47,
+          "event": "probe",
+          "site": [
+            2,
+            16
+          ],
+          "active": 9,
+          "label": "leaf-work"
+        },
+        {
+          "step": 53,
+          "event": "finish",
+          "site": [
+            3,
+            19
+          ],
+          "active": 9,
+          "cell": 0,
+          "demand": 9,
+          "state": "suspended"
+        },
+        {
+          "step": 57,
+          "event": "finish",
+          "site": [
+            6,
+            13
+          ],
+          "active": 8,
+          "cell": 1,
+          "demand": 8,
+          "state": "suspended"
+        },
+        {
+          "step": 59,
+          "event": "force",
+          "site": [
+            6,
+            18
+          ],
+          "active": 7,
+          "cell": 2,
+          "demand": 10,
+          "state": "suspended"
+        },
+        {
+          "step": 61,
+          "event": "force",
+          "site": [
+            4,
+            20
+          ],
+          "active": 10,
+          "cell": 0,
+          "demand": 11,
+          "state": "suspended"
+        },
+        {
+          "step": 62,
+          "event": "probe",
+          "site": [
+            2,
+            16
+          ],
+          "active": 11,
+          "label": "leaf-work"
+        },
+        {
+          "step": 68,
+          "event": "finish",
+          "site": [
+            4,
+            20
+          ],
+          "active": 11,
+          "cell": 0,
+          "demand": 11,
+          "state": "suspended"
+        },
+        {
+          "step": 72,
+          "event": "finish",
+          "site": [
+            6,
+            18
+          ],
+          "active": 10,
+          "cell": 2,
+          "demand": 10,
+          "state": "suspended"
+        },
+        {
+          "step": 74,
+          "event": "finish",
+          "site": [
+            5,
+            28
+          ],
+          "active": 7,
+          "cell": 4,
+          "demand": 7,
+          "state": "suspended"
+        }
+      ],
+      "omitted_events": 0
+    }
+  ]
+}

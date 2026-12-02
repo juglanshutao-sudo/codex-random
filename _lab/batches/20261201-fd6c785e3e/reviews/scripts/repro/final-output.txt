@@ -1,0 +1,18 @@
+P01 new mixtures=80 independent point/interior probes 610 random knot counts [2, 3, 4] dual crossing [Fraction(0, 1), Fraction(4, 9), Fraction(5, 9), Fraction(1, 1)]
+P02 3/8 -3/5 CP/mix 0.001024 0.001024
+P02 3/8 2/3 CP/mix 0.503862917805 0.449963646065
+P02 1/2 -1 CP/mix 0.0 0.0
+P02 1/2 1 CP/mix 1.0 1.0
+P02 max exact-path absolute discrepancy 1.1102230246251565e-16 decimal transition neighbors accepted/rejected
+P03 stationary Poisson fresh 0.5 1.0 CDF sup diff 0.0019439
+P03 stationary Poisson fresh 1.756431 1.0 CDF sup diff 0.0019904
+P03 stationary Poisson fresh 0.5 0.42 CDF sup diff 0.0026037
+P03 stationary Poisson fresh 1.756431 0.42 CDF sup diff 0.0021591
+P03 boundary .35 {'status': 'nonpositive', 'rate': None, 'solutions': []}
+P03 boundary .34999999999999999999 {'status': 'ok', 'rate': 4.395604395604395e-20, 'solutions': []}
+P03 boundary .35000000000000000001 {'status': 'nonpositive', 'rate': None, 'solutions': []}
+P03 filtered error theoretical 0.3103478847594254 observed 0.3118 wrong 18708 of 60000
+P04 threshold 3.9199279690801068 0.4999557122808394 0.0
+P04 threshold 3.919927969080107 0.4999557122808393 0.0
+P04 threshold 3.9199279690801077 0.0 1.1329014547026928e-16
+P04 mesh points 768000 max mesh minus infimum 2.0432950554205576e-05 max upper discrepancy 5.551115123125783e-16

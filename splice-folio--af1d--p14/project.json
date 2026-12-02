@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-af1d1e5384",
+  "project_id": "20261201-af1d1e5384-P14",
+  "title": "Splice Folio",
+  "category": "G",
+  "core_mechanism": "以 SQLite 持久保存不可变文本块和每版的 piece table，按 Unicode 码点剪接、跨分支移植并追踪来源区间。",
+  "purpose": "让编辑在分叉的文本修订之间借用片段并追溯每段文字的来历。",
+  "inputs_outputs": "text and revision commands → reconstructed versions plus provenance spans",
+  "owner_task": "/root/p14",
+  "project_path": "splice-folio--af1d--p14",
+  "status": "已通过独立复验",
+  "version": "V3",
+  "research": false,
+  "summary": "用两版夜班渡口公告演示换时刻、查片段和回看原稿。可以重开档案并区分一次移植的直接来源与更早历史。",
+  "keywords": [
+    "文本编辑",
+    "piece-table",
+    "持久化版本",
+    "SQLite",
+    "修订历史",
+    "跨分支移植",
+    "Unicode码点"
+  ],
+  "run": "python3 examples/night_edition.py ./night-demo",
+  "demo": "evidence/v1-session.txt",
+  "review": "../_lab/batches/20261201-af1d1e5384/reviews/P14-final.md",
+  "reviewers": [
+    "/root/p16"
+  ],
+  "evidence_commit": "7367a6a2b49a5a0e09530a002ee583817164ea31"
+}

@@ -1,0 +1,84 @@
+{
+  "seed": 42383201,
+  "replicates": 400,
+  "windows_per_rep": 96,
+  "widths": [
+    8,
+    16,
+    32
+  ],
+  "models": [
+    {
+      "name": "regular_iid",
+      "durations": [
+        3,
+        5
+      ],
+      "probabilities": [
+        0.5,
+        0.5
+      ],
+      "persistence": 0
+    },
+    {
+      "name": "mixed_iid",
+      "durations": [
+        2,
+        5,
+        14
+      ],
+      "probabilities": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "persistence": 0
+    },
+    {
+      "name": "mixed_persistent",
+      "durations": [
+        2,
+        5,
+        14
+      ],
+      "probabilities": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "persistence": 0.8
+    }
+  ],
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "bit_generator": "PCG64",
+  "preregistered": true,
+  "hypotheses": [
+    {
+      "hypothesis": "H1",
+      "measured": [
+        0.02008241881836259,
+        2.1427515990150443
+      ],
+      "supported": true
+    },
+    {
+      "hypothesis": "H2",
+      "measured": [
+        3.0129993727729585,
+        2.7370006272270415
+      ],
+      "supported": true
+    },
+    {
+      "hypothesis": "H3",
+      "measured": 0.04010521254603461,
+      "supported": true
+    },
+    {
+      "hypothesis": "H4",
+      "measured": 2.0204148156744663,
+      "supported": true
+    }
+  ]
+}

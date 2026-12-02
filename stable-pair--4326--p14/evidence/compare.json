@@ -1,0 +1,185 @@
+{
+  "unique": false,
+  "left_proposes": [
+    [
+      "冬",
+      "木作"
+    ],
+    [
+      "安",
+      "版画"
+    ],
+    [
+      "春",
+      "陶塑"
+    ],
+    [
+      "柏",
+      "装帧"
+    ],
+    [
+      "竹",
+      "摄影"
+    ]
+  ],
+  "right_proposes": [
+    [
+      "冬",
+      "陶塑"
+    ],
+    [
+      "安",
+      "装帧"
+    ],
+    [
+      "春",
+      "木作"
+    ],
+    [
+      "柏",
+      "版画"
+    ],
+    [
+      "竹",
+      "摄影"
+    ]
+  ],
+  "by_participant": {
+    "left": [
+      {
+        "person": "冬",
+        "left_proposes": {
+          "partner": "木作",
+          "rank": 1
+        },
+        "right_proposes": {
+          "partner": "陶塑",
+          "rank": 2
+        }
+      },
+      {
+        "person": "安",
+        "left_proposes": {
+          "partner": "版画",
+          "rank": 1
+        },
+        "right_proposes": {
+          "partner": "装帧",
+          "rank": 2
+        }
+      },
+      {
+        "person": "春",
+        "left_proposes": {
+          "partner": "陶塑",
+          "rank": 1
+        },
+        "right_proposes": {
+          "partner": "木作",
+          "rank": 2
+        }
+      },
+      {
+        "person": "柏",
+        "left_proposes": {
+          "partner": "装帧",
+          "rank": 1
+        },
+        "right_proposes": {
+          "partner": "版画",
+          "rank": 2
+        }
+      },
+      {
+        "person": "竹",
+        "left_proposes": {
+          "partner": "摄影",
+          "rank": 1
+        },
+        "right_proposes": {
+          "partner": "摄影",
+          "rank": 1
+        }
+      },
+      {
+        "person": "荷",
+        "left_proposes": {
+          "partner": null,
+          "rank": null
+        },
+        "right_proposes": {
+          "partner": null,
+          "rank": null
+        }
+      }
+    ],
+    "right": [
+      {
+        "person": "摄影",
+        "left_proposes": {
+          "partner": "竹",
+          "rank": 1
+        },
+        "right_proposes": {
+          "partner": "竹",
+          "rank": 1
+        }
+      },
+      {
+        "person": "木作",
+        "left_proposes": {
+          "partner": "冬",
+          "rank": 2
+        },
+        "right_proposes": {
+          "partner": "春",
+          "rank": 1
+        }
+      },
+      {
+        "person": "版画",
+        "left_proposes": {
+          "partner": "安",
+          "rank": 2
+        },
+        "right_proposes": {
+          "partner": "柏",
+          "rank": 1
+        }
+      },
+      {
+        "person": "织物",
+        "left_proposes": {
+          "partner": null,
+          "rank": null
+        },
+        "right_proposes": {
+          "partner": null,
+          "rank": null
+        }
+      },
+      {
+        "person": "装帧",
+        "left_proposes": {
+          "partner": "柏",
+          "rank": 2
+        },
+        "right_proposes": {
+          "partner": "安",
+          "rank": 1
+        }
+      },
+      {
+        "person": "陶塑",
+        "left_proposes": {
+          "partner": "春",
+          "rank": 2
+        },
+        "right_proposes": {
+          "partner": "冬",
+          "rank": 1
+        }
+      }
+    ]
+  }
+}

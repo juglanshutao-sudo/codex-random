@@ -59,7 +59,10 @@ class Interpolation(unittest.TestCase):
             self.assertAlmostEqual(math.fsum(b), 1.0, delta=2e-10)
 
     def test_input_errors(self):
-        for degree in (0, 25, 2.5):
+        for x in (math.nan, math.inf, -math.inf, 1e20, math.nextafter(1, 2)):
+            with self.assertRaises(ValueError):
+                layout("uniform", 24).basis(x)
+        for degree in (0, 25, 2.5, True):
             with self.assertRaises(ValueError):
                 layout("uniform", degree)
         with self.assertRaises(ValueError):

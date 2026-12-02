@@ -1,0 +1,3 @@
+[] in step-free ['fare-in', 'lift-east'] out step-free None in unrestricted ['fare-in', 'lift-east']
+['lift-east'] in step-free ['fare-in', 'lift-west'] out step-free None in unrestricted ['fare-in', 'lift-west']
+['lift-east', 'lift-west'] in step-free None out step-free None in unrestricted ['fare-in', 'stairs']

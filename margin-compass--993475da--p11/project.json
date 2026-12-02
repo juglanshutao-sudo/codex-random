@@ -2,11 +2,44 @@
   "name": "Margin Compass",
   "slot": "P11",
   "category": "E",
-  "description": "扫描编辑在本机估计印刷页斜率，对照预览、确认或覆盖角度，并导出可追溯的纠偏图。",
+  "description": "扫描编辑在本机估计印刷页斜率，按页复核或覆盖角度，支持批量决定、失败恢复和纠偏图追溯。",
   "mechanism": "按已知角度渲染原创页，提取笔画的行投影特征，以岭回归拟合连续角度，隔离字体、种子及版式执行留出验证。",
-  "entrypoint": "python -m margin_compass --help",
-  "status": "V1",
+  "entrypoint": "margin_compass/__main__.py",
+  "status": "已完成 · 独立终验通过",
   "preview": "example/review/preview.png",
   "example_output": "example/final/corrected.png",
-  "evidence": ["evidence/holdout.json", "evidence/real-scan.json", "example/final/provenance.json"]
+  "evidence": [
+    "evidence/holdout.json",
+    "evidence/real-scan.json",
+    "example/final/provenance.json",
+    "evidence/batch-replay.json"
+  ],
+  "project_id": "20261201-993475da-P11",
+  "batch_id": "20261201-993475da",
+  "path": "margin-compass--993475da--p11",
+  "owner": "/root/p11",
+  "core_mechanism": "从已知角度的原创合成文档拟合投影特征回归，隔离留出字体或布局，重新渲染已确认纠偏图",
+  "version": "V3",
+  "review": "reviews/README.md",
+  "demo": "example/review/preview.png",
+  "run": "python -m margin_compass inspect example/press-sheet.jpg --out my-review",
+  "assurance": {
+    "exploratory": false,
+    "demand_counted": true,
+    "demand_source": "https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html#rotation--deskewing",
+    "decision": "accepted",
+    "reviewers": [
+      {
+        "role": "acceptance",
+        "agent": "/root/systems_review",
+        "report": "reviews/acceptance.md",
+        "revision": "720f039e8fe67e8337e5f9b8421f900fd61f7d0a"
+      }
+    ],
+    "verification": [
+      "evidence/batch-replay.json",
+      "example/review/preview.png"
+    ],
+    "final_code_commit": "720f039e8fe67e8337e5f9b8421f900fd61f7d0a"
+  }
 }

@@ -1,0 +1,3 @@
+uses=('Int', 'Bool'), quantified=True, assignments=[('Int', 'Bool')]
+uses=('Int', 'Bool'), quantified=False, assignments=[]
+uses=('Bool', 'Bool'), quantified=False, assignments=[('Bool',)]

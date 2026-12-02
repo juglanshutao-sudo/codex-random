@@ -1,0 +1,7 @@
+review       step=0   range=[0.2, 0.8] counts=[0, 0, 4] expected=[0, 0, 4]
+review       step=0.1 range=[0.2, 0.8] counts=[0, 0, 4] expected=[0, 0, 4]
+review       step=0.2 range=[0.2, 0.8] counts=[0, 0, 4] expected=[0, 0, 4]
+near-outside step=0   range=[0.2, 0.8] counts=[1, 1, 2] expected=[1, 1, 2]
+near-outside step=0.1 range=[0.2, 0.8] counts=[1, 1, 2] expected=[1, 1, 2]
+near-outside step=0.2 range=[0.2, 0.8] counts=[1, 1, 2] expected=[1, 1, 2]
+off-grid     step=0.5 range=[0.4, 0.65] counts=[1, 1, 2] expected=[1, 1, 2]

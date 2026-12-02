@@ -1,0 +1,29 @@
+{
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "category": "D",
+  "core_mechanism": "有限语法按剩余韵律状态计数或加权，按可完成分支抽样",
+  "purpose": "诗作者约束韵脚与重音生成可复演诗页",
+  "main_user_action": "选择词库、格律和种子并导出诗集",
+  "inputs_outputs": "词典、规则、种子 → 诗行及推导",
+  "project_path": "footfall-press--6e0609a3--p14",
+  "title": "Footfall Press · 步声诗印",
+  "version": "V3",
+  "status": "研发与独立验收通过",
+  "accepted": true,
+  "exploratory": false,
+  "v1_commit": "c695870c103a7f92113d103570a79dd0e853fa77",
+  "independent_reviewers": [
+    "/root/review_systems"
+  ],
+  "run": "python3 press.py inspect examples/lock.json",
+  "demo": "examples/lock.md",
+  "evidence": [
+    "evidence/V1.md",
+    "evidence/V3.md"
+  ],
+  "reviewed_commit": "ce603557a53e4326074fbc73e020cdadbaf5c0d6",
+  "review": "docs/reviews/README.md"
+}

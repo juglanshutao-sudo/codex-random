@@ -9,7 +9,7 @@
   "purpose": "地学资料整理员合并多趟井曲线",
   "core_mechanism": "按深度轴、显式单位、曲线出现次序和来源解决重叠及缺失",
   "inputs_outputs": "LAS 2.0 文件 → 深度表、逐值来源和冲突报告",
-  "status": "已通过独立终验",
+  "status": "已交付 · 独立终验通过",
   "version": "V3",
   "verified_code_versions": {
     "V1": "92e8bae6765e86d8dce21c9e81e5ee556aa8fc73",
@@ -18,7 +18,12 @@
   },
   "owner": "/root/p05",
   "review": "reviews/README.md",
-  "run": "python3 -B splice.py merge examples/forge/plan.json result",
-  "demo": "evidence/forge/depth.csv",
-  "research": false
+  "run": "python3 splice.py merge examples/forge/plan.json result",
+  "demo": "evidence/full-run.json",
+  "research": false,
+  "delivery": {
+    "default_branch": "main",
+    "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+    "tree_at_checkpoint": "7cefb7618b06c29e1d7d797e2118d0a5abfa537b"
+  }
 }

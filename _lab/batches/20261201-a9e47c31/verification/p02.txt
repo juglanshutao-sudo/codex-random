@@ -1,0 +1,19 @@
+p02 brownian-barrier--a9e47c31--p02
+Code snapshot eebec1ac12ebb72e3656c6c420bb7e2329f13d0d
+Extracted from git archive into a fresh temporary directory.
+$ python3 -B -m unittest discover -v
+test_one_observation_has_exact_normal_target (test_continuity.KilledDensityTests.test_one_observation_has_exact_normal_target) ... ok
+test_two_dates_near_zero_orthant_probability (test_continuity.KilledDensityTests.test_two_dates_near_zero_orthant_probability) ... ok
+test_bridge_at_and_below_barrier (test_experiment.BarrierTests.test_bridge_at_and_below_barrier) ... ok
+test_change_of_length_unit (test_experiment.BarrierTests.test_change_of_length_unit) ... ok
+test_intervals_and_tiny_weights (test_experiment.BarrierTests.test_intervals_and_tiny_weights) ... ok
+test_paired_uncertainty (test_experiment.BarrierTests.test_paired_uncertainty) ... ok
+test_reflection_oracle (test_experiment.BarrierTests.test_reflection_oracle) ... ok
+test_seed_replay_and_nested_grid (test_experiment.BarrierTests.test_seed_replay_and_nested_grid) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.016s
+
+OK
+
+exit 0

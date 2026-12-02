@@ -1,0 +1,5 @@
+# IRT reference fixtures
+
+These nine original binaries and accompanying Schematron assertions come from [IRT SCF / STL2STLXML, commit dc839a1](https://github.com/IRT-Open-Source/scf/tree/dc839a1d9178986a313f687eb8742bae53b41535/modules/STL2STLXML/tests). The binaries are from `files/`, the assertions from `schema/`. Each retains its upstream name. The upstream [license](LICENSE) and [notice](NOTICE) apply. Requirement 0166 covers the six upper Latin columns, and 0208 covers short, private and reserved extension chains. These are test vectors created by IRT, not programme material.
+
+The comparison extracts the second subtitle's expected text from the source assertions. The first Latin test represents the leading no-break space as a separate XML element, while this CLI renders U+00A0 in its text. The comparator checks it explicitly, then compares the remaining text against the XML string value. For requirement 0208 it applies the source assertion's whitespace normalization. On the FE sample it also compares the private payload against the base64 expected by the upstream assertion. It does not execute the full Schematron suite, which targets an XML document.

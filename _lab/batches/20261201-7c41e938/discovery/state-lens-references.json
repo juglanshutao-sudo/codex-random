@@ -1,0 +1,26 @@
+[
+  {
+    "repo": "LearnLib/automatalib",
+    "path": "README.md",
+    "url": "https://github.com/LearnLib/automatalib/blob/HEAD/README.md",
+    "blob_sha": "ec23a03d7979b45e35a6413e64a17fbc8da519b6",
+    "inspected": "GitHub connector returned opening lines",
+    "observation": "README 支持 Mealy 机、模型序列化及多种图模型；本项目选择全定义确定模型。"
+  },
+  {
+    "repo": "DES-Lab/AALpy",
+    "path": "README.md",
+    "url": "https://github.com/DES-Lab/AALpy/blob/HEAD/README.md",
+    "blob_sha": "f7c9f96b96cbc0cd62ee6539d3e5175da6249aab",
+    "inspected": "GitHub connector returned opening lines",
+    "observation": "README 强调黑箱模型学习，比较对象是显式模型的可用性及反例接口，本项目输入已知表。"
+  },
+  {
+    "repo": "networkx/networkx",
+    "path": "networkx/algorithms/shortest_paths/unweighted.py",
+    "url": "https://github.com/networkx/networkx/blob/HEAD/networkx/algorithms/shortest_paths/unweighted.py",
+    "blob_sha": "4dffeb51825dca4c04ed09fffc48fc93a3d7e63d",
+    "inspected": "GitHub connector returned opening lines",
+    "observation": "无权图最短路源码通过层次搜索维护可达距离和 cutoff，借鉴可复核的最短性标尺。"
+  }
+]

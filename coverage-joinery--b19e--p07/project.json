@@ -1,0 +1,42 @@
+{
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P07",
+  "slot": "P07",
+  "title": "Coverage Joinery",
+  "category": "C",
+  "project_path": "coverage-joinery--b19e--p07",
+  "owner": "/root/p07",
+  "purpose": "构建人员合并分片测试的行和分支覆盖证据",
+  "main_user_action": "导入 LCOV tracefiles，按定义位置与校验值检查可合并性",
+  "core_mechanism": "按源、行和分支身份聚合计数，区别未执行与未知，报告不能对齐的记录",
+  "inputs_outputs": "LCOV 文件→可重新导入的合并文件、冲突及来源审计",
+  "distinct_from_related_projects": "其他项目以图像和文本溯源为主，本项维护覆盖计数与缺失语义",
+  "status": "已完成",
+  "version": "V3",
+  "v1_source_commit": "09b4e0439fe46cbcd417a6e2ad0c7a2250e05ccc",
+  "research": false,
+  "demo": "evidence/v1/merged.info",
+  "review": "reviews/README.md",
+  "run": "python joinery.py merge examples/negative.info examples/range.info --out joined",
+  "iterations": "NOTES.md",
+  "verified_source_commit": "822f6dad7b83f1df5464a1114e36ed56beb703ce",
+  "verified_files": {
+    "joinery.py": "dafe2e5995942c37c444bf461ef017d1edc99145f9a0c8aa7d4557061af00dd0",
+    "tests/test_joinery.py": "d67634ab622c578dcbea03835c85422ae105534a68d5f4624ec730dcfba62732",
+    "tools/capture.py": "10a0afca80691cb17342d7e9bd2b8b8fce801d6f20ff2ad1bb78450f204f629b",
+    "tools/verify_capture.py": "e27e0711472433cc6250b87d8cdad4ec2bebaff39c6cfa1ec853cfe411130a4a",
+    "tools/verify_impact.py": "7324e32aecf21ce4b1ae47a4b364d89d3433f51fbfa10dc08bfe95475a2a79e2"
+  },
+  "review_records": [
+    {
+      "reviewer": "/root/p13",
+      "path": "reviews/final.md"
+    }
+  ],
+  "evidence_files": [
+    "evidence/impact.txt",
+    "evidence/v1/merged.info"
+  ],
+  "demand_evidence": "NOTES.md",
+  "release_summary": "合并真实 GCC 覆盖分片，可逐行说明计数来源及去掉一个分片后失去的覆盖。"
+}

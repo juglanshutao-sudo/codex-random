@@ -1,0 +1,20 @@
+{
+  "name": "Quayside / last ferry",
+  "input_sha256": "f72ab2ac73c015416ff96dd8ab6857ba62c3bce2bad34897198d15632b1290a8",
+  "svg_sha256": "8ceebfefc4d32eb9447c4a6ec1dcf53f8982b90659e169bc27c6be1fa39b93e9",
+  "requested_error_codes": 1,
+  "stop_count": 78,
+  "segment_count": 5,
+  "audit": {
+    "max_error_codes": 0.8160845081116419,
+    "worst_offset": 0.9442138671875,
+    "worst_segment": 5,
+    "distinct_positions": 10698
+  },
+  "context_srgb": {
+    "foreground": null,
+    "background": null
+  },
+  "metric": "max absolute straight sRGB or alpha component difference times 255",
+  "scope": "finite sample grid plus each stop interval and both sides of boundaries"
+}

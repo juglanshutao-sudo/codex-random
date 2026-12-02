@@ -1,0 +1,45 @@
+{
+  "source_grade_counts": {
+    "(1, 0)": 777,
+    "(0, 1)": 1164
+  },
+  "all_original_records_rescored": 1941,
+  "invalid_batches": [
+    {
+      "flags": [
+        0,
+        0
+      ],
+      "exit": 2,
+      "error": "steel: line 3 (bad-grade): TypeOfSteel_A300 and TypeOfSteel_A400 must be (1,0) or (0,1); got (0,0)",
+      "committed_rows": 0
+    },
+    {
+      "flags": [
+        1,
+        1
+      ],
+      "exit": 2,
+      "error": "steel: line 3 (bad-grade): TypeOfSteel_A300 and TypeOfSteel_A400 must be (1,0) or (0,1); got (1,1)",
+      "committed_rows": 0
+    },
+    {
+      "flags": [
+        0.5,
+        0.5
+      ],
+      "exit": 2,
+      "error": "steel: line 3 (bad-grade): TypeOfSteel_A300 and TypeOfSteel_A400 must be (1,0) or (0,1); got (0.5,0.5)",
+      "committed_rows": 0
+    },
+    {
+      "flags": [
+        2,
+        -1
+      ],
+      "exit": 2,
+      "error": "steel: line 3 (bad-grade): TypeOfSteel_A300 and TypeOfSteel_A400 must be (1,0) or (0,1); got (2,-1)",
+      "committed_rows": 0
+    }
+  ]
+}

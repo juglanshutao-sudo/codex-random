@@ -1,0 +1,19 @@
+test_attachment_cli_reads_stdin_replays_both_derivations (test_terrace.CliTests.test_attachment_cli_reads_stdin_replays_both_derivations) ... ok
+test_compare_nested_splits_and_identical_ranks (test_terrace.CliTests.test_compare_nested_splits_and_identical_ranks) ... ok
+test_compare_reports_shared_rule_and_one_sided_attachment_spans (test_terrace.CliTests.test_compare_reports_shared_rule_and_one_sided_attachment_spans) ... ok
+test_invalid_json_and_duplicate_object_keys_cli (test_terrace.CliTests.test_invalid_json_and_duplicate_object_keys_cli) ... ok
+test_invalid_rank_and_unrecognized_tokens_have_distinct_outcomes (test_terrace.CliTests.test_invalid_rank_and_unrecognized_tokens_have_distinct_outcomes) ... ok
+test_catalan_full_precision_and_high_rank (test_terrace.ForestTests.test_catalan_full_precision_and_high_rank) ... ok
+test_compare_disjoint_changes_with_relabeled_leaves (test_terrace.ForestTests.test_compare_disjoint_changes_with_relabeled_leaves) ... ok
+test_duplicate_rules_are_set_semantics_even_when_ids_have_gaps (test_terrace.ForestTests.test_duplicate_rules_are_set_semantics_even_when_ids_have_gaps) ... ok
+test_empty_sentence_and_lexical_boundaries (test_terrace.ForestTests.test_empty_sentence_and_lexical_boundaries) ... ok
+test_every_rank_matches_leftmost_rewrite_enumeration (test_terrace.ForestTests.test_every_rank_matches_leftmost_rewrite_enumeration) ... ok
+test_extra_dead_rules_do_not_add_chart_pair_probes (test_terrace.ForestTests.test_extra_dead_rules_do_not_add_chart_pair_probes) ... ok
+test_index_preserves_rule_order_and_unreachable_productive_symbols (test_terrace.ForestTests.test_index_preserves_rule_order_and_unreachable_productive_symbols) ... ok
+test_rank_schedules_left_major_right_minor_within_split (test_terrace.ForestTests.test_rank_schedules_left_major_right_minor_within_split) ... ok
+test_reject_non_cnf_bad_symbols_and_input_shapes (test_terrace.ForestTests.test_reject_non_cnf_bad_symbols_and_input_shapes) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.480s
+
+OK

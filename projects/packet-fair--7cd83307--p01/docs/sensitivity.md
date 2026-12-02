@@ -1,0 +1,5 @@
+# Secondary quantum sweep
+
+The original 24 mixed-size and burst traffic seeds stay fixed. For each seed replay with Q = 100, 375, 750, 1,500, 3,000 and 6,000 bytes. Reuse the single packet-RR baseline per input. Track absolute small-flow share error on the two saturated flows at both 4,500 and 96,000 byte-times. Separately track burst p95 queue wait for arrivals before 96,000, observing them until dispatch. Save both workload fingerprints as pairing keys and report per-quantum extrema and medians.
+
+This is a post-review sensitivity analysis. Reviewers had already observed the sign reversal at Q=6,000 on these seeds. The remaining quanta and early fairness window explore how the reversal varies with the service budget. Replaying a fixed trace at several quanta repeats the same experimental unit. A pair reverses if burst p95 is strictly lower than RR at Q=1,500 and strictly higher than RR at Q=6,000. The handcrafted third-flow trace checks a separate mechanism: two backlogged queues of 100-byte packets bracket one sparse arrival at t=1.

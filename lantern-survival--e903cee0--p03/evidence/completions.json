@@ -1,0 +1,34 @@
+{
+  "horizon": 5,
+  "n": 4,
+  "lower_days": 3.5,
+  "upper_days": 4.0,
+  "lower_total_days": 14,
+  "upper_total_days": 16,
+  "witnesses": [
+    {
+      "observed_day": 2,
+      "event": 1,
+      "early_failure": 2,
+      "late_failure": 2
+    },
+    {
+      "observed_day": 2,
+      "event": 0,
+      "early_failure": 3,
+      "late_failure": 5
+    },
+    {
+      "observed_day": 4,
+      "event": 1,
+      "early_failure": 4,
+      "late_failure": 4
+    },
+    {
+      "observed_day": 6,
+      "event": 0,
+      "early_failure": 7,
+      "late_failure": 7
+    }
+  ]
+}

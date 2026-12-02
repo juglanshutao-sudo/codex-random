@@ -1,6 +1,5 @@
 """Original monophonic test instrument. Sample-accurate ground truth in frame units."""
 import wave
-from pathlib import Path
 
 import numpy as np
 
@@ -39,7 +38,8 @@ def synthesize(tokens, seed, *, cents=25, noise=.045):
 
 
 def write_wave(path, signal):
-    with wave.open(str(path), "wb") as out:
+    target = path if hasattr(path, "write") else str(path)
+    with wave.open(target, "wb") as out:
         out.setparams((1, 2, RATE, 0, "NONE", "not compressed"))
         out.writeframes(np.rint(np.clip(signal, -1, 1) * 32767).astype("<i2").tobytes())
 
@@ -78,21 +78,30 @@ def features(signal):
 
 class FrameModel:
     """Gaussian discriminant with shared shrinkage covariance, balanced class priors."""
-    def __init__(self, means, precision):
+    def __init__(self, means, precision, distance_limits):
         self.means = np.asarray(means)
         self.precision = np.asarray(precision)
+        self.distance_limits = np.asarray(distance_limits)
 
     @classmethod
     def fit(cls, x, y):
+        if set(np.unique(y)) != set(range(len(LABELS))):
+            raise ValueError("training set needs every class; try more phrases")
         means = np.stack([x[y == k].mean(axis=0) for k in range(len(LABELS))])
         residuals = x - means[y]
         covariance = residuals.T @ residuals / len(x)
         diag = np.diag(np.maximum(np.diag(covariance), .001))
-        return cls(means, np.linalg.inv(.85 * covariance + .15 * diag))
+        precision = np.linalg.inv(.85 * covariance + .15 * diag)
+        distances = np.einsum("ti,ij,tj->t", residuals, precision, residuals)
+        limits = [np.quantile(distances[y == k], .995) for k in range(len(LABELS))]
+        return cls(means, precision, limits)
+
+    def distances(self, x):
+        delta = x[:, None, :] - self.means
+        return np.einsum("tki,ij,tkj->tk", delta, self.precision, delta)
 
     def posteriors(self, x):
-        delta = x[:, None, :] - self.means
-        logits = -.5 * np.einsum("tki,ij,tkj->tk", delta, self.precision, delta)
+        logits = -.5 * self.distances(x)
         probs = np.exp(logits - logits.max(axis=1, keepdims=True))
         return probs / probs.sum(axis=1, keepdims=True)
 

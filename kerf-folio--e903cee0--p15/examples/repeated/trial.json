@@ -1,0 +1,53 @@
+{
+  "schema": "kerf-folio/1",
+  "unit": "mm",
+  "machine": "Demo bed 02",
+  "material": "Birch, training strip",
+  "source": "Synthetic readings for transfer-sensitivity example",
+  "stock_mm": 3.0,
+  "kerf_mm": 0.16,
+  "step_mm": 0.04,
+  "count": 7,
+  "observations": [
+    {
+      "slot": 3,
+      "fit": "snug",
+      "opening_mm": null,
+      "source": "Illustrative chosen fit against sheet edge"
+    },
+    {
+      "slot": 4,
+      "fit": "snug",
+      "opening_mm": 2.98,
+      "source": "Illustrative caliper reading A"
+    },
+    {
+      "slot": 5,
+      "fit": "slip",
+      "opening_mm": 3.04,
+      "source": "Illustrative caliper reading B"
+    },
+    {
+      "slot": 6,
+      "fit": "loose",
+      "opening_mm": 3.12,
+      "source": "Illustrative caliper reading C"
+    }
+  ],
+  "selection": {
+    "observation": 1,
+    "kerf_observations": [
+      2,
+      3,
+      4
+    ],
+    "kerf_range_mm": [
+      0.14,
+      0.2
+    ],
+    "kerf_source": "median full kerf from recorded openings",
+    "full_kerf_mm": 0.16,
+    "finished_clearance_mm": -0.04,
+    "stock_slot_path_mm": 2.8
+  }
+}

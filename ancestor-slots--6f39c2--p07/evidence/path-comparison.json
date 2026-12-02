@@ -1,0 +1,75 @@
+[
+  {
+    "generation": 4,
+    "target": "@A4@",
+    "expected_routes": 8,
+    "ordinals": [
+      1,
+      2,
+      5,
+      8
+    ],
+    "enumerated": 8,
+    "enumerate_ms": 0.015,
+    "four_queries_ms": 0.367,
+    "exact": true
+  },
+  {
+    "generation": 8,
+    "target": "@A8@",
+    "expected_routes": 128,
+    "ordinals": [
+      1,
+      42,
+      65,
+      128
+    ],
+    "enumerated": 128,
+    "enumerate_ms": 0.177,
+    "four_queries_ms": 0.724,
+    "exact": true
+  },
+  {
+    "generation": 12,
+    "target": "@A12@",
+    "expected_routes": 2048,
+    "ordinals": [
+      1,
+      682,
+      1025,
+      2048
+    ],
+    "enumerated": 2048,
+    "enumerate_ms": 2.439,
+    "four_queries_ms": 1.527,
+    "exact": true
+  },
+  {
+    "generation": 16,
+    "target": "@A16@",
+    "expected_routes": 32768,
+    "ordinals": [
+      1,
+      10922,
+      16385,
+      32768
+    ],
+    "enumerated": 32768,
+    "enumerate_ms": 92.543,
+    "four_queries_ms": 3.532,
+    "exact": true
+  },
+  {
+    "generation": 80,
+    "target": "@A80@",
+    "expected_routes": 604462909807314587353088,
+    "ordinals": [
+      1,
+      201487636602438195784362,
+      302231454903657293676545,
+      604462909807314587353088
+    ],
+    "four_queries_ms": 9.375,
+    "exact": true
+  }
+]

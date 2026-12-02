@@ -1,0 +1,48 @@
+{
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P02",
+  "slot": "P02",
+  "title": "Rack Reuse",
+  "category": "G",
+  "project_path": "rack-reuse--b19e--p02",
+  "owner": "/root/p02",
+  "purpose": "研究缓存容量按字节计的对象工作负荷",
+  "main_user_action": "导入跟踪或生成负载，扫描容量和对象分布",
+  "core_mechanism": "按单位大小收益进行带老化的驱逐，与字节容量相同的 LRU 配对",
+  "inputs_outputs": "对象键和字节数→命中字节、请求指标与反例",
+  "distinct_from_related_projects": "scan-gate 研究准入历史跨扫描恢复，本项比较变长对象驱逐和字节命中",
+  "status": "已完成",
+  "version": "V3",
+  "v1_source_commit": "8a5c5533d2f8d3689f9cae7dd06a2fc24e2c7201",
+  "research": true,
+  "demo": "evidence/v1/summary.csv",
+  "review": "reviews/README.md",
+  "run": "python rack.py replay examples/large-reuse.csv --capacity 3",
+  "iterations": "ITERATIONS.md",
+  "verified_source_commit": "a7c045d38d86b618100b6ab33f19030fe2654249",
+  "verified_files": {
+    "locality.py": "3777323aa2c17f57b6764cf5450bd264534f995a46c2587abef7848dc0b2c9a2",
+    "rack.py": "40100192fe74c0616c2c66c8ef5468e19a1631db10189703362d71e01cdd63a0",
+    "test_rack.py": "cb33d09e62ac79ea61d1a96d7092823efdd8d32977c9c44737f943ae0cf1900f"
+  },
+  "review_records": [
+    {
+      "reviewer": "/root/p11",
+      "path": "reviews/literature-final.md"
+    },
+    {
+      "reviewer": "/root/methods",
+      "path": "reviews/method-final.md"
+    },
+    {
+      "reviewer": "/root/reproduce",
+      "path": "reviews/reproduction-final.md"
+    }
+  ],
+  "evidence_files": [
+    "evidence/locality.csv",
+    "evidence/v1/summary.csv"
+  ],
+  "demand_evidence": null,
+  "release_summary": "变长缓存的字节命中率会随热门对象大小和请求次序翻转。135 次原始运行和 45 次局部性试验保留了每组分母。"
+}

@@ -1,0 +1,18 @@
+test_gtfs_clock (test_service_delta.Kernel.test_gtfs_clock) ... ok
+test_multiset_oracle_with_renumbering (test_service_delta.Kernel.test_multiset_oracle_with_renumbering) ... ok
+test_bookable_stop (test_service_delta.Workflow.test_bookable_stop) ... ok
+test_clock_collision_and_source_lines (test_service_delta.Workflow.test_clock_collision_and_source_lines) ... ok
+test_corrupt_archive_and_missing_timetable (test_service_delta.Workflow.test_corrupt_archive_and_missing_timetable) ... ok
+test_directory_and_zip_entrypoint_strict_mode (test_service_delta.Workflow.test_directory_and_zip_entrypoint_strict_mode) ... ok
+test_exception_only_calendar (test_service_delta.Workflow.test_exception_only_calendar) ... ok
+test_frequency_and_one_sided_coverage (test_service_delta.Workflow.test_frequency_and_one_sided_coverage) ... ok
+test_id_roll_and_unordered_stops (test_service_delta.Workflow.test_id_roll_and_unordered_stops) ... ok
+test_invalid_feed_fails_without_writing (test_service_delta.Workflow.test_invalid_feed_fails_without_writing) ... ok
+test_missing_all_stops_for_one_trip (test_service_delta.Workflow.test_missing_all_stops_for_one_trip) ... ok
+test_missing_clock_is_local_and_no_later_substitution (test_service_delta.Workflow.test_missing_clock_is_local_and_no_later_substitution) ... ok
+test_timezone_mismatch (test_service_delta.Workflow.test_timezone_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.437s
+
+OK

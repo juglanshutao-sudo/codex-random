@@ -1,0 +1,147 @@
+{
+  "cues": 4,
+  "inline_marks": 4,
+  "overlap_starts": 1,
+  "crossing_cues": 1,
+  "outside": "reject",
+  "anchors": 3,
+  "cue_timings": [
+    {
+      "line": 17,
+      "id": "departure",
+      "source_ms": [
+        0,
+        3600
+      ],
+      "target_ms": [
+        1000,
+        5500
+      ],
+      "inline_ms": [],
+      "first_band": "1",
+      "last_band": "1"
+    },
+    {
+      "line": 21,
+      "id": "over-the-cut",
+      "source_ms": [
+        4000,
+        8600
+      ],
+      "target_ms": [
+        6000,
+        11100
+      ],
+      "inline_ms": [
+        [
+          5200,
+          7500
+        ],
+        [
+          6000,
+          8500
+        ],
+        [
+          7400,
+          9900
+        ]
+      ],
+      "first_band": "1",
+      "last_band": "2"
+    },
+    {
+      "line": 26,
+      "id": "response",
+      "source_ms": [
+        8000,
+        10500
+      ],
+      "target_ms": [
+        10500,
+        13000
+      ],
+      "inline_ms": [
+        [
+          9000,
+          11500
+        ]
+      ],
+      "first_band": "2",
+      "last_band": "2"
+    },
+    {
+      "line": 32,
+      "id": null,
+      "source_ms": [
+        10500,
+        12000
+      ],
+      "target_ms": [
+        13000,
+        14500
+      ],
+      "inline_ms": [],
+      "first_band": "2",
+      "last_band": "2"
+    }
+  ],
+  "bands": [
+    {
+      "band": "before",
+      "source_interval_ms": [
+        null,
+        0
+      ],
+      "target_interval_ms": [
+        null,
+        1000
+      ],
+      "slope": "1",
+      "marks": 0,
+      "cue_spans": 0
+    },
+    {
+      "band": "1",
+      "source_interval_ms": [
+        0,
+        6000
+      ],
+      "target_interval_ms": [
+        1000,
+        8500
+      ],
+      "slope": "5/4",
+      "marks": 4,
+      "cue_spans": 2
+    },
+    {
+      "band": "2",
+      "source_interval_ms": [
+        6000,
+        12000
+      ],
+      "target_interval_ms": [
+        8500,
+        14500
+      ],
+      "slope": "1",
+      "marks": 8,
+      "cue_spans": 3
+    },
+    {
+      "band": "after",
+      "source_interval_ms": [
+        12000,
+        null
+      ],
+      "target_interval_ms": [
+        14500,
+        null
+      ],
+      "slope": "1",
+      "marks": 0,
+      "cue_spans": 0
+    }
+  ],
+  "mode": "apply"
+}

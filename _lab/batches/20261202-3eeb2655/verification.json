@@ -1,0 +1,570 @@
+{
+  "source_commit": "3df881250a6c9a11537d3e4db022e7a43f8ddfb7",
+  "python": "3.12.14",
+  "browser": true,
+  "projects": [
+    {
+      "slot": "P01",
+      "directory": "projects/record-stop--3eeb--p01",
+      "tree": "ae93f39fe5792a0061114be5e7f722010654e71b",
+      "checks": [
+        {
+          "command": "python -B -m unittest -q",
+          "exit_code": 0,
+          "output_tail": [
+            "----------------------------------------------------------------------",
+            "Ran 5 tests in 0.056s",
+            "",
+            "OK"
+          ]
+        },
+        {
+          "command": "python -B experiment.py --verify",
+          "exit_code": 0,
+          "output_tail": [
+            "Verified exact.csv, paired.csv, trials.csv, summary.json",
+            "H: supported"
+          ]
+        },
+        {
+          "command": "python -B reviews/oracles/adaptive_oracle.py",
+          "exit_code": 0,
+          "output_tail": [
+            "(3, 3, 3, 3) frontier 87113/92400",
+            "(6, 3, 2, 1) frontier 331/630",
+            "(1, 2, 3, 6) frontier 1",
+            "rejected True",
+            "rejected 0.5"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "P02",
+      "directory": "projects/noisy-compass--3eeb--p02",
+      "tree": "0b5da9b2a4c344959674bb5e5074b3f122f3c788",
+      "checks": [
+        {
+          "command": "python -B -m unittest -q",
+          "exit_code": 0,
+          "output_tail": [
+            "----------------------------------------------------------------------",
+            "Ran 4 tests in 0.017s",
+            "",
+            "OK"
+          ]
+        },
+        {
+          "command": "python -B experiment.py --out verify-run",
+          "exit_code": 0,
+          "output_tail": [
+            "      0.8342970321273431",
+            "    ],",
+            "    \"outcome\": \"supported\"",
+            "  }",
+            "}"
+          ]
+        },
+        {
+          "command": "python -B allocation.py --primary verify-run/trials.csv.gz --out verify-allocation",
+          "exit_code": 0,
+          "output_tail": [
+            "    1.283203125,",
+            "    1.0323759058018809,",
+            "    1.5340303441981191",
+            "  ]",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "P03",
+      "directory": "projects/clock-sieve--3eeb--p03",
+      "tree": "5c5d19068b86a0b23dc70e32303c12d5e385caa4",
+      "checks": [
+        {
+          "command": "python -B -m unittest -q",
+          "exit_code": 0,
+          "output_tail": [
+            "----------------------------------------------------------------------",
+            "Ran 5 tests in 0.039s",
+            "",
+            "OK"
+          ]
+        },
+        {
+          "command": "python -B reviews/replication/check_clock.py . verify-run",
+          "exit_code": 0,
+          "output_tail": [
+            "    \"ols_ppm\": 80.0,",
+            "    \"anchor_ppm\": 80.0,",
+            "    \"lp_ppm\": 80.0",
+            "  }",
+            "}"
+          ]
+        },
+        {
+          "command": "python -B reviews/review_p03.py .",
+          "exit_code": 0,
+          "output_tail": [
+            "480/480 regenerated exact input digests",
+            "{'lp': 6.394884621840902e-14, 'ols': 1.1368683772161603e-13, 'anchor': 7.105427357601002e-14}",
+            "outlier stress [first/last] x [lp,anchor] median absolute ppm [[6.7436759542908895, 0.078441220342546], [6.726230025307903, 0.049550984387399105]]"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "P04",
+      "directory": "projects/shelf-shadow--3eeb--p04",
+      "tree": "8c41f40e1518c47af1e05d5d660984b0f0bb2a65",
+      "checks": [
+        {
+          "command": "python -B -m unittest -q",
+          "exit_code": 0,
+          "output_tail": [
+            "----------------------------------------------------------------------",
+            "Ran 12 tests in 0.022s",
+            "",
+            "OK"
+          ]
+        },
+        {
+          "command": "python -B reviews/review_p04.py",
+          "exit_code": 0,
+          "output_tail": [
+            "Feasible latent vectors / min-max loss 3185 0.0 4.0",
+            "Direct root interval 3.3082466253020986 8.96038873680984",
+            "Coverage on fixed stock grids: 1908 0.9551252868015361",
+            "Raw observations, runs, gain discrepancy 230400 960 2.1094237467877974e-14",
+            "{'poisson_c5': (2.89239, 2.91533), 'poisson_c8': (0.94676, 1.02229), 'binomial_c8': (-0.93773, -0.92591), 'negbin_c8': (0.55325, 0.55325), 'mixture_linked': (1.07527, 1.07527), 'mixture_permuted': (1.94973, 1.94996)}"
+          ]
+        },
+        {
+          "command": "python -B shelf.py fit examples/week.csv --demand-ceiling 12",
+          "exit_code": 0,
+          "output_tail": [
+            "    \"lower\": 3.308246625302101,",
+            "    \"upper\": 8.960388736809836",
+            "  },",
+            "  \"status\": \"finite\"",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "P05",
+      "directory": "projects/scene-eighths--3eeb--p05",
+      "tree": "7f035507ef153005b74e42ba7322e5ccbc0ee2f8",
+      "checks": [
+        {
+          "command": "python -B -m unittest -q",
+          "exit_code": 0,
+          "output_tail": [
+            "----------------------------------------------------------------------",
+            "Ran 10 tests in 0.142s",
+            "",
+            "OK"
+          ]
+        },
+        {
+          "command": "python -B evidence/check_layout.py",
+          "exit_code": 0,
+          "output_tail": [
+            "784 end-to-end layouts; maximum absolute 1/64-page rounding error: 3/448 page"
+          ]
+        },
+        {
+          "command": "python -B scene_eighths.py examples/tide.fountain --out verify-work-order",
+          "exit_code": 0,
+          "output_tail": [
+            "12A    2/8  INT. 候潮室 - 清晨",
+            "  12B    1/8  EXT. 渡口台阶 - 清晨",
+            "2 场 · 2 个排版页 · 逐场合计 3/8 · 取整多计 1/8 页",
+            "verify-work-order"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "P06",
+      "directory": "projects/plural-witness--3eeb--p06",
+      "tree": "780118099415ca02cac119a3c5f5fb37f5284ec2",
+      "checks": [
+        {
+          "command": "python -B -m unittest -q",
+          "exit_code": 0,
+          "output_tail": [
+            "----------------------------------------------------------------------",
+            "Ran 14 tests in 0.298s",
+            "",
+            "OK"
+          ]
+        },
+        {
+          "command": "python -B evidence/check_c.py",
+          "exit_code": 0,
+          "output_tail": [
+            "  \"counts\": 1017,",
+            "  \"expressions\": 7,",
+            "  \"comparisons\": 7119,",
+            "  \"mismatches\": 0",
+            "}"
+          ]
+        },
+        {
+          "command": "python -B plural_witness.py examples/django-pl.po --at 22 --at 111",
+          "exit_code": 0,
+          "output_tail": [
+            "  msgstr[2]   n=0",
+            "  msgstr[3]   no witness",
+            "  at n=22 → msgstr[1]",
+            "  at n=111 → msgstr[2]",
+            "  L32 warning unreachable: no uint64 count selects this index {\"index\": 3}"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "P07",
+      "directory": "projects/wheel-tags--3eeb--p07",
+      "tree": "c90ca370798706aefb6636a7ba62de78a8a2d0c4",
+      "checks": [
+        {
+          "command": "python -B -m unittest -q",
+          "exit_code": 0,
+          "output_tail": [
+            "----------------------------------------------------------------------",
+            "Ran 6 tests in 1.360s",
+            "",
+            "OK"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "P08",
+      "directory": "projects/loop-ledger--3eeb--p08",
+      "tree": "0205fbb38571c05bf67cd46e5ef8f4973328ae70",
+      "checks": [
+        {
+          "command": "python -B -m unittest -q",
+          "exit_code": 0,
+          "output_tail": [
+            "----------------------------------------------------------------------",
+            "Ran 7 tests in 0.290s",
+            "",
+            "OK"
+          ]
+        },
+        {
+          "command": "python -B evidence/readback.py",
+          "exit_code": 0,
+          "output_tail": [
+            "    }",
+            "  ],",
+            "  \"three_cycles_pcm_bytes\": 378954,",
+            "  \"preview_pcm_sha256\": \"16561e1da172330e1b5b59b9f8d0f4e2b783fdb9478d8c58a7c72fbac91eaa4a\"",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "P09",
+      "directory": "projects/salt-council--3eeb--p09",
+      "tree": "19088c709a0b4460962834468e8a9a58cc4a059d",
+      "checks": [
+        {
+          "command": "node tests/engine.test.js",
+          "exit_code": 0,
+          "output_tail": [
+            "win probe-19 44 / 26 / 39",
+            "loss probe-2 26 / 39 / 33",
+            "PASS ties, empty field, ring adjacency, simultaneous forecasts, seed replay, invalid files and six-tide limit.",
+            "PASS ledger identifies D—A and computes immutable one-worker changes including majority ties and broken routes."
+          ]
+        },
+        {
+          "command": "python tests/browser.py --stage audit",
+          "exit_code": 0,
+          "output_tail": [
+            "      0",
+            "    ],",
+            "    \"stage\": \"reveal\"",
+            "  }",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "P10",
+      "directory": "projects/mirror-verse--3eeb--p10",
+      "tree": "c8b29a6627c81f7ed31dc59c0a419d2ce4d42f67",
+      "checks": [
+        {
+          "command": "python -B -m unittest discover -s tests -q",
+          "exit_code": 0,
+          "output_tail": [
+            "----------------------------------------------------------------------",
+            "Ran 6 tests in 0.004s",
+            "",
+            "OK"
+          ]
+        },
+        {
+          "command": "python tests/browser.py --stage audit",
+          "exit_code": 0,
+          "output_tail": [
+            "      \"requests\": 6,",
+            "      \"errors\": []",
+            "    }",
+            "  ]",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "P11",
+      "directory": "projects/reed-organ--3eeb--p11",
+      "tree": "de4914db1077d7f2ef952e90695bd6dd59afb37e",
+      "checks": [
+        {
+          "command": "python -B check.py verify-take",
+          "exit_code": 0,
+          "output_tail": [
+            "  \"other_keys_shared_note_db\": -9.50363898691068,",
+            "  \"min_loaded_probe_pressure\": 0.5889230886104608,",
+            "  \"rigid_solo_max_difference\": 0.0,",
+            "  \"alternate_seed_rms_difference\": 0.0052322123682059995",
+            "}"
+          ]
+        },
+        {
+          "command": "python -B check_atlas.py",
+          "exit_code": 0,
+          "output_tail": [
+            "4 notes, 143784 frames, 4.493s, peak 0.2854, pressure 0.7451–1.0016",
+            "{\"note_paths\": 4, \"x_limits\": [150.0, 896.07], \"silent_ranks\": 1, \"regenerated_without_source\": true}"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "P12",
+      "directory": "projects/stitch-graph--3eeb--p12",
+      "tree": "0ad9ae5fbcd0753071691d9097b8ea433ecec016",
+      "checks": [
+        {
+          "command": "python -B -m unittest -q",
+          "exit_code": 0,
+          "output_tail": [
+            "----------------------------------------------------------------------",
+            "Ran 9 tests in 0.380s",
+            "",
+            "OK"
+          ]
+        },
+        {
+          "command": "python -B verify_graph.py",
+          "exit_code": 0,
+          "output_tail": [
+            "771 labeled connected weighted simple graphs (2–5 vertices): all equal independent shortest-walk oracle",
+            "four-arm star (8,2,5,11): total 33 required 26 repeat 7",
+            "same graph with parallel edge (4): total 35"
+          ]
+        },
+        {
+          "command": "python -B verify_dst.py",
+          "exit_code": 0,
+          "output_tail": [
+            "  \"end_mm\": [",
+            "    32.0,",
+            "    20.0",
+            "  ]",
+            "}"
+          ]
+        },
+        {
+          "command": "python evidence/browser_check.py audit",
+          "exit_code": 0,
+          "output_tail": [
+            "127.0.0.1 - - [02/Dec/2026 02:47:31] code 404, message File not found",
+            "127.0.0.1 - - [02/Dec/2026 02:47:31] \"GET /favicon.ico HTTP/1.1\" 404 -",
+            "127.0.0.1 - - [02/Dec/2026 02:47:32] \"GET /index.html HTTP/1.1\" 200 -",
+            "desktop 1230 860 386 / 386　结束 · 芦青 · 第 13 区 keyboard and toggles OK",
+            "mobile 390 844 386 / 386　结束 · 芦青 · 第 13 区 keyboard and toggles OK"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "P13",
+      "directory": "projects/delta-choir--3eeb--p13",
+      "tree": "b95438da7f02384771cfc7e5da9e5df218f34c15",
+      "checks": [
+        {
+          "command": "python -B -m unittest -q",
+          "exit_code": 0,
+          "output_tail": [
+            "----------------------------------------------------------------------",
+            "Ran 9 tests in 0.616s",
+            "",
+            "OK"
+          ]
+        },
+        {
+          "command": "python -B choir.py replay examples/festival.jsonl --base examples/festival.csv --verify",
+          "exit_code": 0,
+          "output_tail": [
+            "    -1  \"山谷\" × \"全票\" × \"周日\"",
+            "    +1  \"海港\" × \"全票\" × \"周日\"",
+            "  分组计数变化",
+            "    ∅",
+            "已到序号 4，连接共 3 份。"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "P14",
+      "directory": "projects/lantern-ferry--3eeb--p14",
+      "tree": "2a14a68889f67f2c4d8c45d3240ad871cae12697",
+      "checks": [
+        {
+          "command": "node tests/graph.js",
+          "exit_code": 0,
+          "output_tail": [
+            "    ],",
+            "    \"firstLegal\": 6,",
+            "    \"firstDoomed\": 5",
+            "  }",
+            "]"
+          ]
+        },
+        {
+          "command": "node tests/atlas.js",
+          "exit_code": 0,
+          "output_tail": [
+            "    \"legalFirst\": 5,",
+            "    \"viableFirst\": 1,",
+            "    \"requiresWait\": true",
+            "  }",
+            "]"
+          ]
+        },
+        {
+          "command": "python tests/browser.py",
+          "exit_code": 0,
+          "output_tail": [
+            "127.0.0.1 - - [02/Dec/2026 02:47:40] \"GET /scene.js HTTP/1.1\" 200 -",
+            "127.0.0.1 - - [02/Dec/2026 02:47:40] \"GET /levels.js HTTP/1.1\" 200 -",
+            "127.0.0.1 - - [02/Dec/2026 02:47:40] \"GET /ferry.js HTTP/1.1\" 200 -",
+            "127.0.0.1 - - [02/Dec/2026 02:47:40] \"GET /game.js HTTP/1.1\" 200 -",
+            "PASS loopback HTTP entry, 3-crossing win, reload, undo, wait, hints, replay, download/import/rejection, keyboard close and touch (390 px). Cleared generated tide-3-1 in nine bells, replayed, exported and opened its next card."
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "P15",
+      "directory": "projects/ledger-ctc--3eeb--p15",
+      "tree": "0476769a40504f5ace2674cd10d2b8173203b05c",
+      "checks": [
+        {
+          "command": "python -B -m unittest -q",
+          "exit_code": 0,
+          "output_tail": [
+            "----------------------------------------------------------------------",
+            "Ran 15 tests in 3.099s",
+            "",
+            "OK"
+          ]
+        },
+        {
+          "command": "python -B ledger.py decode examples/frame-model.json examples/repeat.wav",
+          "exit_code": 0,
+          "output_tail": [
+            "      \"end_s\": 1.44",
+            "    }",
+            "  ],",
+            "  \"model_sha256\": \"156a86682d176e92ffaf50a16338db73a3cab10ab4386d49c17ce4188a462907\"",
+            "}"
+          ]
+        },
+        {
+          "command": "python -B evaluate.py",
+          "exit_code": 0,
+          "output_tail": [
+            "nominal: 40/40 exact",
+            "detuned: 5/40 exact",
+            "noisy: 31/40 exact"
+          ]
+        },
+        {
+          "command": "python -B reviews/independent_audit.py",
+          "exit_code": 0,
+          "output_tail": [
+            "Reproduced reviews/independent_results.json"
+          ]
+        },
+        {
+          "command": "python -B probe_scores.py",
+          "exit_code": 0,
+          "output_tail": [
+            "Reproduced evidence/v3-scores.json"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "P16",
+      "directory": "projects/braid-group--3eeb--p16",
+      "tree": "bdc513f9457f0742e532523d0ff07743bcbd70f2",
+      "checks": [
+        {
+          "command": "python -B -m unittest -q",
+          "exit_code": 0,
+          "output_tail": [
+            "----------------------------------------------------------------------",
+            "Ran 12 tests in 1.336s",
+            "",
+            "OK"
+          ]
+        },
+        {
+          "command": "python -B braid.py verify examples/pure-commutator.json",
+          "exit_code": 0,
+          "output_tail": [
+            "不等证书验证通过 · x1 · 3 股",
+            "左词 1 1 2 2 -1 -1 -2 -2",
+            "右词 ∅"
+          ]
+        },
+        {
+          "command": "python -B braid.py verify examples/compact.json",
+          "exit_code": 0,
+          "output_tail": [
+            "不等证书验证通过 · x1 · 3 股",
+            "左词 1 -2 1 -2 1 -2 1 -2",
+            "右词 ∅"
+          ]
+        },
+        {
+          "command": "python -B reviews/independent_audit.py .",
+          "exit_code": 0,
+          "output_tail": [
+            "B3 exhaustive length 0..6: 5461 words; 577 distinct classes; independent S7 generator tables: 4095",
+            "V2 and V3 proof replay, original/syntax-sensitive binding, file/schema/field tampering: pass",
+            "840-letter two-strand universal S7 collision -> exact non-equality / budget exit 3; braided relation -> equal / budget exit 3; 800-letter compact witness with free budget 3: pass",
+            "Low-budget wrong and incomplete expected statements -> exit 2"
+          ]
+        }
+      ]
+    }
+  ]
+}

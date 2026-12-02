@@ -1,0 +1,1 @@
+Blind reading, before source inspection: TIDE, in uppercase. Dark teal strokes make only horizontal or vertical turns on a common grid. I can follow unbroken local runs, but visible gaps separate the four letters; I cannot certify a single continuous pen path across the word from this still.

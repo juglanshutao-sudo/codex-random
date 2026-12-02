@@ -1,0 +1,17 @@
+2000 translated random signed windows, all four bracket combinations, agreed with independent integer ceil/floor denominator scan
+roundtrip (0,1/99999999…9999999) -> rational with 1001 denominator digits, 1 runs
+roundtrip (-1/999999999…99999,0) -> rational with 1001 denominator digits, 1 runs
+roundtrip [999999999999…9999999] -> rational with 1000 denominator digits, 1 runs
+roundtrip [-.125,-1/8) -> None, 0 runs
+roundtrip (-4,-2) -> -3, 0 runs
+roundtrip (+1.,3.000] -> 2, 0 runs
+roundtrip [-.61,.85] -> 0, 0 runs
+roundtrip [3.1415925,3.1415935) -> 355/113, 2 runs
+adjacent Fibonacci search 4784 runs; 1001 denominator digits
+wrong closure -> 2 error: certificate describes a different interval
+unknown field -> 2 error: expected fields format interval runs result proof
+extra step -> 2 error: upper run crosses the interval or ends prematurely
+duplicate interval -> 2 error: duplicate field 'interval'
+invalid input -> 2 error: endpoints support up to 1000 digits per integer component
+invalid input -> 2 error: the lower endpoint exceeds the upper endpoint
+invalid input -> 2 error: endpoint denominator must be positive

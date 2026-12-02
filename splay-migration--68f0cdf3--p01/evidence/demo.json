@@ -1,0 +1,130 @@
+{
+  "accesses": 12,
+  "root": 2,
+  "rotation_price": "1",
+  "fixed": 20,
+  "comparisons": 15,
+  "rotations": 3,
+  "splay_cost": "18",
+  "splay_minus_fixed": "-2",
+  "steps": [
+    {
+      "step": 1,
+      "key": 0,
+      "root_before": 1,
+      "root_after": 0,
+      "fixed": 2,
+      "comparisons": 2,
+      "rotations": 1
+    },
+    {
+      "step": 2,
+      "key": 0,
+      "root_before": 0,
+      "root_after": 0,
+      "fixed": 2,
+      "comparisons": 1,
+      "rotations": 0
+    },
+    {
+      "step": 3,
+      "key": 0,
+      "root_before": 0,
+      "root_after": 0,
+      "fixed": 2,
+      "comparisons": 1,
+      "rotations": 0
+    },
+    {
+      "step": 4,
+      "key": 0,
+      "root_before": 0,
+      "root_after": 0,
+      "fixed": 2,
+      "comparisons": 1,
+      "rotations": 0
+    },
+    {
+      "step": 5,
+      "key": 1,
+      "root_before": 0,
+      "root_after": 1,
+      "fixed": 1,
+      "comparisons": 2,
+      "rotations": 1
+    },
+    {
+      "step": 6,
+      "key": 1,
+      "root_before": 1,
+      "root_after": 1,
+      "fixed": 1,
+      "comparisons": 1,
+      "rotations": 0
+    },
+    {
+      "step": 7,
+      "key": 1,
+      "root_before": 1,
+      "root_after": 1,
+      "fixed": 1,
+      "comparisons": 1,
+      "rotations": 0
+    },
+    {
+      "step": 8,
+      "key": 1,
+      "root_before": 1,
+      "root_after": 1,
+      "fixed": 1,
+      "comparisons": 1,
+      "rotations": 0
+    },
+    {
+      "step": 9,
+      "key": 2,
+      "root_before": 1,
+      "root_after": 2,
+      "fixed": 2,
+      "comparisons": 2,
+      "rotations": 1
+    },
+    {
+      "step": 10,
+      "key": 2,
+      "root_before": 2,
+      "root_after": 2,
+      "fixed": 2,
+      "comparisons": 1,
+      "rotations": 0
+    },
+    {
+      "step": 11,
+      "key": 2,
+      "root_before": 2,
+      "root_after": 2,
+      "fixed": 2,
+      "comparisons": 1,
+      "rotations": 0
+    },
+    {
+      "step": 12,
+      "key": 2,
+      "root_before": 2,
+      "root_after": 2,
+      "fixed": 2,
+      "comparisons": 1,
+      "rotations": 0
+    }
+  ],
+  "left": [
+    -1,
+    0,
+    1
+  ],
+  "right": [
+    -1,
+    -1,
+    -1
+  ]
+}

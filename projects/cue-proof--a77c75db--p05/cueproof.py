@@ -11,6 +11,8 @@ from dataclasses import asdict, dataclass, field
 
 STAMP = r"(?:[0-9]{2,}:)?[0-5][0-9]:[0-5][0-9][.,][0-9]{3}"
 TIMING = re.compile(rf"({STAMP})([ \t]*)-->([ \t]*)({STAMP})([ \t][^\r\n]*)?")
+STRICT_STAMP = STAMP.replace("[.,]", r"\.")
+NOTE_CUE_TIMING = re.compile(rf"{STRICT_STAMP}[ \t]+-->[ \t]+{STRICT_STAMP}(?:[ \t].*)?")
 NEWLINE = re.compile(r"(\r\n|\r|\n)")
 
 
@@ -107,9 +109,17 @@ def inspect(raw, single_lane=False):
     intervals = []
     for start, end in blocks(lines, header_end):
         tag = lines[start]
-        if re.match(r"NOTE(?:[ \t]|$)", tag) or tag.rstrip(" \t") in {"STYLE", "REGION"}:
-            continue
         has_id = "-->" not in tag and start + 1 < end and "-->" in lines[start + 1]
+        if re.match(r"NOTE(?:[ \t]|$)", tag):
+            if not has_id:
+                continue
+            if not NOTE_CUE_TIMING.fullmatch(lines[start + 1]):
+                audit.issues.append(Finding(start + 2, "note-timing",
+                    "Arrow after NOTE could be a malformed cue or a comment example. Review by hand.",
+                    tag, "warning"))
+                continue
+        if not has_id and tag.rstrip(" \t") in {"STYLE", "REGION"}:
+            continue
         row = start + int(has_id)
         cue = tag if has_id else ""
         line = lines[row]

@@ -1,0 +1,6 @@
+{
+  "title": "库存预警：闭区间拆成两次比较",
+  "domains": {"available": [null, -1, 0, 4, 5, 6]},
+  "left": "available BETWEEN 0 AND 5",
+  "right": "available >= 0 AND available <= 5"
+}

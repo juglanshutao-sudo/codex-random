@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-423832b170",
+  "project_id": "20261201-423832b170-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "project_path": "sparse-image-map--423832--p08",
+  "title": "Sparse Image Map",
+  "category": "C",
+  "purpose": "镜像发布维护者核对 Android sparse 分块的逻辑布局和校验",
+  "main_user_action": "镜像发布维护者核对 Android sparse 分块的逻辑布局和校验",
+  "core_mechanism": "流式解释 RAW、FILL、DONT_CARE 与 CRC32 分块，按逻辑块查询来源，明确未定义介质内容",
+  "inputs_outputs": "稀疏镜像 → 块区间图、校验诊断、定域读取",
+  "exploratory": false,
+  "version": "V3",
+  "status": "研发与独立复验通过",
+  "verified_code_commit": "d70b9752d9f04919259790ecc1b5745339118657",
+  "verified_files": {
+    ".gitignore": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+    "evidence/demo.txt": "5ef763f840c7438e54a5862acda2a21a21369c1b5ecc4f643f4cab8d94e658ac",
+    "evidence/oracles.txt": "22f2dbd990c09784469af3fe591bdaf0e16993cccb760855300b17276556066c",
+    "evidence/v0.txt": "140f212269ad5a77843b67703f4c7588bc640680f0e3523883e43cab944a7aad",
+    "evidence/v1-large.txt": "661bd8171bcff36fd81b5c46ea949abff879bbf95505c76b39891c977855ec97",
+    "evidence/v1-sha256.txt": "072861599bb5a2c2519c2f5cffcc25a090bc6671e7b0e7612d50bd42a766c094",
+    "evidence/v1.txt": "8d4cab7d339cacf4e014afda75ee8f51a6dd8fb8eda20b2e5f93e036bebe1403",
+    "evidence/v2-sha256.txt": "8ce97f0a39c0b852dd5e8f0e4dca269f1d9b310a4f475b62b840f01bf60533fb",
+    "evidence/v2-tests.txt": "a1b661d16a89d7e7f921beaf3987287297fc35a5f515882734194ed7e8a041cf",
+    "evidence/v3-large.txt": "34eb8beda0fa0553187dceb8ef529e58a30a1cd6c4f9b227aa945e028b7efa85",
+    "evidence/v3-sha256.txt": "43a1d459ef3e6f9f8582968c4134b4581391b8ecc6ee9a3ee6fb9b74a825eb12",
+    "evidence/v3-tests.txt": "479f5e6a3b2f24543827bf80a58271c4e2b5c64e934e97b2809a1715f42fd027",
+    "examples/add_checks.py": "2e12361d8293b8b22c8d8c9fd3078ba17a434a7c8c43a1c94f1f926ecbbd11fd",
+    "examples/benchmark.py": "ddfb0420c48541d7c1d68f3f824c1d81efbdb590a2f74f67a36b864400cb8cbe",
+    "examples/checked.simg": "f591e4c3eccb4df81caa14106172b5100c5c879b7ed707837ad8ffc6f4fb4ccc",
+    "examples/generate.py": "ba71dec2999f6b4d03fdd534b934942ce3ee6afcee6056d2c5aa0b6da465b5e1",
+    "examples/oracles.py": "0346eabf32b8a8710eee463a0495d72d7532e74739cf37fe30e5b7b80d3d0480",
+    "examples/release.simg": "5a8e0949595a39839af60ee00056442b5349919d8f5e81c83ff1b63f21e25e9c",
+    "repeated_crc.py": "911295e4f152ad5b3cabfe1c87501d4a0d4a0af9cee2a47bac3a9e80506d6d96",
+    "sparsemap.py": "a6cbb4bdff803353d21a9d6c48da87cef88b40f9200d6df90fc08af3b47a3f10",
+    "tests/test_large_crc.py": "b416bb3bc16625d6a6cac2cc2b09e5d535e0d95e53b8122cd489153d026ba310",
+    "tests/test_sparsemap.py": "bc621ecf8ff89661f30c40f32c626a3fc3f900e48d8caf7ea2a96c7952cf5b6a"
+  },
+  "demo": "evidence/demo.txt",
+  "run": "python sparsemap.py verify examples/checked.simg --json",
+  "review": "REVIEW.md",
+  "test_command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p07",
+      "role": "functional",
+      "path": "_lab/batches/20261201-423832b170/reviews/P08-functional.md"
+    }
+  ],
+  "demand_evidence": "README.md"
+}

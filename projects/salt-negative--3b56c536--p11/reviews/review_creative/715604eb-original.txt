@@ -1,0 +1,44 @@
+salt.py grow --out /tmp/tmpouq682ls/base exit 0 
+ 01-fault  840/840 deposits  2915 attempts  complete
+02-caldera  840/840 deposits  2585 attempts  complete
+03-shoals  840/840 deposits  2609 attempts  complete
+ 
+salt.py grow --masks fault shoals shoals --out /tmp/tmpouq682ls/change --vector-only exit 0 
+ 01-fault  840/840 deposits  2915 attempts  complete
+02-shoals  840/840 deposits  2609 attempts  complete
+03-shoals  840/840 deposits  2609 attempts  complete
+ 
+identical shipped ensemble 15 one-mask controlled swap preserved two archives and duplicated shoals
+01-fault.json.gz deposits 840 occupied 952 min edge distance 5
+salt.py replay edition-0073/01-fault.json.gz --out /tmp/tmpouq682ls/play0 --vector-only exit 0 
+ Replayed COMPLETE record: 840/840 deposits
+ 
+replay title and stages ['Fault  /  Attachment history', '  0%   /   0', ' 25%   /   210', ' 50%   /   420', ' 75%   /   630', '100%   /   840']
+02-caldera.json.gz deposits 840 occupied 1024 min edge distance 10
+salt.py replay edition-0073/02-caldera.json.gz --out /tmp/tmpouq682ls/play1 --vector-only exit 0 
+ Replayed COMPLETE record: 840/840 deposits
+ 
+replay title and stages ['Caldera  /  Attachment history', '  0%   /   0', ' 25%   /   210', ' 50%   /   420', ' 75%   /   630', '100%   /   840']
+03-shoals.json.gz deposits 840 occupied 907 min edge distance 19
+salt.py replay edition-0073/03-shoals.json.gz --out /tmp/tmpouq682ls/play2 --vector-only exit 0 
+ Replayed COMPLETE record: 840/840 deposits
+ 
+replay title and stages ['Shoals  /  Attachment history', '  0%   /   0', ' 25%   /   210', ' 50%   /   420', ' 75%   /   630', '100%   /   840']
+salt.py grow --particles 100 --budget 5 --vector-only --out /tmp/tmpouq682ls/partial exit 2 
+ 01-fault  2/100 deposits  5 attempts  partial
+02-caldera  2/100 deposits  5 attempts  partial
+03-shoals  2/100 deposits  5 attempts  partial
+ Attempt budget exhausted. The partial prints and histories have been saved.
+
+partial attachment count and target 2 100 triptych partial True
+salt.py replay /tmp/tmpouq682ls/partial/01-fault.json.gz --vector-only --out /tmp/tmpouq682ls/partial_replay exit 0 
+ Replayed PARTIAL record: 2/100 deposits · launch budget exhausted
+ 
+standalone partial replay texts ['Fault  /  Attachment history', 'EDITION 0073', '  0%   /   0', ' 25%   /   0', ' 50%   /   1', ' 75%   /   1', '100%   /   2', 'Share of the recorded attachments', 'PARTIAL   2/100 deposits   ·   launch budget exhausted']
+salt.py replay /tmp/tmpouq682ls/broken.gz --vector-only --out /tmp/tmpouq682ls/broken exit 1 
+  Salt Negative: invalid parent at row 112
+
+renamed mask in archive only; geometry is still fault
+salt.py replay /tmp/tmpouq682ls/label.gz --vector-only --out /tmp/tmpouq682ls/label exit 1 
+  Salt Negative: seed geometry differs from named mask
+

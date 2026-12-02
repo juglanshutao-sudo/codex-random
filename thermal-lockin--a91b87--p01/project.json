@@ -1,0 +1,35 @@
+{
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P01",
+  "slot": "P01",
+  "title": "热波测深实验",
+  "owner": "/root/p01",
+  "category": "F",
+  "purpose": "研究者比较由振幅衰减和相滞反推热扩散率的稳定性",
+  "main_user_action": "改变两点深度、干扰、记录长度和频率",
+  "core_mechanism": "复正弦投影及截距拟合反演半无限体热波，两种估计与已知真值对照",
+  "inputs_outputs": "确定性半无限体热波及模拟噪声 → 扩散率估计和失败域",
+  "project_path": "thermal-lockin--a91b87--p01",
+  "claim_event_id": "20261201-a91b87-P01-1",
+  "schema_version": 1,
+  "version": "V3",
+  "status": "V3 验证通过 · 批次分支",
+  "research": true,
+  "keywords": [
+    "热波测深实验",
+    "F"
+  ],
+  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P01.json",
+  "review": "reviews/README.md",
+  "delivery_gate": "accepted",
+  "verified_revision": "5d77ca5311876aa370af6ffc9e3756f73f5c7cfe",
+  "demo": "evidence/spacing.png",
+  "run": "python3 -B study.py run",
+  "reviewers": [
+    "/root/p11",
+    "/root/p12",
+    "/root/p13"
+  ],
+  "demand_quota": false,
+  "evidence_summary": "热波相位恰好绕回时拒绝单值反演。10,752 组留出试验显示时钟偏差能使高信噪组也失准。"
+}

@@ -1,0 +1,23 @@
+{
+  "format": "shelf-return/rescan-v1",
+  "status": "inventory_mismatch",
+  "expected_count": 9,
+  "observed_count": 9,
+  "matched_count": 8,
+  "missing": [
+    {
+      "barcode": "D-015",
+      "call_number": "QA76.3155 .B45",
+      "target_position": 3
+    }
+  ],
+  "unexpected": [
+    {
+      "barcode": "LOAN-441",
+      "rescan_position": 4,
+      "rescan_line": 5
+    }
+  ],
+  "minimum_common_relocations": 1,
+  "moves": null
+}

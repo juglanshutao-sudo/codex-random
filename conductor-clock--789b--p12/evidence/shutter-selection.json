@@ -1,0 +1,69 @@
+{
+  "address": "00:59:59;17",
+  "elapsed_frame": 29,
+  "start_tick_exact": "116116/125",
+  "end_tick_exclusive_exact": "14421/5",
+  "song_end_tick": 8640,
+  "cues": [
+    {
+      "track": 2,
+      "event": 5,
+      "byte": 144,
+      "tick": 960,
+      "kind": "cue",
+      "text": "Boots, close",
+      "text_hex": "426f6f74732c20636c6f7365"
+    },
+    {
+      "track": 2,
+      "event": 6,
+      "byte": 161,
+      "tick": 1268,
+      "kind": "cue",
+      "text": "Key turns",
+      "text_hex": "4b6579207475726e73"
+    },
+    {
+      "track": 2,
+      "event": 7,
+      "byte": 175,
+      "tick": 1269,
+      "kind": "cue",
+      "text": "Latch opens",
+      "text_hex": "4c61746368206f70656e73"
+    },
+    {
+      "track": 1,
+      "event": 7,
+      "byte": 84,
+      "tick": 2880,
+      "kind": "marker",
+      "text": "Hand off",
+      "text_hex": "48616e64206f6666"
+    },
+    {
+      "track": 2,
+      "event": 8,
+      "byte": 190,
+      "tick": 2880,
+      "kind": "cue",
+      "text": "Breath",
+      "text_hex": "427265617468"
+    },
+    {
+      "track": 3,
+      "event": 15,
+      "byte": 287,
+      "tick": 2880,
+      "kind": "marker",
+      "text": "Tail starts",
+      "text_hex": "5461696c20737461727473"
+    }
+  ],
+  "until_exclusive": "01:00:02;03",
+  "frame_count": 76,
+  "file_ticks_in_range": [
+    929,
+    2884
+  ]
+}

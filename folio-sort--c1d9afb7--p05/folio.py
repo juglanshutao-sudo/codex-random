@@ -9,6 +9,8 @@ import sys
 import unicodedata
 import xml.etree.ElementTree as ET
 
+import worksheets
+
 N = "{http://www.loc.gov/MARC21/slim}"
 ISBN_TEXT = re.compile(
     r"\s*(?:ISBN(?:-1[03])?\s*:?\s*)?"
@@ -55,10 +57,10 @@ def title_key(text):
                             for c in text).split())
 
 
-def extract(element, source, index):
+def extract(element, source, index, reviewable=False):
     ref = f"{source}:{index}"
     control = {"001": [], "003": []}
-    isbns, issues, titles = [], [], []
+    isbns, issues, titles, editions = [], [], [], []
     counts = Counter()
     for field in element:
         tag = field.get("tag")
@@ -70,19 +72,34 @@ def extract(element, source, index):
         stem = f"{tag}[{counts[tag]}]"
         if field.tag == N + "controlfield":
             if tag in control:
+                if len(field):
+                    raise InputError(f"{ref} {stem} control field contains a child element")
                 control[tag].append({"field": stem, "raw": field.text or ""})
             continue
-        if tag not in {"020", "245"}:
+        if tag not in {"020", "245"} and not (reviewable and tag == "250"):
             continue
         subs = []
-        for child in field:
+        for position, child in enumerate(field, 1):
             if child.tag != N + "subfield" or len(child):
                 raise InputError(f"{ref} {stem} expected a MARCXML text subfield")
-            subs.append((child.get("code"), child.text or ""))
+            code = child.get("code", "")
+            value = child.text or ""
+            if not code.strip():
+                issues.append({"record": ref, "field": f"{stem}/subfield[{position}]",
+                               "kind": "missing_subfield_code", "raw": value})
+            else:
+                subs.append((code, value))
+        if tag == "250":
+            editions.extend(value for code, value in subs if code in {"a", "b"})
+            continue
         if tag == "245":
             titles.extend(value for code, value in subs if code in {"a", "b", "n", "p"})
             continue
         qualifiers = [value for code, value in subs if code == "q"]
+        if not any(code in {"a", "z"} for code, _ in subs):
+            for occurrence, value in enumerate(qualifiers, 1):
+                issues.append({"record": ref, "field": f"{stem}$q[{occurrence}]",
+                               "kind": "orphan_qualifier", "raw": value})
         subcounts = Counter()
         for code, value in subs:
             if code not in {"a", "z"}:
@@ -109,14 +126,22 @@ def extract(element, source, index):
             continue
         issues.append({"record": ref, "field": tag, "kind": f"{status}_{tag}",
                        "raw": [v["raw"] for v in values]})
-    return {"ref": ref, "source": source, "record": index, "title": " ".join(titles),
+    record = {"ref": ref, "source": source, "record": index, "title": " ".join(titles),
             "identity": list(reversed(identity)) if len(identity) == 2 else None,
-            "control": control, "isbns": isbns}, issues
+              "control": control, "isbns": isbns}
+    if reviewable:
+        record["record_sha256"] = worksheets.record_digest(element)
+        record["edition"] = editions
+    return record, issues
 
 
-def read_records(path, source):
+def read_records(path, source, reviewable):
     try:
-        root = ET.parse(path, parser=ET.XMLParser(target=MarcBuilder())).getroot()
+        try:
+            root = ET.parse(path, parser=ET.XMLParser(target=MarcBuilder())).getroot()
+        except (ValueError, LookupError) as exc:
+            # Expat uses ValueError for an encoding it recognizes but cannot read.
+            raise InputError(str(exc)) from exc
         if root.tag == N + "record":
             records = [root]
         elif root.tag == N + "collection":
@@ -126,8 +151,8 @@ def read_records(path, source):
         for number, element in enumerate(records, 1):
             if element.tag != N + "record":
                 raise InputError(f"expected record in collection, found {element.tag!r}")
-            yield extract(element, source, number)
-    except (ET.ParseError, InputError, LookupError) as exc:
+            yield extract(element, source, number, reviewable)
+    except (ET.ParseError, InputError) as exc:
         raise InputError(f"{path}: {exc}") from exc
 
 
@@ -152,7 +177,7 @@ def group_records(records):
     return groups
 
 
-def audit(paths):
+def audit(paths, reviewable=False):
     seen = set()
     sources, records, issues = [], [], []
     for number, path in enumerate(paths, 1):
@@ -161,7 +186,7 @@ def audit(paths):
         if identity in seen:
             raise InputError(f"repeated input file: {path}")
         seen.add(identity)
-        for record, problems in read_records(path, number):
+        for record, problems in read_records(path, number, reviewable):
             records.append(record)
             issues.extend(problems)
         sources.append({"id": number, "path": str(path)})
@@ -183,30 +208,52 @@ def render(report):
     lookup = {rec["ref"]: rec for rec in report["records"]}
     for group in report["groups"]:
         lines.append(f"\n{group['kind']}  {quoted(group['key'])}")
+        if "review" in group:
+            review = group["review"]
+            lines.append(f"  review {review['status']}  {quoted(review['note'])}")
+            if review["status"] == "changed":
+                lines.append(f"  prior {review['prior_decision']}  {quoted(review['prior_note'])}")
         for ref in group["records"]:
             record = lookup[ref]
             lines.append(f"  {ref}  {quoted(record['title'])}")
-            if group["kind"].startswith("control_"):
-                evidence = record["control"]["003"] + record["control"]["001"]
-            else:
-                evidence = [s for s in record["isbns"] if s["isbn13"] == group["key"]]
-            for item in evidence:
+            if record.get("edition"):
+                lines.append(f"       edition  {quoted(record['edition'])}")
+            for item in worksheets.evidence_for(group, record):
                 lines.append(f"       {item['field']}  {quoted(item['raw'])}")
     for issue in report["issues"]:
         lines.append(f"\n{issue['kind']}  {issue['record']}  {issue['field']}  {quoted(issue['raw'])}")
+    for case in report.get("retired_cases", []):
+        lines.append(f"\nretired  {case['kind']}  {quoted(case['key'])}  "
+                     f"{case['decision']}  {quoted(case['note'])}")
     return "\n".join(lines)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("files", type=Path, nargs="+", help="MARCXML record or collection files")
-    parser.add_argument("--json", action="store_true", help="emit a machine-readable report with all fields audited")
+    formats = parser.add_mutually_exclusive_group()
+    formats.add_argument("--worksheet", action="store_true", help="emit an editable JSON group-review worksheet")
+    formats.add_argument("--json", action="store_true", help="emit a machine-readable report with all fields audited")
     parser.add_argument("--output", type=Path, help="save to a new file (default: stdout)")
     parser.add_argument("--fail-on-findings", action="store_true", help="exit 1 if there are groups or field issues")
+    parser.add_argument("--decisions", type=Path, metavar="WORKSHEET",
+                        help="apply previous decisions where group evidence still matches")
     args = parser.parse_args(argv)
     try:
-        report = audit(args.files)
-        output = json.dumps(report, ensure_ascii=False, indent=2) if args.json else render(report)
+        reviewable = args.worksheet or args.decisions is not None
+        try:
+            prior = worksheets.read_decisions(args.decisions) if args.decisions else {}
+        except ValueError as exc:
+            raise InputError(str(exc)) from exc
+        report = audit(args.files, reviewable)
+        if reviewable:
+            worksheets.attach_reviews(report, prior)
+        if args.worksheet:
+            output = json.dumps(worksheets.worksheet(report), ensure_ascii=False, indent=2)
+        elif args.json:
+            output = json.dumps(report, ensure_ascii=False, indent=2)
+        else:
+            output = render(report)
         if args.output:
             with args.output.open("x", encoding="utf-8", newline="\n") as stream:
                 stream.write(output + "\n")

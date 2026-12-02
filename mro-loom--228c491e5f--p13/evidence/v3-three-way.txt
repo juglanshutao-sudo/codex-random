@@ -1,0 +1,20 @@
+Merge Bad
+  MRO(AB) = AB > A > B > object
+  MRO(BC) = BC > B > C > object
+  MRO(CA) = CA > C > A > object
+  bases(Bad) = AB > BC > CA
+  take AB from MRO(AB), bases(Bad)
+    A blocked: MRO(CA) requires CA first
+  take BC from MRO(BC), bases(Bad)
+    A blocked: MRO(CA) requires CA first
+    B blocked: MRO(AB) requires A first
+  take CA from MRO(CA), bases(Bad)
+Bad failed at Bad (precedence-conflict)
+  prefix Bad > AB > BC > CA
+  MRO(AB) = A > B > object
+  MRO(BC) = B > C > object
+  MRO(CA) = C > A > object
+  precedence loop A < B < C < A
+  A blocked: MRO(CA) requires C first
+  B blocked: MRO(AB) requires A first
+  C blocked: MRO(BC) requires B first

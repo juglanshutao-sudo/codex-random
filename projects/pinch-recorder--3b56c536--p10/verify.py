@@ -110,7 +110,7 @@ def main(tmp):
     count,error=independent(report,rows,pcm,report['settings']['scale'])
     assert len(rows)==report['paired_cells']
     assert report['layouts']['fixed']['deficit_cells']>0 and report['layouts']['adaptive']['deficit_cells']==0
-    for name in ['proof.svg','sectors.csv','report.json']:
+    for name in ['proof.svg','sectors.csv','report.json','microscope.svg']:
         assert (out/name).read_bytes()==(ROOT/'examples/proof'/name).read_bytes(),name
     assert ET.parse(out/'proof.svg').getroot().tag.endswith('svg')
     assert (ROOT/'examples/proof.png').read_bytes()[:8]==b'\x89PNG\r\n\x1a\n'
@@ -131,4 +131,6 @@ def main(tmp):
 if __name__=='__main__':
     with tempfile.TemporaryDirectory(prefix='pinch-') as td:
         main(Path(td))
-    print(json.dumps(results,indent=2))
+    revision=subprocess.run([sys.executable,'-B',str(ROOT/'experiments/revision_checks.py')],capture_output=True,text=True,check=True)
+    assert json.loads(revision.stdout)==json.loads((ROOT/'evidence/v3-trials.json').read_text())
+    print(json.dumps(results+json.loads(revision.stdout),indent=2))

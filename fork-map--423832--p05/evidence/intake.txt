@@ -1,0 +1,23 @@
+Fork Map   6 sidecar(s)   3 paired   5 to review
+
+PAIRED      "Folio/._Cliff.txt"  ->  "Folio/Cliff.txt"
+  Target    file  3aec68376377d0d222726aedae60d9c52f1e95cc61cabb250cfbb5a30fe2e462
+  Review    descriptor-fault
+    2  Resource fork       [50, 56)  6 B  overlap
+    4  Comment             [54, 56)  2 B  overlap
+
+AMBIGUOUS   "Folio/._Harbor"  ->  "Folio/Harbor"
+
+ORPHAN      "Folio/._Inlet.txt"  ->  "Folio/Inlet.txt"
+    2  Resource fork       [38, 42)  4 B  8a28929ac7f9a17e97a421ac2cd63ac73568ebe87bc0cee641a193d91c761577
+
+PAIRED      "Folio/._Tides"  ->  "Folio/Tides"
+  Target    file  aaa7f79797722fb54fff2448334f8c4195b20842d402d5204a17f68045fe40d3
+  Review    truncated-descriptors
+
+PAIRED      "__MACOSX/Folio/._Coast.txt"  ->  "Folio/Coast.txt"
+  Target    file  85351a7447825ad33b8e189d2204c3d52b52c17fb56a7a000a83c0e1424a4f40
+    9  Finder info         [50, 82)  32 B
+    2  Resource fork       [82, 87)  5 B  93e1026f60d8bcd6e0ec32ab1954db883d21c06b3fe4ba29b1f35c21a21b0712
+
+AMBIGUOUS   "__MACOSX/Folio/._Harbor"  ->  "Folio/Harbor"

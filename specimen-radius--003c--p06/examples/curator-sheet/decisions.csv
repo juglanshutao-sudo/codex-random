@@ -1,0 +1,9 @@
+run_sha256,row,occurrenceID,gbifID,catalogNumber,locality,status,reason,nearest_id,nearest_m,disposition,reviewer,decision_reason
+d7b6bb52affba86fe4fa3874d8712554c4cdef882f06b4e587f5d8571e35b727,1,S01,DEMO-001,0001,"On grounds, label mentions a planted bed",flagged,point_near,Q18748726,0.986792499053987,retain,Demo curator,示例标签明确提及园内栽培床，保留坐标。
+d7b6bb52affba86fe4fa3874d8712554c4cdef882f06b4e587f5d8571e35b727,2,S02,DEMO-002,0002,Locality around the Kew institutions,overlap_review,uncertainty_overlap,Q26318487,370.4307655230742,defer,Demo curator,需取得原始标签照片，区分两处邱园参考点。
+d7b6bb52affba86fe4fa3874d8712554c4cdef882f06b4e587f5d8571e35b727,4,S04,DEMO-004,0004,"Northern field locality, radius absent",uncertainty_review,outside_buffer_unknown_extent,Q309388,56675.36032490458,,,
+d7b6bb52affba86fe4fa3874d8712554c4cdef882f06b4e587f5d8571e35b727,5,S05,DEMO-005,0005,Legacy georeference,input_review,invalid_uncertainty,,,correction_required,Demo curator,不确定度填为零，标记馆藏系统需要修正。
+d7b6bb52affba86fe4fa3874d8712554c4cdef882f06b4e587f5d8571e35b727,6,S06,DEMO-006,0006,Datum needs transformation,input_review,unsupported_datum,,,,,
+d7b6bb52affba86fe4fa3874d8712554c4cdef882f06b4e587f5d8571e35b727,7,S07,DEMO-007,0007,Latitude transcription needs review,input_review,invalid_coordinates,,,,,
+d7b6bb52affba86fe4fa3874d8712554c4cdef882f06b4e587f5d8571e35b727,8,S08,DEMO-008,0008,Museum address supplied; check the original sheet,flagged,point_near,Q309388,1.4553565692600368,,,
+d7b6bb52affba86fe4fa3874d8712554c4cdef882f06b4e587f5d8571e35b727,10,,DEMO-010,0010,记录只有 GBIF 标识,flagged,point_near,Q26318487,3.8525666852330103,,,

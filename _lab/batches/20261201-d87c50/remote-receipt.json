@@ -1,0 +1,272 @@
+{
+  "batch": "20261201-d87c50",
+  "delivery_branch": "main",
+  "delivery_commit": "4ea1d1e63a5ce7692e80075047b5e61a0554a98d",
+  "feature_branch": "lab/20261201-d87c50",
+  "feature_commit": "209cbc0b2203159bcccf694e2b0d77cdc5c4ad65",
+  "remote_main_observed": "4ea1d1e63a5ce7692e80075047b5e61a0554a98d",
+  "coordination_branch": "lab/coordination",
+  "coordination_verified_at": "251f4e8e5dd1fbd0553b536bb1d6db9f6aecc5f1",
+  "completed": 16,
+  "projects": [
+    {
+      "slot": "P01",
+      "id": "20261201-d87c50-P01",
+      "directory": "ratio-compass--d87c50--p01",
+      "tree": "aee3d267b0ee32785b816904324d60825a7bdc28",
+      "reviewed_source": "0bc59697f1fd7209ebbbbe317c0a1cebff62b53f",
+      "demo": "evidence/coverage.png",
+      "review": "REVIEW.md",
+      "claim_sequence": 449,
+      "registry_status": "completed",
+      "reviewed_source_to_delivery_changes": [
+        "ratio-compass--d87c50--p01/REVIEW.md",
+        "ratio-compass--d87c50--p01/project.json"
+      ],
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/4ea1d1e63a5ce7692e80075047b5e61a0554a98d/ratio-compass--d87c50--p01"
+    },
+    {
+      "slot": "P02",
+      "id": "20261201-d87c50-P02",
+      "directory": "forward-ledger--d87c50--p02",
+      "tree": "00dd93b848d177673ceccc0ae5c69c56b41a3d92",
+      "reviewed_source": "999bac27bd797de5bec10c01cb86a9050b754db3",
+      "demo": "evidence/results/summary.json",
+      "review": "REVIEW.md",
+      "claim_sequence": 450,
+      "registry_status": "completed",
+      "reviewed_source_to_delivery_changes": [
+        "forward-ledger--d87c50--p02/REVIEW.md",
+        "forward-ledger--d87c50--p02/project.json"
+      ],
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/4ea1d1e63a5ce7692e80075047b5e61a0554a98d/forward-ledger--d87c50--p02"
+    },
+    {
+      "slot": "P03",
+      "id": "20261201-d87c50-P03",
+      "directory": "arc-calipers--d87c50--p03",
+      "tree": "479d75a153d6e50191510c088a11a92fe33626ce",
+      "reviewed_source": "c8a9442d759a61828b716cbf507ae5f360eb12aa",
+      "demo": "evidence/summary.csv",
+      "review": "REVIEW.md",
+      "claim_sequence": 451,
+      "registry_status": "completed",
+      "reviewed_source_to_delivery_changes": [
+        "arc-calipers--d87c50--p03/README.md",
+        "arc-calipers--d87c50--p03/REVIEW.md",
+        "arc-calipers--d87c50--p03/project.json"
+      ],
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/4ea1d1e63a5ce7692e80075047b5e61a0554a98d/arc-calipers--d87c50--p03"
+    },
+    {
+      "slot": "P04",
+      "id": "20261201-d87c50-P04",
+      "directory": "competing-clocks--d87c50--p04",
+      "tree": "36a55e34821f1bb131e121ccf500469fc63fb4c6",
+      "reviewed_source": "1d89a820487df2b4e6d7c14a570ab92608d0fe44",
+      "demo": "results/decisions.csv",
+      "review": "REVIEW.md",
+      "claim_sequence": 452,
+      "registry_status": "completed",
+      "reviewed_source_to_delivery_changes": [
+        "competing-clocks--d87c50--p04/README.md",
+        "competing-clocks--d87c50--p04/REVIEW.md",
+        "competing-clocks--d87c50--p04/project.json"
+      ],
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/4ea1d1e63a5ce7692e80075047b5e61a0554a98d/competing-clocks--d87c50--p04"
+    },
+    {
+      "slot": "P05",
+      "id": "20261201-d87c50-P05",
+      "directory": "frame-reliquary--d87c50--p05",
+      "tree": "856e29f0c051694f72aef84a33e2a31a9e9428a5",
+      "reviewed_source": "a9047b62d6abb04b23603d8b8614685a77845854",
+      "demo": "evidence/lantern-shoal/frame-00004.png",
+      "review": "REVIEW.md",
+      "claim_sequence": 453,
+      "registry_status": "completed",
+      "reviewed_source_to_delivery_changes": [
+        "frame-reliquary--d87c50--p05/README.md",
+        "frame-reliquary--d87c50--p05/REVIEW.md",
+        "frame-reliquary--d87c50--p05/project.json"
+      ],
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/4ea1d1e63a5ce7692e80075047b5e61a0554a98d/frame-reliquary--d87c50--p05"
+    },
+    {
+      "slot": "P06",
+      "id": "20261201-d87c50-P06",
+      "directory": "block-atlas--d87c50--p06",
+      "tree": "14836a16bfa6eefd6f2a3ef3c1fdf3c588969456",
+      "reviewed_source": "cebf53fe454e80cc1d2b0c011eedd351d780ecdb",
+      "demo": "evidence/v3-interop.json",
+      "review": "REVIEW.md",
+      "claim_sequence": 454,
+      "registry_status": "completed",
+      "reviewed_source_to_delivery_changes": [
+        "block-atlas--d87c50--p06/REVIEW.md",
+        "block-atlas--d87c50--p06/project.json"
+      ],
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/4ea1d1e63a5ce7692e80075047b5e61a0554a98d/block-atlas--d87c50--p06"
+    },
+    {
+      "slot": "P07",
+      "id": "20261201-d87c50-P07",
+      "directory": "invite-ledger--d87c50--p07",
+      "tree": "0d8ca4224707f6cf5d8dfa93f8395ec9475d461c",
+      "reviewed_source": "2f918cdc5f3aefcfbeaeb1913fb607b5a7a2716a",
+      "demo": "evidence/bundles.txt",
+      "review": "REVIEW.md",
+      "claim_sequence": 455,
+      "registry_status": "completed",
+      "reviewed_source_to_delivery_changes": [
+        "invite-ledger--d87c50--p07/REVIEW.md",
+        "invite-ledger--d87c50--p07/project.json"
+      ],
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/4ea1d1e63a5ce7692e80075047b5e61a0554a98d/invite-ledger--d87c50--p07"
+    },
+    {
+      "slot": "P08",
+      "id": "20261201-d87c50-P08",
+      "directory": "hunk-compass--d87c50--p08",
+      "tree": "f4db9c28d37b0645167fdfc9b8c2669d4d88c4ab",
+      "reviewed_source": "2f918cdc5f3aefcfbeaeb1913fb607b5a7a2716a",
+      "demo": "evidence/plan.json",
+      "review": "REVIEW.md",
+      "claim_sequence": 456,
+      "registry_status": "completed",
+      "reviewed_source_to_delivery_changes": [
+        "hunk-compass--d87c50--p08/REVIEW.md",
+        "hunk-compass--d87c50--p08/project.json"
+      ],
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/4ea1d1e63a5ce7692e80075047b5e61a0554a98d/hunk-compass--d87c50--p08"
+    },
+    {
+      "slot": "P09",
+      "id": "20261201-d87c50-P09",
+      "directory": "latch-garden--d87c50--p09",
+      "tree": "63708644c322c016881664fed75f3aed22a3bca2",
+      "reviewed_source": "acb547bdf68d1dd0c49ac5aa8af7722789ef4909",
+      "demo": "evidence/final/desktop.png",
+      "review": "REVIEW.md",
+      "claim_sequence": 457,
+      "registry_status": "completed",
+      "reviewed_source_to_delivery_changes": [
+        "latch-garden--d87c50--p09/REVIEW.md",
+        "latch-garden--d87c50--p09/project.json"
+      ],
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/4ea1d1e63a5ce7692e80075047b5e61a0554a98d/latch-garden--d87c50--p09"
+    },
+    {
+      "slot": "P10",
+      "id": "20261201-d87c50-P10",
+      "directory": "ink-archipelago--d87c50--p10",
+      "tree": "7b9fc1fb3ee22a6aa224b35813eff7e330f6cde8",
+      "reviewed_source": "acb547bdf68d1dd0c49ac5aa8af7722789ef4909",
+      "demo": "editions/narrows-741-4300m-16p-t0.42.png",
+      "review": "REVIEW.md",
+      "claim_sequence": 458,
+      "registry_status": "completed",
+      "reviewed_source_to_delivery_changes": [
+        "ink-archipelago--d87c50--p10/REVIEW.md",
+        "ink-archipelago--d87c50--p10/project.json"
+      ],
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/4ea1d1e63a5ce7692e80075047b5e61a0554a98d/ink-archipelago--d87c50--p10"
+    },
+    {
+      "slot": "P11",
+      "id": "20261201-d87c50-P11",
+      "directory": "endless-stair-score--d87c50--p11",
+      "tree": "19ecc9bebb21542d7c4aaf54efa5905a1a30fef3",
+      "reviewed_source": "acb547bdf68d1dd0c49ac5aa8af7722789ef4909",
+      "demo": "examples/freight-return/cue.wav",
+      "review": "REVIEW.md",
+      "claim_sequence": 459,
+      "registry_status": "completed",
+      "reviewed_source_to_delivery_changes": [
+        "endless-stair-score--d87c50--p11/REVIEW.md",
+        "endless-stair-score--d87c50--p11/project.json"
+      ],
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/4ea1d1e63a5ce7692e80075047b5e61a0554a98d/endless-stair-score--d87c50--p11"
+    },
+    {
+      "slot": "P12",
+      "id": "20261201-d87c50-P12",
+      "directory": "prefix-pottery--d87c50--p12",
+      "tree": "22074df96940874ee47df44a63b458906d42930d",
+      "reviewed_source": "acb547bdf68d1dd0c49ac5aa8af7722789ef4909",
+      "demo": "evidence/audit-costs.csv",
+      "review": "REVIEW.md",
+      "claim_sequence": 460,
+      "registry_status": "completed",
+      "reviewed_source_to_delivery_changes": [
+        "prefix-pottery--d87c50--p12/REVIEW.md",
+        "prefix-pottery--d87c50--p12/project.json"
+      ],
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/4ea1d1e63a5ce7692e80075047b5e61a0554a98d/prefix-pottery--d87c50--p12"
+    },
+    {
+      "slot": "P13",
+      "id": "20261201-d87c50-P13",
+      "directory": "ninefold-dice--d87c50--p13",
+      "tree": "a1ae54a13c883a664624b56d260744d8265bc36d",
+      "reviewed_source": "acb547bdf68d1dd0c49ac5aa8af7722789ef4909",
+      "demo": "evidence/v3/desktop-last-token.png",
+      "review": "REVIEW.md",
+      "claim_sequence": 461,
+      "registry_status": "completed",
+      "reviewed_source_to_delivery_changes": [
+        "ninefold-dice--d87c50--p13/REVIEW.md",
+        "ninefold-dice--d87c50--p13/project.json"
+      ],
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/4ea1d1e63a5ce7692e80075047b5e61a0554a98d/ninefold-dice--d87c50--p13"
+    },
+    {
+      "slot": "P14",
+      "id": "20261201-d87c50-P14",
+      "directory": "swing-chamber--d87c50--p14",
+      "tree": "937f75d7aa30392033505b09e194d504b9fa3f5a",
+      "reviewed_source": "9ab6c31882b11ede4d32ae1c4264c49eb3fc5e6b",
+      "demo": "evidence/demo.txt",
+      "review": "REVIEW.md",
+      "claim_sequence": 462,
+      "registry_status": "completed",
+      "reviewed_source_to_delivery_changes": [
+        "swing-chamber--d87c50--p14/REVIEW.md",
+        "swing-chamber--d87c50--p14/project.json"
+      ],
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/4ea1d1e63a5ce7692e80075047b5e61a0554a98d/swing-chamber--d87c50--p14"
+    },
+    {
+      "slot": "P15",
+      "id": "20261201-d87c50-P15",
+      "directory": "version-weir--d87c50--p15",
+      "tree": "284fc27507b499e5ebce3d453127e8e2acfe1dfd",
+      "reviewed_source": "2e292c587945a44b86ddf909e4ec2ab5c99ce4d5",
+      "demo": "evidence/ring.txt",
+      "review": "REVIEW.md",
+      "claim_sequence": 463,
+      "registry_status": "completed",
+      "reviewed_source_to_delivery_changes": [
+        "version-weir--d87c50--p15/REVIEW.md",
+        "version-weir--d87c50--p15/project.json"
+      ],
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/4ea1d1e63a5ce7692e80075047b5e61a0554a98d/version-weir--d87c50--p15"
+    },
+    {
+      "slot": "P16",
+      "id": "20261201-d87c50-P16",
+      "directory": "array-bearings--d87c50--p16",
+      "tree": "13ca8777790b71bc6e8e506c68978a1f66f58412",
+      "reviewed_source": "992bbc23bf112c1140f36a43e308e0d19d834674",
+      "demo": "evidence/classroom/line-whistle/response.png",
+      "review": "REVIEW.md",
+      "claim_sequence": 464,
+      "registry_status": "completed",
+      "reviewed_source_to_delivery_changes": [
+        "array-bearings--d87c50--p16/REVIEW.md",
+        "array-bearings--d87c50--p16/project.json"
+      ],
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/4ea1d1e63a5ce7692e80075047b5e61a0554a98d/array-bearings--d87c50--p16"
+    }
+  ]
+}

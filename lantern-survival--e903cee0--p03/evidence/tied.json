@@ -1,0 +1,36 @@
+{
+  "n": 4,
+  "horizon": 5,
+  "km": 3.875,
+  "complete_case": 3.0,
+  "censor_as_event": 3.25,
+  "cohort_bounds": {
+    "lower_days": 3.5,
+    "upper_days": 4.0,
+    "lower_total_days": 14,
+    "upper_total_days": 16
+  },
+  "risk_table": [
+    {
+      "time": 2,
+      "at_risk": 4,
+      "failures": 1,
+      "censored": 1,
+      "survival": 0.75
+    },
+    {
+      "time": 4,
+      "at_risk": 2,
+      "failures": 1,
+      "censored": 0,
+      "survival": 0.375
+    },
+    {
+      "time": 6,
+      "at_risk": 1,
+      "failures": 0,
+      "censored": 1,
+      "survival": 0.375
+    }
+  ]
+}

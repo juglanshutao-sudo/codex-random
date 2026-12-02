@@ -1,0 +1,42 @@
+{
+  "slot": "P10",
+  "project_id": "20261201-6f39c2-P10",
+  "name": "千花玻璃兽谱",
+  "project_path": "cane-bestiary--6f39c2--p10",
+  "purpose": "用玻璃棒截面的工艺语法创作一套同源微型生物图谱。",
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "category": "D",
+  "discipline": "生成艺术版画",
+  "core_mechanism": "有向无环配方树；截面坐标递归逆变换，按外包颜色与有序子棒的形状填充。",
+  "main_user_action": "编辑芯棒、包层与组束；缩拉后重新排列，切出一整版带谱系的兽纹圆片。",
+  "inputs_outputs": "配方 JSON、组合布局→三款原创图版 PNG/SVG 及逐代剖面图",
+  "owner": "/root/p10",
+  "is_research": false,
+  "demand_source": "艺术作品；展品和工艺文献支持文化参照，几何演绎不模拟热玻璃。",
+  "references": [
+    "https://www.metmuseum.org/essays/mosaic-glass-from-islamic-lands",
+    "https://glasscollection.cmog.org/objects/64184/millefiori-cane",
+    "https://www.metmuseum.org/art/collection/search/186160"
+  ],
+  "status": "独立复验通过",
+  "version": "V3",
+  "review": "reviews/README.md",
+  "run": "在项目目录运行 python3 -m http.server 8000 --bind 127.0.0.1，浏览器打开 http://127.0.0.1:8000/",
+  "demo": "index.html",
+  "evidence": [
+    "index.html",
+    "evidence/desktop.png",
+    "evidence/mobile-edit.png",
+    "evidence/browser-result.txt"
+  ],
+  "research_conclusion": null,
+  "implementation_commit": "446c49addfe04c289e370330cf56c39f695fb97a",
+  "v1_review_commit": "0cdefa037d1e1febbeece8c2153f6066edf15186",
+  "reviewers": [
+    "p08"
+  ],
+  "final_reviewers": [
+    "p08"
+  ]
+}

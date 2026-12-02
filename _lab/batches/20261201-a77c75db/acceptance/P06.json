@@ -1,0 +1,62 @@
+{
+  "slot": "P06",
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9",
+  "project": "projects/ambi-order--a77c75db--p06",
+  "source_tree": "a0f8de60c75ef8d9a112fb265cd05143afd944f7",
+  "utc": "2026-12-02T02:01:52+00:00",
+  "kind": "batch delivery acceptance",
+  "environment": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "git": "git version 2.56.1"
+  },
+  "setup": {
+    "source": "git archive <source_commit> -- <project>",
+    "cwd": "projects/ambi-order--a77c75db--p06",
+    "output_directory": "replay",
+    "python_no_user_site": true,
+    "blas_threads": 1,
+    "matplotlib_backend": "Agg",
+    "caches": "fresh temporary directory"
+  },
+  "commands": [
+    {
+      "command": "python -m unittest -v",
+      "exit_code": 0,
+      "output": "test_audit_rejects_one_lsb_change_and_wrong_rate (test_ambi.ConversionTests.test_audit_rejects_one_lsb_change_and_wrong_rate) ... ok\ntest_clipping_across_blocks_preserves_target (test_ambi.ConversionTests.test_clipping_across_blocks_preserves_target) ... ok\ntest_data_cannot_precede_format (test_ambi.ConversionTests.test_data_cannot_precede_format) ... ok\ntest_directions_and_precision_against_decimal (test_ambi.ConversionTests.test_directions_and_precision_against_decimal) ... ok\ntest_extensions_and_odd_padded_chunks (test_ambi.ConversionTests.test_extensions_and_odd_padded_chunks) ... ok\ntest_reject_input_equal_to_output_and_identical_conventions (test_ambi.ConversionTests.test_reject_input_equal_to_output_and_identical_conventions) ... ok\ntest_rejects_malformed_or_wrong_input (test_ambi.ConversionTests.test_rejects_malformed_or_wrong_input) ... ok\ntest_rejects_partial_fmt_extension (test_ambi.ConversionTests.test_rejects_partial_fmt_extension) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 2.980s\n\nOK"
+    },
+    {
+      "command": "python ambi_order.py scan examples/linecheck-fuma.wav --from fuma",
+      "exit_code": 0,
+      "output": "{\n  \"schema\": 1,\n  \"from\": \"fuma\",\n  \"to\": \"ambix\",\n  \"input_order\": \"WXYZ\",\n  \"output_order\": \"WYZX\",\n  \"frames\": 36000,\n  \"sample_rate_hz\": 12000,\n  \"bits_per_sample\": 24,\n  \"input_speaker_mask\": 0,\n  \"input_peak_lsb\": {\n    \"W\": 1767767,\n    \"X\": 2500000,\n    \"Y\": 2500000,\n    \"Z\": 2500000\n  },\n  \"output_peak_lsb\": {\n    \"W\": 2500000,\n    \"Y\": 2500000,\n    \"Z\": 2500000,\n    \"X\": 2500000\n  },\n  \"unclamped_w_peak_lsb\": 2500000,\n  \"clipped_w_samples\": 0,\n  \"first_clip_frame\": null,\n  \"rounded_w_samples\": 35817,\n  \"max_rounding_error_lsb\": 0.49997048991759996,\n  \"input_pcm_sha256\": \"5cb419faf9eb108c2bf582e9a5782f9a05e93fcbe4a14e6778011e4818208666\",\n  \"output_pcm_sha256\": \"8e3e51bacd39bd0ded4814c4f050290a0e8e95b394ec4a9a5bf47204ea5ad8bf\",\n  \"action\": \"scan\",\n  \"clip_policy\": \"predict-saturation\"\n}"
+    },
+    {
+      "command": "python ambi_order.py convert examples/linecheck-fuma.wav replay/ambix.wav --from fuma --to ambix",
+      "exit_code": 0,
+      "output": "{\n  \"schema\": 1,\n  \"from\": \"fuma\",\n  \"to\": \"ambix\",\n  \"input_order\": \"WXYZ\",\n  \"output_order\": \"WYZX\",\n  \"frames\": 36000,\n  \"sample_rate_hz\": 12000,\n  \"bits_per_sample\": 24,\n  \"input_speaker_mask\": 0,\n  \"input_peak_lsb\": {\n    \"W\": 1767767,\n    \"X\": 2500000,\n    \"Y\": 2500000,\n    \"Z\": 2500000\n  },\n  \"output_peak_lsb\": {\n    \"W\": 2500000,\n    \"Y\": 2500000,\n    \"Z\": 2500000,\n    \"X\": 2500000\n  },\n  \"unclamped_w_peak_lsb\": 2500000,\n  \"clipped_w_samples\": 0,\n  \"first_clip_frame\": null,\n  \"rounded_w_samples\": 35817,\n  \"max_rounding_error_lsb\": 0.49997048991759996,\n  \"input_pcm_sha256\": \"5cb419faf9eb108c2bf582e9a5782f9a05e93fcbe4a14e6778011e4818208666\",\n  \"output_pcm_sha256\": \"8e3e51bacd39bd0ded4814c4f050290a0e8e95b394ec4a9a5bf47204ea5ad8bf\",\n  \"action\": \"convert\",\n  \"clip_policy\": \"reject\"\n}"
+    },
+    {
+      "command": "python ambi_order.py audit examples/linecheck-fuma.wav replay/ambix.wav --from fuma",
+      "exit_code": 0,
+      "output": "{\n  \"schema\": 1,\n  \"action\": \"audit\",\n  \"matches\": true,\n  \"frames\": 36000,\n  \"mismatched_samples\": 0,\n  \"first_mismatch\": null,\n  \"clipped_w_samples\": 0,\n  \"comparison\": \"80-digit Decimal, nearest integer, saturated to target range\"\n}"
+    },
+    {
+      "command": "cmp examples/linecheck-ambix.wav replay/ambix.wav",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "python evidence/roundtrip.py",
+      "exit_code": 0,
+      "output": "[\n  {\n    \"path\": \"fuma-ambix-fuma\",\n    \"codes\": 65536,\n    \"first_clips\": 19195,\n    \"return_clips\": 0,\n    \"independent_reference_frame_mismatches\": 0,\n    \"roundtrip_xyz_mismatches\": 0,\n    \"no_first_clip_codes\": 46341,\n    \"max_roundtrip_w_lsb_among_them\": 0,\n    \"roundtrip_w_changed_among_them\": 0\n  },\n  {\n    \"path\": \"ambix-fuma-ambix\",\n    \"codes\": 65536,\n    \"first_clips\": 0,\n    \"return_clips\": 0,\n    \"independent_reference_frame_mismatches\": 0,\n    \"roundtrip_xyz_mismatches\": 0,\n    \"no_first_clip_codes\": 65536,\n    \"max_roundtrip_w_lsb_among_them\": 1,\n    \"roundtrip_w_changed_among_them\": 19195\n  }\n]"
+    }
+  ],
+  "artifacts": {
+    "replay/ambix.wav": {
+      "bytes": 432044,
+      "sha256": "c91ae81a2717207c5fc034a432fef85056e05627b7b2ae43886d60cf5deaf4c7"
+    }
+  },
+  "passed": true
+}

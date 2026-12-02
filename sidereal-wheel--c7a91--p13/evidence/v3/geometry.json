@@ -1,0 +1,78 @@
+{
+  "sidereal": [
+    {
+      "date": "2000-01-01T12:00:00Z",
+      "actual": 18.697374558,
+      "expected": 18.697374555555555,
+      "errorSeconds": 0.000008800000728115265
+    },
+    {
+      "date": "1987-04-10T00:00:00Z",
+      "actual": 13.17954633939371,
+      "expected": 13.179546333333333,
+      "errorSeconds": 0.000021817357520603764
+    }
+  ],
+  "horizons": [
+    {
+      "lat": -90,
+      "tested": 5760,
+      "wrong": 0,
+      "maxRigidRotationError": 2.1897020778056683e-15
+    },
+    {
+      "lat": -80,
+      "tested": 5748,
+      "wrong": 0,
+      "maxRigidRotationError": 1.9100999153570945e-15
+    },
+    {
+      "lat": -45,
+      "tested": 5750,
+      "wrong": 0,
+      "maxRigidRotationError": 1.4895204919483639e-15
+    },
+    {
+      "lat": -35,
+      "tested": 5744,
+      "wrong": 0,
+      "maxRigidRotationError": 1.3911054626160788e-15
+    },
+    {
+      "lat": -5,
+      "tested": 5722,
+      "wrong": 0,
+      "maxRigidRotationError": 1.2008898127460164e-15
+    },
+    {
+      "lat": 5,
+      "tested": 5722,
+      "wrong": 0,
+      "maxRigidRotationError": 1.2008898127460164e-15
+    },
+    {
+      "lat": 35,
+      "tested": 5744,
+      "wrong": 0,
+      "maxRigidRotationError": 1.3911054626160788e-15
+    },
+    {
+      "lat": 45,
+      "tested": 5750,
+      "wrong": 0,
+      "maxRigidRotationError": 1.4895204919483639e-15
+    },
+    {
+      "lat": 80,
+      "tested": 5748,
+      "wrong": 0,
+      "maxRigidRotationError": 1.9100999153570945e-15
+    },
+    {
+      "lat": 90,
+      "tested": 5760,
+      "wrong": 0,
+      "maxRigidRotationError": 2.1897020778056683e-15
+    }
+  ]
+}

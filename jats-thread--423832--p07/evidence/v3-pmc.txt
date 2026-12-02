@@ -1,0 +1,20 @@
+examples/galley.xml [pmc-xref] | 5 callouts | 6 target tokens | 7 errors | 0 warnings
+XPath namespaces {"n1": "http://www.w3.org/1998/Math/MathML"}
+6:18 ERROR pmc-multiple-rid /article[1]/body[1]/sec[1]/p[1]/xref[1]
+  Use one xref per list item. For a range, link its endpoints around an en dash.
+6:84 ERROR wrong-type [noon] /article[1]/body[1]/sec[1]/p[1]/xref[2]
+  @ref-type="table" expects table-wrap or table-wrap-group. Inspect the linked element.
+  -> 10:7 /article[1]/body[1]/sec[1]/fig[2]
+7:28 ERROR pmc-multiple-rid /article[1]/body[1]/sec[1]/p[2]/xref[1]
+  Use one xref per list item. For a range, link its endpoints around an en dash.
+7:28 ERROR missing-target [missing] /article[1]/body[1]/sec[1]/p[2]/xref[1]
+  Check the target spelling or restore the missing ID.
+8:18 ERROR ambiguous-target [lobby] /article[1]/body[1]/sec[1]/p[3]/xref[1]
+  Choose the intended owner after resolving the duplicate ID.
+  -> 11:7 /article[1]/body[1]/sec[1]/fig[3]
+  -> 12:7 /article[1]/body[1]/sec[1]/fig[4]
+8:84 ERROR missing-rid /article[1]/body[1]/sec[1]/p[3]/xref[2]
+  Supply an internal target ID or change the callout markup.
+11:7 ERROR duplicate-id [lobby] /article[1]/body[1]/sec[1]/fig[3]
+  Assign each owner a unique ID and update its callers.
+  -> 12:7 /article[1]/body[1]/sec[1]/fig[4]

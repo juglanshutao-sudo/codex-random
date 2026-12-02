@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-3bac1db6-P16",
+  "batch_id": "20261201-3bac1db6",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "title": "Wind Triangle · 船上风三角",
+  "name": "Wind Triangle",
+  "category": "C",
+  "core_mechanism": "将相对船首的风、航向及对地航迹分开，反算地面风与有足够观测时的水面风，再正向投影。",
+  "purpose": "Sailing crews reconcile masthead apparent-wind logs with speed over ground and heading.",
+  "main_user_action": "Read a CSV leg, declare angle/speed conventions, recover true ground wind and optionally water-relative wind and export a trace.",
+  "inputs_outputs": "Heading, COG/SOG and apparent angle/speed plus optional through-water motion to true vectors and diagnostic residuals.",
+  "path": "wind-triangle--3bac--p16",
+  "status": "研发与独立评审通过",
+  "version": "038cb57c25689a748dd1398e78cc47b7b9153169",
+  "run": "python3 wind.py recover examples/lasker.csv --unit m/s",
+  "demo": "evidence/lasker-trace.csv",
+  "review": "../_lab/batches/20261201-3bac1db6/reviews/P16/README.md",
+  "reviewers": [
+    "/root/fieldreview"
+  ],
+  "evidence": "10 条船舶实测记录中，用船首向计算的风矢量均方根差为 0.0435 节，用对地航迹代替后为 0.3934 节。",
+  "reference_comparison": "evidence/references.md",
+  "exploratory": false,
+  "demand_evidence": "evidence/references.md",
+  "verification_commands": [
+    [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ]
+  ]
+}

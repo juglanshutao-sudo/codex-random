@@ -60,3 +60,56 @@ for w in (10,12,16,64):
 ```
 
 签署 `/root/science_methods`。
+
+## V3 最终方法复核
+
+**通过，M1、M2 已关闭。** 审查版本 `34d892f5b93812e84f117f96d4799bd9e0472b27`。独立归档中重跑上述 V1 审计和 `python3 -B -m unittest -q`，16 项测试通过。`python3 -B paired.py evidence/study/trials.csv.gz` 逐字节重现 128、160、192 键的配对重抽结果。差值分别为 +2.5685、+1.4110、+0.6315 个百分点；192 键的描述性区间下端为零。以散列种子为重抽单位，未把同一键流的不同前缀合并充当独立重复。
+
+运行 `python3 -B frontier.py study evidence/study/trials.csv.gz /tmp/front` 生成的两表与归档逐字节一致。独立用 60 位十进制、固定项数的 σ/τ 级数求读数，再从原始寄存器分组重算全体和共同有限子集的均值及相对 RMSE。4,608 行、72 组通过。全饱和的 302 行均保留状态和空点估计，任何包含这些行的组，其新估计器全体 RMSE 均留空。10 位、8192 键时，有限率是 2/64，47.94% 只对应这两份快照。报告区分无界强度模型与 uint64 和记录数给出的确定范围。
+
+下面是独立复核代码，从本项目目录以 `python3 -B` 运行。
+
+~~~python
+import csv,gzip,math,statistics
+from decimal import Decimal as D, getcontext
+from functools import lru_cache
+from collections import defaultdict
+getcontext().prec=60
+@lru_cache(None)
+def tails(empty,sat):
+    x,y=D(empty)/64,1-D(sat)/64
+    # Fixed high-precision sums, independent of the project's convergence test.
+    sig=x+sum((D(2)**(i-1)*x**(2**i) for i in range(1,20)),D(0))
+    tau=(1-y-sum((D(2)**-i*(1-y**(D(1)/(2**i)))**2 for i in range(1,50)),D(0)))/3 if y not in (0,1) else D(0)
+    return sig,tau
+data=list(csv.DictReader(gzip.open("evidence/study/trials.csv.gz","rt")))
+score=list(csv.DictReader(open("evidence/frontier/estimates.csv"))); groups=defaultdict(list)
+for r,o in zip(data,score,strict=True):
+    v=list(bytes.fromhex(r['register_hex'])); w,n=int(r['width']),int(r['n'])
+    assert tuple(r[k] for k in ('seed','width','n','raw','small'))==tuple(o[k] for k in ('seed','width','n','raw','small'))
+    q=w-6;e=v.count(0);s=v.count(q+1)
+    if s==64:
+        assert o['status']=='fully_saturated' and o['ertl']==''
+        est=None
+    else:
+        if e==64: est=0.0
+        else:
+            sig,tau=tails(e,s)
+            z=64*sig+sum(D(v.count(i))/2**i for i in range(1,q+1))+64*tau/2**q
+            est=float(D(4096)/(2*D(2).ln()*z))
+        assert o['status']=='finite' and math.isclose(est,float(o['ertl']),rel_tol=1e-14)
+    groups[w,n].append((float(r['raw']),float(r['small']),est))
+for g in csv.DictReader(open("evidence/frontier/groups.csv")):
+    w,n=int(g['width']),int(g['n']); allrows=groups[w,n]; finite=[p for p in allrows if p[2] is not None]
+    assert (len(allrows),len(finite))==(int(g['total']),int(g['finite']))
+    for i,m in enumerate(('raw','small','ertl')):
+        for scope,sample in [('all',allrows),('common',finite)]:
+            vals=[p[i] for p in sample]
+            for met,fn in [('mean_estimate',statistics.fmean),('rrmse',lambda vs:math.sqrt(statistics.fmean(((v-n)/n)**2 for v in vs)))]:
+                out=g[f'{m}_{scope}_{met}']
+                if not vals or None in vals or (not n and met=='rrmse'): assert out==''
+                else: assert math.isclose(float(out),fn(vals),rel_tol=1e-14)
+print('4,608 high-precision readings, 72 groups and their method-specific denominators verified')
+~~~
+
+最终签署 `/root/science_methods`，2026-12-02 UTC。

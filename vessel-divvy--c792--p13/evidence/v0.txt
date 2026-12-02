@@ -1,0 +1,7 @@
+goods (0, 1, 2) -> utilities [2, 2, 2]
+goods (0, 2, 1) -> utilities [2, 8, 1]
+goods (1, 0, 2) -> utilities [8, 1, 2]
+goods (1, 2, 0) -> utilities [8, 8, 8]
+goods (2, 0, 1) -> utilities [1, 1, 1]
+goods (2, 1, 0) -> utilities [1, 2, 8]
+Only the forward successor rotation strictly improves every participant.

@@ -1,0 +1,94 @@
+{
+  "population": [
+    1,
+    3,
+    3
+  ],
+  "endpoints": [
+    {
+      "house": 3,
+      "floor": [
+        0,
+        1,
+        1
+      ],
+      "remainder": [
+        3,
+        2,
+        2
+      ],
+      "denominator": 7,
+      "hamilton": [
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "house": 4,
+      "floor": [
+        0,
+        1,
+        1
+      ],
+      "remainder": [
+        4,
+        5,
+        5
+      ],
+      "denominator": 7,
+      "hamilton": [
+        [
+          0,
+          2,
+          2
+        ]
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "before": [
+        1,
+        1,
+        1
+      ],
+      "after": [
+        0,
+        2,
+        2
+      ],
+      "losers_zero_based": [
+        0
+      ]
+    }
+  ],
+  "baseline_fixed_index": {
+    "jefferson": [
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        2,
+        2
+      ]
+    ],
+    "webster": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ]
+    ]
+  }
+}

@@ -13,13 +13,33 @@ def text_at(parent, x, y, value, size=3.3, **attrs):
     return node
 
 
-def short(value, limit):
-    units = 0
-    for i, char in enumerate(value):
-        units += 2 if unicodedata.east_asian_width(char) in ("F","W") else 1
-        if units > limit:
-            return value[:max(0,i-1)] + "…"
-    return value
+def fitted_text(parent, x, y, value, size, width, **attrs):
+    """Reserve physical column space and keep the complete label on its group."""
+    value = str(value)
+    def advance(char):
+        if unicodedata.combining(char):
+            return 0
+        if char in " .,:;!|ilI'":
+            return .55
+        if char in "MW@%#&" or ord(char) > 127:
+            return 1.30
+        return .94
+
+    units = width / size
+    label = value
+    if sum(map(advance, value)) > units:
+        used = 1.3  # leave room for the ellipsis
+        end = 0
+        for char in value:
+            used += advance(char)
+            if used > units:
+                break
+            end += 1
+        label = value[:end] + "…"
+    window = element(parent, "svg", x=x, y=y-size*1.3, width=width,
+                     height=size*1.8, overflow="hidden")
+    element(window, "title").text = value
+    return text_at(window, 0, size*1.3, label, size, **attrs)
 
 
 def paper_files(report):
@@ -42,8 +62,8 @@ def paper_files(report):
                 text_at(svg,14,15,"QUIRE WITNESS   /   COLLATION RECORD",3,font_weight="bold",letter_spacing=".45")
                 text_at(svg,196,15,f"{qi:03d}  /  {page:02d}",3,text_anchor="end")
                 element(svg,"line",x1=14,y1=19,x2=196,y2=19,stroke="#30434a",stroke_width=".45")
-                text_at(svg,14,32,short(report["object"],46),6,font_family="DejaVu Serif, serif")
-                text_at(svg,14,42,f"Quire {short(q['id'],21)}   ·   material rows {base+1}–{last+1} of {len(nodes)}",3.5)
+                fitted_text(svg,14,32,report["object"],6,182,font_family="DejaVu Serif, serif")
+                fitted_text(svg,14,42,f"Quire {q['id']}   ·   material rows {base+1}–{last+1} of {len(nodes)}",3.5,182)
                 text_at(svg,14,53,"PAIRING",2.8,font_weight="bold")
                 text_at(svg,74,53,"POSITION",2.8,font_weight="bold")
                 text_at(svg,106,53,"FOLIO",2.8,font_weight="bold")
@@ -55,15 +75,15 @@ def paper_files(report):
                     g = element(svg,"g",data_material=n["id"])
                     element(g,"title").text = str(n)
                     element(g,"line",x1=14,y1=y+7,x2=196,y2=y+7,stroke="#dae0e1",stroke_width=".25")
-                    text_at(g,74,y+1,n["id"],3.2)
+                    fitted_text(g,74,y+1,n["id"],3.2,30)
                     folio = n["folio"]
                     if "absent_folio" in n:
                         folio = "† " + n["absent_folio"]
                     if folio is None:
                         folio = "—" if n["status"] in ("missing","superseded") else "[unnumbered]"
-                    text_at(g,106,y+1,short(folio,12),3.4)
-                    text_at(g,141,y,short(n["status"]+" / "+(n["remnant"] or n["form"]),27),3.0)
-                    text_at(g,141,y+4.5,short(", ".join(source_ids[s] for s in n["sources"]),28),2.7,fill="#4b5c63")
+                    fitted_text(g,106,y+1,folio,3.4,33)
+                    fitted_text(g,141,y,n["status"]+" / "+(n["remnant"] or n["form"]),3.0,55)
+                    fitted_text(g,141,y+4.5,", ".join(source_ids[s] for s in n["sources"]),2.7,55,fill="#4b5c63")
                     element(g,"circle",cx=69,cy=y,r="1.05",stroke="#20363e",
                             fill="white" if n["status"] in ("missing","superseded") else "#20363e")
                 edges = visible[bank:bank+8]
@@ -88,8 +108,8 @@ def paper_files(report):
                 for i,e in enumerate(edges):
                     x,y = 14 + 94*(i//4), 225+9*(i%4)
                     ends = " ↔ ".join(e["ends"])
-                    text_at(svg,x,y,f"{e['id']}   {ends}   {e['certainty']}",3.25)
-                    text_at(svg,x,y+3.7,short(", ".join(source_ids[s] for s in e["sources"]),32),2.6,fill="#4b5c63")
+                    fitted_text(svg,x,y,f"{e['id']}   {ends}   {e['certainty']}",3.25,87)
+                    fitted_text(svg,x,y+3.7,", ".join(source_ids[s] for s in e["sources"]),2.6,87,fill="#4b5c63")
                 text_at(svg,14,265,"Solid line = attested fold     ·     Dashed line = proposed fold",3.3)
                 text_at(svg,14,272,"Hollow dot = absent or superseded material     ·     Arrow = line continues",3.1)
                 text_at(svg,14,276,"† = catalogue number assigned to absent material",2.9)

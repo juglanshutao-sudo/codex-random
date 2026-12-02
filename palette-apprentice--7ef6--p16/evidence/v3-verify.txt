@@ -1,0 +1,32 @@
+test_lab_model_distance_survives_edit_refit_and_apply (test_palette.CliTests.test_lab_model_distance_survives_edit_refit_and_apply) ... ok
+test_rejects_false_winner_and_impossible_fit_provenance (test_palette.CliTests.test_rejects_false_winner_and_impossible_fit_provenance) ... ok
+test_train_edit_refit_reopen_and_apply (test_palette.CliTests.test_train_edit_refit_reopen_and_apply) ... ok
+test_validation_errors_leave_inputs_untouched (test_palette.CliTests.test_validation_errors_leave_inputs_untouched) ... ok
+test_analytic_weighting_and_locks (test_palette.CoreTests.test_analytic_weighting_and_locks) ... ok
+test_empty_free_cluster_reseeds_without_moving_lock (test_palette.CoreTests.test_empty_free_cluster_reseeds_without_moving_lock) ... ok
+test_fixed_baseline_respects_each_budget (test_palette.CoreTests.test_fixed_baseline_respects_each_budget) ... ok
+test_lock_only_and_differs_from_ref (test_palette.CoreTests.test_lock_only_and_differs_from_ref) ... ok
+test_mapping_ties_and_lab_known_values (test_palette.CoreTests.test_mapping_ties_and_lab_known_values) ... ok
+test_perceptual_assignment_and_fit_objective (test_palette.CoreTests.test_perceptual_assignment_and_fit_objective) ... ok
+test_repeatable_and_emitted_sse (test_palette.CoreTests.test_repeatable_and_emitted_sse) ... ok
+test_two_color_and_sparse_budget (test_palette.CoreTests.test_two_color_and_sparse_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.862s
+
+OK
+V0 analytic evidence reproduced.
+related/transfer: emitted RGB SSE 3,009,103, mean ΔE76 3.984145
+related/fixed_rgb_grid: emitted RGB SSE 356,029,736, mean ΔE76 39.453091
+related/pillow_median_cut: emitted RGB SSE 5,564,018, mean ΔE76 4.046951
+distant/transfer: emitted RGB SSE 432,671,830, mean ΔE76 52.667518
+distant/fixed_rgb_grid: emitted RGB SSE 289,315,148, mean ΔE76 48.080641
+distant/pillow_median_cut: emitted RGB SSE 27,741,800, mean ΔE76 9.421306
+Reference SSE, reopened PNG identity, both locks and six emitted comparisons verified.
+related/lab/transfer: emitted RGB SSE 4,397,635, mean ΔE76 3.542543
+related/lab/fixed_rgb_grid: emitted RGB SSE 392,069,396, mean ΔE76 32.307251
+related/lab/pillow_median_cut: emitted RGB SSE 5,707,634, mean ΔE76 3.985047
+distant/lab/transfer: emitted RGB SSE 478,207,910, mean ΔE76 51.834888
+distant/lab/fixed_rgb_grid: emitted RGB SSE 462,788,078, mean ΔE76 39.615637
+distant/lab/pillow_median_cut: emitted RGB SSE 28,894,464, mean ΔE76 9.322208
+Lab readback, fixed-point reference loss and six Lab-assignment output errors verified.

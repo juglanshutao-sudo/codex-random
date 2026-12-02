@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/work/lab-1202-7e32a9/spectral-void--7e32a9--p16/transport_test.py", line 33, in <module>
+    assert status.inner_text() == 'Finished playing difference.', status.inner_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Playing difference.

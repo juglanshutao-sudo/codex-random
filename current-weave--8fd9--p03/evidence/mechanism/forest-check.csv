@@ -1,0 +1,16 @@
+case,deleted_edge,forest_before_ohm,forest_after_ohm,forest_delta_ohm
+equal-current-short,test,1/2,1,1/2
+equal-current-short,bypass,1/2,1,1/2
+equal-current-long,test,3/2,3,3/2
+equal-current-long,rest,3/2,3,3/2
+equal-current-long,bypass,3/2,3,3/2
+current-rank-reversal,low-r1,41/2,21,1/2
+current-rank-reversal,low-r2,41/2,21,1/2
+current-rank-reversal,high-r30,41/2,121/2,40
+current-rank-reversal,high-r60,41/2,61/2,10
+complete-four,sa,3/4,15/16,3/16
+complete-four,sb,3/4,15/16,3/16
+complete-four,st,3/4,3/2,3/4
+complete-four,ab,3/4,3/4,0
+complete-four,at,3/4,15/16,3/16
+complete-four,bt,3/4,15/16,3/16

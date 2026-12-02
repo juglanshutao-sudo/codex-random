@@ -1,0 +1,2161 @@
+{
+  "model_sha256": "156a86682d176e92ffaf50a16338db73a3cab10ab4386d49c17ce4188a462907",
+  "label_order": [
+    "_",
+    "C",
+    "D",
+    "E",
+    "G",
+    "A"
+  ],
+  "confusion_axes": "rows truth, columns predicted",
+  "score_seed": 490012,
+  "first_audio_seed": 1914000,
+  "beam": 24,
+  "groups": {
+    "nominal": {
+      "cents": 25,
+      "noise_sd": 0.045,
+      "phrases": 40,
+      "reference_notes": 264,
+      "frame_confusion": [
+        [
+          1181,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          506,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          509,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          602,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          621,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          608
+        ]
+      ],
+      "frame_accuracy": 1.0,
+      "exact": 40,
+      "greedy_exact": 40,
+      "top3_hits": 40,
+      "decoded": 40,
+      "wrong_among_decoded": 0,
+      "token_errors": {},
+      "note_error_rate": 0.0,
+      "exact_phrase_boundary_count": 528,
+      "exact_phrase_mean_abs_boundary_ms": 0.0,
+      "trials": [
+        {
+          "seed": 1914000,
+          "reference": "DGGCGD",
+          "top3": [
+            "DGGCGD",
+            "DCGGCGD",
+            "DGGCGAD"
+          ],
+          "greedy": "DGGCGD",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914001,
+          "reference": "AGADGEDE",
+          "top3": [
+            "AGADGEDE",
+            "AGGADGEDE",
+            "GAGADGEDE"
+          ],
+          "greedy": "AGADGEDE",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914002,
+          "reference": "DEDDADED",
+          "top3": [
+            "DEDDADED",
+            "DEDCDADED",
+            "DEDCDDADED"
+          ],
+          "greedy": "DEDDADED",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914003,
+          "reference": "GGDEG",
+          "top3": [
+            "GGDEG",
+            "GGADEG",
+            "GAGDEG"
+          ],
+          "greedy": "GGDEG",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914004,
+          "reference": "AAGAE",
+          "top3": [
+            "AAGAE",
+            "AAGGAE",
+            "AGAGAE"
+          ],
+          "greedy": "AAGAE",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914005,
+          "reference": "ACADAGC",
+          "top3": [
+            "ACADAGC",
+            "ACADCAGC",
+            "AGCADAGC"
+          ],
+          "greedy": "ACADAGC",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914006,
+          "reference": "DCC",
+          "top3": [
+            "DCC",
+            "DECC",
+            "DDCC"
+          ],
+          "greedy": "DCC",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914007,
+          "reference": "AAGEAGG",
+          "top3": [
+            "AAGEAGG",
+            "AAGGEAGG",
+            "AAGEAGAG"
+          ],
+          "greedy": "AAGEAGG",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914008,
+          "reference": "AECDDEGA",
+          "top3": [
+            "AECDDEGA",
+            "AECDDEGAG",
+            "AGECDDEGA"
+          ],
+          "greedy": "AECDDEGA",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914009,
+          "reference": "EDEE",
+          "top3": [
+            "EDEE",
+            "EDDEE",
+            "DEDEE"
+          ],
+          "greedy": "EDEE",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914010,
+          "reference": "CGGGCAC",
+          "top3": [
+            "CGGGCAC",
+            "CGGGACAC",
+            "CGGGCADC"
+          ],
+          "greedy": "CGGGCAC",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914011,
+          "reference": "EEGEEC",
+          "top3": [
+            "EEGEEC",
+            "DEEGEEC",
+            "EDEGEEC"
+          ],
+          "greedy": "EEGEEC",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914012,
+          "reference": "AECDC",
+          "top3": [
+            "AECDC",
+            "AEDCDC",
+            "AECDDC"
+          ],
+          "greedy": "AECDC",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914013,
+          "reference": "ACECADDEA",
+          "top3": [
+            "ACECADDEA",
+            "ACECDADDEA",
+            "AGCECADDEA"
+          ],
+          "greedy": "ACECADDEA",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914014,
+          "reference": "ECAC",
+          "top3": [
+            "ECAC",
+            "ECAGC",
+            "ECGAC"
+          ],
+          "greedy": "ECAC",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914015,
+          "reference": "GGGCGA",
+          "top3": [
+            "GGGCGA",
+            "GAGGCGA",
+            "AGGGCGA"
+          ],
+          "greedy": "GGGCGA",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914016,
+          "reference": "GGECAEE",
+          "top3": [
+            "GGECAEE",
+            "GGECAEDE",
+            "GGECAEED"
+          ],
+          "greedy": "GGECAEE",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914017,
+          "reference": "EGDGDDAG",
+          "top3": [
+            "EGDGDDAG",
+            "EGADGDDAG",
+            "EGDGDDAAG"
+          ],
+          "greedy": "EGDGDDAG",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914018,
+          "reference": "DDAGDE",
+          "top3": [
+            "DDAGDE",
+            "DCDAGDE",
+            "DDAGGDE"
+          ],
+          "greedy": "DDAGDE",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914019,
+          "reference": "CDDECD",
+          "top3": [
+            "CDDECD",
+            "DCDDECD",
+            "CDCDECD"
+          ],
+          "greedy": "CDDECD",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914020,
+          "reference": "AGE",
+          "top3": [
+            "AGE",
+            "AGGE",
+            "GAGE"
+          ],
+          "greedy": "AGE",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914021,
+          "reference": "CEEDGCGEA",
+          "top3": [
+            "CEEDGCGEA",
+            "CEEDGCGAEA",
+            "CEEDGCGAGEA"
+          ],
+          "greedy": "CEEDGCGEA",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914022,
+          "reference": "EAA",
+          "top3": [
+            "EAA",
+            "EAGA",
+            "EAAG"
+          ],
+          "greedy": "EAA",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914023,
+          "reference": "EGECDGEC",
+          "top3": [
+            "EGECDGEC",
+            "EGECDGAEC",
+            "EGDECDGEC"
+          ],
+          "greedy": "EGECDGEC",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914024,
+          "reference": "EDDGACCE",
+          "top3": [
+            "EDDGACCE",
+            "EDDGAGCCE",
+            "EDDGGACCE"
+          ],
+          "greedy": "EDDGACCE",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914025,
+          "reference": "CGCAEDECD",
+          "top3": [
+            "CGCAEDECD",
+            "CGDCAEDECD",
+            "CGCAEDEDCD"
+          ],
+          "greedy": "CGCAEDECD",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914026,
+          "reference": "AAAAEEGEG",
+          "top3": [
+            "AAAAEEGEG",
+            "AAGAAEEGEG",
+            "AAAGAEEGEG"
+          ],
+          "greedy": "AAAAEEGEG",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914027,
+          "reference": "DGEGDGD",
+          "top3": [
+            "DGEGDGD",
+            "DGAEGDGD",
+            "DGDEGDGD"
+          ],
+          "greedy": "DGEGDGD",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914028,
+          "reference": "CDACAEGGG",
+          "top3": [
+            "CDACAEGGG",
+            "CDACGAEGGG",
+            "DCDACAEGGG"
+          ],
+          "greedy": "CDACAEGGG",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914029,
+          "reference": "CACGEACEA",
+          "top3": [
+            "CACGEACEA",
+            "CGACGEACEA",
+            "CAGCGEACEA"
+          ],
+          "greedy": "CACGEACEA",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914030,
+          "reference": "DACAGGEDA",
+          "top3": [
+            "DACAGGEDA",
+            "DACAGGEDAG",
+            "DACAGGEDGA"
+          ],
+          "greedy": "DACAGGEDA",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914031,
+          "reference": "EAGEAEEA",
+          "top3": [
+            "EAGEAEEA",
+            "EAGEGAEEA",
+            "DEAGEAEEA"
+          ],
+          "greedy": "EAGEAEEA",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914032,
+          "reference": "DAAACGCC",
+          "top3": [
+            "DAAACGCC",
+            "DAAACGCDC",
+            "DAAGACGCC"
+          ],
+          "greedy": "DAAACGCC",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914033,
+          "reference": "ECA",
+          "top3": [
+            "ECA",
+            "DECA",
+            "ECAG"
+          ],
+          "greedy": "ECA",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914034,
+          "reference": "DEEDED",
+          "top3": [
+            "DEEDED",
+            "DEEDEDC",
+            "DEEDEDE"
+          ],
+          "greedy": "DEEDED",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914035,
+          "reference": "ECAAAE",
+          "top3": [
+            "ECAAAE",
+            "ECAGAAE",
+            "ECDAAAE"
+          ],
+          "greedy": "ECAAAE",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914036,
+          "reference": "DGDDCGD",
+          "top3": [
+            "DGDDCGD",
+            "DGDDDCGD",
+            "DGDDCGDC"
+          ],
+          "greedy": "DGDDCGD",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914037,
+          "reference": "AGGC",
+          "top3": [
+            "AGGC",
+            "AGAGC",
+            "AGGGC"
+          ],
+          "greedy": "AGGC",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914038,
+          "reference": "CDEGEAGGA",
+          "top3": [
+            "CDEGEAGGA",
+            "CDEGAEAGGA",
+            "CDEAGEAGGA"
+          ],
+          "greedy": "CDEGEAGGA",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914039,
+          "reference": "ACDEA",
+          "top3": [
+            "ACDEA",
+            "AGCDEA",
+            "GACDEA"
+          ],
+          "greedy": "ACDEA",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        }
+      ]
+    },
+    "detuned": {
+      "cents": 165,
+      "noise_sd": 0.045,
+      "phrases": 40,
+      "reference_notes": 264,
+      "frame_confusion": [
+        [
+          1181,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          371,
+          134,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          144,
+          283,
+          82,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          168,
+          397,
+          31,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          14,
+          450,
+          156
+        ],
+        [
+          5,
+          0,
+          0,
+          0,
+          109,
+          494
+        ]
+      ],
+      "frame_accuracy": 0.7886764340700273,
+      "exact": 5,
+      "greedy_exact": 5,
+      "top3_hits": 7,
+      "decoded": 8,
+      "wrong_among_decoded": 7,
+      "token_errors": {
+        "->D": 19,
+        "->G": 17,
+        "E>D": 12,
+        "->E": 11,
+        "C>D": 11,
+        "D>C": 9,
+        "G>A": 9,
+        "->C": 9,
+        "->A": 8,
+        "A>G": 6,
+        "D>E": 4,
+        "D>G": 1,
+        "A>-": 1,
+        "G>E": 1,
+        "E>A": 1
+      },
+      "note_error_rate": 0.45075757575757575,
+      "exact_phrase_boundary_count": 52,
+      "exact_phrase_mean_abs_boundary_ms": 0.38461538461538464,
+      "trials": [
+        {
+          "seed": 1914000,
+          "reference": "DGGCGD",
+          "top3": [
+            "CGGCAC",
+            "DCGGCAC",
+            "CGGCADC"
+          ],
+          "greedy": "CGGCAC",
+          "edits": [
+            "D>C",
+            "G>A",
+            "D>C"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914001,
+          "reference": "AGADGEDE",
+          "top3": [
+            "AGADEGECEGEGE",
+            "AGADEGECEGEGEG",
+            "AGADEGECEGE"
+          ],
+          "greedy": "AGADEGECEGEGE",
+          "edits": [
+            "->E",
+            "->G",
+            "->E",
+            "->C",
+            "->E",
+            "D>G"
+          ],
+          "status": "review",
+          "reasons": [
+            "close_candidates",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914002,
+          "reference": "DEDDADED",
+          "top3": [
+            "CECDADDEDE",
+            "CECDADDEDDE",
+            "CECDADDEDED"
+          ],
+          "greedy": "CECDADDEDE",
+          "edits": [
+            "D>C",
+            "D>C",
+            "->D",
+            "->E"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914003,
+          "reference": "GGDEG",
+          "top3": [
+            "GGDEG",
+            "GGDDEG",
+            "GGDEDG"
+          ],
+          "greedy": "GGDEG",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "close_candidates"
+          ]
+        },
+        {
+          "seed": 1914004,
+          "reference": "AAGAE",
+          "top3": [
+            "GAAGD",
+            "GAGAGD",
+            "GAAGGD"
+          ],
+          "greedy": "GAAGD",
+          "edits": [
+            "->G",
+            "A>-",
+            "E>D"
+          ],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914005,
+          "reference": "ACADAGC",
+          "top3": [
+            "ACADAGC",
+            "ACADCAGC",
+            "ACADCDAGC"
+          ],
+          "greedy": "ACADAGC",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914006,
+          "reference": "DCC",
+          "top3": [
+            "EDD",
+            "DEDD",
+            "EDCD"
+          ],
+          "greedy": "EDD",
+          "edits": [
+            "D>E",
+            "C>D",
+            "C>D"
+          ],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914007,
+          "reference": "AAGEAGG",
+          "top3": [
+            "AAGEAGG",
+            "AAGEGAGG",
+            "AAGEAGGG"
+          ],
+          "greedy": "AAGEAGG",
+          "edits": [],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914008,
+          "reference": "AECDDEGA",
+          "top3": [
+            "GECDDEAA",
+            "GAGECDDEAA",
+            "GEECDDEAA"
+          ],
+          "greedy": "GECDDEAA",
+          "edits": [
+            "A>G",
+            "G>A"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914009,
+          "reference": "EDEE",
+          "top3": [
+            "DDDEGE",
+            "DDDEG",
+            "DDDEGEGE"
+          ],
+          "greedy": "DDDEGE",
+          "edits": [
+            "->D",
+            "E>D",
+            "->G"
+          ],
+          "status": "review",
+          "reasons": [
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914010,
+          "reference": "CGGGCAC",
+          "top3": [
+            "CAGGCAD",
+            "CAGGACAD",
+            "CAGGAGCAD"
+          ],
+          "greedy": "CAGGCAD",
+          "edits": [
+            "G>A",
+            "C>D"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914011,
+          "reference": "EEGEEC",
+          "top3": [
+            "DEGEEC",
+            "DEGEGEEC",
+            "DEEGEEC"
+          ],
+          "greedy": "DEGEEC",
+          "edits": [
+            "E>D"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914012,
+          "reference": "AECDC",
+          "top3": [
+            "ADECDC",
+            "AECDC",
+            "ADEDCDC"
+          ],
+          "greedy": "ADECDC",
+          "edits": [
+            "->D"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "close_candidates",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914013,
+          "reference": "ACECADDEA",
+          "top3": [
+            "ACECADEDEDG",
+            "ACECADEDEG",
+            "ACECADDEDEDG"
+          ],
+          "greedy": "ACECADEDEDG",
+          "edits": [
+            "->E",
+            "->D",
+            "A>G"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914014,
+          "reference": "ECAC",
+          "top3": [
+            "DEDCAC",
+            "DCAC",
+            "DEDEDCAC"
+          ],
+          "greedy": "DEDCAC",
+          "edits": [
+            "->D",
+            "->D"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "close_candidates",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914015,
+          "reference": "GGGCGA",
+          "top3": [
+            "AAGCAA",
+            "AAGGCAA",
+            "AAAGCAA"
+          ],
+          "greedy": "AAGCAA",
+          "edits": [
+            "G>A",
+            "G>A",
+            "G>A"
+          ],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914016,
+          "reference": "GGECAEE",
+          "top3": [
+            "EGECADD",
+            "EGEGECADD",
+            "EGGECADD"
+          ],
+          "greedy": "EGECADD",
+          "edits": [
+            "G>E",
+            "E>D",
+            "E>D"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914017,
+          "reference": "EGDGDDAG",
+          "top3": [
+            "EGEGDCEGCCAG",
+            "EGEGCEGCCAG",
+            "EGEGEGDCEGCCAG"
+          ],
+          "greedy": "EGEGDCEGCCAG",
+          "edits": [
+            "->E",
+            "->G",
+            "->C",
+            "->E",
+            "D>C",
+            "D>C"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914018,
+          "reference": "DDAGDE",
+          "top3": [
+            "DCCAGDCDDED",
+            "CCAGDCDDED",
+            "DCCAGDCDED"
+          ],
+          "greedy": "DCCAGDCDDED",
+          "edits": [
+            "->C",
+            "D>C",
+            "->D",
+            "->C",
+            "->D",
+            "->D"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914019,
+          "reference": "CDDECD",
+          "top3": [
+            "DDDECE",
+            "DDDECDE",
+            "DDDEGECE"
+          ],
+          "greedy": "DDDECE",
+          "edits": [
+            "C>D",
+            "D>E"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914020,
+          "reference": "AGE",
+          "top3": [
+            "GGE",
+            "GGDE",
+            "GAGE"
+          ],
+          "greedy": "GGE",
+          "edits": [
+            "A>G"
+          ],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914021,
+          "reference": "CEEDGCGEA",
+          "top3": [
+            "DDEEDGCAGAGAGEA",
+            "DDEEDGCAGAGEA",
+            "DDEEDGCAGAGAEA"
+          ],
+          "greedy": "DDEEDGCAGAGAGEA",
+          "edits": [
+            "->D",
+            "C>D",
+            "->A",
+            "->G",
+            "->A",
+            "->G",
+            "->A"
+          ],
+          "status": "review",
+          "reasons": [
+            "close_candidates",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914022,
+          "reference": "EAA",
+          "top3": [
+            "EGEAA",
+            "EAA",
+            "EGEGEAA"
+          ],
+          "greedy": "EGEAA",
+          "edits": [
+            "->E",
+            "->G"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914023,
+          "reference": "EGECDGEC",
+          "top3": [
+            "EGDCCAEC",
+            "EGDCDCAEC",
+            "EGDCCGAEC"
+          ],
+          "greedy": "EGDCCAEC",
+          "edits": [
+            "E>D",
+            "D>C",
+            "G>A"
+          ],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914024,
+          "reference": "EDDGACCE",
+          "top3": [
+            "EGDDGGACDD",
+            "EGDDGGAGCDD",
+            "EGDDGGAGACDD"
+          ],
+          "greedy": "EGDDGGACDD",
+          "edits": [
+            "->G",
+            "->G",
+            "C>D",
+            "E>D"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "close_candidates",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914025,
+          "reference": "CGCAEDECD",
+          "top3": [
+            "DCDCDCDCGDCAEDDDDE",
+            "DCDCDCGDCAEDDDDE",
+            "DCDCGDCAEDDDDE"
+          ],
+          "greedy": "DCDCDCDCGDCAEDDDDE",
+          "edits": [
+            "->D",
+            "->C",
+            "->D",
+            "->C",
+            "->D",
+            "->C",
+            "->D",
+            "->D",
+            "E>D",
+            "C>D",
+            "->E"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "close_candidates",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914026,
+          "reference": "AAAAEEGEG",
+          "top3": [
+            "GAAADDGEG",
+            "GAAGADDGEG",
+            "AGAAADDGEG"
+          ],
+          "greedy": "GAAADDGEG",
+          "edits": [
+            "A>G",
+            "E>D",
+            "E>D"
+          ],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914027,
+          "reference": "DGEGDGD",
+          "top3": [
+            "DGDGDGDCD",
+            "DGDGDGDCDCD",
+            "DGDGDGD"
+          ],
+          "greedy": "DGDGDGDCD",
+          "edits": [
+            "E>D",
+            "->D",
+            "->C"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "close_candidates",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914028,
+          "reference": "CDACAEGGG",
+          "top3": [
+            "CDADAEAGAGAGA",
+            "CDADAEAGAGA",
+            "CDADAEAGAGAGAGA"
+          ],
+          "greedy": "CDADAEAGAGA",
+          "edits": [
+            "C>D",
+            "->A",
+            "->A",
+            "->A",
+            "->A"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "close_candidates",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914029,
+          "reference": "CACGEACEA",
+          "top3": [
+            "CACGEGCEA",
+            "CGACGEGCEA",
+            "CAGCGEGCEA"
+          ],
+          "greedy": "CACGEGCEA",
+          "edits": [
+            "A>G"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914030,
+          "reference": "DACAGGEDA",
+          "top3": [
+            "EACAGGEDCDA",
+            "EACAGGEDCA",
+            "EACAGGEDCDCA"
+          ],
+          "greedy": "EACAGGEDCDA",
+          "edits": [
+            "D>E",
+            "->D",
+            "->C"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914031,
+          "reference": "EAGEAEEA",
+          "top3": [
+            "DGGEGEGAAAAEEGEGA",
+            "DGGEGEGAAAEEGEGA",
+            "DGGEGEGAAAAAEEGEGA"
+          ],
+          "greedy": "DGGEGEGAAAAEEGEGA",
+          "edits": [
+            "->D",
+            "->G",
+            "->G",
+            "->E",
+            "->G",
+            "->G",
+            "G>A",
+            "E>A",
+            "->E",
+            "->G",
+            "->G"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "close_candidates",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914032,
+          "reference": "DAAACGCC",
+          "top3": [
+            "DAAADGDD",
+            "DAAADCDGDD",
+            "DAAADGDCDD"
+          ],
+          "greedy": "DAAADGDD",
+          "edits": [
+            "C>D",
+            "C>D",
+            "C>D"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914033,
+          "reference": "ECA",
+          "top3": [
+            "ECA",
+            "ECAG",
+            "ECAA"
+          ],
+          "greedy": "ECA",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914034,
+          "reference": "DEEDED",
+          "top3": [
+            "DEEEED",
+            "DEEEEDCD",
+            "DEEEEDC"
+          ],
+          "greedy": "DEEEED",
+          "edits": [
+            "D>E"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914035,
+          "reference": "ECAAAE",
+          "top3": [
+            "DCAAAE",
+            "DECAAAE",
+            "DEDCAAAE"
+          ],
+          "greedy": "DCAAAE",
+          "edits": [
+            "E>D"
+          ],
+          "status": "decoded",
+          "reasons": []
+        },
+        {
+          "seed": 1914036,
+          "reference": "DGDDCGD",
+          "top3": [
+            "DGDDDCGC",
+            "DGDDDCDGC",
+            "DGDDDCGDC"
+          ],
+          "greedy": "DGDDDCGC",
+          "edits": [
+            "->D",
+            "D>C"
+          ],
+          "status": "review",
+          "reasons": [
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914037,
+          "reference": "AGGC",
+          "top3": [
+            "AGGC",
+            "AEGGC",
+            "AGEGGC"
+          ],
+          "greedy": "AGGC",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914038,
+          "reference": "CDEGEAGGA",
+          "top3": [
+            "CDEAGEAGAA",
+            "CDEAGEAGGAA",
+            "CDEAEAGAA"
+          ],
+          "greedy": "CDEAGEAGAA",
+          "edits": [
+            "->A",
+            "G>A"
+          ],
+          "status": "review",
+          "reasons": [
+            "close_candidates",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914039,
+          "reference": "ACDEA",
+          "top3": [
+            "GCDEGGA",
+            "GCDEGA",
+            "GCDGGA"
+          ],
+          "greedy": "GCDEGGA",
+          "edits": [
+            "A>G",
+            "->G",
+            "->G"
+          ],
+          "status": "review",
+          "reasons": [
+            "close_candidates",
+            "one_frame_note"
+          ]
+        }
+      ]
+    },
+    "noisy": {
+      "cents": 25,
+      "noise_sd": 0.2,
+      "phrases": 40,
+      "reference_notes": 264,
+      "frame_confusion": [
+        [
+          1178,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          4,
+          498,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          506,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          1,
+          597,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          621,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          606
+        ]
+      ],
+      "frame_accuracy": 0.9947851999006705,
+      "exact": 31,
+      "greedy_exact": 31,
+      "top3_hits": 36,
+      "decoded": 0,
+      "wrong_among_decoded": 0,
+      "token_errors": {
+        "->D": 6,
+        "->G": 4,
+        "->C": 3
+      },
+      "note_error_rate": 0.04924242424242424,
+      "exact_phrase_boundary_count": 398,
+      "exact_phrase_mean_abs_boundary_ms": 0.35175879396984927,
+      "trials": [
+        {
+          "seed": 1914000,
+          "reference": "DGGCGD",
+          "top3": [
+            "DGGCGD",
+            "DCGGCGD",
+            "DCDGGCGD"
+          ],
+          "greedy": "DGGCGD",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914001,
+          "reference": "AGADGEDE",
+          "top3": [
+            "AGADGEDE",
+            "AGGADGEDE",
+            "AGADGGEDE"
+          ],
+          "greedy": "AGADGEDE",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914002,
+          "reference": "DEDDADED",
+          "top3": [
+            "DEDDADED",
+            "DEDCDADED",
+            "ADEDDADED"
+          ],
+          "greedy": "DEDDADED",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914003,
+          "reference": "GGDEG",
+          "top3": [
+            "GGDEG",
+            "GGGDEG",
+            "GGDGEG"
+          ],
+          "greedy": "GGDEG",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914004,
+          "reference": "AAGAE",
+          "top3": [
+            "AAGAE",
+            "GAAGAE",
+            "AAGGAE"
+          ],
+          "greedy": "AAGAE",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914005,
+          "reference": "ACADAGC",
+          "top3": [
+            "AGCADCAGC",
+            "ACADCAGC",
+            "AGGCADCAGC"
+          ],
+          "greedy": "AGCADCAGC",
+          "edits": [
+            "->G",
+            "->C"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914006,
+          "reference": "DCC",
+          "top3": [
+            "DCC",
+            "DECC",
+            "DCCG"
+          ],
+          "greedy": "DCC",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914007,
+          "reference": "AAGEAGG",
+          "top3": [
+            "AAGEAGG",
+            "AAGEAGGG",
+            "AAGEGAGG"
+          ],
+          "greedy": "AAGEAGG",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914008,
+          "reference": "AECDDEGA",
+          "top3": [
+            "AECDDEGA",
+            "AECDDEGAG",
+            "GAECDDEGA"
+          ],
+          "greedy": "AECDDEGA",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914009,
+          "reference": "EDEE",
+          "top3": [
+            "EDEE",
+            "EDEDEE",
+            "EDEEE"
+          ],
+          "greedy": "EDEE",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914010,
+          "reference": "CGGGCAC",
+          "top3": [
+            "CGGGCAC",
+            "CGGGCGAC",
+            "GCGGGCAC"
+          ],
+          "greedy": "CGGGCAC",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914011,
+          "reference": "EEGEEC",
+          "top3": [
+            "EEGEEC",
+            "EDEGEEC",
+            "EEGGEEC"
+          ],
+          "greedy": "EEGEEC",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914012,
+          "reference": "AECDC",
+          "top3": [
+            "AECDC",
+            "GAECDC",
+            "AECDCG"
+          ],
+          "greedy": "AECDC",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914013,
+          "reference": "ACECADDEA",
+          "top3": [
+            "ACECDADDEA",
+            "ACECADDEA",
+            "ACECDCDADDEA"
+          ],
+          "greedy": "ACECDADDEA",
+          "edits": [
+            "->D"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "close_candidates",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914014,
+          "reference": "ECAC",
+          "top3": [
+            "ECAC",
+            "EGCAC",
+            "ECGAC"
+          ],
+          "greedy": "ECAC",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914015,
+          "reference": "GGGCGA",
+          "top3": [
+            "GGGCGA",
+            "GGGDCGA",
+            "GGGCGAA"
+          ],
+          "greedy": "GGGCGA",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914016,
+          "reference": "GGECAEE",
+          "top3": [
+            "GGECAEE",
+            "GGEGCAEE",
+            "GGEGGCAEE"
+          ],
+          "greedy": "GGECAEE",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914017,
+          "reference": "EGDGDDAG",
+          "top3": [
+            "EGDGDDAG",
+            "EGDGDDAGAG",
+            "EGDGDDAGG"
+          ],
+          "greedy": "EGDGDDAG",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914018,
+          "reference": "DDAGDE",
+          "top3": [
+            "DGDAGDE",
+            "DDAGDE",
+            "DCGDAGDE"
+          ],
+          "greedy": "DGDAGDE",
+          "edits": [
+            "->G"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "close_candidates",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914019,
+          "reference": "CDDECD",
+          "top3": [
+            "CDDECDCD",
+            "CDDECD",
+            "CDGDECDCD"
+          ],
+          "greedy": "CDDECDCD",
+          "edits": [
+            "->C",
+            "->D"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "close_candidates",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914020,
+          "reference": "AGE",
+          "top3": [
+            "AGE",
+            "GAGE",
+            "AAGE"
+          ],
+          "greedy": "AGE",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914021,
+          "reference": "CEEDGCGEA",
+          "top3": [
+            "CEEDGCGEA",
+            "CGEEDGCGEA",
+            "CDEEDGCGEA"
+          ],
+          "greedy": "CEEDGCGEA",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914022,
+          "reference": "EAA",
+          "top3": [
+            "EAA",
+            "EAGA",
+            "EGAA"
+          ],
+          "greedy": "EAA",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914023,
+          "reference": "EGECDGEC",
+          "top3": [
+            "DEGECDGEC",
+            "DEGECDDGEC",
+            "DEGECGDGEC"
+          ],
+          "greedy": "DEGECDGEC",
+          "edits": [
+            "->D"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914024,
+          "reference": "EDDGACCE",
+          "top3": [
+            "EDDGACCE",
+            "EDDGAGCCE",
+            "EDDGGACCE"
+          ],
+          "greedy": "EDDGACCE",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914025,
+          "reference": "CGCAEDECD",
+          "top3": [
+            "CGCAEDECD",
+            "CGCAEDCECD",
+            "CGCAEDECDG"
+          ],
+          "greedy": "CGCAEDECD",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914026,
+          "reference": "AAAAEEGEG",
+          "top3": [
+            "AAAAEEGEG",
+            "GAAAAEEGEG",
+            "AAAAEDEGEG"
+          ],
+          "greedy": "AAAAEEGEG",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914027,
+          "reference": "DGEGDGD",
+          "top3": [
+            "DGEGDGD",
+            "DGEGDGGD",
+            "DGEGDAGD"
+          ],
+          "greedy": "DGEGDGD",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914028,
+          "reference": "CDACAEGGG",
+          "top3": [
+            "CDACAEGGG",
+            "GCDACAEGGG",
+            "CDACAEGGGG"
+          ],
+          "greedy": "CDACAEGGG",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "close_candidates"
+          ]
+        },
+        {
+          "seed": 1914029,
+          "reference": "CACGEACEA",
+          "top3": [
+            "CACGEACEA",
+            "CACGEACDEA",
+            "CACGEACDCEA"
+          ],
+          "greedy": "CACGEACEA",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914030,
+          "reference": "DACAGGEDA",
+          "top3": [
+            "DACAGGEDA",
+            "DACAGGEDDA",
+            "DACAGGEDCDA"
+          ],
+          "greedy": "DACAGGEDA",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914031,
+          "reference": "EAGEAEEA",
+          "top3": [
+            "EAGEGAEEA",
+            "EAGEAEEA",
+            "EAGEGADEEA"
+          ],
+          "greedy": "EAGEGAEEA",
+          "edits": [
+            "->G"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "close_candidates",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914032,
+          "reference": "DAAACGCC",
+          "top3": [
+            "DAAACGCDC",
+            "DAAACAGCDC",
+            "DAAACGCDCG"
+          ],
+          "greedy": "DAAACGCDC",
+          "edits": [
+            "->D"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914033,
+          "reference": "ECA",
+          "top3": [
+            "ECA",
+            "EGCA",
+            "GECA"
+          ],
+          "greedy": "ECA",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914034,
+          "reference": "DEEDED",
+          "top3": [
+            "DGEEDED",
+            "DEEDED",
+            "DGEEDDED"
+          ],
+          "greedy": "DGEEDED",
+          "edits": [
+            "->G"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "close_candidates",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914035,
+          "reference": "ECAAAE",
+          "top3": [
+            "ECAAAE",
+            "ECAGAAE",
+            "ECAAAEG"
+          ],
+          "greedy": "ECAAAE",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914036,
+          "reference": "DGDDCGD",
+          "top3": [
+            "DGDDDCGDCD",
+            "DGDDDCGD",
+            "DGDDDCDCGDCD"
+          ],
+          "greedy": "DGDDDCGDCD",
+          "edits": [
+            "->D",
+            "->D",
+            "->C"
+          ],
+          "status": "review",
+          "reasons": [
+            "outside_training_region",
+            "one_frame_note"
+          ]
+        },
+        {
+          "seed": 1914037,
+          "reference": "AGGC",
+          "top3": [
+            "AGGC",
+            "GAGGC",
+            "AGGGC"
+          ],
+          "greedy": "AGGC",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914038,
+          "reference": "CDEGEAGGA",
+          "top3": [
+            "CDEGEAGGA",
+            "CDEAGEAGGA",
+            "CDEGEAGAGGA"
+          ],
+          "greedy": "CDEGEAGGA",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        },
+        {
+          "seed": 1914039,
+          "reference": "ACDEA",
+          "top3": [
+            "ACDEA",
+            "ADCDEA",
+            "GACDEA"
+          ],
+          "greedy": "ACDEA",
+          "edits": [],
+          "status": "review",
+          "reasons": [
+            "outside_training_region"
+          ]
+        }
+      ]
+    }
+  }
+}

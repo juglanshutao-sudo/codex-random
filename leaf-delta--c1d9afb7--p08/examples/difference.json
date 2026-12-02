@@ -1,0 +1,141 @@
+{
+  "changes": [
+    {
+      "change": "duplicate_added",
+      "new_id": "6c7ab160b120edf6f0d37f85c612bf994dbf689759bf96e0b55d267c84a66606",
+      "new_kind": "file",
+      "new_occurrences": 2,
+      "new_paths": [
+        "借展/授权副本.txt"
+      ],
+      "old_occurrences": 1,
+      "old_paths": []
+    },
+    {
+      "change": "ambiguous",
+      "new_id": "b89f9c354a858fd334d4bd2d5f3e1623076f9ab4ccaaddd9064235e60058fe17",
+      "new_kind": "file",
+      "new_occurrences": 2,
+      "new_paths": [
+        "借展/新标签.txt"
+      ],
+      "old_id": "b89f9c354a858fd334d4bd2d5f3e1623076f9ab4ccaaddd9064235e60058fe17",
+      "old_kind": "file",
+      "old_occurrences": 2,
+      "old_paths": [
+        "借展/旧标签.txt"
+      ]
+    },
+    {
+      "change": "removed",
+      "new_occurrences": 0,
+      "new_paths": [],
+      "old_id": "e722482caa81a3c0d8cc179162e86af9a5ce3b8487a4ca5c39cb715bc3efb5df",
+      "old_kind": "file",
+      "old_occurrences": 1,
+      "old_paths": [
+        "内部草稿.txt"
+      ]
+    },
+    {
+      "change": "move",
+      "new_id": "fffaf5aee90f39ffa168abe0fe194c9a726f3d3b1c1660d1ea5708cb24235eb9",
+      "new_kind": "dir",
+      "new_occurrences": 1,
+      "new_paths": [
+        "已编目底片"
+      ],
+      "old_id": "fffaf5aee90f39ffa168abe0fe194c9a726f3d3b1c1660d1ea5708cb24235eb9",
+      "old_kind": "dir",
+      "old_occurrences": 1,
+      "old_paths": [
+        "底片袋"
+      ]
+    },
+    {
+      "change": "modified",
+      "new_id": "fee41b5ae633d556a8054ffc5a1a5ed0eeaf538e8a0f8233983ea9eca78067c9",
+      "new_kind": "link",
+      "new_paths": [
+        "当期索引"
+      ],
+      "new_target": "藏品/A-311.txt",
+      "old_id": "bc2153944a99f9e3f5a5d2a38366e36129cada81041c0352a0c7beedba182806",
+      "old_kind": "link",
+      "old_paths": [
+        "当期索引"
+      ],
+      "old_target": "藏品/索引.tsv"
+    },
+    {
+      "change": "added",
+      "new_id": "4453f7970f8681e8edd25c38f9b873803b2d854b586432669b28c83e1c7d7462",
+      "new_kind": "dir",
+      "new_occurrences": 1,
+      "new_paths": [
+        "待补图"
+      ],
+      "old_occurrences": 0,
+      "old_paths": []
+    },
+    {
+      "change": "added",
+      "new_id": "e11c8149d24e60adc7acaa6fd9e0ed391f308e11d2c7f6d61f47770a28db2af6",
+      "new_kind": "dir",
+      "new_occurrences": 1,
+      "new_paths": [
+        "新入藏"
+      ],
+      "old_occurrences": 0,
+      "old_paths": []
+    },
+    {
+      "change": "added",
+      "new_id": "2f30f9d8860bac1de00c8db25512178721609632df46ed09a4c25e401df7e142",
+      "new_kind": "file",
+      "new_occurrences": 1,
+      "new_paths": [
+        "新入藏/说明.txt"
+      ],
+      "old_occurrences": 0,
+      "old_paths": []
+    },
+    {
+      "change": "move",
+      "new_id": "e8b679e38485bb65b5a6f53ac4c8d63573c30680fa6037a28dc94ca2fe3bd7cc",
+      "new_kind": "file",
+      "new_occurrences": 1,
+      "new_paths": [
+        "藏品/A-311.txt"
+      ],
+      "old_id": "e8b679e38485bb65b5a6f53ac4c8d63573c30680fa6037a28dc94ca2fe3bd7cc",
+      "old_kind": "file",
+      "old_occurrences": 1,
+      "old_paths": [
+        "藏品/图版-01.txt"
+      ]
+    },
+    {
+      "change": "modified",
+      "new_id": "29b191816f1816a67f977a549d83a8a3912acdcfe0a4ecfc44a1cf532740aec2",
+      "new_kind": "file",
+      "new_paths": [
+        "藏品/索引.tsv"
+      ],
+      "old_id": "132c7d4d84bbe872cc9b4831b4dd72c498fae416ff24df055467d394d76347d6",
+      "old_kind": "file",
+      "old_paths": [
+        "藏品/索引.tsv"
+      ]
+    }
+  ],
+  "format": "leaf-delta/report-1",
+  "new_root": "1cf6257ca5f8478613230c1eeeb3205e8c444b2c317da83aba0aef646fdc3576",
+  "old_root": "0269bda913a029891d957498ea75b82b610709d7317ad6bcf021b42c194e5cc8",
+  "stats": {
+    "expanded_paired_dirs": 3,
+    "expanded_unmatched_dirs": 2,
+    "paired_nodes": 7,
+    "skipped_subtrees": 2
+  }
+}

@@ -1,0 +1,21 @@
+p09 salt-pans--a9e47c31--p09
+Code snapshot eebec1ac12ebb72e3656c6c420bb7e2329f13d0d
+Extracted from git archive into a fresh temporary directory.
+$ node tests/probe.mjs
+{"seed":"ALBA","score":150,"won":true,"actions":["harvest","pump1","pump1","ship0","harvest","pump0","ship1","pump1","harvest","harvest","harvest","ship2"]}
+{"seed":"TIDE","score":150,"won":true,"actions":["harvest","pump1","ship0","pump1","harvest","ship1","pump0","pump1","harvest","harvest","ship2"]}
+{"seed":"SEL","score":150,"won":true,"actions":["harvest","pump1","ship0","pump0","harvest","pump1","ship1","pump0","pump1","harvest","ship2"]}
+{"seed":"MARSH","score":104,"won":true,"actions":["harvest","ship0","pump1","pump1","rest","harvest","ship2"]}
+{"seed":"NOON","score":68,"won":true,"actions":["harvest","ship0","pump1","pump1","rest","pump1","harvest","ship1"]}
+{"seed":"MIST","score":150,"won":true,"actions":["harvest","pump1","pump1","ship0","rest","harvest","ship1","pump0","harvest","pump1","harvest","ship2"]}
+PASS: mass conservation, legal actions, six deterministic winning campaigns, idle loss, and terminal lock.
+
+exit 0
+$ python3 -B tests/browser.py --tag release
+Chromium 156.0.8078.79
+Read-only board replay, shared sequence in a fresh browser context, all 12 steps, back/return, and win restore: PASS
+Desktop keyboard dialogs/focus, map, pump, harvest, shipments, 12 shifts, winning and losing states, replay, seed link, reload persistence: PASS
+5 L pump control, quantity preview, and keyboard focus after committing the shift: PASS
+Responsive widths 320/390/650/768, mobile touch select + rake + ship, no page errors: PASS
+
+exit 0

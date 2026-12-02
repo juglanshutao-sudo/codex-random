@@ -1,0 +1,25 @@
+test_absent_empty_hex_and_zero_signals_stay_separate (test_audit.StreamAudit.test_absent_empty_hex_and_zero_signals_stay_separate) ... ok
+test_bad_fields_and_framing (test_audit.StreamAudit.test_bad_fields_and_framing) ... ok
+test_cli_strict_error_recovery (test_audit.StreamAudit.test_cli_strict_error_recovery) ... ok
+test_clock_discontinuities_and_changed_header (test_audit.StreamAudit.test_clock_discontinuities_and_changed_header) ... ok
+test_corrected_counterfactual_shared_numbering (test_audit.StreamAudit.test_corrected_counterfactual_shared_numbering) ... ok
+test_count_and_identity_integrity (test_audit.StreamAudit.test_count_and_identity_integrity) ... ok
+test_duplicate_conflicts_preserve_both_wires (test_audit.StreamAudit.test_duplicate_conflicts_preserve_both_wires) ... ok
+test_golden_interleaving_cli_save_and_reopen (test_audit.StreamAudit.test_golden_interleaving_cli_save_and_reopen) ... ok
+test_incompatible_header_marks_independent_new_scan (test_audit.StreamAudit.test_incompatible_header_marks_independent_new_scan) ... ok
+test_line_and_exact_nanosecond_windows (test_audit.StreamAudit.test_line_and_exact_nanosecond_windows) ... ok
+test_new_first_leaves_boundary_evidence (test_audit.StreamAudit.test_new_first_leaves_boundary_evidence) ... ok
+test_orphan_not_grafted_to_late_first (test_audit.StreamAudit.test_orphan_not_grafted_to_late_first) ... ok
+test_padding_and_sparse_observations (test_audit.StreamAudit.test_padding_and_sparse_observations) ... ok
+test_shuffled_tail_is_order_invariant (test_audit.StreamAudit.test_shuffled_tail_is_order_invariant) ... ok
+test_trimble_as_published (test_audit.StreamAudit.test_trimble_as_published) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.142s
+
+OK
+
+Reviewer case --strict exit 1
+{"type":"episode","id":1,"through":1,"talker_scope":"GP","signal":null,"status":"partial","start_receive_ns":null,"closed_by":"first_page","expected_pages":2,"advertised_visible":2,"missing":[2],"conflicts":[],"flags":[],"pages":[{"number":1,"variants":[{"talker":"GP","observations":[{"sv":1,"elevation_deg":12,"azimuth_deg":100,"snr_db":45}],"wire":"$GPGSV,2,1,02,01,12,100,45*4A","lines":[1]}]}],"snapshot":null}
+{"type":"episode","id":2,"through":2,"talker_scope":"GP","signal":null,"status":"complete","start_receive_ns":null,"closed_by":"end_of_input","expected_pages":1,"advertised_visible":1,"missing":[],"conflicts":[],"flags":[],"pages":[{"number":1,"variants":[{"talker":"GP","observations":[{"sv":22,"elevation_deg":44,"azimuth_deg":144,"snr_db":41}],"wire":"$GPGSV,1,1,01,22,44,144,41*4C","lines":[2]}]}],"snapshot":[{"talker":"GP","sv":22,"elevation_deg":44,"azimuth_deg":144,"snr_db":41}]}
+{"type":"summary","grouping":"talker","max_lines":64,"span_ns":2000000000,"lines":2,"accepted":2,"rejected":0,"ignored":0,"complete":1,"partial":1,"ambiguous":0}

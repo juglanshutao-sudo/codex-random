@@ -1,0 +1,37 @@
+{
+  "verdict_in_frozen_grid": "supported",
+  "primary": {
+    "total": 48,
+    "paired": 48,
+    "candidate_coverage": 1.0,
+    "paired_baseline_median_abs_relative_error": 1.259769823520047,
+    "paired_candidate_median_abs_relative_error": 0.01083250875171049,
+    "relative_reduction": 0.9914012000053769
+  },
+  "by_snr_db": {
+    "35": {
+      "total": 24,
+      "paired": 24,
+      "candidate_coverage": 1.0,
+      "paired_baseline_median_abs_relative_error": 2.657341237342483,
+      "paired_candidate_median_abs_relative_error": 0.012524306440442556,
+      "relative_reduction": 0.9952869032157241
+    },
+    "42": {
+      "total": 24,
+      "paired": 24,
+      "candidate_coverage": 1.0,
+      "paired_baseline_median_abs_relative_error": 0.07690492428298135,
+      "paired_candidate_median_abs_relative_error": 0.009091045786298046,
+      "relative_reduction": 0.8817885087195925
+    },
+    "65": {
+      "total": 24,
+      "paired": 24,
+      "candidate_coverage": 1.0,
+      "paired_baseline_median_abs_relative_error": 0.00851834483873476,
+      "paired_candidate_median_abs_relative_error": 0.008575514510835935,
+      "relative_reduction": -0.006711359211617474
+    }
+  }
+}

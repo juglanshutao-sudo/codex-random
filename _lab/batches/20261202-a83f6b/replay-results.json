@@ -1,0 +1,189 @@
+{
+  "P01": {
+    "commands": [
+      "experiment.py inspect examples/two-worlds.csv",
+      "benchmark.py evidence/trials.csv @/theory"
+    ],
+    "export_sha256": {
+      "theory/clustered.csv": "2a392be4e148f014b9bd2ef1c01a251855befae3c7b1e0a1dd2a110bda0f4ccc",
+      "theory/theory.csv": "aaca11ba5b63f29897ad46b3e7e87cec25bc4fbd8af6e48477b759874ff48241"
+    }
+  },
+  "P02": {
+    "commands": [
+      "berth.py replay --input examples/four-items.json",
+      "berth.py ablate --out @/ablation"
+    ],
+    "export_sha256": {
+      "ablation/raw.csv": "b4004be7fbf9ea4f15b77246e190c7928aaf969554a779ab0179872b1fe383c8",
+      "ablation/report.md": "dc2db1ee41a1026610d8dd9e16062cca63f7ae6efa12ee1d0c84b0a689200bf1",
+      "ablation/summary.csv": "e85662666da9a62f30f8394da73e3c240e812da0baf7b29f229738829d18e7cc"
+    }
+  },
+  "P03": {
+    "commands": [
+      "census.py case 1 3 5 4",
+      "verify.py evidence/v1"
+    ],
+    "export_sha256": {}
+  },
+  "P04": {
+    "commands": [
+      "spoke.py --length .240 --mu .0199758168878507 --modes 1 2 3 4 --hz 421.4952 869.8710 1369.3722 1939.9449"
+    ],
+    "export_sha256": {}
+  },
+  "P05": {
+    "commands": [
+      "turnrest.py examples/rehearsal.mxl --explain --compare examples/final.musicxml"
+    ],
+    "export_sha256": {}
+  },
+  "P06": {
+    "commands": [
+      "catalog_mender.py refresh examples/messages.pot examples/pl.po -o @/next.po"
+    ],
+    "export_sha256": {
+      "next.po": "fb27f60be49fb846e50a000cd6004bed5f52e5fa240c2113a0a53fa25b7eae85"
+    }
+  },
+  "P07": {
+    "commands": [
+      "reciprocal.py --format csv examples/A.log examples/B.log examples/C.log"
+    ],
+    "export_sha256": {}
+  },
+  "P08": {
+    "commands": [
+      "grade_parcel.py pack examples/shots.csv examples/night-train.ccc @/parcel",
+      "grade_parcel.py verify @/parcel --sources examples/shots.csv examples/night-train.ccc"
+    ],
+    "export_sha256": {
+      "parcel/NT_021A.cc": "b93471823d2aaf616ce3d11e530d9a13123e9143e2dfcaadd233f8b0a63db959",
+      "parcel/NT_034B.cc": "0f2fa0be37173508103ac804af793b64a8978d27e5820dcf5b5e01bd72bea1fe",
+      "parcel/NT_041A.cc": "b93471823d2aaf616ce3d11e530d9a13123e9143e2dfcaadd233f8b0a63db959",
+      "parcel/manifest.json": "2592af351fbacc19fb01aadbfe1c7567ec20aa3f60397b990338cc16cb3706c6"
+    }
+  },
+  "P09": {
+    "commands": [
+      "node tests/engine.cjs",
+      "node tests/contention.cjs",
+      "node tests/dispatch.cjs"
+    ],
+    "export_sha256": {}
+  },
+  "P10": {
+    "commands": [
+      "node tests/referee.cjs",
+      "node tests/match.cjs",
+      "node tests/tactics.cjs"
+    ],
+    "export_sha256": {}
+  },
+  "P11": {
+    "commands": [
+      "folio.py render examples/tide @/proof",
+      "verify.py examples/tide @/proof",
+      "folio.py calibrate examples/tide examples/simulated-patches.csv @/calibrated --kind simulated --source batch-replay",
+      "folio.py render @/calibrated @/calibrated-proof",
+      "verify.py @/calibrated @/calibrated-proof"
+    ],
+    "export_sha256": {
+      "calibrated/calibration.json": "b2cf27a73c6ad0b2a409b156613736245f5c15125c68b05089565a71374fac30",
+      "calibrated/cyan.png": "8a6a3a9446371de79c6bd31653b378f02d00565c7bd3165de3ffdf933ab957fa",
+      "calibrated/folio.json": "45dfc9f57c94f149d7e35d88ede39d75ec1799283e3a848faf797909a3ae26c6",
+      "calibrated/readings.csv": "c1f4608388d021c23c7044a2e6e341fc9077ac7c74538a0217ad8f174e116afe",
+      "calibrated/red.png": "d4881f8158af4efe3c4dea47b562f139a49c6b8130128611e38bfe17f61173d4",
+      "calibrated-proof/composite.png": "bad1924e81ab795b998dcdedc231d83f6f111159bf7a7f9aad5938752366a049",
+      "calibrated-proof/cyan-error.png": "3657f7ee86691e72cc444148875eaba0544b7294b45e106124e76482be7430f0",
+      "calibrated-proof/cyan-proof.png": "56f61f0fa8d5264d6b5e92813045d6fb5be83ca984eebd443c7d5c301e582eaf",
+      "calibrated-proof/pairs.csv": "ff4166a298f04560934e9d494bf0bc6e597665882f1e66e68be803155537d269",
+      "calibrated-proof/red-error.png": "5c51f67f06a4540587762aa8e9fa12c917d7b30995db35e4169e22263844fe6f",
+      "calibrated-proof/red-proof.png": "9d7ca7dd9113d245271036927429102c1dce163d46163575d2d23f07c13326f4",
+      "calibrated-proof/report.json": "239b7c66810be6b6d3535ec438b5cf70319d1e65fd99a1657a1dbc59200f6a43",
+      "proof/composite.png": "51c3d19d7e00825d6cd88bf84db149422ab9c76ee54bfedcf11857fd316da9f1",
+      "proof/cyan-error.png": "6b0e9248e2ade43e0248a7dd40a0e8d422355ea913886c16420479544600183a",
+      "proof/cyan-proof.png": "2c1fdb64d0051780f81a527c77ce6ac91f752cf2cc763ed36192d7ae39660961",
+      "proof/pairs.csv": "67bf57a5cc1f1dada7f2d8ef2ae36dc588bc4401d5bed53e44bc2cde91c9559a",
+      "proof/red-error.png": "5e028856b14bfab325007c11a8490e718eb51f8fbd479de71aa43d19314b95e3",
+      "proof/red-proof.png": "c8f7d2d71085a0b6859f6152886a22972c7ada497cccda1097d94cf581ff20d8",
+      "proof/report.json": "dc253b3aa063bce77bca3a6304e4105065e8a4e8d84674a7f08cd6927245e722"
+    }
+  },
+  "P12": {
+    "commands": [
+      "cadence.py render bobbin --out @/bobbin",
+      "verify.py @/bobbin --receipt evidence/receipts/bobbin.json",
+      "practice.py @/bobbin --out @/study"
+    ],
+    "export_sha256": {
+      "bobbin/audio.wav": "0418790bb2e8f83152ede924d1a5a03fd6116a02529169c1d2a7674753162fd0",
+      "bobbin/beats.csv": "88a46ed5f44c325ed2109c45537bae97a968c69c102c3e980d98db5301c1f8d4",
+      "bobbin/receipt.json": "31c763e4b6a71d11b1e09d87b35dad47adf3b7d9fe2f6b3e4ce2c0188b660588",
+      "bobbin/score.json": "1242420992228c7bdcfa20f8d6fe0236fbc48e10873dfcf9ab162d86bed6aefc",
+      "study/cues.csv": "0682bc51fc09c04cad3af9d9474d4f9eda96b3172807df54c024b4747c38c9a8",
+      "study/edition.json": "4699ea3c493dc4132edb6d73d8b7d9a7d37262e52ef81cc583651e1dcf432034",
+      "study/phase.wav": "ea1ab13ca907da743f9b329125e9fa46c7e21e39dda9f4ec81bd6d16072b7ce1",
+      "study/stems/ash.wav": "d086cab099ce909a3fd6a93d6f84477a6d740980e59b25de49872a3152a65289",
+      "study/stems/maple.wav": "b99c0637d1bc114b5de08d1602ff1777d6610dc0448360fb29f9cfd889141357",
+      "study/stems/soundboard.wav": "dec6ec81eca5dc33a134aa0cb35bb92daac81f6046c8f8f15907b258a9488dce",
+      "study/straight.wav": "9f74ae1b219710fb6e030928b336a76ab00ec18abb036d7af8f48926e652153e"
+    }
+  },
+  "P13": {
+    "commands": [
+      "court.py solve examples/chain.cnf -o @/certificate.json",
+      "court.py verify examples/chain.cnf @/certificate.json",
+      "court.py alternatives examples/rehearsal.cnf -o @/alternatives"
+    ],
+    "export_sha256": {
+      "alternatives/core-001.json": "144c9b5976edef9665f8efc1f8ee26c4648b08e896e8ba981ab58879474fe372",
+      "alternatives/core-002.json": "ce24cef951ed6fa437209c79e783377d5aedf0830e3d1c805d47528f6abc1221",
+      "alternatives/core-003.json": "a18cc1aa87ea7b4a2e1e9641b4f4256c4bf734f4eab5d3d84b3ec21add66029a",
+      "alternatives/manifest.json": "477dd3d05ba7196be603eb19145ee0f61ff4d3c90757315ab67cd9ba1e70c1eb",
+      "certificate.json": "61e19094280632455b70078536ef8afd25e606aa3a7e399a2aa054ede18427a0"
+    }
+  },
+  "P14": {
+    "commands": [
+      "rate.py analyze examples/framer.json -o @/fifo.json",
+      "rate.py verify examples/framer.json @/fifo.json",
+      "rate.py optimize examples/batching.json -o @/optimized.json",
+      "rate.py verify examples/batching.json @/optimized.json"
+    ],
+    "export_sha256": {
+      "fifo.json": "105b7332872b2270f2e217c19dc526ea23489c79834ea02e26cbaa3e1273fccb",
+      "optimized.json": "047a22b877063850cc4e4177336eed75cf07cc2406931f02df376371fee6645b"
+    }
+  },
+  "P15": {
+    "commands": [
+      "cadence.py fit examples/calibration.csv @/fit.json --bands 4",
+      "cadence.py infer @/fit.json examples/holdout.csv @/review.csv",
+      "cadence.py shifts examples/labeled.json evidence/v3/overlap-8180.csv @/shifts.csv"
+    ],
+    "export_sha256": {
+      "fit.json": "fefa5c706e8d4984ab1ac9b3cc788e3c6b826055451709bd4e67510930475480",
+      "review.csv": "5b17d8bd8be4cae16c2259f496ff1f82b1fd3707b94b0f78009ae24119357fa9",
+      "shifts.csv": "ebfb631ed8109007ce0f5626bd81310cda686721c8b3d69b5799af9d1835de07"
+    }
+  },
+  "P16": {
+    "commands": [
+      "foundry.py examples/tide-gate.json @/sculpture",
+      "foundry.py examples/tide-gate-conflict.json @/supported --support top 3 3 0"
+    ],
+    "export_sha256": {
+      "sculpture/hull.obj": "18bc2a1036b0cea12a5f51a83af09a90782df09213d58d3a0b2efbc2052e36cf",
+      "sculpture/input.json": "ab4c951b2bf291640dcac59e5e5ae37a26b4b4ec487e520f1fce51a545ea0f34",
+      "sculpture/proof.svg": "5d885bf16a2839b24dcb789f6434ee5fb8624f6a5296bddf43b8efe1b259fbc3",
+      "sculpture/report.json": "1007d6768aa6cf260ddc1c129810b45e04a5d011e97250c1af1ed5ff0d9ced7b",
+      "supported/hull.obj": "b50a08e8bab27b3ed68ccdca62b9d90d20168455fbed8bfbbeedda8cb8eefdbb",
+      "supported/input.json": "2d7e112d39c78522d3a1574d480da30009989d5828f187d2462510e1d06bba3f",
+      "supported/original.json": "f9c6f1658c9f6c9817ea8e9f11918165913704c42a6fc16b795cb5df77edcd11",
+      "supported/proof.svg": "151427beb3f2169f826b1cbf115fcce18b9ea4a53be8fd141395aa73101d04cb",
+      "supported/report.json": "339781a99ce200e8616126a8477559534ac855830f8c8621a9019cad5499ab76"
+    }
+  }
+}

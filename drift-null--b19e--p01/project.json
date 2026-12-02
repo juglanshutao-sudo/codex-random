@@ -1,0 +1,50 @@
+{
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P01",
+  "slot": "P01",
+  "title": "Drift Null",
+  "category": "F",
+  "project_path": "drift-null--b19e--p01",
+  "owner": "/root/p01",
+  "purpose": "研究含频率漂移的振荡器稳定度评估",
+  "main_user_action": "加入一次或二次频率趋势，观察不同阶差分",
+  "core_mechanism": "以 Hadamard 三阶相位差与 Allan 二阶相位差的趋势消除阶数及含噪响应作配对试验",
+  "inputs_outputs": "相位或频率序列→漂移泄漏、估计误差与反例",
+  "distinct_from_related_projects": "clock-scatter 对照重叠与不重叠，本项固定重叠方式比较消失矩阶数",
+  "status": "已完成",
+  "version": "V4",
+  "v1_source_commit": "75f714fb4590bba721feed01706f93f44f6c025b",
+  "research": true,
+  "demo": "evidence/study/summary.csv",
+  "review": "reviews/README.md",
+  "run": "python drift_null.py analyze evidence/study/example-ramp.csv --m 4 16 48 64",
+  "iterations": "README.md",
+  "verified_source_commit": "4690b6474a605a5f7bd93762257a0c5b2a88b8a0",
+  "verified_files": {
+    "drift_null.py": "5cedb1989169278254c07e9042be63f5ac37cf119dbf713f695e872d983f9221",
+    "precision_study.py": "fa73060b78814d96d2e3bf63788ab36caa699bfa08a99065ef087468cd725c63",
+    "requirements.txt": "7bd6b8946940b79948c548c8048e545684b91c8edc9444d8dfc0c8f76a97c0a7",
+    "test_drift.py": "a518f7dd8cefede206262dfef00225eb543fc970fa368e9030d3ad0406e9e7b5",
+    "v0.py": "070e7b6921b6e1273e57755624753caa8c2c1ede71bc958bdc14689db5bd50cd"
+  },
+  "review_records": [
+    {
+      "reviewer": "/root/p11",
+      "path": "reviews/literature-final.md"
+    },
+    {
+      "reviewer": "/root/methods",
+      "path": "reviews/method-final.md"
+    },
+    {
+      "reviewer": "/root/reproduce",
+      "path": "reviews/reproduction-final.md"
+    }
+  ],
+  "evidence_files": [
+    "evidence/precision-sweep.csv",
+    "evidence/study/summary.csv"
+  ],
+  "demand_evidence": null,
+  "release_summary": "比较振荡器线性漂移与二次漂移，分离 20 个精确有理数控制下的漂移消除和输入量化误差。"
+}

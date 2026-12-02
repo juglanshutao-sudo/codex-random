@@ -11,8 +11,8 @@
   "project_path": "graft-table--a93e6c--p16",
   "title": "Graft Table",
   "summary": "独立玩家通过选骰、嫁接枝条培养相连果园。骰池选取、旋转枝形和网络连通加分。",
-  "version": "V1",
-  "status": "独立评审中",
+  "version": "V3.1",
+  "status": "已验收",
   "claim_event_id": "20261201-a93e6c-P16-01",
   "claim_commit": "7465ba0bbc726bf0fa4a92091b818a9692fb80c0",
   "research": false,
@@ -22,6 +22,44 @@
   ],
   "v1_commit": "d3f498692694fc23941612ccf66002373cb8a976",
   "demo": "index.html",
-  "evidence": "evidence/desktop.png",
-  "run": "浏览器打开 index.html，选择骰子和嫁接格。"
+  "evidence": "evidence/v3/transfer.json",
+  "run": "在项目目录运行 python3 -m http.server，从浏览器打开 index.html。",
+  "code_version": "bf8320526e6711fcfdca7a6f999106e547afa811",
+  "v3_commit": "6695ecfde7629d124c830f34f63a741f306a7460",
+  "verify_commands": [
+    [
+      "node",
+      "tests/v0.cjs"
+    ],
+    [
+      "node",
+      "tests/verify.cjs"
+    ],
+    [
+      "node",
+      "tests/contracts.cjs"
+    ],
+    [
+      "python3",
+      "-B",
+      "tests/transfer.py"
+    ],
+    [
+      "python3",
+      "-B",
+      "tests/browser.py"
+    ]
+  ],
+  "verification": "node tests/v0.cjs && node tests/verify.cjs && node tests/contracts.cjs && python3 -B tests/transfer.py && python3 -B tests/browser.py",
+  "demand_sources": [],
+  "v3_1_commit": "bf8320526e6711fcfdca7a6f999106e547afa811",
+  "review": "docs/reviews/README.md",
+  "reviewers": [
+    {
+      "agent": "/root/visual_c",
+      "role": "independent",
+      "report": "docs/reviews/independent-final.md",
+      "reviewed_commit": "bf8320526e6711fcfdca7a6f999106e547afa811"
+    }
+  ]
 }

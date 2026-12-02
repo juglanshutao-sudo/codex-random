@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "title": "Contact, second passage",
+  "subject": "blank",
+  "angles": [
+    9,
+    54,
+    83,
+    145,
+    174,
+    32,
+    113
+  ],
+  "states": [
+    {
+      "name": "Outer corona",
+      "tools": [
+        {
+          "image": "transit-mask.png",
+          "pressure": 0.94
+        }
+      ]
+    },
+    {
+      "name": "Beads at contact",
+      "tools": [
+        {
+          "path": [
+            [
+              0.632,
+              0.392
+            ],
+            [
+              0.639,
+              0.41
+            ],
+            [
+              0.644,
+              0.427
+            ]
+          ],
+          "radius": 0.0025,
+          "feather": 0.0015,
+          "pressure": 0.86
+        }
+      ]
+    }
+  ]
+}

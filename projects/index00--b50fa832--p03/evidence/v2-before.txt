@@ -1,0 +1,166 @@
+test_duplicate_manifest_key_rejected (test_delivery.Deliveries.test_duplicate_manifest_key_rejected) ... FAIL
+test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) ... 
+  test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('indices', 0, 'track')) ... FAIL
+  test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('indices', 0, 'index')) ... FAIL
+  test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('indices', 0, 'disc_frame')) ... FAIL
+  test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('indices', 0, 'source_frame')) ... FAIL
+  test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('spans', 0, 'source_start')) ... FAIL
+  test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('spans', 0, 'output_start')) ... ERROR
+  test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('spans', 0, 'disc_start')) ... FAIL
+  test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('frames',)) ... FAIL
+  test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('sample_rate',)) ... FAIL
+  test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('sources', 'side A.wav')) ... FAIL
+  test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('output_frames', 'track-01.wav')) ... FAIL
+  test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('indices', 1, 'source_frame')) ... FAIL
+  test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('extension',)) ... FAIL
+test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) ... FAIL
+test_extra_playable_and_missing_output (test_delivery.Deliveries.test_extra_playable_and_missing_output) ... FAIL
+test_frozen_v1_receipt_and_sidecar (test_delivery.Deliveries.test_frozen_v1_receipt_and_sidecar) ... ok
+
+======================================================================
+ERROR: test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('spans', 0, 'output_start'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-ember/projects/index00--b50fa832--p03/test_delivery.py", line 73, in test_exactly_typed_canonical_ledger
+    self.assertEqual(self.cli("verify",self.cue,self.package)[0], 2)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-ember/projects/index00--b50fa832--p03/test_delivery.py", line 31, in cli
+    code = main([str(arg) for arg in args])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-ember/projects/index00--b50fa832--p03/index00.py", line 39, in main
+    print("verified disc PCM sha256", verify(disc, args.directory, manifest))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-ember/projects/index00--b50fa832--p03/delivery.py", line 136, in verify
+    return check_audio(directory, manifest, disc=disc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-ember/projects/index00--b50fa832--p03/delivery.py", line 112, in check_audio
+    for data in actual:
+                ^^^^^^
+  File "/workspace/lab-ember/projects/index00--b50fa832--p03/pcm.py", line 62, in chunks
+    f.seek(audio.offset + 4 * start)
+TypeError: 'float' object cannot be interpreted as an integer
+
+======================================================================
+FAIL: test_duplicate_manifest_key_rejected (test_delivery.Deliveries.test_duplicate_manifest_key_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-ember/projects/index00--b50fa832--p03/test_delivery.py", line 79, in test_duplicate_manifest_key_rejected
+    self.assertEqual(self.cli("verify",self.cue,self.package)[0], 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('indices', 0, 'track'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-ember/projects/index00--b50fa832--p03/test_delivery.py", line 73, in test_exactly_typed_canonical_ledger
+    self.assertEqual(self.cli("verify",self.cue,self.package)[0], 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('indices', 0, 'index'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-ember/projects/index00--b50fa832--p03/test_delivery.py", line 73, in test_exactly_typed_canonical_ledger
+    self.assertEqual(self.cli("verify",self.cue,self.package)[0], 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('indices', 0, 'disc_frame'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-ember/projects/index00--b50fa832--p03/test_delivery.py", line 73, in test_exactly_typed_canonical_ledger
+    self.assertEqual(self.cli("verify",self.cue,self.package)[0], 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('indices', 0, 'source_frame'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-ember/projects/index00--b50fa832--p03/test_delivery.py", line 73, in test_exactly_typed_canonical_ledger
+    self.assertEqual(self.cli("verify",self.cue,self.package)[0], 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('spans', 0, 'source_start'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-ember/projects/index00--b50fa832--p03/test_delivery.py", line 73, in test_exactly_typed_canonical_ledger
+    self.assertEqual(self.cli("verify",self.cue,self.package)[0], 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('spans', 0, 'disc_start'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-ember/projects/index00--b50fa832--p03/test_delivery.py", line 73, in test_exactly_typed_canonical_ledger
+    self.assertEqual(self.cli("verify",self.cue,self.package)[0], 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('frames',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-ember/projects/index00--b50fa832--p03/test_delivery.py", line 73, in test_exactly_typed_canonical_ledger
+    self.assertEqual(self.cli("verify",self.cue,self.package)[0], 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('sample_rate',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-ember/projects/index00--b50fa832--p03/test_delivery.py", line 73, in test_exactly_typed_canonical_ledger
+    self.assertEqual(self.cli("verify",self.cue,self.package)[0], 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('sources', 'side A.wav'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-ember/projects/index00--b50fa832--p03/test_delivery.py", line 73, in test_exactly_typed_canonical_ledger
+    self.assertEqual(self.cli("verify",self.cue,self.package)[0], 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('output_frames', 'track-01.wav'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-ember/projects/index00--b50fa832--p03/test_delivery.py", line 73, in test_exactly_typed_canonical_ledger
+    self.assertEqual(self.cli("verify",self.cue,self.package)[0], 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('indices', 1, 'source_frame'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-ember/projects/index00--b50fa832--p03/test_delivery.py", line 74, in test_exactly_typed_canonical_ledger
+    self.assertEqual(self.cli("rebuild",self.package,self.root/"new.wav")[0], 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) (keys=('extension',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-ember/projects/index00--b50fa832--p03/test_delivery.py", line 73, in test_exactly_typed_canonical_ledger
+    self.assertEqual(self.cli("verify",self.cue,self.package)[0], 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-ember/projects/index00--b50fa832--p03/test_delivery.py", line 75, in test_exactly_typed_canonical_ledger
+    self.assertFalse((self.root/"new.wav").exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_extra_playable_and_missing_output (test_delivery.Deliveries.test_extra_playable_and_missing_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-ember/projects/index00--b50fa832--p03/test_delivery.py", line 46, in test_extra_playable_and_missing_output
+    self.assertEqual(status, 2)
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.376s
+
+FAILED (failures=15, errors=1)

@@ -13,7 +13,7 @@ python wheel_tags.py check --inventory examples/wheels.txt \
   --require 'MarkupSafe>=3' --require 'MarkupSafe==3.0.2' --require 'packaging==24.*'
 ```
 
-这次应报告 **9/12**。Windows 清单只含 MarkupSafe 3.0.1，宽松条件通过，精确锁定 3.0.2 留空。Linux arm64 缺两格；通用 packaging 24.2 覆盖四个目标。命令有空缺时退出码为 1。加 `--explain` 可看候选为何被排除，加 `--format json > audit.json` 保存全部候选、命中标签和优先序号。可以用现成的 [JSON 报告](evidence/sample-report.json) 对照结果。
+这次应报告 **9/12**。Windows 清单只含 MarkupSafe 3.0.1，宽松条件通过，精确锁定 3.0.2 留空。Linux arm64 缺两格；通用 packaging 24.2 覆盖四个目标。命令有空缺时退出码为 1。加 `--explain` 可看候选为何被排除，加 `--format json > audit.json` 保存全部候选、命中标签和优先序号。Windows 的输出会标出有更高的 3.0.2 却缺 Windows 标签；逐文件解释给出最近的一对实际标签和不同的维度。例如，Linux x64 包与 Windows x64 目标仅在 platform 上不同。可以用现成的 [JSON 报告](evidence/final-report.json) 对照结果。
 
 ## 用自己的目录
 
@@ -37,6 +37,8 @@ wheelhouse 只扫描当前层的 .whl 文件。也可用每行一个文件名的
 python evidence/probe.py
 python -m unittest -v
 ```
+
+实测另取清单中的五个原始轮包，核对 PyPI 的 SHA-256 后，以 pip 26.2.2 的离线 download 对照十二个目标条件。九次选中的文件名和三个空缺全部一致。把这五个包放进同一目录后，可运行 `python evidence/compare_pip.py ./wheelhouse` 重做。[实测文件散列与十二格输出](evidence/pip-parity.json)
 
 [需求来源与三项参照](SOURCES.md) · [阶段实测](evidence/iterations.md) · [样本清单](examples/wheels.txt)
 

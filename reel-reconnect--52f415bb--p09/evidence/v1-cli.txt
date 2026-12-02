@@ -1,0 +1,11 @@
+G001  ambiguous       file:///offline/CARD-A/C0001.mov
+      CARD-A/C0001.mov   48f @ 24000/1001 • TC 01:00:00:00 • reel ?   compatible, needs confirmation
+      CARD-B/C0001.mov   48f @ 24000/1001 • TC 01:00:00:00 • reel ?   compatible, needs confirmation
+      NO-TC/C0001.mov   48f @ 24000/1001 • TC ? • reel ?   tracks/0/0: cannot establish source time origin, tracks/0/1/0/0: cannot establish source time origin
+      SHORT/C0001.mov   47f @ 24000/1001 • TC 01:00:00:00 • reel ?   tracks/0/1/0/0: required range outside candidate frames
+      WRONG-TC/C0001.mov   48f @ 24000/1001 • TC 00:00:00:01 • reel ?   tracks/0/0: timecode disagrees with source origin, tracks/0/1/0/0: timecode disagrees with source origin
+G002  one-compatible  file:///offline/CARD-A/Slate%20%2520.mov
+      CARD-A/Slate %20.mov   48f @ 24000/1001 • TC 01:00:00:00 • reel ?   compatible, needs confirmation
+G003  missing         file:///offline/CARD-A/missing.mov
+3 source groups • 2 preserved reference slots
+3 clip references linked • /workspace/lab/reel-reconnect--52f415bb--p09/evidence/handoff

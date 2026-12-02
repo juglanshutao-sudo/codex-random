@@ -1,0 +1,113 @@
+$ python -B strata.py examples/riverside.csv --out evidence/field-audit
+STRATA WITNESS   source SHA-256 fad6d37afd36a460f2b4f0bda3bcaa97b49bea968add04cca866254ddd6cc11a
+15 observations | 10 groups | 2 conflicting components
+Arrows run earlier -> later. Equal joins explicitly recorded portions of one unit.
+
+CONFLICT   T2-114
+  closed witness for L11
+    T2-314 before T2-114   L11 [草录 M2 箭头 6]
+    T2-114 equal T2-214   L9 [剖面 S8 线 2]
+    T2-214 equal T2-314   L10 [剖面 S9 线 4]
+
+CONFLICT   T3-010, T3-011, T3-012
+  closed witness for L14
+    T3-010 before T3-012   L14 [草录 M3 箭头 4]
+    T3-012 before T3-011   L12 [层位表 012 栏 7]
+    T3-011 before T3-010   L13 [层位表 011 栏 7]
+  closed witness for L13
+    T3-011 before T3-010   L13 [层位表 011 栏 7]
+    T3-010 before T3-012   L14 [草录 M3 箭头 4]
+    T3-012 before T3-011   L12 [层位表 012 栏 7]
+  closed witness for L12
+    T3-012 before T3-011   L12 [层位表 012 栏 7]
+    T3-011 before T3-010   L13 [层位表 011 栏 7]
+    T3-010 before T3-012   L14 [草录 M3 箭头 4]
+
+KEPT   T1-081 -> T1-070  L4, L8
+
+KEPT   T1-082 -> T1-070  L5
+
+REDUNDANT   T1-090 -> T1-070  L6
+  replacement for L6
+    T1-090 before T1-081   L2 [东剖面 S3 格 4]
+    T1-081 before T1-070   L4 [层位表 081 栏 7]
+
+KEPT   T1-090 -> T1-081  L2
+
+KEPT   T1-090 -> T1-082  L3
+
+DISPUTED   T2-114 -> T2-114  L11
+
+WITHHELD   T3-010 -> T3-001  L15
+
+DISPUTED   T3-010 -> T3-012  L14
+
+DISPUTED   T3-011 -> T3-010  L13
+
+DISPUTED   T3-012 -> T3-011  L12
+
+MATRIX GROUPS
+  T1-070 = T1-071
+  T1-081
+  T1-082
+  T1-090
+  T3-001
+  T4-025
+
+Saved input.csv, audit.json, review.txt, matrix.dot in evidence/field-audit
+exit 1
+
+$ python -B strata.py examples/riverside-checked.csv --out /tmp/P08-60/signed
+STRATA WITNESS   source SHA-256 761cf2dc3a08823e555920a0d5de6e954b9e01a3c417bf6078d7010d45733682
+15 observations | 10 groups | 0 conflicting components
+Arrows run earlier -> later. Equal joins explicitly recorded portions of one unit.
+
+KEPT   T1-081 -> T1-070  L4, L8
+
+KEPT   T1-082 -> T1-070  L5
+
+REDUNDANT   T1-090 -> T1-070  L6
+  replacement for L6
+    T1-090 before T1-081   L2 [东剖面 S3 格 4]
+    T1-081 before T1-070   L4 [层位表 081 栏 7]
+
+KEPT   T1-090 -> T1-081  L2
+
+KEPT   T1-090 -> T1-082  L3
+
+KEPT   T3-010 -> T3-001  L15
+
+KEPT   T3-011 -> T3-010  L13
+
+REDUNDANT   T3-012 -> T3-010  L14
+  replacement for L14
+    T3-012 before T3-011   L12 [层位表 012 栏 7]
+    T3-011 before T3-010   L13 [层位表 011 栏 7]
+
+KEPT   T3-012 -> T3-011  L12
+
+MATRIX GROUPS
+  T1-070 = T1-071
+  T1-081
+  T1-082
+  T1-090
+  T2-114 = T2-214 = T2-314
+  T3-001
+  T3-010
+  T3-011
+  T3-012
+  T4-025
+
+Saved input.csv, audit.json, review.txt, matrix.dot in /tmp/P08-60/signed
+exit 0
+
+$ python -B strata.py examples/unresolved-term.csv --out /tmp/P08-60/invalid
+strata: line 2: unknown relation 'same phase'
+exit 2
+
+$ python -B strata.py examples/riverside-checked.csv --out evidence/field-audit
+strata: destination already exists: evidence/field-audit; choose a new directory
+exit 2
+
+fad6d37afd36a460f2b4f0bda3bcaa97b49bea968add04cca866254ddd6cc11a  examples/riverside.csv
+fad6d37afd36a460f2b4f0bda3bcaa97b49bea968add04cca866254ddd6cc11a  evidence/field-audit/input.csv

@@ -1,0 +1,19 @@
+{
+  "project": "20261201-cedar9ac7-P01",
+  "archive_commit": "7a6e4327",
+  "independent_run": "fresh directory from git archive; Linux x86_64",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-v"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_decisive_series_and_chain (test_rank.HighCountStress.test_decisive_series_and_chain) ... ok\ntest_decisive_star (test_rank.HighCountStress.test_decisive_star) ... ok\ntest_invalid_inputs (test_rank.ModelTests.test_invalid_inputs) ... ok\ntest_no_edges_tie (test_rank.ModelTests.test_no_edges_tie) ... ok\ntest_records_aggregate (test_rank.ModelTests.test_records_aggregate) ... ok\ntest_two_players_plus_isolate (test_rank.ModelTests.test_two_players_plus_isolate) ... ok\ntest_known_equivalence_classes (test_rank.OffsetTest.test_known_equivalence_classes) ... ok\ntest_signed_logistic_objective (test_rank.OptimizerOracle.test_signed_logistic_objective) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.094s\n\nOK\n"
+    }
+  ]
+}

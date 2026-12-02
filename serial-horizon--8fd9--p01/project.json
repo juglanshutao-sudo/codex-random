@@ -15,12 +15,37 @@
   "owner": "/root/p01",
   "claim_sequence": 97,
   "coordination_commit": "53696282a16ee0cac2bb663534ac790f1d99a23b",
-  "status": "in_review",
-  "version": "V1",
+  "status": "completed",
+  "version": "V3",
   "exploration": true,
   "demand_evidence": [],
-  "references": [],
-  "review": [],
-  "evidence": [],
-  "v1_commit": "fca6fc4155f7fbb38dcb39435fe41eefe20ecea0"
+  "references": [
+    "https://arxiv.org/abs/2101.08162",
+    "https://d-nb.info/1382323751/34",
+    "https://web.williams.edu/Mathematics/sjmiller/public_html/math/papers/GermanTankProblem_MultipleFactories_v42.pdf"
+  ],
+  "review": "../_lab/batches/20261202-8fd9f3ac07/reviews/P01/science_methods.md",
+  "evidence": [
+    "serial-horizon--8fd9--p01/evidence/sequential.csv",
+    "serial-horizon--8fd9--p01/evidence/gap-placement.csv"
+  ],
+  "v1_commit": "fca6fc4155f7fbb38dcb39435fe41eefe20ecea0",
+  "verified_code_commit": "1b535c3cce1b91119666fa4dc8eab2619119b0ce",
+  "run": "python3 -B serial.py estimate 3 14 15",
+  "demo": "evidence/coverage.png",
+  "reviews": [
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P01/science_methods.md",
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P01/science_repro.md",
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P01/science_sources.md"
+  ],
+  "reviewers": [
+    "/root/science_methods",
+    "/root/science_repro",
+    "/root/science_sources"
+  ],
+  "comparison_document": "PROTOCOL.md",
+  "preview": "evidence/coverage.png",
+  "verified_delivery_commit": "812d2421bdaee8dad481f348e792b280bac903c9",
+  "coordination_completion_commit": "4fd896cb62152d7afb46e6c42b1410a2b1921291",
+  "featured_result": "evidence/sequential.csv"
 }

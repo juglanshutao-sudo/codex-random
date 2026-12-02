@@ -1,0 +1,23 @@
+{
+  "title": "Shannon Ledger · 布尔模型账本",
+  "slug": "shannon-ledger",
+  "category": "G",
+  "mechanism": "共用 ROBDD 管理器、唯一表与缓存 Apply；跨层精确计数与异或差异反例",
+  "status": "已完成并通过独立复验",
+  "batch_id": "20261201-60acf055",
+  "slot": "P14",
+  "version": "V3",
+  "entry": "ledger.py",
+  "demo": "evidence/replay-v3.txt",
+  "review": "REVIEW.md",
+  "evidence": [
+    "evidence/cli-v1.txt",
+    "evidence/v2.txt",
+    "evidence/replay-v3.txt",
+    "evidence/release-gate.report.json"
+  ],
+  "project_id": "20261201-60acf055-P14",
+  "owner": "/root/p14",
+  "core_mechanism": "共用 ROBDD 管理器、唯一表与缓存 Apply；跨层精确计数与异或差异反例",
+  "verified_source_commit": "b279258709e2f123e33b61387970dc95c48d7bea"
+}

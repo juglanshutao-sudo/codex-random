@@ -1,0 +1,9 @@
+# Final independent literature and scope review
+
+Reviewer `/root/p11`. Target `ea40b28fd999563839d94b4853930b1155092325`. I extracted this exact project from its Git archive into a separate temporary directory and executed the checks there. I had no implementation role.
+
+**L1 closed.** `python -B review_checks.py` recovered the three published off-pulse values 0.0462338942, 0.0462687511 and 0.0460856125 at duty 1/3, K=31. The middle value exceeds both neighboring values and every value is inside the amplitude bounds. The first two agree with my independent convolution of the squared Fejér kernel during V1 review. The README now states precisely that in-range ripples escape its excursion metric. [MIT, squared Fejér kernel, equation 3](https://math.mit.edu/~jerison/103/handouts/fseries2.pdf)
+
+**V3 scope.** I regenerated all 26 continuum rows with `OPENBLAS_NUM_THREADS=1 python -B continuous_checks.py /tmp/p11-final-continuous.csv`; the saved table compared byte-for-byte. Across this table the maximum absolute difference between analytic full-period MSE and independent quadrature was 6.23e−17. The curvature bound follows from the two-point interpolation remainder, whose factor |(x−a)(x−b)|/2 is at most h²/8. Summing the positive- and negative-frequency derivative magnitudes produces the given factor of 2. Orthogonality of Fourier modes adds the in-band attenuation energy separately from omitted modes. The dense-grid check probes the amplitude bound. The manual explicitly exempts roundoff and threshold-position errors from its guarantee. [MIT Fourier series conventions](https://math.mit.edu/~jerison/103/handouts/fseries1.pdf)
+
+**Verdict.** Pass for these periodic finite reconstructions. Continuous amplitude and full-period error diagnostics support additional claims beyond the original two-grid comparison. They give no general width guarantee for shallow slopes.

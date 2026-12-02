@@ -44,6 +44,49 @@ class FootfallTests(unittest.TestCase):
         self.assertEqual(abs(twice_area)/2,6.5*24*16)
         self.assertFalse(self.rot.hit(*self.rot.locate(399999,3800020))["inside"])
 
+    def test_serialized_coordinates_preserve_cell_ownership(self):
+        self.world.write_text("0.7305077563724\n0.0018297406152\n-0.00206412533\n"
+                              "-0.73076538942167\n356789.2257384911\n4621567.7815643787\n")
+        args = ["--size", "2900", "2200", "--world", self.world]
+        _, info, _ = self.run_cli(*args, "inspect")
+        for label, expected in [("UL", [0, 0]), ("UR", None), ("LR", None), ("LL", None)]:
+            with self.subTest(label=label):
+                _, hit, _ = self.run_cli(*args, "locate", *info["outer_corners_xy_decimal"][label])
+                self.assertEqual(hit["cell_col_row"], expected)
+        for col, expected in [("400.49999999999999", [400, 131]), ("400.5", [401, 131]),
+                              ("400.50000000000001", [401, 131])]:
+            _, proj, _ = self.run_cli(*args, "pixel", col, "130.5")
+            _, hit, _ = self.run_cli(*args, "locate", *proj["xy_decimal"])
+            self.assertEqual(hit["cell_col_row"], expected)
+
+    def test_window_worldfile_handoff_roundtrips_rotated_pixel_centers(self):
+        args = ["--image", EX/"tilted.png"] if shutil.which("gdalinfo") else ["--size", "24", "16", "--world", EX/"tilted.pgw"]
+        result = subprocess.run([sys.executable, str(ROOT/"footfall.py"), *map(str,args),
+                                 "window", "3", "2", "7", "5"], text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.world.write_text(result.stdout)
+        subset = Grid.load(self.world, (7, 5))
+        for col, row in [(0, 0), (6, 4), (-F(1, 2), -F(1, 2))]:
+            self.assertEqual(subset.xy(col, row), self.rot.xy(col + 3, row + 2))
+        for window in [(22, 0, 3, 4), (0, -1, 1, 1), (1, 1, 0, 2)]:
+            cmd = [sys.executable, str(ROOT/"footfall.py"), *map(str,args), "window", *map(str,window)]
+            rejected = subprocess.run(cmd, text=True, capture_output=True)
+            self.assertEqual(rejected.returncode, 2)
+            self.assertEqual(rejected.stdout, "")
+
+    def test_cropped_files_reopen_at_extreme_supported_scales(self):
+        for scale, shift in [("1e-100", 1), ("9e100", 20)]:
+            with self.subTest(scale=scale):
+                self.world.write_text(f"{scale}\n0\n0\n-{scale}\n0\n0\n")
+                parent = Grid.load(self.world, (40, 40))
+                result = subprocess.run(
+                    [sys.executable, str(ROOT / "footfall.py"), "--size", "40", "40",
+                     "--world", str(self.world), "window", str(shift), str(shift), "2", "2"],
+                    text=True, capture_output=True, check=True)
+                self.world.write_text(result.stdout)
+                child = Grid.load(self.world, (2, 2))
+                self.assertEqual(child.xy(1, 1), parent.xy(shift + 1, shift + 1))
+
     def test_half_open_edges_exact(self):
         for col, row, cell in [
             ("-0.5","-0.5",[0,0]), ("0.5","1.5",[1,2]),

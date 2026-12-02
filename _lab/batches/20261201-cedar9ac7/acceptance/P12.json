@@ -1,0 +1,16 @@
+{
+  "project": "20261201-cedar9ac7-P12",
+  "archive_commit": "de46d1a034412ea09ebe965fa43f6ba9053fc642",
+  "independent_run": "fresh directory from git archive; Linux x86_64",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "verify.py"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_feedback_and_protected_outputs (__main__.TapTest.test_feedback_and_protected_outputs) ... ok\ntest_fold_and_artifacts (__main__.TapTest.test_fold_and_artifacts) ... ok\ntest_single_audition_does_not_need_annotation_server (__main__.TapTest.test_single_audition_does_not_need_annotation_server) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 7.893s\n\nOK\n"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "pip-cycle-atlas/1",
+  "parameters": {
+    "sides": 4,
+    "cap": 10,
+    "total": 22,
+    "distinct": true
+  },
+  "feasible_dice": 18,
+  "candidate_triples": 816,
+  "strict_cycles": 46,
+  "cycle_histogram": {
+    "2": 3,
+    "1": 43
+  },
+  "best": {
+    "margin": 2,
+    "normalized": "1/8",
+    "dice": [
+      [
+        1,
+        2,
+        9,
+        10
+      ],
+      [
+        1,
+        6,
+        7,
+        8
+      ],
+      [
+        3,
+        4,
+        5,
+        10
+      ]
+    ],
+    "edges": [
+      {
+        "wins": 9,
+        "ties": 1,
+        "losses": 6,
+        "margin": 3
+      },
+      {
+        "wins": 9,
+        "ties": 0,
+        "losses": 7,
+        "margin": 2
+      },
+      {
+        "wins": 9,
+        "ties": 1,
+        "losses": 6,
+        "margin": 3
+      }
+    ],
+    "optimal_cycles": 3
+  },
+  "mirror_control": {
+    "dice": 10,
+    "pairs": 45,
+    "unequal_pairs": 0
+  },
+  "complement": {
+    "status": "verified",
+    "sides": 6,
+    "sum": 33,
+    "feasible_dice": 18,
+    "corresponding_pairs": 153,
+    "edge_mismatches": 0,
+    "cycle_histogram": {
+      "2": 3,
+      "1": 43
+    },
+    "normalized_margin_multiplier": "4/9"
+  }
+}

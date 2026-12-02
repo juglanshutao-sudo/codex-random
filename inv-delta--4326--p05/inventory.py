@@ -25,8 +25,23 @@ class Inventory:
 
 MAX_COMPRESSED = 16 * 1024 * 1024
 MAX_DECODED = 32 * 1024 * 1024
-ROW = re.compile(r"(.+?)\s+(\S+)\s+(-?[0-9]+)\s+?(\S*)\s+(.*)")
+TOKEN = re.compile(r"\S+")
+TAIL = re.compile(r"\s+(-?[0-9]+)\s+?(\S*)\s+(.*)")
 OBJECT_TYPE = re.compile(r"[^:\s]+:\S+")
+
+
+def parse_row(line, where):
+    # A name can contain words and numbers. Locate the domain-qualified field
+    # first so a numeric token inside a name cannot be mistaken for priority.
+    for token in TOKEN.finditer(line):
+        if token.start() == 0 or not OBJECT_TYPE.fullmatch(token.group()):
+            continue
+        tail = TAIL.fullmatch(line, token.end())
+        if tail:
+            name = line[:token.start()].rstrip()
+            uri = tail[2]
+            return (token.group(), name), uri[:-1] + name if uri.endswith("$") else uri
+    raise InputError(f"{where}: malformed name, object type, priority, URI or display name")
 
 
 def read_inventory(path: Path) -> Inventory:
@@ -70,15 +85,9 @@ def read_inventory(path: Path) -> Inventory:
             line = raw.decode("utf-8")
         except UnicodeDecodeError as exc:
             raise InputError(f"{where}: invalid UTF-8") from exc
-        match = ROW.fullmatch(line.rstrip())
-        if match is None or not OBJECT_TYPE.fullmatch(match[2]):
-            raise InputError(f"{where}: malformed name, object type, priority, URI or display name")
-        name, kind, _, uri, _ = match.groups()
-        if uri.endswith("$"):
-            uri = uri[:-1] + name
-        key = (kind, name)
+        key, uri = parse_row(line.rstrip(), where)
         if key in entries and entries[key] != uri:
-            raise InputError(f"{where}: conflicting destinations for {kind} {name!r}")
+            raise InputError(f"{where}: conflicting destinations for {key!r}")
         entries[key] = uri
     return Inventory(project.removeprefix("# Project:").strip(),
                      version.removeprefix("# Version:").strip(), entries,

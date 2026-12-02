@@ -1,0 +1,13 @@
+# Constructed desk exercise. Physical lines are evidence coordinates.
+# PI A501 sends a 2A end before its prefix. PI B702 shares the channel.
+A501 2001 2050 4D0D
+B702 2800 B702 4849
+A501 0000 0000 5049
+A501 2000 4E45 5753
+B702 2801 B702 0D20
+# Same flag, address 0 repeated with incompatible bytes. Hold new epoch.
+A501 2010 4F50 454E
+A501 2010 4F56 454E
+A501 2011 0D20 2020
+# Same flag, new width. Missing address zero before the terminator.
+A501 2811 A501 0D20

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "format": "tsv",
+  "id_column": "term_id",
+  "ontology": {
+    "file": "curation.obo",
+    "sha256": "af80187ba64612d70e53c43245fac41781979490f686fd601af3bd713fa1eafb",
+    "format-version": "1.4",
+    "data-version": "training/2026-10",
+    "ontology": "term-ferry-training"
+  },
+  "annotations": {
+    "file": "bench.tsv",
+    "sha256": "66066c5406cf6800e3267f8fee92a346d31e4db8985e56a2fb2ffee547998c3a"
+  },
+  "counts": {
+    "current": 1,
+    "migrated": 1,
+    "review": 6
+  },
+  "records": 8,
+  "distinct_ids": 7
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-3bac1db6-P05",
+  "batch_id": "20261201-3bac1db6",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "title": "Corner Census · 口袋魔方角块核验",
+  "name": "Corner Census",
+  "category": "G",
+  "core_mechanism": "从 24 个贴纸推断角块位置、扭转量和录入错误的见证，并逆向回放转面。",
+  "purpose": "Cube puzzle designers need an explanation when an entered pocket cube cannot be reached by turns.",
+  "main_user_action": "Import 24 facelets, identify corner pieces and verify reachability, apply or reverse a turn sequence.",
+  "inputs_outputs": "Facelets or move sequence to decoded pieces, invalidity witness and verified reconstructed facelets.",
+  "path": "corner-census--3bac--p05",
+  "status": "研发与独立评审通过",
+  "version": "49cd4f5276955c16e6a1ada8ae095c8dfdb0bf88",
+  "run": "python3 -B census.py inspect examples/solved.txt",
+  "demo": "evidence/replay.txt",
+  "review": "../_lab/batches/20261201-3bac1db6/reviews/P05/README.md",
+  "reviewers": [
+    "/root/toolsreview"
+  ],
+  "evidence": "八角编码与独立贴纸模型对照；对单面误转的扫描给出可复核修正。",
+  "reference_comparison": "REFERENCES.md",
+  "exploratory": false,
+  "demand_evidence": "REFERENCES.md",
+  "verification_commands": [
+    [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ]
+  ]
+}

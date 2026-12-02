@@ -1,0 +1,43 @@
+test_ambiguous_columns_do_not_publish (test_shardcut.InputBoundaryTests.test_ambiguous_columns_do_not_publish) ... 
+  test_ambiguous_columns_do_not_publish (test_shardcut.InputBoundaryTests.test_ambiguous_columns_do_not_publish) (header='shard,score,id,score') ... FAIL
+  test_ambiguous_columns_do_not_publish (test_shardcut.InputBoundaryTests.test_ambiguous_columns_do_not_publish) (header='shard,score,id,id') ... FAIL
+  test_ambiguous_columns_do_not_publish (test_shardcut.InputBoundaryTests.test_ambiguous_columns_do_not_publish) (header='shard,score,id,shard') ... FAIL
+test_row_width_must_match_header (test_shardcut.InputBoundaryTests.test_row_width_must_match_header) ... 
+  test_row_width_must_match_header (test_shardcut.InputBoundaryTests.test_row_width_must_match_header) (row='east,99,1,90') ... FAIL
+
+======================================================================
+FAIL: test_ambiguous_columns_do_not_publish (test_shardcut.InputBoundaryTests.test_ambiguous_columns_do_not_publish) (header='shard,score,id,score')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/shard-cutoff--18dc73--p02/test_shardcut.py", line 24, in test_ambiguous_columns_do_not_publish
+    self.assertEqual(result.returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_ambiguous_columns_do_not_publish (test_shardcut.InputBoundaryTests.test_ambiguous_columns_do_not_publish) (header='shard,score,id,id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/shard-cutoff--18dc73--p02/test_shardcut.py", line 24, in test_ambiguous_columns_do_not_publish
+    self.assertEqual(result.returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_ambiguous_columns_do_not_publish (test_shardcut.InputBoundaryTests.test_ambiguous_columns_do_not_publish) (header='shard,score,id,shard')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/shard-cutoff--18dc73--p02/test_shardcut.py", line 24, in test_ambiguous_columns_do_not_publish
+    self.assertEqual(result.returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_row_width_must_match_header (test_shardcut.InputBoundaryTests.test_row_width_must_match_header) (row='east,99,1,90')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/shard-cutoff--18dc73--p02/test_shardcut.py", line 33, in test_row_width_must_match_header
+    self.assertEqual(cli("pack", src, dst).returncode, 2)
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.206s
+
+FAILED (failures=4)

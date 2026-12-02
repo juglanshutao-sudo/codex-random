@@ -1,0 +1,299 @@
+{
+  "status": "final",
+  "cycles": 1,
+  "players": 5,
+  "rounds": 5,
+  "issues": [],
+  "standings": [
+    {
+      "seed": 1,
+      "name": "林乔",
+      "wins": 2,
+      "draws": 2,
+      "losses": 0,
+      "forfeits": 0,
+      "pending": 0,
+      "byes": 1,
+      "points": "3",
+      "rank": 1
+    },
+    {
+      "seed": 3,
+      "name": "Samir Patel",
+      "wins": 2,
+      "draws": 1,
+      "losses": 1,
+      "forfeits": 0,
+      "pending": 0,
+      "byes": 1,
+      "points": "2.5",
+      "rank": 2
+    },
+    {
+      "seed": 4,
+      "name": "伊藤 空",
+      "wins": 2,
+      "draws": 1,
+      "losses": 1,
+      "forfeits": 0,
+      "pending": 0,
+      "byes": 1,
+      "points": "2.5",
+      "rank": 2
+    },
+    {
+      "seed": 2,
+      "name": "Duarte, Mia",
+      "wins": 1,
+      "draws": 1,
+      "losses": 2,
+      "forfeits": 0,
+      "pending": 0,
+      "byes": 1,
+      "points": "1.5",
+      "rank": 4
+    },
+    {
+      "seed": 5,
+      "name": "Lena Beck",
+      "wins": 0,
+      "draws": 1,
+      "losses": 3,
+      "forfeits": 0,
+      "pending": 0,
+      "byes": 1,
+      "points": "0.5",
+      "rank": 5
+    }
+  ],
+  "crosstable": {
+    "1": {
+      "2": [
+        "W½"
+      ],
+      "3": [
+        "B1"
+      ],
+      "4": [
+        "W1"
+      ],
+      "5": [
+        "B½"
+      ]
+    },
+    "2": {
+      "1": [
+        "B½"
+      ],
+      "3": [
+        "W0"
+      ],
+      "4": [
+        "B0"
+      ],
+      "5": [
+        "W1"
+      ]
+    },
+    "3": {
+      "1": [
+        "W0"
+      ],
+      "2": [
+        "B1"
+      ],
+      "4": [
+        "W½"
+      ],
+      "5": [
+        "B1"
+      ]
+    },
+    "4": {
+      "1": [
+        "B0"
+      ],
+      "2": [
+        "W1"
+      ],
+      "3": [
+        "B½"
+      ],
+      "5": [
+        "W1"
+      ]
+    },
+    "5": {
+      "1": [
+        "W½"
+      ],
+      "2": [
+        "B0"
+      ],
+      "3": [
+        "W0"
+      ],
+      "4": [
+        "B0"
+      ]
+    }
+  },
+  "pending_games": 0,
+  "timeline": [
+    {
+      "round": 1,
+      "pending": 0,
+      "standings": [
+        {
+          "seed": 2,
+          "rank": 1,
+          "points": "1"
+        },
+        {
+          "seed": 3,
+          "rank": 2,
+          "points": "0.5"
+        },
+        {
+          "seed": 4,
+          "rank": 2,
+          "points": "0.5"
+        },
+        {
+          "seed": 1,
+          "rank": 4,
+          "points": "0"
+        },
+        {
+          "seed": 5,
+          "rank": 4,
+          "points": "0"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "pending": 0,
+      "standings": [
+        {
+          "seed": 2,
+          "rank": 1,
+          "points": "1.5"
+        },
+        {
+          "seed": 3,
+          "rank": 1,
+          "points": "1.5"
+        },
+        {
+          "seed": 1,
+          "rank": 3,
+          "points": "0.5"
+        },
+        {
+          "seed": 4,
+          "rank": 3,
+          "points": "0.5"
+        },
+        {
+          "seed": 5,
+          "rank": 5,
+          "points": "0"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "pending": 0,
+      "standings": [
+        {
+          "seed": 1,
+          "rank": 1,
+          "points": "1.5"
+        },
+        {
+          "seed": 2,
+          "rank": 1,
+          "points": "1.5"
+        },
+        {
+          "seed": 3,
+          "rank": 1,
+          "points": "1.5"
+        },
+        {
+          "seed": 4,
+          "rank": 1,
+          "points": "1.5"
+        },
+        {
+          "seed": 5,
+          "rank": 5,
+          "points": "0"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "pending": 0,
+      "standings": [
+        {
+          "seed": 1,
+          "rank": 1,
+          "points": "2.5"
+        },
+        {
+          "seed": 3,
+          "rank": 1,
+          "points": "2.5"
+        },
+        {
+          "seed": 2,
+          "rank": 3,
+          "points": "1.5"
+        },
+        {
+          "seed": 4,
+          "rank": 3,
+          "points": "1.5"
+        },
+        {
+          "seed": 5,
+          "rank": 5,
+          "points": "0"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "pending": 0,
+      "standings": [
+        {
+          "seed": 1,
+          "rank": 1,
+          "points": "3"
+        },
+        {
+          "seed": 3,
+          "rank": 2,
+          "points": "2.5"
+        },
+        {
+          "seed": 4,
+          "rank": 2,
+          "points": "2.5"
+        },
+        {
+          "seed": 2,
+          "rank": 4,
+          "points": "1.5"
+        },
+        {
+          "seed": 5,
+          "rank": 5,
+          "points": "0.5"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "project_id": "20261201-c1d9afb7-P14",
+  "batch_id": "20261201-c1d9afb7",
+  "slot": "P14",
+  "title": "灯下探洞 · Lantern Descent",
+  "category": "B",
+  "owner": "/root/p14",
+  "directory": "lantern-descent--c1d9afb7--p14",
+  "purpose": "玩家深入洞穴收集标本并在灯耗尽前返回",
+  "core_mechanism": "有种子的洞穴拓扑、已探信息和消耗性照明共同决定撤退时机",
+  "inputs_outputs": "种子、路径和撤退决策 → 探索记录、胜负与重玩",
+  "keywords": [
+    "探索",
+    "洞穴",
+    "资源管理",
+    "种子地图",
+    "回合制"
+  ],
+  "status": "已完成",
+  "version": "V3",
+  "run": "python3 -m http.server 8090 --bind 127.0.0.1",
+  "entry": "index.html",
+  "demo": "evidence/archive-play.png",
+  "evidence": [
+    "evidence/runs.json",
+    "evidence/browser.json",
+    "docs/stages.md",
+    "evidence/archive-checks.json",
+    "evidence/limestone-winch-log.json",
+    "evidence/mobile-archive.png"
+  ],
+  "exploratory": false,
+  "reviewed_candidate": "9b1b6a4ab3184d72bfde41e1ca7e2b92ba049214",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root",
+    "/root/review_play"
+  ]
+}

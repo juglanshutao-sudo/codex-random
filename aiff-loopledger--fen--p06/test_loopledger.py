@@ -76,6 +76,67 @@ class LoopTests(unittest.TestCase):
             self.assertEqual(cli("extract", src, "release", dst).returncode, 2)
             self.assertEqual(raw, dst.read_bytes())
 
+    def test_instrument_ranges_and_salvage(self):
+        raw = bytearray(sample(range(12)))
+        inst_at = raw.index(b"INST") + 8
+        for field, i, value in [
+            ("base_note", 0, -1), ("detune_cents", 1, 51), ("detune_cents", 1, -51),
+            ("low_note", 2, -1), ("high_note", 3, -1),
+            ("low_velocity", 4, 0), ("high_velocity", 5, 0),
+            ("low_note", 2, 110), ("low_velocity", 4, 127),
+        ]:
+            with self.subTest(field=field, value=value):
+                corrupted = raw.copy()
+                corrupted[inst_at+i] = value & 0xff
+                if i == 4 and value == 127:
+                    corrupted[inst_at+5] = 100
+                result = ll.inspect(io.BytesIO(corrupted))
+                self.assertEqual(result["warnings"][0]["field"], field)
+                self.assertEqual(result["loops"]["sustain"]["frames"], 4)
+                self.assertEqual(result["instrument"][field], value)
+        for values in [(0,-50,0,127,1,127), (127,50,0,0,127,127)]:
+            raw[inst_at:inst_at+6] = struct.pack(">6b", *values)
+            self.assertEqual(ll.inspect(io.BytesIO(raw))["warnings"], [])
+        raw[inst_at] = 255
+        with tempfile.TemporaryDirectory() as folder:
+            src = Path(folder, "damaged.aif")
+            src.write_bytes(raw)
+            dst = Path(folder, "salvaged.wav")
+            run = cli("extract", src, "sustain", dst)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertEqual(json.loads(run.stdout)["warnings"][0]["field"], "base_note")
+            with wave.open(str(dst)) as exported:
+                self.assertEqual(exported.readframes(4), struct.pack("<8h", *range(2,10)))
+
+    def test_recursive_catalog(self):
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            nested = base / "patches"
+            nested.mkdir()
+            raw = sample(range(12), sustain=(2,5,8), release=(1,5,8))
+            (nested / "Bell.AIF").write_bytes(raw)
+            (base / "irrelevant.txt").write_text("ignored")
+            run = cli("catalog", base)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            entry = json.loads(run.stdout)["entries"][0]
+            self.assertEqual(entry["path"], "patches/Bell.AIF")
+            self.assertEqual(entry["playback_differences"], [])
+            bad = bytearray(raw)
+            bad[bad.index(b"INST")+8] = 255
+            (base / "warning.aif").write_bytes(bad)
+            (base / "broken.aifc").write_bytes(b"bad")
+            run = cli("catalog", base, "--target", "trinity-pbs")
+            self.assertEqual(run.returncode, 1)
+            result = json.loads(run.stdout)
+            self.assertEqual(result["files"], 3)
+            self.assertEqual(result["totals"], {"ok":0, "review":2, "error":1})
+            first, bell, warned = result["entries"]
+            self.assertIn("truncated", first["error"])
+            self.assertEqual(bell["path"], "patches/Bell.AIF")
+            self.assertEqual([d["role"] for d in bell["playback_differences"]], ["release", "sustain"])
+            self.assertEqual(warned["warnings"][0]["field"], "base_note")
+            self.assertEqual(cli("catalog", base / "missing").returncode, 2)
+
     def test_plain_file(self):
         comm = struct.pack(">hIhHQ", 1, 0, 16, 16396, 16000<<50)
         raw = chunk(b"FORM", b"AIFF" + chunk(b"COMM",comm))

@@ -1,0 +1,30 @@
+{
+  "protocol_sha256": "51bce8c0e52d4f226650c3129229a43fbe62c3730979874b342c0ec6374c635d",
+  "seed": 732932,
+  "registered_seed": true,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "paired_rows": 1920,
+  "mae_ratio": 0.0631411956864676,
+  "ratio_limit": 0.25,
+  "primary_supported": true,
+  "counterexample_count": 43,
+  "counterexample_supported": true,
+  "first_counterexample": {
+    "condition": "unresolved",
+    "offset_bins": 0.0,
+    "replicate": 0,
+    "seed": 732932,
+    "window": "hann",
+    "target_bin": 37.0,
+    "integer_bin": 37,
+    "quadratic_bin": 37.213215702650345,
+    "integer_hz": 1184.0,
+    "quadratic_hz": 1190.822902484811,
+    "coherent_gain": 0.5,
+    "bin_amplitude": 0.9640068430513316,
+    "fit_status": "fitted",
+    "integer_error_bins": 0.0,
+    "quadratic_error_bins": 0.21321570265034495
+  }
+}

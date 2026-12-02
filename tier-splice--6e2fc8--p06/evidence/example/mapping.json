@@ -1,0 +1,494 @@
+{
+  "segments": [
+    {
+      "id": "jetty-line",
+      "source": "jetty.eaf",
+      "in": 1050,
+      "out": 2250,
+      "at": 0,
+      "included_tiers": [
+        "speech",
+        "ambience",
+        "translation",
+        "word",
+        "gloss"
+      ],
+      "excluded_tiers": [],
+      "excluded_document_elements": [],
+      "sha256": "2f96445966e655933ceeca3576b3b5eb6c1d539f821a6d0d0311b22df15f3c3d",
+      "source_media": [
+        {
+          "MEDIA_URL": "file:///field/jetty.wav",
+          "RELATIVE_MEDIA_URL": "./jetty.wav",
+          "MIME_TYPE": "audio/x-wav"
+        }
+      ],
+      "source_header": {
+        "attributes": {
+          "MEDIA_FILE": "",
+          "TIME_UNITS": "milliseconds"
+        },
+        "properties": [],
+        "linked_files": []
+      },
+      "annotation_count": 7,
+      "warnings": []
+    },
+    {
+      "id": "slipway-answer",
+      "source": "slipway.eaf",
+      "in": 1200,
+      "out": 2700,
+      "at": 1400,
+      "included_tiers": [
+        "speech",
+        "ambience",
+        "translation",
+        "word",
+        "gloss"
+      ],
+      "excluded_tiers": [],
+      "excluded_document_elements": [],
+      "sha256": "a33ad8211e84c5985fdae60f6786c633e984abaec55318fbe4eb583b8aae40e0",
+      "source_media": [
+        {
+          "MEDIA_URL": "file:///field/slipway.wav",
+          "RELATIVE_MEDIA_URL": "./slipway.wav",
+          "MIME_TYPE": "audio/x-wav"
+        }
+      ],
+      "source_header": {
+        "attributes": {
+          "MEDIA_FILE": "",
+          "TIME_UNITS": "milliseconds"
+        },
+        "properties": [],
+        "linked_files": []
+      },
+      "annotation_count": 9,
+      "warnings": []
+    }
+  ],
+  "annotations": [
+    {
+      "segment": "jetty-line",
+      "tier": "speech",
+      "source_id": "a3",
+      "output_id": "a1",
+      "source_ms": [
+        800,
+        2500
+      ],
+      "output_ms": [
+        0,
+        1200
+      ],
+      "source_parent": null,
+      "output_parent": null
+    },
+    {
+      "segment": "jetty-line",
+      "tier": "ambience",
+      "source_id": "a13",
+      "output_id": "a2",
+      "source_ms": [
+        350,
+        1320
+      ],
+      "output_ms": [
+        0,
+        270
+      ],
+      "source_parent": null,
+      "output_parent": null
+    },
+    {
+      "segment": "jetty-line",
+      "tier": "translation",
+      "source_id": "a4",
+      "output_id": "a3",
+      "source_ms": [
+        800,
+        2500
+      ],
+      "output_ms": [
+        0,
+        1200
+      ],
+      "source_parent": "a3",
+      "output_parent": "a1"
+    },
+    {
+      "segment": "jetty-line",
+      "tier": "word",
+      "source_id": "a7",
+      "output_id": "a4",
+      "source_ms": [
+        880,
+        1350
+      ],
+      "output_ms": [
+        0,
+        300
+      ],
+      "source_parent": "a3",
+      "output_parent": "a1"
+    },
+    {
+      "segment": "jetty-line",
+      "tier": "word",
+      "source_id": "a9",
+      "output_id": "a5",
+      "source_ms": [
+        1550,
+        2360
+      ],
+      "output_ms": [
+        500,
+        1200
+      ],
+      "source_parent": "a3",
+      "output_parent": "a1"
+    },
+    {
+      "segment": "jetty-line",
+      "tier": "gloss",
+      "source_id": "a8",
+      "output_id": "a6",
+      "source_ms": [
+        880,
+        1350
+      ],
+      "output_ms": [
+        0,
+        300
+      ],
+      "source_parent": "a7",
+      "output_parent": "a4"
+    },
+    {
+      "segment": "jetty-line",
+      "tier": "gloss",
+      "source_id": "a10",
+      "output_id": "a7",
+      "source_ms": [
+        1550,
+        2360
+      ],
+      "output_ms": [
+        500,
+        1200
+      ],
+      "source_parent": "a9",
+      "output_parent": "a5"
+    },
+    {
+      "segment": "slipway-answer",
+      "tier": "speech",
+      "source_id": "a3",
+      "output_id": "a8",
+      "source_ms": [
+        900,
+        2370
+      ],
+      "output_ms": [
+        1400,
+        2570
+      ],
+      "source_parent": null,
+      "output_parent": null
+    },
+    {
+      "segment": "slipway-answer",
+      "tier": "speech",
+      "source_id": "a5",
+      "output_id": "a9",
+      "source_ms": [
+        2550,
+        3900
+      ],
+      "output_ms": [
+        2750,
+        2900
+      ],
+      "source_parent": null,
+      "output_parent": null
+    },
+    {
+      "segment": "slipway-answer",
+      "tier": "ambience",
+      "source_id": "a13",
+      "output_id": "a10",
+      "source_ms": [
+        1380,
+        1730
+      ],
+      "output_ms": [
+        1580,
+        1930
+      ],
+      "source_parent": null,
+      "output_parent": null
+    },
+    {
+      "segment": "slipway-answer",
+      "tier": "translation",
+      "source_id": "a4",
+      "output_id": "a11",
+      "source_ms": [
+        900,
+        2370
+      ],
+      "output_ms": [
+        1400,
+        2570
+      ],
+      "source_parent": "a3",
+      "output_parent": "a8"
+    },
+    {
+      "segment": "slipway-answer",
+      "tier": "translation",
+      "source_id": "a6",
+      "output_id": "a12",
+      "source_ms": [
+        2550,
+        3900
+      ],
+      "output_ms": [
+        2750,
+        2900
+      ],
+      "source_parent": "a5",
+      "output_parent": "a9"
+    },
+    {
+      "segment": "slipway-answer",
+      "tier": "word",
+      "source_id": "a7",
+      "output_id": "a13",
+      "source_ms": [
+        960,
+        1480
+      ],
+      "output_ms": [
+        1400,
+        1680
+      ],
+      "source_parent": "a3",
+      "output_parent": "a8"
+    },
+    {
+      "segment": "slipway-answer",
+      "tier": "word",
+      "source_id": "a9",
+      "output_id": "a14",
+      "source_ms": [
+        1580,
+        2260
+      ],
+      "output_ms": [
+        1780,
+        2460
+      ],
+      "source_parent": "a3",
+      "output_parent": "a8"
+    },
+    {
+      "segment": "slipway-answer",
+      "tier": "gloss",
+      "source_id": "a8",
+      "output_id": "a15",
+      "source_ms": [
+        960,
+        1480
+      ],
+      "output_ms": [
+        1400,
+        1680
+      ],
+      "source_parent": "a7",
+      "output_parent": "a13"
+    },
+    {
+      "segment": "slipway-answer",
+      "tier": "gloss",
+      "source_id": "a10",
+      "output_id": "a16",
+      "source_ms": [
+        1580,
+        2260
+      ],
+      "output_ms": [
+        1780,
+        2460
+      ],
+      "source_parent": "a9",
+      "output_parent": "a14"
+    }
+  ],
+  "time_slots": [
+    {
+      "segment": "jetty-line",
+      "source_annotation": "a3",
+      "source_slot": "ts3",
+      "source_ms": 800,
+      "output_slot": "ts1",
+      "output_ms": 0,
+      "clipped": true
+    },
+    {
+      "segment": "jetty-line",
+      "source_annotation": "a3",
+      "source_slot": "ts4",
+      "source_ms": 2500,
+      "output_slot": "ts2",
+      "output_ms": 1200,
+      "clipped": true
+    },
+    {
+      "segment": "jetty-line",
+      "source_annotation": "a13",
+      "source_slot": "ts13",
+      "source_ms": 350,
+      "output_slot": "ts3",
+      "output_ms": 0,
+      "clipped": true
+    },
+    {
+      "segment": "jetty-line",
+      "source_annotation": "a13",
+      "source_slot": "ts14",
+      "source_ms": 1320,
+      "output_slot": "ts4",
+      "output_ms": 270,
+      "clipped": false
+    },
+    {
+      "segment": "jetty-line",
+      "source_annotation": "a7",
+      "source_slot": "ts7",
+      "source_ms": 880,
+      "output_slot": "ts5",
+      "output_ms": 0,
+      "clipped": true
+    },
+    {
+      "segment": "jetty-line",
+      "source_annotation": "a7",
+      "source_slot": "ts8",
+      "source_ms": 1350,
+      "output_slot": "ts6",
+      "output_ms": 300,
+      "clipped": false
+    },
+    {
+      "segment": "jetty-line",
+      "source_annotation": "a9",
+      "source_slot": "ts9",
+      "source_ms": 1550,
+      "output_slot": "ts7",
+      "output_ms": 500,
+      "clipped": false
+    },
+    {
+      "segment": "jetty-line",
+      "source_annotation": "a9",
+      "source_slot": "ts10",
+      "source_ms": 2360,
+      "output_slot": "ts8",
+      "output_ms": 1200,
+      "clipped": true
+    },
+    {
+      "segment": "slipway-answer",
+      "source_annotation": "a3",
+      "source_slot": "ts3",
+      "source_ms": 900,
+      "output_slot": "ts9",
+      "output_ms": 1400,
+      "clipped": true
+    },
+    {
+      "segment": "slipway-answer",
+      "source_annotation": "a3",
+      "source_slot": "ts4",
+      "source_ms": 2370,
+      "output_slot": "ts10",
+      "output_ms": 2570,
+      "clipped": false
+    },
+    {
+      "segment": "slipway-answer",
+      "source_annotation": "a5",
+      "source_slot": "ts5",
+      "source_ms": 2550,
+      "output_slot": "ts11",
+      "output_ms": 2750,
+      "clipped": false
+    },
+    {
+      "segment": "slipway-answer",
+      "source_annotation": "a5",
+      "source_slot": "ts6",
+      "source_ms": 3900,
+      "output_slot": "ts12",
+      "output_ms": 2900,
+      "clipped": true
+    },
+    {
+      "segment": "slipway-answer",
+      "source_annotation": "a13",
+      "source_slot": "ts13",
+      "source_ms": 1380,
+      "output_slot": "ts13",
+      "output_ms": 1580,
+      "clipped": false
+    },
+    {
+      "segment": "slipway-answer",
+      "source_annotation": "a13",
+      "source_slot": "ts14",
+      "source_ms": 1730,
+      "output_slot": "ts14",
+      "output_ms": 1930,
+      "clipped": false
+    },
+    {
+      "segment": "slipway-answer",
+      "source_annotation": "a7",
+      "source_slot": "ts7",
+      "source_ms": 960,
+      "output_slot": "ts15",
+      "output_ms": 1400,
+      "clipped": true
+    },
+    {
+      "segment": "slipway-answer",
+      "source_annotation": "a7",
+      "source_slot": "ts8",
+      "source_ms": 1480,
+      "output_slot": "ts16",
+      "output_ms": 1680,
+      "clipped": false
+    },
+    {
+      "segment": "slipway-answer",
+      "source_annotation": "a9",
+      "source_slot": "ts9",
+      "source_ms": 1580,
+      "output_slot": "ts17",
+      "output_ms": 1780,
+      "clipped": false
+    },
+    {
+      "segment": "slipway-answer",
+      "source_annotation": "a9",
+      "source_slot": "ts10",
+      "source_ms": 2260,
+      "output_slot": "ts18",
+      "output_ms": 2460,
+      "clipped": false
+    }
+  ]
+}

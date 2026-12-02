@@ -1,0 +1,13 @@
+FITID P-9 | 1 matching account(s)
+
+000000001//0001/CHECKING | held
+  HOLD conflicting-fitid: P-9
+  Evidence for P-9: 2 variant(s)
+    Fields that differ: TRNAMT
+    20260201120000.000[-5:EST] POST USD 1000.1
+      TRNAMT = 1000.1
+      01-open.ofx [statement 1, row 2] 4dc74440598f20dba1f5e528b576546b3c1622430e96c760c4036b7edf04341c
+      02-overlap.ofx [statement 1, row 1] 51480a1dc6ba699d7d5b3f82369e4631f75e64429beeef8035997ed78f46400b
+    20260201120000.000[-5:EST] POST USD 1100.1
+      TRNAMT = 1100.1
+      04-review.ofx [statement 1, row 1] 556371779a5501b45fea077493ee51f2bfc539f4252cce21faf07e9f7d698ae7

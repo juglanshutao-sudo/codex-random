@@ -1,0 +1,44 @@
+{
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P05",
+  "slot": "P05",
+  "title": "Exposure Weights",
+  "category": "C",
+  "project_path": "exposure-weights--b19e--p05",
+  "owner": "/root/p05",
+  "purpose": "高能天文分析者核查光变曲线中的有效曝光",
+  "main_user_action": "为计数时间箱整合观测窗口并重算有效率",
+  "core_mechanism": "将 OGIP GTI 的时间系统、零点与单位对齐，对时间箱求覆盖并集及曝光归一化",
+  "inputs_outputs": "FITS GTI、时间箱及计数→有效时长、覆盖比、速率和不兼容时间基准诊断",
+  "distinct_from_related_projects": "hdu-ledger 检验 FITS 结构和校验和，本项做不同时间原点的科学曝光归约",
+  "status": "已完成",
+  "version": "V3",
+  "v1_source_commit": "275771151a186be1344ce7e0e3e0c9afcf711336",
+  "research": false,
+  "demo": "examples/rxte-report.json",
+  "review": "reviews/README.md",
+  "run": "python exposure_weights.py examples/rxte-bins.fits examples/xte_test.evt.gz --gti-hdu 2 --json --gaps",
+  "iterations": "evidence/README.md",
+  "verified_source_commit": "e7b04207e08c01f8bbab7698c5af3b3a2fc1e3e8",
+  "verified_files": {
+    "examples/make_bins.py": "e97352f524f33c9a6713232821934ff7ed820d6256c5b7cb5b154655818f45ae",
+    "exposure_weights.py": "59f32740c09878ae7374b969598f8b6196079b76dbab01e396e501cb7532af20",
+    "intervals.py": "2f7e33b35aceb809f1201fbea9f592b23e24db8236c0a35941816d79d3c938ce",
+    "requirements.txt": "75b959210020854219fea2328f071b367d586761caf2f92d5bb1b9e0870237a7",
+    "tests/test_weights.py": "f52586e6ada0b752f18ab210a00f46b6414ce586800040a5e94b3f12ebc7fb61",
+    "tests/v0_overlap.py": "063279294ae3d12f575c67a3256a3edaea4ef8c7bf8fe54bc9abd3cbd4263216",
+    "timing.py": "90bd5253d5f777d1911b26e8abc631454217412444ce18830c969653665dc2d7"
+  },
+  "review_records": [
+    {
+      "reviewer": "/root/p14",
+      "path": "reviews/final.md"
+    }
+  ],
+  "evidence_files": [
+    "evidence/rxte-gaps.json",
+    "examples/rxte-report.json"
+  ],
+  "demand_evidence": "README.md",
+  "release_summary": "用公开 RXTE 摘录重算五个观测分箱的有效曝光，合计 1,226 秒，可追查每个缺段。"
+}

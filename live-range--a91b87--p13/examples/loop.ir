@@ -1,0 +1,25 @@
+# Sum odd integers below n. arg 0 is n.
+start:
+  n = arg 0
+  i = const 0
+  sum = const 0
+  parity = const 0
+  one = const 1
+  jmp head
+head:
+  more = lt i n
+  br more choose exit
+choose:
+  br parity odd even
+odd:
+  sum = add sum i
+  parity = const 0
+  jmp step
+even:
+  parity = const 1
+  jmp step
+step:
+  i = add i one
+  jmp head
+exit:
+  ret sum

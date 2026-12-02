@@ -1,0 +1,186 @@
+{
+  "schema": "shannon-ledger/1",
+  "variables": [
+    "logged",
+    "signed",
+    "waiver",
+    "complete"
+  ],
+  "left": "complete & (signed | waiver)",
+  "right": "(complete & signed) | waiver",
+  "universe_models": "16",
+  "node_limit": 100000,
+  "cache_limit": 500000,
+  "runs": [
+    {
+      "status": "ok",
+      "order": [
+        "logged",
+        "complete",
+        "signed",
+        "waiver"
+      ],
+      "equivalent": false,
+      "roots": {
+        "left": {
+          "id": 6,
+          "models": "6",
+          "decisions": 3
+        },
+        "right": {
+          "id": 8,
+          "models": "10",
+          "decisions": 3
+        },
+        "difference": {
+          "id": 9,
+          "models": "4",
+          "decisions": 2
+        }
+      },
+      "counterexample": {
+        "assignment": {
+          "logged": false,
+          "complete": false,
+          "signed": false,
+          "waiver": true
+        },
+        "left": false,
+        "right": true
+      },
+      "nodes": [
+        {
+          "id": 4,
+          "variable": "waiver",
+          "level": 3,
+          "low": 0,
+          "high": 1,
+          "suffix_models": "1"
+        },
+        {
+          "id": 5,
+          "variable": "signed",
+          "level": 2,
+          "low": 4,
+          "high": 1,
+          "suffix_models": "3"
+        },
+        {
+          "id": 6,
+          "variable": "complete",
+          "level": 1,
+          "low": 0,
+          "high": 5,
+          "suffix_models": "3"
+        },
+        {
+          "id": 8,
+          "variable": "complete",
+          "level": 1,
+          "low": 4,
+          "high": 5,
+          "suffix_models": "5"
+        },
+        {
+          "id": 9,
+          "variable": "complete",
+          "level": 1,
+          "low": 4,
+          "high": 0,
+          "suffix_models": "2"
+        }
+      ],
+      "allocated": 8,
+      "cache_entries": 13
+    },
+    {
+      "status": "ok",
+      "order": [
+        "waiver",
+        "signed",
+        "complete",
+        "logged"
+      ],
+      "equivalent": false,
+      "roots": {
+        "left": {
+          "id": 7,
+          "models": "6",
+          "decisions": 3
+        },
+        "right": {
+          "id": 8,
+          "models": "10",
+          "decisions": 3
+        },
+        "difference": {
+          "id": 10,
+          "models": "4",
+          "decisions": 2
+        }
+      },
+      "counterexample": {
+        "assignment": {
+          "waiver": true,
+          "signed": false,
+          "complete": false,
+          "logged": false
+        },
+        "left": false,
+        "right": true
+      },
+      "nodes": [
+        {
+          "id": 2,
+          "variable": "complete",
+          "level": 2,
+          "low": 0,
+          "high": 1,
+          "suffix_models": "2"
+        },
+        {
+          "id": 6,
+          "variable": "signed",
+          "level": 1,
+          "low": 0,
+          "high": 2,
+          "suffix_models": "2"
+        },
+        {
+          "id": 7,
+          "variable": "waiver",
+          "level": 0,
+          "low": 6,
+          "high": 2,
+          "suffix_models": "6"
+        },
+        {
+          "id": 8,
+          "variable": "waiver",
+          "level": 0,
+          "low": 6,
+          "high": 1,
+          "suffix_models": "10"
+        },
+        {
+          "id": 9,
+          "variable": "complete",
+          "level": 2,
+          "low": 1,
+          "high": 0,
+          "suffix_models": "2"
+        },
+        {
+          "id": 10,
+          "variable": "waiver",
+          "level": 0,
+          "low": 0,
+          "high": 9,
+          "suffix_models": "4"
+        }
+      ],
+      "allocated": 9,
+      "cache_entries": 15
+    }
+  ]
+}

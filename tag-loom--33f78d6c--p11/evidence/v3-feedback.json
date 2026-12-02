@@ -1,0 +1,74 @@
+{
+  "old": {
+    "model_id": "5b7080e4ba1944c1ab6fe0b7cfdc7a964e36a189f77d9d9509c3a9bfbfb57f38",
+    "prediction": {
+      "candidate": "digitization",
+      "coverage": 0.8,
+      "evidence": [
+        {
+          "log_ratio": -1.354826,
+          "term": "schedule"
+        },
+        {
+          "log_ratio": 0.842399,
+          "term": "imaging"
+        },
+        {
+          "log_ratio": 0.436934,
+          "term": "copy"
+        },
+        {
+          "log_ratio": 0.436934,
+          "term": "needs"
+        }
+      ],
+      "known": 4,
+      "margin": 0.361441,
+      "proposal": null,
+      "reasons": [
+        "ambiguous_labels"
+      ],
+      "runner_up": "disposition",
+      "terms": 5,
+      "unknown": [
+        "desk"
+      ]
+    }
+  },
+  "new": {
+    "model_id": "f867df9c7b5b1570a9a7128782ecc3299742ef368bf97f2745499a6f522a0c0e",
+    "prediction": {
+      "candidate": "digitization",
+      "coverage": 1.0,
+      "evidence": [
+        {
+          "log_ratio": 1.123566,
+          "term": "imaging"
+        },
+        {
+          "log_ratio": -0.955875,
+          "term": "schedule"
+        },
+        {
+          "log_ratio": 0.835884,
+          "term": "copy"
+        },
+        {
+          "log_ratio": 0.835884,
+          "term": "needs"
+        },
+        {
+          "log_ratio": 0.430419,
+          "term": "desk"
+        }
+      ],
+      "known": 5,
+      "margin": 2.269878,
+      "proposal": "digitization",
+      "reasons": [],
+      "runner_up": "disposition",
+      "terms": 5,
+      "unknown": []
+    }
+  }
+}

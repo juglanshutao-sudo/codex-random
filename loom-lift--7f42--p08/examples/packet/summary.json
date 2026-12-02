@@ -1,0 +1,53 @@
+{
+  "input": "point-sampler.wif",
+  "input_sha256": "496a62206a822a09544ddc38a92cea21176956a8afe3d95fef87aa5bc2a080d1",
+  "encoding": "dual-verified",
+  "source_shed": "rising",
+  "shafts": 4,
+  "ends": 12,
+  "picks": 21,
+  "audit": "repeat",
+  "limit": 2,
+  "float_stats": {
+    "warp-front": {
+      "maximum": 3,
+      "witness": {
+        "thread": 2,
+        "from": 6,
+        "to": 8,
+        "location": "within"
+      },
+      "over_limit": 18
+    },
+    "warp-back": {
+      "maximum": 3,
+      "witness": {
+        "thread": 2,
+        "from": 3,
+        "to": 5,
+        "location": "within"
+      },
+      "over_limit": 18
+    },
+    "weft-front": {
+      "maximum": 3,
+      "witness": {
+        "thread": 1,
+        "from": 3,
+        "to": 5,
+        "location": "within"
+      },
+      "over_limit": 22
+    },
+    "weft-back": {
+      "maximum": 3,
+      "witness": {
+        "thread": 1,
+        "from": 12,
+        "to": 2,
+        "location": "seam"
+      },
+      "over_limit": 22
+    }
+  }
+}

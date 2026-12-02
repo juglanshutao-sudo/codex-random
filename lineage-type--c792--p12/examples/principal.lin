@@ -1,0 +1,4 @@
+# Retain the argument shared by the enclosing function.
+fun x ->
+  let keep = fun ignored -> x in
+  (keep true, keep 2)

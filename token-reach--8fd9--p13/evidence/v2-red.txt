@@ -1,0 +1,27 @@
+test_detour_two_steps_four_steps_and_budget (test_certify.ShortestAudit.test_detour_two_steps_four_steps_and_budget) ... FAIL
+test_zero_step_target_at_minimum_budget (test_certify.ShortestAudit.test_zero_step_target_at_minimum_budget) ... FAIL
+
+======================================================================
+FAIL: test_detour_two_steps_four_steps_and_budget (test_certify.ShortestAudit.test_detour_two_steps_four_steps_and_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/token-reach--8fd9--p13/tests/test_certify.py", line 22, in test_detour_two_steps_four_steps_and_budget
+    self.assertEqual(cmd.returncode, 0, cmd.stderr)
+AssertionError: 2 != 0 : usage: tokenreach [-h] {explore,step,replay,restore} ...
+tokenreach: error: unrecognized arguments: --shortest
+
+
+======================================================================
+FAIL: test_zero_step_target_at_minimum_budget (test_certify.ShortestAudit.test_zero_step_target_at_minimum_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/token-reach--8fd9--p13/tests/test_certify.py", line 44, in test_zero_step_target_at_minimum_budget
+    self.assertEqual(cmd.returncode, 0, cmd.stderr)
+AssertionError: 2 != 0 : usage: tokenreach [-h] {explore,step,replay,restore} ...
+tokenreach: error: unrecognized arguments: --shortest --max-states 1
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.143s
+
+FAILED (failures=2)

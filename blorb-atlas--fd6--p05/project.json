@@ -1,0 +1,16 @@
+{
+  "project_id": "20261201-fd6c785e3e-P05",
+  "batch_id": "20261201-fd6c785e3e",
+  "title": "Blorb Atlas · 交互小说资源预检",
+  "name": "blorb-atlas",
+  "category": "C",
+  "core_mechanism": "把 Blorb RIdx 的用途和编号解析到 IFF 物理块边界并交叉核对封面",
+  "version": "1.2",
+  "run": "python3 atlas.py --help",
+  "demo": "evidence/v3-exports.json",
+  "status": "独立复验通过",
+  "owner": "/root/p05",
+  "review": "REVIEW.md",
+  "verified_revision": "52d896744e733a3d8410332eebcd012662f5cc50",
+  "development_stage": "V3"
+}

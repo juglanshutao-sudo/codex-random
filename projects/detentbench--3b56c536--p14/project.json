@@ -7,9 +7,26 @@
   "category": "F",
   "mechanism": "Integer-time A/B trace replay, reversible contact bounce and periodic quadrature decoding against edge and motion references",
   "summary": "Find the first polling interval that hides a rotary encoder detent, in a motion recipe or a recorded pair of logic levels.",
-  "status": "review_pending",
-  "version": "V1",
+  "status": "已完成",
+  "version": "V3",
   "entry": "detentbench.py",
-  "evidence": "evidence/reversal_samples.csv",
-  "verify_argv": ["python3", "-B", "verify.py"]
+  "evidence": [
+    "evidence/reversal_samples.csv",
+    "evidence/blackout.json",
+    "ITERATIONS.md"
+  ],
+  "verify_argv": [
+    "python3",
+    "-B",
+    "verify.py"
+  ],
+  "verified_commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "review": "reviews/README.md",
+  "reviews": [
+    "reviews/review_studio/report.md",
+    "reviews/review_studio/retest-34ba124d.md"
+  ],
+  "demo": "evidence/blackout.json",
+  "run": "README.md",
+  "core_mechanism": "对比正交编码器的逐边沿、定期采样和单待处理中断解码。"
 }

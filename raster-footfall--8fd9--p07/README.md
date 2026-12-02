@@ -48,3 +48,23 @@ python3 footfall.py --size 24 16 --world examples/tilted.pgw locate 400005 38000
 | RFC 7946，第 3.1.6、3.1.9、4 节。阅读外环方向、跨日界线及 WGS84 经纬度约定。 | 导出保证闭环、逆时针与经度在前。V1 对需要裁切的图幅给出错误，原生坐标仍可查询。[规范](https://www.rfc-editor.org/rfc/rfc7946.html) |
 
 [阶段记录和独立工具对照](STAGES.md) · [实际 GDAL 原始读数](evidence/v1-gdal.txt) · [测试输出](evidence/v1-tests.txt)
+
+
+### 精确交接边界坐标
+
+在命令之间传递坐标时，从 `inspect` 的 `outer_corners_xy_decimal` 或 `pixel` 的 `xy_decimal` 复制两个十进制字符串交给 `locate`。这些字段保留投影坐标的全部有效数字，即使像元边长带小数且原点坐标很大，恰落在分界线上的点也依旧归属正确。数值字段可用于一般 GIS 展示，通常会被读取为二进制双精度。
+
+## 为裁切图像生成定位文件
+
+接收只保留原图一块区域的扫描件时，用原始起始列、起始行、宽、高生成六行 world file。行列从零计，区域由整数像元组成。输出保留原旋转与切变，新的原点是裁切图左上像元的中心。
+
+```sh
+python footfall.py --image examples/tilted.png window 3 2 7 5 > tile.wld
+python footfall.py --size 7 5 --world tile.wld inspect
+```
+
+测试将同一区域交给 GDAL `gdal_translate -of VRT -srcwin 3 2 7 5`，独立读回尺寸 7×5 与六个仿射系数均相同。[生成的定位文件](evidence/window.wld) · [回读结果](evidence/window.json)
+
+[独立评审、反例与复验记录](../_lab/batches/20261202-8fd9f3ac07/reviews/P07/)
+
+本目录的程序由本批次编写。当前仓库未为本项目的原创代码指定单独的开源许可证。项目所用资料与第三方工具的出处见上文的参照说明。

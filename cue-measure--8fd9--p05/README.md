@@ -37,3 +37,19 @@ ffprobe -v error -show_entries packet=pts_time,duration_time -of csv=p=0 evidenc
 ```
 
 [立项、需求与资料](docs/charter.md) · [阶段记录](docs/stages.md) · [素材与授权](docs/sources.md) · [混排输入](examples/mixed.vtt) · [混排报告](evidence/mixed/report.json)
+
+
+## 用实际字体校样
+
+导出 `captions.vtt` 后，可以让 Chromium 重新读取原生 WebVTT 轨道，按指定 CSS 字体、字号和可用宽度测量最长一行。该步骤需要 Python Playwright 与 Chromium。字体须安装在本机，浏览器按自身规则匹配及回退。校样保留原生解析得到的斜体、粗体与换行，输出 cue ID、起止秒数、行文本、像素宽度和溢出标记。此处在独立校样区测量，播放器私有样式、容器缩放和区域定位需要在实际播出端验证。
+
+```sh
+python3 player_audit.py evidence/player-sample.vtt --font "DejaVu Sans" --size 24 --width 90
+python3 player_audit.py evidence/sintel/captions.vtt --font "DejaVu Sans" --size 24 --width 420
+```
+
+在 Chromium 156 的 24 px DejaVu Sans 下，八个 i 占 53.34 px，八个 W 占 189.84 px。终端模式下两者都是八格。90 px 的校样区能区别这两种交付风险。两个斜体说话人的对白经浏览器重开仍各占一行。[字体样例](evidence/player-sample.vtt) · [实测数据](evidence/visual-widths.json)
+
+[独立评审、反例与复验记录](../_lab/batches/20261202-8fd9f3ac07/reviews/P05/)
+
+本目录的程序由本批次编写。当前仓库未为本项目的原创代码指定单独的开源许可证。项目所用资料与第三方工具的出处见[来源说明](docs/charter.md)。

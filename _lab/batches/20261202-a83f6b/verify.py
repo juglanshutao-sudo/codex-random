@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from collections import Counter
 import json
+import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -16,7 +17,7 @@ def project_file(directory, name):
     return target.is_relative_to(directory.resolve()) and target.is_file()
 
 
-def audit():
+def audit(frozen=False):
     slots = {f"P{i:02}" for i in range(1, 17)}
     seen = set()
     totals = Counter()
@@ -52,6 +53,18 @@ def audit():
         for review in reviewers:
             if not project_file(path.parent, review.get("report")) or not review.get("revision"):
                 errors.append(f"{slot}: unresolved report or revision")
+            elif review["revision"] not in (path.parent / review["report"]).read_text(encoding="utf-8"):
+                errors.append(f"{slot}: pinned revision absent from {review['report']}")
+        if frozen:
+            # Review archives and tracking metadata are attached after product freeze.
+            prefix = path.parent.name
+            comparison = subprocess.run(
+                ["git", "diff", "--exit-code", "--name-only", data["version"], "--", prefix,
+                 f":(exclude){prefix}/project.json", f":(exclude){prefix}/docs/reviews/**"],
+                cwd=ROOT, text=True, capture_output=True,
+            )
+            if comparison.returncode:
+                errors.append(f"{slot}: frozen tree check: {(comparison.stderr or comparison.stdout).strip()}")
         if research and not {"literature", "method", "replication"} <= {r["role"] for r in reviewers}:
             errors.append(f"{slot}: incomplete research review responsibilities")
     return sorted(slots - seen), totals, errors
@@ -60,8 +73,9 @@ def audit():
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--release", action="store_true", help="also enforce final project and quota counts")
+    parser.add_argument("--frozen", action="store_true", help="compare tracked product files to each reviewed commit; requires lab branch Git objects")
     options = parser.parse_args()
-    missing, totals, errors = audit()
+    missing, totals, errors = audit(options.frozen)
     if options.release and (totals["accepted"] != 16 or totals["exploratory"] < 4 or totals["demand"] < 4):
         errors.append("release project or quota counts are incomplete")
     print(json.dumps(dict(missing_metadata=missing, totals=dict(totals), errors=errors), ensure_ascii=False, indent=2))

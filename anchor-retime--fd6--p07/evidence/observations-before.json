@@ -1,0 +1,135 @@
+{
+  "cues": 4,
+  "inline_marks": 4,
+  "overlap_starts": 1,
+  "crossing_cues": 1,
+  "outside": "reject",
+  "anchors": 3,
+  "bands": [
+    {
+      "band": "before",
+      "source_interval_ms": [
+        null,
+        0
+      ],
+      "target_interval_ms": [
+        null,
+        1000
+      ],
+      "slope": "1",
+      "marks": 0,
+      "cue_spans": 0
+    },
+    {
+      "band": "1",
+      "source_interval_ms": [
+        0,
+        6000
+      ],
+      "target_interval_ms": [
+        1000,
+        8500
+      ],
+      "slope": "5/4",
+      "marks": 4,
+      "cue_spans": 2
+    },
+    {
+      "band": "2",
+      "source_interval_ms": [
+        6000,
+        12000
+      ],
+      "target_interval_ms": [
+        8500,
+        14500
+      ],
+      "slope": "1",
+      "marks": 8,
+      "cue_spans": 3
+    },
+    {
+      "band": "after",
+      "source_interval_ms": [
+        12000,
+        null
+      ],
+      "target_interval_ms": [
+        14500,
+        null
+      ],
+      "slope": "1",
+      "marks": 0,
+      "cue_spans": 0
+    }
+  ],
+  "observations": {
+    "count": 7,
+    "median_residual_ms": 0,
+    "median_absolute_ms": 3,
+    "p95_absolute_ms": 260,
+    "max_absolute_ms": 260,
+    "max_error_ms": 20,
+    "over_tolerance": 1,
+    "passed": false,
+    "rows": [
+      {
+        "label": "gate latch",
+        "source_ms": 1100,
+        "observed_ms": 2372,
+        "predicted_ms": 2375,
+        "residual_ms": 3,
+        "band": "1"
+      },
+      {
+        "label": "radio click",
+        "source_ms": 2300,
+        "observed_ms": 3879,
+        "predicted_ms": 3875,
+        "residual_ms": -4,
+        "band": "1"
+      },
+      {
+        "label": "chain tap",
+        "source_ms": 3400,
+        "observed_ms": 5258,
+        "predicted_ms": 5250,
+        "residual_ms": -8,
+        "band": "1"
+      },
+      {
+        "label": "meter tick",
+        "source_ms": 4700,
+        "observed_ms": 6873,
+        "predicted_ms": 6875,
+        "residual_ms": 2,
+        "band": "1"
+      },
+      {
+        "label": "rope snap",
+        "source_ms": 7100,
+        "observed_ms": 9600,
+        "predicted_ms": 9600,
+        "residual_ms": 0,
+        "band": "2"
+      },
+      {
+        "label": "bell",
+        "source_ms": 9000,
+        "observed_ms": 11500,
+        "predicted_ms": 11500,
+        "residual_ms": 0,
+        "band": "2"
+      },
+      {
+        "label": "stern wash",
+        "source_ms": 11300,
+        "observed_ms": 14060,
+        "predicted_ms": 13800,
+        "residual_ms": -260,
+        "band": "2"
+      }
+    ]
+  },
+  "mode": "check"
+}

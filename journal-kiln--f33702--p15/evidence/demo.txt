@@ -1,0 +1,7 @@
+append {"end": 87, "transaction": 1}
+append {"end": 201, "transaction": 2}
+inspect {"boundaries": [87], "fault_at": 185, "file_bytes": 200, "reason": "short commit marker", "state": {"clay": "42 kg", "glaze": "blue"}, "status": "torn_tail", "valid_end": 87}
+repair {"kept_bytes": 87, "removed_bytes": 113}
+append {"end": 201, "transaction": 2}
+compact {"after_bytes": 98, "before_bytes": 201, "live_keys": 2}
+inspect {"boundaries": [98], "fault_at": null, "file_bytes": 98, "reason": "", "state": {"clay": "30 kg", "firing/温度": "980 °C"}, "status": "clean", "valid_end": 98}

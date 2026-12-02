@@ -1,0 +1,25 @@
+{
+  "parity_example": "Excluded by parity\n\nCircle these holes: C1, D1, A3, C3, D3, A4, C4, D4. An occupied circled hole counts as one. The current parity is 1; one marble on B1 would give 0.\n\nEach possible jump touches zero or two circled holes, so the count stays even or stays odd through every jump.\n\n4 independent parity checks \u00b7 0 searched positions",
+  "campaign_jumps": [
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "non_sufficiency": "Same class, no route\n\nThe parity checks pass, but exhaustive search ruled out every legal continuation to B4. Matching parities alone cannot prove a solution exists.\n\n4 independent parity checks \u00b7 1152 searched positions",
+  "custom_reopen": true,
+  "played_classified_branches": [
+    "B3 \u2192 B5 losing",
+    "B3 \u2192 D3 winning"
+  ],
+  "bounded_22_hole_import": {
+    "expanded": 60000,
+    "confirmed_winning": 2,
+    "undetermined": 1
+  },
+  "phone_touch": true,
+  "dead_end_recovery_320px": true,
+  "chromium_version": "156.0.8078.79",
+  "page_errors": []
+}

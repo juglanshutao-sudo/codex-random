@@ -1,0 +1,41 @@
+{
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P05",
+  "slot": "P05",
+  "name": "tzif-inspect",
+  "category": "C",
+  "purpose": "维护者检查编译后时区文件的真实时间边界",
+  "core_mechanism": "解码 TZif 分块、转场索引与时差，逐边界交叉核查",
+  "inputs_outputs": "TZif→UTC 转场、局部时间与元数据",
+  "project_path": "tzif-inspect--62de97--p05",
+  "owner": "/root/p05",
+  "claim_sequence": 277,
+  "schema_version": "1.0",
+  "title": "时区转场审计",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code_commit": "72503aaaa15725fb5d028e3f3ed0f031c7f9e81f",
+  "initial_review_commit": "01f9c54193803a00a20798011fae250ee3d1cb51",
+  "initial_reviewers": [
+    "/root"
+  ],
+  "final_reviewer": "/root/sound_review",
+  "development_assistants": [],
+  "exploration": false,
+  "demand_evidence": [
+    "https://www.rfc-editor.org/rfc/rfc9636.html"
+  ],
+  "references": [
+    "https://www.rfc-editor.org/rfc/rfc9636.html",
+    "https://github.com/eggert/tz/blob/main/zdump.8",
+    "https://docs.python.org/3/library/zoneinfo.html"
+  ],
+  "run": "python tzif.py examples/Example/Harbour --json",
+  "demo": "evidence/revision.json",
+  "review": "reviews/README.md",
+  "evidence": [
+    "evidence/revision.json",
+    "reviews/P05-final.md"
+  ],
+  "finding": "与系统库比对 486 个时区文件、44,840 个边界时差值；可报告两版文件的转场增删与改变。"
+}

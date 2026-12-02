@@ -1,0 +1,75 @@
+Package: bzip2
+Version: 1.0.8-6
+Architecture: amd64
+Depends: libbz2-1.0 (= 1.0.8-6), libc6 (>= 2.34)
+Multi-Arch: foreign
+Filename: pool/main/b/bzip2/bzip2_1.0.8-6_amd64.deb
+SHA256: 6b5fbe71f0fc41e85919bc4b3c514e6c47577c5005dbf1f5af6e4a49cc221aab
+
+Package: gcc-14-base
+Source: gcc-14
+Version: 14.2.0-19
+Architecture: amd64
+Breaks: gnat (<< 7)
+Multi-Arch: same
+Filename: pool/main/g/gcc-14/gcc-14-base_14.2.0-19_amd64.deb
+SHA256: 5b6825de4263824b78c4c51f6476414f3b4e89c2ab63e81dc8b9b5501e867cf6
+
+Package: libbz2-1.0
+Source: bzip2
+Version: 1.0.8-6
+Architecture: amd64
+Depends: libc6 (>= 2.4)
+Multi-Arch: same
+Filename: pool/main/b/bzip2/libbz2-1.0_1.0.8-6_amd64.deb
+SHA256: cba4cda04244b5e481bb15524bc3c983a7d1b6f330013b9b381706a2fcb65310
+
+Package: libc6
+Source: glibc
+Version: 2.41-12+deb13u5
+Architecture: amd64
+Depends: libgcc-s1
+Breaks: base-files (<< 13.3~), chrony (<< 4.2-3~), dhcpcd (<< 1:10.1.0-7~), fakechroot (<< 2.19-3.5), firefox (<< 91~), firefox-esr (<< 91~), gnumach-image-1.8-486 (<< 2:1.8+git20210923~), gnumach-image-1.8-486-dbg (<< 2:1.8+git20210923~), gnumach-image-1.8-xen-486 (<< 2:1.8+git20210923~), gnumach-image-1.8-xen-486-dbg (<< 2:1.8+git20210923~), hurd (<< 1:0.9.git20220301-2), libamdhip64-5 (<< 5.7.1-5+b1), libhiprtc-builtins5 (<< 5.7.1-5+b1), librccl1 (<< 5.4.3-3+b1), libswupdate0.1 (<< 2024.12.1+dfsg-1+b3), locales (<< 2.41), locales-all (<< 2.41), lua-swupdate (<< 2024.12.1+dfsg-1+b3), nscd (<< 2.41), pd-scaf (<< 1:0.14.1+darcs20180201-6+b4), postgresql-15-pllua (<< 1:2.0.12-4), postgresql-17-pllua (<< 1:2.0.12-3+b2), python3-iptables (<< 1.0.0-2), python3-mrgingham (<< 1.25-1), python3-onnxruntime (<< 1.20.1+dfsg-2~), sysvinit (<< 3.09-2~), sysvinit-core (<< 3.09-2~), tinydns (<< 1:1.05-14), uwsgi-plugin-pypy3 (<< 0.0.2+b1), valgrind (<< 1:3.19.0-1~)
+Multi-Arch: same
+Filename: pool/main/g/glibc/libc6_2.41-12+deb13u5_amd64.deb
+SHA256: b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf
+
+Package: libgcc-s1
+Source: gcc-14
+Version: 14.2.0-19
+Architecture: amd64
+Provides: libgcc1 (= 1:14.2.0-19)
+Depends: gcc-14-base (= 14.2.0-19), libc6 (>= 2.35)
+Multi-Arch: same
+Filename: pool/main/g/gcc-14/libgcc-s1_14.2.0-19_amd64.deb
+SHA256: 3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150
+
+Package: liblzma-dev
+Source: xz-utils
+Version: 5.8.1-1+deb13u2
+Architecture: amd64
+Depends: liblzma5 (= 5.8.1-1+deb13u2)
+Multi-Arch: same
+Filename: pool/main/x/xz-utils/liblzma-dev_5.8.1-1+deb13u2_amd64.deb
+SHA256: 7b5104b0418b2e958447f74c135841aefda555293ac7f7494cfc7a16b7180816
+
+Package: liblzma5
+Source: xz-utils
+Version: 5.8.1-1+deb13u2
+Architecture: amd64
+Depends: libc6 (>= 2.34)
+Breaks: liblzma2 (<< 5.1.1alpha+20110809-3~)
+Multi-Arch: same
+Filename: pool/main/x/xz-utils/liblzma5_5.8.1-1+deb13u2_amd64.deb
+SHA256: b38acab30f295bf1066a6632e31cbd0a1980f2924b38040cda131d5dea5384ec
+
+Package: xz-utils
+Version: 5.8.1-1+deb13u2
+Architecture: amd64
+Provides: lzma
+Depends: libc6 (>= 2.34), liblzma5 (>= 5.6.2)
+Conflicts: lzma (<< 9.22-1), xz-lzma
+Breaks: lzip (<< 1.8~rc2), manpages-de (<< 4.17.0-2~bpo11+1), manpages-fr (<< 4.17.0-2~bpo11+1), pristine-tar (<< 1.50+nmu1)
+Multi-Arch: foreign
+Filename: pool/main/x/xz-utils/xz-utils_5.8.1-1+deb13u2_amd64.deb
+SHA256: 66b060ef2f09722c947ba019da5e9a63f6bac9d7bf90b32339a72c0390acc53f

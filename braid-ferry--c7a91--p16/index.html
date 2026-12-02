@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f0e6">
+<title>Braid Ferry · Crossing room</title>
+<link href="./style.css" rel="stylesheet">
+</head>
+<body>
+<header class="mast"><div class="mast-inner">
+<div class="brand"><svg viewBox="0 0 44 40" width="40" height="36" aria-hidden="true"><g fill="none" stroke-width="3.2" stroke-linecap="round"><path stroke="#12615a" d="M3 8C19 8 24 32 41 32M3 31C18 31 25 9 41 9"/><path stroke="#c57242" d="M3 19C16 19 20 8 23 11S31 23 41 21"/></g></svg>Braid Ferry</div>
+<nav><button id="routes"><span aria-hidden="true">⚑</span> Route book</button><button id="manual"><span aria-hidden="true">?</span> Field guide</button></nav>
+</div></header>
+<main>
+<section class="opening"><div><div class="kicker"><span class="signal"></span><span id="passage"></span></div><h1 id="title"></h1><p id="blurb"></p></div><div class="progress" id="progress"></div></section>
+<div class="layout">
+<section class="workspace" aria-label="Playable braid">
+<div class="loom"><div class="loom-head"><h2><i class="lamp"></i>Live braid</h2><span>READ LEFT TO RIGHT <b>⟶</b></span></div><div id="drawing"></div><div class="word-line"><span>WORD</span><div id="word"></div></div></div>
+<section class="controls"><div class="section-line"><h2>Rewrite window</h2><span id="selected-label" class="micro"></span></div>
+<p id="instruction"></p><div id="actions"></div><div class="utilities"><button id="undo">↶ &nbsp;Undo</button><button id="hint">◇ &nbsp;Hint</button><button id="reset">↻ &nbsp;Restart</button></div></section>
+</section>
+<aside>
+<section class="target"><div class="ticket-top"><div class="kicker">DESTINATION</div><div class="stamp" aria-hidden="true"><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="none" stroke="currentColor" stroke-dasharray="2 3"/><circle cx="35" cy="35" r="25" fill="none" stroke="currentColor"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M20 44q4-4 8 0t8 0t8 0t8 0 M23 48q4-3 8 0t8 0t8 0 M30 40l3-16h5l3 16z M32 23h7v-4h-7z M31 19l4.5-3 5 3 M27 20h-4m19 0h5"/></svg></div></div><h2>Target braid</h2><div id="target-chart"></div><div class="target-word" id="target-word"></div><div class="ticket-rule"></div><div class="stats"><div><span>Moves used</span><strong id="used"></strong></div><div><span>Shortest route</span><strong id="par"></strong></div></div></section>
+<section class="ledger"><div class="section-line"><h2>Voyage log</h2><span class="micro" id="log-count"></span></div><div id="log"></div><div id="log-actions"></div></section>
+</aside></div>
+<p id="notice" role="status" aria-live="polite"></p>
+<footer><span>Braid Ferry</span><button id="import">Verify a certificate <b>↗</b></button></footer>
+</main>
+<dialog id="dialog"><div class="dialog-head"><span class="kicker" id="dialog-kicker"></span><button id="close" aria-label="Close dialog">×</button></div><div id="dialog-body"></div></dialog>
+<script type="module" src="./src/app.mjs"></script>
+</body></html>

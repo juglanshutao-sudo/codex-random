@@ -1,0 +1,45 @@
+{
+  "project_id": "20261201-heliograph-4e0021-P03",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P03",
+  "title": "Edge Echo",
+  "category": "F",
+  "owner": "/root/window",
+  "purpose": "For signal analysts deciding how much of a short forward-backward filtered recording can be trusted.",
+  "main_user_action": "Crop known histories to identical short recordings, choose a boundary treatment and inspect error as a function of distance from each end.",
+  "core_mechanism": "Compare forward-backward Butterworth initial states from Gustafsson's method versus odd, even and constant reflection against the same interior of a much longer reference; hold samples fixed while varying unseen continuation.",
+  "inputs_outputs": "Filter cutoff, finite record lengths and controlled continuation families → boundary-error curves, trusted margins and indistinguishable-history counterexamples.",
+  "project_path": "edge-echo--4e0021--p03",
+  "name": "Edge Echo",
+  "version": "V3",
+  "status": "completed",
+  "keywords": [
+    "Butterworth",
+    "forward-backward filtering",
+    "boundary error",
+    "Gustafsson",
+    "cropped signals"
+  ],
+  "run": "python edge_echo.py twins",
+  "demo": "evidence/twins.png",
+  "evidence": [
+    "PROTOCOL.md",
+    "evidence/v0.json",
+    "evidence/twins.png",
+    "evidence/study/cases.csv",
+    "evidence/study/samples.csv.gz",
+    "evidence/study/twins.csv.gz",
+    "evidence/study/decisions.json",
+    "test_edge_echo.py",
+    "evidence/padding.csv"
+  ],
+  "review": "reviews/final.md",
+  "validated_revision": "59e329711ea4f9d3cc8997f4741dccbe949bcf91",
+  "independent_reviews": [
+    "reviews/final.md",
+    "reviews/literature.md",
+    "reviews/method.md",
+    "reviews/replication-retest.md",
+    "reviews/replication.md"
+  ]
+}

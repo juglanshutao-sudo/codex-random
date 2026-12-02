@@ -1,0 +1,11 @@
+# Jury Carousel functional review
+
+Independent reviewer `/root/visual_review` tested the supplied frozen export of `974b65ccf6c8fa0cb21f66c2400716c6a72a5076`. The accompanying blind screenshot review was written before source inspection. I ran `PYTHONDONTWRITEBYTECODE=1 python verify.py` in the frozen project, followed by a separate Chromium review script at `visual/review_probe.py` from the review workspace.
+
+The verification exited 0. The engine agreed with the project's independent enumerator for 774 forecast/commit comparisons spanning 648 complete histories across three programmes. All three winning witnesses passed, and eight invalid or impossible replays were rejected. Six browser campaigns across desktop and phone matched their stored ballots with zero page errors. Through the normal UI the test previewed and undid a trade, compared five explanations before and after commit, reloaded a partial season, inspected the 15-vote archive, opened a losing replay and rejected a replay over the exchange budget.
+
+My separate 390 × 844 browser test loaded two Second Company histories through Replay desk. Both ended with Etta, Cleo, Dario, Basil and Ada in identical order. The final vote was 2 yes for JC1.2.001 and 4 yes for JC1.2.010. Spending the exchange at a different time can genuinely change the outcome with identical final neighbours. The mandate sequence, budget and juror memory constrain a decision the player controls.
+
+The initial phone ballot button began at y=1007.83. Inspecting alternate jurors and committing the ballot requires moving between parts of the page. On Opening Night an uncommitted preview changed the action to “spend 1”, left the replay code at JC1.1.-, and disappeared on switching programmes and returning. Transient previews match the documented rule. Players comparing programmes cannot carry an uncommitted plan across the switch. The small vote labels and anonymous forecast chips noted in the blind review also affect reading effort.
+
+Verdict: the full seating, preview, vote, archive and replay loop worked on both tested viewport sizes. The carry mechanic changed a real result. These tests validate controls and deterministic outcomes. They did not measure whether first-time players independently discover the strategy or read the smallest labels comfortably.

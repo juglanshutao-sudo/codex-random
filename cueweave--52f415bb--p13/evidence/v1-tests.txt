@@ -1,0 +1,12 @@
+test_last_possible_request_keeps_pickup (test_cueweave.ExitTests.test_last_possible_request_keeps_pickup) ... ok
+test_exact_pickup_start_can_be_cancelled (test_cueweave.RehearsalTests.test_exact_pickup_start_can_be_cancelled) ... ok
+test_half_open_end_keeps_partial_pickup (test_cueweave.RehearsalTests.test_half_open_end_keeps_partial_pickup) ... ok
+test_locked_pickup_defers_then_restarts_local_clock (test_cueweave.RehearsalTests.test_locked_pickup_defers_then_restarts_local_clock) ... ok
+test_same_beat_last_request_precedes_unlocked_transition (test_cueweave.RehearsalTests.test_same_beat_last_request_precedes_unlocked_transition) ... ok
+test_saved_bundle_reopens_and_bad_input_does_not_publish (test_cueweave.RehearsalTests.test_saved_bundle_reopens_and_bad_input_does_not_publish) ... ok
+test_sound_and_silence_align_to_note_sheet (test_cueweave.RehearsalTests.test_sound_and_silence_align_to_note_sheet) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.090s
+
+OK

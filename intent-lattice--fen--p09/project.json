@@ -9,10 +9,39 @@
   "purpose": "形式概念分析学习者",
   "core_mechanism": "NextClosure 字典序闭包枚举与对象属性双重导出，导出覆盖边",
   "inputs_outputs": "布尔形式背景 → 概念格、覆盖关系与蕴含见证",
-  "status": "独立审查中",
-  "version": "V1",
-  "reviewed_candidate": "4c29100",
+  "status": "已完成",
+  "version": "V3",
+  "reviewed_candidate": "9d9c8c445398e23cc9b6133b9400859368974fc4",
   "run": "python3 lattice.py verify samples/divisibility.csv",
-  "demo": "evidence/lattice.json",
-  "exploratory": false
+  "demo": "evidence/basis.json",
+  "exploratory": false,
+  "review": "../_lab/batches/20261201-fen-781d/reviews/P09-final.md",
+  "verification": {
+    "independent_reviewers": [
+      "/root/p13"
+    ],
+    "commands": [
+      [
+        "python3",
+        "-m",
+        "unittest",
+        "-v"
+      ]
+    ],
+    "sha256": {
+      "STAGES.md": "1eeeddb326473cf4161e2b67a23d558ee0c9460800a0ffcdbb160d2a858c42fc",
+      "evidence/basis.json": "1ebcefc2e803029fc1e6035d3e273e8988dc2cb2cced20504f0113469453eed7",
+      "evidence/counterexamples.json": "cb766916f29a53b1ed97f4e8529f8fb001f3d70b227e24769a41b189f584cede",
+      "evidence/lattice.json": "3d4a3f22fff84999e897aa7cff20f88cd33534697f01efc33279512a7a499e48",
+      "evidence/v0.txt": "96f0370038f09a0c25c2509ea5f5399cf3d0fe85d24486b2c283148ff91d882c",
+      "evidence/v1-sha256.txt": "1b6fc71077542534d90cbe832ebc58e97e63a42c5590b1e3afdedf5ec3702cff",
+      "evidence/verify.json": "84d59526aa5024a0f8769c3abe3ac09c01889625e751261f817b05133fae1573",
+      "lattice.py": "c50df2c4876050a17fca63de5e76f2ef4419a8008a98efeaaf870fc64623d79a",
+      "oracle.py": "cc7d2aca8f923257375f019e0f4803b34ce590a8f17bae961f43ed807f21d8d0",
+      "samples/divisibility.csv": "2a925ac055d16beddd98d52ea1dd75e195e233430687a2349d5649d59a9a1467",
+      "test_basis.py": "df58a1e27e6465483ac1bd2a4ad77880568e81502f0e90dfe8a3ba842f0a9262",
+      "test_lattice.py": "9adf5c0dd4966c279a75c5e4488368fdf3875d81cbd6dca71434a8cf06876b1e"
+    }
+  },
+  "integrated_code": "e7df920af3f9c57a88b87d2d8b68592818f49e4a"
 }

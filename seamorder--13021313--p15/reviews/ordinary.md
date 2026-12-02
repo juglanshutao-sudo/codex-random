@@ -1,0 +1,5 @@
+# Independent workflow and print review
+
+Reviewer /root, V1 source efc5fc73032537e67e890413fd44354f1e79cee7 in a fresh archive. Five suites passed. Built a new 64×64 boundary partitioned into 64 full-height unit-width strips. Running seamorder.py plan then replay verified 63 joins and 64 pieces. Checked published flag and blocked witnesses and opened the raster rendering of the actual flag sheet. The four numbered cards, red full seams and patch orientations were legible in that example.
+
+At the declared maximum of 64 pieces, the planner still generated a mathematically valid certificate, but the single sheet grew to 190×936.52 mm. Inkscape exported one PDF page measuring 538.583×2654.7 points. Its text layer contained JOIN 63; rendering the whole object on an ordinary sheet reduces the card text severely and the 64 adjacent narrow patches leave no space for long IDs. Request readable pagination, unique step references and a real A4/Letter print check including the first and last cards. Producer /root/p15 received the finding. Physical seams and machine allowances were outside the stated model.

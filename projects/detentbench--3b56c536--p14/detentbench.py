@@ -152,6 +152,57 @@ def analyze(events, period, phase, resolution, write_sample=None):
     }
 
 
+def interrupt_run(events, windows):
+    """One shared pending latch; apply boundary-time changes before servicing it."""
+    index = 1
+    level = events[0].level
+    observed = reference = coalesced = service_count = 0
+    witnesses = []
+
+    def consume(limit, masked):
+        nonlocal index, observed, reference, coalesced, service_count, level
+        changes = 0
+        previous = level
+        while index < len(events) and events[index].us <= limit:
+            after = events[index].level
+            advance, _ = transition(level, after)
+            reference += advance
+            if after != level:
+                changes += 1
+                if not masked:
+                    observed += advance
+                    service_count += 1
+            level = after
+            index += 1
+        if masked and changes:
+            advance, _ = transition(previous, level)
+            observed += advance
+            service_count += 1
+            coalesced += changes - 1
+        return changes
+
+    for start, end in windows:
+        consume(start - 1, False)
+        old = level
+        changes = consume(end, True)
+        witnesses.append(dict(start_us=start, resume_us=end, changes=changes,
+                              service_reads=int(changes > 0), before_ab=f"{old:02b}",
+                              at_resume_ab=f"{level:02b}", observed_edges=observed,
+                              reference_edges=reference))
+    consume(events[-1].us, False)
+    return dict(observed_edges=observed, reference_edges=reference, truth_edges=events[-1].truth,
+                coalesced_changes=coalesced, service_reads=service_count, windows=witnesses)
+
+
+def blackout(value):
+    if not re.fullmatch(r"[0-9]+:[0-9]+", value):
+        raise argparse.ArgumentTypeError("expected START:RESUME in integer microseconds")
+    start, end = map(int, value.split(":"))
+    if start >= end:
+        raise argparse.ArgumentTypeError("resume must follow start")
+    return start, end
+
+
 def int_list(value):
     if not re.fullmatch(r"[+-]?[0-9]+(?:,[+-]?[0-9]+)*", value):
         raise argparse.ArgumentTypeError("expected comma-separated integers, e.g. +3,-1")
@@ -168,6 +219,8 @@ def arguments(argv):
                         help="poll offset, 0 <= phase < every period (default 0)")
     shared.add_argument("--resolution", type=int, choices=(2, 4), default=4,
                         help="edges per mechanical detent (default 4)")
+    shared.add_argument("--blackout", type=blackout, action="append", default=[], metavar="START:RESUME",
+                        help="compare a single pending change interrupt during a masked interval (repeatable, µs)")
     shared.add_argument("--samples-out", type=Path, metavar="CSV", help="write every polled trajectory row")
     shared.add_argument("--json", action="store_true", help="print machine-readable report with first interval witnesses")
     synth = modes.add_parser("synth", parents=[shared], help="generate movement with known ground truth")
@@ -183,6 +236,9 @@ def arguments(argv):
         parser.error("each period must be positive and greater than the nonnegative phase-us")
     if len(args.periods) != len(set(args.periods)):
         parser.error("duplicate polling periods")
+    args.blackout.sort()
+    if any(second[0] <= first[1] for first, second in zip(args.blackout, args.blackout[1:])):
+        parser.error("blackout intervals must be disjoint, with distinct service boundaries")
     return args
 
 
@@ -250,10 +306,19 @@ def main(argv=None):
                 write_capture(events, output)
             for period in args.periods:
                 report["runs"].append(analyze(events, period, args.phase_us, args.resolution, samples_callback))
+        if args.blackout:
+            report["interrupt"] = interrupt_run(events, args.blackout)
         if args.json:
             print(json.dumps(report, indent=2))
         else:
             report_text(report)
+            if args.blackout:
+                irq = report["interrupt"]
+                print(f"Single-latch interrupt: {irq['observed_edges']} observed edges, "
+                      f"{irq['reference_edges']} reference; {irq['coalesced_changes']} coalesced changes.")
+                for window in irq["windows"]:
+                    print(f"    {window['start_us']}..{window['resume_us']} us: {window['changes']} changes, "
+                          f"{window['service_reads']} service reads; {window['before_ab']} -> {window['at_resume_ab']}.")
     except (ValueError, csv.Error, OSError) as error:
         print(f"detentbench: {error}", file=sys.stderr)
         return 2

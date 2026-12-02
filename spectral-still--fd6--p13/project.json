@@ -1,0 +1,23 @@
+{
+  "project_id": "20261201-fd6c785e3e-P13",
+  "batch_id": "20261201-fd6c785e3e",
+  "title": "Spectral Still",
+  "category": "D",
+  "core_mechanism": "Render authored hold and glide paths through the magnitude and instantaneous frequency of overlapping source spectra.",
+  "keywords": [
+    "phase vocoder",
+    "spectral freeze",
+    "sound composition",
+    "PCM WAV",
+    "gesture score"
+  ],
+  "version": "1.2.0",
+  "run": "python spectral_still.py --help",
+  "demo": "examples/thaw-marked.wav",
+  "status": "独立复验通过",
+  "owner": "/root/p13",
+  "review": "REVIEW.md",
+  "verified_revision": "22e86f3dd1d0d13aa98cd6ab3fbc378407486333",
+  "development_stage": "V3",
+  "name": "spectral-still"
+}

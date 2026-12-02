@@ -10,6 +10,7 @@ from datetime import date
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "tests"))
 from oracle import raw_trials
+from decision import test_decisions, test_id_encoding
 from allocation import Limits, Row, solve
 from batch_balance import parse_money
 
@@ -137,12 +138,14 @@ def main():
     with tempfile.TemporaryDirectory() as directory:
         test_workflow(Path(directory))
         test_input(Path(directory))
+        test_decisions(Path(directory))
+        test_id_encoding(Path(directory))
     test_card_examples()
     trials = raw_trials()
     assert trials == json.loads((ROOT / "evidence/oracle-trials.json").read_text())
     raw = subprocess.check_output([sys.executable, "-B", str(ROOT / "evidence/v0_probe.py")])
     assert raw == (ROOT / "evidence/v0.json").read_bytes()
-    print("Verified deterministic exports, locks, both budgets, input diagnostics, card cases, V0 and 224 independent optimum/witness trials.")
+    print("Verified deterministic exports, locks, both budgets, input diagnostics, card cases, V0 and 224 independent optimum/witness trials, CSV identity, source-checked decision export and lock replay.")
 
 
 if __name__ == "__main__":

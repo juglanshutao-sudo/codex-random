@@ -1,0 +1,17 @@
+F....
+======================================================================
+FAIL: test_editor_strips_empty_trailing_reason (test_workshop.ProofTest.test_editor_strips_empty_trailing_reason)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_workshop.py", line 64, in test_editor_strips_empty_trailing_reason
+    self.assertIn('No changes',self.press('collate',self.book,self.sheet))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_workshop.py", line 21, in press
+    self.assertEqual(r.returncode==0,ok,r.stderr)
+AssertionError: False != True : refrain: each proof row needs 5 tab-separated fields (including the final reason)
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.951s
+
+FAILED (failures=1)

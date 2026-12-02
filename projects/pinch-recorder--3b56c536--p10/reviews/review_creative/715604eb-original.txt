@@ -1,0 +1,11 @@
+pinch.py examples/graphite-pulse.wav --out /tmp/tmpnqb8jb78/proof exit 0 fixed     1410.3 µm radial travel  |  27 below-target cells  |  0.0 µm over budget
+adaptive  1262.6 µm radial travel  |  0 below-target cells  |  0.0 µm over budget 
+independent graphite-pulse.wav 1301 max absolute land disagreement 4.121147867408581e-13 minimum fixed -14.91937255859375 (15, 16, 62, 305.0, 310.0)
+layouts [('fixed', 27, 15, 1410.255, 0), ('adaptive', 0, 0, 1262.555361328125, 0)]
+pinch.py /tmp/tmpnqb8jb78/awkward.wav --out /tmp/tmpnqb8jb78/proof --rpm 101/3 --sectors 11 --pmax 68 --band 100 exit 0 fixed     260.0 µm radial travel  |  12 below-target cells  |  160.0 µm over budget
+adaptive  238.9 µm radial travel  |  12 below-target cells  |  138.9 µm over budget 
+independent awkward.wav 28 max absolute land disagreement 0.0 minimum fixed -59.72918701171875 (2, 3, 5, 130.9090909090909, 163.63636363636363)
+layouts [('fixed', 12, 12, 259.96521739130435, 159.96521739130435), ('adaptive', 12, 12, 238.88695652173914, 138.88695652173914)]
+pinch.py examples/graphite-pulse.wav --out /tmp/tmpnqb8jb78/proof --rpm 201 exit 2  pinch: RPM must be 1–200 and sectors 4–720
+pinch.py examples/graphite-pulse.wav --out /tmp/tmpnqb8jb78/proof exit 2  pinch: output report.json must be a regular file
+output after rejected write: pre-existing proof preserved? True CSV preserved? True

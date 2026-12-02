@@ -1,0 +1,16 @@
+boundary/CLI checks passed (capture, shadowing, exact/zero fuel, growth guard, replay and rejection)
+exhaustive named trees of size 1: 2
+exhaustive named trees of size 2: 4
+exhaustive named trees of size 3: 12
+exhaustive named trees of size 4: 40
+exhaustive named trees of size 5: 144
+exhaustive named trees of size 6: 544
+exhaustive named trees of size 7: 2128
+exhaustive named trees of size 8: 8544
+additional generated terms: 360 (seed 130060, 9–35 nodes)
+editable fixtures: 8
+differential counts: {"frames": 41839, "normal_form": 23560, "reduce": 18267, "runs": 23572, "step_limit": 12}
+all checks passed
+P13-S1 passed: conflicting top-level, nested and identical duplicate fields rejected
+P13-S2 passed: initial, intermediate, final and zero-budget current frame distinguished from full trace
+explanation checks passed: contextual names, copied open operand, index decrement, two depths, shadowed binder, pending and normal frames

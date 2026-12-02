@@ -1,0 +1,85 @@
+{
+  "pip_version": "26.2.2",
+  "files_sha256": {
+    "MarkupSafe-3.0.1-cp312-cp312-win_amd64.whl": "a10860e00ded1dd0a65b83e717af28845bb7bd16d8ace40fe5531491de76b79f",
+    "MarkupSafe-3.0.2-cp312-cp312-macosx_11_0_arm64.whl": "846ade7b71e3536c4e56b386c2a47adf5741d2d8b94ec9dc3e92e5e1ee1e2225",
+    "MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "e17c96c14e19278594aa4841ec148115f9c7615a47382ecb6b82bd8fea3ab0c8",
+    "packaging-24.1-py3-none-any.whl": "5b8f2217dbdbd2f7f384c41c628544e6d52f2d0f53c6d0c3ea61aa5d1d7ff124",
+    "packaging-24.2-py3-none-any.whl": "09abb1bccd265c01f4a3aa3f7a7db064b36514d2cba19a2f694fe6150451a759"
+  },
+  "matched": 12,
+  "cases": [
+    {
+      "target": "linux-x64",
+      "requirement": "MarkupSafe>=3",
+      "wheel_tags": "MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "pip": "MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+    },
+    {
+      "target": "linux-x64",
+      "requirement": "MarkupSafe==3.0.2",
+      "wheel_tags": "MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "pip": "MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+    },
+    {
+      "target": "linux-x64",
+      "requirement": "packaging==24.*",
+      "wheel_tags": "packaging-24.2-py3-none-any.whl",
+      "pip": "packaging-24.2-py3-none-any.whl"
+    },
+    {
+      "target": "windows-x64",
+      "requirement": "MarkupSafe>=3",
+      "wheel_tags": "MarkupSafe-3.0.1-cp312-cp312-win_amd64.whl",
+      "pip": "MarkupSafe-3.0.1-cp312-cp312-win_amd64.whl"
+    },
+    {
+      "target": "windows-x64",
+      "requirement": "MarkupSafe==3.0.2",
+      "wheel_tags": null,
+      "pip": null
+    },
+    {
+      "target": "windows-x64",
+      "requirement": "packaging==24.*",
+      "wheel_tags": "packaging-24.2-py3-none-any.whl",
+      "pip": "packaging-24.2-py3-none-any.whl"
+    },
+    {
+      "target": "mac-arm64",
+      "requirement": "MarkupSafe>=3",
+      "wheel_tags": "MarkupSafe-3.0.2-cp312-cp312-macosx_11_0_arm64.whl",
+      "pip": "MarkupSafe-3.0.2-cp312-cp312-macosx_11_0_arm64.whl"
+    },
+    {
+      "target": "mac-arm64",
+      "requirement": "MarkupSafe==3.0.2",
+      "wheel_tags": "MarkupSafe-3.0.2-cp312-cp312-macosx_11_0_arm64.whl",
+      "pip": "MarkupSafe-3.0.2-cp312-cp312-macosx_11_0_arm64.whl"
+    },
+    {
+      "target": "mac-arm64",
+      "requirement": "packaging==24.*",
+      "wheel_tags": "packaging-24.2-py3-none-any.whl",
+      "pip": "packaging-24.2-py3-none-any.whl"
+    },
+    {
+      "target": "linux-arm64",
+      "requirement": "MarkupSafe>=3",
+      "wheel_tags": null,
+      "pip": null
+    },
+    {
+      "target": "linux-arm64",
+      "requirement": "MarkupSafe==3.0.2",
+      "wheel_tags": null,
+      "pip": null
+    },
+    {
+      "target": "linux-arm64",
+      "requirement": "packaging==24.*",
+      "wheel_tags": "packaging-24.2-py3-none-any.whl",
+      "pip": "packaging-24.2-py3-none-any.whl"
+    }
+  ]
+}

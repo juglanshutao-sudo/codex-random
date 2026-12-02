@@ -1,0 +1,98 @@
+P01  $ python3 -B -m unittest discover -s . -q
+----------------------------------------------------------------------
+Ran 10 tests in 0.046s
+
+OK
+
+P02  $ python3 -B -m unittest discover -s . -q
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK
+
+P03  $ python3 -B -m unittest discover -s . -q
+----------------------------------------------------------------------
+Ran 4 tests in 0.102s
+
+OK
+
+P04  $ python3 -B -m unittest discover -s . -q
+----------------------------------------------------------------------
+Ran 8 tests in 0.123s
+
+OK
+
+P05  $ python3 -B -m unittest discover -s tests -q
+----------------------------------------------------------------------
+Ran 13 tests in 1.886s
+
+OK
+
+P06  $ python3 -B -m unittest discover -s tests -q
+----------------------------------------------------------------------
+Ran 12 tests in 1.022s
+
+OK
+
+P07  $ python3 -B -m unittest discover -s tests -q
+----------------------------------------------------------------------
+Ran 8 tests in 2.090s
+
+OK
+
+P08  $ python3 -B -m unittest discover -s . -q
+----------------------------------------------------------------------
+Ran 15 tests in 1.044s
+
+OK
+
+P09  $ node tests.mjs
+36 seeded routes solvable; 4 address pairs; deterministic restores; wind costs; load/delivery/camp guards; deadline equality, late, exhaustion and terminal rejection; invalid imports; MOSS-17 = 379.
+Seed ranking: 379 vs 374 then 380; duplicate actions deduplicated, invalid and cross-seed records ignored.
+
+P10  $ node --test test-engine.mjs
+✔ test-engine.mjs (215.713827ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 225.083061
+
+P11  $ python3 -B -m unittest discover -s . -q
+----------------------------------------------------------------------
+Ran 6 tests in 6.235s
+
+OK
+
+P12  $ python3 -B -m unittest discover -s . -q
+----------------------------------------------------------------------
+Ran 11 tests in 2.044s
+
+OK
+
+P13  $ python3 -B -m unittest discover -s . -q
+----------------------------------------------------------------------
+Ran 12 tests in 0.207s
+
+OK
+
+P14  $ python3 -B -m unittest discover -s . -q
+----------------------------------------------------------------------
+Ran 15 tests in 1.178s
+
+OK
+
+P15  $ python3 -B -m unittest discover -s . -q
+----------------------------------------------------------------------
+Ran 10 tests in 0.608s
+
+OK
+
+P16  $ python3 -B -m unittest discover -s . -q
+----------------------------------------------------------------------
+Ran 7 tests in 1.955s
+
+OK

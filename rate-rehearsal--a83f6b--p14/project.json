@@ -11,15 +11,26 @@
   "path": "rate-rehearsal--a83f6b--p14",
   "owner": "/root/p14",
   "exploratory": false,
-  "status": "V1 独立审查中",
-  "acceptance": "pending",
+  "status": "已交付",
+  "acceptance": "passed",
   "registration_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
   "claim_event": "90f83c90-3ed8-442f-974c-240cbb177540",
   "versions": {
-    "v1": "c0706b111cada7f228c0c148f7efa8dde4cace66"
+    "v1": "c0706b111cada7f228c0c148f7efa8dde4cace66",
+    "final": "189c2a349ab558105cf956681fbf9bb2d235f15b"
   },
-  "version": "c0706b111cada7f228c0c148f7efa8dde4cace66",
-  "demo": "evidence/framer.txt",
+  "version": "189c2a349ab558105cf956681fbf9bb2d235f15b",
+  "demo": "evidence/batching.txt",
   "source": "README.md",
-  "run": "python3 -B rate.py analyze examples/framer.json --trace"
+  "run": "python -B rate.py optimize examples/batching.json --trace",
+  "review": "docs/reviews/README.md",
+  "reviews": [
+    {
+      "reviewer": "/root/systems",
+      "role": "systems",
+      "revision": "189c2a349ab558105cf956681fbf9bb2d235f15b",
+      "verdict": "pass",
+      "report": "docs/reviews/P14-systems-final.md"
+    }
+  ]
 }

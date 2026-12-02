@@ -1,0 +1,92 @@
+{
+  "schema": "star-section-ledger/column/1",
+  "source_sha256": "412debee7d8518afb52140682a2a05633c938b2cf2012e530914c1dfe22d0220",
+  "block": "surveys",
+  "tag": {
+    "value": "_atom_site_note",
+    "form": "bare",
+    "missing": null,
+    "start": [
+      5,
+      18
+    ],
+    "end": [
+      5,
+      33
+    ],
+    "bytes": [
+      111,
+      126
+    ]
+  },
+  "entries": [
+    {
+      "row": 1,
+      "partial_row": false,
+      "cell": {
+        "value": "data_apparent",
+        "form": "double",
+        "missing": null,
+        "start": [
+          6,
+          4
+        ],
+        "end": [
+          6,
+          19
+        ],
+        "bytes": [
+          151,
+          166
+        ]
+      },
+      "source_text": "\"data_apparent\""
+    },
+    {
+      "row": 2,
+      "partial_row": false,
+      "cell": {
+        "value": "two lines including # text\n  keep this indent",
+        "form": "text",
+        "missing": null,
+        "start": [
+          7,
+          1
+        ],
+        "end": [
+          9,
+          2
+        ],
+        "bytes": [
+          174,
+          222
+        ]
+      },
+      "source_text": ";two lines including # text\n  keep this indent\n;"
+    },
+    {
+      "row": 3,
+      "partial_row": false,
+      "cell": {
+        "value": ".",
+        "form": "single",
+        "missing": null,
+        "start": [
+          10,
+          9
+        ],
+        "end": [
+          10,
+          12
+        ],
+        "bytes": [
+          233,
+          236
+        ]
+      },
+      "source_text": "'.'"
+    }
+  ],
+  "valid": true,
+  "diagnostics": []
+}

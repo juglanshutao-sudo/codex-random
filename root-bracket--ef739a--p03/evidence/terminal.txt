@@ -1,0 +1,40 @@
+simple.json
+Endpoint: rank_paired; distinct real roots = 3
+Closest starting roots: 1/128 apart
+Path: certified_order
+  t = 1/2: 3 distinct real roots
+Endpoint comparisons (continuous_simple_branches):
+  root 255/256: predicted -5.9256079601266e-8, observed -5.9255624886712e-8, relative error <= 0.0000076737787245868
+  root 257/256: predicted 5.9954574196773e-8, observed 5.9954119482544e-8, relative error <= 0.0000075843700520886
+  root 3: predicted -6.9849459550703e-10, observed -6.9849459583230e-10, relative error <= 4.6566572843024E-10
+worst.json
+Endpoint: rank_paired; distinct real roots = 3
+Closest starting roots: 1/128 apart
+Path: certified_order
+  t = 1/2: 3 distinct real roots
+Endpoint comparisons (continuous_simple_branches):
+  root 255/256: predicted -0.11644139624479, observed -0.025879032913582, relative error <= 3.4994492890680
+  root 257/256: predicted 0.11793676281162, observed 0.027376460559568, relative error <= 3.3079624027732
+  root 3: predicted -0.0021057181293345, observed -0.0021077792084856, relative error <= 0.00097784395198594
+root-crossing.json
+Endpoint: rank_paired; distinct real roots = 2
+Closest starting roots: 1 apart
+Path: collision_on_path
+  collision t in [1/2, 1/2], discriminant order 2
+  t = 1/4: 2 distinct real roots
+  t = 3/4: 2 distinct real roots
+Endpoint comparisons (endpoint_order_only):
+  root 0: predicted 0, observed -1.0000000000000, relative error <= 1
+  root 1: predicted -2.0000000000000, observed -1.0000000000000, relative error <= 1
+complex-midpoint.json
+Endpoint: rank_paired; distinct real roots = 2
+Closest starting roots: 1 apart
+Path: collision_on_path
+  collision t in [1332869/46611179, 1293633/45239074], discriminant order 1
+  collision t in [43945441/45239074, 45278310/46611179], discriminant order 1
+  t = 1332869/93222358: 2 distinct real roots
+  t = 1/2: 0 distinct real roots
+  t = 91889489/93222358: 2 distinct real roots
+Endpoint comparisons (endpoint_order_only):
+  root 1: predicted 6.0000000000000, observed -3.0000000000000, relative error <= 3
+  root 2: predicted -12.000000000000, observed -3.0000000000000, relative error <= 3

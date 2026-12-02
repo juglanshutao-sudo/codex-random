@@ -1,0 +1,92 @@
+{
+  "format": "lattice-passport/2",
+  "rank": 2,
+  "index": 3,
+  "basis": [
+    [
+      3,
+      0
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "basis_coefficients": [
+    [
+      2,
+      1
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "results": [
+    {
+      "target": [
+        2,
+        -1
+      ],
+      "member": true,
+      "basis_coordinates": [
+        1,
+        -1
+      ],
+      "remainder": [
+        0,
+        0
+      ],
+      "coefficients": [
+        1,
+        1
+      ]
+    },
+    {
+      "target": [
+        1,
+        0
+      ],
+      "member": false,
+      "basis_coordinates": [
+        0,
+        0
+      ],
+      "remainder": [
+        1,
+        0
+      ],
+      "coefficients": [
+        0,
+        0
+      ],
+      "obstruction": {
+        "normal": [
+          1,
+          -1
+        ],
+        "modulus": 3,
+        "target_value": 1
+      }
+    },
+    {
+      "target": [
+        -2,
+        1
+      ],
+      "member": true,
+      "basis_coordinates": [
+        -1,
+        1
+      ],
+      "remainder": [
+        0,
+        0
+      ],
+      "coefficients": [
+        -1,
+        -1
+      ]
+    }
+  ]
+}

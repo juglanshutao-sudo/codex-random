@@ -1,0 +1,18 @@
+{
+  "slot": "P01",
+  "stage": "V1",
+  "commit": "bca22cd49d17c11ac9da0f1b8fe5354dbeb9eee3",
+  "tree": "95bbe99672d86b2d1fc66d5aab94d573cce5d5c3",
+  "executor": "/root",
+  "working_directory": "slewbound-quadrature--deda--p01",
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "-v"
+  ],
+  "exit_code": 0,
+  "output": "test_bad_inputs (test_slewbound.ExactBounds.test_bad_inputs) ... ok\ntest_budget (test_slewbound.ExactBounds.test_budget) ... ok\ntest_dense_global_constraints (test_slewbound.ExactBounds.test_dense_global_constraints) ... ok\ntest_hidden_plateau (test_slewbound.ExactBounds.test_hidden_plateau) ... ok\ntest_invalid_rational_parameter (test_slewbound.ExactBounds.test_invalid_rational_parameter) ... ok\ntest_signed_exact_clock (test_slewbound.ExactBounds.test_signed_exact_clock) ... ok\ntest_wrong_slew_can_escape_detection (test_slewbound.ExactBounds.test_wrong_slew_can_escape_detection) ... ok\ntest_zero_slew (test_slewbound.ExactBounds.test_zero_slew) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.775s\n\nOK\n",
+  "timestamp_utc": "2026-12-01T18:40:12.317473+00:00"
+}

@@ -57,3 +57,11 @@ Fisher 与等距的配对差为 −0.144，95% 区间为 [−0.198, −0.095]。
 - *Stabilization of parameter estimates from multiexponential decay through extension into higher dimensions* 的 Discussion 对照线性化方差、非线性模拟与病态反演。本项目复现其中一维方法层面的比较，改变采样日程，未重做其额外测量维度及实体验证。[论文全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC8986819/)
 
 本项目原创建模、代码、图表及合成示例采用 [MIT 许可证](LICENSE)。第三方论文和科学计算库各自保留其许可。批次 20261202-52f415bb，项目 P01，负责人为 `/root/p01`。
+
+### 数值边界和采样预算
+
+V2 对信息矩阵在相对特征值阈值 1e−12 下不可辨的设计给出明确诊断；实验在创建输出目录之前检查该条件。V3 单独比较 6、12、24 次观测的预算，使用固定参数和另一组种子，每个预算内三种设计共享 32 组噪声。Fisher 设计的平均最坏对数误差依次为 0.161、0.102、0.072，对数日程为 0.226、0.150、0.094。这是对预算的敏感性调查，主实验的双基线判据和结论仍由原先规定的 64 组数据决定。
+
+运行 `OPENBLAS_NUM_THREADS=1 python -B budget_sweep.py budget-results` 获取每次估计、配对标准误和实际时刻。[逐次记录](evidence/v3/trials.csv) · [按预算汇总](evidence/v3/summary.csv)
+
+[已有工作与假设](reviews/literature.md) · [方法与实现](reviews/method.md) · [复现与反例](reviews/reproduction.md)

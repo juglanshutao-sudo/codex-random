@@ -1,0 +1,70 @@
+{
+  "format": "reed-ferry/1",
+  "day": 0,
+  "actions": [
+    {
+      "type": "cross",
+      "ids": [
+        0
+      ]
+    },
+    {
+      "type": "cross",
+      "ids": [
+        2,
+        3
+      ]
+    },
+    {
+      "type": "cross",
+      "ids": [
+        1
+      ]
+    }
+  ],
+  "records": [
+    {
+      "tick": 0,
+      "from": "苇西",
+      "to": "柳东",
+      "phase": "初涨",
+      "water": 4,
+      "draft": 3,
+      "passengers": [
+        "阿禾"
+      ],
+      "action": "渡河"
+    },
+    {
+      "tick": 1,
+      "from": "柳东",
+      "to": "苇西",
+      "phase": "上潮",
+      "water": 6,
+      "draft": 5,
+      "passengers": [
+        "柳婶",
+        "小满"
+      ],
+      "action": "渡河"
+    },
+    {
+      "tick": 2,
+      "from": "苇西",
+      "to": "柳东",
+      "phase": "满潮",
+      "water": 8,
+      "draft": 5,
+      "passengers": [
+        "陶师傅"
+      ],
+      "action": "渡河"
+    }
+  ],
+  "result": {
+    "t": 3,
+    "bank": 1,
+    "mask": 15,
+    "status": "won"
+  }
+}

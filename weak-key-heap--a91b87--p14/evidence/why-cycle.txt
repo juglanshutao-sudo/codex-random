@@ -1,0 +1,6 @@
+GC 1 document_open | ClosedFile swept
+  ClosedFile <- strong Notes (owner unmarked)
+  ClosedFile: weak Editor -> ClosedFile cannot mark this object
+  ClosedFile: weak key of Cache[ClosedFile] cannot mark this object
+  Notes <- Cache[ClosedFile] (unmarked key ClosedFile)
+  unseeded dependency cycle: ClosedFile -> Notes -> ClosedFile

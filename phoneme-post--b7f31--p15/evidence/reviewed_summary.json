@@ -1,0 +1,28 @@
+{
+  "segment": {
+    "words": 300,
+    "edits": 817,
+    "reference_phones": 1890,
+    "per": 0.43227513227513226,
+    "word_accuracy": 0.06666666666666667,
+    "top_k_accuracy": 0.15666666666666668,
+    "unknown_words": 0,
+    "mean_returned_mass": 0.11663188361132919,
+    "confidence_halves": [
+      {
+        "n": 150,
+        "word_accuracy": 0.013333333333333334,
+        "mean_p1": 0.011898848029947479
+      },
+      {
+        "n": 150,
+        "word_accuracy": 0.12,
+        "mean_p1": 0.08414346214547642
+      }
+    ]
+  },
+  "decode": {
+    "beam": 24,
+    "top": 3
+  }
+}

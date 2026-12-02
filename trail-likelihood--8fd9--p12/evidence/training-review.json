@@ -1,0 +1,473 @@
+{
+  "trace": "train-000",
+  "source": "synthetic-walk-v1",
+  "model_hash": "1b2af4237c211d1b36faf000cc353d30bfe278ae8bf5029823ac6dc461c7a077",
+  "network_hash": "e0dfd38ccf4e45bed075abbc81c1bbe0b3d7375fb537d69e0cedfc539b8856ca",
+  "trace_hash": "ee37619b14ced519fda0333345bbe804267dc6dcaa801e8de69de8f9c221ec06",
+  "review_indices": [
+    0,
+    1,
+    2,
+    7,
+    21,
+    22
+  ],
+  "points": [
+    {
+      "index": 0,
+      "xy_m": [
+        -3.787,
+        6.492
+      ],
+      "edge": "westLo",
+      "snap_m": [
+        -5.3559,
+        1.7852999999999994
+      ],
+      "nearest": "westUp",
+      "residual_m": 4.9613,
+      "alternate": "lower0",
+      "margin_nats": 0.6891419,
+      "ambiguous": true,
+      "off_map": false,
+      "training_label": "westLo"
+    },
+    {
+      "index": 1,
+      "xy_m": [
+        0.424,
+        -3.997
+      ],
+      "edge": "lower0",
+      "snap_m": [
+        0.424,
+        0.0
+      ],
+      "nearest": "lower0",
+      "residual_m": 3.997,
+      "alternate": "westLo",
+      "margin_nats": 0.7587359,
+      "ambiguous": true,
+      "off_map": false,
+      "training_label": "westLo"
+    },
+    {
+      "index": 2,
+      "xy_m": [
+        3.958,
+        -0.489
+      ],
+      "edge": "lower0",
+      "snap_m": [
+        3.9579999999999997,
+        0.0
+      ],
+      "nearest": "lower0",
+      "residual_m": 0.489,
+      "alternate": "westLo",
+      "margin_nats": 2.2252768,
+      "ambiguous": false,
+      "off_map": false,
+      "training_label": "upper0"
+    },
+    {
+      "index": 3,
+      "xy_m": [
+        8.283,
+        -6.698
+      ],
+      "edge": "lower0",
+      "snap_m": [
+        8.283000000000001,
+        0.0
+      ],
+      "nearest": "lower0",
+      "residual_m": 6.698,
+      "alternate": "westLo",
+      "margin_nats": 6.5089163,
+      "ambiguous": false,
+      "off_map": false,
+      "training_label": "lower0"
+    },
+    {
+      "index": 4,
+      "xy_m": [
+        9.638,
+        -2.486
+      ],
+      "edge": "lower0",
+      "snap_m": [
+        9.638,
+        0.0
+      ],
+      "nearest": "lower0",
+      "residual_m": 2.486,
+      "alternate": "westLo",
+      "margin_nats": 9.1888983,
+      "ambiguous": false,
+      "off_map": false,
+      "training_label": "lower0"
+    },
+    {
+      "index": 5,
+      "xy_m": [
+        20.95,
+        -5.107
+      ],
+      "edge": "lower0",
+      "snap_m": [
+        20.950000000000003,
+        0.0
+      ],
+      "nearest": "lower0",
+      "residual_m": 5.107,
+      "alternate": "westLo",
+      "margin_nats": 17.2209227,
+      "ambiguous": false,
+      "off_map": false,
+      "training_label": "lower0"
+    },
+    {
+      "index": 6,
+      "xy_m": [
+        21.012,
+        -2.081
+      ],
+      "edge": "lower0",
+      "snap_m": [
+        21.012,
+        0.0
+      ],
+      "nearest": "lower0",
+      "residual_m": 2.081,
+      "alternate": "westLo",
+      "margin_nats": 21.6008688,
+      "ambiguous": false,
+      "off_map": false,
+      "training_label": "lower0"
+    },
+    {
+      "index": 7,
+      "xy_m": [
+        39.544,
+        8.151
+      ],
+      "edge": "lower0",
+      "snap_m": [
+        39.54399999999999,
+        0.0
+      ],
+      "nearest": "upper0",
+      "residual_m": 8.151,
+      "alternate": "westLo",
+      "margin_nats": 38.3801676,
+      "ambiguous": false,
+      "off_map": false,
+      "training_label": "lower0"
+    },
+    {
+      "index": 8,
+      "xy_m": [
+        40.514,
+        0.222
+      ],
+      "edge": "lower0",
+      "snap_m": [
+        40.514,
+        0.0
+      ],
+      "nearest": "lower0",
+      "residual_m": 0.222,
+      "alternate": "bridge",
+      "margin_nats": 42.4119169,
+      "ambiguous": false,
+      "off_map": false,
+      "training_label": "lower0"
+    },
+    {
+      "index": 9,
+      "xy_m": [
+        53.748,
+        -7.472
+      ],
+      "edge": "lower0",
+      "snap_m": [
+        53.748000000000005,
+        0.0
+      ],
+      "nearest": "lower0",
+      "residual_m": 7.472,
+      "alternate": "bridge",
+      "margin_nats": 23.313103,
+      "ambiguous": false,
+      "off_map": false,
+      "training_label": "lower0"
+    },
+    {
+      "index": 10,
+      "xy_m": [
+        58.417,
+        5.366
+      ],
+      "edge": "lower0",
+      "snap_m": [
+        58.417,
+        0.0
+      ],
+      "nearest": "lower0",
+      "residual_m": 5.366,
+      "alternate": "lower1",
+      "margin_nats": 17.2992307,
+      "ambiguous": false,
+      "off_map": false,
+      "training_label": "lower0"
+    },
+    {
+      "index": 11,
+      "xy_m": [
+        54.272,
+        -7.678
+      ],
+      "edge": "lower0",
+      "snap_m": [
+        54.272,
+        0.0
+      ],
+      "nearest": "lower0",
+      "residual_m": 7.678,
+      "alternate": "bridge",
+      "margin_nats": 18.4661805,
+      "ambiguous": false,
+      "off_map": false,
+      "training_label": "lower0"
+    },
+    {
+      "index": 12,
+      "xy_m": [
+        71.4,
+        -5.187
+      ],
+      "edge": "lower0",
+      "snap_m": [
+        71.39999999999999,
+        0.0
+      ],
+      "nearest": "lower0",
+      "residual_m": 5.187,
+      "alternate": "lower1",
+      "margin_nats": 7.4725305,
+      "ambiguous": false,
+      "off_map": false,
+      "training_label": "lower0"
+    },
+    {
+      "index": 13,
+      "xy_m": [
+        71.977,
+        -1.38
+      ],
+      "edge": "lower0",
+      "snap_m": [
+        71.977,
+        0.0
+      ],
+      "nearest": "lower0",
+      "residual_m": 1.38,
+      "alternate": "lower1",
+      "margin_nats": 3.9885868,
+      "ambiguous": false,
+      "off_map": false,
+      "training_label": "lower0"
+    },
+    {
+      "index": 14,
+      "xy_m": [
+        85.72,
+        -1.806
+      ],
+      "edge": "lower1",
+      "snap_m": [
+        85.5853073929961,
+        0.3490817120622567
+      ],
+      "nearest": "lower1",
+      "residual_m": 2.15929,
+      "alternate": "lower0",
+      "margin_nats": 3.989275,
+      "ambiguous": false,
+      "off_map": false,
+      "training_label": "lower1"
+    },
+    {
+      "index": 15,
+      "xy_m": [
+        95.043,
+        0.159
+      ],
+      "edge": "lower1",
+      "snap_m": [
+        94.99436575875487,
+        0.9371478599221793
+      ],
+      "nearest": "lower1",
+      "residual_m": 0.77967,
+      "alternate": "lower0",
+      "margin_nats": 12.7771859,
+      "ambiguous": false,
+      "off_map": false,
+      "training_label": "lower1"
+    },
+    {
+      "index": 16,
+      "xy_m": [
+        102.401,
+        5.918
+      ],
+      "edge": "lower1",
+      "snap_m": [
+        102.68227237354085,
+        1.417642023346303
+      ],
+      "nearest": "lower1",
+      "residual_m": 4.50914,
+      "alternate": "lower0",
+      "margin_nats": 22.0237188,
+      "ambiguous": false,
+      "off_map": false,
+      "training_label": "lower1"
+    },
+    {
+      "index": 17,
+      "xy_m": [
+        115.865,
+        -4.545
+      ],
+      "edge": "lower1",
+      "snap_m": [
+        115.44249027237353,
+        2.215155642023346
+      ],
+      "nearest": "lower1",
+      "residual_m": 6.77335,
+      "alternate": "upper1",
+      "margin_nats": 36.7432915,
+      "ambiguous": false,
+      "off_map": false,
+      "training_label": "lower1"
+    },
+    {
+      "index": 18,
+      "xy_m": [
+        121.666,
+        -6.761
+      ],
+      "edge": "lower1",
+      "snap_m": [
+        121.08295719844358,
+        2.5676848249027233
+      ],
+      "nearest": "lower1",
+      "residual_m": 9.34689,
+      "alternate": "upper1",
+      "margin_nats": 36.7432915,
+      "ambiguous": false,
+      "off_map": false,
+      "training_label": "lower1"
+    },
+    {
+      "index": 19,
+      "xy_m": [
+        130.156,
+        -3.336
+      ],
+      "edge": "lower1",
+      "snap_m": [
+        129.75315175097276,
+        3.1095719844357976
+      ],
+      "nearest": "lower1",
+      "residual_m": 6.45815,
+      "alternate": "east",
+      "margin_nats": 29.8125748,
+      "ambiguous": false,
+      "off_map": false,
+      "training_label": "lower1"
+    },
+    {
+      "index": 20,
+      "xy_m": [
+        144.693,
+        4.199
+      ],
+      "edge": "lower1",
+      "snap_m": [
+        144.70269260700388,
+        4.043918287937743
+      ],
+      "nearest": "lower1",
+      "residual_m": 0.15538,
+      "alternate": "east",
+      "margin_nats": 17.7878249,
+      "ambiguous": false,
+      "off_map": false,
+      "training_label": "lower1"
+    },
+    {
+      "index": 21,
+      "xy_m": [
+        161.772,
+        2.491
+      ],
+      "edge": "lower1",
+      "snap_m": [
+        160.0,
+        5.0
+      ],
+      "nearest": "east",
+      "residual_m": 3.07166,
+      "alternate": "east",
+      "margin_nats": 5.1503751,
+      "ambiguous": false,
+      "off_map": false,
+      "training_label": "lower1"
+    },
+    {
+      "index": 22,
+      "xy_m": [
+        151.073,
+        5.837
+      ],
+      "edge": "lower1",
+      "snap_m": [
+        151.15984435797665,
+        4.447490272373541
+      ],
+      "nearest": "lower1",
+      "residual_m": 1.39222,
+      "alternate": "east",
+      "margin_nats": 5.8463184,
+      "ambiguous": false,
+      "off_map": false,
+      "training_label": "east"
+    },
+    {
+      "index": 23,
+      "xy_m": [
+        162.864,
+        19.877
+      ],
+      "edge": "east",
+      "snap_m": [
+        160.0,
+        17.0
+      ],
+      "nearest": "east",
+      "residual_m": 4.05951,
+      "alternate": "upper1",
+      "margin_nats": 1.3862944,
+      "ambiguous": false,
+      "off_map": false,
+      "training_label": "east"
+    }
+  ]
+}

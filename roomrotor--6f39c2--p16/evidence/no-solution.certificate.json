@@ -1,0 +1,142 @@
+{
+  "schema": "roomrotor/1",
+  "status": "impossible",
+  "empty": [
+    "0",
+    "5",
+    "7"
+  ],
+  "steps": [
+    {
+      "kind": "proposal",
+      "from": "0",
+      "to": "3",
+      "rejected": [
+        "7",
+        "2",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "kind": "proposal",
+      "from": "1",
+      "to": "2",
+      "rejected": [
+        "0"
+      ]
+    },
+    {
+      "kind": "proposal",
+      "from": "2",
+      "to": "5",
+      "rejected": []
+    },
+    {
+      "kind": "proposal",
+      "from": "3",
+      "to": "4",
+      "rejected": [
+        "5",
+        "2",
+        "6",
+        "0",
+        "7"
+      ]
+    },
+    {
+      "kind": "proposal",
+      "from": "4",
+      "to": "1",
+      "rejected": [
+        "6",
+        "5",
+        "7",
+        "0"
+      ]
+    },
+    {
+      "kind": "proposal",
+      "from": "5",
+      "to": "6",
+      "rejected": []
+    },
+    {
+      "kind": "proposal",
+      "from": "6",
+      "to": "7",
+      "rejected": []
+    },
+    {
+      "kind": "proposal",
+      "from": "7",
+      "to": "5",
+      "rejected": [
+        "2"
+      ]
+    },
+    {
+      "kind": "proposal",
+      "from": "2",
+      "to": "6",
+      "rejected": [
+        "0",
+        "5"
+      ]
+    },
+    {
+      "kind": "proposal",
+      "from": "5",
+      "to": "0",
+      "rejected": []
+    },
+    {
+      "kind": "rotation",
+      "cycle": [
+        "0",
+        "6",
+        "1"
+      ],
+      "removed": [
+        [
+          "0",
+          "3"
+        ],
+        [
+          "1",
+          "2"
+        ],
+        [
+          "2",
+          "7"
+        ],
+        [
+          "6",
+          "7"
+        ]
+      ]
+    },
+    {
+      "kind": "rotation",
+      "cycle": [
+        "0",
+        "7",
+        "5"
+      ],
+      "removed": [
+        [
+          "0",
+          "5"
+        ],
+        [
+          "0",
+          "7"
+        ],
+        [
+          "5",
+          "7"
+        ]
+      ]
+    }
+  ]
+}

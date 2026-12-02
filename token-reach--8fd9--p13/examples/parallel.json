@@ -1,0 +1,10 @@
+{
+  "name": "双工位同批交付",
+  "places": ["left", "right", "inspected", "sealed", "delivered"],
+  "initial": {"left": 1, "right": 1},
+  "transitions": [
+    {"id": "inspect", "take": {"left": 1}, "put": {"inspected": 1}},
+    {"id": "seal", "take": {"right": 1}, "put": {"sealed": 1}},
+    {"id": "ship", "take": {"inspected": 1, "sealed": 1}, "put": {"delivered": 1}}
+  ]
+}

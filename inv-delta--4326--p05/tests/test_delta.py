@@ -61,6 +61,13 @@ class DeltaTests(unittest.TestCase):
         self.assertEqual(read_inventory(path).entries,
                          {("rst:directive:option", "a b"): "options.html#a b"})
 
+    def test_numeric_words_in_a_valid_label(self):
+        row = "calibration phase 2 notes std:label -1 calibration.html#phase-2 Calibration notes"
+        path = self.inv("phase", [row])
+        code, report = self.cli(path, path)
+        self.assertEqual((code, report["counts"]["unchanged"]), (0, 1))
+        self.assertIn(("std:label", "calibration phase 2 notes"), read_inventory(path).entries)
+
     def test_only_same_type_additions_are_rename_hints(self):
         old = read_inventory(self.inv("old", ["one py:class 1 ref#same -"]))
         new = read_inventory(self.inv("new", ["two py:function 1 ref#same -",
@@ -69,6 +76,21 @@ class DeltaTests(unittest.TestCase):
         loss = next(r for r in compare(old, new)["results"] if r["status"] == "removed")
         self.assertEqual(loss["same_uri_additions"], ["four", "three"])
         self.assertTrue(loss["blocking"])
+
+    def test_sarif_links_to_watch_and_consumers(self):
+        result = subprocess.run([sys.executable, str(ROOT / "inv_delta.py"), "examples/old.inv",
+                                 "examples/new.inv", "--watch", "examples/watch.tsv",
+                                 "--format", "sarif"], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1)
+        run = json.loads(result.stdout)["runs"][0]
+        self.assertEqual(run["properties"]["blockers"], 1)
+        loss = next(row for row in run["results"] if row["level"] == "error")
+        self.assertEqual(loss["ruleId"], "inventory/removed")
+        self.assertEqual([loc["physicalLocation"]["region"]["startLine"]
+                          for loc in loss["locations"]], [2, 3])
+        self.assertEqual(loss["relatedLocations"][0]["physicalLocation"],
+                         {"artifactLocation": {"uri": "docs/quickstart.rst"},
+                          "region": {"startLine": 24}})
 
     def test_missing_in_both_and_empty_watch(self):
         path = self.inv("i", [])

@@ -1,0 +1,15 @@
+{
+  "slot": "P09",
+  "stage": "V3",
+  "commit": "8ae04934a0bc08a191bac07d8055df1d7a9cc96f",
+  "tree": "029c58fb4d5b3d97aa45c4a64db9e7980cd02c19",
+  "executor": "/root",
+  "working_directory": "bearoff-club--deda--p09",
+  "command": [
+    "node",
+    "tests/strategy.mjs"
+  ],
+  "exit_code": 0,
+  "output": "{\n  \"positions\": 83,\n  \"orderedRollCases\": 2988,\n  \"v1Suboptimal\": 394,\n  \"v1TerminalFixOnlySuboptimal\": 284,\n  \"v1TerminalFixOnlyMeanExcess\": 0.012375117754970513,\n  \"v3Suboptimal\": 0,\n  \"nonterminalExample\": {\n    \"board\": [\n      1,\n      0,\n      0,\n      1,\n      0,\n      1\n    ],\n    \"dice\": [\n      2,\n      5\n    ],\n    \"corrected\": [\n      {\n        \"die\": 2,\n        \"from\": 4,\n        \"to\": 2\n      },\n      {\n        \"die\": 5,\n        \"from\": 6,\n        \"to\": 1\n      }\n    ],\n    \"updated\": [\n      {\n        \"die\": 2,\n        \"from\": 6,\n        \"to\": 4\n      },\n      {\n        \"die\": 5,\n        \"from\": 4,\n        \"to\": 0\n      }\n    ],\n    \"loss\": 0.6388888888888891\n  },\n  \"meanExcessNextRollsV1\": 0.049189040111061406,\n  \"worst\": {\n    \"board\": [\n      1,\n      1,\n      0,\n      0,\n      0,\n      0\n    ],\n    \"dice\": [\n      1,\n      2\n    ],\n    \"old\": [\n      {\n        \"die\": 1,\n        \"from\": 2,\n        \"to\": 1\n      },\n      {\n        \"die\": 2,\n        \"from\": 1,\n        \"to\": 0\n      }\n    ],\n    \"updated\": [\n      {\n        \"die\": 1,\n        \"from\": 1,\n        \"to\": 0\n      },\n      {\n        \"die\": 2,\n        \"from\": 2,\n        \"to\": 0\n      }\n    ],\n    \"loss\": 1\n  }\n}\n",
+  "timestamp_utc": "2026-12-01T18:55:22.504080+00:00"
+}

@@ -1,0 +1,40 @@
+test_anova_variance_against_exhaustive_small_product (test_review.DimensionTests.test_anova_variance_against_exhaustive_small_product) ... ok
+test_dimension_thresholds_and_permutations (test_review.DimensionTests.test_dimension_thresholds_and_permutations) ... ok
+test_cli_bad_row_has_no_output (test_review.ReviewTests.test_cli_bad_row_has_no_output) ... ok
+test_row_width_and_numbers (test_review.ReviewTests.test_row_width_and_numbers) ... ok
+test_source_binding_and_overwrite (test_review.ReviewTests.test_source_binding_and_overwrite) ... ok
+test_analytic_first_and_second_moments (test_study.StudyTests.test_analytic_first_and_second_moments) ... ok
+test_equal_and_reversed_mapping (test_study.StudyTests.test_equal_and_reversed_mapping) ... ok
+test_invalid_raw_grid (test_study.StudyTests.test_invalid_raw_grid) ... ok
+test_paired_interval_for_scaled_rows (test_study.StudyTests.test_paired_interval_for_scaled_rows) ... ok
+test_scrambles_and_prefix_pairing (test_study.StudyTests.test_scrambles_and_prefix_pairing) ... ok
+test_strict_thresholds (test_study.StudyTests.test_strict_thresholds) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 9.240s
+
+OK
+Original frozen file byte-identical on full rerun: trials.csv cbda6879e839638004867036d7d9c85e8abc7d7d2de8b493cb9461421145113f
+Original frozen file byte-identical on full rerun: primary.json 5b0723c6b92be20ebb0c5576bc57bbd498759b117a621c47b5efb6013c66dfcb
+Original frozen file byte-identical on full rerun: statistics.csv e4bb8411de4000933219014e8e0d5b7070ae18e8c24024aac95f0d7e44154890
+Original frozen file byte-identical on full rerun: accuracy.png 4cb0a8b0dea5fe89954d98b83c80fa1b8f20ccc77b4d685067a172b5cb6b6c3e
+Original registration and raw digest verified
+Imported source reanalysis reproduces raw, summary, intervals and chart.
+Primary ratios: {
+  "reverse": {
+    "ratio": 0.16919907590769562,
+    "low": 0.14508016849201993,
+    "high": 0.1987525064398274,
+    "threshold": 0.75,
+    "decision": "support"
+  },
+  "iid": {
+    "ratio": 0.04550153589155804,
+    "low": 0.03951226748681965,
+    "high": 0.052625233971111914,
+    "threshold": 0.25,
+    "decision": "support"
+  }
+}
+All six permutation bundle files byte-identical on second full run: 65e002fde936829759be9ae02544efa121645fe342eb4334748e5b7cbc6017a0
+Updated published report and provenance manifest after all frozen checks.

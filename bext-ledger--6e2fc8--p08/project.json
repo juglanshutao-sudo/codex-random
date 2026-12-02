@@ -1,0 +1,31 @@
+{
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P08",
+  "slot": "P08",
+  "category": "C",
+  "owner": "/root/p08",
+  "purpose": "音频档案管理员",
+  "main_user_action": "跨重命名核验音频档案与目录字段",
+  "core_mechanism": "RIFF 块流式解析、BEXT 身份匹配与 PCM 独立摘要",
+  "inputs_outputs": "BWF WAV/目录 CSV → 字段差异、音频改动、缺件报告",
+  "project_path": "bext-ledger--6e2fc8--p08",
+  "claim_event_id": "20261201-atlas-6e2fc8-P08-1",
+  "claim_sequence": 822,
+  "title": "声档台账",
+  "research": false,
+  "version": "V3",
+  "status": "完成",
+  "run": "python3 ledger.py audit examples/pier.csv examples/pier/delivery",
+  "demo": "examples/receipt.json",
+  "demand_evidence": "SOURCES.md",
+  "review": "REVIEW.md",
+  "verified_commit": "21973b7fe57e8c1c8e61e734a28b75c3f8982c96",
+  "reviewers": [
+    "/root/practical_final"
+  ],
+  "evidence": [
+    "examples/receipt.json",
+    "evidence/field-core.json",
+    "evidence/rf64-large.json"
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-02",
+  "command": "python tests/transfer.py",
+  "consecutive_runs": [
+    {
+      "run": 1,
+      "races": [
+        {
+          "request_order": [
+            "A",
+            "B"
+          ],
+          "winner": "A",
+          "loser": "B",
+          "simultaneous_requests": 2,
+          "committed_writes": 1,
+          "saved_turns": 4,
+          "stale_actions_blocked": true
+        },
+        {
+          "request_order": [
+            "B",
+            "A"
+          ],
+          "winner": "B",
+          "loser": "A",
+          "simultaneous_requests": 2,
+          "committed_writes": 1,
+          "saved_turns": 4,
+          "stale_actions_blocked": true
+        }
+      ],
+      "elapsed_seconds": 52.44
+    },
+    {
+      "run": 2,
+      "races": [
+        {
+          "request_order": [
+            "A",
+            "B"
+          ],
+          "winner": "A",
+          "loser": "B",
+          "simultaneous_requests": 2,
+          "committed_writes": 1,
+          "saved_turns": 4,
+          "stale_actions_blocked": true
+        },
+        {
+          "request_order": [
+            "B",
+            "A"
+          ],
+          "winner": "B",
+          "loser": "A",
+          "simultaneous_requests": 2,
+          "committed_writes": 1,
+          "saved_turns": 4,
+          "stale_actions_blocked": true
+        }
+      ],
+      "elapsed_seconds": 41.24
+    },
+    {
+      "run": 3,
+      "races": [
+        {
+          "request_order": [
+            "A",
+            "B"
+          ],
+          "winner": "A",
+          "loser": "B",
+          "simultaneous_requests": 2,
+          "committed_writes": 1,
+          "saved_turns": 4,
+          "stale_actions_blocked": true
+        },
+        {
+          "request_order": [
+            "B",
+            "A"
+          ],
+          "winner": "B",
+          "loser": "A",
+          "simultaneous_requests": 2,
+          "committed_writes": 1,
+          "saved_turns": 4,
+          "stale_actions_blocked": true
+        }
+      ],
+      "elapsed_seconds": 46.93
+    },
+    {
+      "run": 4,
+      "races": [
+        {
+          "request_order": [
+            "A",
+            "B"
+          ],
+          "winner": "A",
+          "loser": "B",
+          "simultaneous_requests": 2,
+          "committed_writes": 1,
+          "saved_turns": 4,
+          "stale_actions_blocked": true
+        },
+        {
+          "request_order": [
+            "B",
+            "A"
+          ],
+          "winner": "B",
+          "loser": "A",
+          "simultaneous_requests": 2,
+          "committed_writes": 1,
+          "saved_turns": 4,
+          "stale_actions_blocked": true
+        }
+      ],
+      "elapsed_seconds": 44.7
+    },
+    {
+      "run": 5,
+      "races": [
+        {
+          "request_order": [
+            "A",
+            "B"
+          ],
+          "winner": "A",
+          "loser": "B",
+          "simultaneous_requests": 2,
+          "committed_writes": 1,
+          "saved_turns": 4,
+          "stale_actions_blocked": true
+        },
+        {
+          "request_order": [
+            "B",
+            "A"
+          ],
+          "winner": "B",
+          "loser": "A",
+          "simultaneous_requests": 2,
+          "committed_writes": 1,
+          "saved_turns": 4,
+          "stale_actions_blocked": true
+        }
+      ],
+      "elapsed_seconds": 48.19
+    }
+  ]
+}

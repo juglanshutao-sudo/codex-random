@@ -1,0 +1,11 @@
+A501.2  2A flag 1  conflict  boundary CR
+Copy "O×EN"
+Opened line 9 (flag), last group line 11
+Closed by line 13 (width)
+Conflicting offsets 1
+ POS SEG  WIRE  GLYPH   HEX @ PHYSICAL LINE(S)
+   0   0  C.hi  "O"     4F @ 9,10
+   1   0  C.lo  "×"     50 @ 9 / 56 @ 10
+   2   0  D.hi  "E"     45 @ 9,10
+   3   0  D.lo  "N"     4E @ 9,10
+   4   1  C.hi  "CR"    0D @ 11

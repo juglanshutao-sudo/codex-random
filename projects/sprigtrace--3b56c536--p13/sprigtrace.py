@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+import textwrap
 
 
 MAX_SOURCE = 65_536
@@ -156,15 +157,8 @@ def lineage(frames):
     return hops
 
 
-def draw(grammar, depth, limit=100_000, stroke=None):
-    if stroke is not None and stroke < 1:
-        raise Problem("stroke numbers start at 1")
-    terminals, visits = estimate(grammar, depth, limit)
-    drawing = Drawing(terminals=terminals, visits=visits)
+def symbols(grammar, depth):
     frames = [Frame(grammar.axiom)]
-    saved = []
-    pos = (0., 0.)
-    heading = grammar.heading % 360
     while frames:
         frame = frames[-1]
         i = frame.offset
@@ -175,22 +169,35 @@ def draw(grammar, depth, limit=100_000, stroke=None):
         frame.offset += 1
         if len(frames) <= depth and char in grammar.rules:
             frames.append(Frame(grammar.rules[char]))
-        elif char in ("F", "f"):
+        else:
+            yield char, frames, frame.word, i
+
+
+def draw(grammar, depth, limit=100_000, stroke=None):
+    if stroke is not None and stroke < 1:
+        raise Problem("stroke numbers start at 1")
+    terminals, visits = estimate(grammar, depth, limit)
+    drawing = Drawing(terminals=terminals, visits=visits)
+    saved = []
+    pos = (0., 0.)
+    heading = grammar.heading % 360
+    for char, frames, word, i in symbols(grammar, depth):
+        if char in ("F", "f"):
             phi = math.radians(heading)
             dest = (pos[0] + grammar.step * math.cos(phi), pos[1] + grammar.step * math.sin(phi))
             if char == "F":
-                drawing.strokes.append(Stroke(pos, dest, len(saved), frame.word.site(i)))
+                drawing.strokes.append(Stroke(pos, dest, len(saved), word.site(i)))
                 if stroke == len(drawing.strokes):
                     drawing.trace = lineage(frames)
             pos = dest
         elif char in ("+", "-"):
             heading = (heading + (grammar.angle if char == "+" else -grammar.angle)) % 360
         elif char == "[":
-            saved.append((pos, heading, frame.word.site(i)))
+            saved.append((pos, heading, word.site(i)))
             drawing.max_branch = max(drawing.max_branch, len(saved))
         elif char == "]":
             if not saved:
-                raise Problem(f"{frame.word.site(i)}: closing bracket has no open branch at depth {depth}")
+                raise Problem(f"{word.site(i)}: closing bracket has no open branch at depth {depth}")
             pos, heading, _ = saved.pop()
     if saved:
         raise Problem(f"{saved[-1][2]}: unclosed branch in final stream at depth {depth}")
@@ -204,7 +211,7 @@ def draw(grammar, depth, limit=100_000, stroke=None):
 COLORS = ("#264735", "#35553e", "#486944", "#5d7947", "#73894b", "#82934a")
 
 
-def svg(drawing, title, depth, selected):
+def plate_transform(drawing):
     x0, y0, x1, y1 = drawing.bounds()
     scale = min(708/(x1-x0) if x1>x0+1e-14 else float("inf"),
                 482/(y1-y0) if y1>y0+1e-14 else float("inf"))
@@ -212,11 +219,65 @@ def svg(drawing, title, depth, selected):
         scale = 1.
     def paper(pos):
         return (400 + (pos[0]-(x0+x1)/2)*scale, 373 - (pos[1]-(y0+y1)/2)*scale)
-    title = escape(" ".join(title.split())[:46])
+    return paper
+
+
+def coordinate_hit(drawing, point, radius):
+    x, y = point
+    if not (0 <= x <= 800 and 0 <= y <= 700):
+        raise Problem("plate coordinates must be inside the 800 × 700 viewBox")
+    if not 0 <= radius <= 1100:
+        raise Problem("pick radius must be within 0..1100 plate units")
+    if not drawing.strokes:
+        raise Problem("no strokes to pick in this drawing")
+
+    paper = plate_transform(drawing)
+    distances = []
+    for record in drawing.strokes:
+        # Measure the quantized line actually serialized to SVG.
+        ax, ay = (round(v, 5) for v in paper(record.start))
+        bx, by = (round(v, 5) for v in paper(record.end))
+        dx, dy = bx-ax, by-ay
+        squared = dx*dx + dy*dy
+        along = ((x-ax)*dx + (y-ay)*dy)/squared if squared else 0.
+        t = max(0., min(1., along))
+        distances.append(math.hypot(x-(ax+t*dx), y-(ay+t*dy)))
+    nearest = min(distances)
+    epsilon = 1e-8
+    if nearest > radius + epsilon:
+        raise Problem(f"no stroke within {radius:g} plate units; nearest centerline is {nearest:.5g} units away")
+    ties = [n for n, dist in enumerate(distances, 1) if abs(dist-nearest) <= epsilon]
+    return dict(point=list(point), radius=radius, distance=nearest, ties=ties, selected=ties[-1])
+
+
+def trace_number(grammar, depth, number):
+    # Only replay the bounded prefix to the chosen stroke, without rebuilding any geometry.
+    count = 0
+    for char, frames, _, _ in symbols(grammar, depth):
+        if char == "F":
+            count += 1
+            if count == number:
+                return lineage(frames)
+    raise AssertionError("validated stroke missing from deterministic replay")
+
+
+def svg(drawing, title, depth, selected):
+    x0, y0, x1, y1 = drawing.bounds()
+    paper = plate_transform(drawing)
+    # File names may contain XML control characters or undecodable bytes on POSIX.
+    title = " ".join("".join(c if c.isprintable() else " " for c in title).split()) or "Untitled"
+    rows = textwrap.wrap(title, width=28, max_lines=2, placeholder="…")
+    longest = max(map(len, rows))
+    size = min(32 if len(rows) == 2 else 40, int(710 / (1.3 * longest)))
+    label = escape(rows[0]) if len(rows) == 1 else "".join(
+        f'<tspan x="36" y="{y}">{escape(row)}</tspan>' for y, row in zip((80, 110), rows)
+    )
+    title = escape(title)
     count = len(drawing.strokes)
     selected_mark = f"   /   STROKE {selected}" if selected else ""
     lines = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700" width="800" height="700" role="img" aria-labelledby="title desc">',
+        '<meta xmlns="http://www.w3.org/1999/xhtml" name="viewport" content="width=device-width, initial-scale=1"/>',
         f'<title id="title">{title} · Sprigtrace</title>',
         f'<desc id="desc">Generation {depth}, {count} strokes. Ink grades show levels of nested branches. {selected_mark}</desc>',
         '<rect width="800" height="700" fill="#f5f1e5"/>',
@@ -224,7 +285,7 @@ def svg(drawing, title, depth, selected):
         '<text x="36" y="35">SPRIGTRACE</text>',
         f'<text x="764" y="35" text-anchor="end">GENERATION {depth:02d}</text></g>',
         '<path d="M36 49H764 M36 643H764" stroke="#acb19a" fill="none"/>',
-        f'<text x="36" y="98" fill="#243d32" font-family="Georgia,serif" font-size="40">{title}</text>',
+        f'<text x="36" y="98" fill="#243d32" font-family="Georgia,serif" font-size="{size}">{label}</text>',
         '<g fill="none" stroke-linecap="round">',
     ]
     focus = ""
@@ -238,9 +299,24 @@ def svg(drawing, title, depth, selected):
             # Paint a separate overlay so later, coincident strokes cannot hide the selection.
             cx, cy = (a[0]+b[0])/2, (a[1]+b[1])/2
             focus = f'<path d="M{a[0]:.5f} {a[1]:.5f} L{b[0]:.5f} {b[1]:.5f}" stroke="#bd4c2a" stroke-width="3.2"/><circle cx="{cx:.5f}" cy="{cy:.5f}" r="7" stroke="#bd4c2a" stroke-width="1.6"/>'
-    lines.extend([focus, '</g>', '<g fill="#394a3b" font-family="monospace" font-size="12">',
+    picker_script = Path(__file__).with_name("picker.js").read_text(encoding="utf-8")
+    lines.extend([focus, '</g>', '<g id="ink-stats" fill="#394a3b" font-family="monospace" font-size="12">',
                   f'<text x="36" y="673">{count:,} STROKES   /   {drawing.max_branch} BRANCH LEVELS</text>',
-                  f'<text x="764" y="673" text-anchor="end">{x1-x0:.3g} × {y1-y0:.3g} UNITS{selected_mark}</text></g>', '</svg>'])
+                  f'<text x="764" y="673" text-anchor="end">{x1-x0:.3g} × {y1-y0:.3g} UNITS{selected_mark}</text></g>', '''<g id="picker" visibility="hidden" font-family="monospace" fill="#75432e">
+<g id="pick-cursor" visibility="hidden" pointer-events="none" stroke="#923718" fill="none" stroke-width="1.4">
+<path d="M-10 0H-3 M3 0H10 M0 -10V-3 M0 3V10"/><circle r="2"/></g>
+<text id="pick-readout" role="status" aria-live="polite" x="400" y="634" text-anchor="middle" font-size="14">Pick a stroke for --at</text></g>
+<style>
+:root { max-width: 100%; height: auto; }
+@media screen and (max-width: 600px) {
+  :root[data-picker-ready] #ink-stats { transform: translateY(-42px); }
+  :root[data-picker-ready] #pick-readout { font-size: 32px; transform: translateY(44px); }
+}
+@media screen and (max-width: 400px) {
+  :root[data-picker-ready] #pick-readout { font-size: 40px; }
+}
+</style>''',
+                  f'<script><![CDATA[{picker_script}]]></script>', '</svg>'])
     return "\n".join(lines) + "\n"
 
 
@@ -274,10 +350,15 @@ def main(argv=None):
     parser.add_argument("grammar", type=Path, help="UTF-8 source file")
     parser.add_argument("-d", "--depth", type=int, required=True, help="parallel rewrite generations, 0..64")
     parser.add_argument("-o", "--output", type=Path, help="publish an SVG specimen plate")
-    parser.add_argument("--stroke", type=int, help="trace a 1-based stroke and mark it on the plate")
+    selection_group = parser.add_mutually_exclusive_group()
+    selection_group.add_argument("--at", type=float, metavar=("X","Y"), nargs=2, help="trace nearest drawn centerline at SVG viewBox coordinates")
+    parser.add_argument("--radius", type=float, help="maximum pick distance in plate units with --at (default 6)")
+    selection_group.add_argument("--stroke", type=int, help="trace a 1-based stroke and mark it on the plate")
     parser.add_argument("--limit", type=int, default=100_000, help="maximum final symbols, default 100000, ceiling 150000")
     args = parser.parse_args(argv)
     try:
+        if args.radius is not None and args.at is None:
+            raise Problem("--radius requires --at X Y")
         if args.output and args.output.resolve() == args.grammar.resolve():
             raise Problem("choose an output path different from the grammar")
         with args.grammar.open("rb") as source:
@@ -286,10 +367,19 @@ def main(argv=None):
             raise Problem(f"source exceeds {MAX_SOURCE} bytes")
         grammar = parse(raw.decode("utf-8"))
         result = draw(grammar, args.depth, args.limit, args.stroke)
+        selected = args.stroke
+        hit = None
+        if args.at is not None:
+            hit = coordinate_hit(result, args.at, 6 if args.radius is None else args.radius)
+            selected = hit["selected"]
+            result.trace = trace_number(grammar, args.depth, selected)
         if args.output:
             title = args.grammar.stem.replace("-", " ").replace("_", " ").title()
-            publish(args.output, svg(result, title, args.depth, args.stroke))
-        print(json.dumps(report(result, args.depth, args.stroke), indent=2, ensure_ascii=False))
+            publish(args.output, svg(result, title, args.depth, selected))
+        data = report(result, args.depth, selected)
+        if hit is not None:
+            data["hit"] = hit
+        print(json.dumps(data, indent=2, ensure_ascii=False))
         return 0
     except (Problem, OSError, UnicodeError) as exc:
         print(f"{args.grammar}: {exc}", file=sys.stderr)

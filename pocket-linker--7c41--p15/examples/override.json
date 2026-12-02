@@ -1,0 +1,11 @@
+{
+  "object": "override",
+  "sections": [{"name": ".text", "align": 4, "hex": "ee 00 00 ed"}],
+  "symbols": [
+    {"name": "handler", "binding": "strong", "section": ".text", "offset": 0},
+    {"name": "cell", "binding": "local", "section": ".text", "offset": 3}
+  ],
+  "relocations": [
+    {"section": ".text", "offset": 1, "type": "ABS16", "symbol": "cell"}
+  ]
+}

@@ -1,0 +1,449 @@
+{
+  "format": "notch-cabinet-scale-report",
+  "version": 1,
+  "title": "Orbit Proof",
+  "rotate": true,
+  "shift": true,
+  "scales": [
+    8,
+    4,
+    2,
+    1
+  ],
+  "denominator": 64,
+  "witnessConvention": "a=[dx,dy], b=[clockwise quarter turns,dx,dy]; wrap right/down before box averaging",
+  "tiles": [
+    {
+      "id": "tile-1",
+      "name": "Bent stem",
+      "rows": [
+        "01000011",
+        "11110100",
+        "00100100",
+        "00000010",
+        "00000000",
+        "00010000",
+        "10000000",
+        "00000000"
+      ]
+    },
+    {
+      "id": "tile-2",
+      "name": "Quarter turn",
+      "rows": [
+        "01000100",
+        "00000000",
+        "11000000",
+        "00100001",
+        "00100000",
+        "01001000",
+        "01100000",
+        "11000000"
+      ]
+    },
+    {
+      "id": "tile-3",
+      "name": "Broad bars",
+      "rows": [
+        "11110000",
+        "11110000",
+        "11110000",
+        "11110000",
+        "11110000",
+        "11110000",
+        "11110000",
+        "11110000"
+      ]
+    },
+    {
+      "id": "tile-4",
+      "name": "Checker",
+      "rows": [
+        "10101010",
+        "01010101",
+        "10101010",
+        "01010101",
+        "10101010",
+        "01010101",
+        "10101010",
+        "01010101"
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "left": "tile-1",
+      "right": "tile-2",
+      "samples": [
+        {
+          "units": 0,
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "units": 0,
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "units": 0,
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "units": 0,
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "left": "tile-1",
+      "right": "tile-3",
+      "samples": [
+        {
+          "units": 23,
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "units": 21,
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            1,
+            0,
+            7
+          ]
+        },
+        {
+          "units": 19,
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "units": 19,
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "left": "tile-1",
+      "right": "tile-4",
+      "samples": [
+        {
+          "units": 31,
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "units": 21,
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "units": 19,
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "units": 19,
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "left": "tile-2",
+      "right": "tile-3",
+      "samples": [
+        {
+          "units": 23,
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            7,
+            0
+          ]
+        },
+        {
+          "units": 21,
+          "a": [
+            1,
+            0
+          ],
+          "b": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "units": 19,
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "units": 19,
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "left": "tile-2",
+      "right": "tile-4",
+      "samples": [
+        {
+          "units": 31,
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "units": 21,
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "units": 19,
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "units": 19,
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "left": "tile-3",
+      "right": "tile-4",
+      "samples": [
+        {
+          "units": 32,
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "units": 16,
+          "a": [
+            1,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "units": 0,
+          "a": [
+            2,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "units": 0,
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "size": 8,
+      "minimumUnits": 0,
+      "collisionCount": 1,
+      "scaleOnlyCount": 0,
+      "example": [
+        "tile-1",
+        "tile-2"
+      ],
+      "nativeUnits": 0,
+      "exampleUnits": 0
+    },
+    {
+      "size": 4,
+      "minimumUnits": 0,
+      "collisionCount": 1,
+      "scaleOnlyCount": 0,
+      "example": [
+        "tile-1",
+        "tile-2"
+      ],
+      "nativeUnits": 0,
+      "exampleUnits": 0
+    },
+    {
+      "size": 2,
+      "minimumUnits": 0,
+      "collisionCount": 2,
+      "scaleOnlyCount": 1,
+      "example": [
+        "tile-3",
+        "tile-4"
+      ],
+      "nativeUnits": 32,
+      "exampleUnits": 0
+    },
+    {
+      "size": 1,
+      "minimumUnits": 0,
+      "collisionCount": 2,
+      "scaleOnlyCount": 1,
+      "example": [
+        "tile-3",
+        "tile-4"
+      ],
+      "nativeUnits": 32,
+      "exampleUnits": 0
+    }
+  ]
+}

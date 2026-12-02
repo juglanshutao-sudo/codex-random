@@ -1,0 +1,125 @@
++ review=/workspace/scratch/f032-reviews/P02
+++ mktemp -d /tmp/f032-SFINAL-P02.XXXXXX
++ out=/tmp/f032-SFINAL-P02.Q3YuDB
++ export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 XDG_CACHE_HOME=/tmp/f032-SFINAL-P02.Q3YuDB/cache MPLCONFIGDIR=/tmp/f032-SFINAL-P02.Q3YuDB/mpl
++ PYTHONDONTWRITEBYTECODE=1
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ XDG_CACHE_HOME=/tmp/f032-SFINAL-P02.Q3YuDB/cache
++ MPLCONFIGDIR=/tmp/f032-SFINAL-P02.Q3YuDB/mpl
++ mkdir -p /tmp/f032-SFINAL-P02.Q3YuDB/data /tmp/f032-SFINAL-P02.Q3YuDB/cache /tmp/f032-SFINAL-P02.Q3YuDB/mpl
++ git -C /workspace/codex-random rev-parse ca1dcb54
+ca1dcb54376c2ec7041da14b9ad388ece1169529
++ git -C /workspace/codex-random archive ca1dcb54 congestion-calendar--f032a235--p02
++ tar -x -C /tmp/f032-SFINAL-P02.Q3YuDB
++ cd /tmp/f032-SFINAL-P02.Q3YuDB/congestion-calendar--f032a235--p02
++ date -u +%FT%TZ
+2026-12-02T02:06:59Z
++ uname -smr
+Linux 6.18.64 x86_64
++ python -VV
+Python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
++ python -c 'import scipy,numpy,matplotlib; print(scipy.__version__,numpy.__version__,matplotlib.__version__)'
+1.17.0 2.3.5 3.10.8
++ python v0.py
++ cmp /tmp/f032-SFINAL-P02.Q3YuDB/data/v0.json results/v0.json
++ python -m unittest -v
+test_all_rules_and_half_open_handoff (test_core.Checks.test_all_rules_and_half_open_handoff) ... ok
+test_budget_and_threshold (test_core.Checks.test_budget_and_threshold) ... ok
+test_cli_round_trip_and_failure (test_core.Checks.test_cli_round_trip_and_failure) ... ok
+test_exact_vs_independent_start_time_product (test_core.Checks.test_exact_vs_independent_start_time_product) ... ok
+test_input_validation (test_core.Checks.test_input_validation) ... ok
+test_integer_pressure_at_rounding_boundary (test_core.Checks.test_integer_pressure_at_rounding_boundary) ... ok
+test_successor_diamond (test_core.Checks.test_successor_diamond) ... ok
+test_tampered_schedule (test_core.Checks.test_tampered_schedule) ... ok
+test_unconstrained_zero_demand (test_core.Checks.test_unconstrained_zero_demand) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.144s
+
+OK
++ python experiment.py --out /tmp/f032-SFINAL-P02.Q3YuDB/data
+{
+  "test_projects": 288,
+  "audited_test_schedules": 5760,
+  "fixed": "tail",
+  "threshold": 4,
+  "mean_gain_percent": 0.44552316115711155,
+  "ci95": [
+    0.21295277146966407,
+    0.692957580150598
+  ],
+  "supported": false,
+  "wins": 60,
+  "ties": 197,
+  "losses": 31,
+  "mean_percent_above_bound": {
+    "tail": 19.187550078255676,
+    "successors": 21.072420875564458,
+    "scarce": 23.721167466939765,
+    "switch": 18.619981319337157,
+    "random": 29.129201189021703,
+    "tail4": 17.902438559176765,
+    "successors4": 18.735119516238218,
+    "scarce4": 23.13146391863204,
+    "switch4": 17.952226945555182,
+    "random4": 23.858406075449974
+  },
+  "exact_projects": 16,
+  "certified": 16,
+  "switch_optimal": 14
+}
++ python /workspace/scratch/f032-reviews/P02/science_r_oracle.py .
+boundary switch => tail A x
+boundary scarce => scarce B y
+MILP 300000 24
+MILP 300001 16
+MILP 300100 29
+MILP 300101 27
+MILP 300200 39
+MILP 300201 19
+MILP 300300 26
+MILP 300301 27
+MILP 300400 8
+MILP 300401 15
+MILP 300500 28
+MILP 300501 28
+MILP 300600 22
+MILP 300601 19
+MILP 300700 33
+MILP 300701 27
++ sha256sum /workspace/scratch/f032-psplib/j30.zip /workspace/scratch/f032-psplib/j30opt.txt
+acd65524b95108a7ba08c1e512ffc6d028e9ba86a2a898b4462f71953e0f8467  /workspace/scratch/f032-psplib/j30.zip
+9036456d909d5d2102975c13dd6fe36fe503b3ed1df5b91fa652aa7dc9648ee3  /workspace/scratch/f032-psplib/j30opt.txt
++ python psplib_j30.py /workspace/scratch/f032-psplib/j30.zip /workspace/scratch/f032-psplib/j30opt.txt /tmp/f032-SFINAL-P02.Q3YuDB/data/j30.csv
++ cat /tmp/f032-SFINAL-P02.Q3YuDB/data/j30-summary.txt
+fixed: 246/480 optimal, mean gap 4.9213%
+switch: 246/480 optimal, mean gap 4.9115%
+fixed_best4: 254/480 optimal, mean gap 4.4432%
+switch_best4: 254/480 optimal, mean gap 4.4371%
+switch vs fixed: 0.0085% gain, 1 wins, 479 ties, 0 losses
+switch vs fixed_best4: 0.0053% gain, 1 wins, 479 ties, 0 losses
++ for file in "$out"/data/*
++ cmp /tmp/f032-SFINAL-P02.Q3YuDB/data/cells.csv results/cells.csv
++ for file in "$out"/data/*
++ cmp /tmp/f032-SFINAL-P02.Q3YuDB/data/draws.csv results/draws.csv
++ for file in "$out"/data/*
++ cmp /tmp/f032-SFINAL-P02.Q3YuDB/data/exact-witnesses.json results/exact-witnesses.json
++ for file in "$out"/data/*
++ cmp /tmp/f032-SFINAL-P02.Q3YuDB/data/exact.csv results/exact.csv
++ for file in "$out"/data/*
++ cmp /tmp/f032-SFINAL-P02.Q3YuDB/data/j30-summary.txt results/j30-summary.txt
++ for file in "$out"/data/*
++ cmp /tmp/f032-SFINAL-P02.Q3YuDB/data/j30.csv results/j30.csv
++ for file in "$out"/data/*
++ cmp /tmp/f032-SFINAL-P02.Q3YuDB/data/lock.json results/lock.json
++ for file in "$out"/data/*
++ cmp /tmp/f032-SFINAL-P02.Q3YuDB/data/summary.json results/summary.json
++ for file in "$out"/data/*
++ cmp /tmp/f032-SFINAL-P02.Q3YuDB/data/test.csv results/test.csv
++ for file in "$out"/data/*
++ cmp /tmp/f032-SFINAL-P02.Q3YuDB/data/train.csv results/train.csv
++ for file in "$out"/data/*
++ cmp /tmp/f032-SFINAL-P02.Q3YuDB/data/v0.json results/v0.json
++ echo OUTPUTS_MATCHED
+OUTPUTS_MATCHED

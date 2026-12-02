@@ -1,0 +1,67 @@
+{
+  "chromium": "156.0.8078.79",
+  "viewports": [
+    "1280x900",
+    "390x844",
+    "320x568"
+  ],
+  "initialMobile": {
+    "jumpY": 160.171875,
+    "commitBox": {
+      "x": 31,
+      "y": 782.921875,
+      "width": 328,
+      "height": 43.875
+    },
+    "shortPhoneAfterJump": {
+      "x": 26,
+      "y": 287.71875,
+      "width": 268,
+      "height": 43.875
+    }
+  },
+  "completed": [
+    {
+      "orchard": "Bramble Acre",
+      "turns": 3,
+      "scores": [
+        21,
+        30
+      ],
+      "target": 15
+    },
+    {
+      "orchard": "Perry Bank",
+      "turns": 4,
+      "scores": [
+        45,
+        21
+      ],
+      "target": 40
+    },
+    {
+      "orchard": "Quince Rise",
+      "turns": 4,
+      "scores": [
+        24,
+        50
+      ],
+      "target": 21
+    }
+  ],
+  "browserErrors": [],
+  "verified": [
+    "keyboard controls and dialog focus return",
+    "draft and active turn preserved across reload",
+    "completed and failed contracts",
+    "entire replay returns settlement scores",
+    "best route retained on loss",
+    "damaged chapter isolation and malformed JSON",
+    "storage write failure still playable",
+    "mobile touch and overflow",
+    "both replay roles compare alternatives against independently enumerated ceilings",
+    "private tariffs withheld from live replay",
+    "study leaves saved route and score untouched",
+    "the first phone confirmation is visible on 390x844 and one jump away on 320x568"
+  ]
+}

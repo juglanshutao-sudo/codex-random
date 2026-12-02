@@ -40,3 +40,19 @@ fire(ash) = brick
 - SMT-LIB 官方例题用 QF_UF 声明未解释类型和常量，展示 sat/unsat 与模型的用途。这里把一个正等式查询转成对前提的等式推导或可区分两边的模型，命令使用教学用题单格式。完整 SMT-LIB 还覆盖布尔组合、多类型等语法。[SMT-LIB Examples](https://smt-lib.org/examples.shtml)
 
 负责人 Fen P11。练习面向等式推理学习者，核心验收为从文本作答、解释、导出并独立回放，覆盖嵌套与多参数、严格边界和独立关系枚举。实现和示例使用 Python 标准库，源码、证书格式与测试由本项目编写。外部资料仅作算法与语义参考。查看阶段证据、实现取舍和版本复现命令。[阶段记录](STAGES.md)
+
+## 直接使用反例模型
+
+第二问的两个结果分别取值 8 和 9。用以下命令查看使它们不同的整张函数表，并在同一模型中计算新的嵌套项。模型命令先独立回放证书，再逐层求值。
+
+```sh
+python3 kiln.py model examples/kiln.eq evidence/kiln.json --term 'mold(ash)' --term 'cast(ash)' --term 'fire(fire(shale))'
+```
+
+示例中 shale 的值为 0，fire(0) 的值为 3，遗漏的参数组一律映为 0，所以 fire(fire(shale)) 的值为 0。这是一种满足前提的解释。换一个也满足前提的解释，某些项的值可以变化。可重复传入 `--term`，使用题单中已有符号，任意组合它们。[模型输出](evidence/model.txt)
+
+保存整份证书时，每棵树上的成员共享到代表项的推导。验证 640 条相邻常量等式、查询第一个常量等于自己时，证书从 V1 的 4,539,838 字节减到 33,244 字节。运行 `python3 -B bench_members.py` 可复现当前数字；命令会独立回放每份证书。[复现实验](bench_members.py) · [完整对照](STAGES.md)
+
+## 交付核对
+
+已复验版本 `c760b0393ddc`。可在本目录运行 `python3 kiln.py solve examples/periods.eq --explain`。[最终独立复验](../_lab/batches/20261201-fen-781d/reviews/P11-final.md) · [批次记录](../_lab/batches/20261201-fen-781d/report.md)

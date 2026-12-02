@@ -74,3 +74,53 @@ class KilnTests(unittest.TestCase):
                           capture_output=True, text=True)
             self.assertEqual(checked.returncode, 0, checked.stderr)
             self.assertIn('Verified 3 queries', checked.stdout)
+
+    def test_unrelated_query_linear_membership_proofs(self):
+        for n in (80, 320):
+            p = self.parse(''.join(f'x{i}=x{i+1}\n' for i in range(n)) + '? x0=x0\n')
+            c = self.solve(p)
+            self.verify(p, c)
+            self.assertLessEqual(len(c['steps']), 4*n + 1)
+
+    def test_model_can_evaluate_unseen_applications(self):
+        import subprocess, sys
+        def query(term):
+            return subprocess.run([sys.executable, '-B', 'kiln.py', 'model', 'examples/kiln.eq',
+                                   'evidence/kiln.json', '--term', term], text=True, capture_output=True)
+        checked = query('fire(fire(shale))')
+        self.assertEqual(checked.returncode, 0, checked.stderr)
+        self.assertIn('fire(fire(shale)) = class 0', checked.stdout)
+        self.assertIn('fire(0) -> 3', checked.stdout)
+        self.assertIn('otherwise -> 0', checked.stdout)
+        self.assertEqual(query('tray(ash)').returncode, 2)
+        self.assertEqual(query('unfamiliar').returncode, 2)
+
+    def test_semantics_over_all_four_value_unary_models(self):
+        # Four nodes suffice to realize the quotient of this vocabulary.
+        from itertools import combinations, product
+        words = ['a','b','f(a)','f(b)']
+        pairs = list(combinations(range(4), 2))
+        truth_patterns = set()
+        for a, b in product(range(4), repeat=2):
+            for table in product(range(4), repeat=4):
+                values = [a, b, table[a], table[b]]
+                truth_patterns.add(tuple(values[i] == values[j] for i,j in pairs))
+        for mask in range(1 << len(pairs)):
+            active = [k for k in range(len(pairs)) if mask & (1<<k)]
+            models = [pattern for pattern in truth_patterns if all(pattern[k] for k in active)]
+            eqs = [f'{words[i]}={words[j]}' for i,j in pairs]
+            p = self.parse('\n'.join([eqs[k] for k in active] + ['? '+e for e in eqs]))
+            c = self.solve(p)
+            self.assertEqual(c['verdicts'], [all(m[k] for m in models) for k in range(len(eqs))])
+            self.verify(p,c)
+
+    def test_forged_separating_model_even_with_valid_member_proofs(self):
+        p = self.parse("a=b\n? f(a)=f(b)")
+        # Every membership proof checks in isolation. The purported interpretation
+        # still maps its one argument value to two different f-results.
+        forged = {"format": "kiln/1", "steps": [["given", 0], ["refl", 0], ["sym", 0],
+                                                ["refl", 2], ["refl", 3]],
+                  "classes": [0,0,2,3], "members": [1,2,3,4],
+                  "roots": [None], "verdicts": [False]}
+        with self.assertRaisesRegex(ValueError, "multiple values"):
+            self.verify(p, forged)
