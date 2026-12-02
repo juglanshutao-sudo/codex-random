@@ -143,7 +143,7 @@
       "title": "形档验收台",
       "category": "C",
       "owner": "/root/p08",
-      "status": "研发与独立复验通过，等待主分支整合",
+      "status": "已交付主分支并核对远端",
       "exploration": false,
       "reviews": [
         "reviews/final.md",
@@ -152,7 +152,10 @@
       "tested_commit": "8faa1205bc9fbaed8fab0b3080eae2b69346a8c6",
       "source_commit": "8faa1205bc9fbaed8fab0b3080eae2b69346a8c6",
       "evidence": "evidence/v3-extents.json",
-      "demand_evidence": "docs/design.md"
+      "demand_evidence": "docs/design.md",
+      "integrated_verified": true,
+      "delivery_commit": "900064bb82f0e1b368b78d4f727e2d2d742b963a",
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
     },
     "P09": {
       "directory": "brassbluff--13021313--p09",
@@ -171,7 +174,7 @@
       "title": "伞骨下的四时",
       "category": "A",
       "owner": "/root/p10",
-      "status": "研发与独立复验通过，等待主分支整合",
+      "status": "已交付主分支并核对远端",
       "exploration": false,
       "reviews": [
         "reviews/final.md",
@@ -179,7 +182,10 @@
       ],
       "tested_commit": "8faa1205bc9fbaed8fab0b3080eae2b69346a8c6",
       "source_commit": "8faa1205bc9fbaed8fab0b3080eae2b69346a8c6",
-      "evidence": "film/under-one-red-roof.mp4"
+      "evidence": "film/under-one-red-roof.mp4",
+      "integrated_verified": true,
+      "delivery_commit": "900064bb82f0e1b368b78d4f727e2d2d742b963a",
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
     },
     "P11": {
       "directory": "pairseat--13021313--p11",
