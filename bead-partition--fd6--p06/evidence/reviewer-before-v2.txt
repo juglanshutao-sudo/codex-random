@@ -1,0 +1,7 @@
+fixture histogram {'0': 3, '1': 4, '2': 1} trace [{'id': 2, 'selected': False, 'inputs': [{'index': 0, 'name': 'A', 'header_line': 2, 'lines': [4, 4]}, {'index': 1, 'name': 'B', 'header_line': 5, 'lines': [6]}]}, {'id': 3, 'selected': True, 'inputs': [{'index': 0, 'name': 'A', 'header_line': 2, 'lines': []}, {'index': 1, 'name': 'B', 'header_line': 5, 'lines': []}]}] export 3b94311d99ff35edbaa6f1ed97d1b243c9813f4bec54172b3f4a477e5bf8d745
+N=257, 4 expression exports [64, 83, 172, 257] three-group histogram [(0, 46), (1, 114), (2, 86), (3, 11)]
+max topology complement 2147483644 ranges [[3, 4], [6, 2147483647]]
+normal 0 accepted
+serial_underscore 0 accepted
+residue_underscore 0 accepted
+box_underscore 0 accepted

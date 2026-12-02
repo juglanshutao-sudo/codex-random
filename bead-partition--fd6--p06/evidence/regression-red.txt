@@ -1,0 +1,116 @@
+test_duplicate_and_name_order (test_beads.CliTests.test_duplicate_and_name_order) ... ok
+test_exact_and_empty_partition (test_beads.CliTests.test_exact_and_empty_partition) ... ok
+test_export_roundtrip_and_provenance (test_beads.CliTests.test_export_roundtrip_and_provenance) ... ok
+test_out_of_domain_or_missing (test_beads.CliTests.test_out_of_domain_or_missing) ... ok
+test_partition_policy_and_witnesses (test_beads.CliTests.test_partition_policy_and_witnesses) ... ok
+test_sparse_universe_and_export_guard (test_beads.CliTests.test_sparse_universe_and_export_guard) ... ok
+test_duplicate_names_and_bad_headers (test_beads.CoreTests.test_duplicate_names_and_bad_headers) ... ok
+test_expression_matrix (test_beads.CoreTests.test_expression_matrix) ... ok
+test_gro_complete_frame (test_beads.CoreTests.test_gro_complete_frame) ... ok
+test_gro_numeric_syntax_and_record_lines (test_beads.CoreTests.test_gro_numeric_syntax_and_record_lines) ... 
+  test_gro_numeric_syntax_and_record_lines (test_beads.CoreTests.test_gro_numeric_syntax_and_record_lines) (field=1, text='0') ... FAIL
+  test_gro_numeric_syntax_and_record_lines (test_beads.CoreTests.test_gro_numeric_syntax_and_record_lines) (field=1, text='2147483648') ... FAIL
+  test_gro_numeric_syntax_and_record_lines (test_beads.CoreTests.test_gro_numeric_syntax_and_record_lines) (field=2, text='  1_2BEAD     Q    1   0.100   0.000   0.000') ... FAIL
+  test_gro_numeric_syntax_and_record_lines (test_beads.CoreTests.test_gro_numeric_syntax_and_record_lines) (field=2, text='    １BEAD     Q    1   0.100   0.000   0.000') ... FAIL
+  test_gro_numeric_syntax_and_record_lines (test_beads.CoreTests.test_gro_numeric_syntax_and_record_lines) (field=2, text='    1BEAD     Q  1_2   0.100   0.000   0.000') ... FAIL
+  test_gro_numeric_syntax_and_record_lines (test_beads.CoreTests.test_gro_numeric_syntax_and_record_lines) (field=2, text='    1BEAD     Q    ２   0.100   0.000   0.000') ... FAIL
+  test_gro_numeric_syntax_and_record_lines (test_beads.CoreTests.test_gro_numeric_syntax_and_record_lines) (field=-1, text='1_0.0 1 1') ... FAIL
+  test_gro_numeric_syntax_and_record_lines (test_beads.CoreTests.test_gro_numeric_syntax_and_record_lines) (field=-1, text='１.０ 1 1') ... FAIL
+test_gro_numeric_syntax_and_record_lines (test_beads.CoreTests.test_gro_numeric_syntax_and_record_lines) ... ERROR
+test_seeded_algebra_and_coverage (test_beads.CoreTests.test_seeded_algebra_and_coverage) ... ok
+
+======================================================================
+ERROR: test_gro_numeric_syntax_and_record_lines (test_beads.CoreTests.test_gro_numeric_syntax_and_record_lines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/bead-partition--fd6--p06/tests/test_beads.py", line 155, in test_gro_numeric_syntax_and_record_lines
+    self.assertEqual(gro_count(path), 8)
+                     ^^^^^^^^^^^^^^^
+  File "/workspace/codex-random/bead-partition--fd6--p06/beadcore.py", line 156, in gro_count
+    raise Invalid(f"{path}:2: invalid particle count")
+beadcore.Invalid: /tmp/tmpm6j00q8i/numbers.gro:2: invalid particle count
+
+======================================================================
+FAIL: test_gro_numeric_syntax_and_record_lines (test_beads.CoreTests.test_gro_numeric_syntax_and_record_lines) (field=1, text='0')
+----------------------------------------------------------------------
+beadcore.Invalid: particle count must be between 1 and 2147483647
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/codex-random/bead-partition--fd6--p06/tests/test_beads.py", line 147, in test_gro_numeric_syntax_and_record_lines
+    with self.subTest(field=field, text=text), self.assertRaisesRegex(Invalid, f":{line_number}:"):
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ":2:" does not match "particle count must be between 1 and 2147483647"
+
+======================================================================
+FAIL: test_gro_numeric_syntax_and_record_lines (test_beads.CoreTests.test_gro_numeric_syntax_and_record_lines) (field=1, text='2147483648')
+----------------------------------------------------------------------
+beadcore.Invalid: particle count must be between 1 and 2147483647
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/codex-random/bead-partition--fd6--p06/tests/test_beads.py", line 147, in test_gro_numeric_syntax_and_record_lines
+    with self.subTest(field=field, text=text), self.assertRaisesRegex(Invalid, f":{line_number}:"):
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ":2:" does not match "particle count must be between 1 and 2147483647"
+
+======================================================================
+FAIL: test_gro_numeric_syntax_and_record_lines (test_beads.CoreTests.test_gro_numeric_syntax_and_record_lines) (field=2, text='  1_2BEAD     Q    1   0.100   0.000   0.000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/bead-partition--fd6--p06/tests/test_beads.py", line 147, in test_gro_numeric_syntax_and_record_lines
+    with self.subTest(field=field, text=text), self.assertRaisesRegex(Invalid, f":{line_number}:"):
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Invalid not raised
+
+======================================================================
+FAIL: test_gro_numeric_syntax_and_record_lines (test_beads.CoreTests.test_gro_numeric_syntax_and_record_lines) (field=2, text='    １BEAD     Q    1   0.100   0.000   0.000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/bead-partition--fd6--p06/tests/test_beads.py", line 147, in test_gro_numeric_syntax_and_record_lines
+    with self.subTest(field=field, text=text), self.assertRaisesRegex(Invalid, f":{line_number}:"):
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Invalid not raised
+
+======================================================================
+FAIL: test_gro_numeric_syntax_and_record_lines (test_beads.CoreTests.test_gro_numeric_syntax_and_record_lines) (field=2, text='    1BEAD     Q  1_2   0.100   0.000   0.000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/bead-partition--fd6--p06/tests/test_beads.py", line 147, in test_gro_numeric_syntax_and_record_lines
+    with self.subTest(field=field, text=text), self.assertRaisesRegex(Invalid, f":{line_number}:"):
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Invalid not raised
+
+======================================================================
+FAIL: test_gro_numeric_syntax_and_record_lines (test_beads.CoreTests.test_gro_numeric_syntax_and_record_lines) (field=2, text='    1BEAD     Q    ２   0.100   0.000   0.000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/bead-partition--fd6--p06/tests/test_beads.py", line 147, in test_gro_numeric_syntax_and_record_lines
+    with self.subTest(field=field, text=text), self.assertRaisesRegex(Invalid, f":{line_number}:"):
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Invalid not raised
+
+======================================================================
+FAIL: test_gro_numeric_syntax_and_record_lines (test_beads.CoreTests.test_gro_numeric_syntax_and_record_lines) (field=-1, text='1_0.0 1 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/bead-partition--fd6--p06/tests/test_beads.py", line 147, in test_gro_numeric_syntax_and_record_lines
+    with self.subTest(field=field, text=text), self.assertRaisesRegex(Invalid, f":{line_number}:"):
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Invalid not raised
+
+======================================================================
+FAIL: test_gro_numeric_syntax_and_record_lines (test_beads.CoreTests.test_gro_numeric_syntax_and_record_lines) (field=-1, text='１.０ 1 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/bead-partition--fd6--p06/tests/test_beads.py", line 147, in test_gro_numeric_syntax_and_record_lines
+    with self.subTest(field=field, text=text), self.assertRaisesRegex(Invalid, f":{line_number}:"):
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Invalid not raised
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.155s
+
+FAILED (failures=8, errors=1)

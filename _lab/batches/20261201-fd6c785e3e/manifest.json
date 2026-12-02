@@ -1,0 +1,410 @@
+[
+  {
+    "slot": "P01",
+    "directory": "rate-reversal--fd6--p01",
+    "owner": "/root/p01",
+    "status": "review_passed",
+    "exploratory": true,
+    "demand": false,
+    "evidence": {
+      "data/mix.json": "1a037395f530fc9caf7c8625568a34e548423d6c1050e3525146c5b7bbcc10d6",
+      "DESIGN.md": "f997b83a2bcc87339dd09ef44cf73c6383cea9165d7ec06a88952beba204c1d2",
+      "README.md": "f0d02ab2d3d17e88d2437cb394e7572b8260fb0fc60917176522d4c836b90eb6",
+      "REVIEW.md": "54c0d5036b8ed5ed57563e8c29097af954dbb1d880e4d72916dab50d89cf2041",
+      "project.json": "033d6ce596e82d1ff80ee0abea031221208e88c1227896e44ef2326f3676a9a2"
+    },
+    "source_revision": "b55843b55abef95b03f8e62804f9a6ee6e69ef24",
+    "reviews": [
+      {
+        "reviewer": "/root/rv_lit",
+        "report": "reviews/lit-final.md",
+        "verdict": "pass"
+      },
+      {
+        "reviewer": "/root/rv_method",
+        "report": "reviews/method-final.md",
+        "verdict": "pass"
+      },
+      {
+        "reviewer": "/root/p05",
+        "report": "reviews/repro-final.md",
+        "verdict": "pass"
+      }
+    ]
+  },
+  {
+    "slot": "P02",
+    "directory": "stopping-ledger--fd6--p02",
+    "owner": "/root/p02",
+    "status": "review_passed",
+    "exploratory": true,
+    "demand": false,
+    "evidence": {
+      "evidence/dependence.csv": "7e1b68f4a4420e9cd1cafd9fdaf42c5ce11e5e31b8d29ea2304b56f3dc0944bc",
+      "DESIGN.md": "5e93263d3c5e6609baa28ee73a8b0c1ba909241810bc088c1acfd2168f5de702",
+      "README.md": "69f74368fb9d849d4e7b2d63e838d1bf3f46c57fcad5c1ce0f6c3e8fa288640d",
+      "REVIEW.md": "7e4094dfc2f250310e933476363daf52159138ecf5079e1c93be003dd36bf2e4",
+      "project.json": "59e1ae5027570a658d2ada72535eac60682a16a9101d52c9bb047cb2ec214948"
+    },
+    "source_revision": "bad53ac421b3af539aa3300685bd66c77003a7b5",
+    "reviews": [
+      {
+        "reviewer": "/root/rv_lit",
+        "report": "reviews/lit-final.md",
+        "verdict": "pass"
+      },
+      {
+        "reviewer": "/root/rv_method",
+        "report": "reviews/method-final.md",
+        "verdict": "pass"
+      },
+      {
+        "reviewer": "/root/p05",
+        "report": "reviews/repro-final.md",
+        "verdict": "pass"
+      }
+    ]
+  },
+  {
+    "slot": "P03",
+    "directory": "counter-eclipse--fd6--p03",
+    "owner": "/root/p03",
+    "status": "review_passed",
+    "exploratory": true,
+    "demand": false,
+    "evidence": {
+      "FINITE_COUNTS.md": "46b4325bbcd4a61e5ba6f6b0f7c70071d0cf9d1027aa85521e6430a277e8368b",
+      "DESIGN.md": "faa8354fa4a29cc56b09832d02f11eeebd4eb9d7b59c7cf0021b8a33ebc504d6",
+      "README.md": "6b5624949f52a8e7017ea51d7cf4d6a64fbae0dc444231dd5a824c74c2bd507d",
+      "REVIEW.md": "74e5f24befc8d277d706b0dffdb1016481dd673b9d8b5b7979dbb7aa6874a2a4",
+      "project.json": "0299ada5c40f2b8a0f6019e0873873d206440ba3c6eb9904652a64fcbebd0464"
+    },
+    "source_revision": "c1fb7cb96137eef1795913d17f8718f4984395c2",
+    "reviews": [
+      {
+        "reviewer": "/root/rv_lit",
+        "report": "reviews/lit-final.md",
+        "verdict": "pass"
+      },
+      {
+        "reviewer": "/root/rv_method",
+        "report": "reviews/method-final.md",
+        "verdict": "pass"
+      },
+      {
+        "reviewer": "/root/p05",
+        "report": "reviews/repro-final.md",
+        "verdict": "pass"
+      }
+    ]
+  },
+  {
+    "slot": "P04",
+    "directory": "disparity-horizon--fd6--p04",
+    "owner": "/root/p04",
+    "status": "review_passed",
+    "exploratory": true,
+    "demand": false,
+    "evidence": {
+      "PHASES.md": "53ff4cd1f2777a37d127ed39c5b6afb221b9099f640663ab067f7690d6b6fc7c",
+      "DESIGN.md": "cc65cc029fe62574576574e3b0eec5c2961edb9a2b51e6fa70ea968b2eaad45c",
+      "README.md": "6ea6f4ea8e7f79c2e24c3739b0162ed0e3c4715767a8c67ed2918bbec0a6f709",
+      "REVIEW.md": "5e009c26b63bce98419e61376f7caa8b699e7b227bdbdc3ff7bf7a9d7b494c22",
+      "project.json": "edf37385835cd10e331ddf283976dd8fd670006046ab098206aa787a95132c44"
+    },
+    "source_revision": "2ce4b7e3dcc87379a5b57526366f25fbec28a56f",
+    "reviews": [
+      {
+        "reviewer": "/root/rv_lit",
+        "report": "reviews/lit-final.md",
+        "verdict": "pass"
+      },
+      {
+        "reviewer": "/root/rv_method",
+        "report": "reviews/method-final.md",
+        "verdict": "pass"
+      },
+      {
+        "reviewer": "/root/p05",
+        "report": "reviews/repro-final.md",
+        "verdict": "pass"
+      }
+    ]
+  },
+  {
+    "slot": "P05",
+    "directory": "blorb-atlas--fd6--p05",
+    "owner": "/root/p05",
+    "status": "review_passed",
+    "exploratory": false,
+    "demand": true,
+    "evidence": {
+      "evidence/v3-exports.json": "7729fd99a2658c6a792e206ac016ce5385211c0c44f8e3d2281e0dcf9f7d6950",
+      "DESIGN.md": "a384521c8aa21e51e7dedecbbd354fef89f5e0959ec5e27644ed7c13d9230299",
+      "README.md": "debbca728899957719720ff0e6cbac1cf2c10c08f1a019af8480f50d9dd6f893",
+      "REVIEW.md": "3ae18879d935e9786d8bef4187d9928d12a02dfbef0d48bc4a85e7c6ef419c18",
+      "project.json": "0fd9568af1d2e20b555bff1d59e65d934cdb55ad171437b60c2715f99ec4a4e4"
+    },
+    "source_revision": "52d896744e733a3d8410332eebcd012662f5cc50",
+    "reviews": [
+      {
+        "reviewer": "/root/rv_tools",
+        "report": "reviews/tools-final.md",
+        "verdict": "pass"
+      }
+    ]
+  },
+  {
+    "slot": "P06",
+    "directory": "bead-partition--fd6--p06",
+    "owner": "/root/p06",
+    "status": "review_passed",
+    "exploratory": false,
+    "demand": true,
+    "evidence": {
+      "evidence/native-v3.json": "2c6fb5da4bd170de3cd4d05bd211b541656bcf38bd237eae0f7c2c01c5f580e6",
+      "DESIGN.md": "65671ad1aa6ca873524c0bb9fa154d239f878682c96a20dd1f325da98ed72b56",
+      "README.md": "1963982234f361177306e37467eba174487c89dbc1279725410ea68777fe5102",
+      "REVIEW.md": "fd1d2fd243d811b12df3c4100f83a18d8a1854a8e6a5360c993d8c34c8b8ee46",
+      "project.json": "3d2d2415432bf8fe9f4ee552017e2acb2b93ff06816b31d7335d4c3aa58e8f41"
+    },
+    "source_revision": "ccff5c76cf3d0651b87f274dc91f44a260524042",
+    "reviews": [
+      {
+        "reviewer": "/root/rv_tools",
+        "report": "reviews/tools-final.md",
+        "verdict": "pass"
+      }
+    ]
+  },
+  {
+    "slot": "P07",
+    "directory": "anchor-retime--fd6--p07",
+    "owner": "/root/p07",
+    "status": "review_passed",
+    "exploratory": false,
+    "demand": true,
+    "evidence": {
+      "evidence/observations-after.json": "27407364982401b96ab60e26a39fa1b569a692b12c4c3ba92c6d0581c80812d4",
+      "DESIGN.md": "0e4ed5c65dcc871e3bf2cfe5a963f1a75d5d1d1228096802ceea63e4ffdf55af",
+      "README.md": "38de9c3798fc9cf9fcdb570bba412dc1b7ce57fce8a92d910c12d9f1acf90583",
+      "REVIEW.md": "591fd17ae3f32e9162a2c21e2288835f58b7e36b54ac596cd90e3f0db3984522",
+      "project.json": "8b105a900b240f95c5e9c3a5a1890ea5966ab9bd8e3f8a54097fbea8c616d72b"
+    },
+    "source_revision": "fca95b4814d21aad96d1c7803cfb99cdca52f81b",
+    "reviews": [
+      {
+        "reviewer": "/root/rv_tools",
+        "report": "reviews/tools-final.md",
+        "verdict": "pass"
+      }
+    ]
+  },
+  {
+    "slot": "P08",
+    "directory": "shelf-return--fd6--p08",
+    "owner": "/root/p08",
+    "status": "review_passed",
+    "exploratory": false,
+    "demand": true,
+    "evidence": {
+      "evidence/rescan-transcript.txt": "35e0322acc99d35b755a7440bc5f1c1f044db6fe3b636cd0bba7a426141548bc",
+      "DESIGN.md": "fdd870111a1e3a321ded51498ec92cbea759e14fc830deb61065510355753123",
+      "README.md": "aa8804fb1ab7b712fafee41593ea88567075505cda89ced036d4b3c8779fdc48",
+      "REVIEW.md": "768772a7ad66097f6c33126096b0e09b5757008bf112d3b87a6fe3e6df66c15a",
+      "project.json": "c46b50e8e76f5e151c6bd63bff57e11802138237b2f0e54a2cf4ecdcdd1912a7"
+    },
+    "source_revision": "af04f71759839f42270f2b6769d3023b53ee2c9c",
+    "reviews": [
+      {
+        "reviewer": "/root/rv_tools",
+        "report": "reviews/tools-final.md",
+        "verdict": "pass"
+      }
+    ]
+  },
+  {
+    "slot": "P09",
+    "directory": "four-corners--fd6--p09",
+    "owner": "/root/p09",
+    "status": "review_passed",
+    "exploratory": false,
+    "demand": false,
+    "evidence": {
+      "demo/four-corners.pdf": "16c3dae1b5c19125bb283b7abe4132793e4833374b5ba3d03a5291ff17d7382b",
+      "DESIGN.md": "035c65e41246497f4991e3faf16f2781e9fad0dd176d90683d770066da938249",
+      "README.md": "4812dc35958dd6eecee681253aa4dd4d1bdf2083b2491fdc55bc783f469a107b",
+      "REVIEW.md": "7c2f3becb5556798035c99e4fab41d572d4eb4c4fc292f3e9307d9645c5a6ed0",
+      "project.json": "5a22f93aeeef2fcbb5bbbd0ea183f63ef5e58ab3c7a1774e77f2a227bc461788"
+    },
+    "source_revision": "6508137260ea2da32ac4736f058e00f24356a547",
+    "reviews": [
+      {
+        "reviewer": "/root/rv_visual",
+        "report": "reviews/art-final.md",
+        "verdict": "pass"
+      }
+    ]
+  },
+  {
+    "slot": "P10",
+    "directory": "facet-ledger--fd6--p10",
+    "owner": "/root/p10",
+    "status": "review_passed",
+    "exploratory": false,
+    "demand": false,
+    "evidence": {
+      "evidence/meridian-sheet.pdf": "c133226b310d82b6c78f74b5f32d6b617293275214a25e22598839f6f597e95d",
+      "DESIGN.md": "fd4ee4cb061b1ea36a775423a39c5fca3211f005216f3efe20dad1b942fe8fae",
+      "README.md": "3f90eb1527b4b568513a7b5f48bc5fec9c691f73f1e071e7b9c9a6751fccc367",
+      "REVIEW.md": "a696c98afc1ec27d5763f46ecd72598059fe2ad10a98c24ddc8d01750867c19d",
+      "project.json": "f0c53acc34a1c8bfabcf99e04730edc0c8b4ea941178771028191ae8cad4cfd3"
+    },
+    "source_revision": "d63803ff83489be934048096eb64c5643c5af78d",
+    "reviews": [
+      {
+        "reviewer": "/root/rv_visual",
+        "report": "reviews/art-final.md",
+        "verdict": "pass"
+      }
+    ]
+  },
+  {
+    "slot": "P11",
+    "directory": "thunk-ledger--fd6--p11",
+    "owner": "/root/p11",
+    "status": "review_passed",
+    "exploratory": false,
+    "demand": false,
+    "evidence": {
+      "evidence/binder-profile.txt": "d5061399eee3252a44f0819b514780b63fc122d98125eedb04f853cbd5e171cd",
+      "DESIGN.md": "25532fac47d6e3d5dcb1c280eecd30848808f36a9fe2f09544e065a876807eea",
+      "README.md": "aca3e30ca2c4cc9af2dec04d5df20e07c9a19e155add57a10049545901e48a9d",
+      "REVIEW.md": "a43e57f5c6170cab174e2770fcae59fff069cbd0c191a6d2bd702835259b4e3f",
+      "project.json": "698173a1bbf825576bdcbe9ac32d82b996d4981df8bfa12347b3d0ba8ca86830"
+    },
+    "source_revision": "274a61743906a8642bd0da24568f77d99e9fed71",
+    "reviews": [
+      {
+        "reviewer": "/root/rv_systems",
+        "report": "reviews/p11-final.md",
+        "verdict": "pass"
+      }
+    ]
+  },
+  {
+    "slot": "P12",
+    "directory": "echo-conservatory--fd6--p12",
+    "owner": "/root/p12",
+    "status": "review_passed",
+    "exploratory": false,
+    "demand": false,
+    "evidence": {
+      "evidence/pocket-echo.png": "8d84ae7d0bc84e8a3468e766de593d1b410ff8b5c7771f615c7a965e1d483801",
+      "DESIGN.md": "48251debed3a47c6dcc01ea8d6b72b016b441119ee6fb63304dc01e4cd3fd790",
+      "README.md": "7bf94823884dde0705f9e3c2d9ee2bda1b51d6d2cfb4621a1178be93f38ede26",
+      "REVIEW.md": "7c62c6d6ca89ed1c5d2d4b65d9748dd194032cb89ca25e6c276f81e6ecc21a93",
+      "project.json": "146ae9cee11786f6b12f77155a997caa783e80090df13c48144f0a56ebb69565"
+    },
+    "source_revision": "3c8607a27a8bd299ce96e4ae581dde7f26e82052",
+    "reviews": [
+      {
+        "reviewer": "/root/rv_visual",
+        "report": "reviews/art-final.md",
+        "verdict": "pass"
+      }
+    ]
+  },
+  {
+    "slot": "P13",
+    "directory": "spectral-still--fd6--p13",
+    "owner": "/root/p13",
+    "status": "review_passed",
+    "exploratory": false,
+    "demand": false,
+    "evidence": {
+      "examples/thaw-marked.wav": "65da3fb90ce33d06fd06369256ca812bb8b510cd519632fb8f6f18f9c578bf1b",
+      "DESIGN.md": "433e8e9339e9a0769650aed251935ed1c454923472ce8aff5889b07dadc8c7a4",
+      "README.md": "07700fe56b57eb01e5f2a1a4815ff2fca0d3c4ddc8012fd7a88e0a9c2f6124b0",
+      "REVIEW.md": "744d4c6404c268f55f4580728ac0031b3c9c94134203d055f802a97d8b2e9901",
+      "project.json": "71d638c38d03e3139514163b7016f34f9fae7aad3fcda196efbc0072306ebac6"
+    },
+    "source_revision": "22e86f3dd1d0d13aa98cd6ab3fbc378407486333",
+    "reviews": [
+      {
+        "reviewer": "/root/rv_systems",
+        "report": "reviews/systems-final.md",
+        "verdict": "pass"
+      }
+    ]
+  },
+  {
+    "slot": "P14",
+    "directory": "label-council--fd6--p14",
+    "owner": "/root/p14",
+    "status": "review_passed",
+    "exploratory": false,
+    "demand": true,
+    "evidence": {
+      "evidence/copied-pair-agreement.json": "0168f63ea99f1644e63964254bf51c2f451bd0398d0e2bb8ee060f49999b19b0",
+      "DESIGN.md": "54e0952becf0759169432185fa20fcf65816e394c53ee112679fbd327fd845cf",
+      "README.md": "e7b81ea052b20c9e09e0a08c7240ff70481b4aae1fbbb19a3281c2dd0ae7cd51",
+      "REVIEW.md": "8b61e5f86920dbbc5c56e8028f7959e3d8f56daceb83c3f0c7e51177935d48ba",
+      "project.json": "dc12283b09c920f825094163a5f7001359d5f5483bb8a3dcf73e0b49059e2012"
+    },
+    "source_revision": "b32236baeeb7ac41617b958e76b6e9fb77a32d04",
+    "reviews": [
+      {
+        "reviewer": "/root/rv_systems",
+        "report": "reviews/systems-final.md",
+        "verdict": "pass"
+      }
+    ]
+  },
+  {
+    "slot": "P15",
+    "directory": "night-queue--fd6--p15",
+    "owner": "/root/p15",
+    "status": "review_passed",
+    "exploratory": false,
+    "demand": true,
+    "evidence": {
+      "evidence/margin.json": "8208b19a1a03fb225ff892995c62b4f7a9d388a820647a78bfd3e6f862919e4b",
+      "DESIGN.md": "cf6f1c940599142c5c4c459e50a05f2d8a9f6d0798789cca9f993168f7db002b",
+      "README.md": "c02a753573214be776ddd223dcdbc0c927d8142a5dc7427b847fe701e228f43f",
+      "REVIEW.md": "da98120b6395ad4ddee2069fb3530f1e66756646b06b9bce2a82bf96fdfa1194",
+      "project.json": "81216f1079d2dc7657c762107bce0a55765c7ddabe760ff8919661df2b5306cb"
+    },
+    "source_revision": "50eb9735881ed09b542f25fc7d8446f6fc081842",
+    "reviews": [
+      {
+        "reviewer": "/root/rv_systems",
+        "report": "reviews/systems-final.md",
+        "verdict": "pass"
+      }
+    ]
+  },
+  {
+    "slot": "P16",
+    "directory": "bag-ledger--fd6--p16",
+    "owner": "/root/p16",
+    "status": "review_passed",
+    "exploratory": false,
+    "demand": false,
+    "evidence": {
+      "evidence/query-comparison.txt": "324374463b0766624fd7356dc04658790ae31c04a046bb45a9b0ab9663559cf4",
+      "DESIGN.md": "0f89adeb83abddd8fe4b3d843380bdbf0188bf94afbcb843af3d9b8def37c977",
+      "README.md": "7979da5a05e1361873b5a64f39942773f7d60234aef199789920d2b91d4eb1e1",
+      "REVIEW.md": "0c2715705947894f562c7b1a0c299b0c8b7d674f78fbb4a345004a605fd6f596",
+      "project.json": "02b761909780eb7f6ddb207d573d2d5d91a37396fe623ecdfdbe1d0bfb82e6ab"
+    },
+    "source_revision": "6508137260ea2da32ac4736f058e00f24356a547",
+    "reviews": [
+      {
+        "reviewer": "/root/rv_systems",
+        "report": "reviews/systems-final.md",
+        "verdict": "pass"
+      }
+    ]
+  }
+]

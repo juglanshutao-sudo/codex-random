@@ -1,0 +1,47 @@
+usage: facet.py [-h] {proof,verify,compare} ...
+
+Proof-cut a faceting schedule and reopen its evidence.
+
+positional arguments:
+  {proof,verify,compare}
+    proof               replay a JSON design into a new proof directory
+    verify              reopen a saved proof and replay all five artifacts
+    compare             compare plane histories and final facet survival
+
+options:
+  -h, --help            show this help message and exit
+verify: Meridian · high table | 25 cuts | 25 surviving faces | 87.417388 mm³ | evidence/meridian
+{
+  "first_changed_plane_step": 25,
+  "left_volume_mm3": 87.41738782930149,
+  "right_volume_mm3": 57.58037360612498,
+  "right_minus_left_mm3": -29.83701422317651,
+  "step_labels_only_on_left": [
+    "F017",
+    "F018",
+    "F019",
+    "F020",
+    "F021",
+    "F022",
+    "F023",
+    "F024"
+  ],
+  "step_labels_only_on_right": []
+}
+test_canonical_axes_and_reference_depth (test_proof.Proof.test_canonical_axes_and_reference_depth) ... ok
+test_corner_against_simplex (test_proof.Proof.test_corner_against_simplex) ... ok
+test_degenerate_plane_through_edges (test_proof.Proof.test_degenerate_plane_through_edges) ... ok
+test_invalid_design_cli_is_distinct_from_empty (test_proof.Proof.test_invalid_design_cli_is_distinct_from_empty) ... ok
+test_many_planes (test_proof.Proof.test_many_planes) ... ok
+test_measurement_witnesses_and_octant_symmetry (test_proof.Proof.test_measurement_witnesses_and_octant_symmetry) ... ok
+test_noop_events_and_empty (test_proof.Proof.test_noop_events_and_empty) ... ok
+test_print_projection_visible_faces (test_proof.Proof.test_print_projection_visible_faces) ... ok
+test_reopen_and_detect_altered_trace (test_proof.Proof.test_reopen_and_detect_altered_trace) ... ok
+test_scale_covariance (test_proof.Proof.test_scale_covariance) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.281s
+
+OK
+Pages:           1
+Page size:       841.89 x 595.276 pts (A4)

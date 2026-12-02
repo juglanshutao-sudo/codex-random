@@ -1,0 +1,65 @@
+{
+  "blorbtool_sha256": "9ebc588b5606f8db33da549d0764c8322bc56f321a7da6a15d54d18c58ce1850",
+  "source_sha256": "3a85454b648fe8e604711489efcac74cb1aba696a1250b7519bd096cb4d7a17c",
+  "results": [
+    {
+      "usage": "Exec",
+      "number": 0,
+      "comparison": "identical",
+      "status": "written",
+      "path": "story.z5",
+      "start": 122,
+      "end": 1290,
+      "bytes": 1168,
+      "includes_chunk_header": false,
+      "sha256": "5127a5b24cc90393be572bff8b0472f60d91a159f194e77c6fb1a21063261c75"
+    },
+    {
+      "usage": "Pict",
+      "number": 7,
+      "comparison": "identical",
+      "status": "written",
+      "path": "cover.png",
+      "start": 1314,
+      "end": 1552,
+      "bytes": 238,
+      "includes_chunk_header": false,
+      "sha256": "36d5498c649cc799e2064df3396bee0e89be2065481a27563dd401a0a8669024",
+      "decoder": {
+        "codec_name": "png",
+        "width": 48,
+        "height": 48
+      }
+    },
+    {
+      "usage": "Snd",
+      "number": 3,
+      "comparison": "identical",
+      "status": "written",
+      "path": "bell.aiff",
+      "start": 1552,
+      "end": 7206,
+      "bytes": 5654,
+      "includes_chunk_header": true,
+      "sha256": "9185413d7c946bbfcb20371eab9a2155f134be39f99050bebd2abe6219a765fa",
+      "decoder": {
+        "codec_name": "pcm_s16be",
+        "sample_rate": "8000",
+        "channels": 1,
+        "duration": "0.350000"
+      }
+    },
+    {
+      "usage": "Data",
+      "number": 1,
+      "comparison": "identical",
+      "status": "written",
+      "path": "register.txt",
+      "start": 7214,
+      "end": 7245,
+      "bytes": 31,
+      "includes_chunk_header": false,
+      "sha256": "e0b3a59049d764894e314473e67ab5095760030adf136c48638bf5f4c2851742"
+    }
+  ]
+}

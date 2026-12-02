@@ -1,0 +1,26 @@
+test_oclc_documented_extended_class (test_shelf.Filing.test_oclc_documented_extended_class) ... ok
+test_second_cutter_and_split_components (test_shelf.Filing.test_second_cutter_and_split_components) ... ok
+test_unsupported_labels (test_shelf.Filing.test_unsupported_labels) ... ok
+test_whole_numbers_and_exact_fraction (test_shelf.Filing.test_whole_numbers_and_exact_fraction) ... ok
+test_yale_cutter_and_dates (test_shelf.Filing.test_yale_cutter_and_dates) ... ok
+test_all_720_six_book_permutations_against_graph_distance (test_shelf.Motion.test_all_720_six_book_permutations_against_graph_distance) ... ok
+test_all_small_tied_shelves_with_exhaustive_subsequences (test_shelf.Motion.test_all_small_tied_shelves_with_exhaustive_subsequences) ... ok
+test_single_displacement_and_adjacent_swap (test_shelf.Motion.test_single_displacement_and_adjacent_swap) ... ok
+test_tampering_with_plan_is_detected (test_shelf.Motion.test_tampering_with_plan_is_detected) ... ok
+test_discrepancies_report_positions_and_scope (test_shelf.Rescan.test_discrepancies_report_positions_and_scope) ... ok
+test_empty_membership_cases (test_shelf.Rescan.test_empty_membership_cases) ... ok
+test_exact_copy_order_and_zero_exit (test_shelf.Rescan.test_exact_copy_order_and_zero_exit) ... ok
+test_invalid_scan_manifest_and_double_stdin (test_shelf.Rescan.test_invalid_scan_manifest_and_double_stdin) ... ok
+test_recovery_witness_from_observed_order (test_shelf.Rescan.test_recovery_witness_from_observed_order) ... ok
+test_demo_plan_replays_to_stable_csv (test_shelf.Workflow.test_demo_plan_replays_to_stable_csv) ... ok
+test_file_pipe_utf8_and_crlf_parity (test_shelf.Workflow.test_file_pipe_utf8_and_crlf_parity) ... ok
+test_malformed_csv_and_empty_shelf (test_shelf.Workflow.test_malformed_csv_and_empty_shelf) ... ok
+test_rejects_stale_scan_and_duplicate_json_fields (test_shelf.Workflow.test_rejects_stale_scan_and_duplicate_json_fields) ... ok
+test_rejects_unknown_label_and_ids_with_lines (test_shelf.Workflow.test_rejects_unknown_label_and_ids_with_lines) ... ok
+test_scanner_catalog_join_records_evidence (test_shelf.Workflow.test_scanner_catalog_join_records_evidence) ... ok
+test_shuffled_large_shelf (test_shelf.Workflow.test_shuffled_large_shelf) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 2.766s
+
+OK
