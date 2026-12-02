@@ -1,0 +1,505 @@
+{
+  "name": "Copper selvedge",
+  "instructions": [
+    {
+      "step": 1,
+      "site": "S1",
+      "pin": [
+        10,
+        15
+      ],
+      "pinSide": "middle",
+      "moves": "CTC",
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "incoming": [
+        "Copper",
+        "Flax",
+        "Indigo",
+        "Sage"
+      ],
+      "outputs": [
+        [
+          "Indigo",
+          "Sage"
+        ],
+        [
+          "Copper",
+          "Flax"
+        ]
+      ]
+    },
+    {
+      "step": 2,
+      "site": "S2",
+      "pin": [
+        23,
+        17
+      ],
+      "pinSide": "middle",
+      "moves": "CT",
+      "inputs": [
+        "S1.R",
+        "C"
+      ],
+      "incoming": [
+        "Copper",
+        "Flax",
+        "Ochre",
+        "Pine"
+      ],
+      "outputs": [
+        [
+          "Ochre",
+          "Copper"
+        ],
+        [
+          "Pine",
+          "Flax"
+        ]
+      ]
+    },
+    {
+      "step": 3,
+      "site": "S3",
+      "pin": [
+        39,
+        19
+      ],
+      "pinSide": "right",
+      "moves": "CTC",
+      "inputs": [
+        "S2.R",
+        "D"
+      ],
+      "incoming": [
+        "Pine",
+        "Flax",
+        "Plum",
+        "Slate"
+      ],
+      "outputs": [
+        [
+          "Plum",
+          "Slate"
+        ],
+        [
+          "Pine",
+          "Flax"
+        ]
+      ]
+    },
+    {
+      "step": 4,
+      "site": "S4",
+      "pin": [
+        36,
+        31
+      ],
+      "pinSide": "middle",
+      "moves": "CTC",
+      "inputs": [
+        "S3.L",
+        "S3.R"
+      ],
+      "incoming": [
+        "Plum",
+        "Slate",
+        "Pine",
+        "Flax"
+      ],
+      "outputs": [
+        [
+          "Pine",
+          "Flax"
+        ],
+        [
+          "Plum",
+          "Slate"
+        ]
+      ]
+    },
+    {
+      "step": 5,
+      "site": "S5",
+      "pin": [
+        22,
+        33
+      ],
+      "pinSide": "middle",
+      "moves": "CT",
+      "inputs": [
+        "S2.L",
+        "S4.L"
+      ],
+      "incoming": [
+        "Ochre",
+        "Copper",
+        "Pine",
+        "Flax"
+      ],
+      "outputs": [
+        [
+          "Pine",
+          "Ochre"
+        ],
+        [
+          "Flax",
+          "Copper"
+        ]
+      ]
+    },
+    {
+      "step": 6,
+      "site": "S6",
+      "pin": [
+        5,
+        35
+      ],
+      "pinSide": "left",
+      "moves": "CTC",
+      "inputs": [
+        "S1.L",
+        "S5.L"
+      ],
+      "incoming": [
+        "Indigo",
+        "Sage",
+        "Pine",
+        "Ochre"
+      ],
+      "outputs": [
+        [
+          "Pine",
+          "Ochre"
+        ],
+        [
+          "Indigo",
+          "Sage"
+        ]
+      ]
+    },
+    {
+      "step": 7,
+      "site": "S7",
+      "pin": [
+        9,
+        47
+      ],
+      "pinSide": "middle",
+      "moves": "CT",
+      "inputs": [
+        "S6.L",
+        "S6.R"
+      ],
+      "incoming": [
+        "Pine",
+        "Ochre",
+        "Indigo",
+        "Sage"
+      ],
+      "outputs": [
+        [
+          "Indigo",
+          "Pine"
+        ],
+        [
+          "Sage",
+          "Ochre"
+        ]
+      ]
+    },
+    {
+      "step": 8,
+      "site": "S8",
+      "pin": [
+        23,
+        49
+      ],
+      "pinSide": "middle",
+      "moves": "CTC",
+      "inputs": [
+        "S7.R",
+        "S5.R"
+      ],
+      "incoming": [
+        "Sage",
+        "Ochre",
+        "Flax",
+        "Copper"
+      ],
+      "outputs": [
+        [
+          "Flax",
+          "Copper"
+        ],
+        [
+          "Sage",
+          "Ochre"
+        ]
+      ]
+    },
+    {
+      "step": 9,
+      "site": "S9",
+      "pin": [
+        38,
+        51
+      ],
+      "pinSide": "right",
+      "moves": "CTC",
+      "inputs": [
+        "S8.R",
+        "S4.R"
+      ],
+      "incoming": [
+        "Sage",
+        "Ochre",
+        "Plum",
+        "Slate"
+      ],
+      "outputs": [
+        [
+          "Plum",
+          "Slate"
+        ],
+        [
+          "Sage",
+          "Ochre"
+        ]
+      ]
+    }
+  ],
+  "traces": {
+    "Copper": {
+      "hang": "A",
+      "visits": [
+        {
+          "step": 1,
+          "outlet": "S1.R",
+          "partner": "Flax"
+        },
+        {
+          "step": 2,
+          "outlet": "S2.L",
+          "partner": "Ochre"
+        },
+        {
+          "step": 5,
+          "outlet": "S5.R",
+          "partner": "Flax"
+        },
+        {
+          "step": 8,
+          "outlet": "S8.L",
+          "partner": "Flax"
+        }
+      ],
+      "exit": "S8.L"
+    },
+    "Flax": {
+      "hang": "A",
+      "visits": [
+        {
+          "step": 1,
+          "outlet": "S1.R",
+          "partner": "Copper"
+        },
+        {
+          "step": 2,
+          "outlet": "S2.R",
+          "partner": "Pine"
+        },
+        {
+          "step": 3,
+          "outlet": "S3.R",
+          "partner": "Pine"
+        },
+        {
+          "step": 4,
+          "outlet": "S4.L",
+          "partner": "Pine"
+        },
+        {
+          "step": 5,
+          "outlet": "S5.R",
+          "partner": "Copper"
+        },
+        {
+          "step": 8,
+          "outlet": "S8.L",
+          "partner": "Copper"
+        }
+      ],
+      "exit": "S8.L"
+    },
+    "Indigo": {
+      "hang": "B",
+      "visits": [
+        {
+          "step": 1,
+          "outlet": "S1.L",
+          "partner": "Sage"
+        },
+        {
+          "step": 6,
+          "outlet": "S6.R",
+          "partner": "Sage"
+        },
+        {
+          "step": 7,
+          "outlet": "S7.L",
+          "partner": "Pine"
+        }
+      ],
+      "exit": "S7.L"
+    },
+    "Sage": {
+      "hang": "B",
+      "visits": [
+        {
+          "step": 1,
+          "outlet": "S1.L",
+          "partner": "Indigo"
+        },
+        {
+          "step": 6,
+          "outlet": "S6.R",
+          "partner": "Indigo"
+        },
+        {
+          "step": 7,
+          "outlet": "S7.R",
+          "partner": "Ochre"
+        },
+        {
+          "step": 8,
+          "outlet": "S8.R",
+          "partner": "Ochre"
+        },
+        {
+          "step": 9,
+          "outlet": "S9.R",
+          "partner": "Ochre"
+        }
+      ],
+      "exit": "S9.R"
+    },
+    "Ochre": {
+      "hang": "C",
+      "visits": [
+        {
+          "step": 2,
+          "outlet": "S2.L",
+          "partner": "Copper"
+        },
+        {
+          "step": 5,
+          "outlet": "S5.L",
+          "partner": "Pine"
+        },
+        {
+          "step": 6,
+          "outlet": "S6.L",
+          "partner": "Pine"
+        },
+        {
+          "step": 7,
+          "outlet": "S7.R",
+          "partner": "Sage"
+        },
+        {
+          "step": 8,
+          "outlet": "S8.R",
+          "partner": "Sage"
+        },
+        {
+          "step": 9,
+          "outlet": "S9.R",
+          "partner": "Sage"
+        }
+      ],
+      "exit": "S9.R"
+    },
+    "Pine": {
+      "hang": "C",
+      "visits": [
+        {
+          "step": 2,
+          "outlet": "S2.R",
+          "partner": "Flax"
+        },
+        {
+          "step": 3,
+          "outlet": "S3.R",
+          "partner": "Flax"
+        },
+        {
+          "step": 4,
+          "outlet": "S4.L",
+          "partner": "Flax"
+        },
+        {
+          "step": 5,
+          "outlet": "S5.L",
+          "partner": "Ochre"
+        },
+        {
+          "step": 6,
+          "outlet": "S6.L",
+          "partner": "Ochre"
+        },
+        {
+          "step": 7,
+          "outlet": "S7.L",
+          "partner": "Indigo"
+        }
+      ],
+      "exit": "S7.L"
+    },
+    "Plum": {
+      "hang": "D",
+      "visits": [
+        {
+          "step": 3,
+          "outlet": "S3.L",
+          "partner": "Slate"
+        },
+        {
+          "step": 4,
+          "outlet": "S4.R",
+          "partner": "Slate"
+        },
+        {
+          "step": 9,
+          "outlet": "S9.L",
+          "partner": "Slate"
+        }
+      ],
+      "exit": "S9.L"
+    },
+    "Slate": {
+      "hang": "D",
+      "visits": [
+        {
+          "step": 3,
+          "outlet": "S3.L",
+          "partner": "Plum"
+        },
+        {
+          "step": 4,
+          "outlet": "S4.R",
+          "partner": "Plum"
+        },
+        {
+          "step": 9,
+          "outlet": "S9.L",
+          "partner": "Plum"
+        }
+      ],
+      "exit": "S9.L"
+    }
+  }
+}
