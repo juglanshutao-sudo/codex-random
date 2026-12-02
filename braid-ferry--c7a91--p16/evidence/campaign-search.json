@@ -1,0 +1,129 @@
+{
+  "assertions": "passed",
+  "shortestRouteSearch": "FIFO breadth first, goal dequeued, equal costs",
+  "levels": [
+    {
+      "level": "switchback",
+      "shortest": 2,
+      "examined": 5,
+      "path": [
+        {
+          "rule": "slide",
+          "at": 0
+        },
+        {
+          "rule": "cancel",
+          "at": 3
+        }
+      ]
+    },
+    {
+      "level": "ebb",
+      "shortest": 2,
+      "examined": 3,
+      "path": [
+        {
+          "rule": "slide",
+          "at": 0
+        },
+        {
+          "rule": "cancel",
+          "at": 2
+        }
+      ]
+    },
+    {
+      "level": "outer",
+      "shortest": 2,
+      "examined": 4,
+      "path": [
+        {
+          "rule": "commute",
+          "at": 0
+        },
+        {
+          "rule": "cancel",
+          "at": 1
+        }
+      ]
+    },
+    {
+      "level": "narrows",
+      "shortest": 5,
+      "examined": 23,
+      "path": [
+        {
+          "rule": "slide",
+          "at": 1
+        },
+        {
+          "rule": "cancel",
+          "at": 3
+        },
+        {
+          "rule": "commute",
+          "at": 2
+        },
+        {
+          "rule": "cancel",
+          "at": 3
+        },
+        {
+          "rule": "cancel",
+          "at": 2
+        }
+      ]
+    },
+    {
+      "level": "tidal",
+      "shortest": 3,
+      "examined": 29,
+      "path": [
+        {
+          "rule": "insert",
+          "at": 0,
+          "gen": -2
+        },
+        {
+          "rule": "slide",
+          "at": 1
+        },
+        {
+          "rule": "cancel",
+          "at": 3
+        }
+      ]
+    },
+    {
+      "level": "last",
+      "shortest": 6,
+      "examined": 32,
+      "path": [
+        {
+          "rule": "slide",
+          "at": 0
+        },
+        {
+          "rule": "slide",
+          "at": 2
+        },
+        {
+          "rule": "commute",
+          "at": 1
+        },
+        {
+          "rule": "commute",
+          "at": 5
+        },
+        {
+          "rule": "commute",
+          "at": 4
+        },
+        {
+          "rule": "cancel",
+          "at": 6
+        }
+      ]
+    }
+  ]
+}
