@@ -15,3 +15,13 @@ The evidence covers synthetic arithmetic challenges and published educational ex
 ## V2 · reconstruct the non-unit teaching example
 
 The independent reviewer verified the solver and checker, and identified a gap in the teaching workflow. The primary agent added the executable `explain` command, which checks the portable proof and then displays the first and last excluded mediant for each compressed run. For the rounded π input the two jumps skip 6 and 15 mediants. The final bracket 333/106 and 22/7 has determinant 1 and certifies denominator 113. [Replay transcript](../evidence/pi-trace.txt) · [Initial review](reviews/P14-epsilon.md)
+
+## V3 · Determine when a second rational enters the measurement window
+
+The owner replayed the V2 `explain` command against the saved transcript byte for byte and reran V2 acceptance. The two jumps and the determinant 1 matched. The Python fractions reference gives a denominator-budget perspective that a minimum-denominator answer alone cannot settle. V3 computes the first budget at which another denominator layer becomes available. For the π bin that threshold is 15375. A reduced-fraction scan through 15375 found the same unique alternative.
+
+Added the `next` CLI, signed open split intervals, paired Farey certificates, completeness checks for equal-denominator branch ties, and a compact parity proof for intervals containing multiple integers. The original checker and stored minimum certificates remain supported. The second result can be absent only for a degenerate interval. The CLI distinguishes a closed singleton from an empty window.
+
+Run `python3 -B verify.py`. The independent new oracle checks coprimality before collecting either of the first two distinct denominator layers. It matched all 10,804 signed windows, the narrow π input, and all runner-up numerators. An independent arithmetic calculation checked the Fibonacci children and ±1/(N+2) for N = 10^1000−1. A wide integer interval with the same N retained every half-integer via two bounds. Eleven changes to result completeness, branch binding, and exhaustion were rejected. Three V3 example certificates replayed in separate CLI processes, and all prior acceptance checks passed. [Acceptance output](../evidence/v3-acceptance.txt)
+
+The added capability covers two denominator layers. More general enumeration of many layers lies outside this problem. The paired certificate intentionally stores full branch proofs; deep paths can contain common prefixes. The published educational use and synthetic boundary tests carry the same limits on claims about real users as V1. The implementation owner has not issued an independent V3 verdict.

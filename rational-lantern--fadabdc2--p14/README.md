@@ -29,7 +29,28 @@ python3 -B verify.py
 
 Supply the original interval independently at checking time. A successful check prints the normalized interval and exits zero. A malformed interval, reversed bounds, unreadable file or invalid certificate exits 2. A genuine empty interval produces a valid empty certificate. Use `-` as the certificate path to read from standard input.
 
-## What the answer contains
+## How far away is the next denominator?
+
+`next` returns every reduced fraction at the **second distinct denominator**. This tells you how high a denominator budget can grow before a competing explanation for the same measurement appears.
+
+```sh
+python3 -B lantern.py next '[3.1415925,3.1415935)'
+python3 -B lantern.py next '(0,1)' --json > both-branches.json
+python3 -B lantern.py check '(0,1)' both-branches.json
+```
+
+For the rounded π window the first fraction is 355/113. Below it, the earliest competing fraction is 66363/21124. Above it, 48302/15375 wins. Therefore every denominator budget from 113 through 15374 admits exactly one reduced fraction in the bin. The saved certificate contains the original proof and the proofs for both open branches. [Replay the π certificate](evidence/second-pi.json)
+
+| Interval | First layer | Second layer |
+| --- | --- | --- |
+| (0,1) | 1/2 | 1/3 and 2/3 |
+| [1/3,2/5) | 1/3 | 3/8, with an empty left branch |
+| [−3,2.5) | Integers −3 through 2 | −5/2, −3/2, −1/2, 1/2 and 3/2 |
+| [−3/7,−3/7] | −3/7 | No further fraction |
+
+The `rational-lantern/next-1` result encodes all winners with a common denominator and an inclusive numerator progression (`first`, `last`, `step`). Even very wide intervals need only constant space for the answer range. A null second result covers both empty intervals and singletons. The `minimum` certificate distinguishes them. The checker reads both certificate formats. [Tied branch example](evidence/second-tied.json) · [Half-integer example](evidence/second-integers.json)
+
+## What the minimum-denominator answer contains
 
 * `result.witness` is a reduced fraction. An interval containing integers has denominator one, and the representative is the winning integer closest to zero.
 * `result.numerators` gives the inclusive range of winning numerators at `result.denominator`. For example, `(-4.25,2]` gives every integer from −4 through 2. A nonintegral minimum is unique.
@@ -42,7 +63,7 @@ Quote the interval in the shell. Endpoints accept integers, ordinary decimals an
 
 The acceptance script checks small signed windows by enumeration, deep continued fractions, very long jumps, integer ties, altered proofs and saved CLI output. The case file includes each input's origin. The proof and source notes explain the denominator lower bound and the educational workflow.
 
-* [Inputs and expected examples](evidence/cases.json) · [Replayable example certificate](evidence/farey-open.json) · [Acceptance output](evidence/acceptance.txt)
+* [Inputs and expected examples](evidence/cases.json) · [Replayable example certificate](evidence/farey-open.json) · [V1 checks](evidence/acceptance.txt) · [Current acceptance output](evidence/v3-acceptance.txt)
 * [Proof and jump derivation](docs/proof.md) · [Source comparisons and terms](docs/sources.md)
 * [Charter](docs/charter.md) · [Stage history](docs/stages.md)
 

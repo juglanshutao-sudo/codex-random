@@ -10,6 +10,7 @@ import sys
 from certificate import read_document, verify
 from intervals import Interval, parse_interval
 from solver import solve
+from check_layers import exercise as check_second_layers
 
 ROOT = Path(__file__).resolve().parent
 
@@ -150,3 +151,12 @@ if __name__ == "__main__":
     extremes()
     mutations()
     examples()
+    check_second_layers()
+    for name, window in [("second-pi", "[3.1415925,3.1415935)"), ("second-tied", "(0,1)"),
+                         ("second-integers", "[-3,2.5)")]:
+        saved = ROOT / "evidence" / (name + ".json")
+        require(cli("next", window, "--json") == saved.read_text(), name)
+        cli("check", window, str(saved))
+    require("No second layer" in cli("next", "[-3/7,-3/7]"), "no runner-up in a singleton")
+    require("No denominator layers" in cli("next", "[1,1)"), "no layers in an empty interval")
+    print("Replayed three V3 certificates via the CLI alongside the three original V1 certificates.")
