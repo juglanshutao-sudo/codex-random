@@ -11,7 +11,7 @@
   "inputs_outputs": "Owned build artifacts, candidate debug objects and sample addresses → auditable symbol bundle and resolved example.",
   "project_path": "symbol-shelf--4e0021--p05",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V3",
   "keywords": [
     "ELF",
     "release engineering",
@@ -26,7 +26,10 @@
     "evidence/charter.md",
     "evidence/v0.txt",
     "evidence/demo.json",
-    "evidence/tests-v1.txt"
+    "evidence/tests-v1.txt",
+    "evidence/bundle-verification.json"
   ],
-  "review": []
+  "review": [
+    "reviews/independent.md"
+  ]
 }

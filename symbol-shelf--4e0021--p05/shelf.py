@@ -66,9 +66,19 @@ def pack(args):
     destination = args.out
     if destination.exists() or destination.is_symlink():
         raise ValueError(f"shelf destination already exists: {destination}")
-    candidates = [inspect(path) for path in sorted(set(args.candidate))]
-    targets = [inspect(path) for path in sorted(set(args.binary))]
     report = dict(schema=1, entries=[])
+    candidates, targets, errors = [], [], []
+    for role, paths, parsed in (("candidate", args.candidate, candidates),
+                                ("release", args.binary, targets)):
+        for path in sorted(set(paths)):
+            try:
+                parsed.append(inspect(path))
+            except (ValueError, OSError) as error:
+                errors.append(dict(role=role, path=str(path), reason=str(error)))
+    if errors:
+        report["input_errors"] = errors
+        print(json.dumps(report, indent=2))
+        return 2
     members = {}
     claims = defaultdict(list)
     for target in targets:
@@ -140,6 +150,45 @@ def resolve(args):
     return 0 if all(row["resolved"] for row in rows) else 1
 
 
+def verify(args):
+    """Check a relocated shelf without requiring the original release tree."""
+    root = args.shelf.resolve(strict=True)
+    manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+    if not isinstance(manifest, dict) or manifest.get("schema") != 1:
+        raise ValueError("unsupported shelf manifest")
+    entries = manifest.get("entries")
+    if not isinstance(entries, list) or not entries:
+        raise ValueError("shelf contains no release entries")
+    members = {}
+    for row in entries:
+        if not isinstance(row, dict) or row.get("status") != "matched":
+            raise ValueError("manifest contains an incomplete entry")
+        sha = row["debug_sha256"]
+        build_id = row["build_id"]
+        if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{64}", sha):
+            raise ValueError("invalid debug fingerprint")
+        if build_id is not None and (not isinstance(build_id, str) or not
+                                     re.fullmatch(r"(?:[0-9a-f]{2}){2,128}", build_id)):
+            raise ValueError("invalid build ID")
+        path = (f".build-id/{build_id[:2]}/{build_id[2:]}.debug"
+                if build_id else f"by-sha256/{sha}.debug")
+        if row["member"] != path or members.setdefault(path, sha) != sha:
+            raise ValueError("inconsistent member declaration")
+    issues = []
+    for path, sha in sorted(members.items()):
+        member = root / path
+        if not member.is_file() or not member.resolve().is_relative_to(root):
+            issues.append(dict(path=path, issue="missing_or_external"))
+        elif digest(member) != sha:
+            issues.append(dict(path=path, issue="checksum_mismatch"))
+    for item in sorted(root.rglob("*")):
+        rel = item.relative_to(root).as_posix()
+        if (item.is_file() or item.is_symlink()) and rel != "manifest.json" and rel not in members:
+            issues.append(dict(path=rel, issue="unlisted_file"))
+    print(json.dumps(dict(releases=len(entries), checked_members=len(members), issues=issues), indent=2))
+    return 1 if issues else 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(required=True)
@@ -153,6 +202,9 @@ def main():
     lookup.add_argument("--binary", type=Path, required=True)
     lookup.add_argument("address", nargs="+", help="hexadecimal link-time virtual address")
     lookup.set_defaults(run=resolve)
+    audit = sub.add_parser("verify", help="check every referenced debug file and list unexpected files")
+    audit.add_argument("--shelf", required=True, type=Path)
+    audit.set_defaults(run=verify)
     args = ap.parse_args()
     try:
         return args.run(args)

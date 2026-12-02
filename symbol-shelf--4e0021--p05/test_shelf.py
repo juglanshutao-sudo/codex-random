@@ -31,6 +31,25 @@ class ShelfTests(unittest.TestCase):
         return self.cli("pack", "--binary", *releases, "--candidate", *candidates,
                         "--out", out, code=code)
 
+    def test_batch_parse_errors_identify_each_input(self):
+        build(self.root, "a")
+        (self.root / "broken.debug").write_bytes(b"bad")
+        result = self.pack(["broken.debug", "missing.debug", "a/meter.debug"], code=2)
+        self.assertEqual({r["path"] for r in result["input_errors"]}, {"broken.debug", "missing.debug"})
+        self.assertTrue(all(r["role"] == "candidate" for r in result["input_errors"]))
+        self.assertFalse((self.root / "shelf").exists())
+
+    def test_verify_relocated_bundle_including_unreferenced_artifacts(self):
+        build(self.root, "a")
+        row = self.pack(["a/meter.debug"])["entries"][0]
+        root = self.root / "shelf"
+        self.assertEqual(self.cli("verify", "--shelf", str(root))["checked_members"], 1)
+        (root / "extra.debug").write_bytes(b"extra")
+        member = root / row["member"]
+        member.write_bytes(member.read_bytes() + b"altered")
+        result = self.cli("verify", "--shelf", str(root), code=1)
+        self.assertEqual({e["issue"] for e in result["issues"]}, {"checksum_mismatch","unlisted_file"})
+
     def test_correct_and_changed_crc_with_same_build_id(self):
         addr = build(self.root, "a")
         good = self.root / "a/meter.debug"
