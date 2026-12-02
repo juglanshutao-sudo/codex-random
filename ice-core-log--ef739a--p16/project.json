@@ -12,7 +12,30 @@
   "claim_event_id": "20261202-ef739a/P16/1",
   "claim_sequence": 496,
   "title": "岩相判读树 · Ice Core Log",
-  "status": "已登记，研发中",
-  "version": "登记阶段",
-  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31"
+  "status": "review_pending",
+  "version": "V1",
+  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
+  "schema_version": "1.0",
+  "name": "Ice Core Log",
+  "form": "Python CLI",
+  "keywords": [
+    "树模型",
+    "岩相解释",
+    "留井验证",
+    "测井",
+    "剪枝"
+  ],
+  "entrypoint": "facies.py",
+  "run": "python3 facies.py predict evidence/force-run/model.json examples/interval.csv",
+  "verification": "python3 -B -m unittest -v",
+  "evidence": [
+    "PROTOCOL.md",
+    "data/NOTICE.md",
+    "evidence/v0.txt",
+    "evidence/v1-run.txt",
+    "evidence/force-run/metrics.json",
+    "evidence/force-run/model.json",
+    "evidence/reviewed.jsonl",
+    "evidence/v1-tests.txt"
+  ]
 }
