@@ -1,5 +1,7 @@
 # Permutation Press
 
+本批交付核对已通过。被审版本、复验命令与结论见[独立评审记录](reviews/README.md)。
+
 Compile an ordered score into a reversible block-print edition. In **Undertow**, eight numbered blocks travel across two A4 sheets. Their carved channels join across the sides of the repeat. A small number in each block records its identity as the surrounding ink changes direction.
 
 ![First sheet of Undertow](evidence/proof-preview.png)
