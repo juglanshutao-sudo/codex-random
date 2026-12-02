@@ -30,3 +30,5 @@
 [完整测试结果](tests.txt) · [验收清单和文件校验和](manifest.json) · [全部审查与独立脚本](reviews/) · [打包审查](reviews/packaging.md) · [候选及替换理由](discovery/) · [共享登记提交，序号 1106–1121](https://github.com/juglanshutao-sudo/codex-random/commit/f9506288ef86d0514ab3680b252c4c99840b11ef)
 
 在独立检出的仓库根目录运行 `python _lab/batches/20261201-fd6c785e3e/verify.py` 核对文件和评审关系。运行同目录的 `run_tests.py` 可重执行所有项目回归测试，依赖见各项目 README。
+
+[GitHub 交付回执与固定版本](receipt.md)
