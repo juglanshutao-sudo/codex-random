@@ -35,6 +35,12 @@ class Font:
         self.instructions = list(struct.iter_unpack(">4B", data[self.lig_base:kern_base]))
         self.kerns = struct.unpack_from(f">{nk}i", data, kern_base)
         widths = struct.unpack_from(f">{nw}i", data, width_base)
+        for label, values, base in (("width", widths, width_base), ("kern", self.kerns, kern_base)):
+            for i, raw in enumerate(values):
+                if raw < -(16 * UNIT) or raw >= 16 * UNIT:
+                    raise ValueError(f"{label}[{i}] at byte {base + 4*i}: invalid TeX metric sign byte")
+        if widths[0] != 0:
+            raise ValueError(f"width[0] at byte {width_base}: expected zero sentinel")
         self.widths = {}
         self.starts = {}
         for code in range(bc, ec + 1):

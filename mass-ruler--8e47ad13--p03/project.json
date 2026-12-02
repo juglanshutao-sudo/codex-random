@@ -9,10 +9,17 @@
   "project_path": "mass-ruler--8e47ad13--p03",
   "inputs_outputs": "窄峰与污染直方图→解析分界和采样不确定性",
   "owner": "/root/p03",
-  "status": "独立评审中",
+  "status": "V3已复验",
   "claim_sequence": 964,
   "exploratory": true,
-  "version": "f9f7b3a9c5812c99fb899b0ee3f07f81de5dbe6f",
+  "version": "3aa9fe0fc94a7b656c87167e0b24a634c0731f0c",
   "run": "./verify.sh",
-  "demo": "README.md"
+  "demo": "evidence/rank-boundary.png",
+  "title": "直方图距离的排名边界",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/research_l.md",
+    "reviews/research_m.md",
+    "reviews/research_r.md"
+  ]
 }
