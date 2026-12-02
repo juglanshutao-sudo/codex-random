@@ -33,3 +33,16 @@ Undo retains deltas for the last `--history N` committed instructions (default 1
 ### Sources and checks
 
 All source, lesson and fixtures were written for this project. See [research and reference comparison](DESIGN.md) for the Thonny intermediate-state teaching workflow, pdb break/continue behavior and rr reverse execution. Source documents were read, none of these software packages was bundled. [Stages and validation](STAGES.md) and [regression suite](test_chalkback.py).
+
+### Diagnose after the program has finished
+
+Run the second lesson with a deliberately short three-instruction undo window.
+
+```sh
+python3 chalkback.py debug examples/triangular.cb --history 3 --script examples/rewind.cmd --export /tmp/rewind.json
+python3 chalkback.py replay /tmp/rewind.json
+```
+
+`reverse-watch total` lands immediately before the most recent retained store that changed or created `total`. Rewriting the same value is skipped. A miss reports the oldest searchable step and preserves the current state. Use `seek N` to reconstruct the state after exactly N instructions and refill its bounded history, then repeat the search. Breakpoint and watch settings persist. Absolute seeking uses deterministic replay from the start, costs O(N) instructions and accepts 0 through the current step; ordinary step-back uses the retained deltas. A zero-size history supports seek but cannot search stored changes.
+
+The [second transcript](evidence/rewind.jsonl) starts with output 14 at step 61. Seek to 12 and reverse-watch to expose the faulty write. Continuing stops on the same write because the forward watch is still enabled. The exported prefix at step 12 can be checked on another machine. [Prefix certificate](evidence/rewind.json).

@@ -9,3 +9,7 @@ python3 chalkback.py debug examples/triangular.cb --script examples/lesson.cmd -
 cmp evidence/lesson.jsonl "$tmp/lesson.jsonl"
 cmp evidence/lesson.json "$tmp/session.json"
 python3 chalkback.py replay "$tmp/session.json"
+python3 chalkback.py debug examples/triangular.cb --history 3 --script examples/rewind.cmd --export "$tmp/rewind.json" > "$tmp/rewind.jsonl"
+cmp evidence/rewind.jsonl "$tmp/rewind.jsonl"
+cmp evidence/rewind.json "$tmp/rewind.json"
+python3 chalkback.py replay "$tmp/rewind.json"

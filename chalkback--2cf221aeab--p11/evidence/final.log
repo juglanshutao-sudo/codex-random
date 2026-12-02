@@ -1,0 +1,17 @@
+test_atomic_faults (test_chalkback.Semantics.test_atomic_faults) ... ok
+test_break_and_budget (test_chalkback.Semantics.test_break_and_budget) ... ok
+test_compile (test_chalkback.Semantics.test_compile) ... ok
+test_duplicate_certificate_field (test_chalkback.Semantics.test_duplicate_certificate_field) ... ok
+test_oracle (test_chalkback.Semantics.test_oracle) ... ok
+test_replay (test_chalkback.Semantics.test_replay) ... ok
+test_reverse_watch (test_chalkback.Semantics.test_reverse_watch) ... ok
+test_reverse_window_cutoff (test_chalkback.Semantics.test_reverse_window_cutoff) ... ok
+test_seek_oracle (test_chalkback.Semantics.test_seek_oracle) ... ok
+test_store_watch (test_chalkback.Semantics.test_store_watch) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.034s
+
+OK
+{"execution_digest":"a5faf0b1f79066308dd2bc792c1560c97b08c625afadec534852e07e8d3119d4","verified_steps":61}
+{"execution_digest":"6b720dc9c0db30de6db03c425cf22024b487aa4fcbacc78b7c424fb82f57a410","verified_steps":12}

@@ -1,8 +1,9 @@
 import copy
 import random
+import json
 import unittest
 from pathlib import Path
-from chalkback import VM, Debugger, Fault, compile_source, replay
+from chalkback import VM, Debugger, Fault, compile_source, replay, unique_fields
 
 
 class Semantics(unittest.TestCase):
@@ -71,6 +72,58 @@ class Semantics(unittest.TestCase):
             broken["state"][key] = value
             with self.assertRaises(Fault):
                 replay(broken)
+
+    def test_duplicate_certificate_field(self):
+        with self.assertRaisesRegex(Fault, "duplicate trace field a"):
+            json.loads('{"state":{"a":0,"a":1}}', object_pairs_hook=unique_fields)
+
+    def test_reverse_watch(self):
+        vm = VM("push 7\ndup\nstore x\nstore x\nhalt")
+        while not vm.halted:
+            vm.step()
+        vm.reverse_watch("x")
+        self.assertEqual(vm.steps, 2)
+        self.assertEqual(vm.stack, [7, 7])
+        self.assertNotIn("x", vm.env)
+        known = vm.trace()
+        with self.assertRaisesRegex(Fault, "no earlier change"):
+            vm.reverse_watch("x")
+        self.assertEqual(vm.trace(), known)
+
+    def test_seek_oracle(self):
+        source = Path("examples/triangular.cb").read_text()
+        forward = VM(source, 0)
+        snapshots = [forward.trace()]
+        while not forward.halted:
+            forward.step()
+            snapshots.append(forward.trace())
+        dbg = Debugger(VM(source, 3))
+        dbg.run(200)
+        dbg.command(["break", "loop"])
+        dbg.command(["watch", "total"])
+        for target in reversed(range(len(snapshots))):
+            dbg.command(["seek", str(target)])
+            self.assertEqual(dbg.vm.trace(), snapshots[target])
+            self.assertEqual(len(dbg.vm.history), min(3, target))
+        self.assertEqual(dbg.run(100), "watch total")
+        self.assertEqual(dbg.run(100), "break")
+
+    def test_reverse_window_cutoff(self):
+        dbg = Debugger(VM("push 3\nstore x\nload x\nprint\nhalt", 2))
+        dbg.run(200)
+        state = dbg.vm.trace()
+        history = list(dbg.vm.history)
+        with self.assertRaisesRegex(Fault, "seek 3"):
+            dbg.command(["reverse-watch", "x"])
+        for target in ["-1", "6", "x"]:
+            with self.assertRaises(ValueError):
+                dbg.command(["seek", target])
+        self.assertEqual(dbg.vm.trace(), state)
+        self.assertEqual(list(dbg.vm.history), history)
+        dbg.command(["seek", "3"])
+        dbg.command(["reverse-watch", "x"])
+        self.assertEqual(dbg.vm.steps, 1)
+        self.assertEqual(dbg.vm.stack, [3])
 
     def test_store_watch(self):
         vm = VM("push 1\ndup\nstore x\nstore x\nhalt")

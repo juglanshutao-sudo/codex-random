@@ -170,9 +170,30 @@ class VM:
             self.digest, self.pc, self.halted = d.digest, d.pc, False
             self.steps -= 1
 
+    def reverse_watch(self, name):
+        for count, delta in enumerate(reversed(self.history), 1):
+            if delta.binding and delta.binding[0] == name and delta.binding[1] != delta.removed[0]:
+                self.back(count)
+                return
+        first = self.steps - len(self.history)
+        if self.history.maxlen == 0:
+            raise Fault("reverse-watch requires a positive --history size")
+        if first:
+            raise Fault(f"no change to {name} since step {first}; seek {first} to inspect earlier history")
+        raise Fault(f"no earlier change to {name}")
+
     def trace(self):
         return {"format": "chalkback/1", "source": self.source, "state": self.state(),
                 "execution_digest": self.digest.hex()}
+
+
+def unique_fields(pairs):
+    fields = {}
+    for name, value in pairs:
+        if name in fields:
+            raise Fault(f"duplicate trace field {name}")
+        fields[name] = value
+    return fields
 
 
 def replay(record):
@@ -246,6 +267,20 @@ class Debugger:
         elif op == "back" and len(args) <= 1:
             vm.back(int(args[0]) if args else 1)
             self.paused_break = False
+        elif op == "reverse-watch" and len(args) == 1 and NAME.fullmatch(args[0]):
+            vm.reverse_watch(args[0])
+            self.paused_break = False
+        elif op == "seek" and len(args) == 1:
+            target = int(args[0])
+            if not 0 <= target <= vm.steps:
+                raise Fault(f"seek outside recorded prefix 0..{vm.steps}")
+            # Rebuild the undo window even when seeking to the current position.
+            # An exhausted undo deque can then continue the search backwards.
+            restored = VM(vm.source, vm.history.maxlen)
+            for _ in range(target):
+                restored.step()
+            self.vm = restored
+            self.paused_break = False
         elif op == "run" and len(args) <= 1:
             budget = int(args[0]) if args else 10000
             if not 1 <= budget <= MAX_STEPS:
@@ -282,7 +317,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.action == "replay":
-            vm = replay(json.loads(args.trace.read_text(encoding="utf-8")))
+            vm = replay(json.loads(args.trace.read_text(encoding="utf-8"), object_pairs_hook=unique_fields))
             print(compact({"verified_steps": vm.steps, "execution_digest": vm.digest.hex()}))
             return 0
         if args.export and args.export.resolve() in {
@@ -306,6 +341,7 @@ def main():
                         print(f"command {line}: {exc}", file=sys.stderr)
                         continue
                     raise Fault(f"command {line}: {exc}") from exc
+                vm = debugger.vm
                 source_line, op, operand = vm.code[vm.pc]
                 result = {"stop": stop, "line": source_line, "next": op, "arg": operand,
                           "steps": vm.steps, "reversible": len(vm.history)}
