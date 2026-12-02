@@ -3,6 +3,7 @@ import argparse
 from contextlib import contextmanager
 from dataclasses import dataclass
 from functools import lru_cache
+from fractions import Fraction
 import hashlib
 import json
 import os
@@ -87,6 +88,62 @@ def choices(s, tail, seat):
     return table
 
 
+def equilibrium(matrix):
+    """Positive shifted payoff LP. Bland pivots; extract both strategies from the tableau."""
+    m, n = len(matrix), len(matrix[0])
+    shift = 1 - min(min(row) for row in matrix)
+    tableau = []
+    for i, row in enumerate(matrix):
+        tableau.append([Fraction(v + shift) for v in row] +
+                       [Fraction(i == k) for k in range(m)] + [Fraction(1)])
+    cost = [Fraction(-1)] * n + [Fraction(0)] * (m + 1)
+    basic = [n + i for i in range(m)]
+    while any(v < 0 for v in cost[:-1]):
+        col = next(k for k, v in enumerate(cost[:-1]) if v < 0)
+        _, _, pivot = min((row[-1]/row[col], basic[i], i)
+                          for i, row in enumerate(tableau) if row[col] > 0)
+        direction = [v/tableau[pivot][col] for v in tableau[pivot]]
+        for i, row in enumerate(tableau):
+            if i != pivot:
+                tableau[i] = [a - row[col]*b for a, b in zip(row, direction)]
+        cost = [a - cost[col]*b for a, b in zip(cost, direction)]
+        tableau[pivot], basic[pivot] = direction, col
+    mass = cost[-1]
+    a_weights = [v/mass for v in cost[n:n+m]]
+    b_weights = [Fraction(0)] * n
+    for col, row in zip(basic, tableau):
+        if col < n:
+            b_weights[col] = row[-1]/mass
+    value = 1/mass - shift
+    # Verify at the original matrix, independent of the simplex tableau equations.
+    lo = min(sum(w*v for w,v in zip(a_weights,col)) for col in zip(*matrix))
+    hi = max(sum(w*v for w,v in zip(b_weights,row)) for row in matrix)
+    if (lo != value or hi != value or min(a_weights+b_weights) < 0
+            or sum(a_weights) != 1 or sum(b_weights) != 1):
+        raise ArithmeticError("equilibrium certificate failed")
+    return value, a_weights, b_weights
+
+
+def mixed_analysis(s, tail):
+    require(1 <= len(tail) <= 2, "analysis available in final two lots")
+    matrix = []
+    for a in range(s.wallets[0]+1):
+        row = []
+        for b in range(s.wallets[1]+1):
+            nxt = settle(s,tail[0],a,b)
+            if len(tail) == 2:
+                # No remaining value of money: spending all is weakly dominant for both.
+                nxt = settle(nxt,tail[1],*nxt.wallets)
+            row.append(nxt.points[0]-nxt.points[1])
+        matrix.append(row)
+    value, a_weights, b_weights = equilibrium(matrix)
+    return {"expected_margin_A":str(value), "pure_floor_A":max(map(min,matrix)),
+            "pure_ceiling_A":min(map(max,zip(*matrix))),
+            "strategy":{seat:[{"bid":i,"probability":str(w)} for i,w in enumerate(weights) if w]
+                        for seat,weights in zip(SEATS,(a_weights,b_weights))},
+            "payoff_matrix_A":matrix}
+
+
 def opponent(s, deck):
     if len(deck)-s.turn <= 2:
         return max(choices(s, deck[s.turn:], "B"), key=lambda v: v["guarantee"])["bid"]
@@ -139,6 +196,17 @@ def replay(game):
                 s = settle(s,deck[s.turn],reveals["A"],reveals["B"])
                 commits, reveals = {}, {}
     return s, deck, commits, reveals
+
+
+def read_document(path):
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            require(key not in result, f"duplicate JSON field: {key}")
+            result[key] = value
+        return result
+
+    return json.loads(path.read_text(encoding="utf8"), object_pairs_hook=unique)
 
 
 def pack(obj):
@@ -213,7 +281,7 @@ def report(game):
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
     cmd = p.add_subparsers(dest="cmd",required=True)
-    for name in ("new","show","bid","seal","commit","open","paper","analyze"):
+    for name in ("new","show","bid","seal","commit","open","paper","analyze","equilibrium"):
         sub = cmd.add_parser(name)
         sub.add_argument("match", type=Path)
         if name=="new":
@@ -237,11 +305,13 @@ def run(args):
         state=report(game)
         create(path,pack(game))
         return state
-    game=json.loads(path.read_text(encoding="utf8"))
+    game=read_document(path)
     s, deck, commits, reveals=replay(game)
     if cmd=="show":
         return report(game)
     require(s.turn<len(deck),"campaign finished")
+    if cmd=="equilibrium":
+        return mixed_analysis(s,deck[s.turn:])
     if cmd=="analyze":
         return choices(s,deck[s.turn:],args.seat)
     if cmd=="paper":
@@ -263,7 +333,7 @@ def run(args):
         if cmd=="commit":
             game["events"].append({"seat":args.seat,"commit":args.hash})
         else:
-            order=json.loads(args.order.read_text(encoding="utf8"))
+            order=read_document(args.order)
             require(isinstance(order,dict),"invalid private order")
             game["events"].append({"seat":order.get("seat"),"open":order})
     update(path,game)

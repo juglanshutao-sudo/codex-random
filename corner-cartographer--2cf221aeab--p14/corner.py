@@ -2,6 +2,8 @@
 from __future__ import annotations
 import argparse
 import json
+import re
+from contextlib import nullcontext
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -67,11 +69,15 @@ def trace(cells):
                 a = (x + dx, y + dy)
                 vx, vy = DIRS[d]
                 outgoing[a][d] = (a[0] + vx, a[1] + vy)
+    return walk(outgoing), sum(len(options) for options in outgoing.values())
+
+
+def walk(outgoing):
     remaining = {(a, d) for a, destinations in outgoing.items() for d in destinations}
     rings = []
-    perimeter = len(remaining)
-    while remaining:
-        edge = next(iter(remaining))
+    for edge in tuple(remaining):
+        if edge not in remaining:
+            continue
         origin = edge
         # A walk can visit the same vertex twice at a pinched hole.
         # Extract that subcycle immediately to yield only simple rings.
@@ -95,7 +101,15 @@ def trace(cells):
             edge = (b, nd)
             if edge == origin:
                 break
-    return rings, perimeter
+    return rings
+
+
+def group_rings(rings, area):
+    shells = [r for r in rings if twice_area(r) > 0]
+    holes = sorted(r for r in rings if twice_area(r) < 0)
+    if len(shells) != 1 or sum(twice_area(r) for r in rings) != 2 * area:
+        raise ArithmeticError("boundary traversal violated area or component topology")
+    return (shells[0], *holes)
 
 
 def polygonize(cells):
@@ -123,12 +137,106 @@ def polygonize(cells):
                     stack.append(q)
         rings, length = trace(component)
         perimeter += length
-        shells = [r for r in rings if twice_area(r) > 0]
-        holes = sorted(r for r in rings if twice_area(r) < 0)
-        if len(shells) != 1 or sum(twice_area(r) for r in rings) != 2*len(component):
-            raise ArithmeticError("boundary traversal violated area or component topology")
-        polys.append((shells[0], *holes))
+        polys.append(group_rings(rings, len(component)))
     return Result(tuple(sorted(polys)), area, perimeter)
+
+
+class RunComponents:
+    """Union-by-size forest. Each horizontal run contributes its tile area."""
+    def __init__(self):
+        self.parents = []
+        self.areas = []
+
+    def add(self, area):
+        i = len(self.parents)
+        self.parents.append(i)
+        self.areas.append(area)
+        return i
+
+    def root(self, i):
+        while i != self.parents[i]:
+            self.parents[i] = self.parents[self.parents[i]]
+            i = self.parents[i]
+        return i
+
+    def join(self, i, j):
+        a, b = self.root(i), self.root(j)
+        if a != b:
+            if self.areas[a] < self.areas[b]:
+                a, b = b, a
+            self.parents[b] = a
+            self.areas[a] += self.areas[b]
+
+
+def interfaces(row, neighbor):
+    """Yield uncovered pieces of each run, visiting sorted spans in order."""
+    cursor = 0
+    for lo, hi, label in row:
+        while cursor < len(neighbor) and neighbor[cursor][1] <= lo:
+            cursor += 1
+        j = cursor
+        while j < len(neighbor) and neighbor[j][0] < hi:
+            a, b, _ = neighbor[j]
+            if lo < a:
+                yield lo, a, label
+            lo = max(lo, b)
+            j += 1
+        if lo < hi:
+            yield lo, hi, label
+
+
+def polygonize_rows(lines):
+    """Polygonize a top-down stream of ./# lines without allocating individual tiles."""
+    components = RunComponents()
+    edges = []
+    previous = []
+    width = None
+    height = 0
+    def seam(above, below, y):
+        for a, b, label in interfaces(above, below):
+            edges.append((label, (a, y), 0, (b, y)))
+        for a, b, label in interfaces(below, above):
+            edges.append((label, (b, y), 2, (a, y)))
+
+    for number, raw in enumerate(lines, 1):
+        line = raw.removesuffix("\n").removesuffix("\r")
+        if width is None:
+            width = len(line)
+        if not width:
+            raise ValueError("empty raster; supply at least one row and column")
+        if len(line) != width:
+            raise ValueError(f"row {number} has inconsistent width")
+        if re.search(r"[^.#]", line):
+            raise ValueError(f"row {number} contains a character other than . or #")
+        current = []
+        y = -height
+        j = 0
+        for match in re.finditer(r"#+", line):
+            a, b = match.span()
+            label = components.add(b - a)
+            current.append((a, b, label))
+            edges.append((label, (a, y), 3, (a, y-1)))
+            edges.append((label, (b, y-1), 1, (b, y)))
+            while j < len(previous) and previous[j][1] <= a:
+                j += 1
+            k = j
+            while k < len(previous) and previous[k][0] < b:
+                components.join(previous[k][2], label)
+                k += 1
+        seam(previous, current, y)
+        previous = current
+        height += 1
+    if not height:
+        raise ValueError("empty raster; supply at least one row and column")
+    seam(previous, [], -height)
+    graphs = defaultdict(lambda: defaultdict(dict))
+    perimeter = 0
+    for label, (x, y), d, (u, v) in edges:
+        outgoing = graphs[components.root(label)]
+        outgoing[(x, y + height)][d] = (u, v + height)
+        perimeter += abs(u - x) + abs(v - y)
+    polys = [group_rings(walk(graph), components.areas[root]) for root, graph in graphs.items()]
+    return Result(tuple(sorted(polys)), sum(components.areas[r] for r in graphs), perimeter)
 
 
 def wkt(result):
@@ -146,8 +254,9 @@ def main():
     parser.add_argument("--format", choices=["geojson", "wkt", "stats"], default="geojson")
     args = parser.parse_args()
     try:
-        text = sys.stdin.read() if args.mask == "-" else Path(args.mask).read_text(encoding="utf8")
-        result = polygonize(parse_mask(text))
+        source = nullcontext(sys.stdin) if args.mask == "-" else Path(args.mask).open(encoding="utf8")
+        with source as lines:
+            result = polygonize_rows(lines)
         if args.format == "wkt":
             print(wkt(result))
         else:

@@ -1,6 +1,6 @@
 {
   "solo_final": {
-    "id": "3c543ce74d0f4e8db5cf8907d7d69c15",
+    "id": "74cfc675754f49259729bf99c5ed8076",
     "mode": "solo",
     "points": [
       17,
@@ -119,7 +119,7 @@
     "winner": "A"
   },
   "mail_final": {
-    "id": "5e8813ab5c2a4ec7b59b11792159a956",
+    "id": "dccc692f2f4a4e5aa3a9c2f35b5ff366",
     "mode": "mail",
     "points": [
       12,
@@ -249,5 +249,52 @@
       "counterbid": 0
     }
   ],
-  "acceptance": "two full matches, replay, early opening, wrong salt, old opening, tampered match, terminal guard, seed variation and hand-derived endgame passed"
+  "mixed_endgame": {
+    "expected_margin_A": "-10/11",
+    "pure_floor_A": -6,
+    "pure_ceiling_A": 2,
+    "strategy": {
+      "A": [
+        {
+          "bid": 0,
+          "probability": "7/11"
+        },
+        {
+          "bid": 2,
+          "probability": "4/11"
+        }
+      ],
+      "B": [
+        {
+          "bid": 0,
+          "probability": "4/11"
+        },
+        {
+          "bid": 2,
+          "probability": "7/11"
+        }
+      ]
+    },
+    "payoff_matrix_A": [
+      [
+        -6,
+        -6,
+        2,
+        2
+      ],
+      [
+        8,
+        -6,
+        -6,
+        2
+      ],
+      [
+        8,
+        8,
+        -6,
+        -6
+      ]
+    ]
+  },
+  "acceptance": "duplicate fields rejected; exact mixed strategies and included samples verified; two full matches, replay, early opening, wrong salt, old opening, tampered match, terminal guard, seed variation and hand-derived endgame passed"
 }

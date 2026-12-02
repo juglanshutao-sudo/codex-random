@@ -27,10 +27,21 @@ print(footprint.stats())
 
 ## How a pinch is resolved
 
-The extractor isolates each 4-connected foreground component, keeps its exposed directed unit edges, then walks with the material on the left. At a four-edge vertex it takes the leftmost available direction. A path that revisits a corner is split into simple rings. Every boundary edge belongs to one walk. A signed area check enforces agreement with the component tile count. Expected storage is proportional to occupied cells and output boundary. The implementation materializes the raster; it does not process a georeferenced mosaic out of core.
+The point-set API isolates each 4-connected component and keeps exposed directed unit edges. The file/stdin path reads north-to-south, joins overlapping runs in adjacent rows, and emits exposed horizontal spans plus vertical ends. Both paths walk the directed boundary with the material on the left. At a four-edge vertex it takes the leftmost available direction. A path that revisits a corner is split into simple rings. Every boundary edge belongs to one walk. A signed area check enforces agreement with the component tile count. The scanline path holds one input row, a component forest proportional to the number of runs, and boundary segments for final canonical sorting. Its memory use grows with fragmentation. The point-set API materializes occupied tiles. Neither path reads georeferenced mosaics.
 
 The [sample mask](examples/atoll.mask) includes an enclosed lake, island and pair of corner-touching patches. Compare [geometry](examples/atoll.geojson), [WKT](examples/atoll.wkt) and [measurements](examples/atoll.json). Tests rebuild oriented unit edges and evaluate ring containment at every grid-cell centre for all 512 three-by-three masks, seeded rectangles and named topology cases. [Run receipt](evidence/check.json).
 
 ## References
 
 The design was informed by GDAL's diagonal-pixel example, Rasterio's shapes API, and GEOS's polygonizer graph contract. Source links, observations and capability differences are in [the design record](DESIGN.md). This implementation and the sample mask are original. A general-purpose linework polygonizer or a GIS raster reader requires different input and tolerance semantics.
+
+## Scalability and native geometry checks
+
+`polygonize_rows(lines)` accepts a single-pass iterable of top-down text rows. A solid 640×640 raster contains 409,600 tiles but only 640 runs. In one fresh-process Linux comparison, the row compiler used 13,312 KiB peak RSS vs 152,168 KiB for the point-set path. On the 80×80 checkerboard it used 20,992 KiB vs 13,696 KiB. Both exported identical geometry hashes on each input. Times and process overhead depend on the host. [Measured outputs](evidence/scale.json)
+
+```sh
+python3 scale.py
+python3 compare.py --geos --size 4
+```
+
+The second command requires the system GEOS C library. It compares both algorithms on all 65,536 four-by-four masks plus 120 seeded rectangles, imports every WKT with GEOS, checks polygon validity, and compares area with the occupied-cell count. The ordinary verification command runs the smaller differential suite without GEOS. [Native check receipt](evidence/geos.json)

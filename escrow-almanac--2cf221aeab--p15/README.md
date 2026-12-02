@@ -44,3 +44,9 @@ python3 auction.py show mail.json
 运行 `./verify.sh`，在临时目录走完两局九轮比赛，检查错盐、提前揭封、旧单复用、局档篡改、存档重开、种子与残局。 [验收输出](evidence/acceptance.json) · [立项与三份实读参照](DESIGN.md) · [阶段记录](STAGES.md)
 
 核心机制和实现为本批原创。参照 OpenSpiel 的 Goofspiel 实现用于比较同时行动和评分模型，boardgame.io 用于比较阶段限制，python-chess 用于比较动作谱的重放与导出。本作局谱仅保存一条主线。Python 标准库即可复现。局档变更以同目录临时文件替换并加互斥锁；执行被外力终止后若遗留 `.lock`，先确认无人正在操作该文件，再移除遗留锁并核对 `show`。
+
+## 尾盘研究桌
+
+运行 `python3 auction.py equilibrium evidence/mixed-endgame.json` 可研究一局真实可重开的第八轮。输入也可以是自己打到最后两件的局档。矩阵行是 A 的报价，列是 B 的报价，从零开始；每格给出最终 A 分数减 B 分数。末件时未花的钱无价值，双方全付均为弱占优策略，故两轮终局可化为一张表。
+
+种子 25 的样局中，A 只报固定整数的保证分差最高为 −6。以 7/11 概率报零、4/11 概率报二，对任意 B 报价的期望分差至少 −10/11；B 的均衡策略可把它封顶在同一分数。输出保留精确分数与双方策略。该值描述重复对局的期望，单局可能得到矩阵中任一实际报价对应的分差。[复现局档](evidence/mixed-endgame.json) · [精确收益表与策略](evidence/equilibrium.json)

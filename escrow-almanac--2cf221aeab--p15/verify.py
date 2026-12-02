@@ -4,7 +4,8 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from auction import Position, bounds, choices, settle
+from fractions import Fraction
+from auction import Position, bounds, choices, equilibrium, settle
 
 def cli(*args, valid=True, parse=True):
     res = subprocess.run([sys.executable,"-B","auction.py",*map(str,args)],capture_output=True,text=True)
@@ -45,6 +46,17 @@ def main():
         assert "invalid solo event" in cli("show",corrupt,valid=False)
         slip=cli("paper",mail,"A",parse=False)
         assert "Bid ______" in slip and "Lot 1" in slip
+        # Duplicate fields are ambiguous across parsers, even if the final value is valid.
+        corrupt.write_text(solo.read_text().replace('"seed":', '"seed": 0, "seed":', 1))
+        assert "duplicate JSON field" in cli("show",corrupt,valid=False)
+        frozen = cli("equilibrium","evidence/mixed-endgame.json")
+        assert frozen["expected_margin_A"] == "-10/11"
+        assert (frozen["pure_floor_A"], frozen["pure_ceiling_A"]) == (-6,2)
+        assert equilibrium([[1,-1],[-1,1]]) == (0,[Fraction(1,2)]*2,[Fraction(1,2)]*2)
+        # A single equal entry, dominated bids, and an asymmetric game with a saddle point.
+        for matrix,expected in [([[5]],5),([[-4,-4],[-4,-4]],-4),([[2,4],[1,7]],2)]:
+            assert equilibrium(matrix)[0] == expected
+        assert cli("show","evidence/sample-match.json")["winner"] == "B"
         # Genuine two-file opening ceremony, repeated until the correspondence game ends.
         for turn in range(9):
             openings=[]
@@ -62,6 +74,9 @@ def main():
             cli("commit",mail,b[0],b[2])
             if turn==0:
                 changed=json.loads(a[1].read_text())
+                duplicate=a[1].read_text().replace('"bid":', '"bid": 6, "bid":', 1)
+                corrupt.write_text(duplicate)
+                assert "duplicate JSON field" in cli("open",mail,corrupt,valid=False)
                 changed["salt"]="0"*64
                 corrupt.write_text(json.dumps(changed))
                 assert "differs" in cli("open",mail,corrupt,valid=False)
@@ -73,6 +88,6 @@ def main():
                 cli("open",mail,a[1],valid=False)
         assert end["settled"]==9 and end==cli("show",mail)
         return {"solo_final":final,"mail_final":end,"endgame_save_instead_of_bid":scores,
-                "acceptance":"two full matches, replay, early opening, wrong salt, old opening, tampered match, terminal guard, seed variation and hand-derived endgame passed"}
+                "mixed_endgame":frozen, "acceptance":"duplicate fields rejected; exact mixed strategies and included samples verified; two full matches, replay, early opening, wrong salt, old opening, tampered match, terminal guard, seed variation and hand-derived endgame passed"}
 if __name__=="__main__":
     print(json.dumps(main(),indent=2))
