@@ -1,5 +1,4 @@
 import copy
-import itertools
 import json
 from pathlib import Path
 import random
@@ -85,6 +84,61 @@ class RehearsalTests(unittest.TestCase):
         self.assertEqual(harp.compile_plan(json.loads(json.dumps(data)))["status"], "ok")
         self.assertEqual(before, json.loads(Path("evidence/quay.json").read_text()))
         self.assertEqual(harp.chart(before)+"\n", Path("evidence/quay.txt").read_text())
+
+    def test_accidentals_are_one_complete_token(self):
+        for token in ("C♮#4", "♮D4", "E4♮", "F♮♮4", "D♯b4", "G4♭", "B##3"):
+            with self.subTest(token=token), self.assertRaises(harp.InputError):
+                harp.note(token)
+        for source, expected in (("F♮4", "F4"), ("B♯3", "B#3"), ("C♭4", "Cb4")):
+            self.assertEqual(harp.note(source), harp.note(expected))
+
+    def test_ringing_attacks_then_releases_actual_octave_string(self):
+        r = harp.compile_plan(json.loads(Path("examples/resonance.json").read_text()))
+        rows = r["events"]
+        self.assertEqual([row["play"] for row in rows], [["G3","B#3"],["C#4","D4"],["C4","E4"],["B3","D4"]])
+        self.assertEqual([row["moves"] for row in rows], [["B#"],["C#"],["Cn"],["Bn"]])
+        self.assertEqual(harp.chart(r)+"\n", Path("evidence/resonance.txt").read_text())
+        self.assertEqual(r, json.loads(Path("evidence/resonance.json").read_text()))
+
+    def test_cross_octave_resonance_remains_locked_at_rest(self):
+        attack = dict(event(["D3"]), let_ring=[{"string":"D3","through":3}])
+        r = plan(attack, event([]), event(["D#5"], pins={"D":"#"}))
+        self.assertEqual((r["reason"],r["index"]),("chord",3))
+        self.assertEqual(r["conflicting_conditions"], ["pin D#", "ring D3 (events 1–3)"])
+        self.assertEqual(plan(attack,event([]),event(["D#5"]))["events"][2]["play"], ["Eb5"])
+
+    def test_reattack_needs_another_physical_string(self):
+        attack = dict(event(["D3"]), let_ring=[{"string":"D3","through":2}])
+        failure = plan(attack,event(["D3"]))
+        self.assertEqual(failure["conflicting_conditions"], ["D3","ring D3 (events 1–2)"])
+        self.assertEqual(plan(attack,event(["D4"]))["status"], "ok")
+        self.assertEqual(plan(attack,event([]),event(["D3"]))["status"], "ok")
+
+    def test_concurrent_sounding_strings_with_different_release_points(self):
+        a = dict(event(["C4","D3"]), let_ring=[{"string":"C4","through":2},{"string":"D3","through":3}])
+        r = plan(a, event([]), event(["C#4","D#5"], pins={"C":"#"}))
+        self.assertEqual(r["events"][2]["play"], ["C#4","Eb5"])
+        self.assertEqual([len(row["ringing"]) for row in r["events"]], [2,2,1])
+
+    def test_window_witness_protects_the_sounding_string(self):
+        for key in ("ring-window","ring-conflict"):
+            source = json.loads(Path(f"examples/{key}.json").read_text())
+            result = harp.compile_plan(source)
+            self.assertEqual(result, json.loads(Path(f"evidence/{key}.json").read_text()))
+            self.assertIn("Let ring:", harp.chart(result))
+        source = json.loads(Path("examples/ring-window.json").read_text())
+        source["events"][1]["slots"] = 2
+        row = harp.compile_plan(source)["events"][1]
+        self.assertEqual((row["foot_steps"], row["moves"]), ([2,0], ["D#","C#"]))
+
+    def test_invalid_ring_input(self):
+        for value in (None, {}, [{"string":"D4","through":2}], [{"string":"C4","through":True}],
+                      [{"string":"C4","through":3}], [{"string":"C4","through":1}],
+                      [{"string":"C4","through":2},{"string":"B#3","through":2}]):
+            with self.subTest(value=value), self.assertRaises(harp.InputError):
+                plan(dict(event(["C4"]), let_ring=value), event([]))
+        with self.assertRaises(harp.InputError):
+            plan(dict(event(["Eb1"]), let_ring=[{"string":"D#1","through":2}]), event([]))
 
     def test_cli_status_and_invalid_data(self):
         with tempfile.TemporaryDirectory() as folder:

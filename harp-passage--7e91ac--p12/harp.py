@@ -1,6 +1,6 @@
 """Compile a concert-harp rehearsal plan using exact finite-state search."""
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cache
 from itertools import product
 import json
@@ -51,15 +51,29 @@ def positions(value, where):
 def note(token):
     if not isinstance(token, str):
         raise InputError("notes must be strings such as Db4")
-    token = token.replace("♭", "b").replace("♯", "#").replace("♮", "")
-    m = re.fullmatch(r"([A-G])([b#]?)([0-9])", token)
+    m = re.fullmatch(r"([A-G])([b#♭♯♮]?)([0-9])", token)
     if not m:
         raise InputError(f"invalid note {token!r}, expected e.g. C#4")
     letter, acc, octave = m.groups()
+    acc = {"♭": "b", "♯": "#", "♮": ""}.get(acc, acc)
+    token = f"{letter}{acc}{octave}"
     pitch = 12 * (int(octave) + 1) + BASE[ORDER.index(letter)] + VALUE[acc or "n"]
     if pitch not in STRINGS:
         raise InputError(f"{token}: outside the modeled pedal-controlled strings E1–F7")
     return token, pitch
+
+
+@dataclass(frozen=True)
+class Ring:
+    string: str
+    pitch: int
+    pedal: int
+    position: int
+    start: int
+    through: int
+
+    def describe(self):
+        return f"{self.string} (events {self.start}–{self.through})"
 
 
 @dataclass(frozen=True)
@@ -68,6 +82,30 @@ class Event:
     notes: tuple
     pins: dict
     slots: int
+    index: int
+    rings: tuple
+
+
+def read_rings(value, index, last, notes, cue):
+    if not isinstance(value, list):
+        raise InputError(f"{cue}: let_ring must be a list of physical strings and end events")
+    rings = []
+    used = set()
+    for item in value:
+        fields(item, ("string", "through"), cue + " let_ring")
+        string, pitch = note(item.get("string"))
+        through = item.get("through")
+        if type(through) is not int or not index < through <= last:
+            raise InputError(f"{cue}: through must be a later event number up to {last}")
+        if pitch not in {p for _, p in notes} or pitch in used:
+            raise InputError(f"{cue}: {string} must correspond to a distinct attacked pitch here")
+        physical = next((opt for opt in STRINGS[pitch] if opt[2] == string), None)
+        if physical is None:
+            raise InputError(f"{cue}: {string} is outside the modeled physical strings")
+        pedal, position, _ = physical
+        rings.append(Ring(string, pitch, pedal, position, index, through))
+        used.add(pitch)
+    return rings
 
 
 def read_score(data):
@@ -80,9 +118,10 @@ def read_score(data):
     if not isinstance(raw, list) or not raw:
         raise InputError("events: expected a nonempty list")
     events = []
+    ringing = []
     for ix, item in enumerate(raw, 1):
         where = f"event {ix}"
-        fields(item, ("cue", "notes", "pins", "slots"), where)
+        fields(item, ("cue", "notes", "pins", "slots", "let_ring"), where)
         cue = label(item.get("cue"), where + " cue")
         tokens = item.get("notes")
         if not isinstance(tokens, list):
@@ -93,31 +132,47 @@ def read_score(data):
         slots = item.get("slots", 8)
         if type(slots) is not int or not 0 <= slots <= 8:
             raise InputError(f"{cue}: slots must be an integer from 0 to 8")
-        events.append(Event(cue, notes, positions(item.get("pins", {}), cue + " pins"), slots))
+        ringing = [ring for ring in ringing if ring.through >= ix]
+        ringing.extend(read_rings(item.get("let_ring", []), ix, len(raw), notes, cue))
+        events.append(Event(cue, notes, positions(item.get("pins", {}), cue + " pins"),
+                            slots, ix, tuple(ringing)))
     return title, STATES.index(tuple(initial)), events
 
 
-def spellings(state, notes):
-    result = []
-    for token, pitch in notes:
-        choices = [name for i, pos, name in STRINGS[pitch] if state[i] == pos]
+def string_options(event):
+    # A continuing string cannot be plucked again until its requested decay ends.
+    occupied = {ring.string for ring in event.rings if ring.start < event.index}
+    attacks = {ring.pitch: ring.string for ring in event.rings if ring.start == event.index}
+    return [(token, [option for option in STRINGS[pitch]
+                     if option[2] not in occupied and (pitch not in attacks or option[2] == attacks[pitch])])
+            for token, pitch in event.notes]
+
+
+def choose_strings(state, options):
+    names = []
+    penalty = 0
+    for written, strings in options:
+        choices = [name for i, pos, name in strings if state[i] == pos]
         if not choices:
             return None
-        result.append(token if token in choices else min(choices))
-    return result
+        name = written if written in choices else min(choices)
+        names.append(name)
+        penalty += name != written
+    return penalty, names
 
 
-def compatible(state, pins):
-    return all(state[i] == p for i, p in pins.items())
-
-
-def candidates(event):
+def candidates(event, *, first_only=False):
     out = {}
-    for ix, s in enumerate(STATES):
-        if compatible(s, event.pins):
-            names = spellings(s, event.notes)
-            if names is not None:
-                out[ix] = (sum(name != token for name, (token, _) in zip(names, event.notes)), names)
+    constraints = list(event.pins.items()) + [(r.pedal, r.position) for r in event.rings]
+    options = string_options(event)
+    for ix, state in enumerate(STATES):
+        if any(state[i] != p for i, p in constraints):
+            continue
+        choice = choose_strings(state, options)
+        if choice is not None:
+            out[ix] = choice
+            if first_only:
+                break
     return out
 
 
@@ -174,16 +229,26 @@ def moves(old, new):
 
 
 def conflict_core(event):
-    conditions = [(token, lambda s, n=((token, pitch),): spellings(s, n) is not None)
-                  for token, pitch in event.notes]
-    conditions += [(f"pin {ORDER[i]}{ACC[p] or 'n'}", lambda s, i=i, p=p: s[i] == p)
-                   for i, p in event.pins.items()]
+    # Removing a ringing condition can also free a string for a new attack.
+    conditions = ([("note", n, n[0]) for n in event.notes] +
+                  [("pin", (i, p), f"pin {ORDER[i]}{ACC[p] or 'n'}") for i, p in event.pins.items()] +
+                  [("ring", r, "ring " + r.describe()) for r in event.rings])
     core = conditions.copy()
     for condition in conditions:
         others = [c for c in core if c is not condition]
-        if not any(all(check(s) for _, check in others) for s in STATES):
+        trial = replace(event, notes=tuple(v for t, v, _ in others if t == "note"),
+                        pins=dict(v for t, v, _ in others if t == "pin"),
+                        rings=tuple(v for t, v, _ in others if t == "ring"))
+        if not candidates(trial, first_only=True):
             core = others
-    return [name for name, _ in core]
+    return [name for _, _, name in core]
+
+
+def ring_info(event):
+    if not event.rings:
+        return {}
+    return {"ringing": [{"string": r.string, "from": r.start, "through": r.through}
+                        for r in event.rings]}
 
 
 def compile_plan(data):
@@ -192,7 +257,7 @@ def compile_plan(data):
     parents = []
     for ix, event in enumerate(events, 1):
         targets = candidates(event)
-        failure = {"status": "infeasible", "title": title, "index": ix, "cue": event.cue}
+        failure = {"status": "infeasible", "title": title, "index": ix, "cue": event.cue, **ring_info(event)}
         if not targets:
             return {**failure, "reason": "chord", "configurations_examined": len(STATES),
                     "conflicting_conditions": conflict_core(event)}
@@ -219,30 +284,42 @@ def compile_plan(data):
     rows = []
     for event, old_id, new_id in zip(events, path, path[1:]):
         old, state = STATES[old_id], STATES[new_id]
+        _, played = choose_strings(state, string_options(event))
         rows.append({"cue": event.cue, "written": [s for s, _ in event.notes],
-                     "play": spellings(state, event.notes), "setting": setting_text(state),
+                     "play": played, "setting": setting_text(state),
                      "diagram": diagram(state), "moves": moves(old, state),
-                     "foot_steps": list(foot_steps(old, state)), "slots": event.slots})
+                     "foot_steps": list(foot_steps(old, state)), "slots": event.slots, **ring_info(event)})
     return {"status": "ok", "title": title, "initial": setting_text(STATES[initial]),
             "notches": total, "respellings": replacements, "events": rows}
+
+
+def ring_text(row):
+    return ", ".join(f"{r['string']} [events {r['from']}–{r['through']}]"
+                     for r in row.get("ringing", []))
 
 
 def chart(result):
     if result["status"] != "ok":
         title = f"UNPLAYABLE   {result['title']} / {result['cue']} (event {result['index']})"
+        if result.get("ringing"):
+            title += "\nLet ring: " + ring_text(result)
         if result["reason"] == "chord":
             return title + "\nNo pedal setting satisfies: " + ", ".join(result["conflicting_conditions"])
-        return (title + f"\nNeeds {result['minimum_slots_here']} incoming slots per foot;"
-                f" allowed {result['slots']}.\n{result['from']}  →  {result['to']}"
+        left, right = result["foot_steps"]
+        return (title + f"\nMinimum incoming window: {result['minimum_slots_here']} slots"
+                f" (left {left}, right {right}). Allowed: {result['slots']}.\n{result['from']}  →  {result['to']}"
                 f"\nPrefix states {result['reachable_before']} · chord settings {result['compatible_here']}")
     lines = [result["title"], f"Initial  {result['initial']}", "Key      ^ flat   - natural   v sharp   | feet",
-             f"Total    {result['notches']} notches · {result['respellings']} respellings"]
+             f"Total    {result['notches']} notches · {result['respellings']} " +
+             ("respelling" if result["respellings"] == 1 else "respellings")]
     for ix, row in enumerate(result["events"], 1):
         notes = " ".join(row["play"]) or "(rest)"
         changes = [f"{a}→{b}" for a, b in zip(row["written"], row["play"]) if a != b]
         lines.extend(["", f"{ix:02}  {row['cue']}   {notes}", f"    {row['diagram']}   {row['setting']}",
                       f"    Before attack: {', '.join(row['moves']) or 'hold'}"
                       f"   L/R {row['foot_steps'][0]}/{row['foot_steps'][1]} of {row['slots']} slots each"])
+        if row.get("ringing"):
+            lines.append("    Let ring: " + ring_text(row))
         if changes:
             lines.append("    Respell: " + ", ".join(changes))
     return "\n".join(lines)
