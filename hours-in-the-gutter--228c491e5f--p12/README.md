@@ -54,3 +54,5 @@ python tools/calibration.py
 可选的窄屏与键盘复验使用 Playwright 1.62 和系统 Chromium，执行 `python tools/check_reflow.py`。[320 像素宽实测](evidence/V2-browser.json) · [窄屏实图](evidence/accessible-narrow.png)
 
 [双声部原稿](book/story.json) · [排版与文字版生成](tools/build.py) · [原创图版](tools/plates.py) · [实测数据](evidence/verification.json)。项目负责人为本批次 P12 的独立作者。
+
+[本批来源与使用条件](../_lab/batches/20261201-228c491e5f/sources.md) · [独立审查](reviews/README.md)

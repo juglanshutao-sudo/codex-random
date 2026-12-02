@@ -33,3 +33,5 @@ python3 roll_inspect.py examples/lot.json examples/defects.csv --contract exampl
 同一批现场记录只读取一次。首页仍按 `--contract` 判定，末页列出双方规则的差异、各卷判定和被改变的线性码。示例候选将破洞一律计 4 分，连续疵点只在起点计 4 分。第二卷第 2 码名义分从 6 变为 8，封顶后仍为 4；第 3 码从 4 变为 0。该卷得分从 32 降到 16，批次从复检变为候选条件下可接收。CSV 中的旗标 ID 可直接对回两列扣分。[合同对照样单](examples/comparison/report.html) · [机器可读差异](examples/comparison/inspection.json)
 
 图上的 G 编号表示一个小范围内的旗标组，引线指向实际记录位置。同一点的多处疵点共用编号，图例逐一列出 ID，原始坐标与测量值保存在观察表中。Chromium 的 A4 打印页眉显示批号、卷号或合同对照页标题，页脚显示页码。每卷签核框另带合同号、复核人和日期。[四页打印样本](evidence/sample-print.pdf) · [三处同点的实印图例](evidence/coincident-map.png)
+
+[本批来源与使用条件](../_lab/batches/20261201-228c491e5f/sources.md) · [独立审查](reviews/README.md)

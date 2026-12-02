@@ -62,3 +62,5 @@ python3 -B -m unittest discover -s tests -v
 ## 哪项重测最有价值
 
 运行 `python3 spoke_order.py remeasure examples/rear.json examples/stock.csv`。此命令依次把一项测量固定在当前中心值，保持其余公差和供货目录，重新计算几何包络与订货建议。它衡量单项测量精度的潜在作用；新读数若移出原中心，仍须重新填写工单。示例中单独固定 ERD 可使左侧选定 A14-294，单独固定法兰尺寸仍需人工复核。[逐项结果](evidence/remeasure.txt)
+
+[本批来源与使用条件](../_lab/batches/20261201-228c491e5f/sources.md) · [独立审查](reviews/README.md)
