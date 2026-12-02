@@ -4,7 +4,16 @@
 
 各行给出项目目录、可运行的命令、已有成品和逐项审查。命令从对应项目目录执行，运行依赖见目录中的 README。P01–P04 的探索依据包括预设检验、基线及原始结果。P05–P08、P15 的需求依据来自公开工作流程及样本，五项均列明了可观察的用途与使用边界。
 
-冻结源码为 `61afe625692af72ea6b0cd543125c3253c0c5e91`。下表记录实验与成品证据。独立终审、配额计数和远端保存状态待批次主控逐项确认。
+### 版本与验证
+
+16 位项目负责人分波开发，同时最多运行一名主智能体和六个子任务。首轮四名独立评审承担 24 项审查。P01–P04 每项由 A、B、C 分别核对研究问题、方法和独立复现，其余每项均有一份初审。修正后，另四名独立复验者覆盖全部 16 项。各行的终验报告保留了实际命令、反例和结果。
+
+基线为 [61afe625](https://github.com/juglanshutao-sudo/codex-random/commit/61afe625692af72ea6b0cd543125c3253c0c5e91)。P10 在盲审后重新标注南北方、调整坑号，其终验对应 [4dde55cf](https://github.com/juglanshutao-sudo/codex-random/commit/4dde55cf52b6453553471e1b6932b24ee3680a78)。P11 修复外部解析器读回低音时的移调错误，对应 [920c2bb4](https://github.com/juglanshutao-sudo/codex-random/commit/920c2bb431d3f262f5bbfe6f4d8d14e820335aa2)。各项目的 project.json 记录逐项对应关系。
+
+探索研究 4 项，计入需求依据配额 5 项。共同登记序号 674–689。规范登记中的 source_commit 标识核对过的交付提交。执行 `python _lab/batches/20261201-d389ba24/verify.py --tests` 可复验全部项目。可选依赖 music21 9.9.1 可装入当前 Python 环境，也可通过 MUSIC21_PATH 指定其安装路径。P05 使用带 GDAL 的解释器，可用 GDAL_PYTHON 指定，默认为 /usr/bin/python3。
+
+[选题与运行环境](discovery.md) · [整批验收输出](verification.txt) · [共同登记与交付回执](https://github.com/juglanshutao-sudo/codex-random/tree/lab/coordination/registry/20261201-d389ba24)
+
 
 | 项目与类别 | 机制与运行实例 | 可看、可听或可重开的成品 | 实测结果、证据与边界 | 审查 |
 | --- | --- | --- | --- | --- |
