@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P02",
+  "slot": "P02",
+  "title": "阶梯反转点会偏向哪里",
+  "owner": "/root/p02",
+  "claim_event_id": "20261202-856be5fa6d-P02-01",
+  "transaction_id": "3a6e4cece3e7418e911455bcc386500b",
+  "attempt_id": "3a6e4cece3e7418e911455bcc386500b",
+  "claim_sequence": 1483,
+  "based_on_coordination_commit": "7f0468726c7cefffaad1874017542c9d9270c29b",
+  "purpose": "研究心理物理实验中 2-down/1-up 自适应阶梯在短试次和刺激边界下的阈值偏差。",
+  "main_user_action": "选择观察者曲线、刺激上下界、步长与试次数，查看单个观察者的二元反应、升降轨迹及重复实验误差。",
+  "core_mechanism": "连续两次正确降一级，一次错误升一级并重置计数。将去除初始反转后的反转均值与利用相同刺激-反应全轨迹的条件 Bernoulli 似然阈值估计比较；真阈值定义为达到 1/√2 正确率的刺激。",
+  "inputs_outputs": "斜率、猜测率、失误率、步长、范围、随机种子、试次预算 → 刺激反应表、反转、两种阈值及偏差/RMSE/不可估计率。",
+  "distinct_from_related_projects": [
+    "alarm-runlength--60acf055--p04 用连续异常触发报警并算虚警概率；本题用连续正确反馈选择下一刺激并估计感觉阈值。",
+    "stopping-ledger--fd6--p02 反演置信序列研究首次越界；此处研究受限阶梯的反转选择与全轨迹估计。"
+  ],
+  "project_path": "reversal-threshold--856be5--p02",
+  "work_branch": "batch/20261202-856be5fa6d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:40.393848+00:00"
+}

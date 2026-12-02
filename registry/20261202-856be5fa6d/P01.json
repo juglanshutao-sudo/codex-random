@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P01",
+  "slot": "P01",
+  "title": "共存线与失稳线之间",
+  "owner": "/root/p01",
+  "claim_event_id": "20261202-856be5fa6d-P01-01",
+  "transaction_id": "3a6e4cece3e7418e911455bcc386500b",
+  "attempt_id": "3a6e4cece3e7418e911455bcc386500b",
+  "claim_sequence": 1482,
+  "based_on_coordination_commit": "7f0468726c7cefffaad1874017542c9d9270c29b",
+  "purpose": "材料热力学教学者检验局部曲率判据会漏掉多少能够通过相分离降低自由能的总体成分。",
+  "main_user_action": "选择无量纲相互作用参数、网格密度与总体摩尔分数，重放两相组成、相分数及自由能对照。",
+  "core_mechanism": "对称二元正规溶液 f=x ln x+(1−x)ln(1−x)+χx(1−x) 的离散下凸包提供双相平衡弦，再以杠杆定则混合。比较 f''<0 的局部失稳分类；用独立的连续共切方程求解真正的共存端点。",
+  "inputs_outputs": "χ 网格、组分网格和指定总体成分 → binodal/spinodal 坐标、亚稳区漏分宽度、两相比例与相图。",
+  "distinct_from_related_projects": [
+    "radiant-rest--a9f31e--p01 比较非线性辐射冷却的时间积分，本题优化组分守恒下的平衡自由能。",
+    "ramp-relaxation--228c491e5f--p04 反演 Maxwell 支路权重；此处使用双相共切线与杠杆定则。"
+  ],
+  "project_path": "miscibility-tangent--856be5--p01",
+  "work_branch": "batch/20261202-856be5fa6d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:40.393848+00:00"
+}

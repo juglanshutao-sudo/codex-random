@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P03",
+  "slot": "P03",
+  "title": "样线之外的漏检",
+  "owner": "/root/p03",
+  "claim_event_id": "20261202-856be5fa6d-P03-01",
+  "transaction_id": "3a6e4cece3e7418e911455bcc386500b",
+  "attempt_id": "3a6e4cece3e7418e911455bcc386500b",
+  "claim_sequence": 1484,
+  "based_on_coordination_commit": "7f0468726c7cefffaad1874017542c9d9270c29b",
+  "purpose": "估计线样法中基于垂距的探测校正对动物密度估计的作用，并找出线中心也会漏检时的可识别性边界。",
+  "main_user_action": "设置调查长度、截断宽度、动物密度及探测曲线，重放物种位置与命中距离，用同一检测样本比较密度估计。",
+  "core_mechanism": "已知带宽 w 和总样线长 L，在均匀泊松空间过程上按 g(y)=g0 exp(−y²/2σ²) 抽稀；用条件距离似然估计 σ，积分求有效半带宽，再与按 2wL 直接除检测数的固定带宽基线比较。",
+  "inputs_outputs": "密度、g0、σ、w、L、种子 → 检测垂距、拟合曲线、潜在个数、估计密度、偏差、RMSE 和失败率。",
+  "distinct_from_related_projects": [
+    "projects/quadrat-richness--b50fa832--p06 从样方出现频率估计物种丰富度；本题以单一物种垂距与有效半带宽估计个体密度。",
+    "phase-walk--5abd1a--p01 比较样带布点对周期性场的混叠；本题固定样线，研究距离依赖漏检及 g0 不可识别性。"
+  ],
+  "project_path": "transect-shoulder--856be5--p03",
+  "work_branch": "batch/20261202-856be5fa6d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:40.393848+00:00"
+}
