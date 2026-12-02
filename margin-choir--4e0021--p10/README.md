@@ -63,3 +63,7 @@ python fractional_reels.py --out my-clock-tests
 ```
 
 [设计与三项工作流对照](DESIGN.md)记录了立项依据。[独立 V1 复核](reviews/independent.md)发现口述文本中的空白行会丢失后续内嵌字幕，小屏默认字幕会挡住船灯。V2 修复文本序列化，重制了灯具特写并标注语言。V3 增加反查帧号和上述分数帧率对照。详见[逐项复验和小屏截图](evidence/revisions.md)。本次已验证媒体时序和画面，语音可懂度仍待听众评价。
+
+## 独立复验
+
+[首次独立评审](reviews/independent.md) · [最终复验](reviews/final.md)

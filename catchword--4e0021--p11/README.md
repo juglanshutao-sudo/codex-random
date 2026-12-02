@@ -67,3 +67,7 @@ Choose one material clue and one textual clue and press **Compare citations**. T
 In dossier I the catchword and the Refrain allow four bindings. In one the Charge precedes the Remission; three reverse those passages. The F ii signature and the Refrain also allow four bindings, but all four support Nan. The evidence can settle the dispute before it settles every leaf. The reader can investigate this distinction even before filing a reconstruction.
 
 `python tests/citations.py` independently enumerates all 720, 720 and 40,320 flat leaf permutations. It filters for conjugate positions, tests signatures and actual printed opening words, then counts the compatible witnesses for every material/text pair. [Seven comparison results](evidence/citations.txt) · [Interactive comparison](evidence/comparison.png)
+
+## 独立复验
+
+[首次独立评审](reviews/independent.md) · [最终复验](reviews/final.md)

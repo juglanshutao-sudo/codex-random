@@ -68,3 +68,7 @@ point 返回闭区间实际覆盖率、期望长度和接受的观测计数。�
 ### 试出网格原点的影响
 
 运行 `python phase_study.py --sizes 16 20 --bins 1000 --phases 8`。在 n=20 时，半格偏移将乐观偏差提高到 0.00323651，超过原面板 H2 的 0.0025 标准。比较时始终保留两个域端点。[完整 112 个条件](evidence/grid-phase.csv) · [实质迭代](docs/iterations.md)
+
+## 独立复验
+
+[问题与文献](reviews/literature.md) · [方法与实现](reviews/method.md) · [独立复现](reviews/replication.md) · [最终复验](reviews/final.md)

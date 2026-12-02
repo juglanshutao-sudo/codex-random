@@ -8,9 +8,9 @@
   "purpose": "For maintainers investigating differences between independently built Debian package files.",
   "main_user_action": "Compare two archives, follow differences through ar members, compressed tar archives, headers, control and payload and save a diagnosis. Distinguish material installed-path/maintainer-script/conffile changes, and consistency of package checksums.",
   "core_mechanism": "Layer-aware canonical comparisons distinguish packaging metadata from changed installed content, retaining exact member paths and source evidence.",
-  "inputs_outputs": "Two .deb files \u2192 readable and machine-readable findings with reproducible examples.",
+  "inputs_outputs": "Two .deb files → readable and machine-readable findings with reproducible examples.",
   "project_path": "deb-delta--4e0021--p14",
-  "status": "review_pending",
+  "status": "completed",
   "version": "V3",
   "keywords": [
     "Debian",
@@ -21,8 +21,8 @@
     "tar",
     "MD5"
   ],
-  "run": "python3 -B debdelta.py --json LEFT.deb RIGHT.deb",
-  "demo": "python3 -B debdelta.py examples/left.deb examples/right.deb",
+  "run": "python3 -B debdelta.py examples/left.deb examples/right.deb",
+  "demo": "evidence/demo.txt",
   "evidence": [
     "evidence/v0.txt",
     "evidence/demo.txt",
@@ -35,8 +35,11 @@
     "evidence/transitions.txt",
     "evidence/v3-tests.txt"
   ],
-  "review": [
+  "review": "reviews/final.md",
+  "name": "Deb Delta",
+  "validated_revision": "53d58263afbb3555b7806d89032399589f5a9a8c",
+  "independent_reviews": [
+    "reviews/final.md",
     "reviews/independent.md"
-  ],
-  "name": "Deb Delta"
+  ]
 }

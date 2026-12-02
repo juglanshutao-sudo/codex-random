@@ -84,3 +84,7 @@ python ledger.py recover examples/oven.json /tmp/flash-double.bin
 [正确策略逐行 CSV.gz](evidence/v3-good.csv.gz) · [负对照逐行 CSV.gz](evidence/v3-bad.csv.gz) · [正确摘要](evidence/v3-good.json) · [负对照摘要](evidence/v3-bad.json) · [二次断电回放](evidence/v3-replay.json) · [裸镜像](evidence/v3-cut.bin) · [解码结果](evidence/v3-remount.json) · [12 项测试](evidence/v3-tests.txt)
 
 V3 的矩阵覆盖本例全部 8 次首次追加、一个固定的新事件和第二次断电。任意长度的连续重启链与设备实测需要独立验证。
+
+## 独立复验
+
+[首次独立评审](reviews/independent.md) · [最终复验](reviews/final.md)

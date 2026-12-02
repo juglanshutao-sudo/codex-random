@@ -77,3 +77,7 @@ python3 -B test_debdelta.py
 The new pair has identical payload streams. Reordering and changing only the manifest introduced a mismatch for a, repaired b, removed the declaration for previously stale c, and first exposed a mismatch for d. Each row links to both sides' original declaration evidence. Duplicate declarations retain every occurrence and prevent a verified-repair classification. Matching paths that remain verified and line-order-only changes produce no integrity transition. A malformed row lacking a usable pathname stays in the per-input audit. The original example report now includes this additive field.
 
 Both new demo packages reproduced byte-for-byte. The reviewer’s independent reordered two-file pair also yielded a introduced-mismatch (lines 1→2) and b repaired-mismatch (2→1). The ten final tests read effective digests with GNU md5sum on dpkg-deb/GNU tar payload output and compare the archived declaration lines. [Readable report](evidence/transitions.txt) · [Reopenable JSON](evidence/transitions.json) · [Final test run](evidence/v3-tests.txt)
+
+## 独立复验
+
+[首次独立评审](reviews/independent.md) · [最终复验](reviews/final.md)

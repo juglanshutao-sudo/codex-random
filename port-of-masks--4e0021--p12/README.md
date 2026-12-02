@@ -68,3 +68,7 @@ python3 tests/workshop.py
 ```
 
 [Portable workshop wall](evidence/workshop-wall.json) · [Workshop print](evidence/workshop.svg) · [Independent print render](evidence/workshop-render.png) · [Desktop](evidence/workshop-1280.png) · [Phone](evidence/workshop-390.png) · [Workshop checks](evidence/workshop.txt)
+
+## 独立复验
+
+[首次独立评审](reviews/independent.md) · [最终复验](reviews/final.md)

@@ -52,3 +52,7 @@ The game, graphics, bulletin names, layout, and scenario design were created for
 V0 inspected the prefix capacity invariant. V1 delivered the seeded three-office tour with independent model and browser replay checks. Two reviewers examined the frozen V1. V2 reproduced the four findings, including a valid seed widening a 320px page to 487px. It wraps the full seed, places the actual panel nodes in reading order at each breakpoint, gives each SVG route a continuous pointer target and shows current shift and remaining player turns at the dispatch cards. The owner reran all four reproductions at 1280, 390 and 320px, including the final actionable shift and undo. [Independent review](reviews/independent.md) · [Integration review](reviews/integration.md) · [Before](evidence/v1-review-reproduction.txt) · [After](evidence/v2-review-retest.txt)
 
 V3 added the live return forecast and paired seat experiment. Re-run `node tests/forecast.cjs` for the worked tactical choice and terminal boundaries, `node tests/seat-study.cjs` to independently regenerate and compare the raw CSV, and `python3 tests/review_ui.py` for the V2 regression checks. The browser tour also chooses both candidate lines for comparison and adopts the hold through the forecast dialog. A short office can end when both clerks consume all the available routes. Human playtesting remains outstanding.
+
+## 独立复验
+
+[首次独立评审](reviews/independent.md) · [最终复验](reviews/final.md)

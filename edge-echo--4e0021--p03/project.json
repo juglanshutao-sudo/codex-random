@@ -12,7 +12,7 @@
   "project_path": "edge-echo--4e0021--p03",
   "name": "Edge Echo",
   "version": "V3",
-  "status": "review_pending",
+  "status": "completed",
   "keywords": [
     "Butterworth",
     "forward-backward filtering",
@@ -20,8 +20,8 @@
     "Gustafsson",
     "cropped signals"
   ],
-  "run": "python edge_echo.py study --out my-results",
-  "demo": "python edge_echo.py twins",
+  "run": "python edge_echo.py twins",
+  "demo": "evidence/twins.png",
   "evidence": [
     "PROTOCOL.md",
     "evidence/v0.json",
@@ -33,9 +33,13 @@
     "test_edge_echo.py",
     "evidence/padding.csv"
   ],
-  "review": [
+  "review": "reviews/final.md",
+  "validated_revision": "59e329711ea4f9d3cc8997f4741dccbe949bcf91",
+  "independent_reviews": [
+    "reviews/final.md",
     "reviews/literature.md",
     "reviews/method.md",
+    "reviews/replication-retest.md",
     "reviews/replication.md"
   ]
 }

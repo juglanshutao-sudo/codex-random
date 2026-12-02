@@ -59,3 +59,7 @@ The demo's C source, Python implementation and generated fixtures were authored 
 ### V2 and V3
 
 A mixed collection of valid and malformed inputs now reports the role, path and reason for each unreadable release or candidate. An incomplete collection cannot publish half a shelf. The V3 command `python shelf.py verify --shelf PATH` checks every unique member in a relocated shelf and reports missing, changed and unlisted files without requiring the original executables. It returns 0 for a clean shelf, 1 for observed differences and 2 for a malformed manifest. A two-release verification and its missing/unlisted counterexample are recorded in [the audit example](evidence/bundle-verification.json).
+
+## 独立复验
+
+[首次独立评审](reviews/independent.md) · [最终复验](reviews/final.md)

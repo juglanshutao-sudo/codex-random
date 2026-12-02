@@ -10,7 +10,7 @@
   "core_mechanism": "Build a directed multigraph of GTFS Pathways with mode, directionality, traversal-time and conditional accessibility evidence; compute route witnesses and lift-outage sensitivity.",
   "inputs_outputs": "GTFS stops, pathways and levels → per-entrance reachability, annotated paths and disruption report.",
   "project_path": "station-thread--4e0021--p06",
-  "status": "review_pending",
+  "status": "completed",
   "version": "V3",
   "keywords": [
     "GTFS pathways",
@@ -32,5 +32,10 @@
     "evidence/rejected.txt",
     "evidence/aquarium-cuts.json"
   ],
-  "review": "reviews/independent.md"
+  "review": "reviews/final.md",
+  "validated_revision": "2057a02887f144b5e27e61a7842c651aee92ed45",
+  "independent_reviews": [
+    "reviews/final.md",
+    "reviews/independent.md"
+  ]
 }

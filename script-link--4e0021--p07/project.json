@@ -10,7 +10,7 @@
   "core_mechanism": "Index record-local $6 linking tags, occurrence numbers, repeat counts and explicit unlinked occurrences without flattening repeated subfields.",
   "inputs_outputs": "MARCXML collection → bilingual field concordance and reviewable row diagnostics.",
   "project_path": "script-link--4e0021--p07",
-  "status": "review_pending",
+  "status": "completed",
   "version": "V3",
   "keywords": [
     "MARCXML",
@@ -20,8 +20,8 @@
     "parallel script",
     "linkage"
   ],
-  "run": "python script_link.py INPUT.xml --format json -o concordance.json",
-  "demo": "python script_link.py examples/collection.xml",
+  "run": "python script_link.py examples/collection.xml",
+  "demo": "evidence/concordance.txt",
   "evidence": [
     "evidence/v0.txt",
     "evidence/concordance.json",
@@ -35,8 +35,11 @@
     "evidence/scale-v1.json",
     "evidence/scale-v3.json"
   ],
-  "review": [
+  "review": "reviews/final.md",
+  "name": "Script Link",
+  "validated_revision": "8459bf4eda591b6dfbdffc2c7ecf016a0610f401",
+  "independent_reviews": [
+    "reviews/final.md",
     "reviews/independent.md"
-  ],
-  "name": "Script Link"
+  ]
 }

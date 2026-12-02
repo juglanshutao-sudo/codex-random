@@ -71,3 +71,7 @@ The accompanying experiment enumerates the destination weights of every possible
 ### Reuse
 
 Original source code and synthetic sample generators are available under the [MIT license](LICENSE). The project also releases the original synthetic fixtures and example results under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The external CF, xarray and xclim publications retain their respective rights.
+
+## 独立复验
+
+[首次独立评审](reviews/independent.md) · [最终复验](reviews/final.md)

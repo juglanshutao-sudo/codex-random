@@ -55,3 +55,7 @@ Inspected 2026-12-01. These references informed the design; no source code, cata
 - Appendix A specifies the first position of $6, record-local numbering, multiple graphic representations and the MARC-8 or ISO 15924 code forms. It supplies the rules; staff still need field addresses and evidence for each exception. [Appendix A, November 2018](https://www.loc.gov/marc/bibliographic/ecbdcntf.html#subfield6)
 - OCLC documents a Connexion pairing problem involving non-Latin text in both fields. That support advice concerns a specific editor. Script Link checks declared bibliographic linkage across exports. [OCLC support, page 62644](https://help.oclc.org/Metadata_Services/Connexion/Connexion_troubleshooting/Why_are_my_paired_fields_not_linking)
 - In the documented pymarc 5.1.2 implementation, get_linked_fields searches 880s by shared occurrence. Its convenience return value does not explain a wrong target field or a collision between regular fields. [pymarc source](https://pymarc.readthedocs.io/en/stable/_modules/pymarc/record.html#Record.get_linked_fields)
+
+## 独立复验
+
+[首次独立评审](reviews/independent.md) · [最终复验](reviews/final.md)

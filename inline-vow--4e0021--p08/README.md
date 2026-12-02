@@ -77,3 +77,7 @@ python -B inline_vow.py examples/data-lineage.xlf --json
 ```
 
 [演示输入](examples/data-lineage.xlf) · [可重读的 JSON](evidence/data-lineage.json) · [V3 测试实录](evidence/v3-tests.txt)
+
+## 独立复验
+
+[首次独立评审](reviews/independent.md) · [最终复验](reviews/final.md)

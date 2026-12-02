@@ -10,7 +10,7 @@
   "core_mechanism": "Compile author cue/recording pairs into a single extended audio-description edit map that holds images during overflow, retimes captions and renders an accessible deliverable.",
   "inputs_outputs": "Video, timestamped description audio/text and captions → rendered edition plus traceable extension/caption plan.",
   "project_path": "margin-choir--4e0021--p10",
-  "status": "review_pending",
+  "status": "completed",
   "version": "V3",
   "keywords": [
     "audio description",
@@ -36,7 +36,10 @@
     "evidence/fractional/clock-24000.mp4",
     "evidence/fractional/clock-30000.mp4"
   ],
-  "review": [
+  "review": "reviews/final.md",
+  "validated_revision": "365dd7279c0c5e45a70e2b6a3fd08d59c4ff29b5",
+  "independent_reviews": [
+    "reviews/final.md",
     "reviews/independent.md"
   ]
 }

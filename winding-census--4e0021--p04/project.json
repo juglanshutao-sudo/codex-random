@@ -10,7 +10,7 @@
   "core_mechanism": "Partition polygonal walks by edge crossing heights, integrate winding bands using rational arithmetic and compare compound/retraced contour classes against an independent sampling oracle.",
   "inputs_outputs": "Rational directed polygon walks and orientation families → exact areas per winding multiplicity and disagreement witnesses.",
   "project_path": "winding-census--4e0021--p04",
-  "status": "review_pending",
+  "status": "completed",
   "version": "V3",
   "keywords": [
     "winding number",
@@ -20,7 +20,7 @@
     "area integration"
   ],
   "run": "python census.py area examples/nested.json",
-  "demo": "python census.py area examples/star.json --bands",
+  "demo": "evidence/fill-classes.png",
   "evidence": [
     "docs/frozen-study.md",
     "docs/iterations.md",
@@ -30,6 +30,13 @@
     "evidence/fill-classes.png",
     "evidence/boundary-study.json"
   ],
-  "review": "reviews/replication.md",
-  "name": "Winding Fill Census"
+  "review": "reviews/final.md",
+  "name": "Winding Fill Census",
+  "validated_revision": "9b3dbde6fd62eab550682a15a9bca0d76d5661e3",
+  "independent_reviews": [
+    "reviews/final.md",
+    "reviews/literature.md",
+    "reviews/method.md",
+    "reviews/replication.md"
+  ]
 }

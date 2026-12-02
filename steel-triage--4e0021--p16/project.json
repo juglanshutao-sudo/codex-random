@@ -10,7 +10,7 @@
   "core_mechanism": "Fit a measured multiclass model with distinct evaluation/calibration data, score confidence and retain traceable per-row model explanations and overrides.",
   "inputs_outputs": "Open UCI labeled steel measurements and independent rows → trained model, review queue, model card and evaluation.",
   "project_path": "steel-triage--4e0021--p16",
-  "status": "review_pending",
+  "status": "completed",
   "version": "3.0.1",
   "keywords": [
     "steel",
@@ -36,15 +36,18 @@
     "policy_audit.py",
     "evidence/v3-grade.json"
   ],
-  "review": [
-    "reviews/independent.md",
-    "reviews/integration.md"
-  ],
+  "review": "reviews/final.md",
   "name": "Steel Triage",
   "stages": [
     "V0 fitting-only margin reconstruction",
     "V1 reproducible model and persistent review",
     "V2 measurement gate regression and queue export filters",
     "V3 fixed held-out subgroup coverage and selective accuracy"
+  ],
+  "validated_revision": "9e3a2fe1630cb37cfe263ed9d08221622b745be8",
+  "independent_reviews": [
+    "reviews/final.md",
+    "reviews/independent.md",
+    "reviews/integration.md"
   ]
 }

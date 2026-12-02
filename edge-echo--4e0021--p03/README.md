@@ -63,3 +63,7 @@ The code, generated fixtures and figures are released under the [MIT license](LI
 ### V3 · 延拓多长才合适
 
 `python edge_echo.py inspect --length 32 --order 4 --cutoff .06 --pad-length 31` 可单独改变延拓长度。Gustafsson 方法不使用此参数。运行 `python padding_sweep.py` 可重算 810 组配对比较。相同输入和长历史参考下，奇反射把默认延拓加到观测长度减一，在 270 例中改善 119 例、恶化 151 例。偶反射改善 157 例、恶化 113 例（差异阈值为 10⁻¹²）。增加延拓长度没有一致地减少端点误差。此敏感性分析独立于原有三项假设。[逐例数据](evidence/padding.csv)
+
+## 独立复验
+
+[问题与文献](reviews/literature.md) · [方法与实现](reviews/method.md) · [独立复现](reviews/replication.md) · [最终复验](reviews/final.md)

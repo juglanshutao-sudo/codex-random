@@ -64,3 +64,7 @@ cmp my-boundary-study.json evidence/boundary-study.json
 只计二维有限有理折线。曲线细分、抗锯齿、描边、坐标变换和实际渲染器误差均在实验范围之外。枚举交点需二次配对，之后每个高度带需遍历并排序有效边。交点稠密或大量大分母输入会增加运行时间。本工具适用于可核查的小型路径。输入样例、绘图和实验数据均为项目原创，本地运行无需网络或第三方数据。Python 标准库随 CPython 的 PSF 许可分发；可选的 Matplotlib 使用其 PSF 派生许可。
 
 项目 20261201-heliograph-4e0021-P04，独立负责人 /root/winding，目录 winding-census--4e0021--p04。[迭代与复现记录](docs/iterations.md)
+
+## 独立复验
+
+[问题与文献](reviews/literature.md) · [方法与实现](reviews/method.md) · [独立复现](reviews/replication.md) · [最终复验](reviews/final.md)
