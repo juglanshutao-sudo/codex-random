@@ -34,7 +34,8 @@ def read_eaf(path):
         raise ValueError(f"unsupported TIME_UNITS: {unit!r}")
     slots, tiers, nodes = {}, {}, {}
     for slot in root.findall("./TIME_ORDER/TIME_SLOT"):
-        unique(slots, slot.get("TIME_SLOT_ID"), slot.get("TIME_VALUE"), "TIME_SLOT_ID")
+        key = slot.get("TIME_SLOT_ID", "").strip(" \r\n\t")
+        unique(slots, key, slot.get("TIME_VALUE"), "TIME_SLOT_ID")
     for tier in root.findall("TIER"):
         name = tier.get("TIER_ID")
         unique(tiers, name, tier.attrib, "TIER_ID")
@@ -42,6 +43,10 @@ def read_eaf(path):
             if len(ann) != 1 or ann[0].tag not in {"ALIGNABLE_ANNOTATION", "REF_ANNOTATION"}:
                 raise ValueError(f"invalid ANNOTATION wrapper in {name!r}")
             element = ann[0]
+            for key in ("ANNOTATION_ID","ANNOTATION_REF","PREVIOUS_ANNOTATION","TIME_SLOT_REF1","TIME_SLOT_REF2"):
+                if key in element.attrib:
+                    # XSD ID/IDREF collapse XML whitespace. Valid names contain no interior spaces.
+                    element.set(key, element.get(key).strip(" \r\n\t"))
             value = element.find("ANNOTATION_VALUE")
             if value is None:
                 raise ValueError(f"missing ANNOTATION_VALUE in {name!r}")
