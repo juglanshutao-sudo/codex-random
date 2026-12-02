@@ -83,6 +83,52 @@ def f(number):
     return f"{number:.3f}".rstrip("0").rstrip(".")
 
 
+def position_mm(vertex, pitch):
+    return tuple(round(MARGIN + value * pitch, 3) for value in vertex)
+
+
+def dot_end(point, pitch):
+    return round(point[0] + pitch / 4, 3), point[1]
+
+
+def choose_seams(strokes, pitch):
+    """Shortest path through ordered candidate sets. Cost is exported mm travel."""
+    if len(strokes) < 2:
+        return
+    candidates = []
+    for stroke in strokes:
+        # Every occurrence of a vertex is a legal rotation with the same seam cost.
+        candidates.append(list(dict.fromkeys(stroke["vertices"])))
+    previous_costs = [0.] * len(candidates[0])
+    predecessors = []
+    for layer in range(1, len(strokes)):
+        starts = [position_mm(v, pitch) for v in candidates[layer]]
+        ends = [position_mm(v, pitch) for v in candidates[layer - 1]]
+        if len(strokes[layer - 1]["vertices"]) == 1:
+            ends = [dot_end(ends[0], pitch)]
+        costs = []
+        parents = []
+        for start in starts:
+            best_cost = math.inf
+            for i, end in enumerate(ends):
+                cost = previous_costs[i] + math.dist(end, start)
+                if cost < best_cost:
+                    best_cost, best_index = cost, i
+            costs.append(best_cost)
+            parents.append(best_index)
+        predecessors.append(parents)
+        previous_costs = costs
+
+    index = min(range(len(previous_costs)), key=previous_costs.__getitem__)
+    for layer in reversed(range(len(strokes))):
+        pts = strokes[layer]["vertices"]
+        offset = pts.index(candidates[layer][index])
+        if offset:
+            strokes[layer]["vertices"] = pts[offset:-1] + pts[:offset + 1]
+        if layer:
+            index = predecessors[layer - 1][index]
+
+
 def render(strokes, size, pitch, label):
     svg = ET.Element("svg", {"xmlns":"http://www.w3.org/2000/svg", "width":f(size[0]) + "mm",
                              "height":f(size[1]) + "mm", "viewBox":f"0 0 {f(size[0])} {f(size[1])}"})
@@ -92,10 +138,9 @@ def render(strokes, size, pitch, label):
     down = up = 0.
     last = None
     for index, s in enumerate(strokes):
-        points = [(round(MARGIN + x*pitch,3), round(MARGIN + y*pitch,3)) for x,y in s['vertices']]
+        points = [position_mm(v, pitch) for v in s['vertices']]
         if len(points) == 1:
-            x,y = points[0]
-            points.append((round(x+pitch/4,3),y))
+            points.append(dot_end(points[0], pitch))
         down += sum(math.dist(a,b) for a,b in zip(points,points[1:]))
         if last is not None:
             up += math.dist(last,points[0])
@@ -116,6 +161,8 @@ def main():
     parser.add_argument("--subdivide", type=int, default=4)
     parser.add_argument("--cycles", type=float, default=0.18)
     parser.add_argument("--pitch", type=float, default=1.5, help="grid pitch in mm (0.5–8)")
+    parser.add_argument("--seams", choices=["shortest", "original"], default="shortest",
+                        help="minimize travel by rotating closed paths, or retain their first vertices")
     args = parser.parse_args()
     temp = None
     try:
@@ -123,8 +170,10 @@ def main():
             raise ValueError("edition already exists; choose a new directory")
         font = read_font(args.font)
         strokes, size = compile_edition(font, args.text, args.subdivide, args.cycles, args.pitch, args.seed)
+        if args.seams == "shortest":
+            choose_seams(strokes, args.pitch)
         svg, metrics = render(strokes,size,args.pitch,args.text)
-        score = dict(version=1,text=args.text,seed=args.seed,subdivide=args.subdivide,
+        score = dict(version=2,seams=args.seams,text=args.text,seed=args.seed,subdivide=args.subdivide,
                      cycles=args.cycles,pitch_mm=args.pitch,margin_mm=MARGIN,size_mm=size,
                      svg_sha256=hashlib.sha256(svg).hexdigest(),metrics=metrics,strokes=strokes)
         temp = Path(tempfile.mkdtemp(prefix=".threadletter-",dir=args.edition.parent))

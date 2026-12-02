@@ -14,7 +14,7 @@ from xml.etree import ElementTree as ET
 
 SCHEMA = "lacuna/1"
 MAX_BYTES = 500_000
-NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9 _-]{0,39}\Z")
+NAME = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9 _-]{0,38}[A-Za-z0-9_-])?\Z")
 
 
 def need(condition, message):
@@ -146,6 +146,55 @@ def collate(book):
     return buf.getvalue()
 
 
+def apparatus(book, left, right):
+    """Describe the changes an editor must examine when collating two witnesses."""
+    need(left != right, "choose two different witnesses")
+    names = [left, right]
+    readings = [book["editions"][name] for name in names]
+    states = [(set(ed["keep"]), set(ed["breaks"])) for ed in readings]
+    root = ET.Element("TEI", xmlns="http://www.tei-c.org/ns/1.0")
+    desc = ET.SubElement(ET.SubElement(root, "teiHeader"), "fileDesc")
+    title = ET.SubElement(desc, "titleStmt")
+    ET.SubElement(title, "title").text = f"{left} and {right}: variation apparatus"
+    ET.SubElement(ET.SubElement(desc, "publicationStmt"), "p").text = "Local workshop edition."
+    source = ET.SubElement(desc, "sourceDesc")
+    ET.SubElement(source, "p").text = "Source SHA-256 " + book["sha256"]
+    witnesses = ET.SubElement(source, "listWit")
+    for siglum, name in zip(("A", "B"), names):
+        ET.SubElement(witnesses, "witness", {"xml:id": siglum}).text = name
+    div = ET.SubElement(ET.SubElement(ET.SubElement(root, "text"), "body"), "div")
+    ET.SubElement(div, "head").text = "Variants by source occurrence"
+    entries = None
+    run = []
+    def emit():
+        first, last = run[0], run[-1]
+        app = ET.SubElement(entries, "app", n=f"{first['id']}-{last['id']}",
+                            loc=f"utf8:{first['start']}-{last['stop']}")
+        for tag, witness, (kept, breaks) in zip(("lem", "rdg"), ("#A", "#B"), states):
+            rdg = ET.SubElement(app, tag, wit=witness)
+            for s in run:
+                if s["id"] in kept:
+                    ET.SubElement(rdg, "w", n=str(s["id"])).text = s["text"]
+                    if s["id"] in breaks:
+                        ET.SubElement(rdg, "lb")
+        run.clear()
+
+    for s in words(book):
+        i = s["id"]
+        if (i in states[0][0], i in states[0][1]) != (i in states[1][0], i in states[1][1]):
+            if entries is None:
+                entries = ET.SubElement(div, "listApp")
+            run.append(s)
+        elif run:
+            emit()
+    if run:
+        emit()
+    if entries is None:
+        ET.SubElement(div, "p").text = "These witnesses agree on every occurrence and line break."
+    ET.indent(root)
+    return ET.tostring(root, encoding="utf-8", xml_declaration=True)
+
+
 def text(svg, x, y, value, size, **style):
     ET.SubElement(svg, "text", x=str(x), y=str(y), **{"font-size":str(size), **style}).text = value
 
@@ -195,7 +244,10 @@ def plates(book, name):
                     text(svg, f"{x:.2f}", y, label, 4, **{"font-family":"DejaVu Sans Mono, monospace"})
         text(svg, 20, 283, book["sha256"][:12].upper(), 3)
         text(svg, 190, 283, f"{start//per+1} / {(len(rows)+per-1)//per}", 3, **{"text-anchor":"end"})
-        yield ET.tostring(svg, encoding="utf-8", xml_declaration=True)
+        page_count = (len(rows) + per - 1) // per
+        digits = max(3, len(str(page_count)))
+        filename = f"plate-{start//per + 1:0{digits}d}.svg"
+        yield filename, ET.tostring(svg, encoding="utf-8", xml_declaration=True)
 
 
 def run(argv=None):
@@ -203,7 +255,7 @@ def run(argv=None):
     sub = parser.add_subparsers(dest="cmd", required=True)
     for cmd, args in {"init":"source output", "inspect":"ledger", "edit":"ledger name output",
                       "restore":"ledger output", "poem":"ledger name", "collate":"ledger",
-                      "print":"ledger name output_directory"}.items():
+                      "apparatus":"ledger left right output", "print":"ledger name output_directory"}.items():
         p = sub.add_parser(cmd)
         for arg in args.split():
             p.add_argument(arg)
@@ -223,6 +275,8 @@ def run(argv=None):
     elif a.cmd == "inspect":
         for s in words(book):
             print(f"{s['id']:5}   {s['start']:6}..{s['stop']:<6}  {s['text']}")
+    elif a.cmd == "apparatus":
+        publish(a.output, apparatus(book, a.left, a.right))
     elif a.cmd == "restore":
         publish(a.output, raw_source(book))
     elif a.cmd == "poem":
@@ -234,8 +288,8 @@ def run(argv=None):
         with tempfile.TemporaryDirectory(dir=dest.parent) as stage:
             temp = Path(stage) / "pages"
             temp.mkdir()
-            for i, plate in enumerate(plates(book, a.name), 1):
-                (temp / f"plate-{i:03d}.svg").write_bytes(plate)
+            for filename, plate in plates(book, a.name):
+                (temp / filename).write_bytes(plate)
             # Reserve exclusively before publishing pages. Roll back partial output on error.
             dest.mkdir()
             moved = []

@@ -62,12 +62,62 @@ class EditionTests(unittest.TestCase):
             cli("restore", "bad", "extra", ok=False)
             self.assertFalse((d/"extra").exists())
 
+    def test_outer_spaces(self):
+        for name in ["Draft ", " Draft"]:
+            with self.assertRaises(ValueError):
+                folio.edition(folio.new(b"pen"), name, None, "1", "", None)
+            b = folio.new(b"pen")
+            b["editions"][name] = {"keep": [1], "breaks": []}
+            with self.assertRaises(ValueError):
+                folio.checked(b)
+        folio.edition(folio.new(b"pen"), "Echo West", None, "1", "", None)
+
+    def test_large_folio_order(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            (p / "source").write_bytes(b"word\n" * 16001)
+            folio.run(["init", str(p/"source"), str(p/"book")])
+            folio.run(["edit", str(p/"book"), "East", str(p/"edition"), "--add", "1"])
+            folio.run(["print", str(p/"edition"), "East", str(p/"plates")])
+            pages = sorted((p/"plates").glob("*.svg"))
+            self.assertEqual(len(pages), 1001)
+            for i, page in enumerate(pages, 1):
+                self.assertEqual(list(ET.parse(page).getroot().itertext())[-1], f"{i} / 1001")
+
+    def test_apparatus_replays_variants(self):
+        b = folio.new("é é A&B tide sea".encode())
+        folio.edition(b, "A", None, "1-2,4-5", "", "2")
+        folio.edition(b, "B", None, "2-5", "", "4")
+        tree = ET.fromstring(folio.apparatus(b, "A", "B"))
+        ns = {"t": "http://www.tei-c.org/ns/1.0"}
+        apps = tree.findall(".//t:app", ns)
+        self.assertEqual([(a.get("n"), a.get("loc")) for a in apps], [("1-4","utf8:0-14")])
+        kept = set(b["editions"]["A"]["keep"])
+        ends = set(b["editions"]["A"]["breaks"])
+        for app in apps:
+            lo, hi = map(int, app.get("n").split("-"))
+            kept.difference_update(range(lo, hi+1))
+            ends.difference_update(range(lo, hi+1))
+            last = None
+            for node in app.find("t:rdg", ns):
+                if node.tag.endswith("}w"):
+                    last = int(node.get("n"))
+                    self.assertEqual(node.text, folio.words(b)[last-1]["text"])
+                    kept.add(last)
+                else:
+                    self.assertEqual(node.tag, "{http://www.tei-c.org/ns/1.0}lb")
+                    ends.add(last)
+        self.assertEqual(sorted(kept), b["editions"]["B"]["keep"])
+        self.assertEqual(sorted(ends), b["editions"]["B"]["breaks"])
+
     def test_published_examples(self):
         b = folio.load("examples/folio.json")
         self.assertEqual(folio.raw_source(b), Path("examples/source.txt").read_bytes())
         self.assertEqual(folio.poem(b, "Tide table"), Path("evidence/tide.txt").read_text())
         self.assertEqual(folio.collate(b).encode(), Path("evidence/concordance.csv").read_bytes())
-        self.assertEqual(list(folio.plates(b, "Tide table")), [Path("evidence/tide/plate-001.svg").read_bytes()])
+        self.assertEqual(folio.apparatus(b, "Tide table", "Paper watch"), Path("evidence/apparatus.xml").read_bytes())
+        self.assertEqual(list(folio.plates(b, "Paper watch")), [("plate-001.svg", Path("evidence/paper/plate-001.svg").read_bytes())])
+        self.assertEqual(list(folio.plates(b, "Tide table")), [("plate-001.svg", Path("evidence/tide/plate-001.svg").read_bytes())])
 
 
 if __name__ == "__main__":

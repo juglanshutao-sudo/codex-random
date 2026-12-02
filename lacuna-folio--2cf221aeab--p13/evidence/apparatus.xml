@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Tide table and Paper watch: variation apparatus</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>Local workshop edition.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <p>Source SHA-256 aa3cdc39d17e3b3b9181a8f2bfb1344c0e99f7ef7120ced83210a5a58abea72b</p>
+        <listWit>
+          <witness xml:id="A">Tide table</witness>
+          <witness xml:id="B">Paper watch</witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div>
+        <head>Variants by source occurrence</head>
+        <listApp>
+          <app n="12-13" loc="utf8:51-65">
+            <lem wit="#A">
+              <w n="12">Morning</w>
+              <w n="13">passed</w>
+            </lem>
+            <rdg wit="#B" />
+          </app>
+          <app n="17-21" loc="utf8:75-99">
+            <lem wit="#A">
+              <w n="17">light</w>
+              <w n="18">from</w>
+              <w n="19">hand</w>
+              <w n="20">to</w>
+              <w n="21">hand.</w>
+              <lb />
+            </lem>
+            <rdg wit="#B" />
+          </app>
+          <app n="23-27" loc="utf8:104-128">
+            <lem wit="#A">
+              <w n="23">water</w>
+              <w n="24">kept</w>
+              <w n="25">its</w>
+              <w n="26">own</w>
+              <w n="27">hours</w>
+              <lb />
+            </lem>
+            <rdg wit="#B" />
+          </app>
+          <app n="32-35" loc="utf8:154-173">
+            <lem wit="#A" />
+            <rdg wit="#B">
+              <w n="32">A</w>
+              <w n="33">girl</w>
+              <w n="34">drew</w>
+              <w n="35">islands</w>
+              <lb />
+            </rdg>
+          </app>
+          <app n="43-46" loc="utf8:206-230">
+            <lem wit="#A" />
+            <rdg wit="#B">
+              <w n="43">Only</w>
+              <w n="44">the</w>
+              <w n="45">smallest</w>
+              <w n="46">island</w>
+              <lb />
+            </rdg>
+          </app>
+          <app n="54-54" loc="utf8:259-266">
+            <lem wit="#A">
+              <w n="54">evening</w>
+            </lem>
+            <rdg wit="#B" />
+          </app>
+          <app n="60-60" loc="utf8:291-296">
+            <lem wit="#A">
+              <w n="60">paper</w>
+            </lem>
+            <rdg wit="#B">
+              <w n="60">paper</w>
+              <lb />
+            </rdg>
+          </app>
+        </listApp>
+      </div>
+    </body>
+  </text>
+</TEI>
