@@ -7,73 +7,79 @@
       "slot": "P01",
       "path": "bridge-ratio--d5305138--p01",
       "owner": "/root/p01",
-      "stage": "V1-ready",
+      "stage": "V1-restored-V3-recovery-pending",
       "review_assignments": [],
       "remote_delivery": null,
       "checkpoint": {
-        "commit": "66a5833ec4defecab4a366719ca0a902df54c87a",
-        "local_commit": "2772d234d13c0ea4f35cff2e1d6c5ed0a523cb57",
-        "tree": "97310cb5b6325a8ad61f66c33d8c92eef27fd2f3",
-        "verified_equal_tree": true
+        "commit": "d93e2565cd5b1b334e6e398466f1ddda1c24565e",
+        "verified_equal_tree": "a25f4704284e4a4ed771d4f580224b2714c520e1"
       }
     },
     {
       "slot": "P02",
       "path": "sqrt-observer--d5305138--p02",
       "owner": "/root/p02",
-      "stage": "V1-ready",
+      "stage": "V1-restored-awaiting-final-review",
       "review_assignments": [],
       "remote_delivery": null,
       "checkpoint": {
-        "commit": "66a5833ec4defecab4a366719ca0a902df54c87a",
-        "local_commit": "2772d234d13c0ea4f35cff2e1d6c5ed0a523cb57",
-        "tree": "97310cb5b6325a8ad61f66c33d8c92eef27fd2f3",
-        "verified_equal_tree": true
+        "commit": "d93e2565cd5b1b334e6e398466f1ddda1c24565e",
+        "verified_equal_tree": "a25f4704284e4a4ed771d4f580224b2714c520e1"
       }
     },
     {
       "slot": "P03",
       "path": "constraint-rig--d5305138--p03",
       "owner": "/root/p03",
-      "stage": "V1-ready",
+      "stage": "V1-restored-awaiting-final-review",
       "review_assignments": [],
-      "remote_delivery": null
+      "remote_delivery": null,
+      "checkpoint": {
+        "commit": "d93e2565cd5b1b334e6e398466f1ddda1c24565e",
+        "verified_equal_tree": "a25f4704284e4a4ed771d4f580224b2714c520e1"
+      }
     },
     {
       "slot": "P04",
       "path": "singularity-route--d5305138--p04",
       "owner": "/root/p04",
-      "stage": "V1-ready",
+      "stage": "V1-restored-awaiting-final-review",
       "review_assignments": [],
-      "remote_delivery": null
+      "remote_delivery": null,
+      "checkpoint": {
+        "commit": "d93e2565cd5b1b334e6e398466f1ddda1c24565e",
+        "verified_equal_tree": "a25f4704284e4a4ed771d4f580224b2714c520e1"
+      }
     },
     {
       "slot": "P05",
       "path": "asset-turn--d5305138--p05",
       "owner": "/root/p05",
-      "stage": "V1-ready",
+      "stage": "V1-restored-awaiting-final-review",
       "review_assignments": [],
       "remote_delivery": null,
       "checkpoint": {
-        "commit": "66a5833ec4defecab4a366719ca0a902df54c87a",
-        "local_commit": "2772d234d13c0ea4f35cff2e1d6c5ed0a523cb57",
-        "tree": "97310cb5b6325a8ad61f66c33d8c92eef27fd2f3",
-        "verified_equal_tree": true
+        "commit": "d93e2565cd5b1b334e6e398466f1ddda1c24565e",
+        "verified_equal_tree": "a25f4704284e4a4ed771d4f580224b2714c520e1"
       }
     },
     {
       "slot": "P06",
       "path": "roster-repair--d5305138--p06",
       "owner": "/root/p06",
-      "stage": "V1-ready",
+      "stage": "V1-restored-awaiting-final-review",
       "review_assignments": [],
-      "remote_delivery": null
+      "remote_delivery": null,
+      "checkpoint": {
+        "commit": "d93e2565cd5b1b334e6e398466f1ddda1c24565e",
+        "verified_equal_tree": "a25f4704284e4a4ed771d4f580224b2714c520e1"
+      }
     },
     {
       "slot": "P07",
       "path": "plate-layout--d5305138--p07",
       "owner": "/root/p07",
-      "stage": "in-development",
+      "stage": "unpublished-V1-reconstruction-pending",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -81,7 +87,7 @@
       "slot": "P08",
       "path": "wrench-fixture--d5305138--p08",
       "owner": "/root/p08",
-      "stage": "in-development",
+      "stage": "unpublished-V1-reconstruction-pending",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -89,7 +95,7 @@
       "slot": "P09",
       "path": "window-courier--d5305138--p09",
       "owner": "/root/p09",
-      "stage": "in-development",
+      "stage": "unpublished-V1-reconstruction-pending",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -97,7 +103,7 @@
       "slot": "P10",
       "path": "borrow-lens--d5305138--p10",
       "owner": "/root/p10",
-      "stage": "registered",
+      "stage": "in-development-after-environment-recovery",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -121,7 +127,7 @@
       "slot": "P13",
       "path": "shutterwatch--d5305138--p13",
       "owner": "/root/p13",
-      "stage": "registered",
+      "stage": "unpublished-V1-reconstruction-pending",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -129,7 +135,7 @@
       "slot": "P14",
       "path": "pinjoint-score--d5305138--p14",
       "owner": "/root/p14",
-      "stage": "registered",
+      "stage": "in-development-after-environment-recovery",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -137,7 +143,7 @@
       "slot": "P15",
       "path": "interlock-forge--d5305138--p15",
       "owner": "/root/p15",
-      "stage": "registered",
+      "stage": "unpublished-V1-reconstruction-pending",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -145,9 +151,16 @@
       "slot": "P16",
       "path": "vorticity-triptych--d5305138--p16",
       "owner": "/root/p16",
-      "stage": "registered",
+      "stage": "in-development-after-environment-recovery",
       "review_assignments": [],
       "remote_delivery": null
     }
-  ]
+  ],
+  "environment_recovery": {
+    "event_time_utc": "2026-12-02T05:09:23Z",
+    "restored_remote_commit": "d93e2565cd5b1b334e6e398466f1ddda1c24565e",
+    "restored_tree": "a25f4704284e4a4ed771d4f580224b2714c520e1",
+    "original_path_restored": true,
+    "unpublished_results_require_reconstruction": true
+  }
 }

@@ -18,8 +18,8 @@ Spec: ../../../Codex_自主研发实验室_项目说明书_v3.md, remote blob b0
 
 - [x] Read specification sections 0–15, appendix A/C as relevant; inspect repository and initial clean status.
 - [x] Parallel discovery: historical/coordination mechanisms, runtime/design requirements, research references.
-- [ ] Freeze 16 selected + at least 6 genuinely distinct reserve candidates across at least 3 categories.
-- [ ] Register claims by short conditional transactions, verify visible remote records.
+- [x] Freeze 16 selected + at least 6 genuinely distinct reserve candidates across at least 3 categories.
+- [x] Register claims by short conditional transactions, verify visible remote records.
 - [ ] Dispatch P01–P16 owners in waves; each writes design, meaningful tests, core V0, full V1, evidence and metadata.
 - [ ] Root commits immutable review targets; dispatch independent reviewers, return defects to authors, independent retest.
 - [ ] V3 closes important benchmark/experience gaps with actual implementation and new-risk verification.
