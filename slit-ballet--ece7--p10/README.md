@@ -47,3 +47,7 @@ python plate.py works my-contact-print.jpg
 本目录由 P10 负责人 /root/p10 实现。V1 已执行作者验证，等待本批次独立审查。[立项与实际阅读的三个参照](REFERENCES.md) · [迭代与验证记录](evidence/iterations.md) · [可复核输出](evidence/v1.txt)
 
 舞谱、程序、源舞蹈、三条扫描路径、成片、海报和坐标夹具均为本项目原创。Pillow 使用 HPND 许可，NumPy 使用 BSD-3-Clause 许可，DejaVu 字体含 Bitstream Vera 派生许可；本目录只提供依赖清单，不打包第三方库、字体和参照作品图像。
+
+### 用实际曝光时间洗印与复核
+
+扫描配方使用 `"time_unit":"elapsed_ms"` 时，读取 GIF 各帧延迟。静态帧序列可给出顺序相同的正整数 durations_ms 数组。时间边界属于下一帧，终点属于最后一帧，支持正扫、倒扫和定格。默认设置按帧号进行，沿用原作的视觉节奏。运行 `python ballet.py verify examples/hold.gif works/hold` 可重放 100/800/100 毫秒的三色样片。11 个采样列分别落在三帧的数量为 1、8、2。verify 同时检查源帧身份、导出列坐标及 PNG。[演示配方与时间记录](works/hold/recipe.json)

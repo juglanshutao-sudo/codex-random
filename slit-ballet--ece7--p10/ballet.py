@@ -80,7 +80,22 @@ def scan(src, score_file, dest):
     (width,height), names, frames = source_frames(src)
     if height * score["width"] > 48_000_000:
         raise ValueError("edition exceeds 48 million output pixels")
-    strips = plan(score,width,len(names))
+    unit = score.get("time_unit","frame index")
+    durations = None
+    if unit == "elapsed_ms":
+        durations = score.get("durations_ms")
+        if durations is None and not src.is_dir():
+            durations = []
+            with Image.open(src) as gif:
+                for i in range(gif.n_frames):
+                    gif.seek(i)
+                    durations.append(gif.info.get("duration"))
+        if not isinstance(durations,list) or len(durations) != len(names) or any(
+                type(d) is not int or d <= 0 for d in durations):
+            raise ValueError("elapsed_ms needs a positive integer duration for every frame")
+    elif unit != "frame index":
+        raise ValueError("time_unit must be frame index or elapsed_ms")
+    strips = plan(score,width,len(names),durations)
     sources = []
     def fingerprinted():
         for name, frame in zip(names, frames, strict=True):
@@ -97,7 +112,9 @@ def scan(src, score_file, dest):
             for x,(index,top,bottom) in enumerate(strips):
                 writer.writerow([x,index,names[index],top,bottom])
         receipt = {"format":2, "sources":sources,"source_size":[width,height],"frame_count":len(names),
-                   "time_unit":"frame index","scan":score}
+                   "time_unit":unit,"scan":score}
+        if durations is not None:
+            receipt["durations_ms"] = durations
         receipt["output_sha256"] = {name:hashlib.sha256((edition/name).read_bytes()).hexdigest()
                                     for name in ("print.png","map.csv")}
         (edition/"recipe.json").write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n")

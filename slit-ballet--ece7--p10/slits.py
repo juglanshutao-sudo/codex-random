@@ -1,10 +1,13 @@
 """Inverse-map output columns to source time and to a line through that frame."""
 from collections import defaultdict
+from bisect import bisect_right
+from itertools import accumulate
 from fractions import Fraction
 import numpy as np
 
 
-def plan(score, source_width, count):
+def plan(score, source_width, count, durations=None):
+    ends = list(accumulate(durations)) if durations is not None else None
     knots = [[Fraction(str(v)) for v in row] for row in score["knots"]]
     width = score["width"]
     scales = (count - 1, source_width - 1, source_width - 1)
@@ -19,7 +22,11 @@ def plan(score, source_width, count):
         for channel, scale in enumerate(scales):
             a, b = start[channel+1], end[channel+1]
             value = (a + weight * (b - a)) * scale
-            strips[x, channel] = (value.numerator*2 + value.denominator) // (2*value.denominator)
+            if channel == 0 and ends is not None:
+                instant = (a + weight*(b-a)) * ends[-1]
+                strips[x, channel] = min(bisect_right(ends, instant), count-1)
+            else:
+                strips[x, channel] = (value.numerator*2 + value.denominator) // (2*value.denominator)
     return strips
 
 
