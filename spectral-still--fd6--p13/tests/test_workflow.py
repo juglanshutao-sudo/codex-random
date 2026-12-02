@@ -1,6 +1,4 @@
-import contextlib
 import hashlib
-import io
 import json
 from pathlib import Path
 import subprocess
@@ -73,6 +71,29 @@ class Workflow(unittest.TestCase):
         with wave.open(str(self.out),"rb") as out:
             self.assertEqual(out.readframes(4),b"\x00"*8)
 
+    def test_decimal_half_sample_from_public_render(self):
+        with wave.open(str(self.source), "wb") as wav:
+            wav.setparams((1, 2, 8000, 1, "NONE", ""))
+            wav.writeframes(bytes(2))
+        below = "0.00018749999999999999999999999999999999999"
+        cases = [(below,1), ("0.0001875",2), ("0.0001875000000000000000000000001",2)]
+        for i,(duration, expected) in enumerate(cases):
+            for form in ("string","number"):
+                text = json.dumps(score(0,(duration,)))
+                if form == "number":
+                    text = text.replace('"'+duration+'"', duration)
+                self.score.write_text(text)
+                out = self.dir / f"boundary-{i}-{form}.wav"
+                proc = self.cli("render",self.source,self.score,out)
+                self.assertEqual(proc.returncode,0,proc.stderr)
+                with wave.open(str(out)) as wav:
+                    self.assertEqual(wav.getnframes(),expected)
+                self.assertEqual(json.loads(out.with_suffix(".ledger.json").read_text())["output_frames"],expected)
+        cumulative = score(0,(".000125",),(below,))
+        self.assertEqual(still.compile_score(cumulative,8000,1).ends, [1,2])
+        with self.assertRaisesRegex(still.InputError, "4096"):
+            still.compile_score(score(0,("1e-999999999",)),8000,1)
+
     def test_multichannel_integer_widths(self):
         for width in (1,2,3,4):
             with self.subTest(width=width):
@@ -115,6 +136,32 @@ class Workflow(unittest.TestCase):
                 y=np.concatenate(list(still.synthesis(np.ones(4000)*.25,phrase,1024)))
                 self.assertEqual(len(y),samples)
                 self.assertTrue(np.isfinite(y).all())
+
+    def test_marked_attack_controls(self):
+        from evidence.attacks import experiment as attack_experiment
+        result = attack_experiment(self.dir)
+        self.assertTrue(all(result["checks"].values()), result)
+
+    def test_invalid_marker_windows(self):
+        valid = dict(id="tap", at_s=.05, radius_s=.001)
+        for markers in [None, [valid, valid], [dict(valid,radius_s=0)],
+                        [dict(valid,at_s=0)], [dict(valid,radius_s=1.1)],
+                        [valid,dict(valid,id="nearby",at_s=.051)]]:
+            with self.subTest(markers=markers), self.assertRaises(still.InputError):
+                still.compile_score(dict(score(0,(.25,.25)),attacks=markers),16000,4000)
+
+    def test_marked_unit_speed_and_boundaries(self):
+        original,_ = still.read_pcm(self.source)
+        phrase = still.compile_score(dict(score(0,(.25,.25),size=128),
+            attacks=[dict(id="tap",at_s=.10,radius_s=.004)]),16000,4000)
+        y = np.concatenate(list(still.synthesis(original,phrase,128)))
+        np.testing.assert_allclose(y[128:-128],original[128:-128],atol=2.e-7)
+        self.assertEqual(phrase.placements[0]["out_center"],1600)
+        # Mid-marker start on a hold has a conditional spectral bed and no one-shot.
+        hold = still.compile_score(dict(score(.1,(.001,)),
+            attacks=[dict(id="tap",at_s=.1,radius_s=.004)]),16000,4000)
+        self.assertEqual(hold.placements,[])
+        self.assertEqual(sum(map(len,still.synthesis(original,hold,1024))),16)
 
     def test_measurement_controls(self):
         result=experiment(self.dir)

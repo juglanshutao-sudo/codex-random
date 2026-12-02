@@ -35,9 +35,19 @@ Open the WAV files in a player, or run `ffplay -nodisp -autoexit my-thaw.wav` on
 
 Each gesture starts at the previous destination. A hold keeps the current analysis position fixed. A glide moves linearly to `to_s`, measured in seconds from the beginning of the source. Destinations may advance or recede. A glide into silence gives a controllable release. Use a quiet first position and glide to the first sounding frame for a soft attack. A scored freeze on a loud frame can begin abruptly.
 
-The score accepts seconds as JSON numbers or decimal strings. For exact decimal arithmetic, especially long fractional durations, use strings. Cumulative gesture boundaries round to the nearest output sample with ties rounded up. Each gesture must contribute at least one sample. The source grid spans zero through the recording's duration, inclusive. The upper endpoint places the center of a zero-padded analysis window just past the last recorded sample. Gestures shorter than one synthesis hop still occupy their scored sample spans. The hop and overlapping windows limit how sharply they appear in the sound.
+The score accepts seconds as JSON numbers or decimal strings. Input parsing preserves the written decimal value in both forms. Timing and bounds checks use exact rational arithmetic. Nonzero times support up to 4096 decimal places. On saving a revision, literals that would lose digits as floats are written as decimal strings. Cumulative gesture boundaries round to the nearest output sample with ties rounded up. Each gesture must contribute at least one sample. The source grid spans zero through the recording's duration, inclusive. The upper endpoint places the center of a zero-padded analysis window just past the last recorded sample. Gestures shorter than one synthesis hop still occupy their scored sample spans. The hop and overlapping windows limit how sharply they appear in the sound.
 
 `edit` writes a fresh revision. Use `--duration` on any gesture and `--to` on a glide. To add, reorder or delete gestures, edit a copy of the JSON. Rendering an earlier score restores that version. Every render writes a new WAV and a companion `.ledger.json`. The optional `--ledger MAP.json` sets the map's path. Use fresh destinations. Ledger intervals are half-open output sample indices, and source positions are fractional input-frame indices. SHA-256 binds the exact score bytes, source file and exported WAV.
+
+## Keep a short attack at its original speed
+
+Listen to the [marked-attack interpretation](examples/thaw-marked.wav) alongside the [spectral version](examples/thaw.wav). Both take 11.3 seconds. The [marked score](examples/thaw-marked.json) sets aside short windows from the first two strikes and the brush. Compare the brush crossing near 6.04 seconds and the return near 6.84 seconds. [Placement ledger](examples/thaw-marked.ledger.json)
+
+To protect an event, add an optional top-level `attacks` array to the JSON. A marker such as `{"id":"tap","at_s":0.124,"radius_s":0.012}` extracts a 24 ms Hann-tapered section centered on the attack. Listen to the source and put the marker on the peak you want to retain. The center and radius round to the nearest source sample. Windows must fit inside the source and may not overlap. Scores support up to 128 markers with radii of up to a second.
+
+The renderer subtracts the marked section from the source, processes the remaining signal spectrally, then mixes the section back at its original speed each time a glide arrives at or crosses the center. Both forward and reverse travel play the short attack forward. A hold at the marker sustains the residual spectrum. A glide leaving a marker starts without re-triggering it. The final output crop may trim an event at the beginning or end. The map records each source center, radius, gesture and scheduled output center. Overlapping events in output time are summed with the normal whole-piece peak check.
+
+Choose selective markers. A twofold stretch of our isolated impulse spread its central 90% energy across 66.44 ms. Marking the impulse restored its one-sample width, 0.0625 ms. Marking a continuous pure tone caused local level swings because the extraction captured part of its pitched waveform. [Raw impulse, burst and false-marker controls](evidence/v3-attacks.json)
 
 ## Signal path
 
@@ -45,7 +55,7 @@ The reader averages up to 32 channels of 8-, 16-, 24- or 32-bit integer PCM into
 
 Choose a power-of-two FFT size from 128 to 8192. Try 256–512 for a short attack and 2048–4096 for more separation between low partials. Centering pads the edges with silence. Rapid transients, noise and nearby crossing pitches can spread or lose definition. The engine tracks each bin independently, so polyphonic freezes can develop phase coloration. The phase-vocoder identity and carrier results below describe controlled fixtures. They do not measure listening preference.
 
-Analysis reads one complete downmixed source into RAM, capped at 80 million frames. Synthesis uses a bounded spectrum cache and overlap window. A temporary float stream takes four bytes per output sample and the final WAV takes two. Output is capped at one billion sample frames. Temporary and destination files share their respective destination directories and require a filesystem that supports hard links. Two competing exports cannot overwrite each other. On a handled publication error the earlier name is withdrawn. An abrupt process kill between the two links may leave a WAV without its companion map. Playback, sound capture, and floating-point WAV decoding are outside the CLI.
+Analysis reads one complete downmixed source into RAM, capped at 80 million frames. A marked score also needs a residual source copy and its extracted sections. Synthesis uses a bounded spectrum cache and overlap window. A temporary float stream takes four bytes per output sample and the final WAV takes two. Output is capped at one billion sample frames. Temporary and destination files share their respective destination directories and require a filesystem that supports hard links. Two competing exports cannot overwrite each other. On a handled publication error the earlier name is withdrawn. An abrupt process kill between the two links may leave a WAV without its companion map. Playback, sound capture, and floating-point WAV decoding are outside the CLI.
 
 ## Check the work
 
@@ -53,10 +63,11 @@ Analysis reads one complete downmixed source into RAM, capped at 80 million fram
 python evidence/probe.py
 python -m unittest discover -s tests -v
 python evidence/measure.py
+python evidence/attacks.py
 python evidence/decode.py
 ```
 
-The first three commands require only Python and NumPy. The last also needs FFmpeg on PATH. Nine workflow tests exercise score revisions and reconstruction, output collisions, PCM channel decoding, damaged input, sub-hop phrases, fractional timing, silence and the signal measurements. See [development notes](ITERATIONS.md), [raw controls](evidence/v1-measurements.json), [decoded masters](evidence/v1-decode.json), and [test log](evidence/v1-tests.txt).
+The first four commands require only Python and NumPy. The last also needs FFmpeg on PATH. Thirteen workflow tests cover score revisions, output collisions, PCM channel decoding, damaged input, sub-hop phrases, long decimal timing, silence, marked-event crossings, attack-window validation and signal controls. See [development notes](ITERATIONS.md), [spectral controls](evidence/v1-measurements.json), [decoded masters](evidence/v3-decode.json), and [test log](evidence/v3-tests.txt).
 
 ## Provenance and references
 

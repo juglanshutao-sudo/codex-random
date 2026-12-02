@@ -9,7 +9,7 @@ import numpy as np
 
 directory = Path(__file__).resolve().parents[1]/"examples"
 rows = {}
-for name in ("plate", "thaw", "thaw-long"):
+for name in ("plate", "thaw", "thaw-long", "thaw-marked"):
     wav = directory/f"{name}.wav"
     raw = subprocess.check_output(["ffmpeg","-nostdin","-loglevel","error","-i",str(wav),
                                    "-map","0:a:0","-c:a","pcm_s16le","-f","s16le","pipe:1"])

@@ -1,0 +1,140 @@
+{
+  "format": "spectral-still/ledger-1",
+  "title": "The Thaw Index · marked attacks",
+  "sample_rate": 22050,
+  "source_channels": 1,
+  "source_bits": 16,
+  "source_frames": 110250,
+  "source_duration_s": 5.0,
+  "fft_size": 2048,
+  "hop": 512,
+  "source_sha256": "2ed89651dc288dc16809f9fad19177029796281b63f346e3af38e154e8c88659",
+  "score_sha256": "6763916fafc52357699df75da075a2858b097ae1c82f671bddeb97d76364f4f7",
+  "output_sha256": "65da3fb90ce33d06fd06369256ca812bb8b510cd519632fb8f6f18f9c578bf1b",
+  "output_frames": 249165,
+  "pre_gain_peak": 0.41960037304730086,
+  "output_gain": 1.0,
+  "gestures": [
+    {
+      "id": "lift-the-hammer",
+      "type": "glide",
+      "out_start": 0,
+      "out_end": 5072,
+      "source_from_frame": 0.0,
+      "source_to_frame": 4189.5
+    },
+    {
+      "id": "after-the-hammer",
+      "type": "hold",
+      "out_start": 5072,
+      "out_end": 24255,
+      "source_from_frame": 4189.5,
+      "source_to_frame": 4189.5
+    },
+    {
+      "id": "draw-the-first-wire",
+      "type": "glide",
+      "out_start": 24255,
+      "out_end": 55125,
+      "source_from_frame": 4189.5,
+      "source_to_frame": 27342.0
+    },
+    {
+      "id": "two-wires",
+      "type": "hold",
+      "out_start": 55125,
+      "out_end": 77175,
+      "source_from_frame": 27342.0,
+      "source_to_frame": 27342.0
+    },
+    {
+      "id": "open-the-chord",
+      "type": "glide",
+      "out_start": 77175,
+      "out_end": 133403,
+      "source_from_frame": 27342.0,
+      "source_to_frame": 80129.7
+    },
+    {
+      "id": "the-rough-edge",
+      "type": "hold",
+      "out_start": 133403,
+      "out_end": 150602,
+      "source_from_frame": 80129.7,
+      "source_to_frame": 80129.7
+    },
+    {
+      "id": "turn-back",
+      "type": "glide",
+      "out_start": 150602,
+      "out_end": 181913,
+      "source_from_frame": 80129.7,
+      "source_to_frame": 57991.5
+    },
+    {
+      "id": "suspended",
+      "type": "hold",
+      "out_start": 181913,
+      "out_end": 219398,
+      "source_from_frame": 57991.5,
+      "source_to_frame": 57991.5
+    },
+    {
+      "id": "release",
+      "type": "glide",
+      "out_start": 219398,
+      "out_end": 249165,
+      "source_from_frame": 57991.5,
+      "source_to_frame": 109809.0
+    }
+  ],
+  "attacks": [
+    {
+      "id": "plate-strike",
+      "source_center": 2734,
+      "radius_frames": 265
+    },
+    {
+      "id": "wire-strike",
+      "source_center": 19051,
+      "radius_frames": 265
+    },
+    {
+      "id": "brush",
+      "source_center": 79997,
+      "radius_frames": 331
+    }
+  ],
+  "attack_placements": [
+    {
+      "id": "plate-strike",
+      "gesture": "lift-the-hammer",
+      "out_center": 3310,
+      "radius_frames": 265
+    },
+    {
+      "id": "wire-strike",
+      "gesture": "draw-the-first-wire",
+      "out_center": 44070,
+      "radius_frames": 265
+    },
+    {
+      "id": "brush",
+      "gesture": "open-the-chord",
+      "out_center": 133262,
+      "radius_frames": 331
+    },
+    {
+      "id": "brush",
+      "gesture": "turn-back",
+      "out_center": 150790,
+      "radius_frames": 331
+    },
+    {
+      "id": "brush",
+      "gesture": "release",
+      "out_center": 232039,
+      "radius_frames": 331
+    }
+  ]
+}

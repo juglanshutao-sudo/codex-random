@@ -4,7 +4,8 @@ import argparse
 from bisect import bisect_right
 from contextlib import ExitStack
 from dataclasses import dataclass
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 from functools import lru_cache
 import hashlib
 import json
@@ -66,7 +67,20 @@ def decimal_value(value, field, maximum=86400):
         raise InputError(f"{field} needs a finite number in seconds") from exc
     if not number.is_finite() or number < 0 or number > maximum:
         raise InputError(f"{field} must be between 0 and {maximum}")
-    return number
+    if not number:
+        return Fraction(0)
+    if number.as_tuple().exponent < -4096:
+        raise InputError(f"{field} exceeds 4096 decimal places")
+    return Fraction(number)
+
+
+def score_json(raw):
+    # Keep ordinary JSON numbers in their original type for score revisions. For
+    # decimals that would lose source digits through float, retain the exact token.
+    def exact_literal(token):
+        binary = float(token)
+        return binary if Decimal(str(binary)) == Decimal(token) else token
+    return json.loads(raw, parse_float=exact_literal)
 
 
 def keys(obj, expected, where):
@@ -79,6 +93,8 @@ class Phrase:
     gestures: list
     ends: list
     total: int
+    attacks: list
+    placements: list
 
     def position(self, sample):
         i = min(bisect_right(self.ends, sample), len(self.gestures)-1)
@@ -88,7 +104,10 @@ class Phrase:
 
 
 def compile_score(score, rate, count):
-    keys(score, ("format", "title", "fft_size", "start_s", "gestures"), "score")
+    fields = ["format", "title", "fft_size", "start_s", "gestures"]
+    if isinstance(score, dict) and "attacks" in score:
+        fields.append("attacks")
+    keys(score, fields, "score")
     if score["format"] != "spectral-still/1":
         raise InputError("unsupported score format")
     if not isinstance(score["title"], str) or not score["title"].strip():
@@ -100,12 +119,16 @@ def compile_score(score, rate, count):
         frame = decimal_value(value, "source time", 80_000_000) * rate
         if frame > count:
             raise InputError(f"source time {value} exceeds the WAV duration ({count}/{rate} s)")
-        return float(frame)
+        return frame
 
     current = source_frame(score["start_s"])
     if not isinstance(score["gestures"], list) or not 1 <= len(score["gestures"]) <= 10000:
         raise InputError("score needs 1–10000 gestures")
-    total_seconds = Decimal(0)
+    total_seconds = Fraction(0)
+    # A marked transient is removed from the spectral bed and travels as a short
+    # original-speed event each time the source path arrives at or crosses it.
+    attacks = compile_attacks(score.get("attacks", []), rate, count)
+    placements = []
     rows, ids = [], set()
     start = 0
     for gesture in score["gestures"]:
@@ -120,18 +143,51 @@ def compile_score(score, rate, count):
         ids.add(name)
         dest = source_frame(gesture["to_s"]) if kind == "glide" else current
         total_seconds += decimal_value(gesture["duration_s"], "duration_s")
-        end = int((total_seconds * rate).to_integral_value(rounding=ROUND_HALF_UP))
+        end = int(total_seconds * rate + Fraction(1, 2))
         if end <= start:
             raise InputError(f"gesture {name} rounds to zero output samples")
         if end > 1_000_000_000:
             raise InputError("output exceeds one billion sample frames")
         rows.append(dict(id=name, type=kind, out_start=start, out_end=end,
-                         source_from_frame=current, source_to_frame=dest))
+                         source_from_frame=float(current), source_to_frame=float(dest)))
+        if dest != current:
+            for marker in attacks:
+                center = marker["source_center"]
+                if current < center <= dest or dest <= center < current:
+                    mapped = start + (end-start)*(center-current)/(dest-current)
+                    placements.append(dict(id=marker["id"], gesture=name,
+                                           out_center=int(mapped+Fraction(1,2)),
+                                           radius_frames=marker["radius_frames"]))
+                    if len(placements) > 100000:
+                        raise InputError("score exceeds 100000 attack crossings")
         start, current = end, dest
-    return Phrase(rows, [r["out_end"] for r in rows], start)
+    placements.sort(key=lambda p: p["out_center"] - p["radius_frames"])
+    return Phrase(rows, [r["out_end"] for r in rows], start, attacks, placements)
 
 
-def synthesis(signal, phrase, size):
+def compile_attacks(markers, rate, frames):
+    if not isinstance(markers,list) or len(markers)>128:
+        raise InputError("attacks must be a list of up to 128 markers")
+    attacks, names = [], set()
+    for marker in markers:
+        keys(marker, ("id", "at_s", "radius_s"), "attack")
+        name = marker["id"]
+        if not isinstance(name,str) or not name.strip() or name in names:
+            raise InputError("each attack needs a unique nonempty id")
+        names.add(name)
+        center = int(decimal_value(marker["at_s"], "attack at_s", 80_000_000)*rate+Fraction(1,2))
+        radius = int(decimal_value(marker["radius_s"], "attack radius_s", 1)*rate+Fraction(1,2))
+        if radius < 1 or center-radius < 0 or center+radius >= frames:
+            raise InputError(f"attack {name} requires a nonempty window inside the WAV")
+        attacks.append(dict(id=name, source_center=center, radius_frames=radius))
+    attacks.sort(key=lambda m:m["source_center"])
+    for left,right in zip(attacks,attacks[1:]):
+        if left["source_center"]+left["radius_frames"] >= right["source_center"]-right["radius_frames"]:
+            raise InputError("attack windows overlap")
+    return attacks
+
+
+def spectral_blocks(signal, phrase, size):
     """Emit normalized OLA hops using a bounded analysis cache and two rolling windows."""
     hop = size//4
     win = np.hanning(size+1)[:-1]
@@ -175,6 +231,42 @@ def synthesis(signal, phrase, size):
         buffer[-hop:], norm[-hop:] = 0.0, 0.0
         inc = velocity(index)*(1-mix) + velocity(index+1)*mix
         phase = np.remainder(phase + inc, 2*np.pi)
+
+
+def synthesis(signal, phrase, size):
+    if not phrase.attacks:
+        yield from spectral_blocks(signal, phrase, size)
+        return
+
+    bed = signal.copy()
+    grains = {}
+    for marker in phrase.attacks:
+        center, radius = marker["source_center"], marker["radius_frames"]
+        region = slice(center-radius, center+radius+1)
+        # Unity at the marked center, zero with zero slope at both edges.
+        window = np.hanning(2*radius+1)
+        grain = signal[region]*window
+        grains[marker["id"]] = grain
+        bed[region] -= grain
+
+    pending = iter(phrase.placements)
+    upcoming = next(pending, None)
+    active = []
+    pos = 0
+    for block in spectral_blocks(bed, phrase, size):
+        end = pos + len(block)
+        while upcoming is not None and upcoming["out_center"]-upcoming["radius_frames"] < end:
+            left = upcoming["out_center"]-upcoming["radius_frames"]
+            grain = grains[upcoming["id"]]
+            active.append((left, left+len(grain), grain))
+            upcoming = next(pending, None)
+        for left, right, grain in active:
+            lo, hi = max(pos,left), min(end,right)
+            if hi > lo:
+                block[lo-pos:hi-pos] += grain[lo-left:hi-left]
+        active = [event for event in active if event[1]>end]
+        yield block
+        pos = end
 
 
 def unique_destination(inputs, outputs):
@@ -226,7 +318,7 @@ def render(source, score_path, output, ledger):
     unique_destination([source, score_path], [output, ledger])
     source_hash = sha256(source)
     score_bytes = Path(score_path).read_bytes()
-    score = json.loads(score_bytes)
+    score = score_json(score_bytes)
     signal, info = read_pcm(source)
     if sha256(source) != source_hash:
         raise InputError("source changed during decoding")
@@ -255,6 +347,8 @@ def render(source, score_path, output, ledger):
                       source_sha256=source_hash, score_sha256=hashlib.sha256(score_bytes).hexdigest(),
                       output_sha256=sha256(wav_path), output_frames=n, pre_gain_peak=peak,
                       output_gain=gain, gestures=phrase.gestures)
+        if phrase.attacks:
+            record.update(attacks=phrase.attacks, attack_placements=phrase.placements)
         ledger_path.write_text(json_text(record), encoding="utf-8")
         publish([(wav_path, output), (ledger_path, ledger)])
     return record
@@ -304,7 +398,7 @@ def main(args=None):
             write_score(opts.score, score, [opts.wav])
         else:
             _, info = read_pcm(opts.wav)
-            score = json.loads(opts.score.read_bytes())
+            score = score_json(opts.score.read_bytes())
             compile_score(score, info["sample_rate"], info["source_frames"])
             gesture = next((g for g in score["gestures"] if g["id"] == opts.gesture_id), None)
             if gesture is None:

@@ -1,0 +1,75 @@
+{
+  "format": "spectral-still/1",
+  "title": "The Thaw Index · marked attacks",
+  "fft_size": 2048,
+  "start_s": 0.0,
+  "gestures": [
+    {
+      "id": "lift-the-hammer",
+      "type": "glide",
+      "duration_s": 0.23,
+      "to_s": 0.19
+    },
+    {
+      "id": "after-the-hammer",
+      "type": "hold",
+      "duration_s": 0.87
+    },
+    {
+      "id": "draw-the-first-wire",
+      "type": "glide",
+      "duration_s": 1.4,
+      "to_s": 1.24
+    },
+    {
+      "id": "two-wires",
+      "type": "hold",
+      "duration_s": 1.0
+    },
+    {
+      "id": "open-the-chord",
+      "type": "glide",
+      "duration_s": 2.55,
+      "to_s": 3.634
+    },
+    {
+      "id": "the-rough-edge",
+      "type": "hold",
+      "duration_s": 0.78
+    },
+    {
+      "id": "turn-back",
+      "type": "glide",
+      "duration_s": 1.42,
+      "to_s": 2.63
+    },
+    {
+      "id": "suspended",
+      "type": "hold",
+      "duration_s": 1.7
+    },
+    {
+      "id": "release",
+      "type": "glide",
+      "duration_s": 1.35,
+      "to_s": 4.98
+    }
+  ],
+  "attacks": [
+    {
+      "id": "plate-strike",
+      "at_s": 0.124,
+      "radius_s": 0.012
+    },
+    {
+      "id": "wire-strike",
+      "at_s": 0.864,
+      "radius_s": 0.012
+    },
+    {
+      "id": "brush",
+      "at_s": 3.628,
+      "radius_s": 0.015
+    }
+  ]
+}
