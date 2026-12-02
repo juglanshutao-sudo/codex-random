@@ -7,8 +7,8 @@
   "category": "G",
   "mechanism": "Bounded L-system expansion with turtle stack semantics and per-stroke derivation provenance",
   "summary": "Compile a branching grammar into a vector specimen, pick a visible segment, and trace its rewrites to exact source columns.",
-  "status": "review_pending",
-  "version": "V3",
+  "status": "已完成",
+  "version": "V4",
   "entry": "README.md",
   "verify_argv": [
     "python3",
@@ -29,6 +29,17 @@
     "evidence/v3-browser.json",
     "examples/fork-junction.json",
     "evidence/picker-desktop.png",
-    "evidence/picker-mobile.png"
-  ]
+    "evidence/picker-mobile.png",
+    "evidence/v4-mobile.json",
+    "evidence/picker-mobile-320.png"
+  ],
+  "verified_commit": "644c0e956ffce09cfe26723092eb92c74e8b8b8e",
+  "review": "reviews/README.md",
+  "reviews": [
+    "reviews/review_studio/report.md",
+    "reviews/review_studio/retest-644c0e95.md"
+  ],
+  "demo": "evidence/picker-desktop.png",
+  "run": "README.md",
+  "core_mechanism": "从生成枝条的屏幕坐标回查文法产生式，保留交点处的全部并列笔画。"
 }
