@@ -12,7 +12,7 @@
 
 - NOAA/NCEI 的 IAGA-2002 规范定义 Reported 顺序、D 的角分单位、G 的符号、缺测标记和 24 时写法。[IAGA-2002](https://www.ncei.noaa.gov/services/world-data-system/v-dat-working-group/iaga-2002-data-exchange-format)
 - 京都输出文档说明尾数重复或补零的站点标记及同一下载中头部可能变化。[WDC Kyoto](https://wdc.kugi.kyoto-u.ac.jp/hapi/formats)
-- 京都 2020 年目录的格式补遗记载缺矢量时以负标量编码 G 的规则。[Data Catalogue, p.184](https://wdc.kugi.kyoto-u.ac.jp/wdc/pdf/Catalogue/Catalogue.pdf#page=184)
+- 京都 2020 年目录的格式补遗记载缺矢量时以负标量编码 G 的规则。[Data Catalogue, p.184](https://wdc.kugi.kyoto-u.ac.jp/wdc/pdf/Catalogue/Catalogue.pdf#page=171)
 
 ## 相近产品
 

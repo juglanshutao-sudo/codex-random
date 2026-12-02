@@ -1,5 +1,4 @@
 """Linux benchmark. Use optional Git revision to compare historical CLI code."""
-from datetime import date, timedelta
 import json
 from pathlib import Path
 import subprocess
