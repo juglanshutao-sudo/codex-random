@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cc15d0bdd0",
+  "project_id": "20261202-cc15d0bdd0-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "title": "叠窗自由度",
+  "category": "F",
+  "project_path": "overlap-degrees--cc15d0bdd0--p04",
+  "purpose": "频谱分析者判断重叠取段会否夸大Welch功率谱估计的置信精度",
+  "main_user_action": "给定窗、重叠率和固定时长白噪声，导出独立段假设与有效自由度校正的区间覆盖、宽度和边界条件",
+  "core_mechanism": "按窗重叠内积近似段间周期图相关，对照真实白噪声谱值与蒙特卡洛覆盖，检查边缘频点限制",
+  "distinct_from_related_projects": "QuietRail检验误差反馈量化；phase-ballot估计单音偏离频格；本作测量区间覆盖",
+  "exploration": true,
+  "demand_driven": false,
+  "version": "V1",
+  "status": "V1 已实现，独立审查中",
+  "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P04/",
+  "run": "python -B welch_lab.py --out spectrum",
+  "demo": "evidence/default/coverage.png"
+}
