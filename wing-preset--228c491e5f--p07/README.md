@@ -51,3 +51,5 @@ Simpson College 的岗位手册要求道具组制作预置清单、道具追踪�
 ### 只交给受影响的岗位
 
 `python3 wing_preset.py diff examples/dress-1.json examples/dress-2.json --sheet wing/right -o right-change.html` 单独汇出右台受影响的指令及相关动作。可重复传入岗位名。未知或本次没有改动的岗位会得到诊断和可选岗位清单。每条旧、新指令都保留实物编号与名称；当前保管链有断点时，摘要与相关岗位页分别印出 **HOLD** 和需现场核对的实物。[右台实际通知](examples/right-change.html)
+
+[本批来源与使用条件](../_lab/batches/20261201-228c491e5f/sources.md) · [独立审查](reviews/README.md)
