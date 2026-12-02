@@ -1,0 +1,43 @@
+NOTICE TRAILS  |  Bibliography review
+Only explicit links in these snapshots were checked. An absent link gives no clearance.
+
+10.1177/1758835920922055    [linked with record]
+  bibliography lines  2
+  affected work     L3
+10.1177/17588359231172420    [linked with record]
+  bibliography lines  3
+  notice            L3
+10.1016/j.lungcan.2003.10.006    [linked with record]
+  bibliography lines  4
+  affected work     L1
+10.1088/1361-6595/aaebdb    [linked without local record]
+  bibliography lines  5, 8
+  affected work     L2
+10.3789/niso-rp-45-2024    [record without resolved links]
+  bibliography lines  6
+10.5555/12345678    [absent from snapshots]
+  bibliography lines  7
+
+DIRECT LINKS   notice -> affected work
+L1  10.1016/j.lungcan.2026.109332 -> 10.1016/j.lungcan.2003.10.006
+  Review: multiple reported dates
+  expression_of_concern | 2026-05-01 | publisher  S1#/message/update-to/0
+  expression_of_concern | 2026-02-13 | publisher  S2#/message/updated-by/0
+  expression_of_concern | 2026-05-01 | publisher  S2#/message/updated-by/1
+L2  10.1088/1361-6595/ab245f -> 10.1088/1361-6595/aaebdb
+  Review: affected work record absent
+  correction | 2019-07-11 | publisher  S3#/message/update-to/0
+L3  10.1177/17588359231172420 -> 10.1177/1758835920922055
+  retraction | 2023-04-22 | retraction-watch | record 44124  S4#/message/update-to/0
+  retraction | 2023-04-22 | publisher  S4#/message/update-to/1
+  retraction | 2023-04-22 | retraction-watch | record 44124  S5#/message/updated-by/0
+  retraction | 2023-04-22 | publisher  S5#/message/updated-by/1
+
+INPUTS   SHA-256
+  B  bibliography.txt  48a13808603cace411ecab60bf6611f1dfdd4a2be9b065f5f479683008b0a2c3
+  S1  concern-notice.json  834c089b95af4d0a2ada9953e4e6f865fe811c771db11f4124598c6d688e61f0
+  S2  concern-original.json  f542c5f7589b3da3817323401d05f752c4044ca37ae3825ce98be189e7a0410d
+  S3  correction-notice.json  050f9115dcaaf6310901780071dd870ff4bafc866a55a8c6e81227d317c01105
+  S4  retraction-notice.json  2ae8d2c9346e8f98b1e3ec0e9951dad46b9943f7f9549fd66f71c377573bc31a
+  S5  retraction-original.json  2ba7fe0e1d82b75eb55e93f76da797a27ce8bd9884ed7a64964e49f60601249c
+  S6  standard.json  3a960fa255d87811303b7df3af88908bec04c493a4e2a1e7b3c0643139a13c5c

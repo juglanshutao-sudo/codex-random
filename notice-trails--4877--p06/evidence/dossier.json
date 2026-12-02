@@ -1,0 +1,273 @@
+{
+  "schema": "notice-trails/1",
+  "scope": "Only explicit links in these snapshots were checked. An absent link gives no clearance.",
+  "bibliography": {
+    "name": "bibliography.txt",
+    "sha256": "48a13808603cace411ecab60bf6611f1dfdd4a2be9b065f5f479683008b0a2c3"
+  },
+  "snapshots": [
+    {
+      "id": "S1",
+      "name": "concern-notice.json",
+      "sha256": "834c089b95af4d0a2ada9953e4e6f865fe811c771db11f4124598c6d688e61f0",
+      "works": 1
+    },
+    {
+      "id": "S2",
+      "name": "concern-original.json",
+      "sha256": "f542c5f7589b3da3817323401d05f752c4044ca37ae3825ce98be189e7a0410d",
+      "works": 1
+    },
+    {
+      "id": "S3",
+      "name": "correction-notice.json",
+      "sha256": "050f9115dcaaf6310901780071dd870ff4bafc866a55a8c6e81227d317c01105",
+      "works": 1
+    },
+    {
+      "id": "S4",
+      "name": "retraction-notice.json",
+      "sha256": "2ae8d2c9346e8f98b1e3ec0e9951dad46b9943f7f9549fd66f71c377573bc31a",
+      "works": 1
+    },
+    {
+      "id": "S5",
+      "name": "retraction-original.json",
+      "sha256": "2ba7fe0e1d82b75eb55e93f76da797a27ce8bd9884ed7a64964e49f60601249c",
+      "works": 1
+    },
+    {
+      "id": "S6",
+      "name": "standard.json",
+      "sha256": "3a960fa255d87811303b7df3af88908bec04c493a4e2a1e7b3c0643139a13c5c",
+      "works": 1
+    }
+  ],
+  "citations": [
+    {
+      "doi": "10.1177/1758835920922055",
+      "bibliography_lines": [
+        2
+      ],
+      "coverage": "linked with record",
+      "records": [
+        {
+          "source": "S5",
+          "pointer": "/message"
+        }
+      ],
+      "has_unresolved_assertions": false,
+      "as_affected_work": [
+        "L3"
+      ],
+      "as_notice": []
+    },
+    {
+      "doi": "10.1177/17588359231172420",
+      "bibliography_lines": [
+        3
+      ],
+      "coverage": "linked with record",
+      "records": [
+        {
+          "source": "S4",
+          "pointer": "/message"
+        }
+      ],
+      "has_unresolved_assertions": false,
+      "as_affected_work": [],
+      "as_notice": [
+        "L3"
+      ]
+    },
+    {
+      "doi": "10.1016/j.lungcan.2003.10.006",
+      "bibliography_lines": [
+        4
+      ],
+      "coverage": "linked with record",
+      "records": [
+        {
+          "source": "S2",
+          "pointer": "/message"
+        }
+      ],
+      "has_unresolved_assertions": false,
+      "as_affected_work": [
+        "L1"
+      ],
+      "as_notice": []
+    },
+    {
+      "doi": "10.1088/1361-6595/aaebdb",
+      "bibliography_lines": [
+        5,
+        8
+      ],
+      "coverage": "linked without local record",
+      "records": [],
+      "has_unresolved_assertions": false,
+      "as_affected_work": [
+        "L2"
+      ],
+      "as_notice": []
+    },
+    {
+      "doi": "10.3789/niso-rp-45-2024",
+      "bibliography_lines": [
+        6
+      ],
+      "coverage": "record without resolved links",
+      "records": [
+        {
+          "source": "S6",
+          "pointer": "/message"
+        }
+      ],
+      "has_unresolved_assertions": false,
+      "as_affected_work": [],
+      "as_notice": []
+    },
+    {
+      "doi": "10.5555/12345678",
+      "bibliography_lines": [
+        7
+      ],
+      "coverage": "absent from snapshots",
+      "records": [],
+      "has_unresolved_assertions": false,
+      "as_affected_work": [],
+      "as_notice": []
+    }
+  ],
+  "links": [
+    {
+      "id": "L1",
+      "notice": "10.1016/j.lungcan.2026.109332",
+      "affected_work": "10.1016/j.lungcan.2003.10.006",
+      "types": [
+        "expression_of_concern"
+      ],
+      "dates": [
+        "2026-02-13",
+        "2026-05-01"
+      ],
+      "review": [
+        "multiple reported dates"
+      ],
+      "witnesses": [
+        {
+          "source": "S1",
+          "pointer": "/message/update-to/0",
+          "record_doi": "10.1016/j.lungcan.2026.109332",
+          "field": "update-to",
+          "type": "expression_of_concern",
+          "reported_by": "publisher",
+          "date": "2026-05-01",
+          "record_id": null
+        },
+        {
+          "source": "S2",
+          "pointer": "/message/updated-by/0",
+          "record_doi": "10.1016/j.lungcan.2003.10.006",
+          "field": "updated-by",
+          "type": "expression_of_concern",
+          "reported_by": "publisher",
+          "date": "2026-02-13",
+          "record_id": null
+        },
+        {
+          "source": "S2",
+          "pointer": "/message/updated-by/1",
+          "record_doi": "10.1016/j.lungcan.2003.10.006",
+          "field": "updated-by",
+          "type": "expression_of_concern",
+          "reported_by": "publisher",
+          "date": "2026-05-01",
+          "record_id": null
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "notice": "10.1088/1361-6595/ab245f",
+      "affected_work": "10.1088/1361-6595/aaebdb",
+      "types": [
+        "correction"
+      ],
+      "dates": [
+        "2019-07-11"
+      ],
+      "review": [
+        "affected work record absent"
+      ],
+      "witnesses": [
+        {
+          "source": "S3",
+          "pointer": "/message/update-to/0",
+          "record_doi": "10.1088/1361-6595/ab245f",
+          "field": "update-to",
+          "type": "correction",
+          "reported_by": "publisher",
+          "date": "2019-07-11",
+          "record_id": null
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "notice": "10.1177/17588359231172420",
+      "affected_work": "10.1177/1758835920922055",
+      "types": [
+        "retraction"
+      ],
+      "dates": [
+        "2023-04-22"
+      ],
+      "review": [],
+      "witnesses": [
+        {
+          "source": "S4",
+          "pointer": "/message/update-to/0",
+          "record_doi": "10.1177/17588359231172420",
+          "field": "update-to",
+          "type": "retraction",
+          "reported_by": "retraction-watch",
+          "date": "2023-04-22",
+          "record_id": "44124"
+        },
+        {
+          "source": "S4",
+          "pointer": "/message/update-to/1",
+          "record_doi": "10.1177/17588359231172420",
+          "field": "update-to",
+          "type": "retraction",
+          "reported_by": "publisher",
+          "date": "2023-04-22",
+          "record_id": null
+        },
+        {
+          "source": "S5",
+          "pointer": "/message/updated-by/0",
+          "record_doi": "10.1177/1758835920922055",
+          "field": "updated-by",
+          "type": "retraction",
+          "reported_by": "retraction-watch",
+          "date": "2023-04-22",
+          "record_id": "44124"
+        },
+        {
+          "source": "S5",
+          "pointer": "/message/updated-by/1",
+          "record_doi": "10.1177/1758835920922055",
+          "field": "updated-by",
+          "type": "retraction",
+          "reported_by": "publisher",
+          "date": "2023-04-22",
+          "record_id": null
+        }
+      ]
+    }
+  ],
+  "snapshot_issues": []
+}
