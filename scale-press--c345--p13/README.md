@@ -100,3 +100,5 @@ python3 evidence/v0.py /tmp/scale-press-v0.wav
 实施用 CPython 3.12.14 标准库完成。用 FFmpeg 7.1.5 的 [ffprobe 解码信息](evidence/ffprobe.json)复核 WAV 容器；FFmpeg 仅用于开发检验。沙箱未暴露声卡，ffplay 的 [ALSA 记录](evidence/playback-device.txt)保留于此。试听感受待有声卡的使用者复核。附带示例、音阶、代码和录音由本项目生成，使用 [MIT 许可](LICENSE)。各参照仅提供链接，沿用原作者的许可。
 
 FFplay 播放 A/B 录音时，经 SDL 软件音频输出完整回收了 176,000 帧，并与 WAV 的音频样本逐字节比较。环境没有物理声卡。[播放器复现命令与输出摘要](evidence/player-output.md)
+
+[独立初审、修正与冻结版本复验](review/README.md)

@@ -65,3 +65,5 @@ python3 verify.py
 ## 纸上识别与复印
 
 V2 把种子和纸本版标分开排印。同种子若生成不同的题名或有序诗环，会按规范 UTF-8 序列计算另一枚 10 位十六进制短标，页脚标明句数和环上字数。V3 让每份 SVG 自带的词表可直接复用，运行 `python3 orbit.py --reprint evidence/v1/borrowed-shore.svg --out /tmp/edition.svg` 会重新求解并核对保存的诗环和双向读本，再输出新版纸样。此入口也接受旧版 SVG。默认字模已嵌入生成器，另选字体的项目复印时仍要提供相应字体。
+
+[独立初审、修正与冻结版本复验](review/README.md)

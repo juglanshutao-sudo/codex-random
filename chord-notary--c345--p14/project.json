@@ -12,8 +12,9 @@
   "path": "chord-notary--c345--p14",
   "status": "研发与独立复验通过",
   "keywords": [
-    "符号音乐标注者",
-    "和弦注记员"
+    "Viterbi",
+    "和弦分析",
+    "人工改签"
   ],
   "version": "741ccece7d9bfb327c0e362e237b3c135cd1d47e",
   "verified_snapshot": "bd4029a851a60424a6f5a71254af98b042946c9b",
@@ -30,5 +31,5 @@
   ],
   "demo": "evidence/sevenths-audit.tsv",
   "run": "README.md",
-  "verify": "python3 verify.py"
+  "verify": "python3 verify.py && python3 verify_review.py"
 }

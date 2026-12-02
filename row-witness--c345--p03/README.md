@@ -76,3 +76,5 @@ python3 cli.py evidence/counterexample.pgm /tmp/exact.png --strategy exact
 V2 修正 P5 输入边界。头部现在接受 ASCII 垂直制表、换页、带前导零的 255 及紧邻该数值的注释，二进制栅格以空白或井号开头时仍完整保留。验证还包括精确模式对大图的拒绝和两种结果的独立像素解码。[验证程序](verify.py)
 
 OptiPNG 作者以 pngcrush 的实际 IDAT 长度比较滤波及 zlib 参数，给出了逐行启发式失利的同格式先例。本实验把后端参数固定，用同直方图样本、相邻行替换和小图穷举测量选滤波器这一项的影响。[OptiPNG 技术对照](https://optipng.sourceforge.net/pngtech/better-filtering.html) · [PNG 第 12.7 节](https://www.w3.org/TR/png-3/#12Filter-selection)
+
+[独立初审、修正与冻结版本复验](review/README.md)

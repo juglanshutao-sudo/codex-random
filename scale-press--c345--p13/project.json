@@ -12,8 +12,9 @@
   "path": "scale-press--c345--p13",
   "status": "研发与独立复验通过",
   "keywords": [
-    "微分音作曲者",
-    "音律排谱器"
+    "Scala SCL",
+    "微分音",
+    "WAV"
   ],
   "version": "bd4029a851a60424a6f5a71254af98b042946c9b",
   "verified_snapshot": "bd4029a851a60424a6f5a71254af98b042946c9b",
@@ -30,5 +31,5 @@
   ],
   "demo": "evidence/river-ab.wav",
   "run": "README.md",
-  "verify": "python3 verify.py"
+  "verify": "python3 verify.py && python3 verify_session.py"
 }

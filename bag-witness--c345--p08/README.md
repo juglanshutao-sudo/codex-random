@@ -61,3 +61,5 @@ V2 修复不区分大小写的 Payload-Oxum 重复声明，报告保留首次与
 V3 用国会图书馆的 bagit-python 在此环境中从其测试集的真实公有领域图像制作了双摘要包，并用该实现重新验证。执行 `python3 witness.py fixtures/loc-reference --checks` 得到包括通过项目在内的逐项回执，可根据行号找回每条声明和实测摘要。回执只列确实计算的摘要，漏列和缺件保存在 findings 中。项目自带核验再逐条独立计算各文件摘要。[原始图像与公有领域标记](https://github.com/LibraryOfCongress/bagit-python/tree/4bd2713cedbe1f8e634567c20ef0dded9622011d/test-data) · [馆藏原件](https://www.flickr.com/photos/library_of_congress/2478433644/) · [回执](evidence/loc-checks.json) · [参照运行记录](evidence/reference-interop.txt)
 
 此图像依上游标注为公有领域。参照实现不属于工具运行依赖。用上游提交 4bd2713c 安装 bagit，再运行 `python3 evidence/reference-check.py verify fixtures/loc-reference` 可复验。create 操作仅适用于新建的专用目录，会将其原有内容转换成包。
+
+[独立初审、修正与冻结版本复验](review/README.md)

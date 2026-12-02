@@ -64,3 +64,5 @@ V2 按立项记录补齐每个种子的整段命中数；原主条件保持相�
 原映射做四次长扫描后，四个种子的整段收益均转正。集中映射下，即使八次扫描，四个种子的整段收益仍为负。种子仅改变热点访问次序。LARC 与 CacheSack 文献中已有二次未命中准入；这里测的是固定单槽历史直接映射、等预算和观察期之间的相互影响。执行 `python3 sensitivity.py --out /tmp/cache-sensitivity.csv` 可重算这 32 行。[完整配对表](evidence/sensitivity.csv) · [CacheSack 论文](https://www.usenix.org/system/files/atc22-yang-tzu-wei.pdf)
 
 本项目自编程序与生成的示例随仓库交付，未另行指定开源许可。
+
+[独立初审、修正与冻结版本复验](review/README.md)

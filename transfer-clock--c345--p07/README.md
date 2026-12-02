@@ -69,3 +69,5 @@ V1 曾把 A / B 判为类型 4，由此掩盖 120 秒的缺口。[修正前原�
 `samples/cairns-2014.zip` 为 Queensland Department of Transport and Main Roads, TransLink Division (qconnect) 发布的凯恩斯历史班表。随附 GTFS Kit 固定提交里的原 ZIP，未改动数据。发布方目录标注 Creative Commons Attribution 4.0。历史时刻仅用于复核示例。SHA-256 为 `ff39d3763a105ae9cdb7a819d3c3350195d2e34ee95e322652e516a1d3d037cc`。[数据发布方与许可](https://www.data.qld.gov.au/dataset/general-transit-feed-specification-gtfs-translink/resource/9850f8e5-f572-4de7-97c5-84d45526f9bd) · [归档原件](https://raw.githubusercontent.com/araichev/gtfs_kit/107450ba786bac093c216acaa633f4965671d1da/data/cairns_gtfs.zip) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 原创代码、说明和 `samples/night`、`samples/linked` 人工边界样本采用 [MIT 许可](LICENSE)。从凯恩斯源数据计算出的账本沿用上述数据署名。运行时只调用 Python 标准库，无网络调用或第三方 Python 依赖。
+
+[独立初审、修正与冻结版本复验](review/README.md)

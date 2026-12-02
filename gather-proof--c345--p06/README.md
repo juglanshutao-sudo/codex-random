@@ -74,3 +74,5 @@ python3 render_proof.py evidence/press/print.pdf /tmp/first-sheet.png
 完整验收还需要 PATH 中的 Poppler `pdftoppm`，本次使用 26.05.0。拼版命令本身只依赖 Python 和 PyMuPDF。验收会生成和重新打开实际 PDF，检查十九页样本的全部 20 个页位与补白像素，比较四种旋转角及偏移裁切框的渲染，并尝试损坏清单、改动导出文件和覆盖已有目录。参考材料仅用于核对规则，正文、曲线图与样刊为本作原创。源代码及原创样刊以 [AGPL-3.0-or-later](LICENSE) 提供。PyMuPDF 与 Pillow 使用各自上游许可证。
 
 项目编号 `20261201-c345d13252-P06`，负责人 `/root/p06`。项目内含 [立项和验收目标](evidence/charter.md)、[调研与历史查重](evidence/discovery.md) 和 [迭代与验证](evidence/iterations.md)。
+
+[独立初审、修正与冻结版本复验](review/README.md)

@@ -62,3 +62,5 @@ python3 verify.py
 仅运行 CPython 标准库，要求 Python 3.10 或更高，实际运行版本为 3.12.14。SVG 可用浏览器或矢量绘图程序打开。两份单球练习图均已用 Inkscape 导出为 PNG 查看。独立的实体球队列检查了 1,300 个单球窗口、12,074 段交接，并将左右起手、窗外前驱和完整复位与 CLI 导出交叉核对。[V0 预定判据](evidence/plan.md) · [V0 至 V3 阶段记录](evidence/stages.md) · [本次核验输出](evidence/v3/verify.txt)
 
 本目录原创程序、说明和合成练习谱采用 [MIT 许可证](LICENSE)。外部参照保持原作者权利，未打包其图像、文章或程序。
+
+[独立初审、修正与冻结版本复验](review/README.md)
