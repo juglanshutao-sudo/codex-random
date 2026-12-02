@@ -1,0 +1,21 @@
+{
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P13",
+  "slot": "P13",
+  "project_path": "stack-contours--bcb7c28963--p13",
+  "category": "G",
+  "core_mechanism": "Sethi–Ullman 次序规划与操作数方向保真栈机、字节码静态验算",
+  "inputs_outputs": "表达式与变量→指令、值和栈深证明",
+  "owner": "/root/p13",
+  "main_user_action": "编译纯算术表达式，比较求值次序、验证栈高度并执行",
+  "claim_event_id": "3b792a7de5554b5da4b85baa4ea5205c",
+  "title": "Stack Contours · 表达式的最小栈深度",
+  "run": "python3 contours.py --help",
+  "demo": "evidence/explain.txt",
+  "status": "审查中",
+  "version": "V1",
+  "code_revision": "ae524e1371b36eb79592e5c03a215fd147d1b360",
+  "exploratory": false,
+  "demand_evidence": "",
+  "reviewers": []
+}

@@ -1,0 +1,21 @@
+{
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P06",
+  "slot": "P06",
+  "project_path": "ufo-dependencies--bcb7c28963--p06",
+  "category": "C",
+  "core_mechanism": "沿 UFO3 layercontents、contents.plist 和 GLIF component 建有向图，保留菱形共享节点并检查层内依赖闭包",
+  "inputs_outputs": "UFO 字体源与选中字形→依赖证书、异常路径及可重开的最小 UFO",
+  "owner": "/root/p06",
+  "main_user_action": "从设计源的指定图层与目标字形追溯全部组件，给出缺基字与循环路径并导出自足子集",
+  "claim_event_id": "4105ac73f262487dba73ba28ad6b0135",
+  "title": "UFO 字体源组件闭包",
+  "run": "python3 demo.py Quarry.ufo && python3 ufo_deps.py trace Quarry.ufo badge",
+  "demo": "evidence/demo-trace.json",
+  "status": "审查中",
+  "version": "V1",
+  "code_revision": "301cd750121541c67e5357d6c06b6b4e3847f0cf",
+  "exploratory": false,
+  "demand_evidence": "https://robofont.com/documentation/how-tos/adding-and-removing-glyphs/",
+  "reviewers": []
+}
