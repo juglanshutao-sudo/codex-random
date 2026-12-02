@@ -1,0 +1,13 @@
+{
+  "batch_id": "20261202-3a62e0c216f4",
+  "project_id": "20261202-3a62e0c216f4-P05",
+  "slot": "P05",
+  "category": "C",
+  "owner": "/root/p05",
+  "core_mechanism": "验证受支持负载清单，持久保存组标识和外部标识的序号总数；区分同内容重传、冲突、未知总数",
+  "main_user_action": "跨次入库追踪同组包的到件、重传、冲突和缺号",
+  "inputs_outputs": "BagIt 目录、持久台账→分组收据与待核缺件",
+  "title": "分袋到件簿",
+  "status": "立项",
+  "version": "V0"
+}
