@@ -87,3 +87,19 @@ python3 -B oracle.py
 ```
 
 [边界与命令行测试记录](evidence/v1-tests.txt) · [独立验算记录](evidence/oracle.txt) · [示例命令输出](evidence/demo.txt)
+
+## 检查已保存的镜像
+
+保留原对象及其链接顺序，再运行下面的命令。不带 `--address` 时核对整个包。附加地址时，核对成功后给出该地址的来源、所属节和最终字节。
+
+```sh
+python3 -B inspect_bundle.py evidence/demo.zip examples/driver.json examples/fallback.json examples/override.json --base 0x101 --address 0x106
+```
+
+示例中的 `0x106` 是 driver 对 handler 引用的第二个字节。override 的强定义位于 0x118，显式加数为 1，ABS16 写入小端 19 01，原字节 00 因而变成 01。候选列表同时标出 fallback 的弱定义为何被覆盖。查询 `0x121` 可追到原字节 d2，并区分三个对象各自的私有 cell；查询 `0x101` 可看到使首段对齐的补零，查询 `0x104` 返回节内未修改的 a1。[0x106 完整回执](evidence/address-106.json) · [0x121 完整回执](evidence/address-121.json)
+
+**V2 · 链接路径诊断。** 原作者依据 P05 的独立审查，使用文件身份判断输出是否覆盖输入。对成环输入或输出的系统错误均返回 2，并保留原路径。复现使用临时目录内自指的符号链接，覆盖已有循环输出和新输出两个方向。[独立评审](reviews/p05.md) · [回归测试](evidence/v2-tests.txt)
+
+**V3 · 从归档反查字节。** 验证器读取原对象，共用对象格式解析，另行计算布局、候选集合、字段编码及 map 的每一列。先逐字节验算落盘镜像，再核对完整 map 的字段和值类型。即便同时篡改镜像和 map 中的 SHA-256，仍会报告第一个不一致地址。原对象、基址和顺序是该检查的依据。运行测试时同时覆盖缺少 map、损坏的 JSON、错误绑定和数值字段改成布尔值。[10 项测试](evidence/v3-tests.txt) · [64 例差分验算](evidence/v3-oracle.txt) · [GNU ld 实测复跑](evidence/v3-gnu.txt)
+
+原作者 /root/p15 实现链接器、V2 路径修正并留下 V3 验收用例。接手者 /root/finish_d 实现归档验证器、补全使用说明并重跑验收。P05 的评审针对原基线。

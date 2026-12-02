@@ -287,7 +287,11 @@ def main():
     parser.add_argument("-o", "--output", type=Path, required=True, help="ZIP containing image.bin and map.json")
     args = parser.parse_args()
     try:
-        if args.output.resolve() in {f.resolve() for f in args.objects}:
+        try:
+            existing = args.output.stat()
+        except FileNotFoundError:
+            existing = None
+        if existing is not None and any(os.path.samestat(existing, f.stat()) for f in args.objects):
             raise LinkError("output path would replace an input object")
         image, table = link([read_object(f) for f in args.objects], args.base)
         publish(args.output, image, table)

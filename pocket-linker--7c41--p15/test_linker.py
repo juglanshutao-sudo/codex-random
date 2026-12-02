@@ -95,6 +95,20 @@ class Tests(unittest.TestCase):
             with self.subTest(obj=obj),self.assertRaises(LinkError):
                 run(obj)
 
+    def test_cli_path_cycles(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            cycle = root / "cycle"
+            cycle.symlink_to("cycle")
+            for args in ([*EXAMPLES, "-o", cycle], [cycle, "-o", root / "new.zip"]):
+                res = subprocess.run([sys.executable, "-B", ROOT / "linker.py", *args],
+                                     capture_output=True, text=True)
+                self.assertEqual(res.returncode, 2, res.stderr)
+                self.assertIn(str(cycle), res.stderr)
+                self.assertNotIn("Traceback", res.stderr)
+                self.assertTrue(cycle.is_symlink())
+                self.assertFalse((root / "new.zip").exists())
+
     def test_publish_error_preserves_pair(self):
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder) / "result.zip"
