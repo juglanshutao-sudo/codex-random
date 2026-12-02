@@ -30,6 +30,15 @@ def summary(report):
         print("No resolved frequency comparison on this grid")
     events = report["events"]["state_overflow"]
     print(f"State overflow events {len(events)}   first (sample, section) {events[:6]}")
+    mac_events = report["events"]["accumulator_overflow"]
+    print(f"MAC overflow events {len(mac_events)}   first (sample, section, term) {mac_events[:6]}")
+    if "census" in report:
+        census = report["census"]
+        print(f"All {census['num_histories']} output histories: {len(census['orbits'])} orbits, "
+              f"longest transient {census['longest_transient']} steps")
+        for orbit in census["orbits"][:8]:
+            print(f"   period {orbit['period']:3d}   basin {orbit['basin_size']:5d}   "
+                  f"representative {list(orbit['cycle_y_codes'][0])}")
     tail = report["tail"]
     print(f"Zero-input tail {tail['status']} after {tail['steps']} steps")
     if tail["period"] is not None:

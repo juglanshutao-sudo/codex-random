@@ -136,27 +136,83 @@ def linear_step(rows, state, x):
     return x if math.isfinite(x) else None
 
 
-def step(codes, state, x, state_fmt, coeff_frac, rounding, overflow):
+def section_mac(terms, acc_fmt, overflow):
+    """Each complete integer product is added to the running product-scale sum."""
+    wide_sum = sum(terms)
+    if acc_fmt is None:
+        return wide_sum, wide_sum, []
+    acc = 0
+    events = []
+    for label, term in zip(("b0","b1","b2","-a1","-a2"), terms):
+        acc, exceeded = acc_fmt.narrow(acc + term, overflow)
+        if exceeded:
+            events.append(label)
+    return acc, wide_sum, events
+
+
+def step(codes, state, x, state_fmt, coeff_frac, rounding, overflow, acc_fmt=None):
     result = []
     next_state = []
     for coeff, (x1,x2,y1,y2) in zip(codes,state):
         b0,b1,b2,a1,a2 = coeff
-        acc = b0*x + b1*x1 + b2*x2 - a1*y1 - a2*y2
+        terms = (b0*x, b1*x1, b2*x2, -a1*y1, -a2*y2)
+        acc, wide, mac_events = section_mac(terms, acc_fmt, overflow)
         raw = rounded(acc, 1 << coeff_frac, rounding)
         y, over = state_fmt.narrow(raw, overflow)
         next_state.append((x,x1,y,y1))
-        result.append({"accumulator":acc, "prelimit_code":raw, "output_code":y,
+        result.append({"accumulator":acc, "wide_sum":wide, "mac_overflows":mac_events,
+                       "prelimit_code":raw, "output_code":y,
                        "overflow":over, "rail":y in (state_fmt.lo,state_fmt.hi),
                        "state_after":next_state[-1]})
         x = y
     return tuple(next_state), x, result
 
 
+def census(codes, sf, cf, rounding, overflow, acc_fmt):
+    """Classify all zero-input output-history pairs once using a functional graph."""
+    labels = {}
+    orbits = []
+    for y1 in range(sf.lo, sf.hi + 1):
+        for y2 in range(sf.lo, sf.hi + 1):
+            seed = (y1, y2)
+            if seed in labels:
+                continue
+            path = []
+            local = {}
+            node = seed
+            while node not in local and node not in labels:
+                local[node] = len(path)
+                path.append(node)
+                p, q = node
+                state = ((0,0,p,q),)
+                _, y, _ = step(codes,state,0,sf,cf.frac,rounding,overflow,acc_fmt)
+                node = (y,p)
+            if node in local:
+                entry = local[node]
+                cycle = path[entry:]
+                start = cycle.index(min(cycle))
+                orbits.append({"cycle_y_codes":cycle[start:] + cycle[:start], "period":len(cycle),
+                               "basin_size":len(cycle), "max_transient":0})
+                idx = len(orbits)-1
+                for pair in cycle:
+                    labels[pair] = (idx,0)
+                path = path[:entry]
+            idx, distance = labels[node]
+            orbit = orbits[idx]
+            for pair in reversed(path):
+                distance += 1
+                labels[pair] = (idx,distance)
+            orbit["basin_size"] += len(path)
+            orbit["max_transient"] = max(orbit["max_transient"], distance)
+    return {"num_histories":len(labels), "longest_transient":max(r["max_transient"] for r in orbits),
+            "orbits":sorted(orbits, key=lambda r:r["cycle_y_codes"][0])}
+
+
 def analyze(data):
     if not isinstance(data,dict):
         raise ValueError("expected a JSON object")
     allowed = {"sos","coeff_format","state_format","rounding","overflow","input_codes",
-               "initial_state_codes","zero_budget","response_intervals"}
+               "initial_state_codes","zero_budget","response_intervals","accumulator_bits","census"}
     if diff := set(data)-allowed:
         raise ValueError(f"unknown field: {sorted(diff)[0]}")
     for key in ("sos","coeff_format","state_format","input_codes"):
@@ -183,22 +239,35 @@ def analyze(data):
                   numbers(initial,len(sos),"initial_state_codes"))
     budget = integer(data.get("zero_budget",256), 0, 4096, "zero_budget")
     intervals = integer(data.get("response_intervals",64), 1, 2048, "response_intervals")
+    acc_fmt = None
+    if "accumulator_bits" in data:
+        acc_fmt = Format(integer(data["accumulator_bits"],2,80,"accumulator_bits"),0)
+    do_census = data.get("census",False)
+    if type(do_census) is not bool:
+        raise ValueError("census requires a JSON boolean")
+    if do_census and (len(sos) != 1 or sf.width > 6):
+        raise ValueError("census requires a single section and a state width of at most 6")
     sections = [section(row,cf,rounding,overflow) for row in sos]
     ideal = [tuple(map(float,s[0])) for s in sections]
     actual = [tuple(map(float,s[1])) for s in sections]
     codes = [s[2] for s in sections]
     scale = 1 << sf.frac
     float_state = [tuple(v/scale for v in row) for row in state]
-    trace, overflows, rails = [], [], []
+    actual_state = float_state.copy()
+    trace, overflows, rails, mac_overflows = [], [], [], []
 
     def tick(x, phase):
         nonlocal state
         index = len(trace)
-        state,y,details = step(codes,state,x,sf,cf.frac,rounding,overflow)
+        state,y,details = step(codes,state,x,sf,cf.frac,rounding,overflow,acc_fmt)
         reference = linear_step(ideal,float_state,x/scale)
+        actual_linear = linear_step(actual,actual_state,x/scale)
         trace.append({"index":index, "phase":phase, "input_code":x, "output_code":y,
-                      "output_real":y/scale, "ideal_output_real":reference, "sections":details})
+                      "output_real":y/scale, "ideal_output_real":reference,
+                      "quantized_linear_output_real":actual_linear,"sections":details})
         for k,row in enumerate(details):
+            for term in row["mac_overflows"]:
+                mac_overflows.append([index,k,term])
             if row["overflow"]:
                 overflows.append([index,k])
             if row["rail"]:
@@ -223,6 +292,9 @@ def analyze(data):
         tick(0,"zero")
     tail["steps"] = t
     response, peak = frequency_grid(ideal,actual,intervals)
-    return {"sections":[s[3] for s in sections], "trace":trace, "tail":tail,
-            "events":{"state_overflow":overflows,"rail":rails},
+    report = {"sections":[s[3] for s in sections], "trace":trace, "tail":tail,
+            "events":{"state_overflow":overflows,"rail":rails,"accumulator_overflow":mac_overflows},
             "response":response, "peak_gain_error":peak}
+    if do_census:
+        report["census"] = census(codes,sf,cf,rounding,overflow,acc_fmt)
+    return report
