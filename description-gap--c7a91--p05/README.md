@@ -80,3 +80,5 @@ python run.py evidence/voice/map.json --protect demo/dialogue.vtt --protect demo
 ```
 
 [查看包含 s01 的实际录制单](evidence/required/session.txt) · [独立评审及复验记录](reviews/review_tools.md)
+
+[最终独立复验与首轮问题记录](reviews/README.md)

@@ -17,7 +17,7 @@
   "run": "python run.py evidence/voice/map.json --protect demo/dialogue.vtt --protect demo/sound.vtt --out my-session",
   "version": "3.0.0",
   "stage": "V3",
-  "status": "review",
+  "status": "已完成",
   "technology": "Python 3.10+ standard library",
   "demo": "evidence/demo/session.txt",
   "evidence": [
@@ -31,5 +31,8 @@
     "evidence/required/plan.json"
   ],
   "license": "MIT",
-  "review": "reviews/review_tools.md"
+  "review": "reviews/README.md",
+  "independent_review_records": [
+    "reviews/final-tools.md"
+  ]
 }
