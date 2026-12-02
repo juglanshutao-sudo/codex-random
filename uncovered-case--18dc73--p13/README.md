@@ -78,3 +78,26 @@ python3 -B uncover.py check examples/cycle.json
 具体复验可修改 `examples/dispatch.json` 中的分支顺序，再检查每条新增见证能否首次进入声称的行。验收还覆盖循环声明、非具体重放输入、记录截断和超预算退出。验证脚本固定随机种子 359。新域超出已验证组合时，依靠类型限制和结构递归算法支撑判定，差分样本用于发现实现错误。
 
 负责人为 P13。核心实现位于 [矩阵检查器及 CLI](uncover.py) 和 [类型系统及解释器](matchspec.py)。[小域差分脚本](verify.py) 与 [端到端脚本](demo.py) 均可在本地直接运行。
+
+### V2 · 在规则上定位重放分歧
+
+`python3 -B uncover.py replay examples/dispatch.json '["()","Off","None"]' --explain` 给出各行是否匹配，以及首处不相同的构造子。路径以输入 JSON 为坐标，根是 `[]`，数组的第一个子项是 `[1]`。例中第 1 行要求 `On` 而 `[1]` 为 `Off`，第 2 行要求 `Some` 而 `[2]` 为 `None`。可据此决定修改哪个子模式，再重放同一值。[解释输出](evidence/replay-explained-v2.json)
+
+针对[独立审查](docs/review.md)的 52 值域，新增可复跑的独立谓词对照。运行 `python3 -B verify_review.py`，80 个 CLI 输入产生 548 条分支，分别有 116 条 fresh、82 条 partial 和 350 条 redundant，18 个遗漏值在解释器中均无命中。另实查 548 条重放解释的路径与构造子；审查未发现原有有用性算法的核心缺陷。V2 仍只用单个重合值说明冗余，无法从该值判断哪些旧模式共同覆盖整行。[输出](evidence/review-regression-v2.txt)
+
+### V3 · 找出共同遮蔽一个分支的规则
+
+`cover FILE ARM` 为指定的 1 起始行号计算覆盖证书。若该行可达，会给出首次进入该行的具体值。若被遮蔽，输出一组此前行号，其并集覆盖候选模式；单独删除其中任一行，其余组员都无法接手该行的 `private_witness`。字段 `original_first_arm` 表明该见证在原规则中的真实去向。
+
+```sh
+python3 -B uncover.py cover examples/joint-cover.json 5
+python3 -B uncover.py replay examples/joint-cover.json '["()","Off","Off"]' --explain
+python3 -B uncover.py cover examples/dispatch.json 2
+python3 -B verify_cover.py
+```
+
+示例的第 2 行接手首项 Off，第 3 行接手首项 On，两行共同遮蔽第 5 行。两项都关闭的值在这组中只能匹配第 2 行，原规则却先命中第 1 行。修改覆盖组的成员后仍应在原规则中重放。[原规则](examples/joint-cover.json) · [覆盖证书](evidence/joint-cover-v3.json)
+
+算法先用有用性查询证明此前各行已覆盖目标，再从后向前尝试删除各行，保留删除后出现缺口的行。最后逐一取走保留行，由同一查询构造其专属见证。结果是按包含关系极小的覆盖组，组员数可能大于全局最少行数。例如先写 R/G/B 三种颜色、再写两个兜底，解释最后一个兜底时会选前三种颜色。预算涵盖多次矩阵查询，超预算返回 3 和未决状态；单行证书最坏需要多次完整矩阵判定。
+
+对独评的 548 个分支逐项查询，198 个可达见证、350 组覆盖证书均与 52 个值的独立枚举一致。另用两个互补的半空间覆盖含 72 个二值分量的积类型，730 个工作单位给出两条均不可删的分支和可重放见证。联合遮蔽示例耗费 42 个单位，预算 1 至 41 的每一次查询都返回未决。有限无环类型、规模预算和缺少守卫的边界仍适用。[证书复核](evidence/cover-verification-v3.txt) · [原有回归](evidence/final-regression-v3.txt)

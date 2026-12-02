@@ -98,6 +98,26 @@ class Search:
         return Term(left.tag, tuple(children))
 
 
+def explain_replay(spec, value):
+    """Show the first constructor disagreement in each arm at a JSON array path."""
+    def mismatch(pattern, concrete, path):
+        if pattern == ANY:
+            return None
+        if pattern.tag != concrete.tag:
+            return dict(path=path, expected=pattern.tag, actual=concrete.tag)
+        for index, (child, given) in enumerate(zip(pattern.children, concrete.children), 1):
+            problem = mismatch(child, given, path + [index])
+            if problem is not None:
+                return problem
+        return None
+
+    result = []
+    for i, (label, pattern) in enumerate(spec.arms, 1):
+        difference = mismatch(pattern, value, [])
+        result.append(dict(arm=i, label=label, matches=difference is None, mismatch=difference))
+    return result
+
+
 def analyze(spec, budget=100000, trace_limit=0):
     machine = Search(spec.types, budget, trace_limit)
     rows, matrix = [], []
@@ -138,6 +158,47 @@ def analyze(spec, budget=100000, trace_limit=0):
     return result
 
 
+def cover_certificate(spec, arm, budget):
+    """Extract a deletion-minimal cover and an essential value for each member."""
+    if not 1 <= arm <= len(spec.arms):
+        raise InputError(f"arm must be in 1..{len(spec.arms)}")
+    machine = Search(spec.types, budget, 0)
+    target = spec.arms[arm - 1][1]
+
+    def gap(indices, query):
+        return machine.useful([(spec.arms[i - 1][1],) for i in indices], (query,), (spec.subject,))
+
+    try:
+        core = list(range(1, arm))
+        machine.phase = f"reachability of arm {arm}"
+        fresh = gap(core, target)
+        if fresh is not None:
+            assert first_match(spec.arms, fresh[0]) == arm
+            return dict(status="reachable", arm=arm, new_witness=external(fresh[0]), work=machine.steps)
+        # Prefer keeping earlier rows when equivalent choices are possible.
+        for i in reversed(range(1, arm)):
+            machine.phase = f"trying deletion of arm {i}"
+            remaining = [k for k in core if k != i]
+            if gap(remaining, target) is None:
+                core = remaining
+
+        members = []
+        for i in core:
+            machine.phase = f"isolating arm {i}"
+            remaining = [k for k in core if k != i]
+            # The full core covers the candidate, so any gap after dropping i
+            # belongs to i. Replaying here also records its owner in original order.
+            value = gap(remaining, target)[0]
+            assert matches(spec.arms[i - 1][1], value) and matches(target, value)
+            assert not any(matches(spec.arms[k - 1][1], value) for k in remaining)
+            members.append(dict(arm=i, label=spec.arms[i - 1][0], private_witness=external(value),
+                                original_first_arm=first_match(spec.arms, value)))
+        return dict(status="covered", arm=arm, members=members, work=machine.steps)
+    except (Undecided, RecursionError) as exc:
+        reason = str(exc) if isinstance(exc, Undecided) else f"Python recursion limit during {machine.phase}"
+        return dict(status="undecided", arm=arm, reason=reason, work=machine.steps)
+
+
 def render(result):
     def display(term):
         return json.dumps(term, ensure_ascii=False, separators=(",", ":"))
@@ -169,9 +230,13 @@ def main():
     check.add_argument("--trace", type=int, metavar="EVENTS", default=0)
     check.add_argument("--json", action="store_true")
     replay = sub.add_parser("replay", help="interpret a concrete JSON value")
-    for p in (check, replay):
+    cover = sub.add_parser("cover", help="explain coverage of one arm with a deletion-minimal core")
+    cover.add_argument("--budget", type=int, default=100000)
+    for p in (check, replay, cover):
         p.add_argument("file", type=Path)
+    cover.add_argument("arm", type=int, help="one-based target arm")
     replay.add_argument("value", help="a JSON constructor value")
+    replay.add_argument("--explain", action="store_true", help="show each match or its first disagreement")
     args = parser.parse_args()
     try:
         with args.file.open("rb") as stream:
@@ -183,6 +248,12 @@ def main():
             value = parse_term(read_json(args.value), spec.subject, spec.types, "value", ground=True)
             idx = first_match(spec.arms, value)
             result = dict(value=external(value), first_arm=idx, label=spec.arms[idx-1][0] if idx else None)
+            if args.explain:
+                result["rows"] = explain_replay(spec, value)
+        elif args.command == "cover":
+            if args.budget < 1:
+                raise InputError("--budget must be positive")
+            result = cover_certificate(spec, args.arm, args.budget)
         else:
             if args.trace < 0 or args.budget < 1:
                 raise InputError("--budget must be positive and --trace must be nonnegative")

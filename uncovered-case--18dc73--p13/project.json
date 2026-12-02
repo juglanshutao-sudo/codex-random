@@ -8,10 +8,20 @@
   "purpose": "小语言开发者检查代数类型上有序匹配分支的覆盖与漏匹配值。",
   "core_mechanism": "用构造子专门化与默认矩阵递归求有用性，重建具体见证，并以首匹配解释器复验。",
   "format": "Python 标准库 CLI",
-  "run": "python3 -B demo.py",
+  "run": "python3 -B uncover.py cover examples/joint-cover.json 5",
   "entry": "uncover.py",
-  "demo": "evidence/demo.txt",
-  "evidence": ["evidence/v0-enumeration.json", "evidence/dispatch-report.json", "evidence/verification.txt"],
-  "version": "V1",
-  "status": "awaiting independent review"
+  "demo": "evidence/joint-cover-v3.json",
+  "evidence": [
+    "evidence/v0-enumeration.json",
+    "evidence/dispatch-report.json",
+    "evidence/verification.txt",
+    "docs/review.md",
+    "evidence/review-regression-v2.txt",
+    "evidence/replay-explained-v2.json",
+    "evidence/cover-verification-v3.txt",
+    "evidence/final-regression-v3.txt",
+    "evidence/demo.txt"
+  ],
+  "version": "V3",
+  "status": "V3 implemented and regression-verified"
 }
