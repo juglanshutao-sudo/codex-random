@@ -40,16 +40,17 @@
       "title": "变点后的预测带",
       "category": "F",
       "owner": "/root/p03",
-      "status": "V1 已冻结并保存到批次分支，独立评审中",
+      "status": "研发与独立复验通过，等待主分支整合",
       "exploration": true,
       "reviews": [
+        "reviews/final.md",
         "reviews/literature.md",
         "reviews/method.md",
         "reviews/repro-root.md"
       ],
-      "tested_commit": null,
-      "source_commit": "2035f4d0a8f0782812bf5bfbdd7eb8aa818626c7",
-      "evidence": "findings.md"
+      "tested_commit": "7715b29ac4f17906aab7bc178a6bc1f96e053c1b",
+      "source_commit": "7715b29ac4f17906aab7bc178a6bc1f96e053c1b",
+      "evidence": "recovery.md"
     },
     "P04": {
       "directory": "tickwheel--13021313--p04",
