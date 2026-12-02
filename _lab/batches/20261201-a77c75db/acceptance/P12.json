@@ -1,0 +1,76 @@
+{
+  "slot": "P12",
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9",
+  "project": "projects/edge-folio--a77c75db--p12",
+  "source_tree": "962a763026639982d227e69287a3229a4978a353",
+  "utc": "2026-12-02T02:01:51+00:00",
+  "kind": "batch delivery acceptance",
+  "environment": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "git": "git version 2.56.1",
+    "Pillow": "13.0.0",
+    "node": "v24.22.3"
+  },
+  "setup": {
+    "source": "git archive <source_commit> -- <project>",
+    "cwd": "projects/edge-folio--a77c75db--p12",
+    "output_directory": "replay",
+    "python_no_user_site": true,
+    "blas_threads": 1,
+    "matplotlib_backend": "Agg",
+    "caches": "fresh temporary directory"
+  },
+  "commands": [
+    {
+      "command": "python tests/spike.py",
+      "exit_code": 0,
+      "output": "recto: 7 asymmetric leaves, 2 px trim bleed, 0/273 pixels different\nverso: 7 asymmetric leaves, 2 px trim bleed, 0/273 pixels different"
+    },
+    {
+      "command": "node tools/layout_manifest.mjs > replay/layout.json",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "cmp tools/layout-sha256.json replay/layout.json",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "python tools/read_print.py examples/headland.print.html replay/proof",
+      "exit_code": 0,
+      "output": "{\"sides\": [\"front\", \"back\"], \"size\": [992, 360]}"
+    },
+    {
+      "command": "python tools/trim_study.py examples/headland.print.html > replay/trim.csv",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "cmp evidence/trim.csv replay/trim.csv",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "artifacts": {
+    "replay/layout.json": {
+      "bytes": 3902,
+      "sha256": "185464778ca7648b4b3d18fe5aa4dc26d2522761d7f39fdbff048b7ce2002abc"
+    },
+    "replay/proof/back.png": {
+      "bytes": 123581,
+      "sha256": "fbc03a4f935dcb5ec38c9acd506e2bd0b61de4f2688a05a7f36d224cc05cdd2a"
+    },
+    "replay/proof/front.png": {
+      "bytes": 120328,
+      "sha256": "904058564c904ec3c8904881578e45baf88690edc568154ef2be6b256f7571b2"
+    },
+    "replay/trim.csv": {
+      "bytes": 552,
+      "sha256": "cc9ac2be444e3db7aa1dbbccd2a0f1084fb39764c9e7fd0477e5ecaf58a956f5"
+    }
+  },
+  "passed": true
+}

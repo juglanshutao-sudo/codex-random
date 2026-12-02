@@ -1,0 +1,22 @@
+P16 c7bbf345c8fc36df4e8dd87c8f26f99bb3d77b31
+
+$ python3 -B -m unittest discover -s tests -v
+test_calibration_cli_and_invalid_inputs (test_calibration.PrintCalibration.test_calibration_cli_and_invalid_inputs) ... ok
+test_closed_projection_with_independent_oracle_and_witnesses (test_calibration.PrintCalibration.test_closed_projection_with_independent_oracle_and_witnesses) ... ok
+test_half_phase_separate_sheets_and_shared_gauge (test_calibration.PrintCalibration.test_half_phase_separate_sheets_and_shared_gauge) ... ok
+test_direct_physical_coordinates (test_model.Geometry.test_direct_physical_coordinates) ... ok
+test_endpoint_alias_and_inverse_ties (test_model.Geometry.test_endpoint_alias_and_inverse_ties) ... ok
+test_inverse_unknown_main_and_empty (test_model.Geometry.test_inverse_unknown_main_and_empty) ... ok
+test_retrograde_physical_coordinates (test_model.Geometry.test_retrograde_physical_coordinates) ... ok
+test_bad_data_and_no_clobber (test_workflow.Lessons.test_bad_data_and_no_clobber) ... ok
+test_grid_boundaries_both_directions (test_workflow.Lessons.test_grid_boundaries_both_directions) ... ok
+test_long_decimal_persistence_and_v1_reopen (test_workflow.Lessons.test_long_decimal_persistence_and_v1_reopen) ... ok
+test_physical_sheet_and_save_cycle (test_workflow.Lessons.test_physical_sheet_and_save_cycle) ... ok
+test_two_independent_readings (test_workflow.Lessons.test_two_independent_readings) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.785s
+
+OK
+
+exit 0

@@ -1,0 +1,83 @@
+{
+  "slot": "P01",
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9",
+  "project": "projects/damage-atlas--a77c75db--p01",
+  "source_tree": "211a86f120969493fc4041cd208897fe72cc5cb6",
+  "utc": "2026-12-02T02:01:48+00:00",
+  "kind": "batch delivery acceptance",
+  "environment": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "git": "git version 2.56.1",
+    "matplotlib": "3.10.8"
+  },
+  "setup": {
+    "source": "git archive <source_commit> -- <project>",
+    "cwd": "projects/damage-atlas--a77c75db--p01",
+    "output_directory": "replay",
+    "python_no_user_site": true,
+    "blas_threads": 1,
+    "matplotlib_backend": "Agg",
+    "caches": "fresh temporary directory"
+  },
+  "commands": [
+    {
+      "command": "python -m unittest -v",
+      "exit_code": 0,
+      "output": "test_cli (test_damage.DamageTests.test_cli) ... ok\ntest_counterexample (test_damage.DamageTests.test_counterexample) ... ok\ntest_coverage_and_cost (test_damage.DamageTests.test_coverage_and_cost) ... ok\ntest_empty_duplicate_negative_and_big_coordinates (test_damage.DamageTests.test_empty_duplicate_negative_and_big_coordinates) ... ok\ntest_frontier_by_explicit_partition_enumeration (test_damage.DamageTests.test_frontier_by_explicit_partition_enumeration) ... ok\ntest_frontier_can_skip_a_region_count_at_fractional_break (test_damage.DamageTests.test_frontier_can_skip_a_region_count_at_fractional_break) ... ok\ntest_invalid_input (test_damage.DamageTests.test_invalid_input) ... ok\ntest_rational_intervals (test_damage.DamageTests.test_rational_intervals) ... ok\ntest_trajectory_and_stdin_error (test_damage.DamageTests.test_trajectory_and_stdin_error) ... ok\ntest_union_by_distinct_grid_pixels (test_damage.DamageTests.test_union_by_distinct_grid_pixels) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.293s\n\nOK"
+    },
+    {
+      "command": "python damage.py examples/four-pixels.json --penalty 24 --frontier > replay/example.json",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "python oracle.py > replay/v0.txt",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "python experiment.py --out replay",
+      "exit_code": 0,
+      "output": "70 frames, 1400 strategy rows, all fixed-count optima checked.\nMain: 7/320 conditions at or above 5% gap; threshold 32; supported=False."
+    },
+    {
+      "command": "python figure.py replay",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "for f in v0.txt frames.json summary.json conditions.csv damage-atlas.png; do cmp \"evidence/$f\" \"replay/$f\" || exit 1; done",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "artifacts": {
+    "replay/conditions.csv": {
+      "bytes": 135636,
+      "sha256": "088b43ce0e5fe32eeffa0296aa429e397217133a836ba589d349f2ac149ca1da"
+    },
+    "replay/damage-atlas.png": {
+      "bytes": 161090,
+      "sha256": "a27473af6fd94681005321acec321745a50b9347d0795d2b1d2437fd5f0e0cdc"
+    },
+    "replay/example.json": {
+      "bytes": 3056,
+      "sha256": "4ac92772f66c3724c0439699ad8f38bd7a23ea59ca16aa4eebb5296345448020"
+    },
+    "replay/frames.json": {
+      "bytes": 34184,
+      "sha256": "c94feec290e1b10c9a47c558853c16ead227ed7dab02c55ee7c3cae690686f70"
+    },
+    "replay/summary.json": {
+      "bytes": 794,
+      "sha256": "9bfb9239307cd1abed41909db0210a55982375b892ccc7f0c0a90b25f98eac1c"
+    },
+    "replay/v0.txt": {
+      "bytes": 203,
+      "sha256": "4eac9473e727bab8b51aac39cf31f239fbe3a94e9ae060708a74c6cf71258ee7"
+    }
+  },
+  "passed": true
+}

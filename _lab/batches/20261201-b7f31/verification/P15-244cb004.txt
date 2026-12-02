@@ -1,0 +1,31 @@
+P15 source commit f98dbb10e2e2e2f40f96fdd86f041e2559f0cd8c tree 244cb0046105efbd2c82a767dfa539865afd8a7e
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14
+$ python verify.py --full
+test_conditional_probabilities_against_exhaustive_paths (test_g2p.G2PTests.test_conditional_probabilities_against_exhaustive_paths) ... ok
+test_out_of_support_training_sample (test_g2p.G2PTests.test_out_of_support_training_sample) ... ok
+test_packaged_split_and_model (test_g2p.G2PTests.test_packaged_split_and_model) ... ok
+test_reference_accounting_and_cli_error (test_g2p.G2PTests.test_reference_accounting_and_cli_error) ... ok
+test_train_from_replacement_corpus_and_word_disjoint_guard (test_g2p.G2PTests.test_train_from_replacement_corpus_and_word_disjoint_guard) ... ok
+test_unknown_invalid_and_budget (test_g2p.G2PTests.test_unknown_invalid_and_budget) ... ok
+test_cli_refuses_all_input_output_aliases (test_review.ReviewTests.test_cli_refuses_all_input_output_aliases) ... ok
+test_reject_mismatch_forged_candidate_and_heldout (test_review.ReviewTests.test_reject_mismatch_forged_candidate_and_heldout) ... ok
+test_reopen_replay_replace_add_and_retrain (test_review.ReviewTests.test_reopen_replay_replace_add_and_retrain) ... ok
+test_rollback_partial_output (test_review.ReviewTests.test_rollback_partial_output) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.061s
+
+OK
+matches evidence/demo.txt
+matches models/single.json
+matches models/segment.json
+matches evidence/summary.json
+matches evidence/paired.jsonl
+matches evidence/length_check.json
+matches examples/shred.json
+matches examples/phoneme.json
+matches evidence/correction_receipt.json
+matches evidence/reviewed_summary.json
+matches evidence/reviewed_predictions.json
+
+exit 0

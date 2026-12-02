@@ -1,0 +1,28 @@
+{
+  "phase": {
+    "source": "listen/study/bobbin-phase.flac",
+    "player": "ffplay 7.1.5 / SDL disk output",
+    "exit_code": 0,
+    "frames": 1367100,
+    "decoded_pcm_sha256": "e85d4e44b1de63689ec76e96937be86fcbc2d7bfe0cff3e3e1dc8379d3146151",
+    "lossless_decode_matches_wav": true,
+    "captured_frames": 1368064,
+    "initial_driver_frames": 2048,
+    "consecutive_matching_frames": 1366016,
+    "final_source_frames_not_in_capture": 1084,
+    "unplayed_tail_peak_lsb": 0
+  },
+  "straight": {
+    "source": "listen/study/bobbin-straight.flac",
+    "player": "ffplay 7.1.5 / SDL disk output",
+    "exit_code": 0,
+    "frames": 1367100,
+    "decoded_pcm_sha256": "0ac846d5411c71e94bdb43dd88132ce9c9054abfaa95bfffcbc274af232a43d8",
+    "lossless_decode_matches_wav": true,
+    "captured_frames": 1368064,
+    "initial_driver_frames": 2048,
+    "consecutive_matching_frames": 1366016,
+    "final_source_frames_not_in_capture": 1084,
+    "unplayed_tail_peak_lsb": 0
+  }
+}

@@ -1,0 +1,14 @@
+P01 c7bbf345c8fc36df4e8dd87c8f26f99bb3d77b31
+
+$ python3 -B -m unittest -q
+----------------------------------------------------------------------
+Ran 7 tests in 2.242s
+
+OK
+
+exit 0
+
+$ python3 -B study.py --check
+Reproduced 96 paired conditions, 1152 samples and summary byte-for-byte.
+
+exit 0

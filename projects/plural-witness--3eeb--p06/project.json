@@ -22,8 +22,8 @@
   "reviewers": [
     "p04"
   ],
-  "run": "python3 plural_witness.py examples/django-pl.po",
-  "demo": "evidence/v1-django.json",
+  "run": "python3 plural_witness.py examples/django-pl.po --at 22 --at 111",
+  "demo": "evidence/django.json",
   "review": "reviews/",
   "review_files": [
     "reviews/p04.md"

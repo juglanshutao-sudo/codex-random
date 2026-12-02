@@ -24,8 +24,11 @@ def save_csv(path,rows):
 def make_design(args):
     scenarios = [(f,f*r,w) for f,r,w in itertools.product(args.fast,args.ratios,args.weights)]
     times = schedules(args.budget,scenarios)
+    scores = {name:objective(t,scenarios) for name,t in times.items()}
+    if not np.isfinite(scores['fisher']):
+        raise ValueError('no identifiable design for this envelope: Fisher information is numerically singular (relative eigenvalue threshold 1e-12)')
     return times,dict(budget=args.budget, envelope=scenarios, seconds={k:v.tolist() for k,v in times.items()},
-                      worst_local_variance_per_unit_noise={k:objective(v,scenarios) for k,v in times.items()})
+                      worst_local_variance_per_unit_noise={k:v if np.isfinite(v) else None for k,v in scores.items()})
 
 
 def do_study(args):

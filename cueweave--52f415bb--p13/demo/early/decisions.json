@@ -1,0 +1,100 @@
+{
+  "log": [
+    {
+      "at": 0,
+      "kind": "enter",
+      "request": 0,
+      "section": "platform"
+    },
+    {
+      "at": "5/2",
+      "kind": "request",
+      "request": 1,
+      "target": "approach"
+    },
+    {
+      "at": "5/2",
+      "kind": "plan",
+      "request": 1,
+      "source": "platform",
+      "target": "approach",
+      "start": "5/2",
+      "enter": "4",
+      "latency": "3/2",
+      "gate": "4"
+    },
+    {
+      "at": "5/2",
+      "kind": "lock",
+      "request": 1,
+      "target": "approach"
+    },
+    {
+      "at": "4",
+      "kind": "enter",
+      "request": 1,
+      "section": "approach"
+    },
+    {
+      "at": "17/2",
+      "kind": "request",
+      "request": 2,
+      "target": "depart"
+    },
+    {
+      "at": "17/2",
+      "kind": "plan",
+      "request": 2,
+      "source": "approach",
+      "target": "depart",
+      "start": "19/2",
+      "enter": "10",
+      "latency": "3/2",
+      "gate": "1"
+    },
+    {
+      "at": "19/2",
+      "kind": "lock",
+      "request": 2,
+      "target": "depart"
+    },
+    {
+      "at": "10",
+      "kind": "enter",
+      "request": 2,
+      "section": "depart"
+    },
+    {
+      "at": "13",
+      "kind": "request",
+      "request": 3,
+      "target": "platform"
+    },
+    {
+      "at": "13",
+      "kind": "plan",
+      "request": 3,
+      "source": "depart",
+      "target": "platform",
+      "start": "14",
+      "enter": "14",
+      "latency": "1",
+      "gate": "0"
+    },
+    {
+      "at": "14",
+      "kind": "lock",
+      "request": 3,
+      "target": "platform"
+    },
+    {
+      "at": "14",
+      "kind": "enter",
+      "request": 3,
+      "section": "platform"
+    }
+  ],
+  "pending": null,
+  "deferred": null,
+  "end": "16"
+}

@@ -1,0 +1,1412 @@
+[
+  {
+    "N": 16,
+    "matrix": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      4,
+      4
+    ],
+    "mass": 16,
+    "order": 12,
+    "spectrum": {
+      "1": 1,
+      "3": 5,
+      "6": 8,
+      "12": 16
+    },
+    "support_return": 12,
+    "early_peak_bit": 4.0,
+    "early_peak_t": 3,
+    "first_threshold_t": 3,
+    "fine_entropy_bit": 4.0,
+    "map": "cat"
+  },
+  {
+    "N": 16,
+    "matrix": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      4,
+      4
+    ],
+    "mass": 16,
+    "order": 16,
+    "spectrum": {
+      "1": 16,
+      "2": 8,
+      "4": 8,
+      "8": 8,
+      "16": 8
+    },
+    "support_return": 16,
+    "early_peak_bit": 2.0,
+    "early_peak_t": 4,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 4.0,
+    "map": "shear"
+  },
+  {
+    "N": 16,
+    "matrix": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      4,
+      4
+    ],
+    "mass": 16,
+    "order": 1,
+    "spectrum": {
+      "1": 256
+    },
+    "support_return": 1,
+    "early_peak_bit": 0.0,
+    "early_peak_t": 0,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 4.0,
+    "map": "identity"
+  },
+  {
+    "N": 24,
+    "matrix": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      6,
+      6
+    ],
+    "mass": 36,
+    "order": 12,
+    "spectrum": {
+      "1": 1,
+      "3": 5,
+      "4": 2,
+      "6": 8,
+      "12": 42
+    },
+    "support_return": 12,
+    "early_peak_bit": 3.9329993066372895,
+    "early_peak_t": 4,
+    "first_threshold_t": 3,
+    "fine_entropy_bit": 5.169925001442312,
+    "map": "cat"
+  },
+  {
+    "N": 24,
+    "matrix": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      6,
+      6
+    ],
+    "mass": 36,
+    "order": 24,
+    "spectrum": {
+      "1": 24,
+      "2": 12,
+      "3": 16,
+      "4": 12,
+      "6": 8,
+      "8": 12,
+      "12": 8,
+      "24": 8
+    },
+    "support_return": 24,
+    "early_peak_bit": 1.9910760598382224,
+    "early_peak_t": 4,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 5.169925001442312,
+    "map": "shear"
+  },
+  {
+    "N": 24,
+    "matrix": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      6,
+      6
+    ],
+    "mass": 36,
+    "order": 1,
+    "spectrum": {
+      "1": 576
+    },
+    "support_return": 1,
+    "early_peak_bit": 0.0,
+    "early_peak_t": 0,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 5.169925001442312,
+    "map": "identity"
+  },
+  {
+    "N": 32,
+    "matrix": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      8,
+      8
+    ],
+    "mass": 64,
+    "order": 24,
+    "spectrum": {
+      "1": 1,
+      "3": 5,
+      "6": 8,
+      "12": 16,
+      "24": 32
+    },
+    "support_return": 24,
+    "early_peak_bit": 4.0,
+    "early_peak_t": 6,
+    "first_threshold_t": 3,
+    "fine_entropy_bit": 6.0,
+    "map": "cat"
+  },
+  {
+    "N": 32,
+    "matrix": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      8,
+      8
+    ],
+    "mass": 64,
+    "order": 32,
+    "spectrum": {
+      "1": 32,
+      "2": 16,
+      "4": 16,
+      "8": 16,
+      "16": 16,
+      "32": 16
+    },
+    "support_return": 32,
+    "early_peak_bit": 2.0,
+    "early_peak_t": 4,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 6.0,
+    "map": "shear"
+  },
+  {
+    "N": 32,
+    "matrix": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      8,
+      8
+    ],
+    "mass": 64,
+    "order": 1,
+    "spectrum": {
+      "1": 1024
+    },
+    "support_return": 1,
+    "early_peak_bit": 0.0,
+    "early_peak_t": 0,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 6.0,
+    "map": "identity"
+  },
+  {
+    "N": 40,
+    "matrix": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      10,
+      10
+    ],
+    "mass": 100,
+    "order": 30,
+    "spectrum": {
+      "1": 1,
+      "2": 2,
+      "3": 5,
+      "6": 50,
+      "10": 2,
+      "30": 42
+    },
+    "support_return": 30,
+    "early_peak_bit": 3.9873085025185735,
+    "early_peak_t": 8,
+    "first_threshold_t": 3,
+    "fine_entropy_bit": 6.643856189774724,
+    "map": "cat"
+  },
+  {
+    "N": 40,
+    "matrix": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      10,
+      10
+    ],
+    "mass": 100,
+    "order": 40,
+    "spectrum": {
+      "1": 40,
+      "2": 20,
+      "4": 20,
+      "5": 32,
+      "8": 20,
+      "10": 16,
+      "20": 16,
+      "40": 16
+    },
+    "support_return": 40,
+    "early_peak_bit": 1.9988455359952018,
+    "early_peak_t": 4,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 6.643856189774724,
+    "map": "shear"
+  },
+  {
+    "N": 40,
+    "matrix": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      10,
+      10
+    ],
+    "mass": 100,
+    "order": 1,
+    "spectrum": {
+      "1": 1600
+    },
+    "support_return": 1,
+    "early_peak_bit": 0.0,
+    "early_peak_t": 0,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 6.643856189774724,
+    "map": "identity"
+  },
+  {
+    "N": 48,
+    "matrix": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      12,
+      12
+    ],
+    "mass": 144,
+    "order": 12,
+    "spectrum": {
+      "1": 1,
+      "3": 5,
+      "4": 2,
+      "6": 8,
+      "12": 186
+    },
+    "support_return": 12,
+    "early_peak_bit": 3.9920514235773883,
+    "early_peak_t": 4,
+    "first_threshold_t": 3,
+    "fine_entropy_bit": 7.169925001442312,
+    "map": "cat"
+  },
+  {
+    "N": 48,
+    "matrix": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      12,
+      12
+    ],
+    "mass": 144,
+    "order": 48,
+    "spectrum": {
+      "1": 48,
+      "2": 24,
+      "3": 32,
+      "4": 24,
+      "6": 16,
+      "8": 24,
+      "12": 16,
+      "16": 24,
+      "24": 16,
+      "48": 16
+    },
+    "support_return": 48,
+    "early_peak_bit": 2.0,
+    "early_peak_t": 4,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 7.169925001442312,
+    "map": "shear"
+  },
+  {
+    "N": 48,
+    "matrix": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      12,
+      12
+    ],
+    "mass": 144,
+    "order": 1,
+    "spectrum": {
+      "1": 2304
+    },
+    "support_return": 1,
+    "early_peak_bit": 0.0,
+    "early_peak_t": 0,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 7.169925001442312,
+    "map": "identity"
+  },
+  {
+    "N": 56,
+    "matrix": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      14,
+      14
+    ],
+    "mass": 196,
+    "order": 24,
+    "spectrum": {
+      "1": 1,
+      "3": 5,
+      "6": 8,
+      "8": 6,
+      "24": 126
+    },
+    "support_return": 24,
+    "early_peak_bit": 3.9967014560356913,
+    "early_peak_t": 4,
+    "first_threshold_t": 3,
+    "fine_entropy_bit": 7.614709844115208,
+    "map": "cat"
+  },
+  {
+    "N": 56,
+    "matrix": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      14,
+      14
+    ],
+    "mass": 196,
+    "order": 56,
+    "spectrum": {
+      "1": 56,
+      "2": 28,
+      "4": 28,
+      "7": 48,
+      "8": 28,
+      "14": 24,
+      "28": 24,
+      "56": 24
+    },
+    "support_return": 56,
+    "early_peak_bit": 1.9996995428565172,
+    "early_peak_t": 4,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 7.614709844115208,
+    "map": "shear"
+  },
+  {
+    "N": 56,
+    "matrix": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      14,
+      14
+    ],
+    "mass": 196,
+    "order": 1,
+    "spectrum": {
+      "1": 3136
+    },
+    "support_return": 1,
+    "early_peak_bit": 0.0,
+    "early_peak_t": 0,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 7.614709844115208,
+    "map": "identity"
+  },
+  {
+    "N": 64,
+    "matrix": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "mass": 256,
+    "order": 48,
+    "spectrum": {
+      "1": 1,
+      "3": 5,
+      "6": 8,
+      "12": 16,
+      "24": 32,
+      "48": 64
+    },
+    "support_return": 48,
+    "early_peak_bit": 4.0,
+    "early_peak_t": 6,
+    "first_threshold_t": 3,
+    "fine_entropy_bit": 8.0,
+    "map": "cat"
+  },
+  {
+    "N": 64,
+    "matrix": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "mass": 256,
+    "order": 64,
+    "spectrum": {
+      "1": 64,
+      "2": 32,
+      "4": 32,
+      "8": 32,
+      "16": 32,
+      "32": 32,
+      "64": 32
+    },
+    "support_return": 64,
+    "early_peak_bit": 2.0,
+    "early_peak_t": 4,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 8.0,
+    "map": "shear"
+  },
+  {
+    "N": 64,
+    "matrix": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "mass": 256,
+    "order": 1,
+    "spectrum": {
+      "1": 4096
+    },
+    "support_return": 1,
+    "early_peak_bit": 0.0,
+    "early_peak_t": 0,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 8.0,
+    "map": "identity"
+  },
+  {
+    "N": 72,
+    "matrix": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      18,
+      18
+    ],
+    "mass": 324,
+    "order": 12,
+    "spectrum": {
+      "1": 1,
+      "3": 5,
+      "4": 2,
+      "6": 8,
+      "12": 426
+    },
+    "support_return": 12,
+    "early_peak_bit": 3.998781899058905,
+    "early_peak_t": 4,
+    "first_threshold_t": 3,
+    "fine_entropy_bit": 8.339850002884624,
+    "map": "cat"
+  },
+  {
+    "N": 72,
+    "matrix": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      18,
+      18
+    ],
+    "mass": 324,
+    "order": 72,
+    "spectrum": {
+      "1": 72,
+      "2": 36,
+      "3": 48,
+      "4": 36,
+      "6": 24,
+      "8": 36,
+      "9": 48,
+      "12": 24,
+      "18": 24,
+      "24": 24,
+      "36": 24,
+      "72": 24
+    },
+    "support_return": 72,
+    "early_peak_bit": 1.9998900524545518,
+    "early_peak_t": 4,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 8.339850002884624,
+    "map": "shear"
+  },
+  {
+    "N": 72,
+    "matrix": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      18,
+      18
+    ],
+    "mass": 324,
+    "order": 1,
+    "spectrum": {
+      "1": 5184
+    },
+    "support_return": 1,
+    "early_peak_bit": 0.0,
+    "early_peak_t": 0,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 8.339850002884624,
+    "map": "identity"
+  },
+  {
+    "N": 80,
+    "matrix": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      20,
+      20
+    ],
+    "mass": 400,
+    "order": 60,
+    "spectrum": {
+      "1": 1,
+      "2": 2,
+      "3": 5,
+      "6": 50,
+      "10": 2,
+      "12": 80,
+      "30": 42,
+      "60": 64
+    },
+    "support_return": 60,
+    "early_peak_bit": 3.9984116857032572,
+    "early_peak_t": 7,
+    "first_threshold_t": 3,
+    "fine_entropy_bit": 8.643856189774725,
+    "map": "cat"
+  },
+  {
+    "N": 80,
+    "matrix": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      20,
+      20
+    ],
+    "mass": 400,
+    "order": 80,
+    "spectrum": {
+      "1": 80,
+      "2": 40,
+      "4": 40,
+      "5": 64,
+      "8": 40,
+      "10": 32,
+      "16": 40,
+      "20": 32,
+      "40": 32,
+      "80": 32
+    },
+    "support_return": 80,
+    "early_peak_bit": 2.0,
+    "early_peak_t": 4,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 8.643856189774725,
+    "map": "shear"
+  },
+  {
+    "N": 80,
+    "matrix": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      20,
+      20
+    ],
+    "mass": 400,
+    "order": 1,
+    "spectrum": {
+      "1": 6400
+    },
+    "support_return": 1,
+    "early_peak_bit": 0.0,
+    "early_peak_t": 0,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 8.643856189774725,
+    "map": "identity"
+  },
+  {
+    "N": 88,
+    "matrix": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      22,
+      22
+    ],
+    "mass": 484,
+    "order": 30,
+    "spectrum": {
+      "1": 1,
+      "3": 5,
+      "5": 24,
+      "6": 8,
+      "15": 120,
+      "30": 192
+    },
+    "support_return": 30,
+    "early_peak_bit": 3.9990738089328683,
+    "early_peak_t": 7,
+    "first_threshold_t": 3,
+    "fine_entropy_bit": 8.918863237274595,
+    "map": "cat"
+  },
+  {
+    "N": 88,
+    "matrix": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      22,
+      22
+    ],
+    "mass": 484,
+    "order": 88,
+    "spectrum": {
+      "1": 88,
+      "2": 44,
+      "4": 44,
+      "8": 44,
+      "11": 80,
+      "22": 40,
+      "44": 40,
+      "88": 40
+    },
+    "support_return": 88,
+    "early_peak_bit": 1.9999507304328823,
+    "early_peak_t": 4,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 8.918863237274595,
+    "map": "shear"
+  },
+  {
+    "N": 88,
+    "matrix": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      22,
+      22
+    ],
+    "mass": 484,
+    "order": 1,
+    "spectrum": {
+      "1": 7744
+    },
+    "support_return": 1,
+    "early_peak_bit": 0.0,
+    "early_peak_t": 0,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 8.918863237274595,
+    "map": "identity"
+  },
+  {
+    "N": 96,
+    "matrix": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      24,
+      24
+    ],
+    "mass": 576,
+    "order": 24,
+    "spectrum": {
+      "1": 1,
+      "3": 5,
+      "4": 2,
+      "6": 8,
+      "12": 186,
+      "24": 288
+    },
+    "support_return": 24,
+    "early_peak_bit": 3.998336563343216,
+    "early_peak_t": 4,
+    "first_threshold_t": 3,
+    "fine_entropy_bit": 9.169925001442312,
+    "map": "cat"
+  },
+  {
+    "N": 96,
+    "matrix": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      24,
+      24
+    ],
+    "mass": 576,
+    "order": 96,
+    "spectrum": {
+      "1": 96,
+      "2": 48,
+      "3": 64,
+      "4": 48,
+      "6": 32,
+      "8": 48,
+      "12": 32,
+      "16": 48,
+      "24": 32,
+      "32": 48,
+      "48": 32,
+      "96": 32
+    },
+    "support_return": 96,
+    "early_peak_bit": 2.0,
+    "early_peak_t": 4,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 9.169925001442312,
+    "map": "shear"
+  },
+  {
+    "N": 96,
+    "matrix": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      24,
+      24
+    ],
+    "mass": 576,
+    "order": 1,
+    "spectrum": {
+      "1": 9216
+    },
+    "support_return": 1,
+    "early_peak_bit": 0.0,
+    "early_peak_t": 0,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 9.169925001442312,
+    "map": "identity"
+  },
+  {
+    "N": 104,
+    "matrix": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      26,
+      26
+    ],
+    "mass": 676,
+    "order": 42,
+    "spectrum": {
+      "1": 1,
+      "3": 5,
+      "6": 8,
+      "14": 12,
+      "42": 252
+    },
+    "support_return": 42,
+    "early_peak_bit": 3.9992708703942306,
+    "early_peak_t": 4,
+    "first_threshold_t": 3,
+    "fine_entropy_bit": 9.400879436282183,
+    "map": "cat"
+  },
+  {
+    "N": 104,
+    "matrix": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      26,
+      26
+    ],
+    "mass": 676,
+    "order": 104,
+    "spectrum": {
+      "1": 104,
+      "2": 52,
+      "4": 52,
+      "8": 52,
+      "13": 96,
+      "26": 48,
+      "52": 48,
+      "104": 48
+    },
+    "support_return": 104,
+    "early_peak_bit": 1.9999747434708204,
+    "early_peak_t": 4,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 9.400879436282183,
+    "map": "shear"
+  },
+  {
+    "N": 104,
+    "matrix": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      26,
+      26
+    ],
+    "mass": 676,
+    "order": 1,
+    "spectrum": {
+      "1": 10816
+    },
+    "support_return": 1,
+    "early_peak_bit": 0.0,
+    "early_peak_t": 0,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 9.400879436282183,
+    "map": "identity"
+  },
+  {
+    "N": 112,
+    "matrix": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      28,
+      28
+    ],
+    "mass": 784,
+    "order": 24,
+    "spectrum": {
+      "1": 1,
+      "3": 5,
+      "6": 8,
+      "8": 6,
+      "12": 16,
+      "24": 510
+    },
+    "support_return": 24,
+    "early_peak_bit": 3.999812214285323,
+    "early_peak_t": 8,
+    "first_threshold_t": 3,
+    "fine_entropy_bit": 9.614709844115207,
+    "map": "cat"
+  },
+  {
+    "N": 112,
+    "matrix": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      28,
+      28
+    ],
+    "mass": 784,
+    "order": 112,
+    "spectrum": {
+      "1": 112,
+      "2": 56,
+      "4": 56,
+      "7": 96,
+      "8": 56,
+      "14": 48,
+      "16": 56,
+      "28": 48,
+      "56": 48,
+      "112": 48
+    },
+    "support_return": 112,
+    "early_peak_bit": 2.0,
+    "early_peak_t": 4,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 9.614709844115207,
+    "map": "shear"
+  },
+  {
+    "N": 112,
+    "matrix": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      28,
+      28
+    ],
+    "mass": 784,
+    "order": 1,
+    "spectrum": {
+      "1": 12544
+    },
+    "support_return": 1,
+    "early_peak_bit": 0.0,
+    "early_peak_t": 0,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 9.614709844115207,
+    "map": "identity"
+  },
+  {
+    "N": 120,
+    "matrix": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      30,
+      30
+    ],
+    "mass": 900,
+    "order": 60,
+    "spectrum": {
+      "1": 1,
+      "2": 2,
+      "3": 5,
+      "4": 10,
+      "6": 50,
+      "10": 2,
+      "12": 210,
+      "20": 8,
+      "30": 42,
+      "60": 168
+    },
+    "support_return": 60,
+    "early_peak_bit": 3.999531427522787,
+    "early_peak_t": 8,
+    "first_threshold_t": 3,
+    "fine_entropy_bit": 9.813781191217037,
+    "map": "cat"
+  },
+  {
+    "N": 120,
+    "matrix": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      30,
+      30
+    ],
+    "mass": 900,
+    "order": 120,
+    "spectrum": {
+      "1": 120,
+      "2": 60,
+      "3": 80,
+      "4": 60,
+      "5": 96,
+      "6": 40,
+      "8": 60,
+      "10": 48,
+      "12": 40,
+      "15": 64,
+      "20": 48,
+      "24": 40,
+      "30": 32,
+      "40": 48,
+      "60": 32,
+      "120": 32
+    },
+    "support_return": 120,
+    "early_peak_bit": 1.9999857511131798,
+    "early_peak_t": 4,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 9.813781191217037,
+    "map": "shear"
+  },
+  {
+    "N": 120,
+    "matrix": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      30,
+      30
+    ],
+    "mass": 900,
+    "order": 1,
+    "spectrum": {
+      "1": 14400
+    },
+    "support_return": 1,
+    "early_peak_bit": 0.0,
+    "early_peak_t": 0,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 9.813781191217037,
+    "map": "identity"
+  },
+  {
+    "N": 128,
+    "matrix": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      32,
+      32
+    ],
+    "mass": 1024,
+    "order": 96,
+    "spectrum": {
+      "1": 1,
+      "3": 5,
+      "6": 8,
+      "12": 16,
+      "24": 32,
+      "48": 64,
+      "96": 128
+    },
+    "support_return": 96,
+    "early_peak_bit": 3.999603354116552,
+    "early_peak_t": 7,
+    "first_threshold_t": 3,
+    "fine_entropy_bit": 10.0,
+    "map": "cat"
+  },
+  {
+    "N": 128,
+    "matrix": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      32,
+      32
+    ],
+    "mass": 1024,
+    "order": 128,
+    "spectrum": {
+      "1": 128,
+      "2": 64,
+      "4": 64,
+      "8": 64,
+      "16": 64,
+      "32": 64,
+      "64": 64,
+      "128": 64
+    },
+    "support_return": 128,
+    "early_peak_bit": 2.0,
+    "early_peak_t": 4,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 10.0,
+    "map": "shear"
+  },
+  {
+    "N": 128,
+    "matrix": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "bins": 4,
+    "block": [
+      0,
+      0,
+      32,
+      32
+    ],
+    "mass": 1024,
+    "order": 1,
+    "spectrum": {
+      "1": 16384
+    },
+    "support_return": 1,
+    "early_peak_bit": 0.0,
+    "early_peak_t": 0,
+    "first_threshold_t": null,
+    "fine_entropy_bit": 10.0,
+    "map": "identity"
+  }
+]

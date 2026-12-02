@@ -1,6 +1,8 @@
 import json
 import random
 import subprocess
+import threading
+from queue import Queue
 import sys
 import tempfile
 import unittest
@@ -77,6 +79,45 @@ class Checks(unittest.TestCase):
         joined, groups = v.commit(changes)
         with self.assertRaises(ArithmeticError):
             check.verify(changes, v, {}, groups)
+
+    def test_live_pipe_emits_each_transaction_before_eof(self):
+        with subprocess.Popen([sys.executable,str(ROOT/"choir.py"),"replay","-","--json"],
+                              stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, text=True) as proc:
+            replies = Queue()
+            reader = threading.Thread(target=lambda: replies.put(proc.stdout.readline()), daemon=True)
+            reader.start()
+            try:
+                proc.stdin.write('{"seq":1,"changes":[]}\n')
+                proc.stdin.flush()
+                self.assertEqual(json.loads(replies.get(timeout=4))["seq"], 1)
+            finally:
+                proc.stdin.close()
+                proc.wait(timeout=4)
+                reader.join(timeout=4)
+            self.assertEqual(proc.returncode, 0)
+
+    def test_reject_surrogates_before_committing_other_rows(self):
+        view = View()
+        for k, v in (("\ud800","a"), ("a","\udfff")):
+            with self.assertRaisesRegex(ValueError, "Unicode scalar"):
+                view.commit([row("left","ok","ok",1),row("right",k,v,1)])
+            self.assertEqual(tables(view), {"left":[],"right":[]})
+
+    def test_explanation_and_plan_selection(self):
+        args = ["replay", ROOT/"examples/festival.jsonl", "--base", ROOT/"examples/festival.csv",
+                "--verify","--json","--work","--explain","海港","学生票","周日"]
+        auto, terms = [run(*args,"--strategy",mode) for mode in ("auto","terms")]
+        for result in (auto, terms):
+            self.assertEqual(result.returncode,0,result.stderr)
+        a, b = [[json.loads(line) for line in r.stdout.splitlines()] for r in (auto, terms)]
+        self.assertEqual(a[2]["explain"]["terms"],[-2,-3,1])
+        self.assertEqual(a[2]["explain"]["published"],-4)
+        self.assertEqual(a[0]["work"]["rebuilt_keys"],1)
+        self.assertEqual((a[0]["work"]["pair_products"],b[0]["work"]["pair_products"]),(2,3))
+        for left, right in zip(a,b):
+            self.assertLessEqual(left.pop("work")["pair_products"],right.pop("work")["pair_products"])
+            self.assertEqual(left,right)
 
     def test_invalid_csv_and_snapshot(self):
         with tempfile.TemporaryDirectory() as d:

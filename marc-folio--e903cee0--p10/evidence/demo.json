@@ -1,0 +1,56 @@
+{
+  "source_sha256": "437fced93dfb24a24cbace4a694c47a6de086e6db618cb6e0afcbaede5def3d5",
+  "rebuilt_sha256": "437fced93dfb24a24cbace4a694c47a6de086e6db618cb6e0afcbaede5def3d5",
+  "subjects": [
+    "Loneliness.",
+    "Self.",
+    "Social psychology.",
+    "Loneliness.",
+    "Social Isolation."
+  ],
+  "edited_heading": {
+    "tag": "650",
+    "indicators": " 2",
+    "subfields": [
+      [
+        "a",
+        "Social Isolation."
+      ],
+      [
+        "9",
+        "révision locale"
+      ]
+    ]
+  },
+  "original_bytes": 1123,
+  "edited_bytes": 1141,
+  "edited_base": 349,
+  "field_after_edited_heading": {
+    "tag": "730",
+    "entry": 312,
+    "start": 1054,
+    "end": 1104,
+    "length": 50
+  },
+  "damaged_stream": [
+    {
+      "status": "ok",
+      "start": 0,
+      "end": 1123
+    },
+    {
+      "status": "damaged",
+      "start": 1123,
+      "end": 2246,
+      "code": "field_coverage",
+      "offset": 1154,
+      "message": "field ranges overlap or leave a gap"
+    },
+    {
+      "status": "ok",
+      "start": 2246,
+      "end": 3387
+    }
+  ],
+  "recovered_records": 2
+}

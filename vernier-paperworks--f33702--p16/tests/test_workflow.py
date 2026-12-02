@@ -100,6 +100,30 @@ class Lessons(unittest.TestCase):
                 self.assertEqual(joined.find(f".//*[@id='main-{m}']").get("x1"),
                                  joined.find(f".//*[@id='slider-{j}']").get("x1"))
 
+    def test_long_decimal_persistence_and_v1_reopen(self):
+        with TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            source, out, copy = base/'lesson.json', base/'out', base/'copy'
+            cli('new',source,'--pitch','1.123456789013','--at','0.123456789013',
+                '--tolerance','0.000000000001')
+            read = json.loads(cli('read',source,'--json').stdout)
+            self.assertEqual(F(read['displacement_mm']),F('0.123456789013'))
+            self.assertEqual(F(read['tolerance_mm']),F('0.000000000001'))
+            data = json.loads(source.read_text())
+            self.assertEqual(F(data['pitch_mm']), F('1.123456789013'))
+            # Older exports stored exact canonical fractions even when a decimal was entered.
+            for field in ('pitch_mm','displacement_mm','tolerance_mm'):
+                data[field] = str(F(data[field]))
+            source.write_text(json.dumps(data))
+            cli('export',source,'--at','5.123456789013','--tolerance','0.012345678901','--out',out)
+            cli('export',out/'session.json','--out',copy)
+            self.assertEqual({p.name:p.read_bytes() for p in out.iterdir()},
+                             {p.name:p.read_bytes() for p in copy.iterdir()})
+            for fraction in ['1/1000000000001','1/'+('1'*5000)]:
+                data['tolerance_mm'] = fraction
+                source.write_text(json.dumps(data))
+                self.assertEqual(cli('read',source,ok=False).returncode,2)
+
     def test_bad_data_and_no_clobber(self):
         with TemporaryDirectory() as root:
             d = Path(root)

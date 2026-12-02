@@ -1,0 +1,111 @@
+{
+  "schema": "cue-loom/1",
+  "status": "exported",
+  "source_sha256": "76be8bf4880568d7ec74efa7363606a07423aa2458340d44cb0958c08de1878f",
+  "output_sha256": "c5377119834807824f71f3013f6facd048eb673d8cd7e86a582ee820253a9858",
+  "anchors_ms": [
+    [
+      500,
+      500
+    ],
+    [
+      2000,
+      2600
+    ],
+    [
+      4000,
+      3800
+    ]
+  ],
+  "cues": [
+    {
+      "cue": 1,
+      "srt_index": "010",
+      "start": {
+        "source_ms": 200,
+        "region": "before first",
+        "exact_ms": "200",
+        "target_ms": 200
+      },
+      "end": {
+        "source_ms": 800,
+        "region": "segment 1",
+        "exact_ms": "920",
+        "target_ms": 920
+      }
+    },
+    {
+      "cue": 2,
+      "srt_index": "021",
+      "start": {
+        "source_ms": 1500,
+        "region": "segment 1",
+        "exact_ms": "1900",
+        "target_ms": 1900
+      },
+      "end": {
+        "source_ms": 2500,
+        "region": "segment 2",
+        "exact_ms": "2900",
+        "target_ms": 2900
+      }
+    },
+    {
+      "cue": 3,
+      "srt_index": "022",
+      "start": {
+        "source_ms": 2000,
+        "region": "anchor 2",
+        "exact_ms": "2600",
+        "target_ms": 2600
+      },
+      "end": {
+        "source_ms": 2180,
+        "region": "segment 2",
+        "exact_ms": "2708",
+        "target_ms": 2708
+      }
+    },
+    {
+      "cue": 4,
+      "srt_index": "044",
+      "start": {
+        "source_ms": 3501,
+        "region": "segment 2",
+        "exact_ms": "17503/5",
+        "target_ms": 3501
+      },
+      "end": {
+        "source_ms": 4000,
+        "region": "anchor 3",
+        "exact_ms": "3800",
+        "target_ms": 3800
+      }
+    },
+    {
+      "cue": 5,
+      "srt_index": "105",
+      "start": {
+        "source_ms": 4500,
+        "region": "after last",
+        "exact_ms": "4300",
+        "target_ms": 4300
+      },
+      "end": {
+        "source_ms": 5100,
+        "region": "after last",
+        "exact_ms": "4900",
+        "target_ms": 4900
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "kind": "overlap",
+      "cue": 3,
+      "with_cue": 2,
+      "overlapping_prior_count": 1
+    }
+  ]
+}

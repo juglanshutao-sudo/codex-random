@@ -1,0 +1,97 @@
+{
+  "source": "gallery-pendant.ies",
+  "sha256": "10af77a204442f7ac949d43a4092ea841484b25b2e5e8a0038fa330bee1237a6",
+  "edition": 2002,
+  "metadata": {
+    "TEST": "Synthetic demonstration, relative to the declared nodes",
+    "MANUFAC": "Lumen Rake examples",
+    "LUMCAT": "Gallery pendant"
+  },
+  "photometric_type": "C",
+  "symmetry": "quarter",
+  "horizontal_coverage": {
+    "measured_span_deg": 90.0,
+    "inferred_seam_deg": 0.0,
+    "model": "quarter"
+  },
+  "pole_readings_cd": {
+    "0": {
+      "min": 125.0,
+      "max": 125.0
+    },
+    "180": {
+      "min": 32.0,
+      "max": 32.0
+    }
+  },
+  "flux_cones": [],
+  "horizontal_deg": [
+    0.0,
+    30.0,
+    90.0
+  ],
+  "vertical_deg": [
+    0.0,
+    20.0,
+    45.0,
+    90.0,
+    135.0,
+    160.0,
+    180.0
+  ],
+  "photometry": "absolute",
+  "lamp_count": 1,
+  "lumens_per_lamp": -1.0,
+  "factors": {
+    "candela_multiplier": 1.0,
+    "ballast_factor": 1.0,
+    "legacy_ballast_lamp_factor": 1.0,
+    "effective_multiplier": 1.0
+  },
+  "total_flux_lm": 425.83738276590606,
+  "zones": [
+    {
+      "from_deg": 0.0,
+      "to_deg": 30.0,
+      "solid_angle_sr": 0.8417872144769327,
+      "flux_lm": 86.17676891906788,
+      "percent_fixture": 20.23701356591361
+    },
+    {
+      "from_deg": 30.0,
+      "to_deg": 60.0,
+      "solid_angle_sr": 2.29980543911286,
+      "flux_lm": 143.8057363604188,
+      "percent_fixture": 33.77010619085844
+    },
+    {
+      "from_deg": 60.0,
+      "to_deg": 90.0,
+      "solid_angle_sr": 3.1415926535897922,
+      "flux_lm": 78.19715804411545,
+      "percent_fixture": 18.363150162206985
+    },
+    {
+      "from_deg": 90.0,
+      "to_deg": 120.0,
+      "solid_angle_sr": 3.1415926535897922,
+      "flux_lm": 38.82712223637033,
+      "percent_fixture": 9.117828496920529
+    },
+    {
+      "from_deg": 120.0,
+      "to_deg": 150.0,
+      "solid_angle_sr": 2.2998054391128604,
+      "flux_lm": 53.86426416165171,
+      "percent_fixture": 12.64902198388306
+    },
+    {
+      "from_deg": 150.0,
+      "to_deg": 180.0,
+      "solid_angle_sr": 0.8417872144769337,
+      "flux_lm": 24.966333044281882,
+      "percent_fixture": 5.862879600217374
+    }
+  ],
+  "warnings": []
+}

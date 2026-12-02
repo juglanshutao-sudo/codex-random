@@ -1,0 +1,22 @@
+PERIODIC
+Firings per period: Capture=3  Block=2  Meter=4
+Executed: 9 / 9
+Step | Actor | FIFO tokens
+   0 | initial | samples=0  blocks=0
+   1 | Capture | samples=2  blocks=0
+   2 | Capture | samples=4  blocks=0
+   3 | Block | samples=1  blocks=2
+   4 | Capture | samples=3  blocks=2
+   5 | Meter | samples=3  blocks=1
+   6 | Meter | samples=3  blocks=0
+   7 | Block | samples=0  blocks=2
+   8 | Meter | samples=0  blocks=1
+   9 | Meter | samples=0  blocks=0
+Final FIFO tokens: samples=0  blocks=0
+Peak FIFO tokens for this prefix: samples=4  blocks=2
+Storage search: exact
+Dedicated FIFO slots (sum of per-channel peaks)
+  Priority schedule: 10
+  Optimum bounds: [6, 6]
+  Prefixes examined: 28 / 20000
+  Period length: 9 (search depth limit 64)

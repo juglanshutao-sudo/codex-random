@@ -1,0 +1,41 @@
+{
+  "days": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0
+  ],
+  "baseline": 1e+16,
+  "variations": [
+    0.0,
+    0.0,
+    2.0,
+    2.0,
+    0.0,
+    0.0,
+    2.0,
+    2.0
+  ],
+  "checks": [
+    {
+      "f": 0.25,
+      "grid_power": 0.9999999999999997,
+      "model_power": 1.0,
+      "rss": 1.6023737137301802e-31,
+      "sum_exported_residual_squares": 1.6023737137301802e-31
+    },
+    {
+      "f": 0.2,
+      "grid_power": 0.7193744509658758,
+      "model_power": 0.7193744509658755,
+      "rss": 2.2450043922729956,
+      "sum_exported_residual_squares": 2.245004392272995
+    }
+  ],
+  "registered_trial_outcomes_changed": 0,
+  "registered_max_peak_power_change": 9.992007221626409e-16
+}

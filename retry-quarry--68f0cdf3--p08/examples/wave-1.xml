@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+	<testsuite name="ledger" time="0.003530" disabled="0" errors="0" tests="5" failures="2" skipped="1" timestamp="2026-12-01T18:48:10.024Z">
+		<testcase name="total" time="0.001180" classname="ledger" file="ledger.test.cjs" />
+		<testcase name="arrival" time="0.000582" classname="ledger" file="ledger.test.cjs" failure="shipment not received">
+			<failure type="testCodeFailure" message="shipment not received">
+Error [ERR_TEST_FAILURE]: shipment not received
+    at async Promise.all (index 0) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: shipment not received
+      at TestContext.&lt;anonymous&gt; (ledger.test.cjs:7:32)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1905:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="tax" time="0.000474" classname="ledger" file="ledger.test.cjs" failure="Expected values to be strictly equal:&#10;&#10;10 !== 9&#10;">
+			<failure type="testCodeFailure" message="Expected values to be strictly equal:&#10;&#10;10 !== 9">
+[Error [ERR_TEST_FAILURE]: Expected values to be strictly equal:
+
+10 !== 9
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  10 !== 9
+  
+      at TestContext.&lt;anonymous&gt; (ledger.test.cjs:8:28)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 10,
+    expected: 9,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="remote sync" time="0.000108" classname="ledger" file="ledger.test.cjs">
+			<skipped type="skipped" message="true" />
+		</testcase>
+		<testcase name="legacy receipt" time="0.000102" classname="ledger" file="ledger.test.cjs" />
+	</testsuite>
+	
+	
+	
+	
+	
+	
+	
+	
+</testsuites>

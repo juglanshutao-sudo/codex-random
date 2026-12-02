@@ -1,4 +1,3 @@
-import copy
 import json
 import struct
 import subprocess
@@ -8,7 +7,7 @@ import unittest
 import wave
 from pathlib import Path
 
-from loop_ledger import apply_definition, definition, render, verify
+from loop_ledger import apply_definition, definition, regions, render, verify
 from riff import Chunk, WaveError, chunks, encode_sampler, geometry, sampler, serialize, unique
 
 HERE = Path(__file__).resolve().parent
@@ -74,6 +73,47 @@ class LedgerTests(unittest.TestCase):
         doc['source']['rate'] = 8001
         with self.assertRaises(WaveError):
             apply_definition(src, doc)
+
+    def test_readable_pcm_layout(self):
+        original = fixture()
+        fmt, data = original[0], original[3]
+        extensions = [(fmt.data + b"\x00", False),
+                      (fmt.data + b"\x02\x00\xff", False),
+                      (fmt.data + b"\x00\x00\xff", False),
+                      (fmt.data + b"\x00\x00", True),
+                      (fmt.data + b"\x02\x00ab", True)]
+        with self.assertRaisesRegex(WaveError, "precede"):
+            definition([data, fmt])
+        for payload, valid in extensions:
+            with self.subTest(payload=payload):
+                parts = [Chunk(b"fmt ", payload), data]
+                if valid:
+                    self.assertEqual(geometry(parts), (8000, 5))
+                else:
+                    with self.assertRaisesRegex(WaveError, "fmt"):
+                        definition(parts)
+
+    def test_extensible_pcm_and_interval_table(self):
+        # Six channels, 20 valid bits in 24-bit containers. Use explicit bytes
+        # so a bug in the reader cannot bless the channel/valid-bit fields.
+        fmt = bytes.fromhex("feff060080bb0000002f0d0012001800160014003f000000"
+                            "0100000000001000800000aa00389b71")
+        source = [Chunk(b"fmt ",fmt), Chunk(b"data",bytes(range(54)))]
+        doc = definition(source)
+        self.assertEqual((doc["source"]["frames"], doc["source"]["valid_bits"], doc["source"]["channel_mask"]),
+                         (3,20,63))
+        doc["loops"] = [dict(id=7,mode="backward",start_frame=1,end_frame_inclusive=2,fraction=0,play_count=0)]
+        parts = apply_definition(source,doc)
+        self.assertEqual(regions(parts).splitlines()[1].split("\t")[3:],
+                         ["1","2","3","2","0.000020833","0.000062500"])
+        out = chunks(render(parts,0,2))
+        self.assertEqual(unique(out,b"fmt "),fmt)
+        self.assertEqual(unique(out,b"data"),(bytes(range(36,54))+bytes(range(18,36)))*2)
+        for offset, value in [(18,25),(20,3),(24,3)]:
+            broken=bytearray(fmt)
+            broken[offset]=value
+            with self.subTest(offset=offset), self.assertRaises(WaveError):
+                definition([Chunk(b"fmt ",bytes(broken)),source[1]])
 
     def test_structure_failures(self):
         a = serialize(fixture())

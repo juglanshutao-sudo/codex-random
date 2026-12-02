@@ -34,3 +34,5 @@ python tests/browser.py
 ```
 
 [阶段与复验记录](docs/stages.md) · [四种视觉方案](docs/design.md) · [参考与素材来源](docs/references.md) · [手机截图](evidence/mobile.png)
+
+[独立评审、问题与复验](docs/reviews/README.md)

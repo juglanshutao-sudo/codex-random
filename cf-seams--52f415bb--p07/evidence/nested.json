@@ -1,0 +1,203 @@
+{
+  "schema": "cf-seams/1",
+  "resolution": "microsecond (ties to even)",
+  "status": "inspect",
+  "step_microseconds": null,
+  "files": [
+    {
+      "file": "examples/blue.nc",
+      "format": "NETCDF4",
+      "units": "days since 2001-01-02",
+      "declared_calendar": "proleptic_gregorian",
+      "calendar": "proleptic_gregorian",
+      "coordinate": "time",
+      "bounds": "edges",
+      "variables_read": [
+        "time",
+        "edges"
+      ]
+    },
+    {
+      "file": "examples/inset.nc",
+      "format": "NETCDF3_CLASSIC",
+      "units": "hours since 2001-01-02",
+      "declared_calendar": "proleptic_gregorian",
+      "calendar": "proleptic_gregorian",
+      "coordinate": "time",
+      "bounds": "edges",
+      "variables_read": [
+        "time",
+        "edges"
+      ]
+    },
+    {
+      "file": "examples/red.nc",
+      "format": "NETCDF3_CLASSIC",
+      "units": "hours since 2001-01-01",
+      "declared_calendar": "proleptic_gregorian",
+      "calendar": "proleptic_gregorian",
+      "coordinate": "time",
+      "bounds": "edges",
+      "variables_read": [
+        "time",
+        "edges"
+      ]
+    }
+  ],
+  "errors": [],
+  "issues": [],
+  "groups": [
+    {
+      "calendar": "proleptic_gregorian",
+      "rows": [
+        {
+          "source": [
+            "examples/red.nc",
+            0
+          ],
+          "time": "2001-01-01T12:00:00",
+          "raw": 12.0,
+          "raw_bounds": [
+            0.0,
+            24.0
+          ],
+          "bounds": [
+            "2001-01-01T00:00:00",
+            "2001-01-02T00:00:00"
+          ]
+        },
+        {
+          "source": [
+            "examples/inset.nc",
+            0
+          ],
+          "time": "2001-01-02T04:00:00",
+          "raw": 4.0,
+          "raw_bounds": [
+            3.0,
+            5.0
+          ],
+          "bounds": [
+            "2001-01-02T03:00:00",
+            "2001-01-02T05:00:00"
+          ]
+        },
+        {
+          "source": [
+            "examples/red.nc",
+            1
+          ],
+          "time": "2001-01-02T12:00:00",
+          "raw": 36.0,
+          "raw_bounds": [
+            24.0,
+            48.0
+          ],
+          "bounds": [
+            "2001-01-02T00:00:00",
+            "2001-01-03T00:00:00"
+          ]
+        },
+        {
+          "source": [
+            "examples/blue.nc",
+            0
+          ],
+          "time": "2001-01-03T12:00:00",
+          "raw": 1.5,
+          "raw_bounds": [
+            1.0,
+            2.0
+          ],
+          "bounds": [
+            "2001-01-03T00:00:00",
+            "2001-01-04T00:00:00"
+          ]
+        }
+      ],
+      "coverage": [
+        {
+          "start": "2001-01-01T00:00:00",
+          "end": "2001-01-02T00:00:00",
+          "duration_us": 86400000000,
+          "kind": "single",
+          "sources": [
+            [
+              "examples/red.nc",
+              0
+            ]
+          ]
+        },
+        {
+          "start": "2001-01-02T00:00:00",
+          "end": "2001-01-02T03:00:00",
+          "duration_us": 10800000000,
+          "kind": "single",
+          "sources": [
+            [
+              "examples/red.nc",
+              1
+            ]
+          ]
+        },
+        {
+          "start": "2001-01-02T03:00:00",
+          "end": "2001-01-02T05:00:00",
+          "duration_us": 7200000000,
+          "kind": "overlap",
+          "sources": [
+            [
+              "examples/inset.nc",
+              0
+            ],
+            [
+              "examples/red.nc",
+              1
+            ]
+          ]
+        },
+        {
+          "start": "2001-01-02T05:00:00",
+          "end": "2001-01-03T00:00:00",
+          "duration_us": 68400000000,
+          "kind": "single",
+          "sources": [
+            [
+              "examples/red.nc",
+              1
+            ]
+          ]
+        },
+        {
+          "start": "2001-01-03T00:00:00",
+          "end": "2001-01-04T00:00:00",
+          "duration_us": 86400000000,
+          "kind": "single",
+          "sources": [
+            [
+              "examples/blue.nc",
+              0
+            ]
+          ]
+        }
+      ],
+      "interval_budget": {
+        "envelope_us": 259200000000,
+        "gap_us": 0,
+        "union_us": 259200000000,
+        "overlap_us": 7200000000,
+        "redundant_row_us": 7200000000,
+        "by_source_count_us": {
+          "1": 252000000000,
+          "2": 7200000000
+        }
+      },
+      "duplicates": [],
+      "spacing": [],
+      "issues": [
+        "overlap"
+      ]
+    }
+  ],
+  "safe_order": null
+}

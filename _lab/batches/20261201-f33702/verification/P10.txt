@@ -1,0 +1,22 @@
+P10 c7bbf345c8fc36df4e8dd87c8f26f99bb3d77b31
+
+$ python -B -m unittest discover -s tests -v
+test_inconsistent_fields_fail_for_summary_and_csv (test_audit_contract.AuditContract.test_inconsistent_fields_fail_for_summary_and_csv) ... ok
+test_legacy_v1_still_predicts_and_reports_unknown_eligibility (test_audit_contract.AuditContract.test_legacy_v1_still_predicts_and_reports_unknown_eligibility) ... ok
+test_partition_and_unique_source_rows_in_both_formats (test_audit_contract.AuditContract.test_partition_and_unique_source_rows_in_both_formats) ... ok
+test_unsupported_custom_rows_and_mixed_denominators (test_audit_contract.AuditContract.test_unsupported_custom_rows_and_mixed_denominators) ... ok
+test_archive_and_disjoint_splits (test_core.CoreTests.test_archive_and_disjoint_splits) ... ok
+test_corrected_rank (test_core.CoreTests.test_corrected_rank) ... ok
+test_learns_a_continuous_target (test_core.CoreTests.test_learns_a_continuous_target) ... ok
+test_level_audit_and_signed_misses (test_workflow.Workflow.test_level_audit_and_signed_misses) ... ok
+test_no_label_leakage (test_workflow.Workflow.test_no_label_leakage) ... ok
+test_retrain_reload_export (test_workflow.Workflow.test_retrain_reload_export) ... ok
+test_true_unlabeled_example (test_workflow.Workflow.test_true_unlabeled_example) ... ok
+test_validation_and_scope (test_workflow.Workflow.test_validation_and_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 4.213s
+
+OK
+
+exit 0

@@ -1,0 +1,66 @@
+{
+  "schema": "cue-loom/1",
+  "status": "blocked",
+  "source_sha256": "950f30b15e3888d75e6c69c3ced96fe4eded5f89840a070ebe6943e05ea6ce03",
+  "output_sha256": null,
+  "anchors_ms": [
+    [
+      0,
+      0
+    ],
+    [
+      20,
+      5
+    ]
+  ],
+  "cues": [
+    {
+      "cue": 1,
+      "srt_index": "1",
+      "start": {
+        "source_ms": 1,
+        "region": "segment 1",
+        "exact_ms": "1/4",
+        "target_ms": 0
+      },
+      "end": {
+        "source_ms": 5,
+        "region": "segment 1",
+        "exact_ms": "5/4",
+        "target_ms": 1
+      }
+    },
+    {
+      "cue": 2,
+      "srt_index": "2",
+      "start": {
+        "source_ms": 6,
+        "region": "segment 1",
+        "exact_ms": "3/2",
+        "target_ms": 2
+      },
+      "end": {
+        "source_ms": 7,
+        "region": "segment 1",
+        "exact_ms": "7/4",
+        "target_ms": 2
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "severity": "error",
+      "kind": "collapsed",
+      "cue": 2
+    },
+    {
+      "severity": "warning",
+      "kind": "rounded_boundaries_coincide",
+      "target_ms": 2,
+      "source_ms": [
+        6,
+        7
+      ]
+    }
+  ]
+}

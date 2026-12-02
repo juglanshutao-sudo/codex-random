@@ -1,0 +1,129 @@
+{
+  "slot": "P08",
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9",
+  "project": "projects/variation-press--a77c75db--p08",
+  "source_tree": "2c41a44ea84a302db36a31a88ed2eed3d7b75aff",
+  "utc": "2026-12-02T02:01:57+00:00",
+  "kind": "batch delivery acceptance",
+  "environment": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "git": "git version 2.56.1"
+  },
+  "setup": {
+    "source": "git archive <source_commit> -- <project>",
+    "cwd": "projects/variation-press--a77c75db--p08",
+    "output_directory": "replay",
+    "python_no_user_site": true,
+    "blas_threads": 1,
+    "matplotlib_backend": "Agg",
+    "caches": "fresh temporary directory"
+  },
+  "commands": [
+    {
+      "command": "python -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "output": "test_asterisk_terminates_a_move_without_whitespace (test_press.VariationPressTests.test_asterisk_terminates_a_move_without_whitespace) ... ok\ntest_clobber_protection_and_verify_tamper (test_press.VariationPressTests.test_clobber_protection_and_verify_tamper) ... ok\ntest_rejects_incomplete_or_corrupt_input_atomically (test_press.VariationPressTests.test_rejects_incomplete_or_corrupt_input_atomically) ... ok\ntest_replay_every_card_against_the_original_tree (test_press.VariationPressTests.test_replay_every_card_against_the_original_tree) ... ok\ntest_semicolon_comment_and_distinct_transposition_paths (test_press.VariationPressTests.test_semicolon_comment_and_distinct_transposition_paths) ... ok\ntest_strict_fen_keeps_noncapturable_target_on_setup (test_press.VariationPressTests.test_strict_fen_keeps_noncapturable_target_on_setup) ... ok\ntest_trace_reports_location_choices_and_detects_stale_source (test_press.VariationPressTests.test_trace_reports_location_choices_and_detects_stale_source) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 6.647s\n\nOK"
+    },
+    {
+      "command": "python variation_press.py build examples/lesson.pgn replay/book",
+      "exit_code": 0,
+      "output": "build: 3 games, 9 exercises, 19 files"
+    },
+    {
+      "command": "python variation_press.py verify examples/lesson.pgn replay/book",
+      "exit_code": 0,
+      "output": "verify: 3 games, 9 exercises, 19 files"
+    },
+    {
+      "command": "python variation_press.py trace examples/lesson.pgn replay/book g001-v003",
+      "exit_code": 0,
+      "output": "g001-v003  lesson.pgn:9:26  game 1\npath 0/1/0/1\n( {Pin the knight.} 2... Nc6 $1 3. Bb5)) (1... e6 2. d4) 2. Nf3 *\n                         ^\nPrefix: e4 c5 Nf3\nAuthored choices: d6 | Nc6\nSelected line: Nc6 Bb5"
+    },
+    {
+      "command": "python evidence/tree_check.py",
+      "exit_code": 0,
+      "output": "single line: 12 games, 12 distinct paths, 0 mismatches\nnested binary: 12 games, 96 distinct paths, 0 mismatches\nthree siblings: 12 games, 108 distinct paths, 0 mismatches"
+    }
+  ],
+  "artifacts": {
+    "replay/book/answers/g001-v001.pgn": {
+      "bytes": 231,
+      "sha256": "9e682531f8b5c9120a803134379e7a87224a0d6bec4b27665bc5e48e49a5123c"
+    },
+    "replay/book/answers/g001-v002.pgn": {
+      "bytes": 228,
+      "sha256": "621e58632606fdb1b9a9b0b4d6a8f7e86a5b4926a779a51119ea50ba59fbcf38"
+    },
+    "replay/book/answers/g001-v003.pgn": {
+      "bytes": 223,
+      "sha256": "8099930af9864dd295b113b67260e936c95567f4a8879107e4eacb8f0a060c0f"
+    },
+    "replay/book/answers/g001-v004.pgn": {
+      "bytes": 197,
+      "sha256": "79daedb48df3522a0e7872c9dbd400618d75ce2e96bfd7ceb31750d1da35edba"
+    },
+    "replay/book/answers/g002-v001.pgn": {
+      "bytes": 185,
+      "sha256": "a8e32feb3a226693c03baf352c83facb53fa5287eaca493de8f81dd17bcb9c6f"
+    },
+    "replay/book/answers/g002-v002.pgn": {
+      "bytes": 208,
+      "sha256": "b1ec3574cd90e991575618340639f0a0d2e8daa1794c4f502aad1712b57cf182"
+    },
+    "replay/book/answers/g002-v003.pgn": {
+      "bytes": 185,
+      "sha256": "ec7d4fdca7bb10efaae85040a978782143c748d92e2ae35f994d86c29117f1c2"
+    },
+    "replay/book/answers/g003-v001.pgn": {
+      "bytes": 166,
+      "sha256": "e06b1ebfc9034ab9a7c82fa46e41a7c0fbb55c56f1811282ea92e4d561f32a70"
+    },
+    "replay/book/answers/g003-v002.pgn": {
+      "bytes": 185,
+      "sha256": "61d2c1a41265b4ce8e2fa1f5727fb1ae1dce93604e7f2fd3f43f8f9d5c11f196"
+    },
+    "replay/book/index.json": {
+      "bytes": 5660,
+      "sha256": "cbac85721d9435363004709eb0cdf6abc03caad63ab56bda7a8c626558240f38"
+    },
+    "replay/book/questions/g001-v001.pgn": {
+      "bytes": 180,
+      "sha256": "92b72725e3e7ec1af06b0a041cf212ff3807e0ed5d42cccab27ea814dfc6636c"
+    },
+    "replay/book/questions/g001-v002.pgn": {
+      "bytes": 183,
+      "sha256": "d35077188db3a93cf3e1ee43e810f39532d97b2194f27c8e4e4b80ffbedb5a6b"
+    },
+    "replay/book/questions/g001-v003.pgn": {
+      "bytes": 186,
+      "sha256": "69564f8addabdda54cf4e92c5859b58970009597808d05cb19a037ba817b9ded"
+    },
+    "replay/book/questions/g001-v004.pgn": {
+      "bytes": 183,
+      "sha256": "4b7df88e33d7dd8137fd1c9870370a93a196be5bb1424a6d6f2926bf4bee3305"
+    },
+    "replay/book/questions/g002-v001.pgn": {
+      "bytes": 165,
+      "sha256": "54e2edc6487887345e0cc09f82fc790a9a1f60ce14c08c39cf59bf1be0d1b49b"
+    },
+    "replay/book/questions/g002-v002.pgn": {
+      "bytes": 165,
+      "sha256": "8946206799e31284f71c9c1958cc76c6c43857ecbe9d07a47eabe776df73b46f"
+    },
+    "replay/book/questions/g002-v003.pgn": {
+      "bytes": 165,
+      "sha256": "97816f915fb2b1ea9114f73b5f0ad1b6b258c65e446603497d0b07dc0aece82a"
+    },
+    "replay/book/questions/g003-v001.pgn": {
+      "bytes": 155,
+      "sha256": "cac9a40e2f914f10fc07c588f782993d1bb30bd161f13708ab74f0dc469943d1"
+    },
+    "replay/book/questions/g003-v002.pgn": {
+      "bytes": 155,
+      "sha256": "e5238aee63720dd29c369f5732cbb0fd348733b1ffb773cad88d606a42d4d0c3"
+    }
+  },
+  "passed": true
+}

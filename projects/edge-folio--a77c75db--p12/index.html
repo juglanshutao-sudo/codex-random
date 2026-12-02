@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>书口暗画工房 · Edge Folio</title><link rel="stylesheet" href="style.css"><link rel="icon" href="data:,"></head>
+<body><header><div class="mast"><i class="mark" aria-hidden="true"></i><div><span class="brand">EDGE FOLIO</span><span class="brand-sub">书艺实验室</span></div></div><nav><button id="open">打开工程</button><button id="save">保存工程</button></nav></header>
+<main><div class="intro"><div><p class="kicker">FORE-EDGE PAINTING</p><h1>书口暗画工房<span>.</span></h1></div><p>把两幅画藏在同一叠书叶里。<br>转动扇向，检视画面，再制作纸样。</p></div>
+<div class="bench"><section class="viewer"><div class="viewer-head"><h2>书芯预览</h2><span id="summary"></span></div><div class="stage"><canvas id="book" width="1200" height="540" aria-label="书芯的扇开图像预览"></canvas></div>
+<div class="viewer-tools"><fieldset class="directions"><legend>扇向</legend><div class="seg"><button data-side="front" aria-pressed="true">正扇</button><button data-side="back" aria-pressed="false">反扇</button></div></fieldset><label class="fan-label"><span>扇开程度 <output id="fanval"></output></span><input id="fan" type="range" min="0" max="100" value="100"></label></div>
+<div class="viewer-foot"><span id="plateName"></span><span id="visible"></span></div></section>
+<aside><p class="kicker">BINDERY SETTINGS</p><h2>装帧设置</h2><div class="source-bar"><h3>画稿</h3><span>点击替换</span></div>
+<button class="source" id="upload-front"><img id="thumb-front" alt=""><span><small>正面 · A</small><strong id="name-front">海岬灯塔</strong></span><b>↗</b></button>
+<button class="source" id="upload-back"><img id="thumb-back" alt=""><span><small>反面 · B</small><strong id="name-back">月下归帆</strong></span><b>↗</b></button>
+<label class="fit-label">画幅适配<select id="fit"><option value="cover">满幅裁切</option><option value="contain">完整留白</option></select></label><div class="params"><label>书叶数<select id="count"></select></label><label>满扇叶距<select id="pitch"></select></label></div>
+<div class="fault"><label><input id="fault" type="checkbox">模拟相邻叶错装</label><label id="fault-slot" hidden>对调起始叶<select id="slot"></select></label></div>
+<button id="export" class="primary">导出 A4 印件 <span>↓</span></button><button id="verify" class="verify">回读印件校验</button><div aria-live="polite" id="status">印件含裁线、折线及 50 mm 标尺。</div></aside></div>
+<section class="ledger"><div class="ledger-title"><div><p class="kicker">LEAF REGISTER</p><h2>逐叶对照</h2></div><label>查看书芯第 <select id="leaf"></select> 位</label></div>
+<div id="locators" hidden><span>错装位置</span><button id="locate-first"></button><button id="locate-second"></button></div>
+<div class="striprow"><span>正面 A</span><canvas id="bandA" height="24" width="992" aria-label="选中书叶正面条带放大"></canvas></div><div class="striprow"><span>反面 B</span><canvas id="bandB" height="24" width="992" aria-label="选中书叶背面条带放大"></canvas></div>
+<p id="register"></p></section><div class="end"><span>EDGE FOLIO</span><span>双面折叶 · A4 纸样</span></div></main>
+<input hidden type="file" id="imgfile" accept="image/png,image/jpeg,image/webp"><input hidden type="file" id="projfile" accept=".json,application/json"><input hidden type="file" id="printfile" accept=".html,text/html">
+<script type="module" src="app.js"></script></body></html>

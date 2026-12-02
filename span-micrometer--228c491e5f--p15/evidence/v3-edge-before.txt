@@ -1,0 +1,18 @@
+test_closed_radius_edge_with_tiny_first_span (test_diagnostics.Diagnostics.test_closed_radius_edge_with_tiny_first_span) ... FAIL
+test_local_agreement_distinguishes_nonuniform_arc (test_diagnostics.Diagnostics.test_local_agreement_distinguishes_nonuniform_arc) ... ok
+test_repeat_conflict_and_unmatched_positions (test_diagnostics.Diagnostics.test_repeat_conflict_and_unmatched_positions) ... ok
+test_slope_violation_witness_across_nonadjacent_k (test_diagnostics.Diagnostics.test_slope_violation_witness_across_nonadjacent_k) ... ok
+test_thinning_bounds_widen_projection (test_diagnostics.Diagnostics.test_thinning_bounds_widen_projection) ... ok
+
+======================================================================
+FAIL: test_closed_radius_edge_with_tiny_first_span (test_diagnostics.Diagnostics.test_closed_radius_edge_with_tiny_first_span)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/span-micrometer--228c491e5f--p15/tests/test_diagnostics.py", line 16, in test_closed_radius_edge_with_tiny_first_span
+    self.assertEqual(plan(exact)["usable_k_range"], [1, 1])
+AssertionError: None != [1, 1]
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=1)

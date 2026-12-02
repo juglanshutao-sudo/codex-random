@@ -1,0 +1,9 @@
+# Capability comparisons
+
+Consulted the following primary documentation while developing the fixtures and outputs.
+
+| Reference and evidence of need | Capability examined | Version Cairn decision |
+| --- | --- | --- |
+| pip dependency resolution, “How it works” and “Reduce the number of versions pip is trying to use” | pip revisits earlier candidate choices after discovering dependencies and suggests editing constraints. The examples show why the first plausible release can be incompatible. | Try releases in a declared preference order, revisit them on conflict, and ship a cyclic old-release regression alongside an editable repair example. Cairn reads metadata from an already available catalog and does no downloading or installation. [pip documentation](https://pip.pypa.io/en/stable/topics/dependency-resolution/) |
+| Dart pub's solver description, “Conflict Resolution” and worked examples | PubGrub learns incompatibilities and backjumps. Its derivations explain why search fails, a crucial difference from showing only the last dead end. | Find a set of original requests that still fails, then validate a feasible assignment for each one-request deletion. This gives a testable editing boundary. Search uses chronological retry and can revisit equivalent failures. [Pub solver design](https://github.com/dart-lang/pub/blob/master/doc/solver.md) |
+| Cargo Book, Cargo.toml vs Cargo.lock | A manifest permits alternatives. A generated lock records the exact revision for repeatable use, including cases where future updates still satisfy the manifest. | Save exact labels and bind them to the ordered release catalog and original roots via canonical JSON digests. A separate checker reopens the result and traverses the reachable graph. Matching catalog metadata alone does not authenticate package bytes. [Cargo Book](https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html) |

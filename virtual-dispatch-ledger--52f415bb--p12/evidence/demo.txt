@@ -1,0 +1,28 @@
+CPython 3.12.14
+CHANGE    TYPE   BEFORE   →   AFTER
+same      Archived   Indexed → index_v1 [catalog]   →   Indexed → index_v1 [catalog]
+added     Arrival   —   →   object → default [built-in]
+changed   Both   Readable → read_v1 [loader]   →   Readable → read_v2 [new-reader]
+removed   Legacy   object → default [built-in]   →   —
+changed   Parcel   Readable → read_v1 [loader]   →   AMBIGUOUS(Indexed, Readable)
+same      Plain   object → default [built-in]   →   object → default [built-in]
+changed   Scan   Readable → read_v1 [loader]   →   Scan → scan_exact [scan-plugin]
+changed   Signed   Readable → read_v1 [loader]   →   Readable → read_v2 [new-reader]
+Parcel
+[before]
+nominal MRO: Parcel → object
+dispatch: {"status": "selected", "key": "Readable", "impl": "read_v1", "source": "loader"}
+  Readable: Parcel --virtual events[2] (format-plugin)--> Readable
+    #1 read_v1 [loader]
+  object: Parcel --base types[2] (declaration)--> object
+    #0 default [built-in]
+[after]
+nominal MRO: Parcel → object
+dispatch: {"status": "ambiguous", "keys": ["Indexed", "Readable"]}
+  Indexed: Parcel --virtual events[5] (new-catalog)--> Indexed
+    #2 index_v1 [catalog]
+  Readable: Parcel --virtual events[2] (format-plugin)--> Readable
+    #1 read_v1 [loader]
+    #8 read_v2 [new-reader]
+  object: Parcel --base types[2] (declaration)--> object
+    #0 default [built-in]

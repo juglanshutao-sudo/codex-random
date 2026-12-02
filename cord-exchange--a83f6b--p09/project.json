@@ -11,15 +11,26 @@
   "path": "cord-exchange--a83f6b--p09",
   "owner": "/root/p09",
   "exploratory": false,
-  "status": "V3 待独立复验",
-  "acceptance": "pending",
+  "status": "研发与独立复验通过",
+  "acceptance": "passed",
   "registration_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
   "claim_event": "94a48bd7-0f3a-451e-bcdf-5736c6eb432b",
   "versions": {
-    "v1": "0e9c9185770da926739afe6429f7537b39600617"
+    "v1": "0e9c9185770da926739afe6429f7537b39600617",
+    "final": "054289f858d4b6bf41ec82877cdad407a9b5d98a"
   },
   "version": "054289f858d4b6bf41ec82877cdad407a9b5d98a",
   "demo": "evidence/dispatch-comparison.png",
   "source": "README.md",
-  "run": "打开 index.html"
+  "run": "打开 index.html",
+  "review": "docs/reviews/README.md",
+  "reviews": [
+    {
+      "reviewer": "/root/visual",
+      "role": "visual",
+      "revision": "054289f858d4b6bf41ec82877cdad407a9b5d98a",
+      "verdict": "pass",
+      "report": "docs/reviews/P09-visual-final.md"
+    }
+  ]
 }

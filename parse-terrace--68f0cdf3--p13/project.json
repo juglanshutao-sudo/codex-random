@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261201-68f0cdf3",
+  "slot": "P13",
+  "project_id": "20261201-68f0cdf3-P13",
+  "project_path": "parse-terrace--68f0cdf3--p13",
+  "title": "句法层台",
+  "category": "G",
+  "owner": "/root/p13",
+  "purpose": "语言工具作者解释 CFG 的语法歧义",
+  "core_mechanism": "CYK 动态规划在共享森林中精确计数，按序号提取不同树",
+  "inputs_outputs": "声明文法与输入 → 图表、派生数与见证树",
+  "exploratory": false,
+  "version": "V1",
+  "status": "独立评审中",
+  "release_ready": false,
+  "verified_commit": null,
+  "code_commits": {
+    "V1": "19dc071196484f1929b61788ee7d6bfa67380b84"
+  },
+  "demo": "examples/attachment.json",
+  "run": "参见 README.md 的双树对照命令",
+  "review": "REVIEW.md"
+}

@@ -48,15 +48,18 @@ class Grid:
             if weight is not None and (type(weight) is not int or weight < 1):
                 raise ValueError('weight must be a positive integer or null')
             seen.add(edge)
+        changed_edges = set()
         for a, b, weight in updates:
             if self.adj[a].get(b) == weight:
                 continue
+            changed_edges.add((min(a, b), max(a, b)))
             touched.update((a, b))
             if weight is None:
                 del self.adj[a][b]
                 del self.adj[b][a]
             else:
                 self.adj[a][b] = self.adj[b][a] = weight
+        self.changed_edges = changed_edges
         return sorted(touched)
 
 

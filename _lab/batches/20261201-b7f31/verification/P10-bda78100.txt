@@ -1,0 +1,10 @@
+P10 source commit fd8e55a22a6533790159f4610dc84ce26b4edc0a tree bda781009ab362fdca3c74266610157425f1fe6a
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14
+$ node tests/core.cjs
+128 seeds × 3 motifs × 2 endings; 362 distinct keep readings; 36 station edges; 9 planted memories. Checked Unicode bookmarks, all echo placements, endings, and invalid inputs.
+
+exit 0
+$ python3 tests/cli.py
+CLI bookmark and direct input reproduced identical JSON; invalid flags exited 2.
+
+exit 0

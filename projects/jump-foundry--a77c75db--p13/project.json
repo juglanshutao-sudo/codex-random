@@ -13,12 +13,44 @@
   "schema_version": "1.0",
   "name": "跳距铸字机",
   "coordination_commit": "13ce8dd7f113e12b36bb5dc7ae630baf314104aa",
-  "status": "已登记",
-  "version": null,
+  "status": "已完成",
+  "version": "V3",
   "exploration": false,
-  "demand_evidence": [],
-  "references": [],
-  "reviews": [],
-  "evidence": [],
-  "source_commit": null
+  "demand_evidence": [
+    {
+      "url": "https://stackoverflow.com/questions/29631264/x64-calculating-forward-jumps",
+      "use": "编译器实现者询问标签地址与跳转指令自身长度尚未确定时如何计算前向位移。逐轮解释与字节码可用于重放这个决策。",
+      "checked": "2026-12-01 UTC"
+    }
+  ],
+  "references": [
+    "https://sourceware.org/binutils/docs/as/i386_002dJumps.html",
+    "https://github.com/munificent/craftinginterpreters/blob/master/book/jumping-back-and-forth.md",
+    "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-6.html#jvms-6.5.goto"
+  ],
+  "reviews": [
+    {
+      "role": "独立功能与交付审查",
+      "reviewer": "/root/systems_review",
+      "report": "reviews/functional.md",
+      "commits": [
+        "c3973ec50962205b376071b85d203577923f3ab5",
+        "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9"
+      ]
+    }
+  ],
+  "evidence": [
+    "evidence/cascade.txt",
+    "evidence/cases.csv",
+    "evidence/experiment.txt",
+    "evidence/gnu.txt"
+  ],
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9",
+  "verified_tree": "b28092ea1e6b0a16e30acb4a1c4479e7bfb61962",
+  "counts_toward_demand_quota": true,
+  "review": "reviews/README.md",
+  "demo": "evidence/cascade.txt",
+  "run": "python3 foundry.py explain examples/cascade.jf",
+  "verified_result": "汇编器逐轮加宽越界跳转，产出可重开的字节码。256 个程序共比较 10,240 种布局，两种编码分别核对了 2,699 个执行步骤。",
+  "limitations": "教学指令集使用 i8/i16 相对位移与 65,536 字节镜像上限。GNU 对照限直跳，镜像总长超限的提示仅给上限。"
 }

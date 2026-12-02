@@ -1,0 +1,21 @@
+test_rank (unittest.loader._FailedTest.test_rank) ... ERROR
+
+======================================================================
+ERROR: test_rank (unittest.loader._FailedTest.test_rank)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_rank
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/lab-68f0cdf3/rank-cancellation--68f0cdf3--p03/test_rank.py", line 3, in <module>
+    from rank import analyze, verify, validate_matrix
+ModuleNotFoundError: No module named 'rank'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

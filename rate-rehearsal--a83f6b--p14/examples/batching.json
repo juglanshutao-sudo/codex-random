@@ -1,0 +1,7 @@
+{
+  "actors": ["Capture", "Block", "Meter"],
+  "channels": [
+    {"name": "samples", "src": "Capture", "dst": "Block", "prod": 2, "cons": 3},
+    {"name": "blocks", "src": "Block", "dst": "Meter", "prod": 2, "cons": 1}
+  ]
+}

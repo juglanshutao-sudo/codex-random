@@ -1,0 +1,104 @@
+{
+  "format": "rds-typesetter/edition-2",
+  "capture_sha256": "706c624b76235d1588bcf03c24a00ec4b34db659a1198829d78602887452091d",
+  "messages": [
+    {
+      "id": "A501.3",
+      "pi": "A501",
+      "group": "2A",
+      "flag": 1,
+      "start_line": 10,
+      "start_reason": "editorial",
+      "last_line": 11,
+      "closed_by_line": 13,
+      "close_reason": "width",
+      "group_count": 2,
+      "status": "ready",
+      "boundary": "CR",
+      "text": "OVEN",
+      "preview": "OVEN",
+      "missing_addresses": [],
+      "conflict_offsets": [],
+      "unsupported_offsets": [],
+      "cells": [
+        {
+          "offset": 0,
+          "address": 0,
+          "wire": "C.hi",
+          "display": "O",
+          "choices": [
+            {
+              "hex": "4F",
+              "lines": [
+                10
+              ]
+            }
+          ]
+        },
+        {
+          "offset": 1,
+          "address": 0,
+          "wire": "C.lo",
+          "display": "V",
+          "choices": [
+            {
+              "hex": "56",
+              "lines": [
+                10
+              ]
+            }
+          ]
+        },
+        {
+          "offset": 2,
+          "address": 0,
+          "wire": "D.hi",
+          "display": "E",
+          "choices": [
+            {
+              "hex": "45",
+              "lines": [
+                10
+              ]
+            }
+          ]
+        },
+        {
+          "offset": 3,
+          "address": 0,
+          "wire": "D.lo",
+          "display": "N",
+          "choices": [
+            {
+              "hex": "4E",
+              "lines": [
+                10
+              ]
+            }
+          ]
+        },
+        {
+          "offset": 4,
+          "address": 1,
+          "wire": "C.hi",
+          "display": "CR",
+          "choices": [
+            {
+              "hex": "0D",
+              "lines": [
+                11
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "splits": [
+    {
+      "pi": "A501",
+      "line": 10,
+      "reason": "Exercise: begin the second spelling at its first observation"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+<testsuite name="Settlement">
+  <testcase classname="Batch" name="recovered"><flakyFailure message="lease expired"/><flakyError type="TimeoutException"/></testcase>
+  <testcase classname="Batch" name="exhausted"><error message="queue closed"/><rerunFailure message="missing batch"/></testcase>
+  <testcase classname="Batch" name="duplicate"/>
+  <testcase classname="Batch" name="duplicate"><failure message="conflicting shard"/></testcase>
+</testsuite>

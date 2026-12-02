@@ -22,12 +22,12 @@ CASES = {
     "P08": ["grade_parcel.py pack examples/shots.csv examples/night-train.ccc @/parcel", "grade_parcel.py verify @/parcel --sources examples/shots.csv examples/night-train.ccc"],
     "P09": ["node tests/engine.cjs", "node tests/contention.cjs", "node tests/dispatch.cjs"],
     "P10": ["node tests/referee.cjs", "node tests/match.cjs", "node tests/tactics.cjs"],
-    "P11": ["folio.py render examples/tide @/proof", "verify.py examples/tide @/proof"],
-    "P12": ["cadence.py render bobbin --out @/bobbin"],
-    "P13": ["court.py solve examples/chain.cnf -o @/certificate.json", "court.py verify examples/chain.cnf @/certificate.json"],
-    "P14": ["rate.py analyze examples/framer.json -o @/fifo.json", "rate.py verify examples/framer.json @/fifo.json"],
-    "P15": ["cadence.py fit examples/calibration.csv @/fit.json --bands 4", "cadence.py infer @/fit.json examples/holdout.csv @/review.csv"],
-    "P16": ["foundry.py examples/tide-gate.json @/sculpture"],
+    "P11": ["folio.py render examples/tide @/proof", "verify.py examples/tide @/proof", "folio.py calibrate examples/tide examples/simulated-patches.csv @/calibrated --kind simulated --source batch-replay", "folio.py render @/calibrated @/calibrated-proof", "verify.py @/calibrated @/calibrated-proof"],
+    "P12": ["cadence.py render bobbin --out @/bobbin", "verify.py @/bobbin --receipt evidence/receipts/bobbin.json", "practice.py @/bobbin --out @/study"],
+    "P13": ["court.py solve examples/chain.cnf -o @/certificate.json", "court.py verify examples/chain.cnf @/certificate.json", "court.py alternatives examples/rehearsal.cnf -o @/alternatives"],
+    "P14": ["rate.py analyze examples/framer.json -o @/fifo.json", "rate.py verify examples/framer.json @/fifo.json", "rate.py optimize examples/batching.json -o @/optimized.json", "rate.py verify examples/batching.json @/optimized.json"],
+    "P15": ["cadence.py fit examples/calibration.csv @/fit.json --bands 4", "cadence.py infer @/fit.json examples/holdout.csv @/review.csv", "cadence.py shifts examples/labeled.json evidence/v3/overlap-8180.csv @/shifts.csv"],
+    "P16": ["foundry.py examples/tide-gate.json @/sculpture", "foundry.py examples/tide-gate-conflict.json @/supported --support top 3 3 0"],
 }
 
 

@@ -22,6 +22,16 @@ with sync_playwright() as p:
         page.evaluate('document.fonts.ready')
         page.wait_for_selector('canvas')
         old=page.locator('#position').inner_text()
+        if args.prefix=='v3':
+            page.locator('summary').click()
+            page.locator('[data-seek]').nth(6).click()
+            assert '第 7 区' in page.locator('#position').inner_text()
+            page.locator('summary').click()
+            page.locator('#progress').focus()
+            page.keyboard.press('End')
+            with page.expect_download() as download:
+                page.locator('a[href="pattern.dst"]').click()
+            assert Path(download.value.path()).read_bytes()==(root/'examples/shorebird-job/pattern.dst').read_bytes()
         page.locator('#prev').click()
         assert old!=page.locator('#position').inner_text()
         page.locator('#jumps').check()
@@ -31,6 +41,10 @@ with sync_playwright() as p:
         assert page.locator('#prev').is_disabled()
         page.keyboard.press('End')
         assert page.locator('#next').is_disabled()
+        if args.prefix!='v1':
+            page.locator('header').click()
+            page.evaluate('scrollTo(0,0)')
+            page.screenshot(path=str(root/f'evidence/{args.prefix}-{device}-paths.png'),full_page=True)
         page.locator('#jumps').uncheck()
         page.locator('#repeats').uncheck()
         page.locator('header').click()

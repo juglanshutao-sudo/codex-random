@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<smil>
+  <head>
+    <meta name="dc:title" content="The Sounding Line" />
+  </head>
+  <body>
+    <seq id="reading-order">
+      <seq id="ch-0001" title="The sounding line">
+        <audio id="clip-000001" src="media/reel-0001.wav" clip-begin="npt=0.000000000s" clip-end="npt=1.846000000s" />
+      </seq>
+      <seq id="ch-0002" title="A second voice">
+        <audio id="clip-000002" src="media/reel-0001.wav" clip-begin="npt=1.846000000s" clip-end="npt=3.312437500s" />
+        <audio id="clip-000003" src="media/reel-0002.wav" clip-begin="npt=0.000000000s" clip-end="npt=2.932875000s" />
+        <audio id="clip-000004" src="media/reel-0003.wav" clip-begin="npt=0.000000000s" clip-end="npt=1.466437500s" />
+      </seq>
+      <seq id="ch-0003" title="At the rim">
+        <audio id="clip-000005" src="media/reel-0004.wav" clip-begin="npt=0.000000000s" clip-end="npt=2.421375000s" />
+      </seq>
+    </seq>
+  </body>
+</smil>

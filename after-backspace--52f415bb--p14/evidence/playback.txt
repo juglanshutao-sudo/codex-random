@@ -1,0 +1,35 @@
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "opus",
+            "sample_rate": "48000",
+            "channels": 2,
+            "duration": "96.006500"
+        }
+    ]
+}
+[Parsed_ebur128_0 @ 0x7f7e08002500] t: 95.999979  TARGET:-23 LUFS    M:-155.8 S: -33.6     I: -27.7 LUFS       LRA:   7.1 LU  FTPK: -897.1 -897.1 dBFS  TPK:  -2.4  -1.6 dBFS
+[Parsed_ebur128_0 @ 0x7f7e08002500] Summary:
+
+  Integrated loudness:
+    I:         -27.7 LUFS
+    Threshold: -38.4 LUFS
+
+  Loudness range:
+    LRA:         7.1 LU
+    Threshold: -48.6 LUFS
+    LRA low:   -32.5 LUFS
+    LRA high:  -25.4 LUFS
+
+  True peak:
+    Peak:       -1.6 dBFS
+[out#0/null @ 0x55a956db8240] video:0KiB audio:18000KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:01:36.00 bitrate=N/A speed= 202x    
+535d715dc0f68dc62dfb1d14f4775d2b12cb0c12ba415ce3b949f7d28249f40d  listening/after-backspace.opus
+Playback: SDL_AUDIODRIVER=dummy ffplay -nodisp -autoexit -hide_banner -loglevel error -ss 91 -t 5 listening/after-backspace.opus : exit 0; virtual sink. No acoustic listening device.

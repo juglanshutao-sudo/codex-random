@@ -1,0 +1,39 @@
+{
+  "N": 36,
+  "good_at_most": 1,
+  "bad_at_least": 6,
+  "alpha": "1/20",
+  "beta": "1/10",
+  "search_n": [
+    1,
+    36
+  ],
+  "plans": {
+    "exact": {
+      "n": 18,
+      "feasible_cutoffs": [
+        1,
+        1
+      ],
+      "chosen_cutoff": 1,
+      "predicted_producer_risk": {
+        "fraction": "0",
+        "decimal": 0.0
+      },
+      "predicted_consumer_risk": {
+        "fraction": "11/124",
+        "decimal": 0.08870967741935484
+      },
+      "actual_producer_risk": {
+        "fraction": "0",
+        "decimal": 0.0
+      },
+      "actual_consumer_risk": {
+        "fraction": "11/124",
+        "decimal": 0.08870967741935484
+      },
+      "actual_meets_both": true
+    },
+    "binomial": null
+  }
+}

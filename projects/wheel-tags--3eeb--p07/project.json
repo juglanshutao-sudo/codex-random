@@ -13,9 +13,19 @@
   "validation": "packaging标准和真实文件名",
   "name": "轮包择验",
   "description": "发布维护者检查离线Python轮包能否覆盖目标解释器",
-  "status": "独立评审中",
-  "version": "728d57c",
+  "status": "研发验收通过",
+  "version": "2c92cba",
   "exploratory": false,
-  "demand_evidence": [],
-  "reviewers": []
+  "demand_evidence": [
+    "https://pip.pypa.io/en/stable/user_guide/#installing-from-local-packages"
+  ],
+  "reviewers": [
+    "p08"
+  ],
+  "run": "python wheel_tags.py capture local",
+  "demo": "evidence/final-report.json",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/p08.md"
+  ]
 }

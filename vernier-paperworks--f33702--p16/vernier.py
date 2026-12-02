@@ -5,11 +5,11 @@ import csv
 from fractions import Fraction as F
 import io
 import json
-import os
 from pathlib import Path
 import re
 import sys
 import tempfile
+from calibration import measured_interval
 from model import Kit, forward, inverse
 from paper import display, specimen
 
@@ -25,6 +25,16 @@ def amount(raw):
         raise ValueError("a fraction denominator must be nonzero") from exc
 
 
+def saved_amount(raw):
+    # Sessions store canonical fractions. A legal 12-place input can turn into a
+    # 24-digit numerator over 10^12, which is longer than the CLI fraction grammar.
+    if isinstance(raw,str) and re.fullmatch(r"-?\d{1,24}/[1-9]\d{0,12}",raw):
+        value = F(raw)
+        if abs(value) < 10**12 and 10**12 % value.denominator == 0:
+            return value
+    return amount(raw)
+
+
 def session(kit, x, tol):
     forward(kit, x, tol)
     return dict(format=FORMAT, direction=kit.direction, pitch_mm=str(kit.pitch),
@@ -37,8 +47,8 @@ def reopen(path):
     fields = {"format","direction","pitch_mm","divisions","travel_steps","displacement_mm","tolerance_mm"}
     if not isinstance(data, dict) or set(data) != fields or data["format"] != FORMAT:
         raise ValueError("expected a vernier-paperworks/1 session with its seven declared fields")
-    k = Kit(data["direction"], amount(data["pitch_mm"]), data["divisions"], data["travel_steps"])
-    x, tol = amount(data["displacement_mm"]), amount(data["tolerance_mm"])
+    k = Kit(data["direction"], saved_amount(data["pitch_mm"]), data["divisions"], data["travel_steps"])
+    x, tol = saved_amount(data["displacement_mm"]), saved_amount(data["tolerance_mm"])
     forward(k, x, tol)
     return k, x, tol
 
@@ -99,11 +109,16 @@ def main():
     solve = cmds.add_parser("solve",help="invert observed slider marks, optionally paired to a main mark")
     solve.add_argument("--mark",action="append",required=True,help="J or J:M (repeat for simultaneous observations)")
     solve.add_argument("--window",nargs=2,metavar=("LOW","HIGH"),help="closed coarse displacement range, mm")
+    cal = cmds.add_parser("calibrate", help="infer physical displacement using measured 50 mm gauge lengths")
+    cal.add_argument("--main-gauge", required=True, help="measured horizontal gauge on the fixed strip sheet, mm")
+    cal.add_argument("--slider-gauge", help="gauge on a separately printed slider sheet; omit for a common sheet scale")
+    cal.add_argument("--gauge-error", default="0", help="symmetric bound on each supplied gauge measurement, mm")
+    cal.add_argument("--mark", action="append", required=True, help="numbered J:M coincidence; repeat for simultaneous observations")
     export = cmds.add_parser("export",help="generate cut sheet, assembled view, ledger and exact saved session")
     export.add_argument("--out",type=Path,required=True)
-    for cmd in (qread,solve,export):
+    for cmd in (qread,solve,cal,export):
         cmd.add_argument("file",type=Path,help="saved session JSON")
-    for cmd in (new,qread,solve,export):
+    for cmd in (new,qread,solve,cal,export):
         cmd.add_argument("--tolerance",help="largest accepted absolute line gap, mm")
     for cmd in (new,qread,export):
         cmd.add_argument("--at",help="displacement of slider zero, mm")
@@ -129,6 +144,11 @@ def main():
             window = tuple(amount(w) for w in args.window) if args.window else None
             result = inverse(k,[observed(mark) for mark in args.mark],t,window)
             print(encode(result).decode(),end="")
+        elif args.cmd == "calibrate":
+            moving = amount(args.slider_gauge) if args.slider_gauge is not None else None
+            result = measured_interval(k, [observed(mark) for mark in args.mark], t,
+                                       amount(args.main_gauge), moving, amount(args.gauge_error))
+            print(encode(result).decode(), end="")
         elif args.cmd == "export":
             build(k,x,t,args.out)
         else:

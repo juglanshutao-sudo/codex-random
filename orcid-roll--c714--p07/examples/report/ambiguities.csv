@@ -1,0 +1,6 @@
+comparison,reason,entity_count,entity,name,orcid_status,doi,position,source_index,item
+aya lin,different_valid_ids,3,orcid:9999-0000-0000-0019,Aya Lin,valid,10.0000/control-one,1,2,1
+aya lin,different_valid_ids,3,orcid:9999-0000-0000-0027,Aya Lin,valid,10.0000/control-two,2,2,2
+aya lin,different_valid_ids,3,slot:10.0000/control-three#1,Aya Lin,missing,10.0000/control-three,1,2,3
+sam vale,unlinked_signatures,2,slot:10.0000/control-one#2,Sam Vale,missing,10.0000/control-one,2,2,1
+sam vale,unlinked_signatures,2,slot:10.0000/control-two#3,Sam Vale,bad_checksum,10.0000/control-two,3,2,2

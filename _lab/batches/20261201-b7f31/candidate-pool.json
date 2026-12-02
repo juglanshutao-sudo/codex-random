@@ -1,0 +1,401 @@
+{
+  "scope": "16个主候选和6个真正备选；所有验证均为提案验收条件，未以实现或实测代替。",
+  "sources": {
+    "audacity": {
+      "title": "Audacity Manual · Importing and Exporting Labels",
+      "url": "https://manual.audacityteam.org/man/importing_and_exporting_labels.html",
+      "evidence": "手册给出点、区间、频率扩展标签的实际格式，列举将采访起止时间转给另一名使用者的流程。剪辑后换表是由该交接步骤推导的需求，频率和付费意愿未测。"
+    },
+    "qgis": {
+      "title": "QGIS Training Manual · Calculating the Forest Parameters",
+      "url": "https://docs.qgis.org/3.44/en/docs/training_manual/forestry/parameters_calculation.html",
+      "evidence": "林业调查教程具体示范外业纸表、电子表格、样点CSV和QGIS图层的交接。"
+    },
+    "qgisformat": {
+      "title": "QGIS User Guide · Opening Data",
+      "url": "https://docs.qgis.org/3.44/en/docs/user_manual/managing_data_source/opening_data.html",
+      "evidence": "文档列出文本分隔符、小数逗号、X/Y列、DMS和几何类型需要配置。提前发现歧义是项目推断。"
+    },
+    "bagit": {
+      "title": "RFC 8493 · The BagIt File Packaging Format",
+      "url": "https://www.rfc-editor.org/info/rfc8493/",
+      "evidence": "保存和传输用数据包用清单比对文件及摘要，完整性与校验有效性是分别定义的，包含文件名规范化等跨系统差异。"
+    },
+    "bagitloc": {
+      "title": "美国国会图书馆 · bagit-python",
+      "url": "https://github.com/LibraryOfCongress/bagit-python",
+      "evidence": "已有机构维护的实现提供建包和验证流程，可用作独立核对依据。跨批次逐文件交接报告是拟议用途。"
+    },
+    "print": {
+      "title": "Adobe Acrobat Help · Print booklets",
+      "url": "https://helpx.adobe.com/acrobat/desktop/print-documents/booklets-posters-banners/print-booklets.html",
+      "evidence": "官方帮助实际提供手工正反面分批打印、纸张范围与装订方向选项。纸样校准并将设置传给合作者是拟议用途。"
+    }
+  },
+  "candidates": [
+    {
+      "id": "G1",
+      "kind": "游戏",
+      "title": "失物招领处的假硬币",
+      "experience": "玩家以等臂天平调查一盘来历不明的代币，按预算找出哪枚异常以及偏重或偏轻。",
+      "mechanism": "每个猜想同时含身份与重量方向，一次称量把候选状态分成三组。可以追问仍未排除的两个世界。",
+      "challenges": [
+        "称量两盘数量和物件唯一性约束",
+        "从对称摆法中挑能平衡最坏分支的提示。"
+      ],
+      "uncertainty": "玩家是否能理解天平与证词之间的因果。",
+      "verification": "小规模穷举每种真相验证反馈；固定一个成功局、一个存在两解的失败局。",
+      "resources": "itertools、bit_count、JSON；6至12枚代币，提示限定候选称量。",
+      "value": "教学时能说明一个反例如何驳倒过早的结论。",
+      "sources": []
+    },
+    {
+      "id": "G2",
+      "kind": "游戏",
+      "title": "折影放映厅",
+      "experience": "在终端平移或旋转两张有孔遮片，对照三束角度不同的灯，把舞台调出指定布景。",
+      "mechanism": "透明格的位掩码按灯角产生不同整数位移后相交，每束灯显示目标差异。",
+      "challenges": [
+        "必须定义超出画框的投影与角落遮挡",
+        "需剔除对称等价解并标注唯一性。"
+      ],
+      "uncertainty": "约束可能使舞台解题接近盲试。",
+      "verification": "4×4小盘全枚举比对独立逐格投影；验收一组可解、一组多解、一组矛盾投影。",
+      "resources": "整数行位图、集合、原创格点图，无素材。",
+      "value": "同一物件如何解释三幅影像一眼可见。",
+      "sources": []
+    },
+    {
+      "id": "G3",
+      "kind": "游戏",
+      "title": "翻译一门没人说过的话",
+      "experience": "玩家用有限机会指给外星档案员看图、听它用虚构词语描述，最后独立解读从未见过的句子。",
+      "mechanism": "生成封闭的属性和句法规则，玩家选择区分语序、数量与颜色的最小对照图，固定语义签名去除同义语法。",
+      "challenges": [
+        "区分真正的语义歧义与规则改名",
+        "生成不泄漏答案却能拆分假设的检验例。"
+      ],
+      "uncertainty": "推理成本会否被陌生词汇记忆淹没。",
+      "verification": "所有秘密语法接受各自生成的例句；保留检验图从未出现在提问阶段；穷举保留歧义的反例。",
+      "resources": "dataclasses、itertools，约12种规则组合，中文题面。",
+      "value": "让玩家亲自构造可区分语法的最小对。",
+      "sources": []
+    },
+    {
+      "id": "G4",
+      "kind": "游戏",
+      "title": "博物馆夜间挂展",
+      "experience": "在封馆前为观众排好藏品。每位观众有一条相邻观看的偏好，移动展台的预算有限。",
+      "mechanism": "在一维展台插入交换，单次换位会改变相邻配对收益；撤销、变更移动预算、回看失分原因。",
+      "challenges": [
+        "特定展品不能并置需要可解释失败",
+        "最优分数与最短动作需要分别核准。"
+      ],
+      "uncertainty": "是否出现同一贪心摆法适用所有关卡。",
+      "verification": "用6件展品枚举排列和预算内可达状态，生成故意让局部贪心失分的关卡。",
+      "resources": "collections.deque、itertools，图像使用Unicode图签。",
+      "value": "以可玩日常场景讲清局部决策的代价。",
+      "sources": []
+    },
+    {
+      "id": "U1",
+      "kind": "实用软件",
+      "title": "口述史剪辑换表",
+      "experience": "剪辑师输入旧采访标签和按播放顺序列出的保留片段，输出新时间轴标签与可追溯的删改说明。",
+      "mechanism": "源区间与剪辑片段求交，再依目标累计时长平移；保留重复使用、多段交叠和点标记的明确规则。",
+      "challenges": [
+        "切点上的点标记归属",
+        "跨剪接和被重复使用的标签需要一对多且保持来源。"
+      ],
+      "uncertainty": "交换标签时编辑者是否愿意维护简易剪辑清单。",
+      "verification": "30/60秒调序、删中段、复用四个手算夹具；生成结果重新读入，每行回溯到源标签与剪辑片段。",
+      "resources": "decimal、csv、argparse；UTF-8标签、编辑清单和小型示例。",
+      "value": "可将整段采访的标注复用于精剪，不用逐条手工重算时间。",
+      "sources": [
+        "audacity"
+      ]
+    },
+    {
+      "id": "U2",
+      "kind": "实用软件",
+      "title": "林班样点交接",
+      "experience": "调查员把计划点表与野外采样表交给CLI，得到可加载的地理点文件以及按原行标出的复核表。",
+      "mechanism": "以样点号连接，显式设置经纬度与分隔符；按范围、重复号、缺采点和用户给定调查边界分类。",
+      "challenges": [
+        "小数逗号和字段分隔符可能相同",
+        "经纬均合法的互换仅能在已声明边界下提示。"
+      ],
+      "uncertainty": "不同调查表的标识规则是否能用一份列映射表达。",
+      "verification": "合成缺测、重复、歧义、零值、双边合法等夹具；以QGIS操作文档核对导出字段，再读回GeoJSON。",
+      "resources": "csv、decimal、json；支持WGS84十进制度与一份计划表。",
+      "value": "外业返工前指出哪些样点待核对，并保留原文。",
+      "sources": [
+        "qgis",
+        "qgisformat"
+      ]
+    },
+    {
+      "id": "U3",
+      "kind": "实用软件",
+      "title": "馆藏移交的第二张签收单",
+      "experience": "接收员给出两个已收齐的 BagIt 目录，对比本次与上次交接，导出清点签收表。",
+      "mechanism": "流式计算摘要，先核对清单再区分新增、遗失、内容变更及同摘要的重命名候选。",
+      "challenges": [
+        "同内容多副本无法唯一配对",
+        "清单路径和不同Unicode正规形必须保留原样。"
+      ],
+      "uncertainty": "大馆是否已有完全相同的比对报告。",
+      "verification": "RFC基本示例扩成三次交接，逐一植入新增/改字节/漏交/同名副本；为每种变更生成路径证据。",
+      "resources": "hashlib、pathlib、csv；首版支持完整的本地SHA-256包。",
+      "value": "有时间顺序的签收差异比单次校验通过更适合移交沟通。",
+      "sources": [
+        "bagit",
+        "bagitloc"
+      ]
+    },
+    {
+      "id": "U4",
+      "kind": "实用软件",
+      "title": "一张纸校准小册子",
+      "experience": "手动双面打印的小刊作者勾出校准纸上页码朝向，得到书帖正反页序、补白和进纸说明。",
+      "mechanism": "枚举纸的翻边、堆叠顺序与左右装订，将物理折页变换映射到输入页号。",
+      "challenges": [
+        "一张纸仅能确定朝向，出纸叠序需用两个编号纸张观测",
+        "最后一个书帖遇奇数页的补白。"
+      ],
+      "uncertainty": "实际打印机驱动对重送纸的操作差异。",
+      "verification": "四种进纸方向和两种叠序做模型回放；1至65页折叠后阅读顺序应恰为输入页；物理打印留作外场验收。",
+      "resources": "生成SVG标记纸和逐张CSV；两张纸校准，终端无需打印机。",
+      "value": "减少一次装订试印中的翻页与上下颠倒，能把约定交给同伴重复使用。",
+      "sources": [
+        "print"
+      ]
+    },
+    {
+      "id": "R1",
+      "kind": "可证伪研究",
+      "title": "失踪的色阶",
+      "experience": "观察同一幅斜坡和细线图在一位色打印时的变化，切换Bayer有序抖动与蛇形误差扩散。",
+      "mechanism": "在已知带宽和角度的合成图上计算低通后灰度误差、细线断裂数与方向性。",
+      "challenges": [
+        "线方向与有序矩阵相位需要分层",
+        "边缘填充会改变统计量。"
+      ],
+      "uncertainty": "蛇形误差扩散是否在各类输入中均降低灰度误差。",
+      "verification": "预注册30个斜坡/线图种子，在≥75%斜坡上低通RMSE降低≥10%才支持假设，同时报告细线断裂恶化反例。",
+      "resources": "array、statistics，128×128像素；PGM原图和CSV逐图指标。",
+      "value": "用可重查的样本连接视觉选择与打印误差。",
+      "sources": []
+    },
+    {
+      "id": "R2",
+      "kind": "可证伪研究",
+      "title": "抽签箱会遗忘吗",
+      "experience": "运行一条会突然更换热门标签的样本流，比较均匀蓄水池和指数衰减抽样估计最近标签比例的表现。",
+      "mechanism": "两个等容量的在线样本与精确滑窗频率对照，并按突变前后分别测总变差。",
+      "challenges": [
+        "惰性衰减抽样的数值稳定",
+        "窗口长度与衰减半衰期须在训练种子确定。"
+      ],
+      "uncertainty": "追得更快是否会在稳定期付出过多方差。",
+      "verification": "保留50条种子流；若切换后100步中位总变差下降至少20%且稳定期恶化≤0.03，才支持假设。",
+      "resources": "random、heapq、statistics，容量64，三类合成流及留出种子。",
+      "value": "判断短期趋势采样在哪些变化速度下值得使用。",
+      "sources": []
+    },
+    {
+      "id": "R3",
+      "kind": "可证伪研究",
+      "title": "烤窑的空位",
+      "experience": "把给定尺寸的一批陶坯码入多个离散窑板，比较大件优先与允许一次回退的排法。",
+      "mechanism": "枚举旋转朝向，维护占用位图，并在小规格上计算穷举最优装载板数。",
+      "challenges": [
+        "旋转对称的去重",
+        "不规则件会让搜索分支爆炸。"
+      ],
+      "uncertainty": "一次回退能否稳定省板且计算量可接受。",
+      "verification": "在3×4小规格与穷举对拍，再对50个留出批次测试；中位板数至少少1且P95求解耗时≤基线10倍才支持。",
+      "resources": "int位图、functools、time；每板8×8，10至15件。",
+      "value": "把启发式装载改进转成能被反例推翻的成本收益判断。",
+      "sources": []
+    },
+    {
+      "id": "R4",
+      "kind": "可证伪研究",
+      "title": "缺笔字的传话游戏",
+      "experience": "用户控制黑白字形被擦去的笔画比例，观察最近邻逐像素匹配和距离变换匹配的猜字差异。",
+      "mechanism": "仅用原创像素符号，按删除、平移和独立噪声分层，比较两类距离在同一盲测集的识别率。",
+      "challenges": [
+        "双向距离避免把一小段笔画匹配到任何大字形",
+        "同源模板泄漏会夸大泛化。"
+      ],
+      "uncertainty": "对整段擦除的收益能否抵消外添噪点时的误报。",
+      "verification": "预先固定20个符号，独立字族变体为留出集；整段擦除时准确率提升≥10个百分点且独立噪声下降≤5个百分点才支持。",
+      "resources": "deque做多源距离变换、random、statistics；16×16点阵。",
+      "value": "知道何时值得给低分辨视觉系统加上形状距离。",
+      "sources": []
+    },
+    {
+      "id": "A1",
+      "kind": "离线艺术",
+      "title": "纸上放映机",
+      "experience": "创作者用圆弧、叶片和点组成一段循环，导出可剪的动画圆盘、静态分镜和按角速度采样的预览。",
+      "mechanism": "几何轨迹按帧离散化，再按角度逆旋转到圆盘；以狭缝采样重建运动。",
+      "challenges": [
+        "相位跨零的连续性",
+        "狭缝采样与图案周期叠加会产生倒转。"
+      ],
+      "uncertainty": "实体纸盘对缝宽、光线和镜面的容差。",
+      "verification": "对匀速转轮验证采样相位与方向；SVG逐帧还原到预览并核对首尾连贯。",
+      "resources": "math、xml.etree；自制几何输入，A4矢量图。",
+      "value": "让作者有一份可打印的活动图像作品，并能解释倒转错觉。",
+      "sources": []
+    },
+    {
+      "id": "A2",
+      "kind": "离线艺术",
+      "title": "错版套色试印室",
+      "experience": "插画作者把原创几何图案拆成三块印版，调墨量、错位与网点，在静态图册中并排看结果。",
+      "mechanism": "用覆盖率的乘法近似叠印，独立平移版面并将网点角映射到各版。",
+      "challenges": [
+        "线性光照与编码亮度分清",
+        "网格对采样分辨率的混叠。"
+      ],
+      "uncertainty": "合成效果与作者对墨感的预期有多近。",
+      "verification": "白底、满覆盖、单版和两版重叠四个手算色块；同种子导出字节一致。",
+      "resources": "math、zlib、struct，程序生成图案，PPM/PNG输出。",
+      "value": "不用印刷设备即可比较一套配色与错版幅度。",
+      "sources": []
+    },
+    {
+      "id": "A3",
+      "kind": "离线艺术",
+      "title": "雨落在空瓶上",
+      "experience": "输入一张虚构气象日历，得到连续六十秒的瓶音曲、分轨撞击时间表和纸面乐谱。",
+      "mechanism": "以不同音高的衰减共振子合成声音，映射雨量到事件密度、阵风到拍点游移。",
+      "challenges": [
+        "罕见密集齐奏的峰值控制",
+        "连续风速映射的节拍既要可重现又不能突变。"
+      ],
+      "uncertainty": "数据变化能否被听众辨出而非淹没在噪声中。",
+      "verification": "定长WAV可重新解码，无削波；固定种子的两档降雨在前后半段有可核查的冲击计数差。",
+      "resources": "wave、array、math，单声道16位PCM与原创天气表。",
+      "value": "形成从一行天气记录到可听乐句的可追溯作品。",
+      "sources": []
+    },
+    {
+      "id": "M1",
+      "kind": "数学探索",
+      "title": "给手翻书装一面镜子",
+      "experience": "输入一个有色的小方格块，逐步选平移、旋转和反射，查看哪些花型本质相同，并生成最小反例。",
+      "mechanism": "以方格正方形的八个对称变换计算轨道和稳定子，再选择是否在环面上允许平移。",
+      "challenges": [
+        "环面平移与反射的复合约定",
+        "重色或高对称样本的去重和计数。"
+      ],
+      "uncertainty": "在全方格方阵上交互是否仍然直观。",
+      "verification": "2×2和3×3二色枚举，逐图验证轨道大小乘稳定子大小等于群阶；与Burnside计数对拍。",
+      "resources": "itertools、collections、HTML单页图册；样例限定小网格。",
+      "value": "以一个可操作的图案解释为什么肉眼不同的朝向可能是同一对象。",
+      "sources": []
+    },
+    {
+      "id": "B1",
+      "kind": "备选·游戏",
+      "title": "一支铅笔过七桥",
+      "experience": "用户移动给定桥牌、增加一次回渡，规划画一笔的散步路线，结算展示每块岛的进出计数。",
+      "mechanism": "多重图上的欧拉迹与有限操作预算。",
+      "challenges": [
+        "平行边编号",
+        "从失败提示给出奇度顶点证据。"
+      ],
+      "uncertainty": "初学者能否凭提示发现奇偶规律。",
+      "verification": "枚举小图对拍所有边、重放成功和失败回放。",
+      "resources": "collections、itertools，无外部资源。",
+      "value": "给图论教学提供一项可玩的诊断练习。",
+      "sources": []
+    },
+    {
+      "id": "B2",
+      "kind": "备选·研究",
+      "title": "博物柜的坏湿度计",
+      "experience": "切换中位数滤波与Hampel判别，看图中哪些短峰被当成仪器故障。",
+      "mechanism": "用突发失真和真实阶跃的交叉样本衡量检测F1与阶跃保留误差。",
+      "challenges": [
+        "滑窗边缘处理",
+        "MAD为零时定义固定。"
+      ],
+      "uncertainty": "滤波能否同时保留短时真实变化。",
+      "verification": "固定40条留出序列，F1增幅≥0.1且阶跃偏差增幅≤5%才支持。",
+      "resources": "statistics、random，合成监测序列。",
+      "value": "让异常检测的漏报与误报可复算。",
+      "sources": []
+    },
+    {
+      "id": "B3",
+      "kind": "备选·艺术",
+      "title": "一张纸的潮汐日晷",
+      "experience": "选一天的虚构潮汐谐波，使潮高在同心圈形成透明叠层版画。",
+      "mechanism": "叠加谐波、求峰谷与等高线、输出径向曲线。",
+      "challenges": [
+        "重复峰判定",
+        "环形日界线闭合与非整周期断点。"
+      ],
+      "uncertainty": "两张相近日历的图案能否区分。",
+      "verification": "单谐波解析极值核验；跨日同一时刻在两幅图对齐。",
+      "resources": "math、xml.etree，原创系数与SVG。",
+      "value": "产出一组可收藏、可复印的时间版画。",
+      "sources": []
+    },
+    {
+      "id": "B4",
+      "kind": "备选·游戏",
+      "title": "墙里有几面鼓",
+      "experience": "玩家沿墙敲击，利用只显示整数时隙的回声表，找出藏在虚构房间里的反射板。",
+      "mechanism": "离散格光路与有限次主动探测，从到时多重集反推平面布置。",
+      "challenges": [
+        "同到时重叠",
+        "旋转镜像的几何不可辨识性。"
+      ],
+      "uncertainty": "近似模型会不会掩盖解题线索。",
+      "verification": "小空间完全枚举，筛掉多解关；证书列出最少区分的敲击点。",
+      "resources": "itertools、Counter、整数格地图。",
+      "value": "以有限传感器信息体验不可辨识问题。",
+      "sources": []
+    },
+    {
+      "id": "B5",
+      "kind": "备选·工具",
+      "title": "有声书勘误领读单",
+      "experience": "制作人输入按章节整理的勘误区间与前后缓冲，得到按会话长度分批的补录提示单。",
+      "mechanism": "先合并重叠区段、保留勘误ID，再在章节边界上分包。",
+      "challenges": [
+        "重叠缓冲不得丢失来源",
+        "单个超限区段须独立标识。"
+      ],
+      "uncertainty": "真实补录是否更依赖声线和录音环境分组。",
+      "verification": "与手算3章9处勘误比对，核对每个ID恰好映射到一个会话。",
+      "resources": "csv、decimal、textwrap，原创清单。",
+      "value": "避免一处勘误在重复缓冲间被漏读。",
+      "sources": [
+        "audacity"
+      ]
+    },
+    {
+      "id": "B6",
+      "kind": "备选·数学",
+      "title": "投票箱里的平局",
+      "experience": "给同一组偏好票换计票制，看哪两名候选人的排序对单张票敏感。",
+      "mechanism": "对小选举运行相对多数、Borda与两两多数，枚举单票交换寻找最小逆转证据。",
+      "challenges": [
+        "明确并列规则",
+        "压缩相同票型仍保留证人。"
+      ],
+      "uncertainty": "参与者会否把规则差异误读为一种正确答案。",
+      "verification": "三人三票全枚举，显式列出多数循环且逐项手算。",
+      "resources": "itertools、Counter，匿名虚构票箱。",
+      "value": "让社会选择的反例成为可复查的一张小表。",
+      "sources": []
+    }
+  ]
+}
