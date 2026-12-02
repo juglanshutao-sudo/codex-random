@@ -1,0 +1,37 @@
+{
+  "slug": "exception-bough",
+  "title": "异常分枝簿",
+  "category": "G",
+  "user": "维护 Python 并发任务的程序员在拆分成组的失败时，需要知道每项失败最后由谁处理。",
+  "action": "输入嵌套 ExceptionGroup 和按顺序列出的 except* 子句，选择吞掉、原样重抛或抛出一个新异常，查看每步子树与末端未捕获树。",
+  "mechanism": "对叶类型按内建异常继承关系切分，保留祖先、原始叶身份和次序。每个处理器只看前序剩余子树，再把原样重抛和未命中的叶按原树结构投影合并，将处理器中新抛的异常独立归集。",
+  "io": "嵌套组和具唯一 ID 的普通异常叶、处理规则 JSON → 各处理器匹配和残余子树、最终传播树或已处理标记，以及逐叶出处。",
+  "difference": "按原树的叶身份切分再合并，处理器内产生的异常不会流入同级后续处理器。",
+  "nearby": "uncovered-case 推导构造子模式覆盖，virtual-dispatch-ledger 选择单一注册实现；二者均不处理一次失败触发多个处理器及原树合并。",
+  "difficulties": [
+    "叶的文本可能相同，需要用原树位置与稳定身份重建祖先和顺序。",
+    "新异常、原样重抛、从未匹配的旧异常在末端有不同的分组规则；单一传播项不应多包一层。"
+  ],
+  "uncertainty": "最小模型只覆盖 ExceptionGroup、若干内建叶类型、bare raise 和全新异常；显式 raise e、自定义 derive 和被修改的 traceback 超出该模型。",
+  "test": "用固定搭建的 Python 3.11+ except* 函数为测试预言机；用三层组、重复消息异ID、基类截获、两个处理器都重抛及同级后续匹配新异常等反例，逐树核对。PEP 例和 CPython 测试提供手算基准。",
+  "needs": "PEP 654 的动机记录并发任务可能同时失败而调用方需要有选择地处理，CPython 专设重抛合并测试。",
+  "value": "能定位哪个具体叶被吞掉，哪项新异常将独立向外传播，并输出可复核树。",
+  "refs": [
+    {
+      "url": "https://peps.python.org/pep-0654/",
+      "comparison": "提案解释 TaskGroup 等调用方的动机、递归匹配和重抛的设计；用作场景及原树归并规则的依据。"
+    },
+    {
+      "url": "https://docs.python.org/3.12/reference/compound_stmts.html#except-star",
+      "comparison": "语言手册规定子句顺序、匹配残余以及合并新抛异常；提供外部可观察行为。"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/python/cpython/3.12/Lib/test/test_except_star.py",
+      "comparison": "TestExceptStarReraise 中 named 和 unnamed bare raise 都保留原树，混合吞掉叶的夹具可作独立金标准。"
+    }
+  ],
+  "candidate_group": "systems",
+  "slot": "P09",
+  "project_id": "20261202-cee797083aff-P09",
+  "project_path": "exception-bough--cee797--p09"
+}

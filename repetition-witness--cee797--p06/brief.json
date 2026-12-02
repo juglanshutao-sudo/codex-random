@@ -1,0 +1,38 @@
+{
+  "slug": "repetition-witness",
+  "title": "棋谱重复局面取证",
+  "user": "赛事裁判培训者与棋谱编辑",
+  "action": "给一盘标准棋 PGN，查看在何手可因重复申和、哪些先前手数构成同一局面，或验证拟走一步所形成的申和。",
+  "mechanism": "按合法着法重放主线，为每个半回合按棋子布局、行棋方、有效易位权和合法吃过路兵可能性构造等价键，登记从初始局面起的出现序号；把已发生三次、拟走后第三次和已发生五次分别定位。",
+  "io": "标准 PGN、可选拟走 SAN → 报告当前及有关历史半回合、合法状态、见证 FEN 以及输入棋谱中缺少的历史范围。",
+  "difference": "证据是三个或五个过去可核对的状态；用户可以检验外观看似相同的局面是否因易位权或过路兵权而不同。",
+  "nearby": "variation-press 把递归变例拆成练习；Berger Desk 计算锦标赛对阵和积分。",
+  "difficulties": [
+    "被牵制导致过路兵无法合法吃取时，该格不会使局面有别；棋盘回原位也不能恢复已失易位权。",
+    "拟走申和的局面尚未进入实战记录，半回合零、FEN 自定义开局且先史缺失以及自动五次重复需要独立表示。"
+  ],
+  "uncertainty": "PGN 和棋结果不必然记录裁判受理或棋手同意的原因，程序仅从给定历史核查条件。",
+  "test": "已下载 TWIC 232 局夹具，python-chess 独立重放得到第 10 局 Dubov–Nakamura（2020-05-19）半回合 66、72、76 状态相同。以该局和可手算的马来回、易位权变化、合法与被钉住的过路兵作为验收。",
+  "needs": "FIDE 9.2、9.6 明文规定实战或拟走第三次与五次自动和棋，真实赛事库中找到了多次出现的局面。",
+  "value": "裁判培训者可拿着原棋谱按报告给出的三处手数逐盘核对，也可以解释一次申和为何缺少过往局面。",
+  "refs": [
+    {
+      "url": "https://handbook.fide.com/chapter/E012023",
+      "comparison": "FIDE 正式规则决定局面等价、拟走申和与自动和棋的语义。"
+    },
+    {
+      "url": "https://python-chess.readthedocs.io/en/stable/core.html",
+      "comparison": "库区分当前已经重复和可通过下一着申和，可作为独立对照。"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mliebelt/pgn-parser/HEAD/test/pgn/twic-01-232games.pgn",
+      "comparison": "下载并重放的 TWIC 真实棋谱，Dubov–Nakamura 局提供三个已发生位置；前七十六个半回合足以复现。"
+    }
+  ],
+  "demand": "实际规则与真实对局所证实的是重复可在不同手数出现。自动列出证据手数是否节省赛事复盘时间属于推断。",
+  "category": "C",
+  "candidate_group": "formats",
+  "slot": "P06",
+  "project_id": "20261202-cee797083aff-P06",
+  "project_path": "repetition-witness--cee797--p06"
+}

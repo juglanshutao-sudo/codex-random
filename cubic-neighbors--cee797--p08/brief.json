@@ -1,0 +1,38 @@
+{
+  "slug": "cubic-neighbors",
+  "title": "双相钢邻点取向差",
+  "user": "处理钢材 EBSD 扫描的材料分析人员",
+  "action": "给一份方格扫描 ANG 取向数据，查看各像素与同相邻居的平均取向差，追查边界处哪些点被剔除。",
+  "mechanism": "解析相号、方形网格坐标及 Bunge 欧拉角，把取向转为旋转，在立方晶系 24 个正旋转对称操作下求代表等价类的最小夹角，再按显式四邻域与角阈值对同相有效邻点求均值。",
+  "io": "SqrGrid 立方相 .ang、角阈值 → KAM 空间 CSV/PGM 预览、有效邻点数及指定像素的逐边角度与剔除原因。",
+  "difference": "两个数值完全不同但受晶体对称操作关联的取向可以给出零角差；不同物相在空间上紧邻也要单列。",
+  "nearby": "star-section-ledger 展开晶体学 STAR 行列；exif-frames 使用固定影像坐标翻转，二者均不对材料取向作对称约化。",
+  "difficulties": [
+    "无索引、跨相和网格外邻点要排除并显式报数，零邻居平均值应缺失。",
+    "四元数正负等价以及欧拉角的主动/被动约定会影响对称约化，需用已知轴的旋转与独立库验证。"
+  ],
+  "uncertainty": "只定义 SqrGrid 立方相的四个最近邻；MTEX 的核、跨界和阈值选项需与本工具对齐后才能比较。",
+  "test": "已下载 orix 发布的 117×100 方格双相钢 ANG，首行相 2、第二点相 1、步长 1.5。选同相局部对照 orix 对称化取向差，构造同相 90° 立方等价、1° 微转、跨相及孤立像素复核。",
+  "needs": "MTEX 专页说明 KAM 的阈值、邻域与晶界选择会改变局部统计，orix 配有可直接处理的双相材料实测图。",
+  "value": "材料图中某处 KAM 高低时，分析人员可回查究竟有多少同相近邻，以及哪些边超阈值。",
+  "refs": [
+    {
+      "url": "https://mtex-toolbox.github.io/EBSDKAM.html",
+      "comparison": "MTEX 的 KAM 教程展示邻域、角阈值以及晶界处理对 KAM 结果的影响。"
+    },
+    {
+      "url": "https://orix.readthedocs.io/en/stable/reference/generated/orix.quaternion.Misorientation.html",
+      "comparison": "orix 的对称群取向差对象可作为点对角度的独立比较。"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pyxem/orix-data/main/sdss_ferrite_austenite/sdss_ferrite_austenite.ang",
+      "comparison": "实取 651687 字节钢材图；相 1 为奥氏体，相 2 为铁素体，均标为对称码 43，含欧拉角、x、y 及相号。"
+    }
+  ],
+  "demand": "MTEX 和公开实测 ANG 证实工作流与原料均存在。逐边排除清单作为复核手段的价值属于推断。",
+  "category": "C",
+  "candidate_group": "formats",
+  "slot": "P08",
+  "project_id": "20261202-cee797083aff-P08",
+  "project_path": "cubic-neighbors--cee797--p08"
+}

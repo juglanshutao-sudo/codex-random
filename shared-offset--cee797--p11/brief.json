@@ -1,0 +1,37 @@
+{
+  "slug": "shared-offset",
+  "title": "共用游标",
+  "category": "G",
+  "user": "编写 POSIX 文件处理程序的开发者复盘 dup 或 fork 后读错字节、偏移意外变化的确定性顺序。",
+  "action": "重放指定次序的 open、dup2、fork、seek、read、close 和 close-on-exec 标志变化，比较父子进程每次读到的字节与描述符绑定。",
+  "mechanism": "显式分开进程 fd 表、打开文件描述（共享偏移）和底层文件内容。fork 复制 fd 表但保留描述引用；dup2 原子替换目的项并在新旧相同时保留标志；另一次 open 独立建立描述。",
+  "io": "内存普通文件及进程操作序列 JSON → 每次读取、偏移变化、逐进程 fd 至描述的映射、CLOEXEC 状态与存活引用。",
+  "difference": "把各 fd 的 close-on-exec 与同一打开文件描述的偏移拆开建模；一次 close 只解除一个进程的一个引用。",
+  "nearby": "tar-link-map 追踪归档硬链接与 inode；fork-map 解码 AppleDouble 描述符表；这些条目不模拟打开文件描述的共享偏移。",
+  "difficulties": [
+    "同路径另一次 open 具有独立偏移，dup 与 fork 后的 fd 继续共享偏移而独立拥有 CLOEXEC。",
+    "dup2(old,old) 不改标志，失败源不得关闭目标；最后一份引用释放后才回收描述。"
+  ],
+  "uncertainty": "输入限可 seek 的只读普通文件和指定顺序；描述符以逻辑名字归一，实际 POSIX 测试须显式设置继承性以避开 Python 默认 CLOEXEC 的差异。",
+  "test": "以临时文件 abcdef 做独立 POSIX 回放，用 os.open/dup2/lseek/read 和 pipe 屏障同步父子。父读 a 后子读取 b、另开读取 a；逐动作核对真实内核可见的读取和标志，并测试同 fd dup2 和坏源。",
+  "needs": "open(2) 专节指出 open file description 与 descriptor 的区分；fork(2) 文档说明偏移共享，POSIX dup2 又对同 fd 给出独立规则。",
+  "value": "用户能把一段按序调度的复现缩小到第一次意外偏移，同时分辨哪个 fd 具有独立关闭标志。",
+  "refs": [
+    {
+      "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/dup.html",
+      "comparison": "POSIX 的 dup2 规范规定目的替换、无效源、同一 fd 时标志保持；用作边界基线。"
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/open.2.html",
+      "comparison": "open(2) 说明每次 open 建立系统级打开文件描述，记录偏移和文件状态标志。"
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/fork.2.html",
+      "comparison": "fork(2) 说明子进程 fd 表的对应槽指向父进程同一打开文件描述，提供跨进程对照。"
+    }
+  ],
+  "candidate_group": "systems",
+  "slot": "P11",
+  "project_id": "20261202-cee797083aff-P11",
+  "project_path": "shared-offset--cee797--p11"
+}

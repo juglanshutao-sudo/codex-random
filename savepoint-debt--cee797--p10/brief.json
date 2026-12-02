@@ -1,0 +1,37 @@
+{
+  "slug": "savepoint-debt",
+  "title": "保存点外键账",
+  "category": "G",
+  "user": "编写 SQLite 数据迁移的开发者要判断暂时缺失父记录的操作先在哪一步失败，以及能否在原事务修复。",
+  "action": "重放两表的插删改、事务、同名嵌套保存点、回滚与提交，观察未满足引用和第一条失败语句。",
+  "mechanism": "按行构造父键与子键、在语句末或最外层提交结算约束。用保存点栈重放 ROLLBACK TO / RELEASE；为受限子集区分 NO ACTION 和 RESTRICT 对父记录改删的检查时机，保留失败事务的后续修复能力。",
+  "io": "单列整数主键的父子表定义、约束模式、显式操作序列 JSON → 每步行与违规引用、保存点栈、错误发生边界及可继续操作标志。",
+  "difference": "同一个缺父引用可穿过内层 RELEASE，在外层提交失败后也能继续修复；衡量的是引用完整性及事务边界。",
+  "nearby": "wal-readmark 研究读者释放与检查点；version-weir 比较快照隔离写偏差；dwc-link 对归档静态关联。三者均无保存点级约束结算。",
+  "difficulties": [
+    "失败的最外层提交应保持事务打开；嵌套 RELEASE 可在违规仍在时通过。",
+    "ROLLBACK TO 保留目标保存点、撤销其后修改；同名保存点需选最近者，RESTRICT 与延迟 NO ACTION 的时机不同。"
+  ],
+  "uncertainty": "边界固定为声明式两表单连接、整数键与允许 NULL 的子键，明确支持的动作。通用 SQL 语法、触发器、复合键与级联不在输入语言中。",
+  "test": "独立 :memory: SQLite oracle 显式启用 foreign_keys；每个动作对照返回状态、事务 in_transaction、排序后的行与 PRAGMA foreign_key_check。用可手算的内层释放/提交失败/补父重提交、同名回滚和 NULL 用例交叉验证。",
+  "needs": "SQLite 文档给出延迟约束提交失败后仍能补插父记录再提交的实际迁移序列，并明确区分两类保存点释放。",
+  "value": "开发者可在不改实际库时定位迁移失败的边界，输出支持修复后重试的完整轨迹。",
+  "refs": [
+    {
+      "url": "https://www.sqlite.org/foreignkeys.html#fk_deferred",
+      "comparison": "§4.2 写明延迟检查、提交失败事务保持打开和嵌套保存点特例，§4.3 区分 RESTRICT 时机。"
+    },
+    {
+      "url": "https://www.sqlite.org/lang_savepoint.html",
+      "comparison": "原语文档定义最内层同名匹配、ROLLBACK TO 保留目标与 RELEASE 清除栈层，用于确定状态机。"
+    },
+    {
+      "url": "https://www.sqlite.org/pragma.html#pragma_foreign_key_check",
+      "comparison": "给出 foreign_key_check 的子表、rowid、父表和约束号四列；为逐步违规状态提供独立核对。"
+    }
+  ],
+  "candidate_group": "systems",
+  "slot": "P10",
+  "project_id": "20261202-cee797083aff-P10",
+  "project_path": "savepoint-debt--cee797--p10"
+}

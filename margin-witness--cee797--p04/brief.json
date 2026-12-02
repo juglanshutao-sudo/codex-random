@@ -1,0 +1,42 @@
+{
+  "slug": "margin-witness",
+  "title": "相同的分区边际能支持两种相反的组间差吗？",
+  "category": "F",
+  "user": "分析汇总调查和分区参与率的数据方法研究者。",
+  "action": "输入各区总人数、A组人数、参与总数，扫描分区合并或完整保留，重建总体两组参与率差的可达区间和极端列联表。",
+  "mechanism": "逐区以整数界 max(0,A+Y−N)≤x≤min(A,Y) 约束 A 组参与数；求全区加权率差的精确可达端点及各区端点表，再将按区参与率对 A 组占比的生态回归点估计与端点比较。",
+  "io": "区×(N,A,Y) 与合并映射 → 有理数端点、可能符号、逐区四格整数见证、回归斜率和合并前后区间宽度。",
+  "difference": "历史 Rate Reversal 从已知分层率作 Kitagawa 分解；这里从分区边际恢复未知整数内格，比较聚合后可识别范围并输出两张同边际表。 同期 pairwise-margin 对运输矩阵挑选观测格以缩窄计数，本题研究生态回归在聚合/分区后组率差方向的可识别界与反例。",
+  "nearby": "20261201-fd6c785e3e-P01 rate-reversal；20261202-18dc73-P01 历史日相位分配。",
+  "difficulties": [
+    "总体率差需分别按两组人数加权，逐区率差的简单平均不能替代。",
+    "无组员或分区份额恒定时，目标率差与回归斜率各有不同的可识别条件。"
+  ],
+  "uncertainty": "合并分区只能维持或扩张可达区间；能否令符号从确定变成不确定取决于分区边际。",
+  "test": "两区 (10,2,4)、(10,8,6) 可达总体率差 −1/5 至 3/5，而两点回归斜率为 1/3。枚举小区全部整数内格，并在合并后重算上、下界。",
+  "needs": "Python csv、fractions、itertools；完全合成的分区表，附自定义输入。",
+  "value": "可交付同一份汇总数据下结论反转的两套完整整数证据，并量化数据发布粒度的影响。",
+  "hypothesis": "汇总线性回归显示正响应也可能容纳负的总体组间率差；合并报告区域可能首次失去符号可识别性。",
+  "baseline": "Goodman 生态回归点估计、分区合并前精确界、小表笛卡尔穷举。",
+  "refs": [
+    {
+      "title": "eco: R Package for Ecological Inference in 2×2 Tables",
+      "url": "https://imai.sites.fas.harvard.edu/software/files/eco.pdf",
+      "comparison": "介绍 Duncan–Davis 边界和生态回归，项目选用无模型的整数极端证据。"
+    },
+    {
+      "title": "Ecological Regression and Ecological Inference",
+      "url": "https://doi.org/10.1017/CBO9780511510595.007",
+      "comparison": "比较保证解可行的不同回归方法，说明需要检验点估计和边际约束的关系。"
+    },
+    {
+      "title": "Ecological Regression With Partial Identification",
+      "url": "https://gking.harvard.edu/publications/ecological-regression-partial-identification/",
+      "comparison": "其上下文模型引入额外假设；本实验量化只保留边际时分区合并造成的范围变化。"
+    }
+  ],
+  "candidate_group": "numerics",
+  "slot": "P04",
+  "project_id": "20261202-cee797083aff-P04",
+  "project_path": "margin-witness--cee797--p04"
+}

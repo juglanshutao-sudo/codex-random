@@ -1,0 +1,11 @@
+{
+  "title": "保存点外键账",
+  "category": "G",
+  "core_mechanism": "按行构造父键与子键、在语句末或最外层提交结算约束。用保存点栈重放 ROLLBACK TO / RELEASE；为受限子集区分 NO ACTION 和 RESTRICT 对父记录改删的检查时机，保留失败事务的后续修复能力。",
+  "status": "在研",
+  "project_id": "20261202-cee797083aff-P10",
+  "batch_id": "20261202-cee797083aff",
+  "version": "立项",
+  "owner": "/root/p10",
+  "path": "savepoint-debt--cee797--p10"
+}

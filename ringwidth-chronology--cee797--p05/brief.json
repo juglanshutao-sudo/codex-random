@@ -1,0 +1,38 @@
+{
+  "slug": "ringwidth-chronology",
+  "title": "年轮样芯合成年表",
+  "user": "古气候研究助理",
+  "action": "从已交叉定年的样芯宽度文件合成一个站点的逐年指数，找出哪些样芯主导了某一年。",
+  "mechanism": "按 Tucson RWL 固定列、系列 ID 和十年行拼接各芯的公历年份，识别宽度精度与终止标记。用每芯有效均值作水平基线，以比值标准化，按年用 Tukey 双权重位置估计合并，同时导出权重、算术平均对照和当年样芯深度。",
+  "io": "Tucson .rwl → 含年份、稳健指数、算术指数、样芯数的 CSV，以及各芯基线、逐年权重和异常记录。",
+  "difference": "输入已经定年，这里计算同一年各样芯共同的生长信号并解释稳健汇总对异常宽轮的降权。 并发 ring-shift 通过同伴参考查错年，本项目合成年表和样芯深度。",
+  "nearby": "sapwood-register 给匿名模拟木样定位生长年份；glacier-core 建积累与密实化的冰芯年代模型。",
+  "difficulties": [
+    "RWL 的行终数值同时表达精度，零宽年、空白年和终止记录必须分别处理。",
+    "每年的样芯数随记录增减，单芯、零离散及极端离群年需要确定输出和可检查的回退理由。"
+  ],
+  "uncertainty": "水平基线适合显式选用均值标准化的分析；若某站点有明显年龄趋势，年表依赖去趋势选择。",
+  "test": "使用已取得的 NOAA ca533.rwl（首系列 CAM011 从 1530 年起），批量对照 dplR detrend(method=\"Mean\")、chron 在相同双权重约定下的正常年份；单芯与零 MAD 年手算，交换系列输入顺序验证不变性。",
+  "needs": "NOAA 分发多芯宽度原始记录，dplR 和 dplPy 都示范从去趋势指数建立站点年表、统计逐年样本数。",
+  "value": "研究者可以从任一年表值回溯到贡献样芯，复核异常窄轮与个别超宽轮的权重。",
+  "refs": [
+    {
+      "url": "https://www.ncei.noaa.gov/pub/data/paleo/treering/measurements/northamerica/usa/ca533.rwl",
+      "comparison": "直接下载了 174,758 字节的 Campito 观测，CAM011 的 1530 年行及后续十年行可用于验证记录布局。"
+    },
+    {
+      "url": "https://cloud.r-project.org/web/packages/dplR/vignettes/intro-dplR.html",
+      "comparison": "dplR 工作流把标准化系列合成稳健年表，用于设计外部数值对照。"
+    },
+    {
+      "url": "https://opendendro.github.io/dplPy/getting-started/quickstart/",
+      "comparison": "独立 Python 实现的示例明确展示 Tukey 双权重与样本深度列，可比较正常年份和输出表结构。"
+    }
+  ],
+  "demand": "真实来源为 NOAA 归档和两种实际分析工具。观察是不同年代可用芯数不同。逐芯权重输出的使用价值属于工作流推断。",
+  "category": "C",
+  "candidate_group": "formats",
+  "slot": "P05",
+  "project_id": "20261202-cee797083aff-P05",
+  "project_path": "ringwidth-chronology--cee797--p05"
+}
