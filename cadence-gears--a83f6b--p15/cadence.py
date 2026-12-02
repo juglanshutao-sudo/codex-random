@@ -10,6 +10,7 @@ from pathlib import Path
 import sys
 from tempfile import NamedTemporaryFile
 from mixture import fit, posterior
+from ride_audit import timing, check_anchor, exceeds_gap, reached_dwell
 
 INPUT = ('time_s', 'speed_kmh', 'cadence_rpm')
 OUTPUT = (*INPUT, 'state', 'band', 'label', 'development_m', 'candidate', 'posterior', 'distance_sd', 'shift_from')
@@ -85,7 +86,7 @@ def calibrate(rows, k):
     xs = []
     for row in rows:
         _, x = feature(row, cfg)
-        if (x is not None and previous is not None and row[0]-previous[0] <= cfg['max_gap_s']
+        if (x is not None and previous is not None and not exceeds_gap(row[0] - previous[0], cfg['max_gap_s'])
                 and abs(x-previous[1]) <= cfg['stable_log_step']):
             xs.append(x)
         previous = None if x is None else (row[0], x)
@@ -148,7 +149,7 @@ def infer(model, rows):
                 state = 'assigned'
                 out.update(band=band['id'], label=band['label'])
         out['state'] = state
-        if previous_time is not None and t-previous_time > cfg['max_gap_s']:
+        if previous_time is not None and exceeds_gap(t - previous_time, cfg['max_gap_s']):
             confirmed = pending = ''
         if state in ('missing','coasting','stopped','low_signal','outside'):
             confirmed = pending = ''
@@ -158,7 +159,7 @@ def infer(model, rows):
         else:
             if out['band'] != pending:
                 pending, pending_since = out['band'], t
-            if t - pending_since >= cfg['dwell_s'] and pending != confirmed:
+            if reached_dwell(t - pending_since, cfg['dwell_s']) and pending != confirmed:
                 out['shift_from'] = confirmed
                 confirmed = pending
         previous_time = t
@@ -183,6 +184,10 @@ def main():
     pred.add_argument('model')
     pred.add_argument('ride')
     pred.add_argument('output')
+    anchor = sub.add_parser('anchor', help='check a steady known-gear ride against the saved model')
+    anchor.add_argument('model')
+    anchor.add_argument('ride')
+    anchor.add_argument('expected', help='band independently known to be engaged for this entire file')
     rename = sub.add_parser('label', help='save a copy with a corrected band name')
     rename.add_argument('model')
     rename.add_argument('band')
@@ -197,10 +202,18 @@ def main():
         print(json.dumps(model['training']))
     elif a.action == 'infer':
         ensure_distinct([a.model, a.ride, a.output])
-        results = infer(load_model(a.model), telemetry(a.ride))
+        model = load_model(a.model)
+        results = infer(model, telemetry(a.ride))
         write_csv(a.output, OUTPUT, results)
         print(json.dumps(dict(states=Counter(r['state'] for r in results),
-                              confirmed_shifts=sum(bool(r['shift_from']) for r in results))))
+                              confirmed_shifts=sum(bool(r['shift_from']) for r in results),
+                              timing=timing(results, model['policy']['max_gap_s']))))
+    elif a.action == 'anchor':
+        model = load_model(a.model)
+        if a.expected not in {b['id'] for b in model['bands']}:
+            raise ValueError('unknown expected band ID')
+        result = check_anchor(infer(model, telemetry(a.ride)), a.expected, model['policy'])
+        print(json.dumps(result))
     else:
         ensure_distinct([a.model, a.output])
         model = load_model(a.model)

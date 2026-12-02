@@ -75,3 +75,19 @@ V1 把验证扩展到完整文件流程。种子 1123 的标定 380 行中用了
 ## 文件与使用权
 
 `mixture.py` 实现无监督训练，`cadence.py` 提供离线命令行，`benchmark.py` 生成合成样本并评分。日期为 2026-12-01。代码、示范生成器、合成数据和输出为本项目原创，按随附 MIT License 使用。实地研究仅引用公开汇总事实，论文及参考工具维持各自著作权。输入与结果留在本地。
+
+## V2 · 不等间距采样与已知档复核
+
+`infer` 在终端 JSON 增加按经过时间计算的骑行统计。两端状态与档位一致的短间隔归入相应条目，两端不一致的间隔记为 `boundary_s`，超过三秒的采样缺口单列起止时间。单个样本贡献零秒。相同的两端仍可能夹着未观测到的变化，这些统计仅描述有数据夹住的时段。
+
+V1 独立评审在不同齿比和非等间距数据上复核了似然、拒判及换挡。追加带小数的计时边界测试发现，4.6 − 2.6 的浮点结果比 2 秒略小，原版漏掉两次换挡。V2 在计时比较上容许 1 纳秒舍入误差。同一输入现于 4.6 和 9.6 秒报告两次换挡；3.001 秒的缺口切断连续性，全部 20 秒的去向可以核算。[独立评审](docs/reviews/P15-media.md) · [非等间距原始轨迹](evidence/v2/irregular.csv) · [逐行结果](evidence/v2/predictions.csv)
+
+要核对轮速刻度和已存档位，先固定一个**人工确认的档位**骑一小段，将这一段单独导出。命令打印 `consistent`、`mismatch` 或 `insufficient`，附各档占全段时间的比例。主导档须至少有三个观测点、两秒同档覆盖以及全段 80% 的时间支持。一次控制段只检验该工况，错配结果也可能来自传感器不同步或人工报错档位。
+
+```sh
+python cadence.py anchor examples/model.json evidence/v2/steady.csv G1
+python cadence.py anchor examples/model.json evidence/v2/mis_scaled.csv G1
+python boundaries.py /tmp/cadence-gears-boundaries
+```
+
+正常刻度、将 G1 刻度改成 G2、含 98 秒未观测区间的三个控制分别输出相符、错配和证据不足。人工已知档提供了额外测量条件；普通骑行只凭速度和踏频仍无法区分刻度偏差与实际换档。[控制段与复核结果](evidence/v2/results.json)
