@@ -1,0 +1,21 @@
+{
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P12",
+  "slot": "P12",
+  "project_path": "board-traveller--bcb7c28963--p12",
+  "category": "C",
+  "core_mechanism": "定约、局况、加倍及墩数推导原始分后逐牌计算含同分的比赛分",
+  "inputs_outputs": "牌桌成绩→双方得分、逐牌旅行表与排名",
+  "owner": "/root/p12",
+  "main_user_action": "在同牌多桌比较中核算合约得分与整场名次并追溯并列得分",
+  "claim_event_id": "86e94839b9ba491ba90c2bbc4bfefe88",
+  "title": "Board Traveller · 复式桥牌成绩旅行表",
+  "run": "python3 traveller.py --help",
+  "demo": "README.md",
+  "status": "审查中",
+  "version": "V1",
+  "code_revision": "eca802989b22a27c2a5e0098ca0bd4a8efab26b2",
+  "exploratory": false,
+  "demand_evidence": "https://acbl.org/learn/",
+  "reviewers": []
+}
