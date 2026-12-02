@@ -1,5 +1,6 @@
 """Check the batch manifest, local evidence and independence of recorded reviewers."""
 import argparse
+import itertools
 import json
 from pathlib import Path
 import re
@@ -46,8 +47,9 @@ def inspect(row, root, history):
         raise ValueError("Too few distinct reviewers")
     if row["research"]:
         roles = {r["role"] for r in reviews}
-        required_agents = [{r["agent"] for r in reviews if r["role"] == role} for role in sorted(RESEARCH_ROLES)]
-        if not RESEARCH_ROLES <= roles or not any(len({a, b, c}) == 3 for a in required_agents[0] for b in required_agents[1] for c in required_agents[2]):
+        candidates = [{r["agent"] for r in reviews if r["role"] == role} for role in sorted(RESEARCH_ROLES)]
+        distinct_panel = any(len(set(panel)) == 3 for panel in itertools.product(*candidates))
+        if not RESEARCH_ROLES <= roles or not distinct_panel:
             raise ValueError("Research review responsibilities have not been separated")
     for r in reviews:
         report = contained(directory, r["report"])
@@ -58,6 +60,19 @@ def inspect(row, root, history):
             raise ValueError("Review is missing an exact revision")
         if history:
             subprocess.run(["git", "cat-file", "-e", f"{revision}:{row['path']}"], cwd=root, check=True)
+    if history:
+        validated = row["validated_commit"]
+        if validated not in {r["commit"] for r in reviews}:
+            raise ValueError("No reviewer checked the designated final revision")
+        changes = subprocess.check_output(
+            ["git", "diff", "--name-only", "-z", validated, "--", row["path"]],
+            cwd=root
+        ).decode().split("\0")
+        for changed in filter(None, changes):
+            local = Path(changed).relative_to(row["path"])
+            if local.parts[0] == "reviews" or str(local) in {"project.json", "README.md"}:
+                continue
+            raise ValueError(f"Artifact changed after independent review: {local}")
     return True
 
 
