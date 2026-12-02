@@ -81,3 +81,5 @@ python checks/edge_oracle.py
 ```
 
 在局部交点检查后，2A 仍有 AT、GO 两个候选；另一槽必须用 AT，所以任何全异分配都只能把 GO 留给 2A。报告中的 `distinct_support` 单列这组可用词。当全异覆盖本身不存在时，该项为 null，可查看 Hall 不足见证。全异分配只证明用词互异，判断整盘可填仍需独立满足交点字母。[样例检查结果](evidence/two-bays.txt)
+
+[最终独立复验与首轮问题记录](reviews/README.md)

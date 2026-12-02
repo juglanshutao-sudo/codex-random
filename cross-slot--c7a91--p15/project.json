@@ -22,7 +22,7 @@
   "entrypoint": "cross_slot.py",
   "run": "python3 cross_slot.py examples/harbor.json --solve 200 --slot 1A",
   "version": "3.0.0",
-  "status": "review",
+  "status": "已完成",
   "owner": "/root/p15",
   "license": "MIT",
   "evidence": [
@@ -36,6 +36,9 @@
   ],
   "stage_log": "STAGES.md",
   "stage": "V3",
-  "review": "reviews/review_systems.md",
-  "demo": "evidence/session.txt"
+  "review": "reviews/README.md",
+  "demo": "evidence/session.txt",
+  "independent_review_records": [
+    "reviews/final-systems.md"
+  ]
 }
