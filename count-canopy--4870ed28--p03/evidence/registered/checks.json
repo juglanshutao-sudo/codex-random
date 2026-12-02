@@ -1,0 +1,21 @@
+{
+  "seed": 20261202,
+  "replicates_per_cell": 400,
+  "input_sha256": {
+    "r01.csv": "bbb66c65f07ca62ff5c5b4af64ead39b9782a131139dc000c269ce9e2ec331d1",
+    "r02.csv": "f64eb76de4eccef4bf68f07d0d864e039cc10d9814fb2819e94a5be42d065179",
+    "r04.csv": "0bb8ab8f477397cc84b93720cada9f99d6ef932cb248c2dd5664a11c06d83e7f",
+    "r08.csv": "8adb82b6a03af013d69ff70138ec0c7963d86a11142d179be2a69fb0f27815fb",
+    "r12.csv": "36462373eca66be92f0db3d52ab24a0ba5d38418d8ca6cce2119e9786b05dbc1",
+    "r16.csv": "d17d5d3780e296ce51617c2f558be15a937f98277f818f38f0bb734c7ce3d19a",
+    "uniform.csv": "8b67b36e01a8f7c4157938a84550e60eac32a836d9890c5d7ff7eae0b261ac11",
+    "equal.csv": "35020874844b4e371e8c9b082ccd8672e0f37f5e45b10f8264c151688bf99250"
+  },
+  "preregistration_sha256": "a22fd84533385edb57ead6e0d2856409cd0aff0f8d4df1e3c82d9e3c806522ed",
+  "hypotheses_met": {
+    "H1_shallow_tail": true,
+    "H2_depth_change": true,
+    "uniform_control": true,
+    "equal_effort_counterexample": true
+  }
+}

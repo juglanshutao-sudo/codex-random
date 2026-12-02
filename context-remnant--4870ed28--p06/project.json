@@ -1,0 +1,13 @@
+{
+  "project_id": "20261202-4870ed28-P06",
+  "batch_id": "20261202-4870ed28",
+  "title": "测试余迹 · Context Remnant",
+  "category": "C",
+  "summary": "按测试上下文预演移除操作，列出失去最后见证的源码行、仍有见证的行和原有盲区。",
+  "version": "V1",
+  "status": "待独立审查",
+  "owner": "/root/p06",
+  "run": "python -B run.py impact examples/reports/west.json examples/reports/east.json --drop-test 'test_tariff.py::test_rate[night]' --drop-test 'test_tariff.py::test_rate[storm]'",
+  "demo": "evidence/impact.json",
+  "review": "../_lab/batches/20261202-4870ed28/reviews/P06/"
+}
