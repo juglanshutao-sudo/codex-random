@@ -28,3 +28,12 @@ for(const [i,{noAction,witness}] of witnesses.entries()){
   assert.equal(noAction.won,false);
 }
 console.log("Rules verified: edges, simultaneous spread, immutable state, barrier legality, convergent fronts, early finish, malformed moves, campaign witnesses.");
+const l=E.levels[0], loss=E.debrief(l,[null,null,null]);
+assert.equal(loss.sites.find(s=>s.name==="Cabin").lostOn,3);
+assert.equal(loss.forest,23);
+assert.equal(loss.score,229);
+const win=E.debrief(l,witnesses[0].witness.moves);
+assert.equal(win.sites.filter(s=>s.lostOn===null).length,3);
+assert.equal(win.forest,25);
+assert.equal(win.score,325);
+console.log("Counterfactual debrief verified against both histories: D3 falls on turn three only in the no-barrier patrol.");

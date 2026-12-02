@@ -58,6 +58,16 @@ with sync_playwright() as run:
         p.locator("#prev").click()
         p.locator("#exitReplay").click()
         if n<2:p.locator("#nextReserve").click()
+        if n==0:
+            p.locator('[data-square="B2"]').click()
+            before=record(p)
+            p.locator("#journal").click();p.locator('[data-best="0"]').click()
+            p.locator("#journal").click();p.locator('[data-last="0"]').click()
+            p.locator("#exitReplay").click()
+            assert "B2" in p.locator(".instruction").inner_text()
+            assert p.locator(":focus").get_attribute("data-square")=="B2"
+            assert before==record(p)
+            p.locator('[data-square="B2"]').click()
     p.locator("#nextReserve").click()
     assert "3 of 3 reserves held" in p.locator("#dialogBody").inner_text()
     p.locator('[data-best="0"]').click()
@@ -72,6 +82,21 @@ with sync_playwright() as run:
     p.reload()
     assert "RESERVE LOST" in p.locator(".result").inner_text()
     assert record(p)["last"]["alder"]!=record(p)["best"]["alder"]
+    # At a lost patrol's opening, take the winning branch. Replays and saves stay byte-identical.
+    before=p.evaluate("localStorage.getItem('emberline.reserve.v1')")
+    p.locator("#watch").click();p.locator("#beginTrial").click()
+    for action in witnesses[0]["moves"]: move(p,action)
+    assert "Recorded" in p.locator(".trialTable").inner_text()
+    assert p.locator(".trialTable tr").nth(1).inner_text().split()==["Outcome","Lost","Won"]
+    assert p.locator(".trialTable tr").nth(2).inner_text().split()==["Points","229","325"]
+    p.screenshot(path=here/"alternate.png",full_page=True)
+    assert before==p.evaluate("localStorage.getItem('emberline.reserve.v1')")
+    p.locator("#endTrial").click()
+    assert "Opening position" in p.locator(".result").inner_text()
+    p.locator("#forward").click();p.locator("#beginTrial").click()
+    assert "02" in p.locator("#turn").inner_text()
+    p.reload();assert "RESERVE LOST" in p.locator(".result").inner_text()
+    assert before==p.evaluate("localStorage.getItem('emberline.reserve.v1')")
     assert not errors,errors
     m=browser.new_page(viewport={"width":390,"height":844},device_scale_factor=1,is_mobile=True,has_touch=True)
     m.goto(url);m.locator('[data-square="B5"]').tap()
@@ -81,5 +106,16 @@ with sync_playwright() as run:
     assert "02" in m.locator("#turn").inner_text()
     m.locator("#forecast").tap();assert not m.locator("#forecast").is_checked()
     assert m.evaluate("document.documentElement.scrollWidth===innerWidth")
-    print("Desktop 1280×850, mobile 390×844: 3 campaign wins, 1 loss, reload, keyboard, touch, replay backwards/forwards, unlocks, best retention, no page errors.")
+    m.locator('[data-square="C3"]').tap();m.locator("#advance").tap()
+    m.locator("#advance").tap();m.locator("#advance").tap()
+    m.locator("#watch").tap();m.locator("#forward").tap()
+    m.locator("#beginTrial").tap()
+    # The B5 barrier is inherited. Omitting the second intervention loses the cabin.
+    while m.locator("#advance").count(): m.locator("#advance").tap()
+    assert m.locator(".trialTable tr").nth(1).inner_text().split()==["Outcome","Won","Lost"]
+    m.screenshot(path=here/"alternate-mobile.png",full_page=True)
+    assert m.evaluate("document.documentElement.scrollWidth===innerWidth")
+    m.locator("#endTrial").tap()
+    assert "B5" in m.locator(".result").inner_text()
+    print("Desktop 1280×850, mobile 390×844: 3 campaign wins, 1 loss, reload, keyboard, touch, replay backwards/forwards, unlocks, best retention, nested replay preserves staged barrier and keyboard focus, alternative trial turns a loss into a win with byte-identical storage, no page errors.")
     browser.close()

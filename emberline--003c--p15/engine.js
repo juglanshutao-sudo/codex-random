@@ -53,6 +53,19 @@ const Emberline = (() => {
     if(!Array.isArray(moves) || moves.length>level.turns.length) throw Error("Invalid record");
     return moves.reduce((s,move)=>step(level,s,move===null?null:at(move)),start(level));
   }
-  return {levels,names,coord,at,start,canPlace,forecast,step,result,replay};
+  // Each entry is the first resolved turn in which the original site was lost.
+  function debrief(level,moves) {
+    let current=start(level);
+    const sites=current.cells.flatMap((c,i)=>names[c]?[{name:names[c],coordinate:coord(i),lostOn:null,index:i}]:[]);
+    for(const move of moves) {
+      current=step(level,current,move===null?null:at(move));
+      for(const site of sites) {
+        if(site.lostOn===null && !names[current.cells[site.index]]) site.lostOn=current.turn;
+      }
+    }
+    return {...result(level,current),turn:current.turn,stock:current.stock,
+      forest:current.cells.filter(c=>c===".").length,sites};
+  }
+  return {levels,names,coord,at,start,canPlace,forecast,step,result,replay,debrief};
 })();
 if(typeof module!=="undefined") module.exports=Emberline;
