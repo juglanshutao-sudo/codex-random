@@ -3,6 +3,7 @@ import argparse
 import csv
 from fractions import Fraction
 import json
+from itertools import groupby
 import math
 from pathlib import Path
 import sys
@@ -42,9 +43,26 @@ def json_text(data):
     return json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
 
 
+def ffmetadata(data):
+    """Place cues on media starting at reel origin; simultaneous cues share a chapter."""
+    rate = RATES[data["rate"]]
+    unit = f"{rate.fps.denominator}/{rate.fps.numerator}"
+    lines = [";FFMETADATA1"]
+    for frame, cues in groupby(data["rows"], key=lambda row: row["elapsed_frame"]):
+        title = " | ".join(f"{cue['text']} [T{cue['track']}]" for cue in cues)
+        if "\0" in title or "\r" in title:
+            raise ClockError("FFmetadata chapter titles cannot carry NUL or CR; use JSON for exact text")
+        value = "".join(("\\" + ch) if ch in "\\=;#\n" else ch for ch in title)
+        lines.extend(("[CHAPTER]", "TIMEBASE=" + unit, "START=" + str(frame),
+                      "END=" + str(frame + 1), "title=" + value))
+    return "\n".join(lines) + "\n"
+
+
 def emit(data, args):
     if args.format == "json":
         value = json_text(data)
+    elif args.format == "ffmetadata":
+        value = ffmetadata(data)
     else:
         import io
         buf = io.StringIO(newline="")
@@ -66,15 +84,36 @@ def locate(args):
     if frame < 0:
         raise ClockError("address is before reel origin")
     info, tracks, timeline = load(args.midi, args.encoding)
+    stop = frame + 1 if args.until is None else rate.frame(args.until) - origin
+    if stop <= frame:
+        raise ClockError("OUT address must follow IN within the same reel")
     begin = timeline.inverse(Fraction(frame, 1) / rate.fps)
-    end = timeline.inverse(Fraction(frame + 1, 1) / rate.fps)
+    end = timeline.inverse(Fraction(stop, 1) / rate.fps)
     first = math.ceil(begin)
     last = min(math.ceil(end) - 1, info["end_tick"])
     cues = [dict(cue) for track in tracks for cue in track.cues if first <= cue["tick"] <= last]
     cues.sort(key=lambda row: (row["tick"], row["track"], row["event"]))
+    ticks = [first, last] if first <= last else []
+    if args.until is None:
+        extra = dict(file_ticks_in_frame=ticks)
+    else:
+        extra = dict(until_exclusive=args.until, frame_count=stop-frame, file_ticks_in_range=ticks)
     return dict(address=args.address, elapsed_frame=frame, start_tick_exact=str(begin),
                 end_tick_exclusive_exact=str(end), song_end_tick=info["end_tick"],
-                file_ticks_in_frame=[first, last] if first <= last else [], cues=cues)
+                cues=cues, **extra)
+
+
+def unique_fields(pairs):
+    record = {}
+    for key, value in pairs:
+        if key in record:
+            raise ClockError(f"duplicate JSON field {key!r}")
+        record[key] = value
+    return record
+
+
+def reject_constant(token):
+    raise ClockError(f"invalid JSON numeric constant {token!r}")
 
 
 def run():
@@ -88,8 +127,9 @@ def run():
         sub.add_argument("--start", help="timecode for tick 0, default zero")
         sub.add_argument("--encoding", choices=ENCODINGS, default="utf-8")
     exp.add_argument("--out", type=Path, help="create a new UTF-8 file")
-    exp.add_argument("--format", choices=["json", "csv"], default="csv")
+    exp.add_argument("--format", choices=["json", "csv", "ffmetadata"], default="csv")
     loc.add_argument("address")
+    loc.add_argument("--until", help="optional exclusive OUT timecode for an edit range")
     audit = cmds.add_parser("audit", help="reopen a JSON sheet and check it against its MIDI")
     audit.add_argument("midi", type=Path)
     audit.add_argument("json_sheet", type=Path)
@@ -100,7 +140,8 @@ def run():
     elif args.command == "locate":
         print(json_text(locate(args)), end="")
     else:
-        supplied = json.loads(args.json_sheet.read_text(encoding="utf-8"))
+        supplied = json.loads(args.json_sheet.read_text(encoding="utf-8"),
+                              object_pairs_hook=unique_fields, parse_constant=reject_constant)
         if not isinstance(supplied, dict) or supplied.get("schema") != "conductor-clock/1":
             raise ClockError("unknown JSON cue sheet schema")
         source = supplied.get("source")

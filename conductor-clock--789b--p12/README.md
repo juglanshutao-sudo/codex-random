@@ -1,6 +1,6 @@
 # 指挥轨场记 · Conductor Clock
 
-给画面剪辑师的音乐场记 CLI。把同步标准 MIDI 文件里的 Marker 和 Cue Point 放到指定视频时间线上，按时码找到包含该音乐事件的画面帧。交付 CSV 给剪辑同事，留下 JSON 与原 MIDI 供复核。
+给画面剪辑师的音乐场记 CLI。把同步标准 MIDI 文件里的 Marker 和 Cue Point 放到指定视频时间线上，按时码找到包含该音乐事件的画面帧。交付 CSV 给剪辑同事，留下 JSON 与原 MIDI 供复核，也可将同帧提示作为章节随 Matroska 审片文件一起交接。
 
 ## 开始使用
 
@@ -15,7 +15,7 @@ python3 conductor.py locate examples/shutter-alley.mid '01:00:00;00' --rate 29.9
 bash verify.sh
 ```
 
-`--out` 创建新文件。需要重新导出时选用新的文件名。CSV 以 UTF-8 和标准引号写入，导入电子表格时将时间码、分数和标记文字列设为文本。JSON 另存源 SHA-256、编码、每轨终点、事件数、原始速度变化、帧率与起始标签。每条记录保留轨号和事件序号（从 1 起）、delta-tick 的文件字节位置（从 0 起）、绝对 tick 和原始文字字节。音乐文件始终以只读方式打开。
+`--out` 创建新文件。需要重新导出时选用新的文件名。CSV 以 UTF-8 和标准引号写入，导入电子表格时将时间码、分数和标记文字列设为文本。JSON 审计拒绝任一层级出现重名字段或非标准数值。JSON 另存源 SHA-256、编码、每轨终点、事件数、原始速度变化、帧率与起始标签。每条记录保留轨号和事件序号（从 1 起）、delta-tick 的文件字节位置（从 0 起）、绝对 tick 和原始文字字节。音乐文件始终以只读方式打开。
 
 ### 看片示例
 
@@ -28,6 +28,23 @@ bash verify.sh
 | Foley · Breath | 2880 | 7/2 | 107954 | 01:00:02;02 |
 
 从 `01:00:00;00` 反查，原片内属于这一帧的整数 tick 是 1269 到 1293，匹配 Latch opens。克服帧量化丢失的信息需要同时保留 tick 和帧内偏移。可直接查看[完整场记表](evidence/shutter-sheet.csv)、[原始逆查结果](evidence/shutter-locate.json)和[外部样曲](examples/hapax-demo.mid)。
+
+## 选取剪辑区间、把标记交进样片
+
+填入包含起点的 IN 和排除终点的 OUT，即可取出两个时码之间的原始音乐点。下例跨过小时线和两次变速位置，得到 76 帧、整数 tick 929–2884 和 6 条场记。区间边界的分数 tick 会一起输出。[实际选区](evidence/shutter-selection.json)
+
+```sh
+python3 conductor.py locate examples/shutter-alley.mid '00:59:59;17' --until '01:00:02;03' --start '00:59:58;18'
+python3 conductor.py export examples/shutter-alley.mid --format ffmetadata --start '00:59:58;18' --out cues.ffmeta
+ffmpeg -n -i examples/shutter-reel.mkv -f ffmetadata -i cues.ffmeta -map 0 -map_chapters 1 -c copy reviewed.mkv
+ffprobe -v error -show_chapters reviewed.mkv
+```
+
+媒体起点须与 MIDI 的 tick 0 对齐，视频帧率须与导出选项相同，片长要覆盖最后一个提示。章节以媒体第一个视频帧为零，显示的卷起始时码保留在场记表。每个点占一个画面帧。同帧标记按事件顺序写入一个章节标题，每项附源轨号。这一帧时长用于定位，不能还原循环段的长度。默认 CSV/JSON 继续逐事件交付。
+
+[下载八秒审片样例](examples/shutter-reel.mkv)，在支持 Matroska 章节的播放器里选中 **Latch opens [T2]**，可跳到画面上烧录的 `01:00:00;00`。FFmpeg 另行生成画面上的时码，每个章节的位置可与画面对照。样片为无声定位板，H.264，320×96。[从样片解码的第 42 帧](evidence/shutter-slate.png) · [ffprobe 读回的章节](evidence/shutter-ffprobe.json)
+
+`bash checks/reel.sh new-reel.mkv` 可重新生成八秒片，需带 drawtext、libx264 的 FFmpeg 与可用等宽字体。直接出表只需 Python。已验证容器为 Matroska。FFmetadata 的标题遇到 NUL 或回车会明确报错，原文可用 JSON 保存。
 
 ## 时间与文件约定
 
