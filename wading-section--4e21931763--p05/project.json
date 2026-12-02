@@ -1,0 +1,13 @@
+{
+  "batch_id": "20261202-4e21931763",
+  "project_id": "P05",
+  "title": "一条断面的流量",
+  "category": "C",
+  "core_mechanism": "逐垂线中断面法归算、单点与双点速度合成、两岸及反流分区审计",
+  "status": "v1-awaiting-independent-review",
+  "version": "V1",
+  "keywords": ["水文", "断面测流", "中断面法", "CLI", "USGS"],
+  "run": "python -B section.py examples/deer-creek/section.json examples/deer-creek/observations.csv --out audit",
+  "demo": "evidence/deer-creek/section.svg",
+  "review": "evidence/rounds.md"
+}
