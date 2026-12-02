@@ -1,0 +1,40 @@
+{
+  "native16_input": {
+    "source_mode": "I;16",
+    "range": [
+      2400,
+      53660
+    ],
+    "levels": 1902
+  },
+  "decoded_rgb": {
+    "range": [
+      9,
+      209
+    ],
+    "levels": 168
+  },
+  "quilt": {
+    "width": 84,
+    "height": 72,
+    "rgb_sha256": "8b3e75fb35d4ee74ef197c60c36d5f666171aa4409796c4c9ff663b732e0e248",
+    "levels": 144
+  },
+  "replay": {
+    "width": 84,
+    "height": 72,
+    "rgb_sha256": "8b3e75fb35d4ee74ef197c60c36d5f666171aa4409796c4c9ff663b732e0e248"
+  },
+  "malformed": {
+    "null": {
+      "status": 2,
+      "stderr": "patch-parlor: trace must be a JSON object",
+      "output_exists": false
+    },
+    "[]": {
+      "status": 2,
+      "stderr": "patch-parlor: trace must be a JSON object",
+      "output_exists": false
+    }
+  }
+}

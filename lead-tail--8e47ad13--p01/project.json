@@ -9,10 +9,17 @@
   "project_path": "lead-tail--8e47ad13--p01",
   "inputs_outputs": "需求及交期概率表→服务水平曲线、精确分位数、反例",
   "owner": "/root/p01",
-  "status": "独立评审中",
+  "status": "V3复验中",
   "claim_sequence": 962,
   "exploratory": true,
-  "version": "5fd7c326865e8769522fa4243e7e81213fdab813",
+  "version": "4ee5e5a4a503a0bfdb2bf7af403cb8d95c2e3838",
   "run": "./verify.sh",
-  "demo": "README.md"
+  "demo": "evidence/service.png",
+  "title": "交期尾部与安全库存",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/research_l.md",
+    "reviews/research_m.md",
+    "reviews/research_r.md"
+  ]
 }

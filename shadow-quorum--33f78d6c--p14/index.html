@@ -8,15 +8,16 @@
 <main>
   <section class="play" aria-label="落子棋台">
     <header class="board-head"><div><span class="kicker">THE BOARD</span><h2>双庭棋盘</h2></div><button id="lines" type="button" aria-pressed="true">显示视线</button></header>
+    <div class="board-state"><span id="board-state"></span><span id="board-score"></span></div>
     <div class="slate">
       <div class="letters" aria-hidden="true"></div><div class="numbers" aria-hidden="true"></div>
       <div class="field"><div id="board" aria-label="棋盘，方向键移动，回车选格"></div><svg id="beams" aria-hidden="true" viewBox="0 0 700 700"></svg></div>
     </div>
-    <div class="legend"><span><i class="legend-red"></i>朱席</span><span><i class="legend-blue"></i>青席</span><span><i class="legend-wall"></i>石墙</span><span><i class="legend-line"></i>可见选票</span></div>
+    <div class="legend"><span><i class="legend-red"></i>朱席</span><span><i class="legend-blue"></i>青席</span><span><i class="legend-wall"></i>石墙</span><span><i class="legend-line"></i>可见选票</span><span id="change-legend" hidden><i class="legend-change"></i>归属变化</span></div>
   </section>
   <aside aria-label="对局与审计">
-    <section class="turn-panel"><div class="spread"><span class="kicker">TO MOVE</span><span id="mode"></span></div><div class="turn-title"><i id="turn-mark"></i><h2 id="turn"></h2></div><p id="hint"></p><div id="preview"></div><button id="place" class="primary" disabled>请先选择空格</button><div id="progress"></div></section>
-    <section class="ledger"><div class="spread"><h2>领地计分</h2><span id="neutral"></span></div><div class="scores"><div><span class="sname red">▲ 朱席</span><b id="red-score"></b></div><div class="versus">／</div><div><span class="sname blue">● 青席</span><b id="blue-score"></b></div></div><div class="scorebar" aria-hidden="true"><i></i><i></i><i></i></div><details id="audit"><summary>逐区验票</summary><div id="zones"></div><p class="minor">点选一行标出整区。点空格可查该格收到的两方票数。</p></details></section>
+    <section class="turn-panel"><div class="spread"><span class="kicker" id="turn-label">TO MOVE</span><span id="mode"></span></div><div class="turn-title"><i id="turn-mark"></i><h2 id="turn"></h2></div><p id="hint"></p><div id="preview"></div><div class="placement"><button id="place" class="primary" disabled>请先选择空格</button><button id="cancel" hidden>取消试摆</button></div><div id="progress"></div><details id="reply" hidden><summary>试算对手应手</summary><p id="variation"></p></details></section>
+    <section class="ledger"><div class="spread"><h2 id="ledger-title">领地计分</h2><span id="neutral"></span></div><div class="scores"><div><span class="sname red">▲ 朱席</span><b id="red-score"></b></div><div class="versus">／</div><div><span class="sname blue">● 青席</span><b id="blue-score"></b></div></div><p id="baseline" hidden></p><div class="scorebar" aria-hidden="true"><i></i><i></i><i></i></div><details id="audit"><summary>逐区验票</summary><div id="zones"></div><div id="sources" hidden></div><p class="minor">选一区查各枚棋子的投票格。再选同一区可收起。</p></details></section>
     <section class="record"><div class="spread"><h2>棋谱</h2><button id="undo" type="button" class="text-button">悔棋</button></div><div class="timeline"><button id="prev" type="button" aria-label="上一手">‹</button><span id="time"></span><button id="next" type="button" aria-label="下一手">›</button></div><button id="live" type="button" hidden>回到最新局面</button></section>
   </aside>
 </main><p id="storage" role="status" hidden></p><span id="announce" class="sr" role="status" aria-live="polite" aria-atomic="true"></span>

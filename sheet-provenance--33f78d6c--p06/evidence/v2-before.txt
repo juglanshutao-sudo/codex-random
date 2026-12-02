@@ -1,0 +1,30 @@
+test_long_fields_through_every_entrypoint (test_workflow.Workflow.test_long_fields_through_every_entrypoint) ... 
+  test_long_fields_through_every_entrypoint (test_workflow.Workflow.test_long_fields_through_every_entrypoint) (width=131073) ... FAIL
+  test_long_fields_through_every_entrypoint (test_workflow.Workflow.test_long_fields_through_every_entrypoint) (width=262144) ... FAIL
+
+======================================================================
+FAIL: test_long_fields_through_every_entrypoint (test_workflow.Workflow.test_long_fields_through_every_entrypoint) (width=131073)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-source/sheet-provenance--33f78d6c--p06/tests/test_workflow.py", line 112, in test_long_fields_through_every_entrypoint
+    self.cli("assemble", config, bundle)
+  File "/workspace/lab-source/sheet-provenance--33f78d6c--p06/tests/test_workflow.py", line 25, in cli
+    self.assertEqual(p.returncode, 0 if ok else 2, p.stderr)
+AssertionError: 2 != 0 : sheet-provenance: a: record 2, line 2: field larger than field limit (131072)
+
+
+======================================================================
+FAIL: test_long_fields_through_every_entrypoint (test_workflow.Workflow.test_long_fields_through_every_entrypoint) (width=262144)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-source/sheet-provenance--33f78d6c--p06/tests/test_workflow.py", line 112, in test_long_fields_through_every_entrypoint
+    self.cli("assemble", config, bundle)
+  File "/workspace/lab-source/sheet-provenance--33f78d6c--p06/tests/test_workflow.py", line 25, in cli
+    self.assertEqual(p.returncode, 0 if ok else 2, p.stderr)
+AssertionError: 2 != 0 : sheet-provenance: a: record 2, line 2: field larger than field limit (131072)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.534s
+
+FAILED (failures=2)

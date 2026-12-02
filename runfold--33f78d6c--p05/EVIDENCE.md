@@ -18,7 +18,7 @@
 
 ## 验证现场原始文件
 
-从 issue 的[原始附件](https://github.com/MediaArea/BWFMetaEdit/files/5538229/FADGIMarkerFiles.zip)下载到本地工作目录，执行以下命令。脚本固定四个文件的 SHA-256，在临时目录测试，不解压外部路径名。结果保存在 [field-results.json](evidence/field-results.json)。
+从 issue 的[原始附件](https://github.com/MediaArea/BWFMetaEdit/files/5538229/FADGIMarkerFiles.zip)下载到本地工作目录，执行以下命令。脚本固定四个文件的 SHA-256，在临时目录测试，不解压外部路径名。V1 原始结果在 [field-results.json](evidence/field-results.json)。下列命令复现 [V3 结果](evidence/field-results-v3.json)。
 
 ```sh
 python3 evidence/check_corpus.py FADGIMarkerFiles.zip
@@ -30,5 +30,8 @@ python3 evidence/check_corpus.py FADGIMarkerFiles.zip
 | --- | --- | --- | --- |
 | V0 检验不重编码能否保留奇数块与音频 | 8 帧 RIFF 实验生成两个只改一字节标签的文件，按块读取原始填充和音频散列 | 修改前后 JUNK 填充均为 0xa5，音频 SHA-256 均为 `8a851ff82ee7048ad09ec3847f1ddf44944104d2cbd17ef4e3db22c6785a0d45` | 完整容器操作、错误路径及现场样本待核实 |
 | V1 完成校订全流程 | 加入 CLI、整数帧和范围验证、原块复制、散列绑定及无覆盖发布。交叉测试发现 FFmpeg 7.1.5 在遇到第一个非 labl 子块后可能漏报其后的标签，于是把新增标签放在 adtl 子块之首，已有子块仍保持相对顺序 | 9 项公开入口测试通过，含 FFmpeg 保存重读。4 份外部样本均逐字节往返，两份有标准 cue 的样本改名后 FFmpeg 与 Runfold 读数一致 | 需独立审查；不同 WAVE 应用的私有标记语义尚无互操作保证 |
+| V2 修复 W05-1 | 将按块名推断循环改为读 `smpl` 头的循环计数、校验 24 字节循环记录与厂商数据边界。支持零循环块中的调音信息及额外保留字节，实际循环仍禁止移动已有标记 | 修复前零循环移位返回 2；修复后 12 项测试通过。零循环输出重开为新帧，smpl 和 PCM 保持完全相等；含一个真实循环的夹具拒绝移位，允许改名并原样保留循环。见 [测试输出](evidence/v2-tests.txt) | 现存循环播放语义牵涉采样器，不提供重定时 |
+| V3 让交接双方复核派生文件和母带 | 扩展 apply 输出为带版本回执，新增只读 verify。分别计算整份派生文件、音频和母带的 SHA-256；收件人可使用重命名的文件，持有母带时可一并校验 | 14 项测试通过；单字节标签变动报告整文件不符、音频相同，单样本变动报告音频不符，错配母带被拒绝。四份现场样本再次逐字节往返；Adobe 与 DSP Quattro 的已编辑文件完成三项交接核验。DSP Quattro 文件有 60 字节 smpl 载荷，却声明零循环。FFmpeg 读到标记从 110720 移至 110721，smpl 全部字节与 PCM 均保持原样。见 [测试输出](evidence/v3-tests.txt) 和 [跨应用实测](evidence/field-results-v3.json) | 回执采用可信渠道交接；不鉴别作者身份。现场数据里的两份专用标记文件只有原样保存能力 |
 
-当前结果为作者实测记录。独立复验另由批次评审绑定版本。
+V1 审查人 `/root/workflow_review` 在提交 `2500e5f3817b4f36f75f4327e4429e25751711f2` 的独立副本复现 24 位、48 kHz 的零循环误拒，确认已有四份现场文件的无改动往返和 FFmpeg 改名读回。以上 V2/V3 数字为作者复验，批次评审另行签发独立复验结果。V3 的设计采用 BWF MetaEdit 对音频载荷的测量边界，将归档后的整文件与母带识别也明确记录在可转交的回执中。[BWF MetaEdit 音频校验说明](https://mediaarea.net/BWFMetaEdit/md5)
+

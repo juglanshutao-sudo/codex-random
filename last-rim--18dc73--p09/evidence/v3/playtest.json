@@ -1,0 +1,36 @@
+{
+  "browser": "156.0.8078.79",
+  "desktop": [
+    1280,
+    900
+  ],
+  "touch": [
+    390,
+    844
+  ],
+  "terminal": {
+    "white": 39,
+    "black": 25
+  },
+  "firstChapterMistake": {
+    "move": "A1",
+    "flips": 8,
+    "loss": 18
+  },
+  "thirdChapterLoss": 25,
+  "checks": [
+    "legal move gating",
+    "direction gating",
+    "wrong and correct predictions",
+    "AI turn",
+    "forced pass",
+    "end and score",
+    "review navigation",
+    "retry from earlier turn",
+    "reset",
+    "per-chapter persistence",
+    "corrupt save recovery",
+    "mobile no overflow"
+  ],
+  "pageErrors": []
+}

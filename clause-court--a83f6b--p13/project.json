@@ -11,15 +11,26 @@
   "path": "clause-court--a83f6b--p13",
   "owner": "/root/p13",
   "exploratory": false,
-  "status": "V3 待独立复验",
-  "acceptance": "pending",
+  "status": "已交付",
+  "acceptance": "passed",
   "registration_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
   "claim_event": "72d5af11-2b3d-40da-a46a-9b542ff3fbd8",
   "versions": {
-    "v1": "db1332abc6f8321b32ae097d1401a4d5b6a62a9c"
+    "v1": "db1332abc6f8321b32ae097d1401a4d5b6a62a9c",
+    "final": "f0cdb27304aeae7cfe934da8e1bcbde49000121d"
   },
   "version": "f0cdb27304aeae7cfe934da8e1bcbde49000121d",
   "demo": "evidence/v3-rehearsal.txt",
   "source": "README.md",
-  "run": "python -B court.py alternatives examples/rehearsal.cnf -o new-bundle"
+  "run": "python -B court.py alternatives examples/rehearsal.cnf -o new-bundle",
+  "review": "docs/reviews/README.md",
+  "reviews": [
+    {
+      "reviewer": "/root/systems",
+      "role": "systems",
+      "revision": "f0cdb27304aeae7cfe934da8e1bcbde49000121d",
+      "verdict": "pass",
+      "report": "docs/reviews/P13-systems-final.md"
+    }
+  ]
 }

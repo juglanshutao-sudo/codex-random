@@ -1,0 +1,41 @@
+{
+  "family": "drift",
+  "seed": 100,
+  "event": 1792,
+  "level": 0,
+  "credit": 217856,
+  "recent_gets": 256,
+  "recent_misses": 217,
+  "cold": {
+    "id": 16,
+    "key_range": [
+      512,
+      1790
+    ],
+    "intersections": [
+      [
+        576,
+        1726
+      ]
+    ],
+    "input_bytes": 3072,
+    "uniform_keys": 1151,
+    "recent_misses": 12
+  },
+  "heat": {
+    "id": 3,
+    "key_range": [
+      768,
+      1790
+    ],
+    "intersections": [
+      [
+        768,
+        1726
+      ]
+    ],
+    "input_bytes": 3072,
+    "uniform_keys": 959,
+    "recent_misses": 12
+  }
+}

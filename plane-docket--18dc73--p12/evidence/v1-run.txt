@@ -1,0 +1,10 @@
+examples/ordered.ome.tif exit 0 all rows {'mapped': 12} selected 12
+examples/sparse.ome.tif exit 1 all rows {'mapped': 10, 'missing': 14} selected 24
+examples/skip.ome.tif exit 1 all rows {'mapped': 5, 'missing': 19} selected 24
+examples/reverse.ome.tif exit 0 all rows {'mapped': 6} selected 6
+examples/conflict.ome.tif exit 1 all rows {'coordinate_conflict': 2, 'missing': 1} selected 3
+examples/official/tubhiswt_C0.ome.tif exit 0 all rows {'mapped': 2} selected 2
+--plane 0 0 1 image,z,t,c,status,file,ifd,uuid,source
+Image:0,0,0,1,mapped,tubhiswt_C1.ome.tif,0,urn:uuid:85a5ab3e-0ead-498f-b2cb-3531ea0788ef,Image:0/TiffData[2]
+--page tubhiswt_C1.ome.tif 0 image,z,t,c,status,file,ifd,uuid,source
+Image:0,0,0,1,mapped,tubhiswt_C1.ome.tif,0,urn:uuid:85a5ab3e-0ead-498f-b2cb-3531ea0788ef,Image:0/TiffData[2]

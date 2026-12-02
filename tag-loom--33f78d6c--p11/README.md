@@ -31,6 +31,7 @@ python loom.py desk.sqlite queue --all
 python loom.py desk.sqlite export audit > decisions.jsonl
 python loom.py desk.sqlite export training > updated.jsonl
 python loom.py next.sqlite train updated.jsonl
+python loom.py desk.sqlite diagnose --margins 0 1 4
 python loom.py desk.sqlite evaluate data/holdout.jsonl
 ```
 
@@ -46,11 +47,42 @@ python loom.py desk.sqlite evaluate data/holdout.jsonl
 
 同一收件重复导入可安全重试。同号正文或来源改变、同一正规化文本换号、标签缺失等错误会使整批回滚。审核允许接受建议、指定其他已训练类别或排除超出范围的工单。训练导出保留初始样本、最新已确认的样本及其审核历史，待审和排除项留在审计导出中。对初始语料的更正应在训练导出中编辑，再创建新库。分开保存各版库即可追查旧模型的输出。
 
+### 人工可以凭纸档判断的编号
+
+仅有 `123-456/2026` 的收件可以按纸质原件签给处置组。`show` 和 `queue --all` 会给出人工标签及 `training_use: audit_only_no_terms`。训练导出保留这份工单的全文、标签、模型建议与签注，新库仍可导出这些来源记录。模型跳过其中没有可学习词项的行，建库回执用 `documents` 表示全部存档行数，用 `learned_documents` 表示实际贡献词频的行数，并以 `audit_only_ids` 点明被跳过的编号。陌生词仍然可以进入下一轮词表。如果初始语料的某个类别全部由纯数字或停用词构成，建库会要求补充有词项的样本。
+
+[数字工单改判与再训练的实际回执](evidence/v2-number.json)
+
 ## 模型和拒答
 
 `model.py` 从样本正文统计各类别词数，使用二值词频、加一平滑的多项式朴素贝叶斯和统一先验。训练时以 NFKC、大小写折叠、停用词处理和词去重生成特征；连续汉字取二元组。模型按每类已知词对数似然之和排序。重复同一个词不会放大权重。每个解释词的贡献是该词在首选与次选之间的对数似然差，显示按绝对值最大的八项。
 
 默认至少需要 2 个已知词，已知词占比至少 0.35，首选与次选的对数分差至少 1；并列一直送审。这三个阈值可以在建库时用 `--min-known`、`--min-coverage`、`--min-margin` 调整。分差以自然对数计，不是预测正确率。模型标识由训练快照、分词及打分版本、阈值计算，可在重开数据库或审核导出时核对。训练只在单机进行，每次处理批次会从库中的快照重建词频，设计对象是小型档案台。
+
+## 比较分差门槛与改判的作用
+
+`diagnose` 只读取当前库的训练快照，每次把一个来源组整体留下，用其余组重新训练分类器。每个能评估的训练样本只作为留组样本打分一次，再按指定门槛统计建议、错误和弃答。若抽走一个组就使某类失去全部训练样本，报告将列出跳过的组、条数和缺失类别。入档但没有词项的样本列在 `audit_only_ids`。命令不会修改库的阈值。耗时随来源组数量与训练集规模增长。
+
+在内置 109 段训练材料上，20 个来源组均可留出。保留相同的最低词数与词汇覆盖率，只改变最低分差，可观察审核量的变化。
+
+| 最低分差 | 给出建议 | 建议有误 | 留给人工 |
+| ---: | ---: | ---: | ---: |
+| 0 | 102 | 10 | 7 |
+| 1（当前） | 85 | 4 | 24 |
+| 4 | 49 | 0 | 60 |
+
+49 条中观察到零错误的数据量有限，不能保证新档案零误派。上表是训练集内的分组诊断；下一节的 42 段固定留出集独立报告。阈值没有根据留出结果调整。[每类、各来源组及阈值的原始输出](evidence/v3-diagnostics.json)
+
+要观察一次人工纠正如何改变后续案例，先运行三分钟演示，再把同一份新便条交给新旧两版：
+
+```sh
+python loom.py ./desk-demo/desk.sqlite route examples/feedback-probe.jsonl
+python loom.py ./desk-demo/next.sqlite route examples/feedback-probe.jsonl
+python loom.py ./desk-demo/desk.sqlite show probe-copy
+python loom.py ./desk-demo/next.sqlite show probe-copy
+```
+
+便条要求制像台复印时间表。初版弃答，分差为 0.361441；采纳 `memo-047` 的人工改判后，新版建议数字化，分差为 2.269878。此便条是专门编写的机制示例，没有参加训练或统计评估。[两版预测及贡献词](evidence/v3-feedback.json)
 
 ## 真实数据与结果
 
@@ -84,4 +116,4 @@ python -B tools/v0.py
 python -B -m unittest -v
 ```
 
-[迭代和验证记录](ITERATIONS.md)
+[迭代和验证记录](ITERATIONS.md) · [独立 V1 工作流审查](reviews/workflow-v1.md)

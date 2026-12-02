@@ -9,8 +9,8 @@ import numpy as np
 from pulse import METHODS, classify, diagnose, window_power
 
 
-def generated_trials():
-    for seed in range(1001, 1025):
+def generated_trials(seeds=range(1001, 1025)):
+    for seed in seeds:
         rng = np.random.default_rng(seed)
         nights = np.sort(rng.choice(30, 20, replace=False))
         offsets = rng.uniform(-1, 1, len(nights))

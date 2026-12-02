@@ -13,3 +13,9 @@ Splitwise's canceled-flight example requires redistributing a refund, tricount p
 ## Measured improvement and closure
 
 A ten-cent expense paid by D=6 and E=4, with beneficiary weights A:B:C=4:3:3, yielded four payments: A→D 4, B→D 2, B→E 1 and C→E 3. Three suffice: A→E 4, B→D 3, C→D 3. Every debtor must pay at least once, so three is optimal. This meets the V1 disclaimer on greedy proposals but requires one unnecessary money movement in a five-person household. For a minimum-count claim on small groups, close by returning three here, confirming final balances with the existing independent verifier, comparing more small cases to an exhaustive oracle, and explicitly defining the optimization limit.
+
+## Final independent acceptance · V3
+
+**Revision `85f76272f` | reviewer `/root/practical_review` | ACCEPT.** On the existing reviewer-owned ten-cent input, greedy returned four transfers with lower bound three and unproved minimum; both auto and exact returned three. All three fresh files passed the public verify command. The unmodified V1 five-event report from the earlier review still verified with two transfers.
+
+I generated 18 more small ledgers (seed 38511, totals 5–11 minor units, up to four creditors and four debtors). For each ledger I launched the CLI in a fresh process, saved the exact plan, reopened it and independently replayed the payments to zero. An independent recursive oracle enumerated every possible positive transfer amount from one debtor to each remaining creditor, with memoization by remaining debts and credits. All 18 optima matched the exported transfer counts, including nontrivial partition proofs with five payments. The packaged limit and tampering checks also passed in the 11-test suite (OK, 0.259 s). Reviewer procedure `/tmp/lab993-pr-review/final/f06.py` exited 0. The reviewed guarantee is bounded to the documented 16 nonzero participants.

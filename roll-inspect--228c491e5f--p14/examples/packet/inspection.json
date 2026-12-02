@@ -1,0 +1,427 @@
+{
+  "lot": "FIELD TRIAL 27",
+  "inspector": "Sample inspection desk",
+  "contract": {
+    "id": "DEMO-COTTON / rev 2",
+    "roll_limit_per_100yd2": 30,
+    "lot_limit_per_100yd2": 25,
+    "hole_rule": "split_25mm",
+    "continuous_rule": "four_per_touched_yard",
+    "yard_cap": 4
+  },
+  "points": 30,
+  "area_yd2": "175",
+  "score_exact": "120/7",
+  "decision": "RECHECK",
+  "reason": "Isolate failed rolls before lot release: METRIC-20",
+  "rolls": [
+    {
+      "id": "REFERENCE-120",
+      "units": [
+        "yd",
+        "in",
+        "in"
+      ],
+      "area_yd2": "150",
+      "length_yd": "120",
+      "segments": [
+        {
+          "start_yd": "0",
+          "end_yd": "120",
+          "width_in": "45"
+        }
+      ],
+      "points": 22,
+      "score_exact": "44/3",
+      "decision": "ACCEPT",
+      "defects": [
+        {
+          "id": "A01",
+          "kind": "mark",
+          "at": "3",
+          "to": "",
+          "across": "4",
+          "size": "2",
+          "note": "Light slub",
+          "rule": "≤3 in",
+          "at_yd": "3",
+          "to_yd": "3",
+          "across_in": "4",
+          "first_yard": 4,
+          "last_yard": 4,
+          "raw": 1
+        },
+        {
+          "id": "A02",
+          "kind": "mark",
+          "at": "14",
+          "to": "",
+          "across": "30",
+          "size": "2",
+          "note": "Broken pick",
+          "rule": "≤3 in",
+          "at_yd": "14",
+          "to_yd": "14",
+          "across_in": "30",
+          "first_yard": 15,
+          "last_yard": 15,
+          "raw": 1
+        },
+        {
+          "id": "A03",
+          "kind": "mark",
+          "at": "22",
+          "to": "",
+          "across": "17",
+          "size": "1",
+          "note": "Oil spot",
+          "rule": "≤3 in",
+          "at_yd": "22",
+          "to_yd": "22",
+          "across_in": "17",
+          "first_yard": 23,
+          "last_yard": 23,
+          "raw": 1
+        },
+        {
+          "id": "A04",
+          "kind": "mark",
+          "at": "34",
+          "to": "",
+          "across": "28",
+          "size": "2",
+          "note": "Thick yarn",
+          "rule": "≤3 in",
+          "at_yd": "34",
+          "to_yd": "34",
+          "across_in": "28",
+          "first_yard": 35,
+          "last_yard": 35,
+          "raw": 1
+        },
+        {
+          "id": "A05",
+          "kind": "mark",
+          "at": "41",
+          "to": "",
+          "across": "14",
+          "size": "2",
+          "note": "Slub",
+          "rule": "≤3 in",
+          "at_yd": "41",
+          "to_yd": "41",
+          "across_in": "14",
+          "first_yard": 42,
+          "last_yard": 42,
+          "raw": 1
+        },
+        {
+          "id": "A06",
+          "kind": "mark",
+          "at": "55",
+          "to": "",
+          "across": "23",
+          "size": "4",
+          "note": "Reed mark",
+          "rule": "(3,6] in",
+          "at_yd": "55",
+          "to_yd": "55",
+          "across_in": "23",
+          "first_yard": 56,
+          "last_yard": 56,
+          "raw": 2
+        },
+        {
+          "id": "A07",
+          "kind": "mark",
+          "at": "63",
+          "to": "",
+          "across": "19",
+          "size": "5",
+          "note": "Dark pick",
+          "rule": "(3,6] in",
+          "at_yd": "63",
+          "to_yd": "63",
+          "across_in": "19",
+          "first_yard": 64,
+          "last_yard": 64,
+          "raw": 2
+        },
+        {
+          "id": "A08",
+          "kind": "mark",
+          "at": "69",
+          "to": "",
+          "across": "33",
+          "size": "6",
+          "note": "Weft bar",
+          "rule": "(3,6] in",
+          "at_yd": "69",
+          "to_yd": "69",
+          "across_in": "33",
+          "first_yard": 70,
+          "last_yard": 70,
+          "raw": 2
+        },
+        {
+          "id": "A09",
+          "kind": "mark",
+          "at": "79",
+          "to": "",
+          "across": "8",
+          "size": "9",
+          "note": "Oil streak",
+          "rule": "(6,9] in",
+          "at_yd": "79",
+          "to_yd": "79",
+          "across_in": "8",
+          "first_yard": 80,
+          "last_yard": 80,
+          "raw": 3
+        },
+        {
+          "id": "A10",
+          "kind": "mark",
+          "at": "92",
+          "to": "",
+          "across": "40",
+          "size": "10",
+          "note": "Weft bar",
+          "rule": ">9 in",
+          "at_yd": "92",
+          "to_yd": "92",
+          "across_in": "40",
+          "first_yard": 93,
+          "last_yard": 93,
+          "raw": 4
+        },
+        {
+          "id": "A11",
+          "kind": "mark",
+          "at": "114",
+          "to": "",
+          "across": "22",
+          "size": "12",
+          "note": "Reed mark",
+          "rule": ">9 in",
+          "at_yd": "114",
+          "to_yd": "114",
+          "across_in": "22",
+          "first_yard": 115,
+          "last_yard": 115,
+          "raw": 4
+        }
+      ],
+      "yards": [
+        {
+          "yard": 4,
+          "entries": [
+            [
+              "A01",
+              1
+            ]
+          ],
+          "raw": 1,
+          "points": 1
+        },
+        {
+          "yard": 15,
+          "entries": [
+            [
+              "A02",
+              1
+            ]
+          ],
+          "raw": 1,
+          "points": 1
+        },
+        {
+          "yard": 23,
+          "entries": [
+            [
+              "A03",
+              1
+            ]
+          ],
+          "raw": 1,
+          "points": 1
+        },
+        {
+          "yard": 35,
+          "entries": [
+            [
+              "A04",
+              1
+            ]
+          ],
+          "raw": 1,
+          "points": 1
+        },
+        {
+          "yard": 42,
+          "entries": [
+            [
+              "A05",
+              1
+            ]
+          ],
+          "raw": 1,
+          "points": 1
+        },
+        {
+          "yard": 56,
+          "entries": [
+            [
+              "A06",
+              2
+            ]
+          ],
+          "raw": 2,
+          "points": 2
+        },
+        {
+          "yard": 64,
+          "entries": [
+            [
+              "A07",
+              2
+            ]
+          ],
+          "raw": 2,
+          "points": 2
+        },
+        {
+          "yard": 70,
+          "entries": [
+            [
+              "A08",
+              2
+            ]
+          ],
+          "raw": 2,
+          "points": 2
+        },
+        {
+          "yard": 80,
+          "entries": [
+            [
+              "A09",
+              3
+            ]
+          ],
+          "raw": 3,
+          "points": 3
+        },
+        {
+          "yard": 93,
+          "entries": [
+            [
+              "A10",
+              4
+            ]
+          ],
+          "raw": 4,
+          "points": 4
+        },
+        {
+          "yard": 115,
+          "entries": [
+            [
+              "A11",
+              4
+            ]
+          ],
+          "raw": 4,
+          "points": 4
+        }
+      ]
+    },
+    {
+      "id": "METRIC-20",
+      "units": [
+        "m",
+        "cm",
+        "mm"
+      ],
+      "area_yd2": "25",
+      "length_yd": "20",
+      "segments": [
+        {
+          "start_yd": "0",
+          "end_yd": "10",
+          "width_in": "36"
+        },
+        {
+          "start_yd": "10",
+          "end_yd": "20",
+          "width_in": "54"
+        }
+      ],
+      "points": 8,
+      "score_exact": "32",
+      "decision": "REJECT",
+      "defects": [
+        {
+          "id": "B01",
+          "kind": "run",
+          "at": "0.9144",
+          "to": "2.7432",
+          "across": "40",
+          "size": "",
+          "note": "Continuous warp streak",
+          "rule": "four_per_touched_yard",
+          "at_yd": "1",
+          "to_yd": "3",
+          "across_in": "2000/127",
+          "first_yard": 2,
+          "last_yard": 3,
+          "raw": 8
+        },
+        {
+          "id": "B02",
+          "kind": "hole",
+          "at": "0.9144",
+          "to": "",
+          "across": "30",
+          "size": "25",
+          "note": "Pin opening",
+          "rule": "split_25mm",
+          "at_yd": "1",
+          "to_yd": "1",
+          "across_in": "1500/127",
+          "first_yard": 2,
+          "last_yard": 2,
+          "raw": 2
+        }
+      ],
+      "yards": [
+        {
+          "yard": 2,
+          "entries": [
+            [
+              "B01",
+              4
+            ],
+            [
+              "B02",
+              2
+            ]
+          ],
+          "raw": 6,
+          "points": 4
+        },
+        {
+          "yard": 3,
+          "entries": [
+            [
+              "B01",
+              4
+            ]
+          ],
+          "raw": 4,
+          "points": 4
+        }
+      ]
+    }
+  ]
+}

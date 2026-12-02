@@ -31,3 +31,7 @@
 **已执行的独立期望。** Etar 样本事件为 2024-10-05 13:00 英国夏令时，提前 30、25、5 分钟应为 11:30、11:35、11:55 UTC。Thunderbird 样本为 2024-10-23 15:00 英国夏令时，提前 45 和 15 分钟应为 13:15、13:45 UTC。执行 `python -B tests/check_public_exports.py` 后从写好的 JSON 重新读出九个时刻，三份固定样本全部与断言一致。保留 [V1](public-exports-v1.txt) 和 [V3](public-exports-v3.txt) 原始 CLI 检查输出供比较。
 
 **边界。** 运行 `python -B -m unittest discover -s tests -v`，共 13 项通过。四个新用例覆盖同名系统区被文件定义覆盖、远期生效、换时缺口/回拨、精确时长进入回拨第二小时及不支持规则退出。余下界限是复杂 VTIMEZONE 规则、事件级循环和账户提醒设置。V2 独立评审与复验由批次协调者归档。
+
+## V2 · 独立审查结案
+
+完整记录见 [独立审查](independent-review/README.md)。本项目受审源码提交为 `a22611eb5fd95aad64856a67b5bacd15ec22e0e9`。各份评审列有自己实际检查的版本、附加输入、观察与问题处理。

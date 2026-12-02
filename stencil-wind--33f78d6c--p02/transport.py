@@ -1,6 +1,6 @@
 """Cell-averaged constant-speed transport on the periodic unit interval."""
 from dataclasses import dataclass
-from math import ceil, isfinite
+from math import ceil, fmod, isfinite
 
 import numpy as np
 
@@ -30,7 +30,11 @@ class Case:
 def exact(case, time):
     """Analytic cell averages. Interval intersections handle wrapped hat edges."""
     n = case.cells
-    shift = (case.phase / n + case.speed * time) % 1.0
+    # Reduce each displacement before adding them. A huge integer phase can
+    # otherwise round away the entire travel distance of an ordinary run.
+    initial = fmod(case.phase, n) / n
+    travel = fmod(case.speed * time, 1.0)
+    shift = (initial + travel) % 1.0
     left = np.arange(n) / n
     if case.shape == "sine":
         centers = left + 0.5 / n

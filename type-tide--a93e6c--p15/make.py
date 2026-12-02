@@ -16,7 +16,7 @@ def encode(output):
     with tempfile.TemporaryDirectory(dir=output.parent) as temp:
         staged=Path(temp)/"edition.mp4"
         args=["ffmpeg","-v","error","-y","-f","rawvideo","-pixel_format","rgb24","-video_size",
-              f"{W}x{H}","-framerate",str(FPS),"-i","-","-an","-c:v","libx264","-threads","2",
+              f"{W}x{H}","-framerate",str(FPS),"-i","-","-an","-c:v","libx264","-threads","1",
               "-preset","fast","-crf","19","-pix_fmt","yuv420p","-movflags","+faststart",
               "-metadata","title="+SCORE["english_title"],str(staged)]
         with subprocess.Popen(args,stdin=subprocess.PIPE) as proc:

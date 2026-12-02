@@ -57,6 +57,27 @@
     });
     return {score,votes,regions,regionAt,totals};
   }
+  // Compare the surviving empty cells of the one district affected by a placement.
+  function moveImpact(before, after, move) {
+    const prior = before.regions[before.regionAt[move]];
+    const descendants = new Set(), changed = [];
+    for (const cell of prior.cells) {
+      const id = after.regionAt[cell];
+      if (id < 0) continue;
+      descendants.add(id);
+      if (after.regions[id].winner !== prior.winner) changed.push(cell);
+    }
+    return {prior, descendants:[...descendants].map(id=>after.regions[id]), changed};
+  }
+  function voteSources(board, audit, regionId, w = W, h = H) {
+    const sources = [];
+    board.forEach((side, origin) => {
+      if (side <= 0) return;
+      const cells = rays(board,origin,w,h).flat().filter(i=>audit.regionAt[i]===regionId);
+      if (cells.length) sources.push({side,origin,cells});
+    });
+    return sources;
+  }
   function position(moves, cursor = moves.length) {
     if (!Array.isArray(moves) || moves.length > LIMIT || !Number.isInteger(cursor) || cursor < 0 || cursor > moves.length)
       throw Error('棋谱长度无效');
@@ -102,7 +123,7 @@
     }
     return selected;
   }
-  const api = {W,H,LIMIT,WALL,OPEN,RED,BLUE,initial,label,player,rays,audit,position,choose};
+  const api = {W,H,LIMIT,WALL,OPEN,RED,BLUE,initial,label,player,rays,audit,moveImpact,voteSources,position,choose};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else target.Quorum = api;
 })(globalThis);

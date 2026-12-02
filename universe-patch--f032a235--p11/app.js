@@ -52,6 +52,7 @@ function selectAddress(target) {
   document.querySelector('#map .selected')?.classList.remove('selected');
   const cell = document.querySelector('[data-channel="' + address + '"]');
   cell.classList.add('selected');
+  $('channel').value = address;
   const owners = board[address - 1];
   $('readout').innerHTML = '<strong>U' + number(universe) + ' / ' + pad(address) + '</strong>' +
     (owners.length ? owners.map(e => esc(e.id) + ' · ' + esc(e.label)).join(' / ') : 'Free channel') +
@@ -120,14 +121,43 @@ function render() {
   };
   const diag = Patch.inspect(project);
   const ready = !diag.issues.length && !diag.pending.length && project.entries.length > 0;
-  $('handoffStatus').textContent = !project.entries.length ? 'Add the first fixture or reservation to prepare a sheet.' :
-    ready ? 'All universes checked. The field sheet includes fixtures and reservations.' :
-    diag.issues.map(c=>'Overlap U' + c.universe + '/' + range(c.start,c.end) + ' (' + c.ids.join(', ') + ')').concat(
-      diag.pending.length ? ['Pending: ' + diag.pending.join(', ')] : []).join(' · ');
+  const blockers = $('handoffStatus');
+  blockers.replaceChildren();
+  const addIssue = (prefix, id) => {
+    const record = project.entries.find(e => e.id === id);
+    const button = document.createElement('button');
+    button.className = 'locate';
+    button.textContent = prefix + ' · U' + number(record.universe) + ' / ' + id;
+    button.onclick = () => locateRecord(record);
+    blockers.append(button);
+  };
+  for (const c of diag.issues) {
+    const label = document.createElement('span');
+    label.textContent = 'Overlap U' + c.universe + '/' + range(c.start,c.end) + ' ';
+    blockers.append(label);
+    for (const id of c.ids) addIssue('Edit', id);
+  }
+  for (const id of diag.pending) addIssue('Pending', id);
+  if (ready || !project.entries.length) blockers.textContent = ready ?
+    'All universes checked. The field sheet includes fixtures and reservations.' :
+    'Add the first fixture or reservation to prepare a sheet.';
   $('csv').disabled = $('print').disabled = !ready;
   $('preview').disabled = !project.entries.length;
   printView();
 }
+
+function locateRecord(record) {
+  universe = record.universe;
+  address = record.start ?? 1;
+  render();
+  const row = project.entries.filter(e => e.universe === universe).indexOf(record);
+  document.querySelector('[data-record="' + row + '"]').focus();
+  editor(record);
+}
+$('jump').onsubmit = event => {
+  event.preventDefault();
+  selectAddress(Number($('channel').value));
+};
 
 function openDialog(title, body, buttons, submit) {
   $('dialogTitle').textContent = title;
@@ -202,7 +232,18 @@ $('universe').onchange = e => {
 $('preview').onclick = () => {
   let proposal;
   try { proposal = Patch.propose(project); }
-  catch (err) { openDialog('Allocation blocked','<p class="diagnosis">' + esc(err.message) + '</p>',cancel,()=>{}); return; }
+  catch (err) {
+    const ids = err.recordIds || [];
+    const links = ids.map((id, i) => '<button type="button" data-locate="' + i + '">Edit ' + esc(id) + '</button>').join('');
+    openDialog('Allocation blocked','<p class="diagnosis">' + esc(err.message) + '</p>' + links,cancel,()=>{});
+    for (const button of $('dialogBody').querySelectorAll('[data-locate]')) {
+      button.onclick = () => {
+        $('dialog').close();
+        locateRecord(project.entries.find(e => e.id === ids[Number(button.dataset.locate)]));
+      };
+    }
+    return;
+  }
   const moves = proposal.moves;
   const content = moves.length ? '<p class="note">Fixed addresses and clear existing patches stay in place.</p>' +
     moves.map(m=>'<div class="diff"><b>' + esc(m.id) + ' · U' + number(m.universe) + '</b><span>' +

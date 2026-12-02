@@ -1,0 +1,22 @@
+test_bad_input_is_actionable (test_bench.BenchTests.test_bad_input_is_actionable) ... ok
+test_budget_and_silence (test_bench.BenchTests.test_budget_and_silence) ... ok
+test_cascade_hidden_state_prevents_false_cycle (test_bench.BenchTests.test_cascade_hidden_state_prevents_false_cycle) ... ok
+test_crossover_clips_second_section (test_bench.BenchTests.test_crossover_clips_second_section) ... ok
+test_cycle_proved_by_full_state (test_bench.BenchTests.test_cycle_proved_by_full_state) ... ok
+test_output_clip_vs_wrap_and_rail (test_bench.BenchTests.test_output_clip_vs_wrap_and_rail) ... ok
+test_rounding_negative_half_and_feedback_sign (test_bench.BenchTests.test_rounding_negative_half_and_feedback_sign) ... ok
+test_singular_unit_pole_and_exact_nyquist_zero (test_bench.BenchTests.test_singular_unit_pole_and_exact_nyquist_zero) ... ok
+test_census_requires_single_small_section (test_hardware.HardwareTests.test_census_requires_single_small_section) ... ok
+test_complete_small_state_partition (test_hardware.HardwareTests.test_complete_small_state_partition) ... ok
+test_linear_tracks_agree_for_exact_coefficients (test_hardware.HardwareTests.test_linear_tracks_agree_for_exact_coefficients) ... ok
+test_partial_sums_overflow_before_cancellation (test_hardware.HardwareTests.test_partial_sums_overflow_before_cancellation) ... ok
+test_dc_retains_small_residual_next_to_a_quantized_pole (test_response.CardinalResponseTests.test_dc_retains_small_residual_next_to_a_quantized_pole) ... ok
+test_exact_zero_numerator_on_a_resolved_denominator (test_response.CardinalResponseTests.test_exact_zero_numerator_on_a_resolved_denominator) ... ok
+test_near_unresolved_denominator_keeps_null (test_response.CardinalResponseTests.test_near_unresolved_denominator_keeps_null) ... ok
+test_nyquist_retains_small_residual_next_to_a_quantized_pole (test_response.CardinalResponseTests.test_nyquist_retains_small_residual_next_to_a_quantized_pole) ... ok
+test_quarter_rate_retains_difference_of_two_decimal_taps (test_response.CardinalResponseTests.test_quarter_rate_retains_difference_of_two_decimal_taps) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.630s
+
+OK

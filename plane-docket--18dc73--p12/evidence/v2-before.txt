@@ -1,0 +1,6 @@
+input_bytes 504 exit 1 stdout_bytes 94
+image,z,t,c,status,file,ifd,uuid,source
+Image:0,0,0,0,mapped,limit.tif,0,,Image:0/TiffData[1]
+issue Image:0/TiffData[2]: mapping claim limit exceeded
+all rows {'mapped': 1, 'missing': 499999} selected 1
+

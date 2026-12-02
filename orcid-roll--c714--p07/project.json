@@ -11,7 +11,7 @@
     "same-work repeated identifier quarantine"
   ],
   "entrypoint": "audit.py",
-  "status": "V3 implemented; independent review tracked separately",
+  "status": "研发及独立复验通过",
   "purpose": "Audit Crossref authorship identity evidence for institutional publication data maintenance.",
   "demo": "examples/report/summary.json",
   "evidence": [
@@ -24,5 +24,12 @@
   "version": "3",
   "main_user_action": "Trace name variants and ambiguities back to the deposited author position",
   "technical_form": "Offline Python CLI and UTF-8 CSV audits",
-  "project_path": "orcid-roll--c714--p07"
+  "project_path": "orcid-roll--c714--p07",
+  "batch_id": "20261201-c7149f02",
+  "core_mechanism": "校验 ORCID MOD 11-2，按作品署名位置建证据图，只以有效标识合并人名并呈现同名歧义",
+  "review": "docs/independent-review/README.md",
+  "reviewed_source_commit": "bfe69c4fc51f351c90dc133af4354ba13185859b",
+  "reviewers": [
+    "/root/practical_review"
+  ]
 }

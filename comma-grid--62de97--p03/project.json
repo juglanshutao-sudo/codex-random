@@ -1,0 +1,41 @@
+{
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P03",
+  "slot": "P03",
+  "name": "comma-grid",
+  "category": "F",
+  "purpose": "作曲理论学习者检验素数协同调律是否胜过逐音取整",
+  "core_mechanism": "同一等分音阶的素数指数整数映射与逐间隔舍入对比误差及逗差",
+  "inputs_outputs": "频率比、等分数和权重→误差及和声一致性",
+  "project_path": "comma-grid--62de97--p03",
+  "owner": "/root/p03",
+  "claim_sequence": 275,
+  "schema_version": "1.0",
+  "title": "逗差格",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code_commit": "2ffedc9ab6792ae2e9cbfc36a6ac86d5d8c117d4",
+  "initial_review_commit": "01f9c54193803a00a20798011fae250ee3d1cb51",
+  "initial_reviewers": [
+    "/root/literature",
+    "/root/method",
+    "/root/reproduce"
+  ],
+  "final_reviewer": "/root/science_close",
+  "development_assistants": [],
+  "exploration": true,
+  "demand_evidence": [],
+  "references": [
+    "https://en.xen.wiki/w/TILT",
+    "https://github.com/xenharmonic-devs/sonic-weave",
+    "https://github.com/surge-synthesizer/tuning-library"
+  ],
+  "run": "python grid.py inspect 22",
+  "demo": "evidence/sensitivity.json",
+  "review": "reviews/README.md",
+  "evidence": [
+    "evidence/sensitivity.json",
+    "reviews/P03-final.md"
+  ],
+  "finding": "逐一核算 72 个等分数，71 对相邻取值中 34 对最坏误差回升。"
+}

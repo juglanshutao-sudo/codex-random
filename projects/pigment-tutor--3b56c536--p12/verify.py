@@ -50,6 +50,16 @@ def direct_oracle():
         assert abs(ours[y,x]-1/(1+np.exp(-logit)))<1e-12
 
 def main():
+    from query_trial import trial
+    query=trial()
+    assert query==read("query-trial.json")
+    field=np.full((30,30),.1)
+    field[1,2]=.49;field[27,26]=.5
+    painted=np.zeros(field.shape,bool);painted[0,0]=True
+    items=pigment.uncertain_regions(field,painted)
+    assert len(items)==1 and items[0]["point"]==[26,27] and items[0]["bounds"]==[24,24,30,30]
+    assert not pigment.uncertain_regions(np.zeros((2,1)),np.zeros((2,1),bool))
+    assert all(v["changed_outside"]>0 for v in query["arms"].values())
     direct_oracle()
     v0=read("v0.json")
     assert probe(False)==v0["rgb_intensity"] and probe(True)==v0["local_spread"]
@@ -78,6 +88,15 @@ def main():
     assert pigment.sha((ROOT/"assets/met-68421.jpg").read_bytes())==meta["source_sha256"]
     with Image.open(ROOT/"assets/met-68421.jpg") as src:
         assert src.crop(meta["crop_xyxy"]).tobytes()==im.tobytes()
+    for explicit_null in (False,True):
+        unfitted=bootstrap()
+        if explicit_null:unfitted["model"]=None
+        else:del unfitted["model"]
+        assert call("validate",{"project":unfitted})["valid"]
+        reject(lambda:call("score",{"project":unfitted}),"fit the model")
+        reject(lambda:call("export",{"project":unfitted,"kind":"mask"}),"fit the model")
+        restored=call("fit",{"project":unfitted,"mode":"texture"})
+        assert restored["revision"]==1 and restored["counts"]==m["counts"]
     corrected=read("corrected-session.json")
     cp=read_project(corrected)
     rec=pigment.fit(cp,"texture",2)
@@ -99,5 +118,6 @@ def main():
     ras=read_project(new)[0][1]
     assert up["transform"]["source"]==[1000,400] and ras.size==(640,256) and ras.getpixel((1,1))==(255,255,255)
     print("Verified V0 probe, both frozen models × three seeds × three cutoffs × two stages, outside-brush changes,")
-    print("two independent numerical oracles, sparse labels, both saved models, museum PNGs, upload transforms and input errors.")
+    print("independent numerical oracles, sparse labels, both saved models, museum PNGs, upload transforms and input errors.")
+    print("Verified omitted/null model imports, region ranking at partial edges, and both six-query corrective workflows.")
 if __name__=="__main__":main()

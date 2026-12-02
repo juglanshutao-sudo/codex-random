@@ -1,8 +1,49 @@
 {
   "name": "Rendezvous Rings",
-  "category": "基础系统研究",
+  "category": "G",
   "description": "在相同的键、成员变更与热点负载下，比较一致性哈希环与最高随机权重分配。",
   "mechanism": "确定性 BLAKE2b 路由、配对负载及迁移实验",
   "entrypoint": "experiment.py",
-  "status": "independent-review-pending"
+  "status": "已完成 · 独立终验通过",
+  "project_id": "20261201-993475da-P02",
+  "batch_id": "20261201-993475da",
+  "slot": "P02",
+  "path": "rendezvous-rings--993475da--p02",
+  "owner": "/root/p02",
+  "core_mechanism": "比较虚拟节点哈希环与最高随机权重选择的重映射、负载与偏斜",
+  "version": "V3",
+  "review": "reviews/README.md",
+  "demo": "evidence/capacity.png",
+  "run": "python experiment.py --config configs/study.json --out output",
+  "assurance": {
+    "exploratory": true,
+    "demand_counted": false,
+    "demand_source": null,
+    "decision": "accepted",
+    "reviewers": [
+      {
+        "role": "literature",
+        "agent": "/root/research_sources",
+        "report": "reviews/literature.md",
+        "revision": "da9b2bf9ba58c5511c855b5f01e40237f9d892c0"
+      },
+      {
+        "role": "methods",
+        "agent": "/root/research_methods",
+        "report": "reviews/methods.md",
+        "revision": "da9b2bf9ba58c5511c855b5f01e40237f9d892c0"
+      },
+      {
+        "role": "replication",
+        "agent": "/root/research_reproduce",
+        "report": "reviews/replication.md",
+        "revision": "da9b2bf9ba58c5511c855b5f01e40237f9d892c0"
+      }
+    ],
+    "verification": [
+      "evidence/study/report.md",
+      "evidence/capacity.png"
+    ],
+    "final_code_commit": "da9b2bf9ba58c5511c855b5f01e40237f9d892c0"
+  }
 }

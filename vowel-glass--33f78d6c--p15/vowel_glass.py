@@ -1,7 +1,11 @@
 """Vowel Glass, a score-driven offline formant instrument."""
 import argparse
 import csv
+from contextlib import contextmanager
 from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
+from fractions import Fraction
+from hashlib import sha256
 import math
 import os
 from pathlib import Path
@@ -28,6 +32,9 @@ class Score:
     seed: int
     times: np.ndarray
     controls: np.ndarray
+    marks: tuple[Decimal, ...]
+    filename: str
+    digest: str
 
 
 def bounded(token, low, high):
@@ -37,12 +44,43 @@ def bounded(token, low, high):
     return number
 
 
+def parse_time(text):
+    try:
+        value = Decimal(text)
+    except InvalidOperation as exc:
+        raise ValueError(f"invalid time {text!r}") from exc
+    if not value.is_finite() or not 0 <= value <= 32:
+        raise ValueError(f"time {text!r} outside [0, 32]")
+    return value if value else Decimal(0)
+
+
+def first_sample(mark, rate=RATE):
+    """Index of the first sample whose time is at or after the exact score time."""
+    if 0 < mark < Decimal(".00001"):
+        return 1
+    return math.ceil(Fraction(mark) * rate)
+
+
+def trace_marks(start, end, knots):
+    first = first_sample(start, 100)
+    stop = first_sample(end, 100)
+    grid = {Decimal(i).scaleb(-2) for i in range(first, stop)}
+    return sorted(grid | {t for t in knots if start <= t <= end} | {start, end})
+
+
+def time_text(mark):
+    # Keep V1's representation whenever eight places describe the exact instant.
+    short = format(mark, ".8f")
+    return short if Decimal(short) == mark else str(mark)
+
+
 def read_score(path):
     title = None
     seed = None
     palette = PALETTE.copy()
-    times, rows = [], []
-    for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+    marks, rows = [], []
+    source = path.read_bytes()
+    for line_no, line in enumerate(source.decode("utf-8").splitlines(), 1):
         line = line.partition("#")[0].strip()
         if not line:
             continue
@@ -54,22 +92,23 @@ def read_score(path):
                 seed = int(args[0])
                 if not 0 <= seed <= 2**32 - 1:
                     raise ValueError("seed must be an unsigned 32-bit integer")
-            elif head == "vowel" and len(args) == 4 and not times:
+            elif head == "vowel" and len(args) == 4 and not marks:
                 name, *numbers = args
                 freqs = tuple(bounded(n, 160, 6500) for n in numbers)
                 if name in palette or not freqs[0] < freqs[1] < freqs[2]:
                     raise ValueError("choose a new vowel name and increasing frequencies")
                 palette[name] = freqs
             elif len(args) == 5:
-                seconds = bounded(head, 0, 32)
+                seconds = parse_time(head)
                 name, pitch, level, voicing, vibrato = args
                 if name not in palette:
                     raise ValueError(f"unknown vowel {name!r}")
-                if not times and seconds != 0:
+                if not marks and seconds != 0:
                     raise ValueError("first point must be at 0 seconds")
-                if times and seconds - times[-1] < 0.009999999:
+                if marks and (seconds < Decimal(".01") or seconds <= marks[-1]
+                              or Fraction(seconds) - Fraction(marks[-1]) < Fraction(1, 100)):
                     raise ValueError("points must be at least 0.01 s apart")
-                times.append(seconds)
+                marks.append(seconds)
                 rows.append((bounded(pitch, 55, 550), bounded(level, 0, 1),
                              bounded(voicing, 0, 1), bounded(vibrato, 0, 85),
                              *palette[name]))
@@ -77,9 +116,10 @@ def read_score(path):
                 raise ValueError("expected title, seed, vowel definition or a six-field point")
         except ValueError as exc:
             raise ValueError(f"{path}:{line_no}: {exc}") from exc
-    if title is None or seed is None or len(times) < 2:
+    if title is None or seed is None or len(marks) < 2:
         raise ValueError(f"{path}: a title, a seed and at least two points are required")
-    return Score(title, seed, np.array(times), np.array(rows))
+    return Score(title, seed, np.array(marks, dtype=float), np.array(rows), tuple(marks),
+                 path.name, sha256(source).hexdigest())
 
 
 def interpolate(score, time):
@@ -109,7 +149,7 @@ def resonator(source, frequency, bandwidth):
 
 
 def synthesize(score):
-    count = round(score.times[-1] * RATE)
+    count = first_sample(score.marks[-1])
     time = np.arange(count) / RATE
     c = interpolate(score, time)
     pitch = excited_pitch(time, c)
@@ -133,25 +173,36 @@ def synthesize(score):
     return np.rint(signal * 32767).astype("<i2")
 
 
-def render(score, destination):
+@contextmanager
+def output_bundle(destination):
     if destination.exists():
         raise ValueError(f"{destination} exists; select a new output directory")
     destination.parent.mkdir(parents=True, exist_ok=True)
-    pcm = synthesize(score)
-    ticks = np.unique(np.r_[np.arange(math.ceil(score.times[-1] * 100))/100, score.times])
-    controls = interpolate(score, ticks)
     with tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
         bundle = Path(tmp) / "bundle"
         bundle.mkdir()
-        with wave.open(str(bundle / "voice.wav"), "wb") as wav:
-            wav.setparams((1, 2, RATE, 0, "NONE", "not compressed"))
-            wav.writeframes(pcm.tobytes())
+        yield bundle
+        os.rename(bundle, destination)
+
+
+def write_wave(path, pcm):
+    with wave.open(str(path), "wb") as wav:
+        wav.setparams((1, 2, RATE, 0, "NONE", "not compressed"))
+        wav.writeframes(pcm.tobytes())
+
+
+def render(score, destination):
+    with output_bundle(destination) as bundle:
+        pcm = synthesize(score)
+        write_wave(bundle / "voice.wav", pcm)
+        marks = trace_marks(Decimal(0), score.marks[-1], score.marks)
+        ticks = np.array(marks, dtype=float)
+        controls = interpolate(score, ticks)
         with (bundle / "trace.csv").open("w", newline="", encoding="utf-8") as trace:
             writer = csv.writer(trace)
             writer.writerow(("seconds", *FIELDS, "exciter_hz"))
-            for t, row, hz in zip(ticks, controls, excited_pitch(ticks, controls)):
-                writer.writerow([f"{x:.8f}" for x in (t, *row, hz)])
-        os.rename(bundle, destination)
+            for mark, row, hz in zip(marks, controls, excited_pitch(ticks, controls)):
+                writer.writerow([time_text(mark), *(f"{x:.8f}" for x in (*row, hz))])
     return len(pcm)
 
 

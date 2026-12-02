@@ -1,0 +1,49 @@
+{
+  "receipt": {
+    "generation": 26,
+    "verified_generations": [
+      {
+        "generation": 25,
+        "keys": 195,
+        "rows_sha256": "d82c7dfa30f12c46fe3022b924f09332e27f4b28e279db42404b401bb0b1493f"
+      },
+      {
+        "generation": 26,
+        "keys": 125,
+        "rows_sha256": "37b98ea7745d80de6c7d53cc77d18d073cc0dd840a3384acd9d269dd33e25da9"
+      }
+    ],
+    "copied_data_pages": 111,
+    "source_bytes": 5615616,
+    "destination_bytes": 462848,
+    "bytes_saved": 5152768,
+    "source_allocated_bytes": 5619712,
+    "destination_allocated_bytes": 462848
+  },
+  "source_sha256_pre_and_post": "b236b83cd1208a8084540e37bde12c61295acb285ef0a9f57bcc8e40fafde8f8",
+  "damaged_newest_copy_recovered_rows": 195,
+  "copy_next_generation": 27,
+  "source_generation_after": 26,
+  "process_cuts": [
+    {
+      "event": "file-synced",
+      "exit": 82,
+      "destination_visible": false
+    },
+    {
+      "event": "verified",
+      "exit": 82,
+      "destination_visible": false
+    },
+    {
+      "event": "linked",
+      "exit": 82,
+      "destination_visible": true
+    },
+    {
+      "event": "directory-synced",
+      "exit": 82,
+      "destination_visible": true
+    }
+  ]
+}

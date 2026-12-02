@@ -17,6 +17,18 @@ const Graft = (() => {
     {text:'留有 2 枝短果枝', key:'tips', quota:2, points:6, unit:'枝'},
     {text:'一条根路长达 4 格', key:'depth', quota:4, points:7, unit:'格'}
   ];
+  function offers(seed,season) {
+    const high = ((seed >>> season) & 1) === 1;
+    const other = [
+      {text:'根路达到 '+(high?3:2)+' 格',key:'depth',quota:high?3:2,points:high?8:5,unit:'格'},
+      {text:'保有 '+(high?12:10)+' 果',key:'fruit',quota:high?12:10,points:high?10:8,unit:'果'},
+      high ? {text:'闭合 1 个回路',key:'cycles',quota:1,points:10,unit:'环'} :
+        {text:'接通 2 座果圃',key:'sites',quota:2,points:8,unit:'座'},
+      {text:'保有 '+(high?26:23)+' 果',key:'fruit',quota:high?26:23,points:high?15:12,unit:'果'}
+    ];
+    return [goals[season],other[season]];
+  }
+  function choiceAt(s,season) {return s.log[season*3]?.contract ?? 0;}
   function random(seed) {
     let a = seed >>> 0;
     return () => {
@@ -105,6 +117,10 @@ const Graft = (() => {
   }
   function play(s,move) {
     if(s.turn>=turns || !move) throw Error('这一局已经结束或缺少行动');
+    if(typeof move!=='object' || Array.isArray(move)) throw Error('无效行动');
+    if(move.contract!==undefined && (s.turn%3!==0 || ![0,1].includes(move.contract))) {
+      throw Error('每季只能在第一手签订一份委托');
+    }
     let sap=s.sap, board=s.board.slice(), action;
     if(move.rest===true) {
       sap=Math.min(5,sap+2);
@@ -117,9 +133,11 @@ const Graft = (() => {
       sap-=faces[face].sap;
       action={face,rot,pos};
     }
+    if(move.contract===1) action.contract=1;
     const next={...s,board,sap,turn:s.turn+1,log:[...s.log,action],awards:[...s.awards]};
     if(next.turn%3===0) {
-      const goal=goals[next.turn/3-1];
+      const season=next.turn/3-1;
+      const goal=offers(s.seed,season)[choiceAt(next,season)];
       next.awards.push(stats(next)[goal.key]>=goal.quota ? goal.points : 0);
       if(next.turn<turns) next.sap=Math.min(5,next.sap+1);
     }
@@ -129,7 +147,20 @@ const Graft = (() => {
     if(!Array.isArray(log) || log.length>turns) throw Error('无效记录');
     return log.reduce(play,start(seed));
   }
+  function decode(raw) {
+    if(typeof raw!=='string' || raw.length>10000) throw Error('棋谱超出大小限制');
+    const doc=JSON.parse(raw);
+    if(!doc || (doc.format!==undefined && doc.format!=='graft-table/3')) throw Error('不支持的棋谱格式');
+    if(!Array.isArray(doc.log) || doc.log.length>turns) throw Error('无效记录');
+    for(const move of doc.log) {
+      if(!move || typeof move!=='object' || Array.isArray(move)) throw Error('无效行动');
+      const fields=move.rest===true ? ['rest','contract'] : ['face','rot','pos','contract'];
+      if(Object.keys(move).some(key=>!fields.includes(key))) throw Error('行动字段不明确');
+    }
+    return replay(doc.seed,doc.log);
+  }
+  function encode(s) {return JSON.stringify({format:'graft-table/3',seed:s.seed,log:s.log});}
   function coord(pos) {return 'ABCDE'[pos%size]+(1+Math.floor(pos/size));}
-  return {size,root,turns,faces,seasons,goals,start,rotate,neighbor,pool,stats,fits,placeable,play,replay,coord};
+  return {size,root,turns,faces,seasons,goals,offers,choiceAt,encode,decode,start,rotate,neighbor,pool,stats,fits,placeable,play,replay,coord};
 })();
 if (typeof module!=='undefined') module.exports=Graft;

@@ -16,6 +16,18 @@ Peak is busiest node divided by mean. Brackets give the full seed range around t
 
 ¹ Sum over all seeds and both transitions. Each moved key is counted once per transition if both endpoints belong to the surviving membership.
 
+### Capacity envelope · 3/2 × mean
+
+For each base membership, raise key 0's request share from 1/K to 100%. The interval is closed at both ends. The last column summarizes upper endpoints only among feasible seeds. The observations CSV gives exact fractions for all events.
+
+| Method | Any feasible share | Uniform feasible | Configured share feasible | Maximum share, median [min, max] |
+|---|---:|---:|---:|---:|
+| MODULO | 8/8 | 8/8 | 0/8 | 3.34% [3.18%, 3.93%] |
+| HRW | 8/8 | 8/8 | 0/8 | 3.22% [2.90%, 3.71%] |
+| ring × 1 | 0/8 | 0/8 | 0/8 | — |
+| ring × 8 | 1/8 | 1/8 | 0/8 | 3.10% [3.10%, 3.10%] |
+| ring × 128 | 8/8 | 8/8 | 0/8 | 3.15% [2.47%, 3.98%] |
+
 | Seed | HRW − ring128, uniform peak | HRW − ring128, request peak |
 |---:|---:|---:|
 | 11 | -0.0742 | +0.0371 |
@@ -44,6 +56,18 @@ The preregistered six-win uniform-placement threshold was **met**.
 | ring × 128 | 5.333 [5.333, 10.667] | 8.000 [8.000, 12.000] | 5.66667 | 5.00488 | 0.000 / 0.000 | 0.000 / 0.000 | 0 |
 
 ¹ Sum over all seeds and both transitions. Each moved key is counted once per transition if both endpoints belong to the surviving membership.
+
+### Capacity envelope · 3/2 × mean
+
+For each base membership, raise key 0's request share from 1/K to 100%. The interval is closed at both ends. The last column summarizes upper endpoints only among feasible seeds. The observations CSV gives exact fractions for all events.
+
+| Method | Any feasible share | Uniform feasible | Configured share feasible | Maximum share, median [min, max] |
+|---|---:|---:|---:|---:|
+| MODULO | 0/8 | 0/8 | 0/8 | — |
+| HRW | 0/8 | 0/8 | 0/8 | — |
+| ring × 1 | 0/8 | 0/8 | 0/8 | — |
+| ring × 8 | 0/8 | 0/8 | 0/8 | — |
+| ring × 128 | 0/8 | 0/8 | 0/8 | — |
 
 | Seed | HRW − ring128, uniform peak | HRW − ring128, request peak |
 |---:|---:|---:|

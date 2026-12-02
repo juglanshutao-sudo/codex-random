@@ -36,6 +36,15 @@ class Program(unittest.TestCase):
         f = Font(fixture([(128,66,129,0)], entry=0, kerns=[0]*256+[4321]))
         self.assertEqual(f.trace(65,66)["rule"]["kern_raw"], 4321)
 
+    def test_bad_metric_values(self):
+        for raw in (16 << 20, -(16 << 20) - 1):
+            with self.assertRaisesRegex(ValueError, r"kern\[0\] at byte"):
+                Font(fixture([(128, 66, 128, 0)], entry=0, kerns=[raw]))
+        data = bytearray(fixture([(128, 66, 128, 0)], entry=0))
+        struct.pack_into(">i", data, 44, 1)
+        with self.assertRaisesRegex(ValueError, r"width\[0\] at byte 44"):
+            Font(data)
+
     def test_all_ligature_operations(self):
         for op, name in ((0,"LIG"),(1,"LIG/"),(2,"/LIG"),(3,"/LIG/"),
                          (5,"LIG/>"),(6,"/LIG>"),(7,"/LIG/>"),(11,"/LIG/>>")):

@@ -2,6 +2,7 @@
 """Align broadcast WAV recordings by their embedded sample clocks."""
 import argparse
 import contextlib
+import ctypes
 import datetime as dt
 import hashlib
 import json
@@ -11,6 +12,7 @@ import re
 import shutil
 import struct
 import sys
+import tempfile
 from dataclasses import dataclass
 from typing import BinaryIO
 
@@ -129,7 +131,7 @@ def plan(sources, mode):
     channels = sum(s.channels for s in sources)
     stride = channels * first.width
     length = (end - start) * stride
-    if stride > 65535 or stride * first.rate > U32 or length + 680 + length%2 > U32:
+    if stride > 65535 or stride * first.rate > U32:
         raise ValueError('assembly exceeds classic RIFF/WAVE size or channel limits; use intersection')
     next_channel = 1
     entries = []
@@ -142,12 +144,14 @@ def plan(sources, mode):
                             output_frames_used=[left-start, right-start],
                             pad_before=left-start, pad_after=end-right))
         next_channel += s.channels
-    return dict(schema='splicemark/1', mode=mode, start_date=dt.date.fromordinal(day).isoformat(),
+    spec = dict(schema='splicemark/1', mode=mode, start_date=dt.date.fromordinal(day).isoformat(),
                 start_reference=ref, rate=first.rate, bits=first.width*8, channels=channels,
                 frames=end-start, pcm_bytes=length, sources=entries)
+    wave_header(spec)  # Validate exact RIFF layout even when only planning.
+    return spec
 
 
-def write_header(out, spec):
+def wave_header(spec):
     channels, rate, bits = (spec[k] for k in ('channels', 'rate', 'bits'))
     stride = channels * (bits//8)
     fmt = struct.pack('<HHIIHHHHI', 65534, channels, rate, rate*stride, stride, bits, 22, bits, 0) + GUID_PCM
@@ -162,11 +166,13 @@ def write_header(out, spec):
     header = b'WAVEfmt ' + struct.pack('<I', len(fmt)) + fmt + b'bext' + struct.pack('<I', len(meta)) + meta
     length = spec['pcm_bytes']
     riff_size = len(header) + 8 + length + length%2
-    out.write(b'RIFF' + struct.pack('<I', riff_size) + header + b'data' + struct.pack('<I', length))
+    if riff_size > U32:
+        raise ValueError('assembly exceeds classic RIFF/WAVE size; use intersection')
+    return b'RIFF' + struct.pack('<I', riff_size) + header + b'data' + struct.pack('<I', length)
 
 
 def render(out, sources, spec):
-    write_header(out, spec)
+    out.write(wave_header(spec))
     width = spec['bits']//8
     stride = spec['channels'] * width
     block = max(1, (512 * 1024)//stride)
@@ -198,6 +204,135 @@ def render(out, sources, spec):
     spec['pcm_sha256'] = digest.hexdigest()
 
 
+def publish_directory(staging, output):
+    """Atomically rename an entire directory without replacing any destination."""
+    if os.name == 'nt':
+        # Windows os.rename rejects existing destinations, including directories.
+        os.rename(staging, output)
+        return
+    libc = ctypes.CDLL(None, use_errno=True)
+    source, target = os.fsencode(staging), os.fsencode(output)
+    if sys.platform.startswith('linux') and hasattr(libc, 'renameat2'):
+        # AT_FDCWD and RENAME_NOREPLACE (Linux renameat2).
+        rc = libc.renameat2(-100, source, -100, target, 1)
+    elif sys.platform == 'darwin' and hasattr(libc, 'renamex_np'):
+        rc = libc.renamex_np(source, target, 4)  # RENAME_EXCL on Darwin
+    else:
+        raise OSError('atomic no-replace directory rename unavailable on this platform')
+    if rc != 0:
+        code = ctypes.get_errno()
+        raise OSError(code, os.strerror(code), str(output))
+
+
+def assemble(output, sources, spec):
+    if os.path.lexists(output):
+        raise FileExistsError(f'output already exists: {output}')
+    # Staging and final paths reside on the same filesystem. A killed writer
+    # can leave its private staging folder but never reserves the output name.
+    staging = Path(tempfile.mkdtemp(dir=output.parent, prefix=f'.{output.name}.staging-'))
+    try:
+        with (staging/'audition.wav').open('xb') as out:
+            render(out, sources, spec)
+        (staging/'map.json').write_text(json.dumps(spec, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+        publish_directory(staging, output)
+    finally:
+        if staging.exists():
+            shutil.rmtree(staging)
+
+
+def checked_map(bundle, sources):
+    manifest = json.loads((bundle/'map.json').read_text(encoding='utf-8'))
+    if not isinstance(manifest, dict) or manifest.get('mode') not in ('union', 'intersection'):
+        raise ValueError('map.json: invalid mode or structure')
+    expected = plan(sources, manifest['mode'])
+
+    def check(name, got, want):
+        if json.dumps(got, sort_keys=True) != json.dumps(want, sort_keys=True):
+            raise ValueError(f'map.json: {name} differs from source timeline')
+
+    for key, value in expected.items():
+        if key != 'sources':
+            check(key, manifest.get(key), value)
+    entries = manifest.get('sources')
+    if not isinstance(entries, list) or len(entries) != len(sources):
+        raise ValueError('map.json: source count differs')
+    for index, (entry, wanted) in enumerate(zip(entries, expected['sources']), start=1):
+        if not isinstance(entry, dict):
+            raise ValueError(f'map.json: invalid source {index}')
+        for key, value in wanted.items():
+            got = entry.get(key)
+            if key == 'file' and isinstance(got, str):
+                # Moving an archive may change its parent path.
+                got, value = Path(got).name, Path(value).name
+            check(f'source {index} {key}', got, value)
+    if not isinstance(manifest.get('pcm_sha256'), str) or not re.fullmatch('[0-9a-f]{64}', manifest['pcm_sha256']):
+        raise ValueError('map.json: missing or invalid pcm_sha256')
+    return manifest
+
+
+def verify(bundle, sources):
+    manifest = checked_map(bundle, sources)
+    wav = bundle/'audition.wav'
+    proof = []
+    frame_hash = hashlib.sha256()
+    with wav.open('rb') as stream:
+        master = scan(wav, stream)
+        seconds = master.ref // master.rate
+        start_clock = f'{seconds//3600:02}:{seconds//60%60:02}:{seconds%60:02}'
+        if master.clock != start_clock:
+            raise ValueError('audition.wav: origination_time differs from timeline')
+        for key, actual in [('start_reference',master.ref), ('start_date',master.date.isoformat()),
+                            ('rate',master.rate), ('bits',master.width*8), ('channels',master.channels),
+                            ('frames',master.frames)]:
+            if actual != manifest[key]:
+                raise ValueError(f'audition.wav: {key} differs from source timeline')
+        # Read the exported PCM and deinterleave it by source. The comparison
+        # uses source and master dates/clocks directly, independently of the
+        # renderer's source_frames_used and output_frames_used instructions.
+        stride = master.channels * master.width
+        block_frames = max(1, 512 * 1024 // stride)
+        source_hashes = [hashlib.sha256() for _ in sources]
+        stream.seek(master.data)
+        for pos in range(0, master.frames, block_frames):
+            count = min(block_frames, master.frames-pos)
+            output = stream.read(count*stride)
+            if len(output) != count*stride:
+                raise ValueError('audition.wav: file changed during verification')
+            frame_hash.update(output)
+            channel_offset = 0
+            for src, digest in zip(sources, source_hashes):
+                src_stride = src.channels * src.width
+                # Local source frame corresponding to the first output frame of this block.
+                local = master.start + pos - src.start
+                left = min(count, max(0, -local))
+                right = min(count, max(0, src.frames-local))
+                expected = bytearray(count * src_stride)
+                if right > left:
+                    src.stream.seek(src.data + (local+left) * src_stride)
+                    copied = src.stream.read((right-left)*src_stride)
+                    if len(copied) != (right-left)*src_stride:
+                        raise ValueError(f'{src.path}: source changed during verification')
+                    digest.update(copied)
+                    expected[left*src_stride:right*src_stride] = copied
+                for lane in range(src_stride):
+                    actual_lane = output[channel_offset*master.width+lane::stride]
+                    expected_lane = expected[lane::src_stride]
+                    if actual_lane != expected_lane:
+                        delta = next(i for i,(a,b) in enumerate(zip(actual_lane, expected_lane)) if a != b)
+                        channel = channel_offset + lane // master.width + 1
+                        origin = f'source frame {local+delta}' if left <= delta < right else 'zero padding'
+                        raise ValueError(f'{src.path}: output frame {pos+delta}, channel {channel} differs from {origin}')
+                channel_offset += src.channels
+        for source, digest in zip(sources, source_hashes):
+            proof.append(dict(file=str(source.path),
+                              source_frames=[max(0,master.start-source.start), min(source.frames,master.end-source.start)],
+                              selected_pcm_sha256=digest.hexdigest()))
+    if frame_hash.hexdigest() != manifest['pcm_sha256']:
+        raise ValueError('map.json: pcm_sha256 differs from verified output')
+    return dict(verified=True, frames=master.frames, channels=master.channels,
+                pcm_sha256=frame_hash.hexdigest(), sources=proof)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
@@ -207,24 +342,23 @@ def main():
         p.add_argument('--mode', choices=['union','intersection'], required=True)
         if command == 'assemble':
             p.add_argument('-o', '--output', type=Path, required=True, help='new output directory')
+    audit = commands.add_parser('verify', help='check published WAV and map against the original recordings')
+    audit.add_argument('bundle', type=Path, help='directory containing audition.wav and map.json')
+    audit.add_argument('sources', nargs='+', type=Path, help='original BWFs in original channel order')
     args = parser.parse_args()
     try:
         if len(args.sources) < 2:
             raise ValueError('provide two or more recordings')
         with contextlib.ExitStack() as stack:
             sources = [scan(p, stack.enter_context(p.open('rb'))) for p in args.sources]
+            if args.command == 'verify':
+                print(json.dumps(verify(args.bundle, sources), ensure_ascii=False, indent=2))
+                return
             spec = plan(sources, args.mode)
             if args.command == 'plan':
                 print(json.dumps(spec, ensure_ascii=False, indent=2))
                 return
-            args.output.mkdir()
-            try:
-                with (args.output / 'audition.wav').open('xb') as out:
-                    render(out, sources, spec)
-                (args.output/'map.json').write_text(json.dumps(spec, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-            except BaseException:
-                shutil.rmtree(args.output)
-                raise
+            assemble(args.output, sources, spec)
         print(f"{args.output}/audition.wav  {spec['frames']} frames × {spec['channels']} channels  PCM SHA256 {spec['pcm_sha256']}")
     except (OSError, ValueError) as exc:
         parser.exit(2, f'splicemark: {exc}\n')

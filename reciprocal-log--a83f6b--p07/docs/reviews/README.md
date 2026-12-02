@@ -5,3 +5,5 @@
 | /root/workflows | [V1 评审](P07-workflows.md) | [修正后复验](P07-workflows-final.md) |
 
 负责人为 /root/p07。最终复验针对[源代码版本 2cab70e286](https://github.com/juglanshutao-sudo/codex-random/commit/2cab70e286008143cab814abb6dedaa1a326a0fd)。研究结论、产品边界及各评审的实际检查范围见上表。
+
+[运行评审者的反例与版本复验脚本](P07-workflow-drivers/README.md)

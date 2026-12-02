@@ -1,0 +1,35 @@
+{
+  "case_id": "h420-g92-t175-d16-clean",
+  "tracking_time_s": 100000.0,
+  "sample_period_s": 1,
+  "gain_c_per_pct": 0.92,
+  "tau_s": 175,
+  "delay_s": 16,
+  "hold_s": 420,
+  "noise_seed": null,
+  "controller_metrics": {
+    "plain": {
+      "iae_c_s": 11557.534571643126,
+      "release_s": 385,
+      "settled_s": null,
+      "travel_pct": 42.3543583536353,
+      "switch_integral_pct": 441.9288320857992
+    },
+    "conditional": {
+      "iae_c_s": 1997.3059824792667,
+      "release_s": 0,
+      "settled_s": 420,
+      "travel_pct": 77.47899619634276,
+      "switch_integral_pct": 0.0
+    },
+    "tracking": {
+      "iae_c_s": 11509.848748494238,
+      "release_s": 382,
+      "settled_s": null,
+      "travel_pct": 42.446116733001396,
+      "switch_integral_pct": 440.49670472596245
+    }
+  },
+  "reduction_vs_plain": 0.0041259511579473385,
+  "reduction_vs_conditional": -4.7626867638012085
+}

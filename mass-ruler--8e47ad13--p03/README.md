@@ -51,7 +51,11 @@ python3 figure.py /tmp/mass-ruler-run/summary.csv /tmp/mass-ruler-run/figure.png
 
 | 参照及实际使用 | 本项目的对应能力和差距 |
 |---|---|
-| [Vallander 一维 Wasserstein 距离论文](https://doi.org/10.1137/1118101)，查阅论文摘要 | 使用一维 CDF 积分等价关系，推导并核对具体排序边界。论文适用于更一般的分布。 |
+| [Vallender 一维 Wasserstein 距离论文](https://doi.org/10.1137/1118101)，查阅论文摘要 | 使用一维 CDF 积分等价关系，推导并核对具体排序边界。论文适用于更一般的分布。 |
 | [Rubner、Tomasi、Guibas 的 Earth Mover’s Distance 检索论文](https://scholars.duke.edu/publication/802399)，阅读作者单位记录与摘要 | 把地面距离对检索的影响缩小到一个可精确推导的例子。原作有图像特征和真实检索应用，本实验仅处理合成分布。 |
 | [Stanford CS265 第 15 讲](https://web.stanford.edu/class/cs265/Lectures/Lecture15/l15.pdf)，查看离散 TV 定义 | 半 L1 基线使用同一批试次，显式保留持平，佐以标签调换反例。 |
 | [SciPy 官方文档](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wasserstein_distance.html)，查阅并实际运行参考函数 | 随机计数和不等间距支持均做数值交叉验证。实验主体对整数箱格扫描，更一般的实数坐标由 SciPy 支持。 |
+
+## 单箱窄峰的精确有限样本对照
+
+把参照收窄为单个坐标，整体平移的样本距离恒为 s，另一候选样本距离为 DK/n，K 服从二项分布 Binomial(n,e)。因此按二项质量函数求和就能直接得到三种排名的概率。用 `python3 point_limit.py` 复算 15 组，不经过模拟。在 s=1、D=16 时，只有 n 是 16 的倍数才可能抽得平局；即使总体恰好持平，15 或 17 个样本也必然给出严格胜负。四箱主实验还含峰内位置的抽样噪声，其平局概率应读该实验的原始表。[单箱精确概率](evidence/point-limit.csv)

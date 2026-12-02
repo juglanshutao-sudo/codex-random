@@ -36,3 +36,5 @@ python3 alarm_audit.py old.ics new.ics --before-zone Europe/Berlin --after-zone 
 ## 证据
 
 [需求与参照](docs/sources.md) · [迭代记录](docs/iterations.md) · [真实导出比对](docs/public-exports-v3.txt)。可选命令 `python3 tests/check_public_exports.py` 联网取回固定提交的公开测试导出，核查命令行与重开的 JSON。自制示例采用虚构事件。源码、文档与自制样例按 [MIT](LICENSE) 授权。
+
+[独立审查、反例与复验记录](docs/independent-review/README.md)

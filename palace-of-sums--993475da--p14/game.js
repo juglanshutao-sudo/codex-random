@@ -7,7 +7,7 @@
     'Start at the right edge. Y + Y ends in Y, with no incoming carry. Which digit can do that?',
     'Two two-letter words make a three-letter word. Look at the new leftmost letter in OUT.',
     'At the right edge, adding N to itself produces N again. Work from that repeating letter.',
-    'At the right edge, O + O ends in R. Try pairs of distinct digits with an even sum before reducing it modulo seven.',
+    'Double one possible O at a time. Its remainder in base seven must give R, a different digit from O.',
     'RAY is doubled. At the left edge of STAR, S can only come from the previous column’s carry.',
     'Both words begin with F. Look at the extra digit they create at the left edge of TOWER.',
     'Start at the far left. Two four-digit words together make the fifth digit of MONEY.'
@@ -46,6 +46,8 @@
         s.hints=[0,1,2].includes(raw.hints)?raw.hints:0;
         s.shown=E.letters(p).filter(k => Array.isArray(raw.shown) && raw.shown.includes(k));
         if (typeof raw.note==='string') s.note=raw.note.slice(0,300);
+        // The first Twin Galleries clue was corrected after the original release.
+        if (p.id==='twins' && s.hints===1) s.note=nudges[3];
         s.won=raw.won===true && E.isSolved(p,s.map);
         s.carries=raw.carries!==false;
         data.chambers[p.id]=s;
@@ -137,6 +139,11 @@
     if (!E.letters(puzzle()).includes(letter)) return;
     state().selected=letter;msg('');save();paint();
   }
+  function remember() {
+    const s=state();
+    s.history.push({...s.map});
+    if(s.history.length>80) s.history.shift();
+  }
   function edit(digit) {
     const s=state();if(s.won) return;
     if (digit!==null) {
@@ -144,7 +151,7 @@
       if(error) {msg(error,'bad');return;}
     }
     if(s.map[s.selected]===digit || (digit===null && s.map[s.selected]===undefined)) return;
-    s.history.push({...s.map}); if(s.history.length>80) s.history.shift();
+    remember();
     if(digit===null) delete s.map[s.selected];else s.map[s.selected]=digit;
     save();paint();msg(digit===null?s.selected+' cleared.':s.selected+' assigned '+digit+'.');
   }
@@ -160,6 +167,80 @@
   function para(container,text) { const p=document.createElement('p');p.textContent=text;container.append(p); }
   function action(container,label,fn,kind='dialog-next') {
     const b=button(label,{class:kind});b.onclick=fn;container.append(b);
+  }
+  function studyColumn() {
+    const p=puzzle(), s=state(), cols=E.columns(p);
+    openDialog('Column study',body=>{
+      const label=document.createElement('label'), menu=document.createElement('select');
+      label.className='study-select';label.append(span('','From the right'));
+      menu.id='study-col';menu.setAttribute('aria-label','Column from the right');
+      cols.forEach((_,i)=>{
+        const opt=document.createElement('option');
+        opt.value=i;opt.textContent='Column '+(i+1)+(i===0?' · units':' · '+p.base**i+'s');menu.append(opt);
+      });
+      label.append(menu);body.append(label);
+      const detail=document.createElement('div');body.append(detail);
+      function show(index) {
+        detail.replaceChildren();
+        const [x,y,z]=cols[index], current=E.audit(p,s.map)[index];
+        const value=k=>k===undefined?'0':String(s.map[k]??k);
+        const formula=document.createElement('p');formula.className='study-formula';
+        formula.textContent=value(x)+' + '+value(y)+' + '+(current.incoming??'?')+' → '+value(z);
+        detail.append(formula);
+        const place=index===0?'The units start with carry 0.':current.incoming===null?
+          'The column to the right has an unknown carry, so 0 and 1 are both trials.':
+          'The column to the right contributes carry '+current.incoming+'.';
+        para(detail,place);
+        if(current.total!==null) {
+          para(detail,'Decimal total '+current.total+' writes '+(current.total%p.base)+' in base '+p.base+
+            ' and sends '+current.outgoing+' left.'+(current.status==='conflict'?' The digit entered for '+z+' conflicts.':''));
+        }
+        para(detail,'Explore digit choices that balance this column. Other columns may rule them out.');
+        const work=document.createElement('div');detail.append(work);
+        const start=button('Explore possibilities',{id:'explore',class:'dialog-next'});
+        work.append(start);
+        start.onclick=()=>{
+          const cases=E.columnCases(p,s.map,index);
+          function preview(position,focusId='') {
+            work.replaceChildren();
+            if(cases.length===0) {
+              para(work,'No local choice fits. Change a letter here or revisit the incoming carry.');
+              return;
+            }
+            const row=cases[position], panel=document.createElement('div');
+            panel.className='study-scenario';panel.setAttribute('aria-live','polite');
+            const cal=document.createElement('p');cal.className='study-equation';
+            cal.textContent=row.a+' + '+row.b+' + '+row.incoming+' = '+(row.a+row.b+row.incoming);
+            panel.append(span('small-label','Decimal total'));
+            panel.append(cal);
+            para(panel,'Write '+row.digit+' for '+(z??'the empty place')+' · Carry '+row.outgoing+' left');
+            const changes=Object.entries(row.bindings);
+            const assignments=changes.map(([k,v])=>k+' = '+v).join(', ');
+            para(panel,changes.length?assignments:'All letters in this choice are already entered.');
+            work.append(panel);
+            const controls=document.createElement('div');controls.className='study-controls';
+            const prev=button('Previous',{id:'case-prev',class:'dialog-secondary'});
+            const next=button('Next',{id:'case-next',class:'dialog-secondary'});
+            prev.disabled=position===0;next.disabled=position===cases.length-1;
+            prev.onclick=()=>preview(position-1,position===1?'case-next':'case-prev');
+            next.onclick=()=>preview(position+1,position===cases.length-2?'case-prev':'case-next');
+            if(cases.length>1) controls.append(prev,span('study-position','Choice '+(position+1)+' of '+cases.length),next);
+            else controls.append(span('study-position','One choice fits this column'));
+            work.append(controls);
+            if(changes.length && !s.won) action(work,'Try these digits',()=>{
+              remember();Object.assign(s.map,row.bindings);save();$('dialog').close();paint();
+              msg('Trial entered: '+assignments+'. Undo reverts this choice.');
+            });
+            if(focusId) focusBack(focusId);
+            else if(cases.length>1) next.focus({preventScroll:true});
+            else work.querySelector('.dialog-next')?.focus({preventScroll:true});
+          }
+          preview(0);
+        };
+      }
+      menu.onchange=()=>show(Number(menu.value));
+      show(0);
+    });
   }
   function change(index) {
     data.current=index;save();$('dialog').close();paint();msg('');window.scrollTo({top:0});
@@ -217,10 +298,12 @@
   $('digits').onclick=e=>{const n=e.target.closest('[data-digit]');if(n)edit(Number(n.dataset.digit));};
   $('check').onclick=check;$('erase').onclick=()=>edit(null);$('undo').onclick=undo;
   $('show-carries').onclick=()=>{state().carries=!state().carries;save();paint();};
+  $('study').onclick=studyColumn;
   $('hint').onclick=hint;$('chambers').onclick=mapDialog;$('close').onclick=()=>$('dialog').close();
   $('rules').onclick=()=>openDialog('How to decode',body=>{
     para(body,'Replace every letter with a digit. The same letter always means the same digit. Different letters must use different digits. A word with more than one letter cannot begin with zero.');
     para(body,'Add from right to left. Each column takes the carry from its right. A total reaching the base sends one to the next column. In base four, 3 + 2 writes 1 and carries 1. A question mark means there is not enough information to compute a carry.');
+    para(body,'Study a column lets you explore one column, including trial incoming carries. A choice may still conflict elsewhere. Try these digits enters just the new letters. Undo removes the whole trial.');
     para(body,'Tap any letter, then a digit. On a keyboard, type a letter to select it, type a number to assign it, and use Backspace to clear it. Undo reverses your last edit.');
     para(body,'Check the inscription to open the next chamber. Notes offer two clues before you may reveal the selected letter. Your progress is saved in this browser.');
   });

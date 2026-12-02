@@ -1,0 +1,151 @@
+{
+  "node": 278079897,
+  "incoming": [
+    {
+      "way": 340383392,
+      "neighbor": 8455831624
+    },
+    {
+      "way": 341691692,
+      "neighbor": 1313402043
+    }
+  ],
+  "outgoing": [
+    {
+      "way": 340383392,
+      "neighbor": 8455831624
+    },
+    {
+      "way": 341691692,
+      "neighbor": 1313402043
+    }
+  ],
+  "applied_relations": [
+    7003929,
+    7784241
+  ],
+  "way_names": {
+    "340383392": "West Pender Street",
+    "341691652": "Granville Street",
+    "341691692": "West Pender Street",
+    "476486822": "Granville Street"
+  },
+  "rows": [
+    {
+      "via": 278079897,
+      "from_way": 340383392,
+      "from_node": 8455831624,
+      "to_way": 340383392,
+      "to_node": 8455831624,
+      "reverse_same_edge": true,
+      "status": "prohibited",
+      "requires": [],
+      "excludes": [
+        7784241
+      ]
+    },
+    {
+      "via": 278079897,
+      "from_way": 340383392,
+      "from_node": 8455831624,
+      "to_way": 341691692,
+      "to_node": 1313402043,
+      "reverse_same_edge": false,
+      "status": "unopposed",
+      "requires": [],
+      "excludes": []
+    },
+    {
+      "via": 278079897,
+      "from_way": 341691692,
+      "from_node": 1313402043,
+      "to_way": 340383392,
+      "to_node": 8455831624,
+      "reverse_same_edge": false,
+      "status": "unopposed",
+      "requires": [],
+      "excludes": []
+    },
+    {
+      "via": 278079897,
+      "from_way": 341691692,
+      "from_node": 1313402043,
+      "to_way": 341691692,
+      "to_node": 1313402043,
+      "reverse_same_edge": true,
+      "status": "prohibited",
+      "requires": [],
+      "excludes": [
+        7003929
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "object": "way",
+      "id": 341691652,
+      "code": "access_omitted",
+      "detail": "general motorcar access=private"
+    },
+    {
+      "object": "way",
+      "id": 476486822,
+      "code": "access_omitted",
+      "detail": "general motorcar access=private"
+    },
+    {
+      "object": "relation",
+      "id": 6930540,
+      "code": "unavailable_direction",
+      "detail": "from way 340383392: 1 entry, to way 476486822: 0 exit (check access, references and oneway)"
+    },
+    {
+      "object": "relation",
+      "id": 6930541,
+      "code": "unavailable_direction",
+      "detail": "from way 340383392: 1 entry, to way 341691652: 0 exit (check access, references and oneway)"
+    },
+    {
+      "object": "relation",
+      "id": 6930542,
+      "code": "unavailable_direction",
+      "detail": "from way 341691692: 1 entry, to way 476486822: 0 exit (check access, references and oneway)"
+    },
+    {
+      "object": "relation",
+      "id": 6930543,
+      "code": "unavailable_direction",
+      "detail": "from way 341691692: 1 entry, to way 341691652: 0 exit (check access, references and oneway)"
+    },
+    {
+      "object": "relation",
+      "id": 6930544,
+      "code": "unavailable_direction",
+      "detail": "from way 476486822: 0 entry, to way 341691692: 1 exit (check access, references and oneway)"
+    },
+    {
+      "object": "relation",
+      "id": 6930545,
+      "code": "unavailable_direction",
+      "detail": "from way 476486822: 0 entry, to way 340383392: 1 exit (check access, references and oneway)"
+    },
+    {
+      "object": "relation",
+      "id": 7003934,
+      "code": "unavailable_direction",
+      "detail": "from way 476486822: 0 entry, to way 476486822: 0 exit (check access, references and oneway)"
+    },
+    {
+      "object": "relation",
+      "id": 19121550,
+      "code": "unavailable_direction",
+      "detail": "from way 341691652: 0 entry, to way 340383392: 1 exit (check access, references and oneway)"
+    },
+    {
+      "object": "relation",
+      "id": 19121551,
+      "code": "unavailable_direction",
+      "detail": "from way 341691652: 0 entry, to way 341691692: 1 exit (check access, references and oneway)"
+    }
+  ]
+}

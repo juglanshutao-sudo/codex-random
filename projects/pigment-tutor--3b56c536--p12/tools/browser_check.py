@@ -34,12 +34,26 @@ def run(capture):
         assert page.locator("#model-status").inner_text()=="Model v1 · fitted"
         if capture: page.screenshot(path=ROOT/"evidence"/"desktop.png",full_page=True)
         report.append("Loaded the checked-in museum model and annotated crop at 1360 × 900")
+        page.locator('[data-view="uncertainty"]').click()
+        page.locator("#inspect").click();page.wait_for_selector("#patch-panel:visible")
+        xy=page.locator("#patch-coordinate").inner_text()
+        assert "Pigment score" in page.locator("#patch-score").inner_text()
+        if capture:page.screenshot(path=ROOT/"evidence"/"uncertainty.png",full_page=True)
+        page.locator("#inspect").click()
+        page.wait_for_function("old => document.querySelector('#patch-coordinate').textContent !== old",arg=xy)
+        page.wait_for_selector("#mark-paper:enabled")
+        page.locator("#mark-paper").click()
+        assert page.locator("#stroke-count").inner_text()=="7 strokes"
+        assert page.locator("#mark-paper").is_disabled()
+        page.locator("#patch-close").click();page.locator("#undo").click()
+        assert page.locator("#stroke-count").inner_text()=="6 strokes"
+        report.append("Visited two distinct uncertain tiles, inspected the original and scores, marked a patch and undid")
         for v in ("score","uncertainty","mask","original"):
             page.locator(f"[data-view={v}]").click()
             assert page.locator(f"[data-view={v}]").get_attribute("aria-pressed")=="true"
         page.locator('[data-plate="sprig"]').click()
         page.wait_for_selector("#fit:enabled")
-        cv=page.locator("canvas")
+        cv=page.locator("#canvas")
         cv.focus();page.keyboard.press("ArrowLeft");page.keyboard.press("Space")
         assert page.locator("#stroke-count").inner_text()=="1 stroke"
         page.locator("#undo").click()
@@ -82,13 +96,21 @@ def run(capture):
         page.locator("#blank").click();page.wait_for_function("document.getElementById('model-status').textContent==='Unfitted'")
         page.locator("#fit").click();page.wait_for_selector("#message.error")
         assert "paper and pigment" in page.locator("#message").inner_text()
-        page.locator("canvas").focus();page.keyboard.press("Space")
+        page.locator("#pigment").click();page.locator("#canvas").focus();page.keyboard.press("Space")
         page.locator("#fit").click();page.wait_for_selector("#message.error")
         assert "Both paper and pigment" in page.locator("#message").inner_text()
-        page.locator("#paper").click();page.locator("canvas").focus();page.keyboard.press("Shift+ArrowLeft");page.keyboard.press("Space")
+        page.locator("#paper").click();page.locator("#canvas").focus();page.keyboard.press("Shift+ArrowLeft");page.keyboard.press("Space")
         page.locator("#mode").select_option("rgb");page.locator("#fit").click()
         page.wait_for_function("document.getElementById('model-status').textContent==='Model v1 · fitted'")
         report.append("Started blank on uploaded art, verified empty/one-class errors, then trained RGB from keyboard labels")
+        no_model=page.request.get(url+"/api/sample").json();del no_model["model"]
+        page.locator("#file-session").set_input_files({"name":"labels-only.json","mimeType":"application/json",
+                                                     "buffer":json.dumps(no_model).encode()})
+        page.wait_for_function("document.getElementById('model-status').textContent==='Unfitted'")
+        assert page.locator("#stroke-count").inner_text()=="6 strokes"
+        page.locator("#fit").click()
+        page.wait_for_function("document.getElementById('model-status').textContent==='Model v1 · fitted'")
+        report.append("Reopened labels-only JSON with model omitted and fit revision one from its six strokes")
         ctx.close()
         mobile=browser.new_context(viewport={"width":390,"height":844},device_scale_factor=1,has_touch=True,is_mobile=True)
         page=mobile.new_page()
@@ -96,10 +118,14 @@ def run(capture):
         page.goto(url);page.wait_for_selector("#fit:enabled")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         if capture:page.screenshot(path=ROOT/"evidence"/"mobile.png",full_page=True)
-        box=page.locator("canvas").bounding_box()
+        box=page.locator("#canvas").bounding_box()
         page.touchscreen.tap(box["x"]+box["width"]*.5,box["y"]+box["height"]*.5)
         assert page.locator("#stroke-count").inner_text()=="7 strokes"
         report.append("At 390 × 844 verified horizontal fit and added a real touch example")
+        page.locator("#inspect").tap();page.wait_for_selector("#mark-pigment:enabled")
+        page.locator("#mark-pigment").tap()
+        assert page.locator("#stroke-count").inner_text()=="8 strokes"
+        report.append("On touch, the patch inspector located a source coordinate and saved a pigment mark")
         assert not errors,errors
         browser.close();srv.shutdown()
     print(json.dumps(report,indent=2))

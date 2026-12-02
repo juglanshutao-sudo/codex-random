@@ -1,0 +1,93 @@
+{
+  "format": "trace-alignment/1",
+  "model": "missing-step",
+  "model_sha256": "129b338d5961d489ab1565e8750d12918fe14fffbca38f1e1d65171c56a1f763",
+  "places": [
+    "s",
+    "t"
+  ],
+  "costs": {
+    "sync": 0,
+    "model": 1,
+    "log": 1,
+    "tau": 0
+  },
+  "max_states": 100000,
+  "cases": [
+    {
+      "case": "m",
+      "trace_sha256": "a7edf6702e17fbeb3c4057f8c6026f66c0794f76b953b257c0bfcbd761962c2b",
+      "status": "optimal",
+      "states_seen": 4,
+      "states_settled": 4,
+      "cost": 2,
+      "steps": [
+        {
+          "kind": "model",
+          "cost": 1,
+          "transition": "1",
+          "label": "A",
+          "cursor": 0,
+          "before": [
+            1,
+            0
+          ],
+          "after": [
+            0,
+            1
+          ],
+          "event": null
+        },
+        {
+          "kind": "log",
+          "cost": 1,
+          "transition": null,
+          "label": null,
+          "cursor": 0,
+          "before": [
+            0,
+            1
+          ],
+          "after": [
+            0,
+            1
+          ],
+          "event": [
+            1,
+            "C"
+          ]
+        }
+      ],
+      "deviations": [
+        1,
+        2
+      ],
+      "lower_bound": [
+        [
+          0,
+          [
+            1,
+            0
+          ],
+          0
+        ],
+        [
+          0,
+          [
+            0,
+            1
+          ],
+          1
+        ],
+        [
+          1,
+          [
+            1,
+            0
+          ],
+          1
+        ]
+      ]
+    }
+  ]
+}

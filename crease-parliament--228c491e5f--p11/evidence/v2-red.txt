@@ -1,0 +1,32 @@
+test_12_column_board_uses_two_labelled_panels (test_cli.Sitting.test_12_column_board_uses_two_labelled_panels) ... FAIL
+test_default_play_resume_and_seed_agree (test_cli.Sitting.test_default_play_resume_and_seed_agree) ... ok
+test_human_plays_each_side_and_replays (test_cli.Sitting.test_human_plays_each_side_and_replays) ... ok
+test_score_draw_singleton_invalid_exit (test_cli.Sitting.test_score_draw_singleton_invalid_exit) ... ok
+test_tracks_moving_layers_and_inspects_current_stack (test_cli.Sitting.test_tracks_moving_layers_and_inspects_current_stack) ... FAIL
+test_facing_marks_and_blank (test_parliament.PaperRules.test_facing_marks_and_blank) ... ok
+test_first_moves_match_probe (test_parliament.PaperRules.test_first_moves_match_probe) ... ok
+test_mirror_and_invert_whole_piles (test_parliament.PaperRules.test_mirror_and_invert_whole_piles) ... ok
+test_no_actions_after_singleton_and_reject_overhang (test_parliament.PaperRules.test_no_actions_after_singleton_and_reject_overhang) ... ok
+test_replay_history_checked_and_partial_resumed (test_parliament.PaperRules.test_replay_history_checked_and_partial_resumed) ... ok
+test_total_and_optimality_against_independent_physical_tree (test_parliament.PaperRules.test_total_and_optimality_against_independent_physical_tree) ... ok
+
+======================================================================
+FAIL: test_12_column_board_uses_two_labelled_panels (test_cli.Sitting.test_12_column_board_uses_two_labelled_panels)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/crease-parliament--228c491e5f--p11/tests/test_cli.py", line 62, in test_12_column_board_uses_two_labelled_panels
+    self.assertIn("columns 1–6",sit.stdout)
+AssertionError: 'columns 1–6' not found in 'Public deal   seed 27  ·  width 12\nCREASE PARLIAMENT    /    Open roll\nTickets F/B   #1 X/.   #2 ./O   #3 O/X   #4 O/.   #5 ./.   #6 O/.   #7 ./O   #8 X/X   #9 X/X   #10 O/.   #11 X/X   #12 O/O\nStacks read down from top. #3F = ticket 3 front up. Each pair reads up / down.\n\nSITTING 01  |  12 columns  |  O Circle 0    X Square 0\n       1        2        3        4        5        6        7        8        9        10       11       12   \n    #1F X/.  #2F ./O  #3F O/X  #4F O/.  #5F ./.  #6F O/.  #7F ./O  #8F X/X  #9F X/X  #10F O/. #11F X/X #12F O/O\nO Circle to fold   L1  R1  L2  R2  L3  R3  L4  R4  L5  R5  L6  R6\n'
+
+======================================================================
+FAIL: test_tracks_moving_layers_and_inspects_current_stack (test_cli.Sitting.test_tracks_moving_layers_and_inspects_current_stack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/crease-parliament--228c491e5f--p11/tests/test_cli.py", line 57, in test_tracks_moving_layers_and_inspects_current_stack
+    self.assertIn(phrase,sit.stdout)
+AssertionError: '#1B #2F  ->  #2B #1F' not found in "CREASE PARLIAMENT    /    Open roll\nTickets F/B   #1 X/O   #2 O/.   #3 O/.   #4 X/O\nStacks read down from top. #3F = ticket 3 front up. Each pair reads up / down.\nCommands   fold (e.g. L1), hint, rules, save PATH, q\n\nSITTING 01  |  4 columns  |  O Circle 0    X Square 0\n       1        2        3        4    \n    #1F X/O  #2F O/.  #3F O/.  #4F X/O \nO Circle to fold   L1  R1  L2  R2\ncircle> \nPlayer · Circle folds L1\n  #1F [X] meets #2F [O]  ->  no vote\n\nSITTING 02  |  3 columns  |  O Circle 0    X Square 0\n       1        2        3    \n    #1B O/X  #3F O/.  #4F X/O \n    #2F O/.                   \nX Square to fold   L1  R1\nsquare> \nPlayer · Square folds L1\n  #1B [O] meets #3F [O]  ->  Circle +1\n\nSITTING 03  |  2 columns  |  O Circle 1    X Square 0\n       1        2    \n    #2B ./O  #4F X/O \n    #1F X/O          \n    #3F O/.          \nO Circle to fold   L1  R1\ncircle> illegal fold '查看 1' at width 2; legal: L1 R1\ncircle> illegal fold '堆 0' at width 2; legal: L1 R1\ncircle> illegal fold '提示' at width 2; legal: L1 R1\ncircle> illegal fold '规则' at width 2; legal: L1 R1\ncircle> illegal fold '退出' at width 2; legal: L1 R1\ncircle> \nSitting paused.\n"
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.487s
+
+FAILED (failures=2)

@@ -6,11 +6,25 @@
   "title": "Pigment Tutor",
   "category": "E",
   "mechanism": "Class-balanced pixel logistic regression with RGB and neighborhood features, sparse corrective brush strokes and cross-plate validation",
-  "summary": "Local interactive print separation on a real Japanese stencil detail and original proof plates. Paint sparse labels, refit the model, inspect thresholded and uncertain pixels, and export a reproducible session.",
+  "summary": "Offline print separation with sparse strokes, reusable logistic models, ranked uncertainty patches and a magnified original for corrective labels.",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V3",
   "entry": "server.py",
-  "verify_argv": ["python", "verify.py"],
-  "evidence": ["evidence/v0.json", "evidence/trials.json", "evidence/corrected-session.json", "evidence/museum-annotated.png", "evidence/museum-mask.png", "evidence/museum-score16.png", "evidence/museum-model.json", "evidence/browser.json"],
+  "verify_argv": [
+    "python",
+    "verify.py"
+  ],
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/trials.json",
+    "evidence/corrected-session.json",
+    "evidence/museum-annotated.png",
+    "evidence/museum-mask.png",
+    "evidence/museum-score16.png",
+    "evidence/museum-model.json",
+    "evidence/browser.json",
+    "evidence/uncertainty.png",
+    "evidence/query-trial.json"
+  ],
   "screenshot": "evidence/desktop.png"
 }

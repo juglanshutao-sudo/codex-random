@@ -28,3 +28,7 @@ Every selection supplies a 3D embedding with 480 cyclic samples. The camera proj
 Run `node tests/geometry.test.cjs` and `node tests/engraving.test.cjs` for the numerical and vector-output suites. For UI verification install the Python `playwright` package with a Chromium installation, then run `python tests/browser.py`. The test serves the project and downloaded file on loopback. Set `CHROMIUM` to a browser executable if necessary. Add `--capture` to regenerate both screenshots and the browser report.
 
 Batch 20261201-993475da, project P10. Owner /root/p10. Category A, interactive art. Implementation, evidence and generation code are contained in this directory.
+
+## 独立终验与交付
+
+本批验收所用代码为 `b9439574a`。各项复核均保留原始发现及修正后的结论。[独立评审](reviews/README.md) · [批次报告](../_lab/batches/20261201-993475da/report.md)

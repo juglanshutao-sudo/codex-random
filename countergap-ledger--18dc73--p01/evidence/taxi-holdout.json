@@ -1,0 +1,195 @@
+{
+  "dataset_sha256": "d8fa6f7f0734bf5c8be12c52a94e20a82664c397d9dec4449156bd453d32856d",
+  "local_window": [
+    "2014-07-01",
+    "2014-08-12"
+  ],
+  "calibration_hours": 672,
+  "held_out_hours": 336,
+  "capacity": null,
+  "trials": [
+    {
+      "mask_seed": 1000,
+      "uniform": {
+        "mae": 6651.36196,
+        "largest_gap_residual": 0,
+        "hidden_hours": 326,
+        "absolute_error_ticks": 2168344
+      },
+      "phase": {
+        "mae": 3560.89571,
+        "largest_gap_residual": 0,
+        "hidden_hours": 326,
+        "absolute_error_ticks": 1160852
+      }
+    },
+    {
+      "mask_seed": 1001,
+      "uniform": {
+        "mae": 8486.79012,
+        "largest_gap_residual": 0,
+        "hidden_hours": 324,
+        "absolute_error_ticks": 2749720
+      },
+      "phase": {
+        "mae": 4101.05556,
+        "largest_gap_residual": 0,
+        "hidden_hours": 324,
+        "absolute_error_ticks": 1328742
+      }
+    },
+    {
+      "mask_seed": 1002,
+      "uniform": {
+        "mae": 8739.74847,
+        "largest_gap_residual": 0,
+        "hidden_hours": 326,
+        "absolute_error_ticks": 2849158
+      },
+      "phase": {
+        "mae": 4056.15337,
+        "largest_gap_residual": 0,
+        "hidden_hours": 326,
+        "absolute_error_ticks": 1322306
+      }
+    },
+    {
+      "mask_seed": 1003,
+      "uniform": {
+        "mae": 8270.16463,
+        "largest_gap_residual": 0,
+        "hidden_hours": 328,
+        "absolute_error_ticks": 2712614
+      },
+      "phase": {
+        "mae": 4070.46341,
+        "largest_gap_residual": 0,
+        "hidden_hours": 328,
+        "absolute_error_ticks": 1335112
+      }
+    },
+    {
+      "mask_seed": 1004,
+      "uniform": {
+        "mae": 7369.09657,
+        "largest_gap_residual": 0,
+        "hidden_hours": 321,
+        "absolute_error_ticks": 2365480
+      },
+      "phase": {
+        "mae": 3826.64174,
+        "largest_gap_residual": 0,
+        "hidden_hours": 321,
+        "absolute_error_ticks": 1228352
+      }
+    },
+    {
+      "mask_seed": 1005,
+      "uniform": {
+        "mae": 7913.04294,
+        "largest_gap_residual": 0,
+        "hidden_hours": 326,
+        "absolute_error_ticks": 2579652
+      },
+      "phase": {
+        "mae": 4061.58896,
+        "largest_gap_residual": 0,
+        "hidden_hours": 326,
+        "absolute_error_ticks": 1324078
+      }
+    },
+    {
+      "mask_seed": 1006,
+      "uniform": {
+        "mae": 8507.21875,
+        "largest_gap_residual": 0,
+        "hidden_hours": 320,
+        "absolute_error_ticks": 2722310
+      },
+      "phase": {
+        "mae": 3884.7875,
+        "largest_gap_residual": 0,
+        "hidden_hours": 320,
+        "absolute_error_ticks": 1243132
+      }
+    },
+    {
+      "mask_seed": 1007,
+      "uniform": {
+        "mae": 6927.78616,
+        "largest_gap_residual": 0,
+        "hidden_hours": 318,
+        "absolute_error_ticks": 2203036
+      },
+      "phase": {
+        "mae": 3556.32704,
+        "largest_gap_residual": 0,
+        "hidden_hours": 318,
+        "absolute_error_ticks": 1130912
+      }
+    },
+    {
+      "mask_seed": 1008,
+      "uniform": {
+        "mae": 6908.9321,
+        "largest_gap_residual": 0,
+        "hidden_hours": 324,
+        "absolute_error_ticks": 2238494
+      },
+      "phase": {
+        "mae": 3316.31481,
+        "largest_gap_residual": 0,
+        "hidden_hours": 324,
+        "absolute_error_ticks": 1074486
+      }
+    },
+    {
+      "mask_seed": 1009,
+      "uniform": {
+        "mae": 8019.66154,
+        "largest_gap_residual": 0,
+        "hidden_hours": 325,
+        "absolute_error_ticks": 2606390
+      },
+      "phase": {
+        "mae": 3795.27385,
+        "largest_gap_residual": 0,
+        "hidden_hours": 325,
+        "absolute_error_ticks": 1233464
+      }
+    },
+    {
+      "mask_seed": 1010,
+      "uniform": {
+        "mae": 9282.03681,
+        "largest_gap_residual": 0,
+        "hidden_hours": 326,
+        "absolute_error_ticks": 3025944
+      },
+      "phase": {
+        "mae": 4195.31902,
+        "largest_gap_residual": 0,
+        "hidden_hours": 326,
+        "absolute_error_ticks": 1367674
+      }
+    },
+    {
+      "mask_seed": 1011,
+      "uniform": {
+        "mae": 7178.22769,
+        "largest_gap_residual": 0,
+        "hidden_hours": 325,
+        "absolute_error_ticks": 2332924
+      },
+      "phase": {
+        "mae": 3628.62154,
+        "largest_gap_residual": 0,
+        "hidden_hours": 325,
+        "absolute_error_ticks": 1179302
+      }
+    }
+  ],
+  "uniform_pooled_mae": 7856.53536,
+  "phase_pooled_mae": 3838.62484,
+  "phase_wins": 12
+}

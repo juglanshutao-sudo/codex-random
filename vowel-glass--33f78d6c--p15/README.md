@@ -25,6 +25,20 @@ python vowel_glass.py examples/frost.vgs takes/frost
 python vowel_glass.py examples/three-taps.vgs takes/three-taps
 ```
 
+## 试听同一口气的两种写法
+
+[播放 A/B 对照](audition/audition.wav)。先听原谱在吸气后从 /u/ 打开至 /o/，隔 0.30 秒再听同段把嘴形拉至 /i/。原谱 0.88 秒的节点在试听文件中分别落在 **0.54 秒**和 **1.82 秒**。此时两次的基频都是 146.83 Hz，第二共振峰分别是 850 和 2270 Hz。[亮色改谱](examples/after-the-kiln-bright.vgs) · [逐点对照](audition/comparison.csv)
+
+要比较自己的两个版本，给出两份谱、起止秒数和一个新目录。
+
+```sh
+python compare.py examples/after-the-kiln.vgs examples/after-the-kiln-bright.vgs .34 1.32 takes/compare
+```
+
+程序各自渲染完整曲谱，再截取同一个左闭右开时段。这样每份谱都保有此前的声源相位、滤波器余振与种子气流。两段各自的首尾施加相同的 5 毫秒淡入淡出，保持原演奏电平，中间加入 0.30 秒静默。试听段要在两份乐谱共有时长内且至少含 240 个采样。连续时间边界向上对齐到第一个达到该时刻的样本。
+
+输出包括可播放的 `audition.wav`、记录谱文件名与哈希、区间、静默长度和差值 RMS 的 `cue.json`，以及并排列出两谱参数的 `comparison.csv`。表中 `score_seconds` 是乐谱时间，`a_frame`、`b_frame` 是试听文件中第一个达到该谱时刻的采样编号，终点行指向片段尾后的边界。对比多个节点时，可以用任一采样编号除以 24000 查找对应的试听位置。
+
 ## 记谱
 
 ```text
@@ -49,7 +63,7 @@ vowel silver 400 2100 3600
 | 有声比例 | 0–1，在随机气流与周期声源之间作等功率交叉混合 |
 | 颤音 | 0–85 音分，每秒振动 5.2 次，围绕基频变化 |
 
-`seed` 接受 0–4294967295 的整数，控制气流的随机序列。一段全有声的乐谱完全使用周期声源。UTF-8 文本允许空行和 `#` 行内注释。轨迹以 10 毫秒为间隔，并另含谱上所有控制点和终点。列 `exciter_hz` 给出加颤音后的瞬时基频，`f1_hz` 等三列给出共振中心。音频是 24 kHz、16 位单声道，终点对应第一个超出音频时长的采样位置。
+`seed` 接受 0–4294967295 的整数，控制气流的随机序列。一段全有声的乐谱完全使用周期声源。UTF-8 文本允许空行和 `#` 行内注释。轨迹以 10 毫秒为间隔，并另含谱上所有控制点和终点。列 `exciter_hz` 给出加颤音后的瞬时基频，`f1_hz` 等三列给出共振中心。音频是 24 kHz、16 位单声道，时间点按谱中的十进制值精确区分，包括 10 毫秒网格附近的控制点。音频收录所有满足 0 ≤ n/24000 < 谱面终点的样本，帧数向上取整，封装时长至多多出不足一个采样周期。控制插值与声音处理使用双精度浮点。
 
 ## 声音如何形成
 
@@ -72,6 +86,8 @@ vowel silver 400 2100 3600
 ```sh
 python evidence/probe_v0.py
 python verify.py
+python verify_timing.py
+python verify_compare.py
 ```
 
 技术试验让单个极点从 600 Hz 移到 1850 Hz，再用白噪声测量两端峰位。成品核验通过公开命令重渲主作品和两个练习，比较 WAV 与 CSV 字节，进行一次谱面修改，测量元音驻留时的三个峰位，检查首尾、响度、持续时间和无效输入。日志保存在 [V0 测量](evidence/v0.json)、[V1 测量](evidence/v1.json) 和 [播放与响度记录](evidence/playback.txt)。[阶段记录](ITERATIONS.md)
@@ -79,3 +95,5 @@ python verify.py
 封装 WAV 可用系统播放器打开。这里以 FFmpeg 独立解码、EBU R128 数字响度测量和 SDL 虚拟音频设备播放作为复核；当前环境没有物理声卡。
 
 主智能体另用 Chromium 156 的 HTMLMediaElement 播放全部 8.96 秒，90 个采样窗中 88 个含有超过 0.001 RMS 的信号。这些结果验证了播放链，主观听感和元音听辨尚待有声环境核对。
+
+[时间点反例和修复数据](evidence/v2.json) · [A/B 截取、声样和控制复验](evidence/v3.json) · [对照音频独立解码与播放](evidence/v3-playback.txt)

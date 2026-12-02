@@ -8,3 +8,7 @@ Reviewer /root/visual_review. Submitted revision 611022b. I opened the four supp
 - **Ending.** “Season complete”, the 100 prestige result against a goal of 200, the December hang, register, and replay are distinct. The archived wall still shows plus signs and “Available” inside empty positions, which could invite a click after the season ends. Lower priority: give archived vacancies a noninteractive treatment.
 
 Evidence examined: [desktop](../evidence/desktop.png), [mobile](../evidence/mobile.png), [in-play](../evidence/in-play.png), and [ending](../evidence/ending.png). The initial, proposed, and closing states are visually distinct. Actual touch and keyboard behavior require independent play.
+
+## Final visual review — V3, 8f6e009
+
+**Accepted.** I opened the new [desktop opening](../evidence/v3/desktop.png), [mobile opening](../evidence/v3/mobile.png), [comparison](../evidence/v3/comparison.png), and [ending](../evidence/v3/ending.png) before reviewing the implementation. The phone wall now has larger plaques; long names can wrap to two lines. Confirmation sits immediately after the wall. The comparison table labels its no-later-acquisitions assumption, contrasts keep and draft month by month, and identifies the early return. Its return list scrolls within the small phone dialog. Archived vacancies are subdued, labeled Empty, and have lost the plus and active corners. The earlier visual findings are closed.

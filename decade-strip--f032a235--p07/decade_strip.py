@@ -42,7 +42,7 @@ def valid_id(value):
 def read_record(line, n):
     if '\t' in line or any(ord(c) < 32 or ord(c) > 126 for c in line):
         raise Invalid(f'line {n}: data record must use printable ASCII; tabs change column positions')
-    if line[7:8] == "-":
+    if re.fullmatch(r'-[0-9]{4}', line[7:12]):
         raise Invalid(f"line {n}, column 8: possible five-column BCE year; unsupported by this four-column profile")
     core = line[:8].strip()
     stamp = line[8:12].strip()
@@ -161,7 +161,7 @@ def load_bundle(folder):
         source = (folder / 'source.rwl').read_bytes()
         if hashlib.sha256(source).hexdigest() != meta['source_sha256']:
             raise Invalid('source.rwl: SHA-256 differs from archive.json')
-        baseline, _ = decode(source, len(meta['headers']))
+        baseline, original_rows = decode(source, len(meta['headers']))
         if baseline != meta:
             raise Invalid('archive.json differs from the source record; edit observations.csv')
     except (KeyError, TypeError, json.JSONDecodeError) as err:
@@ -173,7 +173,15 @@ def load_bundle(folder):
         rows = list(reader)
         if any(None in row or None in row.values() for row in rows):
             raise Invalid('CSV: row field count differs from header')
-        return meta, editable(rows, meta['series'])
+        observations = editable(rows, meta['series'])
+        originals = {(r['series'], r['year']): r for r in original_rows}
+        for number, row in enumerate(rows, 2):
+            key = (row['series'], int(row['year']))
+            origin = originals.get(key, {'source_line':'', 'source_column':'', 'source_token':'(new)'})
+            for field in ('source_line', 'source_column', 'source_token'):
+                if row[field] != str(origin[field]):
+                    raise Invalid(f'CSV row {number} ({key[0]} {key[1]}): {field} expected {origin[field]!r}, found {row[field]!r}')
+        return meta, observations
 
 
 def encode(meta, data):

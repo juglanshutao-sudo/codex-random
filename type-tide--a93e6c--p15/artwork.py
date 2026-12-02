@@ -85,13 +85,20 @@ def sea(im, level, t, fill, line, depth=1.0, reverse=False):
         color=mix(fill, line, .3+.47*(.5+.5*math.cos(i*.68)))
         polyline(d,X,row,color, 2 if i%8==0 else 1)
 
-def copper_dot(im, center, size, angle=0, color=RUST):
+def copper_dot(im, center, size, angle=0, color=RUST, rim=False):
     dot=door(340)[1]
     s=size/dot.width
     m=dot.resize((max(1,round(size)),max(1,round(dot.height*s))),Image.Resampling.LANCZOS)
     if abs(angle)>.1:
         m=m.rotate(angle,Image.Resampling.BICUBIC,expand=True)
-    print_mask(im,m,center[0]-m.width/2,center[1]-m.height/2,color)
+    left = center[0]-m.width/2
+    top = center[1]-m.height/2
+    if rim:
+        margin = 4
+        border = Image.new("L", (m.width+margin*2, m.height+margin*2))
+        border.paste(m,(margin,margin))
+        print_mask(im,border.filter(ImageFilter.MaxFilter(7)),left-margin,top-margin,INK)
+    print_mask(im,m,left,top,color)
 
 def caption(im, idx, p, x, y, color, accent, size=42):
     """Come to rest, one Chinese character at a time; Latin lines follow the caesura."""
@@ -112,8 +119,8 @@ def caption(im, idx, p, x, y, color, accent, size=42):
     q=smooth((p-.75)/.55)
     if q:
         for i,line in enumerate(s["translation"]):
-            y_en=y+2*(size+8)+11+i*23
-            mask=type_mask(line,17)
+            y_en=y+2*(size+8)+11+i*25
+            mask=type_mask(line,20)
             if q<.997:
                 mask=mask.point([round(n*q) for n in range(256)])
             print_mask(im,mask,x,y_en,color)
@@ -209,7 +216,7 @@ def teeth(t):
         polyline(dl,xx,yy,225 if n%4 else 100,2 if n%7==0 else 1)
     print_mask(im,ImageChops.multiply(local,KEY),x,y,(58,66,62))
     q=smooth((t-.2)/2.8)
-    copper_dot(im,(598+102*q,361+60*q),30-10*q,-46+12*q,(234,167,107))
+    copper_dot(im,(598+102*q,361+60*q),30-2*q,-46+12*q,(255,173,105),rim=True)
     # Move a fine contour across the empty cut, registering the material change.
     for i in range(4):
         xx=np.arange(600,792,3,dtype=float)
@@ -222,27 +229,51 @@ def salt(t):
     im=ground((30,48,46)).copy()
     d=ImageDraw.Draw(im)
     m=type_mask("盐",263)
-    x,y=548,89
-    # Crystal facets grow inward through the glyph in distance order from the key.
-    rows,cols=np.indices((m.height,m.width))
-    dist=np.hypot((cols-156)*.96,(rows-256)*.83)
-    spread=35+265*smooth(t/3.55)
-    reveal=np.clip((spread-dist)/12,0,1)
-    pat=((cols+2*rows)//8%2)*42+((2*cols-rows)//15%2)*19+192
-    engraved=Image.fromarray((np.asarray(m)*reveal*pat/255).clip(0,255).astype("uint8"))
-    print_mask(im,engraved,x,y,SALT)
-    q=smooth(t/4)
-    for dx,dy,r,a in CRYSTALS:
-        # Salt crystals cluster near the missing stroke. Their seed fixes the whole edition.
-        if dx*dx+dy*dy>1 or abs(dx)*.54+abs(dy)*.46>q:
+    x,y=548,125
+    # The impression held by the key rises into the bottom horizontal of 盐.
+    # Touch comes before lettering: at rest only the moving stroke is on screen.
+    travel=smooth((t-.28)/1.38)
+    seed_x=700-9*travel+11*math.sin(travel*math.pi)
+    seed_y=421-68*travel
+    settle=smooth((t-1.62)/1.38)
+    tone=mix((255,173,105),SALT,smooth((t-.66)/1.42))
+
+    # The narrow trail records the path taken by the very same point. Facets catch
+    # light from the travelling tip, then still hold the impression after it arrives.
+    for j in range(23):
+        step=j/22
+        if step+.035>travel:
             continue
-        cx=700+dx*154; cy=421+dy*43-32*(dx+.2)**2
-        sz=r*(.4+.6*q)
-        points=[(cx+sz*math.cos(a+k*math.pi/2),cy+sz*math.sin(a+k*math.pi/2)) for k in range(4)]
-        d.polygon(points,fill=mix(BLUE,SALT,.28+.65*r/7))
+        cx=700-9*step+11*math.sin(step*math.pi)
+        cy=421-68*step
+        rad=2.3+2.4*math.sin(j*2.33)**2
+        cx+=math.sin(1.9*j)*4
+        d.polygon([(cx,cy-rad),(cx+rad,cy),(cx,cy+rad),(cx-rad,cy)],
+                  fill=mix((122,106,79),SALT,.21+.48*step))
+
+    # These radial salt cuts begin in the lowest horizontal, at the point of touch.
+    # Before contact there is no floating crossbar or separate pool of white particles.
+    rows,cols=np.indices((m.height,m.width))
+    dist=np.hypot((cols-(691-x))*.97,(rows-(353-y))*.84)
+    growth=smooth((t-1.60)/2.15)
+    reveal=np.clip((276*growth-dist)/7,0,1)
+    cuts=((cols+2*rows)//8%2)*42+((2*cols-rows)//15%2)*19+192
+    engraved=Image.fromarray((np.asarray(m)*reveal*cuts/255).astype("uint8"))
+    print_mask(im,engraved,x,y,SALT)
+
+    # A tapered salt crust follows under the baseline; its longest branch is the
+    # trail left by the original drop. Distance orders the facets out from contact.
+    for dx,dy,r,a in CRYSTALS:
+        if dx*dx+dy*dy>1 or abs(dx)*.72+abs(dy)*.28>settle:
+            continue
+        cx=691+dx*135
+        cy=357+abs(dy)*21+5*math.sin(dx*7)+9*(1-abs(dx))
+        sz=r*(.35+.48*settle)
+        vertices=[(cx+sz*math.cos(a+k*math.pi/2),cy+sz*math.sin(a+k*math.pi/2)) for k in range(4)]
+        d.polygon(vertices,fill=mix(BLUE,SALT,.23+.55*r/7))
         if r>4:
-            d.line(points[:3],fill=SALT,width=1)
-    copper_dot(im,(700,421),20,-34,mix((234,167,107),SALT,smooth(t/3)))
+            d.line(vertices[:3],fill=SALT,width=1)
+    copper_dot(im,(seed_x,seed_y),28-10*settle,-34+15*travel,tone,rim=travel<.92)
     caption(im,4,t,67,138,SALT,(217,155,110))
     return im
 

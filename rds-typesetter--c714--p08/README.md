@@ -54,3 +54,5 @@ python -B desk.py verify examples/shift.hex examples/edition.json
 ```
 
 The suite includes real station excerpts, every permutation of a three-group capture, conflicting terminators, interleaved PIs, repeated observations, toggling back to a previously used flag, cursor-based truncation and failed export. [Iteration record](docs/iterations.md) · [Sources, comparisons and rights](docs/references.md)
+
+[独立审查、反例与复验记录](docs/independent-review/README.md)

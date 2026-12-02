@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f3eb"><title>Crater Clock · Lithic Press</title><link rel="stylesheet" href="style.css"><script defer src="terrain.js"></script><script defer src="studio.js"></script></head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="open-i" viewBox="0 0 24 24"><path d="M3 18V6h7l2 3h8m-16 9 2-8h16l-3 9H4z"/></symbol>
+<symbol id="save-i" viewBox="0 0 24 24"><path d="M5 3h12l3 3v14H4V3zm3 0v6h8V3m-9 17v-7h10v7"/></symbol>
+<symbol id="download-i" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="undo-i" viewBox="0 0 24 24"><path d="m9 5-6 5 6 5m-5-5h8c6 0 8 3 8 8"/></symbol>
+<symbol id="cross-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 1v7m0 8v7M1 12h7m8 0h7"/></symbol>
+<symbol id="arrow-i" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+</defs></svg>
+<header class="mast"><div class="wrap nav"><div class="brand"><span class="seal" aria-hidden="true"></span>Lithic Press</div><nav aria-label="Composition files"><button id="open"><svg><use href="#open-i"/></svg>Open plate</button><button id="save"><svg><use href="#save-i"/></svg>Save plate</button><input type="file" id="file" accept=".json,application/json" hidden></nav></div></header>
+<main class="wrap">
+<section class="intro"><div><p class="kicker">Synthetic relief printmaking</p><h1>Crater <i>Clock</i></h1></div><p class="lede">Strike a surface, weather its scars, and turn the light to pull a relief print.</p></section>
+<div class="workbench">
+<section class="work"><div class="workspace-bar"><div class="section-label"><i class="dot"></i> Working plate</div><div id="plateIndex" class="mono muted"></div></div>
+<div class="canvas-wrap" id="canvasWrap"><canvas id="print" width="1200" height="750" tabindex="0" role="button" aria-label="Add an impact to the disc. Use arrow keys to aim and Enter or Space to strike." aria-describedby="canvasTip"></canvas><div id="aim" hidden></div></div>
+<div class="under"><span id="canvasTip"><svg><use href="#cross-i"/></svg><span>Tap the disc to add an impact.</span></span><button id="undo"><svg><use href="#undo-i"/></svg>Lift last impact</button></div>
+<section class="series"><h2 class="section-label">Plate series</h2><div id="editions" aria-label="Choose an edition"></div></section></section>
+<aside aria-label="Plate tools"><div class="workspace-bar"><h2 class="section-label">Plate tools</h2><span class="tool-mark" aria-hidden="true">⌖</span></div>
+<section class="control impact"><label>Impact size</label><div id="sizes" aria-label="Choose impact size"><button data-size="1"><b class="spot small"></b>Fine</button><button data-size="2"><b class="spot medium"></b>Medium</button><button data-size="3"><b class="spot large"></b>Broad</button></div></section>
+<section class="control"><div class="labelrow"><label for="age">Surface age</label><output id="ageOut" for="age"></output></div><input type="range" id="age" min="0" max="100"><div class="ends"><span>Fresh</span><span>Weathered</span></div></section>
+<section class="control light"><div class="labelrow"><label for="azimuth">Raking light</label><output id="lightOut" for="azimuth"></output></div><div class="lightrow"><div id="dial" aria-hidden="true"><b class="axis"></b></div><div class="lighttrack"><input type="range" id="azimuth" min="0" max="359"><div class="ends"><span>North</span><span>360°</span></div></div></div></section>
+<section class="control seed"><label for="seed">Terrain seed</label><form id="seedForm"><input id="seed" type="number" min="0" max="99999999" required step="1" aria-label="Terrain seed"><button type="submit" title="Generate an edition from this seed">Rebuild</button></form></section>
+<section class="export"><label class="section-label" for="exportType">Output</label><div class="exportrow"><select id="exportType"><option value="print">Relief print · PNG</option><option value="height">Height map · PNG</option></select><button id="export" aria-label="Export selected PNG" title="Export selected PNG"><svg><use href="#download-i"/></svg>Export</button></div></section></aside>
+</div><div class="foot"><span>Synthetic terrain · original generative artwork</span><span id="status" role="status">Ready to print</span></div>
+</main>
+</body></html>

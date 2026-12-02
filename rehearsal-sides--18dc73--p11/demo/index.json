@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "source": "last-ferry.fountain",
+  "sha256": "613c3a997563a262e5c9f69787fa1895059e17ca84a96b17d4ace20d4a4948c4",
+  "role": "Lin",
+  "pages": [
+    {
+      "scene": "12",
+      "heading": "INT. FERRY TERMINAL - DUSK",
+      "line": 4,
+      "beats": [
+        {
+          "cues": [
+            {
+              "purpose": "cue",
+              "speaker": "DISPATCHER",
+              "cue_line": 9,
+              "lines": [
+                {
+                  "line": 11,
+                  "text": "Which clock are you using?",
+                  "kind": "spoken"
+                }
+              ]
+            }
+          ],
+          "voices": [
+            {
+              "purpose": "role",
+              "speaker": "Lin (O.S.)",
+              "cue_line": 13,
+              "lines": [
+                {
+                  "line": 14,
+                  "text": "(listening at the glass)",
+                  "kind": "direction"
+                },
+                {
+                  "line": 15,
+                  "text": "The one that stopped on a Tuesday.",
+                  "kind": "spoken"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cues": [
+            {
+              "purpose": "cue",
+              "speaker": "DISPATCHER",
+              "cue_line": 17,
+              "lines": [
+                {
+                  "line": 18,
+                  "text": "Then give me a minute.",
+                  "kind": "spoken"
+                }
+              ]
+            }
+          ],
+          "voices": [
+            {
+              "purpose": "role",
+              "speaker": "Lin",
+              "cue_line": 20,
+              "lines": [
+                {
+                  "line": 21,
+                  "text": "I'll give you the whole crossing.",
+                  "kind": "spoken"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "12A",
+      "heading": "ENGINE ROOM - NIGHT",
+      "line": 26,
+      "beats": [
+        {
+          "cues": [],
+          "voices": [
+            {
+              "purpose": "role",
+              "speaker": "Lin (V.O.)",
+              "cue_line": 28,
+              "lines": [
+                {
+                  "line": 29,
+                  "text": "If the wheel sticks, count to four.",
+                  "kind": "spoken"
+                },
+                {
+                  "line": 30,
+                  "text": "Leave the light where I can see it.",
+                  "kind": "spoken"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cues": [
+            {
+              "purpose": "cue",
+              "speaker": "PORTER",
+              "cue_line": 32,
+              "lines": [
+                {
+                  "line": 34,
+                  "text": "This one?",
+                  "kind": "spoken"
+                }
+              ]
+            }
+          ],
+          "voices": [
+            {
+              "purpose": "role",
+              "speaker": "Lin",
+              "cue_line": 36,
+              "lines": [
+                {
+                  "line": 37,
+                  "text": "On three.",
+                  "kind": "spoken"
+                }
+              ]
+            },
+            {
+              "purpose": "together",
+              "speaker": "PORTER",
+              "cue_line": 39,
+              "lines": [
+                {
+                  "line": 40,
+                  "text": "On three.",
+                  "kind": "spoken"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

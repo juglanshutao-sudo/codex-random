@@ -54,6 +54,7 @@
     el("score").textContent=pad(state.score);el("target").textContent=pad(targets[current]);
     el("undo").disabled=!!review||!state.history.length;el("redo").disabled=!!review||!redo.length;
     el("hint").disabled=!!review||!all.length;el("restart").disabled=!!review;
+    el("compare").disabled=!!review||!all.length;
     if(review){
       el("choice").innerHTML='<h3 class="end-title">Replay · '+review.index+' / '+review.route.length+'</h3><p class="end-copy">Step through the recorded placements.</p><div><button id="back-step" class="dialog-action" '+(review.index===0?"disabled":"")+'>Previous</button> <button id="next-step" class="dialog-action" '+(review.index===review.route.length?"disabled":"")+'>Next move</button></div><button class="dialog-action" id="leave-review">Return to game</button>';
     }else if(!all.length){
@@ -124,6 +125,12 @@
         state=E.play(state,redo.pop());initializeSelection();persist();draw("Move restored.");focusAfter(selected?"tile-"+selected:"review-hand");break;
       }
       case "restart":state=E.start(state.board);redo=[];initializeSelection();persist();draw("Chapter restarted.");focusAfter("tile-"+selected);break;
+      case "compare":{
+        const rows=E.compareMoves(state);
+        const body=rows.map(m=>'<tr><th scope="row">'+m.tile+' '+(m.side==="L"?"left":"right")+'</th><td>'+(m.burned||'—')+'</td><td>+'+m.gain+'</td><td>'+m.best+'</td><td>'+m.loss+'</td></tr>').join('');
+        dialog("Compare moves",'<p>Best finish is the highest final score possible after each move. Lost points compare each finish with the best one still available.</p><table class="branches"><thead><tr><th>Move</th><th>Burn</th><th>Gain</th><th>Best finish</th><th>Lost points</th></tr></thead><tbody>'+body+'</tbody></table>');
+        break;
+      }
       case "hint":{
         const best=E.solve(state),m=best.line[0];selected=m.tile;draw("Hint: place "+m.tile+" "+(m.side==="L"?"left":"right")+". Best reachable score: "+best.score+".");focusAfter("tile-"+selected);break;
       }

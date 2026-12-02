@@ -12,7 +12,7 @@
   "entrypoint": "python3 chapterbook.py --help",
   "technology": "Python standard library CLI, PCM WAV, SMIL XML, TSV",
   "directory": "vtt-chapters--c714--p06",
-  "status": "V3 implementation ready for independent verification",
+  "status": "研发及独立复验通过",
   "version": "V3",
   "demo": "demo/book.json",
   "demo_output": "demo/edition/book.smil",
@@ -24,5 +24,12 @@
     "evidence/v1-tests.txt",
     "evidence/v3-tests.txt",
     "evidence/v3-compare.txt"
+  ],
+  "batch_id": "20261201-c7149f02",
+  "core_mechanism": "累计各段时长，将逻辑章节切成有归属的局部片段，重开 SMIL 校验覆盖、序与总时长",
+  "review": "docs/independent-review/README.md",
+  "reviewed_source_commit": "01a90097f82fe6f1405c98de6826d7439b270058",
+  "reviewers": [
+    "/root/practical_review"
   ]
 }
