@@ -2,6 +2,7 @@
 import argparse
 import csv
 import math
+from fractions import Fraction
 import sys
 
 from ledger import METHODS, decisions, schedule
@@ -10,9 +11,12 @@ from ledger import METHODS, decisions, schedule
 def stress(p, rho, alpha, looks):
     if not 0 < p < 1 or not 0 < alpha < 1:
         raise ValueError("p and alpha must be strictly between zero and one")
-    q0, q1 = (1-rho)*p, (1-rho)*p + rho
+    p_exact, rho_exact = Fraction(str(p)), Fraction(str(rho))
+    q0 = (1-rho_exact)*p_exact
+    q1 = q0 + rho_exact
     if not (0 <= q0 <= 1 and 0 <= q1 <= 1):
         raise ValueError("rho gives an invalid transition probability for this p")
+    p, rho, q0, q1 = map(float, (p_exact, rho_exact, q0, q1))
     # Each row is indexed by last observed bit, then cumulative successes.
     live = {m: [[1-p, 0.], [0., p]] for m in METHODS}
     missed = dict.fromkeys(METHODS, 0.)
@@ -38,8 +42,8 @@ def stress(p, rho, alpha, looks):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--p", type=float, default=.5)
-    cli.add_argument("--rho", nargs="+", type=float, default=[-.5,0.,.25,.5,.75,.9,1.])
+    cli.add_argument("--p", type=Fraction, default=.5)
+    cli.add_argument("--rho", nargs="+", type=Fraction, default=[-.5,0.,.25,.5,.75,.9,1.])
     cli.add_argument("--alpha", type=float, default=.05)
     cli.add_argument("--horizon", type=int, default=100)
     cli.add_argument("--first", type=int, default=10)

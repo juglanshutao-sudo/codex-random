@@ -29,5 +29,10 @@ class SerialDependenceTests(unittest.TestCase):
         for i,method in enumerate(["cp","mixture"]):
             self.assertAlmostEqual(exact[i], observed[method+"_ever"])
 
+    def test_near_zero_transition_is_feasible(self):
+        self.assertGreaterEqual(stress(.03,-.03092783505154639,.05,[15])["cp_ever"],0.)
+        with self.assertRaises(ValueError):
+            stress(.03,-.0309278350515464,.05,[15])
+
     def test_rejects_impossible_transition_matrix(self):
         with self.assertRaises(ValueError): stress(.1,-1,.05,[3,8])
