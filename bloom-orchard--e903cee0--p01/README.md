@@ -10,6 +10,7 @@ Use Python 3.10 or newer, with the standard library. Run the commands from this 
 python -m unittest discover -s tests -v
 python bloom_orchard.py inspect examples/members.txt examples/queries.txt --bits 64 --block 16
 python bloom_orchard.py study --output /tmp/bloom-orchard-study
+python traffic.py --output /tmp/bloom-orchard-study
 diff -ru evidence /tmp/bloom-orchard-study
 ```
 
