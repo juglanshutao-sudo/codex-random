@@ -1,0 +1,7 @@
+$ OPENBLAS_NUM_THREADS=1 python3 -B "$review_dir/challenge.py"
+Rebuilt complete sweep via independent group assignments: 17991 observations
+Brute-force 64 possible source messages per physical mask/layout: 768 recoverability vectors match
+g,k,mask,unknown IDs: 3 3 [0, 1, 2, 3, 4] [0, 1, 3, 4]
+g,k,mask,unknown IDs: 3 3 [0, 9] [0]
+g,k,mask,unknown IDs: 1 1 [0, 1] [0]
+review_script_exit=0

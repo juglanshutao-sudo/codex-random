@@ -1,0 +1,5 @@
+$ OPENBLAS_NUM_THREADS=1 python3 -B "$review_dir/challenge.py"
+Exact permutation/unique-table oracle: 192 cases, mass 0..7, signed costs and ties
+New 4-cycle negative control: [[2, -1, 10, 10], [10, 2, -1, 10], [10, 10, 2, -1], [-1, 10, 10, 2]] NW 8 min -4 strict rectangles [] dual -4
+4x4 mass12 equal costs: 2008 equal minima 2008
+review_script_exit=0

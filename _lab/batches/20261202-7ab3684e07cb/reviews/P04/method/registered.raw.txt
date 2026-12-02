@@ -1,0 +1,160 @@
+P04 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] Linux-6.18.64-x86_64-with-glibc2.41
+V1	P04	1eed498bd5368fdc3b1ed19b4e1139c8db6cb180	7bc2bd6ef424f23ed1869ae8af930ed7a8b96cda	bernstein-ledger--7ab368--p04
+$
+python -B ledger.py sweep --grid examples/grid.json --out review-run
+{
+  "points": 380,
+  "unique_points": 380,
+  "rows": 760,
+  "classes": {
+    "direct": {
+      "all_agree": 224,
+      "both_changed": 2,
+      "evaluation_changed": 87,
+      "restored": 26,
+      "storage_changed": 41
+    },
+    "casteljau": {
+      "all_agree": 288,
+      "evaluation_changed": 23,
+      "restored": 18,
+      "storage_changed": 51
+    }
+  },
+  "smaller_absolute_evaluation_error": {
+    "casteljau": 317,
+    "direct": 40,
+    "tie": 23
+  }
+}
+
+rc =
+0
+$
+python -B tests/verify.py
+test_pilot_root_and_domain_edges (__main__.Study.test_pilot_root_and_domain_edges) ... ok
+test_preregistered_and_structural_controls (__main__.Study.test_preregistered_and_structural_controls) ... ok
+test_replay_and_bad_input (__main__.Study.test_replay_and_bad_input) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.963s
+
+OK
+
+rc =
+0
+points.csv 201124 2bbe98aeb0677d50676b78d00a60a900df39905ba7bc70870cf3ae96af3983ec
+signs.svg 24496 e55263b58d713a6eecd1a8a44a5ce4d09dc049a4d9fae8eae6685bd8f46e5d6c
+summary.json 2328 05d7a6ad83bf71b60878b165d0fbb2df08612c8a1c5e4687d26b62093c1489e2
+{
+  "points": 380,
+  "unique_points": 380,
+  "rows": 760,
+  "classes": {
+    "direct": {
+      "all_agree": 224,
+      "both_changed": 2,
+      "evaluation_changed": 87,
+      "restored": 26,
+      "storage_changed": 41
+    },
+    "casteljau": {
+      "all_agree": 288,
+      "evaluation_changed": 23,
+      "restored": 18,
+      "storage_changed": 51
+    }
+  },
+  "smaller_absolute_evaluation_error": {
+    "casteljau": 317,
+    "direct": 40,
+    "tie": 23
+  },
+  "decimal_crosschecks": [
+    {
+      "root": "3/8",
+      "degree": 7,
+      "offset": "+1@4",
+      "t_hex": "0x1.c000000000000p-2",
+      "abs_diff": "0"
+    },
+    {
+      "root": "3/8",
+      "degree": 7,
+      "offset": "nearest",
+      "t_hex": "0x1.8000000000000p-2",
+      "abs_diff": "0"
+    },
+    {
+      "root": "3/8",
+      "degree": 7,
+      "offset": "next_up",
+      "t_hex": "0x1.8000000000001p-2",
+      "abs_diff": "1.807775497E-359"
+    },
+    {
+      "root": "1/3",
+      "degree": 7,
+      "offset": "+1@4",
+      "t_hex": "0x1.9555555555555p-2",
+      "abs_diff": "3.950778444E-267"
+    },
+    {
+      "root": "1/3",
+      "degree": 7,
+      "offset": "nearest",
+      "t_hex": "0x1.5555555555555p-2",
+      "abs_diff": "4.444444444E-329"
+    },
+    {
+      "root": "1/3",
+      "degree": 7,
+      "offset": "next_up",
+      "t_hex": "0x1.5555555555556p-2",
+      "abs_diff": "6.666666667E-328"
+    },
+    {
+      "root": "2/7",
+      "degree": 7,
+      "offset": "+1@4",
+      "t_hex": "0x1.6492492492492p-2",
+      "abs_diff": "8.310768967E-267"
+    },
+    {
+      "root": "2/7",
+      "degree": 7,
+      "offset": "nearest",
+      "t_hex": "0x1.2492492492492p-2",
+      "abs_diff": "3.274277153E-279"
+    },
+    {
+      "root": "2/7",
+      "degree": 7,
+      "offset": "next_up",
+      "t_hex": "0x1.2492492492493p-2",
+      "abs_diff": "3.186300736E-279"
+    },
+    {
+      "root": "3/10",
+      "degree": 7,
+      "offset": "+1@4",
+      "t_hex": "0x1.7333333333333p-2",
+      "abs_diff": "2.838909768E-266"
+    },
+    {
+      "root": "3/10",
+      "degree": 7,
+      "offset": "nearest",
+      "t_hex": "0x1.3333333333333p-2",
+      "abs_diff": "3.682554486E-280"
+    },
+    {
+      "root": "3/10",
+      "degree": 7,
+      "offset": "next_up",
+      "t_hex": "0x1.3333333333334p-2",
+      "abs_diff": "2.957373924E-280"
+    }
+  ]
+}
+

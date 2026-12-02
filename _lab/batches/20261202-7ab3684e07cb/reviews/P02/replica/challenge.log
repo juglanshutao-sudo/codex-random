@@ -1,0 +1,23 @@
+$ OPENBLAS_NUM_THREADS=1 python3 -B "$review_dir/challenge.py"
+H 3 dense SVD white/worst 0.4296539996198842 0.6891405603999335
+H 5 dense SVD white/worst 0.8735612387341251 1.6051043804400131
+H 10 singular, known exact zero column 7
+design= {'samples': 4, 'length': 4, 'hops': [4], 'hann_floors': [0.0], 'trials': 10, 'seed': 3} exit= 0
+window        floor  hop   white RMS (pred/meas)     worst (pred/meas)      check
+rect          None    4     1.0000/1.0000       1.0000/1.0000      pass
+hann           0.0    4  null input at sample 0, coefficient norm 0 
+independent hypot applied to returned Ae0: 0.0 max coefficient= 0.0
+returned status, passed: singular True
+design= {'samples': 4, 'length': 4, 'hops': [4], 'hann_floors': [1e-80], 'trials': 10, 'seed': 3} exit= 2
+ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/_core/_methods.py:193: RuntimeWarning: overflow encountered in multiply
+  x = um.multiply(x, x, out=x)
+frame_noise: Out of range float values are not JSON compliant: inf
+independent hypot applied to returned Ae0: 1.6329931618554519e-80 max coefficient= 8.164965809277259e-81
+scaled finite SE from same draws: 2.0684584966324968e+158
+design= {'samples': 4, 'length': 4, 'hops': [4], 'hann_floors': [1e-180], 'trials': 10, 'seed': 3} exit= 0
+window        floor  hop   white RMS (pred/meas)     worst (pred/meas)      check
+rect          None    4     1.0000/1.0000       1.0000/1.0000      pass
+hann        1e-180    4  null input at sample 0, coefficient norm 0 
+independent hypot applied to returned Ae0: 1.632993161855452e-180 max coefficient= 8.16496580927726e-181
+returned status, passed: singular True
+review_script_exit=0
