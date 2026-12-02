@@ -4,7 +4,8 @@ const art=$('art'), ctx=art.getContext('2d',{willReadFrequently:true});
 const KEY='bridgecut.sheet.v1', NS='http://www.w3.org/2000/svg';
 let design, mask, audit, span, selected=-1, mode='inspect', view='draft', width=2.5;
 let pending=null, replacement=-1, stroke=null, cursor=null, keyboard=false;
-let history=[], future=[], storageWarned=false, probe=null;
+let history=[], future=[], protectedDraft=null, probe=null;
+const MAX_DESIGN_BYTES=3_000_000;
 const hints={
   inspect:'浅橙区域会在切割后脱落。圈中标出建议桥位，局部图显示两端。',
   bridge:'点两处纸面，跨过镂空搭桥。按 Esc 取消起点。',
@@ -12,16 +13,26 @@ const hints={
   paper:'拖动填回纸面。方向键移动，空格落笔。'
 };
 function notify(msg=''){ $('notice').textContent=msg; }
-function pack(){
-  return {format:'bridgecut/1',w:W,h:H,cellMM:SCALE,id:design.id,name:design.name,latin:design.latin,
-    rows:Array.from({length:H},(_,y)=>design.base.subarray(y*W,(y+1)*W).join('')),bridges:structuredClone(design.bridges),width};
+function fileData(sheet,bridges,brushWidth){
+  return {format:'bridgecut/1',w:W,h:H,cellMM:SCALE,id:sheet.id,name:sheet.name,latin:sheet.latin,
+    rows:Array.from({length:H},(_,y)=>sheet.base.subarray(y*W,(y+1)*W).join('')),bridges,width:brushWidth};
+}
+function pack(){return fileData(design,structuredClone(design.bridges),width);}
+function serialize(sheet=design,bridges=sheet.bridges,brushWidth=width){
+  return JSON.stringify(fileData(sheet,bridges,brushWidth));
+}
+function withinLimit(text){return new Blob([text]).size<=MAX_DESIGN_BYTES;}
+function canEdit(bridges,brushWidth=width){
+  if(withinLimit(serialize(design,bridges,brushWidth)))return true;
+  notify('本次更改会使工程超过 3 MB，已保留原设计。可先保存副本，再减少桥位或分次搭桥。');
+  return false;
 }
 function decode(raw){
   if(raw?.format!=='bridgecut/1'||raw.w!==W||raw.h!==H||raw.cellMM!==SCALE
     || typeof raw.name!=='string'||!raw.name.trim()||raw.name.length>100
     || typeof raw.latin!=='string'||raw.latin.length>120
     ||!Array.isArray(raw.rows)||raw.rows.length!==H||raw.rows.some(r=>typeof r!=='string'||r.length!==W||/[^01]/.test(r))
-    ||!Array.isArray(raw.bridges)||raw.bridges.length>3000) throw Error('文件格式或画板尺寸不符。');
+    ||!Array.isArray(raw.bridges)) throw Error('文件格式或画板尺寸不符。');
   const base=Uint8Array.from(raw.rows.join(''),Number);
   if(base.some((v,i)=>v&&!G.inside(i%W,Math.floor(i/W))))throw Error('设计包含穿出外框的切口。');
   const pt=p=>p&&Number.isInteger(p.x)&&Number.isInteger(p.y)&&p.x>=0&&p.x<W&&p.y>=0&&p.y<H;
@@ -30,9 +41,14 @@ function decode(raw){
   return {id:Specimens.some(s=>s.id===raw.id)||raw.id==='blank'?raw.id:'custom',
     name:raw.name,latin:raw.latin,base,bridges:raw.bridges.map(b=>({a:{x:b.a.x,y:b.a.y},b:{x:b.b.x,y:b.b.y},width:b.width}))};
 }
+function storageStatus(message){
+  $('storageMessage').textContent=message;$('storageStatus').hidden=!message;
+  $('recoverDraft').hidden=$('replaceDraft').hidden=protectedDraft===null;
+}
 function autosave(){
-  try{localStorage.setItem(KEY,JSON.stringify(pack()));}
-  catch{if(!storageWarned){storageWarned=true;notify('浏览器草稿不可用，请使用「保存设计」下载副本。');}}
+  if(protectedDraft!==null)return;
+  try{localStorage.setItem(KEY,serialize());storageStatus('');}
+  catch{storageStatus('未能自动保存此次更改。请用「保存设计」下载当前工程；已有草稿保留。');}
 }
 function remember(){history.push(pack());if(history.length>24)history.shift();future=[];}
 function unset(){selected=-1;replacement=-1;pending=null;stroke=null;cursor=null;keyboard=false;}
@@ -143,25 +159,35 @@ for(const [button,dx,dy] of [['panLeft',-1,0],['panRight',1,0],['panUp',0,-1],['
 function trackSuggestion(){if(SheetWindow.scale>1&&span){SheetWindow.focus(midpoint(span));paint();}}
 function tool(which){unset();mode=which;view='draft';refresh();}
 function applySuggestion(){
-  if(!span)return;remember();unset();design.bridges.push({a:span.a,b:span.b,width});refresh(true);probe=null;trackSuggestion();notify('已采用建议，剩余 '+audit.islands+' 个孤岛。');
+  if(!span)return;
+  const next=design.bridges.concat({a:span.a,b:span.b,width});
+  if(!canEdit(next))return;
+  remember();unset();design.bridges=next;refresh(true);probe=null;trackSuggestion();notify('已采用建议，剩余 '+audit.islands+' 个孤岛。');
 }
 $('apply').onclick=applySuggestion;
 $('all').onclick=()=>{
-  if(!span)return;remember();unset();const before=audit.islands;
-  // A bounded batch keeps even a checkerboard import interactive.
-  for(let i=0;i<64 && span;i++){
-    const count=audit.islands;
-    design.bridges.push({a:span.a,b:span.b,width});
-    G.stroke(mask,span.a,span.b,width,0);
-    audit=G.analyze(mask);span=G.suggestion(audit);
-    if(audit.islands>=count)break;
+  if(!span)return;
+  const before=audit.islands, preview=mask.slice(), next=design.bridges.slice();
+  let remaining=before, candidate=span;
+  // Stage the whole batch so a rejected edit also preserves the undo history.
+  for(let i=0;i<64 && candidate;i++){
+    next.push({a:candidate.a,b:candidate.b,width});
+    G.stroke(preview,candidate.a,candidate.b,width,0);
+    const check=G.analyze(preview);
+    if(check.islands>=remaining)break;
+    remaining=check.islands;candidate=G.suggestion(check);
   }
+  if(!canEdit(next))return;
+  remember();unset();design.bridges=next;
   refresh(true);probe=null;trackSuggestion();notify('已连接 '+(before-audit.islands)+' 个孤岛。'+(audit.islands?'再次点击可继续批量接桥。':'可切换印样或导出 SVG。'));
 };
 $('width').oninput=()=>{$('widthOut').textContent=Number($('width').value).toFixed(1)+' mm';};
 $('width').onchange=()=>{
-  const v=Number($('width').value); remember();
-  if(selected>=0)design.bridges[selected].width=v;else width=v;refresh(true);
+  const v=Number($('width').value), next=design.bridges.slice();
+  if(selected>=0)next[selected]={...next[selected],width:v};
+  const newWidth=selected>=0?width:v;
+  if(!canEdit(next,newWidth)){refresh();return;}
+  remember();design.bridges=next;width=newWidth;refresh(true);
 };
 $('move').onclick=()=>{replacement=selected;mode='bridge';pending=null;refresh();};
 $('remove').onclick=()=>{if(selected<0)return;remember();design.bridges.splice(selected,1);unset();refresh(true);};
@@ -170,7 +196,7 @@ $('print').onclick=()=>{unset();view='print';refresh();};
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>tool(b.dataset.tool));
 function navigate(from,to){
   if(!from.length)return;
-  const p=from.pop();to.push(pack());if(p.name!==design.name||p.id!==design.id)SheetWindow.reset();probe=null;design=decode(p);width=p.width;unset();refresh(true);notify('已恢复设计状态。');
+  const p=from.at(-1),next=decode(p);to.push(pack());from.pop();if(p.name!==design.name||p.id!==design.id)SheetWindow.reset();probe=null;design=next;width=p.width;unset();refresh(true);notify('已恢复设计状态。');
 }
 $('undo').onclick=()=>navigate(history,future);$('redo').onclick=()=>navigate(future,history);
 $('presets').onchange=e=>{if(e.target.value==='custom')return;remember();loadSpec(e.target.value);refresh(true);notify('已载入原稿，撤销可回到上一设计。');};
@@ -180,8 +206,10 @@ function bridgePoint(p){
   if(!pending){pending=p;cursor=p;refresh();return;}
   const v=replacement>=0?design.bridges[replacement].width:width;
   if(!G.stroke(originalMask.slice(),pending,p,v,0)){notify('两点之间没有镂空，请换个终点。');return;}
-  remember();const b={a:pending,b:p,width:v};
-  if(replacement>=0)design.bridges[replacement]=b;else design.bridges.push(b);
+  const b={a:pending,b:p,width:v},next=design.bridges.slice();
+  if(replacement>=0)next[replacement]=b;else next.push(b);
+  if(!canEdit(next))return;
+  remember();design.bridges=next;
   const index=replacement>=0?replacement:design.bridges.length-1;
   unset();selected=index;mode='inspect';refresh(true);notify('桥位已更新。');
 }
@@ -223,7 +251,7 @@ document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?navigate(future,history):navigate(history,future);}
 });
 function download(data,mime,name){const u=URL.createObjectURL(new Blob([data],{type:mime})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000);}
-$('save').onclick=()=>{download(JSON.stringify(pack()),'application/json',design.name+'.bridgecut.json');notify('已输出可重新编辑的设计文件。');};
+$('save').onclick=()=>{download(serialize(),'application/json',design.name+'.bridgecut.json');notify('已输出可重新编辑的设计文件。');};
 $('export').onclick=()=>{if(audit.islands||!mask.some(Boolean))return;download(G.svg(mask),'image/svg+xml',design.name+'.svg');notify('已输出 108 × 72 mm 的封闭镂空轮廓。');};
 function dialog(title,html){
   $('dialogTitle').textContent=title;$('dialogBody').innerHTML=html;$('dialog').showModal();
@@ -234,8 +262,9 @@ $('open').onclick=()=>$('designfile').click();
 $('designfile').onchange=async e=>{
   const file=e.target.files[0];e.target.value='';if(!file)return;
   try{
-    if(file.size>3e6)throw Error('文件超过 3 MB。');
+    if(file.size>MAX_DESIGN_BYTES)throw Error('文件超过 3 MB。已保留当前设计。');
     const raw=JSON.parse(await file.text()),next=decode(raw);
+    if(!withinLimit(serialize(next,next.bridges,raw.width)))throw Error('工程保存后将超过 3 MB。已保留当前设计。');
     remember();SheetWindow.reset();probe=null;design=next;width=raw.width;unset();mode='inspect';view='draft';refresh(true);notify('已重开设计。');
   }catch(err){notify('无法打开设计。'+(err instanceof SyntaxError?'JSON 语法错误。':err.message));}
 };
@@ -276,7 +305,28 @@ $('imagefile').onchange=async e=>{
     const im=await createImageBitmap(f);try{importCanvas(im,f.name);}finally{im.close();}
   }catch(err){notify('图像未导入。'+(/decode|image/i.test(err.message)?'请检查图像格式。':err.message));}
 };
+$('recoverDraft').onclick=()=>{
+  if(protectedDraft!==null)download(protectedDraft,'application/json','bridgecut-recovered.bridgecut.json');
+};
+$('replaceDraft').onclick=()=>{
+  if(protectedDraft===null||!confirm('确定用当前设计替换保留的旧草稿？如需原件，请先下载旧草稿。'))return;
+  try{localStorage.setItem(KEY,serialize());protectedDraft=null;storageStatus('');}
+  catch{storageStatus('替换失败，旧草稿仍然保留。请下载当前设计。');}
+};
 loadSpec('moth');
-try{const saved=localStorage.getItem(KEY);if(saved){const p=JSON.parse(saved);design=decode(p);width=p.width;}}
-catch{notify('原草稿读取失败，已打开示例。');}
+try{
+  const saved=localStorage.getItem(KEY);
+  if(saved!==null){
+    try{
+      if(!withinLimit(saved))throw Error('旧草稿超过 3 MB。');
+      const raw=JSON.parse(saved),next=decode(raw);
+      if(!withinLimit(serialize(next,next.bridges,raw.width)))throw Error('旧草稿重新保存后会超过 3 MB。');
+      design=next;width=raw.width;
+    }catch(err){
+      protectedDraft=saved;
+      storageStatus('旧草稿无法打开，已暂停自动保存并保留原件。'+(err instanceof SyntaxError?'JSON 语法错误。':err.message));
+      notify('已打开示例。可下载原草稿，也可用「保存设计」下载当前工作。');
+    }
+  }
+}catch{storageStatus('浏览器草稿不可用，请使用「保存设计」下载副本。');}
 refresh();
