@@ -18,7 +18,7 @@
     "回合解谜"
   ],
   "technical_form": "离线静态网页 / 原生 Web Audio",
-  "status": "V1 待独立审查",
+  "status": "独立审查中",
   "version": "V1",
   "run": "python3 -m http.server 8090 --bind 127.0.0.1",
   "entry": "index.html",
@@ -29,5 +29,6 @@
     "evidence/desktop.png",
     "evidence/mobile.png"
   ],
-  "exploratory": false
+  "exploratory": false,
+  "reviewed_candidate": "0f28bedaac15ca0814bf152e1d61b71e0e0b1744"
 }

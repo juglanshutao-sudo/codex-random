@@ -1,0 +1,18 @@
+{
+  "project_id": "20261201-c1d9afb7-P12",
+  "batch_id": "20261201-c1d9afb7",
+  "slot": "P12",
+  "title": "连通往事 · Interval Wire",
+  "category": "G",
+  "owner": "/root/p12",
+  "directory": "interval-wire--c1d9afb7--p12",
+  "purpose": "系统工程学习者查询会反复增删边的离线网络连通史",
+  "core_mechanism": "把边的活跃区间分配给时间段树，沿树使用可回滚并查集回答历史查询",
+  "inputs_outputs": "增删边及查询事件 → 逐事件的连通答案与证据",
+  "status": "独立审查中",
+  "version": "V1",
+  "reviewed_candidate": "852fb484d78ffaee445babc8ee9b48fc95526444",
+  "run": "make && .build/interval-wire examples/relay.wire",
+  "demo": "examples/relay.jsonl",
+  "exploratory": false
+}
