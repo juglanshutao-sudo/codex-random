@@ -5,12 +5,22 @@
   "name": "LogStride",
   "category": "C",
   "owner": "/root/p05",
-  "status": "V1 ready for independent review",
-  "version": "V1",
+  "status": "candidate for independent retest",
+  "version": "V3",
   "summary": "资料馆可将一份 LAS 测井文件变成分曲线缺测区间表、深度异常清单及带源文件指纹的工单。",
   "mechanism": "恢复折行记录并追踪测量值的物理行号，将声明空值与采样步差分开核查。",
   "entry": "logstride.py",
   "run": "python3 -B logstride.py examples/intake.las",
-  "evidence": ["evidence/V0.md", "evidence/V1.md", "evidence/V1-oracle.jsonl"],
-  "facts": ["折行公开样本还原 2×36 个字段，4 条曲线各有 2 个空值，检测到末深不符", "KGS 实测摘录 5 个深度、27 列、75 次空值，逐列与 lasio 0.32 一致"]
+  "evidence": [
+    "evidence/V0.md",
+    "evidence/V1.md",
+    "evidence/V1-oracle.jsonl",
+    "evidence/V2.md",
+    "evidence/V3-joint.json",
+    "evidence/V3.md"
+  ],
+  "facts": [
+    "折行公开样本还原 2×36 个字段，4 条曲线各有 2 个空值，检测到末深不符",
+    "KGS 实测摘录 5 个深度、27 列、75 次空值，逐列与 lasio 0.32 一致"
+  ]
 }

@@ -44,6 +44,26 @@ class Audit(unittest.TestCase):
         self.assertEqual(measure(UPSTREAM)["grid_coverage"]["absent_ranges"],
                          [{"start_depth": "909.75", "end_depth": "909.5", "samples": 3}])
 
+    def test_joint_windows_and_export(self):
+        selected = measure(EXAMPLE, [2, 3])
+        self.assertEqual([(r["start_depth"], r["end_depth"], r["span"], r["samples"])
+                          for r in selected["usable_windows"]], [("103", "104", "1", 3)])
+        out = self.folder / "window-ticket"
+        export(selected, out)
+        with (out / "usable.csv").open(newline="") as fp:
+            row, = csv.DictReader(fp)
+        self.assertEqual((row["first_line"], row["last_line"]), ("19", "21"))
+        with self.assertRaisesRegex(LogError, "distinct"):
+            measure(EXAMPLE, [2, 2])
+        with self.assertRaisesRegex(LogError, "measurement columns"):
+            measure(EXAMPLE, [1])
+
+    def test_joint_window_breaks_at_missing_depth(self):
+        path = self.folder / "gap.las"
+        header = EXAMPLE.read_text().split("~A")[0]
+        path.write_text(header + "~A\n100 1 2\n100.5 1 2\n102 1 2\n")
+        self.assertEqual([w["samples"] for w in measure(path, [2, 3])["usable_windows"]], [2, 1])
+
     def test_real_wrapped_file(self):
         r = measure(UPSTREAM)
         self.assertEqual((r["samples"], r["first_depth"], r["last_depth"]), (2, "910", "909.875"))

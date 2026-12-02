@@ -116,12 +116,16 @@ def depth_issue(previous, sample, step, direction):
     return None, None
 
 
-def measure(path):
+def measure(path, required=()):
     digest = hashlib.sha256()
     with path.open("rb") as stream, localcontext() as ctx:
         ctx.prec = 512
         lines = iter(read_lines(stream, digest))
         curves, meta, wrapped = read_header(lines)
+        if len(set(required)) != len(required) or any(c < 2 or c > len(curves) for c in required):
+            raise LogError(f"required columns must be distinct measurement columns from 2 to {len(curves)}")
+        usable = []
+        run_start = None
         unit = curves[0].unit
         intervals, issues = [], []
         open_runs = {}
@@ -159,6 +163,7 @@ def measure(path):
                 first = sample
                 if sample.depth != meta["STRT"]:
                     boundary("start_mismatch", sample, "STRT")
+            code = None
             if previous is not None:
                 code, skipped = depth_issue(previous, sample, step, direction)
                 if not direction:
@@ -167,6 +172,19 @@ def measure(path):
                     boundary(code, sample, "STEP", previous, skipped)
                     for column in list(open_runs):
                         close(column)
+            # A window represents a contiguous acquisition run where all chosen curves exist.
+            if required:
+                if code:
+                    run_start = None
+                if all(sample.values[c - 1] != meta["NULL"] for c in required):
+                    if run_start is None:
+                        run_start = sample.depth
+                        usable.append(dict(start_depth=text_decimal(run_start), first_line=sample.lines[0], samples=0))
+                    window = usable[-1]
+                    window.update(end_depth=text_decimal(sample.depth), last_line=sample.lines[0],
+                                  span=text_decimal(abs(sample.depth - run_start)), samples=window["samples"] + 1)
+                else:
+                    run_start = None
             for col, curve in enumerate(curves[1:], 1):
                 if sample.values[col] != meta["NULL"]:
                     close(col)
@@ -203,7 +221,7 @@ def measure(path):
                 start = seen_index + 1
             coverage.update(expected=last_index + 1, observed=len(grid_indices),
                             absent=last_index + 1 - len(grid_indices))
-        return dict(grid_coverage=coverage, source=path.name, sha256=digest.hexdigest(), wrapped=wrapped,
+        return dict(required_columns=list(required), usable_windows=usable, grid_coverage=coverage, source=path.name, sha256=digest.hexdigest(), wrapped=wrapped,
                     declared={k: text_decimal(v) for k, v in meta.items()},
                     depth_unit=unit, first_depth=text_decimal(first.depth), last_depth=text_decimal(previous.depth),
                     samples=count, curves=[dict(**asdict(c), null_samples=missing[i]) for i, c in enumerate(curves)],
@@ -228,18 +246,23 @@ def export(report, output):
         write_csv(bundle / "diagnostics.csv", ISSUE_FIELDS, report["issues"])
         write_csv(bundle / "absent-depths.csv", ("start_depth", "end_depth", "samples"),
                   report["grid_coverage"]["absent_ranges"])
+        if report["required_columns"]:
+            write_csv(bundle / "usable.csv", ("start_depth", "end_depth", "span", "samples",
+                      "first_line", "last_line"), report["usable_windows"])
         bundle.rename(output)
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("las", type=Path)
+    p.add_argument("--require", nargs="+", type=int, metavar="COLUMN", default=[],
+                   help="report contiguous usable intervals for all selected 1-based curve columns")
     p.add_argument("--out", type=Path, help="write audit JSON and CSV tables into a new directory")
     p.add_argument("--fail-on-findings", action="store_true", help="exit 1 when any NULL reading or depth finding is present")
     p.add_argument("--json", action="store_true", help="print the complete machine-readable report")
     args = p.parse_args(argv)
     try:
-        report = measure(args.las)
+        report = measure(args.las, args.require)
         if args.out:
             export(report, args.out)
     except (LogError, OSError) as exc:
@@ -253,6 +276,9 @@ def main(argv=None):
               f"declared STEP {report['declared']['STEP']}  WRAP {'YES' if report['wrapped'] else 'NO'}")
         print(f"{report['null_readings']} NULL readings in {len(report['intervals'])} runs. "
               f"{len(report['issues'])} depth findings.")
+        for window in report["usable_windows"]:
+            print(f"  usable {window['start_depth']} → {window['end_depth']} {report['depth_unit']}: "
+                  f"{window['samples']} jointly observed samples, span {window['span']} {report['depth_unit']}")
         coverage = report["grid_coverage"]
         if coverage["available"]:
             print(f"Declared grid: {coverage['observed']}/{coverage['expected']} depth positions present; "

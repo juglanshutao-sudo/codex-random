@@ -44,3 +44,9 @@ curl -fL https://raw.githubusercontent.com/kinverarity1/lasio/fbbe9dd64e0168e4ad
 ```
 
 [记录重组实验](evidence/V0.md) · [端到端核查](evidence/V1.md) · [独立库逐列对照原始结果](evidence/V1-oracle.jsonl)。本项目原创建模、源码、测试与文档使用 [MIT 许可](LICENSE)。
+
+## 为联合解释选取可用段
+
+运行 `python3 logstride.py examples/intake.las --require 2 3 --out survey-ticket`，在输出目录打开 usable.csv。此例只在第 19–21 行同时具有 GR 与 CAL 有效测值，可用段为 103–104 ft，3 个实测点、物理跨度 1 ft。任一指定列为空或采集先后发生跳步均另起一段。使用列号可区分重名曲线；对 STEP=0 的资料，只依据记录相邻和单调方向，不推断固定采样密度。
+
+[乱序深度复核](evidence/V2.md) · [联合校对原始示例](evidence/V3-joint.json)
