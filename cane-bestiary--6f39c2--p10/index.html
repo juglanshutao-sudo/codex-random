@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>千花玻璃兽谱 · Cane Bestiary</title><link rel="stylesheet" href="style.css">
+<header><div class="brand"><svg aria-hidden="true" width="31" height="31" viewBox="-16 -16 32 32"><g fill="none" stroke="currentColor"><circle r="14"/><path d="M0-12 10 6-10 6z M0 12-10-6 10-6z"/><circle r="5"/></g></svg> C A N E <span>/</span> B E S T I A R Y</div><a href="#lineage">剖面谱系 ↓</a></header>
+<main>
+<div class="titleblock"><div><div class="overline">MILLEFIORI &nbsp; / &nbsp; 图版工作室</div><h1>千花玻璃兽谱<span>。</span></h1></div><p>编辑玻璃芯棒与包层，<br>切出同源的微型兽纹。</p></div>
+<nav aria-label="作品"><button data-kind="owl" aria-pressed="true"><i>I</i> 角鸮</button><button data-kind="moth" aria-pressed="false"><i>II</i> 灯蛾</button><button data-kind="ray" aria-pressed="false"><i>III</i> 星鳐</button></nav>
+<div id="error" role="alert" hidden></div>
+<section class="workspace" aria-label="图版工作台">
+<div class="gallery"><div id="print" aria-busy="true"></div><div class="caption"><div><span class="overline">PLATE <span id="number"></span></span><h2 id="artTitle"></h2></div><em id="latin"></em></div><p id="note"></p></div>
+<aside><div class="overline">COMPOSITION</div><h2>截面配方</h2>
+<div class="rule"></div><label for="node">编辑芯棒或包层</label><select id="node"></select>
+<div class="colorline"><label for="color">玻璃颜色</label><input id="color" type="color"><output id="hex"></output></div>
+<details id="bundle"><summary>子棒组束</summary><div class="fold"><label for="child">有序子棒</label><select id="child"></select><label for="childAngle">束内转角 <output id="childDeg"></output></label><input id="childAngle" type="range" min="-360" max="360"><label for="childScale">横向缩拉 <output id="childWidth"></output></label><input id="childScale" type="range" min=".001" max="2" step=".001"></div></details>
+<div class="rule"></div><label for="slice">版面切片</label><select id="slice"></select>
+<label for="angle">切片转角 <output id="deg"></output></label><input id="angle" type="range" min="-180" max="180" step="1">
+<div class="rule"></div><div class="export"><button id="png">导出 PNG ↗</button><button id="svg">SVG</button></div>
+<details><summary>配方与剖面文件</summary><div class="fold actions"><button id="save">保存配方 JSON</button><label class="file">载入配方 JSON<input id="open" type="file" accept=".json,application/json"></label><button id="saveLineage">导出剖面 SVG</button></div></details>
+<p id="status" role="status" aria-live="polite"></p></aside></section>
+<section id="lineage"><div class="lineHead"><div class="overline">SECTION LINEAGE</div><h2>逐代剖面</h2><p>选择一枚截面，编辑它在整版中的所有复用。</p></div><div id="stages"></div></section>
+</main><footer>千花玻璃兽谱 <i> / </i> Cane Bestiary</footer>
+<script src="engine.js"></script><script src="studio.js"></script></html>
