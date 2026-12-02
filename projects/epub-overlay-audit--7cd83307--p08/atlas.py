@@ -2,16 +2,20 @@
 import argparse
 from collections import Counter, defaultdict
 from decimal import Decimal
+from email.message import Message
 import json
 import os
 from pathlib import Path
 import posixpath
 import re
+import shutil
 import sys
 from tempfile import NamedTemporaryFile
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 from zipfile import BadZipFile, ZipFile
+
+from media_extent import inspect_audio
 
 OPF = '{http://www.idpf.org/2007/opf}'
 OCF = '{urn:oasis:names:tc:opendocument:xmlns:container}'
@@ -19,6 +23,23 @@ HTML = '{http://www.w3.org/1999/xhtml}'
 SMIL = '{http://www.w3.org/ns/SMIL}'
 XML_ID = '{http://www.w3.org/XML/1998/namespace}id'
 SKIP = {'script', 'style', 'template', 'noscript', 'audio', 'video', 'rt', 'rp'}
+
+# Default XHTML display boundaries used only for the human-readable transcript.
+BLOCKS = set(('address article aside blockquote caption dd details div dl dt fieldset figcaption figure '
+              'footer form h1 h2 h3 h4 h5 h6 header hr li main nav ol p pre section summary table '
+              'tbody td th thead tr ul').split())
+
+
+def audio_format(media_type):
+    header = Message()
+    header['Content-Type'] = media_type
+    kind = header.get_content_type()
+    if kind in {'audio/mpeg', 'audio/mp4'}:
+        return kind
+    codecs = header.get_param('codecs', '')
+    if kind == 'audio/ogg' and codecs.strip().lower() == 'opus':
+        return 'audio/ogg; codecs=opus'
+    return None
 
 
 def clock(value):
@@ -81,6 +102,9 @@ class Document:
         hidden = ('hidden' in element.attrib or element.get('aria-hidden', '').lower() == 'true'
                   or name in SKIP or element.tag == HTML + 'head')
         visible = visible and not hidden
+        boundary = visible and element.tag.startswith(HTML) and name in BLOCKS
+        if boundary:
+            self.space = ' '
         start = len(self.runs)
 
         def append(text, location):
@@ -106,13 +130,15 @@ class Document:
             child_path = f'{path}/{tag}[{counts[tag]}]'
             self.walk(child, child_path, visible)
             append(child.tail, child_path + '/following-sibling::text()[1]')
+        if boundary:
+            self.space = ' '
         target = (start, len(self.runs), path)
         for ident in {element.get('id'), element.get(XML_ID)} - {None}:
             self.ids[ident].append(target)
         return target
 
 
-def audit(book):
+def audit(book, probe=None):
     names = set(book.namelist())
     if len(names) != len(book.namelist()):
         raise ValueError('duplicate ZIP member name')
@@ -122,17 +148,28 @@ def audit(book):
     package, _ = resolve('', rootfile.get('full-path'))
     opf = xml(book, package)
     manifest = {}
+    resources = defaultdict(list)
     for item in opf.findall(f'{OPF}manifest/{OPF}item'):
         ident = item.get('id')
         if not ident or ident in manifest:
             raise ValueError(f'missing or duplicate manifest ID {ident!r}')
-        manifest[ident] = (item, item.get('href', ''))
+        href = item.get('href', '')
+        manifest[ident] = (item, href)
+        try:
+            member, fragment = resolve(package, href)
+        except ValueError:
+            continue  # Remote resources are outside the local audio lookup.
+        if not fragment:
+            resources[member].append(item.get('media-type', ''))
     spine = opf.find(OPF + 'spine')
     if spine is None or not list(spine):
         raise ValueError('empty or missing spine')
     durations = {m.get('refines', '').lstrip('#'): (m.text or '').strip()
                  for m in opf.findall(f'{OPF}metadata/{OPF}meta') if m.get('property') == 'media:duration'}
     result = {'schema': 'readalong-atlas/1', 'package': package, 'chapters': [], 'diagnostics': []}
+    measured = {}
+    if probe:
+        result['audio_measurements'] = measured
     last_audio = {}
     known_total = Decimal(0)
     total_known = True
@@ -236,10 +273,33 @@ def audit(book):
                     row['asset'] = asset
                     if fragment or asset not in names:
                         raise ValueError(f'Expected a local audio member: {audio_uri!r}')
+                    types = resources.get(asset, [])
+                    if len(types) != 1:
+                        raise ValueError(f'Expected one manifest item for {asset}, found {len(types)}')
+                    row['media_type'] = types[0]
+                    format_name = audio_format(types[0])
+                    if format_name is None:
+                        raise ValueError(f'Unsupported audio media type {types[0]!r} for {asset}')
                     begin = clock(audio.get('clipBegin', '0'))
                     end_time = clock(audio.get('clipEnd')) if audio.get('clipEnd') is not None else None
                     if end_time is not None and end_time <= begin:
                         raise ValueError('Clip end must follow clip begin')
+                    if probe:
+                        if asset not in measured:
+                            try:
+                                measured[asset] = inspect_audio(book, asset, format_name, probe)
+                            except ValueError as exc:
+                                measured[asset] = {'error': str(exc)}
+                        measurement = measured[asset]
+                        if 'error' in measurement:
+                            raise ValueError(measurement['error'])
+                        extent = Decimal(measurement['duration_s'])
+                        # Millisecond-rounded endpoints can be slightly past the final sample.
+                        if begin >= extent or (end_time is not None and end_time > extent + Decimal('.001')):
+                            raise ValueError(f'Clip outside measured audio extent {extent} s')
+                        if end_time is None:
+                            end_time = extent
+                            row['end_source'] = 'measured'
                     row.update(begin_s=seconds(begin), end_s=seconds(end_time))
                     preceding = last_audio.get(asset)
                     if preceding and preceding[0] is not None and begin < preceding[0]:
@@ -282,12 +342,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('epub', type=Path)
     parser.add_argument('-o', '--output', type=Path, help='write JSON to this file (default stdout)')
+    parser.add_argument('--probe-audio', action='store_true',
+                        help='decode each local audio asset with FFprobe, verify clocks and resolve omitted ends')
     args = parser.parse_args()
     try:
         if args.output and args.output.resolve() == args.epub.resolve():
             raise ValueError('output must differ from input')
+        probe = shutil.which('ffprobe') if args.probe_audio else None
+        if args.probe_audio and probe is None:
+            raise ValueError('--probe-audio requires FFprobe on PATH')
         with ZipFile(args.epub) as package:
-            result = audit(package)
+            result = audit(package, probe)
         payload = json.dumps(result, indent=2, ensure_ascii=False) + '\n'
         if args.output:
             with NamedTemporaryFile('w', encoding='utf-8', dir=args.output.parent, delete=False) as handle:

@@ -3,6 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 import json
+import shutil
 import subprocess
 import sys
 import unittest
@@ -23,7 +24,7 @@ class Audit(unittest.TestCase):
     def invoke(self, files=None, expected=0, extra=()):
         if files is not None:
             build.write(self.book, files)
-        proc = subprocess.run([sys.executable, str(ROOT/'atlas.py'), str(self.book), '-o', str(self.out), *extra],
+        proc = subprocess.run([sys.executable, '-B', str(ROOT/'atlas.py'), str(self.book), '-o', str(self.out), *extra],
                               capture_output=True, text=True)
         self.assertEqual(proc.returncode, expected, proc.stderr)
         return json.loads(self.out.read_text()) if expected != 2 else proc.stderr
@@ -52,6 +53,23 @@ class Audit(unittest.TestCase):
         a = self.invoke(f)['chapters'][0]
         self.assertEqual(a['passages'][0]['phrase'], 'A B C D E')
         self.assertEqual(a['coverage']['eligible'], 6)
+
+    def test_manifest_audio_and_block_transcript(self):
+        for label, media in [('unlisted', None), ('non-audio', 'application/xhtml+xml'), ('vorbis', 'audio/ogg; codecs=vorbis')]:
+            with self.subTest(label=label):
+                f = build.members()
+                if media is None:
+                    f['EPUB/book.opf'] = f['EPUB/book.opf'].replace('href="sound/river.mp3"', 'href="sound/else.mp3"')
+                else:
+                    f['EPUB/book.opf'] = f['EPUB/book.opf'].replace('audio/mpeg', media)
+                r = self.invoke(f, 1)
+                self.assertEqual(r['counts'], {'error': 3})
+                self.assertEqual(sum(c['coverage']['recorded'] for c in r['chapters']), 0)
+                self.assertEqual(r['known_clip_sum_s'], '0')
+                self.assertIsNone(r['duration_s'])
+        f = build.members()
+        f['EPUB/text/bridge.xhtml'] = build.doc('<section id="bridge"><p>Ri<b>v</b>er</p><div>Closing</div></section>')
+        self.assertEqual(self.invoke(f)['chapters'][1]['passages'][0]['phrase'], 'River Closing')
 
     def test_tts_unknown_and_document_target(self):
         f = build.members()
@@ -90,6 +108,38 @@ class Audit(unittest.TestCase):
         f['EPUB/timing/two.smil'] = build.overlay('bridge.xhtml', [build.cue('../../../outside#bridge')])
         r = self.invoke(f, 1)
         self.assertTrue(any('above EPUB root' in d['detail'] for d in r['diagnostics']))
+
+    @unittest.skipUnless(shutil.which('ffprobe'), 'optional FFprobe')
+    def test_media_measurement(self):
+        f = build.members()
+        f['EPUB/timing/two.smil'] = build.overlay('bridge.xhtml', [build.cue('bridge.xhtml#bridge', '6s', None)])
+        r = self.invoke(f, extra=['--probe-audio'])
+        measured = r['audio_measurements']['EPUB/sound/river.mp3']
+        self.assertEqual((measured['decoded_samples'], measured['duration_s']), (144000, '9'))
+        self.assertEqual(r['chapters'][1]['passages'][0]['end_source'], 'measured')
+        self.assertEqual(float(r['duration_s']), 9)
+        f['EPUB/sound/river.mp3'] = b'An XHTML snippet with an incorrect MP3 declaration.'
+        r = self.invoke(f, 1, extra=['--probe-audio'])
+        self.assertEqual(r['counts'], {'error': 3})
+        self.assertEqual(sum(c['coverage']['recorded'] for c in r['chapters']), 0)
+
+    @unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'optional codec comparison')
+    def test_core_audio_encodings(self):
+        for name, codec, declaration, expected_codec in [('speech.m4a', 'aac', 'audio/mp4', 'aac'),
+                                                        ('speech.ogg', 'libopus', 'audio/ogg; codecs=opus', 'opus')]:
+            with self.subTest(fmt=declaration):
+                asset = self.folder/name
+                subprocess.run(['ffmpeg', '-v', 'error', '-i', str(ROOT/'examples/river.mp3'),
+                                '-c:a', codec, str(asset)], check=True)
+                f = build.members()
+                del f['EPUB/sound/river.mp3']
+                f['EPUB/sound/'+name] = asset.read_bytes()
+                for path in ['EPUB/book.opf', 'EPUB/timing/one.smil', 'EPUB/timing/two.smil']:
+                    f[path] = f[path].replace('river.mp3', name).replace('audio/mpeg', declaration)
+                r = self.invoke(f, extra=['--probe-audio'])
+                measure = r['audio_measurements']['EPUB/sound/'+name]
+                self.assertEqual(measure['codec'], expected_codec)
+                self.assertAlmostEqual(float(measure['duration_s']), 9, places=3)
 
     def test_deterministic_example_export(self):
         f = build.members()
