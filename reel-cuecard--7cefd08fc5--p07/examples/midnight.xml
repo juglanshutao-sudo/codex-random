@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompositionPlaylist xmlns="http://www.smpte-ra.org/schemas/429-7/2006/CPL">
+  <Id>urn:uuid:06000000-0000-4000-8000-000000000001</Id>
+  <AnnotationText>Original synthetic timing example</AnnotationText>
+  <IssueDate>2026-12-02T12:00:00Z</IssueDate><Issuer>Reel Cuecard</Issuer><Creator>Reel Cuecard</Creator>
+  <ContentTitleText>After the Last Train</ContentTitleText><ContentKind>feature</ContentKind>
+  <ContentVersion><Id>urn:uuid:06000000-0000-4000-8000-000000000002</Id><LabelText>Booth rehearsal</LabelText></ContentVersion>
+  <RatingList/>
+  <ReelList>
+    <Reel><Id>urn:uuid:07000000-0000-4000-8000-000000000001</Id><AnnotationText>Departure</AnnotationText><AssetList>
+      <MainMarkers><Id>urn:uuid:08000000-0000-4000-8000-000000000001</Id><EditRate>24 1</EditRate><IntrinsicDuration>0</IntrinsicDuration>
+        <MarkerList><Marker><Label>FFOC</Label><Offset>0</Offset></Marker></MarkerList></MainMarkers>
+      <MainPicture><Id>urn:uuid:09000000-0000-4000-8000-000000000001</Id><EditRate>24 1</EditRate><IntrinsicDuration>300</IntrinsicDuration><EntryPoint>36</EntryPoint><Duration>240</Duration><FrameRate>24 1</FrameRate><ScreenAspectRatio>1998 1080</ScreenAspectRatio></MainPicture>
+    </AssetList></Reel>
+    <Reel><Id>urn:uuid:07000000-0000-4000-8000-000000000002</Id><AnnotationText>Terminus</AnnotationText><AssetList>
+      <MainMarkers><Id>urn:uuid:08000000-0000-4000-8000-000000000002</Id><EditRate>24 1</EditRate><IntrinsicDuration>239</IntrinsicDuration>
+        <MarkerList>
+          <Marker><Label>FFEC</Label><Offset>48</Offset></Marker>
+          <Marker><Label scope="urn:booth:house">LIGHTS</Label><AnnotationText>House lights to half</AnnotationText><Offset>72</Offset></Marker>
+          <Marker><Label>FFMC</Label><Offset>84</Offset></Marker>
+          <Marker><Label>LFOC</Label><Offset>239</Offset></Marker>
+        </MarkerList></MainMarkers>
+      <MainPicture><Id>urn:uuid:09000000-0000-4000-8000-000000000002</Id><EditRate>24 1</EditRate><IntrinsicDuration>360</IntrinsicDuration><EntryPoint>120</EntryPoint><FrameRate>24 1</FrameRate><ScreenAspectRatio>1998 1080</ScreenAspectRatio></MainPicture>
+    </AssetList></Reel>
+  </ReelList>
+</CompositionPlaylist>
