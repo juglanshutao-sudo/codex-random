@@ -6,8 +6,12 @@
   "batch_id": "20261201-60acf055",
   "slot": "P08",
   "version": "V3",
-  "status": "in_review",
+  "status": "已完成并通过独立复验",
   "demo": "evidence/cli-v3.txt",
-  "review": "iterations.md",
-  "entry": "strata.py"
+  "review": "REVIEW.md",
+  "entry": "strata.py",
+  "project_id": "20261201-60acf055-P08",
+  "owner": "/root/p08",
+  "core_mechanism": "并查集与带来源的原始记录双图，强连通分量定位互斥时序，在可靠诱导图上执行传递约简并回溯最短证据",
+  "verified_source_commit": "8ee5beff42ce89cd3166595c3f368a4b3a16a31c"
 }
