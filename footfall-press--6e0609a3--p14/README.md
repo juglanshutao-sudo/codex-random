@@ -94,3 +94,5 @@ python3 -B -m unittest discover -s tests -v
 [独立评审记录](evidence/independent-V1.md) · [V2 导出修复与 GFM 读回验证](evidence/V2.md)
 
 [V3 格律诊断实测与近邻穷举](evidence/V3.md) · [实际诊断报告](evidence/broken-meter-report.json)
+
+[独立初审、修正及冻结版本复验](docs/reviews/README.md)
