@@ -1,14 +1,19 @@
 """Audit FSL diffusion sidecars against an independently supplied volume count."""
 import argparse
 import gzip
+import hashlib
 import json
 import math
 from pathlib import Path
+import re
 import struct
 import sys
+import zlib
+
+ASCII_NUMBER = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?")
 
 
-def image_volumes(path):
+def image_info(path):
     """Read only a NIfTI-1/2 single-file header, with optional gzip compression."""
     with path.open("rb") as stream:
         if stream.peek(2)[:2] == b"\x1f\x8b":
@@ -32,12 +37,25 @@ def image_volumes(path):
         raise ValueError("expected a single-file NIfTI-1 or NIfTI-2 image")
     if dims[0] not in (3, 4) or min(dims[1:dims[0] + 1]) < 1:
         raise ValueError("expected a nonempty 3D or 4D NIfTI")
-    return dims[4] if dims[0] == 4 else 1
+    return {
+        "kind": "nifti_header", "path": str(path), "dimensions": list(dims[1:dims[0] + 1]),
+        "volumes": dims[4] if dims[0] == 4 else 1,
+        "header_sha256": hashlib.sha256(header[:size]).hexdigest(),
+    }
+
+
+def image_volumes(path):
+    return image_info(path)["volumes"]
+
+
+def read_source(path):
+    data = path.read_bytes()
+    rows = [line.split() for line in data.decode("utf-8-sig").splitlines() if line.strip()]
+    return rows, {"path": str(path), "sha256": hashlib.sha256(data).hexdigest()}
 
 
 def read_table(path):
-    lines = path.read_text(encoding="utf-8-sig").splitlines()
-    return [line.split() for line in lines if line.strip()]
+    return read_source(path)[0]
 
 
 def classify_shells(volumes, low_b, span):
@@ -58,13 +76,41 @@ def classify_shells(volumes, low_b, span):
     return shells
 
 
-def audit(bvals, bvecs, expected, low_b, norm_tol, shell_span):
+def match_targets(volumes, targets, tolerance, low_b, issues):
+    members = {target: [] for target in sorted(targets)}
+    for volume in volumes:
+        b = volume["b"]
+        if b is None or b <= low_b:
+            continue
+        candidates = [t for t in members if abs(t - b) <= tolerance]
+        if len(candidates) == 1:
+            members[candidates[0]].append(volume["volume"])
+        else:
+            code = "ambiguous_target" if candidates else "outside_targets"
+            issues.append({"code": code, "volume": volume["volume"], "b": b, "candidates": candidates})
+    result = []
+    for target, indices in members.items():
+        if not indices:
+            issues.append({"code": "target_without_unique_match", "target": target})
+        result.append({"target": target, "count": len(indices), "volumes": indices})
+    return result
+
+
+def audit(bvals, bvecs, expected, low_b, norm_tol, shell_span, targets=(), target_tol=None):
     if expected <= 0:
         raise ValueError("volume count must be positive")
     if not all(math.isfinite(x) and x >= 0 for x in (low_b, norm_tol, shell_span)):
         raise ValueError("thresholds must be finite, nonnegative numbers")
     if norm_tol >= 0.5:
         raise ValueError("norm tolerance must be smaller than 0.5")
+    if target_tol is not None and not targets:
+        raise ValueError("target tolerance requires at least one target")
+    if target_tol is None:
+        target_tol = 50.0
+    if not math.isfinite(target_tol) or target_tol < 0:
+        raise ValueError("target tolerance must be finite and nonnegative")
+    if len(set(targets)) != len(targets) or any(not math.isfinite(t) or t <= low_b for t in targets):
+        raise ValueError("targets must be distinct finite b-values above the low-b ceiling")
     issues = []
     report = {
         "expected_volumes": expected,
@@ -73,6 +119,9 @@ def audit(bvals, bvecs, expected, low_b, norm_tol, shell_span):
         "policy": {"low_b_max": low_b, "norm_tolerance": norm_tol, "shell_max_span": shell_span},
         "aligned": False, "issues": issues, "shells": [], "volumes": [],
     }
+    if targets:
+        report["policy"].update(targets=sorted(targets), target_tolerance=target_tol)
+        report["target_matches"] = None
     for table, rows, required in (("bval", bvals, 1), ("bvec", bvecs, 3)):
         if len(rows) != required:
             issues.append({"code": "row_count", "table": table, "expected": required, "found": len(rows)})
@@ -86,7 +135,7 @@ def audit(bvals, bvecs, expected, low_b, norm_tol, shell_span):
 
     def number(token, field, volume):
         try:
-            value = float(token)
+            value = float(token) if ASCII_NUMBER.fullmatch(token) else math.nan
         except ValueError:
             value = math.nan
         if not math.isfinite(value):
@@ -114,6 +163,8 @@ def audit(bvals, bvecs, expected, low_b, norm_tol, shell_span):
                 issues.append({"code": "weighted_vector", "volume": volume, "norm": norm})
         report["volumes"].append({"volume": volume, "b": b, "vector": vector, "norm": norm})
     report["shells"] = classify_shells(report["volumes"], low_b, shell_span)
+    if targets:
+        report["target_matches"] = match_targets(report["volumes"], targets, target_tol, low_b, issues)
     return report
 
 
@@ -130,6 +181,9 @@ def human_card(result):
         members = ",".join(str(n) for n in shell["volumes"])
         lines.append(f"{shell['kind']} {shell['min_b']:g}..{shell['max_b']:g} s/mm²"
                      f" | {shell['count']} volumes | 1-based {members}")
+    for match in result.get("target_matches") or []:
+        lines.append(f"target {match['target']:g} s/mm² | {match['count']} unique"
+                     f" | 1-based {','.join(str(n) for n in match['volumes']) or '—'}")
     return "\n".join(lines)
 
 
@@ -143,13 +197,18 @@ def main(argv=None):
     parser.add_argument("--low-b", type=float, default=50, help="inclusive low-b ceiling, s/mm²")
     parser.add_argument("--norm-tol", type=float, default=0.01, help="absolute vector norm tolerance")
     parser.add_argument("--shell-span", type=float, default=100, help="maximum b range in a weighted group")
+    parser.add_argument("--targets", type=float, nargs="+", help="nominal weighted b-values in the protocol")
+    parser.add_argument("--target-tol", type=float, help="absolute nominal matching tolerance, default 50 s/mm²")
     parser.add_argument("--json", action="store_true", help="include every volume and original vector")
     args = parser.parse_args(argv)
     try:
-        expected = image_volumes(args.image) if args.image else args.volumes
-        report = audit(read_table(args.bval), read_table(args.bvec), expected,
-                       args.low_b, args.norm_tol, args.shell_span)
-    except (OSError, EOFError, ValueError) as exc:
+        count = image_info(args.image) if args.image else {"kind": "declared", "volumes": args.volumes}
+        bvals, bval_info = read_source(args.bval)
+        bvecs, bvec_info = read_source(args.bvec)
+        report = audit(bvals, bvecs, count["volumes"], args.low_b, args.norm_tol, args.shell_span,
+                       args.targets or (), args.target_tol)
+        report["sources"] = {"bval": bval_info, "bvec": bvec_info, "count": count}
+    except (OSError, EOFError, ValueError, zlib.error) as exc:
         parser.exit(2, f"gradient-card: {exc}\n")
     print(json.dumps(report, ensure_ascii=False, allow_nan=False, indent=2) if args.json else human_card(report))
     return int(bool(report["issues"]))

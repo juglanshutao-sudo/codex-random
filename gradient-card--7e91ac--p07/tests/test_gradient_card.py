@@ -52,6 +52,52 @@ class Gradients(unittest.TestCase):
         self.assertEqual(r["volumes"][1]["norm"], None)
         json.dumps(r, allow_nan=False)
 
+    def test_table_number_grammar(self):
+        r = inspect("0 1_000 1e3", "0 1 +1.0E0\n0 0 -.0\n0 0 .0", 3)
+        self.assertEqual(r["issues"], [{"code": "invalid_number", "volume": 2, "field": "b", "token": "1_000"}])
+        self.assertEqual(r["volumes"][2]["norm"], 1)
+
+    def test_bad_deflate_stream_has_input_error_exit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            image = Path(tmp) / "bad.nii.gz"
+            image.write_bytes(bytes.fromhex("1f8b0800000000000003") + b"\xff"*1024)
+            base = ROOT / "samples/openneuro"
+            proc = subprocess.run([sys.executable, "-B", str(ROOT/"gradient_card.py"),
+                                   str(base/"run.bval"), str(base/"run.bvec"), "--image", str(image)],
+                                  capture_output=True, text=True)
+            self.assertEqual((proc.returncode, proc.stdout), (2, ""))
+            self.assertNotIn("Traceback", proc.stderr)
+
+    def test_targets_keep_ambiguous_and_unmatched_volumes_visible(self):
+        rows = [["0", "980", "1020", "1100", "1400", "1990"]]
+        axes = [["0", "1", "1", "1", "1", "1"], ["0"]*6, ["0"]*6]
+        r = gc.audit(rows, axes, 6, 50, .01, 100, [2000, 1000, 1200], 100)
+        self.assertEqual([m["volumes"] for m in r["target_matches"]], [[2, 3], [], [6]])
+        self.assertEqual(r["issues"], [
+            {"code": "ambiguous_target", "volume": 4, "b": 1100, "candidates": [1000, 1200]},
+            {"code": "outside_targets", "volume": 5, "b": 1400, "candidates": []},
+            {"code": "target_without_unique_match", "target": 1200}])
+        self.assertEqual(sum(s["count"] for s in r["shells"]), 6)
+
+    def test_targets_reject_invalid_parameters_and_preserve_shape_gate(self):
+        for targets, tolerance in (([], 5), ([1000,1000], 5), ([50], 5), ([float("inf")], 5),
+                                   ([1000], float("nan")), ([1000], -1)):
+            with self.assertRaises(ValueError):
+                gc.audit([], [], 1, 50, .01, 100, targets, tolerance)
+        self.assertIsNone(gc.audit([], [], 1, 50, .01, 100, [1000], 50)["target_matches"])
+
+    def test_public_sample_nominal_missing_shell_and_source_fingerprint(self):
+        base = ROOT/"samples/openneuro"
+        args = [sys.executable, "-B", str(ROOT/"gradient_card.py"),
+                str(base/"run.bval"), str(base/"run.bvec"), "--volumes","31","--targets","1000","2000","--json"]
+        proc = subprocess.run(args, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 1)
+        report = json.loads(proc.stdout)
+        self.assertEqual(report["issues"], [{"code": "target_without_unique_match", "target": 2000}])
+        self.assertEqual(report["sources"]["bval"]["sha256"],
+                         "a55cd069a34d5ee439afd07563f503b709cf9bc5c6b559f4428fde80b2c5fca2")
+        self.assertEqual(report["sources"]["count"], {"kind": "declared", "volumes": 31})
+
     def test_huge_norm_stays_serializable(self):
         r = inspect("999", "1.7e308\n1.7e308\n1.7e308", 1)
         self.assertEqual(r["issues"][0]["code"], "norm_overflow")

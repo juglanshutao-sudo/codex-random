@@ -159,5 +159,19 @@
       ],
       "norm": null
     }
-  ]
+  ],
+  "sources": {
+    "bval": {
+      "path": "samples/faults/run.bval",
+      "sha256": "e0734aa1321793e0274ae03db6eb2d21f2921e535febfa42e185d3cb28f81bbc"
+    },
+    "bvec": {
+      "path": "samples/faults/run.bvec",
+      "sha256": "2acc7d37de9b7893375f1d6345c00ee83051abe4f73c21434a04981d10bd3643"
+    },
+    "count": {
+      "kind": "declared",
+      "volumes": 8
+    }
+  }
 }
