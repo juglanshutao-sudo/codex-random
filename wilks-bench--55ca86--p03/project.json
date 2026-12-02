@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-55ca865826",
+  "project_id": "20261202-55ca865826-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "title": "容许限能涵盖多少",
+  "category": "F",
+  "purpose": "质量统计研究者",
+  "main_user_action": "指定总体覆盖率和置信水平，重复独立、取整和批内相关的样本试验",
+  "core_mechanism": "按次序统计量二项尾选择单侧Wilks容许上限，与已知总体真分位和按独立批次校准做配对检验",
+  "inputs_outputs": "总体模型、批数与重复数→有限样本设计、覆盖置信实验及失败见证",
+  "distinct_from_related_projects": [
+    "区别于均值置信区间和先导分层抽样，输出随机容许限达到预设总体覆盖率的概率"
+  ],
+  "project_path": "wilks-bench--55ca86--p03",
+  "work_branch": "batch/20261202-55ca865826",
+  "transaction_id": "55ca865826-intake",
+  "attempt_id": "95d4cf29ef504579aae1151c000ea047",
+  "claim_event_id": "55ca865826-intake-P03",
+  "claim_sequence": 1322,
+  "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
+  "status": "v1_ready_for_review",
+  "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人按立项范围执行核心验证与V1；源码与审查分别保存",
+  "run": "python3 wilks.py plan --batches 60",
+  "demo": "demo/attainment.png",
+  "review": "独立审查待执行",
+  "version": "V1"
+}

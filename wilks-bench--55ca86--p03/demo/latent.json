@@ -1,0 +1,25 @@
+{
+  "design": {
+    "independent_batches": 60,
+    "content": 0.95,
+    "requested_confidence": 0.95,
+    "minimum_batches": 59,
+    "additional_batches": 0,
+    "maximum_order_confidence": 0.953930201013048,
+    "rank": 60,
+    "confidence_floor": 0.953930201013048
+  },
+  "target": "latent",
+  "position": "1",
+  "rounding": "floor",
+  "grid_step": "0.1",
+  "grid_origin": "0",
+  "rows": 180,
+  "repeats_range": [
+    3,
+    3
+  ],
+  "cell_upper_adjustment": "0.1",
+  "upper_limit": "1.0",
+  "decision": "available"
+}

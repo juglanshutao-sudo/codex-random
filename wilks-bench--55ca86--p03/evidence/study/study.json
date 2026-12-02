@@ -1,0 +1,35 @@
+{
+  "seed": 20261202,
+  "trials_per_cell": 12000,
+  "designs": [
+    [
+      60,
+      1
+    ],
+    [
+      20,
+      3
+    ],
+    [
+      60,
+      3
+    ]
+  ],
+  "rhos": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "content": 0.95,
+  "confidence": 0.95,
+  "margins": {
+    "uniform": 0.1,
+    "lognormal": 1.0,
+    "bimodal": 0.25
+  },
+  "numpy": "2.3.5",
+  "orders_columns": [
+    "pooled_order_uniform",
+    "batch_order_uniform_or_max_diagnostic"
+  ]
+}
