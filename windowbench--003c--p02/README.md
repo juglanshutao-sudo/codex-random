@@ -68,3 +68,5 @@ python -B windowbench.py example --offset 0.25 --spacing 3 --level-db -12 --phas
 python -B windowbench.py sensitivity --out results/challenge
 python -B windowbench.py noise --out results/challenge
 ```
+
+[独立终审](../_lab/batches/20261201-003cd6c1/reviews/P02-final.md) · [批次作品与复验](../_lab/batches/20261201-003cd6c1/README.md)

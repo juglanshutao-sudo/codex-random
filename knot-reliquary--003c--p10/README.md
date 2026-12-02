@@ -88,3 +88,5 @@ pdfimages -list examples/orchid/folio.pdf
 图形、蛾翼、所有示例瓦片、代码及导出作品均为本项目原创。参照仅用于理解方法，原论文、图版和程序未再分发。SVG 使用系统字体回退；示例 PDF 的字形经 Inkscape 转曲，来源为系统的 Nimbus Roman 与 DejaVu Sans Mono。没有嵌入字体文件或外部图片。项目源码与原创版画的使用须遵循仓库授权。
 
 目录 `knot-reliquary--003c--p10`。项目负责人 P10。用于制作的工具为 Python 标准库、Inkscape 和 Poppler。双版预览使用 Pillow 裁切并排，源码与 CLI 无需 Pillow。
+
+[独立终审](../_lab/batches/20261201-003cd6c1/reviews/P10-final.md) · [批次作品与复验](../_lab/batches/20261201-003cd6c1/README.md)

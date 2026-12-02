@@ -15,16 +15,17 @@
   "distinct_from_related_projects": [
     "先注册摩天楼按拉丁排列和可见数解题，本题利用跳吃的代数不变量和单子终局"
   ],
-  "status": "独立评审修正中",
-  "version": "V1",
+  "status": "已完成",
+  "version": "V3",
   "exploratory": false,
-  "review": "../_lab/batches/20261201-003cd6c1/reviews/P14-visual.md",
+  "review": "../_lab/batches/20261201-003cd6c1/reviews/P14-final.md",
   "demo": "index.html",
   "run": "python3 -m http.server 8000 --bind 127.0.0.1 （浏览器打开 http://127.0.0.1:8000/）",
   "stages": "evidence/stages.md",
-  "source_version": "88426c16f8d4271e1e526cb30975465edd0747fb",
+  "source_version": "b39ecca40e4f227e8f53d54df53c16a5ae516938",
   "demand_backed": false,
   "reviews": [
+    "../_lab/batches/20261201-003cd6c1/reviews/P14-final.md",
     "../_lab/batches/20261201-003cd6c1/reviews/P14-visual.md"
   ]
 }
