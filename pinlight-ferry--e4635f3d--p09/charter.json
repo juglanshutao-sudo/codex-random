@@ -1,0 +1,38 @@
+{
+  "slug": "pinlight-ferry",
+  "title": "最后一班渡船 · 侧光针幕",
+  "category": "A",
+  "purpose": "让观众把一个废弃渡口从黄昏推到天亮，看同一排针如何先成为码头栅栏，再在移灯时成为水面倒影。",
+  "action": "在浏览器放映三场原创针幕短片，暂停后压低或顶起一片针，再转动侧灯观看同一形体的影子，保存并重放自己的版本。",
+  "mechanism": "保留每根针的离散高度，印模和滚轮只改触及的针；沿灯的投影方向累计实体针杆在白底上的投影覆盖，多个阴影取并集，独立记录压印和灯位关键帧。",
+  "io": "笔触、灯的方位和仰角、关键帧 → 针高工程、可重放三段短片、同一刻换灯的双联静帧。",
+  "difference": "Carbon Rubbing Atlas 从坡度与笔压累积石墨；Burr Field 改齿高再试印。这里同一针床保持原状，运动灯直接改变跨针阴影及叙事。",
+  "hard": [
+    "压印、抹平、侧光阴影跨越数格，局部笔触的重绘范围须包含落影。",
+    "原作在低角度与缩小画面都需保有可辨轮廓，同时保留足够留白展示灯位变化。"
+  ],
+  "risk": "预览若只呈普通浮雕滤镜，无法从相反灯位读到渡船轮廓的两种层次。",
+  "validation": "单针测影长 h·cot(仰角) 与投影方向，两针重叠检验并集。浏览器跑完整三幕，定格翻转灯光、撤销笔触并重开工程，比对针高和双联图；遮住文字让独立评审按画面复述三次变化。",
+  "conditions": "Canvas 2D 或 WebGL；先限 128×80 针，独立低分辨率参考渲染；背景、构图及三场压印谱均原创，键盘可移灯。",
+  "value": "交互表达。参与者通过移动真实产生阴影的灯位探究这部短片的制作方法。",
+  "refs": [
+    {
+      "name": "Alexeïeff/Parker 演示《Pinscreen》",
+      "url": "https://www.nfb.ca/film/pinscreen/",
+      "comparison": "实读 NFB 纪录片条目，作者用可推针和阴影成像。以局部压印可重塑整片灰阶为交互标尺。"
+    },
+    {
+      "name": "Jacques Drouin《Imprints》",
+      "url": "https://www.nfb.ca/film/imprints/",
+      "comparison": "实读 NFB 作品说明，摄影机、灯和屏的翻转揭露针幕两侧的浮雕。取其改变观察条件能揭示新画面的标准。"
+    },
+    {
+      "name": "Michèle Lemieux《The Painting》",
+      "url": "https://mediaspace.nfb.ca/epk/the-painting/",
+      "comparison": "实读制作资料，针高经侧光形成深灰到白的连续调子，肖像在叙事中演变。以三场连贯造型及中灰可读性作审查项。"
+    }
+  ],
+  "query": "pinscreen|pin[- ]screen|针幕|针屏|针板动画|侧光针",
+  "slot": "P09",
+  "path": "pinlight-ferry--e4635f3d--p09"
+}

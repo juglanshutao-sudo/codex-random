@@ -1,0 +1,38 @@
+{
+  "slug": "speaker-sectors",
+  "title": "扇区声路 · Speaker Sectors",
+  "category": "G",
+  "purpose": "让声音设计者把移动单声源按实际水平扬声器方位渲染到多声道，检查经过阵列接缝时各箱收到的信号。",
+  "action": "导入单声道 WAV 与箱位/声道映射，为声源指定跨越正负 180° 的关键帧路径，检查活跃箱对与增益；移去一只箱重新计算覆盖，再输出多声道 WAV 和箱号表。",
+  "mechanism": "在水平圆周上分解相邻扬声器的方向基，按目的方向求非负 VBAP 系数并作二范数归一，沿展开的角轨迹逐采样更新，保留物理箱号与文件通道顺序。",
+  "io": "PCM 单声道、按输出通道命名的箱位表、带时间的方位关键帧 → 多声道 WAV、逐时刻激活箱对及增益记录、不可覆盖区报告。",
+  "difference": "既有声场换序台转换 FuMa/ACN 通道约定，工作在微分声场编码。此题从单源与箱位算扬声器驱动信号，同一音源可以在非对称阵列中改变轨迹和配置。",
+  "hard": [
+    "处理任意顺序箱号、角度环缝、恰在箱位及不覆盖/退化扇区。",
+    "给角轨迹明定绕行方向及等角线路径，在跨边界逐采样保持功率和连续，PCM 量化及通道写入可独立核对。"
+  ],
+  "risk": "有限扬声器位置或实际房间可能无法提供全部方位，电平不变量也不能保证主观定位。暴露角覆盖区，分开报告电声通道预测及实际监听条件。",
+  "validation": "对照对称中线 1/√2 增益、正对单箱、非等距基、通道重排、未覆盖扇区与完整绕圈的功率、方向和连续性；从导出的 WAV 用另一读取器重算各箱电平与轨迹。",
+  "conditions": "Python、NumPy、SciPy 与 ffmpeg（本机已找到）；数值/文件校验无需环绕扬声器，感知定位只可在已知实物箱位另测。",
+  "value": "空间音频基础引擎。2026-12-02 实读 SuperCollider VBAPSpeakerArray 的五声道非等角布局例及 Csound vbaplsinit 的配箱步骤。场景来自已有工作流程，导出的箱号和可回查增益是本项目的交付价值。",
+  "refs": [
+    {
+      "name": "Pulkki《Virtual Sound Source Positioning Using Vector Base Amplitude Panning》",
+      "url": "https://aes.org/publications/elibrary/elibrary-page/?id=7853",
+      "comparison": "实读 AES 论文摘要；以任意位置扬声器矢量分解为依据，限定二维阵列、零宽点音源。"
+    },
+    {
+      "name": "Csound vbaplsinit",
+      "url": "https://csound.com/docs/manual/vbaplsinit.html",
+      "comparison": "实读二维方位参数、通道配置及八声道例。在有效扇区核对同一时刻最多使用两箱。"
+    },
+    {
+      "name": "SuperCollider VBAPSpeakerArray",
+      "url": "https://doc.sccode.org/Classes/VBAPSpeakerArray.html",
+      "comparison": "实读箱位、优化配对和五声道/八声道布阵例。对照显式的箱号对应和非等角配置，三维三元组为公开差距。"
+    }
+  ],
+  "query": "\\bVBAP\\b|vector base amplitude|扬声器对|扬声器方向基|矢量基幅度|矢量基振幅|非等距扬声器",
+  "slot": "P16",
+  "path": "speaker-sectors--e4635f3d--p16"
+}

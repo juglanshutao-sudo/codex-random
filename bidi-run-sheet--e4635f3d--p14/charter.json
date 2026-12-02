@@ -1,0 +1,38 @@
+{
+  "slug": "bidi-run-sheet",
+  "title": "折返行 · Bidi Run Sheet",
+  "category": "G",
+  "purpose": "让排版工程师查看混合阿拉伯文、数字、拉丁文及括号的段落在不同换行处如何重新排列。",
+  "action": "输入双向段落、指定段落基方向和几个手动换行点；按逻辑位置选一个字符核对视觉位置与嵌入层级，修改隔离片段后导出两套可重放映射。",
+  "mechanism": "先以 Unicode UAX #9 的段落规则求方向层级，再按换行重置末尾空白并作按级翻转，输出按码点的双向位置索引及隔离区间。",
+  "io": "UTF-8 文本、基方向和断行点 → 行内逻辑/视觉映射、字符层级、带码点标签的排版轨迹。",
+  "difference": "既有 Line Foundry 或字幕时间映射侧重换行和时间分配；本题以逻辑序、视觉序、段落隔离与给定断行的两阶段语义为核心。",
+  "hard": [
+    "索引需明确区分 UTF-8 字节、UTF-16 单元与 Unicode 标量，尤其代理对、组合符和控制字符。",
+    "分离段落消歧义与逐行重排，恢复视觉-逻辑双向映射并标出不可见格式符。"
+  ],
+  "risk": "绑定库默认处理格式符/镜像的行为及 Unicode 数据版本可能不统一，测试记录库版本、选项与受支持字符集。",
+  "validation": "用版本匹配的 Unicode BidiTest/BidiCharacterTest 和本机 ICU/FriBidi 样本比对层级与双向映射；加入行尾空白、括号、隔离、阿拉伯文数字与非 BMP 字符。",
+  "conditions": "Python 及可用的 ICU/FriBidi 共享库；必须固定 Unicode 数据版本。探查发现 libicuuc.so.76 与 libfribidi.so.0。",
+  "value": "文本渲染系统；参照文档说明层级可以和行布局分开，交付可帮助排版者定位逻辑索引与视觉光标错位。",
+  "refs": [
+    {
+      "name": "Unicode UAX #9",
+      "url": "https://www.unicode.org/reports/tr9/",
+      "comparison": "实读隔离发起符、匹配 PDI 及隔离运行序列规则。用官方一致性案例覆盖都接受的规范版本。"
+    },
+    {
+      "name": "ICU Bidirectional Algorithm",
+      "url": "https://unicode-org.github.io/icu/userguide/transforms/bidi.html",
+      "comparison": "实读 ICU 段落/行处理与逻辑、视觉次序接口说明。与版本固定的参考输出对齐。"
+    },
+    {
+      "name": "FriBidi fribidi.h",
+      "url": "https://raw.githubusercontent.com/fribidi/fribidi/master/lib/fribidi.h",
+      "comparison": "查看 fribidi_log2vis 的文本、基方向、双向索引及层级向量接口；比较两套库时应先统一控制符处理。"
+    }
+  ],
+  "query": "UAX ?#?9|Unicode.*双向|bidirectional algorithm|隔离运行序列|双向文本重排",
+  "slot": "P14",
+  "path": "bidi-run-sheet--e4635f3d--p14"
+}

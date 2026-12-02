@@ -1,0 +1,38 @@
+{
+  "slug": "ferry-siren",
+  "title": "轴上的黎明 · 三孔圈声诗",
+  "category": "A",
+  "purpose": "听一枚共同转轴从孤立的气脉冲加速成可辨的合音，在同一转轴上留下三圈不同节奏的声音作品。",
+  "action": "播放三段连续原创录音，跟孔盘乐谱听逐圈进声、同速和音与停车，修改一圈的空孔或转速后重新渲染分轨与总谱。",
+  "mechanism": "积分随时间变化的每秒转数得到连续角相位；每条孔环用有限角宽的喷口与通孔的重叠度驱动空气流量包络。三环共享轴相位；改变一处孔位置可把齐整泛音列变成每转一次的脉动。",
+  "io": "孔的角位置和宽度、喷口开度与转速包络 → 原创立体声 WAV、每环 stem、带排练刻度的孔盘 SVG 与可编辑曲谱。",
+  "difference": "纸带音乐盒按行触发预定音高，Slit Orchestra 积分直线胶片透光面积。这里音高由同轴角速度和每圈孔数共同产生，单个缺孔改变一整周的声纹。",
+  "hard": [
+    "高速窄孔脉冲需要带限或过采样，避免假音遮住真实倍频。",
+    "在低速节奏到高速和声音色的切换中保持同轴相位连续，使原曲的段落转折可听。"
+  ],
+  "risk": "成品可能听起来只是测速信号。用进入、叠奏、息转三段分别安排喷口与缺孔，保留可辨的主题回返。",
+  "validation": "取 20 圈/秒与 8/12 等距孔，独立核对 160/240 Hz 的频谱峰和角度过孔时刻；移除一孔后每周缺一次，双倍采样率复渲染比对混叠。回读最终 WAV、分轨与乐谱，按段落时间码独立试听。",
+  "conditions": "离线音频渲染器、标准 PCM、多段转速曲线及纸谱；声音由模型原创，无需实物或录音素材。",
+  "value": "声音表达。手指能跟上的慢脉冲在转速提升后变为音程，一条曲线共同控制节奏和音高。",
+  "refs": [
+    {
+      "name": "Smithsonian《The Acoustic Siren》",
+      "url": "https://amhistory.si.edu/science/sirens.htm",
+      "comparison": "实查馆藏器物及双盘开闭说明；以每秒转数乘孔数的可预测音高为基准。"
+    },
+    {
+      "name": "University of Iowa Seebeck Siren",
+      "url": "https://instructional-resources.physics.uiowa.edu/3c2030-siren-disk-seebeck-siren",
+      "comparison": "实查大学演示步骤，换气流所在孔环可听见音高变化；本作导出同速下可独听的三环。"
+    },
+    {
+      "name": "University of Toronto Double Siren",
+      "url": "https://utsic.utoronto.ca/wpm_instrument/double-siren/",
+      "comparison": "实查馆藏双笛条目；共轴多声部将相对关系带入听觉比较。对照本作能否在加速时维持环间频率比。"
+    }
+  ],
+  "query": "Seebeck|siren dis[ck]|double siren|气鸣孔盘|孔盘发声|孔圈声诗|共轴孔盘|声笛盘",
+  "slot": "P11",
+  "path": "ferry-siren--e4635f3d--p11"
+}
