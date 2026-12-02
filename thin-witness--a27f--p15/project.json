@@ -8,15 +8,33 @@
   "owner": "/root/p15",
   "purpose": "文档图像处理者核对笔画细化的拓扑变化",
   "main_user_action": "细化单张 PBM 并回看每轮删除和分量、孔洞、端点计数",
-  "core_mechanism": "Guo–Hall 并行子迭代、前景八连通与背景四连通计数、逐点重放",
-  "keywords": ["细化","PBM","数字拓扑","孔洞","骨架"],
+  "core_mechanism": "并行子迭代细化、连通分量与孔洞跟踪、重读位图",
+  "keywords": [
+    "细化",
+    "PBM",
+    "数字拓扑",
+    "孔洞",
+    "骨架"
+  ],
   "entrypoint": "python3 thinwitness.py --help",
-  "run": "python3 replay.py examples/typeproof.pbm evidence/result --frame 1 0",
+  "run": "python thinwitness.py examples/typeproof.pbm my-proof",
   "preview": "evidence/typeproof.png",
-  "demo": "evidence/demo.txt",
+  "demo": "evidence/typeproof.png",
   "review": "docs/review.md",
-  "reviews": ["docs/review.md"],
+  "reviews": [
+    "docs/review.md"
+  ],
   "status": "独立复核通过",
   "review_status": "独立复核通过",
-  "evidence": ["docs/stages.md","evidence/v0.txt","evidence/v1-demo.txt","evidence/v2-tests.txt","evidence/v3-tests.txt","evidence/comparison.txt","evidence/result/witness.json","evidence/v3.sha256"]
+  "evidence": [
+    "docs/stages.md",
+    "evidence/v0.txt",
+    "evidence/v1-demo.txt",
+    "evidence/v2-tests.txt",
+    "evidence/v3-tests.txt",
+    "evidence/comparison.txt",
+    "evidence/result/witness.json",
+    "evidence/v3.sha256"
+  ],
+  "version": "1350308e977c7a687d04744793d352d0889a8306"
 }
