@@ -50,3 +50,5 @@ sha256sum evidence/main/trials.csv reproduction/trials.csv
 ## 文件与许可
 
 `quadrature.py` 产生点集与函数值，`study.py` 生成数据和报告，`pilot.py` 独立运行小样本探路试验。`test_study.py` 验证解析矩、分层与配对、不变性、区间与负面输入。[阶段记录](docs/stages.md)列出实际运行。第三方分别做了[方法核对](reviews/review_method.md)、[文献与推断审查](reviews/review_literature.md)和[独立复现](reviews/review_replay.md)。改动后的运行证据见[复测记录](evidence/revision-validation.txt)。原创代码、文档和生成的实验表图采用 [MIT](LICENSE)。外部论文、Python 及科学计算依赖的许可归其各自权利人所有。
+
+[最终独立复验与首轮问题记录](reviews/README.md)
