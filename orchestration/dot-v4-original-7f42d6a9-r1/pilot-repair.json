@@ -1,0 +1,18 @@
+{
+  "batch": "20261201-7f42d6a9",
+  "round": "V4 原批次群发 r1",
+  "revision": 1,
+  "task_id": "7f42-r1-pilot-repair",
+  "mode": "deepen_existing",
+  "projects": [
+    "P07"
+  ],
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "target": "/root/p07",
+  "allowed_writes": "仅 /workspace/dot7/work/trace-breaks--7f42--p07，作者不操作 Git、不写共享索引。",
+  "acceptance": "定义并执行严格十进制时差比较。Garmin T1.S1.P73 为 49 秒，--seconds 48.999999999999999 --meters 999999 应命中而 49 不命中。检查 XSD 小数时间、CLI→JSON→复算一致性，原有普通数字计划可重播。新旧样本、回滚/拒绝异常、真实复现实测，按原范围保存。",
+  "dispatch": "待投递",
+  "predecessor": "7f42-r1-pilot-audit",
+  "ownership": "原批次主会话已接收本轮，原项目负责人 /root/p07 在上轮完成后结束；此工单重新激活原项目负责人。",
+  "evidence": "原独立观察：Garmin 06:20:37Z→06:21:26Z，政策将命令行阈值舍入为 49.0；48.9 仅命中这一边。"
+}
