@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cc15d0bdd0",
+  "project_id": "20261202-cc15d0bdd0-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "title": "突发织边",
+  "category": "F",
+  "project_path": "burst-selvedge--cc15d0bdd0--p02",
+  "purpose": "编码学生检验一次突发错误能否被正确恢复",
+  "main_user_action": "给定深度、连续翻转宽度和起点，导出逐码字判决以及全帧风险曲线",
+  "core_mechanism": "固定SECDED码穷举连续突发的全部位置，将误纠、静默交付、检测拒收和正确数据分开",
+  "distinct_from_related_projects": "trellis-margin比较软硬Viterbi；stripe-salvage处理已知擦除；本作追踪未知突发翻转",
+  "exploration": true,
+  "demand_driven": false,
+  "version": "V1",
+  "status": "V1 已实现，独立审查中",
+  "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P02/",
+  "run": "python burst.py scan --out /tmp/burst-selvedge-demo",
+  "demo": "evidence/risk.png"
+}

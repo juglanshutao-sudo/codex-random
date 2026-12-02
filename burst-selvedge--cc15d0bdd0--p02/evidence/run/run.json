@@ -1,0 +1,19 @@
+{
+  "model": "one contiguous run of flipped bits, within frame",
+  "payload": "0123456789abcdef0123456789abcdef",
+  "depths": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "outcomes": {
+    "G": "recovered",
+    "R": "rejected",
+    "M": "miscorrected_only",
+    "S": "silent_only",
+    "X": "mixed"
+  },
+  "trials": 164480
+}

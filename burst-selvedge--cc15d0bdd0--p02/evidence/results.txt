@@ -1,0 +1,13 @@
+Frame: 256 wire bits. Enumerated trials: 164480
+Depth  Guaranteed prefix   First failure (width, start)
+    1                  1   (2, 0)
+    2                  2   (3, 0)
+    4                  4   (5, 0)
+    8                  8   (9, 0)
+   16                 16   (17, 0)
+
+Depth pair   First width with increased bad delivery   Bad / valid starts   Paired witness
+ 1 -> 2         6    93/251 -> 176/251    start=0 R->M
+ 2 -> 4        12    45/245 -> 168/245    start=0 R->M
+ 4 -> 8        24    21/233 -> 164/233    start=0 R->M
+ 8 -> 16       48    9/209 -> 162/209    start=0 R->M
