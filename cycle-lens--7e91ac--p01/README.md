@@ -16,6 +16,7 @@
 python3 -B -m unittest -v
 python3 study.py audit --out evidence
 python3 study.py run --out reproduced
+python3 -B coverage_bounds.py reproduced/cells.csv reproduced/finite-bounds.csv
 diff -qr evidence reproduced
 ```
 

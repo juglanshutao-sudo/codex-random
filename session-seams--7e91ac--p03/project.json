@@ -1,0 +1,27 @@
+{
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "category": "F",
+  "purpose": "用已知用户意图边界测量会话划分误差",
+  "main_user_action": "用已知用户意图边界测量会话划分误差",
+  "core_mechanism": "控制任务内等待与任务间隔分布，在同一事件流比较空闲超时和定长窗口的过分切割与合并",
+  "inputs_outputs": "带真值的合成时间戳→成对边界与分组误差",
+  "project_path": "session-seams--7e91ac--p03",
+  "title": "Session Seams｜从停顿推断会话边界",
+  "version": "V3",
+  "status": "研发验收通过",
+  "demo": "evidence/phase-summary.csv",
+  "run": "python3 -B seams.py infer evidence/example.csv --method gap --width 1800",
+  "review": "reviews/README.md",
+  "research": true,
+  "demand_evidence": false,
+  "reviewers": [
+    "/root/p07",
+    "/root/p08",
+    "/root/p09"
+  ],
+  "reviewed_source": "bda85af380ef2cdb8fc21781c84e9264a04cca12",
+  "verified_source": "039fc6fa87636c86168bc03783940904da71867f"
+}

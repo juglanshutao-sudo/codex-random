@@ -1,0 +1,25 @@
+{
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "category": "C",
+  "purpose": "接收员汇总 JHOVE 格式检测问题",
+  "main_user_action": "接收员汇总 JHOVE 格式检测问题",
+  "core_mechanism": "解析 XML 验证状态及消息层级，按一致签名归并并可追溯原文件",
+  "inputs_outputs": "检测报告→每对象 CSV 与问题汇总",
+  "project_path": "format-triage--7e91ac--p06",
+  "title": "Format Triage · 格式验证分诊台",
+  "version": "V3",
+  "status": "研发验收通过",
+  "demo": "evidence/demo/review-queue.csv",
+  "run": "python3 triage.py examples/accession.xml -o accession-review",
+  "review": "reviews/README.md",
+  "research": false,
+  "demand_evidence": true,
+  "reviewers": [
+    "/root/p11"
+  ],
+  "reviewed_source": "5c550be1774db9e5ebc915c8d96f9ffff6a01bcc",
+  "verified_source": "13ebaf1af7215c15e0cda12e61b878d2a857b38c"
+}

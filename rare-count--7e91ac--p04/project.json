@@ -1,0 +1,27 @@
+{
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "category": "F",
+  "purpose": "质检抽样者研究不等概率独立失效总数的尾风险",
+  "main_user_action": "质检抽样者研究不等概率独立失效总数的尾风险",
+  "core_mechanism": "用 Poisson-binomial 递推与小规模枚举测量同均值异质概率下 Poisson 近似和正态连续性修正的阈值误差",
+  "inputs_outputs": "概率向量和超限点→尾概率、误差及界",
+  "project_path": "rare-count--7e91ac--p04",
+  "title": "Rare Count · 哪种近似会改变一批零件的超限判断？",
+  "version": "V3",
+  "status": "研发验收通过",
+  "demo": "evidence/tail-risk.png",
+  "run": "python -m pip install -r requirements.txt",
+  "review": "reviews/README.md",
+  "research": true,
+  "demand_evidence": false,
+  "reviewers": [
+    "/root/p08",
+    "/root/p09",
+    "/root/p10"
+  ],
+  "reviewed_source": "179b462fd7f635654119cd807df7a9c3bd85cf3a",
+  "verified_source": "3c383615603a561d2c8d47cc0cdad847184c22c4"
+}

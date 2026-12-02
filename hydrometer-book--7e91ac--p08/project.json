@@ -1,0 +1,25 @@
+{
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "category": "C",
+  "purpose": "家庭酿造者用折光仪跟踪已开始发酵的批次",
+  "main_user_action": "家庭酿造者用折光仪跟踪已开始发酵的批次",
+  "core_mechanism": "以校准系数及初始、当前折射糖度计算发酵后校正比重，传播仪器测量区间并比对可选实测密度",
+  "inputs_outputs": "测量 CSV→逐批校正曲线、区间和残差",
+  "project_path": "hydrometer-book--7e91ac--p08",
+  "title": "Hydrometer Book｜发酵比重记录簿",
+  "version": "V3",
+  "status": "研发验收通过",
+  "demo": "evidence/curves.png",
+  "run": "python3 -B hydrometer.py demo/calibration.csv demo/book.csv > /tmp/beer-curves.csv",
+  "review": "reviews/README.md",
+  "research": false,
+  "demand_evidence": true,
+  "reviewers": [
+    "/root/p13"
+  ],
+  "reviewed_source": "5ae09a096459a0c37f49956ece2fe2a26377be8d",
+  "verified_source": "890f901469a3fa15c2786baacc84fa715471b055"
+}

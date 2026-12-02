@@ -6,24 +6,24 @@
 
 | 槽位 | 作品与运行说明 | 类别 | 体验与机制 | 演示或原始结果 | 独立评审 |
 |---|---|---|---|---|---|
-| P01 | 进行中 | | | | |
-| P02 | 进行中 | | | | |
-| P03 | 进行中 | | | | |
-| P04 | 进行中 | | | | |
-| P05 | 进行中 | | | | |
-| P06 | 进行中 | | | | |
-| P07 | 进行中 | | | | |
-| P08 | 进行中 | | | | |
+| P01 | [Cycle Lens · 等待时间的置信区间有多准？](../../../cycle-lens--7e91ac--p01/README.md) | 工程科研 | 在完整再生周期上计算比率残差置信区间并与独立顾客区间成对比较 | [实测](../../../cycle-lens--7e91ac--p01/coverage.png) | [3 人](../../../cycle-lens--7e91ac--p01/reviews/README.md) |
+| P02 | [Volume Ledger · 换网格时，质量去了哪里？](../../../volume-ledger--7e91ac--p02/README.md) | 工程科研 | 精确交叠投影与中心插值的质量缺陷对偶证书 | [实测](../../../volume-ledger--7e91ac--p02/evidence/cycles.png) | [3 人](../../../volume-ledger--7e91ac--p02/reviews/README.md) |
+| P03 | [Session Seams｜从停顿推断会话边界](../../../session-seams--7e91ac--p03/README.md) | 工程科研 | 控制任务内等待与任务间隔分布，在同一事件流比较空闲超时和定长窗口的过分切割与合并 | [实测](../../../session-seams--7e91ac--p03/evidence/phase-summary.csv) | [3 人](../../../session-seams--7e91ac--p03/reviews/README.md) |
+| P04 | [Rare Count · 哪种近似会改变一批零件的超限判断？](../../../rare-count--7e91ac--p04/README.md) | 工程科研 | 用 Poisson-binomial 递推与小规模枚举测量同均值异质概率下 Poisson 近似和正态连续性修正的阈值误差 | [实测](../../../rare-count--7e91ac--p04/evidence/tail-risk.png) | [3 人](../../../rare-count--7e91ac--p04/reviews/README.md) |
+| P05 | [底片对号 · Plate Key](../../../plate-key--7e91ac--p05/README.md) | 实用软件 | 针对逐卷接触表的显式帧号和档名抽取规则，区分半格 A 后缀、重扫版本、重复占位和漏扫，输出逐帧对照清单 | [实测](../../../plate-key--7e91ac--p05/evidence/handoff.csv) | [1 人](../../../plate-key--7e91ac--p05/reviews/README.md) |
+| P06 | [Format Triage · 格式验证分诊台](../../../format-triage--7e91ac--p06/README.md) | 实用软件 | 解析 XML 验证状态及消息层级，按一致签名归并并可追溯原文件 | [实测](../../../format-triage--7e91ac--p06/evidence/demo/review-queue.csv) | [1 人](../../../format-triage--7e91ac--p06/reviews/README.md) |
+| P07 | [Gradient Card · 扩散梯度采集核对卡](../../../gradient-card--7e91ac--p07/README.md) | 实用软件 | 联合核对 b 值、三行 b 向量长度、逐卷范数和阈值分壳并保留卷号 | [实测](../../../gradient-card--7e91ac--p07/evidence/protocol-mismatch.txt) | [1 人](../../../gradient-card--7e91ac--p07/reviews/README.md) |
+| P08 | [Hydrometer Book｜发酵比重记录簿](../../../hydrometer-book--7e91ac--p08/README.md) | 实用软件 | 以校准系数及初始、当前折射糖度计算发酵后校正比重，传播仪器测量区间并比对可选实测密度 | [实测](../../../hydrometer-book--7e91ac--p08/evidence/curves.png) | [1 人](../../../hydrometer-book--7e91ac--p08/reviews/README.md) |
 | P09 | 进行中 | | | | |
 | P10 | 进行中 | | | | |
-| P11 | 进行中 | | | | |
+| P11 | [Boolean Cofactor · 给等值比较器排变量](../../../boolean-cofactor--7e91ac--p11/README.md) | 基础系统 | 以 Shannon 分解和唯一表构建有序简约决策图，产生异或反例和逐层宽度，支持指定顺序及小规模最优序枚举 | [实测](../../../boolean-cofactor--7e91ac--p11/evidence/fixed.json) | [1 人](../../../boolean-cofactor--7e91ac--p11/reviews/README.md) |
 | P12 | 进行中 | | | | |
 | P13 | 进行中 | | | | |
 | P14 | 进行中 | | | | |
 | P15 | 进行中 | | | | |
 | P16 | 进行中 | | | | |
 
-具备项目验收记录的槽位 0/16，探索 0 项，有需求依据 0 项。
+具备项目验收记录的槽位 9/16，探索 4 项，有需求依据 4 项。
 角色按项目区分。主智能体协调登记、派单、冻结版本与集成。每项的负责人、评审者、检查范围和局限均收录于项目目录。
 
 重建或核对本报告：在本目录运行 `python3 report.py` 或 `python3 report.py --check`。
