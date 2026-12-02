@@ -19,7 +19,7 @@
   "version": "12a1abeed770",
   "source_commit": "12a1abeed770ee5eb4c61e29286fd8cd2d101021",
   "entrypoint": "index.html",
-  "run": "python -m http.server 3000；在浏览器打开字样册",
+  "run": "python -m http.server 8000 --bind 127.0.0.1",
   "demo": "index.html",
   "evidence": [
     "evidence/v3-font.txt"

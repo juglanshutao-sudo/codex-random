@@ -57,7 +57,7 @@ python audit.py out/reflected
 - [锁定的实验设计和四项参照](docs/protocol.md)记录阈值、分层和既有研究。Coakley 已用独立留出似然选择 EM 去卷积的停止点。本项目检验不同核宽下完整数据重拟合的误差，不主张发明新的停止规则。
 - [逐图结果](evidence/main/trials.csv)、[27 个条件](evidence/main/groups.csv)、[逐候选曲线](evidence/main/curves.csv.gz)、[计数及二项拆分](evidence/main/acquisitions.npz)、[总体区间和判定](evidence/main/summary.json)。
 - [数值验证](evidence/operator-tests.txt)、[独立探查种子](evidence/probe.json)、[失效图原始数组](evidence/failure/images.npz)、[真实文件入口运行记录](evidence/count-map/selection.json)。
-- [阶段记录](docs/stages.md)。负责人为批次 20261201-7f42d6a9 的 P01 项目负责人。核心数值计算使用 Python、NumPy 和 SciPy，图像与曲线使用 Matplotlib。实现由本项目编写，未复制参照项目源码和图片。仓库中的项目文件适用仓库权利人声明；第三方依赖保留各自的许可证。
+- [阶段记录](docs/stages.md)。负责人为批次 20261201-7f42d6a9 的 P01 项目负责人。核心数值计算使用 Python、NumPy 和 SciPy，图像与曲线使用 Matplotlib。实现由本项目编写，未复制参照项目源码和图片。本项目未另行授予独立开源许可证。第三方依赖保留各自的许可证。
 
 在原始计数归档中，键 `holdout_line_0.5_counts` 和 `holdout_line_0.5_fit` 是 32×48×48 整数阵列，首轴即 CSV 中从零开始的样本号。相减可得验证计数。分区、族、光量组成其他键。完整候选表中的 `sensor_nll` 为每像素平均 Poisson 负对数似然（省略与候选无关的阶乘项），排名与该观测的 Poisson 偏差相同。`line_contrast` 是沿线芯与侧带的 Michelson 对比度。与历史图像投影重建和 PNG 编码项目相比，本项目关注光子噪声下的调参风险和核错配。
 
