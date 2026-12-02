@@ -1,8 +1,8 @@
 """Weighted voting power and exact fixed-budget risks. Python standard library."""
 from dataclasses import dataclass
 from fractions import Fraction
-from itertools import combinations
-from math import comb
+from itertools import accumulate, combinations
+from math import comb, factorial, gcd
 from random import Random
 
 GAMES = {
@@ -38,6 +38,9 @@ class Truth:
     def concentration(self):
         return sum(p * p for p in self.power)
 
+    def covariance(self):
+        return tuple(d - p * p for p, d in zip(self.power, self.both))
+
     def risks(self, budget):
         check_budget(budget)
         iid = (1 - self.concentration) / budget
@@ -50,7 +53,7 @@ def exact(weights, quota):
     check_game(weights, quota)
     n = len(weights)
     if n > 16:
-        raise ValueError("subset enumeration supports at most 16 voters")
+        return QuotaProfile(weights).at(quota)
     power, both = [], []
     total = sum(weights)
     for voter, own in enumerate(weights):
@@ -101,3 +104,70 @@ def sample(weights, quota, method, budget, stream):
 def loss(counts, truth):
     budget = sum(counts)
     return sum((x / budget - float(p)) ** 2 for x, p in zip(counts, truth.power))
+
+
+class QuotaProfile:
+    """Exact marginal and joint pivot counts for every effective integer quota."""
+
+    def __init__(self, weights):
+        check_game(weights, 1)
+        self.scale = gcd(*weights)
+        self.weights = tuple(w // self.scale for w in weights)
+        self.total = sum(self.weights)
+        n = len(weights)
+        # Bound dense work (including one division per distinct weight) and memory.
+        cells = (self.total + 1) * (n + 1)
+        if n > 128 or cells * (n + len(set(self.weights))) > 4_000_000:
+            raise ValueError("quota profile exceeds limit: n <= 128 and "
+                             "(reduced total + 1)*(n + 1)*(n + distinct weights) <= 4000000")
+        self.orders = factorial(n)
+
+        # Product of (1 + x*y**w); coefficient [k,s] counts labelled k-subsets of sum s.
+        full = [[0] * (self.total + 1) for _ in range(n + 1)]
+        full[0][0] = 1
+        reached = 0
+        for seen, w in enumerate(self.weights):
+            for k in range(seen + 1, 0, -1):
+                row, source = full[k], full[k - 1]
+                for s in range(reached + 1):
+                    row[s + w] += source[s]
+            reached += w
+
+        factors = [factorial(k) * factorial(n - 1 - k) for k in range(n)]
+        self.counts = {w: self._voter_curve(full, factors, w) for w in set(self.weights)}
+
+    def _voter_curve(self, full, factors, own):
+        # For a predecessor sum s, forward pivotality holds across [s+1, s+own].
+        # Reverse pivotality holds across the reflected interval. A difference
+        # array adds each subset's permutation mass to all affected quotas at once.
+        total = self.total
+        forward = [0] * (total + 2)
+        double = [0] * (total + 2)
+        previous = [0] * (total - own + 1)
+        for k, factor in enumerate(factors):
+            current = [0] * len(previous)
+            for s in range(len(current)):
+                # Remove one labelled voter by dividing out (1 + x*y**own).
+                count = full[k][s] - (previous[s - own] if s >= own else 0)
+                current[s] = count
+                if not count or not own:
+                    continue
+                mass = count * factor
+                low, high = s + 1, s + own
+                forward[low] += mass
+                forward[high + 1] -= mass
+                start = max(low, total - own - s + 1)
+                stop = min(high, total - s)
+                if start <= stop:
+                    double[start] += mass
+                    double[stop + 1] -= mass
+            previous = current
+        return list(accumulate(forward)), list(accumulate(double))
+
+    def at(self, quota):
+        if type(quota) is not int or not 1 <= quota <= self.total * self.scale:
+            raise ValueError("quota must be between 1 and the sum of weights")
+        q = (quota - 1) // self.scale + 1
+        power = tuple(Fraction(self.counts[w][0][q], self.orders) for w in self.weights)
+        both = tuple(Fraction(self.counts[w][1][q], self.orders) for w in self.weights)
+        return Truth(power, both)

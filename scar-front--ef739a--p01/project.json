@@ -16,8 +16,8 @@
     "bit-parallel",
     "benchmark"
   ],
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "V2/V3 已实现并自验，待独立复核",
+  "version": "V3",
   "entrypoint": "scar.py",
   "evidence": [
     "PROTOCOL.md",
@@ -26,7 +26,12 @@
     "evidence/v1/trials.csv",
     "evidence/v1/pairs.csv",
     "evidence/v1/cases.jsonl.gz",
-    "evidence/v1/environment.json"
+    "evidence/v1/environment.json",
+    "SUPPLEMENT.md",
+    "evidence/v2/summary.json",
+    "evidence/v3/summary.json",
+    "evidence/supplement-checks.txt",
+    "evidence/final.sha256"
   ],
   "project_id": "20261202-ef739a-P01",
   "owner": "/root/p01",

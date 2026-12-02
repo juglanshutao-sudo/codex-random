@@ -5,6 +5,7 @@ from pathlib import Path
 
 from experiment import benchmark
 from lcs import METHODS, dense, match_count
+from supplemental import run_study
 
 
 def run():
@@ -17,6 +18,9 @@ def run():
                          help="Treat arguments as UTF-8 files and compare whole lines.")
     bench = actions.add_parser("bench", help="Run the complete preregistered experiment.")
     bench.add_argument("directory", help="New directory for raw data and results.")
+    supplement = actions.add_parser("supplement", help="Run a balanced replication or focused density study.")
+    supplement.add_argument("study", choices=("balanced", "resolution"))
+    supplement.add_argument("directory", help="New directory for raw data and results.")
     args = parser.parse_args()
     try:
         if args.action == "bench":
@@ -24,6 +28,9 @@ def run():
             fields = ("cases", "solver_disagreements", "solver_trial_disagreements",
                       "H1_workload", "H2_endpoints", "H3_order_change")
             result = {k: summary[k] for k in fields}
+        elif args.action == "supplement":
+            summary = run_study(args.study, args.directory)
+            result = {k: summary[k] for k in ("study", "cases", "batches", "timed_calls")}
         else:
             left, right = args.left, args.right
             if args.lines:

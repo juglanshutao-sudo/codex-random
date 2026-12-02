@@ -1,0 +1,27 @@
+--- a/power.py
++++ b/power.py
+@@ -37,6 +37,9 @@
+     @property
+     def concentration(self):
+         return sum(p * p for p in self.power)
++
++    def covariance(self):
++        return tuple(d - p * p for p, d in zip(self.power, self.both))
+ 
+     def risks(self, budget):
+         check_budget(budget)
+--- a/pivotal.py
++++ b/pivotal.py
+@@ -19,9 +19,9 @@
+     counts = [sample(weights, quota, m, budget,
+                      stream(f"{weights}/{quota}", budget, m, repeat)) for m in METHODS]
+     print(f"weights={weights}  quota={quota}  evaluations/method={budget}  seed={repeat}")
+-    print("voter  weight   power   both_pivotal   iid_count   reverse_count")
+-    for j, (w, p, d) in enumerate(zip(weights, truth.power, truth.both)):
+-        print(f"{j+1:5} {w:7} {str(p):>7} {str(d):>14} {counts[0][j]:11} {counts[1][j]:15}")
++    print("voter  weight   power   both_pivotal   covariance   iid_count   reverse_count")
++    for j, (w, p, d, cov) in enumerate(zip(weights, truth.power, truth.both, truth.covariance())):
++        print(f"{j+1:5} {w:7} {str(p):>7} {str(d):>14} {str(cov):>12} {counts[0][j]:11} {counts[1][j]:15}")
+     print(f"exact expected squared loss: iid={iid}  reverse={paired}")
+     print("reverse/iid risk ratio:", paired / iid if iid else "undefined (both zero)")
+ 
