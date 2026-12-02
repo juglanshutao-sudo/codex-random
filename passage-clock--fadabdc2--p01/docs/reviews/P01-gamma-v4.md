@@ -1,0 +1,13 @@
+# P01 · V4 rare-transition reproduction · gamma
+
+**Verdict — pass.** The ordinary simulator now gives the previously unreachable upper event its exact positive mass. I reviewed a clean archive of `55bda6c29ab9d2149d5df2d308a2362472dc1ff8:passage-clock--fadabdc2--p01` using CPython 3.12.14 on Linux x86_64. SHA-256 of passage.py is `c7a8600d8a3cbf7ea6b2ebe4a99835c7b0ece17597970e5ff44bb4e75bdc056d`. The earlier V3 report remains intact.
+
+## Targeted independent checks
+
+For width 2, start 1, no hold, and up=1/10¹⁷, the rule now allocates exactly one upper ticket among 10¹⁷. I exercised the production `simulate` loop with actual standard-library Random instances. I constructed MT19937 states with known initial output words, leaving getrandbits, randrange, its rejection logic and trajectory updates intact. After an out-of-range candidate, the last valid ticket produced one upper hit in one step. The adjacent valid ticket produced a lower exit in one step. The same independent harness confirmed a rare down ticket, a positive hold followed by a two-step upper hit, and an internal upper interval narrower than the 53-bit uniform grid. Construction of these states tests reachability deterministically; their outcomes are not probability estimates.
+
+I reconstructed down, up, and hold masses from integer ticket counts in 252 additional affected rows, with denominators from 2⁵⁴ to 2⁵¹³+1. All three masses equaled the exact input fractions on every row. The earlier three width-two budget probes still returned 299573227355399098, 1, and 2 for up=10⁻¹⁷, 19/20, and 949999999999999999/10¹⁸ respectively. The frozen review script can be run from the extracted project with `PYTHONPATH=. python3 -B /path/to/P01-gamma-v4/probe.py`.
+
+## Research results carried forward
+
+`python3 -B verify.py` passed on this revision. It regenerated the three ordinary-study CSVs and the three V3 CSVs byte-for-byte, covering all 9 ordinary cases, 101 interior states, 36,864 ordinary paths and 12 conditioned/reversed-drift arms. The archived summary.csv SHA-256 is `5b6756585ed57863f12802b0e8f600cb83d45d9d68dc0ec22fb0b4b893d9feda`; conditioned-batches.csv SHA-256 is `84224af041b58db1177ab924e3403137271ee538805000f036cb1b1b8383b866`. These match my earlier independently audited tables. The previous dense conditional-matrix comparison, 768-row batch aggregation and likelihood-ratio reconstruction consequently still support the registered results, including width-20 mean 50.8125 steps and reversed-drift estimate 9.67178494e−7. Exact ticket counts cover the affected rows; ordinary draws elsewhere retain their finite binary-grid resolution and registered seeded behavior.

@@ -18,6 +18,90 @@ key="orchard.graft-table.v3"
 def stored(page):
     return page.evaluate("key=>JSON.parse(localStorage.getItem(key))",key)
 
+def journal(page):
+    return page.evaluate("""() => new Promise((resolve,reject) => {
+        const open=indexedDB.open('graft-table-journal');
+        open.onerror=()=>reject(open.error);
+        open.onsuccess=()=>{
+            const db=open.result;
+            const read=db.transaction('saves').objectStore('saves').get('current');
+            read.onsuccess=()=>{db.close();resolve(read.result ? JSON.parse(read.result) : null);};
+            read.onerror=()=>reject(read.error);
+        };
+    })""")
+
+
+def check_race(ctx, pages, order):
+    """Both pages submit the fourth move; derive roles from the committed season contract."""
+    observer = ctx.new_page()
+    observer.goto(url)
+    before = stored(observer)
+    assert len(before["log"]) == 3
+    pages["A"].locator('[data-contract="0"]').click()
+    pages["B"].locator('[data-contract="1"]').click()
+
+    # The third page neither plays nor mutates storage. Its event count detects
+    # duplicate writes even if two records happened to have the same log length.
+    observer.evaluate("""key => {
+        window.savedRevisions = [];
+        window.addEventListener('storage', event => {
+            if (event.key === key) window.savedRevisions.push(JSON.parse(event.newValue).revision);
+        });
+        navigator.locks.request(key, () => new Promise(release => { window.releaseGate = release; }));
+    }""", key)
+    observer.wait_for_function("typeof window.releaseGate === 'function'", polling=25)
+    try:
+        for count, label in enumerate(order, 1):
+            pages[label].locator("#rest").click()
+            observer.wait_for_function("""async ([key, count]) => {
+                const snapshot = await navigator.locks.query();
+                return snapshot.pending.filter(lock => lock.name === key).length === count;
+            }""", arg=[key,count], polling=25)
+    finally:
+        observer.evaluate("window.releaseGate()")
+    # A barrier after both queued writers ensures that their save attempts have completed.
+    observer.evaluate("key => navigator.locks.request(key, () => {})", key)
+    saved = journal(observer)
+    observer.wait_for_function(
+        "([key,revision])=>JSON.parse(localStorage.getItem(key))?.revision===revision",
+        arg=[key,saved["revision"]], polling=25)
+    assert saved == stored(observer)
+    assert saved["log"][:-1] == before["log"]
+    assert saved["revision"] != before["revision"]
+    actions = {"A": {"rest": True}, "B": {"rest": True, "contract": 1}}
+    matches = [name for name, action in actions.items() if saved["log"][-1] == action]
+    assert len(matches) == 1
+    won = matches[0]
+    lost = "B" if won == "A" else "A"
+    winner, loser = pages[won], pages[lost]
+    expect(winner.locator("#conflict")).to_be_hidden()
+    expect(winner.locator("#season")).to_contain_text("5 / 12")
+    expect(loser.locator("#conflict")).to_be_visible()
+    expect(loser.locator("#season")).to_contain_text("4 / 12")
+    for control in ("#rest", "#new", "#restart"):
+        expect(loser.locator(control)).to_be_disabled()
+    assert loser.locator(".cell.legal").count() == 0
+    loser.locator("#transfer").click()
+    assert json.loads(loser.locator("#record").input_value())["log"] == before["log"]
+    loser.locator("#inspect").click()
+    expect(loser.locator("#accept")).to_be_hidden()
+    loser.locator("#dismiss").click()
+    loser.locator("#sync").click()
+    expect(loser.locator("#conflict")).to_be_hidden()
+    expect(loser.locator("#season")).to_contain_text("5 / 12")
+    loser.locator("#transfer").click()
+    assert json.loads(loser.locator("#record").input_value())["log"] == saved["log"]
+    loser.locator("#dismiss").click()
+    assert journal(observer) == stored(observer) == saved
+    observer.wait_for_function("window.savedRevisions.length > 0", polling=25)
+    revisions = observer.evaluate("window.savedRevisions")
+    assert revisions == [saved["revision"]]
+    observer.close()
+    return {"request_order": list(order), "winner": won, "loser": lost,
+            "simultaneous_requests": len(order), "committed_writes": len(revisions),
+            "saved_turns": len(saved["log"]), "stale_actions_blocked": True}
+
+
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.environ.get("CHROMIUM","/usr/bin/chromium"),args=["--no-sandbox"])
     ctx=browser.new_context(viewport={"width":1200,"height":850})
@@ -39,21 +123,26 @@ with sync_playwright() as pw:
     expect(b.locator("#status")).to_contain_text("树液已满（+0）")
     assert stored(a)["log"][:2]==kept["log"]
     a.locator("#sync").click()
-    # Queue both real button writes behind a held Web Lock, before either storage event.
-    a.evaluate("""key=>{window.lockReady=false;navigator.locks.request(key,()=>new Promise(r=>{
-        window.unlock=r;window.lockReady=true}));}""",key)
-    a.wait_for_function("window.lockReady")
-    a.locator("#rest").click();b.locator("#rest").click()
-    a.evaluate("window.unlock()")
-    expect(b.locator("#conflict")).to_be_visible()
-    assert len(stored(b)["log"])==4
-    assert stored(b)["log"][:3]==kept["log"]+[{"rest":True}]
-    # A stale tab's reset or handoff cannot overwrite the winning save.
-    expect(b.locator("#restart")).to_be_disabled()
-    b.locator("#transfer").click();b.locator("#inspect").click()
-    expect(b.locator("#accept")).to_be_hidden();b.locator("#dismiss").click()
-    b.locator("#sync").click()
-    assert a.locator("#season").inner_text()==b.locator("#season").inner_text()
+    # Repeat from the identical three-move storage state, once in each queue order.
+    reverse_ctx=browser.new_context(storage_state=ctx.storage_state())
+    reversed_pages={name:reverse_ctx.new_page() for name in ("A","B")}
+    for tab in reversed_pages.values():
+        tab.goto(url)
+    assert journal(reversed_pages["A"]) is None  # Previous V3 storage-only snapshot.
+    races=[check_race(ctx, {"A":a, "B":b}, ("A","B")),
+           check_race(reverse_ctx, reversed_pages, ("B","A"))]
+    assert {race["winner"] for race in races} == {"A","B"}
+    # Simulate a delayed previous-release mirror overwriting the notification key.
+    # The database read on reload and the next CAS must still use committed move four.
+    mirror_page=reversed_pages["A"]
+    committed=journal(mirror_page)
+    mirror_page.evaluate("([k,v])=>localStorage.setItem(k,JSON.stringify(v))",[key,kept])
+    mirror_page.reload()
+    expect(mirror_page.locator("#season")).to_contain_text("5 / 12")
+    mirror_page.locator("#rest").click()
+    expect(mirror_page.locator("#season")).to_contain_text("6 / 12")
+    assert journal(mirror_page)["log"] == committed["log"]+[{"rest":True}]
+    reverse_ctx.close()
     a.locator("#transfer").click()
     text=a.locator("#record").input_value()
     # Another browser context starts with empty storage. Import must replay every move.
@@ -89,14 +178,27 @@ with sync_playwright() as pw:
     assert d.evaluate("localStorage.getItem('orchard.graft-table.v1')")==legacy
     assert stored(d)["log"][:-1]==historic["log"][:11]
     f=old.new_page();f.goto(url);expect(f.locator("#score")).to_have_text(d.locator("#score").inner_text())
-    volatile=browser.new_context()
-    volatile.add_init_script("Object.defineProperty(navigator,'locks',{value:undefined})")
-    v=volatile.new_page();v.goto(url);v.locator("#rest").click()
-    expect(v.locator("#status")).to_contain_text("内存")
-    assert stored(v) is None
-    v.locator("#transfer").click()
-    assert len(json.loads(v.locator("#record").input_value())["log"])==1
-    print(json.dumps({"offline_memory_exported":True,"stale_tab_preserved":kept["log"],"simultaneous_requests":2,"committed_requests":1,
+    failures={
+        "missing_locks":"Object.defineProperty(navigator,'locks',{value:undefined})",
+        "indexeddb_denied":"IDBFactory.prototype.open=()=>{throw Error('DB denied')}",
+        "lock_rejected":"LockManager.prototype.request=()=>Promise.reject(Error('lock denied'))",
+        "transaction_aborted":"""const original=IDBDatabase.prototype.transaction;
+            IDBDatabase.prototype.transaction=function(...args){
+                const tx=original.apply(this,args);
+                if(args[1]==='readwrite') queueMicrotask(()=>tx.abort());
+                return tx;
+            };""",
+    }
+    for name,script in failures.items():
+        volatile=browser.new_context()
+        volatile.add_init_script(script)
+        v=volatile.new_page();v.goto(url);v.locator("#rest").click()
+        expect(v.locator("#status")).to_contain_text("内存")
+        assert stored(v) is None
+        v.locator("#transfer").click()
+        assert len(json.loads(v.locator("#record").input_value())["log"])==1
+        volatile.close()
+    print(json.dumps({"offline_memory_exported":True,"stale_tab_preserved":kept["log"],"simultaneous_requests":2,"committed_requests":1,"races":races,"failed_persistence_exported":list(failures),"stale_mirror_ignored":True,"prior_v3_migrated":True,
         "handoff":json.loads(text),"continued_on_receiver":len(stored(c)["log"]),"rejected_imports":4,
         "cancelled_import_preserved":True,"legacy_prefix_migrated":11,"legacy_original_preserved":True,
         "full_sap_display":"已满 +0"},ensure_ascii=False,indent=2))

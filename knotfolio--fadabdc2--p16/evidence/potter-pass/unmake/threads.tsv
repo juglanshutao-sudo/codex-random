@@ -1,0 +1,9 @@
+thread	step	from	to	role	partner
+A	1	3	2	under	E
+A	2	2	1	over	B
+B	2	1	2	under	A
+C	3	4	3	over	E
+D	4	5	4	under	E
+E	1	2	3	over	A
+E	3	3	4	under	C
+E	4	4	5	over	D

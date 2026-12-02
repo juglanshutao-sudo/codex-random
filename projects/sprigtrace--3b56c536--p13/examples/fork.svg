@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700" width="800" height="700" role="img" aria-labelledby="title desc">
+<meta xmlns="http://www.w3.org/1999/xhtml" name="viewport" content="width=device-width, initial-scale=1"/>
 <title id="title">Fork · Sprigtrace</title>
 <desc id="desc">Generation 0, 3 strokes. Ink grades show levels of nested branches.    /   STROKE 3</desc>
 <rect width="800" height="700" fill="#f5f1e5"/>
@@ -13,14 +14,23 @@
 <polyline id="stroke-3" data-source="2:12" points="400.00000,550.00000 754.00000,550.00000" stroke="#264735" stroke-width="2.80"/>
 <path d="M400.00000 550.00000 L754.00000 550.00000" stroke="#bd4c2a" stroke-width="3.2"/><circle cx="577.00000" cy="550.00000" r="7" stroke="#bd4c2a" stroke-width="1.6"/>
 </g>
-<g fill="#394a3b" font-family="monospace" font-size="12">
+<g id="ink-stats" fill="#394a3b" font-family="monospace" font-size="12">
 <text x="36" y="673">3 STROKES   /   1 BRANCH LEVELS</text>
 <text x="764" y="673" text-anchor="end">2 × 1 UNITS   /   STROKE 3</text></g>
 <g id="picker" visibility="hidden" font-family="monospace" fill="#75432e">
 <g id="pick-cursor" visibility="hidden" pointer-events="none" stroke="#923718" fill="none" stroke-width="1.4">
 <path d="M-10 0H-3 M3 0H10 M0 -10V-3 M0 3V10"/><circle r="2"/></g>
-<text id="pick-readout" role="status" aria-live="polite" x="400" y="634" text-anchor="middle" font-size="14">Pick a stroke for --at coordinates</text></g>
-<style>:root{max-width:100%;height:auto} @media(max-width:600px){#pick-readout{font-size:20px}}</style>
+<text id="pick-readout" role="status" aria-live="polite" x="400" y="634" text-anchor="middle" font-size="14">Pick a stroke for --at</text></g>
+<style>
+:root { max-width: 100%; height: auto; }
+@media screen and (max-width: 600px) {
+  :root[data-picker-ready] #ink-stats { transform: translateY(-42px); }
+  :root[data-picker-ready] #pick-readout { font-size: 32px; transform: translateY(44px); }
+}
+@media screen and (max-width: 400px) {
+  :root[data-picker-ready] #pick-readout { font-size: 40px; }
+}
+</style>
 <script><![CDATA[// Embedded in each standalone plate. The compiler resolves these viewBox coordinates.
 (() => {
   const plate = document.documentElement;
@@ -38,6 +48,7 @@
     readout.textContent = "--at " + x.toFixed(3) + " " + y.toFixed(3);
   }
 
+  plate.setAttribute("data-picker-ready", "");
   picker.setAttribute("visibility", "visible");
   plate.setAttribute("tabindex", "0");
   plate.addEventListener("click", event => {

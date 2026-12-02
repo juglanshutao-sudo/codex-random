@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "slot": "P07",
+  "project_id": "20261201-fadabdc2-P07",
+  "batch_id": "20261201-fadabdc2",
+  "title": "Standby Book",
+  "path": "standby-book--fadabdc2--p07",
+  "category": "C",
+  "owner": "/root/p07",
+  "audience": "舞台监督及排练技术员",
+  "main_user_action": "把排练提示单变成可追溯GO时间谱，比较一次手动触发或更改时长影响哪些提示",
+  "core_mechanism": "解释预等、动作、后等和自动继续/自动跟随触发语义，分别传播已知时间与待手动GO的相对时间",
+  "inputs_outputs": "多段原创或导入的排演cue表加人工GO时点→并行区间、触发来源、未定时间及导出提示单",
+  "version": "V3",
+  "status": "已完成",
+  "research": false,
+  "demand_driven": true,
+  "code_commit": "51d43c25b2156080aaaa1fe728c2146bf7c5f3f4",
+  "run": "python3 -B standby.py run examples/platform.csv --calls examples/calls-partial.csv",
+  "verify_command": "python3 -B verify.py",
+  "demo": "evidence/calling-sheet.csv",
+  "evidence": "evidence/observed-call-impact.json",
+  "stages": "docs/stages.md",
+  "review": "docs/review.md",
+  "reviews": [
+    {
+      "reviewer": "/root/audit_delta",
+      "initial_record": "docs/reviews/P07-delta.md",
+      "record": "docs/reviews/P07-delta-final.md",
+      "source_commit": "51d43c25b2156080aaaa1fe728c2146bf7c5f3f4"
+    }
+  ],
+  "result": "缺少手动 GO 时 S22 的开始范围为 3.250–25.250 秒，补录后确定为 17.850 秒。",
+  "limitation": "实测为桌面排练回放，未操控现场 QLab。"
+}

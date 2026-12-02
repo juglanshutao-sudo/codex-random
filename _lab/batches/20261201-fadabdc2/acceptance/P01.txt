@@ -1,0 +1,10 @@
+P01  Passage Clock
+Git commit 55bda6c29ab9d2149d5df2d308a2362472dc1ff8
+
+$ python -B verify.py
+PASS: forced plain-walk up, down and hold boundaries on both sides of the 53-bit grid
+PASS: 9 cases, 101 interior states, 36864 simulated paths
+PASS: rational/float agreement, analytic controls, holding identities, detection budgets, batch calibration
+PASS: three regenerated CSV files match the archived evidence byte for byte
+PASS: 12 V3 arms, closed forms, exact path enumeration, negative control and three V3 evidence replays
+exit 0

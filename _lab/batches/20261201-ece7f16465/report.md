@@ -65,3 +65,7 @@ python3 -m http.server 8013 --bind 127.0.0.1 --directory peg-table--ece7--p13
 开发环境为 Linux x86-64、CPython 3.12.14。浏览器项目使用系统 Chromium 156，格式互操作按需调用 GIMP 3.0.4、GDAL 3.10.3、ImageJ 1.54p 和 Cairo 1.18.4。在包含受审提交历史的检出中，运行 `python3 _lab/batches/20261201-ece7f16465/check.py --complete` 可核对槽位、配额、评审身份、受审后改动和证据文件。[核对脚本](check.py)
 
 在临时目录逐一复制各项目并运行其回归套件的命令为 `python3 _lab/batches/20261201-ece7f16465/retest.py`。运行依赖见各项目 README。两款游戏另有单独的浏览器操作记录。[本次全批回归结果](retest.txt) · [批量复验脚本](retest.py) · [浏览器操作与盲审](reviews/play.md)
+
+## GitHub 保存回执
+
+完整源码与批次材料保存于 [工作分支提交 11f8b3d](https://github.com/juglanshutao-sudo/codex-random/commit/11f8b3dc69175d599fcb6543b07c8d13c5b60af9)。[默认分支整合提交 7e18c8d](https://github.com/juglanshutao-sudo/codex-random/commit/7e18c8dc7e7239ce4f5ced2ba075718a6411acde) 保留了当时全部 695 个既有索引条目并加入本批 16 项，整合时共 711 项。随后从远端重新获取两条分支，在默认分支后继提交 `6c359ba8` 上逐项比对了 16 个完整项目目录的 Git 树对象、元数据、审查入口和索引记录。16 条完成记录与其受审版本、源码和默认分支整合版本均已写入[共同登记提交 e85b543](https://github.com/juglanshutao-sudo/codex-random/tree/e85b54338e0b930415def0b9f97ba80fa703d71c/registry/20261201-ece7f16465)。

@@ -277,6 +277,7 @@ def svg(drawing, title, depth, selected):
     selected_mark = f"   /   STROKE {selected}" if selected else ""
     lines = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700" width="800" height="700" role="img" aria-labelledby="title desc">',
+        '<meta xmlns="http://www.w3.org/1999/xhtml" name="viewport" content="width=device-width, initial-scale=1"/>',
         f'<title id="title">{title} · Sprigtrace</title>',
         f'<desc id="desc">Generation {depth}, {count} strokes. Ink grades show levels of nested branches. {selected_mark}</desc>',
         '<rect width="800" height="700" fill="#f5f1e5"/>',
@@ -299,13 +300,22 @@ def svg(drawing, title, depth, selected):
             cx, cy = (a[0]+b[0])/2, (a[1]+b[1])/2
             focus = f'<path d="M{a[0]:.5f} {a[1]:.5f} L{b[0]:.5f} {b[1]:.5f}" stroke="#bd4c2a" stroke-width="3.2"/><circle cx="{cx:.5f}" cy="{cy:.5f}" r="7" stroke="#bd4c2a" stroke-width="1.6"/>'
     picker_script = Path(__file__).with_name("picker.js").read_text(encoding="utf-8")
-    lines.extend([focus, '</g>', '<g fill="#394a3b" font-family="monospace" font-size="12">',
+    lines.extend([focus, '</g>', '<g id="ink-stats" fill="#394a3b" font-family="monospace" font-size="12">',
                   f'<text x="36" y="673">{count:,} STROKES   /   {drawing.max_branch} BRANCH LEVELS</text>',
                   f'<text x="764" y="673" text-anchor="end">{x1-x0:.3g} × {y1-y0:.3g} UNITS{selected_mark}</text></g>', '''<g id="picker" visibility="hidden" font-family="monospace" fill="#75432e">
 <g id="pick-cursor" visibility="hidden" pointer-events="none" stroke="#923718" fill="none" stroke-width="1.4">
 <path d="M-10 0H-3 M3 0H10 M0 -10V-3 M0 3V10"/><circle r="2"/></g>
-<text id="pick-readout" role="status" aria-live="polite" x="400" y="634" text-anchor="middle" font-size="14">Pick a stroke for --at coordinates</text></g>
-<style>:root{max-width:100%;height:auto} @media(max-width:600px){#pick-readout{font-size:20px}}</style>''',
+<text id="pick-readout" role="status" aria-live="polite" x="400" y="634" text-anchor="middle" font-size="14">Pick a stroke for --at</text></g>
+<style>
+:root { max-width: 100%; height: auto; }
+@media screen and (max-width: 600px) {
+  :root[data-picker-ready] #ink-stats { transform: translateY(-42px); }
+  :root[data-picker-ready] #pick-readout { font-size: 32px; transform: translateY(44px); }
+}
+@media screen and (max-width: 400px) {
+  :root[data-picker-ready] #pick-readout { font-size: 40px; }
+}
+</style>''',
                   f'<script><![CDATA[{picker_script}]]></script>', '</svg>'])
     return "\n".join(lines) + "\n"
 

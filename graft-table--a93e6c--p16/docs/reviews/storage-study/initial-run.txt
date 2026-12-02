@@ -1,0 +1,9 @@
+Environment Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie) ['Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36', False]
+renderer process IDs [8256, 8251, 8234, 8236, 8215]
+increment local {'counts': [400, 400], 'duplicates': 134, 'highest_before': 665, 'final': [666, 666, 666], 'first_duplicate_examples': [9, 12, 21, 23, 27, 29, 30, 31, 38, 53, 56, 57]}
+increment idb {'counts': [400, 400], 'duplicates': 0, 'highest_before': 799, 'final': [800, None], 'first_duplicate_examples': []}
+CAS local {'rounds': 100, 'accepts': [100, 15], 'double': 15, 'examples': [(10, [[None, 'A'], [None, 'B']]), (25, [[None, 'A'], [None, 'B']]), (26, [[None, 'A'], [None, 'B']]), (58, [[None, 'A'], [None, 'B']]), (59, [[None, 'A'], [None, 'B']])]}
+CAS idb {'rounds': 100, 'accepts': [100, 0], 'double': 0, 'examples': []}
+storage event historic payload vs current storage 0 65 / 343 examples [['13', '14', '15'], ['17', '18', '19'], ['25', '26', '27'], ['35', '36', '37']]
+storage event historic payload vs current storage 1 78 / 344 examples [[None, '1', '2'], ['16', '17', '18'], ['24', '25', '26'], ['39', '40', '41']]
+storage event historic payload vs current storage 2 42 / 686 examples [[None, '1', '3'], ['31', '32', '33'], ['70', '71', '77'], ['71', '72', '77']]

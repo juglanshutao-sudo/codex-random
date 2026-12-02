@@ -1,0 +1,28 @@
+P02  Window Gauge
+Git commit 51d43c25b2156080aaaa1fe728c2146bf7c5f3f4
+
+$ python -B verify.py
+test_boundary_and_state_cap (test_gauge.WindowSemantics.test_boundary_and_state_cap) ... ok
+test_full_retention_on_every_suffix (test_gauge.WindowSemantics.test_full_retention_on_every_suffix) ... ok
+test_tie_interval_and_missing (test_gauge.WindowSemantics.test_tie_interval_and_missing) ... ok
+test_weighted_crossing (test_gauge.WindowSemantics.test_weighted_crossing) ... ok
+test_closed_form_coverage (test_resonance.PhaseMechanism.test_closed_form_coverage) ... ok
+test_disabled_reset_gives_identical_scores (test_resonance.PhaseMechanism.test_disabled_reset_gives_identical_scores) ... ok
+test_fixed_sampler_equivalence_for_every_phase (test_resonance.PhaseMechanism.test_fixed_sampler_equivalence_for_every_phase) ... ok
+test_bad_input (test_study.StudyChecks.test_bad_input) ... ok
+test_pooled_fractional_mass_at_exact_percentile (test_study.StudyChecks.test_pooled_fractional_mass_at_exact_percentile) ... ok
+test_raw_trace_oracle (test_study.StudyChecks.test_raw_trace_oracle) ... ok
+test_resample_entire_pairs (test_study.StudyChecks.test_resample_entire_pairs) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.027s
+
+OK
+1 seeds, 1 budgets, 0 missing estimates
+Exploratory seeds: primary error ratio 0.59125
+V3 audited 115200 query rows, all timestamps and orbit sizes, contrast 0.10645045.
+Verified 515808 scored quantiles, state caps, primary ratio, V0 and external replay.
+a70d76eaa6f55a3155a6de9ef2935bb4f54193e0134c700caea0dfb37a4c5a0a  metrics.csv
+ca907ffa83eb404c2499b8cf502eab2aff9200af4257b6db06d69a191082bbf4  resources.csv
+c25745997de87f6a89534fc1e2dce2cfa3200ec0bd275c17131d7f6ae2c7ce06  summary.json
+exit 0

@@ -1,0 +1,20 @@
++ date -u
+Wed Dec  2 02:16:04 UTC 2026
++ uname -srmo
+Linux 6.18.64 x86_64 GNU/Linux
++ python --version
+Python 3.12.14
++ python -c 'from importlib.metadata import version; print("Playwright", version("playwright"))'
+Playwright 1.62.0
++ python -Bu probe.py
+Environment Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie) ['Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36', False]
+renderer process IDs [9495, 9479, 9466, 9469, 9457]
+increment local {'counts': [400, 400], 'duplicates': 123, 'highest_before': 676, 'final': [677, 677, 677], 'first_duplicate_examples': [2, 3, 6, 23, 25, 43, 54, 61, 66, 67, 90, 103]}
+increment idb {'counts': [400, 400], 'duplicates': 0, 'highest_before': 799, 'final': [800, None], 'first_duplicate_examples': []}
+CAS local {'rounds': 100, 'accepts': [100, 8], 'double': 8, 'examples': [(1, [[None, 'A'], [None, 'B']]), (4, [[None, 'A'], [None, 'B']]), (30, [[None, 'A'], [None, 'B']]), (56, [[None, 'A'], [None, 'B']]), (85, [[None, 'A'], [None, 'B']])]}
+CAS idb {'rounds': 100, 'accepts': [100, 0], 'double': 0, 'examples': []}
+storage event historic payload vs current storage 0 65 / 346 examples [['14', '15', '16'], ['22', '23', '24'], ['26', '27', '28'], ['30', '31', '32']]
+storage event historic payload vs current storage 1 75 / 335 examples [[None, '1', '2'], ['7', '8', '9'], ['13', '14', '15'], ['21', '22', '23']]
+storage event historic payload vs current storage 2 4 / 681 examples [['186', '187', '186'], ['275', '276', '278'], ['276', '277', '278'], ['675', '676', '677']]
+IDB only, simultaneous CAS without Web Locks: 100 rounds, A won 68 B won 32 double winners 0 new same-origin page matched all 100 winners
+Verified IndexedDB increment, ordered CAS, simultaneous CAS and reread.

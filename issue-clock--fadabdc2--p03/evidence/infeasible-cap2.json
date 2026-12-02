@@ -1,0 +1,18 @@
+{
+  "format": "issue-clock-budget-v1",
+  "request": {
+    "graph_sha256": "9fafea1c125653322d5e2e0305ffc043d8bfbdb20cf4f73a040993a52d81d289",
+    "latencies": {
+      "const": 1,
+      "add": 1,
+      "xor": 1,
+      "mul": 4
+    },
+    "cap": 2,
+    "resources": {}
+  },
+  "status": "infeasible",
+  "legal_orders": 38,
+  "minimum_peak": 3,
+  "schedule": null
+}

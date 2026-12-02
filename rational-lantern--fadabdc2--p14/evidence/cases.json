@@ -1,0 +1,62 @@
+[
+  {
+    "name": "racket-quarter",
+    "interval": "[0.15,0.35]",
+    "witness": "1/3",
+    "source": "Racket Reference rationalize(1/4,1/10), translated into inclusive endpoints."
+  },
+  {
+    "name": "racket-negative",
+    "interval": "[-7/20,-3/20]",
+    "witness": "-1/3",
+    "source": "Racket Reference rationalize(-1/4,1/10), translated into inclusive endpoints."
+  },
+  {
+    "name": "farey-open",
+    "interval": "(1/3,1/2)",
+    "witness": "2/5",
+    "source": "Constructed open Farey neighbors for an endpoint-inclusion exercise."
+  },
+  {
+    "name": "farey-right-closed",
+    "interval": "(1/3,1/2]",
+    "witness": "1/2",
+    "source": "Same exercise including the right endpoint."
+  },
+  {
+    "name": "farey-left-closed",
+    "interval": "[1/3,1/2)",
+    "witness": "1/3",
+    "source": "Same exercise including the left endpoint."
+  },
+  {
+    "name": "integer-ties",
+    "interval": "(-4.25,2]",
+    "witness": "0",
+    "source": "Constructed interval with seven minimum-denominator integers."
+  },
+  {
+    "name": "empty",
+    "interval": "[-1/3,-1/3)",
+    "witness": null,
+    "source": "Constructed degenerate half-open interval."
+  },
+  {
+    "name": "single",
+    "interval": "[-17/53,-17/53]",
+    "witness": "-17/53",
+    "source": "Constructed closed singleton with signed witness."
+  },
+  {
+    "name": "pi-bin",
+    "interval": "[3.1415925,3.1415935)",
+    "witness": "355/113",
+    "source": "Constructed exact six-place round-half-up bin for 3.141593. The Python fractions documentation uses 355/113 in its denominator-budget example."
+  },
+  {
+    "name": "scheme-textbook",
+    "interval": "[1/5,2/5]",
+    "witness": "1/3",
+    "source": "R. Kent Dybvig, The Scheme Programming Language, 2nd ed., rationalize(3/10,1/10), converted to an exact closed interval."
+  }
+]
