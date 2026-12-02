@@ -55,6 +55,16 @@
       const radius = delta ? r * slant / delta : 0;
       const sag = 2*radius*Math.sin(angle/4)**2;
       if (!radius || sag < 0.001) return "L " + xy(end);
+      if (angle < 0.02) {
+        // Near a cylinder, native endpoint arcs lose precision locating a distant
+        // center. A tangent cubic stays close to the panel's local coordinates.
+        const start = point(bottom, forward ? 0 : 1);
+        const from = (forward ? -1 : 1) * angle / 2;
+        const handle = (forward ? 1 : -1) * radius * (4/3) * Math.tan(angle/4);
+        const c1 = [start[0]+handle*Math.cos(from), start[1]-sign*handle*Math.sin(from)];
+        const c2 = [end[0]-handle*Math.cos(-from), end[1]+sign*handle*Math.sin(-from)];
+        return "C " + xy(c1) + " " + xy(c2) + " " + xy(end);
+      }
       const sweep = (sign < 0) === forward ? 1 : 0;
       return "A " + fmt(radius) + " " + fmt(radius) + " 0 0 " + sweep + " " + xy(end);
     }
@@ -76,8 +86,17 @@
     const profile=validate(input);
     for (let copies=1;copies<=128;copies++) {
       const bands=profile.stations.slice(1).map((b,i)=>makeBand(profile.stations[i],b,copies,profile.tab));
-      if (bands.every(b=>b.angle<=Math.PI && b.w<=PAGE.plotW && b.height<=PAGE.plotH))
+      if (bands.every(b=>b.angle<=Math.PI && b.w<=PAGE.plotW && b.height<=PAGE.plotH)) {
+        const narrow = bands.findIndex(b=>profile.tab >= Math.min(b.upper,b.lower));
+        if (narrow >= 0) {
+          const limit = Math.min(bands[narrow].upper,bands[narrow].lower);
+          const detail = limit > 2 ? "Reduce the overlap below " + fmt(limit) + " mm or enlarge the narrow ring."
+            : "Enlarge the narrow ring or reduce the largest radius so fewer panels are needed.";
+          throw Error("Band " + (narrow+1) + " has only " + fmt(limit) + " mm of rim per panel at " +
+            copies + " copies. " + detail);
+        }
         return {profile,bands,copies};
+      }
     }
     throw Error("These bands do not fit A4. Insert a station along each long slope to shorten the pieces.");
   }
@@ -106,7 +125,7 @@
       label(12,16,"TAPER ATELIER   /   PATTERN ROOM",3,"#873743",'letter-spacing=".65"')+
       label(198,16,"A4   /   1:1",3,"#4d4846",'text-anchor="end"')+
       rule(12,21,198,21,'stroke="#9b9187" stroke-width=".25"')+
-      label(12,32,title,6)+label(198,31,"BAND "+number+" / "+String(result.bands.length).padStart(2,"0"),3.5,"#873743",'text-anchor="end"')+
+      label(12,32,title,Math.min(6,148/Array.from(title).length))+label(198,31,"BAND "+number+" / "+String(result.bands.length).padStart(2,"0"),3.5,"#873743",'text-anchor="end"')+
       label(12,40,b.kind+"   ·   Cut "+b.copies+" identical   ·   Printed face inside",3.5)+
       '<g transform="translate('+fmt(tx)+' '+fmt(ty)+')"><path id="outline" class="cut" d="'+b.cut+'"/><path class="align" d="'+b.seam+'"/>'+ticks+'</g>'+
       label(12,263,"Upper rim "+fmt(b.r0)+" mm radius   /   Lower rim "+fmt(b.r1)+" mm radius",3.1)+
@@ -114,6 +133,44 @@
       rule(12,274,198,274,'stroke="#9b9187" stroke-width=".25"')+
       '<g id="witness" fill="none" stroke="#292321" stroke-width=".35">'+rule(12,286,62,286)+rule(12,276,12,286)+rule(11,276,13,276)+rule(62,284.5,62,287.5)+'</g>'+
       label(68,287,"50 × 10 mm scale check",3)+label(198,287,"PRINT AT 100%",3,"#873743",'text-anchor="end"')+'</svg>';
+  }
+  // A narrow removable strip can be wrapped round the actual frame before cutting.
+  // Use an integer multiple of the panel count so seams remain useful witness marks.
+  function fitGauges(result) {
+    const stations=result.profile.stations;
+    const widest=Math.max(...stations.map(([,r])=>TAU*r/result.copies));
+    const copies=result.copies*Math.ceil(widest/177);
+    const strips=stations.map(([z,r])=>{
+      const length=TAU*r/copies;
+      return {z,r,length,lap:Math.min(5,length/3)};
+    });
+    return {copies,strips};
+  }
+  function gaugeSheet(result) {
+    const {copies,strips}=fitGauges(result);
+    const claret="#873743";
+    const lines=strips.map(({z,r,length,lap},i)=>{
+      const x=14,y=55+i*17.4;
+      const net=x+length;
+      const caption="R"+String(i+1).padStart(2,"0")+"   ·   height "+fmt(z)+" mm   ·   radius "+fmt(r)+
+        " mm   ·   ring "+(TAU*r).toFixed(2)+" mm";
+      const rect='<rect x="'+x+'" y="'+y+'" width="'+fmt(length+lap)+'" height="7" fill="none" stroke="#292321" stroke-width=".32"/>';
+      const seam=rule(net,y,net,y+7,'stroke="'+claret+'" stroke-width=".35" stroke-dasharray="1 .7"');
+      const ticks=[.25,.5,.75].map(f=>rule(x+length*f,y,x+length*f,y+(f===.5?2:1),
+        'stroke="#292321" stroke-width=".3"')).join("");
+      return label(x,y-2,caption,2.9)+rect+seam+ticks;
+    });
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" role="img" aria-label="Ring fit gauges">'+
+      '<title>'+esc(result.profile.name)+' · Ring fit gauges</title><rect width="210" height="297" fill="white"/><g font-family="Arial,sans-serif">'+
+      label(14,16,"TAPER ATELIER   /   RING FIT GAUGES",3,claret,'letter-spacing=".6"')+
+      label(196,16,"A4  /  1:1",3,claret,'text-anchor="end"')+rule(14,20,196,20,'stroke="#9b9187" stroke-width=".25"')+
+      label(14,31,result.profile.name,Math.min(6,176/Array.from(result.profile.name).length))+
+      label(14,39,"Use "+copies+" strips per ring. Print at 100%. Cut the rows for the rings you want to check.",3.1)+
+      label(14,44,"Lap each plain end to the dashed line. Tape and dry-fit the closed loop around the rim.",3.1)+
+      lines.join("")+rule(14,268,196,268,'stroke="#9b9187" stroke-width=".25"')+
+      label(14,275,"A loose or tight loop calls for remeasuring that station before cutting the shade panels.",3)+
+      '<g fill="none" stroke="#292321" stroke-width=".35">'+rule(14,288,64,288)+rule(14,278,14,288)+rule(13,278,15,278)+rule(64,286.5,64,289.5)+'</g>'+
+      label(70,289,"50 × 10 mm scale check",3)+'</g></svg>';
   }
   function schedule(result) {
     const {profile,bands,copies}=result;
@@ -132,5 +189,5 @@
     const pages=result.bands.flatMap((b,i)=>Array.from({length:result.copies},()=>sheet(result,i)));
     return '<!doctype html><html lang="en"><meta charset="utf-8"><title>'+esc(result.profile.name)+' · Print set</title><style>@page{size:A4 portrait;margin:0}*{box-sizing:border-box}body{margin:0;background:#ddd}svg{display:block;width:210mm;height:297mm;background:white;break-after:page}svg:last-child{break-after:auto}</style>'+pages.join("")+'</html>';
   }
-  return {example,validate,develop,makeBand,sheet,schedule,printBook,esc};
+  return {example,validate,develop,makeBand,sheet,fitGauges,gaugeSheet,schedule,printBook,esc};
 });

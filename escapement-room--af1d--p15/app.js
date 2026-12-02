@@ -21,9 +21,12 @@
     while (n < levels.length && starsAt(n-1)) n++;
     return n;
   }
+  // Later stars only count if all preceding movements were completed.
+  const reachable = openCount();
+  data.best = levels.map((_, i) => i < reachable ? starsAt(i) : 0);
   let index = Number.isInteger(data.level) && data.level >= 0 && data.level < openCount() ? data.level : 0;
   let level, cfg, run, cursor=0, visited=0, voice=0, timer=null, reviewing=false;
-  let sound = data.sound === true, audio=null;
+  let sound = data.sound === true, audio=null, verdictKey=null;
   function save() {
     data.level=index; data.sound=sound;
     if (!reviewing) {
@@ -107,7 +110,7 @@
       for(let t=1;t<=level.ticks;t++) {
         const c=row.key==="beat"?button(String(t).padStart(2,"0")):document.createElement("span");
         c.className="cell";c.id="cell-"+row.key+"-"+t;
-        if(row.key==="beat") c.onclick=()=>{if(t>visited)return;pause();cursor=t;update();save();};
+        if(row.key==="beat") c.onclick=()=>{if(t>visited)return;pause();cursor=t;unlockAudio();chime();update();save();};
         if(row.key==="target") {
           const ends=level.goals.filter(g=>g.due===t).map(g=>g.bell);
           const early=level.goals.filter(g=>g.early<=t && t<g.due).map(g=>g.bell);
@@ -126,6 +129,15 @@
     return "Wheel counting";
   }
   function eventsSoFar() { return run.events.filter(e=>e.tick<=cursor); }
+  function followCursor() {
+    const viewport=document.querySelector(".trace-scroll");
+    if(cursor>0 && viewport.scrollWidth>viewport.clientWidth) {
+      const box=$("cell-beat-"+cursor).getBoundingClientRect(), bounds=viewport.getBoundingClientRect();
+      const labelWidth=$("trace-grid").firstElementChild.offsetWidth;
+      if(box.right>bounds.right) viewport.scrollLeft+=Math.ceil(box.right-bounds.right);
+      else if(box.left<bounds.left+labelWidth) viewport.scrollLeft-=Math.ceil(bounds.left+labelWidth-box.left);
+    } else if(cursor===0) viewport.scrollLeft=0;
+  }
   function update() {
     const frame=cursor?run.frames[cursor-1].stages[voice]:null;
     window.MovementDrawing.pose(frame,cursor,cfg.ratios[voice]);
@@ -159,13 +171,7 @@
         }
       }
     });
-    const viewport=document.querySelector(".trace-scroll");
-    if(cursor>0 && viewport.scrollWidth>viewport.clientWidth) {
-      const box=$("cell-beat-"+cursor).getBoundingClientRect(), bounds=viewport.getBoundingClientRect();
-      const labelWidth=$("trace-grid").firstElementChild.offsetWidth;
-      if(box.right>bounds.right) viewport.scrollLeft+=Math.ceil(box.right-bounds.right);
-      else if(box.left<bounds.left+labelWidth) viewport.scrollLeft-=Math.ceil(bounds.left+labelWidth-box.left);
-    } else if(cursor===0) viewport.scrollLeft=0;
+    followCursor();
     const traceText=cursor?run.frames[cursor-1].stages.map((s,i)=>names[i]+": "+describe(s).toLowerCase()).join(" · "):"Step through the train or run it to record each beat.";
     $("readout").textContent=(reviewing?"Saved replay · ":"")+traceText;
     $("progress").textContent=data.best.slice(0,levels.length).filter((_,i)=>starsAt(i)>0).length+" of "+levels.length+" movements tuned";
@@ -174,7 +180,10 @@
   }
   function verdict() {
     const v=$("verdict");
-    if (cursor!==level.ticks) { v.replaceChildren();v.className="";return; }
+    if (cursor!==level.ticks) { v.replaceChildren();v.className="";verdictKey=null;return; }
+    const key=[index,reviewing,cfg.route,...cfg.ratios,...cfg.phases].join("|");
+    if(verdictKey===key)return;
+    verdictKey=key;
     const result=judge(level.goals,run.events);
     const head=document.createElement("b"), note=document.createElement("span"), message=document.createElement("div");
     v.className=result.stars?"success":"";
@@ -212,6 +221,7 @@
   }
   function advance() {
     if(cursor>=level.ticks)return;
+    const steppingWithFocus=document.activeElement===$("step");
     cursor++;visited=Math.max(visited,cursor);chime();
     if(cursor===level.ticks) {
       pause();
@@ -221,6 +231,7 @@
       }
     }
     update();save();
+    if (cursor===level.ticks && steppingWithFocus) ($("next")||$("run")).focus();
   }
   function play() { unlockAudio();timer=setInterval(advance,270);update(); }
   function leaveReplay() { load(index); }
@@ -258,4 +269,6 @@
   $("close").onclick=()=>$("dialog").close();
   document.addEventListener("visibilitychange",()=>{if(document.hidden && timer){pause();update();save();}});
   load(index);
+  if (window.ResizeObserver) new ResizeObserver(followCursor).observe(document.querySelector(".trace-scroll"));
+  else window.addEventListener("resize",followCursor);
 })();

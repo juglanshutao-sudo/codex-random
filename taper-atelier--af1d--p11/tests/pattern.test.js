@@ -49,3 +49,20 @@ test("CLI opens a profile, exports finished set, protects an existing output",()
     assert.throws(run,/new output/);
   }finally{fs.rmSync(temp,{recursive:true,force:true});}
 });
+test("common split count keeps a narrow-neck lap within its receiving panel",()=>{
+  const profile={version:1,name:"Narrow neck",stations:[[0,2],[25,2],[105,100]],tab:20};
+  assert.throws(()=>taper.develop(profile),/Band 1.*3.141593 mm.*4 copies/);
+  const fixed=taper.develop({...profile,tab:2});
+  assert.ok(fixed.bands.every(b=>b.tab < b.upper && b.tab < b.lower));
+});
+test("fit-gauge strips reassemble the measured rim, including large planar arcs",()=>{
+  for(const p of [taper.example,{version:1,name:"Wide crown",stations:[[0,7],[3,83]],tab:3}]){
+    const set=taper.develop(p), gauge=taper.fitGauges(set);
+    assert.equal(gauge.copies%set.copies,0);
+    for(const {r,length,lap} of gauge.strips){
+      near(length*gauge.copies,2*Math.PI*r);
+      assert.ok(length+lap<=182 && lap<length);
+    }
+    assert.match(taper.gaugeSheet(set),/50 × 10 mm/);
+  }
+});

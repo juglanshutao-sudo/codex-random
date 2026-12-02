@@ -58,6 +58,33 @@ with server, tempfile.TemporaryDirectory() as temp, sync_playwright() as pw:
     page.locator("#stations").fill("0 30\n0 60")
     page.get_by_role("button", name="Develop pattern").click()
     assert page.locator("#svg").is_disabled() and "station" in page.locator("#status").inner_text().lower()
+    for rejected in [",30\n20 45","0,,30\n20 45","0,30\n20,","0 2\n25 2\n105 100"]:
+        page.fill("#stations",rejected)
+        page.fill("#tab","20")
+        page.get_by_role("button",name="Develop pattern").click()
+        assert page.locator("#svg").is_disabled()
+        assert "Band 1" in page.locator("#status").inner_text() or "Station" in page.locator("#status").inner_text()
+    page.fill("#name","W"*36)
+    page.fill("#stations","0,40\n40,40.001")
+    page.fill("#tab","6")
+    page.get_by_role("button",name="Develop pattern").click()
+    assert not page.locator("#svg").is_disabled()
+    bounds=page.locator("#drawing svg").evaluate("""s=>{
+      const t=s.querySelectorAll('text'), title=t[2].getBBox(),id=t[3].getBBox();
+      return [title.x+title.width,id.x];
+    }""")
+    assert bounds[0]+2 < bounds[1], bounds
+    near_cylinder=page.locator("#drawing #outline").evaluate("""p=>{
+      const path=p.cloneNode(false);path.setAttribute('d',p.getAttribute('d').split(' L ')[0]);return path.getTotalLength()
+    }""")
+    assert abs(near_cylinder-40*math.pi)<.001, near_cylinder
+    print(f"Wide title ends at {bounds[0]:.2f} mm; band label starts at {bounds[1]:.2f} mm. Near-cylinder rim {near_cylinder:.6f} mm.")
+    with fitz.open(stream=page.pdf(prefer_css_page_size=True),filetype="pdf") as long_job:
+        art=long_job[0]
+        title_rect=art.search_for("W"*36)[0]
+        band_rect=art.search_for("BAND 01")[0]
+        assert title_rect.x1 + 5 < band_rect.x0 and band_rect.x1 < art.rect.width
+        print(f"PDF wide-title clearance {(band_rect.x0-title_rect.x1)*25.4/72:.2f} mm.")
     page.select_option("#preset", "drum")
     page.fill("#name","Reopened drum")
     page.get_by_role("button", name="Develop pattern").click()
@@ -100,6 +127,26 @@ with server, tempfile.TemporaryDirectory() as temp, sync_playwright() as pw:
     result=page.pdf(prefer_css_page_size=True,print_background=True)
     check_pdf(result,9)
     if args.evidence: (args.evidence/"bell-lantern.pdf").write_bytes(result)
+    page.click("#gauges")
+    assert page.locator("#print-pages svg").count()==3
+    gauges=page.pdf(prefer_css_page_size=True,print_background=True)
+    check_pdf(gauges,3)
+    if args.evidence: (args.evidence/"bell-fit-gauges.pdf").write_bytes(gauges)
+    with fitz.open(stream=gauges,filetype="pdf") as doc:
+        vectors=doc[0].get_drawings()
+        # Read the four vertical dashed glue lines directly from the PDF. Each
+        # starts one net length to the right of the shared 14 mm plain end.
+        measured=[]
+        for drawing in vectors:
+            # Chromium outlines each dashed stroke as a narrow compound fill.
+            box=drawing["rect"]
+            if drawing["type"]=="f" and 0<box.width<2 and box.height>10:
+                measured.append((box.x0+box.x1)/2*25.4/72-14)
+        assert len(measured)==4, measured
+        for actual,radius in zip(measured,[30,64,64,46]):
+            assert abs(actual*3-2*math.pi*radius)<.03
+        print("Gauge loops from printed vector seams:", [round(v*3,3) for v in measured])
+        if args.evidence: doc[0].get_pixmap(matrix=fitz.Matrix(1,1)).save(args.evidence/"fit-gauges.png")
     proof.goto(url+"/examples/drum-print/print.html")
     check_pdf(proof.pdf(prefer_css_page_size=True,print_background=True),3)
     assert not errors, errors

@@ -48,7 +48,7 @@ function render(result) {
 }
 function setDirty(value) {
   dirty=value;
-  ["save","svg","print","download-notes"].forEach(id=>$(id).disabled=value);
+  ["save","svg","print","gauges","download-notes"].forEach(id=>$(id).disabled=value);
 }
 function install(input) {
   const result=Taper.develop(input),p=result.profile;
@@ -63,7 +63,10 @@ $("editor").oninput=()=>{setDirty(true);msg("Develop the edited profile to updat
 $("editor").onsubmit=e=>{
   e.preventDefault();
   try {
-    const stations=$("stations").value.trim().split(/\n/).map(line=>line.trim().split(/[\s,]+/).map(Number));
+    const stations=$("stations").value.trim().split(/\n/).map(line=>{
+      const cells=line.includes(",") ? line.split(",").map(s=>s.trim()) : line.trim().split(/\s+/);
+      return cells.map(cell=>cell.length ? Number(cell) : NaN);
+    });
     render(Taper.develop({version:1,name:$("name").value,stations,tab:$("tab").valueAsNumber}));setDirty(false);
     msg("Pattern developed · "+state.bands.length*state.copies+" sheets in the print set.");persist();
   }catch(err){msg(err.message);}
@@ -76,9 +79,16 @@ $("file").onchange=async e=>{try{const file=e.target.files[0];if(!file)return;if
 $("save").onclick=()=>saveFile("shade-profile.json",JSON.stringify(state.profile,null,2)+"\n","application/json");
 $("svg").onclick=()=>saveFile("band-"+(selected+1)+".svg",Taper.sheet(state,selected),"image/svg+xml");
 $("download-notes").onclick=()=>saveFile("assembly.md",Taper.schedule(state),"text/markdown");
-function preparePrint(){if(!dirty)$("print-pages").innerHTML=state.bands.flatMap((_,i)=>Array.from({length:state.copies},()=>Taper.sheet(state,i))).join("");}
+let printKind="panels";
+function preparePrint(){
+  if(dirty)return;
+  const pages=printKind==="gauges" ? Array(Taper.fitGauges(state).copies).fill(Taper.gaugeSheet(state))
+    : state.bands.flatMap((_,i)=>Array.from({length:state.copies},()=>Taper.sheet(state,i)));
+  $("print-pages").innerHTML=pages.join("");
+}
 window.addEventListener("beforeprint",preparePrint);
-window.addEventListener("afterprint",()=>$("print-pages").replaceChildren());
-$("print").onclick=()=>{preparePrint();window.print();};
+window.addEventListener("afterprint",()=>{$("print-pages").replaceChildren();printKind="panels";});
+$("print").onclick=()=>{printKind="panels";preparePrint();window.print();};
+$("gauges").onclick=()=>{printKind="gauges";preparePrint();window.print();};
 try{const prior=localStorage.getItem("taper-atelier-v1");install(prior?JSON.parse(prior):Taper.example);}
 catch{install(Taper.example);}

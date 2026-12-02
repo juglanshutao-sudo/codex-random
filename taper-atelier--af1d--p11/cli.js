@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 const fs=require("node:fs"), path=require("node:path");
-const {develop,sheet,schedule,printBook}=require("./pattern");
+const {develop,sheet,gaugeSheet,schedule,printBook}=require("./pattern");
 function main(args) {
   if(args.length!==2) throw Error("Usage: node cli.js PROFILE.json NEW_OUTPUT_DIRECTORY");
   const [source,destination]=args, out=path.resolve(destination);
@@ -12,6 +12,7 @@ function main(args) {
   try {
     fs.writeFileSync(path.join(tmp,"profile.json"),JSON.stringify(result.profile,null,2)+"\n");
     result.bands.forEach((_,i)=>fs.writeFileSync(path.join(tmp,"band-"+(i+1)+".svg"),sheet(result,i)));
+    fs.writeFileSync(path.join(tmp,"fit-gauges.svg"),gaugeSheet(result));
     fs.writeFileSync(path.join(tmp,"assembly.md"),schedule(result));
     fs.writeFileSync(path.join(tmp,"print.html"),printBook(result));
     fs.renameSync(tmp,out);

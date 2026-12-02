@@ -25,6 +25,10 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietFiles, directory=ROOT)) 
     page = context.new_page()
     errors = []
     page.on("pageerror", lambda err: errors.append(str(err)))
+    page.add_init_script("""const orig = AudioContext.prototype.createOscillator;
+    window.oscillatorCount=0; AudioContext.prototype.createOscillator=function(...args){
+      window.oscillatorCount++; return orig.apply(this,args);
+    };""")
     page.goto(url)
     page.get_by_role("heading", name="The first stroke").wait_for()
     page.locator("#library").click()
@@ -75,6 +79,8 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietFiles, directory=ROOT)) 
     assert "★★★" in page.locator("#verdict").inner_text()
     page.set_viewport_size({"width":390,"height":844})
     assert page.evaluate("document.documentElement.scrollWidth === window.innerWidth")
+    page.wait_for_function("""document.getElementById("cell-beat-12").getBoundingClientRect().right <=
+      document.querySelector(".trace-scroll").getBoundingClientRect().right + 1""")
     screenshot("phone.png")
     page.set_viewport_size({"width":1280,"height":900})
     page.locator("#next").click()
@@ -97,7 +103,18 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietFiles, directory=ROOT)) 
     setting("Pawl phase","+2")
     steps(24)
     completed()
+    assert page.locator("#next").evaluate("e => e === document.activeElement")
+    page.locator("#next").press("Enter")
+    page.keyboard.press("Escape")
+    assert page.locator("#next").evaluate("e => e === document.activeElement")
+    page.locator("#sound").click()
     page.locator("#cell-beat-9").click()
+    assert page.evaluate("window.oscillatorCount")==4  # two bells, two partials each
+    page.locator("#cell-beat-10").click()
+    assert page.evaluate("window.oscillatorCount")==4  # silence
+    page.locator("#sound").click()
+    page.locator("#cell-beat-9").click()
+    assert page.evaluate("window.oscillatorCount")==4  # muted
     assert "09 / 24" in beat() and "Silver: bell struck" in page.locator("#readout").inner_text()
     page.locator("#replay").click()
     page.locator("#verdict.success").wait_for(timeout=10000)
@@ -114,6 +131,12 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietFiles, directory=ROOT)) 
     assert page.locator("#sound").get_attribute("aria-pressed") == "true"
     page.reload()
     assert page.locator("#sound").get_attribute("aria-pressed") == "true"
+    page.evaluate("localStorage.setItem('escapement-room:v1', JSON.stringify({best:[0,3,3,3,3]}))")
+    page.reload()
+    assert "0 of 5" in page.locator("#progress").inner_text().lower()
+    page.locator("#library").click()
+    assert page.locator(".movement:disabled").count()==4
+    page.keyboard.press("Escape")
     page.evaluate("localStorage.setItem('escapement-room:v1', '{invalid')")
     page.reload()
     assert page.locator("h1").inner_text()=="The first stroke"
