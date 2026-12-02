@@ -80,7 +80,7 @@ const Brine = (() => {
     invariant(!s.result,'这艘船已结账');
     invariant(Array.isArray(action)&&s.actions.length<LIMIT,'无效或过长的行动记录');
     const [op,x,y]=action, expected={buy:2,sell:3,sail:2,deliver:2,wait:1,close:1};
-    invariant(Object.hasOwn(expected,op)&&action.length===expected[op],'无法识别此行动');
+    invariant(typeof op==='string'&&Object.hasOwn(expected,op)&&action.length===expected[op],'无法识别此行动');
     const n={...s,hold:s.hold.slice(),done:s.done.slice(),actions:s.actions.concat([action.slice()])};
     const g=w.ports[s.port].good;
     switch(op) {
@@ -115,6 +115,31 @@ const Brine = (() => {
     }
     return n;
   }
+  // One-leg comparison only. Each projection is replayed by the same port rules.
+  function manifests(w,s,to) {
+    if(s.result || s.port===to)return [];
+    const leg=passage(w,s.port,to,s.day);
+    if(s.day+leg.days>w.limit || s.cash<leg.fee)return [];
+    const g=w.ports[s.port].good,ask=price(w,s.port,s.day,g).ask;
+    const max=Math.min(Math.floor((CAP-used(s))/goods[g].weight),Math.floor((s.cash-leg.fee)/ask));
+    const cases=[];
+    for(let units=0;units<=max;units++){
+      let trial={...s,actions:[]};
+      const orders=[];
+      function step(a){trial=move(w,trial,a);}
+      if(units)step(['buy',units]);
+      step(['sail',to]);
+      const dockCash=trial.cash;
+      w.orders.forEach((o,i)=>{
+        if(o.dst===to && o.due>=trial.day && !trial.done.includes(i) && trial.hold[o.g]>=o.qty){
+          step(['deliver',i]);orders.push(i);
+        }
+      });
+      trial.hold.slice().forEach((n,g)=>{if(n)step(['sell',g,n]);});
+      cases.push({units,orders,dockCash,arrival:trial.day,finalCash:trial.cash,actions:trial.actions});
+    }
+    return cases;
+  }
   function witness(w) {
     const actions=[];let port=0;
     for(let i=0;i<2;i++) {
@@ -131,6 +156,6 @@ const Brine = (() => {
     const w=chart(file.seed);
     return file.actions.reduce((s,a)=>move(w,s,a),start(w));
   }
-  return {goods,CAP,START,LIMIT,number,chart,price,passage,start,used,qualified,move,witness,ticket,replay};
+  return {goods,CAP,START,LIMIT,number,chart,price,passage,start,used,qualified,move,manifests,witness,ticket,replay};
 })();
 if(typeof module!=='undefined' && module.exports) module.exports=Brine;

@@ -227,7 +227,7 @@ def audit_layers(puzzle, max_depth, budget):
                 after, amount = settle(puzzle, state, move)
                 if amount and after not in seen:
                     if after not in following and len(seen) + len(following) >= budget:
-                        raise Invalid("audit budget exhausted; optimality has not been checked")
+                        return None
                     following[after] = following.get(after, 0) + multiplicity
         seen.update(following)
         frontier = following
@@ -247,17 +247,24 @@ def verify(puzzle, proof, budget):
                 "certificate requires complete step records")
         steps, end = checked_steps(puzzle, route)
         require(puzzle.goal(end) and len(steps) == distance, "route/goal or distance mismatch")
-        best, count = audit_layers(puzzle, distance, budget)
+        audit = audit_layers(puzzle, distance, budget)
+        if audit is None:
+            return {"status": "budget_exhausted", "phase": "audit_optimality", "budget": budget}
+        best, count = audit
         require(distance == best and proof.get("shortest_routes") == str(count),
                 "claimed optimal distance or shortest route count is wrong")
         return {"verified": "solved", "distance": best, "shortest_routes": str(count)}
     require(status == "unreachable", "only solved or unreachable results certify an answer")
     rows = proof.get("closed_set")
-    require(isinstance(rows, list) and len(rows) <= budget and all(puzzle.state(row) for row in rows),
-            "invalid closed set or audit budget exceeded")
-    states = {tuple(row) for row in rows}
-    require(len(states) == len(rows) and puzzle.start in states and proof.get("shortest_routes") == "0",
+    require(isinstance(rows, list) and all(puzzle.state(row) for row in rows),
+            "invalid closed-set state")
+    require(proof.get("shortest_routes") == "0" and list(puzzle.start) in rows,
             "invalid closed-set header")
+    if len(rows) > budget:
+        return {"status": "budget_exhausted", "phase": "audit_closed_set", "budget": budget,
+                "listed_states": len(rows)}
+    states = {tuple(row) for row in rows}
+    require(len(states) == len(rows), "closed set contains duplicate states")
     actions = tuple(all_actions(puzzle))
     for state in states:
         require(not puzzle.goal(state), "closed set contains a goal")

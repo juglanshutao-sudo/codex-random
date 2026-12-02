@@ -67,5 +67,24 @@
       "evidence/pair-1.txt",
       "REVIEW.md"
     ]
+  },
+  "P16": {
+    "code_commit": "64b40df2febb217d7fd065cf6d640cadbc175abe",
+    "code_sha256": {
+      "motif.py": "3780d14265c7996a779c9813f62e875dda73b800dd252bfc84472983f157b387",
+      "phase.py": "a05989468892c98f37326b6b79a320f48e10afa4ae0427c0e7cb2b9ba7480278",
+      "run.py": "a5cfbe53913e9c7d9b50b0106727e71d681a3bbd389c473a4397d0840251b8ac",
+      "tools/extract.py": "c073f5e5f701cb3ce6fbef1328259fc30cbe3122c6ab6a0802a94dd4368fbb8a",
+      "tools/groove.py": "bd4e5c1eff87ac1cebc25e13c8e4eb24b0e3eb05061cd225155f222203f67627"
+    },
+    "reviewers": {
+      "/root/p15": "reviews/P16-review.md"
+    },
+    "exploratory": false,
+    "demand": false,
+    "evidence": [
+      "evidence/v3-evaluation.json",
+      "REVIEW.md"
+    ]
   }
 }

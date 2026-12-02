@@ -24,7 +24,14 @@ with sync_playwright() as pw:
     page.goto(url); page.wait_for_selector('#buyBtn')
     page.evaluate('document.fonts.ready')
     if args.capture:page.screenshot(path=ROOT/'evidence'/f'{args.capture}-desktop.png',full_page=True)
-    for _ in range(3): page.click('#plus')
+    if args.capture=='final':
+        page.click('#planBtn')
+        assert '151' in page.locator('.scenario').inner_text()
+        page.screenshot(path=ROOT/'evidence'/'final-planner.png')
+        page.click('[data-plan="4"]')
+        assert page.locator('output').inner_text()=='4'
+    else:
+        for _ in range(3): page.click('#plus')
     page.click('#buyBtn');page.click('#sailBtn')
     page.click('[data-deliver="0"]')
     page.click('[data-sell="1"][data-qty="1"]')

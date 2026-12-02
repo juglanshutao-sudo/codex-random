@@ -111,6 +111,16 @@ class JugTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             f = Path(tmp) / "proof.json"
             f.write_text(run("solve",example).stdout)
+            limited = json.loads(run("verify",example,f,"--budget","1",code=3).stdout)
+            self.assertEqual(limited["phase"], "audit_optimality")
+            closed = ROOT / "evidence/closed-proof.json"
+            impossible = ROOT / "examples/unreachable.json"
+            limited = json.loads(run("verify",impossible,closed,"--budget","1",code=3).stdout)
+            self.assertEqual(limited["phase"], "audit_closed_set")
+            damaged = jug.read_json(closed)
+            damaged["closed_set"][0][0] = True
+            self.assertIn("invalid closed-set",run("verify",impossible,"-","--budget","1",code=2,
+                                                  stdin=json.dumps(damaged)).stderr)
             check = json.loads(run("verify",example,f).stdout)
             self.assertEqual(check["distance"],6)
             self.assertTrue(json.loads(run("replay",example,f).stdout)["goal_reached"])

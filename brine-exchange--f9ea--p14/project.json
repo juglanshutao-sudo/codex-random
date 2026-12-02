@@ -1,0 +1,21 @@
+{
+  "schema_version":"1.0",
+  "project_id":"20261201-f9ea0616-P14",
+  "batch_id":"20261201-f9ea0616",
+  "slot":"P14",
+  "title":"盐港交易日 · Brine Exchange",
+  "category":"B",
+  "owner":"/root/p14",
+  "project_path":"brine-exchange--f9ea--p14",
+  "purpose":"让策略玩家在期限、航资和舱容约束下规划交付，分享可重复的成局。",
+  "main_user_action":"查看契约并比较航段装载量，买卖、启航与交契后结账。",
+  "core_mechanism":"确定种子的港口潮候与逐日报价，有限货舱、契约截止和资金的共同约束，逐笔复演与装载试算。",
+  "inputs_outputs":"航图号与操作序列 → 可接手 JSON 航志、结算 CSV 账册",
+  "version":"V3",
+  "status":"本地研发及独立复验通过",
+  "demo":"index.html",
+  "run":"python3 -m http.server 8000 --bind 127.0.0.1",
+  "screenshot":"evidence/final-desktop.png",
+  "evidence":["evidence/final-journey.json","evidence/v0-harbour.json","evidence/two-passage.json","evidence/v3-cases.json","evidence/v3.sha256"],
+  "review":"../_lab/batches/20261201-f9ea0616/reviews/P14-review.md"
+}

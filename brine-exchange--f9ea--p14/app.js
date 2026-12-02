@@ -58,7 +58,7 @@ function render() {
     '<div class="stat"><small>航季日历</small><strong>'+s.day+'</strong> <em>/ '+w.limit+' 日</em></div>'+
     '<div class="stat"><small>船上现钱</small><strong>'+s.cash+'</strong> <em>枚</em></div>'+
     '<div class="stat"><small>已交契约</small><strong>'+s.done.length+'</strong> <em>/ 2 张</em></div>'+
-    button(ended?'查看季账':goodToSettle?'达标 · 结账':'结账','id="settleBtn"','settle '+(goodToSettle?'strong':''));
+    button(ended?'查看季账':goodToSettle?'达标 · 结账':(s.day<w.limit?'提前结账':'结账'),'id="settleBtn"','settle '+(goodToSettle?'strong':''));
   $('chartNo').textContent='CHART № '+String(w.seed).padStart(4,'0');
   $('pins').innerHTML=w.ports.map((p,i)=>{
     const [x,y]=PilotChart.pins[i];const here=i===s.port,sel=i===desired;
@@ -79,11 +79,23 @@ function render() {
     '<div class="tradeRow"><div class="stepper">'+button('−','id="minus" aria-label="减少进货数量" '+disabled(ended||quantity<=1))+'<output aria-label="订货量">'+quantity+'</output>'+button('+','id="plus" aria-label="增加进货数量" '+disabled(ended||quantity>=max))+'</div>'+button('进货 · '+q.ask*quantity+' 枚','id="buyBtn" '+disabled(ended||max<1),'strong')+'</div>'+
     '<div class="between minor"><span>可装 '+max+' 件</span><button id="pricesBtn">各港报价</button></div>'+
     '<div class="hold"><div class="between"><b>船舱</b><span>'+used+' / '+E.CAP+' 舱位</span></div><div class="pockets" aria-hidden="true">'+Array.from({length:E.CAP},(_,i)=>'<i class="'+(i<used?'full':'')+'"></i>').join('')+'</div>'+(inventory||'<p class="minor">空舱 · 进货后可在其他港口现卖或交契。</p>')+'</div>';
+  if(!ended) {
+    const o=w.orders.find((o,i)=>!s.done.includes(i)&&o.src===s.port&&o.dst===desired&&o.due>=arrival);
+    $('trade').insertAdjacentHTML('beforeend','<div class="voyage"><div class="between"><b>下一航段</b>'+button('比较装载量','id="planBtn"')+'</div><p class="minor">'+(o?target.name+' 收 '+E.goods[o.g].name+' × '+o.qty+'，履约支付 '+o.reward+' 枚。':home.name+' → '+target.name+'。查看不同装载量的抵港余款。')+'</p></div>');
+  }
   $('orders').innerHTML=w.orders.map((o,i)=>{
     const done=s.done.includes(i),expired=s.day>o.due,ready=!done&&!expired&&s.port===o.dst&&s.hold[o.g]>=o.qty;
     const flag=done?'已兑现':expired?'已过期':'第 '+o.due+' 日截止';
-    const action=ready?button('交契 · 领 '+o.reward+' 枚','data-deliver="'+i+'" '+disabled(ended),'strong'):
-      (!ended&&!done&&!expired?(o.src===s.port?button('备货 '+o.qty+' 件','data-load="'+i+'" '+disabled(s.hold[o.g]>=o.qty||max<1)):o.dst!==s.port?button('看目的港','data-focus="'+o.dst+'"'):button('看供货港','data-focus="'+o.src+'"')):'');
+    const missing=Math.max(0,o.qty-s.hold[o.g]);
+    let action='';
+    if(!ended&&!done&&!expired) {
+      if(ready) action=button('交契 · 领 '+o.reward+' 枚','data-deliver="'+i+'"','strong');
+      else if(missing && o.src===s.port) action=button('备货 '+missing+' 件','data-load="'+i+'" '+disabled(max===0));
+      else {
+        const target=missing?o.src:o.dst;
+        action=button(missing?'看供货港':'看目的港','data-focus="'+target+'"');
+      }
+    }
     return '<article class="bill '+(expired&&!done?'missed':'')+'"><div class="between"><span class="kicker">B / L — '+orderLetter(i)+'</span><span class="flag">'+flag+'</span></div><h3>'+E.goods[o.g].name+' × '+o.qty+'</h3><p class="routeinfo">'+w.ports[o.src].name+' → '+w.ports[o.dst].name+'</p><div class="between"><p>交付得 <b>'+o.reward+'</b> 枚</p>'+action+'</div></article>';
   }).join('');
   $('last').textContent=s.actions.length?'第 '+s.day+' 日 · '+home.name+'　'+descr(w,s.actions.at(-1)):'第 1 日 · '+home.name+'　领船开航，入账 '+E.START+' 枚。';
@@ -91,6 +103,13 @@ function render() {
   draw();
 }
 function draw(){PilotChart.paint($('water'),world,state,desired);}
+function planning() {
+  const w=world,s=state,cases=E.manifests(w,s,desired),home=w.ports[s.port],port=w.ports[desired];
+  const heading=home.name+' → '+port.name+' · 装载试算';
+  if(!cases.length){show(heading,block('<p>当前航费或剩余航期不足以跑这一段。请选择别的目的港，或先在本港变卖余货。</p>'));return;}
+  const rows=cases.map(c=>'<tr><th scope="row">'+c.units+' 件</th><td>'+c.dockCash+'</td><td>'+(c.orders.map(orderLetter).join('、')||'—')+'</td><td>'+c.finalCash+'</td><td>'+(c.units?button('选 '+c.units+' 件','data-plan="'+c.units+'"'):'空载')+'</td></tr>').join('');
+  show(heading,block('<p>第 '+cases[0].arrival+' 日靠港，按抵港日价格计算。假定今天增购「'+E.goods[home.good].name+'」，抵达后履行可交契约，再卖尽余货。以下金额均为枚。</p><table class="scenario"><thead><tr><th>增购</th><th>靠港余款</th><th>交契</th><th>清舱现钱</th><th>备货</th></tr></thead><tbody>'+rows+'</tbody></table><p class="minor">靠港余款已扣进价和航费。选择数量只填写货栈，下一段所需货物仍可留舱。</p>'));
+}
 function guide() {
   show('船主须知',block('<p>航季结束前，交付任意两张契约，并让现钱达到本季目标。达标后可立即结账，也可继续争取第三契和余利。</p><ol><li>看交货契的货种、件数、目的港与截止日。点「备货」选中数量，再到货栈确认进货。</li><li>每港只产一种货，全港回收各类货。空舱可多装几件赚取价差。保留航费，油和陶各占两个舱位。</li><li>点海图的港名预看航费、航期，再点「启航」。抵港后到交货契点「交契」。现卖的货不能再交契。</li><li>买卖与交契不耗日。候潮花 2 枚及 1 日。最后一天仍可在当前港交易，点「结账」领取季账；未达双目标则失签。</li></ol>'));
 }
@@ -139,6 +158,7 @@ function adopt(s) {
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;
   if(b.dataset.port!==undefined){const p=Number(b.dataset.port);if(p===state.port){notice('现泊 '+world.ports[p].name);return;}desired=p;render();document.querySelector('[data-port="'+p+'"]').focus({preventScroll:true});return;}
+  if(b.dataset.plan!==undefined){quantity=Number(b.dataset.plan);$('dialog').close();render();$('buyBtn').focus();return;}
   if(b.dataset.sell!==undefined){act(['sell',Number(b.dataset.sell),Number(b.dataset.qty)]);return;}
   if(b.dataset.deliver!==undefined){act(['deliver',Number(b.dataset.deliver)]);return;}
   if(b.dataset.load!==undefined){const o=world.orders[Number(b.dataset.load)];quantity=o.qty-state.hold[o.g];render();$('buyBtn').focus();return;}
@@ -151,6 +171,7 @@ document.addEventListener('click',e=>{
     case 'guideBtn':guide();break;
     case 'closeBtn':case 'continueBtn':$('dialog').close();break;
     case 'pricesBtn':prices();break;
+    case 'planBtn':planning();break;
     case 'waitBtn':$('dialog').close();act(['wait']);break;
     case 'settleBtn':settle();break;
     case 'finishBtn':act(['close']);break;

@@ -28,3 +28,20 @@ test('exported actions reconstruct the same state, and unknown actions or illega
   assert.throws(()=>E.replay({...E.ticket(s),seed:-1}));
   assert.throws(()=>E.replay({...E.ticket(s),actions:[['mystery']]}));
 });
+test('replay action verbs are scalar strings, rejecting array masquerades', () => {
+  for (const op of ['wait','close']) assert.throws(()=>E.replay({format:'brine-1',seed:1847,actions:[[[op]]]}));
+  for (const a of [['sail','1'],['sell',[0],1],['buy',true],['deliver',null]]) {
+    assert.throws(()=>E.replay({format:'brine-1',seed:1847,actions:[a]}));
+  }
+});
+test('voyage estimates quote the exact destination-day sales, contract cash and cargo without spending',()=>{
+  const w=E.chart(1847), s=E.start(w);
+  const options=E.manifests(w,s,1);
+  assert.equal(options.length,5);
+  const charter=options.find(x=>x.units===3), spare=options.find(x=>x.units===4);
+  assert.deepEqual(charter.orders,[0]); assert.ok(spare.finalCash>charter.finalCash);
+  const actual=spare.actions.reduce((state,a)=>E.move(w,state,a),s);
+  assert.equal(actual.day,spare.arrival);assert.equal(actual.cash,spare.finalCash);
+  assert.deepEqual(actual.hold,[0,0,0,0]);assert.deepEqual(s,E.start(w));
+  assert.deepEqual(E.manifests(w,{...s,cash:0},1),[]);
+});
