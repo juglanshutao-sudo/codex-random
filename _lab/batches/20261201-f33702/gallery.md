@@ -1,12 +1,12 @@
 # 实验室作品 · 20261201-f33702
 
-统计采用各项目负责人保存的事实元数据与主智能体验收标记。下方列出各槽位在本次 Git 快照中的进度。
+统计采用各项目负责人保存的事实元数据与主智能体验收标记。下方列出各槽位在本次 Git 快照中的进度。 [交付报告与复现结果](report.md)
 
 | 验收项 | 数量 |
 | --- | ---: |
-| 已交付项目 | 8 / 16 |
-| 探索研发达标项目（至少 4 项） | 2 |
-| 需求有据达标项目（至少 4 项） | 5 |
+| 已交付项目 | 16 / 16 |
+| 探索研发达标项目（至少 4 项） | 4 |
+| 需求有据达标项目（至少 4 项） | 9 |
 
 ## P01 · [KnotBudget · 节点预算实验室](../../../knot-budget--f33702--p01/)
 
@@ -22,11 +22,11 @@ V3 · 独立复验 · 项目树 `2b5c6b88f4e4`
 
 ## P02 · [Stefan Front Bench](../../../stefan-front--f33702--p02/)
 
-工程与科研 · 独立复验通过
+工程与科研 · 已完成
 
 热传导研究者比较熔化界面定位方法。一维焓有限体积与两套连续相似解对照，分开网格误差与温区偏差。
 
-V3 · 独立复验 · 项目树 `1e565043b1cf`
+V3 · 独立复验 · 项目树 `dc695645cb22`
 
 [运行说明](../../../stefan-front--f33702--p02/README.md) · [演示](../../../stefan-front--f33702--p02/data/summary.json) · [审查](../../../stefan-front--f33702--p02/docs/reviews/README.md) · [迭代记录](../../../stefan-front--f33702--p02/docs/stages.md) · [项目元数据](../../../stefan-front--f33702--p02/project.json)
 
@@ -46,11 +46,11 @@ V3 · 独立复验 · 项目树 `f9673e013952`
 
 ## P04 · [Periapsis Bench](../../../periapsis-bench--f33702--p04/)
 
-工程与科研 · 独立复验通过
+工程与科研 · 已完成
 
 研究高偏心率椭圆近拱点的求解误差如何影响真近点角与位置。。以精确二进制输入和 90 位十进制参考解，对照两种 Newton 初值、二分和残差提前停止。。
 
-V3 · 独立复验 · 项目树 `76e94baacd2e`
+V3 · 独立复验 · 项目树 `7a9badf8bcbc`
 
 [运行说明](../../../periapsis-bench--f33702--p04/README.md) · [演示](../../../periapsis-bench--f33702--p04/evidence/periapsis.png) · [验证材料](../../../periapsis-bench--f33702--p04/evidence) · [审查](../../../periapsis-bench--f33702--p04/docs/reviews/README.md) · [迭代记录](../../../periapsis-bench--f33702--p04/docs/stages.md) · [项目元数据](../../../periapsis-bench--f33702--p04/project.json)
 
@@ -118,11 +118,11 @@ V3 · 独立复验 · 项目树 `b2015f8fa454`
 
 ## P10 · [Mileage Intervals](../../../mileage-intervals--f33702--p10/)
 
-AI 工作流应用 · 独立复验通过
+AI 工作流应用 · 已完成
 
 教师用真实汽车资料训练连续油效回归并检验预测区间的时间迁移。训练集拟合岭回归和插补，独立分割共形绝对残差校准及固定模型的跨年覆盖审计。
 
-V3 · 独立复验 · 项目树 `5d65517a4c08`
+V3 · 独立复验 · 项目树 `27d3c89d994e`
 
 [运行说明](../../../mileage-intervals--f33702--p10/README.md) · [演示](../../../mileage-intervals--f33702--p10/evidence/audit.txt) · [验证材料](../../../mileage-intervals--f33702--p10/evidence) · [审查](../../../mileage-intervals--f33702--p10/docs/reviews/README.md) · [迭代记录](../../../mileage-intervals--f33702--p10/docs/stages.md) · [项目元数据](../../../mileage-intervals--f33702--p10/project.json)
 
@@ -144,11 +144,11 @@ V3 · 独立复验 · 项目树 `8dfe9d8d1b4a`
 
 ## P12 · [Turning Mill](../../../turning-mill--f33702--p12/)
 
-完整游戏 · 独立复验通过
+完整游戏 · 已完成
 
 玩家布子、移子或转动环轨，制造三连并限制对手机动。。有限令牌驱动环上双方棋子换位；以新磨取子、保护子、封锁及重复结算。。
 
-V3 · 独立复验 · 项目树 `5163c868ed67`
+V3 · 独立复验 · 项目树 `1faf21798e04`
 
 ![Turning Mill · 桌面运行截图](../../../turning-mill--f33702--p12/evidence/desktop.png)
 
@@ -158,11 +158,11 @@ V3 · 独立复验 · 项目树 `5163c868ed67`
 
 ## P13 · [Carbon Rubbing Atlas](../../../carbon-rubbing--f33702--p13/)
 
-视觉与交互作品 · 独立复验通过
+视觉与交互作品 · 已完成
 
 在画面中跨向拓印，逐步辨认藏在纸下的原创纹理。。将浮雕高度、沿行笔方向的局部坡度、纸齿和带压力的重复笔触转为可重现的石墨沉积。。
 
-V3 · 独立复验 · 项目树 `31e07a672cf2`
+V3 · 独立复验 · 项目树 `b4aaeef20418`
 
 ![Carbon Rubbing Atlas · 桌面运行截图](../../../carbon-rubbing--f33702--p13/evidence/desktop.png)
 
@@ -172,11 +172,11 @@ V3 · 独立复验 · 项目树 `31e07a672cf2`
 
 ## P14 · [Ratio Foundry](../../../ratio-foundry--f33702--p14/)
 
-工程与科研 · 独立复验通过
+工程与科研 · 已完成
 
 制作者按库存、级数和误差选择复合齿轮减速链。按实物数量组合多级齿比，用有理数精确排序、保留误差与复杂性取舍。
 
-V3 · 独立复验 · 项目树 `53cfa423f1fc`
+V3 · 独立复验 · 项目树 `b5eb8e1421e3`
 
 [运行说明](../../../ratio-foundry--f33702--p14/README.md) · [演示](../../../ratio-foundry--f33702--p14/evidence/catalog.txt) · [验证材料](../../../ratio-foundry--f33702--p14/evidence) · [审查](../../../ratio-foundry--f33702--p14/docs/reviews/README.md) · [迭代记录](../../../ratio-foundry--f33702--p14/docs/stages.md) · [项目元数据](../../../ratio-foundry--f33702--p14/project.json)
 
@@ -184,11 +184,11 @@ V3 · 独立复验 · 项目树 `53cfa423f1fc`
 
 ## P15 · [Journal Kiln](../../../journal-kiln--f33702--p15/)
 
-基础系统 · 独立复验通过
+基础系统 · 已完成
 
 系统学习者提交原子键值批次、在截断日志后恢复并检查提交边界。长度校验与事务提交帧实现崩溃恢复、有效前缀重放、保留活键的安全压缩。
 
-V3 · 独立复验 · 项目树 `14558bd44407`
+V3 · 独立复验 · 项目树 `f815037c0c35`
 
 [运行说明](../../../journal-kiln--f33702--p15/README.md) · [演示](../../../journal-kiln--f33702--p15/evidence/demo.txt) · [验证材料](../../../journal-kiln--f33702--p15/evidence) · [审查](../../../journal-kiln--f33702--p15/docs/reviews/README.md) · [迭代记录](../../../journal-kiln--f33702--p15/docs/stages.md) · [项目元数据](../../../journal-kiln--f33702--p15/project.json)
 
@@ -196,11 +196,11 @@ V3 · 独立复验 · 项目树 `14558bd44407`
 
 ## P16 · [Vernier Paperworks](../../../vernier-paperworks--f33702--p16/)
 
-创作工具 · 独立复验通过
+创作工具 · 已完成
 
 计量教学者用纸片搭建差分游标，演示不同刻度巧合怎样决定读数。构造顺向及逆向游标比例，模拟滑动、以刻线匹配反推区间并导出可裁双尺纸模。
 
-V3 · 独立复验 · 项目树 `ef36ea36920b`
+V3 · 独立复验 · 项目树 `a41d4aea03d7`
 
 [运行说明](../../../vernier-paperworks--f33702--p16/README.md) · [演示](../../../vernier-paperworks--f33702--p16/examples/print/kit.pdf) · [审查](../../../vernier-paperworks--f33702--p16/docs/reviews/README.md) · [迭代记录](../../../vernier-paperworks--f33702--p16/docs/stages.md) · [项目元数据](../../../vernier-paperworks--f33702--p16/project.json)
 

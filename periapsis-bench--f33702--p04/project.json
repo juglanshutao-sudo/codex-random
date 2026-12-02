@@ -8,7 +8,7 @@
   "mechanism": "以精确二进制输入和 90 位十进制参考解，对照两种 Newton 初值、二分和残差提前停止。",
   "path": "periapsis-bench--f33702--p04",
   "owner": "/root/p04",
-  "status": "reviewed",
+  "status": "completed",
   "run": "python bench.py case 0x1.fffffffe00000p-1 0x1.0p-48",
   "verify": "python -m unittest -v",
   "demo": "evidence/periapsis.png",
@@ -26,8 +26,9 @@
     "research_b"
   ],
   "acceptance": {
-    "delivered": false,
+    "delivered": true,
     "demand": false,
     "research": true
-  }
+  },
+  "delivery_commit": "a225b37658368f19510e9e73b6a303394fcf8e88"
 }

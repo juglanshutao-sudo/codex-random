@@ -8,7 +8,7 @@
   "mechanism": "按实物数量组合多级齿比，用有理数精确排序、保留误差与复杂性取舍",
   "path": "ratio-foundry--f33702--p14",
   "owner": "p14",
-  "status": "reviewed",
+  "status": "completed",
   "run": "python3 ratio_foundry.py examples/catalog-3938.json",
   "verify": "python3 -B -m unittest discover -s tests -v",
   "demo": "evidence/catalog.txt",
@@ -24,8 +24,9 @@
     "research_a"
   ],
   "acceptance": {
-    "delivered": false,
+    "delivered": true,
     "demand": true,
     "research": false
-  }
+  },
+  "delivery_commit": "a225b37658368f19510e9e73b6a303394fcf8e88"
 }

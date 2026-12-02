@@ -8,7 +8,7 @@
   "mechanism": "长度校验与事务提交帧实现崩溃恢复、有效前缀重放、保留活键的安全压缩",
   "path": "journal-kiln--f33702--p15",
   "owner": "/root/p15",
-  "status": "reviewed",
+  "status": "completed",
   "run": "python3 -B demo.py",
   "verify": "python3 -B -m unittest discover -v && python3 -B campaign.py && python3 -B crash_windows.py",
   "demo": "evidence/demo.txt",
@@ -28,8 +28,9 @@
     "research_b"
   ],
   "acceptance": {
-    "delivered": false,
+    "delivered": true,
     "demand": true,
     "research": false
-  }
+  },
+  "delivery_commit": "a225b37658368f19510e9e73b6a303394fcf8e88"
 }
