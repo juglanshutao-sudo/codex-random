@@ -1,0 +1,52 @@
+test_guid_only_media_missing (test_decisions.MigrationDecisionTests.test_guid_only_media_missing) ... FAIL
+test_media_attributes_do_not_create_identity (test_decisions.MigrationDecisionTests.test_media_attributes_do_not_create_identity) ... ERROR
+test_media_facts_and_title_preserved_in_mixed_edit (test_decisions.MigrationDecisionTests.test_media_facts_and_title_preserved_in_mixed_edit) ... FAIL
+test_missing_guid_keeps_url_match_visible (test_decisions.MigrationDecisionTests.test_missing_guid_keeps_url_match_visible) ... FAIL
+test_presence_records_side_and_does_not_duplicate_alerts (test_decisions.MigrationDecisionTests.test_presence_records_side_and_does_not_duplicate_alerts) ... ERROR
+
+======================================================================
+ERROR: test_media_attributes_do_not_create_identity (test_decisions.MigrationDecisionTests.test_media_attributes_do_not_create_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-lab/calendar-patch--b7f31--p07/test_decisions.py", line 68, in test_media_attributes_do_not_create_identity
+    self.assertEqual([g['match_basis'] for g in report['groups']], ['unpaired', 'unpaired'])
+                      ~^^^^^^^^^^^^^^^
+KeyError: 'match_basis'
+
+======================================================================
+ERROR: test_presence_records_side_and_does_not_duplicate_alerts (test_decisions.MigrationDecisionTests.test_presence_records_side_and_does_not_duplicate_alerts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-lab/calendar-patch--b7f31--p07/test_decisions.py", line 61, in test_presence_records_side_and_does_not_duplicate_alerts
+    self.assertEqual(group['missing_identity'], {'new:1':['guid']})
+                     ~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'missing_identity'
+
+======================================================================
+FAIL: test_guid_only_media_missing (test_decisions.MigrationDecisionTests.test_guid_only_media_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-lab/calendar-patch--b7f31--p07/test_decisions.py", line 38, in test_guid_only_media_missing
+    self.assertEqual(code, 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_media_facts_and_title_preserved_in_mixed_edit (test_decisions.MigrationDecisionTests.test_media_facts_and_title_preserved_in_mixed_edit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-lab/calendar-patch--b7f31--p07/test_decisions.py", line 47, in test_media_facts_and_title_preserved_in_mixed_edit
+    self.assertEqual(code, 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_missing_guid_keeps_url_match_visible (test_decisions.MigrationDecisionTests.test_missing_guid_keeps_url_match_visible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-lab/calendar-patch--b7f31--p07/test_decisions.py", line 26, in test_missing_guid_keeps_url_match_visible
+    self.assertEqual(code, 1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.252s
+
+FAILED (failures=3, errors=2)
