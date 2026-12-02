@@ -1,6 +1,8 @@
 """Combinatorial audit on simple, ordered polygons using OBJ's original IDs."""
 from collections import defaultdict
 
+import winding
+
 
 def edge_key(a, b):
     return (a, b) if a < b else (b, a)
@@ -104,4 +106,5 @@ def analyze(polygons):
         'boundary_chains': boundary_chains(boundary),
         'duplicate_faces': [ids for ids in repetitions.values() if len(ids) > 1],
         'singular_vertices': singular,
+        'orientation': {'components': winding.components(polygons, edges)},
     }

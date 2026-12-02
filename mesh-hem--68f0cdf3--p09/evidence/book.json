@@ -267,5 +267,54 @@
       ]
     }
   ],
+  "orientation": {
+    "components": [
+      {
+        "faces": [
+          1
+        ],
+        "status": "consistent",
+        "flip_faces": [],
+        "boundary_edges": 2,
+        "nonmanifold_edges": [
+          [
+            1,
+            2
+          ]
+        ],
+        "conflict_cycle": null
+      },
+      {
+        "faces": [
+          2
+        ],
+        "status": "consistent",
+        "flip_faces": [],
+        "boundary_edges": 2,
+        "nonmanifold_edges": [
+          [
+            1,
+            2
+          ]
+        ],
+        "conflict_cycle": null
+      },
+      {
+        "faces": [
+          3
+        ],
+        "status": "consistent",
+        "flip_faces": [],
+        "boundary_edges": 2,
+        "nonmanifold_edges": [
+          [
+            1,
+            2
+          ]
+        ],
+        "conflict_cycle": null
+      }
+    ]
+  },
   "diagnostics": []
 }

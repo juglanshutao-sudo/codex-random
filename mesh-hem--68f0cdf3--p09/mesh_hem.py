@@ -14,6 +14,7 @@ from topology import analyze
 
 
 INDEX = re.compile(r'[+-]?[0-9]+\Z')
+DECIMAL = re.compile(r'[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[Ee][+-]?[0-9]+)?\Z')
 ARITIES = {'v': (3, 4, 6, 7, 8), 'vt': (1, 2, 3), 'vn': (3,)}
 
 
@@ -36,6 +37,15 @@ def records(text):
         yield start, end, ' '.join(parts).split(), True
 
 
+def coordinate(token):
+    if not DECIMAL.fullmatch(token):
+        raise ValueError(f'坐标数字格式无效 {token!r}')
+    value = float(token)
+    if not isfinite(value):
+        raise ValueError(f'坐标超出有限数值范围 {token!r}')
+    return value
+
+
 def vertex_index(token, pool, kind):
     if not INDEX.fullmatch(token):
         raise ValueError(f'{kind} 索引无效 {token!r}')
@@ -50,10 +60,15 @@ def face_vertices(tokens, pools):
     if len(tokens) < 3:
         raise ValueError('面至少需要三个顶点')
     ring = []
+    layout = None
     for token in tokens:
         fields = token.split('/')
         if len(fields) > 3 or not fields[-1] or not fields[0]:
             raise ValueError(f'面角格式无效 {token!r}')
+        signature = tuple(bool(field) for field in fields)
+        if layout is not None and signature != layout:
+            raise ValueError(f'同一面的角格式须一致，发现 {token!r}')
+        layout = signature
         ring.append(vertex_index(fields[0], pools['v'], 'v'))
         if len(fields) >= 2 and fields[1]:
             vertex_index(fields[1], pools['vt'], 'vt')
@@ -82,9 +97,7 @@ def parse(text):
             if kind in pools:
                 if len(args) not in ARITIES[kind]:
                     raise ValueError(f'{kind} 分量数量无效')
-                values = [float(component) for component in args]
-                if not all(isfinite(value) for value in values):
-                    raise ValueError('坐标分量须为有限数值')
+                values = [coordinate(component) for component in args]
                 pools[kind][-1] = {'xyz': values[:3], 'line': start} if kind == 'v' else True
             elif kind == 'o':
                 obj = ' '.join(args)
@@ -149,6 +162,20 @@ def show(report):
         yield f"  非流形顶点 v{v['vertex']}  {refs}"
     for group in report['duplicate_faces']:
         yield '  重复面  ' + ', '.join(map(location, group))
+    for index, component in enumerate(report['orientation']['components'], 1):
+        info = (f"  定向分量 {index}（{len(component['faces'])} 面，"
+                f"{component['boundary_edges']} 条边界，"
+                f"{len(component['nonmanifold_edges'])} 条非流形隔断）")
+        if component['status'] == 'repairable':
+            yield info + '  建议翻面 ' + ', '.join(map(location, component['flip_faces']))
+        elif component['status'] == 'conflict':
+            cycle = component['conflict_cycle']
+            route = [location(cycle['faces'][0])]
+            for (a, b), f in zip(cycle['edges'], cycle['faces'][1:]):
+                route.append(f'—v{a}/v{b}— {location(f)}')
+            yield info + '  方向矛盾环 ' + ' '.join(route)
+        else:
+            yield info + '  共享双面边方向一致'
     for d in report['diagnostics']:
         where = f"行 {d['line']}" if d['line'] else '文件'
         yield f"  {where}  {d['message']}"
