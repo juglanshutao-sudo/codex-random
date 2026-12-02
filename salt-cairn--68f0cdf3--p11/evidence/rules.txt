@@ -1,15 +1,16 @@
-✔ deterministic seed, varying schedule, same record applied repeatedly (4.525988ms)
-✔ lots expire separately at the end of their final harvest tide (1.06083ms)
-✔ overflow, exact capacity, over-delivery, die reuse and spent work (1.316969ms)
-✔ only required salt is consumed, early bonus, duplicate ship invalid (0.615691ms)
-✔ ending tide discards spare work, drain costs one action and clears only one pond (0.711763ms)
-✔ late next boat cannot fulfill the expired single even if a pond still matches (0.622411ms)
-✔ invalid seed, version, prototype-like command, bad record length and postgame rejected (1.752133ms)
-ℹ tests 7
+✔ deterministic seed, varying schedule, same record applied repeatedly (3.255235ms)
+✔ lots expire separately at the end of their final harvest tide (0.633555ms)
+✔ overflow, exact capacity, over-delivery, die reuse and spent work (0.930131ms)
+✔ only required salt is consumed, early bonus, duplicate ship invalid (0.389627ms)
+✔ ending tide discards spare work, drain costs one action and clears only one pond (0.430348ms)
+✔ late next boat cannot fulfill the expired single even if a pond still matches (0.314674ms)
+✔ invalid seed, version, prototype-like command, bad record length and postgame rejected (1.110043ms)
+✔ preview predicts exact order gained or broken, with stock retained after preview (0.518391ms)
+ℹ tests 8
 ℹ suites 0
-ℹ pass 7
+ℹ pass 8
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 17.70205
+ℹ duration_ms 13.113127

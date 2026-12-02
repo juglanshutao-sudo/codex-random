@@ -54,14 +54,15 @@ function render(){
   const focus=document.activeElement?.dataset;
   const refocus=focus?.die!==undefined?'[data-die="'+focus.die+'"]':focus?.pool!==undefined?'[data-pool="'+focus.pool+'"]':null;
   const s=state,i=R.boat(s),left=2-s.jobs,roll=sch.rolls[s.turn-1], manifest=sch.manifests[i];
-  $("#bar").innerHTML='<div class="stat"><small>潮次</small><b>'+label(s.turn)+'</b><em>/ 08</em></div><div class="progress" aria-hidden="true">'+Array.from({length:8},(_,j)=>'<i class="'+(j===s.turn-1?'now':j<s.turn?'past':'')+'"></i>').join("")+'<small>'+ (s.done?"已交班":s.turn%2?"船只靠港":"本潮末离港")+'</small></div><div class="stat right"><small>工分</small><b>'+s.score+'</b></div><div class="stat right"><small>已交</small><b>'+s.delivered.filter(Boolean).length+'</b><em>/ 8</em></div>';
+  const departure = s.done ? '已交班' : '第 '+label(i*2+2)+' 潮末离港';
+  $("#bar").innerHTML='<div class="stat"><small>潮次</small><b>'+label(s.turn)+'</b><em>/ 08</em><small class="mobile-depart">'+departure+'</small></div><div class="progress" aria-hidden="true">'+Array.from({length:8},(_,j)=>'<i class="'+(j===s.turn-1?'now':j<s.turn?'past':'')+'"></i>').join("")+'<small>'+ departure+'</small></div><div class="stat right"><small>工分</small><b>'+s.score+'</b></div><div class="stat right"><small>已交</small><b>'+s.delivered.filter(Boolean).length+'</b><em>/ 8</em></div>';
   $("#jobs").innerHTML='<div class="jobs-count"><strong>余 '+(s.done?0:left)+' 工位</strong><i class="'+(left>0&&!s.done?"":"spent")+'"></i><i class="'+(left>1&&!s.done?"":"spent")+'"></i></div>';
   $("#dice").innerHTML=roll.map((v,j)=>{
     const used=s.used.includes(j), disabled=s.done||!left||used;
     const pips=Array.from({length:9},(_,k)=>'<i class="'+(faceMap[v].includes(String(k))?"on":"")+'"></i>').join("");
     return '<button class="die '+(used?"spent":"")+'" data-die="'+j+'" aria-label="盐骰 '+(j+1)+'，'+v+' 点" aria-pressed="'+(!disabled&&!draining&&selection===j)+'" '+(disabled?'disabled':'')+'><span aria-hidden="true" class="face">'+pips+'</span><span><small>DIE '+label(j+1)+'</small><b>'+v+' 点'+(used?" · 用":"")+'</b></span></button>';
   }).join("");
-  $("#guide").textContent=s.done?"班次结束，可查看结算或重开。":!left?"本潮工位已用完。仍可装船，或结束本潮。":draining?"点一个有盐的池排空整池，占用 1 工位。":"已选 "+roll[selection]+" 点。点盐池注入，每潮可用 2 个工位。";
+  $("#guide").textContent=s.done?"班次结束，可查看结算或重开。":!left?"工位已用完。配齐后仍可点「装船」，或结束本潮。":draining?"点一个有盐的池排空整池，占用 1 工位。":"已选 "+roll[selection]+" 点，点盐池注入。配齐后点「装船」，不占工位。";
   $("#drain").disabled=s.done||!left||!s.pools.some(p=>p.length);
   $("#drain").setAttribute("aria-pressed",draining);$("#drain").textContent=draining?"取消排空":"排空盐池";
   $("#pools").innerHTML=s.pools.map((lots,p)=>{
@@ -69,7 +70,14 @@ function render(){
     const loss=lots.filter(l=>l.until===until).reduce((a,l)=>a+l.n,0);
     const full=sum+roll[selection]>R.CAP, blocked=s.done||!left||(draining?!sum:full);
     const age=until===null?"保盐 "+R.life[p]+" 潮":(until===s.turn?"本潮末":("第 "+until+" 潮末"))+" 蒸发 "+loss;
-    return '<button class="pan" data-pool="'+p+'" '+(blocked?'disabled':'')+' aria-label="'+R.names[p]+'池，库存 '+sum+'，'+age+'"><i class="rake" aria-hidden="true"></i><span class="pan-head"><strong>'+R.names[p]+'</strong><small>PAN '+label(p+1)+'</small></span><span class="level">'+label(sum)+' <small>/ 12</small></span><span class="age">'+(full&&!draining&&left&&!s.done?"此骰超量 · ":"")+age+'</span></button>';
+    const check=draining?null:R.preview(s,sch,selection,p);
+    const orderIds=ids=>ids.map(j=>String.fromCharCode(65+i)+(j+1)).join("、");
+    const changes=check?[
+      check.gains.length ? "可交 "+orderIds(check.gains) : "",
+      check.losses.length ? "失配 "+orderIds(check.losses) : ""
+    ].filter(Boolean).join(" · "):"";
+    const projection=check?(check.full?"此骰超量":"注后 "+check.volume+(changes?" · "+changes:"")):"";
+    return '<button class="pan" data-pool="'+p+'" '+(blocked?'disabled':'')+' aria-label="'+R.names[p]+'池，库存 '+sum+'，'+age+'，'+projection+'"><i class="rake" aria-hidden="true"></i><span class="pan-head"><strong>'+R.names[p]+'</strong><small>PAN '+label(p+1)+'</small></span><span class="level">'+label(sum)+' <small>/ 12</small></span><span class="age">'+age+'</span>'+(projection?'<span class="projection '+(changes?(check.losses.length?'loss':'gain'):'')+'">'+projection+'</span>':'')+'</button>';
   }).join("");
   $("#boat-tag").textContent=manifest.name+" · "+label(i*2+2)+" 潮离港";
   $("#orders").innerHTML=manifest.orders.map((o,j)=>{

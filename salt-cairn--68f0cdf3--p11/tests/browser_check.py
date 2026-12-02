@@ -40,10 +40,21 @@ def run(out):
         def save():
             return tab.evaluate("JSON.parse(localStorage.getItem('salt-cairn.shift.v1'))")
         shot("desktop")
+        tab.set_viewport_size({"width":320,"height":640})
+        assert tab.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        assert tab.locator(".mobile-depart").is_visible()
+        shot("narrow")
         tab.set_viewport_size({"width":390,"height":844})
         assert tab.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        assert tab.locator(".mobile-depart").is_visible() and "02 潮末离港" in tab.locator(".mobile-depart").inner_text()
+        assert "不占工位" in tab.locator("#guide").inner_text()
         shot("mobile");tab.screenshot(path=out/"mobile-full.png",full_page=True)
-        tab.keyboard.press("3");tab.keyboard.press("a")
+        tab.keyboard.press("3")
+        assert "注后 6 · 可交 A1" in tab.locator('[data-pool="0"]').inner_text()
+        shot("preview-eligible")
+        tab.keyboard.press("a")
+        assert "失配 A1" in tab.locator('[data-pool="0"]').inner_text()
+        shot("preview-risk")
         assert tab.locator('[data-ship="0"]').is_enabled()
         click("#drain");click('[data-pool="0"]')
         assert "释放 6 格" in tab.locator("#feedback").inner_text()
@@ -83,7 +94,7 @@ def run(out):
         assert len(save()["actions"])==len(record["actions"])-1
         click("#close")
         assert not errors, errors
-        result={"chromium":browser.version,"seed":record["seed"],"actions":len(record["actions"]),"ships":8,"score":140,"viewports":["1280x820","390x844"],"pageErrors":errors,"paths":["keyboard selection / allocation","undo","rules / escape","two-turn exact blends","reload in progress","terminal","download / parsed JSON","complete step playback","restart seed","import archive","reject invalid archive"]}
+        result={"chromium":browser.version,"seed":record["seed"],"actions":len(record["actions"]),"ships":8,"score":140,"viewports":["1280x820","390x844","320x640"],"pageErrors":errors,"paths":["keyboard selection / allocation","no-commit exact cargo preview","would-break-ready-order warning","drain / undo","rules / escape","two-turn exact blends","reload in progress","terminal","download / parsed JSON","complete step playback","restart seed","import archive","reject invalid archive"]}
         (out/"browser.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
         print(json.dumps(result,ensure_ascii=False))
         browser.close()

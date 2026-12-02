@@ -11,6 +11,7 @@
 第一次试班可用默认种子 `FIELD-06`。点 **6 点**，点 **雪盐池**，再点第一张船单的 **装船**，可得 11 工分与 2 分早班奖。第二个工位可以为拼配单留盐。
 
 - 一局共八潮、四班船。每潮投三骰，可使用两个工位。将一颗未用骰的全部点数注入一个池，占一个工位。排空整池也占一个工位。每池上限 12 格。
+- 选骰后各池显示注入后的库存。「可交 A1」表示这一步会配齐 A1；「失配 A1」提醒你它会把原本可装船的库存加过头。
 - 每批雪盐保留两潮，胭盐三潮，青盐四潮，包含入池的这一潮。不同批次独立蒸发。池内显示最早的到期潮与该潮损失量。
 - 每船有两单。船单所列盐种必须各自整池精确匹配，装船会消耗这些池的全部盐。其余池保留，装船不耗工位。靠港第一潮交单额外得 2 分。
 - 可提前结束本潮。每个偶数潮结束时船只离港，未交单作废。八潮结束统计总分、交单、蒸发和排空量。
@@ -46,7 +47,7 @@
 
 | 复核 | 证据 |
 | --- | --- |
-| 真实运行与可见布局 | [桌面](evidence/desktop.png) · [小屏](evidence/mobile.png) · [小屏全页](evidence/mobile-full.png) |
+| 真实运行与可见布局 | [桌面](evidence/desktop.png) · [小屏](evidence/mobile.png) · [320 像素窄屏](evidence/narrow.png) · [小屏全页](evidence/mobile-full.png) · [选骰预演](evidence/preview-eligible.png) |
 | 一班完成、回放到末步及同种重开 | [交班](evidence/terminal.png) · [第 32 步](evidence/replay-end.png) · [重开](evidence/restart.png) |
 | 可直接导入的真实导出文件 | [FIELD-06 八单 140 分](evidence/sample-shift.json) |
 | 阶段与测试记录 | [阶段记录](STAGES.md) · [规则检验](evidence/rules.txt) · [浏览器记录](evidence/browser.json) |

@@ -74,6 +74,19 @@
     } else throw Error("该动作在当前状态不可执行");
     return s;
   }
+  function preview(s, sch, die, pool) {
+    if (s.done || s.jobs >= 2 || !integer(die,3) || !integer(pool,3) || s.used.includes(die)) return null;
+    const volume = total(s.pools[pool]) + sch.rolls[s.turn-1][die];
+    if (volume > CAP) return {volume, full:true, gains:[], losses:[]};
+    const next = apply(s,sch,["place",die,pool]);
+    const gains=[], losses=[];
+    for (const id of [0,1]) {
+      const before=canShip(s,sch,id), after=canShip(next,sch,id);
+      if (after && !before) gains.push(id);
+      if (before && !after) losses.push(id);
+    }
+    return {volume,full:false,gains,losses};
+  }
   function replay(record) {
     if (!record || record.format !== "salt-cairn/1" || !Array.isArray(record.actions) || record.actions.length > 32) throw Error("无法识别班次记录");
     const sch = schedule(record.seed);
@@ -81,5 +94,5 @@
     for (const a of record.actions) state = apply(state, sch, a);
     return state;
   }
-  return {names,life,ships,CAP,total,boat,schedule,initial,canShip,apply,replay};
+  return {names,life,ships,CAP,total,boat,schedule,initial,canShip,apply,preview,replay};
 });
