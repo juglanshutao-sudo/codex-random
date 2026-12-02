@@ -72,3 +72,7 @@ python3 -B tile.py verify examples/medallion.tile examples/counterfeit.tile evid
 - McKay 与 Piperno 的 nauty/Traces 项目介绍用规范标记比较等价类，说明可对线性表示择极值。这里选择按行 ASCII 字典序最小的砖样，利用已知且很小的群穷举；一般图同构所用的分割细化未移植。[Nauty Traces Introduction](https://pallini.di.uniroma1.it/Introduction.html)
 
 上述资料于 2026-12-01 查阅。程序、样例与测试为本项目原创，只使用 Python 标准库，遵循 Python 的 PSF 许可运行。资料链接用于解释方法，未复制第三方代码与图像。
+
+### 分类整个颜色空间
+
+V2 将文件和 Python 接口的行表示统一校验；输出的 canonical 数组可以直接作为 analyze、compare、verify 的输入。V3 的 `python tile.py count 3 3 2` 计算给定宽、高、固定颜色数的全部等价类。它逐个分解不同格点置换的循环，保留循环数直方图，并用 Burnside 引理对固定着色数取平均。颜色允许缺席，颜色名保持区分。3×3 双色格有 512 幅原图、26 个等价类。七项测试通过，四种格形及色数与全部着色逐张归类对照。[计数证书](evidence/count-3x3.json) · [独立审查](reviews/)

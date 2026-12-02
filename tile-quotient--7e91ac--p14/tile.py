@@ -26,6 +26,12 @@ def read_tile(path):
     lines = path.read_text(encoding="utf-8").split("\n")
     if lines and lines[-1] == "":
         lines.pop()
+    return normalize(lines, str(path))
+
+
+def normalize(lines, path="tile"):
+    if not isinstance(lines, (list, tuple)) or not all(isinstance(r, str) for r in lines):
+        raise ValueError(f"{path}: expected a list or tuple of text rows")
     if not lines or not lines[0]:
         raise ValueError(f"{path}: tile needs at least one cell")
     w, h = len(lines[0]), len(lines)
@@ -71,6 +77,7 @@ def images(tile):
 
 
 def apply(tile, motion):
+    tile = normalize(tile)
     w, h = len(tile[0]), len(tile)
     if not isinstance(motion.op, str) or motion.op not in orientations(w, h)[0]:
         raise ValueError("orientation is unavailable for this shape")
@@ -84,6 +91,7 @@ def apply(tile, motion):
 
 
 def analyze(tile):
+    tile = normalize(tile)
     w, h = len(tile[0]), len(tile)
     legal, independent = orientations(w, h)
     stabilizer = []
@@ -101,6 +109,7 @@ def analyze(tile):
 
 
 def compare(left, right):
+    left, right = normalize(left), normalize(right)
     shape_a, shape_b = [len(left[0]), len(left)], [len(right[0]), len(right)]
     if shape_a != shape_b:
         return {"equivalent": False, "reason": "shape", "left_shape": shape_a, "right_shape": shape_b}
@@ -128,6 +137,7 @@ def unique_keys(pairs):
 
 
 def verify(left, right, report):
+    left, right = normalize(left), normalize(right)
     if not isinstance(report, dict) or type(report.get("equivalent")) is not bool:
         raise ValueError("expected a comparison report with Boolean equivalent")
     if not report["equivalent"]:
@@ -139,6 +149,38 @@ def verify(left, right, report):
     if not isinstance(witness, dict) or set(witness) != {"op", "dx", "dy"}:
         raise ValueError("expected witness with op, dx and dy")
     return apply(left, Motion(**witness)) == right
+
+
+def count_classes(width, height, colors):
+    """Burnside cycle histogram over distinct cell permutations."""
+    if any(type(i) is not int for i in (width, height, colors)):
+        raise ValueError("dimensions and palette size must be integers")
+    if not (1 <= width <= 64 and 1 <= height <= 64 and width*height <= 1600 and 1 <= colors <= 94):
+        raise ValueError("use positive dimensions within the tile limits and 1–94 colors")
+    size = width * height
+    hist = {}
+    for op in orientations(width, height)[1]:
+        a, b, c, d = MATRICES[op]
+        for dx in range(width):
+            for dy in range(height):
+                seen = bytearray(size)
+                cycles = 0
+                for start in range(size):
+                    if seen[start]:
+                        continue
+                    cycles += 1
+                    i = start
+                    while not seen[i]:
+                        seen[i] = 1
+                        y, x = divmod(i, width)
+                        i = ((c*x + d*y + dy) % height)*width + (a*x + b*y + dx) % width
+                hist[cycles] = hist.get(cycles, 0) + 1
+    group_order = sum(hist.values())
+    quotient, remainder = divmod(sum(count * colors**cycles for cycles, count in hist.items()), group_order)
+    if remainder:
+        raise ArithmeticError("Burnside sum was not divisible by group order")
+    return dict(width=width, height=height, colors=colors, group_order=group_order,
+                cycle_histogram=dict(sorted(hist.items())), classes=quotient)
 
 
 def main():
@@ -158,8 +200,14 @@ def main():
             p.add_argument("op", choices=MATRICES)
             p.add_argument("dx", type=int)
             p.add_argument("dy", type=int)
+    count = commands.add_parser("count", help="count all tile classes for a fixed palette")
+    for key in ("width", "height", "colors"):
+        count.add_argument(key, type=int)
     args = parser.parse_args()
     try:
+        if args.command == "count":
+            print(json.dumps(count_classes(args.width, args.height, args.colors), indent=2))
+            return 0
         left = read_tile(args.tile)
         if args.command == "apply":
             print("\n".join(apply(left, Motion(args.op, args.dx, args.dy))))
