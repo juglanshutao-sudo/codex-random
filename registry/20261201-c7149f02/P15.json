@@ -18,10 +18,10 @@
   ],
   "project_path": "hex-courier--c714--p15",
   "work_branch": "lab/batch-20261201-c7149f02",
-  "status": "core_validated",
-  "last_material_progress_at": "2026-12-02T02:14:08.821904+00:00",
+  "status": "delivered",
+  "last_material_progress_at": "2026-12-02T02:25:46.554131+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "P15 rules and solver core tested in first campaign build; P16 codec and rollback frozen on batch branch. Independent verification required before closure.",
+  "blocker_or_next_action": "已合入并回读 main 6c359ba85178e798ff329c3f2c63b303a99493fb，批次源码 a405eddb2d2ca33bf9a02e32827e9e97c40bccf5。确认每项源码与被审版本逐文件一致，22 条测试命令通过。远端报告与回执在 _lab/batches/20261201-c7149f02/。",
   "title": "六角邮差",
   "category": "B",
   "risks_and_verification": "相位可达性与关卡难度；求解器核验并尝试非法行动"
