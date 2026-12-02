@@ -1,0 +1,286 @@
+{
+  "schema": "station-thread/facility-cuts/1",
+  "station": "place-aqucl",
+  "source_sha256": {
+    "levels.txt": "6d17e55027195dd53bad7bc96c796c137dfa1ff1fb25537edd3ef11d3406966f",
+    "pathways.txt": "2996bc28794d5ffa36e18871b20f8f2e7ca5d871924fa4743b94c5b2d705eb6a",
+    "stops.txt": "9ac49fe9960fc96a1a0b7fd88617249b23ba2c5d55a1c15247cc1603a9549b41"
+  },
+  "policy": {
+    "min_width_m": 0.8,
+    "max_slope": 0.083,
+    "allow_moving": false
+  },
+  "max_size": 2,
+  "scenarios": 78,
+  "facility_pathways": {
+    "394": [
+      "aqucl-008"
+    ],
+    "395": [
+      "aqucl-009"
+    ],
+    "396": [
+      "aqucl-010"
+    ],
+    "397": [
+      "aqucl-011"
+    ],
+    "405": [
+      "aqucl-006"
+    ],
+    "406": [
+      "aqucl-007"
+    ],
+    "913": [
+      "aqucl-014",
+      "aqucl-015"
+    ],
+    "914": [
+      "aqucl-016",
+      "aqucl-017"
+    ],
+    "915": [
+      "aqucl-018",
+      "aqucl-019"
+    ],
+    "923": [
+      "aqucl-002",
+      "aqucl-004"
+    ],
+    "924": [
+      "aqucl-003",
+      "aqucl-005"
+    ],
+    "925": [
+      "aqucl-000",
+      "aqucl-001"
+    ]
+  },
+  "pairs": [
+    {
+      "start": "door-aqucl-atlantic",
+      "end": "70043",
+      "baseline": "no_route",
+      "minimal_cuts": []
+    },
+    {
+      "start": "door-aqucl-atlantic",
+      "end": "70044",
+      "baseline": "no_route",
+      "minimal_cuts": []
+    },
+    {
+      "start": "door-aqucl-atlanticelev",
+      "end": "70043",
+      "baseline": "conditional",
+      "minimal_cuts": [
+        [
+          "925"
+        ],
+        [
+          "913",
+          "923"
+        ],
+        [
+          "914",
+          "923"
+        ],
+        [
+          "923",
+          "924"
+        ]
+      ]
+    },
+    {
+      "start": "door-aqucl-atlanticelev",
+      "end": "70044",
+      "baseline": "conditional",
+      "minimal_cuts": [
+        [
+          "925"
+        ],
+        [
+          "913",
+          "924"
+        ],
+        [
+          "914",
+          "924"
+        ],
+        [
+          "923",
+          "924"
+        ]
+      ]
+    },
+    {
+      "start": "door-aqucl-mcknorth",
+      "end": "70043",
+      "baseline": "no_route",
+      "minimal_cuts": []
+    },
+    {
+      "start": "door-aqucl-mcknorth",
+      "end": "70044",
+      "baseline": "no_route",
+      "minimal_cuts": []
+    },
+    {
+      "start": "door-aqucl-mcksouth",
+      "end": "70043",
+      "baseline": "conditional",
+      "minimal_cuts": [
+        [
+          "915"
+        ],
+        [
+          "913",
+          "914"
+        ],
+        [
+          "914",
+          "923"
+        ],
+        [
+          "914",
+          "924"
+        ]
+      ]
+    },
+    {
+      "start": "door-aqucl-mcksouth",
+      "end": "70044",
+      "baseline": "conditional",
+      "minimal_cuts": [
+        [
+          "915"
+        ],
+        [
+          "913",
+          "914"
+        ],
+        [
+          "913",
+          "923"
+        ],
+        [
+          "913",
+          "924"
+        ]
+      ]
+    },
+    {
+      "start": "70043",
+      "end": "door-aqucl-atlantic",
+      "baseline": "no_route",
+      "minimal_cuts": []
+    },
+    {
+      "start": "70044",
+      "end": "door-aqucl-atlantic",
+      "baseline": "no_route",
+      "minimal_cuts": []
+    },
+    {
+      "start": "70043",
+      "end": "door-aqucl-atlanticelev",
+      "baseline": "conditional",
+      "minimal_cuts": [
+        [
+          "925"
+        ],
+        [
+          "913",
+          "923"
+        ],
+        [
+          "914",
+          "923"
+        ],
+        [
+          "923",
+          "924"
+        ]
+      ]
+    },
+    {
+      "start": "70044",
+      "end": "door-aqucl-atlanticelev",
+      "baseline": "conditional",
+      "minimal_cuts": [
+        [
+          "925"
+        ],
+        [
+          "913",
+          "924"
+        ],
+        [
+          "914",
+          "924"
+        ],
+        [
+          "923",
+          "924"
+        ]
+      ]
+    },
+    {
+      "start": "70043",
+      "end": "door-aqucl-mcknorth",
+      "baseline": "no_route",
+      "minimal_cuts": []
+    },
+    {
+      "start": "70044",
+      "end": "door-aqucl-mcknorth",
+      "baseline": "no_route",
+      "minimal_cuts": []
+    },
+    {
+      "start": "70043",
+      "end": "door-aqucl-mcksouth",
+      "baseline": "conditional",
+      "minimal_cuts": [
+        [
+          "915"
+        ],
+        [
+          "913",
+          "914"
+        ],
+        [
+          "914",
+          "923"
+        ],
+        [
+          "914",
+          "924"
+        ]
+      ]
+    },
+    {
+      "start": "70044",
+      "end": "door-aqucl-mcksouth",
+      "baseline": "conditional",
+      "minimal_cuts": [
+        [
+          "915"
+        ],
+        [
+          "913",
+          "914"
+        ],
+        [
+          "913",
+          "923"
+        ],
+        [
+          "913",
+          "924"
+        ]
+      ]
+    }
+  ]
+}

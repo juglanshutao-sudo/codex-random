@@ -11,7 +11,7 @@
   "inputs_outputs": "GTFS stops, pathways and levels → per-entrance reachability, annotated paths and disruption report.",
   "project_path": "station-thread--4e0021--p06",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V3",
   "keywords": [
     "GTFS pathways",
     "elevator outage",
@@ -29,7 +29,8 @@
     "evidence/aquarium-matrix.txt",
     "evidence/aquarium-route.txt",
     "evidence/junction.json",
-    "evidence/rejected.txt"
+    "evidence/rejected.txt",
+    "evidence/aquarium-cuts.json"
   ],
-  "review": []
+  "review": "reviews/independent.md"
 }

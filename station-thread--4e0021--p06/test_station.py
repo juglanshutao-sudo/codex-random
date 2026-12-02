@@ -10,7 +10,7 @@ import tempfile
 import unittest
 import zipfile
 
-from station import load, audit
+from station import load, audit, facility_cuts
 
 ROOT = Path(__file__).parent
 J = ROOT / "data/junction"
@@ -44,6 +44,33 @@ class StationTest(unittest.TestCase):
         self.tmp = Path(temp.name)
         self.feed = self.tmp / "feed"
         shutil.copytree(J, self.feed)
+
+    def test_stop_access_values_and_placement(self):
+        stops = self.feed / "stops.txt"
+        self.assertIsNone(load(self.feed, "J")[0]["nodes"]["A"]["street_access"])
+        update(stops, lambda r: r["stop_id"] == "A", {"stop_access": "0"})
+        self.assertIs(load(self.feed, "J")[0]["nodes"]["A"]["street_access"], False)
+        for identifier, value in [("J", "0"), ("E", "0"), ("H", "1"), ("B1", "0"), ("A", "9")]:
+            with self.subTest(identifier=identifier):
+                update(stops, lambda r: r["stop_id"] == identifier, {"stop_access": value})
+                with self.assertRaisesRegex(ValueError, identifier + ": invalid stop_access"):
+                    load(self.feed, "J")
+                update(stops, lambda r: r["stop_id"] == identifier, {"stop_access": ""})
+        with stops.open("a") as f:
+            f.write("Z,Outside,0,,1,,0\n")
+        with self.assertRaisesRegex(ValueError, "Z: invalid stop_access"):
+            load(self.feed, "J")
+
+    def test_minimal_combinations_and_baselines(self):
+        inv, adj = load(J, "J")
+        for depth, expected in [(1, []), (2, [["L1", "L2"]]), (3, [["L1", "L2"]])]:
+            report = facility_cuts(inv, adj, POLICY, depth)
+            rows = {(r["start"], r["end"]): r for r in report["pairs"]}
+            self.assertEqual(rows["E", "A"]["minimal_cuts"], expected)
+            self.assertEqual(rows["E", "B1"]["minimal_cuts"], [["L3"]])
+            self.assertEqual(rows["E", "T"]["baseline"], "no_route")
+            self.assertEqual(rows["E", "T"]["minimal_cuts"], [])
+        self.assertEqual(report["scenarios"], 7)
 
     def test_gates_parallel_and_nested_area(self):
         report = run(facilities=["L1"])

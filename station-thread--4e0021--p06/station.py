@@ -6,6 +6,7 @@ import csv
 import hashlib
 import heapq
 import io
+from itertools import combinations
 import json
 import math
 from pathlib import Path
@@ -78,6 +79,11 @@ def load(source, station):
     if "stops.txt" not in files:
         raise ValueError("stops.txt missing from feed root")
     stops = records(files, "stops.txt", "stop_id", ["parent_station", "location_type"])
+    for identifier, stop in stops.items():
+        access = stop.get("stop_access") or ""
+        if access and (access not in ("0", "1") or
+                       stop["location_type"] not in ("", "0") or not stop["parent_station"]):
+            raise ValueError(f"{identifier}: invalid stop_access {access!r} for this stop")
     paths = records(
         files,
         "pathways.txt",
@@ -145,7 +151,7 @@ def load(source, station):
             level=level,
             wheelchair=value,
             wheelchair_source=inherited,
-            street_access=s.get("stop_access") == "1",
+            street_access={"0": False, "1": True}.get(s.get("stop_access")),
         )
     area_parents = {nodes[i]["parent"] for i in areas}
     targets = sorted(platforms - area_parents | areas)
@@ -402,6 +408,41 @@ def audit(inv, adj, paths, facilities, policy, pair=None):
     )
 
 
+def facility_cuts(inv, adj, policy, depth, pair=None):
+    """Enumerate inclusion-minimal named facility failures removing a step-free witness."""
+    groups = defaultdict(set)
+    for key, edge in inv["edges"].items():
+        if edge["facility"]:
+            groups[edge["facility"]].add(key)
+    ids = sorted(groups)
+    count = sum(math.comb(len(ids), size) for size in range(1, min(len(ids), depth) + 1))
+    if count > 5000:
+        raise ValueError(f"{count} scenarios exceed the 5000-scenario limit; reduce depth")
+    pairs = [(e, t) for e in inv["entrances"] for t in inv["targets"]]
+    pairs += [(b, a) for a, b in pairs]
+    if pair:
+        if pair not in pairs:
+            raise ValueError("pair must connect an entrance and a platform or boarding area")
+        pairs = [pair]
+    sources = sorted({a for a, b in pairs})
+    base = {a: search(inv, adj, a, set(), True, policy) for a in sources}
+    rows = {(a, b): dict(start=a, end=b, baseline=outcome(inv, a, b, base[a])["status"],
+                         minimal_cuts=[]) for a, b in pairs}
+    for size in range(1, min(len(ids), depth) + 1):
+        for group in combinations(ids, size):
+            closed = set.union(*(groups[f] for f in group))
+            reachable = {a: search(inv, adj, a, closed, True, policy)[0] for a in sources}
+            for (a, b), row in rows.items():
+                if b not in base[a][0] or b in reachable[a]:
+                    continue
+                if not any(set(prior).issubset(group) for prior in row["minimal_cuts"]):
+                    row["minimal_cuts"].append(list(group))
+    return dict(schema="station-thread/facility-cuts/1", station=inv["station"],
+                source_sha256=inv["source_sha256"], policy=policy, max_size=depth,
+                scenarios=count, facility_pathways={f: sorted(groups[f]) for f in ids},
+                pairs=list(rows.values()))
+
+
 def format_report(result, detail):
     inv = result["inventory"]
     nodes = inv["nodes"]
@@ -478,6 +519,8 @@ def main():
     parser.add_argument(
         "--json", action="store_true", help="emit full replayable matrix to stdout"
     )
+    parser.add_argument("--facility-cuts", type=int, choices=(1, 2, 3),
+                        help="find minimal sets of named facility outages up to this size")
     args = parser.parse_args()
     try:
         if not (
@@ -491,7 +534,7 @@ def main():
             )
         inv, adj = load(args.feed, args.station)
         if args.inventory:
-            if args.pair or args.close or args.close_facility:
+            if args.pair or args.close or args.close_facility or args.facility_cuts:
                 raise ValueError(
                     "inventory is separate from a pair or outage comparison"
                 )
@@ -514,6 +557,19 @@ def main():
             max_slope=args.max_slope,
             allow_moving=args.allow_moving,
         )
+        if args.facility_cuts:
+            if args.close or args.close_facility:
+                raise ValueError("facility cut enumeration starts from all facilities open")
+            result = facility_cuts(inv, adj, policy, args.facility_cuts,
+                                   tuple(args.pair) if args.pair else None)
+            if args.json:
+                print(json.dumps(result, indent=2, ensure_ascii=False))
+            else:
+                print(f'{result["scenarios"]} facility combinations, up to {args.facility_cuts} failures')
+                for row in result["pairs"]:
+                    cuts = ", ".join(" + ".join(c) for c in row["minimal_cuts"])
+                    print(f'{row["start"]} → {row["end"]}: {row["baseline"]}; {cuts or "no observed cut"}')
+            return
         result = audit(
             inv,
             adj,

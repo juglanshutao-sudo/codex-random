@@ -20,7 +20,7 @@
         "level": "B",
         "wheelchair": "1",
         "wheelchair_source": "A",
-        "street_access": false
+        "street_access": null
       },
       "B": {
         "name": "Island B",
@@ -29,7 +29,7 @@
         "level": "B",
         "wheelchair": "1",
         "wheelchair_source": "B",
-        "street_access": false
+        "street_access": null
       },
       "B1": {
         "name": "North boarding area",
@@ -38,7 +38,7 @@
         "level": "B",
         "wheelchair": "1",
         "wheelchair_source": "B",
-        "street_access": false
+        "street_access": null
       },
       "E": {
         "name": "Market entrance",
@@ -47,7 +47,7 @@
         "level": "S",
         "wheelchair": "1",
         "wheelchair_source": "E",
-        "street_access": false
+        "street_access": null
       },
       "H": {
         "name": "Paid hall",
@@ -56,7 +56,7 @@
         "level": "S",
         "wheelchair": "0",
         "wheelchair_source": "H",
-        "street_access": false
+        "street_access": null
       },
       "T": {
         "name": "Steps platform",
@@ -65,7 +65,7 @@
         "level": "B",
         "wheelchair": "1",
         "wheelchair_source": "T",
-        "street_access": false
+        "street_access": null
       },
       "X": {
         "name": "River exit",
@@ -74,7 +74,7 @@
         "level": "S",
         "wheelchair": "1",
         "wheelchair_source": "X",
-        "street_access": false
+        "street_access": null
       }
     },
     "edges": {
@@ -201,7 +201,10 @@
     "A-lift",
     "B-lift"
   ],
-  "closed_facilities": [],
+  "closed_facilities": [
+    "L1",
+    "L2"
+  ],
   "changes": {
     "unrestricted": {
       "lost": [],
