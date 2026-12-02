@@ -1,0 +1,24 @@
+mkdir -p .build
+mkdir -p .build
+g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic src/main.cpp src/interval_wire.cpp -o .build/interval-wire
+g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic tests/cancel.cpp src/interval_wire.cpp -o .build/cancel-test
+python3 tests/v0_cover.py
+PASS interval pairs=6292 leaf checks=59488 maximum timeline=11
+python3 tests/test_history.py .build/interval-wire
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.273s
+
+OK
+python3 tests/test_proof.py .build/interval-wire
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 2.847s
+
+OK
+.build/cancel-test
+PASS cancellation at four checkpoints; deterministic rerun
+.build/interval-wire examples/relay.wire | diff -u examples/relay.jsonl -
+python3 wireproof.py issue examples/relay.wire examples/relay.jsonl | diff -u examples/relay.proof.jsonl -
+python3 wireproof.py verify examples/relay.wire examples/relay.proof.jsonl
+{"status": "verified", "events": 15, "queries": 7, "history_sha256": "873db78932a53c9b30ac6cb0e9f7762fe3a02a95a1c485f7f5b22d9f42b9a31e", "graph_work": 7}

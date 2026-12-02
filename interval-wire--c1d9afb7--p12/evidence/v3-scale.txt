@@ -1,0 +1,4 @@
+.build/interval-wire .build/scale.wire | 0.084s | 6135729 output bytes
+python3 wireproof.py issue .build/scale.wire .build/scale.jsonl | 1.039s | 6135762 output bytes
+python3 wireproof.py verify .build/scale.wire .build/scale.proof.jsonl | 0.627s | 166 output bytes
+{"status": "verified", "events": 100000, "queries": 60000, "history_sha256": "0a0362f216bf1c1b29032b199ae75b679da862f2810c9e34e1b9203433fd20ed", "graph_work": 60000}

@@ -6,7 +6,10 @@
 
 int main(int argc, char** argv) {
     if (argc == 2 && std::string(argv[1]) == "--help") {
-        std::cout << "Usage: interval-wire [FILE|-]\nRead vertices N, then add ID U V / del ID / ask U V / path U V.\n";
+        std::cout << "Usage: interval-wire [FILE|-]\nRead vertices N, then add ID U V / del ID / ask U V / path U V.\n"
+                  << "The first # starts a comment, even when adjacent to a token.\n"
+                  << "Paths belong to the evaluated history; appending events can select a different valid path.\n"
+                  << "Use wireproof.py issue or verify to audit certificates.\n";
         return 0;
     }
     if (argc > 2) { std::cerr << "usage: interval-wire [FILE|-]\n"; return 2; }

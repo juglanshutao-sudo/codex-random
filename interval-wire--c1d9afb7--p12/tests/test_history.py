@@ -171,6 +171,12 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(file_result.stdout, stream_result.stdout)
         self.assertEqual(stream_result.stdout, (ROOT / 'examples' / 'relay.jsonl').read_bytes())
 
+    def test_comment_adjacent_to_operand(self):
+        result = invoke(b'vertices 2\nask 0 1#extra words')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        first = json.loads(result.stdout.splitlines()[0])
+        self.assertEqual((first['t'], first['query'], first['v']), (0, 'ask', 1))
+
     def test_empty_and_crlf(self):
         self.check_history(0, [])
         result = invoke(b'# setup\r\nvertices 1 # one\r\npath 0 0')
