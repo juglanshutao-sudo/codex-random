@@ -84,6 +84,9 @@ def fit(rows, low, high, excluded):
         axis = -axis
     horizontal = np.hypot(*axis[:2])
     dec = float(np.degrees(np.arctan2(axis[1],axis[0])) % 360) if horizontal > 1e-12 else None
+    # An infinitesimal negative angle can round to exactly 360 after wrapping.
+    if dec == 360.0:
+        dec = 0.0
     dang = degrees_between(axis,center) if np.linalg.norm(center) > 1e-12*spread else None
     along = residual @ axis
     ends = (center + np.outer([min(along), max(along)],axis)) * scale
@@ -163,7 +166,16 @@ def draw(report, path):
     ax.legend(fontsize=8,loc="best")
     for side in ("right","top"):
         ax.spines[side].set_visible(False)
-    ax.margins(0.12)
+    # Use a common span even when both projections fall on the same axis.
+    # Independent autoscaling can collapse an equal-aspect axes to zero pixels.
+    plotted = np.vstack((points, ends, np.zeros(3)))
+    north = plotted[:, 0]
+    west_up = -plotted[:, 1:]
+    half_span = 0.62 * max(np.ptp(north), np.ptp(west_up))
+    x_center = (north.min() + north.max()) / 2
+    y_center = (west_up.min() + west_up.max()) / 2
+    ax.set_xlim(x_center - half_span, x_center + half_span)
+    ax.set_ylim(y_center - half_span, y_center + half_span)
     f.savefig(path, metadata={"Date":None})
     plt.close(f)
 
