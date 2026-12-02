@@ -14,9 +14,8 @@ ENDPOINTS = ("lower", "upper")
 @dataclass(frozen=True)
 class PartMoments:
     counts: np.ndarray
-    sums: np.ndarray
-    squares: np.ndarray
-    origin: float
+    means: np.ndarray
+    within_ss: np.ndarray
 
     @classmethod
     def from_pairs(cls, parts, a, b):
@@ -29,37 +28,45 @@ class PartMoments:
             raise ValueError("paired differences must be finite")
         if any(not str(part).strip() for part in parts):
             raise ValueError("part IDs must be nonempty")
-        _, index = np.unique(parts, return_inverse=True)
+        _, first, index = np.unique(parts, return_index=True, return_inverse=True)
         counts = np.bincount(index)
         if len(counts) < 2:
             raise ValueError("at least two independent parts are required")
-        origin = float(delta[0])
-        centered = delta - origin
-        return cls(counts, np.bincount(index, centered),
-                   np.bincount(index, centered**2), origin)
+        anchors = delta[first]
+        local = delta - anchors[index]
+        shifts = np.bincount(index, weights=local) / counts
+        residual = local - shifts[index]
+        within_ss = np.bincount(index, weights=residual**2)
+        return cls(counts, anchors + shifts, within_ss)
 
 
-def endpoints(mean, variance, origin):
-    spread = Z * np.sqrt(np.maximum(variance, 0))
-    return np.stack((origin + mean - spread, origin + mean + spread), axis=-1)
+def endpoints(mean, variance):
+    spread = Z * np.sqrt(variance)
+    return np.stack((mean - spread, mean + spread), axis=-1)
 
 
 def estimates(parts, picks):
-    """Evaluate both point estimators for every chosen cluster sample."""
+    """Merge within-part and between-part sums of squares in each resample."""
+    counts = parts.counts[picks]
+    means = parts.means[picks]
+    within_ss = parts.within_ss[picks]
+    n = counts.sum(axis=-1)
     g = picks.shape[-1]
-    n = parts.counts[picks].sum(axis=-1)
-    sums = parts.sums[picks].sum(axis=-1)
-    squares = parts.squares[picks].sum(axis=-1)
-    pooled_mean = sums / n
-    pooled_var = (squares - sums * pooled_mean) / (n - 1)
-    row_ends = endpoints(pooled_mean, pooled_var, parts.origin)
+    # Every resample gets its own origin, including draws that omit an outlier.
+    origin = means[..., :1]
+    shifted = means - origin
+    row_shift = (shifted * counts).sum(axis=-1, keepdims=True) / n[..., None]
+    between_ss = (counts * (shifted - row_shift)**2).sum(axis=-1)
+    row_variance = (within_ss.sum(axis=-1) + between_ss) / (n - 1)
+    row_ends = endpoints((origin + row_shift)[..., 0], row_variance)
 
-    means = (parts.sums / parts.counts)[picks]
-    mean = means.mean(axis=-1)
-    raw_second = (parts.squares / parts.counts)[picks].mean(axis=-1)
-    variance = raw_second - mean**2 + means.var(axis=-1, ddof=1) / g
-    part_ends = endpoints(mean, variance, parts.origin)
-    return row_ends, part_ends, pooled_var
+    part_shift = shifted.mean(axis=-1, keepdims=True)
+    between_var = ((shifted - part_shift)**2).sum(axis=-1) / (g - 1)
+    part_variance = (within_ss / counts).mean(axis=-1) + between_var
+    part_ends = endpoints((origin + part_shift)[..., 0], part_variance)
+    if not np.isfinite(row_ends).all() or not np.isfinite(part_ends).all():
+        raise ValueError("numeric range exceeded; rescale both instruments to a larger unit")
+    return row_ends, part_ends, row_variance
 
 
 @lru_cache(maxsize=2048)

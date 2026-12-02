@@ -44,6 +44,26 @@ class CheckMethods(unittest.TestCase):
         self.assertLess(np.diff([second["iid_rows"][1][0], second["iid_rows"][2][0]])[0],
                         np.diff([first["iid_rows"][1][0], first["iid_rows"][2][0]])[0] / 2)
 
+    def test_outlier_resampling_matches_independent_expansion_and_cli(self):
+        import subprocess
+        sample_path = Path(__file__).parent / "evidence/regression/outlier.csv"
+        p = load_sample(sample_path)
+        values = np.array([1e8, 0, .25, .5])
+        picks = np.random.default_rng(1).integers(4, size=(10000, 4))
+        expanded = values[picks]
+        expected = np.stack((expanded.mean(1) - Z * expanded.std(1, ddof=1),
+                             expanded.mean(1) + Z * expanded.std(1, ddof=1)), axis=1)
+        row, part, _ = estimates(p, picks)
+        np.testing.assert_allclose(row, expected, atol=1e-12, rtol=1e-14)
+        np.testing.assert_allclose(part, expected, atol=1e-12, rtol=1e-14)
+        result = subprocess.run([sys.executable, "-B", str(Path(__file__).with_name("study.py")),
+                                 "analyze", str(sample_path), "--seed", "1", "--draws", "10000"],
+                                check=True, capture_output=True, text=True)
+        ci = np.quantile(expected, [.025, .975], axis=0)
+        for k, line in enumerate(result.stdout.splitlines()[2:]):
+            e = k % 2
+            self.assertIn(f"[{ci[0,e]:.6f}, {ci[1,e]:.6f}]", line)
+
     def test_input_and_zero_spread(self):
         with self.assertRaises(ValueError):
             PartMoments.from_pairs(["a","a"], [1,2], [0,0])
