@@ -2,7 +2,7 @@
 
 已通过独立验收 **16/16**，其中探索研究 **4 项**（目标 4 项），有直接需求依据的项目 **5 项**（目标 4 项）。项目按共同登记号 722–737 排列。
 
-[共同登记](https://github.com/juglanshutao-sudo/codex-random/tree/lab/coordination/registry/20261202-a83f6b) · [立项及历史避重](research/decisions.md) · [环境与依赖](environment.md) · [仓库分类索引](../../catalog/README.md)
+[共同登记](https://github.com/juglanshutao-sudo/codex-random/tree/lab/coordination/registry/20261202-a83f6b) · [立项及历史避重](research/decisions.md) · [环境与依赖](environment.md) · [仓库分类索引](https://github.com/juglanshutao-sudo/codex-random/blob/main/_lab/catalog/README.md)
 
 想先体验一项游戏，可从 **P09 Cord Exchange** 的最后一班开始，对照两种接线顺序。想先看一个研究反例，可看 **P04 Spoke Fork** 的 800 N 算例。需要实用软件时，可用 **P08 Grade Parcel** 配套示例做一次交接，再修改其中一个镜头重新验收。
 
