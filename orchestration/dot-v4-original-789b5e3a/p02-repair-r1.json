@@ -1,0 +1,14 @@
+{
+  "task_id": "789b-v4-p02-repair",
+  "revision": 1,
+  "mode": "deepen_existing",
+  "batch_id": "20261201-789b5e3a",
+  "project_scope": "P02",
+  "target": "/root/p02",
+  "baseline": "9e8fb3fea3cd0077ddff8a890b8120a559c1eb6d",
+  "acceptance": "独立方法审查和协调者均复现。--step 0.1 时 20.1/20.0 应允许真端差0（当前误给下界1450.01386 W）；19.9/20.0 应允许恰好零。按十进制读数闭区间语义判断交集、夹点和相邻界，保留现有 API 和正差的精确热量；核对平移、符号交界与独立高精度参照。",
+  "write_scope": "仅 pinch-mean--789b--p02，沿用原始证据，源快照交三人独立终审。",
+  "dispatch": "待派",
+  "auth": "V4 原批次群发 r1 / 20261201-789b5e3a",
+  "integration_owner": "原批次主会话；全局索引为仓库 Dot 单写者范围"
+}
