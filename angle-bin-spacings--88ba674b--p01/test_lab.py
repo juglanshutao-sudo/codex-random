@@ -31,6 +31,11 @@ class CircleTests(unittest.TestCase):
         np.testing.assert_allclose(randomized, [1, 1, .2])
         self.assertEqual(s.tails(ref, [4], np.array([0.]))[1][0], .2)
 
+    def test_wilson_closed_endpoints(self):
+        for trials in (25, 4000):
+            self.assertEqual(s.wilson(0, trials)[0], 0.0)
+            self.assertEqual(s.wilson(trials, trials)[1], 1.0)
+
     def test_half_tick_wrap(self):
         marks = s.quantize(np.array([-.0625, .0625, .9375, .99999, 1]), 8)
         self.assertEqual(marks.tolist(), [0, 1, 0, 0, 0])

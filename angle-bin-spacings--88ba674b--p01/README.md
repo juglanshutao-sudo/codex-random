@@ -62,8 +62,17 @@ python -B verify.py
 
 ## 方法参照与材料来源
 
-1. Jammalamadaka、Ghosh 与 Akiri（2024）第 2 页给出圆周的跨零间距及 Greenwood 平方离差和，并讨论取整导致的零间距点质量。本项目直接保留这些零并在同一格网上模拟校准，采用与其 Greenwood 定义同序的单位圆平方和。论文进一步研究随机修正观测后的 Rao 检验，检验对象与这里的模拟表不同。[Testing uniformity on the circle using spacings when data are rounded](https://jammalam.faculty.pstat.ucsb.edu/html/Some%20Publications/2024_Testing%20Uniformity%20on%20the%20Circle.pdf)
+1. Jammalamadaka、Ghosh 与 Akiri（2024）第 2 页给出圆周的跨零间距及 Greenwood 平方离差和，并讨论取整导致的零间距点质量。本项目直接保留这些零并在同一格网上模拟校准，采用与其 Greenwood 定义同序的单位圆平方和。论文还实测了 Greenwood 与 Rao 的取整效应及随机修正。本项目比较连续校准、同刻度保守尾概率和同刻度并列名次随机化，并保留逐条件的原始数据。[Testing uniformity on the circle using spacings when data are rounded](https://jammalam.faculty.pstat.ucsb.edu/html/Some%20Publications/2024_Testing%20Uniformity%20on%20the%20Circle.pdf)
 2. Landler、Ruxton 与 Malkemper（2019）图 1 比较连续、1° 和 10° 分度时 Rao 方法的误报率及功效。本项目保留两种相同分度，以 Greenwood 和整数并列名次重做校准比较，另加八格仪器暴露饱和。[Circular statistics meets practical limitations](https://pmc.ncbi.nlm.nih.gov/articles/PMC6511169/)
 3. Landler 等（2020）图 3 和方法部分比较多种方向检验在双峰等备择下的功效，也考虑分组卡方。此处使用对跖等权双峰作为正对照；当前实验只回答这一个间距统计量的取整校准问题，未对多种检验做排名。[Grouped circular data in biology](https://link.springer.com/article/10.1007/s00265-020-02881-6)
 
 本项目的代码、图和模拟样本均在本批生成，无第三方数据或论文图版。历史相邻项目 20261201-7ef6eccb27-P03 关注对跖混合的平均方向；本项目估计均匀性检验的第一类错误与功效。所有实测数值来自模拟运行，未使用现场仪器或人类用户试验。
+
+## 已知校准表的精确误报概率
+
+保留校准表后，可以把有限评估样本的波动单独量出来。在 8 格、96 个读数时，4,000 次评估没有观察到保守法误报。精确枚举给出该表的条件误报概率为 0.00002167018，约每 46,146 组均匀读数误报一次。12 个读数时，随机法的条件概率为 4.881705%，同一设计的 4,000 次评估给出 5.7%。
+
+运行 `python -B exact_null.py --n 96 --k 8 --run evidence/main` 可读取样品并打印每个整数分数的有序样本计数和两种校准法的条件概率。忽略 `--run` 可单独计算零分布。精确模式支持 2–24 格、2–2,000 个独立均匀读数。标准实验仍支持更高分辨率。等宽刻度模型保证每个有序样本等可能。
+
+- **V2。** 批次主智能体据方法评审修正 Wilson 区间在零次和全数拒绝时的精确端点，补充端点断言，重建九格证据；54 行摘要与八个样本均已复算。文献评审指出 2024 年参照也实测了 Greenwood，已更正文献对照。
+- **V3。** 批次主智能体加入独立的精确零分布计算。按占据刻度数 j 分类，动态规划累加正间距组成及其平方和。取定起点有 K 种选择，而每个占位子集被标记 j 次；再乘从 n 个有序读数到 j 个已占格的满射数。对相同分值的并列名次积分，就能求出给定有限校准表的真实误报概率。30 个小规模条件与独立多项占位枚举完全一致，另测完全并列和分辨率上限。三份八格原始计数和结果见 evidence/exact-n*-k8.json。此计算只解出了均匀零模型，功效仍取决于明确的备择模型。

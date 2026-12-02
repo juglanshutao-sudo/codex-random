@@ -58,4 +58,6 @@ def wilson(count, trials):
     den = 1 + z*z / trials
     center = (p + z*z/(2*trials)) / den
     radius = z * sqrt(p*(1-p)/trials + z*z/(4*trials**2)) / den
-    return max(0., center - radius), min(1., center + radius)
+    lower = 0.0 if count == 0 else max(0., center - radius)
+    upper = 1.0 if count == trials else min(1., center + radius)
+    return lower, upper
