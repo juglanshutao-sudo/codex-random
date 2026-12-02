@@ -8,7 +8,40 @@
       "owner": "/root/p01",
       "research": true,
       "demand": false,
-      "state": "V0"
+      "state": "verified",
+      "verified_version": "7a9f9d71655f58fb5450163e1fe1b9ba7cd74c68",
+      "reviews": [
+        {
+          "file": "reviews/sources.md",
+          "agent": "/root/review_sources",
+          "revision": "2d0cb84ff96e2a6aebba3177dd3d50ad5bdcf814"
+        },
+        {
+          "file": "reviews/methods.md",
+          "agent": "/root/review_methods",
+          "revision": "887813f1fd7dfe8cfa8a4ef7f725a84e1288f5a7"
+        },
+        {
+          "file": "reviews/replay.md",
+          "agent": "/root/replay_final",
+          "revision": "7a9f9d71655f58fb5450163e1fe1b9ba7cd74c68"
+        }
+      ],
+      "evidence": [
+        "PROTOCOL.md",
+        "evidence/cases.csv",
+        "evidence/summary.json",
+        "evidence/trace.csv",
+        "evidence/pole-scan.png",
+        "evidence/v1-files.sha256",
+        "RESEARCH.md",
+        "evidence/envelope.json"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
     },
     "P02": {
       "title": "平移面积台",
@@ -16,7 +49,40 @@
       "owner": "/root/p02",
       "research": true,
       "demand": false,
-      "state": "V0"
+      "state": "verified",
+      "verified_version": "813c4bf783f583c8468708cdae0a93c1df032cb9",
+      "reviews": [
+        {
+          "file": "reviews/sources.md",
+          "agent": "/root/review_sources",
+          "revision": "5ddaaf87e951bf3ba32f1a603aec4c3eb0833191"
+        },
+        {
+          "file": "reviews/methods.md",
+          "agent": "/root/review_methods",
+          "revision": "813c4bf783f583c8468708cdae0a93c1df032cb9"
+        },
+        {
+          "file": "reviews/replay.md",
+          "agent": "/root/replay_final",
+          "revision": "813c4bf783f583c8468708cdae0a93c1df032cb9"
+        }
+      ],
+      "evidence": [
+        "PROTOCOL.md",
+        "results/rows.csv",
+        "results/report.md",
+        "results/v0.txt",
+        "results/example.csv",
+        "test_area.py",
+        "ITERATIONS.md",
+        "results/starting-points.csv"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
     },
     "P03": {
       "title": "字节班次",
@@ -24,7 +90,39 @@
       "owner": "/root/p03",
       "research": true,
       "demand": false,
-      "state": "V1"
+      "state": "verified",
+      "verified_version": "fc6f390a36e9f027fbf6f22b355fa52e6245a631",
+      "reviews": [
+        {
+          "file": "reviews/sources.md",
+          "agent": "/root/review_sources",
+          "revision": "2d0cb84ff96e2a6aebba3177dd3d50ad5bdcf814"
+        },
+        {
+          "file": "reviews/methods.md",
+          "agent": "/root/review_methods",
+          "revision": "887813f1fd7dfe8cfa8a4ef7f725a84e1288f5a7"
+        },
+        {
+          "file": "reviews/replay.md",
+          "agent": "/root/replay_final",
+          "revision": "fc6f390a36e9f027fbf6f22b355fa52e6245a631"
+        }
+      ],
+      "evidence": [
+        "PROTOCOL.md",
+        "docs/stages.md",
+        "evidence/study/trials.json",
+        "evidence/study/decisions.json",
+        "evidence/study.png",
+        "evidence/validation.txt",
+        "evidence/heterogeneous.csv"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
     },
     "P04": {
       "title": "斜向距离",
@@ -32,7 +130,43 @@
       "owner": "/root/p04",
       "research": true,
       "demand": false,
-      "state": "V0"
+      "state": "verified",
+      "verified_version": "03607005bbf883c94e69ea6b85e3d032ed9449b4",
+      "reviews": [
+        {
+          "file": "reviews/sources.md",
+          "agent": "/root/review_sources",
+          "revision": "2d0cb84ff96e2a6aebba3177dd3d50ad5bdcf814"
+        },
+        {
+          "file": "reviews/methods.md",
+          "agent": "/root/review_methods",
+          "revision": "887813f1fd7dfe8cfa8a4ef7f725a84e1288f5a7"
+        },
+        {
+          "file": "reviews/replay.md",
+          "agent": "/root/replay_final",
+          "revision": "03607005bbf883c94e69ea6b85e3d032ed9449b4"
+        }
+      ],
+      "evidence": [
+        "PROTOCOL.md",
+        "ASSIGNMENT-ADDENDUM.md",
+        "METHOD.md",
+        "STAGES.md",
+        "evidence/study/summary.json",
+        "evidence/study/pixels.csv.gz",
+        "evidence/report.txt",
+        "evidence/directions-and-owners.png",
+        "evidence/tests.txt",
+        "evidence/layouts.csv",
+        "evidence/tie-witness.json"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
     },
     "P05": {
       "title": "叠画验版",

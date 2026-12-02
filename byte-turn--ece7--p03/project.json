@@ -12,10 +12,10 @@
     "公平性",
     "稀疏负载"
   ],
-  "status": "awaiting_independent_retest",
+  "status": "研发及独立复验通过",
   "version": "V4",
   "run": "python3 -B byte_turn.py replay evidence/study/sparse.csv --policy drr --quantum 900",
-  "review": "待独立审查",
+  "review": "REVIEW.md",
   "evidence": [
     "PROTOCOL.md",
     "docs/stages.md",
@@ -24,5 +24,7 @@
     "evidence/study.png",
     "evidence/validation.txt",
     "evidence/heterogeneous.csv"
-  ]
+  ],
+  "batch_id": "20261201-ece7f16465",
+  "verified_version": "fc6f390a36e9f027fbf6f22b355fa52e6245a631"
 }

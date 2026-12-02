@@ -54,3 +54,5 @@ python -B study.py inspect examples/triangle.json --offset 1073741824
 `python -B study.py rotate examples/ribbon-ring.json` 固定形状、朝向和偏移，轮换每个起始顶点。原协议中的反向遍历会同时改变方向、求和顺序和局部原点，此附加试验把方向固定。CSV 中 first_vertex 是输入数组的零基序号。对 22 个起点各算四次，直接逐项求和的绝对面积误差在 0 至 16 平方米之间。所有起点读到的精确面积相同。这是一组事后敏感性试验。[88 行结果](results/starting-points.csv)
 
 单一方法计算溢出时，status 指明坐标平移、行列式或累加的失败阶段；其后没能计算的数值字段为空。其他方法继续完成。有理输入若已无法转换为任何有限 binary64 坐标，CLI 将报告输入错误。
+
+[独立审查、受审版本与复现记录](REVIEW.md)

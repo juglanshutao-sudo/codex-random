@@ -57,3 +57,5 @@ CSV 的 `oracle_sources` 与 `mask_sources` 用竖线分隔源编号，对应场
 `python -B layouts.py` 会在三个尺寸下分别构造对称、共线、近共线、聚簇和不规则布局。60 行结果同时报告唯一最近源转换和平局集合缩小、扩大或改换。使用者可用同一种误差界，检查源点间距如何影响可认证像素的比例。此处是预注册试验之外的布局压力测试。[逐布局结果](evidence/layouts.csv) · [欧氏平局被拆开的反例](evidence/tie-witness.json)
 
 预注册中的 Hajdu 等论文标题应为 *Approximations of the Euclidean Distance by Chamfer Distances*。原冻结协议保留。
+
+[独立审查、受审版本与复现记录](REVIEW.md)
