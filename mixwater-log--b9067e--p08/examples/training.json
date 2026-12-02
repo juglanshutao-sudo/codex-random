@@ -1,0 +1,57 @@
+{
+  "format": "mixwater.book.v1",
+  "groups": [
+    {
+      "profile": {
+        "id": "house-white",
+        "recipe": "白面包 · 演练",
+        "mode": "straight",
+        "mixer": "7 qt 立式机 A",
+        "schedule": "慢档 3 min + 二档 4 min",
+        "load": "900 g",
+        "origin": "constructed"
+      },
+      "runs": [
+        {
+          "id": "T-01",
+          "unit": "F",
+          "room": 74,
+          "flour": 72,
+          "water": 62,
+          "actual": 76,
+          "on": "2026-05-01"
+        },
+        {
+          "id": "T-02",
+          "unit": "C",
+          "room": 20,
+          "flour": 20,
+          "water": 20,
+          "actual": 25,
+          "on": "2026-05-02"
+        },
+        {
+          "id": "T-03",
+          "unit": "F",
+          "room": 74,
+          "flour": 72,
+          "water": 58,
+          "actual": 76,
+          "on": "2026-05-03"
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "hand-white",
+        "recipe": "白面包 · 演练",
+        "mode": "straight",
+        "mixer": "手揉",
+        "schedule": "手揉 8 min",
+        "load": "900 g",
+        "origin": "constructed"
+      },
+      "runs": []
+    }
+  ]
+}
