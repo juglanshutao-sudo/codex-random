@@ -9,7 +9,7 @@
   "main_user_action": "检查多人偏好中的多数循环和间接胜出",
   "core_mechanism": "按有权重的偏序票聚合两两偏好，计算Schulze最强路径与见证",
   "category": "G",
-  "title": "eclipse-ballot",
+  "title": "Eclipse Ballot · 最强路径计票",
   "inputs_outputs": "选票→间接胜者、瓶颈路径和矩阵",
   "status": "已通过研发与独立审查",
   "version": "V3",
@@ -35,5 +35,10 @@
     "evidence/v2-listed.txt",
     "evidence/workshop-ledger.json"
   ],
-  "verified_tree_commit": "ee5495f6795b97b22c8436e9c3bb89e572c66f96"
+  "verified_tree_commit": "ee5495f6795b97b22c8436e9c3bb89e572c66f96",
+  "quota": {
+    "research": false,
+    "documented_demand": false
+  },
+  "coordination_event": "9f11beb9d436e73e77a58911bd070b1983a6f748"
 }

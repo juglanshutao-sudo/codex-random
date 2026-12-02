@@ -9,7 +9,7 @@
   "main_user_action": "复核任意给定短刻度尺能否实现全部距离唯一",
   "core_mechanism": "位掩码精确搜索 Golomb 尺、长度界与反射归一化",
   "category": "G",
-  "title": "ruler-golomb",
+  "title": "刻度尺最短性复核",
   "inputs_outputs": "标记数或自定义刻度→最短尺及碰撞见证",
   "status": "已通过研发与独立审查",
   "version": "V3",
@@ -42,5 +42,10 @@
     "evidence/v2-replay.json",
     "evidence/v3-search.jsonl"
   ],
-  "verified_tree_commit": "ee5495f6795b97b22c8436e9c3bb89e572c66f96"
+  "verified_tree_commit": "ee5495f6795b97b22c8436e9c3bb89e572c66f96",
+  "quota": {
+    "research": false,
+    "documented_demand": false
+  },
+  "coordination_event": "9f11beb9d436e73e77a58911bd070b1983a6f748"
 }

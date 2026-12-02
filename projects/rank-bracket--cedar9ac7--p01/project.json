@@ -9,7 +9,7 @@
   "main_user_action": "Fit a contest manifest, regenerate paired simulation results, inspect observationally equivalent rankings.",
   "core_mechanism": "Regularized Bradley–Terry and smoothed win rates on the same masked schedule; exact two-pool offset witnesses.",
   "category": "F",
-  "title": "Rank Bracket · 缺赛名次实验",
+  "title": "Rank Bracket · 少赛几场，还能排对名次吗？",
   "inputs_outputs": "比赛种子与对阵→秩误差和不确定性",
   "name": "Rank Bracket",
   "keywords": [
@@ -40,5 +40,10 @@
   ],
   "demo": "evidence/offset.json",
   "review": "reviews/p02.md",
-  "verified_tree_commit": "0bf250c4ca3f6d4fbb2867eace46bd80b978efe6"
+  "verified_tree_commit": "0bf250c4ca3f6d4fbb2867eace46bd80b978efe6",
+  "quota": {
+    "research": true,
+    "documented_demand": false
+  },
+  "coordination_event": "9f11beb9d436e73e77a58911bd070b1983a6f748"
 }

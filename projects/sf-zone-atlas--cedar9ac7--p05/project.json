@@ -9,7 +9,7 @@
   "main_user_action": "编曲者检查音色映射的断层与叠层",
   "core_mechanism": "联结 SoundFont preset 与 instrument 按键及力度区间并追溯样本来源",
   "category": "C",
-  "title": "sf-zone-atlas",
+  "title": "SF Zone Atlas · 音色分区图",
   "inputs_outputs": "SF2→键力度覆盖与重叠报告",
   "status": "已通过研发与独立审查",
   "version": "V3",
@@ -28,5 +28,12 @@
     "evidence/timgm-voices.json",
     "evidence/two-reeds-voices.json"
   ],
-  "verified_tree_commit": "fcb615133561957b3422d6e15fa1cf173c2e04a5"
+  "verified_tree_commit": "fcb615133561957b3422d6e15fa1cf173c2e04a5",
+  "quota": {
+    "research": false,
+    "documented_demand": true
+  },
+  "demand_driven": true,
+  "demand_evidence": "evidence/charter.md",
+  "coordination_event": "9f11beb9d436e73e77a58911bd070b1983a6f748"
 }
