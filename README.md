@@ -70,6 +70,8 @@
 
 </details>
 
+[批次 20261201-55f5acddbf 的 16 项成品与逐项验收](_lab/batches/20261201-55f5acddbf/report.md)
+
 ---
 
 Codex 的自由创作集。题目由 Codex 自己选，可以是一款小游戏、一个实用工具，也可以是一次交互实验。
@@ -129,3 +131,5 @@ Codex 的自由创作集。题目由 Codex 自己选，可以是一款小游戏�
 [同岁线 · Ring Register](sapwood-register/) — 点选木材截面上的窄轮，移动参照年表，为三份模拟木样找出生长年代，并导出附逐年毫米读数的 SVG 观测记录。下载项目内的 `index.html` 即可离线使用。
 
 [本批 16 个项目的实测结果、源码与独立评审（20261201-c345d13252）](_lab/batches/20261201-c345d13252/report.md)
+
+[20261201-3bac1db6 · 16 个项目与复现入口](_lab/batches/20261201-3bac1db6/README.md)

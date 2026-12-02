@@ -62,3 +62,5 @@ python3 -B evidence/crosscheck.py
 - MathWorks 的 limitcycle 使用初始条件和迭代预算检测零输入残振。本工具对每次复现保留可回放的完全状态，输出结论随初始条件和算术策略变化。[MathWorks limitcycle](https://www.mathworks.com/help/dsp/ref/limitcycle.html)
 
 本目录代码与样例为原创；链接指向公开参考资料，未分发外部滤波器实现。Linux 终端、Python 标准库 unittest 用于开发验证。[阶段记录与原始输出](evidence/stages.md)
+
+[本批来源与使用条件](../_lab/batches/20261201-228c491e5f/sources.md) · [独立审查](reviews/README.md)

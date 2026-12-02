@@ -1,0 +1,7 @@
+[
+  {"label":"first request", "holds":["request", "pending"]},
+  {"label":"acknowledged",  "holds":["ack"]},
+  {"label":"retry request", "holds":["request", "pending"]},
+  {"label":"queue dropped", "holds":[]},
+  {"label":"late ack",      "holds":["ack"]}
+]

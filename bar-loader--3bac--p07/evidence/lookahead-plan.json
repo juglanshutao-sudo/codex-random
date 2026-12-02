@@ -1,0 +1,112 @@
+{
+  "status": "ok",
+  "unit": "kg",
+  "policy": "free-choice",
+  "bar": "20",
+  "collar_each": "2.5",
+  "outside_max": "0",
+  "initial_sleeve": [
+    "collar"
+  ],
+  "plate_pair_moves": 4,
+  "individual_plate_moves": 8,
+  "collar_pair_moves": 6,
+  "attempts": [
+    {
+      "target": "30",
+      "left": [
+        "2.5",
+        "collar"
+      ],
+      "right": [
+        "2.5",
+        "collar"
+      ],
+      "actions_both_sides": [
+        {
+          "operation": "remove",
+          "item": "collar"
+        },
+        {
+          "operation": "add",
+          "item": "2.5"
+        },
+        {
+          "operation": "add",
+          "item": "collar"
+        }
+      ],
+      "spare_pairs": {
+        "10": 1,
+        "5": 2,
+        "2.5": 1
+      }
+    },
+    {
+      "target": "35",
+      "left": [
+        "5",
+        "collar"
+      ],
+      "right": [
+        "5",
+        "collar"
+      ],
+      "actions_both_sides": [
+        {
+          "operation": "remove",
+          "item": "collar"
+        },
+        {
+          "operation": "remove",
+          "item": "2.5"
+        },
+        {
+          "operation": "add",
+          "item": "5"
+        },
+        {
+          "operation": "add",
+          "item": "collar"
+        }
+      ],
+      "spare_pairs": {
+        "10": 1,
+        "5": 1,
+        "2.5": 2
+      }
+    },
+    {
+      "target": "45",
+      "left": [
+        "5",
+        "5",
+        "collar"
+      ],
+      "right": [
+        "5",
+        "5",
+        "collar"
+      ],
+      "actions_both_sides": [
+        {
+          "operation": "remove",
+          "item": "collar"
+        },
+        {
+          "operation": "add",
+          "item": "5"
+        },
+        {
+          "operation": "add",
+          "item": "collar"
+        }
+      ],
+      "spare_pairs": {
+        "10": 1,
+        "5": 0,
+        "2.5": 2
+      }
+    }
+  ]
+}

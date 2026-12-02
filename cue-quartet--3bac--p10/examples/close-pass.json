@@ -1,0 +1,61 @@
+{
+  "format": "cue-quartet/1",
+  "title": "Passing places",
+  "bpm": 92,
+  "home": [
+    [
+      18,
+      53
+    ],
+    [
+      80,
+      52
+    ],
+    [
+      14,
+      12
+    ],
+    [
+      81,
+      17
+    ]
+  ],
+  "cues": [
+    {
+      "id": "a1",
+      "dancer": "A",
+      "move": "step",
+      "source": null,
+      "count": 2,
+      "x": 78,
+      "y": 47
+    },
+    {
+      "id": "b1",
+      "dancer": "B",
+      "move": "turn",
+      "source": null,
+      "count": 3,
+      "x": 25,
+      "y": 51
+    },
+    {
+      "id": "c1",
+      "dancer": "C",
+      "move": "reach",
+      "source": "a1",
+      "count": 2,
+      "x": 25,
+      "y": 17
+    },
+    {
+      "id": "d1",
+      "dancer": "D",
+      "move": "reach",
+      "source": "b1",
+      "count": 1,
+      "x": 69,
+      "y": 16
+    }
+  ]
+}

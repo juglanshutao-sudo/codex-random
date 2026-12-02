@@ -1,0 +1,8 @@
+{
+  "seeds": [701],
+  "replications": 128,
+  "bootstrap": 999,
+  "conditions": [
+    {"name": "primary", "id": 1, "customers": 160, "servers_a": 2, "servers_b": 3, "rate": 2.7, "service": "exponential"}
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "status": "ok",
+  "perimeter": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "limit_pct": "5",
+  "sheet_ohm_per_square": "100.00000000000000",
+  "directions": {
+    "A": {
+      "resistance_ohm": "44.127120030530323",
+      "reciprocity_gap_pct": "0"
+    },
+    "B": {
+      "resistance_ohm": "9.1572047739243401",
+      "reciprocity_gap_pct": "1.0920362978532016e-14"
+    }
+  },
+  "configurations": [
+    {
+      "name": "A direct",
+      "terminals": [
+        "A",
+        "B",
+        "D",
+        "C"
+      ],
+      "pairs": [
+        {
+          "pair": "a1",
+          "line": 2,
+          "resistance_ohm": "44.127120030530323",
+          "offset_V": "0.00019999999999999567",
+          "r_pos_uncorrected_ohm": "44.327120030530319",
+          "r_neg_uncorrected_ohm": "43.877120030530329",
+          "reversal_gap_pct": "1.0197810319110964"
+        }
+      ],
+      "repeat_spread_pct": null,
+      "resistance_ohm": "44.127120030530323"
+    },
+    {
+      "name": "A reciprocal",
+      "terminals": [
+        "D",
+        "C",
+        "A",
+        "B"
+      ],
+      "pairs": [
+        {
+          "pair": "ar1",
+          "line": 3,
+          "resistance_ohm": "44.127120030530323",
+          "offset_V": "0.00010000000000000633",
+          "r_pos_uncorrected_ohm": "44.027120030530317",
+          "r_neg_uncorrected_ohm": "44.252120030530331",
+          "reversal_gap_pct": "0.50989051595559154"
+        }
+      ],
+      "repeat_spread_pct": null,
+      "resistance_ohm": "44.127120030530323"
+    },
+    {
+      "name": "B direct",
+      "terminals": [
+        "B",
+        "C",
+        "A",
+        "D"
+      ],
+      "pairs": [
+        {
+          "pair": "b1",
+          "line": 4,
+          "resistance_ohm": "9.1572047739243396",
+          "offset_V": "0.000099999999999999689",
+          "r_pos_uncorrected_ohm": "9.2572047739243393",
+          "r_neg_uncorrected_ohm": "9.03220477392434",
+          "reversal_gap_pct": "2.4570816701696960"
+        }
+      ],
+      "repeat_spread_pct": null,
+      "resistance_ohm": "9.1572047739243396"
+    },
+    {
+      "name": "B reciprocal",
+      "terminals": [
+        "A",
+        "D",
+        "B",
+        "C"
+      ],
+      "pairs": [
+        {
+          "pair": "br1",
+          "line": 5,
+          "resistance_ohm": "9.1572047739243406",
+          "offset_V": "0.00019999999999999989",
+          "r_pos_uncorrected_ohm": "9.3572047739243405",
+          "r_neg_uncorrected_ohm": "8.9072047739243408",
+          "reversal_gap_pct": "4.9141633403394041"
+        }
+      ],
+      "repeat_spread_pct": null,
+      "resistance_ohm": "9.1572047739243406"
+    }
+  ],
+  "flags": []
+}

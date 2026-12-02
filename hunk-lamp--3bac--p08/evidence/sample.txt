@@ -1,0 +1,16 @@
+Changed lines: 7  |  Measured coverage: 3/4 (75%)
+covered=3  uncovered=1  uninstrumented=1  absent=2
+
+priority.py -> severity.py
+@@ -4,3 +4,6 @@
+      5  uninstrumented     -  |     # A ten-error interval qualifies for an alert.
+      6  covered            1  |     if errors >= 50:
+      7  uncovered          0  |         return "critical"
+      8  covered            1  |     if errors >= 10:
+@@ -12,2 +15,2 @@
+     16  covered            1  |     return f"[{severity.upper()}]"
+
+/dev/null -> retry_window.py
+@@ -0,0 +1,2 @@
+      1  absent             -  | def delay(attempt):
+      2  absent             -  |     return min(2 ** attempt, 60)
