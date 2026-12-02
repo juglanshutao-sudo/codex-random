@@ -46,13 +46,13 @@ python3 cli.py export examples/mixed-note.bin --bytes 190 245 --encoding koi8-r 
 
 语料摘录为可编辑 UTF-8 JSONL。英文上下文键保持原值。随附各包完整 Debian 著作权声明、GPL 与 LGPL 许可文本。演示用俄语文件是该留出译文的编码转换。项目不包含用户文件或抓取日志。
 
-**需求依据。** Python Unicode HOWTO 指出缺少外部信息时很难可靠确定编码，若干单字节编码接受任意字节；WHATWG 在编码标准中专门处理遗留标签与覆盖标签的规则。它们说明档案导入中需要呈现竞争、等价性与上下文。需求证据来自公开技术规范与工具实践，未开展用户访谈。[Python Unicode HOWTO](https://docs.python.org/3/howto/unicode.html#reading-and-writing-unicode-data) · [WHATWG Encoding](https://encoding.spec.whatwg.org/)
+**需求依据。** Python 标准库 codecs 文档指出缺少外部信息时很难可靠确定编码，若干单字节编码接受任意字节；WHATWG 在编码标准中专门处理遗留标签与覆盖标签的规则。它们说明档案导入中需要呈现竞争、等价性与上下文。需求证据来自公开技术规范与工具实践，未开展用户访谈。[Python codecs 文档的 Encodings and Unicode 小节](https://docs.python.org/3/library/codecs.html#encodings-and-unicode) · [WHATWG Encoding](https://encoding.spec.whatwg.org/)
 
 | 本机运行的参照 | 观察及本项目取舍 |
 |---|---|
 | chardet 5.2.0 | 俄文样本返回 windows-1251 和置信值 0.99。借鉴候选判定，引入可重训的成本分差与证据位置。[项目](https://chardet.readthedocs.io/) |
 | charset-normalizer 3.4.2 | 同一文件列出 cp1251、cp1253、koi8_r 等候选。借鉴候选阅读，合并产生相同全文的标签。[项目](https://charset-normalizer.readthedocs.io/) |
-| file 5.46 | 同一文件的 MIME 编码输出 iso-8859-1，ASCII 文件输出 us-ascii。借鉴格式快速识别，以严格解码和字符模型进一步区分。[项目](https://www.darwinsys.com/file/) |
+| file 5.46 | 同一文件的 MIME 编码输出 iso-8859-1，ASCII 文件输出 us-ascii。借鉴格式快速识别，以严格解码和字符模型进一步区分。[项目源码](https://github.com/file/file) |
 
 [三个参照的实测记录](evidence/references.txt)
 
