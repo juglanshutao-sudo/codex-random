@@ -1,0 +1,13 @@
+{
+  "id": "20261201-7ef6eccb27-P15",
+  "name": "影幕曲谱 · Umbra Score",
+  "category": "D",
+  "use": "Choreograph flat cut-paper silhouettes and a moving point light, then export a vector loop and timed contact sheet.",
+  "mechanism": "Ray–plane intersection converts animated lamp, occluder, and receiver depth into sampled screen-space transforms and script-free SVG playback.",
+  "status": "in_review",
+  "version": "V1",
+  "keywords": ["projection", "cut paper", "shadow theatre", "keyframes", "SVG", "SMIL", "contact sheet"],
+  "run": "python3 umbra.py render examples/bellwether.json --out build/crossing",
+  "demo": ["demo/loop.svg", "demo/contact.svg", "examples/bellwether.json", "examples/minimal.json"],
+  "evidence": ["evidence/v0-plan.md", "evidence/v0.txt", "evidence/v1-run.txt", "evidence/browser.json", "evidence/crossing-t2.62.png", "evidence/contact.png", "verify.py"]
+}

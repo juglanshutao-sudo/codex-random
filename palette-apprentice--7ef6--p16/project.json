@@ -1,0 +1,13 @@
+{
+  "id": "20261201-7ef6eccb27-P16",
+  "name": "参考色研习簿",
+  "category": "E",
+  "use": "Train a reference-art palette, lock or edit selected colors, refit, and recolor a second image.",
+  "mechanism": "Deterministic pixel-weighted RGB8 Lloyd iteration with immutable centers and a reopenable fitted codebook.",
+  "status": "in_review",
+  "version": "V1",
+  "keywords": ["palette", "pixel art", "weighted k-means", "color transfer", "indexed PNG"],
+  "run": "python verify.py",
+  "evidence": ["evidence/V0.md", "evidence/v0.json", "evidence/V1.md", "evidence/v1-verify.txt", "examples/related/report.json", "examples/distant/report.json"],
+  "demo": ["examples/comparison-plate.png", "examples/models/refitted.json", "examples/related/transfer.png", "demo.py"]
+}
