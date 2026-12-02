@@ -1,0 +1,19 @@
+{
+  "batch_id":"20261202-2a9598eba2c8",
+  "project_id":"20261202-2a9598eba2c8-P04",
+  "slot":"P04",
+  "owner":"/root/p04",
+  "category":"F",
+  "title":"相位折返线 · Fringe Ledger",
+  "purpose":"检查二维包裹相位在噪声、遮挡与真实台阶下的重建偏差",
+  "main_user_action":"调节噪声与遮挡，选取像素追踪两种方法的积分路径和首错边",
+  "core_mechanism":"同一四邻接图上的扫描与观测质量生成森林，闭环残差与整数周锚定误差",
+  "technical_form":"离线 HTML Canvas、JavaScript、Node 配对实验",
+  "keywords":["相位解包裹","生成森林","质量引导","不可辨识性","配对实验"],
+  "project_path":"fringe-ledger--2a9598--p04",
+  "version":"V1",
+  "status":"V1 ready for independent review",
+  "entry":"index.html",
+  "sources":["phase.js","experiment.js","app.js"],
+  "evidence":["evidence/seeds.csv","evidence/summary.json","test.js","evidence/desktop.png","evidence/mobile.png","evidence/capture.py","docs/protocol.md"]
+}

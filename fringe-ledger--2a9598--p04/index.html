@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>相位折返线 · Fringe Ledger</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header class="mast"><a href="#lab" class="brand"><span class="coil" aria-hidden="true">◉</span> Fringe Ledger</a><nav><a href="#lab">观测台</a><a href="#results">实验记录 ↗</a></nav></header>
+<section class="title"><div><h1>相位折返线<span>Fringe Ledger</span></h1></div><p>一张观测图，两种积分路径。<br>追踪误差从哪条边开始，如何传到下一格。</p></section>
+<section id="lab" aria-label="观测台">
+<div class="tools"><label>噪声振幅 <strong><output id="ampLabel">120</output> 格</strong><input aria-label="噪声振幅" type="range" min="0" max="120" value="120" id="amp"></label><label>噪声种子<input type="number" min="1" max="4294967295" id="seed" value="7"></label><label>遮挡<select id="mask"><option value="none">无遮挡</option><option value="hole">椭圆孔洞</option><option value="split">隔断两岸</option></select></label><label>右半台阶<select id="step"><option value="0">无台阶</option><option value="160">+160 格</option><option value="256">+256 格 · 一整周</option></select></label><button id="reset">复位 ↺</button></div>
+<div class="atlas"><article class="plate primary"><div class="kicker">MEASURED FIELD</div><h2>包裹相位</h2><div class="legend cyclic"><i></i><span>−128</span><span>0</span><span>+127 格</span></div>
+<div class="mapwrap"><canvas id="measured" tabindex="0" aria-label="包裹相位图，点选像素或用方向键移动探针"></canvas></div>
+<div class="mapfoot"><span id="shape"></span><label><input type="checkbox" id="showCharges"> 显示闭环残差</label></div>
+<p class="hint">点选任一图中的一格，追踪它与锚点之间的积分路径。</p></article>
+<div class="comparisons"><article class="plate small"><div class="cap"><div><div class="kicker">ROW SCAN</div><h2>行扫描</h2></div><div class="rate"><b id="scanRate"></b><small>整周误率</small></div></div><canvas id="scan" tabindex="0" aria-label="行扫描整周误差，方向键移动探针"></canvas></article>
+<article class="plate small"><div class="cap"><div><div class="kicker">QUALITY GUIDED</div><h2>质量引导</h2></div><div class="rate"><b id="qualityRate"></b><small>整周误率</small></div></div><canvas id="quality" tabindex="0" aria-label="质量引导整周误差，方向键移动探针"></canvas></article></div></div>
+<div class="key"><span><i class="zero"></i>零误差</span><span><i class="pos"></i>多计整周</span><span><i class="neg"></i>少计整周</span><span><i class="hidden"></i>遮挡</span><span><i class="line"></i>所选路径</span><span><i class="fault"></i>首错边</span></div>
+<section class="diagnostics"><div><div class="kicker">PIXEL PROBE</div><h2>像素探针</h2></div><div><strong id="coord"></strong><p id="reading"></p></div><div id="pathDetails"></div></section><p class="notes" id="notes" aria-live="polite"></p>
+</section>
+<section id="results"><div class="kicker">EXPERIMENT RECORD</div><h2>同一输入下的 32 次比较</h2><p>每档振幅重复种子 1–32；每次含 3,200 个有效像素。预注册判断取振幅 120 格，以下比例均按同锚点的整周偏差计算。</p><div class="tab"><table><thead><tr><th>振幅 / 格</th><th>行扫描误率</th><th>质量引导误率</th><th>质量胜 / 平 / 负</th></tr></thead><tbody id="summary"></tbody></table></div>
+<p>局部噪带中，质量引导在强噪声档平均减少 <strong id="delta"></strong> 个百分点。一个单独构造的 4 × 4 反例中，行扫描全对，质量引导有 11 格出错。改变右半区域的真值恰好一周，两种算法都无法从观测中识别这项改动。</p><div class="links"><a href="evidence/seeds.csv" download>下载 128 组配对数据 ↓</a><a href="docs/counterexample.md">查看 4 × 4 反例 ↗</a><a href="README.md">实验方法 ↗</a></div></section>
+<footer><span>Fringe Ledger</span><span>1 周 = 256 格 · 四邻接网格</span></footer></main>
+<script src="phase.js"></script><script src="summary-data.js"></script><script src="app.js"></script></body></html>
