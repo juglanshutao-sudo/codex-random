@@ -1,0 +1,102 @@
+[
+  {
+    "name": "Cache Estuary",
+    "experience": "Systems researchers evaluating cache admission",
+    "mechanism": "Windowed frequency admission with aging versus exact recency under matched capacities",
+    "inputs_outputs": "Request stream to hit/miss and phase-level comparisons",
+    "why_not_selected": "Scan cache admission and phase recovery, priority 2.",
+    "challenges": "Measure metadata cost and demand-hit recovery",
+    "uncertainty_and_test": "No historical project models cache eviction or admission Validate Measure metadata cost and demand-hit recovery.",
+    "conditions": "Finite traces or trace generator"
+  },
+  {
+    "name": "Thermal Ledger",
+    "experience": "Heat-transfer students investigating material interfaces",
+    "mechanism": "Conservative finite-volume face flux compared against series-resistance analytic truth",
+    "inputs_outputs": "Layer parameters to temperature, flux, and convergence tables",
+    "why_not_selected": "Composite finite-volume face conduction, priority 81.",
+    "challenges": "Interface misalignment and analytic flux agreement",
+    "uncertainty_and_test": "Kiln Profile computes vessel volume, not heat transfer Validate Interface misalignment and analytic flux agreement.",
+    "conditions": "Two-layer slab solver"
+  },
+  {
+    "name": "Rank Lantern",
+    "experience": "Engineers investigating online quantile error",
+    "mechanism": "Tie-aware rank intervals against exact sorted streams and finite-population sampling bounds",
+    "inputs_outputs": "Numeric streams to size, rank deviation and coverage",
+    "why_not_selected": "Deterministic streaming rank and reservoir comparison, priority 50.",
+    "challenges": "Tie-aware oracle and byte-budget comparison",
+    "uncertainty_and_test": "No existing project estimates order statistics from limited storage Validate Tie-aware oracle and byte-budget comparison.",
+    "conditions": "Sorted finite streams"
+  },
+  {
+    "name": "Bell Orchard",
+    "experience": "Puzzle players reconstructing bell chords",
+    "mechanism": "Mod-3 state action and exact shortest remaining path",
+    "inputs_outputs": "Board and target to verified press sequence and saved progress",
+    "why_not_selected": "GF(2) inverse light-board puzzle, priority 159.",
+    "challenges": "Find exact pars under reachable ternary states",
+    "uncertainty_and_test": "Light Post routes beams; these presses add modular state on a graph Validate Find exact pars under reachable ternary states.",
+    "conditions": "Independent graph enumeration"
+  },
+  {
+    "name": "Locale Kiln",
+    "experience": "Translators reviewing GNU gettext catalogs",
+    "mechanism": "PO state-machine parsing plus typed printf argument signature comparison and plural-slot auditing",
+    "inputs_outputs": "PO catalogs to source-located diagnostics and exit status",
+    "why_not_selected": "Gettext placeholder and plural signature audits, priorities 40 and 86.",
+    "challenges": "Reordered positional widths and multiline input",
+    "uncertainty_and_test": "No previous catalog checker Validate Reordered positional widths and multiline input.",
+    "conditions": "PO grammar fixtures"
+  },
+  {
+    "name": "Service Lantern",
+    "experience": "Transit analysts checking evening service availability",
+    "mechanism": "Calendar exceptions and over-midnight timetable with transfer-aware earliest arrival and path recovery",
+    "inputs_outputs": "GTFS zip, stop, date/time to itinerary and reachable table",
+    "why_not_selected": "GTFS service day and transfer checking, priority 7.",
+    "challenges": "Calendar exceptions and path reconstruction",
+    "uncertainty_and_test": "Historical rail games control trains; this queries passenger schedule data Validate Calendar exceptions and path reconstruction.",
+    "conditions": "Licensed feed sample"
+  },
+  {
+    "name": "Spine Walk",
+    "experience": "EPUB creators inspecting reading order and broken navigation",
+    "mechanism": "Resolve OCF container OPF manifest/spine and EPUB nav fragments across archive paths",
+    "inputs_outputs": "EPUB zip to reading-order list and actionable link report",
+    "why_not_selected": "EPUB manifest/spine fragment audit, priority 39.",
+    "challenges": "URI decoding and wrong-document fragment detection",
+    "uncertainty_and_test": "Forkbook creates branching printed stories; here existing digital publications are examined Validate URI decoding and wrong-document fragment detection.",
+    "conditions": "Readable EPUB container"
+  },
+  {
+    "name": "Receipt Grove",
+    "experience": "Bookkeepers training a local categorizer on corrections",
+    "mechanism": "Real offline multinomial text classifier with calibration/holdout and corrections as labeled examples",
+    "inputs_outputs": "Labeled transaction CSV to predicted categories and review queue",
+    "why_not_selected": "Trained text categorizer with human review, priority 43.",
+    "challenges": "Unknown merchants and group-split leakage",
+    "uncertainty_and_test": "No existing learned transaction classifier Validate Unknown merchants and group-split leakage.",
+    "conditions": "Labeled merchant descriptions"
+  },
+  {
+    "name": "Rule Weft",
+    "experience": "Programmers querying recursive relations",
+    "mechanism": "Indexed semi-naive fixed-point evaluation with recursion and derivation witness",
+    "inputs_outputs": "Datalog subset to query rows and proof trace",
+    "why_not_selected": "Positive Datalog fixed point with witness, priority 12.",
+    "challenges": "Mutual recursion and finite proofs",
+    "uncertainty_and_test": "No earlier recursive query language Validate Mutual recursion and finite proofs.",
+    "conditions": "Declarative relations plus naive oracle"
+  },
+  {
+    "name": "Parcel Divide",
+    "experience": "Logic players partitioning orchards into rectangular lots",
+    "mechanism": "Rectangle exact-cover enumeration, uniqueness oracle, playable campaign and stepwise deductions",
+    "inputs_outputs": "Clue grid to checked tiling and saved puzzle progress",
+    "why_not_selected": "Polyomino exact-cover tiling, priority 64, also uses a covering proof. Chose negotiation instead.",
+    "challenges": "Uniqueness and keyboard rectangle input",
+    "uncertainty_and_test": "Sherd Room aligns pictorial fragments; this partitions a discrete clue grid Validate Uniqueness and keyboard rectangle input.",
+    "conditions": "Generated exact cover instances"
+  }
+]

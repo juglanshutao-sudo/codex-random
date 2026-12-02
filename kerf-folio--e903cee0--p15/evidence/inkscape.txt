@@ -1,0 +1,11 @@
+Inkscape 1.4 (e7c3feb100, 2024-10-09)
+inkscape examples/demo/comb.svg --export-background=white --export-background-opacity=1 --export-width=1150 --export-filename=evidence/comb.png
+inkscape examples/demo/pair.svg --export-background=white --export-background-opacity=1 --export-width=990 --export-filename=evidence/pair.png
+inkscape examples/demo/comb.svg --query-id=comb --query-width --query-height
+385.89 px
+132.661 px
+Expected contour visual box including its 0.1 mm stroke: 102.1 × 35.1 mm at 96 dpi.
+inkscape examples/demo/comb.svg --export-filename=/tmp/kerf-inkprofile/comb.pdf
+pdfinfo -box /tmp/kerf-inkprofile/comb.pdf
+Page size:       306.142 x 116.22 pts
+MediaBox:            0.00     0.00   306.14   116.22
