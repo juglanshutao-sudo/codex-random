@@ -15,7 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 LIMIT = 64 * 1024 * 1024
-FIELDS = ['label','vocalization','page','board','row','column','presses','route']
+LEGACY_FIELDS = ['label','vocalization','page','board','row','column','presses','route']
+FIELDS = LEGACY_FIELDS + ['kind']
 E = html.escape
 
 def require(condition, message):
@@ -40,11 +41,20 @@ def mapping(entries, location):
     return result
 
 def raster(data):
-    kinds = [(b'\x89PNG\r\n\x1a\n','png'),(b'\xff\xd8\xff','jpeg'),(b'GIF87a','gif'),(b'GIF89a','gif')]
-    for prefix,kind in kinds:
-        if data.startswith(prefix):
-            return 'data:image/'+kind+';base64,'+base64.b64encode(data).decode()
-    return ''
+    # Validate container bounds and opening/closing records before embedding.
+    if (data.startswith(b'\x89PNG\r\n\x1a\n') and data[8:16] == b'\x00\x00\x00\rIHDR'
+            and len(data) >= 57 and b'IDAT' in data[33:-12]
+            and data.endswith(b'\x00\x00\x00\x00IEND\xaeB`\x82')):
+        kind = 'png'
+    elif (data.startswith((b'GIF87a', b'GIF89a')) and len(data) >= 26
+          and data[6:8] != b'\0\0' and data[8:10] != b'\0\0'
+          and b'\x2c' in data[13:-1] and data.endswith(b';')):
+        kind = 'gif'
+    elif data.startswith(b'\xff\xd8\xff') and b'\xff\xda' in data and data.endswith(b'\xff\xd9'):
+        kind = 'jpeg'
+    else:
+        return ''
+    return 'data:image/'+kind+';base64,'+base64.b64encode(data).decode()
 
 def media_source(entry, key, image_paths, archive, names):
     raw = entry.get('data')
@@ -170,10 +180,10 @@ def analyze(source):
         board = boards[p]
         for c in board['cells']:
             if c['kind']=='empty': continue
-            step = f"p{pages[p]} ({c['row']},{c['col']}) {c['label']}"
+            step = f"第 {pages[p]:02d} 页 第 {c['row']} 行第 {c['col']} 列 {c['label']}"
             seq = paths[p]+[step]
             words.append(dict(label=c['label'],vocalization=c['voice'],page=pages[p],board=board['name'],
-                              row=c['row'],column=c['col'],presses=len(seq),route=' → '.join(seq)))
+                              row=c['row'],column=c['col'],presses=len(seq),kind=c['kind'],route=' → '.join(seq)))
             if c['kind']=='link' and c['dst'] not in pages:
                 dst = c['dst']; pages[dst]=len(pages)+1; paths[dst]=seq; todo.append(dst)
     for p in sorted(boards.keys()-pages.keys()):
@@ -200,6 +210,10 @@ def tsv(rows,fields):
     writer.writeheader(); writer.writerows(rows)
     return out.getvalue()
 
+def route_label(word):
+    suffix = '（目标页缺失）' if word.get('kind') == 'broken' else ''
+    return word['route'] + suffix
+
 def render(boards,pages,words):
     sections = []
     for path,n in pages.items():
@@ -225,8 +239,9 @@ def render(boards,pages,words):
 <div class="pan"><div class="grid" style="--rows:{b["rows"]};--cols:{b["cols"]}">{''.join(cells)}</div></div>
 <footer><span>↗ 按标记翻页</span><span>沟通册 · {n:02d}</span></footer></section>''')
     options=''.join(f'<option value="page-{n}">{n:02d}　{E(boards[p]["name"])}</option>' for p,n in pages.items())
-    results=''.join(f'<li><a href="#key-{w["page"]}-{w["row"]}-{w["column"]}" data-term="{E(w["label"]+" "+w["vocalization"])}"><b>{E(w["label"])}</b>　{E(w["board"])} · 第 {w["page"]} 页<span>{E(w["route"])}</span></a></li>' for w in words)
-    return (ROOT/'template.html').read_text().replace('@@BOOK@@',''.join(sections)).replace('@@OPTIONS@@',options).replace('@@WORDS@@',results)
+    results=''.join(f'<li><a href="#key-{w["page"]}-{w["row"]}-{w["column"]}" data-term="{E(w["label"]+" "+w["vocalization"])}"><b>{E(w["label"])}</b>　{E(w["board"])} · 第 {w["page"]} 页<span>{E(route_label(w))}</span></a></li>' for w in words)
+    parts = {'BOOK': ''.join(sections), 'OPTIONS': options, 'WORDS': results}
+    return re.sub(r'@@(BOOK|OPTIONS|WORDS)@@', lambda match: parts[match[1]], (ROOT/'template.html').read_text())
 
 def main():
     p = argparse.ArgumentParser(description='离线沟通板纸册与词汇路径')
@@ -239,9 +254,9 @@ def main():
         require(term,'搜索词不能为空')
         with args.index.open(encoding='utf-8',newline='') as f:
             reader=csv.DictReader(f,delimiter='\t')
-            require(reader.fieldnames==FIELDS,'词汇表列名不符')
+            require(reader.fieldnames in (FIELDS, LEGACY_FIELDS),'词汇表列名不符')
             matches=[w for w in reader if any(term in w[k].casefold() for k in ('label','vocalization'))]
-        for w in matches: print(w['route'])
+        for w in matches: print(route_label(w))
         print(f'{len(matches)} 条路径'); return
     boards,pages,words,notes = analyze(args.input)
     keys=['type','board_id','row','column','detail']

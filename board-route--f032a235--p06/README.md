@@ -15,8 +15,8 @@ python board_route.py find /tmp/my-board-book/index.tsv 水
 
 ```text
 4 张可达板 / 5 张源板 · 17 个可见键 · 7 条诊断
-p1 (1,1) 饮食 → p2 (2,2) 水
-p1 (1,1) 饮食 → p2 (1,1) 饮品 → p4 (2,2) 水
+第 01 页 第 1 行第 1 列 饮食 → 第 02 页 第 2 行第 2 列 水
+第 01 页 第 1 行第 1 列 饮食 → 第 02 页 第 1 行第 1 列 饮品 → 第 04 页 第 2 行第 2 列 水
 2 条路径
 ```
 
@@ -48,9 +48,15 @@ python checks/verify.py /tmp/board-route-verification
 
 ```text
 3 张可达板 / 3 张源板 · 6 个可见键 · 0 条诊断
-p1 (2,2) colors → p3 (2,1) green
+第 01 页 第 2 行第 2 列 colors → 第 03 页 第 2 行第 1 列 green
 1 条路径
 Chromium 156.0.8078.79 offline: 7 boards, 34 slots, PDF pagination, images, keyboard, empty search, 390px layout OK
 ```
 
 验证程序把生成的 HTML 字节送入 Chromium 本地拦截的文档请求，使用离线上下文，再将打印 PDF 重新加载、抽取每页板名并栅格化首页。若 Chromium 不在 PATH，可设 CHROMIUM 指向可执行文件。日常导入和查词无需浏览器自动化环境。
+
+## V2 纸本定位与输入核查
+
+查词路径的每一步同时给出纸页、行和列。搜索“公园”会在 CLI 和网页结果显示“目标页缺失”，方便在翻册前确认该键。第 02 页的“苹果”在第 1 行第 2 列，可与纸样核对。页眉页码和翻页键标签在常规格数提升到 15pt，密集页的键标签会按格数缩小。[第 2 页样张](artifacts/verified/paper-2.png) · [第 4 页样张](artifacts/verified/paper-4.png)
+
+新增的索引列 kind 区分说词、翻页和断链。旧索引仍可查词，重新导入即可取得状态标记。图片嵌入前检查基本容器边界，截断 GIF 回退文字并进审计；受损的内部压缩数据仍可能需要人工查看。含模板标记的词项可原样打印。验证使用可解码 GIF、只有六字节的 GIF、无图键、两个特殊标签和非对角格，另核对了两份 PDF 及五幅屏幕和纸样。[复验输出](artifacts/v2-verify.txt)

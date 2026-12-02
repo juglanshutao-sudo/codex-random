@@ -29,8 +29,8 @@ with tempfile.TemporaryDirectory() as tmp:
     print(cli('build',ROOT/'examples/upstream/links.obz',up))
     print(cli('build',ROOT/'examples/daybook.obz',day))
     assert table(up/'audit.tsv')==[]
-    assert 'p1 (2,2) colors → p3 (2,1) green' in cli('find',up/'index.tsv','gREEn')
-    assert cli('find',day/'index.tsv','水').splitlines()==['p1 (1,1) 饮食 → p2 (2,2) 水','p1 (1,1) 饮食 → p2 (1,1) 饮品 → p4 (2,2) 水','2 条路径']
+    assert '第 01 页 第 2 行第 2 列 colors → 第 03 页 第 2 行第 1 列 green' in cli('find',up/'index.tsv','gREEn')
+    assert cli('find',day/'index.tsv','水').splitlines()==['第 01 页 第 1 行第 1 列 饮食 → 第 02 页 第 2 行第 2 列 水','第 01 页 第 1 行第 1 列 饮食 → 第 02 页 第 1 行第 1 列 饮品 → 第 04 页 第 2 行第 2 列 水','2 条路径']
     audit=table(day/'audit.tsv')
     assert {(n['type'],n['board_id'],n['row'],n['column']) for n in audit}=={
         ('missing_image','food','2','1'),('missing_link','play','2','1'),('unnamed','play','2','3'),('unreachable','unused','0','0'),
@@ -42,6 +42,18 @@ with tempfile.TemporaryDirectory() as tmp:
     single['grid']['rows']=99; single_path.write_text(json.dumps(single))
     assert '行列应在' in cli('build',single_path,tmp/'bad',ok=False)
     assert not (tmp/'bad').exists()
+    assert '公园（目标页缺失）' in cli('find',day/'index.tsv','公园')
+    test_board = dict(format='open-board-0.1',id='regression',name='Clinic',
+                      grid={'rows':1,'columns':3,'order':[[1,2,3]]},
+                      buttons=[dict(id=1,label='Doctor',image_id='truncated'),
+                               dict(id=2,label='@@OPTIONS@@',image_id='ok'),dict(id=3,label='@@WORDS@@')],
+                      images=[dict(id='truncated',data='data:image/gif;base64,R0lGODlh'),
+                              dict(id='ok',data='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==')])
+    single_path.write_text(json.dumps(test_board))
+    special=tmp/'special'
+    cli('build',single_path,special)
+    assert [(r['type'],r['row'],r['column']) for r in table(special/'audit.tsv')]==[('missing_image','1','1')]
+    assert [r['label'] for r in table(special/'index.tsv')]==['Doctor','@@OPTIONS@@','@@WORDS@@']
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM') or shutil.which('chromium'),args=['--no-sandbox'])
         ctx=browser.new_context(viewport={'width':1100,'height':780},offline=True)
@@ -65,7 +77,18 @@ with tempfile.TemporaryDirectory() as tmp:
                     txt=p.get_text().replace(' ','')
                     assert names[i].replace(' ','') in txt,(names[i],txt)
                     assert '打印全册' not in txt
-                if source==day: doc[0].get_pixmap(matrix=fitz.Matrix(.95,.95)).save(OUT/'paper.png')
+                if source==day:
+                    for idx in (0,1,3):
+                        name='paper.png' if idx==0 else f'paper-{idx+1}.png'
+                        doc[idx].get_pixmap(matrix=fitz.Matrix(.95,.95)).save(OUT/name)
+                    # Compare glyph positions on paper for an asymmetric coordinate.
+                    boxes = {k:doc[1].search_for(k)[0] for k in ('饮品','苹果','首页','再来一些','水')}
+                    assert boxes['饮品'].x0 < boxes['苹果'].x0 < boxes['首页'].x0
+                    assert boxes['饮品'].y0 < boxes['再来一些'].y0
+                    assert max(boxes[k].y1 for k in ('饮品','苹果','首页')) < min(boxes[k].y0 for k in ('再来一些','水'))
+        page.locator('#find').fill('公园')
+        assert '公园（目标页缺失）' in page.locator('.results li:visible').inner_text()
+        page.locator('#find').fill('')
         page.screenshot(path=OUT/'desktop.png')
         page.locator('#key-1-1-1').focus();page.keyboard.press('Enter')
         page.wait_for_selector('#page-2.active')
@@ -80,6 +103,12 @@ with tempfile.TemporaryDirectory() as tmp:
         page.locator('body').click(position={'x':1,'y':1});page.evaluate('window.scrollTo(0,0)')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         page.screenshot(path=OUT/'mobile.png')
+        page.set_content((special/'book.html').read_text())
+        assert page.locator('.cell strong').all_inner_texts()==['Doctor','@@OPTIONS@@','@@WORDS@@']
+        assert page.locator('img').count()==1 and page.locator('img').evaluate('el=>el.complete && el.naturalWidth===1')
+        with fitz.open(stream=page.pdf(prefer_css_page_size=True),filetype='pdf') as doc:
+            assert all(doc[0].search_for(word) for word in ('Doctor','@@OPTIONS@@','@@WORDS@@'))
+        print('Broken link marked in both searches; truncated GIF audited, valid GIF decoded; literal template labels preserved in PDF.')
         assert external==[],external
         print('Chromium',browser.version,'offline: 7 boards, 34 slots, PDF pagination, images, keyboard, empty search, 390px layout OK')
         browser.close()
