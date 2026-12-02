@@ -12,7 +12,7 @@
   "title": "Graft Table",
   "summary": "独立玩家通过选骰、嫁接枝条培养相连果园。骰池选取、旋转枝形和网络连通加分。",
   "version": "V3.1",
-  "status": "独立评审中",
+  "status": "已验收",
   "claim_event_id": "20261201-a93e6c-P16-01",
   "claim_commit": "7465ba0bbc726bf0fa4a92091b818a9692fb80c0",
   "research": false,
@@ -53,5 +53,13 @@
   "verification": "node tests/v0.cjs && node tests/verify.cjs && node tests/contracts.cjs && python3 -B tests/transfer.py && python3 -B tests/browser.py",
   "demand_sources": [],
   "v3_1_commit": "bf8320526e6711fcfdca7a6f999106e547afa811",
-  "review": "docs/reviews/independent-v3.md"
+  "review": "docs/reviews/README.md",
+  "reviewers": [
+    {
+      "agent": "/root/visual_c",
+      "role": "independent",
+      "report": "docs/reviews/independent-final.md",
+      "reviewed_commit": "bf8320526e6711fcfdca7a6f999106e547afa811"
+    }
+  ]
 }
