@@ -46,3 +46,9 @@ diff -ru results reproduced
 - Ares Lagae 与 Philip Dutré，2008。查阅论文定义和比较结果中的功率谱、径向均值与各向异性指标。本实验以固定频环内八个扇区的变异衡量单图方向不均，定义与论文的径向统计有别；因此数值不能直接对照。[A Comparison of Methods for Generating Poisson Disk Distributions](https://graphics.cs.kuleuven.be/publications/LD08CMGPD/)
 
 资料查阅日期为 2026-12-01。论文用于方法比较，权利归原作者和出版方。项目的实现、图与数据由本实验生成。运行工具为 Python、NumPy、SciPy、Matplotlib 和 unittest。项目负责人为批次 20261201-003cd6c1 的 P03。独立审查由批次协调者单独留档。
+
+## 连续孔洞与提案次数的后续实验
+
+将点集平铺成九个相邻周期块，枚举中心单元内的 Voronoi 顶点，以周期最近邻距离找到最大空圆的圆心和半径。新表保留原 64×64 网格估计，逐例校验两种半径相差不超过半个网格对角线。576 个点集的输出都附最大空圆圆心。此处“连续”指不受像素网格离散化限制，几何计算仍用浮点数。[逐例坐标和半径](evidence/coverage/cover_trials.csv)
+
+对 32 对种子分别在每次活跃点最多尝试 4、16、30 次时重复实验，两法始终按同一对中的实际提案次数比较。最高预算下，Bridson 减去全局拒绝采样的平均点数依次为 **+1.9375、−1.6875、−2.2500**。相应配对自举区间均未跨过零，方向取决于活跃点的退役规则。在注册的 16 次设置下，连续孔洞半径的平均差为 **−0.002002**，95% 配对自举区间为 **[−0.003193, −0.000751]**。执行 `python -B covering.py --output /tmp/torus-cover` 可重建整个扩展实验。[27 组统计](evidence/coverage/cover_summary.csv)
