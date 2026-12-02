@@ -4,7 +4,7 @@
 
 | 对照 | 直接观察 | 本项目对应能力与差距 |
 | --- | --- | --- |
-| [British Sundial Society · BSS Horizontal Sundial](https://sundialsoc.org.uk/making-sundials/templates/bss-horizontal-sundial/) | 制作者选择最接近自身纬度的预制版，下载晷面与晷针，量南北和东西尺寸检查打印变形，可贴到 6 mm MDF 后加工。该系列覆盖大量英国地点并给出细至三分钟的刻线。 | 两页均给出可实测的双轴标尺，纬度由制作者输入，两半球可用。此处是薄卡纸结构、每刻钟一线，未包含厚板切割补偿或防雨处理。 |
+| [British Sundial Society · BSS Horizontal Sundial](https://sundialsoc.org.uk/making-sundials/templates/bss-horizontal-sundial/) | 制作者选择最接近自身纬度的预制版，下载晷面与晷针，量南北和东西尺寸检查打印变形，可贴到 6 mm MDF 后加工。该系列覆盖大量英国地点并给出细至三分钟的刻线。 | 两页均给出可实测的双轴标尺，纬度由制作者输入，两半球可用。此处是薄卡纸结构，细刻度按每小时的实际空间取 15、30 或 60 分钟，未包含厚板切割补偿或防雨处理。 |
 | [NASA GSFC · The Sundial](https://pwg.gsfc.nasa.gov/stargaze/Sundial.htm) | 纸制水平日晷示例提供两半球版、裁折装配说明，以及 38° 纬度的上午整点角度。它明确讨论时区、夏令时、均时差。 | 用其 7 至 11 时公开角度做外部数值锚点。新模板让折痕与安装线配长，并把磁偏角与太阳时的说明放进操作流程。未做与该纸晷的同期日照读数对照。 |
 | [Sky & Telescope · How to Make a Sundial the Simple Way](https://skyandtelescope.org/astronomy-resources/how-to-make-a-sundial/) | 赤道式纸晷的教学文章使用纸、透明胶与铅笔，要求按半球选择纸样、输入纬度、检查直角和纸的刚性。作者还建议用硬纸板作底板。 | 同样采用易得材料，改为水平读盘和配套立片，折脚固定到硬底板。与该赤道式晷不同，本项目需为每个纬度重画时线；刻线密度在低纬度受限。 |
 
