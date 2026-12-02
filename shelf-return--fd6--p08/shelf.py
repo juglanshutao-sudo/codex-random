@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
-"""Read a shelf scan, produce its move list, and replay the list against the scan."""
+"""Plan shelf relocations, replay instructions, and verify a physical barcode rescan."""
 import argparse
-from contextlib import nullcontext
 import csv
 import json
-import re
 import sys
 
-from shelfcore import Book, check_plan, filing_key, make_plan
+from shelfcore import BARCODE, Book, check_plan, compare_rescan, filing_key, make_plan
 
 
 def source(path):
     if path == "-":
-        return nullcontext(sys.stdin)
+        return open(sys.stdin.fileno(), encoding="utf-8-sig", newline="", closefd=False)
     return open(path, encoding="utf-8-sig", newline="")
 
 
@@ -24,8 +22,6 @@ def read_rows(path, columns, role):
         rows = {}
         try:
             header = next(reader, [])
-            if header:
-                header[0] = header[0].removeprefix("\ufeff")
             if header != columns:
                 raise ValueError(f"{role} line 1: expected CSV header {','.join(columns)}")
             while True:
@@ -37,7 +33,7 @@ def read_rows(path, columns, role):
                     errors.append(f"{role} line {start}: expected {len(columns)} fields, found {len(row)}")
                     continue
                 barcode = row[0]
-                if not re.fullmatch(r"[!-~]+", barcode):
+                if not BARCODE.fullmatch(barcode):
                     errors.append(f"{role} line {start}: barcode must contain visible ASCII without spaces: {barcode!r}")
                 elif barcode in rows:
                     errors.append(f"{role} line {start}: duplicate barcode {barcode!r}, first seen on line {rows[barcode][0]}")
@@ -74,19 +70,42 @@ def load_scan(path, catalog):
     return books
 
 
-def render(plan):
-    records = {r["barcode"]: r for r in plan["scan"]}
+def render_moves(scan, moves):
+    records = {r["barcode"]: r for r in scan}
+
     def describe(barcode):
         label = " ".join(records[barcode]["call_number"].split())
         return f"{barcode} [{label}]"
-    print(f"{len(records)} scanned | {len(plan['anchors'])} stay in place | {len(plan['moves'])} minimum relocations")
-    if not plan["moves"]:
-        print("Shelf is in filing order.")
-        return
-    for i, move in enumerate(plan["moves"], 1):
+
+    for i, move in enumerate(moves, 1):
         before = move["before"]
         destination = "at the right end" if before is None else "immediately before " + describe(before)
         print(f"{i}. Lift {describe(move['barcode'])} and place it {destination}.")
+
+
+def render(plan):
+    print(f"{len(plan['scan'])} scanned | {len(plan['anchors'])} stay in place | {len(plan['moves'])} minimum relocations")
+    if plan["moves"]:
+        render_moves(plan["scan"], plan["moves"])
+    else:
+        print("Shelf is in filing order.")
+
+
+def render_rescan(plan, report):
+    print(f"{report['observed_count']} scanned | {report['expected_count']} expected | {report['matched_count']} matched")
+    if report["status"] == "verified":
+        print("Verified. Every barcode is in its saved target position.")
+    elif report["status"] == "order_mismatch":
+        print(f"Minimum relocations remaining to reach the saved target: {report['minimum_common_relocations']}.")
+        render_moves(plan["scan"], report["moves"])
+    else:
+        for item in report["missing"]:
+            label = " ".join(item["call_number"].split())
+            print(f"Missing {item['barcode']} [{label}] at target position {item['target_position']}.")
+        for item in report["unexpected"]:
+            print(f"Unexpected {item['barcode']} at rescan position {item['rescan_position']} (line {item['rescan_line']}).")
+        print(f"Minimum relocations among matched books alone: {report['minimum_common_relocations']}.")
+        print("Reconcile the inventory and rescan to obtain a full move list.")
 
 
 def unique_fields(pairs):
@@ -110,11 +129,26 @@ def cli():
             command.add_argument("--json", action="store_true", help="emit the replayable plan with scan evidence")
         else:
             command.add_argument("plan_file", help="plan JSON from plan --json, or - for stdin")
+    rescan = commands.add_parser("rescan", help="compare a fresh barcode scan to the saved target shelf")
+    rescan.add_argument("plan_file", help="saved plan JSON with original inventory")
+    rescan.add_argument("observed", help="left-to-right CSV with header barcode, or - for stdin")
+    rescan.add_argument("--json", action="store_true", help="emit inventory differences and remaining relocations")
     args = parser.parse_args()
-    paths = [args.scan, args.catalog, getattr(args, "plan_file", None)]
+    paths = [getattr(args, name, None) for name in ("scan", "catalog", "plan_file", "observed")]
     if paths.count("-") > 1:
         parser.error("only one input can use stdin")
     try:
+        if args.command in {"replay", "rescan"}:
+            with source(args.plan_file) as stream:
+                plan = json.load(stream, object_pairs_hook=unique_fields)
+        if args.command == "rescan":
+            observed = read_rows(args.observed, ["barcode"], "rescan")
+            report = compare_rescan(plan, observed)
+            if args.json:
+                print(json.dumps(report, indent=2))
+            else:
+                render_rescan(plan, report)
+            return 0 if report["status"] == "verified" else 1
         books = load_scan(args.scan, args.catalog)
         if args.command == "plan":
             plan = make_plan(books)
@@ -123,8 +157,6 @@ def cli():
             else:
                 render(plan)
         else:
-            with source(args.plan_file) as stream:
-                plan = json.load(stream, object_pairs_hook=unique_fields)
             result = check_plan(books, plan)
             by_barcode = {b.barcode: b for b in books}
             writer = csv.writer(sys.stdout)

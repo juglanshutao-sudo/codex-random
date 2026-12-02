@@ -10,6 +10,7 @@ CLASS = re.compile(rf"([ABCDEFGHJKLMNPQRSTUVZ][A-Z]{{0,2}}){SPACE}([0-9]{{1,4}})
 CUTTER = re.compile(rf"{SPACE}(?:\.{SPACE})?([A-Z]){SPACE}([0-9]+)")
 YEAR = re.compile(r"[ \t\r\n]+([1-9][0-9]{3})$")
 FORMAT = "shelf-return/lc-subset-v1"
+BARCODE = re.compile(r"[!-~]+")
 
 
 def filing_key(original):
@@ -74,7 +75,7 @@ def stable_target(books):
     return [book.barcode for book in sorted(books, key=lambda book: book.key)]
 
 
-def make_plan(books):
+def move_witness(books):
     kept = anchors(books)
     fixed = set(kept)
     target = stable_target(books)
@@ -84,12 +85,16 @@ def make_plan(books):
         if barcode not in fixed:
             moves.append(dict(barcode=barcode, before=successor))
         successor = barcode
-    plan = dict(format=FORMAT, scan=[book.source() for book in books], anchors=kept,
-                minimum_moves=len(moves), moves=moves, target=target)
     # Replay the actual witness before showing a worker the first instruction.
     if apply_moves([book.barcode for book in books], moves) != target:
         raise RuntimeError("placement witness did not reach the target")
-    return plan
+    return kept, moves, target
+
+
+def make_plan(books):
+    kept, moves, target = move_witness(books)
+    return dict(format=FORMAT, scan=[book.source() for book in books], anchors=kept,
+                minimum_moves=len(moves), moves=moves, target=target)
 
 
 def apply_moves(order, moves):
@@ -161,3 +166,57 @@ def check_plan(books, plan):
     if result != target:
         raise ValueError("replayed instructions did not reach the target order")
     return result
+
+
+def manifest_books(plan):
+    """Recover and validate the embedded inventory for a barcode-only field rescan."""
+    if type(plan) is not dict or type(plan.get("scan")) is not list:
+        raise ValueError("saved plan needs a scan inventory")
+    books, seen, catalog_lines = [], set(), set()
+    last_line = 1
+    for i, record in enumerate(plan["scan"], 1):
+        if type(record) is not dict:
+            raise ValueError(f"invalid record {i} in saved plan")
+        code, label = record.get("barcode"), record.get("call_number")
+        line, catalog = record.get("scan_line"), record.get("catalog_line")
+        if type(code) is not str or not BARCODE.fullmatch(code) or code in seen:
+            raise ValueError(f"invalid or duplicate barcode in saved record {i}")
+        if type(label) is not str or type(line) is not int or line <= last_line:
+            raise ValueError(f"invalid label or scan line in saved record {i}")
+        if "catalog_line" in record:
+            if type(catalog) is not int or catalog < 2 or catalog in catalog_lines:
+                raise ValueError(f"invalid catalog line in saved record {i}")
+            catalog_lines.add(catalog)
+        books.append(Book(code, label, line, catalog, filing_key(label)))
+        seen.add(code)
+        last_line = line
+    if catalog_lines and len(catalog_lines) != len(books):
+        raise ValueError("inconsistent catalog provenance in saved inventory")
+    check_plan(books, plan)
+    return books
+
+
+def compare_rescan(plan, observed):
+    """Compare identities against the original stable target, including equivalent copies."""
+    inventory = {book.barcode: book for book in manifest_books(plan)}
+    rank = {barcode: i for i, barcode in enumerate(plan["target"], 1)}
+    missing = [dict(barcode=b, call_number=inventory[b].call_number, target_position=pos)
+               for b, pos in rank.items() if b not in observed]
+    unexpected = []
+    matched = []
+    for position, (code, (line, _)) in enumerate(observed.items(), 1):
+        if code not in inventory:
+            unexpected.append(dict(barcode=code, rescan_position=position, rescan_line=line))
+        else:
+            matched.append(Book(code, inventory[code].call_number, line, None, (rank[code],)))
+    _, moves, _ = move_witness(matched)
+    if missing or unexpected:
+        status = "inventory_mismatch"
+    elif moves:
+        status = "order_mismatch"
+    else:
+        status = "verified"
+    return dict(format="shelf-return/rescan-v1", status=status, expected_count=len(rank),
+                observed_count=len(observed), matched_count=len(matched), missing=missing,
+                unexpected=unexpected, minimum_common_relocations=len(moves),
+                moves=None if missing or unexpected else moves)

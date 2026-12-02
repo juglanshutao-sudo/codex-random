@@ -13,7 +13,7 @@ python3 shelf.py replay examples/cart.csv plan.json > repaired.csv
 python3 shelf.py plan repaired.csv
 ```
 
-The last command reports zero relocations. Replay simulates the saved instructions against the original scan. To check the physical work, rescan the section in shelf order and run the planner again. [Sample move list](evidence/demo.txt) · [Replay output](evidence/repaired.csv)
+The last command reports zero relocations. Replay simulates the saved instructions against the original scan. To check the physical work against the saved target, scan the barcodes again and use the rescan command below. [Sample move list](evidence/demo.txt) · [Replay output](evidence/repaired.csv)
 
 ### Take a scan
 
@@ -32,6 +32,20 @@ Use `-` for one input on stdin. Source errors go to stderr with exit code 2 and 
 ### Follow the move list
 
 Start with the shelf in scan order, then carry out each numbered instruction from top to bottom. Lift the named volume and insert it immediately left of its named neighbour, or at the far right when the instruction says so. The neighbour is identified by barcode even when a previous step moved it. Positions in a scan cease to be reliable after the first move. In JSON, `"before": null` means the right end.
+
+### Verify the physical shelf
+
+Carry the saved JSON plan to the shelf. Read every barcode again, left to right, into a fresh CSV with the single header `barcode`. The plan contains the inventory and target order, so only these two files are needed.
+
+```sh
+python3 shelf.py rescan evidence/catalog-plan.json examples/rescan-incomplete.csv
+python3 shelf.py rescan evidence/catalog-plan.json examples/rescan-pending.csv
+python3 shelf.py rescan evidence/catalog-plan.json examples/rescan-confirmed.csv --json
+```
+
+The first example has nine scans but one missing and one unexpected volume. It names the missing volume's label and expected position, gives the unexpected volume's observed position, and measures how many lifts would order the eight matched volumes alone. Reconcile the membership and rescan for a full move list. In the second example every volume is present and one lift remains. The third matches the saved target. [Three CLI runs](evidence/rescan-transcript.txt) · [Machine-readable discrepancy](evidence/rescan-mismatch.json)
+
+The check targets exact barcode positions, including the order of copies whose filing keys tie. A switched pair of such copies can satisfy the filing policy while still differing from the saved target. The saved plan supplies the spine labels for rescan instructions. Relabelled books require a new scan with current labels and a new plan. Exit code 0 confirms the exact shelf, 1 reports valid discrepancies and 2 signals invalid input. An inventory mismatch produces `null` for the JSON move list. Every returned full move list is recomputed from the latest observed order.
 
 ## Filing policy
 
@@ -64,7 +78,7 @@ python3 -m unittest -v test_shelf
 python3 shelf.py plan examples/blocked.csv
 ```
 
-The last command is a deliberate rejection. Saved results include the [blocked records](evidence/blocked.txt), [V0 enumeration](evidence/v0.txt), [V1 test run](evidence/tests-v1.txt) and [catalog plan with source rows](evidence/catalog-plan.json). Review history and measured changes are in [ITERATIONS.md](ITERATIONS.md).
+The last command is a deliberate rejection. Saved results include the [blocked records](evidence/blocked.txt), [V0 enumeration](evidence/v0.txt), [V3 test run](evidence/tests-v3.txt) and [catalog plan with source rows](evidence/catalog-plan.json). Review history and measured changes are in [ITERATIONS.md](ITERATIONS.md).
 
 - Yale’s shelflist order supplies the TR647 decimal Cutter sequence, two-Cutter ordering and the undated-before-dated rule used in the tests. Its other local practices illustrate the boundary of this policy. [Yale University Library](https://web.library.yale.edu/book/export/html/820)
 - Kent State’s shelving tutorial covers alphabetic class lines, numeric class lines and split spine labels. The CSV fixtures exercise multiline input. Its volume, copy and location rules remain outside the supported grammar. [Kent State University Libraries](https://www.library.kent.edu/university-libraries/library-congress-tutorial-call-number-and-shelving)

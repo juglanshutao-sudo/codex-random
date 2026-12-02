@@ -7,10 +7,11 @@ from pathlib import Path
 import random
 import subprocess
 import sys
+import tempfile
 import unittest
 from collections import deque
 
-from shelfcore import Book, check_plan, filing_key, make_plan
+from shelfcore import Book, check_plan, compare_rescan, filing_key, make_plan
 from shelf import load_scan
 
 
@@ -178,12 +179,104 @@ class Workflow(unittest.TestCase):
         empty = run("plan", "-", "--json", stdin="\ufeffbarcode,call_number\n")
         self.assertEqual(json.loads(empty.stdout)["moves"], [])
 
+    def test_file_pipe_utf8_and_crlf_parity(self):
+        catalog = (HERE / "examples/catalog.csv").read_bytes().replace(b"\n", b"\r\n")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "catalog.csv"
+            for suffix, expected in [(b"extra,\xc3\xa9\r\n", 0), (b"extra,unscanned\xff\r\n", 2)]:
+                data = b"\xef\xbb\xbf" + catalog + suffix
+                path.write_bytes(data)
+                outputs = []
+                for arg in [str(path), "-"]:
+                    result = subprocess.run([sys.executable, "shelf.py", "plan", "examples/scanner.csv",
+                                             "--json", "--catalog", arg], cwd=HERE, capture_output=True, input=data)
+                    self.assertEqual(result.returncode, expected, (arg, result.stderr))
+                    if expected:
+                        self.assertEqual(result.stdout, b"")
+                        self.assertIn(b"utf-8", result.stderr)
+                    outputs.append(result.stdout)
+                self.assertEqual(*outputs)
+
     def test_shuffled_large_shelf(self):
         sequence = list(range(5000))
         random.Random(20261201).shuffle(sequence)
         books = ranked(sequence)
         plan = make_plan(books)
         self.assertEqual(check_plan(books, plan), list_replay(books, plan))
+
+
+class Rescan(unittest.TestCase):
+    def setUp(self):
+        self.original = "evidence/catalog-plan.json"
+        self.plan = json.loads((HERE / self.original).read_text())
+
+    def test_discrepancies_report_positions_and_scope(self):
+        result = run("rescan", self.original, "examples/rescan-incomplete.csv", "--json")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["status"], "inventory_mismatch")
+        self.assertEqual(report["missing"], [{"barcode": "D-015", "call_number": "QA76.3155 .B45", "target_position": 3}])
+        self.assertEqual(report["unexpected"], [{"barcode": "LOAN-441", "rescan_position": 4, "rescan_line": 5}])
+        self.assertEqual((report["matched_count"], report["minimum_common_relocations"], report["moves"]), (8, 1, None))
+
+    def test_exact_copy_order_and_zero_exit(self):
+        target = self.plan["target"]
+        def inspect(barcodes):
+            return run("rescan", self.original, "-", "--json", stdin="barcode\n"+"\n".join(barcodes)+"\n")
+        verified = inspect(target)
+        self.assertEqual(verified.returncode, 0)
+        self.assertEqual(json.loads(verified.stdout)["moves"], [])
+        swapped = target.copy()
+        i = swapped.index("D-073")
+        swapped[i], swapped[i+1] = swapped[i+1], swapped[i]
+        result = inspect(swapped)
+        self.assertEqual(result.returncode, 1)
+        report = json.loads(result.stdout)
+        self.assertEqual((report["status"], report["minimum_common_relocations"]), ("order_mismatch", 1))
+        move = report["moves"][0]
+        swapped.remove(move["barcode"])
+        swapped.insert(swapped.index(move["before"]), move["barcode"])
+        self.assertEqual(swapped, target)
+
+    def test_invalid_scan_manifest_and_double_stdin(self):
+        dup = run("rescan", self.original, "-", stdin="barcode\nD-1\nD-1\n")
+        self.assertEqual((dup.returncode, dup.stdout), (2, ""))
+        self.assertIn("rescan line 3: duplicate", dup.stderr)
+        both = run("rescan", "-", "-")
+        self.assertEqual((both.returncode, both.stdout), (2, ""))
+        for update in [dict(barcode=[]), dict(barcode="D-014"), dict(call_number=None),
+                       dict(scan_line=True), dict(catalog_line=1), dict(extra=3)]:
+            plan = copy.deepcopy(self.plan)
+            plan["scan"][0].update(update)
+            result = run("rescan", "-", "examples/rescan-pending.csv", stdin=json.dumps(plan))
+            self.assertEqual((result.returncode, result.stdout), (2, ""), update)
+        tampered = self.plan | {"moves": []}
+        result = run("rescan", "-", "examples/rescan-incomplete.csv", stdin=json.dumps(tampered))
+        self.assertEqual((result.returncode, result.stdout), (2, ""))
+
+    def test_empty_membership_cases(self):
+        empty = make_plan([])
+        self.assertEqual(compare_rescan(empty, {})["status"], "verified")
+        only_new = compare_rescan(empty, {"Z": (2, "Z")})
+        self.assertEqual(only_new["status"], "inventory_mismatch")
+        self.assertIsNone(only_new["moves"])
+        only_missing = compare_rescan(self.plan, {})
+        self.assertEqual(len(only_missing["missing"]), len(self.plan["target"]))
+
+    def test_recovery_witness_from_observed_order(self):
+        result = run("rescan", self.original, "examples/rescan-pending.csv", "--json")
+        self.assertEqual(result.returncode, 1)
+        report = json.loads(result.stdout)
+        with (HERE / "examples/rescan-pending.csv").open() as f:
+            physical = [r["barcode"] for r in csv.DictReader(f)]
+        for instruction in report["moves"]:
+            physical.remove(instruction["barcode"])
+            successor = instruction["before"]
+            physical.insert(len(physical) if successor is None else physical.index(successor), instruction["barcode"])
+        self.assertEqual(physical, self.plan["target"])
+        confirmed = run("rescan", self.original, "-", stdin="barcode\n"+"\n".join(physical))
+        self.assertEqual(confirmed.returncode, 0, confirmed.stderr)
+        self.assertIn("Verified", confirmed.stdout)
 
 
 if __name__ == "__main__":
