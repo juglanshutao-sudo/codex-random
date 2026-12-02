@@ -3,7 +3,7 @@ from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from functools import partial
 from pathlib import Path
 from threading import Thread
-import os,json
+import os,json,subprocess
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'evidence'
@@ -34,7 +34,7 @@ with sync_playwright() as p:
  pg.goto(addr);pg.get_by_role('heading',name='Your hand').wait_for()
  assert pg.locator('.card:enabled').count()==2
  pg.screenshot(path=OUT/'desktop.png')
- pg.locator('button[data-action=rules]').click();assert pg.locator('dialog').evaluate('(e)=>e.open');pg.keyboard.press('Escape')
+ pg.locator('button[data-action=rules]').click();assert pg.locator('#guide').evaluate('(e)=>e.open');pg.keyboard.press('Escape')
  pg.keyboard.press('1');assert pg.locator('.hero').inner_text().find('Tide 8')>=0
  pg.get_by_role('button',name='Undo').click();assert 'Flare 6' in pg.locator('.hero').inner_text()
  checks.append('Native guide modal, keyboard play, follow-suit guard, undo')
@@ -67,6 +67,39 @@ with sync_playwright() as p:
  custom=pg.locator('.clue strong').all_inner_texts()
  assert ''.join(custom)=='LWLLW'
  pg.reload();assert ''.join(pg.locator('.clue strong').all_inner_texts())=='LWLLW'
+ # Transmit a non-official target between clean browser contexts.
+ for i in [0,2,3]:pg.locator(f'[data-toggle="{i}"]').click()
+ pg.locator('[data-action=share]').click()
+ assert pg.locator('#ticket-code').input_value()=='ST1-NORTH-.W..W'
+ pg.context.grant_permissions(['clipboard-read','clipboard-write'],origin=addr.rstrip('/'))
+ pg.locator('#copy-code').click();pg.get_by_text('Ticket code copied.').wait_for()
+ ticket_code=pg.evaluate('navigator.clipboard.readText()')
+ pg.screenshot(path=OUT/'share.png')
+ with pg.expect_download() as event:pg.locator('#proof-download').click()
+ event.value.save_as(OUT/'sample-answer.json')
+ verified=subprocess.run(['node','verify.mjs',str(OUT/'sample-answer.json')],cwd=ROOT,capture_output=True,text=True,check=True).stdout.strip()
+ pg.keyboard.press('Escape')
+ recipient=b.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
+ recipient.on('pageerror',lambda e:errors.append(str(e)))
+ recipient.goto(addr)
+ recipient.locator('[data-card="F8"]').tap() # existing station progress
+ recipient.locator('[data-action=receive]').tap()
+ for code,reason in [('ST1-NORTH-.....','multiple'),('ST1-NORTH-WWWWW','no legal')]:
+  recipient.locator('#ticket-code').fill(code);recipient.locator('#receive-submit').tap()
+  assert reason in recipient.locator('#exchange-status').inner_text()
+ recipient.locator('#ticket-code').fill(ticket_code);recipient.locator('#ticket-code').press('Enter')
+ assert recipient.locator('#station').input_value()=='received'
+ assert 'OPEN RESULT' in recipient.locator('.hero-label').inner_text()
+ recipient.locator('[data-card="F1"]').tap();recipient.reload()
+ assert 'WIN REQUIRED' in recipient.locator('.hero-label').inner_text()
+ recipient.screenshot(path=OUT/'received-mobile.png',full_page=True)
+ for card in ['T9','T2','R8','F8']:recipient.locator(f'[data-card="{card}"]').tap()
+ assert 'Contract met' in recipient.locator('.hero').inner_text()
+ recipient.select_option('#station','north')
+ assert 'Tide 8' in recipient.locator('.hero').inner_text()
+ assert 'Solved' not in recipient.locator('.station-note').inner_text()
+ recipient.close()
+ checks+=['Clipboard exchange across isolated browser contexts, ambiguous and impossible codes rejected, custom play resumed after reload, original station progress preserved',verified]
  pg.locator('[data-action=preset]').click();assert 'Filed best: 2' in pg.locator('.result').inner_text()
  pg.locator('[data-action=play]').click();pg.locator('[data-action=restart]').click()
  for card in ['F1','T9','T2','R8','F8']:pg.locator(f'[data-card="{card}"]').click()

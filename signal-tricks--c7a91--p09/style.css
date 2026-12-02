@@ -7,3 +7,5 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 .clue small{color:inherit}.guide-icon{width:11px;height:11px;margin-left:4px;color:var(--rust);vertical-align:baseline}
+
+.top-actions{display:flex;gap:15px}.top-actions .link:first-child{color:var(--teal)}#exchange-form{margin-top:18px}#exchange-form label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}#ticket-code{width:100%;border:1px solid #6d7769;border-radius:3px;background:var(--stock);padding:12px;font:16px var(--mono);color:var(--ink);margin-bottom:12px}#exchange-status:not(:empty){margin-top:12px;font-weight:600}#exchange [hidden]{display:none}@media(max-width:450px){.top-actions{gap:6px}.top-actions .link{font-size:11px;padding-left:4px}.identity{font-size:9px}.guide-icon{width:9px}}

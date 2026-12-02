@@ -1,3 +1,4 @@
+import {readTicket,writeTicket,makeCertificate} from './exchange.mjs';
 import {DEALS} from './deals.mjs';
 import {SUITS,suit,rank,cardName,legalCards,outcome,replay,analyze,compatible,bits} from './solver.mjs';
 import {fresh,restore,books,officialMask,recordContract} from './state.mjs';
@@ -6,7 +7,44 @@ const key='signal-tricks.coastal.v1';
 let state=fresh(),storageOK=true,replayView=null,message='';
 try {state=restore(JSON.parse(localStorage.getItem(key)));} catch {message='Saved data could not be read. A fresh station is ready.';}
 const fmt=n=>String(n).padStart(2,'0');
-const marks={F:'✷',R:'♧',T:'≈'};
+const exchange=document.querySelector('#exchange'),ticketCode=document.querySelector('#ticket-code');
+const sharedPlay=()=>state.mode==='play' && state.shared;
+function routeFor(s,free) {return free?s.draft:sharedPlay()?state.shared.route:s.route;}
+function targetFor(d) {return sharedPlay()?state.shared.target:d.target;}
+function maskFor(d) {return sharedPlay()?state.shared.mask:officialMask(d);}
+function showExchange(sending) {
+ const heading=document.querySelector('#exchange-heading'),help=document.querySelector('#exchange-help');
+ heading.textContent=sending?'Share this ticket':'Open a ticket';
+ help.textContent=sending?'Send this code to a player with Signal Tricks. The optional answer sheet contains the full solution and removal proofs.':'Paste a player’s code to solve their contract. Your station progress is saved separately.';
+ ticketCode.readOnly=sending;
+ ticketCode.value=sending?writeTicket(dNow(),sNow().target,sNow().mask):'';
+ ticketCode.placeholder='ST1-NORTH-WL...';
+ document.querySelector('#receive-submit').hidden=sending;
+ document.querySelector('#copy-code').hidden=!sending;
+ document.querySelector('#proof-download').hidden=!sending;
+ document.querySelector('#exchange-status').textContent='';
+ exchange.showModal();ticketCode.focus();if(sending)ticketCode.select();
+}
+document.querySelector('#exchange-form').addEventListener('submit',e=>{
+ e.preventDefault();if(ticketCode.readOnly)return;
+ try {
+   const ticket=readTicket(ticketCode.value);
+   if(state.shared?.code!==ticket.code)state.shared={...ticket,route:[],solved:null};
+   state.id=ticket.id;state.mode='play';replayView=null;
+   exchange.close();note('Received ticket '+ticket.code+'.');persist();render('.card:not(:disabled)');
+ } catch(err){document.querySelector('#exchange-status').textContent=err.message;ticketCode.focus();}
+});
+document.querySelector('#copy-code').addEventListener('click',async()=>{
+ ticketCode.select();
+ try {await navigator.clipboard.writeText(ticketCode.value);document.querySelector('#exchange-status').textContent='Ticket code copied.';}
+ catch {document.querySelector('#exchange-status').textContent='Code selected. Copy it with your device’s copy command.';}
+});
+document.querySelector('#proof-download').addEventListener('click',()=>{
+ const proof=makeCertificate(ticketCode.value);
+ const url=URL.createObjectURL(new Blob([JSON.stringify(proof,null,2)+'\n'],{type:'application/json'}));
+ const link=document.createElement('a');link.href=url;link.download=proof.ticket+'-answer.json';link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
 const icon=(s)=>({
  F:'<path d="m30 3 4.6 14.7 12.6-8.4-7.8 13.5 15.6 3.4-15.1 5.2 8.6 13.2-13.3-7.9L30 53l-5.2-16.3-13.3 7.9 8.6-13.2L5 26.2l15.6-3.4-7.8-13.5 12.6 8.4Z" fill="currentColor"/><circle cx="30" cy="28" r="5" fill="var(--stock)"/>',
  T:'<g fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"><path d="M6 18q8-9 16 0t16 0t16 0M6 29q8-9 16 0t16 0t16 0M6 40q8-9 16 0t16 0t16 0"/></g>',
@@ -29,12 +67,12 @@ function ticket(d,target,mask,pattern,editing=false){
 }
 function hero(d,route,free){
  const {hand,pattern}=replay(d,route),i=route.length,complete=i===d.hand.length,lead=d.leads[i];
- let title=complete?(free?'Route recorded':pattern===d.target?'Contract met':'Signal missed'):cardName(lead);
- let hint=complete?(pattern===d.target?'All marked results match.':'Review the sequence or undo a card.'):(hand.some(c=>suit(c)===suit(lead))?'Follow '+SUITS[suit(lead)]+'. Select a card below.':'No '+SUITS[suit(lead)]+' left. Play any card.');
- return '<section class="hero"><div class="hero-art"></div><div class="hero-copy"><div class="hero-label"><i></i> '+(complete?'TRANSMISSION CLOSED':'INCOMING LEAD'+(free?'':(officialMask(d)&(1<<i))?' · '+(d.target[i]==='W'?'WIN REQUIRED':'LOSS REQUIRED'):' · OPEN RESULT'))+'</div><h2>'+title+'</h2><p>'+hint+'</p><div class="ticks" aria-label="Trick '+Math.min(i+1,d.hand.length)+' of '+d.hand.length+'">'+d.hand.map((_,j)=>'<i class="'+(j<=i?'lit':'')+'"></i>').join('')+'<span>'+fmt(Math.min(i+1,d.hand.length))+' / '+fmt(d.hand.length)+'</span></div></div></section>';
+ let title=complete?(free?'Route recorded':pattern===targetFor(d)?'Contract met':'Signal missed'):cardName(lead);
+ let hint=complete?(pattern===targetFor(d)?'All marked results match.':'Review the sequence or undo a card.'):(hand.some(c=>suit(c)===suit(lead))?'Follow '+SUITS[suit(lead)]+'. Select a card below.':'No '+SUITS[suit(lead)]+' left. Play any card.');
+ return '<section class="hero"><div class="hero-art"></div><div class="hero-copy"><div class="hero-label"><i></i> '+(complete?'TRANSMISSION CLOSED':'INCOMING LEAD'+(free?'':(maskFor(d)&(1<<i))?' · '+(targetFor(d)[i]==='W'?'WIN REQUIRED':'LOSS REQUIRED'):' · OPEN RESULT'))+'</div><h2>'+title+'</h2><p>'+hint+'</p><div class="ticks" aria-label="Trick '+Math.min(i+1,d.hand.length)+' of '+d.hand.length+'">'+d.hand.map((_,j)=>'<i class="'+(j<=i?'lit':'')+'"></i>').join('')+'<span>'+fmt(Math.min(i+1,d.hand.length))+' / '+fmt(d.hand.length)+'</span></div></div></section>';
 }
 function playBoard(d,s,free){
- const route=free?s.draft:s.route, {hand,pattern}=replay(d,route),i=route.length,lead=d.leads[i],complete=i===d.hand.length;
+ const route=routeFor(s,free), {hand,pattern}=replay(d,route),i=route.length,lead=d.leads[i],complete=i===d.hand.length;
  let legal=complete?[]:legalCards(lead,hand);
  const cards=hand.map((c,j)=>'<button class="card '+suit(c)+'" data-card="'+c+'" aria-label="Play '+cardName(c)+'" '+(legal.includes(c)?'':'disabled')+'><span class="rank">'+rank(c)+'</span>'+glyph(suit(c))+'<span class="suitname">'+SUITS[suit(c)]+'</span><span class="corner" aria-hidden="true">'+rank(c)+'</span></button>').join('');
  let log=route.map((c,i)=>'<li><span>'+fmt(i+1)+' · '+cardName(d.leads[i])+'</span><b>'+cardName(c)+'</b><span>'+(pattern[i]==='W'?'↑ Win':'↓ Lose')+'</span></li>').join('');
@@ -52,7 +90,7 @@ function composer(d,s) {
     if(alt && unique)proofs.push(btn('witness','Remove '+fmt(i+1)+' → '+alt,'proof','data-pattern="'+alt+'" data-removed="'+i+'"'));
  }
  const recorded=s.records[s.target];
- return '<section class="editor"><small>CONTRACT WORKSHOP</small><h2>Clue composer</h2><p>Remove clues until your target is the only possible sequence. Tap a position to toggle it.</p><div class="clue-row">'+toggles+'</div><div class="metrics"><div><strong>'+compatibleSet.length+'</strong><span>matching sequences</span></div><div><strong>'+bits(mask)+' <em>/ '+analysis.minimum+'</em></strong><span>clues / proven minimum</span></div></div><p class="result">'+(unique?(bits(mask)===analysis.minimum?'Minimum reached. ':'Unique sequence. '):'Several sequences fit. ')+(recorded!==undefined?'Filed best: '+bits(recorded)+' clues.':'')+'</p><div class="wrap-actions">'+btn('file','File contract','primary',!unique?'disabled':'')+btn('draft','Play a new target','subtle')+btn('preset','Station target','subtle')+'</div></section><section class="proofs"><div class="sectionhead"><h2>Replay desk</h2></div><p>'+(alt?'This alternative obeys every clue you kept.':proofs.length?'Each row removes one clue, revealing a playable alternative.':'The target is the only sequence even with no clues.')+'</p><div class="proof-list">'+btn('witness','Target → '+s.target,'proof','data-pattern="'+s.target+'"')+(alt?btn('witness','Alternative → '+alt,'proof','data-pattern="'+alt+'"'):proofs.join(''))+'</div></section>';
+ return '<section class="editor"><small>CONTRACT WORKSHOP</small><h2>Clue composer</h2><p>Remove clues until your target is the only possible sequence. Tap a position to toggle it.</p><div class="clue-row">'+toggles+'</div><div class="metrics"><div><strong>'+compatibleSet.length+'</strong><span>matching sequences</span></div><div><strong>'+bits(mask)+' <em>/ '+analysis.minimum+'</em></strong><span>clues / proven minimum</span></div></div><p class="result">'+(unique?(bits(mask)===analysis.minimum?'Minimum reached. ':'Unique sequence. '):'Several sequences fit. ')+(recorded!==undefined?'Filed best: '+bits(recorded)+' clues.':'')+'</p><div class="wrap-actions">'+btn('file','File contract','primary',!unique?'disabled':'')+btn('share','Share ticket','subtle',!unique?'disabled':'')+btn('draft','Play a new target','subtle')+btn('preset','Station target','subtle')+'</div></section><section class="proofs"><div class="sectionhead"><h2>Replay desk</h2></div><p>'+(alt?'This alternative obeys every clue you kept.':proofs.length?'Each row removes one clue, revealing a playable alternative.':'The target is the only sequence even with no clues.')+'</p><div class="proof-list">'+btn('witness','Target → '+s.target,'proof','data-pattern="'+s.target+'"')+(alt?btn('witness','Alternative → '+alt,'proof','data-pattern="'+alt+'"'):proofs.join(''))+'</div></section>';
 }
 function replayDesk(d,s){
  const r=replayView,book=books.get(d.id),witness=book.get(r.pattern),path=witness.route.slice(0,r.index),trace=replay(d,path);
@@ -62,22 +100,26 @@ function replayDesk(d,s){
 }
 function render(focus){
  const d=dNow(),s=sNow(),free=state.mode==='compose' && s.editing,compose=state.mode==='compose',replaying=compose && replayView;
- const route=replaying?books.get(d.id).get(replayView.pattern).route.slice(0,replayView.index):free?s.draft:!compose?s.route:[];
+ const route=replaying?books.get(d.id).get(replayView.pattern).route.slice(0,replayView.index):!compose||free?routeFor(s,free):[];
  const {pattern}=replay(d,route);
- let target=compose?s.target:d.target, mask=free?0:compose?s.mask:officialMask(d);
+ let target=compose?s.target:targetFor(d), mask=free?0:compose?s.mask:maskFor(d);
  if(replaying && Number.isInteger(replayView.removed))mask &= ~(1<<replayView.removed);
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.action===state.mode)));
- const station='<div class="stationbar"><div><span class="station-index">'+fmt(DEALS.indexOf(d)+1)+'</span><label for="station">Station</label><select id="station">'+DEALS.map(item=>'<option value="'+item.id+'" '+(item.id===d.id?'selected':'')+'>'+item.name+'</option>').join('')+'</select></div><span class="station-note">'+(s.solved?'Solved · ':'')+d.hand.length+'-trick deal</span></div>';
+ const received=sharedPlay();
+ const sharedOption=received?'<option value="received" selected>'+d.name+' · received</option>':'';
+ const station='<div class="stationbar"><div><span class="station-index">'+fmt(DEALS.indexOf(d)+1)+'</span><label for="station">Station</label><select id="station">'+sharedOption+DEALS.map(item=>'<option value="'+item.id+'" '+(item.id===d.id&&!received?'selected':'')+'>'+item.name+'</option>').join('')+'</select></div><span class="station-note">'+((received?received.solved:s.solved)?'Solved · ':'')+d.hand.length+'-trick deal</span></div>';
  root.innerHTML=station+'<div class="board"><div class="bench">'+(replaying?replayDesk(d,s):compose&&!free?composer(d,s):playBoard(d,s,free))+'</div>'+ticket(d,target,mask,pattern,free)+'</div>'+(message?'<p class="feedback">'+message+'</p>':'')+(!storageOK?'<p>Browser storage unavailable. This session will last until the tab closes.</p>':'');
  if(focus)root.querySelector(focus)?.focus({preventScroll:true});
 }
 function setTarget(d,s,p){s.target=p;s.mask=(1<<d.hand.length)-1;s.editing=false;replayView=null;}
 function act(action,button){
- const d=dNow(),s=sNow(),free=state.mode==='compose' && s.editing,route=free?s.draft:s.route;
+ const d=dNow(),s=sNow(),free=state.mode==='compose' && s.editing,route=routeFor(s,free);
  let focus;
  message='';
  switch(action){
  case 'rules':dialog.showModal();return;
+ case 'share':showExchange(true);return;
+ case 'receive':showExchange(false);return;
  case 'play':case 'compose':state.mode=action;replayView=null;break;
  case 'undo':if(route.length){route.pop();note('Last card returned to your hand.');focus='.card:not(:disabled)';}break;
  case 'restart':route.length=0;note('Hand restored for this station.');break;
@@ -96,20 +138,20 @@ function act(action,button){
 function playCard(c){
  const d=dNow(),s=sNow(),free=state.mode==='compose' && s.editing;
  if(state.mode!=='play'&&!free)return;
- const route=free?s.draft:s.route,{hand}=replay(d,route),i=route.length;
+ const route=routeFor(s,free),{hand}=replay(d,route),i=route.length;
  if(!hand.includes(c)||!legalCards(d.leads[i],hand).includes(c))return;
  route.push(c);
  note(cardName(c)+' played. '+(outcome(d.leads[i],c)==='W'?'Won':'Lost')+' trick '+(i+1)+'.');
  if(route.length===d.hand.length) {
    const p=replay(d,route).pattern;
    if(free){setTarget(d,s,p);note('New target recorded. Remove clues to compose its contract.');}
-   else if(p===d.target)s.solved=[...route];
+   else if(p===targetFor(d))(sharedPlay()||s).solved=[...route];
  }
  persist();render(free && !s.editing?'[data-toggle]':route.length===d.hand.length?'[data-action=use-route]':'.card:not(:disabled)');
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
- if(b.matches('.close,.close-bottom')){dialog.close();return;}
+ if(b.matches('.close,.close-bottom')){b.closest('dialog').close();return;}
  if(b.dataset.card){playCard(b.dataset.card);return;}
  if(b.dataset.toggle!==undefined){
    const i=Number(b.dataset.toggle);sNow().mask^=1<<i;
@@ -119,10 +161,10 @@ document.addEventListener('click',e=>{
 });
 root.addEventListener('change',e=>{
  if(e.target.id!=='station')return;
- state.id=e.target.value;message='';replayView=null;persist();render('#station');
+ state.shared=null;state.id=e.target.value;message='';replayView=null;persist();render('#station');
 });
 document.addEventListener('keydown',e=>{
- if(dialog.open||e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.target.tagName==='SELECT'||!/^([1-7])$/.test(e.key))return;
+ if(dialog.open||exchange.open||e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.target.tagName==='SELECT'||!/^([1-7])$/.test(e.key))return;
  const card=root.querySelectorAll('.card')[Number(e.key)-1];
  if(card&&!card.disabled){e.preventDefault();playCard(card.dataset.card);}
 });

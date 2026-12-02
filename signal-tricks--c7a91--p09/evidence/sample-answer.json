@@ -1,0 +1,39 @@
+{
+  "format": "signal-tricks-proof/1",
+  "ticket": "ST1-NORTH-.W..W",
+  "target": "LWLLW",
+  "clues": 2,
+  "minimum": 2,
+  "reachable": 6,
+  "solution": [
+    "F1",
+    "T9",
+    "T2",
+    "R8",
+    "F8"
+  ],
+  "removed": [
+    {
+      "trick": 2,
+      "alternatives": 1,
+      "route": [
+        "F1",
+        "T2",
+        "T9",
+        "R8",
+        "F8"
+      ]
+    },
+    {
+      "trick": 5,
+      "alternatives": 2,
+      "route": [
+        "F1",
+        "T9",
+        "T2",
+        "F8",
+        "R8"
+      ]
+    }
+  ]
+}
