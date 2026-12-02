@@ -19,7 +19,7 @@ class Record:
     line: int
     levels: tuple
     encap: str
-    raw_encap: str
+    raw_key: str
     page: str
     types: tuple = ()
 
@@ -86,7 +86,8 @@ def parse(line, number):
         raise ValueError("页码之后还有内容，请每行提供一个索引记录")
     levels = []
     sort = None
-    encap = raw_encap = ""
+    encap = ""
+    raw_key = key
     in_encap = False
     for field, delimiter, offset in fields(key):
         if in_encap:
@@ -101,14 +102,14 @@ def parse(line, number):
             sort_key = field if sort is None else sort
             if not sort_key:
                 raise ValueError("排序键为空")
-            levels.append((sort_key, field if sort is not None else None))
+            levels.append((sort_key, (field or None) if sort is not None else None))
             sort = None
             if delimiter == "|":
-                raw_encap = key[offset + 1:]
+                raw_key = key[:offset]
                 in_encap = True
     if len(levels) > 3:
         raise ValueError("默认 MakeIndex 只支持三级索引")
-    return Record(number, tuple(levels), encap, raw_encap, page.strip())
+    return Record(number, tuple(levels), encap, raw_key, page.strip())
 
 
 def page_types(page, state):
@@ -190,35 +191,59 @@ def markers(directory, source):
     return token
 
 
-def decode(output, tok):
-    groups = {}
-    for part in output.replace("\n", "").split(tok["G"])[1:]:
-        _, part = part.split(tok["1"], 1)
-        gid, body = part.split(tok["D"], 1)
+def framed_items(output, tok):
+    """Native output may wrap between fields. Preserve literal TeX commands."""
+    for part in output.replace(chr(10), "").split(tok["G"])[1:]:
+        depth, rest = part.split(tok["1"], 1)
+        title, delim, body = rest.partition(tok["D"])
         leaves = []
-        for data in body.split(tok["N"]):
+        if delim:
             style = ""
-            if data.startswith(tok["E"]):
-                style, data = data[len(tok["E"]):].split(tok["V"], 1)
-                data = data.removesuffix(tok["X"])
-            start, _, end = data.partition(tok["R"])
-            leaves.append((style, start, end or start))
-        groups[gid] = leaves
-    return groups
+            group = None
+            for data in body.split(tok["N"]):
+                if data.startswith(tok["E"]):
+                    style, data = data[len(tok["E"]):].split(tok["V"], 1)
+                    group = len(leaves) if not data.endswith(tok["X"]) else None
+                closes = data.endswith(tok["X"])
+                if closes:
+                    data = data[:-len(tok["X"])]
+                start, _, end = data.partition(tok["R"])
+                leaves.append((style, start, end or start, group))
+                if closes:
+                    style, group = "", None
+        yield int(depth), title, leaves
+
+
+def decode(output, tok):
+    return {title: leaves for _, title, leaves in framed_items(output, tok)}
 
 
 def native_groups(output, tok):
     """Read actual hierarchy, including parents with no locators of their own."""
-    paths = defaultdict(list)
     stack = []
-    for part in output.replace("\\n", "").split(tok["G"])[1:]:
-        depth, rest = part.split(tok["1"], 1)
-        title, delim, body = rest.partition(tok["D"])
-        stack[int(depth):] = [title]
-        if delim:
-            leaf = tok["G"] + "0" + tok["1"] + "leaf" + tok["D"] + body
-            paths[tuple(stack)].append(decode(leaf, tok)["leaf"])
-    return paths
+    for depth, title, leaves in framed_items(output, tok):
+        stack[depth:] = [title]
+        if leaves:
+            yield tuple(stack), leaves
+
+
+def print_order(directory, tok, groups, source):
+    """Read the original comparator's traversal, even if two printed paths match."""
+    # An encapsulation boundary within a TeX argument can leave unmatched
+    # braces in a key prefix. Change only the outer delimiters in this pass.
+    choices = [chr(i) for i in [*range(1, 9), *range(14, 32)] if chr(i) not in source]
+    if len(choices) < 2:
+        raise ValueError("输入含过多控制字符，无法为排序校样选择独立定界符")
+    left, right = choices[:2]
+    path = Path(directory)
+    style = (path / "locator.ist").read_text()
+    (path / "order.ist").write_text(style + f"arg_open '{left}'\narg_close '{right}'\n")
+    guide = [f"\\indexentry{left}{row.raw_key}|{gid}{right}{left}1{right}" for gid, row in groups.values()]
+    output, log = engine(directory, "order", guide, False, "order.ist")
+    native = list(native_groups(output, tok))
+    if len(native) != len(groups) or any(len(leaves) != 1 for _, leaves in native):
+        raise ValueError("排序校样未能逐一识别原始词条 " + " ".join(d["message"] for d in transcript(log)))
+    return [(path, leaves[0][0]) for path, leaves in native]
 
 
 def pairs(rows):
@@ -235,16 +260,49 @@ def pairs(rows):
     return ranges
 
 
+def page_identity(row):
+    """MakeIndex can print just one spelling for an equal numeric position."""
+    parts = []
+    for kind, label in zip(row.types, row.page.split("-")):
+        if kind == "arabic":
+            value = int(label)
+        elif kind.endswith("-alpha"):
+            value = label[:1]
+        else:
+            total = previous = 0
+            for ch in label.lower():
+                number = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100, "d": 500, "m": 1000}.get(ch, 0)
+                if previous and previous < number:
+                    total += number - previous
+                    previous = 0
+                else:
+                    total += previous
+                    previous = number
+            value = total + previous
+        parts.append((kind, value))
+    return tuple(parts)
+
+
 def explain(leaves, rows):
-    by_page = defaultdict(list)
+    spellings = defaultdict(list)
+    positions = defaultdict(list)
     for rank, row in enumerate(rows):
-        by_page[row.page].append(rank)
+        identity = page_identity(row)
+        positions[identity].append(rank)
+        if identity not in spellings[row.page]:
+            spellings[row.page].append(identity)
+    occurrences = defaultdict(int)
     spans = pairs(rows)
     results = []
-    for style, first, last in leaves:
-        if first not in by_page or last not in by_page:
+    for style, first, last, style_group in leaves:
+        if first not in spellings or last not in spellings:
             raise ValueError("无法将原生页码连接到输入 " + first + "--" + last)
-        low, high = min(by_page[first]), max(by_page[last])
+        signature = (style, first, last)
+        ordinal = occurrences[signature]
+        occurrences[signature] += 1
+        beginning = positions[spellings[first][min(ordinal, len(spellings[first]) - 1)]]
+        ending = positions[spellings[last][min(ordinal, len(spellings[last]) - 1)]]
+        low, high = beginning[0], ending[-1]
         active = [span for span in spans if span[0] <= high and span[1] >= low
                   and rows[span[0]].style == style]
         evidence = []
@@ -263,8 +321,8 @@ def explain(leaves, rows):
         else:
             reason = "implicit" if first != last else "single"
         results.append(dict(first=first, last=last, style=style, reason=reason, lines=sorted(evidence),
-                            anchors=anchors, first_lines=[rows[r].line for r in by_page[first] if rows[r].line in evidence],
-                            last_lines=[rows[r].line for r in by_page[last] if rows[r].line in evidence]))
+                            anchors=anchors, style_group=style_group, first_lines=[rows[r].line for r in beginning if rows[r].line in evidence],
+                            last_lines=[rows[r].line for r in ending if rows[r].line in evidence]))
     return results
 
 
@@ -291,37 +349,26 @@ def analyze(source, implicit=True):
         invalid = {n["line"] for n in native if n["code"] == "native-input"}
         rows = [r for r in parsed if r.line not in invalid]
         groups = {}
-        projection, ledger = [], []
+        ledger = []
         page_state = {}
-        # An unquoted | can fall inside a TeX group. A detached original
-        # encapsulator can therefore contain an unbalanced brace. Use opaque
-        # style names preserving bytewise collation and restore the originals.
-        styles = sorted({r.style for r in rows if r.style})
-        style_ids = {s: f"e{i:08d}" for i, s in enumerate(styles)}
-        style_names = {v: k for k, v in style_ids.items()}
         for row in rows:
             row.types = page_types(row.page, page_state)
-            gid = groups.setdefault(row.levels, f"t{len(groups):08d}")
-            tag = row.mark + style_ids.get(row.style, "")
-            encap = "|" + tag if tag else ""
-            projection.append(f"\\indexentry{{{gid}{encap}}}{{{row.page}}}")
+            gid, _ = groups.setdefault(row.levels, (f"t{len(groups):08d}", row))
             ledger.append(f"\\indexentry{{{gid}|l{row.line:010d}}}{{{row.page}}}")
-        printed, _ = engine(directory, "proof", projection, implicit, "locator.ist")
+        order = print_order(directory, tok, groups, source)
         sorted_lines, _ = engine(directory, "ledger", ledger, False, "locator.ist")
-        leaves, ordering = decode(printed, tok), decode(sorted_lines, tok)
+        ordering = decode(sorted_lines, tok)
+        native_paths = list(native_paths)
+        if len(native_paths) != len(order):
+            raise ValueError("原生校样与排序校样的词条数不一致")
     lookup = {r.line: r for r in rows}
+    level_by_id = {gid: levels for levels, (gid, _) in groups.items()}
     entries = []
-    for levels, gid in groups.items():
-        ordered = [lookup[int(label[1:])] for label, _, _ in ordering[gid]]
-        projected = [(style_names.get(s, s), a, b) for s, a, b in leaves[gid]]
-        key = tuple(display or sort for sort, display in levels)
-        candidates = native_paths[key]
-        if projected in candidates:
-            locators = candidates.pop(candidates.index(projected))
-        elif len(candidates) == 1:
-            locators = candidates.pop()
-        else:
-            raise ValueError("同名显示条目无法唯一连接原生输出 " + " › ".join(key))
+    for (path, locators), (guide_path, gid) in zip(native_paths, order):
+        if guide_path != path:
+            raise ValueError("排序校样与原生输出的词条路径不一致")
+        levels = level_by_id[gid]
+        ordered = [lookup[int(label[1:])] for label, _, _, _ in ordering[gid]]
         entries.append(dict(levels=[{"sort": s, "display": d} for s, d in levels],
                             locators=explain(locators, ordered),
                             records=[dict(line=r.line, page=r.page, types=r.types, mark=r.mark, style=r.style) for r in ordered]))
@@ -347,6 +394,8 @@ def proof(data):
                 label = "\\" + loc["style"] + "{" + label + "}"
             refs = ", ".join("L" + str(i) for i in loc["lines"])
             anchor = ", ".join(f"L{a['open']} → " + (f"L{a['close']}" if a["close"] else "未闭合") for a in loc["anchors"])
+            if loc["style_group"] is not None:
+                refs += f"  （共用封装 #{loc['style_group'] + 1}）"
             text.append(f"  {label}  {REASONS[loc['reason']]}  {refs}" + ("  [" + anchor + "]" if anchor else ""))
         text.append("")
     if data["diagnostics"]:

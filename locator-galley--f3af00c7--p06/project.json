@@ -5,10 +5,16 @@
   "category": "C",
   "project_id": "20261202-f3af00c7-P06",
   "batch_id": "20261202-f3af00c7",
-  "status": "V1 待独立审查",
-  "keywords": ["书籍编辑", "MakeIndex", "LaTeX", "页码范围", "校样"],
+  "status": "V3 候选待独立复验",
+  "keywords": [
+    "书籍编辑",
+    "MakeIndex",
+    "LaTeX",
+    "页码范围",
+    "校样"
+  ],
   "demo": "examples/proof.txt",
   "run": "python3 galley.py examples/book.idx",
-  "version": "V1",
-  "review": null
+  "version": "V3",
+  "review": "P06/root-v1.md，LG-01、LG-02 已修正，待独立复验"
 }
