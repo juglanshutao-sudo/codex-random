@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "title": "图书发行地域声明核对",
+  "category": "C",
+  "claim_event_id": "20261202-aab35e60dc-P15-01",
+  "transaction_id": "abf2fc98-1a3a-480e-a5fe-97cf0284da1c",
+  "attempt_id": "abf2fc98-1a3a-480e-a5fe-97cf0284da1c",
+  "claim_sequence": 1847,
+  "based_on_coordination_commit": "931f323a5a9f88b25c74af67c749b093fd732671",
+  "purpose": "在给定国家清单中，检查每个 ONIX 产品所声明的销售权类别是否重叠、互相矛盾或没有说明。",
+  "main_user_action": "在给定国家清单中，检查每个 ONIX 产品所声明的销售权类别是否重叠、互相矛盾或没有说明。",
+  "core_mechanism": "逐产品展开 PublishingDetail/SalesRights 下指定国家和 WORLD 及国家排除；对明确国家逐条记录适用的声明序号，最后按 ROWSalesRightsType 仅补尚未匹配的国家。输出排他/非排他/不可售、冲突或信息不全。",
+  "inputs_outputs": {
+    "input": "本地 ONIX 3 参考长标签 XML、拟交付的 ISO 两字母国家列表；首版只支持国家和 WORLD 子集",
+    "output": "逐产品、逐市场 CSV 和包含 RecordReference、声明号、原始 type、纳入/排除原因的 JSON 审查清单"
+  },
+  "distinct_from_related_projects": "onix-offer-audit 抽取市场供应方、价格及时点；此工具核对出版社 SalesRights 的国家可售授权、排他与非排他权利、互斥声明和 ROW 补集，输出逐国权利依据。",
+  "project_path": "onix-rights--aab35e--p15",
+  "work_branch": "batch/20261202-aab35e60dc",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:59:18.988613+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动负责人，运行核心验证"
+}

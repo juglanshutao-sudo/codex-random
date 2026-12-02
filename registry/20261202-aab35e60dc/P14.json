@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "title": "会晃的夜宵",
+  "category": "B",
+  "claim_event_id": "20261202-aab35e60dc-P14-01",
+  "transaction_id": "abf2fc98-1a3a-480e-a5fe-97cf0284da1c",
+  "attempt_id": "abf2fc98-1a3a-480e-a5fe-97cf0284da1c",
+  "claim_sequence": 1846,
+  "based_on_coordination_commit": "931f323a5a9f88b25c74af67c749b093fd732671",
+  "purpose": "夜班侍者阿杳独自为散场的小乐队表演最后一桌宵夜。要在乐手各自的休止小节端上指定花盘，还要让留在台上的盘子继续转。四幕有开场、报菜、返场和谢幕。",
+  "main_user_action": "看见鼓手举起三角旗，先在左侧救起快滑下盘杆的星花碟，走两格赶往右侧，趁小号休止取下月花碟端过去。端着碟走时手腾不出来扶杆。可以提早保住全场，也可以让某只盘多摇一拍，救稳后换观众一阵笑。",
+  "core_mechanism": "固定拍驱动原创节目单。每根杆的盘有不同减速量与宽限拍数，跌入摇晃阈值后累积偏移；就地加转提高转速，连续扶稳才能消除将倾的偏移。横移、扶杆、撤盘、端送分别耗拍。每个乐手有边饰与休止窗口，送达才释放双手。一次险救的喝彩按幕、按盘各计一次，防止站桩刷分。第四幕完成三份点心即谢幕，遗落或打碎的花盘由乐手在尾声作不同回应。",
+  "inputs_outputs": {
+    "input": "手写四幕与固定舞台走位、乐手休止提示、五种边饰和键盘节拍指令。排练模式按键前不会流逝，可不靠音频游玩。",
+    "output": "逐拍舞台、临危盘的倾角与宽限拍、休止倒数、洒落或成功送盘的角色反应、结尾节目单以及可重放的演出。"
+  },
+  "distinct_from_related_projects": "已筛 /workspace/claims-aab35e60dc/registry 内转碟、盘子、杂技、马戏、clown、acrobat、juggling 等文本，并查主目录。Last Catch 在摆荡相位内抓住录制的搭档，Flight Word 编译 siteswap 抛接周期。本案无飞行道具或双人动作回放，特色是留在杆上的多只道具持续减速，侍者在维持舞台与撤盘服务间选择。针对被替换的 ferry-of-sounds 与 dialect-locker，本案无隐规则、词表、谜题生成或证据选取。",
+  "project_path": "wobblewaiter--aab35e--p14",
+  "work_branch": "batch/20261202-aab35e60dc",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:59:18.987489+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动负责人，运行核心验证"
+}
