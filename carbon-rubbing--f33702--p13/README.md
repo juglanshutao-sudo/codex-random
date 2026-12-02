@@ -6,15 +6,15 @@
 
 ## 打开与体验
 
-直接打开 [index.html](index.html) 即可离线工作。也可以从此目录执行以下命令，然后访问 http://127.0.0.1:18113 。
+入口是 [index.html](index.html)。从此目录执行以下命令，再用浏览器访问 http://127.0.0.1:18113 。
 
 ```sh
 python -m http.server 18113 --bind 127.0.0.1
 ```
 
-1. 首屏展示 34 笔实际轨迹生成的扇贝印样。点 **Replay** 观察整份配方，或直接在现有画面上叠印。
+1. 首屏展示 34 笔实际轨迹生成的扇贝印样。在纸张正上方可点 **Start blank** 直接开始发现，或先用 **Replay** 观察整份配方。
 2. 点 **Fresh sheet** 换上白纸，先轻轻横扫，再从另一方向加压。**Edge / Face / Broad** 改变接触宽度。鼠标和手指使用压力滑杆，触控笔用自身压力乘以滑杆值。
-3. 换到 **Lanceolate leaf** 或 **Chambered coil** 可发现另一种纹理，切换时会保留当前印样。**Undo** 撤销上一笔，刚换白纸时可恢复前一张。本机资料存储可用时，重开会恢复最后工作的底板。
+3. 换到 **Lanceolate leaf** 或 **Chambered coil** 可发现另一种纹理，切换时会保留该底板最近的印样。点纸面右下角带下划线的编号可输入 0–999999 的种子切换底板变体；刚换种子可用 Undo 恢复。**Undo** 撤销上一笔，刚换白纸时可恢复前一张。本机资料存储可用时，重开会恢复最后工作的底板。
 4. **Save recipe** 保存 JSON，**Load recipe** 在另一个屏幕大小恢复原样。可载入随附的 [34 笔扇贝配方](examples/scallop.json)。**Export print** 导出附有板号、纸面材料和种子编号的 [800 × 616 PNG 样张](evidence/sample-print.png)。
 
 键盘用户可 Tab 到纸面，用方向键移动，Space 放下或抬起石墨，按住 Shift 会扩大步长。Esc 抬笔。浏览器内的 Field guide 可以重读操作说明。
@@ -29,6 +29,7 @@ python -m http.server 18113 --bind 127.0.0.1
 
 ```sh
 node tests/core.cjs
+node tests/contact.cjs
 python tests/browser.py
 ```
 

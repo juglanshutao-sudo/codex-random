@@ -32,6 +32,8 @@
     const n=playing?visibleStrokes:recipe.strokes.length;
     $('count').textContent=n+' stroke'+(n===1?'':'s');
     $('sheetMode').textContent=playing?'Replaying impression':n===0?'Untouched paper':'Working impression';
+    $('tableState').textContent=example&&!playing?'Worked example':'Rubbing table';
+    $('startBlank').hidden=!example||playing;
     $('undo').disabled=playing||(!n&&!recovery[recipe.plate]);
     $('replay').disabled=!recipe.strokes.length;
     $('replay').innerHTML=playing?'<span aria-hidden="true">■</span> Stop':'<span aria-hidden="true">▷</span> Replay';
@@ -64,7 +66,7 @@
     thumbnail(p,b.firstElementChild);
     b.onclick=()=>{
       if(recipe.plate===p.id)return;
-      finish();cabinet[recipe.plate]=recipe;
+      finish();example=false;cabinet[recipe.plate]=recipe;
       loadRecipe(cabinet[p.id]||R.blank(p.id,p.seed),'Plate '+p.number+' is on the table. Drag across the sheet to rub.');
       remember();
     };
@@ -97,7 +99,7 @@
     const s=current; current=null;activeId=null;recipe.strokes.push(s);
     try{R.validate(recipe);}
     catch(e){recipe.strokes.pop();sheet=R.render(recipe);paint();sync();say(e.message+' Start a fresh sheet or undo.');return;}
-    remember();sync();say(storageAvailable?'Stroke recorded.':'Stroke recorded. Save a recipe to keep this session.');
+    example=false;remember();sync();say(storageAvailable?'Stroke recorded.':'Stroke recorded. Save a recipe to keep this session.');
   }
   canvas.addEventListener('pointerdown',e=>{
     if(!e.isPrimary||e.button!==0||playing)return;
@@ -132,15 +134,16 @@
   $('pressure').oninput=e=>{pressure=Number(e.target.value)*10;$('pressureLabel').textContent=e.target.value+'%';};
   for(const b of $('widths').children)b.onclick=()=>{width=Number(b.dataset.width);for(const v of $('widths').children)v.setAttribute('aria-pressed',String(b===v));};
   $('undo').onclick=()=>{
-    finish();if(recipe.strokes.length)recipe.strokes.pop();
+    finish();example=false;if(recipe.strokes.length)recipe.strokes.pop();
     else if(recovery[recipe.plate]){recipe=recovery[recipe.plate];delete recovery[recipe.plate];}
     sheet=R.render(recipe);paint();remember();sync();say('Previous impression restored.');
   };
   $('fresh').onclick=()=>{
-    finish();stopReplay();
+    finish();stopReplay();example=false;
     if(recipe.strokes.length)recovery[recipe.plate]=recipe;
     loadRecipe(R.blank(recipe.plate,recipe.seed),'Fresh paper. Drag from different directions to find its ridges.');remember();
   };
+  $('startBlank').onclick=()=>$('fresh').click();
   $('replay').onclick=()=>{
     finish();
     if(playing){stopReplay();say('Replay stopped. The full impression is back.');return;}
@@ -168,7 +171,7 @@
     const f=e.target.files[0];e.target.value='';if(!f)return;
     try{
       if(f.size>4000000)throw Error('Recipe file exceeds 4 MB.');
-      const r=R.validate(JSON.parse(await f.text()));finish();
+      const r=R.validate(JSON.parse(await f.text()));finish();example=false;
       cabinet[recipe.plate]=recipe;
       loadRecipe(r,'Recipe loaded. Replay it or continue rubbing.');remember();
     }catch(err){say('Could not load. '+err.message);}
@@ -183,6 +186,21 @@
     c.textAlign='right';c.font='12px monospace';c.fillText($('paperRef').textContent,out.width-22,out.height-20);
     out.toBlob(blob=>download(blob,'png'),'image/png');say('Captioned print exported.');
   };
-  $('help').onclick=()=>$('guide').showModal();document.querySelector('.close').onclick=()=>$('guide').close();
+  $('help').onclick=()=>$('guide').showModal();$('closeGuide').onclick=()=>$('guide').close();
+  $('paperRef').onclick=()=>{
+    finish();stopReplay();
+    $('seedValue').value=recipe.seed;$('seedDialog').showModal();$('seedValue').select();
+  };
+  $('closeSeed').onclick=()=>$('seedDialog').close();
+  $('seedForm').onsubmit=e=>{
+    e.preventDefault();
+    const seed=$('seedValue').valueAsNumber;
+    if(!Number.isInteger(seed)||seed<0||seed>999999)return;
+    $('seedDialog').close();
+    if(seed===recipe.seed){say('This specimen is already on the table.');return;}
+    recovery[recipe.plate]=recipe;example=false;
+    loadRecipe(R.blank(recipe.plate,seed),'New specimen on the table. Rub the fresh paper, or Undo to recover the previous sheet.');
+    remember();
+  };
   loadRecipe(recipe,example?'A worked example is open. Rub to add a stroke, or start a fresh sheet.':'Your last impression is open. Rub to continue.');
 })();

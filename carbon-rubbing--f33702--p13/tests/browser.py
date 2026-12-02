@@ -44,7 +44,9 @@ def run(out, url):
         p.locator("#replay").click()
         p.wait_for_function("document.querySelector('#status').textContent.includes('Replay complete')")
         assert digest(p)==sample
-        p.locator("#fresh").click()
+        assert p.locator("#tableState").text_content()=="Worked example" and p.locator("#startBlank").is_visible()
+        p.locator("#startBlank").click()
+        assert not p.locator("#startBlank").is_visible()
         blank=digest(p)
         assert blank!=sample and p.locator("#count").text_content()=="0 strokes"
         p.locator("#undo").click()
@@ -76,8 +78,15 @@ def run(out, url):
         p.locator("#file").set_input_files({"name":"broken.json","mimeType":"application/json","buffer":b'{}'})
         p.wait_for_function("document.querySelector('#status').textContent.includes('Could not load')")
         assert digest(p)==worked
-        p.locator("#help").click();assert p.locator("dialog").is_visible();p.keyboard.press("Escape")
-        assert not p.locator("dialog").is_visible()
+        p.locator("#help").click();assert p.locator("#guide").is_visible();p.keyboard.press("Escape")
+        assert not p.locator("#guide").is_visible()
+        p.locator("#paperRef").click();p.locator("#seedValue").fill("2631");p.locator("#seedForm button[type=submit]").click()
+        assert p.locator("#paperRef").text_content()=="No. 2631" and p.locator("#count").text_content()=="0 strokes"
+        p.locator("#undo").click();assert digest(p)==worked and p.locator("#paperRef").text_content()=="No. 1847"
+        p.locator("#paperRef").click();p.locator("#seedValue").fill("-1");p.locator("#seedForm button[type=submit]").click()
+        assert p.locator("#seedDialog").is_visible() and not p.locator("#seedValue").evaluate("el=>el.validity.valid")
+        p.keyboard.press("Escape")
+        assert digest(p)==worked
         mobile=browser.new_context(viewport={"width":390,"height":844},device_scale_factor=1,is_mobile=True,has_touch=True)
         m=mobile.new_page();m.on("pageerror",lambda exc: errors.append(str(exc)))
         m.goto(url);m.wait_for_function("document.querySelector('#plates').children.length===3")
@@ -85,6 +94,7 @@ def run(out, url):
         m.screenshot(path=out/"mobile.png",full_page=True)
         m.locator("#fresh").click()
         assert digest(m)==blank
+        m.screenshot(path=out/"mobile-fresh.png",full_page=True)
         b=m.locator("#paper").bounding_box()
         cdp=mobile.new_cdp_session(m)
         def touch(kind,xx):
@@ -98,7 +108,7 @@ def run(out, url):
         m.wait_for_function("document.querySelector('#status').textContent.includes('Recipe loaded')")
         assert digest(m)==worked
         assert errors==[],errors
-        print(json.dumps({"browser":"Chromium "+browser.version,"desktop":"1440×900","mobile":"390×844","sampleRGBA":sample,"crossViewportRecipeRGBA":worked,"exportPixels":"matches 800×520 working area inside 800×616 captioned PNG","touch":"CDP touch contact/move/release passed","pageErrors":errors},indent=2,ensure_ascii=False))
+        print(json.dumps({"browser":"Chromium "+browser.version,"desktop":"1440×900","mobile":"390×844","sampleRGBA":sample,"crossViewportRecipeRGBA":worked,"exportPixels":"matches 800×520 working area inside 800×616 captioned PNG","touch":"CDP touch contact/move/release passed","seedControl":"2631 new sheet, original recovered byte-for-byte; -1 rejected","pageErrors":errors},indent=2,ensure_ascii=False))
         browser.close()
 
 if __name__=="__main__":
@@ -110,5 +120,5 @@ if __name__=="__main__":
             try: run(out,f"http://127.0.0.1:{server.server_port}/")
             finally: server.shutdown()
         if args.capture:
-            for name in ["desktop.png","mobile.png","sample-print.png"]:
+            for name in ["desktop.png","mobile.png","mobile-fresh.png","sample-print.png"]:
                 shutil.copyfile(out/name,ROOT/"evidence"/name)
