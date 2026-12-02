@@ -1,0 +1,12 @@
+graph 1 3.8333 2.8194
+node "T1-070" 1.0417 2.25 1.9028 0.5 "T1-070 = T1-071" solid box black lightgrey
+node "T1-081" 0.45833 1.25 0.91667 0.5 "T1-081" solid box black lightgrey
+node "T1-082" 1.625 1.25 0.91667 0.5 "T1-082" solid box black lightgrey
+node "T1-090" 1.0417 0.25 0.91667 0.5 "T1-090" solid box black lightgrey
+node "T3-001" 2.2083 0.25 0.91667 0.5 "T3-001" solid box black lightgrey
+node "T4-025" 3.375 0.25 0.91667 0.5 "T4-025" solid box black lightgrey
+edge "T1-081" "T1-070" 4 0.60253 1.5042 0.67034 1.6172 0.75259 1.7543 0.82749 1.8791 solid black
+edge "T1-082" "T1-070" 4 1.4808 1.5042 1.413 1.6172 1.3307 1.7543 1.2558 1.8791 solid black
+edge "T1-090" "T1-081" 4 0.89747 0.50421 0.82966 0.61724 0.74741 0.75432 0.67251 0.87915 solid black
+edge "T1-090" "T1-082" 4 1.1859 0.50421 1.2537 0.61724 1.3359 0.75432 1.4108 0.87915 solid black
+stop
