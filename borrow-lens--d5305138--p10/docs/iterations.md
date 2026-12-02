@@ -25,8 +25,11 @@
 - 结果：verdict=`pass`，findings=[]；24 条实际命令、6 个自写语义反例、33 项原测试、保存重开和隔离安装。没有应当伪造出来的修正或复验事项，V1 源码保持原样进入下一阶段。
 - 新版边界：这一独立通过只覆盖上述 V1 源码；不自动为之后的 V3 代码签发结论。评审与作者均指出 why-live 路径的解释差距，作为 V3 目标。
 
-## V3 · 最短 future-use 解释（正在实施）
+## V3 · 最短 future-use 解释（实现完成，待独立复验）
 
-当前 loop-conflict 例在 write 点显示 reader 活跃，但使用者需手工沿回边查找下一次 use。这是实际输出与 Rust Book last-use 解释能力之间的具体差距。建议增加：对每条冲突借用生成从诊断点到下一次 use、且不跨 rebind 的最短 CFG 路径；在 JSON/text/DOT 中标出对应使用源行，明确该路径是 liveness 的语法证据，而不是第二条可执行 witness。若独立评审发现更严重的缺口，优先处理其真实发现。
-
-不把改版本号、重跑测试、文档补充或无变化复核计作 V3 实质迭代。
+- 目标：解决真实 loop 报告中需要手动追溯“n5 经 n6 回到 n3 的下一次 use”的解释差距。先冻结 `docs/v3-design.md` 并运行缺失 why_live 的 known-answer 测试，实际失败保存在 `evidence/v3/red-tests.txt`。
+- 实质变化：新增 `explanations.py` 的 BFS 最短 use-before-rebind 路径；BL004 的独立 `why_live` schema、源行/边/目标 use；默认文本路径、details 指令展开、带标签的 DOT 虚线与 `--dot-focus`。词法模式解释绑定存续，不伪造 NLL 路径。增加明确防混淆字段和内部解释分歧检查。包升级 1.1.0，原 parser/具体解释器语义没有改动。
+- 验证：48 项测试通过；独立枚举 96 CFG / 8,504 简单路径前缀 / 1,920 查询，990 个有路径、930 个无路径，存在性/有效性/最短性均匹配；原 180 CFG 双实现对照继续通过。13 个 CLI 场景、十份 V1 语义与完整具体 trace 一致；新旧 witness 重放成功，why_live 冒充 witness 被拒；budget 仍为 incomplete/inconclusive。
+- 产品变化：循环例明确输出 n5→n6→n3、2 边、line 12 `use reader`；常量 false 分支保留纯语法解释；may-only 借用例有解释但 0 个实际 witness。三张实际 Graphviz 图均已打开作者自查。对照在 `evidence/v3/before-after.json`。
+- 保存和安装：全量新证据在 `evidence/v3/`；33 个 V1 生产证据文件逐 SHA 不变。评审文件只观察不写入，授权评审补充不被恢复或覆盖。源码运行前后哈希一致；离线重建并从隔离安装运行 1.1.0 的 why-live 与 DOT 聚焦成功。
+- 剩余：需 `/root/review_systems` 对冻结新版本独立复验。当前只宣称实现与作者验证完成，不能把 V1 pass 当作 V3 pass；未宣称 Rust/Polonius 兼容或形式证明。

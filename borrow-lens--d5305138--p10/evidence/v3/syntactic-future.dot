@@ -1,0 +1,18 @@
+digraph BorrowLens {
+  rankdir=TB;
+  graph [label="Borrow Lens 1.1.0\nred nodes: witnessed error | amber: static may\nteal dashes: why-live syntax, NOT execution\nwhy-live focus: D001", labelloc=t, bgcolor="white", fontname="sans-serif", fontsize=12];
+  node [shape=box, fontname="monospace", fontsize=11, style="rounded,filled", fillcolor="#f5f5f2"];
+  n0 [label="n0 | line 9 | start\nnew document\nlive: take_use", fillcolor="#f5f5f2", style="rounded,filled"];
+  n0 -> n1 [label=""];
+  n1 [label="n1 | line 10 | start\nborrow reader = &document\nlive: document, take_use", fillcolor="#f5f5f2", style="rounded,filled"];
+  n1 -> n2 [label=""];
+  n2 [label="n2 | line 11 | start\nwrite document\nlive: document, reader, take_use", fillcolor="#ffd4cb", style="rounded,filled"];
+  n2 -> n3 [label="why-live D001", color="#167c80", fontcolor="#167c80", style=dashed, penwidth=2];
+  n3 [label="n3 | line 12 | start\nbranch take_use ? read : done\nlive: reader, take_use", fillcolor="#f5f5f2", style="rounded,filled"];
+  n3 -> n4 [label="true\nwhy-live D001", color="#167c80", fontcolor="#167c80", style=dashed, penwidth=2];
+  n3 -> n6 [label="false"];
+  n4 [label="n4 | line 14 | read\nuse reader\nlive: reader\nnext use for D001 (syntax)", fillcolor="#f5f5f2", style="rounded,filled", color="#167c80", penwidth=2, peripheries=2];
+  n4 -> n5 [label=""];
+  n5 [label="n5 | line 15 | read\nreturn\nlive: -", fillcolor="#f5f5f2", style="rounded,filled"];
+  n6 [label="n6 | line 17 | done\nreturn\nlive: -", fillcolor="#f5f5f2", style="rounded,filled"];
+}

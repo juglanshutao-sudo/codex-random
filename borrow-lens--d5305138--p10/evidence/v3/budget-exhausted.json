@@ -1,0 +1,146 @@
+{
+  "concrete": {
+    "budgets": {
+      "max_saved_witnesses": 32,
+      "max_states_total": 100000,
+      "max_steps_per_input": 1
+    },
+    "closed_cycles": 0,
+    "complete": false,
+    "error_inputs": 0,
+    "fixed_inputs": {},
+    "input_assignments_checked": 1,
+    "input_assignments_total": 1,
+    "interpretation": "Each input stops at its first error. Closed cycles prove safety only in this finite IR, not termination.",
+    "outcomes": [
+      {
+        "inputs": {},
+        "next_node": 1,
+        "outcome": "budget",
+        "reason": "max_steps",
+        "steps": 1
+      }
+    ],
+    "scope": "all_boolean_inputs",
+    "states_executed": 1,
+    "truncations": [
+      "max_steps"
+    ],
+    "witnesses": []
+  },
+  "exit_code": 3,
+  "internal_unmatched_errors": [],
+  "lifetime_mode": "nll",
+  "schema": "borrow-lens-report/v1",
+  "scope_notice": "Custom finite ownership IR, not Rust. Static may diagnostics include syntactic CFG paths. Concrete execution stops at each input's first error.",
+  "source": {
+    "name": "examples/safe_cycle.own",
+    "sha256": "6ff67a25a304ad44ee0ba67d76c7b476543a3d4641132ad09423762c6b22005d"
+  },
+  "static": {
+    "diagnostics": [],
+    "explanation_failures": [],
+    "fixed_points": {
+      "liveness": {
+        "changed_nodes": 5,
+        "converged": true,
+        "worklist_visits": 8
+      },
+      "ownership": {
+        "converged": true,
+        "worklist_visits": 4
+      }
+    },
+    "loan_regions": [],
+    "nodes": [
+      {
+        "block": "start",
+        "id": 0,
+        "live_in": [],
+        "live_out": [
+          "buffer"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 10,
+          "line": 4
+        },
+        "successors": [
+          1
+        ],
+        "text": "new buffer"
+      },
+      {
+        "block": "start",
+        "id": 1,
+        "live_in": [
+          "buffer"
+        ],
+        "live_out": [
+          "buffer"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 11,
+          "line": 5
+        },
+        "successors": [
+          2
+        ],
+        "text": "jump repeat"
+      },
+      {
+        "block": "repeat",
+        "id": 2,
+        "live_in": [
+          "buffer"
+        ],
+        "live_out": [
+          "buffer"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 10,
+          "line": 7
+        },
+        "successors": [
+          3
+        ],
+        "text": "use buffer"
+      },
+      {
+        "block": "repeat",
+        "id": 3,
+        "live_in": [
+          "buffer"
+        ],
+        "live_out": [
+          "buffer"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 11,
+          "line": 8
+        },
+        "successors": [
+          2
+        ],
+        "text": "jump repeat"
+      }
+    ],
+    "semantics": "syntactic_cfg_nll"
+  },
+  "status": "inconclusive",
+  "summary": {
+    "concrete_complete": false,
+    "concrete_error_inputs": 0,
+    "confirmed_diagnostics": 0,
+    "saved_witnesses": 0,
+    "static_diagnostics": 0
+  },
+  "version": "1.1.0"
+}

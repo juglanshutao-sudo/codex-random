@@ -1,0 +1,42 @@
+[
+  {
+    "case": "last-use-nll",
+    "v1_semantics_and_concrete_traces_equal": true
+  },
+  {
+    "case": "last-use-lexical",
+    "v1_semantics_and_concrete_traces_equal": true
+  },
+  {
+    "case": "borrow-conflict",
+    "v1_semantics_and_concrete_traces_equal": true
+  },
+  {
+    "case": "may-only",
+    "v1_semantics_and_concrete_traces_equal": true
+  },
+  {
+    "case": "loop-conflict",
+    "v1_semantics_and_concrete_traces_equal": true
+  },
+  {
+    "case": "safe-cycle",
+    "v1_semantics_and_concrete_traces_equal": true
+  },
+  {
+    "case": "budget-exhausted",
+    "v1_semantics_and_concrete_traces_equal": true
+  },
+  {
+    "case": "move-error",
+    "v1_semantics_and_concrete_traces_equal": true
+  },
+  {
+    "case": "drop-order",
+    "v1_semantics_and_concrete_traces_equal": true
+  },
+  {
+    "case": "user-template",
+    "v1_semantics_and_concrete_traces_equal": true
+  }
+]

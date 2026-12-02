@@ -1,0 +1,228 @@
+{
+  "diagnostic": {
+    "code": "BL004",
+    "file": "examples/loop_conflict.own",
+    "loan": 1,
+    "message": "access to 'buffer' conflicts with shared loan L1",
+    "node": 5,
+    "span": {
+      "column": 3,
+      "length": 12,
+      "line": 15
+    },
+    "subject": "buffer"
+  },
+  "id": "W001",
+  "inputs": {
+    "stop": false
+  },
+  "lifetime_mode": "nll",
+  "node_path": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "schema": "borrow-lens-witness/v1",
+  "source_name": "examples/loop_conflict.own",
+  "source_sha256": "402e7f0ab980b2d00913b126c0d438bf37e0fcd80fad01f00d9fe35ee2b1d366",
+  "trace": [
+    {
+      "after": {
+        "booleans": {
+          "stop": false
+        },
+        "owners": {
+          "buffer": "alive"
+        },
+        "references": {
+          "reader": "uninitialized"
+        }
+      },
+      "before": {
+        "booleans": {
+          "stop": false
+        },
+        "owners": {
+          "buffer": "uninitialized"
+        },
+        "references": {
+          "reader": "uninitialized"
+        }
+      },
+      "instruction": "new buffer",
+      "node": 0,
+      "span": {
+        "column": 3,
+        "length": 10,
+        "line": 8
+      },
+      "step": 0
+    },
+    {
+      "after": {
+        "booleans": {
+          "stop": false
+        },
+        "owners": {
+          "buffer": "alive"
+        },
+        "references": {
+          "reader": 1
+        }
+      },
+      "before": {
+        "booleans": {
+          "stop": false
+        },
+        "owners": {
+          "buffer": "alive"
+        },
+        "references": {
+          "reader": "uninitialized"
+        }
+      },
+      "instruction": "borrow reader = &buffer",
+      "node": 1,
+      "span": {
+        "column": 3,
+        "length": 23,
+        "line": 9
+      },
+      "step": 1
+    },
+    {
+      "after": {
+        "booleans": {
+          "stop": false
+        },
+        "owners": {
+          "buffer": "alive"
+        },
+        "references": {
+          "reader": 1
+        }
+      },
+      "before": {
+        "booleans": {
+          "stop": false
+        },
+        "owners": {
+          "buffer": "alive"
+        },
+        "references": {
+          "reader": 1
+        }
+      },
+      "instruction": "jump head",
+      "node": 2,
+      "span": {
+        "column": 3,
+        "length": 9,
+        "line": 10
+      },
+      "step": 2
+    },
+    {
+      "after": {
+        "booleans": {
+          "stop": false
+        },
+        "owners": {
+          "buffer": "alive"
+        },
+        "references": {
+          "reader": 1
+        }
+      },
+      "before": {
+        "booleans": {
+          "stop": false
+        },
+        "owners": {
+          "buffer": "alive"
+        },
+        "references": {
+          "reader": 1
+        }
+      },
+      "instruction": "use reader",
+      "node": 3,
+      "span": {
+        "column": 3,
+        "length": 10,
+        "line": 12
+      },
+      "step": 3
+    },
+    {
+      "after": {
+        "booleans": {
+          "stop": false
+        },
+        "owners": {
+          "buffer": "alive"
+        },
+        "references": {
+          "reader": 1
+        }
+      },
+      "before": {
+        "booleans": {
+          "stop": false
+        },
+        "owners": {
+          "buffer": "alive"
+        },
+        "references": {
+          "reader": 1
+        }
+      },
+      "branch_taken": false,
+      "instruction": "branch stop ? done : mutate",
+      "node": 4,
+      "span": {
+        "column": 3,
+        "length": 27,
+        "line": 13
+      },
+      "step": 4
+    },
+    {
+      "before": {
+        "booleans": {
+          "stop": false
+        },
+        "owners": {
+          "buffer": "alive"
+        },
+        "references": {
+          "reader": 1
+        }
+      },
+      "error": {
+        "code": "BL004",
+        "file": "examples/loop_conflict.own",
+        "loan": 1,
+        "message": "access to 'buffer' conflicts with shared loan L1",
+        "node": 5,
+        "span": {
+          "column": 3,
+          "length": 12,
+          "line": 15
+        },
+        "subject": "buffer"
+      },
+      "instruction": "write buffer",
+      "node": 5,
+      "span": {
+        "column": 3,
+        "length": 12,
+        "line": 15
+      },
+      "step": 5
+    }
+  ]
+}

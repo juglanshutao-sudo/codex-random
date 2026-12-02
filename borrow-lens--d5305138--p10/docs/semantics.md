@@ -99,3 +99,17 @@ Liveness：`OUT[n]=union(IN[s])`；`IN[n]=USE[n] ∪ (OUT[n]−DEF[n])`。所有
 | BL007 | self move |
 
 输入语法/文件错误使用 INPUT_ERROR/IO_ERROR，不伪装为所有权错误。文本报告源位置指向整条指令；JSON 另带冲突 loan 的来源位置。
+
+## 9. 工具 1.1.0 的 why-live 解释（IR 语义仍为 1.0）
+
+BL004 诊断新增 `why_live` 字段。它独立于执行 witness，schema 为 `borrow-lens-liveness-explanation/v1`；report 与 witness 的原 schema 不变，报告仅增加字段。
+
+NLL 下，解释从当前冲突点 n 开始，按语法 CFG 找到同引用 r 的第一条 use/write/drop 指令；路径内部不得含同引用的 use/write/drop（否则那才是首个 use），不得跨过重新绑定 r 的 borrow。drop 是使用在前、kill 在后，因此可成为目标。开始点本身若使用 r，允许零条边；开始点若重绑 r，不能用之后的新绑定解释旧 loan。其他引用的 rebind 不杀死 r。
+
+最短度量是 CFG 边数。BFS 按 successor 原顺序展开，每节点只记录第一次前驱；并列路径按 true、false 的已有 successor 顺序稳定选择。最短路径不需要重复节点，但可以包含跳向更早控制点的循环回边。每次 `(start,ref)` 查询时间 O(V+E)、空间 O(V)，同一报告内缓存重复查询。
+
+数据包含 node_path、逐点源行和指令、边的 successor index 与语法分支值、target_use、edge_count、引用与 loan、源哈希。`execution_witness=false`、`branch_feasibility=not_checked` 明确限制解释强度。它不带具体输入，不验证该分支能实际取到，更不是在已经失败的操作之后继续执行。replay 只接受原 witness schema，拒绝解释 schema。
+
+Lexical 下 `kind=lexical_binding`，原因是 may-state 中绑定仍在，node_path 为空、target_use 为 null；该模式不要求未来使用，因此不借路径解释改变原规则。NLL 若声明冲突但找不到路径，会记录 `static.explanation_failures` 并返回 internal_disagreement/4，不生成虚构路径。
+
+文本默认显示最短路径，details 展开指令；DOT 用带文字的青色虚线标记，目标 use 用双边框。`--dot-focus D001` 只选择高亮项，JSON 和其他分析结果不被过滤。保留红/黄色节点的独立错误证据分类；不把静态边高亮当成执行 trace。

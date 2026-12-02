@@ -2,7 +2,7 @@
 
 输入自己的所有权小程序，看到资源在哪里移动、借用何时结束、哪次访问产生冲突，并把具体错误路径保存后重放。
 
-**这是一个具有明确语义的自定义 IR 工具，不是 Rust 编译器，也不接受 Rust 源码。** V1 已实现；独立 V2 评审与 V3 深化尚待完成。
+**这是一个具有明确语义的自定义 IR 工具，不是 Rust 编译器，也不接受 Rust 源码。** 当前工具版本 **1.1.0**，新增最短 why-live 解释路径。V1 已通过独立 V2 评审；V3 已实现并完成作者验证，等待独立新版本复验。没有把旧版本的通过自动沿用到新版。
 
 ## 先运行
 
@@ -66,7 +66,7 @@ python3 -m borrow_lens replay my-work.own results/witnesses/W001.json --format j
 | `static_may_only` / 1 | 静态保守报警，完整检查的选定输入没有实际错误 | 检查分支相关性及输入范围；不能伪装成 witness |
 | `inconclusive` / 3 | 解释器预算耗尽，未发现错误也不表示无错 | 提高预算或指定一组输入 |
 | 输入/IO错误 / 2 | 语法、路径、编码、参数或 witness 校验失败 | 按行列与提示修正后重试 |
-| `internal_disagreement` / 4 | 解释器出现静态未覆盖的具体错误 | 保留源文件和 JSON，作为工具缺陷报告 |
+| `internal_disagreement` / 4 | 具体错误未被静态覆盖，或 NLL 冲突找不到对应 future-use 路径 | 保留源文件和 JSON，作为工具缺陷报告 |
 
 **`static_may` 与 `confirmed` 是不同证据等级。** 静态分析在分支合流处取可能状态的并集，不记布尔条件之间的相关关系；它也会继续分析错误后的语法路径。解释器按实际布尔值执行，只在每个输入的**第一个错误**停下。因此一个没有 witness 的静态诊断可能来自不可行分支组合，也可能位于更早的错误之后。缺少 witness 不自动证明不可达。
 
@@ -79,6 +79,41 @@ python3 -m borrow_lens analyze examples/safe_cycle.own --max-steps 1
 ```
 
 第一例保留 1 条静态 may、0 条 witness，两个布尔输入均完整执行；第二例给出循环回边维持借用的真实错误；第三例明确返回 3。默认预算为每输入 10,000 步、总计 100,000 状态、最多保存 32 种不同首次错误的 witness。
+
+## 新增：为什么借用到这里还没结束
+
+1.1.0 会在每条 BL004 冲突下直接显示最短 **语法 CFG** future-use 路径。例如循环例的实际输出包含：
+
+```text
+Why live [STATIC CFG; not an execution witness]: 'reader'
+Shortest use-before-rebind path (2 edges): n5(line 15) -> n6(line 16) -> n3(line 12)
+Next use at line 12: use reader
+```
+
+这回答了“写入这一刻为什么 reader 仍活跃”：从第 15 行写入处，经第 16 行的跳转，下一圈还能到达第 12 行的引用使用。路径按 CFG 边数最短，不能跨越同一引用的重新绑定；`drop reader` 本身算最后一次使用，可以作为终点。`--details` 会展开沿途每条指令。
+
+**why-live 是静态解释，不是 W001 的执行续篇。** 实际执行 witness 从 entry 到首次错误就停止；why-live 描述 CFG 中维持生命周期的可能后续使用，不判断布尔分支能否真正取到。即使某个条件固定为 false，其 true 支路仍属于本 IR 的语法生命周期规则。JSON 明确保存 `execution_witness=false`、`branch_feasibility=not_checked`，采用独立的 `borrow-lens-liveness-explanation/v1` schema；把这个对象交给 replay 会被拒绝。
+
+保存 JSON 和带解释的图，或聚焦一个诊断：
+
+```bash
+mkdir -p results
+python3 -m borrow_lens analyze examples/loop_conflict.own --details
+python3 -m borrow_lens analyze examples/loop_conflict.own --format json --output results/loop.json --dot results/loop.dot --dot-focus D001 --witness-dir results/witnesses
+dot -Tpng results/loop.dot -o results/loop.png
+```
+
+DOT 的青色虚线及 `why-live D001` 文字表示语法解释，双边框表示其目标 use；红/黄色节点仍分别表示已确认错误/静态可能错误。`--dot-focus` 只选择图中高亮的解释，完整报告、执行范围和退出码保持原样。没有 Graphviz 也可使用全部文本、JSON、DOT 导出和重放功能。
+
+两个新反例帮助读懂证据差别：
+
+```bash
+python3 -m borrow_lens analyze examples/syntactic_future.own
+python3 -m borrow_lens analyze examples/why_live_may.own
+python3 -m borrow_lens analyze examples/loop_conflict.own --max-steps 1
+```
+
+第一例的 `take_use` 初始为 false，但解释中仍显示通向 future use 的 true 语法边；实际 witness 在之前的 write 处停止。第二例的关联分支让 bind 和 write 不会在同一执行发生，仍有静态解释，但 **0 个具体错误 witness**。第三例即使有完整静态解释，仍因执行预算不足返回 `inconclusive`。词法模式只显示“绑定仍存在”的原因，不伪造一个并非该模式所需的 future-use 路径。
 
 ## IR 速查
 
@@ -105,7 +140,7 @@ python3 -m borrow_lens analyze examples/safe_cycle.own --max-steps 1
 
 ## 如何产生证据
 
-`model.py` 只解析和构造 CFG。`analysis.py` 用 worklist 求引用/变量 liveness 与所有权 may 状态的固定点，完成后再诊断。`interpreter.py` 不导入分析模块，按具体状态执行；它另用图搜索判定“重新定义前是否存在后续引用使用”。两者只共享 parser/CFG。每次 analyze 都自动比较具体错误是否包含于静态结果。
+`model.py` 只解析和构造 CFG。`analysis.py` 用 worklist 求引用/变量 liveness 与所有权 may 状态的固定点，完成后再诊断。`interpreter.py` 不导入分析模块，按具体状态执行；它另用图搜索判定“重新定义前是否存在后续引用使用”。两者只共享 parser/CFG。新增 `explanations.py` 用 BFS 找最短解释，独立于前两套计算，不决定 liveness 或改变执行。每次 analyze 都自动比较具体错误是否包含于静态结果。
 
 NLL 的确切定义是 **语法 CFG 上的 future-use**，并非依具体布尔值修剪后的路径专属生命周期。解释器也执行这个明确规定的 IR 语义。这个选择让两种实现可以独立比较，并避免截断 trace 人为缩短借用导致伪见证。它比完整 Rust/Polonius 模型简单很多。
 
@@ -123,8 +158,10 @@ JSON 包含 source 哈希、配置、固定点统计、CFG、live-in/out、loan 
 | `examples/drop_order.own` | 借用活跃期间提前 drop 资源 |
 | `examples/safe_cycle.own` | 有限状态闭包安全；并不终止 |
 | `examples/user_template.own` | 可编辑的用户任务模板，两个分支都合法 |
+| `examples/syntactic_future.own` | 常量 false 条件下仍属于语法 CFG 的 future use |
+| `examples/why_live_may.own` | 有 why-live 解释但没有任何具体错误 witness |
 
-[演示输出](evidence/loop-conflict.txt)、[机器报告](evidence/summary.json)、[CFG 渲染图](evidence/loop-conflict.png) 和 [验证记录](docs/owner-report.md) 来自真实命令。PNG 是 Graphviz 对本工具导出的 DOT 的**程序渲染**，不是浏览器截图。
+[新版演示输出](evidence/v3/loop-conflict.txt)、[机器报告](evidence/v3/summary.json)、[解释图](evidence/v3/loop-conflict.png) 和 [V3 验证报告](docs/v3-report.md) 来自真实命令。PNG 是 Graphviz 对本工具导出的 DOT 的**程序渲染**，不是浏览器截图。[V1 原始报告](evidence/loop-conflict.txt) 和 [原始图](evidence/loop-conflict.png) 保留，便于直接比较新增解释之前与之后的差距。
 
 ## 验证与复现
 
@@ -135,7 +172,9 @@ python3 scripts/reproduce.py
 
 完整重建中的离线安装核查需要当前环境已有 pip 与 setuptools；只检查语义时运行第一条即可。安装核查也可单独执行 `python3 scripts/check_install.py`。
 
-验证包括已知答案、分支/循环 liveness、180 个固定种子小程序的两种实现对照、自有输入的 CLI 完整流程、文件重开、错误路径篡改与过期证据。V0 冻结基线的预期失败保留在 `experiments/probe_v0.py` 和 `evidence/v0-failure.txt`，不纳入正常通过测试套件。`reproduce.py` 会按明确的已知退出码重建证据，因此“发现错误”不会被误当作脚本失败。
+当前 **48 项测试**覆盖已知答案、分支/循环 liveness、原 180 个固定种子小程序的双实现对照、自有输入 CLI、文件重开、错误路径篡改与过期证据。V3 另用独立枚举方法展开 96 个小 CFG 的 8,504 条简单路径前缀，对 1,920 个节点/引用查询验证存在性、路径有效性和最短边数；它没有复制 BFS 作为测试 oracle。
+
+`reproduce.py` 现在重建 **13 个场景到 `evidence/v3/`**，比较十份 V1 语义结果与具体 trace，重放新旧 witness，检查原 33 份 V1 生产证据的 SHA256 没有变化。源码/测试/输入的运行前后哈希保存在 `evidence/v3/source-manifest.json`。V0 预期失败和 V1 原始证据保持不动；V3 的首条缺失功能测试失败也保存在 `evidence/v3/red-tests.txt`。这些有限测试不构成所有程序的形式证明。
 
 ## 来源、差距与状态
 
@@ -143,6 +182,6 @@ python3 scripts/reproduce.py
 
 本工具没有 Rust 类型系统、函数调用、字段拆借、reborrow、显式 lifetime 泛型、析构、unsafe、多线程或真实内存。资源没有值载荷，write 只检查访问权。最多 1 MiB 源码、2,000 指令、256 符号、12 个布尔输入；超过上限明确拒绝。默认预算可调，状态空间闭包只说明本 IR 中的安全，不说明程序终止或真实 Rust 代码正确。
 
-开发日志见 [iterations.md](docs/iterations.md)。**独立 V2 评审待根代理安排；作者没有签发独立通过。** V3 计划将重点补上“为何引用仍活跃”的 use-path 解释，而不是增加无关功能。
+开发日志见 [iterations.md](docs/iterations.md)。[独立 V2 报告](docs/reviews/systems-v1.md) 对 V1 源码给出 pass，findings=[]，因此 V2 如实记为无改动复核。**V3 的新源码仍待同一独立评审复验；作者没有自签新版通过。** 当前新增能力仅解释既有语义，没有增加 Rust 兼容承诺。
 
 许可证：本项目原创实现按 [MIT](LICENSE) 发布。

@@ -8,6 +8,7 @@ import time
 
 from .chunker import iter_chunks, validate_read_buffer
 from .errors import ChangedError, IntegrityError, VaultError
+from .format import validate_path_length
 from .fs import DIR_FLAGS, FILE_FLAGS, open_dir, paths_overlap, safe_name, signature
 
 MAX_DEPTH = 128
@@ -148,15 +149,13 @@ def load_tree(repo, identifier):
         _depth(len(ancestors))
         if tree_id in ancestors:
             raise IntegrityError('cyclic tree reference')
-        if len(path.encode('utf-8')) > 4096:
-            raise IntegrityError('snapshot path exceeds 4096 bytes')
+        validate_path_length(path)
         tree = repo.get_tree(tree_id)
         entries[path] = {'type': 'dir', 'mode': tree['mode'], 'mtime_ns': tree['mtime_ns'], 'tree': tree_id}
         counts['directories'] += 1
         for entry in tree['entries']:
             full = path + '/' + entry['name'] if path else entry['name']
-            if len(full.encode('utf-8')) > 4096:
-                raise IntegrityError('snapshot path exceeds 4096 bytes')
+            validate_path_length(full)
             if entry['type'] == 'dir':
                 visit(entry['tree'], full, ancestors + (tree_id,))
             else:
@@ -227,8 +226,7 @@ def verify(repo, selection=None, all_snapshots=False):
                 _depth(len(ancestors))
                 if tree_id in ancestors:
                     raise IntegrityError('cyclic tree reference')
-                if len(path.encode('utf-8')) > 4096:
-                    raise IntegrityError('snapshot path exceeds 4096 bytes')
+                validate_path_length(path)
                 tree = repo.get_tree(tree_id)
             except (VaultError, OSError) as exc:
                 broken_tree = True
@@ -237,6 +235,13 @@ def verify(repo, selection=None, all_snapshots=False):
             observed['directories'] += 1
             for entry in tree['entries']:
                 full = path + '/' + entry['name'] if path else entry['name']
+                try:
+                    validate_path_length(full)
+                except IntegrityError as exc:
+                    broken_tree = True
+                    issues.append({'snapshot': sid, 'path': full, 'kind': 'path',
+                                   'entry_type': entry['type'], 'object': tree_id, 'error': str(exc)})
+                    continue
                 if entry['type'] == 'dir':
                     visit(entry['tree'], full, ancestors + (tree_id,))
                     continue

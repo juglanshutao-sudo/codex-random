@@ -85,6 +85,40 @@ class CLITests(unittest.TestCase):
         self.assertEqual(cli("--help").returncode, 0)
         self.assertEqual(cli("--version").stdout.strip(), "1.1.0")
 
+    def test_why_live_export_focus_reopen_and_witness_separation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            source = directory / "mine.own"
+            source.write_text("owner x\nref r\nentry s\ns:\nnew x\nborrow r = &x\nwrite x\n"
+                              "jump again\nagain:\nuse r\nreturn\n")
+            result = cli("analyze", source, "--format", "json", "--output", directory / "report.json",
+                         "--dot", directory / "why.dot", "--dot-focus", "D001", "--witness-dir", directory / "w")
+            self.assertEqual(result.returncode, 1, result.stderr)
+            report = json.loads((directory / "report.json").read_text())
+            why = report["static"]["diagnostics"][0]["why_live"]
+            self.assertEqual(why["node_path"], [2, 3, 4])
+            self.assertEqual(why["source_sha256"], report["source"]["sha256"])
+            graph = (directory / "why.dot").read_text()
+            self.assertIn("style=dashed", graph)
+            self.assertIn("why-live D001", graph)
+            self.assertIn("NOT execution", graph)
+            self.assertIn("next use for D001", graph)
+            path_only = directory / "explanation.json"
+            path_only.write_text(json.dumps(why))
+            self.assertEqual(cli("replay", source, path_only).returncode, 2)
+            self.assertEqual(cli("replay", source, directory / "w/W001.json").returncode, 0)
+
+    def test_dot_focus_errors_do_not_write_an_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            destination = Path(tmp) / "out.dot"
+            for source, options in [("examples/loop_conflict.own", ["--dot-focus", "D999", "--dot", destination]),
+                                    ("examples/loop_conflict.own", ["--dot-focus", "D001"]),
+                                    ("examples/move_error.own", ["--dot-focus", "D001", "--dot", destination])]:
+                with self.subTest(options=options):
+                    result = cli("analyze", source, *options)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertFalse(destination.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

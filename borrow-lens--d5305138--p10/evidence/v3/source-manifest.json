@@ -1,0 +1,33 @@
+{
+  "aggregate_sha256": "6efc2dc62d0d7d07dc5389d08712d06c9f9ed447861539e0b564956afeb29276",
+  "files": {
+    "borrow_lens/__init__.py": "f62e92862afa74c1daac24241f6a2f3a588b520190aa1918abe3d6b51d6cb90c",
+    "borrow_lens/__main__.py": "f00fee20dc4460420c4652329f4d72acfe419f40784abce4ac417bb0f45e9569",
+    "borrow_lens/analysis.py": "06eadcd8a5ce6edec93fd5afd8456a026896992cddb30bdac21b1c32d5e23af6",
+    "borrow_lens/explanations.py": "19def24bc4c77aa0f0c036c3d7bcc63ff1a694be5fbf821130853fb3294c043f",
+    "borrow_lens/interpreter.py": "6671e304201f23b0eb8cc093422f86268dd7664314d6b66ff83043aa8b2f942f",
+    "borrow_lens/model.py": "74f6fbe47629722dadeeffa35595178f54e958c2cdd779d5e8fcc89570ed75ff",
+    "borrow_lens/report.py": "3a1433b08ad8cd9d928efb5bbf701c9444e63d087054880a5481c57b24851c9c",
+    "examples/borrow_conflict.own": "6d1bdc63ec815bc178848b2d28b80147f3752221af2f93ae629af80e1d7137d5",
+    "examples/drop_order.own": "b4d9e41da591433fe09c6cf5fcf4aac33d82284907ddf5caff212614070d7913",
+    "examples/last_use.own": "6258afd95feb35099c0c0d58ed299e7f532f6eb2c6ff153b357657027907c61b",
+    "examples/loop_conflict.own": "402e7f0ab980b2d00913b126c0d438bf37e0fcd80fad01f00d9fe35ee2b1d366",
+    "examples/may_only.own": "bf3ab2b6d6a81d073e873cd874d093e73dc8f98dcea34ffc028c59ce642fb1b2",
+    "examples/move_error.own": "05577666b8d29f048707fb7dc4a140aed0bce33f18334ff99073c0d65fde69b9",
+    "examples/safe_cycle.own": "6ff67a25a304ad44ee0ba67d76c7b476543a3d4641132ad09423762c6b22005d",
+    "examples/syntactic_future.own": "00c4c91b6ffb4e580ac0705eb669ddecc029737525f155e4878f5b0738e8f0cc",
+    "examples/user_template.own": "cbe49922ef25059a3f9e21ddcb1abe7f2006319a2ba2aa9833910646e6115bef",
+    "examples/why_live_may.own": "aafb161002f101378393b19905e6479b5d7b4f752fd695d0971d5e627830ecca",
+    "pyproject.toml": "c48229a89073834ca6c2c979520369ecd54eb2ae178b9e42c6b25bdb90eb291c",
+    "scripts/check_install.py": "e8519e3757a4fb9d1f0fcb65cf5b8b3fd5bff5b7ef013fd4150c7fbc37510f54",
+    "scripts/reproduce.py": "08d3834f094b39fe363be7356ce46877fb9f10fc280a38724525abef84402dbf",
+    "scripts/reproduce_v3.py": "04910e561e7055b885728ceb5e5b2222fab6b53784a0befd3dd7ffff4dfa6758",
+    "scripts/validate_explanations.py": "703bb554f3338d8bd7078f90021913d8e3b541615db8a264a603c91a26837f29",
+    "tests/path_oracle.py": "9b4fc6e90dd026cf30928a3b794785229a0ca6a8acd2ec84e62baf4634e10c69",
+    "tests/test_cli.py": "bb6cb4d7b26add75e6d416c60a3558584d62d74f85233567e94078b23174b71f",
+    "tests/test_semantics.py": "5dfcf20824646b416873ef09366a0e16b0a92f9712ea56d88378bdd2d7cce447",
+    "tests/test_why_live.py": "8eacaf2b993b0111a067ee00165c97042802487db004da0e86ce7f92f6cdfae8"
+  },
+  "scope": "executable sources, tests, scripts and IR inputs",
+  "unchanged_during_run": true
+}

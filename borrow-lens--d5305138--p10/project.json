@@ -4,13 +4,13 @@
   "slot": "P10",
   "title": "借用路径镜 · Borrow Lens",
   "category": "G",
-  "core_mechanism": "自定义所有权IR、CFG上的引用liveness与may状态固定点、独立具体解释器、分离静态可能冲突和可重放错误见证",
+  "core_mechanism": "自定义所有权IR、CFG liveness/may固定点、独立具体解释器、最短syntactic future-use解释与可重放错误见证分离",
   "path": "borrow-lens--d5305138--p10",
   "owner": "/root/p10",
   "status": "implemented_pending_review",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "run": "python3 -m borrow_lens analyze examples/last_use.own --details",
-  "demo": "evidence/loop-conflict.png",
+  "demo": "evidence/v3/loop-conflict.png",
   "preview_kind": "Graphviz render of actual exported CFG; not a browser screenshot",
   "review": "docs/reviews/README.md",
   "research": false,
@@ -37,17 +37,19 @@
   "validation": {
     "test_command": "python3 -m unittest discover -s tests -v",
     "evidence_command": "python3 scripts/reproduce.py",
-    "unit_tests": 33,
+    "unit_tests": 48,
     "generated_cfgs": 180,
-    "evidence_cases": 10,
+    "evidence_cases": 13,
     "offline_install_verified": true,
-    "independent_review": "pending"
+    "independent_review": "V1 independent pass; V3 new source pending independent recheck",
+    "explanation_cfgs": 96,
+    "explanation_queries": 1920
   },
   "phases": {
     "V0": "completed: frozen lexical baseline fails a known NLL case",
     "V1": "implemented and locally verified",
-    "V2": "pending independent review",
-    "V3": "proposed: next-use path explanations for live loans"
+    "V2": "completed: independent pass with no findings; no-change recheck, no fabricated fix",
+    "V3": "implemented: shortest syntactic future-use explanations, CLI/JSON/focused DOT, independent path enumeration; pending independent recheck"
   },
   "limitations": [
     "Custom IR, not Rust compatibility or a Polonius implementation",
@@ -56,5 +58,18 @@
     "Concrete execution stops at first error per input; incomplete budgets never prove safety",
     "No fields, functions, reborrows, lifetime generics, destructors, unsafe or concurrency"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "review_history": [
+    {
+      "stage": "V2",
+      "version": "1.0.0",
+      "reviewer": "/root/review_systems",
+      "verdict": "pass",
+      "findings": 0,
+      "report": "docs/reviews/systems-v1.md",
+      "reviewed_source_sha256": "e42a5e03c829975f1bffc8da5e242e87da419375c7f8d7d0acd4cc110b27e416"
+    }
+  ],
+  "v3_evidence": "evidence/v3/summary.json",
+  "v3_report": "docs/v3-report.md"
 }

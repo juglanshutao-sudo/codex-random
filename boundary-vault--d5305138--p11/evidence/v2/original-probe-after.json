@@ -1,0 +1,53 @@
+{
+  "relative_file_path_bytes": 4097,
+  "documented_limit": 4096,
+  "all_components_bytes": 255,
+  "directory_depth": 16,
+  "init": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "init",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/evidence/v2/original-probe-copy/tmp/path-length-hl1_09gd/repo"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11",
+    "exit_code": 0,
+    "stdout": "{\n  \"chunker\": {\n    \"avg\": 8192,\n    \"max\": 65536,\n    \"min\": 2048,\n    \"mode\": \"fastcdc\",\n    \"normalization\": 2,\n    \"profile\": \"bv-fastcdc-1\"\n  },\n  \"encrypted\": false,\n  \"format\": 1,\n  \"message\": \"Local unencrypted snapshot repository initialized.\",\n  \"repository\": \"/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/evidence/v2/original-probe-copy/tmp/path-length-hl1_09gd/repo\"\n}\n",
+    "stderr": ""
+  },
+  "verify": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "verify",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/evidence/v2/original-probe-copy/tmp/path-length-hl1_09gd/repo",
+      "66e59ef234f4e6ede9ac4fcd3cbeb446368e739432f3e31911b5e81f67be6ee9"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11",
+    "exit_code": 3,
+    "stdout": "{\n  \"checked_files\": 0,\n  \"checked_reference_bytes\": 0,\n  \"issues\": [\n    {\n      \"entry_type\": \"file\",\n      \"error\": \"snapshot path exceeds 4096 bytes\",\n      \"kind\": \"path\",\n      \"object\": \"1a80fb18953b40d45bcf45859d73dca9101788337a0877e6da46358ca556b608\",\n      \"path\": \"ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/x\",\n      \"snapshot\": \"66e59ef234f4e6ede9ac4fcd3cbeb446368e739432f3e31911b5e81f67be6ee9\"\n    }\n  ],\n  \"ok\": false,\n  \"snapshots\": 1,\n  \"unique_chunks\": 0,\n  \"verified_files\": 0\n}\n",
+    "stderr": ""
+  },
+  "restore": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "boundary_vault",
+      "restore",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/evidence/v2/original-probe-copy/tmp/path-length-hl1_09gd/repo",
+      "66e59ef234f4e6ede9ac4fcd3cbeb446368e739432f3e31911b5e81f67be6ee9",
+      "--into",
+      "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/evidence/v2/original-probe-copy/tmp/path-length-hl1_09gd/target"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11",
+    "exit_code": 3,
+    "stdout": "",
+    "stderr": "{\"error\": \"integrity\", \"message\": \"snapshot path exceeds 4096 bytes\"}\n"
+  },
+  "target_exists": false
+}

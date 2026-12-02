@@ -1,0 +1,79 @@
+{
+  "branch_feasibility": "not_checked",
+  "edge_count": 2,
+  "edges": [
+    {
+      "branch_condition": null,
+      "branch_value": null,
+      "from": 5,
+      "successor_index": 0,
+      "to": 6
+    },
+    {
+      "branch_condition": null,
+      "branch_value": null,
+      "from": 6,
+      "successor_index": 0,
+      "to": 3
+    }
+  ],
+  "evidence_level": "static_may_explanation",
+  "execution_witness": false,
+  "file": "examples/loop_conflict.own",
+  "kind": "syntactic_cfg_future_use",
+  "loan": 1,
+  "minimality": "minimum CFG edge count before a rebind; successor order breaks ties",
+  "node_path": [
+    5,
+    6,
+    3
+  ],
+  "owner": "buffer",
+  "reason": "A syntactic use-before-rebind path keeps this reference live. It may be infeasible for concrete booleans and is not a continuation of an error trace.",
+  "reference": "reader",
+  "schema": "borrow-lens-liveness-explanation/v1",
+  "source_sha256": "402e7f0ab980b2d00913b126c0d438bf37e0fcd80fad01f00d9fe35ee2b1d366",
+  "start_node": 5,
+  "steps": [
+    {
+      "block": "mutate",
+      "instruction": "write buffer",
+      "node": 5,
+      "span": {
+        "column": 3,
+        "length": 12,
+        "line": 15
+      }
+    },
+    {
+      "block": "mutate",
+      "instruction": "jump head",
+      "node": 6,
+      "span": {
+        "column": 3,
+        "length": 9,
+        "line": 16
+      }
+    },
+    {
+      "block": "head",
+      "instruction": "use reader",
+      "node": 3,
+      "span": {
+        "column": 3,
+        "length": 10,
+        "line": 12
+      }
+    }
+  ],
+  "target_use": {
+    "instruction": "use reader",
+    "node": 3,
+    "op": "use",
+    "span": {
+      "column": 3,
+      "length": 10,
+      "line": 12
+    }
+  }
+}

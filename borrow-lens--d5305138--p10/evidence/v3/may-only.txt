@@ -1,0 +1,40 @@
+Borrow Lens 1.1.0 | STATIC MAY ONLY: no concrete first-error witness found
+Source: examples/may_only.own | lifetime: nll
+Model: custom ownership IR; this is not a Rust compiler.
+Static may diagnostics: 1 | saved witnesses: 0
+Concrete inputs: 2/2 | states: 12 | complete: true
+Concrete scope: all_boolean_inputs | closed cycles: 0
+
+D001 BL001 [static_may] examples/may_only.own:20:3
+  owner 'original' may be unavailable
+    use original
+    ^^^^^^^^^^^^
+  Possible states: moved
+  No saved witness for this diagnostic; do not treat the may path as executable.
+
+All selected input runs closed without an error. Static may results retain infeasible CFG combinations.
+
+CFG / liveness (all syntactic successors, including infeasible boolean paths)
+  n0 line 10 start: new original
+      in={moved_path} out={moved_path,original} next=[1]
+  n1 line 11 start: branch moved_path ? transfer : keep
+      in={moved_path,original} out={moved_path,original} next=[2, 4]
+  n2 line 13 transfer: move transferred <- original
+      in={moved_path,original} out={moved_path,original} next=[3]
+  n3 line 14 transfer: jump joined
+      in={moved_path,original} out={moved_path,original} next=[5]
+  n4 line 16 keep: jump joined
+      in={moved_path,original} out={moved_path,original} next=[5]
+  n5 line 18 joined: branch moved_path ? done : read
+      in={moved_path,original} out={original} next=[8, 6]
+  n6 line 20 read: use original
+      in={original} out={-} next=[7]
+  n7 line 21 read: return
+      in={-} out={-} next=[]
+  n8 line 23 done: return
+      in={-} out={-} next=[]
+
+Loan regions are CFG point sets, not source-line intervals.
+
+Save evidence with --format json --output report.json --witness-dir witnesses.
+Replay a saved witness: python -m borrow_lens replay SOURCE witnesses/W001.json

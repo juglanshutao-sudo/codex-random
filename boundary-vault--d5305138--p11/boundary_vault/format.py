@@ -9,6 +9,15 @@ from .fs import safe_name
 
 HASH = re.compile(r'[0-9a-f]{64}\Z')
 MAX_TREE = 32 * 1024 * 1024
+MAX_PATH_BYTES = 4096
+
+
+def validate_path_length(path):
+    """One byte-based constraint for complete paths, including file leaves."""
+    length = len(path.encode('utf-8'))
+    if length > MAX_PATH_BYTES:
+        raise IntegrityError(f'snapshot path exceeds {MAX_PATH_BYTES} bytes')
+    return length
 
 
 def digest(data):

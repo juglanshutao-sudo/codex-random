@@ -1,0 +1,507 @@
+{
+  "concrete": {
+    "budgets": {
+      "max_saved_witnesses": 32,
+      "max_states_total": 100000,
+      "max_steps_per_input": 10000
+    },
+    "closed_cycles": 0,
+    "complete": true,
+    "error_inputs": 0,
+    "fixed_inputs": {},
+    "input_assignments_checked": 2,
+    "input_assignments_total": 2,
+    "interpretation": "Each input stops at its first error. Closed cycles prove safety only in this finite IR, not termination.",
+    "outcomes": [
+      {
+        "inputs": {
+          "selected": false
+        },
+        "outcome": "return",
+        "steps": 8
+      },
+      {
+        "inputs": {
+          "selected": true
+        },
+        "outcome": "return",
+        "steps": 7
+      }
+    ],
+    "scope": "all_boolean_inputs",
+    "states_executed": 15,
+    "truncations": [],
+    "witnesses": []
+  },
+  "exit_code": 1,
+  "internal_unmatched_errors": [],
+  "lifetime_mode": "nll",
+  "schema": "borrow-lens-report/v1",
+  "scope_notice": "Custom finite ownership IR, not Rust. Static may diagnostics include syntactic CFG paths. Concrete execution stops at each input's first error.",
+  "source": {
+    "name": "examples/why_live_may.own",
+    "sha256": "aafb161002f101378393b19905e6479b5d7b4f752fd695d0971d5e627830ecca"
+  },
+  "static": {
+    "diagnostics": [
+      {
+        "classification": "static_may",
+        "code": "BL004",
+        "facts": {
+          "access": "exclusive",
+          "borrow_span": {
+            "column": 3,
+            "length": 25,
+            "line": 12
+          },
+          "owner": "document",
+          "reference": "reader"
+        },
+        "file": "examples/why_live_may.own",
+        "id": "D001",
+        "loan": 2,
+        "message": "write of 'document' may conflict with shared loan L2",
+        "node": 6,
+        "span": {
+          "column": 3,
+          "length": 14,
+          "line": 19
+        },
+        "subject": "document",
+        "why_live": {
+          "branch_feasibility": "not_checked",
+          "edge_count": 3,
+          "edges": [
+            {
+              "branch_condition": null,
+              "branch_value": null,
+              "from": 6,
+              "successor_index": 0,
+              "to": 7
+            },
+            {
+              "branch_condition": null,
+              "branch_value": null,
+              "from": 7,
+              "successor_index": 0,
+              "to": 8
+            },
+            {
+              "branch_condition": "selected",
+              "branch_value": true,
+              "from": 8,
+              "successor_index": 0,
+              "to": 9
+            }
+          ],
+          "evidence_level": "static_may_explanation",
+          "execution_witness": false,
+          "file": "examples/why_live_may.own",
+          "kind": "syntactic_cfg_future_use",
+          "loan": 2,
+          "minimality": "minimum CFG edge count before a rebind; successor order breaks ties",
+          "node_path": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "owner": "document",
+          "reason": "A syntactic use-before-rebind path keeps this reference live. It may be infeasible for concrete booleans and is not a continuation of an error trace.",
+          "reference": "reader",
+          "schema": "borrow-lens-liveness-explanation/v1",
+          "source_sha256": "aafb161002f101378393b19905e6479b5d7b4f752fd695d0971d5e627830ecca",
+          "start_node": 6,
+          "steps": [
+            {
+              "block": "write",
+              "instruction": "write document",
+              "node": 6,
+              "span": {
+                "column": 3,
+                "length": 14,
+                "line": 19
+              }
+            },
+            {
+              "block": "write",
+              "instruction": "jump decision",
+              "node": 7,
+              "span": {
+                "column": 3,
+                "length": 13,
+                "line": 20
+              }
+            },
+            {
+              "block": "decision",
+              "instruction": "branch selected ? read : done",
+              "node": 8,
+              "span": {
+                "column": 3,
+                "length": 29,
+                "line": 22
+              }
+            },
+            {
+              "block": "read",
+              "instruction": "use reader",
+              "node": 9,
+              "span": {
+                "column": 3,
+                "length": 10,
+                "line": 24
+              }
+            }
+          ],
+          "target_use": {
+            "instruction": "use reader",
+            "node": 9,
+            "op": "use",
+            "span": {
+              "column": 3,
+              "length": 10,
+              "line": 24
+            }
+          }
+        },
+        "witness_ids": [],
+        "witness_status": "not_observed_before_first_error"
+      },
+      {
+        "classification": "static_may",
+        "code": "BL002",
+        "facts": {
+          "possible_states": [
+            "uninitialized"
+          ]
+        },
+        "file": "examples/why_live_may.own",
+        "id": "D002",
+        "loan": null,
+        "message": "reference 'reader' may be unavailable",
+        "node": 9,
+        "span": {
+          "column": 3,
+          "length": 10,
+          "line": 24
+        },
+        "subject": "reader",
+        "witness_ids": [],
+        "witness_status": "not_observed_before_first_error"
+      }
+    ],
+    "explanation_failures": [],
+    "fixed_points": {
+      "liveness": {
+        "changed_nodes": 10,
+        "converged": true,
+        "worklist_visits": 12
+      },
+      "ownership": {
+        "converged": true,
+        "worklist_visits": 12
+      }
+    },
+    "loan_regions": [
+      {
+        "active_on_entry": [
+          3,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "ends_on_edges": [
+          [
+            8,
+            11
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "issued_at": {
+          "column": 3,
+          "length": 25,
+          "line": 12
+        },
+        "kind": "shared",
+        "loan": 2,
+        "owner": "document",
+        "reference": "reader"
+      }
+    ],
+    "nodes": [
+      {
+        "block": "start",
+        "id": 0,
+        "live_in": [
+          "reader",
+          "selected"
+        ],
+        "live_out": [
+          "document",
+          "reader",
+          "selected"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 12,
+          "line": 9
+        },
+        "successors": [
+          1
+        ],
+        "text": "new document"
+      },
+      {
+        "block": "start",
+        "id": 1,
+        "live_in": [
+          "document",
+          "reader",
+          "selected"
+        ],
+        "live_out": [
+          "document",
+          "reader",
+          "selected"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 29,
+          "line": 10
+        },
+        "successors": [
+          2,
+          4
+        ],
+        "text": "branch selected ? bind : skip"
+      },
+      {
+        "block": "bind",
+        "id": 2,
+        "live_in": [
+          "document",
+          "selected"
+        ],
+        "live_out": [
+          "document",
+          "reader",
+          "selected"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 25,
+          "line": 12
+        },
+        "successors": [
+          3
+        ],
+        "text": "borrow reader = &document"
+      },
+      {
+        "block": "bind",
+        "id": 3,
+        "live_in": [
+          "document",
+          "reader",
+          "selected"
+        ],
+        "live_out": [
+          "document",
+          "reader",
+          "selected"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 11,
+          "line": 13
+        },
+        "successors": [
+          5
+        ],
+        "text": "jump joined"
+      },
+      {
+        "block": "skip",
+        "id": 4,
+        "live_in": [
+          "document",
+          "reader",
+          "selected"
+        ],
+        "live_out": [
+          "document",
+          "reader",
+          "selected"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 11,
+          "line": 15
+        },
+        "successors": [
+          5
+        ],
+        "text": "jump joined"
+      },
+      {
+        "block": "joined",
+        "id": 5,
+        "live_in": [
+          "document",
+          "reader",
+          "selected"
+        ],
+        "live_out": [
+          "document",
+          "reader",
+          "selected"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 30,
+          "line": 17
+        },
+        "successors": [
+          9,
+          6
+        ],
+        "text": "branch selected ? read : write"
+      },
+      {
+        "block": "write",
+        "id": 6,
+        "live_in": [
+          "document",
+          "reader",
+          "selected"
+        ],
+        "live_out": [
+          "reader",
+          "selected"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 14,
+          "line": 19
+        },
+        "successors": [
+          7
+        ],
+        "text": "write document"
+      },
+      {
+        "block": "write",
+        "id": 7,
+        "live_in": [
+          "reader",
+          "selected"
+        ],
+        "live_out": [
+          "reader",
+          "selected"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 13,
+          "line": 20
+        },
+        "successors": [
+          8
+        ],
+        "text": "jump decision"
+      },
+      {
+        "block": "decision",
+        "id": 8,
+        "live_in": [
+          "reader",
+          "selected"
+        ],
+        "live_out": [
+          "reader"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 29,
+          "line": 22
+        },
+        "successors": [
+          9,
+          11
+        ],
+        "text": "branch selected ? read : done"
+      },
+      {
+        "block": "read",
+        "id": 9,
+        "live_in": [
+          "reader"
+        ],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 10,
+          "line": 24
+        },
+        "successors": [
+          10
+        ],
+        "text": "use reader"
+      },
+      {
+        "block": "read",
+        "id": 10,
+        "live_in": [],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 6,
+          "line": 25
+        },
+        "successors": [],
+        "text": "return"
+      },
+      {
+        "block": "done",
+        "id": 11,
+        "live_in": [],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 6,
+          "line": 27
+        },
+        "successors": [],
+        "text": "return"
+      }
+    ],
+    "semantics": "syntactic_cfg_nll"
+  },
+  "status": "static_may_only",
+  "summary": {
+    "concrete_complete": true,
+    "concrete_error_inputs": 0,
+    "confirmed_diagnostics": 0,
+    "saved_witnesses": 0,
+    "static_diagnostics": 2
+  },
+  "version": "1.1.0"
+}

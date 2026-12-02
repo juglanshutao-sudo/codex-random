@@ -1,0 +1,62 @@
+Borrow Lens 1.1.0 | STATIC MAY ONLY: no concrete first-error witness found
+Source: examples/why_live_may.own | lifetime: nll
+Model: custom ownership IR; this is not a Rust compiler.
+Static may diagnostics: 2 | saved witnesses: 0
+Concrete inputs: 2/2 | states: 15 | complete: true
+Concrete scope: all_boolean_inputs | closed cycles: 0
+
+D001 BL004 [static_may] examples/why_live_may.own:19:3
+  write of 'document' may conflict with shared loan L2
+    write document
+    ^^^^^^^^^^^^^^
+  Loan L2 starts at line 12: borrow reader = &document
+  Why live [STATIC CFG; not an execution witness]: 'reader'
+  Shortest use-before-rebind path (3 edges): n6(line 19) -> n7(line 20) -> n8(line 22) -> n9(line 24)
+  Next use at line 24: use reader
+  Branch feasibility is not checked; this is not continuation after the error.
+    syntax n6 | write | write document
+    syntax n7 | write | jump decision
+    syntax n8 | decision | branch selected ? read : done
+    syntax n9 | read | use reader
+  No saved witness for this diagnostic; do not treat the may path as executable.
+
+D002 BL002 [static_may] examples/why_live_may.own:24:3
+  reference 'reader' may be unavailable
+    use reader
+    ^^^^^^^^^^
+  Possible states: uninitialized
+  No saved witness for this diagnostic; do not treat the may path as executable.
+
+All selected input runs closed without an error. Static may results retain infeasible CFG combinations.
+
+CFG / liveness (all syntactic successors, including infeasible boolean paths)
+  n0 line 9 start: new document
+      in={reader,selected} out={document,reader,selected} next=[1]
+  n1 line 10 start: branch selected ? bind : skip
+      in={document,reader,selected} out={document,reader,selected} next=[2, 4]
+  n2 line 12 bind: borrow reader = &document
+      in={document,selected} out={document,reader,selected} next=[3]
+  n3 line 13 bind: jump joined
+      in={document,reader,selected} out={document,reader,selected} next=[5]
+  n4 line 15 skip: jump joined
+      in={document,reader,selected} out={document,reader,selected} next=[5]
+  n5 line 17 joined: branch selected ? read : write
+      in={document,reader,selected} out={document,reader,selected} next=[9, 6]
+  n6 line 19 write: write document
+      in={document,reader,selected} out={reader,selected} next=[7]
+  n7 line 20 write: jump decision
+      in={reader,selected} out={reader,selected} next=[8]
+  n8 line 22 decision: branch selected ? read : done
+      in={reader,selected} out={reader} next=[9, 11]
+  n9 line 24 read: use reader
+      in={reader} out={-} next=[10]
+  n10 line 25 read: return
+      in={-} out={-} next=[]
+  n11 line 27 done: return
+      in={-} out={-} next=[]
+
+Loan regions are CFG point sets, not source-line intervals.
+  L2 shared document via reader: active on entry [3, 5, 6, 7, 8, 9]; end edges [[8, 11], [9, 10]]
+
+Save evidence with --format json --output report.json --witness-dir witnesses.
+Replay a saved witness: python -m borrow_lens replay SOURCE witnesses/W001.json

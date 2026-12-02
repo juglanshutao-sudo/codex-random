@@ -1,0 +1,31 @@
+Borrow Lens 1.1.0 | ACCEPTED in the declared IR model
+Source: examples/last_use.own | lifetime: nll
+Model: custom ownership IR; this is not a Rust compiler.
+Static may diagnostics: 0 | saved witnesses: 0
+Concrete inputs: 1/1 | states: 8 | complete: true
+Concrete scope: all_boolean_inputs | closed cycles: 0
+
+CFG / liveness (all syntactic successors, including infeasible boolean paths)
+  n0 line 8 start: new document
+      in={-} out={document} next=[1]
+  n1 line 9 start: borrow reader = &document
+      in={document} out={document,reader} next=[2]
+  n2 line 10 start: use reader
+      in={document,reader} out={document} next=[3]
+  n3 line 11 start: borrow editor = &mut document
+      in={document} out={document,editor} next=[4]
+  n4 line 12 start: write editor
+      in={document,editor} out={document,editor} next=[5]
+  n5 line 13 start: drop editor
+      in={document,editor} out={document} next=[6]
+  n6 line 14 start: drop document
+      in={document} out={-} next=[7]
+  n7 line 15 start: return
+      in={-} out={-} next=[]
+
+Loan regions are CFG point sets, not source-line intervals.
+  L1 shared document via reader: active on entry [2]; end edges [[2, 3]]
+  L3 mutable document via editor: active on entry [4, 5]; end edges [[5, 6]]
+
+Save evidence with --format json --output report.json --witness-dir witnesses.
+Replay a saved witness: python -m borrow_lens replay SOURCE witnesses/W001.json
