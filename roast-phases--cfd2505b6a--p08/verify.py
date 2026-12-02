@@ -1,0 +1,69 @@
+"""Self-contained regression and optional upstream fixture check, no network."""
+import csv
+import hashlib
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from profile_io import Profile, read_profile
+from phase_math import compare
+
+HERE = Path(__file__).resolve().parent
+HASHES = ['003781ffce8538b0d6e095717683cad8740f36768eed312a2433354f19e7e9aa',
+          'cdda2adb779b7e82601de61f61a9acf45980479bfdeccb06d3cf205974fe1ef1',
+          '96dc9f56ee20dbee40f6d1096bea0b9fe847318d3e0383f414950425f1d998fc',
+          '785b920b2e843b09c77ee0f86e94c987ef19edff496056400da7046919decf8d']
+
+def run(a,b,out,*options,code=0):
+    r = subprocess.run([sys.executable,'-B',str(HERE/'roast.py'),str(a),str(b),'--out',str(out),*options],
+                       capture_output=True,text=True)
+    assert r.returncode==code,(r.returncode,r.stderr)
+    if code==0:
+        return json.loads((out/'summary.json').read_text())
+    return r.stderr
+
+def check(folder,upstream):
+    a,b = [HERE/'examples'/s for s in ('A.csv','B.csv')]
+    report = folder/'first'
+    data = run(a,b,report)
+    assert data['gap_windows']==2
+    assert abs(data['phases'][1]['common_fraction']-.875)<1e-12
+    assert data['phases'][2]['mean_abs_C'] < 1e-6
+    assert '已存在' in run(a,b,report,code=2)
+    print('PASS 示例报告：2 个有归因的缺口；褐变覆盖 87.5%；保护已有输出。')
+    md = HERE/'examples'/'mapped'
+    mapped = run(md/'baseline.csv',md/'repeat.csv',folder/'mapped','--map',str(md/'columns.json'))
+    assert [s['delta_s'] for s in mapped['phases']]==[10,0,0]
+    assert all(s['mean_abs_C']<1e-11 for s in mapped['phases'])
+    print('PASS 外置事件、中文列与双温标：首段 10 → 20 秒、三阶段相位温差为零。')
+    test = folder/'missing.csv'
+    s = a.read_text().replace('DRYe:04:35','DRYe:').replace('DRY End','')
+    test.write_text(s)
+    assert '缺少事件 DRYe' in run(test,b,folder/'fail',code=2)
+    assert not (folder/'fail').exists()
+    test.write_text(a.read_text().replace('DRYe:04:35','DRYe:04:36'))
+    assert '时刻冲突' in run(test,b,folder/'fail',code=2)
+    print('PASS 缺转黄和元数据／事件行冲突均拒绝出表。')
+    for name,va,vb in [('cross',[0,0,0,0],[-1,1,1,1]),('empty',[None]*4,[2]*4)]:
+        def prof(vals):
+            return Profile('',[0,10,20,30],vals,[0,10,20,30],{})
+        stats,rows,gaps=compare(prof(va),prof(vb),15)
+        q=stats[0]
+        if name=='cross':
+            assert q['mean_abs_C']==.5 and q['mean_B_minus_A_C']==0 and q['abs_area_A_Cs']==5
+        else:
+            assert q['mean_abs_C'] is None and q['common_fraction']==0 and len(gaps)==3
+    print('PASS 穿零绝对积分与全阶段无观测。')
+    if upstream:
+        files = [Path(upstream)/f'profile{i}.csv' for i in range(1,5)]
+        for f,h in zip(files,HASHES):
+            assert hashlib.sha256(f.read_bytes()).hexdigest()==h,f
+        for pair in ((0,1),(1,3)):
+            data=run(files[pair[0]],files[pair[1]],folder/f'case{pair}')
+            print(f'PASS 上游 profile{pair[0]+1} / profile{pair[1]+1}，B−A 秒 {[x["delta_s"] for x in data["phases"]]}，B 时钟进位 {len(data["B"]["clock_carries"])}。')
+        assert '缺少事件 DRYe' in run(files[0],files[2],folder/'missing-native',code=2)
+        print('PASS 上游 profile3 缺 DRYe 已定位。')
+if __name__=='__main__':
+    with tempfile.TemporaryDirectory() as directory:
+        check(Path(directory),sys.argv[1] if len(sys.argv)>1 else None)

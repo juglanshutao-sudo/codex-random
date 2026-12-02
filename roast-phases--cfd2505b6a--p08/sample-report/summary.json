@@ -1,0 +1,123 @@
+{
+  "max_gap_s": 15,
+  "A": {
+    "file": "A.csv",
+    "time_column": "Time1",
+    "temperature_column": "BT",
+    "unit": "C",
+    "clock_carries": [],
+    "events": {
+      "CHARGE": {
+        "seconds": 20.0,
+        "sources": [
+          "元数据 CHARGE",
+          "Event 行 7"
+        ]
+      },
+      "DRYe": {
+        "seconds": 275.0,
+        "sources": [
+          "元数据 DRYe",
+          "Event 行 58"
+        ]
+      },
+      "FCs": {
+        "seconds": 505.0,
+        "sources": [
+          "元数据 FCs",
+          "Event 行 104"
+        ]
+      },
+      "DROP": {
+        "seconds": 610.0,
+        "sources": [
+          "元数据 DROP",
+          "Event 行 125"
+        ]
+      }
+    },
+    "samples": 123,
+    "missing_samples": 1
+  },
+  "B": {
+    "file": "B.csv",
+    "time_column": "Time1",
+    "temperature_column": "BT",
+    "unit": "F",
+    "clock_carries": [],
+    "events": {
+      "CHARGE": {
+        "seconds": 30.0,
+        "sources": [
+          "元数据 CHARGE",
+          "Event 行 9"
+        ]
+      },
+      "DRYe": {
+        "seconds": 300.0,
+        "sources": [
+          "元数据 DRYe",
+          "Event 行 63"
+        ]
+      },
+      "FCs": {
+        "seconds": 540.0,
+        "sources": [
+          "元数据 FCs",
+          "Event 行 106"
+        ]
+      },
+      "DROP": {
+        "seconds": 635.0,
+        "sources": [
+          "元数据 DROP",
+          "Event 行 125"
+        ]
+      }
+    },
+    "samples": 123,
+    "missing_samples": 0
+  },
+  "phases": [
+    {
+      "phase": "干燥",
+      "A_s": 255.0,
+      "B_s": 270.0,
+      "delta_s": 15.0,
+      "common_fraction": 0.9607843137254901,
+      "A_observed_s": 244.99999999999997,
+      "B_observed_s": 259.4117647058823,
+      "mean_abs_C": 0.012661039640595567,
+      "mean_B_minus_A_C": -0.003150137329005474,
+      "abs_area_A_Cs": 3.1019547119459134,
+      "abs_area_B_Cs": 3.284422636178026
+    },
+    {
+      "phase": "褐变",
+      "A_s": 230.0,
+      "B_s": 240.0,
+      "delta_s": 10.0,
+      "common_fraction": 0.875,
+      "A_observed_s": 201.25,
+      "B_observed_s": 210.0,
+      "mean_abs_C": 1.5416960275764975,
+      "mean_B_minus_A_C": 1.5416960275764942,
+      "abs_area_A_Cs": 310.2663255497701,
+      "abs_area_B_Cs": 323.75616579106446
+    },
+    {
+      "phase": "发展",
+      "A_s": 105.0,
+      "B_s": 95.0,
+      "delta_s": -10.0,
+      "common_fraction": 1.0,
+      "A_observed_s": 105.0,
+      "B_observed_s": 95.0,
+      "mean_abs_C": 1.8772645247724604e-07,
+      "mean_B_minus_A_C": 5.847950423547776e-09,
+      "abs_area_A_Cs": 1.9711277510110833e-05,
+      "abs_area_B_Cs": 1.7834012985338376e-05
+    }
+  ],
+  "gap_windows": 2
+}
