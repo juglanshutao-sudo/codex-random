@@ -1,8 +1,20 @@
 """A standalone, printable SVG. The surface and shadows come from the exported OBJ."""
 from html import escape
+import unicodedata
 from inspect_obj import read_faces
 
 INK, PAPER, BRICK = "#292a30", "#f6f1e7", "#a7442d"
+
+
+def title_lines(title):
+    if len(title) <= 32:
+        return [title]
+    mid = len(title) // 2
+    nearby_spaces = [i for i in range(mid - 6, mid + 7) if title[i] == " "]
+    cut = min(nearby_spaces, key=lambda i: abs(i-mid)) if nearby_spaces else mid
+    while cut < len(title) and unicodedata.combining(title[cut]):
+        cut += 1
+    return [title[:cut].rstrip(), title[cut:].lstrip()]
 
 
 def plate(title, size, obj, mesh, targets, missing):
@@ -20,8 +32,13 @@ def plate(title, size, obj, mesh, targets, missing):
     write_text(39, 41, "SHADOW FOUNDRY", 14, BRICK, extra='font-weight="bold" letter-spacing="3"')
     write_text(901, 41, "ORTHOGRAPHIC STUDY", 12, extra='text-anchor="end" letter-spacing="2"')
     rule(39, 57, 901, 57)
-    shown = title if len(title) <= 40 else title[:39] + "…"
-    write_text(37, 112, shown, min(48, 850 / max(1, len(shown)) * 1.4), family="serif")
+    lines = title_lines(title)
+    # Reserve 1.25 em per code point for wide capitals and CJK fallback fonts.
+    size_limit = 24 if len(lines) == 2 else 48
+    title_font = min(size_limit, 845 / (1.25 * max(1, *(len(line) for line in lines))))
+    for index, line in enumerate(lines):
+        baseline = 112 if len(lines) == 1 else 85 + 28*index
+        write_text(39, baseline, line, title_font, family="serif", extra=f'id="work-title-{index}"')
     write_text(40, 140, f'{size[0]} × {size[1]} × {size[2]} unit grid   /   {mesh["enclosed_voxels"]} occupied cells   /   {mesh["faces"]} exposed quads', 15)
     rule(39, 161, 901, 161)
     rule(590, 161, 590, 550)
