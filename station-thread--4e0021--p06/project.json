@@ -1,0 +1,41 @@
+{
+  "project_id": "20261201-heliograph-4e0021-P06",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P06",
+  "title": "Station Thread",
+  "category": "C",
+  "owner": "/root/transit",
+  "purpose": "For transit feed editors auditing step-free routes through a station.",
+  "main_user_action": "Compare accessible and unrestricted entrance-to-platform paths, disable particular lifts and inspect why platforms become unreachable.",
+  "core_mechanism": "Build a directed multigraph of GTFS Pathways with mode, directionality, traversal-time and conditional accessibility evidence; compute route witnesses and lift-outage sensitivity.",
+  "inputs_outputs": "GTFS stops, pathways and levels → per-entrance reachability, annotated paths and disruption report.",
+  "project_path": "station-thread--4e0021--p06",
+  "status": "completed",
+  "version": "V3",
+  "keywords": [
+    "GTFS pathways",
+    "elevator outage",
+    "accessibility",
+    "directed multigraph",
+    "station audit"
+  ],
+  "run": "python station.py data/aquarium place-aqucl --close-facility 925",
+  "demo": "evidence/aquarium-route.txt",
+  "evidence": [
+    "charter.md",
+    "data/ATTRIBUTION.md",
+    "evidence/v0.txt",
+    "evidence/test-log.txt",
+    "evidence/aquarium-matrix.txt",
+    "evidence/aquarium-route.txt",
+    "evidence/junction.json",
+    "evidence/rejected.txt",
+    "evidence/aquarium-cuts.json"
+  ],
+  "review": "reviews/final.md",
+  "validated_revision": "2057a02887f144b5e27e61a7842c651aee92ed45",
+  "independent_reviews": [
+    "reviews/final.md",
+    "reviews/independent.md"
+  ]
+}

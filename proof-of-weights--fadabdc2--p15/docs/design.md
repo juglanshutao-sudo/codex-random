@@ -1,0 +1,10 @@
+# Choosing the council room
+
+| Direction | Layout, type and material | How a move would feel | Decision |
+| --- | --- | --- | --- |
+| Delegates at a horseshoe | Brass seats on a green felt semicircle, small engraved brass labels and a mostly empty centre | Move two chairs into the light to call a coalition. | Legible on a broad table, but compact phones obscure which two seats answered. |
+| News after the tide | An illustrated civic gazette, broad serif headline, open paper margins, fine rules and a large midnight-blue engraving. Three indexed pages hold the hearing, evidence and draft. | Commission a comparison, read its public division, then file an ordinance. | Chosen. Both a first-time reader and a returning player can locate the latest public fact. |
+| Harbour signal tower | Vertical, high-contrast black signal strips. Amber lamps and tall condensed numerals count rank comparisons. | Pull a signal for two wards, watch two bulbs resolve and collect punched strips. | Fast to operate but count lights drown out the distinctions between the two projects. |
+| Quayside parcel map | A pale river atlas with russet streets, typed map-key labels and blue polygon overlays. | Assign improvements directly to districts on the map, interrogating adjacent parcels by touch. | Makes allocation tangible, but adjacency would falsely imply a rule the game does not use. |
+
+The selected game reads like the first edition of a local newspaper. Cream stock surrounds a dark indigo engraving with electric mint linework. Vermilion ink marks a live action or a risk. Serif headlines use Georgia with an old-style fallback. Neutral sans and monospaced counts run the form. Buttons have visible keyboard focus. The illustration is an original raster drawing rendered by Canvas from local source. Reduced-motion and small-screen experiences use the same static drawing. The first actionable item is a comparison, then two live tally numbers. All three reference pages are individually keyboard reachable. The layout collapses at 780 CSS pixels; no interaction relies on dragging or colour.

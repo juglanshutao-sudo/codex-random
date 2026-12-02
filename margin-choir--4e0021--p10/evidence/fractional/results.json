@@ -1,0 +1,46 @@
+[
+  {
+    "rate": "24000/1001",
+    "source_frames": 90,
+    "recordings": 36,
+    "distinct_hold_boundaries": 35,
+    "inserted_frames": 72,
+    "decoded_output_frames": 162,
+    "incorrect_picture_labels": 0,
+    "exact_recording_start_samples_verified": 36,
+    "minimum_decoded_pulse_correlation": 0.973964,
+    "naive_per_edit_rounding_error_samples": 0,
+    "naive_per_frame_rounding_error_samples": 0,
+    "maximum_pilot_lag_samples": 0,
+    "minimum_pilot_correlation": 0.999831,
+    "protected_tail_correlation": 0.999999,
+    "embedded_cue_count": 37,
+    "final_caption_ms": [
+      6256,
+      6507
+    ],
+    "physical_check_clip": "clock-24000.mp4"
+  },
+  {
+    "rate": "30000/1001",
+    "source_frames": 90,
+    "recordings": 36,
+    "distinct_hold_boundaries": 35,
+    "inserted_frames": 72,
+    "decoded_output_frames": 162,
+    "incorrect_picture_labels": 0,
+    "exact_recording_start_samples_verified": 36,
+    "minimum_decoded_pulse_correlation": 0.970545,
+    "naive_per_edit_rounding_error_samples": 5,
+    "naive_per_frame_rounding_error_samples": 29,
+    "maximum_pilot_lag_samples": 0,
+    "minimum_pilot_correlation": 0.99803,
+    "protected_tail_correlation": 0.999999,
+    "embedded_cue_count": 37,
+    "final_caption_ms": [
+      5005,
+      5205
+    ],
+    "physical_check_clip": "clock-30000.mp4"
+  }
+]

@@ -18,7 +18,7 @@ Open `plume.svg` in a browser or vector editor. The red ring marks stroke 128 of
 
 ### Pick the stroke you can see
 
-Open the SVG directly in a browser and click or tap a stem. The crosshair and readout show a pair such as `--at 371 366`. Append those arguments to the same grammar and generation command. A keyboard user can Tab to the plate, move the crosshair one unit with the arrow keys or ten units with Shift+arrow. Pasting the readout runs an exact numeric query in the compiler.
+Open the SVG directly in a browser and click or tap a stem. The crosshair and readout show a pair such as `--at 371 366`. Append those arguments to the same grammar and generation command. On a phone, the readout appears below the horizontal rule and supports browser pinch zoom. A keyboard user can Tab to the plate, move the crosshair one unit with the arrow keys or ten units with Shift+arrow. Pasting the readout runs an exact numeric query in the compiler.
 
 ```sh
 python3 sprigtrace.py examples/fen-plume.sprig -d 4 --at 371 366 -o picked.svg
@@ -82,4 +82,4 @@ Owner `/root/p13`, batch `20261201-3b56c536`, slot P13. The implementation, exam
 
 ### Additional release checks
 
-The standard verifier includes the independent SVG line-distance oracle, three title-layout regressions and the full original semantic suite. For actual glyph extents, run `python3 probes/title_layout.py` with Inkscape 1.4. For the browser workflow, run `python3 probes/browser_picker.py --screens /tmp/sprigtrace-screens` with Playwright for Python 1.62.0 and a local Chromium executable on PATH (or set `CHROMIUM` to its path). This optional probe serves the examples over loopback, drives a mouse, keyboard and a touch-emulated narrow viewport, and queries the CLI using the resulting coordinates. [Browser observations](evidence/v3-browser.json) · [Desktop capture](evidence/picker-desktop.png) · [Mobile capture](evidence/picker-mobile.png) · [Compiler checks](evidence/v3.json).
+The standard verifier includes the independent SVG line-distance oracle, three title-layout regressions and the full original semantic suite. For actual glyph extents, run `python3 probes/title_layout.py` with Inkscape 1.4. For the browser workflow, run `python3 probes/browser_picker.py --screens /tmp/sprigtrace-screens` with Playwright for Python 1.62.0 and a local Chromium executable on PATH (or set `CHROMIUM` to its path). This optional probe serves the examples over loopback, drives a mouse, keyboard and two Chromium mobile viewports with touch at 320 and 390 CSS pixels, and queries the CLI using the resulting coordinates. [Measured text sizes and touch results](evidence/v4-mobile.json) · [Desktop capture](evidence/picker-desktop.png) · [390-pixel capture](evidence/picker-mobile.png) · [320-pixel capture](evidence/picker-mobile-320.png) · [Compiler checks](evidence/v3.json).

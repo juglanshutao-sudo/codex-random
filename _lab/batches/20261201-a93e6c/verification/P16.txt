@@ -1,0 +1,826 @@
+P16 bf8320526e6711fcfdca7a6f999106e547afa811:graft-table--a93e6c--p16
+$ node tests/v0.cjs
+V0: 5/5 hand-labelled branch placements; turning NW to EW at the east edge loses the move.
+$ node tests/verify.cjs
+{
+  "seeds": "1..40",
+  "turnChecks": 960,
+  "summary": {
+    "fruit": {
+      "fruit": 24.55,
+      "network": 23.45
+    },
+    "sites": {
+      "fruit": 0.525,
+      "network": 2.975
+    },
+    "cycles": {
+      "fruit": 0.05,
+      "network": 0.825
+    },
+    "contracts": {
+      "fruit": 12.825,
+      "network": 20.475
+    },
+    "total": {
+      "fruit": 39.625,
+      "network": 58.3
+    }
+  },
+  "wins": {
+    "fruit": 0,
+    "network": 40
+  },
+  "ties": 0,
+  "examples": [
+    {
+      "seed": 1,
+      "fruit": {
+        "fruit": 22,
+        "tips": 3,
+        "sites": 0,
+        "depth": 4,
+        "cycles": 0,
+        "contracts": 17,
+        "connected": 9,
+        "total": 39,
+        "moves": [
+          {
+            "face": 1,
+            "rot": 0,
+            "pos": 17
+          },
+          {
+            "face": 6,
+            "rot": 1,
+            "pos": 11
+          },
+          {
+            "face": 2,
+            "rot": 1,
+            "pos": 7
+          },
+          {
+            "face": 6,
+            "rot": 3,
+            "pos": 8
+          },
+          {
+            "face": 1,
+            "rot": 3,
+            "pos": 13
+          },
+          {
+            "rest": true
+          },
+          {
+            "face": 3,
+            "rot": 0,
+            "pos": 17
+          },
+          {
+            "face": 1,
+            "rot": 0,
+            "pos": 22
+          },
+          {
+            "face": 2,
+            "rot": 0,
+            "pos": 22
+          },
+          {
+            "face": 2,
+            "rot": 3,
+            "pos": 23
+          },
+          {
+            "face": 1,
+            "rot": 2,
+            "pos": 18
+          },
+          {
+            "face": 3,
+            "rot": 1,
+            "pos": 13
+          }
+        ]
+      },
+      "network": {
+        "fruit": 22,
+        "tips": 2,
+        "sites": 3,
+        "depth": 6,
+        "cycles": 1,
+        "contracts": 22,
+        "connected": 13,
+        "total": 59,
+        "moves": [
+          {
+            "face": 4,
+            "rot": 1,
+            "pos": 11
+          },
+          {
+            "face": 6,
+            "rot": 2,
+            "pos": 6
+          },
+          {
+            "face": 2,
+            "rot": 1,
+            "pos": 7
+          },
+          {
+            "face": 3,
+            "rot": 0,
+            "pos": 16
+          },
+          {
+            "face": 4,
+            "rot": 0,
+            "pos": 21
+          },
+          {
+            "face": 2,
+            "rot": 0,
+            "pos": 20
+          },
+          {
+            "face": 3,
+            "rot": 0,
+            "pos": 15
+          },
+          {
+            "face": 1,
+            "rot": 2,
+            "pos": 10
+          },
+          {
+            "face": 4,
+            "rot": 0,
+            "pos": 8
+          },
+          {
+            "face": 2,
+            "rot": 1,
+            "pos": 3
+          },
+          {
+            "face": 4,
+            "rot": 0,
+            "pos": 22
+          },
+          {
+            "face": 3,
+            "rot": 0,
+            "pos": 17
+          }
+        ]
+      }
+    },
+    {
+      "seed": 2,
+      "fruit": {
+        "fruit": 26,
+        "tips": 4,
+        "sites": 0,
+        "depth": 2,
+        "cycles": 0,
+        "contracts": 10,
+        "connected": 9,
+        "total": 36
+      },
+      "network": {
+        "fruit": 23,
+        "tips": 2,
+        "sites": 3,
+        "depth": 4,
+        "cycles": 1,
+        "contracts": 22,
+        "connected": 13,
+        "total": 60
+      }
+    }
+  ]
+}
+$ node tests/contracts.cjs
+{
+  "seeds": "1..40",
+  "refChecks": 960,
+  "profiles": {
+    "harvest": {
+      "fruit": 24.325,
+      "sites": 0.475,
+      "cycles": 0.075,
+      "contracts": 25.6,
+      "total": 52.05
+    },
+    "orchard": {
+      "fruit": 28.9,
+      "sites": 1.1,
+      "cycles": 0.25,
+      "contracts": 9.375,
+      "total": 43.425
+    }
+  },
+  "wins": {
+    "harvest": 28,
+    "orchard": 10,
+    "ties": 2
+  },
+  "counterfactual": [
+    {
+      "options": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "awards": [
+        0,
+        5,
+        0,
+        7
+      ],
+      "score": 42
+    },
+    {
+      "options": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "awards": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score": 30
+    }
+  ],
+  "examples": [
+    {
+      "seed": 1,
+      "harvest": {
+        "score": {
+          "fruit": 28,
+          "tips": 6,
+          "sites": 1,
+          "depth": 3,
+          "cycles": 0,
+          "contracts": 30,
+          "connected": 12,
+          "total": 62
+        },
+        "prizes": [
+          4,
+          8,
+          6,
+          12
+        ],
+        "log": [
+          {
+            "face": 1,
+            "rot": 0,
+            "pos": 17
+          },
+          {
+            "face": 6,
+            "rot": 1,
+            "pos": 11
+          },
+          {
+            "face": 5,
+            "rot": 0,
+            "pos": 7
+          },
+          {
+            "face": 3,
+            "rot": 1,
+            "pos": 6,
+            "contract": 1
+          },
+          {
+            "face": 1,
+            "rot": 1,
+            "pos": 5
+          },
+          {
+            "face": 1,
+            "rot": 2,
+            "pos": 2
+          },
+          {
+            "face": 3,
+            "rot": 1,
+            "pos": 8
+          },
+          {
+            "face": 1,
+            "rot": 3,
+            "pos": 9
+          },
+          {
+            "face": 4,
+            "rot": 2,
+            "pos": 13
+          },
+          {
+            "face": 4,
+            "rot": 1,
+            "pos": 18,
+            "contract": 1
+          },
+          {
+            "face": 1,
+            "rot": 0,
+            "pos": 23
+          },
+          {
+            "rest": true
+          }
+        ]
+      },
+      "orchard": {
+        "score": {
+          "fruit": 28,
+          "tips": 6,
+          "sites": 1,
+          "depth": 3,
+          "cycles": 0,
+          "contracts": 5,
+          "connected": 12,
+          "total": 37
+        },
+        "prizes": [
+          0,
+          5,
+          0,
+          0
+        ],
+        "log": [
+          {
+            "face": 1,
+            "rot": 0,
+            "pos": 17,
+            "contract": 1
+          },
+          {
+            "face": 6,
+            "rot": 1,
+            "pos": 11
+          },
+          {
+            "face": 5,
+            "rot": 0,
+            "pos": 7
+          },
+          {
+            "face": 3,
+            "rot": 1,
+            "pos": 6
+          },
+          {
+            "face": 1,
+            "rot": 1,
+            "pos": 5
+          },
+          {
+            "face": 1,
+            "rot": 2,
+            "pos": 2
+          },
+          {
+            "face": 3,
+            "rot": 1,
+            "pos": 8,
+            "contract": 1
+          },
+          {
+            "face": 1,
+            "rot": 3,
+            "pos": 9
+          },
+          {
+            "face": 4,
+            "rot": 2,
+            "pos": 13
+          },
+          {
+            "face": 4,
+            "rot": 1,
+            "pos": 18
+          },
+          {
+            "face": 1,
+            "rot": 0,
+            "pos": 23
+          },
+          {
+            "rest": true
+          }
+        ]
+      }
+    },
+    {
+      "seed": 2,
+      "harvest": {
+        "score": {
+          "fruit": 22,
+          "tips": 4,
+          "sites": 0,
+          "depth": 2,
+          "cycles": 0,
+          "contracts": 20,
+          "connected": 7,
+          "total": 42
+        },
+        "prizes": [
+          4,
+          10,
+          6,
+          0
+        ],
+        "log": [
+          {
+            "face": 3,
+            "rot": 0,
+            "pos": 7
+          },
+          {
+            "face": 6,
+            "rot": 0,
+            "pos": 17
+          },
+          {
+            "face": 3,
+            "rot": 1,
+            "pos": 11
+          },
+          {
+            "face": 1,
+            "rot": 1,
+            "pos": 10,
+            "contract": 1
+          },
+          {
+            "face": 6,
+            "rot": 2,
+            "pos": 2
+          },
+          {
+            "face": 1,
+            "rot": 3,
+            "pos": 13
+          },
+          {
+            "rest": true
+          },
+          {
+            "rest": true
+          },
+          {
+            "rest": true
+          },
+          {
+            "rest": true,
+            "contract": 1
+          },
+          {
+            "rest": true
+          },
+          {
+            "rest": true
+          }
+        ]
+      },
+      "orchard": {
+        "score": {
+          "fruit": 31,
+          "tips": 6,
+          "sites": 1,
+          "depth": 3,
+          "cycles": 0,
+          "contracts": 10,
+          "connected": 11,
+          "total": 45
+        },
+        "prizes": [
+          5,
+          5,
+          0,
+          0
+        ],
+        "log": [
+          {
+            "face": 3,
+            "rot": 0,
+            "pos": 7,
+            "contract": 1
+          },
+          {
+            "face": 6,
+            "rot": 2,
+            "pos": 2
+          },
+          {
+            "face": 3,
+            "rot": 0,
+            "pos": 17
+          },
+          {
+            "face": 5,
+            "rot": 0,
+            "pos": 11
+          },
+          {
+            "face": 3,
+            "rot": 0,
+            "pos": 16
+          },
+          {
+            "face": 1,
+            "rot": 0,
+            "pos": 21
+          },
+          {
+            "face": 6,
+            "rot": 0,
+            "pos": 22,
+            "contract": 1
+          },
+          {
+            "face": 1,
+            "rot": 1,
+            "pos": 10
+          },
+          {
+            "face": 1,
+            "rot": 2,
+            "pos": 6
+          },
+          {
+            "face": 1,
+            "rot": 3,
+            "pos": 13
+          },
+          {
+            "rest": true
+          },
+          {
+            "rest": true
+          }
+        ]
+      }
+    }
+  ]
+}
+$ python3 -B tests/transfer.py
+{
+  "offline_memory_exported": true,
+  "stale_tab_preserved": [
+    {
+      "face": 1,
+      "rot": 0,
+      "pos": 17,
+      "contract": 1
+    },
+    {
+      "rest": true
+    }
+  ],
+  "simultaneous_requests": 2,
+  "committed_requests": 1,
+  "races": [
+    {
+      "request_order": [
+        "A",
+        "B"
+      ],
+      "winner": "A",
+      "loser": "B",
+      "simultaneous_requests": 2,
+      "committed_writes": 1,
+      "saved_turns": 4,
+      "stale_actions_blocked": true
+    },
+    {
+      "request_order": [
+        "B",
+        "A"
+      ],
+      "winner": "B",
+      "loser": "A",
+      "simultaneous_requests": 2,
+      "committed_writes": 1,
+      "saved_turns": 4,
+      "stale_actions_blocked": true
+    }
+  ],
+  "failed_persistence_exported": [
+    "missing_locks",
+    "indexeddb_denied",
+    "lock_rejected",
+    "transaction_aborted"
+  ],
+  "stale_mirror_ignored": true,
+  "prior_v3_migrated": true,
+  "handoff": {
+    "format": "graft-table/3",
+    "seed": 1601,
+    "log": [
+      {
+        "face": 1,
+        "rot": 0,
+        "pos": 17,
+        "contract": 1
+      },
+      {
+        "rest": true
+      },
+      {
+        "rest": true
+      },
+      {
+        "rest": true
+      }
+    ]
+  },
+  "continued_on_receiver": 5,
+  "rejected_imports": 4,
+  "cancelled_import_preserved": true,
+  "legacy_prefix_migrated": 11,
+  "legacy_original_preserved": true,
+  "full_sap_display": "已满 +0"
+}
+$ python3 -B tests/browser.py
+{
+  "viewports": [
+    {
+      "width": 1360,
+      "height": 900,
+      "touch": false,
+      "end": [
+        "冬季\n收成已结",
+        "2 / 5",
+        "42",
+        "园号 1601",
+        "果实\n20\n果圃 · 1 座\n4\n回路 · 2 环\n6\n委托 · 2 季\n12"
+      ],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "end": [
+        "冬季\n收成已结",
+        "2 / 5",
+        "42",
+        "园号 1601",
+        "果实\n20\n果圃 · 1 座\n4\n回路 · 2 环\n6\n委托 · 2 季\n12"
+      ],
+      "errors": []
+    }
+  ],
+  "moves": [
+    {
+      "step": 1,
+      "die": 4,
+      "actual_cell": "17"
+    },
+    {
+      "step": 2,
+      "die": 3,
+      "actual_cell": "18"
+    },
+    {
+      "step": 3,
+      "die": 4,
+      "actual_cell": "7"
+    },
+    {
+      "step": 4,
+      "die": 2,
+      "actual_cell": "8"
+    },
+    {
+      "step": 5,
+      "die": 3,
+      "actual_cell": "6"
+    },
+    {
+      "step": 6,
+      "die": 2,
+      "actual_cell": "16"
+    },
+    {
+      "step": 7,
+      "die": 4,
+      "actual_cell": "5"
+    },
+    {
+      "step": 8,
+      "die": 1,
+      "actual_cell": "0"
+    },
+    {
+      "step": 9,
+      "die": 2,
+      "actual_cell": "10"
+    },
+    {
+      "step": 10,
+      "die": 3,
+      "actual_cell": null
+    },
+    {
+      "step": 11,
+      "die": 4,
+      "actual_cell": "11"
+    },
+    {
+      "step": 12,
+      "die": 6,
+      "actual_cell": "19"
+    }
+  ],
+  "assertions": [
+    "manual + Escape",
+    "real button input through 12 hands",
+    "middle restore",
+    "finished restore",
+    "no horizontal overflow",
+    "replay endpoints and intermediate frame",
+    "same and new seed restart"
+  ],
+  "replay": {
+    "format": "graft-table/3",
+    "seed": 1601,
+    "log": [
+      {
+        "face": 4,
+        "rot": 0,
+        "pos": 17,
+        "contract": 1
+      },
+      {
+        "face": 3,
+        "rot": 1,
+        "pos": 18
+      },
+      {
+        "face": 4,
+        "rot": 2,
+        "pos": 7
+      },
+      {
+        "face": 2,
+        "rot": 2,
+        "pos": 8
+      },
+      {
+        "face": 3,
+        "rot": 1,
+        "pos": 6
+      },
+      {
+        "face": 2,
+        "rot": 0,
+        "pos": 16
+      },
+      {
+        "face": 4,
+        "rot": 1,
+        "pos": 5,
+        "contract": 1
+      },
+      {
+        "face": 1,
+        "rot": 2,
+        "pos": 0
+      },
+      {
+        "face": 2,
+        "rot": 0,
+        "pos": 10
+      },
+      {
+        "rest": true
+      },
+      {
+        "face": 4,
+        "rot": 2,
+        "pos": 11
+      },
+      {
+        "face": 6,
+        "rot": 3,
+        "pos": 19
+      }
+    ]
+  }
+}
+P16 passed

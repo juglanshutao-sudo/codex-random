@@ -1,0 +1,16 @@
+Minimum cost 2  |  2 optimal cover(s)
+  W1  ~A   ["0-"]
+  W2  ~B   ["-0"]
+
+Prime chart   (* sole prime covering a minterm)
+cube  cost   0
+-0       2   x
+0-       2   x
+
+row  A B   spec  W1  W2
+  0  0 0     1   1   1
+  1  0 1    DC   1   0
+  2  1 0    DC   0   1
+  3  1 1     0   0   0
+
+Certificate uses 5 suffix states.

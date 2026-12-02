@@ -1,0 +1,21 @@
+Python 3.12.14 NumPy 2.3.5 SciPy 1.17.0 Matplotlib 3.10.8
+test_boundary_minimum_and_illegal_inputs (test_atlas.CoverageTests.test_boundary_minimum_and_illegal_inputs) ... ok
+test_published_wilson_coefficient (test_atlas.CoverageTests.test_published_wilson_coefficient) ... ok
+test_reflection_tail_inversion_and_clipped_lengths (test_atlas.CoverageTests.test_reflection_tail_inversion_and_clipped_lengths) ... ok
+test_restricted_domain_and_nested_grid (test_atlas.CoverageTests.test_restricted_domain_and_nested_grid) ... ok
+test_wald_singletons_and_plateau (test_atlas.CoverageTests.test_wald_singletons_and_plateau) ... ok
+test_wilson_closed_jump (test_atlas.CoverageTests.test_wilson_closed_jump) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.081s
+
+OK
+Replayed 31812 event candidates in 108 cases.
+Maximum absolute difference against direct binomial summation: 9.1e-15
+A fresh study export reproduced all six evidence/study files byte-for-byte.
+808e29080a17a4dd78aa1d22e7b88d0d9f02d16a99c656c19624f28405899b28  evidence/study/comparison.png
+5a62bd20b582c746e2c6dea6c6702eb789c0a2e99a1d1869004df852a1c48c06  evidence/study/decisions.json
+e0b4dd3b3e3b8cef44b8e4c1aacea82d0268457052a295d3b7ccd3ff08f20f62  evidence/study/events.csv.gz
+0bac5cd9445b91a17c7dd99b599a93bfd00d24e233b51d7cabc1253217c249c6  evidence/study/grid.csv.gz
+c20a487369fce07dd9d996c109174080e825777e76d16bebc0c2a15cdc1937a7  evidence/study/intervals.csv.gz
+1fd5924aacc4a71a5ccd59d7f599abe7e830f33b2974c6dd4928e21d66974e0e  evidence/study/summary.csv

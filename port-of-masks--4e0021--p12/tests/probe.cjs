@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const m=require('../model.js');
+const doc=m.fresh();
+doc.panels[0].seam=2;
+doc.panels[0].strokes.push({ink:1,width:2,points:[[1,3],[42,80],[320,160]]});
+assert(m.seal(doc));
+const reopened=m.restore(JSON.stringify(doc));
+assert.deepEqual(m.project(reopened),{stage:'closed',index:0});
+console.log('Reloaded handoff:',JSON.stringify(m.project(reopened)));
+m.open(reopened);
+const visible=m.project(reopened);
+assert.deepEqual(visible,{stage:'draw',index:1,panel:{block:-1,seam:0,strokes:[]},incoming:[116,198]});
+console.log('Next artist receives:',JSON.stringify(visible));
+console.log('Private stroke and prior block absent. Two upstream x coordinates survive.');

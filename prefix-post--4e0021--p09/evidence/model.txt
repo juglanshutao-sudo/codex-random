@@ -1,0 +1,36 @@
+{
+  "campaigns": 36,
+  "positions": 816,
+  "heuristicDisagreements": 11,
+  "finishes": {
+    "win": 16,
+    "loss": 20,
+    "draw": 0
+  },
+  "allPassDraw": true,
+  "sample": [
+    {
+      "turns": 6,
+      "scores": [
+        48,
+        44
+      ]
+    },
+    {
+      "turns": 6,
+      "scores": [
+        36,
+        48
+      ]
+    },
+    {
+      "turns": 12,
+      "scores": [
+        77,
+        71
+      ]
+    }
+  ],
+  "invariants": "prefix, capacity, district, independent profits, deadlines via legal replay, immutable moves, portable all-office round trip",
+  "horizon2": "compared with exhaustive independent minimax on opening positions"
+}

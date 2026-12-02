@@ -1,0 +1,385 @@
+{
+  "source_sha256": "c36c8969443481e163649ec2b82b992f7cfc0bf1b39e39608a39666098fbe077",
+  "overall": {
+    "rows": 389,
+    "accepted": 222,
+    "deferred": 167,
+    "range_flagged": 11,
+    "accepted_errors": 34,
+    "coverage": {
+      "success": 222,
+      "trials": 389,
+      "rate": 0.570694087403599,
+      "wilson95": [
+        0.5210510850208936,
+        0.6189545044225155
+      ]
+    },
+    "accepted_accuracy": {
+      "success": 188,
+      "trials": 222,
+      "rate": 0.8468468468468469,
+      "wilson95": [
+        0.7936090283143625,
+        0.888285256305308
+      ]
+    }
+  },
+  "groups": {
+    "true_label": {
+      "Bumps": {
+        "rows": 81,
+        "accepted": 34,
+        "deferred": 47,
+        "range_flagged": 1,
+        "accepted_errors": 15,
+        "coverage": {
+          "success": 34,
+          "trials": 81,
+          "rate": 0.41975308641975306,
+          "wilson95": [
+            0.3183096274829863,
+            0.528463398574068
+          ]
+        },
+        "accepted_accuracy": {
+          "success": 19,
+          "trials": 34,
+          "rate": 0.5588235294117647,
+          "wilson95": [
+            0.3945389925620307,
+            0.7111651775375785
+          ]
+        }
+      },
+      "Dirtiness": {
+        "rows": 11,
+        "accepted": 1,
+        "deferred": 10,
+        "range_flagged": 0,
+        "accepted_errors": 1,
+        "coverage": {
+          "success": 1,
+          "trials": 11,
+          "rate": 0.09090909090909091,
+          "wilson95": [
+            0.016232172885884827,
+            0.3773584364515956
+          ]
+        },
+        "accepted_accuracy": {
+          "success": 0,
+          "trials": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        }
+      },
+      "K_Scatch": {
+        "rows": 78,
+        "accepted": 72,
+        "deferred": 6,
+        "range_flagged": 1,
+        "accepted_errors": 3,
+        "coverage": {
+          "success": 72,
+          "trials": 78,
+          "rate": 0.9230769230769231,
+          "wilson95": [
+            0.8421677019381915,
+            0.9642695359976443
+          ]
+        },
+        "accepted_accuracy": {
+          "success": 69,
+          "trials": 72,
+          "rate": 0.9583333333333334,
+          "wilson95": [
+            0.8845072325868389,
+            0.9857291925330748
+          ]
+        }
+      },
+      "Other_Faults": {
+        "rows": 135,
+        "accepted": 61,
+        "deferred": 74,
+        "range_flagged": 7,
+        "accepted_errors": 8,
+        "coverage": {
+          "success": 61,
+          "trials": 135,
+          "rate": 0.45185185185185184,
+          "wilson95": [
+            0.37039137039232417,
+            0.5359766546167708
+          ]
+        },
+        "accepted_accuracy": {
+          "success": 53,
+          "trials": 61,
+          "rate": 0.8688524590163934,
+          "wilson95": [
+            0.7619811980700654,
+            0.932019227250999
+          ]
+        }
+      },
+      "Pastry": {
+        "rows": 32,
+        "accepted": 10,
+        "deferred": 22,
+        "range_flagged": 2,
+        "accepted_errors": 6,
+        "coverage": {
+          "success": 10,
+          "trials": 32,
+          "rate": 0.3125,
+          "wilson95": [
+            0.17952541633609737,
+            0.48566678300955407
+          ]
+        },
+        "accepted_accuracy": {
+          "success": 4,
+          "trials": 10,
+          "rate": 0.4,
+          "wilson95": [
+            0.1681803297062362,
+            0.6873262302663417
+          ]
+        }
+      },
+      "Stains": {
+        "rows": 14,
+        "accepted": 11,
+        "deferred": 3,
+        "range_flagged": 0,
+        "accepted_errors": 0,
+        "coverage": {
+          "success": 11,
+          "trials": 14,
+          "rate": 0.7857142857142857,
+          "wilson95": [
+            0.5241076941339973,
+            0.9242861328730683
+          ]
+        },
+        "accepted_accuracy": {
+          "success": 11,
+          "trials": 11,
+          "rate": 1.0,
+          "wilson95": [
+            0.7411670330319684,
+            1.0
+          ]
+        }
+      },
+      "Z_Scratch": {
+        "rows": 38,
+        "accepted": 33,
+        "deferred": 5,
+        "range_flagged": 0,
+        "accepted_errors": 1,
+        "coverage": {
+          "success": 33,
+          "trials": 38,
+          "rate": 0.868421052631579,
+          "wilson95": [
+            0.7267314055770869,
+            0.9424613230987987
+          ]
+        },
+        "accepted_accuracy": {
+          "success": 32,
+          "trials": 33,
+          "rate": 0.9696969696969697,
+          "wilson95": [
+            0.8468127461788107,
+            0.9946305894631281
+          ]
+        }
+      }
+    },
+    "model_label": {
+      "Bumps": {
+        "rows": 59,
+        "accepted": 24,
+        "deferred": 35,
+        "range_flagged": 1,
+        "accepted_errors": 5,
+        "coverage": {
+          "success": 24,
+          "trials": 59,
+          "rate": 0.4067796610169492,
+          "wilson95": [
+            0.2908903358719277,
+            0.5340659874466261
+          ]
+        },
+        "accepted_accuracy": {
+          "success": 19,
+          "trials": 24,
+          "rate": 0.7916666666666666,
+          "wilson95": [
+            0.5952954674681133,
+            0.9075517464714814
+          ]
+        }
+      },
+      "Dirtiness": {
+        "rows": 16,
+        "accepted": 1,
+        "deferred": 15,
+        "range_flagged": 0,
+        "accepted_errors": 1,
+        "coverage": {
+          "success": 1,
+          "trials": 16,
+          "rate": 0.0625,
+          "wilson95": [
+            0.011119344764642547,
+            0.28328737570298934
+          ]
+        },
+        "accepted_accuracy": {
+          "success": 0,
+          "trials": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        }
+      },
+      "K_Scatch": {
+        "rows": 82,
+        "accepted": 71,
+        "deferred": 11,
+        "range_flagged": 5,
+        "accepted_errors": 2,
+        "coverage": {
+          "success": 71,
+          "trials": 82,
+          "rate": 0.8658536585365854,
+          "wilson95": [
+            0.7755498725711748,
+            0.9234130857043615
+          ]
+        },
+        "accepted_accuracy": {
+          "success": 69,
+          "trials": 71,
+          "rate": 0.971830985915493,
+          "wilson95": [
+            0.9029849988335055,
+            0.9922407364173165
+          ]
+        }
+      },
+      "Other_Faults": {
+        "rows": 155,
+        "accepted": 75,
+        "deferred": 80,
+        "range_flagged": 3,
+        "accepted_errors": 22,
+        "coverage": {
+          "success": 75,
+          "trials": 155,
+          "rate": 0.4838709677419355,
+          "wilson95": [
+            0.40654412065283446,
+            0.5619779513734358
+          ]
+        },
+        "accepted_accuracy": {
+          "success": 53,
+          "trials": 75,
+          "rate": 0.7066666666666667,
+          "wilson95": [
+            0.5955955483261394,
+            0.7975985967809675
+          ]
+        }
+      },
+      "Pastry": {
+        "rows": 22,
+        "accepted": 6,
+        "deferred": 16,
+        "range_flagged": 1,
+        "accepted_errors": 2,
+        "coverage": {
+          "success": 6,
+          "trials": 22,
+          "rate": 0.2727272727272727,
+          "wilson95": [
+            0.13150760287989474,
+            0.4815173401240238
+          ]
+        },
+        "accepted_accuracy": {
+          "success": 4,
+          "trials": 6,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.2999933151383921,
+            0.9032285888942196
+          ]
+        }
+      },
+      "Stains": {
+        "rows": 14,
+        "accepted": 11,
+        "deferred": 3,
+        "range_flagged": 0,
+        "accepted_errors": 0,
+        "coverage": {
+          "success": 11,
+          "trials": 14,
+          "rate": 0.7857142857142857,
+          "wilson95": [
+            0.5241076941339973,
+            0.9242861328730683
+          ]
+        },
+        "accepted_accuracy": {
+          "success": 11,
+          "trials": 11,
+          "rate": 1.0,
+          "wilson95": [
+            0.7411670330319684,
+            1.0
+          ]
+        }
+      },
+      "Z_Scratch": {
+        "rows": 41,
+        "accepted": 34,
+        "deferred": 7,
+        "range_flagged": 1,
+        "accepted_errors": 2,
+        "coverage": {
+          "success": 34,
+          "trials": 41,
+          "rate": 0.8292682926829268,
+          "wilson95": [
+            0.6873738759959582,
+            0.9147474802240501
+          ]
+        },
+        "accepted_accuracy": {
+          "success": 32,
+          "trials": 34,
+          "rate": 0.9411764705882353,
+          "wilson95": [
+            0.8090639309571901,
+            0.9837173447898773
+          ]
+        }
+      }
+    }
+  },
+  "method": "Two-sided pointwise 95% Wilson score intervals, without continuity correction. Rows are treated as independent conditional on the frozen score policy. The split was stratified by true label; aggregate and prediction-conditioned intervals are descriptive binomial approximations. No multiplicity adjustment or threshold refit."
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "case": "surviving duplicate",
+    "status": "review",
+    "range_start": null,
+    "candidates": [
+      10
+    ],
+    "reason": "conflicting or insufficient context to establish occurrence identity"
+  },
+  {
+    "case": "relocated original",
+    "status": "confirmed",
+    "range_start": 22,
+    "candidates": [
+      22,
+      49
+    ],
+    "reason": "unique supplied context in both snapshots"
+  },
+  {
+    "case": "two indistinguishable copies",
+    "status": "ambiguous",
+    "range_start": null,
+    "candidates": [
+      0,
+      18
+    ],
+    "reason": "conflicting or insufficient context to establish occurrence identity"
+  },
+  {
+    "case": "lost original",
+    "status": "lost",
+    "range_start": null,
+    "candidates": [],
+    "reason": "exact quotation absent"
+  }
+]

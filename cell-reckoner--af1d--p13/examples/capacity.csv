@@ -1,0 +1,8 @@
+operation,hours_per_lot,lots,hours
+Assembly,1.5,24,=B2*C2
+Test,0.75,16,=B3*C3
+Pack,0.5,20,=B4*C4
+Required,,,=SUM(D2:D4)
+Capacity,,,64
+Slack,,,=D6-D5
+Other line,,,9

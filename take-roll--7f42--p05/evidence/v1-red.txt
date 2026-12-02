@@ -1,0 +1,87 @@
+test_ambiguous_interleave_and_partial_frame (test_report.Reports.test_ambiguous_interleave_and_partial_frame) ... FAIL
+test_conflicting_bext_and_ixml_clock_retains_both (test_report.Reports.test_conflicting_bext_and_ixml_clock_retains_both) ... ERROR
+test_malformed_xml_preserves_format (test_report.Reports.test_malformed_xml_preserves_format) ... ERROR
+test_no_files_has_actionable_failure (test_report.Reports.test_no_files_has_actionable_failure) ... FAIL
+test_publish_preserves_existing_report (test_report.Reports.test_publish_preserves_existing_report) ... ERROR
+test_two_recorders_wild_and_truncation (test_report.Reports.test_two_recorders_wild_and_truncation) ... FAIL
+test_skip_padded_unknown_and_find_metadata_after_audio (test_riff.Walk.test_skip_padded_unknown_and_find_metadata_after_audio) ... ok
+
+======================================================================
+ERROR: test_conflicting_bext_and_ixml_clock_retains_both (test_report.Reports.test_conflicting_bext_and_ixml_clock_retains_both)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/take-roll--7f42--p05/tests/test_report.py", line 54, in test_conflicting_bext_and_ixml_clock_retains_both
+    self.assertEqual(self.rows('clips')[0]['start_sample'], '')
+                     ^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/take-roll--7f42--p05/tests/test_report.py", line 26, in rows
+    with (self.report / (name+'.csv')).open(encoding='utf-8-sig', newline='') as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpkcd_wi7o/report/clips.csv'
+
+======================================================================
+ERROR: test_malformed_xml_preserves_format (test_report.Reports.test_malformed_xml_preserves_format)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/take-roll--7f42--p05/tests/test_report.py", line 70, in test_malformed_xml_preserves_format
+    self.assertEqual(self.rows('clips')[0]['frames'], '10')
+                     ^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/take-roll--7f42--p05/tests/test_report.py", line 26, in rows
+    with (self.report / (name+'.csv')).open(encoding='utf-8-sig', newline='') as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpmx41lfpj/report/clips.csv'
+
+======================================================================
+ERROR: test_publish_preserves_existing_report (test_report.Reports.test_publish_preserves_existing_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/take-roll--7f42--p05/tests/test_report.py", line 76, in test_publish_preserves_existing_report
+    saved = (self.report / 'clips.csv').read_bytes()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpfym2mkro/report/clips.csv'
+
+======================================================================
+FAIL: test_ambiguous_interleave_and_partial_frame (test_report.Reports.test_ambiguous_interleave_and_partial_frame)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/take-roll--7f42--p05/tests/test_report.py", line 62, in test_ambiguous_interleave_and_partial_frame
+    self.scan(1)
+  File "/workspace/lab/take-roll--7f42--p05/tests/test_report.py", line 23, in scan
+    self.assertEqual(p.returncode, status, (p.stdout, p.stderr))
+AssertionError: 0 != 1 : ('', '')
+
+======================================================================
+FAIL: test_no_files_has_actionable_failure (test_report.Reports.test_no_files_has_actionable_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/take-roll--7f42--p05/tests/test_report.py", line 81, in test_no_files_has_actionable_failure
+    self.scan(2)
+  File "/workspace/lab/take-roll--7f42--p05/tests/test_report.py", line 23, in scan
+    self.assertEqual(p.returncode, status, (p.stdout, p.stderr))
+AssertionError: 0 != 2 : ('', '')
+
+======================================================================
+FAIL: test_two_recorders_wild_and_truncation (test_report.Reports.test_two_recorders_wild_and_truncation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/take-roll--7f42--p05/tests/test_report.py", line 34, in test_two_recorders_wild_and_truncation
+    self.scan(1)
+  File "/workspace/lab/take-roll--7f42--p05/tests/test_report.py", line 23, in scan
+    self.assertEqual(p.returncode, status, (p.stdout, p.stderr))
+AssertionError: 0 != 1 : ('', '')
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.087s
+
+FAILED (failures=3, errors=3)

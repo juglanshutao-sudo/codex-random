@@ -6,6 +6,7 @@ import sys
 from collections import Counter
 from contextlib import nullcontext
 from datetime import datetime
+from decimal import Decimal
 from pathlib import Path
 
 FIELDS = ("STARID", "DATE", "MAGNITUDE", "MAGERR", "FILTER", "TRANS", "MTYPE",
@@ -55,7 +56,8 @@ def valid_date(value, mode):
 
 
 class Audit:
-    def __init__(self, source):
+    def __init__(self, source, observation_index=None):
+        self.observation_index = observation_index
         self.source = source
         self.state = {}
         self.seen = set()
@@ -139,6 +141,10 @@ class Audit:
             self.issue("FILTER", "filter", row["FILTER"], "Use a filter code from the v1.2 table.")
         elif filt == "O" and notes_missing:
             self.issue("NOTES", "other-filter", row["NOTES"], "Describe the other filter in NOTES.")
+        if filt == "O":
+            self.issue("FILTER", "webobs-other-filter", row["FILTER"],
+                       "The published v1.2 table flags Other as unavailable in WebObs. Confirm before upload.",
+                       warning=True)
         if trans not in {"YES", "NO"}:
             self.issue("TRANS", "transformed", row["TRANS"], "Specify YES or NO.")
         elif trans == "YES" and notes_missing:
@@ -178,6 +184,20 @@ class Audit:
                 self.fields(row)
                 if self.counts["errors"] == previous_errors and not missing:
                     kind = "limits" if row["MAGNITUDE"].startswith("<") else "detections"
+                    if self.observation_index is not None:
+                        date_mode = self.state["DATE"]
+                        stamp = Decimal(row["DATE"]) if date_mode in {"JD", "HJD"} else row["DATE"]
+                        key = (self.state["OBSCODE"], row["STARID"].upper(), date_mode,
+                               stamp, row["FILTER"].upper())
+                        previous = self.observation_index.get(key)
+                        if previous is None:
+                            self.observation_index[key] = (self.source, self.line, tuple(values))
+                        else:
+                            path, line_number, first = previous
+                            code = "repeated-observation" if tuple(values) == first else "overlapping-observation"
+                            self.issue("ROW", code, row["STARID"],
+                                       f"Same observer, target, date and filter on {path}:{line_number}. "
+                                       "Compare the two records before uploading.", warning=True)
                     self.groups[self.state["OBSCODE"], self.state["DATE"], row["FILTER"].upper(), kind] += 1
                     self.counts["accepted"] += 1
                     self.counts[kind] += 1
@@ -233,7 +253,10 @@ def main(argv=None):
     parser.add_argument("--json", action="store_true", help="emit a structured JSON report")
     parser.add_argument("--warnings-as-errors", action="store_true",
                         help="return exit status 1 for warnings as well as errors")
+    parser.add_argument("--check-overlap", action="store_true",
+                        help="flag repeated observer/target/date/filter keys across accepted rows of all files")
     args = parser.parse_args(argv)
+    observation_index = {} if args.check_overlap else None
     if args.files.count("-") > 1:
         parser.error("standard input can be read only once")
     reports, io_errors = [], []
@@ -243,7 +266,7 @@ def main(argv=None):
             handle = nullcontext(sys.stdin) if filename == "-" else open(
                 filename, encoding="ascii", errors="surrogateescape", newline=None)
             with handle as stream:
-                audit = Audit(filename)
+                audit = Audit(filename, observation_index)
                 if filename != "-" and Path(filename).suffix.lower() not in {".txt", ".csv", ".tsv"}:
                     audit.issue("FILE", "extension", Path(filename).suffix, "Use .txt, .csv or .tsv for uploading.")
                 reports.append(audit.scan(stream))

@@ -1,0 +1,74 @@
+format-version: 1.2
+data-version: releases/2024-10-27
+ontology: go
+remark: Projected subset of GO archive 2024-11-03. See PROVENANCE.md.
+
+[Term]
+id: GO:0000067
+name: obsolete DNA replication and chromosome cycle
+namespace: biological_process
+is_obsolete: true
+consider: GO:0006260
+consider: GO:0007059
+consider: GO:0051276
+
+[Term]
+id: GO:0005643
+name: nuclear pore
+namespace: cellular_component
+alt_id: GO:0005644
+
+[Term]
+id: GO:0006260
+name: DNA replication
+namespace: biological_process
+alt_id: GO:0055133
+
+[Term]
+id: GO:0007059
+name: chromosome segregation
+namespace: biological_process
+
+[Term]
+id: GO:0030433
+name: obsolete ubiquitin-dependent ERAD pathway
+namespace: biological_process
+is_obsolete: true
+replaced_by: GO:0036503
+
+[Term]
+id: GO:0036503
+name: ERAD pathway
+namespace: biological_process
+
+[Term]
+id: GO:0051276
+name: chromosome organization
+namespace: biological_process
+alt_id: GO:0006323
+alt_id: GO:0007001
+alt_id: GO:0051277
+
+[Term]
+id: GO:0090501
+name: obsolete RNA phosphodiester bond hydrolysis
+namespace: biological_process
+is_obsolete: true
+
+[Term]
+id: GO:0090502
+name: obsolete RNA phosphodiester bond hydrolysis, endonucleolytic
+namespace: biological_process
+is_obsolete: true
+
+[Term]
+id: GO:0090503
+name: obsolete RNA phosphodiester bond hydrolysis, exonucleolytic
+namespace: biological_process
+is_obsolete: true
+
+[Term]
+id: GO:0098789
+name: obsolete pre-mRNA cleavage required for polyadenylation
+namespace: biological_process
+is_obsolete: true

@@ -1,0 +1,87 @@
+{
+  "format": "issue-clock-budget-v1",
+  "request": {
+    "graph_sha256": "9fafea1c125653322d5e2e0305ffc043d8bfbdb20cf4f73a040993a52d81d289",
+    "latencies": {
+      "const": 1,
+      "add": 1,
+      "xor": 1,
+      "mul": 4
+    },
+    "cap": 3,
+    "resources": {
+      "arithmetic": {
+        "gap": 3,
+        "ops": [
+          "add",
+          "mul",
+          "xor"
+        ]
+      }
+    }
+  },
+  "status": "optimal",
+  "legal_orders": 38,
+  "minimum_peak": 3,
+  "schedule": {
+    "makespan": 19,
+    "peak": 3,
+    "excess": 0,
+    "internal_stalls": 11,
+    "trailing_stalls": 0,
+    "outputs": {
+      "6": 3733698982,
+      "7": 2070898428
+    },
+    "events": [
+      {
+        "node": 0,
+        "issue": 0,
+        "finish": 1,
+        "live_after": 1
+      },
+      {
+        "node": 1,
+        "issue": 1,
+        "finish": 2,
+        "live_after": 2
+      },
+      {
+        "node": 2,
+        "issue": 2,
+        "finish": 3,
+        "live_after": 3
+      },
+      {
+        "node": 4,
+        "issue": 5,
+        "finish": 6,
+        "live_after": 3
+      },
+      {
+        "node": 6,
+        "issue": 8,
+        "finish": 9,
+        "live_after": 2
+      },
+      {
+        "node": 3,
+        "issue": 11,
+        "finish": 15,
+        "live_after": 3
+      },
+      {
+        "node": 5,
+        "issue": 15,
+        "finish": 16,
+        "live_after": 2
+      },
+      {
+        "node": 7,
+        "issue": 18,
+        "finish": 19,
+        "live_after": 0
+      }
+    ]
+  }
+}

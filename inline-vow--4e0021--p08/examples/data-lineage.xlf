@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="fr">
+  <file id="shipping">
+    <unit id="permitted">
+      <originalData><data id="x">&lt;b&gt;</data><data id="y">&lt;/b&gt;</data><data id="icon">{status}</data></originalData>
+      <segment id="caption">
+        <source><pc id="weight" dataRefStart="x" dataRefEnd="y">Gross and net</pc> weight</source>
+        <target><pc id="weight" dataRefStart="x" dataRefEnd="y">Brut</pc> et
+        <sc id="w2" dataRef="x" canOverlap="no"/>net<ec startRef="w2" dataRef="y" canOverlap="no"/> <ph id="status" dataRef="icon"/></target>
+      </segment>
+    </unit>
+    <unit id="restricted">
+      <originalData><data id="var">{crate}</data></originalData>
+      <segment id="code">
+        <source>Crate <ph id="crate" dataRef="var" canCopy="no"/></source>
+        <target>Caisse <ph id="crate" dataRef="var" canCopy="no"/> / <ph id="extra" dataRef="var"/></target>
+      </segment>
+    </unit>
+    <unit id="shared">
+      <originalData><data id="var">%s</data></originalData>
+      <segment id="route">
+        <source><ph id="from" dataRef="var" canCopy="no"/> → <ph id="to" dataRef="var"/></source>
+        <target><ph id="from" dataRef="var" canCopy="no"/> à <ph id="to" dataRef="var"/> (<ph id="repeat" dataRef="var"/>)</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

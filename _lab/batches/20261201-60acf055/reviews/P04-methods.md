@@ -68,3 +68,48 @@ for (p,n),rows in groups.items():
             print(p,n,fam,'mixture power',float(mix('window')/mix('entered')))
 print('verified rows',len(cases),'grid',len(groups),'rankings',dict(wins))
 ```
+
+## V3 最终方法复验
+
+评审 `/root/methods`，冻结 SHA `2211b6fad259161b9656524b0dc10b930118e8f5`。**通过；P04-M01 的实测敏感性已纳入，预注册结论保留。** 在冻结目录运行 `python3 -B -m unittest discover -s validation -v`，11 项通过。运行 `python3 -B alarm.py study examples/shift.json --fractions --out /tmp/review-60-methods-p04/v3exact` 和 `python3 -B /tmp/review-60-methods-p04/oracle.py /tmp/review-60-methods-p04/v3exact`，上节反向递推再次逐分数核对全部 1,080 个候选的概率、前沿及选择。注册的相同 5% 上限仍有 32 处 CUSUM 胜、4 处平。
+
+运行 `python3 -B sensitivity.py examples/shift.json --budget .04 --budget .05 --fractions --out /tmp/review-60-methods-p04/v3sens`。下列脚本从上述已由反向递推验证的确定性候选，按实际误报重新求混合权重，独立加权无条件各事件后求条件率。12 份方案、432 行结局、216 组比较及排序均逐分数一致。p=.9、长度 3 时，5% 确定性共上限的 CUSUM 减游程为 +0.00677310；匹配至恰好 5% 为 −0.00121799；匹配至入选 CUSUM 的实际风险为 −0.00094215。4% 确定性共上限差值也翻为 −0.57361589。混合的权重只取决于正常班次分布；随机化在班次开始时执行。原文区分了注册假设与事后分析。运行核查命令为 `python3 -B /tmp/review-60-methods-p04/final.py /tmp/review-60-methods-p04/v3exact /tmp/review-60-methods-p04/v3sens`。
+
+```python
+from fractions import Fraction as F
+from pathlib import Path
+import csv,sys
+
+cand=Path(sys.argv[1]); sens=Path(sys.argv[2])
+def read(p):
+    with p.open() as f: return list(csv.DictReader(f))
+rows={(F(r['p']),r['length'],r['family'],r['threshold']):r for r in read(cand/'candidates.csv')}
+policies=read(sens/'policies.csv'); results=read(sens/'outcomes.csv'); comp=read(sens/'comparison.csv')
+mix={}
+for r in policies:
+    name=(F(r['budget']),r['comparison'],r['family'])
+    a,b=r['conservative'],r['sensitive']
+    fetch=lambda h: F(rows[F('.1'),'1',r['family'],h]['null_fa'])
+    lo,hi=fetch(a),fetch(b)
+    w=F(0) if a==b else (F(r['target'])-lo)/(hi-lo)
+    risk=(1-w)*lo+w*hi
+    assert w==F(r['sensitive_share']) and risk==F(r['realized_null_fa'])
+    if r['comparison']!='deterministic_cap':assert risk==F(r['target'])
+    else:assert risk<=F(r['target'])
+    mix[name]=a,b,w
+points={}
+for r in results:
+    key=F(r['budget']),r['comparison'],r['family']
+    a,b,w=mix[key]; p=F(r['p']); n=r['length']
+    vals={k:(1-w)*F(rows[p,n,key[2],a][k])+w*F(rows[p,n,key[2],b][k]) for k in ['entered','early','window','late','no_alarm']}
+    vals['conditional']=vals['window']/vals['entered']; vals['miss_conditional']=1-vals['conditional']
+    assert all(F(r[k])==v for k,v in vals.items())
+    points[key[:2]+(p,n,key[2])]=vals['conditional']
+for r in comp:
+    k=F(r['budget']),r['comparison'],F(r['p']),r['length']
+    c,rn=points[k+('cusum',)],points[k+('run',)]
+    assert (c,rn,c-rn)==tuple(F(r[f]) for f in ('cusum','run','cusum_minus_run'))
+    assert r['higher']==('cusum' if c>rn else 'run' if c<rn else 'tie')
+    if k[2:]==(F('.9'),'3'):print(k[:2],float(c-rn))
+print('matched',len(mix),'policies',len(results),'outcomes',len(comp),'comparisons')
+```

@@ -1,0 +1,8 @@
+id,label,point,pre_s,duration_s,post_s,next
+S20,Latch clicks,Hand leaves the latch,0,0.2,0,continue
+LX21,Carriage warms,,0.75,2.5,0,follow
+S22,Motor recedes,,0,6,0,manual
+S10,Platform rain,House dark,0,18,2,continue
+LX11,Window catches light,,1.25,3.5,0,follow
+V12,Departure board pulses,,0,0.8,0,manual
+LX30,Platform empties,Conductor turns away,0.5,4,0,manual

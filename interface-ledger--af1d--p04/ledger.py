@@ -85,6 +85,16 @@ def summary(rows, shifted):
                 shifted_vs_exact_hint=changes)
 
 
+def phase_control():
+    """Place all interfaces on edges of the equal-budget uniform partition."""
+    n = PRIMARY // 2
+    data = [evaluate(round(c*n)/n, p, PRIMARY, 0, method)[0]
+            for c in CENTERS for p in POWERS for method in METHODS]
+    medians = {m: median(errors(data, m).values()) for m in METHODS}
+    return dict(budget=PRIMARY, profiles=len(data)//len(METHODS), median_errors=medians,
+                uniform_over_aligned_adaptive=medians['uniform']/medians['aligned-adaptive'])
+
+
 def controls():
     c = 0.371
     funcs = [(f"monomial_{n}", lambda x, n=n: x**n, 1/(n+1)) for n in range(4)]
@@ -145,9 +155,12 @@ def main():
     single.add_argument("--offset", type=float, default=0)
     single.add_argument("--budget", type=int, default=PRIMARY)
     single.add_argument("--trace", action="store_true", help="include both adaptive refinement traces")
+    sub.add_parser('phase-control', help='run the post-hoc grid-aligned interface comparison')
     args = parser.parse_args()
     try:
-        if args.command == "run":
+        if args.command == "phase-control":
+            print(dump(phase_control()))
+        elif args.command == "run":
             run(args.out)
         else:
             records = []

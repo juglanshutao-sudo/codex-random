@@ -1,0 +1,38 @@
+{
+  "training": {
+    "output": "/tmp/steel-triage-v1-demo/fit",
+    "macro_f1": 0.6938309037665215,
+    "accepted": 222,
+    "total": 389,
+    "range_flagged": 11,
+    "coverage": 0.570694087403599,
+    "accepted_accuracy": 0.8468468468468469
+  },
+  "imported": {
+    "added": 12,
+    "unchanged": 0
+  },
+  "reimported": {
+    "added": 0,
+    "unchanged": 12
+  },
+  "reopened_case": "uci-1183",
+  "history": [
+    {
+      "revision": 1,
+      "label": "Other_Faults",
+      "note": "Scripted example: reassigned to runner-up.",
+      "recorded_at": "2026-12-01T18:28:42.829Z"
+    },
+    {
+      "revision": 2,
+      "label": "Bumps",
+      "note": "Scripted example: second review restores first choice.",
+      "recorded_at": "2026-12-01T18:28:44.452Z"
+    }
+  ],
+  "exported": {
+    "exported": 12,
+    "path": "/tmp/steel-triage-v1-demo/review.csv"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "source_frames": 528,
+  "decoded_frames": 619,
+  "freeze_frame_source": 257,
+  "hold_lengths_frames": [
+    40,
+    51
+  ],
+  "max_frame_mean_absolute_gray_error": 0.0619,
+  "protected_left_right_correlations": {
+    "bell": [
+      0.999933,
+      0.99997
+    ],
+    "radio": [
+      0.999556,
+      0.999527
+    ]
+  },
+  "description_voice_fingerprints": {
+    "title": {
+      "decoded_correlation": 0.998781,
+      "rms_dbfs": -18.49
+    },
+    "beam": {
+      "decoded_correlation": 0.999262,
+      "rms_dbfs": -17.65
+    },
+    "reply": {
+      "decoded_correlation": 0.999961,
+      "rms_dbfs": -16.08
+    },
+    "depart": {
+      "decoded_correlation": 0.999468,
+      "rms_dbfs": -16.16
+    }
+  },
+  "embedded_caption_events": 6,
+  "embedded_radio_ms": [
+    16792,
+    17659
+  ],
+  "decoded_audio_peak": 0.5650316476821899,
+  "output_tracks": [
+    {
+      "codec": "h264",
+      "duration": "25.791667"
+    },
+    {
+      "codec": "aac",
+      "duration": "25.791000"
+    },
+    {
+      "codec": "mov_text",
+      "duration": "23.220000"
+    }
+  ]
+}

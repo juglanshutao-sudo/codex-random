@@ -50,3 +50,5 @@ python bead_rung.py audit examples/tideglass.json examples/short-range.txt --fro
 The first run matches. The second reports one missing N among loading positions 1–5. Each of these five positions gives exactly the same observed strand, so the report retains every candidate. A substitution names its chart cell. Extra beads are indexed relative to the observed segment. For multiple edits, the first differing position gives the maker a checkpoint for recounting. The exit codes are 0 for agreement, 1 for a differing strand and 2 for invalid input. Omit the bounds to check a whole strand.
 
 With Poppler's `pdftotext` installed, run `python docs/prove_sample.py` to extract the color/count chips from both published PDF pages and compare their bead positions with the source chart. [Paper proof](docs/evidence/v3-paper-proof.txt) · [Bench transcripts](docs/evidence/v3-audit.txt)
+
+[独立审查、反例与复验记录](docs/independent-review/README.md)

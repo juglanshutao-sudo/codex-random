@@ -120,7 +120,11 @@ def fixtures(tmp):
         second = run(*args)
         assert second.returncode == 0 and first.stdout == second.stdout
         assert data == svg.read_bytes() == (EXAMPLES / (name+".svg")).read_bytes()
-        records = ET.fromstring(data).findall(".//{http://www.w3.org/2000/svg}polyline")
+        plate = ET.fromstring(data)
+        viewport = plate.find("{http://www.w3.org/1999/xhtml}meta[@name='viewport']")
+        assert viewport is not None and "width=device-width" in viewport.get("content", "")
+        assert plate.get("viewBox") == "0 0 800 700"
+        records = plate.findall(".//{http://www.w3.org/2000/svg}polyline")
         assert len(records) == expected["strokes"]
         assert [r.get("id") for r in records] == [f"stroke-{i+1}" for i in range(len(records))]
         results[name] = len(records)

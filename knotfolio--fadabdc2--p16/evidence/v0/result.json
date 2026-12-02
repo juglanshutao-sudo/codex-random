@@ -1,0 +1,91 @@
+{
+  "crossings": 189,
+  "page_size": 14,
+  "pages": [
+    {
+      "first": 1,
+      "last": 14,
+      "incoming": "ABCDE",
+      "outgoing": "DCAEB"
+    },
+    {
+      "first": 15,
+      "last": 28,
+      "incoming": "DCAEB",
+      "outgoing": "EDBAC"
+    },
+    {
+      "first": 29,
+      "last": 42,
+      "incoming": "EDBAC",
+      "outgoing": "ABECD"
+    },
+    {
+      "first": 43,
+      "last": 56,
+      "incoming": "ABECD",
+      "outgoing": "CADEB"
+    },
+    {
+      "first": 57,
+      "last": 70,
+      "incoming": "CADEB",
+      "outgoing": "EDCBA"
+    },
+    {
+      "first": 71,
+      "last": 84,
+      "incoming": "EDCBA",
+      "outgoing": "BEACD"
+    },
+    {
+      "first": 85,
+      "last": 98,
+      "incoming": "BEACD",
+      "outgoing": "CABDE"
+    },
+    {
+      "first": 99,
+      "last": 112,
+      "incoming": "CABDE",
+      "outgoing": "DCEBA"
+    },
+    {
+      "first": 113,
+      "last": 126,
+      "incoming": "DCEBA",
+      "outgoing": "BEDAC"
+    },
+    {
+      "first": 127,
+      "last": 140,
+      "incoming": "BEDAC",
+      "outgoing": "ABCDE"
+    },
+    {
+      "first": 141,
+      "last": 154,
+      "incoming": "ABCDE",
+      "outgoing": "DCAEB"
+    },
+    {
+      "first": 155,
+      "last": 168,
+      "incoming": "DCAEB",
+      "outgoing": "EDBAC"
+    },
+    {
+      "first": 169,
+      "last": 182,
+      "incoming": "EDBAC",
+      "outgoing": "ABECD"
+    },
+    {
+      "first": 183,
+      "last": 189,
+      "incoming": "ABECD",
+      "outgoing": "DEBAC"
+    }
+  ],
+  "restart_at_ABCDE_would_break_seams": 12
+}

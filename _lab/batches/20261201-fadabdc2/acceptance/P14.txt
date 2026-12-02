@@ -1,0 +1,17 @@
+P14  Rational Lantern
+Git commit 7b47d457b37e7fb350561f8986aa5433957c1cd5
+
+$ python -B verify.py
+Exhaustive signed grid: 73 endpoints, 10804 intervals, all minimizers match enumeration.
+Long quotient: positive and reflected open windows at 1/10^200 each use 1 run.
+Adjacent Fibonacci endpoints: 1251 alternating runs, 262-digit denominator.
+Tie range: 2×10^200+1 integer minimizers encoded by two endpoints.
+Rejected 15 altered certificates and 6 malformed or reversed intervals.
+10 examples solved and checked in separate CLI processes; saved certificates agree.
+Second distinct layer: exhaustive reduced numerator scan matched all 10804 signed windows.
+Rounded π: scanned q=1..15375; first 355/113, second 48302/15375, both unique.
+1,000-digit endpoints: reflected narrow intervals returned q=N+2; wide integer ties used one odd range.
+Deep adjacent Fibonacci interval: both certified branches replayed; smaller child is the next layer.
+Second-layer verifier rejected 11 mutations of bounds, completeness, split and exhaustion.
+Replayed three V3 certificates via the CLI alongside the three original V1 certificates.
+exit 0

@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 from census import compare, eager, estimate, evaluate, local_sketch, paged, rank, validate
-from lab import workload
+from lab import experiment, summarize, workload
 
 
 class SketchTests(unittest.TestCase):
@@ -60,6 +60,12 @@ class SketchTests(unittest.TestCase):
         self.assertEqual(meter.requests, 72)
         self.assertEqual(meter.words, eager(sketches, 64)[1].words)
         self.assertEqual(sum(p['count'] == 1 for p in meter.trace), 8)
+
+    def test_incomplete_or_duplicate_grid_has_no_verdict(self):
+        rows = experiment()
+        for invalid in (rows[:-1], [rows[1], *rows[1:]], rows + rows[:1]):
+            with self.assertRaisesRegex(ValueError, 'grid'):
+                summarize(invalid)
 
     def test_generators(self):
         for p in (0, 50, 95, 100):

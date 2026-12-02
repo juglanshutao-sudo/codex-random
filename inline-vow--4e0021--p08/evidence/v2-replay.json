@@ -1,0 +1,47 @@
+[
+  {
+    "case": "isolated-crossing",
+    "exit": 1,
+    "status": "violation",
+    "diagnostics": [
+      {
+        "level": "error",
+        "rule": "OVERLAP",
+        "segment": "s1",
+        "side": "target",
+        "code": "k",
+        "detail": "Isolated endpoint inside p would cross a protected span."
+      }
+    ]
+  },
+  {
+    "case": "moved-close",
+    "exit": 1,
+    "status": "review",
+    "diagnostics": [
+      {
+        "level": "review",
+        "rule": "SEGMENT_LINEAGE",
+        "segment": "s1",
+        "side": "target",
+        "code": "r",
+        "detail": "Source ID belongs to another part, 's2'."
+      }
+    ]
+  },
+  {
+    "case": "copy-self",
+    "exit": 1,
+    "status": "violation",
+    "diagnostics": [
+      {
+        "level": "error",
+        "rule": "COPY_CYCLE",
+        "segment": "s1",
+        "side": "target",
+        "code": "c",
+        "detail": "Copy lineage forms a cycle without a base."
+      }
+    ]
+  }
+]

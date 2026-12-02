@@ -60,7 +60,16 @@ class Bracket:
 
 
 def analytic_clock(phase: float, level: float, count: int) -> list[float]:
-    first = (math.asin(level) - phase) % math.tau
+    start_position = math.sin(phase)
+    # When the two angles nearly cancel, use the half-angle identity on
+    # the stored binary64 starting state. The sign then follows the actual bracket.
+    if math.cos(phase) > 0 and abs(level - start_position) <= 8 * math.ulp(1.0):
+        cos_target = math.sqrt((1-level) * (1+level))
+        cos_start = math.sqrt((1-start_position) * (1+start_position))
+        delta = 2 * math.atan2(level-start_position, cos_target+cos_start)
+        first = delta % math.tau
+    else:
+        first = (math.asin(level) - phase) % math.tau
     if first == 0.0:
         first = math.tau
     return [first + j * math.tau for j in range(count)]
@@ -205,6 +214,24 @@ def run(output: Path) -> None:
     print(payload, end="")
 
 
+def phase_diagnostic():
+    """Post-hoc split of event drift using the discrete oscillator frequency."""
+    result = []
+    for h in STEPS:
+        # Velocity Verlet rotates by theta radians per step in scaled coordinates.
+        frequency = 2 * math.asin(h / 2) / h
+        observations = [row for phase in range(PHASES)
+                        for row in observe('phase-control', 'verlet', phase, LEVEL, h)
+                        if row.locator == 'hermite' and row.event == EVENTS]
+        if len(observations) != PHASES or any(r.status != 'matched' for r in observations):
+            raise ValueError('phase control needs one matched eighth event per phase')
+        before = statistics.median(abs(r.error) for r in observations)
+        after = statistics.median(abs(r.estimate * frequency - r.reference) for r in observations)
+        result.append(dict(step=h, frequency=frequency, phases=PHASES, original_median=before,
+                           frequency_corrected_median=after, reduction_factor=before/after))
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -216,8 +243,11 @@ def main():
                        metavar="0..31")
     trace.add_argument("--level", type=float, default=LEVEL)
     trace.add_argument("--step", type=float, choices=STEPS, default=1 / 16)
+    sub.add_parser('phase-control', help='isolate discrete frequency drift on the eighth crossing')
     args = parser.parse_args()
-    if args.command == "run":
+    if args.command == "phase-control":
+        print(json.dumps(phase_diagnostic(), indent=2))
+    elif args.command == "run":
         run(args.output)
     else:
         if not -1 < args.level < 1:

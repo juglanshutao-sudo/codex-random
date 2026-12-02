@@ -1,4 +1,5 @@
 """Reproduce the registered experiment or inspect the transfer ledger for your shards."""
+from itertools import product
 import argparse
 import csv
 import json
@@ -29,6 +30,10 @@ def experiment():
 
 
 def summarize(rows):
+    expected = set(product((2, 8, 32), (0, 50, 95, 100), range(8), (2, 8, 32), (64,)))
+    identities = {(r['shards'], r['common_percent'], r['seed'], r['page'], r['k']) for r in rows}
+    if len(rows) != len(expected) or identities != expected:
+        raise ValueError('registered grid needs each of the 288 conditions exactly once')
     primary = [r for r in rows if r['page'] == 8 and r['shards'] in (8, 32)
                and r['common_percent'] in (0, 50)]
     savings = statistics.median(r['saved_fraction'] for r in primary)
@@ -40,7 +45,17 @@ def summarize(rows):
             cells.append(dict(common_percent=common, shards=fanout,
                               median_saved=statistics.median(r['saved_fraction'] for r in cell),
                               median_paged_requests=statistics.median(r['paged_requests'] for r in cell)))
-    return dict(trials=len(rows), matches=sum(r['oracle_match'] for r in rows),
+    cost_sensitivity = []
+    for overhead in (0, 100, 512, 1024, 2048):
+        charged_savings = []
+        for row in primary:
+            eager = row['eager_bytes'] + overhead * row['eager_requests']
+            paged = row['paged_bytes'] + overhead * row['paged_requests']
+            charged_savings.append((eager - paged) / eager)
+        cost_sensitivity.append(dict(bytes_per_request=overhead,
+                                     median_saved=statistics.median(charged_savings),
+                                     losing_conditions=sum(s < 0 for s in charged_savings)))
+    return dict(primary_request_cost_sensitivity=cost_sensitivity, trials=len(rows), matches=sum(r['oracle_match'] for r in rows),
                 primary_trials=len(primary), primary_median_saved=savings,
                 threshold=0.50, supported=savings >= .5 and all(r['oracle_match'] for r in rows),
                 page8_cells=cells)

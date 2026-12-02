@@ -1,0 +1,29 @@
+[
+  {
+    "split": "design",
+    "budget": 16,
+    "brackets": []
+  },
+  {
+    "split": "design",
+    "budget": 64,
+    "brackets": [
+      {
+        "from_deg": 30,
+        "to_deg": 75,
+        "first_favored": "rectangle",
+        "then_favored": "square"
+      }
+    ]
+  },
+  {
+    "split": "holdout",
+    "budget": 16,
+    "brackets": []
+  },
+  {
+    "split": "holdout",
+    "budget": 64,
+    "brackets": []
+  }
+]

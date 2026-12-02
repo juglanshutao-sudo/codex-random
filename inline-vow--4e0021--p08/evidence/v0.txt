@@ -1,0 +1,3 @@
+source events: [('open', 'b', 'a'), ('close', 'b', 'a')]
+target events: [('open', 'b', 'a'), ('close', 'b', 'b2')]
+Same logical pair; translated end now belongs to segment b2.

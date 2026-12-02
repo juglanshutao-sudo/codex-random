@@ -13,7 +13,7 @@
   ],
   "project_path": "projects/spread-ledger--b50fa832--p02",
   "schema_version": "1.0",
-  "status": "verified",
+  "status": "delivered",
   "exploratory": false,
   "review": "reviews/",
   "version": "V3",
@@ -63,5 +63,11 @@
       "url": "https://github.com/open-oni/open-oni/wiki/Create-Your-Own-Batch",
       "compare": "使用 NDNP 批目录、METS/ALTO 与页面资产构建上线包；本工具对照源册记录生成逐页返工证据。"
     }
-  ]
+  ],
+  "delivery": {
+    "branch": "lab/20261201-b50fa832",
+    "default_branch": "main",
+    "first_verified_main_commit": "82a19a1860573beff0f834a396bacd0829ef4429",
+    "verified_work_branch_commit": "d75e391d554e2bcea60a782a96f122473d10b320"
+  }
 }

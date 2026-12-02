@@ -1,0 +1,29 @@
+{
+  "project_id": "20261201-88bbedb1-P12",
+  "batch_id": "20261201-88bbedb1",
+  "slot": "P12",
+  "title": "Keyhand Reader",
+  "owner": "/root/p12",
+  "category": "E",
+  "purpose": "电码爱好者训练识别自己的手键节奏",
+  "main_user_action": "电码爱好者训练识别自己的手键节奏；时长训练档、未见键迹→候选文本和逐段归因",
+  "core_mechanism": "从标注的按下与松开时长学习点划和字间停顿分布，以词典约束解码未见节奏并输出置信和人工订正",
+  "inputs_outputs": "时长训练档、未见键迹→候选文本和逐段归因",
+  "project_path": "projects/keyhand-reader--88bb--p12",
+  "technical_form": "Python 3 标准库 CLI / 监督时长模型 / 精确词典动态规划",
+  "keywords": [
+    "摩尔斯电码",
+    "手键训练",
+    "词典解码",
+    "时长模型"
+  ],
+  "version": "V3",
+  "status": "研发及独立复验通过",
+  "run": "README.md",
+  "demo": "evidence/demo.txt",
+  "review": "docs/review.md",
+  "evidence": "evidence/v3.txt",
+  "research": false,
+  "demand_driven": true,
+  "demand_evidence": "docs/sources.md"
+}

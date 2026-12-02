@@ -1,0 +1,30 @@
+{
+  "project_id": "20261201-88bbedb1-P14",
+  "batch_id": "20261201-88bbedb1",
+  "slot": "P14",
+  "title": "Tally Transducer",
+  "owner": "/root/p14",
+  "category": "G",
+  "purpose": "开发者调试带权字符串距离与变换",
+  "main_user_action": "开发者调试带权字符串距离与变换；带权弧与输入词→最优转写和弧证人",
+  "core_mechanism": "用 tropical 半环带权有穷转导器求给定输入的最低代价输出，返回对齐弧迹，检查等代价歧义及 epsilon 循环",
+  "inputs_outputs": "带权弧与输入词→最优转写和弧证人",
+  "project_path": "projects/tally-transducer--88bb--p14",
+  "technical_form": "Python 标准库 CLI、结构化 JSON 弧证据及双串约束查价",
+  "keywords": [
+    "带权有限状态转导器",
+    "热带半环",
+    "最短路径",
+    "epsilon 循环",
+    "输出歧义",
+    "OCR"
+  ],
+  "version": "V3",
+  "status": "研发及独立复验通过",
+  "run": "README.md",
+  "demo": "docs/demo.md",
+  "evidence": "evidence/v3.sha256",
+  "review": "docs/review.md",
+  "research": false,
+  "demand_driven": false
+}

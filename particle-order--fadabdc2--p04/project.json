@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "slot": "P04",
+  "project_id": "20261201-fadabdc2-P04",
+  "batch_id": "20261201-fadabdc2",
+  "title": "Particle Order",
+  "path": "particle-order--fadabdc2--p04",
+  "category": "F",
+  "owner": "/root/p04",
+  "audience": "状态估计研究者",
+  "main_user_action": "对同一粒子云重排，比较不同重采样方法",
+  "core_mechanism": "分层、系统和多项重采样与解析方差及卡尔曼温度模型对照",
+  "inputs_outputs": "加权粒子云、观测和种子→方差、RMSE、逐轨迹区间",
+  "version": "V3",
+  "status": "已完成",
+  "research": true,
+  "demand_driven": false,
+  "code_commit": "f603172a7f9157837cb4d6e72f7178122c4fdcf4",
+  "run": "python3 -B verify.py",
+  "verify_command": "python3 -B verify.py && python3 -B stress_audit.py",
+  "demo": "docs/phase-bridge.md",
+  "evidence": "evidence/stress_phase_contrasts.csv",
+  "stages": "docs/stages.md",
+  "review": "docs/review.md",
+  "reviews": [
+    {
+      "reviewer": "/root/audit_alpha",
+      "initial_record": "docs/reviews/P04-alpha.md",
+      "record": "docs/reviews/P04-alpha-final.md",
+      "source_commit": "f603172a7f9157837cb4d6e72f7178122c4fdcf4"
+    },
+    {
+      "reviewer": "/root/audit_beta",
+      "initial_record": "docs/reviews/P04-beta.md",
+      "record": "docs/reviews/P04-beta-final.md",
+      "source_commit": "f603172a7f9157837cb4d6e72f7178122c4fdcf4"
+    },
+    {
+      "reviewer": "/root/audit_gamma",
+      "initial_record": "docs/reviews/P04-gamma.md",
+      "record": "docs/reviews/P04-gamma-final.md",
+      "source_commit": "f603172a7f9157837cb4d6e72f7178122c4fdcf4"
+    }
+  ],
+  "result": "288 项预测方差校验通过。温度读数可改变粒子排序效应的大小。",
+  "limitation": "原始顺序跟踪比较没有分出胜负。扩展研究测量合成温度模型。",
+  "research_outcome": "仅部分获得支持"
+}
