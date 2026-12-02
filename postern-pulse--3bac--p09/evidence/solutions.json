@@ -1,0 +1,174 @@
+[
+  {
+    "route": "Gull Harbour",
+    "actions": [
+      {
+        "lane": 0,
+        "gate": 0
+      },
+      {
+        "lane": 2,
+        "gate": 0
+      },
+      {
+        "lane": 1,
+        "gate": 0
+      },
+      {
+        "lane": -1,
+        "gate": 0
+      },
+      {
+        "lane": -1,
+        "gate": 0
+      },
+      {
+        "lane": -1,
+        "gate": 0
+      },
+      {
+        "lane": -1,
+        "gate": 0
+      }
+    ],
+    "events": [
+      [
+        4,
+        "cell",
+        1,
+        1
+      ],
+      [
+        6,
+        "delivered",
+        null,
+        0
+      ],
+      [
+        7,
+        "delivered",
+        null,
+        2
+      ]
+    ],
+    "score": 7
+  },
+  {
+    "route": "Signal Hill",
+    "actions": [
+      {
+        "lane": 1,
+        "gate": 0
+      },
+      {
+        "lane": 1,
+        "gate": 0
+      },
+      {
+        "lane": 1,
+        "gate": 0
+      },
+      {
+        "lane": -1,
+        "gate": -1
+      },
+      {
+        "lane": -1,
+        "gate": 1
+      },
+      {
+        "lane": -1,
+        "gate": 0
+      },
+      {
+        "lane": -1,
+        "gate": 0
+      }
+    ],
+    "events": [
+      [
+        5,
+        "cell",
+        2,
+        1
+      ],
+      [
+        6,
+        "delivered",
+        null,
+        0
+      ],
+      [
+        7,
+        "delivered",
+        null,
+        2
+      ]
+    ],
+    "score": 7
+  },
+  {
+    "route": "Midnight Exchange",
+    "actions": [
+      {
+        "lane": 0,
+        "gate": 0
+      },
+      {
+        "lane": 2,
+        "gate": 0
+      },
+      {
+        "lane": 2,
+        "gate": 0
+      },
+      {
+        "lane": 0,
+        "gate": 1
+      },
+      {
+        "lane": -1,
+        "gate": 0
+      },
+      {
+        "lane": -1,
+        "gate": 0
+      },
+      {
+        "lane": -1,
+        "gate": 0
+      },
+      {
+        "lane": -1,
+        "gate": 0
+      }
+    ],
+    "events": [
+      [
+        4,
+        "edge",
+        1.5,
+        2
+      ],
+      [
+        6,
+        "edge",
+        1.5,
+        0
+      ],
+      [
+        6,
+        "delivered",
+        null,
+        1
+      ],
+      [
+        8,
+        "delivered",
+        null,
+        2
+      ]
+    ],
+    "score": 8
+  }
+]
