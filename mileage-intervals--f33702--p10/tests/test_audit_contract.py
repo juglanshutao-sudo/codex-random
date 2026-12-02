@@ -80,3 +80,30 @@ class AuditContract(unittest.TestCase):
         self.assertEqual(command('predict', self.path, ROOT/'examples/citroen.json').returncode, 0)
         rows = list(csv.DictReader(io.StringIO(command('audit', self.path, '--rows').stdout)))
         self.assertTrue(all(r['serving_status']=='unknown' and not r['served_covered'] for r in rows))
+
+    def test_partition_and_unique_source_rows_in_both_formats(self):
+        for version in ('mileage-intervals/v1', 'mileage-intervals/v2'):
+            for fault in ('year_group', 'year_code', 'overlap', 'duplicate', 'swap'):
+                with self.subTest(version=version, fault=fault):
+                    bundle = copy.deepcopy(self.bundle)
+                    bundle['format'] = version
+                    if version.endswith('v1'):
+                        for row in bundle['held_out']:
+                            del row['features'], row['serving_status']
+                    future = next(r for r in bundle['held_out'] if r['model_year'] == 1980)
+                    if fault == 'year_group':
+                        future['partition'] = 'historical'
+                    elif fault == 'year_code':
+                        future['model_year'] = 80
+                    elif fault == 'overlap':
+                        future['id'] = bundle['fit_ids'][0]
+                    elif fault == 'duplicate':
+                        bundle['held_out'].append(future.copy())
+                    else:
+                        cal = bundle['calibration'][0]
+                        bundle['fit_ids'][0], cal['id'] = cal['id'], bundle['fit_ids'][0]
+                    save(self.path, bundle)
+                    for flags in [[], ['--rows']]:
+                        p = command('audit', self.path, *flags)
+                        self.assertEqual(p.returncode, 2)
+                        self.assertFalse(p.stdout)

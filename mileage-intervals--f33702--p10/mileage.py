@@ -73,9 +73,37 @@ def read_bundle(path):
     radius, rank = conformal_radius(scores, model['coverage'])
     if (radius, rank, len(scores)) != (model['radius'], model['rank'], model['calibration_n']):
         raise ValueError('stored radius, rank or count disagrees with calibration evidence')
+    validate_partitions(bundle)
     for row in bundle['held_out']:
         validate_held_row(row, model, bundle['format'])
     return bundle
+
+
+def validate_partitions(bundle):
+    # Fit and calibration records predate 1980 by construction. Their exact
+    # years were not retained; the splitter needs only that cutoff and row IDs.
+    groups = {'fit': list(bundle['fit_ids']),
+              'calibrate': [r['id'] for r in bundle['calibration']],
+              'historical': [], 'future': []}
+    rows = []
+    for row in bundle['held_out']:
+        year = row['model_year']
+        if type(year) is not int or not 1886 <= year <= 2200:
+            raise ValueError('invalid four-digit held-out model year')
+        cohort = 'historical' if year < 1980 else 'future'
+        if row['partition'] != cohort:
+            raise ValueError('held-out partition disagrees with model year')
+        groups[cohort].append(row['id'])
+        rows.append(row)
+    ids = [i for group in groups.values() for i in group]
+    if any(type(i) is not int or i < 1 for i in ids) or len(ids) != len(set(ids)):
+        raise ValueError('source row IDs must be positive integers and unique across partitions')
+    for i in groups['fit'] + groups['calibrate']:
+        rows.append({'id': i, 'model_year': 1970})
+    expected = split(rows, bundle['seed'])
+    for group, members in groups.items():
+        if set(members) != {r['id'] for r in expected[group]}:
+            raise ValueError('stored partition membership disagrees with seeded source-row split')
 
 
 def outside_policy(model, row):
