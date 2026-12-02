@@ -10,11 +10,29 @@
   "purpose": "检验偏斜测点下局部导数估计的收敛区间与噪声放大",
   "core_mechanism": "实际二进制坐标上的精确插值权重、误差分解与构造性扰动见证",
   "inputs_outputs": "函数或离散读数与测点到权重、导数及反例数据",
-  "keywords": ["finite differences", "roundoff", "noise amplification"],
+  "keywords": [
+    "finite differences",
+    "roundoff",
+    "noise amplification"
+  ],
   "version": "V3",
-  "status": "in_review",
-  "entry": "README.md",
-  "evidence": ["evidence/trials.csv", "evidence/noise-witness.csv", "evidence/curvature-control.csv", "evidence/summary.json", "evidence/tests.txt"],
+  "status": "已完成",
+  "entry": "skew.py",
+  "evidence": [
+    "evidence/trials.csv",
+    "evidence/noise-witness.csv",
+    "evidence/curvature-control.csv",
+    "evidence/summary.json",
+    "evidence/tests.txt"
+  ],
   "exploration": true,
-  "demand_driven": false
+  "demand_driven": false,
+  "title": "导数刻尺 · Skew Stencil",
+  "run": "python skew.py study --out study-results",
+  "demo": "evidence/noise-witness.csv",
+  "review": "reviews/README.md",
+  "validated_commit": "7a6c92bf31141dca421f268f4a24cee82c8e8dfc",
+  "technical_form": "Python / NumPy / mpmath 离线数值实验",
+  "main_user_action": "导数误差研究：节点与函数→权重、阶数、精度曲线",
+  "registration_sequence": 835
 }

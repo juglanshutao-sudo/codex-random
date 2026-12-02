@@ -60,3 +60,5 @@ V3 adds a decision ledger to the existing receipt. Under `gain_decision`, compar
 Run `python3 test_join.py` to generate three 48 kHz tracks with a discontinuity between tracks 2 and 3. The loudest isolated input measured −2.6 dBTP. Continuous playback reached −1.7 dBTP, so the requested −2 dBTP ceiling required a common −0.41 dB gain even though all isolated tracks appeared below the ceiling. Both witnesses named pair [2, 3]. The rendered peak measured −2.1 dBTP. This identifies a specific transition the engineer can edit if more album gain is needed. [Decision ledger](evidence/join-test.json)
 
 Run `python3 -m unittest -v test_terminal` for the terminal-impulse regression. The retained operational limits are the tested mono/stereo rates, local scratch storage and FFmpeg's meter resolution. The receipt records meter readings to 0.1 dB.
+
+[独立评审与复验](reviews/README.md)

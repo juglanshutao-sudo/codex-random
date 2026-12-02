@@ -47,3 +47,5 @@ depth 命令逐次移动回推起点，同时比较所需的全部阶数。裕�
 x=75、n=15 时，裕量 0 的终阶估值约 0.00210166，裕量 96 以后接近 0.00479142，裕量 160 达到两次确认；限定裕量 7 会返回 limit-reached。跨阶变化量的判断只反映起点敏感性。共同舍入偏差或下溢成零不能由这种判断排除，zero_outputs 会报告恰好为零的阶数。如需验证微小分量的相对精度，应取合适的 atol，并用 case 的独立高精参考检查对应阶。 [稳定实例](evidence/depth-75.json) · [预算不足](evidence/depth-capped.json)
 
 [方法与实现评审](reviews/p04.md) · [问题与文献评审](reviews/p02.md) · [独立复现](reviews/p01.md)
+
+[独立评审与复验](reviews/README.md)

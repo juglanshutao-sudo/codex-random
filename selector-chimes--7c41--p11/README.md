@@ -51,3 +51,5 @@ V2 独立盲审指出 390 px 时机架刻度过小。机架下方现在用正文
 V3 为听辨实验增加三声部独奏。切换时保留播放时间与暂停状态，独奏轨继承原演奏的随机噪声相位、磁铁反射和增益。对接通、用户占线、无人应答分别渲染三轨，以 16-bit PCM 复加，最大差 1 LSB。Chromium 检查了独奏导出、拨号段机械轨静音、播放时切换和恢复原版字节。[分轨复加](evidence/stems.json) · [浏览器复验](evidence/browser-v3.json) · [最终桌面](evidence/final-desktop.png) · [最终手机](evidence/final-mobile.png)
 
 重制母带需要 Node.js；PCM 测量需要 FFmpeg 和 NumPy；交互验证使用 Python Playwright 与本机 Chromium。观看和导出只需要现代浏览器。程序与图形均为本项目创作，所有参照仅用于理解机制。工程负责人为 P11 /root/p11。
+
+[独立评审与复验](reviews/README.md)

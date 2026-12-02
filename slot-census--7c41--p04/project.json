@@ -3,7 +3,7 @@
   "project_id": "20261201-7c41e938-P04",
   "batch_id": "20261201-7c41e938",
   "slot": "P04",
-  "name": "Slot Census · 盘点时隙",
+  "name": "盘点时隙 · Slot Census",
   "category": "F",
   "project_path": "slot-census--7c41--p04",
   "owner": "/root/p04",
@@ -16,8 +16,8 @@
     "Monte Carlo"
   ],
   "version": "V3",
-  "status": "in_review",
-  "entry": "README.md",
+  "status": "已完成",
+  "entry": "slot_census.py",
   "evidence": [
     "evidence/runs.csv",
     "evidence/summary.json",
@@ -28,5 +28,13 @@
     "evidence/sensitivity.json"
   ],
   "exploration": true,
-  "demand_driven": false
+  "demand_driven": false,
+  "title": "盘点时隙 · Slot Census",
+  "run": "python slot_census.py trace --population 128 --seed 17 --method schoute",
+  "demo": "evidence/sensitivity.json",
+  "review": "reviews/README.md",
+  "validated_commit": "1004f03e6a9ca7eb07cc270330bb7eca46cfdc14",
+  "technical_form": "Python / NumPy 离散事件模拟",
+  "main_user_action": "RFID仿真研究：标签数与共同随机位→清点时隙、超时数",
+  "registration_sequence": 837
 }

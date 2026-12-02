@@ -61,3 +61,5 @@ Python 实现与输入示例为本项目原创。运行时通过公共 API 调�
 python afterimage.py solve evidence/cycle-input.json
 python diagnosis.py
 ```
+
+[独立评审与复验](reviews/README.md)

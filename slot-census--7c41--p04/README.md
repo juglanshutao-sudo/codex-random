@@ -60,3 +60,5 @@ N=128 的静态帧选中 64。此时 Schoute 平均仍少 84.67 槽，成对百�
 [训练帧长评分](evidence/fixed-training.csv) · [留出种子逐对数据](evidence/heldout-pairs.csv) · [逐轮估计误差](evidence/backlog-error.csv) · [敏感性汇总](evidence/sensitivity.json)
 
 独立审查分别覆盖[问题与文献](reviews/p01.md)、[方法与实现](reviews/p02.md)、[复现与反例](reviews/p03.md)。
+
+[独立评审与复验](reviews/README.md)
