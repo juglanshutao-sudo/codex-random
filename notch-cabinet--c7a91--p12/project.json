@@ -26,7 +26,7 @@
   "test": "node tests/core.test.cjs && node tests/model.test.cjs && python3 tests/browser.py && python3 tests/layout.py && python3 tests/audit.py",
   "owner": "/root/p12",
   "version": "3.0.0",
-  "status": "review",
+  "status": "已完成",
   "license": "MIT",
   "evidence": [
     "evidence/V0-plan.md",
@@ -53,5 +53,11 @@
     "evidence/v3-audit-desktop.png",
     "evidence/v3-audit-mobile.png",
     "evidence/v3-browser-regression.json"
-  ]
+  ],
+  "stage": "V3",
+  "review": "reviews/README.md",
+  "independent_review_records": [
+    "reviews/final-games.md"
+  ],
+  "demo": "evidence/v3-audit-desktop.png"
 }

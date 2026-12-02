@@ -74,3 +74,5 @@ python3 verify_report.py evidence/v3-edited.scale-audit.json
 python3 tests/layout.py
 python3 tests/audit.py
 ```
+
+[最终独立复验与首轮问题记录](reviews/README.md)
