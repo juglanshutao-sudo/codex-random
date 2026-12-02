@@ -94,10 +94,19 @@ def connect(path):
     return db
 
 
+def session_record(db):
+    rows = db.execute("SELECT question, created_utc FROM session LIMIT 2").fetchall()
+    if not rows:
+        raise ValueError("damaged database: missing session record")
+    if len(rows) > 1:
+        raise ValueError("damaged database: multiple session records")
+    return dict(rows[0])
+
+
 def snapshot(db):
     with db:
         db.execute("BEGIN")
-        session = dict(db.execute("SELECT * FROM session").fetchone())
+        session = session_record(db)
         items = [dict(row) for row in db.execute("SELECT * FROM item ORDER BY rowid")]
         events = [dict(row) for row in db.execute("SELECT * FROM event ORDER BY id")]
     undone = {e["target"] for e in events if e["kind"] == "undo"}
@@ -111,6 +120,7 @@ def vote(db, winner, loser, note):
     note = clean(note, "note", False)
     with db:
         db.execute("BEGIN IMMEDIATE")
+        session_record(db)
         if db.execute("SELECT COUNT(*) FROM item WHERE id IN (?,?)", (winner, loser)).fetchone()[0] != 2:
             raise ValueError("unknown candidate ID")
         return db.execute("INSERT INTO event(time_utc,kind,winner,loser,note) VALUES (?,'vote',?,?,?)",
@@ -118,9 +128,12 @@ def vote(db, winner, loser, note):
 
 
 def undo(db, target, note):
+    if target is not None and not 1 <= target <= 2**63 - 1:
+        raise ValueError("vote ID must be between 1 and 9223372036854775807")
     note = clean(note, "note", False)
     with db:
         db.execute("BEGIN IMMEDIATE")
+        session_record(db)
         sql = """SELECT v.id FROM event v WHERE v.kind='vote' AND
                  NOT EXISTS (SELECT 1 FROM event u WHERE u.target=v.id)"""
         params = ()

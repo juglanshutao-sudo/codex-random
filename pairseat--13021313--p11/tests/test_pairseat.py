@@ -1,8 +1,7 @@
-import csv
-import io
 import json
 import math
 from pathlib import Path
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -104,6 +103,28 @@ class CLITests(unittest.TestCase):
         self.invoke("undo",ok=False)
         self.invoke("export","--out", self.db,ok=False)
         self.assertEqual(self.audit(),before)
+
+    def test_undo_id_range_and_recovery(self):
+        self.invoke("vote", "park", "house")
+        before = self.audit()
+        for bad in ("0", "-1", str(2**63), "99999999999999999999999999999999"):
+            message = self.invoke("undo", bad, ok=False)
+            self.assertIn("vote ID must be between 1 and 9223372036854775807", message)
+            self.assertNotIn("Traceback", message)
+        self.assertIn("no matching active vote", self.invoke("undo", str(2**63-1), ok=False))
+        self.assertEqual(before, self.audit())
+        self.invoke("undo", "1")
+        self.assertEqual(self.audit()["active_vote_ids"], [])
+
+    def test_missing_session_metadata_preserves_damaged_file(self):
+        with sqlite3.connect(self.db) as db:
+            db.execute("DELETE FROM session")
+        before = self.db.read_bytes()
+        for args in (("rank",), ("export",), ("vote", "park", "house"), ("undo",)):
+            message = self.invoke(*args, ok=False)
+            self.assertIn("missing session record", message)
+            self.assertNotIn("Traceback", message)
+            self.assertEqual(self.db.read_bytes(), before)
 
     def test_bad_input_creates_no_database(self):
         bad = self.db.parent/"bad.csv"
