@@ -90,6 +90,42 @@ class ModelTests(unittest.TestCase):
             self.assertEqual(sum(hist[3:]),trial["hits"])
             self.assertEqual(sum(v*w[i] for i,v in enumerate(hist) if i>=3)/32,trial["estimate"])
 
+    def test_near_certain_binomial_edges(self):
+        spec=json.loads((ROOT/"fixtures/boundary.json").read_text(),parse_float=D)
+        result=evaluate(spec)
+        with localcontext() as ctx:
+            ctx.prec=800
+            for case,c in zip(spec["cases"],result["conditions"]):
+                p=case["probabilities"]
+                miss=(1-p[0])**len(p)
+                hit=1-miss
+                self.assertLess(c["exact_tail"],1)
+                self.assertLess(abs((1-c["exact_tail"])/miss-1),D("1e-60"))
+                for m in c["methods"].values():
+                    for measured, expected in (
+                        (m["variance_single"],miss*hit), (m["theory_se"],(miss*hit/2).sqrt()),
+                        (m["theory_zero"],miss**2), (m["observed_bias"],miss)):
+                        self.assertLess(abs(measured/expected-1),D("1e-60"))
+
+    def test_optimal_limits_and_tiny_complement(self):
+        p=[D("1e-100")]*4
+        spec=dict(budget=2,repeats=2,seed=1,cases=[dict(name="edge",probabilities=p,thresholds=[0,4,5])])
+        c0,cm,ci=evaluate(spec,optimal=True)["conditions"]
+        self.assertEqual(c0["methods"]["optimal"]["variance_single"],0)
+        self.assertEqual(ci["methods"]["optimal"]["variance_single"],0)
+        self.assertEqual(cm["methods"]["optimal"]["theta"],"limit")
+        with localcontext() as ctx:
+            ctx.prec=900
+            self.assertEqual(cm["exact_miss"],1-D("1e-400"))
+            z=cm["methods"]["plain"]["theory_zero"]
+            self.assertLess(abs((1-z)/D("2e-400")-1),D("1e-60"))
+
+    def test_v3_objective_oracle(self):
+        from audit import run
+        audit=run()
+        self.assertEqual(audit["studies"]["optimal"]["checked_second_moments"],75)
+        self.assertEqual(audit["criteria"],dict(central_passes=3,central_count=3,rare_passes=3,rare_count=3))
+
     def test_cli_round_trip_and_invalid(self):
         with tempfile.TemporaryDirectory() as td:
             folder=Path(td)

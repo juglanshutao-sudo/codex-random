@@ -9,7 +9,7 @@ import tempfile
 from decimal import Decimal as D, localcontext
 from pathlib import Path
 
-from model import ARMS, describe
+from model import describe
 
 DEMO = Path(__file__).with_name("fixtures")/"demo.json"
 
@@ -25,7 +25,7 @@ def fields(obj, expected):
         raise ValueError(f"expected object fields: {expected}")
 
 
-def validate(spec):
+def validate(spec, optimal=False):
     fields(spec, "budget repeats seed cases")
     integer(spec["budget"], "budget", 1, 1000000)
     integer(spec["repeats"], "repeats", 2, 10000)
@@ -56,20 +56,20 @@ def validate(spec):
             integer(k,"threshold")
         if len(set(ks))!=len(ks):
             raise ValueError("thresholds must be distinct")
-        total += 4*len(ks)*max(1,len(p))*spec["budget"]*spec["repeats"]
+        total += (4+int(optimal))*len(ks)*max(1,len(p))*spec["budget"]*spec["repeats"]
     if total > 250000000:
         raise ValueError("job exceeds 250 million Bernoulli draws; split cases or reduce budget")
     return precision
 
 
-def evaluate(spec):
-    precision = validate(spec)
+def evaluate(spec, optimal=False):
+    precision = validate(spec, optimal)
     with localcontext() as ctx:
         ctx.prec = precision
         ctx.Emin, ctx.Emax = -999999999, 999999999
         conditions = [describe(c["probabilities"], k, spec["budget"], spec["repeats"],
-                               spec["seed"], c["name"]) for c in spec["cases"] for k in c["thresholds"]]
-    return dict(schema=1, budget=spec["budget"], repeats=spec["repeats"], seed=spec["seed"],
+                               spec["seed"], c["name"], optimal) for c in spec["cases"] for k in c["thresholds"]]
+    return dict(schema=2, optimal=optimal, budget=spec["budget"], repeats=spec["repeats"], seed=spec["seed"],
                 conditions=conditions,
                 eligible=sum(c["in_band"] for c in conditions),
                 passed=sum(c["passes"] is True for c in conditions))
@@ -80,10 +80,17 @@ def table(report):
         return "—" if x is None else ("0" if x==0 else format(x, ".4g"))
     print("case k P(S>=k) arm   theory_RSE  observed_bias/P  zero_batch_rate  SD/theory_SE")
     for c in report["conditions"]:
-        for arm in ARMS:
-            m = c["methods"][arm]
+        for arm,m in c["methods"].items():
             print(c["name"],c["threshold"],show(c["exact_tail"]),arm,
                   *(show(m[f]) for f in ("theory_rse","relative_bias","observed_zero","sd_over_theory")))
+    if report["optimal"]:
+        print("case k matched_theta optimal_theta fractional_SE_reduction")
+        for c in report["conditions"]:
+            def theta(arm):
+                x = c["methods"][arm]["theta"]
+                return x if isinstance(x,str) else show(x)
+            print(c["name"], c["threshold"], theta("matched"), theta("optimal"),
+                  show(c["optimal_se_reduction"]))
     print(f"matched/plain theoretical SE ≤ 1/4 in {report['passed']}/{report['eligible']} in-band conditions")
 
 
@@ -108,6 +115,7 @@ def write_report(target, report):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input",nargs="?",type=Path,default=DEMO,help="experiment JSON (default: bundled demo)")
+    parser.add_argument("--optimal", action="store_true",help="also minimize exact second moment over the same tilt family")
     parser.add_argument("--report",type=Path,help="write full JSON, compressed when filename ends in .gz")
     args = parser.parse_args()
     try:
@@ -115,7 +123,7 @@ def main():
             raise ValueError("input and report must use distinct files")
         raw = args.input.read_text(encoding="utf-8")
         spec = json.loads(raw,parse_float=D)
-        result = evaluate(spec)
+        result = evaluate(spec, args.optimal)
         result["input_json"] = raw
         if args.report:
             write_report(args.report,result)
