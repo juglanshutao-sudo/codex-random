@@ -36,6 +36,21 @@
     "path": "aiff-loopledger--fen--p06"
   },
   {
+    "title": "Aisle Ledger · 巷道拣选巡回",
+    "summary": "BFS距离闭包和最近邻、2-opt与Held-Karp精确解的配对评估",
+    "category": "F",
+    "status": "已完成 · 独立复验通过",
+    "source": "aisle-ledger--18dc73--p04/project.json",
+    "source_sha256": "eb4d0dfd5721d338bea08baf3f3fae556b7469aa0a1526bc03366ad8cec534ef",
+    "project_id": "20261202-18dc73-P04",
+    "version": "V3",
+    "review": "docs/retest.md",
+    "demo": "evidence/detours.json",
+    "run": "python aisle.py evidence/experiment/worst-order.json",
+    "batch_id": "20261202-18dc73",
+    "path": "aisle-ledger--18dc73--p04"
+  },
+  {
     "title": "Alias Observatory",
     "summary": "异方差固定频率回归，按标准化预测分歧选时，配对共用潜在观测的蒙特卡洛试验",
     "category": "F",
@@ -172,6 +187,21 @@
     "demo": "evidence/demo-design.json",
     "batch_id": "20261201-b7f31",
     "path": "ballot-belt--b7f31--p04"
+  },
+  {
+    "title": "垒间事件簿",
+    "summary": "从同一原始垒位快照解析隐式行动和显式推进，原子应用并校验结果，在无法判定的半局截断。",
+    "category": "C",
+    "status": "已完成 · 独立复验通过",
+    "source": "basepath-record--18dc73--p06/project.json",
+    "source_sha256": "bbab6c99cb9644903064b903cf3680121f19f79b9710b65ae572154f6109c108",
+    "project_id": "20261202-18dc73-P06",
+    "version": "V3",
+    "review": "docs/retest.md",
+    "demo": "evidence/scoring-trails.csv",
+    "run": "python basepath.py examples/DET198404100.EVA",
+    "batch_id": "20261202-18dc73",
+    "path": "basepath-record--18dc73--p06"
   },
   {
     "title": "bdf-kerntable",
@@ -788,6 +818,21 @@
     "path": "clickmap--e9485e--p06"
   },
   {
+    "title": "日值旗标簿",
+    "summary": "逐个解码定宽月记录中的日槽及三个旗标，以公历月为分母，对照保留全部非缺测值和剔除质量标记后的统计，分列迹量和推定零。",
+    "category": "C",
+    "status": "已完成 · 独立复验通过",
+    "source": "climate-flagbook--18dc73--p08/project.json",
+    "source_sha256": "75b6ecc908384d07d5dc07f2ea891769e6c5ae8c970d35cfb56890638709a952",
+    "project_id": "20261202-18dc73-P08",
+    "version": "V3",
+    "review": "docs/retest.md",
+    "demo": "evidence/presumed-zero-study.json",
+    "run": "python3 flagbook.py examples/state-college.dly --out report",
+    "batch_id": "20261202-18dc73",
+    "path": "climate-flagbook--18dc73--p08"
+  },
+  {
     "title": "Clock Corridor",
     "summary": "四时间戳导出上下界并在时窗内相交，分析偏差和覆盖",
     "category": "F",
@@ -901,6 +946,21 @@
     "path": "comb-score--8e47ad13--p10"
   },
   {
+    "title": "组提交等待窗",
+    "summary": "FIFO 串行刷盘重放；容量、最老请求到期和生产者关闭决定提交资格，分解主动凑批与设备忙等待。",
+    "category": "F",
+    "status": "已完成 · 独立复验通过",
+    "source": "commit-window--18dc73--p03/project.json",
+    "source_sha256": "b20cf7d6d224d2171d8a5061576baa382c1d03511273dac78b1cc24ef5d60900",
+    "project_id": "20261202-18dc73-P03",
+    "version": "V3",
+    "review": "docs/retest.md",
+    "demo": "results/endpoints.csv",
+    "run": "python -B check.py",
+    "batch_id": "20261202-18dc73",
+    "path": "commit-window--18dc73--p03"
+  },
+  {
     "title": "竞逐时钟 · Competing Clocks",
     "summary": "使用已知的双故障时钟真值，测量竞争风险估计与净故障概率之间的误差。",
     "category": "F",
@@ -989,6 +1049,21 @@
     "run": "打开 index.html",
     "batch_id": "20261202-a83f6b",
     "path": "cord-exchange--a83f6b--p09"
+  },
+  {
+    "title": "守恒缺读账本 · Countergap Ledger",
+    "summary": "历史单小时相位权重、容量截断后的整数分摊和固定总量的逐时锐界",
+    "category": "F",
+    "status": "已完成 · 独立复验通过",
+    "source": "countergap-ledger--18dc73--p01/project.json",
+    "source_sha256": "7cb822c36ce6c711e6150289dd25e9422060d18972216ef77609342107c77a42",
+    "project_id": "20261202-18dc73-P01",
+    "version": "V3",
+    "review": "docs/retest.md",
+    "demo": "evidence/example.csv",
+    "run": "python ledger.py data/anchors.csv --training data/training.csv --max-per-hour 90",
+    "batch_id": "20261202-18dc73",
+    "path": "countergap-ledger--18dc73--p01"
   },
   {
     "title": "封路棋 · Countermarch",
@@ -2700,6 +2775,21 @@
     "path": "lantern-survival--e903cee0--p03"
   },
   {
+    "title": "最后一圈",
+    "summary": "八向包夹与强制跳过，穷举残局精确净差，按行动力与腾挪整理三个原创可达局面。",
+    "category": "B",
+    "status": "已完成 · 独立复验通过",
+    "source": "last-rim--18dc73--p09/project.json",
+    "source_sha256": "2938a6b17ea2f33b27e090e50a4f5388729af00dde917f20a9be686d7240eda4",
+    "project_id": "20261202-18dc73-P09",
+    "version": "V3",
+    "review": "docs/retest.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-18dc73",
+    "path": "last-rim--18dc73--p09"
+  },
+  {
     "title": "末班调度 · Last Switch",
     "summary": "22:40，西口发出 K101，终点是北港。线路图上的亮线通向灯塔。列车还有十五秒到达二号道岔，你来接班。",
     "category": "历史",
@@ -2863,6 +2953,21 @@
     "run": "python linkage.py examples/lift-guide.json --out guide-open",
     "batch_id": "20261201-e903cee0",
     "path": "linkage-almanac--e903cee0--p14"
+  },
+  {
+    "title": "透光浮雕制版 · 夜鹭",
+    "summary": "反演厚度与线性透光率的分段标定曲线，将逐像素结果三角化为闭合实体，并从输出厚度正向预测亮度与端点裁切。",
+    "category": "D",
+    "status": "已完成 · 独立复验通过",
+    "source": "litho-lamp--18dc73--p15/project.json",
+    "source_sha256": "eb8e6ac48efaf42cbacb5e165f9eb2eb7c05d3b60fac988450b74593d03d0474",
+    "project_id": "20261202-18dc73-P15",
+    "version": "V3",
+    "review": "docs/retest.md",
+    "demo": "demo/proof.jpg",
+    "run": "python src/litho.py examples/night-heron.pgm examples/illustrative.csv my-plate --width-mm 78 --z-step-mm 0.1",
+    "batch_id": "20261202-18dc73",
+    "path": "litho-lamp--18dc73--p15"
   },
   {
     "title": "六季粮仓 · loam-lottery",
@@ -3598,6 +3703,21 @@
     "path": "pass-splice--f032a235--p05"
   },
   {
+    "title": "听音还原旋钮",
+    "summary": "有标签的谐波振荡器及包络模拟，按完整预设分拆的多输出岭回归反演，独立校准的合成残差与弱谐波拒答",
+    "category": "E",
+    "status": "已完成 · 独立复验通过",
+    "source": "patch-by-ear--18dc73--p14/project.json",
+    "source_sha256": "21e61b89a1e445eee2893daf81184946e86fe141550aa919d6e59775fd285048",
+    "project_id": "20261202-18dc73-P14",
+    "version": "V3",
+    "review": "docs/retest.md",
+    "demo": "demo/listen-A-then-B.wav",
+    "run": "python verify.py",
+    "batch_id": "20261202-18dc73",
+    "path": "patch-by-ear--18dc73--p14"
+  },
+  {
     "title": "Patch Parlor",
     "summary": "",
     "category": "D",
@@ -3792,6 +3912,21 @@
     "run": "python3 study.py run --out out",
     "batch_id": "20261201-a93e6c",
     "path": "pitch-ledger--a93e6c--p04"
+  },
+  {
+    "title": "显微图层映射簿",
+    "summary": "把 DimensionOrder 编成混合进位坐标，再用 TiffData 的 FirstZ/T/C、IFD 和 PlaneCount 对照物理页数。",
+    "category": "C",
+    "status": "已完成 · 独立复验通过",
+    "source": "plane-docket--18dc73--p12/project.json",
+    "source_sha256": "71099f38b363c05faaa110ebc9cc42ddb9b405924b383e5887ca86a089f62e9e",
+    "project_id": "20261202-18dc73-P12",
+    "version": "V3",
+    "review": "docs/retest.md",
+    "demo": "evidence/tubhiswt-4D.csv",
+    "run": "python plane_docket.py examples/official/tubhiswt_C0.ome.tif",
+    "batch_id": "20261202-18dc73",
+    "path": "plane-docket--18dc73--p12"
   },
   {
     "title": "译稿发布差分",
@@ -5155,6 +5290,21 @@
     "path": "refrain-press--a27f--p10"
   },
   {
+    "title": "台词抽页室 · Rehearsal Sides",
+    "summary": "按 Fountain 场号、角色、括注与双声部抽取排练单，仅保留相邻提示，并逐行追溯原稿。",
+    "category": "D",
+    "status": "已完成 · 独立复验通过",
+    "source": "rehearsal-sides--18dc73--p11/project.json",
+    "source_sha256": "1d46ac9e7fc512e9e537c9d347f590210c0048f683337e2953641fe65a3edbd5",
+    "project_id": "20261202-18dc73-P11",
+    "version": "V3",
+    "review": "docs/retest.md",
+    "demo": "demo/sides.pdf",
+    "run": "python3 sides.py inspect examples/last-ferry.fountain",
+    "batch_id": "20261202-18dc73",
+    "path": "rehearsal-sides--18dc73--p11"
+  },
+  {
     "title": "Relay Hex",
     "summary": "无平局双边连接博弈，交换开局、路径搜索和计算机对手",
     "category": "B",
@@ -5607,6 +5757,21 @@
     "path": "seed-circuit--a93e6c--p09"
   },
   {
+    "title": "掩模交件单",
+    "summary": "从每个 RGB 三元组还原整数 segment ID，按 ID 汇总像素数和外接框，再与逐图 segments_info、类别和 void 口径联查。",
+    "category": "C",
+    "status": "已完成 · 独立复验通过",
+    "source": "segment-delivery--18dc73--p07/project.json",
+    "source_sha256": "fc3c2ed025a05802570b11227188cec5a29f6ffb0e910abed23c2992d6237d35",
+    "project_id": "20261202-18dc73-P07",
+    "version": "V3",
+    "review": "docs/retest.md",
+    "demo": "evidence/broken-images.csv",
+    "run": "python audit.py examples/official/annotations.json examples/official/masks --inventory",
+    "batch_id": "20261202-18dc73",
+    "path": "segment-delivery--18dc73--p07"
+  },
+  {
     "title": "Segment Ring Press · 分段木碗排料单",
     "summary": "外边相切与内孔顶点约束、带斜锯缝和两端楔损的方端批料、跨板整数分配与毫米拼样",
     "category": "D",
@@ -5776,6 +5941,21 @@
     "path": "shard-census--af1d--p02"
   },
   {
+    "title": "分片截止证明",
+    "summary": "未读分片得分上界优先的分页读取与严格截止证明",
+    "category": "F",
+    "status": "已完成 · 独立复验通过",
+    "source": "shard-cutoff--18dc73--p02/project.json",
+    "source_sha256": "7191c8edc3bf669842fa8d754a8194b5b3530a62434cafbccbb81c09e24addbe",
+    "project_id": "20261202-18dc73-P02",
+    "version": "V3",
+    "review": "docs/retest.md",
+    "demo": "evidence/demo.json",
+    "run": "python -B study.py /tmp/shardcut-study && python -B supplement.py /tmp/shardcut-supplement",
+    "batch_id": "20261202-18dc73",
+    "path": "shard-cutoff--18dc73--p02"
+  },
+  {
     "title": "双页笔迹 · Sheet Moth · sheet-moth",
     "summary": "沿用户采样曲线连续延拓复平方根，以绕数与层交换生成双页绘图",
     "category": "A",
@@ -5932,6 +6112,21 @@
     "run": "打开 print/puzzle.pdf；print/answer.pdf 可独立核对。",
     "batch_id": "20261201-68f0cdf3",
     "path": "skyline-folio--68f0cdf3--p12"
+  },
+  {
+    "title": "梳齿纸雕剧场 / Sliceform Theatre",
+    "summary": "以正交截片切分三种解析实体，在公共交线上生成相向半槽，并以带纸厚的截面扫掠检查连续垂直滑入行程。",
+    "category": "A",
+    "status": "已完成 · 独立复验通过",
+    "source": "sliceform-theatre--18dc73--p10/project.json",
+    "source_sha256": "271d18abe6b4fdb1904ed9814f3dab8d875fd2c19ce8a9572bffd6107747f68b",
+    "project_id": "20261202-18dc73-P10",
+    "version": "V3",
+    "review": "docs/retest.md",
+    "demo": "evidence/three-portraits.png",
+    "run": "python theatre.py pear my-pear --pdf",
+    "batch_id": "20261202-18dc73",
+    "path": "sliceform-theatre--18dc73--p10"
   },
   {
     "title": "层面序册",
@@ -6885,6 +7080,21 @@
     "path": "trace-alignment--f032a235--p13"
   },
   {
+    "title": "四态占时簿",
+    "summary": "按标识码合并别名和同刻改写，继承窗前状态，逐位累计四态与未观测时长，用原文件行号解释区段。",
+    "category": "C",
+    "status": "已完成 · 独立复验通过",
+    "source": "trace-residency--18dc73--p16/project.json",
+    "source_sha256": "654f455d6af44dad2357da37bc0ca29f3887191c048c28c0a5e7c5f578d9eb1a",
+    "project_id": "20261202-18dc73-P16",
+    "version": "V3",
+    "review": "docs/retest.md",
+    "demo": "evidence/simulator-pair-v3.txt",
+    "run": "python3 -B tools/compare_simulators.py",
+    "batch_id": "20261202-18dc73",
+    "path": "trace-residency--18dc73--p16"
+  },
+  {
     "title": "轨迹校对台",
     "summary": "从标记轨迹学习噪声及转移参数，用 Viterbi 路径比较和修正后再训练",
     "category": "E",
@@ -6956,6 +7166,21 @@
     "run": "python3 experiment.py replay 2 41 14",
     "batch_id": "20261201-43268cd3",
     "path": "trellis-margin--4326--p04"
+  },
+  {
+    "title": "路口转向证词",
+    "summary": "按路口相邻有向边展开转移，将单 via-node 的 no/only 关系追溯至具体的进入边、离开边与关系 ID，并列示矛盾、断裂及未求值的条件。",
+    "category": "C",
+    "status": "已完成 · 独立复验通过",
+    "source": "turn-relation-book--18dc73--p05/project.json",
+    "source_sha256": "79fe3fbc58fe9956bf8aaf74daf6ac3e89f8e5178f960f39c2ea3cbfd962dae2",
+    "project_id": "20261202-18dc73-P05",
+    "version": "V3",
+    "review": "docs/retest.md",
+    "demo": "evidence/v3-relation-7784241.txt",
+    "run": "python turnbook.py examples/york-stoke.osm 270186",
+    "batch_id": "20261202-18dc73",
+    "path": "turn-relation-book--18dc73--p05"
   },
   {
     "title": "Turn Rest",
@@ -7070,6 +7295,21 @@
     "run": "见 README 的复现命令",
     "batch_id": "20261201-f032a235",
     "path": "typecase-proof--f032a235--p12"
+  },
+  {
+    "title": "遗漏的分支",
+    "summary": "用构造子专门化与默认矩阵递归求有用性，重建具体见证，并以首匹配解释器复验。",
+    "category": "G",
+    "status": "已完成 · 独立复验通过",
+    "source": "uncovered-case--18dc73--p13/project.json",
+    "source_sha256": "f7d4bb1a3de59fae04a7ab3aa4c0258bc4860f18c7b8b97b3d27cfa661d63b07",
+    "project_id": "20261202-18dc73-P13",
+    "version": "V3",
+    "review": "docs/retest.md",
+    "demo": "evidence/joint-cover-v3.json",
+    "run": "python3 -B uncover.py cover examples/joint-cover.json 5",
+    "batch_id": "20261202-18dc73",
+    "path": "uncovered-case--18dc73--p13"
   },
   {
     "title": "暗流墩牌 · Undertow Tricks",
