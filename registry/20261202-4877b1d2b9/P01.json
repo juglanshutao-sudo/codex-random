@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4877b1d2b9",
+  "project_id": "20261202-4877b1d2b9-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "name": "截面计数台",
+  "category": "F",
+  "claim_event_id": "20261202-4877b1d2b9-claim-b5dcd839-P01",
+  "transaction_id": "20261202-4877b1d2b9-claim-b5dcd839",
+  "claim_sequence": 1680,
+  "based_on_coordination_commit": "b5dcd83984ae6fe11475e5201cf843486d3c0cff",
+  "purpose": "体视学学习者输入粒径混合、观察厚度和切面间距，比较有限视野几何计数与真密度。",
+  "main_user_action": "体视学学习者输入粒径混合、观察厚度和切面间距，比较有限视野几何计数与真密度。",
+  "core_mechanism": "合成球体的单切面轮廓与成对切面消失事件计数，对照截距期望、边界偏差、过大间距失效。",
+  "inputs_outputs": "球心种子和测量协议 → 原始计数与偏差表",
+  "distinct_from_related_projects": [
+    "区分截面可见率和颗粒数密度；Crofton Gauge 量周长。"
+  ],
+  "project_path": "section-census--4877--p01",
+  "work_branch": "batch/20261202-4877b1d2b9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:48:50.650336+00:00"
+}

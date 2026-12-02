@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4877b1d2b9",
+  "project_id": "20261202-4877b1d2b9-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "name": "更正沿革",
+  "category": "C",
+  "claim_event_id": "20261202-4877b1d2b9-claim-b5dcd839-P06",
+  "transaction_id": "20261202-4877b1d2b9-claim-b5dcd839",
+  "claim_sequence": 1685,
+  "based_on_coordination_commit": "b5dcd83984ae6fe11475e5201cf843486d3c0cff",
+  "purpose": "文献编辑将 DOI 清单与保存的 Crossref 元数据对照，找出影响作品的通知及证据。",
+  "main_user_action": "文献编辑将 DOI 清单与保存的 Crossref 元数据对照，找出影响作品的通知及证据。",
+  "core_mechanism": "区分更新通知和被更新作品，规范 DOI、保留方向与原始字段、区分缺记录和无已知通知。",
+  "inputs_outputs": "REST JSON 与 DOI → 可追溯审读卷",
+  "distinct_from_related_projects": [
+    "与 Bib Portage 的 BibTeX 父项抽取不同，针对出版后通知关系。"
+  ],
+  "project_path": "notice-trails--4877--p06",
+  "work_branch": "batch/20261202-4877b1d2b9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:48:50.650336+00:00"
+}

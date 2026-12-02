@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4877b1d2b9",
+  "project_id": "20261202-4877b1d2b9-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "name": "方格素因子",
+  "category": "G",
+  "claim_event_id": "20261202-4877b1d2b9-claim-b5dcd839-P15",
+  "transaction_id": "20261202-4877b1d2b9-claim-b5dcd839",
+  "claim_sequence": 1694,
+  "based_on_coordination_commit": "b5dcd83984ae6fe11475e5201cf843486d3c0cff",
+  "purpose": "学习者输入非零高斯整数，分解为单位及指定象限内的规范高斯素因子，核验乘回与范数。",
+  "main_user_action": "学习者输入非零高斯整数，分解为单位及指定象限内的规范高斯素因子，核验乘回与范数。",
+  "core_mechanism": "范数分解联动高斯欧几里得算法和分裂有理素数的平方和表示，输出逐因子整除证书与见证。",
+  "inputs_outputs": "整数格点 → 单位、规范因子、重数、乘回校验",
+  "distinct_from_related_projects": [
+    "分解复整数环的元素，与二次型等价类计算及普通整数分解不同。"
+  ],
+  "project_path": "gaussian-factors--4877--p15",
+  "work_branch": "batch/20261202-4877b1d2b9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:48:50.650336+00:00"
+}

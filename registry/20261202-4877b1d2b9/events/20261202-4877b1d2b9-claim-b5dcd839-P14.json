@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4877b1d2b9",
+  "project_id": "20261202-4877b1d2b9-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "name": "衍纸定长尺",
+  "category": "D",
+  "claim_event_id": "20261202-4877b1d2b9-claim-b5dcd839-P14",
+  "transaction_id": "20261202-4877b1d2b9-claim-b5dcd839",
+  "claim_sequence": 1693,
+  "based_on_coordination_commit": "b5dcd83984ae6fe11475e5201cf843486d3c0cff",
+  "purpose": "纸艺作者按纸带长度、厚度和芯半径制作定长纸卷模板并按毫米打印。",
+  "main_user_action": "纸艺作者按纸带长度、厚度和芯半径制作定长纸卷模板并按毫米打印。",
+  "core_mechanism": "用阿基米德螺线弧长反解紧卷圈数，安排量尺、检定线、裁切清单与可测量图版。",
+  "inputs_outputs": "毫米材料规格 → 1:1 模板与长度账单",
+  "distinct_from_related_projects": [
+    "按材料尺度反解的衍纸量规，区别平面线描。"
+  ],
+  "project_path": "coil-template--4877--p14",
+  "work_branch": "batch/20261202-4877b1d2b9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:48:50.650336+00:00"
+}

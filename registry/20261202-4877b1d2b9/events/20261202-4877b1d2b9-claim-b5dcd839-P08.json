@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4877b1d2b9",
+  "project_id": "20261202-4877b1d2b9-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "name": "列表编号校样",
+  "category": "C",
+  "claim_event_id": "20261202-4877b1d2b9-claim-b5dcd839-P08",
+  "transaction_id": "20261202-4877b1d2b9-claim-b5dcd839",
+  "claim_sequence": 1687,
+  "based_on_coordination_commit": "b5dcd83984ae6fe11475e5201cf843486d3c0cff",
+  "purpose": "排版者输入自定义 CSS 计数样式描述与编号范围，导出实际序号的 Unicode 校样。",
+  "main_user_action": "排版者输入自定义 CSS 计数样式描述与编号范围，导出实际序号的 Unicode 校样。",
+  "core_mechanism": "实现 CSS Counter Styles 的子集算法、范围、补位、负号与 fallback；能与真实浏览器示例核对。",
+  "inputs_outputs": "JSON 样式族和整数 → 带码位的校样及回退轨迹",
+  "distinct_from_related_projects": [
+    "解释 CSS 列表编号系统而非一般数字格式化。"
+  ],
+  "project_path": "counter-specimen--4877--p08",
+  "work_branch": "batch/20261202-4877b1d2b9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:48:50.650336+00:00"
+}

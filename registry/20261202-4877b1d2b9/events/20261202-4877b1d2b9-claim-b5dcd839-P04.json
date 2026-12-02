@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4877b1d2b9",
+  "project_id": "20261202-4877b1d2b9-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "name": "震级刻度",
+  "category": "F",
+  "claim_event_id": "20261202-4877b1d2b9-claim-b5dcd839-P04",
+  "transaction_id": "20261202-4877b1d2b9-claim-b5dcd839",
+  "claim_sequence": 1683,
+  "based_on_coordination_commit": "b5dcd83984ae6fe11475e5201cf843486d3c0cff",
+  "purpose": "统计学习者生成有固定观测阈值和分箱宽度的模拟震级目录，比较斜率估计与参数区间。",
+  "main_user_action": "统计学习者生成有固定观测阈值和分箱宽度的模拟震级目录，比较斜率估计与参数区间。",
+  "core_mechanism": "以离散几何似然对照连续近似及半箱修正，研究数据分箱与小事件漏检时斜率偏差及区间覆盖。",
+  "inputs_outputs": "模拟震级和观测方案 → 各方法误差、覆盖率与反例",
+  "distinct_from_related_projects": [
+    "在震级目录估计指数尾部斜率，区别秩集抽样与一般频数分析。"
+  ],
+  "project_path": "magnitude-steps--4877--p04",
+  "work_branch": "batch/20261202-4877b1d2b9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:48:50.650336+00:00"
+}

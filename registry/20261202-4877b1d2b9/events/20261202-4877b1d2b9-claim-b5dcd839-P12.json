@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4877b1d2b9",
+  "project_id": "20261202-4877b1d2b9-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "name": "缺印鉴定室",
+  "category": "B",
+  "claim_event_id": "20261202-4877b1d2b9-claim-b5dcd839-P12",
+  "transaction_id": "20261202-4877b1d2b9-claim-b5dcd839",
+  "claim_sequence": 1691,
+  "based_on_coordination_commit": "b5dcd83984ae6fe11475e5201cf843486d3c0cff",
+  "purpose": "玩家检查印坏的符号牌组，逐步用牌对冲突推断待修符号并验整副牌。",
+  "main_user_action": "玩家检查印坏的符号牌组，逐步用牌对冲突推断待修符号并验整副牌。",
+  "core_mechanism": "有限射影平面生成相交恰一的牌，受控单格损坏和全牌交集见证驱动推断关卡。",
+  "inputs_outputs": "种子和修复选择 → 被破坏不变量、验印报告与通关",
+  "distinct_from_related_projects": [
+    "以跨牌对交集定位印错单元，区别一般图案配对。"
+  ],
+  "project_path": "one-common-mark--4877--p12",
+  "work_branch": "batch/20261202-4877b1d2b9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:48:50.650336+00:00"
+}

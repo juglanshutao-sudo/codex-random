@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4877b1d2b9",
+  "project_id": "20261202-4877b1d2b9-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "name": "低比分账本",
+  "category": "F",
+  "claim_event_id": "20261202-4877b1d2b9-claim-b5dcd839-P03",
+  "transaction_id": "20261202-4877b1d2b9-claim-b5dcd839",
+  "claim_sequence": 1682,
+  "based_on_coordination_commit": "b5dcd83984ae6fe11475e5201cf843486d3c0cff",
+  "purpose": "研究者在独立、负相关和换向的未来赛段重放足球比分预测。",
+  "main_user_action": "研究者在独立、负相关和换向的未来赛段重放足球比分预测。",
+  "core_mechanism": "Dixon–Coles 四格校正与独立泊松对照；只拟合过去数据，测留出对数分与依赖转移盈亏点。",
+  "inputs_outputs": "配对固定种子赛程 → 比分损失、期望校验、反转曲线",
+  "distinct_from_related_projects": [
+    "研究依赖漂移的比分校准；既有棒球记分不估计此量。"
+  ],
+  "project_path": "low-score-ledger--4877--p03",
+  "work_branch": "batch/20261202-4877b1d2b9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:48:50.650336+00:00"
+}

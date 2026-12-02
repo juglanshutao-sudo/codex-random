@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4877b1d2b9",
+  "project_id": "20261202-4877b1d2b9-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "name": "试题计分镜",
+  "category": "C",
+  "claim_event_id": "20261202-4877b1d2b9-claim-b5dcd839-P07",
+  "transaction_id": "20261202-4877b1d2b9-claim-b5dcd839",
+  "claim_sequence": 1686,
+  "based_on_coordination_commit": "b5dcd83984ae6fe11475e5201cf843486d3c0cff",
+  "purpose": "测评编辑在交付前逐选项检查一个 QTI 选择题在明确支持的计分模板下的得分。",
+  "main_user_action": "测评编辑在交付前逐选项检查一个 QTI 选择题在明确支持的计分模板下的得分。",
+  "core_mechanism": "解析 QTI choiceInteraction、match_correct/map_response，对合法选项组合计分并给反直觉得分证据。",
+  "inputs_outputs": "QTI XML → 评分清单与反例",
+  "distinct_from_related_projects": [
+    "逐个可选组合执行计分规则，区别一般试卷排版与通用XML校验。"
+  ],
+  "project_path": "item-weigh--4877--p07",
+  "work_branch": "batch/20261202-4877b1d2b9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:48:50.650336+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4877b1d2b9",
+  "project_id": "20261202-4877b1d2b9-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "name": "望远镜求和簿",
+  "category": "G",
+  "claim_event_id": "20261202-4877b1d2b9-claim-b5dcd839-P13",
+  "transaction_id": "20261202-4877b1d2b9-claim-b5dcd839",
+  "claim_sequence": 1692,
+  "based_on_coordination_commit": "b5dcd83984ae6fe11475e5201cf843486d3c0cff",
+  "purpose": "代数学学习者为有理相邻项比的序列寻找超几何反差分，代入端点验证有限和。",
+  "main_user_action": "代数学学习者为有理相邻项比的序列寻找超几何反差分，代入端点验证有限和。",
+  "core_mechanism": "由 Gosper 正规形与多项式方程求可独立核对的有理证书，验证望远镜恒等式并报告无解或奇点。",
+  "inputs_outputs": "相邻项比与区间 → 证书、有理恒等式与可验算有限和",
+  "distinct_from_related_projects": [
+    "针对离散反差分的符号计算，不同于一般数列预测和格基约化。"
+  ],
+  "project_path": "sum-certificate--4877--p13",
+  "work_branch": "batch/20261202-4877b1d2b9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:48:50.650336+00:00"
+}

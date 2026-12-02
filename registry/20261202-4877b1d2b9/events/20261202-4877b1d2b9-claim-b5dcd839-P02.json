@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4877b1d2b9",
+  "project_id": "20261202-4877b1d2b9-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "name": "河网通行组合",
+  "category": "F",
+  "claim_event_id": "20261202-4877b1d2b9-claim-b5dcd839-P02",
+  "transaction_id": "20261202-4877b1d2b9-claim-b5dcd839",
+  "claim_sequence": 1681,
+  "based_on_coordination_commit": "b5dcd83984ae6fe11475e5201cf843486d3c0cff",
+  "purpose": "河网研究者输入有权重树和修复预算，寻找能改善栖息地两两可达性的组合。",
+  "main_user_action": "河网研究者输入有权重树和修复预算，寻找能改善栖息地两两可达性的组合。",
+  "core_mechanism": "沿唯一路径乘通行率，按预算比较树动态规划、边际增益贪心和穷举。",
+  "inputs_outputs": "河网 JSON → 组合、增益、反例与原始数据",
+  "distinct_from_related_projects": [
+    "河网两两可达性及组合互补，区别交通排队调度。"
+  ],
+  "project_path": "passage-portfolio--4877--p02",
+  "work_branch": "batch/20261202-4877b1d2b9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:48:50.650336+00:00"
+}
