@@ -1,0 +1,5 @@
+# Independent V3 retest
+
+Reviewer /root tested the immutable project at 29b70d54e3822c98b87cebe5edf8bb322e071432 from a fresh archive. All 12 tests passed. I reused my separate NetCDF writer and V1 review inputs. The two original subnanosecond cells now have distinct [0,1e-10] and [1e-10,2e-10] second bounds on both the first export and a second conversion that takes the first export as its source. Values 4 and 9, full coverage and contributor counts 1 and 1 survived. The V1 release defect is closed.
+
+On a separate 360_day to noleap input I checked the exact trace from first principles. Source totals 120 and 60 occupy the two half-years. Relative target boundaries are 0, 1/5, 3/5 and 1. The three output cells receive 2/5 of the first amount, 3/5 of the first plus 1/5 of the second, and 4/5 of the second. Reopened trace records confirmed contributions [48], [72,12] and [48] mm, including the expected source IDs. The rendered sample's four-cell trace reproduced byte for byte using the README command. The tests, inputs and observed results support acceptance of the documented bounded NetCDF3 workflow.
