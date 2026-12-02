@@ -379,13 +379,16 @@
   },
   {
     "title": "珠绳谱 · Bead Rung",
-    "summary": "",
+    "summary": "按斜向螺旋穿珠顺序编译环状图案，生成可复核的串珠批单和反向预览",
     "category": "D",
-    "status": "V3 implemented, independent review pending",
+    "status": "研发及独立复验通过",
     "source": "bead-rung--c714--p12/project.json",
-    "source_sha256": "f0e38c35bd5f0d3d76ac73b2c80b260dc5ea4c7169d802917e8f8734867f6f56",
+    "source_sha256": "1f17aa311ff06f237802932865cc29135973e9a0ac7b40e4865e20d9e1020f7b",
     "project_id": "20261201-c7149f02-P12",
+    "version": "3.0",
+    "review": "docs/independent-review/README.md",
     "demo": "examples/tideglass/sheet.pdf",
+    "batch_id": "20261201-c7149f02",
     "path": "bead-rung--c714--p12"
   },
   {
@@ -3876,13 +3879,16 @@
   },
   {
     "title": "Hex Courier · 六角邮差",
-    "summary": "",
+    "summary": "六角回合图受周期淹没，带取送先后约束及最短通关证书",
     "category": "B",
-    "status": "V1-reviewable",
+    "status": "研发及独立复验通过",
     "source": "hex-courier--c714--p15/project.json",
-    "source_sha256": "3d4b20d2258839a6a3dfabbab2b87912c79589d5dece17e6abe9b11e4c9b0bd7",
+    "source_sha256": "591296031bb7eb42a1e949b9fac4055091216030bb8e7d90ebb194b30c50588a",
     "project_id": "20261201-c7149f02-P15",
+    "version": "3.0",
+    "review": "docs/independent-review/README.md",
     "demo": "demo/saltmere.json",
+    "batch_id": "20261201-c7149f02",
     "path": "hex-courier--c714--p15"
   },
   {
@@ -5269,13 +5275,16 @@
   },
   {
     "title": "Margin Scribe · 页边分区器",
-    "summary": "",
+    "summary": "从行投影及区域几何学习版面类型，输出来源可追的切图与人工覆写并重新合并",
     "category": "E",
-    "status": "V3 owner verified",
+    "status": "研发及独立复验通过",
     "source": "margin-scribe--c714--p13/project.json",
-    "source_sha256": "e6decebeff1850706e1f282d705d621919c2858964fdb895a9efe077cc652692",
+    "source_sha256": "5547cb40542a1e858952caf020bf4d3ae1a4e4183a13b6f6cbb42c851b10c39c",
     "project_id": "20261201-c7149f02-P13",
+    "version": "3.0",
+    "review": "docs/independent-review/README.md",
     "demo": "evidence/holdout/review-corrected.csv",
+    "batch_id": "20261201-c7149f02",
     "path": "margin-scribe--c714--p13"
   },
   {

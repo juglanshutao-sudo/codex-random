@@ -85,7 +85,7 @@
 - [Fox Thread · 三色缆结](../../fox-thread--7c41--p09/) · 已完成。在闭辫结交叉上按Fox三色关系推理并出示唯一解或分歧点 · 印刷逻辑游戏、Fox Thread [体验](../../fox-thread--7c41--p09/evidence/plates.pdf) [审查](../../fox-thread--7c41--p09/reviews/README.md)
 - [Graft Table](../../graft-table--a93e6c--p16/) · 独立评审中。骰池选取、旋转枝形和网络连通加分 · graft、table [体验](../../graft-table--a93e6c--p16/index.html)
 - [半转邮路 · Halfturn Courier](../../halfturn-courier--6e0609a3--p09/) · 研发与独立验收通过。莫比乌斯格带将位置与手性联动，门约束需要带方向状态搜索 [体验](../../halfturn-courier--6e0609a3--p09/Halfturn-Courier.zip) [审查](../../halfturn-courier--6e0609a3--p09/docs/reviews/README.md)
-- [Hex Courier · 六角邮差](../../hex-courier--c714--p15/) · V1-reviewable。 [体验](../../hex-courier--c714--p15/demo/saltmere.json)
+- [Hex Courier · 六角邮差](../../hex-courier--c714--p15/) · 研发及独立复验通过。六角回合图受周期淹没，带取送先后约束及最短通关证书 [体验](../../hex-courier--c714--p15/demo/saltmere.json) [审查](../../hex-courier--c714--p15/docs/independent-review/README.md)
 - [冰窖选块](../../icehouse-draft--c792--p09/) · 研发与独立复验通过。在会融化的冰市选相邻冰块，完成订单，与船长争分 [体验](../../icehouse-draft--c792--p09/evidence/desktop-v3.png) [审查](../../icehouse-draft--c792--p09/../_lab/batches/20261201-c79237b0b4/reviews/P09-review.md)
 - [铅字归盘](../../ink-census--c345--p10/) · 研发与独立复验通过。字模资源排他占用、订单期限与拆版回收 · 活字、机会成本、状态空间搜索 [体验](../../ink-census--c345--p10/evidence/win.json) [审查](../../ink-census--c345--p10/review/README.md)
 - [灯下探洞 · Lantern Descent](../../lantern-descent--c1d9afb7--p14/) · 独立审查中。有种子的洞穴拓扑、已探信息和消耗性照明共同决定撤退时机 · 探索、洞穴、资源管理、种子地图、回合制 [体验](../../lantern-descent--c1d9afb7--p14/evidence/desktop-play.png)
@@ -345,7 +345,7 @@
 ## 创作工具（81）
 
 - [节奏裁谱 · Barograph](../../barograph--c1d9afb7--p11/) · 独立审查中。按节拍权重和换行惩罚动态规划分配行宽 [体验](../../barograph--c1d9afb7--p11/examples/relay.pdf)
-- [珠绳谱 · Bead Rung](../../bead-rung--c714--p12/) · V3 implemented, independent review pending。 [体验](../../bead-rung--c714--p12/examples/tideglass/sheet.pdf)
+- [珠绳谱 · Bead Rung](../../bead-rung--c714--p12/) · 研发及独立复验通过。按斜向螺旋穿珠顺序编译环状图案，生成可复核的串珠批单和反向预览 [体验](../../bead-rung--c714--p12/examples/tideglass/sheet.pdf) [审查](../../bead-rung--c714--p12/docs/independent-review/README.md)
 - [钟声伴行](../../bell-orbit--d389ba24--p11/) · 完成。按旋律的上下相对位置选择三和弦音，倒影、逆行和移调组成段落，从同一事件表写出 MIDI 和 MusicXML。 · tintinnabuli、MIDI、算法作曲 [体验](../../bell-orbit--d389ba24--p11/demo/after-the-threshold.mp4) [审查](../../bell-orbit--d389ba24--p11/reviews/final.md)
 - [纹章印版工坊](../../blazon-block--8e47ad13--p16/) · 开发中。编译盾面分割、普通纹、图案的层次语法，约束裁剪和朝向，生成带源位置的矢量盾牌
 - [和声翻页簿](../../braille-musicbox--c714--p14/) · 研发及独立复验通过。限域搜索配平和弦音、声部音域与间距，列出平行五八度等代价和替代进路 [体验](../../braille-musicbox--c714--p14/examples/arc/listen.wav) [审查](../../braille-musicbox--c714--p14/docs/independent-review/README.md)
@@ -440,7 +440,7 @@
 - [InkGap · 断点笔迹复核实验](../../inkgap--e9485e--p04/) · 研发与独立评审通过。CPU ExtraTrees、成对内部点遮挡、共享插值特征、书写者聚类配对实验和按分差复核。 [体验](../../inkgap--e9485e--p04/evidence/results.png) [审查](../../inkgap--e9485e--p04/docs/reviews/)
 - [信件复核 · Letter Review](../../letter-review--7e32a9--p13/) · 已完成。规范化去重分层留出、真实多项式朴素贝叶斯、独立校准和可加词项贡献 · classification、naive-bayes、calibration、attribution、sms [审查](../../letter-review--7e32a9--p13/REVIEW.md)
 - [Margin Compass](../../margin-compass--993475da--p11/) · 已完成 · 独立终验通过。从已知角度的原创合成文档拟合投影特征回归，隔离留出字体或布局，重新渲染已确认纠偏图 [体验](../../margin-compass--993475da--p11/example/review/preview.png) [审查](../../margin-compass--993475da--p11/reviews/README.md)
-- [Margin Scribe · 页边分区器](../../margin-scribe--c714--p13/) · V3 owner verified。 [体验](../../margin-scribe--c714--p13/evidence/holdout/review-corrected.csv)
+- [Margin Scribe · 页边分区器](../../margin-scribe--c714--p13/) · 研发及独立复验通过。从行投影及区域几何学习版面类型，输出来源可追的切图与人工覆写并重新合并 [体验](../../margin-scribe--c714--p13/evidence/holdout/review-corrected.csv) [审查](../../margin-scribe--c714--p13/docs/independent-review/README.md)
 - [边栏标注 · Margin Tagger](../../margin-tagger--c1d9afb7--p13/) · 独立审查中。基于可观察词形、邻词、词尾和既有标签的平均感知机，训练误差驱动更新 [体验](../../margin-tagger--c1d9afb7--p13/evidence/reviewed.conllu)
 - [附标落点师](../../markseat--52f415bb--p15/) · 已交付。从已知 GPOS 锚点和轮廓训练回归模型，隔离同源复合字形并对照几何基线 [体验](../../markseat--52f415bb--p15/evidence/v3/review/sheet.svg) [审查](../../markseat--52f415bb--p15/reviews/acceptance.md)
 - [名录对簿](../../match-folio--33bd978d--p12/) · 研发与独立审查通过。从标注对估计匹配与非匹配的字段似然、求单配对候选并输出字段证据与人工决定 [体验](../../match-folio--33bd978d--p12/evidence/sample-history.csv) [审查](../../match-folio--33bd978d--p12/reviews/README.md)
