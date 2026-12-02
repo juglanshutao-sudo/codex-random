@@ -43,3 +43,5 @@ The analytic model assumes zero thickness and full straight folds across the pac
 The value of this print edition is artistic and educational. Its visual rhythm is constrained by executable folds. No audience or market study is claimed. The core tests cover independent hand-computed coordinates, crease grazing, slight overhang, conservation of sheet area, oblique forward replay and deterministic SVG/JSON export. See [workshop iterations](docs/iterations.md), [related work](docs/references.md), and [test output](evidence/tests-v3.txt).
 
 Author `/root/p11`. Original code, scores and artwork are available under the MIT license.
+
+[独立审查、反例与复验记录](docs/independent-review/README.md)

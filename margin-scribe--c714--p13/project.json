@@ -2,10 +2,28 @@
   "name": "Margin Scribe · 页边分区器",
   "project_id": "20261201-c7149f02-P13",
   "category": "E",
-  "mechanisms": ["supervised page-region role classification", "grayscale row projections", "volume-disjoint holdout", "source-linked crop review with keyed overrides"],
+  "mechanisms": [
+    "supervised page-region role classification",
+    "grayscale row projections",
+    "volume-disjoint holdout",
+    "source-linked crop review with keyed overrides",
+    "zone-guided row projection with connected ink component selection"
+  ],
   "entrypoint": "python -B scribe.py --help",
-  "status": "V1 reviewable",
+  "status": "V3 owner verified",
   "purpose": "Let digitization editors train, inspect and correct layout role predictions on boxed historical text lines.",
   "demo": "evidence/holdout/review-corrected.csv",
-  "evidence": ["docs/iterations.md", "docs/protocol.md", "docs/references.md", "evidence/holdout/metrics.json", "evidence/holdout/corrected.json", "evidence/v1-tests.txt"]
+  "evidence": [
+    "docs/iterations.md",
+    "docs/protocol.md",
+    "docs/references.md",
+    "evidence/holdout/metrics.json",
+    "evidence/holdout/corrected.json",
+    "evidence/v1-tests.txt",
+    "evidence/proposals/comparison.json",
+    "evidence/proposals/draft/boxes.png",
+    "evidence/v3-tests.txt",
+    "evidence/transfer/summary.json",
+    "evidence/transfer/predictions.csv"
+  ]
 }
