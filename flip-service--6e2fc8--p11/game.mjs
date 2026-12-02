@@ -1,25 +1,102 @@
 import {ticket, stages, flip, shortest, analyzeLine, status, certificate} from "./engine.mjs";
 const $ = id => document.getElementById(id);
-const key = "flip-service.diner.v1";
+const key = "flip-service.diner.v2";
+const legacyKey = "flip-service.diner.v1";
 let order = ticket(1), moves = [], tip = "", replayPos = 0;
-function restore() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(key));
-    if (!saved || !Array.isArray(saved.moves)) return;
-    const candidate = ticket(saved.number);
-    if (saved.moves.length > candidate.limit) return;
-    let s = candidate.initial;
-    for (const depth of saved.moves) {
-      if (s.every((v,i) => v === i + 1)) return;
-      s = flip(s, depth);
-    }
-    order = candidate;
-    moves = saved.moves;
-  } catch { /* A corrupt save or unavailable browser storage starts a fresh shift. */ }
+let observed = null, stale = false, pageOnly = false, viewGeneration = 0;
+
+function readCheckpoint() {
+  return localStorage.getItem(key) ?? localStorage.getItem(legacyKey);
 }
-function save() {
-  try { localStorage.setItem(key, JSON.stringify({number:order.number,moves})); }
-  catch { document.querySelector("footer span:last-child").textContent = "浏览器存储不可用，本次进度仅在此页保留"; }
+function restore(raw) {
+  const saved = raw === null ? {number:1, moves:[]} : JSON.parse(raw);
+  const candidate = ticket(saved.number);
+  if (!Array.isArray(saved.moves) || saved.moves.length > candidate.limit) throw Error("Invalid move list");
+  let stack = candidate.initial;
+  for (const depth of saved.moves) {
+    if (stack.every((v,i) => v === i + 1)) throw Error("Move after service");
+    stack = flip(stack, depth);
+  }
+  order = candidate;
+  moves = saved.moves;
+  observed = raw;
+}
+function notice(message, recoverable = false) {
+  $("save-notice").hidden = false;
+  $("save-message").textContent = message;
+  $("resume-save").hidden = !recoverable;
+}
+function usePageOnly(message) {
+  pageOnly = true;
+  stale = false;
+  notice(message + "。可继续玩并下载本单凭据，关闭本页后本次操作会丢失。");
+  $("save-location").textContent = "本次进度仅在此页保留";
+}
+function loadCurrent() {
+  let raw;
+  try { raw = readCheckpoint(); }
+  catch { usePageOnly("浏览器存储不可读"); return; }
+  try { restore(raw); }
+  catch { usePageOnly("存档无法识别，已保留原数据"); return; }
+  if (!navigator.locks?.request) usePageOnly("浏览器无法协调多个标签页的存档");
+}
+function flagConflict() {
+  if (stale) return;
+  stale = true;
+  viewGeneration++;
+  notice("另一标签页已更改存档。本页已暂停，载入最新进度后再操作。", true);
+  draw();
+}
+$("resume-save").onclick = () => {
+  viewGeneration++;
+  stale = false;
+  $("save-notice").hidden = true;
+  loadCurrent();
+  tip = pageOnly ? "" : "已载入本机最新进度，请从当前盘组继续。";
+  draw();
+  $("station-title").focus({preventScroll:true});
+};
+window.addEventListener("storage", event => {
+  if (pageOnly || stale || (event.key !== null && event.key !== key && event.key !== legacyKey)) return;
+  try { if (readCheckpoint() !== observed) flagConflict(); }
+  catch { usePageOnly("浏览器存储不可读"); }
+});
+
+// Compute the move on the board the player saw. Keep the comparison and publication
+// inside the same exclusive lock, including when a storage event has not arrived.
+function change(update) {
+  if (stale) return;
+  const generation = viewGeneration;
+  function apply() {
+    if (stale || generation !== viewGeneration) return;
+    if (!pageOnly) {
+      let latest;
+      try { latest = readCheckpoint(); }
+      catch { usePageOnly("浏览器存储不可读"); }
+      if (!pageOnly && latest !== observed) { flagConflict(); return; }
+    }
+    const redraw = update();
+    if (!redraw) return;
+    if (!pageOnly) {
+      try {
+        const raw = JSON.stringify({number:order.number, moves, revision:crypto.randomUUID()});
+        localStorage.setItem(key, raw);
+        observed = raw;
+      } catch { usePageOnly("浏览器无法保存本次进度"); }
+    }
+    redraw();
+  }
+  if (pageOnly) { apply(); return; }
+  let acquired = false;
+  navigator.locks.request(key, () => {
+    acquired = true;
+    apply();
+  }).catch(error => {
+    if (acquired) throw error;
+    if (stale || generation !== viewGeneration) return;
+    usePageOnly("浏览器无法协调多个标签页的存档");
+    apply();
+  });
 }
 function label(v) { return Math.abs(v) + (v > 0 ? " 正面" : " 背面"); }
 function marked(depth) {
@@ -45,7 +122,7 @@ function draw(focusDepth = 0) {
   $("stack").replaceChildren();
   stack.forEach((v,i) => {
     const row = document.createElement("button");
-    row.type = "button"; row.className = "dish-row"; row.disabled = result !== "open";
+    row.type = "button"; row.className = "dish-row"; row.disabled = stale || result !== "open";
     row.dataset.value = v;
     row.setAttribute("aria-label", "从上数第 " + (i+1) + " 层，" + label(v) + "朝上。翻顶部 " + (i+1) + " 层");
     row.innerHTML = '<span class="dish-space"><span class="plate ' + (v < 0 ? "down" : "") + '" style="--width:' + (52 + Math.abs(v) / order.size * 44) + '%"><b>' + Math.abs(v) + '</b><small>' + (v > 0 ? "正面 ↑" : "背面 ↓") + '</small></span></span><span class="depth">翻 ' + (i+1) + ' 层</span>';
@@ -56,35 +133,48 @@ function draw(focusDepth = 0) {
     row.onclick = () => play(i + 1);
     $("stack").append(row);
   });
-  $("undo").disabled = moves.length === 0;
-  $("retry").disabled = moves.length === 0;
+  $("undo").disabled = stale || moves.length === 0;
+  $("retry").disabled = stale || moves.length === 0;
   $("hint").disabled = result !== "open";
   $("review").hidden = moves.length === 0;
   $("advance").hidden = result !== "served" || order.number === 999999;
+  $("advance").disabled = stale;
   $("advance").textContent = order.number >= stages.length ? "接一张加单 →" : "接下一单 →";
   if (focusDepth && result === "open") $("stack").children[focusDepth - 1].focus({preventScroll:true});
   if (focusDepth && result !== "open") (result === "late" ? $("retry") : $("advance")).focus({preventScroll:true});
 }
 function play(depth) {
-  if (status(order,moves).result !== "open") return;
-  moves.push(depth);
-  tip = status(order,moves).result === "open" ? "已翻顶部 " + depth + " 层。下一翻仍从最上层开始。" : "";
-  save(); draw(depth);
+  change(() => {
+    if (depth > order.size || status(order,moves).result !== "open") return;
+    moves.push(depth);
+    tip = status(order,moves).result === "open" ? "已翻顶部 " + depth + " 层。下一翻仍从最上层开始。" : "";
+    return () => draw(depth);
+  });
 }
 function undo() {
-  if (!moves.length) return;
-  const depth = moves.pop();
-  tip = "已撤销翻 " + depth + " 层，返还一次翻盘。";
-  save(); draw();
+  change(() => {
+    if (!moves.length) return;
+    const depth = moves.pop();
+    tip = "已撤销翻 " + depth + " 层，返还一次翻盘。";
+    return () => draw();
+  });
 }
 $("undo").onclick = undo;
-$("retry").onclick = () => {moves = []; tip = "已回到本单的初始盘组。"; save(); draw();};
-$("advance").onclick = () => {
-  if (status(order,moves).result !== "served") return;
-  order = ticket(order.number + 1); moves = []; tip = ""; save(); draw();
-  $("station-title").scrollIntoView({block:"nearest"});
-  $("stack").children[0].focus({preventScroll:true});
-};
+$("retry").onclick = () => change(() => {
+  if (!moves.length) return;
+  moves = []; tip = "已回到本单的初始盘组。";
+  return () => draw();
+});
+$("advance").onclick = () => change(() => {
+  if (status(order,moves).result !== "served" || order.number === 999999) return;
+  viewGeneration++; // Queued input belongs to the ticket that was visible when it was entered.
+  order = ticket(order.number + 1); moves = []; tip = "";
+  return () => {
+    draw();
+    $("station-title").scrollIntoView({block:"nearest"});
+    $("stack").children[0].focus({preventScroll:true});
+  };
+});
 $("hint").onclick = () => {
   const path = shortest(status(order,moves).stack);
   const remaining = order.limit - moves.length;
@@ -155,4 +245,4 @@ document.addEventListener("keydown", event => {
   if (/^[1-6]$/.test(event.key) && Number(event.key) <= order.size) {event.preventDefault();play(Number(event.key));}
   if (event.key.toLowerCase() === "u") {event.preventDefault();undo();}
 });
-restore(); draw();
+loadCurrent(); draw();

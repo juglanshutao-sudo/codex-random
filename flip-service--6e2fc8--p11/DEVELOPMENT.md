@@ -44,4 +44,31 @@ V1 核心文件 SHA-256 为 `ddd4db7a46789b6f1da3650ec7492a2cf78bdbf22097790ea41
 
 第 k 翻的额外代价为 1 + d(翻后) − d(翻前)，其中 d 是到目标的精确边数。一路相加得到“已花次数 + 剩余最短距离 − 开局最短距离”。因此最佳第一步并列时，每个分支都得到零额外代价，不会因为与系统默认回放不同而被判失误。第四单从初态翻 4 或 5 层都是最优；翻 5 后立即再翻 5 会回到原位，两翻总共消耗两次额外代价。复盘只读，试分支不会写进当前订单。
 
-V3 可执行核心文件内容校验值位于 [SHA256SUMS](evidence/SHA256SUMS)。
+V3 的校验值保存在[原交付提交](https://github.com/juglanshutao-sudo/codex-random/blob/6fcc070ceef9e65e2fd1135613553c4125bf5d9c/flip-service--6e2fc8--p11/evidence/SHA256SUMS)，当前分支可用 `sha256sum -c evidence/SHA256SUMS` 核对。
+
+## V4 两个标签的本机进度
+
+工单 `dot-v4-atlas-p11-save-01`，r1，原批次 P11。基线为 `e94dca6e13e451c4b6dbdb9ddc6c999476ceb0f1`。同源两页从首单开始，A 翻 1、2、3 并接单，B 再翻 2，刷新后会退回首单的 [2]。同一单上，A 的 [1,2] 也会被 B 的 [4] 替代。[工单原文](https://github.com/juglanshutao-sudo/codex-random/blob/54e8b6319559ed9103d5ae2b9afefb58af5d36cc/orchestration/dot-v4-pilot-atlas-p11/save-01-r1.json)
+
+翻盘、撤销、重做和接单共用一个同源 Web Lock。在锁内重新读取存档，逐字节比较玩家上次看到的版本；相符才执行操作，写入新的随机修订标识，然后更新盘面。即使两份操作记录恰好相同，修订标识也能区分撤销、重做等先后操作。浏览器的 storage 通知负责尽早提示，挂起或延迟的标签仍须通过锁内比较。恢复操作读取当时最新的盘面；切单或恢复前已经排队的旧输入失效。
+
+保存沿用原来对订单号、翻盘层数、限额和终局的校验。没有新版键时才读取旧版 `flip-service.diner.v1`。首次成功操作写入 `flip-service.diner.v2`，旧值保留。打开页面或只看回放不会写入存档。当前页转为内存模式后不会再次尝试写入，重新载入可在权限恢复后续玩已保存的订单。凭据使用原格式，校验器和游戏引擎保持原版。
+
+### 复验
+
+在本项目目录执行。基线命令仅向临时目录提取 Git 对象。两条命令均使用真实 Chromium，每一对标签共用同一个浏览器上下文、HTTP 来源和存储。
+
+```sh
+baseline_dir=$(mktemp -d)
+git -C "$(git rev-parse --show-toplevel)" archive e94dca6e13e451c4b6dbdb9ddc6c999476ceb0f1:flip-service--6e2fc8--p11 | tar -x -C "$baseline_dir"
+python3 -B tests/checkpoints_browser.py --baseline --root "$baseline_dir"
+python3 -B tests/checkpoints_browser.py
+```
+
+第一条浏览器测试以重现两次回退为成功条件。第二条验证新版的冲突提示、恢复、重新打开和存储降级；其中延迟通知、锁排队和读写失败是刻意构造的边界。单标签整班、撤销、回放、移动端及下载验票的命令见 [README](README.md)。[双标签实测输出](evidence/checkpoints-browser.txt) · [单标签与验票实测输出](evidence/checkpoints-regression.txt)
+
+### 交给 Dot 前的独立复核
+
+复核者 `/root/v4_review` 使用同源 Chromium 双标签，实测发现同一页点“接下一单”后、旧盘面仍可见时按数字键，会把排队的旧输入带进下一单。修正后再次持锁重复这个次序，订单 2 的记录为空；玩家在新盘面重新操作才计入。在另一条次序中，旧输入仍在等锁时先点“载入最新进度”，延迟回调得到锁后也保留新载入的 [1]。另让一页保持旧订单的复盘对话框，另一页接单，验证旧页试分支、关闭及按 U 均保留了新订单的存档。受验 `game.mjs` 的 SHA-256 为 `2919da67a55c4ddc0e1e1a46cbefc8e4effad59407630f98f1aedeb049dfe096`。
+
+本轮使用 CPython 3.12.14、Playwright 1.62.0 和 Chromium 156.0.8078.79。相同来源和浏览器存储分区内的 V4 标签共用进度；不同设备、浏览器配置和各自隔离的隐私窗口不会互传。玩家看到盘面更新后，本次操作已经完成写入或收到页内模式提示；正在等锁时关闭页面可能放弃尚未显示的操作。Dot 的独立终审状态以工单回执为准。
