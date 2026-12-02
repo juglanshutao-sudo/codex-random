@@ -1,5 +1,6 @@
 """One-axis free diffusion with a rectangular exposure and independent readout errors."""
 from dataclasses import dataclass
+from fractions import Fraction
 import math
 import random
 
@@ -25,9 +26,19 @@ class Camera:
             raise ValueError("positive physical inputs must be in [1e-15, 1e12]; rescale units")
 
 
+def stream_seed(label):
+    """Map all signed integer labels to distinct nonnegative RNG seeds."""
+    boundary = 1 << 64
+    if 0 <= label < boundary:
+        return label
+    if label < 0:
+        return boundary + 2*(-label-1) + 1
+    return boundary + 2*(label-boundary)
+
+
 def simulate(camera, seed):
     """Return (time, actual position at shutter start, exposure mean, observation)."""
-    rng = random.Random(seed)
+    rng = random.Random(stream_seed(seed))
     open_sd = math.sqrt(2 * camera.diffusion * camera.exposure)
     residual_sd = math.sqrt(camera.diffusion * camera.exposure / 6)
     closed_sd = math.sqrt(2 * camera.diffusion * (camera.interval - camera.exposure))
@@ -49,6 +60,22 @@ def estimates(observations, interval):
     return second, lag, single, single + lag / interval
 
 
+def exact_gap(camera):
+    """Paired population risk difference, in units of diffusion squared.
+
+    Using rational coefficients cancels the quadratic noise term identically
+    for two increments and preserves the sign near finite-length crossings.
+    """
+    m = camera.frames - 1
+    d, dt, tau, sigma = (Fraction(v) for v in
+                         (camera.diffusion, camera.interval, camera.exposure, camera.sigma))
+    error = (sigma**2 - d*tau/3) / dt
+    q = Fraction((m-2)*(m*m+m-4), m*(m-1)**2)
+    l = Fraction(-8, m*(m-1))
+    c = Fraction(-4, m-1)
+    return float(q*error**2 + l*d*error + c*d*d)
+
+
 def theory(camera):
     m = camera.frames - 1
     d, dt = camera.diffusion, camera.interval
@@ -63,7 +90,7 @@ def theory(camera):
     return dict(step2_exact=a, lag1_exact=b, one_bias_exact=-b/dt,
                 cve_bias_exact=0.0, one_rmse_exact=math.sqrt(mse_single),
                 cve_rmse_exact=math.sqrt(var_cve),
-                mse_gap_exact=mse_single-var_cve)
+                mse_gap_exact=exact_gap(camera))
 
 
 def crossing(frames):
