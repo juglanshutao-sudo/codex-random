@@ -2,14 +2,14 @@
 import itertools
 import math
 import statistics
-from study import METHODS, Stratum, allocate, exact
+from study import METHODS, Stratum, allocate, breakdown, exact, population
 
 
 def brute(capacities, variances, budget):
     if not any(variances):
         variances = [1] * len(capacities)
     feasible = (x for x in itertools.product(*(range(1, n + 1) for n in capacities)) if sum(x) == budget)
-    return min(feasible, key=lambda x: (sum(n*n*v/m for n, v, m in zip(capacities, variances, x)), tuple(-i for i in x)))
+    return min(feasible, key=lambda x: (sum(n*n*v/m for n, v, m in zip(capacities, variances, x)), sum(n*n/m for n, m in zip(capacities, x)), tuple(-i for i in x)))
 
 
 def subsamples(strata, counts):
@@ -68,6 +68,23 @@ def main():
             assert tuple(answer) == brute(caps, vs, b)
             cases += 1
     print(f"{cases} bounded integer optima verified by exhaustive search")
+    mixed = [Stratum(6, 3, 0, 4), Stratum(12, 1, 0, 7), Stratum(10, 0, 0, 0)]
+    permuted = [exact(order, 23, 2)["pilot_neyman"] for order in itertools.permutations(mixed)]
+    assert max(permuted) - min(permuted) < 1e-12
+    print(f"Six input orders of sparse test: MSE {min(permuted):.9f}..{max(permuted):.9f}")
+    rows = population("spike")
+    by_group = list(breakdown(rows, 64, 4))
+    truth = exact(rows, 64, 4)
+    for method in METHODS[2:]:
+        miss, hit = [g for g in by_group if g["method"] == method]
+        assert math.isclose(miss["probability"], math.comb(198, 4) / math.comb(200, 4))
+        assert math.isclose(miss["contribution_to_mse"] + hit["contribution_to_mse"], truth[method])
+    print("Last-layer no-hit probability and all three MSE decompositions verified")
+    minimum = exact(rows, 12, 2)
+    assert len({minimum[m] for m in METHODS[2:]}) == 1
+    assert all(x == 0.0 for x in exact(rows, 560, 2).values())
+    print("Minimum budget gives equal followup risks; census gives zero for every method")
+
 
 
 if __name__ == "__main__":

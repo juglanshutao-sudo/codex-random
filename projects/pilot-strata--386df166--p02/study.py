@@ -46,18 +46,19 @@ def allocate(capacities, variances, budget):
     """Minimize sum(capacity^2 * variance / m) with 1 <= m <= capacity."""
     if not len(capacities) <= budget <= sum(capacities) or min(capacities) < 1:
         raise ValueError("预算无法在每个非空层至少抽一人后用完")
-    if not any(variances):
-        variances = [1] * len(capacities)
     weights = [n * n * v for n, v in zip(capacities, variances)]
     counts = [1] * len(capacities)
-    heap = [(-w / 2, h) for h, w in enumerate(weights) if capacities[h] > 1]
+    # Resolve equal gains by the size design, including all-zero residual strata.
+    heap = [(-w / 2, -capacities[h] ** 2 / 2, h)
+            for h, w in enumerate(weights) if capacities[h] > 1]
     heapq.heapify(heap)
     for _ in range(budget - len(counts)):
-        _, h = heapq.heappop(heap)
+        _, _, h = heapq.heappop(heap)
         counts[h] += 1
         m = counts[h]
         if m < capacities[h]:
-            heapq.heappush(heap, (-weights[h] / (m * (m + 1)), h))
+            denom = m * (m + 1)
+            heapq.heappush(heap, (-weights[h] / denom, -capacities[h] ** 2 / denom, h))
     return counts
 
 
@@ -98,13 +99,14 @@ def pilot_outcomes(r, p):
 METHODS = ("size", "oracle", "paid_size", "pilot_neyman", "shrink")
 
 
-def exact(rows, budget, p):
+def integrate(rows, budget, p):
     sizes = [r.size for r in rows]
     variances = [r.variance() for r in rows]
     total_size = sum(sizes)
     residual, left, fixed, paid_size = wave_design(rows, budget, p)
     mse = {method: risk(sizes, variances, counts, total_size) for method, counts in fixed.items()}
     mse.update(dict.fromkeys(METHODS[2:], 0.0))
+    groups = {event: {m: [0.0, 0.0, 0.0] for m in METHODS[2:]} for event in ("miss", "hit")}
     mass = 0.0
     for combination in itertools.product(*(pilot_outcomes(r, p) for r in rows)):
         hits, probabilities = zip(*combination)
@@ -114,11 +116,31 @@ def exact(rows, budget, p):
         allocations = learned_allocations(rows, p, hits, residual, left)
         allocations["paid_size"] = paid_size
         for method, counts in allocations.items():
-            mse[method] += probability * risk(residual, v, counts, total_size)
+            weighted = probability * risk(residual, v, counts, total_size)
+            mse[method] += weighted
+            group = groups["hit" if hits[-1] else "miss"][method]
+            group[0] += probability
+            group[1] += weighted
+            group[2] += probability * counts[-1]
         mass += probability
     if not math.isclose(mass, 1.0, abs_tol=1e-10):
         raise ArithmeticError(f"超几何概率积分失败，概率和为 {mass}")
-    return mse
+    return mse, groups
+
+
+def exact(rows, budget, p):
+    return integrate(rows, budget, p)[0]
+
+
+def breakdown(rows, budget, p):
+    """Group risk by whether a pilot contains a high-value unit in the last stratum."""
+    _, groups = integrate(rows, budget, p)
+    for event, methods in groups.items():
+        for method, (mass, weighted, count) in methods.items():
+            yield {"last_pilot": event, "method": method, "probability": mass,
+                   "mse_given_event": weighted / mass if mass else "",
+                   "mean_followup_in_last": count / mass if mass else "",
+                   "contribution_to_mse": weighted}
 
 
 def simulate(rows, budget, p, repetitions, seed):
@@ -185,7 +207,7 @@ def exact_records(case, rows, budget, p):
 
 def main():
     parser = argparse.ArgumentParser(description="分层抽样先导预算实验。输出 CSV，全部金额按抽取一个单位的成本计。")
-    parser.add_argument("action", choices=["case", "sweep", "simulate"], nargs="?", default="case")
+    parser.add_argument("action", choices=["case", "sweep", "simulate", "breakdown"], nargs="?", default="case")
     sources = parser.add_mutually_exclusive_group()
     sources.add_argument("--scenario", choices=["equal", "unequal", "spike"], default="spike")
     sources.add_argument("--population", help="自定双点有限总体的 JSON 文件")
@@ -204,6 +226,8 @@ def main():
         rows = read_population(args.population) if args.population else population(args.scenario)
         if args.action == "case":
             write_csv(exact_records(args.population or args.scenario, rows, args.budget, args.pilot))
+        elif args.action == "breakdown":
+            write_csv(breakdown(rows, args.budget, args.pilot))
         else:
             if args.reps < 2:
                 parser.error("配对误差标准误至少需两次重复")
