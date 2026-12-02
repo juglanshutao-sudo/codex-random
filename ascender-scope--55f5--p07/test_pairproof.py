@@ -1,4 +1,6 @@
 import tempfile
+import os
+import shutil
 import unittest
 from pathlib import Path
 from PIL import Image
@@ -17,6 +19,20 @@ class PairProofTest(unittest.TestCase):
             self.assertGreater(aligned["shared_ink_pixels"], 0)
             self.assertEqual(shifted["raster_vertical_overlap_rows"], aligned["raster_vertical_overlap_rows"])
             self.assertEqual(shifted["shared_ink_pixels"], 0)
+
+    def test_export_never_replaces_input_or_alias(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            src = root / "copy.ttf"
+            shutil.copy2(FONT, src)
+            alias = root / "alias.png"
+            os.link(src, alias)
+            sym = root / "symbol.png"
+            sym.symlink_to(src)
+            for target in (src, alias, sym):
+                with self.assertRaises(FileExistsError):
+                    raster_pair(src,"B","D","typo",50,0,png=target)
+                self.assertEqual(src.read_bytes(), FONT.read_bytes())
 
     def test_missing_mapping_and_empty_ink(self):
         with self.assertRaisesRegex(ValueError, "mapping"):

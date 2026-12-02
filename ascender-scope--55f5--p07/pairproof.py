@@ -52,7 +52,13 @@ def raster_pair(path, upper, lower, policy, ppem, dx, face=0, png=None):
         for mask, color in zip(masks, ("#2255aa", "#dd8922")):
             image.paste(color, mask=mask)
         image.paste("#b32152", mask=overlap)
-        image.save(png, format="PNG")
+        # Exclusive creation also protects input aliases (symlink and hard link).
+        with Path(png).open("xb") as stream:
+            try:
+                image.save(stream, format="PNG")
+            except Exception:
+                Path(png).unlink(missing_ok=True)
+                raise
     a,b = (mask.getbbox() for mask in masks)
     return dict(policy=policy, characters=[upper, lower], ppem=ppem, offset_px=dx,
                 baseline_step_px=advance, freetype=features.version("freetype2"),

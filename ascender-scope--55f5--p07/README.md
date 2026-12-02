@@ -63,3 +63,5 @@ python ascenderscope.py examples/DejaVuSansMono.ttf --limit 3
 安装 requirements.txt 后，运行 `python pairproof.py examples/adversary.ttf B D --ppem 100 --png pair.png`。蓝色为上一行，橙色为下一行，紫红色为同时被两者覆盖的像素。此次 FreeType 2.14.3 的两行在 15 行像素上有垂直交叠，共 60 个共享像素。再加 `--dx 70`，垂直交叠仍为 15 行，共享像素降为 0。可用 `--policy hhea` 或 `typo` 选择基线间距。工具核查一个已编码字符对、指定字号与整数像素偏移；复杂脚本整形、行内上下文和其他渲染引擎仍须在目标应用复核。
 
 [实际字形证据](evidence/raster-pair.png) · [同列](evidence/v3-aligned.json) · [错列](evidence/v3-shifted.json)
+
+图版输出要求新的目标路径。若指定字体本身、别名或已有文件，程序返回 2 并保留现有文件。
