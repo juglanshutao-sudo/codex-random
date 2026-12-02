@@ -1,0 +1,289 @@
+{
+  "source_commit": "19214c26a2d3ea084ead5e14226ee00a469fca88",
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "command": "OPENBLAS_NUM_THREADS=1 python _lab/batches/20261201-7c41e938/verify.py --jobs 4",
+  "check_count": 42,
+  "results": [
+    {
+      "slot": "P01",
+      "path": "lu-afterimage--7c41--p01",
+      "seconds": 0.99,
+      "checks": [
+        {
+          "command": "python -m unittest -v",
+          "exit": 0
+        },
+        {
+          "command": "python afterimage.py solve example.json",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P02",
+      "path": "skew-stencil--7c41--p02",
+      "seconds": 0.47,
+      "checks": [
+        {
+          "command": "python -m unittest -v",
+          "exit": 0
+        },
+        {
+          "command": "python skew.py study --out regenerated",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P03",
+      "path": "miller-anchor--7c41--p03",
+      "seconds": 0.24,
+      "checks": [
+        {
+          "command": "python -m unittest -v",
+          "exit": 0
+        },
+        {
+          "command": "python study.py run regenerated",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P04",
+      "path": "slot-census--7c41--p04",
+      "seconds": 5.52,
+      "checks": [
+        {
+          "command": "python -m unittest -v",
+          "exit": 0
+        },
+        {
+          "command": "python slot_census.py experiment regenerated",
+          "exit": 0
+        },
+        {
+          "command": "python sensitivity.py heldout",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P05",
+      "path": "volume-crate--7c41--p05",
+      "seconds": 0.97,
+      "checks": [
+        {
+          "command": "python example.py",
+          "exit": 0
+        },
+        {
+          "command": "python packing_check.py",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P06",
+      "path": "album-balance--7c41--p06",
+      "seconds": 19.93,
+      "checks": [
+        {
+          "command": "python -m unittest -v",
+          "exit": 0
+        },
+        {
+          "command": "python test_join.py",
+          "exit": 0
+        },
+        {
+          "command": "python verify.py --real",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P07",
+      "path": "course-crate--7c41--p07",
+      "seconds": 0.7,
+      "checks": [
+        {
+          "command": "python -m unittest -v",
+          "exit": 0
+        },
+        {
+          "command": "python course_crate.py samples/museum.zip",
+          "exit": 0
+        },
+        {
+          "command": "python evidence/v2_source_probe.py",
+          "exit": 0
+        },
+        {
+          "command": "python evidence/v3_probe.py --deep",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P08",
+      "path": "stage-ruler--7c41--p08",
+      "seconds": 2.39,
+      "checks": [
+        {
+          "command": "python -m unittest -v",
+          "exit": 0
+        },
+        {
+          "command": "python oracle.py",
+          "exit": 0
+        },
+        {
+          "command": "python evidence/budget_check.py",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P09",
+      "path": "fox-thread--7c41--p09",
+      "seconds": 9.14,
+      "checks": [
+        {
+          "command": "node tools/check.mjs",
+          "exit": 0
+        },
+        {
+          "command": "python tools/browser_check.py",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P10",
+      "path": "wax-ova--7c41--p10",
+      "seconds": 7.55,
+      "checks": [
+        {
+          "command": "node test.cjs",
+          "exit": 0
+        },
+        {
+          "command": "python verify_ui.py",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P11",
+      "path": "selector-chimes--7c41--p11",
+      "seconds": 9.38,
+      "checks": [
+        {
+          "command": "node tools/core-check.cjs",
+          "exit": 0
+        },
+        {
+          "command": "python tools/check-audio.py",
+          "exit": 0
+        },
+        {
+          "command": "node tools/check-stems.cjs",
+          "exit": 0
+        },
+        {
+          "command": "python tools/browser-check.py",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P12",
+      "path": "rain-vessels--7c41--p12",
+      "seconds": 7.87,
+      "checks": [
+        {
+          "command": "python verify.py",
+          "exit": 0
+        },
+        {
+          "command": "python score_check.py",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P13",
+      "path": "dot-orchard--7c41--p13",
+      "seconds": 3.67,
+      "checks": [
+        {
+          "command": "python -m unittest -v",
+          "exit": 0
+        },
+        {
+          "command": "python oracle.py",
+          "exit": 0
+        },
+        {
+          "command": "python evidence/archive_scale.py",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P14",
+      "path": "state-lens--7c41--p14",
+      "seconds": 5.43,
+      "checks": [
+        {
+          "command": "python -m unittest -v",
+          "exit": 0
+        },
+        {
+          "command": "python oracle.py",
+          "exit": 0
+        },
+        {
+          "command": "python scale_probe.py",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P15",
+      "path": "pocket-linker--7c41--p15",
+      "seconds": 5.61,
+      "checks": [
+        {
+          "command": "python -m unittest -v",
+          "exit": 0
+        },
+        {
+          "command": "python oracle.py",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "slot": "P16",
+      "path": "decimal-witness--7c41--p16",
+      "seconds": 1.51,
+      "checks": [
+        {
+          "command": "python -m unittest -v",
+          "exit": 0
+        },
+        {
+          "command": "python witness.py run examples/settlement.dw",
+          "exit": 0
+        },
+        {
+          "command": "python rounding_check.py",
+          "exit": 0
+        }
+      ]
+    }
+  ]
+}
