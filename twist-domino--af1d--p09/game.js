@@ -6,6 +6,7 @@
   const tag=n=>String(n).padStart(2,'0');
   const name=i=>i===0?'You':'Spindle';
   let live, selected, rev=false, swap=false, side=0, cursor=null, timer=null;
+  let returnDraftFocus=false;
   let storageOK=true, starter='Sea glass', restoreMessage='';
   try {
     const raw=localStorage.getItem(KEY);
@@ -80,14 +81,16 @@
     $('reverse').setAttribute('aria-pressed',String(rev));
     $('swap').setAttribute('aria-pressed',String(swap));
     $('place').disabled=!interactive;
+    $('study').hidden=over || (!playing() ? false : !human);
     $('open-replay').disabled=!live.taken.length||!playing();
     if(interactive) {
       const m=E.preview(s,{id:selected,rev,swap});
       const matches=Number(s.players[0].tip[0]===m.left[0])+Number(s.players[0].tip[1]===m.left[1]);
       const rows=[['Your open end',s.players[0].tip],['Tile incoming',m.left],['Tile outgoing',m.right]];
-      if(m.closing) rows.push(['Crossed target',[s.anchor[1],s.anchor[0]]]);
+      rows.push(['Crossed target',[s.anchor[1],s.anchor[0]]]);
       const desc=matches===2?'Both lanes match.':matches===1?'One lane matches.':'No incoming matches.';
-      showComparison(rows,desc+(m.closing?' Seam +'+m.seam+'.':'')+' '+s.players[0].swaps+' lane swaps left.','+'+m.gain+' pts');
+      if(side===1) rows[0][0]='Your draft · open end';
+      showComparison(rows,desc+(m.closing?' Seam +'+m.seam+'.':'')+' '+s.players[0].swaps+(s.players[0].swaps===1?' lane swap left.':' lane swaps left.'),'+'+m.gain+' pts');
     } else {
       const p=s.players[side], target=[s.anchor[1],s.anchor[0]];
       showComparison([['Open end',p.tip],['Crossed target',target]],p.track.at(-1)?.closing?'Crossed seam scored +'+p.track.at(-1).seam+'.':'Final outgoing pips meet the anchor in reverse order.','');
@@ -99,6 +102,13 @@
     const mover=live.turn, m=E.preview(live,action);
     live=E.advance(live,action);freshSelection();save();render();
     announce(name(mover)+' placed ribbon '+m.id+' for '+m.gain+' points. '+(live.taken.length===12?$('rack').innerText:live.turn===0?'Your turn.':'Spindle’s turn.'));
+    if (mover===1 && returnDraftFocus) {
+      if (document.activeElement===document.body && !$('dialog').open) {
+        const next=live.rack.length ? $('rack').querySelector('button') : $('review');
+        next?.focus({preventScroll:true});
+      }
+      returnDraftFocus=false;
+    }
     schedule();
   }
   function schedule(){
@@ -147,7 +157,27 @@
   $('board-rival').onclick=()=>{side=1;render();};
   $('reverse').onclick=()=>{rev=!rev;side=0;render();};
   $('swap').onclick=()=>{swap=!swap;side=0;render();};
-  $('place').onclick=()=>{if(playing()&&live.turn===0&&live.rack.length)act({id:selected,rev,swap});};
+  $('place').onclick=(event)=>{
+    if(!playing() || live.turn!==0 || !live.rack.length) return;
+    returnDraftFocus=event.detail===0;
+    act({id:selected,rev,swap});
+  };
+  $('study').onclick=()=>{
+    const s=boardState();
+    if(s.taken.length===2*E.LENGTH) return;
+    const line=[];
+    let position=s;
+    while(position.rack.length){
+      const {action}=E.choose(position);
+      const move=E.preview(position,action);
+      line.push('<li>'+name(position.turn)+' · T'+tag(move.id)+
+        (action.rev?' · reverse':'')+(action.swap?' · swap lanes':'')+
+        ' · +'+move.gain+'</li>');
+      position=E.advance(position,action,false);
+    }
+    dialog('Study this packet','<p>One best-play line through the remaining visible ribbons. '+
+      'No future packet is used.</p><ol>'+line.join('')+'</ol>');
+  };
   $('rules').onclick=()=>dialog('How to play','<p>Outscore Spindle by building a six-ribbon circuit. Both players start from the same two numbered anchor lanes.</p><h3>Read the tile</h3><p>The two left squares are incoming, top then bottom. The two right squares become your next open end. Each square holds one, two or three pips.</p><h3>Choose a junction</h3><p>Draft one tile from the shared packet. Match either incoming lane for 1 point, or both for 3. All tiles are playable. Reverse exchanges the left and right ends for free. Swap lanes exchanges top and bottom at both ends and costs one of your two swaps when placed.</p><h3>Close the twist</h3><p>After four picks, a new packet opens. On your sixth pick, the outgoing top lane meets the bottom of the starting anchor and vice versa. Score 2 extra points for one seam match or 6 for both. Highest total wins; equal totals draw.</p><button id="got-it" class="primary">Back to table</button>');
   $('dialog-content').addEventListener('click',e=>{if(e.target.id==='got-it')$('dialog').close();});
   $('close').onclick=()=>$('dialog').close();$('new').onclick=newMatch;$('again').onclick=newMatch;

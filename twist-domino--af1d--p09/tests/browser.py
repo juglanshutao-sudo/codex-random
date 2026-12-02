@@ -35,6 +35,9 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=ROOT)
     page.keyboard.press("Enter")
     expect(page.locator("#reverse")).to_have_attribute("aria-pressed", "true")
     page.locator("#reverse").click()
+    page.locator("#study").click()
+    expect(page.get_by_role("dialog").locator("li")).to_have_count(4)
+    page.keyboard.press("Escape")
     for turn in range(6):
         expect(page.locator("#place")).to_be_enabled()
         if turn == 1:
@@ -52,7 +55,12 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=ROOT)
                 page.set_viewport_size({"width": 1280, "height": 820})
         if turn == 5:
             expect(page.locator("#compare")).to_contain_text("Crossed target")
-        page.locator("#place").click()
+        if turn == 0:
+            page.locator("#place").focus()
+            page.keyboard.press("Enter")
+            expect(page.locator(".tile").first).to_be_focused()
+        else:
+            page.locator("#place").click()
         expect(page.locator("#draft-title")).not_to_contain_text("Spindle is drafting")
     expect(page.locator("#draft-title")).to_have_text("Match complete")
     final = page.locator("#rack").inner_text()

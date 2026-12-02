@@ -48,3 +48,7 @@ python tests/browser.py --screenshots docs
 | [Trax，Maastricht University 的 Ludii 条目](https://ludii.games/details.php?keyword=Trax) | 相邻轨必须按色连接，目标包括完成己方颜色的闭环，规则含强制续放。 | 固定长度的独立半扭环把闭合转化为可算的交叉接口。竞争发生在共享牌包，每个接口也能单独得分。 |
 
 资料核对日期为 2026-12-01。产品图形、图标、版面、算法与代码均为本项目原创，未使用参考作品美术、品牌素材或第三方运行时包。源码与截图按 [MIT 许可证](LICENSE) 提供。浏览器字体依赖系统回退。
+
+### Packet study and keyboard turns
+
+Place a ribbon with Enter and the next draft restores keyboard focus to the first playable ribbon after Spindle finishes. Moving focus elsewhere during the opponent's turn keeps your chosen position. The junction panel shows the crossed target throughout the match. **Study this packet** computes a best-play continuation for both sides until the current packet empties. The search never reads the undealt packets. Open it during replay to compare your historical choice with a line from that position. The complete Chromium match checks this preview, keyboard handoff, saved state and replay export/import.
