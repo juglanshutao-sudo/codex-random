@@ -75,7 +75,7 @@ class AlignmentTests(unittest.TestCase):
     def test_rehearsal_ledger_and_invalid_corrections(self):
         rec = read(DIR/"examples/rehearsal.json")
         pred = decode(rec,parameters(read(DIR/"examples/model.json")))
-        ledger = review_text(pred)
+        ledger = review_text(rec, pred)
         self.assertEqual(corrected(rec,ledger)["path"],pred["path"])
         body = ledger.replace("3\t-\n4\t3","3\t3\n4\t-")
         self.assertEqual(corrected(rec,body)["path"],"MMMDMMM")

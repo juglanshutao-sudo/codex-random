@@ -81,25 +81,47 @@ class Edge:
     features: tuple
 
 
+def anchor_stages(length, ids):
+    positions = set(ids)
+    stage = 0
+    result = []
+    for i in range(length + 1):
+        stage += i in positions
+        result.append(stage)
+    return result
+
+
 class Lattice:
-    def __init__(self, record):
+    def __init__(self, record, anchors=()):
         score, perf = check(record)
         self.n, self.m = len(score), len(perf)
         self.width = self.m + 1
+        prev_s = prev_p = 0
+        for s, p in anchors:
+            if type(s) is not int or type(p) is not int or not (prev_s < s <= self.n and prev_p < p <= self.m):
+                raise ValueError("anchors must be in range and strictly increasing on both sides")
+            prev_s, prev_p = s, p
+        score_stage = anchor_stages(self.n, (s for s, p in anchors))
+        perf_stage = anchor_stages(self.m, (p for s, p in anchors))
         self.incoming = []
         sp, pp = phases(score), phases(perf)
         for i in range(self.n + 1):
             for j in range(self.width):
                 cell = i * self.width + j
                 edges = []
-                if i and j:
+                # A valid prefix has consumed the same number of confirmed pairs
+                # on both sides. Crossing a boundary therefore forces its M edge.
+                if score_stage[i] != perf_stage[j]:
+                    self.incoming.append(edges)
+                    continue
+                if i and j and score_stage[i-1] == perf_stage[j-1]:
                     delta = abs(score[i-1][0] - perf[j-1][0])
                     bucket = 1 + (delta > 0) + (delta > 1) + (delta > 2) + (delta > 5)
                     features = ((0, 1), (bucket, 1), (6, abs(sp[i-1] - pp[j-1])))
                     edges.append(Edge(cell-self.width-1, "M", features))
-                if i:
+                if i and score_stage[i-1] == perf_stage[j]:
                     edges.append(Edge(cell-self.width, "D", ((7, 1),)))
-                if j:
+                if j and score_stage[i] == perf_stage[j-1]:
                     gaps = []
                     if j > 1:
                         gaps.append(pp[j-1] - pp[j-2])
@@ -126,6 +148,10 @@ class Lattice:
         scores = [0.]
         parents = [None]
         for cell, incoming in enumerate(self.incoming[1:], 1):
+            if not incoming:
+                scores.append(-math.inf)
+                parents.append(None)
+                continue
             choices = [scores[e.source] + w for e, w in zip(incoming, weights[cell])]
             winner = max(range(len(choices)), key=choices.__getitem__)
             scores.append(choices[winner])
@@ -142,6 +168,9 @@ class Lattice:
         """Return log partition and unconditioned posterior mass on each lattice edge."""
         alpha = [0.]
         for incoming, values in zip(self.incoming[1:], weights[1:]):
+            if not incoming:
+                alpha.append(-math.inf)
+                continue
             terms = [alpha[e.source] + w for e, w in zip(incoming, values)]
             hi = max(terms)
             alpha.append(hi + math.log(sum(math.exp(t-hi) for t in terms)))
@@ -210,8 +239,9 @@ def note_key(op, i, j):
     return (i if op != "I" else None, j if op != "D" else None)
 
 
-def decode(record, params):
-    lat = Lattice(record)
+def decode(record, params, anchors=()):
+    anchors = tuple(anchors)
+    lat = Lattice(record, anchors)
     weights = lat.weights(params)
     path, best_score = lat.best(weights)
     logz, posterior = lat.distribution(weights)
@@ -230,7 +260,7 @@ def decode(record, params):
         rows.append({"score_id":s, "performance_id":p, "event":label,
                      "posterior":min(1.,mass[s,p])})
     return {"piece":record["piece"], "take":record.get("take",""), "path":path,
-            "path_posterior":math.exp(min(0.,best_score-logz)), "rows":rows}
+            "path_posterior":math.exp(min(0.,best_score-logz)), "anchors":list(anchors), "rows":rows}
 
 
 # Negative fixed unit edit costs. Other features contribute zero.

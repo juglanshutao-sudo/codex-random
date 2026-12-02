@@ -4,8 +4,8 @@
   "batch_id": "20261201-b19e74a3",
   "category": "E",
   "path": "score-step--b19e--p11",
-  "version": "V1",
-  "status": "审查中",
+  "version": "V3",
+  "status": "V3 已实现，待独立复验",
   "core_mechanism": "训练匹配/插入/删除代价并用动态规划回溯，可审计每个音符路径",
   "audience": "音乐信息检索与演奏分析研究者",
   "keywords": [
@@ -20,7 +20,12 @@
   "evidence": [
     "evidence/v0.txt",
     "evidence/evaluation.json",
-    "test_score_step.py"
+    "test_score_step.py",
+    "evidence/v2/tests.txt",
+    "evidence/v3/tests.txt",
+    "evidence/v3/source-comparison.json",
+    "evidence/v3/confirmed-rehearsal.txt",
+    "ITERATIONS.md"
   ],
   "slot": "P11",
   "project_path": "score-step--b19e--p11",

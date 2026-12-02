@@ -12,7 +12,7 @@ python score_step.py train examples/train.json -o model.json
 python score_step.py align examples/rehearsal.json --model model.json --review rehearsal.tsv
 ```
 
-左右两列用从 1 开始的音符编号。拍位与秒数保留输入单位。扩展选项 `--json` 输出每一行的数值概率和整条路径的联合概率。编辑 TSV 时将第三和第四行对应关系从 `3 ↔ - / 4 ↔ 3` 改为 `3 ↔ 3 / 4 ↔ -`。示例修订表可用于直接重放。
+复核表首行的 SHA-256 绑定曲名、演奏标识和两边的全部音高及起音。保留首行，下面两列用从 1 开始的音符编号。旧版两列表无法识别来源，请从原演奏重新导出后转录配对。拍位与秒数保留输入单位。扩展选项 `--json` 输出每一行的数值概率和整条路径的联合概率。编辑 TSV 时将第三和第四行对应关系从 `3 ↔ - / 4 ↔ 3` 改为 `3 ↔ 3 / 4 ↔ -`。示例修订表可用于直接重放。
 
 ```sh
 python score_step.py correct examples/rehearsal.json examples/rehearsal-corrected.tsv -o rehearsal-labeled.json
@@ -23,6 +23,17 @@ python -m unittest -v
 ```
 
 新模型已见过这段渐快演奏。评估旧测试集时工具会报告泄漏，换一组独立曲目才能测量新模型的泛化表现。
+
+## 用一个已确认的音符修复整段
+
+研究者在谱面与演奏中确认一个对应关系后，可以让模型重新对齐其余音符。在示例渐快段确认谱音 3 对演奏音 3，其余行由模型补全。
+
+```sh
+python score_step.py align examples/rehearsal.json --model examples/model.json --anchor 3:3 --review confirmed.tsv
+python score_step.py correct examples/rehearsal.json confirmed.tsv -o confirmed.json
+```
+
+可重复添加 `--anchor S:P`。两个编号序列都须严格递增。解码在完整乐句保留原有节奏特征，仅允许经过所有确认配对的路径。每个格点须在两侧消耗相同数量的确认点，跨过一个确认点必须同时取用两侧的音。Viterbi、配对后验和路径概率均在这个受限集合内重新计算。示例整段路径从 MMDMMMM 变为参考标注 MMMDMMM，条件概率为 0.971。人为把第三个谱音错配到第二个演奏音时，错误路径的条件概率也达 0.976。概率的解释取决于确认点可信。[正确锚点复演](evidence/v3/confirmed-rehearsal.txt)
 
 ## 输入与复核
 
@@ -48,4 +59,25 @@ V1 在九条人工编写的练习演奏（八首不同练习曲）上训练，�
 - Partitura 教程区分分谱拍位、演奏时间与独立的对齐记录。这里沿用分开的时间轴以及对音符引用的思路，选用可手写的 JSON 和 TSV。[Partitura 教程](https://partitura.readthedocs.io/en/latest/Tutorial/notebook.html)
 - Matchmaker 面向实时伴奏和翻谱，以实时性约束处理音频或 MIDI。此处选择离线整段路径推断，为研究者提供回溯、整张格点的精确后验和可重训的编辑判据。[Matchmaker 项目说明](https://github.com/pymatchmaker/matchmaker)
 
-资料于 2026-12-01 查阅。所有示例曲、演奏、标注、代码与输出为本项目创建；第三方程序仅作为设计参照。
+资料于 2026-12-01 查阅。训练曲和演示曲由作者编写。另用独立来源的真实钢琴演奏做了下列小范围评估。
+
+## 外部曲例与适用范围
+
+固定 V1 模型，取 Matchmaker 基准 (n)ASAP 文件名排序后最前的三首不同巴赫赋格，每首选第一份演奏。每份从谱表 1 的声部 2 起始取至多 24 个谱音，遇到和弦则在和弦前截断。取该声部音符匹配或遗漏的源标注，保留演奏原始音高和相对时序。声部归属借助源标注，未配对的额外演奏音无法归到这一声部。这项检验衡量已分离声部上的匹配和漏音；没有测试从混合 MIDI 自动拆声部、独立识别插音或校准真实置信度。原始注释来自 (n)ASAP 的对齐程序。
+
+| 三个声部片段 | 正确配对 / 参考配对 | 整段完全一致 |
+| --- | --- | --- |
+| 等代价基线 | 61/63 | 2/3 |
+| 自动模型 | 59/63 | 2/3 |
+| 每段人为提供一对位置 | 60/63 | 2/3 |
+
+确认点按统一规则取第八个或此后最早的已配对谱音，直接从参考标注提供。在 BWV 858 的重复装饰音中，固定基线 18/20，自动模型降至 16/20，给一个确认点后为 17/20。这一次只多找回了所提供的那一对，额外错误仍在。逐曲结果另有排除确认对后计算的 F1。三个短片段取自在训练集以外的三个曲目，没有合并编写样例和外部样例的指标。人工样例中的模型优势没有在这组录制演奏上重现。[逐曲路径与原始文件摘要](evidence/v3/source-comparison.json)
+
+首次取得三份固定版本的源文件后，可完全离线复跑。Python 脚本核对每个文件的 SHA-256。仓库分发计算结果和提取脚本，原始数据由来源仓库提供。
+
+```sh
+python source_benchmark.py external-cache --fetch
+python source_benchmark.py external-cache
+```
+
+外部音符资料来自 Foscarin 等的 ASAP、Peter 等的 (n)ASAP 以及 MAESTRO 录制项目，经 Matchmaker 基准提供。符号数据受 CC BY-NC-SA 4.0 许可。此处做了声部选择和短片段截取，未使用音频。[数据与作者署名](https://github.com/pymatchmaker/matchmaker-benchmark-data/blob/07f176614f2b00a3373e772ba684ba896ff44a41/asap/ATTRIBUTION.md) · [许可](https://creativecommons.org/licenses/by-nc-sa/4.0/) · [阶段与验证](ITERATIONS.md)
