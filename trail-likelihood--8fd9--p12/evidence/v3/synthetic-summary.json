@@ -1,0 +1,205 @@
+{
+  "kind": "synthetic",
+  "model_hash": "e15e0d53e611241d271b2549687b2d5035e533f57b283794492fe252a329222d",
+  "train_route_edge_sequences": [
+    [
+      "east",
+      "upper1",
+      "upper0",
+      "westUp"
+    ],
+    [
+      "lower0",
+      "bridge",
+      "upper0"
+    ],
+    [
+      "lower1",
+      "bridge",
+      "spur"
+    ],
+    [
+      "spur",
+      "bridge",
+      "lower0",
+      "westLo"
+    ],
+    [
+      "spur",
+      "upper1",
+      "east",
+      "lower1"
+    ],
+    [
+      "upper0",
+      "upper1",
+      "east"
+    ],
+    [
+      "upper1",
+      "bridge",
+      "lower1"
+    ],
+    [
+      "westLo",
+      "lower0",
+      "lower1",
+      "east"
+    ],
+    [
+      "westUp",
+      "upper0",
+      "upper1"
+    ]
+  ],
+  "held_out_node_sequences": [
+    "abcfeg",
+    "hdebcf",
+    "gedhabc",
+    "dhabef",
+    "fcbahde",
+    "gebcfed"
+  ],
+  "held_out_edge_sequences": [
+    [
+      "lower0",
+      "lower1",
+      "east",
+      "upper1",
+      "spur"
+    ],
+    [
+      "westUp",
+      "upper0",
+      "bridge",
+      "lower1",
+      "east"
+    ],
+    [
+      "spur",
+      "upper0",
+      "westUp",
+      "westLo",
+      "lower0",
+      "lower1"
+    ],
+    [
+      "westUp",
+      "westLo",
+      "lower0",
+      "bridge",
+      "upper1"
+    ],
+    [
+      "east",
+      "lower1",
+      "lower0",
+      "westLo",
+      "westUp",
+      "upper0"
+    ],
+    [
+      "spur",
+      "bridge",
+      "lower1",
+      "east",
+      "upper1",
+      "upper0"
+    ]
+  ],
+  "split_rule": "no complete test route or its reverse occurs inside any train route",
+  "training_noise_sd_m": 5.0,
+  "training_traces": 24,
+  "paired_seed_start": 901301,
+  "replicates_per_route": 6,
+  "regimes": [
+    {
+      "name": "clear",
+      "noise_sd_m": 2.0,
+      "lag_one_correlation": 0.0,
+      "test_hash": "8b1f9daf781990026a25c91bbf9e7f4f53f5bee52b382242c49d20fc5e23eb55",
+      "traces": 36,
+      "points": 1286,
+      "nearest_correct": 1225,
+      "model_correct": 1219,
+      "nearest_accuracy": 0.9525660964230172,
+      "model_accuracy": 0.947900466562986,
+      "median_trace_accuracy": 0.9523539421440725,
+      "improved": 10,
+      "worsened": 13,
+      "tied": 13,
+      "model_errors": 67,
+      "queued": 154,
+      "errors_reviewed": 61,
+      "error_recall": 0.9104477611940298,
+      "review_fraction": 0.11975116640746501,
+      "unreviewed_accuracy": 0.9946996466431095
+    },
+    {
+      "name": "matched",
+      "noise_sd_m": 5.0,
+      "lag_one_correlation": 0.0,
+      "test_hash": "a360061cb4d7c07fb10582d83f5439e66162aa0591650ff5e35ae3cdcd7eefa6",
+      "traces": 36,
+      "points": 1286,
+      "nearest_correct": 1038,
+      "model_correct": 1164,
+      "nearest_accuracy": 0.807153965785381,
+      "model_accuracy": 0.9051321928460342,
+      "median_trace_accuracy": 0.9138888888888889,
+      "improved": 33,
+      "worsened": 2,
+      "tied": 1,
+      "model_errors": 122,
+      "queued": 305,
+      "errors_reviewed": 92,
+      "error_recall": 0.7540983606557377,
+      "review_fraction": 0.23716951788491447,
+      "unreviewed_accuracy": 0.9694189602446484
+    },
+    {
+      "name": "noisy",
+      "noise_sd_m": 10.0,
+      "lag_one_correlation": 0.0,
+      "test_hash": "65df94a1f6183178f0f9b903e086987aa2a194a1b97639c96d0fe71342e13814",
+      "traces": 36,
+      "points": 1286,
+      "nearest_correct": 818,
+      "model_correct": 1031,
+      "nearest_accuracy": 0.6360808709175739,
+      "model_accuracy": 0.8017107309486781,
+      "median_trace_accuracy": 0.8153021442495126,
+      "improved": 34,
+      "worsened": 1,
+      "tied": 1,
+      "model_errors": 255,
+      "queued": 485,
+      "errors_reviewed": 147,
+      "error_recall": 0.5764705882352941,
+      "review_fraction": 0.3771384136858476,
+      "unreviewed_accuracy": 0.8651685393258427
+    },
+    {
+      "name": "drift",
+      "noise_sd_m": 10.0,
+      "lag_one_correlation": 0.85,
+      "test_hash": "227bf845f9fd91432b8c460b0dc287e5ad8f891290628e99f8f8a6a2d64d0c60",
+      "traces": 36,
+      "points": 1286,
+      "nearest_correct": 787,
+      "model_correct": 826,
+      "nearest_accuracy": 0.6119751166407466,
+      "model_accuracy": 0.6423017107309487,
+      "median_trace_accuracy": 0.6782633697527314,
+      "improved": 19,
+      "worsened": 15,
+      "tied": 2,
+      "model_errors": 460,
+      "queued": 373,
+      "errors_reviewed": 192,
+      "error_recall": 0.41739130434782606,
+      "review_fraction": 0.2900466562986003,
+      "unreviewed_accuracy": 0.7064622124863089
+    }
+  ]
+}

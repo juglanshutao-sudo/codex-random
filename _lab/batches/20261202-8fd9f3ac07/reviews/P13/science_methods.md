@@ -100,3 +100,107 @@ with tempfile.NamedTemporaryFile(mode='w+',suffix='.json') as out:
 ~~~
 
 签署 `/root/science_methods`，2026-12-02 UTC。
+
+## V3 最终方法复核
+
+**通过，M1 已关闭。** 复核提交 `e39616d2b4327d47c879c55eba9f01e71fad7d70`。从该提交的 Git 归档执行 `python3 -Bm unittest discover -s tests -q`，14 项通过。再执行本报告的 V1 独立脚本，新增的 sorter 示例也纳入，45 个模型、450 次预算与目标组合、900 项性质判定全部一致。
+
+**最短性与预算。** 两步原始锁例执行 `python3 -Bm tokenreach replay evidence/locks-report.json --shortest` 返回 0，审计上限设为 1 则返回 3 并指出最短性未知。把可行路径替换为前述四步绕行，分别按死锁、精确目标重放，普通模式均确认路径与终态合法。审计模式均返回 2 并报告两步替代见证，上限为 1 时均返回 3。由此确认预算耗尽与发现反例的命令结果清楚区分。
+
+**吸引域与见证。** 独立列举三状态的全部 512 个有向关系（含自环），用一个令牌的位置表示状态。每个关系设五种状态与深度预算，从每个已纳入标识出发枚举简单路径，直接按原关系检查真实死锁、可重复状态和通往未纳入后继的边。4,096 项起点分类中，580 项必然死锁、1,844 项安全、1,496 项未知、176 项可避免死锁。1,536 项起点位于截断图中，其中 8 项同时具有两种见证，仍然可证为可避免死锁。逐变迁与逐标识重放 764 份死锁路径和 3,004 份非空循环见证，所有循环均回到声明的入口。
+
+运行 `python3 -Bm tokenreach basin examples/sorter.json --json /tmp/sorter.json` 逐字节重现归档，`check-basin` 接受完整与一层截断的原始报告。分别改写边标签、循环动作、前缀标签、循环末标识、死锁路径、区域分类或闭合性，以及清空循环动作，八项单独变更均被拒绝。结论针对无公平调度假设的有限显式报告。证书以报告内声明的输入模型为准。以下是本次附加核验代码，在项目根目录用 Python 3.12.14 运行。
+
+```python
+import copy,itertools,json,subprocess,sys,tempfile
+from collections import Counter
+from pathlib import Path
+sys.path.insert(0,str(Path.cwd()))
+from tokenreach.model import Net,Invalid
+from tokenreach.basin import build_basin,check_basin
+def cli(*args):
+    return subprocess.run([sys.executable,'-Bm','tokenreach',*map(str,args)],capture_output=True,text=True)
+report=json.loads(Path('evidence/locks-report.json').read_text())
+with tempfile.TemporaryDirectory() as tmp:
+    f=Path(tmp)/'d.json'
+    def invoke(doc,*args):
+        f.write_text(json.dumps(doc)); return cli('replay',f,*args)
+    states=[n['marking'] for n in report['nodes']]
+    genuine=invoke(report,'--shortest'); assert genuine.returncode==0 and '已证最短' in genuine.stdout
+    limited=invoke(report,'--shortest','--max-states',1); assert limited.returncode==3
+    for kind in ['deadlock','target']:
+        mod=copy.deepcopy(report); mod['query']['target']={'a_wait':1,'b_wait':1}
+        if kind=='target': mod['target']=copy.deepcopy(mod['deadlock'])
+        mod[kind]['witness']={'steps':['a_get_x','a_finish','a_get_x','b_get_y'],'markings':[states[i] for i in (0,1,0,1,3)]}
+        assert invoke(mod,'--kind',kind).returncode==0
+        short=invoke(mod,'--kind',kind,'--shortest'); assert short.returncode==2 and '更短见证 2 步' in short.stdout
+        assert invoke(mod,'--kind',kind,'--shortest','--max-states',1).returncode==3
+    raw=json.loads(Path('evidence/sorter-basin.json').read_text())
+    for path,val in [(('edges',0,'via'),'recirculate'),(('analysis','avoid_lasso','cycle','steps'),[]),
+                     (('analysis','avoid_lasso','cycle','steps'),['feed_line']),
+                     (('analysis','avoid_lasso','cycle','markings',-1),[0,0,1,0]),
+                     (('analysis','avoid_lasso','prefix','steps'),['feed_jam']),
+                     (('analysis','deadlock_path','steps'),['feed_jam','recirculate']),
+                     (('analysis','states',2,'class'),'safe')]:
+        mod=copy.deepcopy(raw); node=mod
+        for k in path[:-1]: node=node[k]
+        node[path[-1]]=val;f.write_text(json.dumps(mod));assert cli('check-basin',f).returncode==2
+    cut=Path(tmp)/'cut.json'
+    assert cli('basin','examples/sorter.json','--max-depth',1,'--json',cut).returncode==0
+    assert cli('check-basin',cut).returncode==0
+    cutdoc=json.loads(cut.read_text())
+    assert [s['class'] for s in cutdoc['analysis']['states']]==['unknown','safe','unknown']
+    cutdoc['complete']=True;cut.write_text(json.dumps(cutdoc));assert cli('check-basin',cut).returncode==2
+counts=Counter();cats=Counter()
+for mask in range(1<<9):
+    edges={(u,v) for u,v in itertools.product(range(3),repeat=2) if mask>>(u*3+v)&1}
+    order=sorted(edges,reverse=bool(mask&2))
+    names=['A','B','C']
+    rules=[{'id':f'{i}.{j}','take':{names[i]:1},'put':{names[j]:1}} for i,j in order]
+    model={'places':names,'initial':{'A':1},'transitions':rules}
+    net=Net.load(model)
+    # Full transition relation is the mask itself. Enumerate all simple paths;
+    # first repetition proves an infinite path even when another branch deadlocks.
+    for cap,depth in [(1,None),(2,None),(3,0),(3,1),(3,None)]:
+        base=build_basin(net,max_states=cap,max_depth=depth)
+        ids=[n['marking'].index(1) for n in base['nodes']]; known=set(ids)
+        for at,start in enumerate(ids):
+            doc=base if at==0 else build_basin(net,max_states=cap,max_depth=depth,at=at)
+            check_basin(doc)
+            dead=cycle=cut=False
+            def visit(here,visited):
+                choices={v for u,v in edges if u==here}
+                facts=[not choices,False,False]
+                for dest in choices:
+                    if dest not in known: facts[2]=True
+                    elif dest in visited: facts[1]=True
+                    else: facts=[x or y for x,y in zip(facts,visit(dest,visited|{dest}))]
+                return facts
+            dead,cycle,cut=visit(start,{start})
+            cat='escapable' if dead and cycle else 'unknown' if cut else 'inevitable' if dead else 'safe'
+            actual=doc['analysis'];expect={'class':cat,'can_deadlock':True if dead else None if cut else False,'can_run_forever':True if cycle else None if cut else False,'can_reach_cut':cut}
+            assert actual['states'][at]==expect
+            def walk(w,begin):
+                x=begin
+                assert w['markings'][0]==[int(i==x) for i in range(3)]
+                for label,m in zip(w['steps'],w['markings'][1:],strict=True):
+                    a,b=map(int,label.split('.'));assert (a,b) in edges and a==x and b in known
+                    x=b;assert m==[int(i==x) for i in range(3)]
+                return x
+            w=actual['deadlock_path']; lasso=actual['avoid_lasso']
+            assert (w is not None)==dead and (lasso is not None)==cycle
+            if w is not None:
+                endpoint=walk(w,start); assert not any(a==endpoint for a,b in edges)
+            if lasso:
+                entry=walk(lasso['prefix'],start); loop=lasso['cycle']
+                assert loop['steps'] and walk(loop,entry)==entry
+                counts['lassos']+=1
+            if dead: counts['terminal_paths']+=1
+            counts['selected']+=1;cats[cat]+=1
+            if not doc['complete']:
+                counts['partial_selected']+=1
+                if cat=='escapable':counts['partial_proved_escapable']+=1
+print(dict(counts),dict(cats))
+```
+
+最终签署 `/root/science_methods`，2026-12-02 UTC。
