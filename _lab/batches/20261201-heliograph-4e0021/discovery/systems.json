@@ -1,0 +1,204 @@
+{
+  "inspected_date": "2026-12-01",
+  "purpose": "Pre-registration discovery only. Source observations and proposed engineering choices are distinguished.",
+  "candidates": [
+    {
+      "id": "flash",
+      "status": "primary",
+      "title": "Power-cut replay for an embedded flash journal",
+      "user": "Firmware storage maintainer",
+      "action": "Replay an append, delete and rotation workload; enumerate power cuts and recover a journal image after each cut.",
+      "inputs_outputs": "NOR geometry + workload + adapter \u2192 replayable image, shortest failed cut and per-record recovery ledger.",
+      "hard_aspects": [
+        "Model aligned writes, erase-before-program and torn writes at explicit granularity.",
+        "Distinguish acknowledged operations from a possibly durable in-flight write; verify values across sector rotation and repeated reboot."
+      ],
+      "uncertainty": "The guarantee covers only documented cut points and media rules. Emulators cannot certify flash hardware.",
+      "validation": "Test every program-unit prefix of a two-sector rotation; compare with an independently maintained admissible-prefix oracle. A deliberately misplaced commit marker must produce a replayable failure; a valid commit-last journal must survive all declared cuts.",
+      "value": "A maintainer can give another engineer the exact call, byte boundary and recovered state for a failed persistence guarantee.",
+      "requirements": "Python stdlib; simulated NOR and original journal adapter; no board required.",
+      "references": [
+        {
+          "url": "https://github.com/littlefs-project/littlefs",
+          "observed": "The project documents power-loss resilience, copy-on-write and sync/close as a file commit boundary.",
+          "gap": "Commit policy is filesystem-specific."
+        },
+        {
+          "url": "https://docs.zephyrproject.org/latest/services/storage/nvs/nvs.html",
+          "observed": "NVS writes data before metadata, ignores incomplete metadata at initialization and distinguishes metadata CRC from payload CRC.",
+          "gap": "NVS documentation describes the mechanism but supplies no application workload oracle."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/littlefs-project/littlefs/master/bd/lfs_emubd.h",
+          "observed": "The emulated-device API includes a countdown of write/erase operations, a power-loss callback and out-of-order mode.",
+          "gap": "Byte-prefix tearing and application acknowledgements would be explicit project modeling choices."
+        }
+      ]
+    },
+    {
+      "id": "debian",
+      "status": "primary",
+      "title": "Explain reproducibility failures in Debian packages",
+      "user": "Debian packager or release engineer comparing two builds",
+      "action": "Trace a mismatch through ar, compression, tar metadata and member content to identify the first independently reproducible discrepancy.",
+      "inputs_outputs": "Pair of .deb files \u2192 hierarchical member differences, metadata fingerprints, representative byte offsets and CI JSON with exit statuses.",
+      "hard_aspects": [
+        "Disentangle wrapper/compression differences, archive order/metadata, and changed payload.",
+        "Preserve tar member order and duplicate path occurrences, links and long names; compare without writing members to disk."
+      ],
+      "uncertainty": "Matching decoded members with differing wrapper bytes identifies the layer, not the exact compressor option. Unknown extensions and limits must be explicit.",
+      "validation": "Build fixtures with dpkg-deb and controlled ar/gzip/tar variants. Isolate mtimes, order, permissions, compression levels, duplicate paths, content edits and simultaneous causes; verify member bytes through dpkg-deb --fsys-tarfile.",
+      "value": "Packagers can triage a failed reproducibility check with exact affected paths and layers in a small offline CI job.",
+      "requirements": "Python stdlib gzip, lzma, tarfile and hashing; dpkg-deb available for independent fixtures. State supported compressors.",
+      "references": [
+        {
+          "url": "https://reproducible-builds.org/contribute/debian/",
+          "observed": "Debian's workflow asks contributors to rebuild, inspect diffoscope output and iterate, and gives timestamp and file-order issue tags.",
+          "gap": "Existing tooling is broad; this proposal needs a compact Debian-focused attribution report."
+        },
+        {
+          "url": "https://reproducible-builds.org/docs/archives/",
+          "observed": "The archive guide identifies build-environment effects from member order, owners, groups and timestamps.",
+          "gap": "Knowing sources of variance does not localize a particular pair's mismatches."
+        },
+        {
+          "url": "https://manpages.debian.org/bookworm/dpkg-dev/deb.5.en.html",
+          "observed": "The deb format specifies ar members, allowed tar variants and compression options.",
+          "gap": "This specification supplies a parser contract rather than a discrepancy comparator."
+        }
+      ]
+    },
+    {
+      "id": "calendar",
+      "status": "primary",
+      "title": "Conservative calendar conversion for daily precipitation amounts",
+      "user": "Hydrological impact modeler comparing scenario forcing across climate-model calendars",
+      "action": "Choose calendar and policy; reallocate each source day's accumulated precipitation to target days and inspect conservation and missing coverage.",
+      "inputs_outputs": "NetCDF3 CF daily amount with bounds \u2192 daily NetCDF3 amounts on another calendar, annual balance and contributor/coverage evidence.",
+      "hard_aspects": [
+        "Split amount by overlap of source/target intervals expressed as rational year fractions, handling 360, 365 and leap years.",
+        "Propagate missingness and partial support without renormalizing away gaps; validate bounds, calendars, and sum semantics."
+      ],
+      "uncertainty": "Year fraction is an explicit modeling convention, not a unique physical correspondence or a CF mandate. Daily event timing and peaks can change; complete-year sums are the conservation target. Instantaneous states and mean rates are outside the initial contract.",
+      "validation": "With complete inputs, yearly mass residual \u2264 1e-10 times max(1, annual absolute mass). Test date crossings, single-day pulses, constant source amounts and alternating gaps, use Fraction pairwise overlap as an oracle and compare date relabeling to conservative rebinning.",
+      "value": "A modeler obtains a usable forcing file and can audit whether precipitation was lost or redistributed during conversion.",
+      "requirements": "Local SciPy NetCDF3 reader/writer and NumPy available. Support one time series first; explicit calendar and quantity restrictions.",
+      "references": [
+        {
+          "url": "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.12/cf-conventions.html",
+          "observed": "Sections 4.4.2 and 7.3 describe calendar-specific valid dates and distinguish accumulated precipitation with interval bounds from mean or instantaneous rates.",
+          "gap": "CF does not prescribe the proposed cross-calendar conservation convention."
+        },
+        {
+          "url": "https://docs.xarray.dev/en/stable/generated/xarray.DataArray.convert_calendar.html",
+          "observed": "The official API relabels timestamps and can drop/insert dates; 360-day conversions distinguish alignment by date and relative year position.",
+          "gap": "Relative-year label mapping does not provide conservative redistribution of each cell amount."
+        },
+        {
+          "url": "https://xclim.readthedocs.io/en/stable/user_api/units_calendar.html",
+          "observed": "Its day-of-year calendar adjustment interpolates arrays on different annual day grids.",
+          "gap": "Interpolation of day-indexed values serves a distinct goal from preserving total input precipitation over each year."
+        }
+      ]
+    },
+    {
+      "id": "steel",
+      "status": "primary",
+      "title": "Steel surface inspection review queue",
+      "user": "Quality technician who receives measured defect regions from a surface inspection system",
+      "action": "Train, evaluate and package a classifier; import measured regions, inspect top fault types and nearby exemplars, then export operator decisions.",
+      "inputs_outputs": "27-feature CSV or official source archive \u2192 model artifact, held-out evaluation, ranked review table with source row IDs and editable corrections.",
+      "hard_aspects": [
+        "Strictly separate reproducible stratified train/calibration/test partitions, reconcile one-hot taxonomy and class imbalance, and prevent leakage by row identity.",
+        "Convert scores to calibrated rankings and a review/abstention decision, preserve predictions and operator overrides separately, and identify out-of-training-range features."
+      ],
+      "uncertainty": "The source contains already-detected defects and no healthy examples, production line grouping or guaranteed deployment distribution. Generalization only to held-out benchmark rows can be measured. A new plant requires labeled representative data.",
+      "validation": "Hash the source, check 1941 unique measurements and exactly one class flag. Lock stratified test before tuning; compare macro-F1 to a majority baseline, inspect per-class recall and confusion, report test precision at measured coverage after selecting a threshold on calibration only. Reproduce predictions after artifact reload and round-trip edited reviews.",
+      "value": "Operators can reduce repetitive label assignment and prioritize ambiguous measurements while retaining original model evidence and their corrections.",
+      "requirements": "Verified UCI official ZIP at /workspace/discovery-heliograph/steel-uci-original.zip (100890 bytes, SHA256 cb8eb9859198b63f053e443513036b401746fa517ef58bd17c846c6741c93919). UCI marks it CC BY 4.0. scikit-learn, SciPy and NumPy installed. Source: https://archive.ics.uci.edu/static/public/198/steel+plates+faults.zip",
+      "references": [
+        {
+          "url": "https://archive.ics.uci.edu/dataset/198/steel%2Bplates%2Bfaults",
+          "observed": "The official donor record explicitly states automatic pattern recognition as the task and supplies 1,941 labeled regions, 27 geometry/material/brightness variables, seven class labels, and the CC BY 4.0 license.",
+          "gap": "No deployment-site calibration, coil identifier or example normal-region measurements are supplied."
+        },
+        {
+          "url": "https://scikit-learn.org/stable/modules/calibration.html",
+          "observed": "Probability calibration guidance calls for independent calibration data; reliability diagrams and log loss are documented.",
+          "gap": "Calibration quality depends on data, classes, sample size, and classifier choice."
+        },
+        {
+          "url": "https://scikit-learn.org/stable/modules/classification_threshold.html",
+          "observed": "The guide distinguishes score estimation from threshold-based actions, and recommends tuning on data independent of training.",
+          "gap": "Examples address binary class decisions; multiclass abstention and coverage must be implemented and validated specifically."
+        }
+      ]
+    },
+    {
+      "id": "symbols",
+      "status": "backup",
+      "title": "Offline release debug-symbol bundle",
+      "user": "Release engineer archiving debugging information for their own ELF release",
+      "action": "Pair owned binaries with separate debug files, verify identities, and export an offline symbol bundle for resolving known diagnostic addresses.",
+      "inputs_outputs": "Release ELF tree + symbols \u2192 .build-id layout, index and sample function/file/line lookups.",
+      "hard_aspects": [
+        "Resolve build ID and .gnu_debuglink including CRC and endianness; report conflicting or missing symbols.",
+        "Make bundle paths relocatable, deterministic and traceable to SHA-256; resolve known link-time addresses with addr2line."
+      ],
+      "uncertainty": "Build IDs alone cannot prove independent file authenticity. PIE maps need link-time addresses; split DWARF and external symbol services can be out of scope.",
+      "validation": "Compile two differing releases of a harmless toy function. A swapped/corrupt companion must be rejected; verify exact source location in the correct bundle and deterministic packed bytes.",
+      "value": "A release team can verify that an archived build still yields useful source locations long after a deployment.",
+      "requirements": "GCC, GNU binutils readelf, objcopy, nm, addr2line present. No debugger, running process or external service needed.",
+      "references": [
+        {
+          "url": "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Separate-Debug-Files.html",
+          "observed": "GDB documents debug-link CRC-32, shared build IDs, location lookup and .build-id layout.",
+          "gap": "No project-specific release manifest or reconciliation outcome."
+        },
+        {
+          "url": "https://sourceware.org/binutils/docs/binutils/objcopy.html",
+          "observed": "The objcopy manual describes producing separate symbols and attaching a debuglink.",
+          "gap": "This is a single-file build step; pairing entire deployment inventories remains the proposed workflow."
+        },
+        {
+          "url": "https://github.com/systemd/systemd/blob/main/docs/COREDUMP.md",
+          "observed": "The systemd guide explains that collectors log stack traces and ELF packaging metadata from crashes.",
+          "gap": "The proposed task covers predeployment archival of a team's own build artifacts and offline known-address resolution."
+        }
+      ]
+    },
+    {
+      "id": "mesh",
+      "status": "backup",
+      "title": "Topology repair ledger for 3D-print STL files",
+      "user": "Print technician receiving imperfect exported models",
+      "action": "Inspect a mesh, apply selected conservative repairs and export a revised mesh with facet-level before/after evidence.",
+      "inputs_outputs": "Binary STL + explicit weld tolerance \u2192 updated STL, connected-component and boundary-loop report, facet provenance.",
+      "hard_aspects": [
+        "Index nearly coincident vertices without unbounded welding chains; identify degenerate facets and nonmanifold fan/edge incidence.",
+        "Propagate locally consistent winding, orient closed shells where uniquely justified, and preserve unresolved boundaries or intersections for human review."
+      ],
+      "uncertainty": "Disconnected shells can encode cavities; absolute orientation and intentional tiny gaps can be ambiguous. A topology check alone does not establish overall printability.",
+      "validation": "Run known tetrahedron/cube, reversed half-shell, duplicated face, intentional gap, bow-tie vertex and nonmanifold edge fixtures. Verify topology counts, volume for simple closed components, idempotence and no unapproved gap fills.",
+      "value": "A technician can repair common exporter defects and see which geometry changed before slicing.",
+      "requirements": "Python stdlib struct, NumPy and SciPy; no slicer needed for the targeted topology contract.",
+      "references": [
+        {
+          "url": "https://help.prusa3d.com/article/corrupted-3d-models-for-printing_2205?product=plus-1-75-mm",
+          "observed": "Prusa says its slicer repairs some models automatically and sometimes needs a dedicated repair service.",
+          "gap": "Automatic repairs may be opaque; printability depends on further slicer and printer factors."
+        },
+        {
+          "url": "https://doc.cgal.org/latest/PMP_Mesh_repair/index.html",
+          "observed": "The mesh-repair manual describes degeneracies, nonmanifold points, orientation and border stitching as distinct problems.",
+          "gap": "The project needs to fix a narrower class transparently, with explicit abstention on ambiguities."
+        },
+        {
+          "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000505.shtml",
+          "observed": "The Library of Congress documents binary STL facet layout, 32-bit floats, normal and vertex triplets.",
+          "gap": "STL stores triangles without direct connectivity, so adjacency reconstruction is a design responsibility."
+        }
+      ]
+    }
+  ]
+}

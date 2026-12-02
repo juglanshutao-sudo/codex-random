@@ -1,0 +1,38 @@
+{
+  "project_id": "20261201-heliograph-4e0021-P05",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P05",
+  "title": "Symbol Shelf",
+  "category": "C",
+  "owner": "/root/research_workflow",
+  "purpose": "For Linux maintainers archiving separate debug files for their own stripped releases.",
+  "main_user_action": "Bundle an explicitly supplied set of binaries and matching debug companions, then resolve addresses from the stripped demonstration build.",
+  "core_mechanism": "Match ELF GNU build IDs and GNU debuglink CRC with deterministic ambiguity reporting; export a portable .build-id layout and reproduce source-line lookup using standard binutils.",
+  "inputs_outputs": "Owned build artifacts, candidate debug objects and sample addresses → auditable symbol bundle and resolved example.",
+  "project_path": "symbol-shelf--4e0021--p05",
+  "status": "completed",
+  "version": "V3",
+  "keywords": [
+    "ELF",
+    "release engineering",
+    "debuglink",
+    "GNU build ID",
+    "DWARF",
+    "addr2line"
+  ],
+  "run": "python example/demo.py /tmp/symbol-shelf-demo",
+  "demo": "evidence/demo.json",
+  "evidence": [
+    "evidence/charter.md",
+    "evidence/v0.txt",
+    "evidence/demo.json",
+    "evidence/tests-v1.txt",
+    "evidence/bundle-verification.json"
+  ],
+  "review": "reviews/final.md",
+  "validated_revision": "038261420216066ad82745e9fa72bd65f30761b9",
+  "independent_reviews": [
+    "reviews/final.md",
+    "reviews/independent.md"
+  ]
+}

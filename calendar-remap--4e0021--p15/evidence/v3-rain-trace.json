@@ -1,0 +1,216 @@
+{
+  "indexing": "zero-based input/output row",
+  "intervals": "half-open",
+  "bounds": "year and exact days elapsed since January 1 in the stated calendar",
+  "policy": "fractional model year",
+  "source_calendar": "360_day",
+  "target_calendar": "proleptic_gregorian",
+  "method": "sum",
+  "units": "mm",
+  "weight_definition": "fraction of entire source cell duration",
+  "cells": [
+    {
+      "target_index": 59,
+      "target_bounds": [
+        {
+          "year": 2000,
+          "days_since_january_1": "59"
+        },
+        {
+          "year": 2000,
+          "days_since_january_1": "60"
+        }
+      ],
+      "known_component": "1",
+      "strict_value": "1",
+      "coverage": "1",
+      "contributor_count": 2,
+      "observed_target_days": "1",
+      "missing_source_target_days": "0",
+      "gap_target_days": "0",
+      "intersections": [
+        {
+          "source_index": 58,
+          "source_bounds": [
+            {
+              "year": 2000,
+              "days_since_january_1": "58"
+            },
+            {
+              "year": 2000,
+              "days_since_january_1": "59"
+            }
+          ],
+          "source_value": "0",
+          "year": 2000,
+          "overlap_year_phase": [
+            "59/366",
+            "59/360"
+          ],
+          "source_cell_fraction": "59/61",
+          "target_overlap_days": "59/60",
+          "weight": "59/61",
+          "contribution": "0"
+        },
+        {
+          "source_index": 59,
+          "source_bounds": [
+            {
+              "year": 2000,
+              "days_since_january_1": "59"
+            },
+            {
+              "year": 2000,
+              "days_since_january_1": "60"
+            }
+          ],
+          "source_value": "61",
+          "year": 2000,
+          "overlap_year_phase": [
+            "59/360",
+            "10/61"
+          ],
+          "source_cell_fraction": "1/61",
+          "target_overlap_days": "1/60",
+          "weight": "1/61",
+          "contribution": "1"
+        }
+      ]
+    },
+    {
+      "target_index": 60,
+      "target_bounds": [
+        {
+          "year": 2000,
+          "days_since_january_1": "60"
+        },
+        {
+          "year": 2000,
+          "days_since_january_1": "61"
+        }
+      ],
+      "known_component": "60",
+      "strict_value": "60",
+      "coverage": "1",
+      "contributor_count": 1,
+      "observed_target_days": "1",
+      "missing_source_target_days": "0",
+      "gap_target_days": "0",
+      "intersections": [
+        {
+          "source_index": 59,
+          "source_bounds": [
+            {
+              "year": 2000,
+              "days_since_january_1": "59"
+            },
+            {
+              "year": 2000,
+              "days_since_january_1": "60"
+            }
+          ],
+          "source_value": "61",
+          "year": 2000,
+          "overlap_year_phase": [
+            "10/61",
+            "1/6"
+          ],
+          "source_cell_fraction": "60/61",
+          "target_overlap_days": "1",
+          "weight": "60/61",
+          "contribution": "60"
+        }
+      ]
+    },
+    {
+      "target_index": 132,
+      "target_bounds": [
+        {
+          "year": 2000,
+          "days_since_january_1": "132"
+        },
+        {
+          "year": 2000,
+          "days_since_january_1": "133"
+        }
+      ],
+      "known_component": "0",
+      "strict_value": null,
+      "coverage": "1/6",
+      "contributor_count": 1,
+      "observed_target_days": "1/6",
+      "missing_source_target_days": "0",
+      "gap_target_days": "5/6",
+      "intersections": [
+        {
+          "source_index": 129,
+          "source_bounds": [
+            {
+              "year": 2000,
+              "days_since_january_1": "129"
+            },
+            {
+              "year": 2000,
+              "days_since_january_1": "130"
+            }
+          ],
+          "source_value": "0",
+          "year": 2000,
+          "overlap_year_phase": [
+            "22/61",
+            "13/36"
+          ],
+          "source_cell_fraction": "10/61",
+          "target_overlap_days": "1/6",
+          "weight": "10/61",
+          "contribution": "0"
+        }
+      ]
+    },
+    {
+      "target_index": 183,
+      "target_bounds": [
+        {
+          "year": 2000,
+          "days_since_january_1": "183"
+        },
+        {
+          "year": 2000,
+          "days_since_january_1": "184"
+        }
+      ],
+      "known_component": null,
+      "strict_value": null,
+      "coverage": "0",
+      "contributor_count": 0,
+      "observed_target_days": "0",
+      "missing_source_target_days": "1",
+      "gap_target_days": "0",
+      "intersections": [
+        {
+          "source_index": 179,
+          "source_bounds": [
+            {
+              "year": 2000,
+              "days_since_january_1": "180"
+            },
+            {
+              "year": 2000,
+              "days_since_january_1": "181"
+            }
+          ],
+          "source_value": null,
+          "year": 2000,
+          "overlap_year_phase": [
+            "1/2",
+            "92/183"
+          ],
+          "source_cell_fraction": "60/61",
+          "target_overlap_days": "1",
+          "weight": null,
+          "contribution": null
+        }
+      ]
+    }
+  ]
+}

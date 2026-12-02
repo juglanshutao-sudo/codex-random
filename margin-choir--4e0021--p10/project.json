@@ -1,0 +1,45 @@
+{
+  "project_id": "20261201-heliograph-4e0021-P10",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P10",
+  "title": "Margin Choir",
+  "category": "D",
+  "owner": "/root/narration",
+  "purpose": "For accessible-media authors editing silent-film audio description.",
+  "main_user_action": "Place descriptions, intentionally extend action when a gap is too short, and review the resulting edition.",
+  "core_mechanism": "Compile author cue/recording pairs into a single extended audio-description edit map that holds images during overflow, retimes captions and renders an accessible deliverable.",
+  "inputs_outputs": "Video, timestamped description audio/text and captions → rendered edition plus traceable extension/caption plan.",
+  "project_path": "margin-choir--4e0021--p10",
+  "status": "completed",
+  "version": "V3",
+  "keywords": [
+    "audio description",
+    "extended video",
+    "source time mapping",
+    "WebVTT",
+    "short film"
+  ],
+  "run": "python choir.py render sample/edition.json --out my-edition",
+  "demo": "edition/described.mp4",
+  "evidence": [
+    "DESIGN.md",
+    "edition/captions.vtt",
+    "edition/timing.json",
+    "evidence/contact-sheet.jpg",
+    "evidence/decoded-film.json",
+    "evidence/tests.txt",
+    "evidence/v0.txt",
+    "LICENSE.md",
+    "evidence/revisions.md",
+    "evidence/lamp-340.png",
+    "evidence/fractional/results.json",
+    "evidence/fractional/clock-24000.mp4",
+    "evidence/fractional/clock-30000.mp4"
+  ],
+  "review": "reviews/final.md",
+  "validated_revision": "365dd7279c0c5e45a70e2b6a3fd08d59c4ff29b5",
+  "independent_reviews": [
+    "reviews/final.md",
+    "reviews/independent.md"
+  ]
+}

@@ -1,0 +1,434 @@
+{
+  "profile": "xliff-2.0-source-anchored/v3",
+  "units": [
+    {
+      "file": "console",
+      "unit": "flash",
+      "streams": {
+        "source": [
+          {
+            "role": "placeholder",
+            "id": "rack",
+            "segment": "notice",
+            "xml": "ph",
+            "copy_of": null,
+            "data_ref": "d1",
+            "can_copy": "yes",
+            "can_delete": "no",
+            "reorder": "yes",
+            "overlap": "yes"
+          },
+          {
+            "role": "open",
+            "id": "em",
+            "segment": "notice",
+            "xml": "pc",
+            "copy_of": null,
+            "data_ref": null,
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "no"
+          },
+          {
+            "role": "close",
+            "id": "em",
+            "segment": "notice",
+            "xml": "pc",
+            "copy_of": null,
+            "data_ref": null,
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "no"
+          },
+          {
+            "role": "placeholder",
+            "id": "space",
+            "segment": "notice",
+            "xml": "ph",
+            "copy_of": null,
+            "data_ref": null,
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "yes"
+          }
+        ],
+        "target": [
+          {
+            "role": "open",
+            "id": "em",
+            "segment": "notice",
+            "xml": "pc",
+            "copy_of": null,
+            "data_ref": null,
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "no"
+          },
+          {
+            "role": "close",
+            "id": "em",
+            "segment": "notice",
+            "xml": "pc",
+            "copy_of": null,
+            "data_ref": null,
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "no"
+          },
+          {
+            "role": "placeholder",
+            "id": "rack",
+            "segment": "notice",
+            "xml": "ph",
+            "copy_of": null,
+            "data_ref": "d1",
+            "can_copy": "yes",
+            "can_delete": "no",
+            "reorder": "yes",
+            "overlap": "yes"
+          }
+        ]
+      },
+      "lineage": [
+        {
+          "action": "permitted-omission",
+          "role": "placeholder",
+          "id": "space",
+          "source": "notice"
+        },
+        {
+          "action": "retained",
+          "role": "open",
+          "id": "em",
+          "source": "notice",
+          "target": "notice"
+        },
+        {
+          "action": "retained",
+          "role": "close",
+          "id": "em",
+          "source": "notice",
+          "target": "notice"
+        },
+        {
+          "action": "retained",
+          "role": "placeholder",
+          "id": "rack",
+          "source": "notice",
+          "target": "notice"
+        }
+      ],
+      "diagnostics": [],
+      "status": "clear"
+    },
+    {
+      "file": "console",
+      "unit": "span",
+      "streams": {
+        "source": [
+          {
+            "role": "open",
+            "id": "em",
+            "segment": "open",
+            "xml": "sc",
+            "copy_of": null,
+            "data_ref": null,
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "yes"
+          },
+          {
+            "role": "close",
+            "id": "em",
+            "segment": "close",
+            "xml": "ec",
+            "copy_of": null,
+            "data_ref": null,
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "yes"
+          }
+        ],
+        "target": [
+          {
+            "role": "open",
+            "id": "em",
+            "segment": "open",
+            "xml": "sc",
+            "copy_of": null,
+            "data_ref": null,
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "yes"
+          },
+          {
+            "role": "close",
+            "id": "em",
+            "segment": "close",
+            "xml": "ec",
+            "copy_of": null,
+            "data_ref": null,
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "yes"
+          }
+        ]
+      },
+      "lineage": [
+        {
+          "action": "retained",
+          "role": "open",
+          "id": "em",
+          "source": "open",
+          "target": "open"
+        },
+        {
+          "action": "retained",
+          "role": "close",
+          "id": "em",
+          "source": "close",
+          "target": "close"
+        }
+      ],
+      "diagnostics": [],
+      "status": "clear"
+    },
+    {
+      "file": "console",
+      "unit": "labels",
+      "streams": {
+        "source": [
+          {
+            "role": "open",
+            "id": "label",
+            "segment": "[1]",
+            "xml": "pc",
+            "copy_of": null,
+            "data_ref": null,
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "no"
+          },
+          {
+            "role": "close",
+            "id": "label",
+            "segment": "[1]",
+            "xml": "pc",
+            "copy_of": null,
+            "data_ref": null,
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "no"
+          }
+        ],
+        "target": [
+          {
+            "role": "open",
+            "id": "label",
+            "segment": "[1]",
+            "xml": "pc",
+            "copy_of": null,
+            "data_ref": null,
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "no"
+          },
+          {
+            "role": "close",
+            "id": "label",
+            "segment": "[1]",
+            "xml": "pc",
+            "copy_of": null,
+            "data_ref": null,
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "no"
+          },
+          {
+            "role": "open",
+            "id": "l2",
+            "segment": "[1]",
+            "xml": "pc",
+            "copy_of": "label",
+            "data_ref": null,
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "no"
+          },
+          {
+            "role": "close",
+            "id": "l2",
+            "segment": "[1]",
+            "xml": "pc",
+            "copy_of": "label",
+            "data_ref": null,
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "no"
+          }
+        ]
+      },
+      "lineage": [
+        {
+          "action": "retained",
+          "role": "open",
+          "id": "label",
+          "source": "[1]",
+          "target": "[1]"
+        },
+        {
+          "action": "retained",
+          "role": "close",
+          "id": "label",
+          "source": "[1]",
+          "target": "[1]"
+        },
+        {
+          "action": "permitted-copy",
+          "role": "open",
+          "id": "l2",
+          "base": "label",
+          "source": "[1]",
+          "target": "[1]"
+        },
+        {
+          "action": "permitted-copy",
+          "role": "close",
+          "id": "l2",
+          "base": "label",
+          "source": "[1]",
+          "target": "[1]"
+        }
+      ],
+      "diagnostics": [],
+      "status": "clear"
+    },
+    {
+      "file": "console",
+      "unit": "ordered",
+      "streams": {
+        "source": [
+          {
+            "role": "placeholder",
+            "id": "a",
+            "segment": "measure",
+            "xml": "ph",
+            "copy_of": null,
+            "data_ref": null,
+            "can_copy": "no",
+            "can_delete": "no",
+            "reorder": "firstNo",
+            "overlap": "yes"
+          },
+          {
+            "role": "placeholder",
+            "id": "b",
+            "segment": "measure",
+            "xml": "ph",
+            "copy_of": null,
+            "data_ref": null,
+            "can_copy": "no",
+            "can_delete": "no",
+            "reorder": "no",
+            "overlap": "yes"
+          },
+          {
+            "role": "placeholder",
+            "id": "clock",
+            "segment": "measure",
+            "xml": "ph",
+            "copy_of": null,
+            "data_ref": null,
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "yes"
+          }
+        ],
+        "target": [
+          {
+            "role": "placeholder",
+            "id": "clock",
+            "segment": "measure",
+            "xml": "ph",
+            "copy_of": null,
+            "data_ref": null,
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "yes"
+          },
+          {
+            "role": "placeholder",
+            "id": "a",
+            "segment": "measure",
+            "xml": "ph",
+            "copy_of": null,
+            "data_ref": null,
+            "can_copy": "no",
+            "can_delete": "no",
+            "reorder": "firstNo",
+            "overlap": "yes"
+          },
+          {
+            "role": "placeholder",
+            "id": "b",
+            "segment": "measure",
+            "xml": "ph",
+            "copy_of": null,
+            "data_ref": null,
+            "can_copy": "no",
+            "can_delete": "no",
+            "reorder": "no",
+            "overlap": "yes"
+          }
+        ]
+      },
+      "lineage": [
+        {
+          "action": "retained",
+          "role": "placeholder",
+          "id": "clock",
+          "source": "measure",
+          "target": "measure"
+        },
+        {
+          "action": "retained",
+          "role": "placeholder",
+          "id": "a",
+          "source": "measure",
+          "target": "measure"
+        },
+        {
+          "action": "retained",
+          "role": "placeholder",
+          "id": "b",
+          "source": "measure",
+          "target": "measure"
+        }
+      ],
+      "diagnostics": [],
+      "status": "clear"
+    }
+  ],
+  "summary": {
+    "clear": 4,
+    "review": 0,
+    "violation": 0
+  }
+}
