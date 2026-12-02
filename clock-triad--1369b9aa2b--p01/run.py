@@ -53,7 +53,7 @@ def population(sigma, loading, n):
     out = []
     for i in range(3):
         j, k = (i+1)%3, (i+2)%3
-        expected = (pair[i] + pair[k] - pair[j]) / 2
+        expected = sigma[i]**2 + (loading[i]-loading[j]) * (loading[i]-loading[k])
         # Hat is the sample covariance of two contrasts with the same pivot.
         var_hat = (pair[i]*pair[k] + expected**2) / (n-1)
         out.append({"truth":truth[i], "hat_expectation":expected, "base_expectation":pair[i],
@@ -63,19 +63,24 @@ def population(sigma, loading, n):
 
 
 def measure(rng, n, sigma, loading):
-    # Welford updates of the three difference series, ordered AB, BC, CA.
-    mean = [0., 0., 0.]
+    # Work in contrast space. A common carrier may dwarf every local noise term.
+    # AB, BC, CA form a cycle; for pivot A we pair AB with minus CA.
+    gain = [loading[i] - loading[(i+1)%3] for i in range(3)]
+    means = [0., 0., 0.]
     sums = [0., 0., 0.]
+    products = [0., 0., 0.]
     for t in range(1, n+1):
         common = rng.gauss(0, 1)
-        a, b, c = [rng.gauss(0, s) + l*common for s, l in zip(sigma, loading)]
-        for i, value in enumerate((a-b, b-c, c-a)):
-            diff = value - mean[i]
-            mean[i] += diff / t
-            sums[i] += diff * (value - mean[i])
-    pair = [value/(n-1) for value in sums]
-    hat = [(pair[i]+pair[(i+2)%3]-pair[(i+1)%3])/2 for i in range(3)]
-    return hat, pair
+        noise = [rng.gauss(0, s) for s in sigma]
+        contrast = [(noise[i] - noise[(i+1)%3]) + gain[i]*common for i in range(3)]
+        delta = [value - mean for value, mean in zip(contrast, means)]
+        for i in range(3):
+            means[i] += delta[i] / t
+        for i in range(3):
+            k = (i+2)%3
+            sums[i] += delta[i] * (contrast[i] - means[i])
+            products[i] -= delta[i] * (contrast[k] - means[k])
+    return [s/(n-1) for s in products], [s/(n-1) for s in sums]
 
 
 def summarize(rows, theory):
@@ -96,6 +101,11 @@ def summarize(rows, theory):
     return result
 
 
+def record_stream(seed, name, n):
+    key = json.dumps([seed,name,n]).encode()
+    return random.Random(int.from_bytes(hashlib.sha256(key).digest(),"big"))
+
+
 def experiment(config, raw=None):
     validate(config)
     results = []
@@ -104,8 +114,7 @@ def experiment(config, raw=None):
     for name, loading in config["scenarios"].items():
         for n in config["lengths"]:
             # Named, stable streams make case order immaterial.
-            key = json.dumps([config["seed"],name,n]).encode()
-            rng = random.Random(int.from_bytes(hashlib.sha256(key).digest(),"big"))
+            rng = record_stream(config["seed"], name, n)
             theory = population(config["sigma"], loading, n)
             rows = [[], [], []]
             for trial in range(config["repeats"]):

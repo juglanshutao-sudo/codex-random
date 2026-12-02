@@ -1,0 +1,24 @@
+--- run.py
++++ run.py
+@@ -101,11 +101,6 @@
+     return result
+ 
+ 
+-def record_stream(seed, name, n):
+-    key = json.dumps([seed,name,n]).encode()
+-    return random.Random(int.from_bytes(hashlib.sha256(key).digest(),"big"))
+-
+-
+ def experiment(config, raw=None):
+     validate(config)
+     results = []
+@@ -114,7 +109,8 @@
+     for name, loading in config["scenarios"].items():
+         for n in config["lengths"]:
+             # Named, stable streams make case order immaterial.
+-            rng = record_stream(config["seed"], name, n)
++            key = json.dumps([config["seed"],name,n]).encode()
++            rng = random.Random(int.from_bytes(hashlib.sha256(key).digest(),"big"))
+             theory = population(config["sigma"], loading, n)
+             rows = [[], [], []]
+             for trial in range(config["repeats"]):

@@ -26,6 +26,27 @@ class BenchTests(unittest.TestCase):
         self.assertEqual(measure(random.Random(8), 30, [0,0,0], [3,3,3]),
                          ([0.,0.,0.], [0.,0.,0.]))
 
+    def test_small_signal_with_large_common_loading(self):
+        sigma = [1e-13,2e-13,3e-13]
+        independent = measure(random.Random(47), 96, sigma, [0,0,0])
+        shifted = measure(random.Random(47), 96, sigma, [1e6]*3)
+        self.assertEqual(independent, shifted)
+        self.assertGreater(min(shifted[1]), 0.0)
+
+    def test_tiny_pivot_theory_and_exact_sample(self):
+        for sigma in (1e-3, 1e-5):
+            self.assertTrue(math.isclose(population([sigma,1e6,0],[0]*3,96)[0]
+                                         ["hat_expectation"],sigma*sigma,rel_tol=1e-15))
+        # Orthogonal four-point signals yield a small A variance despite a large B.
+        class Fixed:
+            def __init__(self):
+                self.samples = iter([0, .001, 1e6, 0, 0,-.001,1e6,0,
+                                     0,.001,-1e6,0,0,-.001,-1e6,0])
+            def gauss(self,mean,sigma):
+                return next(self.samples)
+        hat,_ = measure(Fixed(),4,[.001,1e6,0],[0,0,0])
+        self.assertTrue(math.isclose(hat[0],4e-6/3,rel_tol=1e-6))
+
     def test_signed_measurement(self):
         # Feed x_A=z,x_B=2z,x_C=0 with z=-1,+1; V_AB=2,V_BC=8,V_CA=2.
         class Fixed:
