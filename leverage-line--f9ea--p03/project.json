@@ -4,8 +4,8 @@
   "owner": "/root/p03",
   "title": "杠杆点校准台 · Leverage Line",
   "category": "F · 探索研发",
-  "status": "independent_review_pending",
-  "version": "V1",
+  "status": "V3_final_review",
+  "version": "V3",
   "project_path": "leverage-line--f9ea--p03",
   "purpose": "考察匹配纵向偏移下工作范围和远端标定点对直线拟合的不同影响",
   "main_user_action": "重现实验并按种子回放逐点坐标、残差与三种估计",
@@ -16,17 +16,30 @@
     "正向标定",
     "配对反例"
   ],
-  "run": "python3 calibration.py run --out results",
-  "artifact": "calibration.py",
+  "run": [
+    "python3 -B calibration.py run --out results",
+    "python3 -B sensitivity.py --out geometry-results"
+  ],
+  "artifact": [
+    "calibration.py",
+    "sensitivity.py"
+  ],
   "evidence": [
     "STUDY.md",
     "evidence/v0.json",
     "evidence/trials.csv",
     "evidence/summary.json",
-    "evidence/replay-0-bad-14.json"
+    "evidence/replay-0-bad-14.json",
+    "evidence/geometry/summary.json",
+    "evidence/geometry/trials.csv"
   ],
   "reviews": [
     "../_lab/batches/20261201-f9ea0616/reviews/P03-literature.md",
-    "../_lab/batches/20261201-f9ea0616/reviews/P03-methods.md"
-  ]
+    "../_lab/batches/20261201-f9ea0616/reviews/P03-methods.md",
+    "../_lab/batches/20261201-f9ea0616/reviews/P03-reproduction.md"
+  ],
+  "demo": "evidence/geometry.png",
+  "research_result": "预设三项假设在限定范围内得到支持。事后双侧保留偏移的敏感性条件消除了 H2 中的误差优势。",
+  "artifact_commit": "33e838a",
+  "delivery_state": "final independent signoff pending"
 }

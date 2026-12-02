@@ -6,6 +6,24 @@
   "core_mechanism": "用回合起分、当前余分、剩余镖数及回合预算计算爆镖回退与适应性收镖概率",
   "run": "python3 darts.py",
   "demo": "python3 darts.py replay examples/club-leg.json",
-  "status": "independent-review-requested",
-  "version": "V1"
+  "status": "已完成，独立复验通过",
+  "version": "V3",
+  "batch_id": "20261201-f9ea0616",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "directory": "dart-finish--f9ea--p10",
+  "main_user_action": "输入余分和实测落区后选择瞄准区、完成有限轮收镖并保存重放",
+  "keywords": [
+    "darts",
+    "checkout",
+    "double-out",
+    "decision process",
+    "replay"
+  ],
+  "artifact": "darts.py",
+  "verify": "python3 -B -m unittest -v",
+  "evidence": "STAGES.md",
+  "review": "../_lab/batches/20261201-f9ea0616/reviews/P10-review.md",
+  "research": false,
+  "demand": false
 }
