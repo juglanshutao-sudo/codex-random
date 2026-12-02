@@ -98,3 +98,5 @@ python3 evidence/v0.py /tmp/scale-press-v0.wav
 **V3 · 在曲中选调律。** Scale Workshop 可试听所设计的音阶，Helio 支持用内置乐器演奏微分音作品。这里把试听放到同一段实际乐句中，让作者在相同演奏条件下比较候选音阶。样例对照的两遍各 80000 帧，间隔 16000 帧纯静音。A 与原录音对应片段逐帧相同，B 的两个单音和结尾三个声部均从解码波形测得，偏差均小于 0.001 音分。相同调律的整曲对照也逐帧一致。当前无声卡，音分与帧数来自信号测量，音色和可辨性有待实际听评。[Scale Workshop](https://github.com/xenharmonic-devs/scale-workshop) · [Helio 调律说明](https://github.com/helio-fm/helio-sequencer/blob/develop/Docs/microtonal-setup.md)
 
 实施用 CPython 3.12.14 标准库完成。用 FFmpeg 7.1.5 的 [ffprobe 解码信息](evidence/ffprobe.json)复核 WAV 容器；FFmpeg 仅用于开发检验。沙箱未暴露声卡，ffplay 的 [ALSA 记录](evidence/playback-device.txt)保留于此。试听感受待有声卡的使用者复核。附带示例、音阶、代码和录音由本项目生成，使用 [MIT 许可](LICENSE)。各参照仅提供链接，沿用原作者的许可。
+
+FFplay 播放 A/B 录音时，经 SDL 软件音频输出完整回收了 176,000 帧，并与 WAV 的音频样本逐字节比较。环境没有物理声卡。[播放器复现命令与输出摘要](evidence/player-output.md)
