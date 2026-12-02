@@ -1,0 +1,38 @@
+{
+  "task_id": "dot-v4-atlas-p11-save-01",
+  "revision": 1,
+  "mode": "deepen_existing",
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P11",
+  "baseline": "e94dca6e13e451c4b6dbdb9ddc6c999476ceb0f1",
+  "target_role": "verified original Atlas batch owner",
+  "issue": "P11-SAVE-01: stale same-browser tab silently reverts a newer checkpoint",
+  "evidence": {
+    "executed": "Node 24.22.3; unchanged game.mjs and engine.mjs imported as two app instances with shared localStorage shim",
+    "steps": "A and B begin order 1. A flips 1,2,3 and advances → {number:2,moves:[]}. Stale B flips 2 → store regresses to {number:1,moves:[2]}; reload loses order 2.",
+    "limit": "Independent baseline reproduced at JS app layer, not Chromium."
+  },
+  "scope": {
+    "allowed": [
+      "flip-service--6e2fc8--p11/"
+    ],
+    "branch": "lab/v4-atlas-p11-save-01",
+    "forbidden": [
+      "Other projects",
+      "public catalog",
+      "main until independently reviewed",
+      "account settings"
+    ]
+  },
+  "acceptance": [
+    "Two same-origin tabs in a real browser: older tab's flip/undo/retry cannot silently wipe newer checkpoint; verify reload and deterministic reconciliation or clear recovery UI.",
+    "Test divergent saved moves on the same order, legacy schema, and storage unavailable fallback.",
+    "Preserve one-tab offline play, undo, replay, certificate behavior. Report still-open limits honestly."
+  ],
+  "state": {
+    "dispatch": "pending",
+    "development": "unchanged",
+    "review": "baseline defect reproduced",
+    "storage": "baseline on main"
+  }
+}
