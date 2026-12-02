@@ -1,0 +1,24 @@
+{
+  "status": "optimal",
+  "search": {
+    "domain_size": 16,
+    "labeled_boards": 256,
+    "exact_boards": 256,
+    "seed_boards": 2,
+    "exact_budget": 10000,
+    "distinct_nonempty_sheds": 3,
+    "action_capacity": 3,
+    "reason": "exhausted labeled board domain"
+  },
+  "cost": {
+    "double_picks": 2,
+    "foot_travel": 0
+  },
+  "verification": {
+    "equal": true,
+    "picks": 6,
+    "warp_ends": 8,
+    "cells": 48,
+    "drawdown_sha256": "8896553b35da7dbf2836e2a30ba80bc387403edd745fabb03f9d23e6c0988561"
+  }
+}

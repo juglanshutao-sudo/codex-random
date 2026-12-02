@@ -1,0 +1,13 @@
+{
+  "status": "infeasible",
+  "search": {
+    "domain_size": 16,
+    "labeled_boards": 256,
+    "exact_boards": 0,
+    "seed_boards": 0,
+    "exact_budget": 10000,
+    "distinct_nonempty_sheds": 3,
+    "action_capacity": 2,
+    "reason": "more distinct sheds than legal nonempty actions"
+  }
+}
