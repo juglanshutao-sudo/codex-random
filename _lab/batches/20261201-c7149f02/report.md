@@ -74,3 +74,23 @@
 ## 验证与适用范围
 
 各项目 README 给出重做演示、回读导出或复现实验的命令。在完整克隆中运行本目录的 [verify_delivery.py](verify_delivery.py)，可逐项检查总目录记录的 project.json 摘要、项目号、评审报告引用的版本、评审分工，以及演示和需求证据的文件路径。加上 `--run-tests` 可在临时副本中复跑 16 项的测试套件，包括两个游戏的 Chromium 操作测试。传热结论来自数值实验，版画和珠绳谱经过数字渲染与回读验证。纸张、穿珠实物和电台接收硬件均未作为本批测试设备。两个网页游戏随源码在本地运行。
+
+## GitHub 交付与复验回执
+
+16 个项目均已合入默认分支并完成共同登记。项目程序、测试、演示及数据文件与各自独立复核的版本一致。复核后的差异限于项目说明、元数据、迭代记录和独立评审档案，逐文件清单见[交付回执](delivery-receipt.json)。
+
+|可核查事项|结果|
+|---|---|
+|批次源码与报告|[批次提交 a405eddb](https://github.com/juglanshutao-sudo/codex-random/commit/a405eddb2d2ca33bf9a02e32827e9e97c40bccf5)|
+|取得并重测的默认分支版本|[main 提交 6c359ba8](https://github.com/juglanshutao-sudo/codex-random/commit/6c359ba85178e798ff329c3f2c63b303a99493fb)|
+|共同登记|[16 项已交付的登记快照](https://github.com/juglanshutao-sudo/codex-random/tree/d95462448d7dab7e0672adf5cffe9bff0ff7d497/registry/20261201-c7149f02)|
+|统一展示|[可按类别浏览的目录](../../catalog/README.md)，本批 16 条规范元数据逐项比对通过|
+|独立读回|校验 558 个 Git 文件对象，含 16 个项目的完整目录、当时的批次目录和公共目录 JSON|
+|实际运行|Linux 上 22 条命令均返回 0，涵盖 16 个项目，以及两款游戏的 Chromium 桌面与触屏视口操作。逐项命令、结果和源码树摘要见回执|
+|完成与恢复|16 / 16，所需评审均已完成。要复现，请检出上列 main 提交，按各项目 README 准备依赖，再运行下方命令|
+
+```sh
+python _lab/batches/20261201-c7149f02/verify_delivery.py --run-tests
+```
+
+回执记录先行验证的源码版本，回执本身随下一次文档提交发布。
