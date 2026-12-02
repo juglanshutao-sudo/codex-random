@@ -71,3 +71,7 @@ python3 -m venv .venv
 ## 源码与许可
 
 `core.mjs` 实现置换、环面、生成、干预与格式校验，`print.mjs` 生成印样，`studio.mjs`、`studio.css`、`index.html` 构成工作台。布局试作位于 `docs/directions.html`。源码与随附的原创图形使用 MIT 许可。字体由浏览器或系统提供。三个参照只用于阅读，没有复制外部代码、图像或字体文件。[许可证](LICENSE)
+
+### V2 · 精确落刻
+
+印样与代数旁提供 Inspect / Strike cell 和精确 X、Y 坐标。选择工具后可点图或填入坐标再确认，界面标出本代刻痕计数、前四个坐标，并在纸面上描框。SVG 按钮显示所取代数。390 px 手机在 (111, 71) 落刻并完成后退、再现；打开坏文件后检查有效格会更新旧反馈。独立回读脚本核对第 7 代全部 8,064 格，其中 2,059 格着墨。可在浏览器测试后运行 `python reviews/edition-check.py /tmp/block-tide-check`。[手机落刻](evidence/phone-strike.png) · [第七代坐标](evidence/intervened.png)
