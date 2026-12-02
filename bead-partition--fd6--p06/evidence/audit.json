@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "source": "examples/beads.ndx",
+  "source_sha256": "25e2cbc6c03019569bba9ebe166c299262da0e21449ee678cff6bcd93472a8e6",
+  "total": 8,
+  "domain_source": "examples/beads.gro",
+  "command": "audit",
+  "sample_limit": 12,
+  "groups": [
+    {
+      "index": 0,
+      "name": "A",
+      "header_line": 2
+    },
+    {
+      "index": 1,
+      "name": "B",
+      "header_line": 5
+    }
+  ],
+  "multiplicity_histogram": {
+    "0": 3,
+    "1": 4,
+    "2": 1
+  },
+  "gaps": 3,
+  "gap_sample": [
+    3,
+    6,
+    7
+  ],
+  "overlaps": 1,
+  "overlap_sample": [
+    {
+      "id": 2,
+      "memberships": [
+        {
+          "index": 0,
+          "name": "A",
+          "header_line": 2,
+          "lines": [
+            4,
+            4
+          ]
+        },
+        {
+          "index": 1,
+          "name": "B",
+          "header_line": 5,
+          "lines": [
+            6
+          ]
+        }
+      ]
+    }
+  ],
+  "exact_partition": false
+}

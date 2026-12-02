@@ -1,0 +1,12 @@
+{
+  "project_id": "20261201-fd6c785e3e-P06",
+  "batch_id": "20261201-fd6c785e3e",
+  "name": "Bead Partition",
+  "title": "Bead Partition",
+  "category": "practical_software",
+  "core_mechanism": "One-based static selection algebra over sparse intervals with group-membership multiplicity and source-line provenance",
+  "version": "1.0.0",
+  "run": "python3 beads.py --help",
+  "demo": "python3 beads.py audit examples/beads.ndx --gro examples/beads.gro --group A --group B",
+  "status": "in_review"
+}
