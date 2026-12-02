@@ -16,6 +16,8 @@ const paths={
   copy:'<rect x="8" y="8" width="11" height="11" rx="1"/><path d="M14 5V3H3v11h2"/>',
   trash:'<path d="M3 6h16M7 6V3h8v3m2 0-1 13H6L5 6m4 4v5m4-5v5"/>',
   play:'<path d="m6 3 13 8-13 8z" fill="currentColor" stroke="none"/>',
+  undo:'<path d="M3 9h9c4 0 6 2 6 5s-2 4-5 4M3 9l4-4M3 9l4 4"/>',
+  redo:'<path d="M19 9h-9c-4 0-6 2-6 5s2 4 5 4m10-9-4-4m4 4-4 4"/>',
   pause:'<path d="M6 4h3v14H6zm7 0h3v14h-3z" fill="currentColor" stroke="none"/>'
 };
 function icon(node,name){node.dataset.icon=name;node.innerHTML='<svg viewBox="0 0 22 22" aria-hidden="true">'+paths[name]+'</svg>'}
@@ -24,6 +26,26 @@ const {W,H,LIMIT}=Flip;
 let project=emberMoth(),selected=0,ink=4,erase=false,showGrid=false,onion=false,dirty=false;
 let playing=false,raf=0,clockStart=0,schedule=null,stroke=null;
 let cursor=[0,0],showCursor=false;
+const undoSteps=[], redoSteps=[];
+let savedProject=JSON.stringify(project);
+function snapshot(){return {data:JSON.stringify(project), selected}}
+function recordEdit(){
+  undoSteps.push(snapshot());
+  if(undoSteps.length>40) undoSteps.shift();
+  redoSteps.length=0;
+}
+function updateHistory(){
+  $("undo").disabled=!undoSteps.length;
+  $("redo").disabled=!redoSteps.length;
+}
+function restoreHistory(source,destination,message){
+  stop();
+  if(!source.length) return;
+  destination.push(snapshot());
+  const step=source.pop();project=JSON.parse(step.data);selected=step.selected;
+  dirty=step.data!==savedProject;showCursor=false;
+  status(message);render();reveal();
+}
 const board=$("board"),ctx=board.getContext("2d");
 const pad=n=>String(n).padStart(2,"0");
 const frame=()=>project.frames[selected];
@@ -52,6 +74,9 @@ function drawBoard(){
   const previous=project.frames[(selected+project.frames.length-1)%project.frames.length];
   raster(frame().pixels,ctx,onion && !playing && project.frames.length>1 ? previous.pixels:null);
   $("paper").classList.toggle("show-grid",showGrid && !playing);
+  const description="Pixel drawing board. Arrows move, Enter draws, Delete erases.";
+  const cellText="X "+cursor[0]+", Y "+cursor[1]+", "+inkInfo(frame().pixels[cursor[1]*W+cursor[0]]).description;
+  board.setAttribute("aria-label",showCursor && !playing ? description+" "+cellText : description);
   $("cursor").hidden=!showCursor || playing;
   $("cursor").style.left=cursor[0]*100/W+"%";$("cursor").style.top=cursor[1]*100/H+"%";
   $("xy").textContent=showCursor?"X "+pad(cursor[0])+" / Y "+pad(cursor[1]):"X — / Y —";
@@ -78,6 +103,7 @@ function syncStrip(){
 function selectInk(value){stop();ink=value;erase=false;render()}
 function render(){
   const p=project,map=Flip.timing(p);
+  updateHistory();$("edit-ink").disabled=erase;
   $("title").textContent=p.name;
   $("nframes").textContent=pad(p.frames.length);
   $("loop").textContent=seconds(map.duration_ms);
@@ -113,12 +139,13 @@ function reveal(){
   if(s.left<r.left) strip.scrollLeft+=s.left-r.left;
   if(s.right>r.right) strip.scrollLeft+=s.right-r.right;
 }
-function edited(message){dirty=true;status(message)}
+function edited(message){dirty=JSON.stringify(project)!==savedProject;status(message);updateHistory()}
 for(let i=1;i<Flip.inks.length;i++){
   const b=document.createElement("button");b.className="swatch";
   b.onclick=()=>selectInk(i);$("palette").append(b);
 }
 function stop(){
+  finishStroke();
   if(!playing) return;playing=false;cancelAnimationFrame(raf);render();
 }
 function tick(now){
@@ -140,13 +167,14 @@ $("onion").onclick=()=>{onion=!onion;render()};
 function pointEvent(e){return Flip.cell(e.clientX,e.clientY,board.getBoundingClientRect())}
 function paint(x,y,value){
   const i=y*W+x;if(frame().pixels[i]===value) return false;
+  if(!stroke || !stroke.changed) recordEdit();
   frame().pixels[i]=value;return true;
 }
 function finishStroke(){
   if(!stroke) return;
   if(stroke.changed) edited("Frame "+pad(selected+1)+" edited");
-  if(board.hasPointerCapture(stroke.id)) board.releasePointerCapture(stroke.id);
-  stroke=null;
+  const id=stroke.id;stroke=null;
+  if(board.hasPointerCapture(id)) board.releasePointerCapture(id);
 }
 function strokeTo(p){
   const value=erase?0:ink;
@@ -177,11 +205,11 @@ board.onkeydown=e=>{
     if(paint(...cursor,["Delete","Backspace"].includes(e.key)||erase?0:ink)) edited("Frame "+pad(selected+1)+" edited");
     thumb(selected);
   }
-  drawBoard();board.setAttribute("aria-label","Pixel drawing board, X "+cursor[0]+", Y "+cursor[1]+", "+inkInfo(frame().pixels[cursor[1]*W+cursor[0]]).description+". Arrows move, Enter draws, Delete erases.");
+  drawBoard();$("cell-speech").textContent=board.getAttribute("aria-label");
 };
 function changeHold(n){
   if(!Number.isInteger(n) || n<20 || n>5000){status("Enter a whole exposure from 20 to 5000 ms.");render();return}
-  if(n!==frame().ms){frame().ms=n;edited("Exposure set to "+n+" ms")}render();
+  if(n!==frame().ms){finishStroke();recordEdit();frame().ms=n;edited("Exposure set to "+n+" ms")}render();
 }
 $("hold").onchange=e=>changeHold(e.target.valueAsNumber);
 $("hold").onkeydown=e=>{if(e.key==="Enter") e.target.blur()};
@@ -189,14 +217,46 @@ $("less").onclick=()=>changeHold(Math.max(20,frame().ms-10));
 $("more").onclick=()=>changeHold(Math.min(5000,frame().ms+10));
 function insert(copy){
   if(project.frames.length>=LIMIT)return;
+  finishStroke();recordEdit();
   const f=copy?{ms:frame().ms,pixels:[...frame().pixels]}:Flip.blank(frame().ms);
   project.frames.splice(++selected,0,f);edited(copy?"Frame duplicated":"Blank frame inserted");render();reveal();
 }
 $("add").onclick=()=>insert(false);$("copy").onclick=()=>insert(true);
 $("drop").onclick=()=>{
   if(project.frames.length===1)return;
+  finishStroke();recordEdit();
   project.frames.splice(selected,1);selected=Math.min(selected,project.frames.length-1);
   edited("Frame deleted");render();reveal();
+};
+$("undo").onclick=()=>restoreHistory(undoSteps,redoSteps,"Edit undone");
+$("redo").onclick=()=>restoreHistory(redoSteps,undoSteps,"Edit restored");
+document.addEventListener("keydown",e=>{
+  if(e.altKey || !(e.ctrlKey || e.metaKey) || e.target.closest("input,textarea,dialog")) return;
+  const key=e.key.toLowerCase();
+  if(key!=="z" && key!=="y") return;
+  e.preventDefault();
+  if(key==="y" || e.shiftKey) restoreHistory(redoSteps,undoSteps,"Edit restored");
+  else restoreHistory(undoSteps,redoSteps,"Edit undone");
+});
+const inkDialog=$("ink-dialog"), hexInput=$("ink-hex"), picker=$("ink-picker");
+$("edit-ink").onclick=()=>{
+  stop();
+  const counts=project.frames.map(f=>f.pixels.reduce((n,v)=>n+Number(v===ink),0));
+  $("ink-title").textContent="Edit ink "+pad(ink);
+  $("ink-impact").textContent=counts.reduce((a,b)=>a+b,0)+" cells use this ink across "+counts.filter(n=>n>0).length+" frames.";
+  hexInput.value=project.palette[ink].toUpperCase();picker.value=hexInput.value;
+  inkDialog.returnValue="";inkDialog.showModal();hexInput.focus();hexInput.select();
+};
+hexInput.oninput=()=>{if(hexInput.validity.valid)picker.value=hexInput.value};
+picker.oninput=()=>{hexInput.value=picker.value.toUpperCase()};
+hexInput.onkeydown=e=>{
+  if(e.key==="Enter"){e.preventDefault();inkDialog.querySelector("form").requestSubmit($("apply-ink"))}
+};
+inkDialog.querySelector("form").onsubmit=e=>{
+  if(e.submitter?.value!=="apply")return;
+  const hex=hexInput.value.toUpperCase();
+  if(!/^#[0-9A-F]{6}$/.test(hex) || project.palette[ink].toUpperCase()===hex) return;
+  recordEdit();project.palette[ink]=hex;edited("Updated ink "+pad(ink)+" throughout the clip");render();
 };
 function ask(title,message,value=null,action="Apply"){
   stop();
@@ -207,12 +267,13 @@ function ask(title,message,value=null,action="Apply"){
   return new Promise(resolve=>d.addEventListener("close",()=>resolve(d.returnValue==="ok"?(value===null?true:input.value.trim()):null),{once:true}));
 }
 async function replace(p,message){
+  finishStroke();
   if(dirty && !await ask("Replace this clip?","The current clip has edits. Save a project file to keep them.",null,"Replace"))return;
-  stop();project=p;selected=0;dirty=false;cursor=[0,0];showCursor=false;status(message);render();$("strip").scrollLeft=0;
+  stop();project=p;savedProject=JSON.stringify(p);undoSteps.length=0;redoSteps.length=0;selected=0;dirty=false;cursor=[0,0];showCursor=false;status(message);render();$("strip").scrollLeft=0;
 }
 $("rename").onclick=async()=>{
   const name=await ask("Rename clip","The project file and export use this name.",project.name,"Rename");
-  if(name && name!==project.name){project.name=name;edited("Clip renamed");render()}
+  if(name && name!==project.name){recordEdit();project.name=name;edited("Clip renamed");render()}
 };
 $("new").onclick=()=>replace(Flip.make("Untitled clip",[Flip.blank()]),"Blank clip created");
 $("sample").onclick=()=>replace(emberMoth(),"Sample loaded");
@@ -229,7 +290,7 @@ function download(blob,file){
 }
 $("save").onclick=()=>{
   finishStroke();download(new Blob([JSON.stringify(project)],{type:"application/json"}),safeName()+".flip.json");
-  dirty=false;status("Project file saved");
+  savedProject=JSON.stringify(project);dirty=false;status("Project file saved");
 };
 $("export").onclick=async()=>{
   const b=$("export");b.disabled=true;finishStroke();

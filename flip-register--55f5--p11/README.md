@@ -2,7 +2,7 @@
 
 在 40 × 32 格的画板上制作手绘像素动作。打开时，原创六帧飞蛾 **Ember moth** 展开、收拢再展开翅膀。每一帧独立保存色号矩阵和曝光毫秒数。交付给程序员的是一份带透明索引的 PNG 图集和一张逐帧时序表，空白停顿也占有完整的矩形和时长。
 
-![已操作的桌面编辑器](evidence/v1-desktop.png)
+![用三个索引色改绘的 Lunar moth 工程](evidence/v3-desktop.png)
 
 ## 使用
 
@@ -16,9 +16,11 @@ python -m http.server 8000 --bind 127.0.0.1
 2. 点击底部缩略图切换帧，**Insert** 添加继承当前时长的透明帧，**Duplicate** 复制独立的像素和曝光，**Delete** 移除所选帧。最少一帧。**Onion skin** 用半透明紫色显示前一帧的轮廓，第一帧参考循环中的最后一帧；导出不带网格或参考层。
 3. 在 **Exposure** 输入 20–5000 的整数毫秒并按 Enter，或用两侧按钮按 10 ms 调节。**Play loop** 从当前帧开始播放。点击 **Pause** 在眼前的帧继续编辑。
 4. 标题旁的铅笔可以改名。**Save project** 下载 JSON 工程，**Open** 可恢复名称、色表、每格色号、帧序和曝光。更换已有修改的工程时有确认框。浏览器标签页关闭前请保存。
-5. **Export atlas** 下载 ZIP，里面的 `atlas.png` 按从左到右的顺序排帧，`timing.json` 给出源矩形、`start_ms`、`duration_ms` 和循环总时长。绘图、回放、保存与导出使用同一份帧数据。
+5. 在 **Ink palette** 选择色块后按 **Edit ink**。对话框先显示使用该色号的格数和帧数。可输入六位十六进制色码或使用颜色选择器，**Apply to clip** 将新颜色应用到整段动画。无论在哪一帧改色，同一色号的像素都与色表同步。
+6. **Undo / Redo** 可按整笔撤销拖绘，也支持单次键盘落笔、修改曝光、调色、增删帧和改名。Ctrl/Cmd+Z 撤销、Ctrl/Cmd+Shift+Z 重做。连续撤销后开始新编辑会清除旧的重做分支。最近 40 步保存在当前会话中，另开工程会重置历史。
+7. **Export atlas** 下载 ZIP，里面的 `atlas.png` 按从左到右的顺序排帧，`timing.json` 给出源矩形、`start_ms`、`duration_ms` 和循环总时长。绘图、回放、保存与导出使用同一份帧数据。
 
-用 **Open** 打开 [已编辑工程](examples/ember-study.flip.json)，然后播放。第 4 帧从 350 ms 起全透明并持续 373 ms，第 5 帧在 723 ms 进入。另有同一工程的[实际图集导出](examples/ember-study-atlas.zip)和[手机触屏实测图](evidence/v1-mobile.png)。
+用 **Open** 打开 [已编辑工程](examples/ember-study.flip.json)，然后播放。第 4 帧从 350 ms 起全透明并持续 373 ms，第 5 帧在 723 ms 进入。另有同一工程的[实际图集导出](examples/ember-study-atlas.zip)。连续替换三个色号后，六帧的 1,119 个像素变色。图集保留原有索引值与全部七段曝光。[换色后的工程](examples/lunar-moth.flip.json) · [换色后图集](examples/lunar-moth-atlas.zip) · [手机触屏实测](evidence/v3-mobile.png)
 
 ## 需求证据和参照
 
@@ -28,7 +30,9 @@ python -m http.server 8000 --bind 127.0.0.1
 |---|---|---|
 | [Aseprite 的图集文档](https://www.aseprite.org/docs/sprite-sheet/) | 横排、竖排、矩阵和 padding 会改变导入坐标。这里为每个横排矩形写入显式坐标。 | 固定画布与单轨，无标签、多层选择、紧凑打包或图集反向导入。 |
 | [Piskel 的编辑器说明](https://www.piskelapp.com/) | 编辑器提供可调延时的即时动画预览和 PNG/ZIP 输出。此处帧条在笔画中实时更新，回放尊重单帧曝光。 | 无独立的实时播放副窗、GIF 编码器或多层编辑。 |
-| [Godot 的 2D 动画教程](https://docs.godotengine.org/en/stable/tutorials/2d/2d_sprite_animation.html) | SpriteFrames 的图集流程先指定行列再选择帧。固定矩形让每个源区域可由横排坐标重建。 | V1 只提供通用元数据，接入引擎仍需绑定帧时长。 |
+| [Godot 的 2D 动画教程](https://docs.godotengine.org/en/stable/tutorials/2d/2d_sprite_animation.html) | SpriteFrames 的图集流程先指定行列再选择帧。固定矩形让每个源区域可由横排坐标重建。 | 提供通用元数据，接入引擎仍需绑定帧时长。 |
+
+2026-12-02 查阅 Aseprite 的索引色说明。文档将像素描述为指向色表的索引，修改单一表项可以改变所有引用它的像素。V1 需要手改 JSON 才能试配色；当前版本可以在画板内看到换色影响范围，应用后回放或一键撤回。此处采用八个可绘色号，Aseprite 支持最多 256 色。[Aseprite 色彩模式](https://aseprite.org/docs/color-mode/)
 
 ## 数据模型和设计
 
@@ -41,10 +45,12 @@ python -m http.server 8000 --bind 127.0.0.1
 ```sh
 node tests/spike.cjs
 python tests/browser.py
+python tests/review.py
+python tests/workflow.py
 ```
 
-浏览器测试需 Python 3、Playwright、Pillow 以及位于 `/usr/bin/chromium` 的 Chromium。它会在临时目录和临时本机端口工作，可用 `python tests/browser.py --out /tmp/flip-record` 保存截图与实际下载。Python 的 zipfile 和 Pillow 从浏览器下载物逐个核对 8,960 个调色板索引、透明色、所有矩形、7 个时长及总长 1,073 ms。时间测试通过浏览器虚拟时钟推进真实的 requestAnimationFrame 播放循环。[阶段记录](evidence/stages.md) · [V0 实测](evidence/v0.txt) · [V1 实测](evidence/v1.txt)
+浏览器测试需 Python 3、Playwright、Pillow 以及位于 `/usr/bin/chromium` 的 Chromium。它会在临时目录和临时本机端口工作，可用 `python tests/browser.py --out /tmp/flip-record` 保存截图与实际下载。Python 的 zipfile 和 Pillow 从浏览器下载物逐个核对 8,960 个调色板索引、透明色、所有矩形、7 个时长及总长 1,073 ms。时间测试通过浏览器虚拟时钟推进真实的 requestAnimationFrame 播放循环。[阶段记录](evidence/stages.md) · [V0 实测](evidence/v0.txt) · [V1 实测](evidence/v1.txt) · [导入色表及对话框复验](evidence/v2-after.txt) · [改色、撤销与成品解码](evidence/v3.txt)
 
 ## 边界与许可证
 
-工程格式与画布固定，无撤销历史、多图层、音频或 GIF。显式零色号构成透明停顿；它仍占据图集空间。浏览器在后台可暂停显示刷新，恢复后按累计时间跳到应显示的帧。使用现代浏览器。只在 Linux Chromium 进行了真实浏览器和模拟触控验证，未声称通过真机 Safari 测试。代码、UI 图形、飞蛾、导出示例和文档采用 [MIT](LICENSE)。外部文档仅作研究参照。
+工程使用固定尺寸单层画布。支持索引 PNG 图集，音频与 GIF 交付尚未覆盖。显式零色号构成透明停顿；它仍占据图集空间。浏览器在后台可暂停显示刷新，恢复后按累计时间跳到应显示的帧。使用现代浏览器。只在 Linux Chromium 进行了真实浏览器和模拟触控验证，未声称通过真机 Safari 测试。代码、UI 图形、飞蛾、导出示例和文档采用 [MIT](LICENSE)。外部文档仅作研究参照。

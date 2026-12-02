@@ -2,7 +2,7 @@
 
 一张几何版画由九条相邻的光线写成。选择边界或改变发射角，平行线束会聚成新的窄带；拉动时间轴能挑出疏密合适的一刻，留下可回放的矢量印本。初始展出《Vesper fold》，另两张底版是三角形《Kite signal》和切边方形《Night window》。
 
-![操作后的桌面印版](evidence/desktop.png)
+![相同种子和 24 次接触，仅改变五度发射角的两张印版](evidence/desktop-v3.png)
 
 ## 打开与留版
 
@@ -12,6 +12,14 @@
 2. 按 **Replay trace** 逐次落线，再按 **Pause trace** 停住。时间轴可从空版移到任一接触轮次。深度范围为 4–96；直接改角度或边界会保留当前轮次，完整印版则保持画满。
 3. **Pull SVG print** 保存画面和配方。**Save settings** 只存 JSON。两种文件都可从 **Open print** 重新打开，恢复当时的边界、角度、种子、深度、颜色与轮次。导出会停在捕捉的帧。SVG 是独立静态矢量文件，可用普通浏览器打开。
 4. 在手机上选 **Triangle** 和 **Garnet** 可获得[触屏样张](evidence/mobile.png)。键盘可 Tab 到控件，方向键微调滑杆，Home/End 选择范围端点。
+
+## 双联印版与接触检视
+
+**Pair angles** 把当前轮次与设定固定为 A；B 从同一配方出发，发射角提高 5°（越过上限时降低 5°）。两张都取自独立计算的真实反射轨迹。将 **2249 / 32° / 24** 留下作 A，可立即看见 **37°** 的 B 如何从斜束变成密网。继续改 B 的种子、边界、墨色或时间，差异栏会逐项列出变化。**Swap A and B** 交换固定版与工作版，**Single print** 保留当前 B。
+
+**Pull SVG pair** 保存一张 1492 × 556 的双联 SVG，**Save settings** 保存两张版的独立配方。**Open print** 可重开任一文件，也可打开旧版单张印本。试用这张[可重新编辑的 32° / 37° 双联印本](evidence/angle-study.svg)。手机将两张印本纵向排列，便于保留线宽。[操作后的手机画面](evidence/mobile-v3.png)
+
+在密集的叠线上勾选 **Inspect contact**，当前工作版会淡化印线、强调中线最近一段飞行和终点。文字给出轮次与所击边号，并在当前有限历史中检查先前同边接触。位置与出射单位向量的欧氏距离都不超过 1e−8 时才报告近似重访。例如六边形、90°、种子 4294967295，中心射线第 6 次接触与第 4 次相合。该数值诊断只描述已观察的中心射线状态；它没有给出无限时间的周期证明。检视层只在工作台显示，印本始终保留完整墨迹。
 
 ## 数值如何成为图像
 
@@ -37,13 +45,16 @@
 以下三个来源于 2026-12-01 查看。本文记录方法借鉴与剩余距离，页面未复用其作品、代码或图片。
 
 - **Vera Molnár，《Interruptions》(1968–69)**。等长短线的旋转及局部删除令空白也获得轮廓。本作由接触轮次控制留白；单条路径仍受多边形连续性约束，无法选择性擦去内部整块区域。[Digital Art Museum 的作品条目](https://dam.org/museum/artists_ui/artists/molnar-vera/interruptions/)
-- **Casey Reas，《Process 18》与 Process Compendium**。接触事件决定透明四边形，成对呈现的印本让观者读到同一规则的多个结果。本作也让接触驱动窄带，但是色密度固定，当前工作台只展示一张印本。[艺术家的 Process 说明](https://reas.com/process)
-- **Katrin Weigand、David Seyboldt，Polygonal Inverse Magnetic Billiards**。作者展示三角形中的单轨道与正七边形中一百条邻近轨道，也列出相空间和 FTLE 图。本作把相邻束作为双墨材料，仅处理普通镜面反射，并没有动力系统诊断、磁场或可编辑边界。[SFB-TRR 191 项目页](https://sfb-trr191.github.io/project/2023PolygonalInverseMagneticBilliards.html)
+- **Casey Reas，《Process 18》与 Process Compendium**。接触事件决定透明四边形，成对呈现的印本让观者读到同一规则的多个结果。本作也让接触驱动窄带，双联工作台可以控制变量并保存两张配方；其色密度固定，仍缺少原作用持续接触时间累积与消退的透明度。[艺术家的 Process 说明](https://reas.com/process)
+- **Katrin Weigand、David Seyboldt，Polygonal Inverse Magnetic Billiards**。作者展示三角形中的单轨道与正七边形中一百条邻近轨道，也列出相空间和 FTLE 图。本作把相邻束作为双墨材料，并提供中心射线有限历史的近似重访检视；仍限于普通镜面反射，未计算相空间映射、FTLE 或磁场。[SFB-TRR 191 项目页](https://sfb-trr191.github.io/project/2023PolygonalInverseMagneticBilliards.html)
 
 ## 复核与署名
 
-项目设计、实现与 V0/V1 自检由本批次 **P12 Mirror Folio** 所有者完成。独立复核由批次协调者安排。阅读[分阶段记录](stages.md)、[项目清单](project.json)和[测试输出](evidence/v1-browser.json)。
+项目设计、实现与 V0–V3 自检由本批次 **P12 Mirror Folio** 所有者完成。独立复核由批次协调者安排。阅读[分阶段记录](stages.md)、[项目清单](project.json)和[双联浏览器测试输出](evidence/v3-editions.json)。
 
 - `node tests/engine.mjs` 校验边界残差、出入射分量、特例停止、稳定重放与解析方形轨道。
 - `python tests/browser.py` 经临时本机端口运行桌面与触屏工作流，下载 SVG/JSON、导入回放并生成截图。复核环境采用 Python Playwright 与 `/usr/bin/chromium`。
+- `python tests/review.py` 重现并验证 V2 的两条独立评审发现。
+- `node tests/inspection.mjs` 检查近似重访判据。
+- `python tests/editions.py` 检查极值角度与种子、配对、部分轮次、调换、静态 SVG 与 JSON 双重恢复、保留两张印版的错误导入及移动端叠排。
 - 本目录原创代码、界面图形和图像生成规则采用 [MIT 许可证](LICENSE)。引用作品版权归各自权利人。无第三方媒体资产。

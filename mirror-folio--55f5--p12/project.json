@@ -1,13 +1,38 @@
 {
   "name": "Mirror Folio",
   "category": "art",
-  "mechanism": "Seeded point-ray bundles reflect on convex polygon edges and deposit contact-indexed line and ribbon impressions.",
-  "summary": "选择多边形、发射角和种子，逐次积累反射轨迹，暂停并导出可重开的双色几何版画。",
+  "mechanism": "Seeded polygon-edge reflection bundles, held/working diptych and finite same-edge outgoing-state recurrence inspection",
+  "summary": "用同一种子对比两束反射轨迹，检视中心线的单次接触，在指定轮次导出并重开单张或双联 SVG 印本。",
   "slot": "P12",
   "batch_id": "20261201-55f5acddbf",
   "project_id": "20261201-55f5acddbf-P12",
   "entry": "index.html",
   "run": "python -m http.server 8012 --bind 127.0.0.1",
-  "evidence": ["evidence/v0-model.json","evidence/v1-browser.json","evidence/desktop.png","evidence/mobile.png","stages.md"],
-  "facts": {"rays":9,"geometries":3,"ink_fields":3,"max_contacts_per_ray":96,"imports":["SVG metadata","JSON recipe"],"reflection_events_tested":19440}
+  "evidence": [
+    "evidence/v0-model.json",
+    "evidence/v1-browser.json",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "stages.md",
+    "evidence/v2-retest.json",
+    "evidence/v3-editions.json",
+    "evidence/desktop-v3.png",
+    "evidence/mobile-v3.png",
+    "evidence/angle-study.svg"
+  ],
+  "facts": {
+    "rays": 9,
+    "geometries": 3,
+    "ink_fields": 3,
+    "max_contacts_per_ray": 96,
+    "imports": [
+      "SVG metadata",
+      "JSON recipe"
+    ],
+    "reflection_events_tested": 19440,
+    "diptych_ray_count": 18,
+    "diagnostic_tolerance": 1e-08,
+    "held_and_working_frames_independent": true,
+    "max_seed": 4294967295
+  }
 }

@@ -8,6 +8,25 @@
   "project_id": "20261201-55f5acddbf-P11",
   "entry": "index.html",
   "run": "python -m http.server 8000 --bind 127.0.0.1",
-  "evidence": ["evidence/stages.md","evidence/design.md","evidence/v0.txt","evidence/v1.txt","evidence/v1-desktop.png","evidence/v1-mobile.png","examples/ember-study-atlas.zip"],
-  "facts": ["40 × 32 像素，八种墨色加透明，1–32 帧，每帧 20–5000 ms。","离线图集读取器核对 8960 个索引与七段时长，包含 373 ms 空白停顿。","示例六帧为原创飞蛾的展翅、收拢与回展。"]
+  "evidence": [
+    "evidence/stages.md",
+    "evidence/design.md",
+    "evidence/v0.txt",
+    "evidence/v1.txt",
+    "evidence/v1-desktop.png",
+    "evidence/v1-mobile.png",
+    "examples/ember-study-atlas.zip",
+    "evidence/v2-before.txt",
+    "evidence/v2-after.txt",
+    "evidence/v3.txt",
+    "evidence/v3-desktop.png",
+    "evidence/v3-mobile.png",
+    "examples/lunar-moth-atlas.zip"
+  ],
+  "facts": [
+    "40 × 32 像素，八种墨色加透明，1–32 帧，每帧 20–5000 ms。",
+    "离线图集读取器核对 8960 个索引与七段时长，包含 373 ms 空白停顿。",
+    "示例六帧为原创飞蛾的展翅、收拢与回展。",
+    "图形界面修改三个色号令六帧中 1119 个已有像素同步换色，保留原 8960 个索引与 1073 ms 时序；支持 40 步整笔撤销。"
+  ]
 }

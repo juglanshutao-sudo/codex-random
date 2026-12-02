@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 
 from geometry import contact
 from motion import read_design
+from pressure import pressure_check
 
 
 def sample(spec, step):
@@ -64,6 +65,7 @@ def summarize(spec, rows, step):
                 sampling=dict(max_step_deg=step, minimum_intervals_per_segment=8, rows=len(rows),
                               scope="sampled local extrema, both sides of each junction"),
                 max_absolute_pressure_deg=abs(peak["pressure_deg"]), signed_pressure_at_peak=at(peak,"pressure_deg"),
+                segment_pressure_analysis=pressure_check(spec),
                 minimum_offset_factor=at(worst,"offset_factor"),
                 rows_above_pressure_limit=sum(r["pressure_exceeded"] for r in rows),
                 rows_at_local_offset_risk=sum(r["local_offset_risk"] for r in rows),
@@ -108,17 +110,26 @@ def main():
     cli.add_argument("design",type=Path,help="one-cycle JSON motion table")
     cli.add_argument("--out",required=True,type=Path,help="new output directory")
     cli.add_argument("--step",type=float,default=.5,help="maximum angular step in degrees (default 0.5)")
-    cli.add_argument("--fail-on-risk",action="store_true",help="exit 3 after export on pressure exceedance or local offset risk")
+    cli.add_argument("--fail-on-risk",action="store_true",help="exit 3 after export on a refined or sampled pressure exceedance or sampled local offset risk")
     args = cli.parse_args()
     try:
         report = export(read_design(args.design), args.out, args.step)
     except (ValueError, OSError) as exc:
         cli.exit(2, f"camfolio: {exc}\n")
-    print(f"{report['name']} | peak |pressure| {report['max_absolute_pressure_deg']:.5g} deg | "
+    refined = report["segment_pressure_analysis"]
+    print(f"{report['name']} | refined |pressure| {refined['max_absolute_pressure_deg']:.8g} deg "
+          f"at {refined['peak']['angle_deg']:.8g} deg | sampled {report['max_absolute_pressure_deg']:.8g} deg | "
           f"min offset factor {report['minimum_offset_factor']['value']:.5g}")
     print(f"{report['rows_above_pressure_limit']} pressure-limit rows, "
           f"{report['rows_at_local_offset_risk']} local offset-risk rows | {args.out}")
-    return 3 if args.fail_on_risk and (report["rows_above_pressure_limit"] or report["rows_at_local_offset_risk"]) else 0
+    print("Refined pressure limit " + ("exceeded" if refined["pressure_limit_exceeded"] else "met"))
+    bound = refined["pressure_only_base_radius"]
+    if bound["lower_bound_mm"] is None:
+        print(f"Pressure-only base-radius bound: {bound['status']}")
+    else:
+        print(f"Pressure-only base-radius lower bound: {bound['lower_bound_mm']:.8g} mm")
+    flagged = refined["pressure_limit_exceeded"] or report["rows_above_pressure_limit"] or report["rows_at_local_offset_risk"]
+    return 3 if args.fail_on_risk and flagged else 0
 
 
 if __name__ == "__main__":

@@ -1,4 +1,6 @@
 import {defaults,codes,sheet,path,exportSVG,format,bounds} from './sheet.mjs';
+import {packStock} from './stock.mjs';
+import {zipSheets} from './archive.mjs';
 const $=id=>document.getElementById(id);
 const inputs={};
 const key='kerfnest.design.v1';
@@ -6,10 +8,15 @@ const fields=[
   ['width','Width','sizes','mm'],['depth','Depth','sizes','mm'],['height','Height','sizes','mm'],
   ['thickness','Thickness','material','mm'],['kerf','Cutting kerf','material','mm'],['fingers','Segments per edge','material','']
 ];
+let pages=[],pageIndex=0;
 let initial={...defaults},plan,settings,selected='Lid',view='cut',storageOK=true;
 try {
   const saved=JSON.parse(localStorage.getItem(key)||'null');
-  if(saved){sheet(saved);initial=saved;}
+  if(saved){
+    const restored=sheet(saved);
+    if(saved.stock?.enabled) packStock(restored,saved.stock.width,saved.stock.height,saved.stock.rotate);
+    initial=saved;
+  }
 } catch { /* A stale or damaged draft opens at the defaults. */ }
 for(const [name,title,container,unit] of fields){
   const row=document.createElement('div');
@@ -21,9 +28,25 @@ for(const [name,title,container,unit] of fields){
   inputs[name].value=initial[name];
   inputs[name].addEventListener('input',update);
 }
+function resetStock(stock={}) {
+  $('fit').checked=stock.enabled===true;
+  $('stock-width').value=stock.width??300;
+  $('stock-height').value=stock.height??200;
+  $('rotate').checked=stock.rotate!==false;
+}
+resetStock(initial.stock);
+for(const name of ['fit','stock-width','stock-height','rotate'])$(name).addEventListener('input',update);
+$('page').onchange=()=>{
+  pageIndex=Number($('page').value);
+  const first=pages[pageIndex].panels[0].name;
+  select(first);
+  if(view!=='cut')switchView('cut');
+};
 for(const [name,code] of Object.entries(codes)) $('panel').add(new Option(code+' · '+name,name));
 function select(name){
-  selected=name;$('panel').value=name;draw();
+  selected=name;$('panel').value=name;
+  if(pages.length){pageIndex=pages.findIndex(page=>page.panels.some(p=>p.name===name));$('page').value=pageIndex;}
+  draw();
 }
 function switchView(next){
   view=next;
@@ -36,20 +59,25 @@ $('canvas').addEventListener('click',event=>{
   const group=event.target.closest('[data-panel]');
   if(group && plan) select(group.dataset.panel);
 });
-$('reset').onclick=()=>{for(const [key,v] of Object.entries(defaults))inputs[key].value=v;update();$('feedback').textContent='Default box settings restored.';};
+$('reset').onclick=()=>{for(const [key,v] of Object.entries(defaults))inputs[key].value=v;resetStock();update();$('feedback').textContent='Default box settings restored.';};
 $('download').onclick=()=>{
   if(!plan)return;
-  const url=URL.createObjectURL(new Blob([exportSVG(plan)],{type:'image/svg+xml'}));
-  const link=document.createElement('a');link.href=url;link.download='kerfnest-'+[settings.width,settings.depth,settings.height].map(format).join('x')+'mm.svg';
+  const stem='kerfnest-'+[settings.width,settings.depth,settings.height].map(format).join('x')+'mm';
+  const files=pages.map((page,i)=>({name:stem+'-sheet-'+(i+1)+'-of-'+pages.length+'.svg',content:exportSVG(page)}));
+  const multi=files.length>1;
+  const blob=multi?zipSheets(files):new Blob([files[0].content],{type:'image/svg+xml'});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');link.href=url;link.download=stem+(multi?'-sheets.zip':'.svg');
   link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-  $('feedback').textContent='Exported six closed contours at millimetre scale.';
+  $('feedback').textContent=multi?'Exported '+files.length+' stock-sized SVGs in one ZIP.':'Exported six closed contours at millimetre scale.';
 };
 function drawCut(){
-  const {width:w,height:h}=plan;
+  const {width:w,height:h,panels}=pages[pageIndex];
   const padding=Math.max(w,h)*.034;
   $('canvas').setAttribute('viewBox',[-padding,-padding,w+2*padding,h+2*padding].join(' '));
   $('view-title').textContent='PLAN VIEW';$('sheet-size').textContent=format(w)+' × '+format(h)+' mm';
-  return plan.panels.map(p=>{
+  const frame=settings.stock.enabled?'<rect x="0" y="0" width="'+w+'" height="'+h+'" fill="none" stroke="#c9d5c0" stroke-dasharray="4 3" stroke-width="1" vector-effect="non-scaling-stroke"/>':'';
+  return frame+panels.map(p=>{
     const active=p.name===selected;
     const cx=p.dx+(p.bounds.left+p.bounds.right)/2, cy=p.dy+(p.bounds.top+p.bounds.bottom)/2;
     const fontSize=Math.min(w*(window.matchMedia('(max-width:660px)').matches?.038:.024),p.length*.19,p.extent*.22);
@@ -88,7 +116,7 @@ function drawAssembly(){
 }
 function draw(){
   if(!plan) return;
-  const p=plan.panels.find(f=>f.name===selected);
+  const p=pages[pageIndex].panels.find(f=>f.name===selected);
   $('canvas').innerHTML='<title id="canvas-title">'+(view==='cut'?'Six nested cut profiles':'Exploded six-panel box')+', '+selected+' selected</title>'+(view==='cut'?drawCut():drawAssembly());
   $('extent').textContent=format(p.length)+' × '+format(p.extent)+' mm';
   $('segments').textContent=settings.fingers+' / edge';
@@ -96,18 +124,37 @@ function draw(){
 }
 function update(){
   settings=Object.fromEntries(Object.entries(inputs).map(([id,input])=>[id,input.valueAsNumber]));
+  settings.stock={enabled:$('fit').checked,width:$('stock-width').valueAsNumber,height:$('stock-height').valueAsNumber,rotate:$('rotate').checked};
+  $('stock-controls').hidden=!settings.stock.enabled;
   $('feedback').textContent='';
+  let checkingStock=false;
+  $('stock-error').hidden=true;
   try{
-    plan=sheet(settings);$('error').hidden=true;$('download').disabled=false;$('panel').disabled=false;
+    plan=sheet(settings);
+    const stock=settings.stock;
+    checkingStock=stock.enabled;
+    pages=stock.enabled?packStock(plan,stock.width,stock.height,stock.rotate):[plan];
+    checkingStock=false;
+    pageIndex=pages.findIndex(page=>page.panels.some(p=>p.name===selected));
+    $('page').replaceChildren(...pages.map((page,i)=>new Option((i+1)+' / '+pages.length,i)));
+    $('page').value=pageIndex;
+    $('page').disabled=pages.length===1;
+    $('stock-status').textContent=stock.enabled?(pages.length+' sheet'+(pages.length===1?'':'s')+' · all 6 panels fit'):'Auto-sized sheet';
+    $('download-label').textContent=pages.length>1?'Export '+pages.length+' sheets (.zip)':'Export cut SVG';
+    $('error').hidden=true;$('download').disabled=false;$('panel').disabled=false;
     try{localStorage.setItem(key,JSON.stringify(settings));storageOK=true;}catch{storageOK=false;}
     $('storage').textContent=storageOK?'Saved on this device':'Session only';
     draw();
   }catch(error){
-    plan=null;$('download').disabled=true;$('panel').disabled=true;
-    $('error').textContent=error.message;$('error').hidden=false;
+    plan=null;pages=[];$('page').replaceChildren();$('page').disabled=true;
+    $('stock-status').textContent=settings.stock.enabled?'Layout unavailable':'Auto-sized sheet';
+    $('download-label').textContent='Export cut SVG';
+    $('download').disabled=true;$('panel').disabled=true;
+    const target=checkingStock?$('stock-error'):$('error');
+    $('error').hidden=true;target.textContent=error.message;target.hidden=false;
     $('storage').textContent='Unapplied changes';$('view-title').textContent='DRAWING PAUSED';$('sheet-size').textContent='';
     $('canvas').setAttribute('viewBox','0 0 300 120');
-    $('canvas').innerHTML='<title id="canvas-title">Invalid box settings</title><text x="150" y="63" text-anchor="middle" font-size="9" fill="#f3eada">Adjust the values in Box settings.</text>';
+    $('canvas').innerHTML='<title id="canvas-title">Invalid box settings</title><text x="150" y="63" text-anchor="middle" font-size="9" fill="#f3eada">Adjust '+(checkingStock?'the stock size or rotation.':'the values in Box settings.')+'</text>';
     for(const id of ['segments','extent','outside'])$(id).textContent='—';
   }
 }

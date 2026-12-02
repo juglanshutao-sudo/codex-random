@@ -29,6 +29,8 @@ def run():
         blocked = page.locator('#export').is_disabled() and page.locator('#save').is_disabled() and not downloads
         page.get_by_role('button',name='Triangle',exact=True).click()
         kept_invalid = page.get_by_label('Edition seed').input_value() == '4294967296' and page.locator('#save').is_disabled()
+        page.get_by_label('Edition seed').fill('12345678910')
+        long_draft_rejected = page.get_by_label('Edition seed').input_value()=='12345678910' and page.locator('#save').is_disabled()
         page.get_by_label('Edition seed').fill('7')
         page.get_by_label('Edition seed').press('Enter')
         before = page.locator('#plate').inner_html()
@@ -54,10 +56,10 @@ def run():
         file = pathlib.Path(tmp)/'corrected.json'
         output.value.save_as(file)
         corrected = json.loads(file.read_text())
-        report = {'stale_downloads_blocked':blocked,'invalid_draft_survived_geometry_edit':kept_invalid,
+        report = {'stale_downloads_blocked':blocked,'invalid_draft_survived_geometry_edit':kept_invalid,'long_input_rejected_without_truncation':long_draft_rejected,
                   'rejected_import_count':len(rejected),'input_cases':len(cases),'corrected_seed':corrected['settings']['seed']}
         print(json.dumps(report),flush=True)
-        assert blocked and kept_invalid and len(cases)==len(rejected) and corrected['settings']['seed']==7
+        assert blocked and kept_invalid and long_draft_rejected and len(cases)==len(rejected) and corrected['settings']['seed']==7
         (ROOT/'evidence/v2-retest.json').write_text(json.dumps(report,indent=2)+'\n')
         browser.close()
         server.shutdown()

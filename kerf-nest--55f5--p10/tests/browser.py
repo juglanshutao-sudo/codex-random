@@ -5,6 +5,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
+from zipfile import ZipFile
 import json
 import sys
 from playwright.sync_api import sync_playwright
@@ -72,8 +73,61 @@ with served() as url, sync_playwright() as pw, TemporaryDirectory() as temp:
     assert all(str(survey[k]).endswith('mm') and abs(float(survey[k][:-2])-survey['view'][i])<0.0001 for i,k in enumerate(['width','height']))
     assert len(survey['paths'])==6 and all(p['closed'] and p['length']>0 for p in survey['paths'])
     assert len(set(p['id'] for p in survey['paths']))==6
+    for field,value in {'width':'7.0007','depth':'69','height':'47','thickness':'4','kerf':'1','fingers':'7'}.items():
+        desk.locator('#'+field).fill(value)
+    with desk.expect_download() as dl: desk.locator('#download').click()
+    precise=Path(temp)/dl.value.suggested_filename
+    dl.value.save_as(precise)
+    with served(temp) as exported:
+        artifact.goto(exported+'/'+precise.name)
+    edge_report=artifact.evaluate('''() => Array.from(document.querySelectorAll('path'),p=>{
+        const points=p.getAttribute('d').match(/[ML][^MLZ]+/g).map(s=>s.slice(1).trim().split(' ').map(n=>Math.fround(Number(n))));
+        const lengths=points.map(([x,y],i)=>{const [a,b]=points[(i+1)%points.length];return Math.hypot(x-a,y-b)});
+        return {id:p.id,vertices:points.length,shortest:Math.min(...lengths)};
+    })''')
+    assert len(edge_report)==6 and min(p['shortest'] for p in edge_report)>0
+    assert sum(p['vertices'] for p in edge_report)==312
     desk.locator('#reset').click()
     assert desk.locator('#width').input_value()=='120'
+    desk.locator('#cutview').click()
+    desk.locator('#fit').check()
+    desk.locator('#stock-width').fill('105')
+    desk.locator('#stock-height').fill('165')
+    assert desk.locator('#stock-status').inner_text()=='5 sheets · all 6 panels fit'
+    desk.locator('#rotate').uncheck()
+    assert desk.locator('#download').is_disabled() and 'Lid needs' in desk.locator('#stock-error').inner_text()
+    desk.locator('#rotate').check()
+    desk.reload()
+    assert desk.locator('#fit').is_checked() and desk.locator('#stock-width').input_value()=='105'
+    desk.locator('#panel').select_option('Right')
+    assert desk.locator('#page').input_value()=='4'
+    desk.locator('#assemblyview').click()
+    desk.locator('#page').select_option('1')
+    assert desk.locator('#cutview').get_attribute('aria-pressed')=='true'
+    assert desk.locator('#panel').input_value()=='Base'
+    with desk.expect_download() as dl: desk.locator('#download').click()
+    multi=Path(temp)/dl.value.suggested_filename
+    dl.value.save_as(multi)
+    files=[]
+    with ZipFile(multi) as archive, served(temp) as exported:
+        assert archive.testzip() is None and len(archive.namelist())==5
+        for name in archive.namelist():
+            assert Path(name).name==name and name.endswith('.svg')
+            (Path(temp)/name).write_bytes(archive.read(name))
+            artifact.goto(exported+'/'+name)
+            item=artifact.evaluate('''() => ({width:document.documentElement.getAttribute("width"),height:document.documentElement.getAttribute("height"),paths:Array.from(document.querySelectorAll("path"),p=>({id:p.id,closed:p.getAttribute("d").endsWith("Z"),x:p.getBBox().x,y:p.getBBox().y,w:p.getBBox().width,h:p.getBBox().height}))})''')
+            assert item['width']=='105mm' and item['height']=='165mm'
+            for part in item['paths']:
+                assert part['closed'] and part['x']>=4.999 and part['y']>=4.999
+                assert part['x']+part['w']<=100.001 and part['y']+part['h']<=160.001
+            files.append({'file':name,**item})
+    assert sorted(p['id'] for f in files for p in f['paths'])==['back','base','front','left','lid','right']
+    desk.locator('#stock-width').fill('300')
+    desk.locator('#stock-height').fill('200')
+    desk.locator('#page').select_option('0')
+    desk.locator('#panel').select_option('Front')
+    desk.evaluate('window.scrollTo(0,0)')
+    desk.screenshot(path=OUT/'stock.png',full_page=True)
     mobile=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1)
     mobile.goto(url)
     mobile.locator('#depth').fill('72')
@@ -85,6 +139,12 @@ with served() as url, sync_playwright() as pw, TemporaryDirectory() as temp:
     mobile.screenshot(path=OUT/'mobile.png',full_page=True)
     mobile.locator('#assemblyview').tap()
     assert mobile.locator('#assemblyview').get_attribute('aria-pressed')=='true'
+    mobile.locator('#fit').check()
+    mobile.locator('#page').select_option('1')
+    assert mobile.locator('#stock-status').inner_text()=='2 sheets · all 6 panels fit'
+    assert mobile.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    mobile.evaluate('window.scrollTo(0,0)')
+    mobile.screenshot(path=OUT/'mobile-stock.png',full_page=True)
     assert not errors, errors
     browser.close()
-    print(json.dumps({'desktop':'1400x900','mobile':'390x844','errors':errors,'restored':True,'reopened':survey},indent=2))
+    print(json.dumps({'desktop':'1400x900','mobile':'390x844','errors':errors,'restored':True,'reopened':survey,'precision_fixture':edge_report,'zip_crc_verified':True,'reopened_stock_sheets':files},indent=2))

@@ -21,11 +21,11 @@
 <div class="board-wrap"><div class="ruler horizontal" aria-hidden="true"></div><div class="ruler vertical" aria-hidden="true"></div>
 <div id="paper"><canvas id="board" width="40" height="32" tabindex="0" aria-label="Pixel drawing board. Arrow keys move, Enter draws, Delete erases." aria-describedby="board-help"></canvas><span id="grid-overlay"></span><span id="cursor" hidden></span></div></div>
 <div class="stage-tag" id="stage-frame"></div></div>
-<div class="board-foot"><span><i class="state-dot"></i><span id="state">Edit mode</span></span><span id="board-help">Drag to draw <b>·</b> Arrows + Enter on keyboard</span><span id="xy" aria-live="off">X — / Y —</span></div>
+<div class="board-foot"><span><i class="state-dot"></i><span id="state">Edit mode</span></span><span id="cell-speech" class="sr-only" role="status"></span><span id="board-help">Drag to draw <b>·</b> Arrows + Enter on keyboard</span><div class="history"><button id="undo" aria-label="Undo" title="Undo (Ctrl/Cmd+Z)"><i data-icon="undo"></i>Undo</button><button id="redo" aria-label="Redo" title="Redo (Ctrl/Cmd+Shift+Z)"><i data-icon="redo"></i>Redo</button></div><span id="xy" aria-live="off">X — / Y —</span></div>
 </div>
 <aside aria-label="Drawing tools">
 <div class="tools-section"><div class="eyebrow">DRAWING TOOLS</div><div class="tool-pair"><button id="pencil" aria-pressed="true"><i data-icon="pen"></i>Pencil</button><button id="eraser" aria-pressed="false"><i data-icon="eraser"></i>Eraser</button></div></div>
-<div class="tools-section"><div class="section-label"><h2>Ink palette</h2><small>08 INKS</small></div><div id="palette" aria-label="Palette"></div><div class="color-read"><span id="ink-name"></span><code id="hex"></code></div></div>
+<div class="tools-section"><div class="section-label"><h2>Ink palette</h2><button id="edit-ink" title="Edit the selected palette color"><i data-icon="pen"></i>Edit ink</button></div><div id="palette" aria-label="Palette"></div><div class="color-read"><span id="ink-name"></span><code id="hex"></code></div></div>
 <div class="tools-section exposure"><div class="section-label"><h2>Exposure</h2><i data-icon="timer"></i></div><label for="hold">Current frame duration</label><div class="stepper"><button id="less" aria-label="Decrease duration by 10 milliseconds">−</button><div><input id="hold" type="number" min="20" max="5000" step="1" inputmode="numeric"><span>ms</span></div><button id="more" aria-label="Increase duration by 10 milliseconds">+</button></div></div>
 </aside></section>
 <section class="timeline" aria-label="Animation timeline">
@@ -35,4 +35,9 @@
 <footer><span role="status" id="status">Sample loaded</span><div><button id="new">New blank clip</button><span> / </span><button id="sample">Load sample</button></div></footer>
 </main>
 <dialog id="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-message"><form method="dialog"><h2 id="dialog-title"></h2><p id="dialog-message"></p><input id="dialog-input" maxlength="70" aria-label="Project name"><div><button value="cancel" formnovalidate>Cancel</button><button id="dialog-ok" value="ok" class="dark">Apply</button></div></form></dialog>
+<dialog id="ink-dialog" aria-labelledby="ink-title" aria-describedby="ink-impact"><form method="dialog">
+<h2 id="ink-title">Edit ink</h2><p id="ink-impact"></p>
+<label for="ink-hex">Hex color</label><div class="ink-fields"><input id="ink-picker" type="color" aria-label="Choose ink color"><input id="ink-hex" type="text" pattern="#[0-9A-Fa-f]{6}" maxlength="7" required autocomplete="off" spellcheck="false" title="Use a six-digit hex color, for example #117788"></div>
+<div><button value="cancel" formnovalidate>Cancel</button><button value="apply" id="apply-ink" class="dark">Apply to clip</button></div>
+</form></dialog>
 </body></html>

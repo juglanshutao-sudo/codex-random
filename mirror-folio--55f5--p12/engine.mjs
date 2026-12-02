@@ -66,3 +66,25 @@ export function cast(settings) {
     return trace(poly,start,[Math.cos(angle),Math.sin(angle)],settings.depth);
   });
 }
+
+/** Compare the displayed center-ray contact with earlier outgoing states. */
+export function inspectContact(ray, steps) {
+  const count=Math.min(steps,ray.events.length);
+  if(!count) return {kind:'empty'};
+  const last=ray.events[count-1];
+  const previous=count>1?ray.events[count-2].point:ray.start;
+  const result={kind:last.kind,index:count,start:previous,point:last.point,edge:last.edge};
+  if(last.kind!=='reflection') return result;
+  const tolerance=1e-8;
+  for(let i=count-2; i>=0; i--){
+    const earlier=ray.events[i];
+    if(earlier.edge!==last.edge || earlier.kind!=='reflection') continue;
+    const positionError=Math.hypot(...sub(last.point,earlier.point));
+    const headingError=Math.hypot(...sub(last.direction,earlier.direction));
+    if(positionError<=tolerance && headingError<=tolerance){
+      result.returnTo={index:i+1,span:count-i-1,positionError,headingError};
+      break;
+    }
+  }
+  return result;
+}
