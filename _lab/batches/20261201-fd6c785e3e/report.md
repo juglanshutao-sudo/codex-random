@@ -12,8 +12,8 @@
 | P04 | [disparity-horizon](../../../disparity-horizon--fd6--p04/README.md) · 对正视差置信集作倒数反演，同 delta 近似在量化及高斯扰动下对照 | F | 完整流程已冻结，审查中 | [a8e2655a](https://github.com/juglanshutao-sudo/codex-random/commit/a8e2655a8bd484c382f37da04db739c529f6b275) |
 | P05 | [blorb-atlas](../../../blorb-atlas--fd6--p05/README.md) · 把 Blorb RIdx 的用途和编号解析到 IFF 物理块边界并交叉核对封面 | C | 完整流程已冻结，审查中 | [f952d5c5](https://github.com/juglanshutao-sudo/codex-random/commit/f952d5c5e4426ce93c1877b512c4465b4f2a59a4) |
 | P06 | [bead-partition](../../../bead-partition--fd6--p06/README.md) · GROMACS NDX 组集合运算与指定原子全集的覆盖及互斥见证 | C | 完整流程已冻结，审查中 | [8f2089f2](https://github.com/juglanshutao-sudo/codex-random/commit/8f2089f297e7c237d99539b11853d964dc349bdd) |
-| P07 | [anchor-retime](../../../anchor-retime--fd6--p07/DESIGN.md) · 分段单调有理时间映射同步转换 cue 边界及行内卡拉 OK 时标 | D | 已登记 | — |
-| P08 | [shelf-return](../../../shelf-return--fd6--p08/DESIGN.md) · 解析国会图书馆索书号分类、Cutter 小数与日期，用最长非递减子序列生成保留及搬移见证 | C | 已登记 | — |
+| P07 | [anchor-retime](../../../anchor-retime--fd6--p07/README.md) · 分段单调有理时间映射同步转换 cue 边界及行内卡拉 OK 时标 | D | 完整流程已冻结，审查中 | [91d717c6](https://github.com/juglanshutao-sudo/codex-random/commit/91d717c620da68b08ea21956ece2f411a3f29f2f) |
+| P08 | [shelf-return](../../../shelf-return--fd6--p08/README.md) · 解析国会图书馆索书号分类、Cutter 小数与日期，用最长非递减子序列生成保留及搬移见证 | C | 完整流程已冻结，审查中 | [9b64de25](https://github.com/juglanshutao-sudo/codex-random/commit/9b64de2544f4c7398789a20d043edaad870bbb3b) |
 | P09 | [four-corners](../../../four-corners--fd6--p09/DESIGN.md) · 按可动唱名映射四种音头，交错进入的声部从同一谱面编译为分谱、排练音轨和合唱 | A | 已登记 | — |
 | P10 | [facet-ledger](../../../facet-ledger--fd6--p10/DESIGN.md) · 对初始毛坯逐刀按有向半空间截切，追踪面来源与交点 | D | 已登记 | — |
 | P11 | [thunk-ledger](../../../thunk-ledger--fd6--p11/DESIGN.md) · 带共享堆与更新的延迟求值，追踪强制、回用与黑洞 | G | 已登记 | — |
