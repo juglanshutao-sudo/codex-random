@@ -98,7 +98,7 @@ class Model:
     def vector(self, doc):
         return normal({k:w*self.idf[k] for k,w in doc.items() if k in self.idf})
 
-    def predict(self, path):
+    def predict(self, path, similarity_floor=0.30, margin_floor=0.12):
         doc = features(path, self.masked)
         v = self.vector(doc)
         scores = sorted(((sum(w*c.get(k,0) for k,w in v.items()), label)
@@ -109,9 +109,9 @@ class Model:
         reason = "accepted"
         if not any(k.startswith("stem=") for k in v):
             reason = "no known filename word"
-        elif score < 0.30:
+        elif score < similarity_floor:
             reason = "low similarity"
-        elif score-second < 0.12:
+        elif score-second < margin_floor:
             reason = "close competing categories"
         return {"suggestion":winner if reason=="accepted" else None,"reason":reason,
                 "top":winner,"runner_up":rival,"similarity":round(score,6),
@@ -150,30 +150,68 @@ def approved(data, plan):
     return rows(updates) if updates else []
 
 
-def evaluate(data):
-    reports=[]
+def held_out_groups(data):
     for group in sorted({r["group"] for r in data}):
-        train=[r for r in data if r["group"]!=group]
-        test=[r for r in data if r["group"]==group]
-        model=Model(train)
-        counts=Counter(r["label"] for r in train)
-        baseline=min(counts,key=lambda k:(-counts[k],k))
-        for row in test:
-            pred=model.predict(row["path"])
-            reports.append({**row,"majority":baseline,**pred})
-    accepted=[r for r in reports if r["suggestion"] is not None]
-    return {"method":"leave-one-group-out","n":len(data),"accepted":len(accepted),
-            "correct_accepted":sum(r["suggestion"]==r["label"] for r in accepted),
-            "majority_correct":sum(r["majority"]==r["label"] for r in reports),"rows":reports}
+        train = [r for r in data if r["group"] != group]
+        test = [r for r in data if r["group"] == group]
+        counts = Counter(r["label"] for r in train)
+        majority = min(counts, key=lambda k: (-counts[k], k)) if counts else None
+        model = Model(train) if len(counts) >= 2 else None
+        fold = {"group": group, "train_rows": len(train), "test_rows": len(test),
+                "train_labels": sorted(counts), "trainable": model is not None,
+                "unseen_labels": sorted({r["label"] for r in test} - counts.keys())}
+        yield fold, test, model, majority
+
+
+def evaluate(data, scenario="original", similarity_floor=0.30, margin_floor=0.12):
+    reports, folds = [], []
+    for fold, test, model, majority in held_out_groups(data):
+        folds.append(fold)
+        for i, row in enumerate(test):
+            path = row["path"]
+            stem, ext = os.path.splitext(path.rsplit("/", 1)[-1])
+            if scenario == "numbered scan":
+                path = f"scanner/{i:04d}{ext}"
+            elif scenario == "invoice prefix":
+                path = f"forwarded/invoice-{stem}{ext}"
+            if model is None:
+                pred = {"suggestion": None, "reason": "untrainable fold"}
+            else:
+                pred = model.predict(path, similarity_floor, margin_floor)
+            reports.append({**row, "evaluated_path": path, "majority": majority, **pred})
+    accepted = [r for r in reports if r["suggestion"] is not None]
+    return {"method": "leave-one-group-out", "n": len(data), "accepted": len(accepted),
+            "correct_accepted": sum(r["suggestion"] == r["label"] for r in accepted),
+            "majority_correct_on_accepted": sum(r["majority"] == r["label"] for r in accepted),
+            "majority_correct": sum(r["majority"] == r["label"] for r in reports),
+            "untrainable_rows": sum(f["test_rows"] for f in folds if not f["trainable"]),
+            "folds": folds, "rows": reports}
+
+
+def stress(data):
+    settings = [(0.15, 0.05), (0.30, 0.12), (0.50, 0.25)]
+    result = []
+    for scenario in ["original", "numbered scan", "invoice prefix"]:
+        for similarity, margin in settings:
+            report = evaluate(data, scenario, similarity, margin)
+            failures = [r for r in report["rows"] if r["label"] != r["suggestion"]]
+            wrong = sorted(failures, key=lambda r: r["suggestion"] is None)
+            result.append({"scenario": scenario, "similarity_floor": similarity,
+                           "margin_floor": margin,
+                           **{k: report[k] for k in ("n", "untrainable_rows", "accepted",
+                              "correct_accepted", "majority_correct_on_accepted")},
+                           "first_failure": wrong[0] if wrong else None})
+    return {"method": "held-out path transforms with unchanged training paths",
+            "default_thresholds": [0.30, 0.12], "cells": result}
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     modes=parser.add_subparsers(dest="mode",required=True)
-    for name in ("plan","evaluate","feedback","export"):
+    for name in ("plan","evaluate","stress","feedback","export"):
         cmd=modes.add_parser(name)
         cmd.add_argument("training",type=Path)
-        if name!="evaluate":cmd.add_argument("input",type=Path)
+        if name not in ("evaluate","stress"):cmd.add_argument("input",type=Path)
         cmd.add_argument("output",type=Path)
     args=parser.parse_args()
     sources=[args.training]+([args.input] if hasattr(args,"input") else [])
@@ -182,6 +220,7 @@ def main():
             raise ValueError("output must differ from inputs")
         data=rows(read(args.training))
         if args.mode=="evaluate": result=evaluate(data)
+        elif args.mode=="stress": result=stress(data)
         elif args.mode=="plan": result=make_plan(data,read(args.input))
         else:
             updates=approved(data,read(args.input))
