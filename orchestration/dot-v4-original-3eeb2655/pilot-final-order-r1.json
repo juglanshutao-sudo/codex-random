@@ -1,0 +1,20 @@
+{
+  "task_id": "3eeb-P15-final",
+  "revision": 1,
+  "batch": "20261202-3eeb2655",
+  "mode": "final_review",
+  "baseline": "34e191a78346e5887dc925f0101a44e7fda5ed12",
+  "projects": [
+    {
+      "slot": "P15",
+      "path": "projects/ledger-ctc--3eeb--p15",
+      "tree": "94988a9f1a1f1e86c482c0aa20b03e9fcf819e79"
+    }
+  ],
+  "acceptance": "干净导出 34e191a78，独立复跑 11 项权限与失败对照、以前独立的失败恢复检查、原单测，检查与作者无重叠的普通本地文件语义。",
+  "allowed_writes": "只读实现，仅写复验证据。",
+  "dependency": "3eeb-P15-repair r1",
+  "dispatch": "prepared",
+  "target": "/root/v4_pilot_audit",
+  "baseline_before": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2"
+}
