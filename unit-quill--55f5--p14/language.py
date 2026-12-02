@@ -26,7 +26,7 @@ for alias, source in {"g": "kg", "km": "m", "cm": "m", "mm": "m", "um": "m",
 IDENT = r"[A-Za-z_][A-Za-z_0-9]*"
 NUMBER = r"(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?"
 TOKEN = re.compile(rf"\s+|{IDENT}|{NUMBER}|\*\*|[+*/^=():?,-]")
-FUNCTIONS = {"sqrt", "abs", "sin", "cos", "exp", "log"}
+FUNCTIONS = {"sqrt", "abs", "sin", "cos", "exp", "log", "deriv", "integral"}
 DECL = re.compile(rf"\s*var\s+({IDENT})\s*(?::\s*(.*))?$")
 
 
@@ -161,6 +161,11 @@ class Parser:
                 self.fail(f"unknown function {word!r}", column)
             self.take()
             arg = self.expression()
+            if word in {"deriv", "integral"}:
+                self.expect(",")
+                coordinate = self.expression()
+                self.expect(")")
+                return scaled_add(arg, coordinate, -1 if word == "deriv" else 1)
             self.expect(")")
             if word == "sqrt":
                 return scale(arg, Fraction(1, 2))

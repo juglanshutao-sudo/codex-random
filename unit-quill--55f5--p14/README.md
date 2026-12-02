@@ -57,7 +57,7 @@ printf 'var length: m\nvar period: s\nvar g\nperiod = 6.28 * sqrt(length/g)\n' |
 ## 公开工作流与比较依据
 
 - 2009 年，Chizeck、Butterworth 与 Bassingthwaighte 记录了生理模型归档与复现时手动平衡方程的成本、遗漏系数单位导致的歧义，以及 JSim 依据上下文推断单位的做法。该系统还可插入数值换算，遇到未锚定变量时可选择一个量设为无量纲。UnitQuill 保留自由维度供建模者查原文，当前仅输出量纲。见原文的 *Unit Balancing*、Table 5 及对推断顺序的说明。[Error Detection and Unit Conversion](https://pmc.ncbi.nlm.nih.gov/articles/PMC3420958/)
-- SciML ModelingToolkit v11.12 的验证教程演示了对一组微分方程附单位后逐方程定位冲突，并说明部分构造器重排方程会影响编号。UnitQuill 在解析时保留源码列号、原文与约束编号。该教程还支持微分算子及扩展函数规则，这两类建模操作超出本版 DSL。[Model Validation and Units](https://docs.sciml.ai/ModelingToolkit/v11.12/basics/Validation/)
+- SciML ModelingToolkit v11.12 的验证教程演示了对一组微分方程附单位后逐方程定位冲突，并说明部分构造器重排方程会影响编号。UnitQuill 在解析时保留源码列号、原文与约束编号。本版支持微分与积分的量纲推导；该教程更广的方程求解及扩展函数机制留在模型求解环境。[Model Validation and Units](https://docs.sciml.ai/ModelingToolkit/v11.12/basics/Validation/)
 - Andrew Kennedy 的 CEFP’09 讲义用 F# 程序展示单位多态和静态推断。UnitQuill 在单一代数方程组上显式给出自由维度和约束证书。F# 的函数、类型构造和多态函数复用属于更广的编译器能力。[Types for Units-of-Measure: Theory and Practice](https://typesatwork.imm.dtu.dk/material/TaW_Paper_TypesAtWork_Kennedy.pdf)
 
 以上资料于 2026-12-02 核对。项目推断的使用场景是模型作者复录公式、尚未补全标注时的量纲审阅。可复测的改进是 RC 示例在 7 个变量中仅标注 3 个便能恢复其余 4 个，并能核查每条约束的源码位置。本项目未做用户耗时研究。
@@ -76,3 +76,9 @@ V0 用行列式、克拉默法则和直接代入分别核查 729 个两元整系
 单位换算系数、仿射温标、数值正确性、符号指数、微分方程求解与用户自定义函数均在本版范围之外。米与厘米在此具有相同指数，焦耳与牛顿米亦如此。通过检查只说明各式量纲相容。`x=0` 会要求 x 无量纲；带单位的零边界可使用具名、已标注的变量表达。
 
 项目负责人 `/root/p14`。源代码、测试、示例与文字均为此项目原创，按 MIT 许可提供，详见 [LICENSE](LICENSE)。数学定律仅作为解析测试；第三方作品只提供参考链接，未打包其代码、数据或图像。
+
+## 校对变化率与累积量
+
+`deriv(expr, coordinate)` 从因变量的维度扣除自变量维度；`integral(expr, coordinate)` 加上积分变量维度。两者都支持嵌套和复合表达式。在本项目目录运行 `python3 unitquill.py examples/suspension.uq --constraints`，可由质量、位移、时间和力的四项已知标注推回加速度、弹簧刚度、黏性阻尼与冲量。故意把导数等同于位移会得到带源码行号的矛盾证书。这里检查量纲，不要求函数可微，也不计算积分常数或数值解。
+
+[悬挂模型结果](evidence/v3-suspension.json)

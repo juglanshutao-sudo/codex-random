@@ -30,6 +30,23 @@ def check_witness(test, report):
 
 
 class InferenceTests(unittest.TestCase):
+    def test_derivative_and_integral_constraints(self):
+        solved = example("suspension")["solution"]
+        self.assertEqual(solved["drag"]["si"], {"kg": "1", "s": "-1"})
+        self.assertEqual(solved["spring"]["si"], {"kg": "1", "s": "-2"})
+        self.assertEqual(solved["impulse"]["si"], {"kg": "1", "m":"1", "s": "-1"})
+        bad = infer("var t: s\nvar x: m\nvar q: m\nq = deriv(x,t)")
+        check_witness(self, bad)
+        with self.assertRaises(ModelError):
+            infer("var x\nx = integral(x)")
+
+    def test_tabbed_caret(self):
+        result = subprocess.run([sys.executable, "-B", str(ROOT / "unitquill.py"), "-"],
+                                input="var x: m\n\tx = y\n", text=True, capture_output=True)
+        self.assertEqual(result.returncode, 2)
+        source, mark = result.stderr.splitlines()[-2:]
+        self.assertEqual(source.index("y"), mark.index("^"))
+
     def test_pendulum_inverse(self):
         self.assertEqual(example("pendulum")["solution"]["gravity"]["si"], {"m": "1", "s": "-2"})
 
