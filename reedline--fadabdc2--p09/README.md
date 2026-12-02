@@ -14,6 +14,12 @@ Choose an Ivory stone and a marked destination. For a double-sided capture, sele
 
 The board selector holds two authored one-turn clear studies and a full 22-versus-22 game against Basalt. The opening follows the 9 × 5 Fanorona-tsivy rules. In this edition, a player without moves loses. Three identical turn-start positions including side to move, or 80 consecutive quiet turns, draw. Studies end when the player clears the board or ends the first relay.
 
+## Save and reopen a game
+
+Use **Save record** in the move ledger to download the entire game to date, including a relay you have started. Use **Open record** to read the JSON file in a later session. The ledger arrows and slider let you review each move. **Return to my game** restores the position you were playing. Imported records are read-only.
+
+Records contain the edition, alternating turns and each move’s origin, destination and capture mode. A completion flag distinguishes stopping a relay from saving one while it is still in progress. On opening a file, Reedline checks each step against the legal moves from the named starting position, rebuilds every captured line and derives the result. An illegal move or malformed file leaves the open board intact. A record can document legally possible play by either side. It carries no player identity or digital signature. [Download and open a 29-step full-game record](evidence/full-game.reedline.json)
+
 ## The opponent
 
 The engine enumerates complete turns including every voluntary stopping point. Basalt ranks its turns by material and intersection quality, then compares the opponent’s possible replies to its best 18 candidates. It uses a two-ply search and deterministic tie breaking. It has no endgame database. A tactical fixture has an immediate capture of three that concedes three back. Basalt chooses to capture two and concedes at most one. The game’s one-turn study certificates come from a separate exhaustive Python program. [Algorithm and regression cases](verify.cjs) · [Study solver](oracle.py)
@@ -22,7 +28,7 @@ The engine enumerates complete turns including every voluntary stopping point. B
 
     python3 -B verify.py
 
-Acceptance uses Node, Python, the Python Playwright package and an installed chromium executable or Playwright Chromium. Tested with Node 24.22.3, Python 3.12.14, Playwright 1.62.0 and Chromium 156.0.8078.79 on Linux. The browser check starts a temporary loopback HTTP server. It solves both studies through the controls, tests keyboard and touch, plays a full game, reviews the ledger, and checks horizontal overflow and page errors. A verification-only setup can install Playwright with `python3 -m pip install playwright` and `python3 -m playwright install chromium`. Use `python3 -B browser_check.py --capture` to refresh the evidence.
+Acceptance uses Node, Python, the Python Playwright package and an installed chromium executable or Playwright Chromium. Tested with Node 24.22.3, Python 3.12.14, Playwright 1.62.0 and Chromium 156.0.8078.79 on Linux. The browser check starts a temporary loopback HTTP server. It solves both studies through the controls, completes a study with the keyboard, tests both capture controls at 360 × 640, plays a full game, downloads and reopens the record, rejects an illegal first move, and checks horizontal overflow and page errors. A verification-only setup can install Playwright with `python3 -m pip install playwright` and `python3 -m playwright install chromium`. Use `python3 -B browser_check.py --capture` to refresh the evidence.
 
 Sample results from this edition:
 
@@ -30,7 +36,7 @@ Sample results from this edition:
     Crosscurrent · unique one-turn clear · d3–e3W e3–f4W f4–f5W f5–g5A g5–g4A
     Chromium desktop and touch passed: Basalt wins in 29 individual steps; 21 human clicks.
 
-[Full game and public-control transcript](evidence/browser-run.json) · [Mobile board](evidence/mobile.png) · [Capture choice](evidence/capture-choice.png) · [Full opening](evidence/full-board.png)
+[Full game and public-control transcript](evidence/browser-run.json) · [Short-phone capture controls](evidence/mobile-choice-360.png) · [Mobile board](evidence/mobile.png) · [Capture choice](evidence/capture-choice.png) · [Full opening](evidence/full-board.png)
 
 ## Sources, tools and materials
 

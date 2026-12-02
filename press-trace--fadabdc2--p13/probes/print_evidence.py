@@ -1,30 +1,28 @@
-"""Optional vector PDF export for the three checked-in example packets."""
+"""Rebuild sample PDFs from checked-in stage and call pages."""
 from pathlib import Path
-import os
-from subprocess import run
-from tempfile import TemporaryDirectory
+import sys
 
 import pymupdf
 
+PROJECT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(PROJECT))
+from print_packet import render_pdf
+
 
 def main():
-    evidence = Path(__file__).resolve().parents[1]/"evidence"
-    with TemporaryDirectory() as tmp:
-        env = dict(os.environ, XDG_CONFIG_HOME=tmp, XDG_CACHE_HOME=tmp, INKSCAPE_PROFILE_DIR=tmp)
-        for name in ("exchange","reblocked","circle"):
-            merged = pymupdf.open()
-            for i,f in enumerate(sorted((evidence/name).glob("plate-*.svg"))):
-                pdf = Path(tmp)/f"{i}.pdf"
-                run(["inkscape",str(f),"--export-type=pdf",f"--export-filename={pdf}"], env=env,check=True)
-                with pymupdf.open(pdf) as doc:
-                    merged.insert_pdf(doc)
-            assert len(merged) == 2
-            assert all("ARRIVAL MARKS" in pg.get_text() for pg in merged)
-            merged.save(evidence/f"{name}.pdf",garbage=4,deflate=True)
+    evidence = PROJECT/"evidence"
+    for name in ("exchange","reblocked","circle"):
+        packet = evidence/name
+        pages = sorted(packet.glob("plate-*.svg")) + sorted(packet.glob("calls-*.svg"))
+        render_pdf(pages, evidence/f"{name}.pdf")
+        with pymupdf.open(evidence/f"{name}.pdf") as pdf:
+            assert len(pdf) == len(pages)
+            assert all(841 < p.rect.width < 843 and 595 < p.rect.height < 596 for p in pdf)
+            print(f"{name}.pdf · {len(pdf)} A4 landscape pages")
             if name == "exchange":
-                merged[0].get_pixmap(matrix=pymupdf.Matrix(1.1,1.1)).save(evidence/"preview.png")
-            print(f"{name}.pdf • {len(merged)} landscape pages • {merged[0].rect}")
-            merged.close()
+                pdf[0].get_pixmap(matrix=pymupdf.Matrix(1.1,1.1)).save(evidence/"preview.png")
+            if name == "reblocked":
+                pdf[2].get_pixmap(matrix=pymupdf.Matrix(1.1,1.1)).save(evidence/"call-preview.png")
 
 
 if __name__ == "__main__":

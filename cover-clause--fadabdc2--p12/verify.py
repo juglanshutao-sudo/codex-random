@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 from checker import verify
+from participation import participation
 from problem import normalize, read
 from solver import solve
 
@@ -50,9 +51,58 @@ def oracle(source):
     return best[full]
 
 
-def case(p):
+def enumerate_participation(source):
+    """Enumerate literal subsets independently, using full assignment sets."""
+    p = normalize(source)
+    names = p["variables"]
+    on = set(p["on"])
+    terms = {}
+    for digits in itertools.product("01-", repeat=len(names)):
+        pattern = "".join(digits)
+        covered = {n for n, word in enumerate(itertools.product("01", repeat=len(names)))
+                   if all(c == "-" or c == bit for c, bit in zip(pattern, word))}
+        if covered & on and covered <= on | set(p["dc"]):
+            price = p["term_cost"] + sum(p["literal_costs"][var][int(bit)]
+                                         for var, bit in zip(names, digits) if bit != "-")
+            terms[pattern] = (covered, price)
+    primes = [key for key, (cover, _) in terms.items()
+              if not any(cover < other for other, _ in terms.values())]
+    # Two inputs permit brute force over every eligible cube, including nonprimes.
+    # Use the independent maximal-subcube set in the larger fixtures.
+    candidates = list(terms) if len(names) == 2 else primes
+    minimum = float("inf")
+    winners = []
+    for k in range(len(candidates) + 1):
+        for subset in itertools.combinations(candidates, k):
+            covered = set().union(*(terms[c][0] for c in subset))
+            if not on <= covered:
+                continue
+            price = sum(terms[c][1] for c in subset)
+            if price < minimum:
+                minimum = price
+                winners.clear()
+            if price == minimum:
+                winners.append(set(subset))
+    expected = []
+    for cube in sorted(primes):
+        hits = sum(cube in winner for winner in winners)
+        without = set().union(*(terms[c][0] for c in primes if c != cube))
+        exclusive = sorted(on - without)
+        if exclusive:
+            role = "row-essential"
+        elif hits == len(winners):
+            role = "cost-forced"
+        else:
+            role = "alternative" if hits else "unused"
+        expected.append({"cube": cube, "uses": hits, "role": role, "exclusive_rows": exclusive})
+    return expected
+
+
+def case(p, *, audit_profile=False):
     proof = solve(p)
     assert verify(p, proof) == oracle(p), p
+    if audit_profile:
+        assert participation(p, proof) == enumerate_participation(p), p
     return proof
 
 
@@ -75,12 +125,13 @@ def main():
     for table in itertools.product("01x", repeat=4):
         src = {"variables": ["A", "B"], "on": [i for i, c in enumerate(table) if c == "1"],
                "dc": [i for i, c in enumerate(table) if c == "x"]}
-        case(src)
-        case({**src, "term_cost": 3, "literal_costs": {"A": [7, 1], "B": [3, 5]}})
-    print("PASS 81 partial two-input tables × 2 pricing regimes (optimum and count)")
+        case(src, audit_profile=True)
+        case({**src, "term_cost": 3, "literal_costs": {"A": [7, 1], "B": [3, 5]}}, audit_profile=True)
+    print("PASS 81 partial two-input tables × 2 pricing regimes (optimum, count and every prime frequency)")
     for signature in range(256):
-        case({"variables": list("ABC"), "on": [i for i in range(8) if signature & 1 << i]})
-    print("PASS all 256 complete three-input truth tables")
+        case({"variables": list("ABC"), "on": [i for i in range(8) if signature & 1 << i]},
+             audit_profile=True)
+    print("PASS all 256 complete three-input truth tables and per-prime counts")
     rng = random.Random(1956)
     for _ in range(72):
         table = rng.choices("01x", weights=[4, 4, 2], k=16)
@@ -113,7 +164,21 @@ def main():
                   {"literal_costs": {"Z": [1, 1]}}, {"literal_costs": {"A": [0, 1]}},
                   {"literal_costs": {"A": [1]}}, {"unknown": 1}):
         rejected(lambda: solve({"variables": ["A", "B"], "on": [0], **extra}))
-    for filename in ("bridge", "sopform"):
+    fixture = read(ROOT / "examples/four-covers.json")
+    mixed = case(fixture, audit_profile=True)
+    assert mixed["count"] == 4 and mixed["optimum"] == 15
+    mixed["states"].reverse()
+    rows = participation(fixture, mixed)
+    assert {r["role"] for r in rows} == {"row-essential", "cost-forced", "alternative", "unused"}
+    checked_profile = cli("profile", "examples/four-covers.json", "evidence/four-covers.proof.json")
+    assert checked_profile == (ROOT / "evidence/four-covers-profile.txt").read_text()
+    assert checked_profile == cli("profile", "examples/four-covers.json")
+    assert "11, 15" in cli("profile", "examples/sopform.json", "evidence/sopform.proof.json")
+    assert "1/2" in cli("profile", "examples/bridge.json", "evidence/bridge.proof.json")
+    assert "different problem" in cli("profile", "examples/repriced.json",
+                                     "evidence/bridge.proof.json", status=2)
+    print("PASS four-cover fixture, every role, reordered proof and legacy proof profiles")
+    for filename in ("bridge", "sopform", "four-covers"):
         p = read(ROOT / f"examples/{filename}.json")
         saved = read(ROOT / f"evidence/{filename}.proof.json")
         assert saved == solve(p)
@@ -144,6 +209,11 @@ def main():
         cli("solve", source, "--proof", output)
         assert old_file.read_text() == "existing certificate"
         assert "Verified cost 2" in cli("check", source, output)
+        print("PASS V2 hard-linked input rejected unchanged; unrelated output alias preserved")
+        altered = read(output)
+        altered["states"][0][3] += 1
+        cert.write_text(json.dumps(altered))
+        assert "incorrect cost/count" in cli("profile", source, cert, status=2)
         cert.write_text('{"on": [], "on": []}')
         assert "repeated JSON key" in cli("solve", cert, status=2)
     print("PASS invalid inputs, independent replay, saved evidence and real solve/check/compare CLI")

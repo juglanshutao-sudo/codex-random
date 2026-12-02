@@ -17,6 +17,24 @@ Open the CSV as UTF-8, importing fraction and measure-label columns as text. Pic
 
 An actual instrument switch is included in the LilyPond 72c sample. The three written C4s yield E♭4, B♭3 and B♭3. The printed part label changes with the instrument. `--part` takes an XML part ID, consistent across label changes. Output goes to stdout. A parse or unsupported-input error exits 2 with a message on stderr, before writing rows.
 
+## Check a shared octave-doubled part
+
+A conductor’s cello/bass staff can contain a single written G2 that calls for both G2 and G1. Export the two sounding pitches on the same note row and look up the direction of the doubling in its declaration.
+
+```sh
+python3 concert_page.py examples/octave-desk.musicxml
+python3 concert_page.py examples/octave-desk.musicxml --changes
+```
+
+| Measure | Quarter offset | Staff | Written | Concert | Doubled concert | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 0 | 1 | G2 | G2 (43) | G1 (31) | D:m1:x1.1 |
+| 1 | 1 | 1 | D5 | C5 (72) | C6 (84) | D:m1:x6.1 |
+| 1 | 1 | 2 | G3 | G3 (55) | G2 (43) | D:m1:x1.1 |
+| 2 | 1 | 1 | E4 | E4 (64) |  | D:m2:x2.1 |
+
+For a part with a double declaration, the CLI appends `double_concert` and `double_semitone_C4_60` to the event CSV and `double_direction` to the changes CSV. Each row still corresponds to one notated note. Dropping a double from a subsequent declaration clears the second sound for that scope. An unnumbered declaration also replaces earlier staff overrides. The original column layout applies to undoubled input and to undoubled parts selected with `--part`. Pass `--doubling-columns` to request the extended layout for every input in a batch. [Example events](evidence/octave-events.csv) · [Example changes](evidence/octave-changes.csv)
+
 ## Reading the ledger
 
 - `measure_index` and `note_index` are one-based source indices. Notes include rests and unpitched entries in their source index. They produce no pitch row. `quarter_onset` counts quarter-note units from zero at the start of this printed measure. It preserves tuplets as exact fractions, independently of time signature and pickup numbering.
@@ -26,7 +44,7 @@ An actual instrument switch is included in the LilyPond 72c sample. The three wr
 
 ## Supported scope
 
-Inputs are partwise MusicXML and MXL archives whose first declared rootfile contains a partwise score. XML members are limited to 32 MiB. Supports measure-boundary divisions changes, backup, forward and multiple voices/staves. Mid-measure resolution changes and octave doubling produce explicit errors in V1. Omitted divisions use one division per quarter. Concert scores already encode their notes at concert pitch. Extraction instructions under `for-part` do not change the current written note. Clef display shifts and performance instructions such as bends, tremolo, octave-shift lines and tempo are outside this written-to-concert ledger. The output covers the declared instrument interval, not a synthesis of performed notes. A score-part name or a key signature alone never establishes transposition.
+Inputs are partwise MusicXML and MXL archives whose first declared rootfile contains a partwise score. XML members are limited to 32 MiB. Supports measure-boundary divisions changes, backup, forward and multiple voices/staves. Mid-measure resolution changes produce explicit errors. Octave doubling adds a second sounding pitch one octave below the transposed principal pitch by default, or above it when the declaration specifies `above="yes"`. Both pitches share the onset, letter name, alteration and source declaration. Omitted divisions use one division per quarter. Concert scores already encode their notes at concert pitch. Extraction instructions under `for-part` do not change the current written note. Clef display shifts and performance instructions such as bends, tremolo, octave-shift lines and tempo are outside this written-to-concert ledger. The output covers the declared instrument interval, not a synthesis of performed notes. A score-part name or a key signature alone never establishes transposition.
 
 ## Evidence and reuse
 

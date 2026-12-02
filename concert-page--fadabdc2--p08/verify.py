@@ -61,7 +61,7 @@ with tempfile.TemporaryDirectory() as d:
     xml = desk.read_text()
     for content, reason in [
         (xml.replace('<backup><duration>6', '<backup><duration>300', 1), 'backup crosses'),
-        (xml.replace('<chromatic>-2</chromatic>', '<chromatic>-2</chromatic><double/>'), 'octave doubling'),
+        (xml.replace('<chromatic>-2</chromatic>', '<chromatic>-2</chromatic><double above="sometimes"/>'), 'double above must be yes or no'),
         (xml.replace('<duration>3</duration>', '<duration>0</duration>'), 'duration must be positive'),
         ('<score-timewise/>', 'expected score-partwise'), ('<', 'unclosed token')]:
         broken.write_text(content)
@@ -82,3 +82,57 @@ for name in ('first-voice', 'second-voice'):
     assert (d4['quarter_onset'], d4['concert'], d4['declaration']) == ('1', 'D4', 'undeclared'), d4
     assert rows[-1]['concert'] == 'Eb4' and rows[-1]['quarter_onset'] == '3/2'
 print('PASS equivalent boundary divisions before either voice; onsets, provenance, concert pitch')
+
+double_ex = EX / 'octave-desk.musicxml'
+double_xml = double_ex.read_text()
+double_output = run(double_ex)
+double_rows = list(csv.DictReader(io.StringIO(double_output)))
+check_fields = ('measure','quarter_onset','staff','concert','semitone_C4_60',
+                'double_concert','double_semitone_C4_60','source')
+assert [tuple(row[key] for key in check_fields) for row in double_rows] == [
+    ('1','0','1','G2','43','G1','31','D:m1:x1.1'),
+    ('1','0','2','E4','64','E3','52','D:m1:x1.1'),
+    ('1','1','1','C5','72','C6','84','D:m1:x6.1'),
+    ('1','1','2','G3','55','G2','43','D:m1:x1.1'),
+    ('2','0','1','E(-1/2)4','127/2','E(-1/2)5','151/2','D:m1:x6.1'),
+    ('2','1','1','E4','64','','','D:m2:x2.1'),
+    ('2','1','2','G2','43','','','D:m2:x2.1'),
+]
+expected_changes = run(double_ex, '--changes')
+assert [r['double_direction'] for r in csv.DictReader(io.StringIO(expected_changes))] == ['below','above','']
+assert run(double_ex, '--part', 'D', '--doubling-columns') == double_output
+for args, added in [((), ('double_concert','double_semitone_C4_60')), (('--changes',), ('double_direction',))]:
+    legacy = csv.DictReader(io.StringIO(run(desk, *args)))
+    extended = csv.DictReader(io.StringIO(run(desk, *args, '--doubling-columns')))
+    assert extended.fieldnames == legacy.fieldnames + list(added)
+    for row in extended:
+        assert all(row[field] == '' for field in added)
+assert double_output == (EVID / 'octave-events.csv').read_text()
+assert expected_changes == (EVID / 'octave-changes.csv').read_text()
+with tempfile.TemporaryDirectory() as d:
+    d = Path(d)
+    packed = d / 'octave.mxl'
+    with zipfile.ZipFile(packed, 'w', zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr('META-INF/container.xml',
+                         '<container><rootfiles><rootfile full-path="octave.xml"/></rootfiles></container>')
+        archive.write(double_ex, 'octave.xml')
+    assert run(packed) == double_output and run(packed, '--changes') == expected_changes
+    copy = d / 'check.musicxml'
+    copy.write_text(double_xml.replace('<double/>', '<double above="no"/>'))
+    assert run(copy) == double_output
+    for invalid, reason in [('<double above="1"/>', 'double above must be yes or no'),
+                            ('<double above=""/>', 'double above must be yes or no'),
+                            ('<double below="yes"/>', 'double accepts only the above attribute'),
+                            ('<double>yes</double>', 'double element must be empty'),
+                            ('<double><octave/></double>', 'double element must be empty'),
+                            ('<double/><double/>', 'only one double')]:
+        copy.write_text(double_xml.replace('<double/>', invalid))
+        run(copy, error=reason)
+    copy.write_text(double_xml.replace('<double above="yes"/>','<octave-change>-1</octave-change><double above="yes"/>'))
+    row = list(csv.DictReader(io.StringIO(run(copy))))[2]
+    assert (row['concert'],row['double_concert'],row['shift']) == ('C4','C5','-14')
+    two_parts = desk.read_text().replace('<chromatic>-2</chromatic>', '<chromatic>-2</chromatic><double/>')
+    copy.write_text(two_parts)
+    assert run(copy, '--part','S') == run(desk, '--part','S')
+    assert run(copy, '--part','S','--changes') == run(desk, '--part','S','--changes')
+print('PASS octave doubling: W3C G2/G1, above/no, staff/part replacement, seven score events, MXL, validation and CSV compatibility')

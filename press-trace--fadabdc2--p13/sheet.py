@@ -4,6 +4,7 @@ from math import ceil, floor, hypot, log10
 from textwrap import wrap
 
 from blocking import tracks
+from calls import display_witness, exact_decimal
 
 
 INK = "#182e34"
@@ -16,7 +17,7 @@ COLORS = ["#285e68", "#a24c27", "#486b39", "#704c78", "#3e5991", "#916523", "#81
 
 
 def num(n):
-    return format(float(n), ".5g")
+    return exact_decimal(str(n)) if isinstance(n, float) else exact_decimal(n)
 
 
 def txt(x, y, value, size=18, fill=INK, bold=False, anchor="start", serif=False):
@@ -74,6 +75,7 @@ def plate(score, idx, report, group, page, total):
               txt(365,625,f"AUDIENCE    •    Grid {num(step)} m",15,MUTED,True,"middle"),
               line(719,183,719,642,GRID)]
     # Draw all paths before markers so an overlapping path cannot erase a landing.
+    sparse_marks = sum(len(routes[n])-2 for n in selected) <= 3
     for name in selected:
         color = COLORS[score.cast.index(name)%8]
         points = [project(p) for _,p in routes[name]]
@@ -86,8 +88,13 @@ def plate(score, idx, report, group, page, total):
                 ux,uy = dx/dist,dy/dist
                 stage += [line(ax,ay,ax-8*ux-4*uy,ay-8*uy+4*ux,color,2.5),
                           line(ax,ay,ax-8*ux+4*uy,ay-8*uy-4*ux,color,2.5)]
-        for x,y in points[1:-1]:
+        for (x,y),(when,_) in zip(points[1:-1],routes[name][1:-1]):
             stage.append(rect(x-3,y-3,6,6,PAPER,color))
+            if sparse_marks:
+                value = f"{score.cast.index(name)+1} @ {num(when)}"
+                # Keep the annotation inside the map column even at the right edge.
+                ax = x+7 if x < 510 else x-7
+                stage.append(txt(ax,y-8,value,13,color,True,"start" if x < 510 else "end"))
     for name in selected:
         slot = score.cast.index(name)
         color = COLORS[slot%8]
@@ -116,10 +123,46 @@ def plate(score, idx, report, group, page, total):
               txt(746,528,"CLOSEST PAIR   /   FULL CAST",14,status,True),
               txt(746,565,f"{worst['distance_m']:.3f} m",34,status,True),
               txt(746,590," + ".join(worst["pair"]), min(17,490/(len(" + ".join(worst["pair"]))+1)),INK,True),
-              txt(746,617,f"Count {num(worst['count'])}   ·   {report['below_pairs']} pair(s) below {num(score.clearance)} m",14,MUTED),
+              txt(746,614,f"Count {display_witness(worst['exact_count'], start.count, end.count)}",15,INK),
+              txt(746,637,f"{report['below_pairs']} pair(s) below {num(score.clearance)} m",14,MUTED),
               line(42,655,1076,655,INK),txt(42,683,"CALL",14,MUTED,True)]
     for i,row in enumerate(wrap(start.note or f"Travel into {end.name}.",width=85)[:3]):
         stage.append(txt(112,683+i*20,row,16,INK))
     stage += [line(42,744,1076,744,GRID),txt(42,771,"Open ring = start    •    Number = landing    •    Square = timed waypoint    •    Red ring = closest alert",14,MUTED),
               txt(1076,771,f"{page} / {total}",14,INK,True,"end"),"</svg>"]
     return "".join(stage)
+
+
+CALL_ROWS = 12
+
+
+def call_plate(score, name, rows, part, parts, page, total):
+    title = score.title
+    seq = score.cast.index(name) + 1
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 1120 792" role="img">',
+         f"<title>{escape(name)} — {escape(title)} — route calls</title>",
+         rect(0,0,1120,792,PAPER), rect(0,0,1120,10,INK),
+         txt(42,53,"PRESS TRACE   /   PERFORMER CALLS",16,MUTED,True),
+         txt(1076,53,f"CAST {seq:02d}    ·    CARD {part} / {parts}",16,INK,True,"end"),
+         txt(42,107,name,42,INK,False,serif=True),
+         txt(42,143,title,min(20,1200/len(title)),MUTED),line(42,163,1076,163,INK),
+         txt(42,195,"Approach each mark on the written count. Left and right follow the audience’s view.",17),
+         txt(42,223,"Waymarks belong to the picture you are traveling toward. Pace is metres per count on the incoming segment.",15,MUTED),
+         rect(42,252,1034,38,INK)]
+    for x,title in ((52,"COUNT"),(205,"CUE / PICTURE"),(523,"x  (m)"),(677,"y  (m)"),(823,"TRAVEL"),(994,"PACE")):
+        s.append(txt(x,277,title,14,"white",True))
+    for i, r in enumerate(rows):
+        y = 316+i*34
+        if i%2 == 0:
+            s.append(rect(42,y-24,1034,34,"#eef2eb"))
+        cue = f"{r['cue']} · {r['picture']}"
+        pace = r["metres_per_count"]
+        pace_text = "—" if pace is None else format(pace,".3g")
+        for x, value, width in ((52,r["count"],145),(205,cue,305),(523,r["x_m"],145),
+                                (677,r["y_m"],137),(823,r["travel"],159),(994,pace_text,78)):
+            size = min(16,width/(max(len(value),1)*.7))
+            s.append(txt(x,y,value,size,INK,x==52))
+    s += [line(42,732,1076,732,GRID),
+          txt(42,760,"Stage origin (0, 0) is the audience-view lower left. Increasing y goes upstage.",15,MUTED),
+          txt(1076,760,f"{page} / {total}",15,INK,True,"end"),"</svg>"]
+    return "".join(s)

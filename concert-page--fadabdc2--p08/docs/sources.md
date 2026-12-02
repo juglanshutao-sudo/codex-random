@@ -19,3 +19,8 @@ python3 -B evidence/check_published.py /tmp/concert-page-editions
 ```
 
 The check hashes each edition, runs the public command and uses seven hand-derived intervals. The Actor first English horn note, written D-flat 4, sounds G-flat 3 after dropping a perfect fifth. The first bass clarinet A-flat 3 descends a major ninth to G-flat 2. The other three Actor checks cover piccolo, clarinet and double bass. The Mozart checks compare the first clarinet note to an unchanged violin. Captured run output lives in [published.txt](../evidence/published.txt).
+
+
+## Octave-doubling reference checked 2026-12-02
+
+The W3C MusicXML 4.0 element reference gives shared cello/bass staves as the default downward case and mixed flute/piccolo staves as an upward case. The worked measure has a written G2, zero chromatic transposition, an empty double, and two rests. Reading the measure by hand gives one notated pitch with two sounding coordinates, 43 and 31. The original two-staff exercise in this project uses those pitch facts at its opening and supplies new material to test staff-specific changes. An explicit `above="no"` agrees with the default. The inherited letter spelling should survive moving a doubled pitch by 12 semitones, including a fractional alteration. [W3C double element](https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/double/) · [W3C worked score measure](https://www.w3.org/2021/06/musicxml40/musicxml-reference/examples/double-element/)

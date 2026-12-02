@@ -19,12 +19,12 @@
     <section class="table" aria-label="Playing table">
       <div class="matchbar"><div><span class="tiny-piece light"></span> Ivory <b id="ivory"></b></div><span id="turn"></span><div><span class="tiny-piece dark"></span> Basalt <b id="basalt"></b></div></div>
       <div id="board" role="group" aria-label="Fanorona board. Use arrow keys between points and Enter to select."><svg id="diagram" viewBox="0 0 900 510" aria-hidden="true"></svg><div id="points"></div></div>
+      <div id="choices" role="group" aria-label="Capture direction"></div>
       <div class="boardkey"><span><i class="selected-key"></i> Selected stone</span><span><i class="legal-key"></i> Legal step</span><span><i class="trail-key"></i> Relay path</span></div>
     </section>
     <aside>
       <div class="asidehead"><span class="overline">FIELD NOTES</span></div>
-      <h2 id="action-title"></h2><p id="instruction" aria-live="polite"></p>
-      <div id="choices"></div>
+      <h2 id="action-title" tabindex="-1"></h2><p id="instruction" aria-live="polite"></p>
       <div id="step-actions"><button id="stop" hidden>End relay</button><button id="live" hidden>Back to live board</button></div>
       <section id="capture-key"><h3>Reading a capture</h3>
         <div class="key-row"><span class="diagram-mark" aria-hidden="true">○ → ●</span><div><strong>Approach</strong><small>Take the line ahead.</small></div></div>
@@ -33,8 +33,11 @@
       <button id="reset" class="reset"><span aria-hidden="true">↻</span> Restart position</button>
     </aside>
   </div>
-  <section class="ledger"><div class="ledgerhead"><h2>Move ledger</h2><div class="history-nav"><button id="prev" aria-label="Previous step">←</button><output id="stepcount"></output><button id="next" aria-label="Next step">→</button></div></div><p id="logline"></p></section>
+  <section class="ledger"><div class="ledgerhead"><h2>Move ledger</h2><div class="history-nav"><button id="prev" aria-label="Previous step">←</button><output id="stepcount"></output><button id="next" aria-label="Next step">→</button></div></div><p id="logline"></p>
+    <input type="range" id="timeline" aria-label="Review step" min="0" value="0" hidden>
+    <div class="record-actions"><button id="export">Save record</button><button id="open-record">Open record</button><input id="record-file" type="file" accept=".json,application/json" hidden><output id="record-status" role="status"></output></div>
+  </section>
 </main>
 <dialog id="rules"><button id="close" aria-label="Close playing rules">×</button><div class="overline">PLAYING RULES</div><h2>How to play</h2><p>Fanorona is a strategy game from Madagascar. You play Ivory. Remove all Basalt stones to win.</p><ol><li>Move a stone to an adjacent empty intersection along a drawn line. Dotted markers show legal destinations.</li><li>Capture whenever possible. Approach an uninterrupted row of opponents or withdraw from it. If both lines qualify, choose one.</li><li>Continue a capture with the same stone or end your relay. Each new step must change direction and land on a point you have not visited this turn.</li><li>If no capture is possible, slide one step (paika). In this edition an immobilized player loses. Three occurrences of a turn-start position, or 80 consecutive turns without a capture, draw.</li></ol><p>Use arrow keys to move focus across the board. Press Enter or Space to select. The move ledger lets you inspect every step.</p></dialog>
-<script src="engine.js"></script><script src="positions.js"></script><script src="game.js"></script>
+<script src="engine.js"></script><script src="positions.js"></script><script src="records.js"></script><script src="game.js"></script>
 </body></html>

@@ -61,6 +61,9 @@ def main():
     check = commands.add_parser("check", help="verify a certificate against the supplied problem")
     check.add_argument("problem")
     check.add_argument("certificate")
+    profile = commands.add_parser("profile", help="count each prime across every optimal cover")
+    profile.add_argument("problem")
+    profile.add_argument("certificate", nargs="?", help="replay an existing proof (default: solve)")
     compare = commands.add_parser("compare", help="check a proposed SOP on all care rows")
     compare.add_argument("problem")
     compare.add_argument("cubes", help='JSON array of cubes, e.g. \'["0-","-1"]\'')
@@ -72,6 +75,23 @@ def main():
             best, count = verify(p, proof)
             print(f"Verified cost {best}, {count} optimal cover(s), "
                   f"{len(proof['states'])} proof states, {2**len(p['variables'])} assignments.")
+        elif args.action == "profile":
+            from participation import participation
+            if args.certificate:
+                proof = read(args.certificate)
+            else:
+                from solver import solve as minimize
+                proof = minimize(p)
+            rows = participation(p, proof)
+            total = proof["count"]
+            print(f"{total} optimal cover(s) at cost {proof['optimum']}")
+            print("cube  in optima  role           exclusive ON rows")
+            for row in rows:
+                ratio = f"{row['uses']}/{total}"
+                exclusive = ", ".join(map(str, row["exclusive_rows"])) or "—"
+                print(f"{row['cube']:<4}  {ratio:>9}  {row['role']:<13}  {exclusive}")
+            if not rows:
+                print("(no primes; the empty cover is optimal)")
         elif args.action == "compare":
             cubes = json.loads(args.cubes)
             rows = list(matches(p, cubes))

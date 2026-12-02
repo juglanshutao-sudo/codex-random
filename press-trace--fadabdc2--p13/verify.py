@@ -78,11 +78,12 @@ def main():
             cli('compile',source,dest)
             r = json.loads((dest/'report.json').read_text())
             assert sum(t['below_pairs'] for t in r['transitions']) == expected
-            assert (dest/'booklet.html').read_text().count('<svg ') == 2
+            assert (dest/'booklet.html').read_text().count('<svg ') == 2 + len(load_score(source).cast)
             for svg in sorted(dest.glob('*.svg')):
                 doc = ET.parse(svg)
                 assert doc.getroot().get('viewBox') == '0 0 1120 792'
-                assert 'AUDIENCE' in ''.join(doc.getroot().itertext())
+                marker = 'AUDIENCE' if svg.name.startswith('plate-') else 'PERFORMER CALLS'
+                assert marker in ''.join(doc.getroot().itertext())
             checked = ROOT/'evidence'/({'exchange':'exchange','exchange-reblocked':'reblocked','circle-left':'circle'}[name])
             for f in dest.iterdir():
                 assert f.read_bytes() == (checked/f.name).read_bytes(), (name,f.name)
@@ -95,7 +96,7 @@ def main():
         calls = [json.loads(s) for s in cli('rehearse',ROOT/'examples/exchange.json','--step','2.5').stdout.splitlines()]
         assert [v['count'] for v in calls] == [1,3.5,6,8.5,9]
         assert calls[1]['positions_m']['Bo'] == [3.5,2]
-        print("PASS · 3 reopened scores, 6 parsed SVG plates, 3 deterministic report/booklet packets and sampled rehearsal")
+        print("PASS · 3 reopened scores, 6 parsed stage maps + 16 performer sheets, 3 deterministic report/booklet packets and sampled rehearsal")
         source = json.loads((ROOT/'examples/exchange.json').read_text())
         work = root/'edit.json'
         def edited(mutate):

@@ -69,10 +69,28 @@ class Interval:
     octaves: int = 0
     source: str = ''
     scope: str = 'undeclared'
+    double_octaves: int = 0
 
     @property
     def shift(self):
         return self.chromatic + 12 * self.octaves
+
+
+def octave_doubling(declaration):
+    doubles = declaration.findall('double')
+    if not doubles:
+        return 0
+    if len(doubles) != 1:
+        raise ScoreError('transpose allows only one double element')
+    double = doubles[0]
+    if len(double) or (double.text or '').strip():
+        raise ScoreError('double element must be empty')
+    if double.attrib.keys() - {'above'}:
+        raise ScoreError('double accepts only the above attribute')
+    above = double.get('above', 'no').strip()
+    if above not in ('yes', 'no'):
+        raise ScoreError('double above must be yes or no')
+    return 1 if above == 'yes' else -1
 
 
 def pitch_label(step, alter, octave):
@@ -102,7 +120,13 @@ def translate(pitch, interval):
         out_index = max(i for i, natural in enumerate(NATURALS) if natural <= remainder)
         spelling = 'chromatic-fallback'
     out_alter = sound - 12 * (out_octave + 1) - NATURALS[out_index]
-    return written, pitch_label(STEPS[out_index], out_alter, out_octave), sound, spelling
+    letter = STEPS[out_index]
+    result = dict(written=written, concert=pitch_label(letter, out_alter, out_octave),
+                  semitone_C4_60=sound, spelling=spelling)
+    if interval.double_octaves:
+        result['double_concert'] = pitch_label(letter, out_alter, out_octave + interval.double_octaves)
+        result['double_semitone_C4_60'] = sound + 12 * interval.double_octaves
+    return result
 
 
 def display_name(element):
@@ -149,13 +173,12 @@ def measure_items(measure, divisions, prefix):
             for index, declaration in enumerate(item.findall('transpose'), 1):
                 staff_text = declaration.get('number')
                 staff = positive(staff_text, 'transpose staff', True) if staff_text else None
-                if declaration.find('double') is not None:
-                    raise ScoreError('octave doubling produces two pitches; unsupported')
                 diatonic_text = declaration.findtext('diatonic')
                 interval = Interval(number(declaration.findtext('chromatic'), 'chromatic'),
                                     number(diatonic_text, 'diatonic', True) if diatonic_text is not None else None,
                                     number(declaration.findtext('octave-change', '0'), 'octave change', True),
-                                    f'{prefix}:x{item_index}.{index}', 'staff' if staff else 'part')
+                                    f'{prefix}:x{item_index}.{index}', 'staff' if staff else 'part',
+                                    octave_doubling(declaration))
                 items.append((cursor, 1 if staff else 0, (staff, interval)))
         elif item.tag == 'print':
             display = item.find('part-name-display')
@@ -232,16 +255,17 @@ def audit(root):
                             staff_intervals.clear()
                         else:
                             staff_intervals[staff] = interval
-                        changes.append(dict(**base, staff=staff or 'all', chromatic=interval.chromatic,
-                                            diatonic=interval.diatonic, octave_change=interval.octaves,
-                                            shift=interval.shift, source=interval.source))
+                        change = dict(**base, staff=staff or 'all', chromatic=interval.chromatic,
+                                      diatonic=interval.diatonic, octave_change=interval.octaves,
+                                      shift=interval.shift, source=interval.source)
+                        if interval.double_octaves:
+                            change['double_direction'] = 'above' if interval.double_octaves == 1 else 'below'
+                        changes.append(change)
                     else:
                         ni, staff, voice, kind, chord, pitch = value
                         interval = staff_intervals.get(staff, default)
-                        written, concert, sound, spelling = translate(pitch, interval)
                         events.append(dict(**base, note_index=ni, staff=staff, voice=voice, kind=kind,
-                                           chord=int(chord), written=written, concert=concert,
-                                           semitone_C4_60=sound, shift=interval.shift, spelling=spelling,
+                                           chord=int(chord), **translate(pitch, interval), shift=interval.shift,
                                            declaration=interval.scope, source=interval.source))
             except ScoreError as err:
                 raise ScoreError(f'{pid}, measure {label!r} (index {mi}): {err}') from err
@@ -255,6 +279,8 @@ def main():
     parser.add_argument('score', type=Path, help='partwise MusicXML (.xml, .musicxml, or compressed .mxl)')
     parser.add_argument('--changes', action='store_true', help='output declaration ledger instead of note events')
     parser.add_argument('--part', help='include only the given XML part ID')
+    parser.add_argument('--doubling-columns', action='store_true',
+                        help='always append octave-doubling columns, even for undoubled scores')
     args = parser.parse_args()
     try:
         root = load_score(args.score)
@@ -263,10 +289,16 @@ def main():
         events, changes = audit(root)
     except (OSError, ValueError, KeyError, ET.ParseError, zipfile.BadZipFile, RuntimeError) as err:
         parser.exit(2, f'concert-page: {err}\n')
+    if args.part:
+        changes = [row for row in changes if row['part'] == args.part]
+        events = [row for row in events if row['part'] == args.part]
+    fields = CHANGE_FIELDS if args.changes else EVENT_FIELDS
+    if args.doubling_columns or any('double_direction' in change for change in changes):
+        fields += ('double_direction',) if args.changes else ('double_concert', 'double_semitone_C4_60')
     rows = changes if args.changes else events
-    writer = csv.DictWriter(sys.stdout, CHANGE_FIELDS if args.changes else EVENT_FIELDS, lineterminator='\n')
+    writer = csv.DictWriter(sys.stdout, fields, lineterminator='\n')
     writer.writeheader()
-    writer.writerows(row for row in rows if not args.part or row['part'] == args.part)
+    writer.writerows(rows)
 
 
 if __name__ == '__main__':

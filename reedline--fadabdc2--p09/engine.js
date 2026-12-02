@@ -99,7 +99,17 @@ const Fanorona = (() => {
     }
     return best;
   }
+  function finishFullTurn(board, previousSide, quietBefore, captured, repetitions) {
+    const side=-previousSide, quiet=captured ? 0 : quietBefore+1;
+    const key=board.join(",")+"/"+side, visits=(repetitions.get(key)||0)+1;
+    repetitions.set(key,visits);
+    let outcome="";
+    if (!moves(board,side).length) outcome=(previousSide===LIGHT ? "Ivory" : "Basalt")+" wins";
+    else if (visits>=3) outcome="Draw by repetition";
+    else if (quiet>=80) outcome="Draw after 80 quiet turns";
+    return {side,quiet,outcome};
+  }
   const notation = m => name(m.from)+"–"+name(m.to)+m.mode;
-  return {LIGHT,DARK,name,pos,links,moves,advance,follow,turns,choose,position,opening,notation};
+  return {LIGHT,DARK,name,pos,links,moves,advance,follow,turns,choose,position,opening,notation,finishFullTurn};
 })();
 if (typeof module !== "undefined") module.exports = Fanorona;

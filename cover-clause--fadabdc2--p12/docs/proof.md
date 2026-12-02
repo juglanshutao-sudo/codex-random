@@ -27,3 +27,9 @@ The bridge chart is [-0, 0-]. Its root has i=0 and m=1 (only row zero). Skipping
 - checker.py imports no solver code. It rebuilds the chart by exhaustively checking ternary patterns and replays proof equations using sets of row indices.
 - problem.py holds shared schema validation, JSON handling and display notation.
 - verify.py supplies a third cost/count oracle. It visits all legal cubes, including nonprimes, and prices forward unions of covered rows, without generating a prime list or consuming the proof.
+
+## Count the covers that use a given prime
+
+A printed witness shows one path in the ordered state table. To measure participation across all covers, first verify the certificate, then traverse all transitions that preserve the certified optimum. The root has one optimal prefix. At each chart index, aggregate the number of optimal prefixes arriving at each remaining-row mask. Propagate that number along every optimum take or skip edge. For every optimum take edge, add the prefix count times the target state's certified completion count to this prime's frequency. A completed state has exactly one empty suffix. No higher-index prime occurs after completion.
+
+Every optimal cover using the current prime crosses exactly one such take edge. Prefixes encode different choices of lower-index primes, and suffixes encode different choices of higher-index primes, so their product counts the distinct subsets through that edge without duplication. Merged states can have multiple prefixes. Weighting only by suffix count would lose them. This pass performs at most two transitions per visited state and does not enumerate complete covers. The prime chart separately supplies the list of ON minterms that have exactly one covering prime. The stored certificate fields and version stay the same.
