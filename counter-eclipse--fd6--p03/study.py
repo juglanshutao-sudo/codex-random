@@ -45,13 +45,17 @@ def cases():
             yield Case("calibration", x, actual=actual, seeds=128)
 
 
+def trial_seeds(x, index):
+    return (seed_for("CE1", x.hex(), index, "open"),
+            seed_for("CE1", x.hex(), index, "filter"))
+
+
 def trial(case, index):
     args = dict(tau=1., duration=case.duration, model=case.model)
     t1 = case.open_fraction * case.duration
     t2 = case.duration - t1
     # Reuse same-condition prefixes across policies; independent physical arms.
-    s1 = seed_for("CE1", case.x.hex(), index, "open")
-    s2 = seed_for("CE1", case.x.hex(), index, "filter")
+    s1, s2 = trial_seeds(case.x, index)
     n1, k1 = exposure(case.x, prefix=t1, seed=s1, **args)
     n2, k2 = exposure(case.x * case.actual, prefix=t2, seed=s2, **args)
     row = dict(group=case.group, x=case.x, duration=case.duration,

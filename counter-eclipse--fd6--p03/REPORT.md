@@ -1,6 +1,6 @@
 # Counter Eclipse — experiment report
 
-**The dual estimate recovered the correct incident-flux branch in 767 of 768 primary trials.** At the same acquisition budget, the full-time filtered estimate recovered all 768. An open-only lower-root policy recovered 384. The registered directional comparison with open-only held, and the secondary comparison showed no measured benefit against filtered-only on this flux pair.
+**In this stationary-detector simulation, the dual estimate recovered the correct incident-flux branch in 767 of 768 primary trials.** At the same acquisition budget, the full-time filtered estimate recovered all 768. An open-only lower-root policy recovered 384. The registered directional comparison with open-only held, and the secondary comparison showed no measured benefit against filtered-only on this flux pair.
 
 ## Physical mechanism
 
@@ -39,6 +39,10 @@ The paired correct-frequency gain over open-only was **49.87 percentage points**
 Keeping the prolongable inversion but generating *nonprolongable* data changes the mean response to λ/(1+λτ). At x = 1.756, all 128 full open measurements exceeded the prolongable peak. Dual exposure returned 128 finite estimates, yet only **1/128** chose the true side, with median relative error 52.9%. At x = 6 every dual call selected the high side and its median relative error was still 79.2%. Correct branch and useful magnitude measure different outcomes.
 
 A filter whose true transmission is b but whose nominal value is a shifts the infinite-time dual estimate to [log(b/a)+(1−b)x]/(1−a). At x = 0.5 assuming 0.35 while using 0.315 gave 4/128 rejections; using 0.385 gave none. At x = 1.756 both calibration changes retained 128/128 correct dual calls. At x = 6 the filtered-only lower-root policy gave 128/128 correct at 0.315 and 10/128 at 0.385, while conditional median magnitude errors were 78.9% and 84.9%. [All conditions and status counts](results/summary.csv)
+
+## Finite-time likelihood follow-up
+
+For the matched pair in this ideal model, the entire stationary count distribution for a single open interval is identical at every finite duration. This follows from the joint detection densities and a finite probability-generating polynomial. A separate known-pair decision diagnostic evaluates all possible integer counts, including zero and counts above the peak mean. At T = 30 and a = 0.35 the optimal count decisions with equal prior weights have error probabilities 50% (open-only), 13.89% (half open, half filtered) and 6.74% (all filtered). These probabilities are conditional on knowing both hypotheses. They answer a different question from estimating an arbitrary continuous flux with the registered ratio rule. [Proof, numerical evaluation and an independent-seed histogram check](FINITE_COUNTS.md)
 
 ## Controls, limits and external comparisons
 

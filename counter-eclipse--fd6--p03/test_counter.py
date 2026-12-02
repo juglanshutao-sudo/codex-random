@@ -1,3 +1,7 @@
+from contextlib import redirect_stdout
+import csv
+from decimal import Decimal
+import io
 import itertools
 import math
 import unittest
@@ -6,6 +10,7 @@ from unittest.mock import patch
 from counter import branch, dual, exposure, roots, single, transition
 from study import HIGH, Case, summary, trial
 from validate import controls
+from eclipse import main
 
 
 class CounterTests(unittest.TestCase):
@@ -79,6 +84,21 @@ class CounterTests(unittest.TestCase):
         self.assertAlmostEqual(single(4, 12, tau=0, a=.5).rate, 2/3)
         self.assertEqual(dual(4, 10, 5, 20, tau=0, a=.4).rate, .5)
 
+    def test_exact_tie_and_neighbors(self):
+        for open_count, t1, filtered, t2, a in ((3, 10, 9, 80, .375),
+                                                (2, 6, 7, 60, .35), (1, 3, 7, 60, .35)):
+            self.assertEqual(dual(open_count, t1, filtered, t2, a=a).status, "nonpositive")
+            self.assertEqual(dual(open_count, t1, filtered-1, t2, a=a).status, "nonpositive")
+            self.assertEqual(dual(open_count, t1, filtered+1, t2, a=a).status, "ok")
+        # All three decimal transmissions round to the same binary64 value.
+        low = Decimal("0.37499999999999999999")
+        high = Decimal("0.37500000000000000001")
+        self.assertEqual(float(low), float(high))
+        positive = dual(3, 10, 9, 80, a=low)
+        self.assertEqual(positive.status, "ok")
+        self.assertAlmostEqual(positive.rate / (1e-20 / (.375*.625)), 1, places=14)
+        self.assertEqual(dual(3, 10, 9, 80, a=high).status, "nonpositive")
+
     def test_trial_replay_and_metrics(self):
         case = Case("test", HIGH, duration=100)
         row = trial(case, 120)
@@ -88,6 +108,17 @@ class CounterTests(unittest.TestCase):
             self.assertEqual(r["correct"] + r["wrong"] + r["rejected"], r["n"])
         crest = summary([trial(Case("test", 1.), 0)])
         self.assertTrue(all(r["wrong"] is None for r in crest))
+
+    def test_archived_failure_via_trace_cli(self):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            main(["trace", "--rate", ".5", "--duration", "1000", "--trial-index", "382"])
+        output.seek(0)
+        counts = {"open":0, "filtered":0}
+        for row in csv.DictReader(output):
+            if row["event"] == "counted":
+                counts[row["arm"]] += 1
+        self.assertEqual(counts, {"open":170, "filtered":59})
 
     def test_stationary_analytic_controls(self):
         for r in controls():

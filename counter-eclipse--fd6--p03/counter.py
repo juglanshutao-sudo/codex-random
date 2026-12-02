@@ -1,5 +1,6 @@
 """Event-driven stationary counter and mean-response inversions."""
 from dataclasses import dataclass
+from fractions import Fraction
 import hashlib
 import math
 import random
@@ -116,6 +117,7 @@ def single(count, duration, tau=1., a=1.):
         raise ValueError("count must be a nonnegative integer")
     if not 0 < a <= 1:
         raise ValueError("transmission must be in (0,1]")
+    duration, a = float(duration), float(a)
     if count == 0:
         return Estimate("zero_count")
     if tau == 0:
@@ -133,18 +135,36 @@ def dual(open_count, open_time, filtered_count, filtered_time, tau=1., a=.35):
     for count in (open_count, filtered_count):
         if count < 0 or not isinstance(count, int):
             raise ValueError("counts must be nonnegative integers")
+    # Decimal CLI tokens and the shortest decimal repr of API floats specify
+    # physical inputs. Integer cross-products preserve exact count-ratio ties.
+    t_open = Fraction(str(open_time))
+    t_filtered = Fraction(str(filtered_time))
+    transmission_fraction = Fraction(str(a))
     if tau == 0:
         # No loss. MLE under independent Poisson exposure with known attenuation.
         total = open_count + filtered_count
         if total == 0:
             return Estimate("zero_both")
-        return Estimate("ok", total / (open_time + a * filtered_time))
+        return Estimate("ok", float(total / (t_open + transmission_fraction * t_filtered)))
     if open_count == 0 or filtered_count == 0:
         status = "zero_both" if open_count == filtered_count else ("zero_open" if not open_count else "zero_filtered")
         return Estimate(status)
-    log_ratio = math.log((filtered_count / filtered_time) / (a * (open_count / open_time)))
-    rate = log_ratio / ((1 - a) * tau)
-    return Estimate("ok", rate) if rate > 0 else Estimate("nonpositive")
+    ratio = filtered_count * t_open / (open_count * t_filtered * transmission_fraction)
+    excess = ratio.numerator - ratio.denominator
+    if excess <= 0:
+        return Estimate("nonpositive")
+    if excess <= ratio.denominator:
+        log_ratio = math.log1p(excess / ratio.denominator)
+    else:
+        try:
+            log_ratio = math.log(float(ratio))
+        except OverflowError:
+            log_ratio = math.log(ratio.numerator) - math.log(ratio.denominator)
+    scale = float(1 - transmission_fraction) * tau
+    if scale == 0:
+        return Estimate("out_of_range")
+    rate = log_ratio / scale
+    return Estimate("ok", rate) if 0 < rate < math.inf else Estimate("out_of_range")
 
 
 def branch(rate, tau=1.):
