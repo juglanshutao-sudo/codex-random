@@ -1,0 +1,331 @@
+{
+  "schema": 1,
+  "people": {
+    "@I1@": "阿荷 /石/",
+    "@I2@": "阿澜 /石/",
+    "@I3@": "阿汀 /石/",
+    "@I4@": "柏舟 /韩/",
+    "@I5@": "岸青 /黎/",
+    "@I6@": "岑 /黎/"
+  },
+  "events": {
+    "@I1@.BIRT": {
+      "assertions": [
+        {
+          "event_line": 7,
+          "date_line": 8,
+          "raw": "AFT 1932",
+          "sources": [
+            {
+              "line": 9,
+              "source": "@S1@",
+              "pages": [
+                "码头簿·第三叶"
+              ]
+            }
+          ]
+        }
+      ],
+      "record_line": 5,
+      "observed_lower": "1932-01-01",
+      "observed_upper": null,
+      "lower": "1932-01-01",
+      "upper": "1931-03-31",
+      "lower_edge": null,
+      "upper_edge": 6
+    },
+    "@I1@.DEAT": {
+      "assertions": [],
+      "record_line": 5,
+      "observed_lower": null,
+      "observed_upper": null,
+      "lower": "1932-01-01",
+      "upper": null,
+      "lower_edge": 0,
+      "upper_edge": null
+    },
+    "@I2@.BIRT": {
+      "assertions": [],
+      "record_line": 12,
+      "observed_lower": null,
+      "observed_upper": null,
+      "lower": "1932-01-01",
+      "upper": "1931-03-31",
+      "lower_edge": 6,
+      "upper_edge": 7
+    },
+    "@I2@.DEAT": {
+      "assertions": [],
+      "record_line": 12,
+      "observed_lower": null,
+      "observed_upper": null,
+      "lower": "1932-01-01",
+      "upper": null,
+      "lower_edge": 1,
+      "upper_edge": null
+    },
+    "@I3@.BIRT": {
+      "assertions": [
+        {
+          "event_line": 19,
+          "date_line": 20,
+          "raw": "BET 1928 AND MAR 1931",
+          "sources": [
+            {
+              "line": 21,
+              "source": "@S2@",
+              "pages": [
+                "手抄本·第七叶"
+              ]
+            }
+          ]
+        }
+      ],
+      "record_line": 17,
+      "observed_lower": "1928-01-01",
+      "observed_upper": "1931-03-31",
+      "lower": "1932-01-01",
+      "upper": "1931-03-31",
+      "lower_edge": 7,
+      "upper_edge": null
+    },
+    "@I3@.DEAT": {
+      "assertions": [],
+      "record_line": 17,
+      "observed_lower": null,
+      "observed_upper": null,
+      "lower": "1932-01-01",
+      "upper": null,
+      "lower_edge": 2,
+      "upper_edge": null
+    },
+    "@I4@.BIRT": {
+      "assertions": [
+        {
+          "event_line": 33,
+          "date_line": 34,
+          "raw": "1 MAR 1912",
+          "sources": []
+        }
+      ],
+      "record_line": 31,
+      "observed_lower": "1912-03-01",
+      "observed_upper": "1912-03-01",
+      "lower": "1912-03-01",
+      "upper": "1912-02-29",
+      "lower_edge": null,
+      "upper_edge": 3
+    },
+    "@I4@.DEAT": {
+      "assertions": [
+        {
+          "event_line": 35,
+          "date_line": 36,
+          "raw": "29 FEB 1912",
+          "sources": []
+        }
+      ],
+      "record_line": 31,
+      "observed_lower": "1912-02-29",
+      "observed_upper": "1912-02-29",
+      "lower": "1912-03-01",
+      "upper": "1912-02-29",
+      "lower_edge": 3,
+      "upper_edge": null
+    },
+    "@I5@.BIRT": {
+      "assertions": [
+        {
+          "event_line": 39,
+          "date_line": 40,
+          "raw": "ABT 1870",
+          "sources": []
+        }
+      ],
+      "record_line": 37,
+      "observed_lower": null,
+      "observed_upper": null,
+      "lower": null,
+      "upper": null,
+      "lower_edge": null,
+      "upper_edge": null
+    },
+    "@I5@.DEAT": {
+      "assertions": [],
+      "record_line": 37,
+      "observed_lower": null,
+      "observed_upper": null,
+      "lower": null,
+      "upper": null,
+      "lower_edge": null,
+      "upper_edge": null
+    },
+    "@I6@.BIRT": {
+      "assertions": [
+        {
+          "event_line": 47,
+          "date_line": 48,
+          "raw": "1900",
+          "sources": []
+        },
+        {
+          "event_line": 49,
+          "date_line": 50,
+          "raw": "1910",
+          "sources": []
+        }
+      ],
+      "record_line": 45,
+      "observed_lower": "1900-01-01",
+      "observed_upper": "1910-12-31",
+      "lower": "1900-01-01",
+      "upper": "1905-12-31",
+      "lower_edge": null,
+      "upper_edge": 5
+    },
+    "@I6@.DEAT": {
+      "assertions": [
+        {
+          "event_line": 51,
+          "date_line": 52,
+          "raw": "1905",
+          "sources": []
+        }
+      ],
+      "record_line": 45,
+      "observed_lower": "1905-01-01",
+      "observed_upper": "1905-12-31",
+      "lower": "1905-01-01",
+      "upper": "1905-12-31",
+      "lower_edge": null,
+      "upper_edge": null
+    }
+  },
+  "edges": [
+    {
+      "left": "@I1@.BIRT",
+      "right": "@I1@.DEAT",
+      "rule": "life-order",
+      "lines": [
+        5
+      ]
+    },
+    {
+      "left": "@I2@.BIRT",
+      "right": "@I2@.DEAT",
+      "rule": "life-order",
+      "lines": [
+        12
+      ]
+    },
+    {
+      "left": "@I3@.BIRT",
+      "right": "@I3@.DEAT",
+      "rule": "life-order",
+      "lines": [
+        17
+      ]
+    },
+    {
+      "left": "@I4@.BIRT",
+      "right": "@I4@.DEAT",
+      "rule": "life-order",
+      "lines": [
+        31
+      ]
+    },
+    {
+      "left": "@I5@.BIRT",
+      "right": "@I5@.DEAT",
+      "rule": "life-order",
+      "lines": [
+        37
+      ]
+    },
+    {
+      "left": "@I6@.BIRT",
+      "right": "@I6@.DEAT",
+      "rule": "life-order",
+      "lines": [
+        45
+      ]
+    },
+    {
+      "left": "@I1@.BIRT",
+      "right": "@I2@.BIRT",
+      "rule": "birth-family",
+      "lines": [
+        11,
+        14,
+        15,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "left": "@I2@.BIRT",
+      "right": "@I3@.BIRT",
+      "rule": "birth-family",
+      "lines": [
+        16,
+        23,
+        24,
+        28,
+        29,
+        30
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "origin": "@I1@.BIRT",
+      "target": "@I3@.BIRT",
+      "lower": "1932-01-01",
+      "upper": "1931-03-31",
+      "day_gap": 276,
+      "path": [
+        6,
+        7
+      ],
+      "scope": "family-model"
+    },
+    {
+      "origin": "@I4@.BIRT",
+      "target": "@I4@.DEAT",
+      "lower": "1912-03-01",
+      "upper": "1912-02-29",
+      "day_gap": 1,
+      "path": [
+        3
+      ],
+      "scope": "individual"
+    }
+  ],
+  "pending": [
+    {
+      "code": "approximate-date",
+      "lines": [
+        40
+      ],
+      "detail": "@I5@ BIRT ABT 1870"
+    },
+    {
+      "code": "alternative-claims",
+      "lines": [
+        48,
+        50
+      ],
+      "detail": "@I6@ BIRT 有多个说法，年代界覆盖全部候选"
+    },
+    {
+      "code": "unconfirmed-birth-family",
+      "lines": [
+        44,
+        41,
+        42
+      ],
+      "detail": "@I5@ → @F3@ 出生时家庭关系未确立"
+    }
+  ]
+}

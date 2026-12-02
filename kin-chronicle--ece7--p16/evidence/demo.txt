@@ -1,0 +1,17 @@
+谱牒年界  人物 6 ｜ 冲突见证 2 ｜ 待核 3
+
+1. 出生家庭关系前提  下界 1932-01-01 晚于上界 1931-03-31，相差 276 天
+  下界 @I1@.BIRT  L8 AFT 1932 [@S1@ 码头簿·第三叶]
+  @I1@.BIRT → @I2@.BIRT  家庭成员出生 ≤ 子女出生  L11,L14,L15,L25,L26,L27
+  @I2@.BIRT → @I3@.BIRT  家庭成员出生 ≤ 子女出生  L16,L23,L24,L28,L29,L30
+  上界 @I3@.BIRT  L20 BET 1928 AND MAR 1931 [@S2@ 手抄本·第七叶]
+
+2. 个人年代  下界 1912-03-01 晚于上界 1912-02-29，相差 1 天
+  下界 @I4@.BIRT  L34 1 MAR 1912
+  @I4@.BIRT → @I4@.DEAT  出生 ≤ 死亡  L31
+  上界 @I4@.DEAT  L36 29 FEB 1912
+
+待核记录
+  L40  approximate-date  @I5@ BIRT ABT 1870
+  L48, L50  alternative-claims  @I6@ BIRT 有多个说法，年代界覆盖全部候选
+  L44, L41, L42  unconfirmed-birth-family  @I5@ → @F3@ 出生时家庭关系未确立
