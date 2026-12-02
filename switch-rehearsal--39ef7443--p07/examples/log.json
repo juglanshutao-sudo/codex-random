@@ -1,0 +1,11 @@
+{
+  "board_id": "pause-board",
+  "source": "作者手写的合成试次，observed 为示例记录，无真人参与",
+  "trials": [
+    {"id":"edge", "target":"help", "observed":"help", "end_ms":1800, "presses_ms":[600,620,1200]},
+    {"id":"same", "target":"again", "observed":"again", "end_ms":1000, "presses_ms":[150,450]},
+    {"id":"late", "target":"stop", "observed":null, "end_ms":3200, "presses_ms":[2500,3000]},
+    {"id":"cut", "target":"water", "end_ms":800, "presses_ms":[720]},
+    {"id":"unknown", "end_ms":2400, "presses_ms":[620,1900]}
+  ]
+}

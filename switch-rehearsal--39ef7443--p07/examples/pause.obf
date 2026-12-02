@@ -1,0 +1,12 @@
+{
+  "format": "open-board-0.1", "id": "pause-board", "locale": "zh-CN",
+  "name": "休息时沟通板", "description_html": "单页文字沟通板，用于离线扫选排练。",
+  "license": {"type": "CC0", "copyright_notice": "Switch Rehearsal contributors"},
+  "buttons": [
+    {"id":"again", "label":"再来一次"}, {"id":"water", "label":"喝水"},
+    {"id":"stop", "label":"停一下"}, {"id":"help", "label":"帮我"},
+    {"id":"ok", "label":"好了"}
+  ],
+  "grid": {"rows":2, "columns":3, "order":[["again",null,"water"],["stop","help","ok"]]},
+  "images": [], "sounds": []
+}
