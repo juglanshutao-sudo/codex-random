@@ -170,6 +170,23 @@ class BoundaryTests(unittest.TestCase):
         with self.assertRaises(choir.DataError):
             choir.patterns("\n".join(assignments(11)), 11)
 
+    def test_bounded_traversal_and_heuristic_cover(self):
+        for width in range(1, 8):
+            ordered = list(choir.search_order(width, 1))
+            self.assertEqual(set(ordered), set(assignments(width)))
+            self.assertEqual(len(ordered), 2**width)
+            self.assertEqual(ordered[:2], ["0"*width, "1"*width])
+        pins = [f"x{i}" for i in range(6)]
+        c = choir.parse_circuit("\n".join([f"INPUT({n})" for n in pins] +
+                                          [f"OUTPUT({n})" for n in pins]))
+        r = choir.analyze(c, [], 24)
+        self.assertFalse(r["search"]["exhaustive"])
+        self.assertFalse(r["compaction"]["minimum_additions_proven_in_pool"])
+        pool = list(choir.search_order(6, 24))[:24]
+        full = choir.analyze(c, pool, 0)
+        self.assertEqual(set(map(frozenset, r["final_classes"])),
+                         set(map(frozenset, full["initial_classes"])))
+
     def test_maximum_output_word(self):
         pins = [f"x{i}" for i in range(8)]
         c = choir.parse_circuit("\n".join([f"INPUT({p})" for p in pins] +
