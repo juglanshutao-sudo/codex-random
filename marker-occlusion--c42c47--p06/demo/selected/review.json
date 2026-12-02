@@ -1,0 +1,51 @@
+{
+  "source": "masked.c3d",
+  "source_sha256": "6f5fa6db50882be7f1c24ed01ffbebff0d4b55e65d019de955067e31ede935ab",
+  "target": "R.ASIS",
+  "donors": [
+    "L.ASIS",
+    "R.PSIS",
+    "L.PSIS"
+  ],
+  "calibration": [
+    0,
+    44
+  ],
+  "tolerance_mm": 8.0,
+  "first_frame": 0,
+  "rate_hz": 150.0,
+  "units": "mm",
+  "gaps": [
+    {
+      "first": 80,
+      "last": 94,
+      "status": "refused",
+      "selected": false,
+      "reasons": [
+        "holdout_error"
+      ],
+      "holdout_n": 30,
+      "holdout_p95_mm": 22.490189626482795
+    },
+    {
+      "first": 125,
+      "last": 129,
+      "status": "refused",
+      "selected": false,
+      "reasons": [
+        "few_donors"
+      ],
+      "holdout_n": 30,
+      "holdout_p95_mm": 7.28201849863832
+    },
+    {
+      "first": 295,
+      "last": 309,
+      "status": "eligible",
+      "selected": true,
+      "reasons": [],
+      "holdout_n": 30,
+      "holdout_p95_mm": 6.655667855327642
+    }
+  ]
+}
