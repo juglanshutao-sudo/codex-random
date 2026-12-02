@@ -25,7 +25,7 @@
   "run": "python service_delta.py examples/before examples/after.zip --start 2026-12-24 --end 2026-12-27 --out my-report",
   "version": "3.0.0",
   "stage": "V3",
-  "status": "review",
+  "status": "已完成",
   "demo": "evidence/demo/report.json",
   "evidence": [
     "evidence/v0.json",
@@ -39,5 +39,8 @@
     "evidence/origin-comparison.jsonl"
   ],
   "license": "MIT (original code, fictional GTFS inputs and documentation)",
-  "review": "reviews/review_tools.md"
+  "review": "reviews/README.md",
+  "independent_review_records": [
+    "reviews/final-tools.md"
+  ]
 }

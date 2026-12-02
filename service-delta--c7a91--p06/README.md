@@ -66,3 +66,5 @@ python examples/verify_mbta.py /tmp/mbta-20261118.zip /tmp/mbta-20261120.zip
 ### 核对相同钟点的起点变更
 
 若两个版本的站点 ID 保持一致，可加 `--by-origin`。它同时按首站 ID 和发车时间抵消班次。某组含未知首站时，报表会标明无法核对。站点重新编号应先在数据源确认映射。运行 `python examples/compare_origins.py` 可重建一个路线、方向、班次号与时刻都相同、只有起点从 Q 移到 W 的样例：默认模式为零变动，按起点核对为 Q 减一班、W 增一班。[两种核对口径的带来源结果](evidence/origin-comparison.jsonl)
+
+[最终独立复验与首轮问题记录](reviews/README.md)
