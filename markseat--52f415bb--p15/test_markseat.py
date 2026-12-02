@@ -13,6 +13,35 @@ class MarkTests(unittest.TestCase):
     def tearDown(self):
         self.font.close()
 
+    def test_latin_and_private_use_alias_workflow(self):
+        from alias_check import run
+        result=run()
+        self.assertEqual(result['verified']['placed'],[323,537])
+
+    def test_calibrated_demo_roundtrip(self):
+        from review_demo import run
+        with tempfile.TemporaryDirectory(dir=FONT.parent.parent) as d:
+            result=run(Path(d)/'session')
+            self.assertEqual(result['overlapping_groups'],0)
+            self.assertEqual(result['queue'][0],'J')
+            self.assertEqual(result['verified']['J']['placed'],[137,714])
+            report=m.read(Path(d)/'session/training/priority-heldout-summary.json')
+            self.assertEqual(report['lower_priority']['above_tolerance'],9)
+            self.assertEqual(report['review_first']['above_tolerance'],24)
+
+    def test_calibration_thresholds_and_empty_bin(self):
+        import triage
+        model={'refs':[{'X':[0.0],'split_group':'x'}]}
+        policy,raw=triage.calibrate(model,[],1000,.05)
+        decision=triage.decision(policy,.05,[1],'glyph')
+        self.assertEqual(decision['band'],'medium')
+        self.assertTrue(decision['review_first'])
+        self.assertIn('few calibration groups',decision['reasons'])
+        self.assertIn('outside training feature range',decision['reasons'])
+        for t in [0,float('nan'),float('inf'),-1]:
+            with self.assertRaises(ValueError):
+                triage.calibrate(model,[],1000,t)
+
     def test_real_source_anchor(self):
         info=m.mark_table(self.font)
         self.assertEqual(info['class'],1)
