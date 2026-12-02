@@ -1,0 +1,12 @@
+{
+  "task_id": "dot-v4-atlas-p11-save-01-final-review",
+  "revision": 1,
+  "mode": "final_review",
+  "parent_task": "dot-v4-atlas-p11-save-01",
+  "candidate": "94bfe487d4b6b1a989623382713982e67bca9145",
+  "baseline": "e94dca6e13e451c4b6dbdb9ddc6c999476ceb0f1",
+  "target_role": "independent baseline reviewer, uninvolved in implementation",
+  "scope": "P11 only, review and test, no source writes, no merge",
+  "acceptance": "Verify scoped diff; independently test the same-order and cross-order stale flows, fallback/legacy paths and normal mechanics; real browser if supported. Report risks, what was not independently executed, and pass or changes needed.",
+  "state": "pending dispatch"
+}
