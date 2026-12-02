@@ -112,14 +112,16 @@
       "title": "灯光走谱",
       "category": "D",
       "owner": "/root/p07",
-      "status": "V1 已冻结，独立评审与修正中",
+      "status": "研发与独立复验通过，等待主分支整合",
       "exploration": false,
       "reviews": [
+        "reviews/final.md",
         "reviews/ordinary.md"
       ],
-      "tested_commit": null,
-      "source_commit": "d3196a392e4eb12d23c3f3d2fc5fd40f1206e95a",
-      "evidence": "README.md"
+      "tested_commit": "a5d62a72bf4282acccb141add07ec9118be26af1",
+      "source_commit": "a5d62a72bf4282acccb141add07ec9118be26af1",
+      "evidence": "evidence/v3/comparison.txt",
+      "demand_evidence": "METHOD.md"
     },
     "P08": {
       "directory": "shapeledger--13021313--p08",
