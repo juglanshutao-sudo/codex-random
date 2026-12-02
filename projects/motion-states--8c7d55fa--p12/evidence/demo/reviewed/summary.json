@@ -1,0 +1,29 @@
+{
+  "schema": "motion-states/1",
+  "analysis": "17bade196707d8b068cc8afc20dfbad6c380b1f0b37c45942eda9af8ce5a445a",
+  "sha256": {
+    "model": "b8de14736bf37111a1c2149be482edf16a193e782b0318c2e50090daa33cc7ae",
+    "observations": "e23427ecddda11c954b43f80a2f12ba3a57ef3759ce75662e7736d89207c7f6f"
+  },
+  "threshold": 0.8,
+  "state_labels": [
+    "S0",
+    "S1",
+    "S2"
+  ],
+  "reviewed_points": 1,
+  "sequences": [
+    {
+      "sequence": "shift-401",
+      "n": 192,
+      "log_density": -585.1878896741664,
+      "mean_log_density": -3.04785359205295,
+      "flagged": 39,
+      "state_samples": [
+        53,
+        111,
+        28
+      ]
+    }
+  ]
+}

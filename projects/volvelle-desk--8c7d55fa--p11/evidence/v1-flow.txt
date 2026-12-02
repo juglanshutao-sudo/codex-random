@@ -1,0 +1,13 @@
+edit examples/cabinet.json --set 3 盐白书纸 蓝匣 · 08 层 -o v2.json => 0 设计已保存 · 8 档 · 可撤销 1 步 · v2.json
+edit v2.json --move 3 1 -o v3.json => 0 设计已保存 · 8 档 · 可撤销 2 步 · v3.json
+edit v3.json --add 朱墨手抄 红一 -o v4.json => 0 设计已保存 · 9 档 · 可撤销 3 步 · v4.json
+edit v4.json --drop 9 -o v5.json => 0 设计已保存 · 8 档 · 可撤销 4 步 · v5.json
+edit v5.json --undo -o v6.json => 0 设计已保存 · 9 档 · 可撤销 3 步 · v6.json
+edit v6.json --drop 9 -o ready.json => 0 设计已保存 · 8 档 · 可撤销 4 步 · ready.json
+build ready.json -o packet => 0 packet · 8 档全通过 · 2 页 A4 · 字形 NotoSansCJKsc-Regular
+check packet => 0 通过 · SVG 与两页 PDF 显像一致
+edit examples/cabinet.json --add 云母描图 X -o invalid.json => 2 转盘密窗 · 重复名称 '云母描图'
+build ready.json -o packet => 2 转盘密窗 · 输出路径 packet 已存在，请指定新的目录
+edit examples/cabinet.json --set 2 苔绿棉纸 绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿 -o oversize.json => 0 设计已保存 · 8 档 · 可撤销 1 步 · oversize.json
+build oversize.json -o bad => 2 转盘密窗 · 文字 '绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿绿' 在可用空间中低于 2.8 mm，请缩短或减少档位。
+PASS · 另存、移动、增删、撤销、重开印件、出错恢复均符合预期

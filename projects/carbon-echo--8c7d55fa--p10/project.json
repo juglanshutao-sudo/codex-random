@@ -1,0 +1,15 @@
+{
+  "batch_id": "20261201-8c7d55fa",
+  "project_id": "20261201-8c7d55fa-P10",
+  "title": "复写纸回声",
+  "category": "A",
+  "core_mechanism": "逐点笔压按纸层门槛传递，固定种子控制断线与纤维，观看、重放、导出共享四张印版。",
+  "path": "projects/carbon-echo--8c7d55fa--p10",
+  "purpose": "用同一条笔迹绘制、比较和带走四层不同的复写纸印。",
+  "owner": "/root/p10",
+  "status": "ready_for_review",
+  "version": "v3.0.0-rc1",
+  "run": "python3 -m http.server 8210 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "verification.md"
+}

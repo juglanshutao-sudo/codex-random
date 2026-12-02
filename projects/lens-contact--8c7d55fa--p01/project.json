@@ -1,0 +1,17 @@
+{
+  "batch_id": "20261201-8c7d55fa",
+  "project_id": "20261201-8c7d55fa-P01",
+  "title": "擦边透光",
+  "category": "F",
+  "core_mechanism": "圆透镜解析基线与稳定弓形级数对照，用独立高精度积分复算掠触极限",
+  "path": "projects/lens-contact--8c7d55fa--p01",
+  "purpose": "计算近外切圆盘的遮挡交叠面积并区分输入量化和求值误差",
+  "owner": "/root/p01",
+  "status": "awaiting_independent_review",
+  "version": "V3-author",
+  "run": "python study.py run && python study.py sensitivity && python plot.py",
+  "demo": "results/diagnostic.png",
+  "review": [],
+  "tests": "python -m unittest -v",
+  "demo_command": "python study.py case --ratio 1/2 --k 44"
+}

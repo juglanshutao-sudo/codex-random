@@ -1,0 +1,44 @@
+{
+  "persistent": {
+    "acc_map": 0.9036458333333334,
+    "acc_viterbi": 0.8841145833333335,
+    "acc_gmm": 0.69921875,
+    "mean_log_hmm": -2.9831449195310342,
+    "mean_log_gmm": -3.233072863077377,
+    "mean_confidence": 0.9213604834305126,
+    "low_fraction": 0.14583333333333334,
+    "low_error_rate": 0.37797619047619047,
+    "high_error_rate": 0.048272357723577235,
+    "map_gmm_wins": 12
+  },
+  "iid": {
+    "acc_map": 0.5008680555555556,
+    "acc_viterbi": 0.4639756944444444,
+    "acc_gmm": 0.7087673611111112,
+    "mean_log_hmm": -3.444428461502341,
+    "mean_log_gmm": -3.2292130304055378,
+    "mean_confidence": 0.8118022064887667,
+    "low_fraction": 0.4123263888888889,
+    "low_error_rate": 0.5242105263157895,
+    "high_error_rate": 0.4815361890694239,
+    "map_gmm_wins": 0
+  },
+  "shifted": {
+    "acc_map": 0.3624131944444444,
+    "acc_viterbi": 0.3606770833333333,
+    "acc_gmm": 0.48871527777777773,
+    "mean_log_hmm": -3.3622100286879193,
+    "mean_log_gmm": -3.8139110790291872,
+    "mean_confidence": 0.9448300050244604,
+    "low_fraction": 0.10199652777777778,
+    "low_error_rate": 0.851063829787234,
+    "high_error_rate": 0.6133397776703722,
+    "map_gmm_wins": 0
+  },
+  "steel": {
+    "hmm_ll_per_sample": -3.9617168524834256,
+    "gmm_ll_per_sample": -4.755334420033918,
+    "days_hmm_better": 7
+  }
+}
+

@@ -1,0 +1,13 @@
+-m unittest discover -s tests -v | exit=0 | 0.25s
+oracle_library.py | exit=0 | 1.28s
+demo.py <fresh>/demo | exit=0 | 1.22s
+study.py run <fresh>/study | exit=0 | 2.22s
+stress.py <fresh>/v3 --model <fresh>/demo/model.json --trials <fresh>/study/synthetic-trials.csv | exit=0 | 0.58s
+motion_states.py calibrate <fresh>/demo/model.json <fresh>/v3/calibration.csv <fresh>/ref.json | exit=0 | 0.22s
+motion_states.py decode <fresh>/demo/model.json examples/compressor-holdout.csv <fresh>/checked --reference <fresh>/ref.json | exit=0 | 0.11s
+motion_states.py decode <fresh>/demo/model.json examples/compressor-holdout.csv <fresh>/checked | exit=2 | 0.10s
+demo: 13 stored files exactly reproduced
+study: 6 stored files exactly reproduced
+v3: 4 stored files exactly reproduced
+All internal documentation links resolved.
+Calibration: {'sequence': 'shift-401', 'n': 192, 'log_density': -585.1878896741664, 'mean_log_density': -3.04785359205295, 'flagged': 39, 'state_samples': [52, 112, 28], 'reference_count': 39, 'rank_p': 0.2, 'distribution_alert': False}
