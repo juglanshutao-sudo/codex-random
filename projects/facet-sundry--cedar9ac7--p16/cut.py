@@ -50,6 +50,9 @@ def load_scene(path):
             area = np.sum(v[:,0]*np.roll(v[:,1],-1) - np.roll(v[:,0],-1)*v[:,1])
             if area < 0:
                 v = v[::-1]
+            # The same outline can start at any vertex, including in material sampling.
+            first = np.lexsort((v[:,1],v[:,0]))[0]
+            v = np.roll(v,-first,axis=0)
             edges = np.roll(v,-1,axis=0) - v
             lengths = np.hypot(edges[:,0],edges[:,1])
             if (lengths <= .001).any():
@@ -81,7 +84,7 @@ def backdrop(x,y,c):
     # A warm sky, a half-tone sun, low horizon and long lines of retreating water.
     tone = .06 + .13*np.clip(y/600,0,1) + .05*np.sin(x/455)
     sky = mix(c['paper'],np.array([251,209,159],np.float32),tone[...,None])
-    radius = np.hypot(x-530,y-306)
+    radius = np.hypot(x-507,y-271)
     sun = smooth(147.0-radius)
     screen = (np.cos(y*1.33) + np.cos(x*1.33)) * .021
     sky = mix(sky,c['sun'],(sun*(.95+screen))[...,None])
@@ -132,7 +135,13 @@ def pane(region,x,y,v,normals,pigment,width,light,c,scale):
     # Tint transmitted scenery more strongly inside thicker, deeper pieces.
     center = np.clip(d/(width*5),0,1)
     variability = float(np.sin(v[0,0]*.13 + v[0,1]*.073))
-    body = mix(c[pigment],through,(.17+.096*(1-center)+.045*variability)[...,None])
+    transmission = .29 + .115*(1-center) + .045*variability
+    # Clearer crown glass carries the solar disk across multiple adjoining panes.
+    clarity = {'deep': .04, 'blue': .09, 'teal': .15, 'mist': .30,
+               'pale': .34, 'foam': .38}[pigment]
+    crown = np.clip((465-ty)/140,0,1)
+    transmission = np.clip(transmission + clarity*crown,0,.86)
+    body = mix(c[pigment],through,transmission[...,None])
     strength = .075 + .75*np.minimum(slope,1)
     col = mix(body,reflects,strength[...,None])
     line = np.clip(1-abs(d-.65)/.68,0,1)
