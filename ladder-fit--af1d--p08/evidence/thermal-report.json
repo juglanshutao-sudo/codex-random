@@ -1,0 +1,154 @@
+{
+  "status": "infeasible",
+  "counts": {
+    "assembled": 2,
+    "feasible": 0,
+    "voltage_only": 0,
+    "current_only": 0,
+    "both": 0,
+    "power_only": 2,
+    "voltage_power": 0,
+    "current_power": 0,
+    "voltage_current_power": 0
+  },
+  "limits": {
+    "target_v": 6.0,
+    "max_error_v": 0.5,
+    "max_source_ma": 7.0
+  },
+  "pairs": [],
+  "diagnostics": {
+    "least_power_excess_within_voltage_current": {
+      "top": "FIXED",
+      "bottom": "TRIM",
+      "top_ohm": 1000.0,
+      "bottom_ohm": 1050.0,
+      "low_v": 5.830334190231363,
+      "high_v": 6.431554524361949,
+      "nom_v": 6.146341463414634,
+      "open_nom_v": 6.146341463414634,
+      "worst_error_v": 0.43155452436194897,
+      "peak_source_ma": 6.169665809768637,
+      "nom_source_ma": 5.853658536585366,
+      "nom_bottom_ma": 5.853658536585366,
+      "nom_load_ma": 0,
+      "nominal_power": {
+        "top_mw": 34.26531826293873,
+        "bottom_mw": 35.97858417608566
+      },
+      "power_rating_check": "over_rating",
+      "power": {
+        "top": {
+          "peak_mw": 38.064776204228096,
+          "max_mw": 62.5,
+          "headroom_mw": 24.4352237957719,
+          "witness": {
+            "vin_v": 12.0,
+            "top_ohm": 1000.0,
+            "bottom_ohm": 945.0,
+            "load_ohm": null
+          }
+        },
+        "bottom": {
+          "peak_mw": 36.0,
+          "max_mw": 35.99,
+          "headroom_mw": -0.01,
+          "witness": {
+            "vin_v": 12.0,
+            "top_ohm": 1000.0,
+            "bottom_ohm": 1000.0,
+            "load_ohm": null
+          }
+        }
+      },
+      "over_voltage_allowance_v": 0,
+      "over_budget_ma": 0,
+      "corners": {
+        "low_v": {
+          "vin_v": 12.0,
+          "top_ohm": 1000.0,
+          "bottom_ohm": 945.0,
+          "load_ohm": null
+        },
+        "high_v": {
+          "vin_v": 12.0,
+          "top_ohm": 1000.0,
+          "bottom_ohm": 1155.0,
+          "load_ohm": null
+        },
+        "peak_source_ma": {
+          "vin_v": 12.0,
+          "top_ohm": 1000.0,
+          "bottom_ohm": 945.0,
+          "load_ohm": null
+        }
+      }
+    },
+    "smallest_voltage_error": {
+      "top": "FIXED",
+      "bottom": "TRIM",
+      "top_ohm": 1000.0,
+      "bottom_ohm": 1050.0,
+      "low_v": 5.830334190231363,
+      "high_v": 6.431554524361949,
+      "nom_v": 6.146341463414634,
+      "open_nom_v": 6.146341463414634,
+      "worst_error_v": 0.43155452436194897,
+      "peak_source_ma": 6.169665809768637,
+      "nom_source_ma": 5.853658536585366,
+      "nom_bottom_ma": 5.853658536585366,
+      "nom_load_ma": 0,
+      "nominal_power": {
+        "top_mw": 34.26531826293873,
+        "bottom_mw": 35.97858417608566
+      },
+      "power_rating_check": "over_rating",
+      "power": {
+        "top": {
+          "peak_mw": 38.064776204228096,
+          "max_mw": 62.5,
+          "headroom_mw": 24.4352237957719,
+          "witness": {
+            "vin_v": 12.0,
+            "top_ohm": 1000.0,
+            "bottom_ohm": 945.0,
+            "load_ohm": null
+          }
+        },
+        "bottom": {
+          "peak_mw": 36.0,
+          "max_mw": 35.99,
+          "headroom_mw": -0.01,
+          "witness": {
+            "vin_v": 12.0,
+            "top_ohm": 1000.0,
+            "bottom_ohm": 1000.0,
+            "load_ohm": null
+          }
+        }
+      },
+      "over_voltage_allowance_v": 0,
+      "over_budget_ma": 0,
+      "corners": {
+        "low_v": {
+          "vin_v": 12.0,
+          "top_ohm": 1000.0,
+          "bottom_ohm": 945.0,
+          "load_ohm": null
+        },
+        "high_v": {
+          "vin_v": 12.0,
+          "top_ohm": 1000.0,
+          "bottom_ohm": 1155.0,
+          "load_ohm": null
+        },
+        "peak_source_ma": {
+          "vin_v": 12.0,
+          "top_ohm": 1000.0,
+          "bottom_ohm": 945.0,
+          "load_ohm": null
+        }
+      }
+    }
+  }
+}
