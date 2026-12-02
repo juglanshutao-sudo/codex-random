@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cc15d0bdd0",
+  "project_id": "20261202-cc15d0bdd0-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "title": "顺序留下多少分",
+  "category": "F",
+  "project_path": "crossover-ledger--cc15d0bdd0--p01",
+  "purpose": "交叉试验设计者比较配对与仅首期估计",
+  "main_user_action": "输入携带效应、个体差异与分组，输出理论偏差、MSE交点及模拟分布",
+  "core_mechanism": "分序列AB/BA对照，用闭式期望交叉核对独立蒙特卡洛并揭示首期估计的代价",
+  "distinct_from_related_projects": "drift-chopper 比较传感器消漂；本作衡量干预序列残留与估计误差",
+  "exploration": true,
+  "demand_driven": false,
+  "version": "V1",
+  "status": "V1 已实现，独立审查中",
+  "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P01/",
+  "run": "python -B crossover.py analyze results/example.csv",
+  "demo": "results/comparison.png"
+}
