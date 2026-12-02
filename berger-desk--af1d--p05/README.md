@@ -62,3 +62,7 @@ FIDE 的一般竞赛规程要求循环赛使用 Berger 表进行配对。实际�
 | [Vega 官方功能说明](https://www.vegachess.com/v/index.html) | 参照其个人单循环及双循环排程能力，增加针对外部 CSV 的事后逐行审核。 |
 
 三个参照中，FIDE 的排程数据经过直接运行比对，另两项依据官方文档比较功能。Berger Desk 为独立审核工具；尚无国际棋联软件认证。项目负责人为本批 P05（/root/p05），目录为 berger-desk--af1d--p05。
+
+### 定位缺赛果与查阅历轮积分
+
+V2 的 --require-final 会给每场未录入比赛返回源表物理行、轮次和双方签号。在打乱的成绩表中仍能直接找到对应单元格，临时积分也保留。V3 增加 --timeline，按比赛轮次重建从开赛到每一轮的共享名次、积分与尚缺场数；未来轮次的结果不会计入较早的截面。运行 `python berger.py audit data/roster.csv data/final.csv --timeline --json`。[五轮实算记录](evidence/timeline.json)

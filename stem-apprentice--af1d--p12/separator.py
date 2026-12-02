@@ -3,6 +3,10 @@ import json
 import os
 import re
 import tempfile
+import struct
+import warnings
+import zipfile
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -16,8 +20,12 @@ LABEL = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,62}\Z")
 def read_wav(path):
     path = Path(path)
     try:
-        rate, raw = wavfile.read(path)
-    except (OSError, ValueError, EOFError) as exc:
+        with warnings.catch_warnings():
+            # scipy can otherwise return a shorter, apparently valid recording.
+            warnings.filterwarnings("error", message=".*(EOF|incomplete|truncated).*",
+                                    category=wavfile.WavFileWarning)
+            rate, raw = wavfile.read(path)
+    except (OSError, ValueError, EOFError, struct.error, wavfile.WavFileWarning) as exc:
         raise ValueError(f"Cannot read WAV {path}: {exc}") from exc
     if not 8000 <= rate <= 192000 or raw.ndim not in (1, 2) or not len(raw):
         raise ValueError(f"{path}: expected a nonempty 8–192 kHz mono or stereo WAV")
@@ -183,7 +191,7 @@ def load_model(path):
                     not np.isfinite(basis).all() or np.any(basis < 0) or np.any(basis.sum(axis=0) <= 0)):
                 raise ValueError("invalid spectral dictionary")
             return Model(rate, size, rank, labels, basis)
-    except (ValueError, KeyError, TypeError, EOFError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, EOFError, OSError, zipfile.BadZipFile) as exc:
         raise ValueError(f"Invalid model {path}: {exc}") from exc
 
 
@@ -229,19 +237,29 @@ def separate(model, samples, steps=60):
     return out, float(np.sqrt(error_energy / max(input_energy, EPS)))
 
 
+@contextmanager
+def staged_directory(destination):
+    """Build privately beside the destination, publish only after a successful run."""
+    path = Path(destination)
+    if os.path.lexists(path):
+        raise ValueError(f"Output already exists: {path}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=path.parent) as staging:
+        folder = Path(staging) / "complete"
+        folder.mkdir()
+        yield folder
+        if os.path.lexists(path):
+            raise ValueError(f"Output already exists: {path}")
+        folder.rename(path)
+
+
 def export(model, mix, directory, steps=60):
     rate, samples = read_wav(mix)
     if rate != model.rate:
         raise ValueError(f"{mix}: model expects {model.rate} Hz, found {rate} Hz")
-    path = Path(directory)
-    if path.exists():
-        raise ValueError(f"Output already exists: {path}")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    estimates, error = separate(model, samples, steps)
-    gain = min(1., (32767 / 32768) / max(np.max(np.abs(estimates)), EPS))
-    with tempfile.TemporaryDirectory(dir=path.parent) as staging:
-        folder = Path(staging) / "stems"
-        folder.mkdir()
+    with staged_directory(directory) as folder:
+        estimates, error = separate(model, samples, steps)
+        gain = min(1., (32767 / 32768) / max(np.max(np.abs(estimates)), EPS))
         summed = np.zeros_like(samples)
         for label, signal in zip(model.labels, estimates):
             filename = folder / (label + ".wav")
@@ -252,5 +270,4 @@ def export(model, mix, directory, steps=60):
                       magnitude_fit_relative_error=error,
                       pcm_sum_peak_error=float(np.abs(summed / gain - samples).max()))
         (folder / "report.json").write_text(json.dumps(report, indent=2) + "\n")
-        folder.rename(path)
     return report

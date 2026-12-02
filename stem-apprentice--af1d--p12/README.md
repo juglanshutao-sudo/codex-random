@@ -43,16 +43,21 @@ python stem.py split my-kit.npz evidence/session/kit/mix.wav my-stems
 
 **反例。** 让两个不同节奏都演奏相同音色的军鼓，再给两个标签完全相同的独奏训练样本。两组谱模板重合，两个估计都趋向混音的一半。两路 SI-SDR 提升均为 0.00 dB，而重混峰值误差仍仅为一个量化单位。[失败混音](evidence/session/identical-timbre/mix.wav) · [估计](evidence/session/identical-timbre/stems/left_drum.wav) · [相应真值](evidence/session/identical-timbre/truth/left_drum.wav)
 
+## 加入未知噪声后还能用吗？
+
+在另外五条新节奏上，以同样独奏学习的固定频率掩码为对照。无附加噪声时，逐帧模型的配对 SI-SDR 提升中位数为 8.84 dB；混音与背景噪声等能量时，提升只剩 0.60 dB，军鼓的绝对中位分数降至 −6.40 dB。两种方法的分轨仍能在一个量化单位以内重建输入。应分别试听各轨，尤其是想静音时容易留下的噪声。[五档曲线与方法](evidence/V2-V3.md) · [6 dB 混音](evidence/noise/mix-6dB.wav) · [模型提取的踩镲](evidence/noise/hat-nmf.wav)
+
 ## 复现与核查
 
 ```sh
 python -m unittest -v
 python stem.py demo fresh-session
 python audit.py fresh-session fresh-audit
+python robustness.py fresh-noise
 ffmpeg -v error -i fresh-audit/audition.wav -f null -
 ```
 
-前三条命令只需项目依赖；最后一条用可选的 FFmpeg 独立解码听段。重新生成的目录包含训练、模型、混音、参考干声、输出分轨以及按标签计分的 JSON。[预先确定的验收要求](evidence/acceptance.md) · [V1 交付记录](evidence/V1.md)
+前四条命令只需项目依赖；最后一条用可选的 FFmpeg 独立解码听段。重新生成的目录包含训练、模型、混音、参考干声、输出分轨以及按标签计分的 JSON。[预先确定的验收要求](evidence/acceptance.md) · [V1 交付记录](evidence/V1.md)
 
 ## 需求与参考
 

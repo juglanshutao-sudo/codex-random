@@ -1,11 +1,10 @@
 """Original synthesized drum kit and a repeatable, held-out listening session."""
 import json
-from pathlib import Path
 
 import numpy as np
 from scipy.signal import butter, sosfilt
 
-from separator import export, fit, load_model, read_wav, save_model, write_pcm
+from separator import export, fit, load_model, read_wav, save_model, staged_directory, write_pcm
 
 RATE = 16000
 
@@ -103,15 +102,14 @@ def evaluate(folder):
 
 
 def demo(directory):
-    path = Path(directory)
-    path.mkdir(parents=True, exist_ok=False)
-    report = {}
-    for case in ("kit", "identical-timbre"):
-        folder = path / case
-        fixture(folder, ambiguous=case == "identical-timbre")
-        model_path = folder / "kit.npz"
-        save_model(model_path, fit(folder / "solo"))
-        io = export(load_model(model_path), folder / "mix.wav", folder / "stems")
-        report[case] = {"separation": evaluate(folder), "export": io}
-    (path / "metrics.json").write_text(json.dumps(report, indent=2) + "\n")
+    with staged_directory(directory) as path:
+        report = {}
+        for case in ("kit", "identical-timbre"):
+            folder = path / case
+            fixture(folder, ambiguous=case == "identical-timbre")
+            model_path = folder / "kit.npz"
+            save_model(model_path, fit(folder / "solo"))
+            io = export(load_model(model_path), folder / "mix.wav", folder / "stems")
+            report[case] = {"separation": evaluate(folder), "export": io}
+        (path / "metrics.json").write_text(json.dumps(report, indent=2) + "\n")
     return report

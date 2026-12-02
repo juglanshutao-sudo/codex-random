@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import numpy as np
 
-from separator import read_wav, write_pcm
+from separator import read_wav, staged_directory, write_pcm
 
 
 def rms(signal):
@@ -45,10 +45,9 @@ def audit(session, output):
         if reel:
             reel.append(gap)
         reel.append(panel[:2 * rate])
-    output = Path(output)
-    output.mkdir(parents=True, exist_ok=False)
-    write_pcm(output / "audition.wav", rate, np.concatenate(reel))
-    (output / "quality.json").write_text(json.dumps(checks, indent=2) + "\n")
+    with staged_directory(output) as output:
+        write_pcm(output / "audition.wav", rate, np.concatenate(reel))
+        (output / "quality.json").write_text(json.dumps(checks, indent=2) + "\n")
     return checks
 
 
