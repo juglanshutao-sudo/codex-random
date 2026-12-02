@@ -9,11 +9,11 @@
   "core_mechanism": "把有名 lambda 项转换为 de Bruijn 索引，移位替换与逐步规约，回译避免捕获",
   "inputs_outputs": "项和步数预算→规范形式与规约轨迹",
   "project_path": "debruijn-lock--a9e47c31--p16",
-  "title": "De Bruijn Lock · λ 绑定与归约见证",
+  "title": "De Bruijn Lock · 绑定与归约见证",
   "claim_event_id": "9321f527-4bd4-474f-8461-ae101f3a2222",
   "research": false,
   "claim_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
-  "status": "V3 待独立最终复验",
+  "status": "已通过独立评审与复验",
   "version": "V3",
   "keywords": [
     "locally nameless",
@@ -32,9 +32,16 @@
   "value_evidence": "docs/design.md",
   "evidence": [
     "evidence/v0.json",
-    "evidence/successor.json"
+    "evidence/successor.json",
+    "evidence/differential.json",
+    "evidence/release.txt"
   ],
-  "format": "离线 λ 演算命令行解释器",
-  "summary": "逐步核对无类型 λ 项的变量绑定、捕获规避和正规序归约。",
-  "review_baseline": "V1 calculus.py sha256 e74c6ab02bc8a0ba62c0a8439c19ae16cdb6dc61b12a58b0c25db82b915dc983"
+  "format": "Python CLI／λ 演算解释器与见证校验",
+  "summary": "在有自由变量和遮蔽的表达式中逐步检查 β 归约，重放捕获规避的替换见证。",
+  "review_baseline": "93373a3",
+  "review": "docs/review-review16.md",
+  "reviews": [
+    "docs/review-review16.md"
+  ],
+  "source_and_evidence": "同目录版本；复验报告绑定提交或代码 SHA-256"
 }

@@ -58,3 +58,21 @@ python3 witness.py evidence/successor.json --steps 3 < examples/successor.lambda
 | V3 | 从独立给定的输入和预算复验保存的 JSON，诊断具体错位字段。测试包括篡改局部结果、冒用源项、伪造布尔步数及重复字段。[复验入口](witness.py) · [见证测试](tests/test_witness.py) |
 
 项目人员使用 Python 标准库、命令行、网络检索及 Superpowers 测试与验证工作流。实现以具体反例和差分抽查提供证据；形式化证明与静态类型判定超出本项目范围。
+
+## 独立审查与复现
+
+```sh
+python3 -B docs/review_oracle.py
+python3 -B -m unittest discover -s tests -v
+python3 -B witness.py evidence/successor.json --steps 3 < examples/successor.lambda
+```
+
+独立评审者使用有名替换实现和固定种子，在 128 个输入上逐步核对了 402 次 β 收缩。两处发现均已关闭，包括 V2 的可重读边界和 V3 对 JSON 非标准数值的错误分类。最终版本通过 14 项单元与命令行测试。[独立评审与修正版本指纹](docs/review-review16.md) · [差分运行结果](evidence/differential.json) · [交付验证原始输出](evidence/release.txt)
+
+Python 3.12.14 下，对 9 节点 Ω 解析并跑满 256 步（含内存中的每步见证生成），每组 20 次、5 组取最佳，实测每次 3.65 ms。该值只描述这个固定大小的发散项，单次 β 替换可能复制实参并使其他项迅速增长。测量命令如下：
+
+```sh
+python3 -B -m timeit -r 5 -n 20 -s 'from calculus import parse,run; from pathlib import Path; s=Path("examples/omega.lambda").read_text()' 'run(parse(s),256)'
+```
+
+核验器按 UTF-8 读取最多 64 MiB 的见证，拒绝重复字段和 NaN、Infinity、-Infinity 等非标准 JSON 值。

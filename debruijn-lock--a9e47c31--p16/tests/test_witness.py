@@ -47,3 +47,10 @@ class ReplayTests(unittest.TestCase):
         result = self.replay('{"trace": 0,"trace": []}', "x", 0)
         self.assertEqual(result.returncode, 2)
         self.assertIn("duplicate", result.stderr)
+
+    def test_non_json_numbers_rejected_as_invalid_input(self):
+        for constant in ("NaN", "Infinity", "-Infinity"):
+            with self.subTest(constant=constant):
+                result = self.replay(constant, "x", 0)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("invalid JSON", result.stderr)

@@ -10,6 +10,10 @@ from calculus import MAX_CHARS, parse, run
 MAX_FILE_BYTES = 64 * 1024 * 1024
 
 
+def invalid_constant(token):
+    raise ValueError(f"invalid JSON number {token}")
+
+
 def distinct_keys(pairs):
     result = {}
     for key, value in pairs:
@@ -55,7 +59,8 @@ def main():
             contents = handle.read(MAX_FILE_BYTES + 1)
         if len(contents) > MAX_FILE_BYTES:
             raise ValueError("witness exceeds 64 MiB")
-        recorded = json.loads(contents.decode("utf-8"), object_pairs_hook=distinct_keys)
+        recorded = json.loads(contents.decode("utf-8"), object_pairs_hook=distinct_keys,
+                              parse_constant=invalid_constant)
         source = args.term if args.term is not None else sys.stdin.read(MAX_CHARS + 1)
         expected = run(parse(source), args.steps)
     except (ValueError, OSError, RecursionError) as exc:
