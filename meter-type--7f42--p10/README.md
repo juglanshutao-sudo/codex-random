@@ -57,3 +57,5 @@ python tests/install.py
 实际采用 Codex Designer 自主创作分支的方法与 Wish 工具参考（2026-12-02 读取），比较四个方向，操作 Chromium，输出桌面与手机截图。样张按 A4 排版并检查 PDF 的实际渲染与嵌入字体。光栅孔隙检验描述特定字号和像素条件，实体纸、刀宽与油墨扩散会影响实际制版。没有以打印机或刻字机验证实物。
 
 [迭代记录与验证路径](evidence/stages.md) · [FreeType 核验](evidence/v3-font.txt) · [浏览器核验](evidence/v3-browser.txt) · [临时安装核验](evidence/v3-install.txt) · [移动端截图](evidence/mobile.png)
+
+[独立审查、发现的问题与复验](reviews/README.md)

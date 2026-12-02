@@ -15,9 +15,9 @@
   "owner_task": "/root/p08",
   "path": "loom-lift--7f42--p08",
   "technical_form": "WIF 1.1 / Python / PDF",
-  "status": "待独立复验",
-  "version": "4867ba294d5c",
-  "source_commit": "4867ba294d5cfa4f226c5e4bde437f5e5966ed38",
+  "status": "研发与独立复验通过",
+  "version": "99d903715785",
+  "source_commit": "99d9037157851a1078fb7a8f0eb3a27c105b509d",
   "entrypoint": "loom_lift.py",
   "run": "python loom_lift.py examples/point-sampler.wif --out packet --mode repeat --limit 2",
   "demo": "examples/packet/pick-sheet.pdf",
@@ -30,5 +30,9 @@
     "WIF",
     "提综",
     "浮长"
+  ],
+  "review": "reviews/README.md",
+  "independent_review_tasks": [
+    "/root/review_workflows"
   ]
 }

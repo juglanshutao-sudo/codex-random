@@ -77,3 +77,5 @@ python3 benchmark.py --viprchk /tmp/proofslice-build/viprchk > /tmp/proofslice-b
 |800 / 160 / 单链|118,380 → 118,405|800|1,150,211 → 258,195|800 → 2|180.623|
 
 仅在这些构造条件内，两项预期获得支持。完全依赖的链因规范化和文件头增加 25 字节；实际证书的引用宽度与有理数增长决定成本。对 800 行的 8 位与 160 位单链，保留整图重放的中位数为 133 和 145 毫秒；这四个固定条件无法估计通用复杂度常数或真实求解器的速度提升。[原始 24 次测量及环境](evidence/v3-benchmark.json) · [边界测试](evidence/v3-tests.txt)
+
+[独立审查、发现的问题与复验](reviews/README.md)

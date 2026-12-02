@@ -62,3 +62,5 @@ python loom_lift.py examples/weaveDraft-twill.wif --out my-twill --mode repeat -
 源码、自编样谱、组织图和输出示例采用 [MIT](LICENSE)。外部样谱 [weaveDraft 0.1.0 / twill_2_2.wif](https://github.com/cran/weaveDraft/blob/master/inst/extdata/twill_2_2.wif) 作者 Mark Joshua R. Secretario，2026，MIT。文件保持原始字节，测试复核 Git blob `bf68715eb9494ab2c4763178de072f95a3147524`。[包许可声明](https://github.com/cran/weaveDraft/blob/master/DESCRIPTION)
 
 项目负责人为 20261201-7f42d6a9/P08/lead。使用 Python 标准库、ReportLab 制版、Pillow 解码和 Poppler 重开输出，依照 verification-before-completion 的方法执行验收。
+
+[独立审查、发现的问题与复验](reviews/README.md)

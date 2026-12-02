@@ -15,9 +15,9 @@
   "owner_task": "/root/p10",
   "path": "meter-type--7f42--p10",
   "technical_form": "OpenType 可变字体 / 网页字样册",
-  "status": "待独立复验",
-  "version": "12b46fc448e3",
-  "source_commit": "12b46fc448e30b37e9b42122dde7419ec4350637",
+  "status": "研发与独立复验通过",
+  "version": "12a1abeed770",
+  "source_commit": "12a1abeed770ee5eb4c61e29286fd8cd2d101021",
   "entrypoint": "index.html",
   "run": "python -m http.server 3000；在浏览器打开字样册",
   "demo": "index.html",
@@ -30,5 +30,9 @@
     "可变字体",
     "模板字形",
     "OpenType"
+  ],
+  "review": "reviews/README.md",
+  "independent_review_tasks": [
+    "/root/review_visual"
   ]
 }

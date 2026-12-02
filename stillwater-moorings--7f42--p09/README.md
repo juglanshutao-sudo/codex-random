@@ -56,3 +56,5 @@ python tools/browser.py --output /tmp/stillwater-ui
 3. Red Blob 的 BFS 父节点与路径还原用于检验最短路。图中的线段说明船如何移动，搜索前沿的动态图解仍是该参考作品的独特长处。[Red Blob Games, Introduction to A*](https://www.redblobgames.com/pathfinding/a-star/introduction.html)
 
 所有代码、地图、海图绘制、符号和游戏文字均为本项目原创，以 MIT 许可发布。三个资料链接仅作方法参考，未复制其代码或图像。字体使用本机回退，不分发字体文件。
+
+[独立审查、发现的问题与复验](reviews/README.md)

@@ -51,3 +51,5 @@ python tools/browser.py --output /tmp/ninth-envelope-check
 | V3 | 加入从封存回信重新分支、按证人查物证及未完成阅读暂存。原档和新档可分别重开，旧证词仅引用寄出时已有事实。浏览器验证从第三件分支后追踪旧档、重开暂存阅读。[实机输出](evidence/browser.json) · [分支实机](evidence/branch.png) |
 
 资料使用：2026-12-02 阅读 Codex Designer 自主创作版及设计方法、Wish 工具说明，实际比较四个方向并选择布面封套和单页阅读，详见[设计记录](evidence/design.md)。上述三份互动叙事资料用于方法参照。人物、文字、建筑、证物、插图及实现均为本项目原创。代码与作品文本、图形依随附 [MIT 许可](LICENSE) 分发，无第三方图像、录音或字体文件。
+
+[独立审查、发现的问题与复验](reviews/README.md)

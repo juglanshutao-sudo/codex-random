@@ -62,3 +62,5 @@ python3 suite_shift.py compare examples/lab/before.Packages examples/lab/after.P
 - Debian Policy 确定替代关系、负关系、虚拟包及版本顺序。实现只覆盖这里声明的二进制关系。发布工程仍需考虑依赖配置与解包过程。[包关系](https://www.debian.org/doc/debian-policy/ch-relationships.html) · [版本号](https://www.debian.org/doc/debian-policy/ch-controlfields.html#version)
 
 源码和合成夹具使用 [MIT 许可证](LICENSE)。真实样本是 Debian 索引事实字段的摘录，保留上游版本、Source（存在时）、二进制归档路径和哈希。源文件和复现摘录步骤见 [来源记录](examples/real/SOURCES.md)。独立角色检查与批次发布由批次负责人维护；本目录负责人为 20261201-7f42d6a9/P13/lead。工具链为 Python、dpkg、dose-debcheck；产品为 CLI。阶段记录见 [研发记录](evidence/STAGES.md)。
+
+[独立审查、发现的问题与复验](reviews/README.md)

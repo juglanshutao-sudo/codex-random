@@ -15,9 +15,9 @@
   "owner_task": "/root/p09",
   "path": "stillwater-moorings--7f42--p09",
   "technical_form": "JavaScript 离线游戏",
-  "status": "待独立复验",
-  "version": "bf09387ec15d",
-  "source_commit": "bf09387ec15dc444afa17d12e72bb64a6716201b",
+  "status": "研发与独立复验通过",
+  "version": "5f4fe1b19bac",
+  "source_commit": "5f4fe1b19bac96352ec22cc851da1b9ffebfe72b",
   "entrypoint": "index.html",
   "run": "打开 index.html",
   "demo": "index.html",
@@ -30,5 +30,9 @@
     "潮汐",
     "航行",
     "回合解谜"
+  ],
+  "review": "reviews/README.md",
+  "independent_review_tasks": [
+    "/root/review_visual"
   ]
 }

@@ -15,9 +15,9 @@
   "owner_task": "/root/p13",
   "path": "suite-shift--7f42--p13",
   "technical_form": "Python / Debian Packages",
-  "status": "待独立复验",
-  "version": "d846aedcb826",
-  "source_commit": "d846aedcb8265d204a3bb4d6c0afe5eadce627ca",
+  "status": "研发与独立复验通过",
+  "version": "d534252be46b",
+  "source_commit": "d534252be46b793f641710004166b2904e2cd1f8",
   "entrypoint": "suite_shift.py",
   "run": "python suite_shift.py compare examples/real/bookworm.Packages examples/real/trixie.Packages liblzma-dev --batch liblzma5 liblzma-dev",
   "demo": "evidence/paired-libraries.json",
@@ -30,5 +30,9 @@
     "Debian",
     "可安装性",
     "迁移回归"
+  ],
+  "review": "reviews/README.md",
+  "independent_review_tasks": [
+    "/root/review_systems"
   ]
 }

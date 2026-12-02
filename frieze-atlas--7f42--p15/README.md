@@ -73,3 +73,5 @@ python3 -B evidence/census.py --trials reproduced.csv
 ```
 
 大图册 JSON 输入限 8 MB，终端每个整数至少占三列，宽多边形宜用文件读取。工具处理一个有固定起点的完整周期，支持范围内的组合逐例验证；穷举只及所列区间。项目目录为 `frieze-atlas--7f42--p15`，负责人为批次 20261201-7f42d6a9 的 P15。实现、样例、文字与测试均为本项目原创，参考作品保留各自版权，使用条款见 [LICENSE](LICENSE)。
+
+[独立审查、发现的问题与复验](reviews/README.md)

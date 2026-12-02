@@ -49,3 +49,5 @@ python3 -B examples/recover_published.py
 - Hauenstein、Sottile 的 alphaCertified 用 Smale α 理论认证 Newton 收敛和解的性质，支持精确有理数。这里给出几何箱的映像与余量；没有实现 α 理论的判据。[alphaCertified](https://arxiv.org/abs/1011.1091)
 
 所有代码、解析例子、输出和文字均为本项目编写，按 [MIT](LICENSE) 发布；论文、上游文档及软件均仅作引用。负责人为 20261201-7f42d6a9/P14/lead。CLI 无图形界面，数据与重放文件即为演示入口。
+
+[独立审查、发现的问题与复验](reviews/README.md)

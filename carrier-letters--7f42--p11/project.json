@@ -15,9 +15,9 @@
   "owner_task": "/root/p11",
   "path": "carrier-letters--7f42--p11",
   "technical_form": "FLAC / MP4 / Python / FFmpeg",
-  "status": "待独立复验",
-  "version": "8bfcb9f7a086",
-  "source_commit": "8bfcb9f7a086da176aaec8a9b175b1a1d5e259fb",
+  "status": "研发与独立复验通过",
+  "version": "9f7aaa2ac31b",
+  "source_commit": "9f7aaa2ac31b1e60b07c85dc5202d529e83c0e9e",
   "entrypoint": "release/captioned.mp4",
   "run": "播放 release/captioned.mp4；用 render.py 重建",
   "demo": "release/captioned.mp4",
@@ -30,5 +30,9 @@
     "声音诗",
     "声码器",
     "频带包络"
+  ],
+  "review": "reviews/README.md",
+  "independent_review_tasks": [
+    "/root/review_workflows"
   ]
 }
