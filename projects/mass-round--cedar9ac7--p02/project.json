@@ -3,22 +3,44 @@
   "project_id": "20261201-cedar9ac7-P02",
   "batch_id": "20261201-cedar9ac7",
   "slot": "P02",
-  "name": "Mass Round",
-  "title": "Mass Round · 分到整件之后",
-  "category": "F",
   "owner": "/root/p02",
   "project_path": "projects/mass-round--cedar9ac7--p02",
   "purpose": "Study marginal biases and group-count dependence under fixed-total rational rounding.",
   "main_user_action": "Supply exact quotas, inspect phase certificates and compute an optimal order for a selected group.",
   "core_mechanism": "Common-phase systematic rounding, exact arc covariance, event-swept group laws and a constructive minimum-variance order.",
-  "keywords": ["rounding", "apportionment", "systematic resampling", "exact probability"],
+  "category": "F",
+  "title": "Mass Round · 分到整件之后",
+  "inputs_outputs": "有理配额与排列→边际、协方差、守恒证书",
+  "name": "Mass Round",
+  "keywords": [
+    "rounding",
+    "apportionment",
+    "systematic resampling",
+    "exact probability"
+  ],
   "version": "V3",
-  "status": "reviewed",
+  "status": "已通过研发与独立审查",
   "research": true,
   "demand_driven": false,
   "research_outcome": "Supported in declared scope. A fixed subset of six heterogeneous items exhibits variance from 11/144 through 131/144 across 720 orderings.",
-  "run": "python mass_round.py examples/alternating.json --group A --cells",
+  "run": "python mass_round.py examples/alternating.json --group A",
   "reproduce": "python experiment.py --csv /tmp/mass-round-orders.csv",
-  "evidence": ["docs/design.md","docs/stages.md","evidence/permutations.csv","evidence/permutations.json","evidence/order-certificate.json","evidence/benchmark.json","evidence/verified.sha256"],
-  "reviews": ["reviews/p01.md","reviews/p03.md","reviews/p06.md"]
+  "evidence": [
+    "docs/design.md",
+    "docs/stages.md",
+    "evidence/permutations.csv",
+    "evidence/permutations.json",
+    "evidence/order-certificate.json",
+    "evidence/benchmark.json",
+    "evidence/verified.sha256"
+  ],
+  "reviews": [
+    "reviews/p01.md",
+    "reviews/p03.md",
+    "reviews/p06.md",
+    "reviews/root.md"
+  ],
+  "demo": "evidence/order-effects.png",
+  "review": "reviews/p01.md",
+  "verified_tree_commit": "fcb615133561957b3422d6e15fa1cf173c2e04a5"
 }

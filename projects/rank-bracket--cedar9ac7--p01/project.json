@@ -3,22 +3,42 @@
   "project_id": "20261201-cedar9ac7-P01",
   "batch_id": "20261201-cedar9ac7",
   "slot": "P01",
-  "name": "Rank Bracket",
-  "title": "Rank Bracket · 缺赛名次实验",
-  "category": "F",
   "owner": "/root/p01",
   "project_path": "projects/rank-bracket--cedar9ac7--p01",
   "purpose": "Measure latent ranking recovery from incomplete tournament schedules.",
   "main_user_action": "Fit a contest manifest, regenerate paired simulation results, inspect observationally equivalent rankings.",
   "core_mechanism": "Regularized Bradley–Terry and smoothed win rates on the same masked schedule; exact two-pool offset witnesses.",
-  "keywords": ["paired comparisons", "simulation", "ranking", "identifiability"],
+  "category": "F",
+  "title": "Rank Bracket · 缺赛名次实验",
+  "inputs_outputs": "比赛种子与对阵→秩误差和不确定性",
+  "name": "Rank Bracket",
+  "keywords": [
+    "paired comparisons",
+    "simulation",
+    "ranking",
+    "identifiability"
+  ],
   "version": "V3",
-  "status": "reviewed",
+  "status": "已通过研发与独立审查",
   "research": true,
   "demand_driven": false,
   "research_outcome": "partial support; observed gain 1.993 percentage points, below prespecified strict >2 point threshold",
   "run": "python rank.py example.json",
   "reproduce": "python experiment.py replay --seed 20261201 --trials 120",
-  "evidence": ["protocol.md", "evidence/main/trials.csv", "evidence/main/summary.json", "evidence/offset.json", "evidence/verified.sha256", "evidence/tests.log"],
-  "reviews": ["reviews/p04.md", "reviews/p05.md", "reviews/p02.md"]
+  "evidence": [
+    "protocol.md",
+    "evidence/main/trials.csv",
+    "evidence/main/summary.json",
+    "evidence/offset.json",
+    "evidence/verified.sha256",
+    "evidence/tests.log"
+  ],
+  "reviews": [
+    "reviews/p02.md",
+    "reviews/p04.md",
+    "reviews/p05.md"
+  ],
+  "demo": "evidence/offset.json",
+  "review": "reviews/p02.md",
+  "verified_tree_commit": "0bf250c4ca3f6d4fbb2867eace46bd80b978efe6"
 }
