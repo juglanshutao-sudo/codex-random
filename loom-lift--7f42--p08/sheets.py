@@ -81,6 +81,14 @@ def pick_sheet(path, draft, mode, limit):
             canvas.line(40, y - 11, width - 40, y - 11)
         canvas.setFillColor(muted)
         canvas.setFont("Helvetica", 9)
+        # Built-in PDF fonts are Latin-1; escape other names so every character stays identifiable.
+        label = draft.source.encode("ascii", "backslashreplace").decode("ascii")
+        label = "".join(c if c.isprintable() else ascii(c)[1:-1] for c in label)
+        if stringWidth(label, "Helvetica", 9) > width - 130:
+            while stringWidth(label + "...", "Helvetica", 9) > width - 130:
+                label = label[:-1]
+            label += "..."
+        canvas.drawString(40, 67, "Source file: " + label)
         canvas.drawString(40, 52, f"Float audit: {mode}   /   limit {limit} crossings   /   see floats.csv")
         canvas.drawString(40, 37, f"Source SHA-256: {draft.fingerprint[:20]}   /   Numbering follows the WIF.")
         canvas.showPage()

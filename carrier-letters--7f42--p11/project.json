@@ -16,13 +16,13 @@
   "path": "carrier-letters--7f42--p11",
   "technical_form": "FLAC / MP4 / Python / FFmpeg",
   "status": "待独立复验",
-  "version": "02995fedc106",
-  "source_commit": "02995fedc1069114e014c51496c96cf3dae073e0",
+  "version": "8bfcb9f7a086",
+  "source_commit": "8bfcb9f7a086da176aaec8a9b175b1a1d5e259fb",
   "entrypoint": "release/captioned.mp4",
   "run": "播放 release/captioned.mp4；用 render.py 重建",
   "demo": "release/captioned.mp4",
   "evidence": [
-    "evidence/playback-v1.json"
+    "evidence/playback-v3.json"
   ],
   "discovery": "../_lab/batches/20261201-7f42d6a9/report.md",
   "registered_commit": "303e0586a4ca26ce331d4f6aa68608c3780433b1",

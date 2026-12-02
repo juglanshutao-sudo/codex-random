@@ -16,13 +16,13 @@
   "path": "loom-lift--7f42--p08",
   "technical_form": "WIF 1.1 / Python / PDF",
   "status": "待独立复验",
-  "version": "209e129e1c90",
-  "source_commit": "209e129e1c904568c5494d29c41f55460249126b",
+  "version": "4867ba294d5c",
+  "source_commit": "4867ba294d5cfa4f226c5e4bde437f5e5966ed38",
   "entrypoint": "loom_lift.py",
   "run": "python loom_lift.py examples/point-sampler.wif --out packet --mode repeat --limit 2",
   "demo": "examples/packet/pick-sheet.pdf",
   "evidence": [
-    "evidence/v1-check.txt"
+    "evidence/v3-check.txt"
   ],
   "discovery": "../_lab/batches/20261201-7f42d6a9/report.md",
   "registered_commit": "303e0586a4ca26ce331d4f6aa68608c3780433b1",

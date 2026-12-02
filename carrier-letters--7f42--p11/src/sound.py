@@ -80,12 +80,21 @@ def carrier(kind, n, seed):
 
 def bank(bands):
     """Triangular filters with constant adjacent spacing on the ERB-rate scale."""
-    if not 4 <= bands <= 72:
-        raise ValueError("band count must be in 4..72")
+    if not isinstance(bands, (int, np.integer)) or not 4 <= bands <= 72:
+        raise ValueError("band count must be an integer in 4..72")
     f = np.fft.rfftfreq(FFT, 1 / RATE)
     erb = 21.4 * np.log10(1 + .00437 * f)
     position = erb / erb[-1] * (bands - 1)
     weights = np.maximum(0, 1 - np.abs(np.arange(bands)[:, None] - position))
+    if np.any(weights.sum(axis=1) == 0):
+        # At fine ERB spacing an entire low-frequency triangle can fall between
+        # FFT samples. Average every triangle across its FFT cell in ERB space.
+        edges = np.r_[position[0], (position[:-1] + position[1:]) / 2, position[-1]]
+        offset = edges - np.arange(bands)[:, None]
+        rising = np.clip(offset + 1, 0, 1)
+        falling = np.clip(offset, 0, 1)
+        integral = .5 * rising**2 + falling - .5 * falling**2
+        weights = np.diff(integral, axis=1) / np.diff(edges)
     return weights
 
 
