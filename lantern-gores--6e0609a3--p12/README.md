@@ -92,3 +92,5 @@ V3 将逐页的数字校验延伸到整张不透明纸的叠放。CCNY 的制作
 | R2C2 向右移 3 mm | 3,332 / 4,153 | 821 |
 
 [正确叠放的数字拼页](evidence/joined-letter.png) · [R2C2 错位及红色缺口](evidence/shifted-letter.png) · [逐例 JSON](evidence/v3-assembly.json) · [回归测试](evidence/v3-tests.txt)
+
+[独立初审、修正及冻结版本复验](docs/reviews/README.md)
