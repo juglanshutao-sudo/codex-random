@@ -38,7 +38,27 @@
       "proper_subsets_installable": 1,
       "reason_samples": [
         "liblzma-dev requires liblzma5 (= 5.4.1-1+deb12u1); no candidate"
-      ]
+      ],
+      "baseline_witness_issues": [
+        {
+          "kind": "dependency",
+          "package": "liblzma-dev",
+          "requires": [
+            "liblzma5 (= 5.4.1-1+deb12u1)"
+          ],
+          "baseline_satisfiers": {
+            "liblzma5": "5.4.1-1+deb12u1"
+          },
+          "current_offers": [
+            {
+              "name": "liblzma5",
+              "package": "liblzma5",
+              "version": "5.8.1-1+deb13u2"
+            }
+          ]
+        }
+      ],
+      "minimal_forward_repairs": []
     }
   ],
   "queries": 2,

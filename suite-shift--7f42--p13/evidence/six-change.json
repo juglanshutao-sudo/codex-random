@@ -44,6 +44,41 @@
         "mixed-left requires sw-b (= 2); no candidate",
         "mixed-right requires sw-c (= 2); no candidate",
         "old-path requires sw-a (= 1); no candidate"
+      ],
+      "baseline_witness_issues": [
+        {
+          "kind": "dependency",
+          "package": "old-path",
+          "requires": [
+            "sw-a (= 1)"
+          ],
+          "baseline_satisfiers": {
+            "sw-a": "1"
+          },
+          "current_offers": [
+            {
+              "name": "sw-a",
+              "package": "sw-a",
+              "version": "2"
+            }
+          ]
+        }
+      ],
+      "minimal_forward_repairs": [
+        {
+          "extra_mask": 8,
+          "apply_additional": [
+            "sw-b"
+          ],
+          "restored_mask": 12
+        },
+        {
+          "extra_mask": 16,
+          "apply_additional": [
+            "sw-c"
+          ],
+          "restored_mask": 20
+        }
       ]
     },
     {
@@ -55,7 +90,21 @@
       "proper_subsets_installable": 3,
       "reason_samples": [
         "workbench requires service; no candidate"
-      ]
+      ],
+      "baseline_witness_issues": [
+        {
+          "kind": "dependency",
+          "package": "workbench",
+          "requires": [
+            "service"
+          ],
+          "baseline_satisfiers": {
+            "engine-one": "1"
+          },
+          "current_offers": []
+        }
+      ],
+      "minimal_forward_repairs": []
     }
   ],
   "queries": 64,

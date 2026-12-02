@@ -109,6 +109,26 @@ class CLI(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "limit"):
             analyze({}, {}, "xx", [str(i) for i in range(13)], False)
 
+    def test_repair_and_old_witness(self):
+        a, b = (FIX / "real" / f"{s}.Packages" for s in ("bookworm", "trixie"))
+        obj = json.loads(cli("compare", a, b, "liblzma-dev", "--batch", "liblzma5", "liblzma-dev").stdout)
+        for cause in obj["minimal_failures"]:
+            expected = sorted(set(obj["batch"]) - set(cause["apply"]))
+            repair, = cause["minimal_forward_repairs"]
+            self.assertEqual(repair["apply_additional"], expected)
+            self.assertTrue(obj["subsets"][repair["restored_mask"]]["ok"])
+            issue, = cause["baseline_witness_issues"]
+            self.assertEqual((issue["kind"], issue["package"]), ("dependency", "liblzma-dev"))
+            self.assertEqual(issue["current_offers"][0]["name"], "liblzma5")
+        a, b = (FIX / "lab" / f"{s}.Packages" for s in ("before", "after"))
+        obj = json.loads(cli("compare", a, b, "workbench").stdout)
+        for case in obj["minimal_failures"]:
+            mask = case["mask"]
+            good = {r["mask"] ^ mask for r in obj["subsets"] if r["ok"] and r["mask"] & mask == mask}
+            expected = {r for r in good if not any(q != r and q & r == q for q in good)}
+            self.assertEqual(expected, {r["extra_mask"] for r in case["minimal_forward_repairs"]})
+            self.assertTrue(case["baseline_witness_issues"])
+
     def test_add_remove(self):
         a, b = parse(stanza("aa")), parse(stanza("bb"))
         self.assertEqual(changed(a, b), ["aa", "bb"])

@@ -39,6 +39,50 @@ def classify(old, new):
             (False, False): "initially-broken", (False, True): "repaired"}[old, new]
 
 
+def witness_issues(before, mixed, witness, essential):
+    """Re-evaluate the baseline witness names with package versions from the mixed state."""
+    names = set(witness)
+    present = names & mixed.keys()
+    universe = Universe(mixed)
+    issues = [{"kind": "removed", "package": n, "before_version": witness[n]}
+              for n in sorted(names - present)]
+    if essential:
+        issues.extend({"kind": "essential-missing", "package": n} for n in sorted(mixed.keys() - names)
+                      if mixed[n].essential)
+    for n in sorted(present):
+        p = mixed[n]
+        for group in p.needs:
+            if present.intersection(universe.candidates(group)):
+                continue
+            # Print currently offered versions even if they do not satisfy the clause.
+            # A missing version in Provides is deliberately represented as JSON null.
+            old_satisfiers = sorted(q for q in names
+                                    if any(before[q].satisfies(atom) for atom in group))
+            offered = sorted({(atom.name, pkg, version or "") for atom in group
+                              for pkg, version in universe.offers.get(atom.name, ())})
+            issues.append({"kind": "dependency", "package": n, "requires": list(map(str, group)),
+                           "baseline_satisfiers": {q: witness[q] for q in old_satisfiers},
+                           "current_offers": [{"name": key, "package": pkg, "version": version or None}
+                                              for key, pkg, version in offered]})
+        for atom in p.conflicts:
+            for clash in sorted((present - {n}).intersection(universe.candidates([atom]))):
+                issues.append({"kind": "conflict", "package": n, "relation": str(atom), "other": clash})
+    return issues
+
+
+def minimal_repairs(mask, batch, table):
+    """Find every inclusion-minimal additional migration that restores this failed state."""
+    free = [i for i in range(len(batch)) if not mask & (1 << i)]
+    repairs = []
+    for size in range(1, len(free) + 1):
+        for indices in itertools.combinations(free, size):
+            extra = sum(1 << i for i in indices)
+            if table[mask | extra]["ok"] and not any(extra & r == r for r in repairs):
+                repairs.append(extra)
+    return [{"extra_mask": r, "apply_additional": [n for i, n in enumerate(batch) if r & (1 << i)],
+             "restored_mask": mask | r} for r in repairs]
+
+
 def analyze(before, after, target, batch, essential):
     if len(batch) > MAX_BATCH:
         raise ValueError(f"{len(batch)} changes exceeds exact limit {MAX_BATCH}; select --batch")
@@ -59,6 +103,10 @@ def analyze(before, after, target, batch, essential):
                     minimal.append({"mask": mask, "apply": subset,
                                     "proper_subsets_installable": (1 << size) - 1,
                                     "reason_samples": result["reason_samples"]})
+    for cause in minimal:
+        mixed = migrate(before, after, cause["apply"])
+        cause["baseline_witness_issues"] = witness_issues(before, mixed, endpoints[0]["plan"], essential)
+        cause["minimal_forward_repairs"] = minimal_repairs(cause["mask"], batch, table)
     return {"status": classify(endpoints[0]["ok"], endpoints[last]["ok"]),
             "batch": batch, "before": endpoints[0], "after_batch": endpoints[last],
             "minimal_failures": minimal, "queries": len(table),

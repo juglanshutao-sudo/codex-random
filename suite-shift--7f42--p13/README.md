@@ -23,6 +23,14 @@ Bookworm 的开发包精确依赖 `liblzma5 (= 5.4.1-1+deb12u1)`。迁移前见�
 - 两个命令默认忽略 Essential 的隐式依赖，与 Dose 的 `--deb-ignore-essential` 对齐。用 `--include-essential` 可要求共安装所有出现的 Essential: yes 包。二进制仓库摘录难以代表完整基础系统，请据实际仓库解释。命令成功计算即退出 0（包括算出 broken），输入错误退出 2。JSON 默认写 stdout。
 - 报告含两份输入文件的 SHA256。掩码从 0 开始，第 i 位对应 `batch[i]`，`subsets` 按掩码排序。每个子集都实际求解。状态分为 regression、installable、initially-broken、repaired。基线已经损坏时没有回归原因，基线可装且全批可装时仍可看到中途失败组合。`reason_samples` 记录最多 20 个不同的死路原因；完整失败可用所列迁移名 replay 再交 Dose 求解。
 
+## 从失败找到一起迁移的包
+
+```sh
+python3 suite_shift.py compare examples/real/bookworm.Packages examples/real/trixie.Packages liblzma-dev --batch liblzma5 liblzma-dev -o /tmp/suite-pair.json
+```
+
+查看 `minimal_failures` 中 `apply: ["liblzma5"]` 的条目。其 `baseline_witness_issues` 会具体列出旧开发包需要的等号关系、原本匹配的版本和混合仓中实际提供的 5.8.1-1+deb13u2。工具用同一批次内的全部状态寻找仅向前迁移的修复。这里的 `minimal_forward_repairs` 指名额外迁移 liblzma-dev，`restored_mask = 3` 对应两个包都已迁移的成功状态。列表为空表示提名批次内没有可用的向前修复，缩回原迁移仍可能恢复安装。修复同样验证全部真子集。见证问题只解释旧计划失效；替代计划是否存在以完整搜索结果为准。[真实成对迁移报告](evidence/paired-libraries.json)
+
 ## 模型和取舍
 
 把 Depends、Pre-Depends 的每个逗号分组当作必须满足的子句，竖线提供替代。选中包可以用自己的名字/版本满足关系，或通过 Provides 满足虚拟名。带版本要求的依赖只采用提供版本的候选。Conflicts 和 Breaks 禁止同时选中匹配的其他包，允许一个包声明与自己提供的虚拟名冲突。支持五种 Debian 版本关系、数字 epoch、上游/修订段及波浪号。包自身依赖和依赖环按共安装集合求解。DFS 分支选择候选最少的未满足子句，剪掉发生冲突的分支并对已访问集合去重。成功见证另行逐项核对。

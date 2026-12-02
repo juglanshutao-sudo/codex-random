@@ -1,0 +1,136 @@
+{
+  "schema": "suiteshift/1",
+  "target": "liblzma-dev",
+  "architecture": "amd64",
+  "essential": "ignore",
+  "input_sha256": [
+    "ea7d603cae11e1f81129da2ea12c81526ff0e0904e215124ca687521866876c2",
+    "bdcda1ebaa3f6b7cbc28e2c16b7ca6de9fbcbc6a0735dbf806be08f4e486b005"
+  ],
+  "status": "installable",
+  "batch": [
+    "liblzma-dev",
+    "liblzma5"
+  ],
+  "before": {
+    "ok": true,
+    "plan": {
+      "gcc-12-base": "12.2.0-14+deb12u1",
+      "libc6": "2.36-9+deb12u14",
+      "libgcc-s1": "12.2.0-14+deb12u1",
+      "liblzma-dev": "5.4.1-1+deb12u1",
+      "liblzma5": "5.4.1-1+deb12u1"
+    },
+    "states": 5
+  },
+  "after_batch": {
+    "ok": true,
+    "plan": {
+      "gcc-12-base": "12.2.0-14+deb12u1",
+      "libc6": "2.36-9+deb12u14",
+      "libgcc-s1": "12.2.0-14+deb12u1",
+      "liblzma-dev": "5.8.1-1+deb13u2",
+      "liblzma5": "5.8.1-1+deb13u2"
+    },
+    "states": 5
+  },
+  "minimal_failures": [
+    {
+      "mask": 1,
+      "apply": [
+        "liblzma-dev"
+      ],
+      "proper_subsets_installable": 1,
+      "reason_samples": [
+        "liblzma-dev requires liblzma5 (= 5.8.1-1+deb13u2); no candidate"
+      ],
+      "baseline_witness_issues": [
+        {
+          "kind": "dependency",
+          "package": "liblzma-dev",
+          "requires": [
+            "liblzma5 (= 5.8.1-1+deb13u2)"
+          ],
+          "baseline_satisfiers": {},
+          "current_offers": [
+            {
+              "name": "liblzma5",
+              "package": "liblzma5",
+              "version": "5.4.1-1+deb12u1"
+            }
+          ]
+        }
+      ],
+      "minimal_forward_repairs": [
+        {
+          "extra_mask": 2,
+          "apply_additional": [
+            "liblzma5"
+          ],
+          "restored_mask": 3
+        }
+      ]
+    },
+    {
+      "mask": 2,
+      "apply": [
+        "liblzma5"
+      ],
+      "proper_subsets_installable": 1,
+      "reason_samples": [
+        "liblzma-dev requires liblzma5 (= 5.4.1-1+deb12u1); no candidate"
+      ],
+      "baseline_witness_issues": [
+        {
+          "kind": "dependency",
+          "package": "liblzma-dev",
+          "requires": [
+            "liblzma5 (= 5.4.1-1+deb12u1)"
+          ],
+          "baseline_satisfiers": {
+            "liblzma5": "5.4.1-1+deb12u1"
+          },
+          "current_offers": [
+            {
+              "name": "liblzma5",
+              "package": "liblzma5",
+              "version": "5.8.1-1+deb13u2"
+            }
+          ]
+        }
+      ],
+      "minimal_forward_repairs": [
+        {
+          "extra_mask": 1,
+          "apply_additional": [
+            "liblzma-dev"
+          ],
+          "restored_mask": 3
+        }
+      ]
+    }
+  ],
+  "queries": 4,
+  "subsets": [
+    {
+      "mask": 0,
+      "ok": true,
+      "states": 5
+    },
+    {
+      "mask": 1,
+      "ok": false,
+      "states": 1
+    },
+    {
+      "mask": 2,
+      "ok": false,
+      "states": 1
+    },
+    {
+      "mask": 3,
+      "ok": true,
+      "states": 5
+    }
+  ]
+}
