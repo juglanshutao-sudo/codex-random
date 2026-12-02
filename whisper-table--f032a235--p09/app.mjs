@@ -9,11 +9,22 @@ const actions={'+':'clockwise','-':'counterclockwise','.':'hold'};
 const glyph=['◆','○'];
 const fmtNum=n=>String(n).padStart(2,'0');
 let level=levels[0],seats=level.start.slice(),beat=0,selected=null;
-let instruction='';
+let instruction='',predictions=new Map();
+const guess=$('guess');
+guess.add(new Option('Choose a recipient…',''));
+guests.forEach((name,i)=>guess.add(new Option(name,String(i))));
+guess.add(new Option('Nobody passes it','hold'));
+$('trace-topic').onchange=()=>{guess.value='';render();};
+$('predict').onsubmit=e=>{
+  e.preventDefault();
+  if(beat===3||!guess.value)return;
+  predictions.set((beat+1)+'/'+$('trace-topic').value,guess.value);
+  guess.value='';go(beat+1);$('prediction-result').focus();
+};
 const current=()=>makeReplay(level,seats,beat);
 function apply(replay) {
   level=levels.find(l=>l.id===replay.level);
-  seats=replay.seats.slice();beat=replay.beat;selected=null;instruction='';
+  predictions.clear();guess.value='';seats=replay.seats.slice();beat=replay.beat;selected=null;instruction='';
 }
 function save() {
   try {localStorage.setItem(storeKey,JSON.stringify(current()));}
@@ -31,14 +42,14 @@ function seatClick(chair) {
   if(selected===null){selected=chair;instruction='Choose a partner for '+guests[seats[chair]]+'. '+level.directions[seats[chair]].split('').map((d,i)=>(i+1)+' '+actions[d]).join(' · ')+'.';}
   else if(selected===chair){selected=null;instruction='Selection cleared. Choose two guests to swap.';}
   else {
-    const a=guests[seats[selected]],b=guests[seats[chair]];
+    predictions.clear();guess.value='';const a=guests[seats[selected]],b=guests[seats[chair]];
     [seats[selected],seats[chair]]=[seats[chair],seats[selected]];
     selected=null;instruction=a+' and '+b+' traded seats.';
   }
   update();$('seats').children[chair].focus();
 }
 function go(to) {
-  beat=to;selected=null;instruction=''; update();
+  beat=to;guess.value='';selected=null;instruction=''; update();
 }
 function showSeats(frame) {
   const into=$('seats');into.replaceChildren();
@@ -99,6 +110,34 @@ function renderTrail(frame,result) {
     row.append(token,document.createTextNode(guests[from]+' → '+guests[to]+(fresh?'':' · already heard')));box.append(row);
   }
 }
+function renderStudy(result){
+  const topic=Number($('trace-topic').value);
+  const history=$('history');history.replaceChildren();
+  for(let i=0;i<=beat;i++){
+    const row=document.createElement('li');
+    const link=document.createElement('button');
+    link.type='button';link.textContent=i?'Beat '+i:'Setup';
+    link.setAttribute('aria-label','Replay '+(i?'beat '+i:'setup')+' for '+topics[topic]);
+    link.onclick=()=>{go(i);$('history').lastElementChild.firstElementChild.focus();};
+    const message=result.frames[i].messages.find(m=>m.topic===topic);
+    const description=!i?'Held by '+guests[level.sources[topic]]:message?
+      guests[message.from]+' → '+guests[message.to]+(message.fresh?'':' · already heard'):'No handoff';
+    row.append(link,document.createTextNode(description));history.append(row);
+  }
+  $('predict').hidden=beat===3;
+  $('question').textContent='Who will receive '+topics[topic]+' on beat '+(beat+1)+'?';
+  $('reveal').disabled=!guess.value;
+  const prediction=predictions.get(beat+'/'+topic);
+  let feedback='';
+  if(prediction!==undefined){
+    const msg=result.frames[beat].messages.find(m=>m.topic===topic);
+    const actual=msg?String(msg.to):'hold';
+    const label=v=>v==='hold'?'no handoff':guests[Number(v)];
+    feedback=(actual===prediction?'Correct. ':'Different route. ')+'Your call: '+label(prediction)+'. Observed: '+label(actual)+'.';
+  }
+  $('prediction-result').textContent=feedback;
+}
+guess.onchange=()=>{$('reveal').disabled=!guess.value;};
 function render(){
   picker.value=level.id;$('title').textContent=level.title;
   const result=simulate(level,seats),frame=result.frames[beat];
@@ -106,7 +145,7 @@ function render(){
   $('instruction').textContent=beat?'Review a beat, or edit the seats to retry.':instruction||'Choose two guests to swap seats.';
   $('advance').textContent=['Start whispers →','Play beat 2 →','Play beat 3 →','Edit seats ↺'][beat];
   $('beat-count').textContent=beat?'Beat '+fmtNum(beat):'Unplayed';
-  showSeats(frame);renderGoals(frame);renderTrail(frame,result);
+  showSeats(frame);renderGoals(frame);renderTrail(frame,result);renderStudy(result);
   for(const [i,b] of [...document.querySelectorAll('.beats button')].entries()){
     if(beat===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
   }

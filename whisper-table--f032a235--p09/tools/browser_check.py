@@ -65,6 +65,22 @@ with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, direc
         assert 'already heard' in page.locator('#trail').inner_text()
         assert page.locator('.route-role').count() == 2
         screenshot(page, 'resolved.png')
+        page.locator('#study summary').click()
+        page.locator('#history button').first.click()
+        page.locator('#guess').select_option('0')
+        page.locator('#reveal').click()
+        assert 'Correct.' in page.locator('#prediction-result').inner_text()
+        assert 'Iris → Alma' in page.locator('#history').inner_text()
+        page.locator('#trace-topic').select_option('1')
+        page.locator('#guess').select_option('hold')
+        page.locator('#reveal').click()
+        assert 'Different route.' in page.locator('#prediction-result').inner_text()
+        assert 'Jude → Milo' in page.locator('#history').inner_text()
+        page.locator('#guess').select_option('4')
+        page.locator('#reveal').click()
+        assert 'already heard' in page.locator('#history').inner_text()
+        assert 'Correct.' in page.locator('#prediction-result').inner_text()
+        screenshot(page,'route-replay.png')
         page.reload()
         assert page.locator('.result').inner_text() == 'Invitation fulfilled.'
         page.locator('#files').click()
@@ -100,6 +116,12 @@ with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, direc
         assert mobile.locator('.seat-name').all_text_contents()[2:4] == ['Cleo','Felix']
         mobile.locator('#advance').tap()
         assert mobile.locator('.trail-line').count()>0
+        mobile.locator('#study summary').tap()
+        mobile.locator('#trace-topic').select_option('1')
+        mobile.locator('#guess').select_option('hold')
+        mobile.locator('#reveal').tap()
+        assert 'Observed:' in mobile.locator('#prediction-result').inner_text()
+        screenshot(mobile,'phone-prediction.png')
         for width in (320,390,720,800,1280):
             mobile.set_viewport_size({'width':width,'height':844})
             assert mobile.evaluate('document.documentElement.scrollWidth <= innerWidth')

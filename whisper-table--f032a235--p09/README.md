@@ -66,3 +66,9 @@ page errors: 0
 ### V2 · 对照座次核读
 
 三项约束现在排在桌形上方。每个动作标出拍次，选第一张席卡可读到三个方向的全称。回看任一拍时，发信或收信的席位显示 Send / Hear 与秘密形状，右栏继续区分首次和重复收件。按上方 Chromium 命令复核桌面胜局第三拍和 390 px 手机换座；计算引擎沿用 V1。[评审观察](reviews/visual.md)
+
+### V3 · 先押下一拍，再看传播路径
+
+桌下展开 **Trace a secret & predict the next beat**，选择 Ruby 或 Pearl。先指定下一拍收件人，或选 Nobody passes it，再按 Reveal next beat。结果同时显示你的预判和实际收件人。路线从初始持有人排到所选拍，包含暂留与重复投递；点击某行拍号可退回该帧重新推演。改席后旧预测清空，临时预判仅用于本次推演。v1 文件仍可带走席次、拍次并重建两条轨迹。
+
+Chromium 桌面重开第一关胜局，验证正确预测 Iris → Alma、错误预测无人交接、以及最终回传 Jude 的重复收件；390 px 触控完成选话题、预判与揭晓。复跑六项引擎测试，独立逐路径脚本 `node reviews/trace-check.mjs "$PWD"` 对三关分别核对 480 个帧，胜局各 6、2、2。仍仅含固定三关，未进行真人难度测量。[桌面逐拍回放](evidence/route-replay.png) · [手机预测结果](evidence/phone-prediction.png)
