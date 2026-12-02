@@ -1,0 +1,10 @@
+{
+  "task_id": "dot-v4-original-owner-fanout",
+  "revision": 2,
+  "scope": "All 70 previously delivered V3 batch identities; actual original sessions only, no replacements or new batches.",
+  "method": "Send user's V4 prompt once per original. Envelope assigns only the recipient’s own verified original batch, and prohibits a duplicate warehouse-wide fanout or root-level changes. Dot continues as single global coordinator. Record delivery separately from acceptance, running and final proof.",
+  "status": "mapping and controlled delivery pending",
+  "preexisting": "The earlier narrow Atlas repair is merged, and two narrow Hex/Decay jobs already received; do not interrupt or duplicate concurrent writes.",
+  "ratio": "70 registry batches are not automatically 70 native Codex chats. Verify platform and every exact identity.",
+  "guard": "Use scoped normal Git/API/UI interfaces, no quota reset/purchase, no model switching, no force-push. Pace submissions by observed state."
+}
