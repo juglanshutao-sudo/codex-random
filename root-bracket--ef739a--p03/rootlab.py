@@ -1,13 +1,13 @@
 """Measure the effect of exact power-basis perturbations on monic real polynomials."""
 import argparse
 import csv
+from decimal import Decimal, localcontext, ROUND_CEILING
 from fractions import Fraction
 import gzip
 import json
 import math
 from pathlib import Path
 import statistics
-import sys
 
 import sympy as sp
 
@@ -29,9 +29,61 @@ def scientific(value):
     return str(sp.N(value, 14))
 
 
+def upper_decimal(value):
+    """A portable decimal upper bound for a nonnegative rational."""
+    with localcontext() as ctx:
+        ctx.prec = 14
+        ctx.rounding = ROUND_CEILING
+        return str(Decimal(int(value.p)) / Decimal(int(value.q)))
+
+
 def interval_records(poly, tol):
     return [{"lo": str(a), "hi": str(b), "multiplicity": int(count)}
             for (a, b), count in poly.intervals(eps=tol)]
+
+
+def trace_path(base, change):
+    """Isolate all parameters on [0,1] where degree-preserving roots collide."""
+    t = sp.Symbol("t")
+    disc = sp.Poly(sp.discriminant(base.as_expr() + t*change.as_expr(), X), t, domain=sp.QQ)
+    result = {"discriminant_ascending": list(map(str, reversed(disc.all_coeffs()))),
+              "events": [], "regions": []}
+    if disc.is_zero:
+        return {**result, "branch_identity": "persistent_multiple"}
+    events = disc.intervals(inf=0, sup=1, eps=Q(1, 2**48))
+    result["events"] = [{"lo":str(lo), "hi":str(hi), "order":int(order)}
+                         for (lo,hi), order in events]
+    # Every open portion between events has constant discriminant sign. Even
+    # when two isolators touch, their shared rational endpoint can be a witness.
+    bands = [(Q(0),Q(0)), *(box for box, _ in events), (Q(1),Q(1))]
+    for (_,last), (first,_) in zip(bands,bands[1:]):
+        witness = (last+first)/2
+        value = disc.eval(witness)
+        if value:
+            result["regions"].append({"sample_t":str(witness), "sign":int(sp.sign(value)),
+                                      "real_roots":base.degree() if value > 0 else base.degree()-2})
+    result["branch_identity"] = "collision_on_path" if events else "certified_order"
+    return result
+
+
+def brief(result):
+    """A human-readable view of the same case, with exact event intervals."""
+    path = result["path"]
+    print(f"Endpoint: {result['status']}; distinct real roots = {result['distinct_real']}")
+    print(f"Closest starting roots: {result['nearest_start_spacing']} apart")
+    print(f"Path: {path['branch_identity']}")
+    for event in path["events"]:
+        print(f"  collision t in [{event['lo']}, {event['hi']}], discriminant order {event['order']}")
+    for region in path["regions"]:
+        print(f"  t = {region['sample_t']}: {region['real_roots']} distinct real roots")
+    if result["pairs"]:
+        print(f"Endpoint comparisons ({result['comparison_scope']}):")
+        for pair in result["pairs"]:
+            print(f"  root {pair['root']}: predicted {scientific(Q(pair['predicted_shift']))}, "
+                  f"observed {pair['motion_midpoint']}, relative error <= {pair['relative_error_upper']}"
+                  if pair["relative_error_upper"] is not None else
+                  f"  root {pair['root']}: predicted {pair['predicted_shift']}, "
+                  f"observed {pair['motion_midpoint']}, relative bound undefined")
 
 
 def compare(roots, delta):
@@ -67,9 +119,15 @@ def compare(roots, delta):
     max_coeff = max(map(abs, actual_coeffs))
     result = {"roots": list(map(str, roots)), "coeffs_ascending": list(map(str, actual_coeffs)),
               "delta_ascending": list(map(str, delta)), "discriminant": str(discriminant),
+              "nearest_start_spacing": str(min(b-a for a,b in zip(roots,roots[1:]))),
               "status": status, "distinct_real": distinct, "real_with_multiplicity": nreal,
               "perturbation_linf_relative": scientific(max(map(abs, delta)) / max_coeff),
               "isolation_tolerance": str(tol), "intervals": intervals, "pairs": []}
+    path = trace_path(base, change)
+    result["path"] = path
+    result["comparison_scope"] = ("unpaired" if status != "rank_paired" else
+                                  "continuous_simple_branches" if path["branch_identity"] == "certified_order"
+                                  else "endpoint_order_only")
     if status == "rank_paired":
         for r, endpoint in zip(roots, intervals):
             lo, hi = Q(endpoint["lo"])-r, Q(endpoint["hi"])-r
@@ -80,8 +138,8 @@ def compare(roots, delta):
             error_ratio = max_error/min_motion if min_motion else None
             result["pairs"].append({"root": str(r), "predicted_shift": str(predicted),
                                     "motion_midpoint": scientific(displacement),
-                                    "error_upper": scientific(max_error),
-                                    "relative_error_upper": scientific(error_ratio) if error_ratio is not None else None,
+                                    "error_upper": upper_decimal(max_error),
+                                    "relative_error_upper": upper_decimal(error_ratio) if error_ratio is not None else None,
                                     "under_one_percent": bool(error_ratio < Q(1,100)) if error_ratio is not None else None,
                                     "beats_no_motion": bool(max_error < min_motion)})
     return result
@@ -150,6 +208,11 @@ def study(out):
             values = [float(p["relative_error_upper"]) for r in group for p in r["pairs"] if p["relative_error_upper"] is not None]
             w.writerow([tau,len(group),*[sum(r["status"]==s for r in group) for s in ("rank_paired","merged","complex_pair")],
                         len(values),statistics.median(values),max(values)])
+    summary["path_identity_counts"] = {
+        name: sum(r["path"]["branch_identity"] == name for r in cases)
+        for name in ("certified_order", "collision_on_path", "persistent_multiple")}
+    summary["rank_pairs_with_unresolved_branch"] = sum(
+        len(r["pairs"]) for r in cases if r["comparison_scope"]=="endpoint_order_only")
     (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
     print(json.dumps(summary,indent=2))
 
@@ -159,6 +222,7 @@ def main():
     cmd = parser.add_subparsers(dest="command", required=True)
     single = cmd.add_parser("case",help="inspect one JSON file with exact roots and ascending coefficient changes")
     single.add_argument("file", type=Path)
+    single.add_argument("--brief",action="store_true",help="show displacement and collision witnesses in terminal form")
     full = cmd.add_parser("study",help="reproduce the predetermined grid and reference intervals")
     full.add_argument("--out",required=True,type=Path)
     args = parser.parse_args()
@@ -169,7 +233,11 @@ def main():
             data = json.loads(args.file.read_text())
             if not isinstance(data, dict) or not all(isinstance(data.get(k), list) for k in ("roots","delta")):
                 raise ValueError("expected object containing roots and delta arrays")
-            print(json.dumps(compare(list(map(rational,data["roots"])),list(map(rational,data["delta"]))),indent=2))
+            result = compare(list(map(rational,data["roots"])),list(map(rational,data["delta"])))
+            if args.brief:
+                brief(result)
+            else:
+                print(json.dumps(result,indent=2))
         except (OSError,ValueError,TypeError,ZeroDivisionError) as e:
             parser.exit(2,f"case error: {e}\n")
 

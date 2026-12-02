@@ -12,7 +12,29 @@
   "claim_event_id": "20261202-ef739a/P15/1",
   "claim_sequence": 495,
   "title": "朗诵拍谱 · Lantern Meter",
-  "status": "已登记，研发中",
-  "version": "登记阶段",
-  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31"
+  "status": "review_pending",
+  "version": "V1",
+  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
+  "schema_version": "1.0",
+  "name": "Lantern Meter",
+  "form": "Python CLI",
+  "keywords": [
+    "诗歌",
+    "朗诵",
+    "重音",
+    "节拍",
+    "WAV"
+  ],
+  "entrypoint": "lantern_meter.py",
+  "run": "python3 lantern_meter.py examples/night-ferry.lm",
+  "verification": "python3 -B -m unittest -v",
+  "evidence": [
+    "RESEARCH.md",
+    "evidence/v0.txt",
+    "evidence/v1-tests.txt",
+    "evidence/v1-audio.txt",
+    "evidence/night-ferry.txt",
+    "evidence/night-ferry.wav",
+    "evidence/rain-listener.txt"
+  ]
 }

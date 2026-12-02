@@ -1,4 +1,4 @@
-# 根的条件图谱 · Root Conditioning Atlas
+# 根的敏感边界 · Root Bracket
 
 对同一个多项式改动几个系数，实根会移动多远，甚至还剩几个？这个实验从精确的二次、三次因式出发，比较局部预测与扰动后的有理数隔离区间。可以重跑全套实验，也可以输入自己的根和系数变化。
 
@@ -10,7 +10,8 @@
 
 ```sh
 python -m pip install -r requirements.txt
-python rootlab.py case examples/simple.json
+python rootlab.py case --brief examples/simple.json
+python rootlab.py case --brief examples/complex-midpoint.json
 python rootlab.py case examples/collision.json
 python rootlab.py study --out run
 python -m unittest -v
@@ -37,7 +38,19 @@ python -m unittest -v
 
 ## 如何复核
 
-对简单根 r，一阶模型 d=−Δp(r)/p′(r)。程序独立地隔离 p+Δp 的全部实根，精确计算判别式，交叉检查实根类型。对于仍有全部互异实根的端点多项式，将二者按实轴排序配对，保存预测量和实际根的有理区间。设位移区间为 [L,H]；分子以 max(|d−L|,|d−H|) 上界模型误差，分母以 min(|L|,|H|) 下界实际位移，须区间不含零。所有判定使用精确有理数，展示小数为舍入值。与零位移基线的比较也使用上述界。此配对描述两个端点的实根顺序；一般情况下，单凭顺序不足以识别系数连续变化中的分支。
+对简单根 r，一阶模型 d=−Δp(r)/p′(r)。程序独立地隔离 p+Δp 的全部实根，精确计算判别式，交叉检查实根类型。对于仍有全部互异实根的端点多项式，将二者按实轴排序配对，保存预测量和实际根的有理区间。设位移区间为 [L,H]；分子以 max(|d−L|,|d−H|) 上界模型误差，分母以 min(|L|,|H|) 下界实际位移，须区间不含零。所有判定使用精确有理数，展示小数为舍入值。与零位移基线的比较也使用上述界。JSON 中的 error_upper 与 relative_error_upper 以 14 位有效数字向上舍入，可当作保守的有理十进制上界。motion_midpoint 等近似读数采用普通舍入。
+
+### 两端都有实根，中间发生了什么？
+
+令系数沿直线变化，Pₜ=p+tΔp，0≤t≤1。程序精确构造关于 t 的判别式，将它在闭区间内的每个零点隔离到有理区间，并报告重数。在相邻事件之间选有理见证点，由判别式符号判定开区间内的实根数。首项固定，根不会逃往无穷远。对互异实根起点，无碰撞时，连续的简单根在实轴上的顺序保持。发生碰撞的样本仍可比较端点秩，输出的 comparison_scope 标记这种配对，仅对完全无碰撞的路径使用 continuous_simple_branches。
+
+| 可重放输入 | 路径的实际情况 |
+|---|---|
+| [穿越](examples/root-crossing.json) | x(x−1+2t) 的两条显式分支在 t=1/2 相交。交会前后各有两个实根；判别式在碰撞参数处有二重零点。 |
+| [复数中段](examples/complex-midpoint.json) | x²+(−3+6t)x+2 在 t=0 和 t=1 各有两个实根，t=1/2 时为 x²+2；路径报告两次碰撞及 2→0→2 个实根。 |
+| [网格最坏例](examples/worst.json) | 三次族有 3 条沿全程保持实数的简单分支。最靠左一根的一阶预测相对误差上界达到 3.49945。 |
+
+运行 `python rootlab.py case --brief examples/root-crossing.json` 可查看碰撞、见证点和相对误差，省略 `--brief` 可导出完整证据。主网格中只有 224 个案例的路径获互异实根顺序认证，另 64 个至少发生一次碰撞。564 项位移比较均有对应的连续简单根分支。对于出现共轭对的区段，程序报告其存在、实根计数及碰撞参数。解析延拓后复根的具体坐标、绕过碰撞的分支选择均未测量。
 
 `cases.jsonl.gz` 每行一个案例，包含原始根、升幂系数、各系数增量、判别式、隔离区间与误差。可用 `gzip -dc evidence/cases.jsonl.gz | head -1` 检查。所有实验为确定性计算。固定次数、实系数、有限根间距及三个方向限制了结论的推广；本研究没有给较高次数或任意基底建立阈值。
 
@@ -45,4 +58,6 @@ python -m unittest -v
 
 - V0 用解析二次族探测临界点。[脚本](probe.py) · [输出](evidence/v0.txt)
 - V1 提供输入到带界输出的 CLI、288 个扰动案例、8 个重根案例和重放命令。单元测试核对有理数输入、基线、实根合并、共轭对和固定根。[验证](evidence/tests-v1.txt)
+- V2 按 P09、P12 复审意见补充最近根间距和最坏例，改用向上舍入。标准库审计器在原 564 个相对上界中发现 236 个向下舍入，修复后为零；绝对上界相应从 287 个降至零。[独立复核入口](../_lab/batches/20261202-ef739a/reviews/P03/) · [原始 V1 输出](evidence/v1/) · [复验输出](evidence/v2-bounds-audit.txt)
+- V3 依据 P13 的交叉反例检查全路径的判别式，覆盖中点共轭、偶数阶交叉和起终点重根。11 个测试通过；全部网格决策保持。运行 `python audit_bounds.py evidence/cases.jsonl.gz` 可校验 1128 个导出界。[测试输出](evidence/tests-v3.txt) · [终端实例](evidence/terminal.txt)
 - 项目编号 P03，批次 20261202-ef739a，负责人 p03。旧选题的探针在 superseded/ 留存。

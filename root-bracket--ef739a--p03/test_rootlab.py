@@ -1,7 +1,7 @@
 import unittest
 from fractions import Fraction
 
-from rootlab import Q, compare, rational
+from rootlab import Q, compare, rational, upper_decimal
 
 
 class ConditionTests(unittest.TestCase):
@@ -29,6 +29,37 @@ class ConditionTests(unittest.TestCase):
     def test_stationary_root(self):
         row = compare([Q(0),Q(1)], [Q(0),Q(1,100)])
         self.assertIsNone(row["pairs"][0]["relative_error_upper"])
+
+    def test_bounds_survive_serialization(self):
+        for exact in (Q(1,3), Q(2,7), Q(3,10**90), Q(10**90,37), Q(0)):
+            self.assertGreaterEqual(Q(upper_decimal(exact)), exact)
+
+    def test_exchange_with_even_event(self):
+        row = compare([Q(0),Q(1)], [Q(0),Q(2)])
+        self.assertEqual(row["path"]["events"], [{"lo":"1/2","hi":"1/2","order":2}])
+        self.assertEqual(row["comparison_scope"], "endpoint_order_only")
+        self.assertEqual([r["real_roots"] for r in row["path"]["regions"]], [2,2])
+
+    def test_complex_middle_with_real_endpoints(self):
+        row = compare([Q(1),Q(2)], [Q(0),Q(6)])
+        self.assertEqual(row["comparison_scope"], "endpoint_order_only")
+        self.assertEqual(len(row["path"]["events"]), 2)
+        self.assertEqual([r["real_roots"] for r in row["path"]["regions"]], [2,0,2])
+        self.assertEqual(row["path"]["discriminant_ascending"], ["1","-36","36"])
+
+    def test_persistent_and_endpoint_events(self):
+        fixed = compare([Q(1),Q(1)], [Q(0),Q(0)])
+        self.assertEqual(fixed["path"]["branch_identity"], "persistent_multiple")
+        at_end = compare([Q(-1),Q(1)], [Q(1),Q(0)])
+        self.assertEqual(at_end["path"]["events"], [{"lo":"1","hi":"1","order":1}])
+        at_start = compare([Q(0),Q(0),Q(0)], [Q(-1),Q(0),Q(0)])
+        self.assertEqual(at_start["path"]["events"], [{"lo":"0","hi":"0","order":2}])
+
+    def test_safe_continuation(self):
+        row = compare([Q(-1),Q(1)], [-Q(3),Q(0)])
+        self.assertEqual(row["path"]["events"], [])
+        self.assertEqual(row["comparison_scope"], "continuous_simple_branches")
+        self.assertEqual(row["nearest_start_spacing"], "2")
 
     def test_exact_input(self):
         self.assertEqual(rational("0.1"), Q(1,10))
