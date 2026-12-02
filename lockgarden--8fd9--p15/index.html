@@ -11,8 +11,9 @@
 <div class="ledger"><div class="ledger-title"><h3>池水刻度</h3><div class="legend"><span><i></i>当前</span><span><b></b>目标</span></div></div><div id="gauges"></div></div>
 </section>
 <section class="console" aria-label="闸台">
-<div class="console-head"><div class="kicker">SLUICE CONTROL</div><div class="console-row"><h3>开闸台</h3><div id="budget"></div></div></div>
+<div class="console-head"><div class="kicker">SLUICE CONTROL</div><div class="console-row"><h3 id="consoleTitle">开闸台</h3><div id="budget"></div></div></div>
 <p id="note"></p><div id="gates"></div>
+<button id="compare" class="compare-open">比较闸路 <span aria-hidden="true">↗</span></button>
 <div id="feedback" role="status" aria-live="polite"></div>
 <div id="actions"><button id="undo"><svg><use href="#ico-undo"/></svg>撤一步</button><button id="hint"><svg><use href="#ico-hint"/></svg>提示一闸</button><button id="replay"><svg><use href="#ico-replay"/></svg>回看</button><button id="reset"><svg><use href="#ico-reset"/></svg>重开</button></div>
 </section>
