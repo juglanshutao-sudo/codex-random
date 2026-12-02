@@ -1,0 +1,53 @@
+principal: all 6 exports matched
+  rho=   0   MTF - transpose = +0.0465314
+  rho= 1/4   MTF - transpose = -0.0086029
+  rho= 1/2   MTF - transpose = -0.0334113
+  rho= 3/4   MTF - transpose = -0.0300517
+  rho=9/10   MTF - transpose = -0.0151482
+  rho=   1   MTF - transpose = -0.0016667
+{
+  "strict_sign_changes": [
+    {
+      "source_interval": [
+        "0",
+        "1/4"
+      ],
+      "lo": "51/256",
+      "hi": "205/1024",
+      "lo_gap": 4.4326961115035495e-05,
+      "hi_gap": -0.00013385476585217363,
+      "lo_sign": 1,
+      "hi_sign": -1
+    }
+  ],
+  "grid_ties": []
+}
+reversed-short: all 6 exports matched
+  rho=   0   MTF - transpose = -0.1579500
+  rho= 1/4   MTF - transpose = -0.1778227
+  rho= 1/2   MTF - transpose = -0.1839938
+  rho= 3/4   MTF - transpose = -0.1751555
+  rho=9/10   MTF - transpose = -0.1621039
+  rho=   1   MTF - transpose = -0.1500000
+{
+  "strict_sign_changes": [],
+  "grid_ties": []
+}
+two-items: all 6 exports matched
+  rho=   0   MTF - transpose = +0.0000000
+  rho= 1/4   MTF - transpose = +0.0000000
+  rho= 1/2   MTF - transpose = +0.0000000
+  rho= 3/4   MTF - transpose = +0.0000000
+  rho=9/10   MTF - transpose = +0.0000000
+  rho=   1   MTF - transpose = +0.0000000
+{
+  "strict_sign_changes": [],
+  "grid_ties": [
+    "0",
+    "1/4",
+    "1/2",
+    "3/4",
+    "9/10",
+    "1"
+  ]
+}
