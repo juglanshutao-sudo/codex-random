@@ -1,0 +1,33 @@
+{
+  "batch_id": "20261201-003cd6c1",
+  "project_id": "20261201-003cd6c1-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "title": "Shocklane",
+  "category": "F",
+  "purpose": "数值交通流研究者",
+  "main_user_action": "选择网格、通量和黎曼初值，与解析弱解比较",
+  "core_mechanism": "在观测事件处分裂步长，对照 Godunov 与经典 LF 在静止及移动交通激波上的额外扩散",
+  "inputs_outputs": "密度与时间→误差、守恒及波形",
+  "project_path": "shocklane--003c--p01",
+  "claim_sequence": 658,
+  "claim_event_id": "43af2f8d-08b3-4ed3-bbf2-a54ad6da3281-P01",
+  "distinct_from_related_projects": [
+    "共同登记的线性平流不产生非线性驻定激波，本题测额外观测步的干预"
+  ],
+  "status": "独立复验通过，工作分支已保存",
+  "version": "V3",
+  "exploratory": true,
+  "review": "../_lab/batches/20261201-003cd6c1/reviews/P01-final.md",
+  "demo": "evidence/front.png",
+  "run": "python3 -B study.py --out /tmp/shocklane-study",
+  "source_version": "92653a80161ed06399c5c1274def445798763f4f",
+  "reviews": [
+    "../_lab/batches/20261201-003cd6c1/reviews/P01-final.md",
+    "../_lab/batches/20261201-003cd6c1/reviews/P01-method.md",
+    "../_lab/batches/20261201-003cd6c1/reviews/P01-reproduction.md",
+    "../_lab/batches/20261201-003cd6c1/reviews/P01-sources.md"
+  ],
+  "stages": "evidence/stages.md",
+  "demand_backed": false
+}

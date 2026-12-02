@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eee9d8"><title>Emberline · Forest strategy game</title><link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="tiles.js"></script><script defer src="app.js"></script></head>
+<body><header><nav><a href="#main" class="brand"><span class="brandmark" aria-hidden="true">▲</span>Emberline</a><div><button id="guide">Field guide</button><button id="journal">Patrol log</button></div></nav></header>
+<main id="main"><section class="hero"><div><span id="reserve" class="kicker"></span><h1 id="title"></h1><p id="mission"></p></div></section>
+<div class="workbench"><section class="mapPanel" aria-label="Reserve map"><div class="sectionhead"><h2>Survey map</h2><label class="forecastLabel"><input id="forecast" type="checkbox" checked> Show forecast</label></div>
+<div class="chart"><div id="columns" aria-hidden="true"></div><div id="rows" aria-hidden="true"></div><div id="grid" role="group" aria-label="Map squares"></div></div>
+<div id="legend"></div></section>
+<aside><section class="turnbox"><div class="turnline"><h2 id="turn"></h2><span id="mode"></span></div><div id="control"></div></section><div id="note" role="status" aria-live="polite"></div></aside></div>
+<footer><span>Emberline &nbsp; / &nbsp; Reserve atlas</span><span id="campaign"></span></footer></main>
+<dialog id="dialog"><div class="dialogtop"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="dialogBody"></div></dialog></body></html>

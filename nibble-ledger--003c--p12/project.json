@@ -1,0 +1,30 @@
+{
+  "batch_id": "20261201-003cd6c1",
+  "project_id": "20261201-003cd6c1-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "title": "Nibble Ledger",
+  "category": "G",
+  "purpose": "兼容大型机账务数据的开发者",
+  "main_user_action": "按声明的字段偏移及精度读取或重建一批定长二进制账目",
+  "core_mechanism": "按 packed decimal COMP-3 的十进制半字节和符号末位解码，以精确十进制反向编码并为错位内容定位",
+  "inputs_outputs": "字段布局与二进制/十进制行→数值表、原始十六进制和重建数据",
+  "project_path": "nibble-ledger--003c--p12",
+  "claim_sequence": 669,
+  "claim_event_id": "43af2f8d-08b3-4ed3-bbf2-a54ad6da3281-P12",
+  "distinct_from_related_projects": [
+    "较早词法器是正则最长匹配，本题处理定长 BCD 数值编码与精度"
+  ],
+  "status": "独立复验中",
+  "version": "V3",
+  "exploratory": false,
+  "review": "../_lab/batches/20261201-003cd6c1/reviews/P12-systems.md",
+  "demo": "examples/ledger.csv",
+  "run": "python3 -B ledger.py decode examples/layout.json examples/ledger.bin /tmp/ledger.csv",
+  "source_version": "d948a1f0428f0a9e8e608121e6ab6f6125a50635",
+  "stages": "evidence/stages.md",
+  "demand_backed": true,
+  "reviews": [
+    "../_lab/batches/20261201-003cd6c1/reviews/P12-systems.md"
+  ]
+}

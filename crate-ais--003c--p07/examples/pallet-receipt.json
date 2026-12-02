@@ -1,0 +1,128 @@
+{
+  "sscc": "006141411234567890",
+  "reference_year": 2026,
+  "carriers": [
+    {
+      "carrier": 1,
+      "aim": "]C1",
+      "bracketed": "(02)06400001111196(37)36"
+    },
+    {
+      "carrier": 2,
+      "aim": "",
+      "bracketed": "(15)280200(10)COLD-04"
+    },
+    {
+      "carrier": 3,
+      "aim": "]C1",
+      "bracketed": "(00)006141411234567890"
+    },
+    {
+      "carrier": 4,
+      "aim": "",
+      "bracketed": "(37)36"
+    }
+  ],
+  "fields": {
+    "02": {
+      "value": "06400001111196",
+      "interpreted": "06400001111196",
+      "origins": [
+        {
+          "carrier": 1,
+          "span": [
+            3,
+            19
+          ],
+          "value_span": [
+            5,
+            19
+          ]
+        }
+      ]
+    },
+    "37": {
+      "value": "36",
+      "interpreted": 36,
+      "origins": [
+        {
+          "carrier": 1,
+          "span": [
+            19,
+            23
+          ],
+          "value_span": [
+            21,
+            23
+          ]
+        },
+        {
+          "carrier": 4,
+          "span": [
+            0,
+            6
+          ],
+          "value_span": [
+            4,
+            6
+          ]
+        }
+      ]
+    },
+    "15": {
+      "value": "280200",
+      "interpreted": {
+        "date": "2028-02-29",
+        "precision": "month"
+      },
+      "origins": [
+        {
+          "carrier": 2,
+          "span": [
+            0,
+            10
+          ],
+          "value_span": [
+            4,
+            10
+          ]
+        }
+      ]
+    },
+    "10": {
+      "value": "COLD-04",
+      "interpreted": "COLD-04",
+      "origins": [
+        {
+          "carrier": 2,
+          "span": [
+            10,
+            21
+          ],
+          "value_span": [
+            14,
+            21
+          ]
+        }
+      ]
+    },
+    "00": {
+      "value": "006141411234567890",
+      "interpreted": "006141411234567890",
+      "origins": [
+        {
+          "carrier": 3,
+          "span": [
+            3,
+            23
+          ],
+          "value_span": [
+            5,
+            23
+          ]
+        }
+      ]
+    }
+  },
+  "warnings": []
+}

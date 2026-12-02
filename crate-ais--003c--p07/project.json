@@ -1,0 +1,31 @@
+{
+  "batch_id": "20261201-003cd6c1",
+  "project_id": "20261201-003cd6c1-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "title": "Crate AIs",
+  "category": "C",
+  "purpose": "仓储扫码接口维护者",
+  "main_user_action": "解读扫描器输出的 GS1 物流标签并检查批次、日期和数量有无丢失",
+  "core_mechanism": "依据应用标识符的定长与变长规则、组分隔符和校验位生成有来源的结构化字段",
+  "inputs_outputs": "扫描字符串或带括号的可读标签→字段、错误位置与可回读编码",
+  "project_path": "crate-ais--003c--p07",
+  "claim_sequence": 664,
+  "claim_event_id": "43af2f8d-08b3-4ed3-bbf2-a54ad6da3281-P07",
+  "distinct_from_related_projects": [
+    "较早 GTFS 项目做日历差分，本题验证 GS1 物流标识的语义与归一"
+  ],
+  "status": "独立复验通过，工作分支已保存",
+  "version": "V3",
+  "exploratory": false,
+  "review": "../_lab/batches/20261201-003cd6c1/reviews/P07-final.md",
+  "demo": "examples/receipt.txt",
+  "run": "python3 -B demo.py",
+  "source_version": "704b62e1a88157e0c4544e9eb5cf4460e59c7c67",
+  "reviews": [
+    "../_lab/batches/20261201-003cd6c1/reviews/P07-final.md",
+    "../_lab/batches/20261201-003cd6c1/reviews/P07-practical.md"
+  ],
+  "stages": "evidence/stages.md",
+  "demand_backed": true
+}

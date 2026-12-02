@@ -1,0 +1,31 @@
+{
+  "batch_id": "20261201-003cd6c1",
+  "project_id": "20261201-003cd6c1-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "title": "Binround",
+  "category": "C",
+  "purpose": "维护车间紧固件备料人员",
+  "main_user_action": "导入实盘、未交采购和预留，再为低于下限的物料形成可核对的补货建议",
+  "core_mechanism": "将可用量按库位及零件核算后，按订货倍数和最小订量补至目标，并解释超额",
+  "inputs_outputs": "库存流水、供应包装和参数→建议单、逐项计算依据",
+  "project_path": "binround--003c--p05",
+  "claim_sequence": 662,
+  "claim_event_id": "43af2f8d-08b3-4ed3-bbf2-a54ad6da3281-P05",
+  "distinct_from_related_projects": [
+    "已登记字幕时间剪辑和锚点映射，本题换用无关的物料备货工作流"
+  ],
+  "status": "独立复验通过，工作分支已保存",
+  "version": "V3",
+  "exploratory": false,
+  "review": "../_lab/batches/20261201-003cd6c1/reviews/P05-final.md",
+  "demo": "examples/buy-sheet.csv",
+  "run": "python3 -B binround.py examples/bins.csv examples/movements.csv --through 2026-12-07",
+  "source_version": "cc6aa85ed277a75cbe93efeff2a6d758b09c7cab",
+  "reviews": [
+    "../_lab/batches/20261201-003cd6c1/reviews/P05-final.md",
+    "../_lab/batches/20261201-003cd6c1/reviews/P05-practical.md"
+  ],
+  "stages": "evidence/stages.md",
+  "demand_backed": true
+}

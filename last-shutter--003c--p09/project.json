@@ -1,0 +1,30 @@
+{
+  "batch_id": "20261201-003cd6c1",
+  "project_id": "20261201-003cd6c1-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "title": "Last Shutter",
+  "category": "B",
+  "purpose": "单人骰子策略玩家",
+  "main_user_action": "掷骰后挑选总和匹配的一组数字窗扇合上，规划余下投掷并完成多局挑战",
+  "core_mechanism": "子集和合法步与掷骰概率的期望动态规划，逐回合比较选择代价",
+  "inputs_outputs": "种子、合窗选择→剩余窗、得分和可复盘的策略建议",
+  "project_path": "last-shutter--003c--p09",
+  "claim_sequence": 666,
+  "claim_event_id": "43af2f8d-08b3-4ed3-bbf2-a54ad6da3281-P09",
+  "distinct_from_related_projects": [
+    "先注册诈唬游戏要求猜私骰，本题以公开点数对子集和局面做风险决策"
+  ],
+  "status": "独立评审修正中",
+  "version": "V1",
+  "exploratory": false,
+  "review": "../_lab/batches/20261201-003cd6c1/reviews/P09-visual.md",
+  "demo": "index.html",
+  "run": "python3 -m http.server 8090 --bind 127.0.0.1 （浏览器打开 http://127.0.0.1:8090/）",
+  "source_version": "3a4387a64d6b0c1251e6fac9aacd6cf81bcb4333",
+  "reviews": [
+    "../_lab/batches/20261201-003cd6c1/reviews/P09-visual.md"
+  ],
+  "stages": "evidence/stages.md",
+  "demand_backed": false
+}

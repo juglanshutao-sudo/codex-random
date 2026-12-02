@@ -1,0 +1,9 @@
+row,occurrenceID,gbifID,catalogNumber,scientificName,locality,decimalLatitude,decimalLongitude,geodeticDatum,coordinateUncertaintyInMeters,datum_policy,uncertainty_state,status,reason,nearest_id,nearest_m,match_count
+1,S01,DEMO-001,0001,,"On grounds, label mentions a planted bed",51.4787,-0.2956,WGS84,30,WGS84,known,flagged,point_near,Q18748726,0.986792499053987,1
+2,S02,DEMO-002,0002,,Locality around the Kew institutions,51.4823,-0.2935,EPSG:4326,480,WGS84,known,overlap_review,uncertainty_overlap,Q26318487,370.4307655230742,2
+4,S04,DEMO-004,0004,,"Northern field locality, radius absent",52.0000,-0.3000,,,assumed_WGS84,unknown,uncertainty_review,outside_buffer_unknown_extent,Q309388,56675.36032490458,0
+5,S05,DEMO-005,0005,,Legacy georeference,51.4961,-0.1761,WGS84,0,WGS84,invalid,input_review,invalid_uncertainty,,,0
+6,S06,DEMO-006,0006,,Datum needs transformation,51.4961,-0.1761,OSGB36,12,unsupported,known,input_review,unsupported_datum,,,0
+7,S07,DEMO-007,0007,,Latitude transcription needs review,91,-0.1761,WGS84,15,WGS84,known,input_review,invalid_coordinates,,,0
+8,S08,DEMO-008,0008,,Museum address supplied; check the original sheet,51.4961,-0.1761,,,assumed_WGS84,unknown,flagged,point_near,Q309388,1.4553565692600368,1
+10,,DEMO-010,0010,,记录只有 GBIF 标识,51.4851,-0.2907,WGS84,20,WGS84,known,flagged,point_near,Q26318487,3.8525666852330103,1
