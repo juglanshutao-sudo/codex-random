@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 import fitz
 from rehearsal import ROOT, compile_score, load, part
+from pickup import after_join
 
 EVENT = re.compile(r'^(\d+) \+(\d+)\s+(A|B|AB)\s+(.+)$')
 
@@ -52,6 +53,8 @@ def check_book(book, base, images=None):
                 for i,page in enumerate(doc,1):
                     assert abs(page.rect.width-595.276)<.02 and abs(page.rect.height-841.89)<.02
                     text = page.get_text().replace(" ","").replace("\n","")
+                    for phrase in ("走丢就说「停」","店报会合号","客复报同号"):
+                        assert phrase in text, (version,role,i,phrase)
                     expected = [b for b in blocks if role!="full" or b.scene==i]
                     for b in expected:
                         for e in (b.events if role=="full" else part(b,role)):
@@ -67,6 +70,24 @@ def check_book(book, base, images=None):
                     if images:
                         images.mkdir(parents=True,exist_ok=True)
                         pixmap.save(images/f"{version}-{role}-{i}.png")
+        with fitz.open(folder/"practice.pdf") as doc:
+            assert len(doc)==1
+            page=doc[0]
+            assert abs(page.rect.width-595.276)<.02 and abs(page.rect.height-841.89)<.02
+            text=page.get_text().replace(" ","").replace("\n","")
+            for block in blocks:
+                call,breath,shared=block.events[-3:]
+                assert call.text in text and f"核对会合{block.anchor['id']}" in text
+                assert f'{breath.beat:03}吸一拍{shared.beat:03}齐读{shared.text}{shared.n}拍' in text
+                listener="B" if call.role=="A" else "A"
+                nxt=after_join(blocks,block,listener)
+                if nxt:
+                    phrase=nxt.text if nxt.kind=="say" else "休"
+                    assert f'{nxt.beat:03}{phrase}{nxt.n}拍' in text, (version,block.anchor)
+                else:
+                    assert "全剧收声。" in text
+            if images:
+                page.get_pixmap(matrix=fitz.Matrix(1.5,1.5),alpha=False).save(images/f"{version}-practice-1.png")
         print(f"结束。两份独立分谱各 {total} 拍；{len(blocks)} 次发令、吸气、齐读一致。总谱 3 页，分谱各 1 页，全部 A4。")
 
 

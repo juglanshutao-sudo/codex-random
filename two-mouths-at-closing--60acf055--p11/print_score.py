@@ -11,6 +11,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 
 from rehearsal import ROOT, ROLES, as_text, compile_score, load, part
+from pickup import after_join
 
 W, H = 595.276, 841.89
 INK = (0.12, 0.13, 0.12)
@@ -171,7 +172,7 @@ def full_page(s, book, blocks, sn, variant):
     s.text(38,716,"读谱",12,color=RUST)
     s.text(93,716,"左端三位数是全剧起拍，句末数字是拍长。同拍不同句重叠，各读各的。",10.5)
     s.text(93,738,"店轻叩四拍后两人入场。每次发令收音后，两人一起吸一拍，再齐读。",10.5)
-    s.text(93,760,"若错开，发令者重说提示词。齐读收音直接接下一段，场间可停下翻页。",10.5)
+    s.text(93,760,"走丢就说「停」。店报会合号，客复报同号，再由该栏发令人重说提示词。",10.5)
 
 
 def small_block(s,b,role,x,y):
@@ -193,9 +194,10 @@ def part_page(s,book,blocks,role,variant):
     furniture(s,book,"单人分谱   /   "+("变奏" if variant else "原谱"),"分谱 "+role+"   /   全剧一张")
     s.text(36,103,book["voices"][role],36,serif=True)
     s.text(423,99,"店  /  A" if role=="A" else "客  /  B",17,color=RUST)
-    s.text(38,134,"开场由店轻叩四拍，下一拍开始。每场先读左段，再读右段。",11.5)
-    s.text(38,155,"左端是起拍，句末是拍长。发令者若见同伴错开，重说提示词。",11.5)
-    s.text(38,176,"提示收音，两人一起吸一拍，再齐读。齐读收音直接接下一段。",11.5)
+    s.text(38,126,"开场由店轻叩四拍。每场先读左段，再读右段。左端是起拍，句末是拍长。",11)
+    s.text(38,144,"发令人说提示词。词落下，两人吸一拍、齐读，接下一段。",11)
+    s.text(38,165,"走丢就说「停」。店报会合号，客复报同号。",11.5,color=RUST)
+    s.text(38,182,"两人找到该栏，照「发令」「听令」重接。若报号不同，先对号再开口。",11)
     for i,scene in enumerate(book["scenes"],1):
         top=195+(i-1)*197
         s.line(38,top,557,top,DARK,.9)
@@ -204,6 +206,35 @@ def part_page(s,book,blocks,role,variant):
         s.text(412,top+25,scene["place"],10,color=MUTE)
         for j,b in enumerate(block for block in blocks if block.scene==i):
             small_block(s,b,role,38+270*j,top+48)
+
+
+
+def practice_page(s,book,blocks,variant):
+    furniture(s,book,"伙伴练习页   /   "+("变奏" if variant else "原谱"),"会合练习   /   全剧一张")
+    s.text(36,107,"听词接句",36,serif=True)
+    s.text(38,137,"发令者持本页。挑一格，只念红色提示词。伙伴拿自己的分谱，报会合号。",11.5)
+    s.text(38,159,"对号后重说提示。一起吸一拍、齐读，再让伙伴独自接回下面给出的第一步。",11.5)
+    s.text(38,180,"报错或漏听就停下，由店报号，客复报，再试。交换角色，每人做三次。",11.5)
+    # Start in the middle, alternate the caller, and never rehearse in page order.
+    order=[3,0,1,5,4,2]
+    for position,index in enumerate(order):
+        b=blocks[index]
+        call,breath,shared=b.events[-3:]
+        receiver="B" if call.role=="A" else "A"
+        x=38+270*(position%2)
+        y=207+190*(position//2)
+        s.line(x,y,x+248,y,DARK,.9)
+        roles="店发，客听" if call.role=="A" else "客发，店听"
+        s.text(x,y+22,f'{roles}   /   {book["scenes"][b.scene-1]["title"]}',10,color=MUTE)
+        s.text(x,y+60,call.text,26,serif=True,color=RUST)
+        s.text(x,y+85,f'核对会合 {b.anchor["id"]}   /   提示占 {call.n} 拍',10)
+        s.fill(x,y+98,248,41,WASH)
+        s.text(x+7,y+115,f'{breath.beat:03} 吸一拍    {shared.beat:03} 齐读',9,color=MUTE)
+        s.text(x+7,y+132,f'{shared.text}  {shared.n} 拍',12.5,serif=True)
+        nxt=after_join(blocks,b,receiver)
+        step="全剧收声。" if nxt is None else f'{nxt.beat:03}  '+("休" if nxt.kind=="rest" else nxt.text)+f'  {nxt.n} 拍'
+        s.text(x,y+157,"听令者接回",9,color=MUTE)
+        s.text(x,y+177,step,12,serif=True,limit=247)
 
 
 def build(src, dest):
@@ -216,11 +247,13 @@ def build(src, dest):
         folder.mkdir(parents=True,exist_ok=True)
         for mode in ("A","B","parallel","interleaved","beats"):
             (folder/(mode+".txt")).write_text(as_text(book,blocks,mode),encoding="utf-8")
-        for role in ("full","A","B"):
+        for role in ("full","A","B","practice"):
             doc=fitz.open()
             if role=="full":
                 for i in range(1,len(book["scenes"])+1):
                     full_page(Sheet(doc,fonts),book,[b for b in blocks if b.scene==i],i,variant)
+            elif role=="practice":
+                practice_page(Sheet(doc,fonts),book,blocks,variant)
             else:
                 part_page(Sheet(doc,fonts),book,blocks,role,variant)
             doc.set_metadata({"title":book["title"]+" · "+role,"author":"Codex"})

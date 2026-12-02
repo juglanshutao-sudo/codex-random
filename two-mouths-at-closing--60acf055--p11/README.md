@@ -8,7 +8,7 @@
 
 1. 商定读原谱或变奏，两人使用同一版。店轻叩四拍作为预备，下一拍开始。每分钟约 72 拍，每个短句可以在给定的拍长里自由轻重、停连。
 2. 看自己的分谱，每场从左段读到右段。三位数是全剧起拍，句后的数字是这句话占的拍数。不同台词遇到同一拍，各自开口。
-3. 底色栏中，标「发令」的人说出提示词，标「听令」的人听。词落下后，两人共吸一拍，再一起说大字。若错开，发令人重说提示词，两人从吸气处重新接上。场与场之间可互相点头，再开下一场。
+3. 底色栏中，标「发令」的人说出提示词，标「听令」的人听。词落下后，两人共吸一拍，再一起说大字。若有一人走丢，先说「停」。店报一个会合号，客复报同号；双方找到纸上的那一栏，再由指定的发令人重说提示词。场与场之间可互相点头，再开下一场。
 
 ## 改换读法
 
@@ -22,14 +22,28 @@
 
 变奏「先见水痕」只改变第二场会合 04 的发声顺序。原谱第 60 拍先听见店里的水，第 65 拍才出现客人的头顶。变奏先让手指沿着那条痕迹走，再让水漫进记忆。两版仍在第 79 拍合说「水也有一道」。
 
+## 从听到的一个词接回来
+
+另印一张[伙伴练习页](edition/standard/practice.pdf)或[变奏练习页](edition/variation/practice.pdf)。发令者任挑一格，只念朱色提示词。另一人拿自己的分谱找位置。两人对号、重说提示、吸一拍、齐读，听令者再接上自己的下一步。遇到最后一格，两人一起收声。两人交换纸张，可各练三处。
+
+也可以在终端按听到的词定位。以下第一行从店听到「这道长」的地方接入，第二行从双方确认的会合 04 一直排到终场。两种计数并列，左边从重说提示的第一拍起算，右边仍对应纸上的全剧起拍。提示不完整或改稿后提示重名时，程序提示对号。
+    
+```sh
+python -B pickup.py --role A --heard 这道长
+python -B pickup.py --role A --number 04 --through
+python -B pickup.py --role B --variant --drill --seed 1
+```
+
+听令练习只抽选该角色会听到的三句。回答会合号及齐读句，例如 `3 别让纸滑`。输入 `?` 可以看答案，接错可原题重试。原谱和变奏在会合 03 后有不同接法，客在第 60 拍分别休五拍或直接说出「我头顶那根线」。[一次实际命令行排练](evidence/v3-practice.txt)
+
 ## 编辑与复现
 
-直接使用 PDF 和 TXT 文件不需安装软件。命令在本目录运行。核心走谱只用 Python 3.10+ 标准库。印刷构建在 Python 3.11+、PyMuPDF 1.26.6、fontTools 4.61.1 和 Debian 的 fonts-noto-cjk 下验证。默认字体目录是 /usr/share/fonts/opentype/noto，可通过 CJK_FONT_DIR 指定同名宋体、黑体 TTC 所在目录。
+直接使用 PDF 和 TXT 文件不需安装软件。命令在本目录运行。核心走谱只用 Python 3.10+ 标准库。印刷构建在 Python 3.12.14、PyMuPDF 1.26.6、fontTools 4.61.1 和 Debian 的 fonts-noto-cjk 下验证。默认字体目录是 /usr/share/fonts/opentype/noto，可通过 CJK_FONT_DIR 指定同名宋体、黑体 TTC 所在目录。
 
 ```sh
 python -B rehearsal.py --read beats
 python -B rehearsal.py --variant --read parallel
-python -B -m unittest -v test_score
+python -B -m unittest -v
 python -B print_score.py --out /tmp/closing-edition
 python -B verify.py --edition /tmp/closing-edition --images /tmp/closing-previews
 ```
@@ -42,7 +56,7 @@ python -B print_score.py --score my-score.json --out /tmp/my-edition
 python -B verify.py --score my-score.json --edition /tmp/my-edition
 ```
 
-[实际走谱记录](evidence/walkthrough.txt)由程序重新读取两张导出的分谱并逐拍对齐形成。两版各有 124 拍、六个会合点，四拍预备及场间可选停顿另计。[回归检查](evidence/tests.txt)覆盖错序、缺发令词、共读文字不一致、改拍后重新补休及变奏语义。[印刷图](evidence/print)逐页从发布 PDF 渲染。已有机器走谱与屏幕核验，尚无两名真人对读或纸张实打记录。
+[实际走谱记录](evidence/walkthrough.txt)由程序重新读取两张导出的分谱并逐拍对齐形成。两版各有 124 拍、六个会合点，四拍预备及场间可选停顿另计。[回归检查](evidence/v3-tests.txt)覆盖错序、缺发令词、共读文字不一致、改拍后重新补休及变奏语义。[印刷图](evidence/print)逐页从发布 PDF 渲染。已有机器走谱与屏幕核验，尚无两名真人对读或纸张实打记录。
 
 ## 参照与制作
 
