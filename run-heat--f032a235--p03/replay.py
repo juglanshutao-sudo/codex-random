@@ -92,8 +92,8 @@ def percentile(hist, pct):
     return None
 
 
-def replay(trace, policy, rows=64, grant=16384, log=None):
-    db = Store(rows, policy, log)
+def replay(trace, policy, rows=64, grant=16384, log=None, bloom_bits=0):
+    db = Store(rows, policy, log, bloom_bits)
     expected = {}
     hist = {"hit": Counter(), "miss": Counter()}
     writes = 0
@@ -134,6 +134,11 @@ def replay(trace, policy, rows=64, grant=16384, log=None):
                   "drain_read", "drain_write", "canonical_read", "canonical_write", "grant",
                   "deferred", "pick_age", "obsolete", "tombstones_gc"):
         result[field] = db.stats[field]
+    if bloom_bits:
+        result["bloom_bits"] = bloom_bits
+        for field in ("bloom_bytes_built", "bloom_checks", "bloom_negatives",
+                      "bloom_false_positives", "bloom_true_positives"):
+            result[field] = db.stats[field]
     written = sum(result[f] for f in ("online_flush", "online_write", "drain_flush", "drain_write", "canonical_write"))
     result["wa"] = written / result["user_bytes"] if writes else None
     for category, counts in hist.items():

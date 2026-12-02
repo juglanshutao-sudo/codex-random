@@ -1,0 +1,15 @@
+test_paired_negative_control_and_common_state_witness (test_ablation.Ablation.test_paired_negative_control_and_common_state_witness) ... ok
+test_bottom_tombstone_survives_out_of_order_promotion (test_engine.VersionVisibility.test_bottom_tombstone_survives_out_of_order_promotion) ... ok
+test_heat_and_uniform_ablation_have_different_choices (test_engine.VersionVisibility.test_heat_and_uniform_ablation_have_different_choices) ... ok
+test_paid_online_and_canonical_final_state (test_engine.VersionVisibility.test_paid_online_and_canonical_final_state) ... ok
+test_empty_file_and_zero_online_budget_have_defined_results (test_replay.ReplayCLI.test_empty_file_and_zero_online_budget_have_defined_results) ... ok
+test_generate_replay_and_audit (test_replay.ReplayCLI.test_generate_replay_and_audit) ... ok
+test_malformed_event_reports_position (test_replay.ReplayCLI.test_malformed_event_reports_position) ... ok
+test_report_exposes_primary_paired_verdict_and_all_controls (test_report.Report.test_report_exposes_primary_paired_verdict_and_all_controls) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.188s
+
+OK
+240 paired runs saved to /tmp/tmp.IidoKZJzK1/grid.csv
+Verified all 240 paired runs, summary, example input, query/merge log and final state.

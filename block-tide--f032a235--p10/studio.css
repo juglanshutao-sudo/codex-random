@@ -646,3 +646,9 @@ kbd {
 .feedback button[hidden] {
   display:none;
 }
+
+.tool-strip,.tool-strip form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tool-strip{justify-content:space-between;border-top:1px solid var(--line);padding-top:10px}
+.tool-strip input{width:4em;min-height:36px;background:var(--paper);border:1px solid #abab9f;font:inherit}
+.tool-strip label,#ledger{font:12px/1.4 var(--mono)}#ledger{margin:8px 0;color:#65304a}
+@media(max-width:660px){.tool-strip input,.tool-strip button{min-height:44px}.tool-strip{gap:4px}}

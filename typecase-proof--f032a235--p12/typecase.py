@@ -18,6 +18,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.unicodedata import script
 from engine import Engine
 from paper import make_pdf
+from local_changes import compare, write_table
 
 
 def digest(data):
@@ -127,10 +128,9 @@ def measure(config, raw, tt, glyph_set):
                 item[state] = run
             off, on = item["off"], item["on"]
             item["advance_delta"] = [b-a for a, b in zip(off["advance"], on["advance"])]
-            a = [(g["gid"], g["cluster"]) for g in off["glyphs"]]
-            b = [(g["gid"], g["cluster"]) for g in on["glyphs"]]
-            item["origin_deltas"] = [[q-p for p, q in zip(g["origin"], h["origin"])]
-                                     for g, h in zip(off["glyphs"], on["glyphs"])] if a == b else None
+            changes = compare(word, off, on)
+            item["local_changes"] = changes
+            item["origin_deltas"] = [row["origin"] for row in changes] if changes is not None else None
             report["samples"].append(item)
     return report
 
@@ -158,6 +158,7 @@ def render(args):
         try:
             make_pdf(stage / "proof.pdf", report, glyphs)
             write_json(stage / "metrics.json", report)
+            write_table(stage / "changes.tsv", report["samples"])
             write_json(stage / "session.json", dict(config, font=os.path.relpath(font_path, out)))
             stage.rename(out)
         finally:

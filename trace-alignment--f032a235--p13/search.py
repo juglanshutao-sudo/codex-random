@@ -24,7 +24,7 @@ def witness(net, events, parent, state):
     steps = []
     while state in parent:
         prev, kind, tr = parent[state]
-        cursor, before = prev
+        cursor, before = prev[:2]
         event = events[cursor] if state[0] != cursor else None
         steps.append(dict(kind=kind, cost=net.costs[kind], transition=tr.id if tr else None,
                           label=tr.label if tr else None, cursor=cursor, before=list(before),

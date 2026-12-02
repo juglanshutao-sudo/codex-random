@@ -58,3 +58,16 @@ python3 trace_align.py verify examples/sequence.json examples/cases.csv evidence
 - [迭代与测量记录](docs/iterations.md) 说明案例、随机显式图对照、预算与资源边界。
 - [顺序案例的完整证书](evidence/sequence.json)、[发票案例证书](evidence/invoices.json) 和 [24 组原始测量](evidence/timings.json) 均可直接打开。
 - 作者为 P13 项目负责人。源码、合成样例及输出使用 [MIT 许可](LICENSE)。第三方资料仅作方法参照。
+
+### 查找同成本的第二种解释
+
+`python3 -B trace_align.py alternatives examples/tie.json examples/tie.csv evidence/tie-primary.json --case m` 返回另一条总成本 2 的完整重放路径。主证书缺 A、跳过事件 1；替代证书缺 B、同样跳过事件 1。算法按缺失活动标签及其次数、被跳过事件的序号比较偏差；静默路径、相同标签的转换 ID 和动作排列不单独产生另一种解释。输出 `alternative` 表明找到见证，`exhausted` 表明在这个定义下搜索穷尽，`budget` 表明扩展状态数达到本次上限，结论未知。每次只寻找一条例证。
+
+可把主证书和替代搜索结果交给另一位审计者。下列两条命令分别显示 `verified alternative` 与 `verified exhausted`。检查器不运行搜索；它重放替代路径，或验证扩展状态的每条势函数不等式。
+
+```sh
+python3 -B trace_align.py check-alternatives examples/tie.json examples/tie.csv evidence/tie-primary.json evidence/tie-alternative.json --case m
+python3 -B trace_align.py check-alternatives examples/sequence.json examples/cases.csv evidence/sequence.json evidence/missing-exhausted.json --case missing
+```
+
+穷尽证书将未列状态的势值设为最优成本加一。起点势为零，每条边的势差不超过边权；所有偏差内容不同的终点均在表外，因此到它们的任意路径至少多花一。零成本循环可经过终点后继续搜索，仍受扩展状态预算约束。

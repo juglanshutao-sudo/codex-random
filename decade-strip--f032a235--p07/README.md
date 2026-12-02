@@ -55,3 +55,5 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 ```
 
 负责人为批次 P07。源码采用 MIT，外部数据采用 CC0。命令入口在 `decade_strip.py`，实测及合成输入在 `samples/`，保存的运行产物在 `artifacts/`。迭代目标、真实结果与余项见[版本记录](docs/iterations.md)。
+
+已有年度的三列来源必须与原件逐字对应。新增首尾年份时，source_line 和 source_column 留空，source_token 填入 `(new)`。错改来源会指出 CSV 行、年份及第一个不一致的字段。八字符系列名以连字符结尾、年份为三位或更短时，可按现有列宽完整往返。连续形如 `-1200` 的第 8–12 列可能表示五列年份，默认报告歧义。

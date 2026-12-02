@@ -3,6 +3,8 @@ from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 import cmath
+import hashlib
+import io
 import math
 
 import numpy as np
@@ -15,6 +17,7 @@ class Sweep:
     hz: list
     s: list
     z0: float
+    sha256: str
 
 
 def options(text):
@@ -60,7 +63,8 @@ def read(path):
     hz, matrices = [], []
     opt = None
     # Only complete legacy two-port records are accepted on a single line.
-    with path.open(encoding="utf-8-sig") as stream:
+    content = path.read_bytes()
+    with io.TextIOWrapper(io.BytesIO(content),encoding="utf-8-sig") as stream:
         for line, raw in enumerate(stream, 1):
             text = raw.partition("!")[0].strip()
             if not text:
@@ -95,7 +99,7 @@ def read(path):
                 raise ValueError(f"{path}:{line}: {exc}") from exc
     if not hz:
         raise ValueError(f"{path}: no two-port records")
-    return Sweep(hz, matrices, opt[2])
+    return Sweep(hz, matrices, opt[2], hashlib.sha256(content).hexdigest())
 
 
 def write(path, hz, matrices, z0):

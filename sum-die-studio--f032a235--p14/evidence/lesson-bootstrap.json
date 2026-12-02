@@ -1,0 +1,2869 @@
+{
+  "rolls": 2,
+  "total": 2,
+  "seed": 42,
+  "repeats": 40,
+  "strata": [
+    {
+      "rolls": 2,
+      "records": 8
+    },
+    {
+      "rolls": 3,
+      "records": 8
+    },
+    {
+      "rolls": 4,
+      "records": 8
+    }
+  ],
+  "quantiles": {
+    "default": {
+      "0.025": 0.00023717904042782397,
+      "0.5": 0.000751817077935735,
+      "0.975": 0.023187047526886967
+    },
+    "low": {
+      "0.025": 0.00023717904042782397,
+      "0.5": 0.0007515605046735389,
+      "0.975": 0.023187071113513293
+    },
+    "high": {
+      "0.025": 0.00023717904042782397,
+      "0.5": 0.0007515605046735389,
+      "0.975": 0.023187071113513293
+    }
+  },
+  "replicates": [
+    {
+      "replicate": 1,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 10,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 3
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 2
+        }
+      ],
+      "default": 0.0002655560772011894,
+      "low": 0.0002655560772011894,
+      "high": 0.0002655560772011894,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 2,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 3
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 4
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 2
+        }
+      ],
+      "default": 0.00023808409187747043,
+      "low": 0.00023808409187747043,
+      "high": 0.00023808409187747043,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 3,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 3
+        },
+        {
+          "rolls": 2,
+          "total": 10,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 2
+        }
+      ],
+      "default": 0.014294153332052298,
+      "low": 0.014289562093081833,
+      "high": 0.014289562093081833,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 4,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 10,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 4
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 1
+        }
+      ],
+      "default": 0.04680787146529225,
+      "low": 0.04680787146529225,
+      "high": 0.04680787146529225,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 5,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 3
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 4
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 2
+        }
+      ],
+      "default": 0.00028527906997810273,
+      "low": 0.00028527906997810273,
+      "high": 0.00028527906997810273,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 6,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 3
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 4
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 1
+        }
+      ],
+      "default": 0.0007741547420863586,
+      "low": 0.000774154516724536,
+      "high": 0.000774154516724536,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 7,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 10,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 4
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 4
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 2
+        }
+      ],
+      "default": 0.012885746000442599,
+      "low": 0.012885419273755647,
+      "high": 0.012885419273755647,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 8,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 10,
+          "count": 3
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 5
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 2
+        }
+      ],
+      "default": 0.0002018820338916115,
+      "low": 0.0002018820338916115,
+      "high": 0.0002018820338916115,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 9,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 10,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 3
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 5
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 7
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 1
+        }
+      ],
+      "default": 0.00027887466122296107,
+      "low": 0.00027887488823653004,
+      "high": 0.00027887488823653004,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 10,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 10,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 5
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 2
+        }
+      ],
+      "default": 0.012581055576322388,
+      "low": 0.012581058766295545,
+      "high": 0.012581058766295545,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 11,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 10,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 5
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 5
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 2
+        }
+      ],
+      "default": 0.001616273157483588,
+      "low": 0.0016162332301692516,
+      "high": 0.0016162332301692516,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 12,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 1
+        }
+      ],
+      "default": 0.00032138446580219697,
+      "low": 0.00032138446580219697,
+      "high": 0.00032138446580219697,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 13,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 4
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 3
+        }
+      ],
+      "default": 0.0225813853746202,
+      "low": 0.022581409566031815,
+      "high": 0.022581409566031815,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 14,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 10,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 3
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 6
+        }
+      ],
+      "default": 0.004181716731800297,
+      "low": 0.00418163518940577,
+      "high": 0.00418163518940577,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 15,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 10,
+          "count": 3
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 5
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 1
+        }
+      ],
+      "default": 0.006881843944255723,
+      "low": 0.006881843944255723,
+      "high": 0.006881843944255723,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 16,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 6
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 5
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 1
+        }
+      ],
+      "default": 0.0142563837596734,
+      "low": 0.01425641735505644,
+      "high": 0.01425641735505644,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 17,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 10,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 4
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 2
+        }
+      ],
+      "default": 0.01226680682975789,
+      "low": 0.012266847532752978,
+      "high": 0.012266847532752978,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 18,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 10,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 5
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 1
+        }
+      ],
+      "default": 0.0004912717906329791,
+      "low": 0.0004909600073833876,
+      "high": 0.0004909600073833876,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 19,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 10,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 1
+        }
+      ],
+      "default": 0.019412842061503094,
+      "low": 0.019412913142195367,
+      "high": 0.019412913142195367,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 20,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 4
+        },
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 1
+        }
+      ],
+      "default": 0.000480590863887242,
+      "low": 0.000480590863887242,
+      "high": 0.000480590863887242,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 21,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 2
+        }
+      ],
+      "default": 0.00029129240371989726,
+      "low": 0.00029129240371989726,
+      "high": 0.00029129240371989726,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 22,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 10,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 4
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 1
+        }
+      ],
+      "default": 0.00027095683400464306,
+      "low": 0.00027079295970465603,
+      "high": 0.00027079295970465603,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 23,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 10,
+          "count": 3
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 4
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 3
+        }
+      ],
+      "default": 0.004187962879173704,
+      "low": 0.004187962879173704,
+      "high": 0.004187962879173704,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 24,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 3
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 3
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 2
+        }
+      ],
+      "default": 0.000532882289126263,
+      "low": 0.000532882289126263,
+      "high": 0.000532882289126263,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 25,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 4
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 5
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 4
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 1
+        }
+      ],
+      "default": 0.003064319645269647,
+      "low": 0.003064319645269647,
+      "high": 0.003064319645269647,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 26,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 5
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 1
+        }
+      ],
+      "default": 0.0004964129046024222,
+      "low": 0.0004967039441138441,
+      "high": 0.0004967039441138441,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 27,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 10,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 4
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 4
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 1
+        }
+      ],
+      "default": 0.0016304439169806315,
+      "low": 0.0016304491788602447,
+      "high": 0.0016304491788602447,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 28,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 10,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 4
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 5
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 1
+        }
+      ],
+      "default": 0.0028071029799847298,
+      "low": 0.002807108858117612,
+      "high": 0.002807108858117612,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 29,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 10,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 4
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 1
+        }
+      ],
+      "default": 0.0002747520855739009,
+      "low": 0.0002747520855739009,
+      "high": 0.0002747520855739009,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 30,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 3
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 4
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 5
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 1
+        }
+      ],
+      "default": 0.00046306123470976125,
+      "low": 0.0004630505406013248,
+      "high": 0.0004630505406013248,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 31,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 4
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 4
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 1
+        }
+      ],
+      "default": 0.0009018374401608731,
+      "low": 0.0009018622282517712,
+      "high": 0.0009018622282517712,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 32,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 3
+        },
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 1
+        }
+      ],
+      "default": 0.0005050031383528764,
+      "low": 0.0005050031383528764,
+      "high": 0.0005050031383528764,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 33,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 10,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 3
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 4
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 1
+        }
+      ],
+      "default": 0.006137047865406034,
+      "low": 0.006137047865406034,
+      "high": 0.006137047865406034,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 34,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 3
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 2
+        }
+      ],
+      "default": 0.0003864595812307715,
+      "low": 0.00038621911734006495,
+      "high": 0.00038621911734006495,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 35,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 3
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 4
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 4
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 4
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 1
+        }
+      ],
+      "default": 0.0002944478899947099,
+      "low": 0.0002944478899947099,
+      "high": 0.0002944478899947099,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 36,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 3
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 1
+        }
+      ],
+      "default": 0.0003569141150745143,
+      "low": 0.00035675031143864313,
+      "high": 0.00035675031143864313,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 37,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 10,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 5
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 4
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 1
+        }
+      ],
+      "default": 0.0007105216036418715,
+      "low": 0.0007105216036418715,
+      "high": 0.0007105216036418715,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 38,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 10,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 4
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 2
+        }
+      ],
+      "default": 0.018533262641439195,
+      "low": 0.01853317364576705,
+      "high": 0.01853317364576705,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 39,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 2
+        },
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 5
+        },
+        {
+          "rolls": 3,
+          "total": 6,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 2
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 22,
+          "count": 2
+        }
+      ],
+      "default": 0.005955442439609296,
+      "low": 0.005955442439609296,
+      "high": 0.005955442439609296,
+      "candidates": 1,
+      "converged_representatives": 1
+    },
+    {
+      "replicate": 40,
+      "observed": [
+        {
+          "rolls": 2,
+          "total": 7,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 8,
+          "count": 3
+        },
+        {
+          "rolls": 2,
+          "total": 11,
+          "count": 1
+        },
+        {
+          "rolls": 2,
+          "total": 12,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 11,
+          "count": 3
+        },
+        {
+          "rolls": 3,
+          "total": 12,
+          "count": 2
+        },
+        {
+          "rolls": 3,
+          "total": 14,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 3,
+          "total": 16,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 15,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 18,
+          "count": 1
+        },
+        {
+          "rolls": 4,
+          "total": 19,
+          "count": 3
+        },
+        {
+          "rolls": 4,
+          "total": 20,
+          "count": 3
+        }
+      ],
+      "default": 0.0007294794137851114,
+      "low": 0.0007289664926225418,
+      "high": 0.0007289664926225418,
+      "candidates": 1,
+      "converged_representatives": 1
+    }
+  ]
+}
