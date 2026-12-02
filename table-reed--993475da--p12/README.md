@@ -97,3 +97,7 @@ ffplay -nodisp -autoexit examples/estuary-scan.wav
 测量脚本需要 FFmpeg，最后一条命令需要 FFplay 与可用音频输出。此环境用 SDL dummy 完成了实时长播放链路。独立解析得到的合并数据与 17 个单独文件逐样本相同，导入重建误差为 1 个 PCM24 最低有效位。对示例录音的分析排除首尾 10 毫秒后，与原始音色独立计算结果的最大误差为 1.10 × 10⁻⁷。[数值证据](evidence/v1-measurements.json) · [16 项测试输出](evidence/v3-tests.txt) · [V1 独立验收](reviews/acceptance.md) · [阶段记录](evidence/stages.md) · [参照、用途与边界](SOURCES.md)
 
 项目 20261201-993475da-P12，D 类创作工具。负责人为 `/root/p12`。
+
+## 独立终验与交付
+
+本批验收所用代码为 `fa0822486`。各项复核均保留原始发现及修正后的结论。[独立评审](reviews/README.md) · [批次报告](../_lab/batches/20261201-993475da/report.md)

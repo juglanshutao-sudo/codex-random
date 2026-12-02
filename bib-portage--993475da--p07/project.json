@@ -4,7 +4,7 @@
   "description": "从已编译手稿提取本篇需要的 BibTeX 原文条目、父条目和缩写，生成可交付的子库与逐条来源清单。",
   "mechanism": "递归读取 AUX；按使用位置绑定字符串宏；计算 crossref 闭包；在保留宏绑定的前提下排序记录。",
   "entrypoint": "bibportage.py",
-  "status": "V3_independent_retest_pending",
+  "status": "已完成 · 独立终验通过",
   "project_id": "20261201-993475da-P07",
   "slot": "P07",
   "path": "bib-portage--993475da--p07",
@@ -12,7 +12,29 @@
   "demand_evidence": "https://docs.jabref.org/advanced/newbasedonaux",
   "demo": "evidence/demo/transfer/references.bib",
   "evidence": "evidence/stages.md",
-  "review": "reviews/acceptance.md",
+  "review": "reviews/README.md",
   "version": "V3",
-  "verification": "evidence/v3-workflow.json"
+  "verification": "evidence/v3-workflow.json",
+  "batch_id": "20261201-993475da",
+  "core_mechanism": "引用闭包、crossref 父链及循环与缺失诊断，按原文保留条目",
+  "run": "python examples/reproduce.py",
+  "assurance": {
+    "exploratory": false,
+    "demand_counted": true,
+    "demand_source": "https://docs.jabref.org/advanced/newbasedonaux",
+    "decision": "accepted",
+    "reviewers": [
+      {
+        "role": "acceptance",
+        "agent": "/root/practical_review",
+        "report": "reviews/acceptance.md",
+        "revision": "9efe184305479fd69327ee20c57dd85f6b58c747"
+      }
+    ],
+    "verification": [
+      "evidence/v3-workflow.json",
+      "evidence/demo/transfer/references.bib"
+    ],
+    "final_code_commit": "9efe184305479fd69327ee20c57dd85f6b58c747"
+  }
 }

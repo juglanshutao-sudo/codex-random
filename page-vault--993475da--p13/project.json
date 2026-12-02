@@ -10,8 +10,8 @@
   "description": "能在提交中途终止、重开验证事务，并压缩出保留两代的独立副本的有序键值数据库。",
   "mechanism": "不可变 B+ 树页、双根槽与两次 fsync；按代际校验恢复，将双代共享页去重迁移到新文件。",
   "entrypoint": "vault.py",
-  "demo": "demo.py",
-  "status": "V3 implemented and verified by owner; awaiting independent compaction review",
+  "demo": "evidence/demo.json",
+  "status": "已完成 · 独立终验通过",
   "version": "V3",
   "keywords": [
     "storage engine",
@@ -28,5 +28,26 @@
     "evidence/v3-compact.json",
     "reviews/acceptance.md"
   ],
-  "review": "reviews/acceptance.md"
+  "review": "reviews/README.md",
+  "core_mechanism": "按页组织的写时复制有序树及双根槽提交协议，校验、代际选择和故障注入",
+  "run": "python demo.py",
+  "assurance": {
+    "exploratory": false,
+    "demand_counted": false,
+    "demand_source": null,
+    "decision": "accepted",
+    "reviewers": [
+      {
+        "role": "acceptance",
+        "agent": "/root/systems_review",
+        "report": "reviews/acceptance.md",
+        "revision": "428315ea98b66a2bd2cd3aed0e36ca8f747c75e6"
+      }
+    ],
+    "verification": [
+      "evidence/v3-compact.json",
+      "evidence/demo.json"
+    ],
+    "final_code_commit": "428315ea98b66a2bd2cd3aed0e36ca8f747c75e6"
+  }
 }

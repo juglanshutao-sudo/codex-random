@@ -84,3 +84,7 @@ python3 -B compact_lab.py
 - 对标采用 bbolt 的双屏障、WiredTiger 的脏页落盘次序和 SQLite 的崩溃测试方法。具体采纳、差距和来源见[参照记录](docs/references.md)。
 
 源码入口为[命令行](vault.py)、[树与事务](engine.py)、[页格式](format_pages.py)、[故障实验](crash_lab.py)。
+
+## 独立终验与交付
+
+本批验收所用代码为 `428315ea9`。各项复核均保留原始发现及修正后的结论。[独立评审](reviews/README.md) · [批次报告](../_lab/batches/20261201-993475da/report.md)

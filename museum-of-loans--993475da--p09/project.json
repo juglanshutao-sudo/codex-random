@@ -18,11 +18,11 @@
   ],
   "path": "museum-of-loans--993475da--p09",
   "entrypoint": "index.html",
-  "demo": "index.html",
+  "demo": "evidence/v3/comparison.png",
   "image": "evidence/v3/in-play.png",
-  "owner": "P09",
+  "owner": "/root/p09",
   "version": "V3",
-  "status": "V3 awaiting independent retest",
+  "status": "已完成 · 独立终验通过",
   "evidence": "evidence/v3/browser.json",
   "versions": {
     "V0": [
@@ -61,5 +61,35 @@
       "evidence/v3/comparison.png",
       "evidence/v3/in-play.png"
     ]
+  },
+  "project_id": "20261201-993475da-P09",
+  "batch_id": "20261201-993475da",
+  "core_mechanism": "限期借展、相邻陈列组合及滚动归还的选牌放置策略",
+  "review": "reviews/README.md",
+  "run": "打开 index.html",
+  "assurance": {
+    "exploratory": false,
+    "demand_counted": false,
+    "demand_source": null,
+    "decision": "accepted",
+    "reviewers": [
+      {
+        "role": "visual",
+        "agent": "/root/visual_review",
+        "report": "reviews/visual.md",
+        "revision": "8f6e009fbef8351d2a10b4f16160bda071229ef5"
+      },
+      {
+        "role": "acceptance",
+        "agent": "/root/visual_review",
+        "report": "reviews/acceptance.md",
+        "revision": "8f6e009fbef8351d2a10b4f16160bda071229ef5"
+      }
+    ],
+    "verification": [
+      "evidence/v3/browser.json",
+      "evidence/v3/comparison.png"
+    ],
+    "final_code_commit": "8f6e009fbef8351d2a10b4f16160bda071229ef5"
   }
 }

@@ -119,3 +119,7 @@ V3 回放先替换一个待导出源文件，并对上下方向相差 6° 的页
 ```sh
 python -m margin_compass.batch_probe /path/to/scikit-image/page.png --out batch-check.json
 ```
+
+## 独立终验与交付
+
+本批验收所用代码为 `720f039e8`。各项复核均保留原始发现及修正后的结论。[独立评审](reviews/README.md) · [批次报告](../_lab/batches/20261201-993475da/report.md)

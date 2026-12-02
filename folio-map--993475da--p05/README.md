@@ -52,3 +52,7 @@ python3 evidence/reverse_bench.py
 - pypdf 的范围接口和规范化 PDF 字母编号是语义参照，其读取器与对象序列化是实现依赖。本项目自行解析嵌套 number tree，并记录实际读者实现之间的差异。[pypdf PdfWriter](https://pypdf.readthedocs.io/en/6.21.0/modules/PdfWriter.html)
 
 资料查阅日期为 2026-12-01 UTC。上述需求来自公开工作说明，未进行用户访谈。项目负责人为批次 20261201-993475da 的 P05。核心不确定性为编号跨 Z 后的约定与保存后的真实文档兼容性。审查版本、实测差异和验收记录见 [研发记录](evidence/stages.md)和[独立评审](reviews/acceptance.md)。
+
+## 独立终验与交付
+
+本批验收所用代码为 `91aa082bd`。各项复核均保留原始发现及修正后的结论。[独立评审](reviews/README.md) · [批次报告](../_lab/batches/20261201-993475da/report.md)

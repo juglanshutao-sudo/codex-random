@@ -101,3 +101,74 @@ with TemporaryDirectory() as d:
 ```
 
 </details>
+
+## V3 定版验收
+
+2026-12-02 UTC · 独立验收人 `/root/systems_review` · 定版 `fa082248674ac74600ec36a0fd690471a4e4d964`。**通过。**
+
+- 重跑定版 16 项测试和前面的独立相位、过 Nyquist 滤除与复建实验。作者 157 → 2048 点周期对独立 sinc 参考的最大误差为 0.49895 PCM24 LSB。在随交付 A/B 音频上，FFmpeg 解码确认两段与本地重新扫描的 5 帧、9 帧结果逐样本相同，中间夹一段 0.25 秒静音。相对音色谱的 RMS 误差分别为 0.0931695 与 3.71 × 10⁻⁸ FS。
+- 独立生成三帧、每周期 75 点的浮点 WAV，各帧含 DC、第 3 次谐波、具正交分量的第 32 次谐波和奇数周期的最高次第 37 谐波。缩至 64 时第 32 次只保留余弦，第 37 次剔除；扩至 256 时两者完整保留。与解析参考逐样本比较，最大误差分别为 0.49900 和 0.49964 PCM24 LSB。缩小时报告的损失 RMS 与独立计算的 0.12369317 FS 一致。
+- 另制四关键帧，将短重音放在 1/8 处。以相同 223 Hz、16 kHz、1 秒、无淡入淡出分别扫描固定四帧和自动九帧版本。相对独立时域参考，两者 RMS 分别为 0.136069 与 4.016 × 10⁻⁸ FS，证实自动增加帧数保留了该重音。上述结果以解码波形衡量；实体扬声器听感及真实 DAW 导入仍未验证。
+
+在仓库根目录执行以下命令，从 Git 树直接提取冻结实现。复验脚本只写临时文件。
+
+```sh
+mkdir -p /tmp/systems-review-993475da/frozen12
+git archive fa082248674ac74600ec36a0fd690471a4e4d964:table-reed--993475da--p12 | tar -x -C /tmp/systems-review-993475da/frozen12
+sed -n '/^```py$/,/^```$/p' table-reed--993475da--p12/reviews/acceptance.md | sed '1d;$d' > /tmp/systems-review-993475da/p12-v3.py
+cd /tmp/systems-review-993475da/frozen12
+python -B -m unittest -v
+python -B evidence/verify_resize.py
+python -B evidence/compare_stops.py
+python -B /tmp/systems-review-993475da/p12-v3.py
+```
+
+<details>
+<summary>定版独立复验脚本</summary>
+
+```py
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from subprocess import run,check_output
+import json,sys,re
+import numpy as np
+from scipy.io.wavfile import write
+
+def cli(*args):
+    return check_output([sys.executable,"-B","table_reed.py",*map(str,args)],text=True)
+def pcm(p):
+    return np.frombuffer(check_output(["ffmpeg","-v","error","-i",str(p),"-f","f64le","-"]),"<f8")
+def root_mean_square(x):
+    return float(np.sqrt(np.mean(x*x)))
+
+with TemporaryDirectory() as tmp:
+    d=Path(tmp); n=75; src=d/"odd.wav"; marks=np.arange(n)/n
+    levels=[1.,.7,.4]
+    def sig(t,v,full):
+        a=2*np.pi*t
+        basic=.04+v*(.18*np.sin(3*a+.33)+.12*np.cos(32*a))
+        return basic+v*(.09*np.sin(32*a)+.15*np.cos(37*a-.5)) if full else basic
+    write(src,44100,np.concatenate([sig(marks,v,True) for v in levels]))
+    omitted=root_mean_square(sig(marks,1,True)-sig(marks,1,False))
+    errs=[]
+    for sz in (64,256):
+        out=d/f"r{sz}.json"; bank=d/f"b{sz}"
+        msg=cli("import-wave",src,out,"--size",75,"--target-size",sz,"--floor-db",-180)
+        measure=float(re.search(r"omitted RMS ([\de.+-]+)",msg)[1]); assert abs(measure-(omitted if sz==64 else 0))<1e-7
+        cli("build",out,bank,"--frames",3); x=pcm(bank/"packed.wav").reshape(3,sz)
+        expect=np.array([sig(np.arange(sz)/sz,v,sz>64) for v in levels])
+        err=float(np.max(np.abs(expect-x))*2**23);assert err<.501;errs.append(err)
+    knots=[0,.125,.5,1]; values=[.02,.72,.11,.02]
+    recipe={"format":"table-reed/1","size":128,"name":"pulse corner","keys":[{"at":k,"name":str(k),"partials":[[1,a,0]]} for k,a in zip(knots,values)]}
+    src=d/"keys.json";src.write_text(json.dumps(recipe))
+    scores=[]
+    for tag,flags,frames in [("fixed",["--frames",4],4),("adaptive",["--max-frames",12],9)]:
+        b=d/tag;cli("build",src,b,*flags);manifest=json.loads((b/"manifest.json").read_text());assert manifest["count"]==frames
+        clip=d/(tag+".wav");cli("scan",b,clip,"--hz",223,"--rate",16000,"--seconds",1,"--fade-ms",0)
+        t=np.arange(16000)/16000; x=pcm(clip); score=np.interp(np.arange(16000)/15999,knots,values)*np.sin(2*np.pi*223*t)
+        scores.append(root_mean_square(x-score))
+    assert scores[0]>.09 and scores[1]<1e-7
+    print("75 to 64/256 max PCM24 LSB",errs,"omitted RMS",omitted,"4/9 frame scan RMS",scores)
+```
+
+</details>

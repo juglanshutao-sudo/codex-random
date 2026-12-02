@@ -50,3 +50,7 @@ python3 lotline.py age-study --out age-results
 本项目面向学习排队模型、检查仿真或设计服务流程的读者。研究值来自合成工作负载，未采集门店数据。作者为批次 20261201-993475da 的 P04 项目负责人。实验程序、图表和输入样例均为本批原创，引用论文只用于方法对照。第三方库的许可随各自发行包提供。
 
 独立复验找到了整批 p95 反向的六客实例。运行 `python3 lotline.py trace --input examples/six_baskets.csv --servers 2 --summary`，公共队 p95 为 5 分钟，分列为 4 分钟。去掉 `--summary` 可逐客检查轨迹。这组同时到达、两个收银台的实例界定了三台泊松到达实验的外推范围。
+
+## 独立终验与交付
+
+本批验收所用代码为 `85f76272f`。各项复核均保留原始发现及修正后的结论。[独立评审](reviews/README.md) · [批次报告](../_lab/batches/20261201-993475da/report.md)

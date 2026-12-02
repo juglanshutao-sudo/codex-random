@@ -73,3 +73,7 @@ Three V1 reviewers checked the literature, implementation and reproducibility at
 - SciPy’s documented elliptic-integral parameter convention fixes the reference computation. The V0 probe checks it against both the arithmetic–geometric mean and independent DOP853 events. [SciPy elliptic integral](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.ellipk.html)
 
 P01, batch 20261201-993475da. Original solver code, tests, plots and synthetic trajectories were written for this project using Python, NumPy, SciPy, Matplotlib and unittest. Publications are cited as references. No third-party code or data is bundled. NumPy, SciPy and Matplotlib retain their respective upstream licenses. [Iteration record](protocol/iterations.md)
+
+## 独立终验与交付
+
+本批验收所用代码为 `b25c329ce`。各项复核均保留原始发现及修正后的结论。[独立评审](reviews/README.md) · [批次报告](../_lab/batches/20261201-993475da/report.md)

@@ -92,3 +92,90 @@ with TemporaryDirectory() as d:
 ```
 
 </details>
+
+## V3 定版验收
+
+2026-12-02 UTC · 独立验收人 `/root/systems_review` · 定版 `720f039e8fe67e8337e5f9b8421f900fd61f7d0a`。**通过。**
+
+- 重跑 12 项测试、40 页逐例留出评估以及作者含 scikit-image 真实扫描页的四页回放。新 holdout 报告和定版存档字节一致（SHA-256 `4c2a2be89e79057474b079afa6ef0727d62a3d3aa4bb5a87271856346353af4d`）。模型哈希仍为 `03993312e4567be9e1e47a26bfdacbb2b1fd7d51fa5d1bf8cf35785f9ccd2335`。粗网格、重心、抛物线和岭回归的 MAE 分别为 0.1222、0.0441、0.0367、0.0523 度。本次复验关闭了初审中连续基线披露的问题。
+- 独立通过公开 CLI 处理另一份四页材料。第 1 页采用相同真实扫描，第 2 至 4 页取自本机发行包 Latin Modern 的 26 页字体说明 PDF 的不同页面，其中一页施加 +2.25°。四个目录的源文件同名；按倒序提交带 UTF-8 BOM 与中文复核备注的外部 CSV。第一次更换一个源文件，分别得到 exported、error、skipped、pending。恢复后得到 already_final、exported、already_final、exported。
+- 再次释放后四项均为 already_final，归档内 8 个文件哈希全部保持相同。逐像素重开验证三个 PNG 和原图旋转结果。改写已完成的跳过理由，仅该页报错，原归档八个文件仍逐字节相同。PDF 页面为栅格化的排版文件，真实扫描的原始倾角仍无标定真值。
+
+在仓库根目录执行以下命令，从 Git 树直接提取冻结实现。复验脚本只写临时文件。
+
+```sh
+mkdir -p /tmp/systems-review-993475da/frozen11
+git archive 720f039e8fe67e8337e5f9b8421f900fd61f7d0a:margin-compass--993475da--p11 | tar -x -C /tmp/systems-review-993475da/frozen11
+sed -n '/^```py$/,/^```$/p' margin-compass--993475da--p11/reviews/acceptance.md | sed '1d;$d' > /tmp/systems-review-993475da/p11-v3.py
+cd /tmp/systems-review-993475da/frozen11
+python -B -m unittest discover -s tests -v
+python -B -m margin_compass evaluate --out /tmp/systems-review-993475da/v3-eval.json
+cmp evidence/holdout.json /tmp/systems-review-993475da/v3-eval.json
+python -B -m margin_compass.batch_probe /tmp/lab993-scan/page.png --out /tmp/systems-review-993475da/batch-v3.json
+python -B /tmp/systems-review-993475da/p11-v3.py
+```
+
+<details>
+<summary>定版独立复验脚本</summary>
+
+```py
+from pathlib import Path
+from subprocess import run
+from tempfile import TemporaryDirectory
+from PIL import Image, ImageChops
+import csv, hashlib, json, sys, shutil
+
+def hashfile(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+def call(*args, rc=0):
+    p=run([sys.executable,"-B","-m","margin_compass",*map(str,args)],capture_output=True,text=True)
+    assert p.returncode==rc,(p.returncode,p.stdout,p.stderr)
+    return json.loads(p.stdout)
+
+with TemporaryDirectory() as tmp:
+    d=Path(tmp)
+    doc=Path("/usr/share/texmf/doc/fonts/lm/lm-info.pdf")
+    assert hashfile(doc)=="5907f59e368762a3a2858a6826aab019d0accb367f1b8cc6062d472635579fe6"
+    run(["pdftoppm","-png","-f","2","-l","4","-r","82",str(doc),str(d/"doc")],check=True)
+    pdfs=sorted(d.glob("doc-*.png")); assert len(pdfs)==3
+    files=[]
+    for i,src in enumerate([Path("/tmp/lab993-scan/page.png"),*pdfs]):
+        f=d/str(i)/"page.png"; f.parent.mkdir()
+        if i==1:
+            with Image.open(src) as im:
+                im.rotate(2.25,Image.Resampling.BICUBIC,expand=True,fillcolor="white").save(f)
+        else:
+            shutil.copyfile(src,f)
+        files.append(f)
+    q=d/"queue"; dest=d/"out"; dec=d/"编辑.csv"
+    assert call("queue",*files,"--out",q)["reviewable"]==4
+    with (q/"decisions.csv").open(newline="") as f:
+        r=csv.DictReader(f); fields=r.fieldnames; rows=list(r)
+    for i,(action,angle,note) in enumerate([("accept","",""),("override","2.25","已知旋转"),("skip","","保留原件"),("","","")]):
+        rows[i].update(action=action,source_angle=angle,note=note,reviewer="外审")
+    def save():
+        with dec.open("w",encoding="utf-8-sig",newline="") as f:
+            w=csv.DictWriter(f,fields);w.writeheader();w.writerows(reversed(rows))
+    def release(rc=0):
+        return [r["result"] for r in call("release",q,"--out",dest,"--decisions",dec,rc=rc)["pages"]]
+    save()
+    original=files[1].read_bytes(); files[1].write_bytes(files[0].read_bytes())
+    first=release(1); assert first==["exported","error","skipped","pending"]
+    files[1].write_bytes(original); rows[3].update(action="override",source_angle="0",note="核对版面"); save()
+    second=release(); assert second==["already_final","exported","already_final","exported"]
+    def archived():
+        return {str(f.relative_to(dest)):hashfile(f) for f in dest.rglob("*") if f.is_file()}
+    baseline=archived(); assert release()==["already_final"]*4 and archived()==baseline
+    for idx in [0,1,3]:
+        target=dest/f"p{idx+1:04}"; record=json.loads((target/"provenance.json").read_text())
+        raster=target/"corrected.png"; assert hashfile(raster)==record["output_sha256"] and hashfile(files[idx])==record["input_sha256"]
+        with Image.open(files[idx]) as src, Image.open(raster) as out:
+            ref=src.convert("RGB").rotate(-record["confirmed_source_skew_ccw_deg"],Image.Resampling.BICUBIC,expand=True,fillcolor="white")
+            assert ref.size==out.size and ImageChops.difference(ref,out).getbbox() is None
+    rows[2]["note"]="改写"; save()
+    assert release(1)==["already_final","already_final","error","already_final"] and archived()==baseline
+    print("first",first,"second",second,"archive files",len(baseline),"durable outputs",3,"skips",1)
+```
+
+</details>

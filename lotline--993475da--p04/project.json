@@ -2,12 +2,52 @@
   "id": "P04",
   "batch": "20261201-993475da",
   "name": "双列观察站 · Lotline",
-  "category": "探索研究",
+  "category": "F",
   "description": "用同一批顾客比较公共收银队与最短分列，重放每人等待，量化篮子差异和观测窗口对尾部的影响。",
   "mechanism": "配对队列仿真、队长与已用服务时间路由、重复级 bootstrap、Erlang-C 及逐客控制校准",
   "entrypoint": "lotline.py",
-  "status": "V3 awaiting independent final review",
+  "status": "已完成 · 独立终验通过",
   "image": "evidence/p95.png",
   "evidence": "evidence/study/summary.csv",
-  "owner": "P04"
+  "owner": "/root/p04",
+  "project_id": "20261201-993475da-P04",
+  "batch_id": "20261201-993475da",
+  "slot": "P04",
+  "path": "lotline--993475da--p04",
+  "core_mechanism": "共享随机输入的离散事件排队，合线对比最短可见队列",
+  "version": "V3",
+  "review": "reviews/README.md",
+  "demo": "evidence/p95.png",
+  "run": "python lotline.py trace --servers 2 --input examples/four_baskets.csv",
+  "assurance": {
+    "exploratory": true,
+    "demand_counted": false,
+    "demand_source": null,
+    "decision": "accepted",
+    "reviewers": [
+      {
+        "role": "literature",
+        "agent": "/root/research_sources",
+        "report": "reviews/literature.md",
+        "revision": "85f76272fecda1495cafa9a23bfc8ad108576249"
+      },
+      {
+        "role": "methods",
+        "agent": "/root/research_methods",
+        "report": "reviews/methods.md",
+        "revision": "85f76272fecda1495cafa9a23bfc8ad108576249"
+      },
+      {
+        "role": "replication",
+        "agent": "/root/research_reproduce",
+        "report": "reviews/replication.md",
+        "revision": "85f76272fecda1495cafa9a23bfc8ad108576249"
+      }
+    ],
+    "verification": [
+      "docs/elapsed.md",
+      "evidence/p95.png"
+    ],
+    "final_code_commit": "85f76272fecda1495cafa9a23bfc8ad108576249"
+  }
 }

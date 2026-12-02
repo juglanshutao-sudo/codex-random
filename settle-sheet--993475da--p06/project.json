@@ -17,7 +17,30 @@
     "ledger",
     "audit"
   ],
-  "status": "final_recheck_pending",
+  "status": "已完成 · 独立终验通过",
   "version": "V3",
-  "evidence": "evidence/"
+  "evidence": "evidence/",
+  "core_mechanism": "有理数配额和确定性最大余数分币；净额守恒及债权债务清算",
+  "review": "reviews/README.md",
+  "demo": "evidence/ten-cents.report.json",
+  "run": "python settle.py settle examples/cabin.json --out my-report.json",
+  "assurance": {
+    "exploratory": false,
+    "demand_counted": true,
+    "demand_source": "https://kb.splitwise.com/balances-and-expenses/how-do-i-add-a-refund-or-reimbursement",
+    "decision": "accepted",
+    "reviewers": [
+      {
+        "role": "acceptance",
+        "agent": "/root/practical_review",
+        "report": "reviews/acceptance.md",
+        "revision": "85f76272fecda1495cafa9a23bfc8ad108576249"
+      }
+    ],
+    "verification": [
+      "evidence/v3-comparison.txt",
+      "evidence/ten-cents.report.json"
+    ],
+    "final_code_commit": "85f76272fecda1495cafa9a23bfc8ad108576249"
+  }
 }

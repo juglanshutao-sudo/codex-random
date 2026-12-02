@@ -72,3 +72,7 @@ The cabin is an original illustrative fixture. The rent figures come from the li
 ## Validation
 
 [The V0 probe](evidence/refund_probe.py) compares cumulative refunds with a cent-by-cent reference across 5,887 checkpoints. [V1 checks](evidence/v1-tests.txt) cover the published rent example, exact cabin totals, rounding rotation, 120 seeded partial/full/refund-partition trials, tampered reports, bad input and atomic output preservation. [Independent acceptance](reviews/acceptance.md) covers V1 arithmetic and documents the five-person counterexample that led to the transfer optimizer. [V3 tests](evidence/v3-tests.txt) add an exhaustive transfer-amount oracle, tampered minimum claims, method choice and the size cutoff. Run `python evidence/compare.py` to reproduce the [255-profile comparison and 16-member timing](evidence/v3-comparison.txt). See [stage evidence](evidence/STAGES.md) for versions and review state.
+
+## 独立终验与交付
+
+本批验收所用代码为 `85f76272f`。各项复核均保留原始发现及修正后的结论。[独立评审](reviews/README.md) · [批次报告](../_lab/batches/20261201-993475da/report.md)

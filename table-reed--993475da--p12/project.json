@@ -17,32 +17,37 @@
     "CLI"
   ],
   "entrypoint": "table_reed.py",
-  "demo": "examples/estuary-scan.wav",
+  "demo": "examples/key-stop-comparison.wav",
   "preview": "evidence/estuary.png",
   "version": "V3",
-  "status": "final_retest_pending",
+  "status": "已完成 · 独立终验通过",
   "assurance": {
     "exploratory": false,
     "demand_counted": true,
     "demand_source": "https://forum.vital.audio/t/import-single-cycle-waveforms/17631",
-    "decision": "final_retest_pending",
+    "decision": "accepted",
     "reviewers": [
       {
-        "agent": "/root/systems_review",
         "role": "acceptance",
-        "report": "reviews/acceptance.md"
+        "agent": "/root/systems_review",
+        "report": "reviews/acceptance.md",
+        "revision": "fa082248674ac74600ec36a0fd690471a4e4d964"
       }
     ],
     "verification": [
+      "evidence/v3-comparison.json",
+      "examples/key-stop-comparison.wav",
       "evidence/v0.json",
       "evidence/v1-tests.txt",
       "evidence/v1-measurements.json",
       "evidence/playback.txt",
       "evidence/v2-resize.json",
-      "evidence/v3-comparison.json",
       "evidence/v3-tests.txt",
       "evidence/v3-playback.txt"
-    ]
+    ],
+    "final_code_commit": "fa082248674ac74600ec36a0fd690471a4e4d964"
   },
-  "review": "reviews/acceptance.md"
+  "review": "reviews/README.md",
+  "core_mechanism": "周期谐波合成、相位连续的跨帧插值与按播放基频带限的离线渲染",
+  "run": "python table_reed.py audit examples/estuary-bank"
 }

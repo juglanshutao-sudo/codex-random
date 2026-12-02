@@ -10,8 +10,8 @@
   "description": "建筑环境教学用绝热混合计算器，可从多股湿空气预测饱和状态、平衡温度及液水生成率。",
   "mechanism": "按干空气流量守恒含水量和焓，采用 IAPWS 饱和压并在物理温度区间内求解汽液平衡。",
   "entrypoint": "fog_mixer.py",
-  "demo": "demo.py",
-  "status": "V3 complete; awaiting independent retest",
+  "demo": "evidence/fog-window.png",
+  "status": "已完成 · 独立终验通过",
   "version": "V3",
   "keywords": [
     "psychrometrics",
@@ -36,5 +36,26 @@
     "evidence/v3-measurements.csv",
     "evidence/v3-tests.txt"
   ],
-  "review": "reviews/acceptance.md"
+  "review": "reviews/README.md",
+  "core_mechanism": "以干空气质量流为基准混合含湿量和焓，若过饱和则求解带凝结水的平衡温度",
+  "run": "python fog_mixer.py examples/handbook-measured.json --json",
+  "assurance": {
+    "exploratory": false,
+    "demand_counted": true,
+    "demand_source": "https://www.reddit.com/r/MEPEngineering/comments/sojtpo/where_did_the_mixed_air_temperature_formula_come/",
+    "decision": "accepted",
+    "reviewers": [
+      {
+        "role": "acceptance",
+        "agent": "/root/engineering_review",
+        "report": "reviews/acceptance.md",
+        "revision": "8f6e009fbef8351d2a10b4f16160bda071229ef5"
+      }
+    ],
+    "verification": [
+      "evidence/v3-measurements.json",
+      "evidence/fog-window.png"
+    ],
+    "final_code_commit": "8f6e009fbef8351d2a10b4f16160bda071229ef5"
+  }
 }

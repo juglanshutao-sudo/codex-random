@@ -110,3 +110,79 @@ with TemporaryDirectory() as d:
 ```
 
 </details>
+
+## V3 定版验收
+
+2026-12-02 UTC · 独立验收人 `/root/systems_review` · 定版 `428315ea98b66a2bd2cd3aed0e36ca8f747c75e6`。**通过。**
+
+- 冻结快照重跑 16 项测试、V2 的 518 键与根收缩回归和 V3 压缩实验。26 代的压缩保留 25、26 代，归档中 5,615,616 → 462,848 字节的逻辑结果得到重现。四个实际子进程退出点均返回 82，链接前两个切点没有目标名，链接后两个切点可重新打开完整目标。现有路径、同名竞争、同步错误及写满模拟测试均通过。
+- 独立通过 CLI 构造第 9 代含 123 个 Unicode 键的库，在第 10 代一次删空。压缩须保留空的最新代和非空的前代。文件 823,296 → 159,744 字节，仅 37 个数据页；各代有序记录与独立摘要逐项一致，旧代摘要为 `04a768b52a83431425c3cc3f6d4e8adb5e9dec85ca9fe818492ada8e14d418e0`。
+- 第二次写同一目标被拒绝。在独立临时副本上模拟最新根槽损坏，完整恢复第 9 代全部 123 项。再压缩该单代可读的库，只保留其可读代并可继续提交。源文件前后完整字节一致。以上覆盖软件故障模型；物理掉电和介质损坏的适用边界沿用前述说明。
+
+在仓库根目录执行以下命令，从 Git 树直接提取冻结实现。复验脚本只写临时文件。
+
+```sh
+mkdir -p /tmp/systems-review-993475da/frozen13
+git archive 428315ea98b66a2bd2cd3aed0e36ca8f747c75e6:page-vault--993475da--p13 | tar -x -C /tmp/systems-review-993475da/frozen13
+sed -n '/^```py$/,/^```$/p' page-vault--993475da--p13/reviews/acceptance.md | sed '1d;$d' > /tmp/systems-review-993475da/p13-v3.py
+cd /tmp/systems-review-993475da/frozen13
+python -B -m unittest -v
+python -B compact_lab.py --verify evidence/v3-compact.json
+python -B /tmp/systems-review-993475da/p13-v3.py
+```
+
+<details>
+<summary>定版独立复验脚本</summary>
+
+```py
+from pathlib import Path
+from subprocess import run
+from tempfile import TemporaryDirectory
+import sys, json, hashlib, struct, random, shutil
+
+def vault(p,*args,ops=None,rc=0):
+    cmd=run([sys.executable,"-B","vault.py",str(p),*map(str,args)],text=True,input=json.dumps(ops) if ops is not None else None,capture_output=True)
+    assert cmd.returncode==rc,(cmd.args,cmd.stderr,cmd.returncode)
+    return json.loads(cmd.stdout) if rc==0 else None
+
+def digest(state):
+    h=hashlib.sha256()
+    for pair in sorted(state.items(),key=lambda p:p[0].encode()):
+        for v in pair:
+            raw=v.encode();h.update(struct.pack(">H",len(raw))+raw)
+    return h.hexdigest()
+
+def damaged_slot(p,g):
+    with p.open("r+b") as f:
+        f.seek(4096*(g%2));f.write(bytes([0]))
+
+with TemporaryDirectory() as tmp:
+    d=Path(tmp); source=d/"ledger.pv"; target=d/"compact.pv"; vault(source,"init")
+    kv={f"格-{i:03}":f"initial/{i}" for i in range(120)}
+    kv.update({"é":"precomposed","e\u0301":"combining","尾":"\0"})
+    vault(source,"batch","-",ops=[["put",k,v] for k,v in kv.items()])
+    rng=random.Random(818); names=list(kv)
+    for g in range(2,10):
+        updates=[]
+        for i in rng.sample(names,17):
+            kv[i]=f"{g:02}: {i}";updates.append(["put",i,kv[i]])
+        vault(source,"batch","-",ops=updates)
+    prev=kv.copy()
+    vault(source,"batch","-",ops=[["del",i] for i in names]);kv.clear()
+    original=source.read_bytes()
+    out=vault(source,"compact",target)
+    assert out["verified_generations"]==[{"generation":g,"keys":len(v),"rows_sha256":digest(v)} for g,v in [(9,prev),(10,kv)]]
+    assert out["bytes_saved"]>0 and vault(target,"scan")==[]
+    copied_pages=out["copied_data_pages"];assert target.stat().st_size==(2+copied_pages)*4096
+    vault(source,"compact",target,rc=1)
+    prior=d/"prior.pv"; shutil.copyfile(target,prior); damaged_slot(prior,10)
+    assert vault(prior,"check")["generation"]==9 and dict(vault(prior,"scan"))==prev
+    only=d/"one.pv"; single=vault(prior,"compact",only)
+    assert single["verified_generations"]==out["verified_generations"][:1]
+    assert dict(vault(only,"scan"))==prev
+    vault(only,"batch","-",ops=[["put","different","copied"]]);assert vault(only,"get","different")=="copied" and vault(source,"get","different") is None
+    assert source.read_bytes()==original
+    print("generation 9 rows",len(prev),"10 rows",len(kv),"data pages",copied_pages,"byte lengths",len(original),target.stat().st_size,"fallback digest",digest(prev))
+```
+
+</details>

@@ -36,3 +36,7 @@ python tests/review.py
 宫殿图由固定种子、有限色像素绘制程序生成。可用 Pillow 运行 `python tools/illustrate.py` 重绘。其余美术与代码在项目中创作。字体来自系统；游戏不请求在线图片或字体。七题为人工选取和验证的算式，包括经典的 SEND + MORE = MONEY。本作提供单机固定战役，同一浏览器来源下自动保存。移动端证据来自 Chromium 触摸模拟。
 
 [设计比较与参考资料](docs/design.md) · [验收记录](docs/verification.md) · [手机试玩画面](evidence/mobile-final.png) · [逐列演算](evidence/column-study.png) · [通关画面](evidence/campaign-end-final.png)
+
+## 独立终验与交付
+
+本批验收所用代码为 `8f6e009fb`。各项复核均保留原始发现及修正后的结论。[独立评审](reviews/README.md) · [批次报告](../_lab/batches/20261201-993475da/report.md)

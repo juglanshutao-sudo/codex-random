@@ -8,10 +8,10 @@
   "description": "从摄影纹理裁样制作更大的素材图，保留逐块决策、成品与随机直贴对照。",
   "mechanism": "固定种子抽取候选，按重叠区域 RGB 平方差选样，在双侧切缝汇合点通过动态规划求出最低总成本路径。",
   "entrypoint": "patch_parlor.py",
-  "demo": "evidence/contact-sheet.png",
-  "review": "evidence/iterations.md",
+  "demo": "evidence/brick-comparison.png",
+  "review": "reviews/README.md",
   "version": "V3",
-  "status": "V2 and V3 implemented; independent retest requested",
+  "status": "已完成 · 独立终验通过",
   "demand_source": "https://screamingbrainstudios.com/texture-basics/",
   "verification": [
     "evidence/verification.json",
@@ -19,5 +19,27 @@
     "evidence/v2-regression.json",
     "evidence/masonry.json",
     "evidence/v2-v3-tests.txt"
-  ]
+  ],
+  "slot": "P16",
+  "core_mechanism": "以重叠误差选择源图斑块，动态规划最小误差切缝合成",
+  "run": "python patch_parlor.py make samples/gravel.png my-gravel --width 460 --height 264 --patch 58 --overlap 14",
+  "assurance": {
+    "exploratory": false,
+    "demand_counted": true,
+    "demand_source": "https://screamingbrainstudios.com/texture-basics/",
+    "decision": "accepted",
+    "reviewers": [
+      {
+        "role": "acceptance",
+        "agent": "/root/engineering_review",
+        "report": "reviews/acceptance.md",
+        "revision": "8f6e009fbef8351d2a10b4f16160bda071229ef5"
+      }
+    ],
+    "verification": [
+      "evidence/masonry.json",
+      "evidence/brick-comparison.png"
+    ],
+    "final_code_commit": "8f6e009fbef8351d2a10b4f16160bda071229ef5"
+  }
 }

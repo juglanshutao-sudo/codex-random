@@ -53,3 +53,7 @@ python patch_parlor.py make samples/brick.png brick-full --width 460 --height 26
 ```
 
 `--lattice auto` 检测水平和垂直重复间距；已知周期时可写 `--lattice 35x49`。未检测到两轴周期时回到普通选样。对示例砖墙，直接全位置搜索取得较低的平均接缝跳变。全搜索会缓存整张源图的频谱，大尺寸来源图可使用默认抽样模式控制内存。无符号 16 位灰度图按满量程四舍五入到 8 位，保留局部曝光范围。浮点和带符号整数图需要先按作者选定的范围导出。[完整比较与重现方式](evidence/iterations.md) · [全搜索成品](examples/brick-exhaustive/quilt.png)
+
+## 独立终验与交付
+
+本批验收所用代码为 `8f6e009fb`。各项复核均保留原始发现及修正后的结论。[独立评审](reviews/README.md) · [批次报告](../_lab/batches/20261201-993475da/report.md)

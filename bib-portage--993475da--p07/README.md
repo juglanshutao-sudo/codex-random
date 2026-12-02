@@ -80,6 +80,10 @@ python3 examples/reproduce.py --save /tmp/bib-portage-evidence
 
 ## 项目信息
 
-登记槽位 P07，类别 C（需求驱动的实用工具），目录 `bib-portage--993475da--p07`，负责人 `/root/p07`。重点难点是原文级保留、缩写重定义和跨库的父条目次序。原始不确定性是删除未用资料是否会使真实排版发生变化。V1 独立审查发现的命令空白问题已修正。V3 已完成迁移核验和子库恢复，等待独立终验。[审查记录](reviews/acceptance.md) · [版本与复验记录](evidence/stages.md)
+登记槽位 P07，类别 C（需求驱动的实用工具），目录 `bib-portage--993475da--p07`，负责人 `/root/p07`。重点难点是原文级保留、缩写重定义和跨库的父条目次序。原始不确定性是删除未用资料是否会使真实排版发生变化。V1 独立审查发现的命令空白问题已修正。V3 已完成迁移核验和子库恢复，并已完成独立终验。[审查记录](reviews/acceptance.md) · [版本与复验记录](evidence/stages.md)
 
 源码、示例手稿和虚构文献均为本批原创。本项目未复制 JabRef、bibexport 或 BibTeX 的源码。TeX Live 的 `xampl.bib` 由测试在本机读取，版权和重分发条件见安装文件头；本目录不附其原文。使用工具为 Python 标准库、TeX Live、Poppler 和独立命令行测例。
+
+## 独立终验与交付
+
+本批验收所用代码为 `9efe18430`。各项复核均保留原始发现及修正后的结论。[独立评审](reviews/README.md) · [批次报告](../_lab/batches/20261201-993475da/report.md)

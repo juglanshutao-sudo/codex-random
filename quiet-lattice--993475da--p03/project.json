@@ -1,9 +1,49 @@
 {
   "project_id": "20261201-993475da-P03",
   "name": "Quiet Lattice",
-  "category": "audio DSP research",
+  "category": "F",
   "description": "A paired synthetic experiment measuring coherent harmonic error, noise power, and conditional error distributions in three 8-bit PCM quantizers.",
   "mechanism": "Signed saturating quantization with matched random streams, coherent FFT and DC conditional error distributions",
   "entrypoint": "quiet_lattice.py",
-  "status": "V3 implemented and reproduced locally; final independent retest pending"
+  "status": "已完成 · 独立终验通过",
+  "batch_id": "20261201-993475da",
+  "slot": "P03",
+  "path": "quiet-lattice--993475da--p03",
+  "owner": "/root/p03",
+  "core_mechanism": "对比舍入、非减法 TPDF 与减法均匀抖动，量化频谱线、误差和信号依赖性，分析削波反例",
+  "version": "V3",
+  "review": "reviews/README.md",
+  "demo": "evidence/four-ways.wav",
+  "run": "python diagnostics.py --out reproduced",
+  "assurance": {
+    "exploratory": true,
+    "demand_counted": false,
+    "demand_source": null,
+    "decision": "accepted",
+    "reviewers": [
+      {
+        "role": "literature",
+        "agent": "/root/research_sources",
+        "report": "reviews/literature.md",
+        "revision": "17bb76dd1bba3a5c1da4ecf7edd6aff014cd36e0"
+      },
+      {
+        "role": "methods",
+        "agent": "/root/research_methods",
+        "report": "reviews/methods.md",
+        "revision": "17bb76dd1bba3a5c1da4ecf7edd6aff014cd36e0"
+      },
+      {
+        "role": "replication",
+        "agent": "/root/research_reproduce",
+        "report": "reviews/replication.md",
+        "revision": "17bb76dd1bba3a5c1da4ecf7edd6aff014cd36e0"
+      }
+    ],
+    "verification": [
+      "evidence/sync-summary.csv",
+      "evidence/four-ways.wav"
+    ],
+    "final_code_commit": "17bb76dd1bba3a5c1da4ecf7edd6aff014cd36e0"
+  }
 }

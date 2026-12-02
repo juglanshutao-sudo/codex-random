@@ -41,3 +41,7 @@ python tests/browser.py > evidence/v3/browser.json
 ## 文件与素材
 
 `game.js` 负责报价、评分、归还与重放。`app.js` 负责展墙与本地寄存。`assets/make_prints.py` 用 Pillow、NumPy 与固定随机种子绘制十二幅不同的虚构版画，自带 webp 文件可直接离线显示。画作、排版、图标和程序在本项目中原创，无外部字体、图片或运行库请求。所列博物馆、游戏仅用于机制与展示比较。
+
+## 独立终验与交付
+
+本批验收所用代码为 `8f6e009fb`。各项复核均保留原始发现及修正后的结论。[独立评审](reviews/README.md) · [批次报告](../_lab/batches/20261201-993475da/report.md)

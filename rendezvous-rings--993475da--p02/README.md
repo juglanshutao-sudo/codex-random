@@ -59,3 +59,7 @@ diff -r evidence/study /tmp/rr-study
 3. DeCandia 等，SOSP 2007，第 4.2、6 节。采用随机多令牌环的设计，暴露令牌数作为变量；Dynamo 的副本、故障处理和后续分区策略超出实验模型。[Dynamo: Amazon’s Highly Available Key-value Store](https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html)
 
 批次 20261201-993475da · 槽位 P02 · 负责人 p02 · 目录 rendezvous-rings--993475da--p02。阶段性证据见 [研发记录](evidence/stages.md)。
+
+## 独立终验与交付
+
+本批验收所用代码为 `da9b2bf9b`。各项复核均保留原始发现及修正后的结论。[独立评审](reviews/README.md) · [批次报告](../_lab/batches/20261201-993475da/report.md)

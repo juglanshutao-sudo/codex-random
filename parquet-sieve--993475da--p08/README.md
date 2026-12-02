@@ -77,4 +77,8 @@ python3.12 -m venv .venv
 | V2 独立审查修正 | 独立评审发现 `-1e1` 和以连字符开头的文本不能通过命令行。经 `fa2bbc3`、`e420672` 修正后，按条件运算符读取字面量，再解析其余命令行选项。真实子进程对 `-1e1`、`--missing`、`--json` 分别得到 2、1、1 行。5 项测试通过。[原审查](reviews/acceptance.md) · [测试记录](evidence/v2-tests.txt) |
 | V3 联合约束 | 修正评审中记录的无统计矛盾漏判。对 meter > 5 且 meter ≤ 5，V2 保留 8 组，V3 排除全部 8 组，两次全扫描均得 0 行。120 对浮点条件逐组对照 Python 真值和 Arrow 全扫描，含 null、NaN、±∞ 和有符号零。另在有、无统计两种配置下核验 13 个矛盾与 7 个可满足控制，覆盖时间、十进制、布尔和跨列条件。7 项测试通过。[V2 报告](evidence/v2-contradiction.json) · [V3 报告](evidence/v3-contradiction.json) · [测试记录](evidence/v3-tests.txt) |
 
-V3 已完成作者核验，等待最终独立复验。
+V3 作者核验完成。
+
+## 独立终验与交付
+
+本批验收所用代码为 `8f6e009fb`。各项复核均保留原始发现及修正后的结论。[独立评审](reviews/README.md) · [批次报告](../_lab/batches/20261201-993475da/report.md)

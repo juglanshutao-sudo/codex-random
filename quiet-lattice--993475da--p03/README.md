@@ -103,3 +103,7 @@ V0 tested the most fragile distinction, equal moments versus input-dependent TPD
 V2 addressed the independent method review's binary64 half-step counterexample. The lower neighbor of 0.5 LSB, 0.49999999999999994, now encodes as 0. Exact ties encode upward. The new test covers both immediate neighbors of six boundaries, all three modes and the clipped rails. Replaying the main experiment and WAV after the fix reproduced all six archived output files byte for byte. [Method review](reviews/methods.md) · [Literature review](reviews/literature.md) · [Reproduction and counterexamples](reviews/replication.md)
 
 V3 investigated the reviewers' record-length and stream-alignment questions with the additional measurements above. The algebra test compares the complex-variance calculation against explicit distinct-trial products. The synchronization test checks a new seed against the integer and half-LSB predictions. All three unit tests passed, and a fresh run reproduced all four follow-up CSV files byte for byte in the tested environment.
+
+## 独立终验与交付
+
+本批验收所用代码为 `17bb76dd1`。各项复核均保留原始发现及修正后的结论。[独立评审](reviews/README.md) · [批次报告](../_lab/batches/20261201-993475da/report.md)

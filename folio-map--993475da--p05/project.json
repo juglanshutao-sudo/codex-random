@@ -1,10 +1,10 @@
 {
   "name": "页标簿 · Folio Map",
-  "category": "C",
+  "category": "D",
   "description": "为扫描书籍建立印刷页码与物理页序的可携带映射，修正 PDF 导航。",
   "mechanism": "递归读取 PDF 页标 number tree，解析重启、罗马及重复字母编号，反查全部物理位置并通过增量修订写回。",
   "entrypoint": "folio.py",
-  "status": "V3_independent_retest_pending",
+  "status": "已完成 · 独立终验通过",
   "project_id": "20261201-993475da-P05",
   "slot": "P05",
   "path": "folio-map--993475da--p05",
@@ -13,6 +13,28 @@
   "demo": "examples/north-inlet-labelled.pdf",
   "evidence": "evidence/stages.md",
   "verification": "evidence/v3.txt",
-  "review": "reviews/acceptance.md",
-  "version": "V3"
+  "review": "reviews/README.md",
+  "version": "V3",
+  "batch_id": "20261201-993475da",
+  "core_mechanism": "解码 PDF PageLabels 数字树与分段编号，保留重复标签的全部候选",
+  "run": "python folio.py extract examples/north-inlet.pdf -o current.json",
+  "assurance": {
+    "exploratory": false,
+    "demand_counted": true,
+    "demand_source": "https://www.indexers.org.uk/wp-content/uploads/2017/03/SIdeligths-2016-2-April.pdf#page=10",
+    "decision": "accepted",
+    "reviewers": [
+      {
+        "role": "acceptance",
+        "agent": "/root/practical_review",
+        "report": "reviews/acceptance.md",
+        "revision": "91aa082bd9759e7a68a4e6dfdfca24af27249281"
+      }
+    ],
+    "verification": [
+      "evidence/v3.txt",
+      "examples/north-inlet-labelled.pdf"
+    ],
+    "final_code_commit": "91aa082bd9759e7a68a4e6dfdfca24af27249281"
+  }
 }

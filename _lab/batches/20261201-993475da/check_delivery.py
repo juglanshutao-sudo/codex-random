@@ -20,8 +20,10 @@ def artifact(directory, value):
 
 def verify():
     selection = read(BATCH / "selection.json")
+    replay = read(BATCH / "verification.json")
     selected = selection["selected"]
     expected = {f"P{i:02}" for i in range(1, 17)}
+    assert replay["batch_id"] == BATCH_ID and set(replay["projects"]) == expected
     assert {row["slot"] for row in selected} == expected and len(selected) == 16
     assert len({row["path"] for row in selected}) == 16
     assert len(selection["alternates"]) >= 6
@@ -39,6 +41,11 @@ def verify():
             artifact(directory, meta[key])
         artifact(directory, "README.md")
         assurance = meta["assurance"]
+        revision = assurance["final_code_commit"]
+        assert len(revision) == 40 and all(char in "0123456789abcdef" for char in revision)
+        run = replay["projects"][slot]
+        assert run["tested_project_code"] == revision and run["path"] == row["path"]
+        assert run["commands"] and all(item["returncode"] == 0 for item in run["commands"])
         reviewers = assurance["reviewers"]
         roles = {r["role"] for r in reviewers}
         if assurance["exploratory"]:
@@ -49,7 +56,8 @@ def verify():
             assert "acceptance" in roles
         for reviewer in reviewers:
             assert reviewer["agent"] != meta["owner"] and reviewer["agent"].startswith("/root/")
-            artifact(directory, reviewer["report"])
+            assert reviewer["revision"] == revision
+            assert revision[:7] in artifact(directory, reviewer["report"]).read_text()
         for link in assurance["verification"]:
             artifact(directory, link)
         if assurance["demand_counted"]:
@@ -59,6 +67,7 @@ def verify():
         assignments += len(reviewers)
         print(f"{slot} {meta['name']} — {', '.join(sorted(roles))}")
     assert research >= 4 and demand >= 4
+    assert len({row["category"] for row in selected}) == 7
     print(f"{len(selected)} accepted projects, {research} research, {demand} demand-backed, "
           f"{assignments} documented review assignments.")
 
