@@ -6,6 +6,7 @@ from .verify import verify
 
 
 def complete(raw, given=None, limit=12):
+    expect(isinstance(raw, dict), "expected a physical-variable table")
     model = parse(raw if given is None else dict(raw, repeating=given))
     given = model.repeating or []
     expect(type(limit) is int and limit > 0, "limit must be positive")
