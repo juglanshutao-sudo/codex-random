@@ -32,6 +32,13 @@ try:
                     if key=='pledge' and turn==5: continue
                     i=['free','quay','ward'].index(action[key]) if key=='pledge' else action[key]
                     page.locator(f'[data-key="{key}"][data-i="{i}"]').click()
+                if turn==0:
+                    nearby=page.locator('#pledge-preview')
+                    assert '下季按薄税征收' in nearby.inner_text()
+                    nearby.locator('summary').click()
+                    assert nearby.locator('tbody tr').count()==5
+                if turn==1:
+                    assert '商会约兑现' in page.locator('#budget').inner_text()
                 page.locator('#sign').click()
                 if turn==1:
                     page.reload()
@@ -43,6 +50,16 @@ try:
             assert json.loads(exported)==fixture
             page.locator('#new').click()
             assert '1 / 6' in page.locator('#session').inner_text()
+            page.locator('#book').click()
+            missing=json.loads(exported)
+            del missing['seed']
+            page.locator('#data').fill(json.dumps(missing))
+            page.locator('#load').click()
+            assert '须含整数港历种子' in page.locator('#feedback').inner_text()
+            explicit_zero={'version':1,'seed':0,'actions':[],'result':[0,10,5,6,6,0,None]}
+            page.locator('#data').fill(json.dumps(explicit_zero))
+            page.locator('#load').click()
+            assert '000000' in page.locator('#seed-label').inner_text()
             page.locator('#book').click()
             tampered=json.loads(exported)
             tampered['result'][1]+=1
@@ -58,8 +75,25 @@ try:
             assert '尚未签署' in page.locator('#modal').inner_text()
             page.keyboard.press('Escape')
             assert not page.locator('#dialog').is_visible()
+            # Port year zero: honoring the current promise exposes a real winter risk.
+            page.locator('#book').click()
+            page.locator('#seed').fill('0')
+            page.locator('#new').click()
+            for turn in range(2):
+                for key,i in [('tax',0),('buy',0),('ration',2),('pledge',1)]:
+                    page.locator(f'[data-key="{key}"][data-i="{i}"]').click()
+                if turn==0: page.locator('#sign').click()
+            panel=page.locator('#pledge-preview')
+            assert '4 / 5' in panel.inner_text()
+            panel.locator('summary').click()
+            assert '无法兼顾' in panel.locator('tbody tr').last.inner_text()
+            assert '商会约兑现' in page.locator('#budget').inner_text()
+            page.screenshot(path=str(root/f'evidence/{name}-pledge.png'),full_page=True)
+            page.locator('[data-key="tax"][data-i="1"]').click()
+            assert '5 / 5' in panel.inner_text()
+            assert '商会约失约' in page.locator('#budget').inner_text()
             assert not errors,errors
-            print(name,width,height,'6 acts, auto-resume, export, altered record rejected, import, restart, Escape, errors=0')
+            print(name,width,height,'6 acts, four of five markets viable; change draft reaches five at cost of broken oath, local promise rules, current pledge settlement, missing seed rejected, zero accepted, auto-resume, export, altered record rejected, import, restart, Escape, errors=0')
             page.close()
         browser.close()
 finally:

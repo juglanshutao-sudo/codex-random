@@ -33,10 +33,13 @@ export const endingText={
 };
 const cap = n => Math.max(0,Math.min(9,n));
 export function settle(s,a) {
+  return resolveBill(s,a,weather(s));
+}
+function resolveBill(s,a,w) {
   if (s.ending) throw Error('本届议会已闭会。');
   if(!a||!['tax','buy','ration'].every(k=>Number.isInteger(a[k])&&a[k]>=0&&a[k]<=2)
     ||!terms.some(t=>t.key===a.pledge)||s.turn===5&&a.pledge!=='free') throw Error('法案选项无效。');
-  const w=weather(s), income=w.ships*(a.tax+1), cost=w.price*a.buy, upkeep=4;
+  const income=w.ships*(a.tax+1), cost=w.price*a.buy, upkeep=4;
   const cash=s.cash+income-cost-upkeep;
   if(cash<0) throw Error('本季财源不足，减少收储或提高盐税。');
   const available=s.salt+2*a.buy;
@@ -68,8 +71,38 @@ export function record(s) {
 }
 export function replay(obj) {
   if(!obj||obj.version!==1||!Array.isArray(obj.actions)||obj.actions.length>6) throw Error('回放格式或版本无效。');
+  if (!Object.hasOwn(obj,'seed') || !Number.isSafeInteger(obj.seed)) throw Error('回放须含整数港历种子。');
   let s=start(obj.seed);
   for(const a of obj.actions) s=settle(s,a);
   if(JSON.stringify(record(s).result)!==JSON.stringify(obj.result)) throw Error('回放结果与账册记录不一致。');
   return s;
+}
+
+// Public market scenarios, independent of the actual next seed draw.
+// A plan must feed every household and keep the new promise without signing another.
+export function pledgeOutlook(after) {
+  if (after.ending || after.pledge === 'free') return [];
+  const demand = after.turn < 2 ? 2 : 3;
+  const markets = [
+    {title:'顺航',ships:4,price:2,need:demand},
+    {title:'常航',ships:3,price:3,need:demand},
+    {title:'雾港',ships:2,price:3,need:demand},
+    {title:'寒潮',ships:3,price:4,need:demand+1},
+    {title:'封堤',ships:2,price:4,need:demand+1}
+  ];
+  return markets.map(market => {
+    const ration = after.pledge === 'ward' ? 2 : 1;
+    const required = market.need + ration - 1;
+    const buy = Math.max(0,Math.ceil((required-after.salt)/2));
+    let plan = null;
+    const maxTax = after.pledge === 'quay' ? 0 : 2;
+    for (let tax=0; buy<=2 && tax<=maxTax; tax++) {
+      if (after.cash + market.ships*(tax+1) < 4 + buy*market.price) continue;
+      const next = resolveBill(after,{tax,buy,ration,pledge:'free'},market);
+      if (next.quay===0 || next.ward===0) continue;
+      plan = {tax,buy,cash:next.cash,salt:next.salt};
+      break;
+    }
+    return {market,plan};
+  });
 }

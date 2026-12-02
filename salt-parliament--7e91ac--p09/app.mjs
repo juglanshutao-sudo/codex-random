@@ -1,4 +1,4 @@
-import {start,months,weather,initialAction,settle,record,replay,endingText,terms} from './engine.mjs';
+import {start,months,weather,initialAction,settle,record,replay,endingText,terms,pledgeOutlook} from './engine.mjs';
 const $=id=>document.getElementById(id);
 const SAVE='salt-parliament.1';
 let state=start(), draft=initialAction(), notice='';
@@ -43,11 +43,26 @@ function render(){
       if(key==='pledge'&&t===5) continue;
       rows+=`<div class="row"><div><h3 id="t-${key}">${label}</h3><p>${hint}</p></div><div class="options" role="group" aria-labelledby="t-${key}">${options.map((name,i)=>{const v=key==='pledge'?terms[i].key:i;return `<button data-key="${key}" data-i="${i}" aria-pressed="${draft[key]===v}">${name}</button>`;}).join('')}</div></div>`;
     }
-    $('desk').innerHTML=rows;
+    $('desk').innerHTML=rows+(t<5?'<section id="pledge-preview" aria-live="polite"></section>':'');
     $('sign').innerHTML='签署法案 <span aria-hidden="true">→</span>';
     updateBudget();
   }
   $('status').textContent=notice;
+}
+function showOutlook(after) {
+  const holder=$('pledge-preview');
+  if(!holder)return;
+  if(draft.pledge==='free'){holder.innerHTML='';return;}
+  const term=terms.find(t=>t.key===draft.pledge);
+  const open=holder.querySelector('details')?.open;
+  const rule='<p class="promise-rule"><strong>'+term.name+'</strong> · '+term.desc+' 兑现＋2，失约−3。</p>';
+  if(!after || after.ending){holder.innerHTML=rule;return;}
+  const rows=pledgeOutlook(after), possible=rows.filter(x=>x.plan).length;
+  const table=rows.map(({market,plan})=>{
+    const action=plan?choices[0][3][plan.tax]+'，收储 '+plan.buy+' 批':'无法兼顾';
+    return `<tr><th>${market.title}</th><td>${market.ships} / ${market.price} / ${market.need}</td><td>${action}</td></tr>`;
+  }).join('');
+  holder.innerHTML=rule+`<details ${open?'open':''}><summary>下季履约试算 · ${possible} / ${rows.length} 种港况可行</summary><p>以草案结存试算五种港况。选择最低可行税率与最少采购，同时足额配给、兑现本约、维持两席信任，且不再立约。实际港况将在开议时揭晓。</p><table><thead><tr><th>假设</th><th>船 / 批价 / 需求</th><th>可行议案</th></tr></thead><tbody>${table}</tbody></table></details>`;
 }
 function updateBudget(){
   const w=weather(state), income=w.ships*(1+draft.tax), cost=w.price*draft.buy;
@@ -55,10 +70,11 @@ function updateBudget(){
   try {
     const after=settle(state,draft),e=after.log.at(-1);
     body+=`<p>草案结存 <strong>${after.cash} 银 · ${after.salt} 袋</strong></p><p>实发 / 需求 <strong>${e.served} / ${w.need} 袋</strong></p><p>签后商会 / 灶户 <strong>${after.quay} / ${after.ward}</strong></p><p>累计欠配 <strong>${after.hunger} / 5 袋</strong></p>`;
-    if(draft.pledge!=='free') body+=`<p class="warn">${terms.find(t=>t.key===draft.pledge).desc} 兑现＋2，失约−3。</p>`;
+    if(state.pledge!=='free') body+=`<p>到期承诺 <strong>${e.outcome}</strong></p>`;
+    showOutlook(after);
     if(after.ending&&after.turn<6) body+='<p class="warn">签署后将提前闭会。</p>';
     $('sign').disabled=false;
-  }catch(err){body+=`<p class="warn">${err.message}</p>`;$('sign').disabled=true;}
+  }catch(err){showOutlook(null);body+=`<p class="warn">${err.message}</p>`;$('sign').disabled=true;}
   $('budget').innerHTML=body;
 }
 $('desk').addEventListener('click',e=>{

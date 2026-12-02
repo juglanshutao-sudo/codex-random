@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {start,settle,weather,replay,record,initialAction} from './engine.mjs';
+import {start,settle,weather,replay,record,initialAction,pledgeOutlook} from './engine.mjs';
 const example=JSON.parse(readFileSync(new URL('./evidence/spring.json',import.meta.url)));
 test('hand-calculated opening budget and a two-season promise',()=>{
  const a={tax:1,buy:2,ration:1,pledge:'quay'};
@@ -45,4 +45,41 @@ test('seeded games conserve money and salt, terminate, and replay',()=>{
   endings.add(s.ending);
  }
  assert.equal(events.size,6);assert.equal(endings.size,6);
+});
+
+test('record requires its own explicit numeric seed, including valid zero',()=>{
+ const blank=record(start(0));assert.deepEqual(replay(blank),start(0));
+ const {seed,...missing}=example;
+ for(const invalid of [missing,{...blank,seed:null},{...blank,seed:'0'},Object.assign(Object.create({seed:0}),missing)]){
+   assert.throws(()=>replay(invalid),/种子/);
+ }
+});
+test('five scenarios are seed-blind and agree with exhaustive candidate budgets',()=>{
+ let checked=0, constrained=0;
+ for(let seed=0;seed<25;seed++){
+  let s=start(seed);
+  for(let turn=0;turn<5;turn++){
+   const after=settle(s,{tax:1,buy:0,ration:1,pledge:turn%2?'ward':'quay'});
+   if(after.ending) break;
+   const rows=pledgeOutlook(after);
+   assert.deepEqual(rows,pledgeOutlook({...after,seed:999999}));
+   for(const {market,plan} of rows){
+    const viable=[];
+    for(let tax=0;tax<=2;tax++)for(let buy=0;buy<=2;buy++)for(let ration=0;ration<=2;ration++){
+     const cash=after.cash+market.ships*(tax+1)-4-market.price*buy;
+     const served=Math.min(after.salt+buy*2,market.need+ration-1);
+     const met=after.pledge==='quay'?tax===0:served>market.need;
+     if(cash<0||served<market.need||!met)continue;
+     const quay=after.quay+1-tax+(after.pledge==='quay'?2:0);
+     const ward=after.ward+Number(served>market.need)+(after.pledge==='ward'?2:0);
+     if(quay>0&&ward>0)viable.push([tax,buy]);
+    }
+    assert.deepEqual(plan?[plan.tax,plan.buy]:null, viable[0]??null);
+    if(!plan) constrained++;
+    checked++;
+   }
+   s=after;
+  }
+ }
+ assert.ok(checked>200&&constrained>0);
 });
