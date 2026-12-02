@@ -4073,6 +4073,21 @@
     "path": "pulse-sieve--33f78d6c--p01"
   },
   {
+    "title": "指卡复核台",
+    "summary": "按有序赛道匹配指卡序列保留重复点错序及补打证据",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "punch-desk--228c491e5f--p05/project.json",
+    "source_sha256": "788a3fbe0aa02324b30eb27091d3cc4e9da614ec0994021377d35b913fe30db4",
+    "project_id": "20261201-228c491e5f-P05",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3-example/appeals.html",
+    "run": "python punch_desk.py card examples/club-night --bib 001",
+    "batch_id": "20261201-228c491e5f",
+    "path": "punch-desk--228c491e5f--p05"
+  },
+  {
     "title": "孔谱 · Punch Tape",
     "summary": "**把 MIDI 改编成能打孔的十五音纸带。**",
     "category": "历史",
@@ -5225,6 +5240,21 @@
     "run": "python example.py",
     "batch_id": "20261202-a83f6b",
     "path": "spoke-fork--a83f6b--p04"
+  },
+  {
+    "title": "编轮备料单",
+    "summary": "用实测ERD、法兰几何、交叉数与量测公差求两侧可购规格",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "spoke-order--228c491e5f--p06/project.json",
+    "source_sha256": "14dd13517f1462187e071a4f518049075fc8fa4093e7a395fab67e4815628316",
+    "project_id": "20261201-228c491e5f-P06",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/remeasure.txt",
+    "run": "python spoke_order.py plan examples/rear.json examples/stock.csv",
+    "batch_id": "20261201-228c491e5f",
+    "path": "spoke-order--228c491e5f--p06"
   },
   {
     "title": "Sprite Quilt",
@@ -6381,6 +6411,21 @@
     "run": "见 README 的复现命令",
     "batch_id": "20261201-f032a235",
     "path": "whisper-table--f032a235--p09"
+  },
+  {
+    "title": "侧台道具预置簿",
+    "summary": "逐提示检查带副本标识的道具保管人与位置及复位链",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "wing-preset--228c491e5f--p07/project.json",
+    "source_sha256": "30f8e8ebeae56d9f4be38c376c0794caf1e4561a20d6a9d0a6cc730be17a99de",
+    "project_id": "20261201-228c491e5f-P07",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "examples/right-change.html",
+    "run": "python wing_preset.py audit examples/dress-1.json",
+    "batch_id": "20261201-228c491e5f",
+    "path": "wing-preset--228c491e5f--p07"
   },
   {
     "title": "色池试织 · Pooling Swatch",

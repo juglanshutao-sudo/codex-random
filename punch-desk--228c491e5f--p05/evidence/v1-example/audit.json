@@ -1,0 +1,593 @@
+{
+  "schema": 1,
+  "runners": [
+    {
+      "bib": "001",
+      "name": "Lin",
+      "course": "Loop",
+      "start": 64800,
+      "finish": 65280,
+      "registered_course": "Loop",
+      "reason": "",
+      "status": "MissingPunch",
+      "rank": null,
+      "elapsed_s": 480,
+      "finish_leg_s": null,
+      "alignment_count": 9,
+      "controls": [
+        {
+          "sequence": 1,
+          "code": "31",
+          "state": "OK",
+          "raw_position": 1,
+          "source_row": 2,
+          "time": 64860,
+          "elapsed_s": 60,
+          "leg_s": 60
+        },
+        {
+          "sequence": 2,
+          "code": "33",
+          "state": "OK",
+          "raw_position": 4,
+          "source_row": 5,
+          "time": 65090,
+          "elapsed_s": 290,
+          "leg_s": 230
+        },
+        {
+          "sequence": 3,
+          "code": "31",
+          "state": "OK",
+          "raw_position": 5,
+          "source_row": 6,
+          "time": 65160,
+          "elapsed_s": 360,
+          "leg_s": 70
+        },
+        {
+          "sequence": 4,
+          "code": "32",
+          "state": "Missing",
+          "raw_position": null,
+          "source_row": null,
+          "time": null,
+          "elapsed_s": null,
+          "leg_s": null
+        },
+        {
+          "sequence": 5,
+          "code": "31",
+          "state": "Missing",
+          "raw_position": null,
+          "source_row": null,
+          "time": null,
+          "elapsed_s": null,
+          "leg_s": null
+        }
+      ],
+      "extras": [
+        {
+          "code": "32",
+          "time": 64920,
+          "position": 2,
+          "source_row": 3
+        },
+        {
+          "code": "31",
+          "time": 65000,
+          "position": 3,
+          "source_row": 4
+        }
+      ],
+      "punches": [
+        {
+          "code": "31",
+          "time": 64860,
+          "position": 1,
+          "source_row": 2
+        },
+        {
+          "code": "32",
+          "time": 64920,
+          "position": 2,
+          "source_row": 3
+        },
+        {
+          "code": "31",
+          "time": 65000,
+          "position": 3,
+          "source_row": 4
+        },
+        {
+          "code": "33",
+          "time": 65090,
+          "position": 4,
+          "source_row": 5
+        },
+        {
+          "code": "31",
+          "time": 65160,
+          "position": 5,
+          "source_row": 6
+        }
+      ],
+      "issues": [
+        "Missing course positions 4, 5",
+        "Additional raw positions 2, 3",
+        "9 optimal alignments"
+      ]
+    },
+    {
+      "bib": "002",
+      "name": "Ada",
+      "course": "Short",
+      "start": 64800,
+      "finish": 65100,
+      "registered_course": "Short",
+      "reason": "",
+      "status": "OK",
+      "rank": 1,
+      "elapsed_s": 300,
+      "finish_leg_s": 40,
+      "alignment_count": 1,
+      "controls": [
+        {
+          "sequence": 1,
+          "code": "31",
+          "state": "OK",
+          "raw_position": 1,
+          "source_row": 7,
+          "time": 64890,
+          "elapsed_s": 90,
+          "leg_s": 90
+        },
+        {
+          "sequence": 2,
+          "code": "45",
+          "state": "OK",
+          "raw_position": 3,
+          "source_row": 9,
+          "time": 64940,
+          "elapsed_s": 140,
+          "leg_s": 50
+        },
+        {
+          "sequence": 3,
+          "code": "32",
+          "state": "OK",
+          "raw_position": 4,
+          "source_row": 10,
+          "time": 65060,
+          "elapsed_s": 260,
+          "leg_s": 120
+        }
+      ],
+      "extras": [
+        {
+          "code": "65",
+          "time": 64910,
+          "position": 2,
+          "source_row": 8
+        }
+      ],
+      "punches": [
+        {
+          "code": "31",
+          "time": 64890,
+          "position": 1,
+          "source_row": 7
+        },
+        {
+          "code": "65",
+          "time": 64910,
+          "position": 2,
+          "source_row": 8
+        },
+        {
+          "code": "45",
+          "time": 64940,
+          "position": 3,
+          "source_row": 9
+        },
+        {
+          "code": "32",
+          "time": 65060,
+          "position": 4,
+          "source_row": 10
+        }
+      ],
+      "issues": [
+        "Additional raw positions 2"
+      ]
+    },
+    {
+      "bib": "003",
+      "name": "Mei",
+      "course": "Short",
+      "start": 64830,
+      "finish": 65130,
+      "registered_course": "Short",
+      "reason": "",
+      "status": "OK",
+      "rank": 1,
+      "elapsed_s": 300,
+      "finish_leg_s": 40,
+      "alignment_count": 1,
+      "controls": [
+        {
+          "sequence": 1,
+          "code": "31",
+          "state": "OK",
+          "raw_position": 1,
+          "source_row": 11,
+          "time": 64920,
+          "elapsed_s": 90,
+          "leg_s": 90
+        },
+        {
+          "sequence": 2,
+          "code": "45",
+          "state": "OK",
+          "raw_position": 2,
+          "source_row": 12,
+          "time": 64970,
+          "elapsed_s": 140,
+          "leg_s": 50
+        },
+        {
+          "sequence": 3,
+          "code": "32",
+          "state": "OK",
+          "raw_position": 3,
+          "source_row": 13,
+          "time": 65090,
+          "elapsed_s": 260,
+          "leg_s": 120
+        }
+      ],
+      "extras": [],
+      "punches": [
+        {
+          "code": "31",
+          "time": 64920,
+          "position": 1,
+          "source_row": 11
+        },
+        {
+          "code": "45",
+          "time": 64970,
+          "position": 2,
+          "source_row": 12
+        },
+        {
+          "code": "32",
+          "time": 65090,
+          "position": 3,
+          "source_row": 13
+        }
+      ],
+      "issues": []
+    },
+    {
+      "bib": "004",
+      "name": "Eli",
+      "course": "Short",
+      "start": 64900,
+      "finish": 65220,
+      "registered_course": "Short",
+      "reason": "",
+      "status": "OK",
+      "rank": 3,
+      "elapsed_s": 320,
+      "finish_leg_s": 60,
+      "alignment_count": 1,
+      "controls": [
+        {
+          "sequence": 1,
+          "code": "31",
+          "state": "OK",
+          "raw_position": 1,
+          "source_row": 14,
+          "time": 64980,
+          "elapsed_s": 80,
+          "leg_s": 80
+        },
+        {
+          "sequence": 2,
+          "code": "45",
+          "state": "Untimed",
+          "raw_position": 2,
+          "source_row": 15,
+          "time": null,
+          "elapsed_s": null,
+          "leg_s": null
+        },
+        {
+          "sequence": 3,
+          "code": "32",
+          "state": "OK",
+          "raw_position": 3,
+          "source_row": 16,
+          "time": 65160,
+          "elapsed_s": 260,
+          "leg_s": null
+        }
+      ],
+      "extras": [],
+      "punches": [
+        {
+          "code": "31",
+          "time": 64980,
+          "position": 1,
+          "source_row": 14
+        },
+        {
+          "code": "45",
+          "time": null,
+          "position": 2,
+          "source_row": 15
+        },
+        {
+          "code": "32",
+          "time": 65160,
+          "position": 3,
+          "source_row": 16
+        }
+      ],
+      "issues": [
+        "Untimed raw positions 2"
+      ]
+    },
+    {
+      "bib": "005",
+      "name": "Noor",
+      "course": "Short",
+      "start": 64900,
+      "finish": 65230,
+      "registered_course": "Short",
+      "reason": "",
+      "status": "MissingPunch",
+      "rank": null,
+      "elapsed_s": 330,
+      "finish_leg_s": 60,
+      "alignment_count": 1,
+      "controls": [
+        {
+          "sequence": 1,
+          "code": "31",
+          "state": "OK",
+          "raw_position": 1,
+          "source_row": 17,
+          "time": 65000,
+          "elapsed_s": 100,
+          "leg_s": 100
+        },
+        {
+          "sequence": 2,
+          "code": "45",
+          "state": "Missing",
+          "raw_position": null,
+          "source_row": null,
+          "time": null,
+          "elapsed_s": null,
+          "leg_s": null
+        },
+        {
+          "sequence": 3,
+          "code": "32",
+          "state": "OK",
+          "raw_position": 2,
+          "source_row": 18,
+          "time": 65170,
+          "elapsed_s": 270,
+          "leg_s": null
+        }
+      ],
+      "extras": [],
+      "punches": [
+        {
+          "code": "31",
+          "time": 65000,
+          "position": 1,
+          "source_row": 17
+        },
+        {
+          "code": "32",
+          "time": 65170,
+          "position": 2,
+          "source_row": 18
+        }
+      ],
+      "issues": [
+        "Missing course positions 2"
+      ]
+    },
+    {
+      "bib": "006",
+      "name": "Sam",
+      "course": "Short",
+      "start": 64900,
+      "finish": null,
+      "registered_course": "Short",
+      "reason": "",
+      "status": "TimeReview",
+      "rank": null,
+      "elapsed_s": null,
+      "finish_leg_s": null,
+      "alignment_count": 1,
+      "controls": [
+        {
+          "sequence": 1,
+          "code": "31",
+          "state": "OK",
+          "raw_position": 1,
+          "source_row": 19,
+          "time": 64990,
+          "elapsed_s": 90,
+          "leg_s": 90
+        },
+        {
+          "sequence": 2,
+          "code": "45",
+          "state": "OK",
+          "raw_position": 2,
+          "source_row": 20,
+          "time": 65020,
+          "elapsed_s": 120,
+          "leg_s": 30
+        },
+        {
+          "sequence": 3,
+          "code": "32",
+          "state": "OK",
+          "raw_position": 3,
+          "source_row": 21,
+          "time": 65110,
+          "elapsed_s": 210,
+          "leg_s": 90
+        }
+      ],
+      "extras": [],
+      "punches": [
+        {
+          "code": "31",
+          "time": 64990,
+          "position": 1,
+          "source_row": 19
+        },
+        {
+          "code": "45",
+          "time": 65020,
+          "position": 2,
+          "source_row": 20
+        },
+        {
+          "code": "32",
+          "time": 65110,
+          "position": 3,
+          "source_row": 21
+        }
+      ],
+      "issues": [
+        "Missing finish time"
+      ]
+    },
+    {
+      "bib": "007",
+      "name": "Rae",
+      "course": "Short",
+      "start": 64900,
+      "finish": 65210,
+      "registered_course": "Short",
+      "reason": "",
+      "status": "MissingPunch",
+      "rank": null,
+      "elapsed_s": 310,
+      "finish_leg_s": 70,
+      "alignment_count": 1,
+      "controls": [
+        {
+          "sequence": 1,
+          "code": "31",
+          "state": "OK",
+          "raw_position": 1,
+          "source_row": 22,
+          "time": 64980,
+          "elapsed_s": 80,
+          "leg_s": 80
+        },
+        {
+          "sequence": 2,
+          "code": "45",
+          "state": "Missing",
+          "raw_position": null,
+          "source_row": null,
+          "time": null,
+          "elapsed_s": null,
+          "leg_s": null
+        },
+        {
+          "sequence": 3,
+          "code": "32",
+          "state": "OK",
+          "raw_position": 2,
+          "source_row": 23,
+          "time": 65140,
+          "elapsed_s": 240,
+          "leg_s": null
+        }
+      ],
+      "extras": [],
+      "punches": [
+        {
+          "code": "31",
+          "time": 64980,
+          "position": 1,
+          "source_row": 22
+        },
+        {
+          "code": "32",
+          "time": 65140,
+          "position": 2,
+          "source_row": 23
+        }
+      ],
+      "issues": [
+        "Missing course positions 2"
+      ]
+    },
+    {
+      "bib": "008",
+      "name": "Jo",
+      "course": "Intro",
+      "start": 64900,
+      "finish": 65210,
+      "registered_course": "Intro",
+      "reason": "",
+      "status": "OK",
+      "rank": 1,
+      "elapsed_s": 310,
+      "finish_leg_s": 70,
+      "alignment_count": 1,
+      "controls": [
+        {
+          "sequence": 1,
+          "code": "31",
+          "state": "OK",
+          "raw_position": 1,
+          "source_row": 24,
+          "time": 64980,
+          "elapsed_s": 80,
+          "leg_s": 80
+        },
+        {
+          "sequence": 2,
+          "code": "32",
+          "state": "OK",
+          "raw_position": 2,
+          "source_row": 25,
+          "time": 65140,
+          "elapsed_s": 240,
+          "leg_s": 160
+        }
+      ],
+      "extras": [],
+      "punches": [
+        {
+          "code": "31",
+          "time": 64980,
+          "position": 1,
+          "source_row": 24
+        },
+        {
+          "code": "32",
+          "time": 65140,
+          "position": 2,
+          "source_row": 25
+        }
+      ],
+      "issues": []
+    }
+  ]
+}
