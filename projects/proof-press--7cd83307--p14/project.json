@@ -1,13 +1,26 @@
 {
   "id": "20261201-7cd83307-P14",
   "project_id": "20261201-7cd83307-P14",
-  "version": "1.0",
-  "status": "awaiting_review",
+  "version": "3.0",
+  "status": "awaiting_final_review",
   "title": "Permutation Press",
   "category": "D",
   "summary": "An authored permutation score becomes reversible block-print sheets, a seamless repeat and a physical inverse key.",
   "mechanism": "Compose 1-based position cycles with signed powers and inclusive block reflections, preflight the composed pass order, and engrave each stage of its complete orbit.",
   "entrypoint": "python3 -B press.py build examples/undertow.json /tmp/undertow-edition",
-  "evidence": ["evidence/undertow", "evidence/proof-preview.png", "evidence/v1-checks.txt", "evidence/v0.txt", "REFERENCES.md", "VERSIONS.md"],
+  "evidence": [
+    "evidence/undertow",
+    "evidence/proof-preview.png",
+    "evidence/v1-checks.txt",
+    "evidence/v0.txt",
+    "REFERENCES.md",
+    "VERSIONS.md",
+    "evidence/v2-sha256.txt",
+    "evidence/v2-checks.txt",
+    "evidence/v2-layout.txt",
+    "evidence/v3-checks.txt",
+    "evidence/relief-comparison.json",
+    "evidence/undertow/block-faces.svg"
+  ],
   "review": []
 }

@@ -43,6 +43,65 @@ class ScoreTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(d)
 
+    def test_carving_sheet_geometry(self):
+        from artwork import block_sheet, repeat
+        d = json.loads((BASE/'examples/undertow-short.json').read_text())
+        moves = validate(d)
+        _, rows = compile_rows(moves)
+        xml = ET.fromstring(block_sheet(d, '0'*64))
+        faces = [el for el in xml.iter() if 'scale(-1 1)' in el.get('transform', '')]
+        self.assertEqual(len(faces), len(d['tiles']))
+        self.assertEqual([f[0].get('{http://www.w3.org/1999/xlink}href') for f in faces],
+                         [f'#t{i}' for i in range(len(d['tiles']))])
+        self.assertEqual(ET.fromstring(repeat(d, rows)).get('width'), '120mm')
+        for value in (0, True, 25):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                validate(dict(d, block_mm=value))
+
+    def test_ordered_ledger_metadata_and_source(self):
+        from press import rewind
+        import io
+        from contextlib import redirect_stdout
+        with (BASE/'evidence/undertow/ledger.csv').open() as f:
+            baseline = list(csv.DictReader(f))
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)/'ledger.csv'
+            for kind in ('pass', 'stage', 'renamed', 'omitted'):
+                with self.subTest(kind=kind):
+                    rows = [dict(line) for line in baseline]
+                    if kind == 'pass':
+                        rows[1]['pass'] = '-12'
+                    elif kind == 'stage':
+                        rows[3]['stage'] = 'Z'
+                    elif kind == 'renamed':
+                        for line in rows:
+                            if line['stage'] == 'I':
+                                line['stage'] = 'NEW'
+                    else:
+                        rows = rows[:-2]
+                    with p.open('w', newline='') as f:
+                        w = csv.DictWriter(f, fieldnames=rows[0].keys())
+                        w.writeheader()
+                        w.writerows(rows)
+                    if kind == 'renamed':
+                        with redirect_stdout(io.StringIO()):
+                            rewind(p)
+                    with self.assertRaises(ValueError):
+                        rewind(p, BASE/'examples/undertow.json')
+
+    def test_layout_respects_wide_input(self):
+        from artwork import proof, legend
+        d = json.loads((BASE/'examples/undertow.json').read_text())
+        d['title'], d['edition'] = 'W' * 30, 'W' * 48
+        moves = validate(d)
+        period, rows = compile_rows(moves)
+        for xml in [next(proof(d, rows, period, '0'*64)), legend(d, moves, '0'*64)]:
+            elements = {el.text:el for el in ET.fromstring(xml) if el.tag.endswith('text')}
+            for value in [d['title'],d['edition']]:
+                node = elements[value]
+                bound = float(node.get('x')) + len(value) * 1.25 * float(node.get('font-size'))
+                self.assertLessEqual(bound, 195)
+
     def test_cli_rebuild_readback(self):
         def cli(*args):
             return subprocess.run([sys.executable, '-B', str(BASE/'press.py'), *args], capture_output=True, text=True)

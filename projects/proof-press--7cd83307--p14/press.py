@@ -10,7 +10,7 @@ import re
 import sys
 import tempfile
 
-from artwork import legend, proof, repeat
+from artwork import block_sheet, legend, proof, repeat
 from score import Parser, apply, compile_rows, identity, notation, power
 
 
@@ -31,6 +31,8 @@ def validate(d):
     short_string(d.get('title'), 'title', 30)
     short_string(d.get('edition'), 'edition', 48)
     color(d.get('paper'))
+    if type(d.get('block_mm', 12)) is not int or not 12 <= d.get('block_mm', 12) <= 24:
+        raise ValueError('block_mm must be a whole number from 12 to 24')
     tiles, stages = d.get('tiles'), d.get('score')
     if not isinstance(tiles, list) or not 2 <= len(tiles) <= 12:
         raise ValueError('supply 2–12 tiles')
@@ -87,6 +89,7 @@ def build(path, dest):
         (out / 'source.json').write_bytes(raw)
         (out / 'ledger.csv').write_text(ledger.getvalue(), encoding='utf-8')
         (out / 'repeat.svg').write_text(repeat(data, rows), encoding='utf-8')
+        (out / 'block-faces.svg').write_text(block_sheet(data, digest), encoding='utf-8')
         (out / 'inverse-key.svg').write_text(legend(data, moves, digest), encoding='utf-8')
         for page, sheet in enumerate(proof(data, rows, period, digest), 1):
             (out / f'proof-{page:02}.svg').write_text(sheet, encoding='utf-8')
@@ -104,7 +107,22 @@ def read_ids(cell, n):
     return row
 
 
-def rewind(path):
+def ledger_score(lines, n):
+    count = next((i for i, line in enumerate(lines) if line['pass'] != '1'), len(lines))
+    if not 1 <= count <= 16:
+        raise ValueError('first pass must contain 1–16 stages')
+    stages = lines[:count]
+    marks = [stage['stage'] for stage in stages]
+    if len(set(marks)) != count or any(not re.fullmatch('[A-Za-z0-9]{1,3}', m) for m in marks):
+        raise ValueError('first pass requires distinct alphanumeric stage marks')
+    moves = [Parser(stage['forward'], n).parse() for stage in stages]
+    period, expected = compile_rows(moves)
+    if len(lines) != len(expected):
+        raise ValueError(f'ledger must cover exactly {period} complete passes')
+    return marks, moves
+
+
+def rewind(path, source=None):
     with path.open(encoding='utf8', newline='') as f:
         lines = list(csv.DictReader(f))
     if not 1 <= len(lines) <= 240:
@@ -115,15 +133,26 @@ def rewind(path):
     n = len(lines[0]['from_ids'].split())
     if not 2 <= n <= 12:
         raise ValueError('ledger must use 2–12 tiles')
+    marks, moves = ledger_score(lines, n)
+    if source:
+        design = json.loads(source.read_bytes())
+        source_moves = validate(design)
+        if [stage['mark'] for stage in design['score']] != marks or source_moves != moves:
+            raise ValueError('ledger stage definitions differ from source')
     start = identity(n)
     row = start
     for i in reversed(range(len(lines))):
         item = lines[i]
         try:
+            stage = i % len(marks)
+            if item['pass'] != str(i // len(marks) + 1) or item['stage'] != marks[stage]:
+                raise ValueError('stage or pass differs from the ordered score')
             if int(item['row']) != i or read_ids(item['to_ids'], n) != row:
                 raise ValueError('broken row order or closure')
             inv = Parser(item['inverse'], n).parse()
             fwd = Parser(item['forward'], n).parse()
+            if fwd != moves[stage]:
+                raise ValueError('stage move differs from the first pass')
             before = read_ids(item['from_ids'], n)
             if apply(inv, row) != before or power(fwd, -1) != inv:
                 raise ValueError('inverse does not match recorded move')
@@ -143,12 +172,13 @@ def main(argv=None):
     c.add_argument('output', type=Path)
     u = cmds.add_parser('rewind', help='check every inverse from closure to start')
     u.add_argument('ledger', type=Path)
+    u.add_argument('--source', type=Path, help='also compare stage marks and moves to the authored score')
     args = app.parse_args(argv)
     try:
         if args.action == 'build':
             build(args.score, args.output)
         else:
-            rewind(args.ledger)
+            rewind(args.ledger, args.source)
     except (OSError, ValueError, KeyError, csv.Error) as exc:
         print(f'press: {exc}', file=sys.stderr)
         return 2

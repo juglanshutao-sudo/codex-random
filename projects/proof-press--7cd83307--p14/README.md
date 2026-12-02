@@ -10,7 +10,7 @@ Use Python 3.9+ in this directory. The compiler and verifier use the standard li
 
 ```sh
 python3 -B press.py build examples/undertow.json /tmp/undertow-edition
-python3 -B press.py rewind /tmp/undertow-edition/ledger.csv
+python3 -B press.py rewind /tmp/undertow-edition/ledger.csv --source examples/undertow.json
 python3 -B -m unittest -v
 ```
 
@@ -20,9 +20,18 @@ Choose a fresh output directory for each edition. Print the proof and inverse ke
 | --- | --- |
 | [Proof 1](evidence/undertow/proof-01.svg) and [proof 2](evidence/undertow/proof-02.svg) | A4 sequence, row numbers, stage marks and a source digest. |
 | [Inverse key](evidence/undertow/inverse-key.svg) | Identify each block by its glyph and ink. Look up the preceding row’s stage to reverse the move. |
-| [Repeat](evidence/undertow/repeat.svg) | Continuous vector unit with 12 mm blocks, free of captions. Tile horizontally and vertically. |
+| [Repeat](evidence/undertow/repeat.svg) | Continuous vector unit at the chosen block size. Tile horizontally and vertically. |
+| [Carving sheet](evidence/undertow/block-faces.svg) | Black working drawings of every block, with a correctly oriented impression, its reversed carving face, crop marks and a 50 mm scale. |
 | [Ledger](evidence/undertow/ledger.csv) | One transition per record with before/after tile IDs, canonical forward and inverse position cycles. |
 | [Source](evidence/undertow/source.json) | Byte-identical editable score and block settings. Edit a copy, then build again. |
+
+## Make a relief block
+
+Print the carving sheet at 100% and measure its 50 mm bar. Cut the block to the square indicated by the four crop marks. For hand tracing, copy the **BLOCK FACE** drawing as seen. Black areas stay raised and take ink. For a face-down transfer, start with **PULL** so that the transfer itself supplies the reversal. Match the test impression against PULL before arranging your blocks by the proof rows. The colour beside each block ID is the intended ink.
+
+The optional integer `block_mm` sets the carving squares and repeat pitch from 12 to 24 mm. Undertow uses the 12 mm default. The Silt example uses 24 mm blocks, with 0.432 mm inner strokes versus 0.216 mm at 12 mm. The proof sheet uses its own scale so that every row fits on A4.
+
+The standalone rewind checks the pass count, ordered stage marks, stable moves and closure. A consistent renaming across every pass is internally valid. Supply `--source` to compare the marks and position moves with the authored score. The printed digest points to the original source bytes; the CSV describes position changes only.
 
 ## Engrave a score
 

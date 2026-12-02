@@ -9,6 +9,12 @@ def text(x, y, value, size, *, family="sans-serif", color="#173c40",
             f'fill="{color}" text-anchor="{anchor}" font-weight="{weight}" {extra}>{escape(str(value))}</text>')
 
 
+def fitted(x, y, value, size, *, width=178, family="sans-serif"):
+    # Reserve 1.25 em per character to accommodate wide serif faces and
+    # fallback glyphs when a workshop opens the SVG in a different renderer.
+    return text(x, y, value, min(size, width / (1.25 * len(value))), family=family)
+
+
 def svg(width, height, contents, title):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
             f'width="{width:g}mm" height="{height:g}mm" viewBox="0 0 {width:g} {height:g}">'
@@ -43,7 +49,7 @@ def stamp(x, y, size, tile):
 
 def repeat(data, rows):
     n = len(data['tiles'])
-    tile_size = 12
+    tile_size = data.get('block_mm', 12)
     objects = [tile_defs(data)]
     for row in rows:
         for x, tile in enumerate(row.before):
@@ -67,8 +73,8 @@ def proof(data, rows, period, digest):
         objects = [tile_defs(data), f'<rect width="210" height="297" fill="{data["paper"]}"/>',
                    rule(11), text(15, 17, 'PERMUTATION PRESS', 3.4, weight='bold'),
                    text(195, 17, f'IMPRESSION   {page+1:02} / {pages:02}', 3.1, family='monospace', anchor='end'),
-                   text(14.5, 38, title, min(19, 137 / max(1, len(title)) * 1.55), family='serif'),
-                   text(15, 47, data['edition'], 4.2), rule(51),
+                   fitted(15, 38, title, 19, family='serif'),
+                   fitted(15, 47, data['edition'], 4.2), rule(51),
                    text(15, 57, 'ROW', 2.7, family='monospace'),
                    text(30, 57, 'POSITION', 2.7, family='monospace'),
                    text(195, 57, f'{n} TILES   /   {period} PASSES   /   {total} ROWS', 2.7,
@@ -101,7 +107,7 @@ def legend(data, moves, digest):
                text(15, 17, 'PERMUTATION PRESS', 3.4, weight='bold'),
                text(195, 17, 'WORKSHOP KEY', 3.1, family='monospace', anchor='end'),
                text(14.5, 37, 'Inverse ledger', 15, family='serif'),
-               text(15, 47, data['title'] + '  /  ' + data['edition'], 3.6), rule(51),
+               fitted(15, 43.5, data['title'], 3.6), fitted(15, 49, data['edition'], 3.6), rule(51),
                text(15, 60, 'BLOCK INVENTORY', 3.1, weight='bold')]
     for i, tile in enumerate(data['tiles']):
         x = 15 + 15 * i
@@ -119,3 +125,44 @@ def legend(data, moves, digest):
                 text(15, 278, 'The final block wraps to the first position. Empty () holds the row.', 3.5),
                 rule(282), text(15, 288, f'SCORE  {digest[:12].upper()}', 2.9, family='monospace')]
     return svg(210, 297, objects, data['title'] + ' — inverse ledger key')
+
+
+def trim_marks(x, y, side):
+    marks = []
+    for dx, across in [(0, -1), (side, 1)]:
+        for dy, down in [(0, -1), (side, 1)]:
+            px, py = x + dx, y + dy
+            marks.append(f'M{px + across * .6:g} {py:g}h{across * 1.4:g} '
+                         f'M{px:g} {py + down * .6:g}v{down * 1.4:g}')
+    return '<path d="' + ' '.join(marks) + '" fill="none" stroke="#555" stroke-width=".15"/>'
+
+
+def block_sheet(data, digest):
+    """True-size pull and raised block-face templates, both in positive ink."""
+    side = data.get('block_mm', 12)
+    black = dict(data, paper='#ffffff', tiles=[dict(t, ink='#000000') for t in data['tiles']])
+    objects = [tile_defs(black), '<rect width="210" height="297" fill="white"/>',
+               rule(11), text(15, 17, 'PERMUTATION PRESS', 3.4, weight='bold'),
+               text(195, 17, 'RELIEF WORKSHEET', 3.1, family='monospace', anchor='end'),
+               text(15, 37, 'Cutting the blocks', 15, family='serif'),
+               fitted(15, 45, data['title'], 3.8), rule(51),
+               text(15, 58, 'Left: printed impression. Right: face-up carving master. Leave black areas raised.', 3.5)]
+    for i, tile in enumerate(data['tiles']):
+        x, y = 15 + 60 * (i % 3), 65 + 43 * (i // 3)
+        # The crop marks are outside the actual squares. The reflection is about
+        # the centre of the second square and includes both type and channels.
+        left, right, top = x + 14 - side / 2, x + 44 - side / 2, y + 18 - side / 2
+        objects += [text(x, y, f'BLOCK {i + 1:02}   {tile["ink"].upper()}', 2.8, family='monospace'),
+                    trim_marks(left, top, side), stamp(left, top, side, i), trim_marks(right, top, side),
+                    f'<g transform="translate({right + side:g} {top:g}) scale(-1 1)">'
+                    + stamp(0, 0, side, i) + '</g>',
+                    text(x+14, y+35, 'PULL', 2.5, anchor='middle', family='monospace'),
+                    text(x+44, y+35, 'BLOCK FACE', 2.5, anchor='middle', family='monospace')]
+    objects += [rule(242), text(15, 250, f'{side} mm square blocks', 5.2, family='serif'),
+                text(15, 257, 'Print at 100%. Measure the bar before cutting or tracing.', 3.6),
+                text(15, 263, 'Copy the right-hand face as seen onto each block. Ink it and pull a test print.', 3.6),
+                text(15, 269, 'For face-down transfer, use the left-hand impression. The transfer reverses it.', 3.6),
+                '<path d="M15 275v5 M15 277.5h50 M65 275v5" stroke="#111" stroke-width=".4"/>',
+                text(68, 278.4, '50 mm', 3.1, family='monospace'),
+                rule(282), text(15, 288, f'SCORE  {digest[:12].upper()}', 2.9, family='monospace')]
+    return svg(210, 297, objects, data['title'] + ' — face-up carving sheet')
