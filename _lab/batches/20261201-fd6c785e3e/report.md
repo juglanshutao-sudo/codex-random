@@ -11,7 +11,7 @@
 | P03 | [counter-eclipse](../../../counter-eclipse--fd6--p03/README.md) · 与等总观测时长的单次曝光比较，使用衰减曝光消除通量反演双分支并以逐事件模拟核查 | F | 完整流程已冻结，审查中 | [05044ed6](https://github.com/juglanshutao-sudo/codex-random/commit/05044ed6088875280851b77d40713e2e2d67d918) |
 | P04 | [disparity-horizon](../../../disparity-horizon--fd6--p04/README.md) · 对正视差置信集作倒数反演，同 delta 近似在量化及高斯扰动下对照 | F | 完整流程已冻结，审查中 | [a8e2655a](https://github.com/juglanshutao-sudo/codex-random/commit/a8e2655a8bd484c382f37da04db739c529f6b275) |
 | P05 | [blorb-atlas](../../../blorb-atlas--fd6--p05/README.md) · 把 Blorb RIdx 的用途和编号解析到 IFF 物理块边界并交叉核对封面 | C | 完整流程已冻结，审查中 | [f952d5c5](https://github.com/juglanshutao-sudo/codex-random/commit/f952d5c5e4426ce93c1877b512c4465b4f2a59a4) |
-| P06 | [bead-partition](../../../bead-partition--fd6--p06/DESIGN.md) · GROMACS NDX 组集合运算与指定原子全集的覆盖及互斥见证 | C | 已登记 | — |
+| P06 | [bead-partition](../../../bead-partition--fd6--p06/README.md) · GROMACS NDX 组集合运算与指定原子全集的覆盖及互斥见证 | C | 完整流程已冻结，审查中 | [8f2089f2](https://github.com/juglanshutao-sudo/codex-random/commit/8f2089f297e7c237d99539b11853d964dc349bdd) |
 | P07 | [anchor-retime](../../../anchor-retime--fd6--p07/DESIGN.md) · 分段单调有理时间映射同步转换 cue 边界及行内卡拉 OK 时标 | D | 已登记 | — |
 | P08 | [shelf-return](../../../shelf-return--fd6--p08/DESIGN.md) · 解析国会图书馆索书号分类、Cutter 小数与日期，用最长非递减子序列生成保留及搬移见证 | C | 已登记 | — |
 | P09 | [four-corners](../../../four-corners--fd6--p09/DESIGN.md) · 按可动唱名映射四种音头，交错进入的声部从同一谱面编译为分谱、排练音轨和合唱 | A | 已登记 | — |
