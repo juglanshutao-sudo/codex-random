@@ -11,7 +11,7 @@
   "owner_agent": "/root/p08",
   "title": "三杯盲评",
   "name": "三杯盲评 · Triangle Tray",
-  "status": "V3 作者验证通过，待独立复验",
+  "status": "研发与独立复验通过",
   "version": "V3",
   "exploratory": false,
   "demand_driven": true,
@@ -23,8 +23,8 @@
     "randomization"
   ],
   "entry": "tray.py",
-  "run": "python3 examples/demo.py citrus-demo",
-  "demo": "evidence/v3-session/print/panel/all-cards.html",
+  "run": "python examples/demo.py citrus-demo",
+  "demo": "evidence/cup-labels-preview.png",
   "evidence": [
     "evidence/stages.md",
     "evidence/v3-tests.txt",
@@ -32,5 +32,11 @@
     "evidence/v3-session/report.txt",
     "evidence/v3-session/staff-only.zip",
     "evidence/cup-labels-preview.png"
+  ],
+  "research_validated": true,
+  "review": "reviews/README.md",
+  "verified_revision": "cc71cd2a841e4bb66ffd51fdf5c0f370fa46a261",
+  "independent_reviewers": [
+    "/root/ordinary"
   ]
 }
