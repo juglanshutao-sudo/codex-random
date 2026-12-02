@@ -5,7 +5,11 @@
     "feasible": 1,
     "voltage_only": 22,
     "current_only": 0,
-    "both": 10
+    "both": 10,
+    "power_only": 0,
+    "voltage_power": 0,
+    "current_power": 0,
+    "voltage_current_power": 0
   },
   "limits": {
     "target_v": 1.87,
@@ -27,6 +31,35 @@
       "nom_source_ma": 0.17412935323383086,
       "nom_bottom_ma": 0.15547263681592038,
       "nom_load_ma": 0.018656716417910446,
+      "nominal_power": {
+        "top_mw": 0.5457785698373803,
+        "bottom_mw": 0.29006088958194104
+      },
+      "power_rating_check": "unspecified",
+      "power": {
+        "top": {
+          "peak_mw": 0.5621823760378138,
+          "max_mw": null,
+          "headroom_mw": null,
+          "witness": {
+            "vin_v": 5.05,
+            "top_ohm": 17982.0,
+            "bottom_ohm": 11988.0,
+            "load_ohm": 90000.0
+          }
+        },
+        "bottom": {
+          "peak_mw": 0.29994997609553864,
+          "max_mw": null,
+          "headroom_mw": null,
+          "witness": {
+            "vin_v": 5.05,
+            "top_ohm": 17982.0,
+            "bottom_ohm": 12012.0,
+            "load_ohm": 110000.0
+          }
+        }
+      },
       "over_voltage_allowance_v": 0,
       "over_budget_ma": 0,
       "corners": {

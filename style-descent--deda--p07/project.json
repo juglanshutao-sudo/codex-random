@@ -1,0 +1,32 @@
+{
+  "id": "20261201-deda2bae-P07",
+  "project_id": "20261201-deda2bae-P07",
+  "slot": "P07",
+  "batch_id": "20261201-deda2bae",
+  "name": "样式继承检视器",
+  "category": "D",
+  "main_user_action": "按正文段号定位并检查样式，再对比两稿的声明值和来源变化",
+  "core_mechanism": "分作用域读取段落样式，沿命名父链收集每个显式属性的声明历史，检测缺失和循环，逐属性比对值、来源和遮盖历史；真实区分制表位整组继承、覆盖和显式清空",
+  "entry": "style_descent.py",
+  "run": "python style_descent.py --help",
+  "demo": "evidence/v3-writer.txt",
+  "verify": "python -B -m unittest discover -s tests -v",
+  "evidence": [
+    "evidence/compare.json",
+    "evidence/v0.txt",
+    "evidence/v1-tests.txt",
+    "evidence/pandoc-workflow.txt",
+    "evidence/v2-before.txt",
+    "evidence/v2-after.txt",
+    "evidence/v3-tab-diff.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-writer.txt"
+  ],
+  "status": "已通过独立复验",
+  "version": "V3",
+  "purpose": "编辑和排版者找出 ODT 段落为何采用某项格式",
+  "demo_command": "python style_descent.py diff examples/field-before.odt examples/field-after.odt 2",
+  "review": "../_lab/batches/20261201-deda2bae/reviews/P07/",
+  "verified_code_commit": "5b62d4e42b4ac1e68893b92e73cf176d389557c1",
+  "verified_tree": "7c8917a1ce02d0a83eb0914fbe7e27b08f4a1582"
+}

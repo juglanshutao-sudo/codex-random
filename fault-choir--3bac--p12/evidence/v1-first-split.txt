@@ -1,0 +1,37 @@
+Inputs  s a b
+Outputs y
+Supplied vectors: 000
+Initial classes (matching supplied responses):
+  healthy s/0 s/1 a/0 a/1 b/0 y/0 left/0 right/0 ns/0 ns/1
+  b/1 y/1 left/1 right/1
+Additional vectors: 001 010 100 101 110
+Explored 8/8 assignments.
+Tied pairs: 61 -> 7.
+Final classes (remaining ties: equivalent):
+  healthy
+  a/0 left/0
+  s/0
+  ns/1
+  a/1
+  s/1
+  b/0 right/0 ns/0
+  y/0
+  b/1
+  y/1 left/1 right/1
+Output words and detection bits, in supplied + additional order:
+  healthy      0 1 0 0 0 1 | 000000
+  s/0          0 1 0 0 1 0 | 000011
+  s/1          0 0 1 0 0 1 | 011000
+  a/0          0 1 0 0 0 0 | 000001
+  a/1          0 1 0 1 1 1 | 000110
+  b/0          0 0 0 0 0 1 | 010000
+  b/1          1 1 1 0 0 1 | 101000
+  y/0          0 0 0 0 0 0 | 010001
+  y/1          1 1 1 1 1 1 | 101110
+  left/0       0 1 0 0 0 0 | 000001
+  left/1       1 1 1 1 1 1 | 101110
+  right/0      0 0 0 0 0 1 | 010000
+  right/1      1 1 1 1 1 1 | 101110
+  ns/0         0 0 0 0 0 1 | 010000
+  ns/1         0 1 0 0 1 1 | 000010
+Pair: {"labels": ["s/0", "healthy"], "status": "distinguished", "vector": "101", "responses": ["1", "0"]}

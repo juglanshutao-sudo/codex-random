@@ -1,5 +1,6 @@
 """Exercise the public CLI, compare lengths to a second API, and measure ink on PDF raster."""
 from pathlib import Path
+import csv
 import hashlib
 import json
 import os
@@ -40,6 +41,7 @@ def verify_paper(pdf, report):
             assert abs(page.rect.width - 210 / 25.4 * 72) < .01
             assert abs(page.rect.height - 297 / 25.4 * 72) < .01
             assert "25 mm at 100%" in page.get_text()
+            assert all(v in page.get_text() for v in ("ON solid", "OFF outline", "Defaults"))
             # Independently locate ruler segments among the actual PDF drawing commands.
             horizontal = [q for drawing in page.get_drawings() for q in drawing["items"]
                           if q[0] == "l" and q[1].y == q[2].y and abs(q[1].y - (page.rect.height - 65)) < .01]
@@ -87,7 +89,7 @@ def main():
         command("render", cfg, "--out", out)
         reopened = d / "reopened"
         command("render", out / "session.json", "--out", reopened)
-        for name in ("proof.pdf", "metrics.json"):
+        for name in ("proof.pdf", "metrics.json", "changes.tsv"):
             assert (SAVED / name).read_bytes() == (out / name).read_bytes() == (reopened / name).read_bytes(), name
         report = read(out / "metrics.json")
         assert report["sha256"] == hashlib.sha256(FONT.read_bytes()).hexdigest()
@@ -122,6 +124,33 @@ def main():
         command("render", ligas_off, "--out", d / "ligas-off")
         adjusted = read(d / "ligas-off/metrics.json")["samples"][3]
         assert len(adjusted["on"]["glyphs"]) == len(adjusted["off"]["glyphs"]) == len("office AV")
+        with fitz.open(d / "ligas-off/proof.pdf") as pdf:
+            assert all("liga=0" in page.get_text() for page in pdf)
+        many = {f"a{i:03d}": i % 2 for i in range(750)}
+        cfg.write_text(json.dumps(dict(base, features=many, words=["AV"])))
+        command("render", cfg, "--out", d / "many")
+        with fitz.open(d / "many/proof.pdf") as pdf:
+            assert len(pdf) > 2 and "Full list on page 2" in pdf[0].get_text()
+            words = " ".join(p.get_text() for p in pdf).split()
+            assert all(f"{k}={v}" in words for k, v in many.items())
+        print("PASS  overlay keys, fixed liga=0 and complete 750-feature paginated list")
+        cfg.write_text(json.dumps(dict(base, words=["BC AV", "A\u0301V", "office"])))
+        command("render", cfg, "--out", d / "mixed")
+        mixed = read(d / "mixed/metrics.json")["samples"]
+        local = mixed[0]["local_changes"]
+        assert [row["advance"][0] for row in local] == [38, 0, 0, -102, 0]
+        assert [row["origin"][0] for row in local] == [0, 38, 38, 38, -64]
+        assert mixed[1]["local_changes"][0]["source"] == "A\u0301"
+        assert mixed[2]["local_changes"][1]["source"] == "ff"
+        with (d / "mixed/changes.tsv").open() as f:
+            rows = list(csv.DictReader(f, delimiter="\t"))
+        assert rows[-1]["source"] == "e" and int(rows[0]["advance_x"]) == 38
+        with fitz.open(d / "mixed/proof.pdf") as pdf:
+            assert "absolute movement 140 u" in pdf[0].get_text() and "net -64 u" in pdf[0].get_text()
+        from local_changes import compare
+        assert compare("A", {"glyphs": [{"gid": 1, "cluster": 0}]},
+                       {"glyphs": [{"gid": 2, "cluster": 0}]}) is None
+        print("PASS  mixed spacing +38/-102, carry-forward origin, cluster spans, TSV and proof totals")
         print("PASS  9 validation cases, output collision and explicit liga=0 in both passes")
 
 

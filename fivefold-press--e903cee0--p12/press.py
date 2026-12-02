@@ -7,8 +7,9 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from films import write_films
 from grid import area, make_patch
-from plates import EDITIONS, HEIGHT, LEFT, TOP, WIDTH, color_index, render
+from plates import EDITIONS, HEIGHT, LEFT, TOP, WIDTH, color_index, detail_halo, render
 
 
 def numbers(values, bound, label):
@@ -28,7 +29,9 @@ def prepare(args):
     if not 5 <= edge <= 80:
         raise ValueError('edge must be between 5 and 80 mm')
     palette=args.palette or args.edition
-    tiles,effective,shift=make_patch(phases,center,WIDTH,HEIGHT,edge,args.resolve)
+    detail_tiles,effective,shift=make_patch(phases,center,WIDTH,HEIGHT,edge,args.resolve,
+                                            padding=detail_halo(edge,register))
+    tiles=[t for t in detail_tiles if t.visible > 1e-10]
     measured=math.fsum(t.visible for t in tiles)
     if abs(measured-WIDTH*HEIGHT) > 1e-4:
         raise ValueError('crop coverage check failed')
@@ -41,7 +44,10 @@ def prepare(args):
     with TemporaryDirectory(dir=args.output.parent) as temp:
         bundle=Path(temp)/'edition'
         bundle.mkdir()
-        (bundle/'plate.svg').write_bytes(render(args.edition,tiles,edge,center,register,palette))
+        svg=render(args.edition,tiles,edge,center,register,palette,detail_tiles)
+        (bundle/'plate.svg').write_bytes(svg)
+        if args.films:
+            write_films(bundle/'films',svg,args.edition,palette)
         (bundle/'recipe.json').write_text(json.dumps(recipe,indent=2,allow_nan=False)+'\n',encoding='utf-8')
         with (bundle/'tiles.csv').open('w',newline='',encoding='utf-8') as f:
             ledger=csv.writer(f,lineterminator='\n')
@@ -70,6 +76,8 @@ def main():
     parser.add_argument('--edge',type=float,metavar='MM',help='rhomb edge length, 5–80 mm')
     parser.add_argument('--palette',choices=EDITIONS,help='ink set independent of motif')
     parser.add_argument('--register',type=float,nargs=2,metavar=('DX','DY'),help='illustration pass shift in mm, each ±1')
+    parser.add_argument('--films',action='store_true',
+                        help='also write registered black positives for each named opaque spot ink')
     args=parser.parse_args()
     try:
         r=prepare(args)

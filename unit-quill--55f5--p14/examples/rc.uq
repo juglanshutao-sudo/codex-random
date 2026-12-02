@@ -1,0 +1,11 @@
+# Voltage relaxation in an RC circuit.
+var voltage: V
+var elapsed: ms
+var current: A
+var initial
+var resistance
+var capacitance
+var tau
+initial = current * resistance
+tau = resistance * capacitance
+voltage = initial * exp(-elapsed / tau)

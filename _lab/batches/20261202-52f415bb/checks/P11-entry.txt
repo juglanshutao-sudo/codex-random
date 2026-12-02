@@ -1,0 +1,32 @@
+P11 正常入口补验 2026-12-02 02:16:56 UTC
+源目录 /workspace/lab/myriorama-proof--52f415bb--p11。仅复制到临时目录，临时内容将在检查后删除。
+SHA256 index.html a4ebb4c931cc3792cc9171365a19f8b40e365160810b88650626ffb6a76b19fa
+SHA256 style.css 398065027b8c93998cb09aa5e0d35ada92979ff437f86ad16b71074b9362fdd7
+SHA256 model.js 921810351b5bc0479131e3c08211b626bb8219768f1db24d80d862410f4aec97
+SHA256 artwork.js ba7da9c50c0fda451194335f531923fc42b391b7088e25f52a8778c6dee9d619
+SHA256 app.js b88915943f492840f668c5f4a67ba2cb671b4323f84e2551f99d90b32a380b4e
+入口 http://127.0.0.1:8011/；服务命令 python -m http.server 8011 --bind 127.0.0.1
+直接 HTTP 核对 index.html 状态 200 类型 text/html 字节一致 True
+直接 HTTP 核对 style.css 状态 200 类型 text/css 字节一致 True
+直接 HTTP 核对 model.js 状态 200 类型 text/javascript 字节一致 True
+直接 HTTP 核对 artwork.js 状态 200 类型 text/javascript 字节一致 True
+直接 HTTP 核对 app.js 状态 200 类型 text/javascript 字节一致 True
+Chromium 156.0.8078.79；Playwright 导航到实际 URL。未使用 set_content、路由拦截或修改浏览器管理策略。
+HTTP 正常入口未通过：Page.goto: net::ERR_ABORTED at http://127.0.0.1:8011/
+Call log:
+  - navigating to "http://127.0.0.1:8011/", waiting until "load"
+
+HTTP 页面地址和题名：about:blank /
+HTTP 浏览器网络：requests=['http://127.0.0.1:8011/'] responses=[] failed=[('net::ERR_ABORTED', 'http://127.0.0.1:8011/')] page_errors=[]
+file 正常入口未通过：Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/p11-entry-rg_lvqqg/index.html
+Call log:
+  - navigating to "file:///tmp/p11-entry-rg_lvqqg/index.html", waiting until "load"
+
+file 页面地址和题名：about:blank /
+file 浏览器网络：requests=[] responses=[] failed=[] page_errors=[]
+HTTP 服访问次数及路径（含独立 HTTP 客户端）：
+127.0.0.1 - - [02/Dec/2026 02:16:56] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 02:16:56] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 02:16:56] "GET /model.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 02:16:56] "GET /artwork.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 02:16:56] "GET /app.js HTTP/1.1" 200 -

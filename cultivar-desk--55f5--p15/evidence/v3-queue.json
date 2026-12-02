@@ -1,0 +1,44 @@
+{
+  "batch_id": "ef4b29c9a994284f23a31a01169586fbdfe853a7a85c01ae6cf4102ba809bced",
+  "model_id": "f2b4e3a52e72438a80961f970fa86c68820ac7ab0a88ce678187c84b7a01bc18",
+  "queue": [
+    {
+      "csv_line": 4,
+      "decision": "unreviewed",
+      "latest_revision": null,
+      "outside_train_range": [],
+      "reasons": [
+        "empty-set"
+      ],
+      "sample_id": "wine-162",
+      "set": []
+    },
+    {
+      "csv_line": 2,
+      "decision": "unreviewed",
+      "latest_revision": null,
+      "outside_train_range": [],
+      "reasons": [
+        "singleton"
+      ],
+      "sample_id": "wine-15",
+      "set": [
+        "class_0"
+      ]
+    },
+    {
+      "csv_line": 3,
+      "decision": "unreviewed",
+      "latest_revision": null,
+      "outside_train_range": [],
+      "reasons": [
+        "singleton"
+      ],
+      "sample_id": "wine-84",
+      "set": [
+        "class_1"
+      ]
+    }
+  ],
+  "source": "UCI Wine rows 15,84,162; classroom example"
+}

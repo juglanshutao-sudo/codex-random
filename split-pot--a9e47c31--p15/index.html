@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1c443d"><title>Split Pot — a harbor drafting game</title>
+<link rel="icon" href="./art/scallop.svg"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><div class="mast wrap"><a class="brand" href="./" aria-label="Split Pot home"><img alt="" src="./art/scallop.svg"> Split Pot</a>
+<nav aria-label="Game controls"><button id="rules">Rules</button><button id="log">Logbook</button><button id="new">New game</button></nav></div></header>
+<main class="wrap">
+<section class="banner" aria-labelledby="title"><div><div class="caption" id="eyebrow"></div><h1 id="title"></h1><p id="instruction"></p></div><img src="./art/harbor.svg" alt="" class="harbor"></section>
+<section class="ledger" aria-label="Scoreboard"><div><span class="caption">Your contract</span><strong id="contract"></strong></div><div><span class="caption">Your haul</span><strong id="yours"></strong></div><div><span class="caption" id="rivalLabel">Marlow · public</span><strong id="rival"></strong><small id="hiddenScore">Bonus revealed at end</small></div><div><span class="caption">Tide seals</span><strong id="seals"></strong></div></section>
+<div id="table"></div>
+<footer><span id="seedLabel"></span><button id="replays">Replay files</button></footer>
+</main>
+<dialog id="dialog"><div class="dialog-head"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close dialog">Close ×</button></div><div id="dialogBody"></div></dialog>
+<div id="status" role="status" aria-live="polite"></div>
+<script type="module" src="./board.mjs"></script>
+</body></html>

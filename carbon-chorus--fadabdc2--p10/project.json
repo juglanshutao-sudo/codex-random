@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "slot": "P10",
+  "project_id": "20261201-fadabdc2-P10",
+  "batch_id": "20261201-fadabdc2",
+  "title": "Carbon Chorus",
+  "path": "carbon-chorus--fadabdc2--p10",
+  "category": "A",
+  "owner": "/root/p10",
+  "audience": "生成影像观众",
+  "main_user_action": "渲染一部用碳笔轨迹集体合写的短动画并可按种子再版",
+  "core_mechanism": "带领笔、迟滞跟随和擦除记忆的多声部运动，在原创分镜时间线上生成连续影像",
+  "inputs_outputs": "种子、时间与尺寸→可播放影片、代表帧和时间谱",
+  "version": "V3",
+  "status": "已完成",
+  "research": false,
+  "demand_driven": false,
+  "code_commit": "9b9c360fdbd1c49134bdc56b6bbe5a6ecefa52c1",
+  "run": "python3 -B render.py --seed 619 --width 768 --fps 24 --out edition",
+  "verify_command": "python3 -B verify.py",
+  "demo": "evidence/edition/carbon-chorus.mp4",
+  "evidence": "evidence/exhibition/cut-measurements.json",
+  "stages": "docs/stages.md",
+  "review": "docs/review.md",
+  "reviews": [
+    {
+      "reviewer": "/root/audit_epsilon",
+      "initial_record": "docs/reviews/P10-epsilon.md",
+      "record": "docs/reviews/P10-epsilon-final.md",
+      "source_commit": "9b9c360fdbd1c49134bdc56b6bbe5a6ecefa52c1"
+    }
+  ],
+  "result": "22 秒、528 帧的电影可重渲染。终笔落在净纸上的像素占比从 28.65% 提高到 100%。",
+  "limitation": "视觉观察和音轨数值检验均留档，尚无观众测试。"
+}

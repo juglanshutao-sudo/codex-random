@@ -1,0 +1,16 @@
+{
+  "slot": "P12",
+  "stage": "V1",
+  "commit": "fd6820d91ae73c5e45a9fc500359567ad5bc0896",
+  "tree": "1fe3e178f24be24c63b544e5bd4bb09e19f54ed5",
+  "executor": "/root",
+  "working_directory": "catacaustic-folios--deda--p12",
+  "command": [
+    "python",
+    "-B",
+    "probe.py"
+  ],
+  "exit_code": 0,
+  "output": "{\n  \"circle_33_max_error\": 0.0028156431088001673,\n  \"circle_65_max_error\": 0.0007053982693709834,\n  \"circle_129_max_error\": 0.0001766044339180213,\n  \"circle_257_max_error\": 4.4187290094935814e-05,\n  \"circle_513_max_error\": 1.1051616251862472e-05,\n  \"central_source_error\": 2.353070491514527e-14,\n  \"parabola_focus_error\": 3.219646771412954e-14,\n  \"flat_forward_intersections\": 0,\n  \"backward_branch_rejected\": true,\n  \"coincident_emitter_neighbors_rejected\": true\n}\n",
+  "timestamp_utc": "2026-12-01T18:51:22.990466+00:00"
+}

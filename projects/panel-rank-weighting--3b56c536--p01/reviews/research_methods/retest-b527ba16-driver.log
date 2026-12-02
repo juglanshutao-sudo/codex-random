@@ -1,0 +1,7 @@
+fully symmetric 3 6 [0, 3] {'a': 2, 'b': 2, 'c': 2}
+fully symmetric 4 24 [0, 6] {'a': 6, 'b': 6, 'c': 6, 'd': 6}
+fully symmetric 5 120 [0, 10] {'a': 24, 'b': 24, 'c': 24, 'd': 24, 'e': 24}
+fully symmetric 6 720 [0, 15] {'a': 120, 'b': 120, 'c': 120, 'd': 120, 'e': 120, 'f': 120}
+Exhaustive permutation oracle matches total counts, by-head counts, and both distance extrema on 64 fits.
+Released rows 480 columns ['cell', 'seed', 'truth', 'ballot_credit', 'ballot_winners', 'ballot_witness', 'ballot_distance', 'ballot_optimal_count', 'ballot_min_distance', 'ballot_max_distance', 'group_credit', 'group_winners', 'group_witness', 'group_distance', 'group_optimal_count', 'group_min_distance', 'group_max_distance', 'delta']
+Unique seeds per cell {'4-4-4-4_independent': 120, '4-4-4-4_shared': 120, '13-1-1-1_independent': 120, '13-1-1-1_shared': 120}

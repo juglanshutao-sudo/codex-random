@@ -1,0 +1,26 @@
+{
+  "batch_id": "20261201-a27f6d49",
+  "slot": "P14",
+  "project_id": "20261201-a27f6d49-P14",
+  "title": "末班邮路 · Last Post",
+  "category": "B",
+  "purpose": "玩家在末班邮路之间选择投件或错过回信",
+  "owner": "/root/p14",
+  "path": "last-post--a27f--p14",
+  "core_mechanism": "时刻表、旅行耗时和递送时间窗共同改变作者写作的故事结局",
+  "keywords": [
+    "交互小说",
+    "邮路",
+    "时刻表",
+    "回放"
+  ],
+  "version": "1f79fbd2d9d7411f885634d035616e3d52017d1e",
+  "status": "独立复核通过",
+  "review_status": "独立复核通过",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "demo": "examples/night-shift.webm",
+  "review": "docs/review.md",
+  "reviews": [
+    "docs/review.md"
+  ]
+}

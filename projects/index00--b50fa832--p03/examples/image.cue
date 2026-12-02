@@ -1,0 +1,9 @@
+TITLE "Sound check"
+FILE "sound-check.wav" WAVE
+  TRACK 01 AUDIO
+    TITLE "Opening dyad"
+    INDEX 01 00:00:00
+  TRACK 02 AUDIO
+    TITLE "Closing dyad"
+    INDEX 00 00:00:40
+    INDEX 01 00:00:49

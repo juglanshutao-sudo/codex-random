@@ -1,0 +1,5 @@
+PASS suite: -17.9672 LUFS independent meter, max PCM error 1.19e-07
+PASS peak-limited: -17.3 LUFS, -8.1 dBTP
+PASS silence, malformed second source, existing destination preservation
+PASS freedesktop two-track album {"before": {"lufs": -8.8, "dbtp": -2.8}, "after": {"lufs": -18.0, "dbtp": -12.0}, "status": "target_met", "shared_gain_db": -9.2}
+Real source PCM fingerprints: ['21ac74497f4ee8edaee75a4874bc429d63112604ce986a09dc9e943789eb9cd5', '9f585f1c9c2371eb3211340acf135f2e106991d47d08ef6479e49894fc8a730a']

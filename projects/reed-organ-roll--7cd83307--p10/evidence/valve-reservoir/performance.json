@@ -1,0 +1,68 @@
+{
+  "wind": "reservoir",
+  "title": "The Hinge",
+  "score_sha256": "f2d73ca749b831c95c1ec8fa7a233bf95eadb5aec0e0e07367e2bf3bd8892c2f",
+  "rate_hz": 24000,
+  "frames": 192000,
+  "pcm_sha256": "62feeb7c6597e1c0ba547ada776c04729c3cee99ae186b3ca0ed29758e144baa",
+  "peak_dbfs": -3.556,
+  "cue_frames": {
+    "opening": [
+      0,
+      96000
+    ],
+    "answer": [
+      96000,
+      192000
+    ]
+  },
+  "unpowered_under_load_frames": [
+    [
+      0,
+      1440
+    ],
+    [
+      139080,
+      153120
+    ],
+    [
+      177960,
+      188000
+    ]
+  ],
+  "empty_under_load_frames": [
+    [
+      0,
+      1440
+    ],
+    [
+      139080,
+      153120
+    ],
+    [
+      177960,
+      188000
+    ]
+  ],
+  "final_reserve": 0.0,
+  "total_pumped": 2.22,
+  "total_spent": 2.22,
+  "total_spilled": 0.0,
+  "stops": [
+    {
+      "frame": 0,
+      "beat": 0.0,
+      "ranks": [
+        "foundation"
+      ]
+    },
+    {
+      "frame": 96000,
+      "beat": 6.0,
+      "ranks": [
+        "foundation",
+        "clarion"
+      ]
+    }
+  ]
+}

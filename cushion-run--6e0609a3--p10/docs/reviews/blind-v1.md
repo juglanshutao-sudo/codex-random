@@ -1,0 +1,8 @@
+# Cushion Run — first look
+
+Viewed the supplied desktop and mobile PNGs before opening code, documentation, or design rationale. These are visual observations, not interaction test results.
+
+- **Medium · Mobile target legibility.** On the 390 px capture, the inactive number 2 occupies a pale disc about 14 px across. The active 1 is only slightly bigger. I can identify the objective much sooner on the desktop, where the targets are about 36 px across. The dotted aim line, orange halo, and cue do preserve a readable direction on both.
+- **Medium · The legend leaves the pale numbered disc ambiguous.** It explains the white ball, active target, bumper, and trap, but has no inactive or upcoming target sample. On mobile, the pale 2 resembles the white ball until its small numeral is resolved. The shot card's 1–2 sequence partly clarifies this.
+- **Low · Mobile progress is separated from the playfield.** The target order and stroke counter sit below the board legend and explanatory sentence. The player can see them together in this tall capture, but must look past two lines of intervening content to confirm both while aiming. The grouping on desktop is immediate.
+- **Working well.** The selected table, highlighted first target, shot direction, remaining allowance (3/3), and large orange shot action establish a credible first turn. The wood rails, green felt, pocket/bumper rendering, and printed scorecard communicate billiards without relying on the title. Desktop and mobile use the same game vocabulary and the mobile card places both sliders and the shot action within one compact area.

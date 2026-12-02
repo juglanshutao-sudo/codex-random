@@ -1,0 +1,58 @@
+$ python3 -B catchcan.py examples/nursery.csv --target-mm 6 --members --save evidence/nursery.zip
+Catch-can audit  |  target 6 mm
+
+west  |  run 20 min  |  5 valid, 3 excluded
+cohort       can mass | mean mm | uniformity % | mm/h | target min
+all          5 | 3 | — | 9 | 40
+  fewer than 24 valid cans | 3 excluded
+low_quarter  5/4 | 0.4 | 13.333333 | 1.2 | 300
+low_half     5/2 | 1.2 | 40 | 3.6 | 100
+
+east  |  run 10 min  |  4 valid, 0 excluded
+cohort       can mass | mean mm | uniformity % | mm/h | target min
+all          4 | 2.5 | — | 15 | 24
+  fewer than 24 valid cans
+low_quarter  1 | 2 | 80 | 12 | 30
+low_half     2 | 2 | 80 | 12 | 30
+
+Per-can depths and dry-group membership (1 = full contribution)
+west / W1: 0 mm   quarter 1   half 1
+west / W2: 2 mm   quarter 1/8   half 3/4
+west / W3: 2 mm   quarter 1/8   half 3/4
+west / W4: 4 mm   quarter 0   half 0
+west / W5: 7 mm   quarter 0   half 0
+west / W6: excluded (can tipped)
+west / W7: excluded (invalid volume_ml)
+west / W8: excluded (invalid area_cm2)
+east / E1: 2 mm   quarter 1/3   half 2/3
+east / E2: 2 mm   quarter 1/3   half 2/3
+east / E3: 2 mm   quarter 1/3   half 2/3
+east / E4: 4 mm   quarter 0   half 0
+
+Saved evidence/nursery.zip
+
+$ python3 -m zipfile -l evidence/nursery.zip
+File Name                                             Modified             Size
+source.csv                                     1980-01-01 00:00:00          285
+summary.csv                                    1980-01-01 00:00:00          540
+ledger.csv                                     1980-01-01 00:00:00          474
+SHA256SUMS                                     1980-01-01 00:00:00          232
+
+$ python3 -B catchcan.py examples/h510.csv --target-mm 6.35
+Catch-can audit  |  target 6.35 mm
+
+H510  |  run 10 min  |  24 valid, 0 excluded
+cohort       can mass | mean mm | uniformity % | mm/h | target min
+all          24 | 4.183709 | — | 25.102251 | 15.177921
+low_quarter  6 | 2.25839 | 53.980583 | 13.550342 | 28.117372
+low_half     12 | 2.908287 | 69.514563 | 17.44972 | 21.834161
+
+$ python3 -B catchcan.py examples/cr660-reconstruction.csv --target-mm 6.35
+Catch-can audit  |  target 6.35 mm
+
+CR660-reconstruction  |  run 30 min  |  24 valid, 0 excluded
+cohort       can mass | mean mm | uniformity % | mm/h | target min
+all          24 | 10.922 | — | 21.844 | 17.44186
+low_quarter  6 | 6.35 | 58.139535 | 12.7 | 30
+low_half     12 | 7.874 | 72.093023 | 15.748 | 24.193548
+

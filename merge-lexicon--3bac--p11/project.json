@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-3bac1db6-P11",
+  "batch_id": "20261201-3bac1db6",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "title": "Merge Lexicon · 合并词典",
+  "name": "Merge Lexicon",
+  "category": "E",
+  "core_mechanism": "从训练文件学习字节对合并规则，解释新文件中每个 token 的来源、字节范围与还原过程。",
+  "purpose": "Language technology learners train and audit a small byte-pair tokenizer on their own corpus.",
+  "main_user_action": "Learn ranked merges, inspect learned pair counts, encode text and roundtrip unseen UTF-8.",
+  "inputs_outputs": "Corpus and held-out documents to persisted trained model, explanations and held-out token costs.",
+  "path": "merge-lexicon--3bac--p11",
+  "status": "研发与独立评审通过",
+  "version": "16ec4eaf468693827c4d9acaef5b731f136804d7",
+  "run": "python3 merge_lexicon.py audit evidence/model.json examples/heldout.jsonl",
+  "demo": "evidence/audit.json",
+  "review": "../_lab/batches/20261201-3bac1db6/reviews/P11/README.md",
+  "reviewers": [
+    "/root/engineering"
+  ],
+  "evidence": "从训练样本学得 64 条规则，7 条留出记录从 129 字节编码成 82 个 token，均逐字节解码还原。",
+  "reference_comparison": "REFERENCES.md",
+  "exploratory": false,
+  "demand_evidence": "REFERENCES.md",
+  "verification_commands": [
+    [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ]
+  ]
+}

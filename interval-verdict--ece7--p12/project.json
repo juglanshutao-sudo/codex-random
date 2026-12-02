@@ -1,0 +1,38 @@
+{
+  "project_id": "20261201-ece7f16465-P12",
+  "title": "时段语法",
+  "category": "G",
+  "purpose": "系统开发者推演符号时间关系，定位相互冲突的工作流规则。",
+  "main_user_action": "提交区间关系集合并读取推导轨迹、冲突或整数端点见证。",
+  "core_mechanism": "Allen 十三关系的逆与组合传播，随后用析取分支和端点严格有向图精确检查可满足性。",
+  "keywords": [
+    "Allen 区间代数",
+    "路径一致性",
+    "约束网络",
+    "有限模型",
+    "冲突证据"
+  ],
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "run": "python -B verdict.py examples/broadcast.json",
+  "review": "REVIEW.md",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/tests.txt",
+    "evidence/broadcast.json",
+    "evidence/checked.json",
+    "evidence/conflict.json",
+    "evidence/pc-trap.json",
+    "evidence/benchmark.json",
+    "ITERATIONS.md",
+    "evidence/v2-code.sha256",
+    "evidence/v2-tests.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-exact-check.json",
+    "evidence/v3-local-check.json",
+    "evidence/v3-tampering.json"
+  ],
+  "batch_id": "20261201-ece7f16465",
+  "verified_version": "28223175b7609884deb6100c74c6a529ef777ae0",
+  "demo": "evidence/pc-trap.json"
+}

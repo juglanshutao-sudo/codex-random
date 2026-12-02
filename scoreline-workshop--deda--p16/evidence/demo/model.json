@@ -1,0 +1,99 @@
+{
+  "schema": "scoreline.model.v1",
+  "cutoff": "2023-08-01",
+  "train_n": 380,
+  "training_sha256": "65c73d8ed0d029cb666a4a5af1389b3f8433def2c8de8d9b80a3b7ed02b8efa8",
+  "last_training_date": "2023-05-28",
+  "penalty": 8.0,
+  "intercept": 0.12997036442068813,
+  "home_advantage": 0.2930555798240313,
+  "baseline_rates": [
+    1.6325459317585302,
+    1.2178477690288714
+  ],
+  "teams": {
+    "AFC Bournemouth": {
+      "attack": -0.26714564055226586,
+      "concede": 0.2524294023880929
+    },
+    "Arsenal FC": {
+      "attack": 0.47682411399375424,
+      "concede": -0.1497595601196448
+    },
+    "Aston Villa FC": {
+      "attack": -0.019969760377505603,
+      "concede": -0.12116669679236286
+    },
+    "Brentford FC": {
+      "attack": 0.09285804503713835,
+      "concede": -0.11612308040275081
+    },
+    "Brighton & Hove Albion FC": {
+      "attack": 0.29506531352666815,
+      "concede": 0.01567740053352883
+    },
+    "Chelsea FC": {
+      "attack": -0.2630319219820267,
+      "concede": -0.11217689599038823
+    },
+    "Crystal Palace FC": {
+      "attack": -0.22072884495527093,
+      "concede": -0.0755114693653101
+    },
+    "Everton FC": {
+      "attack": -0.3424892094971167,
+      "concede": 0.051624469690150526
+    },
+    "Fulham FC": {
+      "attack": 0.050960492274494444,
+      "concede": 0.0028315624436283803
+    },
+    "Leeds United FC": {
+      "attack": -0.04823508964233259,
+      "concede": 0.3482982291326907
+    },
+    "Leicester City FC": {
+      "attack": -0.0037455602778302985,
+      "concede": 0.22305963918928765
+    },
+    "Liverpool FC": {
+      "attack": 0.3285435866799614,
+      "concede": -0.08533302543179128
+    },
+    "Manchester City FC": {
+      "attack": 0.532607656171105,
+      "concede": -0.3546455608533629
+    },
+    "Manchester United FC": {
+      "attack": 0.09068632574362233,
+      "concede": -0.17215265275438044
+    },
+    "Newcastle United FC": {
+      "attack": 0.2274242299679829,
+      "concede": -0.3735392577398303
+    },
+    "Nottingham Forest FC": {
+      "attack": -0.24825293866857845,
+      "concede": 0.2134110098079353
+    },
+    "Southampton FC": {
+      "attack": -0.2871422879910992,
+      "concede": 0.2774349135329718
+    },
+    "Tottenham Hotspur FC": {
+      "attack": 0.27672592195031087,
+      "concede": 0.16806740768557168
+    },
+    "West Ham United FC": {
+      "attack": -0.17692211179917544,
+      "concede": 0.025782080030719298
+    },
+    "Wolverhampton Wanderers FC": {
+      "attack": -0.41086158731055067,
+      "concede": 0.0649628173065297
+    }
+  },
+  "fit_iterations": 22,
+  "max_abs_gradient": 8.783293182323959e-06,
+  "model_id": "6953a049a44dafe20265759e33dc0825bcf8fe3370fa5584315a32ee860af65b"
+}

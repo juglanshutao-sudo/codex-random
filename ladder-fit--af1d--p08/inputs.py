@@ -70,8 +70,9 @@ def read_stock(path):
     with open(path, encoding="utf-8-sig", newline="") as handle:
         rows = csv.DictReader(handle, strict=True)
         header = rows.fieldnames or []
-        if len(header) != 4 or set(header) != {"sku", "ohm", "tol_pct", "qty"}:
-            raise ValueError("inventory: expected columns sku,ohm,tol_pct,qty")
+        base = {"sku", "ohm", "tol_pct", "qty"}
+        if len(header) != len(set(header)) or set(header) not in (base, base | {"max_mw"}):
+            raise ValueError("inventory: expected columns sku,ohm,tol_pct,qty and optional max_mw")
         for row in rows:
             where = f"inventory row {rows.line_num}"
             if None in row or None in row.values():
@@ -85,5 +86,6 @@ def read_stock(path):
             tol = number(row["tol_pct"], f"{where} tol_pct", zero=True)
             if tol >= 100:
                 raise ValueError(f"{where}: tol_pct must be below 100")
-            stock[sku] = Part(sku, number(row["ohm"], f"{where} ohm"), tol, int(qty))
+            cap = number(row["max_mw"], f"{where} max_mw") if "max_mw" in row else None
+            stock[sku] = Part(sku, number(row["ohm"], f"{where} ohm"), tol, int(qty), cap)
     return list(stock.values())

@@ -4,16 +4,27 @@ import {drawStill,portrait} from './drawing.mjs';
 
 const $=id=>document.getElementById(id);
 const storeKey='whisper-table/replay-v1';
-const marks={'+':'↻','-':'↺','.':'·'};
+const marks={'+':'›','-':'‹','.':'–'};
 const actions={'+':'clockwise','-':'counterclockwise','.':'hold'};
 const glyph=['◆','○'];
 const fmtNum=n=>String(n).padStart(2,'0');
 let level=levels[0],seats=level.start.slice(),beat=0,selected=null;
-let instruction='';
+let instruction='',predictions=new Map();
+const guess=$('guess');
+guess.add(new Option('Choose a recipient…',''));
+guests.forEach((name,i)=>guess.add(new Option(name,String(i))));
+guess.add(new Option('Nobody passes it','hold'));
+$('trace-topic').onchange=()=>{guess.value='';render();};
+$('predict').onsubmit=e=>{
+  e.preventDefault();
+  if(beat===3||!guess.value)return;
+  predictions.set((beat+1)+'/'+$('trace-topic').value,guess.value);
+  guess.value='';go(beat+1);$('prediction-result').focus();
+};
 const current=()=>makeReplay(level,seats,beat);
 function apply(replay) {
   level=levels.find(l=>l.id===replay.level);
-  seats=replay.seats.slice();beat=replay.beat;selected=null;instruction='';
+  predictions.clear();guess.value='';seats=replay.seats.slice();beat=replay.beat;selected=null;instruction='';
 }
 function save() {
   try {localStorage.setItem(storeKey,JSON.stringify(current()));}
@@ -28,17 +39,17 @@ levels.forEach((l,i)=>{const o=new Option(fmtNum(i+1)+' · '+l.title,l.id);picke
 picker.addEventListener('change',()=>{const l=levels.find(l=>l.id===picker.value);apply(makeReplay(l,l.start,0));update();});
 function seatClick(chair) {
   if(beat!==0||chair===0)return;
-  if(selected===null){selected=chair;instruction='Choose a second guest to swap with '+guests[seats[chair]]+'.';}
+  if(selected===null){selected=chair;instruction='Choose a partner for '+guests[seats[chair]]+'. '+level.directions[seats[chair]].split('').map((d,i)=>(i+1)+' '+actions[d]).join(' · ')+'.';}
   else if(selected===chair){selected=null;instruction='Selection cleared. Choose two guests to swap.';}
   else {
-    const a=guests[seats[selected]],b=guests[seats[chair]];
+    predictions.clear();guess.value='';const a=guests[seats[selected]],b=guests[seats[chair]];
     [seats[selected],seats[chair]]=[seats[chair],seats[selected]];
     selected=null;instruction=a+' and '+b+' traded seats.';
   }
   update();$('seats').children[chair].focus();
 }
 function go(to) {
-  beat=to;selected=null;instruction=''; update();
+  beat=to;guess.value='';selected=null;instruction=''; update();
 }
 function showSeats(frame) {
   const into=$('seats');into.replaceChildren();
@@ -52,12 +63,18 @@ function showSeats(frame) {
     b.append(canvas);
     const name=document.createElement('span');name.className='seat-name';name.textContent=guests[person];b.append(name);
     const marksEl=document.createElement('span');marksEl.className='marks';
-    score.forEach((d,i)=>{const s=document.createElement('span');s.className='mark'+(beat===i+1?' active':'');s.textContent=marks[d];marksEl.append(s);});b.append(marksEl);
+    score.forEach((d,i)=>{const s=document.createElement('span');s.className='mark'+(beat===i+1?' active':'');s.textContent=marks[d];s.dataset.beat=i+1;s.title='Beat '+(i+1)+' · '+actions[d];marksEl.append(s);});b.append(marksEl);
     const hand=document.createElement('span');hand.className='hand';
     if(held.length) {
       for(const t of held){const s=document.createElement('span');s.className=t===0?'ruby':'pearl';s.textContent=glyph[t]+' '+topics[t]+' ';hand.append(s);}
     }else hand.textContent=person===0?'FIXED HOST':'';
-    b.append(hand);b.addEventListener('click',()=>seatClick(chair));into.append(b);
+    b.append(hand);
+    const roles=frame.messages.flatMap(({from,to,topic})=>{
+      if(from===person)return ['Send '+glyph[topic]];
+      if(to===person)return ['Hear '+glyph[topic]];
+      return [];
+    });
+    if(roles.length){const badge=document.createElement('span');badge.className='route-role';badge.textContent=roles.join(' · ');b.append(badge);}b.addEventListener('click',()=>seatClick(chair));into.append(b);
   });
 }
 function goalRow(icon,kind,label,detail,status,fail) {
@@ -70,6 +87,8 @@ function goalRow(icon,kind,label,detail,status,fail) {
   li.append(content);return li;
 }
 function renderGoals(frame) {
+  const {who:avoid,topic:secret}=level.forbid;
+  $('summary').textContent=level.goals.map(({who,by},t)=>topics[t]+' → '+guests[who]+' ≤ '+by).concat(topics[secret]+' avoids '+guests[avoid]).join('   /   ');
   const ol=$('goals');ol.replaceChildren();
   level.goals.forEach(({who,by},t)=>{
     const first=frame.heard[who][t];
@@ -91,6 +110,34 @@ function renderTrail(frame,result) {
     row.append(token,document.createTextNode(guests[from]+' → '+guests[to]+(fresh?'':' · already heard')));box.append(row);
   }
 }
+function renderStudy(result){
+  const topic=Number($('trace-topic').value);
+  const history=$('history');history.replaceChildren();
+  for(let i=0;i<=beat;i++){
+    const row=document.createElement('li');
+    const link=document.createElement('button');
+    link.type='button';link.textContent=i?'Beat '+i:'Setup';
+    link.setAttribute('aria-label','Replay '+(i?'beat '+i:'setup')+' for '+topics[topic]);
+    link.onclick=()=>{go(i);$('history').lastElementChild.firstElementChild.focus();};
+    const message=result.frames[i].messages.find(m=>m.topic===topic);
+    const description=!i?'Held by '+guests[level.sources[topic]]:message?
+      guests[message.from]+' → '+guests[message.to]+(message.fresh?'':' · already heard'):'No handoff';
+    row.append(link,document.createTextNode(description));history.append(row);
+  }
+  $('predict').hidden=beat===3;
+  $('question').textContent='Who will receive '+topics[topic]+' on beat '+(beat+1)+'?';
+  $('reveal').disabled=!guess.value;
+  const prediction=predictions.get(beat+'/'+topic);
+  let feedback='';
+  if(prediction!==undefined){
+    const msg=result.frames[beat].messages.find(m=>m.topic===topic);
+    const actual=msg?String(msg.to):'hold';
+    const label=v=>v==='hold'?'no handoff':guests[Number(v)];
+    feedback=(actual===prediction?'Correct. ':'Different route. ')+'Your call: '+label(prediction)+'. Observed: '+label(actual)+'.';
+  }
+  $('prediction-result').textContent=feedback;
+}
+guess.onchange=()=>{$('reveal').disabled=!guess.value;};
 function render(){
   picker.value=level.id;$('title').textContent=level.title;
   const result=simulate(level,seats),frame=result.frames[beat];
@@ -98,7 +145,7 @@ function render(){
   $('instruction').textContent=beat?'Review a beat, or edit the seats to retry.':instruction||'Choose two guests to swap seats.';
   $('advance').textContent=['Start whispers →','Play beat 2 →','Play beat 3 →','Edit seats ↺'][beat];
   $('beat-count').textContent=beat?'Beat '+fmtNum(beat):'Unplayed';
-  showSeats(frame);renderGoals(frame);renderTrail(frame,result);
+  showSeats(frame);renderGoals(frame);renderTrail(frame,result);renderStudy(result);
   for(const [i,b] of [...document.querySelectorAll('.beats button')].entries()){
     if(beat===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
   }

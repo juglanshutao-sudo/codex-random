@@ -1,0 +1,38 @@
+test_pack_and_replace_ancestor_shadowing_aliases_and_rows (test_namespace.NamespaceRoundTrip.test_pack_and_replace_ancestor_shadowing_aliases_and_rows) ... 
+  test_pack_and_replace_ancestor_shadowing_aliases_and_rows (test_namespace.NamespaceRoundTrip.test_pack_and_replace_ancestor_shadowing_aliases_and_rows) (mode='pack') ... FAIL
+  test_pack_and_replace_ancestor_shadowing_aliases_and_rows (test_namespace.NamespaceRoundTrip.test_pack_and_replace_ancestor_shadowing_aliases_and_rows) (mode='replace') ... FAIL
+
+======================================================================
+FAIL: test_pack_and_replace_ancestor_shadowing_aliases_and_rows (test_namespace.NamespaceRoundTrip.test_pack_and_replace_ancestor_shadowing_aliases_and_rows) (mode='pack')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-ember/projects/emboss-fold--b50fa832--p04/tests/test_namespace.py", line 44, in test_pack_and_replace_ancestor_shadowing_aliases_and_rows
+    self.assertEqual(before.nsmap, after.nsmap)
+AssertionError: {'typ': 'urn:volume-one', 'alias': 'urn:edition', 'ed'[95 chars].1/'} != {'typ': 'urn:root-type', 'ed': 'urn:edition', None: 'h[70 chars].1/'}
+  {None: 'http://www.daisy.org/ns/2008/pef',
+-  'alias': 'urn:edition',
+   'dc': 'http://purl.org/dc/elements/1.1/',
+   'ed': 'urn:edition',
+-  'typ': 'urn:volume-one'}
++  'typ': 'urn:root-type'}
+
+======================================================================
+FAIL: test_pack_and_replace_ancestor_shadowing_aliases_and_rows (test_namespace.NamespaceRoundTrip.test_pack_and_replace_ancestor_shadowing_aliases_and_rows) (mode='replace')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-ember/projects/emboss-fold--b50fa832--p04/tests/test_namespace.py", line 44, in test_pack_and_replace_ancestor_shadowing_aliases_and_rows
+    self.assertEqual(before.nsmap, after.nsmap)
+AssertionError: {'typ': 'urn:volume-one', 'alias': 'urn:edition', 'ed'[95 chars].1/'} != {'typ': 'urn:root-type', 'ed': 'urn:edition', None: 'h[70 chars].1/'}
+  {None: 'http://www.daisy.org/ns/2008/pef',
+-  'alias': 'urn:edition',
+   'dc': 'http://purl.org/dc/elements/1.1/',
+   'ed': 'urn:edition',
+-  'typ': 'urn:volume-one'}
++  'typ': 'urn:root-type'}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+FAILED (failures=2)
+1 volume(s), 5 physical sheet(s), 7 source page(s)
+2 volume(s), 5 physical sheet(s), 7 source page(s)

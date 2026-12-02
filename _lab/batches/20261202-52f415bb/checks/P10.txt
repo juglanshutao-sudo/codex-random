@@ -1,0 +1,36 @@
+Git archive e8e591e427881433597b18aa0e60e1626f724fb7 encore-line--52f415bb--p10
+$ python -B -m unittest -v
+test_correct_solo_without_duet_loses (test_game.GameTest.test_correct_solo_without_duet_loses) ... ok
+test_diagnose_first_irreversible_choice (test_game.GameTest.test_diagnose_first_irreversible_choice) ... ok
+test_diagnose_open_ties_and_finished_win (test_game.GameTest.test_diagnose_open_ties_and_finished_win) ... ok
+test_hint_matches_current_prefix (test_game.GameTest.test_hint_matches_current_prefix) ... ok
+test_illegal_moves (test_game.GameTest.test_illegal_moves) ... ok
+test_oracle_ablation (test_game.GameTest.test_oracle_ablation) ... ok
+test_reference_program (test_game.GameTest.test_reference_program) ... ok
+test_retry_cannot_overwrite_original (test_game.GameTest.test_retry_cannot_overwrite_original) ... ok
+test_save_reopen_and_reject_corrupted_log (test_game.GameTest.test_save_reopen_and_reject_corrupted_log) ... ok
+test_winner_changes_voice (test_game.GameTest.test_winner_changes_voice) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.074s
+
+OK
+
+Exit 0
+$ python -B verify_coach.py
+01 prefixes: 11
+02 prefixes: 11
+03 prefixes: 10
+04 prefixes: 11
+05 prefixes: 20
+06 prefixes: 20
+07 prefixes: 20
+08 prefixes: 20
+123 replay positions; all irreversible turns, pivot prefixes, and four counters for every next action matched the independent card transcription.
+
+Exit 0
+$ python -B paper_roundtrip.py
+Sheet 4: wrote 7 turn pairs, winners, encore voices, remaining lineups; reopened the PDF buffer.
+Recovered moves: AB EF FG FH DH CD BC | final: C | duet: FH | outcome: win
+
+Exit 0

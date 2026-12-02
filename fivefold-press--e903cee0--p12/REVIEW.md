@@ -2,4 +2,5 @@
 
 以下报告记录实际运行的版本、命令、发现和复验范围。
 
+- [P12-final](../_lab/batches/20261201-e903cee0/reviews/P12-final.md)
 - [P12-independent](../_lab/batches/20261201-e903cee0/reviews/P12-independent.md)

@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<ead xmlns="http://ead3.archivists.org/schema/">
+  <control><recordid>HPC-04</recordid><filedesc><titlestmt><titleproper>Harbor Print Cooperative papers</titleproper></titlestmt></filedesc>
+    <maintenancestatus value="new"/><maintenanceagency><agencyname>Harbor Study Archive</agencyname></maintenanceagency>
+    <maintenancehistory><maintenanceevent><eventtype value="created"/><eventdatetime>2025-03-14</eventdatetime><agenttype value="human"/><agent>Demo archivist</agent></maintenanceevent></maintenancehistory>
+  </control>
+  <archdesc level="collection">
+    <did><unitid>MS 042</unitid><unittitle>Harbor Print Cooperative papers</unittitle>
+      <repository><corpname><part>Harbor Study Archive</part></corpname></repository></did>
+    <dsc><c id="prints" level="series">
+      <did><unitid>MS 042-I</unitid><unittitle>Print workshop</unittitle></did>
+      <c level="file" id="posters"><did><unitid>I/1</unitid><unittitle>Harbor Day posters</unittitle>
+        <container id="p4" localtype="folder" parent="box7">4</container>
+        <container id="box7" localtype="box" containerid="HSA0007">007</container>
+      </did></c>
+      <c level="file" id="letters"><did><unitid>I/2</unitid><unittitle>Printer correspondence</unittitle>
+        <container localtype="folder" parent="box7">5</container>
+      </did><accessrestrict><p>Staff review requested before consultation.</p></accessrestrict></c>
+      <c level="file" id="proofs"><did><unitid>I/3</unitid><unittitle>Progressive colour proofs</unittitle>
+        <container id="other7" localtype="box" containerid="HSA0007">007</container>
+        <container id="sleeve" localtype="folder" parent="other7">6</container>
+        <container localtype="sleeve" parent="sleeve">A</container>
+      </did></c>
+    </c><c id="exhibits" level="series"><did><unittitle>Exhibitions</unittitle></did>
+      <c id="catalogues" level="file"><did><unittitle>Exhibition catalogues</unittitle>
+        <container localtype="box" containerid="HSA0088">007</container>
+        <container localtype="folder">2–3</container></did></c>
+    </c></dsc>
+  </archdesc>
+</ead>

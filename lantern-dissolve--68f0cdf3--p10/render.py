@@ -11,6 +11,7 @@ import subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
+from rehearsal import FIELDS, worksheet
 from score import ScoreError, progress, timestamp
 
 
@@ -119,34 +120,51 @@ def write_scores(show, perf, target):
               ("bank","from","to","start_ms","ready_ms","deadline_ms","margin_ms"))
 
 
-def storyboard(show, root, out):
-    width, height = 264, 165
+def storyboard(show, root, perf, out):
+    width, height, gap = 304, 190, 20
     cols = min(len(show["slides"]), 3)
     rows = math.ceil(len(show["slides"])/cols)
-    # Paginate large shows to keep print sheets usable and memory bounded.
+    face = str(Path(__file__).with_name("fonts") / "print-labels.otf")
+    body = ImageFont.truetype(face, 17)
+    small = ImageFont.truetype(face, 15)
+    heading = ImageFont.truetype(face, 22)
+    ink, secondary = "#233338", "#435257"
+    transitions = [cue for cue in perf.cues if cue["action"] in ("DISSOLVE", "CLOSE")]
+    opening = perf.cues[0]
+    closing = transitions[-1]
     for firstrow in range(0, rows, 6):
         nrows = min(6, rows-firstrow)
-        sheet = Image.new("RGB", (cols*(width+20)+20, nrows*(height+37)+64), "#ebe6d6")
+        sheet = Image.new("RGB", (cols*(width+gap)+gap, nrows*(height+66)+126), "#ebe6d6")
         draw = ImageDraw.Draw(sheet)
-        font = ImageFont.load_default(size=14)
-        draw.text((20,16), "LANTERN  /  CONTACT PRINT", font=ImageFont.load_default(size=21), fill="#222e32")
+        draw.text((gap,10), "双机幻灯谱  /  CONTACT PRINT", font=heading, fill=ink)
+        opening_label = "由全黑起灯" if opening["duration_ms"] else "由全黑直接亮灯"
+        draw.text((gap,48), f"开场  {opening_label}  {opening['duration_ms']} ms", font=body, fill=ink)
         for local in range(nrows*cols):
             i = firstrow*cols+local
             if i >= len(show["slides"]):
                 break
-            slide = show["slides"][i]
-            x = 20+(local%cols)*(width+20)
-            y = 54+(local//cols)*(height+37)
+            slide, transition = show["slides"][i], transitions[i]
+            x = gap+(local%cols)*(width+gap)
+            y = 86+(local//cols)*(height+66)
             sheet.paste(fitted(root/slide["image"], (width,height)), (x,y))
-            draw.text((x, y+height+3), f"{'AB'[i%2]}{i//2+1:02}   {slide['hold_ms']} ms + {slide['fade_ms']} ms",
-                      font=font, fill="#222e32")
+            draw.text((x, y+height+1), f"{transition['from']}   驻留  {slide['hold_ms']} ms",
+                      font=body, fill=ink)
+            if transition["to"] == "BLACK":
+                label = "收光至全黑" if transition["duration_ms"] else "切至全黑"
+            else:
+                verb = "叠化至" if transition["duration_ms"] else "切至"
+                label = f"{verb} {transition['to']}"
+            draw.text((x, y+height+28), f"{label}   {transition['duration_ms']} ms", font=small, fill=secondary)
+        footer = f"末幕收光 {timestamp(closing['at_ms'])}   /   全黑 {timestamp(perf.total_ms)}"
+        draw.text((gap,sheet.height-32), footer, font=small, fill=ink)
         name = "contact.jpg" if firstrow == 0 else f"contact-{firstrow//6+1}.jpg"
         sheet.save(out/name, quality=92)
 
 
 def bundle(show, root, perf, out, size, fps, video):
     write_scores(show, perf, out)
-    storyboard(show, root, out)
+    storyboard(show, root, perf, out)
+    write_csv(out/"rehearsal.csv", worksheet(show, perf), FIELDS)
     data = {"title":show["title"], "duration_ms":perf.total_ms, "scenes":len(show["slides"]),
             "advances":len(perf.windows), "projectors":show["projectors"]}
     if video:

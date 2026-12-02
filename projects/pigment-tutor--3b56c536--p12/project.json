@@ -7,7 +7,7 @@
   "category": "E",
   "mechanism": "Class-balanced pixel logistic regression with RGB and neighborhood features, sparse corrective brush strokes and cross-plate validation",
   "summary": "Offline print separation with sparse strokes, reusable logistic models, ranked uncertainty patches and a magnified original for corrective labels.",
-  "status": "review_pending",
+  "status": "已完成",
   "version": "V3",
   "entry": "server.py",
   "verify_argv": [
@@ -26,5 +26,14 @@
     "evidence/uncertainty.png",
     "evidence/query-trial.json"
   ],
-  "screenshot": "evidence/desktop.png"
+  "screenshot": "evidence/desktop.png",
+  "verified_commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "review": "reviews/README.md",
+  "reviews": [
+    "reviews/review_studio/report.md",
+    "reviews/review_studio/retest-34ba124d.md"
+  ],
+  "demo": "evidence/uncertainty.png",
+  "run": "README.md",
+  "core_mechanism": "用稀疏笔触训练前景分类器，定位不确定区域并在另一幅图上修正。"
 }

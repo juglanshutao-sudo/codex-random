@@ -1,0 +1,26 @@
+{
+  "protocol": "AD-1",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "seed": 271828,
+  "spans": [
+    30.0,
+    60.0,
+    120.0
+  ],
+  "scenarios": [
+    "ideal",
+    "site",
+    "placement"
+  ],
+  "trials_per_cell": 512,
+  "touches": 32,
+  "noise_sd_over_radius": 0.005,
+  "radius": 10.0,
+  "center": [
+    3.0,
+    -2.0
+  ],
+  "protocol_sha256": "1606593a3d538098f83b94b4ef6b6e7adb02bd9f16a7334e3b67c8c7b1e23f54"
+}

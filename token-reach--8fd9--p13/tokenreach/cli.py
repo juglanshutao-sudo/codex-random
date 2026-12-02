@@ -7,6 +7,8 @@ from pathlib import Path
 import sys
 import tempfile
 
+from .basin import build_basin, check_basin
+from .certify import certify
 from .model import Invalid, Net, parse_json
 from .replay import simulate, verify
 from .search import explore
@@ -49,9 +51,9 @@ def format_marking(places, values):
     return " ".join(f"{name}={n}" for name, n in zip(places, values))
 
 
-def print_trace(places, steps, markings):
+def print_trace(places, steps, markings, start_label="初始"):
     for i, marking in enumerate(markings):
-        action = "初始" if i == 0 else steps[i - 1]
+        action = start_label if i == 0 else steps[i - 1]
         print(f"  {i:>3}  {action}  →  {format_marking(places, marking)}")
 
 
@@ -89,19 +91,65 @@ def parser():
     search.add_argument("--max-depth", type=int, help="最大触发深度，默认不限")
     search.add_argument("--json", type=Path, metavar="FILE", help="保存模型、查询、图和见证")
     search.add_argument("--dot", type=Path, metavar="FILE", help="保存 Graphviz DOT")
+    basin = commands.add_parser("basin", help="判断哪些标识可能或必然死锁，打印路径与循环")
+    basin.add_argument("model", type=Path)
+    basin.add_argument("--at", type=int, default=0, help="选中标识的 BFS 编号，默认 0")
+    basin.add_argument("--list", action="store_true", help="列出每个标识及区域分类")
+    basin.add_argument("--max-states", type=int, default=10000)
+    basin.add_argument("--max-depth", type=int)
+    basin.add_argument("--json", type=Path, metavar="FILE", help="保存带分类和证明的区域报告")
+    audit = commands.add_parser("check-basin", help="由原模型核对区域报告的状态图、分类和证明")
+    audit.add_argument("report", type=Path)
     step = commands.add_parser("step", help="从初始标识执行变迁，查看下一步可选项")
     step.add_argument("model", type=Path)
     step.add_argument("steps", nargs="*")
     replay = commands.add_parser("replay", help="独立核对报告中的见证")
     replay.add_argument("report", type=Path)
     replay.add_argument("--kind", choices=["deadlock", "target"], default="deadlock")
+    replay.add_argument("--shortest", action="store_true", help="独立排除更短见证")
+    replay.add_argument("--max-states", type=int, help="最短性审计可纳入的标识数，默认 10000")
     restore = commands.add_parser("restore", help="向标准输出还原报告内的输入网")
     restore.add_argument("report", type=Path)
     return base
 
 
+def show_basin(doc, show_all):
+    names = {"escapable": "可避免死锁", "inevitable": "必然死锁",
+             "safe": "死锁不可达", "unknown": "未知"}
+    analysis = doc["analysis"]
+    rows = analysis["states"]
+    print(f"区域分析  ·  {len(rows)} 个标识  ·  {'完整图' if doc['complete'] else '截断图'}")
+    for category, label in names.items():
+        print(f"  {label}  {sum(row['class'] == category for row in rows)}")
+    for node in doc["nodes"] if show_all else [doc["nodes"][doc["at"]]]:
+        i = node["id"]
+        print(f"#{i}  {format_marking(doc['model']['places'], node['marking'])}"
+              f"  →  {names[rows[i]['class']]}")
+    print(f"#{doc['at']} 的证据")
+    deadpath = analysis["deadlock_path"]
+    lasso = analysis["avoid_lasso"]
+    for label, path in [("到达死锁", deadpath), ("进入循环", lasso and lasso["prefix"]),
+                        ("可反复触发的循环", lasso and lasso["cycle"])]:
+        if path is not None:
+            print(f"  {label}  ·  {len(path['steps'])} 步")
+            print_trace(doc["model"]["places"], path["steps"], path["markings"], "段起点")
+    if deadpath is None and lasso is None:
+        print("  已纳入的图中尚无死锁路径或循环见证")
+
+
 def run(args):
-    if args.command == "explore":
+    if args.command == "basin":
+        if args.json is not None and args.model.resolve() == args.json.resolve():
+            raise Invalid("输入网与区域报告需使用不同路径")
+        net = Net.load(read(args.model))
+        doc = build_basin(net, max_states=args.max_states, max_depth=args.max_depth, at=args.at)
+        if args.json is not None:
+            write(args.json, dumps(doc))
+        show_basin(doc, args.list)
+    elif args.command == "check-basin":
+        check_basin(read(args.report))
+        print("核对通过（标识图、截断边界、区域分类、死锁路径与循环证明）")
+    elif args.command == "explore":
         paths = [p.resolve() for p in (args.model, args.json, args.dot) if p is not None]
         if len(paths) != len(set(paths)):
             raise Invalid("输入网、JSON 和 DOT 需使用不同路径")
@@ -142,16 +190,31 @@ def run(args):
                 raise Invalid("缺少查询目标")
             target = net.marking(query.get("target"), "target")
         witness = result.get("witness")
-        markings = verify(net.data, witness, args.kind, target)
-        print(f"重放通过  ·  {len(markings) - 1} 步")
-        print_trace(net.places, witness["steps"], markings)
+        if args.shortest:
+            budget = 10000 if args.max_states is None else args.max_states
+            audit = certify(net.data, witness, args.kind, target, max_states=budget)
+            verdict = audit["verdict"]
+            if verdict == "shorter":
+                shorter = audit["witness"]
+                print(f"路径与终态合法；找到更短见证 {len(shorter['steps'])} 步")
+                print_trace(net.places, shorter["steps"], shorter["markings"])
+                return 2
+            if verdict == "unknown":
+                print(f"路径与终态合法；最短性未知（审计状态上限 {budget}）")
+                return 3
+            print(f"已证最短  ·  {len(witness['steps'])} 步")
+        else:
+            if args.max_states is not None:
+                raise Invalid("--max-states 需与 --shortest 一起使用")
+            verify(net.data, witness, args.kind, target)
+            print(f"重放通过（路径与终态）  ·  {len(witness['steps'])} 步")
+        print_trace(net.places, witness["steps"], witness["markings"])
 
 
 def main():
     args = parser().parse_args()
     try:
-        run(args)
+        return run(args) or 0
     except (ValueError, OSError, RecursionError) as exc:
         print(f"输入或输出错误：{exc}", file=sys.stderr)
         return 2
-    return 0

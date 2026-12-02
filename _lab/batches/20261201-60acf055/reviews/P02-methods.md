@@ -51,3 +51,39 @@ for ts in combinations(range(1,12),3):
             if best(d)[0]>fixed:
                 print('off-grid PMF',pmf,'D,c',d,c,'fixed',fixed,'best varying',best(d)); sys.exit()
 ```
+
+## V3 最终方法复验
+
+评审 `/root/methods`，冻结 SHA `6ca00731ab957e5ca378eddf99b4207e6e24031c`。**通过；P02-M01 已实测纳入补充研究。** 在冻结目录运行 `python3 -B -m unittest -v`，11 项通过，包括 4,801 位分母。以该目录作为上节 oracle.py 的参数，原 660 格及固定并列集再次全部复现。实跑 `python3 -B oracle.py case examples/mixed.csv --deadline 5 --cost 0` 得固定 13/16、可变 55/64；返回 [1,1,3]，与初评的 [3,1,1] 在独立重抽下有相同失败乘积。实跑 `python3 -B oracle.py case examples/mixed_cost.csv --deadline 6 --cost 1` 得 3/4、7/9，实际付费两次。
+
+补充算法以支撑点缩短 Bellman 搜索。审查独立利用截断排列的乘积对称性，枚举非降整数分段并逐一扣除段间费用，覆盖填满期限的全部多重集。任一有末尾空时的安排可延长最后一段，成功率只会保持或增加。用下列脚本检查 1,100 格的全局最优值和程序返回方案的墙钟可行性及实际成功率。原三个分布均无严格改进，mixed 和 mixed_cost 各恰有一格改善。结论限于已知 IID 分布和硬期限。运行命令为 `python3 -B /tmp/review-60-methods-p02/final.py /workspace/review60/V3-P02`。
+
+```python
+from collections import Counter
+from fractions import Fraction as F
+from functools import cache
+from pathlib import Path
+from math import prod
+import csv, sys
+
+root=Path(sys.argv[1]); examples=root/'examples'
+def read(path):
+    with path.open() as f:return list(csv.DictReader(f))
+@cache
+def parts(n,minimum,cost):
+    if n<minimum:return ()
+    return ((n,),)+tuple((k,)+tail for k in range(minimum,n) for tail in parts(n-k-cost,k,cost))
+tables=read(root/'evidence/variable-cutoffs.csv')
+probs={src.stem:[(int(r['time']),F(r['probability'])) for r in read(src)] for src in examples.glob('*.csv')}
+gain=Counter()
+for r in tables:
+    name=r['distribution']; d=int(r['deadline']); c=int(r['cost'])
+    survival=[sum((p for t,p in probs[name] if t>w),F(0)) for w in range(d+1)]
+    options=parts(d,1,c)
+    best=1-min(prod(survival[k] for k in op) for op in options)
+    caps=tuple(map(int,r['one_optimal_schedule'].split('|')))
+    assert sum(caps)+(len(caps)-1)*c<=d
+    assert best==F(r['varying_best'])==1-prod(survival[k] for k in caps)
+    gain[name]+=best>F(r['fixed_best'])
+print('partition-oracle rows', len(tables),'strict gains',sorted(gain.items()))
+```

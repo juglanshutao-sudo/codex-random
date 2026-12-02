@@ -1,0 +1,8 @@
+#2 text:p | P1 | 东堤刻度线 在退潮后露出。
+Chain: default/(paragraph)@styles.xml → named/Body@styles.xml → named/Field@styles.xml → automatic/P1@content.xml
+style:paragraph-properties/fo:line-height  120% [default/(paragraph)@styles.xml]
+style:paragraph-properties/fo:margin-bottom  0.15cm [automatic/P1@content.xml]
+style:paragraph-properties/fo:margin-left  0cm [default/(paragraph)@styles.xml] → 0.3cm [named/Body@styles.xml] → 0.8cm [named/Field@styles.xml] → 0.8cm [automatic/P1@content.xml]
+style:paragraph-properties/fo:margin-top  0.2cm [named/Field@styles.xml]
+style:text-properties/fo:color  #222222 [default/(paragraph)@styles.xml] → #343434 [named/Body@styles.xml]
+style:text-properties/fo:font-size  10pt [default/(paragraph)@styles.xml] → 11pt [named/Body@styles.xml]

@@ -1,0 +1,199 @@
+{
+  "calibration": {
+    "marks": [
+      {
+        "axis": "x",
+        "config": "rm8820-demo",
+        "index": "0",
+        "pitch": "402",
+        "px": "13.2",
+        "unit": "nm"
+      },
+      {
+        "axis": "x",
+        "config": "rm8820-demo",
+        "index": "1",
+        "pitch": "402",
+        "px": "33.1",
+        "unit": "nm"
+      },
+      {
+        "axis": "x",
+        "config": "rm8820-demo",
+        "index": "2",
+        "pitch": "402",
+        "px": "53.0",
+        "unit": "nm"
+      },
+      {
+        "axis": "x",
+        "config": "rm8820-demo",
+        "index": "3",
+        "pitch": "402",
+        "px": "73.2",
+        "unit": "nm"
+      },
+      {
+        "axis": "x",
+        "config": "rm8820-demo",
+        "index": "4",
+        "pitch": "402",
+        "px": "92.9",
+        "unit": "nm"
+      },
+      {
+        "axis": "y",
+        "config": "rm8820-demo",
+        "index": "0",
+        "pitch": "402",
+        "px": "20.8",
+        "unit": "nm"
+      },
+      {
+        "axis": "y",
+        "config": "rm8820-demo",
+        "index": "1",
+        "pitch": "402",
+        "px": "50.9",
+        "unit": "nm"
+      },
+      {
+        "axis": "y",
+        "config": "rm8820-demo",
+        "index": "2",
+        "pitch": "402",
+        "px": "81.0",
+        "unit": "nm"
+      },
+      {
+        "axis": "y",
+        "config": "rm8820-demo",
+        "index": "3",
+        "pitch": "402",
+        "px": "110.9",
+        "unit": "nm"
+      },
+      {
+        "axis": "y",
+        "config": "rm8820-demo",
+        "index": "4",
+        "pitch": "402",
+        "px": "141.1",
+        "unit": "nm"
+      }
+    ],
+    "profiles": {
+      "rm8820-demo": {
+        "x": {
+          "dof": 3,
+          "intercept_px": 13.179999999999993,
+          "residuals_px": [
+            {
+              "index": 0,
+              "observed_minus_fitted": 0.020000000000003126
+            },
+            {
+              "index": 1,
+              "observed_minus_fitted": -0.029999999999997584
+            },
+            {
+              "index": 2,
+              "observed_minus_fitted": -0.0800000000000054
+            },
+            {
+              "index": 3,
+              "observed_minus_fitted": 0.1700000000000017
+            },
+            {
+              "index": 4,
+              "observed_minus_fitted": -0.0800000000000054
+            }
+          ],
+          "slope_px_per_um": 49.626865671641795,
+          "slope_se_px_per_um": 0.09417758450746973,
+          "u_um_per_px": 3.823964514480471e-05,
+          "um_per_px": 0.020150375939849623
+        },
+        "y": {
+          "dof": 3,
+          "intercept_px": 20.819999999999993,
+          "residuals_px": [
+            {
+              "index": 0,
+              "observed_minus_fitted": -0.01999999999999602
+            },
+            {
+              "index": 1,
+              "observed_minus_fitted": 0.019999999999999574
+            },
+            {
+              "index": 2,
+              "observed_minus_fitted": 0.060000000000002274
+            },
+            {
+              "index": 3,
+              "observed_minus_fitted": -0.09999999999998366
+            },
+            {
+              "index": 4,
+              "observed_minus_fitted": 0.03999999999999204
+            }
+          ],
+          "slope_px_per_um": 74.77611940298507,
+          "slope_se_px_per_um": 0.0574477879790604,
+          "u_um_per_px": 1.0274186964912575e-05,
+          "um_per_px": 0.013373253493013972
+        }
+      }
+    },
+    "reference_rows": [
+      {
+        "config": "rm8820-demo",
+        "expanded_u": "0.020",
+        "k": "2",
+        "pitch": "0.402",
+        "reference": "NIST SP 250-96 Appendix A RM8820 Feature C",
+        "unit": "um"
+      }
+    ],
+    "schema": "stage-ruler/calibration/2",
+    "shared_pitch": {
+      "rm8820-demo": {
+        "reference": "NIST SP 250-96 Appendix A RM8820 Feature C",
+        "relative_standard_u": 0.02487562189054726
+      }
+    }
+  },
+  "calibration_sha256": "14622bf6da966d242fad4eb6ecf4ee5ebf1633d4f05787fa6418e7453f4f8ed5",
+  "results": [
+    {
+      "config": "rm8820-demo",
+      "dx_um": 1.2090225563909773,
+      "dy_um": 1.6047904191616766,
+      "image": "controlled-grid",
+      "length_um": 2.009250564587524,
+      "pitch_reference": "NIST SP 250-96 Appendix A RM8820 Feature C",
+      "segment": "diagonal",
+      "u_fit_and_pitch_um": 0.05001011687026254,
+      "u_fit_um": 0.0016957915624612355,
+      "u_shared_pitch_um": 0.04998135732804786,
+      "u_status": "fit-only",
+      "x1": "110",
+      "x2": "170",
+      "y1": "214",
+      "y2": "334"
+    }
+  ],
+  "schema": "stage-ruler/measurements/2",
+  "segments": [
+    {
+      "config": "rm8820-demo",
+      "image": "controlled-grid",
+      "segment": "diagonal",
+      "x1": "110",
+      "x2": "170",
+      "y1": "214",
+      "y2": "334"
+    }
+  ]
+}

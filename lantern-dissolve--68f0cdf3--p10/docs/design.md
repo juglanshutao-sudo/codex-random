@@ -6,7 +6,7 @@
 
 资料于 2026-12-01 核对。以下是实际打开的厂家手册、从业者实验记录和博物馆说明，未亲自操作其馆藏或设备。
 
-- Kodak CAROUSEL 用户手册第 6–10 页描述托盘对位、锁环与定位。服务手册规格表列出所述机型换片时间 1 秒。我们据此采用从 1 开始的装片表，以及每机单独可调的换片预算。预先把首片放入片门是本工具的开场约定。用户手册中的自动换片间隔是另一种计时。可打印片位和可重演指令是本工具对齐的能力；实际步进、光轴校准由设备完成。[操作手册](https://www.kodak.com/global/plugins/acrobat/en/service/slideProj/manual/carousel.pdf) · [维修手册第 40 页](https://www.kodak.com/global/plugins/acrobat/en/digital/av/slideProjectors/carousel_sm.pdf#page=40)
+- Kodak CAROUSEL 用户手册 PDF 第 9–11 页（印刷页 5–7）描述托盘对位、锁环与定位。维修手册 PDF 第 40 页规格表载有 “Slide change time 1 second”，适用于该手册所列机型。我们据此采用从 1 开始的装片表，以及每机单独可调的换片预算。预先把首片放入片门是本工具的开场约定。用户手册中的自动换片间隔是另一种计时。可打印片位和可重演指令是本工具对齐的能力；实际步进、光轴校准由设备完成。[Kodak 操作手册存档，第 9 页起](https://cfargo.com/pdf/kodak/user/5B4904.pdf#page=9) · [Kodak 维修手册存档，第 40 页](https://cfargo.com/pdf/kodak/5440/NonBooks/sm5440_1.pdf#page=40)
 - O’Connor 等在《Slow Dissolve》中使用同一 cue track 比较 AVL 与 Dataton，部分淡变出现约半秒差异。操作者需要保留 cue、机型差异以及可复查的时间。故在离线谱中同时保存出灯、收灯、换片、亮灯前余量。当前只预演目标光强；实际灯丝响应、旧设备的控制音轨需要另行测量。[实验正文](https://resources.culturalheritage.org/emg-review/volume-4-2015-2016/oconnor/)
 - 巴尔的摩艺术博物馆 SlideShow 展览记录了 Baumgarten 以渐变构成景观变化，也记录了 Oppenheim 的双片仓作品。我们借鉴同一银幕上的位置呼应，让一组原创港口版画的水位与信标彼此接续。本文查看了策展说明；无馆藏画面进入演示。[展览说明](https://artbma.org/press-release/slideshow-landmark-exhibition-of-slide-projection-art-debuts-at-the-bma/)
 

@@ -1,0 +1,262 @@
+[
+  {
+    "trial": "analytic/coverage",
+    "rpm": "41",
+    "amplitude": 0,
+    "fixed_land_um": 56.0,
+    "turns": 3.4536036036036037,
+    "paired": 20
+  },
+  {
+    "trial": "analytic/coverage",
+    "rpm": "41",
+    "amplitude": -16384,
+    "fixed_land_um": -2.0,
+    "turns": 3.4536036036036037,
+    "paired": 20
+  },
+  {
+    "trial": "analytic/coverage",
+    "rpm": "100/3",
+    "amplitude": 0,
+    "fixed_land_um": 56.0,
+    "turns": 2.8078078078078077,
+    "paired": 15
+  },
+  {
+    "trial": "analytic/coverage",
+    "rpm": "100/3",
+    "amplitude": -16384,
+    "fixed_land_um": -2.0,
+    "turns": 2.8078078078078077,
+    "paired": 15
+  },
+  {
+    "trial": "isolated impulse",
+    "affected": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "turns": 3.8
+  },
+  {
+    "trial": "insufficient maximum and radial band",
+    "below": 14,
+    "shortfall_um": 72.0,
+    "min_land": -36.0
+  },
+  {
+    "trial": "adaptive can use more band",
+    "adaptive_um": 334.4,
+    "fixed_um": 152.0
+  },
+  {
+    "trial": "separate peak times",
+    "certified_um": -2.0,
+    "signed_sample_min_um": 27.0
+  },
+  {
+    "trial": "PCM decoder",
+    "bits": 8,
+    "decoded": [
+      -128,
+      -1,
+      0,
+      127
+    ]
+  },
+  {
+    "trial": "PCM decoder",
+    "bits": 16,
+    "decoded": [
+      -32768,
+      -1,
+      0,
+      32767
+    ]
+  },
+  {
+    "trial": "PCM decoder",
+    "bits": 24,
+    "decoded": [
+      -8388608,
+      -1,
+      0,
+      8388607
+    ]
+  },
+  {
+    "trial": "PCM decoder",
+    "bits": 32,
+    "decoded": [
+      -2147483648,
+      -1,
+      0,
+      2147483647
+    ]
+  },
+  {
+    "trial": "exported proof / independent signed-sample oracle",
+    "input_sha256": "87ac03162b40220afd146d7ea6c23d628ecfae6d173a4ee84985e62e90affd75",
+    "probes": 23418,
+    "max_endpoint_error_um": 4.121147867408581e-13
+  },
+  {
+    "trial": "partial first turn",
+    "turns": 0.08108108108108109,
+    "rows": 0
+  },
+  {
+    "trial": "rejected input",
+    "fixture": "stereo.wav",
+    "flags": [],
+    "reason": "pinch: input must be mono PCM WAV (convert stereo explicitly)"
+  },
+  {
+    "trial": "rejected input",
+    "fixture": "graphite-pulse.wav",
+    "flags": [
+      "--outer",
+      "1",
+      "--band",
+      "1"
+    ],
+    "reason": "pinch: fixed groove envelope reaches the origin; increase --outer or shorten the audio"
+  },
+  {
+    "trial": "rejected input",
+    "fixture": "graphite-pulse.wav",
+    "flags": [
+      "--pmax",
+      "1"
+    ],
+    "reason": "pinch: require 0 < min pitch \u2264 max pitch, fixed pitch > 0, and 0 < band \u2264 outer radius"
+  },
+  {
+    "trial": "rejected input",
+    "fixture": "graphite-pulse.wav",
+    "flags": [
+      "--scale",
+      "nan"
+    ],
+    "reason": "pinch: lengths must be finite and between 0 and 100,000,000 \u00b5m"
+  },
+  {
+    "trial": "rejected input",
+    "fixture": "missing.wav",
+    "flags": [],
+    "reason": "pinch: [Errno 2] No such file or directory: 'TMP/missing.wav'"
+  },
+  {
+    "trial": "help",
+    "usage": "usage: pinch.py [-h] --out OUT [--inspect-at SECONDS]"
+  },
+  {
+    "case": "obstructed destination and interrupted replacement",
+    "surviving_files": [
+      "proof.svg",
+      "report.json",
+      "sectors.csv",
+      "microscope.svg"
+    ],
+    "removed_new": true,
+    "staging_leaks": 0
+  },
+  {
+    "case": "concurrent reruns",
+    "writers": 3,
+    "coherent_files": 4
+  },
+  {
+    "case": "independent signed extrema",
+    "cue": "0",
+    "neighbor": "auto",
+    "intervals": 20,
+    "minimum_um": {
+      "fixed": 34.5668335,
+      "adaptive": 93.0615845
+    }
+  },
+  {
+    "case": "independent signed extrema",
+    "cue": "2",
+    "neighbor": "previous",
+    "intervals": 20,
+    "minimum_um": {
+      "fixed": 34.5668335,
+      "adaptive": 93.0615845
+    }
+  },
+  {
+    "case": "independent signed extrema",
+    "cue": "1/2",
+    "neighbor": "next",
+    "intervals": 19,
+    "minimum_um": {
+      "fixed": 34.5668335,
+      "adaptive": 93.0615845
+    }
+  },
+  {
+    "case": "independent signed extrema",
+    "cue": "4",
+    "neighbor": "previous",
+    "intervals": 19,
+    "minimum_um": {
+      "fixed": 34.5668335,
+      "adaptive": 90.9916731
+    }
+  },
+  {
+    "case": "rejected unavailable cue or neighbor",
+    "cases": 4
+  },
+  {
+    "case": "Graphite pulse source cue",
+    "selection": {
+      "selection": "source_time",
+      "cue": {
+        "source_time_s": 19.8,
+        "source_turn": 14,
+        "direction": "next",
+        "phase": 0.85
+      },
+      "outer_turn": 14,
+      "inner_turn": 15,
+      "sector": 61,
+      "phase_start": 0.8472222222222222,
+      "phase_end": 0.8611111111111112,
+      "outer_start_s": 19.796296296296298,
+      "outer_end_s": 19.814814814814813,
+      "inner_start_s": 21.12962962962963,
+      "inner_end_s": 21.14814814814815,
+      "simultaneous_frame_intervals": 112,
+      "layouts": {
+        "fixed": {
+          "minimum_signed_land_um": -9.77923583984375,
+          "certified_land_um": -14.91937255859375,
+          "outer_frame": 118777,
+          "inner_frame": 126777,
+          "phase": 0.8472222222222222,
+          "edge": "included_start",
+          "clearance_margin_over_bound_um": 5.14013671875
+        },
+        "adaptive": {
+          "minimum_signed_land_um": 17.14013671875,
+          "certified_land_um": 12.0,
+          "outer_frame": 118777,
+          "inner_frame": 126777,
+          "phase": 0.8472222222222222,
+          "edge": "included_start",
+          "clearance_margin_over_bound_um": 5.14013671875
+        }
+      }
+    }
+  }
+]

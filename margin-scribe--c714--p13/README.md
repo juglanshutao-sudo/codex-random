@@ -36,3 +36,30 @@ Inspect that CSV and use it as regions.csv in your working corpus. Add --label b
 ## Held-out result
 
 Four pages from Alberti and Arnold trained the model on 308 body lines and 48 marginalia. Two pages from a separate volume, Estor, supplied 55 body lines and 19 marginalia. The learned classifier identified all 19 marginalia and 54 body lines. Its macro-F1 of 0.9826 exceeded the 0.4264 majority baseline and tied the simple width rule. Eight of 74 lines fell below the preset 0.80 support threshold, including the single error. The scores are uncalibrated model outputs. These two pages establish a runnable workflow; additional volumes are needed to compare modeling strategies. [Plan](docs/protocol.md) · [Confusion matrices](evidence/holdout/metrics.json) · [Sources and rights](docs/references.md) · [Iteration log](docs/iterations.md)
+
+## Transfer audit
+
+**The learned model failed on Arnold when trained on the other two volumes.** It labeled 151 of 258 body lines as marginalia. Thirty-five errors had support of at least 0.80 and would have bypassed the default priority flag. Training pages from Arnold contributed to the original Estor result. Its original score alone cannot justify automatic acceptance on new volumes.
+
+These additional whole-volume splits were selected after the initial evaluation. We kept features, thresholds and fitting parameters fixed. A simple rule identifying lines narrower than one quarter of the page as marginalia proved much more effective on Arnold.
+
+| Held-out volume | Lines | Learned macro-F1 | Width rule macro-F1 | Errors with support ≥ 0.80 |
+|---|---:|---:|---:|---:|
+| Alberti | 59 | 1.000000 | 1.000000 | 0 |
+| Arnold | 297 | 0.463456 | 0.985554 | 35 |
+| Estor (original split) | 74 | 0.982592 | 0.982592 | 0 |
+
+Reproduce all folds with `python -B evaluate_volumes.py sample my-run/transfer`. The audit retains every unrounded score and source line ID. [Raw predictions](evidence/transfer/predictions.csv) · [Confusion matrices](evidence/transfer/summary.json)
+
+## Start from a page without line boxes
+
+The bands command takes a page image, non-overlapping text zones and an approximate baseline-to-baseline distance in pixels. Draw separate zones around neighboring columns. It estimates horizontal ink density, finds separated row peaks, and keeps ink connected to the middle of each band. Open boxes.png to check the proposals. Edit coordinates in the draft's regions.csv before classification; use the same reviewed boxes with labels to build training data.
+
+```sh
+python -B scribe.py bands sample/pages/estor_rechtsgelehrsamkeit02_1758_0819.jpg my-run/draft --page estor_rechtsgelehrsamkeit02_1758_0819 --zone 50 360 572 487 --zone 573 361 694 487 --pitch 28
+python -B scribe.py classify my-run/draft evidence/model.json my-run/proposed-review --split review
+```
+
+On this selected passage, the two zones yielded eight line proposals. Matching them by zone and reading order to the eight PAGE annotations gave mean box intersection-over-union of 0.7171. All eight proposed boxes received the expected role. The selector can clip punctuation, combine touching lines or split tall letters, and requires the operator to define each zone and estimate pitch. This demonstration passage was used to inspect and refine the proposal method. [Box preview](evidence/proposals/draft/boxes.png) · [Line comparison](evidence/proposals/comparison.json) · [Review sheet](evidence/proposals/review/review.csv)
+
+[独立审查、反例与复验记录](docs/independent-review/README.md)

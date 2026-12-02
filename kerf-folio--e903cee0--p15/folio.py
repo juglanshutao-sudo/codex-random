@@ -73,6 +73,8 @@ def parser():
             sub.add_argument("--source",required=True,help="measurement tool, operator or observation context")
         if action == "select":
             sub.add_argument("observation",type=int)
+            sub.add_argument("--kerf-from", type=int, nargs="+", metavar="ID",
+                             help="take median full kerf from these measured observations in this record")
     return p
 
 
@@ -105,7 +107,7 @@ def main():
                         r["observations"].append(obs)
                         message=f"Logged observation {len(r['observations'])} for slot {args.slot}."
                     else:
-                        r["selection"]=selection(r,args.observation)
+                        r["selection"]=selection(r,args.observation,args.kerf_from)
                         message=dump(r["selection"]).strip()
                 write_atomic(path,dump(validate(r)))
             print(message)

@@ -1,0 +1,14 @@
+P12 3767496048182aa7f4aa88e3e286e2ca3dd2beb7:ink-neighbor--a93e6c--p12
+$ python3 -B train.py --spike
+$ python3 -B train.py
+$ python3 -B verify.py
+127.0.0.1 - - [02/Dec/2026 02:09:04] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 02:09:04] "GET /web/model.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 02:09:04] "GET /web/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 02:09:04] "GET /web/comparison.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 02:09:04] "GET /web/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 02:09:09] "GET /evidence/v3/paired-predictions.csv HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 02:09:09] "GET /evidence/test-predictions.csv HTTP/1.1" 200 -
+Verified 1,800 independent paired predictions, 25 cohorts, 200 interactive policy/transform combinations, JSON and 2 CSV downloads, 3 PNG imports, invalid/blank states and final screenshots.
+Chromium 156.0.8078.79
+P12 passed

@@ -1,0 +1,110 @@
+[
+  {
+    "round": 1,
+    "openingMargin": 7,
+    "decisions": [
+      {
+        "kind": "Opening choice",
+        "played": "Claim B",
+        "margin": -6,
+        "best": 14,
+        "cost": 20,
+        "example": "Defer"
+      }
+    ]
+  },
+  {
+    "round": 2,
+    "openingMargin": -4,
+    "decisions": [
+      {
+        "kind": "Packing",
+        "played": "#1+#3+#4 / #2+#6 / #5",
+        "margin": -13,
+        "best": -4,
+        "cost": 9,
+        "example": "#1+#2+#5+#6 / #3 / #4"
+      },
+      {
+        "kind": "First pick",
+        "played": "Claim A",
+        "margin": -13,
+        "best": -13,
+        "cost": 0,
+        "example": "Claim A"
+      }
+    ]
+  },
+  {
+    "round": 3,
+    "openingMargin": -15,
+    "decisions": [
+      {
+        "kind": "Second pick",
+        "played": "Claim C",
+        "margin": -15,
+        "best": -15,
+        "cost": 0,
+        "example": "Claim C"
+      }
+    ]
+  },
+  {
+    "round": 4,
+    "openingMargin": -3,
+    "decisions": [
+      {
+        "kind": "Packing",
+        "played": "#1+#6 / #2+#3 / #4+#5",
+        "margin": -11,
+        "best": -3,
+        "cost": 8,
+        "example": "#1 / #2+#4+#5+#6 / #3"
+      },
+      {
+        "kind": "First pick",
+        "played": "Claim C",
+        "margin": -11,
+        "best": -11,
+        "cost": 0,
+        "example": "Claim C"
+      }
+    ]
+  },
+  {
+    "round": 5,
+    "openingMargin": -12,
+    "decisions": [
+      {
+        "kind": "Second pick",
+        "played": "Claim C",
+        "margin": -12,
+        "best": -12,
+        "cost": 0,
+        "example": "Claim C"
+      }
+    ]
+  },
+  {
+    "round": 6,
+    "openingMargin": 1,
+    "decisions": [
+      {
+        "kind": "Packing",
+        "played": "#1+#3 / #2+#4+#6 / #5",
+        "margin": -4,
+        "best": 1,
+        "cost": 5,
+        "example": "#1+#2 / #3+#5 / #4+#6"
+      },
+      {
+        "kind": "Second pick",
+        "played": "Claim A",
+        "margin": -4,
+        "best": -4,
+        "cost": 0,
+        "example": "Claim A"
+      }
+    ]
+  }
+]

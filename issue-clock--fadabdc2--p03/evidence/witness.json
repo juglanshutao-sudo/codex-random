@@ -1,0 +1,395 @@
+{
+  "id": "random.8.2",
+  "sha256": "9fafea1c125653322d5e2e0305ffc043d8bfbdb20cf4f73a040993a52d81d289",
+  "nodes": [
+    {
+      "op": "const",
+      "args": [],
+      "value": -747848
+    },
+    {
+      "op": "const",
+      "args": [],
+      "value": -561268314
+    },
+    {
+      "op": "xor",
+      "args": [
+        0,
+        1
+      ]
+    },
+    {
+      "op": "mul",
+      "args": [
+        2,
+        2
+      ]
+    },
+    {
+      "op": "add",
+      "args": [
+        0,
+        1
+      ]
+    },
+    {
+      "op": "add",
+      "args": [
+        3,
+        2
+      ]
+    },
+    {
+      "op": "xor",
+      "args": [
+        2,
+        0
+      ]
+    },
+    {
+      "op": "xor",
+      "args": [
+        5,
+        4
+      ]
+    }
+  ],
+  "case": {
+    "latencies": {
+      "const": 1,
+      "add": 1,
+      "xor": 1,
+      "mul": 4
+    },
+    "budget": 2,
+    "lower_bound": 8,
+    "schedules": {
+      "source": {
+        "makespan": 10,
+        "peak": 4,
+        "excess": 2,
+        "internal_stalls": 2,
+        "trailing_stalls": 0,
+        "outputs": {
+          "6": 3733698982,
+          "7": 2070898428
+        },
+        "events": [
+          {
+            "node": 0,
+            "issue": 0,
+            "finish": 1,
+            "live_after": 1
+          },
+          {
+            "node": 1,
+            "issue": 1,
+            "finish": 2,
+            "live_after": 2
+          },
+          {
+            "node": 2,
+            "issue": 2,
+            "finish": 3,
+            "live_after": 3
+          },
+          {
+            "node": 3,
+            "issue": 3,
+            "finish": 7,
+            "live_after": 4
+          },
+          {
+            "node": 4,
+            "issue": 4,
+            "finish": 5,
+            "live_after": 4
+          },
+          {
+            "node": 5,
+            "issue": 7,
+            "finish": 8,
+            "live_after": 4
+          },
+          {
+            "node": 6,
+            "issue": 8,
+            "finish": 9,
+            "live_after": 2
+          },
+          {
+            "node": 7,
+            "issue": 9,
+            "finish": 10,
+            "live_after": 0
+          }
+        ]
+      },
+      "ready": {
+        "makespan": 9,
+        "peak": 4,
+        "excess": 2,
+        "internal_stalls": 1,
+        "trailing_stalls": 0,
+        "outputs": {
+          "6": 3733698982,
+          "7": 2070898428
+        },
+        "events": [
+          {
+            "node": 0,
+            "issue": 0,
+            "finish": 1,
+            "live_after": 1
+          },
+          {
+            "node": 1,
+            "issue": 1,
+            "finish": 2,
+            "live_after": 2
+          },
+          {
+            "node": 2,
+            "issue": 2,
+            "finish": 3,
+            "live_after": 3
+          },
+          {
+            "node": 3,
+            "issue": 3,
+            "finish": 7,
+            "live_after": 4
+          },
+          {
+            "node": 4,
+            "issue": 4,
+            "finish": 5,
+            "live_after": 4
+          },
+          {
+            "node": 6,
+            "issue": 5,
+            "finish": 6,
+            "live_after": 3
+          },
+          {
+            "node": 5,
+            "issue": 7,
+            "finish": 8,
+            "live_after": 2
+          },
+          {
+            "node": 7,
+            "issue": 8,
+            "finish": 9,
+            "live_after": 0
+          }
+        ]
+      },
+      "critical": {
+        "makespan": 9,
+        "peak": 4,
+        "excess": 2,
+        "internal_stalls": 1,
+        "trailing_stalls": 0,
+        "outputs": {
+          "6": 3733698982,
+          "7": 2070898428
+        },
+        "events": [
+          {
+            "node": 0,
+            "issue": 0,
+            "finish": 1,
+            "live_after": 1
+          },
+          {
+            "node": 1,
+            "issue": 1,
+            "finish": 2,
+            "live_after": 2
+          },
+          {
+            "node": 2,
+            "issue": 2,
+            "finish": 3,
+            "live_after": 3
+          },
+          {
+            "node": 3,
+            "issue": 3,
+            "finish": 7,
+            "live_after": 4
+          },
+          {
+            "node": 4,
+            "issue": 4,
+            "finish": 5,
+            "live_after": 4
+          },
+          {
+            "node": 6,
+            "issue": 5,
+            "finish": 6,
+            "live_after": 3
+          },
+          {
+            "node": 5,
+            "issue": 7,
+            "finish": 8,
+            "live_after": 2
+          },
+          {
+            "node": 7,
+            "issue": 8,
+            "finish": 9,
+            "live_after": 0
+          }
+        ]
+      },
+      "pressure": {
+        "makespan": 11,
+        "peak": 3,
+        "excess": 1,
+        "internal_stalls": 3,
+        "trailing_stalls": 0,
+        "outputs": {
+          "6": 3733698982,
+          "7": 2070898428
+        },
+        "events": [
+          {
+            "node": 0,
+            "issue": 0,
+            "finish": 1,
+            "live_after": 1
+          },
+          {
+            "node": 1,
+            "issue": 1,
+            "finish": 2,
+            "live_after": 2
+          },
+          {
+            "node": 2,
+            "issue": 2,
+            "finish": 3,
+            "live_after": 3
+          },
+          {
+            "node": 4,
+            "issue": 3,
+            "finish": 4,
+            "live_after": 3
+          },
+          {
+            "node": 6,
+            "issue": 4,
+            "finish": 5,
+            "live_after": 2
+          },
+          {
+            "node": 3,
+            "issue": 5,
+            "finish": 9,
+            "live_after": 3
+          },
+          {
+            "node": 5,
+            "issue": 9,
+            "finish": 10,
+            "live_after": 2
+          },
+          {
+            "node": 7,
+            "issue": 10,
+            "finish": 11,
+            "live_after": 0
+          }
+        ]
+      }
+    }
+  },
+  "exact": {
+    "orders": 38,
+    "frontier": [
+      {
+        "makespan": 9,
+        "peak": 4,
+        "trace": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            7,
+            8
+          ]
+        ]
+      },
+      {
+        "makespan": 11,
+        "peak": 3,
+        "trace": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            7,
+            10
+          ]
+        ]
+      }
+    ]
+  }
+}

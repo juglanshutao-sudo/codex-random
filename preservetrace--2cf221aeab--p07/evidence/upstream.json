@@ -1,0 +1,156 @@
+{
+  "direction": "upstream",
+  "origin": "examples/derivative.xml#1",
+  "hops": 4,
+  "distance": {
+    "examples/derivative.xml#1": 0,
+    "examples/derivative.xml#2": 1,
+    "examples/catalog.xml#2": 2,
+    "examples/events.xml#1": 3,
+    "examples/catalog.xml#1": 4
+  },
+  "nodes": {
+    "examples/derivative.xml#1": {
+      "kind": "object",
+      "identifiers": [
+        [
+          "local",
+          "access-jpeg"
+        ]
+      ],
+      "attributes": {}
+    },
+    "examples/derivative.xml#2": {
+      "kind": "event",
+      "identifiers": [
+        [
+          "accession",
+          "J-18"
+        ]
+      ],
+      "attributes": {
+        "eventType": [
+          "migration"
+        ],
+        "eventDateTime": [
+          "2026-03-18T09:00:00Z"
+        ]
+      }
+    },
+    "examples/catalog.xml#2": {
+      "kind": "object",
+      "identifiers": [
+        [
+          "local",
+          "master-tiff"
+        ],
+        [
+          "barcode",
+          "017"
+        ]
+      ],
+      "attributes": {}
+    },
+    "examples/events.xml#1": {
+      "kind": "event",
+      "identifiers": [
+        [
+          "accession",
+          "N-17"
+        ]
+      ],
+      "attributes": {
+        "eventType": [
+          "capture"
+        ],
+        "eventDateTime": [
+          "2026-03-17T08:00:00Z"
+        ],
+        "eventOutcome": [
+          "success"
+        ]
+      }
+    },
+    "examples/catalog.xml#1": {
+      "kind": "object",
+      "identifiers": [
+        [
+          "local",
+          "glass-negative"
+        ]
+      ],
+      "attributes": {}
+    }
+  },
+  "links": [
+    {
+      "declared_by": "examples/events.xml#1",
+      "field": "linkingObjectIdentifier",
+      "occurrence": 1,
+      "target_kind": "object",
+      "identifier": [
+        "local",
+        "glass-negative"
+      ],
+      "roles": [
+        "source"
+      ],
+      "status": "resolved",
+      "candidates": [
+        "examples/catalog.xml#1"
+      ]
+    },
+    {
+      "declared_by": "examples/events.xml#1",
+      "field": "linkingObjectIdentifier",
+      "occurrence": 2,
+      "target_kind": "object",
+      "identifier": [
+        "barcode",
+        "017"
+      ],
+      "roles": [
+        "outcome"
+      ],
+      "status": "resolved",
+      "candidates": [
+        "examples/catalog.xml#2"
+      ]
+    },
+    {
+      "declared_by": "examples/derivative.xml#2",
+      "field": "linkingObjectIdentifier",
+      "occurrence": 1,
+      "target_kind": "object",
+      "identifier": [
+        "local",
+        "master-tiff"
+      ],
+      "roles": [
+        "source"
+      ],
+      "status": "resolved",
+      "candidates": [
+        "examples/catalog.xml#2"
+      ]
+    },
+    {
+      "declared_by": "examples/derivative.xml#2",
+      "field": "linkingObjectIdentifier",
+      "occurrence": 2,
+      "target_kind": "object",
+      "identifier": [
+        "local",
+        "access-jpeg"
+      ],
+      "roles": [
+        "outcome"
+      ],
+      "status": "resolved",
+      "candidates": [
+        "examples/derivative.xml#1"
+      ]
+    }
+  ],
+  "diagnostics": []
+}

@@ -1,0 +1,21 @@
+{
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P07",
+  "slot": "P07",
+  "project_path": "stitch-envelope--bcb7c28963--p07",
+  "category": "C",
+  "core_mechanism": "Tajima 三字节带符号平衡编码累积坐标及逐段绣框几何",
+  "inputs_outputs": "绣花 DST 与绣框尺寸→逐针诊断、线段路径与分色摘要",
+  "owner": "/root/p07",
+  "main_user_action": "检查缝线、跳针与换色并诊断出绣框的位置",
+  "claim_event_id": "7d630272ac94485a8c903972cceabcba",
+  "title": "绣框内的每一针 · Stitch Envelope",
+  "run": "python3 preflight.py examples/Star.DST --hoop 65 65 --out proof",
+  "demo": "evidence/star-offset.json",
+  "status": "审查中",
+  "version": "V1",
+  "code_revision": "73eb2002a5f797a46a9af6fc0f800d40b8563b82",
+  "exploratory": false,
+  "demand_evidence": "https://inkstitch.org/docs/simulate/",
+  "reviewers": []
+}

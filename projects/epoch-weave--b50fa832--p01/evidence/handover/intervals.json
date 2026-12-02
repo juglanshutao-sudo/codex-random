@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "stationxml": "fixtures/handover.xml",
+  "stationxml_sha256": "0834868b3fff37e36cf899d84df07f2f50df3c5f146c91ff2959f67d395cc8c3",
+  "rate_tolerance_ppm": "1",
+  "xpath_ns": {
+    "s": "http://www.fdsn.org/xml/station/1"
+  },
+  "epochs": {
+    "n1.s1.c1": {
+      "nslc": "XX.DEMO..BHZ",
+      "channel_xpath": "/s:FDSNStationXML/s:Network[1]/s:Station[1]/s:Channel[1]",
+      "response_xpath": "/s:FDSNStationXML/s:Network[1]/s:Station[1]/s:Channel[1]/s:Response",
+      "network_bounds": [
+        "2024-01-01T00:00:00.000Z",
+        "2024-01-01T00:00:08.900Z"
+      ],
+      "station_bounds": [
+        "2024-01-01T00:00:00.000Z",
+        "2024-01-01T00:00:03.500Z"
+      ],
+      "channel_bounds": [
+        "2024-01-01T00:00:00.000Z",
+        "2024-01-01T00:00:01.030Z"
+      ],
+      "effective_start_unix_s": "1704067200",
+      "effective_end_unix_s": "170406720103/100",
+      "valid_intersection": true,
+      "sample_rate_text": "10",
+      "rate_hz": "10"
+    },
+    "n1.s1.c2": {
+      "nslc": "XX.DEMO..BHZ",
+      "channel_xpath": "/s:FDSNStationXML/s:Network[1]/s:Station[1]/s:Channel[2]",
+      "response_xpath": "/s:FDSNStationXML/s:Network[1]/s:Station[1]/s:Channel[2]/s:Response",
+      "network_bounds": [
+        "2024-01-01T00:00:00.000Z",
+        "2024-01-01T00:00:08.900Z"
+      ],
+      "station_bounds": [
+        "2024-01-01T00:00:00.000Z",
+        "2024-01-01T00:00:03.500Z"
+      ],
+      "channel_bounds": [
+        "2024-01-01T00:00:01.030Z",
+        "2024-01-01T00:00:02.000Z"
+      ],
+      "effective_start_unix_s": "170406720103/100",
+      "effective_end_unix_s": "1704067202",
+      "valid_intersection": true,
+      "sample_rate_text": "10",
+      "rate_hz": "10"
+    },
+    "n1.s1.c3": {
+      "nslc": "XX.DEMO..BHZ",
+      "channel_xpath": "/s:FDSNStationXML/s:Network[1]/s:Station[1]/s:Channel[3]",
+      "response_xpath": "/s:FDSNStationXML/s:Network[1]/s:Station[1]/s:Channel[3]/s:Response",
+      "network_bounds": [
+        "2024-01-01T00:00:00.000Z",
+        "2024-01-01T00:00:08.900Z"
+      ],
+      "station_bounds": [
+        "2024-01-01T00:00:00.000Z",
+        "2024-01-01T00:00:03.500Z"
+      ],
+      "channel_bounds": [
+        "2024-01-01T00:00:02.000Z",
+        null
+      ],
+      "effective_start_unix_s": "1704067202",
+      "effective_end_unix_s": "3408134407/2",
+      "valid_intersection": true,
+      "sample_rate_text": "10",
+      "rate_hz": "10"
+    },
+    "n1.s1.c4": {
+      "nslc": "XX.DEMO..BHZ",
+      "channel_xpath": "/s:FDSNStationXML/s:Network[1]/s:Station[1]/s:Channel[4]",
+      "response_xpath": "/s:FDSNStationXML/s:Network[1]/s:Station[1]/s:Channel[4]/s:Response",
+      "network_bounds": [
+        "2024-01-01T00:00:00.000Z",
+        "2024-01-01T00:00:08.900Z"
+      ],
+      "station_bounds": [
+        "2024-01-01T00:00:00.000Z",
+        "2024-01-01T00:00:03.500Z"
+      ],
+      "channel_bounds": [
+        "2024-01-01T00:00:03.000Z",
+        "2024-01-01T00:00:03.200Z"
+      ],
+      "effective_start_unix_s": "1704067203",
+      "effective_end_unix_s": "8520336016/5",
+      "valid_intersection": true,
+      "sample_rate_text": "10",
+      "rate_hz": "10"
+    },
+    "n1.s2.c1": {
+      "nslc": "XX.DEMO..BHZ",
+      "channel_xpath": "/s:FDSNStationXML/s:Network[1]/s:Station[2]/s:Channel[1]",
+      "response_xpath": null,
+      "network_bounds": [
+        "2024-01-01T00:00:00.000Z",
+        "2024-01-01T00:00:08.900Z"
+      ],
+      "station_bounds": [
+        "2024-01-01T00:00:04.000Z",
+        null
+      ],
+      "channel_bounds": [
+        "2024-01-01T00:00:00.000Z",
+        "2024-01-01T00:00:04.700Z"
+      ],
+      "effective_start_unix_s": "1704067204",
+      "effective_end_unix_s": "17040672047/10",
+      "valid_intersection": true,
+      "sample_rate_text": "10",
+      "rate_hz": "10"
+    },
+    "n1.s2.c2": {
+      "nslc": "XX.DEMO..BHZ",
+      "channel_xpath": "/s:FDSNStationXML/s:Network[1]/s:Station[2]/s:Channel[2]",
+      "response_xpath": "/s:FDSNStationXML/s:Network[1]/s:Station[2]/s:Channel[2]/s:Response",
+      "network_bounds": [
+        "2024-01-01T00:00:00.000Z",
+        "2024-01-01T00:00:08.900Z"
+      ],
+      "station_bounds": [
+        "2024-01-01T00:00:04.000Z",
+        null
+      ],
+      "channel_bounds": [
+        "2024-01-01T00:00:05.000Z",
+        "2024-01-01T00:00:06.500Z"
+      ],
+      "effective_start_unix_s": "1704067205",
+      "effective_end_unix_s": "3408134413/2",
+      "valid_intersection": true,
+      "sample_rate_text": "20",
+      "rate_hz": "20"
+    },
+    "n1.s2.c3": {
+      "nslc": "XX.DEMO..BHZ",
+      "channel_xpath": "/s:FDSNStationXML/s:Network[1]/s:Station[2]/s:Channel[3]",
+      "response_xpath": "/s:FDSNStationXML/s:Network[1]/s:Station[2]/s:Channel[3]/s:Response",
+      "network_bounds": [
+        "2024-01-01T00:00:00.000Z",
+        "2024-01-01T00:00:08.900Z"
+      ],
+      "station_bounds": [
+        "2024-01-01T00:00:04.000Z",
+        null
+      ],
+      "channel_bounds": [
+        "2024-01-01T00:00:07.100Z",
+        null
+      ],
+      "effective_start_unix_s": "17040672071/10",
+      "effective_end_unix_s": "17040672089/10",
+      "valid_intersection": true,
+      "sample_rate_text": "10",
+      "rate_hz": "10"
+    }
+  }
+, "records": [
+{"record": 0, "waveform": "fixtures/handover.mseed", "byte_offset": 0, "byte_length": 512, "sha256": "e3860165f28a8cd535bc5a318d76d724c10300c83ab1375b67200ce9747ca883", "nslc": "XX.DEMO..BHZ", "record_start_utc": "2024-01-01T00:00:00Z", "rate_hz": "10", "rate_source": "factor_multiplier", "samples": 100, "slices": [{"slice": 0, "start_index": 0, "stop_index": 11, "samples": 11, "first_unix_s": "1704067200", "last_unix_s": "1704067201", "status": "unique", "reason": "one_response", "candidates": ["n1.s1.c1"]}, {"slice": 1, "start_index": 11, "stop_index": 20, "samples": 9, "first_unix_s": "17040672011/10", "last_unix_s": "17040672019/10", "status": "unique", "reason": "one_response", "candidates": ["n1.s1.c2"]}, {"slice": 2, "start_index": 20, "stop_index": 21, "samples": 1, "first_unix_s": "1704067202", "last_unix_s": "1704067202", "status": "boundary_review", "reason": "closed_epochs_share_sample", "candidates": ["n1.s1.c2", "n1.s1.c3"]}, {"slice": 3, "start_index": 21, "stop_index": 30, "samples": 9, "first_unix_s": "17040672021/10", "last_unix_s": "17040672029/10", "status": "unique", "reason": "one_response", "candidates": ["n1.s1.c3"]}, {"slice": 4, "start_index": 30, "stop_index": 33, "samples": 3, "first_unix_s": "1704067203", "last_unix_s": "8520336016/5", "status": "ambiguous", "reason": "multiple_epochs", "candidates": ["n1.s1.c3", "n1.s1.c4"]}, {"slice": 5, "start_index": 33, "stop_index": 36, "samples": 3, "first_unix_s": "17040672033/10", "last_unix_s": "3408134407/2", "status": "unique", "reason": "one_response", "candidates": ["n1.s1.c3"]}, {"slice": 6, "start_index": 36, "stop_index": 40, "samples": 4, "first_unix_s": "8520336018/5", "last_unix_s": "17040672039/10", "status": "missing", "reason": "no_epoch", "candidates": []}, {"slice": 7, "start_index": 40, "stop_index": 48, "samples": 8, "first_unix_s": "1704067204", "last_unix_s": "17040672047/10", "status": "missing", "reason": "no_response", "candidates": ["n1.s2.c1"]}, {"slice": 8, "start_index": 48, "stop_index": 50, "samples": 2, "first_unix_s": "8520336024/5", "last_unix_s": "17040672049/10", "status": "missing", "reason": "no_epoch", "candidates": []}, {"slice": 9, "start_index": 50, "stop_index": 66, "samples": 16, "first_unix_s": "1704067205", "last_unix_s": "3408134413/2", "status": "rate_mismatch", "reason": "declared_rate_disagrees", "candidates": ["n1.s2.c2"]}, {"slice": 10, "start_index": 66, "stop_index": 71, "samples": 5, "first_unix_s": "8520336033/5", "last_unix_s": "1704067207", "status": "missing", "reason": "no_epoch", "candidates": []}, {"slice": 11, "start_index": 71, "stop_index": 90, "samples": 19, "first_unix_s": "17040672071/10", "last_unix_s": "17040672089/10", "status": "unique", "reason": "one_response", "candidates": ["n1.s2.c3"]}, {"slice": 12, "start_index": 90, "stop_index": 100, "samples": 10, "first_unix_s": "1704067209", "last_unix_s": "17040672099/10", "status": "missing", "reason": "no_epoch", "candidates": []}]}
+], "sample_counts": {"ambiguous": 3, "boundary_review": 1, "missing": 29, "rate_mismatch": 16, "unique": 51}}

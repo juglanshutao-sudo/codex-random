@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "slot": "P14",
+  "project_id": "20261201-fadabdc2-P14",
+  "batch_id": "20261201-fadabdc2",
+  "title": "Rational Lantern",
+  "path": "rational-lantern--fadabdc2--p14",
+  "category": "G",
+  "owner": "/root/p14",
+  "audience": "有理近似及算法学习者",
+  "main_user_action": "给出测量区间，找该区间中分母最小的精确分数并核查证明",
+  "core_mechanism": "以Stern–Brocot与连分数批跃搜索开闭端点和有符号区间，输出相邻Farey界作为最优性证据",
+  "inputs_outputs": "精确十进制/分数端点→最简分母见证、跳跃记录、证书复核",
+  "version": "V3",
+  "status": "已完成",
+  "research": false,
+  "demand_driven": false,
+  "code_commit": "7b47d457b37e7fb350561f8986aa5433957c1cd5",
+  "run": "python3 -B lantern.py next '[3.1415925,3.1415935)'",
+  "verify_command": "python3 -B verify.py",
+  "demo": "evidence/pi-trace.txt",
+  "evidence": "evidence/second-pi.json",
+  "stages": "docs/stages.md",
+  "review": "docs/review.md",
+  "reviews": [
+    {
+      "reviewer": "/root/audit_epsilon",
+      "initial_record": "docs/reviews/P14-epsilon.md",
+      "record": "docs/reviews/P14-epsilon-final.md",
+      "source_commit": "7b47d457b37e7fb350561f8986aa5433957c1cd5"
+    }
+  ],
+  "result": "在给定 π 的测量区间，最小分母为 113，第二个不同分母为 15,375，两项均有可验证证书。",
+  "limitation": "十进制测量区间的端点和舍入规则由使用者指定。"
+}

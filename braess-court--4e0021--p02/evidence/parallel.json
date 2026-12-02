@@ -1,0 +1,112 @@
+{
+  "demand": "1",
+  "shortcut": "bypass",
+  "before": {
+    "wardrop": {
+      "total_time": "1",
+      "mean_time": "1",
+      "routes": [
+        {
+          "edges": [
+            "shared"
+          ],
+          "flow": "1",
+          "actual_time": "1",
+          "decision_cost": "1",
+          "gap_to_minimum": "0"
+        }
+      ],
+      "edge_flows": {
+        "shared": "1"
+      },
+      "flow_residual": "0",
+      "complementarity_gap": "0"
+    },
+    "optimal": {
+      "total_time": "1",
+      "mean_time": "1",
+      "routes": [
+        {
+          "edges": [
+            "shared"
+          ],
+          "flow": "1",
+          "actual_time": "1",
+          "decision_cost": "2",
+          "gap_to_minimum": "0"
+        }
+      ],
+      "edge_flows": {
+        "shared": "1"
+      },
+      "flow_residual": "0",
+      "complementarity_gap": "0"
+    },
+    "price_of_anarchy": "1"
+  },
+  "after": {
+    "wardrop": {
+      "total_time": "1",
+      "mean_time": "1",
+      "routes": [
+        {
+          "edges": [
+            "shared"
+          ],
+          "flow": "1",
+          "actual_time": "1",
+          "decision_cost": "1",
+          "gap_to_minimum": "0"
+        },
+        {
+          "edges": [
+            "bypass"
+          ],
+          "flow": "0",
+          "actual_time": "1",
+          "decision_cost": "1",
+          "gap_to_minimum": "0"
+        }
+      ],
+      "edge_flows": {
+        "shared": "1",
+        "bypass": "0"
+      },
+      "flow_residual": "0",
+      "complementarity_gap": "0"
+    },
+    "optimal": {
+      "total_time": "3/4",
+      "mean_time": "3/4",
+      "routes": [
+        {
+          "edges": [
+            "shared"
+          ],
+          "flow": "1/2",
+          "actual_time": "1/2",
+          "decision_cost": "1",
+          "gap_to_minimum": "0"
+        },
+        {
+          "edges": [
+            "bypass"
+          ],
+          "flow": "1/2",
+          "actual_time": "1",
+          "decision_cost": "1",
+          "gap_to_minimum": "0"
+        }
+      ],
+      "edge_flows": {
+        "shared": "1/2",
+        "bypass": "1/2"
+      },
+      "flow_residual": "0",
+      "complementarity_gap": "0"
+    },
+    "price_of_anarchy": "4/3"
+  },
+  "mean_equilibrium_change": "0",
+  "effect": "neutral"
+}

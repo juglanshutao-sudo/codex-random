@@ -25,6 +25,19 @@ For your own bundle, repeat `--font ID=/local/path.ttf`. Quote arguments contain
 - Pass the complete candidate list to `verify`. An optional text or repertoire argument compares against an independent copy of the request. Without it, verification uses the explicit repertoire in the report. Verification opens and hashes the actual supplied files, replays the report, then reopens the selected faces to check positive and negative mappings. Up to 12 candidates it independently enumerates subsets. Larger cases disclose solver replay as their optimality check.
 - `python3 typecase.py solve --help` and `python3 typecase.py verify --help` show all arguments.
 
+## Compare an existing fallback order
+
+Supply every candidate ID once in priority order. The optional comparison reports each face's newly covered scalars, the faces retained after removing zero-gain entries, and the changes in first provider when the selected bundle follows the same priority order.
+
+```sh
+python3 typecase.py solve --text 'abcdef!' --ranked-order A,D,B,C \
+  --font A=fixtures/A.ttf --font B=fixtures/B.ttf --font C=fixtures/C.ttf --font D=fixtures/D.ttf
+```
+
+In this order A supplies a through d, D adds e, B adds nothing and C adds f. Ranked trimming retains A,D,C. The exact selection B,C needs one fewer file. Applying the same order to those two files changes the first provider of a through e. Both bundles miss the exclamation mark. Across all 24 orders of these four candidates, ranked trimming retained three files in 14 orders and two in 10. Five orders preserved every scalar's first provider when restricted to B,C. [Ranked example](examples/ranked.json) · [Every order](evidence/ranked-orders.csv)
+
+On interrupted searches, `count_delta_vs_incumbent` compares the two feasible bundles. The `excess_over_minimum_bounds` interval measures what can be proved about ranked size relative to a true minimum. Pass the same `--ranked-order` to `verify` to check an independently supplied priority list. Signed reports include the order and the full comparison.
+
 ## Signed evidence
 
 Supply an unencrypted Ed25519 PKCS#8 private PEM under your control using `solve --sign-key PATH --signature PATH`. The latter writes a detached 64-byte signature over canonical ASCII JSON, with keys sorted recursively, ASCII escaping, compact separators and no trailing newline. The evidence schema contains scalar labels, integers, strings, booleans, nulls, objects and arrays. Verification rejects duplicate object keys. Distribute the verification key through an independently trusted channel.
@@ -34,6 +47,8 @@ python3 typecase.py verify examples/trap.json --signature examples/trap.ed25519 
   --trusted-key examples/demo-public.pem --font A=fixtures/A.ttf \
   --font B=fixtures/B.ttf --font C=fixtures/C.ttf
 ```
+
+Use `--output` together with `--signature` to publish the report and signature as a pair. The writer stages both, rejects file aliases and restores prior contents after an ordinary replacement error. On POSIX, cooperating writers and signed verifiers use directory locks while replacing or reading the pair. A power failure or abrupt process kill between the two renames can require recovery from a previous copy. When sending the report to stdout, the signature is installed after stdout flushes. [Failure and retry evidence](evidence/publication-retest.txt)
 
 The bundled public key is a demonstration key produced by `example_signature.py`. The corresponding private key existed only in memory. For your own reports, the key you trust determines whose evidence you accept. With no signature arguments the verifier explicitly reports `unchecked`.
 
@@ -46,7 +61,7 @@ The audit supports single, uncompressed TTF/OTF sfnt faces. Collections and WOFF
 ## Evidence and prior work
 
 1. fontTools documents its preferred-cmap order and the absence of a usable Unicode map. Census records the chosen platform, encoding and format, binds bytes with SHA-256 and solves the bundle-selection problem. One conflicting fixture retains A only in its BMP map. Its preferred full-repertoire map correctly omits A. [fontTools cmap](https://fonttools.readthedocs.io/en/latest/ttLib/tables/_c_m_a_p.html) · [Raw probe](evidence/v0.json)
-2. Fontconfig's `FcFontSort` ranks candidates by match quality and can trim later faces contributing no new Unicode coverage. This demonstrates the practical need for deduplicating a fallback list. Given the specific requested alphabet, picking by largest gain uses three fixture fonts, while Census finds two. Ranking by font-match quality answers a different engineering question. [Fontconfig developer reference](https://fontconfig.pages.freedesktop.org/fontconfig/fontconfig-devel/) · [Controlled trials](evidence/trials.csv)
+2. Fontconfig's `FcFontSort` ranks candidates by match quality and can trim later faces contributing no new Unicode coverage. This demonstrates the practical need for deduplicating a fallback list. Census accepts an operator-supplied priority order and applies incremental trimming only to requested scalars. It compares that result with exact minimum count and enumerates first-provider changes. Fontconfig supplies the separate capability to derive order from a match pattern. [Fontconfig developer reference](https://fontconfig.pages.freedesktop.org/fontconfig/fontconfig-devel/) · [Controlled trials](evidence/trials.csv)
 3. CSS Fonts Level 4 specifies cluster matching and variation selectors. The fixture supplies separate mappings for e and a combining acute. NFC changes those two requested scalars to U+00E9, absent from that fixture. This makes the effect of normalization inspectable before a downstream rendering check. [CSS Fonts cluster matching](https://www.w3.org/TR/css-fonts-4/#cluster-matching) · [Verification suite](verify.py)
 
 The system smoke report inspects DejaVu Sans locally. It covers A, precomposed é and combining acute and misses U+1F642 in the recorded bytes. The optional smoke test reruns when the same system font is installed. The seven generated fixture fonts are bundled and require no system font installation. [System report](evidence/installed-smoke.json) · [Iteration record](docs/iterations.md)

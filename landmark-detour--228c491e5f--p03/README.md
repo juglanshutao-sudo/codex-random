@@ -69,3 +69,5 @@ python3 plot_sensitivity.py evidence/sensitivity/queries.csv /tmp/detour-savings
 3. NetworkX Dijkstra 单源距离的可达语义用于设计不可达与零长路径输出。运行仅使用本项目的标准库实现。[single_source_dijkstra](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.weighted.single_source_dijkstra.html)
 
 项目 P03 · 批次 228c491e5f · 负责人 /root/p03。重点难点在于有向缺失距离、固定破平局规则，以及把预处理和查询按同一单位计费。地图对角点地标的偏好是最大外推限制。核心为 `grid.py`，基准在 `study.py`，用户入口为 `detour.py`。阶段记录见 [实验日志](docs/stages.md)。
+
+[本批来源与使用条件](../_lab/batches/20261201-228c491e5f/sources.md) · [独立审查](reviews/README.md)

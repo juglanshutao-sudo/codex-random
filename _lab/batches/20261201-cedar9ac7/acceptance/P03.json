@@ -1,0 +1,19 @@
+{
+  "project": "20261201-cedar9ac7-P03",
+  "archive_commit": "7a6e4327",
+  "independent_run": "fresh directory from git archive; Linux x86_64",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-v"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_bad_witnesses_and_missing_front (test_audit.TestAudit.test_bad_witnesses_and_missing_front) ... ok\ntest_forced_fronts_against_flow (test_audit.TestAudit.test_forced_fronts_against_flow) ... ok\ntest_empty (test_shelf.ResearchTests.test_empty) ... ok\ntest_expiry_day_and_first_eligible_day (test_shelf.ResearchTests.test_expiry_day_and_first_eligible_day) ... ok\ntest_independent_allocation_oracle (test_shelf.ResearchTests.test_independent_allocation_oracle) ... ok\ntest_invalid_types_ordering_and_ids (test_shelf.ResearchTests.test_invalid_types_ordering_and_ids) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.304s\n\nOK\n"
+    }
+  ]
+}

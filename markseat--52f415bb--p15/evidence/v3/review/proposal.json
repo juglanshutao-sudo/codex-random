@@ -1,0 +1,122 @@
+{
+  "source_sha256": "fd139242fa89ccb4d23cc3777209b7b1fffd06848be0aa13f8f79dfc7a17ffda",
+  "model_sha256": "59acd29b0f99809dc9ab5b9643aed5cfd3cffdf209ec8a8cca95969420474a89",
+  "upm": 1000,
+  "lookup": {
+    "lookup": 3,
+    "subtable": 0,
+    "mark": "acutecomb",
+    "mark_anchor": [
+      -272,
+      536
+    ],
+    "class": 1
+  },
+  "training_count": 325,
+  "rows": [
+    {
+      "glyph": "q",
+      "codepoint": "U+0071",
+      "baseline": [
+        292,
+        546
+      ],
+      "suggested": [
+        288,
+        537
+      ],
+      "suggested_em": [
+        0.288,
+        0.537
+      ],
+      "reference": {
+        "glyph": "g",
+        "target": [
+          297,
+          536
+        ]
+      },
+      "warnings": [],
+      "priority": {
+        "band": "near",
+        "disagreement_em": 0.009848857801796104,
+        "method": "geometry",
+        "calibration_groups": 40,
+        "tail_em": 0.04687216658103186,
+        "tolerance_em": 0.05,
+        "review_first": false,
+        "reasons": []
+      }
+    },
+    {
+      "glyph": "F",
+      "codepoint": "U+0046",
+      "baseline": [
+        296,
+        714
+      ],
+      "suggested": [
+        291,
+        711
+      ],
+      "suggested_em": [
+        0.291,
+        0.711
+      ],
+      "reference": {
+        "glyph": "E",
+        "target": [
+          305,
+          714
+        ]
+      },
+      "warnings": [],
+      "priority": {
+        "band": "near",
+        "disagreement_em": 0.005830951894845301,
+        "method": "geometry",
+        "calibration_groups": 40,
+        "tail_em": 0.04687216658103186,
+        "tolerance_em": 0.05,
+        "review_first": false,
+        "reasons": []
+      }
+    },
+    {
+      "glyph": "J",
+      "codepoint": "U+004A",
+      "baseline": [
+        52,
+        714
+      ],
+      "suggested": [
+        75,
+        709
+      ],
+      "suggested_em": [
+        0.075,
+        0.709
+      ],
+      "reference": {
+        "glyph": "uni029D",
+        "target": [
+          129,
+          737
+        ]
+      },
+      "warnings": [],
+      "priority": {
+        "band": "medium",
+        "disagreement_em": 0.023537204591879638,
+        "method": "model",
+        "calibration_groups": 24,
+        "tail_em": 0.1020196059588548,
+        "tolerance_em": 0.05,
+        "review_first": true,
+        "reasons": [
+          "calibration tail exceeds tolerance"
+        ]
+      }
+    }
+  ]
+}

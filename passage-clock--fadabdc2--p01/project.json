@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "slot": "P01",
+  "project_id": "20261201-fadabdc2-P01",
+  "batch_id": "20261201-fadabdc2",
+  "title": "Passage Clock",
+  "path": "passage-clock--fadabdc2--p01",
+  "category": "F",
+  "owner": "/root/p01",
+  "audience": "随机过程研究者",
+  "main_user_action": "调整出生死亡链偏置与边界，观察首达条件和稀有事件误差",
+  "core_mechanism": "精确有理递推与(I−Q)数值解交叉验证，比较有偏、滞留和跨势垒链的蒙特卡洛漏检",
+  "inputs_outputs": "转移概率、持留率及起点→吸收概率、平均首达时间、零命中风险与所需轨迹数",
+  "version": "V4",
+  "status": "已完成",
+  "research": true,
+  "demand_driven": false,
+  "code_commit": "55bda6c29ab9d2149d5df2d308a2362472dc1ff8",
+  "run": "python3 -B conditioned.py --config study.json --out reproduced",
+  "verify_command": "python3 -B verify.py",
+  "demo": "docs/conditioned-results.md",
+  "evidence": "evidence/conditioned-summary.csv",
+  "stages": "docs/stages.md",
+  "review": "docs/review.md",
+  "reviews": [
+    {
+      "reviewer": "/root/audit_alpha",
+      "initial_record": "docs/reviews/P01-alpha.md",
+      "record": "docs/reviews/P01-alpha-final.md",
+      "source_commit": "2dc4893c3c4a97f60a44e6ec15282e71ec27d1d9"
+    },
+    {
+      "reviewer": "/root/audit_beta",
+      "initial_record": "docs/reviews/P01-beta.md",
+      "record": "docs/reviews/P01-beta-final.md",
+      "source_commit": "2dc4893c3c4a97f60a44e6ec15282e71ec27d1d9"
+    },
+    {
+      "reviewer": "/root/audit_gamma",
+      "initial_record": "docs/reviews/P01-gamma.md",
+      "record": "docs/reviews/P01-gamma-v4.md",
+      "source_commit": "55bda6c29ab9d2149d5df2d308a2362472dc1ff8"
+    }
+  ],
+  "result": "稀有成功路径的平均时长为 50.8125 步，解析值约 51 步。",
+  "limitation": "条件采样使用已知的命中概率函数；反向漂移对照限于均匀链。",
+  "research_outcome": "在声明范围内获得支持"
+}

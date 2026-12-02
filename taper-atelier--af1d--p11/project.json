@@ -4,12 +4,29 @@
   "project_id": "20261201-af1d1e5384-P11",
   "title": "Taper Atelier",
   "category": "D",
-  "core_mechanism": "Unroll each conical frustum to annular sectors or rectangular cylinders, place registration ticks and tabs with scale witness",
-  "purpose": "Paper artists develop a stepped shade into printable templates",
+  "core_mechanism": "将半径与高度剖面的每段展开为环形扇区或圆筒矩形，选取共同分片数，并添加接缝、粘贴边和套准标记。",
+  "purpose": "让纸艺制作者把多层圆台形灯罩展开为可按实尺打印的 A4 裁片。",
   "inputs_outputs": "radius-height profile → measurable SVG cutting pattern and assembly schedule",
   "owner_task": "/root/p11",
   "project_path": "taper-atelier--af1d--p11",
-  "status": "开发中",
-  "version": "claim",
-  "research": false
+  "status": "已通过独立复验",
+  "version": "V3",
+  "research": false,
+  "summary": "从圆环尺寸生成纸罩裁片与装配表。交付物包含钟形罩图纸以及可检验打印比例和接缝配合的样片。",
+  "keywords": [
+    "纸艺灯罩",
+    "圆台展开",
+    "圆筒",
+    "A4裁片",
+    "SVG",
+    "打印比例",
+    "装配图"
+  ],
+  "run": "node cli.js examples/lantern.json taper-lantern-new",
+  "demo": "evidence/bell-lantern.pdf",
+  "review": "../_lab/batches/20261201-af1d1e5384/reviews/P11-final.md",
+  "reviewers": [
+    "/root/p15"
+  ],
+  "evidence_commit": "7bfd837a037572d9a84465cd8c9d8bc511e38b72"
 }

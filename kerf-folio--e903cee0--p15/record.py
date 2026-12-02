@@ -3,6 +3,7 @@ import hashlib
 import json
 import math
 from numbers import Real
+from statistics import median
 
 FACTORS = {"mm": 1, "in": 25.4}
 FITS = ("blocked", "tight", "snug", "slip", "loose")
@@ -50,16 +51,44 @@ def check_observation(r, o):
         require(0 <= k < r["stock_mm"], "measured opening implies an invalid full kerf")
 
 
-def selection(r, number):
+def observation(r, number):
     require(isinstance(number, int) and not isinstance(number, bool) and
             1 <= number <= len(r["observations"]), "unknown observation number")
-    o = r["observations"][number - 1]
+    return r["observations"][number - 1]
+
+
+def selection(r, number, kerf_observations=None):
+    o = observation(r, number)
     require(o["fit"] != "blocked", "select an observation that accepted the stock")
-    path = slot_series(r)[o["slot"] - 1]
-    kerf = r["kerf_mm"] if o["opening_mm"] is None else q(o["opening_mm"] - path)
-    origin = "initial kerf estimate" if o["opening_mm"] is None else f"measured opening, observation {number}"
-    return {"observation": number, "kerf_source": origin, "full_kerf_mm": kerf,
-            "finished_clearance_mm": q(path + kerf - r["stock_mm"]), "stock_slot_path_mm": path}
+    slots = slot_series(r)
+    path = slots[o["slot"] - 1]
+    result = {"observation": number}
+    if kerf_observations is None:
+        kerf = r["kerf_mm"] if o["opening_mm"] is None else q(o["opening_mm"] - path)
+        origin = "initial kerf estimate" if o["opening_mm"] is None else f"measured opening, observation {number}"
+    else:
+        require(isinstance(kerf_observations,list) and len(kerf_observations)>0, "supply measurement IDs")
+        samples = []
+        for obs_id in kerf_observations:
+            m = observation(r, obs_id)
+            require(m["opening_mm"] is not None, f"observation {obs_id} has no measured opening")
+            samples.append(q(m["opening_mm"] - slots[m["slot"]-1]))
+        require(len(set(kerf_observations)) == len(samples), "repeat trials need distinct observation IDs")
+        kerf = q(median(samples))
+        origin = "median full kerf from recorded openings"
+        result.update(kerf_observations=kerf_observations, kerf_range_mm=[min(samples),max(samples)])
+    result.update(kerf_source=origin, full_kerf_mm=kerf,
+                  finished_clearance_mm=q(path+kerf-r["stock_mm"]), stock_slot_path_mm=path)
+    return result
+
+
+def checked_beam(r):
+    chosen = r["selection"]
+    if chosen is None:
+        return r["kerf_mm"]
+    if "kerf_range_mm" in chosen:
+        return chosen["kerf_range_mm"][1]
+    return chosen["full_kerf_mm"]
 
 
 def validate(r):
@@ -79,7 +108,7 @@ def validate(r):
     for observation in r["observations"]:
         check_observation(r, observation)
     if r["selection"] is not None:
-        require(r["selection"] == selection(r, r["selection"]["observation"]), "inconsistent saved compensation")
+        require(r["selection"] == selection(r, r["selection"]["observation"], r["selection"].get("kerf_observations")), "inconsistent saved compensation")
     return r
 
 

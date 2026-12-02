@@ -1,0 +1,29 @@
+digraph cabinet {
+  rankdir=TB;
+  left [shape=plaintext];
+  left -> n12;
+  right [shape=plaintext];
+  right -> n14;
+  difference [shape=plaintext];
+  difference -> n15;
+  n7 [label="cin"];
+  n7 -> n0 [label="0",style=dashed];
+  n7 -> n1 [label="1",style=solid];
+  n8 [label="b"];
+  n8 -> n0 [label="0",style=dashed];
+  n8 -> n7 [label="1",style=solid];
+  n11 [label="b"];
+  n11 -> n7 [label="0",style=dashed];
+  n11 -> n1 [label="1",style=solid];
+  n12 [label="a"];
+  n12 -> n8 [label="0",style=dashed];
+  n12 -> n11 [label="1",style=solid];
+  n14 [label="a"];
+  n14 -> n0 [label="0",style=dashed];
+  n14 -> n11 [label="1",style=solid];
+  n15 [label="a"];
+  n15 -> n8 [label="0",style=dashed];
+  n15 -> n0 [label="1",style=solid];
+  n0 [label="0",shape=box];
+  n1 [label="1",shape=box];
+}

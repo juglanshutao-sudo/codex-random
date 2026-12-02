@@ -1,0 +1,63 @@
+{
+  "project_id": "20261201-d389ba24-P02",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "path": "flux-depth--d389ba24--p02",
+  "title": "埋深热流反演",
+  "category": "F",
+  "purpose": "研究带噪内部温度能保留多少边界热流脉冲信息",
+  "main_user_action": "比较表面热流在不同埋深的可辨识性",
+  "core_mechanism": "用有限体积法生成内部温度，在相同噪声下用解析响应核比较最小二乘、截断奇异值和 Tikhonov 热流反演。",
+  "inputs_outputs": "埋深、温升及噪声→热流、误差",
+  "technology": "Python、NumPy、SciPy、Matplotlib",
+  "keywords": [
+    "inverse heat conduction",
+    "TSVD",
+    "Tikhonov",
+    "finite volume"
+  ],
+  "run": "python experiment.py --out run",
+  "demo": "evidence/recovery.png",
+  "review": "reviews/final.md",
+  "review_sources": [
+    "reviews/A.md",
+    "reviews/B.md",
+    "reviews/C.md"
+  ],
+  "version": "V3",
+  "source_commit": "61afe625692af72ea6b0cd543125c3253c0c5e91",
+  "status": "完成",
+  "research": true,
+  "demand": false,
+  "quota": {
+    "research": true,
+    "demand": false,
+    "basis": "Tikhonov 在 18 组中有 17 组的中位误差低于最小二乘。埋深 4 mm、噪声 0.05 K 时，窄脉冲相对误差仍达 0.961。",
+    "evidence": [
+      "PROTOCOL.md",
+      "evidence/trials.csv",
+      "evidence/resolution-summary.csv"
+    ]
+  },
+  "evidence": [
+    "evidence/findings.json",
+    "evidence/recovery.png",
+    "evidence/trials.csv",
+    "evidence/tests.txt",
+    "evidence/depth-trials.csv",
+    "evidence/resolution.png",
+    "evidence/depth-summary.csv",
+    "evidence/observations.csv",
+    "evidence/resolution-cells.csv",
+    "evidence/resolution-summary.csv",
+    "evidence/summary.csv",
+    "evidence/traces.csv",
+    "PROTOCOL.md"
+  ],
+  "limitations": "温度来自一维仿真，材料、探头几何和噪声模型均已给定。",
+  "name": "Flux Depth",
+  "mechanism": "独立有限体积正向生成与因果解析核反演，配对比较三种谱估计",
+  "format": "Python 可复现实验",
+  "audience": "传热研究者"
+}

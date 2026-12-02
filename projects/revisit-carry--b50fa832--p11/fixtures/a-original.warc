@@ -1,0 +1,30 @@
+WARC/1.1
+WARC-Type: response
+WARC-Record-ID: <urn:uuid:00000000-0000-4000-8000-000000000001>
+WARC-Target-URI: https://example.invalid/rain
+WARC-Date: 2025-02-03T12:00:00Z
+Content-Type: application/http; msgtype=response
+WARC-Payload-Digest: sha1:HMUIGU25NB2INBXNTEIZF4UILEWQCFNH
+Content-Length: 74
+
+HTTP/1.1 200 OK
+Content-Type: text/plain
+
+Rain log, station 17
+14.2 mm
+
+
+WARC/1.1
+WARC-Type: response
+WARC-Record-ID: <urn:uuid:00000000-0000-4000-8000-000000000004>
+WARC-Target-URI: https://example.invalid/rain
+WARC-Date: 2025-02-03T12:00:00Z
+Content-Type: application/http; msgtype=response
+WARC-Payload-Digest: sha1:MZXRMJVNKHEZYEFONGWOV4VU3UAJCTAZ
+Content-Length: 54
+
+HTTP/1.1 200 OK
+Content-Type: text/plain
+
+unrelated
+

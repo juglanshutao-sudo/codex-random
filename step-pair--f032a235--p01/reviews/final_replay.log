@@ -1,0 +1,143 @@
++ review=/workspace/scratch/f032-reviews/P01
+++ mktemp -d /tmp/f032-SFINAL-P01.XXXXXX
++ out=/tmp/f032-SFINAL-P01.Lz4Ome
++ export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 XDG_CACHE_HOME=/tmp/f032-SFINAL-P01.Lz4Ome/cache MPLCONFIGDIR=/tmp/f032-SFINAL-P01.Lz4Ome/mpl
++ PYTHONDONTWRITEBYTECODE=1
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ XDG_CACHE_HOME=/tmp/f032-SFINAL-P01.Lz4Ome/cache
++ MPLCONFIGDIR=/tmp/f032-SFINAL-P01.Lz4Ome/mpl
++ mkdir -p /tmp/f032-SFINAL-P01.Lz4Ome/data/v3
++ git -C /workspace/codex-random rev-parse c7a21660
+c7a2166059cb923950ca6099c47e547d1a29a765
++ git -C /workspace/codex-random archive c7a21660 step-pair--f032a235--p01
++ tar -x -C /tmp/f032-SFINAL-P01.Lz4Ome
++ cd /tmp/f032-SFINAL-P01.Lz4Ome/step-pair--f032a235--p01
++ date -u +%FT%TZ
+2026-12-02T02:08:59Z
++ uname -smr
+Linux 6.18.64 x86_64
++ python -VV
+Python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
++ python -c 'import scipy,numpy,matplotlib; print(scipy.__version__,numpy.__version__,matplotlib.__version__)'
+1.17.0 2.3.5 3.10.8
++ python evidence/v0/probe.py
+u=4/5 w=19/10 half_trace=-12599/10000 det=1
+  n=12 frobenius=4845.86011
+  n=24 frobenius=23215639.6
+  n=48 frobenius=5.32844163e+14
+u=27/20 w=27/20 half_trace=-314959/320000 det=1
+  n=12 frobenius=1.50766505
+  n=24 frobenius=1.51991973
+  n=48 frobenius=1.49385256
+u=8/5 w=9/10 half_trace=-1 det=1
+  n=12 frobenius=10.1995196
+  n=24 frobenius=20.2514396
+  n=48 frobenius=40.4287424
++ python -m unittest -v
+test_cli_bad_input (test_step_pair.Regression.test_cli_bad_input) ... ok
+test_cli_export (test_step_pair.Regression.test_cli_export) ... ok
+test_exact_edge_distinguishes_eigenvector_from_general_state (test_step_pair.Regression.test_exact_edge_distinguishes_eigenvector_from_general_state) ... ok
+test_extreme_velocity_scales (test_step_pair.Regression.test_extreme_velocity_scales) ... ok
+test_fraction_inside_band_when_float_trace_rounds_to_minus_one (test_step_pair.Regression.test_fraction_inside_band_when_float_trace_rounds_to_minus_one) ... ok
+test_gain_limits_and_periodic_return (test_step_pair.Regression.test_gain_limits_and_periodic_return) ... ok
+test_long_exponential_record_is_finite (test_step_pair.Regression.test_long_exponential_record_is_finite) ... ok
+test_physical_time_and_energy (test_step_pair.Regression.test_physical_time_and_energy) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.231s
+
+OK
++ python run_study.py --out /tmp/f032-SFINAL-P01.Lz4Ome/data
+{
+  "checks": {
+    "far_classification": true,
+    "far_growth": true,
+    "identity": true,
+    "linear": true,
+    "mean": true,
+    "one_period": true,
+    "swapping": true,
+    "unstable": true
+  },
+  "far_count": 1426,
+  "far_exponential": 242,
+  "far_misses": 0,
+  "finite_windows": {
+    "32": {
+      "correct": 1481,
+      "unresolved": 40,
+      "wrong": 0
+    },
+    "128": {
+      "correct": 1517,
+      "unresolved": 4,
+      "wrong": 0
+    },
+    "512": {
+      "correct": 1521,
+      "unresolved": 0,
+      "wrong": 0
+    }
+  },
+  "grid_size": 1521,
+  "labels": {
+    "bounded": 1235,
+    "exponential": 282,
+    "linear": 4
+  },
+  "linear_norm_ratio": 1.9999676979737713,
+  "max_c_error": 7.216449660063518e-16,
+  "max_det_error": 6.661338147750939e-16,
+  "max_far_exp_slope_error": 5.828670879282072e-16,
+  "sqrt2_numeric_norm": 1.414213562373095,
+  "swap_misses": 0
+}
++ python plot_results.py --data /tmp/f032-SFINAL-P01.Lz4Ome/data
++ python gain_study.py --out /tmp/f032-SFINAL-P01.Lz4Ome/data/v3 --edge-data /tmp/f032-SFINAL-P01.Lz4Ome/data/edge_windows.csv
+{
+  "checks": {
+    "direction": true,
+    "edge": true,
+    "edge_samples": true,
+    "grid": true,
+    "identity": true
+  },
+  "direction_comparisons": 12,
+  "edge_comparisons": 168,
+  "edge_window_counts": {
+    "32": {
+      "correct": 3,
+      "unresolved": 3,
+      "wrong": 8
+    },
+    "128": {
+      "correct": 6,
+      "unresolved": 4,
+      "wrong": 4
+    },
+    "512": {
+      "correct": 9,
+      "unresolved": 1,
+      "wrong": 4
+    }
+  },
+  "grid_comparisons": 7605,
+  "max_direction_error": 1.4850343177386094e-11,
+  "max_edge_error": 2.0254368848782178e-08,
+  "max_grid_error": 1.4404477610696631e-11,
+  "sqrt2_abs_loggain": 2.74891220897151e-13
+}
++ diff -qr /tmp/f032-SFINAL-P01.Lz4Ome/data results
++ python /workspace/scratch/f032-reviews/P01/science_m_probe.py
+250 exact two-step matrices/7-cycle response: {'bounded': 189, 'exponential': 61} max_log_norm_error 6.661338147750939e-15
+underflow sample return code 0
+all initial (x,p,scale,logE): [('0.0', '1.0', '-898.0081862676777', '-1382.244202976987')]
+physical initial log E -1382.2442029769873
++ python /workspace/scratch/f032-reviews/P01/science_r_oracle.py /tmp/f032-SFINAL-P01.Lz4Ome/data
+exact checked 1523 grid classes {'bounded': 1235, 'exponential': 282, 'linear': 4} max growth error 2.9073965457371287e-15
+Jordan witness input ((Fraction(20, 1),), (Fraction(-9, 1),)) output (Fraction(-20, 1), Fraction(9, 1))
+near-edge offset -1/1000000000 theory bounded 512-window linear
+near-edge offset 1/1000000000 theory exponential 512-window linear
++ echo OUTPUTS_MATCHED
+OUTPUTS_MATCHED

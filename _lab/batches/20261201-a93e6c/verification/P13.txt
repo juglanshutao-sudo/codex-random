@@ -1,0 +1,27 @@
+P13 0ada8a9f5e5b9891192e85f504e6509d2b28e8b6:unit-forge--a93e6c--p13
+$ sh verify.sh
+test_exact_physical_assertions (test_contracts.Contracts.test_exact_physical_assertions) ... ok
+test_exponent_spelling_and_projected_bound (test_contracts.Contracts.test_exponent_spelling_and_projected_bound) ... ok
+test_affine_rejections (test_language.Language.test_affine_rejections) ... ok
+test_cli_failure_is_atomic_and_structured (test_language.Language.test_cli_failure_is_atomic_and_structured) ... ok
+test_cli_file_stdin_match_and_json (test_language.Language.test_cli_file_stdin_match_and_json) ... ok
+test_exact_affine_grid_against_independent_formulas (test_language.Language.test_exact_affine_grid_against_independent_formulas) ... ok
+test_faults_and_spans (test_language.Language.test_faults_and_spans) ... ok
+test_mixed_temperatures (test_language.Language.test_mixed_temperatures) ... ok
+test_precedence (test_language.Language.test_precedence) ... ok
+test_unit_algebra (test_language.Language.test_unit_algebra) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.585s
+
+OK
+dF     reference 40.000000000000  displayed             40  exact relative error 0.0E+1
+dK     reference 22.222222222222  displayed  22.2222222222  exact relative error 0.0E+1
+L/min  reference 7.570823568000  displayed    7.570823568  exact relative error 0.0E+1
+kW     reference 11.737580539129  displayed  11.7375805391  exact relative error 0.0E+1
+kWh    reference 1.956263423188  displayed  1.95626342319  exact relative error 0.0E+1
+corrected = -5 [degC]
+corrected = 23 [degF]
+corrected = 268.15 [K]
+corrected - reading = 5 [dK]
+P13 passed

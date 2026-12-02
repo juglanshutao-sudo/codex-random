@@ -1,0 +1,12 @@
+{
+  "protocol": "grain-direction-1",
+  "seed": 531807,
+  "trials": 128,
+  "bootstrap": 1999,
+  "budgets": [16, 64],
+  "widths_deg": [0, 5, 10, 15, 20, 30, 45, 60, 75, 90],
+  "design_frequencies": [0.37, 0.71, 1.13, 1.61, 2.19, 2.83, 3.47, 4.31],
+  "holdout_frequencies": [0.93, 2.57],
+  "design_harmonics": [[1, 0.5]],
+  "holdout_harmonics": [[1, 0.34], [3, 0.16]]
+}

@@ -1,0 +1,9 @@
+每轮新增（第 0 轮为输入） 7 → 2 → 0
+闭包事实数 9
+?- release(hot, Shade).   [1]
+   Shade = raw
+推导 release(hot, amber)
+   未导出。输入事实中找不到该目标。
+   R1 L9 前提 4 approval(Shade) 无匹配。 检查了全部 1 组前缀状态，例如 approval(amber)。
+   R2 L10 规则头 release(cold, blue) 与目标不匹配。
+   R3 L11 前提 1 override(B, Shade) 无匹配。 检查了全部 1 组前缀状态，例如 override(hot, amber)。

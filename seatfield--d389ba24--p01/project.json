@@ -1,0 +1,57 @@
+{
+  "project_id": "20261201-d389ba24-P01",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "path": "seatfield--d389ba24--p01",
+  "title": "听位之间",
+  "category": "F",
+  "purpose": "比较不同听位训练方法在新位置上的均衡表现",
+  "main_user_action": "比较留出听位的频响误差",
+  "core_mechanism": "在一间房的一个或五个校准听位拟合短 FIR 逆滤波器，按未参与校准的位置比较残差。",
+  "inputs_outputs": "合成房间、位置→滤波器、误差与增益",
+  "technology": "Python、NumPy、PCM WAV",
+  "keywords": [
+    "房间均衡",
+    "FIR",
+    "空间留出"
+  ],
+  "run": "python experiment.py --out replay",
+  "demo": "evidence/distance.png",
+  "review": "reviews/final.md",
+  "review_sources": [
+    "reviews/A.md",
+    "reviews/B.md",
+    "reviews/C.md"
+  ],
+  "version": "V3",
+  "source_commit": "61afe625692af72ea6b0cd543125c3253c0c5e91",
+  "status": "完成",
+  "research": true,
+  "demand": false,
+  "quota": {
+    "research": true,
+    "demand": false,
+    "basis": "中等反射的 24 间合成房中，五点拟合比中心拟合的留出平均残差低 12.56%，中心残差反而高 10.41%。",
+    "evidence": [
+      "PROTOCOL.md",
+      "evidence/rooms.csv",
+      "evidence/control_means.csv"
+    ]
+  },
+  "evidence": [
+    "evidence/control_means.csv",
+    "evidence/control_seats.csv",
+    "evidence/distance.png",
+    "evidence/dry.wav",
+    "evidence/example.json",
+    "evidence/multi.wav",
+    "evidence/rooms.csv",
+    "evidence/seats.csv",
+    "evidence/single.wav",
+    "evidence/summary.json",
+    "PROTOCOL.md"
+  ],
+  "limitations": "二阶镜像源只模拟早期反射，听感和真实房间需另测。",
+  "audience": "声学研究者"
+}

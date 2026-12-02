@@ -1,0 +1,13 @@
+# Registered experiment | 2026-12-01
+
+**Question.** For a prismatic cantilever, how much of the measured compliance loss comes from integrating a linear element's spurious variation in shear strain?
+
+Hold rectangular section width, beam length L, Young's modulus E, Poisson ratio ν and shear correction κ fixed at the values in inputs/sweep.json. Vary L/t and element count N over the full Cartesian product in that file. Use a small-displacement, linear elastic beam; the unit tip force is a normalization because compliance is independent of force amplitude. Cross-sections remain planar and rotate independently of the centerline slope. Write S=κGA, B=EI, ℓ=L/N. The 1-D model is the object of verification; it does not validate a physical specimen or a 3-D constitutive model.
+
+**Baselines.** Recover continuum C=L³/(3B)+L/S by integrating tip-load curvature and shear. A second baseline is the Euler–Bernoulli compliance Cb=L³/(3B), approached for slender beams. Measure assembled tip displacement divided by force, recovered support reactions, bending and shear energies.
+
+**Prediction registered before sweep.** For β=Sℓ²/(12B), full shear quadrature gives Cfull/C=1/(1+β). Midpoint shear quadrature gives Cmid/C=1−Cb/(4N²C). Absolute discrepancy >1e−7 for either predicted ratio on any row rejects the relevant prediction. For like ℓ/t pairs, full quadrature should give the same normalized compliance to 1e−7. A one-element slender midpoint beam should still miss approximately 25% of its tip displacement. This is a counterexample to exactness after removing locking. Clamp the first displacement and rotation, load only the last displacement. Integrate bending exactly in both methods. Compare residuals and twice the integrated element energy to applied work as independent diagnostics.
+
+**Uncertainties.** Overstiff full-integration results could also be caused by a sign or clamp error. Rigid translation/rotation, constant shear, and unit work checks must pass. Increasing the aspect ratio and refining simultaneously makes the discrete solve ill-conditioned. Report the residual and reactions, keep the declared parameter range fixed, and reject a law if its preregistered numerical tolerance fails. No sample randomness or statistical confidence interval applies.
+
+**Resources and acceptance.** One CPU, Python, NumPy and Matplotlib. A reader should be able to reproduce a 72-row CSV and figure, run boundary tests, inspect discrepancies and repeat a single case. Two hard parts are preserving compatible strain/rotation signs and separating numerical conditioning from physical shear stiffness. Scope ends at a straight, uniform mesh and static transverse tip loading.

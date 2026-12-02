@@ -1,0 +1,36 @@
+test_ambiguous_interleave_and_partial_frame (test_report.Reports.test_ambiguous_interleave_and_partial_frame) ... ok
+test_conflicting_bext_and_ixml_clock_retains_both (test_report.Reports.test_conflicting_bext_and_ixml_clock_retains_both) ... ok
+test_extensible_subtype_and_extension_length_checked (test_report.Reports.test_extensible_subtype_and_extension_length_checked) ... ok
+test_independent_ffmpeg_six_channel_export (test_report.Reports.test_independent_ffmpeg_six_channel_export) ... FAIL
+test_interrupted_scan_does_not_claim_absence (test_report.Reports.test_interrupted_scan_does_not_claim_absence) ... FAIL
+test_malformed_xml_preserves_format (test_report.Reports.test_malformed_xml_preserves_format) ... ok
+test_no_files_has_actionable_failure (test_report.Reports.test_no_files_has_actionable_failure) ... ok
+test_publish_preserves_existing_report (test_report.Reports.test_publish_preserves_existing_report) ... ok
+test_two_recorders_wild_and_truncation (test_report.Reports.test_two_recorders_wild_and_truncation) ... ok
+test_skip_padded_unknown_and_find_metadata_after_audio (test_riff.Walk.test_skip_padded_unknown_and_find_metadata_after_audio) ... ok
+
+======================================================================
+FAIL: test_independent_ffmpeg_six_channel_export (test_report.Reports.test_independent_ffmpeg_six_channel_export)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/take-roll--7f42--p05/tests/test_report.py", line 87, in test_independent_ffmpeg_six_channel_export
+    self.scan(0)
+  File "/workspace/lab/take-roll--7f42--p05/tests/test_report.py", line 23, in scan
+    self.assertEqual(p.returncode, status, (p.stdout, p.stderr))
+AssertionError: 1 != 0 : ('/tmp/tmppnvn4cv7/report | 1 files | 0 ok, 0 need review, 1 errors\n', '')
+
+======================================================================
+FAIL: test_interrupted_scan_does_not_claim_absence (test_report.Reports.test_interrupted_scan_does_not_claim_absence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/take-roll--7f42--p05/tests/test_report.py", line 106, in test_interrupted_scan_does_not_claim_absence
+    self.assertEqual(self.rows('clips')[0]['ixml_state'],'unverified')
+AssertionError: 'absent' != 'unverified'
+- absent
++ unverified
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.366s
+
+FAILED (failures=2)

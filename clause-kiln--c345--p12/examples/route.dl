@@ -1,0 +1,14 @@
+# Paper samples move along the arrows. press → glaze → press is a cycle.
+edge(dock, press).
+edge(press, glaze).
+edge(glaze, press).
+edge(glaze, kiln).
+edge(dock, mixer).
+edge(mixer, glaze).
+stop("样品 A", dock).
+route(X, Y) :- edge(X, Y).
+route(X, Z) :- route(X, Y), edge(Y, Z).
+arrives(S, Place) :- stop(S, Start), route(Start, Place).
+?- arrives("样品 A", Place).
+?- route(X, X).
+?- route(kiln, dock).

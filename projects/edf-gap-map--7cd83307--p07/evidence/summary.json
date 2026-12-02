@@ -1,0 +1,23 @@
+{
+  "format": "EDF+D",
+  "header_local_clock": "2000-01-01T23:59:58",
+  "records": 3,
+  "record_duration_s": "1",
+  "recorded_s": "3",
+  "gap_s": "3",
+  "named_annotations": 1,
+  "signals": [
+    {
+      "id": 0,
+      "label": "Test A",
+      "samples_per_record": 4,
+      "rate_hz": "4"
+    },
+    {
+      "id": 2,
+      "label": "Test B",
+      "samples_per_record": 3,
+      "rate_hz": "3"
+    }
+  ]
+}

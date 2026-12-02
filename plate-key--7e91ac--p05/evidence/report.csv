@@ -1,0 +1,9 @@
+roll,frame,status,issues,selected,contact_records_json,scan_records_json,unassigned_path
+N07,8,matched,,day1/N07__008.tif,"[{""line"":2,""fields"":{""roll"":""N07"",""frame"":""08"",""location"":""页1/条2/格1"",""subject"":""候车室""}}]","[{""path"":""day1/N07__008.tif"",""version"":1,""bytes"":3194}]",
+N07,8A,rescanned,,day2/N07__08a__v2.TIF,"[{""line"":3,""fields"":{""roll"":""N07"",""frame"":""8A"",""location"":""页1/条2/格2"",""subject"":""钟面""}}]","[{""path"":""day1/N07__8A.tif"",""version"":1,""bytes"":3194},{""path"":""day2/N07__08a__v2.TIF"",""version"":2,""bytes"":3194}]",
+N07,9,review,missing_scan,,"[{""line"":4,""fields"":{""roll"":""N07"",""frame"":""9"",""location"":""页1/条2/格3"",""subject"":""转角""}}]",[],
+N07,10,review,duplicate_contact,,"[{""line"":5,""fields"":{""roll"":""N07"",""frame"":""10"",""location"":""页1/条2/格4"",""subject"":""站台""}},{""line"":6,""fields"":{""roll"":""N07"",""frame"":""010"",""location"":""页1/条3/格1"",""subject"":""号码待核""}}]","[{""path"":""day1/N07__10.tif"",""version"":1,""bytes"":3194}]",
+N08,8,review,duplicate_version,,"[{""line"":7,""fields"":{""roll"":""N08"",""frame"":""8"",""location"":""页2/条1/格1"",""subject"":""挂钟""}}]","[{""path"":""day1/N08__08.tif"",""version"":1,""bytes"":3194},{""path"":""day2/N08__8__v1.tif"",""version"":1,""bytes"":3194}]",
+N08,11,review,empty_scan,,"[{""line"":8,""fields"":{""roll"":""N08"",""frame"":""11"",""location"":""页2/条1/格2"",""subject"":""空底""}}]","[{""path"":""day2/N08__11.tif"",""version"":1,""bytes"":0}]",
+N08,12,review,orphan_scan,,[],"[{""path"":""day2/N08__12.tif"",""version"":1,""bytes"":3194}]",
+,,review,unparsed_name,,[],[],day2/scan-0042.tif

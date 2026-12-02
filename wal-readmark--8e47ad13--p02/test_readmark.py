@@ -93,6 +93,16 @@ class ReadMarkTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn(b"positive", result.stderr)
 
+    def test_invalid_checkpoint_cannot_support_prediction(self):
+        saved = json.loads((ROOT / "evidence/default.json").read_text())
+        trial = next(t for t in saved["trials"] if t["branch"] == "no-reader")
+        trial["stages"][0].update(log=-1, backfilled=-1)
+        with self.assertRaisesRegex(ValueError, "invalid checkpoint"):
+            lab.report(saved)
+        trial["stages"].pop(0)
+        with self.assertRaisesRegex(ValueError, "checkpoint evidence"):
+            lab.report(saved)
+
     def test_nearest_rank(self):
         self.assertEqual(lab.nearest([90, 20, 40, 10], .5), 20)
         self.assertEqual(lab.nearest([90, 20, 40, 10], .99), 90)

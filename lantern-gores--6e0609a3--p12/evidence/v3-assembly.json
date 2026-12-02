@@ -1,0 +1,68 @@
+{
+  "A4 correct": {
+    "passed": true,
+    "pdf_tiles": 2,
+    "pixels_per_mm": 4,
+    "master_samples": 3379,
+    "retained": 3379,
+    "absent": 0,
+    "first_gap_master_mm": null,
+    "gap_samples_by_covering_sheet": {}
+  },
+  "Letter correct": {
+    "passed": true,
+    "pdf_tiles": 6,
+    "pixels_per_mm": 4,
+    "master_samples": 4153,
+    "retained": 4153,
+    "absent": 0,
+    "first_gap_master_mm": null,
+    "gap_samples_by_covering_sheet": {}
+  },
+  "Letter R2C2 east 3 mm": {
+    "passed": false,
+    "pdf_tiles": 6,
+    "pixels_per_mm": 4,
+    "master_samples": 4153,
+    "retained": 3332,
+    "absent": 821,
+    "first_gap_master_mm": [
+      265.559,
+      171.912
+    ],
+    "gap_samples_by_covering_sheet": {
+      "R2C2": 821
+    }
+  },
+  "Letter interior sheets leave left edge": {
+    "passed": false,
+    "pdf_tiles": 6,
+    "pixels_per_mm": 4,
+    "master_samples": 4153,
+    "retained": 4106,
+    "absent": 47,
+    "first_gap_master_mm": [
+      139.136,
+      562.092
+    ],
+    "gap_samples_by_covering_sheet": {
+      "R3C2": 47
+    }
+  },
+  "Letter interior sheets leave top edge": {
+    "passed": false,
+    "pdf_tiles": 6,
+    "pixels_per_mm": 4,
+    "master_samples": 4153,
+    "retained": 3941,
+    "absent": 212,
+    "first_gap_master_mm": [
+      252.716,
+      145.941
+    ],
+    "gap_samples_by_covering_sheet": {
+      "R2C2": 106,
+      "R3C2": 106
+    }
+  }
+}

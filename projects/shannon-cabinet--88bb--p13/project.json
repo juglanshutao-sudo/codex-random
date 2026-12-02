@@ -1,0 +1,31 @@
+{
+  "batch_id": "20261201-88bbedb1",
+  "project_id": "20261201-88bbedb1-P13",
+  "slot": "P13",
+  "title": "Shannon Cabinet",
+  "category": "G",
+  "owner": "/root/p13",
+  "purpose": "逻辑设计者比较布尔式并寻找差异输入",
+  "main_user_action": "逻辑设计者比较布尔式并寻找差异输入；布尔公式对→规范根、计数、证人",
+  "core_mechanism": "归约有序决策图的唯一表与递归 apply，按指定变量顺序计数满足赋值或输出两个式子的具体不等价见证",
+  "inputs_outputs": "布尔公式对→规范根、计数、证人",
+  "project_path": "projects/shannon-cabinet--88bb--p13",
+  "technical_form": "Python 3 标准库 CLI / ROBDD / Graphviz DOT",
+  "keywords": [
+    "布尔等价",
+    "ROBDD",
+    "模型计数",
+    "反例",
+    "变量顺序"
+  ],
+  "version": "V3",
+  "status": "研发及独立复验通过",
+  "run": "README.md",
+  "demo": "evidence/carry.svg",
+  "review": "docs/review.md",
+  "evidence": "evidence/v3-search.txt",
+  "source_fingerprint": "evidence/v3.sha256",
+  "research": false,
+  "demand_driven": true,
+  "demand_evidence": "docs/sources.md"
+}

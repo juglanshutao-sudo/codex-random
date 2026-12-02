@@ -1,0 +1,33 @@
+{
+  "checks": {
+    "direction": true,
+    "edge": true,
+    "edge_samples": true,
+    "grid": true,
+    "identity": true
+  },
+  "direction_comparisons": 12,
+  "edge_comparisons": 168,
+  "edge_window_counts": {
+    "32": {
+      "correct": 3,
+      "unresolved": 3,
+      "wrong": 8
+    },
+    "128": {
+      "correct": 6,
+      "unresolved": 4,
+      "wrong": 4
+    },
+    "512": {
+      "correct": 9,
+      "unresolved": 1,
+      "wrong": 4
+    }
+  },
+  "grid_comparisons": 7605,
+  "max_direction_error": 1.4850343177386094e-11,
+  "max_edge_error": 2.0254368848782178e-08,
+  "max_grid_error": 1.4404477610696631e-11,
+  "sqrt2_abs_loggain": 2.74891220897151e-13
+}

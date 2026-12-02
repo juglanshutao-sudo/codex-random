@@ -1,0 +1,308 @@
+{
+  "source": "gnupg2",
+  "clean_bilingual_utf8": {
+    "cases": 48,
+    "rank1_correct": 48,
+    "global_status_accepted": 39,
+    "global_status_accepted_wrong": 0,
+    "status_accepted": 39,
+    "status_accepted_wrong": 0,
+    "segment_conflict": 0
+  },
+  "mixed_by_minor_byte_budget": {
+    "8": {
+      "cases": 60,
+      "rank1_correct": 0,
+      "global_status_accepted": 34,
+      "global_status_accepted_wrong": 34,
+      "segment_conflict": 28,
+      "status_accepted": 32,
+      "status_accepted_wrong": 32
+    },
+    "16": {
+      "cases": 90,
+      "rank1_correct": 0,
+      "global_status_accepted": 42,
+      "global_status_accepted_wrong": 42,
+      "segment_conflict": 71,
+      "status_accepted": 13,
+      "status_accepted_wrong": 13
+    },
+    "32": {
+      "cases": 96,
+      "rank1_correct": 0,
+      "global_status_accepted": 44,
+      "global_status_accepted_wrong": 44,
+      "segment_conflict": 80,
+      "status_accepted": 14,
+      "status_accepted_wrong": 14
+    },
+    "64": {
+      "cases": 96,
+      "rank1_correct": 0,
+      "global_status_accepted": 42,
+      "global_status_accepted_wrong": 42,
+      "segment_conflict": 81,
+      "status_accepted": 13,
+      "status_accepted_wrong": 13
+    }
+  },
+  "mixed_by_encoding": {
+    "utf-8/cp1252": {
+      "cases": 36,
+      "rank1_correct": 0,
+      "global_status_accepted": 30,
+      "global_status_accepted_wrong": 30,
+      "segment_conflict": 14,
+      "status_accepted": 16,
+      "status_accepted_wrong": 16
+    },
+    "cp1252/utf-8": {
+      "cases": 34,
+      "rank1_correct": 0,
+      "global_status_accepted": 34,
+      "global_status_accepted_wrong": 34,
+      "status_accepted": 21,
+      "status_accepted_wrong": 21,
+      "segment_conflict": 13
+    },
+    "cp1251/koi8-r": {
+      "cases": 46,
+      "rank1_correct": 0,
+      "global_status_accepted": 43,
+      "global_status_accepted_wrong": 43,
+      "status_accepted": 12,
+      "status_accepted_wrong": 12,
+      "segment_conflict": 34
+    },
+    "koi8-r/cp1251": {
+      "cases": 46,
+      "rank1_correct": 0,
+      "global_status_accepted": 43,
+      "global_status_accepted_wrong": 43,
+      "status_accepted": 12,
+      "status_accepted_wrong": 12,
+      "segment_conflict": 34
+    },
+    "shift_jis/euc_jp": {
+      "cases": 46,
+      "rank1_correct": 0,
+      "segment_conflict": 41,
+      "global_status_accepted": 6,
+      "global_status_accepted_wrong": 6,
+      "status_accepted": 5,
+      "status_accepted_wrong": 5
+    },
+    "euc_jp/shift_jis": {
+      "cases": 46,
+      "rank1_correct": 0,
+      "segment_conflict": 44
+    },
+    "gbk/utf-8": {
+      "cases": 44,
+      "rank1_correct": 0,
+      "segment_conflict": 36,
+      "global_status_accepted": 6,
+      "global_status_accepted_wrong": 6,
+      "status_accepted": 6,
+      "status_accepted_wrong": 6
+    },
+    "utf-8/gbk": {
+      "cases": 44,
+      "rank1_correct": 0,
+      "segment_conflict": 44
+    }
+  },
+  "accepted_wrong_examples": [
+    {
+      "source": "gnupg2",
+      "original": "expired: %s",
+      "primary": "cp1252",
+      "secondary": "utf-8",
+      "tail": false,
+      "budget": 8,
+      "sha256": "f5f9970f279f657edba8c5956211b74c1326acef9b9878dbcec818ffc0b09e26",
+      "reason": "领先译文对应多个编码标签",
+      "top": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 4.25642,
+        "preview": "expirÃ©eexpirée\\xa0: %s expirée\\xa0: %s expirée\\xa0: %s expirée\\xa0: %s expirée\\xa0: %s expirée\\xa0: %s expirée\\xa0: %s e"
+      }
+    },
+    {
+      "source": "gnupg2",
+      "original": "expired: %s",
+      "primary": "cp1252",
+      "secondary": "utf-8",
+      "tail": true,
+      "budget": 8,
+      "sha256": "a3e98213d2e8932c90d6bda9dcc052ba325e756205fdec5650519e1c87c111cd",
+      "reason": "领先译文对应多个编码标签",
+      "top": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 4.2133,
+        "preview": "expirée\\xa0: %s expirée\\xa0: %s expirée\\xa0: %s expirée\\xa0: %s expirée\\xa0: %s expirée\\xa0: %s expirée\\xa0: %s expirée\\xa0:"
+      }
+    },
+    {
+      "source": "gnupg2",
+      "original": "No audit log entries.",
+      "primary": "utf-8",
+      "secondary": "cp1252",
+      "tail": false,
+      "budget": 16,
+      "sha256": "f519d45fd508fe68efec81af8c7779f17919890401bfa0de4a1daa14e1b14ea3",
+      "reason": "领先译文对应多个编码标签",
+      "top": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 4.21778,
+        "preview": "Aucune entrée deAucune entrÃ©e de journal d'audit. Aucune entrÃ©e de journal d'audit. Aucune entrÃ©e"
+      }
+    },
+    {
+      "source": "gnupg2",
+      "original": "No audit log entries.",
+      "primary": "utf-8",
+      "secondary": "cp1252",
+      "tail": true,
+      "budget": 16,
+      "sha256": "54b4d1342d4d20645eb44b1ca1f0adfa69fef7142abf1d859eb3885bb12a45ac",
+      "reason": "领先译文对应多个编码标签",
+      "top": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 4.13885,
+        "preview": "Aucune entrÃ©e de journal d'audit. Aucune entrÃ©e de journal d'audit. Aucune entrÃ©e de journal d'au"
+      }
+    },
+    {
+      "source": "gnupg2",
+      "original": "No audit log entries.",
+      "primary": "utf-8",
+      "secondary": "cp1252",
+      "tail": false,
+      "budget": 32,
+      "sha256": "96f63d786c984a1057d908b7ea6add536b7e69642221e9ac338e20f3e1675897",
+      "reason": "领先译文对应多个编码标签",
+      "top": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 4.15987,
+        "preview": "Aucune entrée de journal d'auditAucune entrÃ©e de journal d'audit. Aucune entrÃ©e de journal d'audit"
+      }
+    },
+    {
+      "source": "gnupg2",
+      "original": "No audit log entries.",
+      "primary": "utf-8",
+      "secondary": "cp1252",
+      "tail": true,
+      "budget": 32,
+      "sha256": "5355314c96494f24954724ef80c13660b9627b80191dc46e4471a687b41d4494",
+      "reason": "领先译文对应多个编码标签",
+      "top": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 4.10796,
+        "preview": "Aucune entrÃ©e de journal d'audit. Aucune entrÃ©e de journal d'audit. Aucune entrÃ©e de journal d'au"
+      }
+    },
+    {
+      "source": "gnupg2",
+      "original": "No audit log entries.",
+      "primary": "utf-8",
+      "secondary": "cp1252",
+      "tail": false,
+      "budget": 64,
+      "sha256": "a8f154d7735af186b698f637a1ac772d1d155e97b00684f9f8508d98660298e4",
+      "reason": "领先译文对应多个编码标签",
+      "top": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.97478,
+        "preview": "Aucune entrée de journal d'audit. Aucune entrée de journal d'audAucune entrÃ©e de journal d'audit. A"
+      }
+    },
+    {
+      "source": "gnupg2",
+      "original": "No audit log entries.",
+      "primary": "utf-8",
+      "secondary": "cp1252",
+      "tail": true,
+      "budget": 64,
+      "sha256": "d147dcaffb58b901141b4215fc20b0b039f22b87968fb1909b5a28b22246ad3b",
+      "reason": "领先译文对应多个编码标签",
+      "top": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.9456,
+        "preview": "Aucune entrÃ©e de journal d'audit. Aucune entrÃ©e de journal d'audit. Aucune entrÃ©e de journal d'au"
+      }
+    },
+    {
+      "source": "gnupg2",
+      "original": "No audit log entries.",
+      "primary": "cp1252",
+      "secondary": "utf-8",
+      "tail": false,
+      "budget": 16,
+      "sha256": "21f0080a003db72ad29687a4359c6843191e1e91d54957561da08859892abb13",
+      "reason": "领先译文对应多个编码标签",
+      "top": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.4464,
+        "preview": "Aucune entrÃ©e dAucune entrée de journal d'audit. Aucune entrée de journal d'audit. Aucune entrée de"
+      }
+    },
+    {
+      "source": "gnupg2",
+      "original": "No audit log entries.",
+      "primary": "cp1252",
+      "secondary": "utf-8",
+      "tail": true,
+      "budget": 16,
+      "sha256": "f2fd80eee7146debfa0f0073755648926b76b9f613de2eaa4cf163f4dfb2e298",
+      "reason": "领先译文对应多个编码标签",
+      "top": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.38737,
+        "preview": "Aucune entrée de journal d'audit. Aucune entrée de journal d'audit. Aucune entrée de journal d'audit"
+      }
+    }
+  ]
+}

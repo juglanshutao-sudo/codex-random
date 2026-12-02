@@ -15,12 +15,41 @@
   "owner": "/root/p12",
   "claim_sequence": 108,
   "coordination_commit": "53696282a16ee0cac2bb663534ac790f1d99a23b",
-  "status": "in_review",
-  "version": "V1",
+  "status": "completed",
+  "version": "V3",
   "exploration": false,
-  "demand_evidence": [],
-  "references": [],
-  "review": [],
-  "evidence": [],
-  "v1_commit": "c078dfbaa919138d315e13127b762ddd801499ce"
+  "demand_evidence": [
+    "trail-likelihood--8fd9--p12/SOURCES.md",
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P12/formats_review.md"
+  ],
+  "references": [
+    "https://discuss.graphhopper.com/t/map-matching-api-raw-snapping/8598",
+    "https://www.microsoft.com/en-us/research/publication/hidden-markov-map-matching-noise-sparseness/",
+    "https://leuvenmapmatching.readthedocs.io/en/latest/classes/matcher/DistanceMatcher.html",
+    "https://github.com/graphhopper/graphhopper/blob/master/map-matching/README.md",
+    "https://github.com/amazon-science/precision-gnss/tree/264270abf9d48fb38068e250f504bed9abd48f40",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://raw.githubusercontent.com/amazon-science/precision-gnss/264270abf9d48fb38068e250f504bed9abd48f40/trajectories.zip"
+  ],
+  "review": "../_lab/batches/20261202-8fd9f3ac07/reviews/P12/formats_review.md",
+  "evidence": [
+    "trail-likelihood--8fd9--p12/evidence/v3/synthetic-summary.json",
+    "trail-likelihood--8fd9--p12/evidence/v3/public-transfer.json",
+    "trail-likelihood--8fd9--p12/evidence/v3/oracle-replay.txt"
+  ],
+  "v1_commit": "c078dfbaa919138d315e13127b762ddd801499ce",
+  "verified_code_commit": "b0308ff51ce00d01dc27a8b1264845fce29dd679",
+  "run": "python3 trail.py evaluate examples/public-drive.json evidence/public-model.json public-eval.json",
+  "demo": "evidence/trail-review.png",
+  "reviews": [
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P12/formats_review.md"
+  ],
+  "reviewers": [
+    "/root/formats_review"
+  ],
+  "comparison_document": "SOURCES.md",
+  "preview": "evidence/trail-review.png",
+  "verified_delivery_commit": "812d2421bdaee8dad481f348e792b280bac903c9",
+  "coordination_completion_commit": "4fd896cb62152d7afb46e6c42b1410a2b1921291",
+  "featured_result": "evidence/v3/synthetic-summary.json"
 }

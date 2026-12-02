@@ -3,7 +3,7 @@
   const E=Parcel, $=id=>document.getElementById(id), key="parcel-divide-survey-v1";
   const blank=()=>({events:[],best:null,draft:null});
   const db={v:1,active:0,books:E.orchards.map(blank)};
-  let message="", replay=null, o, book, mill, state, cut, pick, places, lastTrigger;
+  let message="", replay=null, studyIndex=null, o, book, mill, state, cut, pick, places, lastTrigger;
   const leftName=i=>String.fromCharCode(65+i);
   const labelLine=c=>c.axis==="v"?leftName(c.line-1)+" / "+leftName(c.line):c.line+" / "+(c.line+1);
   const splitLabel=c=>(c.axis==="v"?"Columns ":"Rows ")+labelLine(c);
@@ -59,12 +59,18 @@
     draw(s,playing);
     if(replay!==null) drawReplay(s); else if(playing) drawAction(); else drawEnding();
     drawHistory(s);
+    $("jump").textContent=replay!==null?"Playback ↓":playing?(s.cutter?"Choose parcel ↓":"Adjust cut ↓"):"Result ↓";
+    $("jump").onclick=()=>{
+      const panel=$("control").closest(".action");
+      panel.scrollIntoView({block:"start"});
+      panel.querySelector("button:not(:disabled)")?.focus({preventScroll:true});
+    };
     showNotice();
     if(focus){const target=$(focus);if(target&&!target.disabled)target.focus({preventScroll:true});}
   }
-  function draw(s,playing){
+  function draw(s,playing,studyEvent=null){
     const board=$("board"),w=o.rows[0].length,h=o.rows.length;
-    const r=s.rect, current=playing?cut:null, parts=current?E.halves(r,current):null;
+    const r=s.rect, current=playing?cut:studyEvent, parts=current?E.halves(r,current):null;
     const style=$("boardwrap").style;
     style.setProperty("--w",w);style.setProperty("--h",h);style.setProperty("--ratio",w+"/"+h);style.setProperty("--mapwidth",(360*w/h)+"px");
     $("cols").innerHTML=Array.from({length:w},(_,i)=>"<span>"+leftName(i)+"</span>").join("");
@@ -73,10 +79,10 @@
     for(let y=0;y<h;y++)for(let x=0;x<w;x++){
       const f=Number(o.rows[y][x]),owned=s.plots.find(p=>E.contains(p.r,x,y));
       const half=parts ? parts.findIndex(p=>E.contains(p,x,y)):-1;
-      const chosen=playing && s.cutter && half===pick;
+      const chosen=playing ? s.cutter && half===pick : !!studyEvent && half===studyEvent.pick;
       const marker=half>=0 && x===parts[half][0] && y===parts[half][1];
       const name=leftName(x)+(y+1)+", "+E.fruits[f]+", "+o.prices[0][f]+" points"+(owned?", "+(owned.who?"mill":"yours"):half>=0?", parcel "+leftName(half):"");
-      html.push('<div class="tree '+(owned?"owned "+(owned.who?"mill":"you"):"")+(half===1?" b":"")+(chosen?" chosen":"")+(half>=0?" choose":"")+'" data-x="'+x+'" data-y="'+y+'" role="img" aria-label="'+name+'" title="'+name+'">'+(marker?'<span class="plot-id">'+leftName(half)+'</span>':'')+FruitArt(f)+(owned?'<span class="mark">'+(owned.who?"M":"Y")+'</span>':'')+'</div>');
+      html.push('<div class="tree '+(owned?"owned "+(owned.who?"mill":"you"):"")+(half===1?" b":"")+(chosen?" chosen":"")+(playing && half>=0?" choose":"")+'" data-x="'+x+'" data-y="'+y+'" role="img" aria-label="'+name+'" title="'+name+'">'+(marker?'<span class="plot-id">'+leftName(half)+'</span>':'')+FruitArt(f)+(owned?'<span class="mark">'+(owned.who?"M":"Y")+'</span>':'')+'</div>');
     }
     if(current){
       const v=current.axis==="v";
@@ -84,7 +90,7 @@
       html.push('<div class="cutline '+current.axis+'" style="'+pos+'"></div>');
     }
     board.innerHTML=html.join("");
-    $("map-key").innerHTML=(playing?'<span><i class="linekey"></i>'+(s.cutter?"Mill’s boundary":"Proposed boundary")+'</span>':'')+(s.plots.length?'<span><i class="swatch you"></i>Y · You</span><span><i class="swatch mill"></i>M · Mill</span>':'');
+    $("map-key").innerHTML=(playing?'<span><i class="linekey"></i>'+(s.cutter?"Mill’s boundary":"Proposed boundary")+'</span>':studyEvent?'<span><i class="linekey"></i>Studied boundary</span>':'')+(s.plots.length?'<span><i class="swatch you"></i>Y · You</span><span><i class="swatch mill"></i>M · Mill</span>':'');
   }
   function stamp(n,label){
     $("turn").textContent=label;
@@ -101,7 +107,7 @@
     if(isCut){
       str='<div class="seg" role="group" aria-label="Boundary direction">'+["v","h"].map((a,i)=>button("axis-"+a,(i?"─  Horizontal":"│  Vertical"),"",(!places.some(c=>c.axis===a)?"disabled ":"")+'aria-pressed="'+(cut.axis===a)+'"')).join("")+'</div><div class="roll">'+button("prev","−","","aria-label=\"Previous boundary\" "+(index===0?"disabled":""))+'<span>'+splitLabel(cut)+'</span>'+button("next","+","","aria-label=\"Next boundary\" "+(index===opts.length-1?"disabled":""))+'</div>';
     }else str='<p class="smallcaps">'+splitLabel(cut)+' · Your choices</p>';
-    str+='<div class="offers">'+E.halves(state.rect,cut).map((r,i)=>{
+    str+='<p class="preview-label"><b>Your parcel values</b> · Mill prices are private</p><div class="offers">'+E.halves(state.rect,cut).map((r,i)=>{
       const content='<b>'+leftName(i)+'</b>'+E.worth(o,r,0)+' pts';
       return isCut?'<span class="offer" title="Value at your tariff">'+content+'</span>':button("pick-"+i,content,"offer",'aria-pressed="'+(i===pick)+'" aria-label="Select parcel '+leftName(i)+', '+E.worth(o,r,0)+' points"');
     }).join("")+'</div>';
@@ -140,15 +146,44 @@
     stamp(state.turns.length,"Survey complete");const score=state.scores[0];
     $("actiontitle").textContent=score>=o.goal?"Contract fulfilled":"Contract missed";
     $("instruction").textContent="You banked "+score+" of the "+o.goal+" points needed. The mill banked "+state.scores[1]+" at its own tariff.";
-    $("control").innerHTML='<div class="stack">'+button("review",'Replay survey <span>↻</span>',"primary")+button("retry","Try another division","outline")+button("openchapters","Browse orchards","outline")+'</div><p class="tariff-reveal"><b>Mill tariff</b> · '+E.fruits.map((f,i)=>f+' '+o.prices[1][i]).join(", ")+'</p>';
-    $("review").onclick=()=>{replay=0;render("forward");};$("retry").onclick=()=>{book.events=[];enter(db.active);save();render("commit");};$("openchapters").onclick=openContracts;
+    $("control").innerHTML='<div class="stack">'+button("review",'Watch recorded turns <span>→</span>',"primary")+button("retry","Start a new attempt","outline")+button("openchapters","Browse orchards","outline")+'</div><p class="tariff-reveal"><b>Mill tariff</b> · '+E.fruits.map((f,i)=>f+' '+o.prices[1][i]).join(", ")+'</p>';
+    $("review").onclick=()=>{replay=0;studyIndex=null;render("forward");};$("retry").onclick=()=>{book.events=[];enter(db.active);save();render("commit");};$("openchapters").onclick=openContracts;
   }
   function drawReplay(s){
     stamp(replay,"Survey replay");$("actiontitle").textContent=replay?"After turn "+replay:"Opening field";
     $("instruction").textContent=replay?turnText(s.turns.at(-1)):"Both baskets are empty. Step through the saved decisions.";
     $("control").innerHTML='<div class="roll">'+button("back","←","","aria-label=\"Previous replay turn\" "+(!replay?"disabled":""))+'<span>'+replay+' / '+book.events.length+'</span>'+button("forward","→","","aria-label=\"Next replay turn\" "+(replay===book.events.length?"disabled":""))+'</div>'+button("exitreplay","Return to survey","outline");
-    $("back").onclick=()=>{replay--;render(replay?"back":"forward");};$("forward").onclick=()=>{replay++;render(replay===book.events.length?"back":"forward");};$("exitreplay").onclick=()=>{replay=null;render(state.rect?"commit":"review");};
+    $("back").onclick=()=>{replay--;studyIndex=null;render(replay?"back":"forward");};
+    $("forward").onclick=()=>{replay++;studyIndex=null;render(replay===book.events.length?"back":"forward");};
+    $("exitreplay").onclick=()=>{replay=null;studyIndex=null;render(state.rect?"commit":"review");};
+    if(!state.rect)drawStudy(s);
   }
+  function sameEvent(a,b){return a.axis===b.axis && a.line===b.line && a.pick===b.pick;}
+  function actionLabel(s,e){return s.cutter===0?splitLabel(e):"Bank parcel "+leftName(e.pick);}
+  function drawStudy(s){
+    const box=document.createElement("section");
+    box.className="study";
+    const tariff='<p class="tariff-reveal"><b>Revealed mill tariff</b><br>'+E.fruits.map((f,i)=>f+' '+o.prices[1][i]).join(" · ")+'</p>';
+    if(!s.rect){
+      const top=Math.max(...E.study(o,E.initial(o)).map(option=>option.ceiling));
+      box.innerHTML='<h3>Closing account</h3><p>You finished on <b>'+s.scores[0]+' points</b>. The best possible finish against these mill decisions was <b>'+top+'</b>.</p>'+tariff;
+    }else{
+      const options=E.study(o,s),saved=book.events[replay];
+      const actual=options.findIndex(option=>sameEvent(option.event,saved));
+      const index=studyIndex??actual;
+      const selected=options[index], chosen=selected.event,delta=selected.ceiling-options[actual].ceiling;
+      const [a,b]=E.halves(s.rect,chosen);
+      const reply=s.cutter===0?"The mill banks "+leftName(chosen.pick)+" for "+E.worth(o,[a,b][chosen.pick],1)+" at its tariff.":"You bank "+leftName(chosen.pick)+" for "+E.worth(o,[a,b][chosen.pick],0)+" at your tariff.";
+      const menu=options.map((alt,i)=>'<option value="'+i+'" '+(i===index?"selected":"")+'>'+actionLabel(s,alt.event)+(i===actual?" · recorded":"")+'</option>').join("");
+      let compare="Recorded decision";
+      if(index!==actual) compare=delta===0?"Same best finish as your recorded choice":Math.abs(delta)+" pts "+(delta>0?"above":"below")+" your recorded choice ("+options[actual].ceiling+" pts)";
+      box.innerHTML='<h3>Study turn '+(replay+1)+'</h3><label for="alternate">Compare decisions</label><select id="alternate">'+menu+'</select><p id="reply">'+reply+'</p><div class="study-total"><span>Best possible finish</span><strong id="ceiling">'+selected.ceiling+' pts</strong></div><p id="advantage">'+compare+'</p><p class="study-help">Each finish assumes your best later moves against the same mill policy.</p>'+tariff;
+      draw(s,false,chosen);
+    }
+    $("control").append(box);
+    if($("alternate"))$("alternate").onchange=e=>{studyIndex=Number(e.target.value);render("alternate");};
+  }
+
   function turnText(t){
     const who=t.cutter===0?"The mill":"You", owner=1-t.cutter;
     const line=(t.axis==="v"?"columns ":"rows ")+labelLine(t);
@@ -160,7 +195,7 @@
     const area=$("historyarea");
     if(!s.turns.length){area.innerHTML="";return;}
     area.innerHTML='<h2>Survey notes</h2>'+s.turns.map((t,i)=>'<div class="historyrow"><b>'+(i+1)+'.</b> '+turnText(t)+'</div>').join("");
-    if(replay===null&&state.rect){area.insertAdjacentHTML("beforeend",button("inspect","Replay these turns","quiet"));$("inspect").onclick=()=>{replay=0;render("forward");};}
+    if(replay===null&&state.rect){area.insertAdjacentHTML("beforeend",button("inspect","Watch recorded turns","quiet"));$("inspect").onclick=()=>{replay=0;render("forward");};}
   }
   function showDialog(markup){
     lastTrigger=document.activeElement;$("dialogbody").innerHTML=markup;$("dialog").showModal();$("close").focus();

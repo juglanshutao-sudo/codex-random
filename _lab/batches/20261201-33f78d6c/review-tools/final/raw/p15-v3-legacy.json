@@ -1,0 +1,57 @@
+{
+  "bundled_wav_sha256": "3554f6df72795f035d734879d8925c244fc7e1c10b5b93be60e46808f6029435",
+  "bundled_trace_sha256": "1657c76995fcaeb904ac7feff3070bb202874d0539ba65eb30872547d17a255f",
+  "frames": 215040,
+  "sample_peak_dbfs": -1.622,
+  "rms_dbfs": -12.608,
+  "largest_f2_span_across_knot_20us_hz": 1.454e-05,
+  "edited_wav_sha256": "d5fec6d362e4d517e68c4484e2c26be8680cb732e921e1daab36f7a67e760a6e",
+  "contrasts": {
+    "frost": {
+      "frames": 55680,
+      "changed_samples_with_new_seed": 55513
+    },
+    "three-taps": {
+      "frames": 36960,
+      "changed_samples_with_new_seed": 0
+    }
+  },
+  "measured_spectra": {
+    "a": {
+      "target_hz": [
+        760,
+        1230,
+        2550
+      ],
+      "observed_harmonics_hz": [
+        800.0,
+        1200.0,
+        2600.0
+      ]
+    },
+    "i": {
+      "target_hz": [
+        295,
+        2270,
+        2980
+      ],
+      "observed_harmonics_hz": [
+        300.0,
+        2300.0,
+        3000.0
+      ]
+    },
+    "u": {
+      "target_hz": [
+        325,
+        700,
+        2200
+      ],
+      "observed_harmonics_hz": [
+        300.0,
+        700.0,
+        2200.0
+      ]
+    }
+  }
+}

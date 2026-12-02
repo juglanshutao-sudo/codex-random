@@ -1,0 +1,23 @@
+AscenderScope Fixture | 1000 units/em | 7/8 glyphs have contours
+USE_TYPO_METRICS=True | design units, unhinted outlines
+
+WIN [-350, 900] | 2 glyphs outside
+  stack (U+0044 U+E002) y=[-160, 980] above=80 below=0 components=[attached]
+  deep.alt (unencoded) y=[-390, -250] above=0 below=40
+  To encompass audited outlines: usWinAscent=980, usWinDescent=390. Check the target renderer.
+
+TYPO [-250, 800] | 4 glyphs outside
+  stack (U+0044 U+E002) y=[-160, 980] above=180 below=0 components=[attached]
+  deep.alt (unencoded) y=[-390, -250] above=0 below=140
+  body (U+0042) y=[-320, 700] above=0 below=70
+  attached (U+0043) y=[-320, 820] above=20 below=70 components=[body, mark]
+  Baseline step 1150 (lineGap 100); upper deep.alt / lower stack: signed vertical clearance -220.
+
+HHEA [-300, 850] | 4 glyphs outside
+  stack (U+0044 U+E002) y=[-160, 980] above=130 below=0 components=[attached]
+  deep.alt (unencoded) y=[-390, -250] above=0 below=90
+  body (U+0042) y=[-320, 700] above=0 below=20
+  attached (U+0043) y=[-320, 820] above=0 below=20 components=[body, mark]
+  Baseline step 1210 (lineGap 60); upper deep.alt / lower stack: signed vertical clearance -160.
+
+Negative clearance flags possible interline overlap. Recheck shaped text in the target app.

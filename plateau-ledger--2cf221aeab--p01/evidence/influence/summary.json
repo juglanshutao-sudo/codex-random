@@ -1,0 +1,40 @@
+{
+  "protocol": "station-influence-panel/1",
+  "tolerance": "1/1000000000000",
+  "H2_supported": false,
+  "overall": {
+    "datasets": 486,
+    "deletions": 2430,
+    "predictions": 9720,
+    "local_disagreements": 167,
+    "outside_pool": 167,
+    "stationary": 739,
+    "maximum_radius": 4,
+    "changed_winner_sets": 23,
+    "maximum_error": "2"
+  },
+  "by_weights": {
+    "1|1|1|1|1": {
+      "datasets": 243,
+      "deletions": 1215,
+      "predictions": 4860,
+      "local_disagreements": 63,
+      "outside_pool": 63,
+      "stationary": 363,
+      "maximum_radius": 4,
+      "changed_winner_sets": 7,
+      "maximum_error": "1"
+    },
+    "1|3|2|4|1": {
+      "datasets": 243,
+      "deletions": 1215,
+      "predictions": 4860,
+      "local_disagreements": 104,
+      "outside_pool": 104,
+      "stationary": 376,
+      "maximum_radius": 4,
+      "changed_winner_sets": 16,
+      "maximum_error": "2"
+    }
+  }
+}

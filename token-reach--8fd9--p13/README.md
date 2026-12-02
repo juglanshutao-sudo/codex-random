@@ -77,3 +77,37 @@ python3 -B workload.py
 加权网引擎和搜索位于 `tokenreach/`，可手算的输入位于 `examples/`，独立有限状态空间对照位于 `tests/test_oracle.py`。工作量脚本测量 6、9、12 个独立双位工位，核对组合公式以及最短路径。显式图的规模可能随并行工位数指数增长，内存还需容纳已经记录的全部边。无限源变迁等模型只在搜索闭合时给出穷尽结论。当前范围为无时间、无色的库所/变迁网和可选硬容量。[验证输出](evidence/v1-tests.txt) · [工作量原始记录](evidence/workload.json)
 
 负责人为 P13 项目负责人 `/root/p13`。需求来源、三项工具参照、实现取舍和分阶段结果见下列记录。[需求与参照](docs/references.md) · [研发记录](docs/history.md)
+
+## 给收到的见证独立验最短
+
+```sh
+python3 -m tokenreach replay report.json --shortest
+python3 -m tokenreach explore examples/buffer.json --target '{"stock":3}' --json target-report.json
+python3 -m tokenreach replay target-report.json --kind target --shortest --max-states 20000
+```
+
+普通重放证明路径合法、末端满足性质。`--shortest` 还从输入模型单独检查所有更浅的状态层。返回 0 表示已证最短，2 表示路径或输入有误，或找到了更短见证（打印替代路线），3 表示路径合法但审计预算用尽。审计默认最多纳入 10000 个不同标识，可独立调整。例中两步可证最短，先申请、归还再走原路的四步序列可合法重放，但会被审计找出两步替代路线。[示例结果](evidence/v2-audit.txt)
+
+## 从一个标识出发，死锁一定会发生吗？
+
+```sh
+python3 -m tokenreach basin examples/sorter.json --list --json sorter-basin.json
+python3 -m tokenreach check-basin sorter-basin.json
+python3 -m tokenreach basin examples/sorter.json --max-depth 1 --list
+python3 -m tokenreach basin examples/sorter.json --at 2
+```
+
+分拣带的入口有两条路。把物件送入回流线后，`recirculate` 可以反复触发；把物件送入卡件位后，只能触发急停。完整图中，入口可避免死锁，回流线死锁不可达，卡件位和已经停机的标识均为必然死锁。把搜索限制到一层时，入口的分类变为未知，但回流线仍然确定安全。用 `--list` 找到节点编号，再用相同模型和预算加 `--at 编号`，即可切换证据的起点。[可复验的分拣带报告](evidence/sorter-basin.json) · [命令输出](evidence/v3-demo.txt)
+
+| 区域分类 | 对从该标识出发的执行的保证 |
+| --- | --- |
+| `inevitable` 必然死锁 | 每条极大执行都会到达一个无使能变迁的标识，已死锁的起点也归入此类。 |
+| `escapable` 可避免死锁 | 至少一条执行到达死锁，另有一条执行可无限延续。工具给出死锁路径、进入循环的前缀及可重复的非空循环。 |
+| `safe` 死锁不可达 | 从这里能到达的区域已经闭合，并且其中没有死锁。 |
+| `unknown` 未知 | 能到达搜索边界，现有图尚不足以确定前三类中的哪一类。已证实的死锁路径或循环仍可查看。 |
+
+极大执行指无限触发序列，或在没有使能变迁处结束的有限序列。分析允许任意使能变迁被选中，没有附加公平调度假设。运行中人为暂停与“必然死锁”无关。报告为每个标识保存 `can_deadlock`、`can_run_forever`（真、假、未知）和 `can_reach_cut`。一个标识既有死锁路径又有循环证明，即使全图截断，也能判定为可避免死锁。`check-basin` 依据报告内的模型重新计算使能、边、最短深度、截断数和分类，并重放所选起点的死锁路径和非空循环。报告中的输入模型是这项核对的信任起点。
+
+[独立评审、反例与复验记录](../_lab/batches/20261202-8fd9f3ac07/reviews/P13/)
+
+本目录的程序由本批次编写。当前仓库未为本项目的原创代码指定单独的开源许可证。项目所用资料与第三方工具的出处见[来源说明](docs/references.md)。

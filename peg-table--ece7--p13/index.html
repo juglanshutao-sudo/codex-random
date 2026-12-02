@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>纸牌钉板 · Peg Table</title>
+    <link rel="stylesheet" href="./table.css" />
+  </head>
+  <body>
+    <header class="mast">
+      <div class="mast-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">♠</span>
+          <div><b>纸牌钉板</b><small>PEG TABLE</small></div>
+        </div>
+        <nav>
+          <button id="help">玩法</button
+          ><button class="new" id="new">
+            换牌局 <span aria-hidden="true">↗</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="page-head">
+        <div>
+          <p class="overline">CRIBBAGE SOLITAIRE</p>
+          <h1 id="title">四列挑战</h1>
+          <p id="intro">选择一张列顶牌。凑出组合，沿钉板前进。</p>
+        </div>
+        <div class="seed-mark">
+          <small>牌局编号</small><b id="seedLabel"></b>
+        </div>
+      </div>
+      <div class="layout">
+        <section class="felt" aria-label="游戏牌桌">
+          <div class="felt-head">
+            <span><i class="light"></i> <span id="round"></span></span
+            ><span id="left"></span>
+          </div>
+          <div class="count-zone">
+            <div>
+              <span class="felt-label">本轮点数</span>
+              <div class="counter"><b id="count">00</b><span>/ 31</span></div>
+            </div>
+            <div class="run">
+              <span class="felt-label">本轮牌序</span>
+              <div id="sequence"></div>
+            </div>
+          </div>
+          <div class="rack" id="rack"></div>
+          <div
+            id="notice"
+            class="feedback"
+            role="status"
+            aria-live="polite"
+          ></div>
+        </section>
+        <aside class="scoreboard">
+          <div class="aside-top">
+            <h2>钉板得分</h2>
+            <span class="peg-symbol" aria-hidden="true">♢</span>
+          </div>
+          <div class="score-row">
+            <strong id="score">0</strong
+            ><span>目标 <b id="target"></b> 分</span>
+          </div>
+          <figure>
+            <canvas id="pegboard" role="img"></canvas>
+            <figcaption>
+              <span><i class="peg"></i> 当前位置</span
+              ><span
+                ><i class="goal-mark"></i> 目标 <b id="boardGoal"></b
+              ></span>
+            </figcaption>
+          </figure>
+          <div class="side-bottom">
+            <div class="log-head">
+              <h3>最近记分</h3>
+              <button id="replayBtn">
+                复盘 <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <div id="ledger"></div>
+          </div>
+          <details class="quick" id="quick">
+            <summary>组合速查</summary>
+            <div><span>凑成 15 或 31 点</span><b>+2</b></div>
+            <div><span>对子 / 三条 / 四条</span><b>+2 / 6 / 12</b></div>
+            <div><span>末尾顺子（至少 3 张）</span><b>+张数</b></div>
+          </details>
+        </aside>
+      </div>
+      <div
+        class="finish"
+        id="finish"
+        role="region"
+        aria-labelledby="finishTitle"
+        tabindex="-1"
+        hidden
+      >
+        <div>
+          <strong id="finishTitle"></strong>
+          <p id="finishText"></p>
+        </div>
+        <button id="again">再玩同局</button>
+      </div>
+      <footer>
+        <p id="saveStatus">进度自动保存在此浏览器</p>
+        <button id="exportBtn">导出牌谱 ↓</button>
+      </footer>
+    </main>
+    <dialog id="dialog">
+      <div class="dialog-head">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" aria-label="关闭">×</button>
+      </div>
+      <div id="dialogBody"></div>
+    </dialog>
+    <input type="file" id="file" accept=".json,application/json" hidden />
+    <script type="module" src="./ui.mjs"></script>
+  </body>
+</html>

@@ -28,6 +28,19 @@ def draft():
 
 
 class SequenceTests(unittest.TestCase):
+    def test_actor_prefix_and_legacy_receipt(self):
+        origin=Replica('draft','seed')
+        origin.insert(0,'S')
+        left,right=(origin.fork('writer') for _ in range(2))
+        left.insert(1,'X')
+        right.insert(1,'Y')
+        for a,b in ((left,right),(right,left)):
+            with self.assertRaisesRegex(Invalid,'writer/1'):
+                a.export(b.receipt())
+        receipt=dict(format='replica-folio/vector-v1',doc='draft',version={'seed':1})
+        self.assertEqual(len(left.export(receipt)['ops']),1)
+        self.assertEqual(left.receipt(),Replica.restore(left.snapshot()).receipt())
+
     def test_local_array_oracle(self):
         rng = random.Random(419)
         for actor in ("a", "b", "z"):

@@ -56,6 +56,13 @@ class Arithmetic(unittest.TestCase):
                 self.assertIsNone(r['comp_rel_error'])
                 self.assertFalse(r['in_primary'])
 
+    def test_verdict_requires_every_registered_case_once(self):
+        rows = [w.evaluate(c)[0] for c in w.cases()]
+        for invalid in ([r for r in rows if r['decimal_matches']], rows + rows[:1],
+                        [rows[1], *rows[1:]], rows[:-1]):
+            with self.assertRaisesRegex(ValueError, 'grid'):
+                w.summarize(invalid)
+
     def test_written_evidence_is_repeatable(self):
         with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
             rows = [w.evaluate(c)[0] for c in w.cases()]

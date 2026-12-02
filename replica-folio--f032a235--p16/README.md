@@ -67,7 +67,7 @@ assert reopened.export() == lin.export()
 |---|---|---|
 | Yjs | 更新乱序、重复投递仍收敛，可按接收端状态向量计算差量 | 验证同样的合并性质，以人可读 JSON 保留每个标量的操作。Yjs 的二进制压缩能显著减少小操作的编码开销。[Document Updates](https://docs.yjs.dev/api/document-updates) |
 | Automerge | `applyChanges` 保存待依赖的变更，后续自动整合 | 通过缺口 ID、完整历史和磁盘重开复现同一效果。这里的模型只包含一种纯文本序列，变更观察依赖主动调用 `inspect`。[applyChanges](https://automerge.org/automerge/api-docs/js/functions/applyChanges.html) |
-| Loro | 双方先交换版本向量，再双向传递缺少的更新，导入可见 pending 状态 | CLI 复现此握手并允许离线中继，接收零散操作时需承担完整历史重建开销。Loro 还提供持续更新订阅与多种容器。[Sync tutorial](https://loro.dev/docs/tutorial/sync) |
+| Loro | 双方先交换版本向量，再双向传递缺少的更新，导入可见 pending 状态 | CLI 复现此握手并允许离线中继，可将一组离线附件作为一个事务导入，分次送达的逆序操作仍可能反复扫描。Loro 还提供持续更新订阅与多种容器。[Sync tutorial](https://loro.dev/docs/tutorial/sync) |
 
 ## 验证和交付
 
@@ -80,3 +80,18 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m evidence.growth
 V0 的 120 种顺序验证已删除锚点仍能承载子树。V1 的九项作者测试包括 1,200 步标量数组对照、两个六操作历史分别枚举 720 种递送顺序、三个随机种子驱动三副本交错编辑、相同 ID 冲突时批量回滚、离线增量的磁盘往返，以及四个 CLI 进程同时编辑同一快照。[迭代与实测记录](docs/iterations.md)
 
 `folio/` 为库和 CLI，`tests/` 为自动化检查，`examples/replay/` 保存可直接导入的三个合成样例包以及可核对的预期状态，`evidence/` 保存可执行 V0、测量程序和实际输出。源码和团队原创的合成样例按 MIT 许可提供。第三方文档仅用作设计对照，运行时无需安装上述工具。[MIT 许可证](LICENSE)
+
+新版回执在向量之外给出前缀摘要。误复制 actor 时，即使双方序号相同、常规差量原本会为空，双向导出也能提示历史分歧，并保留两份文件。带旧回执时仍可按原协议同步；要核对双方历史，请双方重新生成回执。没有等待依赖时，连续的单条新操作经依赖核对即可追加。[复验中的 CLI 输出与耗时](evidence/v2-exchange.txt)
+
+### 一次接收多份离线附件
+
+把同一文档的底稿和差量交给一个 import，可在一个锁和一次快照发布中完成。该命令可以直接运行，所有示例文件随项目提供。
+
+```sh
+d=$(mktemp -d)
+python3 -m folio new "$d/reader" --doc harbor-notes --actor reader
+python3 -m folio import "$d/reader" examples/replay/mei-delta.json examples/replay/lin-delta.json examples/replay/base-log.json
+python3 -m folio text "$d/reader"
+```
+
+上例输出“甲梅林”。重复附件幂等；若最后一份附件才发现负载冲突，整个批次被拒绝，原文件保留。库接口为 `replica.receive_many(packets)`。若同一批里仍缺底稿，可运行 inspect 查待补操作。

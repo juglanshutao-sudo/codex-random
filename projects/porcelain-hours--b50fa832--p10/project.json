@@ -1,0 +1,70 @@
+{
+  "project_id": "20261201-b50fa832-P10",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P10",
+  "title": "Porcelain Hours",
+  "category": "A",
+  "owner": "/root/p10",
+  "purpose": "Listeners render an original chamber work from a reproducible score.",
+  "core_mechanism": "Synthesize an original evolving ceramic ensemble with resonator voices, an intentional formal arc and a deterministic score.",
+  "inputs_outputs": "Seed and render settings → playable stereo audio and score.",
+  "distinct_from_related_projects": [
+    "Unlike Roomtone Lab or Punch Tape, this composes a structured original chamber piece."
+  ],
+  "project_path": "projects/porcelain-hours--b50fa832--p10",
+  "schema_version": "1.0",
+  "status": "delivered",
+  "exploratory": false,
+  "review": "reviews/",
+  "version": "V3",
+  "title_zh": "瓷时",
+  "summary_zh": "用可复奏的种子乐谱和陶瓷共鸣声音，生成有完整段落结构的原创室内乐。",
+  "source_commit": "3661efbbc1c7f648eac08dfd9c9628957fdeb022",
+  "instructions": "README.md",
+  "evidence_path": "evidence",
+  "review_path": "reviews",
+  "run": "README.md",
+  "demo": "edition/porcelain-hours.flac",
+  "reviews": [
+    {
+      "reviewer": "/root/r_media",
+      "role": "acceptance",
+      "report": "reviews/acceptance.md",
+      "code_commit": "c45fc68c1b258ce35e9cbfa94066a5def71b4a4d"
+    }
+  ],
+  "final_recheck": {
+    "reviewer": "/root/release_music",
+    "report": "reviews/final.md",
+    "code_commit": "3661efbbc1c7f648eac08dfd9c9628957fdeb022"
+  },
+  "references": [
+    {
+      "title": "Los Angeles Philharmonic · Reich on Clapping Music",
+      "url": "https://www.laphil.com/works/clapping-music",
+      "observed": "作曲者解释一人保持原型，另一人逐次换起点，直至回到齐奏；借用可听见的移位原则，另写动机与曲式。"
+    },
+    {
+      "title": "SuperCollider · Klank",
+      "url": "https://doc.sccode.org/Classes/Klank.html",
+      "observed": "每个共振模态独立指定频率、振幅和衰减，文档也指出采样率影响输出振幅。它提供音色原理。"
+    },
+    {
+      "title": "SuperCollider · Non-Realtime Synthesis",
+      "url": "https://doc.sccode.org/Guides/Non-Realtime-Synthesis.html",
+      "observed": "预先排定的时间消息可以脱离硬件时钟渲染至音频文件，为整曲离线交付提供可行路径。"
+    },
+    {
+      "title": "Generative.fm · Introduction",
+      "url": "https://docs.generative.fm/docs/introduction",
+      "observed": "已有平台区分播放和录制生成乐曲。本案以一首四分钟作品、自己的终止式和同种子复演来建立作品身份。"
+    }
+  ],
+  "delivery": {
+    "branch": "lab/20261201-b50fa832",
+    "default_branch": "main",
+    "first_verified_main_commit": "82a19a1860573beff0f834a396bacd0829ef4429",
+    "verified_work_branch_commit": "d75e391d554e2bcea60a782a96f122473d10b320"
+  },
+  "audience_validation": "盲听收到 0/5 份真人答卷，终段主题识别率仍未知。"
+}

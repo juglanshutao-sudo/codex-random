@@ -1,0 +1,87 @@
+{
+  "positions": 83,
+  "orderedRollCases": 2988,
+  "v1Suboptimal": 394,
+  "v1TerminalFixOnlySuboptimal": 284,
+  "v1TerminalFixOnlyMeanExcess": 0.012375117754970513,
+  "v3Suboptimal": 0,
+  "nonterminalExample": {
+    "board": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      1
+    ],
+    "dice": [
+      2,
+      5
+    ],
+    "corrected": [
+      {
+        "die": 2,
+        "from": 4,
+        "to": 2
+      },
+      {
+        "die": 5,
+        "from": 6,
+        "to": 1
+      }
+    ],
+    "updated": [
+      {
+        "die": 2,
+        "from": 6,
+        "to": 4
+      },
+      {
+        "die": 5,
+        "from": 4,
+        "to": 0
+      }
+    ],
+    "loss": 0.6388888888888891
+  },
+  "meanExcessNextRollsV1": 0.049189040111061406,
+  "worst": {
+    "board": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "dice": [
+      1,
+      2
+    ],
+    "old": [
+      {
+        "die": 1,
+        "from": 2,
+        "to": 1
+      },
+      {
+        "die": 2,
+        "from": 1,
+        "to": 0
+      }
+    ],
+    "updated": [
+      {
+        "die": 1,
+        "from": 1,
+        "to": 0
+      },
+      {
+        "die": 2,
+        "from": 2,
+        "to": 0
+      }
+    ],
+    "loss": 1
+  }
+}

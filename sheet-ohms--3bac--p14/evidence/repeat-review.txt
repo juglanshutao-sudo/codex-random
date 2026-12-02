@@ -1,0 +1,16 @@
+REVIEW   Sheet resistance estimate  45.32360142 ohm/square
+  A  10 ohm   reciprocity gap 0%
+  B  10.0 ohm   reciprocity gap 0%
+  Review limit 5%
+A direct   I A -> B   V(D) - V(C)
+  Repeat spread 40%
+  a1   8 ohm   intercept 0.000 V   raw reversal gap 0%
+  a2   12 ohm   intercept 0.000 V   raw reversal gap 0%
+A reciprocal   I D -> C   V(A) - V(B)
+  ar1   1e+1 ohm   intercept 0.00 V   raw reversal gap 0%
+B direct   I B -> C   V(A) - V(D)
+  b1   1e+1 ohm   intercept 0.00 V   raw reversal gap 0%
+B reciprocal   I A -> D   V(B) - V(C)
+  br1   10.0 ohm   intercept 0.0004 V   raw reversal gap 8%
+  Review: pair br1 uncorrected reversal gap exceeds limit
+  Review: A direct repeat spread exceeds limit

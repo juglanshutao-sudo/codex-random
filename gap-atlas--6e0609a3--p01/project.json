@@ -1,0 +1,32 @@
+{
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "category": "F",
+  "core_mechanism": "PCHIP 与分段线性插值在成对可见数据上重建留出真值",
+  "purpose": "时序分析者比较间断观测的重建误差",
+  "main_user_action": "按种子生成非均匀采样，移除等数独立或成簇观测并回看误差",
+  "inputs_outputs": "时间、信号、缺失掩码 → 分层误差和区间",
+  "project_path": "gap-atlas--6e0609a3--p01",
+  "title": "Gap Atlas · 不等间隔采样的缺测重建",
+  "version": "V3",
+  "status": "研发与独立验收通过",
+  "accepted": true,
+  "exploratory": true,
+  "v1_commit": "51a850e7e1a0a906618bdd695485a61ea0de480d",
+  "independent_reviewers": [
+    "/root/review_methods",
+    "/root/review_studies",
+    "/root/review_repro"
+  ],
+  "run": "python3 gap_atlas.py fill examples/input.csv result.csv",
+  "demo": "evidence/effects.png",
+  "evidence": [
+    "evidence/default/summary.json",
+    "evidence/v0.json",
+    "evidence/noise-sweep/summary.json"
+  ],
+  "reviewed_commit": "9d62cb26ab8435147324ce91bf822187bc4dbd65",
+  "review": "docs/reviews/README.md"
+}

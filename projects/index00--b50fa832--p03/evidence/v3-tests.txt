@@ -1,0 +1,26 @@
+test_different_valid_deliveries_locate_channel_and_file (test_delivery.Deliveries.test_different_valid_deliveries_locate_channel_and_file) ... ok
+test_disguised_wav_sidecar_and_nested_output (test_delivery.Deliveries.test_disguised_wav_sidecar_and_nested_output) ... ok
+test_duplicate_manifest_key_rejected (test_delivery.Deliveries.test_duplicate_manifest_key_rejected) ... ok
+test_exactly_typed_canonical_ledger (test_delivery.Deliveries.test_exactly_typed_canonical_ledger) ... ok
+test_extra_playable_and_missing_output (test_delivery.Deliveries.test_extra_playable_and_missing_output) ... ok
+test_frozen_v1_receipt_and_sidecar (test_delivery.Deliveries.test_frozen_v1_receipt_and_sidecar) ... ok
+test_keep_reconstruction_outside_checked_delivery (test_delivery.Deliveries.test_keep_reconstruction_outside_checked_delivery) ... ok
+test_relocated_gaps_without_original_sources (test_delivery.Deliveries.test_relocated_gaps_without_original_sources) ... ok
+test_source_free_comparison_of_recorded_and_declared_silence (test_delivery.Deliveries.test_source_free_comparison_of_recorded_and_declared_silence) ... ok
+test_bad_intermediate_frame_and_invalid_pcm (test_index00.Attribution.test_bad_intermediate_frame_and_invalid_pcm) ... ok
+test_changed_sample_at_source_and_output_coordinate (test_index00.Attribution.test_changed_sample_at_source_and_output_coordinate) ... ok
+test_corrupt_delivery_no_partial_rebuild (test_index00.Attribution.test_corrupt_delivery_no_partial_rebuild) ... ok
+test_cross_file_capture_and_exact_tail (test_index00.Attribution.test_cross_file_capture_and_exact_tail) ... ok
+test_declared_pregap_equals_recorded_zero_audio_only (test_index00.Attribution.test_declared_pregap_equals_recorded_zero_audio_only) ... ok
+test_declared_then_recorded_first_gap (test_index00.Attribution.test_declared_then_recorded_first_gap) ... ok
+test_generated_partitions_random_between_files (test_index00.Attribution.test_generated_partitions_random_between_files) ... ok
+test_invalid_inputs (test_index00.Attribution.test_invalid_inputs) ... ok
+test_manifest_cannot_redirect_to_external_file (test_index00.Attribution.test_manifest_cannot_redirect_to_external_file) ... ok
+test_new_file_prefix_owned_by_preceding_index (test_index00.Attribution.test_new_file_prefix_owned_by_preceding_index) ... ok
+test_tail_only_and_topology_only (test_index00.Attribution.test_tail_only_and_topology_only) ... ok
+test_three_ownership_policies_rebuild (test_index00.Attribution.test_three_ownership_policies_rebuild) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 2.481s
+
+OK

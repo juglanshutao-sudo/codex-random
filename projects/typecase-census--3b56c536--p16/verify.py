@@ -150,6 +150,14 @@ class TypecaseTest(unittest.TestCase):
                              ("incomplete", 2))
             checked = cli("verify", reportpath, *args)
             self.assertEqual(checked["optimality_check"]["lexicographic_optimum"], ["2", "4"])
+            ranked = cli("solve", "--text", "ABCDEFGHIJ", "--nodes", 3,
+                         "--ranked-order", "2,4,0,1,3,5,6,7", *args)
+            comparison = ranked["ranked_comparison"]
+            self.assertEqual(ranked["optimization"]["status"], "incomplete")
+            self.assertEqual(comparison["retained"], ["2", "4"])
+            self.assertEqual(comparison["count_delta_vs_incumbent"], -1)
+            self.assertEqual(comparison["excess_over_minimum_bounds"], [0, 0])
+
 
     def test_authenticated_and_tampered_evidence(self):
         sample_args = ["--signature", "examples/trap.ed25519", "--trusted-key", "examples/demo-public.pem"]
@@ -196,6 +204,133 @@ class TypecaseTest(unittest.TestCase):
             args = list(itertools.chain.from_iterable(("--font", f"F{i:02}=fixtures/A.ttf") for i in range(13)))
             cli("solve", "--text", "a", "--output", p, *args)
             self.assertEqual(cli("verify", p, *args)["optimality_check"]["method"], "bounded solver replay")
+
+    def test_signed_publication_and_aliases(self):
+        with tempfile.TemporaryDirectory() as name:
+            d = Path(name)
+            priv, pub, sig, output = [d / n for n in ("private", "public", "sig", "report")]
+            key = Ed25519PrivateKey.generate()
+            priv.write_bytes(key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+                                               serialization.NoEncryption()))
+            pub.write_bytes(key.public_key().public_bytes(serialization.Encoding.PEM,
+                                                         serialization.PublicFormat.SubjectPublicKeyInfo))
+            def save(text, report_path=output, sig_path=sig, ok=True):
+                cli("solve", "--text", text, "--output", report_path, "--sign-key", priv,
+                    "--signature", sig_path, *fonts("A"), ok=ok)
+            def check(text):
+                cli("verify", output, "--text", text, "--trusted-key", pub, "--signature", sig, *fonts("A"))
+            save("a")
+            check("a")
+            before = output.read_bytes(), sig.read_bytes()
+            save("b", d / "missing" / "report", ok=False)
+            save("b", sig_path=d, ok=False)
+            link = d / "alias"
+            for path in (output, sig, priv):
+                link.symlink_to(path)
+                if path == sig:
+                    save("b", report_path=link, ok=False)
+                else:
+                    save("b", sig_path=link, ok=False)
+                link.unlink()
+                os.link(path, link)
+                if path == sig:
+                    save("b", report_path=link, ok=False)
+                else:
+                    save("b", sig_path=link, ok=False)
+                link.unlink()
+            self.assertEqual((output.read_bytes(), sig.read_bytes()), before)
+            check("a")
+            save("b")
+            check("b")
+
+    def test_failed_second_replacement_rolls_back(self):
+        from publishing import publish
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as name:
+            d = Path(name)
+            report, sig = d / "report", d / "signature"
+            sig.write_bytes(b"prior signature")
+            replace = os.replace
+            def fail_signature(src, dest):
+                if dest == sig:
+                    raise OSError("injected second replacement failure")
+                replace(src, dest)
+            for existed in (False, True):
+                if existed:
+                    report.write_bytes(b"prior report")
+                with patch("publishing.os.replace", side_effect=fail_signature), self.assertRaises(OSError):
+                    publish([(report, b"next report"), (sig, b"next signature")], [])
+                self.assertEqual(report.exists(), existed)
+                if existed:
+                    self.assertEqual(report.read_bytes(), b"prior report")
+                self.assertEqual(sig.read_bytes(), b"prior signature")
+                self.assertEqual(list(d.glob(".typecase-*")), [])
+
+    def test_concurrent_signed_writers(self):
+        if os.name != "posix":
+            self.skipTest("cross-process directory locks use POSIX flock")
+        with tempfile.TemporaryDirectory() as name:
+            d = Path(name)
+            priv, pub, report, sig = [d / n for n in ("key", "pub", "report", "sig")]
+            key = Ed25519PrivateKey.generate()
+            priv.write_bytes(key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+                                               serialization.NoEncryption()))
+            pub.write_bytes(key.public_key().public_bytes(serialization.Encoding.PEM,
+                                                         serialization.PublicFormat.SubjectPublicKeyInfo))
+            args = [sys.executable, "-B", "typecase.py", "solve", "--output", str(report),
+                    "--sign-key", str(priv), "--signature", str(sig), *fonts("A")]
+            writers = [subprocess.Popen([*args, "--text", s], cwd=ROOT) for s in ["a", "b", "c", "d"]]
+            for writer in writers:
+                self.assertEqual(writer.wait(timeout=15), 0)
+            cli("verify", report, "--trusted-key", pub, "--signature", sig, *fonts("A"))
+
+    def test_ranked_example_and_invalid_orders(self):
+        report = cli("solve", "--text", "abcdef!", "--ranked-order", "A,D,B,C", *fonts("DCBA"))
+        self.assertEqual(report, json.loads((ROOT / "examples/ranked.json").read_bytes()))
+        self.assertEqual(report["ranked_comparison"]["retained"], ["A", "D", "C"])
+        check = cli("verify", "examples/ranked.json", "--text", "abcdef!", "--ranked-order", "A,D,B,C", *fonts("ABCD"))
+        self.assertEqual(check, json.loads((ROOT / "evidence/ranked-verification.json").read_bytes()))
+        cli("verify", "examples/ranked.json", "--ranked-order", "A,B,D,C", *fonts("ABCD"), ok=False)
+        for order in ("A,D,B,B", "A,B,C", "A,B,C,E", ""):
+            cli("solve", "--text", "a", "--ranked-order", order, *fonts("ABCD"), ok=False)
+        empty = cli("solve", "--text", "", "--ranked-order", "C,B,A", *fonts("ABC"))
+        self.assertEqual(empty["ranked_comparison"]["excess_over_minimum_bounds"], [0, 0])
+        self.assertEqual(empty["ranked_comparison"]["retained"], [])
+        with tempfile.TemporaryDirectory() as name:
+            p = Path(name) / "ranked.json"
+            report["ranked_comparison"]["first_provider_changes"] = []
+            p.write_text(json.dumps(report))
+            cli("verify", p, *fonts("ABCD"), ok=False)
+
+    def test_ranked_first_provider_oracle(self):
+        from census import load_faces, make_report, parse_paths
+        from ranked_orders import write
+        out = io.StringIO()
+        write(out)
+        self.assertEqual(out.getvalue(), (ROOT / "evidence/ranked-orders.csv").read_text())
+        points = sorted(map(ord, "abcdef!"))
+        paths = parse_paths([f"{n}=fixtures/{n}.ttf" for n in "ABCD"])
+        faces = load_faces(paths, points)
+        known = {"A": "abcd", "B": "abe", "C": "cdf", "D": "abe"}
+        for order in itertools.permutations(paths):
+            report = make_report(faces, points, "literal", 10000, list(order))
+            comparison = report["ranked_comparison"]
+            expected_change = {}
+            first_hits = {n: [] for n in order}
+            for cp in points:
+                hits = [n for n in order if chr(cp) in known[n]]
+                if hits:
+                    first, selected_first = hits[0], next(n for n in hits if n in ["B", "C"])
+                    cp_label = f"U+{cp:04X}"
+                    first_hits[first].append(cp_label)
+                    if first != selected_first:
+                        expected_change.setdefault((first, selected_first), []).append(cp_label)
+            returned = {(r["ranked"], r["selected"]): r["scalars"] for r in comparison["first_provider_changes"]}
+            self.assertEqual(returned, expected_change)
+            self.assertEqual({r["id"]: r["new_scalars"] for r in comparison["faces"]}, first_hits)
+            retained = [n for n in order if first_hits[n]]
+            self.assertEqual(comparison["retained"], retained)
+            self.assertEqual(comparison["excess_over_minimum_bounds"], [len(retained)-2]*2)
 
     def test_installed_smoke_when_available(self):
         path = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")

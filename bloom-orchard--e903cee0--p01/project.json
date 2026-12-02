@@ -4,7 +4,7 @@
   "project_id": "20261201-e903cee0-P01",
   "slot": "P01",
   "name": "Bloom Orchard",
-  "summary": "位块式布隆过滤器会多报多少次命中。Compare global versus blocked Bloom probes with analytic false-positive predictions and empirical occupancy mixing.",
+  "summary": "分块布隆过滤器会多报多少次命中。",
   "category": "G",
   "purpose": "Storage researchers choosing a negative membership filter",
   "main_user_action": "Sweep filter loads and locality partition sizes",
@@ -20,12 +20,14 @@
   "final_code_commit": "f1025c9dcbe6d269b33a9c89f20b5cb7b0676840",
   "demo": "evidence/summary.csv",
   "evidence": "evidence/trials.csv",
+  "iterations": "docs/iterations",
   "run": "python bloom_orchard.py study --output /tmp/bloom-results",
   "checks": [
     "python -B -m unittest discover -s tests -v"
   ],
   "research_result": "在登记范围内获得支持",
   "review": "REVIEW.md",
+  "version": "V3",
   "review_files": [
     "reviews/P01-final.md",
     "reviews/P01-method.md",

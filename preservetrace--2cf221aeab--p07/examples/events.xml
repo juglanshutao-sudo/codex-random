@@ -1,0 +1,10 @@
+<m:mets xmlns:m="http://www.loc.gov/METS/" xmlns:p="http://www.loc.gov/premis/v3">
+<m:amdSec ID="AMD1"><m:digiprovMD ID="CAPTURE"><m:mdWrap MDTYPE="PREMIS:EVENT"><m:xmlData>
+<p:event><p:eventIdentifier><p:eventIdentifierType>accession</p:eventIdentifierType><p:eventIdentifierValue>N-17</p:eventIdentifierValue></p:eventIdentifier>
+  <p:eventType>capture</p:eventType><p:eventDateTime>2026-03-17T08:00:00Z</p:eventDateTime>
+  <p:eventOutcomeInformation><p:eventOutcome>success</p:eventOutcome></p:eventOutcomeInformation>
+  <p:linkingAgentIdentifier><p:linkingAgentIdentifierType>tool</p:linkingAgentIdentifierType><p:linkingAgentIdentifierValue>capture-04</p:linkingAgentIdentifierValue><p:linkingAgentRole>executing program</p:linkingAgentRole></p:linkingAgentIdentifier>
+  <p:linkingObjectIdentifier><p:linkingObjectIdentifierType>local</p:linkingObjectIdentifierType><p:linkingObjectIdentifierValue>glass-negative</p:linkingObjectIdentifierValue><p:linkingObjectRole>source</p:linkingObjectRole></p:linkingObjectIdentifier>
+  <p:linkingObjectIdentifier><p:linkingObjectIdentifierType>barcode</p:linkingObjectIdentifierType><p:linkingObjectIdentifierValue>017</p:linkingObjectIdentifierValue><p:linkingObjectRole>outcome</p:linkingObjectRole></p:linkingObjectIdentifier>
+</p:event>
+</m:xmlData></m:mdWrap></m:digiprovMD></m:amdSec></m:mets>

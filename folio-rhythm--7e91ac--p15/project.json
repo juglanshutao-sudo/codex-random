@@ -1,0 +1,30 @@
+{
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "category": "D",
+  "purpose": "书籍设计师生成可印刷的装饰分隔线字典",
+  "main_user_action": "书籍设计师生成可印刷的装饰分隔线字典",
+  "core_mechanism": "用平面 frieze 群变换展开手写母题，裁取矢量重复单元并输出排列样张",
+  "inputs_outputs": "矢量母题与节距→SVG 接缝单元和群样张",
+  "project_path": "folio-rhythm--7e91ac--p15",
+  "keywords": [
+    "饰带群",
+    "矢量印刷",
+    "母题"
+  ],
+  "title": "果园花边字典 · Orchard rules",
+  "version": "V3",
+  "status": "研发验收通过",
+  "demo": "evidence/orchard/orchard.pdf",
+  "run": "python -B frieze.py motifs/quince.svg /tmp/quince-rules --pitch 18 --length 118",
+  "review": "reviews/README.md",
+  "research": false,
+  "demand_evidence": false,
+  "reviewers": [
+    "/root/p10"
+  ],
+  "reviewed_source": "457791157115e4cd982878cf8f316205bb25ab5b",
+  "verified_source": "79825e019ff583b569c8bd6fd5845670b323c0ec"
+}

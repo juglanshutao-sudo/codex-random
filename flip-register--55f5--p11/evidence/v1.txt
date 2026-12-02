@@ -1,0 +1,5 @@
+PASS scaled pointer drawing and drag interpolation, eraser and keyboard draw/delete.
+PASS independent PIL/zipfile decode: (280, 32), indexed transparency 0, 8960 matching indices, holds [180, 90, 80, 373, 145, 95, 110], total 1073 ms.
+PASS previous-frame ghost alpha, frame copy isolation, insert/delete, project reopen and rejected invalid file.
+PASS browser rAF playback reaches blank hold, stays at 700ms, advances at 745ms.
+PASS operated 1440×900 desktop and 390×844 touch viewport, touch cell verified, no horizontal document overflow or page errors.

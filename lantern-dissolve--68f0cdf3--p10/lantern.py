@@ -9,6 +9,7 @@ import shutil
 import sys
 import tempfile
 
+from rehearsal import audit, describe
 from render import bundle
 from score import CURVES, ScoreError, check_image, compile_show, defaults, integer, read_show, timestamp, validate
 
@@ -103,6 +104,10 @@ def parser():
     order.add_argument("sequence",nargs="+",type=int)
     check = sub.add_parser("check",help="复开清单，检查全部素材、片位与机械窗口")
     check.add_argument("show",type=Path)
+    rehearse = sub.add_parser("rehearse", help="将排练实测的走片区间与正式灯谱逐孔核对")
+    rehearse.add_argument("show", type=Path)
+    rehearse.add_argument("sheet", type=Path)
+    rehearse.add_argument("--json", action="store_true", help="打印完整机器可读结果")
     render = sub.add_parser("build",help="导出操作谱、托盘、接触印样与连续 MP4")
     render.add_argument("show",type=Path)
     render.add_argument("out",type=Path)
@@ -125,6 +130,10 @@ def main(argv=None):
             edit(args, show)
             return 0
         perf = compile_show(show,root)
+        if args.command=="rehearse":
+            result = audit(show, perf, args.sheet)
+            print(json.dumps(result, ensure_ascii=False, indent=2) if args.json else describe(result))
+            return 1 if result["conflicting_moves"] else 0
         if args.command=="build":
             integer(args.fps, "fps", 1, 120)
             with new_directory(args.out) as stage:

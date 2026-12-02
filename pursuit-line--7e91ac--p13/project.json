@@ -1,0 +1,30 @@
+{
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "category": "B",
+  "purpose": "场地自行车追逐赛逐圈决策追赶对手",
+  "main_user_action": "场地自行车追逐赛逐圈决策追赶对手",
+  "core_mechanism": "在轮换领骑、尾流节能、有限队员体能与第三位完赛计时的约束下安排配速",
+  "inputs_outputs": "赛道与行动→逐段间距、掉队记录及终局回放",
+  "project_path": "pursuit-line--7e91ac--p13",
+  "keywords": [
+    "场地追逐",
+    "轮换",
+    "第三人计时"
+  ],
+  "title": "第三轮 · Pursuit Line",
+  "version": "V3",
+  "status": "研发验收通过",
+  "demo": "evidence/branch-finish.png",
+  "run": "python3 -m http.server 8013 --bind 127.0.0.1",
+  "review": "reviews/README.md",
+  "research": false,
+  "demand_evidence": false,
+  "reviewers": [
+    "/root/p16"
+  ],
+  "reviewed_source": "6f65489a2cca57d90ab61092b3dcde0ba9becd1b",
+  "verified_source": "79825e019ff583b569c8bd6fd5845670b323c0ec"
+}

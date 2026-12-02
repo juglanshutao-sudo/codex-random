@@ -1,0 +1,546 @@
+[
+  {
+    "layout": "block/fed-12+fed-38",
+    "source": [
+      "fed-12:1",
+      "fed-12:2",
+      "fed-12:3",
+      "fed-12:4",
+      "fed-38:1",
+      "fed-38:2",
+      "fed-38:3",
+      "fed-38:4"
+    ],
+    "labels": [
+      "Hamilton",
+      "Hamilton",
+      "Hamilton",
+      "Hamilton",
+      "Madison",
+      "Madison",
+      "Madison",
+      "Madison"
+    ],
+    "paths": {
+      "constant": [
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton"
+      ],
+      "independent": [
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Madison",
+        "Madison",
+        "Madison",
+        "Madison",
+        "Hamilton"
+      ],
+      "sequence": [
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Madison",
+        "Madison",
+        "Madison",
+        "Madison",
+        "Hamilton"
+      ]
+    },
+    "metrics": {
+      "constant": {
+        "correct": 4,
+        "n": 8,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "independent": {
+        "correct": 6,
+        "n": 8,
+        "tp": 0,
+        "fp": 2,
+        "fn": 1
+      },
+      "sequence": {
+        "correct": 6,
+        "n": 8,
+        "tp": 0,
+        "fp": 2,
+        "fn": 1
+      }
+    }
+  },
+  {
+    "layout": "alternate/fed-12+fed-38",
+    "source": [
+      "fed-12:1",
+      "fed-38:1",
+      "fed-12:2",
+      "fed-38:2",
+      "fed-12:3",
+      "fed-38:3",
+      "fed-12:4",
+      "fed-38:4"
+    ],
+    "labels": [
+      "Hamilton",
+      "Madison",
+      "Hamilton",
+      "Madison",
+      "Hamilton",
+      "Madison",
+      "Hamilton",
+      "Madison"
+    ],
+    "paths": {
+      "constant": [
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton"
+      ],
+      "independent": [
+        "Hamilton",
+        "Madison",
+        "Hamilton",
+        "Madison",
+        "Hamilton",
+        "Madison",
+        "Madison",
+        "Hamilton"
+      ],
+      "sequence": [
+        "Hamilton",
+        "Madison",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Madison",
+        "Madison",
+        "Hamilton"
+      ]
+    },
+    "metrics": {
+      "constant": {
+        "correct": 4,
+        "n": 8,
+        "tp": 0,
+        "fp": 0,
+        "fn": 7
+      },
+      "independent": {
+        "correct": 6,
+        "n": 8,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1
+      },
+      "sequence": {
+        "correct": 5,
+        "n": 8,
+        "tp": 4,
+        "fp": 0,
+        "fn": 3
+      }
+    }
+  },
+  {
+    "layout": "single/fed-12",
+    "source": [
+      "fed-12:1",
+      "fed-12:2",
+      "fed-12:3",
+      "fed-12:4"
+    ],
+    "labels": [
+      "Hamilton",
+      "Hamilton",
+      "Hamilton",
+      "Hamilton"
+    ],
+    "paths": {
+      "constant": [
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton"
+      ],
+      "independent": [
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Madison"
+      ],
+      "sequence": [
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Madison"
+      ]
+    },
+    "metrics": {
+      "constant": {
+        "correct": 4,
+        "n": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "independent": {
+        "correct": 3,
+        "n": 4,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "sequence": {
+        "correct": 3,
+        "n": 4,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      }
+    }
+  },
+  {
+    "layout": "single/fed-38",
+    "source": [
+      "fed-38:1",
+      "fed-38:2",
+      "fed-38:3",
+      "fed-38:4"
+    ],
+    "labels": [
+      "Madison",
+      "Madison",
+      "Madison",
+      "Madison"
+    ],
+    "paths": {
+      "constant": [
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton"
+      ],
+      "independent": [
+        "Madison",
+        "Madison",
+        "Madison",
+        "Hamilton"
+      ],
+      "sequence": [
+        "Madison",
+        "Madison",
+        "Madison",
+        "Hamilton"
+      ]
+    },
+    "metrics": {
+      "constant": {
+        "correct": 0,
+        "n": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "independent": {
+        "correct": 3,
+        "n": 4,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "sequence": {
+        "correct": 3,
+        "n": 4,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      }
+    }
+  },
+  {
+    "layout": "block/fed-7+fed-40",
+    "source": [
+      "fed-7:1",
+      "fed-7:2",
+      "fed-7:3",
+      "fed-7:4",
+      "fed-40:1",
+      "fed-40:2",
+      "fed-40:3",
+      "fed-40:4"
+    ],
+    "labels": [
+      "Hamilton",
+      "Hamilton",
+      "Hamilton",
+      "Hamilton",
+      "Madison",
+      "Madison",
+      "Madison",
+      "Madison"
+    ],
+    "paths": {
+      "constant": [
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton"
+      ],
+      "independent": [
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Madison",
+        "Madison",
+        "Madison"
+      ],
+      "sequence": [
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Madison",
+        "Madison",
+        "Madison"
+      ]
+    },
+    "metrics": {
+      "constant": {
+        "correct": 4,
+        "n": 8,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "independent": {
+        "correct": 7,
+        "n": 8,
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "sequence": {
+        "correct": 7,
+        "n": 8,
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      }
+    }
+  },
+  {
+    "layout": "alternate/fed-7+fed-40",
+    "source": [
+      "fed-7:1",
+      "fed-40:1",
+      "fed-7:2",
+      "fed-40:2",
+      "fed-7:3",
+      "fed-40:3",
+      "fed-7:4",
+      "fed-40:4"
+    ],
+    "labels": [
+      "Hamilton",
+      "Madison",
+      "Hamilton",
+      "Madison",
+      "Hamilton",
+      "Madison",
+      "Hamilton",
+      "Madison"
+    ],
+    "paths": {
+      "constant": [
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton"
+      ],
+      "independent": [
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Madison",
+        "Hamilton",
+        "Madison",
+        "Hamilton",
+        "Madison"
+      ],
+      "sequence": [
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Madison",
+        "Hamilton",
+        "Madison",
+        "Hamilton",
+        "Madison"
+      ]
+    },
+    "metrics": {
+      "constant": {
+        "correct": 4,
+        "n": 8,
+        "tp": 0,
+        "fp": 0,
+        "fn": 7
+      },
+      "independent": {
+        "correct": 7,
+        "n": 8,
+        "tp": 5,
+        "fp": 0,
+        "fn": 2
+      },
+      "sequence": {
+        "correct": 7,
+        "n": 8,
+        "tp": 5,
+        "fp": 0,
+        "fn": 2
+      }
+    }
+  },
+  {
+    "layout": "single/fed-7",
+    "source": [
+      "fed-7:1",
+      "fed-7:2",
+      "fed-7:3",
+      "fed-7:4"
+    ],
+    "labels": [
+      "Hamilton",
+      "Hamilton",
+      "Hamilton",
+      "Hamilton"
+    ],
+    "paths": {
+      "constant": [
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton"
+      ],
+      "independent": [
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton"
+      ],
+      "sequence": [
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton"
+      ]
+    },
+    "metrics": {
+      "constant": {
+        "correct": 4,
+        "n": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "independent": {
+        "correct": 4,
+        "n": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "sequence": {
+        "correct": 4,
+        "n": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      }
+    }
+  },
+  {
+    "layout": "single/fed-40",
+    "source": [
+      "fed-40:1",
+      "fed-40:2",
+      "fed-40:3",
+      "fed-40:4"
+    ],
+    "labels": [
+      "Madison",
+      "Madison",
+      "Madison",
+      "Madison"
+    ],
+    "paths": {
+      "constant": [
+        "Hamilton",
+        "Hamilton",
+        "Hamilton",
+        "Hamilton"
+      ],
+      "independent": [
+        "Hamilton",
+        "Madison",
+        "Madison",
+        "Madison"
+      ],
+      "sequence": [
+        "Hamilton",
+        "Madison",
+        "Madison",
+        "Madison"
+      ]
+    },
+    "metrics": {
+      "constant": {
+        "correct": 0,
+        "n": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "independent": {
+        "correct": 3,
+        "n": 4,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "sequence": {
+        "correct": 3,
+        "n": 4,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      }
+    }
+  }
+]

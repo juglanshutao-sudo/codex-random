@@ -1,0 +1,56 @@
+{
+  "seeds": [
+    701,
+    702,
+    703
+  ],
+  "replications": 384,
+  "bootstrap": 1999,
+  "conditions": [
+    {
+      "name": "primary",
+      "id": 1,
+      "customers": 160,
+      "servers_a": 2,
+      "servers_b": 3,
+      "rate": 2.7,
+      "service": "exponential"
+    },
+    {
+      "name": "light",
+      "id": 2,
+      "customers": 160,
+      "servers_a": 2,
+      "servers_b": 3,
+      "rate": 0.8,
+      "service": "exponential"
+    },
+    {
+      "name": "overload",
+      "id": 3,
+      "customers": 160,
+      "servers_a": 2,
+      "servers_b": 3,
+      "rate": 3.5,
+      "service": "exponential"
+    },
+    {
+      "name": "lognormal",
+      "id": 4,
+      "customers": 160,
+      "servers_a": 2,
+      "servers_b": 3,
+      "rate": 2.7,
+      "service": "lognormal"
+    },
+    {
+      "name": "no-gain",
+      "id": 5,
+      "customers": 24,
+      "servers_a": 1,
+      "servers_b": 24,
+      "rate": 1,
+      "service": "exponential"
+    }
+  ]
+}

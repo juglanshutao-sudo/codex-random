@@ -1,0 +1,28 @@
+EF
+======================================================================
+ERROR: test_subnormal_energy (test_decay.DecayTests.test_subnormal_energy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/atelier-55f5/decay-bench--55f5--p03/test_decay.py", line 39, in test_subnormal_energy
+    result = estimate([1.0, 1.0, 2 ** -537], RATE)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/atelier-55f5/decay-bench--55f5--p03/decay.py", line 113, in estimate
+    return {"baseline": fit_window(reverse_integral(power, len(power)), rate),
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/atelier-55f5/decay-bench--55f5--p03/decay.py", line 39, in fit_window
+    db = 10 * math.log10(value / energy[0])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: math domain error
+
+======================================================================
+FAIL: test_declared_partial_frame_and_legal_padding (test_decay.DecayTests.test_declared_partial_frame_and_legal_padding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/atelier-55f5/decay-bench--55f5--p03/test_decay.py", line 55, in test_declared_partial_frame_and_legal_padding
+    self.assertEqual(run.returncode, 2)
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.062s
+
+FAILED (failures=1, errors=1)

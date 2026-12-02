@@ -1,0 +1,11 @@
+Shared terminal → Departure platform | 2025-01-03 | Australia/Brisbane | arrivals=1
+arrival   route       departure (service date/time)       route       wait_s  min_s slack_s  status / rule
+24:05:00  F           2025-01-04 00:07:00                G             120      —       —  unknown_minimum unlisted
+  arr: 2025-01-03 IN HUB0[3] stop_times.txt#12 · calendar.txt#2 · terminal=HUB0[3]
+  dep: 2025-01-04 NEXT B[1] stop_times.txt#4 · calendar_dates.txt#3 · origin=HUB0[0]
+24:05:00  F           2025-01-03 24:08:00                J             180      —       —  unknown_minimum unlisted
+  arr: 2025-01-03 IN HUB0[3] stop_times.txt#12 · calendar.txt#2 · terminal=HUB0[3]
+  dep: 2025-01-03 LATE B[1] stop_times.txt#8 · calendar.txt#2 · origin=B[1]
+24:05:00  F           2025-01-04 00:09:00                K             240      —       —  unknown_minimum unlisted
+  arr: 2025-01-03 IN HUB0[3] stop_times.txt#12 · calendar.txt#2 · terminal=HUB0[3]
+  dep: 2025-01-04 BLOCK B[1] stop_times.txt#10 · calendar_dates.txt#3 · origin=B[1]

@@ -1,4 +1,5 @@
 """A4 vector proof; contour geometry is read from the same glyph IDs as the report."""
+from textwrap import wrap
 from fontTools.pens.basePen import BasePen
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
@@ -85,10 +86,32 @@ def panel(c, item, serial, top, face, point_size, upem):
         baseline = top - 80 - i * 77
         baselines.append(baseline)
         label(c, LEFT, baseline + 5, title, "Helvetica-Bold", 8, INK)
-        label(c, LEFT, baseline - 8, description)
+        if i == 2:
+            for j, (caption, color, filled) in enumerate((("ON solid", INK, 1), ("OFF outline", RED, 0))):
+                yy = baseline - 9 - 13 * j
+                c.setStrokeColor(color)
+                c.setFillColor(color)
+                c.rect(LEFT + 1, yy, 7, 7, stroke=1, fill=filled)
+                label(c, LEFT + 13, yy, caption, "Helvetica-Bold", 8, color)
+        else:
+            label(c, LEFT, baseline - 8, description)
         line(c, 120, baseline, RIGHT, LIGHT, 0.38)
         for state in states:
             outlines(c, face, item[state], x, baseline, scale, i == 2 and state == "off")
+    overlay = baselines[-1]
+    for state, color, shift in (("off", RED, -3), ("on", INK, 3)):
+        end_x = x + item[state]["advance"][0] * scale
+        c.setStrokeColor(color)
+        c.setLineWidth(1.0)
+        c.line(end_x, overlay - 25, end_x, overlay - 25 + shift)
+    changes = item["local_changes"]
+    summary = "Glyph sequence changed; see both runs in metrics.json"
+    if changes is not None:
+        nums = [r["advance"][0] for r in changes]
+        summary = (f"Local x advances   {sum(v > 0 for v in nums)} widening / "
+                   f"{sum(v < 0 for v in nums)} tightening   |   "
+                   f"absolute movement {sum(map(abs, nums))} u   |   net {sum(nums):+d} u")
+    label(c, 126, overlay - 43, summary, "Helvetica", 8, INK)
     return dict(page_origin="bottom-left", x_pt=x, baselines_pt=baselines,
                 scale_pt_per_unit=scale)
 
@@ -99,12 +122,17 @@ def make_pdf(path, report, face):
     c.setAuthor("Typecase Proof")
     samples = report["samples"]
     pages = (len(samples) + 1) // 2
+    settings = " ".join(f"{k}={v}" for k, v in sorted(report["features"].items())) or "Defaults"
+    feature_lines = wrap(settings, width=84, break_long_words=False, break_on_hyphens=False)
+    extra = len(feature_lines) > 1
+    feature_caption = ("Full list on page " + str(pages + 1)) if extra else settings
     for page in range(pages):
         label(c, LEFT, H - 39, "TYPECASE PROOF", "Helvetica-Bold", 9, RED)
         label(c, RIGHT, H - 39, f"PLATE   {page + 1:02d} / {pages:02d}", "Courier", 9, INK, True)
         label(c, LEFT, H - 75, "Kerning register", "Times-Italic", 36, INK)
         label(c, LEFT, H - 96, f"{report['font_name']}  /  {report['size_pt']:g} pt", "Helvetica", 10, INK)
         label(c, RIGHT, H - 96, f"Latn  /  LTR  /  {report['language']}", "Courier", 9, INK, True)
+        label(c, LEFT, H - 111, "Fixed features   " + feature_caption, "Courier", 9, INK)
         for index in range(page * 2, min(page * 2 + 2, len(samples))):
             sample = samples[index]
             layout = panel(c, sample, index + 1, H - 122 - (index % 2) * 293,
@@ -122,4 +150,11 @@ def make_pdf(path, report, face):
             c.line(xx, 65, xx, 65 + (5 if n in (0, 5) else 2.5))
         label(c, RIGHT, 49, "25 mm at 100%", "Helvetica", 8, MUTED, True)
         c.showPage()
+    if extra:
+        for start in range(0, len(feature_lines), 44):
+            label(c, LEFT, H - 55, "Fixed OpenType features", "Times-Italic", 24, INK)
+            for j, entry in enumerate(feature_lines[start:start + 44]):
+                label(c, LEFT, H - 91 - 15 * j, entry, "Courier", 9, INK)
+            label(c, RIGHT, 52, f"Feature list  {1 + start // 44}", "Helvetica", 9, MUTED, True)
+            c.showPage()
     c.save()

@@ -1,0 +1,4 @@
+# Independent toy example motivated by the ordering note in CPython's grammar.
+Statement <- Assignment / Name
+Assignment <- Name "=" Name
+Name <- "x"+

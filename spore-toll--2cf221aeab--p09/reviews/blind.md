@@ -1,0 +1,5 @@
+# Blind paper play review
+
+Reviewed only the supplied image of “First flush.” The sheet lets me play with an ordinary pencil. Row/column labels let me log moves, YOU/RIVAL give the two starting positions, and small numbers distinguish rival choices from terrain. I can circle a square and cross out another each turn without covering its coordinates. For example, I circled C2 and climbed from 4 to 6 enzyme. The rival crossed out A3, priority 1. I then circled B2, bringing me to 5, and the rival crossed out A2, priority 2. B1 is then reachable and the second FRUIT gives the immediate win, leaving 4 enzyme. The distinction between adjacency anywhere in a colony and movement from its newest square is stated. Labels such as FEED and PEAT are explained near the grid. I found no obstacle to finishing this sheet.
+
+The small rule and footer lettering looks cramped and some letter spacing is uneven in this raster. On a dense later board I would want to retain legible priority numbers after marking each square. The first board contains no ROCK, so I could not test recognition of its symbol here. The ledger gives 12 writable turns, ample for the route above.

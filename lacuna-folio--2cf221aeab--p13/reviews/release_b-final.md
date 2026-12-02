@@ -1,0 +1,5 @@
+# P13 independent final retest
+
+Verdict: **ACCEPT**. Private git archive of ad1f02195c3747ded6e30d7ee2449ecdd8116d73.
+
+CLOSED both prior findings. I recreated the 80,005-byte, 16,001-line source and generated all 1,001 A4 plates. Sorting names yielded plate-0001.svg through plate-1001.svg, with the matching i / 1001 footer at every position. Trailing-space witness names failed during creation and load, while East West succeeded. ./verify.sh passed seven tests. My 52-token CRLF/tab source with repeated accents and XML punctuation was fully restored; its four plates contained the expected six public occurrences and 46 geometrical erasures. I exported TEI in both directions and reconstructed the target edition's retained IDs and break states from the base; checked all variant UTF-8 spans and retained words. Fresh Inkscape proofs of Tide table and Paper watch were legible with 1/1 markers. Paper watch's four retained lines read “A girl drew islands / Only the smallest island / folded the paper / into wings.” No full publisher-specific TEI schema test or physical print was undertaken.

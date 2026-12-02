@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "title": "The Light at Low Water",
+  "subject": "beacon",
+  "angles": [
+    8,
+    64,
+    121,
+    167,
+    36,
+    94,
+    144
+  ],
+  "states": [
+    {
+      "name": "Soundings",
+      "tools": [
+        {
+          "field": "air-and-water",
+          "pressure": 1
+        }
+      ]
+    },
+    {
+      "name": "Light through salt air",
+      "tools": [
+        {
+          "field": "weather-and-beam",
+          "pressure": 1
+        }
+      ]
+    },
+    {
+      "name": "Lantern and wake",
+      "tools": [
+        {
+          "field": "lamp-and-wake",
+          "pressure": 1
+        },
+        {
+          "path": [
+            [
+              0.692,
+              0.264
+            ],
+            [
+              0.703,
+              0.265
+            ],
+            [
+              0.719,
+              0.265
+            ],
+            [
+              0.739,
+              0.264
+            ]
+          ],
+          "radius": 0.0011,
+          "pressure": 0.57
+        }
+      ]
+    }
+  ]
+}

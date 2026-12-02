@@ -1,0 +1,15 @@
+test_blank_zone_and_neighbor_separation (test_bands.ProposalTests.test_blank_zone_and_neighbor_separation) ... ok
+test_real_draft_roundtrip (test_bands.ProposalTests.test_real_draft_roundtrip) ... ok
+test_all_crops_match_the_declared_source_pixels (test_scribe.CorpusWorkflow.test_all_crops_match_the_declared_source_pixels) ... ok
+test_binary_otsu_stays_stable_on_large_regions (test_scribe.CorpusWorkflow.test_binary_otsu_stays_stable_on_large_regions) ... ok
+test_distinct_identity_for_unlabeled_box (test_scribe.CorpusWorkflow.test_distinct_identity_for_unlabeled_box) ... ok
+test_review_rejects_missing_or_stale_entries (test_scribe.CorpusWorkflow.test_review_rejects_missing_or_stale_entries) ... ok
+test_saved_override_identifies_one_actual_model_error (test_scribe.CorpusWorkflow.test_saved_override_identifies_one_actual_model_error) ... ok
+test_train_and_test_disjoint_and_confusion_matches (test_scribe.CorpusWorkflow.test_train_and_test_disjoint_and_confusion_matches) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.614s
+
+OK
+proposed 8 lines in 2 zones; inspect boxes.png and regions.csv
+added estor_rechtsgelehrsamkeit02_1758_0819/own-box; 431 region rows

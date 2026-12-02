@@ -1,0 +1,126 @@
+{
+  "P13": {
+    "n + n": [
+      "(n+n)"
+    ],
+    "n + n + n": [
+      "(n+(n+n))",
+      "((n+n)+n)"
+    ]
+  },
+  "P14": {
+    "input": [
+      ":020000040001F9",
+      ":0200000041427B",
+      ":0200000460009A",
+      ":0100100043AC",
+      ":00000001FF"
+    ],
+    "srecord_data": [
+      "S30700010000414274",
+      "S306600000104346"
+    ],
+    "corrupt_checksum_exit": 1
+  },
+  "P15": {
+    "library": "libavutil.so.59",
+    "29.97": [
+      [
+        1799,
+        "00:00:59;29"
+      ],
+      [
+        1800,
+        "00:01:00;02"
+      ],
+      [
+        17981,
+        "00:09:59;29"
+      ],
+      [
+        17982,
+        "00:10:00;00"
+      ],
+      [
+        107892,
+        "01:00:00;00"
+      ]
+    ],
+    "59.94": [
+      [
+        3599,
+        "00:00:59;59"
+      ],
+      [
+        3600,
+        "00:01:00;04"
+      ],
+      [
+        35964,
+        "00:10:00;00"
+      ]
+    ]
+  },
+  "P16": [
+    {
+      "zone": "America/New_York",
+      "local": "2024-03-10T02:30",
+      "utc": []
+    },
+    {
+      "zone": "America/New_York",
+      "local": "2024-11-03T01:30",
+      "utc": [
+        "2024-11-03T05:30:00+00:00",
+        "2024-11-03T06:30:00+00:00"
+      ]
+    },
+    {
+      "zone": "Australia/Lord_Howe",
+      "local": "2024-04-07T01:45",
+      "utc": [
+        "2024-04-06T14:45:00+00:00",
+        "2024-04-06T15:15:00+00:00"
+      ]
+    },
+    {
+      "zone": "Pacific/Apia",
+      "local": "2011-12-30T12:00",
+      "utc": []
+    },
+    {
+      "zone": "Asia/Kathmandu",
+      "local": "2024-11-03T01:30",
+      "utc": [
+        "2024-11-02T19:45:00+00:00"
+      ]
+    }
+  ],
+  "ALT": {
+    "sqlite": "3.53.1",
+    "unindexed": {
+      "plan": [
+        "SEARCH accounts USING INTEGER PRIMARY KEY (rowid=?)",
+        "SCAN visits"
+      ],
+      "progress_callbacks_n1": 20624,
+      "rows": [
+        [
+          5
+        ]
+      ]
+    },
+    "indexed": {
+      "plan": [
+        "SEARCH accounts USING INTEGER PRIMARY KEY (rowid=?)",
+        "SEARCH visits USING COVERING INDEX visit_day (a=? AND day>? AND day<?)"
+      ],
+      "progress_callbacks_n1": 38,
+      "rows": [
+        [
+          5
+        ]
+      ]
+    }
+  }
+}

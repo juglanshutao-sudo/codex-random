@@ -10,15 +10,21 @@
   "core_mechanism": "边面关联分解边界链、非流形和同向接缝",
   "inputs_outputs": "OBJ → 边界链和问题面标识",
   "exploratory": false,
-  "version": "V1",
-  "status": "独立评审中",
-  "release_ready": false,
-  "verified_commit": null,
+  "version": "V3",
+  "status": "独立复验通过",
+  "release_ready": true,
+  "verified_commit": "c44d70e7cf6f8e57d48e985e557eb2abdc1fe722",
   "code_commits": {
-    "V1": "77c500ab6df91c525477fe2f4b12cb6b9e113dea"
+    "V1": "77c500ab6df91c525477fe2f4b12cb6b9e113dea",
+    "final": "c44d70e7cf6f8e57d48e985e557eb2abdc1fe722"
   },
   "demo": "examples/collar.obj",
   "run": "python3 mesh_hem.py examples/collar.obj --allow-boundary",
   "demand_evidence": "README.md",
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "verified_result": "36 面接管的两个开口各有 12 条边，半扭转带给出可沿原面验证的矛盾环。",
+  "reviewers": [
+    "/root",
+    "/root/audit_method"
+  ]
 }

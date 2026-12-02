@@ -68,7 +68,20 @@ def sample_proof(s, source, sheet):
     proof[visible] = sampled
     sx,sy = np.broadcast_arrays(fx*w-.5,fy*h-.5)
     target = bilinear(source,sx[visible],sy[visible])
-    mean_error = float(np.abs(sampled.astype(float)-target).mean()) if sampled.size else None
+    local_mean = None
+    worst_tile = None
+    mean_error = None
+    if sampled.size:
+        errors = np.abs(sampled.astype(float)-target).mean(axis=1)
+        mean_error = float(errors.mean())
+        # Preserve small defect signals that whole-frame averaging can hide.
+        ids = (yy[visible]*8//ph)*8 + (xx[visible]*8//pw)
+        tile_counts = np.bincount(ids,minlength=64)
+        sums = np.bincount(ids,weights=errors,minlength=64)
+        averages = np.divide(sums,tile_counts,out=np.full(64,-1.),where=tile_counts>0)
+        i = int(averages.argmax())
+        local_mean = float(averages[i])
+        worst_tile = [i%8, i//8]
     counts = {name:int((status==i).sum()) for i,name in enumerate(STATUS)}
     # Independent contact recovery from a sparse array of accepted camera rays.
     select = visible & (xx % 19 == 0) & (yy % 23 == 0)
@@ -77,6 +90,7 @@ def sample_proof(s, source, sheet):
     report = {
         "proof_pixels": [pw,ph], "camera_samples": counts, "visible_fraction": float(visible.mean()),
         "visible_rgb_mean_absolute_error_0_255": mean_error,
+        "worst_visible_tile_mae_0_255": local_mean, "worst_tile_xy_8x8": worst_tile,
         "cross_check": {"rays": int(select.sum()), "recovered": int(valid.sum()),
                         "max_screen_residual_mm": float(error.max()) if len(error) else None},
         "mask_rgb": dict(zip(STATUS, MASK))}
@@ -120,10 +134,31 @@ def draw_plate(path,s,paper):
         c.drawCentredString(cx,cy-r*.48,f"DIA {2*r:g} mm")
     c.setFillColor(HexColor(dark))
     c.setStrokeColor(HexColor(dark))
-    c.setFont("Vera-Bold",3)
-    c.drawString(8,6,"VIEW FROM THIS EDGE")
-    c.setFont("Vera",2.8)
-    c.drawString(55,6,f"Eye {s.eye_height:g} mm above paper   /   {s.distance:g} mm from axis   /   mirror height {s.mirror_height:g} mm")
+    # Side elevation: the verticals denote the actual measurement endpoints.
+    c.setFont("Vera-Bold",3.2)
+    c.drawString(8,7.0,"VIEW FROM THIS EDGE")
+    c.setFont("Vera",2.45)
+    c.drawString(8,3.0,"Side view  /  not to scale")
+    ax,eye,ground=60.,83.,3.3
+    c.line(ax-3,ground,eye+2,ground)
+    c.setDash(.65,.55)
+    c.line(ax,ground,ax,10.3)
+    c.line(eye,ground,eye,10.0)
+    c.line(ax+1.5,6.8,eye,10.0)
+    c.setDash()
+    c.rect(ax-1.5,ground,3.,5.2)
+    eye_shape=c.beginPath()
+    eye_shape.moveTo(eye-2.2,10.)
+    eye_shape.curveTo(eye-1.,11.75,eye+1.,11.75,eye+2.2,10.)
+    eye_shape.curveTo(eye+1.,8.25,eye-1.,8.25,eye-2.2,10.)
+    c.drawPath(eye_shape,stroke=1)
+    c.circle(eye,10.,.55,fill=1,stroke=0)
+    c.setFont("Vera-Bold",3.05)
+    c.drawString(92,7.1,f"Eye height  {s.eye_height:g} mm")
+    c.drawString(157,7.1,f"Mirror height  {s.mirror_height:g} mm")
+    c.setFont("Vera",2.85)
+    c.drawString(92,3.0,f"From axis  {s.distance:g} mm horizontally")
+    c.drawString(157,3.0,f"Aim  {s.aim:g} mm above paper")
     c.line(w-31,7,w-11,7)
     for i in range(5):
         x=w-31+i*5
@@ -142,7 +177,7 @@ def make(path, dest, setup, dpi):
     source = read_source(path)
     sheet = print_pixels(setup,source,dpi)
     proof, mask, measures = sample_proof(setup,source,sheet)
-    report = {"schema":1, "model":"finite_eye_ideal_cylindrical_sidewall",
+    report = {"schema":2, "model":"finite_eye_ideal_cylindrical_sidewall",
               "source_name":path.name, "source_sha256":hashlib.sha256(path.read_bytes()).hexdigest(),
               "source_pixels":[source.shape[1],source.shape[0]],
               "setup_mm":asdict(setup), "requested_dpi":dpi,
@@ -152,6 +187,7 @@ def make(path, dest, setup, dpi):
         bundle = Path(scratch)/"edition"
         bundle.mkdir()
         draw_plate(bundle/"plate.pdf",setup,sheet)
+        report["pdf_sha256"] = hashlib.sha256((bundle/"plate.pdf").read_bytes()).hexdigest()
         Image.fromarray(proof).save(bundle/"mirror.png")
         Image.fromarray(mask).save(bundle/"visibility.png")
         (bundle/"report.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
@@ -184,7 +220,9 @@ def main(argv=None):
     except (ValueError,OSError,UnidentifiedImageError,Image.DecompressionBombError) as error:
         parser.exit(2,f"圆镜摹印：{error}\n")
     pct=report["visible_fraction"]
-    print(f"{args.out}/plate.pdf  ·  目标画面可见 {pct:.2%}  ·  回读见 mirror.png")
+    visible = report["camera_samples"]["visible"]
+    total = sum(report["camera_samples"].values())
+    print(f"{args.out}/plate.pdf  ·  目标画面可见 {visible}/{total}（{pct:.4%}）  ·  回读见 mirror.png")
     if pct < 1:
         print("阴影线标记缺失画面。请查看 report.json 的原因，再调整纸张、镜高或画框。")
 

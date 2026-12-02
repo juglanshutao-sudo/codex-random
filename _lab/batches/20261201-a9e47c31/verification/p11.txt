@@ -1,0 +1,21 @@
+p11 needle-align--a9e47c31--p11
+Code snapshot eebec1ac12ebb72e3656c6c420bb7e2329f13d0d
+Extracted from git archive into a fresh temporary directory.
+$ python3 -B -m unittest discover -s tests -v
+test_fitted_parameters_reflect_observations (test_core.Core.test_fitted_parameters_reflect_observations) ... ok
+test_gap_only_has_single_path (test_core.Core.test_gap_only_has_single_path) ... ok
+test_infers_split_and_supplies_second_path (test_core.Core.test_infers_split_and_supplies_second_path) ... ok
+test_review_anchor_forces_decision (test_core.Core.test_review_anchor_forces_decision) ... ok
+test_locked_only_and_threshold (test_export.Export.test_locked_only_and_threshold) ... ok
+test_tmx_escapes_and_omits_empty_units (test_export.Export.test_tmx_escapes_and_omits_empty_units) ... ok
+test_train_align_inspect_correct_score (test_flow.Workflow.test_train_align_inspect_correct_score) ... ok
+test_brute_force_scores_and_edge_probabilities (test_paths.Paths.test_brute_force_scores_and_edge_probabilities) ... ok
+test_renamed_training_document_is_rejected (test_review.SavedReview.test_renamed_training_document_is_rejected) ... ok
+test_score_rejects_bad_order_and_forged_segment (test_review.SavedReview.test_score_rejects_bad_order_and_forged_segment) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.897s
+
+OK
+
+exit 0

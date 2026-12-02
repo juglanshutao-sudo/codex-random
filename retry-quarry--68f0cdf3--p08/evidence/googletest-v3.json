@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "run_order": [
+    "normal",
+    "include-disabled"
+  ],
+  "counts": {
+    "flaky": 0,
+    "persistent": 1,
+    "single-failure": 1,
+    "missing": 0,
+    "ambiguous": 0,
+    "skipped": 2
+  },
+  "tests": [
+    {
+      "identity": {
+        "scope": "gtest-linux",
+        "suite": [
+          [
+            "",
+            "AllTests"
+          ],
+          [
+            "",
+            "Ledger"
+          ]
+        ],
+        "xml_namespace": "",
+        "classname": "Ledger",
+        "file": "batch_test.cc",
+        "name": "Balance"
+      },
+      "flags": [],
+      "runs": {
+        "normal": {
+          "state": "pass",
+          "records": [
+            {
+              "path": "normal.xml",
+              "case": 4,
+              "attempts": [
+                "pass"
+              ],
+              "markers": [],
+              "conflicts": [],
+              "attributes": {
+                "status": "run",
+                "result": "completed"
+              }
+            }
+          ]
+        },
+        "include-disabled": {
+          "state": "pass",
+          "records": [
+            {
+              "path": "include-disabled.xml",
+              "case": 4,
+              "attempts": [
+                "pass"
+              ],
+              "markers": [],
+              "conflicts": [],
+              "attributes": {
+                "status": "run",
+                "result": "completed"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "identity": {
+        "scope": "gtest-linux",
+        "suite": [
+          [
+            "",
+            "AllTests"
+          ],
+          [
+            "",
+            "Ledger"
+          ]
+        ],
+        "xml_namespace": "",
+        "classname": "Ledger",
+        "file": "batch_test.cc",
+        "name": "DISABLED_Release"
+      },
+      "flags": [
+        "single-failure",
+        "skipped"
+      ],
+      "runs": {
+        "normal": {
+          "state": "skipped",
+          "records": [
+            {
+              "path": "normal.xml",
+              "case": 1,
+              "attempts": [
+                "skipped"
+              ],
+              "markers": [],
+              "conflicts": [],
+              "attributes": {
+                "status": "notrun",
+                "result": "suppressed"
+              }
+            }
+          ]
+        },
+        "include-disabled": {
+          "state": "failed",
+          "records": [
+            {
+              "path": "include-disabled.xml",
+              "case": 1,
+              "attempts": [
+                "failure"
+              ],
+              "markers": [
+                {
+                  "tag": "failure",
+                  "message": "batch_test.cc:4\nFailed\nrelease check failed\n",
+                  "type": ""
+                }
+              ],
+              "conflicts": [],
+              "attributes": {
+                "status": "run",
+                "result": "completed"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "identity": {
+        "scope": "gtest-linux",
+        "suite": [
+          [
+            "",
+            "AllTests"
+          ],
+          [
+            "",
+            "Ledger"
+          ]
+        ],
+        "xml_namespace": "",
+        "classname": "Ledger",
+        "file": "batch_test.cc",
+        "name": "Remote"
+      },
+      "flags": [
+        "skipped"
+      ],
+      "runs": {
+        "normal": {
+          "state": "skipped",
+          "records": [
+            {
+              "path": "normal.xml",
+              "case": 3,
+              "attempts": [
+                "skipped"
+              ],
+              "markers": [
+                {
+                  "tag": "skipped",
+                  "message": "batch_test.cc:13\nremote transport unavailable\n",
+                  "type": ""
+                }
+              ],
+              "conflicts": [],
+              "attributes": {
+                "status": "run",
+                "result": "skipped"
+              }
+            }
+          ]
+        },
+        "include-disabled": {
+          "state": "skipped",
+          "records": [
+            {
+              "path": "include-disabled.xml",
+              "case": 3,
+              "attempts": [
+                "skipped"
+              ],
+              "markers": [
+                {
+                  "tag": "skipped",
+                  "message": "batch_test.cc:13\nremote transport unavailable\n",
+                  "type": ""
+                }
+              ],
+              "conflicts": [],
+              "attributes": {
+                "status": "run",
+                "result": "skipped"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "identity": {
+        "scope": "gtest-linux",
+        "suite": [
+          [
+            "",
+            "AllTests"
+          ],
+          [
+            "",
+            "Ledger"
+          ]
+        ],
+        "xml_namespace": "",
+        "classname": "Ledger",
+        "file": "batch_test.cc",
+        "name": "Validation"
+      },
+      "flags": [
+        "persistent"
+      ],
+      "runs": {
+        "normal": {
+          "state": "failed",
+          "records": [
+            {
+              "path": "normal.xml",
+              "case": 2,
+              "attempts": [
+                "failure"
+              ],
+              "markers": [
+                {
+                  "tag": "failure",
+                  "message": "batch_test.cc:8\nExpected equality of these values:\n  3 + 4\n    Which is: 7\n  8\n",
+                  "type": ""
+                },
+                {
+                  "tag": "failure",
+                  "message": "batch_test.cc:9\nExpected equality of these values:\n  4 + 5\n    Which is: 9\n  10\n",
+                  "type": ""
+                }
+              ],
+              "conflicts": [],
+              "attributes": {
+                "status": "run",
+                "result": "completed"
+              }
+            }
+          ]
+        },
+        "include-disabled": {
+          "state": "failed",
+          "records": [
+            {
+              "path": "include-disabled.xml",
+              "case": 2,
+              "attempts": [
+                "failure"
+              ],
+              "markers": [
+                {
+                  "tag": "failure",
+                  "message": "batch_test.cc:8\nExpected equality of these values:\n  3 + 4\n    Which is: 7\n  8\n",
+                  "type": ""
+                },
+                {
+                  "tag": "failure",
+                  "message": "batch_test.cc:9\nExpected equality of these values:\n  4 + 5\n    Which is: 9\n  10\n",
+                  "type": ""
+                }
+              ],
+              "conflicts": [],
+              "attributes": {
+                "status": "run",
+                "result": "completed"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "gate": {
+    "limits": {
+      "flaky": 0
+    },
+    "violations": []
+  }
+}

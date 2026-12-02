@@ -11,9 +11,11 @@ import tempfile
 from PIL import Image
 
 from artwork import sample
-from formats import parse_depth, read_depth
+from formats import LIMIT, parse_depth, read_depth
 from geometry import Geometry, process
 from printing import proof, sheet_size
+from recover import recover
+from plate_quality import visible_plate
 
 PALETTES = {
     'lagoon': ('102f3b','1d5965','39928b','90c1aa','efd8aa','e88b68'),
@@ -73,10 +75,34 @@ def verify(dest, alternative):
         if art.size != (depth.width,depth.height):
             print("图像尺寸与源深度不一致",file=sys.stderr)
             return 1
-        pixels = memoryview(art.convert('RGB').convert('RGBA').tobytes()).cast('I')
+        visible, issue = visible_plate(art)
+        if issue:
+            print(json.dumps(dict(status=issue, passed=False)))
+            return 1
+        pixels = memoryview(visible.convert('RGBA').tobytes()).cast('I')
     _, metrics = process(depth,g,pixels=pixels)
     print(json.dumps(metrics,ensure_ascii=False,indent=2))
     return 0 if metrics['passed'] else 1
+
+
+def reveal(source, dest, near, far):
+    if dest.exists():
+        raise ValueError("校样目录已存在，请指定新目录")
+    with Image.open(source) as art:
+        if art.width * art.height > LIMIT:
+            raise ValueError("图片超过 600 万像素")
+        shifts, confidence, visual, metrics = recover(art, near, far)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=dest.parent,prefix='.stereofold-') as tmp:
+        work = Path(tmp)/'proof'
+        work.mkdir()
+        shifts.save(work/'shifts.png')
+        confidence.save(work/'confidence.png')
+        visual.save(work/'recovered.png')
+        save_json(work/'recovery.json',metrics)
+        work.rename(dest)
+    print(f"{dest}/recovered.png  ·  可估视差 {metrics['estimated_cells']}/{metrics['eligible_cells']} 个内部格点")
+    return 0
 
 
 def main(args=None):
@@ -98,8 +124,15 @@ def main(args=None):
     v = sub.add_parser('verify',help='直接解码点图，核对深度对应关系')
     v.add_argument('bundle',type=Path)
     v.add_argument('--art',type=Path,help='改用同尺寸无损点图进行对照')
+    r = sub.add_parser('reveal',help='只从无损点图估计视差，透明区域表示证据不足')
+    r.add_argument('art',type=Path)
+    r.add_argument('output',type=Path,help='将创建的新校样目录')
+    r.add_argument('--near-px',required=True,type=int,help='搜索起点，单位像素')
+    r.add_argument('--far-px',required=True,type=int,help='搜索终点，单位像素')
     opts = p.parse_args(args)
     try:
+        if opts.command=='reveal':
+            return reveal(opts.art,opts.output,opts.near_px,opts.far_px)
         if opts.command=='verify':
             return verify(opts.bundle,opts.art)
         geom = Geometry(opts.dpi,opts.eye_mm,opts.view_mm,opts.near_mm,opts.far_mm)

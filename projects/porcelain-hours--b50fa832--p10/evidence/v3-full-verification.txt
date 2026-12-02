@@ -1,0 +1,268 @@
+test_guide_follows_the_opening_and_transposed_final_answer (test_listening.ListeningEdition.test_guide_follows_the_opening_and_transposed_final_answer) ... ok
+test_published_cues_reproduce_the_current_event_score (test_listening.ListeningEdition.test_published_cues_reproduce_the_current_event_score) ... ok
+test_edition_and_return (test_porcelain.PerformanceTests.test_edition_and_return) ... ok
+test_materials_are_distinct_at_one_pitch (test_porcelain.PerformanceTests.test_materials_are_distinct_at_one_pitch) ... ok
+test_pcm24_byte_order_and_oversampled_peak (test_porcelain.PerformanceTests.test_pcm24_byte_order_and_oversampled_peak) ... ok
+test_score_round_trip_and_damaged_records (test_porcelain.PerformanceTests.test_score_round_trip_and_damaged_records) ... ok
+test_seed_changes_the_middle_preserves_bookends (test_porcelain.PerformanceTests.test_seed_changes_the_middle_preserves_bookends) ... ok
+test_aliases_rejected_before_render (test_release.OutputSafetyTests.test_aliases_rejected_before_render) ... ok
+test_failing_encoder_preserves_output_and_cleans_temporary (test_release.OutputSafetyTests.test_failing_encoder_preserves_output_and_cleans_temporary) ... ok
+test_restore_checks_edition_identity_before_replacing_wav (test_release.OutputSafetyTests.test_restore_checks_edition_identity_before_replacing_wav) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.421s
+
+OK
+244.000 s, 48000 Hz, PCM24 stereo → /tmp/porcelain-release-b50-final/edition.wav
+ab74efd9d12f5796fdbb4afaf6ff884a40db8b72c4578fbfd9248b00ed1c4a66 /tmp/porcelain-release-b50-final/restored.wav
+4798125741cbc9ec20df6b60072abe230f00641a6e78f129cced6d5e065cdacb  edition/porcelain-hours.flac
+ab74efd9d12f5796fdbb4afaf6ff884a40db8b72c4578fbfd9248b00ed1c4a66  /tmp/porcelain-release-b50-final/edition.wav
+ab74efd9d12f5796fdbb4afaf6ff884a40db8b72c4578fbfd9248b00ed1c4a66  /tmp/porcelain-release-b50-final/restored.wav
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "pcm_s24le",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bits_per_sample": 24,
+            "duration_ts": 11712000
+        }
+    ]
+}
+244.000 s, 48000 Hz, PCM24 stereo → /tmp/porcelain-release-b50-final/811-repeat.wav
+244.000 s, 48000 Hz, PCM24 stereo → /tmp/porcelain-release-b50-final/73.wav
+244.000 s, 48000 Hz, PCM24 stereo → /tmp/porcelain-release-b50-final/2601.wav
+{
+    "streams": [
+        {
+            "tags": {
+                "encoder": "Lavf61.7.103"
+            }
+        }
+    ],
+    "format": {
+
+    }
+}
+CRITICAL: You are using the SDL disk i/o audio driver!
+CRITICAL:  Writing to file [/tmp/porcelain-release-b50-final/played.pcm].
+{
+  "masters": [
+    {
+      "seed": 811,
+      "frames": 11712000,
+      "pcm_sha256": "1515453940331b149e1df4dc1e7e33df0811d8e3634f0763b1542bd4a844f8aa",
+      "true_peak_dbtp_4x": -1.8,
+      "sections": [
+        {
+          "section": "I. An empty place",
+          "strikes": 35,
+          "seats": [
+            "Celadon",
+            "Cobalt",
+            "Foot",
+            "Lip",
+            "Moon"
+          ],
+          "rms_dbfs": -25.873
+        },
+        {
+          "section": "II. Turning wheel",
+          "strikes": 159,
+          "seats": [
+            "Celadon",
+            "Cobalt",
+            "Crackle",
+            "Foot",
+            "Lip",
+            "Moon"
+          ],
+          "rms_dbfs": -19.423
+        },
+        {
+          "section": "III. The last vessel",
+          "strikes": 26,
+          "seats": [
+            "Celadon",
+            "Cobalt",
+            "Crackle",
+            "Foot",
+            "Lip",
+            "Moon"
+          ],
+          "rms_dbfs": -26.037
+        }
+      ],
+      "leading_zero_frames": 21601,
+      "trailing_zero_frames": 32160,
+      "last_second_rms_dbfs": -142.515,
+      "left_right_correlation": 0.94539
+    },
+    {
+      "seed": 811,
+      "frames": 11712000,
+      "pcm_sha256": "1515453940331b149e1df4dc1e7e33df0811d8e3634f0763b1542bd4a844f8aa",
+      "true_peak_dbtp_4x": -1.8,
+      "sections": [
+        {
+          "section": "I. An empty place",
+          "strikes": 35,
+          "seats": [
+            "Celadon",
+            "Cobalt",
+            "Foot",
+            "Lip",
+            "Moon"
+          ],
+          "rms_dbfs": -25.873
+        },
+        {
+          "section": "II. Turning wheel",
+          "strikes": 159,
+          "seats": [
+            "Celadon",
+            "Cobalt",
+            "Crackle",
+            "Foot",
+            "Lip",
+            "Moon"
+          ],
+          "rms_dbfs": -19.423
+        },
+        {
+          "section": "III. The last vessel",
+          "strikes": 26,
+          "seats": [
+            "Celadon",
+            "Cobalt",
+            "Crackle",
+            "Foot",
+            "Lip",
+            "Moon"
+          ],
+          "rms_dbfs": -26.037
+        }
+      ],
+      "leading_zero_frames": 21601,
+      "trailing_zero_frames": 32160,
+      "last_second_rms_dbfs": -142.515,
+      "left_right_correlation": 0.94539
+    },
+    {
+      "seed": 73,
+      "frames": 11712000,
+      "pcm_sha256": "c893043b178179c16e641b3f32814dfcca5c1b8fff43ebcceb8b9139e6ae2306",
+      "true_peak_dbtp_4x": -1.8,
+      "sections": [
+        {
+          "section": "I. An empty place",
+          "strikes": 35,
+          "seats": [
+            "Celadon",
+            "Cobalt",
+            "Foot",
+            "Lip",
+            "Moon"
+          ],
+          "rms_dbfs": -27.513
+        },
+        {
+          "section": "II. Turning wheel",
+          "strikes": 159,
+          "seats": [
+            "Celadon",
+            "Cobalt",
+            "Crackle",
+            "Foot",
+            "Lip",
+            "Moon"
+          ],
+          "rms_dbfs": -21.177
+        },
+        {
+          "section": "III. The last vessel",
+          "strikes": 26,
+          "seats": [
+            "Celadon",
+            "Cobalt",
+            "Crackle",
+            "Foot",
+            "Lip",
+            "Moon"
+          ],
+          "rms_dbfs": -27.704
+        }
+      ],
+      "leading_zero_frames": 21601,
+      "trailing_zero_frames": 32160,
+      "last_second_rms_dbfs": -143.77,
+      "left_right_correlation": 0.94458
+    },
+    {
+      "seed": 2601,
+      "frames": 11712000,
+      "pcm_sha256": "a6e3ee0c44a704e22e6fa9e407a87d331d10a50a36a9f9930987f40e0c5b81e8",
+      "true_peak_dbtp_4x": -1.8,
+      "sections": [
+        {
+          "section": "I. An empty place",
+          "strikes": 35,
+          "seats": [
+            "Celadon",
+            "Cobalt",
+            "Foot",
+            "Lip",
+            "Moon"
+          ],
+          "rms_dbfs": -27.592
+        },
+        {
+          "section": "II. Turning wheel",
+          "strikes": 159,
+          "seats": [
+            "Celadon",
+            "Cobalt",
+            "Crackle",
+            "Foot",
+            "Lip",
+            "Moon"
+          ],
+          "rms_dbfs": -21.244
+        },
+        {
+          "section": "III. The last vessel",
+          "strikes": 26,
+          "seats": [
+            "Celadon",
+            "Cobalt",
+            "Crackle",
+            "Foot",
+            "Lip",
+            "Moon"
+          ],
+          "rms_dbfs": -27.83
+        }
+      ],
+      "leading_zero_frames": 21601,
+      "trailing_zero_frames": 32160,
+      "last_second_rms_dbfs": -143.811,
+      "left_right_correlation": 0.94462
+    }
+  ],
+  "mean_absolute_1s_envelope_difference_db_120_165": {
+    "73": 1.7653,
+    "2601": 1.8653
+  },
+  "playback": {
+    "verified_stereo_frames": 11712000,
+    "pcm16_sha256": "bf7ebe75e4978bc276725873315eb4a43e363bcf15424b3eb514ca96b3af3965",
+    "leading_buffer_frames": 2048,
+    "trailing_buffer_frames": 2560
+  }
+}

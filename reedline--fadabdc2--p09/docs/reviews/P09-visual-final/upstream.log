@@ -1,0 +1,9 @@
+Printed capture diagrams, strong/weak grid, opening, compulsory capture, quiet turn, history restrictions, voluntary stopping and AI immediate win passed.
+Counterplay fixture: greedy captures 3 and concedes 3; Basalt captures 2 and concedes at most 1.
+The fork | A takes f3,g3 / W takes c3 | 6 legal turns | sole one-turn clear: d3–e3A e3–d4W d4–e5W
+Crosscurrent | A takes f3,g3 / W takes c3 | 13 legal turns | sole one-turn clear: d3–e3W e3–f4W f4–f5W f5–g5A g5–g4A
+Scorebook validated partial, stopped and solved relays; rejected fabricated and post-terminal steps.
+Live play and file replay share tested threefold and 80-quiet-turn adjudication.
+The fork · unique one-turn clear · d3–e3A e3–d4W d4–e5W
+Crosscurrent · unique one-turn clear · d3–e3W e3–f4W f4–f5W f5–g5A g5–g4A
+Chromium desktop and touch passed: Basalt wins in 29 individual steps; 21 human clicks.

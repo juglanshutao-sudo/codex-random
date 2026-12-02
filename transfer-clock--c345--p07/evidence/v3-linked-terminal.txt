@@ -1,0 +1,5 @@
+Shared terminal → Shared terminal | 2025-01-03 | Australia/Brisbane | arrivals=1
+arrival   route       departure (service date/time)       route       wait_s  min_s slack_s  status / rule
+24:05:00  F           2025-01-04 00:06:00                G              60      —       —  review_linked_trips transfers.txt#3/type=4
+  arr: 2025-01-03 IN HUB0[3] stop_times.txt#12 · calendar.txt#2 · terminal=HUB0[3]
+  dep: 2025-01-04 NEXT HUB0[0] stop_times.txt#13 · calendar_dates.txt#3 · origin=HUB0[0]

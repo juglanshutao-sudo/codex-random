@@ -1,0 +1,92 @@
+{
+  "P13": {
+    "cpython": [
+      "Good",
+      "Left",
+      "Right",
+      "Basis",
+      "object"
+    ],
+    "perl": [
+      "Good",
+      "Left",
+      "Right",
+      "Basis"
+    ],
+    "inconsistent": "Cannot create a consistent method resolution\norder (MRO) for bases Left, Right"
+  },
+  "P15": {
+    "external_cases": [
+      {
+        "z": 24,
+        "k": 3,
+        "computed": 7.716461534133792,
+        "KG_table_mm": 7.7165,
+        "abs_error_mm": 3.8465866207815225e-05
+      },
+      {
+        "z": 30,
+        "k": 4,
+        "computed": 10.75262620545232,
+        "KG_table_mm": 10.7526,
+        "abs_error_mm": 2.6205452320127165e-05
+      },
+      {
+        "z": 64,
+        "k": 8,
+        "computed": 23.0373402861014,
+        "KG_table_mm": 23.0373,
+        "abs_error_mm": 4.0286101402386976e-05
+      }
+    ],
+    "theoretical_x": 0.25,
+    "span_after_0.1mm_reference_thinning": 10.829667015036563,
+    "inferred_x_if_thinning_ignored": 0.11262612902726873
+  },
+  "P16": {
+    "coeff_q4": [
+      -12,
+      1
+    ],
+    "pole_radius": 0.8256939094329987,
+    "initial_output_lsb": [
+      1,
+      -1
+    ],
+    "fixed_states": [
+      [
+        1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "linear_output_after_eight_lsb": 0.21288681030273438
+  }
+}

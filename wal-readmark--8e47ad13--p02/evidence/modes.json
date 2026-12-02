@@ -1,0 +1,130 @@
+[
+  {
+    "mode": "PASSIVE",
+    "write_after_snapshot": false,
+    "pinned": {
+      "busy": 0,
+      "frames": 1,
+      "backfilled": 1,
+      "bytes": 4152
+    },
+    "released": {
+      "busy": 0,
+      "frames": 1,
+      "backfilled": 1,
+      "bytes": 4152
+    }
+  },
+  {
+    "mode": "FULL",
+    "write_after_snapshot": false,
+    "pinned": {
+      "busy": 0,
+      "frames": 1,
+      "backfilled": 1,
+      "bytes": 4152
+    },
+    "released": {
+      "busy": 0,
+      "frames": 1,
+      "backfilled": 1,
+      "bytes": 4152
+    }
+  },
+  {
+    "mode": "RESTART",
+    "write_after_snapshot": false,
+    "pinned": {
+      "busy": 1,
+      "frames": 1,
+      "backfilled": 1,
+      "bytes": 4152
+    },
+    "released": {
+      "busy": 0,
+      "frames": 1,
+      "backfilled": 1,
+      "bytes": 4152
+    }
+  },
+  {
+    "mode": "TRUNCATE",
+    "write_after_snapshot": false,
+    "pinned": {
+      "busy": 1,
+      "frames": 1,
+      "backfilled": 1,
+      "bytes": 4152
+    },
+    "released": {
+      "busy": 0,
+      "frames": 0,
+      "backfilled": 0,
+      "bytes": 0
+    }
+  },
+  {
+    "mode": "PASSIVE",
+    "write_after_snapshot": true,
+    "pinned": {
+      "busy": 0,
+      "frames": 2,
+      "backfilled": 1,
+      "bytes": 8272
+    },
+    "released": {
+      "busy": 0,
+      "frames": 2,
+      "backfilled": 2,
+      "bytes": 8272
+    }
+  },
+  {
+    "mode": "FULL",
+    "write_after_snapshot": true,
+    "pinned": {
+      "busy": 1,
+      "frames": 2,
+      "backfilled": 1,
+      "bytes": 8272
+    },
+    "released": {
+      "busy": 0,
+      "frames": 2,
+      "backfilled": 2,
+      "bytes": 8272
+    }
+  },
+  {
+    "mode": "RESTART",
+    "write_after_snapshot": true,
+    "pinned": {
+      "busy": 1,
+      "frames": 2,
+      "backfilled": 1,
+      "bytes": 8272
+    },
+    "released": {
+      "busy": 0,
+      "frames": 2,
+      "backfilled": 2,
+      "bytes": 8272
+    }
+  },
+  {
+    "mode": "TRUNCATE",
+    "write_after_snapshot": true,
+    "pinned": {
+      "busy": 1,
+      "frames": 2,
+      "backfilled": 1,
+      "bytes": 8272
+    },
+    "released": {
+      "busy": 0,
+      "frames": 0,
+      "backfilled": 0,
+      "bytes": 0
+    }
+  }
+]

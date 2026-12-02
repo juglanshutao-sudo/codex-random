@@ -50,3 +50,5 @@ python examples/make_demo.py fresh-example
 原创代码、演示 OTIO、合成色块影片与记录采用 MIT 许可证。OpenTimelineIO 和系统 FFmpeg 按各自许可证另行安装。
 
 V2 区分原始绝对 POSIX 路径和 file URL，原始文件名中的井号、问号和百分号按字面匹配。V3 新增交接后的离线复核命令 `python reel.py verify evidence/handoff`。它重新解析交接时间线，检查每个已确认剪辑的位置和目标，并重新读取素材核对摘要。新的接收方无需保留原始离线工程或扫描计划。故意保留离线的组单独计数。[示例复核](evidence/v3-handoff.json) · [流程测试](evidence/v3-tests.txt)
+
+[独立验收与修正复验](reviews/acceptance.md)

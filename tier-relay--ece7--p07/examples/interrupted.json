@@ -1,0 +1,115 @@
+[
+  {
+    "source": "interrupted.eaf",
+    "source_row": 1,
+    "tier": "phrase",
+    "participant": null,
+    "id": "a0",
+    "value": "一轮潮汐",
+    "kind": "ALIGNABLE_ANNOTATION",
+    "parent_id": null,
+    "previous_id": null,
+    "sibling_rank": null,
+    "group_size": null,
+    "unit": "milliseconds",
+    "chain": [
+      "a0"
+    ],
+    "root_id": "a0",
+    "root_tier": "phrase",
+    "begin_slot": "t0",
+    "end_slot": "t1",
+    "begin": 0,
+    "end": null,
+    "timing": "unresolved",
+    "issues": [
+      "end_time_unassigned"
+    ]
+  },
+  {
+    "source": "interrupted.eaf",
+    "source_row": 2,
+    "tier": "word",
+    "participant": null,
+    "id": "r1",
+    "value": "一轮",
+    "kind": "REF_ANNOTATION",
+    "parent_id": "a0",
+    "previous_id": null,
+    "sibling_rank": null,
+    "group_size": 2,
+    "unit": "milliseconds",
+    "chain": [
+      "r1",
+      "a0"
+    ],
+    "root_id": "a0",
+    "root_tier": "phrase",
+    "begin_slot": "t0",
+    "end_slot": "t1",
+    "begin": 0,
+    "end": null,
+    "timing": "unresolved",
+    "issues": [
+      "end_time_unassigned",
+      "multiple_order_heads"
+    ]
+  },
+  {
+    "source": "interrupted.eaf",
+    "source_row": 3,
+    "tier": "word",
+    "participant": null,
+    "id": "r2",
+    "value": "潮汐",
+    "kind": "REF_ANNOTATION",
+    "parent_id": "a0",
+    "previous_id": null,
+    "sibling_rank": null,
+    "group_size": 2,
+    "unit": "milliseconds",
+    "chain": [
+      "r2",
+      "a0"
+    ],
+    "root_id": "a0",
+    "root_tier": "phrase",
+    "begin_slot": "t0",
+    "end_slot": "t1",
+    "begin": 0,
+    "end": null,
+    "timing": "unresolved",
+    "issues": [
+      "end_time_unassigned",
+      "multiple_order_heads"
+    ]
+  },
+  {
+    "source": "interrupted.eaf",
+    "source_row": 4,
+    "tier": "word",
+    "participant": null,
+    "id": "r3",
+    "value": "漂浮词",
+    "kind": "REF_ANNOTATION",
+    "parent_id": "lost",
+    "previous_id": null,
+    "sibling_rank": 1,
+    "group_size": 1,
+    "unit": "milliseconds",
+    "chain": [
+      "r3",
+      "lost"
+    ],
+    "root_id": null,
+    "root_tier": null,
+    "begin_slot": null,
+    "end_slot": null,
+    "begin": null,
+    "end": null,
+    "timing": "unresolved",
+    "issues": [
+      "parent_missing"
+    ]
+  }
+]

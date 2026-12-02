@@ -1,0 +1,23 @@
+test_budget_and_hardware_errors_identify_source (test_embossfold.Jobs.test_budget_and_hardware_errors_identify_source) ... ok
+test_changes_of_effective_geometry_open_a_new_volume (test_embossfold.Jobs.test_changes_of_effective_geometry_open_a_new_volume) ... ok
+test_command_and_range_errors (test_embossfold.Jobs.test_command_and_range_errors) ... ok
+test_invalid_inputs_fail_without_output (test_embossfold.Jobs.test_invalid_inputs_fail_without_output) ... ok
+test_pack_reflows_volume_boundary_and_preserves_every_row_and_gap (test_embossfold.Jobs.test_pack_reflows_volume_boundary_and_preserves_every_row_and_gap) ... ok
+test_preserves_foreign_header_and_page_attributes (test_embossfold.Jobs.test_preserves_foreign_header_and_page_attributes) ... ok
+test_refuses_existing_job (test_embossfold.Jobs.test_refuses_existing_job) ... ok
+test_replace_unordered_overlapping_requests_with_empty_page (test_embossfold.Jobs.test_replace_unordered_overlapping_requests_with_empty_page) ... ok
+test_replacement_selects_single_or_disjoint_full_sheets (test_embossfold.Jobs.test_replacement_selects_single_or_disjoint_full_sheets) ... ok
+test_schema_number_lexemes_and_utf16 (test_embossfold.Jobs.test_schema_number_lexemes_and_utf16) ... ok
+test_ordered_greedy_against_exhaustive_boundaries (test_embossfold.PackingOracle.test_ordered_greedy_against_exhaustive_boundaries) ... ok
+test_pack_and_replace_ancestor_shadowing_aliases_and_rows (test_namespace.NamespaceRoundTrip.test_pack_and_replace_ancestor_shadowing_aliases_and_rows) ... ok
+test_checks_cut_capacity_and_original_reprint_intent (test_verify.VerifyJobs.test_checks_cut_capacity_and_original_reprint_intent) ... ok
+test_detects_changed_sheet_ledger_and_partial_receipt (test_verify.VerifyJobs.test_detects_changed_sheet_ledger_and_partial_receipt) ... ok
+test_detects_tactile_row_and_rowgap_edits_without_trusting_csv (test_verify.VerifyJobs.test_detects_tactile_row_and_rowgap_edits_without_trusting_csv) ... ok
+test_explicit_empty_page_is_distinct_from_an_implicit_back (test_verify.VerifyJobs.test_explicit_empty_page_is_distinct_from_an_implicit_back) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.507s
+
+OK
+1 volume(s), 5 physical sheet(s), 7 source page(s)
+2 volume(s), 5 physical sheet(s), 7 source page(s)

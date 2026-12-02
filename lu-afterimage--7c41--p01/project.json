@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7c41e938",
+  "project_id": "20261201-7c41e938-P01",
+  "slot": "P01",
+  "title": "LU Afterimage · 混合精度回代实验",
+  "category": "F",
+  "owner": "/root/p01",
+  "project_path": "lu-afterimage--7c41--p01",
+  "purpose": "检验混合精度LU求解的适用范围与失效边界",
+  "core_mechanism": "复用FP32因子，FP64修正与70位独立误差对照",
+  "keywords": [
+    "mixed precision",
+    "LU",
+    "iterative refinement"
+  ],
+  "status": "已完成",
+  "version": "V3",
+  "run": "python afterimage.py solve example.json",
+  "evidence": "evidence/default/summary.json",
+  "inputs_outputs": "条件数矩阵→双精残差与前后误差轨迹",
+  "name": "LU Afterimage · 混合精度回代实验",
+  "entry": "afterimage.py",
+  "demo": "evidence/default/summary.json",
+  "review": "reviews/README.md",
+  "exploration": true,
+  "demand_driven": false,
+  "validated_commit": "354bf1ad6f08887d043c6ee8760977b8c68c8405",
+  "technical_form": "Python / NumPy / SciPy / mpmath 科研命令行",
+  "main_user_action": "混合精度求解器研究：条件数矩阵→双精残差与前后误差轨迹",
+  "registration_sequence": 834
+}

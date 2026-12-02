@@ -9,10 +9,17 @@
   "project_path": "token-seam--8e47ad13--p04",
   "inputs_outputs": "token序列→脚本、重放、时间内存数据",
   "owner": "/root/p04",
-  "status": "独立评审中",
+  "status": "V3复验中",
   "claim_sequence": 965,
   "exploratory": true,
-  "version": "f0818702796f108335857c533053dcf90e59d796",
+  "version": "78110037e8348e228f248fd796ce253cb95a2097",
   "run": "./verify.sh",
-  "demo": "README.md"
+  "demo": "evidence/leaf-summary.csv",
+  "title": "线性空间文本对齐",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/research_l.md",
+    "reviews/research_m.md",
+    "reviews/research_r.md"
+  ]
 }

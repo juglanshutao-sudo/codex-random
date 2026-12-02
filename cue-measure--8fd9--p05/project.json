@@ -15,17 +15,39 @@
   "owner": "/root/p05",
   "claim_sequence": 101,
   "coordination_commit": "53696282a16ee0cac2bb663534ac790f1d99a23b",
-  "status": "in_review",
-  "version": "V1",
+  "status": "completed",
+  "version": "V3",
   "exploration": false,
   "demand_evidence": [
-    "cue-measure--8fd9--p05/docs/charter.md"
+    "cue-measure--8fd9--p05/docs/charter.md",
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P05/workflow_review.md"
   ],
-  "references": [],
-  "review": [],
-  "evidence": [],
+  "references": [
+    "https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements",
+    "https://subtitleedit.github.io/subtitleedit/features/list-errors.html",
+    "https://www.unicode.org/reports/tr14/",
+    "https://www.w3.org/TR/webvtt1/"
+  ],
+  "review": "../_lab/batches/20261202-8fd9f3ac07/reviews/P05/workflow_review.md",
+  "evidence": [
+    "cue-measure--8fd9--p05/evidence/visual-widths.json",
+    "cue-measure--8fd9--p05/evidence/sintel-pixel-proof.json"
+  ],
   "scope": "同时间轴 WebVTT 断行、显示格数与阅读速率诊断",
   "entrypoint": "python3 cue_measure.py",
   "test_evidence": "evidence/v1-tests.txt",
-  "v1_commit": "560fa5cbe8771e82309a5e9dfc62ce0372269e65"
+  "v1_commit": "560fa5cbe8771e82309a5e9dfc62ce0372269e65",
+  "verified_code_commit": "a6a1a134b9084c5d6d0b385cdf689e6e118eb33b",
+  "run": "python3 cue_measure.py examples/sintel-en.vtt output --width 33",
+  "demo": "evidence/sintel/captions.vtt",
+  "reviews": [
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P05/workflow_review.md"
+  ],
+  "reviewers": [
+    "/root/workflow_review"
+  ],
+  "comparison_document": "docs/charter.md",
+  "verified_delivery_commit": "812d2421bdaee8dad481f348e792b280bac903c9",
+  "coordination_completion_commit": "4fd896cb62152d7afb46e6c42b1410a2b1921291",
+  "featured_result": "evidence/sintel-pixel-proof.json"
 }

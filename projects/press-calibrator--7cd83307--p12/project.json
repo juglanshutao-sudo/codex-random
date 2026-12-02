@@ -1,0 +1,36 @@
+{
+  "id": "20261201-7cd83307-P12",
+  "title": "Tint Apprentice",
+  "category": "E",
+  "version": "3.0.0",
+  "status": "已通过研发与独立复验",
+  "summary": "Train, invert and update a single-black-ink lightness calibration from labeled patch measurements.",
+  "mechanism": "Sheet-weighted decreasing isotonic projection and interpolation, whole-group validation of knot budgets, interval-valued inverse and independent proof evaluation.",
+  "entrypoint": "python3 -B tint.py --help",
+  "reproduction": "sh examples/proof.sh /tmp/tint-proof",
+  "evidence": [
+    "data/fogra-sources.json",
+    "history/protocol.md",
+    "evidence/v0.json",
+    "evidence/demo/proof.json",
+    "evidence/demo/fogra-transfer.json",
+    "evidence/demo/correction.csv",
+    "evidence/demo/after.json",
+    "evidence/revision/external-counterexamples.json",
+    "evidence/demo/transfer/conditions.csv",
+    "evidence/demo/transfer/patches.csv",
+    "evidence/demo/transfer/summary.json"
+  ],
+  "history": "history/versions.md",
+  "reviews": [
+    "reviews/p03-v1.md"
+  ],
+  "project_id": "20261201-7cd83307-P12",
+  "batch_id": "20261201-7cd83307",
+  "project_path": "projects/press-calibrator--7cd83307--p12",
+  "core_mechanism": "Train a constrained tone curve from print-run groups, cross-validate smoothness or model size by held-out sheets, report inverse ambiguity, accept measured corrections and refit.",
+  "review": "reviews/README.md",
+  "validated_commit": "19f92fd3c44f5cb0c34a62dc62f07a49c046e905",
+  "owner": "/root/p12",
+  "demo": "evidence/demo/proof.json"
+}

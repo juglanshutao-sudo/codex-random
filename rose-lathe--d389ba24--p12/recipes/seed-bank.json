@@ -1,0 +1,236 @@
+{
+  "title": "种匣",
+  "paper": [
+    160,
+    160
+  ],
+  "ground": "#E8E6CD",
+  "tolerance": 0.035,
+  "groups": [
+    {
+      "center": [
+        32,
+        32
+      ],
+      "radius": 12,
+      "cuts": 10,
+      "feed": 0.6,
+      "ink": "#273E30",
+      "tip": 0.19,
+      "cams": [
+        {
+          "gear": "3",
+          "lift": 5,
+          "phase": 0,
+          "index": 5
+        },
+        {
+          "gear": "2",
+          "lift": 1.2,
+          "phase": 0,
+          "index": -3
+        }
+      ]
+    },
+    {
+      "center": [
+        80,
+        32
+      ],
+      "radius": 12,
+      "cuts": 10,
+      "feed": 0.6,
+      "ink": "#7E552C",
+      "tip": 0.19,
+      "cams": [
+        {
+          "gear": "4",
+          "lift": 5,
+          "phase": 20,
+          "index": 5
+        },
+        {
+          "gear": "2",
+          "lift": 1.2,
+          "phase": 0,
+          "index": -3
+        }
+      ]
+    },
+    {
+      "center": [
+        128,
+        32
+      ],
+      "radius": 12,
+      "cuts": 10,
+      "feed": 0.6,
+      "ink": "#436051",
+      "tip": 0.19,
+      "cams": [
+        {
+          "gear": "5",
+          "lift": 5,
+          "phase": 40,
+          "index": 5
+        },
+        {
+          "gear": "2",
+          "lift": 1.2,
+          "phase": 0,
+          "index": -3
+        }
+      ]
+    },
+    {
+      "center": [
+        32,
+        80
+      ],
+      "radius": 12,
+      "cuts": 10,
+      "feed": 0.6,
+      "ink": "#7E552C",
+      "tip": 0.19,
+      "cams": [
+        {
+          "gear": "5",
+          "lift": 5,
+          "phase": 0,
+          "index": 8
+        },
+        {
+          "gear": "2",
+          "lift": 1.2,
+          "phase": 30,
+          "index": -3
+        }
+      ]
+    },
+    {
+      "center": [
+        80,
+        80
+      ],
+      "radius": 12,
+      "cuts": 10,
+      "feed": 0.6,
+      "ink": "#436051",
+      "tip": 0.19,
+      "cams": [
+        {
+          "gear": "6",
+          "lift": 5,
+          "phase": 20,
+          "index": 8
+        },
+        {
+          "gear": "2",
+          "lift": 1.2,
+          "phase": 30,
+          "index": -3
+        }
+      ]
+    },
+    {
+      "center": [
+        128,
+        80
+      ],
+      "radius": 12,
+      "cuts": 10,
+      "feed": 0.6,
+      "ink": "#273E30",
+      "tip": 0.19,
+      "cams": [
+        {
+          "gear": "7",
+          "lift": 5,
+          "phase": 40,
+          "index": 8
+        },
+        {
+          "gear": "2",
+          "lift": 1.2,
+          "phase": 30,
+          "index": -3
+        }
+      ]
+    },
+    {
+      "center": [
+        32,
+        128
+      ],
+      "radius": 12,
+      "cuts": 10,
+      "feed": 0.6,
+      "ink": "#436051",
+      "tip": 0.19,
+      "cams": [
+        {
+          "gear": "7",
+          "lift": 5,
+          "phase": 0,
+          "index": 11
+        },
+        {
+          "gear": "2",
+          "lift": 1.2,
+          "phase": 60,
+          "index": -3
+        }
+      ]
+    },
+    {
+      "center": [
+        80,
+        128
+      ],
+      "radius": 12,
+      "cuts": 10,
+      "feed": 0.6,
+      "ink": "#273E30",
+      "tip": 0.19,
+      "cams": [
+        {
+          "gear": "8",
+          "lift": 5,
+          "phase": 20,
+          "index": 11
+        },
+        {
+          "gear": "2",
+          "lift": 1.2,
+          "phase": 60,
+          "index": -3
+        }
+      ]
+    },
+    {
+      "center": [
+        128,
+        128
+      ],
+      "radius": 12,
+      "cuts": 10,
+      "feed": 0.6,
+      "ink": "#7E552C",
+      "tip": 0.19,
+      "cams": [
+        {
+          "gear": "9",
+          "lift": 5,
+          "phase": 40,
+          "index": 11
+        },
+        {
+          "gear": "2",
+          "lift": 1.2,
+          "phase": 60,
+          "index": -3
+        }
+      ]
+    }
+  ]
+}

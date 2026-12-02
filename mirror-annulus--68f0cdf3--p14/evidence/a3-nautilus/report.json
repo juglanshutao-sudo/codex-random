@@ -1,0 +1,84 @@
+{
+  "schema": 2,
+  "model": "finite_eye_ideal_cylindrical_sidewall",
+  "source_name": "nautilus.png",
+  "source_sha256": "2b1c221118459898f2f7505ea391d4f274fdff969194e9dd970aaac738a1f6ac",
+  "source_pixels": [
+    720,
+    810
+  ],
+  "setup_mm": {
+    "radius": 30.0,
+    "mirror_height": 90.0,
+    "distance": 270.0,
+    "eye_height": 185.0,
+    "aim": 32.0,
+    "frame_width": 36.0,
+    "page_width": 420.0,
+    "page_height": 297.0,
+    "center_x": 210.0,
+    "center_y": 86.27142857142857
+  },
+  "requested_dpi": 125,
+  "paper_pixels": [
+    2067,
+    1462
+  ],
+  "proof_pixels": [
+    551,
+    620
+  ],
+  "camera_samples": {
+    "visible": 341620,
+    "miss_mirror": 0,
+    "below_base": 0,
+    "above_rim": 0,
+    "miss_ground": 0,
+    "outside_print_area": 0
+  },
+  "visible_fraction": 1.0,
+  "visible_rgb_mean_absolute_error_0_255": 0.6327478875163436,
+  "worst_visible_tile_mae_0_255": 1.9064171122994653,
+  "worst_tile_xy_8x8": [
+    7,
+    7
+  ],
+  "cross_check": {
+    "rays": 783,
+    "recovered": 783,
+    "max_screen_residual_mm": 1.9815019499003238e-07
+  },
+  "mask_rgb": {
+    "visible": [
+      246,
+      245,
+      233
+    ],
+    "miss_mirror": [
+      37,
+      55,
+      72
+    ],
+    "below_base": [
+      66,
+      110,
+      120
+    ],
+    "above_rim": [
+      176,
+      90,
+      60
+    ],
+    "miss_ground": [
+      112,
+      84,
+      124
+    ],
+    "outside_print_area": [
+      230,
+      174,
+      71
+    ]
+  },
+  "pdf_sha256": "209cc0c2b61410a5b63eb82da4f4c40c25e1050caa8cbe28e0471c5d7feda793"
+}

@@ -1,0 +1,19 @@
+{
+  "status": "infeasible",
+  "title": "Bass keeps ringing",
+  "index": 2,
+  "cue": "m.2 · change octave",
+  "ringing": [
+    {
+      "string": "D3",
+      "from": 1,
+      "through": 2
+    }
+  ],
+  "reason": "chord",
+  "configurations_examined": 2187,
+  "conflicting_conditions": [
+    "pin D#",
+    "ring D3 (events 1–2)"
+  ]
+}

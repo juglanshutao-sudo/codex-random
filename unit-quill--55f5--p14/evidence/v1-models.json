@@ -1,0 +1,27 @@
+[
+  {
+    "command": "python3 -B unitquill.py examples/conflict.uq",
+    "exit": 1,
+    "stdout": "inconsistent | 3 variables, 4 constraints, rank 3\nCombining these constraints gives 1 = s:\n     1 × #2 at 3:5 (declared dimension)\n         var time: s\n    -1 × #3 at 5:7 (equation)\n         speed = length/time\n     1 × #4 at 6:7 (equation)\n         speed = length\n"
+  },
+  {
+    "command": "python3 -B unitquill.py examples/diffusion.uq",
+    "exit": 0,
+    "stdout": "parametric | 3 variables, 2 constraints, rank 2\nD[elapsed] is an arbitrary SI dimension vector.\n  displacement = m\n  diffusion = m^(2) D[elapsed]^(-1)\n  elapsed = D[elapsed]\n"
+  },
+  {
+    "command": "python3 -B unitquill.py examples/ideal-gas.uq",
+    "exit": 0,
+    "stdout": "unique | 5 variables, 5 constraints, rank 5\n  pressure = kg m^(-1) s^(-2)\n  volume = m^(3)\n  amount = mol\n  temperature = K\n  gas_constant = kg m^(2) s^(-2) K^(-1) mol^(-1)\n"
+  },
+  {
+    "command": "python3 -B unitquill.py examples/pendulum.uq",
+    "exit": 0,
+    "stdout": "unique | 3 variables, 3 constraints, rank 3\n  period = s\n  length = m\n  gravity = m s^(-2)\n"
+  },
+  {
+    "command": "python3 -B unitquill.py examples/rc.uq",
+    "exit": 0,
+    "stdout": "unique | 7 variables, 7 constraints, rank 7\n  voltage = kg m^(2) s^(-3) A^(-1)\n  elapsed = s\n  current = A\n  initial = kg m^(2) s^(-3) A^(-1)\n  resistance = kg m^(2) s^(-3) A^(-2)\n  capacitance = kg^(-1) m^(-2) s^(4) A^(2)\n  tau = s\n"
+  }
+]

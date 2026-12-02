@@ -1,0 +1,42 @@
+{
+  "project_id": "20261201-heliograph-4e0021-P02",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P02",
+  "title": "Braess Court",
+  "category": "F",
+  "owner": "/root/research_science",
+  "purpose": "For transportation and network-science students investigating why an extra road can worsen total travel time.",
+  "main_user_action": "Sweep demand and shortcut cost, compare equalized selfish route times against system-optimal flow and exhibit counterexamples.",
+  "core_mechanism": "Solve the affine Wardrop equilibrium on parallel and overlapping routes via convex potential minimization and compare identical networks to total-latency minimization, checking unused-route inequalities.",
+  "inputs_outputs": "Directed network, demand and link costs → audited equilibrium vs optimum and paradox phase diagram.",
+  "project_path": "braess-court--4e0021--p02",
+  "status": "completed",
+  "version": "V3",
+  "keywords": [
+    "Wardrop equilibrium",
+    "Braess paradox",
+    "price of anarchy",
+    "exact rational arithmetic"
+  ],
+  "run": "python lab.py compare",
+  "demo": "evidence/asymmetric-regimes.json",
+  "evidence": [
+    "protocol.md",
+    "evidence/v0.txt",
+    "evidence/sweep.csv",
+    "evidence/phase.txt",
+    "evidence/diamond.json",
+    "evidence/parallel.json",
+    "evidence/tests.txt",
+    "evidence/asymmetric-regimes.json"
+  ],
+  "review": "reviews/final.md",
+  "validated_revision": "0a41133e14a5f3aa839bdc6e4a79a0224fe44cd5",
+  "independent_reviews": [
+    "reviews/final.md",
+    "reviews/literature.md",
+    "reviews/method.md",
+    "reviews/replication-retest.md",
+    "reviews/replication.md"
+  ]
+}

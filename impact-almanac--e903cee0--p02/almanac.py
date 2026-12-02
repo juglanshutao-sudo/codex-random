@@ -2,7 +2,7 @@
 import argparse
 import csv
 from collections import Counter
-from decimal import Decimal, ROUND_CEILING
+from decimal import Decimal, ROUND_CEILING, localcontext
 import json
 from itertools import product
 from math import fsum, isfinite, sqrt
@@ -75,6 +75,38 @@ def describe(label, case):
                               max_hit_balance_error_e0=max(abs(r["balance_error_e0"]) for r in case_events),
                               run_balance_error_e0=budget_error))
     return summaries, events
+
+
+def apex_records(case, events):
+    """Predict ballistic peaks from observed launches; match ordinal rebounds before rest."""
+    oracle = Oracle(case.height, case.gravity, case.restitution)
+    gravity = Decimal(str(case.gravity))
+    horizon = Decimal(str(case.stop))
+    for event in events:
+        row = dict(case=event["case"], method=event["method"], index=event["index"],
+                   impact_time_s=event["time_s"], status="ordinal_rebound",
+                   time_from_hit_to_apex_s=None, nominal_apex_height_m=None,
+                   apex_within_horizon=None, oracle_ordinal_apex_height_m=None,
+                   apex_height_error_m=None)
+        speed = Decimal(str(event["post_m_s"]))
+        if case.restitution == 0:
+            row["status"] = "rest_at_impact"
+        elif speed <= 0:
+            row["status"] = "unresolved_launch"
+        else:
+            # Decimal range retains small peaks when binary64 energy has underflowed.
+            with localcontext() as ctx:
+                ctx.prec = 35
+                duration = speed / gravity
+                height = speed * duration / 2
+                row.update(time_from_hit_to_apex_s=duration, nominal_apex_height_m=height,
+                           apex_within_horizon=duration <= horizon - Decimal(str(event["time_s"])))
+                if event["post_accumulation"]:
+                    row["status"] = "post_rest_chatter"
+                else:
+                    reference = oracle.apex_height(event["index"])
+                    row.update(oracle_ordinal_apex_height_m=reference, apex_height_error_m=height-reference)
+        yield row
 
 
 def sweep():
@@ -169,14 +201,16 @@ def main():
     try:
         cases = sweep() if args.action == "sweep" else [
             ("custom", Case(args.height, args.gravity, args.restitution, args.step))]
-        rows, events = [], []
+        rows, events, apexes = [], [], []
         for name, case in cases:
             summary, event_rows = describe(name, case)
             rows.extend(summary)
             events.extend(event_rows)
+            apexes.extend(apex_records(case, event_rows))
         args.out.mkdir(exist_ok=True, parents=True)
         write_csv(args.out / "cases.csv", rows)
         write_csv(args.out / "events.csv", events)
+        write_csv(args.out / "apexes.csv", apexes)
         if args.action == "sweep":
             write_csv(args.out / "boundary-sensitivity.csv", boundary_sensitivity())
             result = audit(rows)
