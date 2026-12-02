@@ -107,7 +107,7 @@ class ShelfTests(unittest.TestCase):
         row = self.pack(["b/meter"], releases=["b/meter"], code=2)["entries"][0]
         self.assertEqual(row["candidates"][0]["reason"], "no DWARF line section")
         (self.root / "broken").write_bytes(b"ELF?")
-        self.assertIn("truncated", self.pack(["broken"], code=2))
+        self.assertIn("truncated", self.pack(["broken"], code=2)["input_errors"][0]["reason"])
         self.assertFalse((self.root / "shelf").exists())
 
     def test_existing_destination_is_preserved(self):
