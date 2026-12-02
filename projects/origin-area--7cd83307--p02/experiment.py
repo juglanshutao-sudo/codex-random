@@ -58,6 +58,8 @@ def survey(seeds, exponents):
 def run_survey(out, seeds, exponents):
     out = Path(out)
     out.mkdir(exist_ok=True, parents=True)
+    seeds, exponents = tuple(seeds), tuple(exponents)
+    reference = seeds == tuple(range(8)) and exponents == EXPONENTS
     rows = list(survey(seeds, exponents))
     write_csv(out / "raw.csv", rows)
     groups = defaultdict(list)
@@ -81,18 +83,38 @@ def run_survey(out, seeds, exponents):
                                       all_crossing_samples=" ".join(map(str,crossed))))
     write_csv(out / "frontiers.csv", frontiers)
     comparisons = []
-    for hypothesis, offsets, baseline, treatment, metric in (
-        ("H1", {2**p for p in (28,32,36,40)}, "raw", "translated", "arithmetic_fail"),
-        ("H2", {2**52,2**56}, "translated", "local_input", "total_fail"),
+    for hypothesis, design, offsets, baseline, treatment, metric in (
+        ("H1", "protocol", {2**p for p in (28,32,36,40)}, "raw", "translated", "arithmetic_fail"),
+        ("H2", "protocol", {2**52,2**56}, "translated", "local_input", "total_fail"),
+        ("H2-matched", "post-hoc", {2**52,2**56}, "translated_fsum", "local_input", "total_fail"),
     ):
-        base = [r for r in rows if r["method"] == baseline and r["offset"] in offsets]
-        test = [r for r in rows if r["method"] == treatment and r["offset"] in offsets]
-        b = sum(r[metric] for r in base)
-        t = sum(r[metric] for r in test)
-        full_grid = {r["offset"] for r in base} == offsets
-        verdict = ("supported" if b and 2*t<=b else "falsified") if full_grid else "incomplete grid"
-        comparisons.append(dict(hypothesis=hypothesis,pairs=len(base),metric=metric,
-                                baseline=baseline,baseline_failures=b,treatment=treatment,
-                                treatment_failures=t,verdict=verdict))
+        def failure_map(method):
+            return {(r["family"], r["seed"], r["winding"], r["offset"]): r[metric] for r in rows
+                    if r["method"] == method and r["offset"] in offsets}
+        base, test = failure_map(baseline), failure_map(treatment)
+        assert base.keys() == test.keys()
+        b, t = sum(base.values()), sum(test.values())
+        late_disagreements = None
+        if hypothesis == "H2-matched":
+            sequential = failure_map("translated")
+            late_disagreements = sum(base[k] != sequential[k] for k in base)
+        if not offsets.issubset({key[3] for key in base}):
+            verdict = "incomplete grid"
+        elif not reference:
+            verdict = "custom grid"
+        elif design == "post-hoc":
+            verdict = "descriptive control"
+        else:
+            verdict = "supported" if b and 2*t <= b else "falsified"
+        comparisons.append(dict(hypothesis=hypothesis, design=design,
+                                cohort="reference" if reference else "custom",
+                                seeds=" ".join(map(str,seeds)), exponents=" ".join(map(str,exponents)),
+                                pairs=len(base), metric=metric, baseline=baseline, baseline_failures=b,
+                                treatment=treatment, treatment_failures=t,
+                                only_baseline_fails=sum(base[k] and not test[k] for k in base),
+                                only_treatment_fails=sum(test[k] and not base[k] for k in base),
+                                both_fail=sum(base[k] and test[k] for k in base),
+                                both_pass=sum(not base[k] and not test[k] for k in base),
+                                late_accumulator_disagreements=late_disagreements, verdict=verdict))
     write_csv(out / "comparisons.csv", comparisons)
     return len(rows), comparisons

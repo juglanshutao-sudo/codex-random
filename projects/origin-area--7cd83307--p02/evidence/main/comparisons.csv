@@ -1,3 +1,4 @@
-hypothesis,pairs,metric,baseline,baseline_failures,treatment,treatment_failures,verdict
-H1,192,arithmetic_fail,raw,192,translated,0,supported
-H2,96,total_fail,translated,94,local_input,0,supported
+hypothesis,design,cohort,seeds,exponents,pairs,metric,baseline,baseline_failures,treatment,treatment_failures,only_baseline_fails,only_treatment_fails,both_fail,both_pass,late_accumulator_disagreements,verdict
+H1,protocol,reference,0 1 2 3 4 5 6 7,12 24 28 32 36 40 44 48 52 56,192,arithmetic_fail,raw,192,translated,0,192,0,0,0,,supported
+H2,protocol,reference,0 1 2 3 4 5 6 7,12 24 28 32 36 40 44 48 52 56,96,total_fail,translated,94,local_input,0,94,0,0,2,,supported
+H2-matched,post-hoc,reference,0 1 2 3 4 5 6 7,12 24 28 32 36 40 44 48 52 56,96,total_fail,translated_fsum,94,local_input,0,94,0,0,2,0,descriptive control

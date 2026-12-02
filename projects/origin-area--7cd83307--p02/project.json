@@ -3,19 +3,51 @@
   "project_id": "20261201-7cd83307-P02",
   "slot": "P02",
   "owner": "/root/p02",
-  "status": "in_review",
-  "version": "V1",
+  "status": "awaiting_independent_retest",
+  "version": "V3",
   "title": "Surveyor's Sum",
   "category": "F",
   "summary": "A paired binary64 polygon experiment measures input quantization and arithmetic cancellation independently.",
-  "mechanism": "Two rational area oracles, six calculation pipelines and a seeded orientation-and-offset sweep.",
+  "mechanism": "Two rational area oracles, six calculation pipelines and a seeded orientation-and-offset sweep. Cyclic-origin stress tests distinguish geometric and arithmetic sensitivity against an exact-coordinate L1 medoid.",
   "user_action": "Inspect exact planar vertex coordinates in a CSV or reproduce the complete paired study.",
   "project_path": "projects/origin-area--7cd83307--p02",
   "entrypoint": "surveyor.py",
   "run": "python surveyor.py inspect examples/parcel.csv",
   "format": "Python research CLI and static research figure",
-  "keywords": ["computational geometry", "binary64", "shoelace", "error attribution"],
-  "evidence": ["protocol.md", "evidence/pilot.csv", "evidence/main/raw.csv", "evidence/main/comparisons.csv", "evidence/main/frontiers.csv", "evidence/parcel.json", "evidence/frontier.png", "evidence/tests-v1.txt", "evidence/v1.sha256", "history.md"],
-  "review": [],
-  "hypothesis_status": "supported within the prespecified grid"
+  "keywords": [
+    "computational geometry",
+    "binary64",
+    "shoelace",
+    "error attribution"
+  ],
+  "evidence": [
+    "protocol.md",
+    "evidence/pilot.csv",
+    "evidence/main/raw.csv",
+    "evidence/main/comparisons.csv",
+    "evidence/main/frontiers.csv",
+    "evidence/parcel.json",
+    "evidence/frontier.png",
+    "evidence/tests-v1.txt",
+    "evidence/v1.sha256",
+    "history.md",
+    "evidence/v2.sha256",
+    "evidence/tests-v2.txt",
+    "anchor-protocol.md",
+    "examples/needle.csv",
+    "evidence/needle.json",
+    "evidence/anchors/origins.csv",
+    "evidence/anchors/summary.csv",
+    "evidence/v3.sha256",
+    "evidence/tests-v3.txt"
+  ],
+  "review": [
+    "reviews/p05-v1.md",
+    "reviews/p06-v1.md",
+    "reviews/p07-v1.md"
+  ],
+  "hypothesis_status": "supported within the prespecified grid",
+  "review_paths": [
+    "reviews"
+  ]
 }

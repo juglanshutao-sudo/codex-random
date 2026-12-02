@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from area import METHODS, exact_original, exact_stored, inspect_ring
+from anchors import anchor_rows, medoid_index
 from experiment import FAMILIES, run_survey, specimen
 
 ROOT = Path(__file__).resolve().parent
@@ -65,6 +66,51 @@ class SurveyTest(unittest.TestCase):
         rows = list(inspect_ring([(Q(shift+x),Q(shift+y)) for x,y in ((0,0),(3,0),(0,2))]))
         self.assertEqual(rows[0]["status"],"arithmetic_overflow")
         self.assertEqual(rows[-1]["total_drift"],0)
+
+    def test_large_exact_json_and_overflow(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"huge.csv"
+            path.write_text("x,y\n0,0\n1e2200,0\n0,1e2200\n")
+            rows = json.loads(subprocess.check_output([sys.executable, ROOT/"surveyor.py","inspect",path]))
+            self.assertEqual(len(rows),len(METHODS))
+            self.assertTrue(all(r["status"] == "coordinate_overflow" for r in rows))
+            self.assertEqual(rows[0]["original_area"], "5"+"0"*4399)
+
+    def test_matched_control_and_custom_label(self):
+        with tempfile.TemporaryDirectory() as folder:
+            _, rows = run_survey(folder,[0],(28,32,36,40,52,56))
+            self.assertTrue(all(r["verdict"] == "custom grid" for r in rows))
+            self.assertEqual(rows[-1]["baseline"],"translated_fsum")
+            self.assertEqual(rows[-1]["design"],"post-hoc")
+        n=2**54
+        ring = [(Q(x),Q(y)) for x,y in ((0,0),(n,0),(0,1),(-1,0),(0,n))]
+        by_method = {r["method"]:r for r in inspect_ring(ring)}
+        self.assertEqual(by_method["translated"]["arithmetic_drift"],-Q(1,2))
+        self.assertEqual(by_method["translated_fsum"]["total_drift"],0)
+        self.assertEqual(by_method["local_input"]["total_drift"],0)
+
+    def test_medoid_and_rotation_sensitivity(self):
+        n=2**54
+        ring=[(Q(0),Q(0)),(Q(n),Q(n)),(Q(n),Q(n+1))]
+        rows=list(anchor_rows(ring))
+        self.assertEqual([r["total_fail"] for r in rows],[1,0,0])
+        self.assertEqual([r["stored_area"] for r in rows],[0,Q(n,2),Q(n,2)])
+        self.assertEqual(rows[1]["medoid"],1)
+        for family in FAMILIES:
+            shape=specimen(family,0)
+            for i in range(len(shape)):
+                rotated=shape[i:]+shape[:i]
+                def distance(point):
+                    return sum(abs(x-point[0])+abs(y-point[1]) for x,y in rotated)
+                expected=min(rotated,key=lambda pt:(distance(pt),pt))
+                self.assertEqual(rotated[medoid_index(rotated)],expected)
+
+    def test_no_anchor_can_recover_spaced_sliver(self):
+        n=2**58
+        ring = [(Q(0),Q(0)),(Q(n),Q(n+1)),(Q(2*n),Q(2*n+3))]
+        for row in anchor_rows(ring):
+            self.assertEqual(row["original_area"],Q(n,2))
+            self.assertEqual(row["total_fail"],1)
 
     def test_normal_entry_points(self):
         with tempfile.TemporaryDirectory() as work:
