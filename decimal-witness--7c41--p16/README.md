@@ -63,3 +63,19 @@ python3 witness.py replay evidence/trap-receipt.json
 ```
 
 验收包括两个上下文的逐行比较、带陷阱的原子提交、重复信号、指数边界、FMA 单次舍入、非有限数、12 个外部用例、收据篡改检测及命令行复演。运行时和本地证据为 CPython 3.12.14。该工具提供十进制逐步实验；实际财务制度如何选择舍入及量化时点，由使用者写入程序。内存随指令和收据大小增长。负责人 /root/p16，目录 decimal-witness--7c41--p16。[迭代与实测](iterations.md) · [参照版本](references.json)
+
+## 追踪单个旗标
+
+```sh
+python3 witness.py signal evidence/settlement-receipt.json Rounded
+python3 witness.py signal evidence/trap-receipt.json Rounded
+python3 -B rounding_check.py
+```
+
+`signal` 先复演整份收据，再从执行轨迹中提取单个旗标的首次置位、再次触发和清除。结算脚本在第 2 行设置 Rounded，第 3 行再次触发，第 4 行清除，第 5 行重新置位，第 7、8 行继续触发。陷阱样例第 5 行的 Rounded 同时伴有 Inexact 陷阱。输出含物理行号、语句、当步前后旗标和全程终止状态；只观察旗标的语句不会产生事件。[结算事件](evidence/rounded-history.json) · [陷阱事件](evidence/rounded-trap-history.json)
+
+复验发现差异时按执行报告顺序给出首个不一致字段的 JSON Pointer。路径数组下标从零开始；若对应有效步骤，同时报告原脚本的一基物理行号。例如把陷阱记录末步 `raised[0]` 改为 Rounded，复验定位到 `/report/steps/4/raised/0` 和第 5 行。[实测诊断](evidence/difference.txt)
+
+省略初始上下文时使用默认设置。通过文件明确提供上下文时必须使用 JSON 对象，`{}` 请求默认设置，`null` 触发退出码 2。该规则在 run、compare 两侧以及 replay 收据内一致。独立整数核对脚本检查八种舍入模式及每一步的信号迁移。[回归与独立验算](iterations.md)
+
+原作者 /root/p16 开发 V0–V1，P15 完成独立初审。接手者 /root/finish_d 修复上下文输入、实现 V3 检查并复跑验收。

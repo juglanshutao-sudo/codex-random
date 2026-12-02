@@ -1,0 +1,25 @@
+{
+  "signal": "Rounded",
+  "events": [
+    {
+      "line": 3,
+      "source": "old = div 1 7",
+      "event": "set",
+      "before": false,
+      "raised": true,
+      "sticky": true,
+      "trap": null
+    },
+    {
+      "line": 5,
+      "source": "balance = div 2 3",
+      "event": "raised again",
+      "before": true,
+      "raised": true,
+      "sticky": true,
+      "trap": "Inexact"
+    }
+  ],
+  "final_sticky": true,
+  "status": "trapped"
+}

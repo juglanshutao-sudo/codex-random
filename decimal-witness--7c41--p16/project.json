@@ -11,13 +11,19 @@
   "title": "Decimal Witness · 十进制逐笔复演",
   "category": "G",
   "status": "in_review",
-  "version": "V1",
+  "version": "V3",
   "entry": "witness.py",
   "run": "python3 witness.py run examples/settlement.dw",
   "evidence": [
     "evidence/settlement.txt",
     "evidence/trap.txt",
     "evidence/replay.txt",
-    "evidence/comparison.json"
-  ]
+    "evidence/comparison.json",
+    "evidence/v3-tests.txt",
+    "evidence/v3-rounding.txt",
+    "evidence/difference.txt",
+    "evidence/rounded-history.json",
+    "evidence/v3-replay.txt"
+  ],
+  "continuation_owner": "/root/finish_d"
 }

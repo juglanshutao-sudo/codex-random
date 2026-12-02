@@ -127,8 +127,12 @@ def parse(source):
     return instructions
 
 
-def execute(source, initial=None):
-    cfg, ctx = configuration({} if initial is None else initial)
+# Omitted execution context uses defaults. Explicit JSON null is malformed.
+_DEFAULT_CONTEXT = object()
+
+
+def execute(source, initial=_DEFAULT_CONTEXT):
+    cfg, ctx = configuration({} if initial is _DEFAULT_CONTEXT else initial)
     registers, sticky, steps = {}, set(), []
     for line, code, dest, cmd, args in parse(source):
         entry = {"line": line, "source": code, "op": cmd, "dest": dest, "operands": [],
@@ -199,8 +203,39 @@ def compare(source, left, right):
             "left_status":reports[0]["status"], "right_status":reports[1]["status"]}
 
 
-def canonical(data):
-    return json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",",":"), allow_nan=False)
+def first_difference(expected, actual, path=()):
+    """Locate the first structural or type-sensitive difference in report order."""
+    if type(expected) is not type(actual):
+        pass
+    elif isinstance(expected, dict):
+        for key, value in expected.items():
+            if key not in actual:
+                return (*path, key), "missing field"
+            mismatch = first_difference(value, actual[key], (*path, key))
+            if mismatch:
+                return mismatch
+        for key in actual:
+            if key not in expected:
+                return (*path, key), "unexpected field"
+        return None
+    elif isinstance(expected, list):
+        for i, (value, stored) in enumerate(zip(expected, actual)):
+            mismatch = first_difference(value, stored, (*path, i))
+            if mismatch:
+                return mismatch
+        if len(expected) != len(actual):
+            i = min(len(expected), len(actual))
+            return (*path, i), "missing item" if i == len(actual) else "unexpected item"
+        return None
+    elif expected == actual:
+        return None
+
+    def preview(value):
+        if isinstance(value, (list, dict)):
+            return f"{type(value).__name__} with {len(value)} entries"
+        return json.dumps(value, ensure_ascii=True)[:120]
+
+    return path, f"expected {preview(expected)}, got {preview(actual)}"
 
 
 def read_json(path):
@@ -211,7 +246,10 @@ def read_json(path):
                 raise ProgramError(f"duplicate JSON key {key!r}")
             obj[key] = value
         return obj
-    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+    def invalid_constant(token):
+        raise ProgramError(f"invalid JSON constant {token}")
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique,
+                      parse_constant=invalid_constant)
 
 
 def save_receipt(path, receipt):
@@ -233,9 +271,34 @@ def replay(path):
     if not isinstance(doc, dict) or set(doc) != {"format","source","initial","report"} or doc["format"] != FORMAT:
         raise ProgramError("unknown or incomplete receipt")
     report = execute(doc["source"], doc["initial"])
-    if canonical(report) != canonical(doc["report"]):
-        raise ProgramError("receipt differs from a fresh execution")
+    diff = first_difference(report, doc["report"])
+    if diff:
+        parts, detail = diff
+        pointer = "/report" + "".join("/" + str(k).replace("~","~0").replace("/","~1") for k in parts)
+        location = ""
+        if len(parts) >= 2 and parts[0] == "steps" and parts[1] < len(report["steps"]):
+            line = report["steps"][parts[1]]["line"]
+            location = f" (source line {line})"
+        raise ProgramError(f"receipt differs at {pointer}{location}: {detail}")
     return report
+
+
+def signal_history(report, signal):
+    events = []
+    for step in report["steps"]:
+        before = signal in step["before"]
+        raised = signal in step["raised"]
+        after = signal in step["sticky"]
+        if raised:
+            event = "raised again" if before else "set"
+        elif before and not after:
+            event = "cleared"
+        else:
+            continue
+        events.append(dict(line=step["line"], source=step["source"], event=event,
+                           before=before, raised=raised, sticky=after, trap=step["trap"]))
+    return dict(signal=signal, events=events, final_sticky=signal in report["sticky"],
+                status=report["status"])
 
 
 def pretty(report):
@@ -263,8 +326,14 @@ def main(argv=None):
     comp.add_argument("right", type=Path)
     check = commands.add_parser("replay", help="verify a saved receipt in a fresh context")
     check.add_argument("receipt", type=Path)
+    hist = commands.add_parser("signal", help="trace a signal through a verified receipt")
+    hist.add_argument("receipt", type=Path)
+    hist.add_argument("name", choices=sorted(SIGNALS))
     args = p.parse_args(argv)
     try:
+        if args.cmd == "signal":
+            print(json.dumps(signal_history(replay(args.receipt), args.name), indent=2))
+            return 0
         if args.cmd == "replay":
             report = replay(args.receipt)
             print("Verified", len(report["steps"]), "instructions;", report["status"])
