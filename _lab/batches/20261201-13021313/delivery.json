@@ -256,12 +256,16 @@
       "title": "六面墨旅",
       "category": "B",
       "owner": "/root/p14",
-      "status": "已完成盲审和实玩评审，正在修正存档恢复与移动端辨识",
+      "status": "研发与独立复验通过，等待主分支整合",
       "exploration": false,
-      "reviews": [],
-      "tested_commit": null,
-      "source_commit": "8faa1205bc9fbaed8fab0b3080eae2b69346a8c6",
-      "evidence": "evidence/v1/mobile.png"
+      "reviews": [
+        "reviews/final.md",
+        "reviews/first-impressions.md",
+        "reviews/ordinary.md"
+      ],
+      "tested_commit": "e5a7149c765bdcb7f4db878e6cd0476e69f03877",
+      "source_commit": "e5a7149c765bdcb7f4db878e6cd0476e69f03877",
+      "evidence": "evidence/v3/mobile-route-check.png"
     },
     "P15": {
       "directory": "seamorder--13021313--p15",
