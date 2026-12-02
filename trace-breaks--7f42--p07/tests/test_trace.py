@@ -1,4 +1,5 @@
 from pathlib import Path
+from decimal import Decimal
 import json
 import subprocess
 import sys
@@ -74,9 +75,22 @@ class TraceTests(unittest.TestCase):
         self.assertNotIn('T1.S1.P2',[e['id'] for e in analyze(parse(raw),raw,300,d)['candidates']])
         self.assertEqual(instant('2025-02-01T04:15:00-05:00'), instant('2025-02-01T09:15:00Z'))
         self.assertEqual(instant('2025-02-01T04:15:00.0000001Z')[0]-instant('2025-02-01T04:15:00Z')[0],
-                         __import__('decimal').Decimal('0.0000001'))
+                         Decimal('0.0000001'))
         for t in ['2025-02-01T04:15:00','bad','2025-02-01T04:15:00+11:60','2025-02-30T04:15:00Z']:
             self.assertEqual(instant(t)[1],'invalid-or-unzoned-time')
+
+    def test_joint_evidence_and_v1_replay(self):
+        self.cli('scan',DRIVE,'--seconds',60,'--meters',200,'--match','both','-o','drive')
+        self.assertEqual(self.doc('drive')['candidates'],[])
+        self.cli('scan',FIELD,'--seconds',300,'--meters',100,'--match','both','-o','field')
+        events = self.doc('field')['candidates']
+        self.assertEqual([e['id'] for e in events], ['T1.S1.P4','T1.S1.P5'])
+        self.assertEqual(events[0]['reasons'],['time-gap','distance-gap'])
+        self.assertIn('clock-reversed',events[1]['reasons'])
+        self.cli('review','field','--cut','T1.S1.P4','--keep-rest','-o','decided')
+        self.cli('apply',FIELD,'decided','-o','combined.gpx')
+        self.cli('apply',FIELD,HERE/'evidence/decisions.json','-o','legacy.gpx')
+        self.assertEqual((self.work/'legacy.gpx').read_bytes(),(HERE/'evidence/split.gpx').read_bytes())
 
     def test_reject_damaged_and_unreviewed(self):
         self.cli('scan',FIELD,'-o','a')

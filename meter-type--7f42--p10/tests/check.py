@@ -42,11 +42,15 @@ for value in (0,23,45,72,100):
     face.set_variation_by_axes([value])
     mask=np.asarray(face.getmask('BAY 8 / OPEN'))
     assert mask.max()>200
-    for char in 'ABDOPQR04689':
-        img=Image.new('L',(230,230),255)
+    for char in DRAWINGS:
+        img=Image.new('L',(260,250),255)
         ImageDraw.Draw(img).text((16,9),char,font=face,fill=0)
         _, count=label(np.asarray(img)>128)
         assert count==1,(char,value,count)
+        if char in 'EFKX+':
+            assert label(np.asarray(img)<128)[1] == 2, (char,value,'bridged cut')
+    assert face.getlength('AV') < face.getlength('AV',features=['-kern'])
+    assert face.getlength('OO') == face.getlength('OO',features=['-kern'])
     print(f'FreeType {features.version_module("freetype2")}, APER {value:3d}: sample raster {hashlib.sha256(mask.tobytes()).hexdigest()[:16]}, counter backgrounds connected.')
 with TemporaryDirectory() as temp:
     temp=Path(temp)

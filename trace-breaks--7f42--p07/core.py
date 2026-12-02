@@ -62,10 +62,12 @@ def instant(raw):
         return None, "invalid-or-unzoned-time"
 
 
-def analyze(root, data, seconds, meters):
+def analyze(root, data, seconds, meters, match="either"):
     seconds, meters = float(seconds), float(meters)
     if any(not math.isfinite(x) or x < 0 for x in (seconds, meters)):
         raise ValueError("limits must be finite, nonnegative numbers")
+    if match not in ("either", "both"):
+        raise ValueError("threshold match must be either or both")
     events, warnings, tracks = [], [], []
     for ti, track in enumerate(root.findall(NS + "trk"), 1):
         info = {"name": track.findtext(NS + "name"), "segments": []}
@@ -96,7 +98,11 @@ def analyze(root, data, seconds, meters):
                         reasons.append("time-gap")
                     if m > meters:
                         reasons.append("distance-gap")
-                    if reasons:
+                    # A reversed clock is always reviewable. The optional joint rule
+                    # requires positive evidence from both ordinary thresholds.
+                    matched = bool(reasons) if match == "either" else (
+                        "clock-reversed" in reasons or ("time-gap" in reasons and "distance-gap" in reasons))
+                    if matched:
                         events.append({"id": key, "before": last_desc, "after": desc,
                                        "distance_m": m, "elapsed_s": str(elapsed) if elapsed is not None else None,
                                        "reasons": reasons, "retain_segment": locked,
@@ -104,5 +110,5 @@ def analyze(root, data, seconds, meters):
                 previous = coord, t, desc
     return {"format": "trace-breaks/1", "source_sha256": sha256(data).hexdigest(),
             "policy": {"seconds": seconds, "meters": meters, "comparison": "strictly-greater",
-                       "earth_radius_m": EARTH_RADIUS_M},
+                       "earth_radius_m": EARTH_RADIUS_M, "match": match},
             "tracks": tracks, "warnings": warnings, "candidates": events}

@@ -6,7 +6,6 @@ from threading import Thread
 from tempfile import TemporaryDirectory
 import hashlib, os, shutil
 
-from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,6 +58,8 @@ def run():
         for width in [320,390,768,1280]:
             p.set_viewport_size({'width':width,'height':844})
             p.locator('#typeText').fill('W'*60)
+            p.wait_for_function('document.querySelector("h1").scrollHeight <= document.querySelector(".display").clientHeight')
+            assert p.locator('.controls').bounding_box()['y'] < 570
             assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
         mobile=b.new_context(viewport={'width':390,'height':844}, device_scale_factor=1,
                              is_mobile=True, has_touch=True)
@@ -69,7 +70,7 @@ def run():
         assert m.locator('#value').inner_text()!='045'
         m.screenshot(path=ROOT/'evidence/mobile.png')
         assert not errors,errors
-        print('Passed keyboard endpoint raster change, touch slider, live proofs, fallback warning, blank recovery and four layout widths.')
+        print('Passed keyboard endpoint raster change, touch slider, live proofs, fallback warning, blank recovery and stable live preview at four layout widths.')
         b.close()
     server.shutdown()
 if __name__=='__main__':

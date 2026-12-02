@@ -8,6 +8,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont as ReportFont
+from spacing import KERN
 
 ROOT = Path(__file__).resolve().parents[1]
 INK = HexColor('#21251f')
@@ -33,7 +34,20 @@ def line(c, text, x, y, size, font, color=INK, maxwidth=W-76):
     size = min(size, size*maxwidth / max(1,pdfmetrics.stringWidth(text,font,size)))
     c.setFillColor(color)
     c.setFont(font,size)
-    c.drawString(x,y,text)
+    if not font.startswith('MT'):
+        c.drawString(x,y,text)
+        return
+    # ReportLab's basic drawString does not apply GPOS. Place each run with
+    # the font's own pair adjustments, preserving embedded selectable text.
+    start = 0
+    for i in range(1, len(text)):
+        kern = KERN.get(text[i-1], {}).get(text[i], 0)
+        if kern:
+            run = text[start:i]
+            c.drawString(x,y,run)
+            x += pdfmetrics.stringWidth(run,font,size) + size*kern/1000
+            start = i
+    c.drawString(x,y,text[start:])
 
 
 def base(c, n, name):

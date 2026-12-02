@@ -7,11 +7,13 @@ from fontTools import varLib
 from fontTools.agl import UV2AGL
 from fontTools.designspaceLib import AxisDescriptor, DesignSpaceDocument, InstanceDescriptor, SourceDescriptor
 from fontTools.fontBuilder import FontBuilder
+from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib.tables._g_l_y_f import flagOverlapSimple
 from fontTools.otlLib.builder import buildStatTable
 
 from alphabet import DRAWINGS
+from spacing import KERN
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTERS = [(0, 'Scribe'), (45, 'Gauge'), (100, 'Vent')]
@@ -121,6 +123,11 @@ def build_master(aperture, label, drawings):
     fb.setupOS2(sTypoAscender=880, sTypoDescender=-210, sTypoLineGap=0, sCapHeight=780,
                 sxHeight=780, usWinAscent=900, usWinDescent=220, fsSelection=0xC0, version=4,
                 fsType=0)
+    pairs = [f'pos {left} {right} {adjustment};' for left, rights in KERN.items()
+             for right, adjustment in rights.items() if left in drawings and right in drawings]
+    if pairs:
+        features = 'languagesystem DFLT dflt; languagesystem latn dflt; feature kern { ' + ' '.join(pairs) + ' } kern;'
+        addOpenTypeFeaturesFromString(fb.font, features)
     fb.setupPost()
     fb.setupMaxp()
     fb.font['head'].created = fb.font['head'].modified = STAMP

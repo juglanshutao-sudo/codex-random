@@ -59,7 +59,7 @@ def display(event):
 
 def scan(args):
     data = args.source.read_bytes()
-    plan = analyze(parse(data), data, args.seconds, args.meters)
+    plan = analyze(parse(data), data, args.seconds, args.meters, args.match)
     save_json(args.out, plan)
     summary(plan)
     for event in plan["candidates"][:12]:
@@ -145,7 +145,10 @@ def apply(args):
     root = parse(data)
     try:
         policy = plan["policy"]
-        measured = analyze(root, data, policy["seconds"], policy["meters"])
+        measured = analyze(root, data, policy["seconds"], policy["meters"], policy.get("match", "either"))
+        if "match" not in policy:
+            # Reviews created before joint matching implicitly used the either rule.
+            del measured["policy"]["match"]
     except (KeyError, TypeError):
         raise ValueError("review has an invalid threshold policy") from None
     cuts = verify_review(plan, measured)
@@ -164,6 +167,8 @@ def main():
     inspect.add_argument("source", type=Path)
     inspect.add_argument("--seconds", type=float, default=300, help="flag positive gaps strictly over this limit (default 300)")
     inspect.add_argument("--meters", type=float, default=500, help="flag distances strictly over this limit (default 500)")
+    inspect.add_argument("--match", choices=("either", "both"), default="either",
+                         help="require either or both positive thresholds; clock reversals are always listed")
     decide = commands.add_parser("review", help="record cut/keep decisions interactively or by edge ID")
     decide.add_argument("plan", type=Path)
     decide.add_argument("--cut", nargs="+", action="append", default=[], metavar="ID", help="start a segment at each listed point")
