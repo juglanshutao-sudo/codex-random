@@ -1,0 +1,25 @@
+{
+  "task_id": "dot-v4-full-20261203",
+  "revision": 1,
+  "baseline": "e94dca6e13e451c4b6dbdb9ddc6c999476ceb0f1",
+  "repair": {
+    "task_id": "dot-v4-atlas-p11-save-01",
+    "revision": 1,
+    "dispatch": "verified sent and admitted on original native Atlas thread",
+    "acceptance": "observed explicit acknowledgement of exact task ID/r1/baseline and only project path; owner first read pinned work order",
+    "development": "running, patch not yet verified",
+    "review": "independent baseline data loss reproduced; independent final review pending",
+    "storage": "baseline on main; candidate not yet verified"
+  },
+  "runtime": [
+    {
+      "work": "Cutstock Atelier",
+      "result": "documented plan, sheet and verify all exit 0; independent 3593 = 3500 finished + 27 sawdust + 9 trim + 57 remnant mm; six pieces on three stock lengths"
+    },
+    {
+      "work": "Calendar Patch",
+      "result": "text and JSON produce 7 to 7 episodes and 3 review groups; normal exit 0, documented --check exit 1 on sample and readiness sample"
+    }
+  ],
+  "notes": "Scope is bundled sample workflows, not universal correctness. Runtime samples are distinct from the 1183-row basic repository screen."
+}
