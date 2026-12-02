@@ -1,5 +1,7 @@
 # Marginalia
 
+本批交付核对已通过。被审版本、复验命令与结论见[独立评审记录](reviews/README.md)。
+
 A solo terminal mystery set at a bookbinder’s bench. A commission has come apart. Interview a press tender, a stitcher and a reader. File a binding that the ledger can actually prove.
 
 Start in this directory with Python 3.10 or newer. The game uses the standard library and runs offline.

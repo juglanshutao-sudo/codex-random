@@ -4,7 +4,7 @@
   "title": "Marginalia",
   "category": "B",
   "version": "V3",
-  "status": "awaiting_independent_retest",
+  "status": "已通过研发与独立复验",
   "summary": "A solo terminal deduction game about reconstructing the folios of a damaged volume from witness testimony.",
   "mechanism": "Seeded hidden permutations, three constrained binary witness predicates, bounded exact decision trees and minimum-cardinality proof certificates.",
   "entrypoint": "python3 marginalia.py",
@@ -25,5 +25,12 @@
     "reviews/p02-v1.md"
   ],
   "references": "references.md",
-  "iterations": "history/versions.md"
+  "iterations": "history/versions.md",
+  "batch_id": "20261201-7cd83307",
+  "project_path": "projects/margin-mystery--7cd83307--p11",
+  "core_mechanism": "Finite order hypotheses and constrained comparison clues with a bounded interview budget; compute exact residual consistent solutions.",
+  "review": "reviews/README.md",
+  "validated_commit": "e478c5bb5fb3453294f03ba1928bda4c86bdff94",
+  "owner": "/root/p11",
+  "demo": "README.md"
 }
