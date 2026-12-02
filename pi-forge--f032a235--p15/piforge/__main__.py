@@ -17,11 +17,18 @@ def main():
     check_cmd = sub.add_parser("check", help="check a named power product and express it in the derived basis")
     check_cmd.add_argument("spec")
     check_cmd.add_argument("powers", help="JSON file mapping variable names to exponents")
+    complete_cmd = sub.add_parser("complete", help="extend partial repeating variables to verified bases")
+    complete_cmd.add_argument("spec")
+    complete_cmd.add_argument("--given", nargs="*", help="override the spec's repeating list")
+    complete_cmd.add_argument("--limit", type=int, default=12)
     args = parser.parse_args()
     try:
         raw = read_json(args.spec)
         if args.action == "derive":
             result = derive(raw)
+        elif args.action == "complete":
+            from .complete import complete
+            result = complete(raw, args.given, args.limit)
         elif args.action == "verify":
             result = verify(raw, read_json(args.certificate))
         else:
