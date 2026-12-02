@@ -43,3 +43,17 @@ diff evidence/summary.csv /tmp/rollover-reproduction/summary.csv
 ## 不等间隔回归
 
 V1 的独立评审分别用生成函数计数及整条轨迹穷举检查了时长不同的连续区间。将整条轨迹的随机探针保留为 `python3 -B verify_mixed.py`，可在入口参数、单位或候选公式更动后重新检查 2,500 个输入，含零速率及矛盾总量。逐类结果见 [mixed.json](evidence/mixed.json)。此项补足长期可复现的验证场景，未改变已验证的单总量公式。
+
+## 多个检查点与末端缺测
+
+长时间抄表可用同一段采集的多个精确累计量。相对起始读数填写 `checkpoints` 数组，每项含 `minute` 和 `total_since_start`。时间须为实际读数中严格递增的内部时刻，累计量的单位与表盘刻度相同。起点累计量默认为零；末次读取的已知累计量使用 `total_ticks`。若没有期末总量，最后一个检查点以后的区间仍可单独按相邻读数推断。
+
+```sh
+python3 -B gauge.py examples/checkpoints.json
+python3 -B checkpoints_study.py --out /tmp/rollover-checkpoints
+diff evidence/checkpoints-summary.csv /tmp/rollover-checkpoints/checkpoints-summary.csv
+```
+
+示例中四段的表盘都从 0 回到 0，局部候选均为 0 或 10。第 10 分钟累计 10、第 30 分钟累计 20，因此第一段必为 10，第二与第三段合计 10，第四段的候选均保留。可将 `"total_ticks": 20` 加入顶层对象，此时末段必为 0，中间两段仍各有两种可能。分块状态由 `checkpoint_blocks` 给出，`joint_status` 标记是否存在兼容全部观测的整条轨迹。一块被判矛盾时，所有全局 `anchored` 边际均为空，局部及各块结果帮助定位矛盾。
+
+八段配对试验中，间歇需求的唯一恢复率从仅期末总量的 27.34% 升至每两段一次总量的 71.09%。同一安排在均匀需求中仍为 0%。[报告及完整对照](REPORT.md#内部检查点的价值) · [示例输出](evidence/checkpoints-demo.json) · [逐种子原始计数](evidence/checkpoints-seeds.csv)
