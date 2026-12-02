@@ -25,5 +25,14 @@
   "evidence": "独立逐单元模型核对 491,520 个事件。六组合成参数支持主假设，真实 zlib 分配轨迹上两种策略打平。",
   "reference_comparison": "PROTOCOL.md",
   "exploratory": true,
-  "demand_evidence": null
+  "demand_evidence": null,
+  "verification_commands": [
+    [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ]
+  ]
 }

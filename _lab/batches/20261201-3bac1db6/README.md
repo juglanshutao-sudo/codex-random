@@ -1,6 +1,6 @@
 # 自主研发实验室 · 20261201-3bac1db6
 
-本批登记序号 **642—657**。以下 4 个项目已完成研发与独立评审，其中探索实验 4 项、有实用工作流需求依据 0 项。每项的运行命令均从各自目录执行。页面与索引随仓库提供，浏览器作品通过本地 HTTP 使用。
+本批登记序号 **642—657**。以下 6 个项目已完成研发与独立评审，其中探索实验 4 项、有实用工作流需求依据 1 项。每项的运行命令均从各自目录执行。页面与索引随仓库提供，浏览器作品通过本地 HTTP 使用。
 
 [共同登记回执](registration.json) · [选题、备选与避重记录](discovery.md) · [根说明书](../../../Codex_自主研发实验室_项目说明书_v3.md) · [全库作品索引](../../catalog/README.md)
 
@@ -16,14 +16,14 @@
 | P06 | Profile Atlas | 实用软件 | Classify exact shared ICC tag blocks, decode representative typed tags and diagnose structural inconsistencies. | — | 作者开发或评审中 |
 | P07 | Bar Loader | 实用软件 | Exact bounded symmetric pairing plus legal outside-in unload/reload transition planning across successive targets. | — | 作者开发或评审中 |
 | P08 | Hunk Lamp | 实用软件 | Combine new-side hunk coordinates with coverage counters and distinguish absent instrumentation. | — | 作者开发或评审中 |
-| P09 | Postern Pulse | 游戏 | Finite-turn simultaneous packet movement with collision cancellation, directed relay plates and timed delivery scoring, against replayable adversaries. | — | 作者开发或评审中 |
-| P10 | Cue Quartet | 创作工具 | Resolve performers' start dependencies and offsets to timelines, expose timing cycles and simultaneous spatial situations. | — | 作者开发或评审中 |
+| P09 | [Postern Pulse · 邮务中转站](../../../postern-pulse--3bac--p09/) | 游戏 | 玩家同时调度寄出与回收的信件，通过中继台，在指定时刻投递或截获。 | [桌面与模拟触屏走完三个合约并重开存档；同格相遇和反向对穿各有独立规则检查。](../../../postern-pulse--3bac--p09/evidence/desktop.png) | [评审通过](reviews/P09/README.md) |
+| P10 | [Cue Quartet · 四人先后](../../../cue-quartet--3bac--p10/) | 创作工具 | 排一段十六拍群舞，以舞者动作触发下一段，改动领舞入拍后可查看全组走位。 | [实际浏览器完成编排、保存重开、打印表和动画导出；500 组舞谱与独立调度模型对照。](../../../cue-quartet--3bac--p10/evidence/desktop.png) | [评审通过](reviews/P10/README.md) |
 | P11 | Merge Lexicon | AI 工作流 | Fit a ranked byte-pair model from weighted word sequences with deterministic tie handling and token-offset lineage. | — | 作者开发或评审中 |
 | P12 | Fault Choir | 基础系统 | Evaluate single stuck-at faults and fault-free circuit, partition signatures, and synthesize distinguishing input vectors or exhaustively certify equivalence within a stated limit. | — | 作者开发或评审中 |
 | P13 | Die Atelier | 游戏 | Persistent physical die-face replacement trades future roll distributions against current order rewards. | — | 作者开发或评审中 |
 | P14 | Sheet Ohms | 工程科研 | Derive resistance from current reversal and solve the van der Pauw exponential equation robustly for unequal directional resistances. | — | 作者开发或评审中 |
-| P15 | Pixel Opbook | 基础系统 | QOI 64-entry hashed pixel cache, run and modular deltas over RGB(A) with per-op attribution and strict end-marker validation. | — | 已登记，待分波派发 |
-| P16 | Wind Triangle | 实用软件 | Rotate apparent wind-from vectors by vessel heading, add motion vectors by course and reference frame, preserve calm/unknown direction and cross-check reverse projection. | — | 已登记，待分波派发 |
+| P15 | Pixel Opbook | 基础系统 | QOI 64-entry hashed pixel cache, run and modular deltas over RGB(A) with per-op attribution and strict end-marker validation. | — | 作者开发或评审中 |
+| P16 | Wind Triangle | 实用软件 | Rotate apparent wind-from vectors by vessel heading, add motion vectors by course and reference frame, preserve calm/unknown direction and cross-check reverse projection. | — | 作者开发或评审中 |
 
 ## 本地体验
 
@@ -42,6 +42,14 @@
 ### P04 · Paired Queue · 成对排队实验
 
 进入[项目目录](../../../paired-queue--3bac--p04/)，执行 `python paired_queue.py run examples/quick.json quick-run`。细节见[运行说明](../../../paired-queue--3bac--p04/README.md)、[参照与依据](../../../paired-queue--3bac--p04/REFERENCES.md)和[评审记录](reviews/P04/README.md)。
+
+### P09 · Postern Pulse · 邮务中转站
+
+进入[项目目录](../../../postern-pulse--3bac--p09/)，执行 `python3 -m http.server 8761 --bind 127.0.0.1`。细节见[运行说明](../../../postern-pulse--3bac--p09/README.md)、[参照与依据](../../../postern-pulse--3bac--p09/DESIGN.md)和[评审记录](reviews/P09/README.md)。
+
+### P10 · Cue Quartet · 四人先后
+
+进入[项目目录](../../../cue-quartet--3bac--p10/)，执行 `python3 -m http.server 8760 --bind 127.0.0.1`。细节见[运行说明](../../../cue-quartet--3bac--p10/README.md)、[参照与依据](../../../cue-quartet--3bac--p10/docs/design.md)和[评审记录](reviews/P10/README.md)。
 
 ## 执行与复验
 

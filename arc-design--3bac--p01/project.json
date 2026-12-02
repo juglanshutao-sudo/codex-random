@@ -25,5 +25,14 @@
   "evidence": "9 种条件、4,608 对试验。理想噪声下损失降 35.2%，加入共享点位误差后排序反转。",
   "reference_comparison": "REFERENCES.md",
   "exploratory": true,
-  "demand_evidence": null
+  "demand_evidence": null,
+  "verification_commands": [
+    [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ]
+  ]
 }

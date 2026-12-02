@@ -1,0 +1,19 @@
+## Blind screenshot observations
+
+I inspected the supplied desktop and phone images before opening the repository, author notes or review guide.
+
+Desktop image SHA-256 `3f77ad4b638402a7274f49b08b2d1bd89e5acddf091c94a1dab5201818c64222`. Phone image SHA-256 `8d165d25989a741ef8b0ca0837896937c70579c4e09ffe45bf1797c47646db51`.
+
+Gull Harbour gives me a destination and a clear job, deliver two letters on time and intercept one return. The stamp and routing form fit that job. I can see three lanes, envelopes traveling in opposite directions, a relay, lane/direction choices, the next pulse button and timing windows. I would compare the manifest to the board, choose a lane, preview the path and advance. The sorting floor remains fully visible on the phone. The timing windows move below the controls and mostly below the first screen there, adding a scroll to planning. The small angled orange envelope over the lane C label initially looks like another piece in transit. The screenshot alone leaves me unsure where an intercept takes place and which pulse the next move affects.
+
+## Independent play and implementation review
+
+Reviewer `/root/visual`, independent of the P09 author. Approved for the registered game and campaign scope at `6fa0c4a93ba98be37cf5e33f31e681e59aef6861`. I used a private `git archive` copy of this project, read the README, design comparison and test evidence, and inspected the rules, browser controls, SVG generation and local save handling.
+
+The supplied blind images predate the final briefing and hint-arrow change. I separately opened both final images after the blind pass. Final desktop SHA-256 `5395528b36fa92146c3847b167f357f2a313080c126c5e67641ada2841b0024c`, phone `aaaf4ef8edff0886318ede43fa1799645ad1b3665531339e7a73deedba62c307`. The fresh screenshots produced from this archive matched both hashes. The briefing under the board now explicitly names pulse 03 and the availability of a collection or incoming return, addressing the next-move ambiguity. Field guide and preview explain the two intercept types. On mobile the full manifest still requires scrolling.
+
+- Ran `node tests/rules.cjs` and compared stdout byte-for-byte with `evidence/solutions.json`. It matched. The suite also verified illegal actions, refund/replay determinism, straight-gate counterexamples, midpoint before endpoint impacts and lane clamping.
+- Ran `python3 tests/browser.py` in private scratch served over loopback. Chromium 156.0.8078.79 completed all three contracts on desktop and 390 px emulated touch, with scores 7¢, 7¢, 8¢. Midnight Exchange intercepted on C2–C3 at pulse 04 and A2–A3 at pulse 06. Network-disconnected control use after initial load, restart, all-hold failure, branch, undo and recall passed.
+- Independently played Gull Harbour in a fresh Chromium context through the actual keyboard selections and pulse button. Sent A, C, held, then sent B with a lift on 04. Both deliveries arrived, yet the return escaped and the desk awarded 6¢. Reload restored this terminal tape. I reviewed to 02, cancelled branch once, confirmed it on a second attempt and sent B on 03. Straight relay on 04 previewed the B2 cell impact before committing. The ledger subsequently showed that impact on 04, A on 06 and C on 07. The contract earned 7¢. Switching to Signal Hill disabled the A key selection. Returning to Gull Harbour restored the won tape. A truncated local save recovered to a playable fresh desk with an explicit notice.
+
+This verifies the documented scope of three authored contracts, two-way simultaneous movement, route-specific timing and local persisted command histories. The timing counterexample supplies a concrete reason to revisit an early decision. I did not test other browser engines, physical touch devices, long-term player interest or the commercial reference games. The next letter hovering over a launch label and the lower placement of the phone manifest remain minor legibility observations.

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-3bac1db6-P09",
+  "batch_id": "20261201-3bac1db6",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "title": "Postern Pulse · 邮务中转站",
+  "name": "Postern Pulse",
+  "category": "B",
+  "core_mechanism": "玩家同时调度寄出与回收的信件，通过中继台，在指定时刻投递或截获。",
+  "purpose": "Players program dispatches across a tiny two-sided sorting floor to deliver letters through one another’s lanes.",
+  "main_user_action": "Choose launch lane and relay gate setting each turn; watch both sets of envelopes advance simultaneously.",
+  "inputs_outputs": "Seed or authored puzzle and move choices to tick-by-tick board, score and replayable campaign.",
+  "path": "postern-pulse--3bac--p09",
+  "status": "研发与独立评审通过",
+  "version": "6fa0c4a93ba98be37cf5e33f31e681e59aef6861",
+  "run": "python3 -m http.server 8761 --bind 127.0.0.1",
+  "demo": "evidence/desktop.png",
+  "review": "../_lab/batches/20261201-3bac1db6/reviews/P09/README.md",
+  "reviewers": [
+    "/root/visual"
+  ],
+  "evidence": "桌面与模拟触屏走完三个合约并重开存档；同格相遇和反向对穿各有独立规则检查。",
+  "reference_comparison": "DESIGN.md",
+  "exploratory": false,
+  "demand_evidence": null,
+  "verification_commands": [
+    [
+      "node",
+      "tests/rules.cjs"
+    ]
+  ]
+}

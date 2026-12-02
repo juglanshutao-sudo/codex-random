@@ -25,5 +25,14 @@
   "evidence": "5,760 次复现记录。主条件方差比 1.636，95% 区间 1.473—1.805；反例条件下理论方差比为 1。",
   "reference_comparison": "REFERENCES.md",
   "exploratory": true,
-  "demand_evidence": null
+  "demand_evidence": null,
+  "verification_commands": [
+    [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ]
+  ]
 }
