@@ -1,0 +1,33 @@
+{
+  "batch_id": "20261201-7c41e938",
+  "project_id": "20261201-7c41e938-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "project_path": "course-crate--7c41--p07",
+  "purpose": "课程发布",
+  "core_mechanism": "从SCORM清单组织树逐节点解析启动资源及包内依赖",
+  "inputs_outputs": "SCORM压缩包→可启动活动清单与定位诊断",
+  "schema_version": "1.0",
+  "title": "Course Crate · SCORM 课程发布前检查",
+  "name": "Course Crate · SCORM 课程发布前检查",
+  "category": "C",
+  "status": "已完成",
+  "version": "V3",
+  "run": "python course_crate.py samples/museum.zip",
+  "entry": "course_crate.py",
+  "demo": "evidence/blocked-activities.txt",
+  "review": "reviews/README.md",
+  "exploration": false,
+  "demand_driven": true,
+  "validated_commit": "8e71c2c1f46b1c4a48fe223be7e4cf81f4b258eb",
+  "evidence": [
+    "evidence/blocked-activities.txt"
+  ],
+  "technical_form": "Python 标准库 ZIP/XML 检查器",
+  "main_user_action": "课程发布：SCORM压缩包→可启动活动清单与定位诊断",
+  "keywords": [
+    "课程发布",
+    "Course Crate"
+  ],
+  "registration_sequence": 840
+}

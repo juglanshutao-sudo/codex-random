@@ -1,0 +1,33 @@
+{
+  "batch_id": "20261201-7c41e938",
+  "project_id": "20261201-7c41e938-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "project_path": "album-balance--7c41--p06",
+  "purpose": "专辑后期",
+  "core_mechanism": "连贯专辑整体整合响度和逐轨true peak共同约束单一增益并复测",
+  "inputs_outputs": "音轨→保留相对电平的专辑和审计",
+  "schema_version": "1.0",
+  "title": "Album Balance",
+  "name": "Album Balance",
+  "category": "C",
+  "status": "已完成",
+  "version": "V3",
+  "run": "python verify.py --real",
+  "entry": "album.py",
+  "demo": "evidence/join-test.json",
+  "review": "reviews/README.md",
+  "exploration": false,
+  "demand_driven": true,
+  "validated_commit": "aacad43e2ce97adeb013bd42e0507b72a4caa9a3",
+  "evidence": [
+    "evidence/join-test.json"
+  ],
+  "technical_form": "Python / FFmpeg 离线音频命令行",
+  "main_user_action": "专辑后期：音轨→保留相对电平的专辑和审计",
+  "keywords": [
+    "专辑后期",
+    "Album Balance"
+  ],
+  "registration_sequence": 839
+}

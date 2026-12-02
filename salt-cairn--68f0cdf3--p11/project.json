@@ -6,8 +6,8 @@
   "category": "B",
   "type": "solo_strategy_game",
   "path": "salt-cairn--68f0cdf3--p11",
-  "version": "V1",
-  "status": "completed",
+  "version": "V3",
+  "status": "独立复验通过",
   "owner": "/root/p11",
   "purpose": "骰子单人策略游戏，按潮汐交付指定盐配方",
   "action": "选骰分池，预判每批蒸发与船只离港，整池精确装船",
@@ -44,16 +44,15 @@
   "core_mechanism": "用有限回合与到期蒸发的暂存池决定逐骰入池及精确配方出货",
   "inputs_outputs": "种子和动作 → 合约、得分与可回放的终局",
   "exploratory": false,
-  "release_ready": false,
-  "verified_commit": null,
+  "release_ready": true,
+  "verified_commit": "8fe62462062bd011167c7b5cfbeb2e63d3ea894a",
   "code_commits": {
-    "V1": "10bdbbecd8a8a872c32968c8407ddac4a26de5c4"
+    "V1": "10bdbbecd8a8a872c32968c8407ddac4a26de5c4",
+    "final": "8fe62462062bd011167c7b5cfbeb2e63d3ea894a"
   },
-  "review": {
-    "reviewer": "experience_review",
-    "version": "V1",
-    "frozen_commit": "10bdbbecd8a8a872c32968c8407ddac4a26de5c4",
-    "record": "../_lab/batches/20261201-68f0cdf3/reviews/P11/experience-v1.md",
-    "resolution": "STAGES.md"
-  }
+  "review": "REVIEW.md",
+  "verified_result": "FIELD-06 实玩 32 步交齐 8 单、获 140 分，窄屏可看订单影响预览，存档可逐步重播。",
+  "reviewers": [
+    "/root/experience_review"
+  ]
 }

@@ -1,0 +1,23 @@
+The Last Ferry · Act I | LIGHTING CALLS
+Universe 1 | times in milliseconds
+
+       0 ms   LX1 GO   Curtain clears the pier   [dusk, 1000 ms]
+    pier.wash            fade  0 -> 255   source LX1   ends 1000 ms
+    boat.rim             fade  0 -> 192   source LX1   ends 1000 ms
+    door.practical       track 32 -> 32   source @patch   ends 0 ms
+
+     375 ms   LX1.5 GO   First horn, lose the pier   [horn, 500 ms]
+    pier.wash            fade  765/8 -> 0   source LX1.5   ends 875 ms
+    boat.rim             track 72 -> 192   source LX1   ends 1000 ms
+    door.practical       track 32 -> 32   source @patch   ends 0 ms
+
+     625 ms   LX2 GO   Latch strikes, cabin lamp on   [door, 0 ms]
+    pier.wash            track 765/16 -> 0   source LX1.5   ends 875 ms
+    boat.rim             track 120 -> 192   source LX1   ends 1000 ms
+    door.practical       snap  32 -> 240   source LX2   ends 625 ms
+
+    1375 ms   LX3 GO   Boat disappears into fog   [exit, 750 ms]
+    pier.wash            track 0 -> 0   source LX1.5   ends 875 ms
+    boat.rim             fade  192 -> 0   source LX3   ends 2125 ms
+    door.practical       fade  240 -> 0   source LX3   ends 2125 ms
+

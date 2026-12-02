@@ -1,0 +1,17 @@
+[
+  {
+    "url": "https://github.com/python/cpython/blob/main/Doc/library/decimal.rst",
+    "source_blob": "14216f8383c6a635697967a0462fde3c7a6cbb09",
+    "inspected": "文档第 62–154 行明确区分不可变十进制数、上下文、粘滞状态标志、trap 设置及有符号零、尾随零。"
+  },
+  {
+    "url": "https://github.com/cockroachdb/apd/blob/master/README.md",
+    "source_blob": "09172a828fd42a40865001936189d7543c4e6c17",
+    "inspected": "README 中 Features 与 Context 介绍逐次运算 Condition 返回及错误；适合用作比较一次操作与累积标志的标准。"
+  },
+  {
+    "url": "https://github.com/python/cpython/blob/main/Lib/test/decimaltestdata/quantize.decTest",
+    "source_blob": "d3f84be94b7d7a41583f8ca2c568b3e6b8090310",
+    "inspected": "IBM General Decimal Arithmetic 测试套件 quantize 开头 75 行，版本 2.59；quax003、008、021、023 覆盖舍入标志、尾零、有符号零、负数的粗量化；仅为选定子集，不能据此声称整套规范认证。"
+  }
+]

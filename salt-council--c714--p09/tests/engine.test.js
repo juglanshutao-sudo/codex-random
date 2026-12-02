@@ -63,3 +63,9 @@ test('comparison accepts only an alternate work within issued weeks and keeps th
   const fork=E.compareOrder(game,3,'mend');
   assert.deepEqual(fork.alternate.log.slice(0,2),game.log.slice(0,2));
 });
+
+test('import and ledger forks require scalar action identifiers',()=> {
+  const malformed={format:'salt-council/1',seed:'KESTREL',actions:[['draw']]};
+  assert.throws(()=>E.readRecord(malformed), /Unknown public work/);
+  assert.throws(()=>E.compareOrder(E.replay('KESTREL',['flush']),1,['draw']), /Unknown public work/);
+});

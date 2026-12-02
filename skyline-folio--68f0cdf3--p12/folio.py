@@ -5,6 +5,7 @@ from pathlib import Path
 from secrets import randbelow
 from tempfile import TemporaryDirectory
 
+from hints import steps
 from printpage import render
 from skyline import SIZES, enumerate_solutions, generate, visible
 from verify import read_puzzle
@@ -95,6 +96,32 @@ def play(data):
             rows = candidate
 
 
+def guide(data):
+    n, clues = read_puzzle(data)
+    filled = 0
+    print(f'纸笔推理 · {n} 阶 · 题号 {data["seed"]}。按回车逐步揭晓，输入 q 可随时停下。')
+    for i, step in enumerate(steps(clues), 1):
+        print(f'\n第 {i} 步　{step.question()}')
+        if not advance('回车看这一格的理由 > '):
+            return
+        print(step.explanation(clues))
+        if len(step.after) == 1:
+            filled += 1
+        if filled < n*n and not advance('回车找下一处 > '):
+            return
+    if filled == n*n:
+        print(f'完成！全部 {filled} 格均由已展示的行列推理确定。')
+    else:
+        print(f'行列候选已无新删减，确定 {filled}/{n*n} 格。如需全盘搜索，请用 solve。')
+
+
+def advance(prompt):
+    try:
+        return input(prompt).strip().lower() != 'q'
+    except EOFError:
+        return False
+
+
 def main():
     parser = argparse.ArgumentParser(description='楼影手册 · 可印、可验的天际线谜题')
     sub = parser.add_subparsers(dest='command', required=True)
@@ -102,7 +129,7 @@ def main():
     make.add_argument('--size', type=int, choices=SIZES, default=4)
     make.add_argument('--seed', type=int, help='整数题号，省略时随机')
     make.add_argument('--out', type=Path, required=True)
-    for label, purpose in [('play', '终端解题'), ('solve', '穷举并输出解数类别及见证')]:
+    for label, purpose in [('play', '终端解题'), ('guide', '在纸上按需查看逐步推理'), ('solve', '穷举并输出解数类别及见证')]:
         sub.add_parser(label, help=purpose).add_argument('puzzle', type=Path)
     args = parser.parse_args()
     try:
@@ -114,6 +141,8 @@ def main():
         _, clues = read_puzzle(data)
         if args.command == 'play':
             play(data)
+        elif args.command == 'guide':
+            guide(data)
         else:
             grids, _ = enumerate_solutions(clues)
             print(['无解', '唯一解', '多解（至少两组，下列为两组见证）'][len(grids)])

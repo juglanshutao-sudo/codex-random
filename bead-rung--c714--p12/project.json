@@ -3,10 +3,26 @@
   "project_id": "20261201-c7149f02-P12",
   "owner": "/root/p12",
   "category": "D",
-  "mechanisms": ["signed half-pitch spiral placement", "whole-strand reversal", "lossless needle-run decoding", "registered seam period"],
+  "mechanisms": [
+    "signed half-pitch spiral placement",
+    "whole-strand reversal",
+    "lossless needle-run decoding",
+    "registered seam period",
+    "strand transcription alignment with ambiguous edit ranges",
+    "three-angle cylinder projection"
+  ],
   "entrypoint": "bead_rung.py",
-  "status": "V1 frozen for independent review",
+  "status": "V3 implemented, independent review pending",
   "purpose": "Compile an outside-view rope motif into a checkable needle-order worksheet and recover its chart from that order.",
   "demo": "examples/tideglass/sheet.pdf",
-  "evidence": ["docs/iterations.md", "docs/sources.md", "docs/evidence/v1-check.txt", "examples/tideglass/preview.svg"]
+  "evidence": [
+    "docs/iterations.md",
+    "docs/sources.md",
+    "docs/evidence/v1-check.txt",
+    "examples/tideglass/preview.svg",
+    "docs/evidence/v3-paper-proof.txt",
+    "docs/evidence/v3-audit.txt",
+    "docs/evidence/v3-tests.txt",
+    "examples/tideglass/faces.svg"
+  ]
 }

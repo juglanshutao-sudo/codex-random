@@ -1,0 +1,22 @@
+{
+  "project_id": "20261201-13021313-P08",
+  "batch_id": "20261201-13021313",
+  "title": "形档验收台 · ShapeLedger",
+  "category": "C",
+  "purpose": "Local pre-delivery inspection of ESRI shapefile companions.",
+  "core_mechanism": "Sequential SHP geometry scan compared with SHX record addresses and physical DBF slots.",
+  "status": "已完成并通过独立复验",
+  "version": "3.0",
+  "keywords": [
+    "shapefile",
+    "GIS",
+    "SHX",
+    "dBASE",
+    "record audit"
+  ],
+  "directory": "shapeledger--13021313--p08",
+  "run": "shapeledger.py",
+  "demo": "data/ne_110m_geographic_lines.shp",
+  "review": "reviews/final.md",
+  "source_commit": "8faa1205bc9fbaed8fab0b3080eae2b69346a8c6"
+}

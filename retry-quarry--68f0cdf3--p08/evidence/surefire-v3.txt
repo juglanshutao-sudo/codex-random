@@ -1,0 +1,12 @@
+重试采石场  /  JUnit 运行轨迹
+运行顺序  contract
++ 通过  F 失败  R 重试恢复  S 跳过  - 缺测  ? 歧义  . 范围未采集
+
+F  surefire-junit4 / demo.ContractTest / demo.ContractTest / exhausts  持续失败
+   contract  TEST-demo.ContractTest.xml#3  failure → failure → failure  allocator unavailable; allocator unavailable; allocator unavailable
+R  surefire-junit4 / demo.ContractTest / demo.ContractTest / recovers  成败混合
+   contract  TEST-demo.ContractTest.xml#2  failure → pass  second attempt will succeed
++  surefire-junit4 / demo.ContractTest / demo.ContractTest / stable
+
+身份总数 3   成败混合 1  持续失败 1  单次失败 0  缺测 0  歧义 0  跳过 0
+门禁  超限 flaky=1 > 0

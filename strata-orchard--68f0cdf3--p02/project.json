@@ -11,16 +11,21 @@
   "inputs_outputs": "样本量、维数、积分模型 → 逐种子估计与误差比",
   "exploratory": true,
   "version": "V3",
-  "status": "深化版本待复验",
-  "release_ready": false,
-  "verified_commit": null,
+  "status": "独立复验通过",
+  "release_ready": true,
+  "verified_commit": "ce284f184e0ed857e20cc6e1b82ff90dd087c2f9",
   "code_commits": {
     "V1": "f9142397d50566ee7708dea6f087d35ad68181d0",
     "final": "ce284f184e0ed857e20cc6e1b82ff90dd087c2f9"
   },
   "demo": "evidence/variance-ratios.svg",
   "run": "python3 study.py run output",
-  "verified_result": "18,432 个配对样本揭示拉丁超立方在纯交互项上的方差反转。",
+  "verified_result": "在棋盘积分的三个有限样本条件下，分层与简单随机抽样的方差比分别为 2、11/9、4/3。",
   "demand_evidence": null,
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root/audit_sources",
+    "/root/audit_method",
+    "/root/audit_replication"
+  ]
 }

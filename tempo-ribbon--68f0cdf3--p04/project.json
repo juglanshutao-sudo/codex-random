@@ -7,7 +7,7 @@
   "category": "F",
   "type": "exploratory_research",
   "owner": "/root/p04",
-  "status": "深化版本待复验",
+  "status": "独立复验通过",
   "version": "V3",
   "purpose": "研究传感器采样时间的可辨识性",
   "action": "对可复现输入运行五种时钟对齐，导出完整对齐区间并解释反例",
@@ -36,13 +36,18 @@
   "core_mechanism": "带约束 DTW 对比全 DTW、时钟对角线，已知真值与不可辨识反例",
   "inputs_outputs": "成对序列 → 对齐路径、误差与访问量",
   "exploratory": true,
-  "release_ready": false,
-  "verified_commit": null,
+  "release_ready": true,
+  "verified_commit": "9d65659bb54d75fbe295266162dcbfe0b00fc4f6",
   "code_commits": {
     "V1": "fa7eeda8a085e7f0d13837c674fae29d6aa38921",
     "final": "9d65659bb54d75fbe295266162dcbfe0b00fc4f6"
   },
   "verified_result": "在预定轻度漂移组，带宽 8 的 MAE 较线性低 86.12%，使用全窗口 16.93% 的单元。",
   "demand_evidence": null,
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root/audit_sources",
+    "/root/audit_method",
+    "/root/audit_replication"
+  ]
 }

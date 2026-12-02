@@ -1,0 +1,14 @@
+test_assertion_checks_clock_and_rejects_a_visible_only_match (test_orchard.OrchardCLI.test_assertion_checks_clock_and_rejects_a_visible_only_match) ... ok
+test_corrupt_checkpoint_rejected_before_writes (test_orchard.OrchardCLI.test_corrupt_checkpoint_rejected_before_writes) ... ok
+test_duplicate_delivery_after_restart_and_convergence (test_orchard.OrchardCLI.test_duplicate_delivery_after_restart_and_convergence) ... ok
+test_message_is_immutable_and_send_name_is_unique (test_orchard.OrchardCLI.test_message_is_immutable_and_send_name_is_unique) ... ok
+test_parked_replica_cannot_mutate_and_failed_batch_rolls_back (test_orchard.OrchardCLI.test_parked_replica_cannot_mutate_and_failed_batch_rolls_back) ... ok
+test_repeated_add_compacts_and_quoted_names_work (test_orchard.OrchardCLI.test_repeated_add_compacts_and_quoted_names_work) ... ok
+test_three_way_concurrent_adds_and_observed_remove (test_orchard.OrchardCLI.test_three_way_concurrent_adds_and_observed_remove) ... ok
+test_tombstone_oracle (test_orchard.OrchardCLI.test_tombstone_oracle) ... ok
+test_two_processes_do_not_lose_local_births (test_orchard.OrchardCLI.test_two_processes_do_not_lose_local_births) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.298s
+
+OK

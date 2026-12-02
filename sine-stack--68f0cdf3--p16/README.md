@@ -16,6 +16,20 @@ python3 sine_stack.py examples/midpoint.json --json > my-plan.json
 
 第二个样本有 32 块，每块仅一件，把最大块数设为四。四块的最优堆高是 21.380000 mm，较 12.345° 高约 0.488″。若限用两块，最近是 21.400000 mm，角差扩大到约 42.72″。第三个样本在目标两侧各差 0.001 mm，JSON 同时保留两侧高度。默认各块数展示最多四组，设置 `--samples 1…200` 可调整。超出展示数量时 `more_stacks` 为真。[32 块报告](evidence/workshop32.txt) · [双侧并列报告](evidence/midpoint.json)
 
+## 按倾角或允差选块
+
+```bash
+python3 sine_stack.py examples/high-angle.json
+python3 sine_stack.py examples/bench.json --tolerance-arcsec 1.55 --samples 1
+python3 sine_stack.py examples/workshop32.json --tolerance-arcsec 2 --json > tolerance.json
+```
+
+100 mm 正弦规设置 80° 时，只有 97 mm 和 99.8 mm 可用。目标堆高为 98.480775 mm，99.8 mm 较接近，产生的倾角为 86.37569°；97 mm 产生 75.93013°，名义角差较小。报告末尾给出两种选择，逐块数列出目标两侧、以及命中位置的候选。JSON 的 `bracket` 还列出其量块编号。[80° 比较](evidence/v2-high-angle.txt)
+
+若需要整个误差区间落入某个角允差，可指定 `--tolerance-arcsec`（非负角秒）。在 30° 的工作台案例中，B+C 最坏角差约 1.632″，D+D 约 1.512″；允差为 ±1.55″ 时仅 D+D 合格。即使每个高度只显示一组，也会优先找到该高度下误差界最小的组合。程序在完整允差带内选最少块数，再选最坏角差最小者。误差盒触及几何域外时不能通过允差判定。[工作台允差报告](evidence/tolerance-bench.txt)
+
+32 件样本的名义尺寸与厂商的公制套装一致，允许偏差仍由样本假设给出。在 12.345°±2″、最多四块时，可领出 G09、G13、G28、G29，最坏角差 1.78111″。独立穷举验证了其他较少块数组合均超差。[完整组合核对](evidence/tolerance-oracle.txt) · [32 件允差报告](evidence/tolerance-workshop.txt) · [制造商规格](https://www.mitutoyo.com/webfoo/wp-content/uploads/E_section-1.pdf#page=16)
+
 ## 用自己的库存
 
 复制 [bench.json](examples/bench.json) 后编辑。数据文件必须是 UTF-8 JSON。每个误差界都应填入自己的依据，输入 0 表示在本次模型里把这一项视作精确。
@@ -29,7 +43,7 @@ python3 sine_stack.py examples/midpoint.json --json > my-plan.json
 | `inventory` | 最多 200 种量块的数组，空数组表示抽屉已清空 |
 | `id` / `mm` / `qty` / `bound_nm` | 唯一编号、名义或已修正长度（mm）、可用件数、每件长度双侧绝对误差界（整数 nm） |
 
-毫米数支持十进制数或字符串，最小步长 0.000001 mm。量块及中心距上限 10 000 mm；每行库存至多 1 000 000 件，只有块数限制内的件数参与计算。同编号的件相互可替换；两块实物修正值或误差界有别时分别编号。库存的标称长度由用户维护。超过搜索资源上限或输入错误时命令以状态码 2 退出并写明原因。能给出最近配组时退出码为 0，检查报告中的 `status` 区分精确匹配、离散间隙、目标超过最高可用堆高、无正高度可用。
+毫米数支持十进制数或字符串，最小步长 0.000001 mm。量块及中心距上限 10 000 mm；每行库存至多 1 000 000 件，只有块数限制内的件数参与计算。同编号的件相互可替换；两块实物修正值或误差界有别时分别编号。库存的标称长度由用户维护。超过搜索资源上限或输入错误时命令以状态码 2 退出并写明原因。计算正常完成的退出码为 0。启用角允差时，读取 `tolerance.status` 的 `met` 或 `unattainable` 判断是否有合格方案。名义高度另检查报告中的 `status` 区分精确匹配、离散间隙、目标超过最高可用堆高、无正高度可用。
 
 ## 计算依据与使用范围
 
@@ -46,4 +60,4 @@ python3 -B -m unittest discover -s tests -v
 python3 -B docs/check_workshop.py
 ```
 
-80 套固定种子的小库存用独立笛卡尔积枚举核对所有块数、最近高度、全部并列配组和误差值。32 件样本再用组合枚举复算每种块数。[测试记录](evidence/tests.txt) · [32 件独立预言机](evidence/workshop-oracle.txt) · [迭代记录](docs/history.md) · [MIT 许可](LICENSE)
+80 套固定种子的小库存用独立笛卡尔积枚举核对所有块数、最近高度、全部并列配组和误差值。32 件样本再用组合枚举复算每种块数。[当前 16 项测试记录](evidence/tests-v3.txt) · [32 件独立预言机](evidence/workshop-oracle.txt) · [迭代记录](docs/history.md) · [MIT 许可](LICENSE)

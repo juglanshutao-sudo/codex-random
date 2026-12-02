@@ -1,0 +1,23 @@
+{
+  "id": "20261201-13021313-P03",
+  "title": "Shockband",
+  "category": "F",
+  "purpose": "Measure how quickly residual-based demand intervals recover from unannounced variance shocks.",
+  "mechanism": "Paired Gaussian demand paths, causal rolling order statistics and finite-rank benchmarks",
+  "status": "已完成并通过独立复验",
+  "version": "3.0",
+  "keywords": [
+    "conformal prediction",
+    "variance shifts",
+    "interval score",
+    "simulation"
+  ],
+  "directory": "shockband--13021313--p03",
+  "run": "shockband.py",
+  "demo": "findings.md",
+  "project_id": "20261201-13021313-P03",
+  "batch_id": "20261201-13021313",
+  "core_mechanism": "Paired Gaussian demand paths, causal rolling order statistics and finite-rank benchmarks",
+  "source_commit": "7715b29ac4f17906aab7bc178a6bc1f96e053c1b",
+  "review": "reviews/final.md"
+}
