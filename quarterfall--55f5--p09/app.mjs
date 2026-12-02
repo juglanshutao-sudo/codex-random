@@ -1,3 +1,4 @@
+import {showStudy} from './study-ui.mjs';
 import {initial,advance,side,landing,legal,choose,replay,encode,decode,directions,arrows} from './engine.mjs';
 const $=id=>document.getElementById(id);
 const names=['Draw','Ember','Ochre'], colors=['','red','gold'];
@@ -88,6 +89,7 @@ function display(state=viewed(),phase=null){
   $('entryCue').textContent=over?'':(viewing?'':arrows[g]+' Enter from '+edges[g]);
   $('instruction').textContent=over?({double:'Both colors aligned after the turn.',full:'The board is full without a line.',four:'Four in a row on the '+(over.phase==='drop'?'drop.':'gravity turn.')}[over.reason]):viewing?'Step through the record below.':phase?'Watch the discs settle.':!isHuman(state,game)?'The computer plays '+names[p]+'.':'Enter from the '+edges[g]+' edge. Drop '+names[p]+' toward '+directions[g].toLowerCase()+'.';
   stones(state.board,over);lanes(state);history(moves);$('review').disabled=!moves.length||busy||!!viewing;
+  $('study').disabled=busy;
   $('transport').hidden=!viewing;
   if(viewing){
     $('cursor').max=game.moves.length;$('cursor').value=viewing.cursor;$('scrubLabel').textContent='Move '+viewing.cursor+' / '+game.moves.length;
@@ -144,7 +146,7 @@ addEventListener('keydown',event=>{
   if(event.defaultPrevented||event.repeat||event.altKey||event.metaKey||event.ctrlKey||$('dialog').open||document.activeElement.closest('input, select, textarea, [contenteditable=true]'))return;
   if(/^[1-6]$/.test(event.key)){event.preventDefault();place(+event.key-1,true);}
 });
-function modal(title,content){$('dialogTitle').textContent=title;$('dialogBody').innerHTML=content;if(!$('dialog').open)$('dialog').showModal();}
+function modal(title,content){$('dialog').classList.remove('study-dialog');$('dialogTitle').textContent=title;$('dialogBody').innerHTML=content;if(!$('dialog').open)$('dialog').showModal();}
 $('close').onclick=()=>$('dialog').close();
 $('rules').onclick=()=>modal('How to play','<ol><li>Choose a numbered lane on the arrowed edge, tap the board, or press 1–6. The disc falls in the current direction.</li><li>Four of one color horizontally, vertically, or diagonally wins immediately on the drop.</li><li>Otherwise gravity turns clockwise, and all discs slide in order. Check both colors: one line wins, even for the opponent. If both form lines, the match is a draw.</li><li>A full board without a line is a draw. Full lanes cannot receive a disc.</li></ol><p>The dial shows the current and next direction. The replay shelf stores your last 12 completed matches on this browser.</p>');
 $('setup').onclick=()=>{
@@ -175,5 +177,15 @@ $('shelf').onclick=()=>{
   $('shareCode').value=encode(currentGame().moves);$('shareCode').onclick=e=>e.currentTarget.select();
   for(const game of archive){const el=document.createElement('button');el.className='shelfitem';el.textContent=resultText(replay(game.moves))+' · '+game.moves.length+' moves ↗';el.onclick=()=>{$('dialog').close();review(game,game.moves.length);};$('savedGames').append(el);}
   $('loadForm').onsubmit=e=>{e.preventDefault();try{const moves=decode($('loadCode').value);$('dialog').close();review(newGame(moves),moves.length);}catch(err){$('loadError').textContent=err.message;}};
+};
+$('study').onclick=()=>{
+  if(busy)return;
+  const state=viewed(),game=currentGame();
+  const moves=game.moves.slice(0,state.count-(state.outcome?1:0));
+  showStudy({moves,liveMove:!viewing&&!state.outcome,modal,commit:(prefix,lane,useLive)=>{
+    $('dialog').close();
+    if(!useLive)start(newGame([...prefix],game.level,side(prefix.length+1)));
+    place(lane,true);
+  }});
 };
 display();void cpu();

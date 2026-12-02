@@ -103,9 +103,58 @@ def run():
             mobile.locator("#loadCode").fill(code)
             mobile.locator("#loadForm button").tap()
             assert mobile.locator("#headline").inner_text()=="Ember wins"
+            mobile.locator(".wordmark").scroll_into_view_if_needed()
+            capture(mobile,"mobile-finished.png")
             mobile.locator("#prev").tap()
             assert mobile.locator("#scrubLabel").inner_text()=="Move 14 / 15"
             results["mobile"]={"viewport":[390,844],"touch_drops":9,"gravity":"Left","next":"Up","import_and_rewind":True,"overflow":False}
+            desktop.locator("#study").click()
+            desktop.locator("#positionSelect").select_option("turn")
+            game_before=game(desktop)
+            desktop.get_by_role("button",name="Preview lane 2",exact=True).click()
+            assert desktop.locator("#analysisTitle").inner_text()=="Ember wins on the tilt"
+            assert desktop.locator("#dropMap .mini-board .four").count()==0
+            assert desktop.locator("#tiltMap .mini-board .four").count()==4
+            assert desktop.locator("#tiltMap .incoming").count()==1
+            assert game(desktop)==game_before
+            capture(desktop,"move-study.png")
+            desktop.locator("#commitStudy").click()
+            wait_idle(desktop)
+            assert desktop.locator("#headline").inner_text()=="Ember wins"
+            assert game(desktop)["moves"]==[5,0,5,2,4,0,3,0,4,1,1]
+            desktop.locator("#study").click()
+            desktop.locator("#positionSelect").select_option("trap")
+            desktop.get_by_role("button",name="Preview lane 2",exact=True).click()
+            assert "Immediate winning reply" in desktop.locator("#replyInfo").inner_text()
+            desktop.get_by_role("button",name="Preview lane 1",exact=True).click()
+            assert desktop.locator("#replyInfo").inner_text()=="This lane makes four for the opponent."
+            desktop.locator("#positionSelect").select_option("cross")
+            desktop.get_by_role("button",name="Preview lane 3",exact=True).click()
+            assert desktop.locator("#tiltDirection").inner_text()=="Skipped"
+            assert desktop.locator("#dropMap .four").count()==4
+            desktop.get_by_role("button",name="Preview lane 4",exact=True).click()
+            assert desktop.locator("#analysisTitle").inner_text()=="Draw"
+            assert desktop.locator("#tiltMap .four").count()==8
+            desktop.locator("#commitStudy").click()
+            wait_idle(desktop)
+            assert desktop.locator("#headline").inner_text()=="Draw"
+            assert desktop.locator(".piece.won").count()==8
+            mobile.locator("#study").tap()
+            mobile.locator("#positionSelect").select_option("cross")
+            mobile.get_by_role("button",name="Preview lane 4",exact=True).tap()
+            assert mobile.locator("#analysisTitle").inner_text()=="Draw"
+            assert mobile.evaluate("document.querySelector('dialog').scrollWidth <= document.querySelector('dialog').clientWidth")
+            capture(mobile,"mobile-study.png")
+            mobile.locator("#close").tap()
+            mobile.locator("#returnLive").tap()
+            initial_live=game(mobile)
+            mobile.locator("#study").tap()
+            mobile.get_by_role("button",name="Preview lane 3",exact=True).tap()
+            assert game(mobile)==initial_live
+            mobile.locator("#commitStudy").tap()
+            wait_idle(mobile)
+            assert game(mobile)["moves"]==initial_live["moves"]+[2]
+            results["study"]={"current_lane_committed":True,"preview_preserves_live":True,"lesson_tilt_committed":"QF1-61635141522","double_draw_committed":"QF1-425352625152434","double_winning_cells":8,"immediate_reply":True,"drop_win_skips_tilt":True,"mobile_puzzle":True}
             assert not errors,errors
             results["js_errors"]=errors
             (EVIDENCE/"operated.json").write_text(json.dumps(results,indent=2)+"\n")

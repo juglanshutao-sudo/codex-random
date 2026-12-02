@@ -6,6 +6,13 @@ assert.equal(adjudicate(b,'drop').winner,1);
 [13,14,15,16].forEach((i,j)=>b[i]=2*j+2);
 assert.deepEqual(adjudicate(b,'tilt').lines,[[7,8,9,10],[13,14,15,16]]);
 assert.equal(adjudicate(b,'tilt').reason,'double');
+// Alternate paired colors across rows; no window is monochrome.
+const counters=[0,0];
+const full=Array.from({length:36},(_,i)=>{
+ const color=(Math.floor(i/6)+Math.floor((i%6)/2))%2;
+ return 2*counters[color]++ +color+1;
+});
+assert.deepEqual(adjudicate(full,'tilt'),{winner:0,reason:'full',phase:'tilt',lines:[]});
 const blocked=empty(); [0,6,12,18,24,30].forEach((i,j)=>blocked[i]=j+1);
 assert.equal(landing(blocked,0,0),undefined);
 assert.throws(()=>advance({...initial(),board:blocked,count:6},0));
