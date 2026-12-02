@@ -31,3 +31,14 @@ const bounced=['M',...four,'turn',...four,'post','back','turn',...eight,'post','
 assert.equal(S.replay(bounced).ending,'bill');
 console.log('48 direction × object-selection × postage journeys end and round-trip exactly.');
 console.log('Two approach histories, first voice and order, repeated rotation/inspection, one-sided early exit, corrupt saves, back from postage, double-back completion: PASS.');
+
+assert.deepEqual(S.receipts(centerA.slice(0,-1)),[]);
+const clipped=S.receipts(centerA);
+assert.deepEqual(clipped,[{step:6,voice:'d',echo:S.echo(S.replay(centerA)),opened:false}]);
+const readings=S.receipts([...centerA,'look','turn','look']);
+assert.equal(clipped[0].opened,false);
+assert.equal(readings.length,2);
+assert.deepEqual(readings.map(v=>[v.step,v.voice,v.opened]),[[6,'d',true],[8,'m',true]]);
+assert.match(readings[1].echo,/先认出她/);
+assert.equal(S.receipts([...centerB,'turn'])[0].echo,S.echo(S.replay(centerB)));
+console.log('Receipt stays preserve actual arrival/turn steps, voice, observed back, and the route-specific echo; an earlier prefix exposes no later knowledge: PASS.');

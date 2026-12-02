@@ -18,6 +18,13 @@ def json_bytes(data):
 
 def export(db, target, query):
     summary, files = L.report(db, **query)
+    return write_bundle(db, target, "VintageLedger/1", ("old", "new", "start", "end", "revision"), summary, files)
+
+def export_trace(db, target, query):
+    summary, files = L.trace(db, **query)
+    return write_bundle(db, target, "VintageLedger/Trace1", ("key", "period", "cutoff", "revision"), summary, files)
+
+def write_bundle(db, target, bundle_format, query_fields, summary, files):
     editions = []
     for row in db.execute("select * from edition where seq<=? order by seq", (summary["revision"],)):
         meta = dict(row)
@@ -26,8 +33,8 @@ def export(db, target, query):
         meta["member"] = name
         editions.append(meta)
     files["summary.json"] = json_bytes(summary)
-    manifest = {"format": "VintageLedger/1", "config": L.config(db), "editions": editions,
-                "query": {k: summary[k] for k in ("old", "new", "start", "end", "revision")},
+    manifest = {"format": bundle_format, "config": L.config(db), "editions": editions,
+                "query": {k: summary[k] for k in query_fields},
                 "sha256": {k:L.digest(v) for k,v in files.items()}}
     # Publish the complete ZIP on the same filesystem without clobbering existing files.
     with tempfile.NamedTemporaryFile(dir=target.parent, prefix=".vintage-", delete=False) as temp:
@@ -48,9 +55,14 @@ def verify(path):
         if len(names) != len(set(names)):
             raise L.Invalid("duplicate archive member")
         m = json.loads(z.read("manifest.json"))
-        if m["format"] != "VintageLedger/1":
+        if m["format"] == "VintageLedger/1":
+            expected = {"before.csv", "after.csv", "contributions.csv", "summary.json"}
+            replay = L.report
+        elif m["format"] == "VintageLedger/Trace1":
+            expected = {"publications.csv", "imports.csv", "summary.json"}
+            replay = L.trace
+        else:
             raise L.Invalid("unsupported bundle")
-        expected = {"before.csv", "after.csv", "contributions.csv", "summary.json"}
         expected.update(f"sources/{i:08d}.csv" for i in range(1, 1+len(m["editions"])))
         if set(names) != expected | {"manifest.json"} or set(m["sha256"]) != expected:
             raise L.Invalid("archive inventory mismatch")
@@ -62,15 +74,17 @@ def verify(path):
         with closing(L.connect(dbpath)) as db:
             for i, ed in enumerate(m["editions"], 1):
                 member = f"sources/{i:08d}.csv"
-                if (ed["seq"], ed["member"], ed["sha"]) != (i, member, m["sha256"][member]):
+                if (type(ed["seq"]) is not int
+                        or ed["previous"] is not None and type(ed["previous"]) is not int
+                        or (ed["seq"], ed["member"], ed["sha"]) != (i, member, m["sha256"][member])):
                     raise L.Invalid(f"invalid edition metadata at {i}")
                 seq, status = L.ingest(db, ed["vintage"], ed["mode"], ed["name"], z.read(member),
                                        ed["previous"], loaded=ed["loaded"])
                 if (seq, status) != (i, "imported"):
                     raise L.Invalid(f"invalid edition chain at {i}")
-            if m["query"]["revision"] != len(m["editions"]):
+            if type(m["query"]["revision"]) is not int or m["query"]["revision"] != len(m["editions"]):
                 raise L.Invalid("bundle revision does not match history")
-            summary, files = L.report(db, **m["query"])
+            summary, files = replay(db, **m["query"])
         files["summary.json"] = json_bytes(summary)
         for name, data in files.items():
             if data != z.read(name):
@@ -107,6 +121,13 @@ def parser():
         s.add_argument("end", help="inclusive last observation period")
         s.add_argument("--revision", type=int, help="pin the local import sequence")
     rep.add_argument("output", type=Path)
+    trace = sub.add_parser("trace", help="audit an observation across publications and local imports")
+    trace.add_argument("db", type=Path)
+    trace.add_argument("key")
+    trace.add_argument("period")
+    trace.add_argument("cutoff", help="inclusive publication cutoff")
+    trace.add_argument("output", type=Path)
+    trace.add_argument("--revision", type=int, help="pin the local import sequence")
     check = sub.add_parser("verify", help="rebuild an export in a fresh temporary ledger")
     check.add_argument("zip", type=Path)
     return p
@@ -118,7 +139,11 @@ def main(args=None):
         return
     if a.cmd == "verify":
         summary = verify(a.zip)
-        print(f"Verified hashes and replayed revision {summary['revision']}; difference {summary['difference']}")
+        if "difference" in summary:
+            result = f"difference {summary['difference']}"
+        else:
+            result = f"{summary['publications']} publications and {summary['imports']} imports"
+        print(f"Verified hashes and replayed revision {summary['revision']}; {result}")
         return
     with closing(L.connect(a.db)) as db:
         if a.cmd == "import":
@@ -131,6 +156,10 @@ def main(args=None):
             db.execute("begin")
             state = L.snapshot(db, a.cutoff, a.start, a.end, a.revision)
             sys.stdout.buffer.write(L.snapshot_bytes(state, L.config(db)["scale"]))
+        elif a.cmd == "trace":
+            db.execute("begin")
+            query = {k: getattr(a, k) for k in ("key", "period", "cutoff", "revision")}
+            print(json_bytes(export_trace(db, a.output, query)).decode(), end="")
         else:
             db.execute("begin")
             query = {k:getattr(a,k) for k in ("old","new","start","end","revision")}

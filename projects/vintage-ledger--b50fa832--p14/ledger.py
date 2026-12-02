@@ -1,4 +1,5 @@
 """A one-table publication ledger. All monetary arithmetic uses scaled integers."""
+from bisect import insort
 import csv
 import hashlib
 import io
@@ -49,21 +50,23 @@ def read_csv(body, cfg, mode):
     if mode not in ("full", "patch"):
         raise Invalid("mode must be full or patch")
     reader = csv.reader(io.StringIO(body.decode("utf-8-sig"), newline=""), strict=True)
-    header = next(reader, [])
+    try:
+        header = next(reader, [])
+    except csv.Error as exc:
+        raise Invalid(f"CSV line 1: {exc}") from exc
     if header != ["key", "period", "op", "value"]:
         raise Invalid("expected literal CSV header key,period,op,value")
     items = {}
     while True:
         line = reader.line_num + 1
-        row = next(reader, None)
-        if row is None:
-            break
         try:
+            row = next(reader, None)
+            if row is None:
+                break
             if len(row) != 4:
                 raise Invalid("expected four fields")
             key, period, op, raw = row
-            if not key or key.strip() != key or any(ord(c) < 32 for c in key):
-                raise Invalid("key must have visible text without edge spaces or controls")
+            validate_key(key)
             pair = key, stamp(period, cfg["periods"])
             if pair in items:
                 raise Invalid(f"duplicate observation {pair!r}")
@@ -76,12 +79,16 @@ def read_csv(body, cfg, mode):
             else:
                 raise Invalid("use set with a decimal or null/delete with an empty value")
             items[pair] = (op, amount, line)
-        except ValueError as exc:
+        except (ValueError, csv.Error) as exc:
             raise Invalid(f"CSV line {line}: {exc}") from exc
     return items
 
+def validate_key(key):
+    if not isinstance(key, str) or not key or key.strip() != key or any(ord(c) < 32 for c in key):
+        raise Invalid("key must have visible text without edge spaces or controls")
+
 def validate_config(unit, scale, releases, periods):
-    if not isinstance(unit, str) or not unit.strip() or not isinstance(scale, int) or not 0 <= scale <= 18:
+    if not isinstance(unit, str) or not unit.strip() or type(scale) is not int or not 0 <= scale <= 18:
         raise Invalid("supply a nonempty unit and scale 0 to 18")
     if releases not in FORMATS or periods not in FORMATS:
         raise Invalid("unknown period or release grain")
@@ -143,6 +150,21 @@ class Cell:
 
 MISSING = Cell("missing", None, None, "", "", None)
 
+def resolve_revision(db, revision):
+    head = db.execute("select coalesce(max(seq),0) from edition").fetchone()[0]
+    revision = head if revision is None else revision
+    if type(revision) is not int or not 0 <= revision <= head:
+        raise Invalid(f"revision must be between 0 and {head}")
+    return revision
+
+def apply_cell(previous, row, mode, reference):
+    if row is not None:
+        operation, value, line = row
+        return Cell(operation, value, *reference, line)
+    if mode == "full" and previous.state in ("set", "null"):
+        return Cell("omitted", None, *reference, None)
+    return previous
+
 def snapshot(db, cutoff, start, end, revision=None):
     cfg = config(db)
     stamp(cutoff, cfg["releases"])
@@ -150,10 +172,7 @@ def snapshot(db, cutoff, start, end, revision=None):
         stamp(item, cfg["periods"])
     if start > end:
         raise Invalid("window start follows its end")
-    head = db.execute("select coalesce(max(seq),0) from edition").fetchone()[0]
-    revision = head if revision is None else revision
-    if not 0 <= revision <= head:
-        raise Invalid(f"revision must be between 0 and {head}")
+    revision = resolve_revision(db, revision)
     selected = db.execute("""select * from edition where seq in
         (select max(seq) from edition where vintage<=? and seq<=? group by vintage)
          order by vintage""", (cutoff, revision))
@@ -163,11 +182,11 @@ def snapshot(db, cutoff, start, end, revision=None):
         ref = (ed["seq"], ed["vintage"], ed["name"])
         if ed["mode"] == "full":
             for pair, cell in state.items():
-                if pair not in rows and cell.state in ("set", "null"):
-                    state[pair] = Cell("omitted", None, *ref, None)
-        for pair, (op, value, line) in rows.items():
+                if pair not in rows:
+                    state[pair] = apply_cell(cell, None, "full", ref)
+        for pair, row in rows.items():
             if start <= pair[1] <= end:
-                state[pair] = Cell(op, value, *ref, line)
+                state[pair] = apply_cell(MISSING, row, ed["mode"], ref)
     return state
 
 def csv_bytes(fields, rows):
@@ -191,8 +210,7 @@ def report(db, old, new, start, end, revision=None):
     cfg = config(db)
     if old > new:
         raise Invalid("old cutoff follows new cutoff")
-    if revision is None:
-        revision = db.execute("select coalesce(max(seq),0) from edition").fetchone()[0]
+    revision = resolve_revision(db, revision)
     before = snapshot(db, old, start, end, revision)
     after = snapshot(db, new, start, end, revision)
     scale = cfg["scale"]
@@ -218,4 +236,83 @@ def report(db, old, new, start, end, revision=None):
               *["after_" + k for k in CELL_FIELDS], "contribution"]
     files = {"before.csv": snapshot_bytes(before, scale), "after.csv": snapshot_bytes(after, scale),
              "contributions.csv": csv_bytes(fields, changes)}
+    return summary, files
+
+
+@dataclass(frozen=True)
+class ObservationEdition:
+    reference: tuple
+    mode: str
+    row: tuple | None
+
+    def apply(self, previous):
+        return apply_cell(previous, self.row, self.mode, self.reference)
+
+
+def trace_columns(before, after, scale):
+    if (before.state, before.amount) != (after.state, after.amount):
+        effect = "changed"
+    elif before != after:
+        effect = "restated"
+    else:
+        effect = "unchanged"
+    delta = ""
+    if before.amount is not None and after.amount is not None:
+        delta = fixed(after.amount - before.amount, scale)
+    return [effect, delta, *columns(after, scale)]
+
+
+def trace(db, key, period, cutoff, revision=None):
+    """Audit one observation along the publication and local-import axes."""
+    cfg = config(db)
+    validate_key(key)
+    stamp(period, cfg["periods"])
+    stamp(cutoff, cfg["releases"])
+    revision = resolve_revision(db, revision)
+    scale = cfg["scale"]
+    pair = key, period
+    releases = []
+    active = {}
+    imports = []
+    cutoff_cell = MISSING
+    for ed in db.execute("select * from edition where seq<=? order by seq", (revision,)):
+        previous = cutoff_cell
+        label = ed["vintage"]
+        eligible = label <= cutoff
+        if eligible:
+            # Decode this source once. Replaying the small target-row projections also
+            # captures older backfills that a later full release omits implicitly.
+            row = read_csv(ed["body"], cfg, ed["mode"]).get(pair)
+            ref = ed["seq"], label, ed["name"]
+            edition = ObservationEdition(ref, ed["mode"], row)
+            if not releases or label > releases[-1]:
+                releases.append(label)
+                active[label] = edition
+                cutoff_cell = edition.apply(cutoff_cell)
+            else:
+                if label not in active:
+                    insort(releases, label)
+                active[label] = edition
+                cutoff_cell = MISSING
+                for vintage_label in releases:
+                    cutoff_cell = active[vintage_label].apply(cutoff_cell)
+        imports.append([ed["seq"], label, ed["previous"], ed["mode"],
+                        "yes" if eligible else "no", *trace_columns(previous, cutoff_cell, scale)])
+
+    publications = []
+    prior = MISSING
+    for label in releases:
+        edition = active[label]
+        current = edition.apply(prior)
+        publications.append([label, edition.reference[0], edition.mode, *trace_columns(prior, current, scale)])
+        prior = current
+
+    fields = ["effect", "numeric_revision", *CELL_FIELDS]
+    files = {
+        "publications.csv": csv_bytes(["release", "edition", "mode", *fields], publications),
+        "imports.csv": csv_bytes(["edition", "release", "supersedes", "mode", "eligible", *fields], imports),
+    }
+    summary = dict(config=cfg, key=key, period=period, cutoff=cutoff, revision=revision,
+                   publications=len(publications), imports=len(imports),
+                   final=dict(zip(CELL_FIELDS, columns(cutoff_cell, scale))))
     return summary, files

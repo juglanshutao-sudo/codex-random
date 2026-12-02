@@ -65,6 +65,20 @@ const Street = (() => {
     if(s.visited[4]===3) return d?'站到母亲刚才站的这一侧，白扣子像只很小的碗。有人吃过饭，连碗底一个姓也没留下。':'从女儿站的那一侧看过去，那个梁字一头系着门，另一头系着她的裤兜。';
     return d?'她签过的每一张纸，家里都夹在账本里。我来找的是对方的名字。':'她们明天一早就要走。空着也好，不欠我们一笔写得出的账。';
   }
-  return {empty,apply,replay,parse,pack,echo,voice,outside,sites};
+  function receipts(actions) {
+    const state = empty();
+    const visits = [];
+    actions.forEach((action, i) => {
+      apply(state, action);
+      if (state.stage !== 'reading' || state.place !== 4) return;
+      if (action === 'walk' || action === 'turn') {
+        visits.push({step:i+1, voice:voice(state), echo:echo(state), opened:false});
+      } else if (action === 'look') {
+        visits[visits.length-1].opened = true;
+      }
+    });
+    return visits;
+  }
+  return {empty,apply,replay,parse,pack,echo,voice,outside,sites,receipts};
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports=Street;

@@ -79,6 +79,29 @@ python3 examples/philly/check_workbook.py /path/to/ROUTPUTQvQd.xlsx
 
 The publisher updates the workbook at the same URL. The pinned download URL is in `examples/philly/source-url.txt`. The 2026-12-01 download SHA-256 is `f4713b7a4bdf718500b415ca8e0b55b624af1211daeb286a1703b07776003764`. All 32 source addresses and values were checked against this exact workbook in `evidence/source-cells.txt`. The full workbook is excluded. The numerical excerpt is attributed to the Federal Reserve Bank of Philadelphia, Real-Time Data Set for Macroeconomists. Publisher terms apply to source material. The admissions receipts, code and tests are original to this project.
 
+## Audit one observation through every edition
+
+For the 2024 Q1 output level, the Philadelphia Fed's workbook gives 22,768.9, 22,758.8 and 23,053.5 in three successive vintages. Did the report change because a new vintage came out, or because someone corrected an older local import? The `trace` command answers both questions. The example deliberately transposes two digits in a **local** copy of the 2024 Q4 release, backfills 2024 Q3, imports 2025 Q1, then replaces the mistyped file with the workbook value. [Philadelphia Fed ROUTPUT workbook and series documentation](https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/routput)
+
+```sh
+python3 examples/philly/correction.py ./correction-run
+python3 vintage.py trace ./correction-run/philly.sqlite ROUTPUT 2024-Q1 2024-Q4 ./trace.zip --revision 5
+python3 vintage.py verify ./trace.zip
+python3 -m zipfile -e ./trace.zip ./trace-files
+```
+
+The program also creates earlier and later bundles in the new directory. To check the original workbook cells during the run, supply `--workbook /path/to/ROUTPUTQvQd.xlsx` to `correction.py`. The included result can be replayed immediately with `python3 vintage.py verify evidence/philly-trace.zip`.
+
+| Question | Read | What the example shows |
+|---|---|---|
+| At local revision 5, how did successive publications revise the value? | `publications.csv` | Releases 2024 Q2, Q3 and Q4. Numeric revisions of −10.1 and +294.7 billion real dollars. |
+| At a fixed 2024 Q4 publication cutoff, what did the local copy show after each import? | `imports.csv` | Revision 2 shows the mistyped 23,035.5. Backfilling Q3 leaves that value in effect. Q1 2025 falls beyond the cutoff. Revision 5 supersedes edition 2 and corrects the local value by +18.0. |
+| Which source supplied the number? | State, revision, vintage, file and physical line in either CSV | The final value cites revision 5, line 6 of the normalized Q4 file. Its corresponding workbook cell is ROUTPUT!ID310. |
+
+Each row includes the triggering edition and the resulting observation's provenance, which may cite an earlier edition. `changed` records a new state or value. `restated` records a new source for the same state and value. `unchanged` means the cited observation carried forward. A numeric revision is calculated only when both successive values are numeric. Missing, null and withdrawn observations therefore produce a blank revision when entering or leaving a numeric state. Both histories include steps with no net change.
+
+A trace bundle archives the inputs through the selected local revision, including vintages beyond the publication cutoff. Verification reconstructs the edition chain and compares every row of both histories to a fresh replay. The archived files retain the same visibility and unsigned-manifest limitations as endpoint reports. The trace decodes each eligible source once and retains one projected row per active vintage. In-order publications take one state transition per edition. Repeated backfills or replacements can require quadratic transitions in the number of vintages.
+
 ## Related work and scope
 
 ALFRED's download guide describes an analyst's need to retrieve historically available observations and distinguishes complete vintage columns from new/revised-only files. This supplies the practical basis for requiring the caller to declare which kind of input arrived. [ALFRED download guide](https://alfred.stlouisfed.org/help/downloaddata)
@@ -87,4 +110,4 @@ XTDB distinguishes valid time and system time. This ledger preserves the source 
 
 Dolt's primary-key diffs match observations across versions and recognize edits to their values. Here the key is paired with an observation period, and an exact signed SUM contribution plus source coordinates accompanies each semantic change. [Dolt data diffs](https://www.dolthub.com/docs/concepts/dolt/git/diff/)
 
-A ledger supports one homogeneous numeric measure and additive SUM. It cannot infer stable keys, dataset coverage, a change of units, weights, seasonal adjustments or release timing. Cutoffs have no intraday granularity. Parsing replays all eligible source files and holds a release and the selected window in memory. This suits bounded CSV archives. Net endpoint attribution does not describe intervening changes that cancel. `ITERATIONS.md` records the replay spike, end-to-end tests and observed limitations.
+A ledger supports one homogeneous numeric measure and additive SUM. It cannot infer stable keys, dataset coverage, a change of units, weights, seasonal adjustments or release timing. Cutoffs have no intraday granularity. Parsing replays all eligible source files and holds a release and the selected window in memory. This suits bounded CSV archives. Use a single-observation trace to inspect intervening revisions that cancel in an endpoint total. `ITERATIONS.md` records the replay spike, end-to-end tests and observed limitations.

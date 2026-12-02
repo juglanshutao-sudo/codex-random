@@ -225,20 +225,20 @@ def evaluate(grammar, source, public, start=None, trace=None):
                 trace.append('… additional events omitted')
 
     @cache
-    def call(name, pos):
+    def call(name, pos, capture):
         event(f'enter {name} @{pos}')
-        result = run(grammar.rules[name], pos)
+        result = run(grammar.rules[name], pos, capture)
         if result is None:
             event(f'fail  {name} @{pos}')
             return None
         event(f'match {name} [{pos},{result.end})')
-        if name not in public:
+        if not capture or name not in public:
             return result
         check_size(result.size + 1)
         node = Node(name, pos, result.end, result.forest)
         return Match(result.end, (node,), result.size + 1)
 
-    def run(expr, pos):
+    def run(expr, pos, capture):
         op = expr.op
         if op == 'literal':
             if source.startswith(expr.value, pos):
@@ -254,10 +254,10 @@ def evaluate(grammar, source, public, start=None, trace=None):
             note(pos, '<any code point>')
             return None
         if op == 'ref':
-            return call(expr.value, pos)
+            return call(expr.value, pos, capture)
         if op == 'choice':
             for index, child in enumerate(expr.args, 1):
-                result = run(child, pos)
+                result = run(child, pos, capture)
                 if result is not None:
                     event(f'choice @{pos} committed arm {index} through {result.end}')
                     return result
@@ -265,7 +265,7 @@ def evaluate(grammar, source, public, start=None, trace=None):
         if op == 'seq':
             forest, size = [], 0
             for child in expr.args:
-                result = run(child, pos)
+                result = run(child, pos, capture)
                 if result is None:
                     return None
                 pos = result.end
@@ -274,12 +274,13 @@ def evaluate(grammar, source, public, start=None, trace=None):
                 forest.extend(result.forest)
             return Match(pos, tuple(forest), size)
         child = expr.args[0]
-        result = run(child, pos)
         if op in ('&', '!'):
+            result = run(child, pos, False)
             if (result is not None) == (op == '&'):
                 return Match(pos)
             note(pos, 'positive lookahead' if op == '&' else 'negative lookahead')
             return None
+        result = run(child, pos, capture)
         if op == '?':
             return result if result is not None else Match(pos)
         if op == '+' and result is None:
@@ -292,11 +293,11 @@ def evaluate(grammar, source, public, start=None, trace=None):
             size += result.size
             check_size(size)
             forest.extend(result.forest)
-            result = run(child, pos)
+            result = run(child, pos, capture)
         return Match(pos, tuple(forest), size)
 
     try:
-        result = call(start, 0)
+        result = call(start, 0, bool(public))
         accepted = result is not None and result.end == len(source)
         state = 'full' if accepted else 'prefix' if result is not None else 'failed'
         if state == 'prefix':
@@ -309,3 +310,11 @@ def evaluate(grammar, source, public, start=None, trace=None):
         raise ResourceLimit('interpreter recursion limit reached for this input') from exc
     finally:
         call.cache_clear()
+
+
+def classify(old, new):
+    if old['accepted'] != new['accepted']:
+        return 'removed' if old['accepted'] else 'added'
+    if old['accepted'] and old['tree'] != new['tree']:
+        return 'tree'
+    return None
