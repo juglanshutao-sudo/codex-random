@@ -13,10 +13,10 @@
     "注释层",
     "引用链"
   ],
-  "status": "awaiting_independent_retest",
+  "status": "研发及独立复验通过",
   "version": "V3",
   "run": "python -B tier_relay.py examples/harbor.eaf --tier 词义 --format json",
-  "review": "完成作者核验，等待独立评审",
+  "review": "REVIEW.md",
   "evidence": [
     "examples/harbor.eaf",
     "examples/harbor.tsv",
@@ -28,5 +28,7 @@
     "ITERATIONS.md",
     "evidence/public-quality.json",
     "examples/quality.json"
-  ]
+  ],
+  "batch_id": "20261201-ece7f16465",
+  "verified_version": "e5b4ad4502c6796e2ee3e3269d3ae83db1a0abf4"
 }

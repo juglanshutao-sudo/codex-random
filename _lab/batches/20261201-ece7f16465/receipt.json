@@ -238,7 +238,32 @@
       "owner": "/root/p07",
       "research": false,
       "demand": true,
-      "state": "registered"
+      "state": "verified",
+      "verified_version": "e5b4ad4502c6796e2ee3e3269d3ae83db1a0abf4",
+      "reviews": [
+        {
+          "file": "reviews/structures.md",
+          "agent": "/root/review_structure",
+          "revision": "e5b4ad4502c6796e2ee3e3269d3ae83db1a0abf4"
+        }
+      ],
+      "evidence": [
+        "examples/harbor.eaf",
+        "examples/harbor.tsv",
+        "examples/gloss.json",
+        "examples/interrupted.json",
+        "evidence/v0.json",
+        "evidence/v1-tests.txt",
+        "evidence/public-sample.json",
+        "ITERATIONS.md",
+        "evidence/public-quality.json",
+        "examples/quality.json"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
     },
     "P08": {
       "title": "选区覆片",
