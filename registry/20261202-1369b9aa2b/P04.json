@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P04",
+  "slot": "P04",
+  "title": "基数余环台",
+  "slug": "radix-orbit",
+  "category": "F",
+  "owner": "/root/p04",
+  "claim_event_id": "20261202-1369b9aa2b-P04-1",
+  "transaction_id": "103bc2d3-da70-46b2-9c45-ed77e4de221d",
+  "attempt_id": "103bc2d3-da70-46b2-9c45-ed77e4de221d",
+  "claim_sequence": 1259,
+  "based_on_coordination_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "purpose": "Numerical systems researcher predicts long-division cost by workload",
+  "main_user_action": "Numerical systems researcher predicts long-division cost by workload",
+  "core_mechanism": "约分后按与基数共有的素因子提取前导长度，用剩余分母的乘法阶和整除证书算循环长度；比较逐余数长除法与按剩余分母共享阶的查询，在稀疏及密集重复负载上计入分解预处理。",
+  "inputs_outputs": "输入基数及精确分子分母查询流、缓存策略；输出前缀/周期长度、终止标记、闭环见证、算法一致率、冷启动与累计操作成本和交叉点。",
+  "distinct_from_related_projects": [
+    "decimal-witness--7c41--p16 与 horner-witness--af1d--p03 处理十进制审计/多项式舍入，phase-watch--c7a91--p08 处理时间相位；本项目围绕有理数展开结构共享及计算费用。"
+  ],
+  "project_path": "radix-orbit--1369b9aa2b--p04",
+  "work_branch": "batch/20261202-1369b9aa2b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:39:17.255531+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and end-to-end implementation after confirmed remote registration"
+}

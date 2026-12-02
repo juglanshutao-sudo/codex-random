@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P01",
+  "slot": "P01",
+  "title": "三钟归因台",
+  "slug": "clock-triad",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261202-1369b9aa2b-P01-1",
+  "transaction_id": "103bc2d3-da70-46b2-9c45-ed77e4de221d",
+  "attempt_id": "103bc2d3-da70-46b2-9c45-ed77e4de221d",
+  "claim_sequence": 1256,
+  "based_on_coordination_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "purpose": "Frequency metrologist distinguishes individual oscillator noise from unobservable common motion",
+  "main_user_action": "Frequency metrologist distinguishes individual oscillator noise from unobservable common motion",
+  "core_mechanism": "将三个合成钟的同步频率序列配对相减，逐对求方差，以三角帽线性逆解归因各钟。三钟各自的白噪声叠加可调强度和符号的共同因子，检验有限样本负估计和相关时的系统偏差。",
+  "inputs_outputs": "输入三个独立噪声标准差、共同因子载荷、记录长度、重复数、种子；输出各钟真实方差、总体帽估计、直接对参考钟差分的基线估计、重复实验偏差/误差/负值率与同模不可辨识证书。",
+  "distinct_from_related_projects": [
+    "clock-scatter--55f5--p01 与 gap-allan--33bd978d--p02 研究给定钟序列的时域稳定指标；本项目由三组差分反推每个钟的噪声，并构造差分相同而绝对方差不同的两世界。"
+  ],
+  "project_path": "clock-triad--1369b9aa2b--p01",
+  "work_branch": "batch/20261202-1369b9aa2b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:39:17.255531+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and end-to-end implementation after confirmed remote registration"
+}

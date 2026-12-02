@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P05",
+  "slot": "P05",
+  "title": "车床挂轮选配台 · Leadscrew Exchange",
+  "slug": "leadscrew-exchange",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261202-1369b9aa2b-P05-1",
+  "transaction_id": "103bc2d3-da70-46b2-9c45-ed77e4de221d",
+  "attempt_id": "103bc2d3-da70-46b2-9c45-ed77e4de221d",
+  "claim_sequence": 1260,
+  "based_on_coordination_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "purpose": "Lathe operator selects available gear trains for a requested thread pitch",
+  "main_user_action": "Lathe operator selects available gear trains for a requested thread pitch",
+  "core_mechanism": "以分数表示目标螺距及丝杠导程。按库存重数枚举单级与复合传动，保留准确率最高且可按有限齿轮数量装成的组合，按误差、级数、齿数序列排序。",
+  "inputs_outputs": "丝杠导程或 TPI、目标螺距或 TPI、可用齿数及件数、检验长度 → 配齿布局、实际导程、误差方向与指定长度的累计偏差、可保存的工单。",
+  "distinct_from_related_projects": [
+    "CGTK 侧重特定机型。本项目用通用假设、库存逐件核对及误差工单支持缺件时的比较。库中玑镂车床绘制传动曲线，与按库存选配螺纹挂轮不同。"
+  ],
+  "project_path": "leadscrew-exchange--1369b9aa2b--p05",
+  "work_branch": "batch/20261202-1369b9aa2b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:39:17.255531+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and end-to-end implementation after confirmed remote registration"
+}

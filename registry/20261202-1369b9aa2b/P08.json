@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P08",
+  "slot": "P08",
+  "title": "斜裁包边制图台 · Bias Tube Studio",
+  "slug": "bias-tube-studio",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "20261202-1369b9aa2b-P08-1",
+  "transaction_id": "103bc2d3-da70-46b2-9c45-ed77e4de221d",
+  "attempt_id": "103bc2d3-da70-46b2-9c45-ed77e4de221d",
+  "claim_sequence": 1263,
+  "based_on_coordination_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "purpose": "Sewist traces and cuts one continuous bias strip",
+  "main_user_action": "Sewist traces and cuts one continuous bias strip",
+  "core_mechanism": "把裁成三角形的方布拼成平行四边形，在缝线而非毛边上计算分条标记；用左右缝口的配对关系追踪每段是否连成一整条，绘制可复核的编号裁图。",
+  "inputs_outputs": "方布边长、裁条宽、缝份、两端错位行数 → 余布、完整条行、左右配对表、单条/多条/闭环诊断与可打印示意。",
+  "distinct_from_related_projects": [
+    "现有纸表按方布面积估算产量。此项着重逐个缝线定位与边界配对，让使用者在裁剪前发现没有错位或错位过多等问题。"
+  ],
+  "project_path": "bias-tube-studio--1369b9aa2b--p08",
+  "work_branch": "batch/20261202-1369b9aa2b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:39:17.255531+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and end-to-end implementation after confirmed remote registration"
+}

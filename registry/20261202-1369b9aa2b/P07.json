@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P07",
+  "slot": "P07",
+  "title": "目镜漂移标定簿 · Sidereal Crossing",
+  "slug": "sidereal-crossing",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "20261202-1369b9aa2b-P07-1",
+  "transaction_id": "103bc2d3-da70-46b2-9c45-ed77e4de221d",
+  "attempt_id": "103bc2d3-da70-46b2-9c45-ed77e4de221d",
+  "claim_sequence": 1262,
+  "based_on_coordination_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "purpose": "Visual observer times star transits to calibrate an eyepiece",
+  "main_user_action": "Visual observer times star transits to calibrate an eyepiece",
+  "core_mechanism": "记录星体横穿无跟踪视场的一系列实测秒数，根据恒星时角速度与每次赤纬换算真视场；显示逐次散布、聚合及丢弃观测理由。",
+  "inputs_outputs": "镜筒与目镜、星名、赤纬、计时或秒表、有效性 → 各次视场、估计真视场与重复性、可存储标定卡。",
+  "distinct_from_related_projects": [
+    "与单纯厂标视场规格换算不同，镜组、增倍镜和附加件都可以实测，原始数据与剔除标注可复核。"
+  ],
+  "project_path": "sidereal-crossing--1369b9aa2b--p07",
+  "work_branch": "batch/20261202-1369b9aa2b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:39:17.255531+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and end-to-end implementation after confirmed remote registration"
+}

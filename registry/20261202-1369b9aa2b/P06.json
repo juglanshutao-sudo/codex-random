@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P06",
+  "slot": "P06",
+  "title": "胶片卷尺 · Archive Reel Ruler",
+  "slug": "archive-reel-ruler",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261202-1369b9aa2b-P06-1",
+  "transaction_id": "103bc2d3-da70-46b2-9c45-ed77e4de221d",
+  "attempt_id": "103bc2d3-da70-46b2-9c45-ed77e4de221d",
+  "claim_sequence": 1261,
+  "based_on_coordination_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "purpose": "Moving-image archivist estimates film length at a winding bench",
+  "main_user_action": "Moving-image archivist estimates film length at a winding bench",
+  "core_mechanism": "将胶卷视为卷芯外的环形材料，用实测直径与有效层厚区间求片长界限，按片规帧距与可选放映速率换算片长、时长。按卷登记至一份清单。",
+  "inputs_outputs": "卷号、胶片包外径、芯外径、层厚范围、片规、帧率 → 尺/米长度与播放时长区间、带假设的 CSV 编目清单。",
+  "distinct_from_related_projects": [
+    "Kodak 从已知片长换算放映时长。此项从部分绕满的实物卷出发，同时保存直径、厚度以及估算依据，可区分同卷不同播放速度。"
+  ],
+  "project_path": "archive-reel-ruler--1369b9aa2b--p06",
+  "work_branch": "batch/20261202-1369b9aa2b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:39:17.255531+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and end-to-end implementation after confirmed remote registration"
+}

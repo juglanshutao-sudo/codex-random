@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P03",
+  "slot": "P03",
+  "title": "双工序换组台",
+  "slug": "tandem-order",
+  "category": "F",
+  "owner": "/root/p03",
+  "claim_event_id": "20261202-1369b9aa2b-P03-1",
+  "transaction_id": "103bc2d3-da70-46b2-9c45-ed77e4de221d",
+  "attempt_id": "103bc2d3-da70-46b2-9c45-ed77e4de221d",
+  "claim_sequence": 1258,
+  "based_on_coordination_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "purpose": "Production researcher compares sequencing policies under family changeovers",
+  "main_user_action": "Production researcher compares sequencing policies under family changeovers",
+  "core_mechanism": "以两机流水车间为对照，从零换型的 Johnson 排程扩展到有工件族相关换型时间的工况；等目标函数调用预算下比较 Johnson 种子和族聚类种子的移位局搜，用全排列作小规模最优证书。",
+  "inputs_outputs": "输入两道工时、工件族、机器切换费用、评估预算；输出每道开完工、换型/空闲贡献、起点与结束序列、相对最优差距、配对差与费用强度转折点。",
+  "distinct_from_related_projects": [
+    "rate-rehearsal--a83f6b--p14 调度事件时钟，freight-lots--bcb7c28963--p02 分配固定费用运力；本项目约束两台串联设备并用带族换型的排列搜索检验 Johnson 的迁移能力。"
+  ],
+  "project_path": "tandem-order--1369b9aa2b--p03",
+  "work_branch": "batch/20261202-1369b9aa2b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:39:17.255531+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and end-to-end implementation after confirmed remote registration"
+}

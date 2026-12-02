@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P02",
+  "slot": "P02",
+  "title": "秩选量测台",
+  "slug": "rank-measure",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "20261202-1369b9aa2b-P02-1",
+  "transaction_id": "103bc2d3-da70-46b2-9c45-ed77e4de221d",
+  "attempt_id": "103bc2d3-da70-46b2-9c45-ed77e4de221d",
+  "claim_sequence": 1257,
+  "based_on_coordination_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "purpose": "Sampling researcher chooses inexpensive rankings for costly measurements",
+  "main_user_action": "Sampling researcher chooses inexpensive rankings for costly measurements",
+  "core_mechanism": "平衡秩集抽样每轮从 k 个独立候选组分别测量估排第 1 至 k 名的一个单位；对照同等精测数简单随机抽样，再将排序开销计入总预算。",
+  "inputs_outputs": "输入分布或离散总体、组大小 k、排序误差/独立乱排概率、排序与精测费用、种子；输出精测/预筛计数、均值偏差、MSE 比、排序成本交叉点及重复实验不确定度。",
+  "distinct_from_related_projects": [
+    "phase-walk--5abd1a--p01 研究周期样带上空间系统抽样，rounded-bootstrap-coverage--3b56c536--p03 检验舍入后区间覆盖；本项目以多组内名次决定有限次昂贵测量。"
+  ],
+  "project_path": "rank-measure--1369b9aa2b--p02",
+  "work_branch": "batch/20261202-1369b9aa2b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:39:17.255531+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and end-to-end implementation after confirmed remote registration"
+}

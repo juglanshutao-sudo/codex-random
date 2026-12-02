@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P12",
+  "slot": "P12",
+  "title": "缺席者的提词本",
+  "slug": "promptbook-for-a-missing-chair",
+  "category": "A",
+  "owner": "/root/p12",
+  "claim_event_id": "20261202-1369b9aa2b-P12-1",
+  "transaction_id": "103bc2d3-da70-46b2-9c45-ed77e4de221d",
+  "attempt_id": "103bc2d3-da70-46b2-9c45-ed77e4de221d",
+  "claim_sequence": 1267,
+  "based_on_coordination_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "purpose": "Perform a chamber play from three different role books",
+  "main_user_action": "Perform a chamber play from three different role books",
+  "core_mechanism": "A 类三人分读室内剧。社区广播台末次播音，编辑、修机工和小时候的听众替缺席的主持人完成一次节目。每人只持自己的角色册；接到唯一口头尾词后在两个不同的收束句中选一句，把下一段交给另一位演员。全剧通过声音交接决定播出哪段记忆与最后播报。",
+  "inputs_outputs": "三本可分别折印的角色册，逐场选择结尾尾词 → 一次可离屏排演，有确定闭幕和多个能追溯的节目单；数字排练本可供一人试读。",
+  "distinct_from_related_projects": [
+    "检索 朗读/分读/角色谱/cue script。打烊之前的两张嘴在定时相会点重合，空椅依赖实物状态；本作的每个尾词同时是下一位演员的唯一选通键，可在无共用时钟、道具或主持人时分支演完。"
+  ],
+  "project_path": "promptbook-for-a-missing-chair--1369b9aa2b--p12",
+  "work_branch": "batch/20261202-1369b9aa2b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:39:17.255531+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and end-to-end implementation after confirmed remote registration"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P13",
+  "slot": "P13",
+  "title": "校准转台 · Plumb Rotor",
+  "slug": "plumb-rotor",
+  "category": "G",
+  "owner": "/root/p13",
+  "claim_event_id": "20261202-1369b9aa2b-P13-1",
+  "transaction_id": "103bc2d3-da70-46b2-9c45-ed77e4de221d",
+  "attempt_id": "103bc2d3-da70-46b2-9c45-ed77e4de221d",
+  "claim_sequence": 1268,
+  "based_on_coordination_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "purpose": "Fit direction measurements and diagnose underdetermined orientation",
+  "main_user_action": "Fit direction measurements and diagnose underdetermined orientation",
+  "core_mechanism": "对同一次转台夹具标定中的参考/实测方向对先归一化，再用加权 Wahba 目标构造四元数二次型。求最优特征空间、满足右手约束的旋转、各方向残差和最优间隙。可重放并列最优解及逐条剔除后的变化。",
+  "inputs_outputs": "带观察 ID、reference、measured、正权重的两坐标系 JSON → reference 到 measured 的显式矩阵与 xyzw 四元数、每条夹角/损失、全局最优界、可辨识状态和重删诊断。示例含桌面夹具轴线、共线旋转、半周、反射和含噪数据。",
+  "distinct_from_related_projects": [
+    "历史 servicefold--fe49a5ab--p06 把位置配到一条线路，contact-garden--1cb6--p11 生成蓝晒印相。此题估计保持右手性的三维旋转，提供二次型全局最优证书和歧义见证。登记库核心机制未命中 Wahba、Kabsch、四元数或矢量配准。"
+  ],
+  "project_path": "plumb-rotor--1369b9aa2b--p13",
+  "work_branch": "batch/20261202-1369b9aa2b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:39:17.255531+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and end-to-end implementation after confirmed remote registration"
+}
