@@ -13,7 +13,7 @@
   ],
   "project_path": "projects/rain-interval--b50fa832--p07",
   "schema_version": "1.0",
-  "status": "verified",
+  "status": "delivered",
   "exploratory": true,
   "review": "reviews/",
   "version": "V3",
@@ -69,5 +69,11 @@
       "observed": "Co-located gauge measurements and controlled tests show timing perturbations from syphon cycling.",
       "gap": "Sets a concrete boundary beyond which an ideal-bucket envelope should not be interpreted as a physical guarantee."
     }
-  ]
+  ],
+  "delivery": {
+    "branch": "lab/20261201-b50fa832",
+    "default_branch": "main",
+    "first_verified_main_commit": "82a19a1860573beff0f834a396bacd0829ef4429",
+    "verified_work_branch_commit": "d75e391d554e2bcea60a782a96f122473d10b320"
+  }
 }
