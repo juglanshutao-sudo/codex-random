@@ -7,6 +7,6 @@ Compare a pooled-plurality decision (fixed vocabulary order breaks ties), with p
 - Good workers generally report the latent category.
 - Confused workers have heterogeneous class-specific, directional errors, including two cycling workers.
 - Adversarial workers include three systematic inversions/cycles.
-- Copied workers include three literal copies of a shared unreliable source alongside independent readers. Copying violates conditional independence and is deliberately retained.
+- Copied workers include four annotators who all copy the same unreliable source (workers 2–5) alongside two independent readers (0 and 1). Copying violates conditional independence and is deliberately retained.
 
 All items and identities are synthetic. Accuracy superiority is not required. Inspect confident errors, including those for which plurality and EM agree. Keep all seeds. The generator defines oracle truth before annotations; it shares no fitting code.

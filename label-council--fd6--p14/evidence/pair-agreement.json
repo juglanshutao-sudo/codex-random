@@ -1,0 +1,80 @@
+[
+  {
+    "workers": [
+      "grebe",
+      "tern"
+    ],
+    "joint_items": 6,
+    "agreements": 5,
+    "expected_independent_agreements": 2.0,
+    "excess_fraction": 0.5,
+    "anchor_supported": 0,
+    "anchor_agreements": 0,
+    "anchor_expected_within_class": 0
+  },
+  {
+    "workers": [
+      "grebe",
+      "snipe"
+    ],
+    "joint_items": 5,
+    "agreements": 3,
+    "expected_independent_agreements": 1.4,
+    "excess_fraction": 0.32,
+    "anchor_supported": 0,
+    "anchor_agreements": 0,
+    "anchor_expected_within_class": 0
+  },
+  {
+    "workers": [
+      "snipe",
+      "tern"
+    ],
+    "joint_items": 5,
+    "agreements": 3,
+    "expected_independent_agreements": 1.4,
+    "excess_fraction": 0.32,
+    "anchor_supported": 0,
+    "anchor_agreements": 0,
+    "anchor_expected_within_class": 0
+  },
+  {
+    "workers": [
+      "grebe",
+      "rail"
+    ],
+    "joint_items": 10,
+    "agreements": 1,
+    "expected_independent_agreements": 3.2,
+    "excess_fraction": -0.22000000000000003,
+    "anchor_supported": 6,
+    "anchor_agreements": 0,
+    "anchor_expected_within_class": 0.0
+  },
+  {
+    "workers": [
+      "rail",
+      "snipe"
+    ],
+    "joint_items": 7,
+    "agreements": 0,
+    "expected_independent_agreements": 2.2857142857142856,
+    "excess_fraction": -0.32653061224489793,
+    "anchor_supported": 0,
+    "anchor_agreements": 0,
+    "anchor_expected_within_class": 0
+  },
+  {
+    "workers": [
+      "rail",
+      "tern"
+    ],
+    "joint_items": 9,
+    "agreements": 0,
+    "expected_independent_agreements": 3.0,
+    "excess_fraction": -0.3333333333333333,
+    "anchor_supported": 0,
+    "anchor_agreements": 0,
+    "anchor_expected_within_class": 0
+  }
+]
