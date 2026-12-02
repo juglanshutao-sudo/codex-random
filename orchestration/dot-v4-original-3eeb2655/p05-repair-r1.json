@@ -1,0 +1,22 @@
+{
+  "task_id": "3eeb-P05-repair",
+  "revision": 1,
+  "batch": "20261202-3eeb2655",
+  "mode": "deepen_existing",
+  "baseline": "c1f5c7923a524167cfa536bb393e26ff6a3187db",
+  "projects": [
+    {
+      "slot": "P05",
+      "path": "projects/scene-eighths--3eeb--p05",
+      "tree": "7f035507ef153005b74e42ba7322e5ccbc0ee2f8"
+    }
+  ],
+  "acceptance": "正确识别 Fountain 合法的大写角色名及括号内小写或混合大小写扩展。以独立样例 JANE (on the radio) 和 KAI (V.O.) 核对 CSV、JSON 角色和稿面对白缩进。保持动作行、强制角色、原样稿和既有分页规则。",
+  "allowed_writes": "仅 projects/scene-eighths--3eeb--p05/ 中实现、必要测试与使用说明。",
+  "dependency": "3eeb-screen-tools r1",
+  "dispatch": "prepared",
+  "target": "/root/p05",
+  "mapping": "上轮本批 P05 原负责人，原主会话 /root 定向恢复。",
+  "evidence": "独立评审实跑合法剧本，只列出 KAI，JANE 的对白以动作排版。Fountain 官方 Character 明确允许 HANS (on the radio)。",
+  "source": "https://fountain.io/syntax/#section-character"
+}
