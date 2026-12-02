@@ -1,0 +1,70 @@
+{
+  "format": "index00/1",
+  "unit": "stereo_pcm_frame",
+  "sample_rate": 44100,
+  "policy": "previous",
+  "frames": 61753,
+  "sources": {
+    "side A.wav": 28812,
+    "side B.wav": 32941
+  },
+  "indices": [
+    {
+      "track": 1,
+      "index": 1,
+      "disc_frame": 0,
+      "source": "side A.wav",
+      "source_frame": 0
+    },
+    {
+      "track": 2,
+      "index": 0,
+      "disc_frame": 23520,
+      "source": "side A.wav",
+      "source_frame": 23520
+    },
+    {
+      "track": 2,
+      "index": 1,
+      "disc_frame": 28812,
+      "source": "side B.wav",
+      "source_frame": 0
+    }
+  ],
+  "spans": [
+    {
+      "track": 1,
+      "role": "program",
+      "disc_start": 0,
+      "frames": 23520,
+      "source": "side A.wav",
+      "source_start": 0,
+      "output": "track-01.wav",
+      "output_start": 0
+    },
+    {
+      "track": 2,
+      "role": "recorded-pregap",
+      "disc_start": 23520,
+      "frames": 5292,
+      "source": "side A.wav",
+      "source_start": 23520,
+      "output": "track-01.wav",
+      "output_start": 23520
+    },
+    {
+      "track": 2,
+      "role": "program",
+      "disc_start": 28812,
+      "frames": 32941,
+      "source": "side B.wav",
+      "source_start": 0,
+      "output": "track-02.wav",
+      "output_start": 0
+    }
+  ],
+  "output_frames": {
+    "track-01.wav": 28812,
+    "track-02.wav": 32941
+  }
+}

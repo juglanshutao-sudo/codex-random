@@ -1,0 +1,65 @@
+{
+  "equivalent": true,
+  "audio_equal": true,
+  "attribution_equal": true,
+  "index_differences": [],
+  "left_frames": 61753,
+  "right_frames": 61753,
+  "first_pcm_difference": null,
+  "intervals": [
+    {
+      "disc_start": 0,
+      "frames": 23520,
+      "left": {
+        "track": 1,
+        "role": "program",
+        "source": "sound-check.wav",
+        "source_frame": 0
+      },
+      "right": {
+        "track": 1,
+        "role": "program",
+        "source": "side A.wav",
+        "source_frame": 0
+      },
+      "audio": "equal",
+      "attribution_equal": true
+    },
+    {
+      "disc_start": 23520,
+      "frames": 5292,
+      "left": {
+        "track": 2,
+        "role": "recorded-pregap",
+        "source": "sound-check.wav",
+        "source_frame": 23520
+      },
+      "right": {
+        "track": 2,
+        "role": "recorded-pregap",
+        "source": "side A.wav",
+        "source_frame": 23520
+      },
+      "audio": "equal",
+      "attribution_equal": true
+    },
+    {
+      "disc_start": 28812,
+      "frames": 32941,
+      "left": {
+        "track": 2,
+        "role": "program",
+        "source": "sound-check.wav",
+        "source_frame": 28812
+      },
+      "right": {
+        "track": 2,
+        "role": "program",
+        "source": "side B.wav",
+        "source_frame": 0
+      },
+      "audio": "equal",
+      "attribution_equal": true
+    }
+  ]
+}

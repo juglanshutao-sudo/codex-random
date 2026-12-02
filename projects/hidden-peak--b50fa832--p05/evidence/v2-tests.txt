@@ -1,0 +1,22 @@
+test_charged_once_and_arbitrary_ceiling (test_quadrature.SolverTests.test_charged_once_and_arbitrary_ceiling) ... ok
+test_cubic_and_no_double_counting (test_quadrature.SolverTests.test_cubic_and_no_double_counting) ... ok
+test_exact_blind_spot_and_largest_empty_gap (test_quadrature.SolverTests.test_exact_blind_spot_and_largest_empty_gap) ... ok
+test_finite_extremes (test_quadrature.SolverTests.test_finite_extremes) ... ok
+test_float_resolution_on_clipped_jump (test_quadrature.SolverTests.test_float_resolution_on_clipped_jump) ... ok
+test_invalid_inputs (test_quadrature.SolverTests.test_invalid_inputs) ... ok
+test_paired_interval_and_wilson (test_quadrature.SolverTests.test_paired_interval_and_wilson) ... ok
+test_rng_and_matched_actual_cost (test_quadrature.SolverTests.test_rng_and_matched_actual_cost) ... ok
+test_status_when_budget_and_threshold_coincide (test_quadrature.SolverTests.test_status_when_budget_and_threshold_coincide) ... ok
+test_box_edges_and_invalid_inputs (test_quadrature.TruthTests.test_box_edges_and_invalid_inputs) ... ok
+test_clipping_and_overlap (test_quadrature.TruthTests.test_clipping_and_overlap) ... ok
+test_frozen_matrix (test_quadrature.TruthTests.test_frozen_matrix) ... ok
+test_normalization_by_independent_midpoint_sum (test_quadrature.TruthTests.test_normalization_by_independent_midpoint_sum) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.124s
+
+OK
+Cases: {'control': 4, 'holdout': 256, 'matrix': 1536, 'primary': 2000, 'stress': 36}
+Trial rows: 105968 across 15328 complete case × cap groups
+Replayed 43 ordered query traces against archived trial estimates and counts.
+All budget, status, truth, matched-cost, identity and matrix checks passed.

@@ -1,0 +1,67 @@
+{
+  "project_id": "20261201-b50fa832-P04",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P04",
+  "title": "EmbossFold",
+  "category": "C",
+  "owner": "/root/p04",
+  "purpose": "Braille production staff plan volume boundaries that preserve duplex embossing.",
+  "core_mechanism": "Repack PEF sections subject to sheet budgets, recto starts and geometry, retaining embossed rows.",
+  "inputs_outputs": "PEF document and budget → reordered volume structure and sheet audit.",
+  "distinct_from_related_projects": [
+    "Unlike Foldroom eight-page print imposition, this preserves tactile duplex section semantics."
+  ],
+  "project_path": "projects/emboss-fold--b50fa832--p04",
+  "schema_version": "1.0",
+  "status": "verified",
+  "exploratory": false,
+  "review": "reviews/",
+  "version": "V3",
+  "title_zh": "触页分册",
+  "summary_zh": "在盲文双面压印、纸张上限和节边界约束下分册，逐行核查内容保真。",
+  "source_commit": "74cdc0425f5ed9cb0877caefc4da0ff6a91e7221",
+  "instructions": "README.md",
+  "evidence_path": "evidence",
+  "review_path": "reviews",
+  "run": "README.md",
+  "demo": "evidence/replacements",
+  "reviews": [
+    {
+      "reviewer": "/root/r_archives",
+      "role": "acceptance",
+      "report": "reviews/acceptance.md",
+      "code_commit": "c45fc68c1b258ce35e9cbfa94066a5def71b4a4d"
+    }
+  ],
+  "final_recheck": {
+    "reviewer": "/root/file_release",
+    "report": "reviews/final.md",
+    "code_commit": "74cdc0425f5ed9cb0877caefc4da0ff6a91e7221"
+  },
+  "demand_evidence": {
+    "date": "2015-02-22（Index V4 手册）；PEF 2011-09-12 修订",
+    "url": "https://www.indexbraille.com/getmedia/d9bed4d5-b318-4df6-9377-c4eb22ffedb0/User-manual-V4-eng-1_5_4_BL.pdf?ext=.pdf",
+    "observation": "设备说明记录卡纸传感器和重印文档/选区；BrailleBlaster 以页范围点印。PEF 规定每个 section 必须另起新纸，单面/双面的混排造成页号与物理纸张编号偏离。",
+    "extra": "https://braillespecs.github.io/pef/pef-specification.html"
+  },
+  "references": [
+    {
+      "name": "APH BrailleBlaster",
+      "repo": "https://github.com/aphtech/brailleblaster",
+      "url": "https://www.brailleblaster.org/docs/manual/manualV2.php",
+      "compare": "输出 PEF、管理分卷、按页选择点印范围，面向编校与驱动设置。"
+    },
+    {
+      "name": "Dotify CLI",
+      "repo": "https://github.com/brailleapps/dotify-cli",
+      "url": "https://github.com/brailleapps/dotify-cli",
+      "compare": "验证 PEF、驱动点印并按卷拆分；补张以既有纸本的物理纸号为目标。"
+    },
+    {
+      "name": "DAISY Pipeline Braille",
+      "repo": "https://github.com/daisy/pipeline-modules",
+      "url": "https://daisy.github.io/pipeline/modules/braille/zedai-to-pef/doc/",
+      "compare": "将 ZedAI 文字排版至 PEF，包括断行和页布局；补张文件要保持原页点字不变。"
+    }
+  ]
+}

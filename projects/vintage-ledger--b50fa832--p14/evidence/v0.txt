@@ -1,0 +1,4 @@
+02 [(('hall', '2025-01'), Decimal('101.25')), (('hall', '2025-02'), Decimal('80.00')), (('remote', '2025-01'), Decimal('38.10'))] SUM 219.35
+03 [(('hall', '2025-01'), Decimal('100.05')), (('hall', '2025-02'), None), (('stall', '2025-01'), Decimal('18.30'))] SUM 118.35
+04 [(('hall', '2025-01'), Decimal('103.70')), (('hall', '2025-02'), Decimal('90.00')), (('parcel', '2025-02'), Decimal('12.40'))] SUM 206.10
+PASS backfilled addition is absent after next full snapshot

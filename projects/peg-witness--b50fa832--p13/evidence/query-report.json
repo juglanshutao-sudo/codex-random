@@ -1,0 +1,323 @@
+{
+  "format": "peg-witness/1",
+  "alphabet": "<=ab",
+  "max_length": 5,
+  "budget": 100000,
+  "seconds": null,
+  "public": [
+    "Bare",
+    "Equal",
+    "Less",
+    "Name",
+    "Query"
+  ],
+  "checked": 1365,
+  "complete_through": 5,
+  "levels": [
+    {
+      "length": 0,
+      "total": 1,
+      "checked": 1
+    },
+    {
+      "length": 1,
+      "total": 4,
+      "checked": 4
+    },
+    {
+      "length": 2,
+      "total": 16,
+      "checked": 16
+    },
+    {
+      "length": 3,
+      "total": 64,
+      "checked": 64
+    },
+    {
+      "length": 4,
+      "total": 256,
+      "checked": 256
+    },
+    {
+      "length": 5,
+      "total": 1024,
+      "checked": 1024
+    }
+  ],
+  "stop": "complete",
+  "differences": {
+    "added": 68,
+    "removed": 68,
+    "tree": 62
+  },
+  "witnesses": {
+    "tree": {
+      "input": "a",
+      "length": 1,
+      "rank": 4,
+      "all_shorter_checked": 1,
+      "earlier_same_length_checked": 2,
+      "old": {
+        "accepted": true,
+        "state": "full",
+        "consumed": [
+          0,
+          1
+        ],
+        "tree": [
+          {
+            "name": "Query",
+            "span": [
+              0,
+              1
+            ],
+            "children": [
+              {
+                "name": "Name",
+                "span": [
+                  0,
+                  1
+                ],
+                "children": []
+              }
+            ]
+          }
+        ],
+        "farthest_attempt": null
+      },
+      "new": {
+        "accepted": true,
+        "state": "full",
+        "consumed": [
+          0,
+          1
+        ],
+        "tree": [
+          {
+            "name": "Query",
+            "span": [
+              0,
+              1
+            ],
+            "children": [
+              {
+                "name": "Bare",
+                "span": [
+                  0,
+                  1
+                ],
+                "children": [
+                  {
+                    "name": "Name",
+                    "span": [
+                      0,
+                      1
+                    ],
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "farthest_attempt": null
+      }
+    },
+    "removed": {
+      "input": "a<a",
+      "length": 3,
+      "rank": 56,
+      "all_shorter_checked": 21,
+      "earlier_same_length_checked": 34,
+      "old": {
+        "accepted": true,
+        "state": "full",
+        "consumed": [
+          0,
+          3
+        ],
+        "tree": [
+          {
+            "name": "Query",
+            "span": [
+              0,
+              3
+            ],
+            "children": [
+              {
+                "name": "Less",
+                "span": [
+                  0,
+                  3
+                ],
+                "children": [
+                  {
+                    "name": "Name",
+                    "span": [
+                      0,
+                      1
+                    ],
+                    "children": []
+                  },
+                  {
+                    "name": "Name",
+                    "span": [
+                      2,
+                      3
+                    ],
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "farthest_attempt": null
+      },
+      "new": {
+        "accepted": false,
+        "state": "prefix",
+        "consumed": [
+          0,
+          1
+        ],
+        "tree": [
+          {
+            "name": "Query",
+            "span": [
+              0,
+              1
+            ],
+            "children": [
+              {
+                "name": "Bare",
+                "span": [
+                  0,
+                  1
+                ],
+                "children": [
+                  {
+                    "name": "Name",
+                    "span": [
+                      0,
+                      1
+                    ],
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "farthest_attempt": {
+          "offset": 1,
+          "expected": [
+            "\"=\"",
+            "\"a\"",
+            "\"b\"",
+            "<end of input>"
+          ]
+        }
+      }
+    },
+    "added": {
+      "input": "a=a",
+      "length": 3,
+      "rank": 60,
+      "all_shorter_checked": 21,
+      "earlier_same_length_checked": 38,
+      "old": {
+        "accepted": false,
+        "state": "prefix",
+        "consumed": [
+          0,
+          1
+        ],
+        "tree": [
+          {
+            "name": "Query",
+            "span": [
+              0,
+              1
+            ],
+            "children": [
+              {
+                "name": "Name",
+                "span": [
+                  0,
+                  1
+                ],
+                "children": []
+              }
+            ]
+          }
+        ],
+        "farthest_attempt": {
+          "offset": 2,
+          "expected": [
+            "\"=\""
+          ]
+        }
+      },
+      "new": {
+        "accepted": true,
+        "state": "full",
+        "consumed": [
+          0,
+          3
+        ],
+        "tree": [
+          {
+            "name": "Query",
+            "span": [
+              0,
+              3
+            ],
+            "children": [
+              {
+                "name": "Equal",
+                "span": [
+                  0,
+                  3
+                ],
+                "children": [
+                  {
+                    "name": "Name",
+                    "span": [
+                      0,
+                      1
+                    ],
+                    "children": []
+                  },
+                  {
+                    "name": "Name",
+                    "span": [
+                      2,
+                      3
+                    ],
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "farthest_attempt": null
+      }
+    }
+  },
+  "grammars": [
+    {
+      "file": "query.old.peg",
+      "sha256": "7f808cfd1a7b0c3216b9dd6806386c29f8de6fc82aef746a3e6cad7735ab7b00",
+      "start": "Query"
+    },
+    {
+      "file": "query.new.peg",
+      "sha256": "7a558b1247b7ac662116cc68fb08e2f2d4583457d9a753a14d1da49900d0492c",
+      "start": "Query"
+    }
+  ],
+  "start_override": null
+}

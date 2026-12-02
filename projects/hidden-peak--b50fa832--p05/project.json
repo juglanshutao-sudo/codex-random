@@ -1,0 +1,73 @@
+{
+  "project_id": "20261201-b50fa832-P05",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P05",
+  "title": "Hidden Peak Quadrature",
+  "category": "F",
+  "owner": "/root/p05",
+  "purpose": "Numerical analysts examine how unknown pulse locations affect equal-budget integration.",
+  "core_mechanism": "Compare nested/adaptive and coverage-first quadrature on finite narrow-pulse families against analytic integrals; record missed mass, budget and failure examples.",
+  "inputs_outputs": "Pulse shapes, widths, locations and budgets → estimates, query traces and a reproducible error atlas.",
+  "distinct_from_related_projects": [
+    "Unlike PNG encoding or drift detection claims, studies integration with unobserved support."
+  ],
+  "project_path": "projects/hidden-peak--b50fa832--p05",
+  "schema_version": "1.0",
+  "status": "verified",
+  "exploratory": true,
+  "review": "reviews/",
+  "version": "V3",
+  "title_zh": "看不见的峰",
+  "summary_zh": "在相同函数求值预算下，测量自适应积分何时漏掉窄峰、错误报告收敛。",
+  "source_commit": "5063aac6d34e4b4a91d3e99518f662636e14ad9d",
+  "evidence_path": "evidence",
+  "instructions": "README.md",
+  "review_path": "reviews",
+  "run": "README.md",
+  "demo": "evidence/atlas.png",
+  "reviews": [
+    {
+      "reviewer": "/root/r_sources",
+      "role": "sources",
+      "report": "reviews/sources.md",
+      "code_commit": "05b2726510848b4971d327564f954dd9af59eb0a"
+    },
+    {
+      "reviewer": "/root/r_method",
+      "role": "method",
+      "report": "reviews/method.md",
+      "code_commit": "05b2726510848b4971d327564f954dd9af59eb0a"
+    },
+    {
+      "reviewer": "/root/r_repro",
+      "role": "reproduction",
+      "report": "reviews/reproduction.md",
+      "code_commit": "05b2726510848b4971d327564f954dd9af59eb0a"
+    }
+  ],
+  "final_recheck": {
+    "reviewer": "/root/science_release",
+    "report": "reviews/final.md",
+    "code_commit": "5063aac6d34e4b4a91d3e99518f662636e14ad9d"
+  },
+  "references": [
+    {
+      "title": "Driscoll and Braun, Fundamentals of Numerical Computation §5.7, adaptive integration",
+      "url": "https://fncbook.com/python/adaptive/",
+      "observed": "The authors derive the 1/15 Richardson estimate and implement adaptive Simpson with five function values per first panel and node reuse.",
+      "gap": "Its local stopping example leaves the controlled tradeoff between initial panel coverage, early false confidence and evaluation cost to the proposed experiment."
+    },
+    {
+      "title": "SciPy integrate.quad documentation",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html",
+      "observed": "The QUADPACK example shows a narrow step returning 0 with reported error 0 after widening the interval.",
+      "gap": "The example establishes a failure mechanism but does not quantify it across phase, support width and a matched function-call budget."
+    },
+    {
+      "title": "Gonnet, Increasing the Reliability of Adaptive Quadrature Using Explicit Interpolants",
+      "url": "https://arxiv.org/abs/1006.3962",
+      "observed": "The author develops interpolant-driven quadrature and compares routines on evaluation counts and reported success/failure in controlled tests.",
+      "gap": "Different estimators change multiple aspects of a solver. The proposed controlled comparison keeps Simpson's local estimator fixed and varies only initial spatial coverage."
+    }
+  ]
+}

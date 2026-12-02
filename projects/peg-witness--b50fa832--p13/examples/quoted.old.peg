@@ -1,0 +1,4 @@
+# Old toy header field forgot the quoted-pair rule.
+Field <- Quote Text* Quote
+Text <- !Quote .
+Quote <- "\""

@@ -1,0 +1,46 @@
+{
+  "observed": 2,
+  "q1": 1,
+  "q2": 1,
+  "jack1": 2.75,
+  "chao2": 2.375,
+  "truth": 3,
+  "species_fraction": 0.6666666666666666,
+  "incidence_coverage": 0.75,
+  "diameter": 2.23606797749979,
+  "route": 4.414213562373095,
+  "seed": 42,
+  "side": 4,
+  "design": "stratified",
+  "boundary": "torus",
+  "cells": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      2
+    ]
+  ],
+  "occupied_cells": {
+    "Aster": 4,
+    "Bellflower": 4,
+    "Clover": 8,
+    "Absent": 0
+  },
+  "sample_frequencies": {
+    "Aster": 0,
+    "Bellflower": 2,
+    "Clover": 1,
+    "Absent": 0
+  }
+}
