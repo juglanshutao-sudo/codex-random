@@ -57,6 +57,23 @@ class BroadcastTests(unittest.TestCase):
         self.assertIn("C: B:1 preceded dependencies ['A:1']", violations)
         self.assertIn("C: duplicate delivery B:2", violations)
 
+    def test_long_reverse_release_and_no_historical_frames(self):
+        from unittest.mock import patch
+        from scenario import Lab
+        lab = Lab(["A", "B"])
+        for i in range(200):
+            lab.apply({"op": "post", "at": "A", "text": str(i)}, capture=False)
+        for i in range(200, 1, -1):
+            lab.apply({"op": "arrive", "at": "B", "id": f"A:{i}"}, capture=False)
+        saved = snapshot(lab)
+        with patch.object(Lab, "held", autospec=True, side_effect=Lab.held) as held:
+            resumed = restore(saved)
+            self.assertEqual(held.call_count, 2)  # Each node once in final state.
+        frame = resumed.apply({"op": "arrive", "at": "B", "id": "A:1"})
+        self.assertEqual(frame["delivered"], [f"A:{i}" for i in range(1, 201)])
+        self.assertEqual(resumed.net.nodes["B"].wakeups, 199)
+        self.assertFalse(resumed.net.nodes["B"].waiting)
+
     def test_every_restart_boundary(self):
         whole, full_trace = load_scenario(FIXTURE)
         for i in range(len(FIXTURE["steps"]) + 1):

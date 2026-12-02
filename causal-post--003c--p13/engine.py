@@ -1,6 +1,7 @@
 """A deterministic fixed-membership causal multicast receiver."""
 
 from dataclasses import dataclass, field
+import heapq
 
 
 @dataclass(frozen=True)
@@ -20,6 +21,12 @@ class Replica:
     clock: list[int]
     log: list[str] = field(default_factory=list)
     held: dict[str, Message] = field(default_factory=dict)
+    # An arrival only wakes messages waiting for this exact origin and serial.
+    waiting: dict[tuple[str, int], list[str]] = field(default_factory=dict)
+    remaining: dict[str, int] = field(default_factory=dict)
+    arrival_order: dict[str, int] = field(default_factory=dict)
+    next_order: int = 0
+    wakeups: int = 0
 
 
 class Broadcast:
@@ -59,17 +66,29 @@ class Broadcast:
             return "duplicate-delivered", []
         if msg.id in node.held:
             return "duplicate-buffered", []
-        if self.missing(node, msg):
+        missing = self.missing(node, msg)
+        if missing:
             node.held[msg.id] = msg
+            node.remaining[msg.id] = len(missing)
+            node.arrival_order[msg.id] = node.next_order
+            node.next_order += 1
+            for origin, (_, required) in missing.items():
+                node.waiting.setdefault((origin, required), []).append(msg.id)
             return "buffered", []
-        self._deliver(node, msg)
-        delivered = [msg.id]
+
+        ready = []
+        delivered = []
+        current = msg
         while True:
-            released = next((m for m in node.held.values()
-                             if not self.missing(node, m)), None)
-            if released is None:
-                break
-            del node.held[released.id]
-            self._deliver(node, released)
-            delivered.append(released.id)
-        return "delivered", delivered
+            self._deliver(node, current)
+            delivered.append(current.id)
+            for mid in node.waiting.pop((current.sender, current.serial), ()):
+                node.wakeups += 1
+                node.remaining[mid] -= 1
+                if node.remaining[mid] == 0:
+                    del node.remaining[mid]
+                    heapq.heappush(ready, (node.arrival_order.pop(mid), mid))
+            if not ready:
+                return "delivered", delivered
+            _, mid = heapq.heappop(ready)
+            current = node.held.pop(mid)

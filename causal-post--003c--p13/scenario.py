@@ -85,16 +85,16 @@ class Lab:
             "down": [list(pair) for pair in sorted(self.down)],
         }
 
-    def apply(self, step):
+    def apply(self, step, *, capture=True):
         number = len(self.history) + 1
         try:
-            frame = self._apply(step)
+            frame = self._apply(step, capture)
         except Invalid as exc:
             raise Invalid(f"step {number}: {exc}") from exc
         self.history.append(step)
-        return {"step": number, **frame}
+        return {"step": number, **frame} if capture else None
 
-    def _apply(self, step):
+    def _apply(self, step, capture):
         if not isinstance(step, dict) or not isinstance(step.get("op"), str):
             raise Invalid("expected operation object with string op")
         op = step["op"]
@@ -134,6 +134,8 @@ class Lab:
                 status, delivered = self.net.receive(name, msg)
         else:
             raise Invalid(f"unknown operation {op!r}")
+        if not capture:
+            return None
         return {"op": op, "at": name, "id": msg.id, "status": status,
                 "stamp": list(msg.stamp), "delivered": delivered,
                 "clock": self.net.nodes[name].clock.copy(), "held": self.held(name)}
@@ -168,7 +170,11 @@ def restore(data):
     payload = {k: v for k, v in data.items() if k != "sha256"}
     if data["sha256"] != digest(payload):
         raise Invalid("checkpoint digest mismatch")
-    lab, _ = load_scenario(data["scenario"])
+    scenario = data["scenario"]
+    steps = steps_checked(scenario, ["nodes", "steps"])
+    lab = Lab(scenario["nodes"])
+    for step in steps:
+        lab.apply(step, capture=False)
     # Compare canonical representations so JSON true is distinct from 1.
     if digest(lab.state()) != digest(data["state"]):
         raise Invalid("checkpoint state differs from replay")
