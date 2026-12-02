@@ -198,12 +198,17 @@
       "title": "展件偏好标尺",
       "category": "E",
       "owner": "/root/p11",
-      "status": "V2 已冻结，异常输入独立复测及 V3 改进中",
+      "status": "研发与独立复验通过，等待主分支整合",
       "exploration": false,
-      "reviews": [],
-      "tested_commit": null,
-      "source_commit": "a7ba9d43666e3385a88c96eac335c6b4a0540d2b",
-      "evidence": "README.md"
+      "reviews": [
+        "reviews/final.md",
+        "reviews/ordinary.md",
+        "reviews/v2.md"
+      ],
+      "tested_commit": "5f52133eb3570a920ca1b2bdbad0ef78ff19acf4",
+      "source_commit": "5f52133eb3570a920ca1b2bdbad0ef78ff19acf4",
+      "evidence": "evidence/v3-workflow.txt",
+      "demand_evidence": "METHOD.md"
     },
     "P12": {
       "directory": "rendeztrace--13021313--p12",

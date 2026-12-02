@@ -5,8 +5,8 @@
   "category": "E",
   "purpose": "Help a curator rank exhibit candidates from a single observer's recorded choices and see where evidence is incomplete.",
   "core_mechanism": "Gaussian-prior Bradley–Terry fit, Laplace covariance, component-aware active comparisons and a reversible vote journal.",
-  "status": "V3 frozen for final independent verification",
-  "version": "V3",
+  "status": "研发与独立复验通过，批次分支待整合",
+  "version": "3.0",
   "keywords": [
     "curation",
     "pairwise preference",
@@ -17,5 +17,6 @@
   "directory": "pairseat--13021313--p11",
   "run": "pairseat.py",
   "demo": "samples/replay.py",
-  "review": "reviews/ordinary.md"
+  "review": "reviews/final.md",
+  "source_commit": "5f52133eb3570a920ca1b2bdbad0ef78ff19acf4"
 }
