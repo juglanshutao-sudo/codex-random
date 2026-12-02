@@ -1,0 +1,12 @@
+{
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P03",
+  "title": "并行复制的最短落地序列",
+  "category": "G",
+  "core_mechanism": "以符号状态广搜精确计数，比较快照法与单临时位置破环法，并逐步重放 SSA 边的并行寄存器赋值。",
+  "version": "V1",
+  "status": "ready_for_independent_review",
+  "run": "python -B copyfloor.py solve examples/cycle-with-fanout.json",
+  "demo": "evidence/counterexample.txt",
+  "review": null
+}
