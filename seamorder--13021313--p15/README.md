@@ -32,3 +32,20 @@ Use integer lattice coordinates with y pointing up. Each ring follows its convex
 The input allows 1–64 uniquely named patches, 3–64 distinct perimeter vertices per ring, and integer coordinates of magnitude at most 1,000,000. IDs start with an ASCII letter and contain up to 16 ASCII letters, digits, hyphens or underscores. Every patch must be convex, inside the convex outline and have positive area. Their interiors must be disjoint and cover the entire block. Oblique seams, reversed rings and T-junctions are supported. A valid assembly joins two finished convex units across the same complete straight edge of each. Designs requiring partial seams, inset seams, concave sections or curved boundaries exceed this model.
 
 [Method, workflow and references](docs/design.md) · [Stage record](docs/stages.md) · [Blocked spiral sheet](evidence/framed-pinwheel.svg)
+
+## Print a larger block
+
+Use `--sheet block.html` to write a self-contained A4 packet and print it in a browser. Use `--sheet block.pdf` to write a PDF directly (requires Inkscape and Poppler's pdfunite). With `--sheet block.svg`, the first A4 page is the SVG. A multi-page job also writes the complete packet to `block.svg.print.html` and prints its location on stderr. Dense patterns use separate labelled locator cards for each patch. Each card places the ID beside a highlighted position on the outline. [Eight-page, 64-patch print example](evidence/strips-a4.pdf)
+
+## Reduce dependent sewing rounds
+
+```sh
+python evidence/strips.py > strips.json
+python seamorder.py plan strips.json --order min-depth --sheet strips.html > shallow.json
+python seamorder.py replay strips.json shallow.json
+python seamorder.py plan examples/tangram.json --order min-depth > tangram-plan.json
+python seamorder.py replay examples/tangram.json tangram-plan.json
+python evidence/depth_oracle.py
+```
+
+A round can join any pairs of already finished, disjoint units. The default plan peels 64 parallel strips into a chain of depth 63. The minimum-depth plan matches adjacent groups for six rounds. Both contain 63 seams. This objective measures precedence and can help organize independent work. The optimization searches a finite space and may take substantially longer than first-solution mode. Replay checks the resulting seam geometry and reports the depth. The optional search establishes minimality.

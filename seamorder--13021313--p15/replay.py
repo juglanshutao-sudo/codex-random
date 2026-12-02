@@ -27,14 +27,14 @@ def verify(outline, pieces, cert):
             k = node['piece']
             require(isinstance(k,str) and k in pieces and k not in used, 'missing or repeated patch')
             used.add(k)
-            return pieces[k], 0
+            return pieces[k], 0, 0
         require(set(node)=={'step','children','seam'}, 'join fields')
         kids, seg, n = node['children'], node['seam'], node['step']
         require(isinstance(kids,list) and len(kids)==2, 'two children required')
         require(isinstance(seg,list) and len(seg)==2 and all(map(integer_point,seg)), 'seam endpoints')
         require(type(n) is int and 1<=n<len(pieces) and n not in steps, 'step number')
         steps.add(n)
-        (left,i), (right,j) = map(join, kids)
+        (left,i,da), (right,j,db) = map(join, kids)
         require(max(i,j)<n,'join precedes a child')
         a,b = map(tuple,seg)
         require(a<b,'canonical nonzero seam required')
@@ -47,10 +47,10 @@ def verify(outline, pieces, cert):
         require(side1*side2<0,'children lie on the same side')
         merged = hull(left+right)
         require(area2(merged)==area2(left)+area2(right), 'joined patch is not convex')
-        return merged,n
-    result,_ = join(cert['tree'])
+        return merged,n,1+max(da,db)
+    result,_,depth = join(cert['tree'])
     require(used==set(pieces) and result==outline,'tree must assemble the whole block')
-    return f'verified {len(steps)} joins, {len(used)} pieces'
+    return f'verified {len(steps)} joins, {len(used)} pieces, depth {depth}'
 
 
 def verify_blocked(pieces, cert):

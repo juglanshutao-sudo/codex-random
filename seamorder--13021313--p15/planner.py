@@ -43,3 +43,78 @@ def solve(outline, pieces):
     except Blocked as exc:
         cert.update(kind='blocked', region=exc.region, barriers=exc.barriers)
     return cert
+
+
+def tree_depth(node):
+    if 'piece' in node:
+        return 0
+    return 1+max(map(tree_depth,node['children']))
+
+
+def minimum_depth(outline, pieces):
+    """Try depth bounds from the leaf-capacity lower bound, preserving exactness."""
+    from functools import lru_cache
+    cert = solve(outline,pieces)
+    if cert['kind']!='slicing' or len(pieces)==1:
+        return cert
+    names = list(pieces)
+    axes = sorted({line(a,b) for poly in pieces.values() for a,b in edges(poly)})
+    profiles = []
+    for axis in axes:
+        left = right = crossed = 0
+        for i,name in enumerate(names):
+            values = [value(axis,p) for p in pieces[name]]
+            if min(values)<0<max(values):
+                crossed |= 1<<i
+            elif max(values)>0:
+                right |= 1<<i
+            else:
+                left |= 1<<i
+        profiles.append((axis,left,right,crossed))
+
+    # A remaining h rounds can contain at most 2**h leaves. The memo key
+    # includes h because an unsuccessful bound can succeed at a larger height.
+    @lru_cache(None)
+    def bounded(mask,h):
+        if mask & (mask-1)==0:
+            return {'piece':names[mask.bit_length()-1]}
+        if h==0:
+            return None
+        capacity = 1<<(h-1)
+        choices=[]
+        for axis,left,right,crossed in profiles:
+            if mask & crossed:
+                continue
+            lo,hi = mask & left,mask & right
+            if lo and hi:
+                size=max(bin(lo).count('1'),bin(hi).count('1'))
+                if size<=capacity:
+                    choices.append((size,axis,lo,hi))
+        for _,axis,lo,hi in sorted(choices):
+            a = bounded(lo,h-1)
+            if a is None:
+                continue
+            b = bounded(hi,h-1)
+            if b is not None:
+                contacts = [p for i,name in enumerate(names) if mask & (1<<i)
+                            for p in pieces[name] if value(axis,p)==0]
+                return {'children':[a,b],'seam':[list(min(contacts)),list(max(contacts))]}
+        return None
+
+    mask=(1<<len(names))-1
+    lower=(len(names)-1).bit_length()
+    for bound in range(lower,tree_depth(cert['tree'])):
+        tree=bounded(mask,bound)
+        if tree is not None:
+            count=0
+            def number(node):
+                nonlocal count
+                if 'children' in node:
+                    for child in node['children']:
+                        number(child)
+                    count+=1
+                    node['step']=count
+            number(tree)
+            cert['tree']=tree
+            break
+    return cert

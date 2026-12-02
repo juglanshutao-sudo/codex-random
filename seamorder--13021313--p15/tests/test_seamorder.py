@@ -89,3 +89,26 @@ class BlockTests(unittest.TestCase):
             f.write_text('{"pieces":{},"pieces":{}}')
             self.assertIn('duplicate',cli('plan',f).stderr)
             self.assertEqual(cli('plan',source,'--sheet',source).returncode,2)
+
+    def test_print_packet_and_minimum_depth(self):
+        from sheet import pages
+        from planner import minimum_depth,tree_depth
+        outline=[[0,0],[16,0],[16,16],[0,16]]
+        strips={f'Patch_{i}':[[i,0],[i+1,0],[i+1,16],[i,16]] for i in range(16)}
+        o,p=block({'boundary':outline,'pieces':strips})
+        first=solve(o,p)
+        best=minimum_depth(o,p)
+        self.assertEqual((tree_depth(first['tree']),tree_depth(best['tree'])),(15,4))
+        self.assertIn('depth 4',verify(o,p,best))
+        diagrams=pages(o,p,best)
+        join_labels=[]; locations=0
+        for diagram in diagrams:
+            doc=ElementTree.fromstring(diagram)
+            self.assertEqual((doc.get('width'),doc.get('height')),('210mm','297mm'))
+            texts=[e.text for e in doc.iter('{http://www.w3.org/2000/svg}text')]
+            join_labels.extend(t for t in texts if t.startswith('JOIN '))
+            locations+=texts.count('PATCH')
+        self.assertEqual(join_labels,[f'JOIN {i}' for i in range(1,16)])
+        self.assertEqual(locations,16)
+        self.assertGreater(len(diagrams),1)
+        self.assertEqual(minimum_depth(*block(sample('pinwheel')))['kind'],'blocked')
