@@ -1,0 +1,327 @@
+[
+  {
+    "slot": "P01",
+    "project": "packet-fair--7cd83307--p01",
+    "runs": [
+      {
+        "command": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        "returncode": 0,
+        "passed": true,
+        "seconds": 0.797,
+        "output": "test_carry_and_idle_reset (test_clock.SchedulerTests.test_carry_and_idle_reset) ... ok\ntest_crossing_window_and_late_followup (test_clock.SchedulerTests.test_crossing_window_and_late_followup) ... ok\ntest_empty_and_invalid_inputs (test_clock.SchedulerTests.test_empty_and_invalid_inputs) ... ok\ntest_equal_control_and_conservation (test_clock.SchedulerTests.test_equal_control_and_conservation) ... ok\ntest_oversized_head (test_clock.SchedulerTests.test_oversized_head) ... ok\ntest_saturated_against_round_based_oracle (test_clock.SchedulerTests.test_saturated_against_round_based_oracle) ... ok\ntest_distinct_dynamic_controls (test_review.ReviewRegressions.test_distinct_dynamic_controls) ... ok\ntest_protect_input_before_writing_either_export (test_review.ReviewRegressions.test_protect_input_before_writing_either_export) ... ok\ntest_pairing_and_baseline_identity (test_sensitivity.QuantumSweepTests.test_pairing_and_baseline_identity) ... ok\ntest_wait_reversal_witness (test_sensitivity.QuantumSweepTests.test_wait_reversal_witness) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.595s\n\nOK"
+      }
+    ]
+  },
+  {
+    "slot": "P02",
+    "project": "origin-area--7cd83307--p02",
+    "runs": [
+      {
+        "command": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        "returncode": 0,
+        "passed": true,
+        "seconds": 0.591,
+        "output": "test_analytic_windings_and_closure (test_surveyor.SurveyTest.test_analytic_windings_and_closure) ... ok\ntest_degenerate_relative_error_undefined (test_surveyor.SurveyTest.test_degenerate_relative_error_undefined) ... ok\ntest_imported_samples_and_exact_drift (test_surveyor.SurveyTest.test_imported_samples_and_exact_drift) ... ok\ntest_input_collapse_recovery (test_surveyor.SurveyTest.test_input_collapse_recovery) ... ok\ntest_large_exact_json_and_overflow (test_surveyor.SurveyTest.test_large_exact_json_and_overflow) ... ok\ntest_matched_control_and_custom_label (test_surveyor.SurveyTest.test_matched_control_and_custom_label) ... ok\ntest_medoid_and_rotation_sensitivity (test_surveyor.SurveyTest.test_medoid_and_rotation_sensitivity) ... ok\ntest_no_anchor_can_recover_spaced_sliver (test_surveyor.SurveyTest.test_no_anchor_can_recover_spaced_sliver) ... ok\ntest_normal_entry_points (test_surveyor.SurveyTest.test_normal_entry_points) ... ok\ntest_overflow_is_scoped_to_method (test_surveyor.SurveyTest.test_overflow_is_scoped_to_method) ... ok\ntest_shape_sign_and_oracle_form (test_surveyor.SurveyTest.test_shape_sign_and_oracle_form) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.405s\n\nOK"
+      }
+    ]
+  },
+  {
+    "slot": "P03",
+    "project": "ancestry-lens--7cd83307--p03",
+    "runs": [
+      {
+        "command": [
+          "python3",
+          "-B",
+          "reproduce.py"
+        ],
+        "returncode": 0,
+        "passed": true,
+        "seconds": 3.948,
+        "output": "----------------------------------------------------------------------\nRan 15 tests in 0.576s\n\nOK\nRegistered V0/V1 and exploratory V3 reproduced. Registered pairs SHA-256 bccafe8cea8b842bf219db3382fe6b5620192e5a8608a51c89422317c74b73c4"
+      }
+    ]
+  },
+  {
+    "slot": "P04",
+    "project": "bucket-witness--7cd83307--p04",
+    "runs": [
+      {
+        "command": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "returncode": 0,
+        "passed": true,
+        "seconds": 2.576,
+        "output": "test_capped_paths_match_minimum_required_changes (test_comparison.ComparisonChecks.test_capped_paths_match_minimum_required_changes) ... ok\ntest_full_graph_unchanged_by_30_orders (test_comparison.ComparisonChecks.test_full_graph_unchanged_by_30_orders) ... ok\ntest_malformed_certificates_report_false (test_review.ReviewRegressions.test_malformed_certificates_report_false) ... ok\ntest_single_stream_and_zero_feasible_denominator (test_review.ReviewRegressions.test_single_stream_and_zero_feasible_denominator) ... ok\ntest_all_small_ordered_multigraphs (test_witness.Certificates.test_all_small_ordered_multigraphs) ... ok\ntest_failed_attempt_restores_revisited_slots (test_witness.Certificates.test_failed_attempt_restores_revisited_slots) ... ok\ntest_invalid_inputs (test_witness.Certificates.test_invalid_inputs) ... ok\ntest_long_tree_and_sparse_address_space (test_witness.Certificates.test_long_tree_and_sparse_address_space) ... ok\ntest_two_disjoint_deficits (test_witness.Certificates.test_two_disjoint_deficits) ... ok\ntest_inspect_separates_prefix_from_full (test_witness.CommandLine.test_inspect_separates_prefix_from_full) ... ok\ntest_stdin_empty_and_invalid (test_witness.CommandLine.test_stdin_empty_and_invalid) ... ok\ntest_sweep_replay_and_raw_export (test_witness.CommandLine.test_sweep_replay_and_raw_export) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 2.330s\n\nOK"
+      }
+    ]
+  },
+  {
+    "slot": "P05",
+    "project": "stl-caption-ledger--7cd83307--p05",
+    "runs": [
+      {
+        "command": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "returncode": 0,
+        "passed": true,
+        "seconds": 1.322,
+        "output": "test_all_character_tables (test_spool.SpoolTests.test_all_character_tables) ... ok\ntest_byte_lookup_through_cli (test_spool.SpoolTests.test_byte_lookup_through_cli) ... ok\ntest_cli_emits_parsable_recoverable_output (test_spool.SpoolTests.test_cli_emits_parsable_recoverable_output) ... ok\ntest_cross_block_with_private_record (test_spool.SpoolTests.test_cross_block_with_private_record) ... ok\ntest_detects_order_and_duplicate (test_spool.SpoolTests.test_detects_order_and_duplicate) ... ok\ntest_duplicate_across_groups_and_discontinuous_numbering (test_spool.SpoolTests.test_duplicate_across_groups_and_discontinuous_numbering) ... ok\ntest_irt_source_expectations (test_spool.SpoolTests.test_irt_source_expectations) ... ok\ntest_legacy_counts_keep_raw_digits (test_spool.SpoolTests.test_legacy_counts_keep_raw_digits) ... ok\ntest_malformed_ranges_and_missing_terminator (test_spool.SpoolTests.test_malformed_ranges_and_missing_terminator) ... ok\ntest_reserved_and_other_group_do_not_merge (test_spool.SpoolTests.test_reserved_and_other_group_do_not_merge) ... ok\ntest_reserved_glyphs_and_unpaired_marks (test_spool.SpoolTests.test_reserved_glyphs_and_unpaired_marks) ... ok\ntest_timecode_range_and_status (test_spool.SpoolTests.test_timecode_range_and_status) ... ok\ntest_unknowns_do_not_guess (test_spool.SpoolTests.test_unknowns_do_not_guess) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 1.203s\n\nOK"
+      }
+    ]
+  },
+  {
+    "slot": "P06",
+    "project": "srecord-join--7cd83307--p06",
+    "runs": [
+      {
+        "command": [
+          "python3",
+          "-B",
+          "checks/test_mosaic.py"
+        ],
+        "returncode": 0,
+        "passed": true,
+        "seconds": 0.827,
+        "output": "test_canonical_and_cli_failure_paths (__main__.MergeChecks.test_canonical_and_cli_failure_paths) ... ok\ntest_comparison_detects_holes_edits_and_entry (__main__.MergeChecks.test_comparison_detects_holes_edits_and_entry) ... ok\ntest_count_transition_and_payload_limits (__main__.MergeChecks.test_count_transition_and_payload_limits) ... ok\ntest_entries_and_extremes (__main__.MergeChecks.test_entries_and_extremes) ... ok\ntest_format_rejections (__main__.MergeChecks.test_format_rejections) ... ok\ntest_independent_fixed_vectors (__main__.MergeChecks.test_independent_fixed_vectors) ... ok\ntest_module_as_script (__main__.MergeChecks.test_module_as_script) ... ok\ntest_source_state_rejections (__main__.MergeChecks.test_source_state_rejections) ... ok\ntest_sweep_against_dense_small_oracle (__main__.MergeChecks.test_sweep_against_dense_small_oracle) ... ok\ntest_two_destination_staging_and_settings (__main__.MergeChecks.test_two_destination_staging_and_settings) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.713s\n\nOK"
+      }
+    ]
+  },
+  {
+    "slot": "P07",
+    "project": "edf-gap-map--7cd83307--p07",
+    "runs": [
+      {
+        "command": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "returncode": 0,
+        "passed": true,
+        "seconds": 0.573,
+        "output": "test_declared_counts_and_format (test_islands.TimelineTests.test_declared_counts_and_format) ... ok\ntest_domain_errors (test_islands.TimelineTests.test_domain_errors) ... ok\ntest_error_cli_emits_no_partial_csv (test_islands.TimelineTests.test_error_cli_emits_no_partial_csv) ... ok\ntest_event_alignment_across_gap (test_islands.TimelineTests.test_event_alignment_across_gap) ... ok\ntest_half_open_bounds (test_islands.TimelineTests.test_half_open_bounds) ... ok\ntest_invalid_annotations (test_islands.TimelineTests.test_invalid_annotations) ... ok\ntest_islands_and_unicode_annotation (test_islands.TimelineTests.test_islands_and_unicode_annotation) ... ok\ntest_negative_rational_cli (test_islands.TimelineTests.test_negative_rational_cli) ... ok\ntest_no_waveform_access (test_islands.TimelineTests.test_no_waveform_access) ... ok\ntest_roundtrip_every_sample_at_both_rates (test_islands.TimelineTests.test_roundtrip_every_sample_at_both_rates) ... ok\ntest_single_clock_tal_with_named_event (test_islands.TimelineTests.test_single_clock_tal_with_named_event) ... ok\ntest_truncation (test_islands.TimelineTests.test_truncation) ... ok\ntest_year_sentinel (test_islands.TimelineTests.test_year_sentinel) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.458s\n\nOK"
+      }
+    ]
+  },
+  {
+    "slot": "P08",
+    "project": "epub-overlay-audit--7cd83307--p08",
+    "runs": [
+      {
+        "command": [
+          "python3",
+          "-B",
+          "checks/test_atlas.py"
+        ],
+        "returncode": 0,
+        "passed": true,
+        "seconds": 2.964,
+        "output": "test_ambiguous_id_missing_asset (__main__.Audit.test_ambiguous_id_missing_asset) ... ok\ntest_broken (__main__.Audit.test_broken) ... ok\ntest_complete (__main__.Audit.test_complete) ... ok\ntest_core_audio_encodings (__main__.Audit.test_core_audio_encodings) ... ok\ntest_deterministic_example_export (__main__.Audit.test_deterministic_example_export) ... ok\ntest_duration_and_unknown_reference (__main__.Audit.test_duration_and_unknown_reference) ... ok\ntest_hidden_tails_whitespace_img (__main__.Audit.test_hidden_tails_whitespace_img) ... ok\ntest_manifest_audio_and_block_transcript (__main__.Audit.test_manifest_audio_and_block_transcript) ... ok\ntest_media_measurement (__main__.Audit.test_media_measurement) ... ok\ntest_missing_end_bad_clock_or_root (__main__.Audit.test_missing_end_bad_clock_or_root) ... ok\ntest_tts_unknown_and_document_target (__main__.Audit.test_tts_unknown_and_document_target) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 2.820s\n\nOK"
+      }
+    ]
+  },
+  {
+    "slot": "P09",
+    "project": "hinge-harbor--7cd83307--p09",
+    "runs": [
+      {
+        "command": [
+          "node",
+          "tests/engine.test.js"
+        ],
+        "returncode": 0,
+        "passed": true,
+        "seconds": 0.563,
+        "output": "[\n  {\n    \"berth\": \"Pilot Wharf\",\n    \"par\": 2,\n    \"certificate\": \"BA\",\n    \"expanded\": 6\n  },\n  {\n    \"berth\": \"Salt Steps\",\n    \"par\": 3,\n    \"certificate\": \"AAB\",\n    \"expanded\": 9\n  },\n  {\n    \"berth\": \"Outer Lock\",\n    \"par\": 4,\n    \"certificate\": \"BABA\",\n    \"expanded\": 25\n  },\n  {\n    \"berth\": \"Ropewalk\",\n    \"par\": 5,\n    \"certificate\": \"ABBAB\",\n    \"expanded\": 40\n  },\n  {\n    \"berth\": \"East Gantry\",\n    \"par\": 4,\n    \"certificate\": \"CBAC\",\n    \"expanded\": 76\n  },\n  {\n    \"berth\": \"Ferry Reach\",\n    \"par\": 6,\n    \"certificate\": \"BACBCB\",\n    \"expanded\": 355\n  },\n  {\n    \"berth\": \"Dry Dock\",\n    \"par\": 8,\n    \"certificate\": \"ABCCBBAB\",\n    \"expanded\": 1457\n  },\n  {\n    \"berth\": \"Deepwater\",\n    \"par\": 11,\n    \"certificate\": \"AABCBBABAAA\",\n    \"expanded\": 10571\n  }\n]"
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "tests/browser.py"
+        ],
+        "returncode": 0,
+        "passed": true,
+        "seconds": 7.616,
+        "output": "PASS: local-only HTTP entry, hint, keyboard/touch, reload, undo/restart, budget, all 8 certificates, best replay, corrupt save, mobile overflow/reduced motion, two-tab restore, best reconstruction, strategy preview/back/apply/cancel, and 320px three-hinge planning."
+      }
+    ]
+  },
+  {
+    "slot": "P10",
+    "project": "reed-organ-roll--7cd83307--p10",
+    "runs": [
+      {
+        "command": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "-v",
+          "tests"
+        ],
+        "returncode": 0,
+        "passed": true,
+        "seconds": 0.332,
+        "output": "test_clip_refuses_replaced_pcm_outside_cue (tests.Instrument.test_clip_refuses_replaced_pcm_outside_cue) ... ok\ntest_dry_then_recover_while_keys_held (tests.Instrument.test_dry_then_recover_while_keys_held) ... ok\ntest_export_conservation_and_bit_exact_clip (tests.Instrument.test_export_conservation_and_bit_exact_clip) ... ok\ntest_feeder_bypass_and_rest (tests.Instrument.test_feeder_bypass_and_rest) ... ok\ntest_parse_and_boundaries (tests.Instrument.test_parse_and_boundaries) ... ok\ntest_shared_draw_and_rank_changes (tests.Instrument.test_shared_draw_and_rank_changes) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.150s\n\nOK\nProbe | 3.000 s | 0 unpowered spans | /tmp/tmprdbqrh2h/bundle\nProbe | 3.000 s | 0 unpowered spans | /tmp/tmp40hxadw4/bundle\ntwo | frames [24000, 72000) | /tmp/tmp40hxadw4/bundle/cue.wav"
+      }
+    ]
+  },
+  {
+    "slot": "P11",
+    "project": "margin-mystery--7cd83307--p11",
+    "runs": [
+      {
+        "command": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        "returncode": 0,
+        "passed": true,
+        "seconds": 0.409,
+        "output": "test_all_ending_exhibits (test_game.Deduction.test_all_ending_exhibits) ... ok\ntest_autosave_failure_open_and_sealed (test_game.Deduction.test_autosave_failure_open_and_sealed) ... ok\ntest_basis_cardinality_independently (test_game.Deduction.test_basis_cardinality_independently) ... ok\ntest_cli_resume_and_readback (test_game.Deduction.test_cli_resume_and_readback) ... ok\ntest_every_question_and_orientation (test_game.Deduction.test_every_question_and_orientation) ... ok\ntest_outcomes_and_closed_case (test_game.Deduction.test_outcomes_and_closed_case) ... ok\ntest_spoofed_evidence (test_game.Deduction.test_spoofed_evidence) ... ok\ntest_tree_covers_all_secrets_both_modes (test_game.Deduction.test_tree_covers_all_secrets_both_modes) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.215s\n\nOK"
+      }
+    ]
+  },
+  {
+    "slot": "P12",
+    "project": "press-calibrator--7cd83307--p12",
+    "runs": [
+      {
+        "command": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "returncode": 0,
+        "passed": true,
+        "seconds": 0.877,
+        "output": "test_overflowing_model_measurement (test_review.ReviewCases.test_overflowing_model_measurement) ... ok\ntest_shallow_slope_and_outside_level (test_review.ReviewCases.test_shallow_slope_and_outside_level) ... ok\ntest_cli_workflow (test_tones.Calibration.test_cli_workflow) ... ok\ntest_csv_checks (test_tones.Calibration.test_csv_checks) ... ok\ntest_full_flat_inverse (test_tones.Calibration.test_full_flat_inverse) ... ok\ntest_group_folds (test_tones.Calibration.test_group_folds) ... ok\ntest_reversal_and_plateau (test_tones.Calibration.test_reversal_and_plateau) ... ok\ntest_sparse_support (test_tones.Calibration.test_sparse_support) ... ok\ntest_unequal_number_of_repeats (test_tones.Calibration.test_unequal_number_of_repeats) ... ok\ntest_outer_folds_and_residuals (test_transfer.TransferStudy.test_outer_folds_and_residuals) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.753s\n\nOK"
+      }
+    ]
+  },
+  {
+    "slot": "P13",
+    "project": "exit-witness--7cd83307--p13",
+    "runs": [
+      {
+        "command": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "returncode": 0,
+        "passed": true,
+        "seconds": 1.49,
+        "output": "test_examples_roundtrip (test_analysis.CliTests.test_examples_roundtrip) ... ok\ntest_only_requested_target_computed (test_analysis.CliTests.test_only_requested_target_computed) ... ok\ntest_reject_invalid (test_analysis.CliTests.test_reject_invalid) ... ok\ntest_unconditional_cycle_and_user_named_exit (test_analysis.CliTests.test_unconditional_cycle_and_user_named_exit) ... ok\ntest_every_three_node_graph (test_analysis.OracleTests.test_every_three_node_graph) ... ok\ntest_compiler_edge_import (test_gcc.CompilerTests.test_compiler_edge_import) ... ok\ntest_published_query (test_gcc.CompilerTests.test_published_query) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 1.258s\n\nOK"
+      }
+    ]
+  },
+  {
+    "slot": "P14",
+    "project": "proof-press--7cd83307--p14",
+    "runs": [
+      {
+        "command": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        "returncode": 0,
+        "passed": true,
+        "seconds": 0.594,
+        "output": "test_carving_sheet_geometry (test_press.ScoreTest.test_carving_sheet_geometry) ... ok\ntest_cli_rebuild_readback (test_press.ScoreTest.test_cli_rebuild_readback) ... ok\ntest_every_permutation_of_five (test_press.ScoreTest.test_every_permutation_of_five) ... ok\ntest_invalid (test_press.ScoreTest.test_invalid) ... ok\ntest_layout_respects_wide_input (test_press.ScoreTest.test_layout_respects_wide_input) ... ok\ntest_noncommuting_and_inverse (test_press.ScoreTest.test_noncommuting_and_inverse) ... ok\ntest_ordered_ledger_metadata_and_source (test_press.ScoreTest.test_ordered_ledger_metadata_and_source) ... ok\ntest_stage_aware_closure_and_guard (test_press.ScoreTest.test_stage_aware_closure_and_guard) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.409s\n\nOK"
+      }
+    ]
+  },
+  {
+    "slot": "P15",
+    "project": "igc-daybook--7cd83307--p15",
+    "runs": [
+      {
+        "command": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "returncode": 0,
+        "passed": true,
+        "seconds": 0.316,
+        "output": "test_bad_declaration_and_short_field (test_daybook.DaybookTest.test_bad_declaration_and_short_field) ... ok\ntest_bad_fields_stay_visible (test_daybook.DaybookTest.test_bad_fields_stay_visible) ... ok\ntest_clock_and_fraction (test_daybook.DaybookTest.test_clock_and_fraction) ... ok\ntest_common_step_and_dropout (test_daybook.DaybookTest.test_common_step_and_dropout) ... ok\ntest_declaration_fixed_before_any_B_record (test_daybook.DaybookTest.test_declaration_fixed_before_any_B_record) ... ok\ntest_exact_fractional_rate_threshold (test_daybook.DaybookTest.test_exact_fractional_rate_threshold) ... ok\ntest_explicit_day_and_dates (test_daybook.DaybookTest.test_explicit_day_and_dates) ... ok\ntest_export_readback_and_reuse (test_daybook.DaybookTest.test_export_readback_and_reuse) ... ok\ntest_invalid_does_not_bridge (test_daybook.DaybookTest.test_invalid_does_not_bridge) ... ok\ntest_late_previous_day (test_daybook.DaybookTest.test_late_previous_day) ... ok\ntest_negative_zero_and_threshold (test_daybook.DaybookTest.test_negative_zero_and_threshold) ... ok\ntest_no_parseable_fix (test_daybook.DaybookTest.test_no_parseable_fix) ... ok\ntest_pending_date_conflict_or_corroboration (test_daybook.DaybookTest.test_pending_date_conflict_or_corroboration) ... ok\ntest_rates_respect_every_break (test_daybook.DaybookTest.test_rates_respect_every_break) ... ok\ntest_reorder_duplicate_and_gap (test_daybook.DaybookTest.test_reorder_duplicate_and_gap) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.188s\n\nOK"
+      }
+    ]
+  },
+  {
+    "slot": "P16",
+    "project": "cutstock-atelier--7cd83307--p16",
+    "runs": [
+      {
+        "command": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        "returncode": 0,
+        "passed": true,
+        "seconds": 0.648,
+        "output": "test_budget_outcomes_and_limits (test_stock.Planner.test_budget_outcomes_and_limits) ... ok\ntest_cli_saved_export_and_wrong_order (test_stock.Planner.test_cli_saved_export_and_wrong_order) ... ok\ntest_end_sliver_and_final_blade_width (test_stock.Planner.test_end_sliver_and_final_blade_width) ... ok\ntest_limits_and_invalid_input (test_stock.Planner.test_limits_and_invalid_input) ... ok\ntest_repeated_dimensions_separate_demand_names (test_stock.Planner.test_repeated_dimensions_separate_demand_names) ... ok\ntest_seeded_against_independent_labeled_assignment (test_stock.Planner.test_seeded_against_independent_labeled_assignment) ... ok\ntest_tampered_certificate (test_stock.Planner.test_tampered_certificate) ... ok\ntest_archived_v1_certificate_replays (test_stock.Revision.test_archived_v1_certificate_replays) ... ok\ntest_archived_v2_certificate_replays (test_stock.Revision.test_archived_v2_certificate_replays) ... ok\ntest_capacity_bound_on_review_cases (test_stock.Revision.test_capacity_bound_on_review_cases) ... ok\ntest_cover_bound_preserves_exact_mixed_fill (test_stock.Revision.test_cover_bound_preserves_exact_mixed_fill) ... ok\ntest_equivalent_boards_can_have_different_trim_origins (test_stock.Revision.test_equivalent_boards_can_have_different_trim_origins) ... ok\ntest_homogeneous_slots_upper_bound_for_mixed_parts (test_stock.Revision.test_homogeneous_slots_upper_bound_for_mixed_parts) ... ok\ntest_tiny_mixed_inventories_against_oracle (test_stock.Revision.test_tiny_mixed_inventories_against_oracle) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.540s\n\nOK"
+      }
+    ]
+  }
+]
