@@ -1,0 +1,6362 @@
+[
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.002,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_0_near_0.004_0.0",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.00011246558726979675,
+    "final_m": 0.0001062911151976631,
+    "max_error_m": 0.0001493493187919455,
+    "peak_rad_s2": 11.134882152131475,
+    "peak_velocity": 0.6535803847854377,
+    "travel_ratio": 0.9996253586249602,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.9570036982029781,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.002,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_0_near_0.004_0.0004",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.00021923835022157845,
+    "final_m": 0.0001704423958081481,
+    "max_error_m": 0.00038302165009299413,
+    "peak_rad_s2": 10.90815816549221,
+    "peak_velocity": 0.7476452632514036,
+    "travel_ratio": 0.9990551858995712,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.9540179681316642,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.002,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_0_near_0.016_0.0",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 6.661496516291336e-05,
+    "final_m": 9.391081522383474e-05,
+    "max_error_m": 0.00010759876746225673,
+    "peak_rad_s2": 11.010017192542643,
+    "peak_velocity": 0.23058924707281878,
+    "travel_ratio": 0.999917607090975,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.4711096014239708,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.002,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_0_near_0.016_0.0004",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.00018488785916379277,
+    "final_m": 0.00015971173438991172,
+    "max_error_m": 0.00034141985342737676,
+    "peak_rad_s2": 10.78329320590338,
+    "peak_velocity": 0.24002259647126767,
+    "travel_ratio": 0.9993020307959185,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.47080392555841427,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.002,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_0_far_0.0_0.0",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 4.630995710819117e-05,
+    "final_m": 3.434434872344562e-05,
+    "max_error_m": 6.665783551933306e-05,
+    "peak_rad_s2": 8.252703631765351,
+    "peak_velocity": 0.4367776540247559,
+    "travel_ratio": 0.9999505280799411,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6794600564174484,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.002,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_0_far_0.0_0.0004",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.00015125449319124576,
+    "final_m": 0.00011597746604266471,
+    "max_error_m": 0.0003029424008270232,
+    "peak_rad_s2": 8.184806890746541,
+    "peak_velocity": 0.45340929751165326,
+    "travel_ratio": 1.0003070683485649,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6793351977173984,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_1_near_0.004_0.0",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.00015373288760873885,
+    "final_m": 6.05453265272897e-05,
+    "max_error_m": 0.00030392344455991904,
+    "peak_rad_s2": 11.119970549025428,
+    "peak_velocity": 0.6533677453278874,
+    "travel_ratio": 0.999417763438706,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.9503674906556487,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_1_near_0.004_0.0004",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0002583358140087591,
+    "final_m": 0.00013157599754547508,
+    "max_error_m": 0.0004755270471495707,
+    "peak_rad_s2": 10.895438056493596,
+    "peak_velocity": 0.7326914775523913,
+    "travel_ratio": 0.9988428492611038,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.9476200050072894,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_1_near_0.016_0.0",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 7.108492145090856e-05,
+    "final_m": 8.35661605603638e-05,
+    "max_error_m": 0.00010844955657447449,
+    "peak_rad_s2": 10.996432355627364,
+    "peak_velocity": 0.23024488858475223,
+    "travel_ratio": 0.9998648618012919,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.4702694111832758,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_1_near_0.016_0.0004",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.00019233246374447696,
+    "final_m": 0.000150923131175923,
+    "max_error_m": 0.0003261608998686853,
+    "peak_rad_s2": 10.771899863095532,
+    "peak_velocity": 0.2390081102420838,
+    "travel_ratio": 0.9992467980331639,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.46991320235736583,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_1_far_0.0_0.0",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 4.776969330097043e-05,
+    "final_m": 5.410849664939455e-05,
+    "max_error_m": 7.770235571686054e-05,
+    "peak_rad_s2": 8.248742713993359,
+    "peak_velocity": 0.43659822710968577,
+    "travel_ratio": 0.9997744280866798,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6792566510794361,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_1_far_0.0_0.0004",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.00014555119204407176,
+    "final_m": 0.00013421837307131312,
+    "max_error_m": 0.0002970415627694513,
+    "peak_rad_s2": 8.18092300000255,
+    "peak_velocity": 0.4532903287501444,
+    "travel_ratio": 1.0001312977515862,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6791332266082502,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.025,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_2_near_0.004_0.0",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0009558016693241274,
+    "final_m": 0.0004457067519892239,
+    "max_error_m": 0.001498575576198456,
+    "peak_rad_s2": 10.994002000911065,
+    "peak_velocity": 0.6317146513837413,
+    "travel_ratio": 0.9971644846004531,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.8976959218795681,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.025,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_2_near_0.004_0.0004",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0010090065012797684,
+    "final_m": 0.0004164921370859358,
+    "max_error_m": 0.0016050738264060988,
+    "peak_rad_s2": 10.78791787296318,
+    "peak_velocity": 0.6644111570107747,
+    "travel_ratio": 0.9965723500669215,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.8958090841876856,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.025,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_2_near_0.016_0.0",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0002910140802043025,
+    "final_m": 4.245732204750237e-05,
+    "max_error_m": 0.0003993978324955316,
+    "peak_rad_s2": 10.881632178703713,
+    "peak_velocity": 0.22724096442000002,
+    "travel_ratio": 0.9993440092619371,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.4623310133770528,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.025,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_2_near_0.016_0.0004",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0003683163606729196,
+    "final_m": 9.487726030988867e-05,
+    "max_error_m": 0.0005744602314242748,
+    "peak_rad_s2": 10.675548050755824,
+    "peak_velocity": 0.23248928246768738,
+    "travel_ratio": 0.9987098838467601,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.46162753735757345,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.025,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_2_far_0.0_0.0",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0001612711150020572,
+    "final_m": 0.00024076783136416498,
+    "max_error_m": 0.00027089499884053945,
+    "peak_rad_s2": 8.21213973419302,
+    "peak_velocity": 0.4349471227818147,
+    "travel_ratio": 0.9981276181387073,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6773559011391466,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.025,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_2_far_0.0_0.0004",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.00016692962883822088,
+    "final_m": 0.00031444772010177924,
+    "max_error_m": 0.00031989542420682125,
+    "peak_rad_s2": 8.145030741094796,
+    "peak_velocity": 0.4521721047705207,
+    "travel_ratio": 0.9984875458852871,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6772458020906114,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.05,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_3_near_0.004_0.0",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0029954073142065283,
+    "final_m": 0.0026466419783893504,
+    "max_error_m": 0.0044204431147231715,
+    "peak_rad_s2": 10.695060507101438,
+    "peak_velocity": 0.4839725682068474,
+    "travel_ratio": 0.9888658934922473,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.7647011215395411,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.05,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_3_near_0.004_0.0004",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0030304615738364106,
+    "final_m": 0.002612035462459467,
+    "max_error_m": 0.004432881434857518,
+    "peak_rad_s2": 10.532108752417672,
+    "peak_velocity": 0.49975001080479475,
+    "travel_ratio": 0.9883409817662988,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.7629914262804703,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.05,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_3_near_0.016_0.0",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0010190373471081551,
+    "final_m": 0.0005810473106515146,
+    "max_error_m": 0.0014790395674317684,
+    "peak_rad_s2": 10.608796674514826,
+    "peak_velocity": 0.21959048649980578,
+    "travel_ratio": 0.9974513769957252,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.43629333252380764,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.05,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_3_near_0.016_0.0004",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0010657054579401536,
+    "final_m": 0.0005613694412831566,
+    "max_error_m": 0.0015614868149410259,
+    "peak_rad_s2": 10.445844919831062,
+    "peak_velocity": 0.22150112437143432,
+    "travel_ratio": 0.9968069936635797,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.43518047034977697,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.05,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_3_far_0.0_0.0",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0006254693231844737,
+    "final_m": 0.0008631460994758031,
+    "max_error_m": 0.0009635421837370173,
+    "peak_rad_s2": 8.095174196513339,
+    "peak_velocity": 0.4303692470191356,
+    "travel_ratio": 0.9926221585535323,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6710193382676539,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.05,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_3_far_0.0_0.0004",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0005804824289949677,
+    "final_m": 0.0009305678196096593,
+    "max_error_m": 0.0009985182616490558,
+    "peak_rad_s2": 8.030322682003263,
+    "peak_velocity": 0.44836255455894536,
+    "travel_ratio": 0.9929920181243628,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6709526508565417,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.09,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_4_near_0.004_0.0",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.005700769831367574,
+    "final_m": 0.00668861095475592,
+    "max_error_m": 0.00819054323859482,
+    "peak_rad_s2": 10.265087747271819,
+    "peak_velocity": 0.31378101356153154,
+    "travel_ratio": 0.9768934600734352,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.5482497032512657,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.09,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_4_near_0.004_0.0004",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0057291686400878445,
+    "final_m": 0.0066438977988073486,
+    "max_error_m": 0.0082415393464241,
+    "peak_rad_s2": 10.160736270864527,
+    "peak_velocity": 0.3235013328725028,
+    "travel_ratio": 0.9763898069651261,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.5470362671239397,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.09,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_4_near_0.016_0.0",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0023411167492727396,
+    "final_m": 0.0021521264588514185,
+    "max_error_m": 0.0032681148498766863,
+    "peak_rad_s2": 10.21426110258194,
+    "peak_velocity": 0.20783201606155494,
+    "travel_ratio": 0.9927336007051567,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.3784403784367223,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.09,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_4_near_0.016_0.0004",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0023740324187444877,
+    "final_m": 0.0021246996976693735,
+    "max_error_m": 0.0033714590470630655,
+    "peak_rad_s2": 10.109909626174648,
+    "peak_velocity": 0.20882334353305831,
+    "travel_ratio": 0.9920965261425886,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.37737206680294166,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.09,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_4_far_0.0_0.0",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0019661467056512963,
+    "final_m": 0.0026892298985335687,
+    "max_error_m": 0.002940431217909086,
+    "peak_rad_s2": 7.787830774034912,
+    "peak_velocity": 0.4181811985433215,
+    "travel_ratio": 0.9762260437848976,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6522944005588005,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.09,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_4_far_0.0_0.0004",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.001910995784370726,
+    "final_m": 0.002746522153729352,
+    "max_error_m": 0.00295594535069465,
+    "peak_rad_s2": 7.728801123204203,
+    "peak_velocity": 0.43645703025072535,
+    "travel_ratio": 0.9766228992443651,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6523464512975673,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.15,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_5_near_0.004_0.0",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.008050221675362778,
+    "final_m": 0.00758310172447342,
+    "max_error_m": 0.012876117127771536,
+    "peak_rad_s2": 9.866642869604688,
+    "peak_velocity": 0.2316577067785458,
+    "travel_ratio": 0.9656500793045025,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.3909934615215782,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.15,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_5_near_0.004_0.0004",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.008077564271032215,
+    "final_m": 0.007548523215531509,
+    "max_error_m": 0.012924076523363495,
+    "peak_rad_s2": 9.805901985499865,
+    "peak_velocity": 0.23970280818133294,
+    "travel_ratio": 0.9650989650265029,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.3902847665031588,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.15,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_5_near_0.016_0.0",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0036633231952093097,
+    "final_m": 0.0032740475929535617,
+    "max_error_m": 0.005703725143514677,
+    "peak_rad_s2": 9.842087338388927,
+    "peak_velocity": 0.19798580044364367,
+    "travel_ratio": 0.985370994735501,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.32063274181166085,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.15,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_5_near_0.016_0.0004",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0036883899710774227,
+    "final_m": 0.00324807702187667,
+    "max_error_m": 0.0057845999435455625,
+    "peak_rad_s2": 9.781346454284103,
+    "peak_velocity": 0.1999669053951239,
+    "travel_ratio": 0.9847302376359849,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.32000902096110323,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.15,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_5_far_0.0_0.0",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.005030508514246677,
+    "final_m": 0.007034040459470073,
+    "max_error_m": 0.007549462404440022,
+    "peak_rad_s2": 7.195356920510417,
+    "peak_velocity": 0.3879530553847377,
+    "travel_ratio": 0.9352676164602939,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6062544439709273,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.15,
+      0.14
+    ],
+    "tag": "cal_fixed-dls_5_far_0.0_0.0004",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.004973522874699872,
+    "final_m": 0.007075943984935828,
+    "max_error_m": 0.007487191329062132,
+    "peak_rad_s2": 7.146984166439148,
+    "peak_velocity": 0.40428015779522264,
+    "travel_ratio": 0.9357174935574284,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6065272320340924,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "tag": "cal_adaptive-dls_0_near_0.004_0.0",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.00016673196593180477,
+    "final_m": 0.00010105731550740923,
+    "max_error_m": 0.0004378209252435041,
+    "peak_rad_s2": 11.135887248688498,
+    "peak_velocity": 0.6860643216888535,
+    "travel_ratio": 0.9998061084511009,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.944814862033395,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 41
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "tag": "cal_adaptive-dls_0_near_0.004_0.0004",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.00024991510168539624,
+    "final_m": 0.00016591787763366788,
+    "max_error_m": 0.000585857324910798,
+    "peak_rad_s2": 10.909015494469863,
+    "peak_velocity": 0.7340599383702129,
+    "travel_ratio": 0.99922811079622,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.9425585473610265,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 40
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "tag": "cal_adaptive-dls_0_near_0.016_0.0",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 6.674685188358603e-05,
+    "final_m": 9.458951561634274e-05,
+    "max_error_m": 0.00010811566764196547,
+    "peak_rad_s2": 11.010932827737852,
+    "peak_velocity": 0.23061237378705843,
+    "travel_ratio": 0.9999210997776063,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.4711655236223051,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "tag": "cal_adaptive-dls_0_near_0.016_0.0004",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.00018453682418989747,
+    "final_m": 0.00016029697105704872,
+    "max_error_m": 0.0003429792217554994,
+    "peak_rad_s2": 10.784061073519215,
+    "peak_velocity": 0.2400908287720438,
+    "travel_ratio": 0.9993056958702169,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.47086333408560116,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "tag": "cal_adaptive-dls_0_far_0.0_0.0",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 4.639036711466222e-05,
+    "final_m": 3.303745564504635e-05,
+    "max_error_m": 6.607185554020392e-05,
+    "peak_rad_s2": 8.25296801436325,
+    "peak_velocity": 0.4367902127993206,
+    "travel_ratio": 0.9999622678459795,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6794736175465543,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "tag": "cal_adaptive-dls_0_far_0.0_0.0004",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0001516820049160649,
+    "final_m": 0.00011478078763574895,
+    "max_error_m": 0.0003033351944577487,
+    "peak_rad_s2": 8.185066131147225,
+    "peak_velocity": 0.45341722438477783,
+    "travel_ratio": 1.000318786138919,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6793486631692567,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.14
+    ],
+    "tag": "cal_adaptive-dls_1_near_0.004_0.0",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0007432813316142809,
+    "final_m": 0.0002215167853853618,
+    "max_error_m": 0.0012610876127602576,
+    "peak_rad_s2": 11.059920886011712,
+    "peak_velocity": 0.6466010673061684,
+    "travel_ratio": 0.9979908142369756,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.9087532336575187,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.14
+    ],
+    "tag": "cal_adaptive-dls_1_near_0.004_0.0004",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0007964741651703027,
+    "final_m": 0.00020008209636084888,
+    "max_error_m": 0.0013838072566317583,
+    "peak_rad_s2": 10.844197973697945,
+    "peak_velocity": 0.6828284720301114,
+    "travel_ratio": 0.9973969264466316,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.906854216709364,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.14
+    ],
+    "tag": "cal_adaptive-dls_1_near_0.016_0.0",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.00018461526211107257,
+    "final_m": 2.6778256166038584e-05,
+    "max_error_m": 0.0002536084272783021,
+    "peak_rad_s2": 10.94171601809997,
+    "peak_velocity": 0.22884552372951783,
+    "travel_ratio": 0.9995851589937245,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.4657829830964641,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.14
+    ],
+    "tag": "cal_adaptive-dls_1_near_0.016_0.0004",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0002741688597614681,
+    "final_m": 0.0001073370090737208,
+    "max_error_m": 0.0004457553226853555,
+    "peak_rad_s2": 10.7259931057862,
+    "peak_velocity": 0.23476182388927797,
+    "travel_ratio": 0.9989568470922761,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.46521899268846584,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.14
+    ],
+    "tag": "cal_adaptive-dls_1_far_0.0_0.0",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 4.639036711466222e-05,
+    "final_m": 3.303745564504635e-05,
+    "max_error_m": 6.607185554020392e-05,
+    "peak_rad_s2": 8.25296801436325,
+    "peak_velocity": 0.4367902127993206,
+    "travel_ratio": 0.9999622678459795,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6794736175465543,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.14
+    ],
+    "tag": "cal_adaptive-dls_1_far_0.0_0.0004",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0001516820049160649,
+    "final_m": 0.00011478078763574895,
+    "max_error_m": 0.0003033351944577487,
+    "peak_rad_s2": 8.185066131147225,
+    "peak_velocity": 0.45341722438477783,
+    "travel_ratio": 1.000318786138919,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6793486631692567,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.075,
+      0.05
+    ],
+    "tag": "cal_adaptive-dls_2_near_0.004_0.0",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0007763069591485451,
+    "final_m": 3.286330303869392e-05,
+    "max_error_m": 0.001709784404896925,
+    "peak_rad_s2": 11.135887248688498,
+    "peak_velocity": 0.8305639995571934,
+    "travel_ratio": 1.0010488301011697,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.900353767669494,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 43
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.075,
+      0.05
+    ],
+    "tag": "cal_adaptive-dls_2_near_0.004_0.0004",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0007880281385377419,
+    "final_m": 0.00011149724752320581,
+    "max_error_m": 0.0016209944773947927,
+    "peak_rad_s2": 10.909015494469863,
+    "peak_velocity": 0.8572296728387663,
+    "travel_ratio": 1.000424272740458,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.8991624892259311,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 43
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.075,
+      0.05
+    ],
+    "tag": "cal_adaptive-dls_2_near_0.016_0.0",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 6.674685188358603e-05,
+    "final_m": 9.458951561634274e-05,
+    "max_error_m": 0.00010811566764196547,
+    "peak_rad_s2": 11.010932827737852,
+    "peak_velocity": 0.23061237378705843,
+    "travel_ratio": 0.9999210997776063,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.4711655236223051,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.075,
+      0.05
+    ],
+    "tag": "cal_adaptive-dls_2_near_0.016_0.0004",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.00018453682418989747,
+    "final_m": 0.00016029697105704872,
+    "max_error_m": 0.0003429792217554994,
+    "peak_rad_s2": 10.784061073519215,
+    "peak_velocity": 0.2400908287720438,
+    "travel_ratio": 0.9993056958702169,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.47086333408560116,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.075,
+      0.05
+    ],
+    "tag": "cal_adaptive-dls_2_far_0.0_0.0",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 4.639036711466222e-05,
+    "final_m": 3.303745564504635e-05,
+    "max_error_m": 6.607185554020392e-05,
+    "peak_rad_s2": 8.25296801436325,
+    "peak_velocity": 0.4367902127993206,
+    "travel_ratio": 0.9999622678459795,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6794736175465543,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.075,
+      0.05
+    ],
+    "tag": "cal_adaptive-dls_2_far_0.0_0.0004",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0001516820049160649,
+    "final_m": 0.00011478078763574895,
+    "max_error_m": 0.0003033351944577487,
+    "peak_rad_s2": 8.185066131147225,
+    "peak_velocity": 0.45341722438477783,
+    "travel_ratio": 1.000318786138919,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6793486631692567,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.075,
+      0.14
+    ],
+    "tag": "cal_adaptive-dls_3_near_0.004_0.0",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.004072738125410873,
+    "final_m": 0.004376959483115064,
+    "max_error_m": 0.006339471427505407,
+    "peak_rad_s2": 10.651088940496793,
+    "peak_velocity": 0.3742032625011743,
+    "travel_ratio": 0.9838714139112177,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6785949831530296,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.075,
+      0.14
+    ],
+    "tag": "cal_adaptive-dls_3_near_0.004_0.0004",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.004096271528378891,
+    "final_m": 0.004331825316110914,
+    "max_error_m": 0.006336019540109136,
+    "peak_rad_s2": 10.494371263573294,
+    "peak_velocity": 0.39733591786293154,
+    "travel_ratio": 0.9834010263690142,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6772913880549989,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.075,
+      0.14
+    ],
+    "tag": "cal_adaptive-dls_3_near_0.016_0.0",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.001314044788836682,
+    "final_m": 0.0009171733370812002,
+    "max_error_m": 0.002034439729323051,
+    "peak_rad_s2": 10.5685973128767,
+    "peak_velocity": 0.21853886515618912,
+    "travel_ratio": 0.9965693833847843,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.42442927141929326,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.075,
+      0.14
+    ],
+    "tag": "cal_adaptive-dls_3_near_0.016_0.0004",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.001349529295648731,
+    "final_m": 0.0008914136169055857,
+    "max_error_m": 0.002077665357064398,
+    "peak_rad_s2": 10.411879635953202,
+    "peak_velocity": 0.2200304496276409,
+    "travel_ratio": 0.9959394882282349,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.4233858528157724,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.075,
+      0.14
+    ],
+    "tag": "cal_adaptive-dls_3_far_0.0_0.0",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 4.639036711466222e-05,
+    "final_m": 3.303745564504635e-05,
+    "max_error_m": 6.607185554020392e-05,
+    "peak_rad_s2": 8.25296801436325,
+    "peak_velocity": 0.4367902127993206,
+    "travel_ratio": 0.9999622678459795,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6794736175465543,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.075,
+      0.14
+    ],
+    "tag": "cal_adaptive-dls_3_far_0.0_0.0004",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0001516820049160649,
+    "final_m": 0.00011478078763574895,
+    "max_error_m": 0.0003033351944577487,
+    "peak_rad_s2": 8.185066131147225,
+    "peak_velocity": 0.45341722438477783,
+    "travel_ratio": 1.000318786138919,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6793486631692567,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.15,
+      0.05
+    ],
+    "tag": "cal_adaptive-dls_4_near_0.004_0.0",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0017739869594284275,
+    "final_m": 0.0002103031921787238,
+    "max_error_m": 0.004290830600913654,
+    "peak_rad_s2": 11.135887248688498,
+    "peak_velocity": 1.01928497163358,
+    "travel_ratio": 1.000465304179985,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.8507893501262187,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 47
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.15,
+      0.05
+    ],
+    "tag": "cal_adaptive-dls_4_near_0.004_0.0004",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0017657671458145927,
+    "final_m": 0.00017254724392179316,
+    "max_error_m": 0.004174339150496719,
+    "peak_rad_s2": 10.909015494469863,
+    "peak_velocity": 1.0128093017401112,
+    "travel_ratio": 1.0000507926803843,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.8501209631045885,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 47
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.15,
+      0.05
+    ],
+    "tag": "cal_adaptive-dls_4_near_0.016_0.0",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 6.674685188358603e-05,
+    "final_m": 9.458951561634274e-05,
+    "max_error_m": 0.00010811566764196547,
+    "peak_rad_s2": 11.010932827737852,
+    "peak_velocity": 0.23061237378705843,
+    "travel_ratio": 0.9999210997776063,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.4711655236223051,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.15,
+      0.05
+    ],
+    "tag": "cal_adaptive-dls_4_near_0.016_0.0004",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.00018453682418989747,
+    "final_m": 0.00016029697105704872,
+    "max_error_m": 0.0003429792217554994,
+    "peak_rad_s2": 10.784061073519215,
+    "peak_velocity": 0.2400908287720438,
+    "travel_ratio": 0.9993056958702169,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.47086333408560116,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.15,
+      0.05
+    ],
+    "tag": "cal_adaptive-dls_4_far_0.0_0.0",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 4.639036711466222e-05,
+    "final_m": 3.303745564504635e-05,
+    "max_error_m": 6.607185554020392e-05,
+    "peak_rad_s2": 8.25296801436325,
+    "peak_velocity": 0.4367902127993206,
+    "travel_ratio": 0.9999622678459795,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6794736175465543,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.15,
+      0.05
+    ],
+    "tag": "cal_adaptive-dls_4_far_0.0_0.0004",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0001516820049160649,
+    "final_m": 0.00011478078763574895,
+    "max_error_m": 0.0003033351944577487,
+    "peak_rad_s2": 8.185066131147225,
+    "peak_velocity": 0.45341722438477783,
+    "travel_ratio": 1.000318786138919,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6793486631692567,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.15,
+      0.14
+    ],
+    "tag": "cal_adaptive-dls_5_near_0.004_0.0",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.006927117349020636,
+    "final_m": 0.00818723033476124,
+    "max_error_m": 0.010492731549857533,
+    "peak_rad_s2": 10.12825617937922,
+    "peak_velocity": 0.25478925619730197,
+    "travel_ratio": 0.9707672351373662,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.4431491005642401,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.004,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.15,
+      0.14
+    ],
+    "tag": "cal_adaptive-dls_5_near_0.004_0.0004",
+    "inputs": {
+      "path_sha256": "4266211a4ab53ae5f9f93791f48f6dbbe907188bc0fa45b92fc3200fb3a4775d",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.006951360959596604,
+    "final_m": 0.008144892218324333,
+    "max_error_m": 0.010543325910950129,
+    "peak_rad_s2": 10.04068661595602,
+    "peak_velocity": 0.2605405899671287,
+    "travel_ratio": 0.9702608054163638,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.4425219485292521,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.15,
+      0.14
+    ],
+    "tag": "cal_adaptive-dls_5_near_0.016_0.0",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0029331377266114335,
+    "final_m": 0.003096001549310831,
+    "max_error_m": 0.004131918772242636,
+    "peak_rad_s2": 10.087560313863927,
+    "peak_velocity": 0.20434627445668138,
+    "travel_ratio": 0.9898170701575462,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.34898533773117263,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "near",
+    "clearance": 0.016,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.15,
+      0.14
+    ],
+    "tag": "cal_adaptive-dls_5_near_0.016_0.0004",
+    "inputs": {
+      "path_sha256": "14ec9f5bf6528110d2eecca00f5d1e031da773d5ec77c7597d92665083c41d4c",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0029573186403141234,
+    "final_m": 0.0030616692410896304,
+    "max_error_m": 0.004229646178132507,
+    "peak_rad_s2": 9.99999075044073,
+    "peak_velocity": 0.20583896510253488,
+    "travel_ratio": 0.9891978866765689,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.3482803991635135,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 100
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.15,
+      0.14
+    ],
+    "tag": "cal_adaptive-dls_5_far_0.0_0.0",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "5a95c72bfe2ce9e1039613d39293c0cc996113038b46cd41ed8ec30ec2663594",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 4.639036711466222e-05,
+    "final_m": 3.303745564504635e-05,
+    "max_error_m": 6.607185554020392e-05,
+    "peak_rad_s2": 8.25296801436325,
+    "peak_velocity": 0.4367902127993206,
+    "travel_ratio": 0.9999622678459795,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6794736175465543,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": false,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.02,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.15,
+      0.14
+    ],
+    "tag": "cal_adaptive-dls_5_far_0.0_0.0004",
+    "inputs": {
+      "path_sha256": "6a418d6ba2188146775bf06172e6804022b3afa96c3fead74bdb3152c74e1797",
+      "noise_sha256": "e12c65d56f8781f60a4b261c0d8aa7847396b77e6566745fb75e737631811cd1",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.02
+    },
+    "actual_cost": {
+      "base_fk": 200,
+      "jacobian": 100,
+      "svd": 100
+    },
+    "rms_m": 0.0001516820049160649,
+    "final_m": 0.00011478078763574895,
+    "max_error_m": 0.0003033351944577487,
+    "peak_rad_s2": 8.185066131147225,
+    "peak_velocity": 0.45341722438477783,
+    "travel_ratio": 1.000318786138919,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6793486631692567,
+    "nonzero_motion_intervals": 100,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.001,
+    "dt": 0.01,
+    "noise_sd": 0.0,
+    "method": "pinv",
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "tag": "hold_pinv_near_0.001_0.01_0.0",
+    "inputs": {
+      "path_sha256": "bfff94be3f597f55851440bf9208ea84fca5448a9e23ec755d2e9a4a609ab96e",
+      "noise_sha256": "e1e91f947f89bcace33765081612918c234baf4da201a9367ca8596876d13c85",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 0.00010229326883120834,
+    "final_m": 5.3639359445263104e-05,
+    "max_error_m": 0.0001899720185484079,
+    "peak_rad_s2": 22.212303234221423,
+    "peak_velocity": 0.9836112981752021,
+    "travel_ratio": 0.9996176265931591,
+    "saturated_fraction": 0.0,
+    "executed_rad": 1.1677226283704623,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.001,
+    "dt": 0.01,
+    "noise_sd": 0.0004,
+    "method": "pinv",
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "tag": "hold_pinv_near_0.001_0.01_0.0004",
+    "inputs": {
+      "path_sha256": "bfff94be3f597f55851440bf9208ea84fca5448a9e23ec755d2e9a4a609ab96e",
+      "noise_sha256": "1706bbb851787de3c8473ea2e9dd993b56c90272369e909a9c7b7835cdad7bfb",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 0.0001548145379392606,
+    "final_m": 0.00011474881695462443,
+    "max_error_m": 0.00030632563708043683,
+    "peak_rad_s2": 28.58656397891915,
+    "peak_velocity": 1.0480031723015482,
+    "travel_ratio": 0.9992644069970432,
+    "saturated_fraction": 0.0,
+    "executed_rad": 1.1610686455472843,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.001,
+    "dt": 0.025,
+    "noise_sd": 0.0,
+    "method": "pinv",
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "tag": "hold_pinv_near_0.001_0.025_0.0",
+    "inputs": {
+      "path_sha256": "b53f217c804784a0f565e206ce1d7c78210d84dd6b8ef576558de4584534afcf",
+      "noise_sha256": "94637c6efefbdcc3d3bb74d61732b22250552654c8c11f0fa9c3b3ed11d38373",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 0.00024869644088751613,
+    "final_m": 0.00013241824521282027,
+    "max_error_m": 0.00046369220777209606,
+    "peak_rad_s2": 10.7566438797414,
+    "peak_velocity": 0.9833169420472876,
+    "travel_ratio": 0.999054644438307,
+    "saturated_fraction": 0.0,
+    "executed_rad": 1.157916759680783,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.001,
+    "dt": 0.025,
+    "noise_sd": 0.0004,
+    "method": "pinv",
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "tag": "hold_pinv_near_0.001_0.025_0.0004",
+    "inputs": {
+      "path_sha256": "b53f217c804784a0f565e206ce1d7c78210d84dd6b8ef576558de4584534afcf",
+      "noise_sha256": "34b0a62da9f7bf5b2dabf7d9cf3606e2aa18af0332b8917ded82fa41463abc71",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 0.0002871844499698464,
+    "final_m": 0.00018078840637593405,
+    "max_error_m": 0.0006129444568578439,
+    "peak_rad_s2": 14.165436989834456,
+    "peak_velocity": 1.010316840471005,
+    "travel_ratio": 0.9991888796185302,
+    "saturated_fraction": 0.0,
+    "executed_rad": 1.1640836480375032,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.009,
+    "dt": 0.01,
+    "noise_sd": 0.0,
+    "method": "pinv",
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "tag": "hold_pinv_near_0.009_0.01_0.0",
+    "inputs": {
+      "path_sha256": "a4571ad443ce793c3d85b27ae85451447a5d0428ba125b9cff06e6258243ad1e",
+      "noise_sha256": "e1e91f947f89bcace33765081612918c234baf4da201a9367ca8596876d13c85",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 4.679946949724879e-05,
+    "final_m": 4.717114364778449e-05,
+    "max_error_m": 7.565944894851473e-05,
+    "peak_rad_s2": 22.21232375886358,
+    "peak_velocity": 0.513293417363686,
+    "travel_ratio": 0.9998627397570082,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.7217254049757995,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.009,
+    "dt": 0.01,
+    "noise_sd": 0.0004,
+    "method": "pinv",
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "tag": "hold_pinv_near_0.009_0.01_0.0004",
+    "inputs": {
+      "path_sha256": "a4571ad443ce793c3d85b27ae85451447a5d0428ba125b9cff06e6258243ad1e",
+      "noise_sha256": "1706bbb851787de3c8473ea2e9dd993b56c90272369e909a9c7b7835cdad7bfb",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 0.00010944330441873093,
+    "final_m": 0.00010837581117172707,
+    "max_error_m": 0.00023493077111645232,
+    "peak_rad_s2": 23.949528802390294,
+    "peak_velocity": 0.5325403788352112,
+    "travel_ratio": 0.9995268919148631,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.7188962632307588,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.009,
+    "dt": 0.025,
+    "noise_sd": 0.0,
+    "method": "pinv",
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "tag": "hold_pinv_near_0.009_0.025_0.0",
+    "inputs": {
+      "path_sha256": "67e05d05b08c4306196257032b51f51d21fc469ad158899599eaf854bd99cbce",
+      "noise_sha256": "94637c6efefbdcc3d3bb74d61732b22250552654c8c11f0fa9c3b3ed11d38373",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 0.00011703255027261731,
+    "final_m": 0.00011846908349044559,
+    "max_error_m": 0.0001891151208869762,
+    "peak_rad_s2": 8.954579732771801,
+    "peak_velocity": 0.5104437678719731,
+    "travel_ratio": 0.9996513613956917,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.7194774024284707,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.009,
+    "dt": 0.025,
+    "noise_sd": 0.0004,
+    "method": "pinv",
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "tag": "hold_pinv_near_0.009_0.025_0.0004",
+    "inputs": {
+      "path_sha256": "67e05d05b08c4306196257032b51f51d21fc469ad158899599eaf854bd99cbce",
+      "noise_sha256": "34b0a62da9f7bf5b2dabf7d9cf3606e2aa18af0332b8917ded82fa41463abc71",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 0.00018443700830987004,
+    "final_m": 0.00016723616776465736,
+    "max_error_m": 0.00035779238853390417,
+    "peak_rad_s2": 9.649461750182487,
+    "peak_velocity": 0.5155885441838093,
+    "travel_ratio": 0.9999563480901097,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.7214360439671034,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": true,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.01,
+    "noise_sd": 0.0,
+    "method": "pinv",
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "tag": "hold_pinv_far_0.0_0.01_0.0",
+    "inputs": {
+      "path_sha256": "7195c776aa91a483372c2b748f8a4f464379f85557400e5c4357515d85143cc9",
+      "noise_sha256": "e1e91f947f89bcace33765081612918c234baf4da201a9367ca8596876d13c85",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 2.311551847165891e-05,
+    "final_m": 1.7594592710584444e-05,
+    "max_error_m": 3.2730914191732854e-05,
+    "peak_rad_s2": 17.309289360352142,
+    "peak_velocity": 0.4368345024640785,
+    "travel_ratio": 1.000061619153593,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6810520793919568,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": true,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.01,
+    "noise_sd": 0.0004,
+    "method": "pinv",
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "tag": "hold_pinv_far_0.0_0.01_0.0004",
+    "inputs": {
+      "path_sha256": "7195c776aa91a483372c2b748f8a4f464379f85557400e5c4357515d85143cc9",
+      "noise_sha256": "1706bbb851787de3c8473ea2e9dd993b56c90272369e909a9c7b7835cdad7bfb",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 8.942319873661712e-05,
+    "final_m": 7.546637359227498e-05,
+    "max_error_m": 0.00018552536976207369,
+    "peak_rad_s2": 18.94885233162169,
+    "peak_velocity": 0.4518314378608945,
+    "travel_ratio": 1.000119323852402,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6812851610493028,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": true,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.025,
+    "noise_sd": 0.0,
+    "method": "pinv",
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "tag": "hold_pinv_far_0.0_0.025_0.0",
+    "inputs": {
+      "path_sha256": "48386425b1ea6385c6f010af2c6237f4da24765039e34e34906f89121d827dc8",
+      "noise_sha256": "94637c6efefbdcc3d3bb74d61732b22250552654c8c11f0fa9c3b3ed11d38373",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 5.823486648635235e-05,
+    "final_m": 4.3610219806410734e-05,
+    "max_error_m": 8.257405442206939e-05,
+    "peak_rad_s2": 7.308922516086724,
+    "peak_velocity": 0.43675437718172283,
+    "travel_ratio": 1.0001529609593265,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6810791968690965,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": true,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.025,
+    "noise_sd": 0.0004,
+    "method": "pinv",
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "tag": "hold_pinv_far_0.0_0.025_0.0004",
+    "inputs": {
+      "path_sha256": "48386425b1ea6385c6f010af2c6237f4da24765039e34e34906f89121d827dc8",
+      "noise_sha256": "34b0a62da9f7bf5b2dabf7d9cf3606e2aa18af0332b8917ded82fa41463abc71",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 0.00014394658155612858,
+    "final_m": 9.784923575243486e-05,
+    "max_error_m": 0.00023253464031481143,
+    "peak_rad_s2": 7.964747704594899,
+    "peak_velocity": 0.44939527022473946,
+    "travel_ratio": 1.0004402976997335,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6802402333783129,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": true,
+    "group": "unreachable",
+    "clearance": -0.025,
+    "dt": 0.01,
+    "noise_sd": 0.0,
+    "method": "pinv",
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "tag": "hold_pinv_unreachable_-0.025_0.01_0.0",
+    "inputs": {
+      "path_sha256": "01b59dbb9d39c60f44efa672fd6a5f172b41a74e30788ddc9c3b275db522b7c6",
+      "noise_sha256": "e1e91f947f89bcace33765081612918c234baf4da201a9367ca8596876d13c85",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 0.06841680582612135,
+    "final_m": 0.0013137172558625014,
+    "max_error_m": 0.1736788278484994,
+    "peak_rad_s2": 400.0,
+    "peak_velocity": 2.0000000000000018,
+    "travel_ratio": 1.9332802207787438,
+    "saturated_fraction": 0.235,
+    "executed_rad": 2.482021496011677,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": true,
+    "group": "unreachable",
+    "clearance": -0.025,
+    "dt": 0.01,
+    "noise_sd": 0.0004,
+    "method": "pinv",
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "tag": "hold_pinv_unreachable_-0.025_0.01_0.0004",
+    "inputs": {
+      "path_sha256": "01b59dbb9d39c60f44efa672fd6a5f172b41a74e30788ddc9c3b275db522b7c6",
+      "noise_sha256": "1706bbb851787de3c8473ea2e9dd993b56c90272369e909a9c7b7835cdad7bfb",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 0.06755403678547672,
+    "final_m": 0.001195329709660962,
+    "max_error_m": 0.17317740679669946,
+    "peak_rad_s2": 400.0,
+    "peak_velocity": 2.0000000000000018,
+    "travel_ratio": 1.9051181467994087,
+    "saturated_fraction": 0.23,
+    "executed_rad": 2.570871154646334,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": true,
+    "group": "unreachable",
+    "clearance": -0.025,
+    "dt": 0.025,
+    "noise_sd": 0.0,
+    "method": "pinv",
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "tag": "hold_pinv_unreachable_-0.025_0.025_0.0",
+    "inputs": {
+      "path_sha256": "b913ba9a27f1a0b41fea5b41bb81b97ce18b27c30424eb974906e7c68655a307",
+      "noise_sha256": "94637c6efefbdcc3d3bb74d61732b22250552654c8c11f0fa9c3b3ed11d38373",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 0.03944320784992593,
+    "final_m": 0.000807977337067783,
+    "max_error_m": 0.11493656466968068,
+    "peak_rad_s2": 160.0,
+    "peak_velocity": 2.0,
+    "travel_ratio": 1.7238191639985545,
+    "saturated_fraction": 0.25,
+    "executed_rad": 2.7081808533590506,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": true,
+    "group": "unreachable",
+    "clearance": -0.025,
+    "dt": 0.025,
+    "noise_sd": 0.0004,
+    "method": "pinv",
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "tag": "hold_pinv_unreachable_-0.025_0.025_0.0004",
+    "inputs": {
+      "path_sha256": "b913ba9a27f1a0b41fea5b41bb81b97ce18b27c30424eb974906e7c68655a307",
+      "noise_sha256": "34b0a62da9f7bf5b2dabf7d9cf3606e2aa18af0332b8917ded82fa41463abc71",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 0.04110713838261839,
+    "final_m": 0.0010376910168809039,
+    "max_error_m": 0.11544383286923493,
+    "peak_rad_s2": 160.0,
+    "peak_velocity": 2.0000000000000004,
+    "travel_ratio": 1.7219776307785608,
+    "saturated_fraction": 0.2625,
+    "executed_rad": 2.6570569471763252,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.001,
+    "dt": 0.01,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "tag": "hold_fixed-dls_near_0.001_0.01_0.0",
+    "inputs": {
+      "path_sha256": "bfff94be3f597f55851440bf9208ea84fca5448a9e23ec755d2e9a4a609ab96e",
+      "noise_sha256": "e1e91f947f89bcace33765081612918c234baf4da201a9367ca8596876d13c85",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 0.00019735414171036621,
+    "final_m": 2.466140862640045e-05,
+    "max_error_m": 0.0005379072742508233,
+    "peak_rad_s2": 22.181249302396125,
+    "peak_velocity": 0.9630680600992148,
+    "travel_ratio": 0.9991668063990216,
+    "saturated_fraction": 0.0,
+    "executed_rad": 1.1359371259676054,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 200
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.001,
+    "dt": 0.01,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "tag": "hold_fixed-dls_near_0.001_0.01_0.0004",
+    "inputs": {
+      "path_sha256": "bfff94be3f597f55851440bf9208ea84fca5448a9e23ec755d2e9a4a609ab96e",
+      "noise_sha256": "1706bbb851787de3c8473ea2e9dd993b56c90272369e909a9c7b7835cdad7bfb",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 0.00023165315531241905,
+    "final_m": 8.617987885689765e-05,
+    "max_error_m": 0.0006353615665832483,
+    "peak_rad_s2": 23.899617922077717,
+    "peak_velocity": 1.018560652126335,
+    "travel_ratio": 0.9988161215687311,
+    "saturated_fraction": 0.0,
+    "executed_rad": 1.1301618584345083,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 200
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.001,
+    "dt": 0.025,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "tag": "hold_fixed-dls_near_0.001_0.025_0.0",
+    "inputs": {
+      "path_sha256": "b53f217c804784a0f565e206ce1d7c78210d84dd6b8ef576558de4584534afcf",
+      "noise_sha256": "94637c6efefbdcc3d3bb74d61732b22250552654c8c11f0fa9c3b3ed11d38373",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 0.00029556376924487406,
+    "final_m": 0.00010350877584516569,
+    "max_error_m": 0.0007079548396205702,
+    "peak_rad_s2": 8.941164509478034,
+    "peak_velocity": 0.9649128816323316,
+    "travel_ratio": 0.998684032910928,
+    "saturated_fraction": 0.0,
+    "executed_rad": 1.1293273893033633,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 80
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.001,
+    "dt": 0.025,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "tag": "hold_fixed-dls_near_0.001_0.025_0.0004",
+    "inputs": {
+      "path_sha256": "b53f217c804784a0f565e206ce1d7c78210d84dd6b8ef576558de4584534afcf",
+      "noise_sha256": "34b0a62da9f7bf5b2dabf7d9cf3606e2aa18af0332b8917ded82fa41463abc71",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 0.00031441933000089486,
+    "final_m": 0.00015142203496904284,
+    "max_error_m": 0.0006502709479608142,
+    "peak_rad_s2": 11.11205009041143,
+    "peak_velocity": 1.0082631020583,
+    "travel_ratio": 0.9988081930082414,
+    "saturated_fraction": 0.0,
+    "executed_rad": 1.1338588305946111,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 80
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.009,
+    "dt": 0.01,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "tag": "hold_fixed-dls_near_0.009_0.01_0.0",
+    "inputs": {
+      "path_sha256": "a4571ad443ce793c3d85b27ae85451447a5d0428ba125b9cff06e6258243ad1e",
+      "noise_sha256": "e1e91f947f89bcace33765081612918c234baf4da201a9367ca8596876d13c85",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 8.24608291080707e-05,
+    "final_m": 2.2838516380459067e-05,
+    "max_error_m": 0.00018568265204975162,
+    "peak_rad_s2": 22.18126959408201,
+    "peak_velocity": 0.5087703255263198,
+    "travel_ratio": 0.9996480189758559,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.7173520322960587,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 200
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.009,
+    "dt": 0.01,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "tag": "hold_fixed-dls_near_0.009_0.01_0.0004",
+    "inputs": {
+      "path_sha256": "a4571ad443ce793c3d85b27ae85451447a5d0428ba125b9cff06e6258243ad1e",
+      "noise_sha256": "1706bbb851787de3c8473ea2e9dd993b56c90272369e909a9c7b7835cdad7bfb",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 0.00012892322398391865,
+    "final_m": 8.452562577656581e-05,
+    "max_error_m": 0.0002961123872619219,
+    "peak_rad_s2": 23.89963821376361,
+    "peak_velocity": 0.5274153451372332,
+    "travel_ratio": 0.9993112322867335,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.7145644994032445,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 200
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.009,
+    "dt": 0.025,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "tag": "hold_fixed-dls_near_0.009_0.025_0.0",
+    "inputs": {
+      "path_sha256": "67e05d05b08c4306196257032b51f51d21fc469ad158899599eaf854bd99cbce",
+      "noise_sha256": "94637c6efefbdcc3d3bb74d61732b22250552654c8c11f0fa9c3b3ed11d38373",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 0.00013747784024168723,
+    "final_m": 9.430694338830033e-05,
+    "max_error_m": 0.0002729002387197989,
+    "peak_rad_s2": 8.941291117800093,
+    "peak_velocity": 0.50556800399713,
+    "travel_ratio": 0.9994451713374225,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.7152067021066438,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 80
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.009,
+    "dt": 0.025,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "tag": "hold_fixed-dls_near_0.009_0.025_0.0004",
+    "inputs": {
+      "path_sha256": "67e05d05b08c4306196257032b51f51d21fc469ad158899599eaf854bd99cbce",
+      "noise_sha256": "34b0a62da9f7bf5b2dabf7d9cf3606e2aa18af0332b8917ded82fa41463abc71",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 0.000191946657338,
+    "final_m": 0.0001424722974778583,
+    "max_error_m": 0.00035528634365148147,
+    "peak_rad_s2": 9.628638565672732,
+    "peak_velocity": 0.5136743403684418,
+    "travel_ratio": 0.9997451790616367,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.7169418174134364,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 80
+  },
+  {
+    "holdout": true,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.01,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "tag": "hold_fixed-dls_far_0.0_0.01_0.0",
+    "inputs": {
+      "path_sha256": "7195c776aa91a483372c2b748f8a4f464379f85557400e5c4357515d85143cc9",
+      "noise_sha256": "e1e91f947f89bcace33765081612918c234baf4da201a9367ca8596876d13c85",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 2.92596534298978e-05,
+    "final_m": 1.7964699866337812e-05,
+    "max_error_m": 4.9200159773453965e-05,
+    "peak_rad_s2": 17.2797488018106,
+    "peak_velocity": 0.4367341137240466,
+    "travel_ratio": 0.9998684593349875,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6808424024995935,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 200
+  },
+  {
+    "holdout": true,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.01,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "tag": "hold_fixed-dls_far_0.0_0.01_0.0004",
+    "inputs": {
+      "path_sha256": "7195c776aa91a483372c2b748f8a4f464379f85557400e5c4357515d85143cc9",
+      "noise_sha256": "1706bbb851787de3c8473ea2e9dd993b56c90272369e909a9c7b7835cdad7bfb",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 9.563869504718664e-05,
+    "final_m": 7.666359447153867e-05,
+    "max_error_m": 0.00019912314276494792,
+    "peak_rad_s2": 18.91705913271924,
+    "peak_velocity": 0.45173422250710527,
+    "travel_ratio": 0.9999259267822148,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6810753169602808,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 200
+  },
+  {
+    "holdout": true,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.025,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "tag": "hold_fixed-dls_far_0.0_0.025_0.0",
+    "inputs": {
+      "path_sha256": "48386425b1ea6385c6f010af2c6237f4da24765039e34e34906f89121d827dc8",
+      "noise_sha256": "94637c6efefbdcc3d3bb74d61732b22250552654c8c11f0fa9c3b3ed11d38373",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 6.141813967571078e-05,
+    "final_m": 4.356257147389481e-05,
+    "max_error_m": 9.698744216103527e-05,
+    "peak_rad_s2": 7.296601498792299,
+    "peak_velocity": 0.4366134278235023,
+    "travel_ratio": 0.9999616562147936,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6808714139650683,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 80
+  },
+  {
+    "holdout": true,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.025,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "tag": "hold_fixed-dls_far_0.0_0.025_0.0004",
+    "inputs": {
+      "path_sha256": "48386425b1ea6385c6f010af2c6237f4da24765039e34e34906f89121d827dc8",
+      "noise_sha256": "34b0a62da9f7bf5b2dabf7d9cf3606e2aa18af0332b8917ded82fa41463abc71",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 0.00014513533239029342,
+    "final_m": 9.775826648062432e-05,
+    "max_error_m": 0.000237553880304385,
+    "peak_rad_s2": 7.951525631155576,
+    "peak_velocity": 0.44925877777505896,
+    "travel_ratio": 1.00024877412281,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6800314192174932,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 80
+  },
+  {
+    "holdout": true,
+    "group": "unreachable",
+    "clearance": -0.025,
+    "dt": 0.01,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "tag": "hold_fixed-dls_unreachable_-0.025_0.01_0.0",
+    "inputs": {
+      "path_sha256": "01b59dbb9d39c60f44efa672fd6a5f172b41a74e30788ddc9c3b275db522b7c6",
+      "noise_sha256": "e1e91f947f89bcace33765081612918c234baf4da201a9367ca8596876d13c85",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 0.035770460835332155,
+    "final_m": 0.0005385385089865115,
+    "max_error_m": 0.08967815241020097,
+    "peak_rad_s2": 400.0,
+    "peak_velocity": 2.0000000000000018,
+    "travel_ratio": 1.409563244864845,
+    "saturated_fraction": 0.235,
+    "executed_rad": 2.528131507767855,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 200
+  },
+  {
+    "holdout": true,
+    "group": "unreachable",
+    "clearance": -0.025,
+    "dt": 0.01,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "tag": "hold_fixed-dls_unreachable_-0.025_0.01_0.0004",
+    "inputs": {
+      "path_sha256": "01b59dbb9d39c60f44efa672fd6a5f172b41a74e30788ddc9c3b275db522b7c6",
+      "noise_sha256": "1706bbb851787de3c8473ea2e9dd993b56c90272369e909a9c7b7835cdad7bfb",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 0.03965495446764848,
+    "final_m": 0.0006480910918955145,
+    "max_error_m": 0.10159606099088786,
+    "peak_rad_s2": 400.0,
+    "peak_velocity": 2.0000000000000018,
+    "travel_ratio": 1.4723584576923592,
+    "saturated_fraction": 0.225,
+    "executed_rad": 2.4932038215536405,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 200
+  },
+  {
+    "holdout": true,
+    "group": "unreachable",
+    "clearance": -0.025,
+    "dt": 0.025,
+    "noise_sd": 0.0,
+    "method": "fixed-dls",
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "tag": "hold_fixed-dls_unreachable_-0.025_0.025_0.0",
+    "inputs": {
+      "path_sha256": "b913ba9a27f1a0b41fea5b41bb81b97ce18b27c30424eb974906e7c68655a307",
+      "noise_sha256": "94637c6efefbdcc3d3bb74d61732b22250552654c8c11f0fa9c3b3ed11d38373",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 0.043998006610677445,
+    "final_m": 0.0006659771744153466,
+    "max_error_m": 0.11934823734197202,
+    "peak_rad_s2": 160.0,
+    "peak_velocity": 2.0,
+    "travel_ratio": 1.532915739359885,
+    "saturated_fraction": 0.225,
+    "executed_rad": 2.5685654250246905,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 80
+  },
+  {
+    "holdout": true,
+    "group": "unreachable",
+    "clearance": -0.025,
+    "dt": 0.025,
+    "noise_sd": 0.0004,
+    "method": "fixed-dls",
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "tag": "hold_fixed-dls_unreachable_-0.025_0.025_0.0004",
+    "inputs": {
+      "path_sha256": "b913ba9a27f1a0b41fea5b41bb81b97ce18b27c30424eb974906e7c68655a307",
+      "noise_sha256": "34b0a62da9f7bf5b2dabf7d9cf3606e2aa18af0332b8917ded82fa41463abc71",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 0.04453055811620945,
+    "final_m": 0.0007086767839159276,
+    "max_error_m": 0.12144670685593482,
+    "peak_rad_s2": 160.0,
+    "peak_velocity": 2.0,
+    "travel_ratio": 1.5458854174299068,
+    "saturated_fraction": 0.225,
+    "executed_rad": 2.5605968128519443,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 80
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.001,
+    "dt": 0.01,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "tag": "hold_adaptive-dls_near_0.001_0.01_0.0",
+    "inputs": {
+      "path_sha256": "bfff94be3f597f55851440bf9208ea84fca5448a9e23ec755d2e9a4a609ab96e",
+      "noise_sha256": "e1e91f947f89bcace33765081612918c234baf4da201a9367ca8596876d13c85",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 0.00038820661858407984,
+    "final_m": 4.479378537621205e-05,
+    "max_error_m": 0.0012691161481052616,
+    "peak_rad_s2": 22.212303234221423,
+    "peak_velocity": 0.9980955186858875,
+    "travel_ratio": 0.999164602675633,
+    "saturated_fraction": 0.0,
+    "executed_rad": 1.0813910665382045,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 62
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.001,
+    "dt": 0.01,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "tag": "hold_adaptive-dls_near_0.001_0.01_0.0004",
+    "inputs": {
+      "path_sha256": "bfff94be3f597f55851440bf9208ea84fca5448a9e23ec755d2e9a4a609ab96e",
+      "noise_sha256": "1706bbb851787de3c8473ea2e9dd993b56c90272369e909a9c7b7835cdad7bfb",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 0.00041193296092773186,
+    "final_m": 0.00010632968494761721,
+    "max_error_m": 0.001333781539805462,
+    "peak_rad_s2": 23.949508277748134,
+    "peak_velocity": 1.0117116092242806,
+    "travel_ratio": 0.9988224839481089,
+    "saturated_fraction": 0.0,
+    "executed_rad": 1.0777387459664731,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 63
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.001,
+    "dt": 0.025,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "tag": "hold_adaptive-dls_near_0.001_0.025_0.0",
+    "inputs": {
+      "path_sha256": "b53f217c804784a0f565e206ce1d7c78210d84dd6b8ef576558de4584534afcf",
+      "noise_sha256": "94637c6efefbdcc3d3bb74d61732b22250552654c8c11f0fa9c3b3ed11d38373",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 0.0004291466352350544,
+    "final_m": 0.00012294610740824004,
+    "max_error_m": 0.0013467701825862711,
+    "peak_rad_s2": 8.954451669892405,
+    "peak_velocity": 1.0085688496789458,
+    "travel_ratio": 0.9988891885378788,
+    "saturated_fraction": 0.0,
+    "executed_rad": 1.080417210647905,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 25
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.001,
+    "dt": 0.025,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "tag": "hold_adaptive-dls_near_0.001_0.025_0.0004",
+    "inputs": {
+      "path_sha256": "b53f217c804784a0f565e206ce1d7c78210d84dd6b8ef576558de4584534afcf",
+      "noise_sha256": "34b0a62da9f7bf5b2dabf7d9cf3606e2aa18af0332b8917ded82fa41463abc71",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 0.0004263586374754488,
+    "final_m": 0.0001715680173199378,
+    "max_error_m": 0.0013011299372677912,
+    "peak_rad_s2": 9.649333687303091,
+    "peak_velocity": 0.9783072412694693,
+    "travel_ratio": 0.9989970311891656,
+    "saturated_fraction": 0.0,
+    "executed_rad": 1.0826990685250113,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 25
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.009,
+    "dt": 0.01,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "tag": "hold_adaptive-dls_near_0.009_0.01_0.0",
+    "inputs": {
+      "path_sha256": "a4571ad443ce793c3d85b27ae85451447a5d0428ba125b9cff06e6258243ad1e",
+      "noise_sha256": "e1e91f947f89bcace33765081612918c234baf4da201a9367ca8596876d13c85",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 4.989409245094244e-05,
+    "final_m": 4.7169601943393935e-05,
+    "max_error_m": 8.575143299188071e-05,
+    "peak_rad_s2": 22.21232375886358,
+    "peak_velocity": 0.5133152287818854,
+    "travel_ratio": 0.9998499329387521,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.7209192330511257,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 40
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.009,
+    "dt": 0.01,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "tag": "hold_adaptive-dls_near_0.009_0.01_0.0004",
+    "inputs": {
+      "path_sha256": "a4571ad443ce793c3d85b27ae85451447a5d0428ba125b9cff06e6258243ad1e",
+      "noise_sha256": "1706bbb851787de3c8473ea2e9dd993b56c90272369e909a9c7b7835cdad7bfb",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 0.00011233105497183219,
+    "final_m": 0.00010837807937754787,
+    "max_error_m": 0.00023893765832519597,
+    "peak_rad_s2": 23.949528802390294,
+    "peak_velocity": 0.5325399382592633,
+    "travel_ratio": 0.9995149021174273,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.7181564217921743,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 39
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.009,
+    "dt": 0.025,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "tag": "hold_adaptive-dls_near_0.009_0.025_0.0",
+    "inputs": {
+      "path_sha256": "67e05d05b08c4306196257032b51f51d21fc469ad158899599eaf854bd99cbce",
+      "noise_sha256": "94637c6efefbdcc3d3bb74d61732b22250552654c8c11f0fa9c3b3ed11d38373",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 0.00011894497284487907,
+    "final_m": 0.00011843689543079048,
+    "max_error_m": 0.00018748282299714235,
+    "peak_rad_s2": 8.954579732771801,
+    "peak_velocity": 0.5106325578191173,
+    "travel_ratio": 0.9996426365021487,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.7187993920851545,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 16
+  },
+  {
+    "holdout": true,
+    "group": "near",
+    "clearance": 0.009,
+    "dt": 0.025,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "tag": "hold_adaptive-dls_near_0.009_0.025_0.0004",
+    "inputs": {
+      "path_sha256": "67e05d05b08c4306196257032b51f51d21fc469ad158899599eaf854bd99cbce",
+      "noise_sha256": "34b0a62da9f7bf5b2dabf7d9cf3606e2aa18af0332b8917ded82fa41463abc71",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 0.00018468965404533586,
+    "final_m": 0.00016720087595035508,
+    "max_error_m": 0.0003549638250844351,
+    "peak_rad_s2": 9.649461750182487,
+    "peak_velocity": 0.5157252435064019,
+    "travel_ratio": 0.9999469162591498,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.72069348722866,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 15
+  },
+  {
+    "holdout": true,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.01,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "tag": "hold_adaptive-dls_far_0.0_0.01_0.0",
+    "inputs": {
+      "path_sha256": "7195c776aa91a483372c2b748f8a4f464379f85557400e5c4357515d85143cc9",
+      "noise_sha256": "e1e91f947f89bcace33765081612918c234baf4da201a9367ca8596876d13c85",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 2.311551847165891e-05,
+    "final_m": 1.7594592710584444e-05,
+    "max_error_m": 3.2730914191732854e-05,
+    "peak_rad_s2": 17.309289360352142,
+    "peak_velocity": 0.4368345024640785,
+    "travel_ratio": 1.000061619153593,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6810520793919568,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": true,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.01,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "tag": "hold_adaptive-dls_far_0.0_0.01_0.0004",
+    "inputs": {
+      "path_sha256": "7195c776aa91a483372c2b748f8a4f464379f85557400e5c4357515d85143cc9",
+      "noise_sha256": "1706bbb851787de3c8473ea2e9dd993b56c90272369e909a9c7b7835cdad7bfb",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 8.942319873661712e-05,
+    "final_m": 7.546637359227498e-05,
+    "max_error_m": 0.00018552536976207369,
+    "peak_rad_s2": 18.94885233162169,
+    "peak_velocity": 0.4518314378608945,
+    "travel_ratio": 1.000119323852402,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6812851610493028,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": true,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.025,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "tag": "hold_adaptive-dls_far_0.0_0.025_0.0",
+    "inputs": {
+      "path_sha256": "48386425b1ea6385c6f010af2c6237f4da24765039e34e34906f89121d827dc8",
+      "noise_sha256": "94637c6efefbdcc3d3bb74d61732b22250552654c8c11f0fa9c3b3ed11d38373",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 5.823486648635235e-05,
+    "final_m": 4.3610219806410734e-05,
+    "max_error_m": 8.257405442206939e-05,
+    "peak_rad_s2": 7.308922516086724,
+    "peak_velocity": 0.43675437718172283,
+    "travel_ratio": 1.0001529609593265,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6810791968690965,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": true,
+    "group": "far",
+    "clearance": 0.0,
+    "dt": 0.025,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "tag": "hold_adaptive-dls_far_0.0_0.025_0.0004",
+    "inputs": {
+      "path_sha256": "48386425b1ea6385c6f010af2c6237f4da24765039e34e34906f89121d827dc8",
+      "noise_sha256": "34b0a62da9f7bf5b2dabf7d9cf3606e2aa18af0332b8917ded82fa41463abc71",
+      "q0": [
+        0.0,
+        1.7,
+        -1.7
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 0.00014394658155612858,
+    "final_m": 9.784923575243486e-05,
+    "max_error_m": 0.00023253464031481143,
+    "peak_rad_s2": 7.964747704594899,
+    "peak_velocity": 0.44939527022473946,
+    "travel_ratio": 1.0004402976997335,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6802402333783129,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "holdout": true,
+    "group": "unreachable",
+    "clearance": -0.025,
+    "dt": 0.01,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "tag": "hold_adaptive-dls_unreachable_-0.025_0.01_0.0",
+    "inputs": {
+      "path_sha256": "01b59dbb9d39c60f44efa672fd6a5f172b41a74e30788ddc9c3b275db522b7c6",
+      "noise_sha256": "e1e91f947f89bcace33765081612918c234baf4da201a9367ca8596876d13c85",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 0.010575602369495897,
+    "final_m": 0.00018844956747714276,
+    "max_error_m": 0.025004777332729204,
+    "peak_rad_s2": 22.21223652913717,
+    "peak_velocity": 2.0000000000000004,
+    "travel_ratio": 0.9553866901168143,
+    "saturated_fraction": 0.035,
+    "executed_rad": 1.3801451298538658,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 87
+  },
+  {
+    "holdout": true,
+    "group": "unreachable",
+    "clearance": -0.025,
+    "dt": 0.01,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "tag": "hold_adaptive-dls_unreachable_-0.025_0.01_0.0004",
+    "inputs": {
+      "path_sha256": "01b59dbb9d39c60f44efa672fd6a5f172b41a74e30788ddc9c3b275db522b7c6",
+      "noise_sha256": "1706bbb851787de3c8473ea2e9dd993b56c90272369e909a9c7b7835cdad7bfb",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.01
+    },
+    "actual_cost": {
+      "base_fk": 400,
+      "jacobian": 200,
+      "svd": 200
+    },
+    "rms_m": 0.010576800601371283,
+    "final_m": 0.00024841129224945866,
+    "max_error_m": 0.02500348494032665,
+    "peak_rad_s2": 28.213774563858053,
+    "peak_velocity": 2.0000000000000004,
+    "travel_ratio": 0.9551594730468701,
+    "saturated_fraction": 0.035,
+    "executed_rad": 1.3813313630891388,
+    "nonzero_motion_intervals": 200,
+    "active_adaptive_damping_steps": 87
+  },
+  {
+    "holdout": true,
+    "group": "unreachable",
+    "clearance": -0.025,
+    "dt": 0.025,
+    "noise_sd": 0.0,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "tag": "hold_adaptive-dls_unreachable_-0.025_0.025_0.0",
+    "inputs": {
+      "path_sha256": "b913ba9a27f1a0b41fea5b41bb81b97ce18b27c30424eb974906e7c68655a307",
+      "noise_sha256": "94637c6efefbdcc3d3bb74d61732b22250552654c8c11f0fa9c3b3ed11d38373",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 0.010571578971096035,
+    "final_m": 0.0002394650132211251,
+    "max_error_m": 0.025002720177297058,
+    "peak_rad_s2": 27.990612883149833,
+    "peak_velocity": 2.0,
+    "travel_ratio": 0.9567351785526107,
+    "saturated_fraction": 0.0375,
+    "executed_rad": 1.3855942147554843,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 35
+  },
+  {
+    "holdout": true,
+    "group": "unreachable",
+    "clearance": -0.025,
+    "dt": 0.025,
+    "noise_sd": 0.0004,
+    "method": "adaptive-dls",
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "tag": "hold_adaptive-dls_unreachable_-0.025_0.025_0.0004",
+    "inputs": {
+      "path_sha256": "b913ba9a27f1a0b41fea5b41bb81b97ce18b27c30424eb974906e7c68655a307",
+      "noise_sha256": "34b0a62da9f7bf5b2dabf7d9cf3606e2aa18af0332b8917ded82fa41463abc71",
+      "q0": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "speed": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "lower": [
+        -3.141592653589793,
+        -3.141592653589793,
+        -3.141592653589793
+      ],
+      "upper": [
+        3.141592653589793,
+        3.141592653589793,
+        3.141592653589793
+      ],
+      "dt": 0.025
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "rms_m": 0.010567454038186461,
+    "final_m": 0.000285165621739694,
+    "max_error_m": 0.025005114272018528,
+    "peak_rad_s2": 28.675589209510182,
+    "peak_velocity": 2.0,
+    "travel_ratio": 0.9564326226729324,
+    "saturated_fraction": 0.0375,
+    "executed_rad": 1.3861221439288238,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 35
+  }
+]

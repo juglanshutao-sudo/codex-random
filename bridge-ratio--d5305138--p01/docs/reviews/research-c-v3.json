@@ -163,6 +163,16 @@
       "cwd": "/workspace/scratch/d530513807aa/codex-random",
       "exit_code": 0,
       "log": "independent.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/complete-binding-audit.py"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random",
+      "exit_code": 0,
+      "log": "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/complete-binding-audit.log",
+      "shared_command_for_all_four_projects": true
     }
   ],
   "findings": [
@@ -255,5 +265,16 @@
     "mixed_calibration_MC_mass_bands_inside_94_96": true,
     "boundary_checks": 6,
     "verdict": "pass"
-  }
+  },
+  "remote_source_equivalence": {
+    "remote_equivalent_commit": "eb665a5eafc64770f460865916af62aa43357839",
+    "remote_project_tree": "e3453e8b3338e3399206a225f6a7a84572219383",
+    "source_sha256": "d4a56cabbd0a7844cb208276f6e54ecff9eb995b0eee5cdce219b1d3fcbd9b1c",
+    "canonical_files": 57,
+    "source_equivalent": true,
+    "provenance": "Parent /root remote committed-production integrity check, independently read and matched by C; this is source-equivalence evidence, not C claiming a separate remote fetch or review-file publication.",
+    "root_record": "_lab/batches/20261202-d5305138/research-remote-recovery-binding.json",
+    "root_record_sha256": "7cf8d012b2643cbeee207f3698d3320c25c99b01a7babc59510a08d5ebb810d3"
+  },
+  "final_binding_audit": "research-c-v3-evidence/end-of-review-source-check.json"
 }

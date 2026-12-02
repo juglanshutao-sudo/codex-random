@@ -1,0 +1,76 @@
+{
+  "source": "outputs/v3/checkpoints/pair-0288.npz",
+  "source_sha256": "ee70da98c8300247f5f37afe9904d3b658463645462e4051aebf7aae24f51462",
+  "start_frame": 288,
+  "end_frame": 312,
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "tidal",
+    "resume-pair",
+    "--checkpoint",
+    "outputs/v3/checkpoints/pair-0288.npz",
+    "--frames",
+    "24",
+    "--output",
+    "outputs/scratch/v3-public-pair-0312.npz"
+  ],
+  "returncode": 0,
+  "physical_identity_before": "755b8fc9d71d4fad61481f1cf6b69c6e887111e868084ef814596af006070fb9",
+  "physical_identity_after": "630de7407bdb2f15b70e1a8f40c13d8aeb47ef3d8189b34182b3ba54e325b362",
+  "array_bytes_equal": {
+    "0/u": true,
+    "0/v": true,
+    "0/p": true,
+    "0/dye": true,
+    "1/u": true,
+    "1/v": true,
+    "1/p": true,
+    "1/dye": true
+  },
+  "deterministic_ledger_equal": {
+    "bounded-maccormack": {
+      "expected": true,
+      "deposited": true,
+      "decay_sink": true,
+      "saturation_sink": true,
+      "geometry_sink": true,
+      "advection_defect_sum": true,
+      "max_abs_residual": true,
+      "scalar_subcycles": true
+    },
+    "fct-mc-ssp2": {
+      "expected": true,
+      "deposited": true,
+      "decay_sink": true,
+      "saturation_sink": true,
+      "geometry_sink": true,
+      "advection_defect_sum": true,
+      "max_abs_residual": true,
+      "scalar_subcycles": true
+    }
+  },
+  "flow_chain_equal": true,
+  "complete_envelopes_can_differ_only_in_measured_transport_time": true,
+  "output_sha256": "1a095e5e7ffc21d2c27f49e6594a0f40bee51d4872c5c7f0871a7d4ddff152e2",
+  "output_path_policy": "Generated CLI outputs are in ignored scratch; original full primary checkpoints remain deliverables.",
+  "corrupt_pair": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "tidal",
+      "resume-pair",
+      "--checkpoint",
+      "outputs/scratch/v3-corrupt-pair.npz",
+      "--frames",
+      "0",
+      "--output",
+      "outputs/scratch/v3-reject-target.npz"
+    ],
+    "returncode": 2,
+    "stderr": "tidal: ValueError: Pair checkpoint complete-envelope checksum mismatch.\n",
+    "target_bytes_unchanged": true,
+    "input_sha256": "6be62c422989b4b5ee4673b74e2d4da7ed0a5bfb7073f0116c0491f79e0ad923"
+  },
+  "wall_seconds": 90.02189962200009
+}

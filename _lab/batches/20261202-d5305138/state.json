@@ -7,18 +7,57 @@
       "slot": "P01",
       "path": "bridge-ratio--d5305138--p01",
       "owner": "/root/p01",
-      "stage": "V3-A-pass-C-and-B-delta-pending",
+      "stage": "V3-A-C-pass-B-final-delta-pending",
       "review_assignments": [
+        {
+          "reviewer": "/root/research_a",
+          "role": "A",
+          "verdict": "pass",
+          "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+          "reviewed_source_sha256": "d4a56cabbd0a7844cb208276f6e54ecff9eb995b0eee5cdce219b1d3fcbd9b1c",
+          "report": "docs/reviews/research-a-v3.json",
+          "phase": "V3",
+          "findings": []
+        },
         {
           "reviewer": "/root/research_b",
           "role": "B",
-          "v1_verdict": "pass",
+          "verdict": "pass",
           "reviewed_commit": "ddd10428c8d7a42657bc450044866d9b9a3cea34",
-          "report": "docs/reviews/research-b-v1.json"
+          "reviewed_source_sha256": "7cc9c72657a1115da1483b4f6ba3ee61640e141c659a69c05f48ddc62120c8ef",
+          "report": "docs/reviews/research-b-v1.json",
+          "phase": "V1",
+          "findings": []
+        },
+        {
+          "reviewer": "/root/research_c",
+          "role": "C",
+          "verdict": "pass",
+          "reviewed_commit": "c6c979e93db1efc8bfb81243f4e0ec0553d956bc",
+          "reviewed_source_sha256": "d4a56cabbd0a7844cb208276f6e54ecff9eb995b0eee5cdce219b1d3fcbd9b1c",
+          "report": "docs/reviews/research-c-v3.json",
+          "phase": "V3",
+          "findings": [
+            {
+              "id": "C-P01-001",
+              "severity": "informational",
+              "status": "verified_limit_retained"
+            },
+            {
+              "id": "C-P01-002",
+              "severity": "informational",
+              "status": "verified_boundary"
+            },
+            {
+              "id": "C-P01-003",
+              "severity": "informational",
+              "status": "verified_control"
+            }
+          ]
         }
       ],
       "remote_delivery": null,
-      "checkpoint": {
+      "initial_v1_checkpoint": {
         "commit": "d93e2565cd5b1b334e6e398466f1ddda1c24565e",
         "verified_equal_tree": "a25f4704284e4a4ed771d4f580224b2714c520e1"
       }
@@ -27,18 +66,57 @@
       "slot": "P02",
       "path": "sqrt-observer--d5305138--p02",
       "owner": "/root/p02",
-      "stage": "V3-A-pass-C-and-B-delta-pending",
+      "stage": "V3-A-C-pass-B-final-delta-pending",
       "review_assignments": [
+        {
+          "reviewer": "/root/research_a",
+          "role": "A",
+          "verdict": "pass",
+          "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+          "reviewed_source_sha256": "2b623e5872147170b6adf0e21e979bf9737cc77c311172504f67811f41ec0556",
+          "report": "docs/reviews/research-a-v3.json",
+          "phase": "V3",
+          "findings": []
+        },
         {
           "reviewer": "/root/research_b",
           "role": "B",
-          "v1_verdict": "pass",
+          "verdict": "pass",
           "reviewed_commit": "ddd10428c8d7a42657bc450044866d9b9a3cea34",
-          "report": "docs/reviews/research-b-v1.json"
+          "reviewed_source_sha256": "134d19a21f070337aa7ee5a74d887e4f76bc8cb1b5b7034fed6af028b58726a4",
+          "report": "docs/reviews/research-b-v1.json",
+          "phase": "V1",
+          "findings": []
+        },
+        {
+          "reviewer": "/root/research_c",
+          "role": "C",
+          "verdict": "pass",
+          "reviewed_commit": "c6c979e93db1efc8bfb81243f4e0ec0553d956bc",
+          "reviewed_source_sha256": "2b623e5872147170b6adf0e21e979bf9737cc77c311172504f67811f41ec0556",
+          "report": "docs/reviews/research-c-v3.json",
+          "phase": "V3",
+          "findings": [
+            {
+              "id": "C-P02-001",
+              "severity": "informational",
+              "status": "verified_boundary_retained"
+            },
+            {
+              "id": "C-P02-002",
+              "severity": "informational",
+              "status": "counterexample_reproduced"
+            },
+            {
+              "id": "C-P02-003",
+              "severity": "informational",
+              "status": "hypothesis_rejection_reproduced"
+            }
+          ]
         }
       ],
       "remote_delivery": null,
-      "checkpoint": {
+      "initial_v1_checkpoint": {
         "commit": "d93e2565cd5b1b334e6e398466f1ddda1c24565e",
         "verified_equal_tree": "a25f4704284e4a4ed771d4f580224b2714c520e1"
       }
@@ -47,18 +125,62 @@
       "slot": "P03",
       "path": "constraint-rig--d5305138--p03",
       "owner": "/root/p03",
-      "stage": "V3-ready-A-C-B-recheck-pending",
+      "stage": "V3-A-C-pass-B-final-delta-pending",
       "review_assignments": [
+        {
+          "reviewer": "/root/research_a",
+          "role": "A",
+          "verdict": "pass",
+          "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+          "reviewed_source_sha256": "a696207fdb06d56eb1e59d6ea351022b0bb755c42cd7a8cc1beba3d87faac189",
+          "report": "docs/reviews/research-a-v3.json",
+          "phase": "V3",
+          "findings": []
+        },
         {
           "reviewer": "/root/research_b",
           "role": "B",
-          "v1_verdict": "pass",
+          "verdict": "pass",
           "reviewed_commit": "ddd10428c8d7a42657bc450044866d9b9a3cea34",
-          "report": "docs/reviews/research-b-v1.json"
+          "reviewed_source_sha256": "f58648bf6bedc1b047b5082333591feb962d1c061d8abb67498cf6169063b641",
+          "report": "docs/reviews/research-b-v1.json",
+          "phase": "V1",
+          "findings": []
+        },
+        {
+          "reviewer": "/root/research_c",
+          "role": "C",
+          "verdict": "pass",
+          "reviewed_commit": "c6c979e93db1efc8bfb81243f4e0ec0553d956bc",
+          "reviewed_source_sha256": "a696207fdb06d56eb1e59d6ea351022b0bb755c42cd7a8cc1beba3d87faac189",
+          "report": "docs/reviews/research-c-v3.json",
+          "phase": "V3",
+          "findings": [
+            {
+              "id": "C-P03-001",
+              "severity": "informational",
+              "status": "counterexample_reproduced"
+            },
+            {
+              "id": "C-P03-002",
+              "severity": "informational",
+              "status": "verified_signed_clock_and_failure_work"
+            },
+            {
+              "id": "C-P03-003",
+              "severity": "informational",
+              "status": "method_limit_reproduced"
+            },
+            {
+              "id": "C-P03-004",
+              "severity": "informational",
+              "status": "legacy_rejection_retained"
+            }
+          ]
         }
       ],
       "remote_delivery": null,
-      "checkpoint": {
+      "initial_v1_checkpoint": {
         "commit": "d93e2565cd5b1b334e6e398466f1ddda1c24565e",
         "verified_equal_tree": "a25f4704284e4a4ed771d4f580224b2714c520e1"
       }
@@ -67,18 +189,62 @@
       "slot": "P04",
       "path": "singularity-route--d5305138--p04",
       "owner": "/root/p04",
-      "stage": "V3-ready-A-C-B-recheck-pending",
+      "stage": "V3-A-pass-C-active-B-final-delta-pending",
       "review_assignments": [
+        {
+          "reviewer": "/root/research_a",
+          "role": "A",
+          "verdict": "pass",
+          "reviewed_commit": "c5ec878d9c78523ec82cee6d94c7d53152d02ead",
+          "reviewed_source_sha256": "17168cc1437a213cfd7376a6577e4b180c84d92329bf0f5a89abcec750c48112",
+          "report": "docs/reviews/research-a-v3.json",
+          "phase": "V3",
+          "findings": []
+        },
         {
           "reviewer": "/root/research_b",
           "role": "B",
-          "v1_verdict": "pass",
+          "verdict": "pass",
           "reviewed_commit": "ddd10428c8d7a42657bc450044866d9b9a3cea34",
-          "report": "docs/reviews/research-b-v1.json"
+          "reviewed_source_sha256": "219617cd0c639bc5af1cf1f5cb3d211707625eb48c7ecc20e469360b38197e6c",
+          "report": "docs/reviews/research-b-v1.json",
+          "phase": "V1",
+          "findings": []
+        },
+        {
+          "reviewer": "/root/research_c",
+          "role": "C",
+          "verdict": "pass",
+          "reviewed_commit": "c6c979e93db1efc8bfb81243f4e0ec0553d956bc",
+          "reviewed_source_sha256": "17168cc1437a213cfd7376a6577e4b180c84d92329bf0f5a89abcec750c48112",
+          "report": "docs/reviews/research-c-v3.json",
+          "phase": "V3",
+          "findings": [
+            {
+              "id": "C-P04-001",
+              "severity": "informational",
+              "status": "counterexample_reproduced"
+            },
+            {
+              "id": "C-P04-002",
+              "severity": "informational",
+              "status": "nonmonotonicity_and_cost_verified"
+            },
+            {
+              "id": "C-P04-003",
+              "severity": "informational",
+              "status": "heldout_rejection_and_vacuous_damping_case_verified"
+            },
+            {
+              "id": "C-P04-004",
+              "severity": "informational",
+              "status": "fair_common_poll_verified"
+            }
+          ]
         }
       ],
       "remote_delivery": null,
-      "checkpoint": {
+      "initial_v1_checkpoint": {
         "commit": "d93e2565cd5b1b334e6e398466f1ddda1c24565e",
         "verified_equal_tree": "a25f4704284e4a4ed771d4f580224b2714c520e1"
       }
@@ -87,18 +253,21 @@
       "slot": "P05",
       "path": "asset-turn--d5305138--p05",
       "owner": "/root/p05",
-      "stage": "V1-independent-review-pass-awaiting-V3",
+      "stage": "V1-independent-pass-V3-queued",
       "review_assignments": [
         {
           "reviewer": "/root/review_ops",
           "role": "ordinary",
           "verdict": "pass",
+          "reviewed_commit": "232a981f5040e809bd32fcb35ebc4169e627021e",
+          "reviewed_source_sha256": "7773b45d5e9d48c612d325ddca31a8770c91a770645ff68e606f5a4a686410ce",
           "report": "docs/reviews/ops-v1.json",
-          "reviewed_source_sha256": "7773b45d5e9d48c612d325ddca31a8770c91a770645ff68e606f5a4a686410ce"
+          "phase": "V1",
+          "findings": []
         }
       ],
       "remote_delivery": null,
-      "checkpoint": {
+      "initial_v1_checkpoint": {
         "commit": "d93e2565cd5b1b334e6e398466f1ddda1c24565e",
         "verified_equal_tree": "a25f4704284e4a4ed771d4f580224b2714c520e1"
       }
@@ -107,18 +276,21 @@
       "slot": "P06",
       "path": "roster-repair--d5305138--p06",
       "owner": "/root/p06",
-      "stage": "V1-independent-review-pass-awaiting-V3",
+      "stage": "V1-independent-pass-V3-queued",
       "review_assignments": [
         {
           "reviewer": "/root/review_ops",
           "role": "ordinary",
           "verdict": "pass",
+          "reviewed_commit": "232a981f5040e809bd32fcb35ebc4169e627021e",
+          "reviewed_source_sha256": "53522be66f26f74da585181105319f28c65bb0630b30ec0a904b411882d53c61",
           "report": "docs/reviews/ops-v1.json",
-          "reviewed_source_sha256": "53522be66f26f74da585181105319f28c65bb0630b30ec0a904b411882d53c61"
+          "phase": "V1",
+          "findings": []
         }
       ],
       "remote_delivery": null,
-      "checkpoint": {
+      "initial_v1_checkpoint": {
         "commit": "d93e2565cd5b1b334e6e398466f1ddda1c24565e",
         "verified_equal_tree": "a25f4704284e4a4ed771d4f580224b2714c520e1"
       }
@@ -127,7 +299,7 @@
       "slot": "P07",
       "path": "plate-layout--d5305138--p07",
       "owner": "/root/p07",
-      "stage": "source-preserved-binary-rehydration-and-V3-pending",
+      "stage": "V2-minor-fixes-complete-V3-constraint-initializer-active",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -135,7 +307,7 @@
       "slot": "P08",
       "path": "wrench-fixture--d5305138--p08",
       "owner": "/root/p08",
-      "stage": "source-preserved-binary-rehydration-and-V3-pending",
+      "stage": "V1-complete-byte-restoration-V3-queued",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -143,8 +315,20 @@
       "slot": "P09",
       "path": "window-courier--d5305138--p09",
       "owner": "/root/p09",
-      "stage": "source-preserved-binary-rehydration-and-V3-pending",
-      "review_assignments": [],
+      "stage": "V1-complete-byte-restoration-historical-review-only-V3-queued",
+      "review_assignments": [
+        {
+          "reviewer": "/root/review_systems",
+          "role": "ordinary",
+          "verdict": "unable_to_verify",
+          "historical_verdict": "pass",
+          "reviewed_commit": "232a981f5040e809bd32fcb35ebc4169e627021e",
+          "reviewed_source_sha256": "43482603f8c00feb61078d661a02f343809bf3848edbbc04765e66fd3147771e",
+          "report": "docs/reviews/systems-v1.json",
+          "phase": "V1",
+          "findings": []
+        }
+      ],
       "remote_delivery": null
     },
     {
@@ -156,15 +340,22 @@
         {
           "reviewer": "/root/review_systems",
           "role": "ordinary",
-          "v1_verdict": "pass",
-          "report": "docs/reviews/systems-v1.json"
+          "verdict": "pass",
+          "reviewed_commit": "1477b35cd0c3319b8ad5aa85ffd20f9439a65a70",
+          "reviewed_source_sha256": "e42a5e03c829975f1bffc8da5e242e87da419375c7f8d7d0acd4cc110b27e416",
+          "report": "docs/reviews/systems-v1.json",
+          "phase": "V1",
+          "findings": []
         },
         {
           "reviewer": "/root/review_systems",
           "role": "ordinary",
           "verdict": "pass",
+          "reviewed_commit": "232a981f5040e809bd32fcb35ebc4169e627021e",
+          "reviewed_source_sha256": "8a207bf19f62859907a38a7948f522075de287a1ed9b63a75416dcb200b22b3b",
           "report": "docs/reviews/systems-v3.json",
-          "reviewed_source_sha256": "8a207bf19f62859907a38a7948f522075de287a1ed9b63a75416dcb200b22b3b"
+          "phase": "V3",
+          "findings": []
         }
       ],
       "remote_delivery": null
@@ -173,13 +364,39 @@
       "slot": "P11",
       "path": "boundary-vault--d5305138--p11",
       "owner": "/root/p11",
-      "stage": "final-independent-review-pass-awaiting-integration",
+      "stage": "final-independent-review-pass-Important-closed-awaiting-integration",
       "review_assignments": [
         {
           "reviewer": "/root/review_systems",
           "role": "ordinary",
-          "finding": "P11-SYS-001",
-          "status": "open"
+          "verdict": "changes_required",
+          "reviewed_commit": "1477b35cd0c3319b8ad5aa85ffd20f9439a65a70",
+          "reviewed_source_sha256": "ea9ef2b7065c3b70c2c6ab4d3283812baddda38dcbcc052d6f9426019c4c32ab",
+          "report": "docs/reviews/systems-v1.json",
+          "phase": "V1",
+          "findings": [
+            {
+              "id": "P11-SYS-001",
+              "severity": "Important",
+              "status": "open"
+            }
+          ]
+        },
+        {
+          "reviewer": "/root/review_systems",
+          "role": "ordinary",
+          "verdict": "pass",
+          "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+          "reviewed_source_sha256": "05d4fa15246998846917de8431d31f6d2223954e10b789334015f3a7dd6f34b1",
+          "report": "docs/reviews/systems-v3.json",
+          "phase": "V3",
+          "findings": [
+            {
+              "id": "P11-SYS-001",
+              "severity": "Important",
+              "status": "closed"
+            }
+          ]
         }
       ],
       "remote_delivery": null
@@ -188,13 +405,39 @@
       "slot": "P12",
       "path": "history-witness--d5305138--p12",
       "owner": "/root/p12",
-      "stage": "final-independent-review-pass-awaiting-integration",
+      "stage": "final-independent-review-pass-Important-closed-awaiting-integration",
       "review_assignments": [
         {
           "reviewer": "/root/review_systems",
           "role": "ordinary",
-          "finding": "P12-SYS-001",
-          "status": "open"
+          "verdict": "changes_required",
+          "reviewed_commit": "1477b35cd0c3319b8ad5aa85ffd20f9439a65a70",
+          "reviewed_source_sha256": "126d7101ba16a2490727bf766252810ccc5b11ee2b1ee76607200d1eb2831d5a",
+          "report": "docs/reviews/systems-v1.json",
+          "phase": "V1",
+          "findings": [
+            {
+              "id": "P12-SYS-001",
+              "severity": "Important",
+              "status": "open"
+            }
+          ]
+        },
+        {
+          "reviewer": "/root/review_systems",
+          "role": "ordinary",
+          "verdict": "pass",
+          "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+          "reviewed_source_sha256": "fe03a035b7409c354c44ad326a4e97bd72e8fd1e772630c6d3202c56650487b3",
+          "report": "docs/reviews/systems-v3.json",
+          "phase": "V3",
+          "findings": [
+            {
+              "id": "P12-SYS-001",
+              "severity": "Important",
+              "status": "closed"
+            }
+          ]
         }
       ],
       "remote_delivery": null
@@ -203,32 +446,102 @@
       "slot": "P13",
       "path": "shutterwatch--d5305138--p13",
       "owner": "/root/p13",
-      "stage": "source-preserved-binary-rehydration-and-V3-pending",
-      "review_assignments": [],
+      "stage": "V1-complete-byte-restoration-historical-review-only-V3-queued",
+      "review_assignments": [
+        {
+          "reviewer": "/root/review_creative",
+          "role": "independent creative, interaction and manufacturing reviewer",
+          "verdict": "unable_to_verify",
+          "historical_verdict": "pass",
+          "reviewed_commit": "232a981f5040e809bd32fcb35ebc4169e627021e",
+          "reviewed_source_sha256": "7207d5b609350f03ee14599db36a1790c944651c2a919dce8a4912be2dea727b",
+          "report": "docs/reviews/creative-v1.json",
+          "phase": "V1",
+          "findings": [
+            {
+              "id": "P13-CR-OBS-001",
+              "severity": "Minor",
+              "status": "open_nonblocking"
+            }
+          ]
+        }
+      ],
       "remote_delivery": null
     },
     {
       "slot": "P14",
       "path": "pinjoint-score--d5305138--p14",
       "owner": "/root/p14",
-      "stage": "V2-V3-active-after-independent-Important-findings",
-      "review_assignments": [],
+      "stage": "V3-owner-complete-final-review-pending-two-Important-closure-pending",
+      "review_assignments": [
+        {
+          "reviewer": "/root/review_creative",
+          "role": "independent creative, interaction and manufacturing reviewer",
+          "verdict": "changes_required",
+          "historical_verdict": "changes_required",
+          "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+          "reviewed_source_sha256": "9c41d9b021247018779ccc04178378786c18b279497083bc512915e42126e0e2",
+          "report": "docs/reviews/creative-v1.json",
+          "phase": "V1",
+          "findings": [
+            {
+              "id": "P14-CR-001",
+              "severity": "Important",
+              "status": "open"
+            },
+            {
+              "id": "P14-CR-002",
+              "severity": "Important",
+              "status": "open"
+            }
+          ]
+        }
+      ],
       "remote_delivery": null
     },
     {
       "slot": "P15",
       "path": "interlock-forge--d5305138--p15",
       "owner": "/root/p15",
-      "stage": "source-preserved-binary-rehydration-and-V3-pending",
-      "review_assignments": [],
+      "stage": "V1-restored-with-three-declared-new-Blender-renders-V3-queued",
+      "review_assignments": [
+        {
+          "reviewer": "/root/review_creative",
+          "role": "independent creative, interaction and manufacturing reviewer",
+          "verdict": "unable_to_verify",
+          "historical_verdict": "pass",
+          "reviewed_commit": "232a981f5040e809bd32fcb35ebc4169e627021e",
+          "reviewed_source_sha256": "cf21c6fdc724ee7d0a2fd99d2316fe0269fee8aa11ced84f00ccd50c99e81424",
+          "report": "docs/reviews/creative-v1.json",
+          "phase": "V1",
+          "findings": []
+        }
+      ],
       "remote_delivery": null
     },
     {
       "slot": "P16",
       "path": "vorticity-triptych--d5305138--p16",
       "owner": "/root/p16",
-      "stage": "V2-V3-active-after-independent-Important-findings",
-      "review_assignments": [],
+      "stage": "V3-full-comparison-render-running-root-monitors-native-session",
+      "review_assignments": [
+        {
+          "reviewer": "/root/review_creative",
+          "role": "independent creative, numerical boundary and checkpoint reviewer",
+          "verdict": "changes_required",
+          "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+          "reviewed_source_sha256": "10ed816e0df69e580c8716c921d1048f54717b564823dc45d30ca5cc01027453",
+          "report": "docs/reviews/creative-v1.json",
+          "phase": "V1",
+          "findings": [
+            {
+              "id": "P16-CR-001",
+              "severity": "Important",
+              "status": "open"
+            }
+          ]
+        }
+      ],
       "remote_delivery": null
     }
   ],
@@ -250,11 +563,28 @@
   },
   "orchestration_resets_after_recovery": 2,
   "final_reviews_passed": 3,
-  "latest_coordination_progress_commit": "e54f7003da7fb0ceb36f2df8a2deb1732e7dc0d2",
+  "latest_coordination_progress_commit": "6a32b8e1cda4abe9936db67b162bf3e3ae4d7b77",
   "second_filesystem_recovery": {
     "observed_utc": "2026-12-02T10:37:27Z",
     "remote_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
     "source_directories_preserved": 16,
-    "inherited_missing_artifacts_tracked_separately": true
+    "inherited_missing_artifacts_tracked_separately": true,
+    "production_restoration": "P04/P07/P08/P09/P13 restored byte-identically. P15 28 exact artifacts and 3 actual new Blender renders with differing hashes explicitly recorded. Missing historical raw review evidence is not represented as recovered."
+  },
+  "snapshot_utc": "2026-12-02T11:31:29.972147+00:00",
+  "snapshot_user_timezone": "2026-12-02T19:31:29.972147+08:00",
+  "v3_owner_complete_projects": 8,
+  "latest_work_branch_checkpoint": "9213b50c50fd1082d108d48bfaefd41585512262",
+  "checkpoint_scope": "development projection of 255ac510; 83 artifact paths still pending in that delta; not final delivery",
+  "concurrency_limit_including_root": 4,
+  "child_agent_limit": 3,
+  "root_native_render": {
+    "project": "P16",
+    "session_id": 66439,
+    "run_id": "20261202T113010Z-3",
+    "last_observed_complete_frames": 576,
+    "target_frames": 1728,
+    "status": "running",
+    "log": "vorticity-triptych--d5305138--p16/evidence/v3/root-driver-01.log"
   }
 }

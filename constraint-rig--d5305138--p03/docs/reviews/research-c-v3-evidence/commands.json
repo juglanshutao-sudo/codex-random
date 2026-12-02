@@ -1,0 +1,123 @@
+[
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "seconds": 0.8791053295135498,
+    "log": "tests.log"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "constraint_rig",
+      "study",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03/docs/reviews/research-c-v3-evidence/study"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "seconds": 3.967745542526245,
+    "log": "study.log"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "constraint_rig",
+      "composition-study",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03/docs/reviews/research-c-v3-evidence/composition"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "seconds": 12.836860418319702,
+    "log": "composition.log"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "constraint_rig",
+      "simulate",
+      "examples/rig.json",
+      "--method",
+      "triple",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03/docs/reviews/research-c-v3-evidence/driven"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "seconds": 1.1185176372528076,
+    "log": "driven.log"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "constraint_rig",
+      "replay",
+      "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03/docs/reviews/research-c-v3-evidence/driven",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03/docs/reviews/research-c-v3-evidence/replay.gif"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "seconds": 14.7312171459198,
+    "log": "replay.log"
+  },
+  {
+    "argv": [
+      "python3",
+      "constraint-rig--d5305138--p03/docs/reviews/research-c-v3-evidence/independent.py"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "log": "independent.log"
+  },
+  {
+    "argv": [
+      "python3",
+      "constraint-rig--d5305138--p03/docs/reviews/research-c-v3-evidence/legacy-aggregate.py"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random",
+    "exit_code": 0,
+    "log": "legacy-aggregate.log"
+  },
+  {
+    "argv": [
+      "python3",
+      "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/complete-binding-audit.py"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random",
+    "exit_code": 0,
+    "log": "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/complete-binding-audit.log",
+    "shared_command_for_all_four_projects": true
+  }
+]

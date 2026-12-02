@@ -1,0 +1,35 @@
+test_bookkeeping_changes_do_not_invalidate_source (test_manifest.StableManifestTests.test_bookkeeping_changes_do_not_invalidate_source) ... FAIL
+test_changed_source_is_rejected (test_manifest.StableManifestTests.test_changed_source_is_rejected) ... FAIL
+test_protocol_and_input_are_bound (test_manifest.StableManifestTests.test_protocol_and_input_are_bound) ... FAIL
+
+======================================================================
+FAIL: test_bookkeeping_changes_do_not_invalidate_source (test_manifest.StableManifestTests.test_bookkeeping_changes_do_not_invalidate_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/tests/test_manifest.py", line 17, in test_bookkeeping_changes_do_not_invalidate_source
+    p=subprocess.run(cmd,capture_output=True,text=True); self.assertEqual(p.returncode,0,p.stderr)
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: source_manifest.py [-h] [--check]
+source_manifest.py: error: unrecognized arguments: --root /tmp/tmpqj5l87bt --out /tmp/tmpqj5l87bt/manifest.json
+
+
+======================================================================
+FAIL: test_changed_source_is_rejected (test_manifest.StableManifestTests.test_changed_source_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/tests/test_manifest.py", line 30, in test_changed_source_is_rejected
+    self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,0)
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_protocol_and_input_are_bound (test_manifest.StableManifestTests.test_protocol_and_input_are_bound)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/tests/test_manifest.py", line 40, in test_protocol_and_input_are_bound
+    self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,0)
+AssertionError: 2 != 0
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.196s
+
+FAILED (failures=3)

@@ -1,0 +1,189 @@
+{
+  "schema_version": 2,
+  "scope": "Explicit production source, tests, scripts, input fixtures and named technical docs; no review/status/evidence/output records",
+  "policy": {
+    "code_globs": [
+      "plate_layout/*.py",
+      "tests/*.py",
+      "scripts/*.py"
+    ],
+    "input_globs": [
+      "examples/*.json",
+      "examples/*.csv",
+      "examples/v3/*.json",
+      "examples/v3/*.csv"
+    ],
+    "technical_docs": [
+      "docs/design.md",
+      "docs/references.md",
+      "docs/v3-design.md",
+      "docs/v3-validation-protocol.md",
+      "docs/v3-feasibility-probe.md",
+      "docs/format.md"
+    ],
+    "root_files": [
+      "README.md",
+      "LICENSE",
+      "pyproject.toml",
+      "requirements.txt",
+      ".gitignore"
+    ],
+    "excluded_records": [
+      "docs/reviews/**",
+      "docs/owner-report*.md",
+      "docs/iterations.md",
+      "docs/visual-review*.md",
+      "project.json",
+      "evidence/**",
+      "examples/**/output-*/**",
+      "tmp/**"
+    ]
+  },
+  "source_tree_sha256": "6d706937346845809ca6719513e001c41e175c34a733903de5d4cc6e994b7f62",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "c997c5aabc3d92f0660a51d339b298b62f3b69fb6b300309d6c6519d04d738f2"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "a002ebfa23acdf78611c26834cfb2512403515f435f9196b9ef585aaf2832568"
+    },
+    {
+      "path": "README.md",
+      "sha256": "5c92d8ef296c5505c56ca6e253a2d6f59953eba5f92b969db643139e9d536b9d"
+    },
+    {
+      "path": "docs/design.md",
+      "sha256": "a6ca63842e2ed70afb84f1a3ffda768e31538a217ef37704153900978eb44c55"
+    },
+    {
+      "path": "docs/references.md",
+      "sha256": "88a4f0b7a404b52f23513064a6b1639379caa68b0a35016490589ffcd4e90aaf"
+    },
+    {
+      "path": "docs/v3-design.md",
+      "sha256": "59ea4c56927e6aabb71eed41f82403fb1d7fdff503d64538273c4eac7ea149d8"
+    },
+    {
+      "path": "docs/v3-feasibility-probe.md",
+      "sha256": "98acf1dea7cc8da2d004ea62f3df4b7ea9d15ac7199d32f06a6f06e91400144d"
+    },
+    {
+      "path": "docs/v3-validation-protocol.md",
+      "sha256": "a8240413bd93e2bab7e71252fb19e35787f83664a3f2d0cd965a8e4b82091732"
+    },
+    {
+      "path": "examples/custom-24.json",
+      "sha256": "40ff2ffc0c7e96d80d427693bc361f0e6191e12df26f7ad4f64abbea77543576"
+    },
+    {
+      "path": "examples/empty-6.json",
+      "sha256": "37288c664eecffdf0b1ed702a9bf7bab6ecaad91daded20bc2e12471419f168a"
+    },
+    {
+      "path": "examples/infeasible-adjacency.json",
+      "sha256": "30c97ef60d063eff829155a31c5881bdeaed776d2ac315d693458a75aacc361e"
+    },
+    {
+      "path": "examples/kinase-96.json",
+      "sha256": "1b5f93897d89f7fec08a7657082a249f1fef5631dc6a5255eca8df4f22ec5669"
+    },
+    {
+      "path": "examples/kinase-samples.csv",
+      "sha256": "0bf63df3137ee603bf5357823fc3279817b9fd9ad39a247f4f9ba82be924aaf1"
+    },
+    {
+      "path": "examples/screen-384.json",
+      "sha256": "67396bfc6c98685ccd64dc3c8318f3146459d410fe9f20df7ad3b4d1e085d9fa"
+    },
+    {
+      "path": "examples/unicode-6.json",
+      "sha256": "f2af7e268e1b44ebe4541b58dc4c5eae8d383821c213675d56b3cbc9f4449540"
+    },
+    {
+      "path": "plate_layout/__init__.py",
+      "sha256": "2c6aa7f883e0901da2076d9878e213b9fd737a7aba715b50e5f4188a5fac40c2"
+    },
+    {
+      "path": "plate_layout/__main__.py",
+      "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+    },
+    {
+      "path": "plate_layout/cli.py",
+      "sha256": "418c9f88130c702dd018c05017c3530fc41d547c929ef30ff208f145c536cb67"
+    },
+    {
+      "path": "plate_layout/core.py",
+      "sha256": "87446e30f1a613025fc41484d9b7efaff7e4101dc0f09f04e5e9bd10bf32db75"
+    },
+    {
+      "path": "plate_layout/io.py",
+      "sha256": "ff01d466dc1d012a61393bfb9825c0369d23fce23ad6d0a7ae2c508df43101e5"
+    },
+    {
+      "path": "plate_layout/render.py",
+      "sha256": "5d4a93771373f0626a10f4c0801c90dfbc496a175c0ea22f568a66f717caea32"
+    },
+    {
+      "path": "plate_layout/verify.py",
+      "sha256": "37456e41f1572ed0d5d7e229359bdc881f6d2ca3ed149447318891ec34001834"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "319d38b1e81c9b64e54faf757c296a794acabe5e2f51c78f1dbea85739dedc58"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "4977784d628039c15d2d4eeb492db8c7aa937ebec6e654a91aaebceef03abef9"
+    },
+    {
+      "path": "scripts/check_adversarial.py",
+      "sha256": "5e6dbb49552032134e01d4e3ebcd0ef007d0750b6057f855eced583de59fdbb8"
+    },
+    {
+      "path": "scripts/check_exports.py",
+      "sha256": "a4e920a7c4c998c85dc276f716fface01febfd4cf2956754ad670266e005f574"
+    },
+    {
+      "path": "scripts/create_examples.py",
+      "sha256": "0772104ff7230b95c9fada5a0860634af32a50918e12ace04f4201305bdaf3b6"
+    },
+    {
+      "path": "scripts/install_smoke.py",
+      "sha256": "edb78354da230ebd4e70687f469211e73c734238f94636d6658564b5cb8ded96"
+    },
+    {
+      "path": "scripts/probe_feasibility.py",
+      "sha256": "1f4e24738ba2628f4a23f3e1e2a59516a7e0d5bf6d9e380ec7dbd3e2a3280347"
+    },
+    {
+      "path": "scripts/render_previews.py",
+      "sha256": "3f2d81a0d88f3818aef1808fe89e113e031c9d38536fe317104d0160107d47c7"
+    },
+    {
+      "path": "scripts/render_svg_previews.py",
+      "sha256": "6bcd2a81e0ef5b9bc31ac8ffbf4f421ee01ea386b0aae476e55248d9ef3acfba"
+    },
+    {
+      "path": "scripts/reproduce.py",
+      "sha256": "22f00c86d3571df84bc683e87c51dcc5915f5be187df994946ff9866911892ba"
+    },
+    {
+      "path": "scripts/source_manifest.py",
+      "sha256": "ae091a97cafe3310eb4aa56fcb104da60470c57495e9a905c5beac99d75fa311"
+    },
+    {
+      "path": "tests/test_manifest.py",
+      "sha256": "819ce3fd54afa7413602ba9a63274e50589b3ddfa2d4ac74821774aa31a3508b"
+    },
+    {
+      "path": "tests/test_v0.py",
+      "sha256": "d20ebd1c5cad7cc94b5bd8a9ebad93794a224b17dd158b2df0f68af9ff1baab0"
+    },
+    {
+      "path": "tests/test_workflow.py",
+      "sha256": "d4099a0f93704c05d0df6960187b8f74884a821ded13fa045ffd0a16294aba6a"
+    }
+  ]
+}

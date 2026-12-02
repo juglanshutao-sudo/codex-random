@@ -1,0 +1,239 @@
+{
+  "fingerprint": "eb0f37590cb91f559b950143a2b7216f4f182ebecb7fadceb76efec259c8a91a",
+  "start_frame": 288,
+  "end_frame": 576,
+  "frames": 288,
+  "initial_physical_sha256": "755b8fc9d71d4fad61481f1cf6b69c6e887111e868084ef814596af006070fb9",
+  "final_physical_sha256": "d520d1e20029b50ef7b7e6d4ee6e0de28ad2c13ee28b80fd762927f1ddc00a5c",
+  "complete_pair_sha256": "b4826c8988385f9f4ff81da376692580f4c270208eb94eb51a1085804fa7e948",
+  "checkpoint_sha256": "c6b27a5ec60bf2acb7ed40421809122b60cc654a253efdffec49bddaf7634c3f",
+  "movie_sha256": {
+    "comparison": "13fecbe8cc33e2fe6a8d43082491195143ea2caff48a8256cb653f6548115a22",
+    "conservative": "be37f0fc750bbdb6adcf8a70503c3e21905f7e780926c1462f1b02538d49bc4d"
+  },
+  "movie_bytes": {
+    "comparison": 919506,
+    "conservative": 1145337
+  },
+  "ffprobe": {
+    "comparison": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "24/1",
+          "nb_read_frames": "288"
+        }
+      ]
+    },
+    "conservative": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "24/1",
+          "nb_read_frames": "288"
+        }
+      ]
+    }
+  },
+  "encoder_commands": {
+    "comparison": [
+      "ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "warning",
+      "-y",
+      "-f",
+      "rawvideo",
+      "-pix_fmt",
+      "rgb24",
+      "-s",
+      "1920x1080",
+      "-r",
+      "24",
+      "-i",
+      "-",
+      "-an",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "medium",
+      "-crf",
+      "18",
+      "-pix_fmt",
+      "yuv420p",
+      "-movflags",
+      "+faststart",
+      "-threads",
+      "2",
+      "outputs/v3/segments/comparison-0288-0576.mp4"
+    ],
+    "conservative": [
+      "ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "warning",
+      "-y",
+      "-f",
+      "rawvideo",
+      "-pix_fmt",
+      "rgb24",
+      "-s",
+      "1920x1080",
+      "-r",
+      "24",
+      "-i",
+      "-",
+      "-an",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "medium",
+      "-crf",
+      "18",
+      "-pix_fmt",
+      "yuv420p",
+      "-movflags",
+      "+faststart",
+      "-threads",
+      "2",
+      "outputs/v3/segments/conservative-0288-0576.mp4"
+    ]
+  },
+  "wall_seconds": 559.8711647730006,
+  "ledger": {
+    "bounded-maccormack": {
+      "expected": [
+        0.0589474913609371,
+        0.05894749135945781
+      ],
+      "deposited": [
+        0.06253000680425397,
+        0.06253000680277454
+      ],
+      "decay_sink": [
+        0.003582515443316909,
+        0.0035825154433167905
+      ],
+      "saturation_sink": [
+        0.0,
+        0.0
+      ],
+      "geometry_sink": [
+        0.0,
+        0.0
+      ],
+      "advection_defect_sum": [
+        2.3841079995312597e-05,
+        7.246307617468639e-06
+      ],
+      "max_abs_residual": [
+        2.3844826004232322e-05,
+        1.0810382951455255e-05
+      ],
+      "transport_seconds": 179.92415973400693,
+      "scalar_subcycles": 576
+    },
+    "fct-mc-ssp2": {
+      "expected": [
+        0.0589474913609371,
+        0.05894749135945781
+      ],
+      "deposited": [
+        0.06253000680425397,
+        0.06253000680277454
+      ],
+      "decay_sink": [
+        0.003582515443316909,
+        0.0035825154433167905
+      ],
+      "saturation_sink": [
+        0.0,
+        0.0
+      ],
+      "geometry_sink": [
+        0.0,
+        0.0
+      ],
+      "advection_defect_sum": [
+        1.3877787807814457e-17,
+        -4.163336342344337e-17
+      ],
+      "max_abs_residual": [
+        2.8449465006019636e-16,
+        1.8041124150158794e-16
+      ],
+      "transport_seconds": 486.1025033310061,
+      "scalar_subcycles": 1442
+    }
+  },
+  "max_fine_divergence": 9.598298718327403e-12,
+  "max_scalar_cfl": 0.7996084302398941,
+  "flow_chain": "938fd0b477ee4a5d1f72c4e953762b422fcf49d2614363d16ea5942cf4802ab8",
+  "historical_v1_velocity_pressure_array_equality": {
+    "u": true,
+    "v": true,
+    "p": true
+  },
+  "structure": {
+    "480": {
+      "bounded-maccormack": [
+        {
+          "mass": 0.05580885649998972,
+          "peak": 1.8569402694506894,
+          "area_above_0_25": 0.074900548696845,
+          "variation_per_mass": 34.34241151020972,
+          "gradient_energy_per_mass": 1016.7224357945998,
+          "centroid": [
+            0.5609096596783731,
+            0.5432102574241334
+          ],
+          "radial_second_moment": 0.015077962804706914
+        },
+        {
+          "mass": 0.05580207525301112,
+          "peak": 1.9917671422819458,
+          "area_above_0_25": 0.07695130315500687,
+          "variation_per_mass": 35.84072674371566,
+          "gradient_energy_per_mass": 1235.877311885006,
+          "centroid": [
+            1.190707193781284,
+            0.4813095646338563
+          ],
+          "radial_second_moment": 0.014901175094638465
+        }
+      ],
+      "fct-mc-ssp2": [
+        {
+          "mass": 0.0558102711078511,
+          "peak": 1.7656874689213733,
+          "area_above_0_25": 0.07527777777777779,
+          "variation_per_mass": 31.428933630587917,
+          "gradient_energy_per_mass": 838.8231567618387,
+          "centroid": [
+            0.5608876715921531,
+            0.5431603291466928
+          ],
+          "radial_second_moment": 0.015083125052958748
+        },
+        {
+          "mass": 0.055810271106345025,
+          "peak": 1.7922434784852164,
+          "area_above_0_25": 0.0776920438957476,
+          "variation_per_mass": 30.154602475534478,
+          "gradient_energy_per_mass": 828.1400125035689,
+          "centroid": [
+            1.1906444786110646,
+            0.4813250493410722
+          ],
+          "radial_second_moment": 0.014911592946124886
+        }
+      ]
+    }
+  }
+}

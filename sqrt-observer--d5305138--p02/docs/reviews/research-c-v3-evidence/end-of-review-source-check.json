@@ -1,0 +1,213 @@
+{
+  "project": "sqrt-observer--d5305138--p02",
+  "immutable_commit": "c6c979e93db1efc8bfb81243f4e0ec0553d956bc",
+  "immutable_tree": "dfd8f6ae639098d849d948fabc8b97bb3fe29dcc",
+  "working_source_sha256": "2b623e5872147170b6adf0e21e979bf9737cc77c311172504f67811f41ec0556",
+  "all_bytes_modes_sizes_match": true,
+  "unexpected_production_files": [],
+  "file_count": 32,
+  "remote_equivalence": {
+    "remote_equivalent_commit": "eb665a5eafc64770f460865916af62aa43357839",
+    "remote_project_tree": "dfd8f6ae639098d849d948fabc8b97bb3fe29dcc",
+    "source_sha256": "2b623e5872147170b6adf0e21e979bf9737cc77c311172504f67811f41ec0556",
+    "canonical_files": 32,
+    "source_equivalent": true,
+    "provenance": "Parent /root remote committed-production integrity check, independently read and matched by C; this is source-equivalence evidence, not C claiming a separate remote fetch or review-file publication.",
+    "root_record": "_lab/batches/20261202-d5305138/research-remote-recovery-binding.json",
+    "root_record_sha256": "7cf8d012b2643cbeee207f3698d3320c25c99b01a7babc59510a08d5ebb810d3"
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "sha256": "c65dc8027f3ff88ad7c4262494b55ae14ede791f2a5a53816c7627d381b5e907",
+      "bytes": 45
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "sha256": "e849d20e14f4d892f1e600bb33e0523f999b6bb114d57aa2029d005cb99fc783",
+      "bytes": 6800
+    },
+    {
+      "path": "docs/attribution-protocol.md",
+      "mode": "100644",
+      "sha256": "4c7514e00d14bf0b68fba55ebded1d1261bc4bd1474a8f5487f079fcb001313f",
+      "bytes": 4754
+    },
+    {
+      "path": "docs/design.md",
+      "mode": "100644",
+      "sha256": "05cd68bbb0af7cbbd1242e921b20e9c36becf5b73d104ddf06d038d61a048fb7",
+      "bytes": 3901
+    },
+    {
+      "path": "evidence/attribution/attribution.csv",
+      "mode": "100644",
+      "sha256": "47911d43a3c6ff60555818fc8f9f782d6379605f4e553570fffea75c3f6ea440",
+      "bytes": 187579
+    },
+    {
+      "path": "evidence/attribution/cases.json",
+      "mode": "100644",
+      "sha256": "8ad7ebf92f1dc1613ae5057cd9891c1b8a4cfd6c0cfdd822757f5d814d586c46",
+      "bytes": 50571
+    },
+    {
+      "path": "evidence/attribution/dominance.json",
+      "mode": "100644",
+      "sha256": "3be210ac9dd2efa312b3319e7d34c5a8572ce6552329e0c6706cf77d314f7316",
+      "bytes": 18399
+    },
+    {
+      "path": "evidence/attribution/inputs.json",
+      "mode": "100644",
+      "sha256": "1e907bcf6dbe795dae4310a0b8e9d50ef49440d4372a4ca77732acdb2d9ac7cb",
+      "bytes": 10820
+    },
+    {
+      "path": "evidence/attribution/summary.json",
+      "mode": "100644",
+      "sha256": "67bcb7af716ae1fa115afa1cdb326ad7cf284bf965a8d3ef1352b53f5172df9b",
+      "bytes": 200
+    },
+    {
+      "path": "evidence/example/status.json",
+      "mode": "100644",
+      "sha256": "2b4f611fdff9f15b572444805fe9646d0bd3653a27588b2ff91345510f93616e",
+      "bytes": 186
+    },
+    {
+      "path": "evidence/example/trajectory.json",
+      "mode": "100644",
+      "sha256": "a8ba8ec488740ea5e2e04b078684b6152b7f4965def3c8fbea77e6b7fdd7acc6",
+      "bytes": 29673
+    },
+    {
+      "path": "evidence/study/cases.json",
+      "mode": "100644",
+      "sha256": "352d196e442d28054b75ccda366d10f9d4f478b96ce9217618925b4c014794de",
+      "bytes": 108960
+    },
+    {
+      "path": "evidence/study/errors.png",
+      "mode": "100644",
+      "sha256": "ad3c9e071859b08a12916fb8217733ec2e29dd17b23c00ffadef5f2dabcccf26",
+      "bytes": 132913
+    },
+    {
+      "path": "evidence/study/steps.csv.gz",
+      "mode": "100644",
+      "sha256": "406300782c567b9a9aa4d92652a2634b3d5c8ae100ea27675a944229a27554ce",
+      "bytes": 375547
+    },
+    {
+      "path": "evidence/study/verdicts.json",
+      "mode": "100644",
+      "sha256": "9374968618d9b32fde2d0b9a7e3102c6f9ed3d3b84ecec3cb3d1d7a2a2766cba",
+      "bytes": 342
+    },
+    {
+      "path": "evidence/v0-probe.txt",
+      "mode": "100644",
+      "sha256": "95d578b63bbdb4201441db80eee606d5345754bbd1aff904b9b30efb64afc9ba",
+      "bytes": 61
+    },
+    {
+      "path": "evidence/v0-red.txt",
+      "mode": "100644",
+      "sha256": "1066605815fb24f9944deae137a4dcc97906f23af3ed66842a1b2e0977119fad",
+      "bytes": 1023
+    },
+    {
+      "path": "evidence/v3-red.txt",
+      "mode": "100644",
+      "sha256": "bd42efaf64de8b02d70556cb0b683466dd24fb4f659eaf80e7e9bdb8f9f29f0f",
+      "bytes": 1105
+    },
+    {
+      "path": "examples/model.json",
+      "mode": "100644",
+      "sha256": "7c4dcaa964dd9d9ac96948a182f6870dbb5459464ce48a721e7d1ff5c62fb2d4",
+      "bytes": 663
+    },
+    {
+      "path": "examples/observations.csv",
+      "mode": "100644",
+      "sha256": "9fc392f4cfe81c82c5a465c5b939169bf6636bf31ea36e0e985409b92d073e15",
+      "bytes": 1606
+    },
+    {
+      "path": "requirements.txt",
+      "mode": "100644",
+      "sha256": "c8c0a83b59c650b6f71ce1a15b2992dc8aede42350a4422d8e1eecc926a06800",
+      "bytes": 52
+    },
+    {
+      "path": "sqrt_observer/__init__.py",
+      "mode": "100644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "sqrt_observer/__main__.py",
+      "mode": "100644",
+      "sha256": "2ee32d264efc1aa25ba6bd33740317b368bd8ba1126d54152a05d900af993559",
+      "bytes": 2982
+    },
+    {
+      "path": "sqrt_observer/attribution.py",
+      "mode": "100644",
+      "sha256": "fa7b50ce0860067403bcafa406875bf4a0c9c147b0526944d812766a8b50d20e",
+      "bytes": 7361
+    },
+    {
+      "path": "sqrt_observer/core.py",
+      "mode": "100644",
+      "sha256": "fb567a7502f4f529a970da2d747a5d79531fa4adcc3288e973aac6a5060e6238",
+      "bytes": 3196
+    },
+    {
+      "path": "sqrt_observer/experiment.py",
+      "mode": "100644",
+      "sha256": "821df736f4d05d9cfcf95c4a6190b27d9159f293f3b962cb0145780fd4efff3a",
+      "bytes": 2541
+    },
+    {
+      "path": "sqrt_observer/reference.py",
+      "mode": "100644",
+      "sha256": "f4caa65290c50041b5ff40100572f7d5cb9fe14c1ff6b8ab8138092d25f4cfb3",
+      "bytes": 805
+    },
+    {
+      "path": "sqrt_observer/study.py",
+      "mode": "100644",
+      "sha256": "bd129967019a5d2ca809171efe4182ebe37ffdaa68d4cd0e9cab49b167354bb3",
+      "bytes": 4831
+    },
+    {
+      "path": "tests/probe_qr.py",
+      "mode": "100644",
+      "sha256": "2ad0c488117839a35d86b13ed4f7e4c8926f25241e268d14b03f23a32da874a0",
+      "bytes": 761
+    },
+    {
+      "path": "tests/test_attribution.py",
+      "mode": "100644",
+      "sha256": "6d6fab864f67104367703c00d236b9fc9e048f08a835abecb9bbedd1e7d82160",
+      "bytes": 2058
+    },
+    {
+      "path": "tests/test_batch.py",
+      "mode": "100644",
+      "sha256": "1b53ff2e60685bf69be027cd61e3947488cc200b5c171d25de71e75c11211d37",
+      "bytes": 1928
+    },
+    {
+      "path": "tests/test_scalar.py",
+      "mode": "100644",
+      "sha256": "62c95c258df2b33593018934a5bb9afdddbd82efd61720caa864713541c447ed",
+      "bytes": 549
+    }
+  ]
+}

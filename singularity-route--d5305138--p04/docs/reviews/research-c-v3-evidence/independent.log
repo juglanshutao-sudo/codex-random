@@ -1,0 +1,134 @@
+legacy complete 120
+{
+  "legacy_calibration_runs": 72,
+  "legacy_holdout_runs": 48,
+  "selected_parameters": {
+    "pinv": [
+      0.0,
+      0.14
+    ],
+    "fixed-dls": [
+      0.008,
+      0.14
+    ],
+    "adaptive-dls": [
+      0.025,
+      0.05
+    ]
+  },
+  "calibration_holdout_path_sets_disjoint": true,
+  "all_methods_share_matched_inputs": true,
+  "legacy_groups": {
+    "near": {
+      "pinv": {
+        "rms_m": 0.0001563376287657873,
+        "peak_rad_s2": 17.560855265865573,
+        "travel_ratio": 0.999515362350589,
+        "saturated_fraction": 0.0
+      },
+      "fixed-dls": {
+        "rms_m": 0.00019747486836752882,
+        "peak_rad_s2": 16.34811491446022,
+        "travel_ratio": 0.9992030944435712,
+        "saturated_fraction": 0.0
+      },
+      "adaptive-dls": {
+        "rms_m": 0.00026518807831691304,
+        "peak_rad_s2": 16.19143636417165,
+        "travel_ratio": 0.999353461771033,
+        "saturated_fraction": 0.0
+      }
+    },
+    "far": {
+      "pinv": {
+        "rms_m": 7.868004131268924e-05,
+        "peak_rad_s2": 12.882952978163864,
+        "travel_ratio": 1.0001935504162638,
+        "saturated_fraction": 0.0
+      },
+      "fixed-dls": {
+        "rms_m": 8.286295513577216e-05,
+        "peak_rad_s2": 12.86123376611943,
+        "travel_ratio": 1.0000012041137014,
+        "saturated_fraction": 0.0
+      },
+      "adaptive-dls": {
+        "rms_m": 7.868004131268924e-05,
+        "peak_rad_s2": 12.882952978163864,
+        "travel_ratio": 1.0001935504162638,
+        "saturated_fraction": 0.0
+      }
+    },
+    "unreachable": {
+      "pinv": {
+        "rms_m": 0.054130297211035606,
+        "peak_rad_s2": 280.0,
+        "travel_ratio": 1.8210487905888169,
+        "saturated_fraction": 0.244375
+      },
+      "fixed-dls": {
+        "rms_m": 0.04098849500746688,
+        "peak_rad_s2": 280.0,
+        "travel_ratio": 1.490180714836749,
+        "saturated_fraction": 0.22749999999999998
+      },
+      "adaptive-dls": {
+        "rms_m": 0.010572858995037418,
+        "peak_rad_s2": 26.77305329641381,
+        "travel_ratio": 0.9559284910973068,
+        "saturated_fraction": 0.036250000000000004
+      }
+    }
+  },
+  "H1": false,
+  "H2": true,
+  "far_adaptive_active_damping_steps": 0,
+  "paired_V3_runs": 30,
+  "independent_candidate_FK_checks": 108,
+  "known_final_error_m": {
+    "pinv": 0.00042850170379524644,
+    "fixed-dls": 0.00041755890880333207,
+    "adaptive-dls": 0.00042850170379524644
+  },
+  "known_max_later_error_m": {
+    "pinv": 0.05812825902223292,
+    "fixed-dls": 0.056469693402071156,
+    "adaptive-dls": 0.05812825902223292
+  },
+  "known_peak_velocity_rad_s": {
+    "pinv": 2.0000000000000004,
+    "fixed-dls": 2.0000000000000004,
+    "adaptive-dls": 2.0000000000000004
+  },
+  "known_peak_acceleration_rad_s2": {
+    "pinv": 32.0,
+    "fixed-dls": 32.0,
+    "adaptive-dls": 32.0
+  },
+  "known_actual_extra_FK": {
+    "pinv": 7,
+    "fixed-dls": 7,
+    "adaptive-dls": 7
+  },
+  "known_actual_SVD": {
+    "pinv": 20,
+    "fixed-dls": 20,
+    "adaptive-dls": 20
+  },
+  "no_action_reachable_counterexample_all_three": true,
+  "boundary_candidate_FK_checks": 36,
+  "raw_columns": [
+    "t",
+    "q1",
+    "q2",
+    "q3",
+    "independent_x",
+    "independent_y",
+    "target_x",
+    "target_y",
+    "noise_x",
+    "noise_y"
+  ],
+  "raw_trajectory_sha256": "7525ac6a9e1f3934ed4733512159b4a491d7881af271cb6103003d747a218489",
+  "verdict": "pass"
+}

@@ -85,6 +85,16 @@
       },
       "exit_code": 0,
       "log": "independent.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/complete-binding-audit.py"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random",
+      "exit_code": 0,
+      "log": "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/complete-binding-audit.log",
+      "shared_command_for_all_four_projects": true
     }
   ],
   "findings": [
@@ -244,5 +254,16 @@
     "Only dimensions <=3 and the frozen finite input set tested.",
     "The initial negative determinant means indefinite/non-PSD, not negative definite.",
     "Fixed local immutable commit binding; parent handles remote mapping."
-  ]
+  ],
+  "remote_source_equivalence": {
+    "remote_equivalent_commit": "eb665a5eafc64770f460865916af62aa43357839",
+    "remote_project_tree": "dfd8f6ae639098d849d948fabc8b97bb3fe29dcc",
+    "source_sha256": "2b623e5872147170b6adf0e21e979bf9737cc77c311172504f67811f41ec0556",
+    "canonical_files": 32,
+    "source_equivalent": true,
+    "provenance": "Parent /root remote committed-production integrity check, independently read and matched by C; this is source-equivalence evidence, not C claiming a separate remote fetch or review-file publication.",
+    "root_record": "_lab/batches/20261202-d5305138/research-remote-recovery-binding.json",
+    "root_record_sha256": "7cf8d012b2643cbeee207f3698d3320c25c99b01a7babc59510a08d5ebb810d3"
+  },
+  "final_binding_audit": "research-c-v3-evidence/end-of-review-source-check.json"
 }

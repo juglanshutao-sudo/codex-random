@@ -42,3 +42,9 @@ For the pure common-gain case the physical ratio is exactly **9000 Ω**, every g
 Primary evidence: `research-c-v3-evidence/independent-grid.json`, `independent-calibration.json`, `boundary-checks.json`, `independent-summary.json`, producer logs and regenerated files, and both source hash audits. The independent scripts and input files are sufficient to reconstruct all hashed arrays.
 
 There are **no unresolved corrective findings** in this frozen scope. The plots describe a finite synthetic model grid; crossing statistics are conditional on valid inputs and do not provide unconditional moments. Finite Monte Carlo bands do not guarantee arbitrary-distribution coverage. The V3 protocol explicitly records that it is recovery/reproduction with prior output knowledge, not a blind preregistration; I do not upgrade that status.
+
+## Remote source-equivalent mapping and final audit
+
+The parent root's committed-production integrity record identifies remote commit `eb665a5eafc64770f460865916af62aa43357839` and remote project tree `e3453e8b3338e3399206a225f6a7a84572219383`. I actually read that record and matched its canonical hash and 57-file count to my immutable local review binding. This is canonical production-source equivalence, not an assertion that every excluded bookkeeping/review byte or project tree is identical. It does not alter the original reviewed commit/tree. I did not independently fetch the remote object in this C review or claim that these C review files themselves were already pushed.
+
+The final `complete-binding-audit.py` re-read the immutable Git manifest and checked **every current production file byte, size and executable mode**, recomputed the canonical hash, and checked for unexpected non-review production files (ignoring generated Python caches). All four projects match. Exact per-file results and the root-record hash are saved in `research-c-v3-evidence/end-of-review-source-check.json` and `remote-source-equivalence.json`.

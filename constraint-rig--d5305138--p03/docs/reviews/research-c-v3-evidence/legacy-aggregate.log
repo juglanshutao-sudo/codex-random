@@ -1,0 +1,52 @@
+{
+  "H1_pairs": [
+    {
+      "sign": -1,
+      "steps": 10,
+      "constraint_ratio": 19887249.0,
+      "endpoint_ratio": 0.999998738786476,
+      "H1_pass": true
+    },
+    {
+      "sign": -1,
+      "steps": 20,
+      "constraint_ratio": 43058.0,
+      "endpoint_ratio": 0.9999999780214754,
+      "H1_pass": true
+    },
+    {
+      "sign": -1,
+      "steps": 40,
+      "constraint_ratio": 1.0,
+      "endpoint_ratio": 1.0,
+      "H1_pass": false
+    },
+    {
+      "sign": 1,
+      "steps": 10,
+      "constraint_ratio": 15897316.0,
+      "endpoint_ratio": 0.9999995488305091,
+      "H1_pass": true
+    },
+    {
+      "sign": 1,
+      "steps": 20,
+      "constraint_ratio": 73866.5,
+      "endpoint_ratio": 0.9999999868458983,
+      "H1_pass": true
+    },
+    {
+      "sign": 1,
+      "steps": 40,
+      "constraint_ratio": 1.0,
+      "endpoint_ratio": 1.0,
+      "H1_pass": false
+    }
+  ],
+  "H1_all_pass": false,
+  "H2_medians_m": {
+    "rattle": 5.622308967078291e-14,
+    "rk4": 1.1311136936938952e-06
+  },
+  "H2_supported": true
+}
