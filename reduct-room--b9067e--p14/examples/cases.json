@@ -1,0 +1,11 @@
+{
+  "empty": "",
+  "forbid_everything": ":-.",
+  "mutual_defaults": "a :- not b.\nb :- not a.",
+  "positive_self_loop": "a :- a.",
+  "odd_loop": "a :- not a.",
+  "constraint_filters": "a :- not b.\nb :- not a.\n:- b.",
+  "propagation": "seed.\na :- seed.\nb :- a.\nc :- b.",
+  "lecture_24": "p :- p.\nq :- not p.",
+  "negative_constraint": "a :- not b.\nb :- not a.\n:- not a."
+}

@@ -1,0 +1,55 @@
+{
+  "clingo": "5.8.0",
+  "models": {
+    "empty": [
+      []
+    ],
+    "forbid_everything": [],
+    "mutual_defaults": [
+      [
+        "a"
+      ],
+      [
+        "b"
+      ]
+    ],
+    "positive_self_loop": [
+      []
+    ],
+    "odd_loop": [],
+    "constraint_filters": [
+      [
+        "a"
+      ]
+    ],
+    "propagation": [
+      [
+        "a",
+        "b",
+        "c",
+        "seed"
+      ]
+    ],
+    "lecture_24": [
+      [
+        "q"
+      ]
+    ],
+    "negative_constraint": [
+      [
+        "a"
+      ]
+    ],
+    "dispatch": [
+      [
+        "dispatch",
+        "logged",
+        "release"
+      ],
+      [
+        "hold",
+        "logged"
+      ]
+    ]
+  }
+}
