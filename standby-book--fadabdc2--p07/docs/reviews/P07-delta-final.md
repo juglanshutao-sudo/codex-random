@@ -1,0 +1,12 @@
+# P07 independent final recheck, delta
+
+**Verdict — pass.** The complete manual-sequence reorder is now visible to the operator. Call-log playback produced the documented timing bounds and the expected overlaps.
+
+I independently extracted `standby-book--fadabdc2--p07` from **51d43c25b2156080aaaa1fe728c2146bf7c5f3f4** via git archive into /tmp/fad-delta-final-p07. Linux x86-64, CPython 3.12.14, standard library. Reviewed standby.py SHA-256 `316a5e8ba87429819d3c0024084d84c1b7e6be931307cc510e958456e2d94f2d`.
+
+- **Regression.** `python3 -B standby.py compare /tmp/fad-delta-p07/old-pocket.csv /tmp/fad-delta-p07/new-pocket.csv --format json` replayed the exact two inputs from the first review. It reported S20 from shared-manual position 2 to 1 and S10 from 1 to 2. Comparing examples/platform.csv against itself returned an empty change list. The original failure is closed.
+- **Call-log replay.** `python3 -B standby.py run examples/platform.csv --calls examples/calls-partial.csv --format json` bounded S20 at [0,22000] ms. S22 follows an immediate continue, a 750 ms pre-wait and a 2500 ms action; I computed its earliest/latest starts as [3250,25250] ms. Loading examples/calls-complete.csv fixed its start at 14600 + 3250 = 17850 ms. Full text playback exactly matched evidence/desk-replay.txt, including S22/LX30 overlap [22500,23850).
+- **Independent boundary case.** I set S10 to .001 s and LX30 to .002 s using the accepted spellings 0.001 and 0.002. With the middle call omitted, S22's bounds were [3251,3252] ms. I ran each of the two possible millisecond values for S20 and reproduced both endpoints. Recording only S20=0.001 constrained S10 to [0,1] ms and LX30 to [1,open). Repeating S10 in a log and flag returned exit 2 with the row and cue ID.
+- `python3 -B verify.py` passed two published QLab sequences and 200 seeded simulations, plus input, bounds and comparison tests. Regenerating both the reblocked comparison (SHA-256 `e38133418cb7582184c1c9560b10fa3c8d5e12b86345b3ec6a5b4bdd70e393e2`) and partial-to-complete comparison (`e51c62240ee1a643d68a04bfc65a61ac4507496bce5b1162847e3131f1b21389`) gave byte-identical files.
+
+This recheck covers offline rehearsal paperwork and the supported flat cue-list semantics. The reference comparisons to official QLab and UAF documentation are recorded in P07-delta.md. Live desk execution and observations from an actual stage manager were outside the recheck. Cross-clock overlaps with unknown GO times remain explicitly unassessed.

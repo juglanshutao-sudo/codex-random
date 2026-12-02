@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "slot": "P02",
+  "project_id": "20261201-fadabdc2-P02",
+  "batch_id": "20261201-fadabdc2",
+  "title": "Window Gauge",
+  "path": "window-gauge--fadabdc2--p02",
+  "category": "G",
+  "owner": "/root/p02",
+  "audience": "流式统计工程师",
+  "main_user_action": "改变滑窗宽度，查询分位数并回放突变后的恢复",
+  "core_mechanism": "跨时间层的有期限蓄水池与合并蓄水池、周期采样等槽位对照，以精确窗口秩核验",
+  "inputs_outputs": "值流、窗口宽度、内存预算→估计、经验秩误差及过期轨迹",
+  "version": "V3",
+  "status": "已完成",
+  "research": true,
+  "demand_driven": false,
+  "code_commit": "51d43c25b2156080aaaa1fe728c2146bf7c5f3f4",
+  "run": "python3 -B run.py replay examples/step.csv --widths 19,37,64 --every 7 --pane 16 --budget 4 --seed 5",
+  "verify_command": "python3 -B verify.py",
+  "demo": "docs/resonance-results.md",
+  "evidence": "evidence/resonance/queries.csv.gz",
+  "stages": "docs/stages.md",
+  "review": "docs/review.md",
+  "reviews": [
+    {
+      "reviewer": "/root/audit_alpha",
+      "initial_record": "docs/reviews/P02-alpha.md",
+      "record": "docs/reviews/P02-alpha-final.md",
+      "source_commit": "51d43c25b2156080aaaa1fe728c2146bf7c5f3f4"
+    },
+    {
+      "reviewer": "/root/audit_beta",
+      "initial_record": "docs/reviews/P02-beta.md",
+      "record": "docs/reviews/P02-beta-final.md",
+      "source_commit": "51d43c25b2156080aaaa1fe728c2146bf7c5f3f4"
+    },
+    {
+      "reviewer": "/root/audit_gamma",
+      "initial_record": "docs/reviews/P02-gamma.md",
+      "record": "docs/reviews/P02-gamma-final.md",
+      "source_commit": "51d43c25b2156080aaaa1fe728c2146bf7c5f3f4"
+    }
+  ],
+  "result": "复核 115,200 个留出估计，相位持续效应随输入周期而改变。",
+  "limitation": "留出周期与信号发生器有限，区间描述这组实验。",
+  "research_outcome": "在声明范围内获得支持"
+}
