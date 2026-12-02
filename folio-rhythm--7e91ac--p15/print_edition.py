@@ -17,16 +17,18 @@ def make_book(sources, output, pitch, length):
         bundle = work/"bundle"
         bundle.mkdir()
         env = dict(os.environ, XDG_CACHE_HOME=str(work/"cache"), XDG_CONFIG_HOME=str(work/"config"))
-        pages = []
+        pages = {"specimen":[],"register":[]}
         for source in sources:
             folder = bundle/source.stem
             compile_edition(source,folder,pitch,length)
-            pdf = folder/"specimen.pdf"
-            for target,options in ((pdf,["--export-text-to-path"]),(folder/"preview.png",["--export-width=980"])):
-                subprocess.run(["inkscape",str(folder/"specimen.svg"),*options,
-                                f"--export-filename={target}"],env=env,check=True,capture_output=True)
-            pages.append(pdf)
-        subprocess.run(["pdfunite",*map(str,pages),str(bundle/"orchard.pdf")],check=True,capture_output=True)
+            for kind,thumbnail in (("specimen","preview.png"),("register","register.png")):
+                pdf = folder/f"{kind}.pdf"
+                for target,options in ((pdf,["--export-text-to-path"]),(folder/thumbnail,["--export-width=980"])):
+                    subprocess.run(["inkscape",str(folder/f"{kind}.svg"),*options,
+                                    f"--export-filename={target}"],env=env,check=True,capture_output=True)
+                pages[kind].append(pdf)
+        for kind,name in (("specimen","orchard.pdf"),("register","orchard-register.pdf")):
+            subprocess.run(["pdfunite",*map(str,pages[kind]),str(bundle/name)],check=True,capture_output=True)
         bundle.rename(output)
 
 if __name__ == "__main__":

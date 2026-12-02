@@ -28,7 +28,7 @@ class PressTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)/"work"
             compile_edition(MOTIF,folder,17.5,111.75)
-            self.assertEqual(len(list(folder.rglob("*.svg"))),15)
+            self.assertEqual(len(list(folder.rglob("*.svg"))),16)
             for kind,width in (("units","17.5mm"),("strips","111.75mm")):
                 for key in GROUPS:
                     doc = ET.parse(folder/kind/f"{key}.svg").getroot()
