@@ -1,5 +1,6 @@
 """Exercise the static application, including real browser downloads and reopened print."""
 import argparse, hashlib, json, os, shutil, tempfile, threading
+from PIL import Image, ImageChops
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -61,19 +62,52 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as p:
     dl.value.save_as(Path(temp)/'reopened.svg')
     assert source==(Path(temp)/'reopened.svg').read_bytes()
     print('Reopened JSON, browser reload and second SVG reproduce exact download')
+    # Rebuild one recipe from the exported artwork's metadata.
+    # Change the state again first so a no-op cannot satisfy the check.
+    page.locator('#shuffle').click()
+    page.locator('#file').set_input_files(dest/'sample.svg')
+    expect(page.locator('#seed')).to_have_value(r['seed'])
+    page.locator('#file').set_input_files({'name':'stranger.svg','mimeType':'image/svg+xml','buffer':b'<svg xmlns="http://www.w3.org/2000/svg"/>'})
+    expect(page.locator('#status')).to_have_text('This SVG has no Nocturne recipe.')
+    # Use an integer pixel origin and exactly the same physical proof size.
+    page.add_style_tag(content='#art{position:fixed;inset:0 auto auto 0;z-index:99;width:1200px;height:800px}')
+    page.locator('#art').screenshot(path=Path(temp)/'live.png')
     page.goto(base+'/downloads/sample.svg')
     assert page.locator('svg').count()==1
     page.goto(base+'/index.html')
     page.set_content('<style>*{margin:0}img{display:block;width:1200px;height:800px}</style><img src="'+base+'/downloads/sample.svg'+'">')
     page.locator('img').evaluate('img=>img.decode()')
     page.locator('img').screenshot(path=dest/'print-proof.png')
+    a=Image.open(Path(temp)/'live.png').convert('RGB')
+    b=Image.open(dest/'print-proof.png').convert('RGB')
+    assert a.size==b.size==(1200,800) and ImageChops.difference(a,b).getbbox() is None
+    print('SVG metadata restores the live edition; standalone SVG decode exactly matches all 960,000 RGB pixels of its preview.')
     mobile=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1)
     mobile.goto(base+'/index.html')
     mobile.locator('[data-field="halo"]').tap();mobile.locator('[data-ink="cyan"]').tap()
     mobile.evaluate('window.scrollTo(0,0)')
     assert mobile.evaluate('document.documentElement.scrollWidth<=innerWidth')
     mobile.screenshot(path=dest/f'{args.stage}-mobile.png',full_page=True)
-    print('Mobile touch: halo / tide. No horizontal overflow. Print independently decoded at 1200 × 800.')
+    mobile.locator('#inspect').tap()
+    assert mobile.locator('#inspect').bounding_box()['height']>=44
+    mobile.select_option('#zoom','4')
+    mobile.locator('#loupe').evaluate('e=>e.scrollTo(350,160)')
+    assert mobile.locator('#loupe').evaluate('e=>e.scrollLeft>200 && e.scrollTop>100')
+    mobile.select_option('#find-figure','2')
+    expect(mobile.locator('#location')).to_contain_text('Hook')
+    assert mobile.locator('#loupe').evaluate('e=>e.scrollLeft>400')
+    mobile.evaluate('document.activeElement.blur()')
+    mobile.wait_for_timeout(400)
+    mobile.screenshot(path=dest/f'{args.stage}-mobile-detail.png')
+    mobile.select_option('#find-figure','')
+    expect(mobile.locator('#zoom')).to_have_value('1')
+    mobile.locator('#inspection .dismiss').tap()
+    mobile.locator('#figures').focus()
+    mobile.locator('#figures').press('Home')
+    mobile.locator('#inspect').tap()
+    assert mobile.locator('#find-figure').is_disabled()
+    print('Named figure lookup centers on Hook; whole-plate reset and the zero-figure state verified.')
+    print('Mobile touch: halo / tide; 44px inspection target, 4× detail and scrolling in both axes. No horizontal page overflow. Print independently decoded at 1200 × 800.')
     assert not errors,errors
     print('Browser',browser.version)
     browser.close()
