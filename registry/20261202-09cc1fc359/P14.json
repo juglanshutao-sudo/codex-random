@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-09cc1fc359",
+  "project_id": "20261202-09cc1fc359-P14",
+  "slot": "P14",
+  "name": "四角归王",
+  "owner": "/root/p14",
+  "claim_event_id": "20261202-09cc1fc359/P14/1",
+  "transaction_id": "7d26eebd-d79e-42c6-b456-0c8edf3d67b9",
+  "attempt_id": "7d26eebd-d79e-42c6-b456-0c8edf3d67b9",
+  "claim_sequence": 1499,
+  "based_on_coordination_commit": "e5e911ded328136f1c1628238a42dc38a2c199f3",
+  "purpose": "想独自练习围城残局或与朋友换边的非对称棋玩家",
+  "main_user_action": "攻方封路并夹吃，守方开道护送王至任一角堡；用内置攻守残局熟悉王座与边缘的特殊情况。",
+  "core_mechanism": "Fetlar 11×11规则配置直线滑动、主动夹击、敌性特殊格、王四邻围捕与完整包围；轮到无步者负，残局可和。",
+  "inputs_outputs": "标准布局或合法残局、攻守行棋 → 捕获证据、突出显示的封锁或逃逸路径、终局棋谱。",
+  "distinct_from_related_projects": [
+    "terrace-herd 的少数老虎通过跳吃获胜，多数羊封锁对方；本题的王与普通守军行动目标不同，角堡、王座和夹击共同决定胜负。"
+  ],
+  "project_path": "corner-king--09cc1f--p14",
+  "work_branch": "batch/20261202-09cc1fc359",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:52.399655+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core experiment",
+  "category": "B"
+}

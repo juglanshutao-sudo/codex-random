@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-09cc1fc359",
+  "project_id": "20261202-09cc1fc359-P04",
+  "slot": "P04",
+  "name": "割树复用证书",
+  "owner": "/root/p04",
+  "claim_event_id": "20261202-09cc1fc359/P04/1",
+  "transaction_id": "7d26eebd-d79e-42c6-b456-0c8edf3d67b9",
+  "attempt_id": "7d26eebd-d79e-42c6-b456-0c8edf3d67b9",
+  "claim_sequence": 1489,
+  "based_on_coordination_commit": "e5e911ded328136f1c1628238a42dc38a2c199f3",
+  "purpose": "图算法研究者",
+  "main_user_action": "对容量图施加单边变化，核对可继续使用的见证割与必须回退的查询",
+  "core_mechanism": "比较已有 Gomory–Hu 割树见证与单边容量调整后的界，证书不能闭合时回退到精确流",
+  "inputs_outputs": "无向图、增减容、查询→证书、回退率及精确割值",
+  "distinct_from_related_projects": [
+    "不同于单个静态流值；研究动态边更新下可证的重复查询。"
+  ],
+  "project_path": "cut-tree-reuse--09cc1f--p04",
+  "work_branch": "batch/20261202-09cc1fc359",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:52.399655+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core experiment",
+  "category": "F"
+}

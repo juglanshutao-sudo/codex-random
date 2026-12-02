@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-09cc1fc359",
+  "project_id": "20261202-09cc1fc359-P06",
+  "slot": "P06",
+  "name": "街机分卷归档台",
+  "owner": "/root/p06",
+  "claim_event_id": "20261202-09cc1fc359/P06/1",
+  "transaction_id": "7d26eebd-d79e-42c6-b456-0c8edf3d67b9",
+  "attempt_id": "7d26eebd-d79e-42c6-b456-0c8edf3d67b9",
+  "claim_sequence": 1491,
+  "based_on_coordination_commit": "e5e911ded328136f1c1628238a42dc38a2c199f3",
+  "purpose": "从自己持有的 MAME split 套件选取少数游戏供离线使用的收藏者。",
+  "main_user_action": "指定目标 machine、同版本清单与本地父/子 ZIP，检查所需芯片的实际来源，生成单机可审核的 ROM ZIP。",
+  "core_mechanism": "按 listxml 的 ROM 名称、merge、大小和散列列出目标需求，再按父/子与明确声明的可支持来源寻找成员；流式复核真实字节并按目标名重装 ZIP。记录有名称无匹配摘要及改名同内容两类证据。",
+  "inputs_outputs": "MAME listxml、本地 ZIP、目标 machine → 单目标 ZIP 与逐成员来源/摘要单，无法满足的依赖阻止产生成功包。",
+  "distinct_from_related_projects": [
+    "登记及 1183 条作品索引按 MAME、romset 未见同题。symbol-shelf（20261201-heliograph-4e0021-P05）匹配调试符号供地址查询；本项目重建 emulator 版本定义的成员集并用原生校验复核。"
+  ],
+  "project_path": "clonezip-forge--09cc1f--p06",
+  "work_branch": "batch/20261202-09cc1fc359",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:52.399655+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core experiment",
+  "category": "C"
+}

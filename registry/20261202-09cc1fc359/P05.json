@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-09cc1fc359",
+  "project_id": "20261202-09cc1fc359-P05",
+  "slot": "P05",
+  "name": "鼓轨换谱器",
+  "owner": "/root/p05",
+  "claim_event_id": "20261202-09cc1fc359/P05/1",
+  "transaction_id": "7d26eebd-d79e-42c6-b456-0c8edf3d67b9",
+  "attempt_id": "7d26eebd-d79e-42c6-b456-0c8edf3d67b9",
+  "claim_sequence": 1490,
+  "based_on_coordination_commit": "e5e911ded328136f1c1628238a42dc38a2c199f3",
+  "purpose": "需要把合作方提供的鼓轨送入另一款鼓音源或节奏踏板的编曲者。",
+  "main_user_action": "选中 SMF 的轨和通道，逐音高确认用途，查看目标音高碰撞，保存可直接导入的新 MIDI。",
+  "core_mechanism": "按绝对 tick 扫描选中声部的 Note On、Note Off、零力度 Note On，按显式映射成对重写键号；逐目标键推演活跃区间，定位合流后重叠、未映射音和所涉小节。",
+  "inputs_outputs": "SMF 0/1、源→目标 CSV、轨/通道选择 → 新 SMF、逐键转换计数和带 tick 的冲突清单。",
+  "distinct_from_related_projects": [
+    "pedal-ledger（20261201-1cb6b284-P05）重建踏板延音；punch-tape 面向机械纸带音域。本项目保留原曲时序，将实际音色位置映射到另一鼓组并阻止潜在误释放。"
+  ],
+  "project_path": "drum-map-press--09cc1f--p05",
+  "work_branch": "batch/20261202-09cc1fc359",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:52.399655+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core experiment",
+  "category": "C"
+}

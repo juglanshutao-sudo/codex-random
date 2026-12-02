@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-09cc1fc359",
+  "project_id": "20261202-09cc1fc359-P02",
+  "slot": "P02",
+  "name": "宏态的记忆",
+  "owner": "/root/p02",
+  "claim_event_id": "20261202-09cc1fc359/P02/1",
+  "transaction_id": "7d26eebd-d79e-42c6-b456-0c8edf3d67b9",
+  "attempt_id": "7d26eebd-d79e-42c6-b456-0c8edf3d67b9",
+  "claim_sequence": 1487,
+  "based_on_coordination_commit": "e5e911ded328136f1c1628238a42dc38a2c199f3",
+  "purpose": "随机过程研究者",
+  "main_user_action": "改变隐状态转移与分块，测一阶预测损失",
+  "core_mechanism": "通过隐微状态路径概率精确枚举宏状态三元组，比较强可聚合和扰动链的条件记忆",
+  "inputs_outputs": "转移矩阵、划分→可聚合残差和预测误差",
+  "distinct_from_related_projects": [
+    "对象是粗粒化后的预测，不是吸收时间或聚类"
+  ],
+  "project_path": "macrostate-memory--09cc1f--p02",
+  "work_branch": "batch/20261202-09cc1fc359",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:52.399655+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core experiment",
+  "category": "F"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-09cc1fc359",
+  "project_id": "20261202-09cc1fc359-P03",
+  "slot": "P03",
+  "name": "押在末次命中",
+  "owner": "/root/p03",
+  "claim_event_id": "20261202-09cc1fc359/P03/1",
+  "transaction_id": "7d26eebd-d79e-42c6-b456-0c8edf3d67b9",
+  "attempt_id": "7d26eebd-d79e-42c6-b456-0c8edf3d67b9",
+  "claim_sequence": 1488,
+  "based_on_coordination_commit": "e5e911ded328136f1c1628238a42dc38a2c199f3",
+  "purpose": "统计决策研究者",
+  "main_user_action": "改变训练历史数量和成功率，比较末次成功停止规则",
+  "core_mechanism": "独立伯努利序列以估计赔率和反向选阈，和已知概率的神谕及继续至末的基线比较胜率",
+  "inputs_outputs": "概率序列、历史数、种子→策略阈值与末次选中率",
+  "distinct_from_related_projects": [
+    "异于经典秘书排名选择，目标为最后一个二值成功事件。"
+  ],
+  "project_path": "last-success-learning--09cc1f--p03",
+  "work_branch": "batch/20261202-09cc1fc359",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:52.399655+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core experiment",
+  "category": "F"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-09cc1fc359",
+  "project_id": "20261202-09cc1fc359-P09",
+  "slot": "P09",
+  "name": "音系排序证据簿",
+  "owner": "/root/p09",
+  "claim_event_id": "20261202-09cc1fc359/P09/1",
+  "transaction_id": "7d26eebd-d79e-42c6-b456-0c8edf3d67b9",
+  "attempt_id": "7d26eebd-d79e-42c6-b456-0c8edf3d67b9",
+  "claim_sequence": 1494,
+  "based_on_coordination_commit": "e5e911ded328136f1c1628238a42dc38a2c199f3",
+  "purpose": "教音系学的教师与比较候选发音的研究生",
+  "main_user_action": "编辑每个输入的候选违反数，标出期待胜者，重新求解，并沿证据回到矛盾的原表行。",
+  "core_mechanism": "将严格胜者与每个竞争者比较成 W/L/等号向量；递归选取所有尚无 L 的约束成层并删除已被 W 解释的行。停滞时逐行删除求包含极小的矛盾子集。",
+  "inputs_outputs": "TSV 候选表（输入、候选、胜者、各约束计数）→ 分层排序或带行号矛盾见证、可回放的 JSON 与文本表。",
+  "distinct_from_related_projects": [
+    "登记 de2e237 的 1,249 个 P 文件中无主题命中。既有转导器着重状态映射；此项目反求可解释胜负的约束优先级。"
+  ],
+  "project_path": "strata-tableau--09cc1f--p09",
+  "work_branch": "batch/20261202-09cc1fc359",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:52.399655+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core experiment",
+  "category": "G"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-09cc1fc359",
+  "project_id": "20261202-09cc1fc359-P01",
+  "slot": "P01",
+  "name": "分拆抽样窗",
+  "owner": "/root/p01",
+  "claim_event_id": "20261202-09cc1fc359/P01/1",
+  "transaction_id": "7d26eebd-d79e-42c6-b456-0c8edf3d67b9",
+  "attempt_id": "7d26eebd-d79e-42c6-b456-0c8edf3d67b9",
+  "claim_sequence": 1486,
+  "based_on_coordination_commit": "e5e911ded328136f1c1628238a42dc38a2c199f3",
+  "purpose": "组合抽样研究者",
+  "main_user_action": "改变目标和、倾斜参数，比较拒绝成本与分布",
+  "core_mechanism": "比较独立几何重数的条件 Boltzmann 分拆抽样与整数分拆计数递归的精确采样",
+  "inputs_outputs": "n、倾斜参数、种子→分拆样本、接受率和分布核对",
+  "distinct_from_related_projects": [
+    "不是对实物切段，研究无序整数分拆分布"
+  ],
+  "project_path": "partition-tilt-window--09cc1f--p01",
+  "work_branch": "batch/20261202-09cc1fc359",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:52.399655+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core experiment",
+  "category": "F"
+}

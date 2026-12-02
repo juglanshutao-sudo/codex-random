@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-09cc1fc359",
+  "project_id": "20261202-09cc1fc359-P16",
+  "slot": "P16",
+  "name": "回录之室",
+  "owner": "/root/p16",
+  "claim_event_id": "20261202-09cc1fc359/P16/1",
+  "transaction_id": "7d26eebd-d79e-42c6-b456-0c8edf3d67b9",
+  "attempt_id": "7d26eebd-d79e-42c6-b456-0c8edf3d67b9",
+  "claim_sequence": 1501,
+  "based_on_coordination_commit": "e5e911ded328136f1c1628238a42dc38a2c199f3",
+  "purpose": "愿意戴耳机探索空间共振的观众与声音作者",
+  "main_user_action": "播放一段原创读音与敲击，选定一个房间，逐代将上一代输出送回同一房间，切换第0、1、4、8代或导出一段演出。",
+  "core_mechanism": "用自定短反射与衰减振荡构成离散脉冲响应，每代对前代进行线性卷积、等响处理及有界尾音保留；谱图逐步显示相对放大的房间频带。",
+  "inputs_outputs": "原创音频或本地短 WAV、房间响应、代数 → 代际声音、频谱、按代排列的演出 WAV。",
+  "distinct_from_related_projects": [
+    "three-door-chimes 把同一敲击放入三个并列空间，本作固定同一个响应迭代，上一代音频是下一代的输入；DecayBench 估计混响衰减参数，本作供听者演奏、对照和导出。"
+  ],
+  "project_path": "room-palimsest--09cc1f--p16",
+  "work_branch": "batch/20261202-09cc1fc359",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:52.399655+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core experiment",
+  "category": "A"
+}
