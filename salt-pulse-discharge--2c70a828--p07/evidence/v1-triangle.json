@@ -1,0 +1,50 @@
+{
+  "status": "complete",
+  "flags": [],
+  "discharge_L_s": 10.0,
+  "settings": {
+    "pre_s": [
+      -20.0,
+      0.0
+    ],
+    "post_s": [
+      20.0,
+      40.0
+    ],
+    "mass_mg": 1000.0,
+    "mass_source": "analytical control, defined mass",
+    "slope_mg_L_per_uS_cm": 1.0,
+    "calibration_source": "analytical unit-slope control",
+    "tolerance_uS_cm": 0.01,
+    "max_gap_s": 12.0
+  },
+  "input_points": 7,
+  "pre_points": 3,
+  "post_points": 3,
+  "diagnostics": {
+    "pre_anchor": [
+      -10.0,
+      98.0
+    ],
+    "post_anchor": [
+      30.0,
+      106.0
+    ],
+    "baseline_drift_uS_cm_s": 0.2,
+    "pretrend_uS_cm_s": 0.2,
+    "post_pretrend_max_error_uS_cm": 0.0,
+    "background_max_error_uS_cm": 0.0,
+    "max_observed_gap_s": 10.0,
+    "integrated_bounds_s": [
+      0.0,
+      20.0
+    ],
+    "peak_excess_uS_cm": 10.0,
+    "signed_area_mg_s_L": 100.0
+  },
+  "sha256": {
+    "trace": "da5cf3fd547a879399cc349af03bb73688ec783c5441713285cf8d62fe7ebc46",
+    "review": "511b4e339e75383c7e767da3f5672319f097720aa164d14c18cf728ca9299275"
+  },
+  "schema_version": 1
+}

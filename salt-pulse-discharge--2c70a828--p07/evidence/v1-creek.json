@@ -1,0 +1,50 @@
+{
+  "status": "complete",
+  "flags": [],
+  "discharge_L_s": 11911.647220961415,
+  "settings": {
+    "pre_s": [
+      1.0,
+      150.0
+    ],
+    "post_s": [
+      740.0,
+      850.0
+    ],
+    "mass_mg": 100000000.0,
+    "mass_source": "SD_cal.csv footer 100kg and Notebook 1 variable/table; code comment says 1 kg",
+    "slope_mg_L_per_uS_cm": 0.486498204787315,
+    "calibration_source": "SD_cal.csv seven points; reproduce with python3 probe.py; table/code discrepancy in SOURCES.md",
+    "tolerance_uS_cm": 1.0,
+    "max_gap_s": 2.0
+  },
+  "input_points": 868,
+  "pre_points": 150,
+  "post_points": 111,
+  "diagnostics": {
+    "pre_anchor": [
+      75.5,
+      298.0
+    ],
+    "post_anchor": [
+      795.0,
+      298.009009009009
+    ],
+    "baseline_drift_uS_cm_s": 1.2521207795679775e-05,
+    "pretrend_uS_cm_s": 0.0,
+    "post_pretrend_max_error_uS_cm": 1.0,
+    "background_max_error_uS_cm": 0.9912288939391374,
+    "max_observed_gap_s": 1.0,
+    "integrated_bounds_s": [
+      150.0,
+      740.0
+    ],
+    "peak_excess_uS_cm": 144.9976272311227,
+    "signed_area_mg_s_L": 8395.144529131612
+  },
+  "sha256": {
+    "trace": "d3eee22acf3cfe4b0ebf664afa864d2214126a5f8bc585259e894e1cd20e9bb5",
+    "review": "87f6cf1471b4c459c0958ee421a78040172b009637d9e4b85e7a1fdd3b61691b"
+  },
+  "schema_version": 1
+}
