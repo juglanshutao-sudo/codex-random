@@ -138,6 +138,80 @@ class TestDelta(unittest.TestCase):
         with self.assertRaisesRegex(InputError, "duplicate"):
             read_package(pack(self.out / "dup.deb", tar(payload), tar([*members, members[0]])))
 
+    def test_debian_unicode_records(self):
+        # dpkg and GNU md5sum read the source bytes independently of Deb Delta.
+        root = self.out / "unicode"
+        admin = root / "DEBIAN"
+        admin.mkdir(parents=True)
+        admin.chmod(0o755)
+        name = "etc/zone\u2028three.conf"
+        description = "portable\u2028labels"
+        (root / "etc").mkdir()
+        (root / name).write_bytes(b"local text\n")
+        (admin / "control").write_text(
+            "Package: unicode-review\nVersion: 1\nArchitecture: all\n"
+            "Maintainer: Reviewer <r@example.invalid>\nDescription: " + description + "\n",
+            encoding="utf-8")
+        (admin / "md5sums").write_bytes(subprocess.check_output(["md5sum", name], cwd=root))
+        (admin / "conffiles").write_text("/" + name + "\n", encoding="utf-8")
+        file = self.out / "unicode.deb"
+        output("dpkg-deb", "--root-owner-group", "-Zgzip", "--build", root, file)
+        self.assertEqual(output("dpkg-deb", "-f", file, "Description"), (description + "\n").encode())
+        self.assertEqual(subprocess.check_output(["md5sum", "-c", "DEBIAN/md5sums"], cwd=root),
+                         (name + ": OK\n").encode())
+        actual = json.loads(output(sys.executable, "-B", ROOT / "debdelta.py", "--json", file, file))
+        audited = actual["inputs"][0]["audit"]
+        self.assertEqual(audited["fields"]["description"], description)
+        self.assertEqual(audited["issues"], [])
+        self.assertEqual(audited["conffiles"]["/" + name]["status"], "valid")
+        check, = audited["md5sums"]["checks"]
+        self.assertEqual((check["line"], check["path"], check["status"]), (1, "/" + name, "match"))
+
+    def test_checksum_transitions_independent_oracle(self):
+        before = ROOT / "examples/before.deb"
+        after = ROOT / "examples/after.deb"
+        report = compare(read_package(before), read_package(after))
+        transitions = {r["path"].rsplit("/", 1)[-1]: r for r in report["checksum_transitions"]}
+        self.assertEqual({k: r["change"] for k, r in transitions.items()}, {
+            "a": "introduced-mismatch", "b": "repaired-mismatch",
+            "c": "mismatch-no-longer-verifiable", "d": "newly-observed-mismatch"})
+        self.assertEqual(report["inputs"][0]["decoded"]["data"]["sha256"],
+                         report["inputs"][1]["decoded"]["data"]["sha256"])
+        for file, side in ((before, "left"), (after, "right")):
+            lines = output("dpkg-deb", "-I", file, "md5sums").splitlines()
+            stream = output("dpkg-deb", "--fsys-tarfile", file)
+            for transition in transitions.values():
+                for row in transition[side]["rows"]:
+                    archived = subprocess.check_output(["tar", "-xOf", "-", "." + row["path"]], input=stream)
+                    digest = subprocess.check_output(["md5sum"], input=archived).split()[0].decode()
+                    self.assertEqual(digest, row["actual"])
+                    self.assertEqual(lines[row["line"] - 1], (row["expected"] + "  " + row["path"][1:]).encode())
+
+    def test_coverage_duplicate_and_reorder(self):
+        ctrl = output("dpkg-deb", "-I", LEFT, "control")
+        digest = hashlib.md5(b"ok").hexdigest()
+        a = f"{digest}  a\n".encode()
+        b = f"{digest}  b\n".encode()
+        payload = tar([("./a", b"ok", {}), ("./b", b"ok", {})])
+
+        def package(name, manifest):
+            admin = [("control", ctrl, {})]
+            if manifest is not None:
+                admin.append(("md5sums", manifest, {}))
+            return read_package(pack(self.out / name, payload, tar(admin)))
+
+        base = package("base.deb", a+b)
+        reordered = package("reordered.deb", b+a)
+        self.assertEqual(compare(base, reordered)["checksum_transitions"], [])
+        duplicated = package("dup.deb", a+a+b)
+        row, = compare(base, duplicated)["checksum_transitions"]
+        self.assertEqual((row["change"], row["right"]["status"]), ("verification-lost", "duplicate-declaration"))
+        self.assertEqual([r["line"] for r in row["right"]["rows"]], [1, 2])
+        empty = package("absent.deb", None)
+        rows = compare(empty, base)["checksum_transitions"]
+        self.assertTrue(all(r["left"]["status"] == "manifest-absent" and r["change"] == "verification-gained" for r in rows))
+        self.assertEqual(len(rows), 2)
+
     def test_cli_and_report_roundtrip(self):
         for right, rc in ((LEFT, 0), (RIGHT, 1), (self.out / "absent", 2)):
             p = subprocess.run([sys.executable, "-B", ROOT / "debdelta.py", "--json", LEFT, right], capture_output=True)

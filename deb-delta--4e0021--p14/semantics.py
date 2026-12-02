@@ -5,10 +5,18 @@ import re
 from archives import InputError, root_path
 
 
+def physical_lines(data, errors="strict"):
+    """Split LF-delimited Debian records while retaining non-ASCII filename bytes."""
+    if not data:
+        return []
+    lines = data.decode("utf-8", errors).removesuffix("\n").split("\n")
+    return [line.removesuffix("\r") for line in lines]
+
+
 def control_fields(data):
     values = {}
     key = None
-    for line in data.decode("utf-8").rstrip("\n").splitlines():
+    for line in physical_lines(data.rstrip(b"\n")):
         if line.startswith((" ", "\t")) and key:
             values[key] += "\n" + line
             continue
@@ -45,13 +53,13 @@ def audit(package):
             issues.append(dict(source="data.tar", path=path, issue="duplicate-payload-path"))
 
     def records(file):
-        return files.get("/" + file, b"").decode("utf-8", "surrogateescape").splitlines()
+        return physical_lines(files.get("/" + file, b""), "surrogateescape")
 
     checks = []
     listed = set()
     for i, line in enumerate(records("md5sums"), 1):
         match = re.fullmatch(r"([0-9a-fA-F]{32})  (.+)", line)
-        if not match or line[-1:].isspace():
+        if not match or line.endswith((" ", "\t", "\r", "\v", "\f")):
             issues.append(dict(source="md5sums", line=i, issue="malformed-line"))
             continue
         try:
@@ -79,10 +87,10 @@ def audit(package):
 
     conffiles = {}
     for i, line in enumerate(records("conffiles"), 1):
-        line = line.rstrip()
+        line = line.rstrip(" \t\r\v\f")
         mode = "managed"
-        if line.startswith("remove-on-upgrade") and line[17:18].isspace():
-            mode, line = "remove-on-upgrade", line[18:].lstrip()
+        if line.startswith("remove-on-upgrade") and line[17:18] in (" ", "\t"):
+            mode, line = "remove-on-upgrade", line[18:].lstrip(" \t")
         try:
             if not line.startswith("/"):
                 raise InputError("conffile must have absolute path")
@@ -110,3 +118,53 @@ def audit(package):
                        any(entry["type"] in ("file", "hardlink", "contiguous") for entry in entries))
     return dict(fields=fields, conffiles=conffiles, md5sums=dict(present="/md5sums" in files,
                 checks=checks, unlisted_paths=unchecked), issues=issues)
+
+
+def checksum_transitions(audits):
+    """Join usable declaration rows by path. Preserve evidence when policy cannot infer repair."""
+    indexes = []
+    for audit_result in audits:
+        manifest = audit_result["md5sums"]
+        rows_by_path = defaultdict(list)
+        for row in manifest["checks"]:
+            rows_by_path[row["path"]].append(row)
+        indexes.append((manifest["present"], rows_by_path))
+
+    def evidence(index, path):
+        present, rows_by_path = index
+        rows = rows_by_path.get(path, [])
+        if len(rows) > 1:
+            status = "duplicate-declaration"
+        elif rows:
+            status = rows[0]["status"]
+        else:
+            status = "undeclared" if present else "manifest-absent"
+        return dict(status=status, rows=rows)
+
+    transitions = []
+    for path in sorted(indexes[0][1].keys() | indexes[1][1].keys()):
+        old, new = (evidence(index, path) for index in indexes)
+        before, after = old["status"], new["status"]
+        if before == after:
+            # Only line positions drift when the same declarations are reordered.
+            def facts(side):
+                return sorted((row["status"], row["expected"], row["actual"] or "") for row in side["rows"])
+            if before == "match" or facts(old) == facts(new):
+                continue
+            change = "evidence-changed"
+        elif (before, after) == ("mismatch", "match"):
+            change = "repaired-mismatch"
+        elif (before, after) == ("match", "mismatch"):
+            change = "introduced-mismatch"
+        elif after == "mismatch":
+            change = "newly-observed-mismatch"
+        elif before == "mismatch":
+            change = "mismatch-no-longer-verifiable"
+        elif after == "match":
+            change = "verification-gained"
+        elif before == "match":
+            change = "verification-lost"
+        else:
+            change = "status-changed"
+        transitions.append(dict(path=path, change=change, left=old, right=new))
+    return transitions

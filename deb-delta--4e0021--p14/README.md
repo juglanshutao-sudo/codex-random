@@ -56,6 +56,24 @@ Boundaries are 64 MiB per input and per decoded tar, 25,000 headers per indexed 
 
 - **V0.** Built a genuine package, rewrote only the compressed data member with GNU ar, and asked dpkg-deb to decode both. Separate compressed hashes produced the same decoded tar hash. Repeat with `python3 -B evidence/probe.py`. [Captured output](evidence/v0.txt)
 - **V1.** Integrated layered comparison, MD5/conffile checks and an offline CLI. Rebuild with `python3 examples/build.py /tmp/p14-build`. Both rebuilt packages matched the distributed examples byte for byte on the tested toolchain. Run `python3 -B evidence/baseline.py` and `python3 -B test_debdelta.py`. Tests independently read both tar streams through dpkg-deb and selected file bytes through GNU tar. Additional generated cases cover malformed headers, order, long names, duplicate paths, hardlinks, missing declarations and gzip/XZ/Zstandard. [Test transcript](evidence/tests.txt)
-- **Open comparison gap.** An integrity warning currently identifies a line and path. For a changed package with hundreds of declarations, summarizing *which previous mismatches were repaired or introduced* still requires reconciling the two inputs' audit lists. Independent review should exercise this workflow on re-ordered declarations.
+- **V1 comparison gap recorded before review.** At V1 an integrity warning identified a line and path. For a changed package with hundreds of declarations, summarizing *which previous mismatches were repaired or introduced* required reconciling the two inputs' audit lists. Independent review exercised this workflow on re-ordered declarations.
 
-All source, example text, script comments, fixture generator and the two generated example packages are original and distributed under the [MIT license](LICENSE). Tool binaries are system dependencies and are not bundled. Python is PSF licensed, dpkg-deb and GNU binutils/tar/coreutils are GPL family tools, and the zstd CLI is obtained separately. Exact dpkg/ar/tar/zstd versions appear in the independent baseline. No remote package download or installation is needed.
+All source, example text, script comments, fixture generator and the generated example packages are original and distributed under the [MIT license](LICENSE). Tool binaries are system dependencies and are not bundled. Python is PSF licensed, dpkg-deb and GNU binutils/tar/coreutils are GPL family tools, and the zstd CLI is obtained separately. Exact dpkg/ar/tar/zstd versions appear in the independent baseline. No remote package download or installation is needed.
+
+### V2 · Physical records in control metadata
+
+The reviewer built a package whose Description contains U+2028 and another with a correctly checksummed U+2028 in its filename. Both exposed the same failure in Python Unicode line splitting. V2 parses physical LF records, supports ordinary CRLF terminators and preserves Unicode characters inside names and field values. Both original cases now exit 0 on self-comparison with empty audit issues; the same truncated input still exits 2. The additional regression builds an actual dpkg package containing that character in its control field, MD5 path and conffile declaration. It checks the description with dpkg-deb and its file with GNU md5sum. [Independent findings](reviews/independent.md) · [Replayed observations](evidence/v2-replay.txt) · [V2 tests](evidence/v2-tests.txt)
+
+### V3 · Compare integrity across builds
+
+校验声明顺序改变时，按安装路径对应两侧结果。`checksum_transitions` 保留两边的原始行号、声明值、计算值与状态。只有旧状态为 mismatch 且新状态为 match 才判定修复。删除声明会失去验证能力，报告会单列这种变化。
+
+```sh
+python3 -B debdelta.py examples/before.deb examples/after.deb
+python3 -B examples/build_transitions.py /tmp/p14-new-checks
+python3 -B test_debdelta.py
+```
+
+The new pair has identical payload streams. Reordering and changing only the manifest introduced a mismatch for a, repaired b, removed the declaration for previously stale c, and first exposed a mismatch for d. Each row links to both sides' original declaration evidence. Duplicate declarations retain every occurrence and prevent a verified-repair classification. Matching paths that remain verified and line-order-only changes produce no integrity transition. A malformed row lacking a usable pathname stays in the per-input audit. The original example report now includes this additive field.
+
+Both new demo packages reproduced byte-for-byte. The reviewer’s independent reordered two-file pair also yielded a introduced-mismatch (lines 1→2) and b repaired-mismatch (2→1). The ten final tests read effective digests with GNU md5sum on dpkg-deb/GNU tar payload output and compare the archived declaration lines. [Readable report](evidence/transitions.txt) · [Reopenable JSON](evidence/transitions.json) · [Final test run](evidence/v3-tests.txt)

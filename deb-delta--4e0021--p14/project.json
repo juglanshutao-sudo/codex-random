@@ -11,7 +11,7 @@
   "inputs_outputs": "Two .deb files \u2192 readable and machine-readable findings with reproducible examples.",
   "project_path": "deb-delta--4e0021--p14",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V3",
   "keywords": [
     "Debian",
     "binary packages",
@@ -28,7 +28,15 @@
     "evidence/demo.txt",
     "evidence/demo.json",
     "evidence/baseline.txt",
-    "evidence/tests.txt"
+    "evidence/tests.txt",
+    "evidence/v2-replay.txt",
+    "evidence/v2-tests.txt",
+    "evidence/transitions.json",
+    "evidence/transitions.txt",
+    "evidence/v3-tests.txt"
   ],
-  "review": []
+  "review": [
+    "reviews/independent.md"
+  ],
+  "name": "Deb Delta"
 }

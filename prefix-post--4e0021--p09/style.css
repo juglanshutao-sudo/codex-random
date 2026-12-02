@@ -47,7 +47,7 @@ button:focus-visible,
 select:focus-visible,
 input:focus-visible,
 summary:focus-visible,
-.node:focus-visible rect {
+.node:focus-visible rect:not(.hitArea) {
   outline: 3px solid #007990;
   outline-offset: 3px;
 }
@@ -491,9 +491,7 @@ dialog::backdrop {
     width: 100%;
     padding: 14px;
   }
-  .orders {
-    order: -1;
-  }
+
   .panel h3 {
     font-size: 26px;
   }
@@ -518,3 +516,8 @@ dialog::backdrop {
     scroll-behavior: auto;
   }
 }
+
+#archiveStatus { overflow-wrap: anywhere; }
+.archive > div { min-width: 0; }
+.node rect.hitArea { fill: transparent; stroke: none; pointer-events: all; }
+#orderCount { white-space: normal; text-align: right; }

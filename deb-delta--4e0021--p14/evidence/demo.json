@@ -315,5 +315,35 @@
         ]
       }
     }
+  ],
+  "checksum_transitions": [
+    {
+      "path": "/usr/share/lantern/message",
+      "change": "introduced-mismatch",
+      "left": {
+        "status": "match",
+        "rows": [
+          {
+            "path": "/usr/share/lantern/message",
+            "line": 1,
+            "expected": "1b4779220502c99482fb3c8042e5523e",
+            "actual": "1b4779220502c99482fb3c8042e5523e",
+            "status": "match"
+          }
+        ]
+      },
+      "right": {
+        "status": "mismatch",
+        "rows": [
+          {
+            "path": "/usr/share/lantern/message",
+            "line": 1,
+            "expected": "1b4779220502c99482fb3c8042e5523e",
+            "actual": "27a5a9e09a65f3ed7f7b8d83d96780e4",
+            "status": "mismatch"
+          }
+        ]
+      }
+    }
   ]
 }

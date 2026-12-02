@@ -5,7 +5,7 @@ import json
 import sys
 
 from archives import InputError, first_difference, read_package, sha
-from semantics import audit
+from semantics import audit, checksum_transitions
 
 PHASES = {
     "/preinst": "before unpack", "/postinst": "configuration after unpack",
@@ -113,7 +113,7 @@ def compare(a, b):
                                      for k, t in pkg.tars.items()}, audit=inspected))
     return dict(schema="deb-delta/1", identical=equal, first_package_difference=first_difference(a.raw, b.raw),
                 first_decoded_differences={r: first_difference(a.tars[r].raw, b.tars[r].raw) for r in a.tars},
-                inputs=sources, findings=results)
+                inputs=sources, findings=results, checksum_transitions=checksum_transitions(audits))
 
 
 def human(report):
@@ -131,6 +131,12 @@ def human(report):
                 lines.append(f"    {check['path']!r}: declared {check['expected']}, computed {check['actual']}")
     if not report["identical"]:
         lines.append(f"First differing package byte: {report['first_package_difference']} (zero-based)")
+    for item in report["checksum_transitions"]:
+        sides = []
+        for side in (item["left"], item["right"]):
+            numbers = ",".join(str(row["line"]) for row in side["rows"]) or "none"
+            sides.append(f"{side['status']} (md5sums lines {numbers})")
+        lines.append(f"{item['change']}  {ascii(item['path'])}  {sides[0]} -> {sides[1]}")
     for row in report["findings"]:
         context = [row["source"]]
         if "path" in row:

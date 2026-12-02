@@ -36,7 +36,7 @@ $("close").onclick = () => $("modal").close();
 $("guide").onclick = () =>
   modal(
     "Rules of the Post",
-    `<p>Win the three-office tour by earning more postage than the rival in total. You always open an office. Each shift gives its clerk one action, then play passes.</p><ul><li>Choose a live dispatch. West requires an address starting with 0, East starts with 1, and Any accepts either.</li><li><b>Direct</b> mails a whole terminal. Its address and all possible descendants leave the market. Earnings equal the listed fee minus traffic multiplied by the final address length.</li><li><b>Branch &amp; hold</b> mails the 0 child. Its 1 sibling stays yours through your next turn, then returns to the common circuit if unused. You pay one extra bit per message.</li><li><b>Pass</b> advances the clock, releases the next bulletin and may expire an old one. A dispatch labelled “last shift” expires before the rival acts.</li><li>An office closes at its shift limit or when the last route is mailed. Unused reserves score zero. The complete arrival schedule is public to both clerks.</li></ul><p>Undo restores your preceding decision and the rival’s reply. Save edition exports a portable replay. Open edition accepts a saved campaign. Replay turns lets you inspect each position without changing play.</p>`,
+    `<p>Win the three-office tour by earning more postage than the rival in total. You always open an office. Each shift gives its clerk one action, then play passes.</p><ul><li>Choose a live dispatch. West requires an address starting with 0, East starts with 1, and Any accepts either.</li><li><b>Direct</b> mails a whole terminal. Its address and all possible descendants leave the market. Earnings equal the listed fee minus traffic multiplied by the final address length.</li><li><b>Branch &amp; hold</b> mails the 0 child. Its 1 sibling stays yours through your next turn, then returns to the common circuit if unused. You pay one extra bit per message.</li><li><b>Pass</b> advances the clock, releases the next bulletin and may expire an old one. A dispatch marked “Last chance” expires before you can act again.</li><li>An office closes at its shift limit or when the last route is mailed. Unused reserves score zero. The complete arrival schedule is public to both clerks.</li></ul><p>Undo restores your preceding decision and the rival’s reply. Save edition exports a portable replay. Open edition accepts a saved campaign. Replay turns lets you inspect each position without changing play.</p>`,
   );
 function district(d) {
   return d === "0" ? "West · 0" : d === "1" ? "East · 1" : "Any district";
@@ -71,7 +71,8 @@ function diagram(s, selected, interactive) {
           ? "you"
           : "rival";
       const can = interactive && t.live && Post.usable(s, t) && !Post.ended(s);
-      nodes += `<g class="node ${t.live ? "" : "sent"} ${held ? "sealed" : ""} ${selected === code ? "selected" : ""}" ${can ? `data-route="${code}" role="button" tabindex="0" aria-label="Choose route ${code}"` : ""}><rect x="${x}" y="${t.y - 12}" width="${code.length * 9 + 15}" height="24" rx="3"/><text x="${x + 6}" y="${t.y + 5}">${code}</text><text class="statusText" style="fill:#35554d;font-size:11px" x="${x + code.length * 9 + 21}" y="${t.y + 4}">${desc}</text></g>`;
+      const targetWidth = code.length * 9 + 22 + desc.length * 7;
+      nodes += `<g class="node ${t.live ? "" : "sent"} ${held ? "sealed" : ""} ${selected === code ? "selected" : ""}" ${can ? `data-route="${code}" role="button" tabindex="0" aria-label="Choose route ${code}"` : ""}><rect class="hitArea" x="${x - 2}" y="${t.y - 17}" width="${targetWidth}" height="34"/><rect x="${x}" y="${t.y - 12}" width="${code.length * 9 + 15}" height="24" rx="3"/><text x="${x + 6}" y="${t.y + 5}">${code}</text><text class="statusText" style="fill:#35554d;font-size:11px" x="${x + code.length * 9 + 21}" y="${t.y + 4}">${desc}</text></g>`;
       return t.y;
     }
     const children = [walk(code + "0"), walk(code + "1")];
@@ -108,13 +109,16 @@ function refresh() {
   const orders = Post.openOrders(s);
   if (!orders.some((o) => o.id === orderId)) orderId = orders[0]?.id;
   $("cards").innerHTML = "";
-  $("orderCount").textContent = over ? "Closed" : `${orders.length} open`;
+  $("orderCount").textContent = over ? "Closed" : `Shift ${s.tick + 1}/${office.turns} · ${orders.length} open`;
   for (const o of over ? [] : orders) {
     const b = document.createElement("button");
     b.className = "order " + (o.id === orderId ? "active" : "");
     b.setAttribute("aria-pressed", String(o.id === orderId));
     b.dataset.order = o.id;
-    b.innerHTML = `<span>${o.name} <small>#${o.id}</small></span><b>${o.fee} fee</b><small>${district(o.district)} · traffic ${o.frequency}</small><small>${o.close === s.tick + 1 ? "Last shift" : `Closes after ${Math.min(o.close, office.turns)}`}</small>`;
+    const closesAfter = Math.min(o.close, office.turns);
+    const chances = Math.ceil((closesAfter - s.tick) / 2);
+    const deadline = chances === 1 ? "Last chance" : `${chances} turns left`;
+    b.innerHTML = `<span>${o.name} <small>#${o.id}</small></span><b>${o.fee} fee</b><small>${district(o.district)} · traffic ${o.frequency}</small><small>${deadline} · ends ${closesAfter}</small>`;
     b.onclick = () => {
       orderId = o.id;
       refresh();
@@ -339,6 +343,22 @@ $("review").onclick = () => {
   $("scrub").oninput = frame;
   selectLeg();
 };
+const compactLayout = matchMedia("(max-width: 740px)");
+function arrangeWorkbench() {
+  const workbench = document.querySelector(".workbench");
+  const first = workbench.querySelector(compactLayout.matches ? ".orders" : ".map");
+  if (workbench.firstElementChild !== first) workbench.prepend(first);
+}
+arrangeWorkbench();
+compactLayout.addEventListener("change", () => {
+  const focused = document.activeElement;
+  const focusedRoute = focused.dataset.route;
+  const focusedOrder = focused.dataset.order;
+  arrangeWorkbench();
+  refresh();
+  const control = focusedRoute ? document.querySelector(`[data-route="${focusedRoute}"]`) : focusedOrder ? document.querySelector(`[data-order="${focusedOrder}"]`) : focused;
+  if (control?.isConnected) control.focus({preventScroll: true});
+});
 refresh();
 announce(
   warning ||
