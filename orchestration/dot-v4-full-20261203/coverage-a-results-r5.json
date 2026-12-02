@@ -1,0 +1,22 @@
+{
+  "task": "coverage-a",
+  "revision": 5,
+  "baseline": "9e8fb3fea3cd0077ddff8a890b8120a559c1eb6d",
+  "independent": true,
+  "batches": [
+    {
+      "id": "20261201-6e0609a3",
+      "index": "16/16 and batch report reviewed; all have run/review metadata",
+      "representative": "Kerf Tree P11",
+      "tested": "Bundled cabinet successful, nestbox 6 parts, bench 13 operations. Independent area balance 225000 = 207000 + 2700 + 15300 mm². Known impossible kerf classified infeasible (exit 3) at normal budget and unknown (exit 4) at zero budget.",
+      "disposition": "No repair needed in tested scope; physical cut/fit not verified, consistent with documentation."
+    },
+    {
+      "id": "20261201-a27f6d49",
+      "index": "16/16 and batch report reviewed; Decay metadata work not repeated",
+      "representative": "DXF Arcbook P08",
+      "tested": "JSON handle 33 length and area match 60+10π and 300+25π; filtered handle 34 CSV two rows, open area blank, signed sweep −3π/2 and radius 10.",
+      "disposition": "No repair needed in tested scope; external CAD host/tilted OCS and fuzz not evaluated."
+    }
+  ]
+}
