@@ -1,0 +1,20 @@
+{
+  "parent": "dot-v4-full-20261203",
+  "inbound": "V4 原批次群发 r1",
+  "task_id": "228c491e5f-r1-p10-draft",
+  "revision": 1,
+  "batch_id": "20261201-228c491e5f",
+  "mode": "deepen_existing",
+  "target": "/root/p10",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "write_scope": "only original P10 project implementation, tests and documentation",
+  "acceptance": "Repair stale-tab overwrite and recover both intended edits",
+  "attempt": "collaboration.followup_task to the verified original P10 child; list_agents confirmed running and original author explicitly accepted",
+  "actual_receipt": "Read 03-p10-repair at f1c65db2 and matched dc7b5d3a in clean new worktree; inspected the A/B traces. Implement atomic compare-and-write, conflict export and draft reload, then exercise concurrency, migration, repeated edits and touch.",
+  "states": {
+    "dispatch": "accepted",
+    "development": "implementing",
+    "review": "original defect independently reproduced",
+    "save": "baseline on main"
+  }
+}
