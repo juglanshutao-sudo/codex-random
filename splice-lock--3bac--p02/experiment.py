@@ -49,6 +49,8 @@ def rows_for_trial(weights, books):
             assert book.scan(t["clean_bits"])[0] == message
             assert trace(complements[name], message, drop, HORIZON)["delay"] == t["delay"]
             row[name] = t["delay"]
+            row[name + "_censor"] = t["censor"]
+            row["followup"] = t["available_followup"]
         rows.append(row)
     return rows
 

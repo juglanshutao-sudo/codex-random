@@ -25,6 +25,7 @@ python3 -B experiment.py --out reproduced
 所有试次均保留。12 位后仍未恢复的 L、M 试次分别有 0 和 56 个。均值使用 min(T,12)，实际命中时刻未知的试次在原始 CSV 中留空。四符号消息的独立全枚举检查覆盖 4,608 个「消息、删除位、码本」组合。整词匹配与逐位解码在每个组合上都给出同一结果，其中 1,331 项到达消息结尾时仍未恢复。
 
 - [冻结的实验协议](PROTOCOL.md) 包含假设、配对抽样、时钟与判据。SHA-256 为 `ac851a2c4c3401156bc7cf1e689f0534cf4cef4430915b33c69d285b190f50d1`。
+- V2 根据独立方法审查补全逐对 CSV。`L`、`M` 是恢复位数，`L_censor`、`M_censor` 记录截尾原因，`followup` 是实际可观察的后续位数。第 12 位恰好恢复时保留数值 12，超过观察窗口时保留空数值和 `horizon`。
 - [配对原始数据](evidence/paired.csv)、[逐窗口生存计数](evidence/survival.csv)、[枚举结果](evidence/exhaustive.csv)、[机器可读汇总](evidence/summary.json)。
 - [示例输出](evidence/trace.json)、[V0 运行记录](evidence/v0.txt)、[外部参照与差距](REFERENCES.md)。
 
