@@ -50,3 +50,27 @@ sha256sum evidence/*.png
 ```
 
 **Disposition** — accepted for these V1 print and digital gameplay criteria. The browser exercise used localhost because the managed Chromium policy blocks file URLs. This was a single reviewer's simulated two-player playthrough. Physical printing, cutting and unaided play by two human participants remain untested.
+
+## Final V3 retest
+
+**Accepted at `4fb869b37c1a29d6566601b8773b10cd458ef7ec`.** The six plates now have larger bold storage and forecast payouts. Four labeled steps on the third sheet make the resolution sequence easy to consult during play. The rules example distinguishes payment for the old plate from the decision about the new one. I opened all four print renders and reproduced their PNGs directly from the two issued PDFs with PyMuPDF at 1.35×, byte for byte. The PDFs still comprise 3+1 A4 pages. Deck and rules PDF SHA-256s are `11f198bb3a902ed26dd4b7b874147f1b4f34c801abc22a1aa3618307cfdd4185` and `826e9937bacaf57add8feb33b542e457f8b4bf0f59d152cb0d4d0f88a2cba4f6`.
+
+I opened the desktop second-round decision, mobile fifth-round decision and live resolution screenshots. The A/B order is explicit, the actual action is marked, the alternative margins use the current winner’s perspective, and the mobile section retains all three choices. I replayed the V1 probe to 7/17 through round six, then reopened its saved game in a fresh mobile page. I selected each of the five eligible rounds and compared the displayed final scores and signed margin changes in all three columns with a separate calculation. All 15 pairs matched. Legal next-hand outcomes counted A/B as 12/13, 5/11, 5/4, 3/1 and 0/1 respectively. The supplied 5,832 prefix checks and 45 alternative checks also passed. This remains digital play by a single reviewer.
+
+```sh
+cd /workspace/review60/V3-P09
+python -B /tmp/review-60-visual-P09/table_probe.py "$PWD"
+python -B /tmp/review-60-visual-P09/review_final.py "$PWD"
+node src/check.cjs
+sha256sum evidence/{deck-*,rules-1,replay-*,table-resolution}.png print/{deck,rules}.pdf
+```
+
+| Final inspected PNG | SHA-256 |
+| --- | --- |
+| `deck-1.png` | `47e2b8d64058c51df74b87cfc1ef3170d014c73a38e6a6f4cc1a8dbea8cc6484` |
+| `deck-2.png` | `4d761bde6a670753f0adcf5fec5ef0667e2c3546a0369a3f0315caeaccdcdaed` |
+| `deck-3.png` | `7c9395a6d96c1b3c4030d58158192da63f3afa10e52564e982c5898ff77a76f9` |
+| `rules-1.png` | `811b613860907811fb1c85fe024b6495ef4d8e48544887e5e5c67ee0bdbd60b8` |
+| `table-resolution.png` | `40968e0e0c27ae8e3d05788d8df4aa161233eb35d9dd214fbff6259053d0fe07` |
+| `replay-decision.png` | `481f0551bfe943d4214f96656edcaa660345eaea1c1e8b4e30f6c0b3d277cdd4` |
+| `replay-mobile.png` | `3b4c21f5f7bd21edbd0df9a9cf444055d2a8e87bd3b4a8aadb6aa15c835482d9` |

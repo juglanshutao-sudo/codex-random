@@ -94,3 +94,116 @@ print(f'finite integer coordinate 10^400: exit={p.returncode} {p.stderr.strip()}
 ```
 
 </details>
+
+## V3 独立最终复验 · 通过
+
+评审任务 `/root/p15`，冻结源码提交 **398f0987f3f8b416085f5c35b5183f42d7faf3a2**，根目录 `/workspace/review60/V3-P16`。实际检查新 `certificates.py`（SHA-256 35ed416b885e52ca449a104adff291fb7bb53d93f886f9133217a37cb6d51531）、新数字解析器与 CLI `--verify` 路径。新核验器复用简单面环输入校验，独立用并查集构建联通关系，并沿给定原始面验证证书，未调用主分析器。复核时未修改任何被评源码或样本。
+
+- **P16-S1 关闭。** 包括 `1_0` 的 3 种无效 OBJ 坐标被拒，退出 2。另测合法的 `+.5E-1`、`-2.` 和 `1e+400`，均通过。
+- **P16-S2 关闭。** 以 2、3、4 维坐标依次输入 10 的 400 次方的十进制整数、`1e+500` 和 `2.5e-800`，9 种情况均通过，退出 0。
+- 重新生成四组标签/面序/绕序的双环面连通和、三孔环面与 Klein 瓶，12 个样本的不变量与定向证明再次逐边通过。三扇夹点诊断正确。独立 CLI 读回 V1 原版 Szilassi 报告，两个快照保存的报告逐字节一致，摘要为 1c3f4444aa52629ea51596bcea1683a5b02e6f3e8b47e80cad4158b1404735d9。
+- 原始报告、整分量翻转、同时旋转/反转/调换三个边界圈、整条 Klein 瓶冲突回路逆行均获接受。改错一个翻转定位边 (3,9)，遗漏一圈定位 4 条遗漏边，改错 χ、冲突异或、坏顶点、片组、整数/布尔类型或孤立区间均拒绝（退出 1）。
+- 写入相同面索引和行号、移动所有三维顶点后原证书仍通过；仅在 OBJ 首行前加入注释即检测到 face_lines 不符。故证书绑定组合拓扑声明及 OBJ 行号，不跟踪几何位置或完整文件字节。混合有效/无效分量的正确报告可通过核验，同时叠加 `--require manifold` 时依约退出 1。
+- 从外部工作目录重新运行全套 18 项，全部通过。项目自带的有理数判据与穷举脚本报告 1,024 个报告重放成功。独立复验未发现注册范围内遗留阻塞项。本结论限上述冻结源码、组合语义与运行环境 CPython 3.12.14。
+
+实际命令如下，两个评审脚本的代码分别附于本报告 V1、V3 两节。
+
+```sh
+cd /tmp/review-60-system-P16
+python -B final.py /workspace/review60/V3-P16
+python -B -m unittest discover -s /workspace/review60/V3-P16/tests -v
+python -B /workspace/review60/V3-P16/tests/oracle.py
+cmp /workspace/review60/V1-P16/evidence/szilassi-report.json /workspace/review60/V3-P16/evidence/szilassi-report.json
+```
+
+<details><summary>V3 独立验收脚本 final.py</summary>
+
+```python
+import copy
+import json
+from pathlib import Path
+import subprocess
+import sys
+root=Path(sys.argv[1])
+project=[sys.executable,'-B',str(root/'hemisphere.py')]
+path=Path('certificate.json')
+def cmd(args, expected, input=None):
+    p=subprocess.run(project+list(map(str,args)),input=input,text=True,capture_output=True)
+    assert p.returncode==expected and 'Traceback' not in p.stderr, (args,p.returncode,p.stderr)
+    return p
+def fresh(mesh):
+    return json.loads(cmd([mesh,'--json'],0).stdout)
+def check(label,mesh,report,code,extra=()):
+    path.write_text(json.dumps(report))
+    p=cmd([mesh,'--verify',path,'--json',*extra],code)
+    print(label, p.returncode, p.stderr.strip() or p.stdout.strip().replace('\n',''))
+    if code==0:
+        assert json.loads(p.stdout)['verified'] is True
+    return p
+
+# Reuse only the completed independent generators and topological checks from V1.
+exec(Path('audit.py').read_text().split("bad='v 1_0")[0])
+for token in ['1_0','1e','+NaN']:
+    obj=f'v {token} 0 0\nv 0 1 0\nv 0 0 1\nf -3 -2 -1\n'
+    cmd(['-','--format','obj'],2,obj)
+for token in ['+.5E-1','-2.','1e+400']:
+    obj=f'v {token} 0 0\nv 0 1 0\nv 0 0 1\nf -3 -2 -1\n'
+    cmd(['-','--format','obj','--require','manifold'],0,obj)
+for dimension in [2,3,4]:
+    for v in [str(10**400),'1e+500','2.5e-800']:
+        coords=','.join([v]+['0']*(dimension-1))
+        body='{"vertices":['+','.join(['['+coords+']']*3)+'],"faces":[[0,1,2]]}'
+        cmd(['-','--format','json','--require','manifold'],0,body)
+print('P16-S1/S2: 3 invalid OBJ forms rejected; 3 valid OBJ forms and 9 JSON profiles accepted.')
+# Reopen original report, check allowed global flips and OBJ row mapping.
+old=json.loads((root/'evidence/szilassi-report.json').read_text())
+mesh=root/'examples/szilassi.obj'
+check('V1 Szilassi report on V3 source mesh',mesh,old,0,('--require','closed-orientable'))
+alt=copy.deepcopy(old)
+c=alt['components'][0]
+c['flip_faces']=sorted(set(c['face_ids'])-set(c['flip_faces']))
+check('global reversal',mesh,alt,0)
+obj=mesh.read_text()
+source=Path('edit.obj')
+source.write_text('\n'.join('v 999 99 9' if row.startswith('v ') else row for row in obj.splitlines())+'\n')
+check('coordinates moved',source,old,0)
+source.write_text('# new provenance row\n'+obj)
+check('OBJ line provenance changed',source,old,1)
+changed=copy.deepcopy(old)
+changed['components'][0]['flip_faces']=[2]
+check('one invalid reversal',mesh,changed,1)
+for name,faces in [('double',double),('holes',holes),('klein',tiled(7,6,True))]:
+    mesh=Path(name+'.json')
+    mesh.write_text(json.dumps(faces))
+    report=fresh(mesh)
+    check(name+' native',mesh,report,0)
+    c=report['components'][0]
+    if name=='double':
+        c['chi']+=1
+        check(name+' chi corrupted',mesh,report,1)
+    elif name=='holes':
+        loops=c['boundary_loops']
+        c['boundary_loops']=[loop[1:-1]+loop[:2] for loop in reversed([q[::-1] for q in loops])]
+        check('all loops reversed, reordered, rotated',mesh,report,0)
+        c['boundary_loops'].pop()
+        check('omitted boundary',mesh,report,1)
+    else:
+        cy=c['conflict_cycle']
+        c['conflict_cycle']=[dict(step, **{'from':step['to'],'to':step['from']}) for step in reversed(cy)]
+        check('whole conflict walk reversed',mesh,report,0)
+        c['conflict_cycle'][0]['xor']^=1
+        check('parity invalid',mesh,report,1)
+mesh=Path('mixed.json')
+mesh.write_text(json.dumps({'vertex_count':600,'faces':[[0,1,2],[0,3,4],[0,5,6],[50,51,52]]}))
+mixed=fresh(mesh)
+check('mixed invalid and valid',mesh,mixed,0)
+check('correct certificate fails declared manifold gate',mesh,mixed,1,('--require','manifold'))
+for field,val in [('F',True),('bad_vertices',[]),('edge_connected_sheets',[[0,1,2]])]:
+    false=copy.deepcopy(mixed);false['components'][0][field]=val
+    check('mixed false '+field,mesh,false,1)
+mixed['unused_vertex_ranges']=[]
+check('false sparse provenance',mesh,mixed,1)
+
+```
+
+</details>

@@ -1362,6 +1362,20 @@
     "path": "cam-folio--55f5--p16"
   },
   {
+    "title": "灯芯账 · Candle Invoice",
+    "summary": "两枚骰分别推进燃线与补入蜡库。抵达窗口且蜡够方可交单，余蜡逐夜熔损；六夜结清违单费。",
+    "category": "B",
+    "status": "已完成并通过独立复验",
+    "source": "candle-invoice--60acf055--p12/project.json",
+    "source_sha256": "a8c6981b0cc332b324e43e1e5746904bcd0e080c46370234c4e697feb420c954",
+    "project_id": "20261201-60acf055-P12",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "print/rulebook.pdf",
+    "batch_id": "20261201-60acf055",
+    "path": "candle-invoice--60acf055--p12"
+  },
+  {
     "title": "Cantilever Club",
     "summary": "逐接触面对上方整叠算力矩与支承区间，三关种子货架、双向配重及逐手重演",
     "category": "B",
@@ -1419,6 +1433,20 @@
     "run": "python3 -B render.py --seed 619 --width 768 --fps 24 --out edition",
     "batch_id": "20261201-fadabdc2",
     "path": "carbon-chorus--fadabdc2--p10"
+  },
+  {
+    "title": "押色 · Carbon Escrow",
+    "summary": "六轮一次性暗投竞价，获版者入库或挂版预测下一轮赢家，套准印处理平价。",
+    "category": "B",
+    "status": "已完成并通过独立复验",
+    "source": "carbon-escrow--60acf055--p09/project.json",
+    "source_sha256": "c7a52d11b9f17fbe688cca53fbb0b89fa4795c8439d2f0b579c270f0df83c388",
+    "project_id": "20261201-60acf055-P09",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "print/deck.pdf",
+    "batch_id": "20261201-60acf055",
+    "path": "carbon-escrow--60acf055--p09"
   },
   {
     "title": "Carbon Rosette · 复写花盘",
@@ -4950,6 +4978,21 @@
     "path": "helium-cup--68f0cdf3--p06"
   },
   {
+    "title": "半边验面台 · Hemisphere Topology",
+    "summary": "半边关联、顶点 link 多重图、相邻面绕序异或约束与闭路证书，导出边界及满足前提的曲面亏格。",
+    "category": "G",
+    "status": "已完成并通过独立复验",
+    "source": "hemisphere-topology--60acf055--p16/project.json",
+    "source_sha256": "77753a559ed67dca80dd9c4f2d925822c86d0888396fedecc443bd8d1b21203c",
+    "project_id": "20261201-60acf055-P16",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/verify-v3.txt",
+    "run": "python -B hemisphere.py examples/szilassi.obj --require closed-orientable",
+    "batch_id": "20261201-60acf055",
+    "path": "hemisphere-topology--60acf055--p16"
+  },
+  {
     "title": "Hex Courier · 六角邮差",
     "summary": "六角回合图受周期淹没，带取送先后约束及最短通关证书",
     "category": "B",
@@ -6457,6 +6500,20 @@
     "run": "python3 disk.py example.csv frozen",
     "batch_id": "20261201-a9e47c31",
     "path": "lift-calendar--a9e47c31--p04"
+  },
+  {
+    "title": "Lift Pyramid · 可逆整数图像金字塔",
+    "summary": "整样本镜像延拓下的可逆整数 5/3 预测与更新，逐层行列分解、精确重建和子带编辑。",
+    "category": "G",
+    "status": "已完成并通过独立复验",
+    "source": "lift-pyramid--60acf055--p15/project.json",
+    "source_sha256": "19ad7261593d20940fe57f57fac406202999f804502549063dbfa4d4c4326470",
+    "project_id": "20261201-60acf055-P15",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/cli-v3.txt",
+    "batch_id": "20261201-60acf055",
+    "path": "lift-pyramid--60acf055--p15"
   },
   {
     "title": "候梯时间研究所",
@@ -12990,6 +13047,20 @@
     "path": "slit-ballet--ece7--p10"
   },
   {
+    "title": "缝光乐团 · Slit Orchestra",
+    "summary": "以手工编排的齿、弧与锯口构成三幕光学声轨。逐行积分实际 PNG 的透光面积，经有限狭缝和局部去直流生成 PCM。",
+    "category": "A",
+    "status": "已完成并通过独立复验",
+    "source": "slit-orchestra--60acf055--p10/project.json",
+    "source_sha256": "c7a4d69bac0332cd6f6ad379fb374d63e5e4b5ce0d5cfd229a0e7c8fcd5f9733",
+    "project_id": "20261201-60acf055-P10",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "release/slit-orchestra.wav",
+    "batch_id": "20261201-60acf055",
+    "path": "slit-orchestra--60acf055--p10"
+  },
+  {
     "title": "盘点时隙 · Slot Census",
     "summary": "标签定址随机位、按空单碰撞观测调整整帧、配对预算受限成本",
     "category": "F",
@@ -15258,6 +15329,20 @@
       "离线游戏"
     ],
     "path": "twist-domino--af1d--p09"
+  },
+  {
+    "title": "打烊之前的两张嘴",
+    "summary": "两份原创中文台词用短轨补休、公开发令、一拍共吸和齐读在六个会合点重聚。同一计时表生成两种节奏的全谱、独立分谱及逐拍排练文本。",
+    "category": "A",
+    "status": "已完成并通过独立复验",
+    "source": "two-mouths-at-closing--60acf055--p11/project.json",
+    "source_sha256": "556f63405a14629042d58930b333c7092a50d7d0c6cf97b959964e9b4a1640ab",
+    "project_id": "20261201-60acf055-P11",
+    "version": "V3",
+    "review": "review.md",
+    "demo": "edition/standard/full.pdf",
+    "batch_id": "20261201-60acf055",
+    "path": "two-mouths-at-closing--60acf055--p11"
   },
   {
     "title": "Type Tide",

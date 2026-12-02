@@ -1,0 +1,21 @@
+$ hemisphere.py szilassi.obj --verify szilassi-report.json
+Verified mesh certificate (components=1, faces=7).
+exit 0
+[edit] claim only face 2 reverses
+$ hemisphere.py szilassi.obj --verify changed.json
+hemisphere: certificate mismatch: component 0: flips leave edge (3, 9) inconsistently wound
+exit 1
+$ hemisphere.py mobius.json --json -o proof.json
+
+exit 0
+$ hemisphere.py mobius.json --verify proof.json
+Verified mesh certificate (components=1, faces=5).
+exit 0
+[edit] invert the parity claim on the first edge of the conflict circuit
+$ hemisphere.py mobius.json --verify changed.json
+hemisphere: certificate mismatch: component 0.conflict_cycle.xor disagrees with the mesh
+exit 1
+[edit] remove the boundary circuit
+$ hemisphere.py mobius.json --verify changed.json
+hemisphere: certificate mismatch: component 0: boundary loops omit 10 edges
+exit 1
