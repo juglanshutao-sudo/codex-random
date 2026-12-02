@@ -51,3 +51,20 @@ console.log('Largest permitted bar',maximum,'ms (warm cache)',Math.round(perform
 verify(strategy([8,8,8,8,8,8]));verify(strategy([3,2]));
 assert.throws(()=>analyze(Array(20).fill(90)));assert.throws(()=>replay([2],[[0,1],[0,0]]));
 assert.deepEqual(replay([2,2],[[0,0]]),[[2,2],[]]);assert(!valid([2,3]));assert.equal(size([1]),1);
+// Reference families: square B2 leaves two equal arms, and each nonterminal arm
+// bite has an exact mirror reply. Two-row adjacent lengths are losing.
+const {patternNote}=await import('../proof-view.mjs');
+let mirrorReplies=0;
+for(let n=2;n<=6;n++){
+  const square=Array(n).fill(n),arms=bite(square,[1,1]);
+  assert.deepEqual(analyze(square).move,[1,1]);assert.match(patternNote(arms),/Mirror/);
+  for(const [r,c] of safeMoves(arms)){
+    const halved=bite(arms,[r,c]),restored=bite(halved,[c,r]);
+    assert(analyze(halved).win);assert(!analyze(restored).win);mirrorReplies++;
+  }
+}
+for(let n=2;n<=8;n++){
+  assert(!analyze([n,n-1]).win);
+  if(n>2)assert.match(patternNote([n,n-1]),/Two-row/);
+}
+console.log('5 square openings, '+mirrorReplies+' certified mirror replies, 7 two-row losing shapes.');

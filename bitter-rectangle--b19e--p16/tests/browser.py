@@ -9,7 +9,8 @@ from threading import Thread
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / 'evidence'
+EVIDENCE = Path(os.environ.get('BITTER_EVIDENCE',ROOT / 'evidence'))
+EVIDENCE.mkdir(parents=True,exist_ok=True)
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -38,7 +39,7 @@ def main():
             page.goto(url)
             expect(page.locator('#batch-title')).to_have_text('First Batch')
             page.evaluate('document.fonts.ready');inspect_layout(page)
-            page.screenshot(path=EVIDENCE/'desktop-v1.png')
+            page.screenshot(path=EVIDENCE/'desktop-v3.png')
             page.locator('#rules').click();expect(page.get_by_role('dialog')).to_be_visible();page.keyboard.press('Escape')
             # Preview correctly lights the 2x2 southeast rectangle at D2.
             page.locator('[data-r="1"][data-c="3"]').hover();assert page.locator('.preview').count()==4
@@ -66,7 +67,7 @@ def main():
                 page.locator('#restart').click();expect(page.locator('#turn-title')).to_have_text('Bite 01')
                 page.locator('#hint').click();expect(page.locator('#turn-title')).to_have_text('Opening bar');page.locator('#replay').click()
                 if index==0:
-                    page.evaluate('scrollTo(0,0)');page.screenshot(path=EVIDENCE/'won-v1.png')
+                    page.evaluate('scrollTo(0,0)');page.screenshot(path=EVIDENCE/'won-v3.png')
                 if index<5:page.locator('#hint').click()
             page.reload();page.locator('#campaign').click()
             assert page.locator('.level-option b').all_inner_texts()==['✓']*6
@@ -79,7 +80,27 @@ def main():
             page.locator('#replay').click();page.locator('#restart').click();expect(page.locator('#safe-count')).to_have_text('0')
             mobile=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1,reduced_motion='reduce').new_page()
             mobile.goto(url);mobile.evaluate('document.fonts.ready');inspect_layout(mobile)
-            mobile.screenshot(path=EVIDENCE/'mobile-v1.png')
+            mobile.screenshot(path=EVIDENCE/'mobile-v3.png')
+            # Mirror Cut's certified B2 leaves two arms. Explore two different replies,
+            # return to the opening, then take the very same bite on the live board.
+            mobile.locator('#campaign').tap();mobile.locator('[data-level="2"]').tap()
+            click_hint(mobile);mobile.locator('summary').tap();mobile.locator('#explore').tap()
+            mobile.get_by_role('button',name='B2',exact=True).tap()
+            expect(mobile.locator('.pattern')).to_contain_text('Mirror arms')
+            assert len(mobile.locator('.proof-edge').all())==6
+            mobile.screenshot(path=EVIDENCE/'mirror-branches-v3.png')
+            mobile.get_by_role('button',name='D1',exact=True).tap()
+            expect(mobile.locator('.proof-edge')).to_have_text('A4')
+            mobile.locator('#proof-back').tap();mobile.get_by_role('button',name='A2',exact=True).tap()
+            expect(mobile.locator('.proof-edge')).to_have_text('B1')
+            mobile.locator('.proof-edge').tap();expect(mobile.locator('.proof-status')).to_have_text('Only poison remains')
+            mobile.locator('#close').tap();expect(mobile.locator('#bite-count')).to_have_text('0')
+            mobile.locator('.suggest').tap();expect(mobile.locator('#bite-count')).to_have_text('2')
+            mobile.locator('#replay').tap();mobile.locator('#restart').tap()
+            expect(mobile.locator('#turn-note')).to_have_text('You took B2.')
+            mobile.locator('#replay').tap()
+            mobile.locator('#campaign').tap();mobile.locator('[data-level="0"]').tap()
+            print('PASS: mobile proof tree, 6 opponent branches, D1→A4 and A2→B1 mirrors, terminal node, reversible exploration, live B2 and replay.')
             mobile.locator('[data-r="2"][data-c="3"]').tap()
             expect(mobile.locator('#bite-count')).to_have_text('2');mobile.locator('#restart').tap();mobile.locator('#confirm').tap()
             expect(mobile.locator('#bite-count')).to_have_text('0')

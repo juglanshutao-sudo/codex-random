@@ -18,8 +18,8 @@
     "transposition",
     "impartial game"
   ],
-  "status": "审查中",
-  "version": "V1",
+  "status": "待独立终验",
+  "version": "V3",
   "demo": "index.html",
   "run": "python -m http.server 8000",
   "research": false,
@@ -30,7 +30,14 @@
     "evidence/desktop-v1.png",
     "evidence/mobile-v1.png",
     "demo/first-batch.txt",
-    "evidence/v1-sources.sha256"
+    "evidence/v1-sources.sha256",
+    "evidence/v2-recovery.txt",
+    "evidence/v3-engine.txt",
+    "evidence/v3-browser.txt",
+    "evidence/desktop-v3.png",
+    "evidence/mobile-v3.png",
+    "evidence/mirror-branches-v3.png",
+    "evidence/v3-sources.sha256"
   ],
   "v1_source_commit": "121397e9a09c7b84f88af5b3707ed612d43114c3"
 }

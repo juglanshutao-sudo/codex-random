@@ -2,13 +2,17 @@ import {bite,coord,levels,replay,size,valid} from './engine.mjs';
 const $=id=>document.getElementById(id);
 const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
 const storeKey='bitter-rectangle.1';
-const worker=new Worker(new URL('./worker.mjs',import.meta.url),{type:'module'});
-let seq=0;
-const jobs=new Map();
-worker.onmessage=({data})=>{const job=jobs.get(data.id);if(!job)return;jobs.delete(data.id);data.error?job.reject(Error(data.error)):job.resolve(data.value);};
-worker.onerror=()=>{for(const job of jobs.values())job.reject(Error('Solver unavailable'));jobs.clear();};
-function ask(action,rows){
-  return new Promise((resolve,reject)=>{const id=++seq;jobs.set(id,{resolve,reject});worker.postMessage({id,action,rows});});
+import {ask,useLocal} from './worker-client.mjs';
+import {explore} from './proof-view.mjs';
+const badgeKey=i=>'bitter-rectangle.badge.'+i;
+function mergeWins(state){
+  try{
+    for(let i=0;i<levels.length;i++){
+      if(state.wins.includes(i))localStorage.setItem(badgeKey(i),'1');
+      else if(localStorage.getItem(badgeKey(i))==='1')state.wins.push(i);
+    }
+  }catch{/* In-memory badges remain available in private storage contexts. */}
+  return state;
 }
 const startState=()=>({level:0,rows:[...levels[0].rows],moves:[],wins:[]});
 function restore(){
@@ -21,17 +25,17 @@ function restore(){
     return s;
   }catch{return startState();}
 }
-let s=restore(), frames=replay(s.rows,s.moves), cursor=null, hint=null, pending=false, problem='', revision=0;
-let focusCell=[0,1],aiTicket=0;
+let s=mergeWins(restore()), frames=replay(s.rows,s.moves), cursor=null, hint=null, pending=false, problem='', revision=0;
+let focusCell=[0,1],aiTicket=0,failedAction=null;
 const current=()=>frames.at(-1);
 const ended=()=>size(current())<=1;
 const human=()=>s.moves.length%2===0;
 const won=()=>ended()&&(current().length?!human():human());
-const save=()=>{try{localStorage.setItem(storeKey,JSON.stringify(s));}catch{/* Play remains available while storage is full or disabled. */}};
+const save=()=>{try{localStorage.setItem(storeKey,JSON.stringify(mergeWins(s)));}catch{/* Play remains available while storage is full or disabled. */}};
 function newGame(level,rows){
   s={level,rows:[...rows],moves:[],wins:s.wins};frames=[s.rows];cursor=null;resetFeedback();closeDialog();save();render();
 }
-function resetFeedback(){revision++;aiTicket++;pending=false;hint=null;problem='';}
+function resetFeedback(){revision++;aiTicket++;pending=false;hint=null;problem='';failedAction=null;}
 function addMove(m,keyboard=false){
   const prev=current(),next=bite(prev,m);s.moves.push(m);frames.push(next);resetFeedback();
   if(ended()&&won()&&s.level!==null&&!s.wins.includes(s.level))s.wins.push(s.level);
@@ -46,7 +50,7 @@ async function computerTurn(){
     if(ticket!==aiTicket||ended()||human())return;
     // Replay is read-only. The live game may finish its pending computer move in the background.
     addMove(choice.move,document.activeElement?.classList.contains('piece')&&cursor===null);
-  }catch{if(ticket===aiTicket){problem='The solver could not complete this turn. Reload the page to retry.';render();}}
+  }catch{if(ticket===aiTicket){failedAction='move';problem='The solver stopped before the chocolatier could reply. Your bite is saved.';render();}}
 }
 function playCell(r,c,keyboard=false){
   if(cursor!==null||ended()||!human())return;
@@ -117,6 +121,7 @@ function render(){
     title='Your bite.';note=step?'The chocolatier took '+coord(s.moves.at(-1))+'. Choose your next square.':'Choose any safe square on the bar.';
   } else {title='Their bite.';note='The chocolatier is choosing a square.';}
   $('turn-title').textContent=title;$('turn-note').textContent=problem||note;
+  $('solver-recovery').hidden=!failedAction||isReplay;
   const hb=$('hint'),rb=$('restart');
   if(isReplay){hb.innerHTML='← Previous';rb.innerHTML='Next →';hb.disabled=step===0;rb.disabled=step===s.moves.length;}
   else if(ended()){hb.innerHTML=s.level!==null&&s.level<levels.length-1&&won()?'Next bar →':'Play again';hb.disabled=false;rb.innerHTML='View replay';rb.disabled=false;}
@@ -132,21 +137,23 @@ function renderHint(){
   const headline=win?'Winning bite · '+coord(move):'No forced win';
   const note=win?'This bite leaves a losing position for the chocolatier.':'Every safe bite gives the chocolatier a winning reply. '+coord(move)+' delays defeat longest.';
   const rowsList=replies.map(([a,b])=>'<li>'+a+' → '+(b??'poison only')+'</li>').join('');
-  box.innerHTML='<strong>'+headline+'</strong><p>'+note+'</p><details><summary>Inspect proof</summary><p>'+plies+' safe bites to the forced finish with fastest wins and longest resistance.</p><p>'+(win?'After '+coord(move)+', each opponent bite and your answer':'Each of your bites and the winning reply')+'</p>'+(rowsList?'<ul class="reply-list">'+rowsList+'</ul>':'<p>Only poison remains.</p>')+'<button class="text-btn" id="certificate">Download strategy tree</button></details>';
-  $('certificate').onclick=downloadProof;
+  box.innerHTML='<strong>'+headline+'</strong><p>'+note+'</p><details><summary>Inspect proof</summary><p>'+plies+' safe bites to the forced finish with fastest wins and longest resistance.</p><p>'+(win?'After '+coord(move)+', each opponent bite and your answer':'Each of your bites and the winning reply')+'</p>'+(rowsList?'<ul class="reply-list">'+rowsList+'</ul>':'<p>Only poison remains.</p>')+'<div class="proof-actions"><button class="outline" id="explore">Explore branches</button><button class="text-btn" id="certificate">Download strategy tree</button></div></details>';
+  $('certificate').onclick=()=>openProof(false);
+  $('explore').onclick=()=>openProof(true);
 }
-async function downloadProof(){
+async function openProof(interactive){
   const token=revision,rows=current();
   try{
     const proof=await ask('certificate',rows);if(token!==revision||cursor!==null)return;
+    if(interactive){explore(proof,showDialog);return;}
     const url=URL.createObjectURL(new Blob([JSON.stringify(proof,null,2)],{type:'application/json'}));
     const a=document.createElement('a');a.download='bitter-strategy-'+rows.join('-')+'.json';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
-  }catch{problem='Could not generate the proof. Try the hint again.';render();}
+  }catch{if(token===revision&&cursor===null){failedAction=interactive?'explore':'certificate';problem='The solver could not generate this proof.';render();}}
 }
 async function showHint(){
-  const token=revision;pending=true;render();
+  const token=revision;pending=true;problem='';failedAction=null;render();
   try{const data=await ask('hint',current());if(token!==revision||cursor!==null)return;hint=data;}
-  catch{if(token===revision)problem='The solver is unavailable. Reload to try again.';}
+  catch{if(token===revision){failedAction='hint';problem='The solver could not read this position. Retry or use the local solver.';}}
   finally{if(token===revision){pending=false;render();}}
 }
 function showDialog(kicker,title,html){
@@ -155,6 +162,7 @@ function showDialog(kicker,title,html){
 }
 function closeDialog(){if($('dialog').open)$('dialog').close();}
 function campaign(){
+  mergeWins(s);
   showDialog('CAMPAIGN','Select a bar','<p>Six opening positions. Win a match to mark the bar complete.</p><div class="level-list">'+levels.map((l,i)=>'<button class="level-option" data-level="'+i+'"><small>'+l.tag+'</small><span>'+l.name+'</span><small>'+l.rows[0]+' × '+l.rows.length+'</small><b>'+(s.wins.includes(i)?'✓':s.level===i?'In play':'')+'</b></button>').join('')+'</div>');
   $('dialog-body').querySelectorAll('[data-level]').forEach(el=>el.onclick=()=>{const id=+el.dataset.level;if(id===s.level){closeDialog();return;}newGame(id,levels[id].rows);});
 }
@@ -190,4 +198,14 @@ grid.onkeydown=e=>{
   const dest=grid.querySelector('[data-r="'+nr+'"][data-c="'+nc+'"]');
   if(dest){grid.querySelector('[tabindex="0"]')?.setAttribute('tabindex','-1');dest.tabIndex=0;dest.focus();}
 };
+function recover(local){
+  const action=failedAction;if(!action)return;
+  if(local)useLocal();
+  failedAction=null;problem='';render();
+  if(action==='move')computerTurn();
+  else if(action==='certificate'||action==='explore')openProof(action==='explore');
+  else showHint();
+}
+$('retry-solver').onclick=()=>recover(false);
+$('local-solver').onclick=()=>recover(true);
 render();if(!human()&&!ended())computerTurn();
