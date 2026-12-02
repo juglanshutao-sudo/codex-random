@@ -120,11 +120,24 @@ class Series:
         if (not indices or indices[0] != 0 or indices[-1] != self.n - 1 or
                 any(b <= a for a, b in zip(indices, indices[1:]))):
             raise ValueError("indices must span the series and strictly increase")
-        sse = math.fsum((self.v[i] - self._estimate(a, b, i))**2
-                        for a, b in zip(indices, indices[1:]) for i in range(a + 1, b))
+        residuals = []
+        for a, b in zip(indices, indices[1:]):
+            span = self.x[b] - self.x[a]
+            for i in range(a + 1, b):
+                # Work with local signal differences. A distant outlier must
+                # not erase an otherwise exactly representable residual.
+                left = (self.x[b] - self.x[i]) / span
+                right = (self.x[i] - self.x[a]) / span
+                residuals.append(math.fsum((left * (self.y[i] - self.y[a]),
+                                            right * (self.y[i] - self.y[b]))))
+        scale = max(map(abs, residuals), default=0.0)
+        rmse = 0.0
+        if scale:
+            scaled_sum = math.fsum((r / scale) ** 2 for r in residuals)
+            rmse = scale * math.sqrt(scaled_sum / self.n)
         ref = self._pixels(range(self.n), width, height)
         reduced = self._pixels(indices, width, height)
-        return {"rmse": math.sqrt(sse / self.n)*self.y_span,
+        return {"rmse": rmse,
                 "pixel_loss": len(ref ^ reduced) / len(ref | reduced)}
 
 

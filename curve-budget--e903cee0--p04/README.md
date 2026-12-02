@@ -40,3 +40,7 @@ These counts describe a deterministic grid. They give no estimate of event preva
 ## Iterations
 
 [Development and verification record](docs/iterations.md)
+
+### How much does the display change the result?
+
+For the saved sine witness, the winner on occupied pixels changes when width goes from 96 to 192 at a fixed height of 40. Among all 160 sine conditions, 30 strict rankings reversed at that wider size. The selected vertices and their reconstruction errors stay the same. Run `python cameras.py --out /tmp/curve-cameras` to reproduce the four-size follow-up. [640 paired measurements](results/cameras.csv)
