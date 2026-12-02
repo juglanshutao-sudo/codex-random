@@ -1,0 +1,15 @@
+{
+  "title": "Integer Volume · 整数格子的有向体积",
+  "project_id": "20261201-789b5e3a-P16",
+  "slot": "P16",
+  "category": "G",
+  "mechanism": "模素数消元和 Hadamard 界下确定唯一性，通过 CRT 恢复有符号整数，用独立 Bareiss 校验证书",
+  "purpose": "整数线性代数开发者核验大型整数矩阵行列式",
+  "status": "awaiting_review",
+  "version": "V1",
+  "run": "python3 volume.py examples/oriented-basis.json",
+  "demo": "evidence/oriented-basis.cert.json",
+  "review": "awaiting_review",
+  "evidence": ["evidence/v0-trace.txt", "evidence/v1-run.txt", "evidence/benchmark-v1.csv", "evidence/grid-4x4.cert.json", "evidence/v1-source.sha256", "evidence/iterations.md"],
+  "owner": "/root/p16"
+}
