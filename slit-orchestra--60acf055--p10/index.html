@@ -19,11 +19,18 @@
 <label for="seek" class="sr">Seek the reel in seconds</label><input id="seek" type="range" min="0" max="36" step=".001" value="0">
 <a href="release/slit-orchestra.wav" download>Download master WAV ↓</a></aside></section>
 <details id="bench"><summary>Splice bench <span>Edit the plate at the playhead</span></summary>
-<p>Pause or seek to a passage. Apply a half-second cut, listen again, then save the changed plate and reel. Edits end at the movement boundary.</p>
+<p>Seek to a passage and choose a cut. A cut stops at the next movement boundary.</p>
 <div class="controls"><label>Cut <select id="operation"><option value="mute">Erase to constant exposure</option><option value="widen">Widen clear edges by 5 px</option><option value="comb">Replace with 250 Hz teeth</option></select></label>
+<label>Duration <select id="length"><option value="1000">⅛ s</option><option value="2000">¼ s</option><option value="4000" selected>½ s</option><option value="8000">1 s</option></select></label>
 <button id="apply" disabled>Apply cut</button><button id="undo" disabled>Restore master</button></div>
 <p id="notice" role="status">Loading plates…</p>
-<div class="exports"><button id="saveplate" disabled>Save active PNG ↓</button><button id="savewav" disabled>Save edited WAV ↓</button></div>
+<div id="rehearsal" hidden><h3>Rehearse a cut</h3>
+<div class="controls"><label>Passage <select id="cue"></select></label><button id="listenA">A · Master</button><button id="listenB">B · Edit</button></div>
+<p class="hint">Both passes start 0.10 s before the cut and finish 0.20 s after it, within this movement.</p></div>
+<h3>Keep your work</h3><div class="exports"><button id="sessionSave" disabled>Save session ↓</button><label class="openfile">Open session <input id="sessionOpen" type="file" accept=".json,application/json" disabled></label>
+<a id="example" href="release/second-pass.slit.json" download="second-pass.slit.json">Example session ↓</a></div>
+<p class="hint">A session saves the cut order and playhead. Opening one replaces the working edit.</p>
+<div class="exports"><button id="saveplate" disabled>Save working PNG ↓</button><button id="savewav" disabled>Save edited WAV ↓</button></div>
 </details>
 <footer><span>SLIT ORCHESTRA &nbsp; / &nbsp; MONO</span><span>8,000 rows per second &nbsp; · &nbsp; 3-row slit</span></footer>
 </main><audio id="audio" preload="auto" src="release/slit-orchestra.wav"></audio><script src="room.js"></script>

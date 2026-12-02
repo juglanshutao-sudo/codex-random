@@ -1,12 +1,14 @@
 """Offline mechanism and release checks. Uses manufactured plates and real PNGs."""
 import hashlib
+import json
 import tempfile
 import wave
 from pathlib import Path
 from PIL import Image
 import numpy as np
+from session_render import render
 from src.reader import read_plate, scan, edit
-from src.score import NAMES, RATE, WIDTH
+from src.score import NAMES, RATE, WIDTH, SECONDS
 
 ROOT=Path(__file__).resolve().parent
 def rms(x):return float(np.sqrt(np.mean(np.square(x.astype(float)))))
@@ -67,5 +69,25 @@ def run(tmp):
     except ValueError:pass
     else:raise AssertionError('wrong geometry accepted')
     print('Rejected input overwrite, even slit and wrong geometry. Original plate SHA-256 unchanged.')
+    session=ROOT/'release'/'second-pass.slit.json'
+    output=tmp/'edition'
+    count,total=render(session,paths[0].parent,output)
+    assert (count,total)==(3,288000)
+    with wave.open(str(output/'edited.wav')) as audio:
+        altered=np.frombuffer(audio.readframes(total),'<i2')
+    assert np.array_equal(altered,scan(sorted((output/'plates').glob('*.png'))))
+    assert not np.array_equal(altered,pcm)
+    print(f'Example session: three cuts, 288000 decoded samples, WAV SHA-256 {digest(output/"edited.wav")}.')
+    for error in ('source hash','final cut'):
+        recipe=json.loads(session.read_text())
+        if error=='source hash':recipe['sources'][0]='wrong'
+        else:recipe['cuts'][-1]['to']=3*RATE*SECONDS
+        bad=tmp/'invalid.json'
+        bad.write_text(json.dumps(recipe))
+        try:render(bad,paths[0].parent,tmp/'partial-edition')
+        except ValueError:pass
+        else:raise AssertionError(f'invalid {error} accepted')
+        assert not (tmp/'partial-edition').exists()
+        print(f'Invalid {error}: rejected; no output directory created.')
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as directory:run(Path(directory))

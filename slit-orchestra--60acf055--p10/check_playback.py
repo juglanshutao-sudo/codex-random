@@ -1,4 +1,5 @@
 """Play the released WAV through FFplay and compare the ALSA device's PCM capture."""
+import argparse
 import os
 from pathlib import Path
 import subprocess
@@ -6,7 +7,9 @@ import tempfile
 import wave
 
 root = Path(__file__).resolve().parent
-source = root / 'release/slit-orchestra.wav'
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('wav',nargs='?',type=Path,default=root/'release/slit-orchestra.wav')
+source=parser.parse_args().wav
 with tempfile.TemporaryDirectory() as directory:
     location = Path(directory)
     output = location / 'played.raw'

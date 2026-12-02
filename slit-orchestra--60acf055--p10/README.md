@@ -14,7 +14,17 @@
 
 ## 改一处，听它如何变化
 
-在时间轴定位到开头附近的活动声部，例如 1.20 s。打开 **Splice bench**，选择 **Replace with 250 Hz teeth** 并点 **Apply cut**。接下来半秒的原谱会变成等距黑白齿，播放听到匀速方波音。**Erase** 将该段涂成恒定灰度，**Widen** 向两侧各扩大 5 像素的透光区。每次剪辑限制在当前一幕，播放器保留其余两幕。**Save active PNG** 保存当前乐章，**Save edited WAV** 保存整卷。切换到另一幕时 PNG 导出也随之切换。刷新会丢弃未导出的修改；**Restore master** 恢复全卷。
+在时间轴定位到开头附近的活动声部，例如 1.20 s。打开 **Splice bench**，选择 **Replace with 250 Hz teeth** 并点 **Apply cut**。接下来半秒的原谱会变成等距黑白齿，播放听到匀速方波音。**Erase** 将该段涂成恒定灰度，**Widen** 向两侧各扩大 5 像素的透光区。时长可选 ⅛、¼、½ 或 1 秒，每次剪辑限制在当前一幕，播放器保留其余两幕。**Save working PNG** 保存当前乐章，**Save edited WAV** 保存整卷。切换到另一幕时 PNG 导出也随之切换。刷新会丢弃未导出的修改；**Restore master** 恢复全卷。
+
+### 带着剪辑稿排练
+
+将 [Second pass 排练稿](release/second-pass.slit.json) 下载到本机，在剪辑台用 **Open session** 打开。它删去了第 0.115 s 处的第一齿、拓宽第 16.695 s 的走廊回声，又在第 26.240 s 插入了四分之一秒的均匀锯齿。在 **Rehearse a cut** 的菜单选择任一笔，按 **A · Master** 与 **B · Edit**。两次从同一位置播放，均带 0.10 秒前奏和 0.20 秒尾音，遇到乐章边缘会截短。播放器按浏览器时钟暂停，设备缓冲和事件调度可影响两个片段实际听到的末端。镜窗的 MASTER / EDIT 与实际试听版本同步；**Play reel** 继续播放当前整卷编辑稿。
+
+**Save session** 将全部笔画、三张底片的 SHA-256 和读头行号存为 JSON。下一次打开时，读片器从原谱开始，依次重画每一笔。重叠的几次操作会按原有顺序重演。打开有效稿会替换工作稿，可事先保存当前版本。坏文件或底片指纹不符时保留现有编辑。每份稿支持 256 笔，输入限 128 KiB。也可以从命令行把同一份稿重绘为三张 PNG 并输出整部 WAV。
+
+```sh
+python session_render.py release/second-pass.slit.json release/plates second-pass-edition
+```
 
 用图像编辑器可以直接修改 [三张可解码的原谱](release/plates)。每张 1152 × 8000，横排 12 条，每条宽 96 像素，一条一秒。纵向向下扫描，再向右换条。白透光，黑遮光，灰色按比例透光。保存原尺寸的无损灰度 PNG 或不透明 RGB/RGBA PNG。例如第一幕 4.040–4.740 s 对应 x=384…479、y=320…5919。图上改一行就改变一个输入采样；纸面每幅 32 ms 图放大并转为从左向右阅读。纸面的动态包络与刻度用于定位，读片器使用无标注的原谱。
 
@@ -44,11 +54,11 @@ python pack_room.py standalone.html
 
 ## 检查记录
 
-[离线核验](evidence/verification.txt) 包含恒亮静音、32 行周期、单行脉冲、狭缝展宽、成品重建、局部剪辑边界以及拒绝覆盖输入。1000 Hz 测试纹的 RMS 在狭缝从 1 行拓宽到 9 行时降至约 11.1%。原作 288000 个采样逐一重建相同。印张 3 页，420 × 297 mm，按实际尺寸打印。已实际渲染并逐页检查；此版未试印实体纸张。[分镜一](evidence/folio-1.png) · [分镜二](evidence/folio-2.png) · [分镜三](evidence/folio-3.png)
+[离线核验](evidence/verification.txt) 包含恒亮静音、32 行周期、单行脉冲、狭缝展宽、成品重建、局部剪辑边界以及拒绝覆盖输入。1000 Hz 测试纹的 RMS 在狭缝从 1 行拓宽到 9 行时降至约 11.1%。原作 288000 个采样逐一重建相同。印张 3 页，420 × 297 mm，按实际尺寸打印。已采用嵌入的 Bitstream Vera 字体重新渲染并逐页检查；此版未试印实体纸张。[分镜一](evidence/folio-1.png) · [分镜二](evidence/folio-2.png) · [分镜三](evidence/folio-3.png)
 
-[放映室操作记录](evidence/room-session.txt) 验证播放、暂停、三幕跳转、修改、导出和还原。浏览器导出的编辑稿经 Python 独立读回，与浏览器导出的整卷 WAV 在本次测试中最大差 0 个 PCM 计数。可在安装 Playwright 和 Chromium 后用 `python check_room.py /tmp/slit-screens` 重做。浏览器测试载入单文件版的实际 HTML 内容。[手机](evidence/room-mobile.png) · [剪辑台](evidence/room-edit.png) · [CLI 实录](evidence/cli.txt)
+[放映室操作记录](evidence/room-session.txt) 验证播放、暂停、三幕跳转、四次连续修改、等长 A/B 排练、错误稿保留、关闭放映室后重开工程，以及从三张编辑谱重演。浏览器导出的编辑稿经 Python 独立读回，与浏览器导出的整卷 WAV 在本次测试中最大差 0 个 PCM 计数。可在安装 Playwright 和 Chromium 后用 `python check_room.py /tmp/slit-screens` 重做。浏览器测试载入单文件版的实际 HTML 内容。[手机](evidence/room-mobile.png) · [剪辑台](evidence/room-edit.png) · [CLI 实录](evidence/cli.txt)
 
-[完整播放记录](evidence/playback.txt) 使用 FFplay 播放全卷，经 Linux ALSA 的文件设备截取输出并匹配完整 PCM 字节序列。Linux 上有 FFplay、SDL 的 ALSA 后端与 ALSA 文件设备时，运行 `python check_playback.py` 复核。这里核验数字输出，现场扬声器和实体胶片放映机尚未实测。
+[完整播放记录](evidence/playback.txt) 使用 FFplay 播放全卷，经 Linux ALSA 的文件设备截取输出并匹配完整 PCM 字节序列。Linux 上有 FFplay、SDL 的 ALSA 后端与 ALSA 文件设备时，运行 `python check_playback.py` 复核。[示例变奏播放记录](evidence/edited-playback.txt) 也覆盖完整 36 秒，可在重演后用 `python check_playback.py second-pass-edition/edited.wav` 复核。这里核验数字输出，现场扬声器和实体胶片放映机尚未实测。
 
 ## 三个参照与取舍
 
@@ -56,4 +66,4 @@ python pack_room.py standalone.html
 - Daphne Oram Trust 记载 Oramics 以玻璃上的波形和胶片上的音高、力度控制轨组合声音。三条并排笔迹借鉴了分声部阅读，读片时则在同一行内直接求和；将笔迹横移而保持透光总量会得到相同的声音。[The Oramics Machine](https://www.daphneoram.org/oramicsmachine/)
 - BFI 对变密与变面积声轨的说明描述了透射光、狭缝以及改变光束宽度的记录方式。本作同时支持灰度与透光宽度，给出 1 行亮脉冲及多种狭缝宽度测试。固定速度的离散积分省去了真实胶片的曝光曲线、抖动、光学散射与噪声。[BFI Film Sound](https://www.bfi.org.uk/features/all-about-film-sound-how-we-restore-it)
 
-设计采用 Codex Designer 的自主设计方法与 Wish 参考，取自 feat/codex-wish-native 分支的本地副本。方案比较、实际迭代与审查状态见 [iterations.md](iterations.md)。本项目的源码、声谱和图像由 P10 为本批创作，未另附独立再分发许可证。第三方库保留各自的许可。参照作品仅作研究，未复制其图像、音频或字体文件。负责人为 P10。
+设计采用 Codex Designer 的自主设计方法与 Wish 参考，取自 feat/codex-wish-native 分支的本地副本。方案比较、实际迭代与审查状态见 [iterations.md](iterations.md)。本项目的源码、声谱和图像由 P10 为本批创作，未另附独立再分发许可证。第三方库保留各自的许可。PDF 嵌入 ReportLab 随附的 Bitstream Vera 字体子集，条件见 [字体许可](Vera-LICENSE.txt)。三个艺术参照仅作研究。负责人为 P10。
