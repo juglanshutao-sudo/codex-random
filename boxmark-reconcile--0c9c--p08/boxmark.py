@@ -139,7 +139,42 @@ def witness(code, reads):
     return dict(code=code, check=checksum(code[:10]), choices=evidence)
 
 
+def explain_conflict(reads, common):
+    """Show how two individually viable readings fail together."""
+    local_codes = {}
+    support = {}
+    for name, read in reads.items():
+        _, examples, support[name] = solve(read["domains"], 1)
+        local_codes[name] = examples[0]
+    differences = []
+    for i in range(11):
+        a, b = reads["A"]["domains"][i], reads["B"]["domains"][i]
+        if a == b and support["A"][i] == support["B"][i]:
+            continue
+        differences.append(dict(position=i+1, a_token=reads["A"]["tokens"][i],
+                                b_token=reads["B"]["tokens"][i], a_valid=support["A"][i],
+                                b_valid=support["B"][i], common_glyphs=common[i]))
+    count = prod(map(len, common))
+    result = dict(kind="checksum_after_intersection" if count else "disjoint_positions",
+                  common_combinations=count, individual_witnesses=local_codes,
+                  positions=differences)
+    if count:
+        # Each slot overlaps but no assignment passes; show one rejected assignment.
+        example = "".join(domain[0] for domain in common)
+        result["rejected_example"] = dict(observation=example,
+                                          observed_digit=example[-1], **checksum(example[:10]))
+    return result
+
+
 def reconcile(first, second=None, *, allow_a=(), allow_b=(), limit=8):
+    """Reconcile text readings. Invalid API options raise ValueError; bad readings are reported."""
+    if type(limit) is not int or not 1 <= limit <= 100:
+        raise ValueError("--limit must be in 1..100")
+    if not isinstance(first, str) or (second is not None and not isinstance(second, str)):
+        raise ValueError("readings must be strings")
+    allow_a, allow_b = checked_permissions(allow_a), checked_permissions(allow_b)
+    if allow_b and second is None:
+        raise ValueError("--ocr-b requires a second reading")
     reads = {"A": describe_read(first, allow_a)}
     if second is not None:
         reads["B"] = describe_read(second, allow_b)
@@ -157,7 +192,8 @@ def reconcile(first, second=None, *, allow_a=(), allow_b=(), limit=8):
         if any(r["valid_count"] == 0 for r in reads.values()):
             reason = "position_type" if any(r["unreadable_positions"] for r in reads.values()) else "checksum_mismatch"
             return dict(result, status="rejected", reason=reason)
-        return dict(result, status="conflict", reason="no_shared_valid_code")
+        return dict(result, status="conflict", reason="no_shared_valid_code",
+                    conflict=explain_conflict(reads, common))
     if count > 1:
         return dict(result, status="ambiguous", reason="multiple_valid_codes")
     exact = all(r["tokens"] == list(codes[0]) for r in reads.values())
@@ -185,12 +221,33 @@ def print_report(report):
         changes = [f"{name} pos {e['position']} {e['observed']} -> {e['used']} ({e['basis']})"
                    for name, entries in w["choices"].items() for e in entries]
         print("   ", w["code"], " / ".join(changes))
+    if "conflict" in report:
+        conflict = report["conflict"]
+        local = conflict["individual_witnesses"]
+        print(f"  Each fits separately: A {local['A']}, B {local['B']}")
+        for row in conflict["positions"]:
+            print(f"    pos {row['position']}: A {row['a_token']} (valid {row['a_valid']}),"
+                  f" B {row['b_token']} (valid {row['b_valid']}), common glyphs {row['common_glyphs'] or 'none'}")
+        if "rejected_example" in conflict:
+            x = conflict["rejected_example"]
+            print(f"  {conflict['common_combinations']} shared slot combinations, all fail checksum.")
+            print(f"    Example {x['observation']}: recorded {x['observed_digit']}, expected {x['expected_digit']}")
     if report["omitted"]:
         print(f"  Additional candidates omitted: {report['omitted']}")
     if report["differing_positions"]:
         print("  Re-read position(s):", ", ".join(f"{p} [{d}]" for p,d in report["differing_positions"].items()))
     if report["incompatible_positions"]:
         print("  No shared glyph at position(s):", report["incompatible_positions"])
+
+
+def checked_permissions(positions):
+    try:
+        positions = tuple(positions)
+    except TypeError as exc:
+        raise ValueError("OCR positions must be an iterable of integers 1..11") from exc
+    if any(type(p) is not int or not 1 <= p <= 11 for p in positions):
+        raise ValueError("OCR positions must be integers 1..11")
+    return frozenset(positions)
 
 
 def positions(value):
@@ -212,11 +269,10 @@ def main():
     parser.add_argument("--limit", type=int, default=8, help="maximum printed witnesses, 1..100; counts remain exact")
     parser.add_argument("--json", action="store_true", help="write a JSON evidence record")
     args = parser.parse_args()
-    if not 1 <= args.limit <= 100:
-        parser.error("--limit must be in 1..100")
-    if args.ocr_b and args.second is None:
-        parser.error("--ocr-b requires a second reading")
-    report = reconcile(args.first, args.second, allow_a=args.ocr_a, allow_b=args.ocr_b, limit=args.limit)
+    try:
+        report = reconcile(args.first, args.second, allow_a=args.ocr_a, allow_b=args.ocr_b, limit=args.limit)
+    except ValueError as exc:
+        parser.error(str(exc))
     if args.json:
         print(json.dumps(report, ensure_ascii=True, indent=2))
     else:

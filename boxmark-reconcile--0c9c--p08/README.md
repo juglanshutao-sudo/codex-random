@@ -35,16 +35,22 @@ python3 -m json.tool handover.json
 
 前十位按公开校验算法得到加权和，模 11，余数 10 的显示校验位为 0。局部候选通过校验后，按两份抄录的共同字符域再验。动态规划只记位置和 11 种余数的组合，却能给出所有解的精确数量和真正有分歧的位。预览限额仅影响返回的见证条数。每份证据保存字符域与本来源候选数量，每条见证保存有变化的位置。校验结果只能支持记录层面的相容性；箱体实物身份和所有人登记需要来自其他渠道的证据。
 
+## 两份都有解，为什么相交后没有解？
+
+运行 `python3 boxmark.py 'MSCU9721[09]51' 'MSCU97219[56]1'`。A 唯一通过的是 MSCU9721051，B 唯一通过的是 MSCU9721961。第 9 位共同允许 9，第 10 位共同允许 5，但拼出的 MSCU9721951 算得尾位 6，而两份都抄作 1。这一交接记录给出两份各自成立的箱号、需重看的原始字形、全部共同组合数量和失败校验见证。[完整 JSON](evidence/v3-conflict.json)
+
+若从 Python 调用 `reconcile(first, second=None, *, allow_a=(), allow_b=(), limit=8)`，许可参数接受可迭代的一基整数位置（1–11），limit 取 1–100 的整数。错误配置抛出 ValueError；可报告的原始转写错误保存在返回字典。CLI 相同参数错误以退出码 2 打印说明。
+
 ## 公开样本、依据与复现
 
 - 开普敦港一张照片著录为 `MSCU9721961`，本工具得到校验位 1。另一张著录为 `MSCU8781170`，算得余数 10，对应尾位 0。作者均为 Col André Kritzinger。[2017 年样本](https://commons.wikimedia.org/wiki/File:MSC_45G1_MSCU_972196_1.jpg) · [2006 年样本](https://commons.wikimedia.org/wiki/File:MSC_45G1_MSCU_878117_0.jpg)
 - 同一作者的一张开顶箱照片著录为 `MSCU4561810`。执行 `python3 boxmark.py MSCU4561810` 得到加权和 3688、期望尾位 3、零候选。报告保留抄出的 0。此处输入取自照片说明，无法据此判断箱体的实际印字或偏差来源。仓库仅记录编号事实与链接。[开顶箱照片说明](https://commons.wikimedia.org/wiki/File:MSC_42U1_MSCU_456181_0.jpg)
-- `MSCU9721051` 是探查生成的碰撞反例。人为构造的模糊抄录与第二笔输入只演示复核流程，未采集独立人类抄录或测量 OCR 准确率。[十个可运行案例](examples/cases.json) · [需求、参照和验收约定](docs/design.md)
+- `MSCU9721051` 是探查生成的碰撞反例。人为构造的模糊抄录与第二笔输入只演示复核流程，未采集独立人类抄录或测量 OCR 准确率。[十一个可运行案例](examples/cases.json) · [需求、参照和验收约定](docs/design.md)
 
 ```sh
 python3 evidence/v0_probe.py
 python3 verify.py
-sha256sum -c evidence/v1.sha256
+sha256sum -c evidence/v3.sha256
 ```
 
 项目 20261202-0c9c263bc407 / P08，负责人 /root/p08。[阶段记录](docs/stages.md) · [元数据](project.json)

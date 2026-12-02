@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "reads": {
+    "A": {
+      "raw": "MSCU9721[09]51",
+      "tokens": [
+        "M",
+        "S",
+        "C",
+        "U",
+        "9",
+        "7",
+        "2",
+        "1",
+        "[09]",
+        "5",
+        "1"
+      ],
+      "ocr_positions": [],
+      "domains": [
+        "M",
+        "S",
+        "C",
+        "U",
+        "9",
+        "7",
+        "2",
+        "1",
+        "09",
+        "5",
+        "1"
+      ],
+      "legal_combinations": 2,
+      "valid_count": 1,
+      "unreadable_positions": []
+    },
+    "B": {
+      "raw": "MSCU97219[56]1",
+      "tokens": [
+        "M",
+        "S",
+        "C",
+        "U",
+        "9",
+        "7",
+        "2",
+        "1",
+        "9",
+        "[56]",
+        "1"
+      ],
+      "ocr_positions": [],
+      "domains": [
+        "M",
+        "S",
+        "C",
+        "U",
+        "9",
+        "7",
+        "2",
+        "1",
+        "9",
+        "56",
+        "1"
+      ],
+      "legal_combinations": 2,
+      "valid_count": 1,
+      "unreadable_positions": []
+    }
+  },
+  "witnesses": [],
+  "witness_limit": 8,
+  "count": 0,
+  "omitted": 0,
+  "differing_positions": {},
+  "incompatible_positions": [],
+  "status": "conflict",
+  "reason": "no_shared_valid_code",
+  "conflict": {
+    "kind": "checksum_after_intersection",
+    "common_combinations": 1,
+    "individual_witnesses": {
+      "A": "MSCU9721051",
+      "B": "MSCU9721961"
+    },
+    "positions": [
+      {
+        "position": 9,
+        "a_token": "[09]",
+        "b_token": "9",
+        "a_valid": "0",
+        "b_valid": "9",
+        "common_glyphs": "9"
+      },
+      {
+        "position": 10,
+        "a_token": "5",
+        "b_token": "[56]",
+        "a_valid": "5",
+        "b_valid": "6",
+        "common_glyphs": "5"
+      }
+    ],
+    "rejected_example": {
+      "observation": "MSCU9721951",
+      "observed_digit": "1",
+      "weighted_sum": 5880,
+      "remainder": 6,
+      "expected_digit": "6"
+    }
+  }
+}
