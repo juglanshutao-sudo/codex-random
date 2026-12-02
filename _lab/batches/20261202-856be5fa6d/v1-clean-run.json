@@ -1,0 +1,30 @@
+{
+  "baseline": "0158c259b40c6dd986790795d09f6f41a5ec0e97",
+  "method": "extract tracked blobs of each named directory from exact commit into a clean directory; run python verify.py",
+  "runs": [
+    {
+      "project": "miscibility-tangent--856be5--p01",
+      "code": 0,
+      "stdout": "{\n  \"queries\": 1113,\n  \"exhaustive_max_error\": 1.7763568394002505e-15,\n  \"max_mass_residual\": 2.220446049250313e-16,\n  \"max_phase_sum_error\": 0.0,\n  \"min_accepted_gain\": 0.0,\n  \"invalid_cli_cases\": 4,\n  \"positive_missed_width\": [\n    0.15248784233393586,\n    0.2631981879879126,\n    0.26959847033199247\n  ],\n  \"worst_endpoint_error\": {\n    \"51\": 0.0053528662849642306,\n    \"201\": 0.002126070519984813,\n    \"801\": 0.00037392948001524484\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "project": "reversal-threshold--856be5--p02",
+      "code": 0,
+      "stdout": "manual 1111000110: levels [1, 1, 0, 0, 0, 1, 2, 2, 2, 1] blocked [4,7], turns [5,9], unavailable after discarding two\nthree cycle paths and balance checked: P(down)=0.50000000 P(up)=0.50000000 p(theta)=0.70710678\nfixed x=4, 75/100 correct: analytic theta 3.600858, grid 3.600000; all-correct lower, all-error upper\nsame-seed equality for all fields of 100 presentations\n",
+      "stderr": ""
+    },
+    {
+      "project": "transect-shoulder--856be5--p03",
+      "code": 0,
+      "stdout": "'distance_m\\n' -> exit 0, empty survey accepted\n'distance_m\\n-3\\n' -> exit 2, input/output error: distance_m must be finite and in [0,width_m]\n'other\\n3\\n' -> exit 2, input/output error: CSV requires the distance_m column in metres\n8 count checks, 87 replayed replicates, 5 equivalent likelihoods, independent CSV refit: OK\n",
+      "stderr": ""
+    },
+    {
+      "project": "assemblage-seriation--856be5--p04",
+      "code": 0,
+      "stdout": "",
+      "stderr": "test_errors (__main__.Verification.test_errors) ... ok\ntest_exhaustive_reference (__main__.Verification.test_exhaustive_reference) ... ok\ntest_external_truth (__main__.Verification.test_external_truth) ... ok\ntest_known_anchors (__main__.Verification.test_known_anchors) ... ok\ntest_max_empty_and_single_occurrence (__main__.Verification.test_max_empty_and_single_occurrence) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.579s\n\nOK\n"
+    }
+  ]
+}
