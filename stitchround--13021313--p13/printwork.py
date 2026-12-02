@@ -10,12 +10,33 @@ METHOD = ("Work in a continuous spiral. Place a removable marker in the first st
           "After the last stitch you should be back at that marker. Move it up as you begin the next round.")
 
 
+def shaping_rows(doc):
+    for r in doc["rounds"]:
+        stitches = iter(r["stitches"])
+        for stitch in stitches:
+            op = stitch["op"]
+            if op not in ("inc", "dec"):
+                continue
+            children = [stitch["id"]]
+            if op == "inc":
+                children.append(next(stitches)["id"])
+            source = stitch["source"]
+            where = f"L{source['line']}:{source['col']}"
+            if source["repeats"]:
+                occurrence = " > ".join(f"{r['iteration']}/{r['of']}" for r in source["repeats"])
+                where += " · " + occurrence
+            yield (op, ", ".join(stitch["parents"]), ", ".join(children), where)
+
+
 def worksheet(doc):
     lines = [doc["title"], "=" * len(doc["title"]), "", *doc["notes"], "", METHOD, "", KEY, ""]
     for r in doc["rounds"]:
         lines.append(f"[ ] R{r['round']:02}   {r['expression']}   |   count {len(r['stitches'])}")
     if doc["finish"]:
         lines.extend(["", doc["finish"]])
+    proof = [" | ".join(row) for row in shaping_rows(doc)]
+    if proof:
+        lines.extend(["", "Shaping index", "Work | Old tops | New tops | Source and repeat", *proof])
     return "\n".join(lines) + "\n"
 
 
@@ -54,6 +75,21 @@ def chart_svg(doc):
                      f'stroke="{("#9c481f" if j == 0 else "#345d57")}"/>'
                      f'<text x="{x:.2f}" y="{y:.2f}" text-anchor="middle" dy=".34em" '
                      f'font-size="{size*1.8:.2f}">{glyph}</text></g>')
+    for r in rounds:
+        # Space checkpoints farther apart on denser rings.
+        radius = step * r["round"]
+        count = len(r["stitches"])
+        interval = max(5, 5 * math.ceil(24 * count / (5 * math.tau * radius)))
+        for j in range(0, count, interval):
+            stitch = r["stitches"][j]
+            x,y = points[stitch["id"]]
+            angle = -math.pi/2 - math.tau*j/count
+            distance = 16
+            label = f"R{r['round']}" if j == 0 else str(j+1)
+            px,py = x + distance*math.cos(angle), y + distance*math.sin(angle)
+            p.append(f'<text x="{px:.2f}" y="{py:.2f}" text-anchor="middle" dy=".35em" '
+                     f'font-size="12" font-weight="bold" stroke="white" stroke-width="4" '
+                     f'paint-order="stroke">{label}</text>')
     return "\n".join([*p, "</svg>"]) + "\n"
 
 
@@ -61,6 +97,15 @@ def print_html(doc, chart):
     rows = "".join(f'<tr><td>□ &nbsp; R{r["round"]:02}</td><td>{escape(r["expression"])}</td>'
                    f'<td>{len(r["stitches"])}</td></tr>' for r in doc["rounds"])
     notes = "".join(f'<p>{escape(n)}</p>' for n in doc["notes"])
+    proof_rows = "".join("<tr>" + "".join(f"<td>{escape(value)}</td>" for value in row) + "</tr>"
+                         for row in shaping_rows(doc))
+    proof = ""
+    if proof_rows:
+        proof = (f"<section><h2>Shaping index</h2><p>Each row gives one increase or decrease. "
+                 "Read 4.17 as round 4, stitch 17. Source gives line and column, followed by "
+                 "the repeat occurrence from outermost to innermost.</p>"
+                 "<table><thead><tr><th>Work</th><th>Old tops</th><th>New tops</th><th>Source · repeat</th>"
+                 f"</tr></thead><tbody>{proof_rows}</tbody></table></section>")
     title = escape(doc["title"])
     return f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -76,5 +121,5 @@ td:first-child,td:last-child{{white-space:nowrap}}section{{margin-top:2rem}}svg{
 <p>{METHOD}</p><p>{KEY}</p><table><thead><tr><th>Done</th><th>Work</th><th>Count</th></tr></thead><tbody>{rows}</tbody></table>
 <p>{escape(doc['finish'])}</p><section><h2>Stitch map</h2><p>Read outward from R1. Each circle is a new stitch.
 Follow the ring counterclockwise from the top marker. Each solid line points back to one parent on the inner ring.
-× single crochet · + child of an increase · − decrease over two parents.</p>{chart}</section></html>
+The top labels name the rounds. Other numbers mark stitch positions. × single crochet · + child of an increase · − decrease over two parents.</p>{chart}</section>{proof}</html>
 """

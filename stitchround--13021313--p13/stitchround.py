@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import tempfile
 
 from topology import close, make_stitch, work
 
@@ -144,6 +145,46 @@ def compile_pattern(text):
     return doc
 
 
+def publish(source, dest, files):
+    """Publish one immutable edition by renaming a complete sibling directory."""
+    if dest.is_symlink():
+        raise OSError("output folder is a symbolic link; choose a fresh output folder")
+    for name in files:
+        target = dest / name
+        if target.exists() and source.samefile(target):
+            raise OSError(f"output {name} aliases the source; choose a fresh output folder")
+
+    def matches():
+        for name, content in files.items():
+            path = dest / name
+            encoded = content.encode("utf-8")
+            if (path.is_symlink() or not path.is_file() or path.stat().st_size != len(encoded)
+                    or path.read_bytes() != encoded):
+                return False
+        return True
+
+    if dest.exists():
+        if not dest.is_dir():
+            raise OSError("output must be a directory")
+        if any(dest.iterdir()):
+            if matches():
+                return
+            raise OSError("output folder already contains other work; choose a fresh -o folder")
+
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".stitchround-", dir=dest.parent) as temporary:
+        staged = Path(temporary) / "edition"
+        staged.mkdir()
+        for name, content in files.items():
+            (staged / name).write_bytes(content.encode("utf-8"))
+        try:
+            staged.replace(dest)
+        except OSError:
+            # An identical concurrent edition may have won the rename race.
+            if not matches():
+                raise
+
+
 def main(argv=None):
     from printwork import chart_svg, print_html, worksheet
     parser = argparse.ArgumentParser(description=__doc__)
@@ -155,9 +196,7 @@ def main(argv=None):
         chart = chart_svg(doc)
         files = {"map.json": json.dumps(doc, ensure_ascii=False, indent=2) + "\n",
                  "worksheet.txt": worksheet(doc), "chart.svg": chart, "print.html": print_html(doc, chart)}
-        args.out.mkdir(parents=True, exist_ok=True)
-        for name, contents in files.items():
-            (args.out / name).write_text(contents, encoding="utf-8")
+        publish(args.source, args.out, files)
     except (PatternError, OSError, UnicodeError) as err:
         print(f"{args.source.name}: {err}", file=sys.stderr)
         return 2

@@ -11,7 +11,7 @@ python3 stitchround.py examples/tidecup.round -o build
 python3 -m unittest discover -s tests -v
 ```
 
-Open `build/print.html` locally and use the browser print dialog. Its first sheet accompanies the hook and its second sheet is the radial map. The project includes a ready-made copy in [demo/print.html](demo/print.html). The compiler reads the source before writing any results. A pattern error exits with status 2 and leaves existing results untouched.
+Open `build/print.html` locally and use the browser print dialog. For the sample, page 1 accompanies the hook, page 2 charts stitch placement, and page 3 indexes all 15 increases and decreases. Read the last row to locate old stitches 4.17 and 4.18, new stitch 5.15 and the third occurrence of the decrease at source line 8, column 11. The ready-to-print [three-page PDF](evidence/visual/tidepool.pdf) includes all three sheets. The project includes a ready-made copy in [demo/print.html](demo/print.html). Choose a fresh or empty output folder for each edition. The compiler publishes the four files together. Rerunning an identical edition succeeds without rewriting it. An invalid pattern, conflicting destination or source alias exits with status 2 and leaves existing results untouched.
 
 - `worksheet.txt` has instructions, a checkbox per round and a final count.
 - `chart.svg` plots new tops and parent links. Read from the inner round, moving counterclockwise from 12 o’clock. This is a normalized view of topology. Ring radii do not predict fabric shape.
