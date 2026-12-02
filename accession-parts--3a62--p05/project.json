@@ -8,6 +8,9 @@
   "main_user_action": "跨次入库追踪同组包的到件、重传、冲突和缺号",
   "inputs_outputs": "BagIt 目录、持久台账→分组收据与待核缺件",
   "title": "分袋到件簿",
-  "status": "立项",
-  "version": "V0"
+  "status": "awaiting independent review",
+  "version": "V1",
+  "demo": "demo.py",
+  "review": "REVIEW.md",
+  "run": "python -B demo.py"
 }

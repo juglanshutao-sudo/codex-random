@@ -1,0 +1,279 @@
+[
+  {
+    "action": "receive",
+    "target": "field-notes-02",
+    "exit": 0,
+    "result": {
+      "receipt": 1,
+      "utc": "2026-12-02T18:53:14.287Z",
+      "decision": "accepted",
+      "reason": [],
+      "part": {
+        "group": "FIELD-84",
+        "ordinal": 2,
+        "total": null,
+        "external": "DEPOSIT-17",
+        "fingerprint": "a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894",
+        "files": 1,
+        "octets": 93
+      },
+      "status": {
+        "sender": "Field Survey Office",
+        "group": "FIELD-84",
+        "state": "unknown_total",
+        "total": null,
+        "unknown_tail": true,
+        "received": [
+          {
+            "ordinal": 2,
+            "external": "DEPOSIT-17",
+            "fingerprint": "a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894",
+            "first_receipt": 1
+          }
+        ],
+        "missing_ranges": [
+          [
+            1,
+            1
+          ]
+        ],
+        "conflict_receipts": [],
+        "receipt_count": 1
+      }
+    }
+  },
+  {
+    "action": "receive",
+    "target": "field-notes-02",
+    "exit": 0,
+    "result": {
+      "receipt": 2,
+      "utc": "2026-12-02T18:53:14.348Z",
+      "decision": "retransmission",
+      "reason": [],
+      "part": {
+        "group": "FIELD-84",
+        "ordinal": 2,
+        "total": null,
+        "external": "DEPOSIT-17",
+        "fingerprint": "a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894",
+        "files": 1,
+        "octets": 93
+      },
+      "status": {
+        "sender": "Field Survey Office",
+        "group": "FIELD-84",
+        "state": "unknown_total",
+        "total": null,
+        "unknown_tail": true,
+        "received": [
+          {
+            "ordinal": 2,
+            "external": "DEPOSIT-17",
+            "fingerprint": "a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894",
+            "first_receipt": 1
+          }
+        ],
+        "missing_ranges": [
+          [
+            1,
+            1
+          ]
+        ],
+        "conflict_receipts": [],
+        "receipt_count": 2
+      }
+    }
+  },
+  {
+    "action": "receive",
+    "target": "damaged",
+    "exit": 2,
+    "result": {
+      "error": "sha256 mismatch: 'data/register.csv'"
+    }
+  },
+  {
+    "action": "receive",
+    "target": "field-notes-01",
+    "exit": 0,
+    "result": {
+      "receipt": 3,
+      "utc": "2026-12-02T18:53:14.496Z",
+      "decision": "accepted",
+      "reason": [],
+      "part": {
+        "group": "FIELD-84",
+        "ordinal": 1,
+        "total": 2,
+        "external": "DEPOSIT-17",
+        "fingerprint": "f173ab4b8184ec21666c1191186b4fd612e9011f33ccd68c9f75b013b7c0944e",
+        "files": 1,
+        "octets": 116
+      },
+      "status": {
+        "sender": "Field Survey Office",
+        "group": "FIELD-84",
+        "state": "complete",
+        "total": 2,
+        "unknown_tail": false,
+        "received": [
+          {
+            "ordinal": 1,
+            "external": "DEPOSIT-17",
+            "fingerprint": "f173ab4b8184ec21666c1191186b4fd612e9011f33ccd68c9f75b013b7c0944e",
+            "first_receipt": 3
+          },
+          {
+            "ordinal": 2,
+            "external": "DEPOSIT-17",
+            "fingerprint": "a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894",
+            "first_receipt": 1
+          }
+        ],
+        "missing_ranges": [],
+        "conflict_receipts": [],
+        "receipt_count": 3
+      }
+    }
+  },
+  {
+    "action": "receive",
+    "target": "conflicting-ordinal",
+    "exit": 3,
+    "result": {
+      "receipt": 4,
+      "utc": "2026-12-02T18:53:14.567Z",
+      "decision": "conflict",
+      "reason": [
+        "ordinal_external_identifier_changed"
+      ],
+      "part": {
+        "group": "FIELD-84",
+        "ordinal": 2,
+        "total": null,
+        "external": "DEPOSIT-19",
+        "fingerprint": "a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894",
+        "files": 1,
+        "octets": 93
+      },
+      "status": {
+        "sender": "Field Survey Office",
+        "group": "FIELD-84",
+        "state": "needs_review",
+        "total": 2,
+        "unknown_tail": false,
+        "received": [
+          {
+            "ordinal": 1,
+            "external": "DEPOSIT-17",
+            "fingerprint": "f173ab4b8184ec21666c1191186b4fd612e9011f33ccd68c9f75b013b7c0944e",
+            "first_receipt": 3
+          },
+          {
+            "ordinal": 2,
+            "external": "DEPOSIT-17",
+            "fingerprint": "a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894",
+            "first_receipt": 1
+          }
+        ],
+        "missing_ranges": [],
+        "conflict_receipts": [
+          4
+        ],
+        "receipt_count": 4
+      }
+    }
+  },
+  {
+    "action": "history",
+    "target": "FIELD-84",
+    "exit": 0,
+    "result": {
+      "sender": "Field Survey Office",
+      "group": "FIELD-84",
+      "state": "needs_review",
+      "total": 2,
+      "unknown_tail": false,
+      "received": [
+        {
+          "ordinal": 1,
+          "external": "DEPOSIT-17",
+          "fingerprint": "f173ab4b8184ec21666c1191186b4fd612e9011f33ccd68c9f75b013b7c0944e",
+          "first_receipt": 3
+        },
+        {
+          "ordinal": 2,
+          "external": "DEPOSIT-17",
+          "fingerprint": "a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894",
+          "first_receipt": 1
+        }
+      ],
+      "missing_ranges": [],
+      "conflict_receipts": [
+        4
+      ],
+      "receipt_count": 4,
+      "events": [
+        {
+          "id": 1,
+          "utc": "2026-12-02T18:53:14.287Z",
+          "sender": "Field Survey Office",
+          "group_id": "FIELD-84",
+          "ordinal": 2,
+          "total": null,
+          "external": "DEPOSIT-17",
+          "fingerprint": "a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894",
+          "files": 1,
+          "octets": 93,
+          "decision": "accepted",
+          "reason": []
+        },
+        {
+          "id": 2,
+          "utc": "2026-12-02T18:53:14.348Z",
+          "sender": "Field Survey Office",
+          "group_id": "FIELD-84",
+          "ordinal": 2,
+          "total": null,
+          "external": "DEPOSIT-17",
+          "fingerprint": "a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894",
+          "files": 1,
+          "octets": 93,
+          "decision": "retransmission",
+          "reason": []
+        },
+        {
+          "id": 3,
+          "utc": "2026-12-02T18:53:14.496Z",
+          "sender": "Field Survey Office",
+          "group_id": "FIELD-84",
+          "ordinal": 1,
+          "total": 2,
+          "external": "DEPOSIT-17",
+          "fingerprint": "f173ab4b8184ec21666c1191186b4fd612e9011f33ccd68c9f75b013b7c0944e",
+          "files": 1,
+          "octets": 116,
+          "decision": "accepted",
+          "reason": []
+        },
+        {
+          "id": 4,
+          "utc": "2026-12-02T18:53:14.567Z",
+          "sender": "Field Survey Office",
+          "group_id": "FIELD-84",
+          "ordinal": 2,
+          "total": null,
+          "external": "DEPOSIT-19",
+          "fingerprint": "a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894",
+          "files": 1,
+          "octets": 93,
+          "decision": "conflict",
+          "reason": [
+            "ordinal_external_identifier_changed"
+          ]
+        }
+      ]
+    }
+  }
+]

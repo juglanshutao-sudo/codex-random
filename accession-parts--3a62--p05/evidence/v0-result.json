@@ -1,0 +1,51 @@
+{
+  "arrivals": [
+    [
+      2,
+      null
+    ],
+    [
+      2,
+      null
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "observations": [
+    {
+      "attempts": 1,
+      "received": [
+        2
+      ],
+      "holes": [
+        1
+      ],
+      "tail_unknown": true
+    },
+    {
+      "attempts": 2,
+      "received": [
+        2
+      ],
+      "holes": [
+        1
+      ],
+      "tail_unknown": true
+    },
+    {
+      "attempts": 3,
+      "received": [
+        1,
+        2
+      ],
+      "holes": [],
+      "tail_unknown": false
+    }
+  ],
+  "fixity": {
+    "abc": true,
+    "abd": false
+  }
+}
