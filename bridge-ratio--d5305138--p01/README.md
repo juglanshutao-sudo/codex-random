@@ -1,0 +1,26 @@
+# Bridge Ratio · 桥路比值量测
+Offline uncertainty propagation for a voltage-divider inverse model, in ohms and volts. Enter a nominal reference resistance, supply and measured output voltage plus explicit error sources. See how a common voltage offset changes the uncertainty budget and where a nominal Gaussian 95% interval loses model probability.
+
+![Full-covariance interval error map](evidence/study/map.png)
+
+## Run
+From this directory, using Python 3.10+ with the dependencies below:
+```sh
+python -m pip install -r requirements.txt
+python -m bridge_ratio case examples/divider.json --out run
+python -m bridge_ratio study protocol.json --out results
+python -m unittest discover -s tests -v
+```
+The case command emits a JSON report and 201 points of the valid-conditional quantile function in CSV, including sample extremes. The study emits map.png, its point data map.csv, complete per-cell values and stopping histories in cells.json and frozen-criterion decisions in summary.json. Each output file is replaced when its name already exists. Example outputs are checked into evidence/. See [the protocol](docs/design.md), [method sources](docs/references.md) and [results](docs/owner-report.md).
+
+## Enter a case
+Top-level rref (Ω), vin (V), vout (V) are required. Optional errors.rref, errors.shared, errors.vin and errors.vout have a nonnegative halfwidth in corresponding physical units and a distribution of uniform (default) or triangular (symmetric with mode zero). Omitted sources are identically zero. Rref and Vout must have strictly positive lower bounds and nominal Vin must exceed Vout. Inputs represent a **knowledge distribution**: a larger count cannot establish that a physical instrument obeys it. The common source is an additive offset, as can arise from a shared zero calibration. A multiplicative gain model would give different results.
+ 
+For independent latent errors A,B,C,D in that order the physical input vector is (rref+A, vin+B+C, vout+B+D). The output is Rref Vout/(Vin−Vout). For both GUM methods use the same input marginals and Gaussian equal-tail approximation (1.959964 standard uncertainties). The main baseline carries full covariance; the diagonal ablation drops its cross term. The JSON records the full covariance in physical input order, gradient in the same order, signed voltage covariance contribution to variance, independent latent contributions in Ω², and the empirical covariance from all draws. Direct GUM evaluation costs one nominal model evaluation plus algebra; MC and reference count all attempted evaluations including invalid ones. Quadrature node counts appear separately.
+
+## Read the outputs
+The valid domain is Vin>Vout. When support crosses the pole, positive-numerator conditional mean and variance diverge; reported quantiles and interval masses then condition on valid inputs, alongside the invalid probability. At exact contact the exponent of the near-zero gap CDF equals the sum of endpoint orders of its active independent errors (1 rectangular, 2 triangular); a moment of order k exists precisely when that exponent exceeds k. This follows by integrating the density against gap to the power −k on a neighborhood of zero. Bounded resistance and positive voltage numerators give the same existence criterion as the reciprocal gap. Undefined reference SD is JSON null. GUM u remains a local linearized diagnostic. 
+
+Endpoint confidence bands are distribution-free order-statistic intervals for the population quantiles under the chosen joint law. Planned-look correction protects both endpoint bands during adaptive stopping within a cell. A cap flag preserves inconclusive endpoint precision. The invalid probability band also corrects across looks within a case. Independent reference confidence bands quantify finite reference probability error, with a correction across all plotted methods and cells. Accuracy under this model does not establish repeated-sampling behavior of real hardware.
+
+Protocol axes use volts for margins and scales. The two marginal voltage error halfwidth components are scale × sqrt(shared_fraction) and scale × sqrt(1−shared_fraction). For the grid's two uniform components this preserves marginal variance while varying covariance. The H2 diagnostic specifically needs the two frozen low-noise cells. The fixed computation assumes ordinary floating-point laboratory values; nearly indistinguishable supply/output voltages, enormous magnitudes or extreme user-defined sample allocations may exceed numerical or memory capacity.

@@ -1,0 +1,29 @@
+test_boundary_moment_orders (test_core.BridgeTest.test_boundary_moment_orders) ... ok
+test_covariance_and_empirical_moments (test_core.BridgeTest.test_covariance_and_empirical_moments) ... ok
+test_crossing_probability_and_reference (test_core.BridgeTest.test_crossing_probability_and_reference) ... FAIL
+test_invalid_case (test_core.BridgeTest.test_invalid_case) ... ok
+test_shared_offset_cancels_denominator (test_core.BridgeTest.test_shared_offset_cancels_denominator) ... ok
+
+======================================================================
+FAIL: test_crossing_probability_and_reference (test_core.BridgeTest.test_crossing_probability_and_reference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/tests/test_core.py", line 40, in test_crossing_probability_and_reference
+    assert_allclose(a["intervals_ohm"]["mc"],exact,rtol=.06)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1711, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 919, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=0.06, atol=0
+
+Mismatched elements: 1 / 2 (50%)
+Max absolute difference among violations: 1.66546964
+Max relative difference among violations: 0.06245511
+ ACTUAL: array([ 0.684605, 25.001197])
+ DESIRED: array([ 0.683761, 26.666667])
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.701s
+
+FAILED (failures=1)

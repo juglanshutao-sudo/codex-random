@@ -1,0 +1,17 @@
+# Owner report · P01
+## Deliverables
+Entry point bridge_ratio/__main__.py, covariance and domain in model.py, simulation and independent reference in propagate.py, conditional moment integration in moments.py. examples/divider.json demonstrates mixed input laws. protocol.json and docs/design.md precede the main comparisons. Six semantic tests in tests/test_core.py. Original sources and their scope in docs/references.md. README includes commands, assumptions, output units and interpretation.
+ 
+## Actual runs
+- python evidence/v0_probe.py produced evidence/v0-probe.txt. Offsets with identical marginals changed 95% intervals from roughly [15.35,15.98] kΩ to [10.14,32.68] kΩ when independence was substituted for common error.
+- python -m unittest discover -s tests -v passed all six tests. Earlier missing-module red test and the failed fixed-percentage tail test are retained alongside final evidence/tests.txt.
+- python -m bridge_ratio case examples/divider.json --out evidence/case used 131072 MC evaluations; both endpoint bands met tolerance. The MC 95% endpoints were 11608.58 and 23776.44 Ω. Full GUM returned 10002.03 and 21331.30 Ω. The domain is bounded. See case.json for budget, independent interval masses, confidence bands and stop history. distribution.csv records the resistance quantile function.
+- python -m bridge_ratio study protocol.json --out evidence/study evaluated all 24 cases. Computational counts are 24 nominal evaluations plus algebra, 1671168 MC draws and 12582912 separate reference draws. Six cells hit the sampling cap before satisfying endpoint precision. Machine-readable results in evidence/study/{cells.json,map.csv,summary.json}. map.png was actually opened; signed labels and pole markers are readable at the delivered size. It is a rendered scientific figure.
+ 
+## Scientific conclusions
+Five qualifying H1 grid points (0, 3, 8, 11, 16). For cell 0 (margin .015 V, scale .005 V, shared fraction zero), full GUM mass was .886175 (simultaneous reference band [.884681,.887658]) and MC mass .949793 ([.948762,.950810]); this MC run met endpoint tolerance. Cell 3 qualifies by mass even though its precision cap was reached. H2 small-noise full-covariance u differed from reference SD by −.0500% and +.0864% at fractions 0 and .8. Yet in the former cell full GUM interval mass was .972235: accurate linearized SD does not ensure accurate Gaussian endpoints when the marginal shape is bounded. Holding a misspecified physical common-source fraction fixed and increasing sample count cannot address that uncertainty.
+
+Supplemental deterministic quadrature yielded SDs 12.9253037993 and 7.7676873590 Ω for H2, compared to reference sample SDs 12.9293148698 and 7.7607481266 Ω. Integrating resistor and common offset moments analytically leaves a two-dimensional bounded domain; numerical quadrature doubles its order as a sensitivity check. This addresses finite-reference variation, without changing either primary hypothesis or evaluating real instruments.
+
+## Limits and follow-up
+The grid varies bounded additive offset and independent uniform readout errors. No measured calibration dataset establishes their appropriateness. Invalid-conditional results must be interpreted alongside the excluded probability. Endpoint error bands depend on finite draws, and quadrature order agreement alone is insufficient for arbitrary near-contact cases. A subsequent development direction would compare offset-only and gain-plus-offset calibration laws on a traceable data set if available. Independent V2 review is pending.

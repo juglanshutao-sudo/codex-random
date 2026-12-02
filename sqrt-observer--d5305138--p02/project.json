@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-d5305138-P02",
+  "batch_id": "20261202-d5305138",
+  "slot": "P02",
+  "title": "Sqrt Observer · 平方根观测器",
+  "category": "F",
+  "core_mechanism": "Block QR covariance-factor recursion against scaled Joseph and subtractive covariance filters with arbitrary-precision validation",
+  "path": "sqrt-observer--d5305138--p02",
+  "owner": "/root/p02",
+  "status": "implemented_pending_review",
+  "version": "1.0",
+  "run": "python -m sqrt_observer run examples/model.json examples/observations.csv --dtype float32",
+  "demo": "evidence/study/errors.png",
+  "review": "docs/reviews/README.md",
+  "research": true,
+  "demand_evidence": [
+    "pykalman documents small-eigenvalue and covariance subtraction failures in numerical filtering workflows.",
+    "NASA TM-86847 describes limited word-size problems in C-5A navigation design and the need for propagation with process forcing."
+  ],
+  "references": [
+    "https://filterpy.readthedocs.io/en/stable/_modules/filterpy/kalman/square_root.html",
+    "https://pykalman.readthedocs.io/en/latest/#dealing-with-numerical-errors",
+    "https://ntrs.nasa.gov/api/citations/19860003843/downloads/19860003843.pdf"
+  ]
+}

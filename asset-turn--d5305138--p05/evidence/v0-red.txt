@@ -1,0 +1,25 @@
+F
+======================================================================
+FAIL: test_failed_adjustment_keeps_original_after_reopen (test_journal.HistoryRisk.test_failed_adjustment_keeps_original_after_reopen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/tests/test_journal.py", line 18, in test_failed_adjustment_keeps_original_after_reopen
+    self.assertEqual(ledger.records(), [{"operation":"reserve","window":[10,20]}])
+AssertionError: Lists differ: [{'op[23 chars]indow': [10, 20]}, {'operation': 'adjust', 'window': [20, 30]}] != [{'op[23 chars]indow': [10, 20]}]
+
+First list contains 1 additional elements.
+First extra element 1:
+{'operation': 'adjust', 'window': [20, 30]}
+
+- [{'operation': 'reserve', 'window': [10, 20]},
+?                                              ^
+
++ [{'operation': 'reserve', 'window': [10, 20]}]
+?                                              ^
+
+-  {'operation': 'adjust', 'window': [20, 30]}]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

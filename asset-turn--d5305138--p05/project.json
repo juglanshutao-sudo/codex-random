@@ -1,0 +1,35 @@
+{
+  "project_id": "20261202-d5305138-P05",
+  "batch_id": "20261202-d5305138",
+  "slot": "P05",
+  "title": "周转器材台 · Asset Turn",
+  "category": "C",
+  "core_mechanism": "逐件清洁区间排他、事务套件借还、故障隔离和候补重新分配",
+  "path": "asset-turn--d5305138--p05",
+  "owner": "/root/p05",
+  "status": "implemented_pending_review",
+  "version": "1.0.0",
+  "run": "python desk.py --help",
+  "demo": "examples/demo.py",
+  "review": "docs/reviews/README.md",
+  "research": false,
+  "demand_evidence": [
+    {
+      "source": "https://snipe-it.readme.io/docs/overview",
+      "need": "单件保管与维修状态"
+    },
+    {
+      "source": "https://librebooking.readthedocs.io/en/latest/ADMINISTRATION.html",
+      "need": "逐资源缓冲与预约"
+    },
+    {
+      "source": "https://knowledge.cheqroom.com/helpcenter/how-to-create-and-manage-check-outs-and-check-ins",
+      "need": "整套借出、按件归还"
+    }
+  ],
+  "references": [
+    "https://snipe-it.readme.io/docs/overview",
+    "https://librebooking.readthedocs.io/en/latest/ADMINISTRATION.html",
+    "https://knowledge.cheqroom.com/helpcenter/how-to-create-and-manage-check-outs-and-check-ins"
+  ]
+}

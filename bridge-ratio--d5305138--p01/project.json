@@ -1,0 +1,24 @@
+{
+  "project_id": "20261202-d5305138-P01",
+  "batch_id": "20261202-d5305138",
+  "slot": "P01",
+  "title": "Bridge Ratio · 桥路比值量测",
+  "category": "F",
+  "core_mechanism": "Correlated bounded divider inversion with adaptive quantile bands and independent interval-mass verification",
+  "path": "bridge-ratio--d5305138--p01",
+  "owner": "/root/p01",
+  "status": "implemented_pending_review",
+  "version": "1.1.0",
+  "run": "python -m bridge_ratio case examples/divider.json --out run",
+  "demo": "evidence/study/map.png",
+  "review": "docs/reviews/README.md",
+  "research": true,
+  "demand_evidence": [
+    "NIST Uncertainty Machine exposes uncertainty distributions, correlations, seeds and voltage/resistance examples: https://uncertainty.nist.gov/"
+  ],
+  "references": [
+    "https://uncertainty.nist.gov/",
+    "https://www.bipm.org/documents/20126/2071204/JCGM_101_2008_E.pdf/325dcaad-c15a-407c-1105-8b7f322d651c",
+    "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty"
+  ]
+}
