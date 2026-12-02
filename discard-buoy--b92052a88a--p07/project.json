@@ -1,0 +1,13 @@
+{
+  "title": "帆船联赛弃分复核簿",
+  "category": "C",
+  "core_mechanism": "Exact-fraction Appendix A series scoring with eligible earliest-worst exclusions, A8.1 retained vectors, A8.2 reverse all-race comparisons and score corrections.",
+  "keywords": ["regatta scoring", "series ties", "discard", "A8.1", "A8.2", "帆船系列赛"],
+  "project_id": "20261202-b92052a88a-P07",
+  "batch_id": "20261202-b92052a88a",
+  "status": "v1-ready",
+  "version": "V1",
+  "run": "python buoy.py rank examples/club.json examples/club.csv",
+  "demo": "evidence/correction.txt",
+  "review": "pending"
+}
