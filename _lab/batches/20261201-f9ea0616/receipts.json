@@ -1,4 +1,23 @@
 {
+  "P01": {
+    "code_commit": "33e838ae207f1c39fba7072a60ed428e7fb3ecde",
+    "code_sha256": {
+      "doorway.py": "bf2ef84e6dd08f96325f07a3c686b1d79358a622632345d5577d4a1a50ade9fe",
+      "reliability.py": "86819f34b9ed8c499b4d779908ef8777d90b2bcce1be9764f2c8ff449dfefcc0",
+      "time_average.py": "5c1b8d5ffc0b49bfd39b50344e3d6b61d9ca14e4355c4c493c32fd7716a99bd4"
+    },
+    "reviewers": {
+      "/root/history": "reviews/P01-literature.md",
+      "/root/catalog": "reviews/P01-methods.md",
+      "/root/p03": "reviews/P01-reproduction.md"
+    },
+    "exploratory": true,
+    "demand": false,
+    "evidence": [
+      "evidence/v3/moments.csv",
+      "REVIEW.md"
+    ]
+  },
   "P02": {
     "code_commit": "ca8fadb5c87ba8ca0083b4b150d51165528a71fc",
     "code_sha256": {
@@ -15,6 +34,25 @@
     "demand": false,
     "evidence": [
       "evidence/v2/paired.csv",
+      "REVIEW.md"
+    ]
+  },
+  "P03": {
+    "code_commit": "33e838ae207f1c39fba7072a60ed428e7fb3ecde",
+    "code_sha256": {
+      "calibration.py": "266e16335091f5a13a48edf01b9f1bedde4f3c7597d2fbd68a34beffc93b6f9e",
+      "plot_geometry.py": "811a428f577d01ef967826aa17ae78a2e0b7195d534dabe456d4d2d8ef88b1e7",
+      "sensitivity.py": "24812f8f6ad4bb5ec444562f2b37c908d34ea45444f7677cd3d8456cb66a730f"
+    },
+    "reviewers": {
+      "/root/history": "reviews/P03-literature.md",
+      "/root/catalog": "reviews/P03-methods.md",
+      "/root/p01": "reviews/P03-reproduction.md"
+    },
+    "exploratory": true,
+    "demand": false,
+    "evidence": [
+      "evidence/geometry.png",
       "REVIEW.md"
     ]
   },

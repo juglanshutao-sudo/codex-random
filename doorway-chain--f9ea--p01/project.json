@@ -1,8 +1,8 @@
 {
   "batch_id": "20261201-f9ea0616",
-  "project_id": "P01",
+  "project_id": "20261201-f9ea0616-P01",
   "title": "单桥采样 · Doorway Chain",
-  "category": "探索实验 / 数值概率",
+  "category": "F",
   "purpose": "测量双团图瓶颈与均匀全局提议对有限步采样偏差的影响。",
   "core_mechanism": "配对初态的 Metropolis–Hastings 随机轨迹，与独立枚举的有限状态转移矩阵核对。",
   "main_user_action": "复现实验并回放轨迹，分别查看方法的平均偏差、单链误差和整段零穿越概率。",
@@ -13,8 +13,8 @@
     "蒙特卡洛"
   ],
   "directory": "doorway-chain--f9ea--p01",
-  "owner": "P01 researcher",
-  "status": "研发达标，已独立复验",
+  "owner": "/root/p01",
+  "status": "已通过独立复验",
   "version": "V3",
   "research_result": "在声明范围内获得支持",
   "run": [
@@ -47,5 +47,8 @@
   ],
   "protocol_sha256": "bac2104aea475c169680ff8b7fb44227ae0b86a59cab93246fa913a4e1aa9759",
   "registration": "fc81f43",
-  "reviewed_code_commit": "33e838ae207f1c39fba7072a60ed428e7fb3ecde"
+  "reviewed_code_commit": "33e838ae207f1c39fba7072a60ed428e7fb3ecde",
+  "slot": "P01",
+  "review": "REVIEW.md",
+  "demo": "evidence/v3/moments.csv"
 }
