@@ -1,0 +1,12 @@
+early R1 rows: ['request', 'plan', 'lock', 'enter']
+{'at': '5/2', 'kind': 'plan', 'request': 1, 'source': 'platform', 'target': 'approach', 'start': '5/2', 'enter': '4', 'latency': '3/2', 'gate': '4'}
+first eligible exit ignoring pickup available: False
+missing pickup lead in beats available: False
+late R1 rows: ['request', 'plan', 'lock', 'enter']
+{'at': '11/4', 'kind': 'plan', 'request': 1, 'source': 'platform', 'target': 'approach', 'start': '13/2', 'enter': '8', 'latency': '21/4', 'gate': '0'}
+first eligible exit ignoring pickup available: False
+missing pickup lead in beats available: False
+rush R1 rows: ['request', 'plan', 'cancelled']
+{'at': '1', 'kind': 'plan', 'request': 1, 'source': 'platform', 'target': 'depart', 'start': '15/2', 'enter': '8', 'latency': '7', 'gate': '0'}
+first eligible exit ignoring pickup available: False
+missing pickup lead in beats available: False
