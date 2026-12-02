@@ -1,0 +1,9 @@
+1. First light: 8 assignments, 8 boundary patterns, 19 independently ranked survivor sets. Mean queries 3.000 minimax / 3.000 first informative.
+2. Folded passage: 32 assignments, 32 boundary patterns, 75 independently ranked survivor sets. Mean queries 4.000 minimax / 4.000 first informative.
+3. Double refraction: 256 assignments, 192 boundary patterns, 427 independently ranked survivor sets. Mean queries 4.188 minimax / 4.781 first informative.
+4. Vanishing point: 16 assignments, 12 boundary patterns, 27 independently ranked survivor sets. Mean queries 2.562 minimax / 2.562 first informative.
+PASS: 312 complete port maps match the independent graph oracle. Both CLI transcripts reproduce.
+First light: all maps, every reachable hint ranking and all accepted orientations match
+Folded passage: all maps, every reachable hint ranking and all accepted orientations match
+Double refraction: all maps, every reachable hint ranking and all accepted orientations match
+Vanishing point: all maps, every reachable hint ranking and all accepted orientations match
