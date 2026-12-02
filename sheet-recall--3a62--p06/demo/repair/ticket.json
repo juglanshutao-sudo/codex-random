@@ -1,0 +1,69 @@
+{
+  "job": "MILL CREEK 03",
+  "source_sha256": "4c836dc7581b45b5e83965001ad97d89d1b429c3cdae3faf73ebae763f96c2b6",
+  "press_sha256": "63e1e8e7749bcf40d481f246e69c7dc98122899b75ebfe7305300e000fc4e816",
+  "repair_sha256": "ef8af13cfcc5c0bd568bb6fd04eab26b0f6ec84fe0cc6500d06cfc84285eee72",
+  "sheet_points": [
+    792.0,
+    612.0
+  ],
+  "requested": [
+    1,
+    2,
+    8,
+    13
+  ],
+  "total_run_sheets": 4,
+  "sheets": [
+    {
+      "signature": 1,
+      "depth": 1,
+      "layers": 2,
+      "front": [
+        8,
+        1
+      ],
+      "back": [
+        2,
+        7
+      ],
+      "press_faces": [
+        1,
+        2
+      ],
+      "requested": [
+        1,
+        2,
+        8
+      ],
+      "repair_faces": [
+        1,
+        2
+      ]
+    },
+    {
+      "signature": 2,
+      "depth": 2,
+      "layers": 2,
+      "front": [
+        null,
+        11
+      ],
+      "back": [
+        12,
+        13
+      ],
+      "press_faces": [
+        7,
+        8
+      ],
+      "requested": [
+        13
+      ],
+      "repair_faces": [
+        3,
+        4
+      ]
+    }
+  ]
+}
