@@ -1,0 +1,10 @@
+{
+  "mode": "exploratory, motivated by independent review after the primary study",
+  "seed": 115621,
+  "shifts": [0, 0.5, 1, 1.5],
+  "blocks": 400,
+  "n_cal": 256,
+  "n_target": 512,
+  "mechanism": "Compare ordinary and oracle-weighted absolute residuals to ordinary rank calibration of residuals divided by the true noise standard deviation. Multiply the normalized radius by the target noise scale. Identical data across all methods. Reuse standard-normal innovations across shifts.",
+  "checks": ["Per-target normalized hits invariant across shift", "Overall and Q4 coverage with finite rate and pooled finite median width", "Mean conditional-law coverage and empirical coverage versus theoretical rank 232/257 under random calibration"]
+}

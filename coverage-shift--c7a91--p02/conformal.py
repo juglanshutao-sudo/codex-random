@@ -1,5 +1,8 @@
 """Split-conformal radii, where the test weight is attached to +infinity."""
-import math
+from bisect import bisect_left
+from fractions import Fraction
+from itertools import accumulate
+from math import ceil
 import numpy as np
 
 
@@ -17,13 +20,27 @@ def radii(scores, calibration_weights, target_weights, nominal=0.90):
         raise ValueError("invalid residual magnitudes")
     if any(np.any(~np.isfinite(w)) or np.any(w <= 0) for w in (calibration, target)):
         raise ValueError("weights must be positive and finite")
+    if (calibration == calibration[0]).all() and (target == calibration[0]).all():
+        return np.full(target.size, ordinary(scores, nominal))
+
+    # Binary floating weights are dyadic rationals. Put them on one integer
+    # scale so an exact boundary and its adjacent float remain distinguishable.
+    level = Fraction(str(nominal))
     order = np.argsort(scores, kind="stable")
     ordered_scores = np.append(scores[order], np.inf)
-    mass = np.cumsum(calibration[order])
-    thresholds = nominal * (mass[-1] + target)
-    if not np.isfinite(thresholds).all():
-        raise ValueError("weight sums overflow; rescale all weights by a common factor")
-    return ordered_scores[np.searchsorted(mass, thresholds, side="left")]
+    ratios = [float(w).as_integer_ratio() for w in np.concatenate((calibration[order], target))]
+    denominator = max(d for _, d in ratios)
+    masses = [n * (denominator // d) for n, d in ratios]
+    cumulative = list(accumulate(masses[:scores.size]))
+    total = cumulative[-1]
+    left = [mass * level.denominator for mass in cumulative]
+    indices = [bisect_left(left, (total + test_mass) * level.numerator)
+               for test_mass in masses[scores.size:]]
+    return ordered_scores[indices]
+
+
+def split_rank(n, nominal):
+    return ceil(Fraction(str(nominal)) * (n + 1))
 
 
 def ordinary(scores, nominal=0.90):
@@ -32,7 +49,7 @@ def ordinary(scores, nominal=0.90):
         raise ValueError("expected a nonempty score vector and a valid nominal coverage")
     if not np.all(np.isfinite(scores)) or np.any(scores < 0):
         raise ValueError("invalid residual magnitudes")
-    rank = math.ceil(nominal * (len(scores) + 1))
+    rank = split_rank(len(scores), nominal)
     if rank > len(scores):
         return np.inf
     return np.partition(scores, rank - 1)[rank - 1]

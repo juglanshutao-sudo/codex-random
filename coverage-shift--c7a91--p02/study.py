@@ -10,18 +10,19 @@ from statistics import NormalDist
 
 import numpy as np
 from scipy.special import erf
-from conformal import ordinary, radii
+from conformal import ordinary, radii, split_rank
 
 PROTOCOL = Path(__file__).with_name("protocol.json")
 SEED = 71439
 BOOT_SEED = 91439
+REFERENCE_SEED = 115621
 SHIFTS = (0.0, 0.5, 1.0, 1.5)
 LEVEL = 0.90
 QUARTILES = [NormalDist().inv_cdf(q) for q in (0.25, 0.50, 0.75)]
 THRESHOLDS = {"gain": 0.05, "coverage": 0.89, "finite": 0.99}
 
 
-def simulate(seed, block, n_cal, n_target, shift):
+def simulate(seed, block, n_cal, n_target, shift, *, include_reference=False):
     # Independent named streams keep a chosen replicate replayable on its own.
     c_x, c_z, t_x, t_z = [np.random.default_rng(s) for s in
                           np.random.SeedSequence([seed, block]).spawn(4)]
@@ -46,7 +47,12 @@ def simulate(seed, block, n_cal, n_target, shift):
         "quartile": groups + 1, "plain_radius": plain, "weighted_radius": weighted,
     }
     record = {"shift": shift, "block": block, "targets": n_target, "ess": ess}
-    for name, radius in (("plain", plain), ("weighted", weighted)):
+    methods = {"plain": plain, "weighted": weighted}
+    if include_reference:
+        normalized_score = score / np.exp(0.65 * x)
+        methods["normalized"] = scale * ordinary(normalized_score, LEVEL)
+        samples["normalized_radius"] = methods["normalized"]
+    for name, radius in methods.items():
         hits = residual <= radius
         finite = np.isfinite(radius)
         # Exact reference conditional on this X and calibrated radius.
@@ -73,7 +79,7 @@ def summarize(rows, widths):
     targets = sum(row["targets"] for row in rows)
     result = {"shift": rows[0]["shift"], "blocks": len(rows), "targets": targets,
               "median_ess": float(np.median([r["ess"] for r in rows]))}
-    for method in ("plain", "weighted"):
+    for method in widths:
         result[method] = {"coverage": sum(r[f"{method}_covered"] for r in rows) / targets,
                           "finite": sum(r[f"{method}_finite"] for r in rows) / targets,
                           "conditional_law_coverage": sum(r[f"{method}_expected_covered"] for r in rows) / targets,
@@ -113,6 +119,24 @@ def decision(records, draws, bootstrap_seed):
             "one_sided_tail_probability": tail, "bootstrap_draws": draws}
 
 
+def subgroup_gain(rows, draws, seed):
+    """Descriptive paired percentile interval for a difference of pooled Q4 rates."""
+    counts = np.array([[r["q4_normalized_hit"] - r["q4_weighted_hit"], r["q4_n"]] for r in rows])
+    rng = np.random.default_rng(seed)
+    estimates = []
+    for start in range(0, draws, 64):
+        idx = rng.integers(0, len(counts), (min(64, draws-start), len(counts)))
+        sums = counts[idx].sum(axis=1)
+        valid = sums[:, 1] > 0
+        estimates.extend(sums[valid, 0] / sums[valid, 1])
+    if not estimates:
+        return None
+    low, high = np.quantile(estimates, [.025, .975])
+    totals = counts.sum(axis=0)
+    return {"estimate": float(totals[0]/totals[1]), "lower": float(low), "upper": float(high),
+            "usable_draws": len(estimates)}
+
+
 def write_figure(results, output):
     # An isolated cache avoids requiring a writable home or a graphical desktop.
     with tempfile.TemporaryDirectory() as cache:
@@ -123,10 +147,12 @@ def write_figure(results, output):
         import matplotlib.pyplot as plt
 
         fig, axes = plt.subplots(1, 2, figsize=(9.8, 4.5), layout="constrained")
-        plain, weighted = "#36758a", "#b74b1b"
+        styles = [("plain", "#36758a"), ("weighted", "#b74b1b")]
+        if "normalized" in results[0]:
+            styles.append(("normalized", "#6652a5"))
         shifts = [s["shift"] for s in results]
         ax = axes[0]
-        for method, color in (("plain", plain), ("weighted", weighted)):
+        for method, color in styles:
             ax.plot(shifts, [s[method]["coverage"] for s in results],
                     color=color, marker="o", lw=2, label=method.capitalize())
         ax.set(xlabel="Target mean shift (standard deviations)", ylabel="Target coverage",
@@ -134,7 +160,7 @@ def write_figure(results, output):
         ax.legend(frameon=False, loc="lower left")
         ax = axes[1]
         scenario = next((s for s in results if s["shift"] == 1), results[0])
-        for method, color in (("plain", plain), ("weighted", weighted)):
+        for method, color in styles:
             ax.plot(range(1, 5), scenario[method]["quartiles"], color=color, marker="o", lw=2)
         ax.set(xlabel="Population quartile of target X", title=f"Within target quartiles (shift {scenario['shift']:g})",
                xticks=range(1, 5), ylabel="Target coverage", ylim=(0, 1.025))
@@ -148,7 +174,8 @@ def write_figure(results, output):
 
 
 def replay(args, destination):
-    row, samples = simulate(args.seed, args.block, args.n_cal, args.n_target, args.shift)
+    row, samples = simulate(args.seed, args.block, args.n_cal, args.n_target, args.shift,
+                            include_reference=args.include_reference)
     with (destination / "targets.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(samples)
@@ -157,18 +184,26 @@ def replay(args, destination):
 
 
 def vars_config(args):
-    return {k: v for k, v in vars(args).items() if k != "out"}
+    config = vars(args).copy()
+    del config["out"]
+    if config.get("include_reference") is False:
+        del config["include_reference"]
+    return config
 
 
 def run(args, destination):
     results, primary = [], None
+    reference = args.command == "reference"
     with (destination / "blocks.csv").open("w", newline="") as stream:
         writer = None
         for shift in sorted(args.shifts):
             rows = []
             widths = {"plain": [], "weighted": []}
+            if reference:
+                widths["normalized"] = []
             for block in range(args.blocks):
-                row, samples = simulate(args.seed, block, args.n_cal, args.n_target, shift)
+                row, samples = simulate(args.seed, block, args.n_cal, args.n_target, shift,
+                                        include_reference=reference)
                 rows.append(row)
                 if writer is None:
                     writer = csv.DictWriter(stream, fieldnames=list(row))
@@ -178,11 +213,20 @@ def run(args, destination):
                     radius = samples[f"{method}_radius"]
                     widths[method].append(2 * radius[np.isfinite(radius)])
             results.append(summarize(rows, widths))
-            if shift == 1:
+            if reference:
+                results[-1]["q4_gain_normalized_vs_weighted"] = subgroup_gain(rows, args.bootstrap, args.bootstrap_seed)
+            elif shift == 1:
                 primary = decision(rows, args.bootstrap, args.bootstrap_seed)
     registered = (args.seed, args.blocks, args.n_cal, args.n_target, args.bootstrap,
                   tuple(sorted(args.shifts)), args.bootstrap_seed) == (SEED, 400, 256, 512, 5000, SHIFTS, BOOT_SEED)
     write_figure(results, destination / "coverage.png")
+    if reference:
+        rank = split_rank(args.n_cal, LEVEL)
+        return {"mode": "exploratory-normalized-score", "config": vars_config(args),
+                "expected_normalized_coverage": min(rank / (args.n_cal + 1), 1.0),
+                "reference_design_sha256": hashlib.sha256(
+                    PROTOCOL.with_name("evidence").joinpath("reference-design.json").read_bytes()).hexdigest(),
+                "results": results}
     return {"mode": "preregistered" if registered else "exploratory", "config": vars_config(args),
             "protocol_sha256": hashlib.sha256(PROTOCOL.read_bytes()).hexdigest(),
             "results": results, "at_shift_one": primary}
@@ -213,20 +257,24 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     study = commands.add_parser("run", help="run paired simulations and produce report files")
+    reference = commands.add_parser("reference", help="compare the known-scale normalized score with both baselines")
     trial = commands.add_parser("replay", help="rebuild a single cluster and save all target predictions")
-    for command in (study, trial):
+    for command in (study, trial, reference):
         command.add_argument("--out", required=True, type=Path, help="new output directory")
         command.add_argument("--seed", type=nonnegative, default=SEED)
         command.add_argument("--n-cal", type=positive, default=256)
         command.add_argument("--n-target", type=positive, default=512)
-    study.add_argument("--blocks", type=positive, default=400)
-    study.add_argument("--bootstrap", type=positive, default=5000)
-    study.add_argument("--bootstrap-seed", type=nonnegative, default=BOOT_SEED)
-    study.add_argument("--shifts", type=shift_value, nargs="+", default=list(SHIFTS))
+    reference.set_defaults(seed=REFERENCE_SEED)
+    for comparison in (study, reference):
+        comparison.add_argument("--blocks", type=positive, default=400)
+        comparison.add_argument("--bootstrap", type=positive, default=5000)
+        comparison.add_argument("--bootstrap-seed", type=nonnegative, default=BOOT_SEED)
+        comparison.add_argument("--shifts", type=shift_value, nargs="+", default=list(SHIFTS))
     trial.add_argument("--block", type=nonnegative, default=0)
     trial.add_argument("--shift", type=shift_value, default=1.0)
+    trial.add_argument("--include-reference", action="store_true", help="also export normalized radii")
     args = parser.parse_args()
-    if args.command == "run" and (args.blocks < 2 or args.bootstrap < 2 or len(set(args.shifts)) != len(args.shifts)):
+    if args.command in ("run", "reference") and (args.blocks < 2 or args.bootstrap < 2 or len(set(args.shifts)) != len(args.shifts)):
         parser.error("use distinct shifts, at least two blocks, and at least two bootstrap draws")
     if args.out.exists():
         parser.error("output already exists; choose a new directory")
@@ -235,7 +283,7 @@ def main():
         with tempfile.TemporaryDirectory(prefix=".study-", dir=args.out.parent) as root:
             directory = Path(root) / "result"
             directory.mkdir()
-            result = run(args, directory) if args.command == "run" else replay(args, directory)
+            result = replay(args, directory) if args.command == "replay" else run(args, directory)
             (directory / "report.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
             directory.rename(args.out)
     except (OSError, ValueError) as exc:
