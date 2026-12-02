@@ -1,4 +1,3 @@
-import copy
 import heapq
 import itertools
 import json
@@ -172,8 +171,7 @@ class BarLoaderTests(unittest.TestCase):
         replay(r, session)
 
     def test_reject_bad_input(self):
-        base = {"unit":"kg", "bar":20, "collar_each":2.5, "inventory":[], "targets":[20]}
-        base["collar_each"] = "2.5"
+        base = {"unit":"kg", "bar":20, "collar_each":"2.5", "inventory":[], "targets":[20]}
         failures = [{"unit":"lbs"}, {"unit":"KG"}, {"bar":False}, {"bar":0}, {"bar":"1e2"},
                     {"bar":"1 kg"}, {"collar_each":"0.0001"}, {"targets":[]},
                     {"target":[25]}, {"outside_max":"-1"}, {"policy":"whatever"}, {"start":[25]},
