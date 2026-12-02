@@ -5,3 +5,7 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 .tag text{pointer-events:none}
+
+.outbound{display:inline-block;width:11px;height:11px;margin-left:2px}.board-foot .hollow-key{display:inline-flex;align-items:center;gap:6px;text-transform:none;letter-spacing:.3px}.board-foot .hollow-key i{display:block;width:18px;height:6px;border:1px solid #d5dfcb;border-radius:4px}.cross-number{pointer-events:none}
+#reasoning{margin-top:8px}#why{padding:5px 0;border:0;background:none;color:#294d39;text-decoration:underline;text-underline-offset:3px;font-size:13px;font-weight:600}#proof{border-left:2px solid #b9c5ae;margin-top:6px;padding-left:12px}#proof p{font-size:13px;line-height:1.5;margin:5px 0}#proof>p:last-child{font-weight:600}#proof ul{margin:2px 0 9px;padding-left:18px;font-size:13px;line-height:1.5}
+@media(max-width:710px){.knot{height:clamp(260px,83vw,330px)}.cross-number text{font-size:17px}.cross-number circle{r:11px}.board-foot{letter-spacing:.65px}}

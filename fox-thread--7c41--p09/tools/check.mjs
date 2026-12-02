@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {braid,solve,audit,allowed,hint,empty,letter} from '../engine.mjs';
+import {braid,solve,audit,allowed,hint,nextHint,dyeProof,empty} from '../engine.mjs';
 import {newGame,play,restore,reconstruct} from '../game.mjs';
 import {plates} from '../plates.mjs';
 // Independent reference: transport an initial tuple down the signed braid,
@@ -53,6 +53,27 @@ assert.equal(solve(trefoil).length,6);
 assert.equal(solve(trefoil,[{kind:'is',arc:0,colour:0},{kind:'is',arc:0,colour:2}]).length,0);
 assert.equal(audit(trefoil,[],[1,1,1]).won,false);
 assert(audit(trefoil,[],[0,0,2]).status.includes('clash'));
+// Check each displayed rejection by enumerating raw assignments. This oracle
+// does not run the constraint solver or its domain-propagation rules.
+function checkReasons(model,arc,claim){
+  const trials=Array.from({length:3**(model.count-1)},(_,code)=>
+    Array.from({length:model.count},(_,i)=>{
+      if(i===arc)return claim.colour;
+      const value=code%3;code=Math.floor(code/3);return value;
+    }));
+  function matches(v,f){
+    if(f.kind==='palette')return new Set(v).size===3;
+    if(f.kind==='crossing'){
+      const dyes=new Set(model.crossings[f.j].map(i=>v[i]));
+      return dyes.size===1 || dyes.size===3;
+    }
+    const equal=v[f.q.arc]===f.q.colour;
+    return f.q.kind==='is'?equal:!equal;
+  }
+  const possible=facts=>trials.some(v=>facts.every(f=>matches(v,f)));
+  assert.equal(possible(claim.facts),false);
+  for(const f of claim.facts)assert(possible(claim.facts.filter(other=>other!==f)));
+}
 const reports=plates.map(p=>{
   compare(p.model.strands,p.model.word);
   const ref=reference(p.model.strands,p.model.word).filter(a=>new Set(a).size===3);
@@ -70,7 +91,18 @@ const reports=plates.map(p=>{
   const alternate=play(p,g,last.arc,(last.colour+1)%3);
   assert.equal(alternate.actions.length,alternate.cursor);
   assert.deepEqual(hint(p.model,p.clues,answer),'All crossings agree. This plate is complete.');
-  return {plate:p.title,crossings:p.model.word.length,arcs:p.model.count,unclued:ref.length,unique:1,withoutEachClue:drops,solution:answer};
+  const partial=empty(p.model,p.clues);
+  let checkedRejections=0;
+  while(partial.includes(-1)){
+    const {arc}=nextHint(p.model,p.clues,partial);assert(arc>=0 && partial[arc]===-1);
+    const proof=dyeProof(p.model,p.clues,partial,arc);
+    assert.deepEqual(proof.filter(h=>h.possible).map(h=>h.colour),[answer[arc]]);
+    for(const claim of proof.filter(h=>!h.possible)){
+      checkReasons(p.model,arc,claim);checkedRejections++;
+    }
+    partial[arc]=answer[arc];
+  }
+  return {checkedRejections,plate:p.title,crossings:p.model.word.length,arcs:p.model.count,unclued:ref.length,unique:1,withoutEachClue:drops,solution:answer};
 });
 const bad=JSON.stringify({version:1,plate:0,games:[{actions:[{arc:0,colour:2}],cursor:1},...plates.slice(1).map(newGame)]});
 assert.deepEqual(restore(bad,plates).games[0],newGame());

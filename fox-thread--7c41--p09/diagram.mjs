@@ -4,7 +4,7 @@ const ink=['#a74432','#316980','#866318'];
 const r0=45,r1=140;
 export function diagram(model,values,{paper=false}={}) {
   const {word,strands,segments}=model;
-  const colour=a=>values[a]<0 ? (paper?'#72796e':'#b1c1aa') : (paper?ink:tints)[values[a]];
+  const colour=a=>values[a]<0 ? (paper?'#5f685e':'#c7d3bd') : (paper?ink:tints)[values[a]];
   const bg=paper?'#ffffff':'#153e36';
   const n=word.length,step=2*Math.PI/n;
   const pos=(row,lane)=>{
@@ -20,7 +20,10 @@ export function diagram(model,values,{paper=false}={}) {
   const width=strands===4?7:9;
   function thread(s,from,to,id) {
     const d=path(s,from,to), c=colour(id);
-    return '<g class="thread" data-arc="'+id+'">'+(s.kind==='over'?'<path d="'+path(s,.28,.72)+'" stroke="'+bg+'" stroke-width="'+(width+7)+'"/>':'')+'<path d="'+d+'" stroke="'+c+'" stroke-width="'+width+'"/><path d="'+d+'" stroke="'+bg+'" stroke-opacity=".48" stroke-width="1.1" stroke-dasharray="2.7 3.1"/><path class="hit" d="'+d+'" stroke="transparent" stroke-width="'+(width+7)+'"/></g>';
+    const spine=values[id]<0
+      ? '<path class="empty-core" d="'+d+'" stroke="'+bg+'" stroke-width="'+(width-3.3)+'"/>'
+      : '<path d="'+d+'" stroke="'+bg+'" stroke-opacity=".48" stroke-width="1.1" stroke-dasharray="2.7 3.1"/>';
+    return '<g class="thread" data-arc="'+id+'">'+(s.kind==='over'?'<path d="'+path(s,.28,.72)+'" stroke="'+bg+'" stroke-width="'+(width+7)+'"/>':'')+'<path d="'+d+'" stroke="'+c+'" stroke-width="'+width+'"/>'+spine+'<path class="hit" d="'+d+'" stroke="transparent" stroke-width="'+(width+7)+'"/></g>';
   }
   let curves='';
   // All underpasses are gapped around t=0.5; bridges sit above every route.
@@ -42,7 +45,7 @@ export function diagram(model,values,{paper=false}={}) {
     const mid=pos(row+.5,Math.abs(g)-.5);
     // lane pair is (|g|-1, |g|); its midpoint is |g|-0.5.
     const x=180+155*Math.cos(angle),y=180+155*Math.sin(angle);
-    leaders+='<path d="M'+fmt(mid)+'L'+fmt([x,y])+'" stroke="'+guide+'" stroke-dasharray="1 4"/><circle cx="'+x+'" cy="'+y+'" r="7.5" fill="'+bg+'"/><text x="'+x+'" y="'+(y+3.2)+'" font-size="9" font-family="monospace" text-anchor="middle" fill="'+(paper?'#495b50':'#c0cec0')+'">'+(row+1)+'</text>';
+    leaders+='<path d="M'+fmt(mid)+'L'+fmt([x,y])+'" stroke="'+guide+'" stroke-dasharray="1 4"/><g class="cross-number"><circle cx="'+x+'" cy="'+y+'" r="9" fill="'+bg+'" stroke="'+guide+'" stroke-width=".7"/><text x="'+x+'" y="'+y+'" dy=".34em" font-size="13" font-weight="bold" font-family="sans-serif" text-anchor="middle" fill="'+(paper?'#334a3c':'#f2f5de')+'">'+(row+1)+'</text></g>';
   });
   const points=[];
   const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);

@@ -1,5 +1,5 @@
 import {plates} from './plates.mjs';
-import {letter,names,colours,symbols,audit,hint} from './engine.mjs';
+import {letter,names,colours,symbols,audit,nextHint,dyeProof,describeFact} from './engine.mjs';
 import {diagram} from './diagram.mjs';
 import {restore,reconstruct,play} from './game.mjs';
 const $=id=>document.getElementById(id);
@@ -8,6 +8,8 @@ let raw, storage=true;
 try{raw=localStorage.getItem(key)}catch{storage=false}
 const state=restore(raw,plates);
 let dye=1, frame=null, message='';
+let hintAt=-1, explanation=null;
+function forgetHint(){hintAt=-1;explanation=null;message=''}
 const note=s=>{$('note').textContent=s+(storage?'':'  Saving is unavailable in this browser.')};
 function save(){try{localStorage.setItem(key,JSON.stringify({version:1,...state}))}catch{storage=false}}
 const plate=()=>plates[state.plate], game=()=>state.games[state.plate];
@@ -40,26 +42,41 @@ function render(){
   note(text);
   $('undo').disabled=replaying||g.cursor===0;$('redo').disabled=replaying||g.cursor===g.actions.length;
   $('replay').disabled=replaying||!g.actions.length;$('hint').disabled=replaying||result.won;
+  $('reasoning').hidden=replaying || hintAt<0;
+  $('why').textContent=explanation?'Hide reasoning':'Test the dyes for '+letter(hintAt);
+  $('why').setAttribute('aria-expanded',String(Boolean(explanation)));
+  $('proof').hidden=!explanation;
+  if(explanation){
+    const rejected=explanation.filter(h=>!h.possible);
+    const viable=explanation.filter(h=>h.possible).map(h=>names[h.colour]);
+    $('proof').innerHTML=rejected.map(h=>'<div><p><b>'+names[h.colour]+' is impossible for '+letter(hintAt)+'.</b></p><ul>'+
+      h.facts.map(f=>'<li>'+describeFact(f,p.model)+'</li>').join('')+'</ul></div>').join('')+
+      '<p>Compatible dye for '+letter(hintAt)+' · '+viable.join(', ')+'</p>';
+  }else $('proof').replaceChildren();
   $('playback').hidden=!replaying;
   if(replaying){$('scrub').max=g.actions.length;$('scrub').value=frame;$('step').textContent=frame+' / '+g.actions.length}
 }
 function applyArc(id){
   if(frame!==null)return;
+  forgetHint();
   if(plate().clues.some(q=>q.arc===id && q.kind==='is')){
     message='Arc '+letter(id)+' is fixed by a plate clue.';render();return;
   }
   state.games[state.plate]=play(plate(),game(),id,dye);message='';save();render();
 }
 $('plates').innerHTML=plates.map((p,i)=>'<option value="'+i+'">'+pad(i+1)+' · '+p.title+'</option>').join('');
-$('plates').addEventListener('change',e=>{state.plate=Number(e.target.value);frame=null;message='';save();render()});
+$('plates').addEventListener('change',e=>{state.plate=Number(e.target.value);frame=null;forgetHint();save();render()});
 $('palette').addEventListener('click',e=>{const el=e.target.closest('[data-dye]');if(el){dye=Number(el.dataset.dye);render();$('palette').querySelector('[data-dye="'+dye+'"]').focus({preventScroll:true})}});
 for(const el of [$('arcs'),$('diagram')]) el.addEventListener('click',e=>{
   const hit=e.target.closest('[data-arc]');
   if(hit){const i=Number(hit.dataset.arc);applyArc(i);if(el===$('arcs'))el.querySelector('[data-arc="'+i+'"]').focus({preventScroll:true})}
 });
-$('hint').onclick=()=>{message=hint(plate().model,plate().clues,reconstruct(plate(),game()));render()};
-for(const [name,delta] of [['undo',-1],['redo',1]]) $(name).onclick=()=>{game().cursor+=delta;message='';save();render()};
-$('replay').onclick=()=>{frame=0;message='';render();$('scrub').focus()};
+$('hint').onclick=()=>{const v=reconstruct(plate(),game());
+  const next=nextHint(plate().model,plate().clues,v);
+  hintAt=next.arc;message=next.message;explanation=null;render()};
+$('why').onclick=()=>{explanation=explanation?null:dyeProof(plate().model,plate().clues,reconstruct(plate(),game()),hintAt);render()};
+for(const [name,delta] of [['undo',-1],['redo',1]]) $(name).onclick=()=>{game().cursor+=delta;forgetHint();save();render()};
+$('replay').onclick=()=>{frame=0;forgetHint();render();$('scrub').focus()};
 $('scrub').oninput=e=>{frame=Number(e.target.value);render()};
 $('close-replay').onclick=()=>{frame=null;render();$('replay').focus()};
 $('guide').onclick=()=>$('guide-dialog').showModal();

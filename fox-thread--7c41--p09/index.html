@@ -3,11 +3,11 @@
 <link rel="stylesheet" href="style.css"><body>
 <header class="mast"><div class="mast-inner">
 <a href="./" class="brand" aria-label="Fox Thread, home"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="9" fill="#204b40"/><g stroke="#f4eedb" stroke-width="2.5" fill="none" stroke-linejoin="round"><path d="M9 11l23 20-4-21-17 18 10 6 10-7"/><path d="M9 11l2 17 8-7" stroke="#f6aa83"/></g></svg><span>Fox Thread</span></a><span class="subbrand">Knot colouring puzzles</span>
-<nav><button id="guide" aria-haspopup="dialog">Field guide</button><a href="cards.html" target="_blank" rel="noopener">Print plates <span aria-hidden="true">↗</span></a></nav></div></header>
+<nav><button id="guide" aria-haspopup="dialog">Field guide</button><a href="cards.html" target="_blank" rel="noopener">Print plates <svg class="outbound" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2 M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></nav></div></header>
 <main><section class="intro"><div><p id="eyebrow" class="eyebrow"></p><h1 id="title"></h1><p class="lede">Dye each arc. At every crossing, use one colour or all three.</p></div>
 <label class="chooser"><span class="eyebrow">Puzzle collection</span><select id="plates" aria-label="Choose a puzzle"></select></label></section>
 <div class="workbench">
-<section class="board" aria-label="Interactive knot diagram"><div class="board-top"><span>FIG. <b id="fig"></b></span><span>Annular projection</span></div><div id="diagram"></div><div class="board-foot"><span><i></i> <span id="arc-count"></span></span><span id="cross-count"></span></div></section>
+<section class="board" aria-label="Interactive knot diagram"><div class="board-top"><span>FIG. <b id="fig"></b></span><span>Annular projection</span></div><div id="diagram"></div><div class="board-foot"><span><i></i> <span id="arc-count"></span></span><span class="hollow-key"><i></i> Hollow = undyed</span><span id="cross-count"></span></div></section>
 <section class="bench" aria-labelledby="bench-title"><div class="bench-heading"><p class="eyebrow">Dye bench</p><h2 id="bench-title">Choose your dye</h2></div>
 <p class="instructions">Choose a dye, then tap a strand or its letter.</p>
 <div id="palette" class="palette" role="group" aria-label="Dye palette"></div>
@@ -15,12 +15,12 @@
 <div class="rule-block"><div class="line-head"><h3>Arc register</h3><span id="progress"></span></div><div id="arcs" class="arcs" aria-label="Apply dye by arc letter"></div></div>
 <div class="status" role="status" aria-live="polite" id="note"></div>
 <div class="tools"><button id="hint">Get a hint</button><button id="undo">Undo</button><button id="redo">Redo</button><button id="replay">Replay</button></div>
-<div id="playback" hidden><label for="scrub">Move <b id="step"></b></label><input type="range" id="scrub" min="0"><button id="close-replay">Return to play</button></div>
+<section id="reasoning" hidden><button id="why" aria-expanded="false" aria-controls="proof"></button><div id="proof" hidden></div></section><div id="playback" hidden><label for="scrub">Move <b id="step"></b></label><input type="range" id="scrub" min="0"><button id="close-replay">Return to play</button></div>
 </section></div>
 <section class="ledger"><div><p class="eyebrow">Inspection</p><h2>Crossing ledger</h2></div><div id="ledger-list"></div></section>
 <footer><span>Fox Thread</span><span>Four studies in three colours</span></footer></main>
 <dialog id="guide-dialog"><form method="dialog"><button class="close" aria-label="Close guide">×</button></form><p class="eyebrow">Field guide</p><h2>Follow the thread.</h2><p>A letter marks one arc. Follow it across any overpass. At an underpass it ends, and another arc begins on the far side of the gap.</p>
 <div class="example"><b>● ● ●</b><span>All one dye</span></div><div class="example"><b><i>●</i> <em>◆</em> <strong>▲</strong></b><span>All three dyes</span></div>
 <p>Each crossing must match one of these patterns. The finished knot must use all three dyes. A fixed arc is already dyed. An exclusion rules out one dye for the specified letter.</p>
-<p>The ledger lists the over-arc first, then the two under-arcs. Choose a dye and use the letter buttons with Tab and Enter, or tap a strand directly. Choose Clear to remove a dye.</p><p>Your moves are saved in this browser. Replay lets you inspect earlier moves without changing them.</p><form method="dialog"><button class="primary">Back to the plate</button></form></dialog>
+<p>The ledger lists the over-arc first, then the two under-arcs. Choose a dye and use the letter buttons with Tab and Enter, or tap a strand directly. Choose Clear to remove a dye. Hollow strands still need dye.</p><p>Get a hint to focus on an arc. Test its alternatives to see which crossings or clues make a dye impossible. Your moves are saved in this browser. Replay lets you inspect earlier moves without changing them.</p><form method="dialog"><button class="primary">Back to the plate</button></form></dialog>
 <script type="module" src="app.mjs"></script></body></html>

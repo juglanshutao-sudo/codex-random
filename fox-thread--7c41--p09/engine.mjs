@@ -53,11 +53,11 @@ export function audit(model,clues,values) {
 // Enumerate permitted 3-colour patterns per crossing, propagate domains, then
 // branch on the smallest residual domain. Repeated arc IDs must agree.
 const patterns=[[0,0,0],[1,1,1],[2,2,2],[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
-export function solve(model,clues=[],values=Array(model.count).fill(-1),nontrivial=true) {
+export function solve(model,clues=[],values=Array(model.count).fill(-1),nontrivial=true,limit=Infinity) {
   const initial=values.map((v,i)=>[0,1,2].filter(c=>(v<0 || c===v) && allowed(clues,i,c)));
   const solutions=[];
   function visit(dom) {
-    if(dom.some(d=>!d.length)) return;
+    if(solutions.length>=limit || dom.some(d=>!d.length)) return;
     let changed=true;
     while(changed) {
       changed=false;
@@ -83,26 +83,71 @@ export function solve(model,clues=[],values=Array(model.count).fill(-1),nontrivi
   visit(initial); return solutions;
 }
 
-export function hint(model,clues,values) {
+export function nextHint(model,clues,values) {
+  const note=message=>({arc:-1,message});
   const result=audit(model,clues,values);
-  if(result.won) return 'All crossings agree. This plate is complete.';
-  if(result.forbidden.length) return 'Arc '+letter(result.forbidden[0])+' conflicts with a printed clue. Revisit its dye.';
+  if(result.won) return note('All crossings agree. This plate is complete.');
+  if(result.forbidden.length) return note('Arc '+letter(result.forbidden[0])+' conflicts with a printed clue. Revisit its dye.');
   const bad=result.status.indexOf('clash');
-  if(bad>=0) return 'At crossing '+(bad+1)+', two arcs agree and the third differs. Trace the three letters again.';
+  if(bad>=0) return note('At crossing '+(bad+1)+', two arcs agree and the third differs. Trace the three letters again.');
   const full=solve(model,clues,values);
   if(!full.length) {
     for(let i=0;i<values.length;i++) {
       if(values[i]<0 || clues.some(q=>q.kind==='is' && q.arc===i)) continue;
       const trial=values.slice();trial[i]=-1;
-      if(solve(model,clues,trial).length) return 'The current dyes leave no completion. Try clearing arc '+letter(i)+'.';
+      if(solve(model,clues,trial,true,1).length) return note('The current dyes leave no completion. Try clearing arc '+letter(i)+'.');
     }
-    return 'These dyes leave no completion. Undo recent moves and check the clues.';
+    return note('These dyes leave no completion. Undo recent moves and check the clues.');
   }
+  const forced=i=>values[i]<0 && full.every(answer=>answer[i]===full[0][i]);
   for(const [j,c] of model.crossings.entries()) {
-    const gaps=[...new Set(c.filter(i=>values[i]===-1))];
-    if(gaps.length===1) return 'At crossing '+(j+1)+', compare '+c.map(letter).join(' · ')+'. Only '+letter(gaps[0])+' still needs dye.';
+    const gaps=[...new Set(c.filter(i=>values[i]<0))];
+    if(gaps.length===1 && forced(gaps[0])) {
+      return {arc:gaps[0],message:'At crossing '+(j+1)+', compare '+c.map(letter).join(' · ')+'. Only '+letter(gaps[0])+' still needs dye.'};
+    }
   }
-  const choice=values.findIndex((v,i)=>v<0 && full.every(a=>a[i]===full[0][i]));
-  if(choice>=0) return 'Every completion gives arc '+letter(choice)+' '+names[full[0][choice]]+'. Trace it through its crossings.';
-  return full.length+' completions remain. Try a dye and follow its arc.';
+  const arc=values.findIndex((_,i)=>forced(i));
+  if(arc>=0) return {arc,message:'Try arc '+letter(arc)+'. Test its three possible dyes against the clues and the crossing rules.'};
+  return note(full.length+' completions remain. Try a dye and follow its arc.');
+}
+
+export function hint(model,clues,values) {
+  return nextHint(model,clues,values).message;
+}
+
+export function dyeProof(model,clues,values,arc) {
+  if(arc<0 || values[arc]!==-1) return [];
+  const facts=[
+    ...clues.map(q=>({kind:'clue',q})),
+    ...values.flatMap((colour,i)=>colour<0 || clues.some(q=>q.kind==='is' && q.arc===i && q.colour===colour)
+      ? []:[{kind:'placed',q:{kind:'is',arc:i,colour}}]),
+    ...model.crossings.map((_,j)=>({kind:'crossing',j})),
+    {kind:'palette'}
+  ];
+  function possible(facts,colour) {
+    const part={count:model.count,crossings:facts.filter(f=>f.kind==='crossing').map(f=>model.crossings[f.j])};
+    const evidence=facts.filter(f=>f.q).map(f=>f.q);
+    evidence.push({arc,colour,kind:'is'});
+    return solve(part,evidence,undefined,facts.some(f=>f.kind==='palette'),1).length>0;
+  }
+  return [0,1,2].map(colour=>{
+    if(possible(facts,colour)) return {colour,possible:true,facts:[]};
+    // Delete one premise whenever the hypothesis remains impossible. The result
+    // is irredundant for this hypothesis, though not necessarily shortest.
+    let core=facts;
+    for(let j=facts.length-1;j>=0;j--){
+      const smaller=core.filter(f=>f!==facts[j]);
+      if(!possible(smaller,colour)) core=smaller;
+    }
+    return {colour,possible:false,facts:core};
+  });
+}
+
+export function describeFact(f,model) {
+  if(f.kind==='palette') return 'The finished knot uses all three dyes.';
+  if(f.kind==='crossing') return 'Crossing '+(f.j+1)+' ('+model.crossings[f.j].map(letter).join(' · ')+') takes one dye or all three.';
+  const q=f.q;
+  if(f.kind==='placed') return 'You dyed '+letter(q.arc)+' '+names[q.colour]+'.';
+  return 'The printed clue '+(q.kind==='is'?'fixes '+letter(q.arc)+' to ':'excludes ')+names[q.colour]+
+    (q.kind==='is'?'.':' for '+letter(q.arc)+'.');
 }
