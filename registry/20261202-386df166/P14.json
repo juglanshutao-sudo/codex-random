@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-386df166",
+  "project_id": "20261202-386df166-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "claim_event_id": "0dffd3aa-51e5-4237-ae5f-53055af00402-P14",
+  "transaction_id": "0dffd3aa-51e5-4237-ae5f-53055af00402",
+  "attempt_id": "0dffd3aa-51e5-4237-ae5f-53055af00402",
+  "claim_sequence": 1237,
+  "based_on_coordination_commit": "c76c4c00ebb8fe01355681c9989a4397a1bb8425",
+  "purpose": "概率语法学习者",
+  "main_user_action": "输入严格CNF概率语法和词列，查成分与产生式后验",
+  "core_mechanism": "在内外图表累积总概率与规则期望计数，将多个歧义推导的后验质量分解",
+  "inputs_outputs": "PCFG和句子→配分函数、跨度后验与期望",
+  "distinct_from_related_projects": [
+    "Forest Witness列举符号歧义，本题计算全部推导概率和软计数"
+  ],
+  "project_path": "projects/parse-mass--386df166--p14",
+  "work_branch": "batch/20261202-386df166",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:38:20.860285+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "开展核心验证并冻结首轮评审基线。",
+  "title": "Parse Mass · 句法后验谱",
+  "category": "G"
+}

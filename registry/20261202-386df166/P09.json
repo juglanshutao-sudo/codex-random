@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-386df166",
+  "project_id": "20261202-386df166-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "claim_event_id": "0dffd3aa-51e5-4237-ae5f-53055af00402-P09",
+  "transaction_id": "0dffd3aa-51e5-4237-ae5f-53055af00402",
+  "attempt_id": "0dffd3aa-51e5-4237-ae5f-53055af00402",
+  "claim_sequence": 1232,
+  "based_on_coordination_commit": "c76c4c00ebb8fe01355681c9989a4397a1bb8425",
+  "purpose": "抽象策略游戏玩家",
+  "main_user_action": "从可用轮盘中选择一轮加一，收取串级回报，争夺最后清仓",
+  "core_mechanism": "受限位值轮、每次传递的归属和封轮资源共同决定胜负，给出电脑对手与重局",
+  "inputs_outputs": "盘面与行动→轮盘连锁、比分与终局",
+  "distinct_from_related_projects": [
+    "列加密算术或坐标换算没有交替博弈的封轮与收益权"
+  ],
+  "project_path": "projects/carry-quay--386df166--p09",
+  "work_branch": "batch/20261202-386df166",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:38:20.860285+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "开展核心验证并冻结首轮评审基线。",
+  "title": "Carry Quay · 进位码头",
+  "category": "B"
+}

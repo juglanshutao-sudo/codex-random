@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-386df166",
+  "project_id": "20261202-386df166-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "claim_event_id": "0dffd3aa-51e5-4237-ae5f-53055af00402-P05",
+  "transaction_id": "0dffd3aa-51e5-4237-ae5f-53055af00402",
+  "attempt_id": "0dffd3aa-51e5-4237-ae5f-53055af00402",
+  "claim_sequence": 1228,
+  "based_on_coordination_commit": "c76c4c00ebb8fe01355681c9989a4397a1bb8425",
+  "purpose": "离线处理天文表的研究者",
+  "main_user_action": "指定VOTable表与列，从内嵌BINARY2提取结构化值",
+  "core_mechanism": "按FIELD格式消耗每个单元字节，依据逐行空值位图投影，提供截断位置",
+  "inputs_outputs": "VOTable XML→指定列JSON记录",
+  "distinct_from_related_projects": [
+    "已有FITS/表格检查不同于按BINARY2空值掩码与动态行宽解码"
+  ],
+  "project_path": "projects/null-spine-table--386df166--p05",
+  "work_branch": "batch/20261202-386df166",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:38:20.860285+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "开展核心验证并冻结首轮评审基线。",
+  "title": "Null Spine · 天文表列提取",
+  "category": "C"
+}

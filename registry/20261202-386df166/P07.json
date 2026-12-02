@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-386df166",
+  "project_id": "20261202-386df166-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "claim_event_id": "0dffd3aa-51e5-4237-ae5f-53055af00402-P07",
+  "transaction_id": "0dffd3aa-51e5-4237-ae5f-53055af00402",
+  "attempt_id": "0dffd3aa-51e5-4237-ae5f-53055af00402",
+  "claim_sequence": 1230,
+  "based_on_coordination_commit": "c76c4c00ebb8fe01355681c9989a4397a1bb8425",
+  "purpose": "地磁台站数据用户",
+  "main_user_action": "读取IAGA-2002记录并比对矢量与独立标量",
+  "core_mechanism": "按头部定位XYZF/HDZF分量，角分转向量，区分F/G与未观测、缺测",
+  "inputs_outputs": "官方地磁记录→闭合残差及质量诊断",
+  "distinct_from_related_projects": [
+    "方向平均或一般缺测表均不验证台站标量磁强闭合"
+  ],
+  "project_path": "projects/field-modulus--386df166--p07",
+  "work_branch": "batch/20261202-386df166",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:38:20.860285+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "开展核心验证并冻结首轮评审基线。",
+  "title": "Field Modulus · 地磁闭合簿",
+  "category": "C"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-386df166",
+  "project_id": "20261202-386df166-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "claim_event_id": "0dffd3aa-51e5-4237-ae5f-53055af00402-P01",
+  "transaction_id": "0dffd3aa-51e5-4237-ae5f-53055af00402",
+  "attempt_id": "0dffd3aa-51e5-4237-ae5f-53055af00402",
+  "claim_sequence": 1224,
+  "based_on_coordination_commit": "c76c4c00ebb8fe01355681c9989a4397a1bb8425",
+  "purpose": "孔径测光研究者",
+  "main_user_action": "变换采样、天空环、PSF及估计参数",
+  "core_mechanism": "把有限天空环自扣的 Moffat 星翼与孔径透过率同时纳入估计，对比模型错配与校准星",
+  "inputs_outputs": "星像参数→偏差、响应、像素交叉验证",
+  "distinct_from_related_projects": [
+    "既有光度计数或热源研究不估计有限天空环的星翼扣减"
+  ],
+  "project_path": "projects/wing-annulus--386df166--p01",
+  "work_branch": "batch/20261202-386df166",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:38:20.860285+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "开展核心验证并冻结首轮评审基线。",
+  "title": "Wing Annulus · 星翼扣减",
+  "category": "F"
+}
