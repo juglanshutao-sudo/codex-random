@@ -35,3 +35,9 @@ python3 -B -m unittest -v
 | V1 | 实现 newc/CRC 逐条扫描、分段、来源回填、异常发现与 CLI。对独立样本、设备/段边界、载荷覆盖、CRC、名称补零、空与缺员组、错误退出进行真实子进程验收。[测试原始输出](evidence/v1-tests.txt) |
 
 V2 根据独立评审的两种输入做了修正。同组同类型的硬链接设备记录若指向不同设备号，清单保留两个原值并发出 rdev-conflict，严格模式返回 1。含内嵌 NUL 的符号链接目标附原始记录偏移报错，返回 2。新增测试同时覆盖合法的同设备别名。修正前有两项测试失败，修正后八项通过。[独立评审](../_lab/batches/20261202-ef739a/reviews/P06/p08.md) · [测试记录](evidence/v2-tests.txt)
+
+### 分段读取
+
+对由多个独立归档拼接而成的镜像，可以运行 `python3 inode_ledger.py image.cpio --segments-jsonl`。每遇到 trailer 就解析该段的硬链接，输出一行包含完整段和本段发现的 JSON。成功读完才会输出 kind 为 complete 的末行。下游应检查退出状态及末行；如果后段损坏，已输出的前段仍可审阅，整幅镜像尚未通过。单段特别大的镜像仍需保存该段成员。
+
+V3 将跨段保留的清单拆成生成器，原有文本和完整 JSON 接口均复用相同解析结果。复现峰值分配实验可运行 `python3 -B evidence/segment_memory.py`。输入缓冲在追踪开始前已构造，实验测量 Python 分配，不代表进程总内存。在相同单段样本上从 8 增至 512 段，分段方法的峰值基本稳定。[实测字节数](evidence/v3-memory.txt) · [流式结果、错误末段和常规回归](evidence/v3-tests.txt)

@@ -49,6 +49,19 @@ class LedgerTest(unittest.TestCase):
         self.assertIn('offset 0', result.stderr)
         self.assertIn('NUL', result.stderr)
 
+    def test_streamed_segments_match_full_manifest_and_signal_completion(self):
+        raw = SAMPLE + entry('tail', inode=7, links=2)
+        full = self.report(raw)
+        streamed = run(raw, '--segments-jsonl', '--strict')
+        self.assertEqual(streamed.returncode, 1)
+        records = [json.loads(line) for line in streamed.stdout.splitlines()]
+        self.assertEqual([r['segment'] for r in records[:-1]], full['segments'])
+        self.assertEqual([f for r in records[:-1] for f in r['findings']], full['findings'])
+        self.assertEqual(records[-1], dict(kind='complete', segments=2, findings=1))
+        broken = run(SAMPLE + b'broken', '--segments-jsonl')
+        self.assertEqual(broken.returncode, 2)
+        self.assertEqual([json.loads(s)['kind'] for s in broken.stdout.splitlines()], ['segment'])
+
     def test_real_writer_last_carrier(self):
         result = self.report(SAMPLE)
         rows = result['segments'][0]['members']

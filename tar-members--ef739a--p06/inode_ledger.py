@@ -145,25 +145,45 @@ def resolve(segment, findings):
                     row['logical_target'] = source['target']
 
 
-def inspect(file):
+def iter_segments(file):
+    """A trailer isolates inode identities, so only its segment needs buffering."""
     reader = Reader(file)
-    segments, findings, members = [], [], []
-
-    def finish(trailer):
-        segment = dict(id=len(segments)+1, trailer=trailer, members=members, groups=[])
-        resolve(segment, findings)
-        segments.append(segment)
-
+    number = 1
+    members = []
     while reader.next_header():
-        row = reader.entry(len(members)+1)
-        if row is None:
-            finish(True)
-            members = []
-        else:
+        row = reader.entry(len(members) + 1)
+        if row is not None:
             members.append(row)
+            continue
+        findings = []
+        segment = dict(id=number, trailer=True, members=members, groups=[])
+        resolve(segment, findings)
+        yield segment, findings
+        number += 1
+        members = []
     if members:
-        finish(False)
+        findings = []
+        segment = dict(id=number, trailer=False, members=members, groups=[])
+        resolve(segment, findings)
+        yield segment, findings
+
+
+def inspect(file):
+    segments, findings = [], []
+    for segment, issues in iter_segments(file):
+        segments.append(segment)
+        findings.extend(issues)
     return dict(schema='inode-ledger/v1', segments=segments, findings=findings)
+
+
+def stream_manifest(file):
+    count = issue_count = 0
+    for segment, issues in iter_segments(file):
+        print(json.dumps(dict(kind='segment', segment=segment, findings=issues)), flush=True)
+        count += 1
+        issue_count += len(issues)
+    print(json.dumps(dict(kind='complete', segments=count, findings=issue_count)))
+    return issue_count
 
 
 def text_report(report):
@@ -182,12 +202,17 @@ def text_report(report):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', help='uncompressed newc/CRC image or - for standard input')
-    parser.add_argument('--json', action='store_true', help='write the complete machine-readable manifest')
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument('--segments-jsonl', action='store_true', help='stream resolved segments and a final completion record')
+    output.add_argument('--json', action='store_true', help='write the complete machine-readable manifest')
     parser.add_argument('--strict', action='store_true', help='exit 1 if the manifest contains audit findings')
     args = parser.parse_args()
     try:
         source = nullcontext(sys.stdin.buffer) if args.archive == '-' else open(args.archive, 'rb')
         with source as file:
+            if args.segments_jsonl:
+                findings = stream_manifest(file)
+                return int(args.strict and bool(findings))
             report = inspect(file)
     except (OSError, InvalidArchive) as error:
         print(f'inode-ledger: {error}', file=sys.stderr)
