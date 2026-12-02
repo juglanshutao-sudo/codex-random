@@ -1,0 +1,5 @@
+# 分类和实测来源 · 查阅于 2026-12-02
+
+1. [Smith College, IUGS Chart 1c](https://www.science.smith.edu/~jbrady/petrology/rock-library/rl-page17s.php) 的可检索页面文字显示 QAP 与 FAP 分开，富斜长石领域由平均 An 对应不同根名。原互动页面直接打开失败，未操作滑块。另读 [Smith 教学图](https://www.science.smith.edu/geosciences/petrology/Notes/IUGS_Classes.pdf#page=1) 比较 A、P 方向、20/60 水平线、35/65 比例与富 P 复合域。该简化教学图的数字有独立图例，不能转写成 BGS 域号。
+2. [Gillespie & Styles, BGS RR 99–06，图 11、12 和 §5.1.3](https://www.ugr.es/~agcasco/personal/IUGS/pdf-BGS/BGS_classificationschemeofigneousrocks.pdf#page=36)。实际查看印刷页 34 图 11 与印刷页 35 图 12，逐层校核上三角 17 个根域/亚域。Q 水平线为 90/60/20/5%；图例的 P 比例与程序 A 比例互补。6*–10* 是石英亚域，9 与 10 的富 P 复合名称需要斜长石 An 等资料，图 13/14 用来细分辉长岩。BGS 1b 用 quartz-rich-granitic-rock，同一几何域在本工具按 IUGS 常用名 quartz-rich granitoid 输出。BGS 方案为完整岩族分类，本卡只覆盖普通侵入岩 QAP 上半图。
+3. [USGS SIM 3200，表 4，印刷页 13](https://pubs.usgs.gov/sim/3200/pdf/SIM3200_pamphlet_low_rez.pdf#page=17)。逐项核对 6 件样品 Q/A/P 百分数、测点、锆石痕量和报告根名。原始单矿物计数未发表。CSV 将样本号的短横统一为 ASCII，NS–188A 后面的 1 是定年脚注。M 在示例中按原表总值 100.0 减已发表 Q+A+P 构造剩余组，包含其他矿物及原值的取整差；F 根据矿物清单未列副长石及原文使用 QAP 的处理记为 0。zircon_percent 保存原表精度，前五件 tr <0.1%，末件 0.2%。根名列为盲算后的核对标签，代码未读该列参与判别。示例未转录所有副矿物。

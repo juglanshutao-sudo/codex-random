@@ -1,0 +1,47 @@
+{
+  "slot": "P08",
+  "slug": "plutonic-fieldcard",
+  "title": "Plutonic Fieldcard · 显晶岩模态计数鉴名卡",
+  "purpose": "岩石学实验课和岩石样品管理员按可核查的模态点数批量标注 QAP 图内岩石。",
+  "action": "导入石英、碱性长石、斜长石、其他矿物和副长石计数，在标准三角图区核对归一化位置和待补的判别资料。",
+  "mechanism": "按 M<90% 且 QAP 分量可用选择适用集，重归一化到 Q+A+P=100%，在 Q 层与 A/(A+P) 的有理分界中判定複合域；边界不凭浮点扰动裁定，多名称域保留候选。",
+  "io": "薄片点计数 → QAP 组成、标准图域与边界候选、绘图坐标和待补资料卡。",
+  "differences": [
+    "ice-core-log--ef739a--p16 学习钻孔分类树；本题依标准成分三角图作可解释的确定性归档。",
+    "section-sphere-inversion--228c491e5f--p01 反演不可见球体粒径；本题重归一化已经辨认的矿物。"
+  ],
+  "challenges": [
+    "两条分界交点和纯石英顶点的精确分类。",
+    "Q 与 F 共现、M 比例过高、岩相资料不足等分别给出不适用或复合域。"
+  ],
+  "uncertainty": "QAP 图中的某些名称须用斜长石成分或其他矿物判别，首版只报告可由输入确定的标准域。",
+  "validation": "Smith 教学图逐域核对，BGS 分类图交叉核查；以美国地质调查局实测模态数据验证，测试 90% M、A+P=0、等比例缩放、恰落边界。 以 USGS Chelmsford Granite 表4 六件样品做真实对照；NS–051 的 Q=28.8、A=41.0、P=23.6，归一后落在 monzogranite 域。",
+  "requirements": "可归档点计数、附样本号及判据，处理批量错误不吞掉其他有效样本。 支持原始点数与已发表模态百分比两种单独的录入模式，保留 trace 限与取整精度。",
+  "value": "从岩石名能反查实际计数与区划，边界样本能明确何种观测可继续细分。",
+  "sources": [
+    {
+      "name": "Smith College plutonic chart",
+      "url": "https://www.science.smith.edu/~jbrady/petrology/rock-library/rl-page17s.php",
+      "observation": "给出含石英且 M<90% 显晶岩标准图及适用条件。",
+      "accessed": "2026-12-02"
+    },
+    {
+      "name": "BGS Rock Classification Scheme, Igneous Rocks",
+      "url": "https://www.ugr.es/~agcasco/personal/IUGS/pdf-BGS/BGS_classificationschemeofigneousrocks.pdf",
+      "observation": "公开分类方案、标准图和多名域定义，供校核。",
+      "accessed": "2026-12-02"
+    },
+    {
+      "name": "USGS Chelmsford Granite, table 4",
+      "url": "https://pubs.usgs.gov/sim/3200/pdf/SIM3200_pamphlet_low_rez.pdf#page=17",
+      "observation": "实际发表了六个样品的点计数量、矿物百分比与 IUGS 分类；NS–051 的 Q=28.8、A=41.0、P=23.6。",
+      "accessed": "2026-12-02"
+    }
+  ],
+  "category": "C",
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P08",
+  "owner": "/root/p08",
+  "project_path": "plutonic-fieldcard--856be5--p08",
+  "claim_sequence": 1715
+}
