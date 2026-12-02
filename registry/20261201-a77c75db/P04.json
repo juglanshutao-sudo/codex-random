@@ -20,12 +20,13 @@
   ],
   "project_path": "projects/unseen-mass--a77c75db--p04",
   "work_branch": "lab/20261201-a77c75db",
-  "status": "in_review",
-  "last_material_progress_at": "2026-12-02T02:04:28.640629+00:00",
+  "status": "completed",
+  "last_material_progress_at": "2026-12-02T02:06:54.867907+00:00",
   "replaces_claim_event": null,
   "risks": "遗漏零频项、块相关与真值计算",
   "validation": "同样本配对误差、均匀分布期望、重复簇压力试验",
-  "blocker_or_next_action": "Publication of the integrated acceptance records and catalogue on main.",
-  "last_verified_evidence": "四种 256 类总体共运行 8,192 次，40 项预设判据通过。块长 4 的八个主条件中，按块计数修复了逐行单现数归零造成的误差。",
-  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9"
+  "blocker_or_next_action": "Verified on main. Reproduce from the recorded delivery commit and project README.",
+  "last_verified_evidence": "四种 256 类总体共运行 8,192 次，40 项预设判据通过。块长 4 的八个主条件中，按块计数修复了逐行单现数归零造成的误差。  _lab/batches/20261201-a77c75db/acceptance/P04.json",
+  "source_commit": "7238fc863de16b86be52d082090bf1c61ea8ead5",
+  "delivery_commit": "b53136a1282b77b3585d5b6dc830bca28dbd7ed8"
 }

@@ -20,12 +20,13 @@
   ],
   "project_path": "projects/jump-foundry--a77c75db--p13",
   "work_branch": "lab/20261201-a77c75db",
-  "status": "in_review",
-  "last_material_progress_at": "2026-12-02T02:04:28.658633+00:00",
+  "status": "completed",
+  "last_material_progress_at": "2026-12-02T02:06:54.861269+00:00",
   "replaces_claim_event": null,
   "risks": "跨边界级联、正负位移和终止",
   "validation": "独立反汇编及全长编码执行等价",
-  "blocker_or_next_action": "Publication of the integrated acceptance records and catalogue on main.",
-  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9",
-  "last_verified_evidence": "汇编器逐轮加宽越界跳转，产出可重开的字节码。256 个程序共比较 10,240 种布局，两种编码分别核对了 2,699 个执行步骤。"
+  "blocker_or_next_action": "Verified on main. Reproduce from the recorded delivery commit and project README.",
+  "source_commit": "7238fc863de16b86be52d082090bf1c61ea8ead5",
+  "last_verified_evidence": "汇编器逐轮加宽越界跳转，产出可重开的字节码。256 个程序共比较 10,240 种布局，两种编码分别核对了 2,699 个执行步骤。  _lab/batches/20261201-a77c75db/acceptance/P13.json",
+  "delivery_commit": "b53136a1282b77b3585d5b6dc830bca28dbd7ed8"
 }
