@@ -1,0 +1,31 @@
+{
+  "project_id": "20261202-0c9c263bc407-P04",
+  "batch_id": "20261202-0c9c263bc407",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "category": "F",
+  "purpose": "评估只有边际计数的分类结果的研究者",
+  "main_user_action": "在缺失逐条配对时选择最能缩窄准确率的单元复查",
+  "core_mechanism": "带格容量约束的整数运输上下界，输出可行见证表，比较极小极大选格与最大对角基线",
+  "project_path": "pairwise-margin--0c9c--p04",
+  "title": "Pairwise Margin",
+  "version": "V3",
+  "status": "研发及独立复验通过",
+  "entry": "README.md",
+  "demo": "evidence/witnesses.png",
+  "run": "python -B run.py examples/desk.json --audit",
+  "review": "reviews/",
+  "review_evidence": [
+    "reviews/sources-p01.md",
+    "reviews/method-p05.md",
+    "reviews/reproduction-p02.md"
+  ],
+  "independent_reviewers": [
+    "/root/p01",
+    "/root/p05",
+    "/root/p02"
+  ],
+  "exploratory": true,
+  "demand_driven": false,
+  "verified_code_commit": "37435e35255a573fcc785a05629af15b9b620d87"
+}

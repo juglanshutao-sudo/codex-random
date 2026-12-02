@@ -66,3 +66,17 @@ print('cases',seen,'conditional risks',9*seen)
 print('strict improvement', strict)
 print('all cells determined but still recommends',vacuous)
 ```
+
+## V2/V3 独立复验
+
+基于 37435e3，原来应避免付费补查的 already-known 例返回 no_query_needed，recommended_cells 为空，9 个风险候选留在 all_candidates。上述独立参考脚本最后的历史打印标签针对 V1 的 best_cells；V3 的面向使用者推荐以 recommended_cells 与 action 为准。问题关闭。
+
+重新对 784 组独立约束枚举、7,056 格复核双端运输表、κ、最优格集合和二分查询结果；同时在脚本的 `w.append(max(widths.values()))` 后面添加以下断言，验证每格可行回答区间连续且两端精确、二分取到最左侧最坏回答。所有断言通过。
+
+```python
+  assert cand['feasible_counts'] == [min(widths), max(widths)]
+  assert len(widths) == max(widths) - min(widths) + 1
+  assert cand['possible_count_at_worst'] == min(r for r, wid in widths.items() if wid == w[-1])
+```
+
+`python3 -B run.py examples/large.json --audit` 的四亿计数输入给出 9 个风险与 1 个推荐，最坏宽度减少 200,000,000。无约束普查的负结果仍仅在其预设总体成立。结合此处穷举与参数化运输的分段线性凸凹性，未发现当前约束范围内的剩余方法错误。方法评审通过。
