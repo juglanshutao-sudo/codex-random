@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ONIXMessage release="3.0" xmlns="http://ns.editeur.org/onix/3.0/reference">
+  <Header>
+    <Sender>
+      <SenderName>Audit desk example</SenderName>
+    </Sender>
+    <SentDateTime>20151101</SentDateTime>
+  </Header>
+  <Product>
+    <RecordReference>winter-backlist</RecordReference>
+    <NotificationType>04</NotificationType>
+    <ProductIdentifier>
+      <ProductIDType>01</ProductIDType>
+      <IDTypeName>Audit desk reference</IDTypeName>
+      <IDValue>winter-backlist</IDValue>
+    </ProductIdentifier>
+    <ProductSupply>
+      <Market>
+        <Territory>
+          <RegionsIncluded>WORLD</RegionsIncluded>
+        </Territory>
+      </Market>
+      <SupplyDetail>
+        <Supplier>
+          <SupplierRole>03</SupplierRole>
+          <SupplierName>Harbour Books</SupplierName>
+        </Supplier>
+        <ProductAvailability>20</ProductAvailability>
+        <Price>
+          <PriceType>02</PriceType>
+          <PriceAmount>9.99</PriceAmount>
+          <CurrencyCode>USD</CurrencyCode>
+          <Territory>
+            <RegionsIncluded>WORLD</RegionsIncluded>
+            <CountriesExcluded>CA</CountriesExcluded>
+          </Territory>
+        </Price>
+        <Price>
+          <PriceType>02</PriceType>
+          <PriceQualifier>08</PriceQualifier>
+          <PriceAmount>4.99</PriceAmount>
+          <CurrencyCode>USD</CurrencyCode>
+          <Territory>
+            <CountriesIncluded>US</CountriesIncluded>
+          </Territory>
+          <PriceDate>
+            <PriceDateRole>14</PriceDateRole>
+            <Date dateformat="00">20151221</Date>
+          </PriceDate>
+          <PriceDate>
+            <PriceDateRole>15</PriceDateRole>
+            <Date dateformat="00">20160102</Date>
+          </PriceDate>
+        </Price>
+        <Price>
+          <PriceType>02</PriceType>
+          <PriceAmount>10.99</PriceAmount>
+          <CurrencyCode>USD</CurrencyCode>
+          <Territory>
+            <CountriesIncluded>US</CountriesIncluded>
+          </Territory>
+        </Price>
+      </SupplyDetail>
+      <SupplyDetail>
+        <Supplier>
+          <SupplierRole>03</SupplierRole>
+          <SupplierName>Other Supply</SupplierName>
+        </Supplier>
+        <ProductAvailability>20</ProductAvailability>
+        <Price>
+          <PriceType>02</PriceType>
+          <PriceAmount>13.50</PriceAmount>
+          <CurrencyCode>CAD</CurrencyCode>
+        </Price>
+        <Price>
+          <PriceType>02</PriceType>
+          <PriceAmount>7.95</PriceAmount>
+          <CurrencyCode>EUR</CurrencyCode>
+          <Territory>
+            <RegionsIncluded>ECZ</RegionsIncluded>
+          </Territory>
+        </Price>
+      </SupplyDetail>
+    </ProductSupply>
+  </Product>
+</ONIXMessage>

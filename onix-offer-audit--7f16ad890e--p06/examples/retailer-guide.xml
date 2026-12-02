@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ONIXMessage release="3.0" xmlns="http://ns.editeur.org/onix/3.0/reference">
+  <Header>
+    <Sender>
+      <SenderName>Audit desk example</SenderName>
+    </Sender>
+    <SentDateTime>20151101</SentDateTime>
+  </Header>
+  <Product>
+    <RecordReference>retailer-guide-timeline</RecordReference>
+    <NotificationType>04</NotificationType>
+    <ProductIdentifier>
+      <ProductIDType>01</ProductIDType>
+      <IDTypeName>Audit desk reference</IDTypeName>
+      <IDValue>retailer-guide-timeline</IDValue>
+    </ProductIdentifier>
+    <ProductSupply>
+      <Market>
+        <Territory>
+          <RegionsIncluded>WORLD</RegionsIncluded>
+        </Territory>
+      </Market>
+      <SupplyDetail>
+        <Supplier>
+          <SupplierRole>03</SupplierRole>
+          <SupplierName>Example supplier</SupplierName>
+        </Supplier>
+        <ProductAvailability>20</ProductAvailability>
+        <Price>
+          <PriceType>02</PriceType>
+          <PriceAmount>9.99</PriceAmount>
+          <CurrencyCode>USD</CurrencyCode>
+          <Territory>
+            <CountriesIncluded>US</CountriesIncluded>
+          </Territory>
+          <PriceDate>
+            <PriceDateRole>14</PriceDateRole>
+            <Date dateformat="00">20151101</Date>
+          </PriceDate>
+          <PriceDate>
+            <PriceDateRole>15</PriceDateRole>
+            <Date dateformat="00">20151220</Date>
+          </PriceDate>
+        </Price>
+        <Price>
+          <PriceType>02</PriceType>
+          <PriceAmount>4.99</PriceAmount>
+          <CurrencyCode>USD</CurrencyCode>
+          <Territory>
+            <CountriesIncluded>US</CountriesIncluded>
+          </Territory>
+          <PriceDate>
+            <PriceDateRole>14</PriceDateRole>
+            <Date dateformat="00">20151221</Date>
+          </PriceDate>
+          <PriceDate>
+            <PriceDateRole>15</PriceDateRole>
+            <Date dateformat="00">20160102</Date>
+          </PriceDate>
+        </Price>
+        <Price>
+          <PriceType>02</PriceType>
+          <PriceAmount>9.99</PriceAmount>
+          <CurrencyCode>USD</CurrencyCode>
+          <Territory>
+            <CountriesIncluded>US</CountriesIncluded>
+          </Territory>
+          <PriceDate>
+            <PriceDateRole>14</PriceDateRole>
+            <Date dateformat="00">20160103</Date>
+          </PriceDate>
+        </Price>
+        <Price>
+          <PriceType>02</PriceType>
+          <PriceAmount>5.00</PriceAmount>
+          <CurrencyCode>EUR</CurrencyCode>
+          <Territory>
+            <CountriesIncluded>FR</CountriesIncluded>
+          </Territory>
+        </Price>
+      </SupplyDetail>
+    </ProductSupply>
+  </Product>
+</ONIXMessage>

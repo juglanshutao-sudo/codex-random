@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ONIXmessage release="3.1" xmlns="http://ns.editeur.org/onix/3.1/short">
+  <header>
+    <sender><x298>Audit desk</x298></sender><x307>20180101</x307>
+    <x310>04</x310><m186>EUR</m186>
+  </header>
+  <product>
+    <a001>range-2018</a001><a002>04</a002>
+    <productidentifier><b221>01</b221><b233>Audit desk reference</b233><b244>range-2018</b244></productidentifier>
+    <publishingdetail>
+      <salesrights><b089>01</b089><territory><x449>DE</x449></territory></salesrights>
+    </publishingdetail>
+    <productsupply><supplydetail>
+      <supplier><j292>03</j292><j137>Example distributor</j137></supplier><j396>20</j396>
+      <price><j151>22.99</j151>
+        <pricedate><x476>24</x476><b306 dateformat="06">2018010120181231</b306></pricedate>
+      </price>
+    </supplydetail></productsupply>
+  </product>
+</ONIXmessage>

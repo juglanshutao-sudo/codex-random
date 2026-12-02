@@ -1,0 +1,54 @@
+ONIX 3.0 | US | 2016-01-02 | {'products': 1, 'included': 4, 'review': 1}
+INCLUDED winter-backlist | Harbour Books | 9.99 USD | type 02 | qualifier -
+  /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[1]/Price[1]
+    market: included | union of market territories
+      included countries=[]; regions=['WORLD']; excluded countries=[]; excluded regions=[] @ /ONIXMessage/Product[1]/ProductSupply[1]/Market[1]/Territory[1]
+    supplier: included | Harbour Books
+    price territory: included | countries=[]; regions=['WORLD']; excluded countries=['CA']; excluded regions=[]
+    calendar: included | open through open (inclusive)
+    currency: included | USD
+    price_type: included | 02
+    amount: included | 9.99
+INCLUDED winter-backlist | Harbour Books | 4.99 USD | type 02 | qualifier 08
+  /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[1]/Price[2]
+    market: included | union of market territories
+      included countries=[]; regions=['WORLD']; excluded countries=[]; excluded regions=[] @ /ONIXMessage/Product[1]/ProductSupply[1]/Market[1]/Territory[1]
+    supplier: included | Harbour Books
+    price territory: included | countries=['US']; regions=[]; excluded countries=[]; excluded regions=[]
+    calendar: included | 2015-12-21 through 2016-01-02 (inclusive)
+    currency: included | USD
+    price_type: included | 02
+    amount: included | 4.99
+INCLUDED winter-backlist | Harbour Books | 10.99 USD | type 02 | qualifier -
+  /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[1]/Price[3]
+    market: included | union of market territories
+      included countries=[]; regions=['WORLD']; excluded countries=[]; excluded regions=[] @ /ONIXMessage/Product[1]/ProductSupply[1]/Market[1]/Territory[1]
+    supplier: included | Harbour Books
+    price territory: included | countries=['US']; regions=[]; excluded countries=[]; excluded regions=[]
+    calendar: included | open through open (inclusive)
+    currency: included | USD
+    price_type: included | 02
+    amount: included | 10.99
+INCLUDED winter-backlist | Other Supply | 13.50 CAD | type 02 | qualifier -
+  /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[1]
+    market: included | union of market territories
+      included countries=[]; regions=['WORLD']; excluded countries=[]; excluded regions=[] @ /ONIXMessage/Product[1]/ProductSupply[1]/Market[1]/Territory[1]
+    supplier: included | Other Supply
+    price territory: included | inherits market scope above
+    calendar: included | open through open (inclusive)
+    currency: included | CAD
+    price_type: included | 02
+    amount: included | 13.50
+REVIEW   winter-backlist | Other Supply | 7.95 EUR | type 02 | qualifier -
+  /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[2]
+    market: included | union of market territories
+      included countries=[]; regions=['WORLD']; excluded countries=[]; excluded regions=[] @ /ONIXMessage/Product[1]/ProductSupply[1]/Market[1]/Territory[1]
+    supplier: included | Other Supply
+    price territory: review | countries=[]; regions=['ECZ']; excluded countries=[]; excluded regions=[]
+    calendar: included | open through open (inclusive)
+    currency: included | EUR
+    price_type: included | 02
+    amount: included | 7.95
+POTENTIAL OVERLAP | Harbour Books | 9.99, 10.99 USD
+  /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[1]/Price[1]
+  /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[1]/Price[3]
