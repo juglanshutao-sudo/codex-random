@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 import tempfile
 
+from knuth import compare
 from tableau import InvalidInput, certificate, forward, reverse
 
 
@@ -59,13 +60,28 @@ def read_pair(doc):
     return doc["P"], doc["Q"], True
 
 
-def check_saved_certificate(expected, supplied):
+def check_saved_certificate(word, expected, supplied):
     if not isinstance(supplied, dict) or supplied.keys() != expected.keys():
         raise InvalidInput("certificate: missing or unknown fields")
-    for field, value in expected.items():
-        # Serialize to distinguish integers from booleans and floats in user input.
-        if render(value) != render(supplied[field]):
+    for field in ("shape", "growth_cells"):
+        # JSON booleans and floats compare equal to some Python integers.
+        if render(expected[field]) != render(supplied[field]):
             raise InvalidInput(f"certificate.{field}: disagrees with the recovered pair")
+
+    for field, weak in (("weakly_increasing_positions", True),
+                        ("strictly_decreasing_positions", False)):
+        positions = supplied[field]
+        if not isinstance(positions, list) or len(positions) != len(expected[field]):
+            raise InvalidInput(f"certificate.{field}: expected {len(expected[field])} positions")
+        previous = 0
+        for i in positions:
+            if type(i) is not int or not previous < i <= len(word):
+                raise InvalidInput(f"certificate.{field}: expected increasing, in-range integer positions")
+            if previous:
+                left, right = word[previous-1], word[i-1]
+                if (weak and left > right) or (not weak and left <= right):
+                    raise InvalidInput(f"certificate.{field}: selected symbols violate the ordering")
+            previous = i
 
 
 def trace_event(event, p, q):
@@ -135,7 +151,17 @@ def cli():
     see.add_argument("--step", type=int, help="number of operations applied (default: all)")
     see.add_argument("--backward", action="store_true", help="start at the pair and remove cells")
     check.add_argument("--expect", metavar="WORD_FILE", help="also compare the recovered word with this JSON file")
+    knuth = subs.add_parser("knuth", help="compare words and optionally produce local Knuth moves")
+    knuth.add_argument("left", help="left word JSON file, or - for stdin")
+    knuth.add_argument("right", help="right word JSON file, or - for stdin")
+    knuth.add_argument("--moves", action="store_true", help="include a chain of three-letter rewrites")
+    knuth.add_argument("-o", "--output", default="-", help="write the comparison as JSON")
     args = parser.parse_args()
+    if args.command == "knuth":
+        if args.left == args.right == "-":
+            parser.error("only one input may use stdin")
+        save(compare(read_json(args.left), read_json(args.right), args.moves), args.output)
+        return
     if args.command == "forward":
         if args.source is not None and args.word is not None:
             parser.error("choose a source file or --word")
@@ -149,7 +175,7 @@ def cli():
     p, q, has_certificate = read_pair(doc)
     word = reverse(p, q)
     if has_certificate:
-        check_saved_certificate(certificate(word, p, q), doc["certificate"])
+        check_saved_certificate(word, certificate(word, p, q), doc["certificate"])
     if args.command == "reverse":
         if args.trace:
             reverse(p, q, trace_event)
