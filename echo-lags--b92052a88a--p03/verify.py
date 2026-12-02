@@ -1,0 +1,120 @@
+"""Run numerical, archived-result, CSV-input and end-to-end checks offline."""
+import csv
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+import numpy as np
+from scipy.stats import pearsonr
+
+from model import Condition, estimate, population
+
+
+ROOT=Path(__file__).resolve().parent
+
+
+def read_csv(path):
+    with path.open(newline='') as f:
+        return list(csv.DictReader(f))
+
+
+def cmd(args,env,expected=0):
+    proc=subprocess.run([sys.executable,'-B',*map(str,args)],cwd=ROOT,env=env,
+                        text=True,capture_output=True,timeout=180)
+    assert proc.returncode==expected,proc.stderr
+    return proc
+
+
+def numerical():
+    rng=np.random.default_rng(903)
+    x=rng.normal(size=128)
+    y=np.empty_like(x)
+    y[:5]=0
+    y[5:]=-2*x[:-5]
+    fit,cc=estimate(x,y,10,.4)
+    assert cc['raw'].argmin()==5 and abs(cc['raw'][5]+1)<1e-12
+    for a,m in [(0,'raw'),(.4,'oracle'),(fit,'fitted')]:
+        for k,v in enumerate(cc[m]):
+            t=np.arange(11,len(x))
+            u=x[t-k]-a*x[t-k-1]
+            w=y[t]-a*y[t-1]
+            assert abs(pearsonr(u,w).statistic-v)<2e-12
+    other=estimate(x*3+2,y*2-4,10,.4)[1]
+    assert all(np.allclose(other[m],v) for m,v in cc.items())
+    c=Condition(b2=-.55,rho=-.7)
+    white=population(c,c.rho)
+    assert np.count_nonzero(white)==2 and white[4]>0 and white[6]<0
+    assert abs(white[6]/white[4]+.55)<1e-12
+    print('PASS: signed one-delay fixture, 33 independent correlations, affine invariance and oracle identity')
+
+
+def ledger():
+    archived=ROOT/'results/study'
+    summary=json.loads((archived/'summary.json').read_text())
+    rows=read_csv(archived/'trials.csv')
+    assert len(rows)==13185
+    for s in summary:
+        c=s['condition']
+        for m,r in s['results'].items():
+            selection=[v for v in rows if v['condition']==c['name'] and v['method']==m]
+            split={p:[v for v in selection if v['partition']==p]
+                   for p in ('calibration','null_audit','signal')}
+            for p,expected in [('calibration','calibration'),('null_audit','audit'),('signal','trials')]:
+                assert set(int(v['trial']) for v in split[p])==set(range(c[expected]))
+            threshold=sorted(abs(float(v['first_ccf'])) for v in split['calibration'])[
+                math.ceil(.95*(c['calibration']+1))-1]
+            assert threshold==r['threshold']
+            assert sum(abs(float(v['first_ccf']))>threshold for v in split['null_audit'])==r['false_alarms']
+            truth={c['lag1'],c['lag2']}
+            hits=[v for v in split['signal'] if {int(v['first_lag']),int(v['second_lag'])}==truth]
+            assert len(hits)==r['hits']
+            assert sum(abs(float(v['second_ccf']))>threshold for v in hits)==r['detected']
+    print('PASS: recomputed all 15 familywise thresholds, held-out alarms and recovery totals from 13,185 records')
+
+
+def main():
+    numerical()
+    ledger()
+    with tempfile.TemporaryDirectory() as d:
+        tmp=Path(d)
+        env=dict(os.environ,OPENBLAS_NUM_THREADS='1',MPLCONFIGDIR=str(tmp/'mpl'),
+                 XDG_CACHE_HOME=str(tmp/'cache'),PYTHONDONTWRITEBYTECODE='1')
+        p=cmd(['experiments/pilot.py'],env)
+        assert p.stdout==(ROOT/'results/v0-pilot.csv').read_text()
+        pilot=read_csv(ROOT/'results/v0-pilot.csv')
+        for m in ['raw','oracle']:
+            assert max(abs(float(v[m+'_observed'])-float(v[m+'_population'])) for v in pilot)<.007
+        print('PASS: exact seeded pilot replay, all 26 sample-vs-population differences < 0.007')
+        cmd(['echo_lags.py','study','--config','results/study/config.json','--out',tmp/'rerun'],env)
+        for name in ['summary.json','trials.csv','profiles.csv']:
+            assert (tmp/'rerun'/name).read_bytes()==(ROOT/'results/study'/name).read_bytes(),name
+        print('PASS: full five-condition study reproduces every saved trial, threshold and lag profile')
+        cmd(['echo_lags.py','inspect','--csv','examples/delaware.csv','--max-lag','8','--out',tmp/'river'],env)
+        for name in ['summary.json','ccf.csv']:
+            assert (tmp/'river'/name).read_bytes()==(ROOT/'results/river'/name).read_bytes()
+        assert (tmp/'river/observed.png').read_bytes()[:8]==b'\x89PNG\r\n\x1a\n'
+        assert len(read_csv(ROOT/'examples/delaware.csv'))==91
+        print('PASS: observed 91-pair gauge sample, 82 common anchors and regenerated figure')
+        bad=tmp/'bad.csv'
+        bad.write_text('x,y\n'+'1,0\n'*32)
+        err=cmd(['echo_lags.py','inspect','--csv',bad,'--out',tmp/'bad'],env,2)
+        assert 'constant' in err.stderr and not (tmp/'bad').exists()
+        bad.write_text('date,x,y\n'+'2001-01-01,1,2\n'*32)
+        err=cmd(['echo_lags.py','inspect','--csv',bad,'--out',tmp/'bad'],env,2)
+        assert 'constant interval' in err.stderr
+        err=cmd(['echo_lags.py','inspect','--csv',bad,'--out',tmp/'river'],env,2)
+        assert 'already exists' in err.stderr
+        invalid=tmp/'bad.json'
+        invalid.write_text('[{"rho":1}]')
+        err=cmd(['echo_lags.py','study','--config',invalid,'--out',tmp/'bad'],env,2)
+        assert '|rho| < 1' in err.stderr
+        print('PASS: constant input, irregular date, invalid AR parameter and existing-output rejection')
+
+
+if __name__=='__main__':
+    main()

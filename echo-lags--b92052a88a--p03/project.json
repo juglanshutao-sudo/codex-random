@@ -1,0 +1,13 @@
+{
+  "title": "两个相邻的响应时滞能分开吗？",
+  "category": "F",
+  "core_mechanism": "Stationary two-tap AR(1) simulation with common inverse filtering, fixed-anchor Pearson lag profiles, paired exact recovery and held-out familywise null calibration.",
+  "keywords": ["prewhitening", "transfer function", "cross-covariance", "two lags"],
+  "project_id": "20261202-b92052a88a-P03",
+  "batch_id": "20261202-b92052a88a",
+  "status": "awaiting_review",
+  "version": "V1",
+  "run": "python echo_lags.py inspect --csv examples/delaware.csv --max-lag 8 --out my-river",
+  "demo": "results/study/study.png",
+  "review": null
+}
