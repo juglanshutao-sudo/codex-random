@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "training_sha256": "3326c859efbf31093a7380968208281a246299f9f9eab24ab65a2de3f9c1901f",
+  "labels": [
+    "Accounts",
+    "Design",
+    "Meetings"
+  ],
+  "items": [
+    {
+      "path": "incoming/agenda-october-2.pdf",
+      "suggestion": null,
+      "reason": "low similarity",
+      "top": "Meetings",
+      "runner_up": "Design",
+      "similarity": 0.246994,
+      "margin": 0.083526,
+      "unknown": [],
+      "evidence": [
+        [
+          "stem=agenda",
+          0.159131
+        ],
+        [
+          "stem=october",
+          -0.071846
+        ],
+        [
+          "dir=incoming",
+          -0.002702
+        ],
+        [
+          "ext=pdf",
+          -0.001058
+        ]
+      ],
+      "decision": null
+    },
+    {
+      "path": "incoming/monotype-b.pdf",
+      "suggestion": null,
+      "reason": "low similarity",
+      "top": "Design",
+      "runner_up": "Accounts",
+      "similarity": 0.141593,
+      "margin": 0.085722,
+      "unknown": [
+        "stem=b"
+      ],
+      "evidence": [
+        [
+          "stem=monotype",
+          0.082343
+        ],
+        [
+          "dir=incoming",
+          0.003078
+        ],
+        [
+          "ext=pdf",
+          0.000301
+        ]
+      ],
+      "decision": null
+    }
+  ]
+}

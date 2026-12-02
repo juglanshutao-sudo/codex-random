@@ -104,6 +104,21 @@
     "path": "apex-line"
   },
   {
+    "title": "静态库成员架",
+    "summary": "解析 ar 名称表、奇数填充和成员顺序，以 occurrence 标识提取",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "ar-shelf--62de97--p08/project.json",
+    "source_sha256": "18f409355da174e197e4906f986883ec9f0ae8ca8ec058d087738bd7965c03fa",
+    "project_id": "20261201-62de97-P08",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/pick-verify.txt",
+    "run": "python demo.py",
+    "batch_id": "20261201-62de97",
+    "path": "ar-shelf--62de97--p08"
+  },
+  {
     "title": "短弧量规 · Arc Calipers",
     "summary": "从带噪短圆弧恢复半径，对比代数拟合和几何拟合的误差及失效样例。",
     "category": "F",
@@ -430,6 +445,21 @@
     "path": "bridgecut-studio--33f78d6c--p10"
   },
   {
+    "title": "缓冲装箱",
+    "summary": "同容量下对照即时 best-fit、有限缓冲重排与离线界",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "buffer-bin--62de97--p01/project.json",
+    "source_sha256": "c05e1570a896854e72c92cbe71464e7ab83ead8f3e81cb723960083207d6f53f",
+    "project_id": "20261201-62de97-P01",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/budget-tradeoffs.csv",
+    "run": "python lab.py pack demo.json --capacity 10 --batch 4 --exact",
+    "batch_id": "20261201-62de97",
+    "path": "buffer-bin--62de97--p01"
+  },
+  {
     "title": "Burr Field",
     "summary": "Accumulate directional rocker tooth passes, burnish with masks and print successive states with common plate texture",
     "category": "A",
@@ -440,6 +470,21 @@
     "version": "claim",
     "batch_id": "20261201-af1d1e5384",
     "path": "burr-field--af1d--p10"
+  },
+  {
+    "title": "只发布忙时",
+    "summary": "白名单解析明确支持的事件，合并区间并按 RFC 导出 freebusy",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "busy-veil--62de97--p07/project.json",
+    "source_sha256": "341bf52d5201095f9f4b109c094870ecc633d6e4bed427976d4d9d9b25810d08",
+    "project_id": "20261201-62de97-P07",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "examples/shared.ics",
+    "run": "python busyveil.py examples/team.ics public.ics --from 20261102T140000Z --until 20261102T180000Z",
+    "batch_id": "20261201-62de97",
+    "path": "busy-veil--62de97--p07"
   },
   {
     "title": "Button Escrow · 纽扣寄售桌",
@@ -795,6 +840,21 @@
     "path": "choir-rehearsal--2791--p06"
   },
   {
+    "title": "组合分片册",
+    "summary": "精确二项式/组合数系统排名反排名与不重叠区间分发",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "choose-atlas--62de97--p15/project.json",
+    "source_sha256": "d57abddf9199219294a48e3f780192a1932d4013abf8400c6c2c2dfe20ace6ea",
+    "project_id": "20261201-62de97-P15",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/combined-demo.txt",
+    "run": "python atlas.py unrank 8 3 41",
+    "batch_id": "20261201-62de97",
+    "path": "choose-atlas--62de97--p15"
+  },
+  {
     "title": "引文核对簿",
     "summary": "逐个核对 Pandoc 引文节点和 CSL 书目，导出投稿子集",
     "category": "C",
@@ -966,6 +1026,21 @@
     "version": "立项",
     "batch_id": "20261201-8e47ad13",
     "path": "comb-score--8e47ad13--p10"
+  },
+  {
+    "title": "逗差格",
+    "summary": "同一等分音阶的素数指数整数映射与逐间隔舍入对比误差及逗差",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "comma-grid--62de97--p03/project.json",
+    "source_sha256": "8696830f927403a6490893004d519416840f94e1f947a203721dcdde6737f8e2",
+    "project_id": "20261201-62de97-P03",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/sensitivity.json",
+    "run": "python grid.py inspect 22",
+    "batch_id": "20261201-62de97",
+    "path": "comma-grid--62de97--p03"
   },
   {
     "title": "组提交等待窗",
@@ -1499,6 +1574,21 @@
     "path": "dxf-arcbook--a27f--p08"
   },
   {
+    "title": "回廊信使",
+    "summary": "逐回合同步回放先前动作带与当前行动，解锁门后完成目标",
+    "category": "B",
+    "status": "已通过独立复验",
+    "source": "echo-courier--62de97--p16/project.json",
+    "source_sha256": "8ad60f82ef829f7af3be9cd4e438aa9f7701943a6aa1cec4b69c6df148cff551",
+    "project_id": "20261201-62de97-P16",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/desktop-v3.png",
+    "run": "python -m http.server 8765 --bind 127.0.0.1",
+    "batch_id": "20261201-62de97",
+    "path": "echo-courier--62de97--p16"
+  },
+  {
     "title": "听尺 · Echo Survey",
     "summary": "一间看不见平面图的阅览室，四束没有墙名的回声。仪器向东移动一米，有两束回声仍在原来的时刻抵达。它们来自哪两面墙？《听尺》让你从少量观测中复原一间房，最后带走一张有尺寸、测点和原始读数的 SVG 图纸。",
     "category": "历史",
@@ -1588,6 +1678,21 @@
     "version": "claim",
     "batch_id": "20261201-af1d1e5384",
     "path": "escapement-room--af1d--p15"
+  },
+  {
+    "title": "夜间接线员",
+    "summary": "线路排他占用、中继投递期限、消息到达改变后续选择",
+    "category": "B",
+    "status": "已通过独立复验",
+    "source": "exchange-night--62de97--p11/project.json",
+    "source_sha256": "bac53b6ce8dddc55dc95eecaa669ea825486d79143ce014b052483cb1e6c9ab9",
+    "project_id": "20261201-62de97-P11",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/branch.txt",
+    "run": "python exchange.py --story snow --seed 17",
+    "batch_id": "20261201-62de97",
+    "path": "exchange-night--62de97--p11"
   },
   {
     "title": "影像坐标翻面簿",
@@ -1772,6 +1877,21 @@
     "path": "foldback-bench--2791--p01"
   },
   {
+    "title": "归档建议台",
+    "summary": "从有标签路径训练词元模型、以置信度拒答、人工反馈后再估计",
+    "category": "E",
+    "status": "已通过独立复验",
+    "source": "folder-vote--62de97--p13/project.json",
+    "source_sha256": "a7669562730435e44a53e146c97c366f95df3b006e9c3974a7c78fd13959a3f2",
+    "project_id": "20261201-62de97-P13",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/stress.json",
+    "run": "python folder_vote.py evaluate examples/labelled.json heldout.json",
+    "batch_id": "20261201-62de97",
+    "path": "folder-vote--62de97--p13"
+  },
+  {
     "title": "褶页 Foldroom",
     "summary": "一张 A4 纸可以装下八页故事。褶页是一座小型口袋书编辑台，打开就是原创图文小志《夜蛾来信》。你可以读它、改写它，再把自己的版本印成一张纸，只剪一刀就能折成册。",
     "category": "历史",
@@ -1779,6 +1899,21 @@
     "source": "foldroom/README.md",
     "source_sha256": "72ad14c8921b2adf788452c555a7ce19bc4b8c149734ab2b7a31b5c7dea56083",
     "path": "foldroom"
+  },
+  {
+    "title": "无声放映",
+    "summary": "逐事件调度、合成拟音与声像混合，输出带时间点的制作清单",
+    "category": "D",
+    "status": "已通过独立复验",
+    "source": "foley-room--62de97--p14/project.json",
+    "source_sha256": "aa888c7332d503b932b2b404c114492a9fa88e9fdfc0e0a0dbc9c48e8b146921",
+    "project_id": "20261201-62de97-P14",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/ferry/master.wav",
+    "run": "python foley.py scores/last-key.json take-01",
+    "batch_id": "20261201-62de97",
+    "path": "foley-room--62de97--p14"
   },
   {
     "title": "分段语种校订 · folio-language",
@@ -2216,6 +2351,21 @@
     "run": "python -B hduatlas.py cutout samples/kplr008644288-2009131105131_llc.fits APERTURE 4 3 7 5",
     "batch_id": "20261201-fe49a5ab",
     "path": "hduatlas--fe49a5ab--p07"
+  },
+  {
+    "title": "等候的代价",
+    "summary": "固定总周期及车次数，精确积分随机到站等待与整形班距的代价",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "headway-lens--62de97--p02/project.json",
+    "source_sha256": "ccc4ba290dbeed1ff8e59c0158a047e8058143f651ed5c24f5ca486690726e29",
+    "project_id": "20261201-62de97-P02",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/mixed.csv",
+    "run": "python mixture.py --scan 12",
+    "batch_id": "20261201-62de97",
+    "path": "headway-lens--62de97--p02"
   },
   {
     "title": "气容测密账",
@@ -3115,6 +3265,21 @@
     "path": "margin-compass--993475da--p11"
   },
   {
+    "title": "三方稿本合并",
+    "summary": "从同一祖先定位双方修改，以重叠簇判别自动合并与冲突",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "margin-merge--62de97--p12/project.json",
+    "source_sha256": "537a71c74ac6601c44c58a71bf663c9cbcddf343a0c621286effd6e19c72ba8a",
+    "project_id": "20261201-62de97-P12",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/manual.txt",
+    "run": "python merge.py examples/base.txt examples/left.txt examples/right.txt --plan examples/plan.json",
+    "batch_id": "20261201-62de97",
+    "path": "margin-merge--62de97--p12"
+  },
+  {
     "title": "Margin Scribe · 页边分区器",
     "summary": "",
     "category": "E",
@@ -3785,6 +3950,21 @@
     "run": "python3 -B splice.py merge examples/forge/plan.json result",
     "batch_id": "20261201-f032a235",
     "path": "pass-splice--f032a235--p05"
+  },
+  {
+    "title": "地形之声",
+    "summary": "由可重现多尺度地势生成坡度声线、垭口事件与双声道声景",
+    "category": "A",
+    "status": "已通过独立复验",
+    "source": "passage-altitude--62de97--p10/project.json",
+    "source_sha256": "d428c401905acd63e05f0d5f88bbb8355b79aa68c274f30aa6e6151be39947d6",
+    "project_id": "20261201-62de97-P10",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "examples/evening/journey.wav",
+    "run": "python passage.py mountain --profile examples/shoulder.csv --seconds 12 --relief 35 --audition 1 3",
+    "batch_id": "20261201-62de97",
+    "path": "passage-altitude--62de97--p10"
   },
   {
     "title": "听音还原旋钮",
@@ -5633,6 +5813,21 @@
     "path": "root-census--8fd9--p04"
   },
   {
+    "title": "志愿顺位",
+    "summary": "在可列举小图上比较串行独裁匹配与增广路匹配、校验覆盖与志愿等级",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "roster-rank--62de97--p04/project.json",
+    "source_sha256": "bae71b1424a259f53412d7c2cfa9ae184debebbfd1086a11bc6df65a28495df9",
+    "project_id": "20261201-62de97-P04",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/rank-witnesses.json",
+    "run": "python roster.py examples/clinic.json --order examples/priority.json",
+    "batch_id": "20261201-62de97",
+    "path": "roster-rank--62de97--p04"
+  },
+  {
     "title": "回线印务所 · Roulette Press",
     "summary": "一间可以带走的滚圆制版工坊。选一张样版，挪动一个齿轮或笔孔，就能看到整张纹样如何改变。每次走线各占一个版层，最后可把一至四层套印为独立 SVG。",
     "category": "历史",
@@ -7119,6 +7314,21 @@
     "path": "tide-press"
   },
   {
+    "title": "潮汐档案庭",
+    "summary": "时间约束筛除冲突口供，要求玩家提交能解释案件的证据组合",
+    "category": "B",
+    "status": "已通过独立复验",
+    "source": "tide-testimony--62de97--p09/project.json",
+    "source_sha256": "b44ec1d51adab1190a147b9dde10c875a1f3992276b897be9ab214c18924e22f",
+    "project_id": "20261201-62de97-P09",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/selective.txt",
+    "run": "python court.py --seed 7",
+    "batch_id": "20261201-62de97",
+    "path": "tide-testimony--62de97--p09"
+  },
+  {
     "title": "潮间检索簿 · Intertidal Key",
     "summary": "看一幅潮池版画，回答一连串「是／否」，找出画的是哪一种生物。也可以动手改检索表：如果只能看出轮廓像一顶帽子，笠贝和水母还分得开吗？",
     "category": "历史",
@@ -7293,6 +7503,21 @@
     "run": "python trail_stations.py examples/stone-mountain.gpx --spacing 250 --out my-stations",
     "batch_id": "20261201-1cb6b284",
     "path": "trail-stations--1cb6--p16"
+  },
+  {
+    "title": "轨迹分享裁剪器",
+    "summary": "按保护圆裁剪轨迹边并切分输出段、清除元数据",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "trail-veil--62de97--p06/project.json",
+    "source_sha256": "b9931fcb79150390a44b61e863a4552d89b6d027607bad37c616ed36b5990ef8",
+    "project_id": "20261201-62de97-P06",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/shared.gpx",
+    "run": "python trailveil.py examples/fieldwalk.gpx shared.gpx --zones-file examples/demo-zones.json",
+    "batch_id": "20261201-62de97",
+    "path": "trail-veil--62de97--p06"
   },
   {
     "title": "转写机台",
@@ -7482,6 +7707,21 @@
     "run": "见 README 的复现命令",
     "batch_id": "20261201-f032a235",
     "path": "typecase-proof--f032a235--p12"
+  },
+  {
+    "title": "时区转场审计",
+    "summary": "解码 TZif 分块、转场索引与时差，逐边界交叉核查",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "tzif-inspect--62de97--p05/project.json",
+    "source_sha256": "ef9820da761b387faf00801ed21367f5fdce01eaea36294c30ffd956b8a0842a",
+    "project_id": "20261201-62de97-P05",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/revision.json",
+    "run": "python tzif.py examples/Example/Harbour --json",
+    "batch_id": "20261201-62de97",
+    "path": "tzif-inspect--62de97--p05"
   },
   {
     "title": "遗漏的分支",

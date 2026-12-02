@@ -1,0 +1,8 @@
+{"title":"失物窗口","seed":901,"cues":[
+{"id":"call","voice":"bell","at":70,"ms":1150,"gain":0.68,"pan":-0.5},
+{"id":"drawer","voice":"hinge","from":"call.end","offset":-430,"ms":520,"gain":0.4,"pan":0.73},
+{"id":"search","voice":"paper","from":"drawer.end","offset":150,"ms":870,"gain":0.76,"pan":0.75,"pan_end":-0.1},
+{"id":"stamp","voice":"latch","from":"search.end","offset":100,"ms":180,"gain":1.2,"pan":-0.22},
+{"id":"walk","voice":"foot","from":"stamp.end","offset":220,"ms":330,"gain":0.76,"pan":0.35},
+{"id":"away","voice":"foot","from":"walk.end","offset":240,"ms":320,"gain":0.48,"pan":0.82}
+]}

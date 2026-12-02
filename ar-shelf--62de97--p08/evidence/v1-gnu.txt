@@ -1,0 +1,11 @@
+GNU ar (GNU Binutils for Debian) 2.44
+entry.o 0x100
+entry.o 0x584
+member with long descriptive name.txt 0xa10
+INDEX   KIND      OFFSET       SIZE    OCC   NAME
+    1   symbols         68         28      1   "/" 4f0059ca2f1bc69e0591f19fe09ffa690ff9192ff29c682bf328b4afa365f2ed
+    2   names          156         40      1   "//" d146a33341aaa62f869c320d81c6556f0e539479a5437bef44b2be7a92b318f1
+    3   file           256       1096      1   "entry.o" 15572c7ba89ca4b5f22e854598619d94b4db3a3aa53b9f867b3eaa97d9c49844
+    4   file          1412       1104      2   "entry.o" b392d89a5f0cc0d42bda820d255832e53f5c53e4045fd53a2ab1a28d5ded2dd4
+    5   file          2576          3      1   "member with long descriptive name.txt" 361e48d0308f20e32dba5fb56328baf18d72ef0ccb43b84f5c262d2a6a1fc6c8
+GNU xN independently recovered both colliding objects; all three exported payloads match originals.
