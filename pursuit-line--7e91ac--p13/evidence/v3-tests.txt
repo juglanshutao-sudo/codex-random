@@ -1,0 +1,17 @@
+✔ time trial ends on third crossing, includes separated wheels (5.82488ms)
+✔ third wheel can lose despite first wheel beating rival (0.999562ms)
+✔ energy and position respond to both commands; input unchanged (1.043257ms)
+✔ retirement, no phantom third, finite replay and distinct loss (0.773472ms)
+✔ every recorded checkpoint reproduces; invalid input fails (4.286339ms)
+✔ same decisions face a different final opponent (0.374773ms)
+✔ stored replays reject coerced, absent and malformed choices, even on prefix reads (1.347144ms)
+✔ last-lap sacrifice saves a transition and can decide final by 10 ms (1.210868ms)
+✔ after surrendering the fourth rider, another drop ends the race (0.460382ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24.043136

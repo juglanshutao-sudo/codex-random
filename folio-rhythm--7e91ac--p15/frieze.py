@@ -1,7 +1,7 @@
 """Compile a hand-drawn SVG motif into seven transparent printer's rules."""
 import argparse
 from dataclasses import dataclass
-from html import escape
+from html import escape, unescape
 import math
 from pathlib import Path
 import re
@@ -165,6 +165,32 @@ def strip(motif,key,pitch,length):
 def label(x,y,value,size,*,family="sans-serif",color=INK,extra=""):
     return f'<text x="{x}" y="{y}" fill="{color}" font-family="{family}" font-size="{size}" {extra}>{value}</text>'
 
+def heading_lines(text, width, max_size, min_size):
+    """Reserve a full wide-glyph advance, splitting long metadata at spaces."""
+    raw = unescape(text)
+    # A 1.3-em reserve covers tested Latin, CJK and accented wide glyphs.
+    capacity = max(1, int(width / (min_size * 1.3)))
+    def advance(line):
+        # Wide capitals and non-Latin fallback glyphs receive extra room.
+        return sum(1.3 if (ord(c)>127 or c in "WMwm") else .98 for c in line)
+    if advance(raw)*min_size <= width:
+        lines = [raw]
+    else:
+        cut = raw.rfind(" ", 1, capacity + 1)
+        if cut <= 0 or len(raw) - cut > capacity:
+            cut = (len(raw) + 1) // 2
+        lines = [raw[:cut].rstrip(), raw[cut:].lstrip()]
+    size = min(max_size, width / max(map(advance,lines)))
+    return [escape(line) for line in lines], size
+
+def fitted_label(text, tag, x, baseline, width, maximum, minimum, italic=False):
+    lines,size = heading_lines(text,width,maximum,minimum)
+    leading = size * 1.12
+    style = 'font-style="italic"' if italic else ""
+    return "\n".join(label(x, f(baseline-leading*(len(lines)-i-1)), line, f(size),
+                           family="serif",extra=f'id="{tag}-{i+1}" {style}')
+                     for i,line in enumerate(lines))
+
 def catalogue(motif,pitch):
     el = [f'<title>{motif.title} · Orchard rules</title>',definition(motif),
           f'<rect width="840" height="1188" fill="{PAPER}"/>',
@@ -172,10 +198,10 @@ def catalogue(motif,pitch):
           label(48,34,"FIELD ORNAMENTS  /  THE ORCHARD",11,extra='letter-spacing="1.9"'),
           label(792,34,"PRINTER’S SPECIMEN",11,extra='text-anchor="end" letter-spacing="1.9"'),
           label(48,89,"An alphabet of borders",20,family="serif",color=RUST,extra='font-style="italic"'),
-          label(43,183,motif.title,min(79,560/max(6,len(motif.title))),family="serif"),
-          label(50,225,motif.species,23,family="serif",extra='font-style="italic"'),
+          fitted_label(motif.title,"title",43,183,480,79,42),
+          fitted_label(motif.species,"species",50,244,475,23,18,italic=True),
           label(50,276,"SEVEN FRIEZE GROUPS",10,extra='letter-spacing="2.1"'),
-          '<rect x="551" y="65" width="241" height="220" fill="#e5e1c8"/>',
+          '<rect id="portrait" x="551" y="65" width="241" height="220" fill="#e5e1c8"/>',
           '<ellipse cx="671.5" cy="175" rx="97" ry="91" fill="none" stroke="#b9bba1"/>',
           use("translate(569 96) scale(2.06)"),
           label(48,336,"OPERATION",10,extra='letter-spacing="1.6"'),
@@ -200,6 +226,55 @@ def catalogue(motif,pitch):
            label(752,1163,"20 mm",11,extra='text-anchor="middle"')]
     return wrap(210,297,840,1188,"\n".join(el))
 
+# Draw construction marks in the same coordinates as the printed rule.
+# Offsets below follow directly from T, V, H, G, R in the compiler's frame.
+def register(motif):
+    axis = "#356d71"
+    turn = "#994f33"
+    width = 400
+    scale = 1.36
+    left = 248
+    elements = [f'<title>{motif.title} · Repeat register</title>',definition(motif),
+                f'<rect width="840" height="1188" fill="{PAPER}"/>',
+                f'<path d="M48 44H792 M48 145H792 M48 1044H792" stroke="{INK}" stroke-width="2"/>',
+                label(48,34,"FIELD ORNAMENTS  /  PRINT ROOM",11,extra='letter-spacing="1.9"'),
+                label(792,34,"CONSTRUCTION PLATE",11,extra='text-anchor="end" letter-spacing="1.9"'),
+                label(45,108,"Reading the repeat",48,family="serif"),
+                fitted_label(motif.title,"register-name",589,106,200,22,12,italic=True),
+                label(48,133,"Four consecutive units. The tinted column is one complete horizontal period.",13)]
+    for index,(key,group) in enumerate(GROUPS.items()):
+        top = 159+index*126
+        axes = []
+        if key in ("p1m1","p2mg","p2mm"):
+            for x in range(PHASE, width,50):
+                axes.append(f'<path data-guide="cross" d="M{x} 0V68" stroke="{axis}" stroke-width=".85" stroke-dasharray="2 1.7"/>')
+        if key in ("p11m","p2mm"):
+            axes.append(f'<path data-guide="spine" d="M0 34H400" stroke="{axis}" stroke-width=".85" stroke-dasharray="2 1.7"/>')
+        if key in ("p11g","p2mg"):
+            x = 118
+            axes.append(f'<path data-guide="glide" d="M{x} 34h50 m-5 -3l5 3 -5 3" stroke="{turn}" stroke-width="1.2" fill="none"/>')
+        if key in ("p2","p2mm","p2mg"):
+            first = (PHASE+(25 if key=="p2mg" else 0)) % 50
+            for x in range(first, width,50):
+                axes.append(f'<circle data-guide="turn" cx="{x}" cy="34" r="2.2" stroke="{turn}" fill="{PAPER}" stroke-width="1.05"/>')
+        marks = ''.join(f'<path d="M{x} 0v5 M{x} 63v5" stroke="{INK}" stroke-width="1"/>' for x in range(0,401,100))
+        elements += [label(48,top+42,group.label,21,family="serif"),
+                     label(49,top+66,key,13,family="monospace",color=RUST),
+                     f'<g transform="translate({left} {top}) scale({f(scale)})"><rect width="400" height="68" fill="#f9f6eb"/>',
+                     '<rect x="100" width="100" height="68" fill="#dce1ce"/>',
+                     f'<clipPath id="register-{key}"><rect width="400" height="68"/></clipPath>',
+                     f'<g clip-path="url(#register-{key})">{impressions(group,width)}{"".join(axes)}</g>{marks}</g>']
+    elements += [label(48,1081,"REGISTER KEY",11,extra='letter-spacing="1.6"'),
+                 f'<path d="M49 1110h39" fill="none" stroke="{axis}" stroke-width="1.4" stroke-dasharray="4 3"/>',
+                 label(97,1115,"Mirror axis",16,family="serif"),
+                 f'<path d="M279 1110h40m-7 -4l7 4 -7 4" fill="none" stroke="{turn}" stroke-width="1.5"/>',
+                 label(330,1115,"Half-period glide",16,family="serif"),
+                 f'<circle cx="605" cy="1110" r="4" stroke="{turn}" fill="{PAPER}" stroke-width="1.5"/>',
+                 label(620,1115,"Half-turn centre",16,family="serif"),
+                 label(48,1158,"FOLIO RHYTHM  /  ORCHARD RULES",10,extra='letter-spacing="1.5"'),
+                 label(792,1158,"Enlarged construction view",12,extra='text-anchor="end"')]
+    return wrap(210,297,840,1188,"\n".join(elements))
+
 def compile_edition(source,folder,pitch,length):
     if not (math.isfinite(pitch) and 10 <= pitch <= 60 and math.isfinite(length) and 5 <= length <= 600):
         raise ValueError("use pitch 10–60 mm and strip length 5–600 mm")
@@ -215,6 +290,7 @@ def compile_edition(source,folder,pitch,length):
             for name,width in (("units",pitch),("strips",length)):
                 (edition/name/f"{key}.svg").write_text(strip(motif,key,pitch,width),encoding="utf-8")
         (edition/"specimen.svg").write_text(catalogue(motif,pitch),encoding="utf-8")
+        (edition/"register.svg").write_text(register(motif),encoding="utf-8")
         edition.rename(folder)
 
 def main():
@@ -228,7 +304,7 @@ def main():
         compile_edition(args.motif,args.output,args.pitch,args.length)
     except (OSError,ValueError,ET.ParseError) as err:
         parser.exit(2,f"frieze: {err}\n")
-    print("7 repeat units, 7 physical-length rules, 1 A4 specimen")
+    print("7 repeat units, 7 physical-length rules, 1 A4 specimen and 1 register proof")
 
 if __name__ == "__main__":
     main()

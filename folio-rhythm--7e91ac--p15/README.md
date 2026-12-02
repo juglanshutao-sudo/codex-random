@@ -2,7 +2,7 @@
 
 书籍排版者可从一幅手绘 SVG 母题取得七种横向分隔线。选择群、指定节距与栏宽，就能将透明的矢量条带置入版面，或用裁好的单元铺满不同栏宽。样本以榅桲、天蛾和犬蔷薇为同一本自然随笔集设计；每种各印七条。乳白纸色只用于样张，分隔线单元保留透明底。
 
-**[翻阅三页 A4 矢量印样](evidence/orchard/orchard.pdf)** · [榅桲的七个可拼单元](evidence/orchard/quince/units) · [135 mm 成品分隔线](evidence/orchard/quince/strips)
+**[翻阅三页 A4 矢量印样](evidence/orchard/orchard.pdf)** · **[翻阅三页群对称校样](evidence/orchard/orchard-register.pdf)** · [榅桲的七个可拼单元](evidence/orchard/quince/units) · [135 mm 成品分隔线](evidence/orchard/quince/strips)
 
 ![榅桲的七种花边排列](evidence/orchard/quince/preview.png)
 
@@ -28,6 +28,12 @@ python -B tests/press_check.py
 ```
 
 最后一项额外需要 NumPy 2.3.5 和 Pillow 13.0.0，用 Inkscape 逐个渲染仓库已交付的单元，独立检查墨迹。完整 3 页 PDF 的实测页面为 595.276 × 841.890 pt，pdfimages 未发现嵌入的位图。
+
+## 读懂一节距
+
+打开 [天蛾的结构校样](evidence/orchard/moth/register.png)。每行完整排出四个节距，浅绿栏是其中的第二个。黑色短线表示切口，可对照相邻单元两侧的残翼。蓝绿虚线标出镜轴，红箭头表示翻过水平中线后向右移动半节距，空心圆给出半转中心。比较最后两行：p2mg 的半转中心落在两条竖轴的中间，p2mm 的半转中心和轴线重合。
+
+每次运行核心命令也会生成 `register.svg`。这张放大校样用于看切口和对称关系，实际分隔线的毫米尺寸以 units、strips 目录为准。用 `print_edition.py` 时另附合订的 `orchard-register.pdf`。
 
 ## 修改母题
 
@@ -66,3 +72,5 @@ python -B tests/press_check.py
 |---|---|---|
 | V0 | 检查一次滑移和连续两次滑移 | 原点 (3,7) 经两次到 (27,7)，节距 24 mm。[可运行原型](spike.py) · [输出](evidence/v0.txt)。下一步加入完整闭包与裁边。 |
 | V1 | 三幅原创母题、七群、21 个可拼单元、21 条实体栏宽规则、三页制版目录 | [六项功能测试](evidence/v1-tests.txt) 全过。400 × 272 px 单元的镜像、滑移、半转与误多出的半节距均按预期。三单元拼接与整体直绘的最大轮廓差异为墨迹面积的 0.0061%。[逐项原始数据](evidence/v1-press.txt)。已阅三张 PNG，未上实体印刷机，下一步由独立审查者检查边界及应用。 |
+| V2 | 根据独立盲审修正输入承诺范围内的标题与学名越界，按宽字符预留并分行 | Inkscape 回读 20 个 W 的标题和 36 个 W 的学名。右侧最远分别为 405.59、409.58 CSS px，肖像始于 520.63；拉丁连字及全宽汉字也通过实测。[原始字框](evidence/v2-type.txt) · [独立报告](reviews/p10-visual-full.md) |
+| V3 | 每个母题新增可打印的四节距结构校样，直接绘制半转中心、镜轴、滑移和裁口；成品目录保持清洁 | [八项测试](evidence/v3-tests.txt) 通过，覆盖七群轴线组合、p2mg 与 p2mm 的不同中心位置。重新跑完 [21 项轮廓和接缝检测](evidence/v3-press.txt)，最大差异同为 0.0061%。结构校样 PDF 为三页 A4，pdfimages 未发现位图。实体纸张/墨色打样仍待印厂完成。 |
