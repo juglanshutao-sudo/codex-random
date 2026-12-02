@@ -4,7 +4,7 @@
   "title": "Readalong Atlas",
   "category": "C",
   "version": "3.0",
-  "status": "awaiting_final_review",
+  "status": "已通过研发与独立复验",
   "summary": "Audit EPUB read-aloud targets against text in spine order and find repeated, missing or mistimed narration.",
   "mechanism": "Resolve SMIL anchors to half-open ranges of eligible DOM text runs and retain per-passage and per-run witnesses with exact clip clocks.",
   "entrypoint": "python3 atlas.py examples/river.epub -o river-atlas.json",
@@ -21,5 +21,11 @@
     "evidence/w3c-trials.json",
     "evidence/river-measured.json"
   ],
-  "review": []
+  "review": "reviews/README.md",
+  "batch_id": "20261201-7cd83307",
+  "project_path": "projects/epub-overlay-audit--7cd83307--p08",
+  "core_mechanism": "Resolve each narrated EPUB text anchor to a DOM span and audit reading-order, duplicates and unnarrated text coverage against the book spine, retaining clip evidence.",
+  "validated_commit": "058409ef4a0a46cf2731053978084a37d7ddf915",
+  "owner": "/root/p08",
+  "demo": "evidence/river-broken.json"
 }
