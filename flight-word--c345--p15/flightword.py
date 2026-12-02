@@ -8,8 +8,8 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 
-from draw import diagram
-from score import Score, ScoreError, action, hand_at
+from draw import diagram, focus_diagram
+from score import Score, ScoreError, action
 
 
 def rows_for(score, start, count, first):
@@ -23,7 +23,7 @@ def sheet(score, start, count, first, with_links=False):
         f"符号每 {score.n} 拍重复，加入左右手后每 {score.hand_period} 拍重复；"
         f"球号与手别一起每 {score.full_period} 拍归位。", "",
         "数字表示到同一球下次出手的拍数。1 递到另一手，2 留在原手，0 让该手空一拍。"
-        "表按持续循环展开；负拍是窗口之前的拍。", "",
+        "负拍指第 0 拍之前。窗口可包含负拍。表中上次动作、下次动作都可能在窗口之外。", "",
         "## 先认球", "",
     ]
     if score.balls:
@@ -61,39 +61,82 @@ def csv_score(rows):
     return stream.getvalue()
 
 
-def export(target, score, start, count, first):
+def focus_sheet(score, ball, start, count, first, rows, with_links=False):
+    end = start+count-1
+    period = score.ball_period(ball)
+    anchor = rows[0].due
+    out = [f"# 单球跟练 · {score.word} · 球 {ball}", "",
+           f"第 {start} 至 {end} 拍，第 0 拍由{first}手开始。负拍指第 0 拍之前。", "",
+           f"先看第一行，找到进入窗口的球。沿同一球从出发拍数到接回拍，"
+           "每行的接回正好衔接下一行的出发。两端保留窗外动作。", "",
+           f"从第 {anchor} 拍{rows[0].to_hand}手接球开始，数 {period} 拍，"
+           f"第 {anchor+period} 拍由同一只手在同一谱相位再次接到 {ball}。", "",
+           "| 出发拍 | 出手 | 动作 | 接回拍 | 接手 |",
+           "|---:|:---:|:---|---:|:---:|"]
+    for row in rows:
+        depart = str(row.time)+("（窗前）" if row.time < start else "")
+        arrive = str(row.due)+("（窗后）" if row.due > end else "")
+        out.append(f"| {depart} | {row.hand} | {row.height} · {action(row.height)} | {arrive} | {row.to_hand} |")
+    if with_links:
+        out += ["", "[单球连续交接图](paths.svg) · [逐段 CSV](beats.csv)"]
+    return "\n".join(out)+"\n"
+
+
+def export(target, score, start, count, first, ball=None):
     if target.exists() or target.is_symlink():
         raise ScoreError(f"导出目录已存在：{target}。请选择新的目录名。")
     target.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=target.parent, prefix=".flightword-") as temp:
         work = Path(temp) / "practice"
         work.mkdir()
-        (work/"score.md").write_text(sheet(score, start, count, first, True), encoding="utf-8")
-        (work/"beats.csv").write_text(csv_score(rows_for(score, start, count, first)), encoding="utf-8")
-        (work/"paths.svg").write_text(diagram(score, start, count, first), encoding="utf-8")
+        if ball:
+            rows=list(score.focus(ball,start,count,first))
+            markdown=focus_sheet(score,ball,start,count,first,rows,True)
+            drawing=focus_diagram(score,ball,start,count,first,rows)
+        else:
+            rows=rows_for(score,start,count,first)
+            markdown=sheet(score,start,count,first,True)
+            drawing=diagram(score,start,count,first)
+        for filename, content in (("score.md",markdown),("beats.csv",csv_score(rows)),("paths.svg",drawing)):
+            (work/filename).write_text(content,encoding="utf-8")
         os.rename(work, target)
 
 
 def main():
     parser = argparse.ArgumentParser(description="把单人左右手交替的 siteswap 编成可保存的练习谱。")
     parser.add_argument("pattern", help="每拍一位，0–9 或 a–f。例如 423、501、531。")
-    parser.add_argument("--beats", type=int, default=12, help="练习长度，1–96 拍（默认 12）")
+    length = parser.add_mutually_exclusive_group()
+    length.add_argument("--beats", type=int, default=12, help="练习长度，1–96 拍（默认 12）")
+    length.add_argument("--cycle", action="store_true", help="配合 --ball 展开该球、相位和手别全部复位的一轮")
+    parser.add_argument("--ball", metavar="ID", help="只跟练一个实体球（A、B、C 等），保留窗口两端的交接")
     parser.add_argument("--start", type=int, default=0, help="窗口第一拍（默认 0，可为负数）")
     parser.add_argument("--first", choices=("right", "left"), default="right", help="第 0 拍起手")
     parser.add_argument("--out", type=Path, help="把手谱、CSV 与 SVG 导出到新目录")
     args = parser.parse_args()
     if not 1 <= args.beats <= 96:
         parser.error("练习长度需在 1–96 拍范围内。")
-    if abs(args.start) > 999999:
+    if args.cycle and args.ball is None:
+        parser.error("--cycle 需指定 --ball 球号。")
+    if args.ball is None and abs(args.start) > 999999:
         parser.error("窗口起拍需在 -999999 至 999999 之间。")
     first = "右" if args.first == "right" else "左"
     try:
         score = Score(args.pattern)
+        count = args.beats
+        if args.ball is not None:
+            args.ball = args.ball.upper()
+            period = score.ball_period(args.ball)
+            if args.cycle:
+                count = period
         if args.out:
-            export(args.out, score, args.start, args.beats, first)
+            export(args.out, score, args.start, count, first, args.ball)
             print(f"已生成 {args.out}/score.md、beats.csv 与 paths.svg")
         else:
-            sys.stdout.write(sheet(score, args.start, args.beats, first))
+            if args.ball:
+                rows=list(score.focus(args.ball,args.start,count,first))
+                sys.stdout.write(focus_sheet(score,args.ball,args.start,count,first,rows))
+            else:
+                sys.stdout.write(sheet(score,args.start,count,first))
     except (ScoreError, OSError) as exc:
         parser.exit(2, f"无法编谱：{exc}\n")
 

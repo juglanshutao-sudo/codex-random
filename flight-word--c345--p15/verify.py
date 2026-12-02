@@ -10,6 +10,7 @@ from xml.etree import ElementTree as ET
 
 sys.dont_write_bytecode = True
 from score import Score, ScoreError
+from evidence.focus_check import check_focus
 
 HERE = Path(__file__).resolve().parent
 E = HERE / "evidence"
@@ -81,6 +82,38 @@ def inspect_svg(path, score, start, count):
     assert len(root.findall(".//s:clipPath", ns)) == (count+11)//12
 
 
+def check_focus_export(cli, root, word, ball, start, length, first, golden=None):
+    target=root/(golden or ('focus-'+word))
+    cmd=[cli,word,'--ball',ball,'--first',first,'--start',start,*length]
+    proc=run(*cmd,'--out',target)
+    assert proc.returncode==0,proc.stderr
+    text=(target/'score.md').read_text()
+    stdout=run(*cmd)
+    assert stdout.returncode==0 and stdout.stdout and text.startswith(stdout.stdout.rstrip())
+    assert '负拍指第 0 拍之前' in text
+    if golden:
+        for name in ('score.md','paths.svg','beats.csv'):
+            assert (target/name).read_bytes()==(E/'v3'/golden/name).read_bytes()
+    with (target/'beats.csv').open() as stream:
+        rows=list(csv.DictReader(stream))
+    score=Score(word)
+    count=score.ball_period(ball.upper()) if length==['--cycle'] else int(length[-1])
+    end=start+count-1
+    assert f'第 {start} 至 {end} 拍' in text
+    assert int(rows[0]['beat'])<start<=int(rows[0]['next_beat'])
+    assert int(rows[-1]['beat'])<=end<int(rows[-1]['next_beat'])
+    assert all(r['ball']==ball.upper() for r in rows)
+    svg=ET.parse(target/'paths.svg').getroot()
+    ns={'s':'http://www.w3.org/2000/svg'}
+    arcs=svg.findall('.//s:path',ns)
+    assert [(a.get('data-from'),a.get('data-to'),a.get('data-ball')) for a in arcs]==[
+        (r['beat'],r['next_beat'],r['ball']) for r in rows]
+    assert all(('stroke-dasharray' in a.attrib)==(r['value']=='2') for a,r in zip(arcs,rows))
+    nodes=svg.findall('.//s:circle',ns)
+    assert [(c.get('data-beat'),c.get('data-hand')) for c in nodes]==[
+        (r['beat'],r['hand']) for r in rows]+[(rows[-1]['next_beat'],rows[-1]['next_hand'])]
+
+
 def main():
     probe = run(E / "v0/probe.py")
     assert probe.returncode == 0 and probe.stdout == (E / "v0/actual.txt").read_text()
@@ -110,6 +143,8 @@ def main():
             if golden:
                 for p in dest.iterdir():
                     assert p.read_bytes() == (E/"v1"/golden/p.name).read_bytes(), p.name
+                assert '负拍指第 0 拍之前' in (dest/'score.md').read_text()
+                assert '上次动作、下次动作都可能在窗口之外' in (dest/'score.md').read_text()
             with (dest/"beats.csv").open() as stream:
                 rows = list(csv.DictReader(stream))
             assert len(rows) == count and int(rows[0]["beat"]) == start
@@ -124,7 +159,17 @@ def main():
         assert not (root/"invalid").exists()
         assert "规定空手" in run(cli, "10").stderr
         assert (root/"423/score.md").read_bytes() == (E/"v1/drill-423/score.md").read_bytes()
+        check_focus_export(cli,root,'501','a',-2,['--cycle'],'left','501-a')
+        check_focus_export(cli,root,'423','A',3,['--beats','6'],'right','423-a')
+        check_focus_export(cli,root,'501','A',1,['--beats','1'],'left')
+        check_focus_export(cli,root,'42'+'3'*61,'B',-10**18-17,['--cycle'],'right')
+        for args in [('3','--ball','Z'),('501','--ball','AA'),('0','--ball','A'),
+                     ('3','--cycle'),('3','--ball','A','--cycle','--beats','1')]:
+            assert run(cli,*args,'--out',root/'refuse').returncode==2
+            assert not (root/'refuse').exists()
     print("真实 CLI：6 套导出 / 2 套全文件字节比对 / 起手和负拍 / 跨页、截断与 2 的持球线 / 10 类拒绝")
+    print("单球 CLI：4 套导出 / 2 套全文件字节比对 / 无窗内动作、跨界持球、126 拍全轮与 5 类拒绝")
+    check_focus()
     print("PASS")
 
 

@@ -85,6 +85,27 @@ class Score:
                     t-self.prev_height[r] if h else None,
                     t+h if h else None, hand_at(t+h, first) if h else "")
 
+    def ball_period(self, ball):
+        """Return to this score phase with the same physical ball and hand."""
+        for _, wind, offset in self.orbits:
+            if len(ball) == 1 and offset <= ord(ball)-ord("A") < offset+wind:
+                return lcm(self.n*wind, 2)
+        if not self.balls:
+            raise ScoreError("全空谱没有可跟练的球。")
+        raise ScoreError(f"请选择此谱中的单个球号 A 至 {chr(ord('A')+self.balls-1)}。")
+
+    def focus(self, ball, start, count, first="右"):
+        """Segments touching the closed window, including both boundary handoffs."""
+        self.ball_period(ball)
+        # Every physical ball acts at least once in any max-height interval.
+        # Start on its incoming segment, then visit only its own next actions.
+        t = next(u for u in range(start-1, start-max(self.hs)-1, -1)
+                 if self.prop(u) == ball)
+        while t < start+count:
+            beat = self.beat(t, first)
+            yield beat
+            t = beat.due
+
 
 def action(h):
     if h == 0:
