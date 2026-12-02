@@ -1,0 +1,21 @@
+P08 f3acc51b6072461c028a220166e521252b306ae3:cf-lens--a93e6c--p08
+$ env PYTHONPATH=tests python3 -B -m unittest -v verify test_byte test_provenance
+test_bad_request_preserves_outputs (verify.Acceptance.test_bad_request_preserves_outputs) ... ok
+test_exact_equality (verify.Acceptance.test_exact_equality) ... ok
+test_original_domain_and_negative_scale (verify.Acceptance.test_original_domain_and_negative_scale) ... ok
+test_upstream_temperature_decoder (verify.Acceptance.test_upstream_temperature_decoder) ... ok
+test_domain_and_flags (test_byte.Byte.test_domain_and_flags) ... ok
+test_invalid_point_has_one_diagnostic (test_byte.Byte.test_invalid_point_has_one_diagnostic) ... ok
+test_outside_domain_and_error_cleanup (test_byte.Byte.test_outside_domain_and_error_cleanup) ... ok
+test_changed_source_and_invalid_schema (test_provenance.Provenance.test_changed_source_and_invalid_schema) ... ok
+test_deleted_and_coherently_reselected_rows (test_provenance.Provenance.test_deleted_and_coherently_reselected_rows) ... ok
+test_legacy_report (test_provenance.Provenance.test_legacy_report) ... ok
+test_native_reader_independently_rejects_wrong_code_or_rank (test_provenance.Provenance.test_native_reader_independently_rejects_wrong_code_or_rank) ... ok
+test_source_replay_and_detached_receipt (test_provenance.Provenance.test_source_replay_and_detached_receipt) ... ok
+test_tamper_diagnostics_and_no_repair (test_provenance.Provenance.test_tamper_diagnostics_and_no_repair) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 19.096s
+
+OK
+P08 passed
