@@ -4,3 +4,5 @@
 
 - [p14-final.md](p14-final.md)
 - [p14-v1.md](p14-v1.md)
+
+在当前目录运行 `sha256sum -c reviews/release.sha256` 可核对交付文件。阶段清单对应各自的历史版本，评审报告给出了被审提交。
