@@ -1,5 +1,5 @@
 {
-  "passed": 20,
+  "passed": 30,
   "sep_version": "1.4.1",
   "checks": [
     {
@@ -24,6 +24,10 @@
     },
     {
       "name": "neighbor rejected by clipped sky",
+      "detail": null
+    },
+    {
+      "name": "constant sky plus clipped neighbor has no direction",
       "detail": null
     },
     {
@@ -55,11 +59,23 @@
       "detail": null
     },
     {
+      "name": "one-sided edge ring withholds plane and direction",
+      "detail": null
+    },
+    {
       "name": "insufficient sky preserves measurable raw sum",
       "detail": null
     },
     {
       "name": "CSV exports stable source and quality fields",
+      "detail": null
+    },
+    {
+      "name": "malformed CSV diagnostic identifies the physical line",
+      "detail": null
+    },
+    {
+      "name": "malformed CSV diagnostic identifies the physical line",
       "detail": null
     },
     {
@@ -81,6 +97,36 @@
     {
       "name": "truncated image reported without traceback",
       "detail": null
+    },
+    {
+      "name": "known gradient recovered with asymmetric mask",
+      "detail": [
+        2.0,
+        -1.2500000000000004
+      ]
+    },
+    {
+      "name": "direction angle uses array +x toward +y",
+      "detail": 327.9946167919165
+    },
+    {
+      "name": "footprint-integrated sky change recovers injected source",
+      "detail": {
+        "median_flux": 350.0873183178628,
+        "plane_flux": 300.0000000000045
+      }
+    },
+    {
+      "name": "all retained sky centers assigned to a sector",
+      "detail": null
+    },
+    {
+      "name": "fixed-seed uniform noisy sky stays below contrast threshold",
+      "detail": null
+    },
+    {
+      "name": "Kepler Q8 cadence selection and fixed-aperture repeatability",
+      "detail": 194.9312408344024
     }
   ]
 }

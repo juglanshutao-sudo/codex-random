@@ -42,6 +42,36 @@
       "sky_rejected": 0,
       "sky_median": 313.0,
       "sky_mad_sigma": 1.482602218505602,
+      "sky_direction": {
+        "sector_counts": [
+          10,
+          9,
+          10,
+          9,
+          10,
+          9,
+          10,
+          9
+        ],
+        "sector_medians": [
+          313.0,
+          313.0,
+          313.5,
+          313.0,
+          313.0,
+          313.0,
+          313.0,
+          313.0
+        ],
+        "status": "measured",
+        "dx": -0.007947013108848502,
+        "dy": 0.010215888657736153,
+        "center_sky": 312.9907034612321,
+        "ring_diameter_rise": 0.18120099914243445,
+        "direction_degrees": 127.87960288094361,
+        "residual_mad_sigma": 1.377416074401593,
+        "plane_minus_median_background": -0.18253711185643376
+      },
       "raw_sum": 6142.937291509344,
       "background_sum": 6145.740628585032,
       "net_flux": -2.8033370756884324,
@@ -74,12 +104,36 @@
       "sky_rejected": 0,
       "sky_median": 313.0,
       "sky_mad_sigma": 1.482602218505602,
+      "sky_direction": {
+        "sector_counts": [
+          10,
+          9,
+          4,
+          0,
+          0,
+          2,
+          10,
+          9
+        ],
+        "sector_medians": [
+          312.5,
+          312.0,
+          313.0,
+          null,
+          null,
+          314.0,
+          313.0,
+          313.0
+        ],
+        "status": "insufficient_coverage"
+      },
       "raw_sum": 5273.779164702413,
       "background_sum": 5270.719358369379,
       "net_flux": 3.0598063330344303,
       "flags": [
         "APERTURE_EDGE",
-        "SKY_EDGE"
+        "SKY_EDGE",
+        "SKY_DIRECTION_UNCONSTRAINED"
       ]
     }
   ]

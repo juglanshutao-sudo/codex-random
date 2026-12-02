@@ -80,6 +80,8 @@ def tests(m67=None):
         row = run(p, src, "--pixels")["sources"][0]
         check("known injected 300 plus constant sky plus contaminant", abs(row["net_flux"]-300)<1e-10, row["net_flux"])
         check("neighbor rejected by clipped sky", row["sky_rejected"]==1 and row["sky_median"]==120)
+        check("constant sky plus clipped neighbor has no direction",
+              row["sky_direction"]["status"]=="measured" and row["sky_direction"]["direction_degrees"] is None)
         check("analytic complete circular area", abs(row["aperture_area"]["usable"]-math.pi*9)<1e-12)
         check("pixel ledger reconstructs raw signal", abs(sum(pix["raw_contribution"] or 0 for pix in row["pixels"])-row["raw_sum"])<1e-10)
         masked = run(p,src,"--mask-hdu",1)["sources"][0]
@@ -96,10 +98,16 @@ def tests(m67=None):
         check("edge loss and nonfinite input area accounted independently",
               area["off_image"]>0 and area["masked"]>0 and abs(sum(area[k] for k in ("usable","masked","off_image"))-area["nominal"])<1e-12)
         check("outside source produces missing photometry", absent["net_flux"] is None and "NO_APERTURE_DATA" in absent["flags"])
+        check("one-sided edge ring withholds plane and direction",
+              clipped["sky_direction"]["status"]=="insufficient_coverage" and "dx" not in clipped["sky_direction"])
         src.write_text("id,x,y\nstar,15,15\n")
         s = run(p,src,"--min-sky",999,status=1)["sources"][0]
         check("insufficient sky preserves measurable raw sum",s["raw_sum"] is not None and s["net_flux"] is None)
         check("CSV exports stable source and quality fields", next(csv.DictReader(io.StringIO(run(p,src,mode="csv"))))["id"]=="star")
+        for malformed in ('star,12,"12', 'x' * 140000 + ',12,12'):
+            src.write_text('id,x,y\n' + malformed)
+            message = run(p, src, status=2)
+            check("malformed CSV diagnostic identifies the physical line", str(src) + ":2:" in message)
         src.write_text("id,x,y\nstar,NaN,15\n")
         check("invalid center identified by CSV line", ":2:" in run(p,src,status=2))
         src.write_text("id,x,y\nstar,15,15\n")
@@ -116,6 +124,38 @@ def tests(m67=None):
         damaged=d/"truncated.fits"
         damaged.write_bytes(p.read_bytes()[:3500])
         check("truncated image reported without traceback", bool(run(damaged,src,status=2)))
+
+        src.write_text("id,x,y\nstar,15.25,14.8\n")
+        yy, xx = np.indices(image.shape)
+        gx, gy = 2., -1.25
+        background = 900 + gx*(xx-15.25) + gy*(yy-14.8)
+        injected = background.copy()
+        injected[15,15] += 300.
+        injected[10,19] += 1500.  # neighbor in the sky annulus
+        mask[:]=0
+        mask[(xx>20) & (yy>14) & (yy<18)] = 1  # uneven sky coverage
+        mask[16,15] = 1  # uneven source footprint
+        write(injected)
+        sloped = run(p,src,"--mask-hdu",1)["sources"][0]
+        direction = sloped["sky_direction"]
+        check("known gradient recovered with asymmetric mask",
+              direction["status"]=="gradient" and abs(direction["dx"]-gx)<1e-10 and abs(direction["dy"]-gy)<1e-10,
+              [direction["dx"],direction["dy"]])
+        expected_angle=math.degrees(math.atan2(gy,gx))%360
+        check("direction angle uses array +x toward +y",
+              abs(direction["direction_degrees"]-expected_angle)<1e-9, direction["direction_degrees"])
+        alternate=sloped["net_flux"]-direction["plane_minus_median_background"]
+        check("footprint-integrated sky change recovers injected source",
+              abs(alternate-300)<1e-9, dict(median_flux=sloped["net_flux"],plane_flux=alternate))
+        check("all retained sky centers assigned to a sector",sum(direction["sector_counts"])==sloped["sky_used"])
+        write(900+np.random.default_rng(107).normal(0,2,image.shape))
+        null = run(p,src)["sources"][0]["sky_direction"]
+        check("fixed-seed uniform noisy sky stays below contrast threshold",null["status"]=="measured")
+    repeat=json.loads(subprocess.check_output([sys.executable,"-B",str(ROOT/"evidence/repeat_kepler.py")],text=True))
+    check("Kepler Q8 cadence selection and fixed-aperture repeatability",
+          repeat["rows_total"]==100 and repeat["quality_zero"]==78 and
+          abs(repeat["median_circle_over_optimal"]-0.8648656777862818)<1e-9 and
+          194.8 < repeat["ratio_relative_mad_ppm"] < 195.1, repeat["ratio_relative_mad_ppm"])
     return dict(passed=len(checks), sep_version=sep.__version__, checks=checks)
 
 

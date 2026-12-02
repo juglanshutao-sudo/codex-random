@@ -26,30 +26,33 @@ def read_targets(path, defaults, origin):
     targets = []
     names = set()
     with path.open(newline="", encoding="utf-8-sig") as stream:
-        reader = csv.DictReader(stream)
-        if not reader.fieldnames or not {"id", "x", "y"} <= set(reader.fieldnames):
-            raise ValueError("source CSV requires the header id,x,y")
-        allowed = {"id", "x", "y", "radius", "sky_inner", "sky_outer"}
-        if len(set(reader.fieldnames)) != len(reader.fieldnames) or set(reader.fieldnames) - allowed:
-            raise ValueError("source CSV has an unknown or duplicate column")
-        for row in reader:
-            try:
-                if None in row:
-                    raise ValueError("extra CSV values")
-                name = (row["id"] or "").strip()
-                if not name or name in names:
-                    raise ValueError("source id must be nonempty and unique")
-                x, y = float(row["x"]), float(row["y"])
-                radii = [float(row.get(key) or default) for key, default in zip(
-                    ("radius", "sky_inner", "sky_outer"), defaults)]
-                if not all(map(math.isfinite, [x, y, *radii])):
-                    raise ValueError("coordinates and radii must be finite")
-                if not 0 < radii[0] <= radii[1] < radii[2] or radii[2] > 1e8:
-                    raise ValueError("require 0 < radius <= sky_inner < sky_outer <= 1e8 pixels")
-                targets.append((name, x-origin, y-origin, *radii))
-                names.add(name)
-            except (TypeError, ValueError) as exc:
-                raise ValueError(f"{path}:{reader.line_num}: {exc}") from exc
+        reader = csv.DictReader(stream, strict=True)
+        try:
+            if not reader.fieldnames or not {"id", "x", "y"} <= set(reader.fieldnames):
+                raise ValueError("source CSV requires the header id,x,y")
+            allowed = {"id", "x", "y", "radius", "sky_inner", "sky_outer"}
+            if len(set(reader.fieldnames)) != len(reader.fieldnames) or set(reader.fieldnames) - allowed:
+                raise ValueError("source CSV has an unknown or duplicate column")
+            for row in reader:
+                try:
+                    if None in row:
+                        raise ValueError("extra CSV values")
+                    name = (row["id"] or "").strip()
+                    if not name or name in names:
+                        raise ValueError("source id must be nonempty and unique")
+                    x, y = float(row["x"]), float(row["y"])
+                    radii = [float(row.get(key) or default) for key, default in zip(
+                        ("radius", "sky_inner", "sky_outer"), defaults)]
+                    if not all(map(math.isfinite, [x, y, *radii])):
+                        raise ValueError("coordinates and radii must be finite")
+                    if not 0 < radii[0] <= radii[1] < radii[2] or radii[2] > 1e8:
+                        raise ValueError("require 0 < radius <= sky_inner < sky_outer <= 1e8 pixels")
+                    targets.append((name, x-origin, y-origin, *radii))
+                    names.add(name)
+                except (TypeError, ValueError) as exc:
+                    raise ValueError(f"{path}:{reader.line_num}: {exc}") from exc
+        except csv.Error as exc:
+            raise ValueError(f"{path}:{reader.reader.line_num}: {exc}") from exc
     if not targets:
         raise ValueError("source CSV contains no rows")
     return targets
@@ -89,6 +92,50 @@ def clipped_median(values, sigma, iterations):
             break
         keep = updated
     return keep
+
+
+def sky_direction(dx, dy, values, outer, source_weights, source_dx, source_dy, sky):
+    """Fit a local sky plane only when the retained annulus surrounds the target."""
+    angle = np.mod(np.arctan2(dy, dx), 2*np.pi)
+    sectors = np.minimum((angle * (4/np.pi)).astype(int), 7)
+    counts = np.bincount(sectors, minlength=8)
+    supported = counts >= 3
+    medians = [float(np.median(values[sectors == i])) if count else None
+               for i, count in enumerate(counts)]
+    diagnostic = dict(sector_counts=counts.tolist(), sector_medians=medians, status="insufficient_coverage")
+    if sky is None or supported.sum() < 6 or np.any(~supported & ~np.roll(supported, 1)):
+        return diagnostic
+
+    # Scale position to the ring radius and center intensity to avoid a large
+    # pedestal dominating the slope calculations. Huber weights downweight
+    # neighbors that survive the initial annular sky clip.
+    design = np.column_stack([np.ones(len(values)), dx/outer, dy/outer])
+    centered = values-sky
+    weights = np.ones(len(values))
+    floor = 64*np.finfo(float).eps*max(1., float(np.max(np.abs(values))))
+    for _ in range(8):
+        root_weight = np.sqrt(weights)
+        coeff, _, rank, _ = np.linalg.lstsq(design*root_weight[:, None], centered*root_weight, rcond=None)
+        if rank < 3:
+            return diagnostic
+        residual = centered-design@coeff
+        scatter = float(mad_std(residual))
+        scale = max(floor, scatter)
+        new_weights = np.minimum(1., 1.345*scale/np.maximum(np.abs(residual), floor))
+        if np.max(np.abs(weights-new_weights)) < 1e-5:
+            break
+        weights = new_weights
+
+    gx, gy = float(coeff[1]/outer), float(coeff[2]/outer)
+    rise = 2*outer*math.hypot(gx, gy)
+    # Sum the difference from the median sky directly: the source footprint
+    # may be off-center because an edge or bad pixel removed part of it.
+    shift = float(source_weights@(coeff[0]+gx*source_dx+gy*source_dy)) if len(source_weights) else None
+    diagnostic.update(status="gradient" if rise > 3*max(scatter, floor) else "measured",
+                      dx=gx, dy=gy, center_sky=float(sky+coeff[0]), ring_diameter_rise=rise,
+                      direction_degrees=math.degrees(math.atan2(gy, gx)) % 360 if rise > floor else None,
+                      residual_mad_sigma=scatter, plane_minus_median_background=shift)
+    return diagnostic
 
 
 def measure(data, mask, target, opts):
@@ -138,12 +185,20 @@ def measure(data, mask, target, opts):
         flags.append("SKY_CLIPPED")
     if len(values) and len(retained) < .75*len(values):
         flags.append("HIGH_SKY_REJECTION")
+    sky_y, sky_x = np.nonzero(selected)
+    src_y, src_x = np.nonzero(source_good)
+    direction = sky_direction(sky_x[keep]+x0-x, sky_y[keep]+y0-y, retained, outer,
+                              source[source_good], src_x+x0-x, src_y+y0-y, sky)
+    if direction["status"] == "insufficient_coverage":
+        flags.append("SKY_DIRECTION_UNCONSTRAINED")
+    elif direction["status"] == "gradient":
+        flags.append("SKY_GRADIENT")
     result = dict(id=name, x=x, y=y, radius=radius, sky_inner=inner, sky_outer=outer,
                   aperture_area=aperture, sky_area=ring,
                   sky_centers=int(sampled.sum()), sky_invalid=int((sampled & ~good).sum()),
                   sky_used=len(retained), sky_rejected=len(values)-len(retained),
                   sky_median=sky, sky_mad_sigma=float(mad_std(retained)) if len(retained) else None,
-                  raw_sum=raw, background_sum=background, net_flux=net, flags=flags)
+                  sky_direction=direction, raw_sum=raw, background_sum=background, net_flux=net, flags=flags)
     if opts.pixels:
         rows = []
         accepted = np.zeros_like(good)
@@ -187,13 +242,18 @@ def render(report, mode):
         return
     if mode == "csv":
         fields = ["id","x","y","radius","sky_inner","sky_outer","raw_sum","sky_median","background_sum","net_flux",
-                  "area_usable","area_masked","area_off_image","sky_used","sky_rejected","flags"]
+                  "area_usable","area_masked","area_off_image","sky_used","sky_rejected","sky_dx","sky_dy",
+                  "plane_minus_median_background","flags"]
         writer = csv.DictWriter(sys.stdout, fields, extrasaction="ignore", lineterminator="\n")
         writer.writeheader()
         for src in report["sources"]:
             area = src["aperture_area"]
+            direction = src["sky_direction"]
             writer.writerow(dict(src, area_usable=area["usable"], area_masked=area["masked"],
-                                 area_off_image=area["off_image"], flags="|".join(src["flags"])))
+                                 area_off_image=area["off_image"], sky_dx=direction.get("dx"),
+                                 sky_dy=direction.get("dy"),
+                                 plane_minus_median_background=direction.get("plane_minus_median_background"),
+                                 flags="|".join(src["flags"])))
         return
     def number(value):
         return "—" if value is None else f"{value:.7g}"
