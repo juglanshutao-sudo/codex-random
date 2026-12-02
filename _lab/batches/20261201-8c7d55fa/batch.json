@@ -153,14 +153,32 @@
       "category": "B",
       "owner": "/root/p09",
       "path": "projects/lift-docket--8c7d55fa--p09",
-      "status": "in_review",
+      "status": "accepted",
       "research": false,
       "demand": null,
       "evidence": [
-        "evidence/browser.json"
+        "evidence/browser.json",
+        "evidence/mobile.png",
+        "evidence/oracle.json"
       ],
-      "reviews": [],
-      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a"
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/visual_review",
+          "commit": "e4c034b19b70ae9d65f9ea1cfb846d9127fef4bc",
+          "report": "reviews/functional.md",
+          "result": "pass"
+        },
+        {
+          "role": "visual",
+          "agent": "/root/visual_review",
+          "commit": "72ec1a3d3e307079b8745f17067f38f5d1a7c0f0",
+          "report": "reviews/retest.md",
+          "result": "pass"
+        }
+      ],
+      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a",
+      "validated_commit": "72ec1a3d3e307079b8745f17067f38f5d1a7c0f0"
     },
     {
       "slot": "P10",
@@ -169,14 +187,31 @@
       "category": "A",
       "owner": "/root/p10",
       "path": "projects/carbon-echo--8c7d55fa--p10",
-      "status": "in_review",
+      "status": "accepted",
       "research": false,
       "demand": null,
       "evidence": [
-        "evidence/browser-results.json"
+        "evidence/browser-results.json",
+        "evidence/pressure-layer-4.png"
       ],
-      "reviews": [],
-      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a"
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/visual_review",
+          "commit": "e4c034b19b70ae9d65f9ea1cfb846d9127fef4bc",
+          "report": "reviews/functional.md",
+          "result": "pass"
+        },
+        {
+          "role": "visual",
+          "agent": "/root/visual_review",
+          "commit": "72ec1a3d3e307079b8745f17067f38f5d1a7c0f0",
+          "report": "reviews/retest.md",
+          "result": "pass"
+        }
+      ],
+      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a",
+      "validated_commit": "72ec1a3d3e307079b8745f17067f38f5d1a7c0f0"
     },
     {
       "slot": "P11",
@@ -253,11 +288,23 @@
       "category": "G",
       "owner": "/root/p15",
       "path": "projects/match-dual--8c7d55fa--p15",
-      "status": "registered",
+      "status": "accepted",
       "research": false,
       "demand": null,
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "evidence/v3-oracles.json",
+        "evidence/demo.txt"
+      ],
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/systems_review",
+          "commit": "e9556f5107fe6e1e42e80bc0852c9b7a3adf050f",
+          "report": "reviews/product.md",
+          "result": "pass"
+        }
+      ],
+      "validated_commit": "e9556f5107fe6e1e42e80bc0852c9b7a3adf050f"
     },
     {
       "slot": "P16",

@@ -63,3 +63,5 @@ python3 -B audit.py --scipy
 ```
 
 第三条另外需要 NumPy、SciPy。本次使用 Python 3.12.14、NumPy 2.3.5、SciPy 1.17.0。可选依赖可用 `python3 -m pip install numpy==2.3.5 scipy==1.17.0` 安装在独立环境中。审计脚本在任一结果不一致时返回非零。小图采用排列枚举一一核对，随机实例的尺寸、密度、种子和每组计数均保留在[审计程序](audit.py)和[原始结果](evidence/v3-oracles.json)。[阶段记录](STAGES.md)列出边界反例与测量值。[来源与授权](SOURCES.md)说明算例来源、阅读位置以及适用范围。
+
+[独立评审、问题处理与复验](reviews/README.md)

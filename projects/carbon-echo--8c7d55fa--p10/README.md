@@ -28,3 +28,5 @@ python tests/reprint.py
 ```
 
 浏览器检查使用 Python Playwright、Pillow 和 Chromium。后两项会启动本机环回服务。测试实际画出四档压力，测得逐层位移 0、6、12、18 像素，导出四张 PNG，再载入 JSON 逐层比对。复印的字节校验以记录的 Chromium 版本为准。[实测数据](evidence/browser-results.json) · [对照操作图](evidence/compare.png)
+
+[独立评审、问题处理与复验](reviews/README.md)
