@@ -57,3 +57,14 @@ python -B windowbench.py example --offset 0.25 --spacing 3 --level-db -12 --phas
 4. SciPy 文档说明周期窗适合谱分析，五项平顶窗的设计目标是幅度平坦。实验实际调用了其周期窗 API，同时衡量这种窗在双音下的代价。[SciPy 文档](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.windows.flattop.html)
 
 研究记录、程序生成的波形和图由本项目产生。外部论文采用链接引用，未复制其图表或数据。依赖各循自身许可证，NumPy 和 SciPy 使用 BSD-3-Clause，Matplotlib 使用其基于 PSF 的项目许可证。
+
+## 独立评审后的两个实验
+
+**频率网格与相位。** 原始三个频偏恰好落在 16 倍补零网格上。把所有音调统一再平移 1/32 个原始频点，FFT 程序的 1,944 项主判定中有 9 项改变，均发生在 Hann 窗。该偏移前后再各扰动 0.0000001 个原始频点，改变数相同。两样本等高的局部峰须作为一个峰处理。Hann 窗等强双音相距两格时，原相位网格为 5/8；逐度重测为 181/360。报告区分相位网格的通过比例、频率偏移，以及浮点峰值平局的实现细节。[逐条网格对照](results/challenge/half_step.csv) · [逐度相位](results/challenge/phase.csv)
+
+**带噪混合信号。** 96 个独立种子各生成一个频偏、相位和圆对称复高斯噪声样本。同一条件的三扇窗、含弱音信号和仅强音对照使用相同噪声。表中 SNR 以强音单位功率对噪声期望功率计算。Hann 对间隔 4 格、弱音 −30 dB 的 96 条记录，在 25 dB SNR 有 96 条通过且其空白未通过；10 dB 时降为 26 条，另有 24 条空白通过峰谷判据。结论适用于已知目标频率附近的读数，不是未知源检测概率。空白记录按窗和条件重复读数，原 243 个条件对应三条不同的无噪强音时域记录。[噪声逐条结果](results/challenge/noise.csv) · [条件汇总](results/challenge/noise_summary.csv)
+
+```sh
+python -B windowbench.py sensitivity --out results/challenge
+python -B windowbench.py noise --out results/challenge
+```

@@ -55,7 +55,7 @@ def trial_matrix(out, pad=16):
     summary = [(*key,*values) for key, values in totals.items()]
     write_table(out/"summary.csv", ["window","spacing","level_db","dip_threshold_db",
                 "n","pair_pass","matched_null_pass","pair_pass_null_fail"], summary)
-    print(f"{len(rows)} pair readings; {len(controls)} unique matched controls; {len(summary)} summaries")
+    print(f"{len(rows)} pair readings; {len(controls)} matched control readouts (three underlying single-tone records); {len(summary)} summaries")
     return summary
 
 

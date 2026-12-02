@@ -10,7 +10,7 @@ from spectral import calibration, write_table
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("calibrate", "run", "example"):
+    for name in ("calibrate", "run", "example", "sensitivity", "noise"):
         command = sub.add_parser(name)
         command.add_argument("--out", type=Path, default=Path("results"))
         if name == "example":
@@ -27,6 +27,10 @@ def main():
         example(args.out, args.offset, args.spacing, args.level_db, args.phase, args.padding)
         return
     args.out.mkdir(parents=True, exist_ok=True)
+    if args.command in {"sensitivity", "noise"}:
+        from sensitivity import noise_study, sensitivity
+        (sensitivity if args.command == "sensitivity" else noise_study)(args.out)
+        return
     rows = calibration()
     write_table(args.out/"isolated.csv", ["window","offset_bins","fft_factor","amplitude","bias_db"], rows)
     for row in rows:
