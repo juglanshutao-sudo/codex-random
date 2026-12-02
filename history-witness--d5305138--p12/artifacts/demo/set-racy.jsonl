@@ -1,0 +1,7 @@
+{"clock":"monotonic_ns","format":"history-witness/v1","initial":[],"model":"set","type":"meta"}
+{"args":{"value":2},"client":"worker2","id":"op0","op":"add","time":338653,"type":"invoke"}
+{"args":{"value":1},"client":"worker1","id":"op1","op":"add","time":376459,"type":"invoke"}
+{"client":"worker1","id":"op1","result":true,"time":393615,"type":"ok"}
+{"client":"worker2","id":"op0","result":true,"time":477693,"type":"ok"}
+{"args":{},"client":"observer","id":"op2","op":"snapshot","time":516862,"type":"invoke"}
+{"client":"observer","id":"op2","result":[2],"time":519386,"type":"ok"}

@@ -64,7 +64,8 @@ class Fluid:
         y = (y+.5)/ny
         kind = self.score['direction']
         if kind == 'seam':
-            solid = (np.abs(x-.5) < max(.009, .52/nx)) & (np.abs(y-.5) >= gap*.5)
+            geometry = self.score['geometry']
+            solid = (np.abs(x-geometry['gate_x']) < max(geometry['gate_width']*.5, .52/nx)) & (np.abs(y-.5) >= gap*.5)
         elif kind == 'curtain':
             solid = (np.abs(y-.33-.45*x) < .018) & (x>.45) & (x<.8)
         elif kind == 'reef':
@@ -282,8 +283,10 @@ class Fluid:
         metadata = {'version':NUMERICAL_VERSION,'config':asdict(self.cfg),'score':self.score,
                     'frame':self.frame,'gap':self.gap,'score_hash':score_hash(self.score),
                     'state_hash':self.state_hash()}
-        np.savez_compressed(path,u=self.u,v=self.v,p=self.p,dye=self.dye,
+        temporary = path.with_name(path.stem+'.pending.npz')
+        np.savez_compressed(temporary,u=self.u,v=self.v,p=self.p,dye=self.dye,
                             metadata=np.array(json.dumps(metadata,ensure_ascii=False)))
+        temporary.replace(path)
 
     @classmethod
     def load(cls,path):

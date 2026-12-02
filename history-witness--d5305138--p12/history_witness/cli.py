@@ -70,9 +70,22 @@ def _limits(args):
 
 
 def _budget(parser):
+    parser.add_argument("--allow-plugin", action="store_true", help="allow trusted python: model code declared by the input")
     parser.add_argument("--max-states", type=int, default=200000)
     parser.add_argument("--max-steps", type=int, default=1000000)
     parser.add_argument("--max-seconds", type=float, default=10.0)
+
+
+def _model_permission(name, allowed):
+    if isinstance(name, str) and name.startswith("python:") and not allowed:
+        raise HistoryError("history requests executable plugin code; pass --allow-plugin only for a trusted model")
+
+
+def _distinct_paths(inputs, outputs):
+    source = {Path(p).resolve() for p in inputs if p}
+    targets = [Path(p).resolve() for p in outputs if p]
+    if len(set(targets)) != len(targets) or source & set(targets):
+        raise HistoryError("output paths must be distinct and must not overwrite an input")
 
 
 def main(argv=None):
@@ -89,6 +102,7 @@ def main(argv=None):
     _budget(p)
     p = commands.add_parser("replay", help="verify a standalone witness without search")
     p.add_argument("witness")
+    p.add_argument("--allow-plugin", action="store_true")
     p.add_argument("--output")
     p.add_argument("--max-seconds", type=float, default=10.0)
     p = commands.add_parser("minimize", help="reduce an exhausted failure by deleting operations")
@@ -109,14 +123,18 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.command == "check":
+            _distinct_paths([args.history], [args.output, args.witness, args.svg])
             h = read_history(args.history)
+            _model_permission(h.meta["model"], args.allow_plugin)
             if args.model and args.model != h.meta["model"]:
                 raise HistoryError("--model disagrees with the history meta record")
             result = isolated_check(h, _limits(args), not args.no_memo, args.partition)
             if args.output:
                 write_json(args.output, result)
-            if args.witness and result["status"] == "linearizable":
-                write_json(args.witness, result["witness"])
+            if args.witness:
+                certificate = result.get("witness", {"format": "history-witness-no-certificate/v1",
+                    "status": result["status"], "reason": result["reason"], "history_sha256": h.digest})
+                write_json(args.witness, certificate)
             if args.svg:
                 from .render import write_svg
                 write_svg(args.svg, h, result)
@@ -124,16 +142,20 @@ def main(argv=None):
             print(json.dumps(result, ensure_ascii=False, sort_keys=True))
             return {"linearizable": 0, "nonlinearizable": 1, "unknown": 2}[result["status"]]
         if args.command == "replay":
+            _distinct_paths([args.witness], [args.output])
             Limits(seconds=args.max_seconds).validate()
             payload = loads(Path(args.witness).read_text(encoding="utf-8"))
+            _model_permission(payload.get("model") if isinstance(payload, dict) else None, args.allow_plugin)
             result = isolated("replay", payload, args.max_seconds)
             if args.output:
                 write_json(args.output, result)
             print(json.dumps(result, ensure_ascii=False, sort_keys=True))
             return 2 if result.get("status") == "unknown" else 0
         if args.command == "minimize":
+            _distinct_paths([args.history], [args.output, args.report])
             from .reduce import minimize
             h = read_history(args.history)
+            _model_permission(h.meta["model"], args.allow_plugin)
             report, reduced = minimize(h, _limits(args), args.max_checks, args.total_seconds, isolated_check)
             if report["status"] == "nonlinearizable":
                 reduced.write(args.output)
@@ -141,6 +163,7 @@ def main(argv=None):
             print(json.dumps(report, ensure_ascii=False, sort_keys=True))
             return 0 if report["minimality"] == "one_minimal" else 2
         if args.command == "render":
+            _distinct_paths([args.history, args.analysis], [args.output])
             from .render import write_svg
             h = read_history(args.history)
             analysis = loads(Path(args.analysis).read_text(encoding="utf-8")) if args.analysis else None

@@ -57,6 +57,8 @@ def main():
     s.add_argument('--recipe',type=Path,default=Path('recipes/tidal-seam.json'))
     s.add_argument('--output',type=Path,default=Path('outputs/master'))
     s.add_argument('--preview',action='store_true',help='Same 72-second score at smaller simulation/video resolution.')
+    s.add_argument('--segment-budget',type=int,help='Close at most this many new 12-second segments, then return pending; repeat to finish.')
+    s.add_argument('--recover-state',type=Path,help='An exact matching checkpoint to use at its segment boundary.')
     s=sub.add_parser('resume',help='Continue an existing checkpoint and save a fresh checkpoint.')
     s.add_argument('--checkpoint',type=Path,required=True)
     s.add_argument('--frames',type=int,required=True)
@@ -77,7 +79,8 @@ def main():
             recipe=validate_score(json.loads(args.recipe.read_text()))
             result=render_film(recipe,args.output,
                 config=Config(nx=128,ny=72,dye_scale=2) if args.preview else None,
-                size=(960,540) if args.preview else (1920,1080))
+                size=(960,540) if args.preview else (1920,1080),
+                segment_budget=args.segment_budget,recovery_checkpoint=args.recover_state)
         elif args.command=='resume':
             if args.frames<0:
                 raise ValueError('--frames must be nonnegative.')

@@ -1,0 +1,66 @@
+{
+  "project_id": "20261202-d5305138-P12",
+  "batch_id": "20261202-d5305138",
+  "slot": "P12",
+  "title": "History Witness · 并发历史证词",
+  "category": "G",
+  "core_mechanism": "完整JSONL事件读取；在实时偏序下以(已线性化操作集合,完整模型状态)记忆化搜索，按键足迹连通分量合法分区；处理pending补全/删除，产出独立回放证人、穷尽否定或预算unknown",
+  "path": "history-witness--d5305138--p12",
+  "owner": "/root/p12",
+  "status": "implemented_pending_review",
+  "version": "1.0.0",
+  "run": "python3 -m history_witness check examples/pending-observed.jsonl --witness artifacts/witness.json --svg artifacts/history.svg",
+  "demo": "artifacts/pending-observed.preview.png",
+  "review": "docs/reviews/README.md",
+  "research": false,
+  "demand_evidence": [
+    {
+      "url": "https://github.com/anishathalye/porcupine",
+      "kind": "official workflow documentation",
+      "read": "README Usage, model example, Users and recording caveats",
+      "finding": "项目自身记录其线性化检查及可视化用于etcd robustness tests等系统；本工具面向同类捕获、建模、检验和调试工作流。"
+    },
+    {
+      "url": "https://etcd.io/docs/v3.7/learning/api_guarantees/",
+      "kind": "official API contract",
+      "read": "KV atomicity, strict serializability, linearizability and Watch distinctions",
+      "finding": "真实KV API对原子效果和实时总序作出契约；跨键原子操作不能按单键错误拆分。"
+    }
+  ],
+  "references": [
+    "https://cs.brown.edu/people/mph/HerlihyW90/p463-herlihy.pdf",
+    "https://github.com/anishathalye/porcupine",
+    "https://github.com/anishathalye/porcupine/blob/master/model.go",
+    "https://github.com/jepsen-io/knossos",
+    "https://github.com/jepsen-io/knossos/blob/master/project.clj",
+    "https://etcd.io/docs/v3.7/learning/api_guarantees/"
+  ],
+  "validation": {
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "test_methods_passed": 31,
+    "oracle_histories": 188,
+    "oracle_search_modes": 3,
+    "eight_operation_seeded_histories": 16,
+    "real_cli_commands": 28,
+    "real_thread_recordings": 6,
+    "browser_tested": false,
+    "render_observation": "4 actual SVG rasterizations opened; author observation only",
+    "wheel": "artifacts/package/history_witness-1.0.0-py3-none-any.whl",
+    "independent_review": "pending"
+  },
+  "limits": [
+    "只检验给定模型与有限历史；需要可信单一事件序，不合并未同步机器时钟",
+    "默认2000操作/16MiB输入、200000搜索状态/1000000转移工作单元/10秒；超预算unknown",
+    "搜索/回放子进程有墙钟截止；输入读取与输出不计入搜索时间，无硬RSS字节上限",
+    "失败缩减仅保证形式化失败子历史、原实时关系和有条件逐项删减极小；不保证因果支持/原故障可执行复现",
+    "插件是需显式允许的可信Python代码，插件回放复用其模型语义"
+  ],
+  "reference_urls": [
+    "https://cs.brown.edu/people/mph/HerlihyW90/p463-herlihy.pdf",
+    "https://github.com/anishathalye/porcupine",
+    "https://github.com/anishathalye/porcupine/blob/master/model.go",
+    "https://github.com/jepsen-io/knossos",
+    "https://github.com/jepsen-io/knossos/blob/master/project.clj",
+    "https://etcd.io/docs/v3.7/learning/api_guarantees/"
+  ]
+}

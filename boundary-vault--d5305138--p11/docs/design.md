@@ -32,8 +32,9 @@ behavior inspectable; no market or user-interview claims are made.
   constants 0x9e3779b97f4a7c15, 0xbf58476d1ce4e5b9 and 0x94d049bb133111eb.
   This is our explicitly versioned table, not an interoperability claim.
 - Default masks are the paper's MaskS=0x0003590703530000,
-  MaskA=0x0000d90303530000, MaskL=0x0000d90003530000. Generalized targets use a
-  frozen ordering of bit positions; the exact list is part of the format spec.
+  MaskA=0x0000d90303530000, MaskL=0x0000d90003530000. Effective bit counts 11/13/15
+  use those masks. Other counts b use positions `16 + floor(34*j/b)`, j=0..b-1;
+  this generalization is our profile choice and is described in the format spec.
 - The first `min` bytes are skipped. At index `i >= min`, hash the lookahead byte
   `src[i]`, then return `i` on a match: the tested byte belongs to the next chunk.
   This follows Algorithm 1's indexing. Maximum size forces a cut. EOF emits a

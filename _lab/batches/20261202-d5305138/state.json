@@ -79,7 +79,7 @@
       "slot": "P07",
       "path": "plate-layout--d5305138--p07",
       "owner": "/root/p07",
-      "stage": "unpublished-V1-reconstruction-pending",
+      "stage": "V1-reconstruction-active",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -111,7 +111,7 @@
       "slot": "P11",
       "path": "boundary-vault--d5305138--p11",
       "owner": "/root/p11",
-      "stage": "in-development-core-checkpoint",
+      "stage": "V1-ready",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -119,7 +119,7 @@
       "slot": "P12",
       "path": "history-witness--d5305138--p12",
       "owner": "/root/p12",
-      "stage": "in-development-core-checkpoint",
+      "stage": "V1-ready",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -151,10 +151,9 @@
       "slot": "P16",
       "path": "vorticity-triptych--d5305138--p16",
       "owner": "/root/p16",
-      "stage": "render-status-and-media-verification",
+      "stage": "segmented-render-recovery",
       "review_assignments": [],
-      "remote_delivery": null,
-      "render_session_id": 25218
+      "remote_delivery": null
     }
   ],
   "environment_recovery": {

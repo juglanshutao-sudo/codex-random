@@ -77,7 +77,7 @@ def make_score(seed=1139, direction='seam'):
                      period=9, rate=1.1)
     elif direction != 'seam':
         raise ValueError('Unknown direction; choose seam, curtain, reef or night.')
-    return score
+    return validate_score(score)
 
 
 def envelope(t, start, end, ramp=2.0):
@@ -94,6 +94,18 @@ def validate_score(score):
         raise ValueError('This edition requires 72 seconds at 24 fps; use preview settings for smaller renders.')
     if score.get('direction') not in ('seam','curtain','reef','night'):
         raise ValueError('Unknown recipe direction.')
+    geometry = score.get('geometry', {})
+    if geometry.get('kind') != score['direction']:
+        raise ValueError('geometry.kind must match the selected direction.')
+    if not 0.15 <= geometry.get('gate_x', 0) <= 0.85 or not 0 < geometry.get('gate_width', 0) <= .2:
+        raise ValueError('Gate x must be in [0.15,0.85] and width in (0,0.2].')
+    last_frame = -1
+    for change in score.get('apertures', []):
+        if not isinstance(change['frame'], int) or change['frame'] <= last_frame or not 0 <= change['frame'] < 1728 or not 0 <= change['gap'] <= 1:
+            raise ValueError('Aperture events need increasing integer frames and gaps in [0,1].')
+        last_frame = change['frame']
+    if not score.get('apertures') or score['apertures'][0]['frame'] != 0:
+        raise ValueError('Aperture schedule must begin at frame zero.')
     for collection in ('forces','emitters'):
         if not isinstance(score.get(collection), list):
             raise ValueError(f'Recipe needs a {collection} list.')
@@ -102,4 +114,13 @@ def validate_score(score):
                 raise ValueError('Event times must satisfy 0 <= start < end <= 72.')
             if not all(np.isfinite(v) for v in e.values() if isinstance(v,(float,int))):
                 raise ValueError('All numerical event parameters must be finite.')
+    for e in score['forces']:
+        if e.get('kind') not in ('vortex','jet') or not e.get('radius',0)>0:
+            raise ValueError('Forces need kind vortex/jet and a positive radius.')
+    for e in score['emitters']:
+        if e.get('colour') not in (0,1) or not all(e.get(key,0)>0 for key in ('radius_x','radius_y','period')) or e.get('rate',-1)<0:
+            raise ValueError('Emitters need colour 0/1, positive radii/period, and nonnegative rate.')
+    prints=score.get('print_seconds',[])
+    if len(prints)!=3 or not all(24*i<=t<24*(i+1) for i,t in enumerate(prints)):
+        raise ValueError('Choose exactly one print time within each 24-second chapter.')
     return score

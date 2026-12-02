@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="746" viewBox="0 0 1240 746" role="img" aria-labelledby="title description">
+<title id="title">History Witness — invocation intervals</title>
+<desc id="description">Calls and actual responses in recorded event order. Dashed open intervals are pending or uncertain; numbered circles show a valid witness order, not measured linearization timestamps. Summarized operation details follow; complete data remains in the JSON history.</desc>
+<rect width="1240" height="746" fill="#f5f3ec"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="32.00" y="42.00" font-size="13" fill="#59645d" font-weight="700" text-anchor="start">HISTORY WITNESS</text>
+<text x="32.00" y="84.00" font-size="29" fill="#182a24" font-weight="700" text-anchor="start">Concurrent operations, one exact question</text>
+<text x="32.00" y="118.00" font-size="15" fill="#26332f" font-weight="400" text-anchor="start">set  /  3 operations  /  monotonic_ns</text>
+<text x="1208.00" y="42.00" font-size="16" fill="#15746a" font-weight="700" text-anchor="end">LINEARIZABLE</text>
+<text x="1208.00" y="118.00" font-size="13" fill="#15746a" font-weight="400" text-anchor="end">witness_found</text>
+<line x1="32" x2="1208" y1="142" y2="142" stroke="#c9cfc2"/>
+<text x="32.00" y="168.00" font-size="11" fill="#59645d" font-weight="700" text-anchor="start">OPERATION / CLIENT</text>
+<text x="272.00" y="168.00" font-size="11" fill="#59645d" font-weight="700" text-anchor="start">RECORDED EVENT ORDER   →</text>
+<line x1="272.00" x2="272.00" y1="180" y2="386" stroke="#dbe0d5"/>
+<text x="272.00" y="410.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">0</text>
+<line x1="402.86" x2="402.86" y1="180" y2="386" stroke="#dbe0d5"/>
+<text x="402.86" y="410.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">1</text>
+<line x1="533.71" x2="533.71" y1="180" y2="386" stroke="#dbe0d5"/>
+<text x="533.71" y="410.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">2</text>
+<line x1="664.57" x2="664.57" y1="180" y2="386" stroke="#dbe0d5"/>
+<text x="664.57" y="410.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">3</text>
+<line x1="795.43" x2="795.43" y1="180" y2="386" stroke="#dbe0d5"/>
+<text x="795.43" y="410.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">4</text>
+<line x1="926.29" x2="926.29" y1="180" y2="386" stroke="#dbe0d5"/>
+<text x="926.29" y="410.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">5</text>
+<line x1="1057.14" x2="1057.14" y1="180" y2="386" stroke="#dbe0d5"/>
+<text x="1057.14" y="410.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">6</text>
+<line x1="1188.00" x2="1188.00" y1="180" y2="386" stroke="#dbe0d5"/>
+<text x="1188.00" y="410.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">7</text>
+<text x="32.00" y="210.00" font-size="13" fill="#26332f" font-weight="700" text-anchor="start">op0  ·  worker2</text>
+<text x="32.00" y="230.00" font-size="12" fill="#59645d" font-weight="400" text-anchor="start">add / ok</text>
+<g><title>op0 add {&quot;value&quot;:2} — ok true</title>
+<line x1="402.86" x2="533.71" y1="212" y2="212" stroke="#15746a" stroke-width="10" stroke-linecap="round"/>
+<line x1="402.86" x2="402.86" y1="200" y2="224" stroke="#15746a" stroke-width="2"/>
+<line x1="533.71" x2="533.71" y1="200" y2="224" stroke="#15746a" stroke-width="2"/>
+<circle cx="468.29" cy="212" r="15" fill="#f5f3ec" stroke="#15746a" stroke-width="2"/>
+<text x="468.29" y="217.00" font-size="12" fill="#15746a" font-weight="700" text-anchor="middle">1</text>
+</g>
+<text x="32.00" y="274.00" font-size="13" fill="#26332f" font-weight="700" text-anchor="start">op1  ·  worker1</text>
+<text x="32.00" y="294.00" font-size="12" fill="#59645d" font-weight="400" text-anchor="start">add / ok</text>
+<g><title>op1 add {&quot;value&quot;:1} — ok true</title>
+<line x1="664.57" x2="795.43" y1="276" y2="276" stroke="#15746a" stroke-width="10" stroke-linecap="round"/>
+<line x1="664.57" x2="664.57" y1="264" y2="288" stroke="#15746a" stroke-width="2"/>
+<line x1="795.43" x2="795.43" y1="264" y2="288" stroke="#15746a" stroke-width="2"/>
+<circle cx="730.00" cy="276" r="15" fill="#f5f3ec" stroke="#15746a" stroke-width="2"/>
+<text x="730.00" y="281.00" font-size="12" fill="#15746a" font-weight="700" text-anchor="middle">2</text>
+</g>
+<text x="32.00" y="338.00" font-size="13" fill="#26332f" font-weight="700" text-anchor="start">op2  ·  observer</text>
+<text x="32.00" y="358.00" font-size="12" fill="#59645d" font-weight="400" text-anchor="start">snapshot / ok</text>
+<g><title>op2 snapshot {} — ok [1,2]</title>
+<line x1="926.29" x2="1057.14" y1="340" y2="340" stroke="#15746a" stroke-width="10" stroke-linecap="round"/>
+<line x1="926.29" x2="926.29" y1="328" y2="352" stroke="#15746a" stroke-width="2"/>
+<line x1="1057.14" x2="1057.14" y1="328" y2="352" stroke="#15746a" stroke-width="2"/>
+<circle cx="991.71" cy="340" r="15" fill="#f5f3ec" stroke="#15746a" stroke-width="2"/>
+<text x="991.71" y="345.00" font-size="12" fill="#15746a" font-weight="700" text-anchor="middle">3</text>
+</g>
+<text x="32.00" y="430.00" font-size="11" fill="#59645d" font-weight="700" text-anchor="start">READING THIS EVIDENCE</text>
+<text x="272.00" y="430.00" font-size="12" fill="#26332f" font-weight="400" text-anchor="start">Caps = call / response. Dashed = unresolved; diamond = info event. Circles = witness order, not time.</text>
+<line x1="32" x2="1208" y1="450" y2="450" stroke="#c9cfc2"/>
+<text x="32.00" y="478.00" font-size="13" fill="#15746a" font-weight="700" text-anchor="start">1  op0</text>
+<text x="272.00" y="478.00" font-size="13" fill="#26332f" font-weight="400" text-anchor="start">add({&quot;value&quot;:2})</text>
+<text x="272.00" y="499.00" font-size="13" fill="#59645d" font-weight="400" text-anchor="start">→ true</text>
+<text x="32.00" y="540.00" font-size="13" fill="#15746a" font-weight="700" text-anchor="start">2  op1</text>
+<text x="272.00" y="540.00" font-size="13" fill="#26332f" font-weight="400" text-anchor="start">add({&quot;value&quot;:1})</text>
+<text x="272.00" y="561.00" font-size="13" fill="#59645d" font-weight="400" text-anchor="start">→ true</text>
+<text x="32.00" y="602.00" font-size="13" fill="#15746a" font-weight="700" text-anchor="start">3  op2</text>
+<text x="272.00" y="602.00" font-size="13" fill="#26332f" font-weight="400" text-anchor="start">snapshot({})</text>
+<text x="272.00" y="623.00" font-size="13" fill="#59645d" font-weight="400" text-anchor="start">→ [1,2]</text>
+<text x="32.00" y="720.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="start">SHA-256 f5b0d7ded7cbdc8fdf84aa1f6f9ccf1fd15ecd30091e837b83540aa45dfa2afc  ·  Rendered SVG, no browser capture</text>
+</g></svg>

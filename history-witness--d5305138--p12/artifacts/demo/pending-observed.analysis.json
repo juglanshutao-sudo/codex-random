@@ -1,0 +1,93 @@
+{
+  "history_sha256": "9e9e0d23801aac2c06c81f084d727a8a4dc09352c582cfcc61c478e2e6f2611a",
+  "partition": {
+    "groups": [
+      [
+        "uncertain-write",
+        "observed",
+        "irrelevant-pending"
+      ]
+    ],
+    "strategy": "whole_object"
+  },
+  "reason": "witness_found",
+  "stats": {
+    "cache_hits": 0,
+    "elapsed_seconds": 0.00019,
+    "memo_peak_entries": 0,
+    "states": 2,
+    "transitions": 4
+  },
+  "status": "linearizable",
+  "witness": {
+    "dropped": [
+      "irrelevant-pending"
+    ],
+    "final_state": 7,
+    "format": "history-witness-certificate/v1",
+    "history": [
+      {
+        "clock": "logical",
+        "format": "history-witness/v1",
+        "initial": 0,
+        "model": "cas-register",
+        "type": "meta"
+      },
+      {
+        "args": {
+          "value": 7
+        },
+        "client": "uncertain-write",
+        "id": "uncertain-write",
+        "op": "write",
+        "time": 0,
+        "type": "invoke"
+      },
+      {
+        "client": "uncertain-write",
+        "id": "uncertain-write",
+        "time": 1,
+        "type": "info"
+      },
+      {
+        "args": {},
+        "client": "observed",
+        "id": "observed",
+        "op": "read",
+        "time": 2,
+        "type": "invoke"
+      },
+      {
+        "client": "observed",
+        "id": "observed",
+        "result": 7,
+        "time": 3,
+        "type": "ok"
+      },
+      {
+        "args": {
+          "value": 9
+        },
+        "client": "irrelevant-pending",
+        "id": "irrelevant-pending",
+        "op": "write",
+        "time": 4,
+        "type": "invoke"
+      }
+    ],
+    "history_sha256": "9e9e0d23801aac2c06c81f084d727a8a4dc09352c582cfcc61c478e2e6f2611a",
+    "model": "cas-register",
+    "order": [
+      {
+        "completion": "inferred",
+        "id": "uncertain-write",
+        "result": null
+      },
+      {
+        "completion": "ok",
+        "id": "observed",
+        "result": 7
+      }
+    ]
+  }
+}

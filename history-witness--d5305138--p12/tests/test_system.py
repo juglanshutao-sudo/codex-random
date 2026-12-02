@@ -126,6 +126,18 @@ class Semantics(unittest.TestCase):
             ("b", 1, 5, "write", {"value": 2}, None), ("r", 6, 7, "read", {}, 1)])
         self.assertEqual("linearizable", check(h)["status"])
 
+    def test_nondeterministic_plugin_retains_exact_branch(self):
+        h = history("python:tests.choice_plugin:make_model", 0, [
+            ("choose", 0, 1, "choose", {}, "chosen"), ("read", 2, 3, "read", {}, 2)])
+        result = check(h)
+        self.assertEqual("linearizable", result["status"])
+        self.assertEqual(2, result["witness"]["order"][0]["state"])
+        self.assertFalse(replay(result["witness"])["independent_builtin_evaluator"])
+        bad = copy.deepcopy(result["witness"])
+        bad["order"][0]["state"] = 1
+        with self.assertRaises(WitnessError):
+            replay(bad)
+
     def test_cross_key_projection_would_hide_failure(self):
         h = read_history(ROOT / "examples/atomic-torn-read.jsonl")
         result = check(h)
@@ -229,6 +241,8 @@ class InputAndBudgets(unittest.TestCase):
         ET.fromstring(svg)
         self.assertNotIn("<script>", svg)
         self.assertIn("&lt;script&gt;&amp;", svg)
+        control = history("cas-register", 0, [("nul\0label", 0, 1, "read", {}, 0)])
+        ET.fromstring(render_svg(control, check(control)))
 
 
 class CLITest(unittest.TestCase):
@@ -256,8 +270,18 @@ class CLITest(unittest.TestCase):
         self.command("check", "not-a-file.jsonl", expected=3)
         self.command("check", "examples/double-cas.jsonl", "--max-seconds", "nan", expected=3)
 
+    def test_output_collision_and_stale_witness(self):
+        self.command("check", "examples/double-cas.jsonl", "--output", "examples/double-cas.jsonl", expected=3)
+        self.command("check", "examples/custom-counter.jsonl", expected=3)
+        with tempfile.TemporaryDirectory() as d:
+            witness = Path(d)/"w.json"
+            self.command("check", "examples/overlap-register.jsonl", "--witness", witness)
+            self.command("check", "examples/double-cas.jsonl", "--witness", witness, expected=1)
+            self.command("replay", witness, expected=3)
+            self.assertEqual("history-witness-no-certificate/v1", json.loads(witness.read_text())["format"])
+
     def test_plugin_example(self):
-        self.assertEqual("linearizable", self.command("check", "examples/custom-counter.jsonl")["status"])
+        self.assertEqual("linearizable", self.command("check", "examples/custom-counter.jsonl", "--allow-plugin")["status"])
 
     def test_blocked_plugin_wall_budget(self):
         # Custom code loops forever in transitions; CLI worker must be terminated.
@@ -267,7 +291,7 @@ class CLITest(unittest.TestCase):
             path = Path(d)/"blocked.jsonl"
             h.write(path)
             begin = time.monotonic()
-            r = self.command("check", path, "--max-seconds", ".2", expected=2)
+            r = self.command("check", path, "--max-seconds", ".2", "--allow-plugin", expected=2)
             self.assertEqual("wall_time_budget", r["reason"])
             self.assertLess(time.monotonic() - begin, 2.0)
 

@@ -1,0 +1,160 @@
+{
+  "corruption": {
+    "byte_offset_in_object": 9192,
+    "chunk": "548a5882538dce524e680b22a56e2420b2af8dd417b725970285fc08eec6c249",
+    "restore_exit": 3,
+    "restore_stderr": "{\"error\": \"integrity\", \"message\": \"chunk SHA-256 mismatch: 548a5882538dce524e680b22a56e2420b2af8dd417b725970285fc08eec6c249\"}",
+    "staging_cleaned": true,
+    "stored_sha256_after": "83d203c4cca90a91e1b809b6beb04e36dec628b1a4505d8b6cb89828cdc33eb7",
+    "stored_sha256_before": "7134e3a2eac9b5140b3d8a01ab940ffce20d4a55fd36a0897ecc13564db2a54c",
+    "target_absent": true,
+    "verify": {
+      "checked_files": 1,
+      "checked_reference_bytes": 140820,
+      "issues": [
+        {
+          "chunk_index": 0,
+          "error": "chunk SHA-256 mismatch: 548a5882538dce524e680b22a56e2420b2af8dd417b725970285fc08eec6c249",
+          "kind": "chunk",
+          "object": "548a5882538dce524e680b22a56e2420b2af8dd417b725970285fc08eec6c249",
+          "offset": 0,
+          "path": "payload.bin",
+          "snapshot": "97b6285196854c83b47b9fa06a26b7ad31e56a91a03ffb5d98f187c8b864205c"
+        }
+      ],
+      "ok": false,
+      "snapshots": 1,
+      "unique_chunks": 19,
+      "verified_files": 0
+    }
+  },
+  "probe": "actual os._exit(86), not power-loss emulation",
+  "publication": [
+    {
+      "exit": 86,
+      "new_restore_matches": null,
+      "new_restore_sha256": null,
+      "new_visible": false,
+      "old_restore_matches": true,
+      "old_restore_sha256": "071e21e08587077575c858004484fe7f113b46c0244a4e9e9d785fe43de9d993",
+      "point": "chunk_temp_fsync",
+      "published_snapshots": 1,
+      "stderr": "fault injection: chunk_temp_fsync",
+      "temporary_files_remaining": 1,
+      "verify": {
+        "checked_files": 1,
+        "checked_reference_bytes": 150000,
+        "issues": [],
+        "ok": true,
+        "snapshots": 1,
+        "unique_chunks": 17,
+        "verified_files": 1
+      }
+    },
+    {
+      "exit": 86,
+      "new_restore_matches": null,
+      "new_restore_sha256": null,
+      "new_visible": false,
+      "old_restore_matches": true,
+      "old_restore_sha256": "071e21e08587077575c858004484fe7f113b46c0244a4e9e9d785fe43de9d993",
+      "point": "chunk_published",
+      "published_snapshots": 1,
+      "stderr": "fault injection: chunk_published",
+      "temporary_files_remaining": 1,
+      "verify": {
+        "checked_files": 1,
+        "checked_reference_bytes": 150000,
+        "issues": [],
+        "ok": true,
+        "snapshots": 1,
+        "unique_chunks": 17,
+        "verified_files": 1
+      }
+    },
+    {
+      "exit": 86,
+      "new_restore_matches": null,
+      "new_restore_sha256": null,
+      "new_visible": false,
+      "old_restore_matches": true,
+      "old_restore_sha256": "071e21e08587077575c858004484fe7f113b46c0244a4e9e9d785fe43de9d993",
+      "point": "tree_temp_fsync",
+      "published_snapshots": 1,
+      "stderr": "fault injection: tree_temp_fsync",
+      "temporary_files_remaining": 1,
+      "verify": {
+        "checked_files": 1,
+        "checked_reference_bytes": 150000,
+        "issues": [],
+        "ok": true,
+        "snapshots": 1,
+        "unique_chunks": 17,
+        "verified_files": 1
+      }
+    },
+    {
+      "exit": 86,
+      "new_restore_matches": null,
+      "new_restore_sha256": null,
+      "new_visible": false,
+      "old_restore_matches": true,
+      "old_restore_sha256": "071e21e08587077575c858004484fe7f113b46c0244a4e9e9d785fe43de9d993",
+      "point": "tree_published",
+      "published_snapshots": 1,
+      "stderr": "fault injection: tree_published",
+      "temporary_files_remaining": 1,
+      "verify": {
+        "checked_files": 1,
+        "checked_reference_bytes": 150000,
+        "issues": [],
+        "ok": true,
+        "snapshots": 1,
+        "unique_chunks": 17,
+        "verified_files": 1
+      }
+    },
+    {
+      "exit": 86,
+      "new_restore_matches": null,
+      "new_restore_sha256": null,
+      "new_visible": false,
+      "old_restore_matches": true,
+      "old_restore_sha256": "071e21e08587077575c858004484fe7f113b46c0244a4e9e9d785fe43de9d993",
+      "point": "snapshot_temp_fsync",
+      "published_snapshots": 1,
+      "stderr": "fault injection: snapshot_temp_fsync",
+      "temporary_files_remaining": 1,
+      "verify": {
+        "checked_files": 1,
+        "checked_reference_bytes": 150000,
+        "issues": [],
+        "ok": true,
+        "snapshots": 1,
+        "unique_chunks": 17,
+        "verified_files": 1
+      }
+    },
+    {
+      "exit": 86,
+      "new_restore_matches": true,
+      "new_restore_sha256": "bd1a37fd2bfbcadb950a14b73518508086d4270da4c7931cf1a18b7c64c2280f",
+      "new_visible": true,
+      "old_restore_matches": true,
+      "old_restore_sha256": "071e21e08587077575c858004484fe7f113b46c0244a4e9e9d785fe43de9d993",
+      "point": "snapshot_published",
+      "published_snapshots": 2,
+      "stderr": "fault injection: snapshot_published",
+      "temporary_files_remaining": 1,
+      "verify": {
+        "checked_files": 2,
+        "checked_reference_bytes": 320000,
+        "issues": [],
+        "ok": true,
+        "snapshots": 2,
+        "unique_chunks": 36,
+        "verified_files": 2
+      }
+    }
+  ]
+}

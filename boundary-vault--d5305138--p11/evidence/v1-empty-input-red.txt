@@ -1,0 +1,36 @@
+test_empty_directory_still_validates_read_buffer (test_store.StoreContract.test_empty_directory_still_validates_read_buffer) ... FAIL
+
+======================================================================
+FAIL: test_empty_directory_still_validates_read_buffer (test_store.StoreContract.test_empty_directory_still_validates_read_buffer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/tests/test_store.py", line 167, in test_empty_directory_still_validates_read_buffer
+    self.cli('snapshot', self.repo, self.source, '--read-buffer', '0', code=2)
+  File "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/tests/test_store.py", line 32, in cli
+    self.assertEqual(p.returncode, code, p.stdout + p.stderr)
+AssertionError: 0 != 2 : {
+  "average_chunk_bytes": 0,
+  "bytes": 0,
+  "chunk_references": 0,
+  "compression_cpu_seconds": 0.0,
+  "cpu_seconds": 0.0009665110000000032,
+  "directories": 1,
+  "elapsed_seconds": 0.00814775499929965,
+  "files": 0,
+  "new_object_bytes": 0,
+  "new_objects": 0,
+  "new_raw_bytes": 0,
+  "new_snapshot_bytes": 438,
+  "new_tree_bytes": 68,
+  "reused_bytes": 0,
+  "snapshot": "912d67f726272a63ee89cbc641a382a65eb54e6901195fa557a8a470b1a5276c",
+  "tree": "60f988b0ba4f17e2924d2002d6dcf5907f68ae6298d4a7ae73f916df46a8396b"
+}
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.114s
+
+FAILED (failures=1)
+
+exit=1

@@ -1,0 +1,21 @@
+test_v0 (unittest.loader._FailedTest.test_v0) ... ERROR
+
+======================================================================
+ERROR: test_v0 (unittest.loader._FailedTest.test_v0)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_v0
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/tests/test_v0.py", line 4, in <module>
+    from plate_layout.core import normalize_spec, diagnose, solve
+ModuleNotFoundError: No module named 'plate_layout.core'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

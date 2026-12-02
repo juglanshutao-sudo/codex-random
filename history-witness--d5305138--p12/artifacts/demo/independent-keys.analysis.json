@@ -1,0 +1,139 @@
+{
+  "history_sha256": "2b04d0d17b7ad1c4e1e073d00b4dbb9f0c478ad2ac793af33a228c8938933105",
+  "partition": {
+    "groups": [
+      [
+        "wa",
+        "ra"
+      ],
+      [
+        "wb",
+        "rb"
+      ]
+    ],
+    "strategy": "disjoint_key_components"
+  },
+  "reason": "witness_found",
+  "stats": {
+    "cache_hits": 0,
+    "elapsed_seconds": 0.000312,
+    "memo_peak_entries": 0,
+    "states": 4,
+    "transitions": 8
+  },
+  "status": "linearizable",
+  "witness": {
+    "dropped": [],
+    "final_state": {
+      "a": 1,
+      "b": 2
+    },
+    "format": "history-witness-certificate/v1",
+    "history": [
+      {
+        "clock": "logical",
+        "format": "history-witness/v1",
+        "initial": {
+          "a": 0,
+          "b": 0
+        },
+        "model": "keyed-register",
+        "type": "meta"
+      },
+      {
+        "args": {
+          "key": "a",
+          "value": 1
+        },
+        "client": "wa",
+        "id": "wa",
+        "op": "write",
+        "time": 0,
+        "type": "invoke"
+      },
+      {
+        "args": {
+          "key": "b",
+          "value": 2
+        },
+        "client": "wb",
+        "id": "wb",
+        "op": "write",
+        "time": 1,
+        "type": "invoke"
+      },
+      {
+        "client": "wb",
+        "id": "wb",
+        "result": null,
+        "time": 3,
+        "type": "ok"
+      },
+      {
+        "client": "wa",
+        "id": "wa",
+        "result": null,
+        "time": 4,
+        "type": "ok"
+      },
+      {
+        "args": {
+          "key": "a"
+        },
+        "client": "ra",
+        "id": "ra",
+        "op": "read",
+        "time": 5,
+        "type": "invoke"
+      },
+      {
+        "client": "ra",
+        "id": "ra",
+        "result": 1,
+        "time": 6,
+        "type": "ok"
+      },
+      {
+        "args": {
+          "key": "b"
+        },
+        "client": "rb",
+        "id": "rb",
+        "op": "read",
+        "time": 7,
+        "type": "invoke"
+      },
+      {
+        "client": "rb",
+        "id": "rb",
+        "result": 2,
+        "time": 8,
+        "type": "ok"
+      }
+    ],
+    "history_sha256": "2b04d0d17b7ad1c4e1e073d00b4dbb9f0c478ad2ac793af33a228c8938933105",
+    "model": "keyed-register",
+    "order": [
+      {
+        "completion": "ok",
+        "id": "wa",
+        "result": null
+      },
+      {
+        "completion": "ok",
+        "id": "wb",
+        "result": null
+      },
+      {
+        "completion": "ok",
+        "id": "ra",
+        "result": 1
+      },
+      {
+        "completion": "ok",
+        "id": "rb",
+        "result": 2
+      }
+    ]
+  }
+}

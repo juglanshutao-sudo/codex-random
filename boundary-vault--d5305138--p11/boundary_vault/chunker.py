@@ -57,10 +57,15 @@ def _exact(stream, count):
     return bytes(data)
 
 
-def iter_chunks(file, params, read_buffer=65536):
-    validate_params(params)
+def validate_read_buffer(read_buffer):
     if type(read_buffer) is not int or not 1 <= read_buffer <= 2**23:
         raise VaultError('read buffer must be 1..8388608 bytes')
+    return read_buffer
+
+
+def iter_chunks(file, params, read_buffer=65536):
+    validate_params(params)
+    validate_read_buffer(read_buffer)
     if not NATIVE.is_file():
         raise VaultError('native chunker is missing; run python -m boundary_vault build')
     command = [str(NATIVE)]

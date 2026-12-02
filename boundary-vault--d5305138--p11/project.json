@@ -1,0 +1,59 @@
+{
+  "project_id": "20261202-d5305138-P11",
+  "batch_id": "20261202-d5305138",
+  "slot": "P11",
+  "title": "内容边界快照 · Boundary Vault",
+  "category": "G",
+  "core_mechanism": "C++ FastCDC内容定义分块、SHA-256不可变内容寻址、fsync原子快照发布与逐块/整文件校验的新目录恢复",
+  "path": "boundary-vault--d5305138--p11",
+  "owner": "/root/p11",
+  "status": "implemented_pending_review",
+  "version": "1.0.0",
+  "run": "make demo",
+  "demo": "evidence/demo/boundaries.png",
+  "review": "docs/reviews/README.md",
+  "research": false,
+  "interface": "Linux CLI with JSON output",
+  "technologies": [
+    "C++20",
+    "Python standard library",
+    "SHA-256",
+    "zlib",
+    "POSIX directory descriptors and fsync"
+  ],
+  "demand_evidence": [
+    {
+      "url": "https://restic.readthedocs.io/en/stable/040_backup.html",
+      "observed": "官方工作流包含目录快照、重复备份去重、输入与实际存储字节统计",
+      "inference": "版本化工程目录需要可复核的内容复用与存储账目；未做用户访谈或市场规模推断"
+    },
+    {
+      "url": "https://restic.readthedocs.io/en/stable/050_restore.html",
+      "observed": "官方恢复流程按快照ID指定目标，并说明原位恢复中断可留下不完整状态",
+      "inference": "本项目采用新目录暂存、校验后原子发布的明确恢复边界"
+    }
+  ],
+  "references": [
+    "https://files.usenix.org/s3fs-public/cdn/atc16-paper-xia.pdf",
+    "https://github.com/restic/restic/blob/master/doc/design.rst",
+    "https://borgbackup.readthedocs.io/en/stable/internals/data-structures.html"
+  ],
+  "evidence": [
+    "evidence/v1-tests.txt",
+    "evidence/failure-probes.json",
+    "evidence/demo/results.json",
+    "evidence/package-check.json"
+  ],
+  "limitations": [
+    "未加密且未认证，不称为安全备份系统",
+    "仅Linux本地普通文件与目录，符号链接和特殊文件拒收",
+    "非跨文件瞬时快照；源应用需静止",
+    "进程中断验证不等同物理断电验证",
+    "独立审查、V2修正和实质V3待完成"
+  ],
+  "reference_urls": [
+    "https://files.usenix.org/s3fs-public/cdn/atc16-paper-xia.pdf",
+    "https://github.com/restic/restic/blob/master/doc/design.rst",
+    "https://borgbackup.readthedocs.io/en/stable/internals/data-structures.html"
+  ]
+}

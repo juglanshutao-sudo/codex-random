@@ -1,0 +1,55 @@
+{
+  "diagnostics": [
+    {
+      "deepest_prefix": [
+        "op0"
+      ],
+      "exhausted_states": 3,
+      "rejection_depth": 1,
+      "rejection_samples": [
+        {
+          "legal_result": {
+            "empty": true
+          },
+          "operation": "op1",
+          "recorded": {
+            "empty": false,
+            "value": "ticket"
+          },
+          "state": []
+        },
+        {
+          "legal_result": {
+            "empty": true
+          },
+          "operation": "op0",
+          "recorded": {
+            "empty": false,
+            "value": "ticket"
+          },
+          "state": []
+        }
+      ],
+      "samples_are_not_a_proof": true
+    }
+  ],
+  "history_sha256": "a142db7d1db2fa16db2359baa285a4b4fdae0cd4a73b1dcdbd6fb2dc5d5abc7c",
+  "partition": {
+    "groups": [
+      [
+        "op0",
+        "op1"
+      ]
+    ],
+    "strategy": "whole_object"
+  },
+  "reason": "search_exhausted",
+  "stats": {
+    "cache_hits": 0,
+    "elapsed_seconds": 0.000159,
+    "memo_peak_entries": 3,
+    "states": 3,
+    "transitions": 8
+  },
+  "status": "nonlinearizable"
+}

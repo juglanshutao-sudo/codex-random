@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 import stat
 import struct
+import time
 import uuid
 import zlib
 
@@ -70,7 +71,8 @@ class Repository:
             self.snapshots = self._keep(os.open('snapshots', DIR_FLAGS, dir_fd=self.root))
             self.write = write
             self.stats = {'new_objects': 0, 'new_object_bytes': 0, 'new_raw_bytes': 0,
-                          'reused_bytes': 0, 'new_tree_bytes': 0, 'new_snapshot_bytes': 0}
+                          'reused_bytes': 0, 'new_tree_bytes': 0, 'new_snapshot_bytes': 0,
+                          'compression_cpu_seconds': 0.0}
         except BaseException:
             self.close()
             raise
@@ -145,7 +147,9 @@ class Repository:
             try:
                 os.stat(identifier, dir_fd=fd, follow_symlinks=False)
             except FileNotFoundError:
+                compression_start = time.process_time()
                 compressed = zlib.compress(data, 6)
+                self.stats['compression_cpu_seconds'] += time.process_time() - compression_start
                 codec = int(len(compressed) < len(data))
                 raw = b'BV01' + bytes([codec]) + struct.pack('>Q', len(data)) + (compressed if codec else data)
                 inserted = atomic_write(fd, identifier, raw, 'chunk')

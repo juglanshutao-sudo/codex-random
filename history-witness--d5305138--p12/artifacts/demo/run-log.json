@@ -1,0 +1,671 @@
+[
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "record",
+      "--kind",
+      "cas",
+      "--implementation",
+      "locked",
+      "--output",
+      "artifacts/demo/cas-locked.jsonl"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "recorded": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/artifacts/demo/cas-locked.jsonl",
+      "operations": 2,
+      "clock": "monotonic_ns"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "check",
+      "artifacts/demo/cas-locked.jsonl",
+      "--output",
+      "artifacts/demo/cas-locked.analysis.json",
+      "--svg",
+      "artifacts/demo/cas-locked.svg",
+      "--witness",
+      "artifacts/demo/cas-locked.witness.json"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "history_sha256": "6c32a821d00a3baf1fbb40bb535f88a94cd046342cf63f5ee916e264e0a4400a",
+      "reason": "witness_found",
+      "stats": {
+        "cache_hits": 0,
+        "elapsed_seconds": 0.000201,
+        "memo_peak_entries": 0,
+        "states": 2,
+        "transitions": 4
+      },
+      "status": "linearizable"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "replay",
+      "artifacts/demo/cas-locked.witness.json",
+      "--output",
+      "artifacts/demo/cas-locked.replay.json"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "dropped": 0,
+      "final_state": 2,
+      "history_sha256": "6c32a821d00a3baf1fbb40bb535f88a94cd046342cf63f5ee916e264e0a4400a",
+      "independent_builtin_evaluator": true,
+      "steps": 2,
+      "valid": true
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "record",
+      "--kind",
+      "cas",
+      "--implementation",
+      "racy",
+      "--output",
+      "artifacts/demo/cas-racy.jsonl"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "recorded": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/artifacts/demo/cas-racy.jsonl",
+      "operations": 2,
+      "clock": "monotonic_ns"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "check",
+      "artifacts/demo/cas-racy.jsonl",
+      "--output",
+      "artifacts/demo/cas-racy.analysis.json",
+      "--svg",
+      "artifacts/demo/cas-racy.svg"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "history_sha256": "b795cb421e0307d852bc9015ee645a62995a6893529279392b709b9a950421f9",
+      "reason": "search_exhausted",
+      "stats": {
+        "cache_hits": 0,
+        "elapsed_seconds": 0.00019,
+        "memo_peak_entries": 3,
+        "states": 3,
+        "transitions": 8
+      },
+      "status": "nonlinearizable"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "minimize",
+      "artifacts/demo/cas-racy.jsonl",
+      "--output",
+      "artifacts/demo/cas-racy.minimal.jsonl",
+      "--report",
+      "artifacts/demo/cas-racy.reduction.json"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "checks": 3,
+      "elapsed_seconds": 0.184017,
+      "minimality": "one_minimal",
+      "operations": 2,
+      "original_operations": 2,
+      "original_sha256": "b795cb421e0307d852bc9015ee645a62995a6893529279392b709b9a950421f9",
+      "reason": "deletion_reduction",
+      "reduced_sha256": "b795cb421e0307d852bc9015ee645a62995a6893529279392b709b9a950421f9",
+      "retained_ids": [
+        "op0",
+        "op1"
+      ],
+      "status": "nonlinearizable"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "record",
+      "--kind",
+      "queue",
+      "--implementation",
+      "locked",
+      "--output",
+      "artifacts/demo/queue-locked.jsonl"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "recorded": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/artifacts/demo/queue-locked.jsonl",
+      "operations": 2,
+      "clock": "monotonic_ns"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "check",
+      "artifacts/demo/queue-locked.jsonl",
+      "--output",
+      "artifacts/demo/queue-locked.analysis.json",
+      "--svg",
+      "artifacts/demo/queue-locked.svg",
+      "--witness",
+      "artifacts/demo/queue-locked.witness.json"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "history_sha256": "5fc8d25d0428f386c5eb4756e0b972482cbc5e53cf90a275247277456a3ddd73",
+      "reason": "witness_found",
+      "stats": {
+        "cache_hits": 0,
+        "elapsed_seconds": 0.000378,
+        "memo_peak_entries": 0,
+        "states": 2,
+        "transitions": 4
+      },
+      "status": "linearizable"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "replay",
+      "artifacts/demo/queue-locked.witness.json",
+      "--output",
+      "artifacts/demo/queue-locked.replay.json"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "dropped": 0,
+      "final_state": [],
+      "history_sha256": "5fc8d25d0428f386c5eb4756e0b972482cbc5e53cf90a275247277456a3ddd73",
+      "independent_builtin_evaluator": true,
+      "steps": 2,
+      "valid": true
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "record",
+      "--kind",
+      "queue",
+      "--implementation",
+      "racy",
+      "--output",
+      "artifacts/demo/queue-racy.jsonl"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "recorded": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/artifacts/demo/queue-racy.jsonl",
+      "operations": 2,
+      "clock": "monotonic_ns"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "check",
+      "artifacts/demo/queue-racy.jsonl",
+      "--output",
+      "artifacts/demo/queue-racy.analysis.json",
+      "--svg",
+      "artifacts/demo/queue-racy.svg"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "history_sha256": "a142db7d1db2fa16db2359baa285a4b4fdae0cd4a73b1dcdbd6fb2dc5d5abc7c",
+      "reason": "search_exhausted",
+      "stats": {
+        "cache_hits": 0,
+        "elapsed_seconds": 0.000159,
+        "memo_peak_entries": 3,
+        "states": 3,
+        "transitions": 8
+      },
+      "status": "nonlinearizable"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "minimize",
+      "artifacts/demo/queue-racy.jsonl",
+      "--output",
+      "artifacts/demo/queue-racy.minimal.jsonl",
+      "--report",
+      "artifacts/demo/queue-racy.reduction.json"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "checks": 3,
+      "elapsed_seconds": 0.145515,
+      "minimality": "one_minimal",
+      "operations": 2,
+      "original_operations": 2,
+      "original_sha256": "a142db7d1db2fa16db2359baa285a4b4fdae0cd4a73b1dcdbd6fb2dc5d5abc7c",
+      "reason": "deletion_reduction",
+      "reduced_sha256": "a142db7d1db2fa16db2359baa285a4b4fdae0cd4a73b1dcdbd6fb2dc5d5abc7c",
+      "retained_ids": [
+        "op0",
+        "op1"
+      ],
+      "status": "nonlinearizable"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "record",
+      "--kind",
+      "set",
+      "--implementation",
+      "locked",
+      "--output",
+      "artifacts/demo/set-locked.jsonl"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "recorded": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/artifacts/demo/set-locked.jsonl",
+      "operations": 3,
+      "clock": "monotonic_ns"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "check",
+      "artifacts/demo/set-locked.jsonl",
+      "--output",
+      "artifacts/demo/set-locked.analysis.json",
+      "--svg",
+      "artifacts/demo/set-locked.svg",
+      "--witness",
+      "artifacts/demo/set-locked.witness.json"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "history_sha256": "f5b0d7ded7cbdc8fdf84aa1f6f9ccf1fd15ecd30091e837b83540aa45dfa2afc",
+      "reason": "witness_found",
+      "stats": {
+        "cache_hits": 0,
+        "elapsed_seconds": 0.000383,
+        "memo_peak_entries": 0,
+        "states": 3,
+        "transitions": 6
+      },
+      "status": "linearizable"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "replay",
+      "artifacts/demo/set-locked.witness.json",
+      "--output",
+      "artifacts/demo/set-locked.replay.json"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "dropped": 0,
+      "final_state": [
+        1,
+        2
+      ],
+      "history_sha256": "f5b0d7ded7cbdc8fdf84aa1f6f9ccf1fd15ecd30091e837b83540aa45dfa2afc",
+      "independent_builtin_evaluator": true,
+      "steps": 3,
+      "valid": true
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "record",
+      "--kind",
+      "set",
+      "--implementation",
+      "racy",
+      "--output",
+      "artifacts/demo/set-racy.jsonl"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "recorded": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/artifacts/demo/set-racy.jsonl",
+      "operations": 3,
+      "clock": "monotonic_ns"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "check",
+      "artifacts/demo/set-racy.jsonl",
+      "--output",
+      "artifacts/demo/set-racy.analysis.json",
+      "--svg",
+      "artifacts/demo/set-racy.svg"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "history_sha256": "fdae11f88462985a1f5294899e1a9a08d30825d7ba4244c7c23915426ab9cd09",
+      "reason": "search_exhausted",
+      "stats": {
+        "cache_hits": 1,
+        "elapsed_seconds": 0.000199,
+        "memo_peak_entries": 4,
+        "states": 4,
+        "transitions": 10
+      },
+      "status": "nonlinearizable"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "minimize",
+      "artifacts/demo/set-racy.jsonl",
+      "--output",
+      "artifacts/demo/set-racy.minimal.jsonl",
+      "--report",
+      "artifacts/demo/set-racy.reduction.json"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "checks": 4,
+      "elapsed_seconds": 0.206314,
+      "minimality": "one_minimal",
+      "operations": 1,
+      "original_operations": 3,
+      "original_sha256": "fdae11f88462985a1f5294899e1a9a08d30825d7ba4244c7c23915426ab9cd09",
+      "reason": "deletion_reduction",
+      "reduced_sha256": "3c28ee5da9319512e26fb6549686d89ef6a9d5c88d47ae40032a7f9b845bc20d",
+      "retained_ids": [
+        "op2"
+      ],
+      "status": "nonlinearizable"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "check",
+      "examples/pending-observed.jsonl",
+      "--output",
+      "artifacts/demo/pending-observed.analysis.json",
+      "--witness",
+      "artifacts/demo/pending-observed.witness.json",
+      "--svg",
+      "artifacts/demo/pending-observed.svg"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "history_sha256": "9e9e0d23801aac2c06c81f084d727a8a4dc09352c582cfcc61c478e2e6f2611a",
+      "reason": "witness_found",
+      "stats": {
+        "cache_hits": 0,
+        "elapsed_seconds": 0.00019,
+        "memo_peak_entries": 0,
+        "states": 2,
+        "transitions": 4
+      },
+      "status": "linearizable"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "replay",
+      "artifacts/demo/pending-observed.witness.json"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "dropped": 1,
+      "final_state": 7,
+      "history_sha256": "9e9e0d23801aac2c06c81f084d727a8a4dc09352c582cfcc61c478e2e6f2611a",
+      "independent_builtin_evaluator": true,
+      "steps": 2,
+      "valid": true
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "check",
+      "examples/atomic-torn-read.jsonl",
+      "--output",
+      "artifacts/demo/atomic-torn-read.analysis.json",
+      "--witness",
+      "artifacts/demo/atomic-torn-read.witness.json",
+      "--svg",
+      "artifacts/demo/atomic-torn-read.svg"
+    ],
+    "exit_code": 1,
+    "summary": {
+      "history_sha256": "1954c5094f6e06285ee5c3f9ef93d6d842c0eea1d4877cec8f64dae965342bf2",
+      "reason": "search_exhausted",
+      "stats": {
+        "cache_hits": 0,
+        "elapsed_seconds": 0.000136,
+        "memo_peak_entries": 2,
+        "states": 2,
+        "transitions": 6
+      },
+      "status": "nonlinearizable"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "check",
+      "examples/overlap-register.jsonl",
+      "--output",
+      "artifacts/demo/overlap-register.analysis.json",
+      "--witness",
+      "artifacts/demo/overlap-register.witness.json",
+      "--svg",
+      "artifacts/demo/overlap-register.svg"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "history_sha256": "a4e62ee456a4382dce53485f3cda61a3b75d7e5cdf935f109f193475953996bc",
+      "reason": "witness_found",
+      "stats": {
+        "cache_hits": 0,
+        "elapsed_seconds": 0.000299,
+        "memo_peak_entries": 2,
+        "states": 6,
+        "transitions": 16
+      },
+      "status": "linearizable"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "replay",
+      "artifacts/demo/overlap-register.witness.json"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "dropped": 0,
+      "final_state": 7,
+      "history_sha256": "a4e62ee456a4382dce53485f3cda61a3b75d7e5cdf935f109f193475953996bc",
+      "independent_builtin_evaluator": true,
+      "steps": 4,
+      "valid": true
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "check",
+      "examples/independent-keys.jsonl",
+      "--output",
+      "artifacts/demo/independent-keys.analysis.json",
+      "--witness",
+      "artifacts/demo/independent-keys.witness.json",
+      "--svg",
+      "artifacts/demo/independent-keys.svg"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "history_sha256": "2b04d0d17b7ad1c4e1e073d00b4dbb9f0c478ad2ac793af33a228c8938933105",
+      "reason": "witness_found",
+      "stats": {
+        "cache_hits": 0,
+        "elapsed_seconds": 0.000312,
+        "memo_peak_entries": 0,
+        "states": 4,
+        "transitions": 8
+      },
+      "status": "linearizable"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "replay",
+      "artifacts/demo/independent-keys.witness.json"
+    ],
+    "exit_code": 0,
+    "summary": {
+      "dropped": 0,
+      "final_state": {
+        "a": 1,
+        "b": 2
+      },
+      "history_sha256": "2b04d0d17b7ad1c4e1e073d00b4dbb9f0c478ad2ac793af33a228c8938933105",
+      "independent_builtin_evaluator": true,
+      "steps": 4,
+      "valid": true
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "check",
+      "examples/double-cas.jsonl",
+      "--max-states",
+      "0"
+    ],
+    "exit_code": 2,
+    "summary": {
+      "history_sha256": "918bb8f29fda090d1a7806a0195beaa548fc4b85a7ab830d68644e02c9a0305c",
+      "reason": "state_budget",
+      "stats": {
+        "cache_hits": 0,
+        "elapsed_seconds": 6.5e-05,
+        "memo_peak_entries": 0,
+        "states": 0,
+        "transitions": 0
+      },
+      "status": "unknown"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "check",
+      "examples/double-cas.jsonl",
+      "--max-steps",
+      "0"
+    ],
+    "exit_code": 2,
+    "summary": {
+      "history_sha256": "918bb8f29fda090d1a7806a0195beaa548fc4b85a7ab830d68644e02c9a0305c",
+      "reason": "transition_budget",
+      "stats": {
+        "cache_hits": 0,
+        "elapsed_seconds": 6.9e-05,
+        "memo_peak_entries": 0,
+        "states": 1,
+        "transitions": 0
+      },
+      "status": "unknown"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "history_witness",
+      "check",
+      "examples/double-cas.jsonl",
+      "--max-seconds",
+      "0"
+    ],
+    "exit_code": 2,
+    "summary": {
+      "history_sha256": "918bb8f29fda090d1a7806a0195beaa548fc4b85a7ab830d68644e02c9a0305c",
+      "reason": "wall_time_budget",
+      "stats": {
+        "elapsed_seconds": 0.005635,
+        "worker_terminated": true
+      },
+      "status": "unknown"
+    }
+  }
+]

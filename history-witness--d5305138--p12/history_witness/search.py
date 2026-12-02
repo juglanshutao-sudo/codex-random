@@ -87,10 +87,12 @@ def _search(ops, model, initial, budget, memo):
                                 if other.end is not None and other.end < op.call))
     dead = set()
     deepest = []
+    rejection_depth, rejections = -1, []
     # Explicit frames avoid recursion limits on sequential histories.
     stack = [{"mask": 0, "state": initial, "via": None}]
 
     def children(frame):
+        nonlocal rejection_depth, rejections
         mask, state = frame["mask"], frame["state"]
         for i, op in enumerate(ops):
             budget.tick()
@@ -108,6 +110,12 @@ def _search(ops, model, initial, budget, memo):
                     break
                 budget.step()  # also bounds nondeterministic enumeration
                 if op.status == "ok" and not same(op.result, transition.result):
+                    depth = mask.bit_count()
+                    if depth > rejection_depth:
+                        rejection_depth, rejections = depth, []
+                    if depth == rejection_depth and len(rejections) < 12:
+                        rejections.append({"operation": op.id, "recorded": op.result,
+                                           "legal_result": transition.result, "state": state})
                     continue
                 # Validate exact serializability of plugin state/result now.
                 canonical(transition.state)
@@ -140,7 +148,9 @@ def _search(ops, model, initial, budget, memo):
                 dead.add(frame["key"])
                 budget.memo_peak = max(budget.memo_peak, len(dead))
             stack.pop()
-    return None, {"deepest_prefix": deepest, "exhausted_states": len(dead) if memo else None}
+    return None, {"deepest_prefix": deepest, "rejection_depth": rejection_depth,
+                  "rejection_samples": rejections, "samples_are_not_a_proof": True,
+                  "exhausted_states": len(dead) if memo else None}
 
 
 def _merge(paths, ops, budget):
