@@ -1,0 +1,22 @@
+{
+  "parent": "dot-v4-full-20261203",
+  "inbound": "V4 原批次群发 r1",
+  "task_id": "228c491e5f-r1-p10-draft",
+  "revision": 1,
+  "batch_id": "20261201-228c491e5f",
+  "mode": "deepen_existing",
+  "target": "/root/p10 original project author",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "write_scope": "blocking-folio--228c491e5f--p10/ excluding reviews and shared index",
+  "acceptance": "Use two browser tabs on the same draft, commit independent cue edits A/B; an out-of-date tab must not silently replace the newer confirmed durable draft. Preserve local work and provide an explicit export and recovery/reload path, support legacy saved formats and normal same-tab edits; check simultaneous attempts and actor selection. Evidence from independent audit, A/B UI downloads and recovered file.",
+  "project_id": "20261201-228c491e5f-P10",
+  "problem": "Both tabs showed 已存本机. Reopening after both tabs closed kept B and lost the already-confirmed edit A.",
+  "source": "01-pilot-order.json and /root/r1_folio actual Chromium 156 audit",
+  "history": "Original P10 author completed preceding V4 and released write ownership. Dot allocates the sole implementation writer; this original parent holds the integration responsibility.",
+  "states": {
+    "dispatch": "intent before original child follow-up",
+    "development": "fix required",
+    "review": "independent reproduced loss",
+    "save": "baseline on main"
+  }
+}
