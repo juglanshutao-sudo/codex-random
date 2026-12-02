@@ -12,7 +12,7 @@
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-打开 http://127.0.0.1:8000/ 。界面为英文。方向键、WASD、屏幕箭头或点击相邻格划船，空格或中央圆环在出发点和系泊环候潮，Z 撤回。Get bearing 计算当前位置的下一步。Charts 可随时换图，Voyage log 逐桨列出主动行进、潮推和投递。每图存储当前航程和历史最佳航程，刷新后从上次活动海图继续；私密窗口及文件网址的持久性依浏览器而异。
+打开 http://127.0.0.1:8000/ 。界面为英文。方向键、WASD、屏幕箭头或点击相邻格划船，空格或中央圆环在出发点和系泊环候潮，Z 撤回。Get bearing 计算当前位置的下一步，并在海图标出划入与漂移落点。Charts 可随时换图，Voyage log 可拖动滑块逐桨查看当时潮相、划入位置和漂移落点，展开 Full transcript 可通读全程。每图存储当前航程和历史最佳航程，刷新后从上次活动海图继续；私密窗口及文件网址的持久性依浏览器而异。
 
 首图从 A3 向东划五次，第一次进入 B3 并被推至 C3，第三次在 E3 投递，第五次抵达 G3。遇到陆地或地图边缘，主动划桨失败时保留回合，潮推受阻时仍然耗费回合。落在另一枚箭头上不会连续漂移。提前驶入码头可以继续航行。所有地图允许重开与无限撤销。
 
@@ -24,7 +24,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | --- | ---: | --- |
 | Gull Post | 5 | 用一次潮推认识投递和返港 |
 | Crosswind Cut | 9 | 连续向西划桨，借反向潮穿过狭缝 |
-| Latchwater | 7 | 必须先在出发点候潮，否则失去航路 |
+| Latchwater | 7 | 最短航路先在出发点候潮，全程禁止候潮则无解 |
 | Saltmarket | 15 | 一条最短路线先拜访第二个收件人 |
 | Pilot’s Rest | 16 | 先折返至西北系泊环，等潮再出发 |
 | Last Light | 19 | 三封信，最短路线借用六次潮推 |
@@ -35,6 +35,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ```sh
 node tools/probe.cjs
+node tools/find-charts.cjs # 固定种子 40983，重建五张初选图
 node tools/verify.cjs > /tmp/stillwater-routes.json
 diff evidence/routes.json /tmp/stillwater-routes.json
 python tools/browser.py --output /tmp/stillwater-ui
@@ -44,6 +45,8 @@ python tools/browser.py --output /tmp/stillwater-ui
 
 - [V0 三张最小海图与两种消融的终端输出](evidence/v0-probe.ndjson)。第一张 3 桨对静水 4 桨；其余两张都能不靠候潮通关，因此 V1 增加「删除 Hold 即不可达」筛选。
 - [V1 六图逐桨复演和穷举对照](evidence/routes.json)、[真实浏览器输入记录](evidence/browser.json)、[手机截图](evidence/mobile.png)、[第五关抵港截图](evidence/delivered.png)。
+- [V3 逐桨图形复盘](evidence/replay.png)。在 V1 逐桨文字记录上增加可交互的时间滑块、上一桨/下一桨与潮推落点预览。V3 浏览器脚本逐关拖回第 1 桨，比对出发潮相、位置和复盘后的实际桨数。地图触控落点、可见提示和六图复盘均已运行。
+- [关卡筛选的原始命中与海图](evidence/candidates.ndjson)。种子 40983，第 21849 号候选补齐最后一类；可由 find-charts.cjs 复算。
 - [四方向设计取舍](evidence/design.md)。实际使用 codex-designer 原生分支工作方法、Python Playwright、Chromium、Node 和 Superpowers 的完成验证检查。负责人为本批 P09。独立审查及版本归档由批次记录绑定。
 
 ## 参照、差距和来源

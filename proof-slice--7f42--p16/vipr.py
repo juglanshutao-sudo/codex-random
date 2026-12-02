@@ -34,11 +34,14 @@ class Tokens:
             self.fail(f'expected {" or ".join(options)}, read {word!r}')
         return word
 
-    def integer(self, minimum=0):
-        word = self.take()
+    def integer(self, minimum=0, token=None):
+        word = self.take() if token is None else token
         if not re.fullmatch(r'-?[0-9]+', word):
             self.fail(f'expected integer, read {word!r}')
-        i = int(word)
+        try:
+            i = int(word)
+        except ValueError:
+            self.fail('integer token exceeds the Python conversion limit',status='unsupported')
         if i < minimum:
             self.fail(f'expected integer >= {minimum}, read {i}')
         return i
@@ -73,7 +76,7 @@ class Tokens:
             return objective
         if not re.fullmatch(r'[0-9]+', k):
             self.fail(f'expected sparse vector length, read {k!r}')
-        return {i:v for i,v in self.pairs(size, int(k)).items() if v}
+        return {i:v for i,v in self.pairs(size, self.integer(token=k)).items() if v}
 
 
 @dataclass
@@ -86,7 +89,7 @@ class Step:
 
 
 class Certificate:
-    def __init__(self, stream):
+    def __init__(self, stream, release=False):
         t = Tokens(stream)
         t.expect('VER')
         self.version = t.take()
@@ -123,9 +126,22 @@ class Certificate:
                 t.fail('RTP interval is empty')
         self.solutions(t)
         t.expect('DER')
-        count = t.integer()
-        for i in range(self.base, self.base + count):
+        self.count = t.integer()
+        self.retired = {}
+        expire = {}
+        self.peak_live = 0
+        end = self.base + self.count
+        for i in range(self.base, end):
             self.derivation(t,i)
+            self.peak_live = max(self.peak_live,len(self.steps))
+            if release and i + 1 < end:
+                last = self.steps[i].last
+                if last >= 0:
+                    expire.setdefault(max(i,last),[]).append(i)
+                for j in expire.pop(i,()):
+                    self.retired[j] = (self.rows[j].name,self.steps[j].last)
+                    self.rows[j] = None
+                    del self.steps[j]
         extra = next(t.tokens,None)
         if extra:
             raise Problem(f'unexpected trailing token {extra[1]!r}',line=extra[0])
@@ -176,7 +192,7 @@ class Certificate:
                     t.fail(f'{rule} {arg} requires VIPR proof completion',status='incomplete')
                 if not re.fullmatch(r'[0-9]+',arg):
                     t.fail(f'invalid premise count {arg!r}')
-                pairs = t.pairs(i,int(arg))
+                pairs = t.pairs(i,t.integer(token=arg))
                 refs, weights = tuple(pairs), tuple(pairs.values())
             elif rule == 'uns':
                 refs = tuple(t.index(i) for _ in range(4))
@@ -185,13 +201,23 @@ class Certificate:
             t.expect('}')
             last = t.integer(-1)
             for j in refs:
+                if j in self.retired:
+                    raise ValueError(f'premise #{j} was retired at #{self.retired[j][1]}')
                 if j in self.steps and 0 <= self.steps[j].last < i:
                     raise ValueError(f'premise #{j} was retired at #{self.steps[j].last}')
             assumptions = self.replay(i,row,rule,refs,weights)
             self.steps[i] = Step(rule,refs,weights,last,assumptions)
         except ValueError as e:
-            details = [dict(index=j, name=self.rows[j].name, row=self.rows[j].describe(),
-                       **({'weight': str(weights[k])} if weights else {})) for k,j in enumerate(refs)]
+            details = []
+            for k,j in enumerate(refs):
+                if j in self.retired:
+                    name,expiry = self.retired[j]
+                    premise = dict(index=j,name=name,retired_at=expiry)
+                else:
+                    premise = dict(index=j,name=self.rows[j].name,row=self.rows[j].describe())
+                if weights:
+                    premise['weight'] = str(weights[k])
+                details.append(premise)
             raise Problem(str(e),line=line,index=i,name=row.name,rule=rule,
                           claimed=row.describe(),premises=details) from None
         except Problem as e:

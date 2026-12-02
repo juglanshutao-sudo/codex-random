@@ -1,7 +1,7 @@
 {
   "python": "3.12.14",
   "upstream_tested": "99eec197a49b2bd9ad33c1f4c7afabe93caa6511",
-  "checker_sha256": "c542079bb50504dd0739d1454c3a75e873ef76d015e8a3c87e5165fe35e32f3a",
+  "checker_sha256": "502ef72e5b1aa305e1443aa739e390e83974585d6fe833e956fbaa7fe733db01",
   "cases": [
     {
       "file": "two-shifts.vipr",
@@ -17,7 +17,8 @@
         "upper": "1",
         "model_rows": 3,
         "solutions": 1,
-        "derivations": 8
+        "derivations": 8,
+        "peak_live_derivations": 8
       },
       "reference_exit": 0,
       "reference_verified": true,
@@ -91,7 +92,7 @@
         "Best objval over all solutions: 1",
         "Successfully verified optimal value range [1, 1].",
         "",
-        "Completed in 0.00033799999999999998 seconds (CPU)",
+        "Completed in 0.00037300000000000001 seconds (CPU)",
         "Warning: non-ascending indices for unused. This may be intentional, but could also indicate an error."
       ]
     },
@@ -109,7 +110,8 @@
         "upper": null,
         "model_rows": 3,
         "solutions": 0,
-        "derivations": 5
+        "derivations": 5,
+        "peak_live_derivations": 5
       },
       "reference_exit": 0,
       "reference_verified": true,
@@ -165,7 +167,7 @@
         "Terminated after 4 derivations.",
         "Successfully verified optimal value range [1, inf).",
         "",
-        "Completed in 0.000466 seconds (CPU)",
+        "Completed in 0.00039300000000000001 seconds (CPU)",
         "Warning: non-ascending indices for left. This may be intentional, but could also indicate an error."
       ]
     },
@@ -183,7 +185,8 @@
         "upper": null,
         "model_rows": 2,
         "solutions": 0,
-        "derivations": 4
+        "derivations": 4,
+        "peak_live_derivations": 4
       },
       "reference_exit": 0,
       "reference_verified": true,
@@ -239,7 +242,7 @@
         "compactified vector with entries and size 0",
         "Successfully verified infeasibility.",
         "",
-        "Completed in 0.00030400000000000002 seconds (CPU)",
+        "Completed in 0.00068000000000000005 seconds (CPU)",
         "Warning: non-ascending indices for noise. This may be intentional, but could also indicate an error."
       ]
     },
@@ -257,7 +260,8 @@
         "upper": null,
         "model_rows": 2,
         "solutions": 0,
-        "derivations": 3
+        "derivations": 3,
+        "peak_live_derivations": 3
       },
       "reference_exit": 0,
       "reference_verified": true,
@@ -307,7 +311,7 @@
         "compactified vector with entries and size 0",
         "Successfully verified infeasibility.",
         "",
-        "Completed in 0.0010660000000000001 seconds (CPU)",
+        "Completed in 0.000321 seconds (CPU)",
         "Warning: non-ascending indices for wholelow. This may be intentional, but could also indicate an error."
       ]
     },
@@ -325,7 +329,8 @@
         "upper": null,
         "model_rows": 2,
         "solutions": 0,
-        "derivations": 4
+        "derivations": 4,
+        "peak_live_derivations": 4
       },
       "reference_exit": 0,
       "reference_verified": true,
@@ -381,7 +386,7 @@
         "compactified vector with entries and size 0",
         "Successfully verified infeasibility.",
         "",
-        "Completed in 0.000408 seconds (CPU)",
+        "Completed in 0.000319 seconds (CPU)",
         "Warning: non-ascending indices for noise. This may be intentional, but could also indicate an error."
       ]
     },
@@ -399,7 +404,8 @@
         "upper": "0",
         "model_rows": 2,
         "solutions": 0,
-        "derivations": 1
+        "derivations": 1,
+        "peak_live_derivations": 1
       },
       "reference_exit": 0,
       "reference_verified": true,
@@ -437,7 +443,7 @@
         "Terminated after 0 derivations.",
         "Successfully verified optimal value range (-inf, 0].",
         "",
-        "Completed in 0.000252 seconds (CPU)",
+        "Completed in 0.00033599999999999998 seconds (CPU)",
         "Warning: non-ascending indices for wholehigh. This may be intentional, but could also indicate an error."
       ]
     },
@@ -455,7 +461,8 @@
         "upper": "1",
         "model_rows": 2,
         "solutions": 2,
-        "derivations": 4
+        "derivations": 4,
+        "peak_live_derivations": 2
       },
       "reference_exit": 0,
       "reference_verified": true,
@@ -524,7 +531,7 @@
         "Best objval over all solutions: 1",
         "Successfully verified optimal value range [1, 1].",
         "",
-        "Completed in 0.000348 seconds (CPU)",
+        "Completed in 0.00034200000000000002 seconds (CPU)",
         "Warning: non-ascending indices for C3. This may be intentional, but could also indicate an error."
       ]
     },
@@ -542,7 +549,8 @@
         "upper": null,
         "model_rows": 2,
         "solutions": 0,
-        "derivations": 4
+        "derivations": 4,
+        "peak_live_derivations": 2
       },
       "reference_exit": 0,
       "reference_verified": true,
@@ -602,7 +610,7 @@
         "Terminated after 3 derivations.",
         "Successfully verified optimal value range [1, inf).",
         "",
-        "Completed in 0.00032899999999999997 seconds (CPU)",
+        "Completed in 0.00064599999999999998 seconds (CPU)",
         "Warning: non-ascending indices for C3. This may be intentional, but could also indicate an error."
       ]
     },
@@ -620,7 +628,8 @@
         "upper": null,
         "model_rows": 2,
         "solutions": 1,
-        "derivations": 5
+        "derivations": 5,
+        "peak_live_derivations": 5
       },
       "reference_exit": 0,
       "reference_verified": true,
@@ -680,7 +689,7 @@
         "Best objval over all solutions: 1",
         "Successfully verified optimal value range [1, inf).",
         "",
-        "Completed in 0.000319 seconds (CPU)",
+        "Completed in 0.00030299999999999999 seconds (CPU)",
         "Warning: non-ascending indices for s1. This may be intentional, but could also indicate an error."
       ]
     },
@@ -698,7 +707,8 @@
         "upper": null,
         "model_rows": 2,
         "solutions": 0,
-        "derivations": 5
+        "derivations": 5,
+        "peak_live_derivations": 5
       },
       "reference_exit": 0,
       "reference_verified": true,
@@ -752,7 +762,7 @@
         "Terminated after 4 derivations.",
         "Successfully verified optimal value range [1, inf).",
         "",
-        "Completed in 0.00031399999999999999 seconds (CPU)",
+        "Completed in 0.00064499999999999996 seconds (CPU)",
         "Warning: non-ascending indices for s1. This may be intentional, but could also indicate an error."
       ]
     },
@@ -770,7 +780,8 @@
         "upper": null,
         "model_rows": 3,
         "solutions": 0,
-        "derivations": 5
+        "derivations": 5,
+        "peak_live_derivations": 5
       },
       "reference_exit": 0,
       "reference_verified": true,
@@ -828,7 +839,7 @@
         "compactified vector with entries and size 0",
         "Successfully verified infeasibility.",
         "",
-        "Completed in 0.00028400000000000002 seconds (CPU)"
+        "Completed in 0.00035500000000000001 seconds (CPU)"
       ]
     },
     {
@@ -845,7 +856,8 @@
         "upper": null,
         "model_rows": 3,
         "solutions": 0,
-        "derivations": 5
+        "derivations": 5,
+        "peak_live_derivations": 5
       },
       "reference_exit": 0,
       "reference_verified": true,
@@ -903,7 +915,7 @@
         "compactified vector with entries and size 0",
         "Successfully verified infeasibility.",
         "",
-        "Completed in 0.00030200000000000002 seconds (CPU)"
+        "Completed in 0.00051900000000000004 seconds (CPU)"
       ]
     },
     {
@@ -920,7 +932,8 @@
         "upper": null,
         "model_rows": 3,
         "solutions": 0,
-        "derivations": 11
+        "derivations": 11,
+        "peak_live_derivations": 8
       },
       "reference_exit": 0,
       "reference_verified": true,
@@ -1014,7 +1027,7 @@
         "compactified vector with entries and size 0",
         "Successfully verified infeasibility.",
         "",
-        "Completed in 0.00045600000000000003 seconds (CPU)",
+        "Completed in 0.001109 seconds (CPU)",
         "Warning: non-ascending indices for A1. This may be intentional, but could also indicate an error."
       ]
     },
@@ -1032,7 +1045,8 @@
         "upper": null,
         "model_rows": 3,
         "solutions": 0,
-        "derivations": 11
+        "derivations": 11,
+        "peak_live_derivations": 8
       },
       "reference_exit": 0,
       "reference_verified": true,
@@ -1126,7 +1140,7 @@
         "compactified vector with entries and size 0",
         "Successfully verified infeasibility.",
         "",
-        "Completed in 0.00056499999999999996 seconds (CPU)",
+        "Completed in 0.00062699999999999995 seconds (CPU)",
         "Warning: non-ascending indices for A1. This may be intentional, but could also indicate an error."
       ]
     },
@@ -1144,7 +1158,8 @@
         "upper": null,
         "model_rows": 3,
         "solutions": 0,
-        "derivations": 11
+        "derivations": 11,
+        "peak_live_derivations": 8
       },
       "reference_exit": 0,
       "reference_verified": true,
@@ -1238,7 +1253,7 @@
         "compactified vector with entries and size 0",
         "Successfully verified infeasibility.",
         "",
-        "Completed in 0.00043300000000000001 seconds (CPU)",
+        "Completed in 0.00037599999999999998 seconds (CPU)",
         "Warning: non-ascending indices for A1. This may be intentional, but could also indicate an error."
       ]
     },
@@ -1256,7 +1271,8 @@
         "upper": null,
         "model_rows": 3,
         "solutions": 0,
-        "derivations": 11
+        "derivations": 11,
+        "peak_live_derivations": 8
       },
       "reference_exit": 0,
       "reference_verified": true,
@@ -1350,7 +1366,7 @@
         "compactified vector with entries and size 0",
         "Successfully verified infeasibility.",
         "",
-        "Completed in 0.00040499999999999998 seconds (CPU)",
+        "Completed in 0.00038999999999999999 seconds (CPU)",
         "Warning: non-ascending indices for A1. This may be intentional, but could also indicate an error."
       ]
     },

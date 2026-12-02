@@ -19,12 +19,32 @@ def target_index(cert, selector):
     if selector == '@last':
         i = len(cert.rows)-1
     elif selector.startswith('#') and selector[1:].isdigit():
-        i = int(selector[1:])
+        try:
+            i = int(selector[1:])
+        except ValueError:
+            i = -1
     else:
         i = cert.labels.get(selector,-1)
     if i not in cert.steps:
         raise Problem('target must identify a derived row by name, #index, or @last',status='target')
     return i
+
+
+def dependency_plan(cert, target):
+    needed, pending = set(), [target]
+    while pending:
+        j = pending.pop()
+        if j in needed or j < cert.base:
+            continue
+        needed.add(j)
+        pending.extend(cert.steps[j].refs)
+    order = sorted(needed)
+    remap = {old:cert.base+k for k,old in enumerate(order)}
+    last = {}
+    for j in order:
+        for ref in cert.steps[j].refs:
+            last[ref] = remap[j]
+    return order, remap, last
 
 
 def render(cert, target, side=None):
@@ -45,19 +65,7 @@ def render(cert, target, side=None):
         objective = row.lhs
         direction = 'min' if lower else 'max'
         rtp = f'range {row.rhs} inf' if lower else f'range -inf {row.rhs}'
-    needed, pending = set(), [target]
-    while pending:
-        j = pending.pop()
-        if j in needed or j < cert.base:
-            continue
-        needed.add(j)
-        pending.extend(cert.steps[j].refs)
-    order = sorted(needed)
-    remap = {old:cert.base+k for k,old in enumerate(order)}
-    last = {}
-    for j in order:
-        for ref in cert.steps[j].refs:
-            last[ref] = remap[j]
+    order, remap, last = dependency_plan(cert, target)
     def format_row(r):
         vector = 'OBJ' if r.lhs == objective else sparse(r.lhs)
         return f'{r.name} {r.sense} {r.rhs} {vector}'
@@ -75,7 +83,7 @@ def render(cert, target, side=None):
         reason = ' '.join([step.rule]+args)
         lines.append(f'{format_row(cert.rows[j])} {{ {reason} }} {last.get(j,-1)}')
     data = '\n'.join(lines)+'\n'
-    Certificate(io.StringIO(data))
+    Certificate(io.StringIO(data),release=True)
     return data,dict(target=row.name,original_index=target,new_index=remap[target],rtp=rtp,
                      model_rows=cert.base,original_derivations=len(cert.steps),slice_derivations=len(order),
                      objective=sparse(objective),direction=direction,old_to_new=remap)
@@ -109,7 +117,7 @@ def run(argv=None):
     args=parser.parse_args(argv)
     try:
         with args.input.open(encoding='utf8') as inp:
-            cert=Certificate(inp)
+            cert=Certificate(inp,release=args.cmd=='audit')
         if args.cmd=='slice':
             ix=target_index(cert,args.target)
             data,result=render(cert,ix,args.side)
@@ -123,7 +131,7 @@ def run(argv=None):
             result=dict(status='verified',version=cert.version,rtp=cert.rtp,
                         objective=cert.direction,lower=str(cert.lo) if cert.lo is not None else None,
                         upper=str(cert.hi) if cert.hi is not None else None,
-                        model_rows=cert.base,solutions=cert.solution_count,derivations=len(cert.steps))
+                        model_rows=cert.base,solutions=cert.solution_count,derivations=cert.count,peak_live_derivations=cert.peak_live)
     except Problem as e:
         print(json.dumps(e.report,ensure_ascii=False,indent=2),file=sys.stderr)
         return {'invalid':2,'incomplete':3,'unsupported':4,'target':5,'io':6}[e.report['status']]
