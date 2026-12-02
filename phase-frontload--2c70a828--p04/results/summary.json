@@ -1,0 +1,47 @@
+{
+  "groups": [
+    [
+      0.55
+    ],
+    [
+      -0.72
+    ],
+    [
+      0.83,
+      0.17
+    ],
+    [
+      0.7,
+      0.35
+    ]
+  ],
+  "selected_mask": 15,
+  "grid": 256,
+  "prefix": 1,
+  "floor": 0.0,
+  "members": 16,
+  "prefix_observations": 112,
+  "worst_equal_magnitude_error": 6.972623499200175e-16,
+  "worst_prefix_excess": 1.9099417946699665e-16,
+  "worst_energy_closure": 1.9099417946699665e-16,
+  "analytic_prefix": 0.8922639993881382,
+  "selected_prefix": 0.015492440331279951,
+  "reconstruction": {
+    "coefficient_error": 3.644004392682841e-17,
+    "heldout_peak_relative_error": 2.7890493996800696e-16,
+    "tail_energy_fraction": 5.045986896157324e-25,
+    "periodic_fit_error": 4.18359880270203e-16,
+    "clipped_bins": 0,
+    "sampled_min_over_peak": 0.35966213257463653
+  },
+  "sweep_rows": 176,
+  "audio": {
+    "sample_rate": 24000,
+    "lag_samples": 576,
+    "packet_samples": 216,
+    "peak_pcm": 29490,
+    "frames": 65088,
+    "duration_seconds": 2.712,
+    "energy_ratio_selected_to_minimum": 1.0
+  }
+}
