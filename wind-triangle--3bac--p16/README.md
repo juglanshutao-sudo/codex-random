@@ -11,6 +11,7 @@ python wind.py recover examples/tidal-leg.csv --unit kn -o leg-trace.csv
 python wind.py project leg-trace.csv --frame ground -o vane-replay.csv
 python wind.py project leg-trace.csv --frame water
 python wind.py recover examples/lasker.csv --unit m/s -o ship-trace.csv
+python evidence/compare.py
 python -m unittest discover -s tests -v
 ```
 
@@ -37,6 +38,8 @@ A zero speed permits an empty corresponding angle. With nonzero apparent speed t
 Compass unit vectors are (east, north) = (sin β, cos β). The program rotates the sensor vector by heading and vane-zero offset, applies its wind-from or wind-to convention, then adds the vessel's velocity in each available frame. The two output vectors point in the direction of travel of the air. `*_from_deg` points back to the wind source and `*_speed_kn` is in knots. Exact calm has a zero speed and empty direction. Cancellation within 16 floating-point ulps of the larger operand is treated as numerical zero. At very low nonzero wind the reported direction can be highly sensitive to sensor error.
 
 `project` reopens saved **true speed and direction**, subtracts the vessel motion and rotates into the recorded vane axes. Edit a copy of the true polar columns to project another wind scenario. Its outputs and the in-trace `replay_*` columns use original speed units and a canonical signed angle in [−180°,180°). A ground or water solution can therefore preserve a 350° reading as −10°. Empty projected speed means the requested frame was unavailable. Zero projected speed has an empty angle. `closure_kn` is the magnitude of the vector difference between the replay and the input apparent wind. It tests the arithmetic. The same biased heading can close perfectly.
+
+If the log also contains an instrument's ground wind, supply `reported_from_deg` (clockwise from true north) and `reported_speed` (same unit as AWS). The trace computes signed recovered-minus-reported speed in knots, shortest signed bearing difference in degrees, and the magnitude of the vector discrepancy in knots. Available scalar differences are retained when the other reported channel is missing. A zero reported speed determines a zero vector even with a blank direction. Bearing error is empty for calm. See the [measured comparison](evidence/comparison.txt).
 
 Malformed CSV, missing measurements needed for nonzero velocities, invalid units and nonfinite values produce a diagnostic and exit status 2. A failed run preserves an existing named result. Without `-o`, validated CSV goes to stdout. Water/STW measures vessel velocity relative to water. A scalar paddlewheel measurement may only capture the fore-aft component. The data preparer must decide whether to use it as a model, provide a measured water velocity, or omit water output. The CLI consumes aligned two-dimensional observations. It performs no resampling, mast-motion, heel, flow-distortion or north-reference calibration.
 

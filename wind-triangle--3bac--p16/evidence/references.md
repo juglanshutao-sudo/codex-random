@@ -11,6 +11,8 @@ Consulted 2026-12-02. Documentation and data were inspected directly. The compar
 
 **Demand and inference.** The references document a sailor's daily-log processing problem, two different marine wind frames, and observed heading/course substitution errors. Our inference is that an offline per-sample reprocessing tool with an auditable result helps a crew investigate disagreement between a masthead log and an instrument export. No user interviews or adoption estimates were collected.
 
+The SAMOS archive paper describes an operational QC check that recomputes ground wind and compares it with the reported channels. We inspected the description of the E flag in Table 3. This motivated a separate archived-wind vector error in addition to internal closure. Full SAMOS QC uses parameter flags and other checks outside this CLI. [Smith et al., SAMOS data archive](https://doi.org/10.1002/gdj3.59)
+
 ## Measured example
 
 [FSU SAMOS, NOAA Ship Reuben Lasker, dataset fsuNoaaShipWTEG](https://coastwatch.pfeg.noaa.gov/erddap/tabledap/fsuNoaaShipWTEG.html) supplies a 10-minute interval beginning 2022-08-01 12:00 UTC. [Download the exact ERDDAP subset](https://coastwatch.pfeg.noaa.gov/erddap/tabledap/fsuNoaaShipWTEG.csv?time,platformHeading,platformCourse,platformSpeed,platformWindDirection,platformWindSpeed,windDirection,windSpeed,flag&time%3E=2022-08-01T12%3A00%3A00Z&time%3C=2022-08-01T12%3A09%3A00Z). Selected rows are consecutive. We changed headers and added the source label. The values and QC strings in the extract are as returned. The ship is a research vessel. This measured ground-frame example complements the synthetic sailboat cross-current and through-water cases.

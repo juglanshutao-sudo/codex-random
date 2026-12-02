@@ -99,6 +99,39 @@ class TriangleTests(unittest.TestCase):
                         self.assertAlmostEqual(float(row["projected_awa_deg"]), a)
                         self.assertAlmostEqual(float(row["projected_aws"]), float(row["aws"]))
 
+    def test_reported_vector_and_wrap(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "comparison.csv"
+            path.write_text("sample,source,heading_deg,cog_deg,sog,awa_deg,aws,reported_from_deg,reported_speed\n"
+                            "wrap,s,0,,0,359,5,1,5\n"
+                            "orthogonal,s,0,,0,0,4,90,3\n"
+                            "calm,s,0,,0,,0,90,0\n"
+                            "unknown speed,s,0,,0,5,3,4,\n"
+                            "unknown angle,s,0,,0,5,3,,2\n")
+            wrap, perp, calm, angle, speed = success("recover", path, "--unit", "kn")
+            self.assertAlmostEqual(float(wrap["reported_direction_delta_deg"]), -2)
+            self.assertAlmostEqual(float(perp["reported_vector_error_kn"]), 5)
+            self.assertAlmostEqual(float(perp["reported_speed_delta_kn"]), 1)
+            self.assertEqual(calm["reported_direction_delta_deg"], "")
+            self.assertEqual(float(calm["reported_vector_error_kn"]), 0)
+            self.assertEqual(angle["reported_speed_delta_kn"], "")
+            self.assertAlmostEqual(float(angle["reported_direction_delta_deg"]), 1)
+            self.assertEqual(speed["reported_direction_delta_deg"], "")
+            self.assertEqual(speed["reported_vector_error_kn"], "")
+
+    def test_measured_log_comparison(self):
+        trace = success("recover", "examples/lasker.csv", "--unit", "m/s")
+        self.assertEqual(len(trace), 10)
+        for r in trace:
+            heading = math.radians(float(r["reported_from_deg"]))
+            speed = float(r["reported_speed"])*3600/1852
+            east_error = float(r["ground_east_kn"]) + speed*math.sin(heading)
+            north_error = float(r["ground_north_kn"]) + speed*math.cos(heading)
+            self.assertAlmostEqual(float(r["reported_vector_error_kn"]),
+                                   math.hypot(east_error,north_error))
+            self.assertEqual(r["water_speed_kn"], "")
+            self.assertEqual(r["source"], "FSU SAMOS WTEG")
+
     def test_bad_input_preserves_destination(self):
         header = "sample,source,heading_deg,cog_deg,sog,awa_deg,aws"
         bad = ("x,s,0,0,1,0,NaN", "x,s,0,0,-1,0,2", "x,s,,90,1,0,2",

@@ -19,6 +19,7 @@ WATER = ["ctw_deg", "stw"]
 TRUE = [f"{frame}_{field}" for frame in ("ground", "water")
         for field in ("east_kn", "north_kn", "from_deg", "speed_kn")]
 DIAGNOSTIC = ["water_basis", "replay_awa_deg", "replay_aws", "closure_kn"]
+COMPARISON = ["reported_speed_delta_kn", "reported_direction_delta_deg", "reported_vector_error_kn"]
 PROJECTION = ["projection_frame", "projected_awa_deg", "projected_aws"]
 
 
@@ -133,6 +134,22 @@ def conventions(row):
     return factor, sign, sense, zero
 
 
+def compare_reported(row, ground, factor):
+    """Compare independent archived ground-wind channels where observed."""
+    direction = read_angle(row, "reported_from_deg", 0, 360)
+    speed = number(row.get("reported_speed", ""), "reported_speed", optional=True, speed=True)
+    delta = {}
+    if speed is not None:
+        speed *= factor
+        delta["reported_speed_delta_kn"] = abs(ground) - speed
+    if direction is not None and ground and speed != 0:
+        delta["reported_direction_delta_deg"] = signed(bearing(-ground) - direction)
+    if speed == 0 or (speed is not None and direction is not None):
+        reference = -motion(speed, direction, "reported_from_deg")
+        delta["reported_vector_error_kn"] = abs(ground - reference)
+    return delta
+
+
 def recover(row, args):
     cfg = dict(zip(CONFIG, (args.unit, args.positive, args.sense, args.vane_zero_deg)))
     factor, sign, sense, zero = conventions(cfg)
@@ -147,6 +164,7 @@ def recover(row, args):
     replay_angle, replay_speed = sensor(ground, boat, heading, sign, sense, zero)
     replay = apparent(replay_speed, replay_angle, heading, sign, sense, zero)
     return {**cfg, **true_fields("ground", ground), **true_fields("water", water),
+            **compare_reported(row, ground, factor),
             "water_basis": basis, "replay_awa_deg": replay_angle,
             "replay_aws": replay_speed / factor, "closure_kn": abs(replay - wind)}
 
@@ -174,7 +192,7 @@ def write_csv(src, out, args):
         raise ValueError("expected a CSV header with unique, nonempty names")
     if args.command == "recover":
         required = COMMON + SENSOR
-        extra = CONFIG + TRUE + DIAGNOSTIC
+        extra = CONFIG + TRUE + DIAGNOSTIC + COMPARISON
         calculate = recover
     else:
         frame = args.frame
