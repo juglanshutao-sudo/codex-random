@@ -46,7 +46,9 @@ def solve(points):
             left = pools.pop()
             current = Pool(left.start,current.end,left.total+current.total,left.weight+current.weight)
         pools.append(current)
-    fitted = [b.mean for b in pools for _ in range(b.start,b.end)]
+    fitted = []
+    for block in pools:
+        fitted.extend([block.mean] * (block.end-block.start))
     return fitted,pools
 
 
@@ -61,7 +63,8 @@ def numbers(value):
     return str(value)
 
 
-def evaluate(points):
+def evaluate(points, *, keep_details=None):
+    """Retain the survivor matrix only for the requested deletion indices."""
     full, pools = solve(points)
     group_at = [b for b in pools for _ in range(b.start,b.end)]
     result = []
@@ -85,7 +88,7 @@ def evaluate(points):
         rival = max(abs(l-f) for _,f,_,l in changes)
         error = max(abs(g-l) for _,_,g,l in changes)
         changed = [i for i,f,g,_ in changes if f != g]
-        result.append(dict(i=deleted, pool=pool, changes=changes, score=score,
+        result.append(dict(i=deleted, pool=pool, changes=(changes if keep_details is None or deleted in keep_details else ()), score=score,
                            local_score=rival, error=error, changed=len(changed),
                            outside=sum(i<pool.start or i>=pool.end for i in changed),
                            radius=max((abs(i-deleted) for i in changed),default=0)))
@@ -97,10 +100,15 @@ def winners(results, key):
     return [r["i"] for r in results if top-r[key] <= TOL]
 
 
-def ranking(points, detail=None):
-    if detail is not None and detail not in [p.x for p in points]:
-        raise ValueError("requested station not in observed coordinates")
-    rows = evaluate(points)
+def ranking(points, detail=None, *, summary_only=False):
+    if detail is not None and summary_only:
+        raise ValueError("choose station details or rank summary")
+    requested = set() if summary_only else None
+    if detail is not None:
+        requested = {i for i,p in enumerate(points) if p.x==detail}
+        if not requested:
+            raise ValueError("requested station not in observed coordinates")
+    rows = evaluate(points,keep_details=requested)
     top = set(winners(rows,"score"))
     ranks = []
     for r in sorted(rows,key=lambda r:(-r["score"],points[r["i"]].x)):
@@ -114,7 +122,7 @@ def ranking(points, detail=None):
                     local_maximum_error=numbers(r["error"]),
                     changed_survivors=r["changed"],outside_original_pool=r["outside"],
                     furthest_steps=r["radius"])
-        if detail is None or detail == points[i].x:
+        if r["changes"]:
             item["survivors"]=[dict(x=points[j].x,before=numbers(f),after=numbers(g),
                                     local=numbers(l),signed_change=numbers(g-f))
                                for j,f,g,l in r["changes"]]

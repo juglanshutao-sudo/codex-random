@@ -34,3 +34,25 @@ for file in cases.csv rankings.csv summary.json; do
 done
 if python3 ledger.py panel "$tmp/panel"; then exit 1; fi
 if python3 ledger.py influence leverage.csv --station 9; then exit 1; fi
+python3 ledger.py influence leverage.csv --summary > "$tmp/summary.json"
+python3 - "$tmp/summary.json" <<'PY'
+from pathlib import Path
+import json,sys
+short=json.loads(Path(sys.argv[1]).read_text())
+demo=json.loads(Path("evidence/leverage.json").read_text())
+for row in demo["ranking"]:
+    row.pop("survivors",None)
+assert short==demo
+print("Summary-only CLI and selected station comparison agree.")
+PY
+python3 ledger.py influence panel-witness.csv --station 3 > "$tmp/panel-witness.json"
+cmp "$tmp/panel-witness.json" evidence/panel-witness.json
+python3 - "$tmp/panel-witness.json" <<'PY'
+from pathlib import Path
+import json,sys
+r=next(r for r in json.loads(Path(sys.argv[1]).read_text())["ranking"] if r["deleted"]==3)
+assert r["removed_observations"]==4 and r["local_maximum_error"]==2
+assert [s["after"] for s in r["survivors"]]==[-2,-2,2,2]
+assert [s["local"] for s in r["survivors"]]==[-2,-2,0,0]
+print("Independently identified in-panel worst-case witness reproduced.")
+PY

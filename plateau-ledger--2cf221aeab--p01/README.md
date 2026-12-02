@@ -7,6 +7,7 @@
 在本目录下使用 Python 3.10+，只需标准库。已在 Linux、Python 3.12.14 实跑。
 
 ```sh
+python3 -B ledger.py influence leverage.csv --summary
 python3 -B ledger.py influence leverage.csv --station 2
 python3 -B ledger.py influence leverage.csv > all-stations.json
 python3 -B ledger.py panel new-results
@@ -21,7 +22,9 @@ UTF-8 CSV 表头为 x,y。x 标识站点及其顺序，y 为一次读数。会�
 
 - maximum_displacement 是幸存站全部位移绝对值的最大值。按精确分数从大到小排序，等分时用站点坐标升序。maximum_within_tolerance 标记距最高分 1e-12 内的站，tied_maximum 表示满足这个容差的站至少有两个。
 - outside_original_pool 统计超出被删站原拟合常值区块的已改变站点，furthest_steps 给出按原顺序跨越的最远档数。每行 survivors 同时列出原拟合、完整重拟合、受限局部估计与有符号位移。
-- local_maximum_error 是局部修补与完整重拟合在幸存站上的最大绝对差。拟合、比较和位移计算都使用对已读入浮点数的精确有理数运算。交互 JSON 通常显示舍入的浮点值，超出表示范围或会下溢到零的非零量显示为分数字符串。面板 CSV 留存精确分数。全展开输出大小随唯一站数 K 为 O(K²)，当前算法遍历全部删除和幸存站，适合中小型标定组。
+- local_maximum_error 是局部修补与完整重拟合在幸存站上的最大绝对差。拟合、比较和位移计算都使用对已读入浮点数的精确有理数运算。交互 JSON 通常显示舍入的浮点值，超出表示范围或会下溢到零的非零量显示为分数字符串。面板 CSV 留存精确分数。使用 --summary 只输出排名；使用 --station X 输出排名及指定站详情。两种模式保留 O(K) 个站与结果记录。默认完整矩阵保留 O(K²) 个记录。三种模式均逐站做全局重拟合，运行时间仍按 O(K²) 次有理数操作增长，整数位数影响单步成本。
+
+在固定 160 站、25,440 个幸存站比较的非等权样例上，单站详情模式的新旧排序和全部详情 JSON 的 SHA-256 相同。使用 tracemalloc 测得 Python 分配峰值由 5,624,939 B 降至 266,075 B，单次开启跟踪的时间为 1.73 s / 1.57 s。此计时供参考；只对该输入和环境测量。重现当前结果可运行 `python3 -B benchmark_influence.py`。[旧读数](evidence/influence-v1-benchmark.json) · [新读数](evidence/influence-v3-benchmark.json)
 
 ## 预登记实验
 
@@ -33,6 +36,10 @@ UTF-8 CSV 表头为 x,y。x 标识站点及其顺序，y 为一次读数。会�
 | 1,3,2,4,1 | 1215 | 104 | 104 | 376 | 16 / 243 |
 
 **H2 被反驳。** 2430 次删站中有 167 次局部误差超过门槛，最大误差为 2；在 486 组数据中，有 23 组会因采用局部修补而改变最高影响站集合。最大传播距离为四档。这些是指定有限枚举集合的精确计数，不能解释为实际设备上的发生概率。[原始删除对照](evidence/influence/cases.csv) · [逐数据集最高影响站](evidence/influence/rankings.csv) · [汇总](evidence/influence/summary.json)
+
+### 在主面板内直接复核最大误差
+
+文献评审独立定位了一个达到主面板最大误差的原始数据集。五站响应为 [−2,−2,3,−2,0]，重复数为 [1,3,2,4,1]。运行 `python3 -B ledger.py influence panel-witness.csv --station 3`，会删除该站的四条读数。其余四站经完整重拟合为 [−2,−2,2,2]，局部修补为 [−2,−2,0,0]；末站跨越原区块受到影响。[输入](panel-witness.csv) · [复核结果](evidence/panel-witness.json)
 
 ## 方法与沿革
 

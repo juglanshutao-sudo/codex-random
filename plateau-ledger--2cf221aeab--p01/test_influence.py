@@ -28,6 +28,16 @@ class InfluenceTests(unittest.TestCase):
             result=ranking(stations(enumerate(values)))
             self.assertTrue(all(r["tied_maximum"] and not r["changed_survivors"] for r in result["ranking"]))
 
+    def test_summary_and_selected_match_full_matrix(self):
+        data = stations(enumerate([2,10,-2,5,5]))
+        full = ranking(data)
+        selected = ranking(data,2)
+        summary = ranking(data,summary_only=True)
+        for expanded,one,short in zip(full["ranking"],selected["ranking"],summary["ranking"]):
+            self.assertEqual({k:v for k,v in expanded.items() if k!="survivors"},short)
+            self.assertEqual(one, expanded if one["deleted"]==2 else short)
+        self.assertFalse(any(r["changes"] for r in evaluate(data,keep_details=set())))
+
     def test_cancellation_extremes(self):
         pts=stations([(0,1e16),(0,1),(0,-1e16),(1,-1.)])
         self.assertEqual(pts[0].total,1)

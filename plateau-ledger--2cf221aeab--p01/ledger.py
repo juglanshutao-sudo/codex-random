@@ -30,7 +30,9 @@ def main():
     sub = p.add_subparsers(dest="command",required=True)
     infl = sub.add_parser("influence",help="rank stations and compare exact vs local deletion refits")
     infl.add_argument("csv")
-    infl.add_argument("--station",type=float,help="include full survivor details only for this coordinate")
+    selection = infl.add_mutually_exclusive_group()
+    selection.add_argument("--summary",action="store_true",help="rank every station without the survivor matrix")
+    selection.add_argument("--station",type=float,help="include full survivor details only for this coordinate")
     panel = sub.add_parser("panel",help="rebuild the registered station-influence study")
     panel.add_argument("directory")
     fit = sub.add_parser("fit",help="write calibration and optional query predictions as JSON")
@@ -42,7 +44,7 @@ def main():
     args = p.parse_args()
     try:
         if args.command == "influence":
-            result = ranking(stations(read_observations(args.csv)),args.station)
+            result = ranking(stations(read_observations(args.csv)),args.station,summary_only=args.summary)
             print(json.dumps(result,allow_nan=False,indent=2))
             return
         if args.command == "panel":
