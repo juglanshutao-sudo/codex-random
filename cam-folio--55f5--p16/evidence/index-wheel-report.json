@@ -1,0 +1,69 @@
+{
+  "name": "Index wheel / 18 mm transfer",
+  "geometry": "external disk, centred translating follower, clockwise driver from +x",
+  "input_parameters": {
+    "base_radius_mm": 32.0,
+    "roller_radius_mm": 5.0,
+    "rpm": 48.0,
+    "pressure_limit_deg": 27.0
+  },
+  "sampling": {
+    "max_step_deg": 0.5,
+    "minimum_intervals_per_segment": 8,
+    "rows": 724,
+    "scope": "sampled local extrema, both sides of each junction"
+  },
+  "max_absolute_pressure_deg": 26.478605963959588,
+  "signed_pressure_at_peak": {
+    "value": 26.478605963959588,
+    "segment": 1,
+    "angle_deg": 46.5,
+    "side": "interior"
+  },
+  "minimum_offset_factor": {
+    "value": 0.8306929636269815,
+    "segment": 1,
+    "angle_deg": 71.0,
+    "side": "interior"
+  },
+  "rows_above_pressure_limit": 0,
+  "rows_at_local_offset_risk": 0,
+  "transitions": [
+    {
+      "angle_deg": 0.0,
+      "from_segment": 4,
+      "to_segment": 1,
+      "delta_d2s_mm_per_rad2": 0.0,
+      "delta_d3s_mm_per_rad3": 0.0,
+      "acceleration_jump": false,
+      "jerk_jump": false
+    },
+    {
+      "angle_deg": 100.0,
+      "from_segment": 1,
+      "to_segment": 2,
+      "delta_d2s_mm_per_rad2": 0.0,
+      "delta_d3s_mm_per_rad3": 0.0,
+      "acceleration_jump": false,
+      "jerk_jump": false
+    },
+    {
+      "angle_deg": 155.0,
+      "from_segment": 2,
+      "to_segment": 3,
+      "delta_d2s_mm_per_rad2": -0.0,
+      "delta_d3s_mm_per_rad3": -54.32488724203361,
+      "acceleration_jump": false,
+      "jerk_jump": true
+    },
+    {
+      "angle_deg": 290.0,
+      "from_segment": 3,
+      "to_segment": 4,
+      "delta_d2s_mm_per_rad2": 0.0,
+      "delta_d3s_mm_per_rad3": 54.32488724203361,
+      "acceleration_jump": false,
+      "jerk_jump": true
+    }
+  ]
+}

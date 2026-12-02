@@ -1,0 +1,10 @@
+{
+  "name": "Short rise / undercut investigation",
+  "base_radius_mm": 9, "roller_radius_mm": 8, "rpm": 60, "pressure_limit_deg": 32,
+  "segments": [
+    {"law": "harmonic", "span_deg": 25, "end_mm": 20},
+    {"law": "dwell", "span_deg": 60, "end_mm": 20},
+    {"law": "345", "span_deg": 115, "end_mm": 0},
+    {"law": "dwell", "span_deg": 160, "end_mm": 0}
+  ]
+}
