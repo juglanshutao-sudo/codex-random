@@ -1,5 +1,6 @@
 """Exercise the public CLI, compare lengths to a second API, and measure ink on PDF raster."""
 from pathlib import Path
+import csv
 import hashlib
 import json
 import os
@@ -88,7 +89,7 @@ def main():
         command("render", cfg, "--out", out)
         reopened = d / "reopened"
         command("render", out / "session.json", "--out", reopened)
-        for name in ("proof.pdf", "metrics.json"):
+        for name in ("proof.pdf", "metrics.json", "changes.tsv"):
             assert (SAVED / name).read_bytes() == (out / name).read_bytes() == (reopened / name).read_bytes(), name
         report = read(out / "metrics.json")
         assert report["sha256"] == hashlib.sha256(FONT.read_bytes()).hexdigest()
@@ -133,6 +134,23 @@ def main():
             words = " ".join(p.get_text() for p in pdf).split()
             assert all(f"{k}={v}" in words for k, v in many.items())
         print("PASS  overlay keys, fixed liga=0 and complete 750-feature paginated list")
+        cfg.write_text(json.dumps(dict(base, words=["BC AV", "A\u0301V", "office"])))
+        command("render", cfg, "--out", d / "mixed")
+        mixed = read(d / "mixed/metrics.json")["samples"]
+        local = mixed[0]["local_changes"]
+        assert [row["advance"][0] for row in local] == [38, 0, 0, -102, 0]
+        assert [row["origin"][0] for row in local] == [0, 38, 38, 38, -64]
+        assert mixed[1]["local_changes"][0]["source"] == "A\u0301"
+        assert mixed[2]["local_changes"][1]["source"] == "ff"
+        with (d / "mixed/changes.tsv").open() as f:
+            rows = list(csv.DictReader(f, delimiter="\t"))
+        assert rows[-1]["source"] == "e" and int(rows[0]["advance_x"]) == 38
+        with fitz.open(d / "mixed/proof.pdf") as pdf:
+            assert "absolute movement 140 u" in pdf[0].get_text() and "net -64 u" in pdf[0].get_text()
+        from local_changes import compare
+        assert compare("A", {"glyphs": [{"gid": 1, "cluster": 0}]},
+                       {"glyphs": [{"gid": 2, "cluster": 0}]}) is None
+        print("PASS  mixed spacing +38/-102, carry-forward origin, cluster spans, TSV and proof totals")
         print("PASS  9 validation cases, output collision and explicit liga=0 in both passes")
 
 

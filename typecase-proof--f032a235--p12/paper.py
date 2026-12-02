@@ -98,6 +98,20 @@ def panel(c, item, serial, top, face, point_size, upem):
         line(c, 120, baseline, RIGHT, LIGHT, 0.38)
         for state in states:
             outlines(c, face, item[state], x, baseline, scale, i == 2 and state == "off")
+    overlay = baselines[-1]
+    for state, color, shift in (("off", RED, -3), ("on", INK, 3)):
+        end_x = x + item[state]["advance"][0] * scale
+        c.setStrokeColor(color)
+        c.setLineWidth(1.0)
+        c.line(end_x, overlay - 25, end_x, overlay - 25 + shift)
+    changes = item["local_changes"]
+    summary = "Glyph sequence changed; see both runs in metrics.json"
+    if changes is not None:
+        nums = [r["advance"][0] for r in changes]
+        summary = (f"Local x advances   {sum(v > 0 for v in nums)} widening / "
+                   f"{sum(v < 0 for v in nums)} tightening   |   "
+                   f"absolute movement {sum(map(abs, nums))} u   |   net {sum(nums):+d} u")
+    label(c, 126, overlay - 43, summary, "Helvetica", 8, INK)
     return dict(page_origin="bottom-left", x_pt=x, baselines_pt=baselines,
                 scale_pt_per_unit=scale)
 
