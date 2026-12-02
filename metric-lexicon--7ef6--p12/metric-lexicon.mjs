@@ -119,12 +119,13 @@ function parseEntries(text) {
     entry.frequency = addCount(entry.frequency, count, `${label} combined frequency`);
     entry.aliases.set(spelling, (entry.aliases.get(spelling) ?? 0) + count);
   }
-  return Array.from(entries.values(), ({ term, frequency, aliases }) => ({
+  const normalizedEntries = Array.from(entries.values(), ({ term, frequency, aliases }) => ({
     term,
     frequency,
     aliases: Array.from(aliases, ([spelling, count]) => ({ spelling, frequency: count }))
       .sort((a, b) => compareScalars(a.spelling, b.spelling)),
   }));
+  return indexEntries(normalizedEntries);
 }
 
 function validateSnapshot(snapshot) {
@@ -135,7 +136,7 @@ function validateSnapshot(snapshot) {
     throw new Error(`index Unicode policy differs from this runtime (ICU ${policy.icu}, Unicode ${policy.unicode}, locale ${policy.locale}); rebuild from the original TSV`);
   }
   const terms = new Set();
-  return snapshot.entries.map((entry, i) => {
+  const entries = snapshot.entries.map((entry, i) => {
     const label = `index entry ${i + 1}`;
     const term = entry?.term;
     validateText(term, `${label} term`);
@@ -162,6 +163,11 @@ function validateSnapshot(snapshot) {
     if (frequency !== entry.frequency) throw new Error(`${label} frequency differs from the alias sum`);
     return { term, frequency, aliases };
   });
+  return indexEntries(entries);
+}
+
+function indexEntries(entries) {
+  return new Map(entries.map(entry => [entry.term, entry]));
 }
 
 function buildTree(entries) {
@@ -189,8 +195,8 @@ function copyEntry({ term, frequency, aliases }) {
 }
 
 function compareHits(a, b) {
-  return a.distance - b.distance || b.node.entry.frequency - a.node.entry.frequency
-    || compareScalars(a.node.entry.term, b.node.entry.term);
+  return a.distance - b.distance || b.entry.frequency - a.entry.frequency
+    || compareScalars(a.entry.term, b.entry.term);
 }
 
 function rankedMatches(hits, units, limit) {
@@ -200,20 +206,44 @@ function rankedMatches(hits, units, limit) {
     const head = hits[first];
     let end = first + 1;
     while (end < hits.length && hits[end].distance === head.distance
-        && hits[end].node.entry.frequency === head.node.entry.frequency) end++;
+        && hits[end].entry.frequency === head.entry.frequency) end++;
     for (let i = first; i < end; i++) {
-      const { node, distance: editDistance } = hits[i];
+      const { entry, units: termUnits, distance: editDistance } = hits[i];
       matches.push({
-        ...copyEntry(node.entry),
+        ...copyEntry(entry),
         distance: editDistance,
         rank: first + 1,
         tieSize: end - first,
-        edits: editDistance === 0 ? [] : witness(units, node.units),
+        edits: editDistance === 0 ? [] : witness(units, termUnits),
       });
     }
     first = end;
   }
   return matches;
+}
+
+function searchTree(root, units, radius, trace) {
+  const hits = [];
+  const details = [];
+  let visitedPivots = 0;
+  let prunedBranches = 0;
+  const pending = root ? [root] : [];
+  while (pending.length > 0) {
+    const node = pending.pop();
+    visitedPivots++;
+    // A cutoff sentinel is unsafe here. The real distance determines the band.
+    const exact = distance(units, node.units);
+    if (exact <= radius) hits.push({ entry: node.entry, units: node.units, distance: exact });
+    const branches = [];
+    for (const [edge, child] of node.children) {
+      const visit = Math.abs(edge - exact) <= radius;
+      if (visit) pending.push(child);
+      else prunedBranches++;
+      if (trace) branches.push({ edge, child: child.entry.term, visit });
+    }
+    if (trace) details.push({ pivot: node.entry.term, distance: exact, branches });
+  }
+  return { hits, details, visitedPivots, prunedBranches };
 }
 
 export class Lexicon {
@@ -222,7 +252,6 @@ export class Lexicon {
 
   constructor(text) {
     this.#entries = parseEntries(text);
-    this.#root = buildTree(this.#entries);
   }
 
   static fromTsv(text) {
@@ -232,16 +261,15 @@ export class Lexicon {
   static fromSnapshot(snapshot) {
     const model = new Lexicon('');
     model.#entries = validateSnapshot(snapshot);
-    model.#root = buildTree(model.#entries);
     return model;
   }
 
   get size() {
-    return this.#entries.length;
+    return this.#entries.size;
   }
 
   snapshot() {
-    return { format: snapshotFormat, policy, entries: this.#entries.map(copyEntry) };
+    return { format: snapshotFormat, policy, entries: Array.from(this.#entries.values(), copyEntry) };
   }
 
   query(word, { radius, limit, trace = false } = {}) {
@@ -251,35 +279,30 @@ export class Lexicon {
     if (typeof trace !== 'boolean') throw new Error('trace must be boolean');
     const normalized = word.normalize('NFC');
     const units = graphemes(normalized);
-    const hits = [];
-    const details = [];
-    let visitedPivots = 0;
-    let prunedBranches = 0;
-    const pending = this.#root ? [this.#root] : [];
-    while (pending.length > 0) {
-      const node = pending.pop();
-      visitedPivots++;
-      // A cutoff sentinel is unsafe here. The real distance determines the band.
-      const exact = distance(units, node.units);
-      if (exact <= radius) hits.push({ node, distance: exact });
-      const branches = [];
-      for (const [edge, child] of node.children) {
-        const visit = Math.abs(edge - exact) <= radius;
-        if (visit) pending.push(child);
-        else prunedBranches++;
-        if (trace) branches.push({ edge, child: child.entry.term, visit });
-      }
-      if (trace) details.push({ pivot: node.entry.term, distance: exact, branches });
+    // Clusters concatenate to the NFC spelling, so distance zero is equivalent
+    // to equality of the normalized keys. An explicit trace still audits the tree.
+    const directLookup = radius === 0 && !trace;
+    let search;
+    if (directLookup) {
+      const entry = this.#entries.get(normalized);
+      search = { hits: entry ? [{ entry, units, distance: 0 }] : [], visitedPivots: 0, prunedBranches: 0 };
+    } else {
+      if (this.#root === undefined) this.#root = buildTree(this.#entries.values());
+      search = searchTree(this.#root, units, radius, trace);
     }
+    const { hits, details, visitedPivots, prunedBranches } = search;
     const matches = rankedMatches(hits, units, limit ?? Infinity);
     const result = {
       query: { word, normalized, graphemes: units.length, radius, limit: limit ?? null },
       runtime: process.version,
       policy,
       stats: {
+        strategy: directLookup ? 'exact-lookup' : 'bk-tree',
         uniqueTerms: this.size,
+        directLookups: Number(directLookup),
         visitedPivots,
-        prunedPivots: this.size - visitedPivots,
+        prunedPivots: directLookup ? 0 : this.size - visitedPivots,
+        bypassedPivots: directLookup ? this.size : 0,
         prunedBranches,
         totalMatches: hits.length,
         displayedMatches: matches.length,

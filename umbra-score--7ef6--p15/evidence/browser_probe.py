@@ -5,6 +5,10 @@ Run with Python Playwright, Pillow, and Chromium installed.
 import argparse
 from io import BytesIO
 import json
+import math
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 from PIL import Image, ImageChops
@@ -32,6 +36,33 @@ def max_error(a, b):
     return max(abs(x - y) for x, y in zip(a, b))
 
 
+def depth_ramp(page):
+    page.emulate_media(reduced_motion="no-preference")
+    page.set_viewport_size({"width": 320, "height": 180})
+    page.goto("https://umbra.invalid/depth-stress.svg", wait_until="load")
+    page.evaluate("document.documentElement.pauseAnimations()")
+    reference = 64 / 5.5
+    midpoint = matrices(page, 0.12)["shadow-square"][0]
+    probes = [n / 250 for n in range(251)]
+    peaks = []
+    for t in probes:
+        a, b, c, d, e, f = matrices(page, t)["shadow-square"]
+        phase = t / .24 if t <= .24 else (1 - t) / .76
+        scale = 64 / (1 + 9 * phase)
+        error = max(math.hypot(e + a*x + c*y - (160 + scale*x),
+                               f + b*x + d*y - (90 + scale*y))
+                    for x, y in ((-1,-1), (1,-1), (1,1), (-1,1)))
+        peaks.append((error, t))
+    peak, at = max(peaks)
+    assert abs(midpoint - reference) < 0.02, (midpoint, reference)
+    assert peak < 0.51, (peak, at)
+    return {"analytic_midpoint_scale": reference,
+            "v1_base_grid_midpoint_scale": 35.2,
+            "chromium_midpoint_scale": midpoint,
+            "midpoint_relative_error_percent": 100 * abs(midpoint-reference) / reference,
+            "probes": len(probes), "peak_corner_error_px": peak, "peak_error_at_s": at}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--chromium", default="/usr/bin/chromium")
@@ -39,12 +70,16 @@ def main():
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
 
-    with sync_playwright() as playwright:
+    with tempfile.TemporaryDirectory(prefix="umbra-chromium-") as tmp, sync_playwright() as playwright:
+        stress = subprocess.run([sys.executable, "umbra.py", "render", "examples/depth-stress.json",
+                                 "--out", tmp], cwd=ROOT, check=True, text=True, capture_output=True)
+
         browser = playwright.chromium.launch(executable_path=args.chromium, args=["--no-sandbox"])
         context = browser.new_context(offline=True, viewport={"width": 1200, "height": 650})
         page = context.new_page()
         urls = {f"https://umbra.invalid/{name}": ROOT / "demo" / name
                 for name in ("loop.svg", "contact.svg")}
+        urls["https://umbra.invalid/depth-stress.svg"] = Path(tmp) / "loop.svg"
         remote = []
         delivered = []
 
@@ -88,7 +123,15 @@ def main():
         red, green, blue = differences.split()
         brightest = ImageChops.lighter(red, ImageChops.lighter(green, blue))
         different_pixels = first.width * first.height - brightest.histogram()[0]
-        assert different_pixels < 1000, (different_pixels, differences.getbbox(), differences.getextrema())
+        resting = page.evaluate("""() => {
+            const world = document.documentElement.getScreenCTM().inverse();
+            return [...document.querySelectorAll('.resting polygon')].map(poly => {
+                const m = world.multiply(poly.getScreenCTM());
+                return [m.a, m.b, m.c, m.d, m.e, m.f];
+            });
+        }""")
+        resting_error = max(max_error(a, b) for a, b in zip(initial.values(), resting))
+        assert len(resting) == len(initial) and resting_error < 0.0001, resting_error
         matrices(page, 8)
         reduced_later = Image.open(BytesIO(page.screenshot())).convert("RGB")
         assert ImageChops.difference(reduced, reduced_later).getbbox() is None
@@ -109,8 +152,10 @@ def main():
                           for t, panel in zip(ALL_FRAMES, panels)
                           for matrix, comparison in zip(positions[t].values(), panel))
         assert still_error < 0.01, still_error
+        stress_result = depth_ramp(page)
+        stress_result["compiler_diagnostics"] = stress.stdout.splitlines()[-2:]
         assert not remote, remote
-        assert delivered == ["loop.svg", "contact.svg"], delivered
+        assert delivered == ["loop.svg", "contact.svg", "loop.svg"], delivered
         print(json.dumps({"browser": browser.version, "offline": True, "transport": "standalone SVG documents intercepted locally",
                           "served_local_documents": delivered,
                           "remote_requests": remote,
@@ -122,7 +167,9 @@ def main():
                           "contact_vs_animation_max_matrix_delta": round(still_error, 8),
                           "changed_pixel_bbox_t0_to_t2_62": pixel_bbox,
                           "reduced_motion_first_frame_different_pixels": different_pixels,
-                          "reduced_motion_stationary": True}, indent=2))
+                          "reduced_motion_stationary": True,
+                          "reduced_motion_first_pose_matrix_delta": resting_error,
+                          "depth_stress": stress_result}, indent=2))
         context.close()
         browser.close()
 

@@ -8,7 +8,10 @@ import numpy as np
 
 
 ALGORITHM = "weighted-rgb8-lloyd-v1"
+LAB_ALGORITHM = "weighted-lab76-source-medoid-v1"
 SCHEMA = 1
+LAB_SCHEMA = 2
+LAB_SCALE = 256
 RESTARTS = 4
 MAX_ITERATIONS = 64
 MAX_PIXELS = 4_000_000
@@ -30,31 +33,31 @@ def image_digest(rgb):
 
 def nearest(colors, centers):
     """Return row indices and squared distances, resolving ties in palette order."""
-    centers = np.asarray(centers, dtype=np.int32)
-    center_norms = (centers * centers).sum(axis=1, dtype=np.int32)
+    dtype = colors.dtype
+    centers = np.asarray(centers, dtype=dtype)
+    center_norms = (centers * centers).sum(axis=1, dtype=dtype)
     indices = np.empty(len(colors), dtype=np.uint8)
-    errors = np.empty(len(colors), dtype=np.int32)
+    errors = np.empty(len(colors), dtype=dtype)
     block = max(1, 524_288 // len(centers))
     for start in range(0, len(colors), block):
         stop = min(start + block, len(colors))
-        subset = colors[start:stop].astype(np.int32, copy=False)
+        subset = colors[start:stop]
         scores = subset @ centers.T
         scores *= -2
         scores += center_norms
-        scores += (subset * subset).sum(axis=1, dtype=np.int32)[:, None]
+        scores += (subset * subset).sum(axis=1, dtype=dtype)[:, None]
         winners = scores.argmin(axis=1)
         indices[start:stop] = winners
         errors[start:stop] = scores[np.arange(len(winners)), winners]
     return indices, errors
 
 
-def initialize(colors, counts, locked, target_size, rng):
-    centers = [tuple(color) for color in locked]
-    if centers:
-        _, gaps = nearest(colors, centers)
-    else:
-        gaps = np.ones(len(colors), dtype=np.int32)
-    while len(centers) < target_size:
+def initialize(features, counts, fixed, target_size, rng):
+    """Seed by weighted residual, returning indices into [locks, source colors]."""
+    colors = features[fixed:]
+    selected = list(range(fixed))
+    gaps = nearest(colors, features[:fixed])[1] if fixed else np.ones(len(colors), dtype=features.dtype)
+    while len(selected) < target_size:
         weights = counts * gaps
         total = weights.sum()
         if total == 0:
@@ -65,13 +68,14 @@ def initialize(colors, counts, locked, target_size, rng):
             ticket = rng.integers(total)
             choice = np.searchsorted(weights.cumsum(), ticket, side="right")
         color = colors[choice]
-        if centers:
-            new_gaps = ((colors - color) ** 2).sum(axis=1, dtype=np.int32)
-            gaps = np.minimum(gaps, new_gaps)
-        else:
-            gaps = ((colors - color) ** 2).sum(axis=1, dtype=np.int32)
-        centers.append(tuple(color))
-    return np.array(centers, dtype=np.int32)
+        new_gaps = ((colors - color) ** 2).sum(axis=1, dtype=features.dtype)
+        gaps = np.minimum(gaps, new_gaps) if selected else new_gaps
+        selected.append(choice + fixed)
+    return np.asarray(selected, dtype=np.intp)
+
+
+def residual_order(counts, residuals):
+    return np.argsort(-(counts * residuals), kind="stable")
 
 
 def lloyd(colors, counts, centers, fixed):
@@ -90,7 +94,7 @@ def lloyd(colors, counts, centers, fixed):
         vacant = np.flatnonzero(mass[fixed:] == 0) + fixed
         if len(vacant):
             occupied = set(map(tuple, next_centers[np.r_[0:fixed, active]]))
-            ranked = np.argsort(-(counts * residuals), kind="stable")
+            ranked = residual_order(counts, residuals)
             possible = (color for color in colors[ranked] if tuple(color) not in occupied)
             for index in vacant:
                 color = next(possible, None)
@@ -104,12 +108,60 @@ def lloyd(colors, counts, centers, fixed):
     return centers, MAX_ITERATIONS, False
 
 
-def fit(rgb, budget, locked, seed):
+def perceptual_lloyd(features, rgb_candidates, counts, selected, fixed):
+    """Choose a real source RGB medoid per populated free cluster in Lab space."""
+    colors = features[fixed:]
+    size = len(selected)
+    for iteration in range(1, MAX_ITERATIONS + 1):
+        labels, residuals = nearest(colors, features[selected])
+        offsets = np.r_[0, np.bincount(labels, minlength=size).cumsum()]
+        members = np.argsort(labels, kind="stable")
+        updated = selected.copy()
+        vacant = []
+        for cluster in range(fixed, size):
+            group = members[offsets[cluster]:offsets[cluster + 1]]
+            if not len(group):
+                vacant.append(cluster)
+                continue
+            mass = counts[group].sum()
+            weights = counts[group]
+            points = colors[group]
+            moment = weights @ points
+            # The missing sum of squared member norms is constant for all candidates.
+            incumbent = features[selected[cluster]]
+            current_cost = mass * (incumbent @ incumbent) - 2 * (incumbent @ moment)
+            costs = mass * (points**2).sum(axis=1) - 2 * (points @ moment)
+            best = costs.argmin()
+            if costs[best] < current_cost:
+                updated[cluster] = group[best] + fixed
+        if vacant:
+            occupied = {tuple(rgb_candidates[updated[i]]) for i in range(size) if i not in vacant}
+            candidates = (
+                index for index in residual_order(counts, residuals) + fixed
+                if tuple(rgb_candidates[index]) not in occupied
+            )
+            for cluster, index in zip(vacant, candidates):
+                updated[cluster] = index
+        if np.array_equal(selected, updated):
+            break
+        selected = updated
+    else:
+        return rgb_candidates[selected], MAX_ITERATIONS, False
+    return rgb_candidates[selected], iteration, True
+
+
+def attempt_rank(attempt, index):
+    return attempt["sse"], -attempt["codebook_size"], index
+
+
+def fit(rgb, budget, locked, seed, distance="rgb"):
     """Fit on all pixel counts and keep the smallest training SSE across restarts."""
     if type(budget) is not int or not 1 <= budget <= 256:
         raise ValueError("budget must be an integer from 1 to 256")
     if type(seed) is not int or not 0 <= seed < 2**64:
         raise ValueError("seed must be an unsigned 64-bit integer")
+    if distance not in ("rgb", "lab"):
+        raise ValueError("distance must be rgb or lab")
     locked = [tuple(color) for color in locked]
     if any(len(color) != 3 or any(type(x) is not int or not 0 <= x <= 255 for x in color)
            for color in locked):
@@ -119,13 +171,19 @@ def fit(rgb, budget, locked, seed):
 
     values, counts = np.unique(packed(rgb), return_counts=True)
     colors = unpacked(values)
+    fixed = len(locked)
+    candidates = np.vstack((np.asarray(locked, dtype=np.int32).reshape(-1, 3), colors))
+    features = coordinates(candidates, distance)
     rng = np.random.default_rng(seed)
     best = None
     attempts = []
     for attempt in range(RESTARTS):
-        centers = initialize(colors, counts, locked, budget, None if attempt == 0 else rng)
-        centers, iterations, converged = lloyd(colors, counts, centers, len(locked))
-        _, errors = nearest(colors, centers)
+        selected = initialize(features, counts, fixed, budget, None if attempt == 0 else rng)
+        if distance == "lab":
+            centers, iterations, converged = perceptual_lloyd(features, candidates, counts, selected, fixed)
+        else:
+            centers, iterations, converged = lloyd(colors, counts, candidates[selected], fixed)
+        _, errors = nearest(features[fixed:], coordinates(centers, distance))
         sse = int(counts @ errors.astype(np.int64))
         deduplicated = list(dict.fromkeys(map(tuple, centers.tolist())))
         attempts.append({
@@ -134,15 +192,15 @@ def fit(rgb, budget, locked, seed):
             "converged": converged,
             "codebook_size": len(deduplicated),
         })
-        score = (sse, -len(deduplicated), attempt)
+        score = attempt_rank(attempts[-1], attempt)
         if best is None or score < best[0]:
             best = (score, deduplicated)
         if sse == 0 or len(locked) == budget:
             break
 
     (_, _, winner), palette = best
-    return {
-        "schema_version": SCHEMA,
+    model = {
+        "schema_version": LAB_SCHEMA if distance == "lab" else SCHEMA,
         "space": "sRGB8",
         "budget": budget,
         "seed": seed,
@@ -151,7 +209,7 @@ def fit(rgb, budget, locked, seed):
             for index, color in enumerate(palette)
         ],
         "training": {
-            "algorithm": ALGORITHM,
+            "algorithm": LAB_ALGORITHM if distance == "lab" else ALGORITHM,
             "image_sha256": image_digest(rgb),
             "size": [rgb.shape[1], rgb.shape[0]],
             "source_colors": len(values),
@@ -160,11 +218,14 @@ def fit(rgb, budget, locked, seed):
             "attempts": attempts,
         },
     }
+    if distance == "lab":
+        model["distance"] = distance
+    return model
 
 
-def map_rgb(rgb, centers):
+def map_rgb(rgb, centers, distance="rgb"):
     values, inverse = np.unique(packed(rgb), return_inverse=True)
-    lookup, _ = nearest(unpacked(values), centers)
+    lookup, _ = nearest(coordinates(unpacked(values), distance), coordinates(centers, distance))
     indices = lookup[inverse].reshape(rgb.shape[:2])
     return np.asarray(centers, dtype=np.uint8)[indices], indices
 
@@ -203,6 +264,12 @@ def rgb_to_lab(rgb):
         (116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])),
         axis=-1,
     )
+
+
+def coordinates(rgb, distance):
+    if distance == "lab":
+        return np.rint(rgb_to_lab(rgb) * LAB_SCALE).astype(np.int64)
+    return np.asarray(rgb, dtype=np.int32)
 
 
 def metrics(source, mapped):

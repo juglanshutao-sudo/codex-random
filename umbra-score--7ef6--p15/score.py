@@ -1,15 +1,17 @@
 """The validated, versioned score language."""
 from dataclasses import dataclass
 import json
-import math
 from pathlib import Path
 import re
 from typing import TypeAlias
+
+from polygons import contour_error
 
 
 Point: TypeAlias = tuple[float, float]
 Position: TypeAlias = tuple[float, float, float]
 MAX_COORD = 1_000_000
+DEFAULT_TOLERANCE = 0.5
 MAX_SOURCE_BYTES = 2_000_000
 
 
@@ -60,6 +62,7 @@ class Score:
     caption: str
     duration: float
     fps: int
+    tolerance_px: float
     screen: Screen
     lamp: tuple[Key, ...]
     occluders: tuple[Occluder, ...]
@@ -129,11 +132,10 @@ def vertices(value, path, closed):
     points = tuple(vector(point, f"{path}[{i}]", 2)
                    for i, point in enumerate(array(value, path, 3 if closed else 2, 256)))
     if closed:
-        x0, y0 = points[0]
-        area_twice = math.fsum((x - x0) * (v - y0) - (u - x0) * (y - y0)
-                               for (x, y), (u, v) in zip(points[1:], points[2:]))
-        if area_twice == 0:
-            raise ScoreError(f"{path}: polygon must have nonzero signed area")
+        if points[-1] == points[0]:
+            points = points[:-1]
+        if error := contour_error(points):
+            raise ScoreError(f"{path}: {error}")
     return points
 
 
@@ -215,7 +217,7 @@ def detail_from(data, path):
 
 def parse_score(data):
     required = ("version", "title", "duration", "screen", "lamp", "occluders")
-    fields(data, "score", required, ("caption", "fps", "scenery", "frames"))
+    fields(data, "score", required, ("caption", "fps", "tolerance_px", "scenery", "frames"))
     integer(data["version"], "version", 1, 1)
     duration = clock(data["duration"], "duration", 60)
     if duration < 0.1:
@@ -233,6 +235,7 @@ def parse_score(data):
     return Score(words(data["title"], "title", 1, 80),
                  words(data.get("caption", ""), "caption", 0, 240),
                  duration, integer(data.get("fps", 24), "fps", 4, 60),
+                 number(data.get("tolerance_px", DEFAULT_TOLERANCE), "tolerance_px", 0.01, 8),
                  screen_from(data["screen"]), track(data["lamp"], "lamp", duration, False),
                  occluders, tuple(detail_from(item, f"scenery[{i}]") for i, item in
                                   enumerate(array(data.get("scenery", []), "scenery", 0, 512))),

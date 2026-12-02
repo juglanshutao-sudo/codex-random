@@ -1,4 +1,6 @@
+from bisect import bisect_right
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -32,6 +34,27 @@ def source():
         ],
         "frames": [0, 1.125, 2, 3.4, 4],
     }
+
+
+def svg_trajectory(scene, name):
+    root = ET.fromstring(render_loop(scene))
+    node = root.find(f".//s:g[@id='shadow-{name}']", NS)
+    tracks = {}
+    for motion in node.findall(".//s:animateTransform", NS):
+        times = [float(value) * scene.score.duration for value in motion.attrib["keyTimes"].split(";")]
+        values = [tuple(map(float, value.split())) for value in motion.attrib["values"].split(";")]
+        tracks[motion.attrib["type"]] = times, values
+
+    def interpolate(t):
+        sampled = {}
+        for kind, (times, values) in tracks.items():
+            right = min(len(times) - 1, bisect_right(times, t))
+            left = right - 1
+            f = (t - times[left]) / (times[right] - times[left])
+            sampled[kind] = tuple(a * (1 - f) + b * f for a, b in zip(values[left], values[right]))
+        return (*sampled["translate"], sampled["scale"][0], sampled["rotate"][0])
+
+    return interpolate
 
 
 class ProjectionTests(unittest.TestCase):
@@ -83,6 +106,51 @@ class ProjectionTests(unittest.TestCase):
         self.assertLessEqual(max(b - a for a, b in zip(scene.times, scene.times[1:])), 0.10000000001)
 
 
+    def test_adaptive_export_controls_the_reviewers_depth_ramp(self):
+        score = load_score(ROOT / "examples/depth-stress.json")
+        scene = compile_scene(score)
+        rendered = svg_trajectory(scene, "square")
+        self.assertLess(abs(rendered(0.12)[2] - 64 / 5.5), 0.5 / math.sqrt(2))
+        self.assertGreater(len(scene.times), 6)
+        self.assertLess(len(scene.times), 80)
+        self.assertGreater(scene.base_worst_error.pixels, 42)
+        self.assertLessEqual(scene.worst_error.pixels, 0.5)
+
+    def test_adaptive_export_bounds_moving_lamp_rotation_and_scale(self):
+        data = source()
+        data.update(duration=1, fps=4, frames=[0, 0.29, 0.87], tolerance_px=0.18)
+        data["screen"]["z"] = 22
+        data["lamp"] = [{"t": 0, "position": [125, 56, -2]},
+                        {"t": .3, "position": [71, 116, 1.5]}]
+        data["occluders"] = [{"id": "paper", "points": [[-30, -15], [20, -10], [10, 12]],
+                               "keys": [{"t": 0, "position": [131, 88, 1.2], "angle": -60, "scale": .36},
+                                        {"t": .3, "position": [101, 60, 7.3], "angle": 75, "scale": 1.8}]}]
+        scene = compile_scene(parse_score(data))
+        rendered = svg_trajectory(scene, "paper")
+        peak = 0
+        for i in range(1001):
+            t = i / 1000
+            u = t / .3 if t <= .3 else (1 - t) / .7
+            angle = math.radians(135 * u - 60)
+            matrix = math.cos(angle), math.sin(angle)
+            animated_x, animated_y, animated_scale, animated_angle = rendered(t)
+            rendered_angle = math.radians(animated_angle)
+            drawn = math.cos(rendered_angle), math.sin(rendered_angle)
+            for x, y in data["occluders"][0]["points"]:
+                lamp = (125 - 54*u, 56 + 60*u, -2 + 3.5*u)
+                vertex = (131 - 30*u + (.36 + 1.44*u) * (matrix[0]*x - matrix[1]*y),
+                          88 - 28*u + (.36 + 1.44*u) * (matrix[1]*x + matrix[0]*y),
+                          1.2 + 6.1*u)
+                ratio = (22 - lamp[2]) / (vertex[2] - lamp[2])
+                true_x = lamp[0] + ratio*(vertex[0] - lamp[0])
+                true_y = lamp[1] + ratio*(vertex[1] - lamp[1])
+                visible_x = animated_x + animated_scale*(drawn[0]*x - drawn[1]*y)
+                visible_y = animated_y + animated_scale*(drawn[1]*x + drawn[0]*y)
+                peak = max(peak, math.hypot(true_x-visible_x, true_y-visible_y))
+        self.assertLessEqual(peak, scene.worst_error.pixels + 1e-6)
+        self.assertLessEqual(peak, 0.18)
+
+
 class InputTests(unittest.TestCase):
     def test_nonfinite_and_boolean_coordinates_fail_at_the_field(self):
         for value in (float("nan"), float("inf"), True):
@@ -107,6 +175,27 @@ class InputTests(unittest.TestCase):
             file.write_text('{"duration": 4, "duration": 5}', encoding="utf-8")
             with self.assertRaisesRegex(ScoreError, "duplicate.*duration"):
                 load_score(file)
+
+    def test_self_intersections_and_retraces_report_a_polygon_edge(self):
+        examples = (
+            [[0, 0], [5, 4], [0, 4], [4, 0]],
+            [[0, 0], [6, 0], [6, 4], [3, 0], [0, 4]],
+            [[0, 0], [5, 0], [2, 0], [4, 4], [0, 4]],
+            [[0, 0], [5, 0], [5, 4], [0, 0], [0, 4]],
+        )
+        for points in examples:
+            with self.subTest(points=points):
+                data = source()
+                data["occluders"][0]["points"] = points
+                with self.assertRaisesRegex(ScoreError, r"occluders\[0\]\.points.*(edges|vertex)"):
+                    parse_score(data)
+
+    def test_concave_polygon_accepts_collinear_and_explicit_closing_vertex(self):
+        data = source()
+        data["occluders"][0]["points"] = [[0, 0], [3, 0], [6, 0], [3, 2], [0, 6], [0, 0]]
+        item = parse_score(data).occluders[0]
+        self.assertEqual(len(item.points), 5)
+        self.assertEqual(item.points[3], (3, 2))
 
     def test_oversized_json_integer_uses_author_facing_error(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -167,6 +256,36 @@ class OutputTests(unittest.TestCase):
             self.assertIn("plane order", run.stderr)
             self.assertEqual(loop.read_text(encoding="utf-8"), "previous")
             self.assertFalse((output / "contact.svg").exists())
+
+    def test_fast_depth_diagnostic_identifies_the_object_and_interval(self):
+        sample = ROOT / "examples/depth-stress.json"
+        run = subprocess.run([sys.executable, str(ROOT / "umbra.py"), "validate", str(sample)],
+                             capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("square", run.stdout)
+        self.assertIn("0–0.24s", run.stdout)
+        self.assertIn("0.5 px", run.stdout)
+        self.assertEqual(run.stderr, "")
+
+    def test_excessive_adaptive_budget_preserves_existing_pair(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "export"
+            output.mkdir()
+            loop, still = output / "loop.svg", output / "contact.svg"
+            loop.write_bytes(b"old loop")
+            still.write_bytes(b"old still")
+            score = Path(tmp) / "huge.json"
+            data = json.loads((ROOT / "examples/depth-stress.json").read_text(encoding="utf-8"))
+            data["tolerance_px"] = 0.01
+            data["occluders"][0]["points"] = [[-1e6,-1e6], [1e6,-1e6], [1e6,1e6], [-1e6,1e6]]
+            score.write_text(json.dumps(data), encoding="utf-8")
+            run = subprocess.run([sys.executable, str(ROOT / "umbra.py"), "render", str(score),
+                                  "--out", str(output)], capture_output=True, text=True)
+            self.assertEqual(run.returncode, 2)
+            self.assertIn("budget", run.stderr)
+            self.assertIn("square", run.stderr)
+            self.assertEqual(loop.read_bytes(), b"old loop")
+            self.assertEqual(still.read_bytes(), b"old still")
 
     def test_cli_writes_identical_bytes_for_same_score(self):
         with tempfile.TemporaryDirectory() as tmp:

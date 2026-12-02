@@ -31,7 +31,9 @@ def main():
                 raise SystemExit(f"demo/{filename} differs from a fresh render")
             print(f"demo/{filename} {len(asset):,} bytes  sha256 {sha256(asset).hexdigest()}",
                   flush=True)
-        python("umbra.py", "render", "examples/minimal.json", "--out", Path(destination) / "minimal")
+        for example in ("minimal", "depth-stress"):
+            python("umbra.py", "render", f"examples/{example}.json", "--out",
+                   Path(destination) / example)
 
 
 if __name__ == "__main__":

@@ -6,7 +6,10 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+import numpy as np
 from PIL import Image
+
+from engine import LAB_SCALE, rgb_to_lab
 
 
 ROOT = Path(__file__).resolve().parent
@@ -31,6 +34,54 @@ def emitted_sse(input_path, output_path):
         original = source.convert("RGB").tobytes()
         emitted = mapped.convert("RGB").tobytes()
     return sum((before - after) ** 2 for before, after in zip(original, emitted, strict=True))
+
+
+def verify_perceptual(directory, bundled):
+    perceptual = directory / "perceptual"
+    call("demo_lab.py", "--fixtures", directory, "--output", perceptual)
+    published = bundled / "perceptual"
+    lab_model = read(perceptual / "model.json")
+    require(lab_model == read(published / "model.json"), "Lab model differs")
+    summary = read(perceptual / "summary.json")
+    require(summary == read(published / "summary.json"), "Lab comparison differs")
+    require(lab_model["distance"] == "lab", "Lab distance was not saved")
+    source = directory / "art" / "ember-observatory.png"
+    fitted = directory / "lab-reference.png"
+    call("palette.py", "apply", perceptual / "model.json", source, "-o", fitted)
+    with Image.open(source) as original, Image.open(fitted) as exported:
+        palette = exported.getpalette()
+        old = np.rint(rgb_to_lab(np.asarray(original)) * LAB_SCALE).astype(np.int64)
+        new = np.rint(rgb_to_lab(np.asarray(exported.convert("RGB"))) * LAB_SCALE).astype(np.int64)
+    require(palette[:6] == [255, 191, 103, 16, 24, 38], "Lab PLTE locks changed")
+    training_sse = sum((int(x) - int(y)) ** 2 for x, y in zip(old.flat, new.flat, strict=True))
+    require(training_sse == lab_model["training"]["sse"], "Lab fitted loss and emitted loss differ")
+
+    for folder, source_name in [("related", "wharflight.png"), ("distant", "glass-reef.png")]:
+        source = directory / "art" / source_name
+        report = read(perceptual / folder / "report.json")
+        require(report == read(published / folder / "report.json"), f"{folder}: Lab report differs")
+        require(report["target_is_reference"] is False, "Lab target repeats reference")
+        for method, values in report["results"].items():
+            path = perceptual / folder / values["file"]
+            actual = emitted_sse(source, path)
+            require(actual == values["rgb_sse"], f"unexpected Lab-assignment SSE: {folder}/{method}")
+            with Image.open(path) as regenerated, Image.open(published / folder / path.name) as saved:
+                require(regenerated.convert("RGB").tobytes() == saved.convert("RGB").tobytes(),
+                        f"{folder}/{method}: published Lab-assignment output differs")
+            print(f"{folder}/lab/{method}: emitted RGB SSE {actual:,}, "
+                  f"mean ΔE76 {values['delta_e76_mean']:.6f}")
+
+    for folder, item in summary.items():
+        total = item["lab_closer_pixels"] + item["lab_farther_pixels"] + item["unchanged_pixels"]
+        require(total == 192 * 112, f"{folder}: local error change does not cover all pixels")
+    require(summary["related"]["lab"]["delta_e76_mean"] < summary["related"]["rgb"]["delta_e76_mean"],
+            "related perceptual tradeoff changed")
+    require(summary["related"]["lab"]["rgb_sse"] > summary["related"]["rgb"]["rgb_sse"],
+            "related RGB tradeoff changed")
+    with Image.open(perceptual / "distance-plate.png") as plate:
+        plate.load()
+        require(plate.size == (1304, 856), "Lab comparison plate dimensions changed")
+    print("Lab readback, fixed-point reference loss and six Lab-assignment output errors verified.")
 
 
 def verify():
@@ -85,6 +136,7 @@ def verify():
             plate.load()
             require(plate.size == (1304, 852), "comparison plate layout dimensions changed")
         print("Reference SSE, reopened PNG identity, both locks and six emitted comparisons verified.")
+        verify_perceptual(directory, bundled)
 
 
 if __name__ == "__main__":

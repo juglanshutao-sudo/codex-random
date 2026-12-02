@@ -1,4 +1,5 @@
 """Contract checks for fitting, mapping and the user-visible CLI."""
+from copy import deepcopy
 import json
 from pathlib import Path
 import subprocess
@@ -9,8 +10,7 @@ import unittest
 import numpy as np
 from PIL import Image
 
-from engine import lloyd
-from palette import fit, map_rgb, metrics, rgb_to_lab, uniform_grid
+from engine import fit, lloyd, map_rgb, metrics, rgb_to_lab, uniform_grid
 
 
 ROOT = Path(__file__).resolve().parent
@@ -73,6 +73,26 @@ class CoreTests(unittest.TestCase):
         np.testing.assert_allclose(lab[1], [100, 0, 0], atol=0.001)
         np.testing.assert_allclose(lab[2], [53.241, 80.092, 67.203], atol=0.005)
 
+    def test_perceptual_assignment_and_fit_objective(self):
+        cyan = (25, 64, 96)
+        navy = (0, 0, 128)
+        ref = np.array([[cyan, navy, cyan, RED, BLACK, cyan]], dtype=np.uint8)
+        a_pixel = ref[:, :1]
+        self.assertEqual(map_rgb(a_pixel, [BLACK, navy], distance="rgb")[1].item(), 1)
+        self.assertEqual(map_rgb(a_pixel, [BLACK, navy], distance="lab")[1].item(), 0)
+        fitted = fit(ref, 2, [BLACK], 49, distance="lab")
+        self.assertEqual(fitted, fit(ref, 2, [BLACK], 49, distance="lab"))
+        self.assertEqual(fitted["swatches"][0], {"rgb": list(BLACK), "locked": True})
+        centers = [entry["rgb"] for entry in fitted["swatches"]]
+        self.assertIn(tuple(centers[1]), set(map(tuple, ref.reshape(-1, 3))))
+        feature_centers = np.rint(rgb_to_lab(centers) * 256).astype(np.int64)
+        features = np.rint(rgb_to_lab(ref[0]) * 256).astype(np.int64)
+        oracle = sum(
+            min(sum((int(x) - int(y)) ** 2 for x, y in zip(rgb, center)) for center in feature_centers)
+            for rgb in features
+        )
+        self.assertEqual(fitted["training"]["sse"], oracle)
+
     def test_fixed_baseline_respects_each_budget(self):
         for budget in [1, 2, 3, 8, 9, 16, 63, 128, 255, 256]:
             self.assertEqual(len(set(uniform_grid(budget))), budget)
@@ -123,6 +143,84 @@ class CliTests(unittest.TestCase):
             expected = sum(sum((a - b) ** 2 for a, b in zip(x, y)) for x, y in zip(source, values))
             self.assertEqual(report["results"]["transfer"]["rgb_sse"], expected)
             self.assertLessEqual(report["results"]["pillow_median_cut"]["codebook_size"], 2)
+
+    def test_rejects_false_winner_and_impossible_fit_provenance(self):
+        model = json.loads((ROOT / "examples/models/refitted.json").read_text())
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "model.json"
+            path.write_text(json.dumps(model))
+            self.run_cli("inspect", path)
+
+            false_winner = deepcopy(model)
+            training = false_winner["training"]
+            training["winning_attempt"] = 1
+            training["attempts"][0]["sse"] += 1234
+            training["sse"] = training["attempts"][0]["sse"]
+
+            wrong_tie = deepcopy(model)
+            training = wrong_tie["training"]
+            first = training["attempts"][0]
+            winner = training["attempts"][training["winning_attempt"] - 1]
+            first["sse"] = winner["sse"]
+            first["codebook_size"] = winner["codebook_size"]
+
+            smaller_tie = deepcopy(model)
+            training = smaller_tie["training"]
+            winner = training["attempts"][training["winning_attempt"] - 1]
+            first = training["attempts"][0]
+            first["sse"] = winner["sse"]
+            first["codebook_size"] = winner["codebook_size"]
+            winner["codebook_size"] -= 1
+            smaller_tie["swatches"].pop()
+
+            truncated = deepcopy(model)
+            training = truncated["training"]
+            training["attempts"] = [training["attempts"][training["winning_attempt"] - 1]]
+            training["winning_attempt"] = 1
+
+            nonconverged = deepcopy(model)
+            nonconverged["training"]["attempts"][0]["converged"] = False
+            nonconverged["training"]["attempts"][0]["iterations"] = 1
+
+            swapped_lock = deepcopy(model)
+            swatches = swapped_lock["swatches"]
+            swatches[1], swatches[2] = swatches[2], swatches[1]
+
+            for name, corrupted, expected in [
+                ("nonminimum winner", false_winner, "winner"),
+                ("wrong tied winner", wrong_tie, "winner"),
+                ("wrong smaller tied winner", smaller_tie, "winner"),
+                ("missing restarts", truncated, "attempt sequence"),
+                ("early nonconvergence", nonconverged, "fit attempt"),
+                ("locks after free entries", swapped_lock, "locked swatches"),
+            ]:
+                with self.subTest(name=name):
+                    path.write_text(json.dumps(corrupted))
+                    error = self.run_cli("inspect", path, ok=False)
+                    self.assertIn(expected, error)
+
+    def test_lab_model_distance_survives_edit_refit_and_apply(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            ref, target = work / "ref.png", work / "target.png"
+            Image.new("RGB", (2, 2), BLACK).save(ref)
+            Image.new("RGB", (2, 2), (25, 64, 96)).save(target)
+            model, edited, refitted = (work / name for name in ["model.json", "edited.json", "refitted.json"])
+            self.run_cli("train", ref, "-k", 2, "--distance", "lab",
+                         "--lock", "#000000", "--lock", "#000080", "-o", model)
+            self.run_cli("edit", model, "--unlock-slot", 2, "-o", edited)
+            self.run_cli("refit", ref, edited, "--lock-slot", 2, "-o", refitted)
+            reread = json.loads(refitted.read_text())
+            self.assertEqual(reread["distance"], "lab")
+            self.assertEqual(reread["schema_version"], 2)
+            output = work / "app.png"
+            self.run_cli("apply", refitted, target, "-o", output)
+            with Image.open(output) as image:
+                self.assertEqual(image.convert("RGB").getpixel((0, 0)), BLACK)
+            self.run_cli("compare", refitted, target, "-o", work / "comp")
+            data = json.loads((work / "comp/report.json").read_text())
+            self.assertIn("Lab", data["assignment"])
+            self.assertEqual(output.read_bytes(), (work / "comp/transfer.png").read_bytes())
 
     def test_validation_errors_leave_inputs_untouched(self):
         with tempfile.TemporaryDirectory() as directory:

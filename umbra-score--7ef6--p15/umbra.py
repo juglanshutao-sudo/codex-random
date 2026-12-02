@@ -58,6 +58,12 @@ def main(argv=None):
                 print(path)
         print(f"{scene.score.title} | {len(scene.score.occluders)} occluders | "
               f"{len(scene.times)} samples | {len(scene.score.frames)} contact frames")
+        base, exported = scene.base_worst_error, scene.worst_error
+        print(f"Projection bound {exported.pixels:.4g} px (tolerance {scene.score.tolerance_px:g} px), "
+              f"{len(scene.times) - scene.base_samples} adaptive samples")
+        if base.pixels > scene.score.tolerance_px:
+            print(f"Base grid bound {base.pixels:.4g} px for {base.occluder!r} "
+                  f"at {base.start:g}–{base.end:g}s")
     except (ScoreError, OSError) as error:
         print(f"umbra: {error}", file=sys.stderr)
         return 2

@@ -47,6 +47,25 @@ function parseJson(text, label) {
   }
 }
 
+function rejectDuplicateRequestFields(text, label) {
+  // JSON.parse validates syntax first. Scan complete string tokens so escaped
+  // quotes in values cannot be mistaken for key boundaries.
+  const tokens = text.matchAll(/"(?:[^"\\]|\\[\s\S])*"|[{}\[\]:]/gu);
+  const seen = new Set();
+  let depth = 0;
+  let previous;
+  for (const [token] of tokens) {
+    if (token === '{' || token === '[') depth++;
+    else if (token === '}' || token === ']') depth--;
+    else if (token === ':' && depth === 1) {
+      const key = JSON.parse(previous);
+      if (seen.has(key)) throw new Error(`${label} has duplicate field ${JSON.stringify(key)}`);
+      seen.add(key);
+    }
+    previous = token;
+  }
+}
+
 function loadModel({ lexicon, index }) {
   if ((lexicon === undefined) === (index === undefined)) {
     throw new Error('provide exactly one of --lexicon or --index');
@@ -83,6 +102,7 @@ function batchRows(text, model) {
         || Object.keys(request).some(key => !['word', 'radius', 'limit', 'trace'].includes(key))) {
       throw new Error(`${label} must be an object with word, radius and optional limit or trace`);
     }
+    rejectDuplicateRequestFields(rows[i], label);
     try {
       results.push(JSON.stringify(model.query(request.word, request)));
     } catch (error) {

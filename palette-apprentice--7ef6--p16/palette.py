@@ -11,8 +11,9 @@ import tempfile
 import numpy as np
 from PIL import Image, ImageOps
 
-from engine import ALGORITHM, MAX_ITERATIONS, MAX_PIXELS, RESTARTS, SCHEMA
-from engine import fit, image_digest, map_rgb, metrics, rgb_to_lab, uniform_grid
+from engine import ALGORITHM, LAB_ALGORITHM, LAB_SCALE, LAB_SCHEMA
+from engine import MAX_ITERATIONS, MAX_PIXELS, RESTARTS, SCHEMA
+from engine import attempt_rank, fit, image_digest, map_rgb, metrics, uniform_grid
 
 
 def decode(path):
@@ -48,9 +49,19 @@ def integer(value, low, high):
     return type(value) is int and low <= value <= high
 
 
+def distance_of(model):
+    return model.get("distance", "rgb")
+
+
 def model_check(model):
-    if (not exact_keys(model, "schema_version space budget seed swatches training")
-            or type(model["schema_version"]) is not int or model["schema_version"] != SCHEMA
+    if not isinstance(model, dict):
+        raise ValueError("model must be a JSON object")
+    schema = model.get("schema_version")
+    is_lab = schema == LAB_SCHEMA
+    fields = "schema_version space budget seed swatches training"
+    if (not exact_keys(model, fields + (" distance" if is_lab else ""))
+            or type(schema) is not int or schema not in (SCHEMA, LAB_SCHEMA)
+            or (is_lab and model["distance"] != "lab")
             or model["space"] != "sRGB8"
             or not integer(model["budget"], 1, 256)
             or not integer(model["seed"], 0, 2**64 - 1)
@@ -70,8 +81,11 @@ def model_check(model):
     training = model["training"]
     if training is None:
         return
+    lock_count = sum(entry["locked"] for entry in model["swatches"])
+    if not all(entry["locked"] for entry in model["swatches"][:lock_count]):
+        raise ValueError("fitted models must list locked swatches first")
     if (not exact_keys(training, "algorithm image_sha256 size source_colors sse winning_attempt attempts")
-            or training["algorithm"] != ALGORITHM
+            or training["algorithm"] != (LAB_ALGORITHM if is_lab else ALGORITHM)
             or not isinstance(training["image_sha256"], str)
             or not re.fullmatch(r"[0-9a-f]{64}", training["image_sha256"])
             or not isinstance(training["size"], list) or len(training["size"]) != 2
@@ -83,14 +97,30 @@ def model_check(model):
     pixels = training["size"][0] * training["size"][1]
     if pixels > MAX_PIXELS or not integer(training["source_colors"], 1, min(pixels, 2**24)):
         raise ValueError("invalid training dimensions or source color count")
+    max_pixel_sse = (400 * LAB_SCALE) ** 2 if is_lab else 3 * 255**2
     for item in training["attempts"]:
         if (not exact_keys(item, "sse iterations converged codebook_size")
-                or not integer(item["sse"], 0, pixels * 195075)
+                or not integer(item["sse"], 0, pixels * max_pixel_sse)
                 or not integer(item["iterations"], 1, MAX_ITERATIONS)
                 or type(item["converged"]) is not bool
-                or not integer(item["codebook_size"], 1, model["budget"])):
+                or (not item["converged"] and item["iterations"] != MAX_ITERATIONS)
+                or not integer(
+                    item["codebook_size"], max(1, lock_count),
+                    min(model["budget"], lock_count + training["source_colors"]),
+                )):
             raise ValueError("invalid fit attempt")
-    winner = training["attempts"][training["winning_attempt"] - 1]
+    attempts = training["attempts"]
+    if (any(item["sse"] == 0 for item in attempts[:-1])
+            or (lock_count == model["budget"] and (
+                len(attempts) != 1 or attempts[0]["iterations"] != 1
+                or not attempts[0]["converged"]
+            ))
+            or (lock_count < model["budget"] and attempts[-1]["sse"] > 0
+                and len(attempts) != RESTARTS)):
+        raise ValueError("invalid fit attempt sequence")
+    winner_index, winner = min(enumerate(attempts), key=lambda pair: attempt_rank(pair[1], pair[0]))
+    if training["winning_attempt"] != winner_index + 1:
+        raise ValueError("declared winner disagrees with attempt ranking")
     if (type(training["sse"]) is not int or winner["sse"] != training["sse"]
             or winner["codebook_size"] != len(model["swatches"])):
         raise ValueError("training summary and saved swatches disagree")
@@ -155,13 +185,19 @@ def png(path, indices, codebook):
 
 def train(args):
     distinct_paths(args.out, args.reference)
-    chosen = fit(decode(args.reference), args.budget, [hex_color(x) for x in args.lock], args.seed)
+    chosen = fit(
+        decode(args.reference), args.budget, [hex_color(x) for x in args.lock],
+        args.seed, args.distance,
+    )
     save_model(args.out, chosen)
     describe(chosen)
 
 
 def describe(model):
     print(f"{len(model['swatches'])}/{model['budget']} swatches · seed {model['seed']}")
+    is_lab = distance_of(model) == "lab"
+    if is_lab:
+        print("Lab ΔE76 assignment · source-color medoids")
     for number, entry in enumerate(model["swatches"], start=1):
         state = "locked" if entry["locked"] else "free"
         print(f"  {number:3}  {hex_string(entry['rgb'])}  {state}")
@@ -169,7 +205,8 @@ def describe(model):
     if training is None:
         print("Edited codebook · no current fit statistics")
     else:
-        print(f"Reference RGB SSE {training['sse']:,} · attempt {training['winning_attempt']}")
+        loss = f"Lab SSE (×{LAB_SCALE}²)" if is_lab else "RGB SSE"
+        print(f"Reference {loss} {training['sse']:,} · attempt {training['winning_attempt']}")
 
 
 def inspect(args):
@@ -223,6 +260,7 @@ def refit(args):
         model["budget"] if args.budget is None else args.budget,
         locked,
         model["seed"] if args.seed is None else args.seed,
+        distance_of(model) if args.distance is None else args.distance,
     )
     save_model(args.out, chosen)
     describe(chosen)
@@ -232,7 +270,7 @@ def apply(args):
     distinct_paths(args.out, args.model, args.target)
     model = load_model(args.model)
     codebook = palette_of(model)
-    _, indices = map_rgb(decode(args.target), codebook)
+    _, indices = map_rgb(decode(args.target), codebook, distance_of(model))
     png(args.out, indices, codebook)
     print(f"Indexed PNG → {args.out}")
 
@@ -248,6 +286,7 @@ def median_cut(rgb, budget):
 
 def compare(args):
     model = load_model(args.model)
+    distance = distance_of(model)
     rgb = decode(args.target)
     codebooks = {
         "transfer": palette_of(model),
@@ -263,7 +302,7 @@ def compare(args):
             raise ValueError(f"invalid comparison output: {path}")
     args.out.mkdir(parents=True, exist_ok=True)
     for method, centers in codebooks.items():
-        mapped, indices = map_rgb(rgb, centers)
+        mapped, indices = map_rgb(rgb, centers, distance)
         out = args.out / f"{method}.png"
         png(out, indices, centers)
         results[method] = {
@@ -276,12 +315,13 @@ def compare(args):
     training = model["training"]
     target_hash = image_digest(rgb)
     same_as_reference = None if training is None else target_hash == training["image_sha256"]
+    distance_label = "Lab ΔE76 (fixed-point)" if distance == "lab" else "sRGB8"
     write_json(args.out / "report.json", {
         "budget": model["budget"],
         "target_size": [rgb.shape[1], rgb.shape[0]],
         "target_sha256": target_hash,
         "target_is_reference": same_as_reference,
-        "assignment": "nearest squared sRGB8 distance, first swatch wins ties",
+        "assignment": f"nearest squared {distance_label} distance, first swatch wins ties",
         "results": results,
     })
     print(f"{'method':<20} {'RGB RMSE':>10} {'mean ΔE76':>10} {'used':>6}")
@@ -316,6 +356,8 @@ def parser():
             sub.add_argument("-k", "--budget", type=int, required=name == "train", help="swatch budget (1–256)")
             sub.add_argument("--seed", type=int, default=16 if name == "train" else None,
                              help="unsigned 64-bit random seed")
+            sub.add_argument("--distance", choices=("rgb", "lab"), default="rgb" if name == "train" else None,
+                             help="fit and assign in sRGB8 or CIELAB (default: rgb on train, inherit on refit)")
             sub.add_argument("--lock", action="append", default=[], metavar="#RRGGBB",
                              help="keep this exact swatch (repeatable)")
         if name in {"edit", "refit"}:

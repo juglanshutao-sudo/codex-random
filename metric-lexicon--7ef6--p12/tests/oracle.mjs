@@ -109,7 +109,8 @@ function checkFixture(name, rows, words, radii) {
   // The final order round-trips through the actual snapshot schema.
   tables[3] = Lexicon.fromSnapshot(JSON.parse(JSON.stringify(tables[3].snapshot())));
   const cells = radii.map(radius => ({ radius, searches: 0, visited: 0, scan: 0,
-    pruned: 0, minVisits: entries.length, maxVisits: 0, distinctVisitCountsAcrossOrders: 0 }));
+    pruned: 0, bypassed: 0, directLookups: 0, tracedSearches: 0, tracedVisits: 0,
+    minVisits: entries.length, maxVisits: 0, distinctVisitCountsAcrossOrders: 0 }));
   let witnessed = 0;
   let expanded = 0;
   for (const word of words) {
@@ -124,7 +125,8 @@ function checkFixture(name, rows, words, radii) {
         assert.equal(result.stats.uniqueTerms, entries.length);
         assert.equal(result.stats.totalMatches, expected.length);
         assert.equal(result.stats.displayedMatches, expected.length);
-        assert.equal(result.stats.visitedPivots + result.stats.prunedPivots, entries.length);
+        assert.equal(result.stats.visitedPivots + result.stats.prunedPivots + result.stats.bypassedPivots, entries.length);
+        assert.equal(result.stats.directLookups, Number(cell.radius === 0));
         assert.deepEqual(result.matches.map(({ edits, ...match }) => match), expected,
           `${name}: ${JSON.stringify(word)}, r=${cell.radius}`);
         const allScripts = result.matches.map(hit => hit.edits);
@@ -132,6 +134,15 @@ function checkFixture(name, rows, words, radii) {
         assert.deepEqual(allScripts, scripts);
         result.matches.forEach(hit => replay(units, hit));
         witnessed += result.matches.length;
+        if (cell.radius === 0) {
+          const traced = model.query(word, { radius: 0, trace: true });
+          assert.deepEqual(traced.matches, result.matches);
+          assert.equal(traced.trace.length, traced.stats.visitedPivots);
+          assert.equal(traced.stats.bypassedPivots, 0);
+          assert.equal(traced.stats.visitedPivots + traced.stats.prunedPivots, entries.length);
+          cell.tracedSearches++;
+          cell.tracedVisits += traced.stats.visitedPivots;
+        }
         for (const limit of [1, 3]) {
           const limited = model.query(word, { radius: cell.radius, limit });
           const displayed = expected.filter(hit => hit.rank <= limit);
@@ -146,6 +157,8 @@ function checkFixture(name, rows, words, radii) {
         cell.visited += count;
         cell.scan += entries.length;
         cell.pruned += result.stats.prunedPivots;
+        cell.bypassed += result.stats.bypassedPivots;
+        cell.directLookups += result.stats.directLookups;
       }
       cell.minVisits = Math.min(cell.minVisits, ...visits);
       cell.maxVisits = Math.max(cell.maxVisits, ...visits);
@@ -178,6 +191,8 @@ console.log(JSON.stringify({
   unicode: process.versions.unicode,
   totalFullSearches: cells.map(cell => cell.searches).reduce(add, 0),
   totalLimitedSearches: 2 * cells.map(cell => cell.searches).reduce(add, 0),
+  totalTracedExactSearches: cells.map(cell => cell.tracedSearches).reduce(add, 0),
+  totalTracedExactVisits: cells.map(cell => cell.tracedVisits).reduce(add, 0),
   totalWitnessReplays: tests.map(test => test.witnessReplays).reduce(add, 0),
   totalTieExpansions: tests.map(test => test.limitTieExpansions).reduce(add, 0),
   fixtures: tests,
