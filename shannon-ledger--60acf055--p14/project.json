@@ -6,8 +6,14 @@
   "status": "in_review",
   "batch_id": "20261201-60acf055",
   "slot": "P14",
-  "version": "V1",
+  "version": "V3",
   "entry": "ledger.py",
-  "demo": "evidence/cli-v1.txt",
-  "review": "iterations.md"
+  "demo": "evidence/replay-v3.txt",
+  "review": "../_lab/batches/20261201-60acf055/reviews/P14-system.md",
+  "evidence": [
+    "evidence/cli-v1.txt",
+    "evidence/v2.txt",
+    "evidence/replay-v3.txt",
+    "evidence/release-gate.report.json"
+  ]
 }

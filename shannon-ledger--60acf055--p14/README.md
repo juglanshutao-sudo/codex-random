@@ -23,9 +23,24 @@ python3 -B ledger.py examples/demorgan.json --nodes
 
 五位字相等的两种表达各有 32 个模型。每对位相邻时根图有 15 个决策结点，各字的位分别成组时有 93 个。次序决定图的形状，在一个管理器中两种等价写法会得到同一根。根编号只在本次、同一管理器中有意义。
 
+## 复核别人的报告
+
+收到 JSON 报告后，直接用 `replay.py`。它用保存的公式、次序和预算重建所有排列，逐字段核对图、计数、分配统计、反例以及触限原因。一个字段有误会给出 JSON 路径、返回码 2。这里检查的是记录与公式的内部一致性；报告的作者身份需要其他来源确认。
+
+```sh
+python3 -B replay.py evidence/release-gate.report.json --run 1 --count difference
+python3 -B replay.py evidence/release-gate.report.json --run 1 --assignment examples/release-assignment.json
+```
+
+第一条命令展示原反例在左右公式上的值以及三条实际图路径。对差异根而言，`complete=0` 时会从第一决策层跳过 `signed` 到 `waiver`，低边贡献乘以 2。根前还有 `logged` 的两种选择，合计 4 个差异模型。第二条只改赋值，将 `complete` 改成真，得到 L=1、R=1、XOR=0。编辑这个赋值文件即可反复选点，原报告和原公式仍能复用。[实际操作记录](evidence/replay-v3.txt)
+
+`--run` 从 1 开始编号，控制展示的排列，所有排列都会核对。`--count` 可选 left、right、difference，列出每个可达结点的低高贡献和根前乘数。赋值文件应含全集的所有变量，值使用 true、false、0 或 1。未提供赋值时，程序会重放保存的分歧见证。已触限的排列只有运行结果可复核；若指定赋值，仍可单独求两式在该点的真值。含已复现的触限结果也能核对成功（退出码 0），这不提供该排列的等价判定。
+
+回放接受 128 MiB 以内的 UTF-8 报告，检查时逐个重建排列。默认接受报告声明的结点预算至 100 万、缓存预算至 200 万，可通过回放命令的 `--max-nodes` 和 `--max-cache` 指定适合本机的验证上限。`-` 可作为报告或赋值文件名读取标准输入。
+
 ## 输入与输出
 
-输入是 UTF-8 JSON，文件名可用 `-` 从标准输入读入。必填 `variables`（显式全集）、`left`、`right`。可选 `orders` 含一个或多个全集排列，缺省采用全集声明顺序。`--order` 可重复，以整组覆盖文件次序；CSV 形式的变量名之间无需空格。空全集写为 `[]`，允许比较常量。变量是区分大小写的 ASCII 标识符，首字符为字母或下划线。常量为 `0` 和 `1`。
+输入是 UTF-8 JSON，文件名可用 `-` 从标准输入读入。必填 `variables`（显式全集）、`left`、`right`。可选 `orders` 含一个或多个全集排列，缺省采用全集声明顺序。`--order` 可重复，以整组覆盖文件次序；CSV 形式允许逗号两侧留空白。空全集写为 `[]`，允许比较常量。变量是区分大小写的 ASCII 标识符，首字符为字母或下划线。常量为 `0` 和 `1`。
 
 | 优先级，从高到低 | 含义 | 结合规则 |
 | --- | --- | --- |
@@ -58,9 +73,10 @@ python3 -B ledger.py examples/word-equality.json --max-nodes 100
 python3 -B -m unittest -v
 python3 -B oracle.py
 python3 -B evidence/reproduce.py
+python3 -B evidence/replay_session.py
 ```
 
-[CLI 实录](evidence/cli-v1.txt) 含等价、反例、预算耗尽和非法排列。真值预言机用 8 位掩码生成全部 256 个三变元布尔函数，分别写成析取范式与合取范式，枚举六个次序，逐条代入导出图检查 12288 个真值。另有生成式、空全集、160 位精确计数和无关变量测试。运行这些覆盖检查不能替代对任意公式的数学证明。
+[CLI 实录](evidence/cli-v1.txt) 含等价、反例、预算耗尽和非法排列。真值预言机用 8 位掩码生成全部 256 个三变元布尔函数，分别写成析取范式与合取范式，枚举六个次序，逐条代入导出图检查 12288 个真值。11 项单元测试另覆盖生成式、空全集、160 位精确计数、无关变量、报告篡改、赋值完整性及预算触限回放。运行这些覆盖检查不能替代对任意公式的数学证明。
 
 - Bryant 的 Apply 与 Satisfy-count 分别给出了图合成与计数的依据。此处把跨层数值连同各根一起导出，读者可以手算总数。[论文第 4 节](https://www.cs.tufts.edu/~nr/cs257/archive/randall-bryant/bdds.pdf)
 - dd 的公开示例展示了声明变量、构造表达式、用 pick 选择赋值及 count 计数的完整工作流。账本把见证所需的变量与计数范围统一为显式全集，并保存原始公式便于复核。[dd 示例](https://github.com/tulip-control/dd)

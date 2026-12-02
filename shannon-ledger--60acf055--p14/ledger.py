@@ -226,7 +226,7 @@ def names_list(value):
     return value
 
 
-def analyze(case, override, node_limit, cache_limit):
+def prepare(case, override):
     if not isinstance(case, dict) or set(case) - {"variables", "orders", "left", "right"}:
         raise ValueError("expected an object with variables, left, right, and optional orders")
     if not {"variables", "left", "right"} <= case.keys():
@@ -245,7 +245,7 @@ def analyze(case, override, node_limit, cache_limit):
     validate_orders(original)
     orders = original
     if override:
-        orders = [entry.split(",") if entry else [] for entry in override]
+        orders = [[item.strip() for item in entry.split(",")] if entry else [] for entry in override]
         validate_orders(orders)
     expressions = {}
     for side in ("left", "right"):
@@ -253,6 +253,11 @@ def analyze(case, override, node_limit, cache_limit):
             expressions[side] = program(case[side], universe)
         except ValueError as error:
             raise ValueError(f"{side}: {error}") from error
+    return names, orders, expressions
+
+
+def analyze(case, override, node_limit, cache_limit):
+    names, orders, expressions = prepare(case, override)
     return {"schema": "shannon-ledger/1", "variables": names, "left": case["left"],
             "right": case["right"], "universe_models": str(1 << len(names)),
             "node_limit": node_limit, "cache_limit": cache_limit,
