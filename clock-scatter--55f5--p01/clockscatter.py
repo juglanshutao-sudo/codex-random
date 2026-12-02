@@ -105,9 +105,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command",required=True)
     analyze = sub.add_parser("analyze",help="estimate the stability of one indexed CSV trace")
-    analyze.add_argument("trace",type=Path,help="CSV file with columns index,y")
-    analyze.add_argument("--m",nargs="+",type=int,default=[1,2,4,8],help="samples per block")
-    analyze.add_argument("--period",type=float,default=1,help="seconds between samples")
+    theory = sub.add_parser("theory",help="Gaussian model moments for the trace length and observation mask")
+    theory.add_argument("--model",choices=("white","walk"),default="white",
+                        help="unit Gaussian frequency samples or unit Gaussian frequency increments")
+    for command in (analyze, theory):
+        command.add_argument("trace",type=Path,help="CSV file with columns index,y")
+        command.add_argument("--m",nargs="+",type=int,default=[1,2,4,8],help="samples per block")
+        command.add_argument("--period",type=float,default=1,help="seconds between samples")
     bench = sub.add_parser("experiment",help="reproduce the preregistered paired-trace study")
     bench.add_argument("output",type=Path,help="new or empty output directory")
     args = parser.parse_args()
@@ -123,6 +127,17 @@ def main():
         with args.trace.open(newline="",encoding="utf-8-sig") as stream:
             trace = Trace(read_trace(stream))
         writer = csv.writer(sys.stdout,lineterminator="\n")
+        if args.command == "theory":
+            from theory import gaussian_moments
+            writer.writerow(("model","method","m","tau_seconds","valid","candidates",
+                             "unit_mean_avar","unit_estimator_variance","effective_df"))
+            for m in args.m:
+                for method in METHODS:
+                    moments = gaussian_moments(trace, m, method, args.model)
+                    fields = (moments.mean, moments.estimator_variance, moments.effective_df)
+                    writer.writerow((args.model, method, m, args.period*m, moments.valid, moments.candidates,
+                                     *(float(x) if x is not None else None for x in fields)))
+            return
         writer.writerow(("method","m","tau_seconds","avar","adev","valid","candidates"))
         for m in args.m:
             for method in METHODS:

@@ -1,13 +1,36 @@
 {
   "name": "ClockScatter",
   "category": "F",
-  "mechanism": "Paired finite-trace comparison of overlapping and conventional aligned Allan variance estimates",
-  "summary": "An indexed fractional-frequency CSV analyzer and preregistered Monte Carlo experiment measuring estimator bias and across-trace variance.",
+  "mechanism": "Paired Monte Carlo and exact Gaussian covariance of overlapping and aligned Allan variance estimates",
+  "summary": "A trace analyzer and reproducible study comparing estimator bias, finite-record variance and effective degrees of freedom across averaging times and noise models.",
   "slot": "P01",
   "batch_id": "20261201-55f5acddbf",
   "project_id": "20261201-55f5acddbf-P01",
   "entry": "README.md",
   "run": "python -B clockscatter.py analyze examples/frequency.csv --period 0.25 --m 1 2 8",
-  "evidence": ["docs/protocol.md", "docs/iterations.md", "evidence/frozen/replicates.csv.gz", "evidence/frozen/summary.csv", "evidence/frozen/decisions.json", "evidence/study.png"],
-  "facts": {"seed_base": 550501, "replicates": 512, "trace_length": 256, "models": 4, "methods": 2, "scales": 7, "raw_rows": 28672, "white_m8_variance_ratio": 0.44376122497374776}
+  "evidence": [
+    "docs/protocol.md",
+    "docs/iterations.md",
+    "evidence/frozen/replicates.csv.gz",
+    "evidence/frozen/summary.csv",
+    "evidence/frozen/decisions.json",
+    "evidence/study.png",
+    "docs/errata.md",
+    "evidence/v2-replay.txt",
+    "docs/finite-gaussian.md",
+    "evidence/theory.csv",
+    "evidence/v3-verification.txt"
+  ],
+  "facts": {
+    "seed_base": 550501,
+    "replicates": 512,
+    "trace_length": 256,
+    "models": 4,
+    "methods": 2,
+    "scales": 7,
+    "raw_rows": 28672,
+    "white_m8_variance_ratio": 0.44376122497374776,
+    "exact_white_m8_variance_ratio": 0.4636212461532358,
+    "exact_walk_m64_variance_ratio": 1.2310540362612439
+  }
 }

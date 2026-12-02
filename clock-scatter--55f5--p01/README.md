@@ -4,7 +4,7 @@
 
 在预先指定的白频率噪声、每组 8 个样本条件下，重叠方法的跨记录方差为 0.000703，对齐方法为 0.001585，比值 **0.444**。两者用了完全相同的 256 个样本。该比值依赖噪声模型和平均时长，例如在随机游走、每组 64 个样本时，实测比值超过 1。
 
-![左图为两种噪声下估计量方差之比。右图为具有五个固定缺口的记录还能提供多少有效窗口对。](evidence/study.png)
+![左图比较估计量方差比的精确模型曲线和模拟观测点。右图比较重叠项数量和两种模型的有效自由度。](evidence/study.png)
 
 ## 分析一条记录
 
@@ -25,6 +25,18 @@ print(trace.estimate(2, "overlap"))   # Estimate(avar=70.875, valid=3, candidate
 print(trace.estimate(2, "aligned"))   # Estimate(avar=86.0625, valid=2, candidates=2)
 ```
 
+## 窗口数与有效自由度
+
+完整白噪声记录在 m=8 时有 241 个重叠项、31 个对齐项。由高斯四阶矩计算的有效自由度分别为 **45.06、20.89**，对应的精确估计量方差比为 **0.4636**。随机游走在 m=64 时有 129 个重叠项、3 个对齐项，此时两者的有效自由度只有 2.25、2.77。精确方差比为 **1.2311**，与仿真观察到的反转方向一致。这项额外分析在预注册实验之后完成。
+
+下面的命令根据 CSV 的记录长度与缺测位置，计算给定模型的精确期望、跨记录方差和有效自由度。观测值的大小不参与这个模型计算。`white` 假定独立单位高斯频率噪声，`walk` 假定每个时间步增加一个独立单位高斯频率增量。如果创新标准差为 s，输出的期望乘以 s²、估计量方差乘以 s⁴，有效自由度不变。有效自由度只匹配前两阶矩，精确区间还取决于整个二次型分布。[推导、公式及适用条件](docs/finite-gaussian.md) · [全部 56 个条件的模型对照](evidence/theory.csv)
+
+```sh
+python -B clockscatter.py theory examples/frequency.csv --period 0.25 --model white --m 1 2 8
+python -B theory.py evidence/frozen/summary.csv > /tmp/clockscatter-theory.csv
+diff evidence/theory.csv /tmp/clockscatter-theory.csv
+```
+
 ## 复现实验
 
 ```sh
@@ -36,7 +48,7 @@ diff -r evidence/frozen /tmp/clockscatter-run
 使用新建或空的输出目录。归档在 CPython 3.12.14 上生成。不同 Python、数学库或压缩库版本可能产生末位或压缩字节差异，可解压后逐项比较。制图另外需要 Matplotlib；已渲染的图片可直接查看。
 
 ```sh
-python chart.py evidence/frozen/summary.csv /tmp/clockscatter-study.png
+python chart.py evidence/frozen/summary.csv /tmp/clockscatter-study.png --moments evidence/theory.csv
 ```
 
 每次实验将相同一组独立创新量用于白噪声、随机游走、加常数偏置和周期性缺测这四种情形。每条记录、每个平均因子都跑两种估计器。有效项是相邻两组各 m 个样本的均值差平方除以 2；重叠方法起点每次移动 1 个样本，对齐方法移动 m 个样本。两种方法的相邻项都可能共享观测值。程序保留原始索引，只要一项跨越缺测点，就放弃该项。
