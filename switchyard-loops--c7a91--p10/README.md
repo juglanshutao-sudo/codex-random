@@ -71,3 +71,5 @@ CHROMIUM=/usr/bin/chromium python3 tests/browser.py
 - 编写攻略或调整题面时在 src/charts.js 声明固定格、初始位图、端口目标及闭环目标。变体的筛选需要至少一个其他同距离开局。本版针对 3×3、4×4 两种尺寸。原始算法没有把穷举时间外推到更大的盘面。
 
 src/ 放图算法、题库、SVG 绘制与界面事件，art/ 放原创矢量素材，tests/ 放实验和浏览器回归，evidence/ 放实际结果。负责人为批次 P10。原创程序与图形采用 [MIT 许可](LICENSE)。[机器元数据](project.json) · [阶段记录](STAGES.md)
+
+[最终独立复验与首轮问题记录](reviews/README.md)
