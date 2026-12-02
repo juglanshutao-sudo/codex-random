@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-88ba674b",
+  "project_id": "20261202-88ba674b-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "name": "令牌在哪里长回来",
+  "category": "G",
+  "claim_event_id": "88ba674b-initial-3b2a2375-P14",
+  "claim_sequence": 1341,
+  "transaction_id": "88ba674b-initial-3b2a2375",
+  "based_on_coordination_commit": "3b2a237578e827be9e31b7fb3df0bcaa524da7e4",
+  "purpose": "讲授分布式互斥的教师及学习并发的学生。",
+  "main_user_action": "拨乱环上几个节点的计数器，从所有能行动的节点中挑一个走一步；切到穷举模式，看最拖延的合法调度怎样归于一个令牌，或逐步重走永远不能恢复的环。",
+  "core_mechanism": "Dijkstra K 状态有向环。0 号见左邻与自身相同才加一取模，其他节点在不同时复制左邻；每次只执行一个已使能节点。枚举非法态诱导图，找有向环，若无环则计算到合法集的最长路，并单独检查合法集的封闭性。",
+  "inputs_outputs": "环长 n、模数 K、初态或自选节点序列 → 可逐步回放的节点时序带、合法性标志、坏环证书或最长恢复轨迹，以及有限状态覆盖数。",
+  "distinct_from_related_projects": "20261202-8fd9f3ac07-P13 变迁可达簿做 Petri 网可达性 BFS；20261202-d5305138-P12 并发历史证词寻找线性化证人。本题比较所有单节点调度，检验全体初态上的收敛及收敛后的封闭性。",
+  "project_path": "privilege-ring--88ba674b--p14",
+  "work_branch": "lab/20261202-88ba674b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:40:51.028699+00:00"
+}

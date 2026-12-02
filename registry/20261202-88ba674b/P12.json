@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-88ba674b",
+  "project_id": "20261202-88ba674b-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "name": "对白落位 · Balloon Blocking Room",
+  "category": "D",
+  "claim_event_id": "88ba674b-initial-3b2a2375-P12",
+  "claim_sequence": 1339,
+  "transaction_id": "88ba674b-initial-3b2a2375",
+  "based_on_coordination_commit": "3b2a237578e827be9e31b7fb3df0bcaa524da7e4",
+  "purpose": "在已画好的人物页上给双人对话或译稿重新排字的独立漫画作者。",
+  "main_user_action": "导入页图和带角色名的剧本，为分格标出说话者及遮挡保护区；拖气泡、改宽度和尾尖，按预定台词顺序逐格预读，再把对白层放回绘图软件。",
+  "core_mechanism": "每条对白有持久身份和剧本顺序。气泡轮廓参与分行，尾尖保留说话者锚点；几何测试指出尾线交叉、保护区遮挡、文本越框。读序蒙版按作者设定从左到右或反向揭示，并允许手工选择歧义。",
+  "inputs_outputs": "本地 PNG/JPEG、分格与角色标注、分行脚本 → 带稳定对白 ID 的透明 SVG 字幕层、合成 PNG 校样及可携原图重开的工程。",
+  "distinct_from_related_projects": "Typecase Proof 检查字体字偶，走台册检查人物运动轨迹；本题将页面、原话轮次和说话者保持对应，以可编辑对白图层交付。漫画、对白框、comic lettering 均做定向复核。",
+  "project_path": "balloon-blocking-room--88ba674b--p12",
+  "work_branch": "lab/20261202-88ba674b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:40:51.028699+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-88ba674b",
+  "project_id": "20261202-88ba674b-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "name": "回不到原调的合唱",
+  "category": "G",
+  "claim_event_id": "88ba674b-initial-3b2a2375-P13",
+  "claim_sequence": 1340,
+  "transaction_id": "88ba674b-initial-3b2a2375",
+  "based_on_coordination_commit": "3b2a237578e827be9e31b7fb3df0bcaa524da7e4",
+  "purpose": "带室内合唱团排练纯律的指挥、学习和声的学生。",
+  "main_user_action": "写一段带声部、频率比和延音线的小谱，听五个和弦走回主和弦；锁住末尾主音，沿谱面找出导致无法闭合的延音，再亲手释放它重唱。",
+  "core_mechanism": "把音符与频率锚点连成有理数乘法约束图，按谱面顺序逐条加入和弦、延音和闭合边。遇到第一条比值冲突的边，先前图一致，所有连接其两端的路径有相同乘积；用 BFS 取边数最少的既有路径，加上新边形成当前谱前缀的最短矛盾回路。给出源行号、方向及累乘比，修改延音后重编译并按拍位合成。",
+  "inputs_outputs": "文本谱（anchor、chord、hold、close）和起音 Hz → 漂移版 WAV、逐声部精确比值表；加上冲突闭合指令后给出带行号回路与音分差。释放选定的 hold 后可导出修订的排练音轨。",
+  "distinct_from_related_projects": "20261201-c345d13252-P13 音律排谱器渲染给定音阶；comma-grid--62de97--p03 做温律投影。本题让同名音沿声部路径变化，在首条不一致约束处输出已读谱前缀的最短矛盾回路，释放其中一条延音后可重编译重唱。",
+  "project_path": "comma-pump-choir--88ba674b--p13",
+  "work_branch": "lab/20261202-88ba674b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:40:51.028699+00:00"
+}

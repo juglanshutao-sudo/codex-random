@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-88ba674b",
+  "project_id": "20261202-88ba674b-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "name": "四人两绳的分数舞台",
+  "category": "G",
+  "claim_event_id": "88ba674b-initial-3b2a2375-P15",
+  "claim_sequence": 1342,
+  "transaction_id": "88ba674b-initial-3b2a2375",
+  "based_on_coordination_commit": "3b2a237578e827be9e31b7fb3df0bcaa524da7e4",
+  "purpose": "数学社团的四名持绳者及给出口令的第五名学生。",
+  "main_user_action": "对两条绳下达换位和四分之一转口令，合上历史面板，仅凭场上分数生成解缠口令。另一组使用打印舞步卡在真实绳上复演。",
+  "core_mechanism": "从水平初态 0/1 建立有理缠结。右端一次规定方向的换位把 x 变成 x+1，四分之一转把 x 变成 −1/x。规约射影整数对并保存端点和上下交叉的图形历史；由当前分数用欧几里得式步骤编成解缠舞步。",
+  "inputs_outputs": "SWAP、ROTATE 串或目标分数 → 标端点的原始绳图、每步最简分数、两套舞步的等价结论和可打印的仅用正向口令的解缠卡。",
+  "distinct_from_related_projects": "20261201-fadabdc2-P16 Knotfolio 从 Artin 辫字按原历史逆解。本题限四固定端点的有理缠结；无原历史时仍能根据分数给出一份正向解缠口令。",
+  "project_path": "tangle-fraction-stage--88ba674b--p15",
+  "work_branch": "lab/20261202-88ba674b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:40:51.028699+00:00"
+}

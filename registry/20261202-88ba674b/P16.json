@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-88ba674b",
+  "project_id": "20261202-88ba674b-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "name": "不能拆散的展墙",
+  "category": "G",
+  "claim_event_id": "88ba674b-initial-3b2a2375-P16",
+  "claim_sequence": 1343,
+  "transaction_id": "88ba674b-initial-3b2a2375",
+  "based_on_coordination_commit": "3b2a237578e827be9e31b7fb3df0bcaa524da7e4",
+  "purpose": "学习组合算法的学生，在单排展墙上轮流添加必须连挂的一组画。",
+  "main_user_action": "每轮给几幅画贴同色标签，要求它们连续挂在墙上；在剩下的全部可能中重排 P 组或翻转 Q 组。当新标签无解时，取下冲突卡中的任意一张，查看恢复的展墙。",
+  "core_mechanism": "用带唯一展品 ID 的 PQ 树紧凑表示所有线性顺序。每个标签对应一次 consecutive-ones 约简；按树结构计算可行挂法数、输出一条叶序。失败时回放约束并求按删除单条计的极小不可满足子族。 以根化 PQ 树的完整 P/Q 约简实现空、满、部分标记与边界对齐；允许每个子集重扫整树，验证选择接受范围内的所有二值输入。",
+  "inputs_outputs": "展品列表及逐轮标签子集 → 每轮 PQ 树、精确可行数、可操作的展墙；冲突时给出一组不可同存的卡及每张删除后的可行挂法。",
+  "distinct_from_related_projects": "20261201-7cd83307-P14 Permutation Press 编译给定的置换谱，20261202-d5305138-P12 从时间偏序搜一种合法线性化。展墙同时保存所有满足集合连续性的排列，能沿树生成不同挂法。",
+  "project_path": "consecutive-gallery--88ba674b--p16",
+  "work_branch": "lab/20261202-88ba674b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:40:51.028699+00:00"
+}

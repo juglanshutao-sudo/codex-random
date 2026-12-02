@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-88ba674b",
+  "project_id": "20261202-88ba674b-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "name": "檐下风弦 · Eave Strings",
+  "category": "A",
+  "claim_event_id": "88ba674b-initial-3b2a2375-P11",
+  "claim_sequence": 1338,
+  "transaction_id": "88ba674b-initial-3b2a2375",
+  "based_on_coordination_commit": "3b2a237578e827be9e31b7fb3df0bcaa524da7e4",
+  "purpose": "愿意用手势谱写一段有起伏、有余韵的声音小品的听众。",
+  "main_user_action": "沿时间轴画一阵风的强弱与转向，给四组方向各异的弦调音，试听后擦掉或重画一段；让风停下，听尾音散尽，压制一张有谱图的声卡。",
+  "core_mechanism": "每股风投影至各弦的迎风方向。局部风速选择接近的泛音区，通过进入和退出的不同阈值及带时间常数的包络迁移，可从一根弦的高泛音听到另一侧弦的接替。固定种子只扰动微小阵风。",
+  "inputs_outputs": "时间曲线、四组弦的方向音高和随机种子 → 真实立体声播放、可暂停的泛音轨迹、带余音的 PCM WAV、可重开的风谱 JSON。",
+  "distinct_from_related_projects": "Bridge Resonance 用共享琴桥产生双弦散射，Octave Rails 比较调音拍频；本题由连续风向筛出发声弦，以带迟滞的泛音生成声景。",
+  "project_path": "eave-strings--88ba674b--p11",
+  "work_branch": "lab/20261202-88ba674b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:40:51.028699+00:00"
+}
