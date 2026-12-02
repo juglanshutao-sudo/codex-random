@@ -31,64 +31,86 @@ def resolve(term, subst):
     return term
 
 
+def parts(term, subst):
+    """Separate the bottom/tail from its flat sequence of value types."""
+    values = []
+    term = resolve(term, subst)
+    while isinstance(term, Cell):
+        values.append(resolve(term.value, subst))
+        term = resolve(term.rest, subst)
+    values.reverse()
+    return term, values
+
+
+def map_atoms(term, subst, transform):
+    base, values = parts(term, subst)
+    result = transform(base)
+    for value in values:
+        result = Cell(result, transform(value))
+    return result
+
+
 def walk(term, subst):
-    term = resolve(term, subst)
-    if isinstance(term, Cell):
-        return Cell(walk(term.rest, subst), walk(term.value, subst))
-    return term
+    return map_atoms(term, subst, lambda atom: atom)
 
 
-def contains(term, needle, subst):
-    term = resolve(term, subst)
+def bind(variable, term, subst):
+    # Cell values are scalar types. Only the row's tail can contain a row variable.
     if isinstance(term, Cell):
-        return contains(term.rest, needle, subst) or contains(term.value, needle, subst)
-    return term == needle
+        tail = term
+        while isinstance(tail, Cell):
+            tail = resolve(tail.rest, subst)
+        if tail == variable:
+            raise Mismatch('incompatible stack heights (cyclic stack row)')
+    subst[variable] = term
 
 
 def unify(left, right, subst):
-    left, right = resolve(left, subst), resolve(right, subst)
-    if left == right:
-        return
-    if isinstance(left, Var):
-        if contains(right, left, subst):
-            raise Mismatch('incompatible stack heights (cyclic stack row)')
-        subst[left] = right
-    elif isinstance(right, Var):
-        unify(right, left, subst)
-    elif isinstance(left, Cell) and isinstance(right, Cell):
-        unify(left.value, right.value, subst)
-        unify(left.rest, right.rest, subst)
-    else:
-        raise Mismatch(f'incompatible types: {left} and {right}')
+    pending = [(left, right)]
+    while pending:
+        left, right = (resolve(value, subst) for value in pending.pop())
+        if left is right:
+            continue
+        if isinstance(left, Cell) and isinstance(right, Cell):
+            pending.extend([(left.rest, right.rest), (left.value, right.value)])
+        elif isinstance(left, Var):
+            if left != right:
+                bind(left, right, subst)
+        elif isinstance(right, Var):
+            bind(right, left, subst)
+        elif isinstance(left, Cell) or isinstance(right, Cell):
+            raise Mismatch('incompatible stack heights')
+        elif left != right:
+            raise Mismatch(f'incompatible types: {left} and {right}')
 
 
 def instance(effect):
     names = {}
 
-    def fresh(term):
-        if isinstance(term, Cell):
-            return Cell(fresh(term.rest), fresh(term.value))
-        if isinstance(term, Var):
-            if term not in names:
-                names[term] = var(term.sort)
-            return names[term]
-        return term
+    def fresh(atom):
+        if isinstance(atom, Var):
+            if atom not in names:
+                names[atom] = var(atom.sort)
+            return names[atom]
+        return atom
 
-    return tuple(fresh(term) for term in effect)
+    return tuple(map_atoms(term, {}, fresh) for term in effect)
 
 
 def signature(effect):
     names = {}
 
-    def show(term):
-        if isinstance(term, Cell):
-            return show(term.rest) + ' ' + show(term.value)
-        if isinstance(term, Var):
-            if term.sort == 'row':
+    def show(atom):
+        if isinstance(atom, Var):
+            if atom.sort == 'row':
                 return 'ρ'
-            if term not in names:
-                names[term] = f't{len(names) + 1}'
-            return names[term]
-        return term
+            if atom not in names:
+                names[atom] = f't{len(names) + 1}'
+            return names[atom]
+        return atom
 
-    return ' -- '.join(show(term) for term in effect)
+    sides = []
+    for term in effect:
+        base, values = parts(term, {})
+        sides.append(' '.join(map(show, [base, *values])))
+    return ' -- '.join(sides)

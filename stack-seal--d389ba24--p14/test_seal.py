@@ -43,6 +43,26 @@ class SealTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'step limit'):
             execute(d, m, e, [], 3)
 
+    def test_deep_flat_stacks(self):
+        size = 1200
+        self.assertEqual(run('1 '*size + 'drop '*size + '42', []), [42])
+        source = ': deep ' + '1 '*size + '; deep true if else end'
+        program = compile_source(source)
+        self.assertEqual(signature(program[3]).count('Int'), size)
+        self.assertEqual(execute(program[0], program[1], program[3], []), [1]*size)
+        self.assertEqual(run('drop '*size, [True]*size), [])
+
+    def test_trace_reports_both_branch_exits_and_call_types(self):
+        trace = []
+        compile_source(Path('examples/choose.seal').read_text(), trace)
+        paths = {step['path'] for step in trace if step['scope']=='choose'}
+        self.assertEqual(paths, {'body', 'body/then', 'body/else'})
+        calls = [step for step in trace if step['word']=='choose']
+        self.assertEqual([step['transition'] for step in calls],
+                         ['ρ Int Int Bool -- ρ Int', 'ρ Int Bool Bool Bool -- ρ Int Bool'])
+        with self.assertRaisesRegex(ValueError, r'branch exits .then -- else.'):
+            compile_source('if dup else drop end')
+
     def test_branch_input_type(self):
         self.assertEqual(signature(compile_source('if drop else 1 + drop end')[3]),
                          'ρ Int Bool -- ρ')

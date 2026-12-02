@@ -2,13 +2,13 @@
 import argparse
 import csv
 import json
-import math
 import shutil
 import struct
 import tempfile
 from fractions import Fraction
 from pathlib import Path
 from xml.sax.saxutils import escape
+from notation import musicxml
 
 PPQ = 480
 
@@ -20,6 +20,10 @@ def integer(n, lo, hi, label):
 def text(value, label):
     if not isinstance(value, str) or not value.strip() or len(value) > 120 or any(ord(c)<32 for c in value):
         raise ValueError(f"{label}: expected a nonempty single-line name up to 120 characters")
+    for char in value:
+        code = ord(char)
+        if 0xD800 <= code <= 0xDFFF or code in (0xFFFE, 0xFFFF):
+            raise ValueError(f"{label}: U+{code:04X} cannot appear in an XML 1.0 name label")
     return value
 
 def array(value, label, lo=1, hi=128):
@@ -182,6 +186,7 @@ def build(src,out):
         target.mkdir()
         (target/'score.mid').write_bytes(midi(d,tracks,sections,end))
         (target/'score.svg').write_text(diagram(d,tracks,sections,end),encoding='utf-8')
+        musicxml(d,tracks,sections,end,PPQ).write(target/'score.musicxml', encoding='utf-8', xml_declaration=True)
         shutil.copyfile(src,target/'recipe.json')
         with (target/'events.csv').open('w',newline='',encoding='utf-8') as f:
             writer=csv.writer(f)

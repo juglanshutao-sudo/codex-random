@@ -131,14 +131,30 @@ def replay(model, steps, goal):
     return dict(zip(model.clocks[1:], map(str, values[1:])))
 
 
-def search(model, goal, budget):
+def check_reachable_report(model, report, goal):
+    if report.get('status') != 'reachable' or report.get('goal') != goal:
+        raise ValueError('report has different goal or status')
+    actual = replay(model, report['trace'], goal)
+    claimed = report['final_clocks']
+    if not isinstance(claimed, dict) or set(actual) != set(claimed):
+        raise ValueError('final_clocks must contain exactly the model clocks and @time')
+    for clock, value in claimed.items():
+        if not isinstance(value, str) or Fraction(value) != Fraction(actual[clock]):
+            raise ValueError(f'final_clocks disagrees with replay at {clock}')
+    return {'status':'verified', 'checked':'trace and final_clocks', 'final_clocks':actual}
+
+
+def search(model, goal, budget, certificate=False):
     if goal not in model.inv or budget < 1:
         raise ValueError('unknown goal or state budget < 1')
     seen = {s: [] for s in model.inv}
     blocks = Counter()
     root = dbm.intersect(dbm.point(len(model.clocks)), model.inv[model.start])
     if root is None:
-        return {'status':'unreachable', 'goal':goal, 'reason':'empty initial invariant'}
+        result = {'status':'unreachable', 'goal':goal, 'reason':'empty initial invariant'}
+        if certificate:
+            result['cover'] = encode_cover(seen)
+        return result
     root = dbm.future(root, model.inv[model.start])
     seen[model.start].append(root)
     queue = deque([(model.start, root, ())])
@@ -166,8 +182,66 @@ def search(model, goal, budget):
             if not any(dbm.included(nxt, old) for old in seen[dst]):
                 seen[dst].append(nxt)
                 queue.append((dst, nxt, path + (key,)))
-    return {'status':'unreachable', 'goal':goal, 'explored':explored,
-            'zones':{k:len(v) for k,v in seen.items()}, 'blocked_attempts':dict(blocks)}
+    result = {'status':'unreachable', 'goal':goal, 'explored':explored,
+              'zones':{k:len(v) for k,v in seen.items()}, 'blocked_attempts':dict(blocks)}
+    if certificate:
+        result['cover'] = encode_cover(seen)
+    return result
+
+
+def encode_cover(seen):
+    # At a finite horizon every attainable clock difference is bounded.
+    return {loc:[[[[bound, inclusive] for bound, inclusive in row] for row in zone]
+                 for zone in zones] for loc,zones in seen.items()}
+
+
+def decode_zone(raw, size):
+    if not isinstance(raw, list) or len(raw) != size:
+        raise ValueError('invalid cover matrix height')
+    zone = []
+    for row in raw:
+        if not isinstance(row, list) or len(row) != size:
+            raise ValueError('invalid cover matrix width')
+        for cell in row:
+            if (not isinstance(cell,list) or len(cell) != 2 or type(cell[0]) is not int
+                    or type(cell[1]) is not bool):
+                raise ValueError('invalid cover matrix bound')
+        zone.append(list(map(tuple,row)))
+    if any(zone[i][i] != dbm.ZERO for i in range(size)) or dbm.intersect(zone, []) != zone:
+        raise ValueError('cover requires consistent closed matrices')
+    return zone
+
+
+def verify_cover(model, report, goal):
+    # Check an inductive invariant. No graph traversal, memoization or path
+    # reconstruction from search is trusted here.
+    raw = report['cover']
+    if (goal not in model.inv or report.get('status') != 'unreachable' or report.get('goal') != goal
+            or not isinstance(raw,dict) or raw.keys() != model.inv.keys() or raw[goal] != []):
+        raise ValueError('incorrect goal, verdict or location set in cover')
+    zones = {}
+    for loc, items in raw.items():
+        if not isinstance(items,list):
+            raise ValueError('expected a list of zones')
+        zones[loc] = [decode_zone(z, len(model.clocks)) for z in items]
+    def require_covered(loc, zone, why):
+        if zone is not None and not any(dbm.included(zone, z) for z in zones[loc]):
+            raise ValueError(f'cover fails at {loc}: {why}')
+    start = dbm.intersect(dbm.point(len(model.clocks)), model.inv[model.start])
+    require_covered(model.start, start, 'initial state')
+    for loc, regions in zones.items():
+        for region in regions:
+            if dbm.intersect(region, model.inv[loc]) != region:
+                raise ValueError(f'cover includes valuations outside invariant in {loc}')
+            require_covered(loc, dbm.future(region, model.inv[loc]), 'delay')
+            for key in model.edges[loc]:
+                _, dst, guard, resets = model.by_id[key]
+                enabled = dbm.intersect(region, guard)
+                if enabled is not None:
+                    image = dbm.intersect(dbm.reset(enabled, resets), model.inv[dst])
+                    require_covered(dst, image, f'edge {key}')
+    return {'status':'verified', 'checked':'inductive cover excluding goal',
+            'zones_checked':sum(map(len, zones.values()))}
 
 
 def load(path):
@@ -181,16 +255,20 @@ def main():
     cli.add_argument('goal')
     cli.add_argument('--budget', type=int, default=10000)
     cli.add_argument('--replay', metavar='REPORT')
+    cli.add_argument('--certificate', action='store_true', help='include inductive cover for unreachable goals')
     args = cli.parse_args()
     try:
         m = Model(load(args.model))
         if args.replay:
             report = load(args.replay)
-            if report['goal'] != args.goal or report['status'] != 'reachable':
-                raise ValueError('report has different goal or status')
-            result = {'status':'verified','final_clocks':replay(m,report['trace'],args.goal)}
+            if not isinstance(report, dict):
+                raise ValueError('report must be an object')
+            if report.get('status') == 'unreachable':
+                result = verify_cover(m,report,args.goal)
+            else:
+                result = check_reachable_report(m,report,args.goal)
         else:
-            result = search(m,args.goal,args.budget)
+            result = search(m,args.goal,args.budget,args.certificate)
     except (OSError, ValueError, TypeError, KeyError, ZeroDivisionError) as err:
         cli.exit(2,f'zoneclock: {err}\n')
     print(json.dumps(result, ensure_ascii=False, indent=2))

@@ -1,0 +1,16 @@
+{
+  "valid": true
+}
+usage: vt.py [-h] {size,encode,rank,decode,verify} ...
+vt.py: error: receipt differs from the supplied channel input
+test_all_ranks (test_vt.VTTests.test_all_ranks) ... ok
+test_channel_binding (test_vt.VTTests.test_channel_binding) ... ok
+test_empty_and_ambiguous (test_vt.VTTests.test_empty_and_ambiguous) ... ok
+test_independent_deletion_oracle (test_vt.VTTests.test_independent_deletion_oracle) ... ok
+test_invalid (test_vt.VTTests.test_invalid) ... ok
+test_large_index (test_vt.VTTests.test_large_index) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.179s
+
+OK

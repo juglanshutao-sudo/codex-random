@@ -56,6 +56,36 @@ class Tests(unittest.TestCase):
             self.assertEqual(cli("correct",model,source,new).returncode,2)
             self.assertEqual(new.read_bytes(),before)
 
+    def test_malformed_models_fail_cleanly(self):
+        good = snapshot(self.rows,[])
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp=Path(tmp)
+            item=tmp/"item"; model=tmp/"model"; out=tmp/"existing"
+            item.write_text(json.dumps(dict(id="q",text="fee")))
+            out.write_bytes(b"KEEP")
+            cases=[None, [], {}, dict(good,format=True), dict(good,rows=[None]),
+                   dict(good,rows=self.rows+self.rows), dict(good,history={}),
+                   dict(good,history=[dict(id=[],before=None,after="a",parent="q")]),
+                   dict(good,revision="bad")]
+            for model_data in cases:
+                with self.subTest(model=model_data):
+                    model.write_text(json.dumps(model_data))
+                    proc=subprocess.run([sys.executable,str(Path(__file__).with_name("desk.py")),
+                                         "predict",model,item,out],capture_output=True,text=True)
+                    self.assertEqual(proc.returncode,2)
+                    self.assertIn("model",proc.stderr)
+                    self.assertNotIn("Traceback",proc.stderr)
+                    self.assertEqual(out.read_bytes(),b"KEEP")
+
+    def test_curve_fixed_point_matches_routing(self):
+        from curve import measure
+        inside=[dict(id="x",text="fee fee",label="billing")]
+        outside=[dict(id="y",text="mail card mail",label="unknown")]
+        result=measure(self.rows,inside,outside,[4,1024])
+        auto=[r["id"] for r in outside if self.router.predict(r)["decision"]=="route"]
+        self.assertEqual(result["curve"][0]["outside_false_accept_ids"],auto)
+        self.assertLessEqual(result["curve"][1]["inside_routed"],result["curve"][0]["inside_routed"])
+
     def test_model_digest_and_ids(self):
         version=snapshot(self.rows,[])["revision"]
         self.assertEqual(version,snapshot(self.rows,[])["revision"])

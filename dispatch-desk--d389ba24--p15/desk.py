@@ -53,6 +53,8 @@ def read_rows(path, labeled=False):
         if not isinstance(row, dict) or any(not isinstance(row.get(k), str)
                 or not row[k].strip() for k in keys):
             raise ValueError(f"{path}:{n}: expected nonempty strings {keys}")
+        if "source" in row and not isinstance(row["source"], str):
+            raise ValueError(f"{path}:{n}: expected a string source")
         if row["id"] in seen:
             raise ValueError(f"{path}:{n}: duplicate ID {row['id']}")
         seen.add(row["id"])
@@ -83,7 +85,7 @@ class Router:
             raise ValueError("training requires at least two classes")
         self.normalizer = {c: v.total() + len(self.vocab) for c,v in self.term_counts.items()}
 
-    def predict(self, row):
+    def predict(self, row, *, minimum_odds=4.0):
         terms = Counter(tokens(row["text"]))
         known = {t:n for t,n in terms.items() if t in self.vocab}
         def likelihood(c, t):
@@ -99,7 +101,7 @@ class Router:
         reasons = []
         if known_count < 2 or coverage < 0.35:
             reasons.append("insufficient_known_terms")
-        if margin < math.log(4):
+        if margin < math.log(minimum_odds):
             reasons.append("close_scores")
         factors = sorted((dict(term=t, count=k, log_odds=k*(likelihood(top,t)-likelihood(other,t)),
                                winner_examples=self.sources[top].get(t,[])[:3],
@@ -119,10 +121,41 @@ def snapshot(rows, changes):
 
 def load_model(path):
     obj=json.loads(Path(path).read_text(encoding="utf-8"))
-    revision=obj.pop("revision")
-    if obj["format"] != 1 or revision != digest(obj):
-        raise ValueError("unsupported or inconsistent model snapshot")
-    return dict(obj,revision=revision)
+    fields = {"format", "rows", "history", "revision"}
+    if not isinstance(obj, dict) or set(obj) != fields:
+        raise ValueError("invalid model snapshot: expected format, rows, history and revision")
+    if type(obj["format"]) is not int or obj["format"] != 1:
+        raise ValueError("unsupported model snapshot format")
+    rows = obj["rows"]
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("invalid model rows: expected a nonempty list")
+    ids = set()
+    labels = set()
+    for pos, row in enumerate(rows):
+        if (not isinstance(row, dict) or any(not isinstance(row.get(k), str)
+                or not row[k].strip() for k in ("id", "text", "label"))
+                or row["id"] in ids or not tokens(row["text"])
+                or ("source" in row and not isinstance(row["source"], str))):
+            raise ValueError(f"invalid model training row at index {pos}")
+        ids.add(row["id"])
+        labels.add(row["label"])
+    if len(labels) < 2:
+        raise ValueError("invalid model rows: at least two classes required")
+    history = obj["history"]
+    if not isinstance(history, list):
+        raise ValueError("invalid model history: expected a list")
+    for pos, event in enumerate(history):
+        if (not isinstance(event, dict) or set(event) != {"id","before","after","parent"}
+                or not isinstance(event["id"],str) or event["id"] not in ids
+                or not isinstance(event["after"],str) or not event["after"].strip()
+                or (event["before"] is not None and not isinstance(event["before"], str))
+                or not isinstance(event["parent"],str)
+                or not re.fullmatch("[0-9a-f]{64}",event["parent"])):
+            raise ValueError(f"invalid model history at index {pos}")
+    body = {k:v for k,v in obj.items() if k != "revision"}
+    if obj["revision"] != digest(body):
+        raise ValueError("inconsistent model revision digest")
+    return obj
 
 
 def dumps(value):

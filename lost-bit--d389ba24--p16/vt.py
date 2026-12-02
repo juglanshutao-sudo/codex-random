@@ -1,6 +1,7 @@
 """Binary VT deletion decoder and lexicographic enumerative codec."""
 import argparse
 import json
+from math import gcd, isqrt
 from pathlib import Path
 
 
@@ -42,7 +43,7 @@ def decode(n, a, received):
                 received_moment=weighted, deficiency=delta, weight=weight)
 
 
-def verify(c):
+def verify(c, *, expected_input=None):
     """Check certificate by recomputing membership, deletion and maximal run."""
     if not isinstance(c, dict) or c.get("format") != "lost-bit/1":
         raise ValueError("unknown certificate format")
@@ -50,6 +51,12 @@ def verify(c):
     require_class(n, a)
     require_bits(word, n)
     require_bits(shorter, n - 1)
+    if expected_input is not None:
+        expected_n, expected_a, expected_word = expected_input
+        require_class(expected_n, expected_a)
+        require_bits(expected_word, expected_n - 1)
+        if (n, a, shorter) != (expected_n, expected_a, expected_word):
+            raise ValueError("receipt differs from the supplied channel input")
     lo, hi = c["first_position"], c["last_position"]
     if type(lo) is not int or type(hi) is not int or not (1 <= lo <= hi <= n):
         raise ValueError("invalid claimed deletion interval")
@@ -66,6 +73,41 @@ def verify(c):
     if any(type(c[k]) is not int or c[k] != value for k, value in expected.items()):
         raise ValueError("incorrect arithmetic witness")
     return True
+
+
+def divisors(number):
+    for d in range(1, isqrt(number) + 1):
+        if number % d == 0:
+            yield d
+            if d != number // d:
+                yield number // d
+
+
+def mobius(number):
+    sign = 1
+    p = 2
+    while p*p <= number:
+        if number % p == 0:
+            number //= p
+            if number % p == 0:
+                return 0
+            sign = -sign
+        p += 1
+    return -sign if number > 1 else sign
+
+
+def class_size(n, a):
+    """Evaluate the VT count using odd divisors and integer Ramanujan sums."""
+    require_class(n, a)
+    if n > 10000:
+        raise ValueError("exact decimal size output supports n <= 10000")
+    mod = n + 1
+    total = 0
+    for d in divisors(mod):
+        if d % 2:
+            coefficient = sum(k * mobius(d // k) for k in divisors(gcd(d, a)))
+            total += coefficient << (mod // d)
+    return total // (2*mod)
 
 
 class Codebook:
@@ -121,23 +163,31 @@ def main():
         if cmd != "verify":
             action.add_argument("n", type=int)
             action.add_argument("a", type=int)
+        else:
+            action.add_argument("--expect", nargs=3, metavar=("N", "A", "RECEIVED"),
+                                help="compare receipt against separately known input")
         for operand in operands:
             action.add_argument(operand, type=int if operand == "index" else str)
     args = parser.parse_args()
     try:
         if args.cmd == "verify":
-            verify(json.loads(Path(args.certificate).read_text(encoding="utf-8")))
+            channel_input = None
+            if args.expect is not None:
+                n, a, received = args.expect
+                channel_input = int(n), int(a), received
+            verify(json.loads(Path(args.certificate).read_text(encoding="utf-8")),
+                   expected_input=channel_input)
             result = {"valid": True}
         elif args.cmd == "decode":
             result = decode(args.n, args.a, args.received)
+        elif args.cmd == "size":
+            result = {"size": class_size(args.n, args.a)}
         else:
             book = Codebook(args.n, args.a)
             if args.cmd == "rank":
                 result = {"index": book.rank(args.word)}
-            elif args.cmd == "encode":
-                result = {"word": book.unrank(args.index)}
             else:
-                result = {"size": book.size}
+                result = {"word": book.unrank(args.index)}
         print(json.dumps(result, indent=2))
     except (KeyError, ValueError, OSError) as exc:
         parser.error(str(exc))

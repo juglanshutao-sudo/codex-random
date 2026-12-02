@@ -107,20 +107,25 @@ def literal(word):
     return None
 
 
-def infer(body, words):
+def infer(body, words, trace=None, scope="entry"):
     start = var('row')
     substitutions = {}
 
-    def sequence(nodes, state):
+    def sequence(nodes, state, path):
         for node in nodes:
             tok = node.token if isinstance(node, Branch) else node
+            before = state
             try:
                 if isinstance(node, Branch):
                     rest = var('row')
                     unify(state, Cell(rest, 'Bool'), substitutions)
-                    yes = sequence(node.yes, rest)
-                    no = sequence(node.no, rest)
-                    unify(yes, no, substitutions)
+                    yes = sequence(node.yes, rest, path + '/then')
+                    no = sequence(node.no, rest, path + '/else')
+                    try:
+                        unify(yes, no, substitutions)
+                    except Mismatch as exc:
+                        exits = signature((walk(yes, substitutions), walk(no, substitutions)))
+                        raise tok.error(f'{exc}; branch exits (then -- else): {exits}') from None
                     state = yes
                 elif (lit := literal(tok.word)) is not None:
                     state = Cell(state, lit[1])
@@ -132,18 +137,22 @@ def infer(body, words):
                     raise tok.error('unknown word; definitions must precede use')
             except Mismatch as exc:
                 raise tok.error(str(exc)) from None
+            if trace is not None:
+                transition = signature((walk(before, substitutions), walk(state, substitutions)))
+                trace.append(dict(scope=scope, path=path, line=tok.line, column=tok.col,
+                                  word=tok.word, transition=transition))
         return state
 
-    end = sequence(body, start)
+    end = sequence(body, start, "body")
     return walk(start, substitutions), walk(end, substitutions)
 
 
-def compile_source(source):
+def compile_source(source, trace=None):
     definitions, main = parse(source)
     words = dict(BUILTINS)
     for name, body in definitions.items():
-        words[name] = infer(body, words)
-    return definitions, main, words, infer(main, words)
+        words[name] = infer(body, words, trace, name)
+    return definitions, main, words, infer(main, words, trace)
 
 
 def execute(definitions, main, entry_effect, values, limit=100_000):
@@ -195,17 +204,22 @@ def execute(definitions, main, entry_effect, values, limit=100_000):
 
 def cli():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['check', 'run'])
+    parser.add_argument('mode', choices=['check', 'trace', 'run'])
     parser.add_argument('source', type=Path)
     parser.add_argument('--input', default='[]', help='bottom-to-top JSON array')
     parser.add_argument('--steps', default=100_000, type=int)
     args = parser.parse_args()
     try:
-        defs, main, types, entry = compile_source(args.source.read_text(encoding='utf8'))
+        trace = [] if args.mode == 'trace' else None
+        defs, main, types, entry = compile_source(args.source.read_text(encoding='utf8'), trace)
         if args.mode == 'check':
             for name in defs:
                 print(f'{name}: {signature(types[name])}')
             print('entry:', signature(entry))
+        elif args.mode == 'trace':
+            print(json.dumps({'steps': trace, 'contracts': {
+                name: signature(types[name]) for name in defs}, 'entry': signature(entry)},
+                ensure_ascii=False, indent=2))
         else:
             values = json.loads(args.input)
             print(json.dumps(execute(defs, main, entry, values, args.steps)))
