@@ -10,24 +10,32 @@ import json
 import math
 import re
 import sys
-from bisect import bisect_left
+import tempfile
+from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 from pathlib import Path
 from typing import Optional
 
 
-VERSION = "1.0"
+VERSION = "3.0"
 GRAVITY = 9.80665
-FACTORS = {"Pa": 1.0, "hPa": 100.0, "mbar": 100.0, "kPa": 1000.0,
-           "bar": 100000.0, "psi": 6894.757293168}
+G_EXACT = Fraction("9.80665")
+MICROSECOND = timedelta(microseconds=1)
+FACTORS = {"Pa": 1, "hPa": 100, "mbar": 100, "kPa": 1000,
+           "bar": 100000, "psi": Fraction("6894.757293168")}
 STAMP = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9]{2}:[0-9]{2}:[0-9]{2}"
                    r"(?:\.[0-9]{1,6})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])")
 ROW_FIELDS = ["water_record", "water_time_raw", "water_pressure_raw", "utc", "water_pa",
               "water_group_records", "status", "flags", "left_utc", "left_records", "left_pa",
               "right_utc", "right_records", "right_pa", "span_s", "right_weight", "air_pa",
               "differential_pa", "head_m"]
+BUNDLE_FILES = ("heads.csv", "barometer.csv", "coverage.csv", "summary.json")
+COVERAGE_FIELDS = ["interval", "left_utc", "left_records", "right_utc", "right_records",
+                   "span_s", "support", "water_rows_inside", "first_water_utc", "last_water_utc"]
 AIR_FIELDS = ["record", "time_raw", "pressure_raw", "utc", "air_pa", "status", "group_records"]
 
 
@@ -51,10 +59,15 @@ def utc_text(stamp):
 
 def pressure_pa(value, factor):
     try:
-        pressure = float(value) * factor
-    except (ValueError, OverflowError):
+        number = Decimal(value.strip())
+        if not number.is_finite() or number <= 0:
+            return None
+        approximate = float(number) * float(factor)
+        if not math.isfinite(approximate) or approximate <= 0:
+            return None
+        return Fraction(number) * factor
+    except (ValueError, OverflowError, InvalidOperation):
         return None
-    return pressure if math.isfinite(pressure) and pressure > 0 else None
 
 
 def object_keys(obj, keys, name):
@@ -110,13 +123,13 @@ class Sample:
     time_raw: str
     pressure_raw: str
     utc: Optional[datetime]
-    pa: Optional[float]
+    pa: Optional[Fraction]
 
 
 @dataclass
 class Group:
     records: str
-    pa: Optional[float]
+    pa: Optional[Fraction]
     issue: str
     count: int
 
@@ -170,6 +183,36 @@ def air_ledger(rows, groups):
                "group_records": g.records if g else ""}
 
 
+def interval_issue(left, right, span, max_gap):
+    if left.issue or right.issue:
+        return "air_" + (left.issue or right.issue)
+    return "gap_too_wide" if span > max_gap else ""
+
+
+def coverage_ledger(water, times, groups, max_gap):
+    """Open intervals describe the barometer's support between exact observations."""
+    water_times = sorted(row.utc for row in water if row.utc is not None)
+    boundaries = [None, *times, None]
+    for left, right in zip(boundaries, boundaries[1:]):
+        start = bisect_right(water_times, left) if left else 0
+        end = bisect_left(water_times, right) if right else len(water_times)
+        span = None
+        if left is None and right is None:
+            kind, support = "all", "no_air_times"
+        elif left is None or right is None:
+            kind = "before_first" if left is None else "after_last"
+            support = "outside_coverage"
+        else:
+            kind = "between"
+            span = (right - left).total_seconds()
+            support = interval_issue(groups[left], groups[right], span, max_gap) or "interpolatable"
+        yield {"interval": kind, "left_utc": utc_text(left), "left_records": groups[left].records if left else "",
+               "right_utc": utc_text(right), "right_records": groups[right].records if right else "",
+               "span_s": span, "support": support, "water_rows_inside": end - start,
+               "first_water_utc": utc_text(water_times[start]) if end > start else "",
+               "last_water_utc": utc_text(water_times[end-1]) if end > start else ""}
+
+
 def match_air(stamp, times, groups, max_gap, result, flags):
     i = bisect_left(times, stamp)
     exact = i < len(times) and times[i] == stamp
@@ -187,21 +230,19 @@ def match_air(stamp, times, groups, max_gap, result, flags):
         return "outside_coverage", None
     span = (right - left).total_seconds()
     result["span_s"] = span
-    for t in (left, right):
-        if groups[t].issue:
-            return "air_" + groups[t].issue, None
-    if span > max_gap:
-        return "gap_too_wide", None
+    issue = interval_issue(groups[left], groups[right], span, max_gap)
+    if issue:
+        return issue, None
     a, b = groups[left].pa, groups[right].pa
     if exact:
         result["right_weight"] = 0
         return "exact", a
-    weight = (stamp - left) / (right - left)
+    weight = Fraction((stamp - left) // MICROSECOND, (right - left) // MICROSECOND)
     result["right_weight"] = weight
     return "interpolated", a + (b - a) * weight
 
 
-def compensate(row, waters, times, groups, cfg):
+def compensate(row, waters, times, groups, max_gap, weight_density):
     result = {"water_record": row.number, "water_time_raw": row.time_raw,
               "water_pressure_raw": row.pressure_raw, "utc": utc_text(row.utc), "water_pa": row.pa}
     if row.utc is None:
@@ -213,12 +254,12 @@ def compensate(row, waters, times, groups, cfg):
     if water.issue:
         status = "water_" + water.issue
     else:
-        status, air = match_air(row.utc, times, groups, cfg["max_gap_s"], result, flags)
+        status, air = match_air(row.utc, times, groups, max_gap, result, flags)
         if air is not None:
             diff = row.pa - air
-            head = diff / (cfg["density_kg_m3"] * GRAVITY)
+            head = diff / weight_density
             result.update(air_pa=air, differential_pa=diff)
-            if math.isfinite(head):
+            if abs(head) <= sys.float_info.max:
                 result["head_m"] = head
                 if head < 0:
                     flags.append("negative_head")
@@ -232,7 +273,12 @@ def write_table(path, fields, rows):
     with path.open("x", encoding="utf-8", newline="") as fh:
         out = csv.DictWriter(fh, fields, lineterminator="\n")
         out.writeheader()
-        out.writerows(rows)
+        for row in rows:
+            # Rational arithmetic determines signs and equality. Round only for CSV display.
+            for key, value in row.items():
+                if isinstance(value, Fraction):
+                    row[key] = Decimal(value.numerator) / Decimal(value.denominator)
+            out.writerow(row)
 
 
 def run(config_path, dest):
@@ -247,9 +293,11 @@ def run(config_path, dest):
     counts, flags = Counter(), Counter()
     air_counts = Counter()
 
+    weight_density = Fraction(str(cfg["density_kg_m3"])) * G_EXACT
+
     def water_output():
         for row in water:
-            item = compensate(row, waters, times, groups, cfg)
+            item = compensate(row, waters, times, groups, cfg["max_gap_s"], weight_density)
             counts[item["status"]] += 1
             flags.update(filter(None, item.get("flags", "").split("|")))
             yield item
@@ -264,6 +312,7 @@ def run(config_path, dest):
     try:
         write_table(dest / "heads.csv", ROW_FIELDS, water_output())
         write_table(dest / "barometer.csv", AIR_FIELDS, air_output())
+        write_table(dest / "coverage.csv", COVERAGE_FIELDS, coverage_ledger(water, times, groups, cfg["max_gap_s"]))
         computed = counts["exact"] + counts["interpolated"]
         summary = {"version": VERSION, "configuration": cfg, "gravity_m_s2": GRAVITY,
                    "input_sha256": {"config": config_hash, "water": whash, "air": ahash},
@@ -275,19 +324,51 @@ def run(config_path, dest):
             json.dump(summary, fh, indent=2, ensure_ascii=False, allow_nan=False)
             fh.write("\n")
     except BaseException:
-        for name in ("heads.csv", "barometer.csv", "summary.json"):
+        for name in BUNDLE_FILES:
             (dest / name).unlink(missing_ok=True)
         dest.rmdir()
         raise
     return summary
 
 
+def file_hash(path):
+    hasher = hashlib.sha256()
+    with path.open("rb") as fh:
+        for block in iter(lambda: fh.read(1024 * 1024), b""):
+            hasher.update(block)
+    return hasher.digest()
+
+
+def verify(config, bundle):
+    recorded = json.loads((bundle / "summary.json").read_text(encoding="utf-8"))
+    if not isinstance(recorded, dict) or recorded.get("version") != VERSION:
+        raise InputError(f"use the original software version; this verifier expects {VERSION}")
+    with tempfile.TemporaryDirectory(prefix="wellhead-verify-") as tmp:
+        replay = Path(tmp) / "replay"
+        expected = run(config, replay)
+        recorded_hashes = recorded.get("input_sha256")
+        if not isinstance(recorded_hashes, dict):
+            raise InputError("summary.json has no valid input_sha256 object")
+        sources = [key for key, h in expected["input_sha256"].items() if recorded_hashes.get(key) != h]
+        if sources:
+            raise InputError(f"input hash differs from summary.json: {', '.join(sources)}")
+        changed = [name for name in BUNDLE_FILES if file_hash(replay / name) != file_hash(bundle / name)]
+        if changed:
+            raise InputError(f"saved files differ from replay: {', '.join(changed)}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path, help="JSON mapping and deployment settings")
-    parser.add_argument("--out", type=Path, required=True, help="new output directory in an existing parent")
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--out", type=Path, help="new output directory in an existing parent")
+    action.add_argument("--verify", type=Path, help="replay and compare an existing bundle without modifying it")
     args = parser.parse_args()
     try:
+        if args.verify:
+            verify(args.config, args.verify)
+            print(f"Verified 3 source hashes and {len(BUNDLE_FILES)} reproduced files: {args.verify}")
+            return
         summary = run(args.config, args.out)
     except (ValueError, OverflowError, csv.Error, OSError) as exc:
         parser.exit(2, f"wellhead: {exc}\n")
@@ -295,7 +376,7 @@ def main():
           f"missing: {summary['uncomputed_rows']}")
     for status, count in summary["water_status"].items():
         print(f"  {status:<24} {count}")
-    print(f"Bundle: {args.out} (heads.csv, barometer.csv, summary.json)")
+    print(f"Bundle: {args.out} ({', '.join(BUNDLE_FILES)})")
 
 
 if __name__ == "__main__":

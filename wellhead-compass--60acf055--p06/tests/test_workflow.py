@@ -29,9 +29,9 @@ class Workflow(unittest.TestCase):
         self.dest = self.root / "out"
         self.settings = json.loads(self.config.read_text())
 
-    def invoke(self, ok=True):
+    def invoke(self, ok=True, verify=False):
         proc = subprocess.run([sys.executable, "-B", str(ROOT / "wellhead.py"), str(self.config),
-                               "--out", str(self.dest)], capture_output=True, text=True)
+                               "--verify" if verify else "--out", str(self.dest)], capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0 if ok else 2, proc.stderr)
         self.assertNotIn("Traceback", proc.stderr)
         return proc
@@ -103,6 +103,18 @@ class Workflow(unittest.TestCase):
         self.assertEqual(float(row["right_weight"]), 0.25)
         self.assertAlmostEqual(float(row["head_m"]), 2, places=10)
 
+    def test_cross_unit_zero_does_not_raise_negative_head(self):
+        self.series("station.csv", [(STAMP, "1024.130"), ("2026-09-01T01:05:00Z", "1024.130")])
+        self.series("well.csv", [(STAMP, "102.413"), ("2026-09-01T01:01:00Z", "102.413"),
+                                 ("2026-09-01T01:02:00Z", "102.412")])
+        self.invoke()
+        rows = table(self.dest / "heads.csv")
+        self.assertEqual([(r["status"], r["differential_pa"], r["flags"]) for r in rows],
+                         [("exact", "0", ""), ("interpolated", "0", ""),
+                          ("interpolated", "-1", "negative_head")])
+        self.assertEqual(rows[0]["head_m"], rows[1]["head_m"])
+        self.assertEqual(float(rows[0]["head_m"]), 0)
+
     def test_coverage_and_contaminated_timestamps(self):
         self.series("station.csv", [(STAMP, 1000), ("2026-09-01T01:01:00Z", 1000),
                                     ("2026-09-01T01:01:00Z", "NaN"), ("2026-09-01T01:02:00Z", 1002)])
@@ -167,6 +179,43 @@ class Workflow(unittest.TestCase):
             self.assertFalse(self.dest.exists())
         (self.data / "well.csv").write_bytes(original)
         self.invoke()
+
+    def test_coverage_identifies_unsupported_open_intervals(self):
+        self.invoke()
+        ledger = table(self.dest / "coverage.csv")
+        self.assertEqual([r["support"] for r in ledger],
+                         ["outside_coverage", "interpolatable", "air_invalid_pressure", "air_invalid_pressure",
+                          "air_conflict", "air_conflict", "gap_too_wide", "outside_coverage"])
+        self.assertEqual([int(r["water_rows_inside"]) for r in ledger], [0, 1, 1, 0, 0, 0, 2, 1])
+        gap = ledger[-2]
+        self.assertEqual((gap["left_records"], gap["right_records"], gap["span_s"]), ("8", "9", "3600.0"))
+        self.assertEqual(gap["first_water_utc"], "2026-09-01T02:01:00Z")
+        self.assertEqual(gap["last_water_utc"], "2026-09-01T02:15:00Z")
+
+    def test_coverage_without_placeable_air(self):
+        self.series("station.csv", [("bad", 999)])
+        self.invoke()
+        row, = table(self.dest / "coverage.csv")
+        self.assertEqual((row["interval"], row["support"], row["water_rows_inside"]), ("all", "no_air_times", "12"))
+
+    def test_replay_verifies_content_and_preserves_evidence(self):
+        self.invoke()
+        original = {p: p.read_bytes() for p in self.dest.iterdir()}
+        self.assertIn("4 reproduced files", self.invoke(verify=True).stdout)
+        heads = self.dest / "heads.csv"
+        edited = original[heads].replace(b"1.25", b"8.88")
+        self.assertNotEqual(edited, original[heads])
+        heads.write_bytes(edited)
+        self.assertIn("heads.csv", self.invoke(verify=True, ok=False).stderr)
+        self.assertEqual(heads.read_bytes(), edited)
+        heads.write_bytes(original[heads])
+        water = self.data / "well.csv"
+        raw = water.read_bytes()
+        water.write_bytes(raw.replace(b"submerged", b"annotation changed"))
+        self.assertIn("input hash differs from summary.json: water", self.invoke(verify=True, ok=False).stderr)
+        water.write_bytes(raw)
+        self.invoke(verify=True)
+        self.assertEqual({p: p.read_bytes() for p in self.dest.iterdir()}, original)
 
     def test_rerun_preserves_old_bundle(self):
         self.invoke()
