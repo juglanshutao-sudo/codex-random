@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Marble Parish — Peg solitaire</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="mast"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="m18 1 16 17-16 17L2 18Z" fill="none" stroke="currentColor"/><path d="m18 6 11 12-11 12L7 18Z" fill="none" stroke="currentColor"/><g fill="currentColor"><circle cx="18" cy="12" r="2.2"/><circle cx="12" cy="18" r="2.2"/><circle cx="24" cy="18" r="2.2"/><circle cx="18" cy="24" r="2.2"/></g></svg><span>Marble Parish</span></div>
+<nav aria-label="Puzzle tools"><button id="rules">How to play</button><button id="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg>Print plate</button></nav></header>
+<main><section class="play" aria-labelledby="title"><p id="folio" class="eyebrow"></p><div class="title-row"><h1 id="title">Marble Parish</h1></div><div class="metadata" id="metadata"></div>
+<div class="stage" id="stage"><span class="stage-label" id="stageLabel"></span><div id="board" role="group" aria-label="Playable marble board"></div><span class="stage-scale" aria-hidden="true">+ &nbsp; + &nbsp; +</span></div>
+<div class="tools"><button id="hint" class="primary">Show a hint</button><button id="undo">↶ &nbsp;Undo</button><button id="restart">Restart</button><button id="next" class="primary" hidden>Next board →</button></div>
+<div id="notice" role="status" aria-live="polite"></div>
+</section><aside><section aria-labelledby="routeTitle"><div class="side-title"><div><p class="eyebrow">CAMPAIGN</p><h2 id="routeTitle">The parish route</h2></div><span id="progress"></span></div><div id="routes"></div><button id="custom" class="text-button">＋ &nbsp;Import a board</button></section>
+<section class="ledger"><div class="side-title"><div><p class="eyebrow">CURRENT POSITION</p><h2>Jump ledger</h2></div><span id="pegs"></span></div><div id="history"></div><button id="study" class="text-button">Study this position</button></section></aside></main>
+<dialog id="dialog"><div class="dialog-top"><span class="eyebrow">MARBLE PARISH</span><button id="close" aria-label="Close dialog">×</button></div><div id="dialogBody"></div></dialog>
+<section id="sheet" aria-label="Printable puzzle"></section>
+<script type="module" src="app.mjs"></script></body></html>
