@@ -48,11 +48,11 @@ def from_view(data, view):
     return np.fliplr(result) if view == "flat" else result
 
 
-def rendered_height(grid):
+def rendered_height(grid, width_mm, height_mm):
     # Orthographic sample of the STL's two planar faces in each relief cell.
     n,m = grid.shape
-    w = max(2,round(511*(m-1)/max(m-1,n-1))+1)
-    h = max(2,round(511*(n-1)/max(m-1,n-1))+1)
+    w = max(2, round(512 * width_mm / max(width_mm, height_mm)))
+    h = max(2, round(512 * height_mm / max(width_mm, height_mm)))
     y,x = np.meshgrid(np.linspace(0,n-1,h),np.linspace(0,m-1,w),indexing="ij")
     j = np.minimum(x.astype(int),m-2)
     i = np.minimum(y.astype(int),n-2)
@@ -89,11 +89,19 @@ def build(args, out):
     viewed = from_view(actual,args.view)
     transmitted = cal.forward(viewed)
     abs_error = np.abs(transmitted-target)
-    full = from_view(cal.forward(rendered_height(actual)),args.view)
+    surface = rendered_height(actual, geo["width_mm"], geo["height_mm"])
+    full = from_view(cal.forward(surface), args.view)
+    # Compare the printed surface against the original image at preview resolution,
+    # so reducing the mesh density cannot make the lost detail disappear from the metric.
+    reference, _ = read_image(args.image, 512)
+    reference = np.asarray(Image.fromarray(reference.astype("float32")).resize(
+        (full.shape[1], full.shape[0]), Image.Resampling.BILINEAR))
+    reference = low + (high - low)*reference if args.tone == "fit" else reference
+    spatial_error = np.abs(full-reference)
+    gray_png(spatial_error, out/"spatial-error.png")
     gray_png(full, out/"transmission.png")
     gray_png((full-low)/(high-low),out/"contrast.png")
     # Geometric shading from reconstructed top heights. This describes the relief face.
-    surface = rendered_height(actual)
     dy,dx = np.gradient(surface,geo["height_mm"]/(len(surface)-1),
                         geo["width_mm"]/(surface.shape[1]-1))
     shade = np.clip((0.45+0.55*(0.65*dx-0.25*dy+0.72)/np.sqrt(1+dx*dx+dy*dy)),0,1)
@@ -101,6 +109,9 @@ def build(args, out):
     result = {"source_image_sha256":digest(args.image),"calibration_sha256":digest(args.cal),
               "stl_sha256":digest(model),"image_width_height": [w,h],
               "mode":args.tone,"view":args.view,"layer_mm":args.layer,
+              "preview_width_height":[full.shape[1], full.shape[0]],
+              "preview_mae_pp":float(100*spatial_error.mean()),
+              "preview_p95_pp":float(100*np.quantile(spatial_error, .95)),
               "geometry":geo,"calibration":cal.description(),
               "held_out_interior_step_errors":cal.leave_one_out(),
               "vertices_below_dark_limit":int(np.sum(target<low)),

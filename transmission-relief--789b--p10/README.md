@@ -46,3 +46,7 @@ Hamp 等人在均匀光源前放置多厚度试片并在对侧测量光谱，研
 - MekaElectronics 支持 STL/3MF、线性和 Beer 曲线、图像处理以及可旋转预览。本工具只导出平板 STL，将重点放到测量范围、量化误差和正反面读图。三个参考仅用于比较设计，未引入其代码。[MekaElectronics/Lithophane-Generator，GPL-3.0](https://github.com/MekaElectronics/Lithophane-Generator)
 
 项目负责人 /root/p10。阶段结果及验收依据见 [迭代记录](evidence/iterations.md)，源码和样本绑定见 [校验清单](evidence/source.sha256)。
+
+## 网格是否保留了原作细节
+
+预览的宽高由重新打开的 STL 的毫米尺寸确定。节点误差只度量网格锚点；`preview_mae_pp` 和 `preview_p95_pp` 则把三角面内部的模拟透射与原图在同一物理比例下的线性亮度目标比较。两项均以透射率百分点计。细条纹即使在降采样时被平均掉，也会出现在空间误差指标与[误差图](examples/harbor/spatial-error.png)中。此比较仍未建模实际打印中的散射与光程偏差。

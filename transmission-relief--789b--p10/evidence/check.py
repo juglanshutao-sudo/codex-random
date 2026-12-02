@@ -35,6 +35,18 @@ with tempfile.TemporaryDirectory() as tmp:
     for name in ("contrast.png","transmission.png","relief-light.png"):
         with Image.open(out/name) as im, Image.open(ROOT/"examples/harbor"/name) as saved:
             assert np.array_equal(np.array(im),np.array(saved))
+    banner=work/"banner.png"
+    pixels = np.tile(np.arange(160) % 2 * 255, (40,1)).astype("uint8")
+    Image.fromarray(pixels).save(banner)
+    coarse=work/"coarse"
+    run("relief.py","build",banner,cal,coarse,"--width",80,"--samples",2,"--layer",0)
+    info = json.loads((coarse/"report.json").read_text())
+    assert info["preview_width_height"] == [512,128]
+    assert info["preview_mae_pp"] > info["mae_total_pp"] + 0.5
+    for filename in ("contrast.png","transmission.png","relief-light.png","spatial-error.png"):
+        with Image.open(coarse/filename) as panel:
+            assert panel.size == (512,128)
+    print("4:1 coarse mesh preserves plate aspect; spatial and node errors",info["preview_mae_pp"],info["mae_total_pp"])
     wedge=work/"wedge"
     run("relief.py","wedge",wedge,"--steps",1,2,3,4)
     _,_,tri=inspect(wedge/"wedge.stl")
