@@ -1,0 +1,64 @@
+{
+  "slug": "drift-weighing-order",
+  "mechanism": "按二进位数奇偶生成 Thue–Morse 的两组均衡取样时序，计算两组实际采样时刻幂和差，与合成读数中估出的 A−B 偏差逐项比较。",
+  "action": "计量实验设计者给出读数顺序、漂移多项式和换件延迟，判断哪一阶漂移能抵消、下一组测量该如何排。",
+  "io": "块阶 m、漂移系数、A 专属延迟或实测时刻 → 带时刻排程、各阶矩差、差值偏差、失效见证。",
+  "difference": "clock-orchard--33f78d6c--p03 从时间戳拟合时钟斜率和截距，本研究在测量前通过换件顺序抵消漂移。两库检索 Prouhet、Thue–Morse、仪器漂移未命中同机制。",
+  "risks": [
+    "应以实际时刻计算幂和，序号仅对等距时刻有效。",
+    "常数偏差、真 A−B 与未归一化矩差容易混淆；每次对照必须保持 A/B 次数相等。"
+  ],
+  "unknown": "提高换序阶数所获的漂移抑制能否抵御只在量 A 时出现的确定性偏时。",
+  "verify": "对每个阶数使用单项式逐个注入，Fraction 重放原始读数并与矩差独立对照；8 步例 ABBABAAB 应消除二次漂移，同长重复 ABBA 暴露二次偏差。",
+  "value": "给量块比较实验提供可复查的采样安排及其对换件延迟的敏感界。",
+  "refs": [
+    {
+      "source": "NIST Gauge Block Handbook",
+      "url": "https://emtoolbox.nist.gov/Publications/NISTMonograph180.pdf#page=55",
+      "capability": "给出 ABAB 和 ABBA 的实操对照，指出线性漂移和均匀时刻条件。"
+    },
+    {
+      "source": "Nguyen, A New Proof of the Prouhet-Tarry-Escott Problem",
+      "url": "https://users.rowan.edu/~nguyen/papers/new-proof-prouhet-tarry-escott.pdf",
+      "capability": "证明按数位和分组的同次幂求和关系，提供精确验算依据。"
+    },
+    {
+      "source": "The Prouhet–Tarry–Escott problem and generalized Thue–Morse sequences",
+      "url": "https://intlpress.com/site/pub/files/_fulltext/journals/joc/2016/0007/0001/JOC-2016-0007-0001-a005.pdf",
+      "capability": "给出四步与八步等分顺序，说明补串递推和等幂和之间的联系。"
+    }
+  ],
+  "terms": [
+    "Thue Morse",
+    "Prouhet Tarry Escott",
+    "drift eliminating design",
+    "ABBA sequence",
+    "instrument drift",
+    "equal power sums"
+  ],
+  "hypothesis": "等距 2^m 次读数时，Thue–Morse 抵消 m−1 次及以下的任意多项式漂移；给所有 A 的时刻加 δ 后，纯线性漂移斜率 c 会留下 cδ 偏差。",
+  "baseline": "同样本量的 AB 交替与重复 ABBA，所有方案均取两组样本均值之差。",
+  "failure": "预期为零的任意低次矩非零、偏时线性例与 cδ 不相等，或者完整仿真违背矩证书，均予以标出。",
+  "conditions": "以有理整数/分数指定系数；m=2..6，0≤δ<1；含超过可抵消次数的首个单项式。",
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P03",
+  "slot": "P03",
+  "name": "drift-weighing-order",
+  "title": "两件量块先量哪一件",
+  "category": "F",
+  "owner": "/root/p03",
+  "claim_event_id": "20261203-28a1b902efaa/P03/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1786,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "给量块比较实验提供可复查的采样安排及其对换件延迟的敏感界。",
+  "main_user_action": "计量实验设计者给出读数顺序、漂移多项式和换件延迟，判断哪一阶漂移能抵消、下一组测量该如何排。",
+  "core_mechanism": "按二进位数奇偶生成 Thue–Morse 的两组均衡取样时序，计算两组实际采样时刻幂和差，与合成读数中估出的 A−B 偏差逐项比较。",
+  "inputs_outputs": "块阶 m、漂移系数、A 专属延迟或实测时刻 → 带时刻排程、各阶矩差、差值偏差、失效见证。",
+  "distinct_from_related_projects": "clock-orchard--33f78d6c--p03 从时间戳拟合时钟斜率和截距，本研究在测量前通过换件顺序抵消漂移。两库检索 Prouhet、Thue–Morse、仪器漂移未命中同机制。",
+  "project_path": "drift-weighing-order--28a1--p03",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}

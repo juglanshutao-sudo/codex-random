@@ -1,0 +1,67 @@
+{
+  "slug": "rim-account",
+  "mechanism": "按考古地层、陶质和器形统计口沿保存圆周的百分比总和并除以 100，形成 rim EVE，分别汇总片数、克重、可测口沿与不可测口沿。用该组在整体可测 EVE 中的占比对照其重量占比，保留明细来源。",
+  "action": "发掘项目陶器专家在移交报告前读入陶片批次 CSV，选一处地层或一种陶质，取回可直接核对的实物记录与报表。",
+  "io": "批次 CSV（唯一批次号、地层、陶质、器形、片数、克重、口沿状态及已量百分比）→ 分组统计 CSV、不可测清单和控制台地层报告。",
+  "difference": "The Sherd Room 与 Kiln Shelf 通过几何或符号拼合陶片。本项目处理记录单和测量值，成果为按地层提交的数量表。",
+  "risks": "百分数和小数表达混淆、一个混合批次的百分数可能超过 100、残缺口沿不能当零；按已测 EVE 比较的分母应排除未知贡献。",
+  "unknown": "测试公开报告采用的行粒度与计量约定；首版按单条已测口沿或事先拆分的观测输入，批次片数和重量须仅登记一次。",
+  "verify": "三条质量相同的记录分别含 25%、50%、未知口沿，对两个可测值手算 0.75 EVE，未知仍列出。用 West Mersea 报告 16片、42 g、0.11 rim EVE 构造聚合重放，标明细行为教学数据。分组合计应还原全场已测总量。",
+  "value": "比逐份重抄表格更容易定位重量占比高但口沿可测率低的地层，减少把实际存在的陶质误记为缺席。",
+  "demand": "Colchester Archaeological Trust 公布 West Mersea 2019年10–11月试掘的陶器记录，按陶质、片数、重量与口沿 EVE 制表；Internet Archaeology 田野报告还单独标记未能测得 EVE 的已知陶质。",
+  "refs": [
+    {
+      "name": "CAT Report 1499，West Mersea 试掘",
+      "date": "2019-10 至 2019-11（田野日期）",
+      "url": "https://catuk.org/wp-content/uploads/2025/05/CAT-report-1499.pdf#page=14",
+      "observation": "表4将陶器的 16 片、42 g 与 0.11 rim EVE 分列，并将建筑陶材单独计量。",
+      "title": "CAT Report 1499，West Mersea 试掘"
+    },
+    {
+      "name": "CIfA Toolkit for Finds Reporting: Pottery",
+      "date": "2024（v1.0）",
+      "url": "https://www.archaeologists.net/sites/default/files/2024-11/CIfA-Toolkit-for-Finds-Pottery_v1.0.pdf",
+      "observation": "量化章节要求分别记录片数、重量与估计器物数量；口沿 EVE 以口沿圆周百分比为基础。",
+      "title": "CIfA Toolkit for Finds Reporting: Pottery"
+    },
+    {
+      "name": "Elms Farm 发掘专刊陶器报告",
+      "date": "2015（Internet Archaeology 40）",
+      "url": "https://intarch.ac.uk/journal/issue40/1/3-2.html",
+      "observation": "按器物组和陶质列出重量、EVE 及其各自占比；用单独符号注明陶质出现但 EVE 无法测量。",
+      "title": "Elms Farm 发掘专刊陶器报告"
+    }
+  ],
+  "terms": [
+    "rim-account",
+    "estimated vessel equivalent",
+    "rim EVE",
+    "pottery quantification",
+    "rim percentage",
+    "ceramic fabric",
+    "sherd weight",
+    "sherd room"
+  ],
+  "checked": "2026-12-02",
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P05",
+  "slot": "P05",
+  "name": "rim-account",
+  "title": "口沿份额簿 · Rim Account",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261203-28a1b902efaa/P05/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1788,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "比逐份重抄表格更容易定位重量占比高但口沿可测率低的地层，减少把实际存在的陶质误记为缺席。",
+  "main_user_action": "发掘项目陶器专家在移交报告前读入陶片批次 CSV，选一处地层或一种陶质，取回可直接核对的实物记录与报表。",
+  "core_mechanism": "按考古地层、陶质和器形统计口沿保存圆周的百分比总和并除以 100，形成 rim EVE，分别汇总片数、克重、可测口沿与不可测口沿。用该组在整体可测 EVE 中的占比对照其重量占比，保留明细来源。",
+  "inputs_outputs": "批次 CSV（唯一批次号、地层、陶质、器形、片数、克重、口沿状态及已量百分比）→ 分组统计 CSV、不可测清单和控制台地层报告。",
+  "distinct_from_related_projects": "The Sherd Room 与 Kiln Shelf 通过几何或符号拼合陶片。本项目处理记录单和测量值，成果为按地层提交的数量表。",
+  "project_path": "rim-account--28a1--p05",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}

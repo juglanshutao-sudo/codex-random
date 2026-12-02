@@ -1,0 +1,65 @@
+{
+  "slug": "recycled-die",
+  "mechanism": "保留拒绝后仍均匀的剩余区间，逐位扩展再判定，按停止深度计算未终止质量与各面质量。",
+  "action": "随机模拟作者输入面数和位预算，查每种采样器得到每面的概率、逾时率和平均用位。",
+  "io": "面数 n、深度 B、演示位串 → 逐位轨迹、各输出已停概率、剩余质量、期望位数上下界和收益。",
+  "difference": "slot-census--7c41--p04 的随机位驱动 RFID 标签争用；此处研究同一有限均匀变量的两种无偏采样过程。两库无 FDR 或回收拒绝随机位的记录。",
+  "risks": [
+    "深度截断后若只统计成功样本，会把逾时质量藏起来。",
+    "幂次面数、面数 1 和二进余数循环均须单独验算。"
+  ],
+  "unknown": "哪些非二次幂面数仍与整块拒绝成本持平，在哪个有限预算下尾概率仍然很大。",
+  "verify": "小 B 穷举全部位串并将已停止前缀按后缀数加权。对 FDR 核对 P(T>b)=(2^b mod n)/2^b；尾和由余数上界给出严格上界。整块拒绝与几何重试闭式核对。",
+  "value": "为公平抛掷或受限随机源给出能重算的位成本和超预算概率。",
+  "refs": [
+    {
+      "source": "Lumbroso, Optimal Discrete Uniform Generation from Coin Flips",
+      "url": "https://arxiv.org/abs/1304.1916",
+      "capability": "提出均匀整数 FDR，并分析每个输出平均消耗的公平位数。"
+    },
+    {
+      "source": "Caesar verifier, Fast Dice Roller",
+      "url": "https://www.caesarverifier.org/docs/getting-started/zoo/fast-dice-roller/",
+      "capability": "从拒绝法推出区间回收，并展示如何验证结果分布。"
+    },
+    {
+      "source": "Saad et al., The Fast Loaded Dice Roller",
+      "url": "https://proceedings.mlr.press/v108/saad20a.html",
+      "capability": "区分有理权重一般离散采样、熵消耗和存储成本；本实验限定等概率。"
+    }
+  ],
+  "terms": [
+    "fast dice roller",
+    "randomness recycling",
+    "unbiased integer",
+    "fair coin flips",
+    "rejection sampling",
+    "Knuth Yao",
+    "random bit"
+  ],
+  "hypothesis": "n=17 时，位回收的平均用位比整块拒绝至少低 20%；n=2^k 和 n=2^k−1 时两种成本相同。",
+  "baseline": "读 k=ceil(log2 n) 位，值不小于 n 就整块重抽。",
+  "failure": "预设 n=17 下严格期望界无法支持 20% 降幅即否决；任何穷举面质量不相等即采样实现失败。",
+  "conditions": "公平独立位，单次输出不跨样本保留状态；n=1..64，穷举校准 B≤14，深预算用精确概率递推。",
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P02",
+  "slot": "P02",
+  "name": "recycled-die",
+  "title": "公平位能省几次抛掷",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "20261203-28a1b902efaa/P02/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1785,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "为公平抛掷或受限随机源给出能重算的位成本和超预算概率。",
+  "main_user_action": "随机模拟作者输入面数和位预算，查每种采样器得到每面的概率、逾时率和平均用位。",
+  "core_mechanism": "保留拒绝后仍均匀的剩余区间，逐位扩展再判定，按停止深度计算未终止质量与各面质量。",
+  "inputs_outputs": "面数 n、深度 B、演示位串 → 逐位轨迹、各输出已停概率、剩余质量、期望位数上下界和收益。",
+  "distinct_from_related_projects": "slot-census--7c41--p04 的随机位驱动 RFID 标签争用；此处研究同一有限均匀变量的两种无偏采样过程。两库无 FDR 或回收拒绝随机位的记录。",
+  "project_path": "recycled-die--28a1--p02",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}

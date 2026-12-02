@@ -1,0 +1,61 @@
+{
+  "slug": "contour-delta",
+  "mechanism": "闭合轮廓按点号寻找前后显式点，再分别按原始 X、Y 坐标推断该轴的 gvar 位移。逐条解释区间内插、端外钳定、同坐标同差与不同差、单点和无点；逆向从全量位移求给定误差内最少的显式点集，忽略字节打包费用。",
+  "action": "给一条真实或自画简单字形的点轮廓去掉标记；检查哪一个点首先偏离目标，再求最多还能删多少点。",
+  "io": "一个简单轮廓的原坐标、完整或部分位移、误差界 → 逐点双轴推导、最大误差与失败点、锚点最优解及叠印 SVG。单轮廓小规模精确逆求解，多轮廓独立；文件格式和复合字形解析留在范围外。",
+  "difference": "axis-cabinet--e903cee0--p08 读 fvar/avar/name 的设计坐标和命名实例，meter-type--7f42--p10 输出母版插值的可安装展示字体。此题直接复核 gvar 单轮廓压缩后可否还原目标向量。",
+  "risks": "把点序列中的邻接和坐标排序混淆；混用 hinting 字节码 IUP 规则；旋转轮廓改变任意选择但不该改变最少点数；“最少点”与“最少字节”不同，指标只计点数。",
+  "unknown": "哪些轮廓必须保留全部原点？以折返和同坐标异位移构造极端样例，观察非零容差下锚点数台阶。用有限上限保证最优性结果可计算。",
+  "verify": "闭环跨首尾、同 X 异位移推得该轴 0、没有锚点全零、单锚点整轮廓平移、多轮廓无串扰。与独立安装的 fontTools.varLib.iup.iup_contour 对照推断；小轮廓遍历所有点集为逆问题 oracle。对平移、环移、反向后的最少点数作变形检验。",
+  "value": "OpenType 规范专门定义未记录点在简单字形中的还原，fontTools 编译器同时实现补全与容差优化。逐点依据和误差样张可用来复核本地字形，项目只声称适用于输入的简化元组。",
+  "refs": [
+    {
+      "name": "OpenType gvar 规范",
+      "url": "https://learn.microsoft.com/en-us/typography/opentype/spec/gvar",
+      "observation": "Inferred deltas 章节规定每个轮廓独立、点号跨首尾取邻点，两轴独立，邻点同坐标但不同位移应推为零。"
+    },
+    {
+      "name": "fontTools varLib.iup",
+      "url": "https://fonttools.readthedocs.io/en/stable/_modules/fontTools/varLib/iup.html",
+      "observation": "源码的 iup_contour 对稀疏列表补全，优化器用动态规划检查两显式点间的所有点可否由插值重建。"
+    },
+    {
+      "name": "FreeType ttgxvar.c（固定版本）",
+      "url": "https://skia.googlesource.com/third_party/freetype2/+/75b84313cfdf806ca67b58ad8c7bdbe8d72209d0/src/truetype/ttgxvar.c",
+      "observation": "tt_interpolate_deltas 在轮廓层寻找显式点，tt_delta_interpolate 在区间做定点运算；源码注释指出与 hinting IUP 在不定情形的规范差别。"
+    }
+  ],
+  "terms": [
+    "gvar",
+    "IUP",
+    "inferred deltas",
+    "untouched point interpolation",
+    "variable font",
+    "sparse glyph contour",
+    "TrueType variation",
+    "fontTools iup",
+    "axis cabinet",
+    "meter type"
+  ],
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P14",
+  "slot": "P14",
+  "name": "contour-delta",
+  "title": "哪个控制点不能省 · 可变字形的稀疏位移",
+  "category": "G",
+  "owner": "/root/p14",
+  "claim_event_id": "20261203-28a1b902efaa/P14/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1797,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "OpenType 规范专门定义未记录点在简单字形中的还原，fontTools 编译器同时实现补全与容差优化。逐点依据和误差样张可用来复核本地字形，项目只声称适用于输入的简化元组。",
+  "main_user_action": "给一条真实或自画简单字形的点轮廓去掉标记；检查哪一个点首先偏离目标，再求最多还能删多少点。",
+  "core_mechanism": "闭合轮廓按点号寻找前后显式点，再分别按原始 X、Y 坐标推断该轴的 gvar 位移。逐条解释区间内插、端外钳定、同坐标同差与不同差、单点和无点；逆向从全量位移求给定误差内最少的显式点集，忽略字节打包费用。",
+  "inputs_outputs": "一个简单轮廓的原坐标、完整或部分位移、误差界 → 逐点双轴推导、最大误差与失败点、锚点最优解及叠印 SVG。单轮廓小规模精确逆求解，多轮廓独立；文件格式和复合字形解析留在范围外。",
+  "distinct_from_related_projects": "axis-cabinet--e903cee0--p08 读 fvar/avar/name 的设计坐标和命名实例，meter-type--7f42--p10 输出母版插值的可安装展示字体。此题直接复核 gvar 单轮廓压缩后可否还原目标向量。",
+  "project_path": "contour-delta--28a1--p14",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}

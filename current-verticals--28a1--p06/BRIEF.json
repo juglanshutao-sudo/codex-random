@@ -1,0 +1,66 @@
+{
+  "slug": "current-verticals",
+  "mechanism": "把河面断面上的每一条测速垂线分配到前后测点的中点，按 0.6 深法或 0.2/0.8 双点法计算均速，再逐条乘以水深和分配宽度求部分流量。左右岸端点、符号与测站行序都有明确约定。",
+  "action": "水文技术员从现场测流簿转录垂线，核算此次断面实测流量，并找出哪条垂线占最大流量以回查原表。",
+  "io": "SI 制 CSV（垂线号、距起点、深度、测速方法及相应速度）→ 含宽度、面积、均速、部分流量的逐行 CSV 和总面积/流量摘要。",
+  "difference": "海洋瓶采质量清册处理海水样本质量旗。这里按实际测点距离对流速、深度做面积积分，导出水文站测次结果。",
+  "risks": "两岸端点取法、负向流动和不等距测点；0.2/0.8 两个读数不得被误当两条垂线。",
+  "unknown": "首版以自然水边、两端深度为零为边界条件；桥墩、非零深垂直岸和冰下测流须显式判别为超出配置。",
+  "verify": "位置 0/2/6/10 m，深度 0/2/1/0 m，内点速度 1/0.5 m/s，得到内点分配宽度 3、4 m，总流量 8 m³/s、总面积 10 m²。再将第一内点改为 0.8/1.2 双点，流量应相同。",
+  "value": "测站可从总数回查任一垂线的原始输录，发现错误间距、单位和速度对。",
+  "demand": "USGS 2010 年测流站手册将获得点流速、河宽、现场记录和断面流量列入水文技术员日常工作。",
+  "refs": [
+    {
+      "name": "USGS Discharge Measurements at Gaging Stations",
+      "date": "2010",
+      "url": "https://pubs.usgs.gov/tm/tm3-a8/tm3a8.pdf",
+      "observation": "手册说明 field notes 和 current-meter 测量、计算工作，给出实际测流记录表的布局。",
+      "title": "USGS Discharge Measurements at Gaging Stations"
+    },
+    {
+      "name": "US Bureau of Reclamation，中断面法",
+      "date": "访问 2026-12-02",
+      "url": "https://www.usbr.gov/tsc/techreferences/mands/wmm/chap10_15.html",
+      "observation": "逐垂线取两侧相邻距离的一半作为分配宽度，累加局部流量。",
+      "title": "US Bureau of Reclamation，中断面法"
+    },
+    {
+      "name": "US Bureau of Reclamation，垂线均速",
+      "date": "访问 2026-12-02",
+      "url": "https://www.usbr.gov/tsc/techreferences/mands/wmm/chap10_12.html",
+      "observation": "区分 0.6 深度单点法与 0.2、0.8 深度双点取平均的测量方法。",
+      "title": "US Bureau of Reclamation，垂线均速"
+    }
+  ],
+  "terms": [
+    "current-verticals",
+    "midsection method",
+    "mid-section discharge",
+    "velocity-area method",
+    "stream gaging",
+    "current meter",
+    "gauging verticals"
+  ],
+  "checked": "2026-12-02",
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P06",
+  "slot": "P06",
+  "name": "current-verticals",
+  "title": "河宽测流簿 · Current Verticals",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261203-28a1b902efaa/P06/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1789,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "测站可从总数回查任一垂线的原始输录，发现错误间距、单位和速度对。",
+  "main_user_action": "水文技术员从现场测流簿转录垂线，核算此次断面实测流量，并找出哪条垂线占最大流量以回查原表。",
+  "core_mechanism": "把河面断面上的每一条测速垂线分配到前后测点的中点，按 0.6 深法或 0.2/0.8 双点法计算均速，再逐条乘以水深和分配宽度求部分流量。左右岸端点、符号与测站行序都有明确约定。",
+  "inputs_outputs": "SI 制 CSV（垂线号、距起点、深度、测速方法及相应速度）→ 含宽度、面积、均速、部分流量的逐行 CSV 和总面积/流量摘要。",
+  "distinct_from_related_projects": "海洋瓶采质量清册处理海水样本质量旗。这里按实际测点距离对流速、深度做面积积分，导出水文站测次结果。",
+  "project_path": "current-verticals--28a1--p06",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}

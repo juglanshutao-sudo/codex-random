@@ -1,0 +1,66 @@
+{
+  "slug": "poule-proof",
+  "mechanism": "读取裁判的循环小组赛对阵与逐场双方得分，用显式胜者字段处理优先权同分判胜。验证同组每对仅一场并生成双方镜像记分格，跨组按胜率、得失分差和总得分排名；完全相等保留待抽签状态。",
+  "action": "赛事成绩台人员核对签字记分表，定位抄反的单场分数与缺赛，随后产生淘汰赛排位依据。",
+  "io": "参赛者/分组 CSV 与逐场胜者及双方比分 CSV → 小组交叉记分表、跨组种子表和来源单元格清单。",
+  "difference": "Berger Desk 核查国际象棋的排轮与颜色。本候选用双方分值和同分优先胜者重建击剑的 TS/TR 计分格，以 V/M、分差、得分三项跨不同大小的小组比较。",
+  "risks": "同分优先权胜者、少于五分的胜场、录入反向、未完成小组不能当完赛、对完全同名次的抽签不应擅自补决。",
+  "unknown": "弃赛/取消资格的特殊处理必须跟赛事选用的规则版本对应。初版限完成小组；异常场次标送裁判。",
+  "verify": "跨组 4/5 胜率排在 4/6 前；胜率同且分差相等时按总得分，三者相同进入并列。重载镜像比分、优先判胜和漏一场小组分别验证；各组总得分与总失分守恒。",
+  "value": "在成批排位进入淘汰赛前追查纸表抄录差异，并给出每个排名的可核依据。",
+  "demand": "USA Fencing 2025-03-03 的全国赛指南描述家长实际在每轮结束时逐格与裁判记分表比对，说明小组人数不同时相同胜场对应不同胜率。",
+  "refs": [
+    {
+      "name": "USA Fencing，What Every Fencing Parent Should Know About NAC Pools",
+      "date": "2025-03-03",
+      "url": "https://www.usafencing.org/news/2025/march/3/what-every-fencing-parent-should-know-about-nac-pools",
+      "observation": "明确胜率、分差和总得分的排序，以及逐场比对裁判表的情境。",
+      "title": "USA Fencing，What Every Fencing Parent Should Know About NAC Pools"
+    },
+    {
+      "name": "USA Fencing，Scoresheets & Forms",
+      "date": "官方小组记分表标注 2024 更新",
+      "url": "https://www.usafencing.org/scoresheets",
+      "observation": "公布小组赛标准记分表和对阵顺序，可作为交叉表列结构的参照。",
+      "title": "USA Fencing，Scoresheets & Forms"
+    },
+    {
+      "name": "Alberta Fencing Association，小组记分表",
+      "date": "访问 2026-12-02",
+      "url": "https://www.fencing.ab.ca/wp-content/uploads/2016/11/bout-sheet.pdf",
+      "observation": "工作表说明时间结束而未到五分的胜场，以及优先权判胜但实际得分持平的填写方式。",
+      "title": "Alberta Fencing Association，小组记分表"
+    }
+  ],
+  "terms": [
+    "poule-proof",
+    "fencing poule",
+    "pool scoresheet",
+    "touches scored",
+    "fencing indicator",
+    "pool victories",
+    "Berger Desk"
+  ],
+  "checked": "2026-12-02",
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P11",
+  "slot": "P11",
+  "name": "poule-proof",
+  "title": "击剑小组赛签表复核 · Poule Proof",
+  "category": "C",
+  "owner": "/root/p11",
+  "claim_event_id": "20261203-28a1b902efaa/P11/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1794,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "在成批排位进入淘汰赛前追查纸表抄录差异，并给出每个排名的可核依据。",
+  "main_user_action": "赛事成绩台人员核对签字记分表，定位抄反的单场分数与缺赛，随后产生淘汰赛排位依据。",
+  "core_mechanism": "读取裁判的循环小组赛对阵与逐场双方得分，用显式胜者字段处理优先权同分判胜。验证同组每对仅一场并生成双方镜像记分格，跨组按胜率、得失分差和总得分排名；完全相等保留待抽签状态。",
+  "inputs_outputs": "参赛者/分组 CSV 与逐场胜者及双方比分 CSV → 小组交叉记分表、跨组种子表和来源单元格清单。",
+  "distinct_from_related_projects": "Berger Desk 核查国际象棋的排轮与颜色。本候选用双方分值和同分优先胜者重建击剑的 TS/TR 计分格，以 V/M、分差、得分三项跨不同大小的小组比较。",
+  "project_path": "poule-proof--28a1--p11",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}
