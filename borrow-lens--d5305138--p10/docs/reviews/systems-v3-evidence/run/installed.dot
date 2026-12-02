@@ -1,0 +1,21 @@
+digraph BorrowLens {
+  rankdir=TB;
+  graph [label="Borrow Lens 1.1.0\nred nodes: witnessed error | amber: static may\nteal dashes: why-live syntax, NOT execution\nwhy-live focus: D001", labelloc=t, bgcolor="white", fontname="sans-serif", fontsize=12];
+  node [shape=box, fontname="monospace", fontsize=11, style="rounded,filled", fillcolor="#f5f5f2"];
+  n0 [label="n0 | line 8 | start\nnew buffer\nlive: stop", fillcolor="#f5f5f2", style="rounded,filled"];
+  n0 -> n1 [label=""];
+  n1 [label="n1 | line 9 | start\nborrow reader = &buffer\nlive: buffer, stop", fillcolor="#f5f5f2", style="rounded,filled"];
+  n1 -> n2 [label=""];
+  n2 [label="n2 | line 10 | start\njump head\nlive: buffer, reader, stop", fillcolor="#f5f5f2", style="rounded,filled"];
+  n2 -> n3 [label=""];
+  n3 [label="n3 | line 12 | head\nuse reader\nlive: buffer, reader, stop\nnext use for D001 (syntax)", fillcolor="#f5f5f2", style="rounded,filled", color="#167c80", penwidth=2, peripheries=2];
+  n3 -> n4 [label=""];
+  n4 [label="n4 | line 13 | head\nbranch stop ? done : mutate\nlive: buffer, reader, stop", fillcolor="#f5f5f2", style="rounded,filled"];
+  n4 -> n7 [label="true"];
+  n4 -> n5 [label="false"];
+  n5 [label="n5 | line 15 | mutate\nwrite buffer\nlive: buffer, reader, stop", fillcolor="#ffd4cb", style="rounded,filled"];
+  n5 -> n6 [label="why-live D001", color="#167c80", fontcolor="#167c80", style=dashed, penwidth=2];
+  n6 [label="n6 | line 16 | mutate\njump head\nlive: buffer, reader, stop", fillcolor="#f5f5f2", style="rounded,filled"];
+  n6 -> n3 [label="why-live D001", color="#167c80", fontcolor="#167c80", style=dashed, penwidth=2];
+  n7 [label="n7 | line 18 | done\nreturn\nlive: -", fillcolor="#f5f5f2", style="rounded,filled"];
+}

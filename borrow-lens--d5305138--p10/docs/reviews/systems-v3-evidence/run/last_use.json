@@ -1,0 +1,262 @@
+{
+  "concrete": {
+    "budgets": {
+      "max_saved_witnesses": 32,
+      "max_states_total": 100000,
+      "max_steps_per_input": 10000
+    },
+    "closed_cycles": 0,
+    "complete": true,
+    "error_inputs": 0,
+    "fixed_inputs": {},
+    "input_assignments_checked": 1,
+    "input_assignments_total": 1,
+    "interpretation": "Each input stops at its first error. Closed cycles prove safety only in this finite IR, not termination.",
+    "outcomes": [
+      {
+        "inputs": {},
+        "outcome": "return",
+        "steps": 8
+      }
+    ],
+    "scope": "all_boolean_inputs",
+    "states_executed": 8,
+    "truncations": [],
+    "witnesses": []
+  },
+  "exit_code": 0,
+  "internal_unmatched_errors": [],
+  "lifetime_mode": "nll",
+  "schema": "borrow-lens-report/v1",
+  "scope_notice": "Custom finite ownership IR, not Rust. Static may diagnostics include syntactic CFG paths. Concrete execution stops at each input's first error.",
+  "source": {
+    "name": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/examples/last_use.own",
+    "sha256": "6258afd95feb35099c0c0d58ed299e7f532f6eb2c6ff153b357657027907c61b"
+  },
+  "static": {
+    "diagnostics": [],
+    "explanation_failures": [],
+    "fixed_points": {
+      "liveness": {
+        "changed_nodes": 7,
+        "converged": true,
+        "worklist_visits": 8
+      },
+      "ownership": {
+        "converged": true,
+        "worklist_visits": 8
+      }
+    },
+    "loan_regions": [
+      {
+        "active_on_entry": [
+          2
+        ],
+        "ends_on_edges": [
+          [
+            2,
+            3
+          ]
+        ],
+        "issued_at": {
+          "column": 3,
+          "length": 25,
+          "line": 9
+        },
+        "kind": "shared",
+        "loan": 1,
+        "owner": "document",
+        "reference": "reader"
+      },
+      {
+        "active_on_entry": [
+          4,
+          5
+        ],
+        "ends_on_edges": [
+          [
+            5,
+            6
+          ]
+        ],
+        "issued_at": {
+          "column": 3,
+          "length": 29,
+          "line": 11
+        },
+        "kind": "mutable",
+        "loan": 3,
+        "owner": "document",
+        "reference": "editor"
+      }
+    ],
+    "nodes": [
+      {
+        "block": "start",
+        "id": 0,
+        "live_in": [],
+        "live_out": [
+          "document"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 12,
+          "line": 8
+        },
+        "successors": [
+          1
+        ],
+        "text": "new document"
+      },
+      {
+        "block": "start",
+        "id": 1,
+        "live_in": [
+          "document"
+        ],
+        "live_out": [
+          "document",
+          "reader"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 25,
+          "line": 9
+        },
+        "successors": [
+          2
+        ],
+        "text": "borrow reader = &document"
+      },
+      {
+        "block": "start",
+        "id": 2,
+        "live_in": [
+          "document",
+          "reader"
+        ],
+        "live_out": [
+          "document"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 10,
+          "line": 10
+        },
+        "successors": [
+          3
+        ],
+        "text": "use reader"
+      },
+      {
+        "block": "start",
+        "id": 3,
+        "live_in": [
+          "document"
+        ],
+        "live_out": [
+          "document",
+          "editor"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 29,
+          "line": 11
+        },
+        "successors": [
+          4
+        ],
+        "text": "borrow editor = &mut document"
+      },
+      {
+        "block": "start",
+        "id": 4,
+        "live_in": [
+          "document",
+          "editor"
+        ],
+        "live_out": [
+          "document",
+          "editor"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 12,
+          "line": 12
+        },
+        "successors": [
+          5
+        ],
+        "text": "write editor"
+      },
+      {
+        "block": "start",
+        "id": 5,
+        "live_in": [
+          "document",
+          "editor"
+        ],
+        "live_out": [
+          "document"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 11,
+          "line": 13
+        },
+        "successors": [
+          6
+        ],
+        "text": "drop editor"
+      },
+      {
+        "block": "start",
+        "id": 6,
+        "live_in": [
+          "document"
+        ],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 13,
+          "line": 14
+        },
+        "successors": [
+          7
+        ],
+        "text": "drop document"
+      },
+      {
+        "block": "start",
+        "id": 7,
+        "live_in": [],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 6,
+          "line": 15
+        },
+        "successors": [],
+        "text": "return"
+      }
+    ],
+    "semantics": "syntactic_cfg_nll"
+  },
+  "status": "accepted",
+  "summary": {
+    "concrete_complete": true,
+    "concrete_error_inputs": 0,
+    "confirmed_diagnostics": 0,
+    "saved_witnesses": 0,
+    "static_diagnostics": 0
+  },
+  "version": "1.1.0"
+}

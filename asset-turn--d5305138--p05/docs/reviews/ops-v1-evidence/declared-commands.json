@@ -1,0 +1,23 @@
+[
+  {
+    "argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "returncode": 0,
+    "log": "owner-tests.txt"
+  },
+  {
+    "argv": [
+      "python3",
+      "examples/demo.py"
+    ],
+    "returncode": 0,
+    "log": "documented-demo.txt"
+  }
+]

@@ -36,5 +36,26 @@
   ],
   "coordination_recovery_commit": "54a9c143fb6e1a9331f63058ea22c4161d2e9e26",
   "readback_verified": true,
-  "coordination_progress_commit": "2f183a6e88051f1a312621f6062cd5a4f9dd5400"
+  "coordination_progress_commit": "e54f7003da7fb0ceb36f2df8a2deb1732e7dc0d2",
+  "partial_checkpoints": [
+    {
+      "local_commit": "232a981f5040e809bd32fcb35ebc4169e627021e",
+      "remote_commit": "3d52f04c32a92bd41324b67fe8599c7467603468",
+      "remote_tree": "d993de51fc0dc0ab1cb4a81e2a1f2bf99e83326e",
+      "expected_complete_tree": "967e458d5f628009a27e31568967a6149b8458bb",
+      "complete_project_slots": [
+        "P01",
+        "P02",
+        "P05",
+        "P06",
+        "P10",
+        "P11",
+        "P12",
+        "P14",
+        "P16"
+      ],
+      "readback_project_trees_verified": true,
+      "pending_artifact_paths_at_creation": 103
+    }
+  ]
 }

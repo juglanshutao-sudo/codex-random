@@ -1,0 +1,180 @@
+{
+  "concrete": {
+    "budgets": {
+      "max_saved_witnesses": 32,
+      "max_states_total": 100000,
+      "max_steps_per_input": 10000
+    },
+    "closed_cycles": 0,
+    "complete": true,
+    "error_inputs": 0,
+    "fixed_inputs": {},
+    "input_assignments_checked": 1,
+    "input_assignments_total": 1,
+    "interpretation": "Each input stops at its first error. Closed cycles prove safety only in this finite IR, not termination.",
+    "outcomes": [
+      {
+        "inputs": {},
+        "outcome": "return",
+        "steps": 4
+      }
+    ],
+    "scope": "all_boolean_inputs",
+    "states_executed": 4,
+    "truncations": [],
+    "witnesses": []
+  },
+  "exit_code": 0,
+  "internal_unmatched_errors": [],
+  "lifetime_mode": "nll",
+  "schema": "borrow-lens-report/v1",
+  "scope_notice": "Custom finite ownership IR, not Rust. Static may diagnostics include syntactic CFG paths. Concrete execution stops at each input's first error.",
+  "source": {
+    "name": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v1-evidence/run/unreachable-use.own",
+    "sha256": "9cac858d35ff959e9693335b7b1e249b303cc4782494fd6d94eb3a555f435146"
+  },
+  "static": {
+    "diagnostics": [],
+    "explanation_failures": [],
+    "fixed_points": {
+      "liveness": {
+        "changed_nodes": 4,
+        "converged": true,
+        "worklist_visits": 6
+      },
+      "ownership": {
+        "converged": true,
+        "worklist_visits": 4
+      }
+    },
+    "loan_regions": [
+      {
+        "active_on_entry": [],
+        "ends_on_edges": [],
+        "issued_at": {
+          "column": 1,
+          "length": 13,
+          "line": 7
+        },
+        "kind": "shared",
+        "loan": 1,
+        "owner": "x",
+        "reference": "r"
+      }
+    ],
+    "nodes": [
+      {
+        "block": "start",
+        "id": 0,
+        "live_in": [],
+        "live_out": [
+          "x"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 1,
+          "length": 5,
+          "line": 6
+        },
+        "successors": [
+          1
+        ],
+        "text": "new x"
+      },
+      {
+        "block": "start",
+        "id": 1,
+        "live_in": [
+          "x"
+        ],
+        "live_out": [
+          "x"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 1,
+          "length": 13,
+          "line": 7
+        },
+        "successors": [
+          2
+        ],
+        "text": "borrow r = &x"
+      },
+      {
+        "block": "start",
+        "id": 2,
+        "live_in": [
+          "x"
+        ],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 1,
+          "length": 7,
+          "line": 8
+        },
+        "successors": [
+          3
+        ],
+        "text": "write x"
+      },
+      {
+        "block": "start",
+        "id": 3,
+        "live_in": [],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 1,
+          "length": 6,
+          "line": 9
+        },
+        "successors": [],
+        "text": "return"
+      },
+      {
+        "block": "dead",
+        "id": 4,
+        "live_in": [
+          "r"
+        ],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": false,
+        "span": {
+          "column": 1,
+          "length": 5,
+          "line": 11
+        },
+        "successors": [
+          5
+        ],
+        "text": "use r"
+      },
+      {
+        "block": "dead",
+        "id": 5,
+        "live_in": [],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": false,
+        "span": {
+          "column": 1,
+          "length": 6,
+          "line": 12
+        },
+        "successors": [],
+        "text": "return"
+      }
+    ],
+    "semantics": "syntactic_cfg_nll"
+  },
+  "status": "accepted",
+  "summary": {
+    "concrete_complete": true,
+    "concrete_error_inputs": 0,
+    "confirmed_diagnostics": 0,
+    "saved_witnesses": 0,
+    "static_diagnostics": 0
+  },
+  "version": "1.1.0"
+}

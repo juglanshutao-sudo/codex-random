@@ -87,8 +87,16 @@
       "slot": "P05",
       "path": "asset-turn--d5305138--p05",
       "owner": "/root/p05",
-      "stage": "V1-restored-awaiting-final-review",
-      "review_assignments": [],
+      "stage": "V1-independent-review-pass-awaiting-V3",
+      "review_assignments": [
+        {
+          "reviewer": "/root/review_ops",
+          "role": "ordinary",
+          "verdict": "pass",
+          "report": "docs/reviews/ops-v1.json",
+          "reviewed_source_sha256": "7773b45d5e9d48c612d325ddca31a8770c91a770645ff68e606f5a4a686410ce"
+        }
+      ],
       "remote_delivery": null,
       "checkpoint": {
         "commit": "d93e2565cd5b1b334e6e398466f1ddda1c24565e",
@@ -99,8 +107,16 @@
       "slot": "P06",
       "path": "roster-repair--d5305138--p06",
       "owner": "/root/p06",
-      "stage": "V1-restored-awaiting-final-review",
-      "review_assignments": [],
+      "stage": "V1-independent-review-pass-awaiting-V3",
+      "review_assignments": [
+        {
+          "reviewer": "/root/review_ops",
+          "role": "ordinary",
+          "verdict": "pass",
+          "report": "docs/reviews/ops-v1.json",
+          "reviewed_source_sha256": "53522be66f26f74da585181105319f28c65bb0630b30ec0a904b411882d53c61"
+        }
+      ],
       "remote_delivery": null,
       "checkpoint": {
         "commit": "d93e2565cd5b1b334e6e398466f1ddda1c24565e",
@@ -135,13 +151,20 @@
       "slot": "P10",
       "path": "borrow-lens--d5305138--p10",
       "owner": "/root/p10",
-      "stage": "V3-ready-independent-recheck-pending",
+      "stage": "final-independent-review-pass-awaiting-integration",
       "review_assignments": [
         {
           "reviewer": "/root/review_systems",
           "role": "ordinary",
           "v1_verdict": "pass",
           "report": "docs/reviews/systems-v1.json"
+        },
+        {
+          "reviewer": "/root/review_systems",
+          "role": "ordinary",
+          "verdict": "pass",
+          "report": "docs/reviews/systems-v3.json",
+          "reviewed_source_sha256": "8a207bf19f62859907a38a7948f522075de287a1ed9b63a75416dcb200b22b3b"
         }
       ],
       "remote_delivery": null
@@ -225,5 +248,7 @@
     "verified_blob_receipts_recovered": 80,
     "uncertain_three_blobs_checked_absent_before_retry": true
   },
-  "orchestration_resets_after_recovery": 2
+  "orchestration_resets_after_recovery": 2,
+  "final_reviews_passed": 1,
+  "latest_coordination_progress_commit": "e54f7003da7fb0ceb36f2df8a2deb1732e7dc0d2"
 }

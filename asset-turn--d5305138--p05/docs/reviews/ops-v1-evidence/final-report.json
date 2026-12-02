@@ -1,0 +1,77 @@
+{
+  "at": "2032-04-05T10:42Z",
+  "assets": {
+    "A": {
+      "clean": 10,
+      "ready": "2032-04-05T10:50Z",
+      "repair": null,
+      "status": "cleaning",
+      "holder": null
+    },
+    "B": {
+      "clean": 5,
+      "ready": "2032-04-05T10:46Z",
+      "repair": null,
+      "status": "cleaning",
+      "holder": null
+    }
+  },
+  "kits": {
+    "KIT": [
+      "A",
+      "B"
+    ]
+  },
+  "bookings": {
+    "LOAN": {
+      "person": "independent-review",
+      "target": "KIT",
+      "items": [
+        "A",
+        "B"
+      ],
+      "start": "2032-04-05T09:00Z",
+      "end": "2032-04-05T10:00Z",
+      "state": "closed",
+      "outstanding": [],
+      "reasons": []
+    },
+    "KIT-WAIT": {
+      "person": "independent-review",
+      "target": "KIT",
+      "items": [
+        "A",
+        "B"
+      ],
+      "start": "2032-04-05T10:10Z",
+      "end": "2032-04-05T11:00Z",
+      "state": "closed",
+      "outstanding": [],
+      "reasons": []
+    },
+    "B-ONLY": {
+      "person": "independent-review",
+      "target": "B",
+      "items": [
+        "B"
+      ],
+      "start": "2032-04-05T10:10Z",
+      "end": "2032-04-05T11:00Z",
+      "state": "closed",
+      "outstanding": [],
+      "reasons": []
+    },
+    "RACE-A": {
+      "person": "race",
+      "target": "A",
+      "items": [
+        "A"
+      ],
+      "start": "2032-04-05T11:00Z",
+      "end": "2032-04-05T12:00Z",
+      "state": "reserved",
+      "outstanding": [],
+      "reasons": []
+    }
+  }
+}

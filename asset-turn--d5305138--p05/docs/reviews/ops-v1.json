@@ -1,0 +1,632 @@
+{
+  "project_id": "20261202-d5305138-P05",
+  "reviewer": "/root/review_ops",
+  "role": "ordinary",
+  "reviewed_commit": "232a981f5040e809bd32fcb35ebc4169e627021e",
+  "reviewed_tree": "459bbc0fc8f80463194900202974cf99b83341bd",
+  "reviewed_source_sha256": "7773b45d5e9d48c612d325ddca31a8770c91a770645ff68e606f5a4a686410ce",
+  "implementation_participation": false,
+  "verdict": "pass",
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "--at",
+        "2032-04-05T08:00Z",
+        "asset",
+        "A",
+        "--clean",
+        "10"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "{\n  \"sequence\": 1,\n  \"at\": \"2032-04-05T08:00Z\",\n  \"op\": \"asset\",\n  \"args\": {\n    \"serial\": \"A\",\n    \"clean\": 10\n  },\n  \"events\": [\n    {\n      \"event\": \"asset-added\",\n      \"target\": \"A\",\n      \"clean\": 10\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "--at",
+        "2032-04-05T08:00Z",
+        "asset",
+        "B",
+        "--clean",
+        "5"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "{\n  \"sequence\": 2,\n  \"at\": \"2032-04-05T08:00Z\",\n  \"op\": \"asset\",\n  \"args\": {\n    \"serial\": \"B\",\n    \"clean\": 5\n  },\n  \"events\": [\n    {\n      \"event\": \"asset-added\",\n      \"target\": \"B\",\n      \"clean\": 5\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "--at",
+        "2032-04-05T08:00Z",
+        "kit",
+        "KIT",
+        "A",
+        "B"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "{\n  \"sequence\": 3,\n  \"at\": \"2032-04-05T08:00Z\",\n  \"op\": \"kit\",\n  \"args\": {\n    \"name\": \"KIT\",\n    \"items\": [\n      \"A\",\n      \"B\"\n    ]\n  },\n  \"events\": [\n    {\n      \"event\": \"kit-added\",\n      \"target\": \"KIT\",\n      \"items\": [\n        \"A\",\n        \"B\"\n      ]\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "--at",
+        "2032-04-05T08:00Z",
+        "reserve",
+        "LOAN",
+        "independent-review",
+        "KIT",
+        "2032-04-05T09:00Z",
+        "2032-04-05T10:00Z"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "{\n  \"sequence\": 4,\n  \"at\": \"2032-04-05T08:00Z\",\n  \"op\": \"reserve\",\n  \"args\": {\n    \"key\": \"LOAN\",\n    \"person\": \"independent-review\",\n    \"target\": \"KIT\",\n    \"start\": \"2032-04-05T09:00Z\",\n    \"end\": \"2032-04-05T10:00Z\",\n    \"wait\": false\n  },\n  \"events\": [\n    {\n      \"event\": \"reserved\",\n      \"target\": \"LOAN\",\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"reasons\": []\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "--at",
+        "2032-04-05T08:00Z",
+        "reserve",
+        "KIT-WAIT",
+        "independent-review",
+        "KIT",
+        "2032-04-05T10:10Z",
+        "2032-04-05T11:00Z"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "{\n  \"sequence\": 5,\n  \"at\": \"2032-04-05T08:00Z\",\n  \"op\": \"reserve\",\n  \"args\": {\n    \"key\": \"KIT-WAIT\",\n    \"person\": \"independent-review\",\n    \"target\": \"KIT\",\n    \"start\": \"2032-04-05T10:10Z\",\n    \"end\": \"2032-04-05T11:00Z\",\n    \"wait\": false\n  },\n  \"events\": [\n    {\n      \"event\": \"reserved\",\n      \"target\": \"KIT-WAIT\",\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"reasons\": []\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "--at",
+        "2032-04-05T08:00Z",
+        "reserve",
+        "B-ONLY",
+        "independent-review",
+        "B",
+        "2032-04-05T10:10Z",
+        "2032-04-05T11:00Z",
+        "--wait"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "{\n  \"sequence\": 6,\n  \"at\": \"2032-04-05T08:00Z\",\n  \"op\": \"reserve\",\n  \"args\": {\n    \"key\": \"B-ONLY\",\n    \"person\": \"independent-review\",\n    \"target\": \"B\",\n    \"start\": \"2032-04-05T10:10Z\",\n    \"end\": \"2032-04-05T11:00Z\",\n    \"wait\": true\n  },\n  \"events\": [\n    {\n      \"event\": \"waiting\",\n      \"target\": \"B-ONLY\",\n      \"items\": [\n        \"B\"\n      ],\n      \"reasons\": [\n        \"B: reserved by KIT-WAIT\"\n      ]\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "--at",
+        "2032-04-05T09:00Z",
+        "checkout",
+        "LOAN"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "{\n  \"sequence\": 7,\n  \"at\": \"2032-04-05T09:00Z\",\n  \"op\": \"checkout\",\n  \"args\": {\n    \"key\": \"LOAN\"\n  },\n  \"events\": [\n    {\n      \"event\": \"checked-out\",\n      \"target\": \"LOAN\",\n      \"person\": \"independent-review\",\n      \"items\": [\n        \"A\",\n        \"B\"\n      ]\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "--at",
+        "2032-04-05T09:55Z",
+        "return",
+        "LOAN",
+        "A",
+        "--damage",
+        "broken mount"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "{\n  \"sequence\": 8,\n  \"at\": \"2032-04-05T09:55Z\",\n  \"op\": \"return\",\n  \"args\": {\n    \"key\": \"LOAN\",\n    \"serial\": \"A\",\n    \"damage\": \"broken mount\"\n  },\n  \"events\": [\n    {\n      \"event\": \"returned\",\n      \"target\": \"LOAN\",\n      \"serial\": \"A\",\n      \"ready\": \"2032-04-05T10:05Z\",\n      \"damage\": \"broken mount\"\n    },\n    {\n      \"event\": \"displaced\",\n      \"target\": \"KIT-WAIT\",\n      \"reasons\": [\n        \"A: repair (broken mount)\"\n      ]\n    },\n    {\n      \"event\": \"promoted\",\n      \"target\": \"B-ONLY\"\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "report"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "{\n  \"at\": \"2032-04-05T09:55Z\",\n  \"assets\": {\n    \"A\": {\n      \"clean\": 10,\n      \"ready\": \"2032-04-05T10:05Z\",\n      \"repair\": \"broken mount\",\n      \"status\": \"repair\",\n      \"holder\": null\n    },\n    \"B\": {\n      \"clean\": 5,\n      \"ready\": null,\n      \"repair\": null,\n      \"status\": \"out\",\n      \"holder\": \"LOAN\"\n    }\n  },\n  \"kits\": {\n    \"KIT\": [\n      \"A\",\n      \"B\"\n    ]\n  },\n  \"bookings\": {\n    \"LOAN\": {\n      \"person\": \"independent-review\",\n      \"target\": \"KIT\",\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"start\": \"2032-04-05T09:00Z\",\n      \"end\": \"2032-04-05T10:00Z\",\n      \"state\": \"out\",\n      \"outstanding\": [\n        \"B\"\n      ],\n      \"reasons\": []\n    },\n    \"KIT-WAIT\": {\n      \"person\": \"independent-review\",\n      \"target\": \"KIT\",\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"start\": \"2032-04-05T10:10Z\",\n      \"end\": \"2032-04-05T11:00Z\",\n      \"state\": \"waiting\",\n      \"outstanding\": [],\n      \"reasons\": [\n        \"A: repair (broken mount)\",\n        \"B: reserved by B-ONLY\"\n      ]\n    },\n    \"B-ONLY\": {\n      \"person\": \"independent-review\",\n      \"target\": \"B\",\n      \"items\": [\n        \"B\"\n      ],\n      \"start\": \"2032-04-05T10:10Z\",\n      \"end\": \"2032-04-05T11:00Z\",\n      \"state\": \"reserved\",\n      \"outstanding\": [],\n      \"reasons\": []\n    }\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "--at",
+        "2032-04-05T10:00Z",
+        "return",
+        "LOAN",
+        "B"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "{\n  \"sequence\": 9,\n  \"at\": \"2032-04-05T10:00Z\",\n  \"op\": \"return\",\n  \"args\": {\n    \"key\": \"LOAN\",\n    \"serial\": \"B\",\n    \"damage\": null\n  },\n  \"events\": [\n    {\n      \"event\": \"displaced\",\n      \"target\": \"B-ONLY\",\n      \"reasons\": [\n        \"B: overdue with LOAN\"\n      ]\n    },\n    {\n      \"event\": \"returned\",\n      \"target\": \"LOAN\",\n      \"serial\": \"B\",\n      \"ready\": \"2032-04-05T10:05Z\",\n      \"damage\": null\n    },\n    {\n      \"event\": \"closed\",\n      \"target\": \"LOAN\"\n    },\n    {\n      \"event\": \"promoted\",\n      \"target\": \"B-ONLY\"\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "--at",
+        "2032-04-05T10:05Z",
+        "repair",
+        "A"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "{\n  \"sequence\": 10,\n  \"at\": \"2032-04-05T10:05Z\",\n  \"op\": \"repair\",\n  \"args\": {\n    \"serial\": \"A\"\n  },\n  \"events\": [\n    {\n      \"event\": \"repaired\",\n      \"target\": \"A\",\n      \"reason\": \"broken mount\"\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "report"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "{\n  \"at\": \"2032-04-05T10:05Z\",\n  \"assets\": {\n    \"A\": {\n      \"clean\": 10,\n      \"ready\": \"2032-04-05T10:05Z\",\n      \"repair\": null,\n      \"status\": \"available\",\n      \"holder\": null\n    },\n    \"B\": {\n      \"clean\": 5,\n      \"ready\": \"2032-04-05T10:05Z\",\n      \"repair\": null,\n      \"status\": \"available\",\n      \"holder\": null\n    }\n  },\n  \"kits\": {\n    \"KIT\": [\n      \"A\",\n      \"B\"\n    ]\n  },\n  \"bookings\": {\n    \"LOAN\": {\n      \"person\": \"independent-review\",\n      \"target\": \"KIT\",\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"start\": \"2032-04-05T09:00Z\",\n      \"end\": \"2032-04-05T10:00Z\",\n      \"state\": \"closed\",\n      \"outstanding\": [],\n      \"reasons\": []\n    },\n    \"KIT-WAIT\": {\n      \"person\": \"independent-review\",\n      \"target\": \"KIT\",\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"start\": \"2032-04-05T10:10Z\",\n      \"end\": \"2032-04-05T11:00Z\",\n      \"state\": \"waiting\",\n      \"outstanding\": [],\n      \"reasons\": [\n        \"B: reserved by B-ONLY\"\n      ]\n    },\n    \"B-ONLY\": {\n      \"person\": \"independent-review\",\n      \"target\": \"B\",\n      \"items\": [\n        \"B\"\n      ],\n      \"start\": \"2032-04-05T10:10Z\",\n      \"end\": \"2032-04-05T11:00Z\",\n      \"state\": \"reserved\",\n      \"outstanding\": [],\n      \"reasons\": []\n    }\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "--at",
+        "2032-04-05T10:10Z",
+        "checkout",
+        "B-ONLY"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "{\n  \"sequence\": 11,\n  \"at\": \"2032-04-05T10:10Z\",\n  \"op\": \"checkout\",\n  \"args\": {\n    \"key\": \"B-ONLY\"\n  },\n  \"events\": [\n    {\n      \"event\": \"checked-out\",\n      \"target\": \"B-ONLY\",\n      \"person\": \"independent-review\",\n      \"items\": [\n        \"B\"\n      ]\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "--at",
+        "2032-04-05T10:20Z",
+        "return",
+        "B-ONLY",
+        "B"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "{\n  \"sequence\": 12,\n  \"at\": \"2032-04-05T10:20Z\",\n  \"op\": \"return\",\n  \"args\": {\n    \"key\": \"B-ONLY\",\n    \"serial\": \"B\",\n    \"damage\": null\n  },\n  \"events\": [\n    {\n      \"event\": \"returned\",\n      \"target\": \"B-ONLY\",\n      \"serial\": \"B\",\n      \"ready\": \"2032-04-05T10:25Z\",\n      \"damage\": null\n    },\n    {\n      \"event\": \"closed\",\n      \"target\": \"B-ONLY\"\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "audit"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "[\n  {\n    \"args\": {\n      \"clean\": 10,\n      \"serial\": \"A\"\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 10,\n        \"event\": \"asset-added\",\n        \"target\": \"A\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"clean\": 5,\n      \"serial\": \"B\"\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 5,\n        \"event\": \"asset-added\",\n        \"target\": \"B\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"name\": \"KIT\"\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"kit-added\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"target\": \"KIT\"\n      }\n    ],\n    \"op\": \"kit\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2032-04-05T10:00Z\",\n      \"key\": \"LOAN\",\n      \"person\": \"independent-review\",\n      \"start\": \"2032-04-05T09:00Z\",\n      \"target\": \"KIT\",\n      \"wait\": false\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"LOAN\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2032-04-05T11:00Z\",\n      \"key\": \"KIT-WAIT\",\n      \"person\": \"independent-review\",\n      \"start\": \"2032-04-05T10:10Z\",\n      \"target\": \"KIT\",\n      \"wait\": false\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"KIT-WAIT\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2032-04-05T11:00Z\",\n      \"key\": \"B-ONLY\",\n      \"person\": \"independent-review\",\n      \"start\": \"2032-04-05T10:10Z\",\n      \"target\": \"B\",\n      \"wait\": true\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"waiting\",\n        \"items\": [\n          \"B\"\n        ],\n        \"reasons\": [\n          \"B: reserved by KIT-WAIT\"\n        ],\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"key\": \"LOAN\"\n    },\n    \"at\": \"2032-04-05T09:00Z\",\n    \"events\": [\n      {\n        \"event\": \"checked-out\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"person\": \"independent-review\",\n        \"target\": \"LOAN\"\n      }\n    ],\n    \"op\": \"checkout\"\n  },\n  {\n    \"args\": {\n      \"damage\": \"broken mount\",\n      \"key\": \"LOAN\",\n      \"serial\": \"A\"\n    },\n    \"at\": \"2032-04-05T09:55Z\",\n    \"events\": [\n      {\n        \"damage\": \"broken mount\",\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:05Z\",\n        \"serial\": \"A\",\n        \"target\": \"LOAN\"\n      },\n      {\n        \"event\": \"displaced\",\n        \"reasons\": [\n          \"A: repair (broken mount)\"\n        ],\n        \"target\": \"KIT-WAIT\"\n      },\n      {\n        \"event\": \"promoted\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"return\"\n  },\n  {\n    \"args\": {\n      \"damage\": null,\n      \"key\": \"LOAN\",\n      \"serial\": \"B\"\n    },\n    \"at\": \"2032-04-05T10:00Z\",\n    \"events\": [\n      {\n        \"event\": \"displaced\",\n        \"reasons\": [\n          \"B: overdue with LOAN\"\n        ],\n        \"target\": \"B-ONLY\"\n      },\n      {\n        \"damage\": null,\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:05Z\",\n        \"serial\": \"B\",\n        \"target\": \"LOAN\"\n      },\n      {\n        \"event\": \"closed\",\n        \"target\": \"LOAN\"\n      },\n      {\n        \"event\": \"promoted\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"return\"\n  },\n  {\n    \"args\": {\n      \"serial\": \"A\"\n    },\n    \"at\": \"2032-04-05T10:05Z\",\n    \"events\": [\n      {\n        \"event\": \"repaired\",\n        \"reason\": \"broken mount\",\n        \"target\": \"A\"\n      }\n    ],\n    \"op\": \"repair\"\n  },\n  {\n    \"args\": {\n      \"key\": \"B-ONLY\"\n    },\n    \"at\": \"2032-04-05T10:10Z\",\n    \"events\": [\n      {\n        \"event\": \"checked-out\",\n        \"items\": [\n          \"B\"\n        ],\n        \"person\": \"independent-review\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"checkout\"\n  },\n  {\n    \"args\": {\n      \"damage\": null,\n      \"key\": \"B-ONLY\",\n      \"serial\": \"B\"\n    },\n    \"at\": \"2032-04-05T10:20Z\",\n    \"events\": [\n      {\n        \"damage\": null,\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:25Z\",\n        \"serial\": \"B\",\n        \"target\": \"B-ONLY\"\n      },\n      {\n        \"event\": \"closed\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"return\"\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "--at",
+        "2032-04-05T10:24Z",
+        "checkout",
+        "KIT-WAIT"
+      ],
+      "returncode": 2,
+      "expected": 2,
+      "stdout": "",
+      "stderr": "asset-turn: KIT-WAIT is waiting; expected reserved\n"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "audit"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "[\n  {\n    \"args\": {\n      \"clean\": 10,\n      \"serial\": \"A\"\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 10,\n        \"event\": \"asset-added\",\n        \"target\": \"A\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"clean\": 5,\n      \"serial\": \"B\"\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 5,\n        \"event\": \"asset-added\",\n        \"target\": \"B\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"name\": \"KIT\"\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"kit-added\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"target\": \"KIT\"\n      }\n    ],\n    \"op\": \"kit\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2032-04-05T10:00Z\",\n      \"key\": \"LOAN\",\n      \"person\": \"independent-review\",\n      \"start\": \"2032-04-05T09:00Z\",\n      \"target\": \"KIT\",\n      \"wait\": false\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"LOAN\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2032-04-05T11:00Z\",\n      \"key\": \"KIT-WAIT\",\n      \"person\": \"independent-review\",\n      \"start\": \"2032-04-05T10:10Z\",\n      \"target\": \"KIT\",\n      \"wait\": false\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"KIT-WAIT\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2032-04-05T11:00Z\",\n      \"key\": \"B-ONLY\",\n      \"person\": \"independent-review\",\n      \"start\": \"2032-04-05T10:10Z\",\n      \"target\": \"B\",\n      \"wait\": true\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"waiting\",\n        \"items\": [\n          \"B\"\n        ],\n        \"reasons\": [\n          \"B: reserved by KIT-WAIT\"\n        ],\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"key\": \"LOAN\"\n    },\n    \"at\": \"2032-04-05T09:00Z\",\n    \"events\": [\n      {\n        \"event\": \"checked-out\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"person\": \"independent-review\",\n        \"target\": \"LOAN\"\n      }\n    ],\n    \"op\": \"checkout\"\n  },\n  {\n    \"args\": {\n      \"damage\": \"broken mount\",\n      \"key\": \"LOAN\",\n      \"serial\": \"A\"\n    },\n    \"at\": \"2032-04-05T09:55Z\",\n    \"events\": [\n      {\n        \"damage\": \"broken mount\",\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:05Z\",\n        \"serial\": \"A\",\n        \"target\": \"LOAN\"\n      },\n      {\n        \"event\": \"displaced\",\n        \"reasons\": [\n          \"A: repair (broken mount)\"\n        ],\n        \"target\": \"KIT-WAIT\"\n      },\n      {\n        \"event\": \"promoted\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"return\"\n  },\n  {\n    \"args\": {\n      \"damage\": null,\n      \"key\": \"LOAN\",\n      \"serial\": \"B\"\n    },\n    \"at\": \"2032-04-05T10:00Z\",\n    \"events\": [\n      {\n        \"event\": \"displaced\",\n        \"reasons\": [\n          \"B: overdue with LOAN\"\n        ],\n        \"target\": \"B-ONLY\"\n      },\n      {\n        \"damage\": null,\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:05Z\",\n        \"serial\": \"B\",\n        \"target\": \"LOAN\"\n      },\n      {\n        \"event\": \"closed\",\n        \"target\": \"LOAN\"\n      },\n      {\n        \"event\": \"promoted\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"return\"\n  },\n  {\n    \"args\": {\n      \"serial\": \"A\"\n    },\n    \"at\": \"2032-04-05T10:05Z\",\n    \"events\": [\n      {\n        \"event\": \"repaired\",\n        \"reason\": \"broken mount\",\n        \"target\": \"A\"\n      }\n    ],\n    \"op\": \"repair\"\n  },\n  {\n    \"args\": {\n      \"key\": \"B-ONLY\"\n    },\n    \"at\": \"2032-04-05T10:10Z\",\n    \"events\": [\n      {\n        \"event\": \"checked-out\",\n        \"items\": [\n          \"B\"\n        ],\n        \"person\": \"independent-review\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"checkout\"\n  },\n  {\n    \"args\": {\n      \"damage\": null,\n      \"key\": \"B-ONLY\",\n      \"serial\": \"B\"\n    },\n    \"at\": \"2032-04-05T10:20Z\",\n    \"events\": [\n      {\n        \"damage\": null,\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:25Z\",\n        \"serial\": \"B\",\n        \"target\": \"B-ONLY\"\n      },\n      {\n        \"event\": \"closed\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"return\"\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "report"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "{\n  \"at\": \"2032-04-05T10:20Z\",\n  \"assets\": {\n    \"A\": {\n      \"clean\": 10,\n      \"ready\": \"2032-04-05T10:05Z\",\n      \"repair\": null,\n      \"status\": \"available\",\n      \"holder\": null\n    },\n    \"B\": {\n      \"clean\": 5,\n      \"ready\": \"2032-04-05T10:25Z\",\n      \"repair\": null,\n      \"status\": \"cleaning\",\n      \"holder\": null\n    }\n  },\n  \"kits\": {\n    \"KIT\": [\n      \"A\",\n      \"B\"\n    ]\n  },\n  \"bookings\": {\n    \"LOAN\": {\n      \"person\": \"independent-review\",\n      \"target\": \"KIT\",\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"start\": \"2032-04-05T09:00Z\",\n      \"end\": \"2032-04-05T10:00Z\",\n      \"state\": \"closed\",\n      \"outstanding\": [],\n      \"reasons\": []\n    },\n    \"KIT-WAIT\": {\n      \"person\": \"independent-review\",\n      \"target\": \"KIT\",\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"start\": \"2032-04-05T10:10Z\",\n      \"end\": \"2032-04-05T11:00Z\",\n      \"state\": \"waiting\",\n      \"outstanding\": [],\n      \"reasons\": [\n        \"B: cleaning until 2032-04-05T10:25Z\"\n      ]\n    },\n    \"B-ONLY\": {\n      \"person\": \"independent-review\",\n      \"target\": \"B\",\n      \"items\": [\n        \"B\"\n      ],\n      \"start\": \"2032-04-05T10:10Z\",\n      \"end\": \"2032-04-05T11:00Z\",\n      \"state\": \"closed\",\n      \"outstanding\": [],\n      \"reasons\": []\n    }\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "--at",
+        "2032-04-05T10:25Z",
+        "checkout",
+        "KIT-WAIT"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "{\n  \"sequence\": 13,\n  \"at\": \"2032-04-05T10:25Z\",\n  \"op\": \"checkout\",\n  \"args\": {\n    \"key\": \"KIT-WAIT\"\n  },\n  \"events\": [\n    {\n      \"event\": \"promoted\",\n      \"target\": \"KIT-WAIT\"\n    },\n    {\n      \"event\": \"checked-out\",\n      \"target\": \"KIT-WAIT\",\n      \"person\": \"independent-review\",\n      \"items\": [\n        \"A\",\n        \"B\"\n      ]\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "--at",
+        "2032-04-05T10:40Z",
+        "return",
+        "KIT-WAIT",
+        "A"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "{\n  \"sequence\": 14,\n  \"at\": \"2032-04-05T10:40Z\",\n  \"op\": \"return\",\n  \"args\": {\n    \"key\": \"KIT-WAIT\",\n    \"serial\": \"A\",\n    \"damage\": null\n  },\n  \"events\": [\n    {\n      \"event\": \"returned\",\n      \"target\": \"KIT-WAIT\",\n      \"serial\": \"A\",\n      \"ready\": \"2032-04-05T10:50Z\",\n      \"damage\": null\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "--at",
+        "2032-04-05T10:40Z",
+        "return",
+        "KIT-WAIT",
+        "A"
+      ],
+      "returncode": 2,
+      "expected": 2,
+      "stdout": "",
+      "stderr": "asset-turn: A is not outstanding on KIT-WAIT\n"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "--at",
+        "2032-04-05T10:41Z",
+        "return",
+        "KIT-WAIT",
+        "B"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "{\n  \"sequence\": 15,\n  \"at\": \"2032-04-05T10:41Z\",\n  \"op\": \"return\",\n  \"args\": {\n    \"key\": \"KIT-WAIT\",\n    \"serial\": \"B\",\n    \"damage\": null\n  },\n  \"events\": [\n    {\n      \"event\": \"returned\",\n      \"target\": \"KIT-WAIT\",\n      \"serial\": \"B\",\n      \"ready\": \"2032-04-05T10:46Z\",\n      \"damage\": null\n    },\n    {\n      \"event\": \"closed\",\n      \"target\": \"KIT-WAIT\"\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "audit"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "[\n  {\n    \"args\": {\n      \"clean\": 10,\n      \"serial\": \"A\"\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 10,\n        \"event\": \"asset-added\",\n        \"target\": \"A\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"clean\": 5,\n      \"serial\": \"B\"\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 5,\n        \"event\": \"asset-added\",\n        \"target\": \"B\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"name\": \"KIT\"\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"kit-added\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"target\": \"KIT\"\n      }\n    ],\n    \"op\": \"kit\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2032-04-05T10:00Z\",\n      \"key\": \"LOAN\",\n      \"person\": \"independent-review\",\n      \"start\": \"2032-04-05T09:00Z\",\n      \"target\": \"KIT\",\n      \"wait\": false\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"LOAN\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2032-04-05T11:00Z\",\n      \"key\": \"KIT-WAIT\",\n      \"person\": \"independent-review\",\n      \"start\": \"2032-04-05T10:10Z\",\n      \"target\": \"KIT\",\n      \"wait\": false\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"KIT-WAIT\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2032-04-05T11:00Z\",\n      \"key\": \"B-ONLY\",\n      \"person\": \"independent-review\",\n      \"start\": \"2032-04-05T10:10Z\",\n      \"target\": \"B\",\n      \"wait\": true\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"waiting\",\n        \"items\": [\n          \"B\"\n        ],\n        \"reasons\": [\n          \"B: reserved by KIT-WAIT\"\n        ],\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"key\": \"LOAN\"\n    },\n    \"at\": \"2032-04-05T09:00Z\",\n    \"events\": [\n      {\n        \"event\": \"checked-out\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"person\": \"independent-review\",\n        \"target\": \"LOAN\"\n      }\n    ],\n    \"op\": \"checkout\"\n  },\n  {\n    \"args\": {\n      \"damage\": \"broken mount\",\n      \"key\": \"LOAN\",\n      \"serial\": \"A\"\n    },\n    \"at\": \"2032-04-05T09:55Z\",\n    \"events\": [\n      {\n        \"damage\": \"broken mount\",\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:05Z\",\n        \"serial\": \"A\",\n        \"target\": \"LOAN\"\n      },\n      {\n        \"event\": \"displaced\",\n        \"reasons\": [\n          \"A: repair (broken mount)\"\n        ],\n        \"target\": \"KIT-WAIT\"\n      },\n      {\n        \"event\": \"promoted\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"return\"\n  },\n  {\n    \"args\": {\n      \"damage\": null,\n      \"key\": \"LOAN\",\n      \"serial\": \"B\"\n    },\n    \"at\": \"2032-04-05T10:00Z\",\n    \"events\": [\n      {\n        \"event\": \"displaced\",\n        \"reasons\": [\n          \"B: overdue with LOAN\"\n        ],\n        \"target\": \"B-ONLY\"\n      },\n      {\n        \"damage\": null,\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:05Z\",\n        \"serial\": \"B\",\n        \"target\": \"LOAN\"\n      },\n      {\n        \"event\": \"closed\",\n        \"target\": \"LOAN\"\n      },\n      {\n        \"event\": \"promoted\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"return\"\n  },\n  {\n    \"args\": {\n      \"serial\": \"A\"\n    },\n    \"at\": \"2032-04-05T10:05Z\",\n    \"events\": [\n      {\n        \"event\": \"repaired\",\n        \"reason\": \"broken mount\",\n        \"target\": \"A\"\n      }\n    ],\n    \"op\": \"repair\"\n  },\n  {\n    \"args\": {\n      \"key\": \"B-ONLY\"\n    },\n    \"at\": \"2032-04-05T10:10Z\",\n    \"events\": [\n      {\n        \"event\": \"checked-out\",\n        \"items\": [\n          \"B\"\n        ],\n        \"person\": \"independent-review\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"checkout\"\n  },\n  {\n    \"args\": {\n      \"damage\": null,\n      \"key\": \"B-ONLY\",\n      \"serial\": \"B\"\n    },\n    \"at\": \"2032-04-05T10:20Z\",\n    \"events\": [\n      {\n        \"damage\": null,\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:25Z\",\n        \"serial\": \"B\",\n        \"target\": \"B-ONLY\"\n      },\n      {\n        \"event\": \"closed\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"return\"\n  },\n  {\n    \"args\": {\n      \"key\": \"KIT-WAIT\"\n    },\n    \"at\": \"2032-04-05T10:25Z\",\n    \"events\": [\n      {\n        \"event\": \"promoted\",\n        \"target\": \"KIT-WAIT\"\n      },\n      {\n        \"event\": \"checked-out\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"person\": \"independent-review\",\n        \"target\": \"KIT-WAIT\"\n      }\n    ],\n    \"op\": \"checkout\"\n  },\n  {\n    \"args\": {\n      \"damage\": null,\n      \"key\": \"KIT-WAIT\",\n      \"serial\": \"A\"\n    },\n    \"at\": \"2032-04-05T10:40Z\",\n    \"events\": [\n      {\n        \"damage\": null,\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:50Z\",\n        \"serial\": \"A\",\n        \"target\": \"KIT-WAIT\"\n      }\n    ],\n    \"op\": \"return\"\n  },\n  {\n    \"args\": {\n      \"damage\": null,\n      \"key\": \"KIT-WAIT\",\n      \"serial\": \"B\"\n    },\n    \"at\": \"2032-04-05T10:41Z\",\n    \"events\": [\n      {\n        \"damage\": null,\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:46Z\",\n        \"serial\": \"B\",\n        \"target\": \"KIT-WAIT\"\n      },\n      {\n        \"event\": \"closed\",\n        \"target\": \"KIT-WAIT\"\n      }\n    ],\n    \"op\": \"return\"\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "--at",
+        "2032-04-05T10:42Z",
+        "kit",
+        "BROKEN",
+        "A",
+        "UNKNOWN"
+      ],
+      "returncode": 2,
+      "expected": 2,
+      "stdout": "",
+      "stderr": "asset-turn: unknown asset: UNKNOWN\n"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "--at",
+        "2032-04-05T10:40Z",
+        "tick"
+      ],
+      "returncode": 2,
+      "expected": 2,
+      "stdout": "",
+      "stderr": "asset-turn: counter time cannot move backwards\n"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "audit"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "[\n  {\n    \"args\": {\n      \"clean\": 10,\n      \"serial\": \"A\"\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 10,\n        \"event\": \"asset-added\",\n        \"target\": \"A\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"clean\": 5,\n      \"serial\": \"B\"\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 5,\n        \"event\": \"asset-added\",\n        \"target\": \"B\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"name\": \"KIT\"\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"kit-added\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"target\": \"KIT\"\n      }\n    ],\n    \"op\": \"kit\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2032-04-05T10:00Z\",\n      \"key\": \"LOAN\",\n      \"person\": \"independent-review\",\n      \"start\": \"2032-04-05T09:00Z\",\n      \"target\": \"KIT\",\n      \"wait\": false\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"LOAN\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2032-04-05T11:00Z\",\n      \"key\": \"KIT-WAIT\",\n      \"person\": \"independent-review\",\n      \"start\": \"2032-04-05T10:10Z\",\n      \"target\": \"KIT\",\n      \"wait\": false\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"KIT-WAIT\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2032-04-05T11:00Z\",\n      \"key\": \"B-ONLY\",\n      \"person\": \"independent-review\",\n      \"start\": \"2032-04-05T10:10Z\",\n      \"target\": \"B\",\n      \"wait\": true\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"waiting\",\n        \"items\": [\n          \"B\"\n        ],\n        \"reasons\": [\n          \"B: reserved by KIT-WAIT\"\n        ],\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"key\": \"LOAN\"\n    },\n    \"at\": \"2032-04-05T09:00Z\",\n    \"events\": [\n      {\n        \"event\": \"checked-out\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"person\": \"independent-review\",\n        \"target\": \"LOAN\"\n      }\n    ],\n    \"op\": \"checkout\"\n  },\n  {\n    \"args\": {\n      \"damage\": \"broken mount\",\n      \"key\": \"LOAN\",\n      \"serial\": \"A\"\n    },\n    \"at\": \"2032-04-05T09:55Z\",\n    \"events\": [\n      {\n        \"damage\": \"broken mount\",\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:05Z\",\n        \"serial\": \"A\",\n        \"target\": \"LOAN\"\n      },\n      {\n        \"event\": \"displaced\",\n        \"reasons\": [\n          \"A: repair (broken mount)\"\n        ],\n        \"target\": \"KIT-WAIT\"\n      },\n      {\n        \"event\": \"promoted\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"return\"\n  },\n  {\n    \"args\": {\n      \"damage\": null,\n      \"key\": \"LOAN\",\n      \"serial\": \"B\"\n    },\n    \"at\": \"2032-04-05T10:00Z\",\n    \"events\": [\n      {\n        \"event\": \"displaced\",\n        \"reasons\": [\n          \"B: overdue with LOAN\"\n        ],\n        \"target\": \"B-ONLY\"\n      },\n      {\n        \"damage\": null,\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:05Z\",\n        \"serial\": \"B\",\n        \"target\": \"LOAN\"\n      },\n      {\n        \"event\": \"closed\",\n        \"target\": \"LOAN\"\n      },\n      {\n        \"event\": \"promoted\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"return\"\n  },\n  {\n    \"args\": {\n      \"serial\": \"A\"\n    },\n    \"at\": \"2032-04-05T10:05Z\",\n    \"events\": [\n      {\n        \"event\": \"repaired\",\n        \"reason\": \"broken mount\",\n        \"target\": \"A\"\n      }\n    ],\n    \"op\": \"repair\"\n  },\n  {\n    \"args\": {\n      \"key\": \"B-ONLY\"\n    },\n    \"at\": \"2032-04-05T10:10Z\",\n    \"events\": [\n      {\n        \"event\": \"checked-out\",\n        \"items\": [\n          \"B\"\n        ],\n        \"person\": \"independent-review\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"checkout\"\n  },\n  {\n    \"args\": {\n      \"damage\": null,\n      \"key\": \"B-ONLY\",\n      \"serial\": \"B\"\n    },\n    \"at\": \"2032-04-05T10:20Z\",\n    \"events\": [\n      {\n        \"damage\": null,\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:25Z\",\n        \"serial\": \"B\",\n        \"target\": \"B-ONLY\"\n      },\n      {\n        \"event\": \"closed\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"return\"\n  },\n  {\n    \"args\": {\n      \"key\": \"KIT-WAIT\"\n    },\n    \"at\": \"2032-04-05T10:25Z\",\n    \"events\": [\n      {\n        \"event\": \"promoted\",\n        \"target\": \"KIT-WAIT\"\n      },\n      {\n        \"event\": \"checked-out\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"person\": \"independent-review\",\n        \"target\": \"KIT-WAIT\"\n      }\n    ],\n    \"op\": \"checkout\"\n  },\n  {\n    \"args\": {\n      \"damage\": null,\n      \"key\": \"KIT-WAIT\",\n      \"serial\": \"A\"\n    },\n    \"at\": \"2032-04-05T10:40Z\",\n    \"events\": [\n      {\n        \"damage\": null,\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:50Z\",\n        \"serial\": \"A\",\n        \"target\": \"KIT-WAIT\"\n      }\n    ],\n    \"op\": \"return\"\n  },\n  {\n    \"args\": {\n      \"damage\": null,\n      \"key\": \"KIT-WAIT\",\n      \"serial\": \"B\"\n    },\n    \"at\": \"2032-04-05T10:41Z\",\n    \"events\": [\n      {\n        \"damage\": null,\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:46Z\",\n        \"serial\": \"B\",\n        \"target\": \"KIT-WAIT\"\n      },\n      {\n        \"event\": \"closed\",\n        \"target\": \"KIT-WAIT\"\n      }\n    ],\n    \"op\": \"return\"\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "--at",
+        "2032-04-05T10:42Z",
+        "reserve",
+        "RACE-KIT",
+        "race",
+        "KIT",
+        "2032-04-05T11:00Z",
+        "2032-04-05T12:00Z"
+      ],
+      "returncode": 2,
+      "expected": "one 0 and one 2",
+      "stdout": "",
+      "stderr": "asset-turn: A: reserved by RACE-A\n"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "--at",
+        "2032-04-05T10:42Z",
+        "reserve",
+        "RACE-A",
+        "race",
+        "A",
+        "2032-04-05T11:00Z",
+        "2032-04-05T12:00Z"
+      ],
+      "returncode": 0,
+      "expected": "one 0 and one 2",
+      "stdout": "{\n  \"sequence\": 16,\n  \"at\": \"2032-04-05T10:42Z\",\n  \"op\": \"reserve\",\n  \"args\": {\n    \"key\": \"RACE-A\",\n    \"person\": \"race\",\n    \"target\": \"A\",\n    \"start\": \"2032-04-05T11:00Z\",\n    \"end\": \"2032-04-05T12:00Z\",\n    \"wait\": false\n  },\n  \"events\": [\n    {\n      \"event\": \"reserved\",\n      \"target\": \"RACE-A\",\n      \"items\": [\n        \"A\"\n      ],\n      \"reasons\": []\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "report"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "{\n  \"at\": \"2032-04-05T10:42Z\",\n  \"assets\": {\n    \"A\": {\n      \"clean\": 10,\n      \"ready\": \"2032-04-05T10:50Z\",\n      \"repair\": null,\n      \"status\": \"cleaning\",\n      \"holder\": null\n    },\n    \"B\": {\n      \"clean\": 5,\n      \"ready\": \"2032-04-05T10:46Z\",\n      \"repair\": null,\n      \"status\": \"cleaning\",\n      \"holder\": null\n    }\n  },\n  \"kits\": {\n    \"KIT\": [\n      \"A\",\n      \"B\"\n    ]\n  },\n  \"bookings\": {\n    \"LOAN\": {\n      \"person\": \"independent-review\",\n      \"target\": \"KIT\",\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"start\": \"2032-04-05T09:00Z\",\n      \"end\": \"2032-04-05T10:00Z\",\n      \"state\": \"closed\",\n      \"outstanding\": [],\n      \"reasons\": []\n    },\n    \"KIT-WAIT\": {\n      \"person\": \"independent-review\",\n      \"target\": \"KIT\",\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"start\": \"2032-04-05T10:10Z\",\n      \"end\": \"2032-04-05T11:00Z\",\n      \"state\": \"closed\",\n      \"outstanding\": [],\n      \"reasons\": []\n    },\n    \"B-ONLY\": {\n      \"person\": \"independent-review\",\n      \"target\": \"B\",\n      \"items\": [\n        \"B\"\n      ],\n      \"start\": \"2032-04-05T10:10Z\",\n      \"end\": \"2032-04-05T11:00Z\",\n      \"state\": \"closed\",\n      \"outstanding\": [],\n      \"reasons\": []\n    },\n    \"RACE-A\": {\n      \"person\": \"race\",\n      \"target\": \"A\",\n      \"items\": [\n        \"A\"\n      ],\n      \"start\": \"2032-04-05T11:00Z\",\n      \"end\": \"2032-04-05T12:00Z\",\n      \"state\": \"reserved\",\n      \"outstanding\": [],\n      \"reasons\": []\n    }\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "export",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/archive.json"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "{\n  \"exported\": 16\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "export",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/archive.json"
+      ],
+      "returncode": 2,
+      "expected": 2,
+      "stdout": "",
+      "stderr": "asset-turn: [Errno 17] File exists: '/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/tmpm9rcwkl0' -> '/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/archive.json'\n"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/restored.sqlite",
+        "import",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/archive.json"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "{\n  \"restored\": 16\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/restored.sqlite",
+        "report"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "{\n  \"at\": \"2032-04-05T10:42Z\",\n  \"assets\": {\n    \"A\": {\n      \"clean\": 10,\n      \"ready\": \"2032-04-05T10:50Z\",\n      \"repair\": null,\n      \"status\": \"cleaning\",\n      \"holder\": null\n    },\n    \"B\": {\n      \"clean\": 5,\n      \"ready\": \"2032-04-05T10:46Z\",\n      \"repair\": null,\n      \"status\": \"cleaning\",\n      \"holder\": null\n    }\n  },\n  \"kits\": {\n    \"KIT\": [\n      \"A\",\n      \"B\"\n    ]\n  },\n  \"bookings\": {\n    \"LOAN\": {\n      \"person\": \"independent-review\",\n      \"target\": \"KIT\",\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"start\": \"2032-04-05T09:00Z\",\n      \"end\": \"2032-04-05T10:00Z\",\n      \"state\": \"closed\",\n      \"outstanding\": [],\n      \"reasons\": []\n    },\n    \"KIT-WAIT\": {\n      \"person\": \"independent-review\",\n      \"target\": \"KIT\",\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"start\": \"2032-04-05T10:10Z\",\n      \"end\": \"2032-04-05T11:00Z\",\n      \"state\": \"closed\",\n      \"outstanding\": [],\n      \"reasons\": []\n    },\n    \"B-ONLY\": {\n      \"person\": \"independent-review\",\n      \"target\": \"B\",\n      \"items\": [\n        \"B\"\n      ],\n      \"start\": \"2032-04-05T10:10Z\",\n      \"end\": \"2032-04-05T11:00Z\",\n      \"state\": \"closed\",\n      \"outstanding\": [],\n      \"reasons\": []\n    },\n    \"RACE-A\": {\n      \"person\": \"race\",\n      \"target\": \"A\",\n      \"items\": [\n        \"A\"\n      ],\n      \"start\": \"2032-04-05T11:00Z\",\n      \"end\": \"2032-04-05T12:00Z\",\n      \"state\": \"reserved\",\n      \"outstanding\": [],\n      \"reasons\": []\n    }\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/counter.sqlite",
+        "audit"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "[\n  {\n    \"args\": {\n      \"clean\": 10,\n      \"serial\": \"A\"\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 10,\n        \"event\": \"asset-added\",\n        \"target\": \"A\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"clean\": 5,\n      \"serial\": \"B\"\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 5,\n        \"event\": \"asset-added\",\n        \"target\": \"B\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"name\": \"KIT\"\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"kit-added\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"target\": \"KIT\"\n      }\n    ],\n    \"op\": \"kit\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2032-04-05T10:00Z\",\n      \"key\": \"LOAN\",\n      \"person\": \"independent-review\",\n      \"start\": \"2032-04-05T09:00Z\",\n      \"target\": \"KIT\",\n      \"wait\": false\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"LOAN\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2032-04-05T11:00Z\",\n      \"key\": \"KIT-WAIT\",\n      \"person\": \"independent-review\",\n      \"start\": \"2032-04-05T10:10Z\",\n      \"target\": \"KIT\",\n      \"wait\": false\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"KIT-WAIT\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2032-04-05T11:00Z\",\n      \"key\": \"B-ONLY\",\n      \"person\": \"independent-review\",\n      \"start\": \"2032-04-05T10:10Z\",\n      \"target\": \"B\",\n      \"wait\": true\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"waiting\",\n        \"items\": [\n          \"B\"\n        ],\n        \"reasons\": [\n          \"B: reserved by KIT-WAIT\"\n        ],\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"key\": \"LOAN\"\n    },\n    \"at\": \"2032-04-05T09:00Z\",\n    \"events\": [\n      {\n        \"event\": \"checked-out\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"person\": \"independent-review\",\n        \"target\": \"LOAN\"\n      }\n    ],\n    \"op\": \"checkout\"\n  },\n  {\n    \"args\": {\n      \"damage\": \"broken mount\",\n      \"key\": \"LOAN\",\n      \"serial\": \"A\"\n    },\n    \"at\": \"2032-04-05T09:55Z\",\n    \"events\": [\n      {\n        \"damage\": \"broken mount\",\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:05Z\",\n        \"serial\": \"A\",\n        \"target\": \"LOAN\"\n      },\n      {\n        \"event\": \"displaced\",\n        \"reasons\": [\n          \"A: repair (broken mount)\"\n        ],\n        \"target\": \"KIT-WAIT\"\n      },\n      {\n        \"event\": \"promoted\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"return\"\n  },\n  {\n    \"args\": {\n      \"damage\": null,\n      \"key\": \"LOAN\",\n      \"serial\": \"B\"\n    },\n    \"at\": \"2032-04-05T10:00Z\",\n    \"events\": [\n      {\n        \"event\": \"displaced\",\n        \"reasons\": [\n          \"B: overdue with LOAN\"\n        ],\n        \"target\": \"B-ONLY\"\n      },\n      {\n        \"damage\": null,\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:05Z\",\n        \"serial\": \"B\",\n        \"target\": \"LOAN\"\n      },\n      {\n        \"event\": \"closed\",\n        \"target\": \"LOAN\"\n      },\n      {\n        \"event\": \"promoted\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"return\"\n  },\n  {\n    \"args\": {\n      \"serial\": \"A\"\n    },\n    \"at\": \"2032-04-05T10:05Z\",\n    \"events\": [\n      {\n        \"event\": \"repaired\",\n        \"reason\": \"broken mount\",\n        \"target\": \"A\"\n      }\n    ],\n    \"op\": \"repair\"\n  },\n  {\n    \"args\": {\n      \"key\": \"B-ONLY\"\n    },\n    \"at\": \"2032-04-05T10:10Z\",\n    \"events\": [\n      {\n        \"event\": \"checked-out\",\n        \"items\": [\n          \"B\"\n        ],\n        \"person\": \"independent-review\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"checkout\"\n  },\n  {\n    \"args\": {\n      \"damage\": null,\n      \"key\": \"B-ONLY\",\n      \"serial\": \"B\"\n    },\n    \"at\": \"2032-04-05T10:20Z\",\n    \"events\": [\n      {\n        \"damage\": null,\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:25Z\",\n        \"serial\": \"B\",\n        \"target\": \"B-ONLY\"\n      },\n      {\n        \"event\": \"closed\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"return\"\n  },\n  {\n    \"args\": {\n      \"key\": \"KIT-WAIT\"\n    },\n    \"at\": \"2032-04-05T10:25Z\",\n    \"events\": [\n      {\n        \"event\": \"promoted\",\n        \"target\": \"KIT-WAIT\"\n      },\n      {\n        \"event\": \"checked-out\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"person\": \"independent-review\",\n        \"target\": \"KIT-WAIT\"\n      }\n    ],\n    \"op\": \"checkout\"\n  },\n  {\n    \"args\": {\n      \"damage\": null,\n      \"key\": \"KIT-WAIT\",\n      \"serial\": \"A\"\n    },\n    \"at\": \"2032-04-05T10:40Z\",\n    \"events\": [\n      {\n        \"damage\": null,\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:50Z\",\n        \"serial\": \"A\",\n        \"target\": \"KIT-WAIT\"\n      }\n    ],\n    \"op\": \"return\"\n  },\n  {\n    \"args\": {\n      \"damage\": null,\n      \"key\": \"KIT-WAIT\",\n      \"serial\": \"B\"\n    },\n    \"at\": \"2032-04-05T10:41Z\",\n    \"events\": [\n      {\n        \"damage\": null,\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:46Z\",\n        \"serial\": \"B\",\n        \"target\": \"KIT-WAIT\"\n      },\n      {\n        \"event\": \"closed\",\n        \"target\": \"KIT-WAIT\"\n      }\n    ],\n    \"op\": \"return\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2032-04-05T12:00Z\",\n      \"key\": \"RACE-A\",\n      \"person\": \"race\",\n      \"start\": \"2032-04-05T11:00Z\",\n      \"target\": \"A\",\n      \"wait\": false\n    },\n    \"at\": \"2032-04-05T10:42Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\"\n        ],\n        \"reasons\": [],\n        \"target\": \"RACE-A\"\n      }\n    ],\n    \"op\": \"reserve\"\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/restored.sqlite",
+        "audit"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "[\n  {\n    \"args\": {\n      \"clean\": 10,\n      \"serial\": \"A\"\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 10,\n        \"event\": \"asset-added\",\n        \"target\": \"A\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"clean\": 5,\n      \"serial\": \"B\"\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 5,\n        \"event\": \"asset-added\",\n        \"target\": \"B\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"name\": \"KIT\"\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"kit-added\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"target\": \"KIT\"\n      }\n    ],\n    \"op\": \"kit\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2032-04-05T10:00Z\",\n      \"key\": \"LOAN\",\n      \"person\": \"independent-review\",\n      \"start\": \"2032-04-05T09:00Z\",\n      \"target\": \"KIT\",\n      \"wait\": false\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"LOAN\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2032-04-05T11:00Z\",\n      \"key\": \"KIT-WAIT\",\n      \"person\": \"independent-review\",\n      \"start\": \"2032-04-05T10:10Z\",\n      \"target\": \"KIT\",\n      \"wait\": false\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"KIT-WAIT\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2032-04-05T11:00Z\",\n      \"key\": \"B-ONLY\",\n      \"person\": \"independent-review\",\n      \"start\": \"2032-04-05T10:10Z\",\n      \"target\": \"B\",\n      \"wait\": true\n    },\n    \"at\": \"2032-04-05T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"waiting\",\n        \"items\": [\n          \"B\"\n        ],\n        \"reasons\": [\n          \"B: reserved by KIT-WAIT\"\n        ],\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"key\": \"LOAN\"\n    },\n    \"at\": \"2032-04-05T09:00Z\",\n    \"events\": [\n      {\n        \"event\": \"checked-out\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"person\": \"independent-review\",\n        \"target\": \"LOAN\"\n      }\n    ],\n    \"op\": \"checkout\"\n  },\n  {\n    \"args\": {\n      \"damage\": \"broken mount\",\n      \"key\": \"LOAN\",\n      \"serial\": \"A\"\n    },\n    \"at\": \"2032-04-05T09:55Z\",\n    \"events\": [\n      {\n        \"damage\": \"broken mount\",\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:05Z\",\n        \"serial\": \"A\",\n        \"target\": \"LOAN\"\n      },\n      {\n        \"event\": \"displaced\",\n        \"reasons\": [\n          \"A: repair (broken mount)\"\n        ],\n        \"target\": \"KIT-WAIT\"\n      },\n      {\n        \"event\": \"promoted\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"return\"\n  },\n  {\n    \"args\": {\n      \"damage\": null,\n      \"key\": \"LOAN\",\n      \"serial\": \"B\"\n    },\n    \"at\": \"2032-04-05T10:00Z\",\n    \"events\": [\n      {\n        \"event\": \"displaced\",\n        \"reasons\": [\n          \"B: overdue with LOAN\"\n        ],\n        \"target\": \"B-ONLY\"\n      },\n      {\n        \"damage\": null,\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:05Z\",\n        \"serial\": \"B\",\n        \"target\": \"LOAN\"\n      },\n      {\n        \"event\": \"closed\",\n        \"target\": \"LOAN\"\n      },\n      {\n        \"event\": \"promoted\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"return\"\n  },\n  {\n    \"args\": {\n      \"serial\": \"A\"\n    },\n    \"at\": \"2032-04-05T10:05Z\",\n    \"events\": [\n      {\n        \"event\": \"repaired\",\n        \"reason\": \"broken mount\",\n        \"target\": \"A\"\n      }\n    ],\n    \"op\": \"repair\"\n  },\n  {\n    \"args\": {\n      \"key\": \"B-ONLY\"\n    },\n    \"at\": \"2032-04-05T10:10Z\",\n    \"events\": [\n      {\n        \"event\": \"checked-out\",\n        \"items\": [\n          \"B\"\n        ],\n        \"person\": \"independent-review\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"checkout\"\n  },\n  {\n    \"args\": {\n      \"damage\": null,\n      \"key\": \"B-ONLY\",\n      \"serial\": \"B\"\n    },\n    \"at\": \"2032-04-05T10:20Z\",\n    \"events\": [\n      {\n        \"damage\": null,\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:25Z\",\n        \"serial\": \"B\",\n        \"target\": \"B-ONLY\"\n      },\n      {\n        \"event\": \"closed\",\n        \"target\": \"B-ONLY\"\n      }\n    ],\n    \"op\": \"return\"\n  },\n  {\n    \"args\": {\n      \"key\": \"KIT-WAIT\"\n    },\n    \"at\": \"2032-04-05T10:25Z\",\n    \"events\": [\n      {\n        \"event\": \"promoted\",\n        \"target\": \"KIT-WAIT\"\n      },\n      {\n        \"event\": \"checked-out\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"person\": \"independent-review\",\n        \"target\": \"KIT-WAIT\"\n      }\n    ],\n    \"op\": \"checkout\"\n  },\n  {\n    \"args\": {\n      \"damage\": null,\n      \"key\": \"KIT-WAIT\",\n      \"serial\": \"A\"\n    },\n    \"at\": \"2032-04-05T10:40Z\",\n    \"events\": [\n      {\n        \"damage\": null,\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:50Z\",\n        \"serial\": \"A\",\n        \"target\": \"KIT-WAIT\"\n      }\n    ],\n    \"op\": \"return\"\n  },\n  {\n    \"args\": {\n      \"damage\": null,\n      \"key\": \"KIT-WAIT\",\n      \"serial\": \"B\"\n    },\n    \"at\": \"2032-04-05T10:41Z\",\n    \"events\": [\n      {\n        \"damage\": null,\n        \"event\": \"returned\",\n        \"ready\": \"2032-04-05T10:46Z\",\n        \"serial\": \"B\",\n        \"target\": \"KIT-WAIT\"\n      },\n      {\n        \"event\": \"closed\",\n        \"target\": \"KIT-WAIT\"\n      }\n    ],\n    \"op\": \"return\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2032-04-05T12:00Z\",\n      \"key\": \"RACE-A\",\n      \"person\": \"race\",\n      \"start\": \"2032-04-05T11:00Z\",\n      \"target\": \"A\",\n      \"wait\": false\n    },\n    \"at\": \"2032-04-05T10:42Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\"\n        ],\n        \"reasons\": [],\n        \"target\": \"RACE-A\"\n      }\n    ],\n    \"op\": \"reserve\"\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/empty.sqlite",
+        "import",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/forged.json"
+      ],
+      "returncode": 2,
+      "expected": 2,
+      "stdout": "",
+      "stderr": "asset-turn: invalid record 16: recorded effects differ from replay\n"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "desk.py",
+        "--db",
+        "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v1-evidence/review-run-b7zyge4j/empty.sqlite",
+        "audit"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "stdout": "[]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "returncode": 0,
+      "log": "owner-tests.txt"
+    },
+    {
+      "argv": [
+        "python3",
+        "examples/demo.py"
+      ],
+      "returncode": 0,
+      "log": "documented-demo.txt"
+    }
+  ],
+  "findings": [],
+  "report": "docs/reviews/ops-v1.md",
+  "evidence": [
+    "docs/reviews/ops-v1-evidence/review_probe.py",
+    "docs/reviews/ops-v1-evidence/commands.json",
+    "docs/reviews/ops-v1-evidence/probe-result.json",
+    "docs/reviews/ops-v1-evidence/verified-backup.json"
+  ],
+  "limitations": [
+    "Trusted local single counter, not multi-user authorization or tamper-proof audit.",
+    "Whole-history replay and whole-booking reconciliation have no large-scale latency benchmark.",
+    "This review binds V1; future V3 requires an affected-mechanism recheck."
+  ],
+  "reviewed_remote_commit": "3d52f04c32a92bd41324b67fe8599c7467603468",
+  "remote_project_tree_verified_equal": true
+}

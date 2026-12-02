@@ -1,0 +1,163 @@
+[
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "cli.py",
+      "solve",
+      "examples/club-week.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v1-evidence/week"
+    ],
+    "returncode": 0,
+    "expected": 0,
+    "stdout": "optimal | 8753 search nodes | 0 changed | squared workload 26\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "cli.py",
+      "solve",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v1-evidence/week/next-session.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v1-evidence/illness",
+      "--absent",
+      "Jo",
+      "tech-4",
+      "--lock",
+      "desk-1",
+      "--lock",
+      "tech-1"
+    ],
+    "returncode": 0,
+    "expected": 0,
+    "stdout": "optimal | 61 search nodes | 1 changed | squared workload 28\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "cli.py",
+      "verify",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v1-evidence/illness/session.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v1-evidence/illness/result.json"
+    ],
+    "returncode": 0,
+    "expected": 0,
+    "stdout": "verified feasible assignment and objective [1, 28]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "cli.py",
+      "solve",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v1-evidence/week/next-session.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v1-evidence/conflict",
+      "--absent",
+      "Jo",
+      "desk-1",
+      "--lock",
+      "desk-1"
+    ],
+    "returncode": 3,
+    "expected": 3,
+    "stdout": "infeasible | 1 search nodes | blocked seat desk-1 (see result.json)\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "cli.py",
+      "solve",
+      "examples/club-week.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v1-evidence/cutoff",
+      "--nodes",
+      "12"
+    ],
+    "returncode": 4,
+    "expected": 4,
+    "stdout": "unknown | 12 search nodes | 0 changed | squared workload 26\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "cli.py",
+      "verify",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v1-evidence/cutoff/session.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v1-evidence/cutoff/result.json"
+    ],
+    "returncode": 0,
+    "expected": 0,
+    "stdout": "verified feasible assignment and objective [0, 26]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "cli.py",
+      "solve",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v1-evidence/illness/session.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v1-evidence/reopened"
+    ],
+    "returncode": 0,
+    "expected": 0,
+    "stdout": "optimal | 61 search nodes | 1 changed | squared workload 28\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "cli.py",
+      "solve",
+      "examples/club-week.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v1-evidence/illness"
+    ],
+    "returncode": 2,
+    "expected": 2,
+    "stdout": "",
+    "stderr": "error: output already exists: /workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v1-evidence/illness; choose a new directory\n"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "cli.py",
+      "verify",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v1-evidence/illness/session.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v1-evidence/forged-result.json"
+    ],
+    "returncode": 2,
+    "expected": 2,
+    "stdout": "",
+    "stderr": "error: objective mismatch\n"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "cli.py",
+      "solve",
+      "examples/club-week.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v1-evidence/bad-lock",
+      "--lock",
+      "unknown"
+    ],
+    "returncode": 2,
+    "expected": 2,
+    "stdout": "",
+    "stderr": "error: locked seats require a baseline\n"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "cli.py",
+      "solve",
+      "examples/club-week.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v1-evidence/bad-budget",
+      "--nodes",
+      "-1"
+    ],
+    "returncode": 2,
+    "expected": 2,
+    "stdout": "",
+    "stderr": "error: budgets must be finite and nonnegative\n"
+  }
+]

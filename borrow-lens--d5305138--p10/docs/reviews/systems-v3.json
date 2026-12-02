@@ -1,0 +1,408 @@
+{
+  "project_id": "20261202-d5305138-P10",
+  "reviewer": "/root/review_systems",
+  "role": "ordinary",
+  "reviewed_commit": "232a981f5040e809bd32fcb35ebc4169e627021e",
+  "reviewed_tree": "7b0cfde81803229d65e8dd61578a4b774d635ae9",
+  "reviewed_source_sha256": "8a207bf19f62859907a38a7948f522075de287a1ed9b63a75416dcb200b22b3b",
+  "implementation_participation": false,
+  "verdict": "pass",
+  "commands": [
+    {
+      "name": "compat-unreachable-use",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "borrow_lens",
+        "analyze",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v1-evidence/run/unreachable-use.own",
+        "--format",
+        "json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10",
+      "exit_code": 0,
+      "expected": 0,
+      "stdout": "compat-unreachable-use.stdout.txt",
+      "stderr": "compat-unreachable-use.stderr.txt"
+    },
+    {
+      "name": "compat-syntactic-future",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "borrow_lens",
+        "analyze",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v1-evidence/run/syntactic-future.own",
+        "--format",
+        "json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10",
+      "exit_code": 1,
+      "expected": 1,
+      "stdout": "compat-syntactic-future.stdout.txt",
+      "stderr": "compat-syntactic-future.stderr.txt"
+    },
+    {
+      "name": "compat-rebind-and-move",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "borrow_lens",
+        "analyze",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v1-evidence/run/rebind-and-move.own",
+        "--format",
+        "json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10",
+      "exit_code": 0,
+      "expected": 0,
+      "stdout": "compat-rebind-and-move.stdout.txt",
+      "stderr": "compat-rebind-and-move.stderr.txt"
+    },
+    {
+      "name": "compat-move-live-loan",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "borrow_lens",
+        "analyze",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v1-evidence/run/move-live-loan.own",
+        "--format",
+        "json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10",
+      "exit_code": 1,
+      "expected": 1,
+      "stdout": "compat-move-live-loan.stdout.txt",
+      "stderr": "compat-move-live-loan.stderr.txt"
+    },
+    {
+      "name": "compat-move-after-last-use",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "borrow_lens",
+        "analyze",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v1-evidence/run/move-after-last-use.own",
+        "--format",
+        "json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10",
+      "exit_code": 0,
+      "expected": 0,
+      "stdout": "compat-move-after-last-use.stdout.txt",
+      "stderr": "compat-move-after-last-use.stderr.txt"
+    },
+    {
+      "name": "compat-drop-is-use",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "borrow_lens",
+        "analyze",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v1-evidence/run/drop-is-use.own",
+        "--format",
+        "json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10",
+      "exit_code": 1,
+      "expected": 1,
+      "stdout": "compat-drop-is-use.stdout.txt",
+      "stderr": "compat-drop-is-use.stderr.txt"
+    },
+    {
+      "name": "old-witness-replay",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "borrow_lens",
+        "replay",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v1-evidence/run/parcel.own",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v1-evidence/run/witnesses/W001.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10",
+      "exit_code": 0,
+      "expected": 0,
+      "stdout": "old-witness-replay.stdout.txt",
+      "stderr": "old-witness-replay.stderr.txt"
+    },
+    {
+      "name": "export-loop_conflict",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "borrow_lens",
+        "analyze",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/examples/loop_conflict.own",
+        "--format",
+        "json",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v3-evidence/run/loop_conflict.json",
+        "--dot",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v3-evidence/run/loop_conflict.dot",
+        "--witness-dir",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v3-evidence/run/loop_conflict-witnesses",
+        "--force",
+        "--dot-focus",
+        "D001"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10",
+      "exit_code": 1,
+      "expected": 1,
+      "stdout": "export-loop_conflict.stdout.txt",
+      "stderr": "export-loop_conflict.stderr.txt"
+    },
+    {
+      "name": "explanation-not-witness",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "borrow_lens",
+        "replay",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/examples/loop_conflict.own",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v3-evidence/run/explanation-only.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10",
+      "exit_code": 2,
+      "expected": 2,
+      "stdout": "explanation-not-witness.stdout.txt",
+      "stderr": "explanation-not-witness.stderr.txt"
+    },
+    {
+      "name": "new-witness-replay",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "borrow_lens",
+        "replay",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/examples/loop_conflict.own",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v3-evidence/run/loop_conflict-witnesses/W001.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10",
+      "exit_code": 0,
+      "expected": 0,
+      "stdout": "new-witness-replay.stdout.txt",
+      "stderr": "new-witness-replay.stderr.txt"
+    },
+    {
+      "name": "export-why_live_may",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "borrow_lens",
+        "analyze",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/examples/why_live_may.own",
+        "--format",
+        "json",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v3-evidence/run/why_live_may.json",
+        "--dot",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v3-evidence/run/why_live_may.dot",
+        "--witness-dir",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v3-evidence/run/why_live_may-witnesses",
+        "--force",
+        "--dot-focus",
+        "D001"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10",
+      "exit_code": 1,
+      "expected": 1,
+      "stdout": "export-why_live_may.stdout.txt",
+      "stderr": "export-why_live_may.stderr.txt"
+    },
+    {
+      "name": "export-syntactic_future",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "borrow_lens",
+        "analyze",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/examples/syntactic_future.own",
+        "--format",
+        "json",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v3-evidence/run/syntactic_future.json",
+        "--dot",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v3-evidence/run/syntactic_future.dot",
+        "--witness-dir",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v3-evidence/run/syntactic_future-witnesses",
+        "--force",
+        "--dot-focus",
+        "D001"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10",
+      "exit_code": 1,
+      "expected": 1,
+      "stdout": "export-syntactic_future.stdout.txt",
+      "stderr": "export-syntactic_future.stderr.txt"
+    },
+    {
+      "name": "export-last_use",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "borrow_lens",
+        "analyze",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/examples/last_use.own",
+        "--format",
+        "json",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v3-evidence/run/last_use.json",
+        "--dot",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v3-evidence/run/last_use.dot",
+        "--witness-dir",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v3-evidence/run/last_use-witnesses",
+        "--force"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10",
+      "exit_code": 0,
+      "expected": 0,
+      "stdout": "export-last_use.stdout.txt",
+      "stderr": "export-last_use.stderr.txt"
+    },
+    {
+      "name": "focus-invalid",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "borrow_lens",
+        "analyze",
+        "examples/loop_conflict.own",
+        "--dot",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v3-evidence/run/must-not-exist.dot",
+        "--dot-focus",
+        "D999"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10",
+      "exit_code": 2,
+      "expected": 2,
+      "stdout": "focus-invalid.stdout.txt",
+      "stderr": "focus-invalid.stderr.txt"
+    },
+    {
+      "name": "budget",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "borrow_lens",
+        "analyze",
+        "examples/loop_conflict.own",
+        "--max-steps",
+        "1",
+        "--format",
+        "json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10",
+      "exit_code": 3,
+      "expected": 3,
+      "stdout": "budget.stdout.txt",
+      "stderr": "budget.stderr.txt"
+    },
+    {
+      "name": "lexical",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "borrow_lens",
+        "analyze",
+        "examples/last_use.own",
+        "--lifetime",
+        "lexical",
+        "--format",
+        "json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10",
+      "exit_code": 1,
+      "expected": 1,
+      "stdout": "lexical.stdout.txt",
+      "stderr": "lexical.stderr.txt"
+    },
+    {
+      "name": "unit-tests",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10",
+      "exit_code": 0,
+      "expected": 0,
+      "stdout": "unit-tests.stdout.txt",
+      "stderr": "unit-tests.stderr.txt"
+    },
+    {
+      "name": "install",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "pip",
+        "install",
+        "--no-build-isolation",
+        "--no-deps",
+        "--no-compile",
+        "--target",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v3-evidence/run/installed",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v3-evidence/run/install-source"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10",
+      "exit_code": 0,
+      "expected": 0,
+      "stdout": "install.stdout.txt",
+      "stderr": "install.stderr.txt"
+    },
+    {
+      "name": "installed-why-live",
+      "argv": [
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v3-evidence/run/installed/bin/borrow-lens",
+        "analyze",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/examples/loop_conflict.own",
+        "--dot",
+        "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v3-evidence/run/installed.dot",
+        "--dot-focus",
+        "D001"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v3-evidence/run",
+      "exit_code": 1,
+      "expected": 1,
+      "stdout": "installed-why-live.stdout.txt",
+      "stderr": "installed-why-live.stderr.txt"
+    }
+  ],
+  "findings": [],
+  "report": "docs/reviews/systems-v3.md",
+  "reproduction_paths": [
+    "docs/reviews/systems-v3-evidence/recheck.py"
+  ],
+  "evidence_paths": [
+    "docs/reviews/systems-v3-evidence/source-binding.json",
+    "docs/reviews/systems-v3-evidence/source-delta.json",
+    "docs/reviews/systems-v3-evidence/distance-oracle.json",
+    "docs/reviews/systems-v3-evidence/assertions.json",
+    "docs/reviews/systems-v3-evidence/commands.json"
+  ],
+  "prior_report": "docs/reviews/systems-v1.md",
+  "reviewed_remote_commit": "3d52f04c32a92bd41324b67fe8599c7467603468",
+  "remote_equivalence_evidence": "docs/reviews/systems-v3-evidence/remote-source-binding.json"
+}

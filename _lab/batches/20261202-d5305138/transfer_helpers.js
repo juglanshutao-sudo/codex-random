@@ -56,9 +56,28 @@
   async function publishProjection(path, count, label) {
     const transfer = JSON.parse(await readText(path, count));
     const attached = transfer.attached_entries || [];
-    const result = await tools.mcp__codex_apps__github_create_tree({repository_full_name: repository, base_tree_sha: transfer.base_tree, tree_elements: [...transfer.entries, ...attached]});
-    const tree = result.structuredContent?.sha;
-    if (tree !== (transfer.uploaded_projection_tree || transfer.inline_tree)) throw Error("Projection tree mismatch: " + JSON.stringify(result).slice(0, 700));
+    // Bound each request. Large monolithic tree calls previously outlived an
+    // orchestration session; immutable intermediate trees are safe to retain.
+    const groups = [];
+    let group = [], characters = 0;
+    for (const entry of [...transfer.entries, ...attached]) {
+      const size = JSON.stringify(entry).length;
+      if (group.length && characters + size > 220000) {
+        groups.push(group); group = []; characters = 0;
+      }
+      group.push(entry); characters += size;
+    }
+    if (group.length) groups.push(group);
+    let tree = transfer.base_tree;
+    for (let i = 0; i < groups.length; i++) {
+      const result = await tools.mcp__codex_apps__github_create_tree({repository_full_name: repository, base_tree_sha: tree, tree_elements: groups[i]});
+      tree = result.structuredContent?.sha;
+      if (!/^[0-9a-f]{40}$/.test(tree || "")) throw Error("Tree creation failed: " + JSON.stringify(result).slice(0, 700));
+      const receipt = await tools.exec_command({cmd: `python3 -c 'import json;from pathlib import Path;Path("${root}/projection-receipt.json").write_text(json.dumps({"base_commit":"${transfer.base_commit}","target_commit":"${transfer.target_commit}","applied_groups":${i + 1},"total_groups":${groups.length},"tree":"${tree}"}))'`, shell: "bash", login: false, max_output_tokens: 100});
+      if (receipt.exit_code !== 0) throw Error("Cannot persist intermediate tree receipt");
+      notify({tree_group: i + 1, total_groups: groups.length, tree});
+    }
+    if (tree !== (transfer.uploaded_projection_tree || transfer.inline_tree)) throw Error("Projection tree mismatch: " + tree);
     const remaining = transfer.pending_blobs.length - attached.length;
     const commit = await tools.mcp__codex_apps__github_create_commit({repository_full_name: repository, parent_sha: transfer.base_commit, tree_sha: tree, message: label + "\n\nDevelopment checkpoint; " + remaining + " artifact paths remain pending. Local snapshot " + transfer.target_commit + "; expected complete tree " + transfer.target_tree + ". This is not final delivery."});
     const sha = commit.structuredContent?.sha;
