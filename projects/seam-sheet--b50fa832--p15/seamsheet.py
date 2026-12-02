@@ -296,9 +296,11 @@ def export(doc,report,trim,output):
                 if dest.width>110 and dest.height>22:
                     size=min(24,dest.height*.42,dest.width*.11)
                     label="MISSING TILE"
-                    w=pdf.get_text_length(label,fontname="hebo",fontsize=size)
+                    fontfile=str(Path(__file__).with_name("assets")/"marker.ttf")
+                    font=pdf.Font(fontfile=fontfile)
+                    w=font.text_length(label,fontsize=size)
                     pos=pdf.Point((dest.x0+dest.x1-w)/2,(dest.y0+dest.y1)/2+size*.35)
-                    page.insert_text(pos,label,fontsize=size,fontname="hebo",color=(.56,.2,.1))
+                    page.insert_text(pos,label,fontsize=size,fontname="SSMarker",fontfile=fontfile,color=(.56,.2,.1))
         for owner,dest in regions:
             entry={"destination_pt":list(dest)}
             if owner:

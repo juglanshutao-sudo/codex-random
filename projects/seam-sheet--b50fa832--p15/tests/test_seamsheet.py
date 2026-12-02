@@ -102,6 +102,9 @@ class Reconstruction(unittest.TestCase):
         pixels=Path(dest+".pgm").read_bytes().split(b"\n",3)[3]
         dark=sum(b<145 for b in pixels)
         self.assertGreater(dark,30)
+        columns=(np.frombuffer(pixels,dtype=np.uint8).reshape(height,width)<145).any(axis=0)
+        starts=columns & ~np.r_[False,columns[:-1]]
+        self.assertEqual(int(starts.sum()), len("MISSINGTILE"))
         print(f"Poppler: extracted MISSING TILE; {dark} dark marker pixels at 72 dpi")
 
     def test_tie_and_audited_lock(self):
