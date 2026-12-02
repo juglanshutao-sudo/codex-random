@@ -33,3 +33,7 @@
 **Visual inspection.** Opened the actual [desktop fork](../evidence/fork-desktop.png) and [small-screen funding cutoff](../evidence/fork-mobile.png) captures. The counters and column labels fit, the desktop keyboard focus ring is visible, and phone selects stack. The dialog scrolls vertically to reveal later records and the adoption controls. The browser measurements confirmed no horizontal scrolling in the document or dialog.
 
 **Limit.** The counterfactual changes exactly one order and attempts the original suffix. To choose a new suffix, continue an interrupted path or start a new season. Cross-browser and assistive-technology user testing remain outside the evidence.
+
+## V2 independent review correction
+
+The reviewer imported a nested array containing a valid order name. JavaScript property lookup treated the array as a string, then rule resolution missed its effects. Replay and alternate-history operations now require a primitive action ID before lookup, with a regression at each entry point.
