@@ -51,6 +51,23 @@
       "REVIEW.md"
     ]
   },
+  "P07": {
+    "code_commit": "31066819b9f0d6ebad21b4ca04607239b48da45a",
+    "code_sha256": {
+      "amounts.py": "086bc6e9aa8c8b947971e255b03f5a210c56d0d93ace5fac879db8f4a7fca79e",
+      "invoice.py": "057cc782af86d3717009015f73bfb410d1f4eac4ef9b9efa2ee7cbb12aaf7903",
+      "verify_public.py": "a5b8ce7d3613d8aa685f0c58c5cfebd1fd37728c855f3a91888e65208cedc9a5"
+    },
+    "reviewers": {
+      "/root/p08": "reviews/P07-review.md"
+    },
+    "exploratory": false,
+    "demand": true,
+    "evidence": [
+      "evidence/v3-public-retrieval.json",
+      "REVIEW.md"
+    ]
+  },
   "P08": {
     "code_commit": "53e1e24679ecf618b04334ee57113c8b80fd65a8",
     "code_sha256": {
@@ -64,7 +81,60 @@
     "exploratory": false,
     "demand": true,
     "evidence": [
-      "evidence/pair-1.txt",
+      "evidence/final-pair-1.txt",
+      "REVIEW.md"
+    ]
+  },
+  "P11": {
+    "code_commit": "53e1e24679ecf618b04334ee57113c8b80fd65a8",
+    "code_sha256": {
+      "docket.py": "9345af27ab734988f06e1af76c1ebbc3616c8872b186713e32be9aea1eef1964"
+    },
+    "reviewers": {
+      "/root/p12": "reviews/P11-review.md"
+    },
+    "exploratory": false,
+    "demand": false,
+    "evidence": [
+      "evidence/meteorology-options.json",
+      "REVIEW.md"
+    ]
+  },
+  "P13": {
+    "code_commit": "ba0b4f773a60a5fc4265fddd35015cbea53009ae",
+    "code_sha256": {
+      "engine.js": "7a578abde53bbc46c81c7a090f886450f3534cd7a90ff108e6057e4fb894afbb",
+      "index.html": "74b709e06af8b5e2dadabddd71a4455cda0bd68d1e00d6e9f514467031d061c0",
+      "plate.js": "69022df3b3fbec9cfa9356c6f13d116c553f580efb41c637802ac0d4f446243a",
+      "studio.css": "6c218a0efb930e7caa80d1ed70a96e91f1797b9baba47f23f604bf54d736e2d2",
+      "studio.js": "8f2dc024fc8e81706a43139dab70f837e8b55403b9edc61d6ea6c81e9babd913"
+    },
+    "reviewers": {
+      "/root/p14": "reviews/P13-review.md"
+    },
+    "exploratory": false,
+    "demand": false,
+    "evidence": [
+      "index.html",
+      "REVIEW.md"
+    ]
+  },
+  "P14": {
+    "code_commit": "0c475aabbed5a3c57dce1febe8361b52dfd8cd4b",
+    "code_sha256": {
+      "app.js": "bb9600bf3d4423ae4cc165c03e0813798abfe5702a57b1e4c21c186c0d3df4bd",
+      "chart.js": "51da61347cc696b73a0b4e7c57ce5c6be6ce14121d5ccdc568b23d4c0b6257e4",
+      "exchange.js": "35bd4f0669e745cb67096462192e85295b8df0ba032296a8dc95c3efa7350f91",
+      "index.html": "63294eef9c3e406b1925ca749c0564d065744e45095f32df02d8e2e848ee3c4e",
+      "style.css": "1919fbc9316f9524af1be5120d89bcb80a8232f208e093c11e92b2bb89ea5b76"
+    },
+    "reviewers": {
+      "/root/p13": "reviews/P14-review.md"
+    },
+    "exploratory": false,
+    "demand": false,
+    "evidence": [
+      "index.html",
       "REVIEW.md"
     ]
   },

@@ -1,6 +1,6 @@
 {
   "batch_id": "20261201-f9ea0616",
-  "project_id": "P11",
+  "project_id": "20261201-f9ea0616-P11",
   "title": "先修课排程册 · Dependency Docket",
   "category": "G",
   "purpose": "学生与顾问核对最早修完一组课程的学期。",
@@ -15,7 +15,7 @@
   "directory": "dependency-docket--f9ea--p11",
   "owner": "/root/p11",
   "version": "V3",
-  "status": "V3_independent_retest_pending",
+  "status": "已通过独立复验",
   "run": "python3 docket.py solve examples/meteorology.json --alternatives",
   "artifact": "docket.py",
   "evidence": [
@@ -32,5 +32,8 @@
   ],
   "reviews": [
     "../_lab/batches/20261201-f9ea0616/reviews/P11-review.md"
-  ]
+  ],
+  "slot": "P11",
+  "review": "REVIEW.md",
+  "demo": "evidence/meteorology-options.json"
 }

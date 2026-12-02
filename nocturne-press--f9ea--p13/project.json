@@ -5,10 +5,13 @@
   "category": "A",
   "owner": "/root/p13",
   "version": "V3",
-  "status": "本地实测",
+  "status": "已通过独立复验",
   "core_mechanism": "最小间距星点与三种带状密度谱生成可再印的架空星图。可在手机按星群放大检视，也可从成品 SVG 复原种子与参数。",
   "demo": "index.html",
   "run": "python3 -m http.server 8000",
-  "review": "../_lab/batches/20261201-f9ea0616/reviews/P13-review.md",
-  "screenshot": "evidence/final-desktop.png"
+  "review": "REVIEW.md",
+  "screenshot": "evidence/final-desktop.png",
+  "slot": "P13",
+  "purpose": "生成艺术读者",
+  "main_user_action": "用种子和谱式生成可印刷星空长卷"
 }

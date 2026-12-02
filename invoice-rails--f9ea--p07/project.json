@@ -4,9 +4,13 @@
   "category": "C",
   "purpose": "电子发票接收方导入 UBL 发票，定位税基与应付金额的差异",
   "core_mechanism": "精确十进制计算行额、折让、税组和应付额，引用条款与原字段",
-  "status": "V3-independent-retest-requested",
+  "status": "已通过独立复验",
   "version": "V3",
   "run": "python3 invoice.py fixtures/returns.xml",
-  "demo": "python3 invoice.py fixtures/payable-error.xml --json",
-  "review": "../_lab/batches/20261201-f9ea0616/reviews/P07-review.md"
+  "demo": "evidence/v3-public-retrieval.json",
+  "review": "REVIEW.md",
+  "batch_id": "20261201-f9ea0616",
+  "owner": "/root/p07",
+  "slot": "P07",
+  "main_user_action": "导入 UBL 发票检查应付额来源"
 }

@@ -8,7 +8,7 @@
   "status": "已通过独立复验",
   "version": "V3",
   "run": "python3 movement.py audit examples/howell.json examples/howell.csv",
-  "demo": "evidence/pair-1.txt",
+  "demo": "evidence/final-pair-1.txt",
   "compare_demo": "python3 movement.py compare examples/ebu-relay.json examples/ebu-guide.csv examples/ebu-misplaced.csv",
   "tests": "python3 -m unittest -v",
   "references": "docs/sources.md",
