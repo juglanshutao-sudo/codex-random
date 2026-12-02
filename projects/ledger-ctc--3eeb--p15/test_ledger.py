@@ -72,8 +72,8 @@ class Algorithms(unittest.TestCase):
 
 
 class Workflow(unittest.TestCase):
-    def cli(self, *args, ok=True):
-        res = subprocess.run([sys.executable,str(ROOT/"ledger.py"),*map(str,args)],capture_output=True,text=True)
+    def cli(self, *args, ok=True, umask=-1):
+        res = subprocess.run([sys.executable,str(ROOT/"ledger.py"),*map(str,args)],capture_output=True,text=True,umask=umask)
         self.assertEqual(res.returncode, 0 if ok else 2, res.stderr)
         self.assertNotIn("Traceback",res.stderr)
         return res
@@ -153,6 +153,32 @@ class Workflow(unittest.TestCase):
             self.cli("synth","C",first,ok=False)
             self.assertEqual(first.read_bytes(),original)
 
+    @unittest.skipUnless(os.name == "posix", "POSIX permission bits and umask")
+    def test_create_and_replace_permissions_through_cli(self):
+        for mask in (0o022, 0o077):
+            with self.subTest(umask=oct(mask)), TemporaryDirectory(dir=ROOT/".scratch") as d:
+                folder = Path(d)
+                model, wav, truth, frames, report = [folder / name for name in
+                    ("model.json", "score.wav", "truth.json", "frames.csv", "report.json")]
+                commands = [
+                    (("train", model, "--phrases", 8), [(model, 0o600)]),
+                    (("synth", "CC", wav, "--truth", truth), [(wav, 0o660), (truth, 0o751)]),
+                    (("decode", model, wav, "--frames", frames, "--json", report),
+                     [(frames, 0o600), (report, 0o664)]),
+                ]
+                for command, outputs in commands:
+                    self.cli(*command, umask=mask)
+                    created = {}
+                    for path, mode in outputs:
+                        self.assertEqual(path.stat().st_mode & 0o777, 0o666 & ~mask)
+                        created[path] = path.read_bytes()
+                        path.write_bytes(b"old")
+                        path.chmod(mode)
+                    self.cli(*command, "--force", umask=mask)
+                    for path, mode in outputs:
+                        self.assertEqual(path.stat().st_mode & 0o777, mode)
+                        self.assertEqual(path.read_bytes(), created[path])
+
     def test_aliases_are_rejected_even_with_force(self):
         with TemporaryDirectory(dir=ROOT/".scratch") as d:
             folder = Path(d)
@@ -171,6 +197,8 @@ class Workflow(unittest.TestCase):
         with TemporaryDirectory(dir=ROOT/".scratch") as d:
             first, second = Path(d)/"one", Path(d)/"two"
             second.write_bytes(b"previous second")
+            second.chmod(0o604)
+            second_mode = second.stat().st_mode
             real_replace = os.replace
             def fail_second(src,dst):
                 if dst == second:
@@ -179,13 +207,17 @@ class Workflow(unittest.TestCase):
             for previous in (None,b"previous first"):
                 if previous is not None:
                     first.write_bytes(previous)
+                    first.chmod(0o750)
+                    first_mode = first.stat().st_mode
                 with patch("ledger.os.replace",side_effect=fail_second), self.assertRaises(PermissionError):
                     publish([(first,b"updated"),(second,b"another")],force=True)
                 expected = {second} if previous is None else {first,second}
                 self.assertEqual(set(Path(d).iterdir()),expected)
                 self.assertEqual(second.read_bytes(),b"previous second")
+                self.assertEqual(second.stat().st_mode, second_mode)
                 if previous is not None:
                     self.assertEqual(first.read_bytes(),previous)
+                    self.assertEqual(first.stat().st_mode, first_mode)
 
     def test_late_collision_preserves_other_writer(self):
         with TemporaryDirectory(dir=ROOT/".scratch") as d:
