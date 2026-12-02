@@ -5,8 +5,8 @@
   "batch_id": "20261202-7cefd08fc5",
   "title": "波带焦线",
   "category": "F",
-  "status": "在研",
-  "version": "selection",
+  "status": "审查中",
+  "version": "V1",
   "core_mechanism": "关闭单个透光环或改变波长，测量环带振幅的相干叠加怎样移动轴向焦点。",
   "mechanism_detail": "Analytically integrate scalar paraxial Fresnel phase across each open annulus, sum the complex endpoint differences coherently and compute axial intensity relative to incident irradiance.",
   "owner": "/root/p03",
@@ -14,5 +14,6 @@
   "keywords": [
     "zone-plate-focus"
   ],
-  "review_status": "未审"
+  "review_status": "独立审查进行中",
+  "code_commit": "9b920a28"
 }
