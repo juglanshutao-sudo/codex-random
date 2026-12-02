@@ -1,0 +1,11 @@
+# Iterations
+
+**V0 — reconstruct the first seam.** Matched stitch endpoints of the two square triangles and compared geometric coincidences at shifts −2, 0, 1 and 2. This led to two representations, strip boundaries for pinning and strip interiors for tracing. [Experiment](v0/notes.md)
+
+**V1 — working bench and print plate.** Four compositions were considered: a paged cutting lesson, a rotary tube simulator, a full-page gridded cutting mat and a paper work order with the settings in its left margin. The paper work order keeps a single draft, pin ledger and trace readable together on screen and on paper. The first meaningful action, changing the offset to 2, splits the sample into two paths; selecting one and advancing highlights its next physical strip. Native controls support keyboard and touch. The design contains no animation and uses local CJK and serif fallbacks.
+
+**Acceptance.** Compare the default physical scale with Satomi Hoar's reported lower bound, the untrimmed upper bound with the guild's table and the transitions with exact planar geometry. Five input failures must replace the whole draft, units must preserve dimensions, the sign and magnitude of the offset must affect the paths correctly, the draft must load from a subdirectory, and an ordinary sample must fit on a single A4 sheet.
+
+**Observed.** All 244 reconstructed geometries agreed with the planner. The separate browser harness exercised keyboard and touch, both unit transitions, reload, invalid inputs, alternate traces and the print command. Captured a 1200 × 930 screen, 375 px wide touch screen, and the actual Chromium A4 PDF. Opened both captures and rasterized page 1. Increased letter labels from 10 to 12 px after inspection and cleared the paper background at the printable page foot. Regenerated and re-opened the three outputs. The sample prints on one page with all five pin rows, both outer labels, the seam instructions and the full route. A real fabric sew-through and printer-scale calibration have not been performed. This plate is a schematic with dimensioned stitch-line positions.
+
+See [oracle output](v1/oracle.txt), [browser run](v1/browser.txt), [source fingerprints](v1/sha256.txt), and the demo PDF.
