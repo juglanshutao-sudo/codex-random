@@ -24,6 +24,35 @@ with sync_playwright() as driver, tempfile.TemporaryDirectory() as temp:
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("dialog", lambda d: d.accept())
     page.goto(base+"index.html")
+    # A restored unsaved edit must survive a cancelled replacement after refresh.
+    guard = browser.new_page()
+    guard.goto(base + "index.html")
+    dialogs = []
+    accept_replacement = False
+    def handle_replacement(dialog):
+        dialogs.append(dialog.message)
+        dialog.accept() if accept_replacement else dialog.dismiss()
+    guard.on("dialog", handle_replacement)
+    for action in ("study", "open"):
+        guard.locator("#title").fill("Unsaved rehearsal")
+        guard.locator("#title").press("Tab")
+        guard.reload()
+        assert guard.locator("#title").input_value() == "Unsaved rehearsal"
+        for allow in (False, True):
+            accept_replacement = allow
+            count = len(dialogs)
+            if action == "study":
+                guard.locator("#study").select_option("broken")
+                expected = "Broken circuit"
+            else:
+                guard.locator("#file").set_input_files(ROOT / "examples" / "close-pass.json")
+                guard.wait_for_function("document.querySelector('#file').value === ''")
+                expected = "Passing places"
+            assert len(dialogs) == count + 1, f"missing restored-draft {action} confirmation"
+            guard.reload()
+            assert guard.locator("#title").input_value() == (expected if allow else "Unsaved rehearsal")
+    guard.close()
+    print("Restored unsaved score survives cancelled study and import; accepted replacements persist: PASS")
     assert page.locator(".clip").count()==6
     page.screenshot(path=OUT/"desktop.png", full_page=True)
     page.locator("#play").click()

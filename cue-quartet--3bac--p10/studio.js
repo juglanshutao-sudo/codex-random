@@ -2,17 +2,29 @@
 const {moves,colors,dancers,study,validate,resolve,describe}=Quartet;
 const {xml}=Stage,$=id=>document.getElementById(id);
 const storeKey='cue-quartet.score.v1';
-let score=study(),notice='',stored;
-try {stored=localStorage.getItem(storeKey); if(stored)score=validate(JSON.parse(stored))}
-catch {notice='Local draft unavailable. Open a saved JSON score to recover it.'}
-let plan=resolve(score),selected=score.cues[0]?.id,beat=3,view='front',playing=false,epoch=0,frame=0,draftChanged=false,placing=false;
+let score=study(),notice='',draftChanged=false;
+try {
+  const stored=localStorage.getItem(storeKey);
+  if(stored){
+    const saved=JSON.parse(stored);
+    if(saved?.draftVersion===1){
+      score=validate(saved.score);
+      draftChanged=saved.dirty!==false;
+    }else{
+      // Earlier releases stored just the score, with no record of a file export.
+      score=validate(saved);
+      draftChanged=true;
+    }
+  }
+}catch {notice='Local draft unavailable. Open a saved JSON score to recover it.'}
+let plan=resolve(score),selected=score.cues[0]?.id,beat=3,view='front',playing=false,epoch=0,frame=0,placing=false;
 const option=(value,label,current)=>'<option value="'+xml(value)+'"'+(value===current?' selected':'')+'>'+xml(label)+'</option>';
 const selectedCue=()=>plan.byId.get(selected);
 const dot=(i)=>'<span class="dot" style="background:'+colors[i]+'">'+dancers[i]+'</span>';
 function say(message){$('status').textContent=message}
-function saveDraft(){
-  draftChanged=true;
-  try{localStorage.setItem(storeKey,JSON.stringify(score));$('saveState').textContent='Draft saved in this browser'}
+function saveDraft(dirty=true){
+  draftChanged=dirty;
+  try{localStorage.setItem(storeKey,JSON.stringify({draftVersion:1,score,dirty}));$('saveState').textContent='Draft saved in this browser'}
   catch{$('saveState').textContent='Use Save score to keep a copy'}
 }
 function stop(){
@@ -78,8 +90,8 @@ function render(){
   $('newcue').disabled=score.cues.length>=64;
   inspect();lanes();setView(view);
 }
-function changed(focus){
-  stop();saveDraft();render();if(focus)$(focus)?.focus({preventScroll:true});
+function changed(focus,dirty=true){
+  stop();saveDraft(dirty);render();if(focus)$(focus)?.focus({preventScroll:true});
 }
 function choose(id,jump=true){
   stop();placing=false;selected=id;const t=plan.starts.get(id);
@@ -148,14 +160,14 @@ $('newcue').onclick=()=>{
 };
 $('title').onchange=e=>{const title=e.target.value.trim();if(!title){e.target.value=score.title;return}score.title=title;changed('title')};
 $('bpm').onchange=e=>{if(!e.target.value||!e.target.reportValidity()){e.target.value=score.bpm;return}score.bpm=+e.target.value;changed('bpm')};
-function load(s){score=validate(s);stop();selected=score.cues[0]?.id;placing=false;view='front';beat=1;changed();draftChanged=false}
+function load(s){score=validate(s);stop();selected=score.cues[0]?.id;placing=false;view='front';beat=1;changed(null,false)}
 $('study').onchange=e=>{const k=e.target.value;e.target.value='';if(k&&(!draftChanged||confirm('Replace the current draft with this study?'))) {load(study(k));say('Loaded '+score.title)}};
 $('open').onclick=()=>$('file').click();$('file').onchange=async e=>{
   try{const file=e.target.files[0];if(!file)return;if(file.size>131072)throw Error('Score file exceeds 128 KiB.');
     const next=validate(JSON.parse(await file.text()));if(!draftChanged||confirm('Open this score in place of the current draft?')){load(next);say('Opened '+score.title)}}
   catch(err){say('Open failed. '+err.message)}finally{e.target.value=''}
 };
-$('save').onclick=()=>{download(JSON.stringify(score,null,2)+'\n','application/json',filename('.quartet.json'));draftChanged=false};
+$('save').onclick=()=>{download(JSON.stringify(score,null,2)+'\n','application/json',filename('.quartet.json'));saveDraft(false)};
 $('sheet').onclick=()=>download(printSheet(),'text/html',filename('-sheet.html'));
 $('loop').onclick=()=>{if(!plan.errors.size&&score.cues.length)download(Stage.loop(score,plan),'image/svg+xml',filename('-loop.svg'))};
 document.addEventListener('click',e=>{if(!$('exports').contains(e.target))$('exports').open=false});
