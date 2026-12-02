@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "name": "UnitQuill",
+  "category": "G",
+  "slot": "P14",
+  "batch_id": "20261201-55f5acddbf",
+  "project_id": "20261201-55f5acddbf-P14",
+  "owner": "/root/p14",
+  "project_path": "unit-quill--55f5--p14",
+  "version": "V1",
+  "status": "awaiting-independent-review",
+  "summary": "从一组物理方程反推未知变量的量纲、自由维度与有源码位置的矛盾证书。",
+  "main_user_action": "输入有部分单位标注的声明与方程，检查参数化量纲解或追溯冲突。",
+  "mechanism": "源码约束编译、带证书的有理数行消元、七个 SI 维度的同时求解",
+  "entry": "unitquill.py",
+  "run": "python3 -B unitquill.py --constraints examples/rc.uq",
+  "evidence": ["STAGES.md", "evidence/v0-oracle.json", "evidence/v1-models.json", "test_unitquill.py", "oracle.py"],
+  "facts": {"oracle_systems": 729, "example_models": 5, "known_unit_symbols": 34, "test_methods": 14, "rc_unannotated_recovered": 4}
+}

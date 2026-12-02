@@ -1,0 +1,5 @@
+# Small oscillations. 6.283... is the dimensionless factor 2*pi.
+var period: s
+var length: m
+var gravity
+period = 6.2831853 * sqrt(length / gravity)

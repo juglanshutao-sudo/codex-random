@@ -1,0 +1,68 @@
+{
+  "alpha": 0.1,
+  "by_label": {
+    "class_0": {
+      "coverage": 1.0,
+      "covered": 12,
+      "mean_width": 1.0,
+      "n": 12,
+      "n_cal": 12,
+      "p_increment": 0.07692307692307693,
+      "top1_correct": 12,
+      "width_histogram_0_to_3": [
+        0,
+        12,
+        0,
+        0
+      ]
+    },
+    "class_1": {
+      "coverage": 1.0,
+      "covered": 14,
+      "mean_width": 1.0,
+      "n": 14,
+      "n_cal": 14,
+      "p_increment": 0.06666666666666667,
+      "top1_correct": 14,
+      "width_histogram_0_to_3": [
+        0,
+        14,
+        0,
+        0
+      ]
+    },
+    "class_2": {
+      "coverage": 0.7,
+      "covered": 7,
+      "mean_width": 0.7,
+      "n": 10,
+      "n_cal": 10,
+      "p_increment": 0.09090909090909091,
+      "top1_correct": 10,
+      "width_histogram_0_to_3": [
+        3,
+        7,
+        0,
+        0
+      ]
+    }
+  },
+  "fold_sizes": {
+    "calibration": 36,
+    "test": 36,
+    "train": 106
+  },
+  "overall": {
+    "coverage": 0.9166666666666666,
+    "covered": 33,
+    "mean_width": 0.9166666666666666,
+    "n": 36,
+    "top1_correct": 36,
+    "width_histogram_0_to_3": [
+      3,
+      33,
+      0,
+      0
+    ]
+  }
+}

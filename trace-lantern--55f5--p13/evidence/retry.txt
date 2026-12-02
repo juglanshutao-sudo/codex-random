@@ -1,0 +1,27 @@
+FAIL  #5 at 0 "first request"  (5 events)
+Subformulas
+  #0  request
+  #1  pending
+  #2  ack
+  #3  (pending U ack)
+  #4  (request -> (pending U ack))
+  #5  G (request -> (pending U ack))
+Explanation
+  #5 @0 F  first-violation  @2 "retry request"
+    requires #4 @2 = F
+  #4 @2 F  implication  @2 "retry request"
+    requires #0 @2 = T
+    requires #3 @2 = F
+  #3 @2 F  until-guard-broken  @3 "queue dropped"
+    requires #2 @2..3 = F
+    requires #1 @3 = F
+  #2 @2 F  atom-absent  @2 "retry request"
+  #2 @3 F  atom-absent  @3 "queue dropped"
+  #1 @3 F  atom-absent  @3 "queue dropped"
+  #0 @2 T  atom-present  @2 "retry request"
+Truth table (subformulas in ID order)
+     0  T T F T T F  "first request"
+     1  F F T T T F  "acknowledged"
+     2  T T F F F F  "retry request"
+     3  F F F F T T  "queue dropped"
+     4  F F T T T T  "late ack"
