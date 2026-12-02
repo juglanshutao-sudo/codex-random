@@ -65,6 +65,8 @@ def select_edges(tree, child, policy):
                 if parent == "@VOID@":
                     issues.append(f"{role} 指针为空")
                     continue
+                if ref.family not in tree.spouse_families.get(parent, ()):
+                    issues.append(f"{role} L{line} → {parent} 缺少 INDI.FAMS {ref.family} 反向记录")
                 edges.append(Step(child, ref.family, role, parent, ref.pedigree, ref.status, ref.line, line))
                 roles.append(role)
             if not roles:
@@ -112,11 +114,54 @@ class Count:
     samples: list = field(default_factory=list)
 
 
-def audit(tree, root, depth, policy):
+def check_query(tree, root, depth):
     if root not in tree.names:
         raise DataError(f"找不到起始人物 {root}；用 list 查看可选 ID")
     if not 0 <= depth <= 128:
         raise DataError("深度须在 0 到 128 之间")
+
+
+def numbered_route(tree, root, target, generation, ordinal, policy):
+    """Unrank a path by counting suffixes of exact length ending at the target."""
+    check_query(tree, root, generation)
+    if target not in tree.names:
+        raise DataError(f"找不到目标人物 {target}")
+    if ordinal < 1:
+        raise DataError("路线序号从 1 开始")
+    graph, logs = reachable_graph(tree, root, policy)
+    predecessors = defaultdict(list)
+    for child, edges in graph.items():
+        for edge in edges:
+            predecessors[edge.parent].append(child)
+    ways = [{target: 1}]
+    for _ in range(generation):
+        counts = defaultdict(int)
+        for parent, count in ways[-1].items():
+            for child in predecessors[parent]:
+                counts[child] += count
+        ways.append(counts)
+    total = ways[generation].get(root, 0)
+    if ordinal > total:
+        raise DataError(f"第 {generation} 代到 {target} 共 {total} 条路线，序号 {ordinal} 超出范围")
+    path, cursor, remaining = [], root, ordinal
+    for length in range(generation, 0, -1):
+        for step in graph[cursor]:
+            size = ways[length - 1].get(step.parent, 0)
+            if remaining > size:
+                remaining -= size
+            else:
+                path.append(asdict(step))
+                cursor = step.parent
+                break
+    return {"root": {"id": root, "name": tree.names[root]},
+            "target": {"id": target, "name": tree.names[target]}, "generation": generation,
+            "ordinal": ordinal, "total": total, "policy": policy, "path": path,
+            "family_links": [next(ref for ref in logs[step["child"]] if ref["line"] == step["famc_line"])
+                             for step in path]}
+
+
+def audit(tree, root, depth, policy):
+    check_query(tree, root, depth)
     graph, logs = reachable_graph(tree, root, policy)
     current = {root: Count(1, [()])}
     history, rows, expanded = defaultdict(dict), [], {}
@@ -153,6 +198,12 @@ def audit(tree, root, depth, policy):
             "family_links": [item for child in expanded for item in logs[child]]}
 
 
+def format_path(root, path):
+    return root + "".join(
+        f" → {s['family']}.{s['role']}[{s['pedigree']}, L{s['famc_line']}/L{s['role_line']}] → {s['parent']}"
+        for s in path)
+
+
 def render(report):
     root = report["root"]
     lines = [f"起始人物  {root['name']}  {root['id']}",
@@ -166,11 +217,7 @@ def render(report):
         distribution = "，".join(f"第{x['generation']}代×{x['slots']}" for x in item["by_generation"])
         lines.append(f"{item['name']}  {item['id']} · {item['slots']} 个位置（{distribution}）")
         for i, path in enumerate(item["paths"], 1):
-            chain = root["id"]
-            for step in path:
-                chain += (f" → {step['family']}.{step['role']}"
-                          f"[{step['pedigree']}, L{step['famc_line']}/L{step['role_line']}] → {step['parent']}")
-            lines.append(f"  {i}. {chain}")
+            lines.append(f"  {i}. {format_path(root['id'], path)}")
     lines += ["", "家庭链接审阅（每项保留家庭 ID、关系标签与原文件行号）"]
     for ref in report["family_links"]:
         state = ref["excluded_reason"] or ("计入 " + ("/".join(ref["included_roles"]) or "0 个角色"))
@@ -192,8 +239,15 @@ def main(argv=None):
     command.add_argument("file", type=Path)
     command.add_argument("root", help="起始人物，如 I1 或 @I1@")
     command.add_argument("--depth", type=int, default=4, help="0–128，默认为 4")
-    command.add_argument("--pedi", choices=POLICIES, default="birth-or-unspecified")
-    command.add_argument("--json", action="store_true", help="输出机器可读 JSON")
+    trace = commands.add_parser("trace", help="按代数和序号定位某位祖先的一条记录路径")
+    trace.add_argument("file", type=Path)
+    trace.add_argument("root", help="起始人物 ID")
+    trace.add_argument("target", help="祖先人物 ID")
+    trace.add_argument("--generation", type=int, required=True, help="目标的确切代数，0–128")
+    trace.add_argument("--ordinal", type=int, required=True, help="所选代数内的路线序号，从 1 开始")
+    for cmd in (command, trace):
+        cmd.add_argument("--pedi", choices=POLICIES, default="birth-or-unspecified")
+        cmd.add_argument("--json", action="store_true", help="输出机器可读 JSON")
     args = parser.parse_args(argv)
     try:
         data = args.file.read_bytes()
@@ -202,10 +256,26 @@ def main(argv=None):
             for key, name in tree.names.items():
                 print(f"{key}\t{name}")
             return 0
-        root = args.root if args.root in tree.names or args.root.startswith("@") else f"@{args.root}@"
-        report = audit(tree, root, args.depth, args.pedi)
+        def lookup(key):
+            return key if key in tree.names or key.startswith("@") else f"@{key}@"
+        root = lookup(args.root)
+        if args.command == "trace":
+            report = numbered_route(tree, root, lookup(args.target), args.generation, args.ordinal, args.pedi)
+        else:
+            report = audit(tree, root, args.depth, args.pedi)
         report.update(gedcom_version=tree.version, source_sha256=hashlib.sha256(data).hexdigest())
-        print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else render(report))
+        if args.json:
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+        elif args.command == "trace":
+            print(f"{report['target']['name']}  {report['target']['id']} · 第 {args.generation} 代"
+                  f" · 路线 {args.ordinal} / {report['total']} · {POLICIES[args.pedi]}")
+            print(format_path(root, report["path"]))
+            for ref in report["family_links"]:
+                if ref["notes"]:
+                    print(f"L{ref['line']}  {ref['family']}  " + " · ".join(ref["notes"]))
+            print(f"来源  GEDCOM {tree.version}  SHA-256 {report['source_sha256']}")
+        else:
+            print(render(report))
     except (DataError, OSError) as exc:
         print(f"错误 · {exc}", file=sys.stderr)
         return 3 if isinstance(exc, CycleError) else 2

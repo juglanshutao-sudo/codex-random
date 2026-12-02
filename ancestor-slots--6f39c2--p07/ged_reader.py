@@ -101,26 +101,35 @@ class Pedigree:
     children: dict
     child_only: dict
     version: str
+    spouse_families: dict = field(default_factory=dict)
 
 
 def read(data):
     roots, version = records(data)
     names, parents, children = {}, {}, {}
     links, reverse = defaultdict(list), defaultdict(list)
+    spouse_families, family_pointers = defaultdict(set), []
     for record in roots:
         # A record without an xref may legally be unreferenced.
         key = record.xref or f"line-{record.line}"
         if record.tag == "INDI":
             name = next(iter(record.all("NAME")), None)
             names[key] = name.text() if name else "（未载姓名）"
+            for spouse in record.all("FAMS"):
+                family = spouse.pointer()
+                spouse_families[key].add(family)
+                family_pointers.append((key, "FAMS", family, spouse.line))
             adopters = defaultdict(set)
             for event in record.all("ADOP"):
                 for fam in event.all("FAMC"):
                     role = fam.one("ADOP")
-                    adopters[fam.pointer()].add(role.enum({"HUSB", "WIFE", "BOTH"}) if role else "UNSPECIFIED")
+                    family = fam.pointer()
+                    family_pointers.append((key, "ADOP.FAMC", family, fam.line))
+                    adopters[family].add(role.enum({"HUSB", "WIFE", "BOTH"}) if role else "UNSPECIFIED")
             seen = set()
             for ref in record.all("FAMC"):
                 family = ref.pointer()
+                family_pointers.append((key, "FAMC", family, ref.line))
                 if family in seen and family != "@VOID@":
                     raise DataError(f"行 {ref.line} · {key} 多次声明同一家庭 {family}，请先核对")
                 seen.add(family)
@@ -146,10 +155,9 @@ def read(data):
                 children[key].add(person)
                 if person != "@VOID@":
                     reverse[person].append((key, child.line))
-    for child, refs in links.items():
-        for ref in refs:
-            if ref.family != "@VOID@" and ref.family not in parents:
-                raise DataError(f"行 {ref.line} · {child} 指向不存在的家庭 {ref.family}")
+    for child, kind, family, line in family_pointers:
+        if family != "@VOID@" and family not in parents:
+            raise DataError(f"行 {line} · {child}.{kind} 指向不存在的家庭 {family}")
     for family, refs in parents.items():
         for role, person, line in refs:
             if person != "@VOID@" and person not in names:
@@ -160,4 +168,4 @@ def read(data):
             raise DataError(f"行 {refs[0][1]} · CHIL 指向不存在的人物 {child}")
         declared = {link.family for link in links[child]}
         child_only[child] = [(fam, line) for fam, line in refs if fam not in declared]
-    return Pedigree(names, links, parents, children, child_only, version)
+    return Pedigree(names, links, parents, children, child_only, version, spouse_families)

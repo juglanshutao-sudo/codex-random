@@ -18,6 +18,17 @@ python3 -B ancestor_slots.py report fixtures/river.ged R --depth 4 --pedi all --
 
 清单按路径总数降序排列，仅展示两条见证。同代重复给出两条不同路线；跨代重复优先展示最浅和最深的路线。每一步的 `L7/L44` 表示原文件第 7 行的孩子到家庭指针和第 44 行的家庭成员指针。角色 HUSB、WIFE 保留原文件用词。沿这些路径可以检查登记关系；它们本身不能证明遗传关系。
 
+## 检查第 N 条路线
+
+`report` 的清单先给出每代总数和两条样本。对其中某人物的某一代，可用 `trace` 直接翻查指定序号，无需先输出前面的路线。例如，下面的家谱在第 4 代有 8 条路通往 A4。
+
+```sh
+python3 -B ancestor_slots.py report fixtures/braided.ged R --depth 4
+python3 -B ancestor_slots.py trace fixtures/braided.ged R A4 --generation 4 --ordinal 7
+```
+
+第 7 条经过 B1、B2、A3。序号从 1 开始，先按源文件的 FAMC 出现顺序，再按 HUSB、WIFE 顺序展开。总数与序号绑定同一源文件、起点、目标、确切代数和 `--pedi`。越界会显示该代的实际总数。加 `--json` 可保留每一步的子女、家庭、角色、PEDI、STAT 和来源行。若目标是起点本人，第 0 代只有一条零步路线。[第七条路线的实际输出](evidence/route-seven.txt)
+
 ## 选择家庭类型
 
 | 参数 | 遍历的家庭记录 |
@@ -32,13 +43,14 @@ python3 -B ancestor_slots.py report fixtures/river.ged R --depth 4 --pedi all --
 
 - 深度可选 0–128。程序先在该起点和关系范围可达的**整张图**上检查环，即使环在显示深度之外。发现环时返回 3，在标准错误打印带家庭、角色及行号的闭合链。互不相连的祖先图中的环不会影响报告。
 - 文件读错、结构层级跳跃、相关引用悬空、重复标识或起点不存在时返回 2。相同子女对同一家庭的重复 FAMC，以及同一家庭两个角色指向同一人，要求先核对，避免计数含糊。合法报告返回 0，数据只写标准输出。
-- 只有 INDI 直接子层的 FAMC 建立子女链接；仅有 FAM.CHIL 的单向记录会单独列为待核对，缺少反向 CHIL 的 FAMC 仍纳入并注明。@VOID@ 表示未知。与路线无关的事件、扩展标签和媒体数据不参与计数。程序只校验读取路线所需的 GEDCOM 子集。
+- 只有 INDI 直接子层的 FAMC 建立子女链接；仅有 FAM.CHIL 的单向记录会单独列为待核对，缺少反向 CHIL 的 FAMC 仍纳入并注明。家庭成员缺少相应 FAMS 反向指针时，提示中保留角色、人物与原家庭角色行号。FAMS 和收养事件 ADOP.FAMC 有非空悬空指针时，读取将指出出错的原始行。@VOID@ 表示未知。与路线无关的事件、扩展标签和媒体数据不参与计数。程序只校验读取路线所需的 GEDCOM 子集。
 - 输入文件和可达图驻留内存。输出范围很大时可先减少代数。JSON 中的大整数保存为十进制 JSON 数字；在处理超过 2⁵³ 的路径数时请使用支持任意精度整数的读取器。
 
 ## 复现
 
 ```sh
 python3 -B evidence/v0_probe.py
+python3 -B evidence/compare_paths.py
 python3 -B -m unittest discover -v
 python3 -B ancestor_slots.py report fixtures/loop.ged A
 ```

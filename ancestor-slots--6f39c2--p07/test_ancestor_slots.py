@@ -7,7 +7,7 @@ from pathlib import Path
 import random
 import unittest
 
-from ancestor_slots import CycleError, audit, main
+from ancestor_slots import CycleError, audit, main, numbered_route
 from ged_reader import DataError, Link, Pedigree, read
 
 
@@ -123,6 +123,17 @@ class AuditTests(unittest.TestCase):
             with self.subTest(inp=inp[:40]), self.assertRaises(DataError):
                 read(inp)
 
+    def test_adoption_event_target_and_parent_reciprocals(self):
+        altered = RAW.replace(b"2 FAMC @FS@", b"2 FAMC @ABSENT@")
+        with self.assertRaisesRegex(DataError, "行 13 .*ADOP.FAMC.*@ABSENT@"):
+            read(altered)
+        with self.assertRaisesRegex(DataError, "FAMS.*@ABSENT@"):
+            read(RAW.replace(b"1 FAMS @FR@", b"1 FAMS @ABSENT@", 1))
+        tree = read(RAW.replace(b"1 FAMS @FR@", b"1 NOTE absent", 1))
+        report = audit(tree, "@R@", 1, "all")
+        self.assertEqual(report["generations"][0]["known_slots"], 3)
+        self.assertEqual(report["family_links"][0]["notes"], ["HUSB L44 → @A@ 缺少 INDI.FAMS @FR@ 反向记录"])
+
     def test_bom_crlf_extended_records_anonymous_name_escape(self):
         tree = read(b'\xef\xbb\xbf' + RAW.replace(b'0 TRLR', b'0 INDI\n1 NAME @@M\n0 @X@ _X\n1 FAMC xyz\n0 TRLR').replace(b'\n', b'\r\n'))
         self.assertEqual(tree.names["line-62"], "@M")
@@ -147,6 +158,33 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(audit(tree, "0A", 2, "all")["generations"][-1]["known_slots"], 4)
         with self.assertRaises(CycleError):
             audit(tree, "0B", 2, "birth")
+
+    def test_numbered_route_cli_and_bad_ordinals(self):
+        file = BASE / "fixtures/braided.ged"
+        args = ("trace", file, "R", "A4", "--generation", 4)
+        code, out, err = run(*args, "--ordinal", 7, "--json")
+        self.assertEqual((code, err), (0, ""))
+        doc = json.loads(out)
+        self.assertEqual(doc["total"], 8)
+        self.assertEqual([s["parent"] for s in doc["path"]], ["@B1@", "@B2@", "@A3@", "@A4@"])
+        for index in (0, 9):
+            self.assertEqual(run(*args, "--ordinal", index)[0:2], (2, ""))
+        self.assertEqual(run("trace", file, "R", "R", "--generation", 0, "--ordinal", 1)[0], 0)
+        self.assertEqual(run("trace", file, "R", "A4", "--generation", 3, "--ordinal", 1)[0], 2)
+
+    def test_distinct_families_share_person_and_verify_warnings(self):
+        tree = small("""0 @R@ INDI
+1 FAMC @ONE@
+1 FAMC @TWO@
+0 @A@ INDI
+0 @ONE@ FAM
+1 HUSB @A@
+0 @TWO@ FAM
+1 WIFE @A@""")
+        for index, family in [(1, "@ONE@"), (2, "@TWO@")]:
+            route = numbered_route(tree, "@R@", "@A@", 1, index, "all")
+            self.assertEqual((route["total"], route["path"][0]["family"]), (2, family))
+            self.assertIn("FAMS", route["family_links"][0]["notes"][-1])
 
     def test_enumerated_oracle_on_24_fixed_dags(self):
         for seed in range(24):
@@ -175,6 +213,14 @@ class AuditTests(unittest.TestCase):
             enumerate_paths(("0",))
             self.assertEqual({p["id"]: p["slots"] for p in doc["duplicates"]},
                              {k: len(v) for k, v in expected.items() if len(v) > 1})
+            for endpoint, routes in expected.items():
+                for generation in sorted({len(route)-1 for route in routes}):
+                    at_depth = [route for route in routes if len(route) == generation+1]
+                    for index, oracle in enumerate(at_depth, 1):
+                        item = numbered_route(Pedigree(names, links, parents, children, {}, "7.0"),
+                                              "0", endpoint, generation, index, "birth")
+                        self.assertEqual(item["total"], len(at_depth))
+                        self.assertEqual(tuple(step["parent"] for step in item["path"]), oracle[1:])
             for person in doc["duplicates"]:
                 for route in person["paths"]:
                     self.assertIn(("0", *(s["parent"] for s in route)), expected[person["id"]])
