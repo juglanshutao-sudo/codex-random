@@ -1,0 +1,76 @@
+{
+  "cards": [
+    {
+      "uid": "urn:uuid:de3cbb73-bfe9-4ad2-b617-2e112260684d",
+      "uid_type": "uri",
+      "sides": [
+        "left",
+        "right"
+      ]
+    }
+  ],
+  "counts": {
+    "modified": 1
+  },
+  "events": [
+    {
+      "uid": "urn:uuid:de3cbb73-bfe9-4ad2-b617-2e112260684d",
+      "uid_type": "uri",
+      "property": "EMAIL",
+      "status": "modified",
+      "left": [
+        {
+          "line": 5,
+          "name": "EMAIL",
+          "group": "",
+          "value": "jdoe@example.com",
+          "parameters": {},
+          "pids": [
+            "4.2",
+            "5.1"
+          ],
+          "identities": [
+            [
+              "4",
+              "urn:uuid:42bcd5a7-1699-4514-87b4-056edf68e9cc"
+            ],
+            [
+              "5",
+              "urn:uuid:3eef374e-7179-4196-a914-27358c3e6527"
+            ]
+          ]
+        }
+      ],
+      "right": [
+        {
+          "line": 5,
+          "name": "EMAIL",
+          "group": "",
+          "value": "john@example.com",
+          "parameters": {},
+          "pids": [
+            "5.1",
+            "5.2"
+          ],
+          "identities": [
+            [
+              "5",
+              "urn:uuid:0c75c629-6a8d-4d5e-a07f-1bb35846854d"
+            ],
+            [
+              "5",
+              "urn:uuid:3eef374e-7179-4196-a914-27358c3e6527"
+            ]
+          ]
+        }
+      ],
+      "shared": [
+        [
+          "5",
+          "urn:uuid:3eef374e-7179-4196-a914-27358c3e6527"
+        ]
+      ]
+    }
+  ],
+  "diagnostics": []
+}

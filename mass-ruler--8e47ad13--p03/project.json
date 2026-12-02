@@ -9,10 +9,10 @@
   "project_path": "mass-ruler--8e47ad13--p03",
   "inputs_outputs": "窄峰与污染直方图→解析分界和采样不确定性",
   "owner": "/root/p03",
-  "status": "V3已复验",
+  "status": "已完成",
   "claim_sequence": 964,
   "exploratory": true,
-  "version": "3aa9fe0fc94a7b656c87167e0b24a634c0731f0c",
+  "version": "69f6a35a7bdff9482f8700f318b6ffe14abe9751",
   "run": "./verify.sh",
   "demo": "evidence/rank-boundary.png",
   "title": "直方图距离的排名边界",
@@ -21,5 +21,13 @@
     "reviews/research_l.md",
     "reviews/research_m.md",
     "reviews/research_r.md"
+  ],
+  "main_user_action": "移动质量并改抽样量，核对两种距离的排序",
+  "technical_form": "Python 与 NumPy 可复现实验",
+  "keywords": [
+    "直方图",
+    "Wasserstein",
+    "总变差",
+    "有限样本"
   ]
 }

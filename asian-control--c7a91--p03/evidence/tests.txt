@@ -1,0 +1,18 @@
+test_independent_fit_and_zero_pilot (test_asian.AsianTests.test_independent_fit_and_zero_pilot) ... ok
+test_no_initial_fixing_and_arithmetic_dominance (test_asian.AsianTests.test_no_initial_fixing_and_arithmetic_dominance) ... ok
+test_single_fixing_is_european_call (test_asian.AsianTests.test_single_fixing_is_european_call) ... ok
+test_validation (test_asian.AsianTests.test_validation) ... ok
+test_reference_has_correct_cash_flow (test_asian.StudyTests.test_reference_has_correct_cash_flow) ... ok
+test_report_from_run (test_asian.StudyTests.test_report_from_run) ... ok
+test_fallback_negative_and_interior (test_revision.BoundedTests.test_fallback_negative_and_interior) ... ok
+test_reachable_near_zero_fixings (test_revision.BoundedTests.test_reachable_near_zero_fixings) ... ok
+test_underflow_scale_pilot_still_clips (test_revision.BoundedTests.test_underflow_scale_pilot_still_clips) ... ok
+test_fresh_streams_costs_bounds_and_labels (test_revision.FollowupWorkflowTests.test_fresh_streams_costs_bounds_and_labels) ... ok
+test_legacy_summary_explicit_scope (test_revision.InferenceTests.test_legacy_summary_explicit_scope) ... ok
+test_partial_undefined_bootstrap_withholds_ratio (test_revision.InferenceTests.test_partial_undefined_bootstrap_withholds_ratio) ... ok
+test_unavailable_component_never_masks_contradiction (test_revision.InferenceTests.test_unavailable_component_never_masks_contradiction) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.823s
+
+OK

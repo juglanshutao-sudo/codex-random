@@ -1,10 +1,11 @@
 # Paula Map · MOD 编目台
 
-在四声道 ProTracker 文件中定位图样、采样及其循环，输出可保存的文本或 JSON 清册。适合做音乐档案入藏检查，例如核对 1 号乐器声明了哪些循环字节、哪些图样写入了该槽号、同一图样在次序表中出现几次。离线运行，Python 3.9+ 标准库。作者为批次 P08 负责人，源码与自写测试采用 MIT 许可。
+在四声道 ProTracker 文件中定位图样、采样及其循环，输出可保存的文本或 JSON 清册。适合做音乐档案入藏检查，例如核对 1 号乐器声明了哪些循环字节、哪些图样写入了该槽号、同一图样在次序表中出现几次。离线运行，Python 3.9+ 标准库。源码与自写测试采用 MIT 许可。
 
 ```sh
 python3 paula_map.py examples/openmpt-loader.mod
 python3 paula_map.py --json examples/openmpt-loader.mod > catalog.json
+python3 paula_map.py examples/openmpt-loader.mod --slot 1
 ./verify.sh
 ```
 
@@ -41,4 +42,8 @@ python3 paula_map.py /tmp/nebulos.mod | diff - evidence/nebulos.txt
 
 实测环境 Python 3.12.14、FFmpeg 7.1.5/libopenmpt。ffprobe 识别总时长 820.26 秒，ffplay 在 SDL 虚拟音频设备播放前 2 秒，此项验证解码与播放链路，未作主观听感判断。开发使用 Python、struct、unittest、sha256sum 和 FFmpeg。[阶段与复核记录](STAGES.md)
 
-运行 `python3 paula_map.py examples/openmpt-loader.mod --slot 1`，可逐格追溯一次显式乐器引用的字节地址、原始四字节、图样、行、通道及关联次序。档案中重用同一图样时，一条物理记录会关联多个次序位置。[1 号槽的完整清册](evidence/slot1.json)
+`--slot` 输出该乐器每个显式引用的原始四字节、文件偏移、图样、行、通道和次序。通道从 1 起算，同一图样多次出现时共用一条物理记录。[1 号槽的完整清册](evidence/slot1.json)
+
+## 研发与评审
+
+批次 P08 负责人 `/root/p08` 完成 V0 探查、V1 编目工具与真实样本验证。批次主智能体 `/root` 修复 V2 跨采样边界误判，并在 V3 加入逐格追溯。`/root/p10` 独立发现跨界问题，又在修正版本复查原反例和真实文件。P08 负责人另用 libopenmpt 读取《Nebulos》，比对槽 7 的 115 个物理格及全部 339 处次序引用，与 V3 清册一致。[独立审查与复验](reviews/p10.md) · [阶段及实样核对记录](STAGES.md)

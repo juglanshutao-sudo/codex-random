@@ -1,0 +1,41 @@
+{
+  "slot": "P14",
+  "project_id": "20261201-6f39c2-P14",
+  "name": "Palette Pact 配色约束求解器",
+  "project_path": "palette-pact--6f39c2--p14",
+  "purpose": "在整套主题中同时修复多条相邻颜色的对比度。",
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "category": "C",
+  "discipline": "颜色计算与约束优化",
+  "core_mechanism": "以相对亮度验证每条边，在量化候选色集上分支定界，并报告导致不可行的边组。",
+  "main_user_action": "指定颜色和使用关系，锁定品牌色，求满足约束的最小改动方案。",
+  "inputs_outputs": "主题色、边的对比阈值、锁定色 → 可行配色、逐边证据或冲突子集。",
+  "owner": "/root/p14",
+  "is_research": false,
+  "demand_source": "W3C 分别为文本和非文本组件规定了对比度场景。",
+  "references": [
+    "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+    "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+    "https://www.w3.org/TR/css-color-4/"
+  ],
+  "status": "独立复验通过",
+  "version": "V3",
+  "review": "reviews/README.md",
+  "run": "python3 palette.py examples/counter.json",
+  "demo": "examples/counter.result.json",
+  "evidence": [
+    "examples/counter.result.json",
+    "evidence/v3-components.jsonl",
+    "evidence/v3-audits.jsonl"
+  ],
+  "research_conclusion": null,
+  "implementation_commit": "e08ef5a376af7396f8563270469e3d4265f8b06a",
+  "v1_review_commit": "ef8ce2eb41d6452b9325eb81f7b8b8be44178a8a",
+  "reviewers": [
+    "p15"
+  ],
+  "final_reviewers": [
+    "p15"
+  ]
+}

@@ -43,6 +43,35 @@ class PreflightTests(unittest.TestCase):
             self.assertEqual([x.get("d") for x in paths],
                              ["M0,0 L0.1,0", "M0.1,0 L1,0 L0.1,0", "M0.1,0 L0.2,0"])
 
+    def test_corner_jump_splits_and_exports_exact_crossings(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)/"corner"
+            self.assertEqual(self.cli(ROOT/"examples/edge-corner.dst", "--hoop", 80, 80,
+                                      "--place", 40.2, 39.6, "--out", out), 1)
+            report = json.loads((out/"report.json").read_text())
+            left, right = report["excursions"]
+            self.assertEqual([left["sides"], right["sides"]], [["right"], ["top"]])
+            self.assertEqual((left["first_t"], left["last_t"], right["first_t"]), ("0", "1/3", "2/3"))
+            self.assertEqual(left["last_position_mm"], [40, 39.8])
+            self.assertEqual(right["first_outside_endpoint_mm"], [39.6, 40.2])
+            self.assertEqual([left["first_record"], right["first_record"]], [1, 1])
+            self.assertEqual(report["outside_record_count"], 2)  # jump plus stationary END
+            markers = ET.parse(out/"paths.svg").findall("./{*}circle")
+            markers_xy = [[float(m.get("cx")), -float(m.get("cy"))] for m in markers]
+            self.assertEqual(markers_xy, [left["first_position_mm"], right["first_position_mm"]])
+            self.assertEqual(markers_xy, [[40.2, 39.6], [39.8, 40]])
+
+    def test_horizontal_crossing_tangent_and_fully_outside(self):
+        cases = [
+            ((2, 20), (2, 0), fixture("08 00 83", "00 00 f3"), [["right"], ["left"]]),
+            ((20, 20), (13, 7), fixture("28 41 83", "00 00 f3"), [["right"], ["top"]]),
+            ((20, 20), (16, 10), fixture("28 41 83", "00 00 f3"), [["right", "top"]]),
+        ]
+        for size, place, data, sides in cases:
+            with self.subTest(place=place):
+                report, _ = inspect(data, "jump", size, place, 0)
+                self.assertEqual([e["sides"] for e in report["excursions"]], sides)
+
     def test_margin_half_tenth_and_origin_outside(self):
         r, _ = inspect(fixture("01 00 03", "00 00 f3"), "f", (3, 3), (0, 0), 1)
         self.assertEqual(r["working_box_mm"], [-.05, -.05, .05, .05])
@@ -101,6 +130,37 @@ class PreflightTests(unittest.TestCase):
             self.assertEqual([x.get("id") for x in ET.parse(out/"paths.svg").findall(".//{*}g")],
                              ["block-1", "block-2"])
             self.assertEqual(self.cli(star, "--hoop", 65, 65, "--margin", 1, "--out", Path(d)/"center"), 0)
+
+    def test_true_bounds_center_vs_origin_on_shamrock(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = ROOT/"examples/shamrockin.dst"
+            outputs = {}
+            for anchor, status in (("origin", 1), ("bounds-center", 0)):
+                out = Path(d)/anchor
+                self.assertEqual(self.cli(f, "--hoop", 50, 50, "--anchor", anchor, "--out", out), status)
+                outputs[anchor] = json.loads((out/"report.json").read_text())
+            a, b = outputs.values()
+            self.assertEqual(a["placement_comparison"], b["placement_comparison"])
+            self.assertEqual(a["placement_mm"], [0, 0])
+            self.assertEqual(b["placement_mm"], [-.05, -3.85])
+            self.assertEqual(b["placed_box_mm"], [-24.95, -24.65, 24.95, 24.65])
+            self.assertEqual(b["placement_comparison"]["origin"]["min_clearance_mm"], -3.5)
+            self.assertEqual(b["placement_comparison"]["bounds-center"]["min_clearance_mm"], .05)
+            self.assertEqual(b["blocks"], a["blocks"])
+            self.assertEqual(b["counts"], a["counts"])
+            with (Path(d)/"bounds-center/records.csv").open() as stream:
+                row = next(csv.DictReader(stream))
+            self.assertEqual((float(row["from_x_mm"]), float(row["from_y_mm"])), (-.05, -3.85))
+
+    def test_anchor_alignment_uses_entire_travel_and_respects_requested_offset(self):
+        # The only motion is a jump 0.9 mm to the right. Bounds centre is 0.45 mm.
+        data = fixture("04 00 83", "00 00 f3")
+        r, _ = inspect(data, "moves", (20, 20), (3, -1), 1, "bounds-center")
+        self.assertEqual(r["placement_mm"], [-.15, -.1])
+        self.assertEqual(r["placed_box_mm"], [-.15, -.1, .75, -.1])
+        self.assertEqual(r["anchor_target_mm"], [.3, -.1])
+        self.assertEqual(r["placement_comparison"]["bounds-center"]["edge_clearance_mm"],
+                         {"left": .75, "bottom": .8, "right": .15, "top": 1})
 
     def test_dimension_errors(self):
         with tempfile.TemporaryDirectory() as d:

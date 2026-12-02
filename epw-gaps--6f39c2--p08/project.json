@@ -1,0 +1,41 @@
+{
+  "slot": "P08",
+  "project_id": "20261201-6f39c2-P08",
+  "name": "EPW Gaps 建筑气象缺测定位",
+  "project_path": "epw-gaps--6f39c2--p08",
+  "purpose": "建筑性能建模人员在模拟前查找天气文件中连续缺失的辐射、风速、气温等关键字段及其季节分布。",
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "category": "C",
+  "discipline": "建筑能耗模拟输入",
+  "core_mechanism": "解析 EPW 八行标头和逐时记录，将字段专用哨兵值与时间轴空槽分别编码，按运行序列识别缺测区间，按月汇总。",
+  "main_user_action": "按选定变量和月份列出覆盖率、连续缺失区间、重复或缺少的时间槽，定位应回到源数据检查的位置。",
+  "inputs_outputs": "逐时单期 EPW → 含字段、开始结束时间和源行号的缺测报告及月覆盖表。",
+  "owner": "/root/p08",
+  "is_research": false,
+  "demand_source": "EnergyPlus 的 Weather Converter 文档给出真实处理流程和发现缺失天气数据时的 audit 输出样例；Ladybug 的导入组件逐变量说明缺失处理。https://energyplus.readthedocs.io/en/v26.2.0/auxiliary-programs/auxiliary-programs.html",
+  "references": [
+    "https://energyplus.readthedocs.io/en/v26.2.0/auxiliary-programs/auxiliary-programs.html",
+    "https://bigladdersoftware.com/epx/docs/9-4/auxiliary-programs/energyplus-weather-file-epw-data-dictionary.html",
+    "https://docs.ladybug.tools/ladybug-primer/components/0_import/import_epw"
+  ],
+  "status": "独立复验通过",
+  "version": "V3",
+  "review": "reviews/README.md",
+  "run": "python3 epw_gaps.py examples/month-seam.epw --fields dry_bulb,global_horizontal,wind_speed",
+  "demo": "examples/audit.txt",
+  "evidence": [
+    "examples/audit.txt",
+    "evidence/phoenix.json",
+    "evidence/damage.json"
+  ],
+  "research_conclusion": null,
+  "implementation_commit": "8abbfd8e46892c2993dfef96373ee67c30af9260",
+  "v1_review_commit": "a5fa36251f9ec52b8e94c4ccaf3a06abef548859",
+  "reviewers": [
+    "p10"
+  ],
+  "final_reviewers": [
+    "p10"
+  ]
+}

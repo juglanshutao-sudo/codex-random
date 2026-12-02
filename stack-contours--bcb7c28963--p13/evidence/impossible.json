@@ -1,0 +1,44 @@
+{
+  "plan": "optimal",
+  "budget": 1,
+  "required": 2,
+  "fits": false,
+  "minimum": 2,
+  "feasible": false,
+  "first_excess": {
+    "pc": 1,
+    "node": 3,
+    "height": 2,
+    "live_bottom_to_top": [
+      {
+        "node": 2,
+        "offset": 20,
+        "pc": 0,
+        "instruction": "LOAD rate"
+      },
+      {
+        "node": 3,
+        "offset": 28,
+        "pc": 1,
+        "instruction": "LOAD fee"
+      }
+    ]
+  },
+  "obstruction": {
+    "node": 5,
+    "offset": 25,
+    "instruction": "ADD",
+    "minimum": 2,
+    "kind": "both-orders-exceed",
+    "children": [
+      2,
+      4
+    ],
+    "child_minima": [
+      1,
+      1
+    ],
+    "left_first": 2,
+    "right_first": 2
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "project_id": "20261201-f9ea0616-P16",
+  "category": "E",
+  "title": "节拍辨型器 · Motif Decode",
+  "version": "V3",
+  "purpose": "节奏创作者训练自己的变速音型词典并检查拒识依据",
+  "main_user_action": "编辑有标签的六间隔样本、重训、载入模型，判别一段循环节奏",
+  "core_mechanism": "循环或固定拍位的中心化对数间隔类中心、等录音组权重、留组距离校准和近邻解释",
+  "keywords": [
+    "节奏动机",
+    "节拍间隔",
+    "分类器",
+    "未知拒识"
+  ],
+  "artifact": [
+    "run.py",
+    "motif.py",
+    "model.json",
+    "data/samples.csv"
+  ],
+  "evidence": [
+    "data/provenance.csv",
+    "evidence/v0.txt",
+    "evidence/v1-evaluation.json",
+    "evidence/phase-before.json",
+    "evidence/phase-after.json",
+    "evidence/v3-evaluation.json",
+    "evidence/v3-tests.txt",
+    "ITERATIONS.md"
+  ],
+  "run": "python3 run.py predict 600 399 201 591 406 202",
+  "batch_id": "20261201-f9ea0616",
+  "owner": "/root/p16",
+  "slot": "P16",
+  "status": "已通过独立复验",
+  "review": "REVIEW.md",
+  "demo": "evidence/v3-evaluation.json"
+}

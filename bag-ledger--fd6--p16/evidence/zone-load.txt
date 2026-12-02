@@ -1,0 +1,21 @@
+zone_load  |  result multiplicities
+       3 × ["East"]
+       9 × ["North"]
+
+Logical plan
+zone_load  project  |  12 copies / 2 groups  |  (zone text)
+  zone_load.input  join  |  12 copies / 4 groups  |  (b.stop text, b.service text, b.paid bool, t.stop text, t.zone text)
+    zone_load.input.left  filter  |  5 copies / 4 groups  |  (b.stop text, b.service text, b.paid bool)
+      zone_load.input.left.input  scan  |  6 copies / 5 groups  |  (b.stop text, b.service text, b.paid bool)
+    zone_load.input.right  scan  |  8 copies / 4 groups  |  (t.stop text, t.zone text)
+
+Tuple explanation
+zone_load ["North"] × 9  sum of input groups projecting here
+  zone_load.input ["Oak", "A1", true, "Oak", "North"] × 6  multiply matching counts
+    zone_load.input.left ["Oak", "A1", true] × 2  predicate passes
+      zone_load.input.left.input ["Oak", "A1", true] × 2  boardings
+    zone_load.input.right ["Oak", "North"] × 3  service_tags
+  zone_load.input ["Oak", "B7", true, "Oak", "North"] × 3  multiply matching counts
+    zone_load.input.left ["Oak", "B7", true] × 1  predicate passes
+      zone_load.input.left.input ["Oak", "B7", true] × 1  boardings
+    zone_load.input.right ["Oak", "North"] × 3  service_tags

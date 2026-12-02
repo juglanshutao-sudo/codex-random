@@ -12,7 +12,7 @@
   "title": "叩听 · Tap Timbre",
   "inputs_outputs": "标注单击WAV与待测音频→预测、相似示范、不确定性与训练回执",
   "status": "已通过研发与独立审查",
-  "version": "V3",
+  "version": "V4",
   "research": false,
   "run": "python tap.py predict demo/resonator.wav",
   "demo": "evidence/held-out.png",
@@ -25,6 +25,7 @@
     "evidence/final.sha256",
     "evidence/held-out.png",
     "evidence/plot_results.py",
+    "evidence/preview-restore.json",
     "evidence/v0.json",
     "evidence/v1-listen.json",
     "evidence/v1-predict.json",
@@ -32,7 +33,7 @@
     "evidence/v1.sha256",
     "evidence/verify.txt"
   ],
-  "verified_tree_commit": "1c362c7003d0e57e2a1c1b453b585d8f085d0659",
+  "verified_tree_commit": "af9334ca7972e65879132e8522c47014dc8fbed0",
   "quota": {
     "research": false,
     "documented_demand": false

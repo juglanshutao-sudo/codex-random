@@ -14,16 +14,31 @@
     "containers",
     "IDREF"
   ],
-  "status": "审查中",
-  "version": "V1",
+  "status": "已完成",
+  "version": "V3",
   "entry": "pulls.py",
   "verification": "./verify.sh",
   "evidence": [
-    "evidence/v0.txt",
-    "evidence/v1-verification.txt",
-    "evidence/saa-verification.txt",
-    "evidence/harbor-slip.txt",
-    "evidence/exceptions.json"
+    {
+      "path": "evidence/harbor-slip.txt",
+      "sha256": "3eba5347048defe6fe97a73e8ee44c436384f35e3c78ab952d9979cbbfc677e3"
+    },
+    {
+      "path": "evidence/v3-saa.txt",
+      "sha256": "a2af53ff3e75818e2cae4b572a3a4ed8337dab062afcf4b171cc6656489f2269"
+    },
+    {
+      "path": "evidence/v3-replay.txt",
+      "sha256": "eaa8cbee7b3747045a8a3f4357bec0a7c95058ec56f43b9d0de4a43fcf960b15"
+    },
+    {
+      "path": "evidence/v2-accession-slip.txt",
+      "sha256": "c4280eb472fa6191cd536701e03508dcbcedc6f42cfde1200bd667d7c36c4b12"
+    },
+    {
+      "path": "docs/reviews/tools.md",
+      "sha256": "d82780678b7c7a929b4017dbe412c954887aa8fc289304889e3d5090990d70c2"
+    }
   ],
   "batch_id": "20261202-bcb7c28963",
   "project_id": "20261202-bcb7c28963-P05",
@@ -37,8 +52,18 @@
   "title": "Finding Aid Pulls · 档案实体盒调卷单",
   "run": "python3 pulls.py pull examples/harbor.xml prints proofs exhibits",
   "demo": "evidence/harbor-slip.txt",
-  "code_revision": "301cd750121541c67e5357d6c06b6b4e3847f0cf",
+  "code_revision": "2d953a689a149d058152fb2ddd288c4ea0fe896d",
   "exploratory": false,
   "demand_evidence": "https://ask.library.yale.edu/archivesatyale/faq/233066",
-  "reviewers": []
+  "reviewers": [
+    {
+      "agent": "/root/tools_review",
+      "role": "档案、生产与设计工具实操",
+      "report": "docs/reviews/tools.md",
+      "version": "e513a1e8d8a507ae34851c56ec87d88fa1414c16"
+    }
+  ],
+  "verified_source_commit": "6fb15820e52d5c214f94ed8092e087166d663b44",
+  "verified_project_tree": "ff6730644b0b8c542416f29ea96ec131d870c674",
+  "review": "docs/reviews/README.md"
 }

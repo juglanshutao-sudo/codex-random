@@ -1,0 +1,50 @@
+{
+  "mode": "sector",
+  "tolerance_deg": 1e-06,
+  "boundary_vertices": [],
+  "vertices": [
+    {
+      "vertex": 0,
+      "edges_ccw": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "sectors_deg": [
+        30.0,
+        30.0,
+        70.0,
+        70.0,
+        80.0,
+        80.0
+      ],
+      "alternating_sums_deg": [
+        180.0,
+        180.0
+      ],
+      "alternating_difference_deg": 0.0,
+      "opposite_pairs": [],
+      "failures": []
+    }
+  ],
+  "active_edges": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "unconstrained_unknown_edges": [],
+  "candidates": [
+    "MMMMVV"
+  ],
+  "nodes": 1,
+  "complete": true,
+  "stop": "exhausted",
+  "first_rejection": null,
+  "status": "candidates"
+}

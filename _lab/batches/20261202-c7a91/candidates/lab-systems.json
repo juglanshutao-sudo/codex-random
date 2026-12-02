@@ -1,0 +1,158 @@
+{
+  "primary": [
+    {
+      "slot": "P13",
+      "name": "纬度星盘",
+      "experience": "在赤道以外某地选择纬度、经度与 UTC 时间，拖动星盘使指定星抵中天，打印可裁剪的星图盘和正确纬度的地平遮罩。",
+      "mechanism": "通过本地恒星时把赤经转换为时角，以等距极投影绘制恒星，以高度角等于零的球面轨迹裁出遮罩；南半球切换投影中心。",
+      "difficulties": [
+        "极区与南北半球的方位和镜像必须一致",
+        "盘与罩导出的圆心、物理比例和日期时刻标记需对齐"
+      ],
+      "uncertainty": "低纬时单盘边缘失真，林木、地形和大气折射无数据，采用理想地平线。",
+      "validation": "用赤纬等于纬度、时角为零的测试星验证天顶，用赤纬零时角±90°验证地平；对比 USNO 给定日期的恒星时，分别检验 ±45° 模式并量两页导出圆心偏差。",
+      "dependencies": "SVG/数值三角函数与本地明亮星表。若采用 HYG 子集需依锁定版本数据许可注明来源及变更。",
+      "demand": "劳伦斯科学馆公开供课堂使用的星盘并按纬度发布，Ford 提供可裁剪实物；本案把地平遮罩和可见星的验证做成同屏实验。",
+      "references": [
+        {
+          "title": "Lawrence Hall of Science · Star Wheels",
+          "url": "https://lawrencehallofscience.org/activities/star-wheels/",
+          "use": "教学使用、装配与纬区"
+        },
+        {
+          "title": "Dominic Ford · planisphere",
+          "url": "https://github.com/dcf21/planisphere",
+          "use": "分纬度印制和近赤道限制"
+        },
+        {
+          "title": "US Naval Observatory · Computing Approximate Sidereal Time",
+          "url": "https://aa.usno.navy.mil/faq/GAST",
+          "use": "经度与当地恒星时"
+        },
+        {
+          "title": "Astronexus · HYG archive",
+          "url": "https://github.com/astronexus/HYG-Database",
+          "use": "明亮星赤经赤纬数据来源"
+        }
+      ]
+    },
+    {
+      "slot": "P14",
+      "name": "同色异谱灯箱",
+      "experience": "选中一个中性目标样本，在 D65 下生成数值上同色的两片反射样本；拉动光源到 A，查看谱图、各自 XYZ/Lab 与色差，导出可复算的反射率表。",
+      "mechanism": "把采样的观察函数乘以照明功率，构成 3×N 映射；投影平滑扰动到第一矩阵零空间并在物理界限内缩放，选择能在第二光源下产生差别的方向。",
+      "difficulties": [
+        "在满足 0..1 反射率约束时保持三个刺激值一致",
+        "照明白点归一化与显示 sRGB 转换/裁剪，需使数值色差与屏幕外观可区分"
+      ],
+      "uncertainty": "极黑或极白处可行空间退化。这个实验不能由 RGB 唯一反求真实材料，屏幕上的异色程度依显示器而异。",
+      "validation": "对光谱直接二次积分，检查反射率范围和 D65 两样本 XYZ 误差≤1e-6；中灰夹具在 A 下应有可测 ΔE76；两光源设成相同时差异应归零。",
+      "dependencies": "CIE 1931 2° 观察者以及 D65、A 的同网格数据，保留数据 DOI、许可证和采样区间。小型矩阵例程可离线。",
+      "demand": "Konica Minolta 的灯箱指南将不同照明下比较同色异谱样本列为实际检查。合成反射谱可当作教学用数值例题。",
+      "references": [
+        {
+          "title": "CIE 1931 2° observer",
+          "url": "https://www.cie.co.at/datatable/cie-1931-colour-matching-functions-2-degree-observer",
+          "use": "原始观察函数"
+        },
+        {
+          "title": "CIE standard illuminant D65",
+          "url": "https://cie.co.at/datatable/cie-standard-illuminant-d65",
+          "use": "第一光源数据"
+        },
+        {
+          "title": "CIE standard illuminant A",
+          "url": "https://www.cie.co.at/datatable/cie-standard-illuminant-1-nm",
+          "use": "第二光源数据"
+        },
+        {
+          "title": "Konica Minolta · Visual Color Evaluation",
+          "url": "https://sensing.konicaminolta.asia/wp-content/uploads/2017/08/Best-Practices-For-Performing-Visual-Color-Evaluation.pdf",
+          "use": "灯箱操作需求"
+        }
+      ]
+    },
+    {
+      "slot": "P15",
+      "name": "填字交叉校样台",
+      "experience": "录入带黑格的英文题格与候选词，点选红色条目看未交叉字母和相邻词冲突，检查哪些槽位共用过少候选词；锁定编辑后重算并导出带坐标诊断。",
+      "mechanism": "提取横竖词槽及交叉字位；用字母约束删除双向无支持候选；用二分图最大匹配从未匹配槽位搜增广交替路径，形成 |N(S)|<|S| 的 Hall 见证。",
+      "difficulties": [
+        "交叉约束传播必须迭代到不动点，并记录删除的直接原因",
+        "词表去重、槽位编号和同长度不同位置约束；覆盖匹配成功仍可能有跨字母冲突"
+      ],
+      "uncertainty": "词典不足也会导致无解，以导入词表为范围。不同刊物允许的未交叉率不同，采用有名称的可选排版规则。",
+      "validation": "自制一个三槽两词且每槽非空的例子，检查不足集合并重复计算其邻集；穷举 3×3 小格对照诊断，无矛盾时只宣称通过所选检查，或给出已构造的合法完成格。",
+      "dependencies": "本地纯文本词表、小型自写演示词表、图搜索与匹配算法，不需要词典 API。",
+      "demand": "填字编辑软件已有检查孤立白格与交叉字率的功能，《华尔街日报》编辑的规则表按词长列出允许的未查字数。该工具补充词表约束下可复查的冲突证据。",
+      "references": [
+        {
+          "title": "Crossword Compiler · Style Checking",
+          "url": "https://crossword-compiler.com/en/help/html/stylechecking.htm",
+          "use": "按编辑样式检测白格和交叉"
+        },
+        {
+          "title": "WSJ Cryptic Crossword Specifications",
+          "url": "https://mikeshenk.com/wsj/WSJCrypticSpecs.pdf",
+          "use": "出版方规则与真实应用"
+        },
+        {
+          "title": "Régin · A Filtering Algorithm for Constraints of Difference",
+          "url": "https://aiinternational.org/Library/AAAI/1994/aaai94-055.php",
+          "use": "匹配与全异约束"
+        }
+      ]
+    },
+    {
+      "slot": "P16",
+      "name": "Braid Ferry 绳辫渡口",
+      "experience": "在码头挑一关，观察目标绳形，点选合法交叉窗口作滑动或抵消。用步数预算到达目标，复盘每步绳辫与短词变换，并重玩下一关。",
+      "mechanism": "交叉编码成带符号的 Artin 生成元；互逆对消除/插入，远邻字母交换，同号相邻三连字应用辫子关系；胜利按关卡目标词验证，每步都保留固定端点绳辫类型。",
+      "difficulties": [
+        "交叉正负和窗口变换必须与图上面/下面的穿越对应",
+        "控长、反向生成已知解并消除一步逆操作；只在有界状态图搜索证毕时标最佳步数"
+      ],
+      "uncertainty": "图太密时玩家仅在匹配字符。关卡要让玩家先从绳形识别可用动作，保留键盘等价操作。",
+      "validation": "穷举小长度窗口比较合法枚举与定义，重放每关证书直到目标，拒绝相同端点排列但不等价的假绳；需要独立代数预言机时使用 Artin 对自由群作用或 Sage 离线核对。",
+      "dependencies": "SVG 绳图、状态搜索和原创可重放关卡。无需 Sage 运行时。",
+      "demand": "大学教学已有用绳的图形算术解释不同字表示同一辫子；本案以最少滑动及逐步证书形成可完成的游戏。",
+      "references": [
+        {
+          "title": "Emory Math Center · The Arithmetic of Braids",
+          "url": "https://mathcenter.oxford.emory.edu/site/math108/braid_arithmetic/",
+          "use": "可视的拉动含义"
+        },
+        {
+          "title": "SageMath · Braid groups",
+          "url": "https://doc.sagemath.org/html/en/reference/groups/sage/groups/braid.html",
+          "use": "符号与独立等价性校验"
+        },
+        {
+          "title": "P. Dehornoy · Braid applet",
+          "url": "https://dehornoy.lmno.cnrs.fr/Softwares/TressApp/AppletInfo.html",
+          "use": "演示合法改写与等价判定的区别"
+        }
+      ]
+    }
+  ],
+  "backups": [
+    {
+      "name": "陶片复原尺",
+      "experience": "标定图像刻度，点取同一口沿的弧点；拟合圆半径，拖动误差范围并把测得的剖面绕轴成形。导出已测轮廓标实线、推断外形标虚线的 SVG。",
+      "uncertainty": "短弧病态、透视变形，需拒绝倾斜照片并给出角覆盖与误差范围。",
+      "reference": "https://www.archaeologists.net/sites/default/files/2025-09/CIfA-Introduction-Drawing-Archaeological-Pottery_2017.pdf"
+    },
+    {
+      "name": "字形双母版校针台",
+      "experience": "导入同一字形的两张有序轮廓，枚举轮廓对应和循环起点、实时显示中间字重的扭结；确认映射后导出对应表。",
+      "uncertainty": "几何接近与设计师意图可能不同，保留双候选和手动锁锚点。",
+      "reference": "https://glyphsapp.com/learn/multiple-masters-part-2-keeping-your-outlines-compatible"
+    },
+    {
+      "name": "失叶书帖",
+      "experience": "用页码、水印、共轭叶和残根观察约束来推回一帖手稿的折叶配对；对两种可行方案逐叶翻查，导出共轭关系图。",
+      "uncertainty": "观察可能无法唯一恢复顺序，需要并列证据可区分的候选。",
+      "reference": "https://viscoll.org/collation/"
+    }
+  ]
+}

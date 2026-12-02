@@ -1,0 +1,10 @@
+Playwright HAR | sequential / parallel
+  entries 4 peak 1 span ms 399.729
+  entries 4 peak 3 span ms 132.746
+  change ms {'idle': '-26.287', 'request_work': '-23.913', 'concurrency_credit': '-216.783'} sum -266.983
+  both fully covered phases ['send', 'wait', 'receive']
+Performance Timeline | sequential / parallel
+  entries 4 peak 2 span ms 399.3
+  entries 4 peak 4 span ms 133
+  change ms {'idle': '-6.1', 'request_work': '-46.9', 'concurrency_credit': '-213.3'} sum -266.3
+  both fully covered phases []

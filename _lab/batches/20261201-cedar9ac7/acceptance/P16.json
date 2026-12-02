@@ -1,0 +1,69 @@
+{
+  "project": "20261201-cedar9ac7-P16",
+  "archive_commit": "ea803576ac61953eef1c04257f81ddfb83d5a857",
+  "independent_run": "fresh directory from git archive; Linux x86_64",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "verify.py"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"reprint\": \"byte-identical\",\n  \"cyclic_and_reversed\": \"pixel-identical\",\n  \"geometry_changed\": 83396,\n  \"width_changed\": 65739,\n  \"palette_changed\": 220800,\n  \"profiles_vs_classic\": {\n    \"classic\": 0,\n    \"single\": 11990,\n    \"terrace\": 10616\n  },\n  \"two_flat_treads\": true,\n  \"invalid_input_preserved_original\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "cut.py",
+        "check-preview.png",
+        "--width",
+        "800"
+      ],
+      "exit": 0,
+      "stdout": "check-preview.png · 800 × 1000 · 300 ppi\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cmp",
+        "check-preview.png",
+        "plates/preview.png"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "cut.py",
+        "check-print.png",
+        "--width",
+        "3600"
+      ],
+      "exit": 0,
+      "stdout": "check-print.png · 3600 × 4500 · 300 ppi\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cmp",
+        "check-print.png",
+        "plates/breakwater.png"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdfinfo",
+        "plates/press-proof.pdf"
+      ],
+      "exit": 0,
+      "stdout": "Title:           Breakwater | A4 actual-size proof\nAuthor:          Facet Sundry\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           1\nEncrypted:       no\nPage size:       595.2 x 841.92 pts (A4)\nPage rot:        0\nFile size:       1279555 bytes\nOptimized:       no\nPDF version:     1.4\n",
+      "stderr": ""
+    }
+  ]
+}

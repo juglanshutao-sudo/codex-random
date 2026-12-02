@@ -1,0 +1,15 @@
+#TYPE=EXTENDED
+#OBSCODE=DEMO
+#SOFTWARE=Phase Watch fixture
+#DELIM=;
+#DATE=HJD
+#OBSTYPE=CCD
+# Synthetic data. Epoch 2450000.0 HJD, period 1 day. No actual star.
+DEMO;2449999.25;11.0;0.01;V;NO;STD;na;na;na;na;na;na;na;na
+DEMO;2450000.40;11.2;0.04;V;NO;STD;na;na;na;na;na;na;na;na
+DEMO;2450001.40;11.3;na;V;NO;STD;na;na;na;na;na;na;na;na
+DEMO;2450001.8;<14.0;na;V;NO;STD;na;na;na;na;na;na;na;limit
+DEMO;2450000;12.0;0.1;B;NO;STD;na;na;na;na;na;na;na;na
+DEMO;2449999;12.0;0.1;B;NO;STD;na;na;na;na;na;na;na;na
+DEMO;2450000.5;<13.0;na;R;NO;STD;na;na;na;na;na;na;na;na
+OTHER;2450000.8;9.1;0.2;V;NO;STD;na;na;na;na;na;na;na;na

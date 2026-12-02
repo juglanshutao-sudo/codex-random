@@ -1,0 +1,41 @@
+{
+  "format": "braid-ferry/practice-1",
+  "spec": {
+    "start": [
+      1,
+      3,
+      -1
+    ],
+    "target": [
+      3
+    ],
+    "budget": 3,
+    "max": 5,
+    "insert": false
+  },
+  "states": [
+    [
+      1,
+      3,
+      -1
+    ],
+    [
+      3,
+      1,
+      -1
+    ],
+    [
+      3
+    ]
+  ],
+  "moves": [
+    {
+      "rule": "commute",
+      "at": 0
+    },
+    {
+      "rule": "cancel",
+      "at": 1
+    }
+  ]
+}

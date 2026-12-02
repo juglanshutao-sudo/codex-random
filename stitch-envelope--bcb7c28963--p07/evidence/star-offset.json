@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "file": "Star.DST",
   "sha256": "2a25d008514fa47b2fe435deacb3c8baee2ea021a3115a112cee6d7ccb912421",
   "header": {
@@ -52,6 +52,57 @@
     2.0
   ],
   "margin_mm": 1.0,
+  "anchor": "origin",
+  "anchor_target_mm": [
+    4.0,
+    2.0
+  ],
+  "design_bounds_center_mm": [
+    0.05,
+    -0.05
+  ],
+  "placement_comparison": {
+    "origin": {
+      "origin_mm": [
+        4.0,
+        2.0
+      ],
+      "placed_box_mm": [
+        -25.5,
+        -29.2,
+        33.6,
+        33.1
+      ],
+      "edge_clearance_mm": {
+        "left": 6.0,
+        "bottom": 2.3,
+        "right": -2.1,
+        "top": -1.6
+      },
+      "min_clearance_mm": -2.1,
+      "geometry_status": "outside"
+    },
+    "bounds-center": {
+      "origin_mm": [
+        3.95,
+        2.05
+      ],
+      "placed_box_mm": [
+        -25.55,
+        -29.15,
+        33.55,
+        33.15
+      ],
+      "edge_clearance_mm": {
+        "left": 5.95,
+        "bottom": 2.35,
+        "right": -2.05,
+        "top": -1.65
+      },
+      "min_clearance_mm": -2.05,
+      "geometry_status": "outside"
+    }
+  },
   "working_box_mm": [
     -31.5,
     -31.5,
@@ -110,6 +161,7 @@
       "first_record": 2010,
       "first_byte": 6539,
       "first_command": "stitch",
+      "first_block": 2,
       "from_mm": [
         3.6,
         31.4
@@ -118,12 +170,25 @@
         4.3,
         31.6
       ],
+      "first_t": "1/2",
+      "first_position_mm": [
+        3.95,
+        31.5
+      ],
+      "first_outside_endpoint_mm": [
+        4.3,
+        31.6
+      ],
       "max_excess_mm": 1.6,
       "sides": [
         "top"
       ],
-      "first_block": 2,
       "last_record": 2026,
+      "last_t": "3/4",
+      "last_position_mm": [
+        4.2,
+        31.5
+      ],
       "peak_record": 2017,
       "peak_position_mm": [
         4.1,
@@ -134,6 +199,7 @@
       "first_record": 2223,
       "first_byte": 7178,
       "first_command": "stitch",
+      "first_block": 2,
       "from_mm": [
         31.4,
         8.2
@@ -142,12 +208,25 @@
         31.6,
         9.2
       ],
+      "first_t": "1/2",
+      "first_position_mm": [
+        31.5,
+        8.7
+      ],
+      "first_outside_endpoint_mm": [
+        31.6,
+        9.2
+      ],
       "max_excess_mm": 2.1,
       "sides": [
         "right"
       ],
-      "first_block": 2,
       "last_record": 2244,
+      "last_t": "3/4",
+      "last_position_mm": [
+        31.5,
+        8.375
+      ],
       "peak_record": 2232,
       "peak_position_mm": [
         33.6,
@@ -158,6 +237,7 @@
       "first_record": 2245,
       "first_byte": 7244,
       "first_command": "stitch",
+      "first_block": 2,
       "from_mm": [
         31.3,
         8.5
@@ -166,12 +246,25 @@
         31.7,
         7.7
       ],
+      "first_t": "1/2",
+      "first_position_mm": [
+        31.5,
+        8.1
+      ],
+      "first_outside_endpoint_mm": [
+        31.7,
+        7.7
+      ],
       "max_excess_mm": 0.2,
       "sides": [
         "right"
       ],
-      "first_block": 2,
       "last_record": 2246,
+      "last_t": "1/4",
+      "last_position_mm": [
+        31.5,
+        7.875
+      ],
       "peak_record": 2245,
       "peak_position_mm": [
         31.7,

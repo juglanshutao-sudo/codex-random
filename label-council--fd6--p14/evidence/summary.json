@@ -1,0 +1,41 @@
+{
+  "classes": [
+    "brief",
+    "letter",
+    "memo"
+  ],
+  "items": 16,
+  "votes": 45,
+  "worker_support": {
+    "grebe": 11,
+    "rail": 14,
+    "snipe": 9,
+    "tern": 11
+  },
+  "anchors": 6,
+  "components": [
+    {
+      "first_item": "A01",
+      "items": 16,
+      "workers": [
+        "grebe",
+        "rail",
+        "snipe",
+        "tern"
+      ],
+      "anchor_counts": {
+        "brief": 2,
+        "memo": 2,
+        "letter": 2
+      }
+    }
+  ],
+  "prevalence": {
+    "brief": 0.3353516407685449,
+    "letter": 0.3819929898916962,
+    "memo": 0.2826553693397588
+  },
+  "iterations": 20,
+  "converged": true,
+  "max_posterior_change": 7.257805167970588e-08
+}

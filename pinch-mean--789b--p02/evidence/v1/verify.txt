@@ -1,0 +1,42 @@
+probe.py: OK
+lmtd.py: OK
+lmtd.py: OK
+probe.py: OK
+exchanger.py: OK
+experiment.py: OK
+verify_results.py: OK
+verify.sh: OK
+examples/zones.csv: OK
+requirements.txt: OK
+{
+  "raw_cases": 352,
+  "grid_target": 128,
+  "max_abs_fv_error_over_Qmax": 5.455490397382943e-06,
+  "max_cell_residual_W": 2.4558133304708463e-10,
+  "max_duty_closure_W": 2.1827872842550278e-11
+}
+test_extremes (__main__.Evidence.test_extremes) ... ok
+test_grid_convergence (__main__.Evidence.test_grid_convergence) ... ok
+test_invalid (__main__.Evidence.test_invalid) ... ok
+test_published_points_and_direction (__main__.Evidence.test_published_points_and_direction) ... ok
+test_raster_exports (__main__.Evidence.test_raster_exports) ... ok
+test_segment_reallocation_and_flat_zone (__main__.Evidence.test_segment_reallocation_and_flat_zone) ... ok
+test_sweep (__main__.Evidence.test_sweep) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.092s
+
+OK
+test_extremes (__main__.Evidence.test_extremes) ... ok
+test_grid_convergence (__main__.Evidence.test_grid_convergence) ... ok
+test_invalid (__main__.Evidence.test_invalid) ... ok
+test_published_points_and_direction (__main__.Evidence.test_published_points_and_direction) ... ok
+test_raster_exports (__main__.Evidence.test_raster_exports) ... ok
+test_segment_reallocation_and_flat_zone (__main__.Evidence.test_segment_reallocation_and_flat_zone) ... ok
+test_sweep (__main__.Evidence.test_sweep) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.075s
+
+OK
+Input/output error: Capacity rates must lie in [0.001, 1e9] W/K.

@@ -29,6 +29,14 @@ with sync_playwright() as api:
                 return sheet.locator('.node[data-name="'+name+'"]')
             node(level['goal']).click()
             assert '先在' in sheet.locator('.message').inner_text()
+            sheet.locator('.coach').click()
+            assert '下一手' in sheet.locator('.message').inner_text()
+            node('A').click()
+            node('A').click()
+            sheet.locator('.coach').click()
+            assert '最快还需' in sheet.locator('.message').inner_text()
+            for _ in range(2):
+                sheet.locator('.undo').click()
             moves=Board(level,level['cap']).solve()
             for i, move in enumerate(moves,1):
                 node(move[1]).click()
@@ -47,6 +55,12 @@ with sync_playwright() as api:
         page.set_viewport_size({'width':390,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.screenshot(path=out/'evidence/mobile.png')
+        sheet.locator('.undo').click()
+        sheet.locator('.coach').click()
+        assert '放上 H' in sheet.locator('.message').inner_text()
+        assert '最快还需 1 手' in sheet.locator('.message').inner_text()
+        node(level['goal']).focus()
+        page.keyboard.press('Enter')
         page.emulate_media(media='print')
         page.pdf(path=out/'campaign.pdf',print_background=True,prefer_css_page_size=True)
         assert not failures, failures

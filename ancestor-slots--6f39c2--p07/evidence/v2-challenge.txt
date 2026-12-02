@@ -1,0 +1,6 @@
+correct sha f4fa39c3c073b89ca3cedafac9ffe67471c0be3362c52baac1554cf5dcfd6f11 rc 0
+ slots 0 links [{'child': '@R@', 'family': '@F@', 'line': 5, 'pedigree': 'UNSPECIFIED', 'status': 'UNSPECIFIED', 'phrase': '', 'adoption_roles': ['WIFE'], 'included_roles': [], 'excluded_reason': '家庭类型或收养事件不在选择范围', 'notes': []}]
+dangling_adoption_family sha 5ed468c7a389ef1e86eefb8982e96038f649898500178fb04dbda134813e8177 rc 2
+  错误 · 行 7 · @R@.ADOP.FAMC 指向不存在的家庭 @FX@
+missing_parent_reciprocal sha 20d3e653d907561737a17a4a8ace4cddb697b7dd8627b741bb120d89e39c86d2 rc 0
+ slots 2 links [{'child': '@R@', 'family': '@F@', 'line': 5, 'pedigree': 'UNSPECIFIED', 'status': 'UNSPECIFIED', 'phrase': '', 'adoption_roles': [], 'included_roles': ['HUSB', 'WIFE'], 'excluded_reason': '', 'notes': ['HUSB L11 → @A@ 缺少 INDI.FAMS @F@ 反向记录']}]

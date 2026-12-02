@@ -1,0 +1,131 @@
+{
+  "format": "trace-breaks/1",
+  "source_sha256": "6da60d7a4532da4b734f1f8ee3e66497dc72ff7aa4bf1939ddbe9a7035dffaca",
+  "policy": {
+    "seconds": 300.0,
+    "meters": 500.0,
+    "comparison": "strictly-greater",
+    "earth_radius_m": 6371008.8
+  },
+  "tracks": [
+    {
+      "name": "Crossing",
+      "segments": [
+        {
+          "points": 6,
+          "retain_segment": false
+        },
+        {
+          "points": 2,
+          "retain_segment": true
+        }
+      ]
+    },
+    {
+      "name": "Next day",
+      "segments": [
+        {
+          "points": 1,
+          "retain_segment": false
+        },
+        {
+          "points": 0,
+          "retain_segment": false
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "point": "T1.S1.P6",
+      "reason": "missing-time"
+    },
+    {
+      "point": "T2.S1.P1",
+      "reason": "missing-time"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "T1.S1.P4",
+      "before": {
+        "lat": "0",
+        "lon": "-179.998",
+        "time": "2025-02-28T23:05:00Z"
+      },
+      "after": {
+        "lat": "0",
+        "lon": "-179.997",
+        "time": "2025-02-28T23:18:00Z"
+      },
+      "distance_m": 111.1950802309035,
+      "elapsed_s": "780",
+      "reasons": [
+        "time-gap"
+      ],
+      "retain_segment": false,
+      "decision": "cut"
+    },
+    {
+      "id": "T1.S1.P5",
+      "before": {
+        "lat": "0",
+        "lon": "-179.997",
+        "time": "2025-02-28T23:18:00Z"
+      },
+      "after": {
+        "lat": "0",
+        "lon": "-179.980",
+        "time": "2025-02-28T23:17:59.500Z"
+      },
+      "distance_m": 1890.3163639727647,
+      "elapsed_s": "-0.500",
+      "reasons": [
+        "clock-reversed",
+        "distance-gap"
+      ],
+      "retain_segment": false,
+      "decision": "keep"
+    },
+    {
+      "id": "T1.S1.P6",
+      "before": {
+        "lat": "0",
+        "lon": "-179.980",
+        "time": "2025-02-28T23:17:59.500Z"
+      },
+      "after": {
+        "lat": "0",
+        "lon": "-179.963",
+        "time": null
+      },
+      "distance_m": 1890.3163639696043,
+      "elapsed_s": null,
+      "reasons": [
+        "distance-gap"
+      ],
+      "retain_segment": false,
+      "decision": "cut"
+    },
+    {
+      "id": "T1.S2.P2",
+      "before": {
+        "lat": "1",
+        "lon": "42",
+        "time": "2025-03-02T07:00:00Z"
+      },
+      "after": {
+        "lat": "1",
+        "lon": "43",
+        "time": "2025-03-02T07:01:00Z"
+      },
+      "distance_m": 111178.14425440771,
+      "elapsed_s": "60",
+      "reasons": [
+        "distance-gap"
+      ],
+      "retain_segment": true,
+      "decision": "keep"
+    }
+  ]
+}

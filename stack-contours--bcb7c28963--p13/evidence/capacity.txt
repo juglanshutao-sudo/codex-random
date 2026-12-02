@@ -1,0 +1,48 @@
+$ python3 contours.py verify examples/locally-expensive.json
+verified  nodes=21  left=4  minimum=4  saved=0
+exit 0
+
+$ python3 contours.py explain examples/locally-expensive.json --node 19
+verified  nodes=21  left=4  minimum=4  saved=0
+plan=optimal  node=19  offset=32  SUB
+children=[15, 18]  child_minima=[1, 2]
+LR=max(1,1+2)=3  RL=max(2,1+1)=2  minimum=2  fixed-left=max(1,1+2)=3
+actual_first=left  pc=15..19  entry_slots=1  local_peak=3
+exit 0
+
+$ python3 contours.py capacity examples/ledger.json --plan optimal --budget 2
+plan=optimal  budget=2  required=2  minimum=2  fits=yes
+exit 0
+
+$ python3 contours.py capacity examples/ledger.json --plan left --budget 2
+plan=left  budget=2  required=4  minimum=2  fits=no
+first excess: pc 2, node 2, height 3
+live values, bottom to top:
+  node 0 at offset 0, pc 0: LOAD total
+  node 1 at offset 9, pc 1: LOAD reserve
+  node 2 at offset 20, pc 2: LOAD rate
+optimal witness fits with 2 slots
+exit 1
+
+$ python3 contours.py capacity examples/ledger.json --plan optimal --budget 1
+plan=optimal  budget=1  required=2  minimum=2  fits=no
+first excess: pc 1, node 3, height 2
+live values, bottom to top:
+  node 2 at offset 20, pc 0: LOAD rate
+  node 3 at offset 28, pc 1: LOAD fee
+every legal schedule exceeds the budget at subtree 5 (ADD at offset 25)
+  children [2, 4] require [1, 1]; left-first=2, right-first=2
+exit 1
+
+$ python3 contours.py capacity examples/ledger.json --budget 0
+plan=optimal  budget=0  required=2  minimum=2  fits=no
+first excess: pc 0, node 2, height 1
+live values, bottom to top:
+  node 2 at offset 20, pc 0: LOAD rate
+every legal schedule exceeds the budget at subtree 0 (LOAD total at offset 0)
+  a leaf needs 1 slot
+exit 1
+
+$ python3 contours.py capacity examples/ledger.json --budget -1
+error: budget must be nonnegative
+exit 2

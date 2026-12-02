@@ -1,0 +1,143 @@
+{
+  "primary": {
+    "bisection": {
+      "n": 27,
+      "median_charged": 30,
+      "max_calls": 37,
+      "status": {
+        "width": 27
+      }
+    },
+    "hybrid": {
+      "n": 27,
+      "median_charged": 22,
+      "max_calls": 40,
+      "status": {
+        "width": 27
+      }
+    },
+    "secant": {
+      "n": 27,
+      "median_charged": 128,
+      "max_calls": 10,
+      "status": {
+        "stalled": 15,
+        "width": 12
+      }
+    }
+  },
+  "affine": {
+    "bisection": {
+      "n": 9,
+      "median_charged": 29,
+      "max_calls": 36,
+      "status": {
+        "width": 9
+      }
+    },
+    "hybrid": {
+      "n": 9,
+      "median_charged": 29,
+      "max_calls": 36,
+      "status": {
+        "width": 9
+      }
+    },
+    "secant": {
+      "n": 9,
+      "median_charged": 128,
+      "max_calls": 3,
+      "status": {
+        "stalled": 9
+      }
+    }
+  },
+  "quadratic": {
+    "bisection": {
+      "n": 9,
+      "median_charged": 30,
+      "max_calls": 37,
+      "status": {
+        "width": 9
+      }
+    },
+    "hybrid": {
+      "n": 9,
+      "median_charged": 21,
+      "max_calls": 21,
+      "status": {
+        "width": 9
+      }
+    },
+    "secant": {
+      "n": 9,
+      "median_charged": 10,
+      "max_calls": 10,
+      "status": {
+        "stalled": 4,
+        "width": 5
+      }
+    }
+  },
+  "exp": {
+    "bisection": {
+      "n": 9,
+      "median_charged": 30,
+      "max_calls": 37,
+      "status": {
+        "width": 9
+      }
+    },
+    "hybrid": {
+      "n": 9,
+      "median_charged": 22,
+      "max_calls": 40,
+      "status": {
+        "width": 9
+      }
+    },
+    "secant": {
+      "n": 9,
+      "median_charged": 10,
+      "max_calls": 10,
+      "status": {
+        "stalled": 2,
+        "width": 7
+      }
+    }
+  },
+  "challenge": {
+    "bisection": {
+      "n": 4,
+      "median_charged": 2.5,
+      "max_calls": 30,
+      "status": {
+        "exact": 3,
+        "width": 1
+      }
+    },
+    "hybrid": {
+      "n": 4,
+      "median_charged": 2.5,
+      "max_calls": 54,
+      "status": {
+        "exact": 3,
+        "width": 1
+      }
+    },
+    "secant": {
+      "n": 4,
+      "median_charged": 2.5,
+      "max_calls": 128,
+      "status": {
+        "budget": 1,
+        "exact": 3
+      }
+    }
+  },
+  "primary_saving": 0.2666666666666667,
+  "registered_pass": true,
+  "audited_runs": 93,
+  "evaluated_samples": 1920,
+  "invalid_enclosures": 0
+}

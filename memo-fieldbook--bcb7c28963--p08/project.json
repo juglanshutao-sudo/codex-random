@@ -10,12 +10,44 @@
   "main_user_action": "把旧式表格的逻辑行与外置备忘录块对应并导出保存副本",
   "claim_event_id": "f8026a8606474c83802e0811a9b9089c",
   "title": "Memo Fieldbook · 旧调查表的备注交接簿",
-  "run": "python3 fieldbook.py --help",
+  "run": "python3 -B fieldbook.py --help（示例数据生成及导出见 README）",
   "demo": "evidence/survey-export/manifest.json",
-  "status": "审查中",
-  "version": "V1",
-  "code_revision": "eb25479d35eeccd1f919598d2a1ac2f9861e9c76",
+  "status": "已完成",
+  "version": "V3",
+  "code_revision": "2d953a689a149d058152fb2ddd288c4ea0fe896d",
   "exploratory": false,
-  "demand_evidence": "https://dbfread.readthedocs.io/en/latest/introduction.html",
-  "reviewers": []
+  "demand_evidence": "https://files.isric.org/public/documents/ISRIC_TechPap15.pdf#page=48",
+  "reviewers": [
+    {
+      "agent": "/root/tools_review",
+      "role": "档案、生产与设计工具实操",
+      "report": "docs/reviews/tools.md",
+      "version": "e513a1e8d8a507ae34851c56ec87d88fa1414c16"
+    }
+  ],
+  "verified_source_commit": "6fb15820e52d5c214f94ed8092e087166d663b44",
+  "verified_project_tree": "0f6f3c7ecb85dbf32256794fcdc6e4fc692cadb8",
+  "review": "docs/reviews/README.md",
+  "evidence": [
+    {
+      "path": "evidence/survey-export/manifest.json",
+      "sha256": "64bdebff37e45b053d41b68f0a46234f492c7dddb82de74b2161ee4a02dc67b8"
+    },
+    {
+      "path": "evidence/v2-gdal-dates.json",
+      "sha256": "f84c37971dd787aaab095c0c35b9aa0196cc5c6ff5d4dc40050333220cffb7dc"
+    },
+    {
+      "path": "evidence/v3-db3-writer.json",
+      "sha256": "aa35ddb1b647f13a24eed185fd59acd33a5bd10915df792dcb5d57f319bc51b6"
+    },
+    {
+      "path": "evidence/v3-qgis.json",
+      "sha256": "227ede6cda92894228958b04e6fbf85c125e53f0220dca39d6926d9a2152d17a"
+    },
+    {
+      "path": "docs/reviews/tools.md",
+      "sha256": "5c1e37dcc9e05828006095ac29b1ec02e87d031da0ec936b2ed3c6dc396f0ad9"
+    }
+  ]
 }

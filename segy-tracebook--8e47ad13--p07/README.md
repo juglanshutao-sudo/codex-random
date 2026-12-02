@@ -49,7 +49,7 @@ python3 tracebook.py list variable.sqlite
 
 `examples/sos4-prefix.sgy` 原样节录自然资源部 SOS4 偏移剖面 `sos4_mig.sgy` 字节 0–58331，未改写卷头。原件 95,693,380 字节，节录 58,332 字节，节录 SHA-256 为 `0d1769223fed5807cd29f027e9f35e1feabb726085959558c0b448b8af3819d7`。Contains information licensed under the Open Government Licence – Canada. 来源为 Natural Resources Canada, Abitibi Grenville SOS Seismic Reflection Line 4。[数据目录](https://open.canada.ca/data/en/dataset/ae04dfab-0a6f-5082-9ac4-4db0dbfe04d2) · [原始 SEG-Y](https://ftp.geogratis.gc.ca/pub/nrcan_rncan/vector/lithoprobe/segy/ag/sos4_mig.sgy) · [许可](https://open.canada.ca/en/open-government-licence-canada)
 
-另一个 rev1 数据集由项目自己的 Python 脚本生成，用于刻意覆盖变长、正负坐标倍率与扩展头，数据不代表野外观测。程序、夹具脚本和测试均为本项目原创，没有复用参照工具代码。所用工具为 Python、SQLite、命令行 HTTP 客户端、pdftotext 与标准库 unittest。作者为本批次 P07 负责人。
+另一个 rev1 数据集由项目自己的 Python 脚本生成，用于刻意覆盖变长、正负坐标倍率与扩展头，数据不代表野外观测。程序、夹具脚本和测试均为本项目原创，没有复用参照工具代码。所用工具为 Python、SQLite、命令行 HTTP 客户端、pdftotext 与标准库 unittest。P07 负责人（`/root/p07`）完成 V0 探查、真实样本取证与 V1 实现。批次主智能体（`/root`）接续实现 V2 的 EndText 修复与 V3 的目录审计。`/root/p09` 独立审查 V1，随后复验修复和新增功能。[独立评审记录](reviews/p09.md)
 
 [阶段、实测结果与审查状态](STAGES.md)。验收覆盖真实片段建库、独立进程重开、几何导出、跨道拒绝、截断定位、未知扩展头数和既有目标文件保护。
 

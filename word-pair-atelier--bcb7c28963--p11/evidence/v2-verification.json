@@ -1,0 +1,33 @@
+[
+  {
+    "case": "original/overlap",
+    "exit": 1,
+    "stderr": "错误：留出集第 1 行和训练句对重合"
+  },
+  {
+    "case": "invalid-hex/overlap",
+    "exit": 1,
+    "stderr": "错误：训练句对指纹必须是 64 位小写十六进制 SHA-256"
+  },
+  {
+    "case": "invalid-count",
+    "exit": 1,
+    "stderr": "错误：训练句数与去重指纹清单不一致"
+  },
+  {
+    "case": "truncated-curve",
+    "exit": 1,
+    "stderr": "错误：forward 对数似然轨迹须含初值和每一轮的有限数值"
+  },
+  {
+    "case": "plausible-wrong-hash",
+    "exit": 1,
+    "stderr": "错误：给定训练语料与模型记载的句数或指纹集合不符"
+  },
+  {
+    "case": "original/heldout",
+    "exit": 0,
+    "stderr": "",
+    "matches_v1": true
+  }
+]

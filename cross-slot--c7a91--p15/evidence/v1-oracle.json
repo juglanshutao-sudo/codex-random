@@ -1,0 +1,43 @@
+{
+  "binary_boards": 512,
+  "lexicon_subsets": 256,
+  "distinct_valid_boards": 24,
+  "outcomes": {
+    "inconsistent/inconsistent": 219,
+    "checks-pass/inconsistent": 22,
+    "checks-pass/completed": 15
+  },
+  "first_passing_but_inconsistent": {
+    "grid": [
+      "...",
+      "...",
+      "..."
+    ],
+    "words": [
+      "AAA",
+      "AAB",
+      "ABA",
+      "ABB",
+      "BAA",
+      "BAB"
+    ],
+    "exact": {
+      "status": "inconsistent",
+      "nodes": 38,
+      "budget": 1000,
+      "solution": null
+    },
+    "matching": {
+      "size": 6,
+      "assignment": {
+        "1A": "AAA",
+        "1D": "AAB",
+        "2D": "ABA",
+        "3D": "ABB",
+        "4A": "BAA",
+        "5A": "BAB"
+      },
+      "hall": null
+    }
+  }
+}

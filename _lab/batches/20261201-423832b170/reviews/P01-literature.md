@@ -1,0 +1,9 @@
+# P01 independent literature and scope review
+
+Reviewer `/root/p04`. Frozen Git tree `346ca54ba353a502aff794b07a98b7b34947b911`. Read protocol, README, replicate description and exact witness from the V1 snapshot. The author and reviewer worked on separate projects.
+
+The finite observation window in Kivelä and Porter is a suitable predecessor. In discrete time, a gap d can start at W−d+1 sites for a complete appearance in [0,W]. Weighting by reciprocal placement probability therefore targets the observable part of the event-time gap law. The project correctly separates this truncation from length-biased inspection at a random time. It does not attribute its iid simulation to Gill and Keiding's product-limit estimator or apply renewal independence to the persistent-gap scenario. The comparison baseline using sample clocks requires unavailable information and is identified as an oracle. [Kivelä and Porter](https://arxiv.org/abs/1412.8388) · [Gill and Keiding](https://pubmed.ncbi.nlm.nih.gov/20309631/) · [Sigman](https://www.columbia.edu/~ks20/4106-18-Fall/Notes-Renewal-Theory.pdf)
+
+Independent falsification attempt considered the first window able to distinguish the two proposed equal-mean tail laws. Below width 20 their probabilities of each visible complete gap and their forward occupancy tails agree. At width 20, the specific two-event sequence (0,20) has probability zero under A and (1/7)(1/10)=1/70 under B. On the snapshot, `python -B renewal.py witness --width 19` returned 482 signatures, total variation 0 and masses both 1. At width 20 it returned 602 signatures, total variation 1/35 and both masses 1. `python -B -m unittest -q` passed five tests.
+
+**Disposition.** The finite-design comparisons, referenced theory and identifiability claims are supported within the stated assumptions. No blocking literature or scope finding for this revision.

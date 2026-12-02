@@ -1,0 +1,21 @@
+output-version: 1.2
+native-architecture: amd64
+report:
+ -
+  package: liblzma-dev
+  version: 5.4.1-1+deb12u1
+  architecture: amd64
+  status: broken
+  reasons:
+   -
+    missing:
+     pkg:
+      package: liblzma-dev
+      version: 5.4.1-1+deb12u1
+      architecture: amd64
+      unsat-dependency: liblzma5:amd64 (= 5.4.1-1+deb12u1)
+ 
+background-packages: 7
+foreground-packages: 1
+total-packages: 8
+broken-packages: 1

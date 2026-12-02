@@ -1,0 +1,41 @@
+{
+  "source": "https://aa.usno.navy.mil/faq/GAST",
+  "assumption": "TT = UT1 = input UTC for this comparison",
+  "fixtures": [
+    {
+      "date": "1900-01-01T00:00:00Z",
+      "lon": -180,
+      "usnoHours": 18.678925543711557,
+      "implementedHours": 18.678918417310342,
+      "differenceSeconds": -0.025655044373706914
+    },
+    {
+      "date": "2000-01-01T12:00:00Z",
+      "lon": 0,
+      "usnoHours": 18.697376057086004,
+      "implementedHours": 18.697374558,
+      "differenceSeconds": -0.005396709613592066
+    },
+    {
+      "date": "2026-01-15T12:00:00Z",
+      "lon": 139.69,
+      "usnoHours": 4.976182768166041,
+      "implementedHours": 4.976183030550601,
+      "differenceSeconds": 0.0009445844170841156
+    },
+    {
+      "date": "2026-04-15T22:00:00Z",
+      "lon": 18.42,
+      "usnoHours": 12.832780290366486,
+      "implementedHours": 12.832779688644223,
+      "differenceSeconds": -0.0021662001472577685
+    },
+    {
+      "date": "2099-12-31T23:59:59Z",
+      "lon": 180,
+      "usnoHours": 18.715599630716042,
+      "implementedHours": 18.715603883145377,
+      "differenceSeconds": 0.015308745605580043
+    }
+  ]
+}

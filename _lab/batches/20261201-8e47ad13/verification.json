@@ -1,0 +1,114 @@
+[
+  {
+    "project": "lead-tail--8e47ad13--p01",
+    "snapshot_sha256": "47bc5f72934ef945597c3cf66cfd66ebe4e4336b4d1fce156e3b3752b78dc360",
+    "returncode": 0,
+    "output": "law  target  normal_r  exact_service  simulated  exact_r\nA     50.00%       10      50.0000%  49.9405%        6\nB     50.00%       10      80.0000%  79.7501%        8\nA     75.00%       14      67.1875%  67.1585%       15\nB     75.00%       14      80.0000%  79.7501%        9\nA     90.00%       17      99.2188%  99.2569%       16\nB     90.00%       17      80.7031%  80.4962%       20\nA     95.00%       19     100.0000% 100.0000%       17\nB     95.00%       19      87.2656%  87.2177%       21\nA     99.00%       22     100.0000% 100.0000%       17\nB     99.00%       22      99.2969%  99.3301%       22\n25 stock levels, each with two attaining distributions and two polynomial certificates.\n37 stock levels, each with two attaining distributions and two polynomial certificates.\ntest_all_moments_and_primary_effect (test_leadtail.ExperimentTests.test_all_moments_and_primary_effect) ... ok\ntest_degenerate_moment_supports (test_leadtail.ExperimentTests.test_degenerate_moment_supports) ... ok\ntest_exact_against_closed_form_at_all_stocks (test_leadtail.ExperimentTests.test_exact_against_closed_form_at_all_stocks) ... ok\ntest_invalid_input (test_leadtail.ExperimentTests.test_invalid_input) ... ok\ntest_median_and_extreme_gaussian_ceiling (test_leadtail.ExperimentTests.test_median_and_extreme_gaussian_ceiling) ... ok\ntest_paired_streams_and_replay (test_leadtail.ExperimentTests.test_paired_streams_and_replay) ... ok\ntest_repeat_run_preserves_output (test_leadtail.ExperimentTests.test_repeat_run_preserves_output) ... ok\ntest_sharp_bounds_have_independent_primal_dual_certificates (test_leadtail.ExperimentTests.test_sharp_bounds_have_independent_primal_dual_certificates) ... ok\ntest_sparse_zero_and_boundary_quantile (test_leadtail.ExperimentTests.test_sparse_zero_and_boundary_quantile) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.377s\n\nOK\n",
+    "verified_commit": "c8f5874bf3e9a3806f45cfa6985bc3ae45c50e39"
+  },
+  {
+    "project": "wal-readmark--8e47ad13--p02",
+    "snapshot_sha256": "cdb644d2157983a29c30a0186c3537721ca19eebb8c859dc22df67be1c64f950",
+    "returncode": 0,
+    "output": "test_cli_smallest_and_report (test_readmark.ReadMarkTests.test_cli_smallest_and_report) ... ok\ntest_deferred_begin_without_select (test_readmark.ReadMarkTests.test_deferred_begin_without_select) ... ok\ntest_invalid_checkpoint_cannot_support_prediction (test_readmark.ReadMarkTests.test_invalid_checkpoint_cannot_support_prediction) ... ok\ntest_invalid_spacing (test_readmark.ReadMarkTests.test_invalid_spacing) ... ok\ntest_nearest_rank (test_readmark.ReadMarkTests.test_nearest_rank) ... ok\ntest_recorded_default (test_readmark.ReadMarkTests.test_recorded_default) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.212s\n\nOK\n",
+    "verified_commit": "c8f5874bf3e9a3806f45cfa6985bc3ae45c50e39"
+  },
+  {
+    "project": "mass-ruler--8e47ad13--p03",
+    "snapshot_sha256": "4eb706ba526410588fc726eec74a0a83fe996820f246d8b283c8591e8523feb8",
+    "returncode": 0,
+    "output": "72 population comparisons; 43008 paired trials; 84 summaries\ntest_aggregate_raw_trials (test_experiment.DistanceTests.test_aggregate_raw_trials) ... ok\ntest_boundaries_and_endpoints (test_experiment.DistanceTests.test_boundaries_and_endpoints) ... ok\ntest_irregular_grid_external_check (test_experiment.DistanceTests.test_irregular_grid_external_check) ... ok\ntest_paired_monte_carlo (test_experiment.DistanceTests.test_paired_monte_carlo) ... ok\ntest_permutation_and_rescaling (test_experiment.DistanceTests.test_permutation_and_rescaling) ... ok\ntest_scipy_oracle_including_duplicate_values_and_empty_bins (test_experiment.DistanceTests.test_scipy_oracle_including_duplicate_values_and_empty_bins) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.101s\n\nOK\n",
+    "verified_commit": "c8f5874bf3e9a3806f45cfa6985bc3ae45c50e39"
+  },
+  {
+    "project": "token-seam--8e47ad13--p04",
+    "snapshot_sha256": "dba197e5be21218255f3d4823f322d716b8633c548252aa694a682d23240fc32",
+    "returncode": 0,
+    "output": "evidence/raw.csv: 432 observations, 36 input pairs verified\nevidence/confirmation.csv: 64 observations, 8 input pairs verified\ndemonstration replay verified\n----------------------------------------------------------------------\nRan 5 tests in 0.050s\n\nOK\n",
+    "verified_commit": "c8f5874bf3e9a3806f45cfa6985bc3ae45c50e39"
+  },
+  {
+    "project": "bdf-kerntable--8e47ad13--p05",
+    "snapshot_sha256": "8d39470a9de142819c2177ac033a8a6e9044e63171c098f6b194f042673672b7",
+    "returncode": 0,
+    "output": "TeX 16 pt box-width oracle: AV and ka agree.\ntest_csv_is_effective_inventory (test_audit.Audit.test_csv_is_effective_inventory) ... ok\ntest_error_offset (test_audit.Audit.test_error_offset) ... ok\ntest_first_match_and_exact_widths (test_audit.Audit.test_first_match_and_exact_widths) ... ok\ntest_ligature_byte_slot_and_no_rule (test_audit.Audit.test_ligature_byte_slot_and_no_rule) ... ok\ntest_relocated_instruction_does_not_change_rule (test_compare.Changes.test_relocated_instruction_does_not_change_rule) ... ok\ntest_replacement_and_missing_rule (test_compare.Changes.test_replacement_and_missing_rule) ... ok\ntest_all_ligature_operations (test_program.Program.test_all_ligature_operations) ... ok\ntest_bad_metric_values (test_program.Program.test_bad_metric_values) ... ok\ntest_broken_programs_are_localized (test_program.Program.test_broken_programs_are_localized) ... ok\ntest_halt_after_restart_does_not_restart_again (test_program.Program.test_halt_after_restart_does_not_restart_again) ... ok\ntest_kern_index_uses_high_byte (test_program.Program.test_kern_index_uses_high_byte) ... ok\ntest_restart_skip_stop_and_both_boundaries (test_program.Program.test_restart_skip_stop_and_both_boundaries) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.249s\n\nOK\n",
+    "verified_commit": "c8f5874bf3e9a3806f45cfa6985bc3ae45c50e39"
+  },
+  {
+    "project": "bottle-flags--8e47ad13--p06",
+    "snapshot_sha256": "a99a3036f8a5377f6a602fbdce4d87bd34c4f862b8bf4255d1f1192834453d77",
+    "returncode": 0,
+    "output": "test_flag_and_fill_are_independent (test_bottle_flags.LedgerTests.test_flag_and_fill_are_independent) ... ok\ntest_integer_cast_and_character_identifiers (test_bottle_flags.LedgerTests.test_integer_cast_and_character_identifiers) ... ok\ntest_joint_flag_and_missing_states (test_bottle_flags.LedgerTests.test_joint_flag_and_missing_states) ... ok\ntest_no_selection (test_bottle_flags.LedgerTests.test_no_selection) ... ok\ntest_real_summary_and_filter (test_bottle_flags.LedgerTests.test_real_summary_and_filter) ... ok\ntest_roles_and_source_columns (test_bottle_flags.LedgerTests.test_roles_and_source_columns) ... ok\ntest_structure_errors_do_not_emit_partial_data (test_bottle_flags.LedgerTests.test_structure_errors_do_not_emit_partial_data) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.488s\n\nOK\n",
+    "verified_commit": "c8f5874bf3e9a3806f45cfa6985bc3ae45c50e39"
+  },
+  {
+    "project": "segy-tracebook--8e47ad13--p07",
+    "snapshot_sha256": "dedc071f2935646a338d7acfcf0a096d526e92f49f1bfe17b17d9f50d7759184",
+    "returncode": 0,
+    "output": "{\"revision\": \"1.0\", \"format\": 3, \"width\": 2, \"fixed\": 0, \"nominal_ns\": 3, \"nominal_interval_us\": 1000, \"measurement_system\": 1, \"ext_headers\": 1, \"first_trace\": 6800, \"schema\": \"segy-tracebook/1\", \"source\": \"variable.sgy\", \"file_bytes\": 7536, \"trace_count\": 3}\n{\"revision\": \"0\", \"format\": 1, \"width\": 4, \"fixed\": 0, \"nominal_ns\": 4501, \"nominal_interval_us\": 4000, \"measurement_system\": 0, \"ext_headers\": 0, \"first_trace\": 3600, \"schema\": \"segy-tracebook/1\", \"source\": \"sos4-prefix.sgy\", \"file_bytes\": 58332, \"trace_count\": 3}\n{\"source\": \"sos4-prefix.sgy\", \"trace\": 2, \"first_sample\": 100, \"count\": 1, \"start_byte\": 22480, \"end_byte\": 22484, \"format\": 1}\n{\"checked_traces\": 3, \"file_bytes\": 58332, \"scope\": \"indexed fields and windows\"}\ntest_audit_detects_same_length_geometry_change (test_cli.Workflow.test_audit_detects_same_length_geometry_change) ... ok\ntest_failed_build_leaves_no_partial_catalog (test_cli.Workflow.test_failed_build_leaves_no_partial_catalog) ... ok\ntest_formats_and_valid_fixed_length (test_cli.Workflow.test_formats_and_valid_fixed_length) ... ok\ntest_indeterminate_endtext_in_both_encodings (test_cli.Workflow.test_indeterminate_endtext_in_both_encodings) ... ok\ntest_preserve_existing_files_and_missing_books (test_cli.Workflow.test_preserve_existing_files_and_missing_books) ... ok\ntest_real_source_and_window (test_cli.Workflow.test_real_source_and_window) ... ok\ntest_signed_coordinates_and_units (test_cli.Workflow.test_signed_coordinates_and_units) ... ok\ntest_spaced_endtext_and_column_one (test_cli.Workflow.test_spaced_endtext_and_column_one) ... ok\ntest_variable_windows_and_coordinates (test_cli.Workflow.test_variable_windows_and_coordinates) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 1.678s\n\nOK\n",
+    "verified_commit": "c8f5874bf3e9a3806f45cfa6985bc3ae45c50e39"
+  },
+  {
+    "project": "paula-map--8e47ad13--p08",
+    "snapshot_sha256": "ef2425abcb12cae0938832e1631f981aa6dd4cd1c46d2fbd1cd7e6c91b2939a4",
+    "returncode": 0,
+    "output": "CLI report, reopened JSON and malformed-file status verified.\ntest_inactive_order_tail_and_unsequenced_high_slot (test_paula_map.CatalogTests.test_inactive_order_tail_and_unsequenced_high_slot) ... ok\ntest_invalid_loop_is_reported_without_inventing_a_range (test_paula_map.CatalogTests.test_invalid_loop_is_reported_without_inventing_a_range) ... ok\ntest_invalid_order_signature_and_slot (test_paula_map.CatalogTests.test_invalid_order_signature_and_slot) ... ok\ntest_magic_cannot_span_two_distinct_samples (test_paula_map.CatalogTests.test_magic_cannot_span_two_distinct_samples) ... ok\ntest_no_loop_sentinel (test_paula_map.CatalogTests.test_no_loop_sentinel) ... ok\ntest_reject_unverifiable_layout (test_paula_map.CatalogTests.test_reject_unverifiable_layout) ... ok\ntest_tail_garbage_is_not_a_stored_pattern (test_paula_map.CatalogTests.test_tail_garbage_is_not_a_stored_pattern) ... ok\ntest_upstream_fixture (test_paula_map.CatalogTests.test_upstream_fixture) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.002s\n\nOK\n",
+    "verified_commit": "c8f5874bf3e9a3806f45cfa6985bc3ae45c50e39"
+  },
+  {
+    "project": "pebble-vault--8e47ad13--p09",
+    "snapshot_sha256": "a437ade753631ed01cb1260f6d40768e8c9b63480657c39b6c2da283da31b8d8",
+    "returncode": 0,
+    "output": "WIN  5 moves\nWIN  9 moves\nWIN  9 moves\nWIN  17 moves\nFour PDF pages. HTML and four proofs rebuild identically.\ntest_advice_all_reachable (test_vault.VaultTests.test_advice_all_reachable) ... ok\ntest_bundled (test_vault.VaultTests.test_bundled) ... ok\ntest_capacity (test_vault.VaultTests.test_capacity) ... ok\ntest_finished_only (test_vault.VaultTests.test_finished_only) ... ok\ntest_forgery (test_vault.VaultTests.test_forgery) ... ok\ntest_illegal_moves (test_vault.VaultTests.test_illegal_moves) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nOK\n",
+    "verified_commit": "c8f5874bf3e9a3806f45cfa6985bc3ae45c50e39"
+  },
+  {
+    "project": "comb-score--8e47ad13--p10",
+    "snapshot_sha256": "c9911e90913576b70dfb3a688f7ef35ebfaee79d268c2498b53d1e04122589b4",
+    "returncode": 0,
+    "output": "/tmp/tmp.mnoC39ZDK1/high/master.wav  2.000s  peak 30146\n上水 · Upstream | 8 bars | 65 notes | 3 chapters\n/tmp/tmp.mnoC39ZDK1/take/master.wav  18.257s  peak 18332\nReopened PCM, source reproduction, chapter continuity and per-channel RMS verified.\ntest_boundaries (test_score.Studio.test_boundaries) ... ok\ntest_roundtrip (test_score.Studio.test_roundtrip) ... ok\ntest_timbre_and_tuning (test_score.Studio.test_timbre_and_tuning) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.104s\n\nOK\n",
+    "verified_commit": "c8f5874bf3e9a3806f45cfa6985bc3ae45c50e39"
+  },
+  {
+    "project": "scribe-split--8e47ad13--p11",
+    "snapshot_sha256": "d24fa0da31f55de3d1e940894b6ef27660d780b7c8dc85dbf46b5e356ad42981",
+    "returncode": 0,
+    "output": "Verified training, inference, correction, export and held-out evaluation.\n.....\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK\nscribe: paragraph outside case\nscribe: model contains reserved author '?'; rename that author and retrain\n",
+    "verified_commit": "c8f5874bf3e9a3806f45cfa6985bc3ae45c50e39"
+  },
+  {
+    "project": "ideal-witness--8e47ad13--p12",
+    "snapshot_sha256": "620f1817ebb8c18ab8c3809ff5d8f283eabd253a21817efff475869e67d66fbb",
+    "returncode": 0,
+    "output": "verified member; remainder = 0\nverified nonmember; remainder = 2\nverified member; remainder = 0\ntest_arbitrary_claim (test_witness.WitnessTests.test_arbitrary_claim) ... ok\ntest_duplicate_fields_fail_at_any_level (test_witness.WitnessTests.test_duplicate_fields_fail_at_any_level) ... ok\ntest_hidden_member (test_witness.WitnessTests.test_hidden_member) ... ok\ntest_incomplete_basis (test_witness.WitnessTests.test_incomplete_basis) ... ok\ntest_nonmember (test_witness.WitnessTests.test_nonmember) ... ok\ntest_operand_errors (test_witness.WitnessTests.test_operand_errors) ... ok\ntest_reduced_basis_independent_reference (test_witness.WitnessTests.test_reduced_basis_independent_reference) ... ok\ntest_wrong_query_and_forged_basis_rows (test_witness.WitnessTests.test_wrong_query_and_forged_basis_rows) ... ok\ntest_zero_and_unit_ideals (test_witness.WitnessTests.test_zero_and_unit_ideals) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.174s\n\nOK\n",
+    "verified_commit": "c8f5874bf3e9a3806f45cfa6985bc3ae45c50e39"
+  },
+  {
+    "project": "necklace-rank--8e47ad13--p13",
+    "snapshot_sha256": "f4348ccd0d72643fae467b6b30de2098870cbff1a4d02fa44a48b39600d3f1ef",
+    "returncode": 0,
+    "output": "CLI demo matches evidence/demo.json\ntest_big_exact_endpoints (test_necklace.IndexTests.test_big_exact_endpoints) ... ok\ntest_cli (test_necklace.IndexTests.test_cli) ... ok\ntest_codewars_and_euler (test_necklace.IndexTests.test_codewars_and_euler) ... ok\ntest_reference_enumeration_and_all_prefixes (test_necklace.IndexTests.test_reference_enumeration_and_all_prefixes) ... ok\ntest_tokens_and_errors (test_necklace.IndexTests.test_tokens_and_errors) ... ok\ntest_all_intervals_against_enumeration (test_window.Streaming.test_all_intervals_against_enumeration) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.232s\n\nOK\n",
+    "verified_commit": "c8f5874bf3e9a3806f45cfa6985bc3ae45c50e39"
+  },
+  {
+    "project": "newton-portraits--8e47ad13--p14",
+    "snapshot_sha256": "9467932f2f37a72e5d0593d3e74e00e6642bb48ca8f0d87cdb5ce6b9e31329df",
+    "returncode": 0,
+    "output": "/tmp/tmp.dQ8F1WcyJu/run/index.html\nVerified three plates, masks, print sheet, counts, and reading room.\ntest_conjugating_orbit_reverses_turn (test_field.FieldTests.test_conjugating_orbit_reverses_turn) ... ok\ntest_end_positions_and_classification (test_field.FieldTests.test_end_positions_and_classification) ... ok\ntest_grid_orientation (test_field.FieldTests.test_grid_orientation) ... ok\ntest_initial_roots_and_last_step (test_field.FieldTests.test_initial_roots_and_last_step) ... ok\ntest_input_and_output (test_field.FieldTests.test_input_and_output) ... ok\ntest_pole_does_not_acquire_color (test_field.FieldTests.test_pole_does_not_acquire_color) ... ok\ntest_printed_orbit_against_expanded_polynomial (test_field.FieldTests.test_printed_orbit_against_expanded_polynomial) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 1.082s\n\nOK\n",
+    "verified_commit": "c8f5874bf3e9a3806f45cfa6985bc3ae45c50e39"
+  },
+  {
+    "project": "lattice-passport--8e47ad13--p15",
+    "snapshot_sha256": "c9ef7840a74b1381af5d08cfc3cbd6b33e4bf059e1aa20f6bdcd1cf02db1502a",
+    "returncode": 0,
+    "output": "{\"verified\": true, \"rank\": 2, \"targets\": 3}\n{\"verified\": true, \"rank\": 1, \"targets\": 3}\nSigned elimination probe and both saved passports reproduced and checked.\ntest_cli (test_check.Verification.test_cli) ... ok\ntest_equality_and_modular_obstructions (test_check.Verification.test_equality_and_modular_obstructions) ... ok\ntest_false_sublattice (test_check.Verification.test_false_sublattice) ... ok\ntest_obstruction_tampering_and_older_format (test_check.Verification.test_obstruction_tampering_and_older_format) ... ok\ntest_schema_and_tampering (test_check.Verification.test_schema_and_tampering) ... ok\ntest_cli (test_passport.PassportTests.test_cli) ... ok\ntest_degenerate_and_redundant (test_passport.PassportTests.test_degenerate_and_redundant) ... ok\ntest_large_signed_coefficients (test_passport.PassportTests.test_large_signed_coefficients) ... ok\ntest_small_exhaustive_pairs (test_passport.PassportTests.test_small_exhaustive_pairs) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.393s\n\nOK\n",
+    "verified_commit": "c8f5874bf3e9a3806f45cfa6985bc3ae45c50e39"
+  },
+  {
+    "project": "blazon-block--8e47ad13--p16",
+    "snapshot_sha256": "8dfcce7b8452e28cf5f49778d3fff9f2e2b601f51ca02fd3335dd0610a3cd5b7",
+    "returncode": 0,
+    "output": "✔ nested parts can be named out of order; offsets identify exact source (1.895366ms)\n✔ every grammar error points to its token or owning block (1.997266ms)\n✔ SVGs independent, deterministic and escapable; editor and print example agree (11.428872ms)\n✔ counterchange maps exactly the local pair, keeps one source anchor, and rejects ambiguous fields (1.197821ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 26.156704\nInterior stencil samples by quarter (TL, TR, BL, BR): 898 1145 578 1077\nVisibly changed samples, fixed ink: 1723 counterchanged: 3698\ndesktop proof click, locate, diagnose, reload, source and atlas export/reopen passed\ndesktop wide caption bounds in 232-unit cells 24 208\ndesktop single-plate header line separation 2\nnarrow proof click, locate, diagnose, reload, source and atlas export/reopen passed\nnarrow wide caption bounds in 232-unit cells 24 208\nnarrow single-plate header line separation 2\n\n** (inkscape:17946): WARNING **: 02:46:52.975: Failed to wrap object of type 'PangoFT2FontMap'. Hint: this error is commonly caused by failing to call a library init() function.\n",
+    "verified_commit": "c8f5874bf3e9a3806f45cfa6985bc3ae45c50e39"
+  }
+]

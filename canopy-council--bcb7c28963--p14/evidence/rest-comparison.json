@@ -1,0 +1,84 @@
+{
+  "firstMove": {
+    "kind": "compared",
+    "season": 1,
+    "actual": [
+      4,
+      4
+    ],
+    "alternative": [
+      2,
+      4
+    ],
+    "land": [
+      {
+        "i": 1,
+        "actual": {
+          "player": 0,
+          "age": 3
+        },
+        "alternative": {
+          "player": 0,
+          "age": 2
+        }
+      }
+    ],
+    "seeds": [
+      {
+        "originalOnly": [
+          0,
+          2,
+          3,
+          11
+        ],
+        "alternativeOnly": []
+      },
+      {
+        "originalOnly": [],
+        "alternativeOnly": []
+      }
+    ]
+  },
+  "lastMove": {
+    "kind": "compared",
+    "season": 1,
+    "actual": [
+      4,
+      4
+    ],
+    "alternative": [
+      4,
+      4
+    ],
+    "land": [
+      {
+        "i": 14,
+        "actual": {
+          "player": 1,
+          "age": 1
+        },
+        "alternative": null
+      }
+    ],
+    "seeds": [
+      {
+        "originalOnly": [],
+        "alternativeOnly": []
+      },
+      {
+        "originalOnly": [],
+        "alternativeOnly": []
+      }
+    ]
+  },
+  "blocked": {
+    "kind": "blocked",
+    "season": 1,
+    "ply": 2,
+    "move": {
+      "type": "sow",
+      "i": 12
+    }
+  },
+  "unmodified": true
+}

@@ -31,3 +31,19 @@ sha256sum evidence/print/standard*.png /tmp/review-60-visual-P11/renders/standar
 ```
 
 **Disposition** — accepted for the two printed roles, the full score and the alternate entrances. This was an independent single-reviewer reading plus a machine rehearsal from the released role PDFs. Human duet pacing, recovery after a real missed cue, and physical printing remain untested.
+
+## Final V3 retest
+
+**Accepted at `d5714aa1df0648c7c677f69a36159dc9a1e8b671`.** I opened both new partner-practice sheets. Their six cells give each player’s role and scene, a large spoken cue, the answer number, the breath and common line, then the listening role’s first action after the join. The lower-right cell illustrates the variant with an audible consequence. After 摁住。 and 别让纸滑。, the standard guest part rests for five beats at 060, while the variation begins 我头顶那根线， on the same beat. The final 量量。 cell closes the performance. The two sheets carry their edition names in the running head. PDF SHA-256s are `9f6f2710673cb12cea834daa0243038de312fe0557287e37d5dcf0525424fa6d` (standard) and `aee61b48a471a581335ae077c0f970007982f26ef396b5fdbd5491bce0922657` (variation). My fresh renders exactly matched both final practice PNGs, SHA-256 `fd59e2601c2b7b7c472de87d443049b6dadcec8db7533d0f7663b97ed5afa520` and `318ee9d6540bb0231f01aefa4eb7e7a265642886e642c5ffc1e118ed2430ed1b` respectively.
+
+I answered the actual interactive drill for roles A and B in both editions using a transcription from the practice pictures. Across four sessions, all 12 correct cue responses advanced. In the first question of every session, a deliberately wrong answer allowed retry, asking for the answer still required a response, then the correct pair advanced. The printed standard and variation follow-through at 060 matched `--heard 摁住` in both editions. I reran the original independent part-PDF clock probe. It still verified every beat, cue pair, shared entrance, and the V1 conflicting-line rejection, and all ten reading exports regenerated identically. The nine supplied unit tests also passed. This was a scripted two-role rehearsal and visual check, with the same physical-performance limits as V1.
+
+```sh
+cd /workspace/review60/V3-P11
+python -B /tmp/review-60-visual-P11/duet_probe.py "$PWD"
+python -B /tmp/review-60-visual-P11/practice_final.py "$PWD"
+python -B -m unittest -v
+python -B verify.py --images /tmp/review-60-visual-P11/v3renders
+cmp evidence/print/standard-practice-1.png /tmp/review-60-visual-P11/v3renders/standard-practice-1.png
+cmp evidence/print/variation-practice-1.png /tmp/review-60-visual-P11/v3renders/variation-practice-1.png
+```

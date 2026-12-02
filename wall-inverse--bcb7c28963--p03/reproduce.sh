@@ -9,5 +9,7 @@ mkdir -p "$XDG_CACHE_HOME" "$MPLCONFIGDIR"
 python -m unittest discover -s tests
 python v0.py --out "$out"
 python experiment.py --out "$out"
+python robustness.py --out "$out"
 python fit.py examples/plaster-wide.csv --out "$out/example-fit"
 python verify.py --out "$out"
+python verify_stress.py --out "$out"

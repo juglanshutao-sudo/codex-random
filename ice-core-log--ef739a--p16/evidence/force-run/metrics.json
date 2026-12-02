@@ -1,0 +1,1646 @@
+{
+  "protocol": {
+    "well_split": {
+      "train": [
+        "15/9-13",
+        "15/9-14",
+        "15/9-17",
+        "15/9-23",
+        "16/1-6 A",
+        "16/10-1"
+      ],
+      "validation": [
+        "15/9-15",
+        "16/1-2"
+      ],
+      "test": [
+        "16/10-2",
+        "16/10-3"
+      ]
+    },
+    "max_depth": 8,
+    "min_leaf": 10
+  },
+  "rows": {
+    "train": {
+      "15/9-13": 914,
+      "15/9-14": 1016,
+      "15/9-17": 867,
+      "15/9-23": 551,
+      "16/1-6 A": 181,
+      "16/10-1": 884
+    },
+    "validation": {
+      "15/9-15": 886,
+      "16/1-2": 87
+    },
+    "test": {
+      "16/10-2": 121,
+      "16/10-3": 798
+    }
+  },
+  "missing": {
+    "train": {
+      "GR": 2,
+      "RHOB": 362,
+      "NPHI": 703,
+      "DTC": 24,
+      "RDEP": 0
+    },
+    "validation": {
+      "GR": 0,
+      "RHOB": 15,
+      "NPHI": 223,
+      "DTC": 0,
+      "RDEP": 0
+    },
+    "test": {
+      "GR": 0,
+      "RHOB": 273,
+      "NPHI": 565,
+      "DTC": 2,
+      "RDEP": 0
+    }
+  },
+  "input_sha256": "0d0bde3ba9eac6f5853d0aac233bf362800b255a6d626dcab8789d297ba11a74",
+  "leaves": {
+    "grown": 108,
+    "pruned": 21
+  },
+  "validation": {
+    "grown": {
+      "samples": 973,
+      "correct": 687,
+      "accuracy": 0.7060637204522097,
+      "macro_f1": 0.3330420877664656,
+      "f1": {
+        "Chalk": 0.15625,
+        "Dolomite": 0.0,
+        "Limestone": 0.3624161073825503,
+        "Marl": 0.3181818181818182,
+        "Sandstone": 0.6477987421383647,
+        "Sandstone/Shale": 0.31446540880503143,
+        "Shale": 0.8652246256239601,
+        "Tuff": 0.0
+      },
+      "axes": "rows=true, columns=predicted",
+      "labels": [
+        "Chalk",
+        "Dolomite",
+        "Limestone",
+        "Marl",
+        "Sandstone",
+        "Sandstone/Shale",
+        "Shale",
+        "Tuff"
+      ],
+      "matrix": [
+        [
+          5,
+          0,
+          43,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          27,
+          2,
+          10,
+          1,
+          5,
+          0
+        ],
+        [
+          1,
+          0,
+          13,
+          7,
+          4,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          10,
+          4,
+          103,
+          7,
+          46,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          3,
+          13,
+          25,
+          40,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          18,
+          42,
+          520,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0
+        ]
+      ]
+    },
+    "pruned": {
+      "samples": 973,
+      "correct": 750,
+      "accuracy": 0.7708119218910586,
+      "macro_f1": 0.3763654853799937,
+      "f1": {
+        "Chalk": 0.0,
+        "Dolomite": 0.0,
+        "Limestone": 0.47619047619047616,
+        "Marl": 0.5714285714285714,
+        "Sandstone": 0.7190332326283988,
+        "Sandstone/Shale": 0.34234234234234234,
+        "Shale": 0.9019292604501608,
+        "Tuff": 0.0
+      },
+      "axes": "rows=true, columns=predicted",
+      "labels": [
+        "Chalk",
+        "Dolomite",
+        "Limestone",
+        "Marl",
+        "Sandstone",
+        "Sandstone/Shale",
+        "Shale",
+        "Tuff"
+      ],
+      "matrix": [
+        [
+          0,
+          0,
+          48,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          35,
+          9,
+          5,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          16,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          119,
+          5,
+          44,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          17,
+          19,
+          44,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          18,
+          3,
+          561,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          7,
+          0
+        ]
+      ]
+    }
+  },
+  "test": {
+    "training_majority": {
+      "samples": 919,
+      "correct": 576,
+      "accuracy": 0.6267682263329706,
+      "macro_f1": 0.11008122312470138,
+      "f1": {
+        "Chalk": 0.0,
+        "Limestone": 0.0,
+        "Marl": 0.0,
+        "Sandstone": 0.0,
+        "Sandstone/Shale": 0.0,
+        "Shale": 0.7705685618729097,
+        "Tuff": 0.0
+      },
+      "axes": "rows=true, columns=predicted",
+      "labels": [
+        "Chalk",
+        "Limestone",
+        "Marl",
+        "Sandstone",
+        "Sandstone/Shale",
+        "Shale",
+        "Tuff"
+      ],
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          34,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          78,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          21,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          91,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          107,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          576,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          0
+        ]
+      ]
+    },
+    "grown": {
+      "samples": 919,
+      "correct": 627,
+      "accuracy": 0.6822633297062024,
+      "macro_f1": 0.22174978631049808,
+      "f1": {
+        "Chalk": 0.0,
+        "Limestone": 0.04395604395604396,
+        "Marl": 0.058823529411764705,
+        "Sandstone": 0.3867403314917127,
+        "Sandstone/Shale": 0.17073170731707318,
+        "Shale": 0.891996891996892,
+        "Tuff": 0.0
+      },
+      "axes": "rows=true, columns=predicted",
+      "labels": [
+        "Chalk",
+        "Limestone",
+        "Marl",
+        "Sandstone",
+        "Sandstone/Shale",
+        "Shale",
+        "Tuff"
+      ],
+      "matrix": [
+        [
+          0,
+          2,
+          0,
+          17,
+          8,
+          7,
+          0
+        ],
+        [
+          0,
+          2,
+          28,
+          20,
+          19,
+          9,
+          0
+        ],
+        [
+          0,
+          3,
+          2,
+          5,
+          6,
+          4,
+          1
+        ],
+        [
+          0,
+          6,
+          14,
+          35,
+          10,
+          26,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          12,
+          14,
+          79,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          574,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          0
+        ]
+      ]
+    },
+    "pruned": {
+      "samples": 919,
+      "correct": 629,
+      "accuracy": 0.6844396082698585,
+      "macro_f1": 0.22375242309772894,
+      "f1": {
+        "Chalk": 0.0,
+        "Limestone": 0.024691358024691357,
+        "Marl": 0.10909090909090909,
+        "Sandstone": 0.41711229946524064,
+        "Sandstone/Shale": 0.13414634146341464,
+        "Shale": 0.8812260536398467,
+        "Tuff": 0.0
+      },
+      "axes": "rows=true, columns=predicted",
+      "labels": [
+        "Chalk",
+        "Limestone",
+        "Marl",
+        "Sandstone",
+        "Sandstone/Shale",
+        "Shale",
+        "Tuff"
+      ],
+      "matrix": [
+        [
+          0,
+          2,
+          0,
+          17,
+          5,
+          10,
+          0
+        ],
+        [
+          0,
+          1,
+          28,
+          20,
+          14,
+          15,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          7,
+          4,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          39,
+          23,
+          26,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          12,
+          11,
+          84,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          575,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          0
+        ]
+      ]
+    }
+  },
+  "baseline_label": "Shale",
+  "pruning": [
+    {
+      "node": "rootLLLLLLL",
+      "validation_rows": 12,
+      "leaf_errors": 6,
+      "subtree_errors": 5,
+      "collapsed": false
+    },
+    {
+      "node": "rootLLLLLLR",
+      "validation_rows": 19,
+      "leaf_errors": 8,
+      "subtree_errors": 13,
+      "collapsed": true
+    },
+    {
+      "node": "rootLLLLLL",
+      "validation_rows": 31,
+      "leaf_errors": 17,
+      "subtree_errors": 13,
+      "collapsed": false
+    },
+    {
+      "node": "rootLLLLLR",
+      "validation_rows": 4,
+      "leaf_errors": 2,
+      "subtree_errors": 2,
+      "collapsed": true
+    },
+    {
+      "node": "rootLLLLL",
+      "validation_rows": 35,
+      "leaf_errors": 19,
+      "subtree_errors": 15,
+      "collapsed": false
+    },
+    {
+      "node": "rootLLLL",
+      "validation_rows": 39,
+      "leaf_errors": 19,
+      "subtree_errors": 19,
+      "collapsed": true
+    },
+    {
+      "node": "rootLLLRLLL",
+      "validation_rows": 45,
+      "leaf_errors": 31,
+      "subtree_errors": 31,
+      "collapsed": true
+    },
+    {
+      "node": "rootLLLRLLR",
+      "validation_rows": 1,
+      "leaf_errors": 1,
+      "subtree_errors": 1,
+      "collapsed": true
+    },
+    {
+      "node": "rootLLLRLL",
+      "validation_rows": 46,
+      "leaf_errors": 32,
+      "subtree_errors": 32,
+      "collapsed": true
+    },
+    {
+      "node": "rootLLLRLRL",
+      "validation_rows": 0,
+      "leaf_errors": 0,
+      "subtree_errors": 0,
+      "collapsed": true
+    },
+    {
+      "node": "rootLLLRLRR",
+      "validation_rows": 4,
+      "leaf_errors": 4,
+      "subtree_errors": 4,
+      "collapsed": true
+    },
+    {
+      "node": "rootLLLRLR",
+      "validation_rows": 4,
+      "leaf_errors": 4,
+      "subtree_errors": 4,
+      "collapsed": true
+    },
+    {
+      "node": "rootLLLRL",
+      "validation_rows": 50,
+      "leaf_errors": 36,
+      "subtree_errors": 36,
+      "collapsed": true
+    },
+    {
+      "node": "rootLLLRRL",
+      "validation_rows": 3,
+      "leaf_errors": 2,
+      "subtree_errors": 2,
+      "collapsed": true
+    },
+    {
+      "node": "rootLLLRRRL",
+      "validation_rows": 2,
+      "leaf_errors": 2,
+      "subtree_errors": 2,
+      "collapsed": true
+    },
+    {
+      "node": "rootLLLRRR",
+      "validation_rows": 4,
+      "leaf_errors": 2,
+      "subtree_errors": 4,
+      "collapsed": true
+    },
+    {
+      "node": "rootLLLRR",
+      "validation_rows": 7,
+      "leaf_errors": 6,
+      "subtree_errors": 4,
+      "collapsed": false
+    },
+    {
+      "node": "rootLLLR",
+      "validation_rows": 57,
+      "leaf_errors": 42,
+      "subtree_errors": 40,
+      "collapsed": false
+    },
+    {
+      "node": "rootLLL",
+      "validation_rows": 96,
+      "leaf_errors": 61,
+      "subtree_errors": 59,
+      "collapsed": false
+    },
+    {
+      "node": "rootLLRL",
+      "validation_rows": 15,
+      "leaf_errors": 3,
+      "subtree_errors": 6,
+      "collapsed": true
+    },
+    {
+      "node": "rootLLRRRR",
+      "validation_rows": 3,
+      "leaf_errors": 3,
+      "subtree_errors": 3,
+      "collapsed": true
+    },
+    {
+      "node": "rootLLRRR",
+      "validation_rows": 13,
+      "leaf_errors": 4,
+      "subtree_errors": 6,
+      "collapsed": true
+    },
+    {
+      "node": "rootLLRR",
+      "validation_rows": 20,
+      "leaf_errors": 10,
+      "subtree_errors": 11,
+      "collapsed": true
+    },
+    {
+      "node": "rootLLR",
+      "validation_rows": 35,
+      "leaf_errors": 26,
+      "subtree_errors": 13,
+      "collapsed": false
+    },
+    {
+      "node": "rootLL",
+      "validation_rows": 131,
+      "leaf_errors": 87,
+      "subtree_errors": 72,
+      "collapsed": false
+    },
+    {
+      "node": "rootLRLLRLL",
+      "validation_rows": 23,
+      "leaf_errors": 0,
+      "subtree_errors": 0,
+      "collapsed": true
+    },
+    {
+      "node": "rootLRLLRL",
+      "validation_rows": 25,
+      "leaf_errors": 0,
+      "subtree_errors": 0,
+      "collapsed": true
+    },
+    {
+      "node": "rootLRLLRRR",
+      "validation_rows": 28,
+      "leaf_errors": 0,
+      "subtree_errors": 0,
+      "collapsed": true
+    },
+    {
+      "node": "rootLRLLRR",
+      "validation_rows": 32,
+      "leaf_errors": 0,
+      "subtree_errors": 0,
+      "collapsed": true
+    },
+    {
+      "node": "rootLRLLR",
+      "validation_rows": 57,
+      "leaf_errors": 0,
+      "subtree_errors": 0,
+      "collapsed": true
+    },
+    {
+      "node": "rootLRLL",
+      "validation_rows": 60,
+      "leaf_errors": 0,
+      "subtree_errors": 0,
+      "collapsed": true
+    },
+    {
+      "node": "rootLRLRR",
+      "validation_rows": 7,
+      "leaf_errors": 6,
+      "subtree_errors": 6,
+      "collapsed": true
+    },
+    {
+      "node": "rootLRLR",
+      "validation_rows": 9,
+      "leaf_errors": 8,
+      "subtree_errors": 6,
+      "collapsed": false
+    },
+    {
+      "node": "rootLRL",
+      "validation_rows": 69,
+      "leaf_errors": 2,
+      "subtree_errors": 6,
+      "collapsed": true
+    },
+    {
+      "node": "rootLRRLL",
+      "validation_rows": 7,
+      "leaf_errors": 0,
+      "subtree_errors": 0,
+      "collapsed": true
+    },
+    {
+      "node": "rootLRRLR",
+      "validation_rows": 6,
+      "leaf_errors": 3,
+      "subtree_errors": 6,
+      "collapsed": true
+    },
+    {
+      "node": "rootLRRL",
+      "validation_rows": 13,
+      "leaf_errors": 3,
+      "subtree_errors": 3,
+      "collapsed": true
+    },
+    {
+      "node": "rootLRRRLLR",
+      "validation_rows": 1,
+      "leaf_errors": 1,
+      "subtree_errors": 1,
+      "collapsed": true
+    },
+    {
+      "node": "rootLRRRLL",
+      "validation_rows": 5,
+      "leaf_errors": 1,
+      "subtree_errors": 1,
+      "collapsed": true
+    },
+    {
+      "node": "rootLRRRL",
+      "validation_rows": 7,
+      "leaf_errors": 2,
+      "subtree_errors": 2,
+      "collapsed": true
+    },
+    {
+      "node": "rootLRRRRLL",
+      "validation_rows": 6,
+      "leaf_errors": 6,
+      "subtree_errors": 6,
+      "collapsed": true
+    },
+    {
+      "node": "rootLRRRRLR",
+      "validation_rows": 26,
+      "leaf_errors": 7,
+      "subtree_errors": 9,
+      "collapsed": true
+    },
+    {
+      "node": "rootLRRRRL",
+      "validation_rows": 32,
+      "leaf_errors": 13,
+      "subtree_errors": 13,
+      "collapsed": true
+    },
+    {
+      "node": "rootLRRRRR",
+      "validation_rows": 1,
+      "leaf_errors": 1,
+      "subtree_errors": 1,
+      "collapsed": true
+    },
+    {
+      "node": "rootLRRRR",
+      "validation_rows": 33,
+      "leaf_errors": 14,
+      "subtree_errors": 14,
+      "collapsed": true
+    },
+    {
+      "node": "rootLRRR",
+      "validation_rows": 40,
+      "leaf_errors": 16,
+      "subtree_errors": 16,
+      "collapsed": true
+    },
+    {
+      "node": "rootLRR",
+      "validation_rows": 53,
+      "leaf_errors": 19,
+      "subtree_errors": 19,
+      "collapsed": true
+    },
+    {
+      "node": "rootLR",
+      "validation_rows": 122,
+      "leaf_errors": 21,
+      "subtree_errors": 21,
+      "collapsed": true
+    },
+    {
+      "node": "rootL",
+      "validation_rows": 253,
+      "leaf_errors": 138,
+      "subtree_errors": 93,
+      "collapsed": false
+    },
+    {
+      "node": "rootRLLLL",
+      "validation_rows": 8,
+      "leaf_errors": 5,
+      "subtree_errors": 5,
+      "collapsed": true
+    },
+    {
+      "node": "rootRLLLR",
+      "validation_rows": 6,
+      "leaf_errors": 4,
+      "subtree_errors": 2,
+      "collapsed": false
+    },
+    {
+      "node": "rootRLLL",
+      "validation_rows": 14,
+      "leaf_errors": 9,
+      "subtree_errors": 7,
+      "collapsed": false
+    },
+    {
+      "node": "rootRLLRL",
+      "validation_rows": 1,
+      "leaf_errors": 0,
+      "subtree_errors": 1,
+      "collapsed": true
+    },
+    {
+      "node": "rootRLLR",
+      "validation_rows": 5,
+      "leaf_errors": 1,
+      "subtree_errors": 4,
+      "collapsed": true
+    },
+    {
+      "node": "rootRLL",
+      "validation_rows": 19,
+      "leaf_errors": 14,
+      "subtree_errors": 8,
+      "collapsed": false
+    },
+    {
+      "node": "rootRLRLLLL",
+      "validation_rows": 2,
+      "leaf_errors": 0,
+      "subtree_errors": 0,
+      "collapsed": true
+    },
+    {
+      "node": "rootRLRLLL",
+      "validation_rows": 2,
+      "leaf_errors": 0,
+      "subtree_errors": 0,
+      "collapsed": true
+    },
+    {
+      "node": "rootRLRLL",
+      "validation_rows": 3,
+      "leaf_errors": 1,
+      "subtree_errors": 1,
+      "collapsed": true
+    },
+    {
+      "node": "rootRLRLR",
+      "validation_rows": 39,
+      "leaf_errors": 34,
+      "subtree_errors": 34,
+      "collapsed": true
+    },
+    {
+      "node": "rootRLRL",
+      "validation_rows": 42,
+      "leaf_errors": 40,
+      "subtree_errors": 35,
+      "collapsed": false
+    },
+    {
+      "node": "rootRLRR",
+      "validation_rows": 0,
+      "leaf_errors": 0,
+      "subtree_errors": 0,
+      "collapsed": true
+    },
+    {
+      "node": "rootRLR",
+      "validation_rows": 42,
+      "leaf_errors": 40,
+      "subtree_errors": 35,
+      "collapsed": false
+    },
+    {
+      "node": "rootRL",
+      "validation_rows": 61,
+      "leaf_errors": 51,
+      "subtree_errors": 43,
+      "collapsed": false
+    },
+    {
+      "node": "rootRRLLLLL",
+      "validation_rows": 9,
+      "leaf_errors": 7,
+      "subtree_errors": 7,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRLLLLR",
+      "validation_rows": 6,
+      "leaf_errors": 6,
+      "subtree_errors": 6,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRLLLL",
+      "validation_rows": 15,
+      "leaf_errors": 7,
+      "subtree_errors": 13,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRLLLRL",
+      "validation_rows": 36,
+      "leaf_errors": 30,
+      "subtree_errors": 20,
+      "collapsed": false
+    },
+    {
+      "node": "rootRRLLLRR",
+      "validation_rows": 13,
+      "leaf_errors": 5,
+      "subtree_errors": 5,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRLLLR",
+      "validation_rows": 49,
+      "leaf_errors": 33,
+      "subtree_errors": 25,
+      "collapsed": false
+    },
+    {
+      "node": "rootRRLLL",
+      "validation_rows": 64,
+      "leaf_errors": 40,
+      "subtree_errors": 32,
+      "collapsed": false
+    },
+    {
+      "node": "rootRRLLRLL",
+      "validation_rows": 20,
+      "leaf_errors": 6,
+      "subtree_errors": 11,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRLLRLR",
+      "validation_rows": 41,
+      "leaf_errors": 4,
+      "subtree_errors": 4,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRLLRL",
+      "validation_rows": 61,
+      "leaf_errors": 10,
+      "subtree_errors": 10,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRLLRRL",
+      "validation_rows": 16,
+      "leaf_errors": 3,
+      "subtree_errors": 3,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRLLRR",
+      "validation_rows": 16,
+      "leaf_errors": 3,
+      "subtree_errors": 3,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRLLR",
+      "validation_rows": 77,
+      "leaf_errors": 13,
+      "subtree_errors": 13,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRLL",
+      "validation_rows": 141,
+      "leaf_errors": 53,
+      "subtree_errors": 45,
+      "collapsed": false
+    },
+    {
+      "node": "rootRRLRLLL",
+      "validation_rows": 93,
+      "leaf_errors": 6,
+      "subtree_errors": 6,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRLRLLR",
+      "validation_rows": 4,
+      "leaf_errors": 4,
+      "subtree_errors": 3,
+      "collapsed": false
+    },
+    {
+      "node": "rootRRLRLL",
+      "validation_rows": 97,
+      "leaf_errors": 6,
+      "subtree_errors": 9,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRLRLRR",
+      "validation_rows": 71,
+      "leaf_errors": 0,
+      "subtree_errors": 0,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRLRLR",
+      "validation_rows": 77,
+      "leaf_errors": 3,
+      "subtree_errors": 3,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRLRL",
+      "validation_rows": 174,
+      "leaf_errors": 9,
+      "subtree_errors": 9,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRLRRLR",
+      "validation_rows": 47,
+      "leaf_errors": 6,
+      "subtree_errors": 6,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRLRRL",
+      "validation_rows": 61,
+      "leaf_errors": 8,
+      "subtree_errors": 8,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRLRRRR",
+      "validation_rows": 18,
+      "leaf_errors": 12,
+      "subtree_errors": 12,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRLRRR",
+      "validation_rows": 35,
+      "leaf_errors": 20,
+      "subtree_errors": 23,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRLRR",
+      "validation_rows": 96,
+      "leaf_errors": 28,
+      "subtree_errors": 28,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRLR",
+      "validation_rows": 270,
+      "leaf_errors": 37,
+      "subtree_errors": 37,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRL",
+      "validation_rows": 411,
+      "leaf_errors": 90,
+      "subtree_errors": 82,
+      "collapsed": false
+    },
+    {
+      "node": "rootRRRLLL",
+      "validation_rows": 14,
+      "leaf_errors": 3,
+      "subtree_errors": 3,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRRLL",
+      "validation_rows": 17,
+      "leaf_errors": 3,
+      "subtree_errors": 6,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRRLRLL",
+      "validation_rows": 34,
+      "leaf_errors": 1,
+      "subtree_errors": 18,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRRLRLR",
+      "validation_rows": 25,
+      "leaf_errors": 0,
+      "subtree_errors": 0,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRRLRL",
+      "validation_rows": 59,
+      "leaf_errors": 1,
+      "subtree_errors": 1,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRRLR",
+      "validation_rows": 99,
+      "leaf_errors": 1,
+      "subtree_errors": 1,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRRL",
+      "validation_rows": 116,
+      "leaf_errors": 4,
+      "subtree_errors": 4,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRRRRLL",
+      "validation_rows": 61,
+      "leaf_errors": 1,
+      "subtree_errors": 1,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRRRRL",
+      "validation_rows": 61,
+      "leaf_errors": 1,
+      "subtree_errors": 1,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRRRRRL",
+      "validation_rows": 70,
+      "leaf_errors": 0,
+      "subtree_errors": 0,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRRRRR",
+      "validation_rows": 70,
+      "leaf_errors": 0,
+      "subtree_errors": 0,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRRRR",
+      "validation_rows": 131,
+      "leaf_errors": 1,
+      "subtree_errors": 1,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRRR",
+      "validation_rows": 132,
+      "leaf_errors": 1,
+      "subtree_errors": 1,
+      "collapsed": true
+    },
+    {
+      "node": "rootRRR",
+      "validation_rows": 248,
+      "leaf_errors": 5,
+      "subtree_errors": 5,
+      "collapsed": true
+    },
+    {
+      "node": "rootRR",
+      "validation_rows": 659,
+      "leaf_errors": 95,
+      "subtree_errors": 87,
+      "collapsed": false
+    },
+    {
+      "node": "rootR",
+      "validation_rows": 720,
+      "leaf_errors": 150,
+      "subtree_errors": 130,
+      "collapsed": false
+    },
+    {
+      "node": "root",
+      "validation_rows": 973,
+      "leaf_errors": 391,
+      "subtree_errors": 223,
+      "collapsed": false
+    }
+  ],
+  "test_by_well": {
+    "16/10-2": {
+      "pruned": {
+        "samples": 121,
+        "correct": 70,
+        "accuracy": 0.5785123966942148,
+        "macro_f1": 0.40924127898335966,
+        "f1": {
+          "Chalk": 0.0,
+          "Limestone": 0.4,
+          "Marl": 0.3333333333333333,
+          "Sandstone": 0.7155963302752294,
+          "Sandstone/Shale": 0.32727272727272727,
+          "Shale": 0.6792452830188679
+        },
+        "axes": "rows=true, columns=predicted",
+        "labels": [
+          "Chalk",
+          "Limestone",
+          "Marl",
+          "Sandstone",
+          "Sandstone/Shale",
+          "Shale"
+        ],
+        "matrix": [
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            6,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            3,
+            39,
+            9,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            9,
+            15
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            18
+          ]
+        ]
+      },
+      "training_majority": {
+        "samples": 121,
+        "correct": 19,
+        "accuracy": 0.15702479338842976,
+        "macro_f1": 0.04523809523809524,
+        "f1": {
+          "Chalk": 0.0,
+          "Limestone": 0.0,
+          "Marl": 0.0,
+          "Sandstone": 0.0,
+          "Sandstone/Shale": 0.0,
+          "Shale": 0.2714285714285714
+        },
+        "axes": "rows=true, columns=predicted",
+        "labels": [
+          "Chalk",
+          "Limestone",
+          "Marl",
+          "Sandstone",
+          "Sandstone/Shale",
+          "Shale"
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            51
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            36
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            19
+          ]
+        ]
+      }
+    },
+    "16/10-3": {
+      "pruned": {
+        "samples": 798,
+        "correct": 559,
+        "accuracy": 0.7005012531328321,
+        "macro_f1": 0.1323533722191283,
+        "f1": {
+          "Chalk": 0.0,
+          "Limestone": 0.0,
+          "Marl": 0.0,
+          "Sandstone": 0.0,
+          "Sandstone/Shale": 0.03669724770642202,
+          "Shale": 0.889776357827476,
+          "Tuff": 0.0
+        },
+        "axes": "rows=true, columns=predicted",
+        "labels": [
+          "Chalk",
+          "Limestone",
+          "Marl",
+          "Sandstone",
+          "Sandstone/Shale",
+          "Shale",
+          "Tuff"
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            17,
+            5,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            27,
+            20,
+            14,
+            15,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            3,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            14,
+            26,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            69,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            557,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0
+          ]
+        ]
+      },
+      "training_majority": {
+        "samples": 798,
+        "correct": 557,
+        "accuracy": 0.6979949874686717,
+        "macro_f1": 0.11744860305745915,
+        "f1": {
+          "Chalk": 0.0,
+          "Limestone": 0.0,
+          "Marl": 0.0,
+          "Sandstone": 0.0,
+          "Sandstone/Shale": 0.0,
+          "Shale": 0.822140221402214,
+          "Tuff": 0.0
+        },
+        "axes": "rows=true, columns=predicted",
+        "labels": [
+          "Chalk",
+          "Limestone",
+          "Marl",
+          "Sandstone",
+          "Sandstone/Shale",
+          "Shale",
+          "Tuff"
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            32,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            76,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            40,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            71,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            557,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0
+          ]
+        ]
+      }
+    }
+  }
+}

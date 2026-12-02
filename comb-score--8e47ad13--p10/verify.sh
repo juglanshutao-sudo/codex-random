@@ -5,6 +5,9 @@ export PYTHONDONTWRITEBYTECODE=1
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 python3 evidence/tuning_probe.py | diff evidence/tuning.txt -
+python3 evidence/pickup_probe.py | diff evidence/pickup.txt -
+python3 comb_score.py render evidence/high-string.comb -o "$scratch/high"
+python3 evidence/measure_high.py "$scratch/high/master.wav" | diff evidence/high-string.txt -
 python3 -m unittest -v test_score
 python3 comb_score.py check examples/upstream.comb
 python3 comb_score.py render examples/upstream.comb -o "$scratch/take"

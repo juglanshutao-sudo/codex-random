@@ -1,0 +1,17 @@
+Blorb Atlas | 7258 bytes | FORM end 7258
+  #0 'RIdx' header @12  payload [20, 96)
+  #1 'ANNO' header @96  payload [104, 113)  pad @113
+  #2 'ZCOD' header @114  payload [122, 1290)
+  #3 'Rect' header @1290  payload [1298, 1306)
+  #4 'PNG ' header @1306  payload [1314, 1552)
+  #5 'FORM/AIFF' header @1552  payload [1560, 7206)
+  #6 'TEXT' header @7206  payload [7214, 7245)  pad @7245
+  #7 'Fspc' header @7246  payload [7254, 7258)
+  'Exec' 0  RIdx row @24 (start field @32) -> 114  chunk_start  'ZCOD' header @114  resolved
+  'Pict' 3  RIdx row @36 (start field @44) -> 1290  chunk_start  'Rect' header @1290  resolved
+  'Pict' 9  RIdx row @48 (start field @56) -> 1290  chunk_start  'Rect' header @1290  resolved
+  'Pict' 7  RIdx row @60 (start field @68) -> 1306  chunk_start  'PNG ' header @1306  resolved
+  'Snd ' 3  RIdx row @72 (start field @80) -> 1552  chunk_start  'FORM/AIFF' header @1552  resolved
+  'Data' 1  RIdx row @84 (start field @92) -> 7206  chunk_start  'TEXT' header @7206  resolved
+  Shared header @1290  'Pict' 3, 'Pict' 9
+  Fspc @7246 -> Pict 7 -> rows [60] -> header 1306  resolved

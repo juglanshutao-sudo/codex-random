@@ -1,0 +1,9 @@
+Python 3.12.14, numpy 2.3.5, pydicom 3.0.2, Pillow 13.0.0
+default: 24576 PNG pixels vs pydicom, max delta 0, 257 ramp codes
+threshold: 24576 PNG pixels vs pydicom, max delta 0, 257 ramp codes
+fractional: 24576 PNG pixels vs pydicom, max delta 0, 257 ramp codes
+sigmoid: 24576 PNG pixels vs pydicom, max delta 0, 257 ramp codes
+odd_unsigned_negative_slope: 5 PNG pixels vs pydicom, max delta 0, 256 ramp codes
+Half-gray boundary and both adjacent decimals: six reopened PNGs and comparison ledgers passed.
+9 error and preservation cases; missing-window recovery with explicit override: pass
+PASS

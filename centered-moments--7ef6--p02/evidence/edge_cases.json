@@ -1,0 +1,224 @@
+{
+  "constant": {
+    "n": 17,
+    "chunk": 1,
+    "order": "given",
+    "seed": 0,
+    "distinct_stored": 1,
+    "reference_exact": "0",
+    "reference_approx": 0.0,
+    "source_variance_exact": "0",
+    "storage_variance_delta_exact": "0",
+    "methods": {
+      "raw": {
+        "status": "ok",
+        "value": -402653184.0,
+        "absolute": 402653184.0,
+        "absolute_exact": "402653184",
+        "relative": null,
+        "relative_exact": null
+      },
+      "two_pass": {
+        "status": "ok",
+        "value": 0.0,
+        "absolute": 0.0,
+        "absolute_exact": "0",
+        "relative": null,
+        "relative_exact": null
+      },
+      "welford": {
+        "status": "ok",
+        "value": 0.0,
+        "absolute": 0.0,
+        "absolute_exact": "0",
+        "relative": null,
+        "relative_exact": null
+      },
+      "balanced": {
+        "status": "ok",
+        "value": 0.0,
+        "absolute": 0.0,
+        "absolute_exact": "0",
+        "relative": null,
+        "relative_exact": null
+      },
+      "left": {
+        "status": "ok",
+        "value": 0.0,
+        "absolute": 0.0,
+        "absolute_exact": "0",
+        "relative": null,
+        "relative_exact": null
+      }
+    },
+    "trace": {}
+  },
+  "two_point": {
+    "n": 2,
+    "chunk": 1,
+    "order": "given",
+    "seed": 0,
+    "distinct_stored": 2,
+    "reference_exact": "2",
+    "reference_approx": 2.0,
+    "source_variance_exact": "2",
+    "storage_variance_delta_exact": "0",
+    "methods": {
+      "raw": {
+        "status": "ok",
+        "value": 2.0,
+        "absolute": 0.0,
+        "absolute_exact": "0",
+        "relative": 0.0,
+        "relative_exact": "0"
+      },
+      "two_pass": {
+        "status": "ok",
+        "value": 2.0,
+        "absolute": 0.0,
+        "absolute_exact": "0",
+        "relative": 0.0,
+        "relative_exact": "0"
+      },
+      "welford": {
+        "status": "ok",
+        "value": 2.0,
+        "absolute": 0.0,
+        "absolute_exact": "0",
+        "relative": 0.0,
+        "relative_exact": "0"
+      },
+      "balanced": {
+        "status": "ok",
+        "value": 2.0,
+        "absolute": 0.0,
+        "absolute_exact": "0",
+        "relative": 0.0,
+        "relative_exact": "0"
+      },
+      "left": {
+        "status": "ok",
+        "value": 2.0,
+        "absolute": 0.0,
+        "absolute_exact": "0",
+        "relative": 0.0,
+        "relative_exact": "0"
+      }
+    },
+    "trace": {}
+  },
+  "sub_ulp": {
+    "n": 2,
+    "chunk": 1,
+    "order": "given",
+    "seed": 0,
+    "distinct_stored": 1,
+    "reference_exact": "0",
+    "reference_approx": 0.0,
+    "source_variance_exact": "1/2000000000000",
+    "storage_variance_delta_exact": "-1/2000000000000",
+    "methods": {
+      "raw": {
+        "status": "ok",
+        "value": 0.0,
+        "absolute": 0.0,
+        "absolute_exact": "0",
+        "relative": null,
+        "relative_exact": null
+      },
+      "two_pass": {
+        "status": "ok",
+        "value": 0.0,
+        "absolute": 0.0,
+        "absolute_exact": "0",
+        "relative": null,
+        "relative_exact": null
+      },
+      "welford": {
+        "status": "ok",
+        "value": 0.0,
+        "absolute": 0.0,
+        "absolute_exact": "0",
+        "relative": null,
+        "relative_exact": null
+      },
+      "balanced": {
+        "status": "ok",
+        "value": 0.0,
+        "absolute": 0.0,
+        "absolute_exact": "0",
+        "relative": null,
+        "relative_exact": null
+      },
+      "left": {
+        "status": "ok",
+        "value": 0.0,
+        "absolute": 0.0,
+        "absolute_exact": "0",
+        "relative": null,
+        "relative_exact": null
+      }
+    },
+    "trace": {}
+  },
+  "tiny_scale": {
+    "n": 3,
+    "chunk": 1,
+    "order": "given",
+    "seed": 0,
+    "distinct_stored": 3,
+    "reference_exact": "24519928653854220747377622193441/24519928653854221733733552434404946937899825954937634816",
+    "reference_approx": 1e-24,
+    "source_variance_exact": "1/1000000000000000000000000",
+    "storage_variance_delta_exact": "-58791394844112631496065844652351/1461501637330902918203684832716283019655932542976000000000000000000000000",
+    "methods": {
+      "raw": {
+        "status": "ok",
+        "value": 1e-24,
+        "absolute": 3.6072795706808407e-41,
+        "absolute_exact": "884502377076001/24519928653854221733733552434404946937899825954937634816",
+        "relative": 3.607279570680841e-17,
+        "relative_exact": "884502377076001/24519928653854220747377622193441"
+      },
+      "two_pass": {
+        "status": "ok",
+        "value": 1e-24,
+        "absolute": 3.6072795706808407e-41,
+        "absolute_exact": "884502377076001/24519928653854221733733552434404946937899825954937634816",
+        "relative": 3.607279570680841e-17,
+        "relative_exact": "884502377076001/24519928653854220747377622193441"
+      },
+      "welford": {
+        "status": "ok",
+        "value": 1e-24,
+        "absolute": 3.6072795706808407e-41,
+        "absolute_exact": "884502377076001/24519928653854221733733552434404946937899825954937634816",
+        "relative": 3.607279570680841e-17,
+        "relative_exact": "884502377076001/24519928653854220747377622193441"
+      },
+      "balanced": {
+        "status": "ok",
+        "value": 1e-24,
+        "absolute": 3.6072795706808407e-41,
+        "absolute_exact": "884502377076001/24519928653854221733733552434404946937899825954937634816",
+        "relative": 3.607279570680841e-17,
+        "relative_exact": "884502377076001/24519928653854220747377622193441"
+      },
+      "left": {
+        "status": "ok",
+        "value": 1e-24,
+        "absolute": 3.6072795706808407e-41,
+        "absolute_exact": "884502377076001/24519928653854221733733552434404946937899825954937634816",
+        "relative": 3.607279570680841e-17,
+        "relative_exact": "884502377076001/24519928653854220747377622193441"
+      }
+    },
+    "trace": {}
+  },
+  "singleton": {
+    "expected_error": "sample variance requires at least two samples"
+  },
+  "empty": {
+    "expected_error": "sample variance requires at least two samples"
+  }
+}

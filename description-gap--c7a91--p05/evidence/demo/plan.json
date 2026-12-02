@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "duration_ms": 35000,
+  "weight": 43,
+  "count": 6,
+  "finish_ms": 31470,
+  "peak_frontier": 7,
+  "gaps_ms": [
+    [
+      4000,
+      9000
+    ],
+    [
+      14000,
+      17000
+    ],
+    [
+      18100,
+      22000
+    ],
+    [
+      26000,
+      33000
+    ]
+  ],
+  "protected": [
+    {
+      "track": "1:dialogue.vtt",
+      "ordinal": 1,
+      "id": "instructor-1",
+      "start": 0,
+      "end": 3000,
+      "text": "Start where the two lanes meet."
+    },
+    {
+      "track": "1:dialogue.vtt",
+      "ordinal": 2,
+      "id": "instructor-2",
+      "start": 9000,
+      "end": 14000,
+      "text": "Each bend is a decision point. Follow the folded edge."
+    },
+    {
+      "track": "1:dialogue.vtt",
+      "ordinal": 3,
+      "id": "instructor-3",
+      "start": 22000,
+      "end": 26000,
+      "text": "Keep the river on your left."
+    },
+    {
+      "track": "2:sound.vtt",
+      "ordinal": 1,
+      "id": "map-unfolds",
+      "start": 2500,
+      "end": 4000,
+      "text": "[Paper unfolds]"
+    },
+    {
+      "track": "2:sound.vtt",
+      "ordinal": 2,
+      "id": "bell",
+      "start": 17000,
+      "end": 18100,
+      "text": "[Bicycle bell at the crossing]"
+    },
+    {
+      "track": "2:sound.vtt",
+      "ordinal": 3,
+      "id": "map-folds",
+      "start": 33000,
+      "end": 35000,
+      "text": "[Paper folds shut]"
+    }
+  ],
+  "selected": [
+    {
+      "id": "s02",
+      "cue_id": "ad-0001",
+      "text": "Two lanes meet at a red dot.",
+      "start_ms": 4000,
+      "end_ms": 5850,
+      "duration_ms": 1850,
+      "weight": 8
+    },
+    {
+      "id": "s03",
+      "cue_id": "ad-0002",
+      "text": "A finger traces the left lane.",
+      "start_ms": 5850,
+      "end_ms": 7830,
+      "duration_ms": 1980,
+      "weight": 7
+    },
+    {
+      "id": "s05",
+      "cue_id": "ad-0003",
+      "text": "The map turns sideways.",
+      "start_ms": 14000,
+      "end_ms": 15880,
+      "duration_ms": 1880,
+      "weight": 5
+    },
+    {
+      "id": "s07",
+      "cue_id": "ad-0004",
+      "text": "A blue arrow points north.",
+      "start_ms": 18100,
+      "end_ms": 20200,
+      "duration_ms": 2100,
+      "weight": 8
+    },
+    {
+      "id": "s08",
+      "cue_id": "ad-0005",
+      "text": "The last bend follows the river.",
+      "start_ms": 26000,
+      "end_ms": 28245,
+      "duration_ms": 2245,
+      "weight": 7
+    },
+    {
+      "id": "s09",
+      "cue_id": "ad-0006",
+      "text": "The finger stops at the flag.",
+      "start_ms": 29500,
+      "end_ms": 31470,
+      "duration_ms": 1970,
+      "weight": 8
+    }
+  ],
+  "omitted": [
+    {
+      "id": "s01",
+      "text": "The paper map lies flat on the table.",
+      "weight": 1,
+      "duration_ms": 2730,
+      "window_ms": [
+        3000,
+        9000
+      ],
+      "reason": "ordered_competition",
+      "longest_alone": {
+        "start_ms": 4000,
+        "end_ms": 9000,
+        "length_ms": 5000
+      },
+      "longest_keep_selected": {
+        "start_ms": null,
+        "end_ms": null,
+        "length_ms": 0
+      },
+      "shorten_by_ms": 2730,
+      "previous_selected": null,
+      "next_selected": "s02",
+      "protected_sources": [
+        {
+          "track": "2:sound.vtt",
+          "ordinal": 1,
+          "id": "map-unfolds"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "text": "The cyclist passes a stone bridge.",
+      "weight": 4,
+      "duration_ms": 2305,
+      "window_ms": [
+        9200,
+        12000
+      ],
+      "reason": "protected_audio",
+      "longest_alone": {
+        "start_ms": null,
+        "end_ms": null,
+        "length_ms": 0
+      },
+      "longest_keep_selected": {
+        "start_ms": null,
+        "end_ms": null,
+        "length_ms": 0
+      },
+      "shorten_by_ms": 2305,
+      "previous_selected": "s03",
+      "next_selected": "s05",
+      "protected_sources": [
+        {
+          "track": "1:dialogue.vtt",
+          "ordinal": 2,
+          "id": "instructor-2"
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "text": "Three dotted bends lead toward a small square marked with a dark flag.",
+      "weight": 4,
+      "duration_ms": 3885,
+      "window_ms": [
+        16300,
+        19000
+      ],
+      "reason": "window_too_short",
+      "longest_alone": {
+        "start_ms": 18100,
+        "end_ms": 19000,
+        "length_ms": 900
+      },
+      "longest_keep_selected": {
+        "start_ms": 16300,
+        "end_ms": 17000,
+        "length_ms": 700
+      },
+      "shorten_by_ms": 3185,
+      "previous_selected": "s05",
+      "next_selected": "s07",
+      "protected_sources": [
+        {
+          "track": "2:sound.vtt",
+          "ordinal": 2,
+          "id": "bell"
+        }
+      ]
+    }
+  ]
+}

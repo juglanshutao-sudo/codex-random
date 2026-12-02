@@ -37,3 +37,16 @@ class VaultTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'states'): replay_certificate(proof)
         for bad in [None,[],{'level':'01','capacity':True},{'level':'03','capacity':2,'moves':None}]:
             with self.assertRaises(ValueError): replay_certificate(bad)
+
+    def test_advice_all_reachable(self):
+        # A forward search from each reachable state independently checks the
+        # distances produced by the reverse multi-source search used for hints.
+        for level in LEVELS.values():
+            board = Board(level, level['cap'])
+            policy = board.advice()
+            for state,(remaining,move) in policy.items():
+                self.assertEqual(len(board.solve(state)), remaining)
+                if move is not None:
+                    self.assertEqual(policy[board.apply(state,move)][0],remaining - 1)
+                for _, successor in board.neighbors(state):
+                    self.assertIn(successor,policy)

@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-423832b170",
+  "project_id": "20261201-423832b170-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "project_path": "zone-transition-lens--423832--p06",
+  "title": "Zone Transition Lens",
+  "category": "C",
+  "purpose": "导入地方时间日志者按因果次序核对回拨歧义",
+  "main_user_action": "导入地方时间日志者按因果次序核对回拨歧义",
+  "core_mechanism": "对每个地方时反解 UTC 候选，依日志顺序传播可行路径，区分唯一、歧义和无解并给见证",
+  "inputs_outputs": "当地时间序列、时区和次序约束 → 可行 UTC 年表与歧义分叉",
+  "exploratory": false,
+  "version": "V3",
+  "status": "研发与独立复验通过",
+  "verified_code_commit": "1077b6a84a9aafbfbc54a5ba47577c25ea4a2640",
+  "verified_files": {
+    "demo.py": "b4646568108720a0c9cef3757bb812e173541f83a919028e27c1295854712c2c",
+    "evidence/missing.json": "d0b128a65298f52bbcea3e7b4cff0730290c0b549881aa888b03c333bfb5c2ea",
+    "evidence/replay_zones.py": "294afc6653068e77b7fc8ec44e43bce634f92f949d0d98a0f8cc1b58af855ef8",
+    "evidence/rollback.txt": "a65c727ca97a3978d692de90c8ab42bbd794cb01ce515288f5fc8ed0ab5f0b83",
+    "evidence/system-replay.txt": "137db9879e50d5c80fc0c9bf0676d361dfaa09d27a64faf3bed9f6282968ff9c",
+    "examples/ambiguous.csv": "ad3b2af6fddd1c5c1d3db8e54f5e7076c0dadd38024aa46a0d37ede9c0ece86b",
+    "examples/missing.csv": "1f2cbeb32c117624d06b23789e8a57ebd99efd55e709bd59043e3086f523697b",
+    "examples/rollback.csv": "11d2f5c0283f8e828ce9370d96bec816ad65119bbce4ef450bed4f4303cce5b7",
+    "examples/skipped.csv": "190f0ebc8512f5bffd33d94bc35ccdc299591b796f7531f5261e160fe8b031c3",
+    "examples/tzif-2026c.json": "0d522497b11cfbf814d957b10477c0db948d900652cb7b4ec29a920d0884c217",
+    "lens.py": "c1fbec0d647e763738c0a65ff487f619f8e7ab62c47db9762d5d0126df833b05",
+    "test_lens.py": "6d03d89d1fc311e281e04145418ab3cb2a25ed9102565f014b8a2b8cb9f20221",
+    "tzif.py": "8e2d52ea0484dd8095180dcd9a4849ed16db220c79897dca2b03b6b4a6347381"
+  },
+  "demo": "evidence/rollback.txt",
+  "run": "python demo.py",
+  "review": "REVIEW.md",
+  "test_command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "-v"
+  ],
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p05",
+      "role": "functional",
+      "path": "_lab/batches/20261201-423832b170/reviews/P06-functional.md"
+    }
+  ],
+  "demand_evidence": "README.md"
+}

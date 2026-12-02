@@ -1,0 +1,14 @@
+test_alpha_has_no_hidden_blue_fringe (test_almanac.EditionTest.test_alpha_has_no_hidden_blue_fringe) ... /workspace/codex-random/slit-almanac--423832--p15/test_almanac.py:46: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  self.assertEqual(list(im.getdata()),[(255,0,0,255),(255,0,0,128),(0,0,0,0)])
+ok
+test_axes_reverse_and_knots (test_almanac.EditionTest.test_axes_reverse_and_knots) ... ok
+test_bad_clock_and_curve (test_almanac.EditionTest.test_bad_clock_and_curve) ... ok
+test_iris_uses_physical_pixels (test_almanac.EditionTest.test_iris_uses_physical_pixels) ... ok
+test_irregular_clock_blends_linear_light (test_almanac.EditionTest.test_irregular_clock_blends_linear_light) ... ok
+test_lock_replay_and_map (test_almanac.EditionTest.test_lock_replay_and_map) ... ok
+test_pixel_interpolation_clamped_drift (test_almanac.EditionTest.test_pixel_interpolation_clamped_drift) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.058s
+
+OK

@@ -1,0 +1,62 @@
+{
+  "id": "sobol-coordinate-order",
+  "title": "Does assigning influential inputs to early Sobol coordinates buy accuracy?",
+  "field": "Computational integration",
+  "status": "prospective",
+  "question": "For a smooth high-dimensional integral with a closed-form answer, how much can a coordinate permutation change randomized quadrature error at a fixed sample size?",
+  "why": "High-dimensional calculations often have a few dominant inputs. Reordering those inputs costs no extra integrand evaluations, but its value depends on the interaction structure and direction numbers.",
+  "hypothesis": "At d=32 and n=1,024 with geometrically decaying coefficients and multiplicative interactions, putting the largest weights on the earliest Sobol coordinates reduces RMSE by at least 25% relative to reverse assignment and by at least 75% relative to IID Monte Carlo.",
+  "baseline": "Compare early-order scrambled Sobol with reversed-weight scrambled Sobol and IID uniform Monte Carlo. Pair the two Sobol estimates on the same randomized point set. Each estimate gets exactly n evaluations.",
+  "design": "Use f(x)=∏_{j=1}^{32}[1+0.9·0.8^(j−1)·(2x_j−1)]. The integral is 1 by independence and elementary integration. Repeat with weights in reverse order. Generate 256 independent randomized Sobol replicates with a pinned SciPy implementation of LMS+shift scrambling, base-2 batches, and no dropped point. Draw a separate iid stream per replicate. Measure n=2^m for m in {7,8,9,10,11,12}, with m=10 as primary. Shared prefixes across n are descriptive, not additional replicate units.",
+  "primary_metric": "R_rev=RMSE(early Sobol)/RMSE(reverse Sobol) and R_iid=RMSE(early Sobol)/RMSE(IID) at m=10. Both use the exact integral; record raw signed errors.",
+  "uncertainty": "Resample complete replicate rows 5,000 times and calculate 97.5% paired percentile intervals for each ratio. Also tabulate within-scheme error quantiles to expose rare large scramble errors.",
+  "decision": "Support if both upper bounds fall below their thresholds (0.75 and 0.25). A lower bound above its threshold contradicts the corresponding predicted reduction. Otherwise label inconclusive.",
+  "challenges": "Different scramblers and direction tables need not yield the same finite-sample gain. Record software and scramble details. Reversing equal weights must produce identical integrand values within rounding error. Include equal-weight and purely additive integrands as descriptive checks on whether coordinate interaction drives the result.",
+  "references": [
+    {
+      "title": "Constructing Sobol' sequences with better two-dimensional projections",
+      "authors": "Joe and Kuo",
+      "url": "https://researchcommons.waikato.ac.nz/server/api/core/bitstreams/39d91cdf-5a87-4f4a-a5cb-9066c15beea9/content",
+      "review": "The authors design direction numbers by optimizing two-dimensional projection quality. The introduction explains why high-dimensional stratification alone leaves poor coordinate pairings possible."
+    },
+    {
+      "title": "Valuation of mortgage-backed securities using Brownian bridges to reduce effective dimension",
+      "authors": "Caflisch, Morokoff and Owen",
+      "url": "https://www.risk.net/journal-of-computational-finance/2160516/valuation-of-mortgage-backed-securities-using-brownian-bridges-to-reduce-effective-dimension",
+      "review": "The paper defines effective dimension and exhibits changes in practical quadrature performance when a representation concentrates variation. The synthetic product isolates coordinate ordering from financial modeling."
+    },
+    {
+      "title": "On dropping the first Sobol' point",
+      "authors": "Owen",
+      "url": "https://arxiv.org/abs/2008.08051",
+      "review": "The analysis shows that dropping a single Sobol point can damage the convergence rate even when the effect seems small for iid points. Use complete base-two nets."
+    }
+  ],
+  "dimension": 32,
+  "powers": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "primary_power": 10,
+  "replicates": 256,
+  "bootstrap_draws": 5000,
+  "seed": 427104,
+  "pilot_seed": 427103,
+  "bootstrap_seed": 427105,
+  "bits": 30,
+  "alpha_per_interval": 0.025,
+  "upper_thresholds": {
+    "reverse": 0.75,
+    "iid": 0.25
+  },
+  "pinned": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8"
+  },
+  "descriptive_checks": "At primary n and all 256 replicates: product with equal weights matched to the squared norm of the main weights; additive integrand 1+sum a_j(2x_j-1) with descending and reversed coefficients. Report signed errors and RMSE. Draw equal weights twice in reverse coefficient order on the same points, checking identical values."
+}

@@ -11,11 +11,43 @@
   "claim_event_id": "3b792a7de5554b5da4b85baa4ea5205c",
   "title": "Stack Contours · 表达式的最小栈深度",
   "run": "python3 contours.py --help",
-  "demo": "evidence/explain.txt",
-  "status": "审查中",
-  "version": "V1",
-  "code_revision": "ae524e1371b36eb79592e5c03a215fd147d1b360",
+  "demo": "evidence/capacity.txt",
+  "status": "已完成",
+  "version": "V3",
+  "code_revision": "ea7956f06c697e5b98751fcfd9c37d0c068eb353",
   "exploratory": false,
   "demand_evidence": "",
-  "reviewers": []
+  "reviewers": [
+    {
+      "agent": "/root/other_review",
+      "role": "独立命令行验收",
+      "report": "docs/reviews/other.md",
+      "version": "ea7956f06c697e5b98751fcfd9c37d0c068eb353"
+    }
+  ],
+  "verified_source_commit": "6fb15820e52d5c214f94ed8092e087166d663b44",
+  "verified_project_tree": "af831ae027bf8bfb191f7c0da7ec6dd8b57ba165",
+  "review": "docs/reviews/README.md",
+  "evidence": [
+    {
+      "path": "evidence/capacity.txt",
+      "sha256": "2bb4be23cc1c03e46a33da679c1dabced32658ef895717d519e6bf34bd1e5bb3"
+    },
+    {
+      "path": "evidence/v3-exhaustive.txt",
+      "sha256": "48e833ea7a8a2d367a9780d9cd96b38a13778935bcca2b97b115713d47d88814"
+    },
+    {
+      "path": "evidence/impossible.json",
+      "sha256": "ea493687688073d229231cb2ef14c3cbe1e0d958a30e4782ea490a1761dc62bd"
+    },
+    {
+      "path": "evidence/v3-tests.txt",
+      "sha256": "cc8fb9ce027a079d1e66f1f4f8e9b1db7f7cfa39cd4d818f459b411496a72d87"
+    },
+    {
+      "path": "docs/reviews/other.md",
+      "sha256": "5475ecf43bb176b8b598013f58e4c08f8e0d5d7d3220eb9b27476f710ad0c255"
+    }
+  ]
 }

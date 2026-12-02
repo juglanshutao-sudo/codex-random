@@ -1,0 +1,49 @@
+{
+  "id": "20261201-7ef6eccb27-P16",
+  "name": "参考色研习簿",
+  "category": "E",
+  "use": "Train a reference-art palette, lock or edit selected colors, refit, and recolor a second image.",
+  "mechanism": "Deterministic pixel-weighted RGB8 centroid or fixed-point CIELAB source-medoid fitting, immutable user centers and a reopenable indexed codebook.",
+  "status": "已通过独立验收",
+  "version": "V3",
+  "keywords": [
+    "palette",
+    "pixel art",
+    "weighted k-means",
+    "color transfer",
+    "indexed PNG",
+    "CIELAB",
+    "medoids"
+  ],
+  "run": "python verify.py",
+  "evidence": [
+    "evidence/V0.md",
+    "evidence/v0.json",
+    "evidence/V1.md",
+    "evidence/v1-verify.txt",
+    "examples/related/report.json",
+    "examples/distant/report.json",
+    "evidence/V2.md",
+    "evidence/V3.md",
+    "evidence/v3-verify.txt",
+    "examples/perceptual/summary.json",
+    "reviews/final.md"
+  ],
+  "demo": "examples/perceptual/distance-plate.png",
+  "project_id": "20261201-7ef6eccb27-P16",
+  "batch_id": "20261201-7ef6eccb27",
+  "owner": "/root/p16",
+  "slot": "P16",
+  "core_mechanism": "Deterministic pixel-weighted RGB8 centroid or fixed-point CIELAB source-medoid fitting, immutable user centers and a reopenable indexed codebook.",
+  "verified_commit": "da354ed01579e2bb8232731a041492b2af9bb7f3",
+  "review": "reviews/final.md",
+  "demos": [
+    "examples/comparison-plate.png",
+    "examples/models/refitted.json",
+    "examples/related/transfer.png",
+    "demo.py",
+    "examples/perceptual/distance-plate.png",
+    "examples/perceptual/model.json",
+    "demo_lab.py"
+  ]
+}

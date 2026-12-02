@@ -1,0 +1,49 @@
+Request occupancy | milliseconds | change = candidate minus baseline
+Metric                              Baseline         Candidate            Change
+span                                 362.567           125.682          -236.885
+busy                                  339.17           115.624          -223.546
+idle                                  23.397            10.058           -13.339
+overlapping_wall                           0           109.581           109.581
+cumulative_request                    339.17           334.664            -4.506
+excess_concurrent_work                     0            219.04            219.04
+
+Wall time by simultaneous requests
+0                                     23.397            10.058           -13.339
+1                                     339.17             6.043          -333.127
+2                                          0             0.122             0.122
+3                                          0           109.459           109.459
+
+Cumulative measured phases | SSL is included in connect
+blocked                                  n/a               n/a               n/a
+dns                                      n/a               n/a               n/a
+connect                                  n/a               n/a               n/a
+send                                       0                 0                 0
+wait                                 331.021           327.067            -3.954
+receive                                8.149             7.597            -0.552
+ssl                                      n/a               n/a               n/a
+
+Arithmetic contributions to span change (ms)
+  idle: -13.339
+  request_work: -4.506
+  concurrency_credit: -219.04
+
+Phase coverage (measured/selected in baseline and candidate)
+  blocked: 0/4 vs 0/4 | partial or unavailable
+  dns: 0/4 vs 0/4 | partial or unavailable
+  connect: 0/4 vs 0/4 | partial or unavailable
+  send: 4/4 vs 4/4 | complete
+  wait: 4/4 vs 4/4 | complete
+  receive: 4/4 vs 4/4 | complete
+  ssl: 0/4 vs 0/4 | partial or unavailable
+
+Baseline page 1: 4/4 usable; 0 zero-length; peak 1
+  blocked: measured 0/4, missing 4, unavailable 0, invalid 0
+  dns: measured 0/4, missing 0, unavailable 4, invalid 0
+  connect: measured 0/4, missing 0, unavailable 4, invalid 0
+  ssl: measured 0/4, missing 0, unavailable 4, invalid 0
+
+Candidate page 1: 4/4 usable; 0 zero-length; peak 3
+  blocked: measured 0/4, missing 4, unavailable 0, invalid 0
+  dns: measured 0/4, missing 0, unavailable 4, invalid 0
+  connect: measured 0/4, missing 0, unavailable 4, invalid 0
+  ssl: measured 0/4, missing 0, unavailable 4, invalid 0

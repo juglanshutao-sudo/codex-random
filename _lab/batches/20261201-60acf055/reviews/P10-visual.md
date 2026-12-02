@@ -40,3 +40,25 @@ sha256sum evidence/*.png
 ```
 
 **Disposition** — accepted for these visual, playback and export criteria. P10-VIS-01 is a minor editorial observation about uneven small folio lettering at screen resolution. Chromium loaded the byte content of the packaged standalone HTML because managed policy blocks file URLs. The audio check captured decoded output digitally. Physical loudspeaker listening, observer recognition rates and printing were outside this exercise.
+
+## Final V3 retest
+
+**Accepted at `607f393885e2a8d02904eb2755660563cadad8b8`. P10-VIS-01 closed.** I reopened all three folio sheets. The descriptive lines and dynamics captions now have regular word and letter spacing. I could read “Peak deviation from 50% exposure per 10 ms” in all three images and extract it from each corresponding PDF page. The PDF SHA-256 is `f29afd9a347df3798bdc1409624eeb30d14f5ddc6c0d6f779b99246e7ebd9ee3`. The desktop and mobile edit views show equal black/white teeth changing to constant gray at the selected cut boundary. They identify the master/edit auditions and give the save/open session controls distinct labels. The earlier independent master, browser crop, 23.800 s boundary and optical export comparisons passed again on V3.
+
+I built a new three-cut session with a first-movement erase and two overlapping final-movement strokes. Its cursor was at 35.700 s. The Python replay and opened browser session produced the same complete WAV, SHA-256 `02c69cf94ea1a8798885ced5d62513fc60c88034b5cb41256366f4bd1f05a897`. A changed source digest, an impossible third stroke, and truncated JSON were each rejected while preserving the browser’s existing WAV byte for byte. The CLI also rejected the first two without creating an output folder. Saving returned exactly the original recipe. A fresh browser page reopened it to the same WAV. I selected the final-movement comb and auditioned master and edit separately. Both transports advanced and stopped at 36.000 s over the 35.600–36.000 s range. The supplied four-cut case also passed, with all three restored PNGs matching Python pixel for pixel. Its browser and Python edited audio differed by zero PCM counts. Verification used digital output and transport playback.
+
+```sh
+cd /workspace/review60/V3-P10
+python -B /tmp/review-60-visual-P10/sound_probe.py "$PWD"
+python -B /tmp/review-60-visual-P10/session_final.py "$PWD"
+python -B check_room.py /tmp/review-60-visual-P10/v3room
+sha256sum release/folio.pdf evidence/{folio-*,room-edit,room-session-mobile}.png
+```
+
+| Final inspected PNG | SHA-256 |
+| --- | --- |
+| `folio-1.png` | `4cc4a2f233129aed4f9ffc6da1ae4adfe3aa7e66fb56b3e31fae4de36a95c675` |
+| `folio-2.png` | `12294dcec9f205ffb9bc81ac4ac77c2b0e94ad8d21494452f1e7a1fbb743dfc7` |
+| `folio-3.png` | `ae2cc9a89db6ff63980c37ecde8b2290591f35cea9e6fe11796f3f75fd4fb7a5` |
+| `room-edit.png` | `019dad4a5ad4f0ef427d724aef6d276ebd7ca9b061ef13c642068097b00e2c1d` |
+| `room-session-mobile.png` | `42912e2de6aa140639483c41902fa11656ed865791f532408f65fc31d85ba952` |

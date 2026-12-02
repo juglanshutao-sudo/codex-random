@@ -3,6 +3,7 @@ import argparse
 from collections import Counter, deque
 from dataclasses import dataclass
 import hashlib
+from io import BytesIO
 import json
 import math
 from pathlib import Path
@@ -19,6 +20,12 @@ from fontTools.pens.recordingPen import RecordingPointPen
 from fontTools.ufoLib import UFOReader
 from fontTools.ufoLib.errors import GlifLibError, UFOLibError
 from fontTools.ufoLib.glifLib import readGlyphFromString
+from PIL import Image
+
+
+MAX_PNG_BYTES = 64 * 1024 * 1024
+MAX_DECODED_PIXELS = 32_000_000
+MAX_PNG_FRAMES = 512
 
 
 class InputError(ValueError):
@@ -96,6 +103,8 @@ class Glyph:
     data: bytes
     components: list
     image: str | None
+    points: list
+    attributes: dict
 
 
 def load_glyph(folder, filename):
@@ -110,7 +119,7 @@ def load_glyph(folder, filename):
                 raise InputError("non-finite component transform")
             refs.append({"base": base, "transform": list(matrix), **kwargs})
     image = getattr(info, "image", None)
-    return Glyph(filename, data, refs, image["fileName"] if image else None)
+    return Glyph(filename, data, refs, image["fileName"] if image else None, pen.value, vars(info))
 
 
 def witness(parents, node):
@@ -148,8 +157,29 @@ def cycle_witnesses(roots, nodes):
     return issues
 
 
+def decode_png(data):
+    """Decode every frame in its own Pillow image object after checking the work budget."""
+    try:
+        with Image.open(BytesIO(data), formats=["PNG"]) as png:
+            frames = png.n_frames
+            if not 1 <= frames <= MAX_PNG_FRAMES:
+                raise InputError(f"PNG exceeds the {MAX_PNG_FRAMES:,}-frame limit")
+            if png.width * png.height * frames > MAX_DECODED_PIXELS:
+                raise InputError(f"PNG exceeds the {MAX_DECODED_PIXELS:,}-pixel decode limit")
+            for frame in range(frames):
+                png.seek(frame)
+                png.load()
+            return {"width": png.width, "height": png.height, "frames": frames}
+    except (OSError, SyntaxError, EOFError, struct.error, Image.DecompressionBombError) as err:
+        raise InputError(f"cannot decode PNG pixels: {err}") from err
+
+
 def read_image(source, name):
-    data = asset(asset(source, "images"), name).read_bytes()
+    path = asset(asset(source, "images"), name)
+    with path.open("rb") as stream:
+        data = stream.read(MAX_PNG_BYTES + 1)
+    if len(data) > MAX_PNG_BYTES:
+        raise InputError("PNG exceeds the 64 MiB encoded image limit")
     if not data.startswith(b"\x89PNG\r\n\x1a\n"):
         raise InputError("expected PNG signature")
     pos, types = 8, set()
@@ -163,11 +193,16 @@ def read_image(source, name):
             raise InputError(f"invalid PNG checksum for {kind!r}")
         if pos == 8 and (kind != b"IHDR" or size != 13):
             raise InputError("missing PNG header")
+        if pos == 8:
+            width, height = struct.unpack_from(">II", data, pos + 8)
+            if min(width, height) == 0 or width * height > MAX_DECODED_PIXELS:
+                raise InputError(f"invalid PNG canvas or exceeds {MAX_DECODED_PIXELS:,}-pixel limit")
         types.add(kind)
         pos = end + 4
         if kind == b"IEND":
             if size != 0 or pos != len(data) or b"IDAT" not in types:
                 raise InputError("incomplete PNG image")
+            decode_png(data)
             return data
     raise InputError("truncated PNG or missing end")
 
@@ -247,6 +282,8 @@ def package(source, destination, report, nodes, images):
             (stage / "images").mkdir()
             for name, data in images.items():
                 (stage / "images" / name).write_bytes(data)
+        point_operations = 0
+        decoded_images = {}
         with UFOReader(stage, validate=True) as reader:
             reader.readInfo(SimpleNamespace())
             subset = reader.getGlyphSet()
@@ -258,15 +295,23 @@ def package(source, destination, report, nodes, images):
             for name, glyph in nodes.items():
                 if subset.getGLIF(name) != glyph.data:
                     raise InputError(f"reopened GLIF differs: {name}")
+                pen, attributes = RecordingPointPen(), SimpleNamespace()
+                subset.readGlyph(name, attributes, pointPen=pen, validate=True)
+                if pen.value != glyph.points or vars(attributes) != glyph.attributes:
+                    raise InputError(f"reopened glyph drawing or attributes differ: {name}")
+                point_operations += len(pen.value)
             for name, data in images.items():
-                if reader.readImage(name) != data:
+                reopened = reader.readImage(name)
+                if reopened != data:
                     raise InputError(f"reopened image differs: {name}")
+                decoded_images[name] = decode_png(reopened)
         if destination.exists() or destination.is_symlink():
             raise InputError(f"destination already exists: {destination}")
         stage.rename(destination)
     report["output"] = str(destination)
     report["verified"] = {"reopened_glyphs": len(nodes), "reopened_images": len(images),
-                          "default_layer": "public.default"}
+                          "default_layer": "public.default", "point_pen_operations": point_operations,
+                          "images": decoded_images}
 
 
 def main(argv=None):

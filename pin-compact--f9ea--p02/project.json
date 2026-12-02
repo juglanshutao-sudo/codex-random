@@ -1,0 +1,40 @@
+{
+  "project_id": "20261201-f9ea0616-P02",
+  "title": "钉住的堆 · Pin Compact",
+  "category": "G",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "purpose": "比较同一带钉堆、同一复制预算下的分配空间收益与搬移代价",
+  "main_user_action": "输入堆布局与固定句柄，逐步查看压缩结果或重放完整实验",
+  "core_mechanism": "分区稳定滑动、跨分区贪心搬移、按复制成本的可达布局最优搜索和逐字节回放",
+  "keywords": [
+    "堆压缩",
+    "稳定句柄",
+    "带预算的重定位"
+  ],
+  "artifact": [
+    "run.py",
+    "compact.py"
+  ],
+  "evidence": [
+    "PROTOCOL.md",
+    "evidence/v1/cases.csv",
+    "evidence/v1/summary.json",
+    "evidence/v1/moves.jsonl",
+    "ITERATIONS.md",
+    "evidence/v2/paired.csv",
+    "evidence/v2/summary.json",
+    "evidence/v3/exact.jsonl"
+  ],
+  "run": "python3 run.py inspect '.aP.' --pins P --budget 1 --exact",
+  "reviews": [
+    "../_lab/batches/20261201-f9ea0616/reviews/P02-literature.md",
+    "../_lab/batches/20261201-f9ea0616/reviews/P02-methods.md",
+    "../_lab/batches/20261201-f9ea0616/reviews/P02-reproduction.md"
+  ],
+  "batch_id": "20261201-f9ea0616",
+  "owner": "/root/p02",
+  "slot": "P02",
+  "review": "REVIEW.md",
+  "demo": "evidence/v2/paired.csv"
+}

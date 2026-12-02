@@ -1,0 +1,27 @@
+{
+  "primary": {
+    "n": 196608,
+    "both": 169445,
+    "inverse_only": 17349,
+    "delta_only": 403,
+    "neither": 9411,
+    "inverse": 0.9500834147135416,
+    "delta": 0.8638916015625,
+    "absolute_error_gain": 0.08602498372395828,
+    "paired_se_difference": 0.0006492007852055157,
+    "paired_se_sum": 0.0011212016970973974,
+    "gain_lower_95": 0.08382746877824208
+  },
+  "rows": 1188,
+  "paired_rows": 774,
+  "oracle_discrepancies_flagged": 0,
+  "max_frequency_error": 0.004298954295864688,
+  "trials": 65536,
+  "seeds": [
+    4101,
+    4102,
+    4103
+  ],
+  "python": "3.12.14",
+  "numpy": "2.3.5"
+}

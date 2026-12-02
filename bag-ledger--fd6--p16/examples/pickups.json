@@ -1,0 +1,49 @@
+{
+  "tables": {
+    "requested": {
+      "schema": [["day", "text"], ["depot", "text"], ["crate", "text"]],
+      "groups": [
+        {"row": ["2026-11-19", "Alder", "produce"], "count": 14},
+        {"row": ["2026-11-19", "Alder", "dry"], "count": 9},
+        {"row": ["2026-11-19", "Birch", "produce"], "count": 12},
+        {"row": ["2026-11-20", "Alder", "produce"], "count": 15}
+      ]
+    },
+    "received": {
+      "schema": [["day", "text"], ["depot", "text"], ["crate", "text"]],
+      "groups": [
+        {"row": ["2026-11-19", "Alder", "produce"], "count": 11},
+        {"row": ["2026-11-19", "Alder", "dry"], "count": 10},
+        {"row": ["2026-11-19", "Birch", "produce"], "count": 10},
+        {"row": ["2026-11-20", "Alder", "produce"], "count": 15}
+      ]
+    }
+  },
+  "queries": {
+    "outstanding": {
+      "op": "project", "columns": ["depot", "crate"],
+      "input": {
+        "op": "except_all",
+        "left": {"op": "scan", "table": "requested"},
+        "right": {"op": "scan", "table": "received"}
+      }
+    },
+    "surplus": {
+      "op": "except_all", "left": {"op": "scan", "table": "received"},
+      "right": {"op": "scan", "table": "requested"}
+    },
+    "correct_by_depot": {
+      "op": "project", "columns": ["depot"],
+      "input": {
+        "op": "except_all",
+        "left": {"op": "scan", "table": "requested"},
+        "right": {"op": "scan", "table": "received"}
+      }
+    },
+    "premature_projection": {
+      "op": "except_all",
+      "left": {"op": "project", "columns": ["depot"], "input": {"op": "scan", "table": "requested"}},
+      "right": {"op": "project", "columns": ["depot"], "input": {"op": "scan", "table": "received"}}
+    }
+  }
+}

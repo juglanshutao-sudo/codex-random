@@ -1,0 +1,173 @@
+{
+  "analysis": "preregistered",
+  "parameters": {
+    "seed": 120203,
+    "paths": 2048,
+    "pilot": 128,
+    "replicates": 256,
+    "reference_batches": 64,
+    "reference_paths": 32768,
+    "bootstrap": 5000
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "sha256": {
+    "asian.py": "c65d64af18257c837e24103375b48516b21bdf49f754b7b03c35d5d711f611ec",
+    "study.py": "05c9bd5553df664760313a7463c07abc5d58e380e71f8e44b6d46bf3351c30f2",
+    "preregistration.json": "89b21aee7f90a6989cb9aeedeb17f64ee74c26865c0728d71954ee5ff99052c2"
+  },
+  "scenarios": {
+    "ATM": {
+      "contract": {
+        "spot": 100,
+        "strike": 100,
+        "rate": 0.03,
+        "vol": 0.25,
+        "years": 1,
+        "fixings": 12
+      },
+      "naive_mean": 6.814661319972793,
+      "control_mean": 6.816842632100096,
+      "naive_mcse": 0.015807253120409294,
+      "control_mcse": 0.0005089167849419295,
+      "naive_variance": 0.06396652831044847,
+      "control_variance": 6.63030512628813e-05,
+      "variance_ratio": 0.0010365272747192562,
+      "exact_geometric": 6.519423500652233,
+      "sample_geometric": 6.517131176597796,
+      "geometric_mcse": 0.015168158206948988,
+      "geometric_z": -0.1511273829796331,
+      "beta_mean": 1.0389725899339037,
+      "zero_pilot": 0,
+      "min_payoff_gap": 0.0,
+      "naive_median_ms": 0.6030895000000001,
+      "control_median_ms": 0.7253695
+    },
+    "K90": {
+      "contract": {
+        "spot": 100,
+        "strike": 90,
+        "rate": 0.03,
+        "vol": 0.25,
+        "years": 1,
+        "fixings": 12
+      },
+      "naive_mean": 12.987818581137576,
+      "control_mean": 12.998264234617352,
+      "naive_mcse": 0.01816101920493467,
+      "control_mcse": 0.0005793166261145514,
+      "naive_variance": 0.0844345903518735,
+      "control_variance": 8.591558484294322e-05,
+      "variance_ratio": 0.0010175401394724342,
+      "exact_geometric": 12.614162301595469,
+      "sample_geometric": 12.604093397513305,
+      "geometric_mcse": 0.017680084555347877,
+      "geometric_z": -0.5695054257598878,
+      "beta_mean": 1.025548782678336,
+      "zero_pilot": 0,
+      "min_payoff_gap": 0.0,
+      "naive_median_ms": 0.6040225,
+      "control_median_ms": 0.7296715
+    },
+    "K110": {
+      "contract": {
+        "spot": 100,
+        "strike": 110,
+        "rate": 0.03,
+        "vol": 0.25,
+        "years": 1,
+        "fixings": 12
+      },
+      "naive_mean": 3.093127246587816,
+      "control_mean": 3.082510695795333,
+      "naive_mcse": 0.01032819175496652,
+      "control_mcse": 0.00045913411836678153,
+      "naive_variance": 0.027307915501403757,
+      "control_variance": 5.3965859494001086e-05,
+      "variance_ratio": 0.001976198420975302,
+      "exact_geometric": 2.8672432977312496,
+      "sample_geometric": 2.877325499480299,
+      "geometric_mcse": 0.009735720376850245,
+      "geometric_z": 1.035588673337701,
+      "beta_mean": 1.0595489130206641,
+      "zero_pilot": 0,
+      "min_payoff_gap": 0.0,
+      "naive_median_ms": 0.585557,
+      "control_median_ms": 0.6982820000000001
+    },
+    "vol10": {
+      "contract": {
+        "spot": 100,
+        "strike": 100,
+        "rate": 0.03,
+        "vol": 0.1,
+        "years": 1,
+        "fixings": 12
+      },
+      "naive_mean": 3.2814657842556207,
+      "control_mean": 3.2788526938977807,
+      "naive_mcse": 0.005930877615042882,
+      "control_mcse": 8.235524758601778e-05,
+      "naive_variance": 0.009004879176861888,
+      "control_variance": 1.7362910220682974e-06,
+      "variance_ratio": 0.00019281669281357062,
+      "exact_geometric": 3.221897548861581,
+      "sample_geometric": 3.2244972111896804,
+      "geometric_mcse": 0.005839164689155628,
+      "geometric_z": 0.4452113386915652,
+      "beta_mean": 1.0149057381920907,
+      "zero_pilot": 0,
+      "min_payoff_gap": 0.0,
+      "naive_median_ms": 0.596496,
+      "control_median_ms": 0.7085865
+    },
+    "vol50": {
+      "contract": {
+        "spot": 100,
+        "strike": 100,
+        "rate": 0.03,
+        "vol": 0.5,
+        "years": 1,
+        "fixings": 12
+      },
+      "naive_mean": 12.747242702089906,
+      "control_mean": 12.731561626003977,
+      "naive_mcse": 0.03087698958953009,
+      "control_mcse": 0.0021923484802214605,
+      "naive_variance": 0.24406745244465908,
+      "control_variance": 0.001230436315834713,
+      "variance_ratio": 0.0050413781252283425,
+      "exact_geometric": 11.586118812824752,
+      "sample_geometric": 11.600423164562805,
+      "geometric_mcse": 0.028360709353780298,
+      "geometric_z": 0.5043721424459477,
+      "beta_mean": 1.0863102604593275,
+      "zero_pilot": 0,
+      "min_payoff_gap": 0.0,
+      "naive_median_ms": 0.5989055000000001,
+      "control_median_ms": 0.7223215000000001
+    }
+  },
+  "reference": {
+    "mean": 6.814572899162815,
+    "mcse": 0.00691890051570259,
+    "total_paths": 2097152
+  },
+  "primary": {
+    "variance_ratio": 0.0010365272747192562,
+    "ratio_ci975": [
+      0.0007918733597594181,
+      0.0013736419854579094
+    ],
+    "mean_price_difference": 0.002269732937280722,
+    "price_difference_ci975": [
+      -0.013197105896393724,
+      0.017202552963478942
+    ],
+    "bootstrap_undefined_ratios": 0,
+    "decision": "supported"
+  }
+}

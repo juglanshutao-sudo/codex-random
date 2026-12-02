@@ -1,0 +1,69 @@
+{
+  "budget": 8,
+  "target_size": [
+    192,
+    112
+  ],
+  "target_sha256": "c0d628196b7a7ebb4bdfcfc59bd897b87d5199dd85b40e18ca154ba3ffe764f9",
+  "target_is_reference": false,
+  "assignment": "nearest squared sRGB8 distance, first swatch wins ties",
+  "results": {
+    "transfer": {
+      "rgb_sse": 3009103,
+      "rgb_rmse": 6.829647,
+      "delta_e76_mean": 3.984145,
+      "delta_e76_p95": 7.935601,
+      "file": "transfer.png",
+      "codebook_size": 8,
+      "used_colors": 8,
+      "swatches": [
+        "#FFBF67",
+        "#101826",
+        "#6C5161",
+        "#444055",
+        "#C08970",
+        "#263247",
+        "#9A6965",
+        "#172538"
+      ]
+    },
+    "fixed_rgb_grid": {
+      "rgb_sse": 356029736,
+      "rgb_rmse": 74.288721,
+      "delta_e76_mean": 39.453091,
+      "delta_e76_p95": 91.894112,
+      "file": "fixed_rgb_grid.png",
+      "codebook_size": 8,
+      "used_colors": 5,
+      "swatches": [
+        "#000000",
+        "#FFFFFF",
+        "#0000FF",
+        "#00FF00",
+        "#00FFFF",
+        "#FF0000",
+        "#FF00FF",
+        "#FFFF00"
+      ]
+    },
+    "pillow_median_cut": {
+      "rgb_sse": 5564018,
+      "rgb_rmse": 9.286969,
+      "delta_e76_mean": 4.046951,
+      "delta_e76_p95": 8.844731,
+      "file": "pillow_median_cut.png",
+      "codebook_size": 8,
+      "used_colors": 8,
+      "swatches": [
+        "#A77669",
+        "#6F5365",
+        "#5A4555",
+        "#3D4056",
+        "#2B354A",
+        "#202E43",
+        "#172537",
+        "#101A29"
+      ]
+    }
+  }
+}

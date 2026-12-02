@@ -1,0 +1,58 @@
+{
+  "before": {
+    "model_sha256": "14398afe022d88e95c91395cbd1cd856ab59b0c3347b0cad32693b64d56544b9",
+    "samples": 144,
+    "labels": [
+      "arrow",
+      "caret",
+      "check",
+      "circle",
+      "rectangle",
+      "triangle",
+      "v",
+      "x"
+    ]
+  },
+  "events": [
+    {
+      "source": "xml_logs/s08/medium/arrow05.xml",
+      "ground_truth": "arrow",
+      "event": 1,
+      "decision": "review",
+      "nearest": "arrow",
+      "reasons": [
+        "outside-class-radius"
+      ]
+    },
+    {
+      "source": "xml_logs/s08/fast/delete_mark01.xml",
+      "ground_truth": "delete_mark",
+      "event": 2,
+      "decision": "review",
+      "nearest": "v",
+      "reasons": [
+        "outside-class-radius"
+      ]
+    }
+  ],
+  "after": {
+    "model_sha256": "f342bd68458661306a3874c0865b20b48aef08d1992fe37d9e0d64d9ae1df186",
+    "samples": 145,
+    "labels": [
+      "arrow",
+      "caret",
+      "check",
+      "circle",
+      "rectangle",
+      "triangle",
+      "v",
+      "x"
+    ]
+  },
+  "corrected_stroke_replay": {
+    "decision": "accept",
+    "label": "arrow",
+    "matched_template": "review/1"
+  },
+  "pending": []
+}

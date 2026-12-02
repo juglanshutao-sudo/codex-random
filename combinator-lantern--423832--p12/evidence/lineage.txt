@@ -1,0 +1,16 @@
+normal   S K K x
+     watch · R   [x]
+  1  S @ root   [S K K x]   →  K x (K x)
+     watch · LR, RR
+  2  K @ root   [K x (K x)]   →  x
+     watch · root
+normal-form after 2 step(s) · no reducible subtree
+  0  start   K a (S I I (S I I))
+     watch · RR   [S I I]
+  1  S @ R   →  K a (I (S I I) (I (S I I)))
+     watch · RLR, RRR
+  2  I @ RL   →  K a (S I I (I (S I I)))
+     watch · RL, RRR
+  3  I @ RR   →  K a (S I I (S I I))
+     watch · RL, RR
+Verified applicative cycle after 3 step(s) · identical to step 0; this strategy repeats

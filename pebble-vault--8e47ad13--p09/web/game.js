@@ -1,3 +1,4 @@
+const policies = JSON.parse(document.querySelector('#policy').textContent);
 const chambers = JSON.parse(document.querySelector('#data').textContent);
 const names = chambers.map(level => level.id);
 let book = {};
@@ -36,6 +37,14 @@ function start(level) {
   let stones = restore(level, history);
   const note = sheet.querySelector('.message');
   const undo = sheet.querySelector('.undo');
+  const coach = sheet.querySelector('.coach');
+  const policy = policies[level.id];
+  coach.addEventListener('click', () => {
+    const key = Object.keys(level.parents).filter(n => stones.has(n)).join('');
+    const [remaining, move] = policy[key];
+    const action = move[0] === '+' ? '放上' : '取回';
+    note.textContent = '下一手' + action + ' ' + move[1] + '。从当前局面最快还需 ' + remaining + ' 手。';
+  });
   function paint(message) {
     const win = stones.has(level.goal);
     for (const node of nodes) {
@@ -56,6 +65,7 @@ function start(level) {
     });
     sheet.querySelector('.trace').textContent = moves.join('  ') || '尚未落子';
     undo.disabled = !history.length;
+    coach.disabled = win;
     note.textContent = message || (win ? (level.id === '04' ? '四号井已开。核对四张图的通关记录。' : '门已开。可进入下一张关图。') : '点空位放石，点已放的石子取回。');
     sheet.querySelector('.win').hidden = !win;
     sheet.querySelector('.page-link').hidden = !win || level.id === '04';

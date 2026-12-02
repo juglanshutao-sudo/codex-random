@@ -1,0 +1,16 @@
+{
+  "night_s": 3000,
+  "start": {"ra_deg": 359.0, "dec_deg": 28},
+  "slew_rate_arcsec_s": 75,
+  "slew_budget_arcsec": 64000,
+  "targets": [
+    {"id":"Alder","pointing":{"ra_deg":358.2,"dec_deg":27.1},"exposure_s":410,"priority":7,"windows":[[130,630],[1410,2020]]},
+    {"id":"Bead","pointing":{"ra_deg":1.4,"dec_deg":28.6},"exposure_s":350,"priority":8,"windows":[[460,1070],[1980,2700]]},
+    {"id":"Cairn","pointing":{"ra_deg":2.6,"dec_deg":29.2},"exposure_s":620,"priority":12,"windows":[[1000,1940]]},
+    {"id":"Drift","pointing":{"ra_deg":356.9,"dec_deg":30},"exposure_s":400,"priority":7,"windows":[[1900,2900],[510,1110]]},
+    {"id":"Echo","pointing":{"ra_deg":0.5,"dec_deg":27.8},"exposure_s":320,"priority":6,"windows":[[1300,1980],[2380,2980]]},
+    {"id":"Flint","pointing":{"ra_deg":354.3,"dec_deg":27.2},"exposure_s":420,"priority":11,"windows":[[840,1670]]},
+    {"id":"Glint","pointing":{"ra_deg":348.5,"dec_deg":24.5},"exposure_s":720,"priority":13,"windows":[[200,1670]]},
+    {"id":"Polar-control","pointing":{"ra_deg":44,"dec_deg":89.8},"exposure_s":280,"priority":18,"windows":[[0,3000]]}
+  ]
+}

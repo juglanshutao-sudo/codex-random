@@ -1,0 +1,114 @@
+[
+  {
+    "id": "description-gap-scheduler",
+    "name": "口述影像对白留白排程器",
+    "domain": "无障碍媒体后期",
+    "user": "为教学视频录制口述影像的撰稿人、配音编辑",
+    "need": "口述文本有对应的画面区间，配音要避开对白和关键音效。相邻画面竞争同一空档时，单句能放并不代表整段能放。",
+    "input": "对白/关键音效 WebVTT、视频片长、按叙事顺序列出的镜头窗口与录制时长（毫秒）、每条重要度",
+    "mechanism": "合并交叠的受保护时间段，取补集并裁入画面窗口；在保持叙事顺序和不重叠的前提下用带支配消除的动态规划最大化已排重要度，其次最多条数、最早完成；列出落选句与可容纳的最长连续时长。",
+    "output": "供配音员使用的带时间码录制单、WebVTT 描述轨、逐条缺口解释。",
+    "acceptance": "覆盖重叠对白、恰好放入、两个同窗候选优先取重要条目、零空档、轨道往返；测出使用 '每句取第一个空档' 可能漏排的案例。",
+    "references": [
+      [
+        "W3C WAI · Description of Visual Information",
+        "https://www.w3.org/WAI/media/av/description/",
+        "制作流程区分音轨空档足够和不足，也示范用 VTT 编写描述。"
+      ],
+      [
+        "Described and Captioned Media Program · A Day in the Life of an Audio Describer",
+        "https://dcmp.org/learn/277-a-day-in-the-life-of-an-audio-describer",
+        "配音撰稿人讲述在自然停顿内插入口述及其听众对遮挡原叙述的反馈。"
+      ],
+      [
+        "W3C · WebVTT",
+        "https://www.w3.org/TR/webvtt1/",
+        "规范定义时间对齐块、轨道类型、提示时间与文本格式，用于读取和生成可交换文件。"
+      ]
+    ]
+  },
+  {
+    "id": "service-day-delta",
+    "name": "公交服务日班次变动账",
+    "domain": "公共交通数据交换",
+    "user": "审查节假日和改点日时刻表的公交数据编辑",
+    "need": "两份 GTFS 行的差异无法直接说明假日实际多了几班。班次 ID 重编号也可能让文本差异失真。",
+    "input": "两个本地 GTFS 目录或 ZIP、服务日期范围；固定时刻班次需 trips、stop_times、calendar 和/或 calendar_dates，按 route_id 和 direction_id 聚合。",
+    "mechanism": "展开每个 service_id 的周掩码与日期增删，使用顺序最早站点的出发时刻构造多重集，按服务日期保留 24 小时以上时刻；比较每路线方向实际班次，逐条分解增加/移除实例和日历来源；对只有一侧发布的服务日期与 frequencies 等不支持模式应显式提示。",
+    "output": "按日期/路线汇总的服务增减表、可追溯到班次和例外行的差异清单。",
+    "acceptance": "ID 改动但服务相同无差异、同一秒两辆车不去重、例外独立定义服务、午夜后班次保留服务日、无时刻表/频率型不误报。",
+    "references": [
+      [
+        "GTFS Schedule Reference",
+        "https://gtfs.org/documentation/schedule/reference/",
+        "规定 calendar_dates 两种用法、1/2 增删、服务日以及 25:35:00 等跨夜时刻。"
+      ],
+      [
+        "Google Transit Partners · Service dates & times",
+        "https://support.google.com/transitpartners/answer/6377399?hl=en",
+        "给出周内基础日历与节日增删服务的实际文件示例。"
+      ],
+      [
+        "Transitland · Feed Archive",
+        "https://www.transit.land/data/feeds/archive/",
+        "记录每份更新后时刻表的快照、服务日期范围和基础统计，并提供原始 ZIP。"
+      ]
+    ]
+  },
+  {
+    "id": "tei-actors-parts",
+    "name": "戏剧角色排练分本",
+    "domain": "演出文稿制作",
+    "user": "需要给演员分发个人台词单的戏剧教师和排练助理",
+    "need": "排练分本需要保留所演角色的完整台词、接词和必要动作。全剧按角色搜索会丢掉接词、多人合说和开场位置。",
+    "input": "带 TEI 命名空间的本地戏剧 XML、一个或多个角色标识、提示尾词数。",
+    "mechanism": "按幕场和戏剧事件展开 sp、stage 及诗行；解析 who 的引用集合；仅从本场前一次实际发声取末尾 N 词，排除 stage 和 speaker，场首标记开场，保留目标台词中的舞台动作与诗行换行；对同场重复的接词另列位置，供演员判断。",
+    "output": "带幕/场/发言标识的可打印个人台词单（HTML）及歧义提示清单。",
+    "acceptance": "跨幕不借上幕台词、多人合说唤起角色、嵌套动作不进入接词、诗行不断裂、非 ASCII 姓名/连字符、HTML 转义、重复提示在原文可定位。",
+    "references": [
+      [
+        "Folger Shakespeare Library · According to the scrip",
+        "https://www.folger.edu/blogs/shakespeare-and-beyond/according-to-the-scrip-shakespeares-text-from-cue-scripts-to-promptbooks-and-beyond/",
+        "实际表演叙述展示演员凭上一句末尾的三个词接台词。"
+      ],
+      [
+        "Shakespeare Birthplace Trust · Rehearsing in Shakespeare’s Theatre: Cue Scripts",
+        "https://media.shakespeare.org.uk/documents/Rehearsing_in_Shakespeares_Theatre_-_Cue_Scripts_final.pdf",
+        "课堂材料示范从个人台词分本排练、发放角色和学习接词。"
+      ],
+      [
+        "TEI Consortium · Performance Texts",
+        "https://tei-c.org/release/doc/tei-p5-doc/en/html/DR.html",
+        "规范描述幕、场、sp、speaker、who 及位于台词里或外的 stage。"
+      ]
+    ]
+  },
+  {
+    "id": "phase-coverage-atlas",
+    "name": "变星多波段相位覆盖图",
+    "domain": "观测天文学",
+    "user": "整理周期变星光度观测、准备相位图的观测者",
+    "need": "给定星历后，观测者需要判断各滤光片是否覆盖同样的相位范围，还要给报告附可复核的折相图。",
+    "input": "本地独张 AAVSO Extended 文件、同一时间基准的历元、已知正周期、目标和选定波段。",
+    "mechanism": "解析文件的 DATE/DELIM 和波段；将每次测量按指定历元和周期折叠至 [0,1)，逐波段统计圆周上的最大无观测间隙（包括 1 → 0 环绕），给出下一段待观察的相位区间；原始行号、时间与周期编号回连，观测重复绘制至第二周期仅用于展示。",
+    "output": "亮星等朝上的分波段 SVG 相位图、含误差与原始行号的 TSV、每波段覆盖空档报告。",
+    "acceptance": "历元前观测、恰好相位 0、跨零最大空档、波段隔离、单点或同相位样本、多周期展示不增加计数；明确处理 JD/HJD/EXCEL 兼容范围与非检测上限。",
+    "references": [
+      [
+        "AAVSO VSX · Supporting documentation",
+        "https://vsx.aavso.org/vsx/index.php?view=about.faq",
+        "周期变星需附相位图，以提交历元为零相位；示范展示多于一个周期。"
+      ],
+      [
+        "AAVSO · Extended File Format",
+        "https://archive.aavso.org/aavso-extended-file-format/",
+        "提供文件参数、允许的日期表示法、滤光片、测光误差字段和实测样例。"
+      ],
+      [
+        "Astropy · Manipulation and Analysis of Time Series",
+        "https://docs.astropy.org/en/stable/timeseries/analysis.html#folding",
+        "示范使用已知周期和历元折叠时间序列，能独立复核计算。"
+      ]
+    ]
+  }
+]

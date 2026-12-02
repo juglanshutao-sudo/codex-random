@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-423832b170-P07",
+  "batch_id": "20261201-423832b170",
+  "slot": "P07",
+  "title": "JATS Thread",
+  "category": "C",
+  "owner": "/root/p07",
+  "path": "jats-thread--423832--p07",
+  "version": "V3",
+  "status": "研发与独立复验通过",
+  "purpose": "期刊制作人员检查排版前跨引用",
+  "main_user_action": "期刊制作人员检查排版前跨引用",
+  "core_mechanism": "以 rid 的 IDREFS 建有向图并核对目标类型、重复 ID 和多目标引用",
+  "keywords": [
+    "JATS",
+    "XML",
+    "journal production",
+    "xref",
+    "IDREFS",
+    "PMC",
+    "XPath"
+  ],
+  "technology": "Python 3 standard-library CLI with Expat",
+  "exploration": false,
+  "demand_driven": true,
+  "demand_evidence": "README.md",
+  "demo": "examples/galley.xml",
+  "run": "python jats_thread.py examples/galley.xml --links",
+  "review": "REVIEW.md",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p08",
+      "role": "functional",
+      "path": "_lab/batches/20261201-423832b170/reviews/P07-functional.md"
+    }
+  ],
+  "test_command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "verified_files": {
+    "evidence/pilot.py": "27d3ad9f0e326371e23b8e412c816ed98ce079775188390bc9f05558e233a9f5",
+    "evidence/v0.txt": "4665a04f696d5d573114f4250424e7d6acab43c0a25d70aa5a944ec9a3512eb1",
+    "evidence/v1-demo.txt": "d404885bb4dda21f645cbbaf8fc7d89b211a718790661017416eb354a76dd093",
+    "evidence/v1-tests.txt": "2e6a90cfa7722b25a16196b12d65327c249bdf5c5f674383090fca4e4a6f0829",
+    "evidence/v1.sha256": "221df5c73594ac2019c65941ad99415fdf3343ba34d889b1b631bd8ac1aee255",
+    "evidence/v2-tests.txt": "3bff7e49045ae522415f66f1ae87852b76493abbafc91bc4f27429f4dcb14d0e",
+    "evidence/v2.sha256": "c77e8deee0b6b6643b66d90153477a7e70896ff17fe882a14fdf1021e2807980",
+    "evidence/v3-elife-pmc.txt": "f27a729fec9d3ec4f183cc9172465cfd3e1be97f21801659f3a4d583a825d89a",
+    "evidence/v3-pmc.txt": "2f578a43a55c38508780bd5d5f88fcef7391604edee4bbd47894138ba3eca767",
+    "evidence/v3-repaired.txt": "8f77786827ae879ac7b800079bc03041e05d3e19a4770b4301b177c6aba08088",
+    "evidence/v3-tests.txt": "95fea76410dda702576e51065ba5f24ae2ab20477172f40fa3faaad711aa5e04",
+    "evidence/v3-xpath.txt": "d8a368f6c578b462e039d80b8c581f59434b89bbbea4cb34d9aa06cf85b360b6",
+    "evidence/v3.sha256": "666e66a35bd4b1c8825b83d56407cfde72dd9dfc92e63a696f41f4628261d549",
+    "evidence/xpath_oracle.py": "db53ca4abc34f67e743709ac7aa7efbb203a8ae4bca23efa6a3f45db2b32e968",
+    "examples/elife-00799-v2.xml": "75a653fe6dbeb7def2adaf48f610b936e8db72e46a5b275c4d7cb95090856877",
+    "examples/galley-repaired.xml": "5017fbb3b35bc094837b69828b0c75c19dc52e9ea69f81adbb5bba6659603b71",
+    "examples/galley.xml": "f53b30e25966224c2747b3b3b1ea4e84cec05b025a8f4be6199895d1e2dc87bd",
+    "jats_thread.py": "5365701d631e919ac4b1ed897544735f564777cbb0ff09cdd4a8c95e0e205754",
+    "tests/test_audit.py": "2bf1bd4679374c9a98dba06d6e84c597de93328344b0785e559f7d306798c17b",
+    "tests/test_profile.py": "6962f6a7405582ce2f65303eb6e0ee40db00d2734c3f39a6fdcd549631f7d97b"
+  },
+  "stages": {
+    "V0": "evidence/v0.txt",
+    "V1": "evidence/v1-tests.txt",
+    "V2": "evidence/v2-tests.txt",
+    "V3": "evidence/v3-xpath.txt"
+  },
+  "source_licensing": "Bundled real editorial © 2013 Schekman et al., Creative Commons Attribution 3.0. See README and the XML license element.",
+  "limitations": "审计一篇文章内的 xref，包含四项 PMC callout 规则。DTD 校验、全文 PMC 样式和外部资源检验另需专用验证器。",
+  "project_path": "jats-thread--423832--p07",
+  "inputs_outputs": "JATS XML → 定位到文章节点的编辑单",
+  "exploratory": false,
+  "verified_code_commit": "9462ac3cfb1bbf80988e56664abe3438a47dcbed"
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "title": "Lamp sweep",
+  "caption": "Sweep the point light past two cut-paper diamonds at different depths.",
+  "duration": 3,
+  "screen": {"width": 360, "height": 220, "z": 10},
+  "lamp": [
+    {"t": 0, "position": [230, 110, 0]},
+    {"t": 1.5, "position": [100, 110, 0]}
+  ],
+  "occluders": [
+    {
+      "id": "far",
+      "fill": "#674451",
+      "points": [[0, -26], [32, 0], [0, 26], [-32, 0]],
+      "keys": [{"t": 0, "position": [225, 100, 8]}]
+    },
+    {
+      "id": "near",
+      "points": [[0, -26], [32, 0], [0, 26], [-32, 0]],
+      "keys": [{"t": 0, "position": [173, 130, 5]}]
+    }
+  ],
+  "frames": [0, 0.75, 1.5, 2.25]
+}

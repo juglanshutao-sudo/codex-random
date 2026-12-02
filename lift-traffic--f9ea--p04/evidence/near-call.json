@@ -1,0 +1,66 @@
+{
+  "nearest": {
+    "summary": {
+      "passengers": 3,
+      "p95_wait_s": 57.0,
+      "mean_wait_s": 26.333333333333332,
+      "max_wait_s": 57.0,
+      "p95_journey_s": 64.0,
+      "mean_journey_s": 37.333333333333336,
+      "long_fraction": 0.0,
+      "waiting_at_cutoff": 0,
+      "in_car_at_cutoff": 0,
+      "distance_floors": 15,
+      "seat_load_fraction": 0.07777777777777778,
+      "peak_load": 1,
+      "stops": 6,
+      "last_exit_s": 65.0
+    },
+    "board_exit_ms_by_id": {
+      "0": [
+        0,
+        16000
+      ],
+      "1": [
+        23000,
+        33000
+      ],
+      "2": [
+        58000,
+        65000
+      ]
+    }
+  },
+  "sweep": {
+    "summary": {
+      "passengers": 3,
+      "p95_wait_s": 60.0,
+      "mean_wait_s": 30.333333333333332,
+      "max_wait_s": 60.0,
+      "p95_journey_s": 70.0,
+      "mean_journey_s": 41.333333333333336,
+      "long_fraction": 0.0,
+      "waiting_at_cutoff": 0,
+      "in_car_at_cutoff": 0,
+      "distance_floors": 17,
+      "seat_load_fraction": 0.06862745098039216,
+      "peak_load": 1,
+      "stops": 6,
+      "last_exit_s": 71.0
+    },
+    "board_exit_ms_by_id": {
+      "0": [
+        0,
+        16000
+      ],
+      "2": [
+        32000,
+        39000
+      ],
+      "1": [
+        61000,
+        71000
+      ]
+    }
+  }
+}

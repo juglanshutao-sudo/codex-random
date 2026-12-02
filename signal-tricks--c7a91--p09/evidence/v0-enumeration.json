@@ -1,0 +1,1892 @@
+[
+  {
+    "id": "north",
+    "distinct": 6,
+    "legalOrders": 8,
+    "maskChecks": 192,
+    "trials": [
+      {
+        "target": "LLWLL",
+        "count": 1,
+        "route": [
+          "F1",
+          "T2",
+          "T9",
+          "F8",
+          "R8"
+        ],
+        "min": 3,
+        "optimal": [
+          19,
+          21
+        ],
+        "witnesses": {
+          "19": [
+            {
+              "removed": 1,
+              "alternative": "WLWLL",
+              "route": [
+                "F8",
+                "T2",
+                "T9",
+                "F1",
+                "R8"
+              ]
+            },
+            {
+              "removed": 2,
+              "alternative": "LWLLL",
+              "route": [
+                "F1",
+                "T9",
+                "T2",
+                "F8",
+                "R8"
+              ]
+            },
+            {
+              "removed": 5,
+              "alternative": "LLWLW",
+              "route": [
+                "F1",
+                "T2",
+                "T9",
+                "R8",
+                "F8"
+              ]
+            }
+          ],
+          "21": [
+            {
+              "removed": 1,
+              "alternative": "WLWLL",
+              "route": [
+                "F8",
+                "T2",
+                "T9",
+                "F1",
+                "R8"
+              ]
+            },
+            {
+              "removed": 3,
+              "alternative": "LWLLL",
+              "route": [
+                "F1",
+                "T9",
+                "T2",
+                "F8",
+                "R8"
+              ]
+            },
+            {
+              "removed": 5,
+              "alternative": "LLWLW",
+              "route": [
+                "F1",
+                "T2",
+                "T9",
+                "R8",
+                "F8"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "LLWLW",
+        "count": 1,
+        "route": [
+          "F1",
+          "T2",
+          "T9",
+          "R8",
+          "F8"
+        ],
+        "min": 2,
+        "optimal": [
+          18,
+          20
+        ],
+        "witnesses": {
+          "18": [
+            {
+              "removed": 2,
+              "alternative": "LWLLW",
+              "route": [
+                "F1",
+                "T9",
+                "T2",
+                "R8",
+                "F8"
+              ]
+            },
+            {
+              "removed": 5,
+              "alternative": "LLWLL",
+              "route": [
+                "F1",
+                "T2",
+                "T9",
+                "F8",
+                "R8"
+              ]
+            }
+          ],
+          "20": [
+            {
+              "removed": 3,
+              "alternative": "LWLLW",
+              "route": [
+                "F1",
+                "T9",
+                "T2",
+                "R8",
+                "F8"
+              ]
+            },
+            {
+              "removed": 5,
+              "alternative": "LLWLL",
+              "route": [
+                "F1",
+                "T2",
+                "T9",
+                "F8",
+                "R8"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "LWLLL",
+        "count": 1,
+        "route": [
+          "F1",
+          "T9",
+          "T2",
+          "F8",
+          "R8"
+        ],
+        "min": 3,
+        "optimal": [
+          19,
+          21
+        ],
+        "witnesses": {
+          "19": [
+            {
+              "removed": 1,
+              "alternative": "WWLLL",
+              "route": [
+                "F8",
+                "T9",
+                "T2",
+                "F1",
+                "R8"
+              ]
+            },
+            {
+              "removed": 2,
+              "alternative": "LLWLL",
+              "route": [
+                "F1",
+                "T2",
+                "T9",
+                "F8",
+                "R8"
+              ]
+            },
+            {
+              "removed": 5,
+              "alternative": "LWLLW",
+              "route": [
+                "F1",
+                "T9",
+                "T2",
+                "R8",
+                "F8"
+              ]
+            }
+          ],
+          "21": [
+            {
+              "removed": 1,
+              "alternative": "WWLLL",
+              "route": [
+                "F8",
+                "T9",
+                "T2",
+                "F1",
+                "R8"
+              ]
+            },
+            {
+              "removed": 3,
+              "alternative": "LLWLL",
+              "route": [
+                "F1",
+                "T2",
+                "T9",
+                "F8",
+                "R8"
+              ]
+            },
+            {
+              "removed": 5,
+              "alternative": "LWLLW",
+              "route": [
+                "F1",
+                "T9",
+                "T2",
+                "R8",
+                "F8"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "LWLLW",
+        "count": 1,
+        "route": [
+          "F1",
+          "T9",
+          "T2",
+          "R8",
+          "F8"
+        ],
+        "min": 2,
+        "optimal": [
+          18,
+          20
+        ],
+        "witnesses": {
+          "18": [
+            {
+              "removed": 2,
+              "alternative": "LLWLW",
+              "route": [
+                "F1",
+                "T2",
+                "T9",
+                "R8",
+                "F8"
+              ]
+            },
+            {
+              "removed": 5,
+              "alternative": "LWLLL",
+              "route": [
+                "F1",
+                "T9",
+                "T2",
+                "F8",
+                "R8"
+              ]
+            }
+          ],
+          "20": [
+            {
+              "removed": 3,
+              "alternative": "LLWLW",
+              "route": [
+                "F1",
+                "T2",
+                "T9",
+                "R8",
+                "F8"
+              ]
+            },
+            {
+              "removed": 5,
+              "alternative": "LWLLL",
+              "route": [
+                "F1",
+                "T9",
+                "T2",
+                "F8",
+                "R8"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "WLWLL",
+        "count": 2,
+        "route": [
+          "F8",
+          "T2",
+          "T9",
+          "F1",
+          "R8"
+        ],
+        "min": 2,
+        "optimal": [
+          3,
+          5
+        ],
+        "witnesses": {
+          "3": [
+            {
+              "removed": 1,
+              "alternative": "LLWLL",
+              "route": [
+                "F1",
+                "T2",
+                "T9",
+                "F8",
+                "R8"
+              ]
+            },
+            {
+              "removed": 2,
+              "alternative": "WWLLL",
+              "route": [
+                "F8",
+                "T9",
+                "T2",
+                "F1",
+                "R8"
+              ]
+            }
+          ],
+          "5": [
+            {
+              "removed": 1,
+              "alternative": "LLWLL",
+              "route": [
+                "F1",
+                "T2",
+                "T9",
+                "F8",
+                "R8"
+              ]
+            },
+            {
+              "removed": 3,
+              "alternative": "WWLLL",
+              "route": [
+                "F8",
+                "T9",
+                "T2",
+                "F1",
+                "R8"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "WWLLL",
+        "count": 2,
+        "route": [
+          "F8",
+          "T9",
+          "T2",
+          "F1",
+          "R8"
+        ],
+        "min": 2,
+        "optimal": [
+          3,
+          5
+        ],
+        "witnesses": {
+          "3": [
+            {
+              "removed": 1,
+              "alternative": "LWLLL",
+              "route": [
+                "F1",
+                "T9",
+                "T2",
+                "F8",
+                "R8"
+              ]
+            },
+            {
+              "removed": 2,
+              "alternative": "WLWLL",
+              "route": [
+                "F8",
+                "T2",
+                "T9",
+                "F1",
+                "R8"
+              ]
+            }
+          ],
+          "5": [
+            {
+              "removed": 1,
+              "alternative": "LWLLL",
+              "route": [
+                "F1",
+                "T9",
+                "T2",
+                "F8",
+                "R8"
+              ]
+            },
+            {
+              "removed": 3,
+              "alternative": "WLWLL",
+              "route": [
+                "F8",
+                "T2",
+                "T9",
+                "F1",
+                "R8"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "sound",
+    "distinct": 5,
+    "legalOrders": 12,
+    "maskChecks": 320,
+    "trials": [
+      {
+        "target": "WWLLWW",
+        "count": 2,
+        "route": [
+          "F7",
+          "T8",
+          "R1",
+          "R3",
+          "F8",
+          "R6"
+        ],
+        "min": 2,
+        "optimal": [
+          12,
+          36
+        ],
+        "witnesses": {
+          "12": [
+            {
+              "removed": 3,
+              "alternative": "WWWLWW",
+              "route": [
+                "F7",
+                "T8",
+                "R3",
+                "R1",
+                "F8",
+                "R6"
+              ]
+            },
+            {
+              "removed": 4,
+              "alternative": "WWLWWL",
+              "route": [
+                "F7",
+                "T8",
+                "R1",
+                "R6",
+                "F8",
+                "R3"
+              ]
+            }
+          ],
+          "36": [
+            {
+              "removed": 3,
+              "alternative": "WWWLWW",
+              "route": [
+                "F7",
+                "T8",
+                "R3",
+                "R1",
+                "F8",
+                "R6"
+              ]
+            },
+            {
+              "removed": 6,
+              "alternative": "WWLWWL",
+              "route": [
+                "F7",
+                "T8",
+                "R1",
+                "R6",
+                "F8",
+                "R3"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "WWLWWL",
+        "count": 2,
+        "route": [
+          "F7",
+          "T8",
+          "R1",
+          "R6",
+          "F8",
+          "R3"
+        ],
+        "min": 2,
+        "optimal": [
+          12,
+          36
+        ],
+        "witnesses": {
+          "12": [
+            {
+              "removed": 3,
+              "alternative": "WWWWWL",
+              "route": [
+                "F7",
+                "T8",
+                "R3",
+                "R6",
+                "F8",
+                "R1"
+              ]
+            },
+            {
+              "removed": 4,
+              "alternative": "WWLLWW",
+              "route": [
+                "F7",
+                "T8",
+                "R1",
+                "R3",
+                "F8",
+                "R6"
+              ]
+            }
+          ],
+          "36": [
+            {
+              "removed": 3,
+              "alternative": "WWWWWL",
+              "route": [
+                "F7",
+                "T8",
+                "R3",
+                "R6",
+                "F8",
+                "R1"
+              ]
+            },
+            {
+              "removed": 6,
+              "alternative": "WWLLWW",
+              "route": [
+                "F7",
+                "T8",
+                "R1",
+                "R3",
+                "F8",
+                "R6"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "WWWLWW",
+        "count": 2,
+        "route": [
+          "F7",
+          "T8",
+          "R3",
+          "R1",
+          "F8",
+          "R6"
+        ],
+        "min": 2,
+        "optimal": [
+          36
+        ],
+        "witnesses": {
+          "36": [
+            {
+              "removed": 3,
+              "alternative": "WWLLWW",
+              "route": [
+                "F7",
+                "T8",
+                "R1",
+                "R3",
+                "F8",
+                "R6"
+              ]
+            },
+            {
+              "removed": 6,
+              "alternative": "WWWWWL",
+              "route": [
+                "F7",
+                "T8",
+                "R3",
+                "R6",
+                "F8",
+                "R1"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "WWWWWL",
+        "count": 2,
+        "route": [
+          "F7",
+          "T8",
+          "R3",
+          "R6",
+          "F8",
+          "R1"
+        ],
+        "min": 2,
+        "optimal": [
+          12
+        ],
+        "witnesses": {
+          "12": [
+            {
+              "removed": 3,
+              "alternative": "WWLWWL",
+              "route": [
+                "F7",
+                "T8",
+                "R1",
+                "R6",
+                "F8",
+                "R3"
+              ]
+            },
+            {
+              "removed": 4,
+              "alternative": "WWWLWW",
+              "route": [
+                "F7",
+                "T8",
+                "R3",
+                "R1",
+                "F8",
+                "R6"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "WWWLWL",
+        "count": 4,
+        "route": [
+          "F7",
+          "T8",
+          "R6",
+          "R1",
+          "F8",
+          "R3"
+        ],
+        "min": 2,
+        "optimal": [
+          40
+        ],
+        "witnesses": {
+          "40": [
+            {
+              "removed": 4,
+              "alternative": "WWLWWL",
+              "route": [
+                "F7",
+                "T8",
+                "R1",
+                "R6",
+                "F8",
+                "R3"
+              ]
+            },
+            {
+              "removed": 6,
+              "alternative": "WWLLWW",
+              "route": [
+                "F7",
+                "T8",
+                "R1",
+                "R3",
+                "F8",
+                "R6"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "cape",
+    "distinct": 15,
+    "legalOrders": 36,
+    "maskChecks": 1920,
+    "trials": [
+      {
+        "target": "LLWLLLW",
+        "count": 2,
+        "route": [
+          "F1",
+          "F5",
+          "F9",
+          "R1",
+          "T8",
+          "R2",
+          "R9"
+        ],
+        "min": 3,
+        "optimal": [
+          67
+        ],
+        "witnesses": {
+          "67": [
+            {
+              "removed": 1,
+              "alternative": "WLWLLLW",
+              "route": [
+                "F5",
+                "F1",
+                "F9",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            },
+            {
+              "removed": 2,
+              "alternative": "LWWLLLW",
+              "route": [
+                "F1",
+                "F9",
+                "F5",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            },
+            {
+              "removed": 7,
+              "alternative": "LLWLLWL",
+              "route": [
+                "F1",
+                "F5",
+                "F9",
+                "R1",
+                "T8",
+                "R9",
+                "R2"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "LLWLLWL",
+        "count": 2,
+        "route": [
+          "F1",
+          "F5",
+          "F9",
+          "R1",
+          "T8",
+          "R9",
+          "R2"
+        ],
+        "min": 3,
+        "optimal": [
+          35
+        ],
+        "witnesses": {
+          "35": [
+            {
+              "removed": 1,
+              "alternative": "WLWLLWL",
+              "route": [
+                "F5",
+                "F1",
+                "F9",
+                "R1",
+                "T8",
+                "R9",
+                "R2"
+              ]
+            },
+            {
+              "removed": 2,
+              "alternative": "LWWLLWL",
+              "route": [
+                "F1",
+                "F9",
+                "F5",
+                "R1",
+                "T8",
+                "R9",
+                "R2"
+              ]
+            },
+            {
+              "removed": 6,
+              "alternative": "LLWLLLW",
+              "route": [
+                "F1",
+                "F5",
+                "F9",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "LLWWLLL",
+        "count": 2,
+        "route": [
+          "F1",
+          "F5",
+          "F9",
+          "R9",
+          "T8",
+          "R1",
+          "R2"
+        ],
+        "min": 3,
+        "optimal": [
+          11
+        ],
+        "witnesses": {
+          "11": [
+            {
+              "removed": 1,
+              "alternative": "WLWWLLL",
+              "route": [
+                "F5",
+                "F1",
+                "F9",
+                "R9",
+                "T8",
+                "R1",
+                "R2"
+              ]
+            },
+            {
+              "removed": 2,
+              "alternative": "LWWWLLL",
+              "route": [
+                "F1",
+                "F9",
+                "F5",
+                "R9",
+                "T8",
+                "R1",
+                "R2"
+              ]
+            },
+            {
+              "removed": 4,
+              "alternative": "LLWLLLW",
+              "route": [
+                "F1",
+                "F5",
+                "F9",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "LWWLLLW",
+        "count": 2,
+        "route": [
+          "F1",
+          "F9",
+          "F5",
+          "R1",
+          "T8",
+          "R2",
+          "R9"
+        ],
+        "min": 3,
+        "optimal": [
+          67,
+          70
+        ],
+        "witnesses": {
+          "67": [
+            {
+              "removed": 1,
+              "alternative": "WWLLLLW",
+              "route": [
+                "F5",
+                "F9",
+                "F1",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            },
+            {
+              "removed": 2,
+              "alternative": "LLWLLLW",
+              "route": [
+                "F1",
+                "F5",
+                "F9",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            },
+            {
+              "removed": 7,
+              "alternative": "LWWLLWL",
+              "route": [
+                "F1",
+                "F9",
+                "F5",
+                "R1",
+                "T8",
+                "R9",
+                "R2"
+              ]
+            }
+          ],
+          "70": [
+            {
+              "removed": 2,
+              "alternative": "LLWLLLW",
+              "route": [
+                "F1",
+                "F5",
+                "F9",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            },
+            {
+              "removed": 3,
+              "alternative": "WWLLLLW",
+              "route": [
+                "F5",
+                "F9",
+                "F1",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            },
+            {
+              "removed": 7,
+              "alternative": "LWWLLWL",
+              "route": [
+                "F1",
+                "F9",
+                "F5",
+                "R1",
+                "T8",
+                "R9",
+                "R2"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "LWWLLWL",
+        "count": 2,
+        "route": [
+          "F1",
+          "F9",
+          "F5",
+          "R1",
+          "T8",
+          "R9",
+          "R2"
+        ],
+        "min": 3,
+        "optimal": [
+          35,
+          38
+        ],
+        "witnesses": {
+          "35": [
+            {
+              "removed": 1,
+              "alternative": "WWLLLWL",
+              "route": [
+                "F5",
+                "F9",
+                "F1",
+                "R1",
+                "T8",
+                "R9",
+                "R2"
+              ]
+            },
+            {
+              "removed": 2,
+              "alternative": "LLWLLWL",
+              "route": [
+                "F1",
+                "F5",
+                "F9",
+                "R1",
+                "T8",
+                "R9",
+                "R2"
+              ]
+            },
+            {
+              "removed": 6,
+              "alternative": "LWWLLLW",
+              "route": [
+                "F1",
+                "F9",
+                "F5",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            }
+          ],
+          "38": [
+            {
+              "removed": 2,
+              "alternative": "LLWLLWL",
+              "route": [
+                "F1",
+                "F5",
+                "F9",
+                "R1",
+                "T8",
+                "R9",
+                "R2"
+              ]
+            },
+            {
+              "removed": 3,
+              "alternative": "WWLLLWL",
+              "route": [
+                "F5",
+                "F9",
+                "F1",
+                "R1",
+                "T8",
+                "R9",
+                "R2"
+              ]
+            },
+            {
+              "removed": 6,
+              "alternative": "LWWLLLW",
+              "route": [
+                "F1",
+                "F9",
+                "F5",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "LWWWLLL",
+        "count": 2,
+        "route": [
+          "F1",
+          "F9",
+          "F5",
+          "R9",
+          "T8",
+          "R1",
+          "R2"
+        ],
+        "min": 3,
+        "optimal": [
+          11,
+          14
+        ],
+        "witnesses": {
+          "11": [
+            {
+              "removed": 1,
+              "alternative": "WWLWLLL",
+              "route": [
+                "F5",
+                "F9",
+                "F1",
+                "R9",
+                "T8",
+                "R1",
+                "R2"
+              ]
+            },
+            {
+              "removed": 2,
+              "alternative": "LLWWLLL",
+              "route": [
+                "F1",
+                "F5",
+                "F9",
+                "R9",
+                "T8",
+                "R1",
+                "R2"
+              ]
+            },
+            {
+              "removed": 4,
+              "alternative": "LWWLLLW",
+              "route": [
+                "F1",
+                "F9",
+                "F5",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            }
+          ],
+          "14": [
+            {
+              "removed": 2,
+              "alternative": "LLWWLLL",
+              "route": [
+                "F1",
+                "F5",
+                "F9",
+                "R9",
+                "T8",
+                "R1",
+                "R2"
+              ]
+            },
+            {
+              "removed": 3,
+              "alternative": "WWLWLLL",
+              "route": [
+                "F5",
+                "F9",
+                "F1",
+                "R9",
+                "T8",
+                "R1",
+                "R2"
+              ]
+            },
+            {
+              "removed": 4,
+              "alternative": "LWWLLLW",
+              "route": [
+                "F1",
+                "F9",
+                "F5",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "WLWLLLW",
+        "count": 4,
+        "route": [
+          "F5",
+          "F1",
+          "F9",
+          "R1",
+          "T8",
+          "R2",
+          "R9"
+        ],
+        "min": 3,
+        "optimal": [
+          69
+        ],
+        "witnesses": {
+          "69": [
+            {
+              "removed": 1,
+              "alternative": "LLWLLLW",
+              "route": [
+                "F1",
+                "F5",
+                "F9",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            },
+            {
+              "removed": 3,
+              "alternative": "WWLLLLW",
+              "route": [
+                "F5",
+                "F9",
+                "F1",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            },
+            {
+              "removed": 7,
+              "alternative": "WLWLLWL",
+              "route": [
+                "F5",
+                "F1",
+                "F9",
+                "R1",
+                "T8",
+                "R9",
+                "R2"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "WLWLLWL",
+        "count": 4,
+        "route": [
+          "F5",
+          "F1",
+          "F9",
+          "R1",
+          "T8",
+          "R9",
+          "R2"
+        ],
+        "min": 3,
+        "optimal": [
+          37
+        ],
+        "witnesses": {
+          "37": [
+            {
+              "removed": 1,
+              "alternative": "LLWLLWL",
+              "route": [
+                "F1",
+                "F5",
+                "F9",
+                "R1",
+                "T8",
+                "R9",
+                "R2"
+              ]
+            },
+            {
+              "removed": 3,
+              "alternative": "WWLLLWL",
+              "route": [
+                "F5",
+                "F9",
+                "F1",
+                "R1",
+                "T8",
+                "R9",
+                "R2"
+              ]
+            },
+            {
+              "removed": 6,
+              "alternative": "WLWLLLW",
+              "route": [
+                "F5",
+                "F1",
+                "F9",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "WLWWLLL",
+        "count": 4,
+        "route": [
+          "F5",
+          "F1",
+          "F9",
+          "R9",
+          "T8",
+          "R1",
+          "R2"
+        ],
+        "min": 3,
+        "optimal": [
+          13
+        ],
+        "witnesses": {
+          "13": [
+            {
+              "removed": 1,
+              "alternative": "LLWWLLL",
+              "route": [
+                "F1",
+                "F5",
+                "F9",
+                "R9",
+                "T8",
+                "R1",
+                "R2"
+              ]
+            },
+            {
+              "removed": 3,
+              "alternative": "WWLWLLL",
+              "route": [
+                "F5",
+                "F9",
+                "F1",
+                "R9",
+                "T8",
+                "R1",
+                "R2"
+              ]
+            },
+            {
+              "removed": 4,
+              "alternative": "WLWLLLW",
+              "route": [
+                "F5",
+                "F1",
+                "F9",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "WWLLLLW",
+        "count": 2,
+        "route": [
+          "F5",
+          "F9",
+          "F1",
+          "R1",
+          "T8",
+          "R2",
+          "R9"
+        ],
+        "min": 3,
+        "optimal": [
+          67,
+          70
+        ],
+        "witnesses": {
+          "67": [
+            {
+              "removed": 1,
+              "alternative": "LWWLLLW",
+              "route": [
+                "F1",
+                "F9",
+                "F5",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            },
+            {
+              "removed": 2,
+              "alternative": "WLWLLLW",
+              "route": [
+                "F5",
+                "F1",
+                "F9",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            },
+            {
+              "removed": 7,
+              "alternative": "WWLLLWL",
+              "route": [
+                "F5",
+                "F9",
+                "F1",
+                "R1",
+                "T8",
+                "R9",
+                "R2"
+              ]
+            }
+          ],
+          "70": [
+            {
+              "removed": 2,
+              "alternative": "WLLLLLW",
+              "route": [
+                "F9",
+                "F5",
+                "F1",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            },
+            {
+              "removed": 3,
+              "alternative": "LWWLLLW",
+              "route": [
+                "F1",
+                "F9",
+                "F5",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            },
+            {
+              "removed": 7,
+              "alternative": "WWLLLWL",
+              "route": [
+                "F5",
+                "F9",
+                "F1",
+                "R1",
+                "T8",
+                "R9",
+                "R2"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "WWLLLWL",
+        "count": 2,
+        "route": [
+          "F5",
+          "F9",
+          "F1",
+          "R1",
+          "T8",
+          "R9",
+          "R2"
+        ],
+        "min": 3,
+        "optimal": [
+          35,
+          38
+        ],
+        "witnesses": {
+          "35": [
+            {
+              "removed": 1,
+              "alternative": "LWWLLWL",
+              "route": [
+                "F1",
+                "F9",
+                "F5",
+                "R1",
+                "T8",
+                "R9",
+                "R2"
+              ]
+            },
+            {
+              "removed": 2,
+              "alternative": "WLWLLWL",
+              "route": [
+                "F5",
+                "F1",
+                "F9",
+                "R1",
+                "T8",
+                "R9",
+                "R2"
+              ]
+            },
+            {
+              "removed": 6,
+              "alternative": "WWLLLLW",
+              "route": [
+                "F5",
+                "F9",
+                "F1",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            }
+          ],
+          "38": [
+            {
+              "removed": 2,
+              "alternative": "WLLLLWL",
+              "route": [
+                "F9",
+                "F5",
+                "F1",
+                "R1",
+                "T8",
+                "R9",
+                "R2"
+              ]
+            },
+            {
+              "removed": 3,
+              "alternative": "LWWLLWL",
+              "route": [
+                "F1",
+                "F9",
+                "F5",
+                "R1",
+                "T8",
+                "R9",
+                "R2"
+              ]
+            },
+            {
+              "removed": 6,
+              "alternative": "WWLLLLW",
+              "route": [
+                "F5",
+                "F9",
+                "F1",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "WWLWLLL",
+        "count": 2,
+        "route": [
+          "F5",
+          "F9",
+          "F1",
+          "R9",
+          "T8",
+          "R1",
+          "R2"
+        ],
+        "min": 3,
+        "optimal": [
+          11,
+          14
+        ],
+        "witnesses": {
+          "11": [
+            {
+              "removed": 1,
+              "alternative": "LWWWLLL",
+              "route": [
+                "F1",
+                "F9",
+                "F5",
+                "R9",
+                "T8",
+                "R1",
+                "R2"
+              ]
+            },
+            {
+              "removed": 2,
+              "alternative": "WLWWLLL",
+              "route": [
+                "F5",
+                "F1",
+                "F9",
+                "R9",
+                "T8",
+                "R1",
+                "R2"
+              ]
+            },
+            {
+              "removed": 4,
+              "alternative": "WWLLLLW",
+              "route": [
+                "F5",
+                "F9",
+                "F1",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            }
+          ],
+          "14": [
+            {
+              "removed": 2,
+              "alternative": "WLLWLLL",
+              "route": [
+                "F9",
+                "F5",
+                "F1",
+                "R9",
+                "T8",
+                "R1",
+                "R2"
+              ]
+            },
+            {
+              "removed": 3,
+              "alternative": "LWWWLLL",
+              "route": [
+                "F1",
+                "F9",
+                "F5",
+                "R9",
+                "T8",
+                "R1",
+                "R2"
+              ]
+            },
+            {
+              "removed": 4,
+              "alternative": "WWLLLLW",
+              "route": [
+                "F5",
+                "F9",
+                "F1",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "WLLLLLW",
+        "count": 2,
+        "route": [
+          "F9",
+          "F5",
+          "F1",
+          "R1",
+          "T8",
+          "R2",
+          "R9"
+        ],
+        "min": 3,
+        "optimal": [
+          70
+        ],
+        "witnesses": {
+          "70": [
+            {
+              "removed": 2,
+              "alternative": "WWLLLLW",
+              "route": [
+                "F5",
+                "F9",
+                "F1",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            },
+            {
+              "removed": 3,
+              "alternative": "LLWLLLW",
+              "route": [
+                "F1",
+                "F5",
+                "F9",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            },
+            {
+              "removed": 7,
+              "alternative": "WLLLLWL",
+              "route": [
+                "F9",
+                "F5",
+                "F1",
+                "R1",
+                "T8",
+                "R9",
+                "R2"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "WLLLLWL",
+        "count": 2,
+        "route": [
+          "F9",
+          "F5",
+          "F1",
+          "R1",
+          "T8",
+          "R9",
+          "R2"
+        ],
+        "min": 3,
+        "optimal": [
+          38
+        ],
+        "witnesses": {
+          "38": [
+            {
+              "removed": 2,
+              "alternative": "WWLLLWL",
+              "route": [
+                "F5",
+                "F9",
+                "F1",
+                "R1",
+                "T8",
+                "R9",
+                "R2"
+              ]
+            },
+            {
+              "removed": 3,
+              "alternative": "LLWLLWL",
+              "route": [
+                "F1",
+                "F5",
+                "F9",
+                "R1",
+                "T8",
+                "R9",
+                "R2"
+              ]
+            },
+            {
+              "removed": 6,
+              "alternative": "WLLLLLW",
+              "route": [
+                "F9",
+                "F5",
+                "F1",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "target": "WLLWLLL",
+        "count": 2,
+        "route": [
+          "F9",
+          "F5",
+          "F1",
+          "R9",
+          "T8",
+          "R1",
+          "R2"
+        ],
+        "min": 3,
+        "optimal": [
+          14
+        ],
+        "witnesses": {
+          "14": [
+            {
+              "removed": 2,
+              "alternative": "WWLWLLL",
+              "route": [
+                "F5",
+                "F9",
+                "F1",
+                "R9",
+                "T8",
+                "R1",
+                "R2"
+              ]
+            },
+            {
+              "removed": 3,
+              "alternative": "LLWWLLL",
+              "route": [
+                "F1",
+                "F5",
+                "F9",
+                "R9",
+                "T8",
+                "R1",
+                "R2"
+              ]
+            },
+            {
+              "removed": 4,
+              "alternative": "WLLLLLW",
+              "route": [
+                "F9",
+                "F5",
+                "F1",
+                "R1",
+                "T8",
+                "R2",
+                "R9"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

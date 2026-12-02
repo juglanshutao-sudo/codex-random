@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:z="urn:sensor"
+     xmlns:s="urn:root" xmlns:alt="urn:segment"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.1" creator="Trace Breaks">
+  <trk><trkseg xmlns:s="urn:segment">
+    <trkpt lat="0" lon="170"><time>2025-01-01T23:59:00Z</time></trkpt>
+    <trkpt lat=".0001" lon="170"><time>2025-01-01T24:00:00Z</time></trkpt>
+    <trkpt lat=".02" lon="170"><time>2025-01-02T00:10:00Z</time>
+      <extensions><z:reading xsi:type="s:Observation">17</z:reading></extensions></trkpt>
+    <trkpt lat="1" lon="170"><time>2025-01-02T00:10:01Z</time>
+      <extensions xmlns:v="urn:segment"><z:reading xsi:type="v:Observation">18</z:reading></extensions></trkpt>
+    <trkpt lat="1" lon="170"><time>2025-01-02T00:09:59Z</time>
+      <extensions xmlns:s="urn:point"><z:reading xsi:type="s:Observation">19</z:reading></extensions></trkpt>
+  </trkseg></trk>
+</gpx>

@@ -1,0 +1,17 @@
+AAAA
+Four-shaft rising shed. Thread left to right; first pick at bottom.
+Letter order: A A A A
+Encoded shafts: 1 1 1 1
+Thread this unit 3 times: 1 2 1 2 1 2 1 2
+Treadle 1: lift 1 2
+Treadle 2: lift 2 3
+Treadle 3: lift 3 4
+Treadle 4: lift 4 1
+Cycle treadles: 1 2 3 4 1 1
+Parity bridges (1-based):
+End 2: insert shaft 2 after letter 1; neighbors 1 and 1 have equal parity.
+End 4: insert shaft 2 after letter 2; neighbors 1 and 1 have equal parity.
+End 6: insert shaft 2 after letter 3; neighbors 1 and 1 have equal parity.
+End 8: insert shaft 2 after letter 4; neighbors 1 and 1 have equal parity. Repeat seam.
+Float ledger: see draft.json. Length null = unbounded across repeats.
+Warp line = end numbered from left; start = pick from bottom. Weft line = pick from bottom; start = end from left.

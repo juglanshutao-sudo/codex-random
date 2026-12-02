@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-423832b170",
+  "project_id": "20261201-423832b170-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "project_path": "coupon-observatory--423832--p04",
+  "title": "Coupon Observatory",
+  "category": "F",
+  "purpose": "研究者估计下一次抽到新类别的条件概率",
+  "main_user_action": "研究者估计下一次抽到新类别的条件概率",
+  "core_mechanism": "单例概率质量估计与已知支持集基线配对对照",
+  "inputs_outputs": "频次与概率向量 → 遗漏质量校准和风险",
+  "exploratory": true,
+  "version": "V3",
+  "status": "研发与独立复验通过",
+  "verified_code_commit": "8851c7e3d63d0e2461c8100cc02c78478dee540b",
+  "verified_files": {
+    "compare.py": "6c22a6e4024bba3fcddc3dc5775092b33e905f30e2d54b956dbcc766eb406071",
+    "evidence/comparison.csv": "b4a4503ebce592c93c49d8ebffb2986bbc70dfd0e9c78fd773bcbacf8a1c543b",
+    "evidence/exact.csv": "e675c5fc9abc66be260b8e5709ee665d33746da32230e463279584a2c471e585",
+    "evidence/pilot.py": "9b48d877e47d66d369bfcd84d3fa0054e65ed2481f4775be2e3547b452ac3f4a",
+    "evidence/pilot.txt": "1d78ab161054ba610f0ec29e5337072866430f9115a0f2602b86104be97f890c",
+    "evidence/reference/paired.csv": "adbed107d153244bd878da6a445d1ad35a119cf40b9870837a8b4bbd33417d3d",
+    "evidence/reference/run.json": "dc35eda1364fcbd9f56c289711b6339ae1424f9a52c8e911f1992709549d99eb",
+    "evidence/reference/summary.csv": "dfa9a1dd96fc223d35c87e8ba9798d87890f54bc0c9002bfdbf105270b364691",
+    "evidence/reference/trials.csv.gz": "58a52c4fb447d9007ee5000fea86a7f19446898ff0e47a02213c10bb7237f8fe",
+    "evidence/replay.json": "e0ff80dbcd165e5f1b3c0e12988669f73c27079960d5cd0ee392772da563191f",
+    "evidence/risk.png": "8042d329b2ecc9e136b3647fb408ea690132677623a2905d6985e5c9b76543d4",
+    "figure.py": "97c793189a740a7d65d7ecbfd57e434b1f0cc696ee4b2ebe263f01ab68e1e3ec",
+    "finite_risk.py": "8561ba880c5377c83e6b4a6104c54058849163a2c1398997a9dfc8010aad3bb9",
+    "observatory.py": "6c408a080408d6a9d6f822d7e6cc20d4eccf7fc4689e396ee67bd81aef5b9d2a",
+    "test_risk.py": "10f1154e92c2be387945bcd9fce61951af6e37b217e0b8312d9584b059db3c97",
+    "test_study.py": "32e42e0d7e2797d917606ae762f121670ecfc0c804acd7704ab945083e7211cf"
+  },
+  "demo": "evidence/risk.png",
+  "run": "python observatory.py replay --family head80 --size 32 --rep 0 --symbols",
+  "review": "REVIEW.md",
+  "test_command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "-v"
+  ],
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p01",
+      "role": "literature",
+      "path": "_lab/batches/20261201-423832b170/reviews/P04-literature.md"
+    },
+    {
+      "reviewer": "/root/p02",
+      "role": "method",
+      "path": "_lab/batches/20261201-423832b170/reviews/P04-method.md"
+    },
+    {
+      "reviewer": "/root/p03",
+      "role": "repro",
+      "path": "_lab/batches/20261201-423832b170/reviews/P04-repro.md"
+    }
+  ],
+  "demand_evidence": null
+}

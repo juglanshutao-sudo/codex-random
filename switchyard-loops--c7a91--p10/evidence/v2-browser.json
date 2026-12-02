@@ -1,0 +1,46 @@
+{
+  "chromium": "156.0.8078.79",
+  "desktop": [
+    1360,
+    900
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "checks": [
+    "First chart displays six target pairs and two fixed tiles",
+    "Accessible tile name exposes both bends of fixed C1",
+    "Accessible tile name exposes both bends of A1 before activation",
+    "Keyboard flip changes the focused tile\u2019s accessible bend pair",
+    "The flipped A1 now takes port A away from L",
+    "Undo restores the accessible pair and its endpoint",
+    "Selected endpoint highlights full route and reports its destination",
+    "Fixed switch is inert",
+    "Arrow navigation advances focus",
+    "Keyboard flips tile",
+    "Reload restores the move",
+    "Undo restores initial count",
+    "Chart 1 is solvable at par using UI hints",
+    "Replay opens on initial board",
+    "Replay begins with B1\u2019s starting orientation",
+    "Forward replay updates B1\u2019s disabled accessible state",
+    "Reverse replay restores B1\u2019s starting bends",
+    "Replay reconstructs exact final matching",
+    "Chart 2 is solvable at par using UI hints",
+    "Chart 3 is solvable at par using UI hints",
+    "Chart 4 is solvable at par using UI hints",
+    "Chart 5 is solvable at par using UI hints",
+    "Seeded variation starts fresh",
+    "Share encodes chart and seed",
+    "Fresh browser opens identical variation",
+    "Invalid share address recovers with feedback",
+    "Corrupt save recovers",
+    "390px layout has no page overflow",
+    "Touch help opens",
+    "Touch selection and flip update",
+    "Restart resets touch session",
+    "No uncaught browser errors"
+  ],
+  "errors": []
+}

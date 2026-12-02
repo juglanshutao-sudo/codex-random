@@ -1,0 +1,256 @@
+{
+  "uniform": {
+    "zero_budget_classic": {
+      "cases": 120,
+      "unresolved": 55,
+      "ffd_theorem": {
+        "verified_at_optimum": 65,
+        "implied_by_interval": 55
+      },
+      "ffd": {
+        "hits": [
+          65,
+          120
+        ],
+        "mean_excess": [
+          0,
+          0.4666666666666667
+        ]
+      },
+      "bfd": {
+        "hits": [
+          65,
+          120
+        ],
+        "mean_excess": [
+          0,
+          0.4666666666666667
+        ]
+      }
+    },
+    "full_budget_residual": {
+      "cases": 120,
+      "unresolved": 0,
+      "ffd_theorem": {
+        "verified_at_optimum": 120
+      },
+      "ffd": {
+        "hits": [
+          120,
+          120
+        ],
+        "mean_excess": [
+          0,
+          0
+        ]
+      },
+      "bfd": {
+        "hits": [
+          120,
+          120
+        ],
+        "mean_excess": [
+          0,
+          0
+        ]
+      }
+    },
+    "paired_cases": 120,
+    "classic_nodes": 1395,
+    "residual_nodes": 1077,
+    "classic_max": 196,
+    "residual_max": 196,
+    "pruned_states": 23,
+    "identical_witness": 120
+  },
+  "threshold": {
+    "zero_budget_classic": {
+      "cases": 120,
+      "unresolved": 47,
+      "ffd_theorem": {
+        "implied_by_interval": 47,
+        "verified_at_optimum": 73
+      },
+      "ffd": {
+        "hits": [
+          73,
+          120
+        ],
+        "mean_excess": [
+          0,
+          0.39166666666666666
+        ]
+      },
+      "bfd": {
+        "hits": [
+          73,
+          120
+        ],
+        "mean_excess": [
+          0,
+          0.39166666666666666
+        ]
+      }
+    },
+    "full_budget_residual": {
+      "cases": 120,
+      "unresolved": 0,
+      "ffd_theorem": {
+        "verified_at_optimum": 120
+      },
+      "ffd": {
+        "hits": [
+          100,
+          100
+        ],
+        "mean_excess": [
+          0.16666666666666666,
+          0.16666666666666666
+        ]
+      },
+      "bfd": {
+        "hits": [
+          100,
+          100
+        ],
+        "mean_excess": [
+          0.16666666666666666,
+          0.16666666666666666
+        ]
+      }
+    },
+    "paired_cases": 120,
+    "classic_nodes": 22886,
+    "residual_nodes": 2797,
+    "classic_max": 2180,
+    "residual_max": 277,
+    "pruned_states": 492,
+    "identical_witness": 120
+  },
+  "triples": {
+    "zero_budget_classic": {
+      "cases": 120,
+      "unresolved": 120,
+      "ffd_theorem": {
+        "implied_by_interval": 120
+      },
+      "ffd": {
+        "hits": [
+          0,
+          120
+        ],
+        "mean_excess": [
+          0,
+          1
+        ]
+      },
+      "bfd": {
+        "hits": [
+          0,
+          120
+        ],
+        "mean_excess": [
+          0,
+          1
+        ]
+      }
+    },
+    "full_budget_residual": {
+      "cases": 120,
+      "unresolved": 0,
+      "ffd_theorem": {
+        "verified_at_optimum": 120
+      },
+      "ffd": {
+        "hits": [
+          0,
+          0
+        ],
+        "mean_excess": [
+          1,
+          1
+        ]
+      },
+      "bfd": {
+        "hits": [
+          0,
+          0
+        ],
+        "mean_excess": [
+          1,
+          1
+        ]
+      }
+    },
+    "paired_cases": 120,
+    "classic_nodes": 2018437,
+    "residual_nodes": 8200,
+    "classic_max": 92566,
+    "residual_max": 282,
+    "pruned_states": 3923,
+    "identical_witness": 120
+  },
+  "pairs": {
+    "zero_budget_classic": {
+      "cases": 120,
+      "unresolved": 0,
+      "ffd_theorem": {
+        "verified_at_optimum": 120
+      },
+      "ffd": {
+        "hits": [
+          120,
+          120
+        ],
+        "mean_excess": [
+          0,
+          0
+        ]
+      },
+      "bfd": {
+        "hits": [
+          120,
+          120
+        ],
+        "mean_excess": [
+          0,
+          0
+        ]
+      }
+    },
+    "full_budget_residual": {
+      "cases": 120,
+      "unresolved": 0,
+      "ffd_theorem": {
+        "verified_at_optimum": 120
+      },
+      "ffd": {
+        "hits": [
+          120,
+          120
+        ],
+        "mean_excess": [
+          0,
+          0
+        ]
+      },
+      "bfd": {
+        "hits": [
+          120,
+          120
+        ],
+        "mean_excess": [
+          0,
+          0
+        ]
+      }
+    },
+    "paired_cases": 120,
+    "classic_nodes": 0,
+    "residual_nodes": 0,
+    "classic_max": 0,
+    "residual_max": 0,
+    "pruned_states": 0,
+    "identical_witness": 120
+  }
+}

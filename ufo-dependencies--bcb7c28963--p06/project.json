@@ -12,10 +12,50 @@
   "title": "UFO 字体源组件闭包",
   "run": "python3 demo.py Quarry.ufo && python3 ufo_deps.py trace Quarry.ufo badge",
   "demo": "evidence/demo-trace.json",
-  "status": "审查中",
-  "version": "V1",
-  "code_revision": "301cd750121541c67e5357d6c06b6b4e3847f0cf",
+  "status": "已完成",
+  "version": "V3",
+  "code_revision": "e513a1e8d8a507ae34851c56ec87d88fa1414c16",
   "exploratory": false,
   "demand_evidence": "https://robofont.com/documentation/how-tos/adding-and-removing-glyphs/",
-  "reviewers": []
+  "reviewers": [
+    {
+      "agent": "/root/tools_review",
+      "role": "档案、生产与设计工具实操",
+      "report": "docs/reviews/tools.md",
+      "version": "e513a1e8d8a507ae34851c56ec87d88fa1414c16"
+    }
+  ],
+  "verified_source_commit": "6fb15820e52d5c214f94ed8092e087166d663b44",
+  "verified_project_tree": "f01c4a8a5cc1ffc64fd1118eee8753d9c5755a2e",
+  "review": "docs/reviews/README.md",
+  "evidence": [
+    {
+      "path": "evidence/demo-trace.json",
+      "sha256": "722f44a49262c34580eebe815874d6ffb6b0fa9abed3c75a52bfdf4322008771"
+    },
+    {
+      "path": "evidence/dejavu.json",
+      "sha256": "ed7c8075da07b78ffe7b890d0e192897e561c6c66da4ed21a1cae4f4f11fde9f"
+    },
+    {
+      "path": "evidence/review-regression-before.txt",
+      "sha256": "75448a68803040f81d4d51c74b17a1dc34ef9ebf118cdfb146d04b5edd9e918f"
+    },
+    {
+      "path": "evidence/review-cases.json",
+      "sha256": "33b85455e4d8a7cb4b0b9b2f0146474a06faf9c0848c6a5417550086c944ae7b"
+    },
+    {
+      "path": "evidence/test-run-reviewed.txt",
+      "sha256": "f8b969964c5b963a449588986502bd6917def70fcc70e40abbe13f5eb1b30236"
+    },
+    {
+      "path": "evidence/dejavu-reviewed.json",
+      "sha256": "ed7c8075da07b78ffe7b890d0e192897e561c6c66da4ed21a1cae4f4f11fde9f"
+    },
+    {
+      "path": "docs/reviews/tools.md",
+      "sha256": "c8ae7c5737d1cd4953b20100658b09a94673652dddeb30de792ebcca0e01f6dc"
+    }
+  ]
 }

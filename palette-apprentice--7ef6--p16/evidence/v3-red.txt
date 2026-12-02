@@ -1,0 +1,28 @@
+test_perceptual_assignment_and_fit_objective (test_palette.CoreTests.test_perceptual_assignment_and_fit_objective) ... ERROR
+test_lab_model_distance_survives_edit_refit_and_apply (test_palette.CliTests.test_lab_model_distance_survives_edit_refit_and_apply) ... FAIL
+
+======================================================================
+ERROR: test_perceptual_assignment_and_fit_objective (test_palette.CoreTests.test_perceptual_assignment_and_fit_objective)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-atlas/palette-apprentice--7ef6--p16/test_palette.py", line 82, in test_perceptual_assignment_and_fit_objective
+    self.assertEqual(map_rgb(a_pixel, [BLACK, navy], distance="rgb")[1].item(), 1)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: map_rgb() got an unexpected keyword argument 'distance'
+
+======================================================================
+FAIL: test_lab_model_distance_survives_edit_refit_and_apply (test_palette.CliTests.test_lab_model_distance_survives_edit_refit_and_apply)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-atlas/palette-apprentice--7ef6--p16/test_palette.py", line 200, in test_lab_model_distance_survives_edit_refit_and_apply
+    self.run_cli("train", ref, "-k", 2, "--distance", "lab",
+  File "/workspace/lab-atlas/palette-apprentice--7ef6--p16/test_palette.py", line 110, in run_cli
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : usage: palette.py [-h] {train,inspect,edit,refit,apply,compare} ...
+palette.py: error: unrecognized arguments: --distance lab
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.177s
+
+FAILED (failures=1, errors=1)

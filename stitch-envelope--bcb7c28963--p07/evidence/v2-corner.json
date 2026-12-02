@@ -1,0 +1,138 @@
+{
+  "schema_version": 2,
+  "file": "edge-corner.dst",
+  "sha256": "760c6407e53b75da532cbad0386b411683aca85fb077d3b2edce673555e872a5",
+  "header": {
+    "LA": [
+      "edge"
+    ]
+  },
+  "notes": [],
+  "tail_bytes": 0,
+  "coordinate_frame": "hoop centre (0,0), +X right +Y up, mm; closed rectangle",
+  "hoop_size_mm": [
+    80.0,
+    80.0
+  ],
+  "placement_mm": [
+    40.2,
+    39.6
+  ],
+  "margin_mm": 0.0,
+  "working_box_mm": [
+    -40.0,
+    -40.0,
+    40.0,
+    40.0
+  ],
+  "design_box_mm": [
+    -0.6,
+    0.0,
+    0.0,
+    0.6
+  ],
+  "placed_box_mm": [
+    39.6,
+    39.6,
+    40.2,
+    40.2
+  ],
+  "record_count": 2,
+  "counts": {
+    "jump": 1,
+    "end": 1
+  },
+  "blocks": [
+    {
+      "block": 1,
+      "first_record": 1,
+      "counts": {
+        "jump": 1,
+        "end": 1
+      },
+      "sewn_mm": 0.0,
+      "jump_mm": 0.849,
+      "last_record": 2
+    }
+  ],
+  "geometry_status": "outside",
+  "outside_record_count": 2,
+  "excursions": [
+    {
+      "first_record": 1,
+      "first_byte": 512,
+      "first_command": "jump",
+      "first_block": 1,
+      "from_mm": [
+        40.2,
+        39.6
+      ],
+      "to_mm": [
+        39.6,
+        40.2
+      ],
+      "first_t": "0",
+      "first_position_mm": [
+        40.2,
+        39.6
+      ],
+      "first_outside_endpoint_mm": [
+        40.2,
+        39.6
+      ],
+      "max_excess_mm": 0.2,
+      "sides": [
+        "right"
+      ],
+      "last_record": 1,
+      "last_t": "1/3",
+      "last_position_mm": [
+        40.0,
+        39.8
+      ],
+      "peak_record": 1,
+      "peak_position_mm": [
+        40.2,
+        39.6
+      ]
+    },
+    {
+      "first_record": 1,
+      "first_byte": 512,
+      "first_command": "jump",
+      "first_block": 1,
+      "from_mm": [
+        40.2,
+        39.6
+      ],
+      "to_mm": [
+        39.6,
+        40.2
+      ],
+      "first_t": "2/3",
+      "first_position_mm": [
+        39.8,
+        40.0
+      ],
+      "first_outside_endpoint_mm": [
+        39.6,
+        40.2
+      ],
+      "max_excess_mm": 0.2,
+      "sides": [
+        "top"
+      ],
+      "last_record": 2,
+      "last_t": "1",
+      "last_position_mm": [
+        39.6,
+        40.2
+      ],
+      "peak_record": 1,
+      "peak_position_mm": [
+        39.6,
+        40.2
+      ]
+    }
+  ]
+}

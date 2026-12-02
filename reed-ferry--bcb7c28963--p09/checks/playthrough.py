@@ -24,6 +24,14 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as folder:
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.goto(URL)
     page.locator('[data-passenger="0"]').click()
+    page.locator("#wait").click()
+    page.reload()
+    page.locator("#undo").click()
+    assert page.locator('[data-passenger="0"]').get_attribute("aria-pressed")=="true"
+    page.locator("#preview").click()
+    page.locator("#dialogBody").get_by_text("最快还需",exact=False).first.wait_for()
+    page.keyboard.press("Escape")
+    assert "0 刻" in page.locator("#clock").inner_text()
     page.screenshot(path=OUT/"desktop.png",full_page=True)
     page.reload()
     assert page.locator('[data-passenger="0"]').get_attribute("aria-pressed")=="true"

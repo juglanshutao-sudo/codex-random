@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "id": "20261202-c7a91-P08",
+  "project_id": "20261202-c7a91-P08",
+  "slot": "P08",
+  "name": "变星观测空档图",
+  "category": "C",
+  "description": "用已知星历诊断多波段实测的相位覆盖情况并给出下一次补测时间窗。",
+  "purpose": "编制观测计划的变星观测者",
+  "main_user_action": "导入本地 AAVSO Extended、选择目标和波段、指定星历和规划时刻，读取各带缺口并审计源行。",
+  "core_mechanism": "有理数折相、按波段对唯一相位做环形相邻差，保留并列和跨零最大弧，将弧投影到日期。",
+  "technical_form": "离线 Python 标准库 CLI，生成 JSON、TSV 和独立 SVG",
+  "keywords": [
+    "AAVSO Extended",
+    "RR Lyrae",
+    "圆周空档",
+    "多波段测光",
+    "观测计划"
+  ],
+  "project_path": "phase-watch--c7a91--p08",
+  "entrypoint": "phase_watch.py",
+  "run": "python3 phase_watch.py examples/sesar-1013184.txt --target 'S82 1013184' --basis JD --epoch 2453640.791375469104 --period 0.614318300907 --out run/stripe82",
+  "test": "python3 -m unittest discover -s tests -v",
+  "version": "3.0.0",
+  "status": "已完成",
+  "evidence": [
+    "evidence/v0-circle.json",
+    "evidence/stripe82/phase.svg",
+    "evidence/stripe82/coverage.json",
+    "evidence/boundaries/coverage.json",
+    "STAGES.md",
+    "evidence/tests-v3.txt",
+    "evidence/one-visit.json"
+  ],
+  "license": "MIT for original software; separately credited observational data",
+  "stage": "V3",
+  "batch_id": "20261202-c7a91",
+  "owner": "/root/p08",
+  "review": "reviews/README.md",
+  "demo": "evidence/stripe82/phase.svg",
+  "independent_review_records": [
+    "reviews/final-tools.md"
+  ]
+}

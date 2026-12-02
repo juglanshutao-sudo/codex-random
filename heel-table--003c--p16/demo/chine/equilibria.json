@@ -1,0 +1,64 @@
+{
+  "sweep_bounds_deg": [
+    -90.0,
+    90.0
+  ],
+  "near_zero_tolerance_m": 4.5999999999999996e-11,
+  "crossing_angle_tolerance_deg": 1e-08,
+  "coverage": [
+    "Searches sign changes between sampled angles, including across a single near-zero sample.",
+    "Multiple crossings between samples and unsampled tangencies may be missed.",
+    "Near-zero boundary samples, same-sign contacts and consecutive near-zero samples are unresolved.",
+    "The -180 and +180 degree endpoints describe the same orientation when both are present."
+  ],
+  "events": [
+    {
+      "kind": "crossing",
+      "classification": "unstable",
+      "heel_deg": -88.52015162352473,
+      "sample_bracket_deg": [
+        -90.0,
+        -87.5
+      ],
+      "refined_bracket_deg": [
+        -88.52015162818134,
+        -88.52015161886811
+      ],
+      "GZ_m": 5.1250892418863714e-11,
+      "local_slope_m_per_deg": -0.017622231243352715,
+      "slope_probe_deg": 0.001
+    },
+    {
+      "kind": "crossing",
+      "classification": "stable",
+      "heel_deg": 7.574412995018065,
+      "sample_bracket_deg": [
+        7.5,
+        10.0
+      ],
+      "refined_bracket_deg": [
+        7.574412990361452,
+        7.574412999674678
+      ],
+      "GZ_m": -5.1058046679486324e-12,
+      "local_slope_m_per_deg": 0.02372115289919763,
+      "slope_probe_deg": 0.001
+    },
+    {
+      "kind": "crossing",
+      "classification": "unstable",
+      "heel_deg": 87.70031975116581,
+      "sample_bracket_deg": [
+        87.5,
+        90.0
+      ],
+      "refined_bracket_deg": [
+        87.7003197465092,
+        87.70031975582242
+      ],
+      "GZ_m": -2.2387647291566282e-11,
+      "local_slope_m_per_deg": -0.011338788249326548,
+      "slope_probe_deg": 0.001
+    }
+  ]
+}

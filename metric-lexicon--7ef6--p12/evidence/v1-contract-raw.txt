@@ -1,0 +1,15 @@
+✔ uses actual pivot distance beyond the radius (2.438322ms)
+✔ checks both inclusive edges and skips the out-of-band subtree (0.696081ms)
+✔ preserves the boundary distance-frequency tie and orders by Unicode scalar (0.64906ms)
+✔ aggregates NFC aliases and duplicates and preserves case (0.509459ms)
+✔ uses grapheme units and a deterministic script for ambiguous alignments (0.272562ms)
+✔ rejects invalid TSV and unsupported query parameters (0.692035ms)
+✔ CLI help and snapshot workflow load the same model and reject malformed files (564.278719ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 574.665974

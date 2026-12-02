@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-423832b170",
+  "project_id": "20261201-423832b170-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "project_path": "chord-voxel--423832--p02",
+  "title": "Chord Voxel",
+  "category": "F",
+  "purpose": "成像算法研究者比较穿过离散体素的射线积分",
+  "main_user_action": "成像算法研究者比较穿过离散体素的射线积分",
+  "core_mechanism": "逐边界累计弦长，对照定步长中点与逐盒独立真值",
+  "inputs_outputs": "体密度场及射线 → 路径积分和误差分布",
+  "exploratory": true,
+  "version": "V3",
+  "status": "研发与独立复验通过",
+  "verified_code_commit": "9c81c550ea9b83ccfd4dcb367cc3bc803bf124a0",
+  "verified_files": {
+    "chord.py": "04ea66f5b22d36a8456e50306137b3c50d77b997bc9abf5d6f8d761930888477",
+    "evidence/alias-bins.json": "819415b9964fd0c8f008ede409ab538aa29edb5e6fd0500a9fc3643d6e8083a3",
+    "evidence/example.json": "9fc29530e6fd90483e9f25eee91cff5e6f437b1d77cf173e42889dccb6e92a1c",
+    "evidence/rays.csv": "7e22380baa202e25012462a9e1e457873859a606d89b79dc35d6605e70b3e6ca",
+    "evidence/summary.json": "84927f209f68846aae1a6f950a98381ac9ad4a26be0db6a4222cfa196efb39e0",
+    "evidence/v0/precision_probe.json": "0ac4e450657f881966bd13e23573c8c7b6449992101ba5a066d232aa955e834c",
+    "evidence/v0/precision_probe.py": "671406e5d730d0f3e171a9fa61a01fe821125917b11c36383fddadf17f4462de",
+    "evidence/v0/slab_probe.json": "9add4adb4bae14eba9e2d2ca3b0552ba78d3e28f6d7f50ffcf04d4d980e79470",
+    "evidence/v0/slab_probe.py": "223e4693d3e38cf819a359f7e4b0e957a6730ad17b0e760e271ffa950056e6b3",
+    "evidence/vertex-bound.json": "e3b08d2a2d0562b0cb8a12d8ec35824f8d9575c8b3c1c4521e0d02e46df1215f",
+    "examples/alias.json": "5d501c484d064f59d6ab15683c612749cc097744b50c0396e30c92bdb9de5e70",
+    "examples/sheet.json": "ebd91f149bc4feae0b537c649dacd870b86bf6546dc325b32a10be6b31dd0144",
+    "examples/vertex.json": "d72b01e06e2b8e1da8be6c44507bbb5d11acd4f32a9f7094541cfe322a30a387",
+    "geometry.py": "66d5d52e13708b4189ba7cc7cc11b18be644b89f0ed0e3c4b8699c5ceb8cca3a",
+    "quadrature.py": "6417d5e0efdbb32cd562d1319a6b90b110b63c57f79e97ca0a378566e746c49c",
+    "study.py": "668674a7c46fd6bf56acf2d06e6f2edf2b0c864b2b945389f95c03eb96fec1e3",
+    "test_chord.py": "d4e5377b7247709a2313acda44821a7c273aa2d36429e59704188bcb2a01be96",
+    "test_quadrature.py": "4fd5bb7b7e7795fec2bd86b0473e201852f7f5ecc099646ba5220c2090202e89"
+  },
+  "demo": "evidence/example.json",
+  "run": "python chord.py trace examples/sheet.json --samples 2",
+  "review": "REVIEW.md",
+  "test_command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "-v"
+  ],
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p04",
+      "role": "literature",
+      "path": "_lab/batches/20261201-423832b170/reviews/P02-literature.md"
+    },
+    {
+      "reviewer": "/root/p05",
+      "role": "method",
+      "path": "_lab/batches/20261201-423832b170/reviews/P02-method.md"
+    },
+    {
+      "reviewer": "/root/p06",
+      "role": "repro",
+      "path": "_lab/batches/20261201-423832b170/reviews/P02-repro.md"
+    }
+  ],
+  "demand_evidence": null
+}

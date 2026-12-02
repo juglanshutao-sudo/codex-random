@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "source": "examples/beads.ndx",
+  "source_sha256": "25e2cbc6c03019569bba9ebe166c299262da0e21449ee678cff6bcd93472a8e6",
+  "total": 8,
+  "domain_source": "examples/beads.gro",
+  "command": "derive",
+  "sample_limit": 12,
+  "expression": "~(A | B)",
+  "name": "Unassigned",
+  "source_groups": [
+    {
+      "index": 0,
+      "name": "A",
+      "header_line": 2
+    },
+    {
+      "index": 1,
+      "name": "B",
+      "header_line": 5
+    }
+  ],
+  "members": 3,
+  "range_count": 2,
+  "range_sample_inclusive": [
+    [
+      3,
+      3
+    ],
+    [
+      6,
+      7
+    ]
+  ],
+  "trace": [
+    {
+      "id": 2,
+      "selected": false,
+      "inputs": [
+        {
+          "index": 0,
+          "name": "A",
+          "header_line": 2,
+          "lines": [
+            4,
+            4
+          ]
+        },
+        {
+          "index": 1,
+          "name": "B",
+          "header_line": 5,
+          "lines": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "selected": true,
+      "inputs": [
+        {
+          "index": 0,
+          "name": "A",
+          "header_line": 2,
+          "lines": []
+        },
+        {
+          "index": 1,
+          "name": "B",
+          "header_line": 5,
+          "lines": []
+        }
+      ]
+    }
+  ],
+  "export": {
+    "path": "examples/unassigned.ndx",
+    "sha256": "3b94311d99ff35edbaa6f1ed97d1b243c9813f4bec54172b3f4a477e5bf8d745"
+  }
+}

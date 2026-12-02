@@ -1,0 +1,53 @@
+Certificate format version 1.1 mode: [debug]
+
+Processing VAR section...
+
+Processing INT section...
+
+Processing OBJ section...
+compactified vector with entries 1 and size 1
+
+Processing CON section...
+compactified vector with entries 2 1 and size 2
+compactified vector with entries 2 1 and size 2
+compactified vector with entries -2 1 and size 2
+compactified vector with entries -2 1 and size 2
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+
+Processing RTP section...
+compactified vector with entries 1 and size 1
+Need to verify optimal value range [1, inf).
+
+Processing SOL section...
+
+Processing DER section...
+numberOfDerivations = 5
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+Warning: non-ascending indices for left. This may be intentional, but could also indicate an error.
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+reading linear combination
+multiplying 1 * early( 2 ( 2 ) shift + ( 1 ) cost >= 1 ( 1 )
+ ) 
+multiplying -2 * left( Is assumption: ( 1 ) shift <= 0 ( 0 )
+ ) 
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+reading linear combination
+multiplying 1 * late(  - 2 ( -2 ) shift + ( 1 ) cost >= -1 ( -1 )
+ ) 
+multiplying 2 * right( Is assumption: ( 1 ) shift >= 1 ( 1 )
+ ) 
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+
+Terminated after 4 derivations.
+Successfully verified optimal value range [1, inf).
+
+Completed in 0.00028600000000000001 seconds (CPU)

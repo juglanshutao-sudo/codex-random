@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "ok": true,
+  "error": null,
+  "trace": {
+    "id": 4,
+    "found": true,
+    "ancestors": [
+      1,
+      2,
+      3
+    ],
+    "successor_chain": [
+      4,
+      7
+    ],
+    "terminal": {
+      "id": 7,
+      "needle": "f0",
+      "status": "dropped"
+    },
+    "loops": [
+      {
+        "id": 1,
+        "line": 3,
+        "needle": "f3",
+        "direction": "+",
+        "carriers": [
+          "A"
+        ],
+        "parents": [],
+        "moves": [
+          {
+            "line": 7,
+            "src": "f3",
+            "dst": "b1"
+          }
+        ],
+        "end": {
+          "line": 8,
+          "reason": "knit",
+          "child": 4
+        }
+      },
+      {
+        "id": 2,
+        "line": 4,
+        "needle": "f3",
+        "direction": "-",
+        "carriers": [
+          "B"
+        ],
+        "parents": [],
+        "moves": [
+          {
+            "line": 7,
+            "src": "f3",
+            "dst": "b1"
+          }
+        ],
+        "end": {
+          "line": 8,
+          "reason": "knit",
+          "child": 4
+        }
+      },
+      {
+        "id": 3,
+        "line": 5,
+        "needle": "b1",
+        "direction": "+",
+        "carriers": [
+          "A"
+        ],
+        "parents": [],
+        "moves": [],
+        "end": {
+          "line": 8,
+          "reason": "knit",
+          "child": 4
+        }
+      },
+      {
+        "id": 4,
+        "line": 8,
+        "needle": "b1",
+        "direction": "-",
+        "carriers": [
+          "A",
+          "B"
+        ],
+        "parents": [
+          3,
+          1,
+          2
+        ],
+        "moves": [
+          {
+            "line": 12,
+            "src": "b1",
+            "dst": "f0"
+          }
+        ],
+        "end": {
+          "line": 14,
+          "reason": "knit",
+          "child": 7
+        }
+      },
+      {
+        "id": 7,
+        "line": 14,
+        "needle": "f0",
+        "direction": "-",
+        "carriers": [
+          "A"
+        ],
+        "parents": [
+          4,
+          6
+        ],
+        "moves": [],
+        "end": {
+          "line": 15,
+          "reason": "drop"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "line": 3,
+        "text": "tuck + f3 A ;!source: rib.py:20",
+        "source_location": "rib.py:20"
+      },
+      {
+        "line": 4,
+        "text": "tuck - f3 B ;!source: rib.py:21",
+        "source_location": "rib.py:21"
+      },
+      {
+        "line": 5,
+        "text": "tuck + b1 A ;!source: rib.py:22",
+        "source_location": "rib.py:22"
+      },
+      {
+        "line": 6,
+        "text": "rack 2"
+      },
+      {
+        "line": 7,
+        "text": "xfer f3 b1 ;!source: transfer helper / 1",
+        "alignment": {
+          "rack": "2",
+          "rack_line": 6
+        },
+        "source_location": "transfer helper / 1"
+      },
+      {
+        "line": 8,
+        "text": "knit - b1 A B ;!source: rib.py:25",
+        "source_location": "rib.py:25"
+      },
+      {
+        "line": 11,
+        "text": "rack -1"
+      },
+      {
+        "line": 12,
+        "text": "xfer b1 f0 ;!source: transfer helper / 2",
+        "alignment": {
+          "rack": "-1",
+          "rack_line": 11
+        },
+        "source_location": "transfer helper / 2"
+      },
+      {
+        "line": 14,
+        "text": "knit - f0 A ;!source: rib.py:31",
+        "source_location": "rib.py:31"
+      },
+      {
+        "line": 15,
+        "text": "drop f0 ;!source: bind.py:9",
+        "source_location": "bind.py:9"
+      }
+    ]
+  },
+  "messages": [
+    {
+      "line": 15,
+      "code": "drop",
+      "message": "f0 released 1 loop(s)"
+    }
+  ],
+  "through": 15
+}

@@ -1,0 +1,12 @@
+verified snapshot Git blobs: 16
+[2, 2, 2, 2, 2] d= 4 dice= 45 edges= 79 changed= 0
+ witness (3, 4, 4) (3, 3, 5) → (1, 2, 3, 3, 5) (1, 2, 3, 4, 4) margins 1 -1
+[1, 1, 3, 2, 1] d= 3 dice= 19 edges= 19 changed= 19
+[3, 3, 3, 3] d= 5 dice= 40 edges= 60 changed= 0
+[1, 3, 1, 3, 1] d= 4 dice= 26 edges= 26 changed= 0
+ witness (3, 3, 5, 5) (2, 4, 5, 5) → (2, 2, 4, 5) (2, 3, 3, 5) margins 0 -1
+[0, 2, 2, 1, 3] d= 4 dice= 16 edges= 6 changed= 2
+empty-budget 0 {'status': 'empty-domain', 'reason': 'no feasible die for this face count and pip budget'}
+empty-budget 10 {'status': 'empty-domain', 'reason': 'no feasible die for this face count and pip budget'}
+empty-budget 40 {'status': 'empty-domain', 'reason': 'no feasible die for this face count and pip budget'}
+feasible complement 6 33

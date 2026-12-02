@@ -10,12 +10,44 @@
   "main_user_action": "在一个渡季指挥自带重量与潮位约束的载客渡船",
   "claim_event_id": "b42fd729af854d4f850e900a08fe34e3",
   "title": "苇渡 · 三班摆渡记",
-  "run": "index.html",
+  "run": "在本目录运行 python3 -m http.server 8000 --bind 127.0.0.1，用浏览器打开 http://127.0.0.1:8000/",
   "demo": "evidence/desktop.png",
-  "status": "审查中",
-  "version": "V1",
-  "code_revision": "ab48b941826a617517e77f3e508c427f1f7c090a",
+  "status": "已完成",
+  "version": "V3",
+  "code_revision": "c1aea494e1fdf24e089546f6e0dba59af6dde579",
   "exploratory": false,
   "demand_evidence": "",
-  "reviewers": []
+  "reviewers": [
+    {
+      "agent": "/root/visual_review",
+      "role": "截图盲评及浏览器实操",
+      "report": "docs/reviews/visual.md",
+      "version": "c1aea494e1fdf24e089546f6e0dba59af6dde579"
+    }
+  ],
+  "verified_source_commit": "6fb15820e52d5c214f94ed8092e087166d663b44",
+  "verified_project_tree": "f5b8ab58a948df402f14e561f5d03d4dffd24479",
+  "review": "docs/reviews/README.md",
+  "evidence": [
+    {
+      "path": "evidence/desktop.png",
+      "sha256": "405ee98050473be5682c97629ff7e68711ff755f139dc7f0c7d0f390d3b05937"
+    },
+    {
+      "path": "evidence/day-3.json",
+      "sha256": "475fee49cc5299a9fce27f4c870e3413c77f93d5c1c632fca88784ce9f8a93f8"
+    },
+    {
+      "path": "evidence/independent.txt",
+      "sha256": "41722587640d7a5ed5f8439e44e63031c398877b43811da98bb48aeac277155f"
+    },
+    {
+      "path": "evidence/mobile.png",
+      "sha256": "18b4f9dca7b44aaa629288a460a44857afb9254daf65e80f42fc828e7ce2ea91"
+    },
+    {
+      "path": "docs/reviews/visual.md",
+      "sha256": "e0444b8e92c011aba08acd1d4a04a9703d8407f07660228cafaa65b598477dc5"
+    }
+  ]
 }

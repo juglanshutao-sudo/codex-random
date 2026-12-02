@@ -1,0 +1,28 @@
+DOUBLE-OUT / Checkout notebook   | club   | seed 1
+Choose a bed: S1..20, D1..20, T1..20, SB (25), DB (50).
+Commands: hint, odds AIM, history, save PATH, help, quit.
+Finish on a double or DB. Overscore, leave 1 or reach 0 any other way: visit void.
+REMAINING 45   | Visit 1/2   | 3 darts in hand   | Bust returns to 45
+aim> Chance to finish by the last visit, adapting after every hit:
+  S13   86.643%
+   S5   86.173%
+   S9   84.445%
+Perfect-hit route this visit: T13 D3
+REMAINING 45   | Visit 1/2   | 3 darts in hand   | Bust returns to 45
+aim> Visit 1 / dart 1   45 left   S13 -> T13   continue   | 6 left
+REMAINING 6   | Visit 1/2   | 2 darts in hand   | Bust returns to 45
+aim> Visit 1 / dart 2   6 left   D3 -> S3   continue   | 3 left
+REMAINING 3   | Visit 1/2   | 1 darts in hand   | Bust returns to 45
+aim> Visit 1 / dart 3   3 left   T19 -> T19   BUST: overscore   | 45 left
+REMAINING 45   | Visit 2/2   | 3 darts in hand   | Bust returns to 45
+aim> Visit 2 / dart 1   45 left   S5 -> S5   continue   | 40 left
+REMAINING 40   | Visit 2/2   | 2 darts in hand   | Bust returns to 45
+aim> Visit 2 / dart 2   40 left   D20 -> D20   CHECKOUT   | 0 left
+CHECKOUT WON | 45 closed in 5 darts.
+Replay verified | club | seed 1
+Visit 1 / dart 1   45 left   S13 -> T13   continue   | 6 left
+Visit 1 / dart 2   6 left   D3 -> S3   continue   | 3 left
+Visit 1 / dart 3   3 left   T19 -> T19   BUST: overscore   | 45 left
+Visit 2 / dart 1   45 left   S5 -> S5   continue   | 40 left
+Visit 2 / dart 2   40 left   D20 -> D20   CHECKOUT   | 0 left
+CHECKOUT WON | 45 closed in 5 darts.

@@ -1,0 +1,60 @@
+{
+  "measurement": {
+    "block_mm": 15.84,
+    "first_to_last_tip_run_mm": 40.0,
+    "plus_or_minus_mm_per_reading": 0.5
+  },
+  "scenarios": [
+    {
+      "case": "measured",
+      "thickness_mm": 0.22,
+      "exposed_mm": 0.5633802816901409,
+      "fan_deg": 68.66935479034053,
+      "cut_tip_percent": 13.231370070158944,
+      "bare_stock_percent": 2.9048908431924994,
+      "covered_paint_mm": 0,
+      "projected_height_mm": 43.546451289135014
+    },
+    {
+      "case": "thin-narrow",
+      "thickness_mm": 0.21305555555555555,
+      "exposed_mm": 0.5563380281690141,
+      "fan_deg": 69.04512790502207,
+      "cut_tip_percent": 12.79010208056425,
+      "bare_stock_percent": 1.8526988825735642,
+      "covered_paint_mm": 0,
+      "projected_height_mm": 42.89319079092787
+    },
+    {
+      "case": "thin-wide",
+      "thickness_mm": 0.21305555555555555,
+      "exposed_mm": 0.5704225352112676,
+      "fan_deg": 69.51909838196883,
+      "cut_tip_percent": 12.242660983492554,
+      "bare_stock_percent": 3.9851438625700992,
+      "covered_paint_mm": 0,
+      "projected_height_mm": 43.84170625352975
+    },
+    {
+      "case": "thick-narrow",
+      "thickness_mm": 0.22694444444444445,
+      "exposed_mm": 0.5563380281690141,
+      "fan_deg": 67.80820205433201,
+      "cut_tip_percent": 14.266351602277041,
+      "bare_stock_percent": 1.8213372378001267,
+      "covered_paint_mm": 0,
+      "projected_height_mm": 43.26090401536865
+    },
+    {
+      "case": "thick-wide",
+      "thickness_mm": 0.22694444444444445,
+      "exposed_mm": 0.5704225352112676,
+      "fan_deg": 68.30470448621705,
+      "cut_tip_percent": 13.66562535000106,
+      "bare_stock_percent": 3.9205257032754037,
+      "covered_paint_mm": 0,
+      "projected_height_mm": 44.20152946698553
+    }
+  ],
+  "assumption": "uniform leaf and ledge; eye normal to measured fan"
+}

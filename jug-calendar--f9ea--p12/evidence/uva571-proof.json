@@ -1,0 +1,78 @@
+{
+  "format": "jug-proof/1",
+  "puzzle_sha256": "9e7179abffc8f208c3ed98dca30cbb1f1bdd85e2ff30c7f18fb55774f5d9f5ae",
+  "status": "solved",
+  "distance": 6,
+  "shortest_routes": "1",
+  "route": [
+    {
+      "move": [
+        "fill",
+        "B"
+      ],
+      "amount": 5,
+      "after": [
+        0,
+        5
+      ]
+    },
+    {
+      "move": [
+        "pour",
+        "B",
+        "A"
+      ],
+      "amount": 3,
+      "after": [
+        3,
+        2
+      ]
+    },
+    {
+      "move": [
+        "empty",
+        "A"
+      ],
+      "amount": 3,
+      "after": [
+        0,
+        2
+      ]
+    },
+    {
+      "move": [
+        "pour",
+        "B",
+        "A"
+      ],
+      "amount": 2,
+      "after": [
+        2,
+        0
+      ]
+    },
+    {
+      "move": [
+        "fill",
+        "B"
+      ],
+      "amount": 5,
+      "after": [
+        2,
+        5
+      ]
+    },
+    {
+      "move": [
+        "pour",
+        "B",
+        "A"
+      ],
+      "amount": 1,
+      "after": [
+        3,
+        4
+      ]
+    }
+  ]
+}

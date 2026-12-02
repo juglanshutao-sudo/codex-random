@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "ok": false,
+  "error": {
+    "line": 5,
+    "source": "xfer f3 b1 ; this pair requires +2",
+    "code": "alignment",
+    "message": "f3 → b1 requires rack 2, current rack -2"
+  },
+  "messages": [],
+  "state": {
+    "rack": "-2",
+    "needles": {
+      "f3": [
+        1
+      ]
+    }
+  },
+  "events": [
+    {
+      "line": 3,
+      "op": "tuck",
+      "needle": "f3",
+      "direction": "+",
+      "carriers": [
+        "A"
+      ],
+      "created": 1
+    },
+    {
+      "line": 4,
+      "op": "rack",
+      "rack": "-2"
+    }
+  ],
+  "loops": [
+    {
+      "id": 1,
+      "line": 3,
+      "needle": "f3",
+      "direction": "+",
+      "carriers": [
+        "A"
+      ],
+      "parents": [],
+      "moves": [],
+      "end": null
+    }
+  ],
+  "through": 4
+}

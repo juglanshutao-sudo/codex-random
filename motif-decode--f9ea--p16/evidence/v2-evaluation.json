@@ -1,0 +1,549 @@
+{
+  "train_groups": [
+    "drummer1/session1/1",
+    "drummer1/session1/239",
+    "drummer1/session1/76",
+    "drummer1/session2/4",
+    "drummer1/session3/2",
+    "drummer10/session1/1",
+    "drummer2/session1/1",
+    "drummer2/session2/1",
+    "drummer2/session3/1",
+    "drummer3/session1/1",
+    "drummer3/session1/15",
+    "drummer3/session1/8",
+    "drummer4/session1/1",
+    "drummer4/session1/8",
+    "drummer5/session2/9"
+  ],
+  "test_groups": [
+    "drummer1/session1/47",
+    "drummer1/session1/49",
+    "drummer1/session2/5",
+    "drummer10/session1/3",
+    "drummer6/session2/1",
+    "drummer7/session1/14",
+    "drummer7/session1/15",
+    "drummer7/session2/1",
+    "drummer7/session3/47",
+    "drummer8/session1/2",
+    "drummer8/session1/9",
+    "drummer8/session2/11",
+    "drummer8/session2/3",
+    "drummer8/session2/42",
+    "drummer9/session1/1"
+  ],
+  "confusion_by_row": {
+    "even": {
+      "even": 9
+    },
+    "lilt": {
+      "lilt": 9
+    },
+    "skip": {
+      "unknown": 3,
+      "skip": 6
+    },
+    "unknown": {
+      "unknown": 18
+    }
+  },
+  "mean_within_group_accuracy": 0.9333333333333333,
+  "predictions": [
+    {
+      "id": "drummer6/session2/1/recorded",
+      "group": "drummer6/session2/1",
+      "label": "even",
+      "source": "recorded",
+      "prediction": "even",
+      "candidate": "even",
+      "distance": 0.02649477938903641,
+      "reasons": []
+    },
+    {
+      "id": "drummer6/session2/1/scaled-fast",
+      "group": "drummer6/session2/1",
+      "label": "even",
+      "source": "scaled-fast",
+      "prediction": "even",
+      "candidate": "even",
+      "distance": 0.02649477905716739,
+      "reasons": []
+    },
+    {
+      "id": "drummer6/session2/1/scaled-slow",
+      "group": "drummer6/session2/1",
+      "label": "even",
+      "source": "scaled-slow",
+      "prediction": "even",
+      "candidate": "even",
+      "distance": 0.026494780663832096,
+      "reasons": []
+    },
+    {
+      "id": "drummer7/session2/1/recorded",
+      "group": "drummer7/session2/1",
+      "label": "even",
+      "source": "recorded",
+      "prediction": "even",
+      "candidate": "even",
+      "distance": 0.01567235568217227,
+      "reasons": []
+    },
+    {
+      "id": "drummer7/session2/1/scaled-fast",
+      "group": "drummer7/session2/1",
+      "label": "even",
+      "source": "scaled-fast",
+      "prediction": "even",
+      "candidate": "even",
+      "distance": 0.015672352967464616,
+      "reasons": []
+    },
+    {
+      "id": "drummer7/session2/1/scaled-slow",
+      "group": "drummer7/session2/1",
+      "label": "even",
+      "source": "scaled-slow",
+      "prediction": "even",
+      "candidate": "even",
+      "distance": 0.01567235098592976,
+      "reasons": []
+    },
+    {
+      "id": "drummer9/session1/1/recorded",
+      "group": "drummer9/session1/1",
+      "label": "even",
+      "source": "recorded",
+      "prediction": "even",
+      "candidate": "even",
+      "distance": 0.020585566144953507,
+      "reasons": []
+    },
+    {
+      "id": "drummer9/session1/1/scaled-fast",
+      "group": "drummer9/session1/1",
+      "label": "even",
+      "source": "scaled-fast",
+      "prediction": "even",
+      "candidate": "even",
+      "distance": 0.020585566144953712,
+      "reasons": []
+    },
+    {
+      "id": "drummer9/session1/1/scaled-slow",
+      "group": "drummer9/session1/1",
+      "label": "even",
+      "source": "scaled-slow",
+      "prediction": "even",
+      "candidate": "even",
+      "distance": 0.020585566144953712,
+      "reasons": []
+    },
+    {
+      "id": "drummer7/session1/15/recorded",
+      "group": "drummer7/session1/15",
+      "label": "lilt",
+      "source": "recorded",
+      "prediction": "lilt",
+      "candidate": "lilt",
+      "distance": 0.0694752898875701,
+      "reasons": []
+    },
+    {
+      "id": "drummer7/session1/15/scaled-fast",
+      "group": "drummer7/session1/15",
+      "label": "lilt",
+      "source": "scaled-fast",
+      "prediction": "lilt",
+      "candidate": "lilt",
+      "distance": 0.06947529662966198,
+      "reasons": []
+    },
+    {
+      "id": "drummer7/session1/15/scaled-slow",
+      "group": "drummer7/session1/15",
+      "label": "lilt",
+      "source": "scaled-slow",
+      "prediction": "lilt",
+      "candidate": "lilt",
+      "distance": 0.069475297168718,
+      "reasons": []
+    },
+    {
+      "id": "drummer1/session2/5/recorded",
+      "group": "drummer1/session2/5",
+      "label": "lilt",
+      "source": "recorded",
+      "prediction": "lilt",
+      "candidate": "lilt",
+      "distance": 0.08139276853983596,
+      "reasons": []
+    },
+    {
+      "id": "drummer1/session2/5/scaled-fast",
+      "group": "drummer1/session2/5",
+      "label": "lilt",
+      "source": "scaled-fast",
+      "prediction": "lilt",
+      "candidate": "lilt",
+      "distance": 0.08139276853983558,
+      "reasons": []
+    },
+    {
+      "id": "drummer1/session2/5/scaled-slow",
+      "group": "drummer1/session2/5",
+      "label": "lilt",
+      "source": "scaled-slow",
+      "prediction": "lilt",
+      "candidate": "lilt",
+      "distance": 0.0813927685398358,
+      "reasons": []
+    },
+    {
+      "id": "drummer1/session1/49/recorded",
+      "group": "drummer1/session1/49",
+      "label": "lilt",
+      "source": "recorded",
+      "prediction": "lilt",
+      "candidate": "lilt",
+      "distance": 0.03247417939989344,
+      "reasons": []
+    },
+    {
+      "id": "drummer1/session1/49/scaled-fast",
+      "group": "drummer1/session1/49",
+      "label": "lilt",
+      "source": "scaled-fast",
+      "prediction": "lilt",
+      "candidate": "lilt",
+      "distance": 0.03247417939989318,
+      "reasons": []
+    },
+    {
+      "id": "drummer1/session1/49/scaled-slow",
+      "group": "drummer1/session1/49",
+      "label": "lilt",
+      "source": "scaled-slow",
+      "prediction": "lilt",
+      "candidate": "lilt",
+      "distance": 0.03247417939989302,
+      "reasons": []
+    },
+    {
+      "id": "drummer7/session1/14/recorded",
+      "group": "drummer7/session1/14",
+      "label": "skip",
+      "source": "recorded",
+      "prediction": "unknown",
+      "candidate": "skip",
+      "distance": 0.1374074536266476,
+      "reasons": [
+        "outside_class_radius"
+      ]
+    },
+    {
+      "id": "drummer7/session1/14/scaled-fast",
+      "group": "drummer7/session1/14",
+      "label": "skip",
+      "source": "scaled-fast",
+      "prediction": "unknown",
+      "candidate": "skip",
+      "distance": 0.13740745362664764,
+      "reasons": [
+        "outside_class_radius"
+      ]
+    },
+    {
+      "id": "drummer7/session1/14/scaled-slow",
+      "group": "drummer7/session1/14",
+      "label": "skip",
+      "source": "scaled-slow",
+      "prediction": "unknown",
+      "candidate": "skip",
+      "distance": 0.13740745362664764,
+      "reasons": [
+        "outside_class_radius"
+      ]
+    },
+    {
+      "id": "drummer1/session1/47/recorded",
+      "group": "drummer1/session1/47",
+      "label": "skip",
+      "source": "recorded",
+      "prediction": "skip",
+      "candidate": "skip",
+      "distance": 0.028624557155794875,
+      "reasons": []
+    },
+    {
+      "id": "drummer1/session1/47/scaled-fast",
+      "group": "drummer1/session1/47",
+      "label": "skip",
+      "source": "scaled-fast",
+      "prediction": "skip",
+      "candidate": "skip",
+      "distance": 0.028624545443825446,
+      "reasons": []
+    },
+    {
+      "id": "drummer1/session1/47/scaled-slow",
+      "group": "drummer1/session1/47",
+      "label": "skip",
+      "source": "scaled-slow",
+      "prediction": "skip",
+      "candidate": "skip",
+      "distance": 0.028624549396908932,
+      "reasons": []
+    },
+    {
+      "id": "drummer10/session1/3/recorded",
+      "group": "drummer10/session1/3",
+      "label": "skip",
+      "source": "recorded",
+      "prediction": "skip",
+      "candidate": "skip",
+      "distance": 0.03776453929377543,
+      "reasons": []
+    },
+    {
+      "id": "drummer10/session1/3/scaled-fast",
+      "group": "drummer10/session1/3",
+      "label": "skip",
+      "source": "scaled-fast",
+      "prediction": "skip",
+      "candidate": "skip",
+      "distance": 0.037764568217902215,
+      "reasons": []
+    },
+    {
+      "id": "drummer10/session1/3/scaled-slow",
+      "group": "drummer10/session1/3",
+      "label": "skip",
+      "source": "scaled-slow",
+      "prediction": "skip",
+      "candidate": "skip",
+      "distance": 0.03776454863383124,
+      "reasons": []
+    },
+    {
+      "id": "drummer8/session1/2/recorded",
+      "group": "drummer8/session1/2",
+      "label": "unknown",
+      "source": "recorded",
+      "prediction": "unknown",
+      "candidate": "lilt",
+      "distance": 0.5983004377222302,
+      "reasons": [
+        "outside_class_radius"
+      ]
+    },
+    {
+      "id": "drummer8/session1/2/scaled-fast",
+      "group": "drummer8/session1/2",
+      "label": "unknown",
+      "source": "scaled-fast",
+      "prediction": "unknown",
+      "candidate": "lilt",
+      "distance": 0.5983004366627683,
+      "reasons": [
+        "outside_class_radius"
+      ]
+    },
+    {
+      "id": "drummer8/session1/2/scaled-slow",
+      "group": "drummer8/session1/2",
+      "label": "unknown",
+      "source": "scaled-slow",
+      "prediction": "unknown",
+      "candidate": "lilt",
+      "distance": 0.5983004402141489,
+      "reasons": [
+        "outside_class_radius"
+      ]
+    },
+    {
+      "id": "drummer8/session2/3/recorded",
+      "group": "drummer8/session2/3",
+      "label": "unknown",
+      "source": "recorded",
+      "prediction": "unknown",
+      "candidate": "even",
+      "distance": 0.4799032357543158,
+      "reasons": [
+        "outside_class_radius"
+      ]
+    },
+    {
+      "id": "drummer8/session2/3/scaled-fast",
+      "group": "drummer8/session2/3",
+      "label": "unknown",
+      "source": "scaled-fast",
+      "prediction": "unknown",
+      "candidate": "even",
+      "distance": 0.47990323257658996,
+      "reasons": [
+        "outside_class_radius"
+      ]
+    },
+    {
+      "id": "drummer8/session2/3/scaled-slow",
+      "group": "drummer8/session2/3",
+      "label": "unknown",
+      "source": "scaled-slow",
+      "prediction": "unknown",
+      "candidate": "even",
+      "distance": 0.4799032304793968,
+      "reasons": [
+        "outside_class_radius"
+      ]
+    },
+    {
+      "id": "drummer8/session1/9/recorded",
+      "group": "drummer8/session1/9",
+      "label": "unknown",
+      "source": "recorded",
+      "prediction": "unknown",
+      "candidate": "lilt",
+      "distance": 0.564705196195759,
+      "reasons": [
+        "outside_class_radius"
+      ]
+    },
+    {
+      "id": "drummer8/session1/9/scaled-fast",
+      "group": "drummer8/session1/9",
+      "label": "unknown",
+      "source": "scaled-fast",
+      "prediction": "unknown",
+      "candidate": "lilt",
+      "distance": 0.5647052026543309,
+      "reasons": [
+        "outside_class_radius"
+      ]
+    },
+    {
+      "id": "drummer8/session1/9/scaled-slow",
+      "group": "drummer8/session1/9",
+      "label": "unknown",
+      "source": "scaled-slow",
+      "prediction": "unknown",
+      "candidate": "lilt",
+      "distance": 0.5647052012776981,
+      "reasons": [
+        "outside_class_radius"
+      ]
+    },
+    {
+      "id": "drummer8/session2/11/recorded",
+      "group": "drummer8/session2/11",
+      "label": "unknown",
+      "source": "recorded",
+      "prediction": "unknown",
+      "candidate": "even",
+      "distance": 0.5053224862347524,
+      "reasons": [
+        "outside_class_radius",
+        "competing_class_too_close"
+      ]
+    },
+    {
+      "id": "drummer8/session2/11/scaled-fast",
+      "group": "drummer8/session2/11",
+      "label": "unknown",
+      "source": "scaled-fast",
+      "prediction": "unknown",
+      "candidate": "even",
+      "distance": 0.5053224802560061,
+      "reasons": [
+        "outside_class_radius",
+        "competing_class_too_close"
+      ]
+    },
+    {
+      "id": "drummer8/session2/11/scaled-slow",
+      "group": "drummer8/session2/11",
+      "label": "unknown",
+      "source": "scaled-slow",
+      "prediction": "unknown",
+      "candidate": "even",
+      "distance": 0.5053224842642144,
+      "reasons": [
+        "outside_class_radius",
+        "competing_class_too_close"
+      ]
+    },
+    {
+      "id": "drummer8/session2/42/recorded",
+      "group": "drummer8/session2/42",
+      "label": "unknown",
+      "source": "recorded",
+      "prediction": "unknown",
+      "candidate": "even",
+      "distance": 0.6731994857791893,
+      "reasons": [
+        "outside_class_radius"
+      ]
+    },
+    {
+      "id": "drummer8/session2/42/scaled-fast",
+      "group": "drummer8/session2/42",
+      "label": "unknown",
+      "source": "scaled-fast",
+      "prediction": "unknown",
+      "candidate": "even",
+      "distance": 0.6731995387369387,
+      "reasons": [
+        "outside_class_radius"
+      ]
+    },
+    {
+      "id": "drummer8/session2/42/scaled-slow",
+      "group": "drummer8/session2/42",
+      "label": "unknown",
+      "source": "scaled-slow",
+      "prediction": "unknown",
+      "candidate": "even",
+      "distance": 0.6731994818950782,
+      "reasons": [
+        "outside_class_radius"
+      ]
+    },
+    {
+      "id": "drummer7/session3/47/recorded",
+      "group": "drummer7/session3/47",
+      "label": "unknown",
+      "source": "recorded",
+      "prediction": "unknown",
+      "candidate": "even",
+      "distance": 0.4051376666818804,
+      "reasons": [
+        "outside_class_radius"
+      ]
+    },
+    {
+      "id": "drummer7/session3/47/scaled-fast",
+      "group": "drummer7/session3/47",
+      "label": "unknown",
+      "source": "scaled-fast",
+      "prediction": "unknown",
+      "candidate": "even",
+      "distance": 0.40513768403704326,
+      "reasons": [
+        "outside_class_radius"
+      ]
+    },
+    {
+      "id": "drummer7/session3/47/scaled-slow",
+      "group": "drummer7/session3/47",
+      "label": "unknown",
+      "source": "scaled-slow",
+      "prediction": "unknown",
+      "candidate": "even",
+      "distance": 0.40513767451543203,
+      "reasons": [
+        "outside_class_radius"
+      ]
+    }
+  ]
+}

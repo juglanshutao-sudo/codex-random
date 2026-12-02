@@ -1,0 +1,55 @@
+{
+  "slot": "P01",
+  "project_id": "20261201-6f39c2-P01",
+  "name": "连续批次的继电器合检",
+  "project_path": "relay-pool-trials--6f39c2--p01",
+  "purpose": "评估继电器批次存在成串断路时，利用工序相关性规划分组能否减少检测夹具调用。",
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "category": "F",
+  "discipline": "运筹与概率研究",
+  "core_mechanism": "虚拟夹具用 OR 返回一组是否含断路件。用两态平稳 Markov 链求各连续组阴性概率，以动态规划最小化有限批长的期望总检测数，检查逐件确认与单件终组的成本；和同一物理顺序下假设独立的最优组规划及全逐件检测比较。",
+  "main_user_action": "输入批长、稳态缺陷率、相邻相关及夹具容量，生成相邻分组，依次执行组检和逐个确认，比较每批成本与最终缺陷位置。",
+  "inputs_outputs": "批长、p、ρ、容量或显式位串 → 分组、组检及复检计数、缺陷索引与重复试验的配对成本。",
+  "owner": "/root/p01",
+  "is_research": true,
+  "demand_source": "Python 标准库，理想确定性 OR 夹具仿真，已知或用户给定的工序参数。",
+  "references": [
+    {
+      "title": "Dorfman, The Detection of Defective Members of Large Populations",
+      "url": "https://webpages.tuni.fi/uta_statistics/liski-arkisto/mtt-perusteet10/mttp-kurssi10/Materiaalia/Dorfman-Ann1943.pdf",
+      "note": "原文定义两阶段成组筛查和阳性池逐件复验。"
+    },
+    {
+      "title": "Lendle、Hudgens 与 Qaqish，Group Testing for Case Identification with Correlated Responses",
+      "url": "https://biostats.bepress.com/uncbiostat/art16/",
+      "note": "研究相关二元变量的分组排列对单位检测数的影响，论文采用交换型组模型。"
+    },
+    {
+      "title": "Ravi 与 Shomorony，Fundamental Limits of Non-Adaptive Group Testing With Markovian Correlation",
+      "url": "https://proceedings.mlr.press/v300/ravi26a.html",
+      "note": "原文研究 Markov 成串标记及非自适应编码方案，本项目验证有限批次两阶段复检。"
+    }
+  ],
+  "status": "独立复验通过",
+  "version": "V3",
+  "review": "reviews/README.md",
+  "run": "python3 relay.py plan --count 193 --cap 32 --rate .05 --rho .75",
+  "demo": "evidence/calibration.csv",
+  "evidence": [
+    "evidence/calibration.csv",
+    "evidence/conditions.csv",
+    "evidence/paired_trials.csv"
+  ],
+  "research_conclusion": "6/6 个高相关条件节省 10.87%–34.97%；增加独立历史参数估计与有限批次近并列的精确规划。",
+  "implementation_commit": "f2c334c4212118a3924009174b7e5906b06214c2",
+  "v1_review_commit": "fd9a3eb07c1bb206bc36dfa49479510121f97e63",
+  "reviewers": [
+    "research_methods",
+    "research_repro",
+    "research_sources"
+  ],
+  "final_reviewers": [
+    "p07"
+  ]
+}

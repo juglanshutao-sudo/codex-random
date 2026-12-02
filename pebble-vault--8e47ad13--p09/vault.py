@@ -46,6 +46,39 @@ class Board:
     def labels(self, state):
         return "".join(name for name in self.names if self.bits[name] & state)
 
+    def neighbors(self, state):
+        if state & self.goal:
+            return
+        for name, bit in self.bits.items():
+            if state & bit:
+                yield "-" + name, state ^ bit
+            elif state.bit_count() < self.capacity and not self.parents[name] & ~state:
+                yield "+" + name, state | bit
+
+    def advice(self):
+        """Walk reachable states, then measure distances backward from all wins."""
+        incoming = {0: []}
+        queue = deque([0])
+        wins = []
+        while queue:
+            state = queue.popleft()
+            if state & self.goal:
+                wins.append(state)
+            for move, target in self.neighbors(state):
+                if target not in incoming:
+                    incoming[target] = []
+                    queue.append(target)
+                incoming[target].append((state, move))
+        policy = {state: (0, None) for state in wins}
+        queue.extend(wins)
+        while queue:
+            target = queue.popleft()
+            for source, move in incoming[target]:
+                if source not in policy:
+                    policy[source] = (policy[target][0] + 1, move)
+                    queue.append(source)
+        return policy
+
     def solve(self, start=0):
         queue = deque([start])
         previous = {start: None}
@@ -57,14 +90,7 @@ class Board:
                     state, move = previous[state]
                     moves.append(move)
                 return list(reversed(moves))
-            for name, bit in self.bits.items():
-                if state & bit:
-                    move = "-" + name
-                elif state.bit_count() < self.capacity and not self.parents[name] & ~state:
-                    move = "+" + name
-                else:
-                    continue
-                target = state ^ bit
+            for move, target in self.neighbors(state):
                 if target not in previous:
                     previous[target] = (state, move)
                     queue.append(target)
@@ -111,6 +137,9 @@ def main():
     solver = sub.add_parser("solve")
     solver.add_argument("level", choices=LEVELS)
     solver.add_argument("--capacity", type=int)
+    coach = sub.add_parser("coach", help="read one hint for a partial paper trail")
+    coach.add_argument("level", choices=LEVELS)
+    coach.add_argument("trail", nargs="?", default="", help="quoted space-separated moves, e.g. '+A +B -A'")
     replay = sub.add_parser("replay")
     replay.add_argument("file", type=Path)
     args = parser.parse_args()
@@ -119,6 +148,21 @@ def main():
             level = LEVELS[args.level]
             cap = level["cap"] if args.capacity is None else args.capacity
             print(json.dumps(certificate(Board(level, cap)), indent=2))
+        elif args.verb == "coach":
+            level = LEVELS[args.level]
+            board = Board(level, level["cap"])
+            trail = args.trail.split()
+            state = 0
+            for step, move in enumerate(trail, 1):
+                try:
+                    state = board.apply(state, move)
+                except ValueError as error:
+                    raise ValueError(f"step {step}: {error}") from error
+            policy = board.advice()
+            left, move = policy[state]
+            print(json.dumps(dict(occupied=board.labels(state), steps=len(trail),
+                                  remaining=left, next_move=move,
+                                  extra_steps=len(trail) + left - policy[0][0])))
         else:
             proof = json.loads(args.file.read_text())
             states = replay_certificate(proof)

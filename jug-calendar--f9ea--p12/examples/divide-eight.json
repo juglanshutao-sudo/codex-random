@@ -1,0 +1,9 @@
+{
+  "jugs": [
+    {"name": "large", "capacity": 8, "start": 8},
+    {"name": "medium", "capacity": 5, "start": 0},
+    {"name": "small", "capacity": 3, "start": 0}
+  ],
+  "operations": ["pour"],
+  "goal": {"volumes": {"large": 4, "medium": 4, "small": 0}}
+}

@@ -1,0 +1,50 @@
+{
+  "count": 32,
+  "cap": 8,
+  "rate": 0.1,
+  "rho": 0.75,
+  "groups": [
+    8,
+    8,
+    8,
+    8
+  ],
+  "expected_calls": 11.877362107207032,
+  "group_tests": 4,
+  "individual_tests": 24,
+  "calls": 28,
+  "defect_indices": [
+    6,
+    7,
+    10,
+    20,
+    21,
+    22
+  ],
+  "trace": [
+    {
+      "start": 0,
+      "stop": 8,
+      "group_positive": true,
+      "individually_tested": 8
+    },
+    {
+      "start": 8,
+      "stop": 16,
+      "group_positive": true,
+      "individually_tested": 8
+    },
+    {
+      "start": 16,
+      "stop": 24,
+      "group_positive": true,
+      "individually_tested": 8
+    },
+    {
+      "start": 24,
+      "stop": 32,
+      "group_positive": false,
+      "individually_tested": 0
+    }
+  ]
+}

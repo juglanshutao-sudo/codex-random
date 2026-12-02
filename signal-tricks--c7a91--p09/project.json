@@ -1,0 +1,63 @@
+{
+  "id": "20261202-c7a91-P09",
+  "project_id": "20261202-c7a91-P09",
+  "slot": "P09",
+  "name": "信号墩 · Signal Tricks",
+  "category": "B",
+  "description": "单人跟花残局与最少线索制题器。可交换自制任务票，在另一浏览器求解并独立核验证书。",
+  "core_mechanism": "枚举固定引牌与公开手牌的合法赢家谱，验证全局最少区分线索并逐墩回放每个关键线索的反例。",
+  "main_user_action": "解局后选择制题目标、删除契约线索，重放证明另一条赢家谱的逐手反例。",
+  "entrypoint": "index.html",
+  "run": "python -m http.server 8090 --bind 127.0.0.1",
+  "test": "node tests/v0.mjs && node tests/records.mjs && node tests/exchange.mjs && python tests/browser.py && node verify.mjs evidence/sample-answer.json",
+  "project_path": "signal-tricks--c7a91--p09",
+  "owner": "/root/p09",
+  "version": "1.2.0",
+  "status": "已完成",
+  "type": "browser-game",
+  "keywords": [
+    "trick-taking",
+    "deduction",
+    "minimum distinguishing subset",
+    "counterexample"
+  ],
+  "license": "MIT",
+  "evidence": [
+    "evidence/browser.json",
+    "evidence/composer.png",
+    "evidence/desktop.png",
+    "evidence/discovery.jsonl",
+    "evidence/exchange-exhaustive.json",
+    "evidence/mobile-composer.png",
+    "evidence/mobile.png",
+    "evidence/received-mobile.png",
+    "evidence/sample-answer.json",
+    "evidence/share.png",
+    "evidence/v0-enumeration.json",
+    "evidence/visual-retest.json",
+    "evidence/witness.png"
+  ],
+  "source_sha256": {
+    "index.html": "685a36b24b1e029e38ae5ab273c46fb26d3724bad2cdad96dd963624ddbd06b7",
+    "style.css": "e12ab91b3d91ebad027b5576a7f4ab1db677c343a0b425513d9741334dfb7a76",
+    "verify.mjs": "db240186174569855fa8949c873e4a42810683029bbb68bd4f781c00275ef688",
+    "src/app.mjs": "be8f4971c85ad81e0e93bb7c3905b9efbb550e0c3bfb96bde163d8ab21a06c8a",
+    "src/deals.mjs": "c683617dd89577fea94b7c6983eabf71d6309d01f5a971274e03f3a9307f7b28",
+    "src/exchange.mjs": "a1f6942e43884bb7a34d60e8f0434931d2472e63041b937208bce8e2c259eb4b",
+    "src/solver.mjs": "27b5ff0d5814176b51b19a0ef66de7b8c0a18fde2ca4b3d068e2f64170c28b53",
+    "src/state.mjs": "41733369be3cc83776fb6aaeeb86bc38a6ad7af26be2dcc1fc480ad2a2bf8dc6",
+    "art/beacon.svg": "0297b6a8735ba5fae0f28c6cdeaa4732dd964befe85c4ded9c19962f1b3d451e",
+    "art/draw.py": "0231d57df8b462971aca15b9e3bf6577fec12e2db2ddc727a362e790e24c1cd9",
+    "art/north-head.png": "f2a3581bc960bf69aa49d0990a50ee20454927d7930349752372b2dd84f580bf"
+  },
+  "reviews": [
+    "reviews/review_games.md"
+  ],
+  "stage": "V3",
+  "batch_id": "20261202-c7a91",
+  "review": "reviews/README.md",
+  "independent_review_records": [
+    "reviews/final-games.md"
+  ],
+  "demo": "evidence/desktop.png"
+}

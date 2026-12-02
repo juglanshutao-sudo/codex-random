@@ -1,0 +1,165 @@
+{
+  "schema": "roomrotor/1",
+  "status": "stable",
+  "pairs": [
+    [
+      "0",
+      "2"
+    ],
+    [
+      "1",
+      "4"
+    ],
+    [
+      "3",
+      "6"
+    ],
+    [
+      "5",
+      "7"
+    ]
+  ],
+  "steps": [
+    {
+      "kind": "proposal",
+      "from": "0",
+      "to": "7",
+      "rejected": [
+        "1",
+        "4",
+        "6",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "kind": "proposal",
+      "from": "1",
+      "to": "3",
+      "rejected": [
+        "5",
+        "4"
+      ]
+    },
+    {
+      "kind": "proposal",
+      "from": "2",
+      "to": "3",
+      "rejected": [
+        "1"
+      ]
+    },
+    {
+      "kind": "proposal",
+      "from": "3",
+      "to": "0",
+      "rejected": [
+        "5"
+      ]
+    },
+    {
+      "kind": "proposal",
+      "from": "4",
+      "to": "2",
+      "rejected": [
+        "5",
+        "6"
+      ]
+    },
+    {
+      "kind": "proposal",
+      "from": "5",
+      "to": "7",
+      "rejected": [
+        "0"
+      ]
+    },
+    {
+      "kind": "proposal",
+      "from": "6",
+      "to": "5",
+      "rejected": [
+        "1"
+      ]
+    },
+    {
+      "kind": "proposal",
+      "from": "7",
+      "to": "5",
+      "rejected": [
+        "4",
+        "6"
+      ]
+    },
+    {
+      "kind": "proposal",
+      "from": "1",
+      "to": "4",
+      "rejected": [
+        "6",
+        "0"
+      ]
+    },
+    {
+      "kind": "proposal",
+      "from": "0",
+      "to": "6",
+      "rejected": [
+        "1"
+      ]
+    },
+    {
+      "kind": "proposal",
+      "from": "6",
+      "to": "3",
+      "rejected": [
+        "2"
+      ]
+    },
+    {
+      "kind": "proposal",
+      "from": "2",
+      "to": "1",
+      "rejected": []
+    },
+    {
+      "kind": "rotation",
+      "cycle": [
+        "0",
+        "2",
+        "3"
+      ],
+      "removed": [
+        [
+          "0",
+          "3"
+        ],
+        [
+          "0",
+          "6"
+        ],
+        [
+          "1",
+          "2"
+        ]
+      ]
+    },
+    {
+      "kind": "rotation",
+      "cycle": [
+        "0",
+        "4"
+      ],
+      "removed": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "2",
+          "4"
+        ]
+      ]
+    }
+  ]
+}

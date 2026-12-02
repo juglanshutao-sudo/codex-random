@@ -1,0 +1,65 @@
+mask,apply,formula_ok,search_ok
+0,,1,1
+1,engine-one,1,1
+2,engine-two,1,1
+3,engine-one engine-two,0,0
+4,sw-a,0,0
+5,engine-one sw-a,0,0
+6,engine-two sw-a,0,0
+7,engine-one engine-two sw-a,0,0
+8,sw-b,1,1
+9,engine-one sw-b,1,1
+10,engine-two sw-b,1,1
+11,engine-one engine-two sw-b,0,0
+12,sw-a sw-b,1,1
+13,engine-one sw-a sw-b,1,1
+14,engine-two sw-a sw-b,1,1
+15,engine-one engine-two sw-a sw-b,0,0
+16,sw-c,1,1
+17,engine-one sw-c,1,1
+18,engine-two sw-c,1,1
+19,engine-one engine-two sw-c,0,0
+20,sw-a sw-c,1,1
+21,engine-one sw-a sw-c,1,1
+22,engine-two sw-a sw-c,1,1
+23,engine-one engine-two sw-a sw-c,0,0
+24,sw-b sw-c,1,1
+25,engine-one sw-b sw-c,1,1
+26,engine-two sw-b sw-c,1,1
+27,engine-one engine-two sw-b sw-c,0,0
+28,sw-a sw-b sw-c,0,0
+29,engine-one sw-a sw-b sw-c,0,0
+30,engine-two sw-a sw-b sw-c,0,0
+31,engine-one engine-two sw-a sw-b sw-c,0,0
+32,unrelated,1,1
+33,engine-one unrelated,1,1
+34,engine-two unrelated,1,1
+35,engine-one engine-two unrelated,0,0
+36,sw-a unrelated,0,0
+37,engine-one sw-a unrelated,0,0
+38,engine-two sw-a unrelated,0,0
+39,engine-one engine-two sw-a unrelated,0,0
+40,sw-b unrelated,1,1
+41,engine-one sw-b unrelated,1,1
+42,engine-two sw-b unrelated,1,1
+43,engine-one engine-two sw-b unrelated,0,0
+44,sw-a sw-b unrelated,1,1
+45,engine-one sw-a sw-b unrelated,1,1
+46,engine-two sw-a sw-b unrelated,1,1
+47,engine-one engine-two sw-a sw-b unrelated,0,0
+48,sw-c unrelated,1,1
+49,engine-one sw-c unrelated,1,1
+50,engine-two sw-c unrelated,1,1
+51,engine-one engine-two sw-c unrelated,0,0
+52,sw-a sw-c unrelated,1,1
+53,engine-one sw-a sw-c unrelated,1,1
+54,engine-two sw-a sw-c unrelated,1,1
+55,engine-one engine-two sw-a sw-c unrelated,0,0
+56,sw-b sw-c unrelated,1,1
+57,engine-one sw-b sw-c unrelated,1,1
+58,engine-two sw-b sw-c unrelated,1,1
+59,engine-one engine-two sw-b sw-c unrelated,0,0
+60,sw-a sw-b sw-c unrelated,0,0
+61,engine-one sw-a sw-b sw-c unrelated,0,0
+62,engine-two sw-a sw-b sw-c unrelated,0,0
+63,engine-one engine-two sw-a sw-b sw-c unrelated,0,0
