@@ -1,0 +1,53 @@
+{
+  "slot": "P06",
+  "slug": "brevet-window",
+  "title": "Brevet Window · 长途骑行检查站工作单",
+  "purpose": "美国 RUSA 活动组织者为标准距离 ACP 长途骑行生成控制卡与志愿者值守表。",
+  "action": "选标准距离、出发时间/时区，导入含累计里程与服务站信息的路线表，算出各站时间并比对实际支援时段。",
+  "mechanism": "按累计距离跨段积分最快/最慢配速，处理起点、短距离中间站、超出名义里程的终点和不同距离的固定完赛上限；历时映射本地日历，求实际服务时段与参考时窗的交与差。",
+  "io": "标准距离、带时区的出发时间、路线站点 km、支援时间 → 含日期的骑手控制卡、站长工作单、未覆盖区间与规则依据 CSV。",
+  "differences": [
+    "control-splits--c792--p07 用已赛 IOF 过站时间回算排名；本题为赛前编排指南和服务窗口。",
+    "pursuit-line--7e91ac--p13 模拟场地追逐；本题从组织规则生成非竞速活动工作文件。"
+  ],
+  "challenges": [
+    "同公里数的中间站与名义终点适用不同限时，按官方英里/公里舍入约定及公开样表复算。",
+    "阶段相加后按官方顺序舍入，显式标明跨日与时区变化。"
+  ],
+  "uncertainty": "旧版组织规则对中间站表述不同；以当前官方组织者/骑手规则为准，另用官方算法示例验证参考时间，不把错过中间参考窗当作淘汰。",
+  "validation": "复算 RUSA 600 km 样表的 92、307、603 km，覆盖 200 km 中间站与 200 km 终点、起点后一小时、60 km 转折、活动跨午夜及夏令时边界；确定服务缺口长度。",
+  "requirements": "支持官方 ACP 200、300、400、600、1000 km，实际总里程与名义距离分别记录；支持站点错误修订、当地时间与持续时间核对、打印工作单和导出。",
+  "value": "同一份路线的控制卡、站长值守单可共同更新，骑手可区分官方终点时间、途中配速参考和实际供给时段。",
+  "sources": [
+    {
+      "name": "RUSA Rules for Organizers",
+      "url": "https://rusa.org/pages/orgreg",
+      "observation": "要求控制卡列出站点及时间，建议列出途中参考窗，要求路线单准确。",
+      "accessed": "2026-12-02"
+    },
+    {
+      "name": "RUSA Rules for Riders art. 8–9",
+      "url": "https://rusa.org/pages/rulesForRiders",
+      "observation": "列标准距离完赛上限、出发计时和途中参考窗的地位，并说明支援时段可以是参考窗的子集。",
+      "accessed": "2026-12-02"
+    },
+    {
+      "name": "RUSA ACP algorithm",
+      "url": "https://rusa.org/pages/acp-brevet-control-times-calculator",
+      "observation": "有分段速度、起点、60 km 附近例外和实算例。",
+      "accessed": "2026-12-02"
+    },
+    {
+      "name": "RUSA example 600 km brevet",
+      "url": "https://rusa.org/Download/o-rules.pdf#page=4",
+      "observation": "路线实际 603 km 的逐站钟面时间是公开复核样本。",
+      "accessed": "2026-12-02"
+    }
+  ],
+  "category": "C",
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P06",
+  "owner": "/root/p06",
+  "project_path": "brevet-window--856be5--p06",
+  "claim_sequence": 1713
+}
