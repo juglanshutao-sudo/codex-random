@@ -33,4 +33,6 @@ python cut.py ember.png --palette ember --light 152 --bevel 22
 - PBRT 三版比较汽车在相同几何和不同环境图下的表现，以方向关联入射环境的亮度。本作自定义一圈冷、暖反光带随光向旋转。[Infinite Area Lights，图 12.19–12.20](https://www.pbr-book.org/3ed-2018/Light_Sources/Infinite_Area_Lights)
 - 普林斯顿大学艺术博物馆将 Albers《Pillars》中的平整色域联系到其喷砂玻璃画，并指出几何并置制造空间错觉。作品保留大块净色，太阳作为可识别的透射背景。[Pillars，1928 作、1970 印](https://artmuseum.princeton.edu/art/collections/objects/12525)
 
-以上三项于 2026-12-02 查阅，只参考原理和材料组织。轮廓、配色、版面、数值公式和输出均为本项目原创，不含参照图像或源码。项目使用 Python（PSF）、NumPy（BSD-3-Clause）、Pillow（MIT-CMU）、其随附的 Aileron 字体子集（OFL-1.1）。设计选择参考 Codex Designer 的 Wish 原生分支，实际运行方式为本地 Python 生成。
+以上三项于 2026-12-02 查阅，只参考原理和材料组织。轮廓、配色、版面、数值公式和输出均为本项目原创，不含参照图像或源码。项目在 Python 3.12.14（PSF）、NumPy 2.3.5（BSD-3-Clause）及 Pillow 13.0.0（MIT-CMU）环境实测。Pillow 随附 Aileron Regular 子集的字体 name 表和 Sora Sagano 的发布页均注明“No Rights Reserved.”。[Aileron 作者发布页](https://dotcolon.net/fonts/aileron/)
+
+设计选择参考 Codex Designer 的 Wish 原生分支，实际运行方式为本地 Python 生成。

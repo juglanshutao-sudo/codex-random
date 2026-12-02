@@ -20,18 +20,22 @@ PALETTES = {
 KEYS = ('paper','sun','sea','deep','blue','teal','mist','pale','foam','ink')
 GLASS = KEYS[3:9]
 # The segments have different slopes, and meet at a continuous height.
-CUT_STOPS = np.array([0., .13, .49, 1.], dtype=np.float32)
-CUT_HEIGHT = np.array([0., .22, .47, .57], dtype=np.float32)
+RENDERER = '3.0'
+PROFILES = {
+    'classic': [(0.,0.),(.13,.22),(.49,.47),(1.,.57)],
+    'single': [(0.,0.),(1.,.57)],
+    'terrace': [(0.,0.),(.13,.22),(.30,.28),(.39,.28),
+                (.56,.46),(.72,.51),(.82,.51),(1.,.57)]
+}
 
 
 def palette(name):
-    return {key: np.array(list(bytes.fromhex(s[1:])),
-                          dtype=np.float32)
+    return {key: np.array(list(bytes.fromhex(s[1:])), dtype=np.float32)
             for key, s in zip(KEYS, PALETTES[name])}
 
 
-def load_scene(path):
-    data = json.loads(path.read_text(encoding='utf-8'))
+def load_scene(source):
+    data = json.loads(source.decode('utf-8'))
     if not isinstance(data, dict) or data.get('format') != 1:
         raise ValueError('scene format must be 1')
     rows = data.get('pieces')
@@ -115,7 +119,16 @@ def environment(nx,ny,slope,light,c):
                      for k in range(3)],axis=-1).astype(np.float32)
 
 
-def pane(region,x,y,v,normals,pigment,width,light,c,scale):
+def cut_slope(t, width, scale, profile):
+    # Integrating height over the pixel footprint softens subpixel step junctions.
+    stops, heights = np.asarray(PROFILES[profile]).T
+    footprint = 1.0 / (width*scale)
+    upper = np.interp(t+footprint*.5, stops, heights)
+    lower = np.interp(t-footprint*.5, stops, heights)
+    return ((upper-lower)/footprint).astype(np.float32)
+
+
+def pane(region,x,y,v,normals,pigment,width,light,c,scale,profile):
     d = np.full((y.size,x.size),np.inf,dtype=np.float32)
     nx,ny = np.zeros_like(d),np.zeros_like(d)
     for a,n in zip(v,normals):
@@ -124,10 +137,7 @@ def pane(region,x,y,v,normals,pigment,width,light,c,scale):
         nx = np.where(select,n[0],nx)
         ny = np.where(select,n[1],ny)
         np.minimum(d,dist,out=d)
-    t = np.clip(d/width,0,1)
-    slope = np.zeros_like(t)
-    for start,end,h0,h1 in zip(CUT_STOPS[:-1],CUT_STOPS[1:],CUT_HEIGHT[:-1],CUT_HEIGHT[1:]):
-        slope[(t>=start)&(t<end)] = (h1-h0)/(end-start)
+    slope = cut_slope(d/width,width,scale,profile)
     reflects = environment(nx,ny,slope,light,c)
     tx = x - nx*slope*width*.80
     ty = y - ny*slope*width*.80
@@ -150,7 +160,7 @@ def pane(region,x,y,v,normals,pigment,width,light,c,scale):
     region[:] = mix(region,col,alpha)
 
 
-def image_for(pieces,width,cut,angle,colors):
+def image_for(pieces,width,cut,angle,colors,profile):
     scale = width/800
     picture_scale = scale*.96
     height = round(width*1.25)
@@ -171,20 +181,20 @@ def image_for(pieces,width,cut,angle,colors):
             a,b = np.searchsorted(ys,[lo[1]-1.5,hi[1]+1.5])
             if i < j and a < b:
                 pane(rgb[a:b,i:j],x[:,i:j],y[a:b],v,normals,pigment,
-                     cut*mul,angle,colors,picture_scale)
+                     cut*mul,angle,colors,picture_scale,profile)
         tile = Image.fromarray(np.rint(np.clip(rgb,0,255)).astype(np.uint8))
         out.paste(tile,(left,top+start))
     draw = ImageDraw.Draw(out)
     ink = tuple(colors['ink'].astype(int))
     def place(pos,label,size,*,anchor='la'):
-        f = ImageFont.load_default(size=max(8,round(size*scale)))
+        f = ImageFont.load_default(size=max(4,round(size*scale)))
         draw.text(tuple(round(n*scale) for n in pos),label,fill=ink,font=f,anchor=anchor)
     place((40,856),'BREAKWATER',63)
     place((759,873),'FACET SUNDRY',14,anchor='ra')
     place((759,898),'GLASS STUDIES  /  I',11,anchor='ra')
     draw.line((left,round(951*scale),width-left,round(951*scale)),fill=ink,width=max(1,round(scale)))
     place((40,958),'RELIEF IN COLOURED GLASS',10)
-    place((759,958),f'CUT  {cut:g}     /     LIGHT  {round(math.degrees(angle))}°',10,anchor='ra')
+    place((759,958),f'{profile.upper()}     /     CUT  {cut:g}     /     LIGHT  {math.degrees(angle):g}°',10,anchor='ra')
     return out
 
 
@@ -195,6 +205,7 @@ def cli():
     parser.add_argument('--width',type=int,default=960,help='print width in pixels, 320 to 5000')
     parser.add_argument('--bevel',type=float,default=12,help='cut width in print-space units, 2 to 36')
     parser.add_argument('--light',type=float,default=35,help='environment rotation in degrees')
+    parser.add_argument('--profile',choices=PROFILES,default='terrace',help='cross section from lip to table')
     parser.add_argument('--palette',choices=PALETTES,default='lagoon')
     opts = parser.parse_args()
     try:
@@ -202,10 +213,11 @@ def cli():
             raise ValueError('expected width 320..5000, bevel 2..36, and finite light angle')
         if opts.output.suffix.lower() != '.png':
             raise ValueError('output needs a .png extension')
-        pieces = load_scene(opts.scene)
-        image = image_for(pieces,opts.width,opts.bevel,math.radians(opts.light%360),palette(opts.palette))
+        source = opts.scene.read_bytes()
+        pieces = load_scene(source)
+        image = image_for(pieces,opts.width,opts.bevel,math.radians(opts.light%360),palette(opts.palette),opts.profile)
         info = PngImagePlugin.PngInfo()
-        recipe = dict(scene_sha256=hashlib.sha256(opts.scene.read_bytes()).hexdigest(),
+        recipe = dict(renderer_version=RENDERER,profile=opts.profile,scene_sha256=hashlib.sha256(source).hexdigest(),
                       width=opts.width,bevel=opts.bevel,light=opts.light%360,palette=opts.palette)
         info.add_text('Recipe',json.dumps(recipe,sort_keys=True))
         with tempfile.NamedTemporaryFile(dir=opts.output.parent,delete=False) as f:
