@@ -16,6 +16,9 @@ def main():
     suite = command("-m", "unittest", "-v")
     print(suite.stderr.rstrip())
     evidence = root/"evidence"
+    from stress import run as sensitivity
+    grid, _ = sensitivity()
+    assert grid == (evidence/"sensitivity.csv").read_text()
     assert json.loads(command("probe.py").stdout) == json.loads((evidence/"v0.json").read_text())
     assert json.loads(command("cli.py","solve","quadratic_-3_1").stdout) == json.loads((evidence/"demo.json").read_text())
     assert "flat_seventh" in command("cli.py","list").stdout

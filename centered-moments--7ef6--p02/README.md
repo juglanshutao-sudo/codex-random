@@ -68,3 +68,12 @@ Sources inspected 2026-12-01. The implementation, experimental protocol, generat
 | [Philippe Pébay, Sandia SAND2008-6212](https://www.sandia.gov/research/publications/details/formulas-for-robust-one-pass-parallel-computation-of-covariances-and-arbitr-2008-09-01/) · 2008-09-01 | Develops pairwise and incremental updates for centered moments and describes instability of raw power sums in distributed calculations. | Gives a runnable second-moment experiment, controlled order comparison and per-merge records. |
 
 The need for numerical diagnostics is documented in Cook's cancellation example and Pébay's distributed-moment motivation. Applying those observations to partitioned telemetry is the project's use-case inference.
+
+
+## Independent review and ULP-scale stress study
+
+V2 reproduces the order-sensitive examples from all three [independent reviews](reviews/). Two exactly stored adjacent numbers at 2^52 have sample variance 1/2; two adjacent numbers at 2^53 have variance 2. A rounded running mean can collapse one order to zero. These discrepancies occur after storing the inputs. Regression tests cover both orders at both offsets and singleton versus two-sample leaves.
+
+V3 adds `--shifted` to the public CLI. It translates samples by the first stored value, sums squared deviations around the mean of those offsets, and applies the residual-sum correction before dividing by n−1. This baseline preserves both adjacent-number variances, at the cost of extra materialized data and passes. On an extreme span an unrepresentable intermediate is recorded as nonfinite. The original five methods and frozen V1 evidence remain reproducible.
+
+The supplement crosses three exponents, three spreads in representable units, two orders, four chunk sizes and four seeds. Against the exact stored-input reference, translated correction had smaller absolute error in **288/288** rows, tied in **0** and was worse in **0**. The rows reuse samples across chunk settings, so these counts are descriptive. The V1 hypothesis remains supported only for its specified data and partitions. Reproduce with `python sensitivity.py`. [Raw per-run exact errors](evidence/ulp-sweep.csv)

@@ -29,6 +29,7 @@ def main():
         run("study.py", tmp)
         for f in ("edge_cases.json", "summary.json", "trials.csv"):
             same((Path(tmp) / f).read_bytes(), f)
+    same(run("sensitivity.py").stdout.encode(), "ulp-sweep.csv")
     demo = run("variance.py", "--input", "examples/telemetry.txt", "--offset", "1e12",
                "--chunk", "2", "--trace", "--json")
     same(demo.stdout.encode(), "demo.json")

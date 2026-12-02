@@ -64,3 +64,9 @@ python verify.py
 可选命令 `python check_references.py` 重跑 SciPy / NumPy 对照，见 [输出](evidence/refs_output.txt)。`python figure.py` 用 Matplotlib 重新绘图。标准验证在临时目录重跑研究命令，比较已存结果，并核对独立 V0 探针。逐字节复制检验的参考环境为上述 Linux/Python 版本，平台数学库可能影响末位小数。
 
 不同批次的固定组成排除了分量数本身的抽样波动。100 个种子的经验百分比及 R 不能分别当成总体保证或置信度。周期误差忽略磁偏角和系统误差。对只有轴向、正反等价的数据应先明确轴向目标；本实验的目标始终是有向角的一阶合向量。
+
+## Independent review and post-review cohorts
+
+V2 corrects the three numerical cases reported in [independent reviews](reviews/). Integer degree inputs are reduced exactly before conversion. Large radian inputs take the accurate trigonometric argument-reduction path. The cutoff uses an explicit roundoff allowance for mathematically equal boundary cases. Tests check 360 rotations of the boundary, nearby values on both sides, very large integers and high-precision direction references. Historical V1 evidence is retained. Current registered-study output lives under [evidence/v2](evidence/v2/).
+
+V3 varies sample composition instead of fixing the number of readings on either side of an antipodal mixture. All 48,000 trials and the noiseless binomial checks can be regenerated with `python compass.py membership --out /tmp/compass-membership`. At n=60 and 5° noise, 0/1,500 fixed-count balanced batches reported a direction, compared with 88/1,500 when membership was independently sampled. The balanced parent has no population direction, so these cells report frequencies and Wilson intervals without a direction-error target. The original fixed-cohort hypothesis remains supported within its registered range. [Protocol](V3_PROTOCOL.md) · [32-cell results](evidence/v3/membership_summary.csv) · [Per-batch data](evidence/v3/membership_trials.csv.gz)

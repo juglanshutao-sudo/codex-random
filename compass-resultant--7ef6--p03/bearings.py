@@ -1,8 +1,11 @@
 """Direction estimates in degrees, with an explicit selective reporting policy."""
+from decimal import Decimal, localcontext
+from functools import lru_cache
 import math
 
 UNITS = {'deg': 360.0, 'rad': math.tau}
 ZERO_TOL = 16 * math.ulp(1.0)
+CUTOFF_TOL = 16 * math.ulp(1.0)
 
 
 def finite(value, name):
@@ -17,9 +20,37 @@ def finite(value, name):
     return float(value)
 
 
+@lru_cache(maxsize=8)
+def decimal_tau(precision):
+    """Gauss–Legendre π; guard digits are supplied by the caller."""
+    with localcontext() as ctx:
+        ctx.prec = precision
+        a, b, t, multiplier = Decimal(1), Decimal(1) / Decimal(2).sqrt(), Decimal('0.25'), 1
+        for _ in range(precision.bit_length() + 1):
+            midpoint = (a + b) / 2
+            b = (a * b).sqrt()
+            t -= multiplier * (a - midpoint) ** 2
+            a = midpoint
+            multiplier *= 2
+        return (a + b) ** 2 / (2 * t)
+
+
 def angle_deg(value, period, name):
-    wrapped = finite(value, name) % period
-    return (wrapped / period * 360) % 360
+    # JSON integers preserve their exact value. Reduce degrees before rounding.
+    if type(value) is int and period == 360:
+        return float(value % 360)
+    if type(value) is int and value.bit_length() > 53:
+        # Reduction by a binary64 2π would amplify its error once per turn.
+        # Reduce large exact radian integers with sufficient decimal precision.
+        digits = Decimal(value).adjusted() + 1
+        with localcontext() as ctx:
+            ctx.prec = digits + 45
+            value = float(Decimal(value) % decimal_tau(ctx.prec))
+    v = finite(value, name)
+    if period == 360:
+        return (v % 360) % 360
+    # libm performs high-argument reduction for the actual binary64 input.
+    return (math.degrees(math.atan2(math.sin(v), math.cos(v))) % 360) % 360
 
 
 def error_deg(estimate, target):
@@ -56,7 +87,7 @@ def estimate(angles, unit, cutoff=.25, target=None):
         circular = math.degrees(math.atan2(y, x)) % 360
         if circular == 360:  # modulo of a tiny negative value can round up
             circular = 0.0
-        reason = 'below_cutoff' if r < cutoff else 'reported'
+        reason = 'below_cutoff' if cutoff - r > CUTOFF_TOL else 'reported'
     direction = circular if reason == 'reported' else None
     arithmetic = math.fsum(degrees) / n
     return {'n': n, 'target_deg': target, 'cutoff': cutoff, 'R': r, 'circular_variance': 1 - r,

@@ -63,3 +63,10 @@ Consulted the installed SciPy 1.17.0 API documentation on 2026-12-01, using the 
 
 - **V0, 2026-12-01.** Probed exact endpoint accounting, quadratic convergence and flat-root stagnation. Run `python probe.py`. All six runs contained the reference root, while the flat example falsified a universal speedup. The probe had no open-secant baseline or budget-wide evaluation. [V0 output](evidence/v0.json)
 - **V1, 2026-12-01.** Added the reproducible full study, exact binary64 geometry, pure-secant observer, importable solver, CLI and regression checks. Run `python verify.py` to replay the cases and compare saved artifacts, including all decompressed traces. Comparisons use identical call budgets and stopping conditions. Remaining questions include signs from noisy callbacks, performance on other root geometries and real wall time.
+
+
+## Independent review, V2 and V3
+
+Three reviewers reproduced the original study. Their source material is in [reviews](reviews/). V2 repairs the callback-failure path reported independently by the method and counterexample reviewers. A RuntimeError on the third call now records that call, the exception type and the last valid enclosure. KeyboardInterrupt continues to propagate. The regression suite reproduces both outcomes.
+
+V3 runs a separate post-review sensitivity study. The exact roots are nine distinct fractions over 19 inside [0,1]. The function is the signed odd power of the exact rational difference, rounded once for its return. Five multiplicities cross three full-width tolerances (1e-4, 1e-8, 1e-12), giving 135 paired cases. Every reported bracket was checked against its independently known root. Reproduce with `python stress.py`. Median paired savings in calls (bisection minus hybrid) by multiplicity were **1 → -1, 3 → -22, 5 → -23, 7 → -23, 9 → -23**. This follow-up shows how strongly root shape changes the economics of interpolation. The original threshold remains supported within its declared cohort. [Paired results](evidence/sensitivity.csv)

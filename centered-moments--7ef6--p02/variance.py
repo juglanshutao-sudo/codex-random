@@ -50,6 +50,7 @@ def main():
     p.add_argument("--chunk", type=int, default=16, help="positive contiguous leaf size (default 16)")
     p.add_argument("--trace", action="store_true", help="include both trees' indexed merge records")
     p.add_argument("--json", action="store_true", help="emit JSON with exact fractional errors")
+    p.add_argument("--shifted", action="store_true", help="include translated, corrected two-pass estimate")
     a = p.parse_args()
     try:
         if a.chunk < 1:
@@ -68,7 +69,7 @@ def main():
             if count < 2:
                 raise ValueError("sample variance requires at least two samples")
             samples = source_sample(a.seed, count, shift)
-        report = analyze(samples, a.order, a.seed, a.chunk, a.trace)
+        report = analyze(samples, a.order, a.seed, a.chunk, a.trace, a.shifted)
     except (OSError, UnicodeError, ValueError, OverflowError) as e:
         p.error(str(e))
 

@@ -6,6 +6,7 @@ from pathlib import Path
 
 from bearings import estimate
 from study import run
+from membership import run as run_membership
 
 
 def main():
@@ -16,9 +17,13 @@ def main():
     single.add_argument('--cutoff', type=float, default=.25, help='minimum resultant length for reporting (default 0.25)')
     study = commands.add_parser('study', help='rerun the registered experiment and descriptive grid')
     study.add_argument('--out', type=Path, required=True, help='directory for trials.csv, grid.csv and summary.json')
+    membership = commands.add_parser('membership', help='compare fixed and IID opposing memberships across sample sizes')
+    membership.add_argument('--out', type=Path, required=True, help='directory for membership_summary.csv and membership_trials.csv.gz')
     args = parser.parse_args()
     try:
-        if args.command == 'study':
+        if args.command == 'membership':
+            result = run_membership(args.out)
+        elif args.command == 'study':
             result = run(args.out)
         else:
             body = sys.stdin.read() if args.input == '-' else Path(args.input).read_text(encoding='utf-8')

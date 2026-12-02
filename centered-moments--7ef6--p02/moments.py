@@ -132,7 +132,22 @@ def source_sample(seed, count, offset):
     return [offset + Fraction(rng.randint(-1732, 1732), 1000) for _ in range(count)]
 
 
-def analyze(source, order="given", seed=0, chunk=16, trace=False):
+def shifted_corrected(values):
+    """Estimate in translated coordinates and correct for the rounded mean of the offsets."""
+    pivot = values[0]
+    try:
+        offsets = [x - pivot for x in values]
+        center = math.fsum(offsets) / len(offsets)
+        residuals = [d - center for d in offsets]
+        squares = math.fsum(r * r for r in residuals)
+        remainder = math.fsum(residuals)
+        corrected = squares - remainder * (remainder / len(values))
+        return finite(corrected / (len(values) - 1))
+    except (OverflowError, ValueError):
+        return None
+
+
+def analyze(source, order="given", seed=0, chunk=16, trace=False, shifted=False):
     if len(source) < 2:
         raise ValueError("sample variance requires at least two samples")
     try:
@@ -146,6 +161,8 @@ def analyze(source, order="given", seed=0, chunk=16, trace=False):
     elif order != "given":
         raise ValueError("unknown stream order")
     estimates_by_method, traces = estimates(values, chunk, trace)
+    if shifted:
+        estimates_by_method["shifted_corrected"] = shifted_corrected(values)
     reference = exact_variance([Fraction.from_float(x) for x in values])
     intended = exact_variance(source)
     return dict(n=len(values), chunk=chunk, order=order, seed=seed,

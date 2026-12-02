@@ -1,0 +1,13 @@
+{
+  "id": "20261201-7ef6eccb27-P12",
+  "name": "近词检索树 · Metric Lexicon",
+  "category": "G",
+  "use": "Load a local frequency lexicon and inspect complete fuzzy-word neighborhoods, ties and concrete edits.",
+  "mechanism": "Exact BK-tree pruning over NFC extended-grapheme Levenshtein distance, with deterministic tie-aware ranking and script witnesses.",
+  "status": "in_review",
+  "version": "V1",
+  "keywords": ["BK-tree", "Unicode", "grapheme", "Levenshtein", "fuzzy dictionary"],
+  "run": "bash verify.sh",
+  "evidence": ["evidence/v0-plan.md", "evidence/v0-raw.json", "evidence/v1-contract-raw.txt", "evidence/v1-oracle-raw.json", "evidence/v1-demo-raw.txt"],
+  "demo": "examples/demo.sh"
+}

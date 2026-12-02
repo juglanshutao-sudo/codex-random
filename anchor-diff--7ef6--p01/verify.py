@@ -85,6 +85,14 @@ class ReleaseTests(unittest.TestCase):
             src.write_bytes(b'\xff')
             self.assertEqual(cli('compare',src,dst).returncode,2)
 
+    def test_postreview_counterexamples_and_evidence(self):
+        from postreview import reports
+        rows, summary = reports()
+        self.assertEqual(rows, (ROOT/'evidence/v3.csv').read_text())
+        self.assertEqual(summary, json.loads((ROOT/'evidence/v3.json').read_text()))
+        self.assertEqual(summary['crossing']['worst_anchor_extra'], 510)
+        self.assertEqual(summary['sequence-counterexample']['nonoptimal_sequence'], 1)
+
     def test_regenerate_evidence(self):
         probe = subprocess.check_output([sys.executable,str(ROOT/'v0_probe.py')])
         self.assertEqual(probe,(ROOT/'evidence/v0.json').read_bytes())
