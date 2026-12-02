@@ -21,4 +21,4 @@
 |P13 · E|[主题灯片](../../../topic-lantern--4326--p13/) · 文本非负矩阵分解，在词袋上学习主题因子并将新文本投影，输出可审阅证据和留出指标|独立复验通过|[实验或示例](../../../topic-lantern--4326--p13/evidence/editor-index.md)|
 |P14 · G|[稳配证词](../../../stable-pair--4326--p14/) · 带不完整偏好表的 deferred acceptance、阻塞对验证及两端极值|独立复验通过|[实验或示例](../../../stable-pair--4326--p14/evidence/partners.json)|
 |P15 · G|[节拍电路簿](../../../pin-register--4326--p15/) · 组合依赖排序和沿触发寄存器同时采样，检测组合环|独立复验通过|[实验或示例](../../../pin-register--4326--p15/evidence/decade.csv)|
-|P16 · B|烛影小剧场 · Mastermind 重复色的双重计数、候选集缩减及信息提示，种子挑战和解局回放|已登记，分波开发|—|
+|P16 · B|[烛影小剧场](../../../wick-press--4326--p16/) · Mastermind 重复色的双重计数、候选集缩减及信息提示，种子挑战和解局回放|独立复验中|[体验材料](../../../wick-press--4326--p16/evidence/desktop.png)|

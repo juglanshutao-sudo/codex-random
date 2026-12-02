@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-43268cd3-P16",
+  "batch_id": "20261201-43268cd3",
+  "slot": "P16",
+  "category": "B",
+  "owner": "/root/p16",
+  "project_path": "wick-press--4326--p16",
+  "purpose": "喜欢推理和严格规则的单人玩家",
+  "main_user_action": "用有限观察预算选择查询，识别隐藏的有序彩珠串并提交答案",
+  "core_mechanism": "Mastermind 重复色的双重计数、候选集缩减及信息提示，种子挑战和解局回放",
+  "title": "烛影小剧场",
+  "keywords": [
+    "Mastermind",
+    "重复色",
+    "最坏分支",
+    "回放"
+  ],
+  "run": "python3 -m http.server 4416 --bind 127.0.0.1",
+  "demand_evidence": null,
+  "demo": "evidence/desktop.png",
+  "version": "V3",
+  "exploration": false,
+  "verified_code": "ee5919900010773ac914510d284f76d9d68c6a3a",
+  "evidence": [
+    "evidence/mobile.png",
+    "evidence/rehearsal.png",
+    "evidence/strategies.json",
+    "evidence/v0.txt",
+    "evidence/v3-oracle.txt",
+    "evidence/v3-browser.txt",
+    "fixtures/opening-night.json"
+  ],
+  "independent_reviews": [
+    {
+      "role": "visual",
+      "reviewer": "/root/p14",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P16-visual.md"
+    },
+    {
+      "role": "review",
+      "reviewer": "/root/p14",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P16-review.md"
+    }
+  ],
+  "review": "../_lab/batches/20261201-43268cd3/reviews/P16-review.md",
+  "status": "独立复验中"
+}
