@@ -74,3 +74,11 @@ with tempfile.TemporaryDirectory() as d:
     broken.write_text(xml)
     assert run(broken) == events
 print('PASS MXL rootfile, malformed inputs, missing file, chromatic fallback, recovery and deterministic output')
+
+review_fixtures = HERE / 'docs' / 'reviews' / 'P08-beta'
+for name in ('first-voice', 'second-voice'):
+    rows = list(csv.DictReader(io.StringIO(run(review_fixtures / (name + '.musicxml')))))
+    d4 = next(row for row in rows if row['measure'] == '2' and row['written'] == 'D4')
+    assert (d4['quarter_onset'], d4['concert'], d4['declaration']) == ('1', 'D4', 'undeclared'), d4
+    assert rows[-1]['concert'] == 'Eb4' and rows[-1]['quarter_onset'] == '3/2'
+print('PASS equivalent boundary divisions before either voice; onsets, provenance, concert pitch')

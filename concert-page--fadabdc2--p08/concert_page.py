@@ -111,19 +111,41 @@ def display_name(element):
                    else child.text or '' for child in element if child.text)
 
 
+def measure_divisions(measure, inherited):
+    """Locate score-time-zero declarations even when a later voice encodes them."""
+    if measure.find('attributes/divisions') is None:
+        return inherited
+    ticks = Fraction(0)
+    boundary = set()
+    interior = set()
+    for item in measure:
+        if item.tag == 'attributes':
+            for declaration in item.findall('divisions'):
+                values = boundary if ticks == 0 else interior
+                values.add(positive(declaration.text, 'divisions'))
+        elif item.tag in ('backup', 'forward'):
+            duration = positive(item.findtext('duration'), f'{item.tag} duration')
+            ticks += duration if item.tag == 'forward' else -duration
+        elif item.tag == 'note' and item.find('chord') is None and item.find('grace') is None:
+            ticks += positive(item.findtext('duration'), 'note duration')
+        if ticks < 0:
+            raise ScoreError('backup crosses start of measure')
+    if len(boundary) > 1:
+        raise ScoreError('conflicting divisions declarations at measure start')
+    scale = next(iter(boundary), inherited)
+    if interior - {scale}:
+        raise ScoreError('mid-measure divisions change unsupported; normalize divisions first')
+    return scale
+
+
 def measure_items(measure, divisions, prefix):
+    divisions = measure_divisions(measure, divisions)
     cursor = Fraction(0)
     anchor = None
     items = []
     note_index = 0
     for item_index, item in enumerate(measure, 1):
         if item.tag == 'attributes':
-            new_divisions = item.findtext('divisions')
-            if new_divisions is not None:
-                value = positive(new_divisions, 'divisions')
-                if cursor != 0 and value != divisions:
-                    raise ScoreError('mid-measure divisions change unsupported; normalize divisions first')
-                divisions = value
             for index, declaration in enumerate(item.findall('transpose'), 1):
                 staff_text = declaration.get('number')
                 staff = positive(staff_text, 'transpose staff', True) if staff_text else None
