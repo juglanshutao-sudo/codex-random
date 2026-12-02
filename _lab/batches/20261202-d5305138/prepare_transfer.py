@@ -21,6 +21,14 @@ def prepare(base, target, inline_limit=200000, shared=False):
     if shared:
         paths += ['README.md', '_lab/catalog/README.md', '_lab/catalog/projects.json']
     changed = git('diff', '--no-renames', '--name-only', '-z', base, target, '--', *paths)
+    # A new path may reuse an immutable blob already present in the verified
+    # remote base. Refer to that object directly instead of uploading it again.
+    base_blobs = set()
+    for record in git('ls-tree', '-r', '-z', base).split(b'\0'):
+        if record:
+            metadata = record.split(b'\t', 1)[0].decode().split()
+            if metadata[1] == 'blob':
+                base_blobs.add(metadata[2])
     entries, pending, index_rows = [], [], []
     for path in changed.decode().split('\0'):
         if not path:
@@ -36,8 +44,12 @@ def prepare(base, target, inline_limit=200000, shared=False):
             raise ValueError(f'Unsupported tree entry: {path}')
         if any(p in ('__pycache__', '.venv', 'node_modules', '.git') for p in Path(path).parts):
             raise ValueError(f'Cache or dependency leaked into snapshot: {path}')
-        raw = git('cat-file', 'blob', sha)
         row = {'path': path, 'mode': mode, 'type': 'blob'}
+        if sha in base_blobs:
+            entries.append({**row, 'sha': sha})
+            index_rows.append(f'{mode} {sha}\t{path}')
+            continue
+        raw = git('cat-file', 'blob', sha)
         try:
             if len(raw) > inline_limit or b'\0' in raw:
                 raise UnicodeError('large or binary')

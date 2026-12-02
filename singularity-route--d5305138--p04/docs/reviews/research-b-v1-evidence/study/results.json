@@ -1,0 +1,66 @@
+{
+  "groups": {
+    "near": {
+      "pinv": {
+        "rms_m": 0.00015633762876578503,
+        "peak_rad_s2": 17.560855265865577,
+        "travel_ratio": 0.9995153623505888,
+        "saturated_fraction": 0.0
+      },
+      "fixed-dls": {
+        "rms_m": 0.00019747486836752706,
+        "peak_rad_s2": 16.34811491446022,
+        "travel_ratio": 0.9992030944435715,
+        "saturated_fraction": 0.0
+      },
+      "adaptive-dls": {
+        "rms_m": 0.0002651880783169124,
+        "peak_rad_s2": 16.19143636417165,
+        "travel_ratio": 0.9993534617710331,
+        "saturated_fraction": 0.0
+      }
+    },
+    "far": {
+      "pinv": {
+        "rms_m": 7.868004131268851e-05,
+        "peak_rad_s2": 12.882952978163996,
+        "travel_ratio": 1.000193550416264,
+        "saturated_fraction": 0.0
+      },
+      "fixed-dls": {
+        "rms_m": 8.286295513576915e-05,
+        "peak_rad_s2": 12.861233766119,
+        "travel_ratio": 1.0000012041137012,
+        "saturated_fraction": 0.0
+      },
+      "adaptive-dls": {
+        "rms_m": 7.868004131268851e-05,
+        "peak_rad_s2": 12.882952978163996,
+        "travel_ratio": 1.000193550416264,
+        "saturated_fraction": 0.0
+      }
+    },
+    "unreachable": {
+      "pinv": {
+        "rms_m": 0.0541302972110356,
+        "peak_rad_s2": 280.0,
+        "travel_ratio": 1.8210487905888166,
+        "saturated_fraction": 0.244375
+      },
+      "fixed-dls": {
+        "rms_m": 0.04098849500746688,
+        "peak_rad_s2": 280.0,
+        "travel_ratio": 1.4901807148367492,
+        "saturated_fraction": 0.22749999999999998
+      },
+      "adaptive-dls": {
+        "rms_m": 0.01057285899503742,
+        "peak_rad_s2": 26.7730532964138,
+        "travel_ratio": 0.9559284910973064,
+        "saturated_fraction": 0.036250000000000004
+      }
+    }
+  },
+  "H1": false,
+  "H2": true
+}

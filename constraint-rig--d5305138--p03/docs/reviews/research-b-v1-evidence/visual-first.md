@@ -1,0 +1,5 @@
+# Initial visual inspection — before implementation or author assessment
+
+Reviewer /root/research_b opened actual evidence/motion.png, evidence/study/cost.png and a five-frame contact sheet extracted from the actual GIF. The motion PNG clearly distinguishes the fixed triangular pivots and two moving masses; axes are in metres and the title gives branch and simulation time. GIF metadata contains 90 frames at 60 ms each (5.4 s playback); the five inspected frames span the delivered duration and show simulation times 0–1.4 s. Motion evolves visibly rather than repeating one still; rods and fixed pivots remain readable, with a faint path trail. Playback is slower than simulation time, so their timestamps must not be conflated.
+
+The cost plot uses three physical/branch conditions, log endpoint-error axes and distinguishable method markers. RK4 error is visibly lower across much of the displayed cost range. The horizontal measure is explicitly counted solver operations; the graph alone cannot establish CPU speed or true FLOP equivalence. A dotted Pareto frontier is legible. Full numerical residual/branch/failure validation still requires raw data.

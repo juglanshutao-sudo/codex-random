@@ -12,6 +12,8 @@ from .study import study, write_json
 def main():
     parser = argparse.ArgumentParser(description='Evaluate finite-precision linear Gaussian observers.')
     commands = parser.add_subparsers(dest='command',required=True)
+    attribution = commands.add_parser('attribution',help='rebuild the separate frozen input-rounding experiment')
+    attribution.add_argument('--out',type=Path,default=Path('attribution-output'))
     s = commands.add_parser('study',help='rebuild the frozen matrix and figure')
     s.add_argument('--out',type=Path,default=Path('study-output'))
     r = commands.add_parser('run',help='filter a physical model and observation CSV')
@@ -23,6 +25,10 @@ def main():
     r.add_argument('--out',type=Path,default=Path('run-output'))
     args = parser.parse_args()
     try:
+        if args.command=='attribution':
+            from .attribution import attribution as run_attribution
+            print(json.dumps(run_attribution(args.out),indent=2))
+            return 0
         if args.command=='study':
             print(json.dumps(study(args.out),indent=2))
             return 0

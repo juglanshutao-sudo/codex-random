@@ -4,11 +4,11 @@
   "slot": "P12",
   "title": "History Witness · 并发历史证词",
   "category": "G",
-  "core_mechanism": "完整JSONL事件读取；在实时偏序下以(已线性化操作集合,完整模型状态)记忆化搜索，按键足迹连通分量合法分区；处理pending补全/删除，产出独立回放证人、穷尽否定或预算unknown",
+  "core_mechanism": "完整JSONL事件读取；实时偏序下以(已线性化操作集合,完整模型状态)记忆化搜索和合法键足迹分区；事件时刻独立值快照；pending补全/删除；独立回放证人/穷尽否定/预算unknown；显式声明依赖下的闭包缩减与可复验局部极小性",
   "path": "history-witness--d5305138--p12",
   "owner": "/root/p12",
   "status": "implemented_pending_review",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "run": "python3 -m history_witness check examples/pending-observed.jsonl --witness artifacts/witness.json --svg artifacts/history.svg",
   "demo": "artifacts/pending-observed.preview.png",
   "review": "docs/reviews/README.md",
@@ -37,7 +37,7 @@
   ],
   "validation": {
     "test_command": "python3 -m unittest discover -s tests -v",
-    "test_methods_passed": 31,
+    "test_methods_passed": 47,
     "oracle_histories": 188,
     "oracle_search_modes": 3,
     "eight_operation_seeded_histories": 16,
@@ -45,15 +45,24 @@
     "real_thread_recordings": 6,
     "browser_tested": false,
     "render_observation": "4 actual SVG rasterizations opened; author observation only",
-    "wheel": "artifacts/package/history_witness-1.0.0-py3-none-any.whl",
-    "independent_review": "pending"
+    "wheel": "artifacts/v3/package/history_witness-1.1.0-py3-none-any.whl",
+    "independent_review": "V1 changes_required; V2 correction and V3 implementation awaiting independent recheck",
+    "current_test_log": "artifacts/v3/all-tests.txt",
+    "v1_test_methods_passed": 31,
+    "v3_dependency_graphs": 64,
+    "v3_closed_subsets_across_graphs": 224,
+    "v3_closure_comparisons": 336,
+    "v3_real_cli_commands": 15,
+    "wheel_sha256": "a417e18afbe23c89d39182632e982f5fa81b433c97598541ca81e210c0d8ed5e",
+    "v2_finding": "P12-SYS-001: author correction implemented, independent closure pending"
   },
   "limits": [
     "只检验给定模型与有限历史；需要可信单一事件序，不合并未同步机器时钟",
     "默认2000操作/16MiB输入、200000搜索状态/1000000转移工作单元/10秒；超预算unknown",
     "搜索/回放子进程有墙钟截止；输入读取与输出不计入搜索时间，无硬RSS字节上限",
-    "失败缩减仅保证形式化失败子历史、原实时关系和有条件逐项删减极小；不保证因果支持/原故障可执行复现",
-    "插件是需显式允许的可信Python代码，插件回放复用其模型语义"
+    "formal模式保留原形式失败子历史；声明依赖模式保证用户指定保留闭包和经决定的单根闭包删除极小性；均不保证因果重放或全局最小",
+    "插件是需显式允许的可信Python代码，插件回放复用其模型语义",
+    "依赖声明绑定历史SHA-256，限2MiB/20000边；用户声明真实性不由工具证明；返回History是隔离的JSON快照但不是只读对象图"
   ],
   "reference_urls": [
     "https://cs.brown.edu/people/mph/HerlihyW90/p463-herlihy.pdf",
@@ -62,5 +71,11 @@
     "https://github.com/jepsen-io/knossos",
     "https://github.com/jepsen-io/knossos/blob/master/project.clj",
     "https://etcd.io/docs/v3.7/learning/api_guarantees/"
-  ]
+  ],
+  "iterations": {
+    "V0": "core probes complete",
+    "V1": "implemented and independently reviewed: changes_required",
+    "V2": "P12-SYS-001 correction implemented, independent recheck pending",
+    "V3": "declared dependency closure reduction implemented and locally verified, independent recheck pending"
+  }
 }

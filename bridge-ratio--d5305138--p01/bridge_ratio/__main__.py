@@ -105,7 +105,7 @@ def study(p,out):
 
 def main():
     parser=argparse.ArgumentParser(description="Propagate bounded correlated voltage errors through a divider.")
-    parser.add_argument("command",choices=("case","study"))
+    parser.add_argument("command",choices=("case","study","calibration"))
     parser.add_argument("config",type=Path)
     parser.add_argument("--out",required=True,type=Path)
     a=parser.parse_args()
@@ -115,11 +115,16 @@ def main():
         if a.command=="study":
             result=study(config,a.out)
         else:
-            r,x=run_case(config,DEFAULT,0,1)
+            if a.command=="calibration":
+                from .calibration import evaluate
+                r,x=evaluate(config)
+                save(a.out/"input.json",config)
+            else:
+                r,x=run_case(config,DEFAULT,0,1)
             save(a.out/"case.json",r)
             ps=np.linspace(0,1,201)
             table(a.out/"distribution.csv",[dict(probability=p,resistance_ohm=v) for p,v in zip(ps,np.quantile(x,ps))])
-            result={k:r[k] for k in ("domain","intervals_ohm","invalid_probability","mc_calls","stopped_by")}
+            result={k:r[k] for k in ("domain","intervals_ohm","invalid_probability","mc_calls","stopped_by") if k in r}
         print(json.dumps(result,indent=2))
     except (KeyError,TypeError,ValueError,OSError) as exc:
         parser.exit(2,f"bridge_ratio: {exc}\n")
