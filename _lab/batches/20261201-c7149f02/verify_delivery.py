@@ -98,7 +98,10 @@ def run_suites(projects):
                 headline = next((line for line in output.splitlines()
                                  if re.search(r"Ran \d+ tests?|ℹ tests \d|# tests \d", line)), None)
                 if not headline:
-                    headline = next(iter(reversed(run.stdout.strip().splitlines())), "exit 0")
+                    try:
+                        headline = json.dumps(json.loads(run.stdout), ensure_ascii=False)
+                    except ValueError:
+                        headline = next(iter(reversed(run.stdout.strip().splitlines())), "exit 0")
                 portable = ["python" if arg == sys.executable else arg for arg in command]
                 results.append(dict(slot=slot, command=portable, exit=run.returncode, result=headline))
                 print(slot, " ".join(portable), headline, flush=True)
