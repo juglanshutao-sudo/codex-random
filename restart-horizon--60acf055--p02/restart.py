@@ -5,6 +5,7 @@ import itertools
 import sys
 from bisect import bisect_right
 from dataclasses import dataclass
+from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
 
@@ -116,10 +117,19 @@ def grid(path, deadlines, costs, cut, scale):
                        fixed_oracle=best, best_cuts='|'.join(map(str, cuts)))
 
 
+def exact_text(probability):
+    """Decimal(int) is exact and avoids the interpreter's int-to-string digit limit."""
+    numerator = str(Decimal(probability.numerator))
+    if probability.denominator == 1:
+        return numerator
+    return numerator + '/' + str(Decimal(probability.denominator))
+
+
 def csv_output(rows):
     writer = csv.DictWriter(sys.stdout, FIELDS, lineterminator='\n')
     writer.writeheader()
-    writer.writerows(rows)
+    for row in rows:
+        writer.writerow({k: exact_text(v) if isinstance(v, Fraction) else v for k, v in row.items()})
 
 
 def show_case(path, deadline, cost, cut, scale):
@@ -128,13 +138,13 @@ def show_case(path, deadline, cost, cut, scale):
     print(f'{Path(path).stem}   deadline={deadline}   restart cost={cost}   fixed cut={cut}   Luby scale={scale}')
     print(f'{"policy":<17} {"P(finish)":>14} {"percent":>12}')
     for name, score in scores.items():
-        print(f'{name:<17} {str(score):>14} {float(score):>11.3%}')
+        print(f'{name:<17} {exact_text(score):>14} {float(score):>11.3%}')
     print('preset winner(s):', ', '.join(winners(scores)))
-    print(f'fixed-family oracle: {best}   tied cuts in 1..D: {",".join(map(str, cuts)) or "empty"}')
+    print(f'fixed-family oracle: {exact_text(best)}   tied cuts in 1..D: {",".join(map(str, cuts)) or "empty"}')
     for name, caps in [('never', [deadline]), ('fixed', itertools.repeat(cut)), ('luby', luby_caps(scale))]:
         print(f'\n{name}    try   start     cap    work   cost*        P(first hit)        P(still out)')
         for i, start, cap, work, charge, hit, miss in ledger(dist, deadline, cost, caps):
-            print(f'       {i:4} {start:7} {cap:7} {work:7} {charge:7} {str(hit):>19} {str(miss):>19}')
+            print(f'       {i:4} {start:7} {cap:7} {work:7} {charge:7} {exact_text(hit):>19} {exact_text(miss):>19}')
     print('\n* Wall ticks charged if this attempt fails, clipped at deadline. Work is the available window.')
 
 

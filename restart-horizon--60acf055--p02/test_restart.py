@@ -1,5 +1,6 @@
 import csv
 import itertools
+import io
 from fractions import Fraction as F
 from pathlib import Path
 import subprocess
@@ -58,6 +59,32 @@ class RestartTests(unittest.TestCase):
         with (ROOT / 'evidence/grid.csv').open() as f:
             stored = list(csv.DictReader(f))
         self.assertEqual(stored, [{k: str(v) for k, v in r.items()} for r in rows()])
+
+    def test_exact_export_beyond_4300_digits(self):
+        def parse_large_integer(s):
+            value = 0
+            for start in range(0, len(s), 250):
+                part = s[start:start + 250]
+                value = value * 10**len(part) + int(part)
+            return value
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'rare.csv'
+            path.write_text('time,probability\n1,1/1000000\n5000,999999/1000000\n')
+            cmd = [sys.executable, '-B', str(ROOT / 'restart.py'), 'scan', str(path),
+                   '--deadlines', '800', '--costs', '0', '--cut', '1', '--scale', '1']
+            output = subprocess.check_output(cmd, text=True)
+            row, = csv.DictReader(io.StringIO(output))
+            numerator, denominator = row['fixed'].split('/')
+            self.assertEqual(len(denominator), 4801)
+            self.assertEqual(parse_large_integer(denominator), 1000000**800)
+            self.assertEqual(parse_large_integer(numerator), 1000000**800 - 999999**800)
+            self.assertEqual(row['fixed'], row['fixed_oracle'])
+
+    def test_demo_transcript(self):
+        cmd = [sys.executable, '-B', str(ROOT / 'restart.py'), 'case', str(ROOT / 'examples/bimodal.csv'),
+               '--deadline', '12', '--cost', '8']
+        self.assertEqual(subprocess.check_output(cmd, text=True), (ROOT / 'evidence/case.txt').read_text())
 
     def test_bad_inputs_and_preservation(self):
         with tempfile.TemporaryDirectory() as tmp:
