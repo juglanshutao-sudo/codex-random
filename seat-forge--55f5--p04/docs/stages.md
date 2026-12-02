@@ -20,3 +20,11 @@ Replica's market 59 is now an executable fixture. The new CLI replays an arbitra
 python -B seatforge.py examples/missed-adjacent.json --replay 1 '["0","2","1"]'
 python -B -m unittest discover -s tests -v
 ```
+
+## V3 · Complete Boston reachability under a fixed profile
+
+Implemented the first-round criterion, a school-by-school competition count, every attainable school, and a best acceptable school plus an explicit report that attains it. The outside option remains available via an empty list. The unrestricted small-market checker uses a separate greedy engine to enumerate every strict partial report over every school, including originally unlisted schools and arbitrary omissions. The panel study also replays every best report, including ones where no improvement exists.
+
+Run `python -B seatforge.py examples/missed-adjacent.json --frontier` and `python -B frontier_study.py --out /tmp/seatforge-frontier`. The exhaustive panel covered 67,500 individual reports across 4,500 markets. The 400-market independent review stream covered another 25,600. All reachability sets, best acceptable assignments and examples matched. In 2,880 panel student observations every best report achieved its prediction. Full-report comparisons found 426 student-market observations with a strict gain, of which 49 escaped the adjacent scan. The restricted V1 hypothesis and its failed threshold remain a separate primary result.
+
+Reproduce both studies and compare the six files using the README commands. The three independent V1 reviews predate this extension. This follow-up studies a single fully informed student and relies on immediate, irrevocable acceptance with fixed responsive priorities; its cutoff argument requires those assumptions.

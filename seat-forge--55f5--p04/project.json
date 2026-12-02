@@ -2,19 +2,35 @@
   "name": "SeatForge",
   "category": "research",
   "mechanism": "Paired unilateral adjacent-report audit of Boston immediate acceptance and student-proposing deferred acceptance",
-  "summary": "在固定优先序和学位容量下测量相邻志愿改报机会，复核真实名次、阻挡对及有限市场中的提议方最优性。",
+  "summary": "在固定优先序与容量下比较两种分配机制的改报机会，以首轮优先人数计算 Boston 可达学校，并用全报告穷举复核。",
   "slot": "P04",
   "batch_id": "20261201-55f5acddbf",
   "project_id": "20261201-55f5acddbf-P04",
   "entry": "seatforge.py",
   "run": "python seatforge.py examples/crossing.json",
-  "evidence": ["evidence/witness.json", "evidence/summary.json", "evidence/panel.jsonl", "evidence/exhaustive.jsonl.gz", "docs/preregistration.md", "docs/stages.md"],
+  "evidence": [
+    "evidence/witness.json",
+    "evidence/summary.json",
+    "evidence/panel.jsonl",
+    "evidence/exhaustive.jsonl.gz",
+    "docs/preregistration.md",
+    "docs/stages.md",
+    "evidence/missed-adjacent.json",
+    "evidence/frontier-summary.json",
+    "evidence/frontier-oracle.jsonl.gz",
+    "evidence/frontier-panel.jsonl.gz"
+  ],
   "facts": {
     "unit": "paired synthetic school-choice market",
     "seeded_markets": 120,
     "exhaustive_markets": 4500,
     "registered_threshold_pp": 10,
     "observed_primary_effect_pp": 4.138959867052477,
-    "primary_hypothesis_passed": false
+    "primary_hypothesis_passed": false,
+    "frontier_oracle_reports": 93100,
+    "frontier_oracle_failures": 0,
+    "panel_certificate_replays": 2880,
+    "full_profitable_observations": 426,
+    "missed_by_adjacent": 49
   }
 }

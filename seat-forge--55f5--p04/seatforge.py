@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from bisect import bisect_left
 from collections import deque
 from dataclasses import dataclass
 import heapq
@@ -212,18 +213,70 @@ def replay(market, student, reported):
     return out
 
 
+def first_choice_ranks(market):
+    pools = [[] for _ in market.schools]
+    for i, prefs in enumerate(market.prefs):
+        if prefs:
+            s = prefs[0]
+            pools[s].append(market.priority_rank[s][i])
+    return [sorted(pool) for pool in pools]
+
+
+def competition(market, pools, i):
+    # Strictly better ranks exclude the focal student even at their truthful first choice.
+    return [bisect_left(pool, market.priority_rank[s][i]) for s, pool in enumerate(pools)]
+
+
+def frontier(market):
+    truthful = boston(market, market.prefs)
+    local = adjacent(market, boston, truthful)
+    local_winners = {gain["student"] for gain in local["gains"]}
+    pools = first_choice_ranks(market)
+    profiles = {}
+    full_count = 0
+    for i, student in enumerate(market.students):
+        counts = competition(market, pools, i)
+        attainable = {s for s,count in enumerate(counts) if count < market.seats[s]}
+        choices = market.prefs[i]
+        best = next((s for s in choices if s in attainable), None)
+        rank_best = true_rank(choices, best)
+        rank_before = true_rank(choices, truthful[i])
+        profitable = rank_best < rank_before
+        full_count += profitable
+        # Moving the best acceptable school to first certifies access in one round.
+        witness = [] if best is None else [best, *(s for s in choices if s != best)]
+        profiles[student] = {
+            "truthful_assignment": None if truthful[i] is None else market.schools[truthful[i]],
+            "true_order": [market.schools[s] for s in choices], "true_rank_before": rank_before,
+            "first_choice_competition": dict(zip(market.schools, counts)),
+            "attainable_schools": [name for s,name in enumerate(market.schools) if s in attainable],
+            "outside_attainable": True, "best_acceptable": None if best is None else market.schools[best],
+            "best_true_rank": rank_best, "profitable": profitable,
+            "gain_missed_by_adjacent_audit": profitable and student not in local_winners,
+            "witness_report": [market.schools[s] for s in witness],
+        }
+    return {"mechanism": "boston", "capacities": dict(zip(market.schools, market.seats)),
+            "eligible_students": local["eligible_students"],
+            "adjacent_profitable_students": len(local_winners), "full_profitable_students": full_count,
+            "students": profiles}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("market", type=Path, help="UTF-8 JSON with students, capacities and priorities")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--replay", nargs=2, metavar=("STUDENT", "JSON_LIST"),
                        help="replay a strict partial report over one student's acceptable schools")
+    modes.add_argument("--frontier", action="store_true",
+                       help="all Boston schools reachable by one student changing their report")
     args = parser.parse_args(argv)
     try:
         market = parse_market(json.loads(args.market.read_text(encoding="utf-8"), object_pairs_hook=unique_fields))
         if args.replay:
             student, raw_report = args.replay
             output = replay(market, student, json.loads(raw_report))
+        elif args.frontier:
+            output = frontier(market)
         else:
             output = {key: describe(market, rule) for key, rule in MECHANISMS.items()}
         print(json.dumps(output, indent=2, ensure_ascii=False))
