@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-55ca865826",
+  "project_id": "20261202-55ca865826-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "title": "台站接缝",
+  "category": "C",
+  "purpose": "地震台站资料管理员",
+  "main_user_action": "读实际miniSEED3波形记录，按源追查数据覆盖异常",
+  "core_mechanism": "从记录头、CRC和采样时基重建各通道时间区间，区分缺口重叠与速率变化",
+  "inputs_outputs": "miniSEED3记录→逐记录索引和区间异常凭据",
+  "distinct_from_related_projects": [
+    "区别于波形渲染与文件头清点，以时间连续性定位异常"
+  ],
+  "project_path": "seamseed--55ca86--p05",
+  "work_branch": "batch/20261202-55ca865826",
+  "transaction_id": "55ca865826-intake",
+  "attempt_id": "9b6c380f7d7443e4b29c833d80112416",
+  "claim_event_id": "55ca865826-intake-P05",
+  "claim_sequence": 1324,
+  "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人按立项范围执行核心验证与V1；源码与审查分别保存"
+}

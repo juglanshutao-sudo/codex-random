@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-55ca865826",
+  "project_id": "20261202-55ca865826-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "title": "检出线之下",
+  "category": "F",
+  "purpose": "环境数据分析员",
+  "main_user_action": "改动多个报告限与浓度分布，复现实验并核对不可识别分位",
+  "core_mechanism": "对多阈值左删失观测反向构造乘积极限阶梯，与限值替代和已知真值配对比较",
+  "inputs_outputs": "浓度及检测限、情景与种子→分位数、不可识别率、误差表",
+  "distinct_from_related_projects": [
+    "stockout-lens研究库存右删失，本题研究环境报告限的下尾质量及替代偏差"
+  ],
+  "project_path": "limit-stair--55ca86--p01",
+  "work_branch": "batch/20261202-55ca865826",
+  "transaction_id": "55ca865826-intake",
+  "attempt_id": "9542c6e3e8c04796a7a263499492f150",
+  "claim_event_id": "55ca865826-intake-P01",
+  "claim_sequence": 1320,
+  "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人按立项范围执行核心验证与V1；源码与审查分别保存"
+}
