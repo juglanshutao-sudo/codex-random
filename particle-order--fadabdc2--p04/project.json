@@ -17,7 +17,7 @@
   "demand_driven": false,
   "code_commit": "f603172a7f9157837cb4d6e72f7178122c4fdcf4",
   "run": "python3 -B verify.py",
-  "verify_command": "python3 -B verify.py",
+  "verify_command": "python3 -B verify.py && python3 -B stress_audit.py",
   "demo": "docs/phase-bridge.md",
   "evidence": "evidence/stress_phase_contrasts.csv",
   "stages": "docs/stages.md",

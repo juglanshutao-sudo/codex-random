@@ -17,7 +17,7 @@
   "demand_driven": false,
   "code_commit": "4d26d934a0236e02666f6c42c39d98b1d7303f3e",
   "run": "python3 -m http.server 8000 --bind 127.0.0.1",
-  "verify_command": "python3 -B verify.py && python3 -B browser_journey.py --output replay-output",
+  "verify_command": "python3 -B verify.py && python3 -B verify_challenges.py && python3 -B revision_checks.py --output regression-output && python3 -B browser_journey.py --output replay-output",
   "demo": "evidence/desktop-proof.png",
   "evidence": "evidence/revisions/counterexample-enumeration.json",
   "stages": "docs/stages.md",
