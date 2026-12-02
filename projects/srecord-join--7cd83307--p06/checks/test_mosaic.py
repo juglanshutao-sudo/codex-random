@@ -131,6 +131,53 @@ class MergeChecks(unittest.TestCase):
             with self.assertRaises(m.Invalid):
                 m.export([(0, b"x")], 0, maximum+1, bits)
 
+    def test_two_destination_staging_and_settings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            source = ROOT / "examples/loader.s19"
+            previous = base / "existing"
+            previous.write_bytes(b"previous export")
+            missing = base / "missing" / "new"
+            cases = [
+                ["--report", previous, "-o", missing],
+                ["--report", missing, "-o", previous],
+                ["--record-bytes", "0", "--report", previous],
+                ["--width", "32", "--report", previous],
+            ]
+            for options in cases:
+                proc = subprocess.run([sys.executable, str(ROOT / "mosaic.py"), source, *options],
+                                      capture_output=True)
+                self.assertEqual(proc.returncode, 2)
+                self.assertEqual(previous.read_bytes(), b"previous export")
+                self.assertEqual(list(base.glob(".mosaic-*")), [])
+
+    def test_comparison_detects_holes_edits_and_entry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            before, after, audit = base / "before", base / "after", base / "report"
+            expected = [(0, b"01234"), (10, b"ab"), (0xffffffff, b"x")]
+            actual = [(2, b"2!4"), (8, b"12Ab"), (0xffffffff, b"x")]
+            def write(path, regions, entry, chunk):
+                path.write_bytes(m.export(regions, entry, chunk, "32"))
+            def check():
+                proc = subprocess.run([sys.executable, str(ROOT / "mosaic.py"), before,
+                                       "--compare", after, "--report", audit], capture_output=True)
+                return proc.returncode, json.loads(audit.read_text())["comparison"]
+            write(before, expected, 0, 32)
+            write(after, actual, 1, 2)
+            code, match = check()
+            self.assertEqual(code, 1)
+            self.assertFalse(match["entry_match"])
+            self.assertEqual([(row["kind"], int(row["start"], 16), row["bytes"]) for row in match["differences"]],
+                             [("missing", 0, 2), ("changed", 3, 1), ("extra", 8, 2), ("changed", 10, 1)])
+            self.assertEqual(match["differing_bytes"], 6)
+            write(after, expected, None, 1)
+            code, match = check()
+            self.assertEqual((code, match["differing_bytes"], match["entry_match"]), (1, 0, False))
+            write(after, expected, 0, 1)
+            self.assertEqual(check()[0], 0)
+            self.assertNotEqual(before.read_bytes(), after.read_bytes())
+
     def test_module_as_script(self):
         done = subprocess.run([sys.executable, str(ROOT / "mosaic.py"), str(ROOT / "examples/loader.s19")],
                               capture_output=True)

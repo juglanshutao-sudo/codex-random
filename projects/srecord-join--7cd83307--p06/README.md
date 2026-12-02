@@ -45,3 +45,18 @@ python3 -B checks/extract_reference.py
 ```
 
 The test suite includes fixed independently encoded records, invalid state transitions, format and width limits, count rollover, canonical re-emission, previous-output preservation and 300 seeded comparisons with a separate per-byte model. The optional final command uses an installed GNU objcopy to decode a fresh merge and compare all 24 bytes, including zero-filled gaps in the flat output. [Independent extraction](evidence/gnu-extraction.json) · [Workflow sources and comparisons](REFERENCES.md) · [Development log](VERSIONS.md)
+
+### Publication and recovery
+
+Both destination directories must exist. When writing the image and report together, the command stages and flushes both files before replacing either destination. A staging failure preserves both previous versions. The image is installed first. If the process stops or the report rename fails after the image rename, the prior report can remain next to a new image. Compare its output_sha256 with the image and rerun the same command to refresh the report. Use distinct destinations for simultaneous jobs. Export options --record-bytes and --width require -o.
+
+## Verify a separately packaged image
+
+```sh
+python3 mosaic.py examples/loader.s19 examples/app.s19 --compare evidence/joined.s19 --report comparison.json
+python3 -B checks/gnu_interop.py
+```
+
+Use --compare with an S-record produced by a build or packaging step. Equivalent images can have different record widths, chunks, order, headers and file hashes. Comparison checks the mapped bytes, holes and execution entry. The command returns 0 on agreement and 1 on a semantic difference. JSON identifies the candidate by SHA-256, lists every missing, extra or changed half-open interval, and gives its entry separately. A missing entry differs from an explicit zero. A contradictory source set returns its ordinary conflict audit. A malformed or internally contradictory candidate returns exit 2. --compare and -o are mutually exclusive.
+
+The optional GNU compatibility suite builds inputs with objcopy, merges them, re-extracts the original bytes, and compares the repackaged images. It covers 16-, 24- and 32-bit addresses, both address-width transitions, 0xFFFFFFFF, and S6 count emission. A sparse GNU-to-GNU repackaging through the merged S-record preserves two ranges and their entry across a near-4-GiB gap. [Example comparison](evidence/compare.json) · [Six interoperability cases](evidence/gnu-interop.json) · [Independent V1 review](reviews/p08-v1.md)

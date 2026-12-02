@@ -1,6 +1,7 @@
 """Offline Motorola S-record merger. Run python3 mosaic.py --help."""
 import argparse
 from collections import defaultdict
+from contextlib import ExitStack
 from dataclasses import dataclass
 import hashlib
 import json
@@ -163,13 +164,18 @@ def record(kind, start, data=b""):
     return f"S{kind}" + (body + bytes([~sum(body) & 255])).hex().upper()
 
 
-def export(regions, entry, chunk, bits):
+def output_width(regions, entry, chunk, bits):
     last = max(regions[-1][0] + len(regions[-1][1]) - 1, entry or 0)
     width = max(2, (last.bit_length() + 7) // 8) if bits == "auto" else int(bits) // 8
     if last >= 1 << (width * 8):
         raise Invalid(f"address {address(last)} does not fit {width * 8} bits")
     if not 1 <= chunk <= 254 - width:
         raise Invalid(f"--record-bytes must be 1..{254 - width} for {width * 8} bits")
+    return width
+
+
+def export(regions, entry, chunk, bits):
+    width = output_width(regions, entry, chunk, bits)
     lines = [record(0, 0, b"ADDRESS MOSAIC")]
     for start, data in regions:
         for offset in range(0, len(data), chunk):
@@ -206,20 +212,68 @@ def analyze(paths, entry_option):
     return regions, entry, report
 
 
-def atomic_write(path, data):
-    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".mosaic-", delete=False) as temp:
-        name = temp.name
-        try:
-            temp.write(data)
-            temp.flush()
-            os.fsync(temp.fileno())
-        except BaseException:
-            os.unlink(name)
-            raise
-    try:
-        os.replace(name, path)
-    finally:
-        Path(name).unlink(missing_ok=True)
+def compare_regions(expected, actual):
+    """Report addresses present in one image or containing different bytes."""
+    cuts = sorted({n for ranges in (expected, actual) for start, data in ranges
+                   for n in (start, start + len(data))})
+    mismatches = []
+    positions = [0, 0]
+    for start, end in zip(cuts, cuts[1:]):
+        parts = []
+        for side, spans in enumerate((expected, actual)):
+            i = positions[side]
+            while i < len(spans) and spans[i][0] + len(spans[i][1]) <= start:
+                i += 1
+            positions[side] = i
+            part = None
+            if i < len(spans) and spans[i][0] <= start:
+                base, data = spans[i]
+                part = memoryview(data)[start - base:end - base]
+            parts.append(part)
+        left, right = parts
+        if left == right:
+            continue
+        if left is None or right is None:
+            kind = "extra" if left is None else "missing"
+            mismatches.append({**interval(start, end), "kind": kind})
+            continue
+        first = None
+        for offset, (a, b) in enumerate(zip(left, right)):
+            if a != b and first is None:
+                first = offset
+            if a == b and first is not None:
+                mismatches.append({**interval(start + first, start + offset), "kind": "changed"})
+                first = None
+        if first is not None:
+            mismatches.append({**interval(start + first, end), "kind": "changed"})
+    return mismatches
+
+
+def compare_image(expected, entry, candidate):
+    actual, actual_entry, details = analyze([candidate], None)
+    if details["status"] != "clean":
+        raise Invalid(f"{candidate}: internally contradictory image; audit this file separately")
+    changes = compare_regions(expected, actual)
+    return {"path": str(candidate), "sha256": details["sources"][0]["sha256"],
+            "match": not changes and entry == actual_entry, "entry": details["entry"],
+            "entry_match": entry == actual_entry, "differing_bytes": sum(c["bytes"] for c in changes),
+            "differences": changes}
+
+
+def publish(outputs):
+    """Stage all files before installing the image, then its audit."""
+    with ExitStack() as stack:
+        staged = []
+        for path, data in outputs:
+            with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".mosaic-", delete=False) as temp:
+                name = Path(temp.name)
+                stack.callback(name.unlink, missing_ok=True)
+                temp.write(data)
+                temp.flush()
+                os.fsync(temp.fileno())
+            staged.append((name, path))
+        for name, path in staged:
+            os.replace(name, path)
 
 
 def check_paths(inputs, destinations):
@@ -266,25 +320,45 @@ def parse_entry(value):
 def main(args=None):
     parser = argparse.ArgumentParser(description="Audit and merge sparse Motorola S-record fragments.")
     parser.add_argument("inputs", nargs="+", type=Path, help="one S-record block per file")
-    parser.add_argument("-o", "--output", type=Path, help="write the merged S-record file on a clean audit")
+    actions = parser.add_mutually_exclusive_group()
+    actions.add_argument("--compare", type=Path, help="compare mapped bytes and entry against an existing image")
+    actions.add_argument("-o", "--output", type=Path, help="write the merged S-record file on a clean audit")
     parser.add_argument("--report", type=Path, help="write full JSON audit including byte witnesses")
     parser.add_argument("--entry", type=parse_entry, help="choose execution address explicitly, e.g. 0x1000")
-    parser.add_argument("--width", choices=["auto", "16", "24", "32"], default="auto", help="output address bits")
-    parser.add_argument("--record-bytes", type=int, default=32, help="maximum data bytes per output record")
+    parser.add_argument("--width", choices=["auto", "16", "24", "32"], help="output address bits")
+    parser.add_argument("--record-bytes", type=int, help="maximum data bytes per output record")
     options = parser.parse_args(args)
     try:
-        check_paths(options.inputs, [p for p in [options.output, options.report] if p is not None])
+        if not options.output and (options.width is not None or options.record_bytes is not None):
+            raise Invalid("--width and --record-bytes require an output file (-o)")
+        check_paths(options.inputs + ([options.compare] if options.compare else []), [p for p in [options.output, options.report] if p is not None])
         regions, entry, report = analyze(options.inputs, options.entry)
-        image = None
-        if options.output and report["status"] == "clean":
-            image = export(regions, entry, options.record_bytes, options.width)
-            report["output_sha256"] = hashlib.sha256(image).hexdigest()
+        outputs = []
+        if options.output:
+            chunk = 32 if options.record_bytes is None else options.record_bytes
+            bits = options.width or "auto"
+            if report["status"] == "clean":
+                image = export(regions, entry, chunk, bits)
+                report["output_sha256"] = hashlib.sha256(image).hexdigest()
+                outputs.append((options.output, image))
+            else:
+                output_width(regions, entry, chunk, bits)
+        if options.compare and report["status"] == "clean":
+            match = compare_image(regions, entry, options.compare)
+            report["comparison"] = match
+            if not match["match"]:
+                report["status"] = "different"
         if options.report:
-            atomic_write(options.report, (json.dumps(report, indent=2) + "\n").encode("utf-8"))
-        if image is not None:
-            atomic_write(options.output, image)
+            outputs.append((options.report, (json.dumps(report, indent=2) + "\n").encode("utf-8")))
+        publish(outputs)
         show(report)
-        return 1 if report["status"] == "conflict" else 0
+        if "comparison" in report:
+            match = report["comparison"]
+            print(f"  comparison {match['path']}: {match['differing_bytes']} differing bytes, "
+                  f"candidate entry {match['entry'] or '(unspecified)'}")
+            for change in match["differences"][:12]:
+                print(f"    {change['kind']} [{change['start']}, {change['end_exclusive']})")
+        return int(report["status"] != "clean")
     except (Invalid, OSError, RuntimeError) as error:
         print(f"address-mosaic: {error}", file=sys.stderr)
         return 2

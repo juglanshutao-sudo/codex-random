@@ -1,13 +1,27 @@
 {
   "id": "20261201-7cd83307-P06",
   "project_id": "20261201-7cd83307-P06",
-  "status": "awaiting_review",
-  "version": "1.0",
+  "status": "awaiting_independent_retest",
+  "version": "3.0",
   "title": "Address Mosaic",
   "category": "C",
   "summary": "Audit overlapping Motorola S-record fragments and rebuild a deterministic sparse firmware image.",
   "mechanism": "Typed record validation, ascending boundary sweep with source-line witnesses, entry consensus and canonical record emission.",
   "entrypoint": "python3 mosaic.py examples/loader.s19 examples/app.s19",
-  "evidence": ["evidence/clean.json","evidence/conflicts.json","evidence/joined.s19","evidence/gnu-extraction.json","REFERENCES.md","VERSIONS.md"],
-  "review": []
+  "evidence": [
+    "evidence/clean.json",
+    "evidence/conflicts.json",
+    "evidence/joined.s19",
+    "evidence/gnu-extraction.json",
+    "REFERENCES.md",
+    "VERSIONS.md",
+    "evidence/compare.json",
+    "evidence/v3-tests.txt",
+    "evidence/gnu-interop.json",
+    "evidence/v2.sha256",
+    "evidence/v3.sha256"
+  ],
+  "review": [
+    "reviews/p08-v1.md"
+  ]
 }
