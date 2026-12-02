@@ -143,7 +143,7 @@ def fit(data):
             previous,previous_p = c,p
     if not deltas:
         raise ValueError('training requires consecutive labeled observations')
-    return {'format':1,'algorithm':'Gaussian emission / Laplace route mismatch / exact Viterbi',
+    return {'format':2,'algorithm':'Gaussian emission / Laplace route mismatch / exact Viterbi',
             'sigma_m':max(.1, math.sqrt(statistics.mean(x*x for x in distances))),
             'edge_prob':{e:{f:n/sum(row.values()) for f,n in row.items()} for e,row in counts.items()},
             'beta_m':max(.1,statistics.mean(deltas)), 'network_hash':net.fingerprint,
@@ -154,6 +154,8 @@ def fit(data):
 
 
 def decode(net, points, model):
+    if model.get('format',1) not in (1,2):
+        raise ValueError('unsupported model format')
     if model['network_hash'] != net.fingerprint:
         raise ValueError('model network fingerprint differs')
     sigma, beta = model['sigma_m'],model['beta_m']
@@ -223,37 +225,49 @@ def correct(data, trace_id, index, label, reason):
     return result
 
 
+def needs_review(row):
+    return (row['ambiguous'] or row['off_map'] or row['nearest']!=row['edge']
+            or row.get('training_label',row['edge'])!=row['edge'])
+
+
+def trace_result(trace, model, net):
+    rows = decode(net,trace['points'],model)
+    labels = [p['label'] for p in trace['points']]
+    if any(edge not in net.edges for edge in labels):
+        raise ValueError('unknown evaluation label')
+    errors = [{'index':row['index'],'truth':edge,'matched':row['edge'],'nearest':row['nearest'],
+               'margin_nats':row['margin_nats'],'queued':needs_review(row)}
+              for row,edge in zip(rows,labels) if row['edge']!=edge]
+    return {'trace':trace['id'], 'n':len(labels),
+            'nearest_correct':sum(row['nearest']==edge for row,edge in zip(rows,labels)),
+            'viterbi_correct':len(labels)-len(errors), 'model_errors':len(errors),
+            'ambiguous':sum(row['ambiguous'] for row in rows),'queued':sum(map(needs_review,rows)),
+            'errors_reviewed':sum(error['queued'] for error in errors),'errors':errors}
+
+
 def evaluate(data, model):
-    test = group(data, 'test')
+    version = model.get('format')
+    if version not in (1,2):
+        raise ValueError('unsupported model format')
+    train, test = group(data,'train'), group(data,'test')
     if set(model['train_ids']) & {t['id'] for t in test}:
         raise ValueError('overlapping training and evaluation ids')
-    known = model.get("training_observation_hashes")
-    if known is None:
-        # V1 models carry a fingerprint of the whole training partition.
-        original = [t for t in data["traces"] if t["split"] == "train"]
-        if digest(original) == model["train_hash"]:
-            known = [observation_hash(t) for t in original]
-    if known is not None and set(known).intersection(observation_hash(t) for t in test):
-        raise ValueError("overlapping training and evaluation observations")
-    holdout_check = "ids-and-observations" if known is not None else "ids-only: legacy training coordinates unavailable"
-
-    if model['train_hash'] != digest(group(data,'train')):
+    if model['train_hash'] != digest(train):
         raise ValueError('model and current training revision differ; retrain')
+    known = {observation_hash(t) for t in train}
+    recorded = model.get('training_observation_hashes')
+    # V1 archives may omit the fingerprints. Rebuild only from the verified training revision.
+    if (version==2 or recorded is not None) and recorded != sorted(known):
+        raise ValueError('training coordinate fingerprint manifest missing or inconsistent')
+    test_hashes = [observation_hash(t) for t in test]
+    if known.intersection(test_hashes):
+        raise ValueError('overlapping training and evaluation observations')
+    if len(set(test_hashes))!=len(test_hashes):
+        raise ValueError('duplicate evaluation observations')
     net = Network(data['network'])
-    rows = []
-    for t in test:
-        output = decode(net,t['points'],model)
-        labels = [p['label'] for p in t['points']]
-        if any(e not in net.edges for e in labels):
-            raise ValueError('unknown evaluation label')
-        n = sum(r['nearest']==e for r,e in zip(output,labels))
-        v = sum(r['edge']==e for r,e in zip(output,labels))
-        rows.append({'trace':t['id'], 'n':len(labels),'nearest_correct':n,'viterbi_correct':v,
-                     'ambiguous':sum(r['ambiguous'] for r in output),
-                     'errors':[{'index':i,'truth':e,'matched':r['edge'],'margin_nats':r['margin_nats']}
-                               for i,(r,e) in enumerate(zip(output,labels)) if r['edge']!=e]})
+    rows = [trace_result(t,model,net) for t in test]
     size = sum(r['n'] for r in rows)
-    return {'holdout_check':holdout_check,'model_hash':digest(model),'test_hash':digest(test),'points':size,
+    return {'holdout_check':'ids-and-observations','model_hash':digest(model),'test_hash':digest(test),'points':size,
             'nearest_accuracy':sum(r['nearest_correct'] for r in rows)/size,
             'viterbi_accuracy':sum(r['viterbi_correct'] for r in rows)/size,'traces':rows}
 
@@ -266,8 +280,7 @@ def match(data, model, trace_id):
             row['training_label']=p['label']
     return {'trace':trace_id,'source':t.get('source','unspecified'),'model_hash':digest(model),
             'network_hash':model['network_hash'],'trace_hash':digest([r['xy_m'] for r in rows]),
-            'review_indices':[r['index'] for r in rows if r['ambiguous'] or r['off_map'] or r['nearest']!=r['edge']
-                              or r.get('training_label',r['edge'])!=r['edge']],
+            'review_indices':[r['index'] for r in rows if needs_review(r)],
             'points':rows}
 
 
