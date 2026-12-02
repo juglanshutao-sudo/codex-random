@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261201-228c491e5f",
+  "project_id": "20261201-228c491e5f-P13",
+  "slot": "P13",
+  "owner_agent": "/root/p13",
+  "project_path": "mro-loom--228c491e5f--p13",
+  "title": "继承次序台",
+  "category": "G",
+  "purpose": "类库作者检查多继承顺序及冲突",
+  "core_mechanism": "C3 合并时记录合法表头与被阻挡依赖链",
+  "exploratory": false,
+  "demand_driven": true,
+  "version": "V3",
+  "status": "研发与独立复验通过",
+  "research_validated": true,
+  "review": "reviews/README.md",
+  "demo": "evidence/v3-all-merges.txt",
+  "run": "python mro_loom.py inspect examples/stream.json Writer --trace",
+  "verified_revision": "b7d779790b118b50beab822523a7c780d172338c",
+  "independent_reviewers": [
+    "/root/systems_review"
+  ]
+}

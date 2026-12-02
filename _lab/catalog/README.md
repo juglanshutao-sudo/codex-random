@@ -283,7 +283,7 @@
 - [主题灯片](../../topic-lantern--4326--p13/) · 已完成 · 已整合验证。文本非负矩阵分解，在词袋上学习主题因子并将新文本投影，输出可审阅证据和留出指标 [体验](../../topic-lantern--4326--p13/evidence/editor-index.md) [审查](../../topic-lantern--4326--p13/../_lab/batches/20261201-43268cd3/reviews/P13-final.md)
 - [轨迹校对台](../../trail-likelihood--8fd9--p12/) · in_review。从标记轨迹学习噪声及转移参数，用 Viterbi 路径比较和修正后再训练
 
-## 工程与科研（109）
+## 工程与科研（110）
 
 - [Alias Observatory](../../alias-observatory--e9485e--p01/) · 研发与独立评审通过。异方差固定频率回归，按标准化预测分歧选时，配对共用潜在观测的蒙特卡洛试验 [体验](../../alias-observatory--e9485e--p01/evidence/v1/recovery.png) [审查](../../alias-observatory--e9485e--p01/docs/reviews/)
 - [短弧量规 · Arc Calipers](../../arc-calipers--d87c50--p03/) · 已完成。从带噪短圆弧恢复半径，对比代数拟合和几何拟合的误差及失效样例。 [体验](../../arc-calipers--d87c50--p03/evidence/summary.csv) [审查](../../arc-calipers--d87c50--p03/REVIEW.md)
@@ -373,6 +373,7 @@
 - [编号尽头](../../serial-horizon--8fd9--p01/) · in_review。有限均匀总体的最大次序统计量、无偏修正与精确覆盖区间，测试缺号和偏抽反例
 - [Shade Section · 有限檐口的窗日照](../../shade-section--e9485e--p15/) · 研发与独立评审通过。太阳轨道与地平坐标、有限宽檐口对竖直窗的解析裁剪、按时段面积积分和带剖面的建筑图。 [体验](../../shade-section--e9485e--p15/evidence/v1/base/2026-06-21.svg) [审查](../../shade-section--e9485e--p15/docs/reviews/)
 - [正弦规量块组](../../sine-stack--68f0cdf3--p16/) · 独立评审中。在整数微米库存上组合高度，传播高度与中心距误差界到倾角，处理不可达值 [体验](../../sine-stack--68f0cdf3--p16/examples/bench.json) [审查](../../sine-stack--68f0cdf3--p16/REVIEW.md)
+- [跨齿测量册](../../span-micrometer--228c491e5f--p15/) · 研发与独立复验通过。用公法线与基节约束反算表观变位、识别量测不可辨性 [体验](../../span-micrometer--228c491e5f--p15/examples/work-order.txt) [审查](../../span-micrometer--228c491e5f--p15/reviews/README.md)
 - [Spoke Fork](../../spoke-fork--a83f6b--p04/) · 研发与独立复验通过。利用不同模态中张力项按阶数平方而刚度项按四次方增长，解耦线密度已知时的张力与刚度并构造模型失配反例 [体验](../../spoke-fork--a83f6b--p04/docs/bounded-geometry.md) [审查](../../spoke-fork--a83f6b--p04/docs/reviews/README.md)
 - [Stack Scope · 尺寸链公差研究台](../../stack-scope--a27f--p12/) · 独立复核通过。带符号尺寸链、确定性极值见证与独立分布采样 [体验](../../stack-scope--a27f--p12/evidence/v3-study.txt) [审查](../../stack-scope--a27f--p12/docs/review.md)
 - [饱和之后 · Steady Slew](../../steady-slew--c1d9afb7--p03/) · 独立审查中。含传输延迟和执行器饱和的一阶模型中三种 PI 积分策略 [体验](../../steady-slew--c1d9afb7--p03/evidence/recovery.png)
@@ -395,7 +396,7 @@
 - [配对抽样实验室](../../urn-coupling--c792--p03/) · 研发与独立复验通过。为共同抽样的两种离散分布求一致概率与估计方差的权衡 [体验](../../urn-coupling--c792--p03/evidence/frontier-middle.json) [审查](../../urn-coupling--c792--p03/../_lab/batches/20261201-c79237b0b4/reviews/P03-method.md)
 - [候间长度 · waiting-room-length](../../waiting-room-length--fen--p02/) · 已完成。普通与长度偏倚间隔抽样对照解析剩余寿命 [体验](../../waiting-room-length--fen--p02/evidence/startup.csv) [审查](../../waiting-room-length--fen--p02/../_lab/batches/20261201-fen-781d/reviews/P02-final.md)
 
-## 基础系统（68）
+## 基础系统（69）
 
 - [Alphabetic Press](../../alphabetic-press--f33702--p03/) · completed。区间 DP、有序贪心切分、Huffman 和 Catalan 树形穷举 [体验](../../alphabetic-press--f33702--p03/evidence/summary.json) [审查](../../alphabetic-press--f33702--p03/docs/reviews/README.md)
 - [Bloom Orchard](../../bloom-orchard--e903cee0--p01/) · 研发及独立复验通过。Compare global versus blocked Bloom probes with analytic false-positive predictions and empirical occupancy mixing [体验](../../bloom-orchard--e903cee0--p01/evidence/summary.csv)
@@ -422,6 +423,7 @@
 - [lattice-passport](../../lattice-passport--8e47ad13--p15/) · 已登记，待开发。对二维整数格构造保留幺模变换的Hermite基，给出原向量整数系数或不可表示的余数证书
 - [多态类型推演台](../../lineage-type--c792--p12/) · 研发与独立复验通过。推断多态 let 表达式的主类型，定位施加冲突约束的先前表达式 [体验](../../lineage-type--c792--p12/evidence/v3-validation.txt) [审查](../../lineage-type--c792--p12/../_lab/batches/20261201-c79237b0b4/reviews/P12-review.md)
 - [MRO Atelier](../../mro-atelier--e9485e--p11/) · 研发与独立评审通过。C3 合并轨迹、残余优先关系环证明、按接收类顺序模拟 cooperative super 及版本差异。 [体验](../../mro-atelier--e9485e--p11/evidence/v3/library-impact.json) [审查](../../mro-atelier--e9485e--p11/docs/reviews/)
+- [继承次序台](../../mro-loom--228c491e5f--p13/) · 研发与独立复验通过。C3 合并时记录合法表头与被阻挡依赖链 [体验](../../mro-loom--228c491e5f--p13/evidence/v3-all-merges.txt) [审查](../../mro-loom--228c491e5f--p13/reviews/README.md)
 - [necklace-rank](../../necklace-rank--8e47ad13--p13/) · 已登记，待开发。多项式系数分块进行多重集精确rank和unrank及前缀范围
 - [改写歧路](../../overlap-court--4326--p12/) · 已完成 · 已整合验证。计算重叠与包含双方一步分叉，用有限后继搜索求公共后代或不可汇合证据 [体验](../../overlap-court--4326--p12/evidence/diamond.txt) [审查](../../overlap-court--4326--p12/../_lab/batches/20261201-43268cd3/reviews/P12-final.md)
 - [Page Vault](../../page-vault--993475da--p13/) · V1 complete; awaiting independent review。 [体验](../../page-vault--993475da--p13/demo.py)

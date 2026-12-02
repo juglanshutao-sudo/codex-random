@@ -2910,6 +2910,21 @@
     "path": "mro-atelier--e9485e--p11"
   },
   {
+    "title": "继承次序台",
+    "summary": "C3 合并时记录合法表头与被阻挡依赖链",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "mro-loom--228c491e5f--p13/project.json",
+    "source_sha256": "648f55c03152e2b929afc450efb2fe2752e2ea88900f09011f30153edc990de6",
+    "project_id": "20261201-228c491e5f-P13",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3-all-merges.txt",
+    "run": "python mro_loom.py inspect examples/stream.json Writer --trace",
+    "batch_id": "20261201-228c491e5f",
+    "path": "mro-loom--228c491e5f--p13"
+  },
+  {
     "title": "Museum of Loans · 借展博物馆",
     "summary": "",
     "category": "B",
@@ -5602,6 +5617,21 @@
     "source": "sounding-isles/README.md",
     "source_sha256": "37a8eee294cef60cc44a3d64a8d9a8cf42d440c20e9ec71f1971bf5ce6edc4ef",
     "path": "sounding-isles"
+  },
+  {
+    "title": "跨齿测量册",
+    "summary": "用公法线与基节约束反算表观变位、识别量测不可辨性",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "span-micrometer--228c491e5f--p15/project.json",
+    "source_sha256": "72487f08349ab7500ad3f8f4d59d747f4abee6587cd90560798a5971945a4e89",
+    "project_id": "20261201-228c491e5f-P15",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "examples/work-order.txt",
+    "run": "python span_micrometer.py inspect examples/pinion.json examples/readings.csv",
+    "batch_id": "20261201-228c491e5f",
+    "path": "span-micrometer--228c491e5f--p15"
   },
   {
     "title": "频域留白 · Spectral Void",
