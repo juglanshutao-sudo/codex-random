@@ -11,17 +11,27 @@
   "project_path": "contact-lineage--ef739a--p09",
   "claim_event_id": "20261202-ef739a/P09/1",
   "claim_sequence": 489,
-  "title": "联系人属性溯源 · Contact Lineage",
-  "status": "独立审查中",
-  "version": "V1",
+  "title": "联系人属性溯源",
+  "status": "研发验收通过",
+  "version": "V3",
   "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
   "entrypoint": "lineage.py",
   "evidence": [
+    "evidence/v3-tests.txt",
     "evidence/v0.txt",
     "evidence/rfc.json",
     "evidence/sync.txt",
     "evidence/sabre.txt",
     "evidence/tests-v1.txt",
     "evidence/v1.sha256"
+  ],
+  "run": "python3 lineage.py examples/sync-left.vcf examples/collision.vcf",
+  "summary": "两份 vCard 重新编号后仍能定位同一属性；遇到一对多关系，列出直接见证行。",
+  "demo": "evidence/collision-witnesses.json",
+  "review": "../_lab/batches/20261202-ef739a/reviews/P09/README.md",
+  "validated_source_commit": "b3cb114f7ca03eb239513ba5947b939d964193ef",
+  "verification_evidence": "evidence/v3-tests.txt",
+  "independent_reviewers": [
+    "p16"
   ]
 }

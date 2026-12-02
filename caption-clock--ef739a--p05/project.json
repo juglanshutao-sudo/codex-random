@@ -11,8 +11,8 @@
   "project_path": "caption-clock--ef739a--p05",
   "claim_event_id": "20261202-ef739a/P05/1",
   "claim_sequence": 485,
-  "title": "滚动字幕复原 · Caption Clock",
-  "status": "review_pending",
+  "title": "回行",
+  "status": "研发验收通过",
   "version": "V4",
   "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
   "schema_version": "1.0",
@@ -28,14 +28,22 @@
   "run": "python3 rollup.py examples/harbor.vtt",
   "verification": "python3 -B -m unittest -v",
   "evidence": [
+    "evidence/editor-run.json",
     "EVIDENCE.md",
     "ITERATIONS.md",
     "evidence/probe.txt",
     "evidence/field-sample.json",
     "evidence/v2-tests.txt",
     "evidence/v3-tests.txt",
-    "evidence/editor-run.json",
     "evidence/dependent-decisions.json",
     "evidence/v4-tests.txt"
+  ],
+  "summary": "为滚屏重复和真实重说保留逐行来源，允许编辑者把有歧义的决定保存并重放。",
+  "demo": "examples/harbor.srt",
+  "review": "../_lab/batches/20261202-ef739a/reviews/P05/README.md",
+  "validated_source_commit": "b3cb114f7ca03eb239513ba5947b939d964193ef",
+  "verification_evidence": "evidence/editor-run.json",
+  "independent_reviewers": [
+    "p07"
   ]
 }

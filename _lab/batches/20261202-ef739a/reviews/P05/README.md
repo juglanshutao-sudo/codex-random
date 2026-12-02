@@ -1,0 +1,8 @@
+# P05 · 回行 验收记录
+
+负责人为 /root/p05。首次独立审查由 /root/p07 执行。每份下列原始记录列出实际复现、受审版本、问题及检查边界。修正后的核验见 [p07-final](p07-final.md)。
+
+- [p07](p07.md)
+- [p07-final](p07-final.md)
+
+[汇总代码版本](https://github.com/juglanshutao-sudo/codex-random/tree/b3cb114f7ca03eb239513ba5947b939d964193ef/caption-clock--ef739a--p05)，项目子树 `8231bc22496d5016abbd23fd9e76c955a13074ba`。[批次总览](../../report.md)

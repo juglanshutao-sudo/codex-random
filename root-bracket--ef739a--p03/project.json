@@ -11,8 +11,23 @@
   "project_path": "root-bracket--ef739a--p03",
   "claim_event_id": "20261202-ef739a/P03/1",
   "claim_sequence": 483,
-  "title": "根的敏感边界 · Root Bracket",
-  "status": "独立审查中",
-  "version": "V1",
-  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31"
+  "title": "根的敏感边界",
+  "status": "研发验收通过",
+  "version": "V4",
+  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
+  "run": "python3 rootlab.py case examples/nearby-events.json",
+  "summary": "看到幂基微扰何时令两个实根相撞，并区分端点排序与沿路径的根身份。",
+  "demo": "examples/nearby-events.json",
+  "review": "../_lab/batches/20261202-ef739a/reviews/P03/README.md",
+  "validated_source_commit": "b3cb114f7ca03eb239513ba5947b939d964193ef",
+  "verification_evidence": "evidence/nearby-events.txt",
+  "independent_reviewers": [
+    "p09",
+    "p12",
+    "p13"
+  ],
+  "entrypoint": "rootlab.py",
+  "evidence": [
+    "evidence/nearby-events.txt"
+  ]
 }

@@ -11,8 +11,8 @@
   "project_path": "terrace-herd--ef739a--p10",
   "claim_event_id": "20261202-ef739a/P10/1",
   "claim_sequence": 490,
-  "title": "山坡围虎 · Terrace Herd",
-  "status": "V3 已实现，已完成规则与浏览器复验",
+  "title": "山坡围虎",
+  "status": "研发验收通过",
   "version": "V3",
   "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
   "name": "Terrace Herd",
@@ -25,17 +25,25 @@
     "极小极大搜索"
   ],
   "entrypoint": "index.html",
-  "run": "python3 -m http.server 8000",
+  "run": "python3 -m http.server 3000 --bind 127.0.0.1",
   "verification": "node tests/engine.cjs && python3 tests/study_oracle.py && python3 tests/browser.py",
   "evidence": [
+    "evidence/desktop.png",
     "DESIGN.md",
     "evidence/V1.md",
     "evidence/V2-V3.md",
-    "evidence/desktop.png",
     "evidence/mobile.png",
     "evidence/study-variations.png",
     "evidence/v3-tests.txt",
     "evidence/v3-browser.txt",
     "evidence/oracle.json"
+  ],
+  "summary": "分别执虎和执羊，在五次跳吃或围困中取胜；再挑战残局中唯一能保证获胜的第一步。",
+  "demo": "index.html",
+  "review": "../_lab/batches/20261202-ef739a/reviews/P10/README.md",
+  "validated_source_commit": "b3cb114f7ca03eb239513ba5947b939d964193ef",
+  "verification_evidence": "evidence/desktop.png",
+  "independent_reviewers": [
+    "p15"
   ]
 }

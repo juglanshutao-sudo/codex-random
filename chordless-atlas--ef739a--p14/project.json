@@ -11,8 +11,21 @@
   "project_path": "chordless-atlas--ef739a--p14",
   "claim_event_id": "20261202-ef739a/P14/1",
   "claim_sequence": 494,
-  "title": "弦图见证 · Chordless Atlas",
-  "status": "已登记，研发中",
-  "version": "登记阶段",
-  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31"
+  "title": "弦图见证",
+  "status": "研发验收通过",
+  "version": "V3",
+  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
+  "run": "python3 atlas.py summary examples/reading-room.json",
+  "summary": "从稠密图提取可复核的消除序和最大团，遇到反例则给出无弦长环。",
+  "demo": "evidence/v3-summary.txt",
+  "review": "../_lab/batches/20261202-ef739a/reviews/P14/README.md",
+  "validated_source_commit": "b3cb114f7ca03eb239513ba5947b939d964193ef",
+  "verification_evidence": "evidence/scaling-v3.txt",
+  "independent_reviewers": [
+    "p03"
+  ],
+  "entrypoint": "atlas.py",
+  "evidence": [
+    "evidence/scaling-v3.txt"
+  ]
 }

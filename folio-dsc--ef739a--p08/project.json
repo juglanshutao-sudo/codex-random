@@ -11,9 +11,9 @@
   "project_path": "folio-dsc--ef739a--p08",
   "claim_event_id": "20261202-ef739a/P08/1",
   "claim_sequence": 488,
-  "title": "印页边界 · Folio DSC",
-  "status": "独立审查中",
-  "version": "V1",
+  "title": "印页边界",
+  "status": "研发验收通过",
+  "version": "V3",
   "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
   "schema_version": "1.0",
   "name": "Folio DSC",
@@ -26,9 +26,10 @@
     "字节区间"
   ],
   "entrypoint": "folio_dsc.py",
-  "run": "python3 folio_dsc.py examples/marked.ps",
+  "run": "python3 folio_dsc.py examples/marked.ps --fingerprint",
   "verification": "python3 -B -m unittest -v",
   "evidence": [
+    "evidence/v3-allocation.txt",
     "RESEARCH.md",
     "evidence/v0.txt",
     "evidence/v1-tests.txt",
@@ -38,7 +39,14 @@
     "evidence/distribution-tests.txt",
     "evidence/v2-tests.txt",
     "evidence/v3-tests.txt",
-    "evidence/v3-allocation.txt",
     "evidence/marked-fingerprints.json"
+  ],
+  "summary": "在内嵌文档、字节块及伪页标中找出真实物理页，并直接复核字节摘要。",
+  "demo": "evidence/marked-fingerprints.json",
+  "review": "../_lab/batches/20261202-ef739a/reviews/P08/README.md",
+  "validated_source_commit": "b3cb114f7ca03eb239513ba5947b939d964193ef",
+  "verification_evidence": "evidence/v3-allocation.txt",
+  "independent_reviewers": [
+    "p15"
   ]
 }

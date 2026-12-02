@@ -11,12 +11,13 @@
   "project_path": "braille-cells--ef739a--p07",
   "claim_event_id": "20261202-ef739a/P07/1",
   "claim_sequence": 487,
-  "title": "触点制版 · Braille Cells",
-  "status": "独立审查中",
-  "version": "V1",
+  "title": "触点制版",
+  "status": "研发验收通过",
+  "version": "V3",
   "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
-  "entrypoint": "python3 plot.py examples/confluence.plot OUT",
+  "entrypoint": "plot.py",
   "evidence": [
+    "evidence/v3-tests.txt",
     "evidence/v0.txt",
     "evidence/v1-tests.txt",
     "evidence/v1-workflow.txt"
@@ -27,5 +28,15 @@
     "PEF",
     "光栅化",
     "分页"
+  ],
+  "run": "python3 plot.py examples/confluence.plot new-sheets",
+  "summary": "把原创曲线制作成多张六点盲文纸，从 PEF 读回后可逐点核对接缝。",
+  "demo": "examples/confluence/assembly.svg",
+  "review": "../_lab/batches/20261202-ef739a/reviews/P07/README.md",
+  "validated_source_commit": "b3cb114f7ca03eb239513ba5947b939d964193ef",
+  "verification_evidence": "evidence/v3-tests.txt",
+  "independent_reviewers": [
+    "p11",
+    "p14"
   ]
 }

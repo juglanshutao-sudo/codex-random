@@ -11,8 +11,8 @@
   "project_path": "lantern-meter--ef739a--p15",
   "claim_event_id": "20261202-ef739a/P15/1",
   "claim_sequence": 495,
-  "title": "朗诵拍谱 · Lantern Meter",
-  "status": "review_pending",
+  "title": "朗诵拍谱",
+  "status": "研发验收通过",
   "version": "V3",
   "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
   "schema_version": "1.0",
@@ -26,9 +26,10 @@
     "WAV"
   ],
   "entrypoint": "lantern_meter.py",
-  "run": "python3 lantern_meter.py examples/night-ferry.lm",
+  "run": "python3 lantern_meter.py examples/rain-listener.lm --lines 3-4 --count-in 3",
   "verification": "python3 -B -m unittest -v",
   "evidence": [
+    "evidence/v3-excerpt.txt",
     "RESEARCH.md",
     "evidence/v0.txt",
     "evidence/v1-tests.txt",
@@ -37,7 +38,14 @@
     "evidence/night-ferry.wav",
     "evidence/rain-listener.txt",
     "evidence/v2-tests.txt",
-    "evidence/v3-tests.txt",
-    "evidence/v3-excerpt.txt"
+    "evidence/v3-tests.txt"
+  ],
+  "summary": "选两句诗，跟着预备拍进入朗诵，在变速和整拍换气处逐帧核对练习轨。",
+  "demo": "evidence/night-ferry.wav",
+  "review": "../_lab/batches/20261202-ef739a/reviews/P15/README.md",
+  "validated_source_commit": "b3cb114f7ca03eb239513ba5947b939d964193ef",
+  "verification_evidence": "evidence/v3-excerpt.txt",
+  "independent_reviewers": [
+    "p04"
   ]
 }

@@ -11,8 +11,8 @@
   "project_path": "ice-core-log--ef739a--p16",
   "claim_event_id": "20261202-ef739a/P16/1",
   "claim_sequence": 496,
-  "title": "岩相判读树 · Ice Core Log",
-  "status": "review_pending",
+  "title": "岩相判读树",
+  "status": "研发验收通过",
   "version": "V3",
   "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
   "schema_version": "1.0",
@@ -29,6 +29,7 @@
   "run": "python3 facies.py predict evidence/force-run/model.json examples/interval.csv",
   "verification": "python3 -B -m unittest -v",
   "evidence": [
+    "evidence/well-accuracy.png",
     "PROTOCOL.md",
     "data/NOTICE.md",
     "evidence/v0.txt",
@@ -39,7 +40,14 @@
     "evidence/v1-tests.txt",
     "evidence/v2-tests.txt",
     "evidence/crosscheck.json",
-    "evidence/v3-tests.txt",
-    "evidence/well-accuracy.png"
+    "evidence/v3-tests.txt"
+  ],
+  "summary": "训练可解释的岩相分类树，再把十口井逐一留出，查看准确率增益与少数岩相的漏判。",
+  "demo": "evidence/predictions.jsonl",
+  "review": "../_lab/batches/20261202-ef739a/reviews/P16/README.md",
+  "validated_source_commit": "b3cb114f7ca03eb239513ba5947b939d964193ef",
+  "verification_evidence": "evidence/well-accuracy.png",
+  "independent_reviewers": [
+    "p05"
   ]
 }

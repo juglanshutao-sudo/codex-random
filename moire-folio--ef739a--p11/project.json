@@ -11,8 +11,21 @@
   "project_path": "moire-folio--ef739a--p11",
   "claim_event_id": "20261202-ef739a/P11/1",
   "claim_sequence": 491,
-  "title": "摩尔纹对版 · Moiré Folio",
-  "status": "已按独立评审修正并完成可移植印样复验",
+  "title": "摩尔纹对版",
+  "status": "研发验收通过",
   "version": "V3",
-  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31"
+  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
+  "run": "python3 -m http.server 3000 --bind 127.0.0.1",
+  "summary": "拖动第二张线版，冻结稍纵即逝的干涉图案，导出带相同套准标的两张 SVG。",
+  "demo": "index.html",
+  "review": "../_lab/batches/20261202-ef739a/reviews/P11/README.md",
+  "validated_source_commit": "b3cb114f7ca03eb239513ba5947b939d964193ef",
+  "verification_evidence": "evidence/mobile.png",
+  "independent_reviewers": [
+    "p14"
+  ],
+  "entrypoint": "index.html",
+  "evidence": [
+    "evidence/mobile.png"
+  ]
 }

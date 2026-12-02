@@ -5,10 +5,10 @@
   "name": "Scar Front",
   "project_path": "scar-front--ef739a--p01",
   "category": "F",
-  "title": "Scar Front · 最长公共子序列的性能交叉点",
+  "title": "最长公共子序列的性能交叉点",
   "purpose": "实测稀疏匹配和位并行最长公共子序列算法的成本交叉区间。",
   "main_user_action": "比较字符串或两个行文件，复现固定匹配密度实验并读取逐次原始结果。",
-  "core_mechanism": "Hunt–Szymanski 匹配位置链和 Allison–Dix 位并行更新，对照逐单元动态规划与短串子序列枚举。",
+  "core_mechanism": "稀疏匹配位置链和位并行LCS的密度交叉比较、全矩阵长度验证",
   "form": "Python CLI",
   "keywords": [
     "LCS",
@@ -16,10 +16,11 @@
     "bit-parallel",
     "benchmark"
   ],
-  "status": "V2/V3 已实现并自验，待独立复核",
+  "status": "研发验收通过",
   "version": "V3",
   "entrypoint": "scar.py",
   "evidence": [
+    "evidence/supplement-checks.txt",
     "PROTOCOL.md",
     "evidence/v0.txt",
     "evidence/v1/summary.json",
@@ -30,12 +31,22 @@
     "SUPPLEMENT.md",
     "evidence/v2/summary.json",
     "evidence/v3/summary.json",
-    "evidence/supplement-checks.txt",
     "evidence/final.sha256"
   ],
   "project_id": "20261202-ef739a-P01",
   "owner": "/root/p01",
   "claim_event_id": "20261202-ef739a/P01/1",
   "claim_sequence": 481,
-  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31"
+  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
+  "run": "python3 scar.py compare BANANA ATANA",
+  "summary": "同样长的两串，何时稀疏匹配输给位并行？交叉区间可用真实计时逐项复核。",
+  "demo": "evidence/v3/summary.json",
+  "review": "../_lab/batches/20261202-ef739a/reviews/P01/README.md",
+  "validated_source_commit": "b3cb114f7ca03eb239513ba5947b939d964193ef",
+  "verification_evidence": "evidence/supplement-checks.txt",
+  "independent_reviewers": [
+    "p09",
+    "p12",
+    "p13"
+  ]
 }

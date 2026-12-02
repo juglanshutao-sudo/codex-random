@@ -11,8 +11,21 @@
   "project_path": "missing-ribbon--ef739a--p13",
   "claim_event_id": "20261202-ef739a/P13/1",
   "claim_sequence": 493,
-  "title": "最短缺串 · Missing Ribbon",
-  "status": "已登记，研发中",
-  "version": "登记阶段",
-  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31"
+  "title": "最短缺串",
+  "status": "研发验收通过",
+  "version": "V3",
+  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
+  "run": "python3 catalog.py examples/ordered.json --rank 2",
+  "summary": "为所有最短缺失子序列精确计数，按序号直接取出一个，并生成能独立核对的证书。",
+  "demo": "evidence/v3/alternate.json",
+  "review": "../_lab/batches/20261202-ef739a/reviews/P13/README.md",
+  "validated_source_commit": "b3cb114f7ca03eb239513ba5947b939d964193ef",
+  "verification_evidence": "evidence/v3/summary.json",
+  "independent_reviewers": [
+    "p02"
+  ],
+  "entrypoint": "catalog.py",
+  "evidence": [
+    "evidence/v3/summary.json"
+  ]
 }
