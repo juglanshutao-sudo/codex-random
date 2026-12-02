@@ -4,7 +4,7 @@ import re
 FT = b"\x1e"
 RT = b"\x1d"
 SD = b"\x1f"
-INDICATORS = re.compile(rb"[0-9a-z ]{2}")
+INDICATOR = re.compile(rb"[0-9a-z ]")
 LEADER_HINT = re.compile(rb"(?=[0-9]{5}[ -~]{4}a22[0-9]{5}[ -~]{3}4500)")
 
 
@@ -51,8 +51,9 @@ def text_value(data, start):
 def read_field(tag, data, start):
     if tag.startswith("00"):
         return {"tag": tag, "value": text_value(data, start)}
-    if not INDICATORS.fullmatch(data[:2]):
-        raise Damage("indicators", start, "expected two lowercase, digit or space indicators")
+    for i in range(2):
+        if not INDICATOR.fullmatch(data[i:i+1]):
+            raise Damage("indicators", start+i, "expected two lowercase, digit or space indicators")
     if data[2:3] != SD:
         raise Damage("subfield_start", start + 2, "expected a subfield delimiter after the indicators")
     subfields = []
@@ -88,7 +89,8 @@ def decode_at(data, start):
     layout = []
     for pos in range(start + 24, start + base - 1, 12):
         raw_tag = data[pos:pos+3]
-        if not raw_tag.isdigit() or raw_tag == b"000":
+        number(raw_tag, pos, "tag")
+        if raw_tag == b"000":
             raise Damage("tag", pos, "expected a three-digit bibliographic field tag 001–999")
         size = number(data[pos+3:pos+7], pos + 3, "field_length")
         offset = number(data[pos+7:pos+12], pos + 7, "field_offset")
@@ -228,3 +230,46 @@ def encode_record(record):
     directory = b"".join(f"{f['tag']}{len(p):04d}{o:05d}".encode()
                          for f, p, o in zip(fields, payload, offsets))
     return bytes(header) + directory + FT + b"".join(payload[i] for i in order) + RT
+
+
+def identify_byte(data, view, offset):
+    """Locate a physical byte in an already validated record or damaged span."""
+    result = {"offset": offset, "record_start": view["start"], "record_end": view["end"]}
+    if view["status"] == "damaged":
+        return dict(result, part="damaged", diagnostic=view)
+    if offset < view["start"] + 24:
+        return dict(result, part="leader", leader_position=offset-view["start"])
+    if offset == view["data_start"]-1:
+        return dict(result, part="directory_terminator")
+    if offset == view["end"]-1:
+        return dict(result, part="record_terminator")
+    for index, field in enumerate(view["fields"]):
+        entry, begin, end = field["entry"], field["start"], field["end"]
+        label = dict(result, tag=field["tag"], field_index=index)
+        if entry <= offset < entry+12:
+            column = offset-entry
+            part = "tag" if column < 3 else "field_length" if column < 7 else "field_offset"
+            return dict(label, part=part)
+        if not begin <= offset < end:
+            continue
+        if offset == end-1:
+            return dict(label, part="field_terminator")
+        if field["tag"].startswith("00"):
+            return dict(label, part="control_text", text_byte=offset-begin)
+        if offset < begin+2:
+            return dict(label, part=f"indicator_{1+offset-begin}")
+        cursor = begin+2
+        subfield = 0
+        while cursor < end-1:
+            following = data.find(SD, cursor+2, end-1)
+            stop = end-1 if following < 0 else following
+            if offset < stop:
+                item = dict(label, subfield_index=subfield, code=chr(data[cursor+1]))
+                if offset == cursor:
+                    return dict(item, part="subfield_delimiter")
+                if offset == cursor+1:
+                    return dict(item, part="subfield_code")
+                return dict(item, part="subfield_text", text_byte=offset-cursor-2)
+            cursor = stop
+            subfield += 1
+    raise ValueError("offset outside validated layout")

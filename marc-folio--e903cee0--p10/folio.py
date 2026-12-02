@@ -10,7 +10,7 @@ import shutil
 import sys
 import tempfile
 
-from marc import encode_record, scan
+from marc import encode_record, identify_byte, scan
 
 
 def json_line(obj):
@@ -123,6 +123,17 @@ def inspect(args):
     return int(damage)
 
 
+def locate(args):
+    with mapped(args.input) as data:
+        if not 0 <= args.offset < len(data):
+            emit(dict(status="offset_outside_input", offset=args.offset, size=len(data)))
+            return 1
+        for _, view in scan(data):
+            if view["start"] <= args.offset < view["end"]:
+                sys.stdout.buffer.write(json_line(identify_byte(data, view, args.offset)))
+                return int(view["status"] == "damaged")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
@@ -138,6 +149,10 @@ def main(argv=None):
         if name == "decode":
             sub.add_argument("--salvage", action="store_true", help="publish intact records even if damage is present")
         sub.set_defaults(handler=handler)
+    location = actions.add_parser("locate", help="identify the field and component containing an absolute byte offset")
+    location.add_argument("input", help="input file, or - for stdin")
+    location.add_argument("offset", type=int, help="zero-based absolute byte offset")
+    location.set_defaults(handler=locate)
     args = parser.parse_args(argv)
     try:
         dest = getattr(args, "output", "-")
