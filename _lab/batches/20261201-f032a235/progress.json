@@ -66,7 +66,12 @@
         "/root/polish_science",
         "/root"
       ],
-      "next_action": "验收凭据已完整，版本和入口见本批报告"
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "6ed5f40e59b857ad6f061fb5704883dcb700c920"
+      }
     },
     {
       "slot": "P02",
@@ -122,7 +127,12 @@
       "additional_implementation": [
         "/root"
       ],
-      "next_action": "验收凭据已完整，版本和入口见本批报告"
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "089fb151f05900b75de9b916dd093d4e209dbe8f"
+      }
     },
     {
       "slot": "P03",
@@ -177,7 +187,12 @@
       "additional_implementation": [
         "/root/polish_science"
       ],
-      "next_action": "验收凭据已完整，版本和入口见本批报告"
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "af8089809d30c683a1ac9567981caca664d6dadc"
+      }
     },
     {
       "slot": "P04",
@@ -231,7 +246,12 @@
       },
       "documented_demand": false,
       "additional_implementation": [],
-      "next_action": "验收凭据已完整，版本和入口见本批报告"
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "62d8d294fcf7631bddf45a3acaafbb34cf36f914"
+      }
     },
     {
       "slot": "P05",
@@ -262,13 +282,18 @@
       },
       "demo": "evidence/full-run.json",
       "run": "python3 splice.py merge examples/forge/plan.json result",
-      "next_action": "验收凭据已完整，版本和入口见本批报告",
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
       "core_validation": {
         "path": "evidence/v0.txt",
         "first_archived_with": "92e8bae6765e86d8dce21c9e81e5ee556aa8fc73"
       },
       "documented_demand": true,
-      "additional_implementation": []
+      "additional_implementation": [],
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "7cefb7618b06c29e1d7d797e2118d0a5abfa537b"
+      }
     },
     {
       "slot": "P06",
@@ -317,7 +342,12 @@
       "additional_implementation": [
         "/root/polish_archives"
       ],
-      "next_action": "验收凭据已完整，版本和入口见本批报告"
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "71860b3f4d661d63d026dca3be768b14de717b31"
+      }
     },
     {
       "slot": "P07",
@@ -361,7 +391,12 @@
       "additional_implementation": [
         "/root/polish_archives"
       ],
-      "next_action": "验收凭据已完整，版本和入口见本批报告"
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "e00b29b3e02ffdc40a43666dd060b72040202ac3"
+      }
     },
     {
       "slot": "P08",
@@ -405,7 +440,12 @@
       "additional_implementation": [
         "/root/polish_archives"
       ],
-      "next_action": "验收凭据已完整，版本和入口见本批报告"
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "dee8574b7865d6e86083bc56ee972640dd62b10b"
+      }
     },
     {
       "slot": "P09",
@@ -449,7 +489,12 @@
       "additional_implementation": [
         "/root/polish_games"
       ],
-      "next_action": "验收凭据已完整，版本和入口见本批报告"
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "90f4d7253e485b4f8aabf1fc1dafe2e799b20ee5"
+      }
     },
     {
       "slot": "P10",
@@ -493,7 +538,12 @@
       "additional_implementation": [
         "/root/polish_games"
       ],
-      "next_action": "验收凭据已完整，版本和入口见本批报告"
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "b9f1c855b175009b77d8567bae47c7fb56ce8d02"
+      }
     },
     {
       "slot": "P11",
@@ -537,7 +587,12 @@
       "additional_implementation": [
         "/root/polish_games"
       ],
-      "next_action": "验收凭据已完整，版本和入口见本批报告"
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "a29c3dad31582fb58e97ae9e4fb4f848a428dad9"
+      }
     },
     {
       "slot": "P12",
@@ -581,7 +636,12 @@
       "additional_implementation": [
         "/root"
       ],
-      "next_action": "验收凭据已完整，版本和入口见本批报告"
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "79277859bc53f8a2331b6fbb3fb2820402fdc5b6"
+      }
     },
     {
       "slot": "P13",
@@ -625,7 +685,12 @@
       "additional_implementation": [
         "/root/polish_systems"
       ],
-      "next_action": "验收凭据已完整，版本和入口见本批报告"
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "a63155e1be4f9d0349d74a0a4896847547197be4"
+      }
     },
     {
       "slot": "P14",
@@ -669,7 +734,12 @@
       "additional_implementation": [
         "/root/polish_systems"
       ],
-      "next_action": "验收凭据已完整，版本和入口见本批报告"
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "dc7afeda61346ab758237910c2aa6c135ae0f854"
+      }
     },
     {
       "slot": "P15",
@@ -713,7 +783,12 @@
       "additional_implementation": [
         "/root/polish_systems"
       ],
-      "next_action": "验收凭据已完整，版本和入口见本批报告"
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "aed51d8aa2a1ca1ebcd026311ef78b98717c7b99"
+      }
     },
     {
       "slot": "P16",
@@ -757,7 +832,12 @@
       "additional_implementation": [
         "/root/polish_archives"
       ],
-      "next_action": "验收凭据已完整，版本和入口见本批报告"
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "1295f680a30cfc0f79840a33662948941e8d3928"
+      }
     }
   ]
 }

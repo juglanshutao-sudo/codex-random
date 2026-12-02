@@ -4,16 +4,18 @@
 
 ## 重放
 
-在仓库执行 `git archive ca1dcb54 congestion-calendar--f032a235--p02 | tar -x -C "$out"`，进入提取的项目。 `review` 指本评审所在目录，`raw` 指带官方原始输入的 `/workspace/scratch/f032-psplib`，`out` 为 `mktemp -d` 的输出。全部命令、路径、环境与逐文件 `cmp` 结果见 `final_replay.sh`、`final_replay.log`；独立算法及输出见 `final_oracle.py`、`final_oracle.log`。
+在仓库根目录或解压后的仓库根目录运行以下命令。也可从其他工作目录向 Bash 传入脚本的完整路径。
+
+若已有官方 J30 数据，先将 `PSPLIB_DIR` 设为含 `j30.zip`、`j30opt.txt` 的目录；未设置时读取调用者当前目录。首次下载可以运行下面前 3 行。
 
 ```bash
-python v0.py
-python -m unittest -v
-python experiment.py --out "$out/data"
-python "$review/science_r_oracle.py" .
-python psplib_j30.py "$raw/j30.zip" "$raw/j30opt.txt" "$out/data/j30.csv"
-python "$review/final_oracle.py" results "$raw"
+export PSPLIB_DIR=$(mktemp -d)
+curl -fL 'https://www.om-db.wi.tum.de/psplib/download_dataset.php?format=zip&mode=sm&set=j30' -o "$PSPLIB_DIR/j30.zip"
+curl -fL 'https://www.om-db.wi.tum.de/psplib/download_solution.php?mode=sm&set=j30&type=opt' -o "$PSPLIB_DIR/j30opt.txt"
+bash congestion-calendar--f032a235--p02/reviews/final_replay.sh
 ```
+
+脚本从自身路径定位评审探针。完整 Git 克隆会按上文的 V3 提交导出项目；无 Git 历史的发布归档或浅克隆会复制随包项目并核对研究源码、示例和结果的冻结内容摘要。运行输出与临时数据写入新建的临时目录，路径打印在开头。出现 `OUTPUTS_MATCHED` 表示重放、逐文件对照及独立数值核验全部通过。首次终验的原始输出保存在 `final_replay.log` 和 `final_oracle.log`。
 
 9 项测试通过。V0、内部训练/留出/精确求解及外部 J30 共 11 份再生文件逐字节一致。原始 ZIP SHA-256 为 `acd65524b95108a7ba08c1e512ffc6d028e9ba86a2a898b4462f71953e0f8467`，OPT 文件为 `9036456d909d5d2102975c13dd6fe36fe503b3ed1df5b91fa652aa7dc9648ee3`。
 

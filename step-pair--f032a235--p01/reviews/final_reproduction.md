@@ -4,19 +4,13 @@
 
 ## 重放
 
-在仓库执行 `git archive c7a21660 step-pair--f032a235--p01 | tar -x -C "$out"`，进入提取的项目。 `out` 为独立临时目录，`review` 指本评审所在目录。原始命令和输出见 `final_replay.sh`、`final_replay.log`；第三条数值路径见 `final_oracle.py`、`final_oracle.log`。
+在仓库根目录或解压后的仓库根目录运行以下命令。也可从其他工作目录向 Bash 传入脚本的完整路径。
 
 ```bash
-python evidence/v0/probe.py
-python -m unittest -v
-python run_study.py --out "$out/data"
-python plot_results.py --data "$out/data"
-python gain_study.py --out "$out/data/v3" --edge-data "$out/data/edge_windows.csv"
-diff -qr "$out/data" results
-python "$review/science_m_probe.py"
-python "$review/science_r_oracle.py" "$out/data"
-python "$review/final_oracle.py" results/v3
+bash step-pair--f032a235--p01/reviews/final_replay.sh
 ```
+
+脚本从自身路径定位评审探针。完整 Git 克隆会按上文的 V3 提交导出项目；无 Git 历史的发布归档或浅克隆会复制随包项目并核对研究源码、示例和结果的冻结内容摘要。运行输出与临时数据写入新建的临时目录，路径打印在开头。出现 `OUTPUTS_MATCHED` 表示重放、逐文件对照及独立数值核验全部通过。首次终验的原始输出保存在 `final_replay.log` 和 `final_oracle.log`。
 
 8 项回归通过，主实验和终点能量实验的全部预设检查为真。包含图和 V3 四份深化结果的再生成目录逐字节一致。由有理剪切独立构造 1,523 个网格及离网格周期矩阵，核对半迹、行列式和标签。1,521 个主网格点中 1,235 有界、282 指数、4 处于非平凡 Jordan 边界，独立增长率与导出表之最大差 2.91×10⁻¹⁵。
 

@@ -9,7 +9,7 @@
   "purpose": "离线协作者在不同副本编辑文本后交换日志",
   "core_mechanism": "稳定字符标识、因果依赖与可重放删除合并离线编辑并验证收敛",
   "inputs_outputs": "原文与各副本编辑日志 → 合并文本、因果状态与可回放记录",
-  "status": "已通过独立终验",
+  "status": "已交付 · 独立终验通过",
   "version": "V3",
   "verified_code_versions": {
     "V1": "06e13ccad12dc5d31a95b676741eb806b5b7df51",
@@ -20,5 +20,10 @@
   "review": "reviews/README.md",
   "run": "sh examples/exchange.sh draft",
   "demo": "evidence/v3-packet-shapes.csv",
-  "research": false
+  "research": false,
+  "delivery": {
+    "default_branch": "main",
+    "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+    "tree_at_checkpoint": "1295f680a30cfc0f79840a33662948941e8d3928"
+  }
 }
