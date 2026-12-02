@@ -32,3 +32,9 @@
 主要执行环境为 Python 3.12、Node.js 24 和 Chromium 156。游戏验证在桌面与移动尺寸的浏览器中运行；命令行、研究图表和可打印成品按各自入口验证。研究结果的实验条件、反例和未覆盖范围保存在对应项目。
 
 [干净副本的逐项测试命令、输出与 Git 树](verification.json) · [启动环境与任务分工](startup.md) · [历史索引](../../history/36bfbe02.json) · [P05–P16 的选题来源与六个备选](candidates.json) · [共同登记回执](coordination-receipt.json) · [避重与登记恢复记录](coordination-check.md) · [研发分支](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-a27f6d49) · [全仓作品索引](../../catalog/README.md)
+
+## GitHub 交付
+
+16 个项目目录已整合至默认分支，全部已进入统一索引，共同登记已逐项更新为 completed。最终回读取自 GitHub，研发分支、默认分支和干净副本中的 16 棵项目文件树逐项相符。未完成槽位为 0。两款浏览器游戏按各自 README 在本机运行。
+
+[逐项远端交付回执](delivery-receipt.json) · [16 项代码整合提交](https://github.com/juglanshutao-sudo/codex-random/commit/99fda350146be80da82146a9ad74183b54d60b74) · [共同登记完成记录](https://github.com/juglanshutao-sudo/codex-random/tree/0bed803496d8e1e310b903804dc8c63e1d6fb9d7/registry/20261201-a27f6d49)
