@@ -1,0 +1,15 @@
+{
+  "task_id": "dot-v4-decay-metadata-01",
+  "revision": 1,
+  "dispatch": "verified original Codex owner accepted and completed",
+  "development": {
+    "candidate": "5c15edf32c1bd7d2ee04d3edd5fc6012024829c7",
+    "scope": "Only accurate `core_mechanism` description, algorithm unchanged"
+  },
+  "review": "Independent bundled PCM runs and exact metadata-only diff review passed",
+  "storage": {
+    "pr": 10,
+    "merged": "9ad3661446ff9ebe8a4cdf4476a9cb39c3783c71",
+    "verified": "PR merged; main catalog readback 1183 entries and correct broadband description; generator check passed preserving existing rows, only Decay metadata and two catalog files changed"
+  }
+}
