@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>没有低音手的三重奏 · The Absent Bass</title><link rel="stylesheet" href="style.css">
+<body><main>
+<header><span>室内乐听谱 <i>/</i> CHAMBER MUSIC</span><a href="audio/the-absent-bass.flac" download>下载全曲 <span lang="en">FLAC ↓</span></a></header>
+<section class="sleeve">
+<div class="title"><p class="eyebrow">两名乐手 · 三个乐章 · 1 分 04 秒</p><h1 lang="en">The Absent<br><em>Bass</em></h1><h2>没有低音手的三重奏</h2></div>
+<figure><img src="cover.webp" alt="墨绿与赭红两把实线椅子相向而坐，中间留着一把虚线勾勒的空椅。"></figure>
+</section>
+<nav id="movements" aria-label="选乐章"></nav>
+<section id="desk">
+<div class="cue"><div class="kicker" id="movementCount"></div><h2 id="cueName"></h2><p id="program"></p></div>
+<div class="transport"><button id="play" disabled>载入乐谱</button><div class="clock"><output id="elapsed">0:00</output> / <span id="end">0:00</span></div>
+<label class="seek">演奏位置<input type="range" id="seek" min="0" step=".01" value="0"></label></div>
+</section>
+<div class="mix"><div><b>演奏声部</b><span>点按加入或移走</span></div><div class="mixButtons">
+<button class="voice" id="felt" aria-pressed="true"><i>●</i> 毡槌 <small>2 · 4 · 6 倍频</small></button>
+<button class="voice" id="reed" aria-pressed="true"><i>●</i> 簧片 <small>3 · 5 · 7 倍频</small></button></div></div>
+<section class="score"><div class="scoreHead"><h3>分音谱</h3><span id="noteLabel"></span></div>
+<canvas id="roll" role="img" aria-label="时间从左往右。绿线是毡槌偶数分音，红线是簧片奇数分音，虚线为推定的低音线。"></canvas>
+<div class="legend"><span class="feltKey">━ 毡槌</span><span class="reedKey">━ 簧片</span><span>┄ 推定低音</span></div>
+</section>
+<section class="footer"><div><h3>空椅子的音</h3><p>两组分音沿着同一条低音旋律移动。单听参照，再回到合奏，试着跟唱你听见的线条。</p><button class="link" id="ref">单听当前低音参照 ↗</button></div>
+<div><h3>保存这次演奏</h3><p>保存当前乐章的声部切换。下次打开，可以从头重放这份演出。</p>
+<div class="saveBar"><button class="link" id="save">保存到此设备</button><button class="link" id="replay" disabled>重放存档</button></div></div></section>
+<p role="status" id="status">乐谱载入中。</p><noscript>互动听谱需要 JavaScript。页首链接可下载完整无损演出。</noscript>
+</main><script src="player.js"></script></body></html>
