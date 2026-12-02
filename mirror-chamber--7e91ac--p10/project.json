@@ -18,7 +18,7 @@
   "version": "V3",
   "status": "研发验收通过",
   "demo": "evidence/estuary/edition.png",
-  "run": "python -m pip install -r requirements.txt",
+  "run": "python3 edition.py examples/estuary.json /tmp/estuary-edition --width 720",
   "review": "reviews/README.md",
   "research": false,
   "demand_evidence": false,
