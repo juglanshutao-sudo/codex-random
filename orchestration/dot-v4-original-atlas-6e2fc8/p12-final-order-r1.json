@@ -1,0 +1,23 @@
+{
+  "task_id": "dot-v4-atlas-p12-collation-final",
+  "revision": 1,
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P12",
+  "mode": "final_review",
+  "parent": "dot-v4-atlas-p12-collation-01",
+  "candidate": "f913dbde4c2a2c411041d1975a7100864e0a416d",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "target": "/root/edition_audit",
+  "author": "/root/p12",
+  "implementation_write_scope": [],
+  "requirements": [
+    "Verify exact commit via Git, rerun six known assertions on independent real CLI copies.",
+    "Inspect an unannounced case with actual protected edits plus insertions and retained slots, re-open the output and inspect coordinates. Confirm reference edition preserved, regressions and stated ambiguity boundary."
+  ],
+  "state": {
+    "dispatch": "intent awaiting delivery",
+    "development": "author froze three files",
+    "review": "final requested",
+    "storage": "candidate on original-batch work branch"
+  }
+}
