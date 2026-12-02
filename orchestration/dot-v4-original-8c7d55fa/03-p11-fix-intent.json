@@ -1,0 +1,28 @@
+{
+  "task_id": "dot-v4-cedar-p11-fix",
+  "revision": 1,
+  "batch_id": "20261201-8c7d55fa",
+  "project_id": "20261201-8c7d55fa-P11",
+  "mode": "deepen_existing",
+  "previous": "dot-v4-cedar-p11-audit r1",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "path": "projects/volvelle-desk--8c7d55fa--p11",
+  "evidence": {
+    "hangul": "NFC 한지 and NFD 한지 compare equal under Unicode normalization. Original two 8-stop builds/checks both pass. Poppler shows 27 vs 69 pixels in output at equal resolution; reference grapheme shaping has equal width.",
+    "identity": "Change only title in source.json of the genuine edition and the old title and PDF still pass check, although the edition no longer matches the design."
+  },
+  "targets": [
+    "Render canonically equivalent user text consistently in both SVG, actual PDF and previews, including stop keys/values and editable titles; preserve re-open and undo semantics and check glyph references. State remaining shaping limits.",
+    "Bind check to the actual printed title and subtitle and reject a substituted source, untrusted SVG attributes, or absent visible title; retain acceptance for original edition. New tests must discriminate the two original failures, positive controls, and normal editing/build/verify."
+  ],
+  "assigned": "original batch main (verified active), delivery attempt to original project subagent /root/p11 via collaboration.followup_task; explicit fallback record required if unavailable",
+  "allowed_writes": "only original P11 directory in isolated dot/cedar-v4-p11-r1 worktree; no changes to public index, sample replacement unless necessary and justified; parent handles git",
+  "reviewer": "independent /root/cedar_p11_audit, no implementation edits",
+  "first_action_required": "accept ID, revision, exact baseline, scope then reproduce before editing",
+  "states": {
+    "dispatch": "intent",
+    "development": "not started",
+    "review": "initial audit independently reproduced both findings",
+    "save": "original edition integrated, candidate pending"
+  }
+}
