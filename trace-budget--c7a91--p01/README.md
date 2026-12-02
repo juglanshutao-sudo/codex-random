@@ -84,8 +84,8 @@ python grid_report.py new_grid/summary.json
 
 研究价值是比较已知算法在明确构造上的适用范围。合成、半正定、四个等强尖峰和随机坐标方向均限制外推；真实协方差、连续衰减谱、昂贵的外部乘法和实际硬件性能需要单独验证。论文包含更一般的理论，此处未推导通用阈值。浮点表示可能给理论零误差带来舍入噪声。机器不同会影响计时，也可能导致末位数值差异。
 
-负责人 /root/p01。项目号 20261202-c7a91-P01，类别 F。数据、程序、图表均由本项目生成，采用 [MIT 许可证](LICENSE)；参照论文的权利归原作者。逐阶段证据与尚待审查内容见 [阶段记录](docs/stages.md)。
+负责人 /root/p01。项目号 20261202-c7a91-P01，类别 F。数据、程序、图表均由本项目生成，采用 [MIT 许可证](LICENSE)；参照论文的权利归原作者。逐阶段证据与审查范围见 [阶段记录](docs/stages.md)。
 
-三项独立 V1 审查分别覆盖[文献与推断](reviews/review_literature.md)、[方法与实现](reviews/review_method.md)及[复现与反例](reviews/review_replay.md)。修订后的 V3 已提交独立复测。
+三项独立 V1 审查分别覆盖[文献与推断](reviews/review_literature.md)、[方法与实现](reviews/review_method.md)及[复现与反例](reviews/review_replay.md)。修订后的 V3 已通过三方独立复验，解析基准、采样区间及反例的适用范围见下方复验记录。
 
 [最终独立复验与首轮问题记录](reviews/README.md)
