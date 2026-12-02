@@ -4,11 +4,34 @@
   "category": "G",
   "purpose": "开发者计算矩形区域的布尔结果与整数量测",
   "main_user_action": "输入窗口更新、遮挡和裁剪矩形表达式，保存可重用的规范水平条带并核对面积周长",
-  "core_mechanism": "半开整数扫描事件、规范水平条带、截面对称差边界量测",
-  "keywords": ["矩形区域", "布尔代数", "重绘", "扫线", "几何", "周长"],
+  "core_mechanism": "半开整数事件、自适应端点扫线与覆盖计数树、水平条带规范化及共享边界量测",
+  "keywords": [
+    "矩形区域",
+    "布尔代数",
+    "重绘",
+    "扫线",
+    "几何",
+    "周长"
+  ],
   "status": "awaiting_review",
-  "version": "V1",
+  "version": "V3",
   "run": "python span_foundry.py examples/repaint.json",
-  "review": "V1 已通过作者验证，待独立评审",
-  "evidence": ["examples/repaint.result.json", "examples/toggle.json", "examples/toggle.result.json", "evidence/capture.json", "evidence/v0.jsonl", "evidence/v1-tests.txt", "evidence/v1-benchmark.jsonl", "evidence/references.md", "evidence/history.md"]
+  "review": "V1 独立评审通过核心流程，格式文案与性能问题已在 V2/V3 修订并由作者验证，待独立复验",
+  "evidence": [
+    "examples/repaint.result.json",
+    "examples/toggle.json",
+    "examples/toggle.result.json",
+    "evidence/capture.json",
+    "evidence/v0.jsonl",
+    "evidence/v1-tests.txt",
+    "evidence/v1-benchmark.jsonl",
+    "evidence/references.md",
+    "evidence/history.md",
+    "examples/scanlines.json",
+    "examples/scanlines.result.json",
+    "evidence/v2-tests.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-benchmark.jsonl",
+    "evidence/v3-cairo.json"
+  ]
 }

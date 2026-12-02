@@ -100,6 +100,22 @@ class Regions(unittest.TestCase):
             check_dense(self, doc)
         self.assertEqual(evaluate(fixtures[0])["bands"], [[0, 2, [[0, 5]]]])
 
+    def test_indexed_sweep_shared_events_and_revealed_children(self):
+        # Simultaneous exchange of equal-width islands must yield different geometry.
+        rects = [[0, 0, 1, 10], [2, 10, 3, 20]]
+        rects += [[6, i, 8, 32] for i in range(30)] + [[6, 0, 8, 32]] * 25
+        check_dense(self, {"rects": rects})
+        rng = random.Random(1314)
+        # Force many overlapping rectangles and many y levels, and exercise import order.
+        for _ in range(80):
+            collection = []
+            for j in range(55):
+                x, y = rng.randrange(-10, 11), rng.randrange(-12, 10)
+                collection.append([x, y, x + rng.randrange(1, 8), y + rng.randrange(9, 23)])
+            check_dense(self, {"rects": collection})
+            raw = [[y, b, [[x, r], [x, r]]] for x, y, r, b in reversed(collection)]
+            check_dense(self, {"raw_bands": raw})
+
     def test_normalization_import_and_strict_storage(self):
         pairs = [[0, 1, [[0, 1], [1, 2]]]]
         stacked = [[0, 1, [[0, 2]]], [1, 2, [[0, 2]]]]

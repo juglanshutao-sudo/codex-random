@@ -74,10 +74,9 @@ def _from_raw_bands(value, where):
     return _sweep(changes)
 
 
-def _sweep(changes):
+def _flat_sweep(changes, levels):
     bands = []
     deltas = {}
-    levels = sorted(changes)
     for y, next_y in zip(levels, levels[1:]):
         for x0, x1, step in changes[y]:
             for x, delta in ((x0, step), (x1, -step)):
@@ -95,6 +94,86 @@ def _sweep(changes):
                 runs.append((start, x))
         _add_band(bands, y, next_y, tuple(runs))
     return bands
+
+
+class _Coverage:
+    """Covered elementary x intervals, with multiplicity for coincident rectangles."""
+
+    def __init__(self, changes):
+        self.axis = sorted({x for events in changes.values() for lo, hi, _ in events for x in (lo, hi)})
+        self.index = {x: i for i, x in enumerate(self.axis)}
+        self.size = len(self.axis) - 1
+        self.count = [0] * (4 * self.size)
+        self.filled = [0] * (4 * self.size)
+
+    def update(self, x0, x1, step):
+        self._update(1, 0, self.size, self.index[x0], self.index[x1], step)
+
+    def _update(self, node, lo, hi, start, stop, step):
+        if start <= lo and hi <= stop:
+            self.count[node] += step
+        else:
+            mid = (lo + hi) // 2
+            if start < mid:
+                self._update(2 * node, lo, mid, start, stop, step)
+            if mid < stop:
+                self._update(2 * node + 1, mid, hi, start, stop, step)
+        if self.count[node]:
+            self.filled[node] = hi - lo
+        elif hi == lo + 1:
+            self.filled[node] = 0
+        else:
+            self.filled[node] = self.filled[2 * node] + self.filled[2 * node + 1]
+
+    def runs(self):
+        runs = []
+        self._collect(1, 0, self.size, runs)
+        return tuple(runs)
+
+    def _collect(self, node, lo, hi, runs):
+        filled = self.filled[node]
+        if not filled:
+            return
+        if filled == hi - lo:
+            start = self.axis[lo]
+            if runs and runs[-1][1] == start:
+                start = runs.pop()[0]
+            runs.append((start, self.axis[hi]))
+            return
+        mid = (lo + hi) // 2
+        self._collect(2 * node, lo, mid, runs)
+        self._collect(2 * node + 1, mid, hi, runs)
+
+
+def _sweep(changes):
+    levels = sorted(changes)
+    # Few simultaneous rectangles make a short endpoint map cheaper than an index.
+    if len(levels) >= 16:
+        active = 0
+        for y in levels:
+            active += sum(event[2] for event in changes[y])
+            if active > 24:
+                return _tree_sweep(changes, levels)
+    return _flat_sweep(changes, levels)
+
+
+def _tree_sweep(changes, levels):
+    cover = _Coverage(changes)
+    result = []
+    runs = ()
+    for y, next_y in zip(levels, levels[1:]):
+        changed = False
+        for x0, x1, step in changes[y]:
+            previous = cover.filled[1]
+            cover.update(x0, x1, step)
+            # One insertion/deletion is monotone. Equal counts imply identical coverage
+            # for that event; compare each event, since a group may exchange equal widths.
+            if cover.filled[1] != previous:
+                changed = True
+        if changed:
+            runs = cover.runs()
+        _add_band(result, y, next_y, runs)
+    return result
 
 
 def _runs_op(a, b, name):
@@ -148,20 +227,34 @@ def _width(runs):
     return sum(x1 - x0 for x0, x1 in runs)
 
 
+def _overlap_width(a, b):
+    """Length shared by two nonempty ordered span lists, without building a new list."""
+    total = i = j = 0
+    while i < len(a) and j < len(b):
+        lo_a, hi_a = a[i]
+        lo_b, hi_b = b[j]
+        lo, hi = max(lo_a, lo_b), min(hi_a, hi_b)
+        if lo < hi:
+            total += hi - lo
+        if hi_a <= hi_b:
+            i += 1
+        if hi_b <= hi_a:
+            j += 1
+    return total
+
+
 def _measure(bands):
     area = perimeter = 0
     previous_y, previous_runs = None, ()
     for y0, y1, runs in bands:
-        width = _width(runs)
-        height = y1 - y0
+        width, height = _width(runs), y1 - y0
         area += width * height
-        perimeter += 2 * height * len(runs)
+        perimeter += 2 * (width + height * len(runs))
         if previous_y == y0:
-            perimeter += _width(_runs_op(previous_runs, runs, "xor"))
-        else:
-            perimeter += _width(previous_runs) + width
+            # Each shared horizontal edge occurred once in each incident band.
+            perimeter -= 2 * _overlap_width(previous_runs, runs)
         previous_y, previous_runs = y1, runs
-    return area, perimeter + _width(previous_runs)
+    return area, perimeter
 
 
 def _read_bands(value, where):
