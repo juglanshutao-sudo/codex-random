@@ -722,10 +722,11 @@
 - [Watt Ledger](../../watt-ledger--2cf221aeab--p03/) · 已通过独立评审及主控复验。在线债务与逐期舍入对照精确离线最小最大前缀误差 [体验](../../watt-ledger--2cf221aeab--p03/evidence/study/report.json) [审查](../../watt-ledger--2cf221aeab--p03/REVIEW.md)
 - [Winding Fill Census](../../winding-census--4e0021--p04/) · completed。Partition polygonal walks by edge crossing heights, integrate winding bands using rational arithmetic and compare compound/retraced contour classes against an independent sampling oracle. · winding number、fill rule、rational geometry、polygonal paths、area integration [体验](../../winding-census--4e0021--p04/evidence/fill-classes.png) [审查](../../winding-census--4e0021--p04/reviews/final.md)
 
-## 基础系统（138）
+## 基础系统（140）
 
 - [伴随磁带](../../adjoint-tape--deda--p14/) · 已通过独立复验。逆序磁带、共享边累加、广播反向归约、中心差分与独立显式公式 [体验](../../adjoint-tape--deda--p14/evidence/demo.txt) [审查](../../adjoint-tape--deda--p14/../_lab/batches/20261201-deda2bae/reviews/P14/)
 - [Alphabetic Press](../../alphabetic-press--f33702--p03/) · completed。区间 DP、有序贪心切分、Huffman 和 Catalan 树形穷举 [体验](../../alphabetic-press--f33702--p03/evidence/summary.json) [审查](../../alphabetic-press--f33702--p03/docs/reviews/README.md)
+- [Binder Trace · 自由变量去了哪里？](../../binder-trace--60acf055--p13/) · 已完成并通过独立复验。命名项转局部无名树，通过移位及代换避免捕获；全最左最外/最内策略定位红式，规范回读和独立命名预言机逐步核对。 [体验](../../binder-trace--60acf055--p13/evidence/v3-lesson.txt) [审查](../../binder-trace--60acf055--p13/REVIEW.md)
 - [二阶节试验台](../../biquad-bench--228c491e5f--p16/) · 研发与独立复验通过。逐样本定点更新与浮点基准比较稳定性及零输入极限环 [体验](../../biquad-bench--228c491e5f--p16/evidence/v3-basins.txt) [审查](../../biquad-bench--228c491e5f--p16/reviews/README.md)
 - [Bitmap Census · 倒排集合交集实验](../../bitmap-census--bcb7c28963--p04/) · 审查中。分块稀疏数组及密集位图的交集基数，比较固定表示和阈值 [体验](../../bitmap-census--bcb7c28963--p04/evidence/primary.csv)
 - [Blade Ledger · 基刃账本](../../blade-ledger--a27f--p13/) · 独立复核通过。基向量交换计数和度规处理几何积、外积与反转，并用独立矩阵作用检验 · Clifford algebra、外积、退化度规、射影交点、有理系数、矩阵作用 [体验](../../blade-ledger--a27f--p13/evidence/light-ray.txt) [审查](../../blade-ledger--a27f--p13/docs/review.md)
@@ -824,6 +825,7 @@
 - [Runweir](../../runweir--2cf221aeab--p02/) · 已通过独立评审及主控复验。在延迟分布突变时比较固定水位与过去延迟分位数自适应水位 [体验](../../runweir--2cf221aeab--p02/evidence/study/conclusions.json) [审查](../../runweir--2cf221aeab--p02/REVIEW.md)
 - [鞍点等高线](../../saddle-lines--c345--p16/) · 研发与独立复验通过。双线性鞍点判别与共享边标识拼接开线闭环 · marching squares、双线性插值、GeoJSON [体验](../../saddle-lines--c345--p16/evidence/curves/map.svg) [审查](../../saddle-lines--c345--p16/review/README.md)
 - [缓存准入实验](../../scan-gate--c345--p02/) · 研发与独立复验通过。在缓存预算中计入准入历史并测扫描结束后的恢复 · LRU、缓存准入、扫描污染 [体验](../../scan-gate--c345--p02/evidence/sensitivity.csv) [审查](../../scan-gate--c345--p02/review/README.md)
+- [Shannon Ledger · 布尔模型账本](../../shannon-ledger--60acf055--p14/) · 已完成并通过独立复验。共用 ROBDD 管理器、唯一表与缓存 Apply；跨层精确计数与异或差异反例 [体验](../../shannon-ledger--60acf055--p14/evidence/replay-v3.txt) [审查](../../shannon-ledger--60acf055--p14/REVIEW.md)
 - [Shard Census](../../shard-census--af1d--p02/) · 已通过独立复验。用同一组散列值比较完整读取与按需多路归并 bottom-k 摘要，同时核对签名、传输条目及请求轮次。 · 分布式去重、基数估计、bottom-k、KMV、分片、分页、多路归并、传输成本 [体验](../../shard-census--af1d--p02/evidence/summary.json) [审查](../../shard-census--af1d--p02/../_lab/batches/20261201-af1d1e5384/reviews/P02-final.md)
 - [寄存器普查](../../sketch-census--8fd9--p02/) · completed。固定寄存器预算比较原始 HLL 与线性计数修正并测哈希位宽碰撞 [体验](../../sketch-census--8fd9--p02/evidence/frontier.png) [审查](../../sketch-census--8fd9--p02/../_lab/batches/20261202-8fd9f3ac07/reviews/P02/science_methods.md)
 - [直带几何](../../span-foundry--ece7--p14/) · 研发及独立复验通过。半开整数事件、自适应端点扫线与覆盖计数树、水平条带规范化及共享边界量测 · 矩形区域、布尔代数、重绘、扫线、几何、周长 [体验](../../span-foundry--ece7--p14/examples/toggle.result.json) [审查](../../span-foundry--ece7--p14/REVIEW.md)

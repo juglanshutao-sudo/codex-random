@@ -543,6 +543,21 @@
     "path": "bib-portage--993475da--p07"
   },
   {
+    "title": "Binder Trace · 自由变量去了哪里？",
+    "summary": "命名项转局部无名树，通过移位及代换避免捕获；全最左最外/最内策略定位红式，规范回读和独立命名预言机逐步核对。",
+    "category": "G",
+    "status": "已完成并通过独立复验",
+    "source": "binder-trace--60acf055--p13/project.json",
+    "source_sha256": "05222b85c7eef623d561bd4cc8cb3d9a128f6544e04e3b2f3cbfda6b2e9ddbac",
+    "project_id": "20261201-60acf055-P13",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3-lesson.txt",
+    "run": "python -B binder.py replay evidence/cross-scope.json --step 0 --indices --explain",
+    "batch_id": "20261201-60acf055",
+    "path": "binder-trace--60acf055--p13"
+  },
+  {
     "title": "Binomial Coverage Atlas",
     "summary": "Sum binomial mass over accepted counts for closed Wilson, Wald and exact equal-tailed intervals, examining limits on both sides of jumps.",
     "category": "F",
@@ -11549,6 +11564,20 @@
     "source": "shadowplay-studio/README.md",
     "source_sha256": "797cc867e4ac14cdb4c8dd681d228ddb6739a6d02137335f091ba8a5d88759c5",
     "path": "shadowplay-studio"
+  },
+  {
+    "title": "Shannon Ledger · 布尔模型账本",
+    "summary": "共用 ROBDD 管理器、唯一表与缓存 Apply；跨层精确计数与异或差异反例",
+    "category": "G",
+    "status": "已完成并通过独立复验",
+    "source": "shannon-ledger--60acf055--p14/project.json",
+    "source_sha256": "107c837d85a6e2d6ea2f3e10cbe3e8e7d9e64ebae5b2b8f10e0e7b9906744c7f",
+    "project_id": "20261201-60acf055-P14",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/replay-v3.txt",
+    "batch_id": "20261201-60acf055",
+    "path": "shannon-ledger--60acf055--p14"
   },
   {
     "title": "形档验收台 · ShapeLedger",

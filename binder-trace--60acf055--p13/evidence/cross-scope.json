@@ -1,0 +1,31 @@
+{
+  "format": "binder-trace/1",
+  "source": "λa b.(λx.λw.x (w a)) (λz.b z v0)\n",
+  "strategy": "outer",
+  "budget": 1,
+  "frames": [
+    {
+      "step": 0,
+      "term": "λv1.λv2.(λv3.λv4.v3 (v4 v1)) (λv3.v2 v3 v0)",
+      "indices": "λ.λ.(λ.λ.#1 (#0 #3)) (λ.#1 #0 'v0)",
+      "free": [
+        "v0"
+      ],
+      "selected": "root.B.B",
+      "focus": "λv1.λv2.⟦(λv3.λv4.v3 (v4 v1)) (λv3.v2 v3 v0)⟧",
+      "action": "reduce"
+    },
+    {
+      "step": 1,
+      "term": "λv1.λv2.λv3.(λv4.v2 v4 v0) (v3 v1)",
+      "indices": "λ.λ.λ.(λ.#2 #0 'v0) (#0 #2)",
+      "free": [
+        "v0"
+      ],
+      "selected": "root.B.B.B",
+      "focus": "λv1.λv2.λv3.⟦(λv4.v2 v4 v0) (v3 v1)⟧",
+      "action": "step_limit"
+    }
+  ],
+  "status": "step_limit"
+}

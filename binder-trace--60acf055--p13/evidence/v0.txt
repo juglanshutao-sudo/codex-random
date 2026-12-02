@@ -1,0 +1,3 @@
+('l', ('b', 1)) <- ('f', 'y') => ('l', ('f', 'y'))
+('l', ('b', 1)) <- ('b', 0) => ('l', ('b', 1))
+Removing a binder decrements outward references: PASS
