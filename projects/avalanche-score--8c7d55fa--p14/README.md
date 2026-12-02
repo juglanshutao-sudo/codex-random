@@ -59,3 +59,5 @@ python compare.py
 本次实际通过 FFplay 的 SDL 磁盘音频后端播完整曲；捕获的首个到最后一个非静音帧之间的 PCM 与独立解码相同。环境没有实体音频输出，未做扬声器或耳机的人工听评。详见[播放复核](evidence/process.md)。本作模拟的是离散开边界模型，观众不能凭录音反演每一格的沙量；查账单即可还原物理过程。
 
 [创作参照与许可](references.md) · [V0–V3 制作记录](evidence/process.md) · [事前登记](evidence/registration.json)
+
+[独立评审、问题处理与复验](reviews/README.md)

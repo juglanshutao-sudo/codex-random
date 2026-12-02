@@ -242,11 +242,23 @@
       "category": "D",
       "owner": "/root/p08",
       "path": "projects/plot-route--8c7d55fa--p08",
-      "status": "in_development",
+      "status": "accepted",
       "research": false,
-      "demand": null,
-      "evidence": [],
-      "reviews": []
+      "demand": "study/RESEARCH.md",
+      "evidence": [
+        "evidence/postcard-audit.txt",
+        "evidence/postcard-proof.png"
+      ],
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/visual_review",
+          "commit": "02c08a26f95fb09c0ce791555cf0fb56faefd074",
+          "report": "reviews/product.md",
+          "result": "pass"
+        }
+      ],
+      "validated_commit": "02c08a26f95fb09c0ce791555cf0fb56faefd074"
     },
     {
       "slot": "P09",
@@ -374,11 +386,23 @@
       "category": "G",
       "owner": "/root/p13",
       "path": "projects/null-calculus--8c7d55fa--p13",
-      "status": "registered",
+      "status": "accepted",
       "research": false,
-      "demand": null,
-      "evidence": [],
-      "reviews": []
+      "demand": "evidence/sources.md",
+      "evidence": [
+        "evidence/validation.md",
+        "evidence/billing-report.json"
+      ],
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/visual_review",
+          "commit": "02c08a26f95fb09c0ce791555cf0fb56faefd074",
+          "report": "reviews/product.md",
+          "result": "pass"
+        }
+      ],
+      "validated_commit": "02c08a26f95fb09c0ce791555cf0fb56faefd074"
     },
     {
       "slot": "P14",
@@ -387,11 +411,23 @@
       "category": "A",
       "owner": "/root/p14",
       "path": "projects/avalanche-score--8c7d55fa--p14",
-      "status": "registered",
+      "status": "accepted",
       "research": false,
       "demand": null,
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "evidence/verification.json",
+        "edition/atlas.png"
+      ],
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/systems_review",
+          "commit": "a9443621fd3c5734c7e2caa4ef7ed5f3293b4fb1",
+          "report": "reviews/product.md",
+          "result": "pass"
+        }
+      ],
+      "validated_commit": "a9443621fd3c5734c7e2caa4ef7ed5f3293b4fb1"
     },
     {
       "slot": "P15",

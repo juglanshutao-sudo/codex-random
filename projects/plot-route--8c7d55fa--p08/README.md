@@ -65,3 +65,5 @@ python3 -B plotroute.py plan examples/invalid-lock.json bad-output
 vpype 和 AxiDraw 文档记载了程序线稿顺序混乱、保向排线花费较长空移的问题。本工具针对同层混合笔向锁、换层端点及可追溯矢量输出。当前支持原生毫米折线 JSON，曲线图稿需在上游采样。尚未测定不同笔型、硬件机型和换色方式下的实际用时。三项参照的阅读位置、借鉴及差距见[需求与参照记录](study/RESEARCH.md)。
 
 项目使用 Python 标准库、unittest、XML 读回及可选 Pillow 栅格化验证成果。代码、示例图、示例坐标与基准数据均由本项目编写，按 [MIT 许可](LICENSE)提供。外部文档链接保留其原权利人的许可。
+
+[独立评审、问题处理与复验](reviews/README.md)

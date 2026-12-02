@@ -73,3 +73,5 @@ python3 -B nullcheck.py examples/payroll-scope.json --require both --sqlite
 ## 实证与使用依据
 
 [版本检验、实验命令与剩余边界](evidence/validation.md) · [三项相关作品、语义来源与实际使用场景](evidence/sources.md) · [MIT 许可证](LICENSE)。
+
+[独立评审、问题处理与复验](reviews/README.md)
