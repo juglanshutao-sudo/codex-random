@@ -1,0 +1,116 @@
+{
+  "history_sha256": "7617ea5e69ed6af93f8fb7573c9e0c8fce886eafa3072714af45231d9d720418",
+  "partition": {
+    "groups": [
+      [
+        "uncertain",
+        "completed",
+        "observed",
+        "irrelevant"
+      ]
+    ],
+    "strategy": "whole_object"
+  },
+  "reason": "witness_found",
+  "stats": {
+    "cache_hits": 0,
+    "elapsed_seconds": 0.000308,
+    "memo_peak_entries": 2,
+    "states": 5,
+    "transitions": 12
+  },
+  "status": "linearizable",
+  "witness": {
+    "dropped": [
+      "irrelevant"
+    ],
+    "final_state": 1,
+    "format": "history-witness-certificate/v1",
+    "history": [
+      {
+        "clock": "logical",
+        "format": "history-witness/v1",
+        "initial": 0,
+        "model": "cas-register",
+        "type": "meta"
+      },
+      {
+        "args": {
+          "value": 1
+        },
+        "client": "uncertain",
+        "id": "uncertain",
+        "op": "write",
+        "time": 0,
+        "type": "invoke"
+      },
+      {
+        "client": "uncertain",
+        "id": "uncertain",
+        "time": 1,
+        "type": "info"
+      },
+      {
+        "args": {
+          "value": 2
+        },
+        "client": "completed",
+        "id": "completed",
+        "op": "write",
+        "time": 2,
+        "type": "invoke"
+      },
+      {
+        "client": "completed",
+        "id": "completed",
+        "result": null,
+        "time": 3,
+        "type": "ok"
+      },
+      {
+        "args": {},
+        "client": "observed",
+        "id": "observed",
+        "op": "read",
+        "time": 4,
+        "type": "invoke"
+      },
+      {
+        "client": "observed",
+        "id": "observed",
+        "result": 1,
+        "time": 5,
+        "type": "ok"
+      },
+      {
+        "args": {
+          "value": 9
+        },
+        "client": "irrelevant",
+        "id": "irrelevant",
+        "op": "write",
+        "time": 6,
+        "type": "invoke"
+      }
+    ],
+    "history_sha256": "7617ea5e69ed6af93f8fb7573c9e0c8fce886eafa3072714af45231d9d720418",
+    "model": "cas-register",
+    "order": [
+      {
+        "completion": "ok",
+        "id": "completed",
+        "result": null
+      },
+      {
+        "completion": "inferred",
+        "id": "uncertain",
+        "result": null
+      },
+      {
+        "completion": "ok",
+        "id": "observed",
+        "result": 1
+      }
+    ]
+  }
+}

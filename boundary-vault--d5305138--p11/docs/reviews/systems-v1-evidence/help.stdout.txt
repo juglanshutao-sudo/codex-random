@@ -1,0 +1,22 @@
+usage: boundary-vault [-h] [--version]
+                      {build,init,snapshot,list,diff,verify,restore,inspect}
+                      ...
+
+Unencrypted local content-addressed directory snapshots (Linux).
+
+positional arguments:
+  {build,init,snapshot,list,diff,verify,restore,inspect}
+    build               compile the bundled C++20 chunker
+    init                create a new local repository
+    snapshot            capture ordinary files/directories, rejecting symlinks
+                        and special files
+    list                list published snapshots
+    diff                compare content, metadata and chunk reuse
+    verify              verify metadata, chunks and reconstructed file hashes
+    restore             verify and restore into an absent destination
+                        directory
+    inspect             inspect validated tree metadata and chunk boundaries
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit

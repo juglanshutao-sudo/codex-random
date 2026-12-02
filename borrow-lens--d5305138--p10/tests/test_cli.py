@@ -83,7 +83,7 @@ class CLITests(unittest.TestCase):
 
     def test_help_and_version(self):
         self.assertEqual(cli("--help").returncode, 0)
-        self.assertEqual(cli("--version").stdout.strip(), "1.0.0")
+        self.assertEqual(cli("--version").stdout.strip(), "1.1.0")
 
 
 if __name__ == "__main__":

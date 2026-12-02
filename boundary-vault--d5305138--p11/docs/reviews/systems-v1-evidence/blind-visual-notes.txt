@@ -1,0 +1,3 @@
+Blind visual inspection (before README/design/aesthetic rationale)
+Images opened with view_image: evidence/demo/boundaries.png and evidence/demo/comparison.png.
+The first chart clearly compares fixed, Gear and FastCDC cuts before/after a 137-byte insertion, with offset units and distinct reused/new colors. The caption clarifies SHA-256 identifies content while Gear selects boundaries. The comparison chart separates duplicate bytes avoided from stored/input bytes; it labels fixture-specific conclusions and one run per condition. Text is readable, spacing coherent and no cropping was visible. The figures cannot establish actual atomicity or recovery behavior.

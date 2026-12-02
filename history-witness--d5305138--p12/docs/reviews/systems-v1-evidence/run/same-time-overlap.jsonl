@@ -1,0 +1,5 @@
+{"type": "meta", "format": "history-witness/v1", "model": "cas-register", "initial": 0, "clock": "logical"}
+{"type": "invoke", "id": "w", "client": "w", "op": "write", "args": {"value": 1}, "time": 17}
+{"type": "invoke", "id": "r", "client": "r", "op": "read", "args": {}, "time": 17}
+{"type": "ok", "id": "r", "client": "r", "result": 0, "time": 17}
+{"type": "ok", "id": "w", "client": "w", "result": null, "time": 17}

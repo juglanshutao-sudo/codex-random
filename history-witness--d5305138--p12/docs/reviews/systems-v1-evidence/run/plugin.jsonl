@@ -1,0 +1,5 @@
+{"type": "meta", "format": "history-witness/v1", "model": "python:reviewer_plugin:make_model", "initial": 0, "clock": "logical"}
+{"type": "invoke", "id": "choose", "client": "choose", "op": "choose", "args": {}, "time": 0}
+{"type": "ok", "id": "choose", "client": "choose", "result": "picked", "time": 1}
+{"type": "invoke", "id": "read", "client": "read", "op": "read", "args": {}, "time": 2}
+{"type": "ok", "id": "read", "client": "read", "result": 2, "time": 3}

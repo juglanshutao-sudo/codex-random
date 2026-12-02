@@ -5,6 +5,7 @@ from collections import deque
 from dataclasses import dataclass
 
 from .model import Program
+from .explanations import attach_explanations
 
 
 @dataclass
@@ -192,6 +193,7 @@ def analyze_static(program: Program, mode="nll"):
                 seen.add(key)
                 diagnostic["id"] = f"D{len(diagnostics) + 1:03d}"
                 diagnostics.append(diagnostic)
+    explanation_failures = attach_explanations(program, diagnostics, mode)
     regions = []
     for loan in program.instructions:
         if loan.op != "borrow":
@@ -209,4 +211,5 @@ def analyze_static(program: Program, mode="nll"):
              for n in program.instructions]
     return {"semantics": "syntactic_cfg_nll" if mode == "nll" else "single_scope_lexical_baseline",
             "diagnostics": diagnostics, "nodes": nodes, "loan_regions": regions,
-            "fixed_points": {"liveness": live_stats, "ownership": flow_stats}}
+            "fixed_points": {"liveness": live_stats, "ownership": flow_stats},
+            "explanation_failures": explanation_failures}

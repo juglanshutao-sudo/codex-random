@@ -1,0 +1,875 @@
+{
+  "project_id": "20261202-d5305138-P11",
+  "reviewer": "/root/review_systems",
+  "role": "ordinary",
+  "reviewed_commit": "1477b35cd0c3319b8ad5aa85ffd20f9439a65a70",
+  "reviewed_tree": "f94c0854f060c6ccb32aaba664030cc62a6c011d",
+  "reviewed_source_sha256": "ea9ef2b7065c3b70c2c6ab4d3283812baddda38dcbcc052d6f9426019c4c32ab",
+  "reviewed_remote_commit": "ddd10428c8d7a42657bc450044866d9b9a3cea34",
+  "remote_equivalence_evidence": "docs/reviews/systems-v1-evidence/remote-source-binding.json",
+  "implementation_participation": false,
+  "verdict": "changes_required",
+  "commands": [
+    {
+      "name": "build",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "build"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "build.stdout.txt",
+      "stderr": "build.stderr.txt"
+    },
+    {
+      "name": "help",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "--help"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "help.stdout.txt",
+      "stderr": "help.stderr.txt"
+    },
+    {
+      "name": "init",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "init",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/repo"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "init.stdout.txt",
+      "stderr": "init.stderr.txt"
+    },
+    {
+      "name": "snapshot-first",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "snapshot",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/repo",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/source",
+        "--label",
+        "review first",
+        "--read-buffer",
+        "7"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "snapshot-first.stdout.txt",
+      "stderr": "snapshot-first.stderr.txt"
+    },
+    {
+      "name": "snapshot-identical",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "snapshot",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/repo",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/source",
+        "--label",
+        "review unchanged"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "snapshot-identical.stdout.txt",
+      "stderr": "snapshot-identical.stderr.txt"
+    },
+    {
+      "name": "reopen-list",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "list",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/repo"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "reopen-list.stdout.txt",
+      "stderr": "reopen-list.stderr.txt"
+    },
+    {
+      "name": "verify-all",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "verify",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/repo",
+        "--all"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "verify-all.stdout.txt",
+      "stderr": "verify-all.stderr.txt"
+    },
+    {
+      "name": "inspect",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "inspect",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/repo",
+        "6d72ef53",
+        "--path",
+        "α-data.bin"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "inspect.stdout.txt",
+      "stderr": "inspect.stderr.txt"
+    },
+    {
+      "name": "restore-first",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "restore",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/repo",
+        "6d72ef53",
+        "--into",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/restored-first"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "restore-first.stdout.txt",
+      "stderr": "restore-first.stderr.txt"
+    },
+    {
+      "name": "snapshot-change",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "snapshot",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/repo",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/source",
+        "--label",
+        "review changed"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "snapshot-change.stdout.txt",
+      "stderr": "snapshot-change.stderr.txt"
+    },
+    {
+      "name": "diff",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "diff",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/repo",
+        "6d72ef533b80d063879366707aca8824f6495156ec5c6d2df01f7dc666cfaf64",
+        "1dfd834a6ff3bdb007e770c96a3d4c32fad0830873b31214d0365ee6dd0b06e7"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "diff.stdout.txt",
+      "stderr": "diff.stderr.txt"
+    },
+    {
+      "name": "restore-latest",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "restore",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/repo",
+        "latest",
+        "--into",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/restored-latest"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "restore-latest.stdout.txt",
+      "stderr": "restore-latest.stderr.txt"
+    },
+    {
+      "name": "existing-target",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "restore",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/repo",
+        "6d72ef533b80d063879366707aca8824f6495156ec5c6d2df01f7dc666cfaf64",
+        "--into",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/restored-latest"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "stdout": "existing-target.stdout.txt",
+      "stderr": "existing-target.stderr.txt"
+    },
+    {
+      "name": "concurrent-lock",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "snapshot",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/repo",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/source"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 5,
+      "expected_exit_code": 5,
+      "stdout": "concurrent-lock.stdout.txt",
+      "stderr": "concurrent-lock.stderr.txt"
+    },
+    {
+      "name": "released-lock",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "list",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/repo"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "released-lock.stdout.txt",
+      "stderr": "released-lock.stderr.txt"
+    },
+    {
+      "name": "source-link",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "snapshot",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/repo",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/source"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "stdout": "source-link.stdout.txt",
+      "stderr": "source-link.stderr.txt"
+    },
+    {
+      "name": "nested-source",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "snapshot",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/repo",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "stdout": "nested-source.stdout.txt",
+      "stderr": "nested-source.stderr.txt"
+    },
+    {
+      "name": "before-crash",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "list",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/repo"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "before-crash.stdout.txt",
+      "stderr": "before-crash.stderr.txt"
+    },
+    {
+      "name": "crash-tree-published",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "snapshot",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/repo",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/source"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 86,
+      "expected_exit_code": 86,
+      "stdout": "crash-tree-published.stdout.txt",
+      "stderr": "crash-tree-published.stderr.txt"
+    },
+    {
+      "name": "after-crash",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "list",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/repo"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "after-crash.stdout.txt",
+      "stderr": "after-crash.stderr.txt"
+    },
+    {
+      "name": "post-crash-verify",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "verify",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/repo",
+        "--all"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "post-crash-verify.stdout.txt",
+      "stderr": "post-crash-verify.stderr.txt"
+    },
+    {
+      "name": "post-crash-restore",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "restore",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/repo",
+        "6d72ef533b80d063879366707aca8824f6495156ec5c6d2df01f7dc666cfaf64",
+        "--into",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/restored-after-crash"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "post-crash-restore.stdout.txt",
+      "stderr": "post-crash-restore.stderr.txt"
+    },
+    {
+      "name": "corrupt-verify",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "verify",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/repo",
+        "6d72ef533b80d063879366707aca8824f6495156ec5c6d2df01f7dc666cfaf64"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "stdout": "corrupt-verify.stdout.txt",
+      "stderr": "corrupt-verify.stderr.txt"
+    },
+    {
+      "name": "corrupt-restore",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "restore",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/repo",
+        "6d72ef533b80d063879366707aca8824f6495156ec5c6d2df01f7dc666cfaf64",
+        "--into",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/must-not-exist"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "stdout": "corrupt-restore.stdout.txt",
+      "stderr": "corrupt-restore.stderr.txt"
+    },
+    {
+      "name": "oracle-fastcdc-0-buffer-1",
+      "argv": [
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy/boundary_vault/_bin/bv-chunker",
+        "--emit",
+        "boundaries",
+        "--mode",
+        "fastcdc",
+        "--min",
+        "64",
+        "--avg",
+        "256",
+        "--max",
+        "1024",
+        "--normalization",
+        "0",
+        "--read-buffer",
+        "1"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "oracle-fastcdc-0-buffer-1.stdout.txt",
+      "stderr": "oracle-fastcdc-0-buffer-1.stderr.txt"
+    },
+    {
+      "name": "oracle-fastcdc-0-buffer-4093",
+      "argv": [
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy/boundary_vault/_bin/bv-chunker",
+        "--emit",
+        "boundaries",
+        "--mode",
+        "fastcdc",
+        "--min",
+        "64",
+        "--avg",
+        "256",
+        "--max",
+        "1024",
+        "--normalization",
+        "0",
+        "--read-buffer",
+        "4093"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "oracle-fastcdc-0-buffer-4093.stdout.txt",
+      "stderr": "oracle-fastcdc-0-buffer-4093.stderr.txt"
+    },
+    {
+      "name": "oracle-fastcdc-1-buffer-1",
+      "argv": [
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy/boundary_vault/_bin/bv-chunker",
+        "--emit",
+        "boundaries",
+        "--mode",
+        "fastcdc",
+        "--min",
+        "64",
+        "--avg",
+        "256",
+        "--max",
+        "1024",
+        "--normalization",
+        "1",
+        "--read-buffer",
+        "1"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "oracle-fastcdc-1-buffer-1.stdout.txt",
+      "stderr": "oracle-fastcdc-1-buffer-1.stderr.txt"
+    },
+    {
+      "name": "oracle-fastcdc-1-buffer-4093",
+      "argv": [
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy/boundary_vault/_bin/bv-chunker",
+        "--emit",
+        "boundaries",
+        "--mode",
+        "fastcdc",
+        "--min",
+        "64",
+        "--avg",
+        "256",
+        "--max",
+        "1024",
+        "--normalization",
+        "1",
+        "--read-buffer",
+        "4093"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "oracle-fastcdc-1-buffer-4093.stdout.txt",
+      "stderr": "oracle-fastcdc-1-buffer-4093.stderr.txt"
+    },
+    {
+      "name": "oracle-fastcdc-3-buffer-1",
+      "argv": [
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy/boundary_vault/_bin/bv-chunker",
+        "--emit",
+        "boundaries",
+        "--mode",
+        "fastcdc",
+        "--min",
+        "64",
+        "--avg",
+        "256",
+        "--max",
+        "1024",
+        "--normalization",
+        "3",
+        "--read-buffer",
+        "1"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "oracle-fastcdc-3-buffer-1.stdout.txt",
+      "stderr": "oracle-fastcdc-3-buffer-1.stderr.txt"
+    },
+    {
+      "name": "oracle-fastcdc-3-buffer-4093",
+      "argv": [
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy/boundary_vault/_bin/bv-chunker",
+        "--emit",
+        "boundaries",
+        "--mode",
+        "fastcdc",
+        "--min",
+        "64",
+        "--avg",
+        "256",
+        "--max",
+        "1024",
+        "--normalization",
+        "3",
+        "--read-buffer",
+        "4093"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "oracle-fastcdc-3-buffer-4093.stdout.txt",
+      "stderr": "oracle-fastcdc-3-buffer-4093.stderr.txt"
+    },
+    {
+      "name": "oracle-gear-3-buffer-1",
+      "argv": [
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy/boundary_vault/_bin/bv-chunker",
+        "--emit",
+        "boundaries",
+        "--mode",
+        "gear",
+        "--min",
+        "64",
+        "--avg",
+        "256",
+        "--max",
+        "1024",
+        "--normalization",
+        "3",
+        "--read-buffer",
+        "1"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "oracle-gear-3-buffer-1.stdout.txt",
+      "stderr": "oracle-gear-3-buffer-1.stderr.txt"
+    },
+    {
+      "name": "oracle-gear-3-buffer-4093",
+      "argv": [
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy/boundary_vault/_bin/bv-chunker",
+        "--emit",
+        "boundaries",
+        "--mode",
+        "gear",
+        "--min",
+        "64",
+        "--avg",
+        "256",
+        "--max",
+        "1024",
+        "--normalization",
+        "3",
+        "--read-buffer",
+        "4093"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "oracle-gear-3-buffer-4093.stdout.txt",
+      "stderr": "oracle-gear-3-buffer-4093.stderr.txt"
+    },
+    {
+      "name": "oracle-fixed-2-buffer-1",
+      "argv": [
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy/boundary_vault/_bin/bv-chunker",
+        "--emit",
+        "boundaries",
+        "--mode",
+        "fixed",
+        "--min",
+        "64",
+        "--avg",
+        "256",
+        "--max",
+        "1024",
+        "--normalization",
+        "2",
+        "--read-buffer",
+        "1"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "oracle-fixed-2-buffer-1.stdout.txt",
+      "stderr": "oracle-fixed-2-buffer-1.stderr.txt"
+    },
+    {
+      "name": "oracle-fixed-2-buffer-4093",
+      "argv": [
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy/boundary_vault/_bin/bv-chunker",
+        "--emit",
+        "boundaries",
+        "--mode",
+        "fixed",
+        "--min",
+        "64",
+        "--avg",
+        "256",
+        "--max",
+        "1024",
+        "--normalization",
+        "2",
+        "--read-buffer",
+        "4093"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "oracle-fixed-2-buffer-4093.stdout.txt",
+      "stderr": "oracle-fixed-2-buffer-4093.stderr.txt"
+    },
+    {
+      "name": "offline-install",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "pip",
+        "install",
+        "--no-build-isolation",
+        "--no-deps",
+        "--no-compile",
+        "--target",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/installed",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "offline-install.stdout.txt",
+      "stderr": "offline-install.stderr.txt"
+    },
+    {
+      "name": "installed-help",
+      "argv": [
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/installed/bin/boundary-vault",
+        "--help"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "installed-help.stdout.txt",
+      "stderr": "installed-help.stderr.txt"
+    },
+    {
+      "name": "installed-init",
+      "argv": [
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/installed/bin/boundary-vault",
+        "init",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/installed-repo"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "installed-init.stdout.txt",
+      "stderr": "installed-init.stderr.txt"
+    },
+    {
+      "name": "installed-snapshot",
+      "argv": [
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/installed/bin/boundary-vault",
+        "snapshot",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/installed-repo",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/source"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "installed-snapshot.stdout.txt",
+      "stderr": "installed-snapshot.stderr.txt"
+    },
+    {
+      "name": "installed-verify",
+      "argv": [
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/installed/bin/boundary-vault",
+        "verify",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/installed-repo",
+        "--all"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "installed-verify.stdout.txt",
+      "stderr": "installed-verify.stderr.txt"
+    },
+    {
+      "name": "installed-restore",
+      "argv": [
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/installed/bin/boundary-vault",
+        "restore",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/installed-repo",
+        "latest",
+        "--into",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow/installed-restore"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/workflow",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "installed-restore.stdout.txt",
+      "stderr": "installed-restore.stderr.txt"
+    },
+    {
+      "name": "existing-tests",
+      "argv": [
+        "make",
+        "-C",
+        "docs/reviews/systems-v1-evidence/frozen-copy",
+        "test"
+      ],
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "exit_code": 0,
+      "output": "docs/reviews/systems-v1-evidence/unit-tests.log",
+      "outcome": "18 tests passed"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "init",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/path-length-probe/repo"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "stdout": "{\n  \"chunker\": {\n    \"avg\": 8192,\n    \"max\": 65536,\n    \"min\": 2048,\n    \"mode\": \"fastcdc\",\n    \"normalization\": 2,\n    \"profile\": \"bv-fastcdc-1\"\n  },\n  \"encrypted\": false,\n  \"format\": 1,\n  \"message\": \"Local unencrypted snapshot repository initialized.\",\n  \"repository\": \"/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/path-length-probe/repo\"\n}\n",
+      "stderr": "",
+      "name": "path-probe-init"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "verify",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/path-length-probe/repo",
+        "7b3ac7b989a8d7c84208beeaea38872fbd829d2be567016cf3cad39b6d5b1bf0"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 0,
+      "stdout": "{\n  \"checked_files\": 1,\n  \"checked_reference_bytes\": 0,\n  \"issues\": [],\n  \"ok\": true,\n  \"snapshots\": 1,\n  \"unique_chunks\": 0,\n  \"verified_files\": 1\n}\n",
+      "stderr": "",
+      "name": "path-probe-verify"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "boundary_vault",
+        "restore",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/path-length-probe/repo",
+        "7b3ac7b989a8d7c84208beeaea38872fbd829d2be567016cf3cad39b6d5b1bf0",
+        "--into",
+        "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/path-length-probe/target"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy",
+      "exit_code": 3,
+      "stdout": "",
+      "stderr": "{\"error\": \"integrity\", \"message\": \"snapshot path exceeds 4096 bytes\"}\n",
+      "name": "path-probe-restore"
+    }
+  ],
+  "findings": [
+    {
+      "id": "P11-SYS-001",
+      "severity": "Important",
+      "status": "open",
+      "owner": "/root/p11",
+      "title": "verify accepts a file path longer than the restorable format limit",
+      "location": "boundary_vault/snapshots.py:230-241 (verify.visit; full file path is unchecked)",
+      "evidence": [
+        "docs/reviews/systems-v1-evidence/path_length_probe.py",
+        "docs/reviews/systems-v1-evidence/path-length-probe.json"
+      ],
+      "input": "16 directory components of 255 UTF-8 bytes and leaf x, relative file path 4097 bytes; all metadata canonical with correct hashes and counts",
+      "actual": "verify exits 0 with ok:true, verified_files:1, issues:[]; restore exits 3 with snapshot path exceeds 4096 bytes",
+      "expected": "verify rejects a snapshot that violates the same path-length format constraint enforced by restore",
+      "impact": "Integrity verification falsely attests a snapshot that cannot be restored under the declared format; no out-of-target write occurred",
+      "recommendation": "Validate UTF-8 length for every full entry path in verify, including file leaves; share constraints with load_tree and test 4096/4097 byte paths, Unicode and directories",
+      "recheck_status": "pending owner correction and independent review against a new pinned version"
+    }
+  ],
+  "report": "docs/reviews/systems-v1.md",
+  "reproduction_paths": [
+    "docs/reviews/systems-v1-evidence/reproduce_review.py",
+    "docs/reviews/systems-v1-evidence/path_length_probe.py"
+  ],
+  "evidence_paths": [
+    "docs/reviews/systems-v1-evidence/source-binding.json",
+    "docs/reviews/systems-v1-evidence/commands.json",
+    "docs/reviews/systems-v1-evidence/path-length-probe.json",
+    "docs/reviews/systems-v1-evidence/independent-oracle.json",
+    "docs/reviews/systems-v1-evidence/unit-tests.log"
+  ],
+  "limitations": [
+    "Linux only; no physical power loss",
+    "Native two-size RSS observation does not bound all Python metadata",
+    "Original workload comparison one run per small condition; no external-tool throughput rerun"
+  ]
+}

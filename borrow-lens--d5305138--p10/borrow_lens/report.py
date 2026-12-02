@@ -30,7 +30,7 @@ def check(program, mode="nll", fixed_inputs=None, max_steps=10000, max_states=10
             diagnostic["classification"] = "observed_witness_not_saved"
         diagnostic["witness_status"] = ("saved" if key in witnesses else "observed_but_save_budget_exceeded"
                                          if key in observed else "not_observed_before_first_error")
-    if unmatched:
+    if unmatched or static["explanation_failures"]:
         status, exit_code = "internal_disagreement", 4
     elif concrete["error_inputs"]:
         status, exit_code = "witnessed_error", 1
@@ -54,7 +54,7 @@ LABELS = {"accepted": "ACCEPTED in the declared IR model",
           "static_may_only": "STATIC MAY ONLY: no concrete first-error witness found",
           "witnessed_error": "WITNESSED ERROR: concrete input reaches a violation",
           "inconclusive": "INCONCLUSIVE: execution budget exhausted",
-          "internal_disagreement": "INTERNAL DISAGREEMENT: concrete error missing from static may results"}
+          "internal_disagreement": "INTERNAL DISAGREEMENT: static, concrete or liveness explanation results differ"}
 
 
 def text_report(program, report, details=False):
@@ -83,6 +83,25 @@ def text_report(program, report, details=False):
             lines.append(f"  Loan L{loan.id} starts at line {loan.span.line}: {loan.text}")
         if d["facts"].get("possible_states"):
             lines.append("  Possible states: " + ", ".join(d["facts"]["possible_states"]))
+        explanation = d.get("why_live")
+        if explanation:
+            if explanation["kind"] == "syntactic_cfg_future_use":
+                path = " -> ".join(f"n{s['node']}(line {s['span']['line']})" for s in explanation["steps"])
+                target = explanation["target_use"]
+                lines.extend([
+                    f"  Why live [STATIC CFG; not an execution witness]: '{explanation['reference']}'",
+                    f"  Shortest use-before-rebind path ({explanation['edge_count']} edges): {path}",
+                    f"  Next use at line {target['span']['line']}: {target['instruction']}",
+                    "  Branch feasibility is not checked; this is not continuation after the error.",
+                ])
+                if details:
+                    for step in explanation["steps"]:
+                        lines.append(f"    syntax n{step['node']} | {step['block']} | {step['instruction']}")
+            elif explanation["kind"] == "lexical_binding":
+                lines.append(f"  Why live [lexical binding]: '{explanation['reference']}' remains bound until drop/rebind/return.")
+                lines.append("  This mode needs no future-use path; none is asserted.")
+            else:
+                lines.append("  WHY-LIVE INTERNAL MISMATCH: no syntactic future-use path was found.")
         if d["witness_ids"]:
             lines.append("  Replayable witness: " + ", ".join(d["witness_ids"]))
         else:
@@ -116,21 +135,49 @@ def json_text(value):
     return json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
 
 
-def dot_report(program, report):
+def dot_report(program, report, focus_diagnostic=None):
     confirmed = {d["node"] for d in report["static"]["diagnostics"] if d["witness_ids"]}
     maybe = {d["node"] for d in report["static"]["diagnostics"]} - confirmed
+    diagnostics = report["static"]["diagnostics"]
+    if focus_diagnostic is not None:
+        diagnostics = [d for d in diagnostics if d["id"] == focus_diagnostic]
+        if not diagnostics:
+            raise ValueError(f"unknown DOT focus '{focus_diagnostic}'; use a diagnostic ID from the report")
+        if "why_live" not in diagnostics[0]:
+            raise ValueError(f"DOT focus '{focus_diagnostic}' has no BL004 borrow-conflict explanation")
+    highlighted, target_uses = {}, {}
+    for diagnostic in diagnostics:
+        explanation = diagnostic.get("why_live", {})
+        if explanation.get("kind") != "syntactic_cfg_future_use":
+            continue
+        target_uses.setdefault(explanation["target_use"]["node"], []).append(diagnostic["id"])
+        for edge in explanation["edges"]:
+            highlighted.setdefault((edge["from"], edge["to"], edge["successor_index"]), []).append(diagnostic["id"])
     quote = lambda value: json.dumps(value, ensure_ascii=False)
+    legend = (f"Borrow Lens {report['version']}\nred nodes: witnessed error | amber: static may\n"
+              "teal dashes: why-live syntax, NOT execution")
+    if focus_diagnostic:
+        legend += f"\nwhy-live focus: {focus_diagnostic}"
     lines = ["digraph BorrowLens {", '  rankdir=TB;',
-             '  graph [label="Borrow Lens | red: witnessed; amber: static may", labelloc=t, bgcolor="white"];',
+             f'  graph [label={quote(legend)}, labelloc=t, bgcolor="white", fontname="sans-serif", fontsize=12];',
              '  node [shape=box, fontname="monospace", fontsize=11, style="rounded,filled", fillcolor="#f5f5f2"];']
     for node in report["static"]["nodes"]:
         n = node["id"]
         label = f"n{n} | line {node['span']['line']} | {node['block']}\n{node['text']}\nlive: {', '.join(node['live_in']) or '-'}"
         color = "#ffd4cb" if n in confirmed else "#fff0bd" if n in maybe else "#f5f5f2"
         style = "dashed,filled" if not node["reachable_in_syntactic_cfg"] else "rounded,filled"
-        lines.append(f"  n{n} [label={quote(label)}, fillcolor={quote(color)}, style={quote(style)}];")
+        extra = ""
+        if n in target_uses:
+            label += "\nnext use for " + ", ".join(target_uses[n]) + " (syntax)"
+            extra = ', color="#167c80", penwidth=2, peripheries=2'
+        lines.append(f"  n{n} [label={quote(label)}, fillcolor={quote(color)}, style={quote(style)}{extra}];")
         for index, successor in enumerate(node["successors"]):
             edge_label = ("true" if index == 0 else "false") if program.instructions[n].op == "branch" else ""
-            lines.append(f"  n{n} -> n{successor} [label={quote(edge_label)}];")
+            ids = highlighted.get((n, successor, index))
+            attributes = ""
+            if ids:
+                edge_label += ("\n" if edge_label else "") + "why-live " + ", ".join(ids)
+                attributes = ', color="#167c80", fontcolor="#167c80", style=dashed, penwidth=2'
+            lines.append(f"  n{n} -> n{successor} [label={quote(edge_label)}{attributes}];")
     lines.append("}")
     return "\n".join(lines) + "\n"

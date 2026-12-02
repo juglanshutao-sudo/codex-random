@@ -74,6 +74,7 @@ def parser():
     analyze.add_argument("--max-witnesses", type=positive, default=32)
     analyze.add_argument("--details", action="store_true", help="show CFG and loan regions in the text report")
     analyze.add_argument("--dot", metavar="FILE", help="export exact CFG as Graphviz DOT")
+    analyze.add_argument("--dot-focus", metavar="D001", help="highlight one static why-live path in --dot; analysis results stay complete")
     analyze.add_argument("--witness-dir", metavar="DIR", help="save separately replayable witness JSON files")
     rerun = commands.add_parser("replay", help="verify a saved witness by independent re-execution")
     rerun.add_argument("source")
@@ -101,8 +102,10 @@ def main(argv=None):
             result = check(program, options.lifetime, fixed_inputs, options.max_steps,
                            options.max_states, options.max_witnesses)
             exports = []
+            if options.dot_focus and not options.dot:
+                raise InputError("--dot-focus requires --dot FILE", program.filename)
             if options.dot:
-                exports.append((options.dot, dot_report(program, result)))
+                exports.append((options.dot, dot_report(program, result, options.dot_focus)))
             if options.witness_dir:
                 directory = Path(options.witness_dir)
                 directory.mkdir(parents=True, exist_ok=True)

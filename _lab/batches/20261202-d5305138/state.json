@@ -79,7 +79,7 @@
       "slot": "P07",
       "path": "plate-layout--d5305138--p07",
       "owner": "/root/p07",
-      "stage": "V1-reconstruction-active",
+      "stage": "V1-restored-ready",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -87,7 +87,7 @@
       "slot": "P08",
       "path": "wrench-fixture--d5305138--p08",
       "owner": "/root/p08",
-      "stage": "unpublished-V1-reconstruction-pending",
+      "stage": "V1-reconstruction-active",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -118,7 +118,7 @@
       "slot": "P11",
       "path": "boundary-vault--d5305138--p11",
       "owner": "/root/p11",
-      "stage": "V1-independent-review-changes-required",
+      "stage": "V2-V3-active",
       "review_assignments": [
         {
           "reviewer": "/root/review_systems",
@@ -133,11 +133,13 @@
       "slot": "P12",
       "path": "history-witness--d5305138--p12",
       "owner": "/root/p12",
-      "stage": "V1-independent-review-active",
+      "stage": "V1-reviewed-changes-required",
       "review_assignments": [
         {
           "reviewer": "/root/review_systems",
-          "role": "ordinary"
+          "role": "ordinary",
+          "finding": "P12-SYS-001",
+          "status": "open"
         }
       ],
       "remote_delivery": null

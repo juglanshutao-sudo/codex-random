@@ -1,0 +1,13 @@
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m plate_layout plan examples/screen-384.json --seed 384 --candidates 6 --iterations 30000 --out examples/output-384 --force
+
+STDOUT
+FROZEN 34a348e60be7a60026a372111255e961fb1dce32d3658f5dfbc8a521326f366f
+28 files written to examples/output-384
+288 sample units; objective 0.177460; hard constraints satisfied.
+Method: annealed_swaps; optimality: best_feasible_found_not_proven.
+Independent verifier: passed; reopen with validate.
+
+STDERR
+
+EXIT: 0
+ELAPSED_SECONDS: 5.066312

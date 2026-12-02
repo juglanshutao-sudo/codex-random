@@ -1,0 +1,9 @@
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m plate_layout compare examples/output-96/plan.json examples/output-custom/plan.json --out evidence/candidate-comparison.csv --force
+
+STDOUT
+Compared 2 plans in evidence/candidate-comparison.csv. Specifications differ: objective/weights/capacity may not be comparable; inspect spec_sha256.
+
+STDERR
+
+EXIT: 0
+ELAPSED_SECONDS: 0.058898

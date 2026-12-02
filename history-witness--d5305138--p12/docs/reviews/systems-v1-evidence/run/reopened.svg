@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="872" viewBox="0 0 1240 872" role="img" aria-labelledby="title description">
+<title id="title">History Witness — invocation intervals</title>
+<desc id="description">Calls and actual responses in recorded event order. Dashed open intervals are pending or uncertain; numbered circles show a valid witness order, not measured linearization timestamps. Summarized operation details follow; complete data remains in the JSON history.</desc>
+<rect width="1240" height="872" fill="#f5f3ec"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="32.00" y="42.00" font-size="13" fill="#59645d" font-weight="700" text-anchor="start">HISTORY WITNESS</text>
+<text x="32.00" y="84.00" font-size="29" fill="#182a24" font-weight="700" text-anchor="start">Concurrent operations, one exact question</text>
+<text x="32.00" y="118.00" font-size="15" fill="#26332f" font-weight="400" text-anchor="start">cas-register  /  4 operations  /  logical</text>
+<text x="1208.00" y="42.00" font-size="16" fill="#15746a" font-weight="700" text-anchor="end">LINEARIZABLE</text>
+<text x="1208.00" y="118.00" font-size="13" fill="#15746a" font-weight="400" text-anchor="end">witness_found</text>
+<line x1="32" x2="1208" y1="142" y2="142" stroke="#c9cfc2"/>
+<text x="32.00" y="168.00" font-size="11" fill="#59645d" font-weight="700" text-anchor="start">OPERATION / CLIENT</text>
+<text x="272.00" y="168.00" font-size="11" fill="#59645d" font-weight="700" text-anchor="start">RECORDED EVENT ORDER   →</text>
+<line x1="272.00" x2="272.00" y1="180" y2="450" stroke="#dbe0d5"/>
+<text x="272.00" y="474.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">0</text>
+<line x1="386.50" x2="386.50" y1="180" y2="450" stroke="#dbe0d5"/>
+<text x="386.50" y="474.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">1</text>
+<line x1="501.00" x2="501.00" y1="180" y2="450" stroke="#dbe0d5"/>
+<text x="501.00" y="474.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">2</text>
+<line x1="615.50" x2="615.50" y1="180" y2="450" stroke="#dbe0d5"/>
+<text x="615.50" y="474.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">3</text>
+<line x1="730.00" x2="730.00" y1="180" y2="450" stroke="#dbe0d5"/>
+<text x="730.00" y="474.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">4</text>
+<line x1="844.50" x2="844.50" y1="180" y2="450" stroke="#dbe0d5"/>
+<text x="844.50" y="474.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">5</text>
+<line x1="959.00" x2="959.00" y1="180" y2="450" stroke="#dbe0d5"/>
+<text x="959.00" y="474.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">6</text>
+<line x1="1073.50" x2="1073.50" y1="180" y2="450" stroke="#dbe0d5"/>
+<text x="1073.50" y="474.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">7</text>
+<line x1="1188.00" x2="1188.00" y1="180" y2="450" stroke="#dbe0d5"/>
+<text x="1188.00" y="474.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">8</text>
+<text x="32.00" y="210.00" font-size="13" fill="#26332f" font-weight="700" text-anchor="start">uncertain</text>
+<text x="32.00" y="230.00" font-size="12" fill="#59645d" font-weight="400" text-anchor="start">write / info</text>
+<g><title>uncertain write {&quot;value&quot;:1} — info null</title>
+<line x1="386.50" x2="1188.00" y1="212" y2="212" stroke="#98711d" stroke-width="6" stroke-linecap="butt" stroke-dasharray="10 8"/>
+<line x1="386.50" x2="386.50" y1="200" y2="224" stroke="#98711d" stroke-width="2"/>
+<path d="M 501.00 203 L 509.00 212 L 501.00 221 L 493.00 212 Z" fill="#f5f3ec" stroke="#98711d" stroke-width="2"/>
+<path d="M 1180.00 203 L 1188.00 212 L 1180.00 221" fill="none" stroke="#98711d" stroke-width="2"/>
+<circle cx="787.25" cy="212" r="15" fill="#f5f3ec" stroke="#98711d" stroke-width="2"/>
+<text x="787.25" y="217.00" font-size="12" fill="#98711d" font-weight="700" text-anchor="middle">2</text>
+</g>
+<text x="32.00" y="274.00" font-size="13" fill="#26332f" font-weight="700" text-anchor="start">completed</text>
+<text x="32.00" y="294.00" font-size="12" fill="#59645d" font-weight="400" text-anchor="start">write / ok</text>
+<g><title>completed write {&quot;value&quot;:2} — ok null</title>
+<line x1="615.50" x2="730.00" y1="276" y2="276" stroke="#15746a" stroke-width="10" stroke-linecap="round"/>
+<line x1="615.50" x2="615.50" y1="264" y2="288" stroke="#15746a" stroke-width="2"/>
+<line x1="730.00" x2="730.00" y1="264" y2="288" stroke="#15746a" stroke-width="2"/>
+<circle cx="672.75" cy="276" r="15" fill="#f5f3ec" stroke="#15746a" stroke-width="2"/>
+<text x="672.75" y="281.00" font-size="12" fill="#15746a" font-weight="700" text-anchor="middle">1</text>
+</g>
+<text x="32.00" y="338.00" font-size="13" fill="#26332f" font-weight="700" text-anchor="start">observed</text>
+<text x="32.00" y="358.00" font-size="12" fill="#59645d" font-weight="400" text-anchor="start">read / ok</text>
+<g><title>observed read {} — ok 1</title>
+<line x1="844.50" x2="959.00" y1="340" y2="340" stroke="#15746a" stroke-width="10" stroke-linecap="round"/>
+<line x1="844.50" x2="844.50" y1="328" y2="352" stroke="#15746a" stroke-width="2"/>
+<line x1="959.00" x2="959.00" y1="328" y2="352" stroke="#15746a" stroke-width="2"/>
+<circle cx="901.75" cy="340" r="15" fill="#f5f3ec" stroke="#15746a" stroke-width="2"/>
+<text x="901.75" y="345.00" font-size="12" fill="#15746a" font-weight="700" text-anchor="middle">3</text>
+</g>
+<text x="32.00" y="402.00" font-size="13" fill="#26332f" font-weight="700" text-anchor="start">irrelevant</text>
+<text x="32.00" y="422.00" font-size="12" fill="#59645d" font-weight="400" text-anchor="start">write / pending</text>
+<g><title>irrelevant write {&quot;value&quot;:9} — pending null</title>
+<line x1="1073.50" x2="1188.00" y1="404" y2="404" stroke="#98711d" stroke-width="6" stroke-linecap="butt" stroke-dasharray="10 8"/>
+<line x1="1073.50" x2="1073.50" y1="392" y2="416" stroke="#98711d" stroke-width="2"/>
+<path d="M 1180.00 395 L 1188.00 404 L 1180.00 413" fill="none" stroke="#98711d" stroke-width="2"/>
+</g>
+<text x="32.00" y="494.00" font-size="11" fill="#59645d" font-weight="700" text-anchor="start">READING THIS EVIDENCE</text>
+<text x="272.00" y="494.00" font-size="12" fill="#26332f" font-weight="400" text-anchor="start">Caps = call / response. Dashed = unresolved; diamond = info event. Circles = witness order, not time.</text>
+<line x1="32" x2="1208" y1="514" y2="514" stroke="#c9cfc2"/>
+<text x="32.00" y="542.00" font-size="13" fill="#15746a" font-weight="700" text-anchor="start">2  uncertain</text>
+<text x="272.00" y="542.00" font-size="13" fill="#26332f" font-weight="400" text-anchor="start">write({&quot;value&quot;:1})</text>
+<text x="272.00" y="563.00" font-size="13" fill="#59645d" font-weight="400" text-anchor="start">→ inferred completion → null</text>
+<text x="32.00" y="604.00" font-size="13" fill="#15746a" font-weight="700" text-anchor="start">1  completed</text>
+<text x="272.00" y="604.00" font-size="13" fill="#26332f" font-weight="400" text-anchor="start">write({&quot;value&quot;:2})</text>
+<text x="272.00" y="625.00" font-size="13" fill="#59645d" font-weight="400" text-anchor="start">→ null</text>
+<text x="32.00" y="666.00" font-size="13" fill="#15746a" font-weight="700" text-anchor="start">3  observed</text>
+<text x="272.00" y="666.00" font-size="13" fill="#26332f" font-weight="400" text-anchor="start">read({})</text>
+<text x="272.00" y="687.00" font-size="13" fill="#59645d" font-weight="400" text-anchor="start">→ 1</text>
+<text x="32.00" y="728.00" font-size="13" fill="#15746a" font-weight="700" text-anchor="start">—  irrelevant</text>
+<text x="272.00" y="728.00" font-size="13" fill="#26332f" font-weight="400" text-anchor="start">write({&quot;value&quot;:9})</text>
+<text x="272.00" y="749.00" font-size="13" fill="#59645d" font-weight="400" text-anchor="start">→ deleted unresolved invocation</text>
+<text x="32.00" y="846.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="start">SHA-256 7617ea5e69ed6af93f8fb7573c9e0c8fce886eafa3072714af45231d9d720418  ·  Rendered SVG, no browser capture</text>
+</g></svg>

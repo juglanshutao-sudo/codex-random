@@ -1,0 +1,15 @@
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m plate_layout plan examples/infeasible-adjacency.json --out tmp/should-not-exist --failure-report evidence/infeasible-adjacency.json --force
+
+STDOUT
+
+STDERR
+{
+  "status": "proven_infeasible",
+  "message": "Design is provably infeasible. Adjacency proof: treatment group 1 has 4 units; maximum independent set has 3 wells.",
+  "details": [
+    "Adjacency proof: treatment group 1 has 4 units; maximum independent set has 3 wells."
+  ]
+}
+
+EXIT: 2
+ELAPSED_SECONDS: 0.052258

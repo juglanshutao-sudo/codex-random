@@ -1,0 +1,324 @@
+{
+  "commit": "1477b35cd0c3319b8ad5aa85ffd20f9439a65a70",
+  "project": "boundary-vault--d5305138--p11",
+  "project_tree": "f94c0854f060c6ccb32aaba664030cc62a6c011d",
+  "source_sha256": "ea9ef2b7065c3b70c2c6ab4d3283812baddda38dcbcc052d6f9426019c4c32ab",
+  "files": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "sha256": "5983e9d37b344238482393c639d7020e32a0d8e7f228b65e56434da4bfa17e73",
+      "bytes": 98
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "sha256": "3b857fd8ea46d789c3da78db98aaa7e16c7491863175b6e845b686d872ee14ef",
+      "bytes": 1084
+    },
+    {
+      "path": "MANIFEST.in",
+      "mode": "100644",
+      "sha256": "4fb57ede290a9d5593bd97df955e40c5396a07bb680070dcb5850014be7f16c7",
+      "bytes": 272
+    },
+    {
+      "path": "Makefile",
+      "mode": "100644",
+      "sha256": "42aeb8a7047012941cb2d26c11161edcaa7bca0377cd019c7311a9191ac8f50d",
+      "bytes": 315
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "sha256": "5ec5bfd9b2c16f732b2b3d1562e0ef1b2fd1dbbf2cf715768e56040aaef2f11d",
+      "bytes": 8371
+    },
+    {
+      "path": "boundary_vault/__init__.py",
+      "mode": "100644",
+      "sha256": "e9fb85a6cc33666abefdc114e6cce79accedba46e08f7bac9e7bfe1fad446ac8",
+      "bytes": 85
+    },
+    {
+      "path": "boundary_vault/__main__.py",
+      "mode": "100644",
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "bytes": 48
+    },
+    {
+      "path": "boundary_vault/chunker.py",
+      "mode": "100644",
+      "sha256": "4f5a59fb2f236bffc891124caae1d4523493fb9fcc60305ffe22936f91868e35",
+      "bytes": 3828
+    },
+    {
+      "path": "boundary_vault/cli.py",
+      "mode": "100644",
+      "sha256": "a601998a9c70b99690cd1e72cc0c630630c6220960c6ea39dec5da057c98e530",
+      "bytes": 4351
+    },
+    {
+      "path": "boundary_vault/errors.py",
+      "mode": "100644",
+      "sha256": "1eb7d7829f421eb64403cc95ec57ad7942372b7fa1eaf644354c6eac90a0984c",
+      "bytes": 292
+    },
+    {
+      "path": "boundary_vault/format.py",
+      "mode": "100644",
+      "sha256": "74f8a37284e007e4f4809b9e56ee2bdd6fc9fe37eb518e333fc704abb9ac2d6e",
+      "bytes": 5239
+    },
+    {
+      "path": "boundary_vault/fs.py",
+      "mode": "100644",
+      "sha256": "029f4c882e3ff27cf3933b53abb7c0b38b66417ad691b011e2475aa3bdd58ea7",
+      "bytes": 5328
+    },
+    {
+      "path": "boundary_vault/native/fastcdc.cpp",
+      "mode": "100644",
+      "sha256": "a0a3169c7e757c57eb7790e5c144c4d6acfebc5dc4286be402fb9ab9fb5d903c",
+      "bytes": 6652
+    },
+    {
+      "path": "boundary_vault/repository.py",
+      "mode": "100644",
+      "sha256": "a34d0cd441747e593eef6198fcefe291401b98686de5f4113278f25efec78c0b",
+      "bytes": 9988
+    },
+    {
+      "path": "boundary_vault/restore.py",
+      "mode": "100644",
+      "sha256": "5c773f0e1555414124b93cf07c8abda143c80bc4e742b909e86efba112a25010",
+      "bytes": 3080
+    },
+    {
+      "path": "boundary_vault/snapshots.py",
+      "mode": "100644",
+      "sha256": "d67f5119557f415d4462f079e1df36c6620e94d10789f0d172722464da2ab537",
+      "bytes": 13424
+    },
+    {
+      "path": "docs/design.md",
+      "mode": "100644",
+      "sha256": "119b2ecf77165d2ac13ffcbad81d33c48097d5e4124f27a15697ba7c5aa79d56",
+      "bytes": 8271
+    },
+    {
+      "path": "docs/format.md",
+      "mode": "100644",
+      "sha256": "b5040a3ced2914e1a9716103fbb6de1d2f2f02be43450181f9d800de9e2062fb",
+      "bytes": 5615
+    },
+    {
+      "path": "docs/plan.md",
+      "mode": "100644",
+      "sha256": "59cbcd006902b19547343d380bc6014a0ff8129b115bc153fb440d6b6095db98",
+      "bytes": 1589
+    },
+    {
+      "path": "docs/references.md",
+      "mode": "100644",
+      "sha256": "33388518e299c7794c8fdeab095bc6ca2f0f86ee0b23a71548b64e2b266f2039",
+      "bytes": 3174
+    },
+    {
+      "path": "docs/visual-decisions.md",
+      "mode": "100644",
+      "sha256": "81e328deee44a2473beda11db1384718bef689231cd56dbd1568c13008a88e6d",
+      "bytes": 1166
+    },
+    {
+      "path": "evidence/demo/boundaries.json",
+      "mode": "100644",
+      "sha256": "2c0e9816653a9a02d758913d3bea01f83b291c8a0501f5ad262b72c7cecf85c7",
+      "bytes": 84100
+    },
+    {
+      "path": "evidence/demo/boundaries.png",
+      "mode": "100644",
+      "sha256": "ca884d0b22dfcbea197d90add6389a8e473e451472dd9e17f8dba3b9891cc7c9",
+      "bytes": 122855
+    },
+    {
+      "path": "evidence/demo/boundaries.svg",
+      "mode": "100644",
+      "sha256": "888a03f6e469b69343f062f0f687bbf666c76fb17661c46a630f2362f1af5d84",
+      "bytes": 96428
+    },
+    {
+      "path": "evidence/demo/comparison.png",
+      "mode": "100644",
+      "sha256": "fca1b815ffcbe97592ff308c9df295a90c5f64f868915e37172480e8f3b11a20",
+      "bytes": 143034
+    },
+    {
+      "path": "evidence/demo/comparison.svg",
+      "mode": "100644",
+      "sha256": "3a39f25e245c46ee43f1e54a2bcb5a43619e84ab4dc272a2870b5c2da64011e4",
+      "bytes": 93298
+    },
+    {
+      "path": "evidence/demo/results.json",
+      "mode": "100644",
+      "sha256": "9d524e44db98687c4da6c63950bc8cca505104f7132416199edb8c3a73142b04",
+      "bytes": 53270
+    },
+    {
+      "path": "evidence/demo/summary.csv",
+      "mode": "100644",
+      "sha256": "d67301a29e1594bcad3b645d0c703226f6a2873069b1618dc55df8bdbd035a2b",
+      "bytes": 2027
+    },
+    {
+      "path": "evidence/failure-probes.json",
+      "mode": "100644",
+      "sha256": "3f9c4a4fd8efaad5de4304d8c37bbc021729af4dcf0947f6fb7caad08ccbdf48",
+      "bytes": 5168
+    },
+    {
+      "path": "evidence/package-check.json",
+      "mode": "100644",
+      "sha256": "c0c6988cc32a262a59ad0e30ec21e79f4adc31c469883143be4454b8ba88b584",
+      "bytes": 10409
+    },
+    {
+      "path": "evidence/source-manifest.json",
+      "mode": "100644",
+      "sha256": "805704045683088bbb40fa8fb3db4f926c750b11e3a7e27f3108410f48133f34",
+      "bytes": 2732
+    },
+    {
+      "path": "evidence/v0-green.txt",
+      "mode": "100644",
+      "sha256": "14e11eb1d1a139e4bf031e14f049dc0c999703026265dfc4a65fa5307b3fdeb1",
+      "bytes": 380
+    },
+    {
+      "path": "evidence/v0-red.txt",
+      "mode": "100644",
+      "sha256": "b37a57d8c7d01d761b8d8d1f49aa4b88ee4a9d8dd83d8d38a11f69e23cef31c9",
+      "bytes": 1713
+    },
+    {
+      "path": "evidence/v1-empty-input-red.txt",
+      "mode": "100644",
+      "sha256": "c3648e1b3a337625ca7d46c8c3f505c7e93759ddddff1bc7d36436e809657261",
+      "bytes": 1541
+    },
+    {
+      "path": "evidence/v1-tests.txt",
+      "mode": "100644",
+      "sha256": "af1e3c31b3e15efef4cdf656dc1b4b6e47421e3f88e1a2d2a1097b49eb307b33",
+      "bytes": 2437
+    },
+    {
+      "path": "examples/protocol.json",
+      "mode": "100644",
+      "sha256": "ee23cd0c69a46d432257cb72e0452ae6792844f828ef39061aef259843029bcd",
+      "bytes": 1408
+    },
+    {
+      "path": "pyproject.toml",
+      "mode": "100644",
+      "sha256": "a90634f292746b77b3b379923dfe7740ad1c6098d0a19576a32884d3c6c20a4b",
+      "bytes": 96
+    },
+    {
+      "path": "releases/boundary_vault-1.0.0-py3-none-linux_x86_64.whl",
+      "mode": "100644",
+      "sha256": "36635ed24e9214a1ced5a681ad7fcbad577751f4b6992f12a4723cc3b0bfd19b",
+      "bytes": 40400
+    },
+    {
+      "path": "releases/boundary_vault-1.0.0.tar.gz",
+      "mode": "100644",
+      "sha256": "0e06979b31a9b30959451829a25cbbfd5a4fcdac5556ddd24d8877afc9df5a47",
+      "bytes": 55009
+    },
+    {
+      "path": "scripts/clean_build.py",
+      "mode": "100644",
+      "sha256": "f4ea55d25325c1e1141680a582f7976815472f035272530f7e7965b5dbbcc5d7",
+      "bytes": 342
+    },
+    {
+      "path": "scripts/common.py",
+      "mode": "100644",
+      "sha256": "43031db6269b18ae10acfaa217b6525e1afa6ca6a74ce755b1aaf07dcbefdd28",
+      "bytes": 1159
+    },
+    {
+      "path": "scripts/demo.py",
+      "mode": "100644",
+      "sha256": "b5e97f398ca9dbbac414ae9536a40dd39ec55d8cd3b6a7959434eb5cf577909b",
+      "bytes": 8429
+    },
+    {
+      "path": "scripts/failure_probes.py",
+      "mode": "100644",
+      "sha256": "123c0fbc288cefd7d2555815e6ea4acd75df99041412895c55105b935f9993da",
+      "bytes": 4129
+    },
+    {
+      "path": "scripts/package_check.py",
+      "mode": "100644",
+      "sha256": "e86584ace90a096125016d8c8f40ee60666f1b145d2a29d4b6e9e4d84bcee678",
+      "bytes": 3933
+    },
+    {
+      "path": "scripts/plot_results.py",
+      "mode": "100644",
+      "sha256": "ecffd6c00bc947306bea8144613fac3df1afd0e907c132c97ebe286f50167f8c",
+      "bytes": 5765
+    },
+    {
+      "path": "setup.py",
+      "mode": "100644",
+      "sha256": "5dc9f55791c82483e3a96a1964297d3b03d32f8cafef79f68940f8b3c7282f8a",
+      "bytes": 1586
+    },
+    {
+      "path": "tests/fixtures/known-answer.json",
+      "mode": "100644",
+      "sha256": "ca86c3ef95f643afd38d317013d57bdecce3186e8d5538b7467cd537878a891b",
+      "bytes": 1000
+    },
+    {
+      "path": "tests/oracle.py",
+      "mode": "100644",
+      "sha256": "65212fe7b13ca5f57656c33fafe686052c81ca60576d1b6b7c80e01cb48e1155",
+      "bytes": 1722
+    },
+    {
+      "path": "tests/test_chunker.py",
+      "mode": "100644",
+      "sha256": "d416dd95ee40c69bba381c421ca12fc6c79e0bb9d1984102175116aa14b86b9f",
+      "bytes": 2938
+    },
+    {
+      "path": "tests/test_store.py",
+      "mode": "100644",
+      "sha256": "e7dd1d1d297accbb452b978ce98d83811dfa6a879d359a1cc867e35c9b128425",
+      "bytes": 9881
+    },
+    {
+      "path": "tests/test_v0.py",
+      "mode": "100644",
+      "sha256": "6bda2bad63ade1a98ac6d36c8e6019d18723a57229b898762637e8367ec50d2d",
+      "bytes": 2914
+    }
+  ],
+  "excluded_bookkeeping": [
+    "docs/iterations.md",
+    "docs/owner-report.md",
+    "project.json",
+    "docs/reviews/**"
+  ],
+  "workspace_mismatches": [],
+  "reviewer": "/root/review_systems",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+}

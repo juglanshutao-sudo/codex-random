@@ -1,0 +1,8495 @@
+{
+  "cases": [
+    {
+      "case": 0,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 0
+          },
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 2
+          },
+          "time": 4
+        },
+        {
+          "type": "info",
+          "id": "o0",
+          "client": "o0",
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": true,
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": true,
+          "time": 8
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 8
+        },
+        {
+          "type": "fail",
+          "id": "o4",
+          "client": "o4",
+          "time": 8
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 1,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 0
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 0
+          },
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "info",
+          "id": "o1",
+          "client": "o1",
+          "time": 4
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": 2,
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 5
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 2,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": 2,
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 1
+          },
+          "time": 5
+        },
+        {
+          "type": "info",
+          "id": "o2",
+          "client": "o2",
+          "time": 8
+        },
+        {
+          "type": "info",
+          "id": "o3",
+          "client": "o3",
+          "time": 9
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": false,
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 3,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 0
+          },
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 3
+        },
+        {
+          "type": "info",
+          "id": "o1",
+          "client": "o1",
+          "time": 4
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": false,
+          "time": 5
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 7
+        },
+        {
+          "type": "fail",
+          "id": "o4",
+          "client": "o4",
+          "time": 8
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 4,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 6
+        },
+        {
+          "type": "info",
+          "id": "o1",
+          "client": "o1",
+          "time": 7
+        },
+        {
+          "type": "info",
+          "id": "o2",
+          "client": "o2",
+          "time": 7
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 0
+          },
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": null,
+          "time": 8
+        },
+        {
+          "type": "fail",
+          "id": "o4",
+          "client": "o4",
+          "time": 9
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 5,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 3
+        },
+        {
+          "type": "info",
+          "id": "o2",
+          "client": "o2",
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": null,
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": 2,
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 6,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 2
+          },
+          "time": 2
+        },
+        {
+          "type": "info",
+          "id": "o0",
+          "client": "o0",
+          "time": 3
+        },
+        {
+          "type": "info",
+          "id": "o1",
+          "client": "o1",
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 0
+          },
+          "time": 3
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": false,
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "fail",
+          "id": "o4",
+          "client": "o4",
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 7,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 1
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": null,
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 2
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 0
+          },
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": true,
+          "time": 9
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 8,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 1
+          },
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 3
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": false,
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": 2,
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": null,
+          "time": 8
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 9,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 1
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 2
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": 2,
+          "time": 4
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 6
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 8
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": null,
+          "time": 9
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 10,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "info",
+          "id": "o3",
+          "client": "o3",
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 1
+          },
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 4
+        },
+        {
+          "type": "info",
+          "id": "o0",
+          "client": "o0",
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": null,
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 0
+          },
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": true,
+          "time": 8
+        },
+        {
+          "type": "info",
+          "id": "o1",
+          "client": "o1",
+          "time": 12
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 11,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 0
+          },
+          "time": 6
+        },
+        {
+          "type": "info",
+          "id": "o3",
+          "client": "o3",
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 7
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 1
+          },
+          "time": 7
+        },
+        {
+          "type": "info",
+          "id": "o2",
+          "client": "o2",
+          "time": 11
+        },
+        {
+          "type": "info",
+          "id": "o0",
+          "client": "o0",
+          "time": 12
+        },
+        {
+          "type": "fail",
+          "id": "o4",
+          "client": "o4",
+          "time": 12
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 12,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 2
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 1
+        },
+        {
+          "type": "info",
+          "id": "o0",
+          "client": "o0",
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 3
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": 0,
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": null,
+          "time": 7
+        },
+        {
+          "type": "info",
+          "id": "o4",
+          "client": "o4",
+          "time": 7
+        },
+        {
+          "type": "info",
+          "id": "o1",
+          "client": "o1",
+          "time": 9
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 13,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 0
+          },
+          "time": 1
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": true,
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 2
+          },
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 4
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": true,
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 5
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 7
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 7
+        },
+        {
+          "type": "info",
+          "id": "o3",
+          "client": "o3",
+          "time": 8
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 14,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 0
+          },
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 2
+          },
+          "time": 3
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": true,
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": false,
+          "time": 7
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 2
+          },
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": true,
+          "time": 9
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 15,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 0
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 0
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 0
+          },
+          "time": 1
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 2
+        },
+        {
+          "type": "info",
+          "id": "o3",
+          "client": "o3",
+          "time": 3
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": 0,
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 6
+        },
+        {
+          "type": "fail",
+          "id": "o0",
+          "client": "o0",
+          "time": 7
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 16,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 1
+          },
+          "time": 4
+        },
+        {
+          "type": "info",
+          "id": "o1",
+          "client": "o1",
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 2
+          },
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 7
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 1
+          },
+          "time": 7
+        },
+        {
+          "type": "info",
+          "id": "o3",
+          "client": "o3",
+          "time": 8
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": null,
+          "time": 9
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": null,
+          "time": 12
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 17,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 0
+          },
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 1
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 7
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 7
+        },
+        {
+          "type": "info",
+          "id": "o0",
+          "client": "o0",
+          "time": 8
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 9
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 9
+        },
+        {
+          "type": "info",
+          "id": "o4",
+          "client": "o4",
+          "time": 12
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 18,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 0
+          },
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 2
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": null,
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 2
+          },
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": true,
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": 1,
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": false,
+          "time": 8
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 19,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 1
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 1
+        },
+        {
+          "type": "info",
+          "id": "o1",
+          "client": "o1",
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 7
+        },
+        {
+          "type": "fail",
+          "id": "o4",
+          "client": "o4",
+          "time": 9
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": 1,
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 20,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 0
+          },
+          "time": 4
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": 1,
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": false,
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 1
+          },
+          "time": 7
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 1
+          },
+          "time": 7
+        },
+        {
+          "type": "fail",
+          "id": "o0",
+          "client": "o0",
+          "time": 8
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 21,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 1
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 2
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": 2,
+          "time": 4
+        },
+        {
+          "type": "info",
+          "id": "o2",
+          "client": "o2",
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 6
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": null,
+          "time": 8
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 22,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 2
+          },
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 2
+          },
+          "time": 6
+        },
+        {
+          "type": "info",
+          "id": "o0",
+          "client": "o0",
+          "time": 9
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": false,
+          "time": 11
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 23,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 1
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 3
+        },
+        {
+          "type": "info",
+          "id": "o1",
+          "client": "o1",
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 5
+        },
+        {
+          "type": "fail",
+          "id": "o0",
+          "client": "o0",
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": 0,
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 24,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 0
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 2
+          },
+          "time": 5
+        },
+        {
+          "type": "info",
+          "id": "o1",
+          "client": "o1",
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": null,
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 5
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": 1,
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": false,
+          "time": 8
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 25,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 0
+          },
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": 0,
+          "time": 6
+        },
+        {
+          "type": "info",
+          "id": "o1",
+          "client": "o1",
+          "time": 8
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 26,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 1
+        },
+        {
+          "type": "fail",
+          "id": "o0",
+          "client": "o0",
+          "time": 2
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": 0,
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 6
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 27,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 1
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 3
+        },
+        {
+          "type": "info",
+          "id": "o3",
+          "client": "o3",
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": true,
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 6
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 28,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 0
+          },
+          "time": 4
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": 2,
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 6
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": 2,
+          "time": 8
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": 0,
+          "time": 8
+        },
+        {
+          "type": "info",
+          "id": "o4",
+          "client": "o4",
+          "time": 8
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 29,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 1
+          },
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 2
+          },
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 4
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": true,
+          "time": 5
+        },
+        {
+          "type": "info",
+          "id": "o3",
+          "client": "o3",
+          "time": 5
+        },
+        {
+          "type": "fail",
+          "id": "o4",
+          "client": "o4",
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": 0,
+          "time": 8
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 30,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 2
+          },
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 4
+        },
+        {
+          "type": "info",
+          "id": "o4",
+          "client": "o4",
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": false,
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": 1,
+          "time": 8
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 8
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": 1,
+          "time": 12
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 31,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 1
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": null,
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 2
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 1
+          },
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 1
+          },
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": null,
+          "time": 6
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": false,
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 32,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 2
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 0
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 4
+        },
+        {
+          "type": "info",
+          "id": "o4",
+          "client": "o4",
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": false,
+          "time": 9
+        },
+        {
+          "type": "info",
+          "id": "o2",
+          "client": "o2",
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 33,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 0
+          },
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 3
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": 0,
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 0
+          },
+          "time": 4
+        },
+        {
+          "type": "fail",
+          "id": "o4",
+          "client": "o4",
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": true,
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": true,
+          "time": 8
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 34,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 0
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 2
+          },
+          "time": 1
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 2
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": false,
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": 1,
+          "time": 7
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 35,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 1
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": null,
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 2
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "info",
+          "id": "o1",
+          "client": "o1",
+          "time": 7
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 0
+          },
+          "time": 7
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 7
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 9
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": 0,
+          "time": 10
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": 0,
+          "time": 12
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 36,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 1
+        },
+        {
+          "type": "info",
+          "id": "o1",
+          "client": "o1",
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 2
+          },
+          "time": 2
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 1
+          },
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": null,
+          "time": 9
+        },
+        {
+          "type": "fail",
+          "id": "o0",
+          "client": "o0",
+          "time": 11
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 37,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": 1,
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 0
+          },
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 4
+        },
+        {
+          "type": "fail",
+          "id": "o0",
+          "client": "o0",
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 2
+          },
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": true,
+          "time": 8
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 38,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 1
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 0
+          },
+          "time": 4
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": 2,
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 6
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 8
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": false,
+          "time": 8
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 39,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 1
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 2
+          },
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 2
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": 1,
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": true,
+          "time": 5
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": 2,
+          "time": 8
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": false,
+          "time": 8
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 40,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": 2,
+          "time": 7
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 7
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 7
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 9
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": 1,
+          "time": 10
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": 1,
+          "time": 11
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 41,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 2
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 2
+          },
+          "time": 4
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 5
+        },
+        {
+          "type": "info",
+          "id": "o0",
+          "client": "o0",
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 0
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 2
+          },
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": 0,
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": true,
+          "time": 7
+        },
+        {
+          "type": "info",
+          "id": "o2",
+          "client": "o2",
+          "time": 11
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 42,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 3
+        },
+        {
+          "type": "fail",
+          "id": "o0",
+          "client": "o0",
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 0
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 4
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 7
+        },
+        {
+          "type": "info",
+          "id": "o4",
+          "client": "o4",
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": 1,
+          "time": 11
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 43,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 1
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 2
+          },
+          "time": 3
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": false,
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 0
+          },
+          "time": 7
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 0
+          },
+          "time": 7
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": true,
+          "time": 8
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 8
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": 1,
+          "time": 8
+        },
+        {
+          "type": "fail",
+          "id": "o0",
+          "client": "o0",
+          "time": 11
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 44,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 2
+          },
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 3
+        },
+        {
+          "type": "info",
+          "id": "o0",
+          "client": "o0",
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 4
+        },
+        {
+          "type": "info",
+          "id": "o2",
+          "client": "o2",
+          "time": 5
+        },
+        {
+          "type": "info",
+          "id": "o1",
+          "client": "o1",
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 2
+          },
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": false,
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 45,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 1
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": 2,
+          "time": 8
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": null,
+          "time": 8
+        },
+        {
+          "type": "fail",
+          "id": "o4",
+          "client": "o4",
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 46,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": null,
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 0
+          },
+          "time": 3
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 5
+        },
+        {
+          "type": "fail",
+          "id": "o0",
+          "client": "o0",
+          "time": 7
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 7
+        },
+        {
+          "type": "info",
+          "id": "o3",
+          "client": "o3",
+          "time": 10
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": 2,
+          "time": 11
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 47,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 1
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": 2,
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 1
+          },
+          "time": 2
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": 1,
+          "time": 4
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": 1,
+          "time": 4
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": true,
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 4
+        },
+        {
+          "type": "fail",
+          "id": "o4",
+          "client": "o4",
+          "time": 7
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 48,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 1
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 4
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": true,
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": 0,
+          "time": 7
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": 0,
+          "time": 9
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 49,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 0
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 0
+          },
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "info",
+          "id": "o1",
+          "client": "o1",
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 2
+          },
+          "time": 3
+        },
+        {
+          "type": "fail",
+          "id": "o0",
+          "client": "o0",
+          "time": 4
+        },
+        {
+          "type": "info",
+          "id": "o4",
+          "client": "o4",
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": false,
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": false,
+          "time": 7
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 50,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 0
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 0
+          },
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": null,
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": 1,
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 51,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 2
+          },
+          "time": 0
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 0
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 5
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 1
+          },
+          "time": 5
+        },
+        {
+          "type": "fail",
+          "id": "o0",
+          "client": "o0",
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 7
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 52,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 1
+          },
+          "time": 0
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 1
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": 2,
+          "time": 8
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": false,
+          "time": 8
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": 1,
+          "time": 8
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 53,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 2
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": null,
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 3
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": 1,
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 1
+          },
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 2
+          },
+          "time": 6
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 8
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": false,
+          "time": 8
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 54,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 0
+          },
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 1
+          },
+          "time": 4
+        },
+        {
+          "type": "info",
+          "id": "o4",
+          "client": "o4",
+          "time": 4
+        },
+        {
+          "type": "info",
+          "id": "o3",
+          "client": "o3",
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": null,
+          "time": 6
+        },
+        {
+          "type": "info",
+          "id": "o1",
+          "client": "o1",
+          "time": 7
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 55,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 0
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 2
+        },
+        {
+          "type": "info",
+          "id": "o1",
+          "client": "o1",
+          "time": 3
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": null,
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": null,
+          "time": 6
+        },
+        {
+          "type": "info",
+          "id": "o2",
+          "client": "o2",
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": 2,
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 56,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 2
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 1
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 2
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": false,
+          "time": 4
+        },
+        {
+          "type": "fail",
+          "id": "o4",
+          "client": "o4",
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 1
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 7
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 8
+        },
+        {
+          "type": "fail",
+          "id": "o0",
+          "client": "o0",
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 57,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 1
+          },
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 2
+          },
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": 1,
+          "time": 6
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": false,
+          "time": 9
+        },
+        {
+          "type": "info",
+          "id": "o4",
+          "client": "o4",
+          "time": 9
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 58,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 2
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 1
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": null,
+          "time": 2
+        },
+        {
+          "type": "info",
+          "id": "o2",
+          "client": "o2",
+          "time": 3
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": 1,
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 2
+          },
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": true,
+          "time": 8
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": null,
+          "time": 9
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 59,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 0
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": null,
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 2
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 2
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 0
+          },
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": false,
+          "time": 9
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 9
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": true,
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 60,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 0
+          },
+          "time": 2
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": 2,
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": null,
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "info",
+          "id": "o4",
+          "client": "o4",
+          "time": 7
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 61,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 2
+          },
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 2
+          },
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 4
+        },
+        {
+          "type": "info",
+          "id": "o0",
+          "client": "o0",
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": 2,
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": null,
+          "time": 5
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": false,
+          "time": 6
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 62,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 1
+        },
+        {
+          "type": "info",
+          "id": "o4",
+          "client": "o4",
+          "time": 1
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 1
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 7
+        },
+        {
+          "type": "info",
+          "id": "o0",
+          "client": "o0",
+          "time": 11
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 63,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 2
+          },
+          "time": 0
+        },
+        {
+          "type": "info",
+          "id": "o1",
+          "client": "o1",
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 0
+          },
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 3
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": null,
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 4
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 64,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 1
+        },
+        {
+          "type": "info",
+          "id": "o2",
+          "client": "o2",
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "info",
+          "id": "o3",
+          "client": "o3",
+          "time": 4
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": null,
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": 0,
+          "time": 9
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 65,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 0
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 2
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 1
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 3
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": false,
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 5
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": 0,
+          "time": 12
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 66,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 2
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 2
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 2
+          },
+          "time": 3
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": false,
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": true,
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 1
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 7
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 67,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 1
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 0
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 1
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": 1,
+          "time": 8
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": false,
+          "time": 9
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": false,
+          "time": 11
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 68,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 1
+          },
+          "time": 3
+        },
+        {
+          "type": "info",
+          "id": "o4",
+          "client": "o4",
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 5
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 7
+        },
+        {
+          "type": "info",
+          "id": "o0",
+          "client": "o0",
+          "time": 11
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 69,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 0
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 2
+          },
+          "time": 3
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": true,
+          "time": 4
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 0
+          },
+          "time": 6
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": null,
+          "time": 8
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 70,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 1
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": 2,
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 2
+          },
+          "time": 4
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": false,
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 1
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": true,
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": null,
+          "time": 8
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": null,
+          "time": 11
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 71,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 0
+          },
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 1
+          },
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": false,
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 1
+          },
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": 0,
+          "time": 7
+        },
+        {
+          "type": "info",
+          "id": "o4",
+          "client": "o4",
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": false,
+          "time": 9
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 72,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 1
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 1
+        },
+        {
+          "type": "info",
+          "id": "o1",
+          "client": "o1",
+          "time": 2
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": null,
+          "time": 3
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 3
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": true,
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": 1,
+          "time": 9
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 73,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 1
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": null,
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 4
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 5
+        },
+        {
+          "type": "fail",
+          "id": "o4",
+          "client": "o4",
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 7
+        },
+        {
+          "type": "fail",
+          "id": "o0",
+          "client": "o0",
+          "time": 9
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": null,
+          "time": 11
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 74,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 2
+          },
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 1
+          },
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 1
+          },
+          "time": 5
+        },
+        {
+          "type": "fail",
+          "id": "o0",
+          "client": "o0",
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": true,
+          "time": 8
+        },
+        {
+          "type": "info",
+          "id": "o3",
+          "client": "o3",
+          "time": 9
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": 1,
+          "time": 10
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": null,
+          "time": 11
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 75,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 2
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 2
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 3
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 4
+        },
+        {
+          "type": "info",
+          "id": "o2",
+          "client": "o2",
+          "time": 4
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 2
+          },
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": true,
+          "time": 8
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 76,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 1
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 1
+          },
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 3
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 4
+        },
+        {
+          "type": "info",
+          "id": "o2",
+          "client": "o2",
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": null,
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": 2,
+          "time": 7
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": 1,
+          "time": 9
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 77,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 1
+          },
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 1
+          },
+          "time": 3
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": 0,
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": false,
+          "time": 7
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 78,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 1
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 1
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": false,
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 1
+          },
+          "time": 5
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": null,
+          "time": 7
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 9
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 79,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 2
+          },
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 1
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 0
+          },
+          "time": 5
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": null,
+          "time": 6
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 8
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": true,
+          "time": 9
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 80,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 0
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 2
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 5
+        },
+        {
+          "type": "info",
+          "id": "o3",
+          "client": "o3",
+          "time": 6
+        },
+        {
+          "type": "fail",
+          "id": "o0",
+          "client": "o0",
+          "time": 9
+        },
+        {
+          "type": "info",
+          "id": "o2",
+          "client": "o2",
+          "time": 9
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": 1,
+          "time": 10
+        },
+        {
+          "type": "fail",
+          "id": "o4",
+          "client": "o4",
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 81,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 1
+          },
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": null,
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": true,
+          "time": 9
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": 1,
+          "time": 11
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 82,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 0
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 3
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": 1,
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": 2,
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 7
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 7
+        },
+        {
+          "type": "fail",
+          "id": "o2",
+          "client": "o2",
+          "time": 11
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 83,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 2
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 1
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 7
+        },
+        {
+          "type": "info",
+          "id": "o1",
+          "client": "o1",
+          "time": 8
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 8
+        },
+        {
+          "type": "info",
+          "id": "o0",
+          "client": "o0",
+          "time": 9
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": false,
+          "time": 9
+        },
+        {
+          "type": "fail",
+          "id": "o4",
+          "client": "o4",
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 84,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 2
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": 2,
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 2
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 6
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 6
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": null,
+          "time": 7
+        },
+        {
+          "type": "fail",
+          "id": "o0",
+          "client": "o0",
+          "time": 9
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 85,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 1
+        },
+        {
+          "type": "info",
+          "id": "o0",
+          "client": "o0",
+          "time": 3
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": null,
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 2
+          },
+          "time": 7
+        },
+        {
+          "type": "info",
+          "id": "o4",
+          "client": "o4",
+          "time": 8
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 12
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 86,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 2
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "fail",
+          "id": "o0",
+          "client": "o0",
+          "time": 3
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": 2,
+          "time": 3
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 7
+        },
+        {
+          "type": "info",
+          "id": "o4",
+          "client": "o4",
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": 0,
+          "time": 8
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 87,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 4
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": 0,
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 7
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 7
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 7
+        },
+        {
+          "type": "info",
+          "id": "o1",
+          "client": "o1",
+          "time": 8
+        },
+        {
+          "type": "info",
+          "id": "o4",
+          "client": "o4",
+          "time": 9
+        },
+        {
+          "type": "info",
+          "id": "o0",
+          "client": "o0",
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 88,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 2
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 1
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 1
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": false,
+          "time": 1
+        },
+        {
+          "type": "fail",
+          "id": "o4",
+          "client": "o4",
+          "time": 1
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": null,
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 5
+        },
+        {
+          "type": "info",
+          "id": "o3",
+          "client": "o3",
+          "time": 6
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 8
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 89,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 3
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": null,
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o3",
+          "client": "o3",
+          "result": null,
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": null,
+          "time": 8
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": 0,
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 90,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 1
+          },
+          "time": 5
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": null,
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 6
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 10
+        },
+        {
+          "type": "info",
+          "id": "o2",
+          "client": "o2",
+          "time": 10
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 91,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 3
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": 1,
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 2
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 1
+          },
+          "time": 7
+        },
+        {
+          "type": "fail",
+          "id": "o4",
+          "client": "o4",
+          "time": 8
+        },
+        {
+          "type": "info",
+          "id": "o0",
+          "client": "o0",
+          "time": 12
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 92,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 1
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 4
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 2
+          },
+          "time": 4
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": 2,
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 0,
+            "expected": 1
+          },
+          "time": 7
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o4",
+          "client": "o4",
+          "result": false,
+          "time": 8
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": false,
+          "time": 12
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 93,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 0
+          },
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "write",
+          "args": {
+            "value": 2
+          },
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "read",
+          "args": {},
+          "time": 4
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": null,
+          "time": 5
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 2
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 0
+          },
+          "time": 7
+        },
+        {
+          "type": "fail",
+          "id": "o4",
+          "client": "o4",
+          "time": 12
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 94,
+      "expected": "nonlinearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "read",
+          "args": {},
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "write",
+          "args": {
+            "value": 1
+          },
+          "time": 3
+        },
+        {
+          "type": "ok",
+          "id": "o2",
+          "client": "o2",
+          "result": 2,
+          "time": 5
+        },
+        {
+          "type": "fail",
+          "id": "o3",
+          "client": "o3",
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 1
+          },
+          "time": 7
+        },
+        {
+          "type": "ok",
+          "id": "o1",
+          "client": "o1",
+          "result": 0,
+          "time": 7
+        },
+        {
+          "type": "info",
+          "id": "o4",
+          "client": "o4",
+          "time": 8
+        },
+        {
+          "type": "ok",
+          "id": "o0",
+          "client": "o0",
+          "result": true,
+          "time": 11
+        }
+      ],
+      "equal_time_metamorphism": true
+    },
+    {
+      "case": 95,
+      "expected": "linearizable",
+      "records": [
+        {
+          "type": "meta",
+          "format": "history-witness/v1",
+          "model": "cas-register",
+          "initial": 0,
+          "clock": "logical"
+        },
+        {
+          "type": "invoke",
+          "id": "o3",
+          "client": "o3",
+          "op": "cas",
+          "args": {
+            "value": 2,
+            "expected": 1
+          },
+          "time": 0
+        },
+        {
+          "type": "invoke",
+          "id": "o4",
+          "client": "o4",
+          "op": "read",
+          "args": {},
+          "time": 0
+        },
+        {
+          "type": "info",
+          "id": "o3",
+          "client": "o3",
+          "time": 1
+        },
+        {
+          "type": "invoke",
+          "id": "o0",
+          "client": "o0",
+          "op": "read",
+          "args": {},
+          "time": 2
+        },
+        {
+          "type": "fail",
+          "id": "o0",
+          "client": "o0",
+          "time": 3
+        },
+        {
+          "type": "invoke",
+          "id": "o2",
+          "client": "o2",
+          "op": "cas",
+          "args": {
+            "value": 1,
+            "expected": 1
+          },
+          "time": 6
+        },
+        {
+          "type": "invoke",
+          "id": "o1",
+          "client": "o1",
+          "op": "read",
+          "args": {},
+          "time": 7
+        },
+        {
+          "type": "fail",
+          "id": "o1",
+          "client": "o1",
+          "time": 12
+        }
+      ],
+      "equal_time_metamorphism": true
+    }
+  ],
+  "counts": {
+    "linearizable": 49,
+    "nonlinearizable": 47
+  },
+  "search_comparisons": 288,
+  "equal_time_checks": 96
+}
