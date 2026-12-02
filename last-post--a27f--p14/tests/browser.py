@@ -3,7 +3,7 @@ from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
-import argparse,shutil
+import argparse,shutil,json,tempfile
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
 class Quiet(SimpleHTTPRequestHandler):
@@ -40,8 +40,28 @@ with sync_playwright() as p:
     desktop.locator('[data-view=journal]').click();desktop.locator('[data-replay=archive]').click();desktop.locator('#next').click()
     assert desktop.locator('.digits').inner_text()=='23:41';desktop.reload();assert desktop.locator('.digits').inner_text()=='23:34'
     mobile.locator('[data-act=ride-postquay]').tap();assert mobile.locator('.digits').inner_text()=='23:41'
+    assert mobile.locator('.urgency').is_visible()
+    assert '将错过铅字房签收' in mobile.locator('[data-act=give-slow]').inner_text()
+    mobile.locator('[data-act=give-slow]').scroll_into_view_if_needed()
+    mobile.screenshot(path=str(root/'evidence'/f'{args.prefix}-choice.png'))
+    mobile.locator('[data-act=give-slow]').tap();assert mobile.locator('h2').inner_text()=='灯已挂回船头'
+    mobile.locator('[data-view=journal]').tap()
+    with tempfile.TemporaryDirectory() as tmp:
+        with mobile.expect_download() as downloaded:mobile.locator('#export-log').tap()
+        file=Path(tmp)/'portable.json';downloaded.value.save_as(file)
+        assert json.loads(file.read_text())['log']==['ride-postquay','give-slow']
+        desktop.locator('[data-view=journal]').click()
+        desktop.locator('#log-file').set_input_files(file)
+        desktop.locator('#cancel').click();assert desktop.locator('.digits').inner_text()=='23:34'
+        desktop.locator('#log-file').set_input_files(file);desktop.locator('#accept').click()
+        assert desktop.locator('.digits').inner_text()=='23:46'
+        desktop.reload();assert desktop.locator('h2').inner_text()=='灯已挂回船头'
+        desktop.locator('[data-view=journal]').click()
+        desktop.locator('#log-file').set_input_files({'name':'bad.json','mimeType':'application/json','buffer':b'{"format":"last-post/1","log":["alien"]}'})
+        desktop.get_by_text('无法载入这个文件。',exact=False).wait_for()
+        assert desktop.locator('.journal li').count()==2
     desktop.keyboard.press('Tab');assert desktop.evaluate("document.activeElement.tagName==='BUTTON'")
     assert not errors,errors
-    print('PASS fresh desktop/mobile, schedule, modal, all three delivered, midshift reload, exact transfer, replay ±1, restart cancellation/confirmation, archived replay with live state preserved, touch, keyboard and no page errors')
+    print('PASS fresh desktop/mobile, schedule, modal, all three delivered, midshift reload, exact transfer, replay ±1, restart cancellation/confirmation, archived replay with live state preserved, touch, keyboard, mobile transfer forecast, cross-device file export/import, malformed import isolation and no page errors')
     browser.close()
 http.shutdown()

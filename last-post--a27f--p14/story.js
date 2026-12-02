@@ -30,6 +30,16 @@ const Story = (() => {
     {id:"pressquay",from:"press",to:"quay",label:"回湾电车",depart:[48,58],ride:6},
     {id:"lightpress",from:"light",to:"press",label:"回城班车",depart:[54,63],ride:9}
   ];
+  const rideText = {
+    postquay:"短驳车没开顶灯。售票员每撕下一张票，黑暗里就响起一次小小的裂帛声。",
+    postpress:"排字工坐在车厢后排，用指甲从袖口抠出一粒铅屑。有个孩子以为那是一颗掉下来的星。",
+    postlight:"司机把灯帽放在副座上，帽檐下面压着一片来自南岬的薄贝壳。",
+    quaypress:"电车过弯时，吊环一齐朝海面倾斜。车厢里几个刚收摊的人，也像一排没有睡醒的钟摆。",
+    quaylight:"机舱里水声比引擎更响。你站在背风的一侧，看灯塔的光从信封背面缓缓移开。",
+    presslight:"车轮碾过岔道，脚下传来细细的一颤。远处的塔灯每扫一次，窗上的你就重新出现一次。",
+    pressquay:"回湾车的座垫比去程凉。有人在玻璃上画过一条小船，车窗渐渐起雾，它又浮了出来。",
+    lightpress:"回城车从岬角向下绕。司机没有开收音机，整车的人听着刹车片拖长了最后一个弯。"
+  };
   const walks = {post:{quay:10,press:13},quay:{press:9,light:15},press:{quay:9,light:13},light:{press:13,quay:15}};
   const endings = [
     ["原路退回","天亮时，邮袋还是鼓的。老黄没有问原因，只把三枚退件戳排齐。盖到最后一个，他用袖口替你擦了擦木柄。"],
@@ -41,6 +51,23 @@ const Story = (() => {
     ["有人读到天明","卖报船靠上南岬，禾生在灯下读完头版。他用那张明信片压住报角，给下一班守灯人留了一页干纸。"],
     ["最后一枚邮戳","邮袋扁得可以对折。你绕回柜台，把它放在秤上。指针还是颤了一下，像三封信各自回过一次头。"]
   ];
-  return {places,letters,routes,walks,endings};
+  const aftermath = {
+    quay:{signed:["灯已挂回船头","阿槐把那张船票别在衣领上。她腾出写字的手，替刚学会走路的小孩拽住了栏杆。","木板上只剩一截干绳，轻轻敲着桩。"],late:["空出来的系缆桩","渡船走了，码头的木板还在回弹。你在靠岸的那一侧找到半枚鞋印，海水正一点点填进去。","信封上的名字隔着纸抵住你的手。"]},
+    press:{signed:["印机开始转动","芸姨掀起版框，用拇指试了试新墨的黏度。学徒取下校样，在纸角轻轻写上今天的日期。","每转一圈，轮轴都把那一行字送得更远。"],late:["已经上车的早报","窗户敞着，桌上有一根捆报纸的麻绳。最后一捆报已经上了早班货车，地板还留着方方正正的灰印。","芸姨的眼镜放在报样上。勘误已经赶不上这次开印。"]},
+    light:{signed:["光从纸上穿过去","禾生把灯帽转回原位。你们隔着窗向海看了一会儿，没有人再去摸钟上的发条。","针孔漏下四点微光，贴着磨白的木地板缓缓移动。"],late:["另一班守灯人","你听见楼上传来的靴音，才发觉踏步的节奏已经换了。第二副坐垫叠在门边，海图上的折痕还很新。","新的守灯人不会代收这张卡片。"]}
+  };
+  function scene(s){
+    const loc=places[s.place],i=letters.findIndex(l=>l.id===s.place);
+    if(i<0)return loc;
+    const status=s.mail[i];
+    const shortWindow=status==="open" && s.time+2>letters[i].due;
+    const v=shortWindow?["赶不及的签名","信已经拿在手里。可交件要核对姓名、在底单上落笔，两分钟的手续赶不上"+letters[i].recipient+"的约定了。","你看了看表，又把信收回袋里。"]
+      :status==="open"?null:aftermath[s.place][status==="fast"||status==="slow"?"signed":"late"];
+    const words=v?{...loc,title:v[0],desc:v[1],detail:v[2]}:{...loc};
+    if(s.place==="press" && s.mail[0]==="slow")words.detail+=" 门口的送报人练习念那个摆渡人的名字，最后一个字已经带上了乡音。";
+    if(s.place==="light" && s.mail[1]==="slow")words.detail+=" 学徒托夜车捎来一张手印未干的报样，正好够垫在漏风的窗缝下。";
+    return words;
+  }
+  return {places,letters,routes,walks,endings,scene,rideText};
 })();
 if (typeof module !== "undefined") module.exports=Story;

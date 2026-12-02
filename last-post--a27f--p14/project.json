@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261201-a27f6d49",
+  "slot": "P14",
+  "project_id": "20261201-a27f6d49-P14",
+  "title": "末班邮路 · Last Post",
+  "category": "B",
+  "purpose": "读者在海湾最后一个夜班里为三名收件人取舍时间，亲历不同的回信与余生。",
+  "owner": "/root/p14",
+  "path": "last-post--a27f--p14",
+  "core_mechanism": "离散服务日时钟、含端点转车与签收窗口、不可逆的叙事签收选择、时间相关最早可达性。",
+  "keywords": [
+    "交互小说",
+    "邮路",
+    "时刻表",
+    "回放"
+  ],
+  "version": "V3",
+  "status": "独立复核通过",
+  "review_status": "独立复核通过",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "demo": "examples/night-shift.webm",
+  "review": "docs/review.md"
+}
