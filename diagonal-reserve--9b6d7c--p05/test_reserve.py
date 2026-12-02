@@ -1,0 +1,123 @@
+"""Black-box checks against persisted reports; each invocation runs the public CLI."""
+import csv
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SOURCE = ROOT / "examples/raa.csv"
+
+
+class ReportTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.work = Path(self.temp.name)
+
+    def run_cli(self, as_of, tail="1", source=SOURCE, out="out", success=True):
+        path = self.work / out
+        result = subprocess.run([sys.executable, str(ROOT / "reserve.py"), str(source),
+                                 "--as-of", str(as_of), "--tail", tail, "--out", str(path)],
+                                capture_output=True, text=True)
+        if success:
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout), json.loads((path/"summary.json").read_text()))
+            return path
+        self.assertEqual(result.returncode, 2, result.stderr)
+        return result.stderr
+
+    def sample(self, body):
+        path = self.work/"sample.csv"
+        path.write_text(body)
+        return path
+
+    def rows(self, directory, table):
+        with (directory/f"{table}.csv").open() as stream:
+            return list(csv.DictReader(stream))
+
+    def test_public_benchmark_and_pair_provenance(self):
+        out = self.run_cli(1990)
+        summary = json.loads((out/"summary.json").read_text())
+        self.assertEqual([summary["totals"][k] for k in ("latest","ultimate","outstanding")],
+                         ["160987.00", "213122.23", "52135.23"])
+        pairs = self.rows(out, "pairs")
+        self.assertEqual(len(pairs),45)
+        reversal = next(p for p in pairs if (p["origin"],p["from_age"])==("1982","6"))
+        self.assertEqual(reversal["increment"],"-103.00")
+        self.assertEqual(len(self.rows(out,"triangle")),100)
+        self.assertTrue(all(p["status"] == "missing_actual" for p in self.rows(out,"holdout")))
+
+    def test_full_diagonal_embargo(self):
+        before = self.run_cli(1989)
+        with SOURCE.open() as stream:
+            cells = list(csv.reader(stream))
+        for r in cells[1:]:
+            j = 1990-int(r[0])+1
+            r[j] = str(int(r[j])+123456)
+        src = self.work/"altered.csv"
+        with src.open("w") as stream:
+            csv.writer(stream).writerows(cells)
+        after = self.run_cli(1989, source=src, out="after")
+        for table in ("factors","pairs","reserves","triangle"):
+            self.assertEqual(self.rows(before,table), self.rows(after,table))
+        old = self.rows(before,"holdout")
+        new = self.rows(after,"holdout")
+        self.assertEqual([r["predicted"] for r in old], [r["predicted"] for r in new])
+        self.assertNotEqual([r["actual"] for r in old], [r["actual"] for r in new])
+        self.assertEqual(old[0]["status"], "no_pairs")
+        self.assertEqual(old[-1]["status"], "new_origin")
+        self.assertEqual(sum(r["status"]=="scored" for r in old), 8)
+        summary = json.loads((before/"summary.json").read_text())
+        self.assertIsNone(summary["totals"]["ultimate"])
+        self.assertEqual(summary["next_diagonal"]["mae"], "1754.50")
+
+    def test_zero_denominator_propagation(self):
+        out = self.run_cli(2021,source=self.sample("origin,1,2\n2020,0,6\n2021,10,\n"))
+        factor, = self.rows(out,"factors")
+        self.assertEqual([factor[k] for k in ("pairs","denominator","numerator","status")],
+                         ["1","0.00","6.00","zero_denominator"])
+        reserve = self.rows(out,"reserves")
+        self.assertEqual(reserve[0]["ultimate"], "6.00")
+        self.assertEqual(reserve[1]["ultimate"], "")
+        self.assertIsNone(json.loads((out/"summary.json").read_text())["totals"]["outstanding"])
+
+    def test_pair_sums_and_tail_hand_example(self):
+        src = self.sample("origin,1,2\n2020,0,6\n2021,10,14\n2022,3,\n")
+        out = self.run_cli(2022, "1.1", source=src)
+        first, = self.rows(out,"factors")
+        self.assertEqual((first["pairs"],first["factor"]),("2","2.0000000000"))
+        latest = self.rows(out,"reserves")[-1]
+        self.assertEqual((latest["ultimate"],latest["outstanding"]),("6.60","3.60"))
+
+    def test_hidden_actual_can_be_blank(self):
+        src = self.sample("origin,1,2,3\n2020,10,12,\n2021,5,,\n")
+        out = self.run_cli(2021,source=src)
+        holdout = self.rows(out,"holdout")
+        self.assertEqual(holdout[1]["status"],"missing_actual")
+        self.assertEqual(holdout[1]["predicted"],"6.00")
+
+    def test_rejections_do_not_publish(self):
+        for body, as_of, tail, reason in [
+                ("origin,1,2,3\n2020,1,,3\n",2022,"1","origin 2020 age 2"),
+                ("origin,1,3\n2020,1,3\n",2022,"1","header"),
+                ("origin,1\n2020,-9\n",2022,"1","invalid amount"),
+                ("origin,1\n2020,na\n",2022,"1","invalid amount"),
+                ("origin,1\n2020,1\n2020,1\n",2022,"1","duplicate"),
+                ("origin,1\n2020,91\n",2019,"1","no accident years"),
+                ("origin,1\n2020,91\n",2020,"0","positive")]:
+            with self.subTest(reason=reason):
+                self.assertIn(reason,self.run_cli(as_of,tail,source=self.sample(body),success=False))
+                self.assertFalse((self.work/"out").exists())
+
+    def test_output_preserved_on_retry(self):
+        first = self.run_cli(1990)
+        snapshot = {p.name:p.read_bytes() for p in first.iterdir()}
+        self.assertIn("already exists",self.run_cli(1989,success=False))
+        self.assertEqual(snapshot,{p.name:p.read_bytes() for p in first.iterdir()})
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
