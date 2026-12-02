@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2cf221aeab",
+  "project_id": "20261201-2cf221aeab-P15",
+  "slot": "P15",
+  "name": "escrow-almanac",
+  "category": "B",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-2cf221aeab/P15/1",
+  "claim_sequence": 1056,
+  "purpose": "异步双人桌游玩家",
+  "main_user_action": "密封提交筹码并揭报价",
+  "core_mechanism": "双方付价、承诺揭封与剩余回合安全界",
+  "inputs_outputs": "局面与密封订单→可重开的战役及残局",
+  "distinct_from_related_projects": [
+    "末场拍卖为公开竞价，本题同时双付与承诺揭示"
+  ],
+  "project_path": "escrow-almanac--2cf221aeab--p15",
+  "work_branch": "lab/20261201-2cf221aeab",
+  "status": "已通过独立评审及主控复验",
+  "title": "Escrow Almanac",
+  "version": "V3",
+  "review": "REVIEW.md",
+  "demo": "evidence/sample-match.json",
+  "run": "bash verify.sh",
+  "validation": "evidence/primary.log",
+  "design": "DESIGN.md",
+  "development": "STAGES.md",
+  "source_revision": "7420b76da88a394f15007b2a79a7323ebe6b71ec"
+}
