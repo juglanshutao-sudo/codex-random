@@ -72,3 +72,53 @@ def summarize(film, samples):
         "R_incoherent": ir, "T_incoherent": it, "delta_R": r - ir,
         "max_energy_error": max(abs(row[2] + row[3] - 1) for row in rows)
     }
+
+
+def band_reference(film, tail_goal=1e-13, max_terms=4096):
+    """Fourier integration for a rectangular wavenumber band.
+
+    The reported bound is for series truncation in exact arithmetic. Phases are
+    reduced as rational turns before conversion to float, preserving the
+    fractional part when the input optical thickness contains many periods.
+    """
+    from fractions import Fraction
+
+    if not math.isfinite(tail_goal) or tail_goal <= 0 or type(max_terms) is not int or max_terms < 1:
+        raise ValueError("require positive tail_goal and positive integer max_terms")
+    center = 2 * Fraction(film.n1) * Fraction(film.thickness_nm) / Fraction(film.lambda0_nm)
+    span = center * Fraction(film.bandwidth)
+    u, _ = interface(film.n0, film.n1)
+    v, _ = interface(film.n1, film.ns)
+    a = -u * v
+    rho = abs(a)
+    if rho >= 1:
+        raise ValueError("interface contrast exceeds floating-point resolution")
+    ir, it = incoherent(film)
+    width = float(span)
+    envelope = min(1.0, 2 * it * rho / (1 - rho))
+    if width:
+        envelope = min(envelope, (2 * it * -math.log1p(-rho) / math.pi) / width)
+    # For an integral number of positive periods every oscillatory term vanishes.
+    if rho == 0 or (span > 0 and span.denominator == 1):
+        return {"R": ir, "terms": 0, "truncation_bound": 0.0,
+                "incoherent_gap_bound": envelope}
+    center_turn = center % 1
+    span_mod_two = span % 2
+    corrections = []
+    power = a
+    for k in range(1, max_terms + 1):
+        cosine = math.cos(math.tau * float((k * center_turn) % 1))
+        half_span = math.pi * (k * width)
+        if half_span < 1e-8:
+            sinc = 1.0
+        else:
+            sinc = math.sin(math.pi * float((k * span_mod_two) % 2)) / half_span
+        corrections.append(power * cosine * sinc)
+        power *= a
+        tail = 2 * it * abs(power) / (1 - rho)
+        if width > 0:
+            tail *= min(1.0, (1 / (math.pi * (k + 1))) / width)
+        if tail <= tail_goal:
+            break
+    return {"R": ir - 2 * it * math.fsum(corrections), "terms": k,
+            "truncation_bound": tail, "incoherent_gap_bound": envelope}
