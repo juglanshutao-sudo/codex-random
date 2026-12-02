@@ -21,3 +21,7 @@ Run `python press.py scores/tidal-comb.json editions/tidal-comb --follow 14`. Th
 ## Review correction · witness clipping
 
 An independent reviewer placed an unselected die above the packet. Its outline crossed into the preceding fold sequence. The witness now clips the packet group in page coordinates, retaining any visible part of off-sheet dies within its own panel. Both published witness SVGs and previews were regenerated.
+
+## V2 · 独立审查结案
+
+完整记录见 [独立审查](independent-review/README.md)。本项目受审源码提交为 `0da87be38e7495130b42a6cb8e27ce3ba0ae632b`。各份评审列有自己实际检查的版本、附加输入、观察与问题处理。

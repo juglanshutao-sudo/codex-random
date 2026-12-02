@@ -37,3 +37,7 @@
 ## V2 independent review correction
 
 The reviewer imported a nested array containing a valid order name. JavaScript property lookup treated the array as a string, then rule resolution missed its effects. Replay and alternate-history operations now require a primitive action ID before lookup, with a regression at each entry point.
+
+## V2 · 独立审查结案
+
+完整记录见 [独立审查](independent-review/README.md)。本项目受审源码提交为 `7c0bdecb5e096a6a5f9719673299e6365385ebcb`。各份评审列有自己实际检查的版本、附加输入、观察与问题处理。
