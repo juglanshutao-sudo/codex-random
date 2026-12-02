@@ -85,6 +85,23 @@ class Workflow(unittest.TestCase):
         with self.assertRaisesRegex(InputError,"overlapping"):
             self.run_plan()
 
+    def test_exact_cutoff_with_six_ten_minute_intervals(self):
+        cfg = self.cfg
+        cfg.update(as_of="2026-10-25T01:00Z", forecast_until="2026-10-25T01:00Z", open_periods=[])
+        cfg["objects"] = [dict(id="fraction",budget_lxh=1,prior_lxh=0,placements=[
+            dict(case="north",start="2026-10-25T00:00Z",end=cfg["as_of"])])]
+        rows = [self.rows[0]]+[["north",f"2026-10-25T00:{m:02}Z",1] for m in range(0,60,10)]
+        rows.append(["north",cfg["as_of"],1])
+        obj = self.run_plan(cfg,rows)
+        self.assertEqual(obj["historical_lxh"],[1,1])
+        self.assertEqual(obj["status_at_cutoff"],"reached")
+        self.assertEqual(obj["earliest_crossing"],{"time":"2026-10-25T02:00:00+01:00","method":"interpolated"})
+        self.assertEqual(obj["latest_crossing"],obj["earliest_crossing"])
+        cfg["objects"][0]["budget_lxh"] = 1.0000000000000002
+        obj = self.run_plan(cfg,rows)
+        self.assertEqual(obj["status_at_cutoff"],"below")
+        self.assertIsNone(obj["earliest_crossing"])
+
     def test_public_measurement_and_export(self):
         args = [sys.executable,str(ROOT/"lux.py"),str(EX/"office-plan.json"),str(EX/"office-real.csv"),"--json"]
         encoded = subprocess.check_output(args)

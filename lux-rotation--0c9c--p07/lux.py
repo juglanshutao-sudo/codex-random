@@ -8,8 +8,11 @@ import math
 import sys
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+from fractions import Fraction
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+from gallery_calendar import WeeklyHours
 
 
 class InputError(ValueError):
@@ -121,8 +124,10 @@ class Segment:
     source_end: datetime | None = None
 
     def dose(self, high):
+        """Exact trapezoid of decimal endpoint levels over integer microseconds."""
         a, b = (self.high0, self.high1) if high else (self.low0, self.low1)
-        return (a/2 + b/2)*hours(self.start, self.end)
+        micros = (self.end-self.start) // timedelta(microseconds=1)
+        return (Fraction(str(a)) + Fraction(str(b))) * micros / 7_200_000_000
 
     def crossing(self, need, high):
         """Bisection of the monotone integral, also valid for flat/zero slopes."""
@@ -178,7 +183,10 @@ def reconcile(config, data):
     gap = number(config["max_gap_minutes"], "max_gap_minutes")*60
     if gap <= 0:
         raise InputError("max_gap_minutes must be positive")
-    open_spans = disjoint([window(row) for row in config["open_periods"]], "open_periods")
+    if ("open_periods" in config) == ("calendar" in config):
+        raise InputError("supply exactly one of open_periods or calendar")
+    calendar = WeeklyHours(config["calendar"],zone) if "calendar" in config else None
+    open_spans = disjoint([window(row) for row in config.get("open_periods",[])], "open_periods")
     edges = [edge for span in open_spans for edge in span]
     cases = {name(k,"case"): Case(profile(v,"gap_lux"), profile(v,"forecast_lux"), [], [])
              for k,v in config["cases"].items()}
@@ -212,16 +220,19 @@ def reconcile(config, data):
         if not spans:
             raise InputError(f"{ident}: no placements")
         disjoint(spans, ident)
-        total = [prior, prior]
+        target = Fraction(str(budget))
+        total = [Fraction(str(prior))]*2
         at_cutoff = total.copy()
         covered = missing = 0.
-        closed_historical = [0., 0.]
+        closed_historical = [Fraction(0), Fraction(0)]
         limit = [{"time": None, "method": "already_in_prior"} if prior >= budget else None for _ in range(2)]
         rows = []
         for a, b, case_name in spans:
             if a >= horizon:
                 continue
-            for seg in segments(a, min(b,horizon), case_name, cases[case_name], edges, as_of, gap):
+            end = min(b,horizon)
+            case_edges = calendar.edges(a,end) if calendar else edges
+            for seg in segments(a, end, case_name, cases[case_name], case_edges, as_of, gap):
                 doses = [seg.dose(False), seg.dose(True)]
                 if not all(math.isfinite(v) for v in doses):
                     raise InputError("dose out of numeric range")
@@ -229,8 +240,12 @@ def reconcile(config, data):
                     following = total[i]+dose
                     if not math.isfinite(following):
                         raise InputError("total dose out of numeric range")
-                    if limit[i] is None and following >= budget:
-                        limit[i] = cross_record(seg.crossing(budget-total[i], bool(i)), seg.method)
+                    if limit[i] is None and following >= target:
+                        if following == target:
+                            when = seg.end
+                        else:
+                            when = seg.crossing(float(target-total[i]), bool(i))
+                        limit[i] = cross_record(when, seg.method)
                     total[i] = following
                 if seg.method != "forecast":
                     at_cutoff = total.copy()
@@ -244,13 +259,13 @@ def reconcile(config, data):
                                  gallery=seg.gallery, method=seg.method,
                                  source_start=stamp(seg.source_start), source_end=stamp(seg.source_end),
                                  lux_lower_endpoints=[seg.low0,seg.low1], lux_upper_endpoints=[seg.high0,seg.high1],
-                                 dose_lxh=doses, cumulative_lxh=total.copy()))
-        status = ("reached" if at_cutoff[0] >= budget else
-                  "possibly_reached" if at_cutoff[1] >= budget else "below")
+                                 dose_lxh=list(map(float, doses)), cumulative_lxh=list(map(float, total))))
+        status = ("reached" if at_cutoff[0] >= target else
+                  "possibly_reached" if at_cutoff[1] >= target else "below")
         results.append(dict(id=ident, budget_lxh=budget, prior_lxh=prior, status_at_cutoff=status,
-                            historical_lxh=at_cutoff, historical_closed_lxh=closed_historical,
+                            historical_lxh=list(map(float, at_cutoff)), historical_closed_lxh=list(map(float, closed_historical)),
                             interpolated_hours=covered, missing_hours=missing,
-                            end_of_plan_lxh=total, earliest_crossing=limit[1], latest_crossing=limit[0],
+                            end_of_plan_lxh=list(map(float,total)), earliest_crossing=limit[1], latest_crossing=limit[0],
                             ledger=rows))
     if not results:
         raise InputError("objects must contain at least one object")
@@ -283,7 +298,7 @@ def main():
     try:
         config = json.loads(args.plan.read_text(encoding="utf-8"))
         report = reconcile(config, args.readings)
-    except (InputError, OSError, ValueError, TypeError, KeyError, AttributeError, ZoneInfoNotFoundError, csv.Error) as err:
+    except (InputError, OSError, OverflowError, ValueError, TypeError, KeyError, AttributeError, ZoneInfoNotFoundError, csv.Error) as err:
         parser.exit(2, f"input error: {err}\n")
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
