@@ -1,0 +1,25 @@
+1/3   K→M→T→K | Q→L→R→Q   [anchors K, Q]
+revision 0 → 1 · voices 1/3 · anchor K
+  beat 1  1 K/D2 → M/G2   3 M/G4 → K/D4
+  beat 2  1 M/G2 → T/C3   3 T/C5 → M/G4
+  beat 6  1 T/C3 → K/D2   3 K/D4 → T/C5
+六盏纸灯 / Paper Lanterns  /  revision 1  /  132 bpm
+1 Kiln bass         M T Q R L K             G2 C3 F2 E3 A2 D2
+2 Paper reed        Q L M K T R             F3 A3 G3 D3 C4 E4
+3 Glazed keys       K M L Q R T             D4 G4 A4 F4 E5 C5
+4 Thread harp       L R T M K Q             A3 E4 C4 G3 D3 F3
+5 Glass light       T K R L Q M             C5 D4 E5 A4 F4 G4
+6 Muted pluck       R Q K T M L             E4 F3 D3 C4 G3 A3
+examples/original.mid:  Standard MIDI data (format 1) using 7 tracks at 1/480
+examples/variation.mid: Standard MIDI data (format 1) using 7 tracks at 1/480
+examples/duet-ab.wav:   RIFF (little-endian) data, WAVE audio, Microsoft PCM, 16 bit, mono 32000 Hz
+73b741cad28665bde709a9b4b406106b59abcbfa5d04c5167e8639bb7bad4ea3  bead.py
+8ac6d849002c1800ec9a56aea2aea56af0b029809e390ad0c63f231fa4f6c94c  cycles.py
+356ab6ac0de888be26e2109aaa26919f8496e2a1924427c6420f93f8588c770f  phrase.py
+09a6121e157ecc6e16adf123c91a3412afbe254598deb00c8457940f086713ea  sound.py
+7642fe7d1ca85f9066b6cacd037f641cd19af1c0d8d5fb700845eab3cf64e7ef  verify_core.py
+1ad434691c96ee877415510d7860566c74c6b27aa46419f54e0656ba2c1f3f0c  examples/duet-ab.wav
+fe1afb6cbc9c3a3aa70e15732b0b212b44ccd95ae9ffa1ba4cbaab4e1a3b17e8  examples/lanterns.json
+d540148a815ce245261f83a0983d89cb6a3a43a782258610e241cad1b3f542cc  examples/original.mid
+dd910c864a33613e3c254e82737cc111bbf037add878f18ca79f50cb61996c23  examples/variation.json
+28aa8dc24e03a208102000c6219f6e55fd631332e1a2cafc2e1ec1cdb2b6ab82  examples/variation.mid
