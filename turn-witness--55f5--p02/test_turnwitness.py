@@ -1,3 +1,4 @@
+import json
 import math
 import subprocess
 import sys
@@ -46,6 +47,39 @@ class OrientTests(unittest.TestCase):
                 for method in ("exact", "filtered"):
                     self.assertEqual(orient(a, b, c, method).sign, expected)
                     self.assertEqual(orient(c, b, a, method).sign, -expected)
+
+    def test_reversible_scale_limits(self):
+        for size in (math.ulp(0.0), 2.0**-600, 2.0**600, sys.float_info.max):
+            row = ((0, 0), (size, 0), (0, size))
+            self.assertEqual(orient(*row, "filtered"), (1, "exact-range"))
+            self.assertEqual(orient(*row), (1, "scaled-filter"))
+        large = 2.0**900
+        for span, path in ((394, "scaled-filter"), (395, "scaled-filter"), (396, "exact-range")):
+            small = math.ldexp(large, -span)
+            self.assertEqual(orient((0, 0), (large, 0), (0, small)), (1, path))
+
+    def test_normalization_can_destroy_a_sign_without_guard(self):
+        tiny, big = math.ulp(0.0), 2.0**1023
+        row = (0.0, -0.0, big, 0.0, big, tiny)
+        self.assertEqual(oracle(row), 1)
+        self.assertEqual(oracle(tuple(math.ldexp(x, -1024) for x in row)), 0)
+        self.assertEqual(orient(row[:2], row[2:4], row[4:]), (1, "exact-range"))
+
+    def test_overflowed_difference_and_scaled_cancellation(self):
+        big = sys.float_info.max
+        self.assertEqual(orient((-big, -big), (big, -big), (big, big)), (1, "scaled-filter"))
+        n, shift = 2**27, 700
+        b = tuple(math.ldexp(x, shift) for x in (n, n+1))
+        c = tuple(math.ldexp(x, shift) for x in (n+1, n+2))
+        self.assertEqual(orient((0, 0), b, c), (-1, "scaled-exact-cancellation"))
+
+    def test_cli_replays_hex(self):
+        args = [sys.executable, "turnwitness.py", "-0x0p0", "0", "0x1p600", "0", "0", "0x1p600"]
+        record = json.loads(subprocess.check_output(args))
+        self.assertEqual(record["normalized"], {"sign": 1, "path": "scaled-filter"})
+        self.assertEqual(record["filtered"]["path"], "exact-range")
+        replay = json.loads(subprocess.check_output([*args[:2], *record["binary64_hex"]]))
+        self.assertEqual(record, replay)
 
     def test_invalid_cli(self):
         run = subprocess.run([sys.executable, "turnwitness.py", "0", "0", "1", "0", "0", "NaN"],

@@ -53,7 +53,7 @@ def _exact(coords):
 def _evaluate(coords, method):
     if method == "exact":
         return Decision(_exact(coords), "integer")
-    if method not in ("plain", "filtered"):
+    if method not in ("plain", "filtered", "normalized"):
         raise ValueError(f"unknown method {method!r}")
 
     ax, ay, bx, by, cx, cy = coords
@@ -66,14 +66,23 @@ def _evaluate(coords, method):
         return Decision(_sign(det), "float")
 
     if any(d and (abs(d) < LOW or abs(d) > HIGH) for d in (dx, dy, ex, ey)):
+        if method == "normalized":
+            # In this window a shared power-of-two shift is exact for every
+            # coordinate. The narrowest post-shift spacing is at least 2^-448.
+            exponents = [math.frexp(value)[1] for value in coords if value]
+            high = max(exponents)
+            if high - min(exponents) <= 395:
+                scaled = tuple(math.ldexp(value, -high) for value in coords)
+                decision = _evaluate(scaled, "filtered")
+                return Decision(decision.sign, "scaled-" + decision.path)
         return Decision(_exact(coords), "exact-range")
     if abs(det) > MARGIN * (abs(p) + abs(q)):
         return Decision(_sign(det), "filter")
     return Decision(_exact(coords), "exact-cancellation")
 
 
-def orient(a, b, c, method="filtered"):
-    """Return Decision(sign, path) on the binary64 images of three (x, y) pairs."""
+def orient(a, b, c, method="normalized"):
+    """Return Decision(sign, path) on binary64 points. normalized adds exact rescaling."""
     return _evaluate(_points(a, b, c), method)
 
 
@@ -87,7 +96,7 @@ def main(args):
         return 2
     try:
         coords = _points(args[:2], args[2:4], args[4:])
-        decisions = {m: _evaluate(coords, m)._asdict() for m in METHODS}
+        decisions = {m: _evaluate(coords, m)._asdict() for m in (*METHODS, "normalized")}
     except ValueError as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
