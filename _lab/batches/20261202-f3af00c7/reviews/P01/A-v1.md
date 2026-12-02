@@ -1,0 +1,17 @@
+# P01 independent evidence review · V1
+
+2026-12-02 UTC · Reviewer A `/root/review_a` · independent review of problem, hypotheses, prior work and scope. Snapshot `7695ce8a74004e1910cb1d84980c95a15f490c79`. Files were read by listing the commit's project subtree and extracting each blob by object ID with `git cat-file blob`. Tests and new outputs ran in /tmp. This is a V1 review.
+
+## Verdict
+
+The registered algebraic comparisons pass. The teaching goal to identify the interaction responsible for an apparent main effect is only partly served by the main example. It recovers A and leaves BD indistinguishable from CE. The README states this limitation but stops before showing how to resolve it.
+
+## Evidence
+
+I read PREREG.md, reviewed bench.py, study.py, the supplied JSON and CSV output, and ran `python -B study.py --out /tmp/f3-a-fold-v1`. Output was 2,976 trials, 48 summaries and 35 rank checks. `diff results/summary.csv /tmp/f3-a-fold-v1/summary.csv` exited 0. The R3, R3-sign and R4 truth/flip conditions and null negative control match the protocol. Paired sequences and blind candidates share information. The README correctly treats 32 seeds as the replication count. The blind comparison is nearly a design identity when the designer optimizes over the same loss used for scoring. This is a valid teaching demonstration with limited evidence about more general search performance. The preregistration and V0 appear together in 17d77edd, before the V1 study.
+
+For a source-based check I ran `python -B foldover.py /tmp/f3-a-nist.json -o /tmp/f3-a-nist-out.json` with free ABC, generators D=AB,E=AC,F=BC,G=ABC, target D, flip D, effects D=1 and AB=2. Before and after ranks were 8 and 15. Afterward the separately estimable terms were 1,D,AD,BD,CD,DE,DF,DG. AB,CG,EF remained inseparable. This reproduces the NIST result including the six interactions involving X4. Table 3.36 has an X5 minus sign in the header which its numeric rows and the text contradict. Preserve the numeric rows and correct generator E=AC in any comparison. NIST §5.3.3.8.1 Table 3.34 does specify the five-factor baseline. Penn State §8.3 supplies a broader teaching example. The research literature already treats optimal foldover selection, including equivalence classes and minimum aberration. State the narrower objective of this single-target score. [NIST Table 3.34](https://www.itl.nist.gov/div898/handbook/pri/section3/pri3381.htm) · [NIST Table 3.36](https://www.itl.nist.gov/div898/handbook/pri/section3/pri3382.htm) · [Penn State §8.3](https://online.stat.psu.edu/stat503/Lesson08) · [Li and Lin, Technometrics](https://doi.org/10.1198/004017003188618779)
+
+## Requested improvement and reproduction
+
+I enumerated the eight ABC runs with itertools.product, set D=AB and E=AC, constructed an intercept, each main column and all pair products, and stacked the specified sign-reversed copies of the original. Using numpy.linalg.matrix_rank with each column removed in turn gave original rank 8, original+A rank 13 (A estimable, BD and CE inseparable), original+B rank 13 (BD estimable), and original+A+B rank 16 of 16. Thus the data in the sixteen-run teaching example also fit infinitely many BD/CE allocations with the same sum. Supply a budget-labelled worked follow-up, such as three eight-run blocks exposing A, BD and CE separately. Keep this follow-up outside the preregistered eight-run budget and support the result by reading actual run data. Adding the seven-factor source cross-check would put the prior-work comparison on a concrete footing.
