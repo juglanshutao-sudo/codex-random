@@ -58,3 +58,5 @@ python3 experiments/plate_trials.py
 [设计、参照与工作流](docs/design.md) · [阶段记录](STAGES.md) · [V0 原始结果](evidence/v0-projection.json) · [V1 点对实测](evidence/v1-verification.json) · [许可证](LICENSE)
 
 项目批次 20261202-8fd9f3ac07，P16。负责人 `/root/p16`。源码与原创示例采用 MIT 许可。
+
+[独立评审、反例与复验记录](../_lab/batches/20261202-8fd9f3ac07/reviews/P16/)

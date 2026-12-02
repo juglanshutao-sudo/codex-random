@@ -83,3 +83,5 @@ python3 tests/check_midi.py
 第二条需要 JDK 17+，用 Java Sound 解码实际 SMF。普通谱校验 222 对音符与三次喊令 tick。个人谱另外用手写的相邻交换对重建 SBS 的所有行，核对 6 号的 37 行走位、音色和提示声；再取消预设改跟 1 号，确认整段没有喊令提示。Python 测试也从 CLI 重导五个文件与样例逐字节对照。参见 [阶段记录](evidence/stages.md)。
 
 项目负责人为 P09。notation.py 编译换位，tower.py 负责触段、证明与导出。源码、原创文档与生成的样例采用 [MIT 许可证](LICENSE)。引用网站的资料仍按原站条款使用。
+
+[独立评审、反例与复验记录](../_lab/batches/20261202-8fd9f3ac07/reviews/P09/)

@@ -16,11 +16,35 @@
   "claim_sequence": 102,
   "coordination_commit": "53696282a16ee0cac2bb663534ac790f1d99a23b",
   "status": "in_review",
-  "version": "V1",
+  "version": "V3",
   "exploration": false,
-  "demand_evidence": [],
-  "references": [],
-  "review": [],
-  "evidence": [],
-  "v1_commit": "4db533c2cb29955ef9c1a1fca62c7ef8a15b2989"
+  "demand_evidence": [
+    "canvas-folio--8fd9--p06/CHARTER.md",
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P06/workflow_review.md"
+  ],
+  "references": [
+    "https://lab.library.universiteitleiden.nl/working-with-data/enriching-resources/enrichment/",
+    "https://iiif.io/api/presentation/3.0/",
+    "https://iiif.io/api/cookbook/recipe/0009-book-1/",
+    "https://iiif.io/api/cookbook/recipe/0231-transcript-meta-recipe/",
+    "https://github.com/iiif-prezi/iiif-prezi3"
+  ],
+  "review": "../_lab/batches/20261202-8fd9f3ac07/reviews/P06/workflow_review.md",
+  "evidence": [
+    "canvas-folio--8fd9--p06/evidence/V3-consumer.txt",
+    "canvas-folio--8fd9--p06/evidence/V3-browser.txt",
+    "canvas-folio--8fd9--p06/evidence/mirador-west.png"
+  ],
+  "v1_commit": "4db533c2cb29955ef9c1a1fca62c7ef8a15b2989",
+  "verified_code_commit": "86180b4f089474cdd533a21158bff441440ad859",
+  "run": "python3 folio.py check demo",
+  "demo": "demo/manifest.json",
+  "reviews": [
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P06/workflow_review.md"
+  ],
+  "reviewers": [
+    "/root/workflow_review"
+  ],
+  "comparison_document": "CHARTER.md",
+  "preview": "evidence/mirador-west.png"
 }

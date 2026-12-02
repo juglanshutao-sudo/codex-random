@@ -77,3 +77,5 @@ python -m unittest -v
 ## 目录与复现依据
 
 [阶段与验收](STAGES.md) · [需求、算法参照与数据许可](SOURCES.md) · [模型与 CLI](trail.py) · [合成器](fixtures.py) · [独立留出脚本](study.py) · [逐点错配](evidence/study/original.json) · [完整备选路径的穷举校验](test_trail.py)
+
+[独立评审、反例与复验记录](../_lab/batches/20261202-8fd9f3ac07/reviews/P12/)
