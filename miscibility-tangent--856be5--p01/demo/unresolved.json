@@ -1,0 +1,42 @@
+{
+  "boundaries": {
+    "chi": 2.01,
+    "nodes": 9,
+    "binodal_left": 0.43903694325558595,
+    "binodal_right": 0.560963056744414,
+    "spinodal_left": 0.4647327192070705,
+    "spinodal_right": 0.5352672807929295,
+    "grid_left": null,
+    "grid_right": null,
+    "grid_status": "unresolved",
+    "endpoint_error": null,
+    "missed_width": 0.05139155190296907,
+    "missed_fraction": 0.4214974990380383
+  },
+  "chi": 2.01,
+  "nodes": 9,
+  "bulk": 0.5,
+  "homogeneous_state": "unstable",
+  "grid": {
+    "phases": 1,
+    "x_left": 0.5,
+    "x_right": null,
+    "fraction_left": 1.0,
+    "fraction_right": 0.0,
+    "f_hom": -0.19064718055994534,
+    "f_equilibrium": -0.19064718055994534,
+    "gain": 0.0,
+    "mass_residual": 0.0
+  },
+  "continuous": {
+    "phases": 2,
+    "x_left": 0.43903694325558595,
+    "x_right": 0.560963056744414,
+    "fraction_left": 0.5,
+    "fraction_right": 0.5,
+    "f_hom": -0.19064718055994534,
+    "f_equilibrium": -0.1906658186714637,
+    "gain": 1.863811151836016e-05,
+    "mass_residual": 0.0
+  }
+}

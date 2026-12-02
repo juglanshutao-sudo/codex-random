@@ -1,0 +1,29 @@
+{
+  "low": 0,
+  "high": 8,
+  "start": 4,
+  "slope": 0.9,
+  "guess": 0.5,
+  "lapse": 0.02,
+  "discard": 2,
+  "thresholds": [
+    1,
+    4,
+    7.5
+  ],
+  "budgets": [
+    40,
+    100
+  ],
+  "steps": [
+    0.5,
+    1
+  ],
+  "fit_multipliers": [
+    1,
+    0.5
+  ],
+  "repetitions": 300,
+  "bootstrap": 2000,
+  "seed": 20261202
+}
