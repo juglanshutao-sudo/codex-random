@@ -80,3 +80,27 @@ class Reports(unittest.TestCase):
     def test_no_files_has_actionable_failure(self):
         self.scan(2)
         self.assertFalse(self.report.exists())
+
+    def test_independent_ffmpeg_six_channel_export(self):
+        wav = ENTRY.parent / 'examples/interop/surround.wav'
+        (self.day/'surround.wav').write_bytes(wav.read_bytes())
+        self.scan(0)
+        clip = self.rows('clips')[0]
+        self.assertEqual([clip[k] for k in ('format','channels','container_bits','valid_bits','channel_mask',
+                          'frames','duration_fraction','start_sample')], ['0xfffe','6','24','24','0x0000003f','6000','1/8','216000000'])
+        self.assertEqual(len(self.rows('channels')),6)
+        self.assertFalse(any(x['recorder_input'] for x in self.rows('channels')))
+
+    def test_extensible_subtype_and_extension_length_checked(self):
+        raw = (ENTRY.parent/'examples/interop/surround.wav').read_bytes()
+        for name, pos, value in [('float',44,b'\x03'),('short',36,b'\x02'),('overlong',36,b'\xff'),
+                                 ('precision',38,b'\x20')]:
+            (self.day/(name+'.wav')).write_bytes(raw[:pos]+value+raw[pos+1:])
+        self.scan(1)
+        self.assertTrue(all(not row['frames'] and row['status']=='error' for row in self.rows('clips')))
+
+    def test_interrupted_scan_does_not_claim_absence(self):
+        raw = riff(fmt(), chunk(b'data', bytes(40)), chunk(b'iXML', xml))
+        (self.day/'cut.wav').write_bytes(raw[:-1])
+        self.scan(1)
+        self.assertEqual(self.rows('clips')[0]['ixml_state'],'unverified')

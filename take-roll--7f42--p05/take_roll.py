@@ -8,6 +8,7 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 from collections import defaultdict
+from contextlib import ExitStack
 from fractions import Fraction
 from pathlib import Path
 
@@ -41,11 +42,12 @@ def chunks(stream, size):
 
 
 TABLES = {
-    'clips': 'file status project tape scene take circled note description originator originator_ref date origination_time start_sample channels rate_hz container_bits frames duration_fraction duration_s format ixml_state bext_state',
+    'clips': 'file status project tape scene take circled note description originator originator_ref date origination_time start_sample channels rate_hz container_bits valid_bits channel_mask frames duration_fraction duration_s format ixml_state bext_state',
     'channels': 'file file_channel recorder_input name function',
     'sources': 'file file_channel field value source offset',
     'diagnostics': 'file severity code offset detail',
 }
+PCM_SUBTYPE = bytes.fromhex('01000000 0000 1000 8000 00aa00389b71')
 MAX_XML = 4 * 1024 * 1024
 PRODUCTION_FIELDS = {'project': 'PROJECT', 'tape': 'TAPE', 'scene': 'SCENE', 'take': 'TAKE',
                      'circled': 'CIRCLED', 'note': 'NOTE'}
@@ -77,13 +79,28 @@ class Clip:
         dest[field] = value
         self.trace(field, value, source, offset, dest.get('file_channel', ''))
 
-    def technical(self, header, offset, data):
+    def technical(self, header, offset, size, data):
         if len(header) < 16:
             self.issue('error', 'FMT_SHORT', 'fmt chunk is shorter than 16 bytes', offset)
             return
         tag, count, rate, byte_rate, align, bits = struct.unpack_from('<HHIIHH', header)
         self.put(self.row, 'format', f'0x{tag:04x}', 'fmt.wFormatTag', offset)
-        if tag != 1:
+        if tag == 0xfffe:
+            if len(header) < 40:
+                self.issue('error','EXTENSIBLE_SHORT','Extensible fmt needs its full 40-byte header',offset)
+                return
+            extension, precision, mask = struct.unpack_from('<HHI',header,16)
+            if extension < 22 or extension > size-18 or precision == 0 or precision > bits:
+                self.issue('error','EXTENSIBLE_LAYOUT','Invalid cbSize or valid bits in extensible fmt',offset)
+                return
+            if header[24:40] != PCM_SUBTYPE:
+                self.issue('error','FORMAT_UNSUPPORTED','Extensible subformat is outside integer PCM',offset+24)
+                return
+            self.put(self.row,'valid_bits',precision,'fmt.Samples.wValidBitsPerSample',offset+18)
+            self.put(self.row,'channel_mask',f'0x{mask:08x}','fmt.dwChannelMask',offset+20)
+            if mask and mask.bit_count() != count:
+                self.issue('warning','SPEAKER_MASK','Speaker mask bit count differs from channel count',offset+20)
+        elif tag != 1:
             self.issue('error', 'FORMAT_UNSUPPORTED', f'Format tag 0x{tag:04x} is outside supported integer PCM', offset)
             return
         if not (0 < count <= 1024 and rate > 0 and bits in (8,16,24,32) and
@@ -215,13 +232,16 @@ class Clip:
                         found[kind] = (offset,length)
             except InvalidWave as exc:
                 self.issue('error','RIFF_STRUCTURE',str(exc))
+                for kind, field in ((b'iXML','ixml_state'),(b'bext','bext_state')):
+                    if kind not in found:
+                        self.row[field] = 'unverified'
             for kind in (b'fmt ', b'data'):
                 if kind not in found:
                     self.issue('error','REQUIRED_CHUNK',f'Missing valid {kind!r} chunk')
             if found.get(b'fmt '):
                 offset, length = found[b'fmt ']
                 stream.seek(offset)
-                self.technical(stream.read(min(length,40)),offset,found.get(b'data'))
+                self.technical(stream.read(min(length,40)),offset,length,found.get(b'data'))
             for kind, field in ((b'bext','bext_state'),(b'iXML','ixml_state')):
                 if kind not in found:
                     continue
@@ -284,7 +304,6 @@ def report(source, destination):
     destination.parent.mkdir(parents=True, exist_ok=True)
     staging = Path(tempfile.mkdtemp(prefix='.take-roll-', dir=destination.parent))
     counts = dict(ok=0, warning=0, error=0)
-    from contextlib import ExitStack
     try:
         with ExitStack() as opened:
             writers = {}

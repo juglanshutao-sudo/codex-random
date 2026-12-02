@@ -26,7 +26,7 @@ python3 take_roll.py examples/day roll-day
 
 ## 支持范围与参照
 
-读取小端 RIFF/WAVE、整数 PCM（8/16/24/32 位整字节、最多 1024 声道）、BEXT 固定头常用字段、无命名空间 BWFXML 的场记与 TRACK_LIST。音频以 seek 跳过；单个 iXML 限制 4 MiB。XML 格式错误、缺少场/条、轨道数与映射歧义均有诊断。RF64、BW64、压缩音频与厂商专属标签需要其他检查。样例是原创合成音，尚未在录音机实录档案或 Avid 回写流程上验证。
+读取小端 RIFF/WAVE、整数 PCM（8/16/24/32 位整字节、最多 1024 声道）、WAVE_FORMAT_EXTENSIBLE 的整数 PCM 子格式、BEXT 固定头常用字段、无命名空间 BWFXML 的场记与 TRACK_LIST。音频以 seek 跳过；单个 iXML 限制 4 MiB。XML 格式错误、缺少场/条、轨道数与映射歧义均有诊断。RF64、BW64、压缩音频与厂商专属标签需要其他检查。样例是原创合成音，尚未在录音机实录档案或 Avid 回写流程上验证。
 
 | 参照与依据 | 借鉴及当前差距 |
 | --- | --- |
@@ -43,6 +43,8 @@ python3 examples/make_day.py generated-day
 python3 take_roll.py generated-day generated-report
 ffprobe -v error -show_entries stream=codec_name,channels,sample_rate,duration_ts,time_base -of json "examples/day/Unit A/12B-03.wav"
 ```
+
+另有 [FFmpeg 生成的六声道 24 位文件](examples/interop/surround.wav)和[对应报告](examples/interop-report/clips.csv)。运行 `sh examples/make_surround.sh new-surround.wav` 可重新生成。扩展头提供有效位宽和扬声器掩码，掩码描述声道布局，录音机输入号仍取自 iXML。扫描因损坏中断后，尚未定位的元数据标为 `unverified`。
 
 测试从磁盘生成声音文件，调用 CLI，再用 CSV 解析器重新打开输出；ffprobe 为可选的独立技术参数对照。样例生成器只接受新的目录。[阶段记录](evidence/stages.md)列出实现变化、验收证据和剩余检查。
 

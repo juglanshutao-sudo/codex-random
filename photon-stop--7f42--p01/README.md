@@ -27,10 +27,13 @@ python photon.py restore evidence/example-counts.npy --sigma 1.8 --exposure 0.5 
 ## 复现实验
 
 ```sh
-python -m unittest -v test_model
+python -m unittest -v test_model test_entry
 python probe.py
 python experiment.py --out out/main
 python experiment.py --boundary reflect --out out/reflected
+python stability.py --main out/main --out out/stability
+python audit.py out/main
+python audit.py out/reflected
 ```
 
 完整研究在 48×48 图像上使用三个结构族、三档光量和三种核宽。每个结构族和光量有 12 张独立开发图及 32 张独立留出图。三个核重用同一幅图和同一次拆分。固定规则在开发集锁定，按每像素 0.5、2、8 个光子分别选 1、3、8 步。另有固定 10 步、直接使用曝光校正观测、能看到真值的逐图 oracle。评价包含 13 个候选步数、完整数据重估的对象归一化 MSE、oracle 差距和窄线对比度。加 `--quick` 可先验证命令，只运行每档 2 张开发和 3 张留出图。
@@ -42,6 +45,12 @@ python experiment.py --boundary reflect --out out/reflected
 | 1.2 | 0.14567 | 0.15158 | −3.90%（−11.20% 至 +7.01%） | 支持增损 ≤10% |
 
 原始模拟独立生成，没有输入外部成像数据。Poisson 拆分成分的独立性条件于潜在真图，在多种核及停止步数之间重复使用同一图会产生相关性。区间按图像成对、按结构和光量分层重抽样，只反映本套留出场景的不确定性。输入假定已知空间不变 PSF、线性探测和 Poisson 计数。没有测试真实仪器、读出噪声、饱和、PSF 估计、非平稳模糊或临床图像。oracle 仅在候选的 1 至 64 步内最优。
+
+## 边界与拆分敏感性
+
+将真图四周各反射填充 12 像素后成像，裁回原始视野后抽样。重建将观测及其拆分分别反射填充，用原始视野评价验证似然，再用中央 36×36 区域评价对象误差。复制到外侧的像素只用于近似边界，未计作新的验证观测。这个次要实验重新校准同一方案的开发基线，三组相对误差依次为 +4.19%、+2.06%、−4.64%，判定与主实验一致。[边界实验原始结果](evidence/reflected/summary.json)
+
+对每张主实验留出图另作四次二项拆分，包括原拆分共五次。低估、正确、高估核宽时，分别有 38.9%、71.9%、84.7% 的图像出现多个不同停点。在核宽高估组，平均五条验证曲线再选步，将对象平均误差相对原一次拆分降低 9.80%（探索性 95% 区间为降低 3.41% 至 18.50%）。上图窄线的五个停点为 64、2、1、1、3，均值曲线选择第 2 步，NMSE 从 2.181 降至 0.188。五次拆分共用同一观测，只以独立图像计数。此结果在同一留出集上探索，未经过第二套新数据确认。[逐图五次拆分](evidence/stability/split-trials.csv) · [所有候选损失](evidence/stability/split-nll.npz) · [探索性区间](evidence/stability/summary.json)
 
 ## 证据和出处
 

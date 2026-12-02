@@ -57,7 +57,7 @@ def plot_case(path, panels, nll, errors, decision, title):
 def run_case(data, op, exposure, out, title):
     counts, fit, valid, truth = data
     loss = validation_curve(fit, valid, op)
-    idx = int(np.argmin(loss))
+    idx = int(np.argmin(loss)) if valid.any() and fit.any() and np.isfinite(loss).any() else 0
     selected = STEPS[idx]
     estimates = {k: x/exposure for k, x, _ in richardson_lucy(counts, op)}
     reconstruction = estimates[selected]
