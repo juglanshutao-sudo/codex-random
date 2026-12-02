@@ -1,0 +1,6 @@
+V1 baseline. Empty table offers:
+cup None
+paper None
+chair {'kind': 'open', 'action': '翻开公用摆台页。等两人都点头，举一指。望着椅背，像在一排人里核对一个背影。', 'line': '渡口拆之前，我再点一遍。陆秀禾。到的回一声。'}
+First four events: ['open', 'place', 'place', 'seal']
+Expected: cup and paper nod, chair waits.

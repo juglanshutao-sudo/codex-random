@@ -13,15 +13,26 @@ def offer(card, table):
         return None
     scene = card["acts"][act - 1]
     phase = table["phase"]
-    if phase == "ready" and who == "chair":
+    if phase == "ready" and act == 1 and who in HANDS and who not in table["ready"]:
+        return {"kind": "ready", "action": card["ready"]}
+    if phase == "ready" and who == "chair" and (act > 1 or set(table["ready"]) == set(HANDS)):
         return {"kind": "open", "action": scene["opening"], "line": scene["call"]}
+    if phase == "calling" and who == "chair":
+        return {"kind": "cue", "action": "开场句结束，点头放行。举指保持。"}
     if phase == "open":
-        if who in HANDS and who not in table["marks"]:
+        if who in HANDS and not table["saw_cue"] and who not in table["asking"]:
+            return {"kind": "ask", "action": "仍举着幕号，我没看见点头。指一下收凳人。"}
+        if who == "chair" and table["asking"]:
+            return {"kind": "repeat", "action": "保持原幕，再点头一次。已经送过的记号留在原处。"}
+        if who in HANDS and table["saw_cue"] and who not in table["marks"]:
             other = next(hand for hand in HANDS if hand != who)
             line = scene["second"] if other in table["marks"] else scene["first"]
             return {"kind": "place", "action": scene["action"], "line": line, "rest": scene["rest"]}
         if who == "chair" and set(table["marks"]) == set(HANDS):
-            return {"kind": "seal", "action": scene["action"], "line": scene["seal"]}
+            cue = scene["silent_hold"] if table["quiet"] else scene["hold"]
+            return {"kind": "hold", "action": cue}
+    if phase == "holding" and who == "chair":
+        return {"kind": "seal", "action": scene["action"], "line": scene["seal"]}
     if phase == "joining":
         if who not in table["grips"]:
             return {"kind": "grip", "action": "捏住自己面前的桌沿，保持。"}

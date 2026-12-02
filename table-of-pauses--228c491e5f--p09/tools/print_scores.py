@@ -124,44 +124,55 @@ class Sheet:
         self.map(y)
         self.words(X+194, y+8, "值班室的桌子", 288, 12, GREEN, True)
         self.words(X+194, y+32, data["equipment"], 287, 10)
-        y = self.words(X, y+110, data["setup"], SPAN, 10) + 7
+        y = self.words(X, y+110, data["setup"], SPAN, 11.5) + 12
         for label, text in data["rules"]:
             self.rule(X, y, SPAN, "#a7b6af")
-            self.words(X, y+5, label, 43, 10.7, GREEN, True)
-            y = self.words(X+49, y+5, text, SPAN-49, 10.7) + 7
-        y = self.words(X, y+2, "无声排演　" + data["access"], SPAN, 10.3, SMALL)
+            self.words(X, y+6, label, 43, 12, GREEN, True)
+            y = self.words(X+49, y+5, text, SPAN-49, 11.8) + 10
+        y = self.words(X, y+2, "无声排演　" + data["access"], SPAN, 11.5, SMALL)
         self.footer("摆台后把各自的私谱收在自己一侧。", "空椅　/　1 · 2", y)
 
     def private(self, card):
         tone = card["color"]
         self.header("渡口交接簿　/　只供本人", "私谱　·　" + card["object"], tone)
-        self.words(X, 67, card["name"], 240, 37, bold=True, face=SERIF)
-        self.words(X+175, 93, card["surname"], 190, 16, face=SERIF)
-        self.box(X, 141, 3, 70, tone)
-        y = self.words(X+12, 140, card["memory"], SPAN-14, 11.7, face=SERIF)
-        y = self.words(X+12, y+2, card["charge"], SPAN-14, 10.8, face=SERIF)
+        self.words(X, 64, card["name"], 240, 34, bold=True, face=SERIF)
+        self.words(X+148, 84, card["surname"], 190, 16, face=SERIF)
+        self.box(X, 120, 3, 48, tone)
+        y = self.words(X+13, 118, card["memory"], SPAN-15, 11.8, face=SERIF)
+        y = self.words(X+13, y+2, card["charge"], SPAN-15, 10.8, face=SERIF)
         cup_paper = card["id"] != "chair"
-        cue = ("选句看起手时对方的记号。动作和台词完毕再送自己的记号。" if cup_paper
-               else "开幕句后点头。合幕句后平掌。三只手捏桌沿后举拳。")
-        y = self.words(X, max(214, y+5), cue, SPAN, 10, tone, True) + 13
+        y = self.words(X, max(173, y+5), card["ready"], SPAN, 11.3, tone, True) + 7
+        cue = ("看见收凳人句毕点头再起手。看对方记号在外侧还是桌心，选下面一句。" if cup_paper
+               else "开场句后点头。两枚记号都到才领停顿，合幕句后平掌，三手捏沿再举拳。")
+        y = self.words(X, y, cue, SPAN, 11.4, tone) + 10
         for numeral, act in zip(("I", "II", "III"), card["acts"]):
-            self.rule(X, y, SPAN, tone, 1.1)
-            self.words(X, y+5, numeral, 28, 12, tone, face=SERIF)
-            y = self.words(X+31, y+1, act["title"], 400, 17.5, tone, True, SERIF) + 3
-            def speech(label, key, y):
-                self.words(X, y+2.4, label, 42, 8.7, tone, True)
-                return self.words(X+43, y, act[key], SPAN-43, 12.8, face=SERIF) + 2
+            self.rule(X, y, SPAN, tone, 1.4)
+            self.words(X, y+5, numeral, 28, 13, tone, face=SERIF)
+            y = self.words(X+31, y+1, act["title"], 400, 19, tone, True, SERIF) + 3
+
+            def direction(label, words, top):
+                self.words(X, top, label, 49, 10.2, tone, True)
+                return self.words(X+53, top, words, SPAN-53, 12.1) + 3
+
+            def speech(label, key, top):
+                self.words(X, top+3, label, 48, 10.3, tone, True)
+                return self.words(X+53, top, act[key], SPAN-53, 14.8, face=SERIF) + 2
+
             if cup_paper:
-                y = self.words(X, y, act["action"], SPAN, 10.7) + 2
-                y = speech("尚未", "first", y)
-                y = speech("已经", "second", y)
-                y = self.words(X, y+1, "余拍　" + act["rest"], SPAN, 9.8, SMALL)
+                y = direction("起　手", act["action"], y)
+                y = speech("尚　未", "first", y)
+                y = speech("已　经", "second", y)
+                y = direction("余　拍", act["rest"], y + 2)
+                y += 16
             else:
-                y = self.words(X, y, act["opening"], SPAN, 10.7) + 2
+                y = direction("举　指", act["opening"], y)
                 y = speech("开幕句", "call", y)
-                y = self.words(X, y+1, act["action"], SPAN, 10.7) + 2
+                y = direction("等一拍", act["hold"], y)
+                if act["hold"] != act["silent_hold"]:
+                    y = direction("无　声", act["silent_hold"], y)
+                y = direction("收　势", act["action"], y)
                 y = speech("合幕句", "seal", y)
-            y += 16
+                y += 6
         self.footer("三次松手，第四把椅子留在原处。", "空椅　/　2 · 2", y)
 
     def notes(self, data):
