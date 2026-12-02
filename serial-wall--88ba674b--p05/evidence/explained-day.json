@@ -1,0 +1,43 @@
+{
+  "key": "id:archive",
+  "coverage_depth": "fulltext",
+  "date": "2024-02-01",
+  "as_of": "2024-03-15",
+  "status": "gained",
+  "period": [
+    "2024-01-01",
+    "2024-02-14"
+  ],
+  "support": {
+    "old_definite": [],
+    "old_possible": [],
+    "new_definite": [
+      "new:6"
+    ],
+    "new_possible": [
+      "new:6"
+    ]
+  },
+  "source_rows": {
+    "new:6": {
+      "filename": "scenario-new.tsv",
+      "file_sha256": "1367630aa79864b32d9fbd9588f3a3b17221ed07aab07555813a34a66b0ecb8e",
+      "fields": {
+        "publication_title": "Archive Letters",
+        "print_identifier": "",
+        "online_identifier": "2434-561X",
+        "date_first_issue_online": "2004-01-01",
+        "num_first_vol_online": "",
+        "num_first_issue_online": "",
+        "date_last_issue_online": "",
+        "num_last_vol_online": "",
+        "num_last_issue_online": "",
+        "title_id": "archive",
+        "embargo_info": "R10Y;P30D",
+        "coverage_depth": "fulltext",
+        "publication_type": "serial"
+      },
+      "review": []
+    }
+  }
+}

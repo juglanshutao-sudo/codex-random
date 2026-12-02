@@ -155,6 +155,11 @@ def identities(rows, policy):
         by_side = {s: set().union(*(r.identifiers for r in result if r.side == s)) for s in ("old", "new")}
         if all(by_side.values()) and by_side["old"].isdisjoint(by_side["new"]):
             flags.add("candidate titles carry disjoint ISSNs")
+        for field in ISSN_FIELDS:
+            old = {issn(r.get(field)) for r in result if r.side == "old"} - {None}
+            new = {issn(r.get(field)) for r in result if r.side == "new"} - {None}
+            if old and new and old != new:
+                flags.add(f"changed {field}: {','.join(sorted(old))} -> {','.join(sorted(new))}")
         ids = sorted({r.get("title_id") for r in result if r.get("title_id")})
         nums = sorted(set.union(*by_side.values()))
         if policy == "same-package" and len(ids) == 1:

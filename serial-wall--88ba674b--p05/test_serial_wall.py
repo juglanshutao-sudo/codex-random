@@ -97,6 +97,16 @@ class TestMechanisms(unittest.TestCase):
         self.assertEqual(date.fromordinal(p[0]), date(2024,2,1))
         self.assertEqual(date.fromordinal(d[0]), date(2024,2,29))
 
+    def test_electronic_identity_changes_despite_shared_print_id(self):
+        shared = {"print_identifier":"2049-3630"}
+        before = row("old", online_identifier="1476-4687", **shared)
+        after = row("new", online_identifier="2434-561X", **shared)
+        changes, review, _ = reconcile([before, after], META, "same-package", TODAY, WINDOW)
+        self.assertEqual({r[4] for r in changes}, {"uncertain"})
+        self.assertEqual({r[1] for r in review if "changed online_identifier" in r[3]}, {before.ref, after.ref})
+        partial = row("new", online_identifier="", **shared)
+        self.assertFalse(list(identities([before, partial], "same-package"))[0][2])
+
     def test_identity(self):
         self.assertEqual(issn("2434561x"), "2434-561X")
         self.assertIsNone(issn("2049-3631"))
