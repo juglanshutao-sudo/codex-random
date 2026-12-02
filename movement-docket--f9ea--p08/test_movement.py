@@ -56,6 +56,7 @@ class MovementUse(unittest.TestCase):
         self.assertEqual({x["round"] for x in clashes[0]["sites"]}, {2})
 
     def test_copy_resolves_only_physical_clash(self):
+        self.config["copies"] = {"main": "1-25", "blue": "6-10"}
         self.rows[4].update(boards="6-10", copy="blue")
         codes = {f["code"] for f in self.report(1)["findings"]}
         self.assertIn("repeat-board", codes)
@@ -111,3 +112,83 @@ class MovementUse(unittest.TestCase):
                 self.assertEqual(res.returncode, 2)
                 self.assertIn("line 2", res.stderr)
                 self.assertNotIn("Traceback", res.stderr)
+
+    def test_declared_copy_inventory_checks_identity_and_board_range(self):
+        self.config["copies"] = {"main": "1-25", "temp": "1-2"}
+        self.rows[0]["copy"] = "typo"
+        res = self.run_cli()
+        self.assertEqual(res.returncode, 2)
+        self.assertIn("line 2", res.stderr)
+        self.assertIn("typo", res.stderr)
+        self.rows[0]["copy"] = "temp"
+        res = self.run_cli()
+        self.assertEqual(res.returncode, 2)
+        self.assertIn("3-5", res.stderr)
+
+    def test_relay_requires_existing_copy_and_boards(self):
+        self.config["copies"] = {"main": "1-24"}
+        res = self.run_cli()
+        self.assertEqual(res.returncode, 2)
+        self.assertIn("relay", res.stderr)
+        self.assertIn("25", res.stderr)
+
+    def test_legacy_copy_mode_visible_in_audit(self):
+        self.config.pop("copies", None)
+        self.assertEqual(self.report()["copy_inventory"], "unchecked")
+
+    def test_public_ebu_comparison_tracks_earlier_exposure_and_innocent_opponents(self):
+        res = call("compare", EX/"ebu-relay.json", EX/"ebu-guide.csv", EX/"ebu-misplaced.csv", "--format", "json")
+        self.assertEqual(res.returncode, 1, res.stderr)
+        result = json.loads(res.stdout)
+        self.assertEqual(len(result["changes"]), 1)
+        change = result["changes"][0]
+        self.assertEqual((change["round"], change["table"], change["fields"]), (2, "4", ["boards"]))
+        self.assertEqual({(x["pair"], x["round"], x["table"], x["opponent"], tuple(x["boards"]))
+                          for x in result["replay_risk"]},
+                         {("4", 3, "4", "10", (16,17,18)), ("11", 6, "8", "8", (16,17,18))})
+        self.assertEqual(result["observed"]["pairs"]["4"]["missing"], [13,14,15])
+
+    def test_unchanged_compare_and_changed_orientation(self):
+        res = call("compare", EX/"howell.json", EX/"howell.csv", EX/"howell.csv", "--format", "json")
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertEqual(json.loads(res.stdout)["changes"], [])
+        changed = self.dir/"arrow.csv"
+        changed.write_text((EX/"howell.csv").read_text().replace("1,1,6,1,", "1,1,1,6,"))
+        res = call("compare", EX/"howell.json", EX/"howell.csv", changed, "--format", "json")
+        self.assertEqual(res.returncode, 1)
+        report = json.loads(res.stdout)
+        self.assertEqual(report["observed"]["errors"], 0)
+        self.assertEqual(report["changes"][0]["fields"], ["ns","ew"])
+
+    def test_compare_preserves_all_rows_in_duplicate_table(self):
+        changed = self.dir/"collision.csv"
+        changed.write_text((EX/"howell.csv").read_text().replace("1,2,5,2,", "1,1,5,2,"))
+        res = call("compare", EX/"howell.json", EX/"howell.csv", changed, "--format", "json")
+        self.assertEqual(res.returncode, 1)
+        changes = json.loads(res.stdout)["changes"]
+        self.assertEqual([len(c["observed"]) for c in changes], [2,0])
+
+    def test_bad_reference_refused_and_relay_notice_prints(self):
+        res = call("compare", EX/"howell.json", EX/"misdeal.csv", EX/"howell.csv")
+        self.assertEqual(res.returncode, 2)
+        self.assertIn("reference", res.stderr)
+        card = self.run_cli("cards","--pair","1")
+        self.assertIn("Share", card.stdout)
+
+    def test_planned_rematch_is_information_with_fresh_deals(self):
+        self.config = dict(name="Two-round lesson", pairs=["N", "E"], tables=["A"], rounds=2, boards="1-4",
+                           copies={"main":"1-4"}, rematches=[dict(pairs=["E","N"], rounds=[1,2])])
+        self.rows = [dict(round="1",table="A",ns="N",ew="E",boards="1-2",copy="main"),
+                     dict(round="2",table="A",ns="E",ew="N",boards="3-4",copy="main")]
+        self.assertEqual([f["code"] for f in self.report()["findings"]], ["rematch"])
+        self.rows[1]["boards"] = "2-3"
+        self.assertIn("repeat-board", {f["code"] for f in self.report(1)["findings"]})
+
+    def test_partial_movement_and_record_order(self):
+        self.config["rounds"] = 4
+        self.config["targets"] = {pair: "1-20" for pair in self.config["pairs"]}
+        self.config.pop("relays")
+        self.rows = list(reversed(self.rows[:12]))
+        self.assertEqual(self.report()["pairs"]["6"]["seen"], list(range(1,21)))
+        res = self.run_cli("cards","--pair","1","--format","csv")
+        self.assertEqual([r["round"] for r in csv.DictReader(io.StringIO(res.stdout))],list("1234"))

@@ -6,7 +6,6 @@ import json
 import os
 import sys
 import tempfile
-from collections import deque
 from dataclasses import dataclass
 from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
@@ -156,7 +155,36 @@ def bundles(eligible, weights, term, budget):
                 stack.append((j + 1, mask | (1 << idx), total, count + 1))
 
 
-def solve(model, limit=500000):
+def optimal_choices(target, predecessors, ids, rows, depth):
+    """Walk only edges of shortest complete plans, maintaining suffix path counts."""
+    ways = {target: 1}
+    allowed = {cid: set() for cid in ids}
+    preferred = {}
+    for semester in range(depth, 0, -1):
+        earlier = {}
+        for after, suffix_count in ways.items():
+            for before in predecessors[after]:
+                earlier[before] = earlier.get(before, 0) + suffix_count
+                mask = after[0] ^ before[0]
+                picked = tuple(i for i in range(len(ids)) if mask >> i & 1)
+                for i in picked:
+                    allowed[ids[i]].add(semester)
+                # Among optimal continuations prefer more work now, then stable course IDs.
+                score = (-sum(rows[i].credits for i in picked), -len(picked), picked)
+                if before not in preferred or score < preferred[before][0]:
+                    preferred[before] = (score, after)
+        ways = earlier
+    node = (0, 0)
+    chain = {node: None}
+    while node != target:
+        following = preferred[node][1]
+        chain[following] = node
+        node = following
+    return chain, {"schedule_count": str(ways[(0, 0)]),
+                   "possible_semesters": {k: sorted(v) for k, v in allowed.items()}}
+
+
+def solve(model, limit=500000, alternatives=False):
     base = {"catalog_sha256": model.digest}
     if reasons := blockers(model):
         return {**base, "status": "infeasible", "reasons": reasons}
@@ -168,29 +196,45 @@ def solve(model, limit=500000):
     offerings = [[i for i, row in enumerate(rows) if t.name in row.offered] for t in model.calendar]
     target = (1 << len(ids)) - 1
     initial = (0, 0)
-    queue = deque([initial])
+    frontier = [initial]
     parents = {initial: None}
+    predecessors = {}
     budget = Budget(limit)
+    depth = 0
+    goal = initial if not target else None
     try:
-        while queue:
-            node = queue.popleft()
-            done, phase = node
-            if done == target:
-                break
-            term = model.calendar[phase]
-            eligible = [i for i in offerings[phase] if not (done >> i & 1)
-                        and (done & requires[i]) == requires[i]]
-            following = (phase + 1) % len(model.calendar)
-            for selected in bundles(eligible, weights, term, budget):
-                key = (done | selected, following)
-                if key not in parents:
-                    parents[key] = node
-                    queue.append(key)
-        else:
-            raise RuntimeError("acyclic individually schedulable curriculum must have a serial plan")
+        while goal is None:
+            following = {}
+            depth += 1
+            for node in frontier:
+                done, phase = node
+                term = model.calendar[phase]
+                eligible = [i for i in offerings[phase] if not (done >> i & 1)
+                            and (done & requires[i]) == requires[i]]
+                next_phase = (phase + 1) % len(model.calendar)
+                for selected in bundles(eligible, weights, term, budget):
+                    key = (done | selected, next_phase)
+                    if key in parents:
+                        continue
+                    following.setdefault(key, node)
+                    if alternatives:
+                        predecessors.setdefault(key, []).append(node)
+                    if key[0] == target:
+                        goal = key
+                        if not alternatives:
+                            break
+                if goal is not None and not alternatives:
+                    break
+            if not following:
+                raise RuntimeError("expected a serial plan after checking acyclicity and capacities")
+            parents.update(following)
+            frontier = following
     except SearchLimit:
         return {**base, "status": "limit", "bundle_limit": limit, "bundles_checked": budget.used,
-                "states_discovered": len(parents)}
+                "states_discovered": len(parents) + len(following)}
+    node = goal
+    if alternatives:
+        parents, base["alternatives"] = optimal_choices(goal, predecessors, ids, rows, depth)
     schedule = []
     while parents[node] is not None:
         prev = parents[node]
@@ -208,12 +252,16 @@ def verify(model, cert, limit):
         raise Invalid("certificate: catalog fingerprint mismatch")
     status = cert.get("status")
     if status == "infeasible":
+        record(cert, ["catalog_sha256", "status", "reasons"], [], "certificate")
         proof = blockers(model)
-        if not proof or cert.get("reasons") != proof:
+        # JSON distinguishes false, 0 and 0.0; Python container equality does not.
+        supplied = json.dumps(cert.get("reasons"), sort_keys=True)
+        if not proof or supplied != json.dumps(proof, sort_keys=True):
             raise Invalid("infeasibility evidence does not match catalog")
         return {"status": "verified", "claim": status}
     if status != "optimal":
         raise Invalid("expected a conclusive optimal or infeasible certificate")
+    record(cert, ["catalog_sha256", "status", "semesters", "schedule"], ["alternatives"], "certificate")
     schedule = array(cert.get("schedule"), "schedule")
     if integer(cert.get("semesters"), 0, "semesters") != len(schedule):
         raise Invalid("semester count disagrees with schedule")
@@ -241,11 +289,14 @@ def verify(model, cert, limit):
         done.update(picked)
     if remaining := set(model.courses) - done:
         raise Invalid(f"unfinished courses: {sorted(remaining)}")
-    optimum = solve(model, limit)
+    optimum = solve(model, limit, alternatives="alternatives" in cert)
     if optimum["status"] == "limit":
         return optimum
     if optimum.get("semesters") != len(schedule):
         raise Invalid("legal schedule, but a shorter one exists")
+    if "alternatives" in cert:
+        if json.dumps(cert["alternatives"], sort_keys=True) != json.dumps(optimum["alternatives"], sort_keys=True):
+            raise Invalid("alternative semester choices or optimal schedule count disagree")
     return {"status": "verified", "claim": status, "semesters": len(schedule)}
 
 
@@ -283,6 +334,8 @@ def main():
         sub.add_argument("catalog", type=Path)
         if command == "verify":
             sub.add_argument("certificate", type=Path)
+        else:
+            sub.add_argument("--alternatives", action="store_true", help="count optimal plans and list each course’s possible semesters")
         sub.add_argument("--budget", type=int, default=500000, help="max candidate bundles to check")
         sub.add_argument("-o", "--output", type=Path)
     args = parser.parse_args()
@@ -292,7 +345,7 @@ def main():
                 p.resolve() for p in (args.catalog, getattr(args, "certificate", None)) if p}:
             raise Invalid("output would overwrite an input")
         model = parse(load(args.catalog))
-        result = (solve(model, args.budget) if args.command == "solve" else
+        result = (solve(model, args.budget, args.alternatives) if args.command == "solve" else
                   verify(model, load(args.certificate), args.budget))
         emit(result, args.output)
         return {"infeasible": 1, "limit": 3}.get(result["status"], 0)

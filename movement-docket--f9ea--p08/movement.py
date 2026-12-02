@@ -6,6 +6,7 @@ import csv
 import json
 import sys
 
+from comparison import compare, compare_text
 from schedule_io import compact, InputError, plan, schedule
 
 
@@ -72,9 +73,17 @@ def audit(rules, rows):
             tables = {s.table for s in sites}
             relay = len(tables) == len(sites) and tables <= rules.relays.get((rnd, copy, board), frozenset())
             clashes[relay, copy, tuple(sites)].add(board)
+    notices = defaultdict(list)
     for (relay, copy, sites), boards in clashes.items():
+        if relay:
+            for site in sites:
+                others = ", ".join(s.table for s in sites if s != site)
+                notices[site.round, site.table].append(f"Share {compact(boards)} with table(s) {others}")
         add("relay" if relay else "board-collision", info=relay, copy=copy, rows=sites, boards=boards)
 
+    for route in routes.values():
+        for card in route:
+            card["sharing"] = " / ".join(notices[card["round"], card["table"]])
     repeats, seen = defaultdict(set), defaultdict(set)
     for (pair, board), sites in exposure.items():
         seen[pair].add(board)
@@ -99,11 +108,14 @@ def audit(rules, rows):
             add("outside-target", pair=pair, boards=extra)
         pairs[pair] = dict(seen=sorted(seen[pair]), sitout_boards=sorted(sat[pair]), missing=sorted(missing))
     return dict(name=rules.name, errors=sum(f["level"] == "error" for f in findings),
-                findings=findings, rounds=summaries, pairs=pairs), routes
+                findings=findings, rounds=summaries, pairs=pairs,
+                copy_inventory="checked" if rules.copies is not None else "unchecked"), routes
 
 
 def audit_text(report):
     print(f"{report['name']} | {report['errors']} error(s)")
+    if report["copy_inventory"] == "unchecked":
+        print("Physical copy labels unchecked (no copies inventory in manifest).")
     for f in report["findings"]:
         details = [f"{k}={compact(v) if k == 'boards' else v}" for k, v in f.items()
                    if k not in ("code", "level", "sites")]
@@ -118,7 +130,7 @@ def audit_text(report):
 
 def cards(name, routes, fmt):
     if fmt == "csv":
-        writer = csv.DictWriter(sys.stdout, fieldnames=["pair", "round", "table", "seat", "opponent", "boards", "copy", "status"])
+        writer = csv.DictWriter(sys.stdout, fieldnames=["pair", "round", "table", "seat", "opponent", "boards", "copy", "status", "sharing"])
         writer.writeheader()
         for route in routes.values():
             writer.writerows(route)
@@ -129,8 +141,9 @@ def cards(name, routes, fmt):
         print(f"{name}\nPAIR {pair}  |  MOVEMENT CARD\n")
         for row in route:
             opponent = f"vs {row['opponent']}" if row["opponent"] else "SIT OUT"
+            sharing = f"   {row['sharing']}" if row["sharing"] else ""
             print(f"Round {row['round']:>2}   Table {row['table']} {row['seat']}   {opponent}"
-                  f"   {'Boards' if row['opponent'] else 'Skip'} {row['boards']}   [{row['copy']}]")
+                  f"   {'Boards' if row['opponent'] else 'Skip'} {row['boards']}   [{row['copy']}]{sharing}")
 
 
 def main():
@@ -143,6 +156,11 @@ def main():
         command.add_argument("--format", choices=["text", "json" if cmd == "audit" else "csv"], default="text")
         if cmd == "cards":
             command.add_argument("--pair", help="export one pair ID (default: all)")
+    comp = sub.add_parser("compare", help="compare a checked guide with recorded table assignments")
+    comp.add_argument("plan", help="session manifest (JSON)")
+    comp.add_argument("reference", help="approved movement (CSV)")
+    comp.add_argument("schedule", help="observed movement (CSV)")
+    comp.add_argument("--format", choices=["text", "json"], default="text")
     args = parser.parse_args()
     try:
         rules = plan(args.plan)
@@ -150,6 +168,18 @@ def main():
         if args.command == "cards" and args.pair is not None and args.pair not in rules.pairs:
             raise InputError(f"unknown pair {args.pair!r}")
         report, routes = audit(rules, rows)
+        if args.command == "compare":
+            reference = schedule(args.reference, rules)
+            guide_report, _ = audit(rules, reference)
+            if guide_report["errors"]:
+                raise InputError(f"reference guide has {guide_report['errors']} errors; run audit on the reference")
+            comparison = compare(rules, reference, rows, report)
+            if args.format == "json":
+                print(json.dumps(comparison, indent=2, ensure_ascii=False))
+            else:
+                compare_text(comparison)
+                audit_text(report)
+            return int(bool(comparison["changes"] or report["errors"]))
         if args.command == "audit":
             if args.format == "json":
                 print(json.dumps(report, indent=2, ensure_ascii=False))

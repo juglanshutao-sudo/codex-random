@@ -60,12 +60,20 @@ class DocketTests(unittest.TestCase):
     def test_oracle(self):
         for n, spec in enumerate(tiny()):
             with self.subTest(n=n):
-                best = min((max(v.values(), default=0) for v in assignments(spec)), default=None)
+                all_plans = list(assignments(spec))
+                best = min((max(v.values(), default=0) for v in all_plans), default=None)
                 model = docket.parse(spec)
                 result = docket.solve(model)
                 self.assertEqual(result.get('semesters'), best)
                 self.assertEqual(result['status'], 'infeasible' if best is None else 'optimal')
                 self.assertEqual(docket.verify(model, result, 500000)['status'], 'verified')
+                if best is not None:
+                    cooptimal = [v for v in all_plans if max(v.values(), default=0) == best]
+                    exact_terms = {k: sorted({v[k] for v in cooptimal}) for k in cooptimal[0]}
+                    result = docket.solve(model, alternatives=True)
+                    self.assertEqual(result['alternatives'], {'schedule_count': str(len(cooptimal)),
+                                                              'possible_semesters': exact_terms})
+                    self.assertEqual(docket.verify(model, result, 500000)['claim'], 'optimal')
 
     def test_checked_calendar_files(self):
         with TemporaryDirectory() as d:
@@ -88,6 +96,33 @@ class DocketTests(unittest.TestCase):
             path.write_text(json.dumps(cert))
             self.assertIn('shorter',call('verify',spec,path).stderr)
             self.assertEqual(call('verify',BASE/'examples/cycle.json',path).returncode, 2)
+
+    def test_tampered_reason_types(self):
+        model = docket.parse(docket.load(BASE/'examples/closed.json'))
+        original = docket.solve(model)
+        for key, value, nested in [('credits',True,False), ('credits',1.0,False),
+                                   ('max_courses',False,True), ('credits',True,True)]:
+            forged = copy.deepcopy(original)
+            reason = forged['reasons'][0]
+            (reason['offering_limits'][0] if nested else reason)[key] = value
+            with self.assertRaises(docket.Invalid):
+                docket.verify(model, forged, 500000)
+
+    def test_real_catalog_choices(self):
+        spec = BASE/'examples/meteorology.json'
+        result = call('solve', spec, '--alternatives')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        cert = json.loads(result.stdout)
+        self.assertEqual(cert['alternatives']['schedule_count'], '580')
+        self.assertEqual(cert['alternatives']['possible_semesters']['MTEOR 4070'], [8])
+        with TemporaryDirectory() as d:
+            path = Path(d)/'advising.json'
+            path.write_text(result.stdout)
+            self.assertEqual(call('verify', spec, path).returncode, 0)
+            self.assertEqual(call('verify', spec, path, '--budget', '1').returncode, 3)
+            cert['alternatives']['possible_semesters']['MTEOR 4070'].append(4)
+            path.write_text(json.dumps(cert))
+            self.assertEqual(call('verify', spec, path).returncode, 2)
 
     def test_preconditions(self):
         data = docket.load(BASE/'examples/greedy.json')

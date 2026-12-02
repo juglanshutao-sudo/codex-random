@@ -6,13 +6,31 @@
   "purpose": "学生与顾问核对最早修完一组课程的学期。",
   "main_user_action": "导入课程、已修记录和周期容量，生成并重开排期证书。",
   "core_mechanism": "广度优先搜索已修集合和开课阶段，枚举满足双重上限的课程组合，验证先修和最短学期。",
-  "keywords": ["课程排程", "先修图", "周期日历", "可验证最优"],
+  "keywords": [
+    "课程排程",
+    "先修图",
+    "周期日历",
+    "可验证最优"
+  ],
   "directory": "dependency-docket--f9ea--p11",
   "owner": "/root/p11",
-  "version": "V1",
-  "status": "V1_review_pending",
-  "run": "python3 docket.py solve examples/meteorology.json",
+  "version": "V3",
+  "status": "V3_independent_retest_pending",
+  "run": "python3 docket.py solve examples/meteorology.json --alternatives",
   "artifact": "docket.py",
-  "evidence": ["evidence/v0.txt", "evidence/v1.sha256", "evidence/v1-tests.txt", "evidence/meteorology-proof.json"],
-  "reviews": ["../_lab/batches/20261201-f9ea0616/reviews/P11-review.md"]
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/v1.sha256",
+    "evidence/v1-tests.txt",
+    "evidence/meteorology-proof.json",
+    "evidence/v2-before.txt",
+    "evidence/v2-tests.txt",
+    "evidence/meteorology-options.json",
+    "evidence/v3-catalog-oracle.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3.sha256"
+  ],
+  "reviews": [
+    "../_lab/batches/20261201-f9ea0616/reviews/P11-review.md"
+  ]
 }

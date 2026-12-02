@@ -79,6 +79,7 @@ class Rules:
     pairs: tuple
     tables: tuple
     boards: frozenset
+    copies: dict | None
     targets: dict
     sitouts: set
     relays: dict
@@ -88,13 +89,18 @@ class Rules:
 def plan(path):
     with Path(path).open(encoding="utf-8-sig") as source:
         obj = json.load(source, object_pairs_hook=unique_keys)
-    keys(obj, ["name", "rounds", "pairs", "tables", "boards"], ["targets", "sitouts", "relays", "rematches"])
+    keys(obj, ["name", "rounds", "pairs", "tables", "boards"], ["targets", "sitouts", "relays", "rematches", "copies"])
     name = label(obj["name"], "name")
     rounds = obj["rounds"]
     require(type(rounds) is int and 1 <= rounds <= 999, "rounds must be an integer in 1..999")
     pairs = labels(obj["pairs"], "pair")
     tables = labels(obj["tables"], "table")
     boards = board_list(obj["boards"])
+
+    copies = None
+    if "copies" in obj:
+        require(isinstance(obj["copies"], dict) and obj["copies"], "copies needs a nonempty board inventory")
+        copies = {label(copy, "copy"): board_list(group, boards) for copy, group in obj["copies"].items()}
 
     def valid_round(n):
         require(type(n) is int and 1 <= n <= rounds, f"round {n!r} outside session")
@@ -123,7 +129,9 @@ def plan(path):
         allowed = frozenset(labels(relay["tables"], "relay table", tables))
         require(len(allowed) >= 2, "a relay needs at least two tables")
         copy = label(relay["copy"], "copy")
-        for b in board_list(relay["boards"], boards):
+        relay_boards = board_list(relay["boards"], boards)
+        check_copy(copy, relay_boards, copies, "relay")
+        for b in relay_boards:
             key = n, copy, b
             require(key not in relays, f"overlapping relay for round {n}, copy {copy}, board {b}")
             relays[key] = allowed
@@ -138,7 +146,7 @@ def plan(path):
         require(len(permitted) == len(values), "round repeated in rematch declaration")
         require(opponents not in rematches, f"duplicate rematch declaration {opponents}")
         rematches[opponents] = permitted
-    return Rules(name, rounds, pairs, tables, boards, targets, sitouts, relays, rematches)
+    return Rules(name, rounds, pairs, tables, boards, copies, targets, sitouts, relays, rematches)
 
 
 @dataclass(frozen=True)
@@ -157,6 +165,14 @@ class Row:
     @property
     def playing(self):
         return bool(self.ns and self.ew)
+
+
+def check_copy(copy, boards, inventory, context):
+    if inventory is None:
+        return
+    require(copy in inventory, f"{context}: unknown physical copy {copy!r}")
+    missing = boards - inventory[copy]
+    require(not missing, f"{context}: copy {copy!r} lacks boards {compact(missing)}")
 
 
 def schedule(path, rules):
@@ -178,6 +194,7 @@ def schedule(path, rules):
                     require(not row[seat] or row[seat] in rules.pairs, f"unknown {seat} pair {row[seat]!r}")
                 boards = board_list(row["boards"], rules.boards)
                 copy = label(row["copy"], "copy")
+                check_copy(copy, boards, rules.copies, "assignment")
                 rows.append(Row(int(rnd), row["table"], row["ns"], row["ew"], boards, copy, reader.line_num))
             except InputError as exc:
                 raise InputError(f"CSV line {reader.line_num}: {exc}") from exc
