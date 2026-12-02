@@ -4,20 +4,37 @@
   "project_id": "20261201-a27f6d49-P01",
   "title": "回算预算 · Replay Budget",
   "category": "F",
-  "purpose": "逆向计算研究者检验固定快照预算下的重算量和预测可靠性",
+  "purpose": "逆向计算工程师比较定预算检查点",
   "main_user_action": "输入真实和预测的步成本，选择快照预算，运行并核对日程、成本与梯度",
-  "core_mechanism": "加权分段和嵌套区间规划、状态图独立穷举及有限概率模型的期望成本优化",
+  "core_mechanism": "按已知微步成本分段并嵌套重放，与固定间隔及小规模最短路径比较",
   "owner": "/root/p01",
   "path": "replay-budget--a27f--p01",
   "entrypoint": "python3 replay.py",
-  "run": "python3 replay.py",
-  "demo": "evidence/demo.txt",
+  "run": "python replay.py",
+  "demo": "evidence/forecast.png",
   "preview": "evidence/forecast.png",
-  "evidence": ["docs/protocol.md", "docs/iterations.md", "evidence/trials.csv", "evidence/summary.txt", "evidence/uncertain-trials.csv", "evidence/uncertain-verify.txt"],
-  "keywords": ["自动微分", "检查点", "重算", "离线日程", "成本预测"],
-  "version": "69ea5c465817064ea822ea21fcb2482d0ef0b95b",
-  "status": "V3 已实现，等待最终独立复验",
-  "review_status": "主试验三项独立复核通过，扩展试验待复验",
-  "review": "docs/review-method.md",
-  "reviews": ["docs/review-question.md", "docs/review-method.md", "docs/review-reproduce.md"]
+  "evidence": [
+    "docs/protocol.md",
+    "docs/iterations.md",
+    "evidence/trials.csv",
+    "evidence/summary.txt",
+    "evidence/uncertain-trials.csv",
+    "evidence/uncertain-verify.txt"
+  ],
+  "keywords": [
+    "自动微分",
+    "检查点",
+    "重算",
+    "离线日程",
+    "成本预测"
+  ],
+  "version": "585eb0a46e6454ce7cd03f78804deb99889b8c18",
+  "status": "独立复核通过",
+  "review_status": "独立复核通过",
+  "review": "docs/review-reproduce.md",
+  "reviews": [
+    "docs/review-reproduce.md",
+    "docs/review-method.md",
+    "docs/review-question.md"
+  ]
 }

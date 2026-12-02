@@ -8,16 +8,36 @@
   "owner": "/root/p13",
   "purpose": "几何代数学习者追踪有符号多向量计算",
   "main_user_action": "编辑签名和有理系数的多步运算单，核查每次符号交换、零度规及系数抵消",
-  "core_mechanism": "正交基位集与公共下标度规缩并，辅以按需构造的外代数生成元矩阵列",
-  "keywords": ["Clifford algebra", "外积", "退化度规", "射影交点", "有理系数", "矩阵作用"],
+  "core_mechanism": "基向量交换计数和度规处理几何积、外积与反转，并用独立矩阵作用检验",
+  "keywords": [
+    "Clifford algebra",
+    "外积",
+    "退化度规",
+    "射影交点",
+    "有理系数",
+    "矩阵作用"
+  ],
   "entrypoint": "python3 -B blade_ledger.py --help",
-  "run": "python3 -B blade_ledger.py examples/light-ray.json --trace --verify",
+  "run": "python blade_ledger.py examples/light-ray.json --trace --verify",
   "preview": "evidence/light-ray.txt",
-  "demo": "evidence/intersection.txt",
-  "version": "V3 (evidence/v3.sha256)",
-  "status": "V3 已实现，等待独立终验",
-  "review_status": "V2 问题经独立复验关闭，V3 待复验",
+  "demo": "evidence/light-ray.txt",
+  "version": "585eb0a46e6454ce7cd03f78804deb99889b8c18",
+  "status": "独立复核通过",
+  "review_status": "独立复核通过",
   "review": "docs/review.md",
-  "reviews": ["docs/review.md"],
-  "evidence": ["docs/stages.md", "evidence/v0.txt", "evidence/v1-tests.txt", "evidence/v2-tests.txt", "evidence/v3-tests.txt", "evidence/comparison.json", "evidence/quaternions.json", "evidence/sparse-dimension.json", "evidence/rotation-report.json", "evidence/v3.sha256"]
+  "reviews": [
+    "docs/review.md"
+  ],
+  "evidence": [
+    "docs/stages.md",
+    "evidence/v0.txt",
+    "evidence/v1-tests.txt",
+    "evidence/v2-tests.txt",
+    "evidence/v3-tests.txt",
+    "evidence/comparison.json",
+    "evidence/quaternions.json",
+    "evidence/sparse-dimension.json",
+    "evidence/rotation-report.json",
+    "evidence/v3.sha256"
+  ]
 }

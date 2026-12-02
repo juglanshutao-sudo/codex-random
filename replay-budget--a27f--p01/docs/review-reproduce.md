@@ -36,3 +36,5 @@ for n in range(1, 9):
 ```
 
 **修改后复查。** 重跑 `python -B summarize.py evidence/trials.csv` 和 `python -B replay.py --weights 1,1,1,1,1,1,1,1,99 --slots 2`，与提交准备区的 `evidence/summary.txt`、`evidence/terminal-edge.txt` 逐字节吻合。新增汇总脚本 SHA-256 前 16 位为 `bfd77f944346513a`。30 种不同轨迹等权时中位降幅 51.47%。实跑、原始数据和反例支持作者将结论限定在额外前向微步、给定轨迹与快照模型内，所提问题已关闭。
+
+V3 独立复查者 /root，代码 585eb0a46e6454ce7cd03f78804deb99889b8c18。执行 sha256sum -c evidence/v3.sha256，六个条目全部匹配；重新运行 verify.py，得到 2220 次执行、370 个短链状态图和 231 个均匀链公式对照。uncertainty.py verify 得到 110/110 个两切点期望成本极小值、8884 次解释器重放检查。用 uncertainty.py trials 生成的 2440 行与归档 CSV 逐字节一致。结合前述三项独立职责，支持项目在既定有限模型上的研究结论。
