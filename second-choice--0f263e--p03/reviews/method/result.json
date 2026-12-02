@@ -1,0 +1,57 @@
+{
+  "paired_vs_both_no_switch": {
+    "A_to_B": {
+      "n": 40,
+      "mean": 0.8301333333333305,
+      "positive": 40
+    },
+    "B_to_A": {
+      "n": 40,
+      "mean": 0.3798708333333404,
+      "positive": 40
+    },
+    "confounded": {
+      "n": 40,
+      "mean": -8.785374999999991,
+      "positive": 0
+    },
+    "rare_B_only": {
+      "n": 32,
+      "mean": 0.7178541666666645,
+      "positive": 28
+    }
+  },
+  "rare_B_only_slots_frequency": {
+    "1": 11,
+    "4": 5,
+    "3": 5,
+    "0": 8,
+    "2": 11
+  },
+  "rare_estimable": 32,
+  "rare_A_to_B_boundary": 22,
+  "single_slot_audit": [
+    {
+      "last_sale": 0,
+      "order": [
+        5,
+        3
+      ],
+      "identified": true,
+      "raw": -0.5918367346938775,
+      "clipped": 0,
+      "issues": []
+    },
+    {
+      "last_sale": 1,
+      "order": [
+        0,
+        8
+      ],
+      "identified": true,
+      "raw": 1.4489795918367347,
+      "clipped": 1,
+      "issues": []
+    }
+  ]
+}
