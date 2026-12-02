@@ -46,3 +46,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 ## 检查分布式快照
 
 `python postmarks.py cut --through pitch --through coffee --through plates examples/desk.jsonl examples/editor.jsonl examples/press.jsonl` 同时截取各进程至指定事件，省略的进程取空前缀。每进程只能给出一个截止点。消息已经发送且尚未接收时进入 `sent_not_received`；已接收却未发送时，`consistent` 为 false 并给出消息两端。模型的全部因果边由进程内次序和消息构成，逐进程前缀已满足前者，因此检查跨切口的消息边即可判定因果闭合。该命令离线检查现有日志中的候选切口。[一致切口](evidence/snapshot.json) · [不一致见证](evidence/inconsistent-cut.json)
+
+## 本批次最终验收
+
+版本 V3 的代码、修复项和独立复验记录可按提交追溯。[验收记录](reviews/README.md) · [批次报告](../_lab/batches/20261201-b19e74a3/report.md)

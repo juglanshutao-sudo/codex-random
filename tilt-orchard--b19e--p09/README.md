@@ -42,3 +42,7 @@
 ## 文件和归属
 
 `engine.mjs` 处理位移、BFS、路线重演；`levels.mjs` 定义八块果园；`app.mjs` 维护操作、存档、回放及提示；`index.html` 和 `style.css` 呈现页面。场景、果核、树篱、篮子和标识均为本项目原创。插画由 `art/landscape.py` 使用 Pillow 离线绘制，游戏直接加载随附 WebP；矢量符号在 `icons.mjs`。使用系统衬线和无衬线字体，未分发第三方字体、游戏素材或关卡。源码与素材沿用本仓库适用的使用条件。P09 负责人为 `/root/p09`。
+
+## 本批次最终验收
+
+版本 V3 的代码、修复项和独立复验记录可按提交追溯。[验收记录](reviews/README.md) · [批次报告](../_lab/batches/20261201-b19e74a3/report.md)

@@ -56,3 +56,7 @@ python continuous_checks.py reproduced/continuous.csv
 The second command checks each Fourier error estimate against phase-space Gauss–Legendre integration, splitting panels at the jumps. It also tests a fourfold denser grid against the amplitude bound. The last pair of rows uses an extra 22%-duty case whose coarse Dirichlet grid misses an excursion visible on refinement. [All continuum checks](evidence/continuous.csv)
 
 [Independent source review](reviews/literature.md) · [method review](reviews/method.md) · [reproduction review](reviews/reproduction.md)
+
+## 本批次最终验收
+
+版本 V3 的代码、修复项和独立复验记录可按提交追溯。[验收记录](reviews/README.md) · [批次报告](../_lab/batches/20261201-b19e74a3/report.md)

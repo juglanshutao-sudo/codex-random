@@ -34,3 +34,7 @@ python tests/browser.py /tmp/ripple-proof
 ```
 
 从任意静态服务器可演示。自动测试在临时本地 HTTP 来源打开工作台，加载后让浏览器离线，再控制桌面与触摸视窗。它实际下载文件、读取 PNG 像素、刷新并恢复本地保存、重新导入 JSON，验证 ZIP 所有成员和 CRC，分离灰度墨膜，再独立按纸色、两墨色合成全部 216 万像素。8 位覆盖率取整产生的每通道最大误差为 1。测试保存桌面、手机、调节中和分色预览截图。可通过环境变量 CHROMIUM 指定 Chromium 可执行文件。[实测记录](evidence/v3-run.txt) · [设计、研究与来源](docs/design.md) · [迭代记录](docs/iterations.md) · [独立 V1 评审](reviews/independent.md)
+
+## 本批次最终验收
+
+版本 V3 的代码、修复项和独立复验记录可按提交追溯。[验收记录](reviews/README.md) · [批次报告](../_lab/batches/20261201-b19e74a3/report.md)

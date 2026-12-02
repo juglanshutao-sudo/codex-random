@@ -18,10 +18,10 @@
     "campaign",
     "replay"
   ],
-  "status": "V3 作者复验通过，待独立复核",
+  "status": "已完成",
   "version": "V3",
   "demo": "index.html",
-  "run": "python -m http.server 8000",
+  "run": "python -m http.server 3000",
   "research": false,
   "evidence": [
     "evidence/v0-engine.txt",
@@ -39,5 +39,31 @@
   ],
   "iterations": "ITERATIONS.md",
   "v1_source_commit": "96e1fec29886b8e960c2c9623cdaed85fda1edc0",
-  "review": "reviews/independent.md"
+  "review": "reviews/README.md",
+  "verified_source_commit": "dd55463eb6d556d47e7f37eb90e2057c6dff3212",
+  "verified_files": {
+    "app.mjs": "b0abd0824316d665f729507bbf0fa561d59d2d8621bedd59d768d18928aada4d",
+    "art/landscape.py": "b117568d3a3b444c39a7bd032f9bf671c808ec6927a91329aae943d2b0becbec",
+    "engine.mjs": "668f8d578f69a4f2093a2dbe48ffdac6ea61cf4ab701bd8ee9c24aee1f9d27b5",
+    "icons.mjs": "57becdf00d6f08919fe79c5ace5068e6c36e93126a83df73492c773a41018486",
+    "index.html": "91f17ba5cb28776853bfa00088507f15060580b7fac0b57d9de424c599992fe6",
+    "levels.mjs": "b3077d68dbdfc8759aee44c346d1490962543a575c680e2c89b39db5f5b045ec",
+    "scout.mjs": "dadd73191c10174d6e7aa3741eb7cb07fe8c35a0c45443a8be869fccaf8710ed",
+    "style.css": "92057f9a072cf01989f8c954f5c655c80a71d08c4819e638c8cd97c13db53dbe",
+    "tests/browser.py": "19221ca4f5ad41c30cdda94e2e54d00cda6a7c56ee0e319c92694cf631b567fc",
+    "tests/engine.mjs": "87feb13d62c7aeb87f5ed34c7fc7958a8531eacd816247467aea1f0284c2a45e",
+    "tests/review.py": "1d524600d66556f066ff32344f010ea9cc18367f91a3d8afa4949f63a4b2929a"
+  },
+  "review_records": [
+    {
+      "reviewer": "/root/p15",
+      "path": "reviews/final.md"
+    }
+  ],
+  "evidence_files": [
+    "evidence/v3-browser.txt",
+    "index.html"
+  ],
+  "demand_evidence": null,
+  "release_summary": "在有限步数内同时倾斜多枚果实，预演每枚在哪一格停下，以及挡住它的是障碍还是另一枚果实。"
 }

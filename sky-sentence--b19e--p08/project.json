@@ -11,9 +11,32 @@
   "core_mechanism": "按 talker/signal、序号及时间分组重组多句观测",
   "inputs_outputs": "NMEA 流→可见卫星快照、缺页和校验异常",
   "distinct_from_related_projects": "nmea-fixbook 配对 GGA/RMC 位置，本项重组 GSV 单星数据扫描周期",
-  "status": "审查中",
-  "version": "V1",
+  "status": "已完成",
+  "version": "V3",
   "v1_source_commit": "db3b70f680fa6ad61581f6cae91ce053020d0b0c",
   "research": false,
-  "demo": "evidence/v1-trimble.jsonl"
+  "demo": "evidence/v1-trimble.jsonl",
+  "review": "reviews/README.md",
+  "run": "python sky_sentence.py --grouping shared-pages examples/trimble-alloy.nmea",
+  "iterations": "docs/iterations.md",
+  "verified_source_commit": "83195ba682e5c37c94b66cb66e381dd360e68df6",
+  "verified_files": {
+    "examples/make_interleaved.py": "7cf328ffa255180154b29f8c8bf3b92dfe53a6380ae4e6a7cc7ae87d8b66ac8a",
+    "nmea_wire.py": "5b8c05540a2934f0e45358e1812757b88fa74f10eb57a50c44b25aba8857772a",
+    "sky_sentence.py": "82a83bcba030bb0fe214eb4dd305f9c1f6f8a104d780422873283a7392cc7f5f",
+    "tests/test_audit.py": "e7f2461f9a410884f759f5600ebf9dfe0dd7b19ebda0558ceea23581817945db",
+    "tests/test_tags.py": "8757bf06eb5695b9d91a3b6f4952bf3c5b085bcd65b11a58b125ce6da44b3e0a"
+  },
+  "review_records": [
+    {
+      "reviewer": "/root/p07",
+      "path": "reviews/final.md"
+    }
+  ],
+  "evidence_files": [
+    "evidence/v3-tagged.jsonl",
+    "evidence/v1-trimble.jsonl"
+  ],
+  "demand_evidence": "docs/sources.md",
+  "release_summary": "重组多接收机卫星报告，分开缺页和校验错误，并保留厂商示例末页错误的原始字节。"
 }

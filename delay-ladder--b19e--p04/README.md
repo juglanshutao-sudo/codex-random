@@ -68,3 +68,7 @@ python ladder.py compare --out comparison
 **参照与来源。** 对照 Penfield–Rubinstein 的树形一阶矩、Gupta 等的半幅延迟上界和 SciPy 的对称三对角求解。这里输出具体电路的极点、响应和步长实验，研究范围小于上述通用理论。原始论文以响应曲线的时间矩定义延迟，解释了均值与半幅时刻之间的区别。[三项参照与阅读位置](PROTOCOL.md) · [Elmore 1948 原文](https://courses.ece.ucsb.edu/ECE125/125_W11Banerjee/Lectures/JApplPhys_19_55.pdf)
 
 项目代码与产生的数据为本批次原创。NumPy、SciPy 与可选 Matplotlib 通过独立安装使用，分发条款见各自发行包。制作使用 Python CLI、unittest、NumPy、SciPy 和可选 Matplotlib。批次 20261201-b19e74a3，项目 P04，负责人 /root/p04，工作目录 delay-ladder--b19e--p04。
+
+## 本批次最终验收
+
+版本 V3 的代码、修复项和独立复验记录可按提交追溯。[验收记录](reviews/README.md) · [批次报告](../_lab/batches/20261201-b19e74a3/report.md)

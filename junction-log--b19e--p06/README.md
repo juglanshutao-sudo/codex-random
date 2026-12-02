@@ -63,3 +63,7 @@ V0 and V1 records, scope and open review work are listed in [development evidenc
 ## 仪表误差范围
 
 `python junction_log.py bounds 24.904 25 --voltage-error-mv .01 --cold-error-c .5` 将电压和端子温度的绝对误差上限沿单调参考函数传播，示例给出 **622.8121—624.2394 °C**。两个端点各自保留补偿后的电势与状态。越出标定范围的端点会返回行标志和退出码 1。这个范围描述用户给定的两种测量误差；热电偶线材公差和接点布置还需单独核算。[示例输出](evidence/ti-range.json)
+
+## 本批次最终验收
+
+版本 V3 的代码、修复项和独立复验记录可按提交追溯。[验收记录](reviews/README.md) · [批次报告](../_lab/batches/20261201-b19e74a3/report.md)

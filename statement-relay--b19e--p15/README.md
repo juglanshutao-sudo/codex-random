@@ -64,3 +64,7 @@ python3 tools/make_examples.py
 复现实验含 6 种导入顺序、断链补齐、原件重放、事务回滚和十进制边界。独立验算程序只调用 CLI，从源 XML 逐条重读并与 JSON 的全部观察位置及值对照，再用人工真值检验 CSV 和净发生额。公开规范 §11.14.1 的两笔示例事实独立重建为 [参考报表](examples/reference/section-11-14-1.ofx)，结果为 USD −500.00，规范样例的银行余额是 200.29。
 
 [设计、参照与版本记录](docs/development.md) · [V3 测试结果](evidence/tests-v3.txt) · [逐条独立验算](evidence/audit-v1.txt) · [DTD 验证](evidence/dtd-v1.txt) · [MIT 许可](LICENSE)
+
+## 本批次最终验收
+
+版本 V3 的代码、修复项和独立复验记录可按提交追溯。[验收记录](reviews/README.md) · [批次报告](../_lab/batches/20261201-b19e74a3/report.md)

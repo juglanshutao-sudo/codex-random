@@ -18,10 +18,10 @@
     "transposition",
     "impartial game"
   ],
-  "status": "待独立终验",
+  "status": "已完成",
   "version": "V3",
   "demo": "index.html",
-  "run": "python -m http.server 8000",
+  "run": "python -m http.server 3000",
   "research": false,
   "iterations": "ITERATIONS.md",
   "evidence": [
@@ -39,5 +39,33 @@
     "evidence/mirror-branches-v3.png",
     "evidence/v3-sources.sha256"
   ],
-  "v1_source_commit": "121397e9a09c7b84f88af5b3707ed612d43114c3"
+  "v1_source_commit": "121397e9a09c7b84f88af5b3707ed612d43114c3",
+  "review": "reviews/README.md",
+  "verified_source_commit": "291e4b09a13faaa2d294204281a5fc8d1e7b5149",
+  "verified_files": {
+    "app.mjs": "be1293818c550f5022abf6d4d1a780e0e50f4c6dc49f5c73c6febbba41c188c1",
+    "demo/first-batch.mjs": "c28b6359692f0c08ec6c0edb0303d82cad4afc7349507e8a4751e66ec5b55641",
+    "engine.mjs": "22191f0e919f45d0d6a7d682463990458ac6c414317e9d545ee68f0690ccdf9b",
+    "index.html": "370bc0c72196a841160295c6a87e0fb943a6e9abbdfd6a6ee77444ebbe48764d",
+    "proof-view.mjs": "1899a3ee129c5531ccb7ebceaae8349b7acde31bf859c8a0a076dbdfc4331c22",
+    "solver.mjs": "ea8fd3835aedffcf486599b138a4689b56906ffeabb34f3606fd5282a0b440f2",
+    "style.css": "b7037c62f102f7d87630ebfc88381b6e057332a224a9bc6649baa2884d6e7f65",
+    "tests/browser.py": "1bafdeee104fb9685b8a09e7a60297beef6498004bb217e9bc1581dca079f918",
+    "tests/engine.mjs": "f08b0414fda397ca4b41a1ea1d057826e6325a674f7bf86941b83f01a7d3be64",
+    "tests/recovery.py": "96940494462805f983171eaf84778c72cca0bfc3000d81cc6e72b771353c943c",
+    "worker-client.mjs": "3c558ef9c7cedc08ab90afe1bd1edf0f84ef7a221e922ae802b53a9ba280a74c",
+    "worker.mjs": "da1e0407ecc38776c7bd38f004b9f6c0b20c1d32ac4ecfb2d5b229fd41204111"
+  },
+  "review_records": [
+    {
+      "reviewer": "/root/p09",
+      "path": "reviews/final.md"
+    }
+  ],
+  "evidence_files": [
+    "evidence/v3-browser.txt",
+    "index.html"
+  ],
+  "demand_evidence": null,
+  "release_summary": "在六场苦角巧克力对局中验证必胜与必败局面，可沿证明树反查对手每种回应。"
 }

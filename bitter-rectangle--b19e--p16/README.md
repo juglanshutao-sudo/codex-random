@@ -38,3 +38,7 @@
 - [手机截图](evidence/mobile-v3.png) · [获胜截图](evidence/won-v3.png)
 
 游戏逻辑在 engine.mjs，浏览器状态在 app.mjs，独立计算在 worker.mjs。手工设计的素材在 assets。Instrument Serif 使用 SIL OFL（见 assets/OFL.txt），其余为本项目原创实现与图形，遵循仓库适用条件。视觉及运行验证采用 Linux Chromium 与触屏模拟，尚未在实体设备、Safari 或读屏软件实测。负责人 /root/p16。
+
+## 本批次最终验收
+
+版本 V3 的代码、修复项和独立复验记录可按提交追溯。[验收记录](reviews/README.md) · [批次报告](../_lab/batches/20261201-b19e74a3/report.md)

@@ -60,3 +60,7 @@ python -m unittest discover -s tests -v
 V2 修正评审发现的跳过动作遗失。独立表读取器在 781 个输入上分别打开和关闭 skip 展示，对照编译器扫描结果与错误偏移。[V2 检查](evidence/v2-tests.txt)
 
 V3 以 re2c 的生成器优化为参照，在相同动作和所有后续转移等价时合并 DFA 状态。对 1,555 个短串独立重放原始和精简两表，并检查再精简不改变结果。[V3 检查](evidence/v3-tests.txt)
+
+## 本批次最终验收
+
+版本 V3 的代码、修复项和独立复验记录可按提交追溯。[验收记录](reviews/README.md) · [批次报告](../_lab/batches/20261201-b19e74a3/report.md)

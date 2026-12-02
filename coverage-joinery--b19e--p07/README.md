@@ -69,3 +69,7 @@ python3 tools/verify_capture.py three --merged three-result/merged.info
 ```
 
 [立项、参照、工具及迭代记录](NOTES.md) · [原始采集及命令](evidence/capture/) · [逐项独立计数对照](evidence/compared-counts.txt) · [LCOV 1.16 再读取输出](evidence/lcov-summary.txt) · [开源许可](LICENSE)
+
+## 本批次最终验收
+
+版本 V3 的代码、修复项和独立复验记录可按提交追溯。[验收记录](reviews/README.md) · [批次报告](../_lab/batches/20261201-b19e74a3/report.md)

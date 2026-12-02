@@ -68,3 +68,7 @@ V0 使用离散格点 oracle 对照 3,000 个区间，再检查跨历元的 100 
 ## 追查部分曝光
 
 `python exposure_weights.py examples/rxte-bins.fits examples/xte_test.evt.gz --gti-hdu 2 --json --gaps` 增加每个分箱内未曝光的半开时段 `gaps_s`。首箱缺 36 秒，末箱缺 238 秒，三个中间箱完整。时间原点沿用报告的 MJD；分箱缺段之和与有效曝光相加等于箱宽。未指定该选项时保留紧凑的原表。COUNTS 未注明单位时按列名解释为事件数；接受 ct、count、counts，拒绝已经归一化的速率及不相容量纲。[实际缺段报告](evidence/rxte-gaps.json)
+
+## 本批次最终验收
+
+版本 V3 的代码、修复项和独立复验记录可按提交追溯。[验收记录](reviews/README.md) · [批次报告](../_lab/batches/20261201-b19e74a3/report.md)

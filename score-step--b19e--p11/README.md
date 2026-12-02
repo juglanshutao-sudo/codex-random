@@ -81,3 +81,7 @@ python source_benchmark.py external-cache
 ```
 
 外部音符资料来自 Foscarin 等的 ASAP、Peter 等的 (n)ASAP 以及 MAESTRO 录制项目，经 Matchmaker 基准提供。符号数据受 CC BY-NC-SA 4.0 许可。此处做了声部选择和短片段截取，未使用音频。[数据与作者署名](https://github.com/pymatchmaker/matchmaker-benchmark-data/blob/07f176614f2b00a3373e772ba684ba896ff44a41/asap/ATTRIBUTION.md) · [许可](https://creativecommons.org/licenses/by-nc-sa/4.0/) · [阶段与验证](ITERATIONS.md)
+
+## 本批次最终验收
+
+版本 V3 的代码、修复项和独立复验记录可按提交追溯。[验收记录](reviews/README.md) · [批次报告](../_lab/batches/20261201-b19e74a3/report.md)
