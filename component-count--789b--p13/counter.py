@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from math import prod
+from heapq import heapify, heappop, heappush
 
 
 def normalize(rows):
@@ -16,6 +17,47 @@ def normalize(rows):
 def assign(rows, literal):
     return tuple(sorted({tuple(x for x in c if x != -literal)
                          for c in rows if literal not in c}))
+
+
+def propagate(rows):
+    # Every active clause stores its length and the xor of its remaining literals.
+    # A singleton's xor equals its only literal, even for signed integers.
+    agenda = [(c[0], i) for i, c in enumerate(rows) if len(c) == 1]
+    if not agenda or not rows[0]:
+        return rows, []
+    heapify(agenda)
+    incidence = defaultdict(list)
+    sizes = []
+    remainders = []
+    for i, clause in enumerate(rows):
+        remainder = 0
+        for lit in clause:
+            incidence[lit].append(i)
+            remainder ^= lit
+        sizes.append(len(clause))
+        remainders.append(remainder)
+    units = []
+    conflict = False
+    while agenda and not conflict:
+        lit, source = heappop(agenda)
+        if sizes[source] != 1:
+            continue
+        units.append(lit)
+        for index in incidence[lit]:
+            sizes[index] = -1
+        for index in incidence[-lit]:
+            if sizes[index] < 0:
+                continue
+            sizes[index] -= 1
+            remainders[index] ^= -lit
+            if sizes[index] == 1:
+                heappush(agenda, (remainders[index], index))
+            elif sizes[index] == 0:
+                conflict = True
+    fixed = set(units)
+    remaining = {tuple(x for x in c if -x not in fixed)
+                 for i, c in enumerate(rows) if sizes[i] >= 0}
+    return tuple(sorted(remaining)), units
 
 
 def components(rows):
@@ -75,13 +117,7 @@ class CounterEngine:
     def solve(self, rows, domain, depth=0):
         self.stats["calls"] += 1
         self.stats["max_depth"] = max(depth, self.stats["max_depth"])
-        units = []
-        while rows and rows[0] != ():
-            unit = next((c[0] for c in rows if len(c) == 1), None)
-            if unit is None:
-                break
-            units.append(unit)
-            rows = assign(rows, unit)
+        rows, units = propagate(rows)
         self.stats["units"] += len(units)
         active = {abs(lit) for c in rows for lit in c}
         free = len(domain) - len(units) - len(active)

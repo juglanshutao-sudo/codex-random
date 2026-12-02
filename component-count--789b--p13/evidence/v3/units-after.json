@@ -1,0 +1,182 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "source": {
+    "counter.py": "21b7c86679cef4ff13efba871745a95f514e988a2b5012f7df05a7a1ba224bb8",
+    "dimacs.py": "857bb1a01e3c36b1a53dbfc7637a20e0e6fdc94d63d7d295fe68c960cc8ce8a8",
+    "replay.py": "a408ac6193e2420df1173c26660eef8fd167af9bcd376779a6cd71f07d96ecdd"
+  },
+  "measurements": [
+    {
+      "family": "independent",
+      "variables": 300,
+      "source_sha256": "af1826ed639a2fae4770a34ef9ff5d165cc9153e7970846131613657b3d58d20",
+      "models": 1,
+      "units": 300,
+      "count_ms": [
+        0.408,
+        0.429,
+        0.439
+      ],
+      "check_ms": [
+        0.488,
+        0.429,
+        0.433
+      ],
+      "median_count_ms": 0.429,
+      "median_check_ms": 0.433
+    },
+    {
+      "family": "chain",
+      "variables": 300,
+      "source_sha256": "6a6f300787530da320b095d949beb6ead49bb5a0229eceab5662131dd42892e3",
+      "models": 1,
+      "units": 300,
+      "count_ms": [
+        0.552,
+        0.558,
+        0.439
+      ],
+      "check_ms": [
+        0.532,
+        0.592,
+        0.649
+      ],
+      "median_count_ms": 0.552,
+      "median_check_ms": 0.592
+    },
+    {
+      "family": "chain_conflict",
+      "variables": 300,
+      "source_sha256": "365fa931d27a24714905bb644e8ada65aa5d10def783341a2a16026ee6ac23e1",
+      "models": 0,
+      "units": 300,
+      "count_ms": [
+        0.457,
+        0.44,
+        0.634
+      ],
+      "check_ms": [
+        0.428,
+        0.381,
+        0.685
+      ],
+      "median_count_ms": 0.457,
+      "median_check_ms": 0.428
+    },
+    {
+      "family": "independent",
+      "variables": 600,
+      "source_sha256": "9848dc3d1f0aa23adb9f5504e56b69c6cc118beb2a03d7c15dad86d16740399a",
+      "models": 1,
+      "units": 600,
+      "count_ms": [
+        0.918,
+        0.835,
+        0.989
+      ],
+      "check_ms": [
+        0.976,
+        0.894,
+        0.913
+      ],
+      "median_count_ms": 0.918,
+      "median_check_ms": 0.913
+    },
+    {
+      "family": "chain",
+      "variables": 600,
+      "source_sha256": "39ee369e6dbc368ebbb9a18c03d62639330325b0b753a4b085d387b0ce8614d5",
+      "models": 1,
+      "units": 600,
+      "count_ms": [
+        1.022,
+        1.045,
+        0.956
+      ],
+      "check_ms": [
+        1.285,
+        1.297,
+        1.157
+      ],
+      "median_count_ms": 1.022,
+      "median_check_ms": 1.285
+    },
+    {
+      "family": "chain_conflict",
+      "variables": 600,
+      "source_sha256": "3e5cff665acb593e3cd0dc18f474dc2a23351f25ebd07cc5b669316429cbfe38",
+      "models": 0,
+      "units": 600,
+      "count_ms": [
+        1.077,
+        1.086,
+        1.074
+      ],
+      "check_ms": [
+        0.892,
+        0.959,
+        0.833
+      ],
+      "median_count_ms": 1.077,
+      "median_check_ms": 0.892
+    },
+    {
+      "family": "independent",
+      "variables": 1200,
+      "source_sha256": "51c7dcfbe26ba5528cdf98b1bce165d4026beb17c78f0cdd926e9ec6687e14ad",
+      "models": 1,
+      "units": 1200,
+      "count_ms": [
+        1.938,
+        1.653,
+        1.852
+      ],
+      "check_ms": [
+        2.052,
+        1.974,
+        2.536
+      ],
+      "median_count_ms": 1.852,
+      "median_check_ms": 2.052
+    },
+    {
+      "family": "chain",
+      "variables": 1200,
+      "source_sha256": "97e03a79c74e3040a19955d963f942a892dff013e4518ad48fbacb2d3adb83a9",
+      "models": 1,
+      "units": 1200,
+      "count_ms": [
+        2.264,
+        1.877,
+        2.073
+      ],
+      "check_ms": [
+        2.893,
+        2.095,
+        2.019
+      ],
+      "median_count_ms": 2.073,
+      "median_check_ms": 2.095
+    },
+    {
+      "family": "chain_conflict",
+      "variables": 1200,
+      "source_sha256": "f313ea355c59617deba8ea1403c17999cf3274cee78046348f27fe5dee99620b",
+      "models": 0,
+      "units": 1200,
+      "count_ms": [
+        1.766,
+        2.643,
+        2.074
+      ],
+      "check_ms": [
+        1.698,
+        1.824,
+        1.602
+      ],
+      "median_count_ms": 2.074,
+      "median_check_ms": 1.698
+    }
+  ]
+}

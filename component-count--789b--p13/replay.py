@@ -1,5 +1,6 @@
 """Check proof instructions under an input-derived context. Does not import counter."""
 from math import prod
+from collections import defaultdict
 
 
 def require(condition, message):
@@ -10,6 +11,38 @@ def require(condition, message):
 def residual(rows, literal):
     allowed = frozenset({-literal})
     return frozenset(c - allowed for c in rows if literal not in c)
+
+
+def replay_units(formula, scope, units):
+    require(isinstance(units, list), "invalid unit list")
+    unused = set(scope)
+    if not units:
+        return formula, unused
+    # Independently track live literal sets. A known singleton stays a
+    # justification until its variable is consumed. No solver heap or xor.
+    literals = [set(row) for row in formula]
+    incidence = defaultdict(list)
+    justified = set()
+    for i, row in enumerate(literals):
+        for x in row:
+            incidence[x].append(i)
+        if len(row) == 1:
+            justified.update(row)
+    satisfied = set()
+    for lit in units:
+        require(type(lit) is int and abs(lit) in unused and lit in justified,
+                "unjustified unit")
+        unused.remove(abs(lit))
+        satisfied.update(incidence[lit])
+        for i in incidence[-lit]:
+            if i in satisfied:
+                continue
+            row = literals[i]
+            row.remove(-lit)
+            if len(row) == 1:
+                justified.update(row)
+    return frozenset(frozenset(row) for i, row in enumerate(literals)
+                     if i not in satisfied), unused
 
 
 def check(instance, report):
@@ -40,14 +73,7 @@ def check(instance, report):
             require(not formula and not scope, "true leaf has residual constraints or variables")
             value = 1
         elif op == "reduce":
-            narrowed = formula
-            unused = set(scope)
-            require(isinstance(step["units"], list), "invalid unit list")
-            for lit in step["units"]:
-                require(type(lit) is int and abs(lit) in unused and frozenset([lit]) in narrowed,
-                        "unjustified unit")
-                narrowed = residual(narrowed, lit)
-                unused.remove(abs(lit))
+            narrowed, unused = replay_units(formula, scope, step["units"])
             used = frozenset(abs(lit) for c in narrowed for lit in c)
             free = len(unused - used)
             require(type(step["free"]) is int and step["free"] == free, "invalid free factor")

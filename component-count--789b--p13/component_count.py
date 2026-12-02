@@ -23,6 +23,15 @@ def save(path, content):
             temporary.unlink(missing_ok=True)
 
 
+def unique_fields(pairs):
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError(f"duplicate JSON key {key!r}")
+        fields[key] = value
+    return fields
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
@@ -40,7 +49,9 @@ def main():
     try:
         instance = parse(args.input.read_bytes())
         if args.action == "check":
-            result = check(instance, json.loads(args.report.read_text(encoding="utf-8")))
+            with args.report.open(encoding="utf-8") as source:
+                report = json.load(source, object_pairs_hook=unique_fields)
+            result = check(instance, report)
             print(json.dumps(result))
         else:
             from counter import count
