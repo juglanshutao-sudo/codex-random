@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-88ba674b",
+  "project_id": "20261202-88ba674b-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "name": "Angle Bin Spacings · 量角刻度的误报率",
+  "category": "F",
+  "claim_event_id": "88ba674b-initial-697d5898-P01",
+  "claim_sequence": 1140,
+  "transaction_id": "88ba674b-initial-697d5898",
+  "based_on_coordination_commit": "697d5898b1570c89038061b6f876ab156314854d",
+  "purpose": "用有刻度仪器记录方向的测量者",
+  "main_user_action": "改变仪器分度与样本数，检查均匀方向被误判为聚集的频率。",
+  "core_mechanism": "保留相同角度产生的零间距，加上首尾跨零间距；把 Greenwood 平方间距和分别同连续均匀、按仪器分度取整的均匀零分布比较。",
+  "inputs_outputs": "样本数、均匀分度、分布、种子 → 两列拒绝率与区间、统计量分布、可重放的误判样本。",
+  "distinct_from_related_projects": "20261201-7ef6eccb27-P03 在对跖混合下估计平均方向；本题估计均匀性检验的第一类错误和检验力。",
+  "project_path": "angle-bin-spacings--88ba674b--p01",
+  "work_branch": "lab/20261202-88ba674b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:34:29.727456+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-88ba674b",
+  "project_id": "20261202-88ba674b-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "name": "Lattice Area Shift · 移动点格的面积误差",
+  "category": "F",
+  "claim_event_id": "88ba674b-initial-697d5898-P02",
+  "claim_sequence": 1141,
+  "transaction_id": "88ba674b-initial-697d5898",
+  "based_on_coordination_commit": "697d5898b1570c89038061b6f876ab156314854d",
+  "purpose": "用透明点格估算平面图形面积的测量者",
+  "main_user_action": "固定测点预算，转动细长图形，比较随机平移点格与独立撒点的面积误差。",
+  "core_mechanism": "单位正方形划为 m×m 格，全格共享一个均匀二维偏移，用命中数除以总点数估计面积；与同数独立点及每格独立偏移比较。",
+  "inputs_outputs": "图形尺寸、方向、格距、重复种子 → 方差比、RMSE、逐次命中数与实测误差。",
+  "distinct_from_related_projects": "20261201-5abd1a-P01 比较一维周期样带的等距和分层抽样；本题用二维布点与解析面积真值检验图形方向造成的方差逆转。",
+  "project_path": "lattice-area-shift--88ba674b--p02",
+  "work_branch": "lab/20261202-88ba674b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:34:29.727456+00:00"
+}

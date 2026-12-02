@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-88ba674b",
+  "project_id": "20261202-88ba674b-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "name": "Leading Digit Pairs · 连续幂的首位转移",
+  "category": "F",
+  "claim_event_id": "88ba674b-initial-697d5898-P04",
+  "claim_sequence": 1143,
+  "transaction_id": "88ba674b-initial-697d5898",
+  "based_on_coordination_commit": "697d5898b1570c89038061b6f876ab156314854d",
+  "purpose": "教授本福特定律的数学教师",
+  "main_user_action": "比较连续整数幂与打乱顺序的同一组首位数字，寻找频数相同却永不相邻的数字对。",
+  "core_mechanism": "将 n log10(a) 的小数部分落入九个对数区间；把其中一个区间旋转 log10(a) 后与另一个区间求交，得到相邻数字对的极限频率，与边际概率乘积比较。",
+  "inputs_outputs": "底数、起始指数、序列长度、打乱种子 → 9×9 观察频数、旋转交长预测、乘积基线、禁现对及误差。",
+  "distinct_from_related_projects": "20261201-993475da-P14 通过进位约束求数字谜；本题的数字来自指数数列，目标是比较首位的边际与联合分布。",
+  "project_path": "leading-digit-pairs--88ba674b--p04",
+  "work_branch": "lab/20261202-88ba674b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:34:29.727456+00:00"
+}

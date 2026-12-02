@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-88ba674b",
+  "project_id": "20261202-88ba674b-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "name": "Pattern Race Odds · 重叠硬币串的胜率",
+  "category": "F",
+  "claim_event_id": "88ba674b-initial-697d5898-P03",
+  "claim_sequence": 1142,
+  "transaction_id": "88ba674b-initial-697d5898",
+  "based_on_coordination_commit": "697d5898b1570c89038061b6f876ab156314854d",
+  "purpose": "设计概率题的数学教师",
+  "main_user_action": "挑选两种等长硬币串并改变正面概率，找出单串等待时间无法预测胜负的配对。",
+  "core_mechanism": "状态保存已读串末尾能匹配任一目标前缀的最长部分；对有理偏币解吸收概率和等待步数，用独立共享串仿真及公平币 Conway 重叠公式交叉检查。",
+  "inputs_outputs": "两种 H/T 模式、正面概率、种子 → 有理胜率、单串均值、胜率矩阵、循环或预测失败证书。",
+  "distinct_from_related_projects": "20261201-c79237b0b4-P04 比较图上转子与随机行走的吸收边界；本题的状态来自模式前后缀，两个目标在同一串中竞先命中。",
+  "project_path": "pattern-race-odds--88ba674b--p03",
+  "work_branch": "lab/20261202-88ba674b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:34:29.727456+00:00"
+}
