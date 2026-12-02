@@ -13,10 +13,10 @@
     "选区重叠",
     "像素中心"
   ],
-  "status": "awaiting_independent_retest",
+  "status": "研发及独立复验通过",
   "version": "V3",
   "run": "python overlap.py render examples/RoiSet.zip 12 9 my-result",
-  "review": "V1 已完成作者验证，等待独立评审",
+  "review": "REVIEW.md",
   "evidence": [
     "examples/RoiSet.zip",
     "examples/result/report.json",
@@ -28,5 +28,7 @@
     "evidence/history.md",
     "evidence/boundary-comparison.json",
     "evidence/imagej-mask-v2.txt"
-  ]
+  ],
+  "batch_id": "20261201-ece7f16465",
+  "verified_version": "a961a84b5df34cbeba889a443c36a222d076f154"
 }

@@ -55,3 +55,5 @@ python3 evidence/editor_check.py
 项目编号为 `20261201-ece7f16465-P05`，负责人为本批 P05。可查阅[需求与三个参照](evidence/research.md)、[迭代与验收记录](evidence/iterations.md)和[测试结果](evidence/tests.txt)。
 
 对于 GIMP 另存的老式 ORA，如组缺少隔离属性，可用 `--legacy-groups isolate` 或 `--legacy-groups auto` 声明解释方式；默认保留拒绝歧义。报告会说明使用选择的每一个组，建议与原工具保存的预览核对。使用 `--probe-peak` 会自动选择最大差异中最靠上、再最靠左的像素，并按图层追踪。无需先目测猜选坐标。[逐层差异样本](evidence/peak.json)
+
+[独立审查、受审版本与复现记录](REVIEW.md)

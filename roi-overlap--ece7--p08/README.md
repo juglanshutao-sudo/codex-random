@@ -48,3 +48,5 @@ python evidence/v0.py
 ### 对齐 ImageJ 的测量
 
 用 `python overlap.py render examples/RoiSet.zip 12 9 native --sampling imagej` 选择 ImageJ 整数多边形掩模的斜边归属，输出仍能逐像素追到原选区。旧版中心规则仍是默认。用 `python boundaries.py examples/RoiSet.zip 12 9` 可在写标签之前查看每个选区分别多计和少计多少像素，并定位第一处差异。两个数分别给出，避免镜像轮廓的差异互相抵消。[真实边界样例](evidence/boundary-comparison.json)
+
+[独立审查、受审版本与复现记录](REVIEW.md)

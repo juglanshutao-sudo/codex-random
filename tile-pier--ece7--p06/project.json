@@ -14,10 +14,10 @@
     "覆盖验收"
   ],
   "path": "tile-pier--ece7--p06",
-  "status": "awaiting_independent_retest",
-  "version": "V3",
+  "status": "研发及独立复验通过",
+  "version": "V4",
   "run": "python3 tilepier.py extract examples/dateline.mbtiles survey -z 2 -z 3 --bbox 170 -10 -170 10",
-  "review": "独立评审待进行",
+  "review": "REVIEW.md",
   "evidence": [
     "examples/output/summary.json",
     "evidence/references.md",
@@ -27,5 +27,7 @@
     "evidence/gdal-v1.txt",
     "evidence/format-conflict.json",
     "evidence/export-verify.json"
-  ]
+  ],
+  "batch_id": "20261201-ece7f16465",
+  "verified_version": "bc3c7c5ab5a77895f6de85e2609d57c68f4f37c2"
 }

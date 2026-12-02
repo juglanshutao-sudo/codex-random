@@ -174,7 +174,32 @@
       "owner": "/root/p05",
       "research": false,
       "demand": true,
-      "state": "V0"
+      "state": "verified",
+      "verified_version": "a961a84b5df34cbeba889a443c36a222d076f154",
+      "reviews": [
+        {
+          "file": "reviews/formats.md",
+          "agent": "/root/review_formats",
+          "revision": "a961a84b5df34cbeba889a443c36a222d076f154"
+        }
+      ],
+      "evidence": [
+        "evidence/research.md",
+        "evidence/iterations.md",
+        "evidence/v0.txt",
+        "evidence/tests.txt",
+        "evidence/editor.txt",
+        "evidence/shift/report.json",
+        "evidence/shift/composite.png",
+        "evidence/shift/difference.png",
+        "evidence/peak.json",
+        "evidence/legacy-gimp.txt"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
     },
     "P06": {
       "title": "瓦片验界",
@@ -182,7 +207,30 @@
       "owner": "/root/p06",
       "research": false,
       "demand": true,
-      "state": "V0"
+      "state": "verified",
+      "verified_version": "bc3c7c5ab5a77895f6de85e2609d57c68f4f37c2",
+      "reviews": [
+        {
+          "file": "reviews/formats.md",
+          "agent": "/root/review_formats",
+          "revision": "bc3c7c5ab5a77895f6de85e2609d57c68f4f37c2"
+        }
+      ],
+      "evidence": [
+        "examples/output/summary.json",
+        "evidence/references.md",
+        "evidence/iterations.md",
+        "evidence/v0.txt",
+        "evidence/tests-v1.txt",
+        "evidence/gdal-v1.txt",
+        "evidence/format-conflict.json",
+        "evidence/export-verify.json"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
     },
     "P07": {
       "title": "语层对照",
@@ -198,7 +246,32 @@
       "owner": "/root/p08",
       "research": false,
       "demand": true,
-      "state": "registered"
+      "state": "verified",
+      "verified_version": "a961a84b5df34cbeba889a443c36a222d076f154",
+      "reviews": [
+        {
+          "file": "reviews/formats.md",
+          "agent": "/root/review_formats",
+          "revision": "a961a84b5df34cbeba889a443c36a222d076f154"
+        }
+      ],
+      "evidence": [
+        "examples/RoiSet.zip",
+        "examples/result/report.json",
+        "examples/result/labels.tif",
+        "evidence/v0.txt",
+        "evidence/tests-v1.txt",
+        "evidence/imagej.txt",
+        "evidence/references.md",
+        "evidence/history.md",
+        "evidence/boundary-comparison.json",
+        "evidence/imagej-mask-v2.txt"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
     },
     "P09": {
       "title": "炉班",
