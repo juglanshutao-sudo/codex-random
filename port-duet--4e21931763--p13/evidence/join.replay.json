@@ -1,0 +1,628 @@
+{
+  "format": "port-duet/replay-1",
+  "book": {
+    "symbols": {
+      "Z": 0,
+      "S": 1,
+      "Add": 2,
+      "Copy": 2,
+      "Erase": 0
+    },
+    "rules": [
+      {
+        "lhs": [
+          "Add",
+          "Z"
+        ],
+        "nodes": {},
+        "wires": [
+          [
+            "@L1",
+            "@L2"
+          ]
+        ]
+      },
+      {
+        "lhs": [
+          "Add",
+          "S"
+        ],
+        "nodes": {
+          "sum": "Add",
+          "succ": "S"
+        },
+        "wires": [
+          [
+            "@R1",
+            "sum.0"
+          ],
+          [
+            "@L1",
+            "sum.1"
+          ],
+          [
+            "sum.2",
+            "succ.1"
+          ],
+          [
+            "succ.0",
+            "@L2"
+          ]
+        ]
+      },
+      {
+        "lhs": [
+          "Copy",
+          "Z"
+        ],
+        "nodes": {
+          "a": "Z",
+          "b": "Z"
+        },
+        "wires": [
+          [
+            "@L1",
+            "a.0"
+          ],
+          [
+            "@L2",
+            "b.0"
+          ]
+        ]
+      },
+      {
+        "lhs": [
+          "Copy",
+          "S"
+        ],
+        "nodes": {
+          "fork": "Copy",
+          "a": "S",
+          "b": "S"
+        },
+        "wires": [
+          [
+            "@R1",
+            "fork.0"
+          ],
+          [
+            "@L1",
+            "a.0"
+          ],
+          [
+            "@L2",
+            "b.0"
+          ],
+          [
+            "fork.1",
+            "a.1"
+          ],
+          [
+            "fork.2",
+            "b.1"
+          ]
+        ]
+      },
+      {
+        "lhs": [
+          "Erase",
+          "Z"
+        ],
+        "nodes": {},
+        "wires": []
+      },
+      {
+        "lhs": [
+          "Erase",
+          "S"
+        ],
+        "nodes": {
+          "erase": "Erase"
+        },
+        "wires": [
+          [
+            "@R1",
+            "erase.0"
+          ]
+        ]
+      }
+    ]
+  },
+  "initial": {
+    "nodes": {
+      "a": "S",
+      "b": "Z",
+      "c": "S",
+      "d": "S",
+      "join": "Add",
+      "left": "Add",
+      "right": "Add",
+      "za": "Z",
+      "zc": "Z",
+      "zd": "Z"
+    },
+    "free": [
+      "sum"
+    ],
+    "wires": [
+      [
+        "@sum",
+        "join.2"
+      ],
+      [
+        "a.0",
+        "left.0"
+      ],
+      [
+        "a.1",
+        "za.0"
+      ],
+      [
+        "b.0",
+        "left.1"
+      ],
+      [
+        "c.0",
+        "right.0"
+      ],
+      [
+        "c.1",
+        "zc.0"
+      ],
+      [
+        "d.0",
+        "right.1"
+      ],
+      [
+        "d.1",
+        "zd.0"
+      ],
+      [
+        "join.0",
+        "left.2"
+      ],
+      [
+        "join.1",
+        "right.2"
+      ]
+    ],
+    "loops": 0
+  },
+  "fuel": 100,
+  "schedule": "first",
+  "seed": 0,
+  "plan": [],
+  "events": [
+    {
+      "choices": [
+        [
+          "a",
+          "left"
+        ],
+        [
+          "c",
+          "right"
+        ]
+      ],
+      "pair": [
+        "a",
+        "left"
+      ],
+      "rule": [
+        "Add",
+        "S"
+      ],
+      "removed": {
+        "a": "S",
+        "left": "Add"
+      },
+      "created": {
+        "_r1_succ": "S",
+        "_r1_sum": "Add"
+      },
+      "cut": [
+        [
+          "a.0",
+          "left.0"
+        ],
+        [
+          "a.1",
+          "za.0"
+        ],
+        [
+          "b.0",
+          "left.1"
+        ],
+        [
+          "join.0",
+          "left.2"
+        ]
+      ],
+      "joined": [
+        [
+          "_r1_succ.0",
+          "join.0"
+        ],
+        [
+          "_r1_succ.1",
+          "_r1_sum.2"
+        ],
+        [
+          "_r1_sum.0",
+          "za.0"
+        ],
+        [
+          "_r1_sum.1",
+          "b.0"
+        ]
+      ],
+      "loops_delta": 0,
+      "after": "5f2bd3b19178e8b738b8296864b012660bde34a78b322fdf66bc2f34cf1dfa18",
+      "components_after": 1,
+      "active_after": [
+        [
+          "_r1_succ",
+          "join"
+        ],
+        [
+          "_r1_sum",
+          "za"
+        ],
+        [
+          "c",
+          "right"
+        ]
+      ]
+    },
+    {
+      "choices": [
+        [
+          "_r1_succ",
+          "join"
+        ],
+        [
+          "_r1_sum",
+          "za"
+        ],
+        [
+          "c",
+          "right"
+        ]
+      ],
+      "pair": [
+        "_r1_succ",
+        "join"
+      ],
+      "rule": [
+        "Add",
+        "S"
+      ],
+      "removed": {
+        "_r1_succ": "S",
+        "join": "Add"
+      },
+      "created": {
+        "_r2_succ": "S",
+        "_r2_sum": "Add"
+      },
+      "cut": [
+        [
+          "@sum",
+          "join.2"
+        ],
+        [
+          "_r1_succ.0",
+          "join.0"
+        ],
+        [
+          "_r1_succ.1",
+          "_r1_sum.2"
+        ],
+        [
+          "join.1",
+          "right.2"
+        ]
+      ],
+      "joined": [
+        [
+          "@sum",
+          "_r2_succ.0"
+        ],
+        [
+          "_r1_sum.2",
+          "_r2_sum.0"
+        ],
+        [
+          "_r2_succ.1",
+          "_r2_sum.2"
+        ],
+        [
+          "_r2_sum.1",
+          "right.2"
+        ]
+      ],
+      "loops_delta": 0,
+      "after": "175cc6303254790a6437f71aaf4c04e6a182b9afb5022d48bfdd3d4f7961630b",
+      "components_after": 1,
+      "active_after": [
+        [
+          "_r1_sum",
+          "za"
+        ],
+        [
+          "c",
+          "right"
+        ]
+      ]
+    },
+    {
+      "choices": [
+        [
+          "_r1_sum",
+          "za"
+        ],
+        [
+          "c",
+          "right"
+        ]
+      ],
+      "pair": [
+        "_r1_sum",
+        "za"
+      ],
+      "rule": [
+        "Add",
+        "Z"
+      ],
+      "removed": {
+        "_r1_sum": "Add",
+        "za": "Z"
+      },
+      "created": {},
+      "cut": [
+        [
+          "_r1_sum.0",
+          "za.0"
+        ],
+        [
+          "_r1_sum.1",
+          "b.0"
+        ],
+        [
+          "_r1_sum.2",
+          "_r2_sum.0"
+        ]
+      ],
+      "joined": [
+        [
+          "_r2_sum.0",
+          "b.0"
+        ]
+      ],
+      "loops_delta": 0,
+      "after": "2e800cb2c84c51b79aeaaff13ed137a2483bb21fc15426fac1b3b23c25211fc8",
+      "components_after": 1,
+      "active_after": [
+        [
+          "_r2_sum",
+          "b"
+        ],
+        [
+          "c",
+          "right"
+        ]
+      ]
+    },
+    {
+      "choices": [
+        [
+          "_r2_sum",
+          "b"
+        ],
+        [
+          "c",
+          "right"
+        ]
+      ],
+      "pair": [
+        "_r2_sum",
+        "b"
+      ],
+      "rule": [
+        "Add",
+        "Z"
+      ],
+      "removed": {
+        "_r2_sum": "Add",
+        "b": "Z"
+      },
+      "created": {},
+      "cut": [
+        [
+          "_r2_succ.1",
+          "_r2_sum.2"
+        ],
+        [
+          "_r2_sum.0",
+          "b.0"
+        ],
+        [
+          "_r2_sum.1",
+          "right.2"
+        ]
+      ],
+      "joined": [
+        [
+          "_r2_succ.1",
+          "right.2"
+        ]
+      ],
+      "loops_delta": 0,
+      "after": "509182238108f3b3fb50b132dc75e7e7c454a9705238b4b99c580fe7c55569dc",
+      "components_after": 1,
+      "active_after": [
+        [
+          "c",
+          "right"
+        ]
+      ]
+    },
+    {
+      "choices": [
+        [
+          "c",
+          "right"
+        ]
+      ],
+      "pair": [
+        "c",
+        "right"
+      ],
+      "rule": [
+        "Add",
+        "S"
+      ],
+      "removed": {
+        "c": "S",
+        "right": "Add"
+      },
+      "created": {
+        "_r5_succ": "S",
+        "_r5_sum": "Add"
+      },
+      "cut": [
+        [
+          "_r2_succ.1",
+          "right.2"
+        ],
+        [
+          "c.0",
+          "right.0"
+        ],
+        [
+          "c.1",
+          "zc.0"
+        ],
+        [
+          "d.0",
+          "right.1"
+        ]
+      ],
+      "joined": [
+        [
+          "_r2_succ.1",
+          "_r5_succ.0"
+        ],
+        [
+          "_r5_succ.1",
+          "_r5_sum.2"
+        ],
+        [
+          "_r5_sum.0",
+          "zc.0"
+        ],
+        [
+          "_r5_sum.1",
+          "d.0"
+        ]
+      ],
+      "loops_delta": 0,
+      "after": "5e2503b2e852e2697b71470702a23b7512ea2998a76dcead7380514f759ea0d3",
+      "components_after": 1,
+      "active_after": [
+        [
+          "_r5_sum",
+          "zc"
+        ]
+      ]
+    },
+    {
+      "choices": [
+        [
+          "_r5_sum",
+          "zc"
+        ]
+      ],
+      "pair": [
+        "_r5_sum",
+        "zc"
+      ],
+      "rule": [
+        "Add",
+        "Z"
+      ],
+      "removed": {
+        "_r5_sum": "Add",
+        "zc": "Z"
+      },
+      "created": {},
+      "cut": [
+        [
+          "_r5_succ.1",
+          "_r5_sum.2"
+        ],
+        [
+          "_r5_sum.0",
+          "zc.0"
+        ],
+        [
+          "_r5_sum.1",
+          "d.0"
+        ]
+      ],
+      "joined": [
+        [
+          "_r5_succ.1",
+          "d.0"
+        ]
+      ],
+      "loops_delta": 0,
+      "after": "d91cd10bef991905d420adb9212b0ee442037a311e753c53a6e2f4cb61ca1154",
+      "components_after": 1,
+      "active_after": []
+    }
+  ],
+  "status": "normal",
+  "final": {
+    "nodes": {
+      "_r2_succ": "S",
+      "_r5_succ": "S",
+      "d": "S",
+      "zd": "Z"
+    },
+    "free": [
+      "sum"
+    ],
+    "wires": [
+      [
+        "@sum",
+        "_r2_succ.0"
+      ],
+      [
+        "_r2_succ.1",
+        "_r5_succ.0"
+      ],
+      [
+        "_r5_succ.1",
+        "d.0"
+      ],
+      [
+        "d.1",
+        "zd.0"
+      ]
+    ],
+    "loops": 0
+  },
+  "summary": {
+    "nodes": 4,
+    "wires": 4,
+    "loops": 0,
+    "components": 1,
+    "active": [],
+    "blocked": [],
+    "outputs": {
+      "sum": 3
+    },
+    "shape": "99e50e0c74ec43e9f43bdf783c91daea3dcc784073b512c0f1833af130ed71a5"
+  }
+}

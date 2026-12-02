@@ -1,0 +1,5 @@
+{
+  "nodes":{"left":"Add","right":"Add","join":"Add","a":"S","za":"Z","b":"Z","c":"S","zc":"Z","d":"S","zd":"Z"},
+  "free":["sum"],
+  "wires":[["left.0","a.0"],["a.1","za.0"],["left.1","b.0"],["right.0","c.0"],["c.1","zc.0"],["right.1","d.0"],["d.1","zd.0"],["left.2","join.0"],["right.2","join.1"],["join.2","@sum"]]
+}

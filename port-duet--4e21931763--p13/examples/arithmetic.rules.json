@@ -1,0 +1,11 @@
+{
+  "symbols": {"Z": 0, "S": 1, "Add": 2, "Copy": 2, "Erase": 0},
+  "rules": [
+    {"lhs":["Add","Z"], "nodes":{}, "wires":[["@L1","@L2"]]},
+    {"lhs":["Add","S"], "nodes":{"sum":"Add","succ":"S"}, "wires":[["@R1","sum.0"],["@L1","sum.1"],["sum.2","succ.1"],["succ.0","@L2"]]},
+    {"lhs":["Copy","Z"], "nodes":{"a":"Z","b":"Z"}, "wires":[["@L1","a.0"],["@L2","b.0"]]},
+    {"lhs":["Copy","S"], "nodes":{"fork":"Copy","a":"S","b":"S"}, "wires":[["@R1","fork.0"],["@L1","a.0"],["@L2","b.0"],["fork.1","a.1"],["fork.2","b.1"]]},
+    {"lhs":["Erase","Z"], "nodes":{}, "wires":[]},
+    {"lhs":["Erase","S"], "nodes":{"erase":"Erase"}, "wires":[["@R1","erase.0"]]}
+  ]
+}

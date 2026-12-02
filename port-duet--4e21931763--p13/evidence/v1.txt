@@ -1,0 +1,9 @@
+Linux x86_64 CPython 3.12.14
+closed {"free": [], "loops": 1, "nodes": {}, "wires": []}
+open {"free": ["x", "y"], "loops": 0, "nodes": {}, "wires": [["@x", "@y"]]}
+243 Peano additions: inputs 0..8 × 0..8 × three schedulers; sum and cost a+1
+join: 30 complete schedules, 101 endpoint audits, one 6-step normal shape; first two distinct choices commute
+copy + erase: 3 schedulers, retained numeral 1, two remaining constructors
+3-step manual prefix exported, replayed and resumed; tampered edit rejected at step 2
+distinct fuel/stuck statuses; 6 invalid input cases rejected
+PASS
