@@ -22,7 +22,7 @@ class PrefixTests(unittest.TestCase):
                 analyze(dict(expression=expr, prefix=prefix))
 
     def test_public_tokens(self):
-        self.assertEqual(analyze({"expression": "in ^ ~True"})["variables"], ["True", "in"])
+        self.assertEqual(analyze({"expression": "in ^ ~while"})["variables"], ["in", "while"])
         for expression in ("0x_0", "0b1", "0_0", "00", "2", "a b"):
             with self.assertRaises(ValueError):
                 analyze(dict(expression=expression))

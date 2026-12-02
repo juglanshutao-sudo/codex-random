@@ -22,6 +22,8 @@ class Formula:
         tokens = re.findall(r"[A-Za-z_][A-Za-z_0-9]*|[0-9][A-Za-z_0-9]*|[~&|^()]", text)
         normalized = []
         for token in tokens:
+            if token in ("True", "False", "None"):
+                raise ValueError("reserved literal; use 0 or 1")
             if token[0].isdigit() and token not in ("0", "1"):
                 raise ValueError("Boolean constants must be written as 0 or 1")
             normalized.append("v_" + token if re.match(r"[A-Za-z_]", token) else token)
@@ -109,7 +111,7 @@ def diagram(names, table, order):
                 peak=max(levels, default=0))
 
 
-def spectrum(names, table, prefix=()):
+def spectrum(names, table, required_prefix=()):
     """DP over prefix subsets. Each cost bin stores count and a witnessing prefix."""
     n = len(names)
     full = (1 << n) - 1
@@ -121,7 +123,7 @@ def spectrum(names, table, prefix=()):
         free = [i for i in range(n) if not mask & (1 << i)]
         for pos, var in enumerate(free):
             depth = mask.bit_count()
-            if depth < len(prefix) and names[var] != prefix[depth]:
+            if depth < len(required_prefix) and names[var] != required_prefix[depth]:
                 continue
             child = mask | (1 << var)
             need_residuals = child not in residuals
