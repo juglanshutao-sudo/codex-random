@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2c70a828",
+  "project_id": "20261202-2c70a828-P05",
+  "slot": "P05",
+  "name": "退磁分量窗",
+  "slug": "demag-window",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261202-2c70a828/P05/1",
+  "transaction_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "attempt_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "claim_sequence": 1212,
+  "based_on_coordination_commit": "b5b2071adad9bfbc6fd010d2ea0dbfc61d5f7dde",
+  "purpose": "航次科学家实际选取退磁步拟合分量，支持研究人员在导出数值前检视窗口边界。https://publications.iodp.org/proceedings/399/102/399_102.html https://pmagpy.github.io/PmagPy-docs/programs/demag_gui.html",
+  "main_user_action": "古地磁实验人员为同一标本指定逐步退磁区间并复查剩磁方向",
+  "core_mechanism": "按人工选择的有效步对北东下向量作自由直线主成分拟合，以衰减顺序消除轴向符号歧义，对比界限变动后的 MAD、DANG 与主方向",
+  "inputs_outputs": "含标本、处理量与北东下分量的 CSV 和步区条件→Zijderveld 正交图、含排除原因的拟合 JSON 与分量方向",
+  "distinct_from_related_projects": [
+    "双索引无逐步退磁项目，时序趋势工具不处理三维剩磁正交投影或轴向极性"
+  ],
+  "project_path": "demag-window--2c70a828--p05",
+  "work_branch": "lab/20261202-2c70a828",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:37:55.967484+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 feasibility and source comparison"
+}

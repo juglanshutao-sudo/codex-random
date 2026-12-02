@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2c70a828",
+  "project_id": "20261202-2c70a828-P11",
+  "slot": "P11",
+  "name": "倒读字铺",
+  "slug": "turntype",
+  "category": "D",
+  "owner": "/root/p11",
+  "claim_event_id": "20261202-2c70a828/P11/1",
+  "transaction_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "attempt_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "claim_sequence": 1218,
+  "based_on_coordination_commit": "b5b2071adad9bfbc6fd010d2ea0dbfc61d5f7dde",
+  "purpose": "让两个视角的取舍始终可见，适合制作双向名牌与字形练习",
+  "main_user_action": "字形与海报设计者编辑一对旋转双读字，将正读和倒读的同一笔画共同调成可印名签",
+  "core_mechanism": "按反向字序配对字格并将每格的像素改动传播至旋转180°的对位字，保留原始双目标模板供逐笔比较",
+  "inputs_outputs": "两行等长目标词、字格与笔画→双向预演、SVG题签和可再次编辑的工程",
+  "distinct_from_related_projects": [
+    "字型窑以替换文法生成字图；本作以整词半周旋转相等性约束雕刻两种不同读法"
+  ],
+  "project_path": "turntype--2c70a828--p11",
+  "work_branch": "lab/20261202-2c70a828",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:37:55.967484+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 feasibility and source comparison"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2c70a828",
+  "project_id": "20261202-2c70a828-P10",
+  "slot": "P10",
+  "name": "划光湖",
+  "slug": "scratch-horizon",
+  "category": "A",
+  "owner": "/root/p10",
+  "claim_event_id": "20261202-2c70a828/P10/1",
+  "transaction_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "attempt_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "claim_sequence": 1217,
+  "based_on_coordination_commit": "b5b2071adad9bfbc6fd010d2ea0dbfc61d5f7dde",
+  "purpose": "让观众同时看到刻下的弧和其组成的发亮景物",
+  "main_user_action": "视觉艺术观众在暗片上放一簇空间星点或叠起灯塔，左右摇曳光源看划纹汇聚成光景",
+  "core_mechanism": "为各深度样点生成半径与深度相关的弧刻，随观察相位沿弧点亮切向高光，把近层与远层的横向视差转为动画",
+  "inputs_outputs": "若干层点画、深度与光角→圆弧刻稿 SVG、角度序列与光景快照",
+  "distinct_from_related_projects": [
+    "柱镜画室依赖圆柱镜像恢复；划光湖在同一平面上一组弧刻上选择亮点，随光位展现差动视差"
+  ],
+  "project_path": "scratch-horizon--2c70a828--p10",
+  "work_branch": "lab/20261202-2c70a828",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:37:55.967484+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 feasibility and source comparison"
+}

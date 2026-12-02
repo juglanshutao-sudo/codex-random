@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2c70a828",
+  "project_id": "20261202-2c70a828-P04",
+  "slot": "P04",
+  "name": "同幅度滤波器的能量先后",
+  "slug": "phase-frontload",
+  "category": "F",
+  "owner": "/root/p04",
+  "claim_event_id": "20261202-2c70a828/P04/1",
+  "transaction_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "attempt_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "claim_sequence": 1211,
+  "based_on_coordination_commit": "b5b2071adad9bfbc6fd010d2ea0dbfc61d5f7dde",
+  "purpose": "使同幅度响应下听感瞬态与重建失败之间的数学差异可检查",
+  "main_user_action": "音频工程学习者翻转有限冲激响应的零点，再从只有幅度的数据还原前置能量",
+  "core_mechanism": "实系数线性因子和共轭因子卷积构造同幅度滤波器，零点反射作解析基准；实倒谱折叠与逆频谱估算最小相位脉冲响应",
+  "inputs_outputs": "零点、采样网格、前缀长度→同幅度误差、逐前缀能量与倒谱重建误差",
+  "distinct_from_related_projects": [
+    "gibbs-margin 研究傅里叶截断过冲；本题在同幅度的 FIR 间比较时域能量与零点位置；minimum phase/倒谱无直接命中"
+  ],
+  "project_path": "phase-frontload--2c70a828--p04",
+  "work_branch": "lab/20261202-2c70a828",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:37:55.967484+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 feasibility and source comparison"
+}

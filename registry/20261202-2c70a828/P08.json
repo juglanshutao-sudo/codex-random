@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2c70a828",
+  "project_id": "20261202-2c70a828-P08",
+  "slot": "P08",
+  "name": "流星有效天时",
+  "slug": "meteor-exposure",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "20261202-2c70a828/P08/1",
+  "transaction_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "attempt_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "claim_sequence": 1215,
+  "based_on_coordination_commit": "b5b2071adad9bfbc6fd010d2ea0dbfc61d5f7dde",
+  "purpose": "国际流星组织观测手册明确列出极限星等、群体指数与辐射点高度的校正，适合观测团比较不同时间段。https://www.imo.net/observations/methods/visual-observation/ https://www.imo.net/files/books/Handbook_for_meteors_observers.pdf",
+  "main_user_action": "目视流星观测员合并分段记录并核算同一流星群的等效有效观测时数",
+  "core_mechanism": "按视野遮挡、间歇、极限星等和辐射点高度换算各段等效小时，以总计数除总曝光得传统点估计，输出逐段权重与计数区间",
+  "inputs_outputs": "分段起止 UTC、休息分钟、同群计数、r、星等和高度→逐段校正、总曝光、传统 ZHR 与 Poisson 区间表",
+  "distinct_from_related_projects": [
+    "Kepler-18 处理恒星测光和周期，此处用带观测条件的人工作业计数核对流星率"
+  ],
+  "project_path": "meteor-exposure--2c70a828--p08",
+  "work_branch": "lab/20261202-2c70a828",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:37:55.967484+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 feasibility and source comparison"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2c70a828",
+  "project_id": "20261202-2c70a828-P09",
+  "slot": "P09",
+  "name": "双班放映室",
+  "slug": "relay-matinee",
+  "category": "B",
+  "owner": "/root/p09",
+  "claim_event_id": "20261202-2c70a828/P09/1",
+  "transaction_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "attempt_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "claim_sequence": 1216,
+  "based_on_coordination_commit": "b5b2071adad9bfbc6fd010d2ea0dbfc61d5f7dde",
+  "purpose": "可以重排自己先前的动作，用时间补足一个人的空间限制",
+  "main_user_action": "解谜玩家先为替身录制一卷按拍移动的胶片，再操纵现场放映员到达片门",
+  "core_mechanism": "每拍重放已录的实际位置；踏住两种触点激活相应门，上一拍的站位共同决定本拍能否通行",
+  "inputs_outputs": "键盘或触屏的移动、停拍及封卷动作→关卡结算、可验证双轨重放与进度",
+  "distinct_from_related_projects": [
+    "封路棋 Countermarch 每步永久消除方格；本作关心时间坐标和前一次的占位，场地每拍可再次开放"
+  ],
+  "project_path": "relay-matinee--2c70a828--p09",
+  "work_branch": "lab/20261202-2c70a828",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:37:55.967484+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 feasibility and source comparison"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2c70a828",
+  "project_id": "20261202-2c70a828-P01",
+  "slot": "P01",
+  "name": "拉普拉斯反演的有效位",
+  "slug": "laplace-balance",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261202-2c70a828/P01/1",
+  "transaction_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "attempt_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "claim_sequence": 1208,
+  "based_on_coordination_commit": "b5b2071adad9bfbc6fd010d2ea0dbfc61d5f7dde",
+  "purpose": "帮助数值计算人员区分精度不足与逆变换本身的适用范围",
+  "main_user_action": "数值分析者对有已知逆函数的实轴拉普拉斯像逐阶反演，观察提高阶数在何处开始损失准确率",
+  "core_mechanism": "有理数预计算 Gaver–Stehfest 交错权重，以二进制双精度、有补偿累加和十进制高精度重放同一求和",
+  "inputs_outputs": "变换族、时间、偶数阶、工作精度→逐点数值、绝对误差、绝对项和/结果、残差最大的输入",
+  "distinct_from_related_projects": [
+    "flux-depth 从地下温度估物理参数；本题由一组正实轴变换值逼近时域响应；双语检索 Gaver/Stehfest/逆拉普拉斯均无直接近邻"
+  ],
+  "project_path": "laplace-balance--2c70a828--p01",
+  "work_branch": "lab/20261202-2c70a828",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:37:55.967484+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 feasibility and source comparison"
+}

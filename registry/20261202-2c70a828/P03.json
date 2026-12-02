@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2c70a828",
+  "project_id": "20261202-2c70a828-P03",
+  "slot": "P03",
+  "name": "少一个下影就靠近极值吗",
+  "slug": "shadow-stair",
+  "category": "F",
+  "owner": "/root/p03",
+  "claim_event_id": "20261202-2c70a828/P03/1",
+  "transaction_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "attempt_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "claim_sequence": 1210,
+  "based_on_coordination_commit": "b5b2071adad9bfbc6fd010d2ea0dbfc61d5f7dde",
+  "purpose": "给课程提供下影接近最小是否意味着结构接近最优的精确统计与可重放实例",
+  "main_user_action": "组合数学读者逐层检查下影比理论最小值多一个的集合族，需要替换多少个成员才达到某个极小族",
+  "core_mechanism": "由 Kruskal–Katona 界核对最优值，完整枚举各规模及全部有标号极小族，以同层单成员替换图上的多源 BFS 统计到最近极小族的距离",
+  "inputs_outputs": "n、k、m、下影超额→替换距离条件分布、最坏族、最近最优族和逐步替换路径",
+  "distinct_from_related_projects": [
+    "necklace-rank 对词排列排名；本题计算极值的离散稳定性，允许所有重标号及非同构并列最优，Kruskal–Katona/colex/集合族无直接命中"
+  ],
+  "project_path": "shadow-stair--2c70a828--p03",
+  "work_branch": "lab/20261202-2c70a828",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:37:55.967484+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 feasibility and source comparison"
+}

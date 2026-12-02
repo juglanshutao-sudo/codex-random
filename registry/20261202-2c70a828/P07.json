@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2c70a828",
+  "project_id": "20261202-2c70a828-P07",
+  "slot": "P07",
+  "name": "盐峰流量簿",
+  "slug": "salt-pulse-discharge",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "20261202-2c70a828/P07/1",
+  "transaction_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "attempt_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "claim_sequence": 1214,
+  "based_on_coordination_commit": "b5b2071adad9bfbc6fd010d2ea0dbfc61d5f7dde",
+  "purpose": "USGS 发布 29 次脉冲的测量曲线、传统方法对照与计算表，适合检验离线数据复核流程。https://www.usgs.gov/data/specific-conductance-data-collected-during-slug-additions https://www.usgs.gov/publications/measurement-discharge-using-tracers",
+  "main_user_action": "水文技术员复核已采集的示踪脉冲记录并由质量守恒求溪流流量",
+  "core_mechanism": "两侧背景窗估计漂移，使用地点标定斜率将比电导增量换算浓度，对不等间隔数据做梯形积分并复核峰尾是否回归背景",
+  "inputs_outputs": "带时间和温补比电导的 CSV、已知质量与标定系数→基线与浓度时序、积分逐项账、L/s 流量或不完整提示",
+  "distinct_from_related_projects": [
+    "岸格雨量账汇总降雨，已有入渗项目用雨强推算产流；本题从场测脉冲和独立标定反演流量；同期4e21931763/P05按横截面宽深与流速合成流量，本项以盐质量除以单点浓度时间积分。"
+  ],
+  "project_path": "salt-pulse-discharge--2c70a828--p07",
+  "work_branch": "lab/20261202-2c70a828",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:37:55.967484+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 feasibility and source comparison"
+}

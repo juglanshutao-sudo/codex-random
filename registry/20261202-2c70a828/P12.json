@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2c70a828",
+  "project_id": "20261202-2c70a828-P12",
+  "slot": "P12",
+  "name": "分耳织谱",
+  "slug": "ear-loom",
+  "category": "A",
+  "owner": "/root/p12",
+  "claim_event_id": "20261202-2c70a828/P12/1",
+  "transaction_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "attempt_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "claim_sequence": 1219,
+  "based_on_coordination_commit": "b5b2071adad9bfbc6fd010d2ea0dbfc61d5f7dde",
+  "purpose": "让听众把一段声音的物理分配与个人听感放在同一份谱上",
+  "main_user_action": "耳机听众编辑交错的高低音序列并切换左右耳、合听或独奏",
+  "core_mechanism": "每拍把双线音高交错分派给左右耳，条带显示物理声道，同时允许听者记下自己听到的分组",
+  "inputs_outputs": "两行音高及声道路由→双声道 WAV、可重演谱面与听感笔记",
+  "distinct_from_related_projects": [
+    "Octave Rails 寻找调律拍频折衷；Mono Fold 检查立体声折叠；本作控制逐拍双耳分组并保留主观记录；同期4e21931763/P10改变速率和音区测声流分离；本项固定同一双线谱，只交换逐拍音符与左右耳的对应，并保存听者逐耳回报。"
+  ],
+  "project_path": "ear-loom--2c70a828--p12",
+  "work_branch": "lab/20261202-2c70a828",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:37:55.967484+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 feasibility and source comparison"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2c70a828",
+  "project_id": "20261202-2c70a828-P16",
+  "slot": "P16",
+  "name": "无名三元组",
+  "slug": "nameless-triples",
+  "category": "G",
+  "owner": "/root/p16",
+  "claim_event_id": "20261202-2c70a828/P16/1",
+  "transaction_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "attempt_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "claim_sequence": 1223,
+  "based_on_coordination_commit": "b5b2071adad9bfbc6fd010d2ea0dbfc61d5f7dde",
+  "purpose": "基础系统语义价值，为含空白节点图提供可审计的可重复比对",
+  "main_user_action": "数据维护者给同一 RDF 图两份不同空白节点命名与顺序的受限 N-Triples 数据，比对并导出可重复的图表示",
+  "core_mechanism": "三元组角色着色细化加个体化搜索，歧义分支比较字典序序列化；按预算停止并明确不确定",
+  "inputs_outputs": "受限三元组集→规范文本和原节点见证映射，或带展开预算的未决结果",
+  "distinct_from_related_projects": [
+    "forest-witness 处理语法树歧义；intent-lattice 提取概念，本项解的是有向谓词标记的图重命名等价"
+  ],
+  "project_path": "nameless-triples--2c70a828--p16",
+  "work_branch": "lab/20261202-2c70a828",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:37:55.967484+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 feasibility and source comparison"
+}

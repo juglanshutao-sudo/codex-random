@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2c70a828",
+  "project_id": "20261202-2c70a828-P14",
+  "slot": "P14",
+  "name": "拼缝取样台",
+  "slug": "swatch-seam",
+  "category": "D",
+  "owner": "/root/p14",
+  "claim_event_id": "20261202-2c70a828/P14/1",
+  "transaction_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "attempt_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "claim_sequence": 1221,
+  "based_on_coordination_commit": "b5b2071adad9bfbc6fd010d2ea0dbfc61d5f7dde",
+  "purpose": "创作价值，保留样本笔触并且能查到成图像素的来源",
+  "main_user_action": "纹理设计者给一块自己绘制的小样，选择块宽、重叠和种子，合成、比较并导出整版纹理",
+  "core_mechanism": "按已合成邻域重叠误差筛选真实样本块，在横纵重叠带动态规划低代价缝线，保留选块坐标与来源映射",
+  "inputs_outputs": "源像素图和参数→放大纹理、带缝线版及重放清单",
+  "distinct_from_related_projects": [
+    "patch-kiln 做稀疏补洞，tessera-ledger 做材料配色，本项生长整版图纹并输出样块实际拼接线"
+  ],
+  "project_path": "swatch-seam--2c70a828--p14",
+  "work_branch": "lab/20261202-2c70a828",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:37:55.967484+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 feasibility and source comparison"
+}

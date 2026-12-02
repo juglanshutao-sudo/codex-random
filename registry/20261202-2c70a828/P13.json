@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2c70a828",
+  "project_id": "20261202-2c70a828-P13",
+  "slot": "P13",
+  "name": "终端字节织机",
+  "slug": "terminal-loom",
+  "category": "G",
+  "owner": "/root/p13",
+  "claim_event_id": "20261202-2c70a828/P13/1",
+  "transaction_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "attempt_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "claim_sequence": 1220,
+  "based_on_coordination_commit": "b5b2071adad9bfbc6fd010d2ea0dbfc61d5f7dde",
+  "purpose": "基础语义可验证，对照并定位终端能力在某组参数展开后的首个歧义位置",
+  "main_user_action": "终端库开发者选取本机能力串或自写参数程序，输入整数或字符串以单步解释输出",
+  "core_mechanism": "将 terminfo 的压栈、变量、运算、分支与格式指令编译成带源偏移的跳转程序，按选中路径逐条执行",
+  "inputs_outputs": "数据库原始能力字节或转义程序和参数→可保存的原始字节、可打印十六进制与分支栈轨迹",
+  "distinct_from_related_projects": [
+    "stack-contours 优化表达式求值次序；reverse-leaf 恢复栈机历史；本项执行真实终端参数语言，可逐字节对照 ncurses"
+  ],
+  "project_path": "terminal-loom--2c70a828--p13",
+  "work_branch": "lab/20261202-2c70a828",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:37:55.967484+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 feasibility and source comparison"
+}

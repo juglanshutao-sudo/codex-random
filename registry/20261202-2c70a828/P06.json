@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2c70a828",
+  "project_id": "20261202-2c70a828-P06",
+  "slot": "P06",
+  "name": "陶缘器量账",
+  "slug": "rim-equivalents",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261202-2c70a828/P06/1",
+  "transaction_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "attempt_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "claim_sequence": 1213,
+  "based_on_coordination_commit": "b5b2071adad9bfbc6fd010d2ea0dbfc61d5f7dde",
+  "purpose": "CIfA 明确要求并用口沿占比和器数，且要求记录跨单元接合，支持馆藏与田野分组清点。https://www.archaeologists.net/work/toolkits/pottery/approaches-recording",
+  "main_user_action": "陶器分析员按出土单元与胎质核算口沿当量，复核碎片接合记录",
+  "core_mechanism": "把量径图记录的口沿百分数累加为 EVE，以显式接合关系并查集合计最大器数，保留跨单元接合与无法量口的记录",
+  "inputs_outputs": "含口沿比例、单元、胎质、碎片编号和接合清单→分组 EVE、可量覆盖率、接合分量、跨单元审计清单",
+  "distinct_from_related_projects": [
+    "合器、Kiln Shelf 使用碎片复原或解谜，本项目做出土实物定量，口沿当量可与连接证据并列对照"
+  ],
+  "project_path": "rim-equivalents--2c70a828--p06",
+  "work_branch": "lab/20261202-2c70a828",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:37:55.967484+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 feasibility and source comparison"
+}

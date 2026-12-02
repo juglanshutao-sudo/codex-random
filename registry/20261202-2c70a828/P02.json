@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2c70a828",
+  "project_id": "20261202-2c70a828-P02",
+  "slot": "P02",
+  "name": "双轴误差下的斜率",
+  "slug": "axis-noise",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "20261202-2c70a828/P02/1",
+  "transaction_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "attempt_id": "d0b469ca-113c-430c-9b85-a9048b60b8c6",
+  "claim_sequence": 1209,
+  "based_on_coordination_commit": "b5b2071adad9bfbc6fd010d2ea0dbfc61d5f7dde",
+  "purpose": "让标定人员量化双轴误差与错设噪声模型造成的斜率偏差",
+  "main_user_action": "计量学习者逐步放大自变量噪声并破坏仪器方差比假设，估计同一标定直线",
+  "core_mechanism": "配对潜在观测，普通最小二乘与已知/错设误差比的 Deming 回归比较；解析总体矩校验",
+  "inputs_outputs": "样本量、真实斜率、双轴噪声和方差比→偏差、RMSE、配对误差及反例样本",
+  "distinct_from_related_projects": [
+    "leverage-line 研究离群污染与稳健斜率；本题处理两轴连续测量误差与方差比辨识；Deming/德明无命中"
+  ],
+  "project_path": "axis-noise--2c70a828--p02",
+  "work_branch": "lab/20261202-2c70a828",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:37:55.967484+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 feasibility and source comparison"
+}
