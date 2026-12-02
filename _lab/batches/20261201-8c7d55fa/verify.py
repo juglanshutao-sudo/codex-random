@@ -51,13 +51,27 @@ def inspect(row, root, history):
         distinct_panel = any(len(set(panel)) == 3 for panel in itertools.product(*candidates))
         if not RESEARCH_ROLES <= roles or not distinct_panel:
             raise ValueError("Research review responsibilities have not been separated")
+    report_paths = set()
+    report_texts = set()
     for r in reviews:
         report = contained(directory, r["report"])
         if not report.is_file() or r["result"] != "pass":
             raise ValueError(f"Unclosed review from {r['agent']}")
+        if report in report_paths:
+            raise ValueError(f"Multiple signoffs use the same report: {r['report']}")
+        text = report.read_text(encoding="utf-8")
+        if text in report_texts:
+            raise ValueError(f"Duplicate signoff text in {r['report']}")
+        report_paths.add(report)
+        report_texts.add(text)
+        agent = r["agent"]
+        if not re.search(rf"(?<![A-Za-z0-9_/-]){re.escape(agent)}(?![A-Za-z0-9_/-])", text):
+            raise ValueError(f"Report {r['report']} does not identify reviewer {agent}")
         revision = r["commit"]
         if not re.fullmatch(r"[0-9a-f]{40}", revision):
             raise ValueError("Review is missing an exact revision")
+        if not re.search(rf"(?<![A-Za-z0-9_]){revision}(?![A-Za-z0-9_])", text):
+            raise ValueError(f"Report {r['report']} does not identify revision {revision}")
         if history:
             subprocess.run(["git", "cat-file", "-e", f"{revision}:{row['path']}"], cwd=root, check=True)
     if history:

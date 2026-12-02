@@ -461,11 +461,27 @@
       "category": "F",
       "owner": "/root/p16",
       "path": "projects/slack-span--8c7d55fa--p16",
-      "status": "registered",
+      "status": "accepted",
       "research": false,
-      "demand": null,
-      "evidence": [],
-      "reviews": []
+      "demand": "docs/sources.md",
+      "evidence": [
+        "evidence/final-sheet/summary.json",
+        "evidence/final-sheet/profile.png",
+        "evidence/final-sheet/marks.csv",
+        "evidence/final-sheet/supports.csv",
+        "evidence/v3-oracle.csv",
+        "docs/validation.md"
+      ],
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/systems_review",
+          "commit": "06f7f1b9123bf64f8c4e5b24d2f5dfdc93c1b8b9",
+          "report": "reviews/product.md",
+          "result": "pass"
+        }
+      ],
+      "validated_commit": "06f7f1b9123bf64f8c4e5b24d2f5dfdc93c1b8b9"
     }
   ]
 }

@@ -31,7 +31,7 @@ COMMANDS = {
     "P13": ["python -m unittest discover -s tests -q", "python tests/domain_study.py", "python nullcheck.py examples/billing.json --sqlite --json"],
     "P14": ["python -m unittest -q tests", "python verify.py", "python compare.py"],
     "P15": ["python -m unittest discover -s tests -q", "python audit.py --scipy", "bash demo.sh"],
-    "P16": ["python -m unittest discover -s tests -q", "python slack_span.py examples/teaching-rig.json"],
+    "P16": ["python -m unittest discover -s tests -q", "python slack_span.py examples/teaching-rig.json", "python verify_oracle.py"],
 }
 
 
@@ -55,7 +55,9 @@ def run_project(row, revision):
             result = subprocess.run(args, cwd=work, env=env, capture_output=True, timeout=300)
             checks.append({"command": command, "exit": result.returncode,
                            "stdout_bytes": len(result.stdout),
-                           "stdout_sha256": hashlib.sha256(result.stdout).hexdigest()})
+                           "stdout_sha256": hashlib.sha256(result.stdout).hexdigest(),
+                           "stderr_bytes": len(result.stderr),
+                           "stderr_sha256": hashlib.sha256(result.stderr).hexdigest()})
             if result.returncode:
                 err = (result.stdout + result.stderr).decode(errors="replace")[-3000:]
                 raise RuntimeError(f"{slot} {command}\n{err}")
@@ -69,7 +71,8 @@ def main():
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     revision = subprocess.check_output(["git", "rev-parse", args.ref + "^{commit}"], cwd=ROOT, text=True).strip()
-    rows = json.loads((HERE / "batch.json").read_text())["projects"]
+    manifest = (HERE / "batch.json").relative_to(ROOT).as_posix()
+    rows = json.loads(subprocess.check_output(["git", "show", f"{revision}:{manifest}"], cwd=ROOT))["projects"]
     selected = [row for row in rows if args.slot is None or row["slot"] in args.slot]
     with ThreadPoolExecutor(max_workers=3) as pool:
         tested = list(pool.map(lambda row: run_project(row, revision), selected))
