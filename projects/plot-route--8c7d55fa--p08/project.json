@@ -1,0 +1,15 @@
+{
+  "batch_id": "20261201-8c7d55fa",
+  "project_id": "20261201-8c7d55fa-P08",
+  "title": "落笔路书",
+  "category": "D",
+  "core_mechanism": "在方向锁定与笔层约束下变更笔画次序及允许的端点方向，为同一批笔画产生可回放路径",
+  "path": "projects/plot-route--8c7d55fa--p08",
+  "purpose": "绘图仪作者为同层原创笔画安排较少空走的走笔次序",
+  "owner": "/root/p08",
+  "status": "ready_for_review",
+  "version": "0.3.0",
+  "run": "python3 -B plotroute.py audit examples/postcard.json examples/postcard-output",
+  "demo": "examples/postcard-output/plot.svg",
+  "review": null
+}

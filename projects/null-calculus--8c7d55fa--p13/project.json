@@ -1,0 +1,15 @@
+{
+  "batch_id": "20261201-8c7d55fa",
+  "project_id": "20261201-8c7d55fa-P13",
+  "title": "空值演算室",
+  "category": "G",
+  "core_mechanism": "解析 SQL 三值谓词，在有穷声明域分别检验表达式相等与 WHERE 选行等价，给出最小区分行及子式轨迹",
+  "path": "projects/null-calculus--8c7d55fa--p13",
+  "purpose": "查询作者检查可空列上的布尔谓词重写是否保留筛选行为",
+  "owner": "/root/p13",
+  "status": "ready_for_review",
+  "version": "1.0.0-rc.1",
+  "run": "python3 -B nullcheck.py examples/shipping.json --sqlite",
+  "demo": "examples/billing.json",
+  "review": null
+}
