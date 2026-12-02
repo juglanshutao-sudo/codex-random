@@ -1,8 +1,11 @@
 """Millimetre strip geometry with full-size SVG, tiled A4 PDF and setup coupon."""
+import hashlib
 import json
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from reportlab.pdfgen.canvas import Canvas
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.cidfonts import UnicodeCIDFont
 from reportlab.lib.units import mm
 from score import PITCHES, ScoreError
 
@@ -90,11 +93,24 @@ def scale(c):
     label(c,64,284,"50 mm")
 
 
-def calibration(out, g, reverse):
+def edition_label(canvas, title, edition, window, y):
+    face = "STSong-Light"
+    pdfmetrics.registerFont(UnicodeCIDFont(face))
+    text = " ".join(title.split())[:120]
+    while text and pdfmetrics.stringWidth(text, face, 10) > 126*mm:
+        text = text[:-1]
+    canvas.setFont(face,10)
+    canvas.drawString(10*mm,(297-y)*mm,text)
+    canvas.setFont("Helvetica",8)
+    canvas.drawRightString(199*mm,(297-y)*mm,f"Edition {edition} | window {window} ticks")
+
+
+def calibration(out, g, reverse, title, edition, window):
     c = pdf_canvas(out/"calibration.pdf")
     c.setTitle("Stripwright | Calibration")
     label(c,10,18,"Stripwright / calibration coupon",16)
     label(c,10,27,"Cut the outlines. Feed the left end first. Punch all rings on original or compatible card stock.")
+    edition_label(c,title,edition,window,34)
     width = g["width_mm"]/1000
     radius = g["hole_mm"]/2000
     low = g["low_edge_mm"]/1000
@@ -123,7 +139,9 @@ def calibration(out, g, reverse):
     c.save()
 
 
-def write_print(out, rows, g, reverse):
+def write_print(out, rows, g, reverse, title, window):
+    identity=json.dumps([title,window,rows,g,reverse],sort_keys=True,ensure_ascii=False).encode()
+    edition=hashlib.sha256(identity).hexdigest()[:10]
     pts = positions(rows,g,reverse)
     width = g["width_mm"]/1000
     radius = g["hole_mm"]/2000
@@ -141,6 +159,7 @@ def write_print(out, rows, g, reverse):
             c.setLineWidth(0.2*mm)
             label(c,10,15,"Stripwright / punch score",16)
             label(c,10,23,"Cut each outlined strip. Match numbered ends in sequence and butt-join with tape on the back.")
+            edition_label(c,title,edition,window,30)
             scale(c)
         y = 42 + slot*(width+19)
         label(c,10,y-4, f"STRIP {j+1:02d} / {len(tiles):02d}    start {attr(begin)} mm    end {attr(end)} mm    |    FEED LEFT END FIRST",8)
@@ -153,6 +172,6 @@ def write_print(out, rows, g, reverse):
         manifest.append(dict(segment=j+1, page=j//perpage+1, start_um=begin, end_um=end,
                              page_origin_mm=[10,y],note_ids=ids))
     c.save()
-    calibration(out,g,reverse)
-    (out/"layout.json").write_text(json.dumps(dict(unit="micrometre", strip_width_um=g["width_mm"],
+    calibration(out,g,reverse,title,edition,window)
+    (out/"layout.json").write_text(json.dumps(dict(title=title,edition=edition,window_cap=window,unit="micrometre", strip_width_um=g["width_mm"],
         radius_um=g["hole_mm"]/2, holes=pts, segments=manifest), indent=2)+"\n",encoding="utf-8")
