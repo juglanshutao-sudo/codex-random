@@ -1,0 +1,10 @@
+row	part	line	element	content	attributes	xml_line	path
+1	harbour/A	1	ex	is	{}	11	/TEI[1]/text[1]/body[1]/div[1]/div[1]/ab[1]/expan[1]/ex[1]
+2	harbour/A	2	supplied	PRO	"{""reason"": ""lost"", ""resp"": ""#ed""}"	12	/TEI[1]/text[1]/body[1]/div[1]/div[1]/ab[1]/w[1]/supplied[1]
+2	harbour/A	2	supplied	MAR	"{""reason"": ""lost"", ""resp"": ""#ed""}"	12	/TEI[1]/text[1]/body[1]/div[1]/div[1]/ab[1]/name[1]/supplied[1]
+3	harbour/A	3	gap	⟨lost 3 char⟩	"{""quantity"": ""3"", ""reason"": ""lost"", ""unit"": ""character""}"	13	/TEI[1]/text[1]/body[1]/div[1]/div[1]/ab[1]/gap[1]
+5	harbour/A	5	unclear	V	"{""reason"": ""damaged""}"	14	/TEI[1]/text[1]/body[1]/div[1]/div[1]/ab[1]/unclear[1]
+6	harbour/B	α	supplied	ΘΕΩΙ	"{""cert"": ""low"", ""reason"": ""lost"", ""resp"": ""#ed""}"	17	/TEI[1]/text[1]/body[1]/div[1]/div[2]/ab[1]/supplied[1]
+7	harbour/B	β	unclear	νό	{}	18	/TEI[1]/text[1]/body[1]/div[1]/div[2]/ab[1]/unclear[1]
+7	harbour/B	β	gap	⟨lost ? char⟩	"{""extent"": ""unknown"", ""reason"": ""lost"", ""unit"": ""character""}"	18	/TEI[1]/text[1]/body[1]/div[1]/div[2]/ab[1]/gap[1]
+8	harbour/B	γ	gap	⟨illeg. 1–2 line⟩	"{""atLeast"": ""1"", ""atMost"": ""2"", ""reason"": ""illegible"", ""unit"": ""line""}"	19	/TEI[1]/text[1]/body[1]/div[1]/div[2]/ab[1]/gap[2]

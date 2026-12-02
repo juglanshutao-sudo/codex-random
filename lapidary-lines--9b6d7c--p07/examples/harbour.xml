@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="harbour-proof">
+  <teiHeader><fileDesc>
+    <titleStmt><title>Harbour gate dedication — invented teaching inscription</title><editor xml:id="ed">Teaching editor</editor></titleStmt>
+    <publicationStmt><p>Original educational composition for Lapidary Lines.</p></publicationStmt>
+    <sourceDesc><p>Imaginary bilingual plaque. Surface A uses Latin, B Greek.</p></sourceDesc>
+  </fileDesc></teiHeader>
+  <text><body>
+    <div type="edition" xml:id="harbour">
+      <div type="textpart" n="A"><ab>
+        <lb n="1"/><expan><abbr>D</abbr><ex>is</ex></expan> PORTVS
+        <lb n="2"/><w><supplied reason="lost" resp="#ed">PRO</supplied></w> <name><supplied reason="lost" resp="#ed">MAR</supplied>CO</name> NAVTA
+        <lb n="3"/>EX <gap reason="lost" quantity="3" unit="character"/> VOTO
+        <lb n="4"/><lb n="5"/>POS<unclear reason="damaged">V</unclear>IT
+      </ab></div>
+      <div type="textpart" n="B"><ab>
+        <lb n="α"/>ΤΩΙ <supplied reason="lost" cert="low" resp="#ed">ΘΕΩΙ</supplied>
+        <lb n="β"/>λιμέ<unclear>νό</unclear>ς <gap reason="lost" extent="unknown" unit="character"/>
+        <lb n="γ"/>⸰ <gap reason="illegible" atLeast="1" atMost="2" unit="line"/>
+      </ab></div>
+    </div>
+    <div type="translation"><p>Teaching text only.</p></div>
+  </body></text>
+</TEI>
