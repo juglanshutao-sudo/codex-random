@@ -66,3 +66,5 @@ python cueparts.py build examples/quay.xml --role ines --cue 2 --extend-cues 12 
 ```
 
 从两单位接词开始，只有发生同场重复才向前多取一个词，直到指向唯一发言或达到上限。汉字各计一单位。完整台词仍重复时继续列出来源供演员核对。示例中的 “the light.” 延长为 “offshore, hold the light.”，演员可听见两次相似接词之间的区别。[实际排练本](evidence/extended/part.html) · [独立评审](reviews/review_tools.md)
+
+[最终独立复验与首轮问题记录](reviews/README.md)

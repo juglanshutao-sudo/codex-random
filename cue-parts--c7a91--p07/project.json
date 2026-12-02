@@ -21,7 +21,7 @@
   "entrypoint": "cueparts.py",
   "run": "python cueparts.py build examples/quay.xml --role ines --out ines-part",
   "version": "3.0.0",
-  "status": "review",
+  "status": "已完成",
   "demo": "evidence/demo/part.html",
   "evidence": [
     "evidence/v0-observation.json",
@@ -34,5 +34,8 @@
   ],
   "license": "MIT",
   "stage": "V3",
-  "review": "reviews/review_tools.md"
+  "review": "reviews/README.md",
+  "independent_review_records": [
+    "reviews/final-tools.md"
+  ]
 }
