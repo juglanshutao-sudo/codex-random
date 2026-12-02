@@ -50,9 +50,38 @@ def chart(backtest_dir, target):
     plt.close(fig)
 
 
+def band_chart(results, target):
+    report = json.loads((results/"coverage.json").read_text())
+    leads = sorted(map(int,report["by_lead"]))
+    cells = [report["by_lead"][str(k)] for k in leads]
+    coverage = [100*r["coverage"] if r["coverage"] is not None else float("nan") for r in cells]
+    width = [r["mean_width"] for r in cells]
+    fig,(a,b) = plt.subplots(2,1,figsize=(8.5,5.3),sharex=True,layout="constrained")
+    for ax in (a,b):
+        ax.spines[["top","right"]].set_visible(False)
+        ax.grid(axis="y",alpha=.17)
+        ax.set_axisbelow(True)
+    a.plot(leads,coverage,color=MODEL,marker="o",ms=4,lw=1.6,label="Observed coverage")
+    a.axhline(100*report["nominal_coverage"],ls="--",c=WEEK,label="Nominal coverage")
+    a.set_ylabel("Covered (%)")
+    a.set_ylim(0,102)
+    a.set_title("How often did each hourly band cover actual rentals?",loc="left",weight="bold")
+    a.legend(frameon=False,loc="lower right",ncols=2)
+    b.bar(leads,[x if x is not None else float("nan") for x in width],color=MODEL,width=.72)
+    b.set(ylabel="Mean width (rentals/hour)",xlabel="Hours after the forecast was issued")
+    b.set_title("Width of the band at each lead",loc="left",weight="bold")
+    b.set_xticks(leads if len(leads)<=24 else leads[::max(1,len(leads)//12)])
+    fig.savefig(target,dpi=145)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("backtest_dir",type=Path)
     p.add_argument("target",type=Path)
+    p.add_argument("--bands", action="store_true", help="plot results from the bands command")
     a = p.parse_args()
-    chart(a.backtest_dir,a.target)
+    if a.bands:
+        band_chart(a.backtest_dir,a.target)
+    else:
+        chart(a.backtest_dir,a.target)
