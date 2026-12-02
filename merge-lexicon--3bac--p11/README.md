@@ -46,4 +46,4 @@ explain 中 start、end 以文件首字节为零，区间含左不含右。hex �
 ## 材料
 
 - [原始训练输出](evidence/train-output.json)、[可直接打开的模型](evidence/model.json)、[逐文档留出成本](evidence/audit.json)、[字节解释](evidence/probe.json)与 [ID](evidence/probe-ids.json)。
-- [参照与工作流依据](REFERENCES.md)、[迭代与实测](VERSIONS.md)。项目负责人为本批 P11。代码、海港语料和测试为本项目编写，五词手算基准引自所列课程。本项目适用仓库许可条款，未引入第三方代码、模型或素材。实际使用 Python、unittest、curl 和终端字节比较。
+- [参照与工作流依据](REFERENCES.md)、[迭代与实测](VERSIONS.md)。项目负责人为本批 P11。代码、海港语料和测试为本项目编写，五词手算基准引自所列课程。本目录未单独声明软件许可证。参考作品的出处及其使用方式见参照表。实际使用 Python、unittest、curl 和终端字节比较。
