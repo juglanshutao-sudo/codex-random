@@ -6,11 +6,15 @@
   "slot": "P02",
   "owner": "/root/p02",
   "version": "V3",
-  "status": "in_review",
+  "status": "已完成并通过独立复验",
   "mechanism": "在硬截止时间与固定重启开销下精确连乘独立运行时长的生存概率，并用路径枚举复核。",
-  "demo": "python3 -B restart.py case examples/bimodal.csv --deadline 12 --cost 8",
+  "demo": "evidence/mixed.txt",
   "research": "protocol.md",
   "evidence": "evidence/grid.csv",
-  "review": "Three independent V1 reviews at f9dd14b0. L02-1 and P02-R1 addressed in V2; P02-M01 informed V3. Independent V3 recheck pending.",
-  "supplement": "evidence/variable-cutoffs.csv"
+  "review": "REVIEW.md",
+  "supplement": "evidence/variable-cutoffs.csv",
+  "run": "python3 -B restart.py case examples/bimodal.csv --deadline 12 --cost 8",
+  "project_id": "20261201-60acf055-P02",
+  "core_mechanism": "在硬截止时间与固定重启开销下精确连乘独立运行时长的生存概率，并用路径枚举复核。",
+  "verified_source_commit": "6ca00731ab957e5ca378eddf99b4207e6e24031c"
 }

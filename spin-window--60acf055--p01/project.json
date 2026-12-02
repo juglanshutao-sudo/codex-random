@@ -6,10 +6,13 @@
   "batch_id": "20261201-60acf055",
   "owner": "/root/p01",
   "version": "V3",
-  "status": "in_review",
+  "status": "已完成并通过独立复验",
   "mechanism": "枚举有限铁磁环，按相同单点预算传播两种马尔可夫核的完整概率分布，比较能量、磁化与总变差的入带时间。",
   "demo": "evidence/readings.png",
   "entry": "spin_window.py",
   "run": "python3 -B spin_window.py --study examples/study.json --out run-study",
-  "review": "iterations.md"
+  "review": "REVIEW.md",
+  "project_id": "20261201-60acf055-P01",
+  "core_mechanism": "枚举有限铁磁环，按相同单点预算传播两种马尔可夫核的完整概率分布，比较能量、磁化与总变差的入带时间。",
+  "verified_source_commit": "b71cf88733037a25d983aa9c1e84e0d04638f445"
 }
