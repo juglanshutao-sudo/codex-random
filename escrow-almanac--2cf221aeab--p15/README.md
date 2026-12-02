@@ -50,3 +50,5 @@ python3 auction.py show mail.json
 运行 `python3 auction.py equilibrium evidence/mixed-endgame.json` 可研究一局真实可重开的第八轮。输入也可以是自己打到最后两件的局档。矩阵行是 A 的报价，列是 B 的报价，从零开始；每格给出最终 A 分数减 B 分数。末件时未花的钱无价值，双方全付均为弱占优策略，故两轮终局可化为一张表。
 
 种子 25 的样局中，A 只报固定整数的保证分差最高为 −6。以 7/11 概率报零、4/11 概率报二，对任意 B 报价的期望分差至少 −10/11；B 的均衡策略可把它封顶在同一分数。输出保留精确分数与双方策略。该值描述重复对局的期望，单局可能得到矩阵中任一实际报价对应的分差。[复现局档](evidence/mixed-endgame.json) · [精确收益表与策略](evidence/equilibrium.json)
+
+通信局的残局分析以本轮尚未登记任何承诺为前提。首个承诺一经登记，两席的 analyze 和 equilibrium 都会关闭，直至双方完成揭封并进入下一轮。此时仍可用 show 核对阶段与账本。

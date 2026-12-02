@@ -310,6 +310,8 @@ def run(args):
     if cmd=="show":
         return report(game)
     require(s.turn<len(deck),"campaign finished")
+    if cmd in ("analyze", "equilibrium"):
+        require(not commits, "decision analysis is available only before the first commitment of a lot")
     if cmd=="equilibrium":
         return mixed_analysis(s,deck[s.turn:])
     if cmd=="analyze":
