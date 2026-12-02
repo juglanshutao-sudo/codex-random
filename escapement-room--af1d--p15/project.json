@@ -4,12 +4,30 @@
   "project_id": "20261201-af1d1e5384-P15",
   "title": "Escapement Room",
   "category": "B",
-  "core_mechanism": "Route periodic pulses through configurable ratio wheels and gated pawls, match chimes against multiple deadlines and replay event trace",
-  "purpose": "Solve timing puzzles by assembling clock stages",
+  "core_mechanism": "在整数节拍上串并联轮比计数器与周期棘爪，按真实敲击输出驱动下游轮组，对照乐谱检查时限并评星。",
+  "purpose": "调校五章钟表机芯，让铜钟与银钟按给定窗口和顺序敲响。",
   "inputs_outputs": "level and wheel configuration → animated chime trace, stars and unlocks",
   "owner_task": "/root/p15",
   "project_path": "escapement-room--af1d--p15",
-  "status": "已登记，等待开发波次",
-  "version": "claim",
-  "research": false
+  "status": "已通过独立复验",
+  "version": "V3",
+  "research": false,
+  "summary": "从单个轮比推理到双钟串接。玩家可以逐拍步进、检查被拦截的释放、回放演奏，并在已解锁的乐章中改进评级。",
+  "keywords": [
+    "制表谜题",
+    "擒纵机构",
+    "节拍推理",
+    "逻辑门",
+    "脉冲分频",
+    "双钟",
+    "回放",
+    "离线游戏"
+  ],
+  "run": "python3 -m http.server 8015 --bind 127.0.0.1",
+  "demo": "evidence/desktop.png",
+  "review": "../_lab/batches/20261201-af1d1e5384/reviews/P15-final.md",
+  "reviewers": [
+    "/root/p10"
+  ],
+  "evidence_commit": "ebedd8c5675d72b306f212460bdbafceac1e95a7"
 }

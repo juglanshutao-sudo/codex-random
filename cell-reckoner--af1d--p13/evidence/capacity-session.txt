@@ -1,0 +1,45 @@
+$ python reckon.py import-csv examples/capacity.csv base.json
+Imported 24 stored cells into base.json
+
+$ python reckon.py inspect base.json D7
+D7  "=D6-D5"  →  6
+  inputs     D5, D6
+  dependents ∅
+
+$ python reckon.py run base.json examples/proposal.jsonl --save review.json
+EDIT 1  Increase assembly order by four lots
+      C2  24 → 28
+      D2  36 → 42
+      D5  58 → 64
+      D7  6 → 0
+  4 visited, 20 cached stored cells reused
+EDIT 2  Mistaken pack formula includes the department total
+  D4 inputs  +D2 +D3 +D5 -B4 -C4
+      D4  10 → "#CYCLE!"
+      D5  64 → "#CYCLE!"
+      D7  0 → "#BLOCKED!"
+  cycle  D4 → D5 → D4   members  D4, D5
+  3 visited, 21 cached stored cells reused
+
+$ python reckon.py inspect review.json D7
+D7  "=D6-D5"  →  "#BLOCKED!"
+  inputs     D5, D6
+  dependents ∅
+  cause      D7 → D5   #CYCLE!  circular dependency
+  cycle      D4 → D5 → D4
+  members    D4, D5
+
+$ python reckon.py run review.json examples/repair.jsonl --save fixed.json
+EDIT 1  Use the measured packing rate and restore its formula together
+  D4 inputs  +B4 +C4 -D2 -D3 -D5
+      B4  0.5 → 0.4
+      D4  "#CYCLE!" → 8
+      D5  "#CYCLE!" → 62
+      D7  "#BLOCKED!" → 2
+  4 visited, 20 cached stored cells reused
+
+$ python reckon.py inspect fixed.json D7
+D7  "=D6-D5"  →  2
+  inputs     D5, D6
+  dependents ∅
+

@@ -4,16 +4,30 @@
   "project_id": "20261201-af1d1e5384-P08",
   "title": "Ladder Fit",
   "category": "C",
-  "core_mechanism": "Choose resistor pairs from available stock, rank loaded outputs and bound extremes over component tolerances",
-  "purpose": "Electronics prototypers select passive divider components",
+  "core_mechanism": "枚举库存中可用的上下臂，计算负载并联后的输出、电流及容差边界，并在连续阻值区间寻找最坏耗散。",
+  "purpose": "帮助电子原型制作者从现有库存选出符合目标的有载分压电阻对。",
   "inputs_outputs": "target voltage, source, load and inventory → feasible part pairs, current and worst corners",
   "owner_task": "/root/p08",
   "project_path": "ladder-fit--af1d--p08",
-  "status": "独立评审及改进中",
-  "version": "V1",
+  "status": "已通过独立复验",
+  "version": "V3",
   "research": false,
-  "evidence_commit": "1eaaeb7700a42d2fe4fa1e744aecd69d54677b05",
-  "demo": "README.md",
-  "run": "README.md",
-  "review": "../_lab/batches/20261201-af1d1e5384/reviews/P08-workflow.md"
+  "evidence_commit": "cda6293789fb228aec9f719d10c31dd3ec3c7754",
+  "demo": "evidence/thermal-report.json",
+  "run": "python3 ladder_fit.py examples/bench.json examples/drawer.csv --limit 2 --json",
+  "review": "../_lab/batches/20261201-af1d1e5384/reviews/P08-final.md",
+  "summary": "不同批次即使标称阻值相同，容差、数量和额定功率也会改变可用组合；每个候选附可复算的边界参数。",
+  "keywords": [
+    "分压电路",
+    "电阻选型",
+    "负载效应",
+    "库存",
+    "容差",
+    "最坏功耗",
+    "元件耗散"
+  ],
+  "reviewers": [
+    "/root"
+  ],
+  "demand_source": "https://electronics.stackexchange.com/questions/542909/voltage-divider-returns-incorrect-voltage-reading"
 }
