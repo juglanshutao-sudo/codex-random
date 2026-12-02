@@ -127,7 +127,9 @@ def plate(path, film, art, spec, slit, density):
     p.c.setTitle(f"{spec['title']} / {'Moving film' if film else 'Paper'}")
     p.text(19,22,'SLIT ALBUM     /     MOTION IN PRINT',9,'Helvetica-Bold')
     p.line(19,26,191,26)
-    p.text(19,42,spec['title'],22,'Helvetica-Bold')
+    title_width = p.c.stringWidth(spec['title'], 'Helvetica-Bold', 22)
+    title_size = min(22, 22 * 172 * mm / title_width)
+    p.text(19,42,spec['title'],title_size,'Helvetica-Bold')
     p.text(19,51,'02   /   MOVING FILM' if film else '01   /   FIXED PAPER',10,'Helvetica-Bold')
     p.text(19,59,f'{w:g} x {h:g} mm     /     {n} frames     /     advance {s:g} mm to the right')
     if film:

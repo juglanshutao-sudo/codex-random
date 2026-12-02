@@ -1,5 +1,7 @@
 """Exercise public CLIs with partial periods and intentional bad inputs."""
 import json
+import csv
+import fitz
 from pathlib import Path
 import subprocess
 import sys
@@ -23,13 +25,24 @@ with TemporaryDirectory() as temp:
         p.rectangle((0,0,18,12),fill=(0,0,0,0))
         p.text((53,20),str(i+1),fill='white')
         im.save(d/f'{i}.png')
-    spec={'title':'Index','width_mm':33,'slit_mm':.5,'pixels_per_mm':6,
+    spec={'title':'W'*36,'width_mm':33,'slit_mm':.5,'pixels_per_mm':6,
           'frames':[f'{i}.png' for i in range(4)]}
     cfg=d/'spec.json'
     cfg.write_text(json.dumps(spec))
     call('album.py',cfg,d/'edition')
     call('proof.py',cfg,d/'edition',d/'proof')
     report=json.loads((d/'proof/proof.json').read_text())
+    for sheet in ("paper.pdf", "film.pdf"):
+        with fitz.open(d/"edition"/sheet) as document:
+            assert "W"*36 in document[0].get_text()
+            area = document[0].search_for("W"*36)[0]
+            assert area.x1 <= 191.01*72/25.4
+    with (d/"proof/registration.csv").open() as file:
+        sweep = list(csv.DictReader(file))
+    assert len(sweep) == 60
+    for row in sweep:
+        if float(row["film_scale"]) == 1 and float(row["offset_mm"]) == 0:
+            assert float(row["off_phase_fraction"]) < 0.0001
     visible=[r['visible_columns'] for r in report['phase_results']]
     assert visible==[51,51,48,48,51] and sum(visible[:-1])==198
     assert all(r['source_pixel_mismatches']==0 for r in report['phase_results'])

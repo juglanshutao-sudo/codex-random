@@ -1,5 +1,6 @@
 """Reopen the actual two PDF plates, translate the measured mask, verify all phases."""
 import argparse
+import csv
 from io import BytesIO
 import json
 from pathlib import Path
@@ -61,6 +62,34 @@ def read_plates(folder,frames,slit,density):
         require(np.array_equal(grey[pix.height//2,sample_x]<128,opaque),'rendered film disagrees with bar geometry')
         return np.asarray(raw),~opaque,bands
 
+def registration_sweep(path, bands, width, slit, density, phases):
+    """Integrate partial slit coverage in millimetres from the reopened film bars."""
+    left = 105 - width / density / 2
+    pixels = left + np.arange(width) / density
+    frame_index = np.arange(width) // slit % phases
+    with path.open("w", newline="") as output:
+        rows = csv.writer(output)
+        rows.writerow(["phase", "film_scale", "offset_mm", "visible_width_mm",
+                       "off_phase_width_mm", "off_phase_fraction"])
+        for phase in range(phases):
+            for scale in (0.995, 1.0, 1.005):
+                for fraction in (-0.5, -0.25, 0, 0.25, 0.5):
+                    delta = fraction * slit / density
+                    shift = phase * slit / density + delta
+                    visible = np.full(width, 1 / density)
+                    # Width of the intersection of each opaque PDF bar with each paper pixel.
+                    for start, end in bands:
+                        start = 105 + (start - 105) * scale + shift
+                        end = 105 + (end - 105) * scale + shift
+                        visible -= np.maximum(0, np.minimum(pixels + 1/density, end) -
+                                              np.maximum(pixels, start))
+                    visible = np.clip(visible, 0, 1/density)
+                    total = visible.sum()
+                    wrong = visible[frame_index != phase].sum()
+                    rows.writerow([phase+1, scale, round(delta, 8), round(total, 8),
+                                   round(wrong, 8), round(wrong / total, 8)])
+
+
 def font(size):
     return ImageFont.load_default(size=size)
 
@@ -119,7 +148,10 @@ def verify(recipe_file,edition,output):
             decoded=comparison(data,visible,pitch)
             card=Image.new('RGB',(width,375),'#fbf6e9')
             d=ImageDraw.Draw(card)
-            d.text((18,13),spec['title'],font=font(28),fill='#163644')
+            title_size = 28
+            while d.textlength(spec['title'], font=font(title_size)) > width - 290:
+                title_size -= 1
+            d.text((18,13),spec['title'],font=font(title_size),fill='#163644')
             d.text((width-255,23),f'POSE {index+1:02} / {len(frames):02}     +{shift/density:g} mm',font=font(15),fill='#163644')
             d.line((18,55,width-18,55),fill='#859589')
             add_panel(card,visual,16,65)
@@ -134,6 +166,7 @@ def verify(recipe_file,edition,output):
         for i,idx in enumerate(selected):
             strip.paste(panels[idx],(0,i*375))
         strip.save(dest/'contact.png',optimize=True)
+        registration_sweep(dest/'registration.csv', bands, w, slit, density, len(frames))
         report={'edition':spec['title'],'window_pixels':[w,h],'measured_pdf_mask_bars':len(bands),
                 'measured_first_bar_mm':bands[0],'rendered_mask_probe_columns':len(holes),
                 'phase_results':phase_rows,'paper_sha256':sha(edition/'paper.pdf'),
