@@ -11,3 +11,8 @@
 ## 修订后复验
 
 - [/root/literature · P04](reviews/final/literature/P04.md)
+
+## 独立复现附件
+
+- [/root/methods · 初审](reviews/initial/methods/REPLAY.md)
+- [/root/reproduce · 初审](reviews/initial/reproduce/README.md)

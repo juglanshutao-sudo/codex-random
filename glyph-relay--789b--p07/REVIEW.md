@@ -10,3 +10,7 @@
 
 - [/root/p11 · P07](reviews/final/p11/P07.md)
 - [/root/p12 · P07](reviews/final/p12/P07.md)
+
+## 独立复现附件
+
+- [/root/p12 · 复验](reviews/final/p12/REPLAY.md)

@@ -9,3 +9,7 @@
 ## 修订后复验
 
 - [/root/p15 · P05](reviews/final/p15/P05.md)
+
+## 独立复现附件
+
+- [/root/p15 · 复验](reviews/final/p15/README.md)

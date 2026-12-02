@@ -9,3 +9,7 @@
 ## 修订后复验
 
 - [/root/p13 · P08](reviews/final/p13/P08.md)
+
+## 独立复现附件
+
+- [/root/p13 · 复验](reviews/final/p13/README.md)

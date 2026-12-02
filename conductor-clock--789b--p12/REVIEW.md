@@ -9,3 +9,8 @@
 ## 修订后复验
 
 - [/root/p16 · P12](reviews/final/p16/P12.md)
+
+## 独立复现附件
+
+- [/root/p16 · 复验](reviews/final/p16/REPLAY.md)
+- [/root/p16 · 初审](reviews/initial/p16/REPLAY.md)

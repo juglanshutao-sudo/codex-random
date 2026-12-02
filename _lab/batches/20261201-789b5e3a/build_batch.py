@@ -60,7 +60,7 @@ def resources(item, directory, paths):
         if not values:
             continue
         for value in values if isinstance(values, list) else [values]:
-            caption = title
+            caption = PurePosixPath(value).name if isinstance(values, list) and isinstance(value, str) else title
             if isinstance(value, dict):
                 caption = value.get("label") or value.get("title") or title
                 value = value.get("path") or value.get("url")

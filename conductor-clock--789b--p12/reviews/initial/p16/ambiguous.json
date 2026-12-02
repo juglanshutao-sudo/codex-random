@@ -1,0 +1,136 @@
+{
+  "schema": "conductor-clock/1",
+  "source": {
+    "sha256": "bdf2c88a2154b0c4c63b57834e834a10e360a857c667e7dc8fa85aaa709378ae",
+    "smf_type": 1,
+    "encoding": "utf-8",
+    "end_tick": 76800,
+    "tracks": [
+      {
+        "track": 1,
+        "name": "conductor",
+        "end_tick": 69120,
+        "events": 10
+      },
+      {
+        "track": 2,
+        "name": "Lead",
+        "end_tick": 76800,
+        "events": 274
+      },
+      {
+        "track": 3,
+        "name": "Bass",
+        "end_tick": 76800,
+        "events": 82
+      }
+    ]
+  },
+  "division": {
+    "mode": "PPQN",
+    "ticks_per_quarter": 480
+  },
+  "rate": "29.97df",
+  "fps": "30000/1001",
+  "start": "00:00:00;00",
+  "rounding": "floor",
+  "tempo_events": [
+    {
+      "track": 1,
+      "tick": 9999999, "tick": 0,
+      "us_per_quarter": 545455
+    }
+  ],
+  "rows": [
+    {
+      "track": 1,
+      "event": 4,
+      "byte": 50,
+      "tick": 0,
+      "kind": "marker",
+      "text": "Intro",
+      "text_hex": "496e74726f",
+      "track_name": "conductor",
+      "seconds": "0",
+      "subframe": "0",
+      "elapsed_frame": 0,
+      "reel_frame": 0,
+      "timecode": "00:00:00;00"
+    },
+    {
+      "track": 1,
+      "event": 5,
+      "byte": 59,
+      "tick": 7680,
+      "kind": "marker",
+      "text": "Verse",
+      "text_hex": "5665727365",
+      "track_name": "conductor",
+      "seconds": "109091/12500",
+      "subframe": "2787/5005",
+      "elapsed_frame": 261,
+      "reel_frame": 261,
+      "timecode": "00:00:08;21"
+    },
+    {
+      "track": 1,
+      "event": 6,
+      "byte": 69,
+      "tick": 23040,
+      "kind": "marker",
+      "text": "Chorus",
+      "text_hex": "43686f727573",
+      "track_name": "conductor",
+      "seconds": "327273/12500",
+      "subframe": "3356/5005",
+      "elapsed_frame": 784,
+      "reel_frame": 784,
+      "timecode": "00:00:26;04"
+    },
+    {
+      "track": 1,
+      "event": 7,
+      "byte": 80,
+      "tick": 38400,
+      "kind": "marker",
+      "text": "Verse",
+      "text_hex": "5665727365",
+      "track_name": "conductor",
+      "seconds": "109091/2500",
+      "subframe": "785/1001",
+      "elapsed_frame": 1307,
+      "reel_frame": 1307,
+      "timecode": "00:00:43;17"
+    },
+    {
+      "track": 1,
+      "event": 8,
+      "byte": 90,
+      "tick": 53760,
+      "kind": "marker",
+      "text": "Chorus",
+      "text_hex": "43686f727573",
+      "track_name": "conductor",
+      "seconds": "763637/12500",
+      "subframe": "642/715",
+      "elapsed_frame": 1830,
+      "reel_frame": 1830,
+      "timecode": "00:01:01;02"
+    },
+    {
+      "track": 1,
+      "event": 9,
+      "byte": 101,
+      "tick": 69120,
+      "kind": "marker",
+      "text": "Outro",
+      "text_hex": "4f7574726f",
+      "track_name": "conductor",
+      "seconds": "981819/12500",
+      "subframe": "58/5005",
+      "elapsed_frame": 2354,
+      "reel_frame": 2354,
+      "timecode": "00:01:18;16"
+    }
+  ]
+}
