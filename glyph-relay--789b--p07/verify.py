@@ -73,6 +73,7 @@ def test(folder):
     r = audit('A\U000e0100', [FONTS[0],alt])
     assert r['clusters'][0]['font']=='F2'
     assert r['clusters'][0]['candidates'][1]['covered'][0]['via']=='cmap14-nondefault'
+    assert 'cmap14-nondefault' in cli('inspect',result,'--cluster',0)
     # A mark-only face and a base-only face must not split one cluster between them.
     with TTFont(FONTS[1]) as face:
         for t in face['cmap'].tables:

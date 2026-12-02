@@ -12,6 +12,7 @@ import sys
 from tempfile import NamedTemporaryFile
 import unicodedata
 
+from coverage_units import coverage_units, cp, invisible
 from report_checks import check_report
 from fontTools import __version__ as fonttools_version
 from fontTools.ttLib import TTFont, TTLibError
@@ -21,20 +22,6 @@ SCHEMA = 'glyph-relay/1'
 
 def digest(data):
     return sha256(data).hexdigest()
-
-def cp(value):
-    return f'U+{value:04X}'
-
-def selector(value):
-    return 0xFE00 <= value <= 0xFE0F or 0xE0100 <= value <= 0xE01EF
-
-def invisible(value):
-    # Explicit non-printing layout inputs. Mongolian FVS uses contextual shaping.
-    return (value in {0x00AD, 0x034F, 0x061C, 0x180B, 0x180C, 0x180D, 0x180E, 0x180F, 0xFEFF}
-            or 0x200B <= value <= 0x200F or 0x202A <= value <= 0x202E
-            or 0x2060 <= value <= 0x2064 or 0x2066 <= value <= 0x206F
-            or 0xE0020 <= value <= 0xE007F
-            or unicodedata.category(chr(value)) in {'Cc','Zl','Zp'})
 
 def segment(text):
     run = subprocess.run(['node', str(ROOT / 'segment.cjs')], input=text.encode(), capture_output=True)
@@ -75,29 +62,24 @@ class Face:
 
     def check(self, values):
         covered, gaps = [], []
-        i = 0
-        while i < len(values):
-            value = values[i]
-            if selector(value):
-                gaps.append(dict(code=cp(value), reason='unpaired-selector'))
-            elif i + 1 < len(values) and selector(values[i+1]) and not invisible(value):
-                vs = values[i+1]
-                gid, kind = self.variants.get((value, vs), (0, None))
-                pair = f'{cp(value)} {cp(vs)}'
-                if gid:
-                    covered.append(dict(code=pair, gid=gid, via='cmap14-' + kind))
-                else:
-                    gaps.append(dict(code=pair, reason='variation-unmapped'))
-                i += 1
-            elif invisible(value):
-                pass
+        for kind, points in coverage_units(values):
+            code = ' '.join(cp(value) for value in points)
+            if kind == 'layout':
+                continue
+            if kind == 'unpaired-selector':
+                gaps.append(dict(code=code, reason=kind))
+                continue
+            if kind == 'variation':
+                gid, variant = self.variants.get(points, (0, None))
+                via = 'cmap14-' + variant if gid else None
+                reason = 'variation-unmapped'
             else:
-                gid = self.nominal.get(value, 0)
-                if gid:
-                    covered.append(dict(code=cp(value), gid=gid, via='base-cmap'))
-                else:
-                    gaps.append(dict(code=cp(value), reason='no-glyph'))
-            i += 1
+                gid = self.nominal.get(points[0], 0)
+                via, reason = 'base-cmap', 'no-glyph'
+            if gid:
+                covered.append(dict(code=code,gid=gid,via=via))
+            else:
+                gaps.append(dict(code=code,reason=reason))
         return dict(font=self.id, covered=covered, gaps=gaps)
 
 def analyze(textpath, paths):
@@ -135,7 +117,8 @@ def analyze(textpath, paths):
             runs.append(dict(clusters=[index,index+1], scalars=[scalar,sf], utf8=[byte,bf],
                              font=font_id, status=status))
         scalar, byte = sf, bf
-    core = digest((ROOT/'glyph_relay.py').read_bytes() + (ROOT/'segment.cjs').read_bytes())
+    core = digest(b''.join((ROOT/name).read_bytes() for name in
+                           ('glyph_relay.py', 'segment.cjs', 'coverage_units.py', 'report_checks.py')))
     counts = Counter(row['status'] for row in rows)
     return dict(schema=SCHEMA, engine=dict(**engine,fonttools=fonttools_version,
                 python_unicode=unicodedata.unidata_version, core_sha256=core),

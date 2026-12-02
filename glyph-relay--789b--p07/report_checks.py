@@ -2,6 +2,7 @@
 from collections import Counter
 from hashlib import sha256
 import re
+from coverage_units import coverage_units, cp
 
 def require(condition, message):
     if not condition:
@@ -10,6 +11,41 @@ def require(condition, message):
 def span(value, expected):
     return (isinstance(value, list) and all(type(x) is int for x in value)
             and value == expected)
+
+def check_candidate(candidate, units, who, observed):
+    covered, gaps = candidate['covered'], candidate['gaps']
+    require(isinstance(covered,list) and isinstance(gaps,list), f'{who} evidence must be lists')
+    ci = gi = 0
+    for kind, code in units:
+        if kind == 'layout':
+            continue
+        hit = ci < len(covered) and covered[ci]['code'] == code
+        miss = gi < len(gaps) and gaps[gi]['code'] == code
+        require(hit != miss, f'{who}: expected one ordered coverage or gap record for {code}')
+        if hit:
+            entry = covered[ci]
+            gid, via = entry['gid'], entry['via']
+            allowed = {'base': ('base-cmap',), 'variation': ('cmap14-default','cmap14-nondefault')}
+            require(type(gid) is int and 0 < gid < 65535, f'{who}.covered[{ci}].gid invalid for {code}')
+            require(via in allowed.get(kind,()), f'{who}.covered[{ci}].via invalid for {code}')
+            ci += 1
+            observation = (via,gid)
+            if via == 'cmap14-default':
+                base = code.split(' ',1)[0]
+                nominal = ('base-cmap',gid)
+                require(observed.setdefault((candidate['font'],base),nominal) == nominal,
+                        f'{who}: default variation disagrees with nominal glyph for {base}')
+        else:
+            reason = gaps[gi]['reason']
+            expected = {'base': 'no-glyph', 'variation': 'variation-unmapped',
+                        'unpaired-selector': 'unpaired-selector'}
+            require(reason == expected[kind], f'{who}.gaps[{gi}].reason invalid for {code}')
+            gi += 1
+            observation = (reason,None)
+        key = candidate['font'],code
+        require(observed.setdefault(key,observation) == observation,
+                f'{who}: conflicting observations for {code} in the same font')
+    require(ci == len(covered) and gi == len(gaps), f'{who}: extraneous coverage or gap record')
 
 def check_report(report):
     fonts, rows, runs = report['fonts'], report['clusters'], report['runs']
@@ -24,6 +60,7 @@ def check_report(report):
     scalar = byte = cursor = 0
     counts = Counter()
     text_digest = sha256()
+    observed = {}
     for index, row in enumerate(rows):
         who = f'clusters[{index}]'
         text = row['text']
@@ -38,6 +75,11 @@ def check_report(report):
         byte += len(raw)
         status, font, candidates = row['status'], row['font'], row['candidates']
         require(status in {'layout','cmap-candidate','missing'}, f'{who}.status')
+        units = [(kind,' '.join(cp(v) for v in points))
+                 for kind,points in coverage_units(list(map(ord,text)))]
+        layout = [code for kind,code in units if kind == 'layout']
+        require(row['layout_inputs'] == layout, f'{who}.layout_inputs differs from text')
+        require((status == 'layout') == (len(layout) == len(units)), f'{who}.status inconsistent with layout inputs')
         require(isinstance(candidates,list), f'{who}.candidates')
         if status == 'cmap-candidate':
             require(font in ids, f'{who}.font is unknown')
@@ -47,8 +89,7 @@ def check_report(report):
             expected_ids = ids if status == 'missing' else []
         require([c['font'] for c in candidates] == expected_ids, f'{who}.candidates font order')
         for candidate in candidates:
-            require(isinstance(candidate['gaps'], list) and isinstance(candidate['covered'], list),
-                    f'{who}.candidates evidence')
+            check_candidate(candidate,units,f"{who}.candidates[{candidate['font']}]",observed)
             require(bool(candidate['gaps']) == (candidate['font'] != font), f'{who}.candidates gaps')
         counts[status] += 1
     require(text_digest.hexdigest() == report['text_sha256'], 'text_sha256 differs from cluster text')

@@ -40,7 +40,7 @@ python glyph_relay.py replay /tmp/desk.json --text examples/invitation.txt \
 
 ## 交付报告的核对与实测整形
 
-接收者拿到 JSON 后即可执行 `inspect`。在显示内容前，程序核对字体编号、连续且完整的区间、字节与标量偏移、原文散列、逐簇候选顺序、区段合并及摘要。报告内的字段矛盾时退出 2 并指出位置。独立于报告的数据真实性仍需使用原文和原字体执行 `replay`。
+接收者拿到 JSON 后即可执行 `inspect`。在显示内容前，程序核对字体编号、连续且完整的区间、字节与标量偏移、原文散列、逐簇候选顺序、每个覆盖或缺失条目与原簇的归属、非零 glyph ID、UVS 类型、布局输入、区段合并及摘要。报告内的字段矛盾时退出 2 并指出位置。独立于报告的数据真实性仍需使用原文和原字体执行 `replay`。
 
 `inspect` 输出从 0 起算的 run 编号。从候选区段选择一段，传入审计时使用的同一字体，工具先核对文件 SHA-256，再用 HarfBuzz 按该段文字在原文中的上下文执行整形。输出 JSON 包含字体、方向、脚本、语言、em 单位、glyph ID、相对基线的偏移和原文 UTF-8 簇起点。整形默认使用字体的默认特性、默认变化轴和语言 und。混合脚本的同字体段可用 `--clusters FIRST END` 选取子范围，必要时明确给出方向、脚本及语言。
 
@@ -68,6 +68,6 @@ Node 的 `Intl.Segmenter` 使用 ICU 的扩展字素边界。Python 只按返回
 
 ## 验收、来源与责任
 
-验收由同一文件导出、重开并重算；在组合重音、显式变体、没有任何单张能覆盖的簇上逐条比对人工预期，同时检查缺字与无效文件的退出行为。V0 至 V3 的实验、独立评审发现的损坏报告问题、修正结果和剩余边界记录在[迭代证据](evidence/iterations.md)。负责人为 `/root/p07`。当前评审状态见[项目记录](project.json)。
+验收由同一文件导出、重开并重算；在组合重音、显式变体、没有任何单张能覆盖的簇上逐条比对人工预期，同时检查缺字与无效文件的退出行为。V0 至 V4 的实验、独立评审发现的损坏报告问题、修正结果和剩余边界记录在[迭代证据](evidence/iterations.md)。负责人为 `/root/p07`。当前评审状态见[项目记录](project.json)。
 
 源码和邀请函按 [MIT](LICENSE) 分发。四个字体是从 Debian Noto Sans、Noto Sans Arabic、Noto Color Emoji 制作并改名的 SIL OFL 1.1 子集；`tools/make_fonts.py` 保留了来源文件名、筛选字符及名称处理，可选重建。原上游和完整许可见[文字字体版权](examples/fonts/NOTO-COPYRIGHT.txt)及[emoji 字体版权](examples/fonts/EMOJI-COPYRIGHT.txt)。项目没有复制参考产品的代码。
