@@ -22,7 +22,7 @@
   "run": "python3 phase_watch.py examples/sesar-1013184.txt --target 'S82 1013184' --basis JD --epoch 2453640.791375469104 --period 0.614318300907 --out run/stripe82",
   "test": "python3 -m unittest discover -s tests -v",
   "version": "3.0.0",
-  "status": "review",
+  "status": "已完成",
   "evidence": [
     "evidence/v0-circle.json",
     "evidence/stripe82/phase.svg",
@@ -36,6 +36,9 @@
   "stage": "V3",
   "batch_id": "20261202-c7a91",
   "owner": "/root/p08",
-  "review": "reviews/review_tools.md",
-  "demo": "evidence/stripe82/phase.svg"
+  "review": "reviews/README.md",
+  "demo": "evidence/stripe82/phase.svg",
+  "independent_review_records": [
+    "reviews/final-tools.md"
+  ]
 }
