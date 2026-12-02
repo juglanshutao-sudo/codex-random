@@ -1,0 +1,37 @@
+{
+  "study": "main          120 orders   variance [50,842]   H1=True H2=True\nequal         120 orders   variance [0,676]   H1=True H2=True\nproportional  120 orders   variance [0,0]   H1=False H2=False\n",
+  "matching_sha256": {
+    "equal.jsonl": "280cec1444856948ad0ca592d620f6ec87fd049ac52fee2053d87e112ca44fc4",
+    "main.jsonl": "88d86e642eaa9a2e1fb8cebe974a3bbd08850d4f40267d5328e920af3be347a0",
+    "proportional.jsonl": "9c65090f576c1adc52bcdf1a3baa356298530dcb8d1c022b6c096b80f915af8e",
+    "results.json": "cae8a25fb63d5b0ca19c7b2a0a33ca1ba6ff2c6884e5e0772aebf2832d5177d5"
+  },
+  "all_arc_overlap_checks": {
+    "main": 120,
+    "equal": 120,
+    "proportional": 120
+  },
+  "signed_custom": {
+    "step": "10/3",
+    "variance": "454646/35721",
+    "zero": [
+      [
+        "戊",
+        "甲"
+      ]
+    ],
+    "joint_entries": 25
+  },
+  "bad_fraction": {
+    "args": [
+      "pps.py",
+      "--start",
+      "1/0"
+    ],
+    "exit": 1,
+    "traceback": true,
+    "last_line": "ZeroDivisionError: Fraction(1, 0)"
+  },
+  "environment": "CPython 3.12.14 / Linux x86_64",
+  "tests": "test_all_valid_four_unit_sizes (test_pps.DesignTests.test_all_valid_four_unit_sizes) ... ok\ntest_certainty_and_half_open (test_pps.DesignTests.test_certainty_and_half_open) ... ok\ntest_invalid_inputs (test_pps.DesignTests.test_invalid_inputs) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.063s\n\nOK\n"
+}

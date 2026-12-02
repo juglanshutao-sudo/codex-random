@@ -1,0 +1,76 @@
+{
+  "study": "{\"collapse\": 13, \"degenerate\": 1, \"full\": 107, \"integral\": 11}\n",
+  "matching_sha256": {
+    "cases.jsonl": "35ba172f1dcd905ceb70266c4c1f025e852039c1e29346a14761682dedf4d8ec",
+    "counts.csv": "3e93a9796044db3e65bf1a11341108b3186d3c9ade83f3a31ec9b756589b94a0"
+  },
+  "partial_triangle": [
+    [
+      "1",
+      "5/4"
+    ],
+    [
+      "3/2",
+      "3/2"
+    ],
+    [
+      "0",
+      "-1/4"
+    ]
+  ],
+  "d": 4,
+  "p": 2,
+  "coef_periods": [
+    1,
+    2,
+    2
+  ],
+  "dense_closed_interior": {
+    "1": [
+      1,
+      1
+    ],
+    "4": [
+      7,
+      3
+    ],
+    "9": [
+      21,
+      21
+    ],
+    "19": [
+      91,
+      91
+    ],
+    "20": [
+      111,
+      91
+    ],
+    "31": [
+      241,
+      241
+    ],
+    "48": [
+      601,
+      553
+    ],
+    "63": [
+      993,
+      993
+    ]
+  },
+  "right_sevenths_closed_form_through": 201,
+  "invalid_json": {
+    "args": [
+      "study.py",
+      "inspect",
+      "--file",
+      "<nonstandard-Infinity.json>"
+    ],
+    "exit": 1,
+    "traceback": true,
+    "last_line": "OverflowError: cannot convert Infinity to integer ratio"
+  },
+  "environment": "CPython 3.12.14 / Linux x86_64",
+  "tests": "test_falling_denominator_and_collinearity (test_triangles.Triangles.test_falling_denominator_and_collinearity) ... ok\ntest_negative_slope_horizontal_edges_and_permutation (test_triangles.Triangles.test_negative_slope_horizontal_edges_and_permutation) ... ok\ntest_random_integer_translations (test_triangles.Triangles.test_random_integer_translations) ... ok\ntest_reference_and_control (test_triangles.Triangles.test_reference_and_control) ... ok\ntest_witnesses (test_triangles.Triangles.test_witnesses) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.105s\n\nOK\n"
+}
