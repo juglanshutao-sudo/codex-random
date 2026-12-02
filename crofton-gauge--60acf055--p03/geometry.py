@@ -61,9 +61,16 @@ def reference(shape):
     return 4 * a * step * math.fsum(map(speed, range(panels))), a * coefficient / panels ** 2
 
 
+def wrap(value, period):
+    # With a tiny negative input, the correctly rounded remainder can be
+    # exactly 'period'. Store that seam as 0 to preserve a half-open range.
+    reduced = value % period
+    return 0.0 if reduced == period else reduced
+
+
 def rotation(angle):
     # Exact quarter turns preserve axes even when centers lie on a boundary.
-    quadrant, base = divmod(angle % 360, 90)
+    quadrant, base = divmod(wrap(angle, 360), 90)
     c, s = math.cos(math.radians(base)), math.sin(math.radians(base))
     return ((c, s), (-s, c), (-c, -s), (s, -c))[int(quadrant)]
 
@@ -71,8 +78,8 @@ def rotation(angle):
 def raster(shape, pitch, angle, phase_x, phase_y):
     pitch = finite(pitch, "pitch", positive=True)
     angle = finite(angle, "angle")
-    phase_x = finite(phase_x, "phase_x") % 1
-    phase_y = finite(phase_y, "phase_y") % 1
+    phase_x = wrap(finite(phase_x, "phase_x"), 1)
+    phase_y = wrap(finite(phase_y, "phase_y"), 1)
     a, b = shape.width / (2 * pitch), shape.height / (2 * pitch)
     if not all(0 < r < MAX_CELLS for r in (a, b)):
         raise ValueError("pixel radii outside representable raster budget")

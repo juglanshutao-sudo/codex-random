@@ -11,7 +11,8 @@ import sys
 import tempfile
 
 from core import crossings, estimates
-from geometry import Shape, finite, raster, reference
+from diagnostics import explain
+from geometry import Shape, finite, raster, reference, wrap
 
 RAW = ("shape_id", "kind", "width", "height", "pitch", "angle_deg", "phase_x", "phase_y",
        "pixels", "cross_h", "cross_v", "cross_dplus", "cross_dminus", "truth", "quad_bound",
@@ -28,7 +29,7 @@ GROUPS = {
 def measure(name, shape, pitch, angle, px, py, rows):
     truth, bound = reference(shape)
     counts = crossings(rows)
-    base = (name, shape.kind, shape.width, shape.height, pitch, angle, px % 1, py % 1,
+    base = (name, shape.kind, shape.width, shape.height, pitch, angle, wrap(px, 1), wrap(py, 1),
             sum(row.bit_count() for row in rows), *counts, truth, bound)
     for method, estimate in estimates(counts, pitch).items():
         error = estimate - truth
@@ -132,6 +133,8 @@ def main(argv=None):
     sample.add_argument("--phase", type=float, nargs=2, default=(0, 0), metavar=("X", "Y"),
                         help="center shift in pixels, reduced modulo 1")
     sample.add_argument("--mask", action="store_true", help="print sampled mask with positive y up")
+    sample.add_argument("--explain", action="store_true",
+                        help="split signed error into directional and grid components")
     scan = subs.add_parser("sweep", help="run a JSON design and export four CSV files")
     scan.add_argument("design", type=Path)
     scan.add_argument("output", type=Path, help="new directory")
@@ -154,6 +157,8 @@ def main(argv=None):
         print("method          estimate     abs error    signed %")
         for rec in records:
             print(f"{rec['method']:10}  {rec['estimate']:12.6g}  {rec['abs_error']:12.6g}  {rec['relative_pct']:+10.4f}")
+        if args.explain:
+            explain(records, shape, args.angle)
     except (ValueError, OSError) as exc:
         parser.exit(2, f"error: {exc}\n")
     return 0

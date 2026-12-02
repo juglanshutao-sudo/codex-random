@@ -2,6 +2,8 @@
 import argparse
 import csv
 import hashlib
+import itertools
+import json
 import math
 from pathlib import Path
 
@@ -11,17 +13,29 @@ METHODS = ("edges", "crofton2", "crofton4")
 
 
 def run(directory):
-    if hashlib.sha256((directory / "design.json").read_bytes()).hexdigest() != DESIGN_SHA:
+    design_bytes = (directory / "design.json").read_bytes()
+    if hashlib.sha256(design_bytes).hexdigest() != DESIGN_SHA:
         raise ValueError("this report requires the original predeclared study design")
+    design = json.loads(design_bytes)
+    expected = set(itertools.product(
+        (shape["id"] for shape in design["shapes"]), design["pitches"],
+        design["angles_deg"], design["phases"], design["phases"]))
     with (directory / "raw.csv").open(encoding="utf-8", newline="") as handle:
         pairs = {}
         for r in csv.DictReader(handle):
             key = (r["shape_id"], *(float(r[f]) for f in ("pitch", "angle_deg", "phase_x", "phase_y")))
+            if key not in expected:
+                raise ValueError(f"unregistered case: {key}")
+            if r["method"] not in METHODS:
+                raise ValueError(f"unregistered estimator: {r['method']}")
             errors = pairs.setdefault(key, {})
             if r["method"] in errors:
                 raise ValueError("duplicate case/method")
-            errors[r["method"]] = abs(float(r["estimate"]) - float(r["truth"])) / float(r["truth"]) * 100
-    if len(pairs) != 1920 or any(set(v) != set(METHODS) for v in pairs.values()):
+            truth, estimate = float(r["truth"]), float(r["estimate"])
+            if not (math.isfinite(truth) and math.isfinite(estimate) and truth > 0 and estimate >= 0):
+                raise ValueError(f"invalid length in case: {key}")
+            errors[r["method"]] = abs(estimate - truth) / truth * 100
+    if pairs.keys() != expected or any(set(v) != set(METHODS) for v in pairs.values()):
         raise ValueError("missing case or estimator")
     print("Primary | physical width 32, pitch 1, 128 angle/phase cases per ellipse")
     print("shape         method      mean abs %   worst abs %    worst angle, px, py")

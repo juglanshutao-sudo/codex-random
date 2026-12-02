@@ -17,6 +17,22 @@ python3 -B -m unittest -v
 
 宽、高为物理全长（圆给直径），像距为同一单位下方形像素的边长，默认 1。角度从 x 正轴逆时针增加。相位指定物体中心相对格点的偏移，以像素为单位，对 1 取模。字符图中 y 向上，`#` 表示前景。焦点是已知连续轮廓的验证，不包含照片分割或文件读图功能。
 
+## 读懂最大逆转样本
+
+```sh
+python3 -B gauge.py measure ellipse --width 32 --height 8 --pitch 2 --angle 45 --phase 0 0 --explain
+python3 -B diagnostics.py
+```
+
+`--explain` 在各个采样方向上精确积分连续轮廓的平行截线，再与格点估计比较。对这里的凸实心形状，一个方向的交叉数沿截线偏移量的积分等于**沿法向的投影宽度的两倍**。设全宽 W、全高 H，法向与局部长轴夹角为 t，椭圆的投影宽度为 hypot(W cos t, H sin t)，矩形为 |W cos t| + |H sin t|。把这些投影代入同一组方向权重，得到连续方向估计 C。以真值 L 为分母，方向项 (C−L)/L 与格点项 (P−C)/L 之和等于总带符号相对误差。
+
+|45°、零相位的 4:1 椭圆|连续方向估计 C|方向项|格点项|总误差|
+|---|---:|---:|---:|---:|
+|二向|73.2739|+6.7707%|−6.0601%|+0.7106%|
+|四向|68.0529|−0.8371%|−6.7271%|−7.5642%|
+
+二向法的两项在此样本中恰好抵消了大部分误差。增加方向使 C 更接近真实周长 68.6274，但四向的格点项与方向项同号。这是对已观察反例的事后诊断。像素暴露边法的方向项还包含其自身采用的轴向长度度量。[诊断实录](evidence/v3-cli.txt)
+
 ## 扫描与数据
 
 ```sh
@@ -24,7 +40,7 @@ python3 -B gauge.py sweep examples/study.json my-study
 python3 -B analyze.py my-study
 ```
 
-输出目录必须是新路径；整组数据先写入同级临时目录，再发布。保留 `design.json` 输入副本。复制并编辑 [实验参数](examples/study.json) 可以改变形状、像距、角度和相位。每个坐标轴共用同一相位列表，两两组合。单次测量可输入任意两轴相位。自定义方案直接使用 CSV，`analyze.py` 专门重放已预定的研究问题。
+输出目录必须是新路径；整组数据先写入同级临时目录，再发布。保留 `design.json` 输入副本。复制并编辑 [实验参数](examples/study.json) 可以改变形状、像距、角度和相位。每个坐标轴共用同一相位列表，两两组合。单次测量可输入任意两轴相位。报告会逐个核对姿态键是否属于预定笛卡尔积并检查各组估计器是否齐全。自定义方案直接使用 CSV，`analyze.py` 专门重放已预定的研究问题。
 
 |文件|用法|
 |---|---|
@@ -54,6 +70,6 @@ H1 **在声明范围内获得支持**。H2 所述逐样本严格提升 **被反�
 
 - scikit-image 示例以圆盘和正方形的旋转对比 N4/N8、二向与四向 Crofton。本项目重建每个连续形状，引入显式双轴相位与细长椭圆；暴露像素边基线有明确定义，含义与该示例的 N4 边界估计有别。[官方示例](https://scikit-image.org/docs/stable/auto_examples/segmentation/plot_perimeters.html)
 - MorphoLibJ 的 Analyze Regions 在标记图上校准长度、报告面积及周长，文档讨论有限方向估计的偏差。本项目用已知参数的几何对象控制输入，并为每个方向保留原始计数，便于复核有限方向的影响。[ImageJ 项目说明](https://imagej.net/plugins/morpholibj)
-- ImageDev 给出方格与非方格的方向、距离权以及直径 11 的演算。本项目明确区分单侧截数和双侧交叉数，复算交叉 (22,22,30,30)，得到 33.9396。当前校准范围为方形像素。[ImageDev 几何测量手册](https://developer.imageviz.com/refmans/2025-1/ImageDev/html/DataObjects_AnalysisMeasurements_NativeMeasurements_Geometry.html)
+- ImageDev 给出方格与非方格的方向、距离权以及直径 11 的演算。本项目明确区分单侧截数和双侧交叉数，复算交叉 (22,22,30,30)，得到 33.9396。公开表中直径 31、55 的 96.46、171.92 也与零相位计算值在显示精度内相符。直径 3 是一个例外，手册给 8.04，本项目的 9 像素掩模给 10.2660。手册标量表无法确定外部原始掩模或其生成规则；这里仅对照公开数据，未运行商业软件。当前校准范围为方形像素。[ImageDev 几何测量手册](https://developer.imageviz.com/refmans/2025-1/ImageDev/html/DataObjects_AnalysisMeasurements_NativeMeasurements_Geometry.html)
 
 源码、实验参数、数据与文档由 P03 负责人在本批次编写；外部手册仅作方法与数值参照，未复制代码、图像或实验数据。工具为 Python 标准库、shell 与公开文档检索。授权随仓库根目录已有声明。项目目录 `crofton-gauge--60acf055--p03/`，负责人 `/root/p03`。[开发与独立审查状态](iterations.md) · [终端实录](evidence/cli.txt)
