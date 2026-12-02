@@ -26,3 +26,14 @@ b[3]=0;
 assert.equal(engine.examine(l,b).regions[0].connected,false);
 assert.equal(engine.adjacent(l,3).includes(4),false);
 console.log("Four completed maps, corrupt saves, disconnected plots and wrap boundary passed.");
+for (const [i, level] of levels.entries()) {
+  const partial = engine.blank(level);
+  const solution = engine.complete(level, partial);
+  assert(solution && engine.examine(level,solution).won);
+  for (const [region,cells] of Object.entries(cases[i].solution)) {
+    for (const cell of cells) assert.equal(solution[cell],Number(region));
+  }
+  const cell = partial.findIndex(x => x === -1);
+  partial[cell] = (solution[cell]+1)%level.wells.length;
+  assert.equal(engine.complete(level,partial),null);
+}

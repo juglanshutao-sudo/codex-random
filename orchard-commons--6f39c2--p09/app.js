@@ -18,11 +18,26 @@ if (typeof saved !== "object" || !saved) saved = {};
 let active = Number.isInteger(saved.active) && LEVELS[saved.active] ? saved.active : 0;
 let maps = LEVELS.map((lvl,i) => Orchard.valid(lvl,saved.maps?.[i]) ? saved.maps[i] : Orchard.blank(lvl));
 let undoStacks = LEVELS.map(() => []);
+// Read old unified saves once; newer saves belong to individual maps.
+const mapKey = i => key + ".map." + i;
+try {
+  const chapter = JSON.parse(sessionStorage.getItem(key + ".active"));
+  if (Number.isInteger(chapter) && LEVELS[chapter]) active = chapter;
+  LEVELS.forEach((level,i) => {
+    const raw = localStorage.getItem(mapKey(i));
+    if (raw !== null) {
+      try {
+        const data=JSON.parse(raw);
+        maps[i]=Orchard.valid(level,data) ? data : Orchard.blank(level);
+      } catch { maps[i]=Orchard.blank(level); }
+    }
+  });
+} catch { /* The current tab can still play with memory-only state. */ }
 let selected = 0;
 let focusCell = LEVELS[active].wells[0];
 let storeOK = true;
 function persist() {
-  try { localStorage.setItem(key,JSON.stringify({active,maps})); }
+  try { localStorage.setItem(mapKey(active),JSON.stringify(maps[active])); }
   catch { storeOK = false; }
 }
 function saveMove(next) {
@@ -129,7 +144,9 @@ function draw() {
 }
 function changeLevel(i,focusChapter) {
   if (!LEVELS[i]) return;
-  active=i; selected=0; focusCell=LEVELS[i].wells[0]; persist(); draw();
+  active=i; selected=0; focusCell=LEVELS[i].wells[0];
+  try {sessionStorage.setItem(key+".active",JSON.stringify(active));} catch {storeOK=false;}
+  draw();
   if(focusChapter) $("chapters").querySelectorAll("button")[i].focus({preventScroll:true});
 }
 function cellFocus(c) {
@@ -142,6 +159,32 @@ function undo() {
   maps[active]=undoStacks[active].pop();
   persist(); draw();
 }
+window.addEventListener("storage", event => {
+  const i=LEVELS.findIndex((_,id) => mapKey(id)===event.key);
+  if (i<0) return;
+  let value;
+  try {value=JSON.parse(event.newValue);} catch {return;}
+  if (!Orchard.valid(LEVELS[i],value)) return;
+  maps[i]=value; undoStacks[i]=[]; draw();
+});
+$("check").onclick=()=>{
+  const level=LEVELS[active], map=maps[active];
+  const possible=Orchard.complete(level,map);
+  if (possible) {
+    $("status").textContent=Orchard.examine(level,map).won ? "这张地籍图已完成。" : "现有划分可以完成，可继续划畦。";
+  } else {
+    // Find a single incompatible assignment. If the contradiction is joint,
+    // disclose that explicitly instead of blaming an arbitrary square.
+    const base=Orchard.blank(level);
+    const cell=map.findIndex((id,cell)=>{
+      if (id<0 || base[cell]>=0) return false;
+      const just=base.slice(); just[cell]=id;
+      return !Orchard.complete(level,just);
+    });
+    $("status").textContent=cell<0 ? "这些标记共同导致无解，试着撤销一笔。" :
+      "第 "+(cell+1)+" 格划进 "+letter(map[cell])+" 区后，没有能覆盖全图的分法。";
+  }
+};
 $("undo").onclick=undo;
 $("clear").onclick=()=>{saveMove(Orchard.blank(LEVELS[active]));draw();};
 document.addEventListener("keydown",event=>{

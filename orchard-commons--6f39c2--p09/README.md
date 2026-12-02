@@ -55,3 +55,5 @@ python3 verify_browser.py --screens
 - Mapmaker 允许多方竞相重画边界。这里使用单人完整覆盖和唯一解，让分区过程可还原并核验。[Mapmaker 玩法](https://en.boardgamearena.com/gamepanel?game=mapmaker)
 
 游戏、源代码、地图、井与花图标、果树林刻线插图和截屏均为本次原作。参考页只用于研究，未复制其图像或代码。字体使用设备上已有的中文衬线与无衬线字体。采用 Codex Designer 指定分支的四个视觉方向比较、先验证风险和真机浏览器截图方法。[Codex Designer](https://github.com/juglanshutao-sudo/codex-designer/tree/feat/codex-wish-native)
+
+**检查可解性** 会保留当前盘面，搜索能覆盖全图的划法。若当前分区排除了所有解，它会指出可单独验证的冲突格。不同标签切关各自保存选图，单关进度在标签之间同步。可运行 `node test_engine.js` 和 `python3 verify_browser.py` 复验。
