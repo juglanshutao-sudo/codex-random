@@ -118,8 +118,10 @@ def numerical(case, cells=128):
     """Simultaneous face-temperature solve. This path uses only cell conservation."""
     x, local_ua = volumes(case, cells)
     n = len(local_ua)
-    # Unknowns at each face are θ_h, θ_c, scaled using the inlet span.
-    # The RHS fixes hot inlet at 1 and cold inlet at 0 at their physical ports.
+    # Each unknown measures heat lost/gained since its own inlet, in units
+    # of Cmin times the inlet temperature span. Both inlet unknowns are zero.
+    cmin = min(case.ch, case.cc)
+    hot_scale, cold_scale = cmin / case.ch, cmin / case.cc
     size = 2*(n+1)
     row, col, val = [], [], []
     rhs = np.zeros(size)
@@ -127,16 +129,16 @@ def numerical(case, cells=128):
     row.extend((0, 1))
     col.extend((0, 2*cold_face+1))
     val.extend((1., 1.))
-    rhs[0] = 1.
     sign = 1. if case.flow == "parallel" else -1.
     for k, conductance in enumerate(local_ua):
         h = 0.5*conductance/case.ch
-        c = 0.5*sign*conductance/case.cc
+        c = 0.5*conductance/case.cc
         faces = [2*k, 2*k+1, 2*k+2, 2*k+3]
-        # h2 - h1 = -q/Ch, c2 - c1 = sign*q/Cc,
-        # q = UA_cell * (h1+h2-c1-c2)/2.
-        for eq, coeffs in ((2+2*k, [h-1,-h,1+h,-h]),
-                           (3+2*k, [-c,c-1,-c,1+c])):
+        # Trapezoidal cell heat = UA * mean(face temperature gaps).
+        rhs[2+2*k] = conductance / cmin
+        rhs[3+2*k] = sign * conductance / cmin
+        for eq, coeffs in ((2+2*k, [h-1,c,1+h,c]),
+                           (3+2*k, [sign*h,sign*c-1,sign*h,1+sign*c])):
             row.extend([eq]*4)
             col.extend(faces)
             val.extend(coeffs)
@@ -144,15 +146,15 @@ def numerical(case, cells=128):
     theta = spsolve(matrix, rhs).reshape(-1, 2)
     span = case.hot_in - case.cold_in
     hot, cold = theta.T
-    gap = (hot-cold)*span
+    gap = (1 - hot_scale*hot - cold_scale*cold)*span
     q = local_ua*(gap[:-1]+gap[1:])/2
-    hot_flux = -np.diff(hot)*case.ch*span
-    cold_flux = sign*np.diff(cold)*case.cc*span
+    hot_flux = np.diff(hot)*cmin*span
+    cold_flux = sign*np.diff(cold)*cmin*span
     local_residual = max(np.max(np.abs(hot_flux-q)), np.max(np.abs(cold_flux-q)))
     return {"cells": n, "Q_fv_W": math.fsum(q), "Q_hot_W": math.fsum(hot_flux),
             "Q_cold_W": math.fsum(cold_flux), "max_cell_residual_W": float(local_residual)}, {
-            "area_fraction": x, "hot_C": case.cold_in+span*hot,
-            "cold_C": case.cold_in+span*cold, "gap_K": gap,
+            "area_fraction": x, "hot_C": case.hot_in-span*hot_scale*hot,
+            "cold_C": case.cold_in+span*cold_scale*cold, "gap_K": gap,
             "cumulative_duty_W": np.r_[0, np.cumsum(q)]}
 
 

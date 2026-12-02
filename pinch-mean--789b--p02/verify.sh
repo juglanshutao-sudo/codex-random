@@ -5,7 +5,7 @@ scratch_dir=$(mktemp -d)
 trap 'rm -rf "$scratch_dir"' EXIT
 export PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR="$scratch_dir/mpl" XDG_CACHE_HOME="$scratch_dir/cache"
 sha256sum -c evidence/v0/source.sha256
-sha256sum -c evidence/v1/source.sha256
+sha256sum -c evidence/v3/source.sha256
 python3 probe.py > "$scratch_dir/roundoff.csv"
 cmp "$scratch_dir/roundoff.csv" evidence/v0/roundoff.csv
 python3 experiment.py study --out "$scratch_dir/run"
@@ -24,3 +24,5 @@ if python3 experiment.py case --ch 0 > "$scratch_dir/rejected.json" 2> "$scratch
 fi
 test ! -s "$scratch_dir/rejected.json"
 cat "$scratch_dir/err"
+
+python3 check_extreme.py
