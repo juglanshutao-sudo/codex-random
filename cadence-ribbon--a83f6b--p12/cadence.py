@@ -86,7 +86,7 @@ def render(slug, seed, seconds, out):
     out.parent.mkdir(parents=True, exist_ok=True)
     rows = events(slug, seed, seconds)
     pcm, gain = mix(rows, seconds, m.tail)
-    # Publish all three files together, on this filesystem.
+    # Publish all take files together, on this filesystem.
     with tempfile.TemporaryDirectory(prefix=".cadence-", dir=out.parent) as temp:
         album = Path(temp) / "take"
         album.mkdir()
@@ -97,11 +97,15 @@ def render(slug, seed, seconds, out):
             writer = csv.DictWriter(f, fieldnames=rows[0].keys())
             writer.writeheader()
             writer.writerows(rows)
-        info = dict(version=1, movement=slug, title=m.title, seed=seed, beats=m.beats,
+        info = dict(version=2, movement=slug, title=m.title, seed=seed, beats=m.beats,
                     clock_seconds=seconds, tail_seconds=m.tail, sample_rate=RATE, frames=len(pcm),
                     attacks=len(rows), master_gain=gain, parts=[asdict(p) for p in m.parts],
                     pcm_sha256=hashlib.sha256(pcm.tobytes()).hexdigest())
         (album / "score.json").write_text(json.dumps(info, indent=2, ensure_ascii=False) + "\n")
+        fingerprints = {name: hashlib.sha256((album / name).read_bytes()).hexdigest()
+                        for name in ("audio.wav", "beats.csv", "score.json")}
+        receipt = {"format": "cadence-take/1", "sha256": fingerprints}
+        (album / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
         album.rename(out)
     return info
 

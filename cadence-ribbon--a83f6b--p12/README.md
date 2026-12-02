@@ -22,11 +22,13 @@ ffplay -nodisp -autoexit takes/short-undertow/audio.wav
 
 `--seconds` 决定从开头到最后同拍的秒数，范围为 12–60。乐章会再留出 2.0、2.7 或 3.7 秒余响。较短的版本会让拨弦、蓄音互相覆盖。可用种子 0–4294967295 调整每一下的力度、声像和明亮度。音高和拍序由乐谱确定。输出目录要用新名字，便于保留不同演奏。
 
-每个演奏目录有三件东西：
+每个演奏目录包含音频、乐谱、参数与校验收据。
 
 - **audio.wav** 为 44,100 Hz 双声道 16-bit PCM 母带。
 - **beats.csv** 按起音顺序记录声部、音高（MIDI 60 为中央 C）、声部自己的拍号、最大相位偏移、力度、泛音明亮度与左右位置。首列 `frame` 从零计，为该音包络起点。一次摇铃开启包络后，能量峰值会稍晚出现。行内的 `gain` 是总线归一化前的增益。
 - **score.json** 存放种子、声部设置、整体增益、实际帧数和 PCM 数据的 SHA-256。哈希针对 WAV 音频数据。MP3 给即时试听使用，播放器在定位或显示片长时可能受编码延迟影响，样本级核对用 WAV。
+
+- **receipt.json** 记录 WAV 文件、CSV 与参数清单各自的 SHA-256。长期保留演奏时，把收据另存一份，可以复核文件交接。
 
 ## 拍子怎样错开
 
@@ -62,3 +64,18 @@ python tests/audit.py reference/bobbin reference/undertow reference/afterlight
 播放实验使用 Chromium 156 的原生媒体元素与 Web Audio。对三份 WAV 与三份 MP3 分别真实播放、暂停、从中点继续、跳到终止拍前并播放至结束，在三个位置读取非零信号。当前机器没有物理音频设备，实验不评估房间听音或人的听觉偏好。如果本机有 Playwright 与 Chromium，可以运行 `python tests/playback.py reference --chromium /path/to/chromium`。渲染已经在 Python 3.12.14、NumPy 2.3.5 下核对；其他数学库版本可能改变末位取整。[六次播放记录](evidence/v1-player.json)
 
 代码、原创曲谱和生成音频均按 [CC0 1.0](LICENSE) 提供。没有外部音源；NumPy、FFmpeg、Chromium 与 Playwright 保留各自许可。
+
+
+### V2 · 校验一次交接
+
+独立复听核对了三份母带、MP3 和终止拍，并用播放器磁盘音频设备回读到波形。评审记录保留了声音输出设备与尾部截断的具体限制。[独立复听](docs/reviews/P12-media.md)
+
+`verify.py` 只需 Python 标准库。先核对三份文件的完整字节，再读取 WAV 容器、实际 PCM、参数清单和逐拍表，逐行投影拍号的半采样边界。行数、声部、乐器、终止拍、时间、音高和增益均有交叉检查。若三份文件和旁边的收据一同被换掉，本地一致性检查只能确认新的文件组。与独立保留的原始收据比对可以识别这样的替换。下面的示例使用本仓库留存的种子 17 默认演奏收据，适用于本次记录的 Python/NumPy 环境；自选渲染应保留它自己的收据。
+
+```sh
+python cadence.py render bobbin --out receipt-demo
+python -O verify.py receipt-demo --receipt evidence/receipts/bobbin.json
+python -m unittest discover -s tests -p test_receipt.py -v
+```
+
+三个默认演奏均通过。修改 WAV、CSV 或清单中的一个字节均被拒绝。把一个事件平移六帧，更新行内秒数并重写本地收据，独立算法仍能发现其拍号与采样点不符。另一个对照修改了种子标签并重写本地收据，外存原始收据正确报出清单被换。V1 的音频和试听文件沿用原始字节。[三份读回报告](evidence/v2-verification.json)
