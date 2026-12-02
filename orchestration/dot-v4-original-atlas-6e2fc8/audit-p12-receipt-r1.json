@@ -1,0 +1,13 @@
+{
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P12",
+  "revision": 1,
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "task_id": "dot-v4-atlas-p12-edition-audit",
+  "mode": "audit_existing",
+  "auditor": "/root/edition_audit",
+  "dispatch": "actual child task created and explicitly acknowledged r1 with baseline and first action",
+  "observed": "Real CLI: left 信封里的{!账本}还在。; prefix 夹页新记{!收据}一张， in companion. Reports unchanged 账本 as modified into 收据 and subsequently added. Reverse diff reports unchanged 账本 as deleted.",
+  "expectation": "Recognize insertion at companion characters 5–6 and preserve matched 账本 at 5–6 / 14–15. Check reverse and real text edits.",
+  "branch_state": "no source changes"
+}

@@ -1,0 +1,29 @@
+{
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P12",
+  "revision": 1,
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "task_id": "dot-v4-atlas-p12-collation-01",
+  "mode": "deepen_existing",
+  "parent": "dot-v4-atlas-p12-edition-audit",
+  "coordinator": "verified original Atlas owner (current thread)",
+  "writer": "original Atlas thread; exactly one assigned project implementation worker at a time",
+  "target_role": "original P12 owner if reachable, otherwise scoped implementation helper of the original Atlas owner; no outside original batch is reassigned",
+  "branch": "lab/v4-atlas-r1",
+  "allowed": [
+    "room-inventory--6e2fc8--p12/"
+  ],
+  "issue": "Real CLI: left 信封里的{!账本}还在。; prefix 夹页新记{!收据}一张， in companion. Reports unchanged 账本 as modified into 收据 and subsequently added. Reverse diff reports unchanged 账本 as deleted.",
+  "requirements": [
+    "Correctly align recorded unchanged protected spans when other spans of the same kind are inserted or removed. Cover both directions.",
+    "Preserve true edited protected spans, expected phase-shifted words, slot insertion and deletion, literal text and visible Unicode code-point coordinates. Handle ambiguous repeats deterministically and document attribution limits.",
+    "Retain the existing original edition; check normal public CLI, prior regressions, long or repeated lines and meaningful runtime behavior. Do not change print assets or other projects."
+  ],
+  "acceptance": "Independent public CLI cases plus regression suite and reference edition comparison before integration; report exact version.",
+  "state": {
+    "dispatch": "intent persisted",
+    "development": "unchanged",
+    "review": "baseline defect reproduced independently",
+    "storage": "baseline on main"
+  }
+}
