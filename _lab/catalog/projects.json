@@ -66,6 +66,20 @@
     "path": "alphabetic-press--f33702--p03"
   },
   {
+    "title": "Amber Vault",
+    "summary": "每次有效推移消耗行动，墙与封存槽截断多源四邻晶潮，倒计时与仓库死角共同限制路线。",
+    "category": "B",
+    "status": "研发及独立复验通过",
+    "source": "amber-vault--b7f31--p09/project.json",
+    "source_sha256": "8c8af87aa2dedfeebb85c88a7a295326311f866981a46d1685b3b6b622a58694",
+    "project_id": "20261201-b7f31-P09",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-b7f31/report.md",
+    "demo": "index.html",
+    "batch_id": "20261201-b7f31",
+    "path": "amber-vault--b7f31--p09"
+  },
+  {
     "title": "弯心 · 雁岭能量赛",
     "summary": "两辆车走完全相同的 1.662 公里。你负责决定八个区段怎样用电：弯前开强推，可能很快又要踩刹车；把电留给出口直道，也许更划算。冲线时电池里必须还有 **400 kJ**，圈时才能计入合格成绩。",
     "category": "历史",
@@ -144,6 +158,20 @@
     "version": "V1",
     "batch_id": "20261202-52f415bb",
     "path": "bag-delta--52f415bb--p05"
+  },
+  {
+    "title": "抽检风险带 · ballot-belt",
+    "summary": "精确有理数超几何与二项式校准并列；枚举缺陷整数与临界值，反演单侧置信界",
+    "category": "F",
+    "status": "研发及独立复验通过",
+    "source": "ballot-belt--b7f31--p04/project.json",
+    "source_sha256": "a521ac7f408a07283a863fac304002cb2a5d34fad9f8a4a9731ea6809f0faedb",
+    "project_id": "20261201-b7f31-P04",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-b7f31/report.md",
+    "demo": "evidence/demo-design.json",
+    "batch_id": "20261201-b7f31",
+    "path": "ballot-belt--b7f31--p04"
   },
   {
     "title": "bdf-kerntable",
@@ -449,6 +477,20 @@
     "run": "python3 calendar_fold.py compare examples/autumn.json --fold late",
     "batch_id": "20261201-a93e6c",
     "path": "calendar-fold--a93e6c--p06"
+  },
+  {
+    "title": "播客迁移清单 · calendar-patch",
+    "summary": "按 RSS GUID 与 enclosure 双重身份关联两版 feed，保守隔离身份歧义和重复",
+    "category": "C",
+    "status": "研发及独立复验通过",
+    "source": "calendar-patch--b7f31--p07/project.json",
+    "source_sha256": "5fde2bd548a8f32bf324335b1a3c1eeff4f0cd4296fdb86eafdbbfefd1111f84",
+    "project_id": "20261201-b7f31-P07",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-b7f31/report.md",
+    "demo": "evidence/demo.txt",
+    "batch_id": "20261201-b7f31",
+    "path": "calendar-patch--b7f31--p07"
   },
   {
     "title": "阶台标定",
@@ -956,6 +998,20 @@
     "source": "counterpoise/README.md",
     "source_sha256": "8c7f64a71fd27bf5052ab299eb86fb81f6c2731fdc040e2aef514513a5777e4d",
     "path": "counterpoise"
+  },
+  {
+    "title": "缺卡归因 · coupon-cabinet",
+    "summary": "带权子集整数动态规划、均匀计数链及种子化逐卡抽样",
+    "category": "F",
+    "status": "研发及独立复验通过",
+    "source": "coupon-cabinet--b7f31--p02/project.json",
+    "source_sha256": "2facd758ea82dcf92b5b325cd4b7829a24bbcaadcd2a6a5a82fa3fce4d2f3c9b",
+    "project_id": "20261201-b7f31-P02",
+    "version": "3.0",
+    "review": "../_lab/batches/20261201-b7f31/report.md",
+    "demo": "evidence/bottlenecks.json",
+    "batch_id": "20261201-b7f31",
+    "path": "coupon-cabinet--b7f31--p02"
   },
   {
     "title": "Crater Colony · 裂谷殖民地",
@@ -1812,6 +1868,34 @@
     "run": "README.md",
     "batch_id": "20261201-33bd978d",
     "path": "gauge-pack--33bd978d--p04"
+  },
+  {
+    "title": "齿轮历 Gear Almanac",
+    "summary": "广义 CRT 合并、原始规则最小冲突见证、整数序列计数及按秩分页",
+    "category": "G",
+    "status": "研发及独立复验通过",
+    "source": "gear-almanac--b7f31--p16/project.json",
+    "source_sha256": "ed35810f02825979429d1768113a6715e87bd770365cf09912673528df8ef315",
+    "project_id": "20261201-b7f31-P16",
+    "version": "3.0",
+    "review": "../_lab/batches/20261201-b7f31/report.md",
+    "demo": "evidence/calendar-round.txt",
+    "batch_id": "20261201-b7f31",
+    "path": "gear-almanac--b7f31--p16"
+  },
+  {
+    "title": "族谱互证 · gedcom-kin",
+    "summary": "合并双方直接声明、隔离歧义引用、在人物家庭二分图中查找强连通分量并回溯证据行。",
+    "category": "C",
+    "status": "研发及独立复验通过",
+    "source": "gedcom-kin--b7f31--p06/project.json",
+    "source_sha256": "b43d0823783829c19ced1016255d24e2c2714b3c0896f11086b74cd9b229dd84",
+    "project_id": "20261201-b7f31-P06",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-b7f31/report.md",
+    "demo": "examples/mill.ged",
+    "batch_id": "20261201-b7f31",
+    "path": "gedcom-kin--b7f31--p06"
   },
   {
     "title": "分度轮手册",
@@ -2761,6 +2845,20 @@
     "path": "linkage-almanac--e903cee0--p14"
   },
   {
+    "title": "六季粮仓 · loam-lottery",
+    "summary": "共用概率天气、逐块前茬与地力、播种开支、收成后的有限仓容分粮、双门槛终局",
+    "category": "B",
+    "status": "研发及独立复验通过",
+    "source": "loam-lottery--b7f31--p14/project.json",
+    "source_sha256": "42d517ca98028d0ea772322d0039dc62a22247e2e5c5859ebea9971dafa866dc",
+    "project_id": "20261201-b7f31-P14",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-b7f31/report.md",
+    "demo": "index.html",
+    "batch_id": "20261201-b7f31",
+    "path": "loam-lottery--b7f31--p14"
+  },
+  {
     "title": "水阶庭园",
     "summary": "有向闸门一次均衡与限步状态搜索",
     "category": "B",
@@ -3045,6 +3143,20 @@
     "path": "narrowframe"
   },
   {
+    "title": "环词证书 · necklace-lex",
+    "summary": "双候选最小循环移位、原根整除周期、Lyndon 因子与独立后缀验算",
+    "category": "G",
+    "status": "研发及独立复验通过",
+    "source": "necklace-lex--b7f31--p13/project.json",
+    "source_sha256": "e1ec1d63abca83e6c639db7ea9b69b6754a459369da01349da2f1e531fdac4b6",
+    "project_id": "20261201-b7f31-P13",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-b7f31/report.md",
+    "demo": "examples/certificates.jsonl",
+    "batch_id": "20261201-b7f31",
+    "path": "necklace-lex--b7f31--p13"
+  },
+  {
     "title": "necklace-rank",
     "summary": "多项式系数分块进行多重集精确rank和unrank及前缀范围",
     "category": "G",
@@ -3233,6 +3345,20 @@
     "source": "oddweight-archive/README.md",
     "source_sha256": "155e4b3b495a253ff43eb22c1e950791a2f78fa918c088df02b6c4659f1a0fe1",
     "path": "oddweight-archive"
+  },
+  {
+    "title": "音频里程表 · opus-milepost",
+    "summary": "逐页重组包并核对 granule；libopus 检查单流帧或实际解码族 1 多流包，按跨链可听时钟反查包所在物理页",
+    "category": "C",
+    "status": "研发及独立复验通过",
+    "source": "opus-milepost--b7f31--p08/project.json",
+    "source_sha256": "01690511d5f8d2ca516419425ea457485d9af9602622a4fa2d3f6fe534dca765",
+    "project_id": "20261201-b7f31-P08",
+    "version": "3.0",
+    "review": "../_lab/batches/20261201-b7f31/report.md",
+    "demo": "examples/dialogue.opus",
+    "batch_id": "20261201-b7f31",
+    "path": "opus-milepost--b7f31--p08"
   },
   {
     "title": "署名核对簿 · ORCID Roll",
@@ -3561,6 +3687,20 @@
     "path": "phase-score--1cb6--p12"
   },
   {
+    "title": "拼写到音素 · phoneme-post",
+    "summary": "从配对词表以硬对齐学习可变长片段权重，束搜索候选，前向精确重算候选概率并报告剩余质量，按拼写分组评估",
+    "category": "E",
+    "status": "研发及独立复验通过",
+    "source": "phoneme-post--b7f31--p15/project.json",
+    "source_sha256": "656c905cd15230720c4e48fb242efb19bf4e70ce86da25a75c32e575e2416529",
+    "project_id": "20261201-b7f31-P15",
+    "version": "3.0",
+    "review": "../_lab/batches/20261201-b7f31/report.md",
+    "demo": "evidence/demo.txt",
+    "batch_id": "20261201-b7f31",
+    "path": "phoneme-post--b7f31--p15"
+  },
+  {
     "title": "无量纲群工坊 · Pi Forge",
     "summary": "用精确有理数消元构造量纲矩阵的零空间和可乘方验证证书",
     "category": "G",
@@ -3688,6 +3828,20 @@
     "run": "python prefix.py audit examples/counts.json --max-bits 4",
     "batch_id": "20261201-d87c50",
     "path": "prefix-pottery--d87c50--p12"
+  },
+  {
+    "title": "前缀压缩的收益边界",
+    "summary": "构造等长受控字典，用两种静态索引配对测量节点、分派、标签比较，并以集合核对成员关系",
+    "category": "G",
+    "status": "研发及独立复验通过",
+    "source": "prefix-trial--b7f31--p03/project.json",
+    "source_sha256": "7447b15983f52eb1284a9c56303220b8993bf788625678349201a28454dc9415",
+    "project_id": "20261201-b7f31-P03",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-b7f31/report.md",
+    "demo": "evidence/curves.png",
+    "batch_id": "20261201-b7f31",
+    "path": "prefix-trial--b7f31--p03"
   },
   {
     "title": "折光邮局 · Prism Post",
@@ -5317,6 +5471,20 @@
     "path": "score-tie--a9f31e--p08"
   },
   {
+    "title": "Screen Rake · 排线制版",
+    "summary": "以墨宽、线距估计叠层覆盖，通过线位次序与沿线曝光阈值交点形成连续笔划，再按半笔宽裁切",
+    "category": "D",
+    "status": "研发及独立复验通过",
+    "source": "screen-rake--b7f31--p11/project.json",
+    "source_sha256": "63874f159c834fa05faea8f2835136f7ff9bdea0c35a29dd3422cd4003f5b769",
+    "project_id": "20261201-b7f31-P11",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-b7f31/report.md",
+    "demo": "examples/headland-proof.png",
+    "batch_id": "20261201-b7f31",
+    "path": "screen-rake--b7f31--p11"
+  },
+  {
     "title": "scribe-split",
     "summary": "分作者训练平滑字符N元模型，在切换代价下解码段落作者并对自有留出文本复核",
     "category": "E",
@@ -6387,6 +6555,20 @@
     "path": "taper-atelier--af1d--p11"
   },
   {
+    "title": "归档差异 · tariff-freeze",
+    "summary": "不解包，分块哈希并逐出现配对成员；通过最长递增子序列解释相对顺序",
+    "category": "C",
+    "status": "研发及独立复验通过",
+    "source": "tariff-freeze--b7f31--p05/project.json",
+    "source_sha256": "59e1e750b74ebe2ab354e8c0a4fe3b90a6bb74cb190d4420e978a2a31a5d10ad",
+    "project_id": "20261201-b7f31-P05",
+    "version": "3.0.0",
+    "review": "../_lab/batches/20261201-b7f31/report.md",
+    "demo": "evidence/v1-demo.json",
+    "batch_id": "20261201-b7f31",
+    "path": "tariff-freeze--b7f31--p05"
+  },
+  {
     "title": "Tempo Inverse · 给 MIDI 时间线定位",
     "summary": "合并速度事件并使用有理数双向映射，报告量化残差和同刻冲突",
     "category": "C",
@@ -6776,6 +6958,34 @@
     "path": "turnstile-bench--c792--p04"
   },
   {
+    "title": "环面回归 · turnstile-orbits",
+    "summary": "整数模矩阵置换和完整轨道分解，逐步分箱熵、集合交集与配对实验",
+    "category": "F",
+    "status": "研发及独立复验通过",
+    "source": "turnstile-orbits--b7f31--p01/project.json",
+    "source_sha256": "6970d12fcd74fc244e8187a6fc074b3b764939de50db2c50e4d9529cb7739499",
+    "project_id": "20261201-b7f31-P01",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-b7f31/report.md",
+    "demo": "evidence/recurrence.png",
+    "batch_id": "20261201-b7f31",
+    "path": "turnstile-orbits--b7f31--p01"
+  },
+  {
+    "title": "矩阵栈画室 · turtle-stack",
+    "summary": "二维仿射矩阵级联、局部 push/pop、片段调用栈、逐指令来源链与重执行校验",
+    "category": "G",
+    "status": "研发及独立复验通过",
+    "source": "turtle-stack--b7f31--p12/project.json",
+    "source_sha256": "39f30e15d9d3d4a1d7e7f55ca6c4de8ec77000393f99085ba8e73e4661cea875",
+    "project_id": "20261201-b7f31-P12",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-b7f31/report.md",
+    "demo": "examples/iris.svg",
+    "batch_id": "20261201-b7f31",
+    "path": "turtle-stack--b7f31--p12"
+  },
+  {
     "title": "Twist Domino",
     "summary": "Draft oriented double-ended domino ribbons to extend paired lanes; the final twisted seam cross-matches lane values, with limited swaps and a searched opponent",
     "category": "B",
@@ -6943,6 +7153,20 @@
     "run": "python3 -B vernier.py read examples/lesson.json",
     "batch_id": "20261201-f33702",
     "path": "vernier-paperworks--f33702--p16"
+  },
+  {
+    "title": "停渡簿",
+    "summary": "六站感官转移、双线长距离回指，种子与去向生成相同文本与纸本",
+    "category": "A",
+    "status": "研发及独立复验通过",
+    "source": "verse-wheel--b7f31--p10/project.json",
+    "source_sha256": "f80fd7cf7759ed256b49ddcb82512698971281b3e6ec7e980e5ca38465bf03e6",
+    "project_id": "20261201-b7f31-P10",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-b7f31/report.md",
+    "demo": "evidence/folio.pdf",
+    "batch_id": "20261201-b7f31",
+    "path": "verse-wheel--b7f31--p10"
   },
   {
     "title": "Version Cairn",
