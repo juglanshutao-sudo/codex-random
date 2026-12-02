@@ -36,8 +36,12 @@ def inspect(record, run):
         data = source_path(directory, relative).read_bytes()
         if hashlib.sha256(data).hexdigest() != digest:
             raise ValueError(f"{slot} changed since verification: {relative}")
-    for relative in record["reviews"]:
-        source_path(HERE, relative)
+    if set(record["reviews"]) != set(record["review_sha256"]):
+        raise ValueError(f"{slot} review inventory is inconsistent")
+    for relative, digest in record["review_sha256"].items():
+        data = source_path(HERE, relative).read_bytes()
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise ValueError(f"{slot} review changed since verification: {relative}")
     if run:
         with tempfile.TemporaryDirectory(prefix=f"lab-{slot}-") as temp:
             copy = Path(temp) / "project"
