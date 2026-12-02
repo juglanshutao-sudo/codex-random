@@ -1,6 +1,6 @@
 12 × 7 | 4 channels | colorspace 0
-68 bytes = 14 header + 46 chunks + 8 end marker
-84 pixels | 6 cache evictions
+68 bytes = 14 header bytes + 46 payload bytes + 8 end-marker bytes
+23 chunks | 84 pixels | 6 cache evictions
 opcode   chunks    bytes   pixels
 RUN           4        4       65
 INDEX         7        7        7

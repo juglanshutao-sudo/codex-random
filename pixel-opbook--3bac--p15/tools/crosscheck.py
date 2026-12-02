@@ -14,6 +14,7 @@ from opbook import read_pam
 
 def fixtures():
     yield "workshop", *read_pam((ROOT / "examples/workshop.pam").read_bytes(), 0)
+    yield "initial-run-index", Header(3,1,4,0), bytes.fromhex("000000ff e00000ff 000000ff")
     for depth in (3, 4):
         rng = random.Random(903 + depth)
         palette = [bytes((r, 11, b, 77 if depth == 4 else 255))[:depth]

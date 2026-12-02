@@ -121,6 +121,35 @@ class TestCodec(unittest.TestCase):
             encoded = encode(h,raw)
             self.assertEqual(read_pam(decode_pam(encoded), h.colorspace), (h,raw))
 
+    def test_summary_distinguishes_bytes_and_chunk_count(self):
+        path = ROOT / "examples/workshop.qoi"
+        readable = cli("inspect", path, "--summary")
+        self.assertEqual(readable.returncode, 0)
+        self.assertIn("68 bytes = 14 header bytes + 46 payload bytes + 8 end-marker bytes", readable.stdout)
+        self.assertIn("23 chunks | 84 pixels", readable.stdout)
+        summary = json.loads(cli("inspect", path, "--summary", "--jsonl").stdout)
+        self.assertEqual(summary["chunks"], sum(row["chunks"] for row in summary["ops"].values()))
+        self.assertEqual(summary["payload_bytes"], sum(row["bytes"] for row in summary["ops"].values()))
+
+    def test_file_and_cache_queries(self):
+        path = ROOT / "examples/workshop.qoi"
+        def last(*args):
+            result = cli("inspect", path, "--jsonl", *args)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return json.loads(result.stdout.splitlines()[-1])
+        for offset, field in [(0,"magic"),(6,"width"),(11,"height"),(12,"channels"),
+                              (13,"colorspace"),(60,"end_marker"),(67,"end_marker")]:
+            self.assertEqual(last("--byte", offset)["field"], field)
+        self.assertEqual(last("--byte", 18)["pixel_span"], [64,65])
+        trace = cli("inspect", path, "--slot", "28", "--jsonl")
+        rows = list(map(json.loads, trace.stdout.splitlines()))[1:]
+        self.assertEqual([r["pixel_span"][0] for r in rows], [65,67,68,70,78,79,80,82])
+        self.assertEqual([r["read_pixel"] for r in rows if r["read_slot"]==28], [65,70])
+        for flag, n in [("--byte",68),("--byte",-1),("--slot",64),("--slot",-1)]:
+            failed = cli("inspect", path, flag, n)
+            self.assertEqual(failed.returncode, 1)
+            self.assertEqual(failed.stdout, "")
+
     def test_pam_validation(self):
         valid = make_pam(1,1,3,b"abc")
         for bad in [valid[:-1],valid+b"!", valid.replace(b"255",b"256"), valid.replace(b"RGB",b"GRAYSCALE"),

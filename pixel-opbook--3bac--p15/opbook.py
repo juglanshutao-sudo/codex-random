@@ -100,6 +100,7 @@ def measure(data, header):
         collisions += event.collision
     return {"width": header.width, "height": header.height, "channels": header.channels,
             "colorspace": header.colorspace, "pixels": header.pixels, "file_bytes": len(data),
+            "chunks": sum(bucket["chunks"] for bucket in totals.values()),
             "header_bytes": HEADER.size, "marker_bytes": len(END),
             "payload_bytes": len(data)-HEADER.size-len(END), "collisions": collisions, "ops": totals}
 
@@ -131,26 +132,54 @@ def show_chunk(item):
           f"\twrite[{item['write_slot']}] {' '.join(detail)}")
 
 
+def framing(offset, data):
+    # Boundaries are absolute file offsets. Chunk attribution is handled by events().
+    fields = (("magic", 0, 4), ("width", 4, 8), ("height", 8, 12),
+              ("channels", 12, 13), ("colorspace", 13, 14),
+              ("end_marker", len(data)-8, len(data)))
+    for name, start, end in fields:
+        if start <= offset < end:
+            return {"type": "framing", "field": name, "byte_span": [start,end],
+                    "hex": data[start:end].hex(), "pixel_span": None}
+
+
 def inspect(args, data):
     header = read_header(data)
     totals = measure(data, header)
     if args.pixel is not None and not 0 <= args.pixel < header.pixels:
         raise FormatError("pixel ordinal outside image")
+    if args.byte is not None and not 0 <= args.byte < len(data):
+        raise FormatError("byte offset outside file")
+    if args.slot is not None and not 0 <= args.slot < 64:
+        raise FormatError("cache slot outside 0..63")
     if args.jsonl:
         print(json.dumps({"type": "summary", **totals}))
     else:
         print(f"{header.width} × {header.height} | {header.channels} channels | colorspace {header.colorspace}")
-        print(f"{len(data)} bytes = 14 header + {totals['payload_bytes']} chunks + 8 end marker")
-        print(f"{header.pixels} pixels | {totals['collisions']} cache evictions")
+        print(f"{len(data)} bytes = 14 header bytes + {totals['payload_bytes']} payload bytes + 8 end-marker bytes")
+        print(f"{totals['chunks']} chunks | {header.pixels} pixels | {totals['collisions']} cache evictions")
         print("opcode   chunks    bytes   pixels")
         for op, bucket in totals["ops"].items():
             print(f"{op:7} {bucket['chunks']:7} {bucket['bytes']:8} {bucket['pixels']:8}")
     if args.summary:
         return
+    if args.byte is not None:
+        field = framing(args.byte, data)
+        if field is not None:
+            if args.jsonl:
+                print(json.dumps(field))
+            else:
+                lo, hi = field["byte_span"]
+                print(f"[{lo},{hi}) {field['field']} {field['hex']} (0 raster pixels)")
+            return
     if not args.jsonl:
         print("file bytes\traster pixels\tchunk\tprevious → result (RGBA)\tcache")
     for event in events(data, header):
         if args.pixel is not None and not event.pixel <= args.pixel < event.pixel + event.count:
+            continue
+        if args.byte is not None and not event.byte <= args.byte < event.byte + event.size:
+            continue
+        if args.slot is not None and args.slot not in (event.write_slot, event.read_slot):
             continue
         item = record(event, data)
         if args.jsonl:
@@ -174,6 +203,8 @@ def main(argv=None):
     which = view.add_mutually_exclusive_group()
     which.add_argument("--summary", action="store_true", help="only show totals by opcode")
     which.add_argument("--pixel", type=int, metavar="N", help="locate zero-based row-major pixel N")
+    which.add_argument("--byte", type=int, metavar="OFFSET", help="locate any byte, including frame fields")
+    which.add_argument("--slot", type=int, metavar="S", help="trace reads and writes to cache slot S (0..63)")
     view.add_argument("--jsonl", action="store_true", help="write machine-readable JSON lines")
     args = parser.parse_args(argv)
     try:
