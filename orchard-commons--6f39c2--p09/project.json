@@ -1,0 +1,39 @@
+{
+  "slot": "P09",
+  "project_id": "20261201-6f39c2-P09",
+  "name": "四畦果园",
+  "project_path": "orchard-commons--6f39c2--p09",
+  "purpose": "为爱解纸笔谜题的人设计一张能即时重画的果园地籍图。",
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "category": "B",
+  "discipline": "图形逻辑游戏",
+  "core_mechanism": "以水井为锚的连通多格区域精确覆盖；局部计数反馈，撤销，全盘核验。",
+  "main_user_action": "选择水井，将相邻田块划入井区，让每区等面积并恰好包含一棵授粉树。",
+  "inputs_outputs": "手工关卡、地块归属操作→界线、归属、通关及步数",
+  "owner": "/root/p09",
+  "is_research": false,
+  "demand_source": "游戏假设：从重画边界得到因果清楚的反馈。",
+  "references": [
+    "https://legacy.districtr.org/guide",
+    "https://pweilstudio.com/project/redistricting-game/",
+    "https://en.boardgamearena.com/gamepanel?game=mapmaker"
+  ],
+  "status": "独立复验通过",
+  "version": "V3",
+  "review": "reviews/README.md",
+  "run": "在浏览器打开 index.html",
+  "demo": "index.html",
+  "evidence": [
+    "index.html"
+  ],
+  "research_conclusion": null,
+  "implementation_commit": "dfdac0c0b1609f54e1f17a00daacb9c99bcc8fd9",
+  "v1_review_commit": "d539f708c0bdce9df6d1c1742ecba4b8ca516a14",
+  "reviewers": [
+    "visual_review"
+  ],
+  "final_reviewers": [
+    "p10"
+  ]
+}

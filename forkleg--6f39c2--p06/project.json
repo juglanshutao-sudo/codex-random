@@ -1,0 +1,40 @@
+{
+  "slot": "P06",
+  "project_id": "20261201-6f39c2-P06",
+  "name": "ForkLeg 定向赛分段复盘",
+  "project_path": "forkleg--6f39c2--p06",
+  "purpose": "定向俱乐部教练和计时员比较个人赛中可比线路的打卡区间，找出明显慢于同组的赛段。",
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "category": "C",
+  "discipline": "体育赛事计时",
+  "core_mechanism": "将累计秒数差分，以有序控制点序列划分叉线，用打卡状态中断差分链；只在同一路线及位置聚合，再计算秩与中位数。",
+  "main_user_action": "读取 IOF 结果，按组别和路线分支输出各赛段用时、名次、与中位数之差及不可比原因。",
+  "inputs_outputs": "IOF 3.0 ResultList XML → 赛段复盘 CSV 或 JSON，含控制点对和分母。",
+  "owner": "/root/p06",
+  "is_research": false,
+  "demand_source": "South London Orienteers 描述计时软件导出 IOF XML 并上传 WinSplits 的实际步骤。WinSplits 明确列出分段比较及导入能力。https://slow.org.uk/club/posting-guidelines/posting-event-results/",
+  "references": [
+    "https://orienteering.sport/iof/it/data-standard-3-0/",
+    "https://github.com/international-orienteering-federation/datastandard-v3/blob/master/IOF.xsd",
+    "https://slow.org.uk/club/posting-guidelines/posting-event-results/",
+    "https://obasen.orientering.se/winsplits/help.aspx?lang=en"
+  ],
+  "status": "独立复验通过",
+  "version": "V3",
+  "review": "reviews/README.md",
+  "run": "python3 forkleg.py examples/pine-loop.xml --runner 101 -f coach",
+  "demo": "examples/coach-101.txt",
+  "evidence": [
+    "examples/coach-101.txt"
+  ],
+  "research_conclusion": null,
+  "implementation_commit": "1d9bf1e0e930fdf9f1987ddf72030d8d7ddb64ca",
+  "v1_review_commit": "3664957d3201d3b7c48babe495db02782c53a506",
+  "reviewers": [
+    "p07"
+  ],
+  "final_reviewers": [
+    "p07"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "slot": "P07",
+  "project_id": "20261201-6f39c2-P07",
+  "name": "Ancestor Slots 家谱重复祖先审阅",
+  "project_path": "ancestor-slots--6f39c2--p07",
+  "purpose": "帮助整理者在系谱中定位同一祖先经多条代际路径出现的位置。",
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "category": "C",
+  "discipline": "家谱档案整理",
+  "core_mechanism": "解析人物与家庭交叉引用，按代传播路径计数，检测环并保留两条证据路径。",
+  "main_user_action": "选择 GEDCOM 起始人物和代数，生成每代已知位置、唯一人物、重复祖先及两条可复查的亲属链。",
+  "inputs_outputs": "UTF-8 GEDCOM 7 家谱 + 起始 ID、深度 → 代际表与重复人物路径清单。",
+  "owner": "/root/p07",
+  "is_research": false,
+  "demand_source": "Gramps 使用者明确表示需要定位重复祖先，单有统计不足以进行个案复查。https://gramps.discourse.group/t/pedigree-collapse/782",
+  "references": [
+    "https://gramps.discourse.group/t/pedigree-collapse/782",
+    "https://www.gramps-project.org/wiki/index.php/Addon%3AAncestor_Fill_Report",
+    "https://gedcom.io/specifications/FamilySearchGEDCOMv7.html"
+  ],
+  "status": "独立复验通过",
+  "version": "V3",
+  "review": "reviews/README.md",
+  "run": "python3 ancestor_slots.py report fixtures/river.ged R --depth 4",
+  "demo": "evidence/river.txt",
+  "evidence": [
+    "evidence/river.txt"
+  ],
+  "research_conclusion": null,
+  "implementation_commit": "0057d1124e6c53e28b6247adf473dc07ffd021ea",
+  "v1_review_commit": "8216893c6a99c13f217831a1b66f97370f8a9873",
+  "reviewers": [
+    "p06"
+  ],
+  "final_reviewers": [
+    "p06"
+  ]
+}

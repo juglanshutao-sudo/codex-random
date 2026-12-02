@@ -1,0 +1,53 @@
+{
+  "slot": "P03",
+  "project_id": "20261201-6f39c2-P03",
+  "name": "等和骰子的补集对偶与循环谱",
+  "project_path": "pip-cycle-atlas--6f39c2--p03",
+  "purpose": "研究固定点数预算的骰子全集中，每种三循环最弱优势出现多少次；解释互异面值设计取补集为何保留全图的整数优势，却改变归一化强度。",
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "category": "F",
+  "discipline": "组合概率研究",
+  "core_mechanism": "在有序面标签上计算整数量 Δ=胜数−负数，比较各阈值的有向三角环数并差分得到精确循环谱。互异设计取 {1,…,M} 中的补集，对比 Δ、循环谱与分母变化。独立逐骰面/逐三元组穷举核验。",
+  "main_user_action": "输入面数、上限、总和与重复规则，导出全部环的最弱边频数、极值见证和负对照。互异面值时枚举补集参数并逐边检验原图和对偶图。",
+  "inputs_outputs": "d、M、S、可否重复 → 骰子数、循环谱（整数最弱边及个数）、严格三循环数、最优最弱边与胜平负见证或零解证书；互异模式输出补集参数、整数边核验及归一化比率。",
+  "owner": "/root/p03",
+  "is_research": true,
+  "demand_source": "Python 标准库、组合枚举和有向图；无需联网或随机采样。",
+  "references": [
+    {
+      "title": "Conrey 等，Intransitive Dice",
+      "url": "https://arxiv.org/abs/1311.6511",
+      "note": "研究有界且具有固定总点数的骰子及相互胜出的判据。"
+    },
+    {
+      "title": "Schaefer 与 Schweig，Balanced Non-Transitive Dice",
+      "url": "https://arxiv.org/abs/1602.00969",
+      "note": "证明带额外三边平衡约束的非传递骰存在并给出判定方法。"
+    },
+    {
+      "title": "Hur 与 Kim，Possible probability and irreducibility of balanced non-transitive dice",
+      "url": "https://arxiv.org/abs/2006.12866",
+      "note": "研究平衡循环的胜率分布，提供与本项目有限极值目标不同的对照。"
+    }
+  ],
+  "status": "独立复验通过",
+  "version": "V3",
+  "review": "reviews/README.md",
+  "run": "python3 atlas.py solve 4 10 22 --distinct",
+  "demo": "evidence/stock-irregular.json",
+  "evidence": [
+    "evidence/stock-irregular.json"
+  ],
+  "research_conclusion": "377 个可行预算验证边权对偶；均匀多重库存仍保持优势，不均匀库存有显式反例。",
+  "implementation_commit": "f3e6ec908dfd86c0bee4d828e5d1956718cff6f0",
+  "v1_review_commit": "370e8278ff92997f138c33c78c665845073e24c8",
+  "reviewers": [
+    "research_methods",
+    "research_repro",
+    "research_sources"
+  ],
+  "final_reviewers": [
+    "p08"
+  ]
+}
