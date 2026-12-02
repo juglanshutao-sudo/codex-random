@@ -1,0 +1,60 @@
+{
+  "oracles": [
+    {
+      "n": 4,
+      "k": 4,
+      "ordered_samples": 256,
+      "integer_score_counts": {
+        "4": 24,
+        "6": 144,
+        "8": 28,
+        "10": 56,
+        "16": 4
+      }
+    },
+    {
+      "n": 3,
+      "k": 5,
+      "ordered_samples": 125,
+      "integer_score_counts": {
+        "9": 30,
+        "11": 30,
+        "13": 30,
+        "17": 30,
+        "25": 5
+      }
+    },
+    {
+      "n": 5,
+      "k": 3,
+      "ordered_samples": 243,
+      "integer_score_counts": {
+        "3": 150,
+        "5": 90,
+        "9": 3
+      }
+    }
+  ],
+  "example_ticks": [
+    7,
+    0,
+    0,
+    1
+  ],
+  "gaps": [
+    0,
+    1,
+    6,
+    1
+  ],
+  "rotated_scores": [
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38
+  ]
+}
