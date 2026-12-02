@@ -1,5 +1,7 @@
 """Acceptance: hand oracles, invalid-input probes, CLI and deterministic evidence regeneration."""
+import csv
 import json
+from copy import deepcopy
 import subprocess
 import sys
 import tempfile
@@ -9,6 +11,8 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 from experiment import generate, run
+from frontier_audit import audit
+from hard_budget import solve, verify_certificate
 from issue_clock import analyze
 from machine import MIXED, UNIT, validate
 from oracle import exact
@@ -107,6 +111,74 @@ class Acceptance(unittest.TestCase):
     def test_exact_limit(self):
         with self.assertRaisesRegex(ValueError, "up to 8"):
             analyze([ROOT_NODE] * 9, UNIT, 2, True)
+
+    def test_review_decomposition(self):
+        rows = audit(ROOT / "evidence")
+        self.assertEqual(len(rows), 7)
+        self.assertEqual(sum(r["both_on_frontier"] for r in rows), 5)
+        self.assertEqual(sum(r["necessary_cycles"] > 0 for r in rows), 6)
+        self.assertEqual(sum(r["pressure_heuristic_regret"] for r in rows), 2)
+        for row in rows:
+            gain = row["pressure_cycles"] - row["critical_cycles"]
+            self.assertEqual(gain, row["necessary_cycles"] + row["pressure_heuristic_regret"] - row["critical_time_regret"])
+        with (ROOT / "evidence" / "penalties.csv").open() as f:
+            self.assertEqual([{k: str(v) for k, v in row.items()} for row in rows], list(csv.DictReader(f)))
+
+    def test_hard_caps_and_certificates(self):
+        rule = json.loads((ROOT / "examples/shared-unit.json").read_text())
+        for cap, resources, filename in [(2, {}, "infeasible-cap2.json"), (3, rule, "shared-unit-cap3.json")]:
+            cert = solve(WITNESS, MIXED, cap, resources)
+            self.assertEqual(cert, json.loads((ROOT / "evidence" / filename).read_text()))
+            self.assertEqual(verify_certificate(WITNESS, MIXED, cap, resources, cert), 38)
+        self.assertEqual(solve(WITNESS, MIXED, 3, {})["schedule"]["makespan"], 11)
+        self.assertEqual(solve(WITNESS, MIXED, 4, {})["schedule"]["makespan"], 9)
+        self.assertEqual(solve(WITNESS, MIXED, 3, rule)["schedule"]["makespan"], 19)
+        for cap in (0, 1):
+            cert = solve([ROOT_NODE], UNIT, cap, {})
+            self.assertEqual(verify_certificate([ROOT_NODE], UNIT, cap, {}, cert), 1)
+            self.assertEqual(cert["schedule"]["peak"], 0)
+
+    def test_resource_constraints_and_tampering(self):
+        # Three independent sinks share two overlapping units. A four-cycle gap
+        # between constants forces issues 0, 4 and 8; latency one retires at 9.
+        graph = [ROOT_NODE] * 3
+        resources = {"single": {"ops": ["const"], "gap": 2}, "port": {"ops": ["const", "mul"], "gap": 4}}
+        cert = solve(graph, UNIT, 0, resources)
+        self.assertEqual(cert["schedule"]["makespan"], 9)
+        self.assertEqual(verify_certificate(graph, UNIT, 0, resources, cert), 6)
+        for field, value in [("minimum_peak", 1), ("status", "infeasible"), ("legal_orders", 5), ("legal_orders", True)]:
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                verify_certificate(graph, UNIT, 0, resources, dict(cert, **{field: value}))
+        for field, value in [("issue", 0), ("finish", 0), ("live_after", 1)]:
+            broken = deepcopy(cert)
+            broken["schedule"]["events"][1][field] = value
+            with self.assertRaises(ValueError):
+                verify_certificate(graph, UNIT, 0, resources, broken)
+        with self.assertRaisesRegex(ValueError, "different format, graph or query"):
+            verify_certificate(graph, UNIT, 1, resources, cert)
+        for bad in ({"port": {"ops": ["const"], "gap": 0}}, {"port": {"ops": ["?", "mul"], "gap": 1}}, []):
+            with self.assertRaises(ValueError):
+                solve(graph, UNIT, 0, bad)
+
+    def test_query_entry_points(self):
+        base = [sys.executable, "-B", str(ROOT / "issue_clock.py")]
+        graph = str(ROOT / "examples/tradeoff.json")
+        command = base + ["check", graph, str(ROOT / "evidence/shared-unit-cap3.json"), "--cap", "3",
+                          "--resources", str(ROOT / "examples/shared-unit.json")]
+        checked = subprocess.run(command, capture_output=True, text=True, check=True)
+        self.assertIn("Verified optimal", checked.stdout)
+        refused = subprocess.run(command[:-2], capture_output=True, text=True)
+        self.assertNotEqual(refused.returncode, 0)
+        query = subprocess.run(base + ["query", graph, "--cap", "2"], capture_output=True, text=True, check=True)
+        self.assertIn("Minimum achievable peak 3", query.stdout)
+
+    def test_shared_units_against_independent_checker(self):
+        units = {"port": {"ops": ["add", "mul"], "gap": 2}, "mult": {"ops": ["mul"], "gap": 5}}
+        for seed in range(8):
+            graph = generate("random", seed, 6)
+            for cap in (1, 2, 3):
+                cert = solve(graph, MIXED, cap, units)
+                verify_certificate(graph, MIXED, cap, units, cert)
 
     def test_regenerate_evidence(self):
         with tempfile.TemporaryDirectory(prefix="issue-clock-") as directory:

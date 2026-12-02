@@ -27,6 +27,20 @@ Use UTF-8 CSV, one cue per row, in playback order. The first row is a manual seq
 
 All input times use nonnegative seconds, up to nine integer digits and millisecond precision. `--go ID=seconds` assigns a manual head an elapsed show-clock time. Repeated flags may name different heads. An omitted GO, including the first, starts a symbolic clock. Multiple sequences can run concurrently. Recorded GO times must follow the order of the manual heads and may tie. Automatic triggers from an earlier sequence can land later than a subsequent GO.
 
+## Replay the caller’s observations
+
+Record manual GO times in a UTF-8 CSV with the header `id,go_s`. Save a partial log when some calls depend on actor movement. Reload the same cue sheet with a completed log after the run.
+
+```sh
+python3 -B standby.py run examples/platform.csv --calls examples/calls-partial.csv
+python3 -B standby.py compare examples/platform.csv examples/platform.csv --before-calls examples/calls-partial.csv --after-calls examples/calls-complete.csv
+python3 -B standby.py compare examples/platform.csv examples/platform-reblocked.csv
+```
+
+The partial log puts the unrecorded S20 between S10 at 0 and LX30 at 22 seconds. S22 must therefore start between 3.250 and 25.250 seconds. With S20 recorded at 14.600, S22 starts at 17.850. Text names the bounding manual calls. JSON and CSV provide absolute `earliest_*` and `latest_*` values for every trigger, action start and action end. Bounds are inclusive. Before the first recording the lower bound is show time zero. After the last recording the upper bound is open (JSON null or empty CSV cell). GO order permits calls in the same millisecond. Unknowns sharing a window must still respect the calling order.
+
+You may supplement a saved log with individual `--go` flags. Duplicate entries are rejected. The reblocked example reverses two entire cue sequences. Its report identifies S20 as the new first GO and S10 as the new second GO even though their local timings match. Positions are numbered among manual heads shared by both editions.
+
 ## Read and compare
 
 Text shows seconds. CSV and JSON store integer milliseconds, and their `relative_to` column/field identifies the unrecorded GO. An empty CSV cell or JSON null denotes the show clock. The inclusive start and exclusive end describe an action interval. Only positive intersections count as overlaps. JSON lists the exact pairs and boundaries; CSV supplies the cue rows. Cross-clock intersections involving unresolved calls are unassessed. The CSV is an analysis export; the smaller seven-column input sheet remains the editing source.

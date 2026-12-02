@@ -58,3 +58,7 @@ The exact window has no expiry ambiguity. The random estimates can miss the newe
 - [summary.json](evidence/study/summary.json) includes the machine-readable primary decision, intervals and stratified secondary results. [metrics.csv](evidence/study/metrics.csv) contains sufficient per-seed totals for the primary analysis. [resources.csv](evidence/study/resources.csv) reports measured records and block counts.
 - [docs/stages.md](docs/stages.md) records the spike and verification, and [docs/charter.md](docs/charter.md) records project ownership and acceptance. [docs/protocol.md](docs/protocol.md) identifies the literature and limited comparisons used.
 - The example, generators, figure, code and measurements were created for this project. Prior papers are cited through links. No third-party data, paper figures, fonts or code are bundled. The work used the Superpowers planning and test-driven development guidance, Python 3.12.14, and Matplotlib 3.10.8 for the figure.
+
+## Follow-up on phase locking
+
+A periodic sampler can miss almost every level of a repeating signal. Across the held-out ramp periods 32, 48 and 64, keeping a fixed offset increased mean rank error by 10.325 percentage points relative to resetting the sample offset in each block. For coprime periods 15, 17, 31 and 33, the fixed offset reduced mean error by 0.320 points. The study crosses all 16 sampler phases and tests 115,200 estimates. [V3 findings, limitations and raw data](docs/resonance-results.md) · [Predictions fixed before the experiment](docs/resonance-protocol.md)

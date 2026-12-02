@@ -1,6 +1,7 @@
 """Read a topologically listed JSON graph and explain its instruction schedules."""
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from machine import MIXED, POLICIES, UNIT, schedule, structure, validate
@@ -27,7 +28,11 @@ def analyze(graph, latency, budget, include_exact=False):
 
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__)
+    if sys.argv[1:2] in (["query"], ["check"]):
+        from hard_budget import main as budget_main
+        return budget_main(sys.argv[1:])
+    p = argparse.ArgumentParser(description=__doc__, epilog=
+        "For exact hard caps and shared units, use 'query --help' or 'check --help'.")
     p.add_argument("graph", type=Path, help="JSON object with a nodes array")
     p.add_argument("--budget", type=int, default=2)
     group = p.add_mutually_exclusive_group()

@@ -1,18 +1,21 @@
 """Exact Pareto frontier by exhaustive topological ordering (at most eight nodes)."""
 
 
-def exact(graph, latencies):
+def exact(graph, latencies, resources=None):
     n = len(graph)
     if n > 8:
         raise ValueError("exact mode supports up to 8 nodes")
     predecessors = [set(node["args"]) for node in graph]
     users = [{i for i in range(n) if v in predecessors[i]} for v in range(n)]
     latency = [latencies[node["op"]] for node in graph]
+    resources = resources or {}
+    reservations = [[(name, unit["gap"]) for name, unit in resources.items()
+                     if node["op"] in unit["ops"]] for node in graph]
     finish = [0] * n
     observations = {}
     orders = 0
 
-    def visit(prefix, issued, last, peak, maximum_finish):
+    def visit(prefix, issued, last, peak, maximum_finish, available):
         nonlocal orders
         if len(issued) == n:
             orders += 1
@@ -22,14 +25,20 @@ def exact(graph, latencies):
             if i in issued or not predecessors[i] <= issued:
                 continue
             start = max(last + 1, max((finish[p] for p in predecessors[i]), default=0))
+            next_available = available
+            if reservations[i]:
+                start = max(start, max(available.get(name, 0) for name, _ in reservations[i]))
+                next_available = dict(available)
+                for name, gap in reservations[i]:
+                    next_available[name] = start + gap
             finish[i] = start + latency[i]
             after = issued | {i}
             live = sum(bool(users[v] - after) for v in after)
             prefix.append((i, start))
-            visit(prefix, after, start, max(peak, live), max(maximum_finish, finish[i]))
+            visit(prefix, after, start, max(peak, live), max(maximum_finish, finish[i]), next_available)
             prefix.pop()
 
-    visit([], set(), -1, 0, 0)
+    visit([], set(), -1, 0, 0, {})
     points = []
     best_pressure = n + 1
     for (length, peak), trace in sorted(observations.items()):

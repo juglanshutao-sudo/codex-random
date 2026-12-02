@@ -62,9 +62,50 @@ def overrides(values):
     return parsed
 
 
+def read_calls(path, flags):
+    """Merge saved observations and one-off GO times without silently replacing a call."""
+    times = overrides(flags)
+    if path is None:
+        return times
+    with Path(path).open(encoding="utf-8-sig", newline="") as stream:
+        records = csv.DictReader(stream, strict=True)
+        if sorted(records.fieldnames or []) != ["go_s", "id"]:
+            raise ValueError(f"{path}: expected header id,go_s")
+        for record in records:
+            key = (record.get("id") or "").strip()
+            if None in record or not ID.fullmatch(key):
+                raise ValueError(f"{path}:{records.line_num}: invalid call record")
+            if key in times:
+                raise ValueError(f"{path}:{records.line_num}: duplicate GO for {key}")
+            try:
+                times[key] = millis((record["go_s"] or "").strip())
+            except ValueError as error:
+                raise ValueError(f"{path}:{records.line_num}: {error}") from error
+    return times
+
+
+def call_windows(heads, gos):
+    """Absolute time bounds for omitted GOs, from monotone manual calls only."""
+    following = None
+    windows = {}
+    for key in reversed(heads):
+        if key in gos:
+            following = key
+        else:
+            windows[key] = dict(through_go=following, latest_ms=gos.get(following))
+    previous = None
+    for key in heads:
+        if key in gos:
+            previous = key
+        else:
+            windows[key].update(from_go=previous, earliest_ms=gos.get(previous, 0))
+    return {key: windows[key] for key in heads if key in windows}
+
+
 def run(cues, gos, durations):
     ids = {r["id"] for r in cues}
-    manual = {r["id"] for i, r in enumerate(cues) if i == 0 or cues[i-1]["next"] == "manual"}
+    heads = [r["id"] for i, r in enumerate(cues) if i == 0 or cues[i-1]["next"] == "manual"]
+    manual = set(heads)
     if extra := gos.keys() - manual:
         raise ValueError(f"GO requires a manual sequence head: {sorted(extra)}")
     if extra := durations.keys() - ids:
@@ -92,6 +133,14 @@ def run(cues, gos, durations):
         rows.append(dict(id=key, label=cue["label"], point=cue["point"], source=source,
                          relative_to=clock, trigger_ms=trigger, start_ms=start, end_ms=start+duration,
                          pre_ms=cue["pre"], duration_ms=duration, post_ms=cue["post"], next=cue["next"]))
+    windows = call_windows(heads, gos)
+    for row in rows:
+        window = windows.get(row["relative_to"])
+        for phase in ("trigger", "start", "end"):
+            value = row[phase + "_ms"]
+            row[f"earliest_{phase}_ms"] = value if window is None else window["earliest_ms"] + value
+            upper = 0 if window is None else window["latest_ms"]
+            row[f"latest_{phase}_ms"] = None if upper is None else upper + value
     overlaps = []
     for index, a in enumerate(rows):
         for b in rows[index+1:]:
@@ -100,7 +149,7 @@ def run(cues, gos, durations):
                 if lo < hi:
                     overlaps.append(dict(ids=[a["id"], b["id"]], relative_to=a["relative_to"],
                                          from_ms=lo, to_ms=hi))
-    return {"cues": rows, "overlaps": overlaps}
+    return {"cues": rows, "overlaps": overlaps, "unrecorded_go_windows": windows}
 
 
 def stamp(anchor, value):
@@ -121,6 +170,14 @@ def print_run(report, fmt):
     for row in report["cues"]:
         t, a, b = (stamp(row["relative_to"], row[f"{phase}_ms"]) for phase in ("trigger","start","end"))
         lines.append(f"{row['id']}  {t}  [{a},{b})  {row['label']}  •  {row['source']}  {row['point']}")
+    if report["unrecorded_go_windows"]:
+        lines.append("\nUnrecorded GO windows on the show clock (inclusive seconds)")
+        for key, w in report["unrecorded_go_windows"].items():
+            lo = stamp(None, w["earliest_ms"])
+            hi = "open" if w["latest_ms"] is None else stamp(None, w["latest_ms"])
+            earlier = w["from_go"] or "show start"
+            later = w["through_go"] or "no later call recorded"
+            lines.append(f"{key}  {lo} … {hi}  ({earlier} → {later})")
     lines.append("\nConcurrent actions on a shared clock")
     for pair in report["overlaps"]:
         lines.append(f"{' + '.join(pair['ids'])}  [{stamp(pair['relative_to'],pair['from_ms'])},"
@@ -135,6 +192,11 @@ def print_run(report, fmt):
 def compare(before, after):
     old = {r["id"]: r for r in before["cues"]}
     new = {r["id"]: r for r in after["cues"]}
+    before_heads = [key for key, r in old.items() if r["source"] == "manual GO"]
+    after_heads = [key for key, r in new.items() if r["source"] == "manual GO"]
+    shared_heads = set(before_heads) & set(after_heads)
+    before_order = {key: i for i, key in enumerate((h for h in before_heads if h in shared_heads), 1)}
+    after_order = {key: i for i, key in enumerate((h for h in after_heads if h in shared_heads), 1)}
     changes = []
     for key in dict.fromkeys([*new, *old]):
         if key not in old or key not in new:
@@ -142,6 +204,8 @@ def compare(before, after):
             continue
         a, b = old[key], new[key]
         diff = {}
+        if key in shared_heads and before_order[key] != after_order[key]:
+            diff["order_among_shared_manual_GOs"] = dict(before=before_order[key], after=after_order[key])
         for field in ("trigger_ms", "start_ms", "end_ms"):
             was = stamp(a["relative_to"], a[field])
             now = stamp(b["relative_to"], b[field])
@@ -149,6 +213,12 @@ def compare(before, after):
                 diff[field] = dict(before=was, after=now)
                 if a["relative_to"] == b["relative_to"]:
                     diff[field]["delta_ms"] = b[field] - a[field]
+        if a["relative_to"] is not None or b["relative_to"] is not None:
+            for phase in ("trigger", "start", "end"):
+                for limit in ("earliest", "latest"):
+                    field = f"{limit}_{phase}_ms"
+                    if a[field] != b[field]:
+                        diff[field] = dict(before=a[field], after=b[field])
         for field in ("source","next","pre_ms","post_ms","duration_ms","point","label"):
             if a[field] != b[field]:
                 diff[field] = dict(before=a[field], after=b[field])
@@ -163,6 +233,7 @@ def main():
     single = sub.add_parser("run", help="trace a rehearsal and export a calling sheet")
     single.add_argument("sheet")
     single.add_argument("--go", action="append", default=[], metavar="ID=SECONDS")
+    single.add_argument("--calls", metavar="CSV", help="recorded manual calls (id,go_s)")
     single.add_argument("--duration", action="append", default=[], metavar="ID=SECONDS")
     single.add_argument("--format", choices=("text","csv","json"), default="text")
     diff = sub.add_parser("compare", help="trace timing and call changes by stable ID")
@@ -170,14 +241,16 @@ def main():
     diff.add_argument("after")
     for name in ("before-go","after-go","before-duration","after-duration"):
         diff.add_argument("--"+name, action="append", default=[], metavar="ID=SECONDS")
+    diff.add_argument("--before-calls", metavar="CSV")
+    diff.add_argument("--after-calls", metavar="CSV")
     diff.add_argument("--format", choices=("text","json"), default="text")
     args = parser.parse_args()
     try:
         if args.command == "run":
-            print(print_run(run(read_sheet(args.sheet), overrides(args.go), overrides(args.duration)), args.format))
+            print(print_run(run(read_sheet(args.sheet), read_calls(args.calls, args.go), overrides(args.duration)), args.format))
         else:
-            changes = compare(run(read_sheet(args.before), overrides(args.before_go), overrides(args.before_duration)),
-                              run(read_sheet(args.after), overrides(args.after_go), overrides(args.after_duration)))
+            changes = compare(run(read_sheet(args.before), read_calls(args.before_calls, args.before_go), overrides(args.before_duration)),
+                              run(read_sheet(args.after), read_calls(args.after_calls, args.after_go), overrides(args.after_duration)))
             if args.format == "json":
                 print(json.dumps(changes, ensure_ascii=False, indent=2))
             else:

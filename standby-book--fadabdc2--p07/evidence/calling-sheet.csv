@@ -1,8 +1,8 @@
-id,label,point,source,relative_to,trigger_ms,start_ms,end_ms,pre_ms,duration_ms,post_ms,next
-S10,Platform rain,House dark,manual GO,,0,0,18000,0,18000,2000,continue
-LX11,Window catches light,,continue from S10,,2000,3250,6750,1250,3500,0,follow
-V12,Departure board pulses,,follow from LX11,,6750,6750,7550,0,800,0,manual
-S20,Latch clicks,Hand leaves the latch,manual GO,S20,0,0,200,0,200,0,continue
-LX21,Carriage warms,,continue from S20,S20,0,750,3250,750,2500,0,follow
-S22,Motor recedes,,follow from LX21,S20,3250,3250,9250,0,6000,0,manual
-LX30,Platform empties,Conductor turns away,manual GO,,22000,22500,26500,500,4000,0,manual
+id,label,point,source,relative_to,trigger_ms,start_ms,end_ms,pre_ms,duration_ms,post_ms,next,earliest_trigger_ms,latest_trigger_ms,earliest_start_ms,latest_start_ms,earliest_end_ms,latest_end_ms
+S10,Platform rain,House dark,manual GO,,0,0,18000,0,18000,2000,continue,0,0,0,0,18000,18000
+LX11,Window catches light,,continue from S10,,2000,3250,6750,1250,3500,0,follow,2000,2000,3250,3250,6750,6750
+V12,Departure board pulses,,follow from LX11,,6750,6750,7550,0,800,0,manual,6750,6750,6750,6750,7550,7550
+S20,Latch clicks,Hand leaves the latch,manual GO,S20,0,0,200,0,200,0,continue,0,22000,0,22000,200,22200
+LX21,Carriage warms,,continue from S20,S20,0,750,3250,750,2500,0,follow,0,22000,750,22750,3250,25250
+S22,Motor recedes,,follow from LX21,S20,3250,3250,9250,0,6000,0,manual,3250,25250,3250,25250,9250,31250
+LX30,Platform empties,Conductor turns away,manual GO,,22000,22500,26500,500,4000,0,manual,22000,22000,22500,22500,26500,26500

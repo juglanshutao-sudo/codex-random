@@ -48,6 +48,7 @@ def main():
             with (study/source).open() as f, (Path(tmp)/source).open() as new:
                 originals = [row for row in csv.DictReader(f) if row['seed']=='0' and row['budget']=='8']
                 assert list(csv.DictReader(new)) == originals, source
+    run('verify_resonance.py')
     print('Verified 515808 scored quantiles, state caps, primary ratio, V0 and external replay.')
     for f in sorted(study.iterdir()):
         print(f'{sha256(f.read_bytes()).hexdigest()}  {f.name}')

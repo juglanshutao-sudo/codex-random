@@ -82,7 +82,51 @@ def test():
             expected = max(observed[x,"start"],observed[y,"start"]) < min(observed[x,"end"],observed[y,"end"])
             assert ((x,y) in overlaps) == expected
     sheet = "examples/platform.csv"
+    reordered = "examples/platform-reblocked.csv"
+    order_diff = json.loads(cli("compare", sheet, reordered, "--format", "json"))
+    assert order_diff == [
+        {"id": "S20", "status": "changed", "fields": {"order_among_shared_manual_GOs": {"before": 2, "after": 1}}},
+        {"id": "S10", "status": "changed", "fields": {"order_among_shared_manual_GOs": {"before": 1, "after": 2}}},
+    ]
+    assert json.loads(cli("compare", sheet, sheet, "--format", "json")) == []
     opts = ["--go","S10=0","--go","LX30=22"]
+    partial_log = "examples/calls-partial.csv"
+    complete_log = "examples/calls-complete.csv"
+    def recorded(*options):
+        return json.loads(cli("run", sheet, *options, "--format", "json"))
+    bounded = recorded("--calls", partial_log)
+    assert bounded == recorded(*opts)
+    assert bounded["unrecorded_go_windows"] == {
+        "S20": dict(from_go="S10", through_go="LX30", earliest_ms=0, latest_ms=22000)
+    }
+    motor = bounded["cues"][5]
+    assert (motor["earliest_trigger_ms"], motor["latest_trigger_ms"]) == (3250, 25250)
+    assert (motor["earliest_end_ms"], motor["latest_end_ms"]) == (9250, 31250)
+    complete = recorded("--calls", complete_log)
+    assert complete == recorded("--calls", partial_log, "--go", "S20=14.600")
+    assert complete["cues"][5]["earliest_start_ms"] == complete["cues"][5]["latest_start_ms"] == 17850
+    assert "duplicate GO" in cli("run", sheet, "--calls", complete_log, "--go", "S20=15", ok=False)
+    open_ends = recorded("--go", "S20=14.6")["unrecorded_go_windows"]
+    assert open_ends["S10"] == dict(from_go=None, through_go="S20", earliest_ms=0, latest_ms=14600)
+    assert open_ends["LX30"] == dict(from_go="S20", through_go=None, earliest_ms=14600, latest_ms=None)
+    tied = recorded("--go", "S10=7", "--go", "LX30=7")["cues"][3]
+    assert tied["relative_to"] == "S20" and tied["earliest_start_ms"] == tied["latest_start_ms"] == 7000
+    changes = json.loads(cli("compare", sheet, sheet, "--before-calls", partial_log,
+                             "--after-calls", complete_log, "--format", "json"))
+    assert [r["id"] for r in changes] == ["S20", "LX21", "S22"]
+    assert changes[-1]["fields"]["latest_start_ms"] == {"before": 25250, "after": 17850}
+    # The bounds are tight. Enumerate all legal times on a five-millisecond scene.
+    for head_time in range(1, 6):
+        actual = recorded("--go", "S10=0.001", "--go", f"S20=0.00{head_time}", "--go", "LX30=0.005")
+        if head_time == 1:
+            endpoints = [[] for _ in actual["cues"]]
+        for i,r in enumerate(actual["cues"]):
+            endpoints[i].append([r[phase + "_ms"] for phase in ("trigger", "start", "end")])
+    window_rows = recorded("--go", "S10=0.001", "--go", "LX30=0.005")["cues"]
+    for times, r in zip(endpoints, window_rows):
+        for index, phase in enumerate(("trigger", "start", "end")):
+            observed = [v[index] for v in times]
+            assert (min(observed), max(observed)) == (r[f"earliest_{phase}_ms"], r[f"latest_{phase}_ms"])
     output = cli("run", sheet, *opts,"--format","csv")
     data = list(csv.DictReader(io.StringIO(output)))
     assert data[4]["relative_to"] == "S20" and data[5]["trigger_ms"] == "3250"
@@ -104,7 +148,7 @@ def test():
         temp.write_text("\n".join(lines+[lines[-1]])+"\n")
         assert "duplicate cue ID" in cli("run",temp,ok=False)
     print("PASS • 2 official sequences, 200 seeded event replays with overlaps and withheld calls,")
-    print("       CSV export, duration impact, order counterexample and input rejection.")
+    print("       call-log reload, exact bounds, sequence-order regression, CSV export and validation.")
 
 
 if __name__ == "__main__":

@@ -2,7 +2,20 @@
 
 Issue Clock schedules arithmetic dependency graphs one instruction per cycle. For each graph it reports when instructions issue and finish, how many intermediate values stay live, and when pressure-aware scheduling costs cycles. For up to eight instructions, it also computes the exact set of achievable tradeoffs.
 
-In the registered experiment, a pressure-aware scheduler reduced peak live values at the cost of more cycles on **7 of 90** small mixed-latency graphs with a pressure budget of two. All seven came from the random-DAG family. On the first witness, the best completion time was 9 cycles with 4 live values. Bringing the peak down to 3 required at least 11 cycles. A budget of 2 was unattainable for this graph. [Witness graph and traces](evidence/witness.json)
+In the registered experiment, a pressure-aware scheduler reduced peak live values at the cost of more cycles on **7 of 90** small mixed-latency graphs with a pressure budget of two. All seven came from the random-DAG family. Checking each graph's exact frontier showed that six genuinely required extra time at the peak achieved by the pressure policy. Five had both heuristic scores on the frontier. On seed 8 the entire extra cycle was avoidable. On seed 12 one of the two extra cycles was avoidable. On the first witness, the best completion time was 9 cycles with 4 live values. Bringing the peak down to 3 required at least 11 cycles. A budget of 2 was unattainable for this graph. [Witness graph and traces](evidence/witness.json)
+
+## Query a hard budget
+
+For graphs with up to eight nodes, query the fastest schedule satisfying a hard live-value cap. You can also supply shared execution units with minimum issue gaps. The command returns a checkable certificate for an optimum or an infeasible cap.
+
+```sh
+python3 -B issue_clock.py query examples/tradeoff.json --cap 2
+python3 -B issue_clock.py query examples/tradeoff.json --cap 3 --resources examples/shared-unit.json
+python3 -B issue_clock.py query examples/tradeoff.json --cap 3 --resources examples/shared-unit.json --json > /tmp/issue-clock-cert.json
+python3 -B issue_clock.py check examples/tradeoff.json /tmp/issue-clock-cert.json --cap 3 --resources examples/shared-unit.json
+```
+
+The first query establishes a minimum possible peak of 3. At cap 3, fully pipelined units can finish in 11 cycles. With a shared arithmetic unit admitting one issue every three cycles, the optimum is 19 cycles. The verifier checks the trace and independently enumerates all 38 legal orders under the supplied resource model. The hard-cap query is a post-review extension. The original experiment used fully pipelined units and a soft budget. [Query format, checker and scope](docs/hard-budget.md) · [Seven-case penalty decomposition](docs/review-response.md)
 
 ## Reproduce or inspect a graph
 
@@ -47,7 +60,7 @@ The source and earliest-ready baselines isolate mandatory source-order stalls. T
 - [180 exact frontiers and representative issue traces](evidence/frontiers.jsonl), [primary sign table](evidence/summary.json), and [first witness](evidence/witness.json)
 - [Development stages, checks and open gaps](docs/stages.md)
 
-Version 1 of the generator uses Python's seeded Random class and a family/size-specific seed offset. Each family has seeds 0–29, each at 8 and 24 instructions. Generated sources and operation latency assumptions are original experimental material. No external benchmark code, data, images or runtime dependencies are embedded. Exact enumeration is intentionally capped at eight instructions. Long-latency units sharing a physical resource, control flow, memory aliasing, register allocation and actual machine execution are outside this model.
+Version 1 of the generator uses Python's seeded Random class and a family/size-specific seed offset. Each family has seeds 0–29, each at 8 and 24 instructions. Generated sources and operation latency assumptions are original experimental material. No external benchmark code, data, images or runtime dependencies are embedded. Exact enumeration is intentionally capped at eight instructions. In the registered experiment, only the global issue slot is shared. The separate exact query supports shared-unit issue gaps. Control flow, memory aliasing, physical register allocation and native hardware execution remain outside both models.
 
 ## Research sources and tools
 
