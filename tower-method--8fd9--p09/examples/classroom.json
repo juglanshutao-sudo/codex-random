@@ -1,0 +1,13 @@
+{
+  "title": "Plain Bob Minor SBS",
+  "stage": 6,
+  "bpm": 90,
+  "methods": {
+    "PB": {"pn": "x16x16x16,12", "calls": {"bob": "14", "single": "1234"}}
+  },
+  "touch": [
+    {"method": "PB", "call": "single"},
+    {"method": "PB", "call": "bob"},
+    {"method": "PB", "call": "single"}
+  ]
+}
