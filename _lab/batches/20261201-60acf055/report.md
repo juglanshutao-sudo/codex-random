@@ -23,10 +23,10 @@
 | P09 | [押色 · Carbon Escrow](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/carbon-escrow--60acf055--p09/) | B | 每轮看公开版单，各自暗选一张未用的竞价牌，同时翻开。胜者可收下版值，或把这版放上晒架，预测下一轮赢家以赚取倍值，也可能把版送给对手。 | V1 审查中 | [快照](receipts/V1-P09.json) |
 | P10 | [缝光乐团 · Slit Orchestra](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/slit-orchestra--60acf055--p10/) | A | 听完整作品，查看每个乐章的声轨图；在一段可编辑的实际图轨上抹去、加宽或替换图形，再通过读片器听出变化。 | V1 审查中 | [快照](receipts/V1-P10.json) |
 | P11 | [打烊之前的两张嘴](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/two-mouths-at-closing--60acf055--p11/) | A | 两名读者可读自己的分谱，依靠听得见的提示会合；也可按总谱依次读左栏、右栏或按时间读整场，选择一处预写的节奏变奏。 | V1 审查中 | [快照](receipts/V1-P11.json) |
-| P12 | 灯芯账 · Candle Invoice | B | 每夜掷两骰，决定哪一颗推进燃线，另一颗加入蜡库。决定立刻交一项订单，或把库存押到下一夜让它继续熔损。 | 开发中 | 见所属工作分支 |
-| P13 | binder-trace | G | 输入含开项的 λ 项，选择最左最外或最左最内 β 约简，在给定步数内逐步回放，检查两项 α 等价。 | 开发中 | 见所属工作分支 |
-| P14 | shannon-ledger | G | 给两份公式和显式变量全集，选取顺序后比较等价性，重排变量，再核对反例和真值赋值总数。 | 开发中 | 见所属工作分支 |
-| P15 | lift-pyramid | G | 分解奇偶尺寸的灰度矩阵，查看四子带，重新合成；选择丢弃高频子带时测量逐像素误差。 | 开发中 | 见所属工作分支 |
+| P12 | [灯芯账 · Candle Invoice](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/candle-invoice--60acf055--p12/) | B | 每夜掷两骰，决定哪一颗推进燃线，另一颗加入蜡库。决定立刻交一项订单，或把库存押到下一夜让它继续熔损。 | V1 审查中 | [快照](receipts/V1-P12.json) |
+| P13 | [Binder Trace · 自由变量去了哪里？](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/binder-trace--60acf055--p13/) | G | 输入含开项的 λ 项，选择最左最外或最左最内 β 约简，在给定步数内逐步回放，检查两项 α 等价。 | V1 审查中 | [快照](receipts/V1-P13.json) |
+| P14 | [Shannon Ledger · 布尔模型账本](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/shannon-ledger--60acf055--p14/) | G | 给两份公式和显式变量全集，选取顺序后比较等价性，重排变量，再核对反例和真值赋值总数。 | V1 审查中 | [快照](receipts/V1-P14.json) |
+| P15 | Lift Pyramid · 可逆整数图像金字塔 | G | 分解奇偶尺寸的灰度矩阵，查看四子带，重新合成；选择丢弃高频子带时测量逐像素误差。 | 开发中 | 见所属工作分支 |
 | P16 | hemisphere-topology | G | 读入有索引的多边形面或 OBJ 面集，查看每个连通分量的边界圈、可定向性和欧拉示性数，按面编号复查异常。 | 开发中 | 见所属工作分支 |
 
 ## 复原
