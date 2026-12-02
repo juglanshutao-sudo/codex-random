@@ -17,6 +17,7 @@
   "claim_sequence": 217,
   "initial_claim_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
   "v1_code_commit": "b23fc3bf99fc30e4516a018f668b3787594b6859",
+  "final_code_commit": "65137352f5b230c072622f7de6c7207a1030638a",
   "demo": "evidence/gallery-ledger.json",
   "evidence": "evidence/ledalite-comparison.json",
   "iterations": "docs/iterations.md",
@@ -26,6 +27,7 @@
     "python -B -m unittest discover -s tests -v",
     "python checks/v0.py"
   ],
+  "review": "REVIEW.md",
   "review_files": [
     "reviews/P09-independent.md"
   ]

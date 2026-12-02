@@ -23,5 +23,9 @@
   "run": "python folio.py show examples/demo/birch.json",
   "checks": [
     "python -B -m unittest discover -s tests -v"
+  ],
+  "review": "REVIEW.md",
+  "review_files": [
+    "reviews/P15-independent.md"
   ]
 }

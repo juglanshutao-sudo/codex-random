@@ -12,11 +12,12 @@
   "inputs_outputs": "MARC bytes to reversible field JSON and structural diagnostics",
   "path": "marc-folio--e903cee0--p10",
   "owner": "/root/p10",
-  "status": "独立审查中",
+  "status": "研发及独立复验通过",
   "research": false,
   "claim_sequence": 218,
   "initial_claim_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
   "v1_code_commit": "0b615a477025a5d3c5650932456a5b6124f850aa",
+  "final_code_commit": "0c91bb37f6fedaff4e85867a30f6d465d360d138",
   "demo": "evidence/demo.json",
   "evidence": "evidence/layout.jsonl",
   "iterations": "docs/iterations",
@@ -26,7 +27,9 @@
     "python -B -m unittest discover -s tests -v",
     "python demo.py"
   ],
+  "review": "REVIEW.md",
   "review_files": [
+    "reviews/P10-final.md",
     "reviews/P10-independent.md"
   ]
 }

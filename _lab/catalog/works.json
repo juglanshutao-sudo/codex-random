@@ -26,12 +26,13 @@
     "title": "Axis Cabinet",
     "category": "C",
     "description": "读出可变字体的轴、命名实例与坐标。Parse sfnt fvar, avar and multilingual name tables, map designer coordinates to normalized axis positions and diagnose inconsistent records.",
-    "status": "独立审查中",
+    "status": "研发及独立复验通过",
     "source": "axis-cabinet--e903cee0--p08/project.json",
-    "source_sha256": "2e05fe847b71d89c7560c640fbb6823f023c9b2996ac3b3eff505404e80442f9",
+    "source_sha256": "f9ad985719bc1d3d376f11332e1142950e6949ff713d885e64f26ccf0f3a62ee",
     "readme": "axis-cabinet--e903cee0--p08/README.md",
     "links": {
       "demo": "axis-cabinet--e903cee0--p08/examples/inspect.txt",
+      "review": "axis-cabinet--e903cee0--p08/REVIEW.md",
       "evidence": "axis-cabinet--e903cee0--p08/evidence/fonttools.json"
     },
     "project_id": "20261201-e903cee0-P08"
@@ -43,10 +44,11 @@
     "description": "从回声重建钟声乐谱。Each instrument emits a causal motif with delayed echoes and cooldown, inverse score reconstruction with exact feasible schedules.",
     "status": "独立审查中",
     "source": "bell-orchard--e903cee0--p05/project.json",
-    "source_sha256": "151337302303e4fd3b4eaab3a4db2c26d08032a28c7edc27178fdbad91e379c8",
+    "source_sha256": "a8406692c5ef41d7cc2ff288cfdf10d5b93a7ef82e127cc516f38f1306e8276b",
     "readme": "bell-orchard--e903cee0--p05/README.md",
     "links": {
       "demo": "bell-orchard--e903cee0--p05/index.html",
+      "review": "bell-orchard--e903cee0--p05/REVIEW.md",
       "evidence": "bell-orchard--e903cee0--p05/evidence/v1-desktop.png"
     },
     "project_id": "20261201-e903cee0-P05"
@@ -58,10 +60,11 @@
     "description": "位块式布隆过滤器会多报多少次命中。Compare global versus blocked Bloom probes with analytic false-positive predictions and empirical occupancy mixing.",
     "status": "研发及独立复验通过",
     "source": "bloom-orchard--e903cee0--p01/project.json",
-    "source_sha256": "cb8f43ce255c627bd469394c7034a0784aab80b5b9d7816a1ca1a827db9c4228",
+    "source_sha256": "5f40c6bd4b868b157930a62d439152b2fce5aff701fa17dead8a278001dd27a0",
     "readme": "bloom-orchard--e903cee0--p01/README.md",
     "links": {
       "demo": "bloom-orchard--e903cee0--p01/evidence/summary.csv",
+      "review": "bloom-orchard--e903cee0--p01/REVIEW.md",
       "evidence": "bloom-orchard--e903cee0--p01/evidence/trials.csv"
     },
     "project_id": "20261201-e903cee0-P01"
@@ -106,10 +109,11 @@
     "description": "按多个同步点校准字幕时轴。Monotone piecewise affine time map with deterministic rounding and explicit collision diagnostics.",
     "status": "研发及独立复验通过",
     "source": "cue-loom--e903cee0--p07/project.json",
-    "source_sha256": "816d2631984be4dc9107dbbe783b1d123f1d5a2be410d595d1e9a85f74ef270e",
+    "source_sha256": "bab189a4f838992f3454e53358271b432c0736ff37fddbcb2750c280833406e6",
     "readme": "cue-loom--e903cee0--p07/README.md",
     "links": {
       "demo": "cue-loom--e903cee0--p07/evidence/final-cut.srt",
+      "review": "cue-loom--e903cee0--p07/REVIEW.md",
       "evidence": "cue-loom--e903cee0--p07/evidence/ffprobe.json"
     },
     "project_id": "20261201-e903cee0-P07"
@@ -121,10 +125,11 @@
     "description": "在固定顶点预算下保留峰值与形状。Triangle-area, extrema and uniform selectors scored independently on spikes and shape.",
     "status": "研发及独立复验通过",
     "source": "curve-budget--e903cee0--p04/project.json",
-    "source_sha256": "238f2acc27d13f34a5e04fda3f779ac97a5154eabc3ed55649a347d98ad7a558",
+    "source_sha256": "8f228a90557350030ff4ea0f3af7302e24c230da23a7df9fa9fdd1eadcc6c0b7",
     "readme": "curve-budget--e903cee0--p04/README.md",
     "links": {
       "demo": "curve-budget--e903cee0--p04/results/witnesses.svg",
+      "review": "curve-budget--e903cee0--p04/REVIEW.md",
       "evidence": "curve-budget--e903cee0--p04/results/raw.csv"
     },
     "project_id": "20261201-e903cee0-P04"
@@ -147,10 +152,11 @@
     "description": "在时间留出集检验自行车需求预测。Regularized autoregressive count forecast with cyclical calendar features, recursive multi-step inference and chronological holdout against seasonal persistence.",
     "status": "独立审查中",
     "source": "cycle-cast--e903cee0--p11/project.json",
-    "source_sha256": "65575ef3c0cf9db0b50035f6b7a4a6d74170f981429f1488b7d4840f21066090",
+    "source_sha256": "9082219a380b541b36b3276fd26257fcfba6ebbdd962884dceb05b004b379194",
     "readme": "cycle-cast--e903cee0--p11/README.md",
     "links": {
       "demo": "cycle-cast--e903cee0--p11/evidence/forecast-audit.png",
+      "review": "cycle-cast--e903cee0--p11/REVIEW.md",
       "evidence": "cycle-cast--e903cee0--p11/evidence/backtest/summary.json"
     },
     "project_id": "20261201-e903cee0-P11"
@@ -195,10 +201,11 @@
     "description": "用五组网格制作非周期菱形版画。De Bruijn five-family multigrid dualization turns pair intersections into Penrose thick/thin rhombi with reproducible decorations.",
     "status": "独立审查中",
     "source": "fivefold-press--e903cee0--p12/project.json",
-    "source_sha256": "7c12ad372f95390f26d5ee4c3682a28eaa1c946beefebb996f19653e7911230e",
+    "source_sha256": "04b8aea0e2fa86fbd1b3d4a2a2a703350ff7743930a903407b737c86352f9639",
     "readme": "fivefold-press--e903cee0--p12/README.md",
     "links": {
       "demo": "fivefold-press--e903cee0--p12/editions/three-studies.pdf",
+      "review": "fivefold-press--e903cee0--p12/REVIEW.md",
       "evidence": "fivefold-press--e903cee0--p12/evidence/series.png"
     },
     "project_id": "20261201-e903cee0-P12"
@@ -263,12 +270,13 @@
     "title": "Impact Almanac",
     "category": "F",
     "description": "碰撞在哪一个时间步被看见。Compare event-aligned analytic impacts against discretized collision handling including finite accumulation time.",
-    "status": "独立审查中",
+    "status": "研发及独立复验通过",
     "source": "impact-almanac--e903cee0--p02/project.json",
-    "source_sha256": "6e0db0b4b265162b2d94e0bde62019d9577f261f5099269f6938571dce70f093",
+    "source_sha256": "92ca82c30e4548b9a39730c59f55a3f542878f9e75e7e7861e33902669f300d4",
     "readme": "impact-almanac--e903cee0--p02/README.md",
     "links": {
       "demo": "impact-almanac--e903cee0--p02/docs/impact-errors.png",
+      "review": "impact-almanac--e903cee0--p02/REVIEW.md",
       "evidence": "impact-almanac--e903cee0--p02/data/checks.json"
     },
     "project_id": "20261201-e903cee0-P02"
@@ -302,10 +310,11 @@
     "description": "用实尺试片校准激光切割接缝。Calibrated slot-width series and explicit centerline/tool-removal geometry.",
     "status": "独立审查中",
     "source": "kerf-folio--e903cee0--p15/project.json",
-    "source_sha256": "45f65246cd8f49944faea67ff4fbe93efa4ecb798006271dd83fc234a593df3f",
+    "source_sha256": "8d38be8a795c89b029f79bc8ced5bf7174bc6fcc767f10cc340beb237bcca3c9",
     "readme": "kerf-folio--e903cee0--p15/README.md",
     "links": {
       "demo": "kerf-folio--e903cee0--p15/evidence/comb.png",
+      "review": "kerf-folio--e903cee0--p15/REVIEW.md",
       "evidence": "kerf-folio--e903cee0--p15/evidence/inkscape.txt"
     },
     "project_id": "20261201-e903cee0-P15"
@@ -326,12 +335,13 @@
     "title": "Lantern Survival",
     "category": "F",
     "description": "删失如何改变平均存活时长。Kaplan–Meier restricted mean versus complete-case and censor-as-event estimates on generated event/censor clocks.",
-    "status": "独立审查中",
+    "status": "研发及独立复验通过",
     "source": "lantern-survival--e903cee0--p03/project.json",
-    "source_sha256": "fd025a0803dd98fa0541330b0a0f6383bbf7e6340f5fd81775ab18e39f59245d",
+    "source_sha256": "1933ee4cd1edad290f57ebb47ace4feb54dbaae6799c6576468df726f9b7c0ee",
     "readme": "lantern-survival--e903cee0--p03/README.md",
     "links": {
       "demo": "lantern-survival--e903cee0--p03/evidence/bias.png",
+      "review": "lantern-survival--e903cee0--p03/REVIEW.md",
       "evidence": "lantern-survival--e903cee0--p03/evidence/summary.csv"
     },
     "project_id": "20261201-e903cee0-P03"
@@ -387,10 +397,11 @@
     "description": "检查四杆机构支路与极限位置。Analytic circle intersection with open/crossed assembly tracking, toggle and transmission-angle diagnostics.",
     "status": "独立审查中",
     "source": "linkage-almanac--e903cee0--p14/project.json",
-    "source_sha256": "5e661a5d13bc6396d9f782c12a06412b2f482610783627bb461e8f96e916527e",
+    "source_sha256": "6e017d7247c5967cdb554f3e5d664fc5f74622aa94c827828b4854b8adee692b",
     "readme": "linkage-almanac--e903cee0--p14/README.md",
     "links": {
       "demo": "linkage-almanac--e903cee0--p14/evidence/lift-guide/trace.svg",
+      "review": "linkage-almanac--e903cee0--p14/REVIEW.md",
       "evidence": "linkage-almanac--e903cee0--p14/evidence/lift-guide/summary.json"
     },
     "project_id": "20261201-e903cee0-P14"
@@ -402,10 +413,11 @@
     "description": "从配光测量积分各角区光通量。LM-63 angle symmetries and solid-angle quadrature with explicit axisymmetric/quarter/half/full classifications.",
     "status": "独立审查中",
     "source": "lumen-rake--e903cee0--p09/project.json",
-    "source_sha256": "67598ca5e27c5b54239748f2334b920b277373bfafa1d7b1f4093fb6d66da82b",
+    "source_sha256": "e698a342199abf635849565ac8d9254f199ad7dd8385bbed65c47cc5e0ac15ab",
     "readme": "lumen-rake--e903cee0--p09/README.md",
     "links": {
       "demo": "lumen-rake--e903cee0--p09/evidence/gallery-ledger.json",
+      "review": "lumen-rake--e903cee0--p09/REVIEW.md",
       "evidence": "lumen-rake--e903cee0--p09/evidence/ledalite-comparison.json"
     },
     "project_id": "20261201-e903cee0-P09"
@@ -415,12 +427,13 @@
     "title": "Marc Folio",
     "category": "C",
     "description": "可逆编辑 MARC21 二进制书目记录。ISO2709 leader/directory framing and byte offsets with ordered repeated fields and subfields in UTF-8.",
-    "status": "独立审查中",
+    "status": "研发及独立复验通过",
     "source": "marc-folio--e903cee0--p10/project.json",
-    "source_sha256": "5ae045a6e616e48262bd07d741484a36f2b7cd538507919b79d48f2d3ded46d2",
+    "source_sha256": "d32ec8fa0edbe282d0737d2cc6ca78c6e2f14fbff7d282e2658b3b22c1f9326a",
     "readme": "marc-folio--e903cee0--p10/README.md",
     "links": {
       "demo": "marc-folio--e903cee0--p10/evidence/demo.json",
+      "review": "marc-folio--e903cee0--p10/REVIEW.md",
       "evidence": "marc-folio--e903cee0--p10/evidence/layout.jsonl"
     },
     "project_id": "20261201-e903cee0-P10"
@@ -580,6 +593,22 @@
     "links": {}
   },
   {
+    "path": "parcel-divide--e903cee0--p16",
+    "title": "Parcel Divide",
+    "category": "B",
+    "description": "切分果园并让对手先挑一块。Alternating guillotine cut-and-choose with asymmetric private valuations, exact endgame/minimax and campaign objectives.",
+    "status": "独立审查中",
+    "source": "parcel-divide--e903cee0--p16/project.json",
+    "source_sha256": "b9f77623765e22b795a9b72aebec3685058fc2b390c48602a3ed26bca0f6546c",
+    "readme": "parcel-divide--e903cee0--p16/README.md",
+    "links": {
+      "demo": "parcel-divide--e903cee0--p16/index.html",
+      "review": "parcel-divide--e903cee0--p16/REVIEW.md",
+      "evidence": "parcel-divide--e903cee0--p16/evidence/demo.json"
+    },
+    "project_id": "20261201-e903cee0-P16"
+  },
+  {
     "path": "polar-room",
     "title": "偏光室 · Polar Room",
     "category": "legacy",
@@ -619,10 +648,11 @@
     "description": "把 ABC 旋律编成哨笛指法谱与 MIDI。Rational duration parser maps written notes to six-hole patterns and synchronized MIDI.",
     "status": "独立审查中",
     "source": "reed-atlas--e903cee0--p06/project.json",
-    "source_sha256": "125ab7ec5ffc9cdf7adde184c910e40fdf653ae4172b1e03d215e9e386b3b2c3",
+    "source_sha256": "9d764ceca9aea9ebc7068d45b3911e3dd706d59721e07272554e78402f41e3e4",
     "readme": "reed-atlas--e903cee0--p06/README.md",
     "links": {
       "demo": "reed-atlas--e903cee0--p06/examples/estuary/sheet-01.svg",
+      "review": "reed-atlas--e903cee0--p06/REVIEW.md",
       "evidence": "reed-atlas--e903cee0--p06/evidence/estuary.ogg"
     },
     "project_id": "20261201-e903cee0-P06"
@@ -898,10 +928,11 @@
     "description": "给出依赖版本解或最小冲突证据。Constraint propagation and backtracking over finite versions with transitive dependencies, deletions for subset-minimal conflict witnesses.",
     "status": "独立审查中",
     "source": "version-cairn--e903cee0--p13/project.json",
-    "source_sha256": "5d6141830abf5e694019e7c2e0423c17bd5f0446b79bf77cbc8a9aaedc612b99",
+    "source_sha256": "020bd6982f5070e025bd52f4a03d7bd2b9f59c286d0956b0a90a0160d52797e3",
     "readme": "version-cairn--e903cee0--p13/README.md",
     "links": {
       "demo": "version-cairn--e903cee0--p13/evidence/session.lock.json",
+      "review": "version-cairn--e903cee0--p13/REVIEW.md",
       "evidence": "version-cairn--e903cee0--p13/evidence/conflict.json"
     },
     "project_id": "20261201-e903cee0-P13"

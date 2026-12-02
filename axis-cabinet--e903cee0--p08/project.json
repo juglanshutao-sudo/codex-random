@@ -12,20 +12,24 @@
   "inputs_outputs": "Variable TTF/OTF to named coordinates, breakpoints and findings",
   "path": "axis-cabinet--e903cee0--p08",
   "owner": "/root/p08",
-  "status": "独立审查中",
+  "status": "研发及独立复验通过",
   "research": false,
   "claim_sequence": 216,
   "initial_claim_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
   "v1_code_commit": "fc5dda786ebfa80a4183506c3e1cc813dc01b9ab",
+  "final_code_commit": "db9e12bb1c424b41f533c17f55cd80d758e1a4c6",
   "demo": "examples/inspect.txt",
   "evidence": "evidence/fonttools.json",
   "demand_evidence": "docs/references.md",
   "run": "python axis_cabinet.py inspect fixtures/NotoSansArmenian-VF.ttf",
   "checks": [
     "python -B -m unittest discover -s tests -v",
-    "python tools/oracle.py"
+    "python tools/oracle.py",
+    "python tools/release_oracle.py"
   ],
+  "review": "REVIEW.md",
   "review_files": [
+    "reviews/P08-final.md",
     "reviews/P08-independent.md"
   ]
 }
