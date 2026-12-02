@@ -219,8 +219,10 @@ def audit(src, output, tolerance, probe, legacy_groups=None, probe_peak=False):
             result,heat=compare(image,ref,tolerance)
         if probe_peak and result.get("peak_xy") is not None:
             probe = tuple(result["peak_xy"])
+            measured_warnings = doc.warnings.copy()
             doc = Document(archive, probe, legacy_groups)
             doc.render()
+            doc.warnings.update(measured_warnings)
         report=dict(ora_version=doc.version or None, canvas=list(doc.size), layers=doc.layers,
                     comparison=result, warnings=sorted(doc.warnings))
         if probe:

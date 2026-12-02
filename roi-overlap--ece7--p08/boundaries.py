@@ -1,6 +1,8 @@
 """Locate source-level changes when moving between both pixel sampling policies."""
 import argparse
 import json
+import zipfile
+import zlib
 from collections import Counter
 from pathlib import Path
 from geometry import membership_runs, row_spans
@@ -11,7 +13,7 @@ def compare(path, width, height):
     if width < 1 or height < 1 or width*height > 200_000_000:
         raise ValueError("invalid canvas dimensions")
     result = []
-    for region in read_regions(path):
+    for ordinal, region in enumerate(read_regions(path), 1):
         count = Counter()
         first = {}
         if region.kind != "rectangle":
@@ -23,7 +25,7 @@ def compare(path, width, height):
                         key = "center_only" if members == (1,) else "imagej_only"
                         count[key] += hi-lo
                         first.setdefault(key, [lo,y])
-        result.append(dict(member=region.member, center_only=count["center_only"],
+        result.append(dict(source_id=ordinal, member=region.member, center_only=count["center_only"],
                            imagej_only=count["imagej_only"], first_witness=first))
     return result
 
@@ -36,5 +38,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         print(json.dumps(compare(args.input, args.width, args.height), ensure_ascii=False, indent=2))
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, RuntimeError, zipfile.BadZipFile, zlib.error, KeyError, IndexError) as exc:
         parser.error(str(exc))
