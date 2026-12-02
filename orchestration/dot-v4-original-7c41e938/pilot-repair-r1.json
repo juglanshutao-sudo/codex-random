@@ -1,0 +1,24 @@
+{
+  "task_id": "dot-v4-7c41-P07-repair",
+  "revision": 1,
+  "mode": "deepen_existing",
+  "project_id": "20261201-7c41e938-P07",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "parent": "dot-v4-7c41-P07-audit r1",
+  "coordinator": "verified original batch primary; original V3 work delivered and closed",
+  "target": "original P07 owner /root/p07 via scoped followup; if tool explicitly reports missing, try historical P07 finisher /root/finish_a; if both missing transfer only this path to new scoped continuation pilot_scorm_dev after recording failed routing",
+  "current_writer": "one implementation task only on receipt",
+  "allowed": [
+    "course-crate--7c41--p07/"
+  ],
+  "integration": "batch primary; global index stays with central Dot",
+  "finding": "Valid SCORM 2004 item parameters #overview combined with launch ?mode=1#red produces ?mode=1&#overview#red. Opened result loses existing red anchor. All 3 export formats affected; original sample control passes.",
+  "input_sha256": "b0ee0422fbc092d7b19cbf829bb6a1511af1651628f8649f817ddba90df82c6b",
+  "acceptance": [
+    "Base reference and item parameters combine per SCORM CAM fragment/query rules; existing anchor wins over item fragment, plain query and external launch supported. Preserve original encoded path, queries and ordinary cases.",
+    "Exercise JSON, CSV and text via independent four-case probe; compare before/after, original sample, Adapt and Moodle fixtures and missing dependencies. Add regression coverage and appropriate project documentation."
+  ],
+  "reviewer": "pilot_scorm_review (independent)",
+  "source": "ADL SCORM 2004 4th ed CAM Code Illustration 3-32; ADL testing requirements REQ_30.6.3.6.4.2",
+  "dispatch_state": "prepared, before actual delivery"
+}
