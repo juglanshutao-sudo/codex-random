@@ -18,6 +18,40 @@ def symbols(sequence: Iterable[str]) -> tuple[str, ...]:
     return result
 
 
+class Counts:
+    """Mutable Fenwick tree of remaining symbol multiplicities."""
+    def __init__(self, counts):
+        self.tree = [0, *counts]
+        for i in range(1, len(self.tree)):
+            parent = i + (i & -i)
+            if parent < len(self.tree):
+                self.tree[parent] += self.tree[i]
+
+    def before(self, pos):
+        total = 0
+        while pos:
+            total += self.tree[pos]
+            pos -= pos & -pos
+        return total
+
+    def remove(self, pos):
+        i = pos + 1
+        while i < len(self.tree):
+            self.tree[i] -= 1
+            i += i & -i
+
+    def select(self, occurrence):
+        pos = before = 0
+        step = 1 << ((len(self.tree)-1).bit_length()-1)
+        while step:
+            nxt = pos + step
+            if nxt < len(self.tree) and before + self.tree[nxt] <= occurrence:
+                pos = nxt
+                before += self.tree[nxt]
+            step //= 2
+        return pos, before
+
+
 class MultisetIndex:
     """Immutable-by-convention index; each operation starts with fresh counts."""
 
@@ -37,14 +71,16 @@ class MultisetIndex:
     def prefix(self, sequence: Iterable[str]) -> tuple[int, int]:
         """Half-open global rank interval. Reject infeasible prefixes."""
         counts = list(self._counts)
+        frequencies = Counts(counts)
         remaining = self.size
         low, width = 0, self.total
         for i, token in enumerate(symbols(sequence)):
             pos = self._position.get(token)
             if pos is None or counts[pos] == 0:
                 raise ValueError(f"token at offset {i} is absent or exhausted")
-            low += width * sum(counts[:pos]) // remaining
+            low += width * frequencies.before(pos) // remaining
             width = width * counts[pos] // remaining
+            frequencies.remove(pos)
             counts[pos] -= 1
             remaining -= 1
         return low, low + width
@@ -60,20 +96,38 @@ class MultisetIndex:
         if type(index) is not int or not 0 <= index < self.total:
             raise ValueError("rank is outside [0, total) or is not an integer")
         counts = list(self._counts)
+        frequencies = Counts(counts)
         width = self.total
         result = []
         for remaining in range(self.size, 0, -1):
             occurrence = index * remaining // width
-            before = 0
-            for pos, count in enumerate(counts):
-                if occurrence < before + count:
-                    break
-                before += count
+            pos, before = frequencies.select(occurrence)
             index -= width * before // remaining
             width = width * counts[pos] // remaining
+            frequencies.remove(pos)
             counts[pos] -= 1
             result.append(self._alphabet[pos])
         return tuple(result)
+
+
+    def window(self, start, stop):
+        """Stream a half-open rank interval, performing integer unranking only once."""
+        if type(start) is not int or type(stop) is not int or not 0 <= start <= stop <= self.total:
+            raise ValueError("window must satisfy 0 <= start <= stop <= total")
+        if start == stop:
+            return
+        row = list(self.unrank(start))
+        yield tuple(row)
+        for _ in range(start + 1, stop):
+            pivot = len(row) - 2
+            while row[pivot] >= row[pivot + 1]:
+                pivot -= 1
+            successor = len(row) - 1
+            while row[successor] <= row[pivot]:
+                successor -= 1
+            row[pivot], row[successor] = row[successor], row[pivot]
+            row[pivot+1:] = reversed(row[pivot+1:])
+            yield tuple(row)
 
 
 def decimal_text(value: int) -> str:
@@ -110,9 +164,18 @@ def main(argv=None):
         cmd.add_argument("bag")
         if extra:
             cmd.add_argument(extra)
+    window = sub.add_parser("window", help="stream a half-open rank window as JSON lines")
+    window.add_argument("bag")
+    window.add_argument("start")
+    window.add_argument("stop")
     args = parser.parse_args(argv)
     try:
         book = MultisetIndex(read_sequence(args.bag, args.tokens))
+        if args.op == "window":
+            start, stop = parse_index(args.start), parse_index(args.stop)
+            for rank, seq in enumerate(book.window(start, stop), start):
+                print(json.dumps({"rank": decimal_text(rank), "sequence": list(seq) if args.tokens else "".join(seq)}))
+            return
         if args.op == "count":
             result = {"total": decimal_text(book.total)}
         elif args.op == "unrank":

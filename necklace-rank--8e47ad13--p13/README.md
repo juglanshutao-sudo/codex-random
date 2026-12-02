@@ -39,3 +39,5 @@ python3 demo.py
 [运行演示](evidence/demo.json) 由真实 CLI 运行生成，包括 BOOKKEEPER 前缀区间两端、逆查和完整性对照。[开发记录](STAGES.md) 记录阶段变化。[验证脚本](verify.sh) 从任意目录可运行，独立标准库枚举覆盖三字符表上的 0 至 6 长度全部多重集；并检验错误输入、大整数端点、公开样例和演示重放。
 
 公开数值样例保留其出处，未复制题面、参考实现或外部代码。源码、验证与脚本为此项目编写。作者任务为 /root/p13，工具为 Python 标准库、shell 与用于对照的两个本机 Python 包。依赖仅在参照体验时使用。
+
+运行 `python3 necklace.py window BOOKKEEPER 10740 10745` 可以连续导出第 10740 至 10744 个排列（零基）。先用 prefix 取上下界，再选其中一段给其他进程；window 输出每行一个 JSON，可逐行消费。树状累计重数用于第一次随机定位，后续从当前排列计算字典序后继。[五条实际输出](evidence/window.jsonl) · [同机前后耗时](evidence/lookup-before-after.tsv)
