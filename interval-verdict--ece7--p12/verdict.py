@@ -1,26 +1,11 @@
 """Evaluate an interval network read from JSON."""
 import argparse
-import json
 import sys
 from itertools import combinations
-from pathlib import Path
+from jsonio import emit, load
 
 from model import search, verify_witness
 from network import closure, ordered, validate
-
-
-def unique_object(pairs):
-    data = {}
-    for key,value in pairs:
-        if key in data:
-            raise ValueError(f'duplicate JSON key: {key}')
-        data[key] = value
-    return data
-
-
-def load(path):
-    contents = sys.stdin.read() if path == '-' else Path(path).read_text(encoding='utf-8')
-    return json.loads(contents, object_pairs_hook=unique_object)
 
 
 def main():
@@ -35,7 +20,9 @@ def main():
         if args.budget < 0:
             raise ValueError('budget must be non-negative')
         names, constraints = validate(load(args.network))
-        if args.check_witness:
+        if args.check_witness is not None:
+            if not args.check_witness:
+                raise ValueError('empty report path')
             if args.network == args.check_witness == '-':
                 raise ValueError('network and report cannot both consume stdin')
             report = load(args.check_witness)
@@ -62,7 +49,7 @@ def main():
     except (ValueError, OSError, RecursionError) as error:
         print(f'input: {error}', file=sys.stderr)
         return 2
-    print(json.dumps(output, ensure_ascii=False, indent=2))
+    emit(output)
     return status
 
 
