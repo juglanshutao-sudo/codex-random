@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "people": {
     "@I1@": "阿荷 /石/",
     "@I2@": "阿澜 /石/",
@@ -21,6 +21,11 @@
               "source": "@S1@",
               "pages": [
                 "码头簿·第三叶"
+              ],
+              "page_lines": [
+                [
+                  10
+                ]
               ]
             }
           ]
@@ -76,6 +81,11 @@
               "source": "@S2@",
               "pages": [
                 "手抄本·第七叶"
+              ],
+              "page_lines": [
+                [
+                  22
+                ]
               ]
             }
           ]
@@ -181,7 +191,31 @@
       "lower": "1900-01-01",
       "upper": "1905-12-31",
       "lower_edge": null,
-      "upper_edge": 5
+      "upper_edge": 5,
+      "candidate_windows": [
+        {
+          "claim": 0,
+          "fits": true,
+          "lower": "1900-01-01",
+          "upper": "1900-12-31",
+          "later_than_successors": false,
+          "required_lower": null,
+          "required_upper": "1905-12-31",
+          "early_edge": null,
+          "late_edge": 5
+        },
+        {
+          "claim": 1,
+          "fits": false,
+          "lower": "1910-01-01",
+          "upper": "1905-12-31",
+          "later_than_successors": true,
+          "required_lower": null,
+          "required_upper": "1905-12-31",
+          "early_edge": null,
+          "late_edge": 5
+        }
+      ]
     },
     "@I6@.DEAT": {
       "assertions": [
@@ -316,7 +350,7 @@
         48,
         50
       ],
-      "detail": "@I6@ BIRT 有多个说法，年代界覆盖全部候选"
+      "detail": "@I6@ BIRT 有多个说法，分别检验每个候选"
     },
     {
       "code": "unconfirmed-birth-family",

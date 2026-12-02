@@ -134,7 +134,7 @@ class Solver(unittest.TestCase):
 
 class Cli(unittest.TestCase):
     def run_cli(self, *args, data=None):
-        return subprocess.run([sys.executable, str(ROOT/"chronicle.py"), *args],
+        return subprocess.run([sys.executable, "-B", str(ROOT/"chronicle.py"), *args],
                               input=data, capture_output=True, text=True)
 
     def test_exit_and_json(self):

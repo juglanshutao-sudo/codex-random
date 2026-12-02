@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import sys
 
+from candidates import analyze_candidates
 from bounds import Edge, propagate, trace
 from gedread import identities, observations, ordinal, read_records
 from relations import family_edges
@@ -19,7 +20,7 @@ def audit(text):
         pending.append({"code": code, "lines": list(lines), "detail": detail})
 
     records = identities(roots, note)
-    people, events, low, high, edges = {}, {}, {}, {}, []
+    people, events, domains, low, high, edges = {}, {}, {}, {}, {}, []
     for key, person in records.items():
         if person.tag != "INDI":
             continue
@@ -27,7 +28,7 @@ def audit(text):
         people[key] = names[0].text_parts()[0] if names else key
         for tag in ("BIRT", "DEAT"):
             node = key + "." + tag
-            lo, hi, claims = observations(person, tag, note)
+            lo, hi, claims, domains[node] = observations(person, tag, note)
             events[node] = {"assertions": claims, "record_line": person.line,
                             "observed_lower": ordinal(lo), "observed_upper": ordinal(hi)}
             if lo is not None:
@@ -62,7 +63,8 @@ def audit(text):
         if target.endswith(".DEAT") and birth != origin and low.get(birth, 0) > high[target]:
             index = edge_ids[Edge(birth, target, "life-order", (events[target]["record_line"],))]
             conflict(birth, target, [edges[index]])
-    return {"schema": 1, "people": people, "events": events,
+    conflicts.extend(analyze_candidates(events, domains, edges, conflicts))
+    return {"schema": 2, "people": people, "events": events,
             "edges": [asdict(e) for e in edges], "conflicts": conflicts, "pending": pending}
 
 
@@ -90,7 +92,13 @@ def person_text(report, key):
     for tag in ("BIRT", "DEAT"):
         node = key + "." + tag
         event = report["events"][node]
-        lines.append(f"  {tag}  {event['lower'] or '未知'} … {event['upper'] or '未知'}")
+        lines.append(f"  {tag}  外包界 {event['lower'] or '未知'} … {event['upper'] or '未知'}")
+        for candidate in event.get("candidate_windows", []):
+            claim = event["assertions"][candidate["claim"]]
+            loc = claim["date_line"] or claim["event_line"]
+            result = (f"{candidate['lower'] or '未知'} … {candidate['upper'] or '未知'}"
+                      if candidate["fits"] else "排除")
+            lines.append(f"    候选 L{loc} {claim['raw']}  {result}")
         for direction, label, endpoint in (("lower", "下界", "left"), ("upper", "上界", "right")):
             if event[direction] is None:
                 continue
@@ -109,6 +117,29 @@ def report_text(report):
     output = [f"谱牒年界  人物 {len(report['people'])} ｜ 冲突见证 {len(report['conflicts'])} ｜ 待核 {len(report['pending'])}"]
     for i, issue in enumerate(report["conflicts"], 1):
         label = "个人年代" if issue["scope"] == "individual" else "出生家庭关系前提"
+        if issue.get("kind") == "candidate-exhaustion":
+            output.append(f"\n{i}. {label}  候选均不能满足整条顺序约束")
+            for step in issue["steps"]:
+                if step["edge"] is not None:
+                    output.append("  " + edge_text(report["edges"][step["edge"]]))
+                key = step["event"]
+                output.append(f"  {key}  {claim_text(report, key)}")
+                claims = report["events"][key]["assertions"]
+                for j in step["excluded"]:
+                    c = claims[j]
+                    output.append(f"    排除 L{c['date_line'] or c['event_line']} {c['raw']}，"
+                                  f"早于所需下界 {step['required']}")
+                for w in report["events"][key].get("candidate_windows", []):
+                    if w["fits"] or w["claim"] in step["excluded"] or w["late_edge"] is None:
+                        continue
+                    c = claims[w["claim"]]
+                    if w["later_than_successors"]:
+                        output.append(f"    排除 L{c['date_line'] or c['event_line']} {c['raw']}，"
+                                      f"晚于后继允许的上界 {w['required_upper']}")
+                        output.append("      " + edge_text(report["edges"][w["late_edge"]]))
+                if step["earliest"]:
+                    output.append(f"    仅看前驱，最早可取 {step['earliest']}")
+            continue
         output.extend([f"\n{i}. {label}  下界 {issue['lower']} 晚于上界 {issue['upper']}，相差 {issue['day_gap']} 天",
                        f"  下界 {issue['origin']}  {claim_text(report, issue['origin'])}"])
         for index in issue["path"]:

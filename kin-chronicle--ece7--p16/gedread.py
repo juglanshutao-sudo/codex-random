@@ -125,10 +125,10 @@ def observations(person, tag, note):
                 note(kind, [row.line], f"{person.xref} {tag} {row.value}")
     if len(claims) > 1:
         note("alternative-claims", [c[2]["date_line"] or c[2]["event_line"] for c in claims],
-             f"{person.xref} {tag} 有多个说法，年代界覆盖全部候选")
+             f"{person.xref} {tag} 有多个说法，分别检验每个候选")
     lo = min(c[0] for c in claims) if claims and all(c[0] is not None for c in claims) else None
     hi = max(c[1] for c in claims) if claims and all(c[1] is not None for c in claims) else None
-    return lo, hi, [c[2] for c in claims]
+    return lo, hi, [c[2] for c in claims], [(c[0], c[1]) for c in claims] or [(None, None)]
 
 
 def identities(roots, note):
