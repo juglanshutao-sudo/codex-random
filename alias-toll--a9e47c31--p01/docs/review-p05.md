@@ -1,0 +1,13 @@
+# Independent methods review · P05
+
+Reviewer /root/p05. Source snapshot 3fed7bc, V1. No implementation contribution.
+
+The cumulative baseline uses bisect_right over the full prefix table, and both methods include table validation, rebuild, integer RNG and decode. Different uniform ticket spaces are correctly counted as part of the methods being benchmarked. Balancing order limits systematic time-order bias. A 5-of-7 threshold is a descriptive criterion. No confidence level follows from it.
+
+Independent probe with Python random seed 37 generated 125 vectors with lengths 1–25 and integer weights 0–10. Exhaustively counted alias outcomes across each complete nW-ticket space. All bins equaled n times their target weight. Instrumenting index reads of bisect_right on the cumulative table over every integer ticket confirmed all 125 expected-comparison metrics exactly. The canonical CSV contained seven distinct repetition IDs per H1 endpoint. Alias wins at one and 32768 draws were 0/7 and 7/7.
+
+**R1 · report integrity, V1.** Copy the first row from each dense/4096 endpoint, repeat each row five times, preserve the CSV header, then pass this ten-row CSV to `experiment.py --report`. V1 printed “H1: supported in scope endpoints: cdf alias”. Only two independently measured pairs were provided. The archived canonical run has the correct replication design. Owner P01 should reject duplicate observation identities and incomplete primary cells before issuing a registered-study H1 verdict. Require finite positive times and confirm the clean evidence still works. Independent retest pending.
+
+**R1 retest, closed.** V2 experiment.py SHA-256 b5755b8aeed748ddb45f86c058c58bbcf2b063a26b13c9c35929192d487c2f8a. Reconstructed four CSVs using the canonical 210 rows. Unmodified data returned 0 and H1 supported. A duplicate replacing the last record, a missing last record, and a zero-duration first record each returned 2 with an identifying diagnostic. The canonical primary result remains supported in its measured scope.
+
+**V3 recheck.** focus.py SHA-256 f930b440a419c6f62c0603bbc8ed3d8fd9e2e02bb514173c1805a196ccdf9309. Audited its separation of build and steady-state draw timing. Recomputed every win count independently from 112 paired mixed runs, with seven distinct replicates in each cell. Recomputed each usable per-seed component-based prediction from four recorded raw durations and their denominators. The 4096 and 4093 median predictions are 11623 and 10427 draws; the observed grids are nonmonotone and sustained wins begin at 14336 and 16384 draws respectively. The follow-up is appropriately exploratory. Methods review passed.

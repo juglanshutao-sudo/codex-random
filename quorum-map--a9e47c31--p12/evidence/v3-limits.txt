@@ -1,0 +1,7 @@
+Python 3.12.14 | x86_64 | one process
+12/24 repeated a           work=   5000 read_quorums=    1 read_cuts=    1 JSON_bytes=     494 analysis_seconds=0.0002
+12/24 overlapping groups   work=   5000 read_quorums=    3 read_cuts=    1 JSON_bytes=     542 analysis_seconds=0.0012
+7/13                       work=  30000 read_quorums= 1716 read_cuts= 1716 JSON_bytes=  302560 analysis_seconds=0.0104
+8/15                       work=2000000 read_quorums= 6435 read_cuts= 6435 JSON_bytes= 1287556 analysis_seconds=0.0396
+9/17                       work=2000000 read_quorums=24310 read_cuts=24310 JSON_bytes= 5446008 analysis_seconds=0.2155
+10/19                      work=2000000 limit=flat threshold has 92378 minimal sets (limit 40000) seconds=0.0001

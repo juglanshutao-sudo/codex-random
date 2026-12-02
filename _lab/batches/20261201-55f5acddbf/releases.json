@@ -1,0 +1,393 @@
+{
+  "batch_id": "20261201-55f5acddbf",
+  "projects": [
+    {
+      "slot": "P01",
+      "name": "ClockScatter",
+      "category": "F",
+      "path": "clock-scatter--55f5--p01",
+      "owner": "/root/p01",
+      "version": "V3",
+      "code_commit": "b6dbec44326d9898681db06f00b85aa5c6aea4e3",
+      "independent_reviews": [
+        {
+          "agent": "/root/methods",
+          "report": "reviews/P01-methods.md"
+        },
+        {
+          "agent": "/root/replica",
+          "report": "reviews/P01-replica.md"
+        },
+        {
+          "agent": "/root/scholar",
+          "report": "reviews/P01-scholar.md"
+        }
+      ],
+      "exploration": true,
+      "demand_supported": false,
+      "acceptance_evidence": [
+        "evidence/theory.csv",
+        "evidence/frozen/decisions.json",
+        "evidence/study.png"
+      ]
+    },
+    {
+      "slot": "P02",
+      "name": "TurnWitness",
+      "category": "F",
+      "path": "turn-witness--55f5--p02",
+      "owner": "/root/p02",
+      "version": "V3",
+      "code_commit": "54272e27534a07dad7ececbf408fdf831129845b",
+      "independent_reviews": [
+        {
+          "agent": "/root/methods",
+          "report": "reviews/P02-methods.md"
+        },
+        {
+          "agent": "/root/replica",
+          "report": "reviews/P02-replica.md"
+        },
+        {
+          "agent": "/root/scholar",
+          "report": "reviews/P02-scholar.md"
+        }
+      ],
+      "exploration": true,
+      "demand_supported": false,
+      "acceptance_evidence": [
+        "evidence/v3-scaling.json",
+        "evidence/v1-primary.json"
+      ]
+    },
+    {
+      "slot": "P03",
+      "name": "DecayBench",
+      "category": "F",
+      "path": "decay-bench--55f5--p03",
+      "owner": "/root/p03",
+      "version": "V4",
+      "code_commit": "fb4767047e7c7da289e24f1ac28f72aa4473d872",
+      "independent_reviews": [
+        {
+          "agent": "/root/methods",
+          "report": "reviews/P03-methods.md"
+        },
+        {
+          "agent": "/root/replica",
+          "report": "reviews/P03-replica.md"
+        },
+        {
+          "agent": "/root/scholar",
+          "report": "reviews/P03-scholar.md"
+        }
+      ],
+      "exploration": true,
+      "demand_supported": false,
+      "acceptance_evidence": [
+        "evidence/v1/summary.json",
+        "evidence/v3/shape-summary.json",
+        "evidence/v3/measured-crops.json",
+        "evidence/v4/reproduction.txt"
+      ]
+    },
+    {
+      "slot": "P04",
+      "name": "SeatForge",
+      "category": "F",
+      "path": "seat-forge--55f5--p04",
+      "owner": "/root/p04",
+      "version": "V3",
+      "code_commit": "cd9dd1654660596c57aee716a8af43d109f03aa3",
+      "independent_reviews": [
+        {
+          "agent": "/root/methods",
+          "report": "reviews/P04-methods.md"
+        },
+        {
+          "agent": "/root/replica",
+          "report": "reviews/P04-replica.md"
+        },
+        {
+          "agent": "/root/scholar",
+          "report": "reviews/P04-scholar.md"
+        }
+      ],
+      "exploration": true,
+      "demand_supported": false,
+      "acceptance_evidence": [
+        "evidence/frontier-summary.json",
+        "evidence/summary.json"
+      ]
+    },
+    {
+      "slot": "P05",
+      "name": "LogStride",
+      "category": "C",
+      "path": "log-stride--55f5--p05",
+      "owner": "/root/p05",
+      "version": "V3",
+      "code_commit": "93b5281a13d297ec10ce1d1dc149197dae000156",
+      "independent_reviews": [
+        {
+          "agent": "/root/deskqa",
+          "report": "reviews/P05-deskqa.md"
+        }
+      ],
+      "exploration": false,
+      "demand_supported": true,
+      "acceptance_evidence": [
+        "evidence/V3.md",
+        "evidence/V3-joint.json",
+        "evidence/V1.md"
+      ]
+    },
+    {
+      "slot": "P06",
+      "name": "MeterWalk",
+      "category": "C",
+      "path": "meter-walk--55f5--p06",
+      "owner": "/root/p06",
+      "version": "V3",
+      "code_commit": "fc6b68aae029084acef3125a3d9943d780fe92a2",
+      "independent_reviews": [
+        {
+          "agent": "/root/deskqa",
+          "report": "reviews/P06-deskqa.md"
+        }
+      ],
+      "exploration": false,
+      "demand_supported": true,
+      "acceptance_evidence": [
+        "evidence/stages.md",
+        "fixtures/divisions-late.musicxml",
+        "fixtures/volkslied.mxl"
+      ]
+    },
+    {
+      "slot": "P07",
+      "name": "AscenderScope",
+      "category": "C",
+      "path": "ascender-scope--55f5--p07",
+      "owner": "/root/p07",
+      "version": "V4",
+      "code_commit": "9971634f76bd36255d3e284b3f8377a18f1bfab0",
+      "independent_reviews": [
+        {
+          "agent": "/root/deskqa",
+          "report": "reviews/P07-deskqa.md"
+        }
+      ],
+      "exploration": false,
+      "demand_supported": true,
+      "acceptance_evidence": [
+        "evidence/raster-pair.png",
+        "evidence/v3-aligned.json",
+        "evidence/v3-shifted.json"
+      ]
+    },
+    {
+      "slot": "P08",
+      "name": "LicenseFork",
+      "category": "C",
+      "path": "license-fork--55f5--p08",
+      "owner": "/root/p08",
+      "version": "V3",
+      "code_commit": "59bd4ebc934eca49e6b622adf102b91c23f7eb58",
+      "independent_reviews": [
+        {
+          "agent": "/root/deskqa",
+          "report": "reviews/P08-deskqa.md"
+        }
+      ],
+      "exploration": false,
+      "demand_supported": true,
+      "acceptance_evidence": [
+        "evidence/release-policy-comparison.json",
+        "evidence/stages.md"
+      ]
+    },
+    {
+      "slot": "P09",
+      "name": "Quarterfall",
+      "category": "B",
+      "path": "quarterfall--55f5--p09",
+      "owner": "/root/p09",
+      "version": "V3",
+      "code_commit": "1c661cd0651b110e8402ecc27e0525726c007726",
+      "independent_reviews": [
+        {
+          "agent": "/root/visualqa",
+          "report": "reviews/P09-visualqa.md"
+        }
+      ],
+      "exploration": false,
+      "demand_supported": false,
+      "acceptance_evidence": [
+        "evidence/move-study.png",
+        "evidence/operated.json",
+        "evidence/mobile-study.png"
+      ]
+    },
+    {
+      "slot": "P10",
+      "name": "KerfNest",
+      "category": "D",
+      "path": "kerf-nest--55f5--p10",
+      "owner": "/root/p10",
+      "version": "V4",
+      "code_commit": "0ccb13c2097d0b7d604d3e7c8258545f53a47ecd",
+      "independent_reviews": [
+        {
+          "agent": "/root/visualqa",
+          "report": "reviews/P10-visualqa.md"
+        }
+      ],
+      "exploration": false,
+      "demand_supported": true,
+      "acceptance_evidence": [
+        "evidence/stock.png",
+        "evidence/v3-browser.json",
+        "evidence/v3-exact-stock.json"
+      ]
+    },
+    {
+      "slot": "P11",
+      "name": "Flip Register",
+      "category": "D",
+      "path": "flip-register--55f5--p11",
+      "owner": "/root/p11",
+      "version": "V3",
+      "code_commit": "fee6a29c42d4bafedbada4707c2458e4f5484051",
+      "independent_reviews": [
+        {
+          "agent": "/root/visualqa",
+          "report": "reviews/P11-visualqa.md"
+        }
+      ],
+      "exploration": false,
+      "demand_supported": true,
+      "acceptance_evidence": [
+        "examples/lunar-moth-atlas.zip",
+        "evidence/v3.txt",
+        "evidence/v3-mobile.png"
+      ]
+    },
+    {
+      "slot": "P12",
+      "name": "Mirror Folio",
+      "category": "A",
+      "path": "mirror-folio--55f5--p12",
+      "owner": "/root/p12",
+      "version": "V3",
+      "code_commit": "fee6a29c42d4bafedbada4707c2458e4f5484051",
+      "independent_reviews": [
+        {
+          "agent": "/root/visualqa",
+          "report": "reviews/P12-visualqa.md"
+        }
+      ],
+      "exploration": false,
+      "demand_supported": false,
+      "acceptance_evidence": [
+        "evidence/angle-study.svg",
+        "evidence/v3-editions.json",
+        "evidence/mobile-v3.png"
+      ]
+    },
+    {
+      "slot": "P13",
+      "name": "Trace Lantern",
+      "category": "G",
+      "path": "trace-lantern--55f5--p13",
+      "owner": "/root/p13",
+      "version": "V3",
+      "code_commit": "d09256a8e25e74fcc7b1a4f44d4123454ff70ec6",
+      "independent_reviews": [
+        {
+          "agent": "/root/systemsqa",
+          "report": "reviews/P13-systemsqa.md"
+        }
+      ],
+      "exploration": false,
+      "demand_supported": true,
+      "acceptance_evidence": [
+        "evidence/v3-interleaved.json",
+        "evidence/v1.json"
+      ]
+    },
+    {
+      "slot": "P14",
+      "name": "UnitQuill",
+      "category": "G",
+      "path": "unit-quill--55f5--p14",
+      "owner": "/root/p14",
+      "version": "V4",
+      "code_commit": "0cb890b5834f92868a09284c4920873fe0b8c092",
+      "independent_reviews": [
+        {
+          "agent": "/root/systemsqa",
+          "report": "reviews/P14-systemsqa.md"
+        }
+      ],
+      "exploration": false,
+      "demand_supported": true,
+      "acceptance_evidence": [
+        "evidence/v3-suspension.json",
+        "evidence/v0-oracle.json"
+      ]
+    },
+    {
+      "slot": "P15",
+      "name": "Cultivar Desk",
+      "category": "E",
+      "path": "cultivar-desk--55f5--p15",
+      "owner": "/root/p15",
+      "version": "V3",
+      "code_commit": "68388b47a39f4e6377e7541a648d2a11efdaa047",
+      "independent_reviews": [
+        {
+          "agent": "/root/systemsqa",
+          "report": "reviews/P15-systemsqa.md"
+        }
+      ],
+      "exploration": false,
+      "demand_supported": false,
+      "acceptance_evidence": [
+        "evidence/v3-queue.json",
+        "evidence/holdout.json",
+        "evidence/review-replay.json"
+      ]
+    },
+    {
+      "slot": "P16",
+      "name": "Cam Folio",
+      "category": "F",
+      "path": "cam-folio--55f5--p16",
+      "owner": "/root/p16",
+      "version": "V3",
+      "code_commit": "fee6a29c42d4bafedbada4707c2458e4f5484051",
+      "independent_reviews": [
+        {
+          "agent": "/root/replica",
+          "report": "reviews/P16-replica.md"
+        },
+        {
+          "agent": "/root/scholar",
+          "report": "reviews/P16-scholar.md"
+        },
+        {
+          "agent": "/root/systemsqa",
+          "report": "reviews/P16-systemsqa.md"
+        }
+      ],
+      "exploration": true,
+      "demand_supported": true,
+      "acceptance_evidence": [
+        "evidence/between-rows-report.json",
+        "evidence/study/decisions.json",
+        "docs/peak-equation.md"
+      ]
+    }
+  ]
+}

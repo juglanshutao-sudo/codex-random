@@ -27,6 +27,24 @@ class Files(unittest.TestCase):
             self.assertEqual(before, state.read_bytes())
             self.assertEqual(json.loads(self.cli("inspect", state))["text"], "甲梅林")
 
+    def test_one_transaction_for_scattered_mail(self):
+        with tempfile.TemporaryDirectory() as folder:
+            work=Path(folder)
+            logs=Path('examples/replay')
+            seed,lin,mei=(logs/n for n in ('base-log.json','lin-delta.json','mei-delta.json'))
+            snapshot=work/'reader.json'
+            self.cli('new',snapshot,'--doc','harbor-notes','--actor','reader')
+            before=snapshot.read_bytes()
+            conflicted=json.loads(lin.read_text())
+            conflicted['ops'][0]['char']='X'
+            bad=work/'conflict.json'
+            bad.write_text(json.dumps(conflicted))
+            self.cli('import',snapshot,mei,lin,seed,bad,ok=False)
+            self.assertEqual(before,snapshot.read_bytes())
+            self.cli('import',snapshot,mei,lin,seed,mei)
+            self.assertEqual(self.cli('text',snapshot).decode(),'甲梅林')
+            self.assertFalse(json.loads(self.cli('inspect',snapshot))['pending'])
+
     def test_storage_concurrent_edits_and_source_bytes(self):
         with tempfile.TemporaryDirectory() as tmp:
             state = Path(tmp, "doc.json")

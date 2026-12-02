@@ -1,0 +1,19 @@
+Deb Delta | different package bytes
+left: 'examples/before.deb'  'lantern-checks' '1'  sha256 eb97b4bc8b4c5692625e5874dddbcd0deac0b4e9441caced25563beedc0be9c7
+  MD5 manifest present, 3 declarations, 1 unlisted files
+  integrity: {"issue": "mismatch", "line": 2, "path": "/usr/share/checks/b", "source": "md5sums"}
+  integrity: {"issue": "mismatch", "line": 3, "path": "/usr/share/checks/c", "source": "md5sums"}
+    '/usr/share/checks/b': declared 00000000000000000000000000000000, computed 3b5d5c3712955042212316173ccf37be
+    '/usr/share/checks/c': declared 00000000000000000000000000000000, computed 2cd6ee2c70b0bde53fbe6cac3c8b8bb1
+right: 'examples/after.deb'  'lantern-checks' '1'  sha256 18901a1ba34f3ccf40ba6a306e437571410cb0ceb87e4145a14cc69dd58d6ae6
+  MD5 manifest present, 3 declarations, 1 unlisted files
+  integrity: {"issue": "mismatch", "line": 2, "path": "/usr/share/checks/d", "source": "md5sums"}
+  integrity: {"issue": "mismatch", "line": 3, "path": "/usr/share/checks/a", "source": "md5sums"}
+    '/usr/share/checks/d': declared 00000000000000000000000000000000, computed e29311f6f1bf1af907f9ef9f44b8328b
+    '/usr/share/checks/a': declared 00000000000000000000000000000000, computed 60b725f10c9c85c70d97880dfe8191b3
+First differing package byte: 122 (zero-based)
+introduced-mismatch  '/usr/share/checks/a'  match (md5sums lines 1) -> mismatch (md5sums lines 3)
+repaired-mismatch  '/usr/share/checks/b'  mismatch (md5sums lines 2) -> match (md5sums lines 1)
+mismatch-no-longer-verifiable  '/usr/share/checks/c'  mismatch (md5sums lines 3) -> undeclared (md5sums lines none)
+newly-observed-mismatch  '/usr/share/checks/d'  undeclared (md5sums lines none) -> mismatch (md5sums lines 2)
+control-content  'control /md5sums#1'  {"fields": {"sha256": ["a61eda75779aae101db72f92515173f64ad824612cc9f04d35c9d0e567ca6086", "5fc3e41de040c3862edefc0e209c2ae366936b300a5051e02836b8b5109597eb"]}, "header_offsets": [1536, 1536]}

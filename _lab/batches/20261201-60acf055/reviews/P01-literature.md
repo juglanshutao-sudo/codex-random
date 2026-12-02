@@ -18,3 +18,21 @@ python3 -B /tmp/review-60-literature-P01/probe.py /workspace/review60/V1-P01 /tm
 ## 审查结论
 
 研究问题与文献比较通过。公开的 12 组仅支持所选初态、相同提案预算、相同绝对阈值和观测至 320 步的排序，不能给截尾磁化时间的精确值。未发现需要更正的 V1 研究结论。L01-1（可选增强）为在说明或测试中补上上述正温闭式，可给首次读者一个独立核查 156 步的办法，无需扩大研究域。
+
+## V3 独立复测
+
+最终快照 `b71cf88733037a25d983aa9c1e84e0d04638f445`。L01-1 已落实。重新生成的奇环解析报告与交付件逐字节相同。主实验仍有 12/12 个能量先入带、5 个磁化截尾，15,408 行曲线的三个时间列复算相符。补充 700 步实验由另一程序从自旋元组的局部能量差构建 SciPy 稀疏算子，用 50 位精度另求热浴磁化闭式。热浴在 4、6、8 自旋各于 332、499、665 步入带，数值曲线与闭式的最大差低于 9.03×10⁻¹⁵。Metropolis 在 6、8 自旋各于 331、419 步入带。补充观测恰能解析原先五个截尾值。边界复测在相邻浮点阈值 0.49999999999999994 和 0.5 分别得 Metropolis TV 截尾和第 4 步入带。
+
+在以下命令中令 `S=/workspace/review60/V3-P01`、`T=/tmp/review-60-literature-P01`。所有数据写入临时目录。
+
+```sh
+python3 -B "$S/spin_window.py" -L 5 --initial 10110 --beta-j 0.45 --steps 63 --out "$T/v3odd"
+python3 -B "$T/probe.py" "$S" "$T/v3odd"
+python3 -B "$S/analytic_check.py" "$T/v3odd" > "$T/v3odd.csv"
+cmp "$T/v3odd.csv" "$S/evidence/analytic-odd.csv"
+python3 -B "$S/spin_window.py" -L 5 --beta-j 0 --epsilon 0.49999999999999994 --steps 60 --out "$T/v3below"
+python3 -B "$S/spin_window.py" -L 5 --beta-j 0 --epsilon 0.5 --steps 60 --out "$T/v3equal"
+python3 -B "$T/extended.py" "$S"
+```
+
+最终裁定：研究问题、文献、原始及补充结论通过。对正温度临界值，文稿准确把保护带称作经验筛查；本次接受限于所报告的有限时间与有限环。

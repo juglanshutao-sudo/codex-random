@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "name": "Split pockets",
+  "universes": 1,
+  "entries": [
+    {
+      "kind": "fixture",
+      "id": "P2",
+      "label": "Original field example",
+      "location": "Stage right",
+      "universe": 1,
+      "size": 2,
+      "start": null,
+      "fixed": false
+    },
+    {
+      "kind": "fixture",
+      "id": "P3",
+      "label": "Original field example",
+      "location": "Stage right",
+      "universe": 1,
+      "size": 3,
+      "start": null,
+      "fixed": false
+    },
+    {
+      "kind": "reserve",
+      "id": "BRIDGE",
+      "label": "Original field example",
+      "location": "Stage right",
+      "universe": 1,
+      "size": 1,
+      "start": 4,
+      "fixed": true
+    },
+    {
+      "kind": "reserve",
+      "id": "HOUSE",
+      "label": "Original field example",
+      "location": "Stage right",
+      "universe": 1,
+      "size": 506,
+      "start": 7,
+      "fixed": true
+    }
+  ]
+}

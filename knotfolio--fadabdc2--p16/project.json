@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "slot": "P16",
+  "project_id": "20261201-fadabdc2-P16",
+  "batch_id": "20261201-fadabdc2",
+  "title": "Knotfolio",
+  "path": "knotfolio--fadabdc2--p16",
+  "category": "D",
+  "owner": "/root/p16",
+  "audience": "结绳图谱创作者",
+  "main_user_action": "编写多股辫子的交叉谱，校验末端顺序，导出可重印的编织指令",
+  "core_mechanism": "读取Artin辫群生成元序列，以逐交叉编译跟踪股线身份、上下关系和逆向解编",
+  "inputs_outputs": "股数与交叉词→穿行图SVG、逐股轨迹及逆谱",
+  "version": "V3",
+  "status": "已完成",
+  "research": false,
+  "demand_driven": true,
+  "code_commit": "606b8968291ff83cc3f1d1ebee70a71c9a4b1f4a",
+  "run": "python3 -B knotfolio.py examples/undertow.json undertow-packet",
+  "verify_command": "python3 -B verify.py && python3 -B verify_print.py",
+  "demo": "evidence/undertow-make.pdf",
+  "evidence": "evidence/recovery/row-22.pdf",
+  "stages": "docs/stages.md",
+  "review": "docs/review.md",
+  "reviews": [
+    {
+      "reviewer": "/root/audit_epsilon",
+      "initial_record": "docs/reviews/P16-epsilon.md",
+      "record": "docs/reviews/P16-epsilon-final.md",
+      "source_commit": "606b8968291ff83cc3f1d1ebee70a71c9a4b1f4a"
+    }
+  ],
+  "result": "同一自由端顺序可能在第 10 和 22 行出现；借最后一次交叉可确定恢复点，输出制作、拆编和 A6 书签。",
+  "limitation": "核验了 PDF 栅格与指令，还没有实物编织与张力测试。"
+}

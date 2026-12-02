@@ -1,0 +1,29 @@
+{
+  "replicates": 512,
+  "raw_rows": 28672,
+  "H1": {
+    "supported": true,
+    "white_m8_variance_ratio": 0.44376122497374776
+  },
+  "H2": {
+    "supported": true,
+    "worst_abs_relative_bias": 0.02300540302635512,
+    "worst_cell": [
+      "white",
+      32,
+      "aligned"
+    ],
+    "passing_cells": 12,
+    "total_cells": 12
+  },
+  "H3": {
+    "supported": true,
+    "m16_aligned_min": 5,
+    "m16_overlap_min": 73,
+    "m32_max_pairs": 0
+  },
+  "H4": {
+    "supported": true,
+    "max_offset_delta": 1.4432899320127035e-14
+  }
+}

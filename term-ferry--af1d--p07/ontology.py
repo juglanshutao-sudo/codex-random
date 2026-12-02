@@ -213,6 +213,16 @@ def resolve(ontology, identifier):
             stack.append(visit(child))
     target = next(iter(endpoints)) if not reasons and len(endpoints) == 1 else None
     status = 'review' if target is None else ('current' if target == identifier else 'migrated')
+    candidate_details = []
+    for role, identifiers in (('endpoint', endpoints), ('consider', suggestions)):
+        for value in identifiers:
+            alias = ontology.aliases.get(value)
+            primary = alias.target if alias else value
+            term = ontology.terms.get(primary)
+            state = 'unknown' if term is None else ('obsolete' if term.obsolete else 'current')
+            candidate_details.append({'role': role, 'id': value, 'primary_id': primary if term else None,
+                                      'state': state, 'name': term.name if term else '',
+                                      'namespace': term.namespace if term else ''})
     return {'input_id': identifier, 'status': status, 'target': target, 'reasons': list(reasons),
             'endpoints': list(endpoints), 'suggestions': list(suggestions), 'nodes': nodes,
-            'edges': edges, 'cycles': cycles}
+            'edges': edges, 'cycles': cycles, 'candidate_details': candidate_details}

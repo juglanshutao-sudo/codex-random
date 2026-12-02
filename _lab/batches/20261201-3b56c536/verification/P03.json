@@ -1,0 +1,16 @@
+{
+  "slot": "P03",
+  "project": "projects/rounded-bootstrap-coverage--3b56c536--p03",
+  "commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "tree": "fdf61af18aa5fae16b7368910d9f4a0bf76ac7ed",
+  "verify_argv": [
+    "python",
+    "-B",
+    "verify.py"
+  ],
+  "returncode": 0,
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "utc": "2026-12-02T02:14:20.468200+00:00",
+  "output": "PASS: 2187 discrete sample sequences and all 84 released population probabilities\nn=15 continuous sign coverage: exact 0.964844, empirical 0.968\nn=51 continuous sign coverage: exact 0.951126, empirical 0.948\nPASS: enumeration, sign theory, boundary cases, input validation, paired data and full release replay\n"
+}

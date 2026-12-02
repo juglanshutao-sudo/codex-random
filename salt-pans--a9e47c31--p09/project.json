@@ -1,0 +1,29 @@
+{
+  "project_id": "20261201-a9e47c31-P09",
+  "batch_id": "20261201-a9e47c31",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "category": "B",
+  "purpose": "经营分级蒸发盐田",
+  "main_user_action": "经营分级蒸发盐田",
+  "core_mechanism": "有限轮次在相邻池间搬运盐水，守恒输送与饱和析晶，竞争订单",
+  "inputs_outputs": "天气与行动→订单达成、回放和得分",
+  "project_path": "salt-pans--a9e47c31--p09",
+  "title": "潮间盐田 · Salt Pans",
+  "claim_event_id": "f5e23a0c-a579-441e-8a22-ed9caed257b3",
+  "research": false,
+  "claim_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
+  "status": "已通过独立评审与复验",
+  "version": "V3",
+  "run": "python3 -m http.server 4109 --bind 127.0.0.1",
+  "demo": "evidence/season-demo.webm",
+  "review": "docs/review-p10.md",
+  "reviews": [
+    "docs/review-p10.md"
+  ],
+  "value_evidence": "evidence/design.md",
+  "format": "浏览器经营游戏",
+  "review_baseline": "5951b4c",
+  "summary": "在十二天内选择泵送、耙盐和发货的时机，查看盐水守恒与天气怎样影响交付。",
+  "source_and_evidence": "同目录版本；复验报告绑定提交或代码 SHA-256"
+}

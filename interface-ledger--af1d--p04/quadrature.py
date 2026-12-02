@@ -37,7 +37,11 @@ class Result:
 def gl2(f: Function, a: float, b: float) -> float:
     half = (b - a) / 2
     mid = a + half
-    return half * (f(mid - half * OFFSET) + f(mid + half * OFFSET))
+    left = mid - half * OFFSET
+    right = mid + half * OFFSET
+    if not a < left < right < b:
+        raise ValueError(f"panel [{a}, {b}] cannot represent two distinct interior nodes")
+    return half * (f(left) + f(right))
 
 
 def scored(f, a, b, coarse):

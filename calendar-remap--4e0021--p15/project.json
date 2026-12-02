@@ -1,0 +1,44 @@
+{
+  "project_id": "20261201-heliograph-4e0021-P15",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P15",
+  "title": "Calendar Remap",
+  "category": "F",
+  "owner": "/root/calendar",
+  "purpose": "For climate analysts aggregating quantities defined over incompatible model calendars.",
+  "main_user_action": "Transfer interval totals or means between explicitly bounded calendars, inspect conservation, coverage and unobserved intervals.",
+  "core_mechanism": "Intersect bounded intervals using exact rational year fractions, preserve totals or interval means on observed support, and trace selected outputs to individual inputs.",
+  "inputs_outputs": "Binned CF-style data plus source/target calendar definitions → rebinned series, mass budget and coverage.",
+  "project_path": "calendar-remap--4e0021--p15",
+  "status": "completed",
+  "version": "V3",
+  "keywords": [
+    "CF conventions",
+    "NetCDF3",
+    "climate model",
+    "calendar conversion",
+    "interval overlap",
+    "conservative rebinning"
+  ],
+  "run": "python calendar_remap.py examples/forcing.nc rain --calendar proleptic_gregorian --years 2000 2000 --out /tmp/calendar-rain-run",
+  "demo": "examples/rain-leap/series.nc",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/tests.txt",
+    "evidence/comparison.txt",
+    "examples/rain-leap/budget.json",
+    "examples/temperature-monthly/budget.json",
+    "evidence/v2-replay.txt",
+    "evidence/v2-tests.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-rain-trace.json",
+    "evidence/v3-boundaries.json"
+  ],
+  "review": "reviews/final.md",
+  "name": "Calendar Remap",
+  "validated_revision": "29b70d54e3822c98b87cebe5edf8bb322e071432",
+  "independent_reviews": [
+    "reviews/final.md",
+    "reviews/independent.md"
+  ]
+}

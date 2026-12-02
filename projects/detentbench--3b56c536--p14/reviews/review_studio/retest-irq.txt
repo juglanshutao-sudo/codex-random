@@ -1,0 +1,4 @@
+explicit boundary case 0 [0, 4, 1, 3, [(2, 5, 4, 1, '00', '00', 0, 4)]]
+explicit boundary case 1 [0, 0, 0, 0, [(0, 2, 0, 0, '11', '11', 0, 0), (3, 9, 0, 0, '11', '11', 0, 0)]]
+agreed with clock-by-clock oracle: 47 capture cases, seed 20071202
+touching windows 2 detentbench.py: error: blackout intervals must be disjoint, with distinct service boundaries

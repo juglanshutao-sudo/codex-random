@@ -1,0 +1,39 @@
+{
+  "command_output": "42",
+  "stripped_without_companion": "??:0",
+  "match": {
+    "schema": 1,
+    "entries": [
+      {
+        "binary": "release/meter",
+        "binary_sha256": "0319a6362f5df3e9dad025d1cb23acb318d4dfae46fe85edcb71ef4b7ddc5c02",
+        "build_id": "7564fd8042d977f317ca10cce83bbf40e5b5ab4e",
+        "debuglink": "meter.debug",
+        "debuglink_crc32": "0bbf8848",
+        "candidates": [
+          {
+            "path": "incoming/right.debug",
+            "sha256": "b006f5680b271556f9d35656bcd404e4bb73511223669d87a0a5016db794a83a",
+            "reason": "match"
+          },
+          {
+            "path": "older/meter.debug",
+            "sha256": "279585bbab1f2dae90ccffcc574a175bf1804aabc987b0909409038693e327c0",
+            "reason": "build ID differs"
+          }
+        ],
+        "status": "matched",
+        "member": ".build-id/75/64fd8042d977f317ca10cce83bbf40e5b5ab4e.debug",
+        "debug_sha256": "b006f5680b271556f9d35656bcd404e4bb73511223669d87a0a5016db794a83a"
+      }
+    ]
+  },
+  "resolved": [
+    {
+      "address": "0x401126",
+      "function": "scale_ticks",
+      "source": "/src/meter.c:4",
+      "resolved": true
+    }
+  ]
+}

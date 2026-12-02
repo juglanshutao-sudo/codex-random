@@ -1,0 +1,95 @@
+{
+  "program": "912b6d1e4a2292129e86722b83ae562b951d34687d746e659ac574efd882cf38",
+  "search": "exhaustive",
+  "limit": 10000,
+  "status": "found",
+  "fork": {
+    "pc": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "prefix": [
+      {
+        "send": "Editor",
+        "receive": "Dispatch",
+        "channel": "open"
+      }
+    ],
+    "branches": {
+      "deadlock": {
+        "format": "rendeztrace-witness-1",
+        "program": "912b6d1e4a2292129e86722b83ae562b951d34687d746e659ac574efd882cf38",
+        "outcome": "deadlock",
+        "events": [
+          {
+            "send": "Editor",
+            "receive": "Dispatch",
+            "channel": "open"
+          },
+          {
+            "send": "Dispatch",
+            "receive": "Display",
+            "channel": "job"
+          },
+          {
+            "send": "Clock",
+            "receive": "Recorder",
+            "channel": "tick"
+          }
+        ],
+        "pc": [
+          1,
+          2,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "complete": {
+        "format": "rendeztrace-witness-1",
+        "program": "912b6d1e4a2292129e86722b83ae562b951d34687d746e659ac574efd882cf38",
+        "outcome": "complete",
+        "events": [
+          {
+            "send": "Editor",
+            "receive": "Dispatch",
+            "channel": "open"
+          },
+          {
+            "send": "Dispatch",
+            "receive": "Worker",
+            "channel": "job"
+          },
+          {
+            "send": "Worker",
+            "receive": "Dispatch",
+            "channel": "ready"
+          },
+          {
+            "send": "Dispatch",
+            "receive": "Display",
+            "channel": "job"
+          },
+          {
+            "send": "Clock",
+            "receive": "Recorder",
+            "channel": "tick"
+          }
+        ],
+        "pc": [
+          1,
+          4,
+          2,
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  }
+}

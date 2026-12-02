@@ -1,0 +1,15 @@
+{
+  "slot": "P11",
+  "project": "projects/salt-negative--3b56c536--p11",
+  "commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "tree": "21543e1c2686c9693cacf25e881eb6cb3b67aee5",
+  "verify_argv": [
+    "python",
+    "verify.py"
+  ],
+  "returncode": 0,
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "utc": "2026-12-02T02:14:29.618064+00:00",
+  "output": "{\n  \"identical_files\": 15,\n  \"validated_launch_endings\": 8109,\n  \"causally_validated_deposits\": 2520,\n  \"controlled_mask_jaccard\": [\n    0.019417,\n    0.020656,\n    0.016949\n  ],\n  \"expected_rejections\": [\n    \"invalid parent\",\n    \"outside printing area\",\n    \"duplicate\",\n    \"step bound\",\n    \"nonempty destination\",\n    \"truncated archive\",\n    \"zero target\",\n    \"swapped seed mask\",\n    \"launch attachment mismatch\",\n    \"early timeout\"\n  ],\n  \"partial_exit\": 2,\n  \"rerendered_pigment_scores\": 2\n}\n"
+}

@@ -1,0 +1,24 @@
+{
+  "sample_rate_hz": 8000,
+  "channel": 1,
+  "duration_s": 1.26,
+  "baseline": {
+    "status": "ok",
+    "t20_s": 2.740068938839658,
+    "slope_db_s": -21.897259280420993,
+    "r2": 0.7772861530368929,
+    "fit_start_s": 0.059375,
+    "fit_end_s": 0.77975
+  },
+  "compensated": {
+    "status": "ok",
+    "t20_s": 0.7195955279778364,
+    "slope_db_s": -83.38017353805456,
+    "r2": 0.9995962263030899,
+    "fit_start_s": 0.058375,
+    "fit_end_s": 0.2915,
+    "noise_db_re_peak_sample": -43.76731650058589,
+    "intersection_s": 0.40790918787371533,
+    "endpoint_margin_db": 9.916229957012083
+  }
+}

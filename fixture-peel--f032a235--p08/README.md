@@ -42,3 +42,7 @@ python -B -m unittest -v
 1. IBIS 的 legacy 双端口数据顺序为 11、21、12、22；规范给出参数行默认值、顺序及噪声段识别方法。本工具限于传统共同阻抗文件，2.x 的混模和端口参考数据仍有差距。[IBIS Touchstone 规范，第 7–10、25 页](https://www.ibis.org/touchstone_ver2.1/touchstone_ver2_1.pdf)
 2. scikit-rf Networks 教程以网络逆级联检验恢复值。本项目用独立的六波方程产生测量值；scikit-rf 还支持多端口、复杂互联和阻抗适配。外部样本的 Git blob 为 `70234dfc515caaf98bd050da97520f1e0eb91b01`，可用 `git hash-object examples/bench/ind.s2p` 核对。[网络级联教程](https://scikit-rf.readthedocs.io/en/latest/tutorials/Networks.html#cascading-and-de-embedding) · [原始双端口文件](https://github.com/scikit-rf/scikit-rf/blob/master/skrf/data/ind.s2p)
 3. Keysight 的 Calibration Plane Manager 向用户询问夹具所接 VNA 端口及是否反转，指出其自建夹具文件的端口 1 靠分析仪。这里把同一决策编码为每侧必填的文件端口号。仪器软件还可把修正应用到校准集；本 CLI 只处理离线数据文件。[Keysight Cal Plane Manager，Apply De-embedding](https://helpfiles.keysight.com/csg/e5055a/S3_Cals/Cal_Plane_Manager.htm)
+
+### 从测量端误差估算 DUT 端误差
+
+quality.csv 的 noise_gain 是小扰动下从测量矩阵到 DUT 矩阵的最坏局部增益，两端均使用 Frobenius 范数。例如两侧匹配衰减器幅度为 0.22、0.03 时，S22 测得的幅度误差会放大 1/0.03²，即约 1111 倍，精确恢复零 S21 也会有这种敏感性。指定 `--max-noise-gain 100` 可把这些点列为失败并保留诊断，默认只报告数值。估算固定夹具参数并线性化测量噪声，夹具校准误差须另行评估。用 `python -B examples/check_sensitivity.py` 比较解析式与对四个散射量分别做的中心差分。[实测对照](evidence/v3-sensitivity.txt)

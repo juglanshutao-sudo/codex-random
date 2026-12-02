@@ -1,0 +1,145 @@
+{
+  "census": {
+    "max_abs_published_priority_error": "2.327285509538756E-7",
+    "ranks": [
+      51,
+      445
+    ],
+    "reference_ranks": 395,
+    "reference_states": 50
+  },
+  "examples": {
+    "grid_overestimate": {
+      "adjacent": 2,
+      "boundary": [
+        2,
+        1
+      ],
+      "exact": 1,
+      "house": 5,
+      "pop": [
+        2,
+        4,
+        4
+      ],
+      "route": [
+        1,
+        0
+      ]
+    },
+    "grid_same_state": {
+      "adjacent": null,
+      "boundary": [
+        2,
+        2
+      ],
+      "exact": 1,
+      "house": 7,
+      "pop": [
+        2,
+        2,
+        3
+      ],
+      "route": [
+        0,
+        1
+      ]
+    },
+    "skew_same_state": {
+      "adjacent": null,
+      "boundary": [
+        3,
+        3
+      ],
+      "exact": 12,
+      "house": 5,
+      "pop": [
+        4,
+        4,
+        8,
+        32
+      ],
+      "route": [
+        3,
+        2
+      ]
+    }
+  },
+  "families": {
+    "equal": {
+      "cases": 140,
+      "direct_mismatch": 0,
+      "match": 140,
+      "oracle_mismatch": 0
+    },
+    "grid": {
+      "cases": 29478,
+      "direct_mismatch": 0,
+      "match": 24569,
+      "oracle_mismatch": 0,
+      "overestimate": 454,
+      "same_state": 4455
+    },
+    "near": {
+      "cases": 140,
+      "direct_mismatch": 0,
+      "match": 140,
+      "oracle_mismatch": 0
+    },
+    "skew": {
+      "cases": 140,
+      "direct_mismatch": 0,
+      "match": 71,
+      "oracle_mismatch": 0,
+      "same_state": 69
+    }
+  },
+  "radius_histogram": {
+    "equal": {
+      "1": 120,
+      "2": 9,
+      "3": 7,
+      "4": 3,
+      "5": 1
+    },
+    "grid": {
+      "1": 16665,
+      "2": 7771,
+      "3": 2926,
+      "4": 1205,
+      "5": 565,
+      "6": 221,
+      "7": 98,
+      "8": 26,
+      "9": 1
+    },
+    "near": {
+      "1": 124,
+      "2": 8,
+      "3": 3,
+      "4": 4,
+      "None": 1
+    },
+    "skew": {
+      "1": 81,
+      "10": 2,
+      "11": 1,
+      "12": 2,
+      "13": 1,
+      "15": 2,
+      "17": 1,
+      "18": 1,
+      "19": 2,
+      "2": 9,
+      "20": 2,
+      "21": 2,
+      "3": 6,
+      "4": 5,
+      "5": 5,
+      "6": 5,
+      "7": 4,
+      "8": 4,
+      "9": 5
+    }
+  }
+}

@@ -1,0 +1,30 @@
+Aquarium [place-aqucl] | 138 pathway records | 1 directed pairs
+Closed pathways: aqucl-000, aqucl-001
+Step-free policy: {"allow_moving": false, "max_slope": 0.083, "min_width_m": 0.8}
+door-aqucl-atlanticelev -> 70043  unrestricted modeled→no_route (lost)  step_free conditional→no_route (lost)  
+  unrestricted before  modeled
+    aqucl-001 (elevator) → node-925-lobby [level_-1_lobby] L (Lobby) 
+    aqucl-111 (walkway) → node-aqucl-atlfareunpaid [level_-1_lobby]  
+    aqucl-100 (fare gate) → node-aqucl-atlfarepaid [level_-1_lobby]  
+    aqucl-088 (walkway) → node-923-lobby [level_-1_lobby] Track 1 inbound 
+    aqucl-004 (elevator) → node-923-platform [level_-2_platform] P (Platform) 
+    aqucl-035 (walkway) → 70043 [level_-2_platform] Track 1 - Inbound/Government Center 
+    Time: 120 reported seconds; 4 untimed edges
+  unrestricted after  no_route
+    Reached: door-aqucl-atlanticelev
+    Boundary: [{"pathway": "aqucl-001", "start": "door-aqucl-atlanticelev", "end": "node-925-lobby", "reasons": ["closed"]}]
+    Inbound-only boundary links: aqucl-000
+  step_free before  conditional
+    aqucl-001 (elevator) → node-925-lobby [level_-1_lobby] L (Lobby) width_unreported
+    aqucl-111 (walkway) → node-aqucl-atlfareunpaid [level_-1_lobby]  width_unreported
+    aqucl-100 (fare gate) → node-aqucl-atlfarepaid [level_-1_lobby]  width_unreported
+    aqucl-088 (walkway) → node-923-lobby [level_-1_lobby] Track 1 inbound width_unreported
+    aqucl-004 (elevator) → node-923-platform [level_-2_platform] P (Platform) width_unreported
+    aqucl-035 (walkway) → 70043 [level_-2_platform] Track 1 - Inbound/Government Center width_unreported
+    Time: 120 reported seconds; 4 untimed edges
+  step_free after  no_route
+    Reached: door-aqucl-atlanticelev
+    Boundary: [{"pathway": "aqucl-001", "start": "door-aqucl-atlanticelev", "end": "node-925-lobby", "reasons": ["closed"]}]
+    Inbound-only boundary links: aqucl-000
+unrestricted lost=1 gained=0 downgraded=0 upgraded=0 rerouted=0
+step_free lost=1 gained=0 downgraded=0 upgraded=0 rerouted=0

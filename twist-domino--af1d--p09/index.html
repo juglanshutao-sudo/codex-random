@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f2e7"><title>Twist Domino · Ribbon duel</title><link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="board.js"></script><script defer src="game.js"></script></head>
+<body><main>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 58 48"><path d="M7 33 23 10c4-6 11-6 15 0l13 19c5 8-3 15-10 10L19 20" fill="none" stroke="#245957" stroke-width="7" stroke-linejoin="round"/><path d="m9 32 8-12c2-3 4-3 7 0l13 13" fill="none" stroke="#d86943" stroke-width="7" stroke-linecap="round"/></svg><h1>Twist Domino<span>.</span></h1></div><nav><button id="rules">How to play</button><button id="new">New match</button></nav></header>
+<section class="game">
+<div class="play-area">
+<section class="table" aria-label="Circuit board">
+<div class="table-head"><div><div class="minor"><i></i> LIVE TABLE</div><h2 id="board-title">Your circuit</h2></div><div class="tabs" aria-label="View a circuit"><button id="board-you" aria-pressed="true">You</button><button id="board-rival" aria-pressed="false">Spindle</button></div></div>
+<div id="art"></div>
+<div class="table-foot"><div class="legend"><span><b class="swatch anchor"></b>Anchor</span><span><b class="swatch next"></b>Next slot</span></div><span id="progress"></span></div>
+</section>
+<section class="market" aria-labelledby="draft-title"><div class="section-top"><h2 id="draft-title">Draft a ribbon</h2><span id="packet" class="kicker"></span></div>
+<p class="explain" id="draft-help">Select a tile, orient its ends, then place it on your circuit.</p>
+<div class="rack" id="rack" aria-labelledby="draft-title"></div>
+<div class="actions"><div class="orientation"><button id="reverse" aria-pressed="false"><span aria-hidden="true">⇄</span> Reverse</button><button id="swap" aria-pressed="false"><span aria-hidden="true">⇅</span> Swap lanes</button></div><button id="place" class="primary">Place ribbon <span aria-hidden="true">→</span></button></div>
+</section>
+</div>
+<aside>
+<button id="study" class="study">Study this packet</button><section class="score"><div class="section-top"><h2>Scoreboard</h2><span class="kicker">PTS</span></div><div class="score-row"><div><i class="player-mark"></i>You</div><strong id="score-you">00</strong></div><div class="score-row"><div><i class="rival-mark"></i>Spindle</div><strong id="score-rival">00</strong></div></section>
+<section class="join"><div class="section-top"><h2>Junction</h2><span id="gain" class="gain"></span></div><div class="compare" id="compare"></div><p id="join-note"></p></section>
+<section class="log"><div class="section-top"><h2>Match log</h2><button id="open-replay" class="text-btn">Replay ↗</button></div><ol id="log"></ol></section>
+</aside>
+</section>
+<footer><span id="seed-display"></span><span id="save-status">Saved on this device</span></footer>
+<div class="sr" role="status" aria-live="polite" id="announce"></div>
+</main>
+<dialog id="dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="dialog-content"></div></dialog>
+</body></html>

@@ -1,0 +1,234 @@
+{
+  "batch_id": "20261201-a27f6d49",
+  "method": "从同一已提交版本用 git archive 分别提取 16 个项目，每项在单独临时目录运行测试。逐项核对登记标识、评审状态、演示及评审路径。",
+  "records": [
+    {
+      "slot": "P01",
+      "code_version": "585eb0a46e6454ce7cd03f78804deb99889b8c18",
+      "tested_from_commit": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "project_tree": "8afff7c89685e635b980c46fd68f30e2f96afbc8",
+      "tests": [
+        {
+          "command": "python -B verify.py",
+          "exit": 0,
+          "output": "Nonlinear run + budget + predicted cost checks: 2220\nUnrestricted shortest-path and static exhaustive cases: 370 each\nIndependent homogeneous binomial formula checks: 231"
+        },
+        {
+          "command": "python -B uncertainty.py verify",
+          "exit": 0,
+          "output": "Exhaustive 24-step two-cut optimal expected numerators: 110 of 110\nOperational replay checks over distinct selected calibrated layouts and onsets: 8884"
+        }
+      ]
+    },
+    {
+      "slot": "P02",
+      "code_version": "9e5356cc9eba6d2ff60f1d471e1057b964c0bdd5",
+      "tested_from_commit": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "project_tree": "2acaa9f7710d086a31256fb90e9acb0d88b6e93c",
+      "tests": [
+        {
+          "command": "python -B -m unittest discover -v",
+          "exit": 0,
+          "output": "test_chunk_and_replacement_boundaries (test_runsort.RunTests.test_chunk_and_replacement_boundaries) ... ok\ntest_external_tie_breaker_is_preserved (test_runsort.RunTests.test_external_tie_breaker_is_preserved) ... ok\ntest_initial_runs_match_independent_scan (test_runsort.RunTests.test_initial_runs_match_independent_scan) ... ok\ntest_int64_extremes_and_regeneration (test_runsort.RunTests.test_int64_extremes_and_regeneration) ... ok\ntest_invalid_budget_and_input_alias (test_runsort.RunTests.test_invalid_budget_and_input_alias) ... ok\ntest_three_way_traffic_singleton_and_ties (test_runsort.RunTests.test_three_way_traffic_singleton_and_ties) ... ok\ntest_truncation_preserves_destination_and_cleans_scratch (test_runsort.RunTests.test_truncation_preserves_destination_and_cleans_scratch) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.157s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P03",
+      "code_version": "08f1da5d6136bcda7ccfad50aeb6bf11b7606db3",
+      "tested_from_commit": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "project_tree": "440f385330377e6614ccfa41015244ecea63aebc",
+      "tests": [
+        {
+          "command": "python -B -m unittest discover -v",
+          "exit": 0,
+          "output": "test_internal_reversal_without_escape (test_study.Metrics.test_internal_reversal_without_escape) ... ok\ntest_natural_plateau_closed_form (test_study.Metrics.test_natural_plateau_closed_form) ... ok\ntest_physical_domain_integration (test_study.Metrics.test_physical_domain_integration) ... ok\ntest_two_point_constant_and_affine (test_study.Metrics.test_two_point_constant_and_affine) ... ok\ntest_uniform_control_can_independently_refute_extended_comparison (test_study.Metrics.test_uniform_control_can_independently_refute_extended_comparison) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.669s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P04",
+      "code_version": "98850344efa3e2058fd8d725807781fcbe4be3d1",
+      "tested_from_commit": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "project_tree": "14f24707c0064d87bb5106ea54e29df28c32d31a",
+      "tests": [
+        {
+          "command": "python -B -m unittest discover -v",
+          "exit": 0,
+          "output": "test_bounds (test_spill.Evaluation.test_bounds) ... ok\ntest_control_shapes (test_spill.Evaluation.test_control_shapes) ... ok\ntest_nested_subtractions (test_spill.Evaluation.test_nested_subtractions) ... ok\ntest_registers_sufficient (test_spill.Evaluation.test_registers_sufficient) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.006s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P05",
+      "code_version": "b0e2dd3bcdcfff0eba239988f43406ce549036c5",
+      "tested_from_commit": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "project_tree": "e1cb880e44593f949e255dce113845c94c1bfd40",
+      "tests": [
+        {
+          "command": "python -B -m unittest discover -v",
+          "exit": 0,
+          "output": "test_default_conflict_refusal_and_scope (test_hexstrata.Workflows.test_default_conflict_refusal_and_scope) ... ok\ntest_duplicate_records_within_file_and_ordered_inputs (test_hexstrata.Workflows.test_duplicate_records_within_file_and_ordered_inputs) ... ok\ntest_eof_only_inspection_and_blank_window (test_hexstrata.Workflows.test_eof_only_inspection_and_blank_window) ... ok\ntest_export_writes_window_bytes_and_selected_source (test_hexstrata.Workflows.test_export_writes_window_bytes_and_selected_source) ... ok\ntest_limits_ranges_and_existing_output_preserved (test_hexstrata.Workflows.test_limits_ranges_and_existing_output_preserved) ... ok\ntest_malformed_records_rejected_even_outside_window (test_hexstrata.Workflows.test_malformed_records_rejected_even_outside_window) ... ok\ntest_report_separates_identical_and_different_overlap_and_holes (test_hexstrata.Workflows.test_report_separates_identical_and_different_overlap_and_holes) ... ok\ntest_streamed_report_can_cross_zip64_limit (test_hexstrata.Workflows.test_streamed_report_can_cross_zip64_limit) ... ok\ntest_verify_replays_image_audit_and_source_hashes (test_hexstrata.Workflows.test_verify_replays_image_audit_and_source_hashes) ... ok\ntest_wrapping_depends_on_record_mode_and_base_resets_between_files (test_hexstrata.Workflows.test_wrapping_depends_on_record_mode_and_base_resets_between_files) ... ok\ntest_zip_is_reproducible_without_filesystem_timestamps (test_hexstrata.Workflows.test_zip_is_reproducible_without_filesystem_timestamps) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 2.322s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P06",
+      "code_version": "aca56b845f9497d8da14cea39b9825ec130d4356",
+      "tested_from_commit": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "project_tree": "a472a6e601afff8fd379d01938d2566b0dd2fd08",
+      "tests": [
+        {
+          "command": "python -B -m unittest discover -v",
+          "exit": 0,
+          "output": "test_complete_pairs (test_ilbm.ExportTests.test_complete_pairs) ... ok\ntest_dynamic_ham_marker_refuses_even_with_static_header (test_ilbm.ExportTests.test_dynamic_ham_marker_refuses_even_with_static_header) ... ok\ntest_existing_export_is_preserved (test_ilbm.ExportTests.test_existing_export_is_preserved) ... ok\ntest_unsupported_and_damaged_files (test_ilbm.ExportTests.test_unsupported_and_damaged_files) ... ok\ntest_index_and_mask_semantics (test_trace.TraceTests.test_index_and_mask_semantics) ... ok\ntest_maximum_packet_source_offsets (test_trace.TraceTests.test_maximum_packet_source_offsets) ... ok\ntest_palette_twins_and_source_address (test_trace.TraceTests.test_palette_twins_and_source_address) ... ok\ntest_reject_mismatched_inputs_and_ledger (test_trace.TraceTests.test_reject_mismatched_inputs_and_ledger) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 2.202s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P07",
+      "code_version": "7f29e873a808f40d3b08a3003e8e92ec4f553ccd",
+      "tested_from_commit": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "project_tree": "b94fbd024946838cd165a541fd76d9cbed225645",
+      "tests": [
+        {
+          "command": "python -B -m unittest discover -v",
+          "exit": 0,
+          "output": "test_cli_exposes_exact_bounds (test_tempo.BoundTests.test_cli_exposes_exact_bounds) ... ok\ntest_extrema_include_mixed_choices (test_tempo.BoundTests.test_extrema_include_mixed_choices) ... ok\ntest_cli_success_and_failure (test_tempo.FileTests.test_cli_success_and_failure) ... ok\ntest_examples_round_trip (test_tempo.FileTests.test_examples_round_trip) ... ok\ntest_invalid_track_events (test_tempo.FileTests.test_invalid_track_events) ... ok\ntest_rejects_truncations (test_tempo.FileTests.test_rejects_truncations) ... ok\ntest_running_status_changes_event_boundaries (test_tempo.FileTests.test_running_status_changes_event_boundaries) ... ok\ntest_unsupported_modes (test_tempo.FileTests.test_unsupported_modes) ... ok\ntest_boundary_integral_and_inverse (test_tempo.TimingTests.test_boundary_integral_and_inverse) ... ok\ntest_conflict_preserves_provenance (test_tempo.TimingTests.test_conflict_preserves_provenance) ... ok\ntest_equal_simultaneous_events (test_tempo.TimingTests.test_equal_simultaneous_events) ... ok\ntest_fractional_inverse_and_signed_residual (test_tempo.TimingTests.test_fractional_inverse_and_signed_residual) ... ok\ntest_filter_precedes_conflict_and_format_zero_is_canonical (test_tempo.TrackPolicyTests.test_filter_precedes_conflict_and_format_zero_is_canonical) ... ok\ntest_unique_off_conductor_tempo_is_visible_even_when_ignored (test_tempo.TrackPolicyTests.test_unique_off_conductor_tempo_is_visible_even_when_ignored) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.243s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P08",
+      "code_version": "91d4fd6502cdc7682cd1cfbf61f183df5ac83cb0",
+      "tested_from_commit": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "project_tree": "8eb239f4fa3a619b837b8de5387428a5ec1b70ed",
+      "tests": [
+        {
+          "command": "python -B -m unittest discover -v",
+          "exit": 0,
+          "output": "test_capsule_and_signed_ring (test_arcbook.ArcbookTest.test_capsule_and_signed_ring) ... ok\ntest_cli_success_and_atomic_stdoutput_on_error (test_arcbook.ArcbookTest.test_cli_success_and_atomic_stdoutput_on_error) ... ok\ntest_exact_skinny_triangle_and_full_turn_gap (test_arcbook.ArcbookTest.test_exact_skinny_triangle_and_full_turn_gap) ... ok\ntest_handles_provenance_and_filter (test_arcbook.ArcbookTest.test_handles_provenance_and_filter) ... ok\ntest_headers_and_limits (test_arcbook.ArcbookTest.test_headers_and_limits) ... ok\ntest_ignores_blocks_and_control_groups (test_arcbook.ArcbookTest.test_ignores_blocks_and_control_groups) ... ok\ntest_input_rejections (test_arcbook.ArcbookTest.test_input_rejections) ... ok\ntest_major_sweeps_have_correct_centers_and_length (test_arcbook.ArcbookTest.test_major_sweeps_have_correct_centers_and_length) ... ok\ntest_quarter_sweep_and_inactive_last_bulge (test_arcbook.ArcbookTest.test_quarter_sweep_and_inactive_last_bulge) ... ok\ntest_repeated_start_and_coincident_straights_keep_provenance (test_arcbook.ArcbookTest.test_repeated_start_and_coincident_straights_keep_provenance) ... ok\ntest_tiny_bulge_signed_lens (test_arcbook.ArcbookTest.test_tiny_bulge_signed_lens) ... ok\ntest_translation_and_winding (test_arcbook.ArcbookTest.test_translation_and_winding) ... ok\ntest_world_axes_and_csv (test_arcbook.ArcbookTest.test_world_axes_and_csv) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.233s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P09",
+      "code_version": "75163167b5c33a4024443fc23ebd6021e6f56a99",
+      "tested_from_commit": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "project_tree": "73988e06746c834378b359299422545b4c7dd648",
+      "tests": [
+        {
+          "command": "node --test tests/core.test.js",
+          "exit": 0,
+          "output": "✔ cargo hand-off leaves a gate occupied until the driver leaves; undo snapshot is exact (2.260188ms)\n✔ movement cannot push a train, enter water, cross a sealed gate, or substitute another cargo (0.727546ms)\n✔ malformed yards, symbols, post-win moves and blocked certificates are rejected (0.801353ms)\n✔ search differentiates resource limit, static deadlock, already solved berth (2.816115ms)\n✔ every original yard has a verified certificate and its known optimum (38.100416ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 165.94156"
+        },
+        {
+          "command": "python -B tests/oracle.py",
+          "exit": 0,
+          "output": "shift 1 independent optimal (pushes, moves) [3, 3]\nshift 2 independent optimal (pushes, moves) [4, 8]\nshift 3 independent optimal (pushes, moves) [9, 23]\nshift 4 independent optimal (pushes, moves) [6, 24]\nshift 5 independent optimal (pushes, moves) [9, 31]\nshift 6 independent optimal (pushes, moves) [12, 32]\nshift 7 independent optimal (pushes, moves) [11, 34]\nshift 8 independent optimal (pushes, moves) [16, 53]\nAll 327 reachable states matched; 176 deadlocks; remaining 151 solvable."
+        },
+        {
+          "command": "python -B tests/browser_flow.py",
+          "exit": 0,
+          "output": "Real Chromium 156.0.8078.79\nUndo reopened gate; impossible route identified; reload restored unfinished shift; restart reset counters; hint remained actionable.\nEditable certificate rejected post-win moves, imported another shift, downloaded verified JSON, stepped, paused, jumped to a closure.\n1 First light Cleared in 3 pushes and 3 moves.\n2 Latch lane Cleared in 4 pushes and 8 moves.\n3 Two bills Cleared in 9 pushes and 23 moves.\n4 Turntable Cleared in 6 pushes and 24 moves.\n5 Cross tide Cleared in 9 pushes and 31 moves.\n6 Dead freight Cleared in 12 pushes and 32 moves.\n7 Third watch Cleared in 11 pushes and 34 moves.\n8 Last departure Cleared in 16 pushes and 53 moves.\n390px touch: move/undo, hint, log tap selection, 44px+ log targets, progress strip hidden, no overflow.\n320px touch: no horizontal overflow."
+        }
+      ]
+    },
+    {
+      "slot": "P10",
+      "code_version": "cebfe216469171e4ea0b763d49ad42e722d74a4a",
+      "tested_from_commit": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "project_tree": "765ac818d90825e291cd716e216337a92aa724b9",
+      "tests": [
+        {
+          "command": "python -B -m unittest discover -v -s tests",
+          "exit": 0,
+          "output": "test_duplicate_spelling_and_closed_form (test_press.PressTest.test_duplicate_spelling_and_closed_form) ... ok\ntest_printable_text_and_escaping (test_press.PressTest.test_printable_text_and_escaping) ... ok\ntest_reject_bad_input_and_export_alias (test_press.PressTest.test_reject_bad_input_and_export_alias) ... ok\ntest_seed_lock_and_bytes (test_press.PressTest.test_seed_lock_and_bytes) ... ok\ntest_variant_reopen_rejoin (test_press.PressTest.test_variant_reopen_rejoin) ... ok\ntest_editor_strips_empty_trailing_reason (test_workshop.ProofTest.test_editor_strips_empty_trailing_reason) ... ok\ntest_preview_then_apply_shared_and_local (test_workshop.ProofTest.test_preview_then_apply_shared_and_local) ... ok\ntest_quiet_mistake_and_incomplete_sheet_rejected (test_workshop.ProofTest.test_quiet_mistake_and_incomplete_sheet_rejected) ... ok\ntest_rejoin_reads_new_mother (test_workshop.ProofTest.test_rejoin_reads_new_mother) ... ok\ntest_source_conflict_atomic (test_workshop.ProofTest.test_source_conflict_atomic) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 2.555s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P11",
+      "code_version": "11549167759de7651167649ff8020d3b8ec7aab4",
+      "tested_from_commit": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "project_tree": "69e5d888461bd2cba0a872433edd188cbbcb929a",
+      "tests": [
+        {
+          "command": "python -B -m unittest discover -v",
+          "exit": 0,
+          "output": "test_cli_csv (test_decay.Windows.test_cli_csv) ... ok\ntest_digital_padding_leaves_all_fits_unchanged (test_decay.Windows.test_digital_padding_leaves_all_fits_unchanged) ... ok\ntest_geometric_energy_on_each_sample (test_decay.Windows.test_geometric_energy_on_each_sample) ... ok\ntest_late_gain_fade_withholds_deep_fit (test_decay.Windows.test_late_gain_fade_withholds_deep_fit) ... ok\ntest_origin_channels_depth (test_decay.Windows.test_origin_channels_depth) ... ok\ntest_quantized_zeros_reported (test_decay.Windows.test_quantized_zeros_reported) ... ok\ntest_short_and_noise (test_decay.Windows.test_short_and_noise) ... ok\ntest_zero_impulse_constant (test_decay.Windows.test_zero_impulse_constant) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.148s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P12",
+      "code_version": "75163167b5c33a4024443fc23ebd6021e6f56a99",
+      "tested_from_commit": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "project_tree": "5391618085fc80c85bbbfd6e56b50d21899fb5b6",
+      "tests": [
+        {
+          "command": "python -B -m unittest discover -v",
+          "exit": 0,
+          "output": "test_cli_csv (test_stackscope.StackTests.test_cli_csv) ... ok\ntest_corners_and_witnesses (test_stackscope.StackTests.test_corners_and_witnesses) ... ok\ntest_fixed_chain_on_acceptance_limit (test_stackscope.StackTests.test_fixed_chain_on_acceptance_limit) ... ok\ntest_moments_and_ranking (test_stackscope.StackTests.test_moments_and_ranking) ... ok\ntest_offset_zones_and_fixed_deviation (test_stackscope.StackTests.test_offset_zones_and_fixed_deviation) ... ok\ntest_reject_invalid_deviations_and_modes (test_stackscope.StackTests.test_reject_invalid_deviations_and_modes) ... ok\ntest_sampling_replays_and_converges (test_stackscope.StackTests.test_sampling_replays_and_converges) ... ok\ntest_hand_integrals_and_reflection (test_yield.ExactYieldTests.test_hand_integrals_and_reflection) ... ok\ntest_model_end_to_end (test_yield.ExactYieldTests.test_model_end_to_end) ... ok\ntest_point_mass_and_window_touch (test_yield.ExactYieldTests.test_point_mass_and_window_touch) ... ok\ntest_size_budget_does_not_affect_worst_case_or_sampling (test_yield.ExactYieldTests.test_size_budget_does_not_affect_worst_case_or_sampling) ... ok\ntest_triangular_and_uniform_convolution (test_yield.ExactYieldTests.test_triangular_and_uniform_convolution) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.136s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P13",
+      "code_version": "585eb0a46e6454ce7cd03f78804deb99889b8c18",
+      "tested_from_commit": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "project_tree": "94ff77fcf3bb7864e2afb6f7f66a5dc323ded2bc",
+      "tests": [
+        {
+          "command": "python -B -m unittest discover -v",
+          "exit": 0,
+          "output": "test_ambiguous_json_keys_diagnosed_at_input (test_ledger.WorksheetTests.test_ambiguous_json_keys_diagnosed_at_input) ... ok\ntest_invalid_documents (test_ledger.WorksheetTests.test_invalid_documents) ... ok\ntest_literal_reductions_keep_original_columns_and_signed_balance (test_ledger.WorksheetTests.test_literal_reductions_keep_original_columns_and_signed_balance) ... ok\ntest_null_direction_remains_in_wedge (test_ledger.WorksheetTests.test_null_direction_remains_in_wedge) ... ok\ntest_projective_intersection_finite_ideal_and_incidence (test_ledger.WorksheetTests.test_projective_intersection_finite_ideal_and_incidence) ... ok\ntest_rational_rotor_sandwich (test_ledger.WorksheetTests.test_rational_rotor_sandwich) ... ok\ntest_repeated_literal_terms_coalesce (test_ledger.WorksheetTests.test_repeated_literal_terms_coalesce) ... ok\ntest_reverse_and_trivector (test_ledger.WorksheetTests.test_reverse_and_trivector) ... ok\ntest_scalar_algebra_and_exact_large_denominator (test_ledger.WorksheetTests.test_scalar_algebra_and_exact_large_denominator) ... ok\ntest_text_groups_results_and_trace (test_ledger.WorksheetTests.test_text_groups_results_and_trace) ... ok\ntest_vector_square_exposes_scalar_and_cancelled_blade (test_ledger.WorksheetTests.test_vector_square_exposes_scalar_and_cancelled_blade) ... ok\ntest_verifies_512_dimensional_calculation_with_sparse_matrix_columns (test_ledger.WorksheetTests.test_verifies_512_dimensional_calculation_with_sparse_matrix_columns) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 1.224s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P14",
+      "code_version": "1f79fbd2d9d7411f885634d035616e3d52017d1e",
+      "tested_from_commit": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "project_tree": "39ea4dea3bd980aacedebcaa14d4782afbde5500",
+      "tests": [
+        {
+          "command": "node tests/world.cjs",
+          "exit": 0,
+          "output": "{\n  \"reachableStates\": 914,\n  \"active\": 362,\n  \"terminal\": 552,\n  \"edges\": 1644,\n  \"roundTrips\": 914,\n  \"inclusiveHandoffs\": 19,\n  \"sameMinuteBoardings\": 60,\n  \"midnightCrossings\": 503,\n  \"newMisses\": 1080,\n  \"oracleOrigins\": 119,\n  \"forecastComparisons\": 3846,\n  \"endings\": 8,\n  \"individualOutcomeCombinations\": 20\n}\nPASS all eight endings, immutable actions, inclusive windows, no nonterminal dead ends, every reachable state archived/replayed, independent minute-expanded route oracle, corrupt archives refused."
+        },
+        {
+          "command": "python -B tests/browser.py --prefix recheck",
+          "exit": 0,
+          "output": "PASS fresh desktop/mobile, schedule, modal, all three delivered, midshift reload, exact transfer, replay ±1, restart cancellation/confirmation, archived replay with live state preserved, touch, keyboard, mobile transfer forecast, cross-device file export/import, malformed import isolation and no page errors"
+        }
+      ]
+    },
+    {
+      "slot": "P15",
+      "code_version": "1350308e977c7a687d04744793d352d0889a8306",
+      "tested_from_commit": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "project_tree": "c631c957ab8f18ac43d16db2925bf5526ff64a78",
+      "tests": [
+        {
+          "command": "python -B -m unittest discover -v",
+          "exit": 0,
+          "output": "test_forged_schedule_and_duplicate_fields (test_replay.ReplayTests.test_forged_schedule_and_duplicate_fields) ... ok\ntest_round_and_pixels (test_replay.ReplayTests.test_round_and_pixels) ... ok\ntest_swapping_a_run_between_phases_fails (test_replay.ReplayTests.test_swapping_a_run_between_phases_fails) ... ok\ntest_wrong_skeleton_and_wrong_source (test_replay.ReplayTests.test_wrong_skeleton_and_wrong_source) ... ok\ntest_invalid_headers_and_short_or_extra_raw (test_thinwitness.CodecTests.test_invalid_headers_and_short_or_extra_raw) ... ok\ntest_plain_comments_compact_whitespace_and_trailing_commentary (test_thinwitness.CodecTests.test_plain_comments_compact_whitespace_and_trailing_commentary) ... ok\ntest_raw_padding_polarity_and_raster_whitespace (test_thinwitness.CodecTests.test_raw_padding_polarity_and_raster_whitespace) ... ok\ntest_exhaustive_all_3_by_3 (test_thinwitness.GeometryTests.test_exhaustive_all_3_by_3) ... ok\ntest_exterior_touch_diagonal_and_spikes (test_thinwitness.GeometryTests.test_exterior_touch_diagonal_and_spikes) ... ok\ntest_isolated_square_empty_full_line (test_thinwitness.GeometryTests.test_isolated_square_empty_full_line) ... ok\ntest_reference_published_skimage_example (test_thinwitness.GeometryTests.test_reference_published_skimage_example) ... ok\ntest_bad_input_leaves_no_outputs (test_thinwitness.WorkflowTests.test_bad_input_leaves_no_outputs) ... ok\ntest_cli_outputs_and_existing_destination (test_thinwitness.WorkflowTests.test_cli_outputs_and_existing_destination) ... ok\ntest_witness_identifies_source_bytes_and_canonical_pixels (test_thinwitness.WorkflowTests.test_witness_identifies_source_bytes_and_canonical_pixels) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.305s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P16",
+      "code_version": "f691f7941301666775005e07fd9e1546cc0ba3ba",
+      "tested_from_commit": "9a798db5c385892a8e6ba5c56c7ba1f526b5382e",
+      "project_tree": "2d927a4bb8a5e605f66dcf1aae143d27d15972b7",
+      "tests": [
+        {
+          "command": "python -B -m unittest discover -v",
+          "exit": 0,
+          "output": "test_blinker_requires_negative_coordinates (test_orbit.Kernel.test_blinker_requires_negative_coordinates) ... ok\ntest_glider_returns_only_after_four_steps (test_orbit.Kernel.test_glider_returns_only_after_four_steps) ... ok\ntest_exact_end_boundaries (test_orbit.Orbit.test_exact_end_boundaries) ... ok\ntest_exact_pairs_and_source_binding (test_orbit.Orbit.test_exact_pairs_and_source_binding) ... ok\ntest_patterns (test_orbit.Orbit.test_patterns) ... ok\ntest_blank_rows_and_comments (test_orbit.Reader.test_blank_rows_and_comments) ... ok\ntest_sparse_and_over_budget (test_orbit.Reader.test_sparse_and_over_budget) ... ok\ntest_strict_errors (test_orbit.Reader.test_strict_errors) ... ok\ntest_digest_and_version_precede_simulation (test_orbit.ReviewRegressions.test_digest_and_version_precede_simulation) ... ok\ntest_header_numeric_value (test_orbit.ReviewRegressions.test_header_numeric_value) ... ok\ntest_indent_column (test_orbit.ReviewRegressions.test_indent_column) ... ok\ntest_all_phases_and_transients (test_orbit.Sample.test_all_phases_and_transients) ... ok\ntest_large_target_and_unproved (test_orbit.Sample.test_large_target_and_unproved) ... ok\ntest_legacy_conway_rule (test_orbit.Sample.test_legacy_conway_rule) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.193s\n\nOK"
+        }
+      ]
+    }
+  ]
+}

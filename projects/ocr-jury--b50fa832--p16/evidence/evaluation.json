@@ -1,0 +1,340 @@
+[
+  {
+    "sources": [
+      "gray",
+      "binary",
+      "unsharp"
+    ],
+    "baseline": "gray",
+    "threshold": 0,
+    "per_document": {
+      "D10": {
+        "characters": 135,
+        "lines": 3,
+        "source/gray": 0,
+        "source/binary": 0,
+        "source/unsharp": 4,
+        "single": 0,
+        "vote": 0,
+        "channel": 0
+      },
+      "D11": {
+        "characters": 138,
+        "lines": 3,
+        "source/gray": 2,
+        "source/binary": 3,
+        "source/unsharp": 11,
+        "single": 2,
+        "vote": 2,
+        "channel": 2
+      },
+      "D12": {
+        "characters": 141,
+        "lines": 3,
+        "source/gray": 2,
+        "source/binary": 5,
+        "source/unsharp": 6,
+        "single": 2,
+        "vote": 2,
+        "channel": 1
+      }
+    },
+    "pooled_edits": {
+      "characters": 414,
+      "lines": 9,
+      "source/gray": 4,
+      "source/binary": 8,
+      "source/unsharp": 21,
+      "single": 4,
+      "vote": 4,
+      "channel": 3
+    },
+    "pooled_cer": {
+      "source/gray": 0.00966183574879227,
+      "source/binary": 0.01932367149758454,
+      "source/unsharp": 0.050724637681159424,
+      "single": 0.00966183574879227,
+      "vote": 0.00966183574879227,
+      "channel": 0.007246376811594203
+    },
+    "review": {
+      "columns": 418,
+      "accepted": 418,
+      "errors": 3,
+      "coverage": 1.0,
+      "accepted_error": 0.007177033492822967
+    },
+    "unmatched_gold": 0,
+    "cases": [
+      {
+        "document": "D11",
+        "line": "3",
+        "truth": "We will compare both readings in the morning.",
+        "channel": "We will compare both readings in the moming.",
+        "vote": "We will compare both readings in the moming.",
+        "single": "We will compare both readings in the moming."
+      },
+      {
+        "document": "D12",
+        "line": "2",
+        "truth": "The roll number is 510, printed in narrow type.",
+        "channel": "The rol! number is 510, printed in narrow type.",
+        "vote": "The rol! number is 510, printed in narow type.",
+        "single": "The rol! number is $10, printed in narrow type."
+      }
+    ]
+  },
+  {
+    "sources": [
+      "gray",
+      "binary"
+    ],
+    "baseline": "gray",
+    "threshold": 0,
+    "per_document": {
+      "D10": {
+        "characters": 135,
+        "lines": 3,
+        "source/gray": 0,
+        "source/binary": 0,
+        "single": 0,
+        "vote": 0,
+        "channel": 0
+      },
+      "D11": {
+        "characters": 138,
+        "lines": 3,
+        "source/gray": 2,
+        "source/binary": 3,
+        "single": 2,
+        "vote": 2,
+        "channel": 2
+      },
+      "D12": {
+        "characters": 141,
+        "lines": 3,
+        "source/gray": 2,
+        "source/binary": 5,
+        "single": 2,
+        "vote": 2,
+        "channel": 4
+      }
+    },
+    "pooled_edits": {
+      "characters": 414,
+      "lines": 9,
+      "source/gray": 4,
+      "source/binary": 8,
+      "single": 4,
+      "vote": 4,
+      "channel": 6
+    },
+    "pooled_cer": {
+      "source/gray": 0.00966183574879227,
+      "source/binary": 0.01932367149758454,
+      "single": 0.00966183574879227,
+      "vote": 0.00966183574879227,
+      "channel": 0.014492753623188406
+    },
+    "review": {
+      "columns": 414,
+      "accepted": 414,
+      "errors": 5,
+      "coverage": 1.0,
+      "accepted_error": 0.012077294685990338
+    },
+    "unmatched_gold": 1,
+    "cases": [
+      {
+        "document": "D11",
+        "line": "3",
+        "truth": "We will compare both readings in the morning.",
+        "channel": "We will compare both readings in the moming.",
+        "vote": "We will compare both readings in the moming.",
+        "single": "We will compare both readings in the moming."
+      },
+      {
+        "document": "D12",
+        "line": "2",
+        "truth": "The roll number is 510, printed in narrow type.",
+        "channel": "‘Ehe rol! number is 510, printed in narnow type.",
+        "vote": "The rol! number is $10, printed in narrow type.",
+        "single": "The rol! number is $10, printed in narrow type."
+      }
+    ]
+  },
+  {
+    "sources": [
+      "gray",
+      "unsharp"
+    ],
+    "baseline": "gray",
+    "threshold": 0.85,
+    "per_document": {
+      "D10": {
+        "characters": 135,
+        "lines": 3,
+        "source/gray": 0,
+        "source/unsharp": 4,
+        "single": 0,
+        "vote": 0,
+        "channel": 0
+      },
+      "D11": {
+        "characters": 138,
+        "lines": 3,
+        "source/gray": 2,
+        "source/unsharp": 11,
+        "single": 2,
+        "vote": 2,
+        "channel": 3
+      },
+      "D12": {
+        "characters": 141,
+        "lines": 3,
+        "source/gray": 2,
+        "source/unsharp": 6,
+        "single": 2,
+        "vote": 2,
+        "channel": 2
+      }
+    },
+    "pooled_edits": {
+      "characters": 414,
+      "lines": 9,
+      "source/gray": 4,
+      "source/unsharp": 21,
+      "single": 4,
+      "vote": 4,
+      "channel": 5
+    },
+    "pooled_cer": {
+      "source/gray": 0.00966183574879227,
+      "source/unsharp": 0.050724637681159424,
+      "single": 0.00966183574879227,
+      "vote": 0.00966183574879227,
+      "channel": 0.012077294685990338
+    },
+    "review": {
+      "columns": 417,
+      "accepted": 400,
+      "errors": 2,
+      "coverage": 0.9592326139088729,
+      "accepted_error": 0.005
+    },
+    "unmatched_gold": 0,
+    "cases": [
+      {
+        "document": "D11",
+        "line": "1",
+        "truth": "A millimetre of rain fell between bells I and III.",
+        "channel": "A millimetre sof rain fell between bells TI and III.",
+        "vote": "A millimetre of rain fell between bells I and III.",
+        "single": "A millimetre of rain fell between bells I and III."
+      },
+      {
+        "document": "D11",
+        "line": "3",
+        "truth": "We will compare both readings in the morning.",
+        "channel": "We will compare both readings in the morming.",
+        "vote": "We will compare both readings in the moming.",
+        "single": "We will compare both readings in the moming."
+      },
+      {
+        "document": "D12",
+        "line": "2",
+        "truth": "The roll number is 510, printed in narrow type.",
+        "channel": "The rol! number is $10, printed in narrow type.",
+        "vote": "The rol! number is $10, printed in narrow type.",
+        "single": "The rol! number is $10, printed in narrow type."
+      }
+    ]
+  },
+  {
+    "sources": [
+      "binary",
+      "unsharp"
+    ],
+    "baseline": "binary",
+    "threshold": 0.75,
+    "per_document": {
+      "D10": {
+        "characters": 135,
+        "lines": 3,
+        "source/binary": 0,
+        "source/unsharp": 4,
+        "single": 0,
+        "vote": 0,
+        "channel": 0
+      },
+      "D11": {
+        "characters": 138,
+        "lines": 3,
+        "source/binary": 3,
+        "source/unsharp": 11,
+        "single": 3,
+        "vote": 3,
+        "channel": 4
+      },
+      "D12": {
+        "characters": 141,
+        "lines": 3,
+        "source/binary": 5,
+        "source/unsharp": 6,
+        "single": 5,
+        "vote": 5,
+        "channel": 5
+      }
+    },
+    "pooled_edits": {
+      "characters": 414,
+      "lines": 9,
+      "source/binary": 8,
+      "source/unsharp": 21,
+      "single": 8,
+      "vote": 8,
+      "channel": 9
+    },
+    "pooled_cer": {
+      "source/binary": 0.01932367149758454,
+      "source/unsharp": 0.050724637681159424,
+      "single": 0.01932367149758454,
+      "vote": 0.01932367149758454,
+      "channel": 0.021739130434782608
+    },
+    "review": {
+      "columns": 417,
+      "accepted": 404,
+      "errors": 4,
+      "coverage": 0.9688249400479616,
+      "accepted_error": 0.009900990099009901
+    },
+    "unmatched_gold": 1,
+    "cases": [
+      {
+        "document": "D11",
+        "line": "1",
+        "truth": "A millimetre of rain fell between bells I and III.",
+        "channel": "A millimetre sof rain fell between bells TI and III.",
+        "vote": "A millimetre of rain fell between bells I and III.",
+        "single": "A millimetre of rain fell between bells I and III."
+      },
+      {
+        "document": "D11",
+        "line": "3",
+        "truth": "We will compare both readings in the morning.",
+        "channel": "We wil! compare both readings in the morming.",
+        "vote": "We wil! compare both readings in the moming.",
+        "single": "We wil! compare both readings in the moming."
+      },
+      {
+        "document": "D12",
+        "line": "2",
+        "truth": "The roll number is 510, printed in narrow type.",
+        "channel": "‘Ehe rol! number is 510, printed in nanow type.",
+        "vote": "‘Ehe rol! number is 510, printed in nanow type.",
+        "single": "‘Ehe rol! number is 510, printed in nanow type."
+      }
+    ]
+  }
+]

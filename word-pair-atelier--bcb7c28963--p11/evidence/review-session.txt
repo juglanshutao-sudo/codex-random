@@ -1,0 +1,57 @@
+$ python -B atelier.py align evidence/demo-model.json 'open the blue window' 'ouvre la fenêtre bleue'
+源   0 open   1 the   2 blue   3 window
+目标   0 ouvre   1 la   2 fenêtre   3 bleue
+交集   0-0 2-3 3-2
+单向   ∅
+
+目标 ← 源    词 / 状态 / 概率最高的三个位置
+  0 ouvre  [linked]  0:open 1.000  3:window 0.000  NULL 0.000
+  1 la  [tie]  NULL 0.475  1:the 0.475  3:window 0.040
+  2 fenêtre  [linked]  3:window 1.000  0:open 0.000  NULL 0.000
+  3 bleue  [linked]  2:blue 1.000  NULL 0.000  1:the 0.000
+
+源 ← 目标    词 / 状态 / 概率最高的三个位置
+  0 open  [linked]  0:ouvre 1.000  1:la 0.000  2:fenêtre 0.000
+  1 the  [null]  NULL 0.502  1:la 0.498  0:ouvre 0.000
+  2 blue  [linked]  3:bleue 1.000  NULL 0.000  1:la 0.000
+  3 window  [linked]  2:fenêtre 1.000  1:la 0.000  0:ouvre 0.000
+
+采用 v0   0-0 2-3 3-2
+[exit 0]
+
+$ python -B atelier.py revise evidence/demo-model.json 'open the blue window' 'ouvre la fenêtre bleue' --reviews review.sqlite --edges '0-0 1-1 2-3 3-2' --note '复核本句冠词 the 与 la。'
+已保存修订 v1   0-0 1-1 2-3 3-2
+[exit 0]
+
+$ python -B atelier.py align evidence/demo-model.json 'open the blue window' 'ouvre la fenêtre bleue' --reviews review.sqlite
+源   0 open   1 the   2 blue   3 window
+目标   0 ouvre   1 la   2 fenêtre   3 bleue
+交集   0-0 2-3 3-2
+单向   ∅
+
+目标 ← 源    词 / 状态 / 概率最高的三个位置
+  0 ouvre  [linked]  0:open 1.000  3:window 0.000  NULL 0.000
+  1 la  [tie]  NULL 0.475  1:the 0.475  3:window 0.040
+  2 fenêtre  [linked]  3:window 1.000  0:open 0.000  NULL 0.000
+  3 bleue  [linked]  2:blue 1.000  NULL 0.000  1:the 0.000
+
+源 ← 目标    词 / 状态 / 概率最高的三个位置
+  0 open  [linked]  0:ouvre 1.000  1:la 0.000  2:fenêtre 0.000
+  1 the  [null]  NULL 0.502  1:la 0.498  0:ouvre 0.000
+  2 blue  [linked]  3:bleue 1.000  NULL 0.000  1:la 0.000
+  3 window  [linked]  2:fenêtre 1.000  1:la 0.000  0:ouvre 0.000
+
+修订记录
+  v1  2026-12-01 18:27:55 UTC  复核本句冠词 the 与 la。  0-0 1-1 2-3 3-2
+
+采用 v1   0-0 1-1 2-3 3-2
+[exit 0]
+
+$ python -B atelier.py revise evidence/demo-model.json 'open the blue window' 'ouvre la fenêtre bleue' --reviews review.sqlite --base 0 --edges '' --note '过期版本试验'
+错误：修订版本已变更：当前 1，提交依据 0；请先重开查看
+[exit 1]
+
+$ python -B atelier.py align evidence/demo-model.json 'open the blue window' 'ouvre la fenêtre bleue' --reviews review.sqlite --format pharaoh
+0-0 1-1 2-3 3-2
+[exit 0]
+

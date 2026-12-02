@@ -32,6 +32,7 @@ def cli():
     p.add_argument("--min-transmission", type=positive, default=1e-12, help="minimum |S21| (default 1e-12)")
     p.add_argument("--max-condition", type=positive, default=1e8, help="fixture chain condition limit (default 1e8)")
     p.add_argument("--max-residual", type=positive, default=1e-9, help="maximum absolute wave reconstruction error (default 1e-9)")
+    p.add_argument("--max-noise-gain", type=positive, help="maximum local measurement-to-DUT Frobenius gain")
     return p
 
 
@@ -55,7 +56,7 @@ def run(args):
         if args.right_outer == 1:
             r = r[::-1,::-1]
         try:
-            dut = recover(m,l,r,diag,args.min_transmission,args.max_condition,args.max_residual)
+            dut = recover(m,l,r,diag,args.min_transmission,args.max_condition,args.max_residual,args.max_noise_gain)
         except (PointError, FloatingPointError, np.linalg.LinAlgError) as exc:
             diag.update(status="failed", reason=str(exc))
         else:
@@ -71,14 +72,14 @@ def run(args):
         if good_hz:
             write(bundle/name, good_hz, good_s, measured.z0)
         with (bundle/"quality.csv").open("w",newline="",encoding="utf-8") as stream:
-            writer = csv.DictWriter(stream, ["frequency_hz","status","left_cond","right_cond","method","excitation_cond","residual","reason"])
+            writer = csv.DictWriter(stream, ["frequency_hz","status","left_cond","right_cond","method","excitation_cond","residual","noise_gain","reason"])
             writer.writeheader()
             writer.writerows(quality)
         summary = dict(total=len(quality), recovered=len(good_hz), failed=nfail,
                        dut=name if good_hz else None, z0_ohm=measured.z0,
                        left_outer=args.left_outer,right_outer=args.right_outer,
                        min_transmission=args.min_transmission,max_condition=args.max_condition,
-                       max_residual=args.max_residual,
+                       max_residual=args.max_residual,max_noise_gain=args.max_noise_gain,
                        input_records={name: {"sha256": sweep.sha256, "first_hz": str(sweep.hz[0]), "last_hz": str(sweep.hz[-1]), "points": len(sweep.hz)}
                                       for name,sweep in (("measured",measured),("left",left),("right",right))},
                        inputs={k:str(getattr(args,k)) for k in ("measured","left","right")})

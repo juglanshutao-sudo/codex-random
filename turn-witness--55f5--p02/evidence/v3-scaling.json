@@ -1,0 +1,446 @@
+{
+  "corpus_sha256": "35e1dab9dc9e2af9c93442ca2e97ced236fb84086a861909d37294473e9c79d0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "primary": {
+    "near-collinear": {
+      "exact_calls": {
+        "filtered": 512,
+        "normalized": 512
+      },
+      "first_error": null,
+      "n": 512,
+      "ns_per_call_median": {
+        "filtered": 3071.505859375,
+        "normalized": 3160.771484375
+      },
+      "ns_per_call_raw": {
+        "filtered": [
+          3052.580078125,
+          2956.904296875,
+          3074.80859375,
+          3064.974609375,
+          3831.30859375,
+          5136.8125,
+          3071.505859375,
+          2901.263671875,
+          3172.58203125
+        ],
+        "normalized": [
+          4731.734375,
+          3160.771484375,
+          2980.037109375,
+          2995.021484375,
+          3489.48828125,
+          3284.74609375,
+          3210.716796875,
+          3091.150390625,
+          3006.576171875
+        ]
+      },
+      "oracle_mismatches": {
+        "filtered": 0,
+        "normalized": 0
+      },
+      "paths": {
+        "filtered": {
+          "exact-cancellation": 512
+        },
+        "normalized": {
+          "exact-cancellation": 512
+        }
+      }
+    },
+    "ordinary": {
+      "exact_calls": {
+        "filtered": 0,
+        "normalized": 0
+      },
+      "first_error": null,
+      "n": 512,
+      "ns_per_call_median": {
+        "filtered": 1131.01953125,
+        "normalized": 1232.583984375
+      },
+      "ns_per_call_raw": {
+        "filtered": [
+          1131.01953125,
+          1333.046875,
+          1105.9296875,
+          1091.650390625,
+          1090.90234375,
+          1091.791015625,
+          1170.244140625,
+          1316.310546875,
+          1280.75390625
+        ],
+        "normalized": [
+          1256.380859375,
+          1274.1953125,
+          1123.7890625,
+          1007.259765625,
+          1232.583984375,
+          4003.58984375,
+          1114.17578125,
+          1132.921875,
+          1298.13671875
+        ]
+      },
+      "oracle_mismatches": {
+        "filtered": 0,
+        "normalized": 0
+      },
+      "paths": {
+        "filtered": {
+          "filter": 512
+        },
+        "normalized": {
+          "filter": 512
+        }
+      }
+    },
+    "scale+440": {
+      "exact_calls": {
+        "filtered": 0,
+        "normalized": 0
+      },
+      "first_error": null,
+      "n": 512,
+      "ns_per_call_median": {
+        "filtered": 1123.01953125,
+        "normalized": 1090.8828125
+      },
+      "ns_per_call_raw": {
+        "filtered": [
+          1123.01953125,
+          1164.33203125,
+          1142.2578125,
+          1111.486328125,
+          1053.9765625,
+          1200.09375,
+          1049.6875,
+          1094.765625,
+          1917.2421875
+        ],
+        "normalized": [
+          1048.740234375,
+          1216.890625,
+          1032.349609375,
+          1111.783203125,
+          1090.8828125,
+          1012.71875,
+          1112.125,
+          1198.689453125,
+          1043.033203125
+        ]
+      },
+      "oracle_mismatches": {
+        "filtered": 0,
+        "normalized": 0
+      },
+      "paths": {
+        "filtered": {
+          "filter": 512
+        },
+        "normalized": {
+          "filter": 512
+        }
+      }
+    },
+    "scale+600": {
+      "exact_calls": {
+        "filtered": 512,
+        "normalized": 0
+      },
+      "first_error": null,
+      "n": 512,
+      "ns_per_call_median": {
+        "filtered": 5372.673828125,
+        "normalized": 5176.734375
+      },
+      "ns_per_call_raw": {
+        "filtered": [
+          12305.720703125,
+          6291.384765625,
+          6235.21875,
+          5372.673828125,
+          5048.416015625,
+          5030.078125,
+          4947.72265625,
+          5056.369140625,
+          5537.369140625
+        ],
+        "normalized": [
+          25725.53125,
+          5176.734375,
+          8099.22265625,
+          5222.578125,
+          4019.328125,
+          3869.515625,
+          3794.6328125,
+          5648.90234375,
+          4701.689453125
+        ]
+      },
+      "oracle_mismatches": {
+        "filtered": 0,
+        "normalized": 0
+      },
+      "paths": {
+        "filtered": {
+          "exact-range": 512
+        },
+        "normalized": {
+          "scaled-filter": 512
+        }
+      }
+    },
+    "scale-440": {
+      "exact_calls": {
+        "filtered": 1,
+        "normalized": 0
+      },
+      "first_error": null,
+      "n": 512,
+      "ns_per_call_median": {
+        "filtered": 1104.47265625,
+        "normalized": 1261.43359375
+      },
+      "ns_per_call_raw": {
+        "filtered": [
+          1478.306640625,
+          1282.78125,
+          1101.4609375,
+          1074.55859375,
+          1104.47265625,
+          1100.453125,
+          1182.21484375,
+          1052.255859375,
+          1256.92578125
+        ],
+        "normalized": [
+          1018.669921875,
+          1373.99609375,
+          1125.3125,
+          1116.78125,
+          2090.28515625,
+          1080.341796875,
+          1354.8984375,
+          1988.466796875,
+          1261.43359375
+        ]
+      },
+      "oracle_mismatches": {
+        "filtered": 0,
+        "normalized": 0
+      },
+      "paths": {
+        "filtered": {
+          "exact-range": 1,
+          "filter": 511
+        },
+        "normalized": {
+          "filter": 511,
+          "scaled-filter": 1
+        }
+      }
+    },
+    "scale-600": {
+      "exact_calls": {
+        "filtered": 512,
+        "normalized": 0
+      },
+      "first_error": null,
+      "n": 512,
+      "ns_per_call_median": {
+        "filtered": 5625.857421875,
+        "normalized": 4387.28125
+      },
+      "ns_per_call_raw": {
+        "filtered": [
+          5233.025390625,
+          5625.857421875,
+          5373.923828125,
+          5401.857421875,
+          8479.12109375,
+          12800.5625,
+          5887.560546875,
+          5368.875,
+          5749.48046875
+        ],
+        "normalized": [
+          4049.40625,
+          4153.5859375,
+          4387.28125,
+          4159.55859375,
+          3841.904296875,
+          47246.662109375,
+          10635.44921875,
+          5476.01953125,
+          4474.125
+        ]
+      },
+      "oracle_mismatches": {
+        "filtered": 0,
+        "normalized": 0
+      },
+      "paths": {
+        "filtered": {
+          "exact-range": 512
+        },
+        "normalized": {
+          "scaled-filter": 512
+        }
+      }
+    },
+    "subnormal": {
+      "exact_calls": {
+        "filtered": 512,
+        "normalized": 3
+      },
+      "first_error": null,
+      "n": 512,
+      "ns_per_call_median": {
+        "filtered": 6967.18359375,
+        "normalized": 6720.5859375
+      },
+      "ns_per_call_raw": {
+        "filtered": [
+          6164.7265625,
+          7141.763671875,
+          9675.736328125,
+          5282.0703125,
+          57708.986328125,
+          21656.5390625,
+          6967.18359375,
+          6170.04296875,
+          5440.69140625
+        ],
+        "normalized": [
+          8216.787109375,
+          30569.552734375,
+          6720.5859375,
+          4945.376953125,
+          4906.349609375,
+          7525.4765625,
+          10204.857421875,
+          4948.31640625,
+          5640.123046875
+        ]
+      },
+      "oracle_mismatches": {
+        "filtered": 0,
+        "normalized": 0
+      },
+      "paths": {
+        "filtered": {
+          "exact-range": 512
+        },
+        "normalized": {
+          "scaled-exact-cancellation": 3,
+          "scaled-filter": 509
+        }
+      }
+    }
+  },
+  "primary_seed": 550502,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "scaling_criterion_supported_on_this_run": true,
+  "secondary_seed": 550503,
+  "stress": {
+    "bit-pattern-permutations": {
+      "exact_calls": {
+        "filtered": 1460,
+        "normalized": 1460
+      },
+      "first_error": null,
+      "n": 1536,
+      "oracle_mismatches": {
+        "filtered": 0,
+        "normalized": 0
+      },
+      "paths": {
+        "filtered": {
+          "exact-cancellation": 12,
+          "exact-range": 1448,
+          "filter": 76
+        },
+        "normalized": {
+          "exact-cancellation": 12,
+          "exact-range": 1448,
+          "filter": 76
+        }
+      }
+    },
+    "duplicate-permutations": {
+      "exact_calls": {
+        "filtered": 1536,
+        "normalized": 1536
+      },
+      "first_error": null,
+      "n": 1536,
+      "oracle_mismatches": {
+        "filtered": 0,
+        "normalized": 0
+      },
+      "paths": {
+        "filtered": {
+          "exact-cancellation": 234,
+          "exact-range": 1302
+        },
+        "normalized": {
+          "exact-cancellation": 234,
+          "exact-range": 1290,
+          "scaled-exact-cancellation": 12
+        }
+      }
+    },
+    "shifted-unit-permutations": {
+      "exact_calls": {
+        "filtered": 1536,
+        "normalized": 512
+      },
+      "first_error": null,
+      "n": 1536,
+      "oracle_mismatches": {
+        "filtered": 0,
+        "normalized": 0
+      },
+      "paths": {
+        "filtered": {
+          "exact-cancellation": 86,
+          "exact-range": 1450
+        },
+        "normalized": {
+          "exact-cancellation": 86,
+          "scaled-exact-cancellation": 426,
+          "scaled-filter": 1024
+        }
+      }
+    }
+  },
+  "timing_scope": "same validated tuples, one warm-up pass then nine alternating-order timed passes",
+  "unsafe_scaling_counterexample": {
+    "normalized": {
+      "path": "exact-range",
+      "sign": 1
+    },
+    "oracle_original": 1,
+    "oracle_unsafe_scaled": 0,
+    "original_hex": [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x1.0000000000000p+1023",
+      "0x0.0p+0",
+      "0x1.0000000000000p+1023",
+      "0x0.0000000000001p-1022"
+    ],
+    "unsafe_scaled_hex": [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x1.0000000000000p-1",
+      "0x0.0p+0",
+      "0x1.0000000000000p-1",
+      "0x0.0p+0"
+    ]
+  }
+}

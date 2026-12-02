@@ -1,0 +1,13 @@
+Independent union-DP oracle, seed 17513: 2600 optimality/tie/budget/feasibility checks.
+CLI 'abcdef!' ['A', 'B', 'C'] nodes 100000 selected ['B', 'C'] unresolved ['U+0021'] oracle ['B', 'C']
+CLI 'abcdef!' ['A', 'AA', 'B', 'C'] nodes 100000 selected ['AA', 'C'] unresolved ['U+0021'] oracle ['AA', 'C']
+CLI 'abcdef!' ['A', 'B', 'C'] nodes 0 selected ['B', 'C'] unresolved ['U+0021'] oracle ['B', 'C']
+CLI '' ['Legacy'] nodes 100000 selected [] unresolved [] oracle []
+CLI ' ABé🙂X' ['Conflict', 'Edge', 'Legacy'] nodes 100000 selected ['Conflict', 'Edge'] unresolved ['U+0041', 'U+0058'] oracle ['Conflict', 'Edge']
+CLI 'Résumé € ⌘ 🙂 𝄞 é\n' ['Fixture', 'Sans', 'Serif'] nodes 100000 selected ['Fixture', 'Sans'] unresolved ['U+000A', 'U+1D11E'] oracle ['Fixture', 'Sans']
+Edited unsigned report: typecase: evidence diverges from the supplied files or deterministic search replay
+Edited signed report: typecase: signature does not match trusted key and evidence
+Mismatched corpus: typecase: supplied repertoire differs from evidence
+Changed valid font bytes: typecase: evidence diverges from the supplied files or deterministic search replay
+Invalid surrogate-spanning repertoire: typecase: invalid Unicode scalar range 'U+D7FF..U+E000'
+Independent program and CLI evidence passed.

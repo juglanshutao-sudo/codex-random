@@ -1,0 +1,38 @@
+{
+  "project_id": "20261201-7f42d6a9-P06",
+  "batch_id": "20261201-7f42d6a9",
+  "slot": "P06",
+  "name": "Bracket Manifest",
+  "category": "C",
+  "purpose": "HDR 摄影师",
+  "main_user_action": "对按顺序交付的一批照片检查曝光包围组是否完整",
+  "core_mechanism": "按相机隔离和 EXIF 偏移证据重建包围序列、保留缺帧与同刻歧义",
+  "inputs_outputs": "JPEG/TIFF → 分组清单和待核对帧",
+  "distinct_from_related_projects": [
+    "与相机时钟校准及多图拼接不同，按曝光模式验收一组拍摄"
+  ],
+  "title": "曝光括号清单 · Bracket Manifest",
+  "owner_task": "/root/p06",
+  "path": "bracket-manifest--7f42--p06",
+  "technical_form": "Python CLI / Pillow",
+  "status": "研发与独立复验通过",
+  "version": "b32d9d84f2f0",
+  "source_commit": "b32d9d84f2f0ecbd57ff35ee0137105dc9ded009",
+  "entrypoint": "bracket_manifest.py",
+  "run": "python bracket_manifest.py examples/captures --pattern=-2,0,2 -o manifest.json",
+  "demo": "evidence/manifest.json",
+  "evidence": [
+    "evidence/v3-tests.txt"
+  ],
+  "discovery": "../_lab/batches/20261201-7f42d6a9/report.md",
+  "registered_commit": "303e0586a4ca26ce331d4f6aa68608c3780433b1",
+  "review": "reviews/README.md",
+  "independent_review_tasks": [
+    "/root/review_literature"
+  ],
+  "keywords": [
+    "EXIF",
+    "HDR",
+    "曝光补偿"
+  ]
+}

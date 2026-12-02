@@ -120,7 +120,11 @@ def fixtures(tmp):
         second = run(*args)
         assert second.returncode == 0 and first.stdout == second.stdout
         assert data == svg.read_bytes() == (EXAMPLES / (name+".svg")).read_bytes()
-        records = ET.fromstring(data).findall(".//{http://www.w3.org/2000/svg}polyline")
+        plate = ET.fromstring(data)
+        viewport = plate.find("{http://www.w3.org/1999/xhtml}meta[@name='viewport']")
+        assert viewport is not None and "width=device-width" in viewport.get("content", "")
+        assert plate.get("viewBox") == "0 0 800 700"
+        records = plate.findall(".//{http://www.w3.org/2000/svg}polyline")
         assert len(records) == expected["strokes"]
         assert [r.get("id") for r in records] == [f"stroke-{i+1}" for i in range(len(records))]
         results[name] = len(records)
@@ -146,6 +150,13 @@ def failures(tmp):
         ("axiom F", ["--stroke","0"], "start at 1"),
         ("axiom X", ["--stroke","1"], "outside drawing"),
         ("axiom F", ["-d","65"], "depth must"),
+        ("axiom F", ["--at","100","100"], "no stroke within"),
+        ("axiom X", ["--at","400","373"], "no strokes to pick"),
+        ("axiom F", ["--at","nan","100"], "inside the 800"),
+        ("axiom F", ["--at","400","373","--radius","-1"], "pick radius"),
+        ("axiom F", ["--at","400","373","--radius","nan"], "pick radius"),
+        ("axiom F", ["--radius","5"], "--radius requires"),
+        ("axiom F", ["--at","400","373","--stroke","1"], "not allowed"),
         ("axiom F", ["--limit","150001"], "limit must"),
         ("axiom F"+"F"*65536, [], "exceeds 65536 bytes"),
         (b"axiom \xff", [], "decode"),
@@ -165,12 +176,86 @@ def failures(tmp):
     return len(cases)*2+1
 
 
+def svg_oracle_pick(segments, point):
+    """Independent endpoint/altitude distance from the serialized SVG coordinates."""
+    p = complex(*point)
+    distances = []
+    for number, a, b in segments:
+        direction = b-a
+        from_a = (p-a)*direction.conjugate()
+        from_b = (p-b)*direction.conjugate()
+        if direction == 0 or from_a.real <= 0 or from_b.real >= 0:
+            distance = min(abs(p-a), abs(p-b))
+        else:
+            distance = abs(from_a.imag) / abs(direction)
+        distances.append((distance, number))
+    least = min(d for d, _ in distances)
+    return least, [number for d,number in distances if abs(d-least) <= 1e-8]
+
+
+def plate_queries(tmp):
+    tag = "{http://www.w3.org/2000/svg}"
+    rng = random.Random(13331)
+    checked = 0
+    # Exercise SVG units read from the file, independently of the compiler's fit function.
+    for name, depth in (("fork",0),("fen-plume",4),("wind-comb",6)):
+        root = ET.parse(EXAMPLES/(name+".svg"))
+        segments = []
+        for el in root.iter(tag+"polyline"):
+            a,b = [complex(*map(float,s.split(","))) for s in el.get("points").split()]
+            segments.append((int(el.get("id")[7:]),a,b))
+        for number,a,b in rng.choices(segments, k=10):
+            sample = a + (b-a)*rng.random() + complex(rng.uniform(-2,2),rng.uniform(-2,2))
+            point = (sample.real,sample.imag)
+            distance, ties = svg_oracle_pick(segments, point)
+            actual = run(EXAMPLES/(name+".sprig"), "-d",depth,"--at",*point)
+            assert actual.returncode == 0, actual.stderr
+            data = json.loads(actual.stdout)
+            assert abs(data["hit"]["distance"]-distance)<1e-8 and data["hit"]["ties"]==ties
+            expected = json.loads(run(EXAMPLES/(name+".sprig"),"-d",depth,"--stroke",ties[-1]).stdout)
+            assert data["selection"] == expected["selection"]
+            checked += 1
+    uri = EXAMPLES/"fork.sprig"
+    out = tmp/"picked.svg"
+    at = run(uri,"-d",0,"--at",400,550,"--radius",0,"-o",out)
+    expected = json.loads((EXAMPLES/"fork-junction.json").read_text())
+    assert json.loads(at.stdout) == expected
+    assert expected["hit"]["ties"] == [1,2,3] and expected["hit"]["selected"] == 3
+    assert out.read_bytes()==(EXAMPLES/"fork.svg").read_bytes()
+    # A and B produce identical ink with different source lineages.
+    overlapping = tmp/"fold.sprig"
+    overlapping.write_text("axiom AB\nrule A -> [F]\nrule B -> F\n")
+    hit = json.loads(run(overlapping,"-d",2,"--at",400,373).stdout)
+    assert hit["hit"]["ties"] == [1,2] and hit["selection"]["ancestry"][0]["symbol"] == "B"
+    first = json.loads(run(overlapping,"-d",2,"--stroke",1).stdout)
+    assert first["selection"]["ancestry"][0]["symbol"] == "A"
+    return dict(svg_oracle_queries=checked, junction_ties=expected["hit"]["ties"],
+                coincident_ties=hit["hit"]["ties"], selected=hit["selection"]["number"])
+
+
+def layout_checks(tmp):
+    for name in ("winter-willow-with-long-windblown-branches", "W"*90, "夏日林间的树影"*8):
+        src = tmp/(name+".sprig")
+        src.write_text("axiom F")
+        out = tmp/"layout.svg"
+        assert run(src,"-d",0,"-o",out).returncode == 0
+        xml = ET.parse(out)
+        assert name.replace("-"," ").title() in xml.find("{*}title").text
+        heading = next(e for e in xml.iter() if e.tag.endswith("text") and e.get("y")=="98")
+        assert len(heading) == 2
+        assert all(len(line.text)<=28 for line in heading)
+        assert max(len(line.text) for line in heading)*1.3*int(heading.get("font-size"))<=710
+    return 3
+
+
 def main():
     result = {"oracle": differential()}
     with tempfile.TemporaryDirectory() as directory:
         tmp = Path(directory)
         result["stable_svg_strokes"] = fixtures(tmp)
         result["publication_error_checks"] = failures(tmp)
+        result["plate_queries"] = plate_queries(tmp)
+        result["title_regressions"] = layout_checks(tmp)
     probe = subprocess.check_output([sys.executable, str(ROOT/"probes/v0.py")])
     assert probe == (ROOT/"evidence/v0.json").read_bytes()
     png = (ROOT/"evidence/fen-plume.png").read_bytes()

@@ -1,0 +1,7 @@
+P05 size=1048576 sha256=fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83 changed=836699e70edd06ccd5ef2e93afa53f2b522312a48ef1b90bcceb487377491663
+P06 arrival=2026-12-05T00:07:00 waits=[120, 300] minimum=240s first_feasible=2026-12-05T00:12:00
+P07 round1={'A': 5, 'B': 4, 'C': 3} round2={'A': 5, 'B': 6, '-': 1} active=11 threshold=6
+P08 orders=['AAB', 'ABA', 'ABB', 'BAA', 'BAB', 'BBA']
+P08 4/5 tail=11/243 p=0.04526749 significant=True
+P08 7/12 tail=11771/177147 p=0.06644764 significant=False
+P08 8/12 tail=3323/177147 p=0.01875843 significant=True

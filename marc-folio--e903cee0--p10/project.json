@@ -4,7 +4,7 @@
   "project_id": "20261201-e903cee0-P10",
   "slot": "P10",
   "name": "Marc Folio",
-  "summary": "可逆编辑 MARC21 二进制书目记录。ISO2709 leader/directory framing and byte offsets with ordered repeated fields and subfields in UTF-8.",
+  "summary": "可逆编辑 MARC21 二进制书目记录。",
   "category": "C",
   "purpose": "Library metadata editors extracting preservation-ready MARC records",
   "main_user_action": "Decode, edit and reconstruct a stream of ordered MARC21 bibliographic records",
@@ -28,6 +28,7 @@
     "python demo.py"
   ],
   "review": "REVIEW.md",
+  "version": "V3",
   "review_files": [
     "reviews/P10-final.md",
     "reviews/P10-independent.md"

@@ -1,0 +1,349 @@
+{
+  "schema": "deb-delta/1",
+  "identical": false,
+  "first_package_difference": 121,
+  "first_decoded_differences": {
+    "control": 645,
+    "data": 1547
+  },
+  "inputs": [
+    {
+      "path": "examples/left.deb",
+      "sha256": "3983a09ee4dbd81187b7bb9f0955135ac7f286ea3c674278e2e488b3273e17e9",
+      "bytes": 1028,
+      "ar": [
+        {
+          "name": "debian-binary",
+          "occurrence": 1,
+          "role": "version",
+          "header_offset": 8,
+          "data_offset": 68,
+          "size": 4,
+          "mtime": 1700000000,
+          "uid": 0,
+          "gid": 0,
+          "mode": 33188,
+          "sha256": "d526eb4e878a23ef26ae190031b4efd2d58ed66789ac049ea3dbaf74c9df7402"
+        },
+        {
+          "name": "control.tar.gz",
+          "occurrence": 1,
+          "role": "control",
+          "header_offset": 72,
+          "data_offset": 132,
+          "size": 482,
+          "mtime": 1700000000,
+          "uid": 0,
+          "gid": 0,
+          "mode": 33188,
+          "sha256": "32342911970e931cb0af03104a1898b47cfa45812420c8dbcfad38ffde81cd8a"
+        },
+        {
+          "name": "data.tar.gz",
+          "occurrence": 1,
+          "role": "data",
+          "header_offset": 614,
+          "data_offset": 674,
+          "size": 353,
+          "mtime": 1700000000,
+          "uid": 0,
+          "gid": 0,
+          "mode": 33188,
+          "sha256": "50a7c7032e9da4e92ef9a088485774e471efcef81b20159e3eba5e17b12c0646"
+        }
+      ],
+      "decoded": {
+        "control": {
+          "sha256": "eb6531a7bbf4f16359f4e0f81bfe7cc46041eb5be6f2a18ed480eb3bc4a1c079",
+          "bytes": 10240,
+          "entries": 5
+        },
+        "data": {
+          "sha256": "a3365a2bd687d8f558c6735704e9ee9ee7708074a646726c765fa9ad5557e681",
+          "bytes": 10240,
+          "entries": 8
+        }
+      },
+      "audit": {
+        "fields": {
+          "package": "lantern-example",
+          "version": "1.0",
+          "architecture": "all",
+          "maintainer": "Deb Delta <example@invalid.example>",
+          "description": "locally built archive comparison sample"
+        },
+        "conffiles": {
+          "/etc/lantern.conf": {
+            "mode": "managed",
+            "line": 1,
+            "status": "valid"
+          }
+        },
+        "md5sums": {
+          "present": true,
+          "checks": [
+            {
+              "path": "/usr/share/lantern/message",
+              "line": 1,
+              "expected": "1b4779220502c99482fb3c8042e5523e",
+              "actual": "1b4779220502c99482fb3c8042e5523e",
+              "status": "match"
+            }
+          ],
+          "unlisted_paths": [
+            "/etc/lantern.conf"
+          ]
+        },
+        "issues": []
+      }
+    },
+    {
+      "path": "examples/right.deb",
+      "sha256": "84011d8bc41271bc67dab832a70532a651788c97410785887ea3f813761ccba8",
+      "bytes": 880,
+      "ar": [
+        {
+          "name": "debian-binary",
+          "occurrence": 1,
+          "role": "version",
+          "header_offset": 8,
+          "data_offset": 68,
+          "size": 4,
+          "mtime": 1700000000,
+          "uid": 0,
+          "gid": 0,
+          "mode": 33188,
+          "sha256": "d526eb4e878a23ef26ae190031b4efd2d58ed66789ac049ea3dbaf74c9df7402"
+        },
+        {
+          "name": "control.tar.gz",
+          "occurrence": 1,
+          "role": "control",
+          "header_offset": 72,
+          "data_offset": 132,
+          "size": 427,
+          "mtime": 1700000000,
+          "uid": 0,
+          "gid": 0,
+          "mode": 33188,
+          "sha256": "822450d93c4c8345934645f53f8974dee6f44268386bf1accbc5b8704c761e38"
+        },
+        {
+          "name": "data.tar.gz",
+          "occurrence": 1,
+          "role": "data",
+          "header_offset": 560,
+          "data_offset": 620,
+          "size": 259,
+          "mtime": 1700000000,
+          "uid": 0,
+          "gid": 0,
+          "mode": 33188,
+          "sha256": "7cc6a13d65d74208bf909e584a209e652e06279db54731d5f9d723ffa22013d9"
+        }
+      ],
+      "decoded": {
+        "control": {
+          "sha256": "8fa801c8c1fe2de931b1cf9a61b34b1cd0b2a61187ccdb1e91d94cd97571a3e1",
+          "bytes": 10240,
+          "entries": 5
+        },
+        "data": {
+          "sha256": "c3c2895a8703f83b52120589235cd56957cd700b893c4c5dbee74c3d5cd4705d",
+          "bytes": 10240,
+          "entries": 8
+        }
+      },
+      "audit": {
+        "fields": {
+          "package": "lantern-example",
+          "version": "1.0",
+          "architecture": "all",
+          "maintainer": "Deb Delta <example@invalid.example>",
+          "description": "locally built archive comparison sample"
+        },
+        "conffiles": {
+          "/etc/lantern.conf": {
+            "mode": "managed",
+            "line": 1,
+            "status": "valid"
+          },
+          "/etc/old-lantern.conf": {
+            "mode": "remove-on-upgrade",
+            "line": 2,
+            "status": "valid"
+          }
+        },
+        "md5sums": {
+          "present": true,
+          "checks": [
+            {
+              "path": "/usr/share/lantern/message",
+              "line": 1,
+              "expected": "1b4779220502c99482fb3c8042e5523e",
+              "actual": "27a5a9e09a65f3ed7f7b8d83d96780e4",
+              "status": "mismatch"
+            }
+          ],
+          "unlisted_paths": [
+            "/etc/lantern.conf"
+          ]
+        },
+        "issues": [
+          {
+            "source": "md5sums",
+            "path": "/usr/share/lantern/message",
+            "line": 1,
+            "issue": "mismatch"
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "kind": "conffile-declaration",
+      "source": "control.tar:/conffiles",
+      "path": "/etc/old-lantern.conf",
+      "values": [
+        null,
+        "remove-on-upgrade"
+      ]
+    },
+    {
+      "kind": "control-content",
+      "source": "control",
+      "path": "/conffiles",
+      "occurrence": 1,
+      "header_offsets": [
+        512,
+        512
+      ],
+      "fields": {
+        "sha256": [
+          "9ab3fa9a840e16a24edac74c5a08f14fa8a29e1931840c77984b2ce84f90ba71",
+          "1deed2884bde7cb6ab22c9dc13c4eb4de68690f70bbcc45478455f93fc1715e5"
+        ],
+        "size": [
+          18,
+          58
+        ]
+      }
+    },
+    {
+      "kind": "maintainer-script",
+      "source": "control",
+      "path": "/postinst",
+      "occurrence": 1,
+      "header_offsets": [
+        3584,
+        3584
+      ],
+      "phase": "configuration after unpack",
+      "fields": {
+        "sha256": [
+          "2eccef617151fac8b9e6b75fa14984e6841af9417a1c2ca74ede44ec946f90fb",
+          "598cf918ccc7ce4c9ad02d65e93662664296e0906bee49ec4e101dff63237ae2"
+        ],
+        "size": [
+          43,
+          42
+        ]
+      }
+    },
+    {
+      "kind": "conffile-default",
+      "source": "data",
+      "path": "/etc/lantern.conf",
+      "occurrence": 1,
+      "header_offsets": [
+        1024,
+        1024
+      ],
+      "fields": {
+        "sha256": [
+          "356805f65b7fd0de6b594280c483c18a6635f29ba422cceee84e439e35285d23",
+          "26895c59a4128d1332786abaa059e818cf99608ea31890ef3f5e56e01dcc8d93"
+        ]
+      }
+    },
+    {
+      "kind": "installed-attributes",
+      "source": "data",
+      "path": "/usr/share/lantern/current",
+      "occurrence": 1,
+      "header_offsets": [
+        4608,
+        4608
+      ],
+      "fields": {
+        "target": [
+          "../../..",
+          "message"
+        ]
+      }
+    },
+    {
+      "kind": "installed-attributes",
+      "source": "data",
+      "path": "/usr/share/lantern/message",
+      "occurrence": 1,
+      "header_offsets": [
+        3584,
+        3584
+      ],
+      "fields": {
+        "mode": [
+          420,
+          416
+        ]
+      }
+    },
+    {
+      "kind": "installed-content",
+      "source": "data",
+      "path": "/usr/share/lantern/message",
+      "occurrence": 1,
+      "header_offsets": [
+        3584,
+        3584
+      ],
+      "fields": {
+        "sha256": [
+          "be7ada86bda0a1feaabd2ff46ba5605c4d56d3a314e3e5a0a7955d75dadece94",
+          "5229fbf43512b0dcdb7016aa37757a97d5062f50d5c9284aaecb16122a4523d1"
+        ]
+      }
+    }
+  ],
+  "checksum_transitions": [
+    {
+      "path": "/usr/share/lantern/message",
+      "change": "introduced-mismatch",
+      "left": {
+        "status": "match",
+        "rows": [
+          {
+            "path": "/usr/share/lantern/message",
+            "line": 1,
+            "expected": "1b4779220502c99482fb3c8042e5523e",
+            "actual": "1b4779220502c99482fb3c8042e5523e",
+            "status": "match"
+          }
+        ]
+      },
+      "right": {
+        "status": "mismatch",
+        "rows": [
+          {
+            "path": "/usr/share/lantern/message",
+            "line": 1,
+            "expected": "1b4779220502c99482fb3c8042e5523e",
+            "actual": "27a5a9e09a65f3ed7f7b8d83d96780e4",
+            "status": "mismatch"
+          }
+        ]
+      }
+    }
+  ]
+}

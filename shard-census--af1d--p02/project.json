@@ -4,16 +4,33 @@
   "project_id": "20261201-af1d1e5384-P02",
   "title": "Shard Census",
   "category": "G",
-  "core_mechanism": "Compare eager vs lazy paged ordered bottom-k merge including payload and round trips under overlapping shards",
-  "purpose": "Choose a merge protocol for distributed sketches",
+  "core_mechanism": "用同一组散列值比较完整读取与按需多路归并 bottom-k 摘要，同时核对签名、传输条目及请求轮次。",
+  "purpose": "为跨分片的去重基数估计选择摘要读取方式。",
   "inputs_outputs": "shards, overlap, page size → exact signature, transport and error ledger",
   "owner_task": "/root/p02",
   "project_path": "shard-census--af1d--p02",
-  "status": "独立评审及改进中",
-  "version": "V1",
+  "status": "已通过独立复验",
+  "version": "V3",
   "research": true,
-  "evidence_commit": "03cb1ec9b6ac998db540876e9ea6e93ba16fc709",
-  "demo": "README.md",
-  "run": "README.md",
-  "review": "../_lab/batches/20261201-af1d1e5384/reviews/P02-method.md"
+  "evidence_commit": "7f2e761ceb5c4374f61ff414f0aac592e75176e4",
+  "demo": "evidence/summary.json",
+  "run": "python3 lab.py compare example.json --k 3 --page 2 --seed 0 --trace",
+  "review": "../_lab/batches/20261201-af1d1e5384/reviews/P02-final.md",
+  "summary": "重放分片重叠、分页大小和负载条件。查询者可查看逐页请求轨迹，以及节省传输却增加往返的反例。",
+  "keywords": [
+    "分布式去重",
+    "基数估计",
+    "bottom-k",
+    "KMV",
+    "分片",
+    "分页",
+    "多路归并",
+    "传输成本"
+  ],
+  "reviewers": [
+    "/root/research_theory",
+    "/root/research_method",
+    "/root/research_reproduce",
+    "/root/p12"
+  ]
 }

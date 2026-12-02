@@ -1,0 +1,44 @@
+{
+  "schema": "gather-proof/1",
+  "pages": 1,
+  "capacity": 4,
+  "policy": "balance",
+  "gatherings": [
+    [
+      {
+        "front": [
+          null,
+          1
+        ],
+        "back": [
+          null,
+          null
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "812e094c5f3a9188a11f5ec3496483de256fea039fa7b064aa72bacaa5788675",
+  "print_objects": {
+    "CustomMark": {
+      "printed": 0,
+      "hidden": 0,
+      "no_print": 0,
+      "unknown_invisible": 1
+    },
+    "Widget": {
+      "printed": 4,
+      "hidden": 1,
+      "no_print": 2,
+      "unknown_invisible": 0
+    },
+    "FreeText": {
+      "printed": 4,
+      "hidden": 1,
+      "no_print": 2,
+      "unknown_invisible": 0
+    }
+  },
+  "paper": "letter",
+  "source": "source.pdf",
+  "print_sha256": "8f1b643b26f288e8094fa8869b5022416152c606454a01ab593085f86740390b"
+}

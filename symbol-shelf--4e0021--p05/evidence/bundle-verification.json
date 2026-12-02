@@ -1,0 +1,21 @@
+{
+  "clean": {
+    "releases": 2,
+    "checked_members": 2,
+    "issues": []
+  },
+  "missing_and_unlisted": {
+    "releases": 2,
+    "checked_members": 2,
+    "issues": [
+      {
+        "path": ".build-id/75/64fd8042d977f317ca10cce83bbf40e5b5ab4e.debug",
+        "issue": "missing_or_external"
+      },
+      {
+        "path": "unlisted.debug",
+        "issue": "unlisted_file"
+      }
+    ]
+  }
+}

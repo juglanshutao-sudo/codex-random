@@ -2,10 +2,11 @@
 """Batch OBO identifier migration with per-annotation review evidence."""
 import argparse
 from collections import Counter
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 import csv
 import gzip
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
@@ -18,20 +19,37 @@ from ontology import InputError, Ontology, resolve
 ASPECTS = {'cellular_component': 'C', 'biological_process': 'P', 'molecular_function': 'F'}
 GO_ID = re.compile(r'GO:[0-9]{7}\Z')
 REPORT_FIELDS = ['record', 'source_line', 'input_id', 'status', 'output_id', 'reasons',
-                 'endpoints', 'consider', 'context_json']
+                 'endpoints', 'consider', 'context_json', 'candidate_details_json']
 
 
-def open_text(path):
-    opener = gzip.open if path.suffix.lower() == '.gz' else open
-    return opener(path, 'rt', encoding='utf-8-sig', newline='')
+class DigestReader(io.RawIOBase):
+    """Hash the physical input bytes, including gzip headers and trailers."""
+
+    def __init__(self, source):
+        super().__init__()
+        self.source = source
+        self.hasher = hashlib.sha256()
+
+    def readable(self):
+        return True
+
+    def readinto(self, dest):
+        size = self.source.readinto(dest)
+        if size:
+            self.hasher.update(memoryview(dest)[:size])
+        return size
 
 
-def digest(path):
-    hasher = hashlib.sha256()
-    with path.open('rb') as data:
-        for block in iter(lambda: data.read(1 << 20), b''):
-            hasher.update(block)
-    return hasher.hexdigest()
+@contextmanager
+def open_source(path):
+    with ExitStack() as files:
+        raw = files.enter_context(path.open('rb', buffering=0))
+        hashed = DigestReader(raw)
+        binary = files.enter_context(io.BufferedReader(hashed))
+        if path.suffix.lower() == '.gz':
+            binary = files.enter_context(gzip.GzipFile(fileobj=binary, mode='rb'))
+        decoded = files.enter_context(io.TextIOWrapper(binary, encoding='utf-8-sig', newline=''))
+        yield decoded, hashed.hasher
 
 
 def compact(obj):
@@ -91,7 +109,7 @@ def migrate_gaf(source, dest, process):
         raise InputError('GAF line 1: empty file')
 
 
-def migrate(ontology, args):
+def migrate(ontology, ontology_hash, args):
     fmt = args.format
     if fmt == 'auto':
         filename = args.annotations.name.lower().removesuffix('.gz')
@@ -127,7 +145,7 @@ def migrate(ontology, args):
                     trace = resolve(ontology, identifier)
                     traces.write(compact(trace) + '\n')
                     cache[identifier] = {key: trace[key] for key in
-                                         ('status', 'target', 'reasons', 'endpoints', 'suggestions')}
+                                         ('status', 'target', 'reasons', 'endpoints', 'suggestions', 'candidate_details')}
                 decision = cache[identifier]
                 status, target = decision['status'], decision['target']
                 reasons = list(decision['reasons'])
@@ -141,21 +159,22 @@ def migrate(ontology, args):
                         target, status = None, 'review'
                 output_id = target or identifier
                 row = [record, line, identifier, status, output_id, '|'.join(reasons),
-                       '|'.join(decision['endpoints']), '|'.join(decision['suggestions']), compact(context)]
+                       '|'.join(decision['endpoints']), '|'.join(decision['suggestions']), compact(context),
+                       compact(decision['candidate_details'])]
                 mapping.writerow(row)
                 if status == 'review':
                     review.writerow(row)
                 counts[status] += 1
                 return output_id
 
-            source = files.enter_context(open_text(args.annotations))
+            source, annotations_hash = files.enter_context(open_source(args.annotations))
             if fmt == 'gaf':
                 migrate_gaf(source, annotations, process)
             else:
                 migrate_tsv(source, annotations, args.column or 'term_id', process)
         manifest = {'schema': 1, 'format': fmt, 'id_column': 5 if fmt == 'gaf' else args.column or 'term_id',
-                    'ontology': {'file': args.obo.name, 'sha256': digest(args.obo), **ontology.metadata},
-                    'annotations': {'file': args.annotations.name, 'sha256': digest(args.annotations)},
+                    'ontology': {'file': args.obo.name, 'sha256': ontology_hash, **ontology.metadata},
+                    'annotations': {'file': args.annotations.name, 'sha256': annotations_hash.hexdigest()},
                     'counts': {k: counts[k] for k in ('current', 'migrated', 'review')},
                     'records': sum(counts.values()), 'distinct_ids': len(cache)}
         (staging / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n',
@@ -181,12 +200,12 @@ def main(argv=None):
                        help='publish complete report and exit 3 when review rows remain')
     args = parser.parse_args(argv)
     try:
-        with open_text(args.obo) as source:
+        with open_source(args.obo) as (source, ontology_hash):
             ontology = Ontology.read(source)
         if args.command == 'inspect':
             print(json.dumps(resolve(ontology, args.identifier), ensure_ascii=False, indent=2))
         else:
-            report = migrate(ontology, args)
+            report = migrate(ontology, ontology_hash.hexdigest(), args)
             print(f"{args.out} | {report['records']} rows | " +
                   ', '.join(f'{count} {status}' for status, count in report['counts'].items()))
             if args.fail_on_review and report['counts']['review']:

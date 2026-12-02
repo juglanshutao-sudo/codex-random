@@ -1,0 +1,49 @@
+{
+  "name": "ClockScatter",
+  "category": "F",
+  "mechanism": "Paired Monte Carlo and exact Gaussian covariance of overlapping and aligned Allan variance estimates",
+  "summary": "A trace analyzer and reproducible study comparing estimator bias, finite-record variance and effective degrees of freedom across averaging times and noise models.",
+  "slot": "P01",
+  "batch_id": "20261201-55f5acddbf",
+  "project_id": "20261201-55f5acddbf-P01",
+  "entry": "README.md",
+  "run": "python -B clockscatter.py analyze examples/frequency.csv --period 0.25 --m 1 2 8",
+  "evidence": [
+    "docs/protocol.md",
+    "docs/iterations.md",
+    "evidence/frozen/replicates.csv.gz",
+    "evidence/frozen/summary.csv",
+    "evidence/frozen/decisions.json",
+    "evidence/study.png",
+    "docs/errata.md",
+    "evidence/v2-replay.txt",
+    "docs/finite-gaussian.md",
+    "evidence/theory.csv",
+    "evidence/v3-verification.txt"
+  ],
+  "facts": {
+    "seed_base": 550501,
+    "replicates": 512,
+    "trace_length": 256,
+    "models": 4,
+    "methods": 2,
+    "scales": 7,
+    "raw_rows": 28672,
+    "white_m8_variance_ratio": 0.44376122497374776,
+    "exact_white_m8_variance_ratio": 0.4636212461532358,
+    "exact_walk_m64_variance_ratio": 1.2310540362612439
+  },
+  "project_path": "clock-scatter--55f5--p01",
+  "owner": "/root/p01",
+  "core_mechanism": "比较重叠与分块 Allan 方差，并计算有限样本的高斯理论方差",
+  "version": "V3",
+  "status": "已完成",
+  "code_commit": "b6dbec44326d9898681db06f00b85aa5c6aea4e3",
+  "review": "../_lab/batches/20261201-55f5acddbf/reviews/P01-methods.md",
+  "reviews": [
+    "../_lab/batches/20261201-55f5acddbf/reviews/P01-methods.md",
+    "../_lab/batches/20261201-55f5acddbf/reviews/P01-replica.md",
+    "../_lab/batches/20261201-55f5acddbf/reviews/P01-scholar.md"
+  ],
+  "demo": "evidence/theory.csv"
+}

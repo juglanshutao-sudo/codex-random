@@ -1,0 +1,79 @@
+{
+  "project_id": "20261201-b50fa832-P06",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P06",
+  "title": "Quadrat Richness Under Clustering",
+  "category": "F",
+  "owner": "/root/p06",
+  "purpose": "Field ecologists test species richness estimation under spatial sampling.",
+  "core_mechanism": "Control occupancy clustering and compare incidence-based richness estimators against known populations.",
+  "inputs_outputs": "Seeded communities and quadrat layout → paired bias, error and coverage experiments.",
+  "distinct_from_related_projects": [
+    "Unlike Moth Census individual recapture, this measures species richness under spatial layout."
+  ],
+  "project_path": "projects/quadrat-richness--b50fa832--p06",
+  "schema_version": "1.0",
+  "status": "delivered",
+  "exploratory": true,
+  "review": "reviews/",
+  "version": "V3",
+  "title_zh": "一方物种",
+  "summary_zh": "在空间聚集程度可控且真值已知的群落中，比较布点方式与丰富度修正的作用。",
+  "source_commit": "5063aac6d34e4b4a91d3e99518f662636e14ad9d",
+  "evidence_path": "evidence",
+  "instructions": "README.md",
+  "review_path": "reviews",
+  "run": "README.md",
+  "demo": "evidence/contrasts.png",
+  "reviews": [
+    {
+      "reviewer": "/root/r_sources",
+      "role": "sources",
+      "report": "reviews/sources.md",
+      "code_commit": "05b2726510848b4971d327564f954dd9af59eb0a"
+    },
+    {
+      "reviewer": "/root/r_method",
+      "role": "method",
+      "report": "reviews/method.md",
+      "code_commit": "05b2726510848b4971d327564f954dd9af59eb0a"
+    },
+    {
+      "reviewer": "/root/r_repro",
+      "role": "reproduction",
+      "report": "reviews/reproduction.md",
+      "code_commit": "05b2726510848b4971d327564f954dd9af59eb0a"
+    }
+  ],
+  "final_recheck": {
+    "reviewer": "/root/science_release",
+    "report": "reviews/final.md",
+    "code_commit": "5063aac6d34e4b4a91d3e99518f662636e14ad9d"
+  },
+  "references": [
+    {
+      "title": "Chiu et al., Sample coverage estimation, rarefaction, and extrapolation based on sample-based abundance data",
+      "url": "https://doi.org/10.1002/ecy.4099",
+      "observed": "The paper distinguishes individual draws from randomly and independently sampled quadrats and treats spatial aggregation in plot counts.",
+      "gap": "A contiguous walk changes the sampling design and requires a separate known-truth evaluation."
+    },
+    {
+      "title": "Chao and Colwell, Thirty years of progeny from Chao’s inequality",
+      "url": "https://ddd.uab.cat/pub/sort/sort_a2017m1-6v41n1/sort_a2017m1-6v41n1p3.pdf",
+      "observed": "The paper derives incidence Chao2 from rare incidence frequencies and handles the no-duplicate case.",
+      "gap": "The lower-bound derivation is not a guarantee that a particular survey geometry has small estimation error."
+    },
+    {
+      "title": "mobr rarefaction documentation, McGlinn and Xiao",
+      "url": "https://search.r-project.org/CRAN/refmans/mobr/html/rarefaction.html",
+      "observed": "mobr documents random accumulation and explicitly spatial nearest-neighbour and nearest-centroid accumulation.",
+      "gap": "Its accumulation curves supply a baseline distinct from the paired decomposition of estimator and geometry error on controlled maps."
+    }
+  ],
+  "delivery": {
+    "branch": "lab/20261201-b50fa832",
+    "default_branch": "main",
+    "first_verified_main_commit": "82a19a1860573beff0f834a396bacd0829ef4429",
+    "verified_work_branch_commit": "d75e391d554e2bcea60a782a96f122473d10b320"
+  }
+}

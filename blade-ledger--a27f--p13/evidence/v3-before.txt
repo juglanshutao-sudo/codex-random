@@ -1,0 +1,32 @@
+FEF
+======================================================================
+ERROR: test_literal_reductions_keep_original_columns_and_signed_balance (test_ledger.WorksheetTests.test_literal_reductions_keep_original_columns_and_signed_balance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/blade-ledger--a27f--p13/test_ledger.py", line 95, in test_literal_reductions_keep_original_columns_and_signed_balance
+    self.assertEqual([t["column"] for t in row["input_terms"]],[2,7,12,18])
+                                           ~~~^^^^^^^^^^^^^^^
+KeyError: 'input_terms'
+
+======================================================================
+FAIL: test_verifies_512_dimensional_calculation_with_sparse_matrix_columns (test_ledger.WorksheetTests.test_verifies_512_dimensional_calculation_with_sparse_matrix_columns)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/blade-ledger--a27f--p13/test_ledger.py", line 87, in test_verifies_512_dimensional_calculation_with_sparse_matrix_columns
+    self.assertEqual(proc.returncode,0,proc.stderr)
+AssertionError: 2 != 0 : blade-ledger: matrix verification supports dimensions up to 8
+
+
+======================================================================
+FAIL: test_projective_intersection_finite_ideal_and_incidence (test_ledger.WorksheetTests.test_projective_intersection_finite_ideal_and_incidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/blade-ledger--a27f--p13/test_ledger.py", line 102, in test_projective_intersection_finite_ideal_and_incidence
+    self.assertEqual(proc.returncode,0,proc.stderr)
+AssertionError: 2 != 0 : blade-ledger: [Errno 2] No such file or directory: '/workspace/lab/blade-ledger--a27f--p13/examples/intersection.json'
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.215s
+
+FAILED (failures=2, errors=1)

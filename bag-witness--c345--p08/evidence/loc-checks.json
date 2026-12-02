@@ -1,0 +1,129 @@
+{
+  "profile": "bag-witness/local-1.0",
+  "accepted": true,
+  "summary": {
+    "payload_files": 1,
+    "payload_bytes": 139367,
+    "files_hashed": 5,
+    "bytes_hashed": 139851,
+    "checks_matched": 10,
+    "manifest_rows": 10
+  },
+  "manifests": {
+    "manifest-sha256.txt": {
+      "algorithm": "sha256",
+      "listed": 1,
+      "kind": "manifest"
+    },
+    "manifest-sha512.txt": {
+      "algorithm": "sha512",
+      "listed": 1,
+      "kind": "manifest"
+    },
+    "tagmanifest-sha256.txt": {
+      "algorithm": "sha256",
+      "listed": 4,
+      "kind": "tagmanifest"
+    },
+    "tagmanifest-sha512.txt": {
+      "algorithm": "sha512",
+      "listed": 4,
+      "kind": "tagmanifest"
+    }
+  },
+  "finding_count": 0,
+  "findings": [],
+  "omitted_findings": 0,
+  "checks": [
+    {
+      "path": "bag-info.txt",
+      "algorithm": "sha256",
+      "manifest": "tagmanifest-sha256.txt",
+      "line": 4,
+      "expected": "4f1d3f398e59e9c7da35e335d6dc8a78b2b6f33a7c6b82d9d97c1510641294d6",
+      "actual": "4f1d3f398e59e9c7da35e335d6dc8a78b2b6f33a7c6b82d9d97c1510641294d6",
+      "matched": true
+    },
+    {
+      "path": "bag-info.txt",
+      "algorithm": "sha512",
+      "manifest": "tagmanifest-sha512.txt",
+      "line": 4,
+      "expected": "a747d4931960261bd1f5b2eb75188d8d75b97b14372730613e92a94d03dacedfc0f66a48b695bc88c271a0ae2d3f710b5363f3fba179aa409adb7089872b84ee",
+      "actual": "a747d4931960261bd1f5b2eb75188d8d75b97b14372730613e92a94d03dacedfc0f66a48b695bc88c271a0ae2d3f710b5363f3fba179aa409adb7089872b84ee",
+      "matched": true
+    },
+    {
+      "path": "bagit.txt",
+      "algorithm": "sha256",
+      "manifest": "tagmanifest-sha256.txt",
+      "line": 2,
+      "expected": "1712ecfb074bf29c4188ad3421032509159a09739fd604f8fe57038b4ddefcc9",
+      "actual": "1712ecfb074bf29c4188ad3421032509159a09739fd604f8fe57038b4ddefcc9",
+      "matched": true
+    },
+    {
+      "path": "bagit.txt",
+      "algorithm": "sha512",
+      "manifest": "tagmanifest-sha512.txt",
+      "line": 2,
+      "expected": "1d73ae108d4109b61f56698a5e19ee1f8947bdf8940bbce6adbe5e0940c2363caace6a547b4f1b3ec6a4fd2b7fa845e9cb9d28823bc72c59971718bb26f2fbd8",
+      "actual": "1d73ae108d4109b61f56698a5e19ee1f8947bdf8940bbce6adbe5e0940c2363caace6a547b4f1b3ec6a4fd2b7fa845e9cb9d28823bc72c59971718bb26f2fbd8",
+      "matched": true
+    },
+    {
+      "path": "data/2478433644_2839c5e8b8_o_d.jpg",
+      "algorithm": "sha256",
+      "manifest": "manifest-sha256.txt",
+      "line": 1,
+      "expected": "b6df8058fa818acfd91759edffa27e473f2308d5a6fca1e07a79189b95879953",
+      "actual": "b6df8058fa818acfd91759edffa27e473f2308d5a6fca1e07a79189b95879953",
+      "matched": true
+    },
+    {
+      "path": "data/2478433644_2839c5e8b8_o_d.jpg",
+      "algorithm": "sha512",
+      "manifest": "manifest-sha512.txt",
+      "line": 1,
+      "expected": "51fb9236a23795886cf42d539d580739245dc08f72c3748b60ed8803c9cb0e2accdb91b75dbe7d94a0a461827929d720ef45fe80b825941862fcde4c546a376d",
+      "actual": "51fb9236a23795886cf42d539d580739245dc08f72c3748b60ed8803c9cb0e2accdb91b75dbe7d94a0a461827929d720ef45fe80b825941862fcde4c546a376d",
+      "matched": true
+    },
+    {
+      "path": "manifest-sha256.txt",
+      "algorithm": "sha256",
+      "manifest": "tagmanifest-sha256.txt",
+      "line": 3,
+      "expected": "60d1cea35f5ed53cbd8f31fe3eef905720d854b42962e2274eba33f82c01a097",
+      "actual": "60d1cea35f5ed53cbd8f31fe3eef905720d854b42962e2274eba33f82c01a097",
+      "matched": true
+    },
+    {
+      "path": "manifest-sha256.txt",
+      "algorithm": "sha512",
+      "manifest": "tagmanifest-sha512.txt",
+      "line": 3,
+      "expected": "f6d3b877619890ac68007dc321836909e4fb83e791b152a5d950b2c1a737d363facdc9b6bc1f4bf733dde6fff7b07dec892321b8071269cba046f78ec9991d2c",
+      "actual": "f6d3b877619890ac68007dc321836909e4fb83e791b152a5d950b2c1a737d363facdc9b6bc1f4bf733dde6fff7b07dec892321b8071269cba046f78ec9991d2c",
+      "matched": true
+    },
+    {
+      "path": "manifest-sha512.txt",
+      "algorithm": "sha256",
+      "manifest": "tagmanifest-sha256.txt",
+      "line": 1,
+      "expected": "42cc21ec51831a1c420f61f5ca6997b9603dac20f07e2f55212843451d11b5ae",
+      "actual": "42cc21ec51831a1c420f61f5ca6997b9603dac20f07e2f55212843451d11b5ae",
+      "matched": true
+    },
+    {
+      "path": "manifest-sha512.txt",
+      "algorithm": "sha512",
+      "manifest": "tagmanifest-sha512.txt",
+      "line": 1,
+      "expected": "574d8a25d9d0b81d766f3fb49a475e5b3cd91584264f369d17a12a1afc29e5becc9581b75ad46eecec66a0772bdfef6691bfa891ee70640204ec9bac8e888827",
+      "actual": "574d8a25d9d0b81d766f3fb49a475e5b3cd91584264f369d17a12a1afc29e5becc9581b75ad46eecec66a0772bdfef6691bfa891ee70640204ec9bac8e888827",
+      "matched": true
+    }
+  ]
+}

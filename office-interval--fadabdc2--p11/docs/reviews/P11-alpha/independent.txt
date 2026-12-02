@@ -1,0 +1,10 @@
+digest 4ae3f46aa98eedff564a9f6924d1635173e2fd2c816004342a9be93076d3a81a
+fit 7354 2015-02-02 14:19:00 2015-02-07 23:58:59 n occupied 2113
+gap 1440 2015-02-08 00:00:00 2015-02-08 23:58:59 n occupied 0
+cal 2014 2015-02-09 00:00:00 2015-02-10 09:33:00 n occupied 588
+test 9752 2015-02-11 14:48:00 2015-02-18 09:19:00 n occupied 2049
+all_sensors [7433, 270, 383, 1666] Brier 0.04653780296658165
+light_logistic [7470, 233, 5, 2044] Brier 0.01780761416205931
+whole-test mean abs calibration gap across bins, weighted: 0.03757081451654059
+light cutoff 377.75 held confusion [7651, 52, 12, 2037]
+all episodes 67 total labels in episodes 653 longest [datetime.datetime(2015, 2, 13, 14, 9), datetime.datetime(2015, 2, 13, 16, 56), 'missed_occupancy', 168]

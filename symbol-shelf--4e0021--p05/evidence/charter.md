@@ -1,0 +1,5 @@
+# Registered acceptance targets
+
+Owner /root/research_workflow, P05, Symbol Shelf. Before implementing the CLI, demonstrate line lookup with GNU tools on the project's own executable. Then reproduce that lookup after relocating a pack built from explicitly supplied ELF files. A mismatch, ambiguous build ID, or invalid input must leave the requested shelf unpublished. Byte-identical aliases must be harmless. For a binary carrying both identifiers, require the build ID and whole-file debuglink CRC. For a debuglink-only executable, use the recorded basename and checksum; for a build-ID-only executable retain ambiguity rather than choosing by name. Resolve by executable SHA-256 so reusing a filename cannot silently select a different release.
+
+A shelf must contain a portable manifest and GDB-compatible build-ID layout when IDs exist. Source-line lookup uses a link-time address. Measurement fixtures will include an incompatible release, checksum corruption with unchanged ID, and relocation. The V3 comparison target is richer explanation of rejected candidates and indirect/limited debug information where the first iteration cannot demonstrate usable line resolution.

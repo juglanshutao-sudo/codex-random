@@ -1,0 +1,30 @@
+{
+  "project_id": "20261201-a9e47c31-P14",
+  "batch_id": "20261201-a9e47c31",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "category": "F",
+  "purpose": "解读层状积雪年代与压密",
+  "main_user_action": "解读层状积雪年代与压密",
+  "core_mechanism": "随年积累与保质量的密度演化把层水当量映射成深度和年代区间",
+  "inputs_outputs": "年积累和密度参数→芯样年龄剖面及逆查",
+  "project_path": "glacier-core--a9e47c31--p14",
+  "title": "Glacier Core · 粒雪柱年代剖面",
+  "claim_event_id": "569981f3-0e7f-4453-b1cf-f935a08d5f1c",
+  "research": false,
+  "claim_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
+  "status": "已通过独立评审与复验",
+  "version": "V3",
+  "review_baseline": "cdf1d3d",
+  "run": "python3 core.py sample examples/drift-ridge.csv 2 4",
+  "demo": "examples/drift-ridge/profile.svg",
+  "value_evidence": "docs/references.md",
+  "format": "Python CLI／分层压密教学仿真",
+  "reviews": [
+    "docs/review-p13.md"
+  ],
+  "review": "docs/review-p13.md",
+  "summary": "从一个深度区间取出逐年质量分量，比较不同压密速率下同一年的埋深。",
+  "source_and_evidence": "同目录版本；复验报告绑定提交或代码 SHA-256",
+  "reviewed_v1_sha256": "36dc3c4b18cd5f42fca09b933119c2f1bd02cb9de612cc93adee43892d50a0f2"
+}

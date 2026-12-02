@@ -1,0 +1,128 @@
+[
+  {
+    "id": "S20",
+    "status": "changed",
+    "fields": {
+      "trigger_ms": {
+        "before": "GO(S20)+0.000",
+        "after": "14.600"
+      },
+      "start_ms": {
+        "before": "GO(S20)+0.000",
+        "after": "14.600"
+      },
+      "end_ms": {
+        "before": "GO(S20)+0.200",
+        "after": "14.800"
+      },
+      "earliest_trigger_ms": {
+        "before": 0,
+        "after": 14600
+      },
+      "latest_trigger_ms": {
+        "before": 22000,
+        "after": 14600
+      },
+      "earliest_start_ms": {
+        "before": 0,
+        "after": 14600
+      },
+      "latest_start_ms": {
+        "before": 22000,
+        "after": 14600
+      },
+      "earliest_end_ms": {
+        "before": 200,
+        "after": 14800
+      },
+      "latest_end_ms": {
+        "before": 22200,
+        "after": 14800
+      }
+    }
+  },
+  {
+    "id": "LX21",
+    "status": "changed",
+    "fields": {
+      "trigger_ms": {
+        "before": "GO(S20)+0.000",
+        "after": "14.600"
+      },
+      "start_ms": {
+        "before": "GO(S20)+0.750",
+        "after": "15.350"
+      },
+      "end_ms": {
+        "before": "GO(S20)+3.250",
+        "after": "17.850"
+      },
+      "earliest_trigger_ms": {
+        "before": 0,
+        "after": 14600
+      },
+      "latest_trigger_ms": {
+        "before": 22000,
+        "after": 14600
+      },
+      "earliest_start_ms": {
+        "before": 750,
+        "after": 15350
+      },
+      "latest_start_ms": {
+        "before": 22750,
+        "after": 15350
+      },
+      "earliest_end_ms": {
+        "before": 3250,
+        "after": 17850
+      },
+      "latest_end_ms": {
+        "before": 25250,
+        "after": 17850
+      }
+    }
+  },
+  {
+    "id": "S22",
+    "status": "changed",
+    "fields": {
+      "trigger_ms": {
+        "before": "GO(S20)+3.250",
+        "after": "17.850"
+      },
+      "start_ms": {
+        "before": "GO(S20)+3.250",
+        "after": "17.850"
+      },
+      "end_ms": {
+        "before": "GO(S20)+9.250",
+        "after": "23.850"
+      },
+      "earliest_trigger_ms": {
+        "before": 3250,
+        "after": 17850
+      },
+      "latest_trigger_ms": {
+        "before": 25250,
+        "after": 17850
+      },
+      "earliest_start_ms": {
+        "before": 3250,
+        "after": 17850
+      },
+      "latest_start_ms": {
+        "before": 25250,
+        "after": 17850
+      },
+      "earliest_end_ms": {
+        "before": 9250,
+        "after": 23850
+      },
+      "latest_end_ms": {
+        "before": 31250,
+        "after": 23850
+      }
+    }
+  }
+]

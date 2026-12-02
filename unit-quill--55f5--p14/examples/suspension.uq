@@ -1,0 +1,12 @@
+# A viscous spring and mass with measured displacement and independent time.
+var time: s
+var position: m
+var mass: kg
+var acceleration
+var spring
+var drag
+var force: N
+var impulse
+acceleration = deriv(deriv(position, time), time)
+force = mass * acceleration + drag * deriv(position, time) + spring * position
+impulse = integral(force, time)

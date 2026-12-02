@@ -7,7 +7,7 @@
   "category": "F",
   "mechanism": "Wilson loop-erased random walks and randomized breadth-first routing backbones on controlled grids",
   "summary": "Compare seeded tree-route detours with exact graph distances and reconstruct the journeys behind the largest stretches.",
-  "status": "review_pending",
+  "status": "已完成",
   "version": "V3",
   "entry": "study.py",
   "verify_argv": [
@@ -24,5 +24,18 @@
     "evidence/verification-v1.txt",
     "evidence/census/summary.json"
   ],
-  "screenshot": "evidence/results.png"
+  "screenshot": "evidence/results.png",
+  "verified_commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "review": "reviews/README.md",
+  "reviews": [
+    "reviews/research_literature/report.md",
+    "reviews/research_literature/retest-715604eb.md",
+    "reviews/research_methods/review-927b8bdf.md",
+    "reviews/research_methods/retest-b527ba16.md",
+    "reviews/research_reproduction/report.md",
+    "reviews/research_reproduction/retest-715604eb.md"
+  ],
+  "demo": "evidence/results.png",
+  "run": "README.md",
+  "core_mechanism": "比较相同端点在 Wilson 均匀树和广度优先树中的绕行。"
 }

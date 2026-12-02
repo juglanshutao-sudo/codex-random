@@ -47,3 +47,24 @@ The 28 October origin had model MAE 170.1 and weekly MAE 160.4. Both forecasts o
 [Paired hourly predictions](evidence/backtest/predictions.csv) · [MAE, RMSE and signed bias for every origin and lead](evidence/backtest/summary.json) · [Test output](evidence/v1-tests.txt)
 
 For the diagnostic figure, install Matplotlib and run `python plot_results.py /tmp/cycle-audit /tmp/cycle-audit.png`. Reproduce the initial 48-hour feasibility check with `python probe.py`. [Development and locked V1 evaluation plan](docs/iterations.md) · [Demand evidence and method references](docs/references.md)
+
+## How reliable are next-day prediction bands?
+
+A separate forward test asked whether hourly bands aimed at 90% coverage contained later actuals. Only **581 of 696 observed hours (83.5%)** fell inside. Mean width was **218.89 rentals/hour**, with 54 outcomes below and 61 above. Twenty-four scheduled targets were missing. At lead 2 the band covered 18 of 29 observations (62.1%) with a mean width of 47.19 rentals/hour. At lead 18 it covered 26 of 29 (89.7%), at a width of 521.79. All evaluation origins were at 23:00, so lead and local time of day coincide in this comparison.
+
+![Observed hourly coverage against the nominal 90 percent line, with mean interval widths beneath it.](evidence/intervals/lead-audit.png)
+
+```sh
+python cyclecast.py bands data/hourly.csv.gz --out /tmp/cycle-bands
+python plot_results.py --bands /tmp/cycle-bands /tmp/cycle-bands.png
+```
+
+The first command uses NumPy only. Forty earlier 24-hour forecast blocks, spaced three days apart, supplied calibration errors. Calibration outcomes ended 2 October 2012 at 23:00. For each lead, divide the absolute out-of-sample error by √(1 + forecast) and take ordered score number ceil(0.90 × (n + 1)) among the n observed errors. For a new point forecast multiply that score by √(1 + forecast), add and subtract it, and clip the lower endpoint at zero. The rank uses observed outcomes only. If there are too few scores to select the requested rank, the CLI reports the lead and count.
+
+We froze all 24 calibration scores before the 30 test origins, from 4 October through 30 December. The point model continued to refit on the historical prefix before every block. Counts on 25 December fell within the bands for 9 of 23 recorded hours. Blocks come from one time series and share history; nonoverlapping target windows can still share weather, holidays and seasonal changes. The coverage target applies to individual hours. These estimates establish historical performance for this schedule, with 28–30 observed outcomes per lead. They provide no simultaneous-day or distribution-free future coverage guarantee.
+
+After the audit, the CLI uses the **most recent 40 completed blocks** to refresh the scores for a new forecast. The issued bands beyond the dataset have no observed outcomes. The coverage figures above use the earlier, frozen calibration. Change the defaults with `--coverage`, `--calibration-blocks`, `--test-blocks`, `--horizon` and `--step`. [All historical blocks and interval endpoints](evidence/intervals/blocks.csv) · [Calibration ranks, coverage, width and misses](evidence/intervals/coverage.json) · [Issued bands](evidence/intervals/issued.csv)
+
+## Verify frozen results across numerical libraries
+
+Run `python verify_evidence.py` to refit and compare all 384 primary holdout rows, their diagnostics and the issued forecast with the original frozen outputs. The verifier checks the uncompressed data digest, exact clocks, masks, observed counts and weekly benchmark. It compares fitted arithmetic with 1e−8 absolute and 1e−10 relative tolerances. With a single BLAS thread the largest primary holdout difference was 1.31e−11 rentals/hour. The verification command exits nonzero for a substantive mismatch. [One-thread reproduction](evidence/v2-portability.json) · [Fourteen test results](evidence/v3-tests.txt)

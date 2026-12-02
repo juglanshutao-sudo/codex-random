@@ -1,0 +1,9 @@
+{
+  "lengths": [128, 256, 512],
+  "densities": ["1/8", "5/32", "3/16"],
+  "horizons": [64, 256, 1024, 4096],
+  "tail": 64, "vmax": 5, "moving_p": 0.02, "stopped_p": 0.50,
+  "seed_start": 11001, "seeds": 48, "threshold": 0.05,
+  "primary_lengths": [128, 256], "primary_density": "1/8",
+  "bootstrap_draws": 10000, "bootstrap_seed": 7781
+}

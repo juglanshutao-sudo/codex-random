@@ -1,0 +1,35 @@
+{
+  "name": "Cultivar Desk",
+  "category": "E",
+  "mechanism": "Multinomial logistic regression and label-conditional split-conformal rank sets, train-only standardized neighbors, and persistent human review.",
+  "summary": "用 Wine 的 13 项理化测量产生候选类别，逐类核对覆盖与集合宽度，重开与导出人工复核轨迹。",
+  "slot": "P15",
+  "batch_id": "20261201-55f5acddbf",
+  "project_id": "20261201-55f5acddbf-P15",
+  "entry": "cultivar.py",
+  "run": "python evidence/workflow.py",
+  "evidence": [
+    "evidence/stages.md",
+    "evidence/probe.txt",
+    "evidence/holdout.json",
+    "evidence/review-replay.json",
+    "evidence/test-v1.txt",
+    "evidence/v3-queue.json"
+  ],
+  "facts": [
+    "178 UCI Wine observations split 106/36/36 into training, calibration and held-out testing.",
+    "33/36 sets covered the true label; class_2 covered 7/10 and had three empty sets.",
+    "Seven CLI processes trained, imported, inspected, reviewed twice, reopened and exported a batch."
+  ],
+  "status": "已完成",
+  "version": "V3",
+  "project_path": "cultivar-desk--55f5--p15",
+  "owner": "/root/p15",
+  "core_mechanism": "在独立训练、校准和测试分区上生成分类候选集，把空集送人工复核并保留历史",
+  "code_commit": "68388b47a39f4e6377e7541a648d2a11efdaa047",
+  "review": "../_lab/batches/20261201-55f5acddbf/reviews/P15-systemsqa.md",
+  "reviews": [
+    "../_lab/batches/20261201-55f5acddbf/reviews/P15-systemsqa.md"
+  ],
+  "demo": "evidence/v3-queue.json"
+}

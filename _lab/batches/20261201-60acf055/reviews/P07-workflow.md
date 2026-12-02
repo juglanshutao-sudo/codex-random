@@ -47,3 +47,33 @@ python -B "$s/catchcan.py" tiny/source.csv --target-mm 1.000000E-7
 ```
 
 The precise archive and terminal both report 6.35 as the target. Replayed quarter time is 30; original was 29.999998. The tiny archive serializes 1.000000E-7, a value the CLI rejects with code 2. This is a source-provenance failure on valid inputs; small numeric difference at ordinary irrigation scale, yet users cannot reproduce the saved audit from the bundle. Owner /root/p07: retain a parseable exact target, optionally in a checksummed audit-options file, and verify exported-data-only replay. Retest pending. Core field computations and ordinary-case archive checks passed. Physical irrigation was outside this software review.
+
+## V3 independent retest · P07-W1 closed
+
+Reviewed frozen V3 **a325dfded8ff97aeeaab460744f395f88f88549f** in /workspace/review60/V3-P07. Using Python 3.12.14 in /tmp/review-60-workflow-P07/v3, independently exported each target and extracted the target from summary.csv and source from the ZIP. Replay no longer needed the original command line. Reproduction (run from a fresh directory):
+
+```sh
+s=/workspace/review60/V3-P07
+for t in 6.3499996 .0000001 6.123456789012345678901234567890; do
+  python -B "$s/catchcan.py" "$s/examples/cr660-reconstruction.csv" --target-mm "$t" --save "$t.zip"
+  python -m zipfile -e "$t.zip" "$t"
+  saved=$(python -c 'import csv,sys; print(next(csv.DictReader(open(sys.argv[1])))["target_mm"])' "$t/summary.csv")
+  python -B "$s/catchcan.py" "$t/source.csv" --target-mm "$saved" --save "$t-replay.zip"
+  cmp "$t.zip" "$t-replay.zip"
+done
+```
+
+All three saved targets retained their exact decimal spelling. Each of the three complete replay archives matched its original byte for byte. Resulting SHA-256 hashes in order: c406d80a5c6245d0b0e691d13af399bd604eb8eb48ec0107a767cbab6ff9ed10, 4ac9bbfcceb9d85716bc60cf41a1f4bef637e93f0fe3da0f5866b6d513328d9a, 1ff28ae5c15d7c9b7053b6b2f11cec467c63b473bd02040722180e4241822c26.
+
+Independently tested the added mixed measurement workflow with `python -B "$s/catchcan.py" mixed.csv --members --target-mm 12.7 --save mixed.zip` using this sheet:
+
+```csv
+zone,can_id,run_min,volume_ml,area_cm2,depth_value,depth_unit
+mix,1,20,,,0,mm
+mix,2,20,,,0.5,in
+mix,3,20,127,100,,
+mix,4,20,,,38.1,mm
+mix,5,20,,,9,yd
+```
+
+Result: 4 valid readings, mean 15.875 mm. The half-inch and 127 mL readings have 12.7 mm and each has 1/2 low-half weight. Low-half uniformity was 40%, the dry quarter correctly marked its positive target unreachable, and the yard entry was excluded with its supplied unit preserved in the ledger. Extracted checksums all matched. Ran the V3 10-test suite, all passed. **Accept for the reviewed offline audit workflow.** No open workflow findings. Physical calibration and representativeness still depend on field observations.

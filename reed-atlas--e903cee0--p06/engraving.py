@@ -1,6 +1,7 @@
 """Emit a printable A4 score with a shared time scale within each system."""
 from dataclasses import dataclass
 from fractions import Fraction as F
+from math import ceil
 from xml.etree import ElementTree as ET
 from notation import ScoreError
 
@@ -42,7 +43,7 @@ def fits(notes):
 def systems(score):
     """Prefer a barline break, split inside a dense bar if needed, keep true time spacing."""
     chunks = []
-    for i,bar in enumerate(score.bars,1):
+    for i,bar in enumerate(score.bars,score.first_bar):
         pending, offset = [], F(0)
         for note in bar:
             if pending and not fits(pending+[note]):
@@ -83,6 +84,28 @@ def draw_note(parent,x,y,n,w):
     line(g,x,y+117,x,y+123,GREEN,1.3)
 
 
+def draw_pulse_ruler(svg, chunk, score, offset, x, y, scale):
+    unit = F(1,score.meter[1])
+    step_width = float(unit)*scale
+    # Keep every meter unit timed, but thin labels on very compressed long meters.
+    group = node(svg,"g",data_ruler_bar=chunk.number)
+    end = offset + chunk.duration
+    line(group,x,y,x+float(chunk.duration)*scale,y,LINE)
+    split = step_width>=22 and any(n.duration % unit for n in chunk.notes)
+    step = unit/2 if split else unit
+    cursor = -(-offset//step)*step
+    stride = max(1, ceil(24/step_width))
+    while cursor < end:
+        gx = x+float(cursor-offset)*scale
+        count = cursor/unit
+        whole = count.denominator==1
+        line(group,gx,y-(5 if whole else 1),gx,y+(1 if whole else 4),
+             GREEN if whole else INK,1.4 if whole else 1,data_pulse=str(count))
+        if whole and int(count)%stride==0:
+            text(group,gx,y+17,str(int(count)+1),12,GREEN,text_anchor="middle")
+        cursor += step
+
+
 def draw_row(svg,y,chunks,score):
     total = sum(c.duration for c in chunks)
     scale = (RIGHT-LEFT-16)/float(total)
@@ -93,11 +116,13 @@ def draw_row(svg,y,chunks,score):
         text(svg,x,y,label,10,GREEN,font_weight="bold",letter_spacing="1.2")
         line(svg,x-9,y+9,x-9,y+129)
         beat = F(3 if score.meter[1]==8 and score.meter[0]%3==0 and score.meter[0]>3 else 1, score.meter[1])
-        first_beat = (chunk.offset//beat+1)*beat
-        while first_beat < chunk.offset+chunk.duration:
-            gx = start + float(first_beat-chunk.offset)*scale
+        offset = chunk.offset + (score.pickup_shift if chunk.number==1 else 0)
+        first_beat = (offset//beat+1)*beat
+        while first_beat < offset+chunk.duration:
+            gx = start + float(first_beat-offset)*scale
             line(svg,gx,y+29,gx,y+114,LINE,0.8,stroke_dasharray="2 5")
             first_beat += beat
+        draw_pulse_ruler(svg,chunk,score,offset,start,y+145,scale)
         for n in chunk.notes:
             w = float(n.duration)*scale
             draw_note(svg,x,y+6,n,w)
@@ -121,13 +146,17 @@ def svg_pages(score):
         text(root,LEFT,149,score.title,size,font_family="DejaVu Serif, serif")
         a,b=score.meter
         text(root,LEFT,192,f"{score.key}     ·     {a}/{b} time     ·     {score.pulse} note = {score.bpm} bpm",16)
+        if score.practice:
+            last_bar = score.first_bar+len(score.bars)-1
+            text(root,RIGHT,192,f"Bars {score.first_bar}–{last_bar}  ·  {score.passes} pass{'es' if score.passes!=1 else ''}",
+                 15,GREEN,text_anchor="end")
         line(root,LEFT,217,RIGHT,217,INK)
         for i,chunks in enumerate(lines):
-            draw_row(root,252+184*i,chunks,score)
+            draw_row(root,252+179*i,chunks,score)
         node(root,"rect",x=LEFT-4,y=964,width=RIGHT-LEFT+8,height=84,rx=3,fill=PALE)
         text(root,LEFT+12,990,"READING THE TAB",11,GREEN,font_weight="bold",letter_spacing="1.3")
         text(root,LEFT+12,1013,"Top hole nearest mouthpiece.  Filled = closed   ·   Open = lifted   ·   Half = half-covered",13)
-        text(root,LEFT+12,1034,"+  Upper register, faster air     ·     Each horizontal stroke shows how long to hold.",13)
+        text(root,LEFT+12,1034,"+  Upper register     ·     Stroke = hold     ·     Numbers = meter units, short ticks = half units",13)
         line(root,LEFT,1072,RIGHT,1072)
         text(root,LEFT,1093,"High D whistle   /   Sounds one octave above written pitch",11,GREEN)
         text(root,RIGHT,1093,f"{page} / {len(pages)}",11,GREEN,text_anchor="end")

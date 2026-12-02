@@ -1,0 +1,55 @@
+{
+  "seed": 47,
+  "eight_panel_deals": 100,
+  "outcomes": {
+    "distinct opening values": 94,
+    "both win and loss via opening": 20,
+    "single value": 6
+  },
+  "example": {
+    "row_top_bottom": [
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "optimal_response_margins": {
+      "L1": 0,
+      "R1": 0,
+      "L2": 0,
+      "R2": 1,
+      "L3": 1,
+      "R3": -1,
+      "L4": 1,
+      "R4": 1
+    }
+  }
+}

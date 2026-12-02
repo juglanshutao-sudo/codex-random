@@ -45,6 +45,11 @@ def records():
             for key in ('project_id','version','review','demo','run','batch_id'):
                 if key in data:
                     row[key] = data[key]
+            keywords = data.get('keywords')
+            if isinstance(keywords, list):
+                terms = [term.strip() for term in keywords if isinstance(term, str) and term.strip()]
+                if terms:
+                    row['keywords'] = terms
         elif readme.is_file():
             row = legacy(directory, readme)
         else:
@@ -67,6 +72,8 @@ def render(rows):
             summary = ' '.join(str(row['summary']).split())
             summary = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', summary)
             text = f"- [{row['title']}]({link}) · {row['status']}。{summary}"
+            if row.get('keywords'):
+                text += ' · ' + '、'.join(row['keywords'])
             for field, label in [('demo','体验'),('review','审查')]:
                 if isinstance(row.get(field),str) and row[field]:
                     text += f" [{label}]({link}{quote(row[field])})"

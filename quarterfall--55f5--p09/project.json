@@ -1,0 +1,58 @@
+{
+  "name": "Quarterfall",
+  "category": "B",
+  "mechanism": "Fixed-grid rotating-gravity connect four with stable compaction after every drop",
+  "summary": "六乘六重力四连棋，每次落子后重力顺时针转向。可挑战电脑、查看终局与逐步回放。",
+  "slot": "P09",
+  "batch_id": "20261201-55f5acddbf",
+  "project_id": "20261201-55f5acddbf-P09",
+  "entry": "index.html",
+  "run": "python -m http.server 8000",
+  "evidence": [
+    "docs/stages.md",
+    "docs/design.md",
+    "evidence/operated.json",
+    "evidence/keyboard.json",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/finished.png",
+    "evidence/mobile-finished.png",
+    "evidence/move-study.png",
+    "evidence/mobile-study.png",
+    "tests/spike.mjs",
+    "tests/engine.mjs",
+    "tests/study.mjs",
+    "tests/keyboard.py",
+    "tests/browser.py"
+  ],
+  "facts": {
+    "board_size": 6,
+    "rotation_degrees": 90,
+    "players": 2,
+    "ai_search_plies": [
+      1,
+      2,
+      4
+    ],
+    "replay_version": "QF1",
+    "tactical_positions": 3,
+    "fixture_lane_forecasts": 18,
+    "sample_tilt_win": "QF1-61635141522",
+    "sample_double_draw": "QF1-425352625152434"
+  },
+  "project_path": "quarterfall--55f5--p09",
+  "owner": "/root/p09",
+  "core_mechanism": "每次落子后重力转向 90°，分别判定落子和整盘沉降时的四连",
+  "version": "V3",
+  "status": "已完成",
+  "code_commit": "1c661cd0651b110e8402ecc27e0525726c007726",
+  "review": "../_lab/batches/20261201-55f5acddbf/reviews/P09-visualqa.md",
+  "reviews": [
+    "../_lab/batches/20261201-55f5acddbf/reviews/P09-visualqa.md"
+  ],
+  "demo": "index.html",
+  "screenshots": [
+    "evidence/desktop.png",
+    "evidence/mobile-study.png"
+  ]
+}

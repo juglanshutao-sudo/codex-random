@@ -1,0 +1,183 @@
+{
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "os": "Linux",
+    "architecture": "x86_64"
+  },
+  "seed": 2026120104,
+  "rng": "numpy.default_rng (PCG64), independent spawned streams",
+  "n": 96,
+  "target_mean": 0,
+  "marginal_variance": 1,
+  "nominal_coverage": 0.95,
+  "repeats_per_phi": 400,
+  "bootstraps_per_interval": 399,
+  "block_lengths": [
+    4,
+    12
+  ],
+  "conditions": [
+    {
+      "phi": -0.5,
+      "mean_variance_oracle": 0.0035204475308641976,
+      "iid_t": {
+        "hits": 400,
+        "coverage": 1.0,
+        "wilson_95": [
+          0.9904877056657035,
+          1.0
+        ],
+        "mean_width": 0.4048926140417885
+      },
+      "oracle": {
+        "hits": 381,
+        "coverage": 0.9525,
+        "wilson_95": [
+          0.9270084505901734,
+          0.9693829230372881
+        ],
+        "mean_width": 0.2325824947860791
+      },
+      "circular_percentile_l4": {
+        "hits": 388,
+        "coverage": 0.97,
+        "wilson_95": [
+          0.9483014642909043,
+          0.982756979034857
+        ],
+        "mean_width": 0.2597700301100757
+      },
+      "circular_percentile_l12": {
+        "hits": 367,
+        "coverage": 0.9175,
+        "wilson_95": [
+          0.8864031104605777,
+          0.9406541237702847
+        ],
+        "mean_width": 0.22739332156049472
+      }
+    },
+    {
+      "phi": 0.0,
+      "mean_variance_oracle": 0.010416666666666666,
+      "iid_t": {
+        "hits": 371,
+        "coverage": 0.9275,
+        "wilson_95": [
+          0.8978175067464532,
+          0.9490494815977232
+        ],
+        "mean_width": 0.4072698348515273
+      },
+      "oracle": {
+        "hits": 374,
+        "coverage": 0.935,
+        "wilson_95": [
+          0.9064647858253624,
+          0.9552595181037996
+        ],
+        "mean_width": 0.4000759730296092
+      },
+      "circular_percentile_l4": {
+        "hits": 368,
+        "coverage": 0.92,
+        "wilson_95": [
+          0.8892454231693245,
+          0.9427642495898665
+        ],
+        "mean_width": 0.3889785152791333
+      },
+      "circular_percentile_l12": {
+        "hits": 352,
+        "coverage": 0.88,
+        "wilson_95": [
+          0.8444860470597602,
+          0.9082846092461745
+        ],
+        "mean_width": 0.36489814512707963
+      }
+    },
+    {
+      "phi": 0.5,
+      "mean_variance_oracle": 0.030815972222222224,
+      "iid_t": {
+        "hits": 291,
+        "coverage": 0.7275,
+        "wilson_95": [
+          0.6818568086225226,
+          0.7688150974553724
+        ],
+        "mean_width": 0.4004568892338892
+      },
+      "oracle": {
+        "hits": 378,
+        "coverage": 0.945,
+        "wilson_95": [
+          0.9181325521920268,
+          0.9634015058504494
+        ],
+        "mean_width": 0.688122920156917
+      },
+      "circular_percentile_l4": {
+        "hits": 352,
+        "coverage": 0.88,
+        "wilson_95": [
+          0.8444860470597602,
+          0.9082846092461745
+        ],
+        "mean_width": 0.5463920717475103
+      },
+      "circular_percentile_l12": {
+        "hits": 349,
+        "coverage": 0.8725,
+        "wilson_95": [
+          0.8362345298775349,
+          0.9016788108434142
+        ],
+        "mean_width": 0.5853477291088842
+      }
+    },
+    {
+      "phi": 0.85,
+      "mean_variance_oracle": 0.12027392112694107,
+      "iid_t": {
+        "hits": 160,
+        "coverage": 0.4,
+        "wilson_95": [
+          0.3531615288938135,
+          0.44874092997304577
+        ],
+        "mean_width": 0.3791235558207112
+      },
+      "oracle": {
+        "hits": 385,
+        "coverage": 0.9625,
+        "wilson_95": [
+          0.9390561575554867,
+          0.9771449701852891
+        ],
+        "mean_width": 1.3594518236591646
+      },
+      "circular_percentile_l4": {
+        "hits": 248,
+        "coverage": 0.62,
+        "wilson_95": [
+          0.5715045437377642,
+          0.6662125056220047
+        ],
+        "mean_width": 0.649515925417573
+      },
+      "circular_percentile_l12": {
+        "hits": 310,
+        "coverage": 0.775,
+        "wilson_95": [
+          0.7315729789411186,
+          0.8131952591750183
+        ],
+        "mean_width": 0.8843203103698778
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "slot": "P14",
+  "project": "projects/detentbench--3b56c536--p14",
+  "commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "tree": "4f796a6a7ea1479caa850f2b05565e4f0f5f21da",
+  "verify_argv": [
+    "python3",
+    "-B",
+    "verify.py"
+  ],
+  "returncode": 0,
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "utc": "2026-12-02T02:14:25.644191+00:00",
+  "output": "test_all_256_traces_seven_schedules (__main__.Verify.test_all_256_traces_seven_schedules) ... ok\ntest_chatter_and_ambiguous_capture (__main__.Verify.test_chatter_and_ambiguous_capture) ... ok\ntest_file_and_argument_errors (__main__.Verify.test_file_and_argument_errors) ... ok\ntest_gray_cycle_reversal_invalid_and_partial (__main__.Verify.test_gray_cycle_reversal_invalid_and_partial) ... ok\ntest_interrupt_blackouts (__main__.Verify.test_interrupt_blackouts) ... ok\ntest_probe_and_complete_source_roundtrip (__main__.Verify.test_probe_and_complete_source_roundtrip) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 1.486s\n\nOK\n"
+}

@@ -4,12 +4,29 @@
   "project_id": "20261201-af1d1e5384-P09",
   "title": "Twist Domino",
   "category": "B",
-  "core_mechanism": "Draft oriented double-ended domino ribbons to extend paired lanes; the final twisted seam cross-matches lane values, with limited swaps and a searched opponent",
-  "purpose": "Play a two-player tile drafting duel around a twisted band",
+  "core_mechanism": "从共享四张牌包逐张选取双端点数，比较反转和有限换轨，末手交叉闭合；对手用极大极小搜索评估可见牌包。",
+  "purpose": "与电脑对手轮流选牌，将双轨多米诺拼成得分最高的半扭环。",
   "inputs_outputs": "seed, placements → closed circuit score and move replay",
   "owner_task": "/root/p09",
   "project_path": "twist-domino--af1d--p09",
-  "status": "开发中",
-  "version": "claim",
-  "research": false
+  "status": "已通过独立复验",
+  "version": "V3",
+  "research": false,
+  "summary": "牌包研习可以查看双方的最佳应对。支持带种子开局、接续存档、逐手回放以及导入导出对局。",
+  "keywords": [
+    "多米诺",
+    "双轨选牌",
+    "莫比乌斯环",
+    "回合制",
+    "极大极小搜索",
+    "棋谱回放",
+    "离线游戏"
+  ],
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "demo": "docs/desktop.png",
+  "review": "../_lab/batches/20261201-af1d1e5384/reviews/P09-final.md",
+  "reviewers": [
+    "/root/p10"
+  ],
+  "evidence_commit": "677346d00d3649128b9601f7429ea091ab0076b1"
 }

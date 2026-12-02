@@ -1,0 +1,5580 @@
+{
+  "seed": 41004,
+  "offset": [
+    "11/29",
+    "17/31"
+  ],
+  "cases": 56,
+  "checked_band_points": 2065,
+  "H1": {
+    "supported": true,
+    "disagreements": [
+      "4",
+      "0"
+    ]
+  },
+  "H2": {
+    "supported": true,
+    "failed_cases": []
+  },
+  "H3": {
+    "supported": false,
+    "counts": {
+      "better": 19,
+      "tie": 26,
+      "worse": 3
+    },
+    "largest_error_increase_case": "compound5x2-06",
+    "largest_error_change": "1/144"
+  },
+  "results": [
+    {
+      "case": "nested-same",
+      "family": "curated",
+      "contours": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "1": "12",
+          "2": "4"
+        },
+        "nonzero_area": "16",
+        "evenodd_area": "12",
+        "disagreement_area": "4",
+        "signed_area": "20",
+        "disagreement_witness": {
+          "winding": 2,
+          "point": [
+            "2",
+            "2"
+          ]
+        },
+        "class_witnesses": {
+          "1": [
+            "2",
+            "1/2"
+          ],
+          "2": [
+            "2",
+            "2"
+          ]
+        },
+        "cuts_y": [
+          "0",
+          "1",
+          "3",
+          "4"
+        ],
+        "bounded_band_count": 5
+      },
+      "reversed_histogram": {
+        "-2": "4",
+        "-1": "12"
+      },
+      "reversal_ok": true
+    },
+    {
+      "case": "nested-reversed-inner",
+      "family": "curated",
+      "contours": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "1": "12"
+        },
+        "nonzero_area": "12",
+        "evenodd_area": "12",
+        "disagreement_area": "0",
+        "signed_area": "12",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "1": [
+            "2",
+            "1/2"
+          ]
+        },
+        "cuts_y": [
+          "0",
+          "1",
+          "3",
+          "4"
+        ],
+        "bounded_band_count": 5
+      },
+      "reversed_histogram": {
+        "-1": "12"
+      },
+      "reversal_ok": true
+    },
+    {
+      "case": "double-circuit",
+      "family": "curated",
+      "contours": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "2": "1"
+        },
+        "nonzero_area": "1",
+        "evenodd_area": "0",
+        "disagreement_area": "1",
+        "signed_area": "2",
+        "disagreement_witness": {
+          "winding": 2,
+          "point": [
+            "1/2",
+            "1/2"
+          ]
+        },
+        "class_witnesses": {
+          "2": [
+            "1/2",
+            "1/2"
+          ]
+        },
+        "cuts_y": [
+          "0",
+          "1"
+        ],
+        "bounded_band_count": 1
+      },
+      "reversed_histogram": {
+        "-2": "1"
+      },
+      "reversal_ok": true
+    },
+    {
+      "case": "bow-tie",
+      "family": "curated",
+      "contours": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "4/5",
+          "1": "9/5"
+        },
+        "nonzero_area": "13/5",
+        "evenodd_area": "13/5",
+        "disagreement_area": "0",
+        "signed_area": "1",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "-1": [
+            "11/10",
+            "2/5"
+          ],
+          "1": [
+            "27/20",
+            "7/5"
+          ]
+        },
+        "cuts_y": [
+          "0",
+          "4/5",
+          "2"
+        ],
+        "bounded_band_count": 2
+      },
+      "reversed_histogram": {
+        "-1": "9/5",
+        "1": "4/5"
+      },
+      "reversal_ok": true
+    },
+    {
+      "case": "disjoint",
+      "family": "curated",
+      "contours": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "1": "2"
+        },
+        "nonzero_area": "2",
+        "evenodd_area": "2",
+        "disagreement_area": "0",
+        "signed_area": "2",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "1": [
+            "1/2",
+            "1/2"
+          ]
+        },
+        "cuts_y": [
+          "0",
+          "1"
+        ],
+        "bounded_band_count": 3
+      },
+      "reversed_histogram": {
+        "-1": "2"
+      },
+      "reversal_ok": true
+    },
+    {
+      "case": "touch",
+      "family": "curated",
+      "contours": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "1": "2"
+        },
+        "nonzero_area": "2",
+        "evenodd_area": "2",
+        "disagreement_area": "0",
+        "signed_area": "2",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "1": [
+            "1/2",
+            "1/2"
+          ]
+        },
+        "cuts_y": [
+          "0",
+          "1"
+        ],
+        "bounded_band_count": 2
+      },
+      "reversed_histogram": {
+        "-1": "2"
+      },
+      "reversal_ok": true
+    },
+    {
+      "case": "retraced-spur",
+      "family": "curated",
+      "contours": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "1": "4"
+        },
+        "nonzero_area": "4",
+        "evenodd_area": "4",
+        "disagreement_area": "0",
+        "signed_area": "4",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "1": [
+            "1",
+            "1"
+          ]
+        },
+        "cuts_y": [
+          "0",
+          "2",
+          "3"
+        ],
+        "bounded_band_count": 1
+      },
+      "reversed_histogram": {
+        "-1": "4"
+      },
+      "reversal_ok": true
+    },
+    {
+      "case": "star",
+      "family": "curated",
+      "contours": [
+        [
+          [
+            0,
+            4
+          ],
+          [
+            -2,
+            -3
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            -4,
+            1
+          ],
+          [
+            2,
+            -3
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "1": "6158/525",
+          "2": "2696/525"
+        },
+        "nonzero_area": "8854/525",
+        "evenodd_area": "6158/525",
+        "disagreement_area": "2696/525",
+        "signed_area": "22",
+        "disagreement_witness": {
+          "winding": 2,
+          "point": [
+            "0",
+            "-91/75"
+          ]
+        },
+        "class_witnesses": {
+          "1": [
+            "-59/42",
+            "-7/3"
+          ],
+          "2": [
+            "0",
+            "-91/75"
+          ]
+        },
+        "cuts_y": [
+          "-3",
+          "-5/3",
+          "-19/25",
+          "1",
+          "4"
+        ],
+        "bounded_band_count": 10
+      },
+      "reversed_histogram": {
+        "-2": "2696/525",
+        "-1": "6158/525"
+      },
+      "reversal_ok": true
+    },
+    {
+      "case": "single6-01",
+      "family": "single6",
+      "contours": [
+        [
+          [
+            -2,
+            -4
+          ],
+          [
+            4,
+            -3
+          ],
+          [
+            -6,
+            -4
+          ],
+          [
+            -2,
+            1
+          ],
+          [
+            -3,
+            0
+          ],
+          [
+            0,
+            -4
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "368360/35991",
+          "1": "52891/71982"
+        },
+        "nonzero_area": "789611/71982",
+        "evenodd_area": "789611/71982",
+        "disagreement_area": "0",
+        "signed_area": "-19/2",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "-1": [
+            "-26/5",
+            "-104/27"
+          ],
+          "1": [
+            "47/387",
+            "-4148/1161"
+          ]
+        },
+        "cuts_y": [
+          "-4",
+          "-100/27",
+          "-148/43",
+          "-3",
+          "-4/31",
+          "0",
+          "1"
+        ],
+        "bounded_band_count": 12
+      },
+      "reversed_histogram": {
+        "-1": "52891/71982",
+        "1": "368360/35991"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "50",
+        "absolute_error_box_fraction": "0"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "50",
+        "absolute_error_box_fraction": "0"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "single6-02",
+      "family": "single6",
+      "contours": [
+        [
+          [
+            -4,
+            5
+          ],
+          [
+            1,
+            -5
+          ],
+          [
+            -4,
+            2
+          ],
+          [
+            -4,
+            -4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            -2,
+            3
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "735/416",
+          "1": "6143/416"
+        },
+        "nonzero_area": "3439/208",
+        "evenodd_area": "3439/208",
+        "disagreement_area": "0",
+        "signed_area": "13",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "-1": [
+            "39/56",
+            "-9/2"
+          ],
+          "1": [
+            "-89/26",
+            "-34/13"
+          ]
+        },
+        "cuts_y": [
+          "-5",
+          "-4",
+          "-16/13",
+          "-5/8",
+          "2",
+          "3",
+          "5"
+        ],
+        "bounded_band_count": 12
+      },
+      "reversed_histogram": {
+        "-1": "6143/416",
+        "1": "735/416"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "50",
+        "absolute_error_box_fraction": "0"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "50",
+        "absolute_error_box_fraction": "0"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "single6-03",
+      "family": "single6",
+      "contours": [
+        [
+          [
+            -2,
+            4
+          ],
+          [
+            -3,
+            -4
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            -6,
+            -1
+          ],
+          [
+            -6,
+            4
+          ],
+          [
+            5,
+            1
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "2255/182",
+          "1": "227811693/11748919",
+          "2": "322785/258218"
+        },
+        "nonzero_area": "388068808/11748919",
+        "evenodd_area": "746764181/23497838",
+        "disagreement_area": "322785/258218",
+        "signed_area": "19/2",
+        "disagreement_witness": {
+          "winding": 2,
+          "point": [
+            "4545/3149",
+            "6569/3149"
+          ]
+        },
+        "class_witnesses": {
+          "-1": [
+            "-73/14",
+            "0"
+          ],
+          "1": [
+            "-369/160",
+            "-5/2"
+          ],
+          "2": [
+            "4545/3149",
+            "6569/3149"
+          ]
+        },
+        "cuts_y": [
+          "-4",
+          "-1",
+          "1",
+          "4/3",
+          "127/67",
+          "107/47",
+          "5/2",
+          "268/91",
+          "247/82",
+          "4",
+          "6"
+        ],
+        "bounded_band_count": 40
+      },
+      "reversed_histogram": {
+        "-2": "322785/258218",
+        "-1": "227811693/11748919",
+        "1": "2255/182"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "110",
+        "absolute_error_box_fraction": "64557/5680796"
+      },
+      "grid_12": {
+        "hits": 2,
+        "boundary_hits": 0,
+        "area": "55/36",
+        "box_area": "110",
+        "absolute_error_box_fraction": "258173/102254328"
+      },
+      "error_change": "-903853/102254328"
+    },
+    {
+      "case": "single6-04",
+      "family": "single6",
+      "contours": [
+        [
+          [
+            4,
+            -1
+          ],
+          [
+            2,
+            -2
+          ],
+          [
+            -1,
+            5
+          ],
+          [
+            4,
+            -3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            -6
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "27/7",
+          "1": "478/105",
+          "2": "16/105"
+        },
+        "nonzero_area": "899/105",
+        "evenodd_area": "883/105",
+        "disagreement_area": "16/105",
+        "signed_area": "1",
+        "disagreement_witness": {
+          "winding": 2,
+          "point": [
+            "119/32",
+            "-5/2"
+          ]
+        },
+        "class_witnesses": {
+          "-1": [
+            "207/98",
+            "-13/7"
+          ],
+          "1": [
+            "15/4",
+            "-9/2"
+          ],
+          "2": [
+            "119/32",
+            "-5/2"
+          ]
+        },
+        "cuts_y": [
+          "-6",
+          "-3",
+          "-2",
+          "-12/7",
+          "-31/21",
+          "-7/5",
+          "-1",
+          "3/7",
+          "3",
+          "5"
+        ],
+        "bounded_band_count": 31
+      },
+      "reversed_histogram": {
+        "-2": "16/105",
+        "-1": "478/105",
+        "1": "27/7"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "55",
+        "absolute_error_box_fraction": "16/5775"
+      },
+      "grid_12": {
+        "hits": 1,
+        "boundary_hits": 0,
+        "area": "55/144",
+        "box_area": "55",
+        "absolute_error_box_fraction": "1157/277200"
+      },
+      "error_change": "389/277200"
+    },
+    {
+      "case": "single6-05",
+      "family": "single6",
+      "contours": [
+        [
+          [
+            -2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            0,
+            -3
+          ],
+          [
+            2,
+            -1
+          ],
+          [
+            0,
+            -4
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "12"
+        },
+        "nonzero_area": "12",
+        "evenodd_area": "12",
+        "disagreement_area": "0",
+        "signed_area": "-12",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "-1": [
+            "1/6",
+            "-7/2"
+          ]
+        },
+        "cuts_y": [
+          "-4",
+          "-3",
+          "-1",
+          "2",
+          "5"
+        ],
+        "bounded_band_count": 6
+      },
+      "reversed_histogram": {
+        "1": "12"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "36",
+        "absolute_error_box_fraction": "0"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "36",
+        "absolute_error_box_fraction": "0"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "single6-06",
+      "family": "single6",
+      "contours": [
+        [
+          [
+            5,
+            -2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            -5,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            -5,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "32/7",
+          "1": "158/7"
+        },
+        "nonzero_area": "190/7",
+        "evenodd_area": "190/7",
+        "disagreement_area": "0",
+        "signed_area": "18",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "-1": [
+            "-1/7",
+            "24/7"
+          ],
+          "1": [
+            "4",
+            "-1"
+          ]
+        },
+        "cuts_y": [
+          "-2",
+          "0",
+          "2",
+          "20/7",
+          "4"
+        ],
+        "bounded_band_count": 4
+      },
+      "reversed_histogram": {
+        "-1": "158/7",
+        "1": "32/7"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "60",
+        "absolute_error_box_fraction": "0"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "60",
+        "absolute_error_box_fraction": "0"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "single6-07",
+      "family": "single6",
+      "contours": [
+        [
+          [
+            -4,
+            -5
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            -2,
+            3
+          ],
+          [
+            3,
+            -3
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "165/146",
+          "1": "22749177/1620892",
+          "2": "168643/44408"
+        },
+        "nonzero_area": "61472953/3241784",
+        "evenodd_area": "24581007/1620892",
+        "disagreement_area": "168643/44408",
+        "signed_area": "41/2",
+        "disagreement_witness": {
+          "winding": 2,
+          "point": [
+            "2209/2184",
+            "-107/910"
+          ]
+        },
+        "class_witnesses": {
+          "-1": [
+            "2777/584",
+            "303/146"
+          ],
+          "1": [
+            "-451/144",
+            "-4"
+          ],
+          "2": [
+            "2209/2184",
+            "-107/910"
+          ]
+        },
+        "cuts_y": [
+          "-5",
+          "-3",
+          "-19/35",
+          "4/13",
+          "33/35",
+          "2",
+          "157/73",
+          "51/20",
+          "159/61",
+          "3",
+          "4"
+        ],
+        "bounded_band_count": 34
+      },
+      "reversed_histogram": {
+        "-2": "168643/44408",
+        "-1": "22749177/1620892",
+        "1": "165/146"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 1,
+        "boundary_hits": 0,
+        "area": "5/2",
+        "box_area": "90",
+        "absolute_error_box_fraction": "57623/3996720"
+      },
+      "grid_12": {
+        "hits": 6,
+        "boundary_hits": 0,
+        "area": "15/4",
+        "box_area": "90",
+        "absolute_error_box_fraction": "2113/3996720"
+      },
+      "error_change": "-1/72"
+    },
+    {
+      "case": "single6-08",
+      "family": "single6",
+      "contours": [
+        [
+          [
+            4,
+            4
+          ],
+          [
+            -4,
+            3
+          ],
+          [
+            -6,
+            5
+          ],
+          [
+            2,
+            -1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            -2,
+            -5
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "725/126",
+          "1": "1859/126"
+        },
+        "nonzero_area": "1292/63",
+        "evenodd_area": "1292/63",
+        "disagreement_area": "0",
+        "signed_area": "9",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "-1": [
+            "-2/15",
+            "-3"
+          ],
+          "1": [
+            "19/18",
+            "-1/6"
+          ]
+        },
+        "cuts_y": [
+          "-5",
+          "-1",
+          "-1/3",
+          "0",
+          "3",
+          "43/14",
+          "4",
+          "5"
+        ],
+        "bounded_band_count": 15
+      },
+      "reversed_histogram": {
+        "-1": "1859/126",
+        "1": "725/126"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "100",
+        "absolute_error_box_fraction": "0"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "100",
+        "absolute_error_box_fraction": "0"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "single6-09",
+      "family": "single6",
+      "contours": [
+        [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            -4,
+            6
+          ],
+          [
+            -4,
+            2
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            -1,
+            0
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "65/66",
+          "1": "412/33"
+        },
+        "nonzero_area": "889/66",
+        "evenodd_area": "889/66",
+        "disagreement_area": "0",
+        "signed_area": "23/2",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "-1": [
+            "197/88",
+            "17/22"
+          ],
+          "1": [
+            "49/44",
+            "3/11"
+          ]
+        },
+        "cuts_y": [
+          "0",
+          "6/11",
+          "1",
+          "4/3",
+          "2",
+          "6"
+        ],
+        "bounded_band_count": 5
+      },
+      "reversed_histogram": {
+        "-1": "412/33",
+        "1": "65/66"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "48",
+        "absolute_error_box_fraction": "0"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "48",
+        "absolute_error_box_fraction": "0"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "single6-10",
+      "family": "single6",
+      "contours": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            4,
+            -1
+          ],
+          [
+            6,
+            -5
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            -1,
+            -6
+          ],
+          [
+            -3,
+            -3
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "1610/143",
+          "1": "217/286"
+        },
+        "nonzero_area": "3437/286",
+        "evenodd_area": "3437/286",
+        "disagreement_area": "0",
+        "signed_area": "-21/2",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "-1": [
+            "-23/21",
+            "-11/2"
+          ],
+          "1": [
+            "878/429",
+            "-47/143"
+          ]
+        },
+        "cuts_y": [
+          "-6",
+          "-5",
+          "-3",
+          "-1",
+          "-5/13",
+          "-3/11",
+          "0",
+          "1"
+        ],
+        "bounded_band_count": 17
+      },
+      "reversed_histogram": {
+        "-1": "217/286",
+        "1": "1610/143"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "63",
+        "absolute_error_box_fraction": "0"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "63",
+        "absolute_error_box_fraction": "0"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "single6-11",
+      "family": "single6",
+      "contours": [
+        [
+          [
+            6,
+            -3
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            -1,
+            -5
+          ],
+          [
+            4,
+            -5
+          ],
+          [
+            -4,
+            -6
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "7/3",
+          "1": "149/6"
+        },
+        "nonzero_area": "163/6",
+        "evenodd_area": "163/6",
+        "disagreement_area": "0",
+        "signed_area": "45/2",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "-1": [
+            "-7/6",
+            "-11/2"
+          ],
+          "1": [
+            "8/9",
+            "-4"
+          ]
+        },
+        "cuts_y": [
+          "-6",
+          "-5",
+          "-3",
+          "2",
+          "4"
+        ],
+        "bounded_band_count": 4
+      },
+      "reversed_histogram": {
+        "-1": "149/6",
+        "1": "7/3"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "100",
+        "absolute_error_box_fraction": "0"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "100",
+        "absolute_error_box_fraction": "0"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "single6-12",
+      "family": "single6",
+      "contours": [
+        [
+          [
+            -4,
+            -3
+          ],
+          [
+            -3,
+            5
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "5891/490",
+          "1": "128/245"
+        },
+        "nonzero_area": "6147/490",
+        "evenodd_area": "6147/490",
+        "disagreement_area": "0",
+        "signed_area": "-23/2",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "-1": [
+            "-947/288",
+            "-1/2"
+          ],
+          "1": [
+            "-8/49",
+            "1094/245"
+          ]
+        },
+        "cuts_y": [
+          "-3",
+          "2",
+          "4",
+          "22/5",
+          "222/49",
+          "5",
+          "6"
+        ],
+        "bounded_band_count": 14
+      },
+      "reversed_histogram": {
+        "-1": "128/245",
+        "1": "5891/490"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "54",
+        "absolute_error_box_fraction": "0"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "54",
+        "absolute_error_box_fraction": "0"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "single6-13",
+      "family": "single6",
+      "contours": [
+        [
+          [
+            -5,
+            -5
+          ],
+          [
+            -1,
+            -3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            -4,
+            3
+          ],
+          [
+            4,
+            -4
+          ],
+          [
+            -5,
+            5
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "1": "2143/62",
+          "2": "153/62"
+        },
+        "nonzero_area": "1148/31",
+        "evenodd_area": "2143/62",
+        "disagreement_area": "153/62",
+        "signed_area": "79/2",
+        "disagreement_witness": {
+          "winding": 2,
+          "point": [
+            "-45/217",
+            "-6/31"
+          ]
+        },
+        "class_witnesses": {
+          "1": [
+            "-9/2",
+            "-9/2"
+          ],
+          "2": [
+            "-45/217",
+            "-6/31"
+          ]
+        },
+        "cuts_y": [
+          "-5",
+          "-4",
+          "-3",
+          "-12/31",
+          "0",
+          "3",
+          "5"
+        ],
+        "bounded_band_count": 14
+      },
+      "reversed_histogram": {
+        "-2": "153/62",
+        "-1": "2143/62"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 2,
+        "boundary_hits": 0,
+        "area": "5",
+        "box_area": "90",
+        "absolute_error_box_fraction": "157/5580"
+      },
+      "grid_12": {
+        "hits": 4,
+        "boundary_hits": 0,
+        "area": "5/2",
+        "box_area": "90",
+        "absolute_error_box_fraction": "1/2790"
+      },
+      "error_change": "-1/36"
+    },
+    {
+      "case": "single6-14",
+      "family": "single6",
+      "contours": [
+        [
+          [
+            -3,
+            0
+          ],
+          [
+            0,
+            -5
+          ],
+          [
+            -2,
+            2
+          ],
+          [
+            0,
+            -5
+          ],
+          [
+            4,
+            -2
+          ],
+          [
+            5,
+            4
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "1": "73/2"
+        },
+        "nonzero_area": "73/2",
+        "evenodd_area": "73/2",
+        "disagreement_area": "0",
+        "signed_area": "73/2",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "1": [
+            "-93/140",
+            "-7/2"
+          ]
+        },
+        "cuts_y": [
+          "-5",
+          "-2",
+          "0",
+          "11/16",
+          "2",
+          "4"
+        ],
+        "bounded_band_count": 9
+      },
+      "reversed_histogram": {
+        "-1": "73/2"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "72",
+        "absolute_error_box_fraction": "0"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "72",
+        "absolute_error_box_fraction": "0"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "single6-15",
+      "family": "single6",
+      "contours": [
+        [
+          [
+            2,
+            -2
+          ],
+          [
+            -3,
+            4
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            -4,
+            4
+          ],
+          [
+            0,
+            -4
+          ],
+          [
+            -1,
+            -3
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "43/28",
+          "1": "351/28"
+        },
+        "nonzero_area": "197/14",
+        "evenodd_area": "197/14",
+        "disagreement_area": "0",
+        "signed_area": "11",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "-1": [
+            "-3/8",
+            "-7/2"
+          ],
+          "1": [
+            "-1/28",
+            "-17/7"
+          ]
+        },
+        "cuts_y": [
+          "-4",
+          "-3",
+          "-20/7",
+          "-2",
+          "0",
+          "5/2",
+          "4"
+        ],
+        "bounded_band_count": 10
+      },
+      "reversed_histogram": {
+        "-1": "351/28",
+        "1": "43/28"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "48",
+        "absolute_error_box_fraction": "0"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "48",
+        "absolute_error_box_fraction": "0"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "single6-16",
+      "family": "single6",
+      "contours": [
+        [
+          [
+            2,
+            -2
+          ],
+          [
+            -1,
+            -3
+          ],
+          [
+            -4,
+            2
+          ],
+          [
+            0,
+            -6
+          ],
+          [
+            -1,
+            -3
+          ],
+          [
+            0,
+            -4
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "1": "4"
+        },
+        "nonzero_area": "4",
+        "evenodd_area": "4",
+        "disagreement_area": "0",
+        "signed_area": "4",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "1": [
+            "-5/12",
+            "-5"
+          ]
+        },
+        "cuts_y": [
+          "-6",
+          "-4",
+          "-3",
+          "-2",
+          "2"
+        ],
+        "bounded_band_count": 8
+      },
+      "reversed_histogram": {
+        "-1": "4"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "48",
+        "absolute_error_box_fraction": "0"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "48",
+        "absolute_error_box_fraction": "0"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "single9-01",
+      "family": "single9",
+      "contours": [
+        [
+          [
+            0,
+            6
+          ],
+          [
+            -2,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            6,
+            -2
+          ],
+          [
+            -5,
+            -6
+          ],
+          [
+            4,
+            -6
+          ],
+          [
+            -6,
+            -4
+          ],
+          [
+            -5,
+            2
+          ],
+          [
+            3,
+            -5
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "39654579/1091417",
+          "1": "23646891/2182834"
+        },
+        "nonzero_area": "102956049/2182834",
+        "evenodd_area": "102956049/2182834",
+        "disagreement_area": "0",
+        "signed_area": "-51/2",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "-1": [
+            "-565/248",
+            "-137/31"
+          ],
+          "1": [
+            "-17/16",
+            "-11/2"
+          ]
+        },
+        "cuts_y": [
+          "-6",
+          "-5",
+          "-150/31",
+          "-4",
+          "-398/109",
+          "-62/19",
+          "-2",
+          "2",
+          "36/17",
+          "3",
+          "6"
+        ],
+        "bounded_band_count": 26
+      },
+      "reversed_histogram": {
+        "-1": "23646891/2182834",
+        "1": "39654579/1091417"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "144",
+        "absolute_error_box_fraction": "0"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "144",
+        "absolute_error_box_fraction": "0"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "single9-02",
+      "family": "single9",
+      "contours": [
+        [
+          [
+            -2,
+            2
+          ],
+          [
+            -5,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            -6,
+            -3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            -5,
+            -1
+          ],
+          [
+            6,
+            6
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "85819/18920",
+          "1": "95279/18920"
+        },
+        "nonzero_area": "90549/9460",
+        "evenodd_area": "90549/9460",
+        "disagreement_area": "0",
+        "signed_area": "1/2",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "-1": [
+            "-91/18",
+            "-2"
+          ],
+          "1": [
+            "-367/86",
+            "-37/86"
+          ]
+        },
+        "cuts_y": [
+          "-3",
+          "-1",
+          "6/43",
+          "3/4",
+          "1",
+          "2",
+          "12/5",
+          "3",
+          "4",
+          "48/11",
+          "6"
+        ],
+        "bounded_band_count": 40
+      },
+      "reversed_histogram": {
+        "-1": "95279/18920",
+        "1": "85819/18920"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "108",
+        "absolute_error_box_fraction": "0"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "108",
+        "absolute_error_box_fraction": "0"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "single9-03",
+      "family": "single9",
+      "contours": [
+        [
+          [
+            0,
+            -6
+          ],
+          [
+            3,
+            -3
+          ],
+          [
+            -3,
+            -5
+          ],
+          [
+            6,
+            -5
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            -6,
+            -5
+          ],
+          [
+            6,
+            -6
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "51419/29315",
+          "1": "1949683/58630",
+          "2": "4"
+        },
+        "nonzero_area": "2287041/58630",
+        "evenodd_area": "2052521/58630",
+        "disagreement_area": "4",
+        "signed_area": "79/2",
+        "disagreement_witness": {
+          "winding": 2,
+          "point": [
+            "1",
+            "-4"
+          ]
+        },
+        "class_witnesses": {
+          "-1": [
+            "45/26",
+            "-75/13"
+          ],
+          "1": [
+            "-53/52",
+            "-137/26"
+          ],
+          "2": [
+            "1",
+            "-4"
+          ]
+        },
+        "cuts_y": [
+          "-6",
+          "-72/13",
+          "-5",
+          "-3",
+          "0",
+          "13/55",
+          "27/41",
+          "1",
+          "3"
+        ],
+        "bounded_band_count": 16
+      },
+      "reversed_histogram": {
+        "-2": "4",
+        "-1": "1949683/58630",
+        "1": "51419/29315"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "108",
+        "absolute_error_box_fraction": "1/27"
+      },
+      "grid_12": {
+        "hits": 6,
+        "boundary_hits": 0,
+        "area": "9/2",
+        "box_area": "108",
+        "absolute_error_box_fraction": "1/216"
+      },
+      "error_change": "-7/216"
+    },
+    {
+      "case": "single9-04",
+      "family": "single9",
+      "contours": [
+        [
+          [
+            -6,
+            5
+          ],
+          [
+            2,
+            -4
+          ],
+          [
+            -4,
+            -6
+          ],
+          [
+            -4,
+            -6
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            -1,
+            5
+          ],
+          [
+            -2,
+            -4
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            6,
+            -1
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "23730307/2762760",
+          "1": "182331796411/6666539880",
+          "2": "492250/55499"
+        },
+        "nonzero_area": "149361048601/3333269940",
+        "evenodd_area": "119796513601/3333269940",
+        "disagreement_area": "492250/55499",
+        "signed_area": "73/2",
+        "disagreement_witness": {
+          "winding": 2,
+          "point": [
+            "-223/12192",
+            "-347/254"
+          ]
+        },
+        "class_witnesses": {
+          "-1": [
+            "-5/3",
+            "-5"
+          ],
+          "1": [
+            "-481/276",
+            "-80/23"
+          ],
+          "2": [
+            "-223/12192",
+            "-347/254"
+          ]
+        },
+        "cuts_y": [
+          "-6",
+          "-4",
+          "-68/23",
+          "-220/127",
+          "-1",
+          "-6/11",
+          "-3/28",
+          "0",
+          "1/6",
+          "20/23",
+          "180/91",
+          "50/19",
+          "4",
+          "5"
+        ],
+        "bounded_band_count": 53
+      },
+      "reversed_histogram": {
+        "-2": "492250/55499",
+        "-1": "182331796411/6666539880",
+        "1": "23730307/2762760"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 3,
+        "boundary_hits": 0,
+        "area": "11",
+        "box_area": "132",
+        "absolute_error_box_fraction": "3583/221996"
+      },
+      "grid_12": {
+        "hits": 9,
+        "boundary_hits": 0,
+        "area": "33/4",
+        "box_area": "132",
+        "absolute_error_box_fraction": "12503/2663952"
+      },
+      "error_change": "-30493/2663952"
+    },
+    {
+      "case": "single9-05",
+      "family": "single9",
+      "contours": [
+        [
+          [
+            -4,
+            -1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            6,
+            -5
+          ],
+          [
+            -4,
+            6
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            -1,
+            -1
+          ],
+          [
+            -6,
+            -5
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-2": "916/3627",
+          "-1": "114232/3627"
+        },
+        "nonzero_area": "115148/3627",
+        "evenodd_area": "114232/3627",
+        "disagreement_area": "916/3627",
+        "signed_area": "-32",
+        "disagreement_witness": {
+          "winding": -2,
+          "point": [
+            "49717/39897",
+            "1241/3627"
+          ]
+        },
+        "class_witnesses": {
+          "-2": [
+            "49717/39897",
+            "1241/3627"
+          ],
+          "-1": [
+            "-17/4",
+            "-3"
+          ]
+        },
+        "cuts_y": [
+          "-5",
+          "-1",
+          "31/117",
+          "13/31",
+          "13/15",
+          "1",
+          "2",
+          "3",
+          "6"
+        ],
+        "bounded_band_count": 19
+      },
+      "reversed_histogram": {
+        "1": "114232/3627",
+        "2": "916/3627"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "132",
+        "absolute_error_box_fraction": "229/119691"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "132",
+        "absolute_error_box_fraction": "229/119691"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "single9-06",
+      "family": "single9",
+      "contours": [
+        [
+          [
+            4,
+            3
+          ],
+          [
+            -5,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            -2,
+            -3
+          ],
+          [
+            -4,
+            5
+          ],
+          [
+            -1,
+            -5
+          ],
+          [
+            -6,
+            1
+          ],
+          [
+            -1,
+            -6
+          ],
+          [
+            -2,
+            6
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "101054871007/6876912042",
+          "1": "14423647283/3438456021"
+        },
+        "nonzero_area": "129902165573/6876912042",
+        "evenodd_area": "129902165573/6876912042",
+        "disagreement_area": "0",
+        "signed_area": "-21/2",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "-1": [
+            "-557/540",
+            "-89/18"
+          ],
+          "1": [
+            "-403/336",
+            "-11/2"
+          ]
+        },
+        "cuts_y": [
+          "-6",
+          "-5",
+          "-44/9",
+          "-60/13",
+          "-3",
+          "-23/9",
+          "-78/41",
+          "1",
+          "2",
+          "102/35",
+          "3",
+          "95/27",
+          "39/11",
+          "390/107",
+          "335/87",
+          "27/7",
+          "4",
+          "5",
+          "6"
+        ],
+        "bounded_band_count": 68
+      },
+      "reversed_histogram": {
+        "-1": "14423647283/3438456021",
+        "1": "101054871007/6876912042"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "120",
+        "absolute_error_box_fraction": "0"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "120",
+        "absolute_error_box_fraction": "0"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "single9-07",
+      "family": "single9",
+      "contours": [
+        [
+          [
+            -4,
+            -5
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            -3,
+            -1
+          ],
+          [
+            0,
+            -4
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            -6,
+            5
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "2794/2415",
+          "1": "2274413/53130",
+          "2": "80/33"
+        },
+        "nonzero_area": "2464681/53130",
+        "evenodd_area": "778627/17710",
+        "disagreement_area": "80/33",
+        "signed_area": "93/2",
+        "disagreement_witness": {
+          "winding": 2,
+          "point": [
+            "-41/24",
+            "-5/3"
+          ]
+        },
+        "class_witnesses": {
+          "-1": [
+            "43/23",
+            "26/23"
+          ],
+          "1": [
+            "-613/160",
+            "-9/2"
+          ],
+          "2": [
+            "-41/24",
+            "-5/3"
+          ]
+        },
+        "cuts_y": [
+          "-5",
+          "-4",
+          "-7/3",
+          "-1",
+          "-13/33",
+          "0",
+          "1",
+          "29/23",
+          "13/7",
+          "29/15",
+          "2",
+          "3",
+          "5"
+        ],
+        "bounded_band_count": 40
+      },
+      "reversed_histogram": {
+        "-2": "80/33",
+        "-1": "2274413/53130",
+        "1": "2794/2415"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 1,
+        "boundary_hits": 0,
+        "area": "25/9",
+        "box_area": "100",
+        "absolute_error_box_fraction": "7/1980"
+      },
+      "grid_12": {
+        "hits": 4,
+        "boundary_hits": 0,
+        "area": "25/9",
+        "box_area": "100",
+        "absolute_error_box_fraction": "7/1980"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "single9-08",
+      "family": "single9",
+      "contours": [
+        [
+          [
+            -1,
+            -2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            -4,
+            -1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            -1,
+            -5
+          ],
+          [
+            1,
+            -2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            -2,
+            6
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "23/4",
+          "1": "1571307/64532",
+          "2": "38731/32266"
+        },
+        "nonzero_area": "504957/16133",
+        "evenodd_area": "971183/32266",
+        "disagreement_area": "38731/32266",
+        "signed_area": "21",
+        "disagreement_witness": {
+          "winding": 2,
+          "point": [
+            "-15337/15184",
+            "-617/949"
+          ]
+        },
+        "class_witnesses": {
+          "-1": [
+            "2/5",
+            "-7/2"
+          ],
+          "1": [
+            "-91/96",
+            "-3/2"
+          ],
+          "2": [
+            "-15337/15184",
+            "-617/949"
+          ]
+        },
+        "cuts_y": [
+          "-5",
+          "-2",
+          "-1",
+          "-50/73",
+          "-8/13",
+          "-1/4",
+          "0",
+          "6/17",
+          "1",
+          "2",
+          "6"
+        ],
+        "bounded_band_count": 32
+      },
+      "reversed_histogram": {
+        "-2": "38731/32266",
+        "-1": "1571307/64532",
+        "1": "23/4"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "99",
+        "absolute_error_box_fraction": "3521/290394"
+      },
+      "grid_12": {
+        "hits": 1,
+        "boundary_hits": 0,
+        "area": "11/16",
+        "box_area": "99",
+        "absolute_error_box_fraction": "12035/2323152"
+      },
+      "error_change": "-1/144"
+    },
+    {
+      "case": "single9-09",
+      "family": "single9",
+      "contours": [
+        [
+          [
+            6,
+            5
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            -2
+          ],
+          [
+            0,
+            -2
+          ],
+          [
+            -2,
+            -2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            -5,
+            0
+          ],
+          [
+            4,
+            -3
+          ],
+          [
+            5,
+            -5
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "1",
+          "1": "2497/65",
+          "2": "19/65"
+        },
+        "nonzero_area": "2581/65",
+        "evenodd_area": "2562/65",
+        "disagreement_area": "19/65",
+        "signed_area": "38",
+        "disagreement_witness": {
+          "winding": 2,
+          "point": [
+            "-31/40",
+            "-1/5"
+          ]
+        },
+        "class_witnesses": {
+          "-1": [
+            "-39/40",
+            "-9/5"
+          ],
+          "1": [
+            "24/5",
+            "-4"
+          ],
+          "2": [
+            "-31/40",
+            "-1/5"
+          ]
+        },
+        "cuts_y": [
+          "-5",
+          "-3",
+          "-2",
+          "-8/5",
+          "-6/5",
+          "-2/5",
+          "0",
+          "10/13",
+          "2",
+          "5"
+        ],
+        "bounded_band_count": 21
+      },
+      "reversed_histogram": {
+        "-2": "19/65",
+        "-1": "2497/65",
+        "1": "1"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "110",
+        "absolute_error_box_fraction": "19/7150"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "110",
+        "absolute_error_box_fraction": "19/7150"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "single9-10",
+      "family": "single9",
+      "contours": [
+        [
+          [
+            -2,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            -3,
+            -4
+          ],
+          [
+            -1,
+            -2
+          ],
+          [
+            4,
+            -5
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            -4,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "19/66",
+          "1": "1867/66"
+        },
+        "nonzero_area": "943/33",
+        "evenodd_area": "943/33",
+        "disagreement_area": "0",
+        "signed_area": "28",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "-1": [
+            "215/264",
+            "61/66"
+          ],
+          "1": [
+            "347/96",
+            "-9/2"
+          ]
+        },
+        "cuts_y": [
+          "-5",
+          "-4",
+          "-2",
+          "0",
+          "28/33",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "bounded_band_count": 16
+      },
+      "reversed_histogram": {
+        "-1": "1867/66",
+        "1": "19/66"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "81",
+        "absolute_error_box_fraction": "0"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "81",
+        "absolute_error_box_fraction": "0"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "single9-11",
+      "family": "single9",
+      "contours": [
+        [
+          [
+            -1,
+            -2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            -1,
+            -6
+          ],
+          [
+            -3,
+            -6
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            5,
+            -5
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            -2
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "8060817038/333736707",
+          "1": "384872777/333736707"
+        },
+        "nonzero_area": "8445689815/333736707",
+        "evenodd_area": "8445689815/333736707",
+        "disagreement_area": "0",
+        "signed_area": "-23",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "-1": [
+            "-155/96",
+            "-11/2"
+          ],
+          "1": [
+            "257/408",
+            "-44/17"
+          ]
+        },
+        "cuts_y": [
+          "-6",
+          "-5",
+          "-54/17",
+          "-2",
+          "-2/71",
+          "10/53",
+          "2",
+          "186/47",
+          "150/37",
+          "5",
+          "6"
+        ],
+        "bounded_band_count": 32
+      },
+      "reversed_histogram": {
+        "-1": "384872777/333736707",
+        "1": "8060817038/333736707"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "108",
+        "absolute_error_box_fraction": "0"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "108",
+        "absolute_error_box_fraction": "0"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "single9-12",
+      "family": "single9",
+      "contours": [
+        [
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -4,
+            6
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            4,
+            -1
+          ],
+          [
+            -6,
+            -5
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-2": "7/11",
+          "-1": "774731/21252",
+          "1": "10099/1932"
+        },
+        "nonzero_area": "224836/5313",
+        "evenodd_area": "221455/5313",
+        "disagreement_area": "7/11",
+        "signed_area": "-65/2",
+        "disagreement_witness": {
+          "winding": -2,
+          "point": [
+            "-5/6",
+            "-1/2"
+          ]
+        },
+        "class_witnesses": {
+          "-2": [
+            "-5/6",
+            "-1/2"
+          ],
+          "-1": [
+            "-5/2",
+            "-3"
+          ],
+          "1": [
+            "5233/2415",
+            "1609/644"
+          ]
+        },
+        "cuts_y": [
+          "-5",
+          "-1",
+          "0",
+          "10/11",
+          "1",
+          "105/46",
+          "19/7",
+          "5",
+          "6"
+        ],
+        "bounded_band_count": 20
+      },
+      "reversed_histogram": {
+        "-1": "10099/1932",
+        "1": "774731/21252",
+        "2": "7/11"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "132",
+        "absolute_error_box_fraction": "7/1452"
+      },
+      "grid_12": {
+        "hits": 1,
+        "boundary_hits": 0,
+        "area": "11/12",
+        "box_area": "132",
+        "absolute_error_box_fraction": "37/17424"
+      },
+      "error_change": "-47/17424"
+    },
+    {
+      "case": "single9-13",
+      "family": "single9",
+      "contours": [
+        [
+          [
+            -6,
+            -1
+          ],
+          [
+            -4,
+            2
+          ],
+          [
+            -1,
+            -1
+          ],
+          [
+            -6,
+            6
+          ],
+          [
+            0,
+            -4
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            -1
+          ],
+          [
+            -5,
+            -1
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "314/45",
+          "1": "854/45"
+        },
+        "nonzero_area": "1168/45",
+        "evenodd_area": "1168/45",
+        "disagreement_area": "0",
+        "signed_area": "12",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "-1": [
+            "-2101/540",
+            "-13/18"
+          ],
+          "1": [
+            "3/10",
+            "-5/2"
+          ]
+        },
+        "cuts_y": [
+          "-4",
+          "-1",
+          "-4/9",
+          "1",
+          "2",
+          "4",
+          "6"
+        ],
+        "bounded_band_count": 20
+      },
+      "reversed_histogram": {
+        "-1": "854/45",
+        "1": "314/45"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "120",
+        "absolute_error_box_fraction": "0"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "120",
+        "absolute_error_box_fraction": "0"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "single9-14",
+      "family": "single9",
+      "contours": [
+        [
+          [
+            4,
+            -2
+          ],
+          [
+            -5,
+            -1
+          ],
+          [
+            5,
+            -1
+          ],
+          [
+            -2,
+            -2
+          ],
+          [
+            -4,
+            1
+          ],
+          [
+            3,
+            -2
+          ],
+          [
+            -6,
+            0
+          ],
+          [
+            -1,
+            -5
+          ],
+          [
+            1,
+            5
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-3": "591331/908040",
+          "-2": "547873483/336428820",
+          "-1": "931675385171/57192899400",
+          "1": "527891/58650"
+        },
+        "nonzero_area": "4193709937/152108775",
+        "evenodd_area": "105978317443/4085207100",
+        "disagreement_area": "547873483/336428820",
+        "signed_area": "-25/2",
+        "disagreement_witness": {
+          "winding": -2,
+          "point": [
+            "2641/1080",
+            "-653/360"
+          ]
+        },
+        "class_witnesses": {
+          "-3": [
+            "197/184",
+            "-71/46"
+          ],
+          "-2": [
+            "2641/1080",
+            "-653/360"
+          ],
+          "-1": [
+            "439/160",
+            "-77/40"
+          ],
+          "1": [
+            "-8/5",
+            "-7/2"
+          ]
+        },
+        "cuts_y": [
+          "-5",
+          "-2",
+          "-37/20",
+          "-16/9",
+          "-30/17",
+          "-13/8",
+          "-36/23",
+          "-35/23",
+          "-41/28",
+          "-32/25",
+          "-60/47",
+          "-31/26",
+          "-1",
+          "-16/23",
+          "-25/38",
+          "0",
+          "1",
+          "5"
+        ],
+        "bounded_band_count": 97
+      },
+      "reversed_histogram": {
+        "-1": "527891/58650",
+        "1": "931675385171/57192899400",
+        "2": "547873483/336428820",
+        "3": "591331/908040"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "110",
+        "absolute_error_box_fraction": "547873483/37007170200"
+      },
+      "grid_12": {
+        "hits": 3,
+        "boundary_hits": 0,
+        "area": "55/24",
+        "box_area": "110",
+        "absolute_error_box_fraction": "446218459/74014340400"
+      },
+      "error_change": "-649528507/74014340400"
+    },
+    {
+      "case": "single9-15",
+      "family": "single9",
+      "contours": [
+        [
+          [
+            -3,
+            -6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            -1,
+            4
+          ],
+          [
+            2,
+            -5
+          ],
+          [
+            -4,
+            -3
+          ],
+          [
+            -2,
+            -3
+          ],
+          [
+            -4,
+            6
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-2": "8416/3465",
+          "-1": "96511/3080",
+          "1": "1357/504"
+        },
+        "nonzero_area": "24061/660",
+        "evenodd_area": "471617/13860",
+        "disagreement_area": "8416/3465",
+        "signed_area": "-67/2",
+        "disagreement_witness": {
+          "winding": -2,
+          "point": [
+            "-53/33",
+            "-290/77"
+          ]
+        },
+        "class_witnesses": {
+          "-2": [
+            "-53/33",
+            "-290/77"
+          ],
+          "-1": [
+            "-65/24",
+            "-11/2"
+          ],
+          "1": [
+            "47/144",
+            "25/24"
+          ]
+        },
+        "cuts_y": [
+          "-6",
+          "-5",
+          "-42/11",
+          "-26/7",
+          "-3",
+          "-2/3",
+          "0",
+          "2/5",
+          "3/4",
+          "4/3",
+          "16/7",
+          "4",
+          "6"
+        ],
+        "bounded_band_count": 44
+      },
+      "reversed_histogram": {
+        "-1": "1357/504",
+        "1": "96511/3080",
+        "2": "8416/3465"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "96",
+        "absolute_error_box_fraction": "263/10395"
+      },
+      "grid_12": {
+        "hits": 3,
+        "boundary_hits": 0,
+        "area": "2",
+        "box_area": "96",
+        "absolute_error_box_fraction": "743/166320"
+      },
+      "error_change": "-1/48"
+    },
+    {
+      "case": "single9-16",
+      "family": "single9",
+      "contours": [
+        [
+          [
+            -2,
+            -2
+          ],
+          [
+            3,
+            -2
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            -3,
+            -2
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            -3,
+            3
+          ],
+          [
+            -1,
+            -4
+          ],
+          [
+            -5,
+            4
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "13589/1925",
+          "1": "17486062889/697958800",
+          "2": "727355/725152"
+        },
+        "nonzero_area": "46226374681/1395917600",
+        "evenodd_area": "22413108153/697958800",
+        "disagreement_area": "727355/725152",
+        "signed_area": "20",
+        "disagreement_witness": {
+          "winding": 2,
+          "point": [
+            "149/86",
+            "293/172"
+          ]
+        },
+        "class_witnesses": {
+          "-1": [
+            "-39/28",
+            "-3"
+          ],
+          "1": [
+            "-479/168",
+            "-11/6"
+          ],
+          "2": [
+            "149/86",
+            "293/172"
+          ]
+        },
+        "cuts_y": [
+          "-4",
+          "-2",
+          "-5/3",
+          "-36/25",
+          "-12/11",
+          "-1",
+          "-2/11",
+          "3/2",
+          "82/43",
+          "2",
+          "3",
+          "98/31",
+          "58/17",
+          "87/25",
+          "29/8",
+          "4",
+          "5",
+          "6"
+        ],
+        "bounded_band_count": 75
+      },
+      "reversed_histogram": {
+        "-2": "727355/725152",
+        "-1": "17486062889/697958800",
+        "1": "13589/1925"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 1,
+        "boundary_hits": 0,
+        "area": "55/18",
+        "box_area": "110",
+        "absolute_error_box_fraction": "2679097/143580096"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "110",
+        "absolute_error_box_fraction": "145471/15953344"
+      },
+      "error_change": "-684929/71790048"
+    },
+    {
+      "case": "compound5x2-01",
+      "family": "compound5x2",
+      "contours": [
+        [
+          [
+            -2,
+            4
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            -2,
+            -3
+          ],
+          [
+            6,
+            5
+          ]
+        ],
+        [
+          [
+            -4,
+            0
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            5,
+            -6
+          ],
+          [
+            4,
+            -1
+          ],
+          [
+            3,
+            -4
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "1193215613/37660700",
+          "1": "4357956739/583740850",
+          "2": "275/248"
+        },
+        "nonzero_area": "94000368087/2334963400",
+        "evenodd_area": "45705597481/1167481700",
+        "disagreement_area": "275/248",
+        "signed_area": "-22",
+        "disagreement_witness": {
+          "winding": 2,
+          "point": [
+            "405/134",
+            "138/67"
+          ]
+        },
+        "class_witnesses": {
+          "-1": [
+            "127/48",
+            "-7/2"
+          ],
+          "1": [
+            "191/40",
+            "-5"
+          ],
+          "2": [
+            "405/134",
+            "138/67"
+          ]
+        },
+        "cuts_y": [
+          "-6",
+          "-4",
+          "-3",
+          "-20/11",
+          "-128/73",
+          "-10/7",
+          "-1",
+          "0",
+          "1",
+          "46/25",
+          "19/10",
+          "2",
+          "142/67",
+          "82/31",
+          "13/4",
+          "17/5",
+          "4",
+          "30/7",
+          "50/11",
+          "5",
+          "6"
+        ],
+        "bounded_band_count": 80
+      },
+      "reversed_histogram": {
+        "-2": "275/248",
+        "-1": "4357956739/583740850",
+        "1": "1193215613/37660700"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 1,
+        "boundary_hits": 0,
+        "area": "10/3",
+        "box_area": "120",
+        "absolute_error_box_fraction": "331/17856"
+      },
+      "grid_12": {
+        "hits": 2,
+        "boundary_hits": 0,
+        "area": "5/3",
+        "box_area": "120",
+        "absolute_error_box_fraction": "83/17856"
+      },
+      "error_change": "-1/72"
+    },
+    {
+      "case": "compound5x2-02",
+      "family": "compound5x2",
+      "contours": [
+        [
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            -1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            0,
+            -6
+          ]
+        ],
+        [
+          [
+            -6,
+            -1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            0,
+            -5
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "2065834249/144255540",
+          "1": "767534389/144255540"
+        },
+        "nonzero_area": "1416684319/72127770",
+        "evenodd_area": "1416684319/72127770",
+        "disagreement_area": "0",
+        "signed_area": "-9",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "-1": [
+            "9/220",
+            "-323/66"
+          ],
+          "1": [
+            "71/440",
+            "-11/2"
+          ]
+        },
+        "cuts_y": [
+          "-6",
+          "-5",
+          "-158/33",
+          "-4",
+          "-1",
+          "-4/69",
+          "0",
+          "1",
+          "19/17",
+          "15/11",
+          "2",
+          "87/43",
+          "35/13",
+          "3",
+          "4",
+          "5"
+        ],
+        "bounded_band_count": 63
+      },
+      "reversed_histogram": {
+        "-1": "767534389/144255540",
+        "1": "2065834249/144255540"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "132",
+        "absolute_error_box_fraction": "0"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "132",
+        "absolute_error_box_fraction": "0"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "compound5x2-03",
+      "family": "compound5x2",
+      "contours": [
+        [
+          [
+            4,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            -3,
+            5
+          ],
+          [
+            5,
+            -1
+          ],
+          [
+            -4,
+            4
+          ]
+        ],
+        [
+          [
+            2,
+            -2
+          ],
+          [
+            -4,
+            -2
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            -2
+          ],
+          [
+            1,
+            -2
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-2": "1885/854",
+          "-1": "210670543/5298216",
+          "1": "8401/12408"
+        },
+        "nonzero_area": "112976155/2649108",
+        "evenodd_area": "107128885/2649108",
+        "disagreement_area": "1885/854",
+        "signed_area": "-87/2",
+        "disagreement_witness": {
+          "winding": -2,
+          "point": [
+            "103/30",
+            "0"
+          ]
+        },
+        "class_witnesses": {
+          "-2": [
+            "103/30",
+            "0"
+          ],
+          "-1": [
+            "21/16",
+            "-3/2"
+          ],
+          "1": [
+            "13303/12408",
+            "1103/517"
+          ]
+        },
+        "cuts_y": [
+          "-2",
+          "-1",
+          "1",
+          "94/61",
+          "13/7",
+          "2",
+          "98/47",
+          "24/11",
+          "9/4",
+          "4",
+          "5",
+          "6"
+        ],
+        "bounded_band_count": 43
+      },
+      "reversed_histogram": {
+        "-1": "8401/12408",
+        "1": "210670543/5298216",
+        "2": "1885/854"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 2,
+        "boundary_hits": 0,
+        "area": "40/9",
+        "box_area": "80",
+        "absolute_error_box_fraction": "3439/122976"
+      },
+      "grid_12": {
+        "hits": 6,
+        "boundary_hits": 0,
+        "area": "10/3",
+        "box_area": "80",
+        "absolute_error_box_fraction": "577/40992"
+      },
+      "error_change": "-1/72"
+    },
+    {
+      "case": "compound5x2-04",
+      "family": "compound5x2",
+      "contours": [
+        [
+          [
+            -6,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            -1,
+            -4
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          [
+            -1,
+            -3
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            -3
+          ],
+          [
+            -5,
+            3
+          ],
+          [
+            6,
+            -5
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-3": "149/420",
+          "-2": "1042073323/449533350",
+          "-1": "646838239487647/43504938546300",
+          "1": "863426/241945"
+        },
+        "nonzero_area": "229594354827254/10876234636575",
+        "evenodd_area": "408763823627861/21752469273150",
+        "disagreement_area": "1042073323/449533350",
+        "signed_area": "-17",
+        "disagreement_witness": {
+          "winding": -2,
+          "point": [
+            "-47/180",
+            "-718/225"
+          ]
+        },
+        "class_witnesses": {
+          "-3": [
+            "1/2",
+            "-47/20"
+          ],
+          "-2": [
+            "-47/180",
+            "-718/225"
+          ],
+          "-1": [
+            "153/32",
+            "-9/2"
+          ],
+          "1": [
+            "-39/10",
+            "23/20"
+          ]
+        },
+        "cuts_y": [
+          "-5",
+          "-4",
+          "-29/9",
+          "-79/25",
+          "-3",
+          "-5/2",
+          "-11/5",
+          "-15/7",
+          "-31/19",
+          "-7/5",
+          "-9/7",
+          "-61/49",
+          "-33/29",
+          "-9/37",
+          "1",
+          "13/10",
+          "113/83",
+          "87/53",
+          "93/55",
+          "2",
+          "3"
+        ],
+        "bounded_band_count": 88
+      },
+      "reversed_histogram": {
+        "-1": "863426/241945",
+        "1": "646838239487647/43504938546300",
+        "2": "1042073323/449533350",
+        "3": "149/420"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "96",
+        "absolute_error_box_fraction": "1042073323/43155201600"
+      },
+      "grid_12": {
+        "hits": 2,
+        "boundary_hits": 0,
+        "area": "4/3",
+        "box_area": "96",
+        "absolute_error_box_fraction": "442695523/43155201600"
+      },
+      "error_change": "-1/72"
+    },
+    {
+      "case": "compound5x2-05",
+      "family": "compound5x2",
+      "contours": [
+        [
+          [
+            -3,
+            5
+          ],
+          [
+            -3,
+            4
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            6,
+            -2
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        [
+          [
+            -6,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            -4,
+            -3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            -1,
+            -5
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-2": "11500903/6327882",
+          "-1": "3506281953503030693/121299127154960040",
+          "1": "825841258753/38337986440"
+        },
+        "nonzero_area": "3169827851597066963/60649563577480020",
+        "evenodd_area": "3059597485781628133/60649563577480020",
+        "disagreement_area": "11500903/6327882",
+        "signed_area": "-11",
+        "disagreement_witness": {
+          "winding": -2,
+          "point": [
+            "-24643/8910",
+            "-1847/891"
+          ]
+        },
+        "class_witnesses": {
+          "-2": [
+            "-24643/8910",
+            "-1847/891"
+          ],
+          "-1": [
+            "-149/144",
+            "-4"
+          ],
+          "1": [
+            "49/10",
+            "-1"
+          ]
+        },
+        "cuts_y": [
+          "-5",
+          "-3",
+          "-173/81",
+          "-199/99",
+          "-2",
+          "0",
+          "8/65",
+          "36/53",
+          "72/67",
+          "71/38",
+          "2",
+          "173/86",
+          "151/71",
+          "76/31",
+          "3",
+          "137/41",
+          "41/12",
+          "4",
+          "5"
+        ],
+        "bounded_band_count": 70
+      },
+      "reversed_histogram": {
+        "-1": "825841258753/38337986440",
+        "1": "3506281953503030693/121299127154960040",
+        "2": "11500903/6327882"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 2,
+        "boundary_hits": 0,
+        "area": "20/3",
+        "box_area": "120",
+        "absolute_error_box_fraction": "30684977/759345840"
+      },
+      "grid_12": {
+        "hits": 3,
+        "boundary_hits": 0,
+        "area": "5/2",
+        "box_area": "120",
+        "absolute_error_box_fraction": "2159401/379672920"
+      },
+      "error_change": "-5/144"
+    },
+    {
+      "case": "compound5x2-06",
+      "family": "compound5x2",
+      "contours": [
+        [
+          [
+            0,
+            -3
+          ],
+          [
+            -6,
+            0
+          ],
+          [
+            4,
+            -5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            -5,
+            1
+          ]
+        ],
+        [
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            -1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            -6,
+            -2
+          ],
+          [
+            3,
+            -2
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "1": "312921283/12660648",
+          "2": "186497273/25321296",
+          "3": "10/561"
+        },
+        "nonzero_area": "4346477/135408",
+        "evenodd_area": "104382321/4220216",
+        "disagreement_area": "186497273/25321296",
+        "signed_area": "79/2",
+        "disagreement_witness": {
+          "winding": 2,
+          "point": [
+            "19/42",
+            "-5/3"
+          ]
+        },
+        "class_witnesses": {
+          "1": [
+            "39/14",
+            "-4"
+          ],
+          "2": [
+            "19/42",
+            "-5/3"
+          ],
+          "3": [
+            "283/136",
+            "-16/17"
+          ]
+        },
+        "cuts_y": [
+          "-5",
+          "-3",
+          "-2",
+          "-4/3",
+          "-23/21",
+          "-1",
+          "-15/17",
+          "-25/33",
+          "-1/8",
+          "-1/31",
+          "0",
+          "3/13",
+          "1/2",
+          "1",
+          "2",
+          "3"
+        ],
+        "bounded_band_count": 64
+      },
+      "reversed_histogram": {
+        "-3": "10/561",
+        "-2": "186497273/25321296",
+        "-1": "312921283/12660648"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 3,
+        "boundary_hits": 0,
+        "area": "8",
+        "box_area": "96",
+        "absolute_error_box_fraction": "16073095/2430844416"
+      },
+      "grid_12": {
+        "hits": 13,
+        "boundary_hits": 0,
+        "area": "26/3",
+        "box_area": "96",
+        "absolute_error_box_fraction": "3661551/270093824"
+      },
+      "error_change": "1/144"
+    },
+    {
+      "case": "compound5x2-07",
+      "family": "compound5x2",
+      "contours": [
+        [
+          [
+            4,
+            0
+          ],
+          [
+            3,
+            -4
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            -6,
+            -4
+          ]
+        ],
+        [
+          [
+            -5,
+            -4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            -1,
+            -3
+          ],
+          [
+            0,
+            -6
+          ],
+          [
+            -5,
+            6
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "17354/7735",
+          "1": "49251707/1865682",
+          "2": "246709/84420"
+        },
+        "nonzero_area": "588897607/18656820",
+        "evenodd_area": "38169637/1332630",
+        "disagreement_area": "246709/84420",
+        "signed_area": "30",
+        "disagreement_witness": {
+          "winding": 2,
+          "point": [
+            "-353/72",
+            "-317/90"
+          ]
+        },
+        "class_witnesses": {
+          "-1": [
+            "-3/8",
+            "-5"
+          ],
+          "1": [
+            "-227/40",
+            "-19/5"
+          ],
+          "2": [
+            "-353/72",
+            "-317/90"
+          ]
+        },
+        "cuts_y": [
+          "-6",
+          "-4",
+          "-18/5",
+          "-31/9",
+          "-3",
+          "-8/3",
+          "-78/35",
+          "-24/13",
+          "-18/67",
+          "0",
+          "3/7",
+          "3",
+          "62/17",
+          "4",
+          "6"
+        ],
+        "bounded_band_count": 72
+      },
+      "reversed_histogram": {
+        "-2": "246709/84420",
+        "-1": "49251707/1865682",
+        "1": "17354/7735"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "120",
+        "absolute_error_box_fraction": "246709/10130400"
+      },
+      "grid_12": {
+        "hits": 4,
+        "boundary_hits": 0,
+        "area": "10/3",
+        "box_area": "120",
+        "absolute_error_box_fraction": "34691/10130400"
+      },
+      "error_change": "-106009/5065200"
+    },
+    {
+      "case": "compound5x2-08",
+      "family": "compound5x2",
+      "contours": [
+        [
+          [
+            4,
+            -4
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            5,
+            -1
+          ],
+          [
+            -1,
+            5
+          ],
+          [
+            -1,
+            5
+          ]
+        ],
+        [
+          [
+            -4,
+            1
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            3,
+            -4
+          ],
+          [
+            -1,
+            3
+          ],
+          [
+            -1,
+            -3
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "12492301/414414",
+          "1": "1303123/414414"
+        },
+        "nonzero_area": "6897712/207207",
+        "evenodd_area": "6897712/207207",
+        "disagreement_area": "0",
+        "signed_area": "-27",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "-1": [
+            "821/280",
+            "-7/2"
+          ],
+          "1": [
+            "176/45",
+            "-7/2"
+          ]
+        },
+        "cuts_y": [
+          "-4",
+          "-3",
+          "-218/77",
+          "-1",
+          "-2/3",
+          "-2/13",
+          "1",
+          "5/2",
+          "47/18",
+          "3",
+          "70/23",
+          "10/3",
+          "5",
+          "6"
+        ],
+        "bounded_band_count": 73
+      },
+      "reversed_histogram": {
+        "-1": "1303123/414414",
+        "1": "12492301/414414"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "100",
+        "absolute_error_box_fraction": "0"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "100",
+        "absolute_error_box_fraction": "0"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "compound5x2-09",
+      "family": "compound5x2",
+      "contours": [
+        [
+          [
+            -1,
+            2
+          ],
+          [
+            6,
+            -1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            -3,
+            2
+          ],
+          [
+            -3,
+            -1
+          ]
+        ],
+        [
+          [
+            -5,
+            -1
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            4,
+            6
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "1146959/5114592",
+          "1": "4092957261/379048096",
+          "2": "59933/84042"
+        },
+        "nonzero_area": "953200889/81224592",
+        "evenodd_area": "18800818501/1705716432",
+        "disagreement_area": "59933/84042",
+        "signed_area": "12",
+        "disagreement_witness": {
+          "winding": 2,
+          "point": [
+            "-259/90",
+            "29/72"
+          ]
+        },
+        "class_witnesses": {
+          "-1": [
+            "-31/129",
+            "977/602"
+          ],
+          "1": [
+            "-459/112",
+            "-3/8"
+          ],
+          "2": [
+            "-259/90",
+            "29/72"
+          ]
+        },
+        "cuts_y": [
+          "-1",
+          "1/4",
+          "5/9",
+          "1",
+          "8/7",
+          "11/7",
+          "72/43",
+          "40/23",
+          "103/58",
+          "106/59",
+          "2",
+          "3",
+          "4",
+          "47/9",
+          "89/16",
+          "6"
+        ],
+        "bounded_band_count": 63
+      },
+      "reversed_histogram": {
+        "-2": "59933/84042",
+        "-1": "4092957261/379048096",
+        "1": "1146959/5114592"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 1,
+        "boundary_hits": 0,
+        "area": "77/36",
+        "box_area": "77",
+        "absolute_error_box_fraction": "239647/12942468"
+      },
+      "grid_12": {
+        "hits": 2,
+        "boundary_hits": 0,
+        "area": "77/72",
+        "box_area": "77",
+        "absolute_error_box_fraction": "13309/2876104"
+      },
+      "error_change": "-1/72"
+    },
+    {
+      "case": "compound5x2-10",
+      "family": "compound5x2",
+      "contours": [
+        [
+          [
+            -4,
+            1
+          ],
+          [
+            -4,
+            2
+          ],
+          [
+            2,
+            -6
+          ],
+          [
+            -2,
+            5
+          ],
+          [
+            2,
+            -2
+          ]
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            -6,
+            1
+          ],
+          [
+            1,
+            -6
+          ],
+          [
+            2,
+            -1
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "10001473/3222450",
+          "1": "558274676/30613275",
+          "2": "301291/53010"
+        },
+        "nonzero_area": "827284222/30613275",
+        "evenodd_area": "1306577339/61226550",
+        "disagreement_area": "301291/53010",
+        "signed_area": "53/2",
+        "disagreement_witness": {
+          "winding": 2,
+          "point": [
+            "10473/9424",
+            "-5403/1178"
+          ]
+        },
+        "class_witnesses": {
+          "-1": [
+            "299/154",
+            "-43/22"
+          ],
+          "1": [
+            "15/19",
+            "-104/19"
+          ],
+          "2": [
+            "10473/9424",
+            "-5403/1178"
+          ]
+        },
+        "cuts_y": [
+          "-6",
+          "-94/19",
+          "-131/31",
+          "-2",
+          "-21/11",
+          "-47/27",
+          "-10/9",
+          "-1",
+          "0",
+          "1/31",
+          "6/25",
+          "2/5",
+          "10/21",
+          "1/2",
+          "1",
+          "2",
+          "5"
+        ],
+        "bounded_band_count": 80
+      },
+      "reversed_histogram": {
+        "-2": "301291/53010",
+        "-1": "558274676/30613275",
+        "1": "10001473/3222450"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 2,
+        "boundary_hits": 0,
+        "area": "11/2",
+        "box_area": "99",
+        "absolute_error_box_fraction": "4868/2623995"
+      },
+      "grid_12": {
+        "hits": 8,
+        "boundary_hits": 0,
+        "area": "11/2",
+        "box_area": "99",
+        "absolute_error_box_fraction": "4868/2623995"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "compound5x2-11",
+      "family": "compound5x2",
+      "contours": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            -6,
+            6
+          ],
+          [
+            -4,
+            1
+          ],
+          [
+            5,
+            -6
+          ]
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            6,
+            -3
+          ],
+          [
+            4,
+            -6
+          ],
+          [
+            -2,
+            0
+          ],
+          [
+            6,
+            -3
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "292085/46904",
+          "1": "2121341/46904"
+        },
+        "nonzero_area": "1206713/23452",
+        "evenodd_area": "1206713/23452",
+        "disagreement_area": "0",
+        "signed_area": "39",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "-1": [
+            "649/164",
+            "-471/82"
+          ],
+          "1": [
+            "781/164",
+            "-471/82"
+          ]
+        },
+        "cuts_y": [
+          "-6",
+          "-225/41",
+          "-135/26",
+          "-3",
+          "-5/2",
+          "-75/44",
+          "0",
+          "1",
+          "2",
+          "5",
+          "6"
+        ],
+        "bounded_band_count": 27
+      },
+      "reversed_histogram": {
+        "-1": "2121341/46904",
+        "1": "292085/46904"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "144",
+        "absolute_error_box_fraction": "0"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "144",
+        "absolute_error_box_fraction": "0"
+      },
+      "error_change": "0"
+    },
+    {
+      "case": "compound5x2-12",
+      "family": "compound5x2",
+      "contours": [
+        [
+          [
+            4,
+            5
+          ],
+          [
+            -1,
+            6
+          ],
+          [
+            -4,
+            -4
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            -5,
+            -2
+          ]
+        ],
+        [
+          [
+            -2,
+            -6
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            -1,
+            6
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            0,
+            -5
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "143683/3995",
+          "1": "3085240623062/260117705925",
+          "2": "1156492871/325554075"
+        },
+        "nonzero_area": "13364595658636/260117705925",
+        "evenodd_area": "12440557854707/260117705925",
+        "disagreement_area": "1156492871/325554075",
+        "signed_area": "-17",
+        "disagreement_witness": {
+          "winding": 2,
+          "point": [
+            "-1289/506",
+            "64/759"
+          ]
+        },
+        "class_witnesses": {
+          "-1": [
+            "-16/11",
+            "-11/2"
+          ],
+          "1": [
+            "-18/5",
+            "-3"
+          ],
+          "2": [
+            "-1289/506",
+            "64/759"
+          ]
+        },
+        "cuts_y": [
+          "-6",
+          "-5",
+          "-4",
+          "-2",
+          "-26/69",
+          "6/11",
+          "1",
+          "117/85",
+          "14/9",
+          "24/7",
+          "172/47",
+          "114/25",
+          "94/19",
+          "5",
+          "218/43",
+          "62/11",
+          "130/23",
+          "6"
+        ],
+        "bounded_band_count": 75
+      },
+      "reversed_histogram": {
+        "-2": "1156492871/325554075",
+        "-1": "3085240623062/260117705925",
+        "1": "143683/3995"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 1,
+        "boundary_hits": 0,
+        "area": "11/3",
+        "box_area": "132",
+        "absolute_error_box_fraction": "9301351/10743284475"
+      },
+      "grid_12": {
+        "hits": 3,
+        "boundary_hits": 0,
+        "area": "11/4",
+        "box_area": "132",
+        "absolute_error_box_fraction": "1044876659/171892551600"
+      },
+      "error_change": "896055043/171892551600"
+    },
+    {
+      "case": "compound5x2-13",
+      "family": "compound5x2",
+      "contours": [
+        [
+          [
+            1,
+            -5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            5,
+            -6
+          ],
+          [
+            6,
+            -5
+          ],
+          [
+            -2,
+            4
+          ]
+        ],
+        [
+          [
+            -4,
+            6
+          ],
+          [
+            -1,
+            2
+          ],
+          [
+            -5,
+            3
+          ],
+          [
+            -1,
+            6
+          ],
+          [
+            -2,
+            -2
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-2": "3778/1425",
+          "-1": "1354521968717/86971765650",
+          "1": "347176901/30516409"
+        },
+        "nonzero_area": "2574558122971/86971765650",
+        "evenodd_area": "2343976136567/86971765650",
+        "disagreement_area": "3778/1425",
+        "signed_area": "-19/2",
+        "disagreement_witness": {
+          "winding": -2,
+          "point": [
+            "-227/132",
+            "74/33"
+          ]
+        },
+        "class_witnesses": {
+          "-2": [
+            "-227/132",
+            "74/33"
+          ],
+          "-1": [
+            "31343/8052",
+            "-301/122"
+          ],
+          "1": [
+            "57/11",
+            "-11/2"
+          ]
+        },
+        "cuts_y": [
+          "-6",
+          "-5",
+          "-179/61",
+          "-2",
+          "5/89",
+          "2",
+          "23/11",
+          "70/33",
+          "26/11",
+          "38/15",
+          "18/7",
+          "14/5",
+          "3",
+          "238/73",
+          "4",
+          "78/19",
+          "114/25",
+          "5",
+          "6"
+        ],
+        "bounded_band_count": 98
+      },
+      "reversed_histogram": {
+        "-1": "347176901/30516409",
+        "1": "1354521968717/86971765650",
+        "2": "3778/1425"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 1,
+        "boundary_hits": 0,
+        "area": "11/3",
+        "box_area": "132",
+        "absolute_error_box_fraction": "1447/188100"
+      },
+      "grid_12": {
+        "hits": 3,
+        "boundary_hits": 0,
+        "area": "11/4",
+        "box_area": "132",
+        "absolute_error_box_fraction": "563/752400"
+      },
+      "error_change": "-1/144"
+    },
+    {
+      "case": "compound5x2-14",
+      "family": "compound5x2",
+      "contours": [
+        [
+          [
+            -5,
+            5
+          ],
+          [
+            -4,
+            -3
+          ],
+          [
+            -2,
+            6
+          ],
+          [
+            -1,
+            -6
+          ],
+          [
+            -3,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            4
+          ],
+          [
+            -5,
+            0
+          ],
+          [
+            -6,
+            -2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "1595412459/192340720",
+          "1": "24611957625721/3054178292880",
+          "2": "1562425/1397352"
+        },
+        "nonzero_area": "3335030547527/190886143305",
+        "evenodd_area": "2270250548281/138826286040",
+        "disagreement_area": "1562425/1397352",
+        "signed_area": "2",
+        "disagreement_witness": {
+          "winding": 2,
+          "point": [
+            "-72491/17696",
+            "-53/158"
+          ]
+        },
+        "class_witnesses": {
+          "-1": [
+            "-5/4",
+            "-9/2"
+          ],
+          "1": [
+            "-1145/288",
+            "-5/2"
+          ],
+          "2": [
+            "-72491/17696",
+            "-53/158"
+          ]
+        },
+        "cuts_y": [
+          "-6",
+          "-3",
+          "-2",
+          "-53/79",
+          "0",
+          "6/67",
+          "1/3",
+          "26/43",
+          "1",
+          "12/11",
+          "5/4",
+          "162/115",
+          "30/17",
+          "21/11",
+          "2",
+          "44/13",
+          "4",
+          "5",
+          "6"
+        ],
+        "bounded_band_count": 96
+      },
+      "reversed_histogram": {
+        "-2": "1562425/1397352",
+        "-1": "24611957625721/3054178292880",
+        "1": "1595412459/192340720"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "108",
+        "absolute_error_box_fraction": "1562425/150914016"
+      },
+      "grid_12": {
+        "hits": 2,
+        "boundary_hits": 0,
+        "area": "3/2",
+        "box_area": "108",
+        "absolute_error_box_fraction": "533603/150914016"
+      },
+      "error_change": "-514411/75457008"
+    },
+    {
+      "case": "compound5x2-15",
+      "family": "compound5x2",
+      "contours": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            -4,
+            -4
+          ],
+          [
+            -5,
+            5
+          ],
+          [
+            6,
+            -5
+          ],
+          [
+            -3,
+            0
+          ]
+        ],
+        [
+          [
+            3,
+            -2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            4,
+            -1
+          ],
+          [
+            -1,
+            -2
+          ],
+          [
+            -5,
+            3
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-3": "32097991/14796300",
+          "-2": "1217074947614927977/183394982477727900",
+          "-1": "279757607575230326131/11187093931141401900",
+          "1": "439/1525"
+        },
+        "nonzero_area": "47955756566519977/1406297162934180",
+        "evenodd_area": "153623235841077905219/5593546965570700950",
+        "disagreement_area": "1217074947614927977/183394982477727900",
+        "signed_area": "-89/2",
+        "disagreement_witness": {
+          "winding": -2,
+          "point": [
+            "199/425",
+            "-269/170"
+          ]
+        },
+        "class_witnesses": {
+          "-3": [
+            "-32029/21700",
+            "-611/930"
+          ],
+          "-2": [
+            "199/425",
+            "-269/170"
+          ],
+          "-1": [
+            "211/40",
+            "-9/2"
+          ],
+          "1": [
+            "736/255",
+            "-32/17"
+          ]
+        },
+        "cuts_y": [
+          "-5",
+          "-4",
+          "-2",
+          "-30/17",
+          "-7/5",
+          "-46/33",
+          "-85/61",
+          "-5/4",
+          "-71/58",
+          "-1",
+          "-85/93",
+          "-2/5",
+          "0",
+          "13/86",
+          "6/37",
+          "75/137",
+          "6/7",
+          "105/83",
+          "61/25",
+          "8/3",
+          "83/31",
+          "139/51",
+          "48/17",
+          "191/67",
+          "3",
+          "4",
+          "5"
+        ],
+        "bounded_band_count": 162
+      },
+      "reversed_histogram": {
+        "-1": "439/1525",
+        "1": "279757607575230326131/11187093931141401900",
+        "2": "1217074947614927977/183394982477727900",
+        "3": "32097991/14796300"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 3,
+        "boundary_hits": 0,
+        "area": "55/6",
+        "box_area": "110",
+        "absolute_error_box_fraction": "464045725097577773/20173448072550069000"
+      },
+      "grid_12": {
+        "hits": 6,
+        "boundary_hits": 0,
+        "area": "55/12",
+        "box_area": "110",
+        "absolute_error_box_fraction": "188257305629337551/10086724036275034500"
+      },
+      "error_change": "-87531113838902671/20173448072550069000"
+    },
+    {
+      "case": "compound5x2-16",
+      "family": "compound5x2",
+      "contours": [
+        [
+          [
+            -2,
+            0
+          ],
+          [
+            -2,
+            2
+          ],
+          [
+            -5,
+            4
+          ],
+          [
+            -3,
+            5
+          ],
+          [
+            0,
+            -4
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            -2,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            -2,
+            -4
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      ],
+      "exact": {
+        "area_by_winding": {
+          "-1": "1177649/222870",
+          "1": "1201717/111435"
+        },
+        "nonzero_area": "3581083/222870",
+        "evenodd_area": "3581083/222870",
+        "disagreement_area": "0",
+        "signed_area": "11/2",
+        "disagreement_witness": null,
+        "class_witnesses": {
+          "-1": [
+            "-25/102",
+            "-58/17"
+          ],
+          "1": [
+            "-176/119",
+            "-58/17"
+          ]
+        },
+        "cuts_y": [
+          "-4",
+          "-48/17",
+          "-62/23",
+          "-32/15",
+          "-34/19",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "bounded_band_count": 28
+      },
+      "reversed_histogram": {
+        "-1": "1201717/111435",
+        "1": "1177649/222870"
+      },
+      "reversal_ok": true,
+      "grid_6": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "81",
+        "absolute_error_box_fraction": "0"
+      },
+      "grid_12": {
+        "hits": 0,
+        "boundary_hits": 0,
+        "area": "0",
+        "box_area": "81",
+        "absolute_error_box_fraction": "0"
+      },
+      "error_change": "0"
+    }
+  ]
+}

@@ -6,11 +6,40 @@
   "title": "Sprigtrace",
   "category": "G",
   "mechanism": "Bounded L-system expansion with turtle stack semantics and per-stroke derivation provenance",
-  "summary": "Compile a branching grammar into a vector specimen and trace a selected stroke to exact source columns across generations.",
-  "status": "review_pending",
-  "version": "V1",
+  "summary": "Compile a branching grammar into a vector specimen, pick a visible segment, and trace its rewrites to exact source columns.",
+  "status": "已完成",
+  "version": "V4",
   "entry": "README.md",
-  "verify_argv": ["python3", "-B", "verify.py"],
+  "verify_argv": [
+    "python3",
+    "-B",
+    "verify.py"
+  ],
   "screenshot": "evidence/fen-plume.png",
-  "evidence": ["evidence/v0.json", "evidence/v1.json", "evidence/fen-plume.png", "examples/fen-plume.svg", "examples/fen-plume.json", "examples/fork.svg", "ITERATIONS.md"]
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/v1.json",
+    "evidence/fen-plume.png",
+    "examples/fen-plume.svg",
+    "examples/fen-plume.json",
+    "examples/fork.svg",
+    "ITERATIONS.md",
+    "evidence/v2-layout.json",
+    "evidence/v3.json",
+    "evidence/v3-browser.json",
+    "examples/fork-junction.json",
+    "evidence/picker-desktop.png",
+    "evidence/picker-mobile.png",
+    "evidence/v4-mobile.json",
+    "evidence/picker-mobile-320.png"
+  ],
+  "verified_commit": "644c0e956ffce09cfe26723092eb92c74e8b8b8e",
+  "review": "reviews/README.md",
+  "reviews": [
+    "reviews/review_studio/report.md",
+    "reviews/review_studio/retest-644c0e95.md"
+  ],
+  "demo": "evidence/picker-desktop.png",
+  "run": "README.md",
+  "core_mechanism": "从生成枝条的屏幕坐标回查文法产生式，保留交点处的全部并列笔画。"
 }

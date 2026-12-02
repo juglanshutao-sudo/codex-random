@@ -1,0 +1,15 @@
+test_archive_order_metadata_duplicates_longpath (__main__.TestDelta.test_archive_order_metadata_duplicates_longpath) ... ok
+test_cli_and_report_roundtrip (__main__.TestDelta.test_cli_and_report_roundtrip) ... ok
+test_control_and_hardlinks (__main__.TestDelta.test_control_and_hardlinks) ... ok
+test_debian_unicode_records (__main__.TestDelta.test_debian_unicode_records) ... ok
+test_independent_dpkg_reader (__main__.TestDelta.test_independent_dpkg_reader) ... ok
+test_malformed_and_bounded (__main__.TestDelta.test_malformed_and_bounded) ... ok
+test_repeat_build (__main__.TestDelta.test_repeat_build) ... dpkg-deb: building package 'lantern-example' in '/tmp/p14-test-u7fjor9f/left.deb'.
+dpkg-deb: building package 'lantern-example' in '/tmp/p14-test-u7fjor9f/right.deb'.
+ok
+test_same_tar_different_codecs (__main__.TestDelta.test_same_tar_different_codecs) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.750s
+
+OK

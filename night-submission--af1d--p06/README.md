@@ -56,3 +56,9 @@ python3 -m unittest -v test_submission
 V0 用独立手写的正反样例锁定退出码、行号、比较星关系、限值计数和 EXCEL 日期切换，随后实现第一版逐行解析。这一阶段的 5 项命令行测试通过，正常样例输出 3/3。
 
 V1 增加无效头部状态的隔离、逐行归因、警告退出策略、负值气团质量提示和多文件 JSON。九项命令行测试通过，其中成组检验生成 72 行并独立预期 6 组各为 9 条探测与 3 条限值。错误样例的预期是 4 行拒收、7 项错误、1 项警告。该测试集通过真实子进程运行 CLI。
+
+### 多文件提交核对
+
+V2 根据 v1.2 规范对 O 滤镜提示文档记载的 WebObs 提交限制，仍单独检查观测者是否写了滤镜说明。V3 可用 --check-overlap 在同一批文件内核对已通过格式检查的观测者、目标、日期格式、观测时刻及滤镜。重复整行与同键不同测量产生不同的警告，并指向第一次出现的文件和行号。JD/HJD 按十进数比对，EXCEL 按输入文本比对。提示保留原记录，最终取舍由观测者决定。运行 `python night_submission.py --json --check-overlap examples/night.txt examples/night.txt` 可复现三处重复。[实算 JSON](examples/overlap-report.json)
+
+[独立复验](../_lab/batches/20261201-af1d1e5384/reviews/P06-final.md) · [本批运行验证](../_lab/batches/20261201-af1d1e5384/verification.md) · [批次交付报告](../_lab/batches/20261201-af1d1e5384/report.md)
