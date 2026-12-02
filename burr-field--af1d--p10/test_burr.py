@@ -1,4 +1,3 @@
-import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -9,7 +8,7 @@ import unittest
 import numpy as np
 from PIL import Image
 
-from burr import SCORES, check_score, pull_states
+from burr import SCORES, check_score, font, label_face, pull_states
 from plate import burnish, impression, path_mask, rock
 
 BASE = Path(__file__).resolve().parent
@@ -75,6 +74,63 @@ class PressTests(unittest.TestCase):
             again=cli("pull","moth","--width",260,"-o",one)
             self.assertEqual(again.returncode,2)
             self.assertEqual(one.read_bytes(),(moved/"proof-01.png").read_bytes())
+
+    def test_custom_caption_font_survives_archiving(self):
+        example=BASE/"examples"
+        score=json.loads((example/"transit-zh.json").read_text())
+        with self.assertRaisesRegex(ValueError,"font lacks"):
+            label_face({**score,"font":None},example)
+        face=font(40,label_face(score,example))
+        glyphs={bytes(face.getmask(ch)) for ch in "印刷覆版"}
+        self.assertEqual(len(glyphs),4)
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)/"edition"
+            result=cli("edition",example/"transit-zh.json","--width",413,"--seed",809,"--dpi",180,"-o",out)
+            self.assertEqual(result.returncode,0,result.stderr)
+            moved=Path(tmp)/"moved"
+            out.rename(moved)
+            archived=json.loads((moved/"score.json").read_text())
+            self.assertTrue((moved/archived["font_license"]).is_file())
+            replay=Path(tmp)/"reopened.png"
+            result=cli("pull",moved/"score.json","--width",413,"--seed",809,"--dpi",180,"-o",replay)
+            self.assertEqual(result.returncode,0,result.stderr)
+            self.assertEqual(replay.read_bytes(),(moved/"proof-02.png").read_bytes())
+
+    def test_difference_measures_actual_archived_pixels(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            ed=root/"edition"
+            result=cli("edition","beacon","--width",300,"--dpi",150,"--seed",11,"-o",ed)
+            self.assertEqual(result.returncode,0,result.stderr)
+            result=cli("compare",ed,"--from-state",2,"--to-state",3,"--threshold",12,"--at",1,1,"-o",root/"maps")
+            self.assertEqual(result.returncode,0,result.stderr)
+            report=json.loads((root/"maps/change.json").read_text())
+            planes=[]
+            for state in (2,3):
+                with Image.open(ed/f"proof-{state:02d}.png") as im:
+                    planes.append(np.asarray(im.crop((22,22,322,238)).convert("L"),dtype="int16"))
+            actual=planes[1]-planes[0]
+            with Image.open(root/"maps/lift.png") as im:
+                np.testing.assert_array_equal(actual,np.asarray(im))
+            selected=actual>=12
+            with Image.open(root/"maps/threshold.png") as im:
+                np.testing.assert_array_equal(selected,np.asarray(im)>0)
+            self.assertEqual(report["qualified_pixels"],int(selected.sum()))
+            self.assertAlmostEqual(report["nominal_area_mm2"],int(selected.sum())*(25.4/150)**2)
+            self.assertEqual(report["detail_bbox_xyxy_exclusive"],[236,152,300,216])
+            result=cli("compare",ed,"--from-state",2,"--to-state",3,"--threshold",255,"-o",root/"quiet")
+            self.assertEqual(result.returncode,0,result.stderr)
+            empty=json.loads((root/"quiet/change.json").read_text())
+            self.assertEqual(empty["qualified_pixels"],0)
+            self.assertIsNone(empty["bbox_xyxy_exclusive"])
+            with Image.open(ed/"proof-02.png") as im:
+                damaged=im.copy()
+            damaged.putpixel((30,30),(255,0,0))
+            damaged.save(ed/"proof-02.png")
+            result=cli("compare",ed,"--from-state",2,"--to-state",3,"-o",root/"invalid")
+            self.assertEqual(result.returncode,2)
+            self.assertIn("hash mismatch",result.stderr)
+            self.assertFalse((root/"invalid").exists())
 
     def test_edition_rejects_bad_masks_without_partial_output(self):
         with tempfile.TemporaryDirectory() as tmp:

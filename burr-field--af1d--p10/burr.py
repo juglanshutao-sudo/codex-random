@@ -13,6 +13,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, __version__ as pillow_version
 from plate import burnish, impression, path_mask, rock
 from subjects import SUBJECTS, make_subject
+from comparison import compare
 
 SCORES = Path(__file__).with_name("scores")
 PAPER = (244,238,224)
@@ -80,6 +81,11 @@ def check_score(score):
                 key=kinds[0]
                 if not isinstance(op[key],str) or not op[key].strip():
                     raise ValueError(f"{key} must be a nonempty string")
+    for key in ("font", "font_license"):
+        if key in score and (not isinstance(score[key], str) or not score[key].strip()):
+            raise ValueError(f"{key} must be a nonempty file path")
+    if "font_license" in score and "font" not in score:
+        raise ValueError("font_license requires a font file")
     return score
 
 def load_mask(op, fields, size, folder):
@@ -109,10 +115,25 @@ def pull_states(score,folder,width,seed):
 def roman(index):
     return ["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI"][index]
 
-def font(size):
-    return ImageFont.load_default(size=max(9,round(size)))
+def font(size, face=None):
+    size = max(9, round(size))
+    return ImageFont.truetype(str(face), size) if face else ImageFont.load_default(size=size)
 
-def card(image,title,name,index,seed):
+def label_face(score, base):
+    face = base / score["font"] if score.get("font") else None
+    check = font(40, face)
+    missing = check.getmask(chr(0x10FFFF))
+    sentinel = (missing.size, bytes(missing))
+    labels = [score["title"], *(state["name"] for state in score["states"])]
+    for letter in sorted(set("".join(labels))):
+        if letter.isspace():
+            continue
+        glyph = check.getmask(letter)
+        if (glyph.size, bytes(glyph)) == sentinel:
+            raise ValueError(f"font lacks {letter!r} (U+{ord(letter):04X}); set the score's font to a covering TTF/OTF")
+    return face
+
+def card(image,title,name,index,seed,face=None):
     w,h=image.size
     margin=max(20,round(w*.075))
     bottom=max(55,round(w*.14))
@@ -126,12 +147,12 @@ def card(image,title,name,index,seed):
     # Keep long custom titles outside the edition number at small sizes.
     title_size=max(11,round(w*.033))
     edition=f"BF  /  {seed:06d}"
-    tag=font(w*.0165)
+    tag=font(w*.0165,face)
     max_title_width=w-d.textlength(edition,font=tag)-12
-    title_font=font(title_size)
+    title_font=font(title_size,face)
     while title_size>9 and d.textlength(title,font=title_font)>max_title_width:
         title_size-=1
-        title_font=font(title_size)
+        title_font=font(title_size,face)
     title=ellipsize(d,title,title_font,max_title_width)
     d.text((margin,baseline),title,font=title_font,fill=TYPE)
     d.text((margin+w,baseline),edition,font=tag,fill=OCHRE,anchor="rt")
@@ -146,7 +167,7 @@ def ellipsize(draw,label,typeface,limit):
         label=label[:-1]
     return label+"…"
 
-def catalogue(thumbs,title,seed):
+def catalogue(thumbs,title,seed,face=None):
     left=34
     col=390
     gap=22
@@ -154,20 +175,30 @@ def catalogue(thumbs,title,seed):
     sheet=Image.new("RGB",(2*left+2*col+gap,116+row*((len(thumbs)+1)//2)+12),PAPER)
     d=ImageDraw.Draw(sheet)
     d.text((left,22),"BURR FIELD     /     STATE REGISTER",font=font(14),fill=OCHRE)
-    d.text((left,47),ellipsize(d,title,font(30),570),font=font(30),fill=TYPE)
+    d.text((left,47),ellipsize(d,title,font(30,face),570),font=font(30,face),fill=TYPE)
     d.text((sheet.width-left,57),f"PLATE   {seed:06d}",font=font(14),fill=TYPE,anchor="rt")
     d.line((left,92,sheet.width-left,92),fill=(168,157,139))
     for i,(name,image) in enumerate(thumbs):
         x=left+(i%2)*(col+gap)
         y=111+(i//2)*row
         sheet.paste(image,(x,y))
-        label=ellipsize(d,f"{roman(i)}    {name}",font(15),col)
-        d.text((x,y+image.height+9),label,font=font(15),fill=TYPE)
+        label=ellipsize(d,f"{roman(i)}    {name}",font(15,face),col)
+        d.text((x,y+image.height+9),label,font=font(15,face),fill=TYPE)
     return sheet
 
 def archive_score(score,base,dest):
     """Make an edition movable, even when its source score uses local mask images."""
     copy=json.loads(json.dumps(score))
+    if "font" in copy:
+        target = dest / "typeface"
+        target.mkdir()
+        source = base / copy["font"]
+        name = "proof-face" + source.suffix
+        shutil.copyfile(source, target / name)
+        copy["font"] = f"typeface/{name}"
+        if "font_license" in copy:
+            shutil.copyfile(base / copy["font_license"], target / "LICENSE.txt")
+            copy["font_license"] = "typeface/LICENSE.txt"
     assets={}
     for step in copy["states"]:
         for tool in step["tools"]:
@@ -194,17 +225,18 @@ def edition(score,base,dest,width,seed,dpi):
         archive_score(score,base,stage)
         # Use the archived inputs when rendering so every proof describes that exact copy.
         saved=json.loads((stage/"score.json").read_text(encoding="utf-8"))
+        face=label_face(saved,stage)
         state_rows=[]
         thumbs=[]
         for index,(name,image) in enumerate(pull_states(saved,stage,width,seed)):
             filename=f"proof-{index:02d}.png"
-            framed=card(image,score["title"],name,index,seed)
+            framed=card(image,score["title"],name,index,seed,face)
             framed.save(stage/filename,dpi=(dpi,dpi))
             thumbs.append((name,image.resize((390,281),Image.Resampling.LANCZOS)))
             state_rows.append({"index":index,"name":name,"file":filename,
                                "plate_rgb_sha256":hashlib.sha256(image.tobytes()).hexdigest(),
                                "mean_luminance":round(float(np.asarray(image.convert("L")).mean()),4)})
-        catalogue(thumbs,score["title"],seed).save(stage/"register.png",dpi=(dpi,dpi))
+        catalogue(thumbs,score["title"],seed,face).save(stage/"register.png",dpi=(dpi,dpi))
         manifest={"format":1,"score":"score.json","seed":seed,"plate_width_px":width,
                   "plate_height_px":round(width*.72),"dpi":dpi,"numpy":np.__version__,
                   "pillow":pillow_version,"states":state_rows}
@@ -218,6 +250,13 @@ def run(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     cmds=parser.add_subparsers(dest="command",required=True)
     cmds.add_parser("list",help="list authored plates")
+    diff=cmds.add_parser("compare",help="measure tonal changes in two archived proofs")
+    diff.add_argument("edition",type=Path)
+    diff.add_argument("--from-state",type=int,required=True)
+    diff.add_argument("--to-state",type=int,required=True)
+    diff.add_argument("--threshold",type=int,default=8,help="minimum 8-bit gray-level gain")
+    diff.add_argument("--at",type=float,nargs=2,metavar=("X","Y"),default=(.5,.5),help="normalized detail center")
+    diff.add_argument("-o","--output",type=Path,required=True)
     for name,help_text in [("pull","print one mounted proof"),("edition","print the full state series")]:
         cmd=cmds.add_parser(name,help=help_text)
         cmd.add_argument("score",help="builtin subject or score JSON path")
@@ -234,6 +273,13 @@ def run(argv=None):
             print(f"{name:9} {score['title']}")
         return
     try:
+        if args.command=="compare":
+            try:
+                compare(args.edition,args.from_state,args.to_state,args.threshold,args.output,args.at)
+            except (KeyError, IndexError) as err:
+                raise ValueError(f"invalid edition manifest: {err}") from err
+            print(args.output)
+            return
         number(args.seed,0,2**32-1,"seed")
         number(args.width,240,1800,"width")
         number(args.dpi,72,1200,"dpi")
@@ -242,6 +288,7 @@ def run(argv=None):
         if args.command=="edition":
             edition(score,path.parent,args.output,args.width,args.seed,args.dpi)
         else:
+            face=label_face(score,path.parent)
             last=len(score["states"])
             index=last if args.state=="last" else int(args.state)
             number(index,0,last,"state")
@@ -249,7 +296,7 @@ def run(argv=None):
                 if current==index:
                     args.output.parent.mkdir(parents=True,exist_ok=True)
                     with args.output.open("xb") as output:
-                        card(plate,score["title"],name,index,args.seed).save(output,"PNG",dpi=(args.dpi,args.dpi))
+                        card(plate,score["title"],name,index,args.seed,face).save(output,"PNG",dpi=(args.dpi,args.dpi))
                     break
         print(args.output)
     except (OSError, ValueError, TypeError, Image.DecompressionBombError) as err:
