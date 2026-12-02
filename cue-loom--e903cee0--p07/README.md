@@ -52,3 +52,16 @@ Input is UTF-8 SRT with optional BOM, numeric identifiers, nonempty multiline pa
 The editor supplies correspondence and reviews the retimed captions against the actual video. Matching story moments must retain their order. An inserted clip can be bridged between bracketing anchors when no caption belongs in the gap. A cue across that bridge stretches. Deleted dialogue, reordered scenes, discontinuous jumps, frame-level changes to phrasing and text revisions need editorial decisions outside this utility.
 
 [Prior tools and demand evidence](docs/references.md) · [V0 arithmetic probe](docs/iterations/v0.md) · [V1 walkthrough and checks](docs/iterations/v1.md)
+
+## Check a revised cut against independent observations
+
+Set aside several sync moments when making the anchor map. Record these separately in a second CSV with the same header and call `--checks`. The audit reports where each observation falls, its signed error (rounded prediction minus observed target), the largest absolute error and its source time. A positive error places a moment late. The check times must differ from every fitted source anchor. With no tolerance the report is informational. With `--max-error-ms N`, any absolute error above N blocks export and exits 3.
+
+~~~sh
+python cue_loom.py examples/rough-cut.srt examples/claps.csv --checks examples/checks.csv --max-error-ms 20 --dry-run
+python cue_loom.py examples/rough-cut.srt examples/refined-claps.csv --checks examples/checks.csv --max-error-ms 20 --output checked-cut.srt > checked-audit.json
+~~~
+
+In the scripted fixture, the original three anchors miss two withheld marks by 75 and 40 ms. Adding different fitting marks at source 1000 and 3000 ms aligns all four check observations exactly. The original SRT still supplies every character and cue identifier. A pass establishes agreement at the sampled observations; the editor chooses their coverage and measures correspondence in the media. [Before](evidence/checks-before.json) · [After](evidence/checks-after.json) · [Verified SRT](evidence/refined-cut.srt) · [V3 validation](docs/iterations/v3.md)
+
+Files with an embedded NUL are rejected with its original byte offset. [V2 downstream compatibility repair](docs/iterations/v2.md)

@@ -42,6 +42,9 @@ class Cue:
 
 def parse(data):
     """Keep the original string and replace only validated timestamp spans."""
+    nul = data.find(b"\x00")
+    if nul != -1:
+        raise ValueError(f"embedded NUL at byte offset {nul} (zero-based)")
     has_bom = data.startswith(UTF8_BOM)
     source = data.removeprefix(UTF8_BOM).decode("utf-8")
     lines = list(re.finditer(r"([^\r\n]*)(?:\r\n|\r|\n|$)", source))
@@ -121,6 +124,22 @@ def read_map(path):
     return TimeMap(pairs)
 
 
+def check_landmarks(mapping, landmarks, tolerance):
+    anchors = set(mapping.source)
+    results = []
+    for source, observed in zip(landmarks.source, landmarks.target):
+        if source in anchors:
+            raise ValueError(f"check at {source} ms duplicates a fitted anchor; use an independent observation")
+        prediction = mapping.point(source)
+        error = prediction["target_ms"] - observed
+        results.append({**prediction, "observed_ms": observed, "error_ms": error})
+    worst = max(results, key=lambda row: abs(row["error_ms"]))
+    misses = [r["source_ms"] for r in results if tolerance is not None and abs(r["error_ms"]) > tolerance]
+    return {"tolerance_ms": tolerance, "max_abs_error_ms": abs(worst["error_ms"]),
+            "worst_source_ms": worst["source_ms"], "over_tolerance_source_ms": misses,
+            "observations": results}
+
+
 def inspect(cues, mapping):
     rows, issues = [], []
     times = {}
@@ -197,12 +216,23 @@ def main():
     mode = cli.add_mutually_exclusive_group(required=True)
     mode.add_argument("--dry-run", action="store_true", help="inspect timings and diagnostics without creating files")
     mode.add_argument("--output", type=Path, help="publish a verified SRT to a new path")
+    cli.add_argument("--checks", type=Path, help="independently observed source_ms,target_ms CSV for measuring timing error")
+    cli.add_argument("--max-error-ms", type=int, help="block export if an independent check exceeds this absolute error")
     args = cli.parse_args()
+    if args.max_error_ms is not None and (not args.checks or args.max_error_ms < 0):
+        cli.error("--max-error-ms needs --checks and a nonnegative integer tolerance")
     try:
         source_bytes = args.subtitle.read_bytes()
         source, bom, cues = parse(source_bytes)
         mapping = read_map(args.anchors)
         rows, issues = inspect(cues, mapping)
+        audit_checks = {}
+        if args.checks:
+            quality = check_landmarks(mapping, read_map(args.checks), args.max_error_ms)
+            audit_checks["landmark_check"] = quality
+            if quality["over_tolerance_source_ms"]:
+                issues.append({"severity": "error", "kind": "landmark_error",
+                               "source_ms": quality["over_tolerance_source_ms"]})
         blocked = any(i["severity"] == "error" for i in issues)
         status = "blocked" if blocked else "ready"
         output_hash = None
@@ -215,7 +245,7 @@ def main():
                           "source_sha256": hashlib.sha256(source_bytes).hexdigest(),
                           "output_sha256": output_hash,
                           "anchors_ms": list(zip(mapping.source,mapping.target)),
-                          "cues": rows, "diagnostics": issues}, ensure_ascii=False, indent=2))
+                          "cues": rows, "diagnostics": issues, **audit_checks}, ensure_ascii=False, indent=2))
         return 3 if blocked else 0
     except (ValueError, OSError, csv.Error) as exc:
         print(f"cue-loom: {exc}", file=sys.stderr)

@@ -90,3 +90,44 @@ class Workflow(unittest.TestCase):
                 self.assertEqual(r.returncode,3,r.stderr)
                 self.assertIn(kind,[i["kind"] for i in json.loads(r.stdout)["diagnostics"]])
                 self.assertFalse(p.exists())
+
+    def test_nul_offset_and_repaired_retry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source, output = (Path(tmp)/s for s in ("source.srt", "new.srt"))
+            data = UTF8_BOM + "1\r\n00:00:01,000 --> 00:00:02,000\r\n闻\x00声".encode()
+            source.write_bytes(data)
+            args = [source, ROOT/"examples/claps.csv", "--output", output]
+            failed = run(*args)
+            self.assertEqual(failed.returncode, 2)
+            self.assertIn(f"byte offset {data.index(bytes(1))}".encode(), failed.stderr)
+            self.assertFalse(output.exists())
+            source.write_bytes(data.replace(bytes(1), b" "))
+            self.assertEqual(run(*args).returncode, 0)
+            self.assertTrue(output.read_bytes().endswith("闻 声".encode()))
+
+    def test_independent_landmarks_with_budget(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)/"cut.srt"
+            source = ROOT/"examples/rough-cut.srt"
+            checks = ["--checks", ROOT/"examples/checks.csv"]
+            claps, refined = (ROOT/"examples"/name for name in ("claps.csv","refined-claps.csv"))
+            loose = run(source,claps,*checks,"--max-error-ms","75","--dry-run")
+            self.assertEqual(loose.returncode,0,loose.stderr)
+            qc = json.loads(loose.stdout)["landmark_check"]
+            self.assertEqual([r["error_ms"] for r in qc["observations"]], [0,75,40,0])
+            self.assertEqual(qc["worst_source_ms"],1500)
+            strict = run(source,claps,*checks,"--max-error-ms","20","--output",p)
+            self.assertEqual(strict.returncode,3,strict.stderr)
+            self.assertFalse(p.exists())
+            self.assertEqual(json.loads(strict.stdout)["landmark_check"]["over_tolerance_source_ms"],[1500,2500])
+            accepted = run(source,refined,*checks,"--max-error-ms","0","--output",p)
+            self.assertEqual(accepted.returncode,0,accepted.stderr)
+            actual = parse(p.read_bytes())[2]
+            self.assertEqual((actual[1].start,actual[1].end),(1825,2860))
+
+    def test_check_cannot_reuse_anchors_or_allow_bad_tolerance(self):
+        source, anchors = ROOT/"examples/rough-cut.srt", ROOT/"examples/claps.csv"
+        for args in (["--checks",anchors],["--max-error-ms","20"],
+                     ["--checks",ROOT/"examples/checks.csv","--max-error-ms","-1"]):
+            with self.subTest(args=args):
+                self.assertEqual(run(source,anchors,*args,"--dry-run").returncode,2)
