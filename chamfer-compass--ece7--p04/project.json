@@ -5,10 +5,36 @@
   "purpose": "测量整数栅格距离的方向误差，核查它何时改变阈值与最近源归属。",
   "main_user_action": "输入矩形尺寸与源坐标，比较四套模板，或重跑固定的十二张测试图。",
   "core_mechanism": "多源 Dijkstra、八分区解析式与平方欧氏 oracle 逐点对照，使用最近源距离间隔认证归属。",
-  "keywords": ["倒角距离", "Chamfer", "栅格度量", "Voronoi", "近邻归属", "科研 CLI"],
-  "status": "implementation_verified_awaiting_independent_review",
-  "version": "V1",
+  "keywords": [
+    "倒角距离",
+    "Chamfer",
+    "栅格度量",
+    "Voronoi",
+    "近邻归属",
+    "科研 CLI"
+  ],
+  "status": "awaiting_independent_retest",
+  "version": "V3",
   "run": "python compass.py study --out my-run",
-  "review": {"status":"pending","required_roles":["literature","implementation","reproduction"]},
-  "evidence": ["PROTOCOL.md","ASSIGNMENT-ADDENDUM.md","METHOD.md","STAGES.md","evidence/study/summary.json","evidence/study/pixels.csv.gz","evidence/report.txt","evidence/directions-and-owners.png","evidence/tests.txt"]
+  "review": {
+    "status": "pending",
+    "required_roles": [
+      "literature",
+      "implementation",
+      "reproduction"
+    ]
+  },
+  "evidence": [
+    "PROTOCOL.md",
+    "ASSIGNMENT-ADDENDUM.md",
+    "METHOD.md",
+    "STAGES.md",
+    "evidence/study/summary.json",
+    "evidence/study/pixels.csv.gz",
+    "evidence/report.txt",
+    "evidence/directions-and-owners.png",
+    "evidence/tests.txt",
+    "evidence/layouts.csv",
+    "evidence/tie-witness.json"
+  ]
 }

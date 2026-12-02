@@ -51,3 +51,9 @@ python -m unittest -v
 | [文本报告](evidence/report.txt) · [V0 演示](evidence/v0.txt) | 合并结果与独立运行的小样例 |
 
 CSV 的 `oracle_sources` 与 `mask_sources` 用竖线分隔源编号，对应场景源列表的零基位置。`second_sq` 在单源时为空，原始第一名平局时等于第一名平方距离。源像素参与归属，距离相对误差排除源像素。`switch` 表示近似解不含欧氏胜者，`added-tie` 表示原胜者仍在近似并列中。
+
+### 哪些源布局容易产生归属歧义
+
+`python -B layouts.py` 会在三个尺寸下分别构造对称、共线、近共线、聚簇和不规则布局。60 行结果同时报告唯一最近源转换和平局集合缩小、扩大或改换。使用者可用同一种误差界，检查源点间距如何影响可认证像素的比例。此处是预注册试验之外的布局压力测试。[逐布局结果](evidence/layouts.csv) · [欧氏平局被拆开的反例](evidence/tie-witness.json)
+
+预注册中的 Hajdu 等论文标题应为 *Approximations of the Euclidean Distance by Chamfer Distances*。原冻结协议保留。
