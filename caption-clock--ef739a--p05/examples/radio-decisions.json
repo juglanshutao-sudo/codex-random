@@ -1,0 +1,28 @@
+{
+  "format": "caption-clock-review/1",
+  "source_sha256": "1e6faed671216569fd8d7e10de4ed644d40100e65ca981d2e7b6ae60cc35912d",
+  "bridge_ms": 50,
+  "gap_ms": 0,
+  "windows": [
+    {
+      "window": 2,
+      "start_ms": 1000,
+      "end_ms": 1700,
+      "rows": [
+        "Stand by."
+      ],
+      "suggested": "repeat",
+      "decision": "hold"
+    },
+    {
+      "window": 5,
+      "start_ms": 4000,
+      "end_ms": 4020,
+      "rows": [
+        "Lou: Copy."
+      ],
+      "suggested": "hold",
+      "decision": "repeat"
+    }
+  ]
+}

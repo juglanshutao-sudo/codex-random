@@ -24,6 +24,17 @@ def check_data():
             raise ValueError(f"vendored file digest mismatch: {name}")
 
 
+def fill_example_sheet(sheet, reviewed, labels):
+    with sheet.open(encoding="utf8", newline="") as src, reviewed.open("w", encoding="utf8", newline="") as dst:
+        dst.write(src.readline())
+        rows = csv.reader(src, delimiter="\t")
+        writer = csv.writer(dst, delimiter="\t", lineterminator="\n")
+        writer.writerow(next(rows))
+        for row in rows:
+            row[4] = labels[int(row[0])-1].split()[int(row[1])-1]
+            writer.writerow(row)
+
+
 def run(out):
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
@@ -41,15 +52,14 @@ def run(out):
     cli("tag", model, inquiry, "-o", sheet)
     cli("queue", model, inquiry, "--limit", 5, "-o", out/"queue.tsv")
     labels = (ROOT/"examples/reviewer-upos.txt").read_text().splitlines()
-    with sheet.open(encoding="utf8", newline="") as src, reviewed.open("w", encoding="utf8", newline="") as dst:
-        dst.write(src.readline())
-        rows = csv.reader(src, delimiter="\t")
-        writer = csv.writer(dst, delimiter="\t", lineterminator="\n")
-        writer.writerow(next(rows))
-        for row in rows:
-            row[4] = labels[int(row[0])-1].split()[int(row[1])-1]
-            writer.writerow(row)
+    fill_example_sheet(sheet, reviewed, labels)
     cli("review", model, inquiry, reviewed, "-o", export)
+    priority = out/"priority.tsv"
+    decisions = out/"priority-decisions.tsv"
+    cli("queue", model, inquiry, "--limit", 2, "--worksheet", "-o", priority)
+    fill_example_sheet(priority, decisions, labels)
+    cli("review", model, inquiry, decisions, "-o", out/"priority-partial.conllu")
+    cli("evaluate", model, test, "--review-budget", 100, "-o", out/"v3-budget100.json")
     cli("train", training, export, "-o", out/"retrained.json.gz")
     report = json.loads((out/"v1-test.json").read_text())
     print(f"Holdout: {report['overall']['model_correct']}/{report['overall']['n']}. "

@@ -1,8 +1,9 @@
 (function(scope){
-  let ctx, bus, timer;
-  function schedule(context, target, chords) {
+  let ctx, bus, timer, request=0;
+  function schedule(context, target, chords, onlyVoice=null) {
     const now=context.currentTime+0.035, beat=0.58;
     chords.forEach((notes,chord)=>notes.forEach((note,voice)=>{
+      if(onlyVoice!==null && voice!==onlyVoice) return;
       const tone=context.createOscillator(), env=context.createGain();
       tone.type=voice===0?'triangle':'sine';
       tone.frequency.value=440*2**((note-69)/12);
@@ -16,13 +17,16 @@
     }));
     return 1000*(chords.length*beat+0.05);
   }
-  function stop(){clearTimeout(timer);if(bus){bus.disconnect();bus=null;}}
-  async function play(chords,done){
+  function stop(){request++;clearTimeout(timer);if(bus){bus.disconnect();bus=null;}}
+  async function play(chords,done,voice=null){
     stop();
+    const token=request;
     if(!ctx)ctx=new AudioContext();
-    await ctx.resume();
+    try { await ctx.resume(); }
+    catch (error) { if (token===request) throw error; return; }
+    if (token!==request) return;
     bus=ctx.createGain();bus.connect(ctx.destination);
-    timer=setTimeout(done,schedule(ctx,bus,chords));
+    timer=setTimeout(done,schedule(ctx,bus,chords,voice));
   }
   scope.FerryAudio={schedule,play,stop};
 })(globalThis);

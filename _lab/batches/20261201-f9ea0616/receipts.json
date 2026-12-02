@@ -1,0 +1,293 @@
+{
+  "P01": {
+    "code_commit": "33e838ae207f1c39fba7072a60ed428e7fb3ecde",
+    "code_sha256": {
+      "doorway.py": "bf2ef84e6dd08f96325f07a3c686b1d79358a622632345d5577d4a1a50ade9fe",
+      "reliability.py": "86819f34b9ed8c499b4d779908ef8777d90b2bcce1be9764f2c8ff449dfefcc0",
+      "time_average.py": "5c1b8d5ffc0b49bfd39b50344e3d6b61d9ca14e4355c4c493c32fd7716a99bd4"
+    },
+    "reviewers": {
+      "/root/history": "reviews/P01-literature.md",
+      "/root/catalog": "reviews/P01-methods.md",
+      "/root/p03": "reviews/P01-reproduction.md"
+    },
+    "exploratory": true,
+    "demand": false,
+    "evidence": [
+      "evidence/v3/moments.csv",
+      "REVIEW.md"
+    ]
+  },
+  "P02": {
+    "code_commit": "ca8fadb5c87ba8ca0083b4b150d51165528a71fc",
+    "code_sha256": {
+      "compact.py": "ff03af41fdc216310732b570cce76c5d3911e9e86b613853766e1980f8fdc558",
+      "followup.py": "894e9851bb9577efb1baf8ae0650cd9cd723e1ad3dc3c30479ff1fa0d97e0d72",
+      "run.py": "cea0e043cd76d2e293c4216169ea9d491a51f28a9c2497d4091fa1acf09f91eb"
+    },
+    "reviewers": {
+      "/root/history": "reviews/P02-literature.md",
+      "/root/catalog": "reviews/P02-methods.md",
+      "/root": "reviews/P02-reproduction.md"
+    },
+    "exploratory": true,
+    "demand": false,
+    "evidence": [
+      "evidence/v2/paired.csv",
+      "REVIEW.md"
+    ]
+  },
+  "P03": {
+    "code_commit": "33e838ae207f1c39fba7072a60ed428e7fb3ecde",
+    "code_sha256": {
+      "calibration.py": "266e16335091f5a13a48edf01b9f1bedde4f3c7597d2fbd68a34beffc93b6f9e",
+      "plot_geometry.py": "811a428f577d01ef967826aa17ae78a2e0b7195d534dabe456d4d2d8ef88b1e7",
+      "sensitivity.py": "24812f8f6ad4bb5ec444562f2b37c908d34ea45444f7677cd3d8456cb66a730f"
+    },
+    "reviewers": {
+      "/root/history": "reviews/P03-literature.md",
+      "/root/catalog": "reviews/P03-methods.md",
+      "/root/p01": "reviews/P03-reproduction.md"
+    },
+    "exploratory": true,
+    "demand": false,
+    "evidence": [
+      "evidence/geometry.png",
+      "REVIEW.md"
+    ]
+  },
+  "P04": {
+    "code_commit": "9cbd2b0277f59d4d02e14d0b0b4e095740379908",
+    "code_sha256": {
+      "check.py": "e4f8a12ff7c81c4a2c99dde3f40c4a299650cc00d6c59a4d43dbf68541cabc59",
+      "lift.py": "0e5d212c5491c9b8c14bdb8292fb5cfef681d63e8165ee2d3e65c5a76a6946e3",
+      "sensitivity.py": "3d3cb9d3c68d3353555e265d9adbc3d291851e4adb1cb14cb1026166019531f3",
+      "study.py": "0edb0ef05a34f793cd9d1344d9da229890f6a66e1e8a39fbb0e4ae010995a12b"
+    },
+    "reviewers": {
+      "/root/history": "reviews/P04-literature.md",
+      "/root/catalog": "reviews/P04-methods.md",
+      "/root/p05": "reviews/P04-reproduction.md"
+    },
+    "exploratory": true,
+    "demand": false,
+    "evidence": [
+      "evidence/primary.json",
+      "REVIEW.md"
+    ]
+  },
+  "P05": {
+    "code_commit": "df003483f9b4e7dc8f5a65edb482518c2b3e8724",
+    "code_sha256": {
+      "braille_cells.py": "7f24c9d8c7a2c1a28c325569314524385cd6453b2c4b91e86338177b71c05fa4"
+    },
+    "reviewers": {
+      "/root/p06": "reviews/P05-review.md"
+    },
+    "exploratory": false,
+    "demand": true,
+    "evidence": [
+      "evidence/v3-lookups.json",
+      "REVIEW.md"
+    ]
+  },
+  "P06": {
+    "code_commit": "df003483f9b4e7dc8f5a65edb482518c2b3e8724",
+    "code_sha256": {
+      "fixtures.py": "6e9e7a7f756e6dc5eefa76a532cc0cde158a83660d020a74308330ccb9c74f2f",
+      "lineage.py": "fdfb96fc18db4991a79c67cfe35094b1c2f2d30e0227f4641e43c91688a8d4d1",
+      "measure_query.py": "b9382177e6b24eb08e22a909800ece71ff8464aaa048166f5758598f3e1be1ef"
+    },
+    "reviewers": {
+      "/root/p04": "reviews/P06-review.md"
+    },
+    "exploratory": false,
+    "demand": true,
+    "evidence": [
+      "evidence/hello-world.json",
+      "REVIEW.md"
+    ]
+  },
+  "P07": {
+    "code_commit": "31066819b9f0d6ebad21b4ca04607239b48da45a",
+    "code_sha256": {
+      "amounts.py": "086bc6e9aa8c8b947971e255b03f5a210c56d0d93ace5fac879db8f4a7fca79e",
+      "invoice.py": "057cc782af86d3717009015f73bfb410d1f4eac4ef9b9efa2ee7cbb12aaf7903",
+      "verify_public.py": "a5b8ce7d3613d8aa685f0c58c5cfebd1fd37728c855f3a91888e65208cedc9a5"
+    },
+    "reviewers": {
+      "/root/p08": "reviews/P07-review.md"
+    },
+    "exploratory": false,
+    "demand": true,
+    "evidence": [
+      "evidence/v3-public-retrieval.json",
+      "REVIEW.md"
+    ]
+  },
+  "P08": {
+    "code_commit": "53e1e24679ecf618b04334ee57113c8b80fd65a8",
+    "code_sha256": {
+      "comparison.py": "3e50c76bdf3e5ba45db60b86698dc2c66c04c4b39a4910fdced0e92711d6bd95",
+      "movement.py": "d1e72aa0a5243725a7622e291a976a78c37a7a2f71d20ad2c640fb92b3529eec",
+      "schedule_io.py": "d17dabceb95ef96d28d6e0d8ae7335e6076082a93ec9a4da3ba975a4319f1d8a"
+    },
+    "reviewers": {
+      "/root": "reviews/P08-review.md"
+    },
+    "exploratory": false,
+    "demand": true,
+    "evidence": [
+      "evidence/final-pair-1.txt",
+      "REVIEW.md"
+    ]
+  },
+  "P09": {
+    "code_commit": "2d1d8bf18c9168aee97f78426cd657c15299cc2e",
+    "code_sha256": {
+      "edge.py": "b47482a9f2e6e78e7d11f811024a0131aa20fa6d94986d4932de3b46623867fd",
+      "plates.py": "85d6c90b381a27885576e613e3bb4b185d2c9b2665c2012738af0a75b4ec3035",
+      "proof.py": "b8d2716279f6f5fe4a6509c4d4a353b6712fb50ae3cbbe4ee4c02aa311e19e6d",
+      "verify.py": "885e459444e876164a7976abfbe562aad93b807f3975dbbba34d84fe2a62b4b9"
+    },
+    "reviewers": {
+      "/root/p10": "reviews/P09-review.md"
+    },
+    "exploratory": false,
+    "demand": false,
+    "evidence": [
+      "demo/workshop.pdf",
+      "REVIEW.md"
+    ]
+  },
+  "P10": {
+    "code_commit": "2d1d8bf18c9168aee97f78426cd657c15299cc2e",
+    "code_sha256": {
+      "board.py": "65f58a978ea35276472c4d9d5ffe6239e29c088f8faae657bbca2fd0e7c7fb5d",
+      "coach.py": "e14d78979e84aeb52cc0198188b114d3a30a3d11095fbd1a17c4a714248b476a",
+      "darts.py": "050b1ce2810eae6827cd84e198bdb5ab8216d8419864e8af6b3124550bf65ee8",
+      "practice.py": "74f6744265bf7b2ee13ce05aa9c9b01eaee98f6acdc94b99bb34957e32fbc78a"
+    },
+    "reviewers": {
+      "/root/p09": "reviews/P10-review.md"
+    },
+    "exploratory": false,
+    "demand": false,
+    "evidence": [
+      "evidence/terminal-checkout.png",
+      "REVIEW.md"
+    ]
+  },
+  "P11": {
+    "code_commit": "53e1e24679ecf618b04334ee57113c8b80fd65a8",
+    "code_sha256": {
+      "docket.py": "9345af27ab734988f06e1af76c1ebbc3616c8872b186713e32be9aea1eef1964"
+    },
+    "reviewers": {
+      "/root/p12": "reviews/P11-review.md"
+    },
+    "exploratory": false,
+    "demand": true,
+    "evidence": [
+      "evidence/meteorology-options.json",
+      "REVIEW.md"
+    ]
+  },
+  "P12": {
+    "code_commit": "0c3f30d65d2960145a2ed9e1671b5362ffadc1ed",
+    "code_sha256": {
+      "jug.py": "e67a89a0b7bdeaba30f7cd7df4d38e922a3d262934a4af2135c07e600e3b39ec"
+    },
+    "reviewers": {
+      "/root/p11": "reviews/P12-review.md"
+    },
+    "exploratory": false,
+    "demand": false,
+    "evidence": [
+      "evidence/divide-eight-proof.json",
+      "REVIEW.md"
+    ]
+  },
+  "P13": {
+    "code_commit": "ba0b4f773a60a5fc4265fddd35015cbea53009ae",
+    "code_sha256": {
+      "engine.js": "7a578abde53bbc46c81c7a090f886450f3534cd7a90ff108e6057e4fb894afbb",
+      "index.html": "74b709e06af8b5e2dadabddd71a4455cda0bd68d1e00d6e9f514467031d061c0",
+      "plate.js": "69022df3b3fbec9cfa9356c6f13d116c553f580efb41c637802ac0d4f446243a",
+      "studio.css": "6c218a0efb930e7caa80d1ed70a96e91f1797b9baba47f23f604bf54d736e2d2",
+      "studio.js": "8f2dc024fc8e81706a43139dab70f837e8b55403b9edc61d6ea6c81e9babd913"
+    },
+    "reviewers": {
+      "/root/p14": "reviews/P13-review.md"
+    },
+    "exploratory": false,
+    "demand": false,
+    "evidence": [
+      "index.html",
+      "REVIEW.md"
+    ]
+  },
+  "P14": {
+    "code_commit": "0c475aabbed5a3c57dce1febe8361b52dfd8cd4b",
+    "code_sha256": {
+      "app.js": "bb9600bf3d4423ae4cc165c03e0813798abfe5702a57b1e4c21c186c0d3df4bd",
+      "chart.js": "51da61347cc696b73a0b4e7c57ce5c6be6ce14121d5ccdc568b23d4c0b6257e4",
+      "exchange.js": "35bd4f0669e745cb67096462192e85295b8df0ba032296a8dc95c3efa7350f91",
+      "index.html": "63294eef9c3e406b1925ca749c0564d065744e45095f32df02d8e2e848ee3c4e",
+      "style.css": "1919fbc9316f9524af1be5120d89bcb80a8232f208e093c11e92b2bb89ea5b76"
+    },
+    "reviewers": {
+      "/root/p13": "reviews/P14-review.md"
+    },
+    "exploratory": false,
+    "demand": false,
+    "evidence": [
+      "index.html",
+      "REVIEW.md"
+    ]
+  },
+  "P15": {
+    "code_commit": "2d1d8bf18c9168aee97f78426cd657c15299cc2e",
+    "code_sha256": {
+      "app.js": "f7e7694614d24bc600d803b235a2884e588b3dbb6664f267c636a88d8b40691c",
+      "cut.js": "a2a533d24a052b46aa5775ae410771c3b8e5ca304b9adefe71e974f410d98c95",
+      "index.html": "a67f46e226ff05248aaf8e2bd692c7aa48a83356bf6dd76d14794e6942382e92",
+      "marks.js": "7f587bdebdc53010fe03f0faf948c631da27069c7903cff0ce7d6f5b619dd605",
+      "planner.js": "8327be94cebd2dfbf8f06a975a51beffaf8387146888bc617d0c907b312a395c",
+      "proof.js": "677a6b1aa0ccf99a95885f2c52c120da45d66198727b59c6dfc514484ac1dca5",
+      "style.css": "95dccd45b09348adb71e32fa2423e467b392576eab3c0deea8b50fbbf981a5b6"
+    },
+    "reviewers": {
+      "/root/p16": "reviews/P15-review.md"
+    },
+    "exploratory": false,
+    "demand": true,
+    "evidence": [
+      "index.html",
+      "REVIEW.md"
+    ]
+  },
+  "P16": {
+    "code_commit": "64b40df2febb217d7fd065cf6d640cadbc175abe",
+    "code_sha256": {
+      "data/annotations.csv": "21a9cd879a9c9e8cefbdbcdb298c75b128cf31e8e9d388807b8448e47999fbc7",
+      "data/provenance.csv": "d2dcd951f0e826e70932c7cdf5f0cf0a41add85556dbb09be05e7e8ab9c418d2",
+      "data/samples.csv": "1b186642ff204d37e8d84fc7915f6aa54a7ddeb4ef6781566fd89b82cbd5e8ed",
+      "model.json": "8d8c62467c0e41fde1324a68de4d55b9ac7ac0afe6084888859c42cc607ed387",
+      "motif.py": "3780d14265c7996a779c9813f62e875dda73b800dd252bfc84472983f157b387",
+      "phase.py": "a05989468892c98f37326b6b79a320f48e10afa4ae0427c0e7cb2b9ba7480278",
+      "run.py": "a5cfbe53913e9c7d9b50b0106727e71d681a3bbd389c473a4397d0840251b8ac",
+      "tools/extract.py": "c073f5e5f701cb3ce6fbef1328259fc30cbe3122c6ab6a0802a94dd4368fbb8a",
+      "tools/groove.py": "bd4e5c1eff87ac1cebc25e13c8e4eb24b0e3eb05061cd225155f222203f67627"
+    },
+    "reviewers": {
+      "/root/p15": "reviews/P16-review.md"
+    },
+    "exploratory": false,
+    "demand": false,
+    "evidence": [
+      "evidence/v3-evaluation.json",
+      "REVIEW.md"
+    ]
+  }
+}

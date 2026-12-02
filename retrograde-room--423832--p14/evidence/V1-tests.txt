@@ -1,0 +1,13 @@
+test_error_leaves_no_output_directory (test_export.ExportTests.test_error_leaves_no_output_directory) ... ok
+test_highest_midi_pitch_is_audible (test_export.ExportTests.test_highest_midi_pitch_is_audible) ... ok
+test_reopen_and_rebuild_matches_audio_midi_and_table (test_export.ExportTests.test_reopen_and_rebuild_matches_audio_midi_and_table) ... ok
+test_bad_inputs_explain_the_line (test_score.ScoreTests.test_bad_inputs_explain_the_line) ... ok
+test_range_after_transposition (test_score.ScoreTests.test_range_after_transposition) ... ok
+test_rejects_unrepresentable_clock (test_score.ScoreTests.test_rejects_unrepresentable_clock) ... ok
+test_reverse_preserves_rest_duration_and_identity (test_score.ScoreTests.test_reverse_preserves_rest_duration_and_identity) ... ok
+test_voice_cannot_shadow_report_fields (test_score.ScoreTests.test_voice_cannot_shadow_report_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.329s
+
+OK

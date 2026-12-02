@@ -23,46 +23,71 @@ function bearing(id){
  if(Math.abs(dx)<80)return dy>0?'向下深入':'向上攀行';
  return (dx<0?'左':'右')+(dy>0?'下方':'上方');
 }
-function contents(id){const n=c.nodes[id];return n.item?'矿样 · '+n.item:n.cache?'补给 · 4 格灯油':'空洞室';}
-function plot(){
- const svg=$('routes'),keep=svg.querySelector('title');svg.replaceChildren(keep);
- const el=Plate.el, routes=E.exits(c,s.at),ids=E.known(c,s);
- const defs=el('defs');const grad=el('radialGradient',{id:'lamp'});
- [['0%','#f7d492','.46'],['55%','#efa85f','.12'],['100%','#efa85f','0']].forEach(([offset,color,op])=>grad.append(el('stop',{offset,'stop-color':color,'stop-opacity':op})));defs.append(grad);svg.append(defs);
- function curve(a,b){const dx=b.x-a.x,dy=b.y-a.y,wiggle=((a.id*7+b.id*13)%16)-8;return 'M '+a.x+' '+a.y+' C '+(a.x+dx*.48)+' '+(a.y+dy*.26+wiggle)+', '+(a.x+dx*.48)+' '+(a.y+dy*.75-wiggle)+', '+b.x+' '+b.y;}
- for(const edge of c.edges){
-  if(!s.seen.includes(edge.a)&&!s.seen.includes(edge.b))continue;
-  const a=c.nodes[edge.a],b=c.nodes[edge.b],d=curve(a,b),both=s.seen.includes(a.id)&&s.seen.includes(b.id);
-  svg.append(el('path',{d,fill:'none',stroke:'#14291f','stroke-width':both?12:7,'stroke-linecap':'round',opacity:both?.95:.62}));
-  svg.append(el('path',{d,fill:'none',stroke:both?'#cfca9d':'#bcc0a3','stroke-width':both?1.8:1.4,'stroke-dasharray':both?'none':'4 5'}));
+function contents(id,system=c){const n=system.nodes[id];return n.item?'矿样 · '+n.item:n.cache?'补给 · 4 格灯油':'空洞室';}
+function mapPosition(state) {
+ if(state.status==='active')return {id:state.at,kind:'live',label:'当前位置'};
+ if(state.status==='lost')return {id:state.at,kind:'dark',label:'灯灭地点'};
+ return {id:0,kind:'surface',label:'已返回地表'};
+}
+// Project site positions, then draw symbols in CSS-pixel coordinates. Even on a
+// 320px phone, labels retain their text size and route targets remain 44px wide.
+function plot(system,state,svg,interactive,previousRoom=null) {
+ const keep=svg.querySelector('title');svg.replaceChildren(keep);
+ const width=svg.clientWidth,height=svg.clientHeight;
+ if(!width || !height)return;
+ svg.setAttribute('viewBox','0 0 '+width+' '+height);
+ const el=Plate.el, routes=E.exits(system,state.at),ids=E.known(system,state);
+ const compact=width<520;
+ const points=system.nodes.map(n=>({x:n.x*width/740,y:n.y*height/421}));
+ const marker=mapPosition(state), playing=state.status==='active';
+ const lampId=svg.id+'-light';
+ const defs=el('defs'),grad=el('radialGradient',{id:lampId});
+ [['0%','#f7d492','.46'],['55%','#efa85f','.12'],['100%','#efa85f','0']].forEach(([offset,color,op])=>grad.append(el('stop',{offset,'stop-color':color,'stop-opacity':op})));
+ defs.append(grad);svg.append(defs);
+ for(const edge of system.edges){
+   if(!state.seen.includes(edge.a)&&!state.seen.includes(edge.b))continue;
+   const a=points[edge.a],b=points[edge.b],dx=b.x-a.x,dy=b.y-a.y;
+   const wiggle=((edge.a*7+edge.b*13)%16-8)*height/421;
+   const d='M '+a.x+' '+a.y+' C '+(a.x+dx*.48)+' '+(a.y+dy*.26+wiggle)+', '+(a.x+dx*.48)+' '+(a.y+dy*.75-wiggle)+', '+b.x+' '+b.y;
+   const both=state.seen.includes(edge.a)&&state.seen.includes(edge.b);
+   svg.append(el('path',{d,fill:'none',stroke:'#14291f','stroke-width':both?9:6,'stroke-linecap':'round',opacity:both?.95:.62}));
+   const lastLeg=previousRoom!==null&&((edge.a===previousRoom&&edge.b===state.at)||(edge.b===previousRoom&&edge.a===state.at));
+   svg.append(el('path',{d,fill:'none',stroke:lastLeg?'#f5ae62':both?'#cfca9d':'#bcc0a3','stroke-width':lastLeg?3:both?1.8:1.4,'stroke-dasharray':both?'none':'4 5','data-leg':lastLeg?'last':'other'}));
  }
- const at=c.nodes[s.at];
- svg.append(el('ellipse',{cx:at.x,cy:at.y,rx:83,ry:57,fill:'url(#lamp)'}));
+ const center=points[marker.id];
+ if(marker.kind==='live')svg.append(el('ellipse',{cx:center.x,cy:center.y,rx:compact?42:83,ry:compact?32:57,fill:'url(#'+lampId+')'}));
  for(const id of ids){
-  const n=c.nodes[id],isHere=id===s.at,seen=s.seen.includes(id),index=routes.findIndex(e=>e.id===id);
-  const active=index>=0&&s.status==='active'&&s.oil>=E.moveCost(s,routes[index]);
-  const g=el('g',{transform:'translate('+n.x+' '+n.y+')',class:active?'hot':''});
-  const title=seen?n.name:(s.scouted.includes(id)?contents(id):'未知洞室');
-  g.append(el('title',{},title+(active?' · 可进入':'')));
-  if(seen){
-   const d='M -29 2 Q -26 -3 -19 -6 L -12 -12 L -3 -10 L 3 -13 L 10 -9 L 15 -10 L 24 -5 L 29 1 L 25 7 Q 17 11 8 10 L -2 12 L -13 9 L -22 8 Z';
-   g.append(el('path',{d,fill:isHere?'#4b4830':'#1a2a21',stroke:isHere?'#e8bc71':'#8e9c7c','stroke-width':1.4}));
-  }else{
-   g.append(el('circle',{r:12,fill:'#304538',stroke:'#e2ddbd','stroke-width':1.4,'stroke-dasharray':'3 3'}));
-  }
-  if(isHere){
-   g.append(el('circle',{r:8,fill:'#f0ad57',stroke:'#432f20','stroke-width':1.3}));
-   g.append(el('path',{d:'M -3 4 L -2 -3 L 2 -3 L 3 4 Z M -2 -5 Q 0 -9 2 -5',fill:'none',stroke:'#3f3328','stroke-width':1.4}));
-  }else{
-   const char=index>=0 && s.status==='active'?String(index+1):seen?'·':'?';
-   g.append(el('text',{x:0,y:4.5,'text-anchor':'middle',fill:'#efe9cc','font-family':'monospace','font-size':14,'font-weight':'bold'},char));
-  }
-  if(seen||s.scouted.includes(id)){
-   const label=isHere?n.name:seen?n.name:(n.item?'矿样':n.cache?'补给':'空室');
-   const tx=el('text',{x:0,y:25,'text-anchor':'middle',fill:isHere?'#ffce82':'#d4dbc5',stroke:'#26382f','stroke-width':3.5,'paint-order':'stroke','font-size':12,'font-family':'Arial, Noto Sans CJK SC, sans-serif'},label);g.append(tx);
-  }
-  if(active){g.append(el('circle',{r:22,fill:'transparent'}));g.onclick=()=>choose(id);}
-  svg.append(g);
+   const n=system.nodes[id],p=points[id],isMarker=id===marker.id,seen=state.seen.includes(id);
+   const index=routes.findIndex(e=>e.id===id), available=interactive&&playing&&index>=0;
+   const origin=state.method==='winch'&&state.at===id;
+   const active=interactive&&available&&state.oil>=E.moveCost(state,routes[index]);
+   const g=el('g',{transform:'translate('+p.x+' '+p.y+')',class:active?'hot':''});
+   g.setAttribute('data-room',id);
+   if(isMarker)g.setAttribute('data-mark',marker.kind);
+   if(origin)g.setAttribute('data-origin','winch');
+   const title=seen?n.name:state.scouted.includes(id)?contents(id,system):'未知洞室';
+   g.append(el('title',{},title+(isMarker?' · '+marker.label:origin?' · 绞车起点':active?' · 可进入':'')));
+   const gold=isMarker||origin;
+   if(seen){
+     const d='M -29 2 Q -26 -3 -19 -6 L -12 -12 L -3 -10 L 3 -13 L 10 -9 L 15 -10 L 24 -5 L 29 1 L 25 7 Q 17 11 8 10 L -2 12 L -13 9 L -22 8 Z';
+     g.append(el('path',{d,transform:compact?'scale(.74 .82)':'scale(1)',fill:gold?'#4b4830':'#1a2a21',stroke:gold?'#e8bc71':'#8e9c7c','stroke-width':1.4}));
+   }else g.append(el('circle',{r:compact?10:12,fill:'#304538',stroke:'#e2ddbd','stroke-width':1.4,'stroke-dasharray':'3 3'}));
+   if(isMarker&&marker.kind==='live'){
+     g.append(el('circle',{r:8,fill:'#f0ad57',stroke:'#432f20','stroke-width':1.3}));
+     g.append(el('path',{d:'M -3 4 L -2 -3 L 2 -3 L 3 4 Z M -2 -5 Q 0 -9 2 -5',fill:'none',stroke:'#3f3328','stroke-width':1.4}));
+   }else if(isMarker||origin){
+     const symbol=origin?'M -6 0 L 0 -6 L 6 0 L 0 6 Z':marker.kind==='surface'?'M -4 7 V -7 L 6 -5 L -4 0':'M -5 -5 L 5 5 M 5 -5 L -5 5';
+     g.append(el('path',{d:symbol,fill:'none',stroke:'#ffca80','stroke-width':2,'stroke-linejoin':'round'}));
+   }else{
+     const char=available?String(index+1):seen?'·':'?';
+     g.append(el('text',{x:0,y:4.5,'text-anchor':'middle',fill:'#fff6d8','font-family':'monospace','font-size':14,'font-weight':'bold'},char));
+   }
+   if(seen||state.scouted.includes(id)){
+     const label=origin?'绞车起点':isMarker&&marker.kind==='surface'?'地表归队':isMarker&&marker.kind==='dark'?'灯灭地点':seen?n.name:n.item?'矿样':n.cache?'补给':'空室';
+     g.append(el('text',{x:0,y:compact?21:25,'text-anchor':'middle',fill:gold?'#ffce82':'#e0e6cf',stroke:'#26382f','stroke-width':3.5,'paint-order':'stroke','font-size':12,'font-family':'Arial, Noto Sans CJK SC, sans-serif'},label));
+   }
+   if(active){g.append(el('circle',{r:22,fill:'transparent','data-target':id}));g.onclick=()=>choose(id);}
+   svg.append(g);
  }
 }
 const endingTitles={win:'标本归档',short:'提前收队',lost:'灯火熄灭'};
@@ -70,7 +95,10 @@ function draw(){
  const playing=s.status==='active',path=E.returnRoute(c,s),routes=E.exits(c,s.at);
  $('seed-tag').textContent='洞区 / '+c.seed;
  if($('stone').dataset.seed!==c.seed){Plate.strata($('stone'),c.seed);$('stone').dataset.seed=c.seed;}
- plot();
+ plot(c,s,$('routes'),true);
+ const marker=mapPosition(s);
+ $('position-legend').textContent=marker.label;
+ $('position-key').className='dot '+marker.kind;
  $('oil').replaceChildren(document.createTextNode(String(s.oil)),textEl('small',' 格'));
  $('count').replaceChildren(document.createTextNode(String(s.status==='lost'?0:s.bag.length)),textEl('small',' / 3 种'));
  $('gauge').replaceChildren();$('gauge').className=s.oil<=path.length+2?'low':'';
@@ -84,7 +112,7 @@ function draw(){
  }
  $('turn').textContent='行动 '+String(s.history.length).padStart(2,'0');
  $('journal').textContent=s.message;$('save-state').textContent=damaged?'上次存档损坏，已开启初始洞区。':saved?'进度保存在此浏览器。':'浏览器禁止保存，本局进度仅在此页有效。';
- $('return').textContent=s.at===0?'当前位置 · 地表':'已知回程最少 '+path.length+' 格';
+ $('return').textContent=playing?(s.at===0?'当前位置 · 地表':'已知回程最少 '+path.length+' 格'):(s.status==='lost'?'最后测点 · '+c.nodes[s.at].name:s.method==='winch'?'绞车撤离 · 地表归队':'步行撤离 · 地表归队');
  $('route-head').textContent=playing?'选择通道':'勘探结案';
  $('choices').replaceChildren();
  $('actions').hidden=!playing;$('actions').style.display=playing?'flex':'none';
@@ -95,7 +123,7 @@ function draw(){
     const cost=E.moveCost(s,e);
     const b=button('','route',()=>choose(e.id));b.dataset.to=e.id;
     b.setAttribute('aria-label',(index+1)+' '+title+'，耗油 '+cost+' 格');
-    b.append(textEl('b',String(index+1)),textEl('strong',title),textEl('small',(seen?'已勘测':lit?bearing(e.id):'未探')+' · '+cost+' 格灯油'));b.disabled=s.oil<cost;
+    b.append(textEl('b',String(index+1)),textEl('strong',title),textEl('small',(seen||lit?bearing(e.id):'未探')+' · '+cost+' 格灯油'));b.disabled=s.oil<cost;
     $('choices').append(b);
    });
    $('scout').disabled=s.oil<1||!routes.some(e=>!s.seen.includes(e.id)&&!s.scouted.includes(e.id));
@@ -103,12 +131,13 @@ function draw(){
  }else{
    const end=textEl('div','','ending');
    end.append(textEl('strong',endingTitles[s.status]),textEl('p','交回 '+bag.length+' 种矿样 · 已勘测 '+s.seen.length+' 间 · '+(s.method==='surface'?'步行返回':s.method==='winch'?'绞车返回':'灯油耗尽')));
-   end.append(button('同洞重试','',()=>begin(c.seed)),button('新洞区 ↗','',newCave));$('choices').append(end);
+   end.append(button('回看行动日志','log-open',()=>showLog(E.readLog(E.save(c,s)))),button('同洞重试','',()=>begin(c.seed)),button('新洞区 ↗','',newCave));$('choices').append(end);
  }
 }
-function begin(seed){$('sheet').close();c=E.cave(seed);s=E.start(c);damaged=false;persist();draw();$('choices').querySelector('button')?.focus({preventScroll:true});}
+function begin(seed){$('sheet').close();if(seed!==c.seed)c=E.cave(seed);s=E.start(c);damaged=false;persist();draw();$('choices').querySelector('button')?.focus({preventScroll:true});}
 function modal(kicker,title){
- const d=$('sheet'),body=$('dialog-body');previousFocus=document.activeElement;
+ const d=$('sheet'),body=$('dialog-body');if(!d.open)previousFocus=document.activeElement;
+ d.classList.remove('log-sheet');d.setAttribute('aria-label',title);
  body.replaceChildren(textEl('p',kicker,'dialog-kicker'),textEl('h2',title));
  if(!d.open)d.showModal();return body;
 }
@@ -139,3 +168,5 @@ window.addEventListener('keydown',e=>{
  else if(e.key.toLowerCase()==='r'){e.preventDefault();extract();}
 });
 draw();
+
+new ResizeObserver(()=>plot(c,s,$('routes'),true)).observe($('routes').parentElement);

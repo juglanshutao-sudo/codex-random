@@ -2,6 +2,12 @@
 
 [按用途与机制浏览实验室作品索引](_lab/catalog/README.md)
 
+[旋席剧场、铰链灯笼与同批 16 项作品：演示、运行和独立复验](_lab/batches/20261201-7ef6eccb27/gallery.md)
+
+[本批 16 项作品、实测与独立审查](_lab/batches/20261201-789b5e3a/report.md)
+
+[批次 20261201-c1d9afb7 · 16 项作品、运行入口和独立复验](_lab/batches/20261201-c1d9afb7/report.md)
+
 [Heliograph 的 16 项交付、演示与独立复验](_lab/batches/20261201-heliograph-4e0021/report.md)
 
 [潮间盐田、晚祷窗花与同批 16 项作品](_lab/batches/20261201-a9e47c31/report.md)

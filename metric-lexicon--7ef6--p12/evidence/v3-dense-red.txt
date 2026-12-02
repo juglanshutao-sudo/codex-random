@@ -1,0 +1,23 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+512 !== 0
+
+    at file:///workspace/lab-atlas/metric-lexicon--7ef6--p12/tests/dense.mjs:24:10
+    at Array.map (<anonymous>)
+    at file:///workspace/lab-atlas/metric-lexicon--7ef6--p12/tests/dense.mjs:15:22
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 512,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

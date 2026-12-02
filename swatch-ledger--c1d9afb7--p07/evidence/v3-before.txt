@@ -1,0 +1,159 @@
+FFFEFFFFFFFFF
+======================================================================
+ERROR: test_real_excerpt_aligns_with_csv (test_cgats.CharacterizationTests.test_real_excerpt_aligns_with_csv)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/swatch-ledger--c1d9afb7--p07/tests/test_cgats.py", line 17, in test_real_excerpt_aligns_with_csv
+    lab, conditions, source = load_chart(FIXTURE)
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-current/swatch-ledger--c1d9afb7--p07/swatch.py", line 30, in load_chart
+    raise ValueError(f"{path}: required columns: {', '.join(REQUIRED)}")
+ValueError: /workspace/lab-current/swatch-ledger--c1d9afb7--p07/examples/FOGRA39-seven.txt: required columns: patch_id, L, a, b, illuminant, observer
+
+======================================================================
+FAIL: test_cgats_qc_and_incomplete_conditions (test_cgats.CharacterizationTests.test_cgats_qc_and_incomplete_conditions) (name='press-first-conditions.csv')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/swatch-ledger--c1d9afb7--p07/tests/test_cgats.py", line 34, in test_cgats_qc_and_incomplete_conditions
+    self.assertEqual(result.returncode, expected, result.stderr)
+AssertionError: 2 != 1 : QC input/output error (CSV): /workspace/lab-current/swatch-ledger--c1d9afb7--p07/examples/FOGRA39-seven.txt: required columns: patch_id, L, a, b, illuminant, observer
+
+
+======================================================================
+FAIL: test_cgats_qc_and_incomplete_conditions (test_cgats.CharacterizationTests.test_cgats_qc_and_incomplete_conditions) (name='press-retest-conditions.csv')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/swatch-ledger--c1d9afb7--p07/tests/test_cgats.py", line 34, in test_cgats_qc_and_incomplete_conditions
+    self.assertEqual(result.returncode, expected, result.stderr)
+AssertionError: 2 != 0 : QC input/output error (CSV): /workspace/lab-current/swatch-ledger--c1d9afb7--p07/examples/FOGRA39-seven.txt: required columns: patch_id, L, a, b, illuminant, observer
+
+
+======================================================================
+FAIL: test_cgats_qc_and_incomplete_conditions (test_cgats.CharacterizationTests.test_cgats_qc_and_incomplete_conditions) (name='press-retest.csv')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/swatch-ledger--c1d9afb7--p07/tests/test_cgats.py", line 36, in test_cgats_qc_and_incomplete_conditions
+    self.assertIn("conditions", result.stderr)
+AssertionError: 'conditions' not found in 'QC input/output error (CSV): /workspace/lab-current/swatch-ledger--c1d9afb7--p07/examples/FOGRA39-seven.txt: required columns: patch_id, L, a, b, illuminant, observer\n'
+
+======================================================================
+FAIL: test_reject_invalid_structure_and_ambiguous_headers (test_cgats.CharacterizationTests.test_reject_invalid_structure_and_ambiguous_headers) (diagnostic='geometry')
+----------------------------------------------------------------------
+ValueError: /tmp/tmps9h17xi7/press.ti3: required columns: patch_id, L, a, b, illuminant, observer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/lab-current/swatch-ledger--c1d9afb7--p07/tests/test_cgats.py", line 61, in test_reject_invalid_structure_and_ambiguous_headers
+    with self.assertRaisesRegex(ValueError, diagnostic):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "geometry" does not match "/tmp/tmps9h17xi7/press.ti3: required columns: patch_id, L, a, b, illuminant, observer"
+
+======================================================================
+FAIL: test_reject_invalid_structure_and_ambiguous_headers (test_cgats.CharacterizationTests.test_reject_invalid_structure_and_ambiguous_headers) (diagnostic='fluorescent')
+----------------------------------------------------------------------
+ValueError: /tmp/tmpx5pfw6es/press.ti3: required columns: patch_id, L, a, b, illuminant, observer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/lab-current/swatch-ledger--c1d9afb7--p07/tests/test_cgats.py", line 61, in test_reject_invalid_structure_and_ambiguous_headers
+    with self.assertRaisesRegex(ValueError, diagnostic):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "fluorescent" does not match "/tmp/tmpx5pfw6es/press.ti3: required columns: patch_id, L, a, b, illuminant, observer"
+
+======================================================================
+FAIL: test_reject_invalid_structure_and_ambiguous_headers (test_cgats.CharacterizationTests.test_reject_invalid_structure_and_ambiguous_headers) (diagnostic='NUMBER_OF_SETS')
+----------------------------------------------------------------------
+ValueError: /tmp/tmpf4ycec5k/press.ti3: required columns: patch_id, L, a, b, illuminant, observer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/lab-current/swatch-ledger--c1d9afb7--p07/tests/test_cgats.py", line 61, in test_reject_invalid_structure_and_ambiguous_headers
+    with self.assertRaisesRegex(ValueError, diagnostic):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "NUMBER_OF_SETS" does not match "/tmp/tmpf4ycec5k/press.ti3: required columns: patch_id, L, a, b, illuminant, observer"
+
+======================================================================
+FAIL: test_reject_invalid_structure_and_ambiguous_headers (test_cgats.CharacterizationTests.test_reject_invalid_structure_and_ambiguous_headers) (diagnostic='NUMBER_OF_FIELDS')
+----------------------------------------------------------------------
+ValueError: /tmp/tmpcxx8zuvl/press.ti3: required columns: patch_id, L, a, b, illuminant, observer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/lab-current/swatch-ledger--c1d9afb7--p07/tests/test_cgats.py", line 61, in test_reject_invalid_structure_and_ambiguous_headers
+    with self.assertRaisesRegex(ValueError, diagnostic):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "NUMBER_OF_FIELDS" does not match "/tmp/tmpcxx8zuvl/press.ti3: required columns: patch_id, L, a, b, illuminant, observer"
+
+======================================================================
+FAIL: test_reject_invalid_structure_and_ambiguous_headers (test_cgats.CharacterizationTests.test_reject_invalid_structure_and_ambiguous_headers) (diagnostic='duplicate')
+----------------------------------------------------------------------
+ValueError: /tmp/tmpwfu_ztec/press.ti3: required columns: patch_id, L, a, b, illuminant, observer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/lab-current/swatch-ledger--c1d9afb7--p07/tests/test_cgats.py", line 61, in test_reject_invalid_structure_and_ambiguous_headers
+    with self.assertRaisesRegex(ValueError, diagnostic):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "duplicate" does not match "/tmp/tmpwfu_ztec/press.ti3: required columns: patch_id, L, a, b, illuminant, observer"
+
+======================================================================
+FAIL: test_reject_invalid_structure_and_ambiguous_headers (test_cgats.CharacterizationTests.test_reject_invalid_structure_and_ambiguous_headers) (diagnostic='SAMPLE_ID')
+----------------------------------------------------------------------
+ValueError: /tmp/tmpwboauo4p/press.ti3: required columns: patch_id, L, a, b, illuminant, observer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/lab-current/swatch-ledger--c1d9afb7--p07/tests/test_cgats.py", line 61, in test_reject_invalid_structure_and_ambiguous_headers
+    with self.assertRaisesRegex(ValueError, diagnostic):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "SAMPLE_ID" does not match "/tmp/tmpwboauo4p/press.ti3: required columns: patch_id, L, a, b, illuminant, observer"
+
+======================================================================
+FAIL: test_reject_invalid_structure_and_ambiguous_headers (test_cgats.CharacterizationTests.test_reject_invalid_structure_and_ambiguous_headers) (diagnostic='END_DATA')
+----------------------------------------------------------------------
+ValueError: /tmp/tmpmiabkr7j/press.ti3: required columns: patch_id, L, a, b, illuminant, observer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/lab-current/swatch-ledger--c1d9afb7--p07/tests/test_cgats.py", line 61, in test_reject_invalid_structure_and_ambiguous_headers
+    with self.assertRaisesRegex(ValueError, diagnostic):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "END_DATA" does not match "/tmp/tmpmiabkr7j/press.ti3: required columns: patch_id, L, a, b, illuminant, observer"
+
+======================================================================
+FAIL: test_reject_invalid_structure_and_ambiguous_headers (test_cgats.CharacterizationTests.test_reject_invalid_structure_and_ambiguous_headers) (diagnostic='after END_DATA')
+----------------------------------------------------------------------
+ValueError: /tmp/tmpwo2xhxui/press.ti3: required columns: patch_id, L, a, b, illuminant, observer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/lab-current/swatch-ledger--c1d9afb7--p07/tests/test_cgats.py", line 61, in test_reject_invalid_structure_and_ambiguous_headers
+    with self.assertRaisesRegex(ValueError, diagnostic):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "after END_DATA" does not match "/tmp/tmpwo2xhxui/press.ti3: required columns: patch_id, L, a, b, illuminant, observer"
+
+======================================================================
+FAIL: test_reject_invalid_structure_and_ambiguous_headers (test_cgats.CharacterizationTests.test_reject_invalid_structure_and_ambiguous_headers) (diagnostic='OBSERVER')
+----------------------------------------------------------------------
+ValueError: /tmp/tmpi5jg3q98/press.ti3: required columns: patch_id, L, a, b, illuminant, observer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/lab-current/swatch-ledger--c1d9afb7--p07/tests/test_cgats.py", line 61, in test_reject_invalid_structure_and_ambiguous_headers
+    with self.assertRaisesRegex(ValueError, diagnostic):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "OBSERVER" does not match "/tmp/tmpi5jg3q98/press.ti3: required columns: patch_id, L, a, b, illuminant, observer"
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.135s
+
+FAILED (failures=12, errors=1)

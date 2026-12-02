@@ -1,0 +1,6 @@
+Voice  | exact start | exact end | start tick | end tick
+A4     | 1/11        | 40/77     |         70 |      400
+R      | 40/77       | 631/770   |        400 |      631
+D4     | 631/770     | 508/385   |        631 |     1016
+Representable: PPQ 770. Fixed 480 PPQ rounds 6/6 boundaries.
+Unrepresentable case: durations 1/181 and 1/193 need 34933 PPQ, above the SMF limit 32767. Reject exact export.

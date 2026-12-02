@@ -1,0 +1,61 @@
+{
+  "title": "Single escaping ray",
+  "subtitle": "A strict preflight regression",
+  "panel_mm": [
+    150,
+    104
+  ],
+  "gaps_mm": [
+    20
+  ],
+  "flare_mm": 6,
+  "fin_mm": 2,
+  "frame_min_mm": 1,
+  "eye_distance_mm": 180,
+  "eye_travel_mm": 0,
+  "layers": [
+    {
+      "name": "Sliver",
+      "ink": "#253943",
+      "hole": [
+        [
+          80,
+          100
+        ],
+        [
+          890,
+          100
+        ],
+        [
+          890,
+          490
+        ],
+        [
+          953,
+          502.7778
+        ],
+        [
+          890,
+          516
+        ],
+        [
+          890,
+          900
+        ],
+        [
+          80,
+          900
+        ]
+      ],
+      "art": [],
+      "targets": []
+    },
+    {
+      "name": "Backing",
+      "ink": "#ffd783",
+      "hole": [],
+      "art": [],
+      "targets": []
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+EBU eight-table relay and share | 1 changed table-round(s)
+R2 T4 | boards
+  reference line 13: NS 4, EW 11, boards 13-15 [main]
+  observed line 13: NS 4, EW 11, boards 16-18 [main]
+R3 T4 | pair 4 vs 10 | already assigned boards 16-18 at R2 T4
+R6 T8 | pair 11 vs 8 | already assigned boards 16-18 at R2 T4
+EBU eight-table relay and share | 4 error(s)
+INFO  relay              copy=main boards=1-3 R1 T1 (line 2) / R1 T8 (line 9)
+INFO  relay              copy=main boards=4-6 R2 T1 (line 10) / R2 T8 (line 17)
+INFO  relay              copy=main boards=7-9 R3 T1 (line 18) / R3 T8 (line 25)
+INFO  relay              copy=main boards=10-12 R4 T1 (line 26) / R4 T8 (line 33)
+INFO  relay              copy=main boards=13-15 R5 T1 (line 34) / R5 T8 (line 41)
+INFO  relay              copy=main boards=16-18 R6 T1 (line 42) / R6 T8 (line 49)
+INFO  relay              copy=main boards=19-21 R7 T1 (line 50) / R7 T8 (line 57)
+INFO  relay              copy=main boards=22-24 R8 T1 (line 58) / R8 T8 (line 65)
+ERROR repeat-board       pair=4 boards=16-18 R2 T4 (line 13) / R3 T4 (line 21)
+ERROR repeat-board       pair=11 boards=16-18 R2 T4 (line 13) / R6 T8 (line 49)
+ERROR missed-board       pair=4 boards=13-15 
+ERROR missed-board       pair=11 boards=13-15 
+Round 1 | 8 playing / 0 half tables
+Round 2 | 8 playing / 0 half tables
+Round 3 | 8 playing / 0 half tables
+Round 4 | 8 playing / 0 half tables
+Round 5 | 8 playing / 0 half tables
+Round 6 | 8 playing / 0 half tables
+Round 7 | 8 playing / 0 half tables
+Round 8 | 8 playing / 0 half tables
+Pair 1 | played 24 | sitout — | missed —
+Pair 2 | played 24 | sitout — | missed —
+Pair 3 | played 24 | sitout — | missed —
+Pair 4 | played 21 | sitout — | missed 13-15
+Pair 5 | played 24 | sitout — | missed —
+Pair 6 | played 24 | sitout — | missed —
+Pair 7 | played 24 | sitout — | missed —
+Pair 8 | played 24 | sitout — | missed —
+Pair 9 | played 24 | sitout — | missed —
+Pair 10 | played 24 | sitout — | missed —
+Pair 11 | played 21 | sitout — | missed 13-15
+Pair 12 | played 24 | sitout — | missed —
+Pair 13 | played 24 | sitout — | missed —
+Pair 14 | played 24 | sitout — | missed —
+Pair 15 | played 24 | sitout — | missed —
+Pair 16 | played 24 | sitout — | missed —

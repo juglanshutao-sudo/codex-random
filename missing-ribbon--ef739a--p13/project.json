@@ -1,0 +1,31 @@
+{
+  "batch_id": "20261202-ef739a",
+  "project_id": "20261202-ef739a-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "category": "G",
+  "core_mechanism": "在有限字母表下按全字母段分解计算子序列普适指数，生成最短缺失子序列及可验证的贪心失配轨迹",
+  "purpose": "语言实现者",
+  "main_user_action": "核查一个符号流包含所有多长的子序列并取得最短反例",
+  "inputs_outputs": "有序字母表与符号序列→普适阶、最短缺失子序列和证书",
+  "project_path": "missing-ribbon--ef739a--p13",
+  "claim_event_id": "20261202-ef739a/P13/1",
+  "claim_sequence": 493,
+  "title": "最短缺串",
+  "status": "研发验收通过",
+  "version": "V3",
+  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
+  "run": "python3 catalog.py examples/ordered.json --rank 2",
+  "summary": "为所有最短缺失子序列精确计数，按序号直接取出一个，并生成能独立核对的证书。",
+  "demo": "evidence/v3/alternate.json",
+  "review": "../_lab/batches/20261202-ef739a/reviews/P13/README.md",
+  "validated_source_commit": "b3cb114f7ca03eb239513ba5947b939d964193ef",
+  "verification_evidence": "evidence/v3/summary.json",
+  "independent_reviewers": [
+    "p02"
+  ],
+  "entrypoint": "catalog.py",
+  "evidence": [
+    "evidence/v3/summary.json"
+  ]
+}

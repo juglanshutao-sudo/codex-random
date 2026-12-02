@@ -1,0 +1,81 @@
+{
+  "complete_kits": 1,
+  "pick_list": [
+    {
+      "line": "A",
+      "sku": "X",
+      "bin": "Bin",
+      "quantity": 1
+    },
+    {
+      "line": "B",
+      "sku": "Y",
+      "bin": "Bin",
+      "quantity": 1
+    }
+  ],
+  "next_kit_shortage": {
+    "target_kits": 2,
+    "lines": [
+      "A",
+      "B"
+    ],
+    "approved_stock": {
+      "X": 1,
+      "Y": 1
+    },
+    "required": 4,
+    "available": 2,
+    "deficit": 2,
+    "total_demand": 4,
+    "min_cut_capacity": 2,
+    "max_filled": 2,
+    "partial_assignment": [
+      {
+        "line": "A",
+        "sku": "X",
+        "quantity": 1
+      },
+      {
+        "line": "B",
+        "sku": "Y",
+        "quantity": 1
+      }
+    ]
+  },
+  "replenishment": {
+    "target_kits": 2,
+    "receiving_bin": "Proposed receipts",
+    "add_by_sku": {
+      "X": 1,
+      "Y": 1
+    },
+    "minimum_added_units": 2,
+    "next_pick_list": [
+      {
+        "line": "A",
+        "sku": "X",
+        "bin": "Bin",
+        "quantity": 1
+      },
+      {
+        "line": "B",
+        "sku": "Y",
+        "bin": "Bin",
+        "quantity": 1
+      },
+      {
+        "line": "A",
+        "sku": "X",
+        "bin": "Proposed receipts",
+        "quantity": 1
+      },
+      {
+        "line": "B",
+        "sku": "Y",
+        "bin": "Proposed receipts",
+        "quantity": 1
+      }
+    ]
+  }
+}

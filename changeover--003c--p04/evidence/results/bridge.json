@@ -1,0 +1,237 @@
+{
+  "input": {
+    "setup": [
+      [
+        0,
+        0,
+        4
+      ],
+      [
+        4,
+        0,
+        0
+      ],
+      [
+        4,
+        4,
+        0
+      ]
+    ],
+    "jobs": [
+      {
+        "id": "A",
+        "start": 0,
+        "end": 1,
+        "value": 6,
+        "color": 0
+      },
+      {
+        "id": "B",
+        "start": 1,
+        "end": 2,
+        "value": 1,
+        "color": 1
+      },
+      {
+        "id": "C",
+        "start": 2,
+        "end": 3,
+        "value": 6,
+        "color": 2
+      }
+    ]
+  },
+  "schedules": {
+    "exact": {
+      "value": 13,
+      "path": [
+        "A",
+        "B",
+        "C"
+      ],
+      "transition_slack": [
+        0,
+        0
+      ],
+      "feasible": true,
+      "first_divergence": null
+    },
+    "repair": {
+      "value": 13,
+      "path": [
+        "A",
+        "B",
+        "C"
+      ],
+      "transition_slack": [
+        0,
+        0
+      ],
+      "feasible": true,
+      "first_divergence": null
+    },
+    "density": {
+      "value": 7,
+      "path": [
+        "A",
+        "B"
+      ],
+      "transition_slack": [
+        0
+      ],
+      "feasible": true,
+      "first_divergence": {
+        "position": 2,
+        "exact": "C",
+        "selected": null
+      }
+    },
+    "weight": {
+      "value": 7,
+      "path": [
+        "A",
+        "B"
+      ],
+      "transition_slack": [
+        0
+      ],
+      "feasible": true,
+      "first_divergence": {
+        "position": 2,
+        "exact": "C",
+        "selected": null
+      }
+    }
+  },
+  "relaxed_upper_bound": 13,
+  "relaxed_path": [
+    "A",
+    "B",
+    "C"
+  ],
+  "trace": {
+    "exact": [
+      {
+        "job": "A",
+        "candidates": [
+          {
+            "color": 0,
+            "cutoff": 0,
+            "id": null,
+            "value": 0
+          },
+          {
+            "color": 1,
+            "cutoff": -4,
+            "id": null,
+            "value": 0
+          },
+          {
+            "color": 2,
+            "cutoff": -4,
+            "id": null,
+            "value": 0
+          }
+        ],
+        "predecessor": null,
+        "value": 6
+      },
+      {
+        "job": "B",
+        "candidates": [
+          {
+            "color": 0,
+            "cutoff": 1,
+            "id": "A",
+            "value": 6
+          },
+          {
+            "color": 1,
+            "cutoff": 1,
+            "id": null,
+            "value": 0
+          },
+          {
+            "color": 2,
+            "cutoff": -3,
+            "id": null,
+            "value": 0
+          }
+        ],
+        "predecessor": "A",
+        "value": 7
+      },
+      {
+        "job": "C",
+        "candidates": [
+          {
+            "color": 0,
+            "cutoff": -2,
+            "id": null,
+            "value": 0
+          },
+          {
+            "color": 1,
+            "cutoff": 2,
+            "id": "B",
+            "value": 7
+          },
+          {
+            "color": 2,
+            "cutoff": 2,
+            "id": null,
+            "value": 0
+          }
+        ],
+        "predecessor": "B",
+        "value": 13
+      }
+    ],
+    "density": [
+      {
+        "job": "A",
+        "accepted": true,
+        "conflict": null,
+        "slack": null
+      },
+      {
+        "job": "C",
+        "accepted": false,
+        "conflict": [
+          "A",
+          "C"
+        ],
+        "slack": -3
+      },
+      {
+        "job": "B",
+        "accepted": true,
+        "conflict": null,
+        "slack": null
+      }
+    ],
+    "weight": [
+      {
+        "job": "A",
+        "accepted": true,
+        "conflict": null,
+        "slack": null
+      },
+      {
+        "job": "C",
+        "accepted": false,
+        "conflict": [
+          "A",
+          "C"
+        ],
+        "slack": -3
+      },
+      {
+        "job": "B",
+        "accepted": true,
+        "conflict": null,
+        "slack": null
+      }
+    ]
+  }
+}

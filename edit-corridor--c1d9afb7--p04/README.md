@@ -58,3 +58,5 @@ python3 -B frontier_study.py > frontiers.json
 ## 来源与记录
 
 [三项参照与许可](docs/SOURCES.md) · [各阶段验证与遗留问题](docs/ITERATIONS.md) · [项目许可](LICENSE)
+
+[独立审查、版本与复验结果](REVIEW.md)

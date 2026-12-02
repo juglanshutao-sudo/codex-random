@@ -1,0 +1,1086 @@
+{
+  "batch": "20261201-7ef6eccb27",
+  "status": "candidate comparison and project briefs, not results",
+  "projects": [
+    {
+      "slot": "P01",
+      "project_id": "20261201-7ef6eccb27-P01",
+      "path": "anchor-diff--7ef6--p01",
+      "name": "文本锚点实验",
+      "category": "G",
+      "intent": "用唯一共同行的最长递增子序列约束 LCS，在锚点间求精确编辑脚本，比对全局最优与反例",
+      "nearby": [
+        "区别于音轨或字幕按时对齐，研究行重复与重排对锚点选择的影响。"
+      ],
+      "brief": {
+        "slot": "B01",
+        "slug": "anchor-diff",
+        "user_operation": "Editor compares versions of line-based transcripts.",
+        "core": "Unique common lines become ordered anchors via LIS; exact LCS per gap; replayable edit script.",
+        "input_output": "Two line sequences -> edits, DP cells, edit count.",
+        "novelty": "Anchor-constrained alignment rather than numeric estimation.",
+        "hard_problems": [
+          "Crossing anchors and deterministic LIS ties.",
+          "Bound memory on all-repeated lines."
+        ],
+        "hypothesis": "On mostly unique scripts with local edits, median DP cells <20% of full DP and script length <=105% of optimum.",
+        "baselines": "Full LCS and SequenceMatcher.",
+        "failure": "Either target missed or replay fails.",
+        "conditions": "Seeded block inserts, repeats, reorders, blank lines; small exact and larger generated fixtures.",
+        "verification": "Replay every script, exhaustive LCS on tiny sequences.",
+        "value": "Measures edit quality and computational cost separately.",
+        "refs": [
+          {
+            "url": "https://docs.python.org/3/library/difflib.html",
+            "capability": "SequenceMatcher junk heuristic and matching blocks"
+          },
+          {
+            "url": "https://git-scm.com/docs/diff-algorithm-option",
+            "capability": "Git diff algorithm selection"
+          },
+          {
+            "url": "https://github.com/git/git/blob/master/xdiff/xpatience.c",
+            "capability": "Git patience implementation"
+          }
+        ]
+      }
+    },
+    {
+      "slot": "P02",
+      "project_id": "20261201-7ef6eccb27-P02",
+      "path": "centered-moments--7ef6--p02",
+      "name": "方差的有效位",
+      "category": "F",
+      "intent": "比较一遍原始矩、中心矩流式与分块合并，用原始浮点样本的精确参考定位误差",
+      "nearby": [
+        "Allan 偏差研究时间窗口，本项目研究存储样本方差的浮点条件数与合并顺序。"
+      ],
+      "brief": {
+        "slot": "P02",
+        "slug": "centered-moments",
+        "user_operation": "Telemetry engineer merges variance summaries from partitions.",
+        "core": "Maintain (count,mean,M2), merge with between-partition correction; compare reduction tree orders.",
+        "input_output": "Numeric stream, chunk size/order -> sample variance, relative/absolute error and merge trace.",
+        "novelty": "Floating-point reduction with a mergeable sufficient statistic.",
+        "hard_problems": [
+          "Separate input quantization from accumulation error with Fraction.from_float.",
+          "Control balanced vs skewed trees and near-zero reference denominators."
+        ],
+        "hypothesis": "At offsets 1e9 and 1e12 with unit-scale noise, balanced centered merges cut median absolute error by at least 100x relative to raw moments.",
+        "baselines": "Raw sum of squares minus squared mean; two-pass centered fsum; sequential Welford.",
+        "failure": "Ratio below 100 or a negative centered variance.",
+        "conditions": "Offsets 0,1e6,1e9,1e12; shuffled/sorted order; constant and tiny samples.",
+        "verification": "Exact rational variance of actual binary inputs; test empty partition identity and nonzero between-group variance.",
+        "value": "Helps choose reduction strategy for high-offset measurements.",
+        "refs": [
+          {
+            "url": "https://www.johndcook.com/blog/standard_deviation/",
+            "capability": "Welford update in a streaming accumulator"
+          },
+          {
+            "url": "https://docs.python.org/3/library/statistics.html",
+            "capability": "variance and pvariance conventions"
+          },
+          {
+            "url": "https://www.sandia.gov/research/publications/details/formulas-for-robust-one-pass-parallel-computation-of-covariances-and-arbitr-2008-09-01/",
+            "capability": "Pébay pairwise update of centered moments"
+          }
+        ]
+      }
+    },
+    {
+      "slot": "P03",
+      "project_id": "20261201-7ef6eccb27-P03",
+      "path": "compass-resultant--7ef6--p03",
+      "name": "方向平均的盲区",
+      "category": "F",
+      "intent": "在跨零与近对跖混合中测量合向量长度与方向误差、报告覆盖率",
+      "nearby": [
+        "区别于路径轨迹校正，本项目研究角度的群体统计量和不确定性。"
+      ],
+      "brief": {
+        "slot": "P03",
+        "slug": "compass-resultant",
+        "user_operation": "Navigator aggregates repeated compass observations and flags ambiguous direction.",
+        "core": "Sum unit vectors, recover atan2 angle and R; abstain if R<0.25.",
+        "input_output": "Angles with stated unit -> angle or abstention, R, circular dispersion and angular error.",
+        "novelty": "Directional topology and a concentration-based decision.",
+        "hard_problems": [
+          "Wrap-boundary and rotation equivariance.",
+          "Antipodal cancellation and selective error vs coverage."
+        ],
+        "hypothesis": "With n=60, sigma=5deg, means 0 and 180deg, circular averaging beats arithmetic by >30deg median in seam cohort; balanced antipodal mixtures abstain >=95%.",
+        "baselines": "Arithmetic angle average; unconditional circular estimate.",
+        "failure": "Either target missed or coherent directional acceptance <95%.",
+        "conditions": "100 fixed seeds; angles normalized [0,360); wrap-around unimodal, interior unimodal, balanced and imbalanced opposing components.",
+        "verification": "Known rotations, duplicated data and 359+1 pair; analytic antipodal resultant.",
+        "value": "Prevents assigning a spurious bearing to contradictory readings.",
+        "refs": [
+          {
+            "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.circmean.html",
+            "capability": "Circular mean as argument of mean resultant"
+          },
+          {
+            "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.circvar.html",
+            "capability": "Circular variance equals one minus resultant length"
+          },
+          {
+            "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.directional_stats.html",
+            "capability": "Directional mean and magnitude on a unit sphere"
+          }
+        ]
+      }
+    },
+    {
+      "slot": "P04",
+      "project_id": "20261201-7ef6eccb27-P04",
+      "path": "bracket-ledger--7ef6--p04",
+      "name": "夹逼求根账",
+      "category": "F",
+      "intent": "保存带符号括区并对不安全割线步作回退，比较真误差、括区证书和最坏情况",
+      "nearby": [
+        "Sturm 竞题对多项式计数与隔离，这里研究给定括区后连续函数求根的预算与证书。"
+      ],
+      "brief": {
+        "slot": "P04",
+        "slug": "bracket-ledger",
+        "user_operation": "Numerical analyst budgets black-box function calls for a certified crossing.",
+        "core": "Bracketed secant with midpoint fallback on inadequate progress; trace bracket, proposal and function calls.",
+        "input_output": "Named continuous function, bracket, tolerance and cap -> certified midpoint/radius, status, calls.",
+        "novelty": "One-dimensional sign-bracket invariant and evaluation economics.",
+        "hard_problems": [
+          "Prevent stagnation and adjacent-float infinite loops.",
+          "Separate residual from a guaranteed abscissa error bound."
+        ],
+        "hypothesis": "For a declared suite of affine and mildly curved monotone functions, safeguarded interpolation lowers median calls vs bisection by >=10% at width tolerance 1e-8, with zero false certificates.",
+        "baselines": "Bisection; pure secant.",
+        "failure": "Median saving <10%, false certificate, or lost sign change.",
+        "conditions": "Translated affine, quadratic branches and exp families at multiple scales; challenge nearly-flat odd powers and endpoints; budget=128.",
+        "verification": "Compare reported interval to known roots with high-precision Decimal; count calls including endpoints; exact zero terminates.",
+        "value": "Lets users choose a solver with auditable stopping evidence.",
+        "refs": [
+          {
+            "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.bisect.html",
+            "capability": "Bisection sign and tolerance contract"
+          },
+          {
+            "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+            "capability": "Brent interpolation and bisection safeguards"
+          },
+          {
+            "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.newton.html",
+            "capability": "Newton/secant stopping and derivative options"
+          }
+        ]
+      }
+    },
+    {
+      "slot": "P05",
+      "project_id": "20261201-7ef6eccb27-P05",
+      "path": "har-occupancy--7ef6--p05",
+      "name": "请求占时对照",
+      "category": "C",
+      "intent": "扫描请求起止事件，将实际墙钟占时、重叠与空闲同累计请求用时分开",
+      "nearby": [
+        "只分析已记录的时间与并行重叠，与 WARC 载荷回溯用途不同。"
+      ],
+      "brief": {
+        "id": "P05",
+        "name": "Overlap Clock",
+        "workflow": "Web performance engineer compares two already-recorded single-page HAR 1.2 captures to see whether simultaneous requests or idle gaps changed elapsed time.",
+        "evidence": {
+          "checked": "2026-12-01",
+          "observed": "Chrome documents exporting and importing HAR for analysis. Sitespeed.io provides a shared-axis waterfall comparison.",
+          "inference": "A numeric partition by observed concurrency may shorten recurring comparisons. No source quantifies time saved.",
+          "sources": [
+            "https://developer.chrome.com/docs/devtools/network/reference/",
+            "https://github.com/sitespeedio/compare",
+            "https://github.com/ahmadnassri/har-spec/blob/master/versions/1.2.md"
+          ]
+        },
+        "mechanism": "Two local HARs, optional pageref selection → comparable elapsed, union-busy, idle, concurrency histogram, and summed phase deltas as JSON and text. Sweep millisecond start/end events; aggregate simultaneous boundaries before incrementing concurrency. Keep cumulative phase work separate from wall time. Read only numeric times and opaque page references; omit URLs and headers from output.",
+        "difference": "Unlike capture browsers and waterfall viewers, produces a conserved numerical decomposition and accounts for unavailable phase values.",
+        "hard_problems": [
+          "Distinguish overlapping work from elapsed duration and observations distorted by unknown timings.",
+          "Handle timezone offsets, zero-length entries, coincident boundaries and SSL nested within connect."
+        ],
+        "unknowns": "HAR timing precision is exporter-dependent; cannot infer causation or CPU work.",
+        "verification": "Two intervals [0,10),[5,15) imply 15 occupied and 10/5 ms at concurrency one/two; add idle, zero-duration, missing-phase, offset-equivalent fixtures. Require sum(histogram durations)=span.",
+        "resources": "Python JSON/decimal/datetime, generated offline HAR fixtures and HAR timing spec.",
+        "comparators": [
+          {
+            "name": "Chrome DevTools",
+            "capability": "Imports and exports HAR in Network panel.",
+            "url": "https://developer.chrome.com/docs/devtools/network/reference/"
+          },
+          {
+            "name": "Sitespeed Compare",
+            "capability": "Overlays two HAR waterfalls on a common time axis.",
+            "url": "https://github.com/sitespeedio/compare"
+          },
+          {
+            "name": "Firefox Network Monitor",
+            "capability": "Shows individual browser requests and durations.",
+            "url": "https://firefox-source-docs.mozilla.org/devtools-user/network_monitor/"
+          }
+        ]
+      }
+    },
+    {
+      "slot": "P06",
+      "project_id": "20261201-7ef6eccb27-P06",
+      "path": "mix-ticket--7ef6--p06",
+      "name": "分段面团称量单",
+      "category": "C",
+      "intent": "从总面粉比例计算酵种与主面团的原料，再在离散秤分度上分摊舍入余量并守恒",
+      "nearby": [
+        "陶釉项目计算氧化物比例，此作核对面团多阶段称量与投料质量。"
+      ],
+      "brief": {
+        "id": "B02",
+        "name": "Mix Ticket",
+        "workflow": "A microbakery scales an overall bread formula to the requested number of dough pieces, then prints separate weigh-out tickets for preferment and final mixing.",
+        "evidence": {
+          "checked": "2026-12-01",
+          "observed": "King Arthur's professional reference explains baker’s percentages and formula scaling. Sacramento Sourdough explicitly separates levain and main dough ingredient calculations.",
+          "inference": "Stage-level weigh-out amounts and a stated rounding residual could reduce arithmetic when using several flour types or a coarse scale.",
+          "sources": [
+            "https://www.kingarthurbaking.com/pro/reference/bakers-percentage",
+            "https://www.sacramento-sourdough.com/bakers-percentages-calculator/"
+          ]
+        },
+        "mechanism": "Overall flour blend and ingredient percentages, preferment flour share/hydration, dough-piece target and scale increment → two stage tickets plus total mass/realized hydration. Solve flour mass from total percentage; partition flour/water between stages; allocate rounding units by largest remainders. Preferment transferred once.",
+        "difference": "Balances stage tickets against a total production target and exposes unavoidable scale rounding per ingredient.",
+        "hard_problems": [
+          "Distinguish total flour/water from final-stage additions to prevent double-counting preferment.",
+          "Choose representable integer scale units across stages, retaining exact target mass when representable; flag negative final water and infeasible targets."
+        ],
+        "unknowns": "Preferment is an explicit flour/water build, seed contribution must be part of that build; evaporation and baked yield are outside the mass model.",
+        "verification": "Check 1000 g flour/700 g water/20 g salt at 20% prefermented flour, 100% preferment hydration → 400 g preferment, 800/500/20 g final additions. Exercise fractional scales and negative final additions.",
+        "resources": "Python Fraction/Decimal, cookbook-style synthetic formulas, plain text/JSON ticket output.",
+        "comparators": [
+          {
+            "name": "Sacramento Sourdough",
+            "capability": "Breaks out levain and main-dough weights and baker’s percentages.",
+            "url": "https://www.sacramento-sourdough.com/bakers-percentages-calculator/"
+          },
+          {
+            "name": "CookBank",
+            "capability": "Offers hydration and preferment formula calculations.",
+            "url": "https://cookbank.app/bakers-percentage"
+          },
+          {
+            "name": "Solved Bread Calculator",
+            "capability": "Computes ingredient masses and per-loaf breakdown from flour and percentage inputs.",
+            "url": "https://solved.tools/tools/bread-calculator"
+          }
+        ]
+      }
+    },
+    {
+      "slot": "P07",
+      "project_id": "20261201-7ef6eccb27-P07",
+      "path": "gauge-shaper--7ef6--p07",
+      "name": "针数放码簿",
+      "category": "C",
+      "intent": "将目标针数变化离散分配到合法作业行，并验证终点、重复与单双侧约束",
+      "nearby": [
+        "既有织机项目研究经纬交织，本项目是针织片成形和尺码换算。"
+      ],
+      "brief": {
+        "id": "P07",
+        "name": "Swatch Ladder",
+        "workflow": "A hand knitter resizes a tapered sleeve panel using their blocked swatch and a repeating stitch motif; they need exact instructions across rows.",
+        "evidence": {
+          "checked": "2026-12-01",
+          "observed": "KnitGauge instructs knitters to block and measure their swatch and supports shaping over rows. EU Studio provides gauge conversion and shaping plans.",
+          "inference": "A replayable work sheet that enforces end widths, border stitches and right-side shaping together could reduce hand recalculation.",
+          "sources": [
+            "https://knitgauge.app/",
+            "https://www.eustudio.org/knitting-calculators"
+          ]
+        },
+        "mechanism": "Swatch measurements, start/end widths, repeat and border counts, height, edge increment, legal shaping rows → nearest achievable endpoints with realized widths and paired increase/decrease row instructions, or an infeasibility certificate. Rank reachable endpoints by dimensional error, distribute needed actions across legal rows, simulate each resulting count.",
+        "difference": "Combines measurable rounding error, a constrained paired-edge schedule and printed replayable stitch counts.",
+        "hard_problems": [
+          "Nearest motif-compatible endpoints may be unreachable under paired changes; enumerate candidates within declared tolerance.",
+          "Distribute actions over right-side rows and respect row capacity and pinned first/last plain rows."
+        ],
+        "unknowns": "Intended for single linear tapered sections; textile elasticity and fitting tolerance come from the knitter.",
+        "verification": "Test exact and unreachable cases, odd/even parity, cm/inch equivalence, single-event taper. Replay all rows to verify final count and balanced spacing.",
+        "resources": "Python fractions/decimal and CLI, swatch measurements and written examples. No proprietary patterns.",
+        "comparators": [
+          {
+            "name": "KnitGauge",
+            "capability": "Calculates gauge and cast-on and provides row shaping.",
+            "url": "https://knitgauge.app/"
+          },
+          {
+            "name": "Heather Storta's knitting calculators",
+            "capability": "Uses gauge swatch measurements for cast-on and row counts.",
+            "url": "https://heatherstorta.com/resources-2/knitting-calculators/"
+          },
+          {
+            "name": "EU Studio",
+            "capability": "Offers gauge conversion, written shaping plans and yarn sizing.",
+            "url": "https://www.eustudio.org/knitting-calculators"
+          }
+        ]
+      }
+    },
+    {
+      "slot": "P08",
+      "project_id": "20261201-7ef6eccb27-P08",
+      "path": "kit-shortfall--7ef6--p08",
+      "name": "配料缺口台",
+      "category": "C",
+      "intent": "用整容量二分图最大流分配多个物料共享的核准替代型号，以最小割解释多一套时的瓶颈",
+      "nearby": [
+        "不同于班表或字模排程，核心是物料依赖与同件复用后的库存平衡。"
+      ],
+      "brief": {
+        "id": "P08",
+        "name": "Kit Capacity",
+        "workflow": "An electronics workshop with an exported BOM, approved substitutes and parts on shelves determines how many complete boards it can kit, and where to pick parts.",
+        "evidence": {
+          "checked": "2026-12-01",
+          "observed": "InvenTree documents partial and multiple reel allocations, substitute eligibility, and reserving stock for builds. KiCost documents quantity-adjusted board pricing.",
+          "inference": "Small workshops may value a repeatable what-if calculation from stock snapshots before physically reserving anything.",
+          "sources": [
+            "https://docs.inventree.org/en/stable/manufacturing/allocate/",
+            "https://github.com/hildogjr/KiCost"
+          ]
+        },
+        "mechanism": "Grouped BOM requirements, explicit approved SKUs by requirement, and stock counts by bin → maximum complete kits, allocation pick list and shortage witness for one more kit. Binary-search kits over integral capacitated bipartite flow; expose unsatisfied demand/min cut for failed target.",
+        "difference": "Distinguishes pooled interchangeable stock from line-specific approved sources and reports why the next complete kit fails. No guessed electrical substitutes.",
+        "hard_problems": [
+          "Greedy picking can consume the only viable SKU for a less flexible line; integral max-flow assigns shared stock globally.",
+          "Extract a verified capacity bottleneck including shared neighbors, plus deterministic tie-breaking across equivalent bins."
+        ],
+        "unknowns": "Inventory snapshots can be stale. Scope is flat non-serialized consumables with integral quantity and no substitution chains.",
+        "verification": "Cross-check tiny assignments with brute force; force overlapping approvals that defeat greedy, check per-bin conservation, empty BOM rejection, zero stock, maximum and maximum+1.",
+        "resources": "Python standard library, synthetic flat BOM/stock snapshot and manually approved SKU compatibility rules.",
+        "comparators": [
+          {
+            "name": "InvenTree",
+            "capability": "Tracks build order allocations by stock item, supports BOM-approved substitutes.",
+            "url": "https://docs.inventree.org/en/stable/manufacturing/allocate/"
+          },
+          {
+            "name": "KiCost",
+            "capability": "Prices KiCad BOMs for user-entered board quantities and shows distributor inventory.",
+            "url": "https://github.com/hildogjr/KiCost"
+          },
+          {
+            "name": "KiBoM",
+            "capability": "Generates configurable, variant-specific BOMs from KiCad.",
+            "url": "https://github.com/SchrodingersGat/KiBoM"
+          }
+        ]
+      }
+    },
+    {
+      "slot": "P09",
+      "project_id": "20261201-7ef6eccb27-P09",
+      "path": "warp-letter--7ef6--p09",
+      "name": "名字织谱",
+      "category": "D",
+      "intent": "按字母组编码穿综路径、在周期接缝修补奇偶冲突并核对跨缝浮长",
+      "nearby": [
+        "已有 inverse-weave-lab 从目标像素反求织谱、shuttle-loom 诊断织错；这里从名字编码生成并修补可重复环。"
+      ],
+      "brief": {
+        "slot": "P09",
+        "slug": "warp-letter",
+        "title": "Warp Letter",
+        "main_user_action": "A handweaver turns a name into a four-shaft repeat, reviews repeated floats and prints a color drawdown before threading the loom.",
+        "core_mechanism": "Map letters to shaft numbers, repair odd/even violations deterministically including the repeat seam, compile user-chosen rising-shed tie-up and treadling into crossings, and enumerate cyclic warp and weft floats.",
+        "input": "Phrase, four-shaft tie-up, treadling, colors and repeat count",
+        "output": "Editable threading/pick instructions and a vector swatch with a float report.",
+        "difference": "The namedraft starts from the letters of a personal name and preserves their shaft sequence as a subsequence while repairing same-parity neighbors around the full cycle. The user receives each inserted shaft and its reason alongside the loom draft. General drawdown preview, inverse fabric drafting, and loom scheduling start with different inputs and cannot serve as the core of this project.",
+        "challenges": [
+          "Repair the boundary of a cycle without changing relative order of input letters",
+          "Distinguish a seam-spanning float from an all-up shaft which remains unbound over unlimited repeats"
+        ],
+        "uncertainty": "A structural preview cannot establish yarn drape; label the virtual swatch accordingly. Namedraft parity is one declared design convention.",
+        "verification": "Use plain weave and straight twill as crossing oracles; compare repeat-seam floats against three tiled repeats; check all-equal rows separately; reconstruct SVG cell colors from the draft.",
+        "resources": "Offline integer arrays and SVG, four-shaft loom model, handcrafted examples.",
+        "value": "Makes a personal phrase into both a textile motif and instructions for threading and weaving it.",
+        "workflow_evidence": "The Handweaving Academy walks through namedrafts, explains glitches between adjacent repeats and gives ways to repair them.",
+        "references": [
+          {
+            "name": "The Handweaving Academy namedraft lesson",
+            "url": "https://handweavingacademy.com/how-do-you-create-a-namedraft/",
+            "capability": "Maps a name to shaft assignments and fixes same-parity neighbors including a repeat boundary."
+          },
+          {
+            "name": "Schacht on reading weaving drafts",
+            "url": "https://schachtspindle.com/blogs/faqs/what-is-a-weaving-draft-and-how-do-i-use-it",
+            "capability": "Describes threading, tie-up and treadling in thread-by-thread patterns."
+          },
+          {
+            "name": "WeaveDraft drawdown",
+            "url": "https://weavedraft.app/weaving-drawdown/",
+            "capability": "Allows editing a rising-shed draft and shows warp/weft crossings and float statistics."
+          }
+        ]
+      }
+    },
+    {
+      "slot": "P10",
+      "project_id": "20261201-7ef6eccb27-P10",
+      "path": "crease-census--7ef6--p10",
+      "name": "折痕顶点诊断",
+      "category": "D",
+      "intent": "根据循环扇角与已指定山谷约束检查 Kawasaki/Maekawa 等适用条件，返回见证和限定",
+      "nearby": [
+        "折页是书册拼版，本作处理折痕顶点几何及山谷条件。"
+      ],
+      "brief": {
+        "slot": "P10",
+        "slug": "crease-census",
+        "title": "Crease Census",
+        "main_user_action": "An origami designer imports an unfinished planar crease pattern to find interior vertices whose angles or assigned mountain/valley edges contradict local conditions.",
+        "core_mechanism": "Order incident edges angularly; test alternating sector sums, enforce opposite labels bordering strict local sector minima, and propagate shared unknown labels subject to per-vertex mountain/valley count difference two.",
+        "input": "Planar FOLD vertices, edges and B/M/V/U assignments, tolerance, enumeration cap",
+        "output": "Vertex contradictions, residuals, and bounded assignments satisfying the selected local constraints.",
+        "difference": "No prior registered project enforces shared crease assignments across incident interior vertices; stencil and visual fold work manipulate layout or topology for other outputs.",
+        "challenges": [
+          "Classify boundary vertices and degenerate coincident rays",
+          "Propagate shared assignments without mistaking necessary conditions for a global folding proof"
+        ],
+        "uncertainty": "Local constraint consistency does not establish sheet-wide flat foldability. Mark capped searches as incomplete.",
+        "verification": "Check an equal-sector four-crease vertex, strict-minimum rejection and adjacent contradictory assignments; compare bounded solutions with exhaustive enumeration.",
+        "resources": "FOLD JSON, basic trigonometry and bounded constraint search; no physics engine.",
+        "value": "Highlights a crease or angle for a designer to revise before physical testing.",
+        "workflow_evidence": "Origami Simulator provides an explicit user workflow importing FOLD crease patterns, controlling the fold, and inspecting internal strain.",
+        "references": [
+          {
+            "name": "FOLD specification project",
+            "url": "https://edemaine.github.io/fold/",
+            "capability": "Represents vertex-edge topology, 2D coordinates and crease assignments."
+          },
+          {
+            "name": "Origami Simulator",
+            "url": "https://origamisimulator.org/",
+            "capability": "Imports crease patterns and visualizes the deformation of a model."
+          },
+          {
+            "name": "Journal of the Operations Research Society of Japan, 60(3)",
+            "url": "https://www.jstage.jst.go.jp/article/jorsj/60/3/60_393/_pdf",
+            "capability": "States alternating sector, strict local minimum and mountain-valley count conditions."
+          }
+        ]
+      }
+    },
+    {
+      "slot": "P11",
+      "project_id": "20261201-7ef6eccb27-P11",
+      "path": "branch-buffer--7ef6--p11",
+      "name": "分支文本缓冲区",
+      "category": "G",
+      "intent": "共享不可变文本片段，创建可分叉的编辑版本与行位置索引",
+      "nearby": [
+        "字节码撤销处理虚拟机状态，本系统提供分叉文本编辑语义与坐标映射。"
+      ],
+      "brief": {
+        "slot": "P11",
+        "slug": "branch-buffer",
+        "title": "Branch Buffer",
+        "main_user_action": "An editor implementer applies insertions and deletions, checks out any prior version and forks a second edit history.",
+        "core_mechanism": "Maintain persistent balanced trees of immutable source spans with cached scalar lengths and newline counts. Split and join by index; each version stores a root and parent; travel between versions does not replay edits.",
+        "input": "UTF-8 text with LF line breaks and commands with scalar offsets, line queries and version IDs",
+        "output": "Per-version saved text, line/offset query answers and version-tree inspection.",
+        "difference": "Unspool VM reverses machine instruction state. This structure shares text fragments across multiple editable branches and supports weighted positional lookup.",
+        "challenges": [
+          "Retain subtree metrics across boundary splits and balancing",
+          "Define scalar/line coordinates at trailing newlines, empty buffers and multibyte characters"
+        ],
+        "uncertainty": "Fine-grained edits can fragment pieces; expose piece count and verify structural sharing rather than promising production performance.",
+        "verification": "Differentially replay deterministic branching edit sequences against a plain-string per-version oracle; check both lookup directions and tree balance, cached dimensions and unchanged old roots.",
+        "resources": "Immutable nodes, original and added text storage, no editor GUI or network.",
+        "value": "Gives a compiler or editor author an inspectable implementation of versioned text and coordinates.",
+        "workflow_evidence": "Vim documents retaining alternate undo branches; VS Code's editor team explains why line queries and text buffer representation matter.",
+        "references": [
+          {
+            "name": "VS Code text buffer reimplementation",
+            "url": "https://code.visualstudio.com/blogs/2018/03/23/text-buffer-reimplementation",
+            "capability": "Details piece trees, line operations and newline boundary pitfalls."
+          },
+          {
+            "name": "Charles Crowley, The piece table method",
+            "url": "https://www.cs.unm.edu/~crowley/papers/sds/node15.html",
+            "capability": "Defines immutable original spans and append storage referenced through piece descriptors."
+          },
+          {
+            "name": "Vim undo manual",
+            "url": "https://vimhelp.org/undo.txt.html",
+            "capability": "Describes undo branches and movement across changes in time order."
+          }
+        ]
+      }
+    },
+    {
+      "slot": "P12",
+      "project_id": "20261201-7ef6eccb27-P12",
+      "path": "metric-lexicon--7ef6--p12",
+      "name": "近词检索树",
+      "category": "G",
+      "intent": "在 BK 树上利用整数编辑距离三角不等式跳过子树，确定性排名并与穷举基线对拍",
+      "nearby": [
+        "区别于压缩后缀精确子串查找，支持近似的全词度量球查询。"
+      ],
+      "brief": {
+        "slot": "P12",
+        "slug": "lexeme-radius",
+        "title": "Lexeme Radius",
+        "main_user_action": "Load a specialist word-frequency lexicon, query an unfamiliar spelling at a chosen radius and inspect all tied suggestions and their edit scripts.",
+        "core_mechanism": "Normalize to NFC, segment extended grapheme clusters under a declared Unicode/runtime version, and compute unit Levenshtein on cluster sequences. A BK-tree stores exact integer edge distances; a pivot at distance d visits child edges e only when abs(e-d) <= radius. Rank by distance, descending frequency and Unicode scalar lexicographic key. Preserve all candidates in the boundary distance/frequency tie when a display limit is used.",
+        "input": "UTF-8 frequency lexicon, query, nonnegative radius, optional display limit. Preserve case; sum frequencies for NFC-identical entries and retain original aliases.",
+        "output": "Suggestions with distances, frequencies, normalized spellings, aliases and deterministic minimal edit-script witnesses, explicit ties and search effort.",
+        "difference": "OCR Jury learns confusion likelihoods across multiple OCR hypotheses. This index finds a complete bounded metric neighborhood in a user dictionary with deterministic edits and a checkable pruning trace. Branch Buffer indexes positions within a versioned document.",
+        "challenges": [
+          "Compute the full pivot distance even when it exceeds the radius, since a cutoff sentinel would invalidate pruning. Search both inclusive branch boundaries.",
+          "Segment normalized spellings identically on insert and lookup. Reconstruct a deterministic optimal script for tied alignments and preserve aliases and rank ties independent of insertion order."
+        ],
+        "uncertainty": "Pruning can approach a full scan in dense dictionaries or at large radii. Measure visited pivots per query and state the runtime segmentation version.",
+        "verification": "Use an independent full-matrix edit-distance exhaustive scan on every query over exhaustive short strings and seeded dictionaries. Vary tree insertion order, verify full ranking and ties, replay edit scripts, and cover combining marks, ZWJ emoji, flags, empty inputs, exact duplicates, zero radius and inclusive pruning boundaries.",
+        "resources": "Offline runtime with a standards-based segmenter (Node Intl.Segmenter with ICU versions recorded), in-memory BK-tree, tiny authored dictionary and deterministic fixture generator.",
+        "value": "Editors of specialized vocabularies can inspect every nearby term and see how frequencies and concrete edits produce the ranking.",
+        "workflow_evidence": "SymSpell documents supplying a custom domain word-frequency dictionary and returning candidate words with edit distances and frequencies.",
+        "references": [
+          {
+            "name": "pybktree",
+            "url": "https://github.com/benhoyt/pybktree",
+            "capability": "Metric tree storing integer edge distances to retrieve neighbors within a radius."
+          },
+          {
+            "name": "SymSpell",
+            "url": "https://github.com/wolfgarbe/SymSpell",
+            "capability": "Frequency dictionary input and spelling suggestions with distances and counts, using a symmetric-delete index."
+          },
+          {
+            "name": "Unicode Standard Annex 29",
+            "url": "https://www.unicode.org/reports/tr29/",
+            "capability": "Defines extended grapheme-cluster boundaries, including multi-code-point text elements."
+          }
+        ]
+      }
+    },
+    {
+      "slot": "P13",
+      "project_id": "20261201-7ef6eccb27-P13",
+      "path": "jury-carousel--7ef6--p13",
+      "name": "旋席剧场",
+      "category": "B",
+      "intent": "每位成员按相邻座位和已揭示议案形成意见，跨轮保留立场，交换座位并反事实预览",
+      "nearby": [
+        "既有视线投票游戏争夺棋盘连通区，本作在固定圆桌利用有向邻接偏好影响连续表决。"
+      ],
+      "brief": {
+        "slot": "P13",
+        "slug": "jury-carousel",
+        "category": "B",
+        "name": "旋席剧场",
+        "goal": "Players guide the choice of productions across three festival jury ballots.",
+        "action": "Inspect a juror’s directed neighbour preference, preview an adjacent exchange, commit a limited exchange and reveal the ballot.",
+        "io": "Seating, roles, proposals and exchanges → vote reasons, act results and replayable endings.",
+        "distinction": "Persistent preferences on a fixed directed ring make identical seating produce different votes after different acts.",
+        "hard_parts": [
+          "Resolve all votes against the same pre-ballot state and show exact contributions.",
+          "Bounded search over seating and carried opinions certifies solutions and minimum exchange budgets."
+        ],
+        "uncertainty": "Can a player anticipate the consequence of moving someone before the simultaneous reveal?",
+        "verification": "Solve three authored levels by exhaustive search, replay the minimal witnesses and compare every displayed forecast with committed ballots.",
+        "conditions": "Finite authored levels; keyboard selection, undo before committing and narrow-screen ballot legibility.",
+        "value": "A social puzzle where each individual vote remains intelligible as the same cast develops conflicting loyalties.",
+        "references": [
+          {
+            "url": "https://github.com/boardgameio/boardgame.io/blob/HEAD/README.md",
+            "mechanism": "Explicit move/state transitions for replay."
+          },
+          {
+            "url": "https://github.com/increpare/PuzzleScript/blob/HEAD/README.md",
+            "mechanism": "Rule-based browser puzzle authoring and playable levels."
+          },
+          {
+            "url": "https://github.com/votingworks/vxsuite/blob/HEAD/README.md",
+            "mechanism": "Separation of ballot marking and central tabulation suggests an individually inspectable fictional ballot."
+          }
+        ]
+      }
+    },
+    {
+      "slot": "P14",
+      "project_id": "20261201-7ef6eccb27-P14",
+      "path": "hinge-lantern--7ef6--p14",
+      "name": "铰链灯笼",
+      "category": "A",
+      "intent": "由多面体面邻接树确定铰链并逐级旋转追踪平展与闭合",
+      "nearby": [
+        "P10 是平面内单顶点折痕约束，此作以刚性多面体的面树运动形成交互艺术。"
+      ],
+      "brief": {
+        "slot": "P14",
+        "slug": "hinge-lantern",
+        "category": "A",
+        "name": "铰链灯室",
+        "goal": "Visitors choreograph a polyhedral lantern opening into a flat geometric composition.",
+        "action": "Select a shared edge to exchange a seam, scrub the unfolding and rotate the viewpoint; save a choreography.",
+        "io": "Face mesh and spanning-tree seam choices → projected moving polygons and replayable score.",
+        "distinction": "With each tree exchange the same small solid takes a new opening path. Facet pigment reveals how faces become neighbors in the net.",
+        "hard_parts": [
+          "Propagate rotations about moving shared edges without hinge drift.",
+          "Permit only valid cycle exchanges and detect positive-area overlap of the final flat net."
+        ],
+        "uncertainty": "Can the hinge operation be understood from the image?",
+        "verification": "Check hinge endpoints and rigid lengths at 11 frames; flat endpoint, known overlapping/nonoverlapping nets, score export/reload.",
+        "conditions": "Start with a cube and one asymmetric solid; overlap warnings describe endpoint only. Keyboard controls and static reduced-motion views.",
+        "value": "An expressive material study that makes rigid geometry editable.",
+        "references": [
+          {
+            "url": "https://github.com/edemaine/fold/blob/HEAD/README.md",
+            "mechanism": "Crease assignment and face/edge representation."
+          },
+          {
+            "url": "https://github.com/amandaghassaei/OrigamiSimulator/blob/HEAD/README.md",
+            "mechanism": "Continuous control of crease-pattern folding."
+          },
+          {
+            "url": "https://github.com/mrdoob/three.js/blob/HEAD/README.md",
+            "mechanism": "Cross-browser projected 3D including SVG rendering."
+          }
+        ]
+      }
+    },
+    {
+      "slot": "P15",
+      "project_id": "20261201-7ef6eccb27-P15",
+      "path": "umbra-score--7ef6--p15",
+      "name": "影幕曲谱",
+      "category": "D",
+      "intent": "动态投影几何把物体与光源的相对位置转换为幕上的剪影",
+      "nearby": [
+        "shadowplay-studio 通过摆放角色关节排戏；这里从光源、物深及屏深计算投影并编译 SVG 曲谱。"
+      ],
+      "brief": {
+        "slot": "P15",
+        "slug": "umbra-score",
+        "category": "D",
+        "name": "影幕谱",
+        "goal": "A motion designer renders a loop of cut-paper silhouettes and cast shadows without opening a video editor.",
+        "action": "Write a compact scene score, choose the lamp path and render an animated SVG plus a still contact sheet.",
+        "io": "JSON polygons, depths, lamp and keyframes → standalone SVG loop and SVG contact sheet.",
+        "distinction": "Explicit lamp-plane projection turns a single depth or lamp edit into coordinated silhouette motion and scale.",
+        "hard_parts": [
+          "Project moving occluders onto a receiver with bounded near-singularity diagnostics.",
+          "Sample cyclic transforms and serialize replayable, self-contained vector animation deterministically."
+        ],
+        "uncertainty": "Whether a compact score can express an appealing pass across the screen.",
+        "verification": "Analytic shadow checks with centered and displaced lamps; parse SVG and inspect loop seam plus a sample with two occluders.",
+        "conditions": "Reject invalid plane ordering and nonfinite coordinates; open SVG offline; include a reproducible authored scene.",
+        "value": "A reusable shot that stays editable in source control. Motion Canvas documents the existing programmatic animation and preview workflow.",
+        "references": [
+          {
+            "url": "https://github.com/motion-canvas/motion-canvas/blob/HEAD/README.md",
+            "mechanism": "Generator-authored animation and timeline preview; demand evidence for coded animation."
+          },
+          {
+            "url": "https://github.com/ManimCommunity/manim/blob/HEAD/README.md",
+            "mechanism": "Scripted scene rendering."
+          },
+          {
+            "url": "https://github.com/svgdotjs/svg.js/blob/HEAD/README.md",
+            "mechanism": "Animating vector geometry without dependencies."
+          }
+        ]
+      }
+    },
+    {
+      "slot": "P16",
+      "project_id": "20261201-7ef6eccb27-P16",
+      "path": "palette-apprentice--7ef6--p16",
+      "name": "参考色研习簿",
+      "category": "E",
+      "intent": "从参考图像按像素权重拟合带固定中心的聚类模型，可重开色板和核对失真",
+      "nearby": [
+        "已有抖动比较固定量化方法；这里训练可编辑、可固定中心并能在不同图像间迁移的模型。"
+      ],
+      "brief": {
+        "slot": "P16",
+        "slug": "palette-apprentice",
+        "category": "E",
+        "name": "参考色研习簿",
+        "goal": "Learn a reusable constrained palette from reference art and apply it to a separate target image.",
+        "action": "Choose reference, budget and locked swatches, train, remap a target and reopen the saved model.",
+        "io": "Two images, K and optional locked colors → fitted JSON model, remapped target, baseline and distortion report.",
+        "distinction": "The fitted color codebook is editable, lockable and transferable between distinct images.",
+        "hard_parts": [
+          "Deterministic weighted Lloyd iteration on the color histogram with immutable locked centers and explicit empty-cluster behavior.",
+          "Consistent RGB distance and mapping across training, held-out target scoring, export and model reload."
+        ],
+        "uncertainty": "A palette fitted on one image may be worse than uniform quantization on a dissimilar target.",
+        "verification": "Analytic two-color input gives zero loss; fixed centers survive retraining; independent pixelwise SSE and baseline; reloaded model yields identical remap.",
+        "conditions": "Use documented opaque RGB input support, fixed seed, same palette budget baseline and distinct reference and target; report losses honestly.",
+        "value": "Aseprite documents indexed-color sprite work and palette workflows; reference-based palette reuse fits small teams maintaining consistent art.",
+        "references": [
+          {
+            "url": "https://github.com/scikit-learn/scikit-learn/blob/1.5.2/examples/cluster/plot_color_quantization.py",
+            "mechanism": "Pixel vector quantization and learned palette codebook."
+          },
+          {
+            "url": "https://github.com/ImageOptim/libimagequant/blob/HEAD/README.md",
+            "mechanism": "Converts images to indexed palettes and separates encoding."
+          },
+          {
+            "url": "https://github.com/aseprite/aseprite/blob/HEAD/README.md",
+            "mechanism": "Real-world pixel-art editing and indexed colors, evidence of the user task."
+          }
+        ]
+      }
+    }
+  ],
+  "alternatives": [
+    {
+      "source": "research",
+      "brief": {
+        "slot": "P01",
+        "slug": "monotone-score",
+        "user_operation": "Forecast evaluator recalibrates a binary score.",
+        "core": "Tie-aware weighted pool-adjacent-violators; clamp out-of-range predictions and document step interpolation.",
+        "input_output": "Training CSV score,label,weight and held-out predictions -> block table, reliability bins and Brier losses.",
+        "novelty": "Order-constrained projection learns a transfer curve.",
+        "hard_problems": [
+          "Pool duplicate scores without row-order dependence.",
+          "Avoid leakage and small-sample optimistic calibration."
+        ],
+        "hypothesis": "On 20 fixed splits with true p=s^3, median held-out Brier improvement over raw probabilities exceeds .01 at n_train=2000.",
+        "baselines": "Raw scores; ten equal-width histogram with training prevalence fallback.",
+        "failure": "Median gain <= .01 or any decreasing output.",
+        "conditions": "Separate seeds for training and 5000 holdout rows; compare n=50,2000, clean p=s and distorted p=s^3.",
+        "verification": "Enumerate all contiguous partitions for tiny input and compare minimum weighted SSE; check tie permutations.",
+        "value": "Quantifies when a score correction pays off.",
+        "refs": [
+          {
+            "url": "https://scikit-learn.org/stable/modules/isotonic.html",
+            "capability": "Weighted monotone least squares"
+          },
+          {
+            "url": "https://scikit-learn.org/stable/modules/calibration.html",
+            "capability": "Reliability diagrams and held-out calibration"
+          },
+          {
+            "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.isotonic_regression.html",
+            "capability": "PAVA block boundaries, weights and fitted values"
+          }
+        ]
+      }
+    },
+    {
+      "source": "research",
+      "brief": {
+        "slot": "B02",
+        "slug": "logmass",
+        "user_operation": "Probabilistic modeler aggregates extreme log-likelihoods.",
+        "core": "Use max-shift and fsum to compute log normalizer and log shares; test online binary log-add.",
+        "input_output": "Log weights -> log normalizer, normalized shares and reference error.",
+        "novelty": "Exponential range management and normalization.",
+        "hard_problems": [
+          "Prevent overflow/underflow in distant tails.",
+          "Define all-negative-infinity and single dominant outcome behavior."
+        ],
+        "hypothesis": "For finite log weights in [-2000,2000] shifted reduction stays within 1e-11 absolute of a Decimal oracle in every fixed trial.",
+        "baselines": "Direct exp-sum-log; repeated pairwise log-add.",
+        "failure": "Any finite case exceeds tolerance or normalized shares sum differs by >1e-12.",
+        "conditions": "Uniform shifts, near ties, steep tails, length 1 to 1024, permutations.",
+        "verification": "80-digit Decimal.exp and ln oracle; shift and duplicate invariances.",
+        "value": "Enables stable evidence comparisons for extreme likelihoods.",
+        "refs": [
+          {
+            "url": "https://docs.python.org/3/library/decimal.html",
+            "capability": "Configurable precision and rounding for oracle"
+          },
+          {
+            "url": "https://docs.python.org/3/library/math.html",
+            "capability": "exp, log1p and fsum primitives"
+          },
+          {
+            "url": "https://numpy.org/doc/stable/reference/generated/numpy.logaddexp.html",
+            "capability": "Two-term logarithmic addition baseline"
+          }
+        ]
+      }
+    },
+    {
+      "source": "needs",
+      "brief": {
+        "id": "P06",
+        "name": "Track Continuity Ledger",
+        "workflow": "A field mapping volunteer prepares GPX track totals after pauses or loss of reception and identifies exactly which jumps were excluded.",
+        "evidence": {
+          "checked": "2026-12-01",
+          "observed": "The GPX 1.1 schema says each uninterrupted receiver span belongs in its own track segment. GPSBabel documents segmenting abnormally long gaps and handling absent timestamps.",
+          "inference": "An explainable before/after distance reconciliation is likely useful when tracks mix explicit splits with silent recording interruptions.",
+          "sources": [
+            "https://www.topografix.com/GPX/1/1/",
+            "https://www.gpsbabel.org/htmldoc-development/filter_track.html"
+          ]
+        },
+        "mechanism": "GPX 1.1 tracks and explicit time-gap threshold → per-segment distance, elapsed time, excluded candidate link distance, source point ordinals and reasons. Read in order; classify adjacent pairs as kept, explicit break, temporal gap or unknown; emit UTF-8 CSV/JSON.",
+        "difference": "Accounting for each candidate edge gives contributors an audit trail before using a mileage statistic; no synthetic coordinates.",
+        "hard_problems": [
+          "Separate a true data gap from a timestamp defect without assuming motion during either.",
+          "Numerically stable surface distances at the antimeridian; never connect distinct tracks; explicit segment boundaries take precedence."
+        ],
+        "unknowns": "Straight-segment ellipsoid/sphere approximation and threshold choice limit accuracy; document spherical surface metric, exclude vertical travel.",
+        "verification": "Check equatorial one-degree arc against radius*pi/180, antimeridian fixture, empty and one-point segments, reversed/missing times, partition identity.",
+        "resources": "Python XML iterparse, math, datetime; synthetic fixtures and Topografix GPX 1.1 definition.",
+        "comparators": [
+          {
+            "name": "GDAL GPX",
+            "capability": "Publishes ordered track point, track and segment identifiers.",
+            "url": "https://gdal.org/en/stable/drivers/vector/gpx.html"
+          },
+          {
+            "name": "GPSBabel",
+            "capability": "Splits tracks at segment boundaries and segments long recording gaps.",
+            "url": "https://www.gpsbabel.org/htmldoc-development/filter_track.html"
+          },
+          {
+            "name": "gpxpy",
+            "capability": "Python library for parsing GPX tracks, segments and points.",
+            "url": "https://github.com/tkrajina/gpxpy"
+          }
+        ]
+      }
+    },
+    {
+      "source": "needs",
+      "brief": {
+        "id": "B01",
+        "name": "Chapter Conform",
+        "workflow": "Podcast producer rebases published chapter markers after removing an intro and inserting a sponsor break in an episode.",
+        "evidence": {
+          "checked": "2026-12-01",
+          "observed": "Podlove Publisher imports Audacity and other chapter files. Audacity documents point/region labels; Auphonic supports chapter marks in production workflows.",
+          "inference": "A repeatable transformation of completed episode navigation assets may replace hand-adjusting every later marker after an edit.",
+          "sources": [
+            "https://docs.podlove.org/podlove-publisher/faq/chapter-marks/",
+            "https://podlove.org/simple-chapters/"
+          ]
+        },
+        "mechanism": "Audacity point-label file plus ordered source-domain cuts and insertions → retimed point-label file, simple-chapters XML and per-marker disposition. Piecewise offset mapping preserves surviving titles. Flag removed markers and transformed collisions for editor resolution.",
+        "difference": "Conforms chapter navigation to explicit edits, independent of audio processing; emits a decision trace for changed boundaries.",
+        "hard_problems": [
+          "Define marker ownership at insertion points and half-open cut endpoints unambiguously.",
+          "Resolve simultaneous/chained edits and sub-second precision without silently dropping labels."
+        ],
+        "unknowns": "Producer must supply exact source-time edit spans; episode-specific dynamically inserted ads require separate maps.",
+        "verification": "Apply no-op, mid-cut, touching edits, insert-at-chapter, collision and roundtrip fixtures; rendered XML conforms to Podlove namespace and chronology.",
+        "resources": "Python Decimal, XML, UTF-8 label fixtures; no audio or credentials.",
+        "comparators": [
+          {
+            "name": "Podlove Publisher",
+            "capability": "Imports multiple chapter-file formats and manages episodes’ chapter assets.",
+            "url": "https://docs.podlove.org/podlove-publisher/faq/chapter-marks/"
+          },
+          {
+            "name": "Audacity",
+            "capability": "Exchanges timestamped point and region label tracks via TSV.",
+            "url": "https://manual.audacityteam.org/man/importing_and_exporting_labels.html"
+          },
+          {
+            "name": "Auphonic",
+            "capability": "Supports chapter marks in production jobs.",
+            "url": "https://us.auphonic.com/help/web/production.html"
+          }
+        ]
+      }
+    },
+    {
+      "source": "systems",
+      "brief": {
+        "slot": "reserve",
+        "slug": "pocket-polyrhythm",
+        "title": "Pocket Polyrhythm",
+        "main_user_action": "A drummer authors a repeating verse, a contrasting bridge and an altered last bar and imports the resulting MIDI into a sequencer.",
+        "core_mechanism": "Distribute pulses evenly over a lane cycle; rotate independently, apply section-specific overrides, transform offbeat positions by a rational swing factor and merge absolute note boundaries into ordered MIDI deltas.",
+        "input": "Section sequence, meters, per-lane pulses/steps, rotation, swing and velocities",
+        "output": "Standard MIDI file plus a bar-by-bar percussion score listing absolute tick onsets.",
+        "difference": "Porcelain Hours synthesizes a fixed resonant piece; the temperament sequencer maps pitched tunings. This tool composes editable percussion events from independently rotating rhythms.",
+        "challenges": [
+          "Aligning cycles of different lengths at section boundaries",
+          "Ordering colliding note-offs and next note-ons without losing the final bar duration"
+        ],
+        "uncertainty": "Swing interpretation can differ across sequencers. Define it only on pairs of equal subdivisions and encode performance timing directly.",
+        "verification": "Compare onsets with hand-enumerated rotations; parse exported bytes independently and check General MIDI percussion channel, note balance, monotonic tick times and final boundary.",
+        "resources": "Offline JSON and MIDI byte encoder, about 3 small source modules, no soundfont required.",
+        "value": "A producer can revise a rule for an entire arrangement and inspect or edit the resulting notes.",
+        "workflow_evidence": "Hydrogen documents a pattern sequencer used for practice, studio and live work; Tidal demonstrates independent bass and hi-hat patterns authored by composing timing rules.",
+        "references": [
+          {
+            "name": "Hydrogen drum machine",
+            "url": "https://github.com/hydrogen-music/hydrogen",
+            "capability": "Pattern-based drum sequencing with MIDI and individual note properties."
+          },
+          {
+            "name": "TidalCycles conditional patterns",
+            "url": "https://tidalcycles.org/docs/reference/conditions/",
+            "capability": "Euclidean rhythm and inverse examples distribute complementary drum hits."
+          },
+          {
+            "name": "Mido Standard MIDI Files",
+            "url": "https://mido.readthedocs.io/en/1.3.1/files/midi.html",
+            "capability": "Exposes per-track tick deltas, tempo and event order for interoperability checks."
+          }
+        ],
+        "reserve_status": "historical overlap; do not register without further redesign"
+      }
+    },
+    {
+      "source": "systems",
+      "brief": {
+        "slot": "reserve",
+        "slug": "edge-almanac",
+        "title": "Edge Almanac",
+        "main_user_action": "Replay a log of undirected edge additions/removals and ask whether two vertices were connected or how large their component was at any logged query.",
+        "core_mechanism": "Pair each edge lifetime with a half-open interval, place it in canonical time-segment nodes; walk the tree with union-by-size and rollback to enter and leave each time slice.",
+        "input": "Vertex count and ordered link, cut, connected, size and component-count commands",
+        "output": "Ordered query answers plus counters for interval placements, unions and rollbacks.",
+        "difference": "Interval Choir sweeps availability counts across clocks. This system tracks the transitive partition and undoes each subtree's unions, including redundant edges.",
+        "challenges": [
+          "Keep simultaneous duplicate endpoint edges alive until their reference count falls to zero",
+          "Undo exactly successful merges while retaining isolated vertices and redundant cycles"
+        ],
+        "uncertainty": "A complete trace is required before answering. Large traces can consume O(I log Q) stored interval references.",
+        "verification": "Check each answer against breadth-first recomputation on randomized small traces; include self-loops, overlapping parallel edges, chains broken in the middle and lifetimes ending at EOF.",
+        "resources": "Offline standard-library data structures, O((I log Q) log V + Q log V) time for I lifetimes and Q events.",
+        "value": "Supports retrospective topology questions after link removals in an inspectable batch replay.",
+        "workflow_evidence": "Library Checker publishes a reproducible dynamic graph query workload; component-size queries correspond to unit-weight vertices.",
+        "references": [
+          {
+            "name": "USACO Guide: Offline Deletion",
+            "url": "https://usaco.guide/adv/offline-del",
+            "capability": "Describes history snapshots and rollback DSU for segment-tree dynamic connectivity."
+          },
+          {
+            "name": "CP Algorithms: Deleting from a data structure",
+            "url": "https://cp-algorithms.com/data_structures/deleting_in_log_n.html",
+            "capability": "Explains event lifetimes, subtree traversal and undoing changes after a segment."
+          },
+          {
+            "name": "Library Checker graph task",
+            "url": "https://github.com/yosupo06/library-checker-problems/blob/master/graph/dynamic_graph_vertex_add_component_sum/task.md",
+            "capability": "Gives add, remove, aggregate workload and expected answers for a dynamic undirected graph."
+          }
+        ],
+        "reserve_status": "historical overlap; do not register without further redesign"
+      }
+    },
+    {
+      "source": "play",
+      "brief": {
+        "slot": "S5",
+        "slug": "glyph-witness",
+        "category": "C",
+        "name": "字形见证",
+        "goal": "A type designer finds the shortest retained text samples exposing shaped-output differences between two font builds.",
+        "action": "Pass two fonts and a plain-text corpus, inspect before/after runs and export a compact specimen.",
+        "io": "Two fonts and text lines → JSON differences and a specimen covering changed clusters.",
+        "distinction": "Groups differences by cluster-aware shaped geometry and picks witness lines by weighted set cover.",
+        "hard_parts": [
+          "Compare cluster boundaries and positioning across unrelated glyph numbering.",
+          "Reduce a corpus deterministically while retaining coverage of every observed change signature."
+        ],
+        "uncertainty": "Can glyph renumbering be distinguished from visual changes?",
+        "verification": "Renumber-only and kerning-change fixture pairs; verify all changed signatures occur in reduced specimen.",
+        "conditions": "Use local HarfBuzz/fontTools when available; pin fixture licenses and shaping options; explicitly bound coverage to supplied text.",
+        "value": "Font Bakery records quality checks used by type foundries. The specimen directs human inspection to the actual affected text.",
+        "references": [
+          {
+            "url": "https://github.com/fonttools/fontbakery/blob/HEAD/README.md",
+            "mechanism": "Font quality assurance and active foundry users (demand)."
+          },
+          {
+            "url": "https://github.com/fonttools/fonttools/blob/HEAD/README.rst",
+            "mechanism": "OpenType table inspection and TTX conversion."
+          },
+          {
+            "url": "https://github.com/harfbuzz/harfbuzz/blob/HEAD/README.md",
+            "mechanism": "Text shaping and font processing."
+          }
+        ]
+      }
+    },
+    {
+      "source": "play",
+      "brief": {
+        "slot": "reserve-conflict-A",
+        "slug": "rookery-shift",
+        "category": "B",
+        "name": "潮滩避栖",
+        "goal": "Tactical game players preserve a colony through six announced tides on a small illustrated estuary.",
+        "action": "Scout the next waterline, spend scarce planks to open a crossing or elevate a perch, then advance one tide.",
+        "io": "Seed and ordered moves → illustrated refuge assignments, survival score and replay.",
+        "distinction": "A rising waterline changes one shared graph. Birds have different ranges and simultaneous exclusive roost claims resolved globally.",
+        "hard_parts": [
+          "Build reachable bird–perch edges with deterministic range limits.",
+          "Compute maximum simultaneous shelter with stable tie breaks and explain why stranded birds lost their options."
+        ],
+        "uncertainty": "Whether spending a plank now versus saving it creates a legible future tradeoff.",
+        "verification": "Exhaustively compare assignments to brute force on tiny boards; replay two hand-authored scenarios including a greedy assignment trap.",
+        "conditions": "Ship only scenarios with recorded winning witnesses and at least one consequential alternative; inspect desktop and narrow keyboard play.",
+        "value": "Makes a global allocation dilemma playable through a local habitat intervention.",
+        "references": [
+          {
+            "url": "https://github.com/wesnoth/wesnoth/blob/HEAD/README.md",
+            "mechanism": "Turn-based tactical map and scenarios."
+          },
+          {
+            "url": "https://github.com/boardgameio/boardgame.io/blob/HEAD/README.md",
+            "mechanism": "Each recorded move transforms game state."
+          },
+          {
+            "url": "https://github.com/networkx/networkx/blob/HEAD/networkx/algorithms/bipartite/matching.py",
+            "mechanism": "Maximum bipartite matching via augmenting paths."
+          }
+        ]
+      }
+    },
+    {
+      "source": "play",
+      "brief": {
+        "slot": "reserve-conflict-B",
+        "slug": "meter-almanac",
+        "category": "E",
+        "name": "电表日历",
+        "goal": "A household with dated daily consumption estimates next week’s electricity use and inspects historical error offline.",
+        "action": "Import date,kWh data, fit a local ridge model, compare chronological holdouts with a seven-day persistence baseline and export forecasts.",
+        "io": "Daily CSV → fitted coefficients, dated kWh predictions, per-origin error table and baseline comparison.",
+        "distinction": "A small reloadable model plus auditable per-origin outputs for one meter, including explicit missing-day behavior.",
+        "hard_parts": [
+          "Construct lag/date features and scale on training folds only.",
+          "Recursive seven-step forecasts under walk-forward validation with equivalent baseline horizons."
+        ],
+        "uncertainty": "Whether predictive benefit survives comparison on held-out dates; loss is an admissible outcome.",
+        "verification": "Known periodic fixture, future-perturbation leakage test, model reload equivalence and direct recomputation of MAE.",
+        "conditions": "Disclose synthetic demo status; reject duplicate dates, insufficient uninterrupted training coverage and invalid kWh; report measured error.",
+        "value": "Home Assistant explicitly documents customers planning consumption from meter data; prior-day readings remain local.",
+        "references": [
+          {
+            "url": "https://github.com/home-assistant/home-assistant.io/blob/HEAD/source/_docs/energy.markdown",
+            "mechanism": "Home energy tracking and planning demand."
+          },
+          {
+            "url": "https://github.com/Nixtla/mlforecast/blob/HEAD/README.md",
+            "mechanism": "Feature-driven ML time series forecasts."
+          },
+          {
+            "url": "https://github.com/skforecast/skforecast/blob/HEAD/README.md",
+            "mechanism": "Autoregressive estimation and historical backtesting."
+          }
+        ]
+      }
+    }
+  ]
+}

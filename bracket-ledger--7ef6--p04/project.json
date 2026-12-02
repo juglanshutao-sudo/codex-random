@@ -1,0 +1,37 @@
+{
+  "id": "20261201-7ef6eccb27-P04",
+  "name": "夹逼求根账 · Bracket Ledger",
+  "category": "F",
+  "use": "Audit how many black-box evaluations are required to certify a scalar crossing.",
+  "mechanism": "Endpoint-secant proposals alternate with midpoint fallback after insufficient contraction. A passive observer gives pure secant the same certificate test.",
+  "status": "已通过独立验收",
+  "version": "V3",
+  "keywords": [
+    "root finding",
+    "bisection",
+    "secant",
+    "evaluation budget",
+    "scientific computing"
+  ],
+  "run": "python cli.py solve quadratic_-3_1",
+  "demo": "evidence/demo.json",
+  "evidence": [
+    "PROTOCOL.md",
+    "evidence/v0.json",
+    "evidence/runs.csv",
+    "evidence/summary.json",
+    "evidence/traces.jsonl.gz",
+    "evidence/sensitivity.csv",
+    "reviews/final.md"
+  ],
+  "project_id": "20261201-7ef6eccb27-P04",
+  "batch_id": "20261201-7ef6eccb27",
+  "owner": "/root/p04",
+  "slot": "P04",
+  "core_mechanism": "Endpoint-secant proposals alternate with midpoint fallback after insufficient contraction. A passive observer gives pure secant the same certificate test.",
+  "verified_commit": "18465a20d6c38eed9e7b9ea2892bb4acf0b37cb4",
+  "review": "reviews/final.md",
+  "demos": [
+    "evidence/demo.json"
+  ]
+}

@@ -1,0 +1,18 @@
+✔ queen ray stops at opponent, cliffs and board edge (1.820766ms)
+✔ source and square beyond source are legal seals (0.389738ms)
+✔ separation does not prematurely score territory (0.53713ms)
+✔ seeded openings are reproducible connected and rotationally symmetric (43.97916ms)
+✔ each move consumes precisely one free cell, finishes and has a legal reply when playable (1.377869ms)
+✔ each authored study has exactly one winning first turn against full search (33.232581ms)
+✔ replay validates every turn before installing a record (0.872135ms)
+✔ every Hinge candidate has a terminal witness and agrees with its signed score (13.671149ms)
+✔ postgame identifies exact losing choices and preserves the played record (10.679998ms)
+✔ separation moment is the first permanent crossing cut (0.578082ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113.863529

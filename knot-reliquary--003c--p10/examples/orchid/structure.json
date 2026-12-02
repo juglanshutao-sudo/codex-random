@@ -1,0 +1,100 @@
+{
+  "edition": "2D5FAA90",
+  "rings": 3,
+  "sectors": 20,
+  "strands": 4,
+  "crossings": 22,
+  "ports_traced": 240,
+  "ports_expected": 240,
+  "visits": 44,
+  "components": [
+    {
+      "strand": 1,
+      "tile_passages": 52,
+      "first_port": {
+        "ring": 1,
+        "sector": 1,
+        "port": "N"
+      },
+      "cyclic_visits": [
+        1,
+        -2,
+        12,
+        -13,
+        2,
+        -1,
+        10,
+        -17,
+        13,
+        -12,
+        11,
+        -10,
+        9,
+        -8,
+        21,
+        -22,
+        17,
+        -11
+      ]
+    },
+    {
+      "strand": 2,
+      "tile_passages": 52,
+      "first_port": {
+        "ring": 1,
+        "sector": 4,
+        "port": "N"
+      },
+      "cyclic_visits": [
+        3,
+        -4,
+        5,
+        -14,
+        15,
+        -16,
+        20,
+        -5,
+        6,
+        -7,
+        16,
+        -15,
+        7,
+        -6,
+        14,
+        -20,
+        19,
+        -18
+      ]
+    },
+    {
+      "strand": 3,
+      "tile_passages": 8,
+      "first_port": {
+        "ring": 1,
+        "sector": 5,
+        "port": "N"
+      },
+      "cyclic_visits": [
+        -3,
+        4,
+        -19,
+        18
+      ]
+    },
+    {
+      "strand": 4,
+      "tile_passages": 8,
+      "first_port": {
+        "ring": 1,
+        "sector": 15,
+        "port": "N"
+      },
+      "cyclic_visits": [
+        8,
+        -9,
+        22,
+        -21
+      ]
+    }
+  ]
+}

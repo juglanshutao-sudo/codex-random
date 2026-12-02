@@ -1,0 +1,44 @@
+{
+  "id": "20261201-7ef6eccb27-P14",
+  "name": "铰链灯笼 · Hinge Lantern",
+  "category": "A",
+  "use": "Unfold two patterned lanterns, exchange hinges and save a replayable motion score.",
+  "mechanism": "A spanning tree of shared polygon edges propagates rigid rotations; valid cycle exchanges change the net and convex clipping detects endpoint overlaps. One-exchange searches preview clear endpoint nets ranked by bounding area.",
+  "status": "已通过独立验收",
+  "version": "V3",
+  "keywords": [
+    "spatial art",
+    "polyhedron",
+    "hinge",
+    "net",
+    "choreography",
+    "SVG"
+  ],
+  "run": "python -m http.server 8014 --bind 127.0.0.1",
+  "demo": "index.html",
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/browser-v1.json",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "verify.py",
+    "evidence/v2/browser.json",
+    "evidence/v3/clear-exchanges.json",
+    "evidence/v3/verification.txt",
+    "evidence/v3/desktop.png",
+    "evidence/v3/mobile.png",
+    "evidence/v3/desktop-clear-preview.png",
+    "reviews/final.md"
+  ],
+  "project_id": "20261201-7ef6eccb27-P14",
+  "batch_id": "20261201-7ef6eccb27",
+  "owner": "/root/p14",
+  "slot": "P14",
+  "core_mechanism": "A spanning tree of shared polygon edges propagates rigid rotations; valid cycle exchanges change the net and convex clipping detects endpoint overlaps. One-exchange searches preview clear endpoint nets ranked by bounding area.",
+  "verified_commit": "c80984bf1ba439701f9f4e634b186be7629beab6",
+  "review": "reviews/final.md",
+  "demos": [
+    "index.html",
+    "examples/amber-to-oblique.json"
+  ]
+}

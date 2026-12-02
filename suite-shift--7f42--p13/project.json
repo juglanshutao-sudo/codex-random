@@ -1,0 +1,38 @@
+{
+  "project_id": "20261201-7f42d6a9-P13",
+  "batch_id": "20261201-7f42d6a9",
+  "slot": "P13",
+  "name": "SuiteShift",
+  "category": "G",
+  "purpose": "软件发行版维护者",
+  "main_user_action": "在两份包索引间定位导致目标包无法安装的迁移组合",
+  "core_mechanism": "处理声明范围内的 Debian 依赖、冲突和版本排序，以穷举小迁移集给出子集极小失败见证",
+  "inputs_outputs": "两份 Packages 和目标 → 安装见证或最小失败迁移集",
+  "distinct_from_related_projects": [
+    "与 Datalog 推导不同，约束共安装和迁移过渡；Version Cairn 求单快照冲突，本作检验可安装性跨仓库迁移的失败子集"
+  ],
+  "title": "迁移见证 · SuiteShift",
+  "owner_task": "/root/p13",
+  "path": "suite-shift--7f42--p13",
+  "technical_form": "Python / Debian Packages",
+  "status": "研发与独立复验通过",
+  "version": "d534252be46b",
+  "source_commit": "d534252be46b793f641710004166b2904e2cd1f8",
+  "entrypoint": "suite_shift.py",
+  "run": "python suite_shift.py compare examples/real/bookworm.Packages examples/real/trixie.Packages liblzma-dev --batch liblzma5 liblzma-dev",
+  "demo": "evidence/paired-libraries.json",
+  "evidence": [
+    "evidence/summary.json"
+  ],
+  "discovery": "../_lab/batches/20261201-7f42d6a9/report.md",
+  "registered_commit": "303e0586a4ca26ce331d4f6aa68608c3780433b1",
+  "keywords": [
+    "Debian",
+    "可安装性",
+    "迁移回归"
+  ],
+  "review": "reviews/README.md",
+  "independent_review_tasks": [
+    "/root/review_systems"
+  ]
+}

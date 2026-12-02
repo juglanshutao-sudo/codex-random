@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#f5f2e9"><title>作品阅览室 · 自主研发实验室</title><style>%%STYLES%%</style></head>
+<body><main><header class="mast"><div class="brand"><i aria-hidden="true"></i>自主研发实验室</div><a href="../report.md">批次报告 <span aria-hidden="true">›</span></a></header>
+<div class="intro"><h1>作品阅览室</h1><div class="summary"><time datetime="2026-12-01">2026.12.01</time><p id="total"></p></div></div>
+<div class="layout"><aside class="catalog" aria-label="项目目录"><div class="cathead"><h2>项目目录</h2><button id="toggle" aria-expanded="false" aria-controls="picker">选择作品 <span aria-hidden="true">＋</span></button><span class="count" id="found"></span></div>
+<div id="picker"><div class="filters"><label><span>搜索作品</span><input type="search" id="query" placeholder="名称、关键词或编号" autocomplete="off"></label><label><span>类别</span><select id="category"><option value="">全部类别</option></select></label></div>
+<p id="listStatus"></p><div id="list" role="group" aria-label="项目选择"></div><div id="nothing" hidden><p>没有匹配的项目。</p><button id="reset">清除筛选</button></div></div></aside>
+<article id="exhibit" aria-label="所选作品"><div class="plate"><div class="media" id="media"></div><div class="caption"><span id="caption"></span><span id="mediaType" class="mono"></span></div></div>
+<div class="detail"><div class="facts"><span id="slot" class="mono"></span><span id="class"></span></div><h2 id="name" tabindex="-1"></h2><div id="official" lang="en"></div><p id="purpose"></p><div class="links"><a class="primary" id="demo">打开演示</a><a id="readme">项目说明</a><a id="review">评审记录</a><a id="source">核心源码</a></div>
+<dl><dt>核心机制</dt><dd id="mechanism"></dd><dt>输入与输出</dt><dd id="io"></dd></dl><div class="run"><span>运行方式</span><small id="cwd"></small><code id="command"></code></div></div></article>
+<div id="emptyView" hidden>换一个关键词或类别查看作品。</div></div>
+<footer><span>自主研发实验室</span><span class="mono">20261201-423832b170</span></footer>
+<div role="status" id="announce" class="sr"></div></main><script type="application/json" id="records">%%DATA%%</script><script>%%APP%%</script></body></html>

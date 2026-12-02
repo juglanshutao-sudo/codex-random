@@ -1,0 +1,31 @@
+census.py: OK
+designs.py: OK
+experiment.py: OK
+pilot.py: OK
+check.py: OK
+protocol.md: OK
+figure.py: OK
+verify.sh: OK
+odds_surface.py: OK
+case         E[R]   P(zero)  LP bias | R>0   Chapman bias | all   95% cover
+custom       0.0000   1.0000              —              0.0000      1.0000
+{
+  "homogeneous_grid": {
+    "designs": 818,
+    "min_coverage": "20/21",
+    "at_N_a_b": [
+      10,
+      4,
+      5
+    ]
+  },
+  "named_pair_weighted_designs": 609,
+  "FSA_upper_tail_crossing": {
+    "1669": 0.025092393404622063,
+    "1670": 0.024829215016569203
+  },
+  "reopened": {
+    "raw_repeats": 576,
+    "exact_mass_rows": 64
+  }
+}

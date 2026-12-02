@@ -1,0 +1,115 @@
+{
+  "runtime": "v24.22.3",
+  "icu": "78.3",
+  "fixture": "U+4E00 to U+4FFF, one Han scalar per term, frequency one",
+  "cases": [
+    {
+      "name": "absent, exact",
+      "word": "☂",
+      "radius": 0,
+      "untraced": {
+        "strategy": "exact-lookup",
+        "uniqueTerms": 512,
+        "directLookups": 1,
+        "visitedPivots": 0,
+        "prunedPivots": 0,
+        "bypassedPivots": 512,
+        "prunedBranches": 0,
+        "totalMatches": 0,
+        "displayedMatches": 0
+      },
+      "traced": {
+        "strategy": "bk-tree",
+        "uniqueTerms": 512,
+        "directLookups": 0,
+        "visitedPivots": 512,
+        "prunedPivots": 0,
+        "bypassedPivots": 0,
+        "prunedBranches": 0,
+        "totalMatches": 0,
+        "displayedMatches": 0
+      }
+    },
+    {
+      "name": "present at deepest node, exact",
+      "word": "俿",
+      "radius": 0,
+      "untraced": {
+        "strategy": "exact-lookup",
+        "uniqueTerms": 512,
+        "directLookups": 1,
+        "visitedPivots": 0,
+        "prunedPivots": 0,
+        "bypassedPivots": 512,
+        "prunedBranches": 0,
+        "totalMatches": 1,
+        "displayedMatches": 1
+      },
+      "traced": {
+        "strategy": "bk-tree",
+        "uniqueTerms": 512,
+        "directLookups": 0,
+        "visitedPivots": 512,
+        "prunedPivots": 0,
+        "bypassedPivots": 0,
+        "prunedBranches": 0,
+        "totalMatches": 1,
+        "displayedMatches": 1
+      }
+    },
+    {
+      "name": "every term ties at radius one",
+      "word": "☂",
+      "radius": 1,
+      "untraced": {
+        "strategy": "bk-tree",
+        "uniqueTerms": 512,
+        "directLookups": 0,
+        "visitedPivots": 512,
+        "prunedPivots": 0,
+        "bypassedPivots": 0,
+        "prunedBranches": 0,
+        "totalMatches": 512,
+        "displayedMatches": 512
+      },
+      "traced": {
+        "strategy": "bk-tree",
+        "uniqueTerms": 512,
+        "directLookups": 0,
+        "visitedPivots": 512,
+        "prunedPivots": 0,
+        "bypassedPivots": 0,
+        "prunedBranches": 0,
+        "totalMatches": 512,
+        "displayedMatches": 512
+      }
+    },
+    {
+      "name": "no terms qualify at radius one",
+      "word": "☂☀",
+      "radius": 1,
+      "untraced": {
+        "strategy": "bk-tree",
+        "uniqueTerms": 512,
+        "directLookups": 0,
+        "visitedPivots": 512,
+        "prunedPivots": 0,
+        "bypassedPivots": 0,
+        "prunedBranches": 0,
+        "totalMatches": 0,
+        "displayedMatches": 0
+      },
+      "traced": {
+        "strategy": "bk-tree",
+        "uniqueTerms": 512,
+        "directLookups": 0,
+        "visitedPivots": 512,
+        "prunedPivots": 0,
+        "bypassedPivots": 0,
+        "prunedBranches": 0,
+        "totalMatches": 0,
+        "displayedMatches": 0
+      }
+    }
+  ]
+}

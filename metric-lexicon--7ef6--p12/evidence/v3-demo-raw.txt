@@ -1,0 +1,177 @@
+{
+  "query": {
+    "word": "slp",
+    "normalized": "slp",
+    "graphemes": 3,
+    "radius": 1,
+    "limit": 1
+  },
+  "runtime": "v24.22.3",
+  "policy": {
+    "normalization": "NFC",
+    "case": "preserve",
+    "metric": "unit-grapheme-levenshtein",
+    "segmentation": "Intl.Segmenter",
+    "locale": "en",
+    "icu": "78.3",
+    "unicode": "17.0"
+  },
+  "stats": {
+    "strategy": "bk-tree",
+    "uniqueTerms": 18,
+    "directLookups": 0,
+    "visitedPivots": 6,
+    "prunedPivots": 12,
+    "bypassedPivots": 0,
+    "prunedBranches": 8,
+    "totalMatches": 2,
+    "displayedMatches": 2
+  },
+  "matches": [
+    {
+      "term": "slip",
+      "frequency": 8,
+      "aliases": [
+        {
+          "spelling": "slip",
+          "frequency": 8
+        }
+      ],
+      "distance": 1,
+      "rank": 1,
+      "tieSize": 2,
+      "edits": [
+        {
+          "op": "insert",
+          "at": 2,
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "term": "slop",
+      "frequency": 8,
+      "aliases": [
+        {
+          "spelling": "slop",
+          "frequency": 8
+        }
+      ],
+      "distance": 1,
+      "rank": 1,
+      "tieSize": 2,
+      "edits": [
+        {
+          "op": "insert",
+          "at": 2,
+          "to": "o"
+        }
+      ]
+    }
+  ],
+  "trace": [
+    {
+      "pivot": "stoneware",
+      "distance": 8,
+      "branches": [
+        {
+          "edge": 8,
+          "child": "slip",
+          "visit": true
+        },
+        {
+          "edge": 7,
+          "child": "slop",
+          "visit": true
+        },
+        {
+          "edge": 6,
+          "child": "sinter",
+          "visit": false
+        },
+        {
+          "edge": 9,
+          "child": "青瓷",
+          "visit": true
+        }
+      ]
+    },
+    {
+      "pivot": "青瓷",
+      "distance": 3,
+      "branches": [
+        {
+          "edge": 1,
+          "child": "白瓷",
+          "visit": false
+        },
+        {
+          "edge": 2,
+          "child": "👩‍🔧🇨🇳",
+          "visit": true
+        }
+      ]
+    },
+    {
+      "pivot": "👩‍🔧🇨🇳",
+      "distance": 3,
+      "branches": [
+        {
+          "edge": 1,
+          "child": "👩‍🔧🇯🇵",
+          "visit": false
+        }
+      ]
+    },
+    {
+      "pivot": "slop",
+      "distance": 1,
+      "branches": [
+        {
+          "edge": 2,
+          "child": "slab",
+          "visit": true
+        },
+        {
+          "edge": 5,
+          "child": "slipcast",
+          "visit": false
+        },
+        {
+          "edge": 4,
+          "child": "glaze",
+          "visit": false
+        }
+      ]
+    },
+    {
+      "pivot": "slab",
+      "distance": 2,
+      "branches": []
+    },
+    {
+      "pivot": "slip",
+      "distance": 1,
+      "branches": [
+        {
+          "edge": 4,
+          "child": "glass",
+          "visit": false
+        },
+        {
+          "edge": 5,
+          "child": "glazed",
+          "visit": false
+        },
+        {
+          "edge": 9,
+          "child": "café glaze",
+          "visit": false
+        }
+      ]
+    }
+  ]
+}
+{"query":{"word":"café glaze","normalized":"café glaze","graphemes":10,"radius":1,"limit":null},"runtime":"v24.22.3","policy":{"normalization":"NFC","case":"preserve","metric":"unit-grapheme-levenshtein","segmentation":"Intl.Segmenter","locale":"en","icu":"78.3","unicode":"17.0"},"stats":{"strategy":"bk-tree","uniqueTerms":18,"directLookups":0,"visitedPivots":6,"prunedPivots":12,"bypassedPivots":0,"prunedBranches":8,"totalMatches":2,"displayedMatches":2},"matches":[{"term":"café glaze","frequency":5,"aliases":[{"spelling":"café glaze","frequency":3},{"spelling":"café glaze","frequency":2}],"distance":0,"rank":1,"tieSize":1,"edits":[]},{"term":"Café glaze","frequency":1,"aliases":[{"spelling":"Café glaze","frequency":1}],"distance":1,"rank":2,"tieSize":1,"edits":[{"op":"replace","at":0,"from":"c","to":"C"}]}]}
+{"query":{"word":"青磁","normalized":"青磁","graphemes":2,"radius":1,"limit":3},"runtime":"v24.22.3","policy":{"normalization":"NFC","case":"preserve","metric":"unit-grapheme-levenshtein","segmentation":"Intl.Segmenter","locale":"en","icu":"78.3","unicode":"17.0"},"stats":{"strategy":"bk-tree","uniqueTerms":18,"directLookups":0,"visitedPivots":10,"prunedPivots":8,"bypassedPivots":0,"prunedBranches":3,"totalMatches":2,"displayedMatches":2},"matches":[{"term":"青磁","frequency":7,"aliases":[{"spelling":"青磁","frequency":7}],"distance":0,"rank":1,"tieSize":1,"edits":[]},{"term":"青瓷","frequency":12,"aliases":[{"spelling":"青瓷","frequency":12}],"distance":1,"rank":2,"tieSize":1,"edits":[{"op":"replace","at":1,"from":"磁","to":"瓷"}]}]}
+{"query":{"word":"👩‍💻🇨🇳","normalized":"👩‍💻🇨🇳","graphemes":2,"radius":1,"limit":null},"runtime":"v24.22.3","policy":{"normalization":"NFC","case":"preserve","metric":"unit-grapheme-levenshtein","segmentation":"Intl.Segmenter","locale":"en","icu":"78.3","unicode":"17.0"},"stats":{"strategy":"bk-tree","uniqueTerms":18,"directLookups":0,"visitedPivots":10,"prunedPivots":8,"bypassedPivots":0,"prunedBranches":3,"totalMatches":1,"displayedMatches":1},"matches":[{"term":"👩‍🔧🇨🇳","frequency":4,"aliases":[{"spelling":"👩‍🔧🇨🇳","frequency":4}],"distance":1,"rank":1,"tieSize":1,"edits":[{"op":"replace","at":0,"from":"👩‍💻","to":"👩‍🔧"}]}],"trace":[{"pivot":"stoneware","distance":9,"branches":[{"edge":8,"child":"slip","visit":true},{"edge":7,"child":"slop","visit":false},{"edge":6,"child":"sinter","visit":false},{"edge":9,"child":"青瓷","visit":true}]},{"pivot":"青瓷","distance":2,"branches":[{"edge":1,"child":"白瓷","visit":true},{"edge":2,"child":"👩‍🔧🇨🇳","visit":true}]},{"pivot":"👩‍🔧🇨🇳","distance":1,"branches":[{"edge":1,"child":"👩‍🔧🇯🇵","visit":true}]},{"pivot":"👩‍🔧🇯🇵","distance":2,"branches":[]},{"pivot":"白瓷","distance":2,"branches":[{"edge":2,"child":"青磁","visit":true}]},{"pivot":"青磁","distance":2,"branches":[]},{"pivot":"slip","distance":4,"branches":[{"edge":4,"child":"glass","visit":true},{"edge":5,"child":"glazed","visit":true},{"edge":9,"child":"café glaze","visit":false}]},{"pivot":"glazed","distance":6,"branches":[{"edge":6,"child":"bisque","visit":true}]},{"pivot":"bisque","distance":6,"branches":[]},{"pivot":"glass","distance":5,"branches":[]}]}

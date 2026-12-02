@@ -1,0 +1,195 @@
+{
+  "title": "Gull Point Light",
+  "paper": "A4",
+  "panel_mm": [
+    150,
+    104
+  ],
+  "stations_mm": [
+    0,
+    12,
+    27,
+    44
+  ],
+  "open_width_mm": 162,
+  "flare_mm": 6,
+  "fin_mm": 5,
+  "eye_distance_mm": 215,
+  "frames": [
+    {
+      "card": 1,
+      "left_mm": 14.85,
+      "right_mm": 17.55,
+      "top_mm": 11.544,
+      "bottom_mm": 14.664
+    },
+    {
+      "card": 2,
+      "left_mm": 8.4,
+      "right_mm": 8.25,
+      "top_mm": 7.488,
+      "bottom_mm": 22.984
+    },
+    {
+      "card": 3,
+      "left_mm": 8.25,
+      "right_mm": 8.25,
+      "top_mm": 7.8,
+      "bottom_mm": 23.92
+    }
+  ],
+  "rail_flat_mm": 96.98859,
+  "fin_starts_mm": [
+    0.0,
+    26.97056,
+    56.17994,
+    86.98859
+  ],
+  "scores": [
+    {
+      "at_mm": 5.0,
+      "kind": "pinch"
+    },
+    {
+      "at_mm": 10.0,
+      "kind": "root"
+    },
+    {
+      "at_mm": 18.48528,
+      "kind": "elbow"
+    },
+    {
+      "at_mm": 26.97056,
+      "kind": "root"
+    },
+    {
+      "at_mm": 31.97056,
+      "kind": "pinch"
+    },
+    {
+      "at_mm": 36.97056,
+      "kind": "root"
+    },
+    {
+      "at_mm": 46.57525,
+      "kind": "elbow"
+    },
+    {
+      "at_mm": 56.17994,
+      "kind": "root"
+    },
+    {
+      "at_mm": 61.17994,
+      "kind": "pinch"
+    },
+    {
+      "at_mm": 66.17994,
+      "kind": "root"
+    },
+    {
+      "at_mm": 76.58426,
+      "kind": "elbow"
+    },
+    {
+      "at_mm": 86.98859,
+      "kind": "root"
+    },
+    {
+      "at_mm": 91.98859,
+      "kind": "pinch"
+    }
+  ],
+  "views": [
+    {
+      "view": "left",
+      "eye_offset_mm": -12,
+      "aperture_rays": 21594,
+      "leaked_rays": 0,
+      "light_leak_pct": 0.0,
+      "targets": [
+        {
+          "card": 2,
+          "name": "Spruce crown",
+          "visible_samples": 961,
+          "paper_samples": 961,
+          "visible_pct": 100.0
+        },
+        {
+          "card": 3,
+          "name": "Lantern room",
+          "visible_samples": 961,
+          "paper_samples": 961,
+          "visible_pct": 100.0
+        },
+        {
+          "card": 4,
+          "name": "Setting sun",
+          "visible_samples": 961,
+          "paper_samples": 961,
+          "visible_pct": 100.0
+        }
+      ]
+    },
+    {
+      "view": "centre",
+      "eye_offset_mm": 0,
+      "aperture_rays": 21594,
+      "leaked_rays": 0,
+      "light_leak_pct": 0.0,
+      "targets": [
+        {
+          "card": 2,
+          "name": "Spruce crown",
+          "visible_samples": 961,
+          "paper_samples": 961,
+          "visible_pct": 100.0
+        },
+        {
+          "card": 3,
+          "name": "Lantern room",
+          "visible_samples": 961,
+          "paper_samples": 961,
+          "visible_pct": 100.0
+        },
+        {
+          "card": 4,
+          "name": "Setting sun",
+          "visible_samples": 961,
+          "paper_samples": 961,
+          "visible_pct": 100.0
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "eye_offset_mm": 12,
+      "aperture_rays": 21594,
+      "leaked_rays": 0,
+      "light_leak_pct": 0.0,
+      "targets": [
+        {
+          "card": 2,
+          "name": "Spruce crown",
+          "visible_samples": 961,
+          "paper_samples": 961,
+          "visible_pct": 100.0
+        },
+        {
+          "card": 3,
+          "name": "Lantern room",
+          "visible_samples": 961,
+          "paper_samples": 961,
+          "visible_pct": 100.0
+        },
+        {
+          "card": 4,
+          "name": "Setting sun",
+          "visible_samples": 961,
+          "paper_samples": 961,
+          "visible_pct": 100.0
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}

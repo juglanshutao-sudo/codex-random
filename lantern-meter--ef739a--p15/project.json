@@ -1,0 +1,51 @@
+{
+  "batch_id": "20261202-ef739a",
+  "project_id": "20261202-ef739a-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "category": "D",
+  "core_mechanism": "节拍约束动态对齐与带重音的节奏点击轨编译",
+  "purpose": "诗歌与朗诵创作者",
+  "main_user_action": "按重轻音和休止编排多行朗诵练习",
+  "inputs_outputs": "标注音节与韵律模板→对齐谱及WAV练习轨",
+  "project_path": "lantern-meter--ef739a--p15",
+  "claim_event_id": "20261202-ef739a/P15/1",
+  "claim_sequence": 495,
+  "title": "朗诵拍谱",
+  "status": "研发验收通过",
+  "version": "V3",
+  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
+  "schema_version": "1.0",
+  "name": "Lantern Meter",
+  "form": "Python CLI",
+  "keywords": [
+    "诗歌",
+    "朗诵",
+    "重音",
+    "节拍",
+    "WAV"
+  ],
+  "entrypoint": "lantern_meter.py",
+  "run": "python3 lantern_meter.py examples/rain-listener.lm --lines 3-4 --count-in 3",
+  "verification": "python3 -B -m unittest -v",
+  "evidence": [
+    "evidence/v3-excerpt.txt",
+    "RESEARCH.md",
+    "evidence/v0.txt",
+    "evidence/v1-tests.txt",
+    "evidence/v1-audio.txt",
+    "evidence/night-ferry.txt",
+    "evidence/night-ferry.wav",
+    "evidence/rain-listener.txt",
+    "evidence/v2-tests.txt",
+    "evidence/v3-tests.txt"
+  ],
+  "summary": "选两句诗，跟着预备拍进入朗诵，在变速和整拍换气处逐帧核对练习轨。",
+  "demo": "evidence/night-ferry.wav",
+  "review": "../_lab/batches/20261202-ef739a/reviews/P15/README.md",
+  "validated_source_commit": "b3cb114f7ca03eb239513ba5947b939d964193ef",
+  "verification_evidence": "evidence/v3-excerpt.txt",
+  "independent_reviewers": [
+    "p04"
+  ]
+}

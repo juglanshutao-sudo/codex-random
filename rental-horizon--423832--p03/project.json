@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-423832b170",
+  "project_id": "20261201-423832b170-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "project_path": "rental-horizon--423832--p03",
+  "title": "Rental Horizon",
+  "category": "G",
+  "purpose": "算法学生检验未知期限的租买停止规则",
+  "main_user_action": "算法学生检验未知期限的租买停止规则",
+  "core_mechanism": "离散随机停止分布、极小极大对偶与自适应反例",
+  "inputs_outputs": "买入成本与期限 → 精确竞争比和尾风险",
+  "exploratory": true,
+  "version": "V3",
+  "status": "研发与独立复验通过",
+  "verified_code_commit": "d6c1f6872433ab69909949a73b7d5c05846952f2",
+  "verified_files": {
+    "evidence/demo.txt": "de55d7968e8def9df54d7c7e4dc3e149b62c7e2efda19433c78362d709537bb3",
+    "evidence/reverse-b16.csv": "b5887ddedd94c50fec78eb47436b71c607b6bb94fdc0028ee8954ddb32880538",
+    "evidence/reverse-b16.txt": "ee343b4508342461c2502d09cb1fb4b5cc4b2209fff4920ad8df59ec88773c73",
+    "evidence/reverse-b2.csv": "877365063548aa8e9dbacc7300f82693317a392b114671cc00aa54263e065d03",
+    "evidence/reverse-b2.txt": "1a9eb5d5b571f3f8306a93607ebc4959e1d485300f2d1f9e0673f0796aad65b1",
+    "evidence/run/certificate.csv": "7b230b2343faa2635ee5e9d9b5dc2488fdb419fbf5659f48fbb258756b721bc8",
+    "evidence/run/coupling.csv": "2fa31d41f0812e74792c8dd4d65efa09e172aa348cb5d649d10658c71f852aa1",
+    "evidence/run/fixed.csv": "e4743fb769fdd14f1e63f384db4f426d488193ae6bea690b267b07e103640d60",
+    "evidence/run/hard_inputs.csv": "b84353a7734cb82507921659fcec909fc4af43f3620ffd4cd8c46f814d7dd684",
+    "evidence/run/purchase.csv": "cdb232cccadce72e021d45f4dbf3d5538d4bd6fbe15abd57fdb46bd93d2b776e",
+    "evidence/run/summary.csv": "0e99fd1b18a61651583c0a80bcc1ae01c3180f2276fabc2e0ffeddb69c13fd21",
+    "evidence/v0.txt": "23103005f6838b3c6b65a9111e4df56b6cef346d75fbc68efbdbd1ddb332f3cb",
+    "evidence/v0_probe.py": "b77b8a7ce032db4998335c5a12d9c7726ebd003566696811c6ee1f6f37161970",
+    "rental.py": "5eb7ee51ffcda7422887cc757790e183c9fe121547306d02790ca0082bef1597",
+    "test_rental.py": "d619e7ba35994ce80847b2ea71e3ce47b91c163cf09a03bdb0d540daa4d3b444"
+  },
+  "demo": "evidence/demo.txt",
+  "run": "python rental.py inspect --buy 4 --horizon 2",
+  "review": "REVIEW.md",
+  "test_command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "-v"
+  ],
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p04",
+      "role": "literature",
+      "path": "_lab/batches/20261201-423832b170/reviews/P03-literature.md"
+    },
+    {
+      "reviewer": "/root/p05",
+      "role": "method",
+      "path": "_lab/batches/20261201-423832b170/reviews/P03-method.md"
+    },
+    {
+      "reviewer": "/root/p06",
+      "role": "repro",
+      "path": "_lab/batches/20261201-423832b170/reviews/P03-repro.md"
+    }
+  ],
+  "demand_evidence": null
+}

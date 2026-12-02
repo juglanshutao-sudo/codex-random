@@ -1,0 +1,45 @@
+test_mutual_energy_and_load_work (test_work.WorkComparison.test_mutual_energy_and_load_work) ... FAIL
+test_self_work_converts_kN (test_work.WorkComparison.test_self_work_converts_kN) ... FAIL
+test_unknown_work_case (test_work.WorkComparison.test_unknown_work_case) ... ERROR
+
+======================================================================
+ERROR: test_unknown_work_case (test_work.WorkComparison.test_unknown_work_case)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/frame-lattice--c1d9afb7--p16/tests/test_work.py", line 40, in test_unknown_work_case
+    self.assertIn("typo",json.loads(out)["message"])
+                         ^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+FAIL: test_mutual_energy_and_load_work (test_work.WorkComparison.test_mutual_energy_and_load_work)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/frame-lattice--c1d9afb7--p16/tests/test_work.py", line 11, in test_mutual_energy_and_load_work
+    self.assertEqual(code,0,out)
+AssertionError: 2 != 0 : usage: lattice.py [-h] [--case CASE] model
+lattice.py: error: unrecognized arguments: --work east west
+
+
+======================================================================
+FAIL: test_self_work_converts_kN (test_work.WorkComparison.test_self_work_converts_kN)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/frame-lattice--c1d9afb7--p16/tests/test_work.py", line 32, in test_self_work_converts_kN
+    self.assertEqual(code,0,out)
+AssertionError: 2 != 0 : usage: lattice.py [-h] [--case CASE] model
+lattice.py: error: unrecognized arguments: --work east east
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.284s
+
+FAILED (failures=2, errors=1)

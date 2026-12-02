@@ -1,0 +1,106 @@
+{
+  "method": "normal separation over each pair of adjacent contours at one-degree steps; 360 px wide, DPR 1",
+  "rows": [
+    {
+      "study": "relay",
+      "density": 15,
+      "minimum_pitch_at_360px": 4.58,
+      "default": false
+    },
+    {
+      "study": "relay",
+      "density": 23,
+      "minimum_pitch_at_360px": 2.99,
+      "default": true
+    },
+    {
+      "study": "relay",
+      "density": 28,
+      "minimum_pitch_at_360px": 2.46,
+      "default": false
+    },
+    {
+      "study": "relay",
+      "density": 56,
+      "minimum_pitch_at_360px": 1.23,
+      "default": false
+    },
+    {
+      "study": "shoal",
+      "density": 15,
+      "minimum_pitch_at_360px": 3.06,
+      "default": false
+    },
+    {
+      "study": "shoal",
+      "density": 21,
+      "minimum_pitch_at_360px": 2.18,
+      "default": true
+    },
+    {
+      "study": "shoal",
+      "density": 23,
+      "minimum_pitch_at_360px": 1.99,
+      "default": false
+    },
+    {
+      "study": "shoal",
+      "density": 28,
+      "minimum_pitch_at_360px": 1.64,
+      "default": false
+    },
+    {
+      "study": "shoal",
+      "density": 56,
+      "minimum_pitch_at_360px": 0.82,
+      "default": false
+    },
+    {
+      "study": "eddy",
+      "density": 15,
+      "minimum_pitch_at_360px": 3.58,
+      "default": false
+    },
+    {
+      "study": "eddy",
+      "density": 20,
+      "minimum_pitch_at_360px": 2.68,
+      "default": true
+    },
+    {
+      "study": "eddy",
+      "density": 23,
+      "minimum_pitch_at_360px": 2.33,
+      "default": false
+    },
+    {
+      "study": "eddy",
+      "density": 28,
+      "minimum_pitch_at_360px": 1.91,
+      "default": false
+    },
+    {
+      "study": "eddy",
+      "density": 56,
+      "minimum_pitch_at_360px": 0.96,
+      "default": false
+    }
+  ],
+  "sampled_grating": [
+    {
+      "pitch_px": 2.8,
+      "source_cycles_per_pixel": 0.357,
+      "sampled_cycles_per_pixel": 0.357
+    },
+    {
+      "pitch_px": 2,
+      "source_cycles_per_pixel": 0.5,
+      "sampled_cycles_per_pixel": 0.499
+    },
+    {
+      "pitch_px": 1.5,
+      "source_cycles_per_pixel": 0.667,
+      "sampled_cycles_per_pixel": 0.333
+    }
+  ]
+}

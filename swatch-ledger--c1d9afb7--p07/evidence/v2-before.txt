@@ -1,0 +1,69 @@
+..FFFFFFFF.
+======================================================================
+FAIL: test_high_precision_antipodal_fixtures (test_colour.ColourDifferenceTests.test_high_precision_antipodal_fixtures) (left=(50, -40.0, 20.0), right=(50, 40.0, -19.999999999999996))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/swatch-ledger--c1d9afb7--p07/tests/test_colour.py", line 37, in test_high_precision_antipodal_fixtures
+    self.assertAlmostEqual(delta_e_00(left, right), float(row["delta_e_00"]), delta=2e-12)
+AssertionError: 44.65751830490687 != 63.82885142046347 within 2e-12 delta (19.1713331155566 difference)
+
+======================================================================
+FAIL: test_high_precision_antipodal_fixtures (test_colour.ColourDifferenceTests.test_high_precision_antipodal_fixtures) (left=(50, 40.0, -19.999999999999996), right=(50, -40.0, 20.0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/swatch-ledger--c1d9afb7--p07/tests/test_colour.py", line 37, in test_high_precision_antipodal_fixtures
+    self.assertAlmostEqual(delta_e_00(left, right), float(row["delta_e_00"]), delta=2e-12)
+AssertionError: 44.65751830490687 != 63.82885142046347 within 2e-12 delta (19.1713331155566 difference)
+
+======================================================================
+FAIL: test_high_precision_antipodal_fixtures (test_colour.ColourDifferenceTests.test_high_precision_antipodal_fixtures) (left=(50, -40.0, 20.0), right=(50, 40.0, -19.9999999999999))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/swatch-ledger--c1d9afb7--p07/tests/test_colour.py", line 37, in test_high_precision_antipodal_fixtures
+    self.assertAlmostEqual(delta_e_00(left, right), float(row["delta_e_00"]), delta=2e-12)
+AssertionError: 44.65751830490688 != 63.82885142046346 within 2e-12 delta (19.17133311555658 difference)
+
+======================================================================
+FAIL: test_high_precision_antipodal_fixtures (test_colour.ColourDifferenceTests.test_high_precision_antipodal_fixtures) (left=(50, 40.0, -19.9999999999999), right=(50, -40.0, 20.0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/swatch-ledger--c1d9afb7--p07/tests/test_colour.py", line 37, in test_high_precision_antipodal_fixtures
+    self.assertAlmostEqual(delta_e_00(left, right), float(row["delta_e_00"]), delta=2e-12)
+AssertionError: 44.65751830490688 != 63.82885142046346 within 2e-12 delta (19.17133311555658 difference)
+
+======================================================================
+FAIL: test_high_precision_antipodal_fixtures (test_colour.ColourDifferenceTests.test_high_precision_antipodal_fixtures) (left=(50, 12.0, 31.0), right=(50, -24.0, -62.0000000000001))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/swatch-ledger--c1d9afb7--p07/tests/test_colour.py", line 37, in test_high_precision_antipodal_fixtures
+    self.assertAlmostEqual(delta_e_00(left, right), float(row["delta_e_00"]), delta=2e-12)
+AssertionError: 49.09490301878809 != 46.89326889564615 within 2e-12 delta (2.201634123141936 difference)
+
+======================================================================
+FAIL: test_high_precision_antipodal_fixtures (test_colour.ColourDifferenceTests.test_high_precision_antipodal_fixtures) (left=(50, -24.0, -62.0000000000001), right=(50, 12.0, 31.0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/swatch-ledger--c1d9afb7--p07/tests/test_colour.py", line 37, in test_high_precision_antipodal_fixtures
+    self.assertAlmostEqual(delta_e_00(left, right), float(row["delta_e_00"]), delta=2e-12)
+AssertionError: 49.09490301878809 != 46.89326889564615 within 2e-12 delta (2.201634123141936 difference)
+
+======================================================================
+FAIL: test_high_precision_antipodal_fixtures (test_colour.ColourDifferenceTests.test_high_precision_antipodal_fixtures) (left=(50, 12.0, 31.0), right=(50, -24.0, -62.00000000000001))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/swatch-ledger--c1d9afb7--p07/tests/test_colour.py", line 37, in test_high_precision_antipodal_fixtures
+    self.assertAlmostEqual(delta_e_00(left, right), float(row["delta_e_00"]), delta=2e-12)
+AssertionError: 49.09490301878807 != 46.89326889564614 within 2e-12 delta (2.201634123141929 difference)
+
+======================================================================
+FAIL: test_high_precision_antipodal_fixtures (test_colour.ColourDifferenceTests.test_high_precision_antipodal_fixtures) (left=(50, -24.0, -62.00000000000001), right=(50, 12.0, 31.0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/swatch-ledger--c1d9afb7--p07/tests/test_colour.py", line 37, in test_high_precision_antipodal_fixtures
+    self.assertAlmostEqual(delta_e_00(left, right), float(row["delta_e_00"]), delta=2e-12)
+AssertionError: 49.09490301878807 != 46.89326889564614 within 2e-12 delta (2.201634123141929 difference)
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.003s
+
+FAILED (failures=8)

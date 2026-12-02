@@ -1,0 +1,146 @@
+{
+  "browser": "156.0.8078.79",
+  "offline": true,
+  "transport": "standalone SVG documents intercepted locally",
+  "served_local_documents": [
+    "loop.svg",
+    "contact.svg",
+    "loop.svg"
+  ],
+  "remote_requests": [],
+  "track_matrices": {
+    "0": {
+      "shadow-far-crane": [
+        1.20902,
+        0.14845,
+        -0.14845,
+        1.20902,
+        981.34485,
+        346.06033
+      ],
+      "shadow-near-crane": [
+        1.69766,
+        -0.39194,
+        0.39194,
+        1.69766,
+        225.65854,
+        294.13416
+      ]
+    },
+    "1.35": {
+      "shadow-far-crane": [
+        1.26625,
+        -0.26915,
+        0.26915,
+        1.26625,
+        973.55737,
+        300.89343
+      ],
+      "shadow-near-crane": [
+        1.83405,
+        0.03201,
+        -0.03201,
+        1.83405,
+        353.5361,
+        299.30722
+      ]
+    },
+    "2.62": {
+      "shadow-far-crane": [
+        1.50676,
+        0.0263,
+        -0.0263,
+        1.50676,
+        898.48706,
+        255.36728
+      ],
+      "shadow-near-crane": [
+        1.88723,
+        0.09891,
+        -0.09891,
+        1.88723,
+        584.33112,
+        293.26382
+      ]
+    },
+    "4.1": {
+      "shadow-far-crane": [
+        1.57291,
+        -0.02745,
+        0.02745,
+        1.57291,
+        806.03448,
+        341.11227
+      ],
+      "shadow-near-crane": [
+        1.74949,
+        -0.50166,
+        0.50166,
+        1.74949,
+        671.52228,
+        235.09721
+      ]
+    },
+    "5.35": {
+      "shadow-far-crane": [
+        1.31384,
+        -0.30332,
+        0.30332,
+        1.31384,
+        835.49213,
+        371.80569
+      ],
+      "shadow-near-crane": [
+        1.76961,
+        0.0618,
+        -0.0618,
+        1.76961,
+        442.61163,
+        283.57712
+      ]
+    },
+    "6.75": {
+      "shadow-far-crane": [
+        1.19482,
+        0.10453,
+        -0.10453,
+        1.19482,
+        923.74213,
+        329.8147
+      ],
+      "shadow-near-crane": [
+        1.73371,
+        0.03026,
+        -0.03026,
+        1.73371,
+        208.32243,
+        323
+      ]
+    }
+  },
+  "seam_max_matrix_delta": 0.0,
+  "seam_delta_plus_minus_1ms": 0.11225891,
+  "contact_vs_animation_max_matrix_delta": 0.00021362,
+  "changed_pixel_bbox_t0_to_t2_62": [
+    0,
+    67,
+    1077,
+    450
+  ],
+  "reduced_motion_first_frame_different_pixels": 410,
+  "reduced_motion_stationary": true,
+  "reduced_motion_first_pose_matrix_delta": 0.0,
+  "depth_stress": {
+    "analytic_midpoint_scale": 11.636363636363637,
+    "v1_base_grid_midpoint_scale": 35.2,
+    "chromium_midpoint_scale": 11.636463165283203,
+    "midpoint_relative_error_percent": 0.0008553266525240799,
+    "probes": 251,
+    "peak_corner_error_px": 0.4924816607151826,
+    "peak_error_at_s": 0.692,
+    "compiler_diagnostics": [
+      "Projection bound 0.4926 px (tolerance 0.5 px), 23 adaptive samples",
+      "Base grid bound 42.32 px for 'square' at 0\u20130.24s"
+    ]
+  }
+}

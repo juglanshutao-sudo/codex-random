@@ -1,0 +1,55 @@
+engine.js: OK
+app.js: OK
+index.html: OK
+style.css: OK
+tools/probe.cjs: OK
+tools/check.cjs: OK
+tools/play.py: OK
+verify.sh: OK
+evidence/run.json: OK
+evidence/campaign.json: OK
+evidence/desktop.png: OK
+evidence/mobile.png: OK
+evidence/comparison.png: OK
+evidence/finish.png: OK
+188 opening continuations independently scored; draw, blocked, capped, collisions, minimax, replay corruption and full campaign verified
+314 proposals checked against independent reply and immediate-block enumeration
+{
+  "browser": "151.0.7922.34",
+  "transport": "Playwright route.fulfill / HTTP",
+  "origin": "http://rack.test",
+  "refreshRestoration": true,
+  "desktop": [
+    1280,
+    850
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "mobileDocumentWidth": 390,
+  "positionFontPx": 11,
+  "opponentReplies": [
+    "位置 04 → 03 → 02 · 逆时针 · 齿距 1\n得 25 分，朱红合计 39，距目标 0",
+    "位置 02 → 03 → 04 · 顺时针 · 齿距 1\n得 24 分，朱红合计 38，距目标 1"
+  ],
+  "immediateLocks": [
+    "位置 02 → 04 → 06 · 顺时针 · 齿距 2\n采用预览 · 距目标 6 · 靛蓝胜",
+    "位置 04 → 06 → 08 · 顺时针 · 齿距 2\n采用预览 · 距目标 9 · 靛蓝胜",
+    "位置 06 → 04 → 02 · 逆时针 · 齿距 2\n采用预览 · 距目标 5 · 靛蓝胜",
+    "位置 08 → 06 → 04 · 逆时针 · 齿距 2\n采用预览 · 距目标 10 · 靛蓝胜"
+  ],
+  "adoptedLock": "06 → 04 → 02",
+  "exportedTurns": [
+    4,
+    3,
+    4
+  ],
+  "result": "战役结束 · 朱红获胜。靛蓝 0 / 朱红 6",
+  "finalScores": [
+    53,
+    26
+  ],
+  "replaySteps": 13,
+  "uncaughtErrors": []
+}

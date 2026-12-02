@@ -1,0 +1,64 @@
+{
+  "format": "trace-breaks/1",
+  "source_sha256": "7c624f58f0675d00f780e258f0004ae7868429c8c9e577f38afda2974b507fe6",
+  "policy": {
+    "seconds": 60.0,
+    "meters": 200.0,
+    "comparison": "strictly-greater",
+    "earth_radius_m": 6371008.8
+  },
+  "tracks": [
+    {
+      "name": "2020-12-18 07:24:29",
+      "segments": [
+        {
+          "points": 104,
+          "retain_segment": false
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "candidates": [
+    {
+      "id": "T1.S1.P32",
+      "before": {
+        "lat": "45.2762353420",
+        "lon": "13.7142698094",
+        "time": "2020-12-18T06:17:48Z"
+      },
+      "after": {
+        "lat": "45.2783617470",
+        "lon": "13.7160487846",
+        "time": "2020-12-18T06:17:59Z"
+      },
+      "distance_m": 274.3761566905043,
+      "elapsed_s": "11",
+      "reasons": [
+        "distance-gap"
+      ],
+      "retain_segment": false,
+      "decision": "cut"
+    },
+    {
+      "id": "T1.S1.P33",
+      "before": {
+        "lat": "45.2783617470",
+        "lon": "13.7160487846",
+        "time": "2020-12-18T06:17:59Z"
+      },
+      "after": {
+        "lat": "45.2798055299",
+        "lon": "13.7177372351",
+        "time": "2020-12-18T06:18:07Z"
+      },
+      "distance_m": 207.9096894652334,
+      "elapsed_s": "8",
+      "reasons": [
+        "distance-gap"
+      ],
+      "retain_segment": false,
+      "decision": "keep"
+    }
+  ]
+}

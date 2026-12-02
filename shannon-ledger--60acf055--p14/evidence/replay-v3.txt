@@ -1,0 +1,55 @@
+$ python3 -B ledger.py examples/release-gate.json --order 'waiver, signed, logged, complete'
+L = complete & (signed | waiver)
+R = (complete & signed) | waiver
+Universe: 16 assignments
+
+Order: waiver < signed < logged < complete
+Different
+function     root   decisions   models
+left            7           3   6
+right           8           3   10
+difference     10           2   4
+Distinct allocated decisions: 9; Apply cache entries: 15
+Witness: waiver=1 signed=0 logged=0 complete=0  =>  L=0, R=1
+[exit 0]
+
+$ python3 -B stages/v2_replay.pyz evidence/release-gate.report.json
+Report matches recomputation: 2 completed, 0 resource-limited.
+[exit 0]
+
+$ python3 -B replay.py evidence/release-gate.report.json --run 1 --count difference
+Report matches recomputation: 2 completed, 0 resource-limited.
+Run 1: logged < complete < signed < waiver
+saved witness: logged=0 complete=0 signed=0 waiver=1
+  original formulas: L=0 R=1 XOR=1
+  left path: #6[complete=0] -> 0
+  right path: #8[complete=0] -> #4[waiver=1] -> 1
+  difference path: #9[complete=0] -> #4[waiver=1] -> 1
+difference model count (level 4 terminals: false=0, true=1)
+  #4 waiver: 0 * 2^0 (low #0) + 1 * 2^0 (high #1) = 1
+  #9 complete: 1 * 2^1 (low #4) + 0 * 2^2 (high #0) = 2
+  free before root: 1; 2 * 2^1 = 4 models
+[exit 0]
+
+$ python3 -B replay.py evidence/release-gate.report.json --run 1 --assignment examples/release-assignment.json
+Report matches recomputation: 2 completed, 0 resource-limited.
+Run 1: logged < complete < signed < waiver
+supplied assignment: logged=0 complete=1 signed=0 waiver=1
+  original formulas: L=1 R=1 XOR=0
+  left path: #6[complete=1] -> #5[signed=0] -> #4[waiver=1] -> 1
+  right path: #8[complete=1] -> #5[signed=0] -> #4[waiver=1] -> 1
+  difference path: #9[complete=1] -> 0
+[exit 0]
+
+Change the saved left witness value from false to 0 and pipe the edited record to stdin.
+$ python3 -B replay.py -
+replay error: runs[0].counterexample.left: expected bool, got int
+[exit 2]
+
+Generate an order-limited word-equality report, then pipe it to replay.
+$ python3 -B replay.py - --run 2
+Report matches recomputation: 1 completed, 1 resource-limited.
+Run 2: x0 < x1 < x2 < x3 < x4 < y0 < y1 < y2 < y3 < y4
+  graph unavailable: node budget 100 exhausted
+[exit 0]
+

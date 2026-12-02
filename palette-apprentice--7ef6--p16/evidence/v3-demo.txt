@@ -1,0 +1,20 @@
+8/8 swatches · seed 16
+Lab ΔE76 assignment · source-color medoids
+    1  #FFBF67  locked
+    2  #101826  locked
+    3  #C8896D  free
+    4  #664E61  free
+    5  #1B2C40  free
+    6  #9D665E  free
+    7  #3A3B51  free
+    8  #805664  free
+Reference Lab SSE (×256²) 27,824,535,610 · attempt 3
+method                 RGB RMSE  mean ΔE76   used
+transfer                  8.256      3.543      8
+fixed_rgb_grid           77.958     32.307      3
+pillow_median_cut         9.406      3.985      8
+method                 RGB RMSE  mean ΔE76   used
+transfer                 86.097     51.835      6
+fixed_rgb_grid           84.698     39.616      4
+pillow_median_cut        21.163      9.322      8
+Distance plate → examples/perceptual/distance-plate.png

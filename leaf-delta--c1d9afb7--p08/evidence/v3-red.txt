@@ -1,0 +1,73 @@
+....FFFFE
+======================================================================
+ERROR: test_requires_an_external_check_and_valid_pin (test_verify.Verify.test_requires_an_external_check_and_valid_pin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_verify.py", line 82, in test_requires_an_external_check_and_valid_pin
+    self.result(code=2,status="invalid_request")
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_verify.py", line 26, in result
+    data = json.loads(result.stdout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+FAIL: test_added_missing_and_retargeted_paths (test_verify.Verify.test_added_missing_and_retargeted_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_verify.py", line 46, in test_added_missing_and_retargeted_paths
+    change = self.result("--tree",self.tree,code=1,status="tree_changed")["first_difference"]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_verify.py", line 25, in result
+    self.assertEqual(result.returncode, code, result.stderr)
+AssertionError: 2 != 1 : usage: leafdelta.py [-h] {scan,diff} ...
+leafdelta.py: error: argument command: invalid choice: 'verify' (choose from scan, diff)
+
+
+======================================================================
+FAIL: test_changes_during_scan_and_vanished_tree (test_verify.Verify.test_changes_during_scan_and_vanished_tree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_verify.py", line 89, in test_changes_during_scan_and_vanished_tree
+    worker.wait_at_gate()
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_publication.py", line 50, in wait_at_gate
+    raise AssertionError("real worker did not reach filesystem operation")
+AssertionError: real worker did not reach filesystem operation
+
+======================================================================
+FAIL: test_external_reference_then_live_directory (test_verify.Verify.test_external_reference_then_live_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_verify.py", line 31, in test_external_reference_then_live_directory
+    outcome = self.result("--root", self.pin, "--tree", self.tree, code=0, status="verified")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_verify.py", line 25, in result
+    self.assertEqual(result.returncode, code, result.stderr)
+AssertionError: 2 != 0 : usage: leafdelta.py [-h] {scan,diff} ...
+leafdelta.py: error: argument command: invalid choice: 'verify' (choose from scan, diff)
+
+
+======================================================================
+FAIL: test_pin_checked_before_live_io_and_damage_is_distinct (test_verify.Verify.test_pin_checked_before_live_io_and_damage_is_distinct)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_verify.py", line 70, in test_pin_checked_before_live_io_and_damage_is_distinct
+    outcome = self.result("--root",self.pin,"--tree",self.work/"absent",
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_verify.py", line 25, in result
+    self.assertEqual(result.returncode, code, result.stderr)
+AssertionError: 2 != 3 : usage: leafdelta.py [-h] {scan,diff} ...
+leafdelta.py: error: argument command: invalid choice: 'verify' (choose from scan, diff)
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.761s
+
+FAILED (failures=4, errors=1)

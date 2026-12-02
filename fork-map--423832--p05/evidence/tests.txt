@@ -1,0 +1,17 @@
+test_cli_json_and_exit (test_forkmap.IntakeTests.test_cli_json_and_exit) ... ok
+test_corrupt_compressed_member_is_local (test_forkmap.IntakeTests.test_corrupt_compressed_member_is_local) ... ok
+test_directory_orphan_and_ambiguous (test_forkmap.IntakeTests.test_directory_orphan_and_ambiguous) ... ok
+test_mac_metadata_layout (test_forkmap.IntakeTests.test_mac_metadata_layout) ... ok
+test_name_variants_are_hints_and_symlinks_are_unavailable (test_forkmap.IntakeTests.test_name_variants_are_hints_and_symlinks_are_unavailable) ... ok
+test_reference_file_and_directory (test_forkmap.IntakeTests.test_reference_file_and_directory) ... ok
+test_bounds_id_and_version (test_forkmap.StructuralTests.test_bounds_id_and_version) ... ok
+test_damaged_directory (test_forkmap.StructuralTests.test_damaged_directory) ... ok
+test_empty_resource_at_eof (test_forkmap.StructuralTests.test_empty_resource_at_eof) ... ok
+test_nested_overlap_and_duplicate (test_forkmap.StructuralTests.test_nested_overlap_and_duplicate) ... ok
+test_out_of_order_adjacent_ranges (test_forkmap.StructuralTests.test_out_of_order_adjacent_ranges) ... ok
+test_single_stream_hashes_an_interior_fork_across_blocks (test_forkmap.StructuralTests.test_single_stream_hashes_an_interior_fork_across_blocks) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.144s
+
+OK

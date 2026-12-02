@@ -1,0 +1,20 @@
+{
+  "schema": "suiteshift/1",
+  "target": "liblzma-dev",
+  "architecture": "amd64",
+  "essential": "ignore",
+  "input_sha256": [
+    "ea7d603cae11e1f81129da2ea12c81526ff0e0904e215124ca687521866876c2",
+    "bdcda1ebaa3f6b7cbc28e2c16b7ca6de9fbcbc6a0735dbf806be08f4e486b005"
+  ],
+  "apply": [
+    "liblzma5"
+  ],
+  "result": {
+    "ok": false,
+    "reason_samples": [
+      "liblzma-dev requires liblzma5 (= 5.4.1-1+deb12u1); no candidate"
+    ],
+    "states": 1
+  }
+}

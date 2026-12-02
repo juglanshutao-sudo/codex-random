@@ -1,0 +1,71 @@
+Certificate format version 1.1 mode: [debug]
+
+Processing VAR section...
+
+Processing INT section...
+
+Processing OBJ section...
+compactified vector with entries 1 and size 1
+
+Processing CON section...
+compactified vector with entries 2 1 and size 2
+compactified vector with entries 2 1 and size 2
+compactified vector with entries -2 1 and size 2
+compactified vector with entries -2 1 and size 2
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+
+Processing RTP section...
+compactified vector with entries 1 and size 1
+Need to verify optimal value range [1, 1].
+
+Processing SOL section...
+checking solution witness
+compactified vector with entries 1 and size 1
+   objval = 1
+Best objval: 1
+Successfully checked solution for feasibility.
+
+Processing DER section...
+numberOfDerivations = 8
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+Warning: non-ascending indices for unused. This may be intentional, but could also indicate an error.
+reading linear combination
+multiplying 1 * floor( ( 1 ) cost >= -8 ( -8 )
+ ) 
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+reading linear combination
+multiplying 1 * early( 2 ( 2 ) shift + ( 1 ) cost >= 1 ( 1 )
+ ) 
+multiplying -2 * left( Is assumption: ( 1 ) shift <= 0 ( 0 )
+ ) 
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+reading linear combination
+multiplying 1 * unused( ( 1 ) cost >= -9 ( -9 )
+ ) 
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+reading linear combination
+multiplying 1 * late(  - 2 ( -2 ) shift + ( 1 ) cost >= -1 ( -1 )
+ ) 
+multiplying 2 * right( Is assumption: ( 1 ) shift >= 1 ( 1 )
+ ) 
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+compactified vector with entries 1 and size 1
+
+Terminated after 6 derivations.
+Best objval over all solutions: 1
+Successfully verified optimal value range [1, 1].
+
+Completed in 0.00028899999999999998 seconds (CPU)

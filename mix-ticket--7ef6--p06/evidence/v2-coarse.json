@@ -1,0 +1,63 @@
+{
+  "name": "Coarse build",
+  "pieces": 1,
+  "piece_g": "8",
+  "scale_g": "1",
+  "target_g": "8",
+  "actual_g": "8",
+  "residual_g": "0",
+  "realized_piece_mean_g": "8",
+  "division": [
+    {
+      "count": 1,
+      "piece_g": "8"
+    }
+  ],
+  "minimum_row_units": 8,
+  "row_absolute_error_g": "2",
+  "preferment_water_pct": "150",
+  "realized_preferment_water_pct": "100",
+  "transfer_g": "2",
+  "final_additions_g": "6",
+  "water_pct": "100",
+  "realized_water_pct": "100",
+  "rows": [
+    {
+      "stage": "preferment",
+      "ingredient": "Flour",
+      "kind": "flour",
+      "units": 1,
+      "weigh_g": "1",
+      "ideal_g": "0.4",
+      "delta_g": "0.6"
+    },
+    {
+      "stage": "preferment",
+      "ingredient": "Water",
+      "kind": "water",
+      "units": 1,
+      "weigh_g": "1",
+      "ideal_g": "0.6",
+      "delta_g": "0.4"
+    },
+    {
+      "stage": "final",
+      "ingredient": "Flour",
+      "kind": "flour",
+      "units": 3,
+      "weigh_g": "3",
+      "ideal_g": "3.6",
+      "delta_g": "-0.6"
+    },
+    {
+      "stage": "final",
+      "ingredient": "Water",
+      "kind": "water",
+      "units": 3,
+      "weigh_g": "3",
+      "ideal_g": "3.4",
+      "delta_g": "-0.4"
+    }
+  ],
+  "warnings": []
+}

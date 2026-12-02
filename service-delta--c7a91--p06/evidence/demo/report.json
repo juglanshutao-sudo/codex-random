@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "scope": "route_id + direction_id + first stop departure on service date",
+  "fully_comparable": false,
+  "inputs": {
+    "before": {
+      "name": "before",
+      "publisher": "Fictional Harbour",
+      "version": "before",
+      "timezones": [
+        "Europe/London"
+      ],
+      "coverage_basis": "feed_info.txt",
+      "first_day": "2026-12-24",
+      "last_day": "2026-12-26",
+      "zip_sha256": null,
+      "tables_sha256": {
+        "calendar.txt": "2f83c35f760ded83921cff0fcf36282547b7f95771b255dfbc56b7b10d90059c",
+        "calendar_dates.txt": "52897dfce61a774d2eb931bc38153c42ff596ade1bc2178f959f0a90874fc618",
+        "feed_info.txt": "95a047005cc674fd2a6c96d2ce731fe7821922a79ad59004039a7b79f1bfff09",
+        "trips.txt": "8b779997303865a4bcabea7cdb9a3b213f492f1800c03407a2bbd7236b087c3d",
+        "stop_times.txt": "454e12b49b31eed5add5d816990df3f2fdb569b86600e6fbee73c14b0341bb23",
+        "frequencies.txt": "a484f458529b185358573aec8298dba88b972a4a0f4c80f36c8f44dba2829b8c",
+        "agency.txt": "b26508e3d96ddbfbd4f029a708e95c7c2597344d77ccc88946478649faac65f1"
+      },
+      "trip_count": 4
+    },
+    "after": {
+      "name": "after.zip",
+      "publisher": "Fictional Harbour",
+      "version": "after",
+      "timezones": [
+        "Europe/London"
+      ],
+      "coverage_basis": "feed_info.txt",
+      "first_day": "2026-12-24",
+      "last_day": "2026-12-27",
+      "zip_sha256": "6f54495100b8c5fdc820174a585427f5628b38e9e0899438f34ba12c6b2e72f0",
+      "tables_sha256": {
+        "calendar.txt": "2f83c35f760ded83921cff0fcf36282547b7f95771b255dfbc56b7b10d90059c",
+        "calendar_dates.txt": "23ea56dbade4108595f07816c0930d89f0d33cfff85d92f40a24b5aa4be3ce95",
+        "feed_info.txt": "a87b296f6d18353b9395e95d3f7e55c384ea347ccba942eb514146e636ec3d3f",
+        "trips.txt": "a85290d44a7c5b8890d7983c337a997d99dc4411973ee5187b009cca693b24a2",
+        "stop_times.txt": "c56f00e1a5176c67f041634e36c80f7afd1cdcf4d11dda5c56b8deb56ae3dcfe",
+        "frequencies.txt": "a484f458529b185358573aec8298dba88b972a4a0f4c80f36c8f44dba2829b8c",
+        "agency.txt": "b26508e3d96ddbfbd4f029a708e95c7c2597344d77ccc88946478649faac65f1"
+      },
+      "trip_count": 5
+    }
+  },
+  "coverage": [
+    {
+      "date": "2026-12-24",
+      "before": true,
+      "after": true,
+      "status": "overlap"
+    },
+    {
+      "date": "2026-12-25",
+      "before": true,
+      "after": true,
+      "status": "overlap"
+    },
+    {
+      "date": "2026-12-26",
+      "before": true,
+      "after": true,
+      "status": "overlap"
+    },
+    {
+      "date": "2026-12-27",
+      "before": false,
+      "after": true,
+      "status": "after_only"
+    }
+  ],
+  "summary": [
+    {
+      "date": "2026-12-24",
+      "route": "H",
+      "direction": "0",
+      "status": "compared",
+      "before": 1,
+      "after": 1,
+      "matched": 1,
+      "removed": 0,
+      "added": 0,
+      "net": 0
+    },
+    {
+      "date": "2026-12-25",
+      "route": "H",
+      "direction": "0",
+      "status": "compared",
+      "before": 2,
+      "after": 2,
+      "matched": 1,
+      "removed": 1,
+      "added": 1,
+      "net": 0
+    },
+    {
+      "date": "2026-12-25",
+      "route": "H",
+      "direction": "1",
+      "status": "compared",
+      "before": 1,
+      "after": 1,
+      "matched": 0,
+      "removed": 1,
+      "added": 1,
+      "net": 0
+    },
+    {
+      "date": "2026-12-26",
+      "route": "H",
+      "direction": "0",
+      "status": "compared",
+      "before": 1,
+      "after": 1,
+      "matched": 1,
+      "removed": 0,
+      "added": 0,
+      "net": 0
+    },
+    {
+      "date": "2026-12-26",
+      "route": "S",
+      "direction": "0",
+      "status": "unsupported",
+      "before": null,
+      "after": null,
+      "matched": null,
+      "added": null,
+      "removed": null,
+      "net": null
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-25",
+      "route": "H",
+      "direction": "0",
+      "action": "removed",
+      "side": "before",
+      "departure": "07:30:00",
+      "seconds": 27000,
+      "trip_id": "early_old",
+      "service_id": "DAILY",
+      "trip_line": 2,
+      "first_stop": "Q",
+      "stop_sequence": 2,
+      "stop_time_line": 3,
+      "calendar": {
+        "file": "calendar.txt",
+        "line": 2,
+        "weekday": "friday",
+        "weekday_enabled": true,
+        "in_range": true
+      },
+      "same_service_other_feed": {
+        "active": false,
+        "source": {
+          "file": "calendar_dates.txt",
+          "line": 4,
+          "exception_type": "2"
+        }
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "route": "H",
+      "direction": "0",
+      "action": "added",
+      "side": "after",
+      "departure": "25:05:00",
+      "seconds": 90300,
+      "trip_id": "night_extra",
+      "service_id": "XMAS",
+      "trip_line": 6,
+      "first_stop": "Q",
+      "stop_sequence": 2,
+      "stop_time_line": 11,
+      "calendar": {
+        "file": "calendar_dates.txt",
+        "line": 2,
+        "exception_type": "1"
+      },
+      "same_service_other_feed": {
+        "active": true,
+        "source": {
+          "file": "calendar_dates.txt",
+          "line": 2,
+          "exception_type": "1"
+        }
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "route": "H",
+      "direction": "1",
+      "action": "removed",
+      "side": "before",
+      "departure": "23:10:00",
+      "seconds": 83400,
+      "trip_id": "inbound",
+      "service_id": "XMAS",
+      "trip_line": 4,
+      "first_stop": "Q",
+      "stop_sequence": 2,
+      "stop_time_line": 7,
+      "calendar": {
+        "file": "calendar_dates.txt",
+        "line": 2,
+        "exception_type": "1"
+      },
+      "same_service_other_feed": {
+        "active": true,
+        "source": {
+          "file": "calendar_dates.txt",
+          "line": 2,
+          "exception_type": "1"
+        }
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "route": "H",
+      "direction": "1",
+      "action": "added",
+      "side": "after",
+      "departure": "23:12:00",
+      "seconds": 83520,
+      "trip_id": "inbound",
+      "service_id": "XMAS",
+      "trip_line": 4,
+      "first_stop": "Q",
+      "stop_sequence": 2,
+      "stop_time_line": 7,
+      "calendar": {
+        "file": "calendar_dates.txt",
+        "line": 2,
+        "exception_type": "1"
+      },
+      "same_service_other_feed": {
+        "active": true,
+        "source": {
+          "file": "calendar_dates.txt",
+          "line": 2,
+          "exception_type": "1"
+        }
+      }
+    }
+  ],
+  "issues": [
+    {
+      "date": "2026-12-26",
+      "route": "S",
+      "direction": "0",
+      "side": "before",
+      "trip_id": "loop",
+      "reason": "frequency_template (frequencies.txt)",
+      "source_line": 2
+    },
+    {
+      "date": "2026-12-26",
+      "route": "S",
+      "direction": "0",
+      "side": "after",
+      "trip_id": "loop",
+      "reason": "frequency_template (frequencies.txt)",
+      "source_line": 2
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "service_date": "2026-12-25",
+  "timestamp": 90300,
+  "before": [
+    [
+      90300,
+      "moved-id"
+    ],
+    [
+      90300,
+      "spare"
+    ],
+    [
+      90300,
+      "stable"
+    ]
+  ],
+  "after": [
+    [
+      90300,
+      "new-id"
+    ],
+    [
+      90300,
+      "stable"
+    ]
+  ],
+  "matched_removed_added": [
+    2,
+    [
+      [
+        90300,
+        "spare"
+      ]
+    ],
+    []
+  ],
+  "holiday_add": [
+    true,
+    {
+      "file": "calendar_dates.txt",
+      "line": 2,
+      "exception_type": "1"
+    }
+  ],
+  "holiday_remove": [
+    false,
+    {
+      "file": "calendar_dates.txt",
+      "line": 3,
+      "exception_type": "2"
+    }
+  ]
+}

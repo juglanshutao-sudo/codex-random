@@ -1,0 +1,73 @@
+{
+  "source_snapshot": "dceed94e2140ae49bc9cce9390ced415bd910683",
+  "reviewer": "/root",
+  "results": {
+    "review_flow": {
+      "engine": "156.0.8078.79",
+      "latestLabel": "#168",
+      "twoOverlappingCount": 169,
+      "comparePixelsEqualPrecedingPrint": true,
+      "comparePreservedSavedEvents": 169,
+      "liftPixelsEqualPrecedingPrint": true,
+      "keyboardShiftAimAndStrike": true,
+      "touchAzimuths": [
+        67,
+        285
+      ],
+      "mobileSliderBottom": 660.92,
+      "mobileArtworkTop": 259.69,
+      "mobileScrollBeforeMovingLight": 0,
+      "mobileWidth": 390,
+      "centreSectionSamples": 150,
+      "horizontalOverflow": false,
+      "pageErrors": []
+    },
+    "precision": {
+      "engine": "156.0.8078.79",
+      "input": "evidence/v1/composition.json",
+      "normal": {
+        "insidePixels": 362072,
+        "outsideNoData": 100328,
+        "fileBytes": 925951,
+        "bitDepth": 16,
+        "channels": 1,
+        "range": [
+          -0.02909485064446926,
+          0.027349049225449562
+        ],
+        "quantizationStep": 8.612918465211771e-07,
+        "max16BitError": 4.306443386996317e-07,
+        "max8BitError": 0.00027777753770351354,
+        "occupied16BitCodes": 46377,
+        "occupied8BitCodes": 102,
+        "sha256": "d21d42450ec853e53b9f7ef84cd07ed2e722c5c5f8804097ca70994af3f7672a"
+      },
+      "overlapping24": {
+        "insidePixels": 362072,
+        "outsideNoData": 100328,
+        "fileBytes": 925952,
+        "bitDepth": 16,
+        "channels": 1,
+        "range": [
+          -0.8775344491004944,
+          0.21586176753044128
+        ],
+        "quantizationStep": 1.6684411399135344e-05,
+        "max16BitError": 8.342202001077048e-06,
+        "max8BitError": 0.8064233379893833,
+        "occupied16BitCodes": 19001,
+        "occupied8BitCodes": 254,
+        "sha256": "f2de218ece9568b3fe76f270b2f245b7b93d62bdad1caf57e5c90476c5029e92"
+      },
+      "azimuthIndependentBytes": true,
+      "independentDecoder": "Pillow",
+      "floatReference": "Node; all interior samples",
+      "threePrintSHA256": {
+        "Ferric Nocturne": "c08bf2eff9be11e4195b09b7fc1fc3615f021b5621841faccfbdc0edc3b8f2cb",
+        "Blue Recess": "05cce49e6c47f76f69f4cada49c09aff00b4c9d6a2ee4aee4af5676e41a6d26c",
+        "Verdigris Drift": "8e5b20c1ff87bd853fa318ad0469039edbdc8072e26b4189cfee241bd48795b3"
+      },
+      "pageErrors": []
+    }
+  }
+}

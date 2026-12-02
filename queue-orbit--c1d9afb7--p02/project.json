@@ -9,10 +9,18 @@
   "purpose": "服务设计者研究排队规则的等待公平性",
   "core_mechanism": "带老化的优先队列同 FIFO 比较",
   "inputs_outputs": "固定到达流 → 分位数与饥饿次数",
-  "status": "独立审查中",
-  "version": "V1",
-  "reviewed_candidate": "056c70caf9ee8793e1c59bf58579b8084fc35be0",
+  "status": "已完成",
+  "version": "V3",
+  "reviewed_candidate": "83ec8021ab0307cec085f647b8f67e973b955d15",
   "run": "python3 orbit.py replay --witness --out review-orbit",
   "demo": "evidence/example/dispatch.csv",
-  "exploratory": true
+  "exploratory": true,
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root",
+    "/root/review_literature",
+    "/root/review_method",
+    "/root/review_reproduce"
+  ],
+  "research_conclusion": "在声明范围内获得支持，具体假设、反例及适用边界见 README 与独立复验。"
 }

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "input_file": "boundaries.txt",
+  "input_sha256": "a229c6da799ab2b0ed27286757b741a977a6741bbaaa282b8448530ecca80ea0",
+  "target": "DEMO",
+  "basis": "HJD",
+  "epoch": "2450000",
+  "period_days": "1",
+  "after": "2450002.1",
+  "selected_measurements": 7,
+  "filters": {
+    "V": {
+      "detections": 3,
+      "fainter_than": 1,
+      "distinct_phases": 2,
+      "status": "measured",
+      "widest_arcs": [
+        {
+          "start_phase": "0.4",
+          "end_phase": "0.25",
+          "width_phase": "0.85",
+          "width_exact": "17/20",
+          "width_days": "0.85",
+          "wraps": true,
+          "start_lines": [
+            9,
+            10
+          ],
+          "end_lines": [
+            8
+          ],
+          "next_window": {
+            "start": "2450001.4",
+            "available_from": "2450002.1",
+            "end": "2450002.25"
+          }
+        }
+      ]
+    },
+    "B": {
+      "detections": 2,
+      "fainter_than": 0,
+      "distinct_phases": 1,
+      "status": "measured",
+      "widest_arcs": [
+        {
+          "start_phase": "0",
+          "end_phase": "0",
+          "width_phase": "1",
+          "width_exact": "1",
+          "width_days": "1",
+          "wraps": true,
+          "start_lines": [
+            12,
+            13
+          ],
+          "end_lines": [
+            12,
+            13
+          ],
+          "next_window": {
+            "start": "2450002",
+            "available_from": "2450002.1",
+            "end": "2450003"
+          }
+        }
+      ]
+    },
+    "R": {
+      "detections": 0,
+      "fainter_than": 1,
+      "distinct_phases": 0,
+      "status": "no_detections",
+      "widest_arcs": []
+    },
+    "I": {
+      "detections": 0,
+      "fainter_than": 0,
+      "distinct_phases": 0,
+      "status": "no_detections",
+      "widest_arcs": []
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "protocol": "P03-V0",
+  "cohorts": {
+    "seam": {
+      "trials": 100,
+      "reported": 100,
+      "coverage": 1.0,
+      "abstention": 0.0,
+      "median_R": 0.9964175334218626,
+      "median_arithmetic_error_deg": 167.73741104958273,
+      "median_circular_error_deg": 0.3899126813532803,
+      "median_reported_error_deg": 0.3899126813532803,
+      "median_paired_gain_deg": 167.4768984993481
+    },
+    "interior": {
+      "trials": 100,
+      "reported": 100,
+      "coverage": 1.0,
+      "abstention": 0.0,
+      "median_R": 0.9964175334218626,
+      "median_arithmetic_error_deg": 0.3913341973415072,
+      "median_circular_error_deg": 0.3899126813532092,
+      "median_reported_error_deg": 0.3899126813532092,
+      "median_paired_gain_deg": -9.978704420632312e-05
+    },
+    "balanced": {
+      "trials": 100,
+      "reported": 0,
+      "coverage": 0.0,
+      "abstention": 1.0,
+      "median_R": 0.006240036651931942,
+      "median_arithmetic_error_deg": null,
+      "median_circular_error_deg": null,
+      "median_reported_error_deg": null,
+      "median_paired_gain_deg": null
+    },
+    "imbalanced": {
+      "trials": 100,
+      "reported": 100,
+      "coverage": 1.0,
+      "abstention": 0.0,
+      "median_R": 0.3985692290473374,
+      "median_arithmetic_error_deg": 168.0987139200792,
+      "median_circular_error_deg": 1.0185015458461066,
+      "median_reported_error_deg": 1.0185015458461066,
+      "median_paired_gain_deg": 167.02005644457375
+    }
+  },
+  "gates": {
+    "seam_gain_gt_30": true,
+    "balanced_abstention_ge_95pct": true,
+    "seam_coverage_ge_95pct": true,
+    "interior_coverage_ge_95pct": true
+  }
+}

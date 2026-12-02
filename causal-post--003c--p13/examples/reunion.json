@@ -1,0 +1,22 @@
+{
+  "nodes": ["A", "B", "C"],
+  "steps": [
+    {"op":"cut", "a":"A", "b":"C"},
+    {"op":"post", "at":"A", "text":"茶会定在几号？"},
+    {"op":"arrive", "at":"C", "id":"A:1"},
+    {"op":"post", "at":"C", "text":"我可以带一盒茶。"},
+    {"op":"arrive", "at":"B", "id":"A:1"},
+    {"op":"post", "at":"B", "text":"定在周三。"},
+    {"op":"post", "at":"B", "text":"周三下午三点见。"},
+    {"op":"arrive", "at":"C", "id":"B:2"},
+    {"op":"arrive", "at":"C", "id":"B:1"},
+    {"op":"arrive", "at":"C", "id":"B:2"},
+    {"op":"heal", "a":"A", "b":"C"},
+    {"op":"arrive", "at":"C", "id":"A:1"},
+    {"op":"arrive", "at":"C", "id":"B:1"},
+    {"op":"arrive", "at":"A", "id":"B:2"},
+    {"op":"arrive", "at":"A", "id":"C:1"},
+    {"op":"arrive", "at":"A", "id":"B:1"},
+    {"op":"arrive", "at":"B", "id":"C:1"}
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "source_snapshot": "e762bf1cd53eb3f3a9ed1e5d20e9e13a20973e90",
+  "results": {
+    "P01": [
+      {
+        "command": "python -B -m unittest -q",
+        "stderr": "----------------------------------------------------------------------\nRan 14 tests in 1.141s\n\nOK",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": "python -B FRESH_TREE/_lab/batches/20261201-c1d9afb7/reviews/independent_oracles.py p01",
+        "stderr": "",
+        "stdout_sha256": "6684baa07c683dcbdd17c583e877dcc949e683df294057ef1bf6401ba7547010"
+      },
+      {
+        "matrix_conditions": 108,
+        "max_absolute_R_or_T_error": 7.771561172376096e-16
+      },
+      {
+        "command": "python -B fringe.py study --out out",
+        "stderr": "",
+        "stdout_sha256": "af8bfd2204a6da766b62a5dd68ebeaa5ab5624dbbb599494f071e2a7a2508dc8"
+      },
+      {
+        "identical": [
+          "out/grid.csv",
+          "evidence/grid.csv"
+        ]
+      },
+      {
+        "identical": [
+          "out/verdict.json",
+          "evidence/verdict.json"
+        ]
+      },
+      {
+        "command": "python -B validate_band.py --out valid",
+        "stderr": "",
+        "stdout_sha256": "9fc31b7baf066b6cfde93c6a779564e833524d6c0c34c6894a49f516b04afeb3"
+      },
+      {
+        "command": "python -B fringe.py case examples/thick-film.json --samples 512",
+        "stderr": "",
+        "stdout_sha256": "6e67723d4ed30684b9cf3fd85f9ca236fc1fecdf81edb1999c2164d4cd29a146"
+      }
+    ],
+    "P02": [
+      {
+        "command": "python -B -m unittest -q",
+        "stderr": "----------------------------------------------------------------------\nRan 8 tests in 0.278s\n\nOK",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": "python -B FRESH_TREE/_lab/batches/20261201-c1d9afb7/reviews/independent_oracles.py p02",
+        "stderr": "",
+        "stdout_sha256": "59c825610d041d793bb7ce47f3d0e8bcc56e4059ff891be1ab544a098e9b2407"
+      },
+      {
+        "mismatches": 0,
+        "variable_service_schedules": 2160
+      },
+      {
+        "command": "python -B orbit.py study --out primary",
+        "stderr": "",
+        "stdout_sha256": "43ef2a9f16dc0feb943b362a476facab0cad0bbf8cab21b351ef7c10531a3fca"
+      },
+      {
+        "command": "diff -qr evidence/primary primary",
+        "stderr": "",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": "python -B sensitivity.py sweep --out sensitivity",
+        "stderr": "",
+        "stdout_sha256": "06d985d5455617937e97d86bcaf75e4fd444a922718df97bc95ea83c42b41c71"
+      },
+      {
+        "command": "diff -qr evidence/sensitivity sensitivity",
+        "stderr": "",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "P03": [
+      {
+        "command": "python -B -m unittest -q",
+        "stderr": "----------------------------------------------------------------------\nRan 12 tests in 4.297s\n\nOK",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": "python -B FRESH_TREE/_lab/batches/20261201-c1d9afb7/reviews/independent_oracles.py p03",
+        "stderr": "",
+        "stdout_sha256": "966967d5ad092539f59e709fe1cd51f749911a228458f95f81ed206a971a3839"
+      },
+      {
+        "analytic_temperature_samples": 3360,
+        "max_absolute_C": 7.105427357601002e-14
+      },
+      {
+        "command": "python -B bench.py sweep orig",
+        "stderr": "",
+        "stdout_sha256": "16bda4ab58819e0cab7edf867029c857dc64c9bc9a8dac8f94f83ad1521f6c05"
+      },
+      {
+        "identical": [
+          "orig/cells.csv",
+          "evidence/cells.csv"
+        ]
+      },
+      {
+        "identical": [
+          "orig/summary.json",
+          "evidence/summary.json"
+        ]
+      },
+      {
+        "command": "python -B tracking.py study new",
+        "stderr": "",
+        "stdout_sha256": "d1297e5c84bfe96aac24bde5868bbc65e526ecf065a07b9cab0f2aced33fc3e9"
+      },
+      {
+        "identical": [
+          "new/pairs.csv",
+          "evidence/sensitivity/pairs.csv"
+        ]
+      },
+      {
+        "identical": [
+          "new/strata.csv",
+          "evidence/sensitivity/strata.csv"
+        ]
+      }
+    ],
+    "P04": [
+      {
+        "command": "python -B -m unittest -q",
+        "stderr": "----------------------------------------------------------------------\nRan 8 tests in 0.346s\n\nOK",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": "python -B FRESH_TREE/_lab/batches/20261201-c1d9afb7/reviews/independent_oracles.py p04",
+        "stderr": "",
+        "stdout_sha256": "94bc1d3b8f14096bad02aaedbf3811c8383730217560ea3f303872c7fcf45bb9"
+      },
+      {
+        "mismatches": 0,
+        "reference": "unbanded edit-graph shortest path",
+        "unicode_queries": 2240
+      },
+      {
+        "command": "python -B experiment.py",
+        "stderr": "",
+        "stdout_sha256": "82b32bf4bbc9a0fb71e42ce7bd170cfe41a4a1e231835c16092d4b2930007f19"
+      },
+      {
+        "identical": [
+          "experiment.json",
+          "evidence/experiment.json"
+        ]
+      },
+      {
+        "command": "python -B width_study.py",
+        "stderr": "",
+        "stdout_sha256": "a774f762baec2cc623556addd87fdcf85c8382803b7a91116f94cab2e9ef807a"
+      },
+      {
+        "identical": [
+          "widths.json",
+          "evidence/widths.json"
+        ]
+      },
+      {
+        "command": "python -B frontier_study.py",
+        "stderr": "",
+        "stdout_sha256": "de0e572f3f2d2f17f4dcdf3394cb3e2a169b196ad5d547335111057a07fd2edc"
+      },
+      {
+        "identical": [
+          "frontiers.json",
+          "evidence/frontiers.json"
+        ]
+      }
+    ],
+    "P06": [
+      {
+        "command": "python -B -m unittest -q",
+        "stderr": "----------------------------------------------------------------------\nRan 16 tests in 4.718s\n\nOK",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": "python -B splicemark.py assemble --mode intersection -o result demo/inputs/boom.wav demo/inputs/room.wav",
+        "stderr": "",
+        "stdout_sha256": "767a2dd19c6e902c788a88b98cd93c23446d1d19c1270f0076f4f274d0527439"
+      },
+      {
+        "command": "diff -qr demo/overlap result",
+        "stderr": "",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": "python -B splicemark.py verify result demo/inputs/boom.wav demo/inputs/room.wav",
+        "stderr": "",
+        "stdout_sha256": "10fd240970738119f10df965f5d6aea1210ed77a505a04343c1203e3124c08ab"
+      }
+    ]
+  },
+  "reviewer": "/root"
+}
