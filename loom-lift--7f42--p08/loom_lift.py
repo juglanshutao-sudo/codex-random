@@ -55,12 +55,18 @@ def convert(path, destination, mode, limit):
 def main():
     parser = argparse.ArgumentParser(description="Compile a WIF 1.1 paper pick sheet and float audit.")
     parser.add_argument("wif", type=Path)
-    parser.add_argument("--out", required=True, type=Path, help="new directory for the complete packet")
-    parser.add_argument("--mode", choices=["finite", "repeat"], default="finite",
-                        help="finite edges or infinite repetition in both directions")
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--trace", nargs=2, type=int, metavar=("PICK", "END"),
+                        help="print the source records and cloth face for one crossing")
+    action.add_argument("--out", type=Path, help="new directory for the complete packet")
+    parser.add_argument("--mode", choices=["finite", "repeat", "repeat-picks", "repeat-ends"], default="finite",
+                        help="finite edges, tiled both ways, or repeat along one axis")
     parser.add_argument("--limit", type=int, default=3, help="report floats strictly longer than N (default 3)")
     args = parser.parse_args()
     try:
+        if args.trace:
+            print(json.dumps(load(args.wif).crossing(*args.trace), ensure_ascii=False, indent=2))
+            return
         info = convert(args.wif, args.out, args.mode, args.limit)
     except (DraftError, OSError) as e:
         parser.exit(2, f"loom-lift: {e}\n")

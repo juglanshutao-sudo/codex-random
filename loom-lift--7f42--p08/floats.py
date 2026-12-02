@@ -28,8 +28,10 @@ def audit(grid, mode, limit, writer):
              for yarn in ("warp", "weft") for face in ("front", "back")}
     directions = (("weft", grid), ("warp", zip(*grid)))
     for yarn, lines in directions:
+        axis = "repeat-picks" if yarn == "warp" else "repeat-ends"
+        repeat = mode in ("repeat", axis)
         for thread, line in enumerate(lines, 1):
-            for warp_up, start, end, length, location in runs(line, mode == "repeat"):
+            for warp_up, start, end, length, location in runs(line, repeat):
                 face = "front" if bool(warp_up) == (yarn == "warp") else "back"
                 bucket = stats[f"{yarn}-{face}"]
                 maximum = bucket["maximum"]

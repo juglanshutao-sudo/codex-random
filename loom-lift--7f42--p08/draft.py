@@ -29,14 +29,31 @@ class Draft:
         record = self.tables.get(section, {}).get(str(key))
         return f"[{section}]{key}@" + (f"L{record[1]}" if record else "default")
 
-    def trace_pick(self, pick):
+    def pick_records(self, pick):
         refs = []
         if "LIFTPLAN" in self.tables:
-            refs.append(self.origin("LIFTPLAN", pick))
+            refs.append(("LIFTPLAN", pick))
         if self.treadling is not None:
-            refs.append(self.origin("TREADLING", pick))
-            refs.extend(self.origin("TIEUP", t) for t in sorted(self.treadling[pick - 1]))
-        return " ".join(refs)
+            refs.append(("TREADLING", pick))
+            refs.extend(("TIEUP", t) for t in sorted(self.treadling[pick - 1]))
+        return refs
+
+    def trace_pick(self, pick):
+        return " ".join(self.origin(section, k) for section, k in self.pick_records(pick))
+
+    def crossing(self, pick, end):
+        if not (1 <= pick <= len(self.raised) and 1 <= end <= len(self.threading)):
+            raise DraftError(f"trace outside cloth: picks 1..{len(self.raised)}, ends 1..{len(self.threading)}")
+        shaft = self.threading[end - 1]
+        records = []
+        for section, key in [("THREADING", end), *self.pick_records(pick)]:
+            record = self.tables[section].get(str(key))
+            records.append({"section": section, "key": key, "line": record[1] if record else None,
+                            "value": record[0] if record else "0 (default)"})
+        return {"input": self.source, "input_sha256": self.fingerprint, "pick": pick, "end": end,
+                "shaft": shaft, "front": "warp" if shaft in self.raised[pick - 1] else "weft",
+                "source_shed": "rising" if self.rising else "sinking",
+                "raised_shafts": sorted(self.raised[pick - 1]), "encoding": self.form, "records": records}
 
 
 def parse_tables(text):
