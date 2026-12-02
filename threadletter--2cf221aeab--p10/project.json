@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2cf221aeab",
+  "project_id": "20261201-2cf221aeab-P10",
+  "slot": "P10",
+  "name": "threadletter",
+  "category": "D",
+  "owner": "/root/p10",
+  "claim_event_id": "20261201-2cf221aeab/P10/1",
+  "claim_sequence": 1051,
+  "purpose": "绘图版画作者",
+  "main_user_action": "把字模编为连续行笔迷宫",
+  "core_mechanism": "奇点增广与欧拉巡游保持连笔",
+  "inputs_outputs": "网格字形与种子→毫米SVG及轨迹",
+  "distinct_from_related_projects": [
+    "历史引线作品拟合图像绕钉，本题生成字形图的巡游"
+  ],
+  "project_path": "threadletter--2cf221aeab--p10",
+  "work_branch": "lab/20261201-2cf221aeab",
+  "status": "已通过独立评审及主控复验",
+  "title": "Threadletter",
+  "version": "V3",
+  "review": "REVIEW.md",
+  "demo": "examples/tide/plate.svg",
+  "run": "bash verify.sh",
+  "validation": "evidence/primary.log",
+  "design": "DESIGN.md",
+  "development": "STAGES.md",
+  "source_revision": "ad1f02195c3747ded6e30d7ee2449ecdd8116d73"
+}

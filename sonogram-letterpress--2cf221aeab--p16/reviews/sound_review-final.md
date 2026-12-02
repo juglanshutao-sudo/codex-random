@@ -1,0 +1,15 @@
+# P16 Sonogram Letterpress — final independent retest
+
+**Pass at a4fc79e85e55b097bd2e2d6b55e55e24eb3c126e.** Both findings on 6b9892ac867d2049631114ee971e5d2f04d76691 are closed. Batch 20261201-2cf221aeab. I used a fresh git archive from /workspace/lab and ran the documented Python CLI in /tmp/p16_sound_a4fc7. The project source was untouched.
+
+1. **Faint export precision — closed.** I submitted the original failing P2 (4 × 1, maximum 65535, values 0 96 127 220) to render, then ran read on its new WAV and layout. Both saved files declare maximum 65535 and contain exactly 0 96 127 220. Independent direct complex demodulation of FFmpeg-decoded PCM gives worst measured error 0.00000685712. Reopening the saved PGM gives worst error exactly zero. Both metrics.json groups and README describe the distinction correctly.
+2. **Cropped title — closed.** I submitted the original title WINDOWS IN WINTER, MOON OVER MOUNTAIN WATER. I viewed the actual 1040 × 770 proof. The first line ends with MOUNTAIN, the second reads WATER, and the duration sits on a separate line below. Its title ink spans x=45–922 and y=32–110, entirely inside the page margins.
+3. **Blind observation about unsigned error — addressed.** I viewed both freshly printed examples and a new two-carrier fast-tempo edition. The blue loss and rust gain legend, multiplier and peak are readable. On the fast piece, the strongest blue block is the bottom row, column 2. It matches the reported signed loss of −0.231739 at 256 Hz and 0.0234375 s. The two main panels show intensity and the third shows its signed change.
+
+## Masters, independent measurements and reproduction
+
+I rendered each original score under its displayed title into a new directory. All five files for each edition (WAV, layout, recovered PGM, metrics and proof) matched the corresponding files at the final commit byte-for-byte. The two WAVs also match the initial revision byte-for-byte. Separate CLI reads reproduced both PGM files. Replacing each WAV with equal-length silence produced a fully blank 16-bit image.
+
+For an independent check I extracted the WAV samples with ffmpeg -v error -i <wav> -f s16le -, measured each carrier with a direct cosine/sine sum under a 256-sample periodic Hann window at the declared frame center, and parsed the P2 images with a separate text reader. The eight scalar errors per edition agreed with measured_magnitude and saved_pgm within 1e-12. I independently located the largest signed saved-file deviation and converted it to frequency and time. For Under Current that deviation is −0.000167849 at row 7, column 71, 1792 Hz, 3.3046875 s. For Stair Chimes it is +0.000152590 at row 5, column 53, 1984 Hz, 2.4609375 s. Both PCM masters peak at 29490/32767; both had passed full dummy player transport on the prior revision. No acoustic listening was performed.
+
+The final archive's ./verify.sh also returned exit 0, including the short-step, silent, truncated and invalid input checks. Inspected images: both regenerated example proof.png files, the long-title faint edition, and the fast 7 × 2 custom edition. No open findings remain from the initial review.

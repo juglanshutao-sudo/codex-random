@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2cf221aeab",
+  "project_id": "20261201-2cf221aeab-P13",
+  "slot": "P13",
+  "name": "lacuna-folio",
+  "category": "D",
+  "owner": "/root/p13",
+  "claim_event_id": "20261201-2cf221aeab/P13/1",
+  "claim_sequence": 1054,
+  "purpose": "涂黑诗创作者",
+  "main_user_action": "在同一底本上编写并校勘多个版本",
+  "core_mechanism": "按原文偏移分段著录与无隐藏原文的印版",
+  "inputs_outputs": "文本与保留词选择→SVG、校勘表、可逆账本",
+  "distinct_from_related_projects": [
+    "Footfall按格律生成新词，本项目辨识固定来源的删留版本"
+  ],
+  "project_path": "lacuna-folio--2cf221aeab--p13",
+  "work_branch": "lab/20261201-2cf221aeab",
+  "status": "已通过独立评审及主控复验",
+  "title": "Lacuna Folio",
+  "version": "V3",
+  "review": "REVIEW.md",
+  "demo": "evidence/proof.png",
+  "run": "bash verify.sh",
+  "validation": "evidence/primary.log",
+  "design": "DESIGN.md",
+  "development": "STAGES.md",
+  "source_revision": "ad1f02195c3747ded6e30d7ee2449ecdd8116d73"
+}
