@@ -8,7 +8,7 @@
   "mechanism": "训练集拟合岭回归和插补，独立分割共形绝对残差校准及固定模型的跨年覆盖审计",
   "path": "mileage-intervals--f33702--p10",
   "owner": "/root/p10",
-  "status": "reviewed",
+  "status": "completed",
   "run": "python -B mileage.py predict evidence/model.json examples/citroen.json",
   "verify": "python -B -m unittest discover -s tests -v",
   "demo": "evidence/audit.txt",
@@ -28,8 +28,9 @@
     "research_b"
   ],
   "acceptance": {
-    "delivered": false,
+    "delivered": true,
     "demand": true,
     "research": false
-  }
+  },
+  "delivery_commit": "a225b37658368f19510e9e73b6a303394fcf8e88"
 }

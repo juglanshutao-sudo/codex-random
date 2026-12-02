@@ -8,7 +8,7 @@
   "mechanism": "有限令牌驱动环上双方棋子换位；以新磨取子、保护子、封锁及重复结算。",
   "path": "turning-mill--f33702--p12",
   "owner": "p12",
-  "status": "reviewed",
+  "status": "completed",
   "run": "python3 -m http.server 18112 --bind 127.0.0.1",
   "verify": "node tests/core.mjs && python3 tests/browser.py",
   "demo": "index.html",
@@ -24,8 +24,9 @@
     "visual_review"
   ],
   "acceptance": {
-    "delivered": false,
+    "delivered": true,
     "demand": false,
     "research": false
-  }
+  },
+  "delivery_commit": "a225b37658368f19510e9e73b6a303394fcf8e88"
 }
