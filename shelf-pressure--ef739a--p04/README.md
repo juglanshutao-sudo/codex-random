@@ -2,6 +2,8 @@
 
 两种算法都先放大件。FFD 选先开且放得下的箱，BFD 选放入后剩余空间最小的箱。480 个有精确解的控制实例上，两者每次都用了相同箱数；从另一组 30,000 个种子里能各取一例，让任一算法多用一个箱。这个离线整数装箱实验让你逐箱核对两例，复现搜索，或换成自己的清单。
 
+补充实验把满箱三元组的精确搜索从 2,018,437 个节点缩至 8,200 个，120 份装箱证书逐件相同。预算不足时，按每例上下界报告命中数和超额范围。[剪枝原理、预算实验与复现命令](docs/followup.md)
+
 ## 快速复现
 
 在项目目录运行，依赖 Python 3.10+ 标准库。证据版本使用 CPython 3.12.14。
@@ -11,6 +13,7 @@ python3 shelf.py examples/ffd_wins.json
 python3 shelf.py examples/bfd_wins.json
 python3 shelf.py examples/volume-trap.json --budget 0
 python3 -m unittest -v
+python3 supplementary.py --out replication
 python3 experiment.py --out replay
 diff evidence/cases.jsonl replay/cases.jsonl
 diff evidence/hunt.json replay/hunt.json
@@ -30,7 +33,7 @@ diff evidence/summary.json replay/summary.json
 | 满箱三元组 | 各 0/120 | 1 | 1 | 65.72 / 67.76 | 92566 |
 | 满箱互补对 | 各 120/120 | 0 | 0 | 81 / 81 | 0 |
 
-四组都没有箱数方向上的胜负。满箱三元组在这批样本确实比均匀组更难，各损失 1 箱；互补对和三元组都有体积下界可达的构造，知道最优值并未让贪心算法自动找出组合。精确搜索只获得打乱后的清单。
+四个家族复用同一批 120 个数字种子，各自重新生成物品；比较只描述这些固定样例。四组都没有箱数方向上的胜负。满箱三元组在这批样本确实比均匀组更难，各损失 1 箱；互补对和三元组都有体积下界可达的构造，知道最优值并未让贪心算法自动找出组合。精确搜索只获得打乱后的清单。
 
 ### 什么时候选得更紧反而吃亏？
 

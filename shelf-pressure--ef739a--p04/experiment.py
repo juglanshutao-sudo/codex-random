@@ -72,7 +72,7 @@ def hunt(capacity, cases, first_id):
         direction = "ffd_wins" if a < b else "bfd_wins" if b < a else "tie"
         counts[direction] += 1
         if direction != "tie" and direction not in witnesses:
-            witnesses[direction] = {"id": case_id, **solve(capacity, items)}
+            witnesses[direction] = {"id": case_id, **solve(capacity, items, pruning="classic")}
     return {"count": sum(counts.values()), "outcomes": dict(counts), "first": witnesses}
 
 
@@ -102,11 +102,12 @@ def run(out):
         for name in FAMILIES:
             rows = []
             for seed in range(20261202, 20261322):
-                row = {"family": name, "seed": seed, **solve(60, family(name, seed))}
+                row = {"family": name, "seed": seed, **solve(60, family(name, seed), pruning="classic")}
                 if name in ("pairs", "triples"):
                     expected = 9 if name == "pairs" else 6
                     assert row["lower"] <= expected <= row["upper"]
-                assert 9 * len(row["ffd"]["bins"]) <= 11 * row["upper"] + 6
+                if row["lower"] == row["upper"]:
+                    assert 9 * len(row["ffd"]["bins"]) <= 11 * row["lower"] + 6
                 stream.write(json.dumps(row, separators=(",", ":")) + "\n")
                 rows.append(row)
             stats[name] = summarize(rows)

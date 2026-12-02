@@ -16,7 +16,7 @@ import zipfile
 TIME = r"(?:(?:\d{2,}):)?[0-5]\d:[0-5]\d[.,]\d{3}"
 RANGE = re.compile(rf"({TIME})[ \t]+-->[ \t]+({TIME})(?:[ \t]+(.*))?")
 MARKUP = re.compile(rf"<(?:{TIME}|/?(?:c(?:\.[^<>\s]+)*|b|u|i|lang(?:\s+[^<>]+)?|v))>")
-VOICE = re.compile(r"<v(?:\.[^<>\s]+)*\s+([^<>]+)>")
+VOICE = re.compile(r"<v(?:\.[^<>\s]+)*\s+([^<>]+)>|</v>")
 
 
 @dataclass
@@ -43,9 +43,58 @@ def stamp(ms):
     return f"{h:02}:{m:02}:{sec:02},{sub:03}"
 
 
-def plain(line):
-    line = VOICE.sub(lambda m: m[1] + ": ", line)
-    return " ".join(html.unescape(MARKUP.sub("", line)).split())
+@dataclass
+class Row:
+    body: str
+    voices: tuple
+
+    def matches(self, other):
+        return self.body == other.body and all(
+            not left or not right or left == right
+            for left, right in zip(self.voices, other.voices)
+        )
+
+    def with_attribution(self, other):
+        return Row(self.body, tuple(a or b for a, b in zip(self.voices, other.voices)))
+
+    def display(self):
+        parts = []
+        last = None
+        for ch, speaker in zip(self.body, self.voices):
+            if not ch.isspace() and speaker != last:
+                if speaker:
+                    if parts and parts[-1] != " ":
+                        parts.append(" ")
+                    parts.append(speaker + ": ")
+                last = speaker
+            parts.append(ch)
+        return "".join(parts)
+
+
+def parse_row(line, speaker):
+    """WebVTT voice spans can surround several rows inside a single cue."""
+    text, voices = [], []
+
+    def append(fragment):
+        for char in html.unescape(MARKUP.sub("", fragment)):
+            if char.isspace():
+                if text and text[-1] != " ":
+                    text.append(" ")
+                    voices.append(None)
+            else:
+                text.append(char)
+                voices.append(speaker)
+
+    pos = 0
+    for tag in VOICE.finditer(line):
+        append(line[pos:tag.start()])
+        speaker = " ".join(html.unescape(tag[1]).split()) if tag[1] else None
+        pos = tag.end()
+    append(line[pos:])
+    if text and text[-1] == " ":
+        text.pop()
+        voices.pop()
+    return Row("".join(text), tuple(voices)), speaker
 
 
 def read_windows(raw):
@@ -83,11 +132,12 @@ def read_windows(raw):
         if any(setting.startswith("region:") for setting in settings.split()):
             raise ValueError(f"line {rows[timing][0]}: export one sequential stream of snapshots")
         payload = []
+        speaker = None
         for n, line in rows[timing+1:]:
             if "-->" in line and RANGE.fullmatch(line.strip()):
                 raise ValueError(f"line {n}: missing blank line between cues")
-            content = plain(line)
-            if content:
+            content, speaker = parse_row(line, speaker)
+            if content.body:
                 payload.append((n, content))
         windows.append(Window(start, end, payload, first if timing else "", settings))
     if not windows:
@@ -97,12 +147,42 @@ def read_windows(raw):
 
 def overlap(a, b):
     for n in range(min(len(a), len(b)), 0, -1):
-        if a[-n:] == b[:n]:
+        if all(x.matches(y) for x, y in zip(a[-n:], b[:n])):
             return n
     return 0
 
 
-def reconstruct(raw, gap=0, bridge=50):
+REVIEW_FORMAT = "caption-clock-review/1"
+
+
+def load_decisions(sheet, digest, gap, bridge):
+    if sheet is None:
+        return {}
+    if not isinstance(sheet, dict) or sheet.get("format") != REVIEW_FORMAT:
+        raise ValueError("expected a caption-clock-review/1 worksheet generated with -f review")
+    if sheet.get("source_sha256") != digest:
+        raise ValueError("worksheet source SHA-256 differs from input")
+    if any(type(sheet.get(key)) is not int or sheet[key] != value
+           for key, value in [("gap_ms", gap), ("bridge_ms", bridge)]):
+        raise ValueError("worksheet gap_ms or bridge_ms differs from run")
+    if not isinstance(sheet.get("windows"), list):
+        raise ValueError("worksheet windows must be a list")
+    decisions = {}
+    for row in sheet["windows"]:
+        if not isinstance(row, dict) or type(row.get("window")) is not int:
+            raise ValueError("worksheet requires integer window numbers")
+        number = row["window"]
+        if number in decisions:
+            raise ValueError(f"window {number}: duplicate worksheet entry")
+        if "decision" not in row or row["decision"] not in (None, "hold", "repeat"):
+            raise ValueError(f"window {number}: decision must be null, hold, or repeat")
+        decisions[number] = row["decision"]
+    return decisions
+
+
+def reconstruct(raw, gap=0, bridge=50, sheet=None):
+    digest = hashlib.sha256(raw).hexdigest()
+    choices = load_decisions(sheet, digest, gap, bridge)
     windows = read_windows(raw)
     lines, groups, decisions = [], [], []
     previous_text, previous_ids, previous = [], [], None
@@ -111,18 +191,27 @@ def reconstruct(raw, gap=0, bridge=50):
         close = (previous is not None and win.start - previous.end <= gap
                  and previous.settings == win.settings)
         n = overlap(previous_text, words) if close else 0
-        note = None
-        if n and words == previous_text:
+        note = suggested = decision = None
+        if n and n == len(words) == len(previous_text):
             if win.end - win.start > bridge:
-                n = 0
+                suggested = "repeat"
                 note = "identical consecutive windows: retained as possible repeated speech"
             else:
+                suggested = "hold"
                 note = "short identical window: treated as a display hold"
+            decision = choices.pop(number, None)
+            if decision is not None:
+                note = f"editor selected {decision}; duration rule suggested {suggested}"
+            if (decision or suggested) == "repeat":
+                n = 0
         ids = list(previous_ids[-n:]) if n else []
         for pos, (source_line, content) in enumerate(win.lines):
             if pos >= n:
                 ids.append(len(lines) + 1)
-                lines.append(dict(id=ids[-1], text=content, observations=[]))
+                lines.append(dict(id=ids[-1], text=content.display(), observations=[]))
+            else:
+                words[pos] = previous_text[len(previous_text) - n + pos].with_attribution(content)
+                lines[ids[pos] - 1]["text"] = words[pos].display()
             occurrence = lines[ids[pos] - 1]
             occurrence["observations"].append(dict(window=number, source_line=source_line,
                                                   start_ms=win.start, end_ms=win.end))
@@ -131,10 +220,24 @@ def reconstruct(raw, gap=0, bridge=50):
         elif groups and ids:
             groups[-1]["end_ms"] = win.end
         decisions.append(dict(window=number, cue_id=win.key, start_ms=win.start,
-                              end_ms=win.end, carried=n, line_ids=ids, review=note))
+                              end_ms=win.end, carried=n, line_ids=ids, review=note,
+                              suggested=suggested, decision=decision))
         previous_text, previous_ids, previous = words, ids, win
-    return dict(source_sha256=hashlib.sha256(raw).hexdigest(),
+    if choices:
+        raise ValueError(f"worksheet references non-ambiguous or absent windows: {sorted(choices)}")
+    return dict(source_sha256=digest,
                 gap_ms=gap, bridge_ms=bridge, windows=decisions, lines=lines, cues=groups)
+
+
+def worksheet(report):
+    entries = []
+    for win in report["windows"]:
+        if win["suggested"]:
+            entries.append(dict(window=win["window"], start_ms=win["start_ms"], end_ms=win["end_ms"],
+                                rows=[report["lines"][i-1]["text"] for i in win["line_ids"]],
+                                suggested=win["suggested"], decision=win["decision"]))
+    return dict(format=REVIEW_FORMAT, source_sha256=report["source_sha256"],
+                bridge_ms=report["bridge_ms"], gap_ms=report["gap_ms"], windows=entries)
 
 
 def files(report):
@@ -142,7 +245,7 @@ def files(report):
     transcript = "".join(line["text"] + "\n" for line in lines)
     blocks = []
     for n, cue in enumerate(report["cues"], 1):
-        body = "\n".join(lines[i-1]["text"] for i in cue["line_ids"])
+        body = "\n".join(html.escape(lines[i-1]["text"], quote=False) for i in cue["line_ids"])
         blocks.append(f"{n}\n{stamp(cue['start_ms'])} --> {stamp(cue['end_ms'])}\n{body}\n")
     return {"transcript.txt": transcript, "captions.srt": "\n".join(blocks),
             "audit.json": json.dumps(report, ensure_ascii=False, indent=2) + "\n"}
@@ -171,27 +274,40 @@ def save_new(path, data):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="UTF-8 VTT or SRT sequential display snapshots")
-    parser.add_argument("-f", "--format", choices=["text","srt","audit","bundle"], default="text")
+    parser.add_argument("-f", "--format", choices=["text", "srt", "audit", "bundle", "review"], default="text")
     parser.add_argument("-o", "--output", type=Path, help="new file (stdout by default)")
     parser.add_argument("--gap-ms", type=int, default=0, help="largest gap across which rows can carry (default 0)")
     parser.add_argument("--bridge-ms", type=int, default=50, help="maximum duration of an identical display hold (default 50)")
+    parser.add_argument("--decisions", type=Path, help="apply a source-bound review JSON worksheet")
+    parser.add_argument("--require-reviewed", action="store_true", help="exit before export if any ambiguous window has no decision")
     args = parser.parse_args(argv)
     if min(args.gap_ms, args.bridge_ms) < 0:
         parser.error("gap and bridge durations must be nonnegative")
     if args.format == "bundle" and not args.output:
         parser.error("bundle requires -o FILE")
     try:
-        report = reconstruct(args.source.read_bytes(), args.gap_ms, args.bridge_ms)
-        outputs = files(report)
-        names = dict(text="transcript.txt", srt="captions.srt", audit="audit.json")
-        data = bundle(outputs) if args.format == "bundle" else outputs[names[args.format]].encode("utf-8")
+        sheet = None
+        if args.decisions:
+            sheet = json.loads(args.decisions.read_text(encoding="utf-8-sig"))
+            if sheet is None:
+                raise ValueError("expected a review worksheet object")
+        report = reconstruct(args.source.read_bytes(), args.gap_ms, args.bridge_ms, sheet)
+        review = worksheet(report)
+        pending = [w["window"] for w in review["windows"] if w["decision"] is None]
+        if args.require_reviewed and pending:
+            raise ValueError(f"unresolved review windows: {pending}; fill decision with hold or repeat")
+        if args.format == "review":
+            data = (json.dumps(review, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        else:
+            outputs = files(report)
+            names = dict(text="transcript.txt", srt="captions.srt", audit="audit.json")
+            data = bundle(outputs) if args.format == "bundle" else outputs[names[args.format]].encode("utf-8")
         if args.output:
             save_new(args.output, data)
         else:
             sys.stdout.buffer.write(data)
-        flagged = sum(bool(window["review"]) for window in report["windows"])
         print(f"{len(report['windows'])} snapshot(s), {len(report['lines'])} recovered row(s), "
-              f"{flagged} review note(s)", file=sys.stderr)
+              f"{len(review['windows'])} review note(s), {len(pending)} unresolved", file=sys.stderr)
     except (OSError, ValueError) as error:
         parser.exit(2, f"rollup: {error}\n")
 

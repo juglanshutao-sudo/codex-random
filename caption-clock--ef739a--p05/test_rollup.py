@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -22,7 +23,7 @@ class Restoration(unittest.TestCase):
     def test_different_occurrences_same_text(self):
         report = rollup.reconstruct((HERE / "examples/harbor.vtt").read_bytes())
         self.assertEqual([line["text"] for line in report["lines"]],
-                         ["Mei: Radio check.", "Ready now.", "Ready now.",
+                         ["Mei: Radio check.", "Mei: Ready now.", "Ready now.",
                           "Raise the green flag.", "Ready now."])
         self.assertEqual([w["line_ids"] for w in report["windows"]],
                          [[1], [1], [1, 2], [2, 3], [3, 4], [5]])
@@ -42,6 +43,32 @@ class Restoration(unittest.TestCase):
         r = rollup.reconstruct(vtt((0, 500, "A"), (500, 550, " "), (550, 800, "A\nB")))
         self.assertEqual(len(r["lines"]), 3)
 
+    def test_multiline_voice_and_unlabelled_carry(self):
+        src = vtt((0, 1000, "<v Aya>Ready\nGo</v>"),
+                  (1000, 2000, "Go\n<v Aya>Look</v>"),
+                  (2000, 3000, "<v Aya>Look\nNow</v>"))
+        r = rollup.reconstruct(src)
+        self.assertEqual([x["text"] for x in r["lines"]],
+                         ["Aya: Ready", "Aya: Go", "Aya: Look", "Aya: Now"])
+        self.assertEqual([w["carried"] for w in r["windows"]], [0, 1, 1])
+
+    def test_conflicting_voice_after_unlabelled_observation(self):
+        src = vtt((0, 1000, "<v Aya>First\nGo</v>"), (1000, 1020, "Go"),
+                  (1020, 2000, "<v Bea>Go\nNow</v>"))
+        r = rollup.reconstruct(src)
+        self.assertEqual([x["text"] for x in r["lines"]],
+                         ["Aya: First", "Aya: Go", "Bea: Go", "Bea: Now"])
+
+    def test_inline_voice_and_literal_srt_roundtrip(self):
+        src = vtt((0, 1000, "<v Aya>Read</v> <v Ren>&lt;i&gt;now&lt;/i&gt; &amp; then</v>"))
+        r = rollup.reconstruct(src)
+        expected = "Aya: Read Ren: <i>now</i> & then\n"
+        out = rollup.files(r)
+        self.assertEqual(out["transcript.txt"], expected)
+        self.assertIn("&lt;i&gt;now&lt;/i&gt; &amp; then", out["captions.srt"])
+        self.assertEqual(rollup.files(rollup.reconstruct(out["captions.srt"].encode()))
+                         ["transcript.txt"], expected)
+
     def test_srt_bom_crlf_and_markup(self):
         raw = "\ufeff1\r\n00:00:01,100 --> 00:00:02,400\r\n<b>雪</b> &amp; sand\r\n".encode()
         r = rollup.reconstruct(raw)
@@ -55,6 +82,47 @@ class Restoration(unittest.TestCase):
         for raw in inputs:
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 rollup.reconstruct(raw)
+
+    def test_review_workflow(self):
+        source = HERE / "examples/radio.vtt"
+        base = [sys.executable, str(HERE / "rollup.py"), str(source)]
+        with tempfile.TemporaryDirectory() as folder:
+            review_path = Path(folder) / "decisions.json"
+            def run(*args):
+                return subprocess.run(base + list(map(str, args)), capture_output=True, text=True)
+            self.assertEqual(run("-f", "review", "-o", review_path).returncode, 0)
+            sheet = json.loads(review_path.read_text())
+            self.assertEqual([w["suggested"] for w in sheet["windows"]], ["repeat", "hold"])
+            wait_output = Path(folder) / "pending.zip"
+            attempt = run("--decisions", review_path, "--require-reviewed", "-f", "bundle", "-o", wait_output)
+            self.assertEqual(attempt.returncode, 2)
+            self.assertIn("unresolved", attempt.stderr)
+            self.assertFalse(wait_output.exists())
+            sheet["windows"][0]["decision"] = "hold"
+            sheet["windows"][1]["decision"] = "repeat"
+            review_path.write_text(json.dumps(sheet))
+            result = run("--decisions", review_path, "--require-reviewed", "-f", "audit")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            audit = json.loads(result.stdout)
+            self.assertEqual([r["text"] for r in audit["lines"]], ["Mei: Stand by.", "Lou: Copy.", "Lou: Copy."])
+            self.assertEqual(audit["windows"][1]["carried"], 1)
+            self.assertEqual(audit["windows"][-1]["decision"], "repeat")
+            self.assertEqual(audit["cues"][-1]["start_ms"], 4000)
+            self.assertIn("differs", run("--decisions", review_path, "--gap-ms", "1").stderr)
+            sheet["source_sha256"] = "old"
+            review_path.write_text(json.dumps(sheet))
+            stale = run("--decisions", review_path)
+            self.assertEqual(stale.returncode, 2)
+            self.assertIn("SHA-256", stale.stderr)
+
+    def test_invalid_or_unrelated_review_decisions(self):
+        src = vtt((0, 900, "Go"), (900, 1900, "Go"))
+        sheet = rollup.worksheet(rollup.reconstruct(src))
+        for rows in ([{"window": 1, "decision": "hold"}],
+                     [{"window": 2, "decision": "drop"}],
+                     [{"window": 2, "decision": "hold"}] * 2):
+            with self.subTest(rows=rows), self.assertRaises(ValueError):
+                rollup.reconstruct(src, sheet=dict(sheet, windows=rows))
 
     def test_bundle_reopens_no_clobber(self):
         with tempfile.TemporaryDirectory() as folder:

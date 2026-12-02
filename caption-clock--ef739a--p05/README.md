@@ -28,6 +28,25 @@ ZIP 包含 `transcript.txt`、`captions.srt`、`audit.json`。可用 `-f text`�
 
 `audit.json` 记录输入 SHA-256、参数、每幅画面中的发言编号、承接行数、每行原文件行号及出现时间、各输出块引用的发言编号。同文的相邻长画面可能是重说或重绘。仅凭文字无法确定原声，复核记录明确标出程序所选解释。屏幕改写、错字更正、换行重排会产生新行，适合编辑逐项复查。
 
+## 作出编辑裁决
+
+相邻画面完全一样时，可在播放器中回听，再把裁决保存为与原始文件 SHA-256、间隙和过渡时长参数绑定的 JSON。先导出待核工作表
+
+```sh
+python3 rollup.py examples/radio.vtt -f review -o worksheet.json
+```
+
+每条记录提供时间、发言、窗口编号以及时长规则的建议。将对应的 `decision` 从 `null` 改为 `hold` 表示同一次发言在屏幕停留，或 `repeat` 表示同一台词又说了一次。选择和建议相同的值即确认建议。保留 `null` 时常规导出沿用建议，`--require-reviewed` 则会列出未裁决窗口并停止导出。审核表只作用于相邻画面完全匹配的情况。
+
+```sh
+python3 rollup.py examples/radio.vtt --decisions worksheet.json --require-reviewed -f bundle -o approved.zip
+python3 rollup.py examples/radio.vtt --decisions examples/radio-decisions.json --require-reviewed -f audit
+```
+
+第二条命令直接复现随附的示范裁决。窗口 2 是持续停留，窗口 5 虽短却是又一次发言。示例导出 ZIP 中的一句 *Stand by.* 与两句 *Copy.* 各有对应的来源和开始时间。工作表用错源文件、重复填写窗口、填入无效裁决都会以退出码 2 报错，输出路径保持可重试。所有演示内容为作者构造，真实现场样本另见下节。[裁决与导出的实际结果](evidence/editor-run.json)
+
+WebVTT 的说话人作用域可覆盖同一个 cue 的多行。在下一帧重新出现的旧行未标说话人时，合并已有归属；同词却明确标了不同说话人的行各自保留。SRT 输出转义文本中的尖括号和字符实体，重新打开后可得到原文字面内容。
+
 ## 依据与验证
 
 [立项与参照](EVIDENCE.md) · [V0 可执行试探](evidence/probe.py) · [真实滚动字幕片段验证](evidence/field-sample.json) · [迭代记录](ITERATIONS.md)。实际样本来自 yt-dlp 维护者展示的三幅画面，含逐字标签与 10 毫秒过渡帧，测试所得 2 条输出对应 2 次新增发言。样本的原文、时间与来源可在讨论中核查，仓库记录指纹和行号。[原始片段](https://github.com/yt-dlp/yt-dlp/issues/1734#issuecomment-2942559270)

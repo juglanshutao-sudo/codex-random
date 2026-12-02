@@ -1,0 +1,60 @@
+{
+  "command": "python3 rollup.py examples/radio.vtt --decisions examples/radio-decisions.json --require-reviewed -f bundle -o editor.zip",
+  "stderr": "5 snapshot(s), 3 recovered row(s), 2 review note(s), 0 unresolved",
+  "zip_sha256": "95f828b16cb5077f4ecea2a6c349ddf1fefafec47da2a0ef1cb45ef7944aea85",
+  "entries": [
+    "transcript.txt",
+    "captions.srt",
+    "audit.json"
+  ],
+  "transcript": [
+    "Mei: Stand by.",
+    "Lou: Copy.",
+    "Lou: Copy."
+  ],
+  "decisions": [
+    {
+      "window": 2,
+      "suggested": "repeat",
+      "decision": "hold",
+      "line_ids": [
+        1
+      ]
+    },
+    {
+      "window": 5,
+      "suggested": "hold",
+      "decision": "repeat",
+      "line_ids": [
+        3
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "start_ms": 0,
+      "end_ms": 1700,
+      "line_ids": [
+        1
+      ]
+    },
+    {
+      "start_ms": 1700,
+      "end_ms": 4000,
+      "line_ids": [
+        2
+      ]
+    },
+    {
+      "start_ms": 4000,
+      "end_ms": 4020,
+      "line_ids": [
+        3
+      ]
+    }
+  ],
+  "other_input": {
+    "exit": 2,
+    "stderr": "rollup: worksheet source SHA-256 differs from input"
+  }
+}
