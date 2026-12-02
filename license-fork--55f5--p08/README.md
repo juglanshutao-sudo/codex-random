@@ -14,6 +14,16 @@ python3 licensefork.py sbom examples/Python-3.13.2.tgz.spdx.json.gz --field lice
 
 第一条命令选择 MIT 和 Apache-2.0 WITH LLVM-exception。JSON 的 witness 记录两段原字符串的字符范围及策略条目位置，例如第二个叶子的范围为 `[25,55)`，策略条目为 `/allow/3`。第二条命令审核完整的 Python 3.13.2 源码包 SBOM，得到 1 个 allow、24 个 review。第三条得到 25 个 review，原因是该文件所有包都缺少 licenseDeclared。字段选择由调用者决定，默认读 licenseConcluded。退出码 0 表示全部允许，1 表示存在拒绝或待审，2 表示输入或策略错误。包级错误也会显示在报告中，其余包继续审核。
 
+## 评估一次策略修订
+
+发布负责人可以把同一 SBOM 的同一个字段送入两份本地策略，复核修改规则影响到的包：
+
+```sh
+python3 licensefork.py compare examples/Python-3.13.2.tgz.spdx.json.gz --policy examples/policy.json --candidate-policy examples/proposed-policy.json
+```
+
+演示的草案将 PSF-2.0 从 allow 调整为 review。在真实发布物中，只有第 6 项 CPython 发生变化，原因分别指向原版 /allow/2 与草案 /review/2。其余 24 个包仍需人工审查。两份策略都是演示数据。加上 `--json` 可导出两份策略的散列、源文档指纹、所有改变的叶子和 OR 选择、前后完整见证以及输入错误。即使两个版本都允许某个包，也可能改变选中的许可或备选分支，两种变化都会进入报告。仅调整规则排列顺序会保留决策结果。退出码按草案结果计算。比较固定一个发布物，审查两份不同 SBOM 的版本差异属于另一项工作。[可重跑的发布物比较回执](evidence/release-policy-comparison.json)
+
 ## 输入、规则和证据
 
 策略 JSON 支持 allow、deny、review 三个数组，任何数组都可省略。每个条目只能是一项已知许可证、已知的精确 WITH 组合，或用户定义的 LicenseRef。重复、冲突、拼错的官方标识或把 OR 写进策略条目均会使加载失败。示例策略仅代表一套演示选择。

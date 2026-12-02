@@ -8,6 +8,8 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from comparison import compare_rows, print_comparison
+
 DATA = json.loads(Path(__file__).with_name("spdx-ids.json").read_text(encoding="utf-8"))
 LICENSES = {name.lower(): name for name in DATA["licenses"]}
 EXCEPTIONS = {name.lower(): name for name in DATA["exceptions"]}
@@ -339,14 +341,18 @@ def explain(node, indent="    "):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode", choices=["expr", "sbom"])
+    p.add_argument("mode", choices=["expr", "sbom", "compare"])
     p.add_argument("source", help="quoted expression or path to an SPDX JSON file (also .gz)")
     p.add_argument("--policy", required=True, help="JSON with arrays of exact atoms")
+    p.add_argument("--candidate-policy", help="proposed policy file for compare mode")
     p.add_argument("--field", choices=["licenseConcluded", "licenseDeclared"],
                    default="licenseConcluded", help="chosen SBOM field (default: licenseConcluded)")
     p.add_argument("--json", action="store_true", help="report all evidence in JSON")
     p.add_argument("--explain", action="store_true", help="print every proof node")
     args = p.parse_args(argv)
+    if (args.mode == "compare") != bool(args.candidate_policy):
+        p.error("compare requires --candidate-policy, which applies only to compare")
+    diff = None
     try:
         rules, policy_info = load_policy(args.policy)
         provenance = {"policy": policy_info}
@@ -359,13 +365,26 @@ def main(argv=None):
             provenance["document"] = {"inputSha256": source_hash, "documentNamespace": doc.get("documentNamespace"),
                                       "SPDXID": doc.get("SPDXID"), "name": doc.get("name"),
                                       "spdxVersion": doc["spdxVersion"], "field": args.field}
+            if args.mode == "compare":
+                candidate_rules, candidate_info = load_policy(args.candidate_policy)
+                proposed = batch(doc, args.field, candidate_rules)
+                diff = compare_rows(rows, proposed)
+                provenance["candidatePolicy"] = candidate_info
+                rows = proposed
     except (ValueError, OSError, EOFError, RecursionError) as exc:
         print(f"licensefork: {exc}", file=sys.stderr)
         return 2
     counts = Counter(r["status"] for r in rows)
     if args.json:
-        print(json.dumps({"spdxList": DATA["sourceVersion"], "rows": rows,
-                          "provenance": provenance, "counts": counts}, indent=2, ensure_ascii=True))
+        report = {"spdxList": DATA["sourceVersion"], "provenance": provenance}
+        if diff is None:
+            report.update(rows=rows, counts=counts)
+        else:
+            report["comparison"] = diff
+        print(json.dumps(report, indent=2, ensure_ascii=True))
+    elif diff is not None:
+        print_comparison(diff)
+        print("candidate counts", " ".join(f"{key}={counts[key]}" for key in (*STATUSES, "error")))
     else:
         for row in rows:
             package = " ".join(str(row[k]) for k in ("package", "spdx_id", "pointer") if k in row)
@@ -383,4 +402,5 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(errors="backslashreplace")
     sys.exit(main())

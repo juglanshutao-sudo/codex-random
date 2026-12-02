@@ -1,0 +1,79 @@
+{
+  "spdxList": "3.26.0",
+  "provenance": {
+    "policy": {
+      "inputSha256": "9812d9a34170c1a6d14a5f040e6d34e8e47feed8408bb92b5a98559624b59c29",
+      "effectiveSha256": "667de36ba796e4aa01052b646e4b5c640ccb0aad66feb7a4ddbff62386a7f975"
+    },
+    "document": {
+      "inputSha256": "2ad0a9f240f8c94f3bb44d9053d3b04f1b6644d27a39bf37d8517d9ff47853bc",
+      "documentNamespace": "https://www.python.org/ftp/python/3.13.2/Python-3.13.2.tgz.spdx.json",
+      "SPDXID": "SPDXRef-DOCUMENT",
+      "name": "CPython SBOM",
+      "spdxVersion": "SPDX-2.3",
+      "field": "licenseConcluded"
+    },
+    "candidatePolicy": {
+      "inputSha256": "f7355c1a9b8bd0f29532a06969fa26a34eac8bd8fcc6c0bc6801c81c1fbf84b0",
+      "effectiveSha256": "6daed518d65d1fe7749ab283fa3c9905832991cd96a3e571aeab40b672f7a09d"
+    }
+  },
+  "comparison": {
+    "packages": 25,
+    "changed": 1,
+    "unchanged": 24,
+    "errors": [],
+    "changes": [
+      {
+        "package": "CPython",
+        "spdx_id": "SPDXRef-PACKAGE-cpython",
+        "pointer": "/packages/5/licenseConcluded",
+        "expression": "PSF-2.0",
+        "baseline": {
+          "status": "allow",
+          "witness": [
+            {
+              "atom": "PSF-2.0",
+              "span": [
+                0,
+                7
+              ],
+              "rule": "/allow/2"
+            }
+          ]
+        },
+        "candidate": {
+          "status": "review",
+          "witness": []
+        },
+        "atoms": [
+          {
+            "atom": "PSF-2.0",
+            "span": [
+              0,
+              7
+            ],
+            "baseline": {
+              "status": "allow",
+              "reason": "explicit policy",
+              "rule": "/allow/2"
+            },
+            "candidate": {
+              "status": "review",
+              "reason": "explicit policy",
+              "rule": "/review/2"
+            }
+          }
+        ],
+        "choices": []
+      }
+    ],
+    "baselineCounts": {
+      "review": 24,
+      "allow": 1
+    },
+    "candidateCounts": {
+      "review": 25
+    }
+  }
+}
