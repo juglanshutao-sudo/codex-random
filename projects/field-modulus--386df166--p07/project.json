@@ -1,0 +1,29 @@
+{
+  "project_id": "20261202-386df166-P07",
+  "batch_id": "20261202-386df166",
+  "slot": "P07",
+  "title": "Field Modulus · 地磁闭合簿",
+  "category": "C",
+  "owner": "/root/p07",
+  "purpose": "地磁台站数据用户",
+  "main_user_action": "读取IAGA-2002记录并比对矢量与独立标量",
+  "core_mechanism": "按头部定位XYZF/HDZF分量，角分转向量，区分F/G与未观测、缺测",
+  "inputs_outputs": "官方地磁记录→闭合残差及质量诊断",
+  "project_path": "projects/field-modulus--386df166--p07",
+  "distinct_from_related_projects": [
+    "方向平均或一般缺测表均不验证台站标量磁强闭合"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "12aad9fa",
+  "run": "python field_modulus.py examples/kakioka.min",
+  "demo": "examples/kakioka.csv",
+  "review": "reviews/README.md",
+  "reviewers": [
+    "/root/p08"
+  ],
+  "research": false,
+  "demand_evidence": "SOURCES.md",
+  "references": "SOURCES.md",
+  "verified_scope": "官方台站的地磁分量闭合；标量观测独立性按文件信息区分，支持多数据块。",
+  "source_baseline": "12aad9fa"
+}

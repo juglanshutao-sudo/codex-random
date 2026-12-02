@@ -1,6 +1,6 @@
 # 本批作品与运行入口
 
-批次 `20261202-386df166`。已列入研发与独立复验记录的项目共 6 项。每条命令在该项目目录执行；保存与整合状态见本批交付回执。
+批次 `20261202-386df166`。已列入研发与独立复验记录的项目共 8 项。每条命令在该项目目录执行；保存与整合状态见本批交付回执。
 
 ## 工程与科研
 
@@ -53,3 +53,19 @@
 运行 `python spine.py why examples/concurrent.krn 8 2`。Humdrum 谱系与原始字段坐标，含并发路径变化和反查。
 
 [源码与说明](../../../projects/spine-ancestry--386df166--p06/) · [演示或结果](../../../projects/spine-ancestry--386df166--p06/evidence/v3-reverse.json) · [独立评审](../../../projects/spine-ancestry--386df166--p06/reviews/README.md)
+
+### P07 · Field Modulus · 地磁闭合簿
+
+按头部定位XYZF/HDZF分量，角分转向量，区分F/G与未观测、缺测。
+
+运行 `python field_modulus.py examples/kakioka.min`。官方台站的地磁分量闭合；标量观测独立性按文件信息区分，支持多数据块。
+
+[源码与说明](../../../projects/field-modulus--386df166--p07/) · [演示或结果](../../../projects/field-modulus--386df166--p07/examples/kakioka.csv) · [独立评审](../../../projects/field-modulus--386df166--p07/reviews/README.md)
+
+### P08 · Duration Yearbook · 水文年流量历时簿
+
+按10月至次年9月隔离完整水文年，以历时排序分别计算合并日流量与逐年同概率流量中位数，报告闰日、零流量与缺年原因。
+
+运行 `python yearbook.py examples/usgs-01491000.csv --percent 0,10,50,90,100 --threshold 0,50,100`。USGS 单站四个完整水文年、缺年诊断及逐日阈值计数。
+
+[源码与说明](../../../projects/duration-yearbook--386df166--p08/) · [演示或结果](../../../projects/duration-yearbook--386df166--p08/examples/yearbook.json) · [独立评审](../../../projects/duration-yearbook--386df166--p08/reviews/README.md)
