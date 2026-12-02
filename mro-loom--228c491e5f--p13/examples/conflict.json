@@ -1,0 +1,8 @@
+{
+  "classes": {
+    "Audit": [], "Compress": [],
+    "LogFirst": ["Audit", "Compress"],
+    "ZipFirst": ["Compress", "Audit"],
+    "Writer": ["LogFirst", "ZipFirst"]
+  }
+}

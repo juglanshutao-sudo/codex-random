@@ -11,6 +11,8 @@
 3. 通过标准单人局可留下勘毕标记并继续下一勘区。「勘区选择」可更换三个勘区、局号或改为同屏双人。重新输入相同勘区、局号可以复现起始剖面。
 4. 每手自动在本机保存。「棋谱」支持导入、导出 JSON 和逐手复盘。导入失败会保留原局，复盘不会改写对局。使用私人浏览、清理存储或变更页面地址可能导致本机记录不可用，可提前导出棋谱迁移。
 
+5. 结束后点「分析本局」，逐手定位双方第一次放弃必胜切法的时刻。对照实战与推荐岩缝，并在下拉框中试算对方任何合法应对。如果双方始终守住已有胜机，系统会解释一手实际成功的切割。可导入[第三手失机示例](examples/第三手失机.json)立即体验。
+
 Tab 可移动焦点，岩缝之间可用方向键浏览；Enter 或空格选缝，然后用「确认切割」落子。触屏同样为两步操作。系统启用减少动态效果时棋盘保持静态。
 
 ## 规则与算法
@@ -24,8 +26,11 @@ Tab 可移动焦点，岩缝之间可用方向键浏览；Enter 或空格选缝�
 ## 复验与素材
 
 - `node tests/oracle.cjs` 对照独立胜负树检查完整小局面的合法性、胜负和最佳着手。[V0 记录](evidence/v0-oracle.txt)
-- `python tests/browser.py` 使用 Python Playwright 与系统 Chromium，从仅绑定回环地址的静态服务器读取全部资源，覆盖桌面和触屏端的核心玩法、恢复与无障碍输入。[浏览器记录](evidence/v1-browser.txt)
+- `python tests/browser.py` 使用 Python Playwright 与系统 Chromium，从仅绑定回环地址的静态服务器读取全部资源，覆盖桌面和触屏端的核心玩法、恢复与无障碍输入。[浏览器记录](evidence/v3-browser.txt)
+- `node tests/strategy.cjs` 以独立 minimax 核对首次失机、替代着法和每条对手应对的反制。`python tests/replay.py` 复验签署评审的五手原谱、导入终局和策略教学。[策略树输出](evidence/v3-strategy.txt) · [端到端复盘](evidence/v3-replay.txt)
 - 视觉方案、实读参考与取舍见 [设计记录](docs/design.md)，版本演进见 [研发记录](docs/stages.md)。
 - 峡谷与三种岩样均由本项目原创的 [Python 绘图源](assets/draw-art.py) 生成。可用 Pillow 重绘。颜色与几何服务于玩法，岩芯是虚构样本。中文字体采用设备系统字体回退，未捆绑字体。代码、原图和文档采用 [MIT 许可](LICENSE)。
 
-![带切口的岩芯棋盘与对局记录](evidence/v1-desktop-play.png)
+![带切口的岩芯棋盘与对局记录](evidence/v3-desktop-play.png)
+
+[独立评审、反例与复验记录](../_lab/batches/20261202-8fd9f3ac07/reviews/P10/)

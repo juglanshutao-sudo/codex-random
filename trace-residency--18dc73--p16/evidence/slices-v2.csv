@@ -1,0 +1,5 @@
+signal,aliases,id,start_tick,end_tick,state,duration_ticks,duration_ns,source_tick,source_line,source_kind
+chip.bus[3],"[""chip.tap.mirrored[0]""]",!,0,8,1,8,8,0,11,value
+chip.bus[2],"[""chip.tap.mirrored[1]""]",!,0,8,0,8,8,0,11,value
+chip.bus[1],[],@,0,8,X,8,8,0,12,value
+chip.bus[0],[],@,0,8,Z,8,8,0,12,value

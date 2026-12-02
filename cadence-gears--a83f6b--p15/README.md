@@ -9,6 +9,7 @@
 ```sh
 python cadence.py fit examples/calibration.csv bike.json --bands 4
 python cadence.py infer bike.json examples/holdout.csv review.csv
+python cadence.py shifts bike.json examples/holdout.csv shifts.csv
 python cadence.py label bike.json G2 '34/17 或 50/25' bike-labeled.json
 python cadence.py infer bike-labeled.json examples/holdout.csv review-labeled.csv
 ```
@@ -75,3 +76,40 @@ V1 把验证扩展到完整文件流程。种子 1123 的标定 380 行中用了
 ## 文件与使用权
 
 `mixture.py` 实现无监督训练，`cadence.py` 提供离线命令行，`benchmark.py` 生成合成样本并评分。日期为 2026-12-01。代码、示范生成器、合成数据和输出为本项目原创，按随附 MIT License 使用。实地研究仅引用公开汇总事实，论文及参考工具维持各自著作权。输入与结果留在本地。
+
+## V2 · 不等间距采样与已知档复核
+
+`infer` 在终端 JSON 增加按经过时间计算的骑行统计。两端状态与档位一致的短间隔归入相应条目，两端不一致的间隔记为 `boundary_s`，超过三秒的采样缺口单列起止时间。单个样本贡献零秒。相同的两端仍可能夹着未观测到的变化，这些统计仅描述有数据夹住的时段。
+
+V1 独立评审在不同齿比和非等间距数据上复核了似然、拒判及换挡。追加带小数的计时边界测试发现，4.6 − 2.6 的浮点结果比 2 秒略小，原版漏掉两次换挡。V2 在计时比较上容许 1 纳秒舍入误差。同一输入现于 4.6 和 9.6 秒报告两次换挡；3.001 秒的缺口切断连续性，全部 20 秒的去向可以核算。[独立评审](docs/reviews/P15-media.md) · [非等间距原始轨迹](evidence/v2/irregular.csv) · [逐行结果](evidence/v2/predictions.csv)
+
+要核对轮速刻度和已存档位，先固定一个**人工确认的档位**骑一小段，将这一段单独导出。命令打印 `consistent`、`mismatch` 或 `insufficient`，附各档占全段时间的比例。主导档须至少有三个观测点、两秒同档覆盖以及全段 80% 的时间支持。一次控制段只检验该工况，错配结果也可能来自传感器不同步或人工报错档位。
+
+```sh
+python cadence.py anchor examples/model.json evidence/v2/steady.csv G1
+python cadence.py anchor examples/model.json evidence/v2/mis_scaled.csv G1
+python boundaries.py /tmp/cadence-gears-boundaries
+```
+
+正常刻度、将 G1 刻度改成 G2、含 98 秒未观测区间的三个控制分别输出相符、错配和证据不足。人工已知档提供了额外测量条件；普通骑行只凭速度和踏频仍无法区分刻度偏差与实际换档。[控制段与复核结果](evidence/v2/results.json)
+
+## V3 · 换挡发生在哪两次观察之间
+
+逐行表的 `shift_from` 记录新档达到稳定要求后的确认时刻。要复盘换挡本身，`shifts` 另导出区间。旧档最后一次可信样本为 `after_s`，新档头一次可信样本为 `by_s`，候选改变位于 **(after_s, by_s]**。此判断以两端档位识别正确为前提。两端均须形成不少于两秒的稳定观测。中间曾出现另一个短暂高置信档，也会在原因栏保留痕迹。
+
+```sh
+python cadence.py shifts examples/labeled.json evidence/v3/overlap-8180.csv shifts.csv
+python intervals_benchmark.py /tmp/cadence-gears-intervals
+```
+
+| 区间证据 | 读法 |
+| --- | --- |
+| adjacent | 最后看到旧档和首次看到新档的是相邻有效样本。 |
+| short_ambiguity | 两端之间只有模糊的踩踏样本，跨度在 `--bridge-s` 内（默认四秒）。示例在 23.6 秒最后看到旧档，25.8 秒首次看到新档，28.2 秒才确认。 |
+| interrupted | 中间有采样缺口、滑行、缺失、超长模糊段或短暂的其他分配。可观察到两个稳定端点不同。中间的换挡次数和时刻都无法推算。 |
+
+若中间已经回到原档，两个相同端点本身无法揭示漏记的往返变化。调整 `--bridge-s` 只改变连续模糊段的解释上限，无法补回丢失的观测。区间宽度由采样与拒判得到，不带统计覆盖概率。
+
+**对照实验。** 用原有标定模型，另生成 12 次不等间距的盲测骑行。六种条件各用两组新随机采样。每次比较相邻换挡、短暂模糊、记录缺口、滑行、缺测内多次换挡或长模糊段；原始输入只含时间、轮速、踏频。V1/V2 点事件输出 26 个确认时刻。V3 导出 36 个稳定端点变化，其中 28 个可定位，全部区间包含模拟真值，宽度中位数 0.8 秒、最大 2.2 秒；其余 8 个标记为证据中断。38 次模拟物理换挡里，有两组各两次均落在一个缺测窗口内，逐条恢复这些中间换挡缺少观测依据。实验没有同步实车档位标签。[独立于标定的盲测数据与导出](evidence/v3/) · [逐事件对照](evidence/v3/per_event.csv) · [原始真值](evidence/v3/truth.csv) · [汇总](evidence/v3/summary.json)
+
+V2 与 V3 的新输出从独立临时目录重跑，并与随附原始记录逐文件比对。V1 的标定、预测、改标和评估产物可按原命令复现。

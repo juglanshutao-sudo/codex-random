@@ -1,0 +1,135 @@
+[
+  {
+    "graph": {
+      "capacity": {
+        "a": 1,
+        "b": 1
+      },
+      "preferences": {
+        "x": [
+          "a",
+          "b"
+        ],
+        "y": [
+          "a"
+        ]
+      }
+    },
+    "histogram": [
+      {
+        "aug_first": 1,
+        "count": 1,
+        "serial_first": 1,
+        "serial_n": 1
+      },
+      {
+        "aug_first": 1,
+        "count": 1,
+        "serial_first": 1,
+        "serial_n": 2
+      }
+    ],
+    "max_cardinality": 2,
+    "max_first_at_max": 1
+  },
+  {
+    "graph": {
+      "capacity": {
+        "a": 2,
+        "b": 1,
+        "c": 0
+      },
+      "preferences": {
+        "A": [
+          "a",
+          "b"
+        ],
+        "B": [
+          "a"
+        ],
+        "C": [
+          "a"
+        ],
+        "D": [
+          "c"
+        ],
+        "E": []
+      }
+    },
+    "histogram": [
+      {
+        "aug_first": 2,
+        "count": 80,
+        "serial_first": 2,
+        "serial_n": 2
+      },
+      {
+        "aug_first": 2,
+        "count": 40,
+        "serial_first": 2,
+        "serial_n": 3
+      }
+    ],
+    "max_cardinality": 3,
+    "max_first_at_max": 2
+  },
+  {
+    "graph": {
+      "capacity": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "preferences": {
+        "0": [
+          "a",
+          "b"
+        ],
+        "1": [
+          "b",
+          "c"
+        ],
+        "2": [
+          "a"
+        ],
+        "3": [
+          "b"
+        ]
+      }
+    },
+    "histogram": [
+      {
+        "aug_first": 1,
+        "count": 5,
+        "serial_first": 2,
+        "serial_n": 2
+      },
+      {
+        "aug_first": 2,
+        "count": 6,
+        "serial_first": 2,
+        "serial_n": 2
+      },
+      {
+        "aug_first": 1,
+        "count": 2,
+        "serial_first": 1,
+        "serial_n": 3
+      },
+      {
+        "aug_first": 1,
+        "count": 1,
+        "serial_first": 2,
+        "serial_n": 3
+      },
+      {
+        "aug_first": 2,
+        "count": 10,
+        "serial_first": 2,
+        "serial_n": 3
+      }
+    ],
+    "max_cardinality": 3,
+    "max_first_at_max": 2
+  }
+]

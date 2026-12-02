@@ -1,0 +1,42 @@
+{
+  "pressure_kpa": 101.325,
+  "total_dry_flow_kg_s": 9.816863966223732,
+  "normalized_inlets": [
+    {
+      "temperature_c": 4.0,
+      "vapor_kg_kg_da": 0.003552572427757002,
+      "specific_volume_m3_kg_da": 0.7896185923337696,
+      "dry_flow_kg_s": 2.5328684246008804
+    },
+    {
+      "temperature_c": 25.0,
+      "vapor_kg_kg_da": 0.00988272361109288,
+      "specific_volume_m3_kg_da": 0.8580455553941098,
+      "dry_flow_kg_s": 7.283995541622852
+    }
+  ],
+  "all_vapor_trial": {
+    "temperature_c": 19.628094470220134,
+    "rh_percent": 58.02527169772245
+  },
+  "outlet": {
+    "phase": "unsaturated",
+    "temperature_c": 19.628094470220134,
+    "wet_bulb_c": 14.561125000892474,
+    "wet_bulb_status": "liquid_water",
+    "rh_percent": 58.02527169772245,
+    "vapor_kg_kg_da": 0.008249468825207431,
+    "liquid_kg_kg_da": 0.0,
+    "liquid_kg_s": 0.0,
+    "gas_enthalpy_kj_kg_da": 40.67895828626561,
+    "liquid_enthalpy_kj_kg_da": 0.0
+  },
+  "balance": {
+    "water_in_kg_s": 0.08098391325066484,
+    "water_out_kg_s": 0.08098391325066485,
+    "water_residual_kg_s": 1.3877787807814457e-17,
+    "enthalpy_in_kw": 399.3397997839591,
+    "enthalpy_out_kw": 399.33979978395917,
+    "enthalpy_residual_kw": 5.684341886080802e-14
+  }
+}

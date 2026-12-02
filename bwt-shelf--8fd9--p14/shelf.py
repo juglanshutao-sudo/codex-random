@@ -19,6 +19,38 @@ def stats(index, path):
                 suffix_samples=len(index.samples), offset_unit="byte")
 
 
+def answer(index, op, pattern):
+    if op == "count":
+        return dict(count=index.count(pattern))
+    if op == "locate":
+        offsets = index.locate(pattern)
+        return dict(count=len(offsets), offset_unit="byte", offsets=offsets)
+    steps = []
+    lo, hi = index.interval(pattern, steps)
+    return dict(count=hi-lo, interval=[lo, hi], steps=steps)
+
+
+def batch_queries(index, stream):
+    status = 0
+    for number, line in enumerate(stream, 1):
+        try:
+            item = json.loads(line)
+            if not isinstance(item, dict) or item.get("op") not in ("count", "locate", "trace"):
+                raise ValueError("op must be count, locate or trace")
+            keys = set(item)
+            if keys not in ({"op", "text"}, {"op", "hex"}):
+                raise ValueError("supply one text or hex string")
+            key = "text" if "text" in item else "hex"
+            if not isinstance(item[key], str):
+                raise ValueError("expected string pattern")
+            pattern = item[key].encode("utf-8") if key == "text" else bytes.fromhex(item[key])
+            emit(dict(line=number, **answer(index, item["op"], pattern)))
+        except (ValueError, UnicodeError) as error:
+            emit(dict(line=number, error=str(error)))
+            status = 2
+    return status
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Build and search a byte-oriented FM index. Prints JSON.")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -29,6 +61,8 @@ def main(argv=None):
                        help="rows between occurrence checkpoints (default 64)")
     build.add_argument("--sample-stride", type=int, default=16, metavar="S",
                        help="byte offsets between suffix samples (default 16)")
+    batch = commands.add_parser("batch", help="read one JSON query per line on stdin with a single validated open")
+    batch.add_argument("index", type=Path)
     inspect = commands.add_parser("inspect", help="check integrity and describe a stored index")
     inspect.add_argument("index", type=Path)
     for command, help_text in [("count", "count overlapping occurrences"),
@@ -51,22 +85,17 @@ def main(argv=None):
             index.save(args.index)
             emit(stats(index, args.index))
             return 0
-        if args.command != "inspect":
+        if args.command not in ("inspect", "batch"):
             if (args.pattern is None) == (args.hex is None):
                 raise ValueError("supply exactly one UTF-8 pattern or --hex BYTES")
             pattern = bytes.fromhex(args.hex) if args.hex is not None else args.pattern.encode("utf-8")
         index = FMIndex.load(args.index)
         if args.command == "inspect":
             emit(stats(index, args.index))
-        elif args.command == "count":
-            emit(dict(count=index.count(pattern)))
-        elif args.command == "locate":
-            offsets = index.locate(pattern)
-            emit(dict(count=len(offsets), offset_unit="byte", offsets=offsets))
+        elif args.command == "batch":
+            return batch_queries(index, sys.stdin)
         else:
-            steps = []
-            lo, hi = index.interval(pattern, steps)
-            emit(dict(count=hi - lo, interval=[lo, hi], steps=steps))
+            emit(answer(index, args.command, pattern))
         return 0
     except (OSError, ValueError) as exc:
         print(f"bwt-shelf: {exc}", file=sys.stderr)

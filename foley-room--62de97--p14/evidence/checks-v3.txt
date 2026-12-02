@@ -1,0 +1,13 @@
+test_bundles (test_foley.Studio.test_bundles) ... ok
+test_errors (test_foley.Studio.test_errors) ... ok
+test_forward_ref (test_foley.Studio.test_forward_ref) ... ok
+test_mix_and_pan (test_foley.Studio.test_mix_and_pan) ... ok
+test_real_scene_recombines (test_stems.Stems.test_real_scene_recombines) ... ok
+test_selection_and_timing_comparison (test_stems.Stems.test_selection_and_timing_comparison) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.311s
+
+OK
+last-key.json: 9 stems, 160800 frames, max delta 1 PCM16 LSB
+lost-ticket.json: 6 stems, 89280 frames, max delta 1 PCM16 LSB

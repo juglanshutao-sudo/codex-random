@@ -9,10 +9,11 @@
   "purpose": "现场录音编辑按录音机嵌入的起始样本时间码同步试听多个声道",
   "core_mechanism": "解析 BWF bext TimeReference 与录音日期，在同采样率的共同样本轴按并集或交集铺放源声道",
   "inputs_outputs": "多份 BWF → 多声道同步试听 WAV 和各轨样本偏移清单",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "等待独立复验",
+  "version": "V3",
   "reviewed_candidate": "0b14b7ba9ca6e371e686ac2e142e4c92de49ef12",
   "run": "python3 splicemark.py plan --mode union demo/inputs/boom.wav demo/inputs/room.wav",
   "demo": "demo/overlap/audition.wav",
-  "exploratory": false
+  "exploratory": false,
+  "evidence": "evidence/release-notes.md"
 }

@@ -1,0 +1,93 @@
+{
+  "schema_version": 2,
+  "marker": "TRAINING",
+  "rinex_version": "3.05",
+  "time_system": "GPS",
+  "sha256_uncompressed": "eee4f4cb7370e449cc6b90f2ca001fde864bc629a2c8f99c93005a5aa01bbed1",
+  "mode": "planned",
+  "interval_seconds": "1",
+  "tolerance_seconds": "0.002",
+  "interval_source": "header",
+  "window_start": "2026-12-01T00:00:00",
+  "window_end": "2026-12-01T00:00:10",
+  "last_slot": "2026-12-01T00:00:10",
+  "first_observation": "2026-12-01T00:00:01",
+  "last_observation": "2026-12-01T00:00:12",
+  "header_first": "2026-12-01T00:00:01",
+  "header_last": "",
+  "header_interval_seconds": "1",
+  "frames": 12,
+  "flags": {
+    "0": 9,
+    "1": 1,
+    "4": 1,
+    "6": 1
+  },
+  "nonempty_observations": 9,
+  "expected_slots": 11,
+  "covered_slots": 4,
+  "missing_slots": 7,
+  "coverage_percent": 36.363636,
+  "missing_runs": 4,
+  "counts": {
+    "event": 2,
+    "power_failure": 1,
+    "empty_epoch": 1,
+    "out_of_order": 1,
+    "repeat_time": 1,
+    "duplicate_slot": 3,
+    "off_grid": 1,
+    "outside_window": 1
+  },
+  "file_cadence": {
+    "distinct_times": 8,
+    "pair_count": 7,
+    "distinct_spacings": 7,
+    "exact_selected_interval_pairs": 0,
+    "unique_mode_seconds": null,
+    "tied_modes": 7,
+    "most_common": [
+      {
+        "seconds": "0.0005",
+        "pairs": 1,
+        "example_lines": [
+          34,
+          32
+        ]
+      },
+      {
+        "seconds": "0.001",
+        "pairs": 1,
+        "example_lines": [
+          28,
+          30
+        ]
+      },
+      {
+        "seconds": "1.002",
+        "pairs": 1,
+        "example_lines": [
+          15,
+          17
+        ]
+      },
+      {
+        "seconds": "1.55",
+        "pairs": 1,
+        "example_lines": [
+          23,
+          28
+        ]
+      },
+      {
+        "seconds": "1.9985",
+        "pairs": 1,
+        "example_lines": [
+          30,
+          34
+        ]
+      }
+    ]
+  },
+  "notices": []
+}

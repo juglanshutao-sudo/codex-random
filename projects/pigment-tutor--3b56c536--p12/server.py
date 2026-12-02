@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS","1")
 import numpy as np
-from pigment import (ROOT, BUILTINS, REG, EDGE, fit, scores, normalize, validate_model,
+from pigment import (uncertain_regions, ROOT, BUILTINS, REG, EDGE, fit, scores, normalize, validate_model,
                      validate_threshold, labels, library, image64, score16, mask_image, sha)
 SAMPLE = ROOT/"evidence"/"museum-model.json"
 
@@ -95,14 +95,15 @@ def call(path,p):
     plates=read_project(project)
     if path=="validate":
         return {"valid":True}
+    m=project.get("model")
     if path=="fit":
-        old=project["model"]
-        return fit(plates,p.get("mode"),old["revision"]+1 if old else 1)
-    im=next(x[1] for x in plates if x[0]==project["active"])
-    m=project["model"]
+        return fit(plates,p.get("mode"),m["revision"]+1 if m else 1)
+    _,im,strokes=next(x for x in plates if x[0]==project["active"])
     if m is None:
         raise ValueError("Fit the model first.")
     sc=scores(im,m)
+    if path=="patches":
+        return {"regions":uncertain_regions(sc,labels(im.size,strokes))}
     if path=="score":
         return {"width":im.width,"height":im.height,"score":base64.b64encode(sc.astype("<f8").tobytes()).decode()}
     if path=="export":

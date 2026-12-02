@@ -1,0 +1,67 @@
+{
+  "order": "party",
+  "accept": [
+    {
+      "missed_orders": 2,
+      "expired_units": 0,
+      "expired_by_lot": {
+        "red": 0
+      },
+      "orders": [
+        {
+          "id": "party",
+          "day": 0,
+          "accepted": true,
+          "from": {
+            "red": 3
+          }
+        },
+        {
+          "id": "desk",
+          "day": 1,
+          "accepted": false,
+          "from": {}
+        },
+        {
+          "id": "studio",
+          "day": 1,
+          "accepted": false,
+          "from": {}
+        }
+      ]
+    }
+  ],
+  "decline": [
+    {
+      "missed_orders": 1,
+      "expired_units": 1,
+      "expired_by_lot": {
+        "red": 1
+      },
+      "orders": [
+        {
+          "id": "party",
+          "day": 0,
+          "accepted": false,
+          "from": {}
+        },
+        {
+          "id": "desk",
+          "day": 1,
+          "accepted": true,
+          "from": {
+            "red": 1
+          }
+        },
+        {
+          "id": "studio",
+          "day": 1,
+          "accepted": true,
+          "from": {
+            "red": 1
+          }
+        }
+      ]
+    }
+  ]
+}

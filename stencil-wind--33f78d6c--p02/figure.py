@@ -47,7 +47,33 @@ def draw(data):
     plt.close(fig)
 
 
+def draw_front(data):
+    rows = [row for row in read_rows(data / "stress_profiles.csv") if row["shape"] == "hat"]
+    x = [float(row["x"]) for row in rows]
+    fig, (overview, front) = plt.subplots(1, 2, figsize=(10, 3.6), layout="constrained")
+    styles = [("upwind", "Upwind", "#b14c13", "-"), ("minmod", "Minmod", "#00796b", "-"),
+              ("lax_wendroff", "Lax–Wendroff", "#6854a2", "-"),
+              ("exact", "Exact cell average", "#242424", "--")]
+    for ax in (overview, front):
+        for key, label, color, line in styles:
+            ax.step(x, [float(r[key]) for r in rows], where="mid", label=label,
+                    color=color, lw=1.5, ls=line)
+        ax.set_xlabel("Position")
+        ax.grid(axis="y", alpha=.2)
+    overview.set(title="Periodic profile", ylabel="Cell average", xlim=(0, 1))
+    front.set(title="Rising edge across grid cells", xlim=(.79, .92))
+    front.legend(fontsize=8, frameon=False)
+    fig.suptitle("Transport of a top hat • 127 cells, leftward travel of 0.413 periods")
+    fig.savefig(data / "front.png", dpi=160)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path, help="directory written by wind.py benchmark")
-    draw(parser.parse_args().data)
+    parser.add_argument("--stress", action="store_true", help="plot the stress.py reference comparison")
+    args = parser.parse_args()
+    if args.stress:
+        draw_front(args.data)
+    else:
+        draw(args.data)

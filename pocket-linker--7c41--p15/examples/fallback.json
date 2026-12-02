@@ -1,0 +1,17 @@
+{
+  "object": "fallback",
+  "sections": [
+    {"name": ".text", "align": 8, "hex": "00 00 91 00 7f"},
+    {"name": ".data", "align": 4, "hex": "d1 d2 d3"}
+  ],
+  "symbols": [
+    {"name": "handler", "binding": "weak", "section": ".text", "offset": 2},
+    {"name": "flag", "binding": "strong", "section": ".data", "offset": 0},
+    {"name": "cell", "binding": "local", "section": ".data", "offset": 2}
+  ],
+  "relocations": [
+    {"section": ".text", "offset": 0, "type": "PC16", "symbol": "handler"},
+    {"section": ".text", "offset": 3, "type": "PC8", "symbol": "start", "addend": -1},
+    {"section": ".data", "offset": 1, "type": "ABS16", "symbol": "cell"}
+  ]
+}

@@ -1,0 +1,6 @@
+context prec=3
+balance = load -0.00
+old = div 1 7
+trap +Inexact
+balance = div 2 3
+after = load 9

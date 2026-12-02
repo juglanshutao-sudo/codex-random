@@ -1,0 +1,12 @@
+# Sources and scope
+
+Consulted on 2026-12-01. The project reproduces an established boundary failure and supplies a classroom experiment that distinguishes the two sources of simulation error.
+
+| Source inspected | What it contributes | What the experiment adds |
+| --- | --- | --- |
+| [Wang, A note on bootstrap confidence intervals for proportions (2013)](https://www.sciencedirect.com/science/article/abs/pii/S0167715213002940) | The indexed publisher abstract reports zero infimum coverage for the bootstrap percentile method for a single proportion at fixed sample size. | We select one empirical Bernoulli estimator and unpack a specific miss into sample counts, finite resampling bias, and Monte Carlo error. The paper's broader result is prior work. |
+| [Brown, Cai & DasGupta, Interval Estimation for a Binomial Proportion (2001)](https://web.pdx.edu/~ihd/stat563.S17/brown.pdf) | Sections 2–4 compare direct coverage and interval length and discuss oscillation with discrete data. This is evidence that evaluating both metrics is relevant to statistical teaching and practice. | We compare an ideal percentile rule, its randomized implementation and a Wilson control on a small declared grid. |
+| [SAS PROC FREQ, Binomial Proportion](https://support.sas.com/documentation/cdl/en/procstat/66703/HTML/default/procstat_freq_details37.htm) | The Wilson section supplies the uncorrected score formula and its score-test inversion. The manual separately documents a continuity correction. | The CLI uses the uncorrected choice and reports which counts generate a miss. SAS supports many more interval constructions and inference tasks. |
+| [R stats manual, Sample Quantiles](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/quantile.html) | Type 1 inverts the empirical CDF. Other definitions, including R's default type 7, interpolate. | We use the same discrete convention for analytic and random intervals. Cross-tool comparisons require setting this option explicitly. |
+
+The sources establish a teaching and methodological use case. The project has no user interviews, usage estimate or field validation. No article figures, text, implementations, or datasets are distributed. The code, generated synthetic data, figure and research notes are original, under the included MIT license. External documentation retains its respective rights. Python, SciPy and Matplotlib are installed separately under their own licenses.

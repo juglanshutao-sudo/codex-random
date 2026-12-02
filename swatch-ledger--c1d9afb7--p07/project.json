@@ -1,0 +1,26 @@
+{
+  "project_id": "20261201-c1d9afb7-P07",
+  "batch_id": "20261201-c1d9afb7",
+  "slot": "P07",
+  "title": "色差账本 · Swatch Ledger",
+  "category": "C",
+  "owner": "/root/p07",
+  "directory": "swatch-ledger--c1d9afb7--p07",
+  "purpose": "印刷打样人员比较参考色卡与测量色卡并查找超差色块",
+  "core_mechanism": "按色块 ID 对齐 CIELAB 测量值，按 CIEDE2000 色差和用户容差核对",
+  "inputs_outputs": "两份色卡 CSV 与容差 → 缺测、超差报告和逐色块差值",
+  "keywords": [
+    "印刷打样",
+    "CIEDE2000",
+    "品质控制",
+    "CIELAB"
+  ],
+  "implementation": "Python 标准库 CLI",
+  "status": "独立审查中",
+  "version": "V1",
+  "run": "python3 swatch.py examples/reference.csv examples/press-retest.csv --tolerance 2 --out report",
+  "demo": "evidence/v1-reports/first/report.json",
+  "evidence": "evidence/stages.md",
+  "exploratory": false,
+  "reviewed_candidate": "e2dc3c342dcb7cfc7f7be3fe36723da2596a9c8d"
+}

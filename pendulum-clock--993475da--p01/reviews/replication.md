@@ -53,3 +53,22 @@ The orbit has representable coordinates but its energy is subnormal. Computing a
 ## Additional scope check
 
 At `match(3.13, 8, 64)`, just beyond the largest library amplitude but still in the libration domain, RK4 produced 31 descending crossings in eight exact periods, its matched time was 5.01278 periods early, and its observed angle never crossed ±π. The Verlet time was 0.03197 periods late. This supports retaining separate event-count, phase and escape diagnostics. The documented finite-matrix conclusions survived the reproduction.
+
+## Independent V3 retest
+
+Reviewer task `/root/research_reproduce` reran revision `b25c329ce73e232588da6c917bc2e6280ada8a94` from its 31 Git-verified files in a fresh directory on 2026-12-01. The following commands ran with CPython 3.12.14, NumPy 2.3.5 and SciPy 1.17.0.
+
+```sh
+python -m unittest discover -s tests -v
+python phase_study.py --out output/phase
+diff -r evidence/phase output/phase
+python study.py sweep --out output/sweep
+diff -r evidence/sweep output/sweep
+python study.py case --amplitude 4e-162 --periods 8 --calls 64 --out output/tiny
+cat output/phase/summary.json
+sha256sum output/phase/*
+```
+
+All 12 tests passed. The original 48-run sweep and all four V3 files matched the snapshot byte for byte. The phase-event CSV SHA-256 was `bd8e2a5fd9c2d25d2deca8b6a2117e001d0adbd192b2ddd1997efc59693e0a1a`. From the 120 per-launch rows, classifying escape by recorded maximum absolute angle independently recovered 37 mutually confined pairs, 20 bottom-only escapes and three double escapes. The 9,900-event file yielded both timing errors for every eligible pair within 1e−12 cycles using each launch's exact phase offset.
+
+**Verdict**. Independent replication passed for the 80-period phase comparison. The V1 subnormal-energy finding is closed for the reported reproducer. With `4e-162` rad, eight periods and 64 calls per period, peak energy errors were 0.0515574, 0.00241900 and 0.00637392 in solver order, matching the independent scaled calculation above.

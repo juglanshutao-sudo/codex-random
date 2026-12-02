@@ -71,7 +71,7 @@ def run(args):
         if good_hz:
             write(bundle/name, good_hz, good_s, measured.z0)
         with (bundle/"quality.csv").open("w",newline="",encoding="utf-8") as stream:
-            writer = csv.DictWriter(stream, ["frequency_hz","status","left_cond","right_cond","residual","reason"])
+            writer = csv.DictWriter(stream, ["frequency_hz","status","left_cond","right_cond","method","excitation_cond","residual","reason"])
             writer.writeheader()
             writer.writerows(quality)
         summary = dict(total=len(quality), recovered=len(good_hz), failed=nfail,
@@ -79,6 +79,8 @@ def run(args):
                        left_outer=args.left_outer,right_outer=args.right_outer,
                        min_transmission=args.min_transmission,max_condition=args.max_condition,
                        max_residual=args.max_residual,
+                       input_records={name: {"sha256": sweep.sha256, "first_hz": str(sweep.hz[0]), "last_hz": str(sweep.hz[-1]), "points": len(sweep.hz)}
+                                      for name,sweep in (("measured",measured),("left",left),("right",right))},
                        inputs={k:str(getattr(args,k)) for k in ("measured","left","right")})
         (bundle/"summary.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
         os.rename(bundle, args.out)

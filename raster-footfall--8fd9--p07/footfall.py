@@ -23,7 +23,7 @@ class InputError(ValueError):
 
 def number(token, *, map_coordinate=False):
     token = token.strip()
-    if len(token) > (1024 if map_coordinate else 100) or not NUMBER.fullmatch(token):
+    if len(token) > (1024 if map_coordinate else 512) or not NUMBER.fullmatch(token):
         raise InputError(f"需要有限十进制数，收到 {token[:100]!r}")
     try:
         dec = Decimal(token)
@@ -95,7 +95,10 @@ class Grid:
         lines = data.strip().splitlines()
         if len(data) > 8192 or len(lines) != 6:
             raise InputError("world file 应按 A D B E C F 写六行，每行一个数")
-        obj = cls(*size, *(number(line) for line in lines))
+        # C and F are map coordinates. A crop can legitimately translate them
+        # beyond the magnitude of any single linear coefficient.
+        obj = cls(*size, *(number(line, map_coordinate=i >= 4)
+                           for i, line in enumerate(lines)))
         if obj.det == 0:
             raise InputError("仿射矩阵奇异，行、列方向无法区分")
         if obj.condition > 10**12:

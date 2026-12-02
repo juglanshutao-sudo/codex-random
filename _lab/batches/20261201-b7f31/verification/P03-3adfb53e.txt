@@ -1,0 +1,16 @@
+P03 source commit b82793b8c783e620a12f9d92c7fc78352f227155 tree 3adfb53ecd3b5032cba0b6e806059d0185f53bbe
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14
+$ python3 -B -m unittest -v
+test_design_and_negative_control (test_trial.IndexTests.test_design_and_negative_control) ... ok
+test_directional_counter (test_trial.IndexTests.test_directional_counter) ... ok
+test_exhaustive_small_dictionaries (test_trial.IndexTests.test_exhaustive_small_dictionaries) ... ok
+test_long_terminal_chain_and_unicode (test_trial.IndexTests.test_long_terminal_chain_and_unicode) ... ok
+test_cli (test_trial.WorkflowTests.test_cli) ... ok
+test_reproduce_published_data (test_trial.WorkflowTests.test_reproduce_published_data) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.368s
+
+OK
+
+exit 0

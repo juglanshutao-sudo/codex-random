@@ -1,0 +1,17 @@
+test_failures (test_audit.FrameTest.test_failures) ... ok
+test_real_fixture_and_independent_whole_day_oracle (test_audit.FrameTest.test_real_fixture_and_independent_whole_day_oracle) ... ok
+test_site_occupations_cannot_be_silently_merged (test_audit.FrameTest.test_site_occupations_cannot_be_silently_merged) ... ok
+test_special_flags_and_packed_count (test_audit.FrameTest.test_special_flags_and_packed_count) ... ok
+test_absent_observations_and_non_aligned_window (test_audit.ScheduleTest.test_absent_observations_and_non_aligned_window) ... ok
+test_arguments_and_leap_second (test_audit.ScheduleTest.test_arguments_and_leap_second) ... ok
+test_observed_has_no_implied_edges (test_audit.ScheduleTest.test_observed_has_no_implied_edges) ... ok
+test_planned_hand_count (test_audit.ScheduleTest.test_planned_hand_count) ... ok
+test_sparse_billion_slot_window (test_audit.ScheduleTest.test_sparse_billion_slot_window) ... ok
+test_tolerance_edges_and_100ns (test_audit.ScheduleTest.test_tolerance_edges_and_100ns) ... ok
+test_export_reopen_preserve_and_refuse_overwrite (test_audit.WorkflowTest.test_export_reopen_preserve_and_refuse_overwrite) ... ok
+test_truncated_gzip_has_no_partial_export (test_audit.WorkflowTest.test_truncated_gzip_has_no_partial_export) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.424s
+
+OK

@@ -71,3 +71,5 @@ The play value is the ability to inspect the opportunity cost of a move before c
 | [Azul, Spiel des Jahres jury](https://www.spiel-des-jahres.de/en/games/azul/) | Taking tiles of a type changes the market left for later turns | Two explicit loss previews, then a frozen burn record and a stepped replay |
 
 The score, solitaire rules, deals, implementation, CSS bone artwork and UI are original to this project. References are linked explanatory works owned by their respective authors. No external artwork, rulebook text, fonts, model service or third-party game code is bundled. Original project files are available under the [MIT License](LICENSE). The design workflow used the Codex Designer native skill and reference notes read on 2026-12-01.
+
+Choose **Compare moves** on the score slip to inspect what each possible sacrifice costs. The figures refer to your current hand. [Phone comparison](evidence/comparison.png) · [Iteration and verification](METHODS.md)

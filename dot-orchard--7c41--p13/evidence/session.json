@@ -1,0 +1,105 @@
+{
+  "messages": {
+    "basket": {
+      "clock": {
+        "west": 1
+      },
+      "live": {
+        "梨": [
+          [
+            "west",
+            1
+          ]
+        ]
+      }
+    },
+    "bloom": {
+      "clock": {
+        "east": 1,
+        "west": 1
+      },
+      "live": {
+        "梨": [
+          [
+            "east",
+            1
+          ]
+        ]
+      }
+    },
+    "graft": {
+      "clock": {
+        "east": 2,
+        "west": 1
+      },
+      "live": {
+        "梨": [
+          [
+            "east",
+            2
+          ]
+        ]
+      }
+    },
+    "harvest": {
+      "clock": {
+        "west": 1
+      },
+      "live": {}
+    }
+  },
+  "replicas": {
+    "east": {
+      "parked": false,
+      "state": {
+        "clock": {
+          "east": 2,
+          "west": 1
+        },
+        "live": {
+          "梨": [
+            [
+              "east",
+              2
+            ]
+          ]
+        }
+      }
+    },
+    "hill": {
+      "parked": false,
+      "state": {
+        "clock": {
+          "east": 2,
+          "west": 1
+        },
+        "live": {
+          "梨": [
+            [
+              "east",
+              2
+            ]
+          ]
+        }
+      }
+    },
+    "west": {
+      "parked": false,
+      "state": {
+        "clock": {
+          "east": 2,
+          "west": 1
+        },
+        "live": {
+          "梨": [
+            [
+              "east",
+              2
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "schema": "dot-orchard/1"
+}

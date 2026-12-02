@@ -1,0 +1,16 @@
+test_conditional_probabilities_against_exhaustive_paths (test_g2p.G2PTests.test_conditional_probabilities_against_exhaustive_paths) ... ok
+test_out_of_support_training_sample (test_g2p.G2PTests.test_out_of_support_training_sample) ... ok
+test_packaged_split_and_model (test_g2p.G2PTests.test_packaged_split_and_model) ... ok
+test_reference_accounting_and_cli_error (test_g2p.G2PTests.test_reference_accounting_and_cli_error) ... ok
+test_train_from_replacement_corpus_and_word_disjoint_guard (test_g2p.G2PTests.test_train_from_replacement_corpus_and_word_disjoint_guard) ... ok
+test_unknown_invalid_and_budget (test_g2p.G2PTests.test_unknown_invalid_and_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.012s
+
+OK
+matches evidence/demo.txt
+matches models/single.json
+matches models/segment.json
+matches evidence/summary.json
+matches evidence/paired.jsonl

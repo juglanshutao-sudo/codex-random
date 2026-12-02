@@ -9,3 +9,7 @@ python3 spike.py > "$work/spike.txt"
 diff -u evidence/v0.txt "$work/spike.txt"
 python3 leadtail.py example.json "$work/study"
 diff -ru evidence/study "$work/study"
+python3 envelope.py example.json "$work/envelope.csv" --days 2 8
+diff -u evidence/envelope.csv "$work/envelope.csv"
+python3 envelope.py example.json "$work/envelope-wide.csv" --days 0 12
+diff -u evidence/envelope-wide.csv "$work/envelope-wide.csv"

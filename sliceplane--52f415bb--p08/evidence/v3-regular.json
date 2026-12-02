@@ -1,0 +1,247 @@
+{
+  "format": "sliceplane.geometry.v1",
+  "options": {
+    "mm": 0.01,
+    "angle_deg": 0.1,
+    "expected_mm": 2.0
+  },
+  "files_seen": 3,
+  "rejected": [],
+  "stacks": [
+    {
+      "study_uid": "2.25.224816500310114208806376358501175013.1",
+      "series_uid": "2.25.224816500310114208806376358501175013.2.1",
+      "frame_uid": "2.25.224816500310114208806376358501175013.3.1",
+      "reference": "examples/regular/z.dcm",
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "issues": [],
+      "planes": [
+        {
+          "center_mm": 0.0,
+          "span_mm": 0.0,
+          "members": [
+            {
+              "file": "examples/regular/z.dcm",
+              "sop_uid": "2.25.224816500310114208806376358501175013.4.1",
+              "patient_position_mm": [
+                0.0,
+                0.0,
+                9.0
+              ],
+              "row_axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "column_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2,
+                2
+              ],
+              "pixel_spacing_mm": [
+                0.8,
+                0.8
+              ],
+              "transfer_syntax": "1.2.840.10008.1.2.1",
+              "instance_number": "98",
+              "nominal_thickness_mm": "9",
+              "axis_deviation_deg": [
+                0.0,
+                0.0
+              ],
+              "coordinate_mm": 0.0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "center_mm": 2.0,
+          "span_mm": 0.0,
+          "members": [
+            {
+              "file": "examples/regular/a.dcm",
+              "sop_uid": "2.25.224816500310114208806376358501175013.4.2",
+              "patient_position_mm": [
+                2.0,
+                0.0,
+                9.0
+              ],
+              "row_axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "column_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2,
+                2
+              ],
+              "pixel_spacing_mm": [
+                0.8,
+                0.8
+              ],
+              "transfer_syntax": "1.2.840.10008.1.2",
+              "instance_number": "97",
+              "nominal_thickness_mm": "9",
+              "axis_deviation_deg": [
+                0.0,
+                0.0
+              ],
+              "coordinate_mm": 2.0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "center_mm": 4.0,
+          "span_mm": 0.0,
+          "members": [
+            {
+              "file": "examples/regular/m.dcm",
+              "sop_uid": "2.25.224816500310114208806376358501175013.4.3",
+              "patient_position_mm": [
+                4.0,
+                0.0,
+                9.0
+              ],
+              "row_axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "column_axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": [
+                2,
+                2
+              ],
+              "pixel_spacing_mm": [
+                0.8,
+                0.8
+              ],
+              "transfer_syntax": "1.2.840.10008.1.2.1",
+              "instance_number": "96",
+              "nominal_thickness_mm": "9",
+              "axis_deviation_deg": [
+                0.0,
+                0.0
+              ],
+              "coordinate_mm": 4.0
+            }
+          ],
+          "issues": []
+        }
+      ],
+      "intervals": [
+        {
+          "from_files": [
+            "examples/regular/z.dcm"
+          ],
+          "to_files": [
+            "examples/regular/a.dcm"
+          ],
+          "gap_mm": 2.0,
+          "gap_range_mm": [
+            2.0,
+            2.0
+          ],
+          "min_shift_mm": 0.0,
+          "max_shift_mm": 0.0,
+          "issues": [],
+          "max_shift_pair": [
+            "examples/regular/z.dcm",
+            "examples/regular/a.dcm"
+          ],
+          "max_shift_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "from_files": [
+            "examples/regular/a.dcm"
+          ],
+          "to_files": [
+            "examples/regular/m.dcm"
+          ],
+          "gap_mm": 2.0,
+          "gap_range_mm": [
+            2.0,
+            2.0
+          ],
+          "min_shift_mm": 0.0,
+          "max_shift_mm": 0.0,
+          "issues": [],
+          "max_shift_pair": [
+            "examples/regular/a.dcm",
+            "examples/regular/m.dcm"
+          ],
+          "max_shift_vector_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "status": "regular",
+      "source_count": 3,
+      "affine_fit": {
+        "available": true,
+        "max_corner_error_mm": 0.0,
+        "witness": {
+          "file": "examples/regular/z.dcm",
+          "index": [
+            0,
+            0,
+            0
+          ]
+        },
+        "column_row_slice_to_patient_mm": [
+          [
+            0.0,
+            0.0,
+            2.0,
+            0.0
+          ],
+          [
+            0.8,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.8,
+            0.0,
+            9.0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "spacing_reference_mm": 2.0,
+      "spacing_reference_source": "given"
+    }
+  ],
+  "status": "regular"
+}

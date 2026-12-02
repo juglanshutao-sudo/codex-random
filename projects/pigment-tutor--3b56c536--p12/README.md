@@ -71,3 +71,19 @@ Add `--capture` to refresh the [desktop](evidence/desktop.png) and [mobile](evid
 The three tools serve as method references. The implementation uses original code and procedural motifs. The MIT license covers the code and original procedural assets. The Met marks the reproduced *Textile Design for Stencil* (Japan, 17th century, paint on paper) Public Domain, Rogers Fund, 1920, object 20.98.1. [Object record](https://www.metmuseum.org/art/collection/search/68421) · [Open Access JPEG](https://images.metmuseum.org/CRDImages/as/web-large/DP14480.jpg) · [Cached source metadata](assets/met-68421-metadata.json)
 
 NumPy and SciPy use BSD-3-Clause. Pillow uses the HPND license. The optional browser check uses Apache-2.0 Playwright and system Chromium, with its own third-party notices. No external fonts are required. Interface work followed the Codex Designer native design and wish-toolkit guides, read on 2026-12-01. Playwright drove the verification directly. [Designer source](https://github.com/juglanshutao-sudo/codex-designer/tree/feat/codex-wish-native)
+
+## Inspect a doubtful patch
+
+Select **Inspect uncertain patches** to locate a tile on the current plate. A crosshair on an enlarged view of the original raster shows the exact pixel, with its coordinates and pigment score. **Mark pigment** or **Mark paper** deposits a brush mark there at the current radius. **Next uncertain patch** skips to another location. **Fit classifier** applies the new strokes to all plates. The inspector also works with the score, mask, overlay and original views. [Captured inspector](evidence/uncertainty.png)
+
+The navigator examines 24 × 24 tiles, skipping any tile that already contains a labeled pixel. Within each tile the candidate point has the highest class-margin uncertainty. Candidates require peak uncertainty of at least .70. Tiles are ranked by mean uncertainty, and boundary tiles use their actual area. Cycling through the list revisits available unmarked tiles. A model's uncertainty score measures proximity to its decision boundary.
+
+In one controlled six-label trace on seed 23, the navigator found **three incorrect center predictions**. Uniform sampling with seed 37 found zero. The navigator changed 716 decisions outside its brush marks, and uniform sampling changed 2,147. Both fits lost IoU on all three untouched plates relative to the original seed 11 fit. The navigator gave higher IoU than the uniform trace on each plate. These observations come from one correction plate and one random trace. Radius-one brush marks use the center's truth across a small disk, which can cross fine contours.
+
+| Untouched seed | Initial IoU | Uncertainty queries | Uniform queries |
+|---|---:|---:|---:|
+| 67 | .7041 | .6725 | .6581 |
+| 71 | .6792 | .6485 | .6455 |
+| 83 | .7602 | .7219 | .6926 |
+
+Run `OPENBLAS_NUM_THREADS=1 python tools/query_trial.py` to regenerate the trace. The standard verifier recomputes it and checks an independent region-selection oracle with a partial edge tile and an already marked neighbor. Saved labels-only sessions can omit the model field or set it to null. Opening and fitting either representation starts a new model at revision one. [Per-click scores, coordinates, thin recall and counts](evidence/query-trial.json)

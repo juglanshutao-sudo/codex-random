@@ -1,0 +1,72 @@
+CREASE PARLIAMENT    /    Open roll
+Tickets F/B   #1 X/O   #2 O/.   #3 O/.   #4 X/O
+Stacks read down from top. #3F = ticket 3 front up. Each pair reads up / down.
+F 正朝上，B 背朝上；印记按上面 / 下面读。O 圆印，X 方印，. 空白。
+输入折法（如 L1）· 提示 hint · 查看 N / pile N · 规则 rules · 保存 PATH / save PATH · 退出 q
+
+SITTING 01  |  4 columns  |  O Circle 0    X Square 0
+  columns 1–4  ·  顶层向下读 / top first
+  depth     1        2        3        4    
+    1    #1F X/O  #2F O/.  #3F O/.  #4F X/O
+O Circle to fold / 待折   L1  R1  L2  R2
+circle> 
+Player · Circle folds L1 / 圆印折
+  旧列 1 翻到旧列 2 (现列 1) · top first / 顶层向下
+    #1F  ->  #1B  |  on #2F
+  #1F [X] meets #2F [O]  ->  no vote 无票
+
+SITTING 02  |  3 columns  |  O Circle 0    X Square 0
+  columns 1–3  ·  顶层向下读 / top first
+  depth     1        2        3    
+    1    #1B O/X  #3F O/.  #4F X/O
+    2    #2F O/.
+X Square to fold / 待折   L1  R1
+square> 
+Player · Square folds L1 / 方印折
+  旧列 1 翻到旧列 2 (现列 1) · top first / 顶层向下
+    #1B #2F  ->  #2B #1F  |  on #3F
+  #1B [O] meets #3F [O]  ->  Circle 圆印 +1
+
+SITTING 03  |  2 columns  |  O Circle 1    X Square 0
+  columns 1–2  ·  顶层向下读 / top first
+  depth     1        2    
+    1    #2B ./O  #4F X/O
+    2    #1F X/O
+    3    #3F O/.
+O Circle to fold / 待折   L1  R1
+circle> 现列 1 · 顶层 → 底层 / top to bottom
+  第 1 层  #2B   上 . / 下 O
+       封缝 / seam   O × X   no vote 无票
+  第 2 层  #1F   上 X / 下 O
+       封缝 / seam   O × O   Circle 圆印 +1
+  第 3 层  #3F   上 O / 下 .
+circle> 终局圆减方 / Optimal final Circle minus Square: L1 +1  R1 +1
+circle> 圆印先折，方印后折。O 代表圆印，X 代表方印，点号代表空白。
+每张票的正、背两面各有一个印记。F 表示正面朝上，B 表示背面朝上。
+L2 从左端折起两列，R2 从右端折起两列；长度最多为当前列数的一半，向下取整。
+整堆翻转，底层变成顶层，每片正背互换。接缝封死，两个原先朝上的面相遇。
+圆圆给圆印一票，方方给方印一票。其余零票。无论谁折，票都归印记相同的一方。
+最后剩一堆时，多数方胜，同票和局。会中可以输入 提示、查看 1、规则、保存 路径、退出。
+CREASE PARLIAMENT  /  Rules of the sitting
+
+O Circle moves first. X Square moves second. . is an unprinted face.
+An opening ticket OX has a Circle front and a Square back, front up.
+Every face and every stack is public. Ticket numbers stay with the paper.
+
+L2 lifts the two leftmost columns over the crease. The column nearest
+the crease lands on the first fixed column. The far column lands on the next.
+Each lifted stack turns upside down. R2 works from the right edge.
+Fold at least one column, at most half the current width, rounding down.
+
+Example     A    B   | C    D        L2      -B    -A     (new top)
+                                              C     D     (base)
+A minus means back up. A and D touch front-to-front, as do B and C.
+A second fold can turn a whole stack over. Interior seams stay closed.
+
+When two exposed faces meet, OO gives Circle a vote and XX gives Square
+a vote, whoever moved. Blank contact and mixed marks give neither a vote.
+Alternate until one stack remains. The higher count wins. Equal counts draw.
+For a paper game, mark ticket numbers and fronts/backs before folding.
+In play, use hint to see legal folds and their final O-minus-X margins.
+
+circle> Sitting paused.

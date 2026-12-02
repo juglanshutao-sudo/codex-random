@@ -8,12 +8,13 @@ import re
 from tempfile import TemporaryDirectory
 
 import networkx as nx
-from route import open_postman
+from route import open_postman, orient_sequence
+from dst import encode as encode_dst
 from preview import render
 
 
 def grid(value, label):
-    if type(value) not in (int, float) or not math.isfinite(value) or abs(value) > 2000:
+    if type(value) not in (int, float) or abs(value) > 2000 or not math.isfinite(value):
         raise ValueError(f'{label} must be a finite number within 2000 mm')
     scaled = value * 10
     if abs(scaled - round(scaled)) > 1e-8:
@@ -28,7 +29,7 @@ def pair(value, label):
 
 
 def label(value, name):
-    if not isinstance(value,str) or not value.strip() or len(value)>90 or any(ord(c)<32 for c in value):
+    if not isinstance(value,str) or not value.strip() or len(value)>90 or any(ord(c)<32 or 0xd800<=ord(c)<=0xdfff for c in value):
         raise ValueError(f'{name} must contain 1–90 printable characters')
     return value
 
@@ -97,6 +98,8 @@ def compile_plan(raw,max_mm):
         commands.append(dict(op=op,thread=t,run=run,x_mm=target[0]/10,y_mm=target[1]/10,edge=edge,repeat=repeat))
         if len(commands)>250000:
             raise ValueError('design exceeds 250000 planned commands')
+    # Establish an order greedily within each explicitly requested colour.
+    ordered=[]
     for t,(caption,color,graph) in enumerate(layers,1):
         threads.append(dict(name=caption,hex=color))
         pending=[]
@@ -105,40 +108,45 @@ def compile_plan(raw,max_mm):
             odd=sum(d%2 for _,d in comp.degree)
             if odd>120:
                 raise ValueError('one component exceeds 120 odd vertices')
-            trail=open_postman(comp)
-            pending.append((min(nodes),trail,odd))
-        first=True
+            pending.append((min(nodes),open_postman(comp),odd))
         while pending:
-            # Orient each candidate trail toward the nearest accessible endpoint.
             choices=[]
-            for i,(key,trail,odd) in enumerate(pending):
+            for i,(key,trail,_) in enumerate(pending):
                 for reverse,endpoint in ((False,trail[0][0]),(True,trail[-1][1])):
                     choices.append((math.dist(pos,endpoint),key,reverse,i))
             _,_,reverse,i=min(choices)
             _,trail,odd=pending.pop(i)
-            if reverse:
-                trail=[(b,a,e,rep,w) for a,b,e,rep,w in reversed(trail)]
-            run=len(runs)+1
-            if first:
-                emit('LOAD' if t==1 else 'COLOR',pos)
-                first=False
-            start=trail[0][0]
-            jump=math.dist(pos,start)/10
-            if pos!=start:
-                emit('JUMP',start)
-            emit('ANCHOR',start)
-            cnt=1
-            for a,b,edge,repeated,w in trail:
-                pts=subdivide(a,b,step)
-                for pt in pts:
-                    emit('STITCH',pt,edge,repeated)
-                cnt+=len(pts)
-            pos=trail[-1][1]
-            runs.append(dict(run=run,thread=t,odd=odd,segments=sum(not p[3] for p in trail),
-                             start_mm=[v/10 for v in start],end_mm=[v/10 for v in pos],
-                             required_mm=sum(p[4] for p in trail if not p[3])/1000,
-                             repeat_mm=sum(p[4] for p in trail if p[3])/1000,
-                             jump_mm=round(jump,3),needle_drops=cnt))
+            pos=trail[0][0] if reverse else trail[-1][1]
+            ordered.append((t,odd,trail))
+    oriented=orient_sequence([item[2] for item in ordered])
+    pos=(0,0)
+    previous_thread=0
+    for (t,odd,_),trail in zip(ordered,oriented):
+        run=len(runs)+1
+        if t!=previous_thread:
+            emit('LOAD' if t==1 else 'COLOR',pos)
+            previous_thread=t
+        start=trail[0][0]
+        jump=math.dist(pos,start)/10
+        if pos!=start:
+            emit('JUMP',start)
+        emit('ANCHOR',start)
+        cnt=1
+        seen_edges=set()
+        for a,b,edge,_,w in trail:
+            # Augmentation identifies copies, not which traversal is sewn first.
+            repeated=edge in seen_edges
+            seen_edges.add(edge)
+            pts=subdivide(a,b,step)
+            for pt in pts:
+                emit('STITCH',pt,edge,repeated)
+            cnt+=len(pts)
+        pos=trail[-1][1]
+        runs.append(dict(run=run,thread=t,odd=odd,segments=sum(not p[3] for p in trail),
+                         start_mm=[v/10 for v in start],end_mm=[v/10 for v in pos],
+                         required_mm=sum(p[4] for p in trail if not p[3])/1000,
+                         repeat_mm=sum(p[4] for p in trail if p[3])/1000,
+                         jump_mm=round(jump,3),needle_drops=cnt))
     emit('END',pos)
     return dict(name=name,hoop_mm=[v/10 for v in hoop],max_stitch_mm=step/10,threads=threads,
                 runs=runs,commands=commands)
@@ -151,6 +159,7 @@ def write_files(plan,out):
         w.writeheader()
         for i,c in enumerate(plan['commands'],1):
             w.writerow(dict(n=i,**c))
+    (out/'pattern.dst').write_bytes(encode_dst(plan))
     (out/'index.html').write_text(render(plan),encoding='utf-8')
 
 

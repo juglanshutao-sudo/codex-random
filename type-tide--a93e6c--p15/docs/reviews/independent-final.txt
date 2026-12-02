@@ -1,0 +1,134 @@
++ python make.py check
+{
+  "codec": "h264",
+  "pixel_format": "yuv420p",
+  "size": [
+    960,
+    540
+  ],
+  "fps": "24/1",
+  "decoded_frames": 648,
+  "duration": 27.0,
+  "audio_streams": 0
+}
++ python verify.py
+{
+  "frames_read": 648,
+  "join_mean_RGB_difference": {
+    "120": 0.009,
+    "240": 0.074,
+    "372": 0.004,
+    "504": 0.0
+  },
+  "poster_matches_independent_frame_selection": [
+    [
+      0.02,
+      0
+    ],
+    [
+      7.75,
+      186
+    ],
+    [
+      13.78,
+      330
+    ],
+    [
+      26.99,
+      647
+    ]
+  ]
+}
++ python handoff.py --previous /tmp/a93e6c-visual-p15/film/salt-in-the-teeth.mp4 --output /tmp/a93e6c-vc-final15-hand.jpg
+{
+  "V1": {
+    "key_copper_pixels_at_320px": 12,
+    "bright_pixels_above_point_before_contact": [
+      455,
+      2137,
+      6605
+    ],
+    "leading_tip_y": [
+      315,
+      315,
+      315
+    ]
+  },
+  "V3": {
+    "key_copper_pixels_at_320px": 26,
+    "bright_pixels_above_point_before_contact": [
+      0,
+      0,
+      0
+    ],
+    "leading_tip_y": [
+      402,
+      375,
+      343
+    ]
+  }
+}
++ sha256sum /tmp/a93e6c-vc-final15-hand.jpg evidence/v3/handoff.jpg
+a22cb65699ce50db41cf8658eb76ba07b12b08d31aa019527b3b781d4f7c0bf2  /tmp/a93e6c-vc-final15-hand.jpg
+a22cb65699ce50db41cf8658eb76ba07b12b08d31aa019527b3b781d4f7c0bf2  evidence/v3/handoff.jpg
++ python make.py poster 26.999999 /tmp/a93e6c-vc-final15-last.png
++ python make.py poster 27 /tmp/a93e6c-vc-final15-absent.png
+Traceback (most recent call last):
+  File "/tmp/a93e6c-vc-final15/make.py", line 93, in <module>
+    main()
+  File "/tmp/a93e6c-vc-final15/make.py", line 90, in main
+    decode(a.film,a.seconds).save(a.output)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/a93e6c-vc-final15/make.py", line 43, in decode
+    raise ValueError(f"time must be in [0, {STARTS[-1]:g})")
+ValueError: time must be in [0, 27)
++ python make.py contact --output /tmp/a93e6c-vc-final15-check.jpg
++ sha256sum /tmp/a93e6c-vc-final15-check.jpg film/contact.jpg
+ee166aef3131357f6cb30188526bf922d8550faae32de4cd4120161fc09c752b  /tmp/a93e6c-vc-final15-check.jpg
+ee166aef3131357f6cb30188526bf922d8550faae32de4cd4120161fc09c752b  film/contact.jpg
++ python v0.py --same-ink
++ sha256sum evidence/v2/same-ink-trial.mp4
+2b2ac302b5fe14475f3bcd65cbc70edcf77a8d3eaa6e4e8e9b22c872f4631e08  evidence/v2/same-ink-trial.mp4
+Sequential full-resolution RGB bytes; frames 648 sha256 04b2f3553011f3a83188501ca3c50ed6e0fb362479ed3236280ee04b9e9ef35e
+evidence/v0-comparison.mp4 first dot 42 238 [36. 58. 70.]
+evidence/v0-comparison.mp4 first dot 282 214 [168.  72.  54.]
+evidence/v0-comparison.mp4 f54 remaining dark ink 0 0
+evidence/v0-comparison.mp4 f54 remaining dark ink 240 194
+evidence/v0-comparison.mp4 (63, 'ebaade64430fdd4ebaf04d052572fa6f045c0a544982bb1fee6b642ab7817e27')
+evidence/v2/same-ink-trial.mp4 first dot 42 238 [36.5 59.  70. ]
+evidence/v2/same-ink-trial.mp4 first dot 282 238 [36. 56. 70.]
+evidence/v2/same-ink-trial.mp4 f54 remaining dark ink 0 0
+evidence/v2/same-ink-trial.mp4 f54 remaining dark ink 240 231
+evidence/v2/same-ink-trial.mp4 (63, '8b680e89ebf37ab0ae1e7dcf164929becbcb32ebf2f18f2d092304df6ff4c2db')
+127.0.0.1 - - [01/Dec/2026 19:01:39] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 19:01:39] code 404, message File not found
+127.0.0.1 - - [01/Dec/2026 19:01:39] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [01/Dec/2026 19:01:39] "GET /salt-in-the-teeth.mp4 HTTP/1.1" 200 -
+Full speed native video playback {"ended": true, "duration": 27, "clock": 27.010899999999907, "width": 960, "height": 540, "marks": [0, 4, 8, 12, 16, 20, 24], "presented": 648, "dropped": 11}
+{
+  "environment": {
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "output_threads": 1,
+  "fingerprints": {
+    "release": {
+      "decoded_frames": 648,
+      "container_sha256": "41f87403b51b4ac9c561ee8d33edccc941b8ae8c1ce59bf398ebc76e09ed1e7a",
+      "full_decoded_rgb24_sha256": "04b2f3553011f3a83188501ca3c50ed6e0fb362479ed3236280ee04b9e9ef35e"
+    },
+    "reprint_1": {
+      "decoded_frames": 648,
+      "container_sha256": "41f87403b51b4ac9c561ee8d33edccc941b8ae8c1ce59bf398ebc76e09ed1e7a",
+      "full_decoded_rgb24_sha256": "04b2f3553011f3a83188501ca3c50ed6e0fb362479ed3236280ee04b9e9ef35e"
+    },
+    "reprint_2": {
+      "decoded_frames": 648,
+      "container_sha256": "41f87403b51b4ac9c561ee8d33edccc941b8ae8c1ce59bf398ebc76e09ed1e7a",
+      "full_decoded_rgb24_sha256": "04b2f3553011f3a83188501ca3c50ed6e0fb362479ed3236280ee04b9e9ef35e"
+    }
+  }
+}

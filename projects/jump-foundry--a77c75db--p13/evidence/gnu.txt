@@ -1,0 +1,6 @@
+GNU assembler (GNU Binutils for Debian) 2.44
+forward+127             foundry=[('short', 0, 127)]  x86=[('short', 0, 127)]
+forward+128             foundry=[('long', 0, 128)]  x86=[('long', 0, 128)]
+backward-128            foundry=[('short', 126, -128)]  x86=[('short', 126, -128)]
+backward-129-at-short   foundry=[('long', 127, -130)]  x86=[('long', 127, -132)]
+cascade                 foundry=[('long', 0, 128), ('long', 3, 256)]  x86=[('long', 0, 130), ('long', 5, 256)]

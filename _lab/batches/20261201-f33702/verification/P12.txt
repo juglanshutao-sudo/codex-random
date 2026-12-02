@@ -1,0 +1,14 @@
+P12 c7bbf345c8fc36df4e8dd87c8f26f99bb3d77b31
+
+$ node tests/core.mjs
+PASS North Gate: only Middle clockwise closes north; zero ordinary mills; one token, one legal capture, exact replay.
+PASS independent algebraic board map, protected/all-protected, opponent mill, unchanged mill, flight, blockade, repetition and quiet draw.
+PASS all 3 studies with unique successful rotations. Seed 556: 78 turns, 91 actions, {"winner":1,"reason":"Two stones left"}, exact full replay.
+PASS computed study explanations: 18 counterfactual ring turns plus ordinary move baselines.
+
+exit 0
+
+$ python3 tests/browser.py
+PASS desktop keyboard, 3 tactical studies, touch, capture protection, seed 1109 bot reply, save/reload, export/import, illegal replay rejection, board review, rulebook and no page errors
+
+exit 0

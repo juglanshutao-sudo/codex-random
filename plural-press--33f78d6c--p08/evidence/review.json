@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "examples/review.po",
+      "stats": {
+        "entries": 4,
+        "checked": 2,
+        "translations": 3,
+        "empty": 0,
+        "fuzzy": 1,
+        "unflagged": 1,
+        "obsolete": 1
+      },
+      "diagnostics": [
+        {
+          "code": "type",
+          "field": "msgstr",
+          "line": 13,
+          "message": "argument 1: expected string (%s), found signed int (%1$d)",
+          "msgid": "Total for %s: %*.*f",
+          "context": "receipt",
+          "references": [
+            "ui/receipt.c:91"
+          ],
+          "argument": 1,
+          "expected": "string",
+          "actual": "signed int",
+          "source_line": 10,
+          "source_field": "msgid"
+        },
+        {
+          "code": "missing",
+          "field": "msgstr[1]",
+          "line": 19,
+          "message": "argument 1: expected signed int (%d), found no argument",
+          "msgid": "%d package",
+          "context": null,
+          "references": [],
+          "argument": 1,
+          "expected": "signed int",
+          "actual": null,
+          "source_line": 17,
+          "source_field": "msgid_plural"
+        }
+      ]
+    }
+  ]
+}

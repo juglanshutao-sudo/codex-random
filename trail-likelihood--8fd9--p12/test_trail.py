@@ -1,3 +1,4 @@
+import copy
 import itertools
 import math
 import tempfile
@@ -60,6 +61,18 @@ class TrailTests(unittest.TestCase):
         self.assertEqual(self.model, fit(self.data))
         with self.assertRaises(ValueError):
             evaluate(self.data, dict(self.model,train_ids=['test-000']))
+
+    def test_copied_observations_cannot_be_hidden_by_renaming_or_relabeling(self):
+        copied = copy.deepcopy(next(t for t in self.data["traces"] if t["split"] == "train"))
+        copied.update(id="renamed-heldout", split="test")
+        copied["points"][0]["label"] = "lower0"
+        self.data["traces"].append(copied)
+        with self.assertRaisesRegex(ValueError, "observations"):
+            evaluate(self.data, self.model)
+        legacy = {key: value for key, value in self.model.items() if key != "training_observation_hashes"}
+        legacy["format"] = 1
+        with self.assertRaisesRegex(ValueError, "observations"):
+            evaluate(self.data, legacy)
 
     def test_training_review_flags_disputed_label_without_showing_test_answers(self):
         review=match(self.data,self.model,'train-000')

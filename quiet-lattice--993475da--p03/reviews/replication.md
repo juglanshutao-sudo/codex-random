@@ -59,3 +59,23 @@ for multiple in [1,2]:
     print(N,*[10*np.log10(np.mean(power['plain'])/np.mean(power[m])) for m in ['tpdf','sub']])
 PY
 ```
+
+## Independent V3 retest
+
+Reviewer task `/root/research_reproduce` reran revision `17bb76dd1bba3a5c1da4ecf7edd6aff014cd36e0` on 2026-12-01 from its 25 Git-verified files in a fresh directory. CPython 3.12.14, NumPy 2.3.5 and Matplotlib 3.10.8 were used.
+
+```sh
+python -m unittest -v
+python diagnostics.py --out output/diagnostics
+python plot_diagnostics.py output/diagnostics output/diagnostics/diagnostics.png
+for f in output/diagnostics/*; do cmp "$f" "evidence/${f##*/}"; done
+python quiet_lattice.py experiment --out output/v1
+python quiet_lattice.py demo --out output/v1
+for f in output/v1/*; do cmp "$f" "evidence/${f##*/}"; done
+wc -l output/diagnostics/*.csv
+sha256sum output/diagnostics/*
+```
+
+All three tests passed. All four V3 CSVs and the figure were byte-identical, as were the six earlier experiment and demo artifacts. The 3,456-row coefficient CSV SHA-256 was `fd152811abec555de2205a36b32bb8205ce1b5b4c22be3c971773c792fb67a45`. I explicitly averaged the 1,128 distinct trial-pair cross-products for each method and length using these stored complex values. Across all nine groups, the maximum discrepancy from the coherent-power column was 3.47e−18 LSB².
+
+**Verdict**. The follow-up reproduced both sensitivities from the V1 review. At 16,384, 32,768 and 65,536 samples, the 48-trial TPDF reductions were 17.89, 21.00 and 23.81 dB. At half an LSB, the synchronized decoder's MSE was 0.08329 and the one-sample-late decoder's was 0.33313 LSB². For each of plain, TPDF and subtractive encoders using zero perturbations, the binary64 neighbors and exact tie around 0.5 LSB produced [0, 1, 1]. The reported rounding defect is closed for that boundary and the tested rails.

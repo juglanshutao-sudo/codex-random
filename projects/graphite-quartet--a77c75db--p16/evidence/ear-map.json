@@ -1,0 +1,52 @@
+{
+  "source_from_s": 49.93,
+  "source_to_s": 51.37,
+  "duration_each_s": 1.44,
+  "gap_s": 0.4,
+  "edge_fade_ms": 9,
+  "shared_gain": 0.6430021,
+  "rms_spread_db": 8.5,
+  "max_sum_pcm_error": 1,
+  "windows": [
+    {
+      "name": "HB",
+      "start_s": 0.0,
+      "rms": 0.0741178,
+      "peak": 0.4717324,
+      "centroid_hz": 776.14,
+      "above_3khz_percent": 0.325
+    },
+    {
+      "name": "2H",
+      "start_s": 1.84,
+      "rms": 0.0461569,
+      "peak": 0.3649005,
+      "centroid_hz": 1281.24,
+      "above_3khz_percent": 7.564
+    },
+    {
+      "name": "B",
+      "start_s": 3.68,
+      "rms": 0.0779674,
+      "peak": 0.5199033,
+      "centroid_hz": 446.38,
+      "above_3khz_percent": 0.154
+    },
+    {
+      "name": "6B",
+      "start_s": 5.52,
+      "rms": 0.1228103,
+      "peak": 0.6604892,
+      "centroid_hz": 261.89,
+      "above_3khz_percent": 0.258
+    },
+    {
+      "name": "tutti",
+      "start_s": 7.36,
+      "rms": 0.1704815,
+      "peak": 0.8131962,
+      "centroid_hz": 466.34,
+      "above_3khz_percent": 0.769
+    }
+  ]
+}

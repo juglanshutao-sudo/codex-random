@@ -37,6 +37,21 @@ function note(){
 function render(){
   $('proof').innerHTML=artwork(p);
   $('generation').textContent=number(p.t);
+  $('export').textContent='↓ SVG · '+number(p.t);
+  $('export').setAttribute('aria-label','Export SVG at generation '+number(p.t));
+  $('target-action').textContent=tool==='inspect'?'Inspect here':'Strike here';
+  $('cell-x').max=p.w-1;$('cell-y').max=p.h-1;
+  if(cursor){$('cell-x').value=cursor[0];$('cell-y').value=cursor[1];}
+  const indices=[...(p.ledger.get(p.t)||[])];
+  const positions=indices.slice(0,4).map(i=>'('+i%p.w+', '+Math.floor(i/p.w)+')');
+  $('ledger').textContent='Gen '+number(p.t)+' · '+indices.length+' recorded strike'+(indices.length===1?'':'s')+
+    (positions.length?' · '+positions.join(' ')+(indices.length>4?' …':''):'');
+  const field=$('proof').querySelector('[data-field]');
+  if(indices.length){
+    const mark=document.createElementNS('http://www.w3.org/2000/svg','path');
+    mark.setAttribute('d',indices.map(i=>'M'+(i%p.w-1)+' '+(Math.floor(i/p.w)-1)+'h3v3h-3z').join(''));
+    mark.setAttribute('fill','none');mark.setAttribute('stroke','#a02552');mark.setAttribute('stroke-width','.48');field.append(mark);
+  }
   $('plate-code').textContent='BT / '+plateID(p);
   $('back').disabled=$('rewind').disabled=p.t===0;
   $('next').disabled=p.t===LIMIT;
@@ -84,7 +99,7 @@ function chooseTool(value){
   stop();tool=value;
   $('inspect').setAttribute('aria-pressed',tool==='inspect');
   $('strike').setAttribute('aria-pressed',tool==='strike');
-  render();
+  render();say(tool==='inspect'?'Inspect tool selected.':'Strike tool selected.');
 }
 $('inspect').onclick=()=>chooseTool('inspect');$('strike').onclick=()=>chooseTool('strike');
 function probe(){
@@ -103,8 +118,13 @@ function probe(){
 function act(){
   stop();
   if(tool==='strike'){try{strike(p,cursor[1]*p.w+cursor[0]);say('Toggled cell ('+cursor.join(', ')+') at generation '+number(p.t)+'.');}catch(err){say(err.message);}}
+  else say('Inspected cell ('+cursor.join(', ')+') at generation '+number(p.t)+'.');
   render();
 }
+$('target').onsubmit=e=>{
+  e.preventDefault();
+  cursor=[$('cell-x').valueAsNumber,$('cell-y').valueAsNumber];act();
+};
 $('proof').onclick=e=>{
   const field=$('proof').querySelector('[data-field]').getBoundingClientRect();
   const x=Math.floor((e.clientX-field.left)*p.w/field.width),y=Math.floor((e.clientY-field.top)*p.h/field.height);

@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261201-228c491e5f",
+  "project_id": "20261201-228c491e5f-P16",
+  "slot": "P16",
+  "owner_agent": "/root/p16",
+  "project_path": "biquad-bench--228c491e5f--p16",
+  "title": "二阶节试验台",
+  "category": "G",
+  "purpose": "音频 DSP 开发者追踪固定点二阶节的量化影响",
+  "core_mechanism": "逐样本定点更新与浮点基准比较稳定性及零输入极限环",
+  "exploratory": false,
+  "demand_driven": true,
+  "version": "V3",
+  "status": "研发与独立复验通过",
+  "research_validated": true,
+  "review": "reviews/README.md",
+  "demo": "evidence/v3-basins.txt",
+  "run": "python bench.py examples/crossover.json",
+  "verified_revision": "648b28463e9bb1b1357462d5fc03246992c15404",
+  "independent_reviewers": [
+    "/root/systems_review"
+  ]
+}

@@ -72,3 +72,19 @@ python3 benchmark.py
 真实样本 `examples/cc0-1.0.txt` 保留 Debian base-files 随系统发布的 CC0 1.0 Universal 英文法律文本原字节，来源于 `/usr/share/common-licenses/CC0-1.0`。该法律文本供示例检索使用。[Creative Commons 法律文本](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en) · [Debian base-files](https://packages.debian.org/base-files)
 
 核心实现见 [fmindex.py](fmindex.py)，命令入口见 [shelf.py](shelf.py)。[probe.py](probe.py) 为穷举验证，[demo.py](demo.py) 为真实 CLI 重开演示。[examples](examples/) 保存语料与可直接查询的索引，[evidence](evidence/) 保存实测结果。
+
+## 多次查询的实际启动成本
+
+V2 实测将 18 次查询分别作为独立 CLI 进程运行，包含每次打开、校验索引及解释器启动。三轮中位耗时 0.654 秒。原表测量复用内存索引时的算法时间，两组数据回答不同问题。[逐进程测量](evidence/per-query-process.json)
+
+V3 增加单次打开的批处理。UTF-8 输入每行一个 JSON 对象，op 可取 count、locate 或 trace，查询通过 text 或 hex 传入。输出保留对应行号；单行请求出错时输出该行错误，继续处理后续行，整个批次以状态 2 退出。若索引本身无效，程序在输出结果前退出。例子在源码删除后仍可使用。
+
+```sh
+python3 shelf.py batch examples/cc0.bws < examples/queries.jsonl
+python3 batch_benchmark.py single
+python3 batch_benchmark.py batch
+```
+
+同一语料、同一组 18 次查询分三轮测量，批处理的中位耗时为 0.033 秒，每个计数均经独立字节扫描核对。结果包含本机启动成本；不同设备与记录大小会改变时间。[批处理原始测量](evidence/batch-process.json)
+
+[独立评审、反例与复验记录](../_lab/batches/20261202-8fd9f3ac07/reviews/P14/)

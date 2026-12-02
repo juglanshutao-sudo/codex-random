@@ -1,0 +1,75 @@
+FFFFF
+======================================================================
+FAIL: test_bad_input_preserves_prior_manifest (test_cli.Workflow.test_bad_input_preserves_prior_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_cli.py", line 85, in test_bad_input_preserves_prior_manifest
+    dest = self.snap("prior")
+           ^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_cli.py", line 28, in snap
+    self.cli("scan", self.tree, dest)
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_cli.py", line 23, in cli
+    self.assertEqual(result.returncode == 0, success, result.stderr)
+AssertionError: False != True : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-current/leaf-delta--c1d9afb7--p08/leafdelta.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_directory_move_compact_nested_and_symlink (test_cli.Workflow.test_directory_move_compact_nested_and_symlink)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_cli.py", line 74, in test_directory_move_compact_nested_and_symlink
+    before = self.snap("before")
+             ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_cli.py", line 28, in snap
+    self.cli("scan", self.tree, dest)
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_cli.py", line 23, in cli
+    self.assertEqual(result.returncode == 0, success, result.stderr)
+AssertionError: False != True : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-current/leaf-delta--c1d9afb7--p08/leafdelta.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_modified_manifest_rejected (test_cli.Workflow.test_modified_manifest_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_cli.py", line 96, in test_modified_manifest_rejected
+    first = self.snap("good")
+            ^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_cli.py", line 28, in snap
+    self.cli("scan", self.tree, dest)
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_cli.py", line 23, in cli
+    self.assertEqual(result.returncode == 0, success, result.stderr)
+AssertionError: False != True : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-current/leaf-delta--c1d9afb7--p08/leafdelta.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_retained_duplicate_changes_move_evidence (test_cli.Workflow.test_retained_duplicate_changes_move_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_cli.py", line 57, in test_retained_duplicate_changes_move_evidence
+    before = self.snap("before")
+             ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_cli.py", line 28, in snap
+    self.cli("scan", self.tree, dest)
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_cli.py", line 23, in cli
+    self.assertEqual(result.returncode == 0, success, result.stderr)
+AssertionError: False != True : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-current/leaf-delta--c1d9afb7--p08/leafdelta.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_same_files_reordered_and_retimestamped (test_cli.Workflow.test_same_files_reordered_and_retimestamped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_cli.py", line 39, in test_same_files_reordered_and_retimestamped
+    first = self.snap("a.json")
+            ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_cli.py", line 28, in snap
+    self.cli("scan", self.tree, dest)
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_cli.py", line 23, in cli
+    self.assertEqual(result.returncode == 0, success, result.stderr)
+AssertionError: False != True : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-current/leaf-delta--c1d9afb7--p08/leafdelta.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.063s
+
+FAILED (failures=5)

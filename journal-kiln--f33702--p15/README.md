@@ -44,3 +44,5 @@ python3 -B bench.py
 TinyKV 的公开课程直接要求实现字符串键值的批量修改和快照读取；SQLite 的公开测试方法直接记录了故障后检查事务全成或全败的实践。由此推断，可以让系统学习者用几十至几百字节的文件观察相同的问题。没有采集本工具的用户访谈或采用率数据。[TinyKV 课程作业](https://github.com/talent-plan/tinykv/blob/course/doc/project1-StandaloneKV.md) · [SQLite crash testing](https://www.sqlite.org/testing.html#crash_testing)
 
 实现和练习数据均为本项目原创，仓库中没有收录第三方实现或第三方数据。参考文献只通过链接引用。有关格式、故障模型、并发适用条件和参照差距，请读 [协议与参照](docs/format.md)。[阶段记录](docs/stages.md)
+
+[独立评审、问题与复验](docs/reviews/README.md)

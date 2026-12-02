@@ -1,0 +1,23 @@
+{
+  "format": "suffix-weft/1",
+  "table_sha256": "54e822a9856530c8d1ba7e3042a10a03312fa442bfa1e3832a14852173687b57",
+  "verdict": "ambiguous",
+  "stream": "0101010",
+  "parses": [
+    [
+      "点",
+      "折",
+      "盘"
+    ],
+    [
+      "盘",
+      "折",
+      "点"
+    ]
+  ],
+  "lower_than_witness": {
+    "01": 6,
+    "1": 4,
+    "10": 3
+  }
+}

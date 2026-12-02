@@ -1,0 +1,23 @@
+重试采石场  /  JUnit 运行轨迹
+运行顺序  build-81 → build-82 → build-83
++ 通过  F 失败  R 重试恢复  S 跳过  - 缺测  ? 歧义  . 范围未采集
+
+. . ?  java / Settlement / Batch / duplicate  歧义
+   build-83  surefire.xml#3  pass
+   build-83  surefire.xml#4  failure  conflicting shard
+. . F  java / Settlement / Batch / exhausted  持续失败
+   build-83  surefire.xml#2  error → failure  queue closed; missing batch
+. . R  java / Settlement / Batch / recovered  成败混合
+   build-83  surefire.xml#1  failure → error → pass  lease expired; TimeoutException
+F + +  node / ledger / ledger / arrival [ledger.test.cjs]  成败混合
+   build-81  wave-1.xml#2  failure  shipment not received
++ - +  node / ledger / ledger / legacy receipt [ledger.test.cjs]  缺测
+S S S  node / ledger / ledger / remote sync [ledger.test.cjs]  跳过
+F F F  node / ledger / ledger / tax [ledger.test.cjs]  持续失败
+   build-81  wave-1.xml#3  failure  Expected values to be strictly equal:\n\n10 !== 9
+   build-82  wave-2.xml#3  failure  Expected values to be strictly equal:\n\n10 !== 9
+   build-83  wave-3.xml#3  failure  Expected values to be strictly equal:\n\n10 !== 9
++ + +  node / ledger / ledger / total [ledger.test.cjs]
+
+身份总数 8   成败混合 2  持续失败 2  单次失败 0  缺测 1  歧义 1  跳过 1
+门禁  超限 ambiguous=1 > 0, flaky=2 > 0

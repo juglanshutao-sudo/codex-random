@@ -1,0 +1,39 @@
+{
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P12",
+  "slot": "P12",
+  "name": "margin-merge",
+  "category": "G",
+  "purpose": "协作者合并两份文本并审阅三方冲突",
+  "core_mechanism": "从同一祖先定位双方修改，以重叠簇判别自动合并与冲突",
+  "inputs_outputs": "三个文本→合并文本与可追踪冲突区间",
+  "project_path": "margin-merge--62de97--p12",
+  "owner": "/root/p12",
+  "claim_sequence": 284,
+  "schema_version": "1.0",
+  "title": "三方稿本合并",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code_commit": "6621013a11086633172990f922efb69d8bd4bf13",
+  "initial_review_commit": "d6b428201204d8cfeb092ede94fc49b029eaa133",
+  "initial_reviewers": [
+    "/root"
+  ],
+  "final_reviewer": "/root/sound_review",
+  "development_assistants": [],
+  "exploration": false,
+  "demand_evidence": [],
+  "references": [
+    "https://git-scm.com/docs/git-merge-file",
+    "https://github.com/breezy-team/merge3",
+    "https://github.com/bhousel/node-diff3"
+  ],
+  "run": "python merge.py examples/base.txt examples/left.txt examples/right.txt --plan examples/plan.json",
+  "demo": "evidence/manual.txt",
+  "review": "reviews/README.md",
+  "evidence": [
+    "evidence/manual.txt",
+    "reviews/P12-final.md"
+  ],
+  "finding": "3,375 组三稿的重构校验；手工修改保留原始换行，输入变更时拒绝旧裁决计划。"
+}

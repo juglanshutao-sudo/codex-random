@@ -1,0 +1,6 @@
+P13 source commit 5e971cf43f728368d4a917967020ca1c98f1708a tree 02335413ce442a479b3b93993d1f00a89b67e24e
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14
+$ python3 -B necklace.py verify examples/certificates.jsonl --source examples/observations.jsonl
+{"verified":8,"source_checked":true}
+
+exit 0

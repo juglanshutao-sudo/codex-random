@@ -22,7 +22,8 @@ python step_pair.py --omega 1 --h1 0.8 --h2 1.9 --cycles 32 --csv /tmp/step-pair
   "log_growth_per_cycle": 0.7062047246068743,
   "log_growth_per_time": 0.2615573054099534,
   "cycles": 32,
-  "log_frobenius_observed": 22.6099745271359
+  "log_frobenius_observed": 22.6099745271359,
+  "log_max_energy_ratio_at_end": 45.219949054271815
 }
 ```
 
@@ -36,6 +37,8 @@ python step_pair.py --omega 1 --h1 0.8 --h2 1.9 --cycles 32 --csv /tmp/step-pair
 python evidence/v0/probe.py
 python -m unittest -v
 python run_study.py --out /tmp/step-pair-study
+python gain_study.py --out /tmp/step-pair-gain --edge-data /tmp/step-pair-study/edge_windows.csv
+diff -qr results/v3 /tmp/step-pair-gain
 diff results/summary.json /tmp/step-pair-study/summary.json
 # 可选，仅重绘图版需要 Matplotlib 和 NumPy
 python plot_results.py --data /tmp/step-pair-study
@@ -53,7 +56,13 @@ python plot_results.py --data /tmp/step-pair-study
 | 128 | 1,517 | 0 | 4 |
 | 512 | 1,521 | 0 | 0 |
 
-有限窗覆盖了这个网格。离开网格，在 u=1.6、w=0.9±10⁻⁶ 时，两侧直到 8,192 周期才满足协议的可靠识别条件。精确边上的振幅可以长期呈线性，一次短测不足以把它和极近边界的指数增长区分开。结论适用于预定两步周期、单频线性振子及完整速度的 kick–drift–kick。该表不估计其他步长分布的正确率。[逐格原始量](results/grid.csv) · [两个离网格样本](results/off_grid.csv) · [带边全部窗口](results/edge_windows.csv) · [首次可靠周期](results/edge_first.csv)
+对协议另设的 **14 个带边压力点**，32、128、512 周期的（正确、错误、未决）依次为（3、8、3）、（6、4、4）、（9、4、1）。在 u=1.6、w=0.9±10⁻⁶ 时，512 周期的诊断将两点都标为线性，精确分类分别为有界（−）和指数（+）。离开网格，在 u=1.6、w=0.9±10⁻⁶ 时，两侧直到 8,192 周期才满足协议的可靠识别条件。精确边上的振幅可以长期呈线性，一次短测不足以把它和极近边界的指数增长区分开。结论适用于预定两步周期、单频线性振子及完整速度的 kick–drift–kick。该表不估计其他步长分布的正确率。[逐格原始量](results/grid.csv) · [两个离网格样本](results/off_grid.csv) · [带边全部窗口](results/edge_windows.csv) · [首次可靠周期](results/edge_first.csv)
+
+## 指定终点的最坏能量
+
+对同一个步长对，若允许选择任意非零初始方向，第 n 个完整周期的物理能量最多是初始能量的多少倍？CLI 的 `log_max_energy_ratio_at_end` 给出这个比值的自然对数。最大化仅对方向进行，较早时刻可能达到更高能量。以相同的 32 周期终点为例，失稳对 (0.8, 1.9) 的最坏 log 比为 45.21995，均值恒步 (1.35, 1.35) 为 0.34478。另一个例子是有界点 (1.6, 0.899999)，在 512 周期末仍有 log 比 12.07057，约 17.5 万倍。其达到上界的初始方向角为 1.15012 rad，对应 (x, v/ω) 与 (cos φ, sin φ) 成比例。[方向与单轨迹实测](results/v3/gain_angles.csv)
+
+闭式用两步矩阵的迹及剪切分量计算；对照从两个基初态逐步推进，在终点从 Gram 矩阵提取最大奇异值。7,605 个主网格终点、168 个带边终点的最大对数绝对差分别为 1.45×10⁻¹¹ 以下和 2.03×10⁻⁸ 以下；逐条推进 12 个最坏方向的最大差为 1.49×10⁻¹¹。该测量针对周期端点和归一化物理能量，仅覆盖协议内的输入与窗口。[推导及预设误差界](docs/gain-protocol.md) · [主网格](results/v3/gain_grid.csv) · [压力网格](results/v3/gain_edges.csv) · [验收](results/v3/gain_summary.json)
 
 ## 源码及数据
 

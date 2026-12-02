@@ -1,0 +1,103 @@
+{
+  "renderer": "Chromium 156.0.8078.79",
+  "viewport": [
+    640,
+    360
+  ],
+  "records": [
+    {
+      "cue": "instruction",
+      "pose": "upper",
+      "source": {
+        "bbox_px": [
+          20,
+          318,
+          624,
+          359
+        ],
+        "screenshot": "source/native-01.png",
+        "rgb_sha256": "7cc077e5e22a4ad582316dea8efe96464419904d8abdeb8ef1d50f1d020d4782"
+      },
+      "v1": {
+        "bbox_px": [
+          64,
+          281,
+          576,
+          301
+        ],
+        "screenshot": "v1/native-01.png",
+        "rgb_sha256": "0cf520f3311c4b9b4e95b597eef075871e10f0e95a9de0adf6e07dad27d60aaa"
+      },
+      "current": {
+        "bbox_px": [
+          20,
+          21,
+          624,
+          62
+        ],
+        "screenshot": "current/native-01.png",
+        "rgb_sha256": "7cc077e5e22a4ad582316dea8efe96464419904d8abdeb8ef1d50f1d020d4782"
+      },
+      "current-lower": {
+        "bbox_px": [
+          20,
+          318,
+          624,
+          359
+        ],
+        "screenshot": "current-lower/native-01.png",
+        "rgb_sha256": "7cc077e5e22a4ad582316dea8efe96464419904d8abdeb8ef1d50f1d020d4782"
+      },
+      "v1_full_reference_raster": false,
+      "current_full_reference_raster": true,
+      "lower_full_reference_raster": true
+    },
+    {
+      "cue": "meter",
+      "pose": "upper",
+      "source": {
+        "bbox_px": [
+          6,
+          339,
+          634,
+          359
+        ],
+        "screenshot": "source/native-02.png",
+        "rgb_sha256": "6578dc5c42af2fc3ca352b610caacbe45226747f0fbb5607821294216026d393"
+      },
+      "v1": {
+        "bbox_px": [
+          64,
+          281,
+          576,
+          301
+        ],
+        "screenshot": "v1/native-02.png",
+        "rgb_sha256": "3c0b1cc783d2dfd431e05c0a9f1da471479e2e4ef1cd7b82ec39c485dafa0623"
+      },
+      "current": {
+        "bbox_px": [
+          6,
+          21,
+          634,
+          41
+        ],
+        "screenshot": "current/native-02.png",
+        "rgb_sha256": "6578dc5c42af2fc3ca352b610caacbe45226747f0fbb5607821294216026d393"
+      },
+      "current-lower": {
+        "bbox_px": [
+          6,
+          339,
+          634,
+          359
+        ],
+        "screenshot": "current-lower/native-02.png",
+        "rgb_sha256": "6578dc5c42af2fc3ca352b610caacbe45226747f0fbb5607821294216026d393"
+      },
+      "v1_full_reference_raster": false,
+      "current_full_reference_raster": true,
+      "lower_full_reference_raster": true
+    }
+  ]
+}

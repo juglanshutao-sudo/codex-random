@@ -94,7 +94,11 @@ def langmap(value, where):
         parsed = LANGUAGE.fullmatch(lang)
         if parsed:
             variants = parsed.group("variants").lower().split("-")[1:]
-            require(len(variants) == len(set(variants)), where, f"repeated language variant in {lang!r}")
+            require(
+                len(variants) == len(set(variants)),
+                where,
+                f"repeated language variant in {lang!r}",
+            )
         require(
             lang == "none" or parsed,
             where,
@@ -261,8 +265,73 @@ def canvas(base, key, label, w, h, mime, ext, transcript):
     return result
 
 
-def manifest(base, label, uri, direction, items):
+def compile_range(node, base, pages, used_keys, where="toc"):
+    """Map a tree of chapter records and page keys to IIIF embedded Ranges."""
+    fields(node, where, ["key", "label", "items"])
+    key = node["key"]
+    page_key(key, where + ".key")
+    require(key not in used_keys, where + ".key", f"duplicate range key {key!r}")
+    used_keys.add(key)
+    label = langmap(node["label"], where + ".label")
+    items = node["items"]
+    require(
+        type(items) is list and items,
+        where + ".items",
+        "expected chapter or page entries",
+    )
+    published = []
+    direct_pages = set()
+    for index, member in enumerate(items):
+        field = f"{where}.items[{index}]"
+        if isinstance(member, str):
+            require(member in pages, field, f"unknown page key {member!r}")
+            require(
+                member not in direct_pages,
+                field,
+                f"duplicate page in section {member!r}",
+            )
+            direct_pages.add(member)
+            published.append({"id": f"{base}/canvas/{member}", "type": "Canvas"})
+        else:
+            published.append(compile_range(member, base, pages, used_keys, field))
     return {
+        "id": f"{base}/range/{key}",
+        "type": "Range",
+        "label": label,
+        "items": published,
+    }
+
+
+def read_range(node, base, where="structures[0]"):
+    """Decode this publisher's embedded Range tree back to the inventory form."""
+    fields(node, where, ["id", "type", "label", "items"])
+    require(node["type"] == "Range", where, "expected Range")
+    prefix = base + "/range/"
+    rid = string(node["id"], where + ".id")
+    require(rid.startswith(prefix), where + ".id", "unexpected Range namespace")
+    require(type(node["items"]) is list, where + ".items", "expected ordered items")
+    entries = []
+    for index, member in enumerate(node["items"]):
+        field = f"{where}.items[{index}]"
+        require(
+            type(member) is dict, field, "expected Canvas reference or embedded Range"
+        )
+        if member.get("type") == "Canvas":
+            fields(member, field, ["id", "type"])
+            cid = string(member["id"], field + ".id")
+            require(
+                cid.startswith(base + "/canvas/"),
+                field + ".id",
+                "unexpected Canvas namespace",
+            )
+            entries.append(cid.removeprefix(base + "/canvas/"))
+        else:
+            entries.append(read_range(member, base, field))
+    return {"key": rid.removeprefix(prefix), "label": node["label"], "items": entries}
+
+
+def manifest(base, label, uri, direction, items, structure=None):
+    doc = {
         "@context": CONTEXT,
         "id": base + "/manifest.json",
         "type": "Manifest",
@@ -272,6 +341,9 @@ def manifest(base, label, uri, direction, items):
         "viewingDirection": direction,
         "items": items,
     }
+    if structure is not None:
+        doc["structures"] = [structure]
+    return doc
 
 
 def publish(stage, dest):
@@ -297,6 +369,7 @@ def build(inventory, output, override=None):
         source,
         "inventory",
         ["base_url", "label", "rights", "viewingDirection", "pages"],
+        ["toc"],
     )
     base = base_url(source["base_url"] if override is None else override)
     label = langmap(source["label"], "label")
@@ -331,6 +404,9 @@ def build(inventory, output, override=None):
         "pages.order",
         "expected consecutive positions starting at 1",
     )
+    structure = (
+        compile_range(source["toc"], base, keys, set()) if "toc" in source else None
+    )
     with tempfile.TemporaryDirectory(
         prefix=".canvas-folio-", dir=output.parent
     ) as temp:
@@ -360,7 +436,7 @@ def build(inventory, output, override=None):
             )
             copy.rename(copy.with_suffix(ext))
             items.append(canvas(base, key, page_label, w, h, mime, ext, trans))
-        doc = manifest(base, label, source["rights"], direction, items)
+        doc = manifest(base, label, source["rights"], direction, items, structure)
         (stage / "manifest.json").write_text(
             json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
@@ -418,6 +494,7 @@ def inspect(folder):
             "viewingDirection",
             "items",
         ],
+        ["structures"],
     )
     mid = string(doc["id"], "manifest.id")
     require(mid.endswith("/manifest.json"), "manifest.id", "expected manifest.json URI")
@@ -478,8 +555,12 @@ def inspect(folder):
                 "transcriptions": sum(map(len, trans.values())),
             }
         )
+    structure = None
+    if "structures" in doc:
+        toc = read_range(single(doc["structures"], "structures"), base)
+        structure = compile_range(toc, base, keys, set(), "structures[0]")
     require(
-        doc == manifest(base, label, doc["rights"], direction, rebuilt),
+        doc == manifest(base, label, doc["rights"], direction, rebuilt, structure),
         "manifest",
         "invalid header or identifier",
     )
@@ -488,12 +569,15 @@ def inspect(folder):
         "images",
         "unexpected asset in publication",
     )
-    return {
+    result = {
         "manifest": mid,
         "rights": doc["rights"],
         "viewingDirection": direction,
         "pages": summary,
     }
+    if structure is not None:
+        result["toc"] = toc
+    return result
 
 
 def main():

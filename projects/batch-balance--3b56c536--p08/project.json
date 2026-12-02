@@ -6,11 +6,28 @@
   "title": "Batch Balance",
   "category": "C",
   "mechanism": "Exact signed subset sums and componentwise exclusive maximum-cardinality allocation with bounded alternate-witness searches",
-  "summary": "Offline CSV reconciliation CLI identifies globally forced and ambiguous posting groups, exports competing component witnesses and reports incomplete proofs.",
+  "summary": "Offline reconciliation CLI finds forced or ambiguous posting groups, exports competing component witnesses, discloses incomplete proofs, and replays source-checked lock decisions.",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V3",
   "entry": "batch_balance.py",
-  "verify_argv": ["python3", "-B", "verify.py"],
-  "evidence": ["evidence/v0.json", "evidence/sample-review/review.json", "evidence/sample-review/witnesses.csv", "evidence/pinned-review/review.json", "evidence/capped-review/review.json", "evidence/oracle-trials.json", "ITERATIONS.md"],
+  "verify_argv": [
+    "python3",
+    "-B",
+    "verify.py"
+  ],
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/sample-review/review.json",
+    "evidence/sample-review/witnesses.csv",
+    "evidence/pinned-review/review.json",
+    "evidence/capped-review/review.json",
+    "evidence/oracle-trials.json",
+    "ITERATIONS.md",
+    "evidence/id-regression.txt",
+    "evidence/witness-decision/receipt.json",
+    "evidence/witness-decision/locks.csv",
+    "evidence/witness-replay/review.json",
+    "reviews/review_tools/report.md"
+  ],
   "environment": "CPython 3.12.14, standard library only"
 }

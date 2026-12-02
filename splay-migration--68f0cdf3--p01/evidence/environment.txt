@@ -1,0 +1,4 @@
+Python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+Runtime: Linux, Python standard library only.
+Commands: python -m unittest -v ; python experiment.py evidence
+Repeated the experiment in a fresh directory and compared experiment.json, workloads.jsonl and all-orders.csv.gz using cmp. All three comparisons returned 0.

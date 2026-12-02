@@ -1,4 +1,6 @@
 import csv
+import json
+import hashlib
 from pathlib import Path
 import subprocess
 import sys
@@ -85,6 +87,19 @@ class RecoverTest(unittest.TestCase):
         self.assertEqual(rows[0]["status"],"ok")
         self.assertFalse((self.root/"result"/"dut.s2p").exists())
         self.assertEqual(len(read(self.root/"result"/"dut-valid-only.s2p").hz),1)
+
+    def test_same_path_new_contents(self):
+        path = self.root/'left.s2p'
+        path.write_bytes((HAND/'left.s2p').read_bytes())
+        fingerprints = []
+        for out in ('one','two'):
+            self.assertEqual(self.run_cli(HAND/'measured.s2p',path,HAND/'right.s2p',out=out).returncode,0)
+            entry=json.loads((self.root/out/'summary.json').read_text())['input_records']['left']
+            self.assertEqual(entry['sha256'],hashlib.sha256(path.read_bytes()).hexdigest())
+            self.assertEqual(entry['points'],2)
+            fingerprints.append(entry['sha256'])
+            path.write_bytes(path.read_bytes()+b'! another fixture revision\n')
+        self.assertNotEqual(*fingerprints)
 
     def test_zero_transmission(self):
         z = self.custom("zero.s2p","# Hz S RI R 50\n1e9 0 0 0 0 .5 0 0 0\n2e9 0 0 0 0 .5 0 0 0\n")

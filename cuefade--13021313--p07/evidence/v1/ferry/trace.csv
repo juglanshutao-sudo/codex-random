@@ -1,0 +1,13 @@
+cue,at_ms,scene,channel,address,action,previous_source,before_exact,source,target_dmx,nominal_end_ms
+LX1,0,dusk,pier.wash,1,fade,@patch,0,LX1,255,1000
+LX1,0,dusk,boat.rim,12,fade,@patch,0,LX1,192,1000
+LX1,0,dusk,door.practical,48,track,@patch,32,@patch,32,0
+LX1.5,375,horn,pier.wash,1,fade,LX1,765/8,LX1.5,0,875
+LX1.5,375,horn,boat.rim,12,track,LX1,72,LX1,192,1000
+LX1.5,375,horn,door.practical,48,track,@patch,32,@patch,32,0
+LX2,625,door,pier.wash,1,track,LX1.5,765/16,LX1.5,0,875
+LX2,625,door,boat.rim,12,track,LX1,120,LX1,192,1000
+LX2,625,door,door.practical,48,snap,@patch,32,LX2,240,625
+LX3,1375,exit,pier.wash,1,track,LX1.5,0,LX1.5,0,875
+LX3,1375,exit,boat.rim,12,fade,LX1,192,LX3,0,2125
+LX3,1375,exit,door.practical,48,fade,LX2,240,LX3,0,2125

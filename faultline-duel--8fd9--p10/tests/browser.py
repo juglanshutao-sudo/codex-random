@@ -50,13 +50,13 @@ with sync_playwright() as pw, TemporaryDirectory(prefix='p10-browser-') as temp,
     page.locator('.marker.open').first.focus();page.keyboard.press('ArrowRight');page.keyboard.press('Enter')
     assert page.locator('.marker.selected').count()==1
     assert page.locator('#commit').is_enabled()
-    save_shot(page,'v1-desktop.png')
+    save_shot(page,'v3-desktop.png')
     page.locator('#commit').focus();page.keyboard.press('Enter')
     page.wait_for_function('JSON.parse(localStorage.getItem("faultline.duel.session.v1")).moves.length===2')
     two=stored(page);assert len(two['moves'])==2
     assert page.locator('.piece').count()==4
     page.reload(); assert stored(page)==two and page.locator('#count').inner_text()=='共 2 手'
-    save_shot(page,'v1-desktop-play.png')
+    save_shot(page,'v3-desktop-play.png')
     page.locator('#replays').click()
     with page.expect_download() as dl:page.locator('#export').click()
     downloaded=Path(temp)/'round.json';dl.value.save_as(downloaded)
@@ -75,7 +75,7 @@ with sync_playwright() as pw, TemporaryDirectory(prefix='p10-browser-') as temp,
     page.locator('#live').click();assert stored(page)==two
     finish_solo(page)
     assert '你获胜'==page.locator('#selection').inner_text()
-    save_shot(page,'v1-result.png')
+    save_shot(page,'v3-result.png')
     page.locator('#commit').click();assert '潮汐台地' in page.locator('#site').inner_text()
     finish_solo(page);assert '你获胜'==page.locator('#selection').inner_text()
     page.locator('#commit').click();finish_solo(page)
@@ -89,7 +89,7 @@ with sync_playwright() as pw, TemporaryDirectory(prefix='p10-browser-') as temp,
     assert len(stored(p)['moves'])==1 and '乙方' in p.locator('#turn').inner_text()
     p.locator('.marker.open').first.tap()
     assert p.locator('.piece').first.evaluate('(node)=>getComputedStyle(node).animationName')=='none'
-    save_shot(p,'v1-mobile-play.png')
+    save_shot(p,'v3-mobile-play.png')
     p.locator('#commit').tap();assert len(stored(p)['moves'])==2
     for _ in range(16):
         if not p.locator('.marker.open').count():break

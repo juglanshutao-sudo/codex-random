@@ -1,0 +1,97 @@
+{
+  "shifts": [
+    4.6,
+    9.6
+  ],
+  "irregular": {
+    "elapsed_s": 20.0,
+    "bracketed_state_s": {
+      "assigned": 10.0,
+      "coasting": 2.0
+    },
+    "bracketed_band_s": {
+      "G1": 6.0,
+      "G2": 3.9999999999999996
+    },
+    "boundary_s": 4.998999999999999,
+    "gap_s": 3.0010000000000012,
+    "gaps": [
+      {
+        "start_s": 9.6,
+        "end_s": 12.601,
+        "duration_s": 3.0010000000000012
+      }
+    ]
+  },
+  "anchors": {
+    "steady": {
+      "status": "consistent",
+      "expected": "G1",
+      "observed": "G1",
+      "assigned_s": 4.0,
+      "band_fraction_of_elapsed": {
+        "G1": 1.0
+      },
+      "timing": {
+        "elapsed_s": 4.0,
+        "bracketed_state_s": {
+          "assigned": 4.0
+        },
+        "bracketed_band_s": {
+          "G1": 4.0
+        },
+        "boundary_s": 0.0,
+        "gap_s": 0,
+        "gaps": []
+      }
+    },
+    "mis_scaled": {
+      "status": "mismatch",
+      "expected": "G1",
+      "observed": "G2",
+      "assigned_s": 4.0,
+      "band_fraction_of_elapsed": {
+        "G2": 1.0
+      },
+      "timing": {
+        "elapsed_s": 4.0,
+        "bracketed_state_s": {
+          "assigned": 4.0
+        },
+        "bracketed_band_s": {
+          "G2": 4.0
+        },
+        "boundary_s": 0.0,
+        "gap_s": 0,
+        "gaps": []
+      }
+    },
+    "mostly_unobserved": {
+      "status": "insufficient",
+      "expected": "G1",
+      "observed": "G2",
+      "assigned_s": 2.0,
+      "band_fraction_of_elapsed": {
+        "G2": 0.02
+      },
+      "timing": {
+        "elapsed_s": 100.0,
+        "bracketed_state_s": {
+          "assigned": 2.0
+        },
+        "bracketed_band_s": {
+          "G2": 2.0
+        },
+        "boundary_s": 0.0,
+        "gap_s": 98.0,
+        "gaps": [
+          {
+            "start_s": 2.0,
+            "end_s": 100.0,
+            "duration_s": 98.0
+          }
+        ]
+      }
+    }
+  }
+}

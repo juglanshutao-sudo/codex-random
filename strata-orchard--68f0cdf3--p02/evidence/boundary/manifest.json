@@ -1,0 +1,19 @@
+{
+  "master": 20261217,
+  "d": 2,
+  "budgets": [
+    2,
+    3,
+    4
+  ],
+  "replicates": 4096,
+  "resamples": 511,
+  "design": "study.paired_design(master, d, n, replicate)",
+  "ci_seed": "stream_seed(master, 'extension-ci', n, model, share); None for checker",
+  "rows_per_budget": 4096,
+  "shares_n4": [
+    0.6,
+    0.7619047619047619,
+    0.93
+  ]
+}

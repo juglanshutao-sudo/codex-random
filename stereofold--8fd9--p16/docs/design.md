@@ -21,7 +21,7 @@
 |Thimbleby、Inglis、Witten，1994|对称点对与遮挡处理。这里以毫米直接投影，两端各扫一次检测遮挡。用已知单台阶的 10 个影区中心验算。|没有复现论文的所有图像及其感知评价。[原论文与摘要](https://hdl.handle.net/10289/47)|
 |Netpbm pamstereogram|真实的深度图→点图工具支持种子、定位与 DPI。本项目把物理坐标落实到 PDF 页面，用 25 mm 标尺校样。|只实现平视随机点工作流。Netpbm 还能铺纹理、映射颜色、交叉视和无缝平铺。[官方手册](https://netpbm.sourceforge.net/doc/pamstereogram.html)|
 |StereoGen|指南展示了打开深度、生成纹理、观察定位点、导出图像的全过程。我们把定位点放在图外，让作者先印后校，再核对无损像素。|该应用提供交互式纹理和三维模型来源。此处以作者提供的 PGM 为创作入口。[作者指南](https://giantpand2000.github.io/stereogen-docs/guide/en-US/)|
-|Scherlac/stereogram|仓库自述中区分中心点与端点解码及窗口大小。给定点对的一致率便于定位损坏，独立图像恢复还需要处理低置信度和边缘。|V1 已知底稿检验不等于盲恢复。[项目说明](https://github.com/Scherlac/stereogram)|
+|Scherlac/stereogram|仓库自述中区分中心点与端点解码及窗口大小。给定点对的一致率便于定位损坏，独立图像恢复还需要处理低置信度和边缘。|V3 提供无源图的中心窗口搜索与视差信心图，记录低置信度区域。[校样数据](print-checks.md)。[项目说明](https://github.com/Scherlac/stereogram)|
 
 PGM 解析的最大值、网络字节序及 P2 文本语法来自官方格式规范。PNG 交给 Pillow 写出以米为单位的像素密度，物理印刷尺寸以 PDF 和纸尺核对。[PGM 规范](https://netpbm.sourceforge.net/doc/pgm.html) · [PNG 规范，pHYs](https://www.libpng.org/pub/png/spec/iso/index-object.html)
 

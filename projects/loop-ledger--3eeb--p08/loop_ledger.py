@@ -5,7 +5,6 @@ import json
 import os
 from pathlib import Path
 import struct
-import sys
 import tempfile
 
 from riff import Chunk, WaveError, chunks, encode_sampler, geometry, sampler, serialize, unique
@@ -19,9 +18,12 @@ UINT_MAX = 2**32 - 1
 def identity(parts):
     rate, frames = geometry(parts)
     fmt = unique(parts, b"fmt ")
-    return dict(rate=rate, frames=frames, channels=struct.unpack_from("<H", fmt, 2)[0],
+    info = dict(rate=rate, frames=frames, channels=struct.unpack_from("<H", fmt, 2)[0],
                 bits=struct.unpack_from("<H", fmt, 14)[0],
                 pcm_sha256=sha256(unique(parts, b"data")).hexdigest())
+    if struct.unpack_from("<H", fmt)[0] == 0xfffe:
+        info["valid_bits"], info["channel_mask"] = struct.unpack_from("<HI", fmt, 18)
+    return info
 
 
 def definition(parts):
@@ -108,6 +110,18 @@ def verify(original, edited, expected=None):
                 loops=len(target["loops"]))
 
 
+def regions(parts):
+    doc = definition(parts)
+    rate = doc["source"]["rate"]
+    rows = ["loop_index\tid\tmode\tstart_frame\tend_inclusive\tstop_exclusive\tframes\tstart_seconds\tstop_seconds"]
+    for index, row in enumerate(doc["loops"]):
+        _, _, start, end, _, _ = loop_tuple(row, doc["source"]["frames"])
+        stop = end + 1
+        rows.append("\t".join(map(str, (index, row["id"], row["mode"], start, end, stop, stop-start,
+                                       f"{start/rate:.9f}", f"{stop/rate:.9f}"))))
+    return "\n".join(rows) + "\n"
+
+
 def reverse_frames(block, stride):
     # Reverse interleaved frames while preserving every byte within each frame.
     out = bytearray(len(block))
@@ -171,6 +185,9 @@ def main():
     inspect = sub.add_parser("inspect", help="inspect or export editable JSON")
     inspect.add_argument("source", type=Path)
     inspect.add_argument("-o", "--output", type=Path)
+    table = sub.add_parser("regions", help="export loop intervals as TSV, with inclusive and exclusive endpoints")
+    table.add_argument("source", type=Path)
+    table.add_argument("-o", "--output", type=Path)
     apply = sub.add_parser("apply", help="save edited metadata into a new WAV")
     apply.add_argument("source", type=Path)
     apply.add_argument("definition", type=Path)
@@ -187,8 +204,11 @@ def main():
     args = parser.parse_args()
     try:
         parts = chunks(args.source.read_bytes())
-        if args.command == "inspect":
-            output = json.dumps(definition(parts), ensure_ascii=False, indent=2) + "\n"
+        if args.command in ("inspect", "regions"):
+            if args.command == "regions":
+                output = regions(parts)
+            else:
+                output = json.dumps(definition(parts), ensure_ascii=False, indent=2) + "\n"
             if args.output:
                 fresh_file(args.output, output.encode())
             else:

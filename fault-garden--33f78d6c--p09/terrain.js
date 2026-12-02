@@ -11,7 +11,7 @@ const Terrain = (() => {
   }
   const boulder=(x,y,k)=>group(x,y,k,poly('-9,0 -6,-7 0,-10 8,-5 10,0 2,4','#818776','#596b5b',1)+poly('-6,-7 0,-10 8,-5 1,-4','#c7c6a1')+poly('1,-4 8,-5 10,0 2,4','#697c6c'));
   const crystal=(x,y,k,lit)=>group(x,y,k,poly('-6,-7 -1,-24 5,-18 7,-6 1,0',lit?'#e9c4fa':'#b58ecb','#514260',1.2)+poly('-1,-24 1,0 7,-6 5,-18',lit?'#bc83d6':'#8d6da7')+line('M-1 -22 1 -3',lit?'#fff5fa':'#dcc8e8',1.3));
-  function symbol(kind,{open=false,lit=false,label='A',dir=0,selected=false}={}) {
+  function symbol(kind,{open=false,lit=false,dir=0,selected=false}={}) {
     switch (kind) {
       case 'bud': return ellipse(0,2,15,4,'#7e8269')+crystal(-6,0,.75,lit)+crystal(7,1,.72,lit)+crystal(0,2,1.15,lit)+(lit?line('M-16 -20h5m-2.5 -2.5v5M11 -24h5m-2.5 -2.5v5','#fff1c1',1.8):'');
       case 'reserve':return pine(-8,-2,.64)+pine(8,-4,.74)+pine(0,5,1.04);
@@ -19,7 +19,7 @@ const Terrain = (() => {
       case 'fork':return poly('-19,0 -6,-12 10,-13 22,-2 9,9 -6,11','#b48f68','#8c7558')+line('M-14 0h12l9 -7M-2 0l10 6','#483d32',4)+line('M-15 -1h12l10 -7M-3 -1l10 6','#ece0ad',1.3);
       case 'turn':{const a=Math.atan2([0,.63,.63,0,-.63,-.63][dir],[1,.5,-.5,-1,-.5,.5][dir])*180/Math.PI;return poly('-19,0 -6,-12 10,-13 21,-2 9,9 -6,11','#aaad84','#647d64')+`<g transform="rotate(${a})">${line('M-12 0h23m-6 -5 6 5 -6 5','#3c5647',3)}</g>`;}
       case 'gate':return poly('-19,0 -12,-11 3,-16 17,-7 20,3 6,10 -9,8',open?'#aaa485':'#59695e','#4e5a4d')+line(open?'M-12 1l9 -4 4 5 11 -5':'M-13 -5l10 -5 13 2m-22 10 11 -5 14 1','#ddd4a7',2);
-      case 'well':return ellipse(0,5,20,6,'#6d7055')+poly('-18,-4 0,-13 18,-4 18,3 0,12 -18,3','#965534','#5e4835')+poly('-18,-4 0,-13 18,-4 0,5','#d98051','#8f5337')+poly('-10,-4 0,-8 10,-4 0,1','#483f30')+line('M0 -5v-18','#4e4b3b',2)+poly('1,-24 15,-21 1,-16','#be593b')+`<text x="0" y="9" text-anchor="middle" fill="#fff3c4" font-size="8" font-family="Arial" font-weight="bold">${label}</text>`+(selected?line('M-23 3l-5 -3 7 -4m44 7 5 -3 -7 -4','#813a23',2.5):'');
+      case 'well':return ellipse(0,5,20,6,'#6d7055')+poly('-18,-4 0,-13 18,-4 18,3 0,12 -18,3','#965534','#5e4835')+poly('-18,-4 0,-13 18,-4 0,5','#d98051','#8f5337')+poly('-10,-4 0,-8 10,-4 0,1','#483f30')+line('M0 -5v-18','#4e4b3b',2)+poly('1,-24 15,-21 1,-16','#be593b')+(selected?line('M-23 3l-5 -3 7 -4m44 7 5 -3 -7 -4','#813a23',2.5):'');
       default:return '';
     }
   }
@@ -62,7 +62,7 @@ const Terrain = (() => {
     if(kind==='well' && selected) art+=line('M-34 -13.2 0 -27.1 34 -13.2v26.4L0 27.1 -34 13.2z','#975333',2.4);
     return `<g transform="scale(${k})">${art}</g>`;
   }
-  function draw(level,index,state,well,trace,preview,animate) {
+  function draw(level,index,state,well,trace,endpoints,preview,animate) {
     const step = level.radius===2?94:68, dy=step*46.5/76, k=step/76;
     const pos=cell=>[(cell.q+cell.r*.5)*step+350,cell.r*dy+229-(noise(cell.q,cell.r,index)*4)];
     const cells=[...level.map.values()].sort((a,b)=>a.r-b.r || a.q-b.q);
@@ -74,15 +74,25 @@ const Terrain = (() => {
       const d=`M${x} ${y}L${midX-wiggle} ${midY+wiggle}l${wiggle*2.1} ${-wiggle*1.4}L${u} ${v}`;
       return line(d,preview?'#724b31':'#6e432c',preview?2.8:5.5,preview?'stroke-dasharray="4 5"': '')+(preview?'':line(d,'#fdc478',2.6,animate?`class="fresh-line" pathLength="100" style="--delay:${e.depth*95}ms"`:''));
     }).join('');
+    const stops=endpoints.map(key=>{
+      const cell=level.map.get(key), [x,y]=pos(cell);
+      const tone=cell.kind==='reserve'?'#b33425':'#644b32';
+      return `<g class="end-mark" data-end="${key}" transform="translate(${x} ${y+2*k})"><ellipse rx="${18*k}" ry="${13*k}" fill="none" stroke="#fff1bb" stroke-width="5"/><ellipse rx="${18*k}" ry="${13*k}" fill="none" stroke="${tone}" stroke-width="2.3"/></g>`;
+    }).join('');
     const glyphs=cells.map(c=>{
-      const art=symbol(c.kind,{open:!!(state.open&(1<<c.i)),lit:!!(state.awake&(1<<c.i)),dir:c.dir,label:String.fromCharCode(65+c.i),selected:c.i===well});
+      const active=c.kind==='well'&&c.i===well;
+      const art=symbol(c.kind,{open:!!(state.open&(1<<c.i)),lit:!!(state.awake&(1<<c.i)),dir:c.dir,selected:active});
       if(!art)return '';
-      const g=group(0,0,k,art);
-      return layer(c,c.kind==='well'?`<g role="button" tabindex="0" data-mapwell="${c.i}" aria-label="选择震井 ${String.fromCharCode(65+c.i)}"><ellipse rx="${34*k}" ry="${24*k}" fill="transparent"/>${g}</g>`:g);
+      const isDetail=c.kind==='gate'||c.kind==='bud';
+      const g=group(0,0,k,isDetail?`<g class="terrain-detail">${art}</g>`:art);
+      if(c.kind!=='well')return layer(c,g);
+      const name=String.fromCharCode(65+c.i);
+      const tag=`<g transform="translate(${-18*k},${-19*k})"><g class="well-tag"><rect x="-8.5" y="-8.5" rx="3" width="17" height="17" fill="${active?'#9e4027':'#28463b'}" stroke="#f9ecc9" stroke-width="1.4"/><text text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-weight="bold" font-size="13" fill="#fff8de">${name}</text></g></g>`;
+      return layer(c,`<g role="button" tabindex="0" data-mapwell="${c.i}" aria-pressed="${active}" aria-label="选择震井 ${name}"><ellipse rx="${34*k}" ry="${24*k}" fill="transparent"/>${g}${tag}</g>`);
     }).join('');
     let ticks='';
     for(let i=0;i<40;i++)ticks+=line(`M${i*18} 448v${i%5===0?5:2}`,'#738d79',.8);
-    return `<svg viewBox="0 0 700 460" xmlns="http://www.w3.org/2000/svg" aria-label="地块俯视图，实线表示释放轨迹，虚线表示预判"><defs><pattern id="marks" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#adbc9c" opacity=".29"/></pattern><radialGradient id="sea"><stop stop-color="#3a5846"/><stop offset="1" stop-color="#213d35"/></radialGradient></defs><rect width="700" height="460" fill="url(#sea)"/><rect width="700" height="460" fill="url(#marks)"/>${backdrop}${ticks}<g transform="translate(644 57)" fill="#dfddbd" text-anchor="middle" font-size="10" font-family="Georgia"><text y="-18">N</text>${poly('0,-13 -5,6 0,2','#e4dec0')}${poly('0,-13 5,6 0,2','#869b83')}${line('M-8 10h16','#acb69b',.8)}</g>${terrain}${paths}${glyphs}</svg>`;
+    return `<svg viewBox="0 0 700 460" xmlns="http://www.w3.org/2000/svg" aria-label="地块俯视图，实线表示释放轨迹，虚线表示预判"><defs><pattern id="marks" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#adbc9c" opacity=".29"/></pattern><radialGradient id="sea"><stop stop-color="#3a5846"/><stop offset="1" stop-color="#213d35"/></radialGradient></defs><rect width="700" height="460" fill="url(#sea)"/><rect width="700" height="460" fill="url(#marks)"/>${backdrop}${ticks}<g transform="translate(644 57)" fill="#dfddbd" text-anchor="middle" font-size="10" font-family="Georgia"><text y="-18">N</text>${poly('0,-13 -5,6 0,2','#e4dec0')}${poly('0,-13 5,6 0,2','#869b83')}${line('M-8 10h16','#acb69b',.8)}</g><g class="specimen">${terrain}${paths}${stops}${glyphs}</g></svg>`;
   }
   return {draw,icon,descriptions};
 })();

@@ -1,0 +1,11 @@
+CPython 3.12.14 ['Good', 'Left', 'Right', 'Basis', 'object']
+CPython rejected inconsistent local order: Cannot create a consistent method resolution order (MRO) for bases Left, Right
+Perl v5.40.1 C3: Good Left Right Basis
+Perl v5.40.1 DFS: Good Left Basis Right
+Perl conflict: Inconsistent hierarchy during C3 merge of class 'Conflict':
+	current merge results [
+		Conflict,
+		Good,
+		Mirror,
+	]
+	merging failed on 'Right' at -e line 12.

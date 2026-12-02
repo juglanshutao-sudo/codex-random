@@ -9,8 +9,15 @@
   "project_path": "scribe-split--8e47ad13--p11",
   "inputs_outputs": "已标来源文体样本和混合文稿→分段归属、分数与人工修订",
   "owner": "/root/p11",
-  "status": "已登记，待开发",
+  "status": "独立评审中",
   "claim_sequence": 972,
   "exploratory": false,
-  "version": "立项"
+  "version": "53e9b5d362b30c3f40e88ce5bcffc9cfa2192fac",
+  "title": "文稿交接复核台",
+  "run": "./verify.sh",
+  "demo": "evidence/review.tsv",
+  "review": "reviews/p13.md",
+  "review_files": [
+    "reviews/p13.md"
+  ]
 }

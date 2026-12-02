@@ -1,0 +1,8 @@
+Relation 6930540 | unavailable_direction | ordinary private motorcar
+  except=psv  restriction=no_left_turn  type=restriction
+  from w340383392 West Pender Street: adjacent=[8455831624] eligible=[8455831624]
+  to w476486822 Granville Street: adjacent=[8455831626] eligible=[]
+Node 278079897 | 2 incoming × 2 outgoing | 2 evaluated relations
+Unopposed = no evaluated relation bars this edge pair.
+way/476486822  access_omitted  general motorcar access=private
+relation/6930540  unavailable_direction  from way 340383392: 1 entry, to way 476486822: 0 exit (check access, references and oneway)

@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>万景接页 · 风景牌编辑室</title><link rel="stylesheet" href="style.css">
+<header><div class="brand"><span aria-hidden="true">▤</span> 万景接页</div><nav aria-label="工程"><button id="fresh">新建</button><button id="open">打开工程</button><button id="save">保存工程</button></nav></header>
+<main><div class="titlebar"><div><p class="kicker">MYRIORAMA / 风景牌编辑室</p><h1 id="title"></h1></div><div class="actions"><button id="shuffle">换一组牌序 ↝</button><button class="primary" id="print">打印整副牌 ↗</button></div></div>
+<section class="pan"><div id="deck" aria-label="选择卡面"></div></section>
+<div class="legend"><span id="summary"></span><span>点选卡面以编辑</span></div>
+<div class="columns"><section class="work"><div class="sectionname"><h2>接缝校样</h2><button id="worst">查看最差接缝</button></div>
+<div class="pair"><label>左牌 <select id="pA"></select></label><span>→</span><label>右牌 <select id="pB"></select></label></div>
+<div id="witness"></div><div id="result"></div><button id="csv">导出全部接缝 CSV</button></section>
+<section class="editor"><div class="sectionname"><h2>编辑卡面</h2><button id="add">＋ 新牌</button></div><form id="edit"></form>
+<details><summary>牌组设置与印版</summary><form id="settings"></form><button id="layerAdd">添加轮廓</button> <button id="blank">打印空白画稿</button></details>
+</section></div><p role="status" id="status"></p></main>
+<input hidden id="file" type="file" accept=".json,application/json"><input hidden id="scanFile" type="file" accept="image/png,image/jpeg">
+<div id="printArea"></div><script src="model.js"></script><script src="artwork.js"></script><script src="app.js"></script>

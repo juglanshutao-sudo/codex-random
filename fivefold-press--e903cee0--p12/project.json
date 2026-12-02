@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e903cee0",
+  "project_id": "20261201-e903cee0-P12",
+  "slot": "P12",
+  "name": "Fivefold Press",
+  "summary": "用五组网格制作非周期菱形版画。De Bruijn five-family multigrid dualization turns pair intersections into Penrose thick/thin rhombi with reproducible decorations.",
+  "category": "A",
+  "purpose": "Print artists exploring quasiperiodic geometric patterns",
+  "main_user_action": "Select five grid offsets, crop a patch and export original illustrated tile plates",
+  "core_mechanism": "De Bruijn five-family multigrid dualization turns pair intersections into Penrose thick/thin rhombi with reproducible decorations",
+  "inputs_outputs": "Pentagrid offsets and print geometry to layered SVG, printable artwork and tile ledger",
+  "path": "fivefold-press--e903cee0--p12",
+  "owner": "/root/p12",
+  "status": "独立审查中",
+  "research": false,
+  "claim_sequence": 220,
+  "initial_claim_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
+  "v1_code_commit": "ce912a6dad97df75220b0369e766f15dd7fc0f40",
+  "demo": "editions/three-studies.pdf",
+  "evidence": "evidence/series.png",
+  "run": "python press.py samara /tmp/first-impression",
+  "checks": [
+    "python -B -m unittest -v"
+  ],
+  "review": "REVIEW.md",
+  "review_files": [
+    "reviews/P12-independent.md"
+  ]
+}

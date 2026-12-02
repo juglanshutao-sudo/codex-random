@@ -3,6 +3,7 @@
 import argparse
 from contextlib import ExitStack
 from dataclasses import asdict, dataclass
+import errno
 import heapq
 import json
 import os
@@ -20,6 +21,10 @@ class Metrics:
     merge_passes: int = 0
     peak_run_bytes: int = 0
     peak_run_records: int = 0
+    largest_record_bytes: int = 0
+    peak_merge_head_bytes: int = 0
+    requested_fan_in: int = 0
+    effective_fan_in: int = 0
     peak_merge_inputs: int = 0
     temp_written_bytes: int = 0
     temp_read_bytes: int = 0
@@ -31,6 +36,7 @@ class Scratch:
         self.folder = folder
         self.limit = limit
         self.live = 0
+        self.head_bytes = 0
         self.stats = stats
 
     def path(self, level, number):
@@ -45,6 +51,17 @@ class Scratch:
             self.live = new_size
             self.stats.temp_written_bytes += len(raw)
             self.stats.peak_temp_bytes = max(self.stats.peak_temp_bytes, self.live)
+
+    def read(self, source):
+        for row in source:
+            size = len(row)
+            self.stats.temp_read_bytes += size
+            self.head_bytes += size
+            self.stats.peak_merge_head_bytes = max(self.stats.peak_merge_head_bytes, self.head_bytes)
+            try:
+                yield row
+            finally:
+                self.head_bytes -= size
 
     def discard(self, path):
         size = path.stat().st_size
@@ -104,6 +121,7 @@ def split_runs(options, scratch, stats):
                 key = key_for(raw, options)
             except (ValueError, RecursionError) as exc:
                 raise ValueError(f'line {stats.records}: {exc}') from exc
+            stats.largest_record_bytes = max(stats.largest_record_bytes, len(raw))
             rows.append((key, raw))
             size += len(raw)
             stats.peak_run_bytes = max(stats.peak_run_bytes, size)
@@ -112,19 +130,13 @@ def split_runs(options, scratch, stats):
             spill(rows, scratch, stats)
 
 
-def read_run(source, stats):
-    for row in source:
-        stats.temp_read_bytes += len(row)
-        yield row
-
-
 def merge_group(paths, sink, scratch, options, final=False):
     stats = scratch.stats
     stats.peak_merge_inputs = max(stats.peak_merge_inputs, len(paths))
     # Each run represents a contiguous input interval. heapq.merge breaks equal
     # keys by iterator order, preserving the induction invariant across levels.
     with ExitStack() as stack:
-        inputs = [read_run(stack.enter_context(path.open('rb')), stats) for path in paths]
+        inputs = [scratch.read(stack.enter_context(path.open('rb'))) for path in paths]
         merged = heapq.merge(*inputs, key=lambda raw: key_for(raw, options))
         if final:
             for raw in merged:
@@ -136,16 +148,46 @@ def merge_group(paths, sink, scratch, options, final=False):
         scratch.discard(path)
 
 
-def sort_to(options, staged, folder):
-    stats = Metrics()
-    scratch = Scratch(folder, options.temp_bytes, stats)
+def descriptor_capacity(wanted):
+    """Measure spare descriptors with one output descriptor already reserved."""
+    if not wanted:
+        return 0
+    handles = []
+    try:
+        with open(os.devnull, 'rb') as sink:
+            for _ in range(wanted):
+                handles.append(os.dup(sink.fileno()))
+    except OSError as exc:
+        if exc.errno not in (errno.EMFILE, errno.ENFILE):
+            raise
+    finally:
+        for fd in handles:
+            os.close(fd)
+    return len(handles)
+
+
+def prepare_merge(options, scratch):
+    stats = scratch.stats
     split_runs(options, scratch, stats)
     count = stats.initial_runs
+    stats.requested_fan_in = options.fan_in
+    wanted = min(count, options.fan_in)
+    if count and options.merge_bytes is not None:
+        needed = min(2, count) * stats.largest_record_bytes
+        if options.merge_bytes < needed:
+            raise ValueError(f'merge-bytes requires at least {needed} for the observed largest '
+                             f'record ({stats.largest_record_bytes} bytes) and {min(2, count)} input(s)')
+        wanted = min(wanted, options.merge_bytes // stats.largest_record_bytes)
+    fan_in = descriptor_capacity(wanted)
+    if fan_in < min(2, count):
+        raise ValueError(f'only {fan_in} input descriptors free with the output open; '
+                         'two input runs are needed for merging, one for a single run')
+    stats.effective_fan_in = fan_in
     level = 0
-    while count > options.fan_in:
+    while count > fan_in:
         next_count = 0
-        for start in range(0, count, options.fan_in):
-            paths = [scratch.path(level, i) for i in range(start, min(start + options.fan_in, count))]
+        for start in range(0, count, fan_in):
+            paths = [scratch.path(level, i) for i in range(start, min(start + fan_in, count))]
             dest = scratch.path(level + 1, next_count)
             if len(paths) == 1:
                 paths[0].rename(dest)
@@ -156,24 +198,29 @@ def sort_to(options, staged, folder):
         level += 1
         stats.merge_passes += 1
         count = next_count
-    if count:
-        merge_group([scratch.path(level, i) for i in range(count)], staged, scratch, options, final=True)
-        stats.merge_passes += int(count > 1)
-    return stats
+    return [scratch.path(level, i) for i in range(count)]
 
 
 def execute(options):
     if options.output.is_symlink() or (options.output.exists() and not options.output.is_file()):
         raise ValueError('output must be absent or an ordinary file')
+    # A source and spill writer must coexist. Directory cleanup also needs
+    # descriptors on POSIX, so detect starvation before creating scratch.
+    if descriptor_capacity(1) < 1:
+        raise ValueError('need at least two spare file descriptors to read input and write runs')
     tmpname = None
+    stats = Metrics()
     try:
-        with tempfile.NamedTemporaryFile(dir=options.output.parent, prefix='.quill-result-',
-                                         delete=False) as staged:
-            tmpname = staged.name
-            with tempfile.TemporaryDirectory(dir=options.temp_dir, prefix='quill-runs-') as tmp:
-                stats = sort_to(options, staged, Path(tmp))
-            staged.flush()
-            os.fsync(staged.fileno())
+        with tempfile.TemporaryDirectory(dir=options.temp_dir, prefix='quill-runs-') as tmp:
+            scratch = Scratch(Path(tmp), options.temp_bytes, stats)
+            paths = prepare_merge(options, scratch)
+            with tempfile.NamedTemporaryFile(dir=options.output.parent, prefix='.quill-result-',
+                                             delete=False) as staged:
+                tmpname = staged.name
+                merge_group(paths, staged, scratch, options, final=True)
+                stats.merge_passes += int(len(paths) > 1)
+                staged.flush()
+                os.fsync(staged.fileno())
         os.replace(tmpname, options.output)
         tmpname = None
         return stats
@@ -192,14 +239,16 @@ def main(argv=None):
     p.add_argument('--run-records', type=int, default=65536, help='maximum records in a run')
     p.add_argument('--max-record-bytes', type=int, help='per-record bytes including LF (default: min(run-bytes, 1 MiB))')
     p.add_argument('--fan-in', type=int, default=16, help='maximum input runs open per merge')
+    p.add_argument('--merge-bytes', type=int, help='optional retained raw merge heads byte cap (conservative)')
     p.add_argument('--temp-bytes', type=int, help='optional live logical byte cap across scratch runs')
     p.add_argument('--temp-dir', type=Path, help='existing directory for private scratch (default: system temp)')
     a = p.parse_args(argv)
     if a.max_record_bytes is None:
         a.max_record_bytes = min(a.run_bytes, 1024*1024)
     if not (1 <= a.max_record_bytes <= a.run_bytes and a.max_record_bytes < sys.maxsize - 1
-            and a.run_records > 0 and a.fan_in >= 2 and (a.temp_bytes is None or a.temp_bytes >= 0)):
-        p.error('require 1 <= max-record-bytes <= run-bytes, positive run-records, fan-in >= 2 and temp-bytes >= 0')
+            and a.run_records > 0 and a.fan_in >= 2 and (a.temp_bytes is None or a.temp_bytes >= 0)
+            and (a.merge_bytes is None or a.merge_bytes >= 0)):
+        p.error('require 1 <= max-record-bytes <= run-bytes, positive run-records, fan-in >= 2 and nonnegative merge-bytes/temp-bytes')
     try:
         stats = execute(a)
     except (OSError, ValueError, OverflowError) as exc:

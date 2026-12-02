@@ -9,14 +9,16 @@
   "purpose": "沟通板使用者制作离线备用沟通册",
   "core_mechanism": "解析 OBZ 板间跳转图、计算词汇可达路径并排出可印纸页",
   "inputs_outputs": "Open Board 包 → 纸页、词汇索引和按键路径",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "已通过独立终验",
+  "version": "V3",
   "verified_code_versions": {
-    "V1": "91f82734311489a4b789759ee268c8ec5eec02ee"
+    "V1": "91f82734311489a4b789759ee268c8ec5eec02ee",
+    "V2": "eebd2d1c15c5c0c9783ff04d09b1841a96e30d52",
+    "V3": "949b9c99dbb738254f275341362df27b73e0512c"
   },
   "owner": "/root/p06",
   "review": "reviews/README.md",
-  "run": "见 README 的复现命令",
-  "demo": "README.md",
+  "run": "python3 board_route.py build examples/daybook.obz book",
+  "demo": "artifacts/verified/daybook.pdf",
   "research": false
 }

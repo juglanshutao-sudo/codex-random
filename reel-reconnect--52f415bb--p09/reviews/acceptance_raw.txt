@@ -1,0 +1,6 @@
+plan statuses ['ambiguous', 'one-compatible', 'missing']
+3 clip references linked • /tmp/review_repro/p09own/handoff
+RGB at t=1.9s, chosen and competing cards: [0, 0, 255] [254, 0, 0]
+raw groups [] skips ['inactive reference', 'nonlocal or empty URL']
+uri groups [('ROLL#3.mov', 'one-compatible')] skips ['inactive reference']
+bad choice reel: G001: choice must name a compatible candidate in this plan

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33f78d6c-P08",
+  "batch_id": "20261201-33f78d6c",
+  "slot": "P08",
+  "name": "Plural Press",
+  "category": "C",
+  "project_path": "plural-press--33f78d6c--p08",
+  "summary": "本地化维护者找出 gettext 翻译中损坏的格式参数。按 PO 条目上下文及复数槽逐项比较带格式标志的占位符签名。",
+  "purpose": "本地化维护者找出 gettext 翻译中损坏的格式参数",
+  "core_mechanism": "按 PO 条目上下文及复数槽逐项比较带格式标志的占位符签名",
+  "inputs_outputs": "PO→定位到条目和槽的诊断",
+  "conditions": "Python",
+  "owner": "/root/p08",
+  "research": false,
+  "keywords": [
+    "需求",
+    "C",
+    "plural-press"
+  ],
+  "status": "研发通过",
+  "version": "V3",
+  "verified_code_commit": "22dd32bcb9fc732e644ae51fdefdb51597a1411d",
+  "source": "README.md",
+  "review": "reviews/README.md",
+  "evidence": "evidence/experiment-v3.json",
+  "demo": "examples/singular-content.po",
+  "reviewers": [
+    "/root/systems_review"
+  ],
+  "run": "python plural_press.py examples/git-de.po",
+  "references": [
+    "https://www.gnu.org/software/gettext/manual/html_node/Sticky-flags.html",
+    "https://www.gnu.org/software/gettext/manual/html_node/c_002dformat.html",
+    "https://github.com/autotools-mirror/gettext/blob/v0.23.1/gettext-tools/src/format.c#L73-L168",
+    "https://github.com/git/git/blob/v2.49.0/po/de.po",
+    "https://sourceware.org/git/?p=glibc.git;a=blob;f=stdio-common/printf.h",
+    "https://raw.githubusercontent.com/git/git/v2.49.0/po/de.po"
+  ],
+  "demand_evidence": "evidence/sources.md",
+  "code_sha256": {
+    "plural_press.py": "3566fa8b635e69b9601ad6c7e53870c1206bdf6d2701abd30c5871e3548f0b7d",
+    "po_reader.py": "6bbbe3542b58261b6a8fa74a7a4bba836a3d0ef2d3489b87852206b54173d0e9",
+    "signatures.py": "207f71744ad69759ee303a178889112a52b53b0883f6600964dbede4ac2fa0f1",
+    "tests/catalog_experiment.py": "48f7c5eab9368832cc047e8cf00322c740df20eed44b4f44072f440b4cc00001",
+    "tests/compare_msgfmt.py": "5e168e449d02b9d3364e533fce6569e800b20949409e9c1eac1c310cca58849f",
+    "tests/test_editorial.py": "c25deacfbc1b4ba917ba98b18fc80f1cbb6ba288c045d6407e1cd3c3c6ec70a1",
+    "tests/test_press.py": "16aae12890f0bed06d7cbb1c09f2afb1b890717d63219bc91223275312768722"
+  }
+}

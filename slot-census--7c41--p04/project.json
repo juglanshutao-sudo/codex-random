@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-7c41e938-P04",
+  "batch_id": "20261201-7c41e938",
+  "slot": "P04",
+  "name": "盘点时隙 · Slot Census",
+  "category": "F",
+  "project_path": "slot-census--7c41--p04",
+  "owner": "/root/p04",
+  "purpose": "研究完整帧时隙盘点中的未知标签量反馈",
+  "core_mechanism": "标签定址随机位、按空单碰撞观测调整整帧、配对预算受限成本",
+  "inputs_outputs": "规模/种子/帧长/预算到逐帧轨迹、超时和成本",
+  "keywords": [
+    "RFID",
+    "ALOHA",
+    "Monte Carlo"
+  ],
+  "version": "V3",
+  "status": "已完成",
+  "entry": "slot_census.py",
+  "evidence": [
+    "evidence/runs.csv",
+    "evidence/summary.json",
+    "evidence/traces.json",
+    "evidence/core-check.txt",
+    "evidence/heldout-pairs.csv",
+    "evidence/backlog-error.csv",
+    "evidence/sensitivity.json"
+  ],
+  "exploration": true,
+  "demand_driven": false,
+  "title": "盘点时隙 · Slot Census",
+  "run": "python slot_census.py trace --population 128 --seed 17 --method schoute",
+  "demo": "evidence/sensitivity.json",
+  "review": "reviews/README.md",
+  "validated_commit": "1004f03e6a9ca7eb07cc270330bb7eca46cfdc14",
+  "technical_form": "Python / NumPy 离散事件模拟",
+  "main_user_action": "RFID仿真研究：标签数与共同随机位→清点时隙、超时数",
+  "registration_sequence": 837
+}

@@ -2,7 +2,6 @@
 import argparse
 import csv
 import json
-import sys
 from itertools import product
 from pathlib import Path
 from statistics import median
@@ -32,6 +31,13 @@ def pair(case):
     return solutions, rows
 
 
+def comparison(case, metrics):
+    baseline, limited = (row["l1"] for row in metrics)
+    ratio = limited / baseline if baseline > 0 else None
+    return dict(vars(case), upwind_l1=baseline, minmod_l1=limited,
+                ratio=ratio, win=baseline > 0 and limited <= .75 * baseline)
+
+
 def profile(case, solutions):
     reference = exact(case, case.time)
     return [dict(shape=case.shape, cell=i, x=(i + 0.5) / case.cells,
@@ -45,6 +51,7 @@ def single(args):
     args.out.mkdir(parents=True, exist_ok=True)
     write_table(args.out / "profile.csv", profile(case, solutions))
     write_table(args.out / "metrics.csv", rows)
+    write_table(args.out / "comparison.csv", [comparison(case, rows)])
     print(json.dumps(rows, indent=2))
 
 
@@ -54,8 +61,8 @@ def verdict(rows, pairs):
         subset = [row for row in pairs if row["shape"] == shape and row["cfl"] < 1]
         wins = sum(row["win"] for row in subset)
         ratios = [r["ratio"] for r in subset if r["ratio"] is not None]
-        result[shape] = dict(wins=wins, pairs=len(subset), median_ratio=median(ratios),
-                             worst_ratio=max(ratios), passes=wins / len(subset) >= 0.90)
+        result[shape] = dict(wins=wins, pairs=len(subset), median_ratio=median(ratios) if ratios else None,
+                             worst_ratio=max(ratios, default=None), passes=wins / len(subset) >= 0.90)
     maxima = {key: max(row[key] for row in rows)
               for key in ("mass_drift", "bounds_excess", "tv_step_rise")}
     control = [row for row in rows if row["cfl"] == 1.0]
@@ -74,10 +81,7 @@ def benchmark(args):
         case = Case(shape, n, c, a, phase)
         solutions, metrics = pair(case)
         rows.extend(metrics)
-        baseline, limited = (r["l1"] for r in metrics)
-        ratio = limited / baseline if baseline > 0 else None
-        pairs.append(dict(vars(case), upwind_l1=baseline, minmod_l1=limited,
-                          ratio=ratio, win=baseline > 0 and limited <= .75 * baseline))
+        pairs.append(comparison(case, metrics))
         if n == 128 and c == .5 and a == 1 and phase == .5:
             profiles.extend(profile(case, solutions))
     result = verdict(rows, pairs)

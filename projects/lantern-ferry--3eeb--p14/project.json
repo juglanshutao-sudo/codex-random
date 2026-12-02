@@ -13,9 +13,17 @@
   "validation": "求解器独立回放",
   "name": "灯渡",
   "description": "单人益智玩家在有限潮表下运送互相需要照明的旅客",
-  "status": "界面盲评中",
-  "version": "6143b30",
+  "status": "研发验收通过",
+  "version": "246f34c",
   "exploratory": false,
   "demand_evidence": [],
-  "reviewers": []
+  "reviewers": [
+    "p11"
+  ],
+  "run": "python3 -m http.server 3000",
+  "demo": "index.html",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/p11.md"
+  ]
 }

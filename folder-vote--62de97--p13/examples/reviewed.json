@@ -1,0 +1,122 @@
+{
+  "format": 1,
+  "training_sha256": "4f5e16c479f30a42b8b66f47dc4c80834e5260e48abb54ccea5661a3c127fdef",
+  "labels": [
+    "Accounts",
+    "Design",
+    "Meetings"
+  ],
+  "items": [
+    {
+      "path": "inbox/invoice-2048.pdf",
+      "suggestion": "Accounts",
+      "reason": "accepted",
+      "top": "Accounts",
+      "runner_up": "Design",
+      "similarity": 0.643368,
+      "margin": 0.621924,
+      "unknown": [
+        "dir=inbox"
+      ],
+      "evidence": [
+        [
+          "stem=invoice",
+          0.620467
+        ],
+        [
+          "ext=pdf",
+          0.001457
+        ]
+      ],
+      "decision": {
+        "label": "Accounts",
+        "group": "curator-a"
+      }
+    },
+    {
+      "path": "incoming/agenda-october.pdf",
+      "suggestion": "Meetings",
+      "reason": "accepted",
+      "top": "Meetings",
+      "runner_up": "Accounts",
+      "similarity": 0.394765,
+      "margin": 0.324916,
+      "unknown": [
+        "stem=october"
+      ],
+      "evidence": [
+        [
+          "stem=agenda",
+          0.329925
+        ],
+        [
+          "dir=incoming",
+          -0.003565
+        ],
+        [
+          "ext=pdf",
+          -0.001444
+        ]
+      ],
+      "decision": {
+        "label": "Design",
+        "group": "curator-a"
+      }
+    },
+    {
+      "path": "incoming/monotype-a.pdf",
+      "suggestion": null,
+      "reason": "no known filename word",
+      "top": "Accounts",
+      "runner_up": "Design",
+      "similarity": 0.394209,
+      "margin": 0.025084,
+      "unknown": [
+        "stem=a",
+        "stem=monotype"
+      ],
+      "evidence": [
+        [
+          "dir=incoming",
+          0.017854
+        ],
+        [
+          "ext=pdf",
+          0.00723
+        ]
+      ],
+      "decision": {
+        "label": "Design",
+        "group": "curator-a"
+      }
+    },
+    {
+      "path": "incoming/scan-2049.pdf",
+      "suggestion": null,
+      "reason": "low similarity",
+      "top": "Accounts",
+      "runner_up": "Design",
+      "similarity": 0.18831,
+      "margin": 0.133157,
+      "unknown": [],
+      "evidence": [
+        [
+          "stem=scan",
+          0.129409
+        ],
+        [
+          "dir=incoming",
+          0.002668
+        ],
+        [
+          "ext=pdf",
+          0.00108
+        ]
+      ],
+      "decision": {
+        "label": "Design",
+        "group": "curator-a"
+      }
+    }
+  ]
+}

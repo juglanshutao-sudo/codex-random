@@ -1,0 +1,290 @@
+[
+  {
+    "slot": "P01",
+    "name": "旋树迁徙",
+    "path": "splay-migration--68f0cdf3--p01",
+    "category": "G",
+    "value": "研究时间局部性怎样改变自调整搜索树代价",
+    "action": "在访问直方图相同而次序不同的轨迹上重放查询",
+    "mechanism": "自底向上 splay 的 zig/zig-zig/zig-zag 旋转，对照固定平衡树，分报比较次数与旋转成本",
+    "input_output": "键序列与局部次序 → 每步成本、树不变量、排序效应实验",
+    "difference": "有序前缀树预先优化静态码字，本项目在线转动存储键的二叉查询树",
+    "difficulties": [
+      "旋转开销口径",
+      "访问顺序效应"
+    ],
+    "uncertainty": "访问顺序效应",
+    "validation": "同直方图不同次序，逐步核查 BST 不变量、比较/旋转数",
+    "requirements": "本地可复现的软件环境、各项目说明所列样本及工具"
+  },
+  {
+    "slot": "P02",
+    "name": "分层果园",
+    "path": "strata-orchard--68f0cdf3--p02",
+    "category": "F",
+    "value": "研究抽样设计与多维交互",
+    "action": "以相同求值次数重复抽样并比对误差",
+    "mechanism": "各维独立随机排列的拉丁超立方对照 IID，在解析期望上测方差",
+    "input_output": "样本量、维数、积分模型 → 逐种子估计与误差比",
+    "difference": "已有自适应求积按局部误差分配节点，本题测随机分层对交互项的影响",
+    "difficulties": [
+      "区分低维边际和交互项",
+      "有限样本方差"
+    ],
+    "uncertainty": "有限样本方差",
+    "validation": "已知均值、解析方差、多种子重现",
+    "requirements": "本地可复现的软件环境、各项目说明所列样本及工具"
+  },
+  {
+    "slot": "P03",
+    "name": "消去秩册",
+    "path": "rank-cancellation--68f0cdf3--p03",
+    "category": "G",
+    "value": "研究稀疏零型确定的结构秩何时高估具体填值的矩阵秩",
+    "action": "比较相同支撑在独立与相关赋值下的精确秩",
+    "mechanism": "二分图最大匹配给结构上界，以有限域消元和可枚举填值统计抵消，与匹配见证对照",
+    "input_output": "矩阵零型及非零填值族 → 匹配、精确秩、失败比例与反例",
+    "difference": "矩阵带宽重排只改变编号，本题保持零型而改变赋值并检验秩缺失",
+    "difficulties": [
+      "结构匹配与数值秩分离",
+      "有限域非零赋值的抵消率"
+    ],
+    "uncertainty": "有限域非零赋值的抵消率",
+    "validation": "独立小规模枚举与行消元，核对匹配证书和解析概率",
+    "requirements": "本地可复现的软件环境、各项目说明所列样本及工具"
+  },
+  {
+    "slot": "P04",
+    "name": "时距带",
+    "path": "tempo-ribbon--68f0cdf3--p04",
+    "category": "F",
+    "value": "研究传感器采样时间的可辨识性",
+    "action": "对同一信号施加可控时间扭曲并复原对齐",
+    "mechanism": "带约束 DTW 对比全 DTW、时钟对角线，已知真值与不可辨识反例",
+    "input_output": "成对序列 → 对齐路径、误差与访问量",
+    "difference": "已有音频相关估时延，本题估非线性局部映射",
+    "difficulties": [
+      "多个最优路径",
+      "有真值但信号不可辨识"
+    ],
+    "uncertainty": "有真值但信号不可辨识",
+    "validation": "时间扭曲与平坦信号对照",
+    "requirements": "本地可复现的软件环境、各项目说明所列样本及工具"
+  },
+  {
+    "slot": "P05",
+    "name": "字体点名册",
+    "path": "font-rollcall--68f0cdf3--p05",
+    "category": "C",
+    "value": "排版发行者在整套字体装机前找出命名冲突及错误样式链接",
+    "action": "读取多个 OpenType 文件，比对 PS 名称和四式家族链接并报告证据",
+    "mechanism": "跨字体聚合 name ID 1/2/6/16/17 与 OS/2、head 样式位，分辨重复文件、同名异体与粗斜体重位",
+    "input_output": "真实字体家族 → 冲突分类、字体与名称记录定位、CI 报告",
+    "difference": "已有项目根据 cmap 选最小字体集合或处理可变轴，本题审计安装名与四式样式链接",
+    "difficulties": [
+      "名称语言不同",
+      "四字形样式链接标记矛盾"
+    ],
+    "uncertainty": "四字形样式链接标记矛盾",
+    "validation": "实际家族与合成碰撞，复核字体标识",
+    "requirements": "本地可复现的软件环境、各项目说明所列样本及工具"
+  },
+  {
+    "slot": "P06",
+    "name": "气容测密账",
+    "path": "helium-cup--68f0cdf3--p06",
+    "category": "F",
+    "value": "实验人员从气体置换压力记录复核样品骨架体积与密度",
+    "action": "输入空白、已知体积标样和样品膨胀前后绝对压力",
+    "mechanism": "理想气体等温双腔体积平衡标定，求样品排气体积、重复测量离散和非物理解诊断",
+    "input_output": "压力和校准体积、质量 → 标定腔容、体积密度及逐次质量报告",
+    "difference": "已有导线项目为空间测量的闭合差，本题反演材料骨架体积",
+    "difficulties": [
+      "绝对压力边界",
+      "双腔参数辨识"
+    ],
+    "uncertainty": "双腔参数辨识",
+    "validation": "手算质量体积，空白和标样反算，重复离散",
+    "requirements": "本地可复现的软件环境、各项目说明所列样本及工具"
+  },
+  {
+    "slot": "P07",
+    "name": "感光楔账本",
+    "path": "wedge-ledger--68f0cdf3--p07",
+    "category": "C",
+    "value": "暗房冲洗者对比曝光阶梯与密度曲线",
+    "action": "读取显影测试的光密度阶梯，重建特性曲线并估计指定密度的曝光及区间斜率",
+    "mechanism": "底片底灰扣除、对数曝光插值、未覆盖阈值和不单调诊断",
+    "input_output": "阶梯曝光和密度 CSV → 曲线、阈值与梯度报告",
+    "difference": "已有暗房软件做局部遮光，本项目从实测阶梯读数作感光测定",
+    "difficulties": [
+      "底灰扣除",
+      "不单调或量程外阈值"
+    ],
+    "uncertainty": "不单调或量程外阈值",
+    "validation": "实测或公开样本与手算光密度点",
+    "requirements": "本地可复现的软件环境、各项目说明所列样本及工具"
+  },
+  {
+    "slot": "P08",
+    "name": "重试采石场",
+    "path": "retry-quarry--68f0cdf3--p08",
+    "category": "C",
+    "value": "CI 维护者定位反复失败和重试掩盖的失败",
+    "action": "载入 JUnit XML 测试报告和重跑记录",
+    "mechanism": "解析同项历史与显式重试扩展，区分矛盾与缺失运行",
+    "input_output": "报告序列 → 测试轨迹、机器报告、门禁结果",
+    "difference": "协调登记内无测试轨迹分析",
+    "difficulties": [
+      "区分缺测与修复",
+      "各家重试扩展"
+    ],
+    "uncertainty": "各家重试扩展",
+    "validation": "已知重试报告和跨运行顺序",
+    "requirements": "本地可复现的软件环境、各项目说明所列样本及工具"
+  },
+  {
+    "slot": "P09",
+    "name": "网格折边",
+    "path": "mesh-hem--68f0cdf3--p09",
+    "category": "C",
+    "value": "让模型作者发现网格拓扑破口",
+    "action": "读取 OBJ 多边面并跟踪有向半边",
+    "mechanism": "边面关联分解边界链、非流形和同向接缝",
+    "input_output": "OBJ → 边界链和问题面标识",
+    "difference": "既有图形作品做绘制，未审计面拓扑",
+    "difficulties": [
+      "边界分支",
+      "重复面与非流形"
+    ],
+    "uncertainty": "重复面与非流形",
+    "validation": "开口、闭合与三面共边手算",
+    "requirements": "本地可复现的软件环境、各项目说明所列样本及工具"
+  },
+  {
+    "slot": "P10",
+    "name": "双机幻灯谱",
+    "path": "lantern-dissolve--68f0cdf3--p10",
+    "category": "D",
+    "value": "艺术家编排两台胶片幻灯机的叠化演出",
+    "action": "选择图片、驻留和淡变时长，为两只片仓排片，生成原始画面演示与操作谱",
+    "mechanism": "按各投影机暗场换片约束编译并检查亮度与换片时间，渲染双路光强叠加",
+    "input_output": "图片与叠化谱 → 双托盘装片单、操作时序、连续预演",
+    "difference": "已有拼接或照明控台处理单帧或通道，本作将实拍画面与两套物理片仓和不可见换片条件联结",
+    "difficulties": [
+      "交叠亮度",
+      "暗场换片的时间可行性"
+    ],
+    "uncertainty": "暗场换片的时间可行性",
+    "validation": "两机交替排片，逐帧检查淡变与片仓动作",
+    "requirements": "本地可复现的软件环境、各项目说明所列样本及工具"
+  },
+  {
+    "slot": "P11",
+    "name": "盐场值班",
+    "path": "salt-cairn--68f0cdf3--p11",
+    "category": "B",
+    "value": "骰子单人策略游戏，按潮汐交付指定盐配方",
+    "action": "按回合投骰，分配盐到蒸发池并决定及时交货",
+    "mechanism": "用有限回合与到期蒸发的暂存池决定逐骰入池及精确配方出货",
+    "input_output": "种子和动作 → 合约、得分与可回放的终局",
+    "difference": "其他骰池游戏联通枝形或估计概率，此处是蒸发和订单时序控制",
+    "difficulties": [
+      "潮汐易读",
+      "策略影响可观察"
+    ],
+    "uncertainty": "策略影响可观察",
+    "validation": "完成不同种子，重放到相同终局",
+    "requirements": "本地可复现的软件环境、各项目说明所列样本及工具"
+  },
+  {
+    "slot": "P12",
+    "name": "天际线题册",
+    "path": "skyline-folio--68f0cdf3--p12",
+    "category": "B",
+    "value": "逻辑解谜者生成有唯一解的楼高题册",
+    "action": "按四边可见楼数求解拉丁方，删除冗余线索并核对解数",
+    "mechanism": "行候选置换与列约束、唯一解计数及线索最小化",
+    "input_output": "种子与阶数 → 题册、解答、唯一性证据",
+    "difference": "不同于既有称量/鉴定题的约束体系",
+    "difficulties": [
+      "唯一性证明",
+      "线索删除次序"
+    ],
+    "uncertainty": "线索删除次序",
+    "validation": "穷举小阶，重解不同题册",
+    "requirements": "本地可复现的软件环境、各项目说明所列样本及工具"
+  },
+  {
+    "slot": "P13",
+    "name": "句法层台",
+    "path": "parse-terrace--68f0cdf3--p13",
+    "category": "G",
+    "value": "语言工具作者解释 CFG 的语法歧义",
+    "action": "加载 CNF 文法，解析 token 串并比较派生",
+    "mechanism": "CYK 动态规划在共享森林中精确计数，按序号提取不同树",
+    "input_output": "声明文法与输入 → 图表、派生数与见证树",
+    "difference": "已登记 PEG 比较优先分支，此题处理真正多义 CFG、计数与取树",
+    "difficulties": [
+      "歧义共享",
+      "树序号与超大计数"
+    ],
+    "uncertainty": "树序号与超大计数",
+    "validation": "小文法暴力生成，核对 Catalan 数与取树顺序",
+    "requirements": "本地可复现的软件环境、各项目说明所列样本及工具"
+  },
+  {
+    "slot": "P14",
+    "name": "圆镜摹印",
+    "path": "mirror-annulus--68f0cdf3--p14",
+    "category": "D",
+    "value": "创作者制作圆柱镜装置的版画",
+    "action": "设定观察点、镜半径与纸面，映射图像并回读",
+    "mechanism": "按指定虚拟图像面向圆柱求交、镜面反射和平面交点，反采样输出纸上扭曲图案",
+    "input_output": "图像和镜体几何 → 可打印图、预览与几何校验",
+    "difference": "与已登记节奏编译或柱镜多视点交织均不同，本项目作圆柱表面镜面反射",
+    "difficulties": [
+      "光线选根",
+      "不可见区域和采样"
+    ],
+    "uncertainty": "不可见区域和采样",
+    "validation": "用同一几何前后映射审查误差",
+    "requirements": "本地可复现的软件环境、各项目说明所列样本及工具"
+  },
+  {
+    "slot": "P15",
+    "name": "字节译判台",
+    "path": "codec-verdict--68f0cdf3--p15",
+    "category": "E",
+    "value": "文本保管员修复字符编码缺失的历史资料",
+    "action": "从已知文本与编码训练字节模型，预测无标签文件，对等价译文和歧义弃判",
+    "mechanism": "平滑字节 n-gram 似然与严格解码候选相结合，列出竞争编码和逐段证据，隔离源文留出评估",
+    "input_output": "已知文本、候选编码与原始字节 → 模型、候选解码、人工复核清单",
+    "difference": "其他项目学习配对偏好或文本标签，本题处理字节级编码复原与相同字节的不可辨识性",
+    "difficulties": [
+      "短语料拟合",
+      "相同字节多解"
+    ],
+    "uncertainty": "相同字节多解",
+    "validation": "源文隔离的书面材料、ASCII 模糊输入、严解码校核",
+    "requirements": "本地可复现的软件环境、各项目说明所列样本及工具"
+  },
+  {
+    "slot": "P16",
+    "name": "正弦规量块组",
+    "path": "sine-stack--68f0cdf3--p16",
+    "category": "F",
+    "value": "计量实训者选择量块堆出指定正弦规角度",
+    "action": "给定中心距、角度和有数量限制的量块，比较最接近的可行堆叠",
+    "mechanism": "在整数微米库存上组合高度，传播高度与中心距误差界到倾角，处理不可达值",
+    "input_output": "正弦规参数与量块料架 → 量块组合、实际角度和公差包络",
+    "difference": "组合齿数为乘积速比，本题从加法堆高经反正弦及公差求倾角",
+    "difficulties": [
+      "数量有限的整数堆叠",
+      "极限反正弦误差传播"
+    ],
+    "uncertainty": "极限反正弦误差传播",
+    "validation": "小库存穷举、手算角度、超出杆长输入",
+    "requirements": "本地可复现的软件环境、各项目说明所列样本及工具"
+  }
+]

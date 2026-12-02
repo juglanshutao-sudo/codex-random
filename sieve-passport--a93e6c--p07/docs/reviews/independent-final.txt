@@ -1,0 +1,63 @@
+f58d94dff8777ed92d8949ba27da67be69f043f2
+number
+String trace ID, positive/negative safe integer endpoints and ordinary decimals preserved 9223372036854775806 {'scale': [0.125, -3.75, 9007199254740991, -9007199254740991]}
+REJECT envelope 64-bit ID 9223372036854775806 导入失败 · 扩展字段含超出安全整数范围的数。长编号请用双引号写成字符串。 old worksheet restored unchanged
+REJECT input negative unsafe integer -9007199254740992 导入失败 · 扩展字段含超出安全整数范围的数。长编号请用双引号写成字符串。 old worksheet restored unchanged
+REJECT row nested plus overflow 1e400 导入失败 · 扩展字段含非有限数。长编号请用双引号写成字符串。 old worksheet restored unchanged
+REJECT sieve weighing infinity via overflow -1e400 导入失败 · 扩展字段含非有限数。长编号请用双引号写成字符串。 old worksheet restored unchanged
+REJECT pan weighing array unsafe integer 9007199254740992 导入失败 · 扩展字段含超出安全整数范围的数。长编号请用双引号写成字符串。 old worksheet restored unchanged
+Stale result containing out-of-range exponent discarded and recomputed; exported document unchanged.
+Browser errors []
+
+top
+PASS actual upload/edit/download/reload/upload/download top level Q01 {'refs': ['材料-2026', '称量A'], 'operator': {'station': '实验台-2'}} nested {'rack': 4} 土样组 forged D65=999 became 3.999999999999999
+Combined metadata fixture UTF-8 bytes 1101598
+PASS combined metadata above 1 MiB rejected, previous complete doc unchanged.
+PASS replacing sample with reference clears former envelope fields
+
+core
+V1 counterexample metadata old 151562 new 150264 bytes, reopened with original metadata and mass closure
+V1 counterexample zeros old 153506 new 1943 bytes, reopened with original metadata and mass closure
+Blank, 100, bad preserved D65=4, all three rows, SVG and saved target=65.
+Own pair reconstruction: second sieve=100, pan=40; D65=4, closure  within_tolerance
+Mobile 360x640 trace return field and geometry 第 2 层留存 g {'x': 121.65625, 'y': 336.6875, 'width': 85.65625, 'height': 32}
+Reject inconsistent file without replacing work; edited net unlinks its pair; new worksheet keeps 8/2/0.5 mm. Errors []
+
+suite
+D10 < 0.5 mm; D35 = 0.707106781187 mm; D50 = [1,2] mm; D90 > 4 mm
+✔ Memphis §2.8 seven printed values and three independently read diameters (7.402706ms)
+✔ Memphis Table 2 bottom fraction and independently reported passing (1.865869ms)
+✔ exact thresholds, both censored tails and nonunique inverse (3.987991ms)
+✔ mass gain and loss on inclusive checkbox boundary, no normalization of QA (3.98563ms)
+✔ invalid inputs never generate a report; single sieve supported (1.779145ms)
+✔ file round trip reanalyses input, ignores stale conclusions (3.085ms)
+✔ all committed reports reproduce directly from current implementation (5.18743ms)
+✔ V2 accepts earlier oversized exports, normalizes digits and preserves foreign metadata (17.867975ms)
+✔ 128 weighed sieves with near-budget UTF-8 extensions survive edits and a full round trip (69.999631ms)
+✔ V3 exact tare arithmetic, rejection of negative or conflicting measurements (1.60819ms)
+✔ V3.1 top-level metadata round trips independently of the regenerated report fields (2.75652ms)
+✔ V3.1 report-level and input-level metadata share the 1 MiB cap (78.143201ms)
+✔ V3.2 rejects lossy numeric metadata at every supported level, preserving quoted identifiers (7.212296ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 227.96624
+memphis-617 source_g 617 recovered_g 617
+max published passing difference, percentage points: 0.011183
+D10: computed 0.144139 mm; source graph 0.14 mm
+D30: computed 0.271982 mm; source graph 0.27 mm
+D60: computed 0.424184 mm; source graph 0.42 mm
+memphis-450 source_g 450 recovered_g 450.0
+max published passing difference, percentage points: 0.002222
+D50: below 0.075 mm; source pan share rounds to 62.00%
+Reference: 7 sieve rows rendered; D50 = 0.3658 mm
+Plateau and censoring, QA withholding, add/delete, invalidation, JSON download and reload: verified
+Legacy 150434 bytes, 151000 leading zeros, invalid drafts: retained balance and D35; reopened 150269 bytes, metadata preserved
+128 sieves + tare/gross pairs + 349500 UTF-8 metadata characters: reopened 1071631 bytes
+V3.1: LAB-712, nested routing, __proto__ and constructor survived download/reopen; stale result recomputed; 1 MiB combined limit protected active sheet; no metadata carried into new sample
+V3.2: unquoted 9223372036854775806 and nested 1e400 rejected with distinct errors; original report remained byte-identical; quoted 19-digit ID survived two exports
+V3: gross/tare sieve and pan round trip; manual change clears evidence; bracket jump returns exact focused row; protected new sheet; 390px has no overflow or page exceptions

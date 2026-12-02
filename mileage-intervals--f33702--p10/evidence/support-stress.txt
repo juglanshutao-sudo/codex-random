@@ -1,0 +1,18 @@
+One historical car and every future car: 90 synthetic 40000 lb weights
+Auto MPG · city-cycle MPG · seed 554
+Fit 185   calibration 62   nominal 90.0%   rank 57   half-width 4.551 MPG
+sample         raw hits / n    raw %    MAE   baseline   served hits/n (coverage)   abstained   unknown
+historical        59 / 62     95.2%    2.01    5.66     59/61 (96.7%)   1   0
+future             0 / 89      0.0%   32.68   11.23     0/0 (n/a)   89   0
+Raw includes every held-out record. Served conditions on an emitted interval; unknown marks legacy records without support data.
+The historical test is from 1970–79. Future years 1980+ stress transfer; their coverage is empirical.
+
+Every held-out car: 151 synthetic 40000 lb weights
+Auto MPG · city-cycle MPG · seed 554
+Fit 185   calibration 62   nominal 90.0%   rank 57   half-width 4.551 MPG
+sample         raw hits / n    raw %    MAE   baseline   served hits/n (coverage)   abstained   unknown
+historical         0 / 62      0.0%   26.77    5.66     0/0 (n/a)   62   0
+future             0 / 89      0.0%   32.68   11.23     0/0 (n/a)   89   0
+Raw includes every held-out record. Served conditions on an emitted interval; unknown marks legacy records without support data.
+The historical test is from 1970–79. Future years 1980+ stress transfer; their coverage is empirical.
+

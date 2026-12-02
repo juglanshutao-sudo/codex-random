@@ -1,0 +1,13 @@
+Merge Writer
+  MRO(LogFirst) = LogFirst > Audit > Compress > object
+  MRO(ZipFirst) = ZipFirst > Compress > Audit > object
+  bases(Writer) = LogFirst > ZipFirst
+  take LogFirst from MRO(LogFirst), bases(Writer)
+    Audit blocked: MRO(ZipFirst) requires ZipFirst first
+  take ZipFirst from MRO(ZipFirst), bases(Writer)
+Writer failed at Writer (precedence-conflict)
+  prefix Writer > LogFirst > ZipFirst
+  MRO(LogFirst) = Audit > Compress > object
+  MRO(ZipFirst) = Compress > Audit > object
+  Audit blocked: MRO(ZipFirst) requires Compress first
+  Compress blocked: MRO(LogFirst) requires Audit first

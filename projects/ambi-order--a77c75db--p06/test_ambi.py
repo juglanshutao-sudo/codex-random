@@ -41,6 +41,16 @@ class ConversionTests(unittest.TestCase):
         self.src = Path(self.sandbox.name) / "source.wav"
         self.dst = self.src.with_name("out.wav")
 
+    def test_data_cannot_precede_format(self):
+        write_wav(self.src, [(1, 2, 3, 4)])
+        raw = self.src.read_bytes()
+        fmt_at = raw.index(b"fmt ")
+        data_at = raw.index(b"data", fmt_at + 8)
+        self.src.write_bytes(raw[:fmt_at] + raw[data_at:] + raw[fmt_at:data_at])
+        self.assertEqual(cli("scan", self.src, "--from", "fuma").returncode, 2)
+        self.assertEqual(self.convert().returncode, 2)
+        self.assertFalse(self.dst.exists())
+
     def convert(self, convention="fuma", *options):
         return cli("convert", self.src, self.dst, "--from", convention, *options)
 

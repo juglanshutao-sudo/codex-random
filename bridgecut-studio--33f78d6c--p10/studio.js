@@ -4,9 +4,9 @@ const art=$('art'), ctx=art.getContext('2d',{willReadFrequently:true});
 const KEY='bridgecut.sheet.v1', NS='http://www.w3.org/2000/svg';
 let design, mask, audit, span, selected=-1, mode='inspect', view='draft', width=2.5;
 let pending=null, replacement=-1, stroke=null, cursor=null, keyboard=false;
-let history=[], future=[], storageWarned=false;
+let history=[], future=[], storageWarned=false, probe=null;
 const hints={
-  inspect:'浅橙区域会在切割后脱落。虚线标出下一条建议桥位。',
+  inspect:'浅橙区域会在切割后脱落。圈中标出建议桥位，局部图显示两端。',
   bridge:'点两处纸面，跨过镂空搭桥。按 Esc 取消起点。',
   cut:'拖动刻除纸面，保留 2.5 mm 外框。方向键移动，空格落笔。',
   paper:'拖动填回纸面。方向键移动，空格落笔。'
@@ -39,7 +39,7 @@ function unset(){selected=-1;replacement=-1;pending=null;stroke=null;cursor=null
 function loadSpec(id){
   const s=Specimens.find(s=>s.id===id);
   design={id:s?.id||'blank',name:s?.name||'空白纸',latin:s?.latin||'Blank sheet',base:s?fromSpecimen(s):new Uint8Array(W*H),bridges:[]};
-  unset();mode='inspect';view='draft';
+  SheetWindow.reset();probe=null;unset();mode='inspect';view='draft';
 }
 function refresh(save=false){
   mask=G.compose(design.base,design.bridges);audit=G.analyze(mask);span=G.suggestion(audit);
@@ -64,10 +64,17 @@ function refresh(save=false){
     const el=document.createElement('button');
     el.textContent=String(i+1).padStart(2,'0')+' · '+b.width.toFixed(1)+' mm';
     el.setAttribute('aria-pressed',i===selected);
-    el.onclick=()=>{unset();selected=i;mode='inspect';view='draft';refresh();};
+    el.onclick=()=>{unset();selected=i;mode='inspect';view='draft';
+      if(SheetWindow.scale>1)SheetWindow.focus(midpoint(b));refresh();};
     $('bridges').append(el);
   });
   $('editing').hidden=selected<0;
+  $('cutKey').hidden=view==='print';$('printKey').hidden=view!=='print';
+  $('suggestion').hidden=!span||view==='print';
+  if(span && view==='draft'){
+    const length=Math.hypot(span.a.x-span.b.x,span.a.y-span.b.y)*SCALE;
+    $('spanInfo').textContent='两端相距 '+length.toFixed(1)+' mm';
+  }
   $('draft').setAttribute('aria-pressed',view==='draft');$('print').setAttribute('aria-pressed',view==='print');
   $('modeLabel').textContent=view==='draft'?'CUTTING PROOF':'INK PROOF';
   document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',view==='draft'&&b.dataset.tool===mode));
@@ -81,25 +88,62 @@ function paint(){
     const c=view==='print'?(mask[i]?colors.ink:colors.ground):mask[i]?colors.cut:audit.groups[i]>0?colors.island:colors.paper;
     img.data[i*4]=c[0];img.data[i*4+1]=c[1];img.data[i*4+2]=c[2];img.data[i*4+3]=255;
   }
-  ctx.putImageData(img,0,0);
-  const overlay=$('overlay');overlay.replaceChildren();if(view==='print')return;
+  ctx.putImageData(img,0,0);SheetWindow.render();
+  const overlay=$('overlay');overlay.replaceChildren();
+  const target=$('target');
+  target.hidden=!(span && view==='draft' && mode==='inspect' && selected<0);
+  if(view==='print')return;
+  if(span){
+    const mx=(span.a.x+span.b.x+1)/2, my=(span.a.y+span.b.y+1)/2;
+    const at=SheetWindow.screen({x:mx,y:my});
+    target.hidden=target.hidden||at.x<0||at.x>1||at.y<0||at.y>1;
+    target.style.left=(at.x*100)+'%'; target.style.top=(at.y*100)+'%';
+    target.classList.toggle('reverse',at.x>.58);target.classList.toggle('low',at.y<.12);
+    const lens=$('detailArt').getContext('2d'), cw=lens.canvas.width, ch=lens.canvas.height;
+    const scale=Math.min(10,(cw-22)/(Math.abs(span.a.x-span.b.x)||1),(ch-18)/(Math.abs(span.a.y-span.b.y)||1));
+    lens.fillStyle='#faf2e0';lens.fillRect(0,0,cw,ch);
+    lens.save();lens.imageSmoothingEnabled=false;
+    lens.translate(cw/2-mx*scale,ch/2-my*scale);lens.scale(scale,scale);lens.drawImage(art,0,0);
+    lens.restore();
+    const loc=p=>[cw/2+(p.x+.5-mx)*scale,ch/2+(p.y+.5-my)*scale];
+    const a=loc(span.a),b=loc(span.b);
+    lens.strokeStyle='#a33a24';lens.lineWidth=2;lens.setLineDash([3,2]);lens.beginPath();lens.moveTo(...a);lens.lineTo(...b);lens.stroke();lens.setLineDash([]);
+    for(const [point,fill] of [[a,'#fff9e9'],[b,'#9b3923']]){
+      lens.beginPath();lens.arc(...point,4,0,2*Math.PI);lens.fillStyle=fill;lens.fill();lens.stroke();
+    }
+  }
   function svgEl(tag,props){
     const el=document.createElementNS(NS,tag);
     Object.entries(props).forEach(([k,v])=>el.setAttribute(k,v)); overlay.append(el);
   }
   function showBridge(a,b,color,dash){
-    svgEl('line',{x1:a.x+.5,y1:a.y+.5,x2:b.x+.5,y2:b.y+.5,stroke:'#fffaf0','stroke-width':2.7});
-    svgEl('line',{x1:a.x+.5,y1:a.y+.5,x2:b.x+.5,y2:b.y+.5,stroke:color,'stroke-width':1.25,'stroke-dasharray':dash});
-    for(const p of [a,b])svgEl('circle',{cx:p.x+.5,cy:p.y+.5,r:1.65,fill:color,stroke:'#fffaf0','stroke-width':.7});
+    const zoom=SheetWindow.scale;
+    const radius=Math.min(1.5/zoom,Math.max(.4,Math.hypot(a.x-b.x,a.y-b.y)*.3));
+    svgEl('line',{x1:a.x+.5,y1:a.y+.5,x2:b.x+.5,y2:b.y+.5,stroke:'#fffaf0','stroke-width':2.1/zoom});
+    svgEl('line',{x1:a.x+.5,y1:a.y+.5,x2:b.x+.5,y2:b.y+.5,stroke:color,'stroke-width':1/zoom,'stroke-dasharray':dash});
+    for(const [p,fill] of [[a,'#fff9e9'],[b,color]])svgEl('circle',{cx:p.x+.5,cy:p.y+.5,r:radius,fill,stroke:color,'stroke-width':.42/zoom});
   }
   if(selected>=0){const b=design.bridges[selected];showBridge(b.a,b.b,'#006e6b','none');}
   else if(span&&mode==='inspect')showBridge(span.a,span.b,'#ad432b','2 1.4');
   if(pending)showBridge(pending,cursor||pending,'#006e6b','2 1');
   if(cursor&&(keyboard||pending)) svgEl('circle',{cx:cursor.x+.5,cy:cursor.y+.5,r:2.7,fill:'none',stroke:'#006d74','stroke-width':1});
 }
+function midpoint(bridge){return {x:(bridge.a.x+bridge.b.x+1)/2,y:(bridge.a.y+bridge.b.y+1)/2};}
+$('zoom').onclick=()=>{
+  if(SheetWindow.scale>1)SheetWindow.reset();
+  else {
+    const bridge=design.bridges[selected]||span;
+    SheetWindow.focus(selected>=0?midpoint(bridge):probe||(bridge?midpoint(bridge):SheetWindow.centre()),3);
+  }
+  paint();
+};
+for(const [button,dx,dy] of [['panLeft',-1,0],['panRight',1,0],['panUp',0,-1],['panDown',0,1]]){
+  $(button).onclick=()=>{SheetWindow.pan(dx,dy);paint();};
+}
+function trackSuggestion(){if(SheetWindow.scale>1&&span){SheetWindow.focus(midpoint(span));paint();}}
 function tool(which){unset();mode=which;view='draft';refresh();}
 function applySuggestion(){
-  if(!span)return;remember();unset();design.bridges.push({a:span.a,b:span.b,width});refresh(true);notify('已采用建议，剩余 '+audit.islands+' 个孤岛。');
+  if(!span)return;remember();unset();design.bridges.push({a:span.a,b:span.b,width});refresh(true);probe=null;trackSuggestion();notify('已采用建议，剩余 '+audit.islands+' 个孤岛。');
 }
 $('apply').onclick=applySuggestion;
 $('all').onclick=()=>{
@@ -112,7 +156,7 @@ $('all').onclick=()=>{
     audit=G.analyze(mask);span=G.suggestion(audit);
     if(audit.islands>=count)break;
   }
-  refresh(true);notify('已连接 '+(before-audit.islands)+' 个孤岛。'+(audit.islands?'再次点击可继续批量接桥。':'可切换印样或导出 SVG。'));
+  refresh(true);probe=null;trackSuggestion();notify('已连接 '+(before-audit.islands)+' 个孤岛。'+(audit.islands?'再次点击可继续批量接桥。':'可切换印样或导出 SVG。'));
 };
 $('width').oninput=()=>{$('widthOut').textContent=Number($('width').value).toFixed(1)+' mm';};
 $('width').onchange=()=>{
@@ -126,7 +170,7 @@ $('print').onclick=()=>{unset();view='print';refresh();};
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>tool(b.dataset.tool));
 function navigate(from,to){
   if(!from.length)return;
-  const p=from.pop();to.push(pack());design=decode(p);width=p.width;unset();refresh(true);notify('已恢复设计状态。');
+  const p=from.pop();to.push(pack());if(p.name!==design.name||p.id!==design.id)SheetWindow.reset();probe=null;design=decode(p);width=p.width;unset();refresh(true);notify('已恢复设计状态。');
 }
 $('undo').onclick=()=>navigate(history,future);$('redo').onclick=()=>navigate(future,history);
 $('presets').onchange=e=>{if(e.target.value==='custom')return;remember();loadSpec(e.target.value);refresh(true);notify('已载入原稿，撤销可回到上一设计。');};
@@ -150,7 +194,7 @@ art.onpointerdown=e=>{
   art.focus({preventScroll:true});keyboard=false;const p=pos(e);cursor=p;
   if(mode==='bridge'){bridgePoint(p);return;}
   if(mode==='inspect'){
-    const group=audit.groups[p.y*W+p.x];
+    probe=p;const group=audit.groups[p.y*W+p.x];
     notify(group>0?'孤岛面积 '+(audit.sizes[group]*SCALE*SCALE).toFixed(2)+' mm²。':group===0?'此处已与外框相连。':'此处为镂空。');return;
   }
   remember();art.setPointerCapture(e.pointerId);stroke=p;dab(p,p);
@@ -166,9 +210,9 @@ art.onkeydown=e=>{
   if(view==='print')return;
   const moves={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
   if(!moves[e.key]&&e.key!==' '&&e.key!=='Enter')return;
-  e.preventDefault();keyboard=true;cursor??={x:W/2,y:H/2};
+  e.preventDefault();keyboard=true;cursor??=SheetWindow.centre();
   const step=e.shiftKey?10:1;
-  if(moves[e.key]){const [x,y]=moves[e.key];cursor={x:Math.max(0,Math.min(W-1,cursor.x+x*step)),y:Math.max(0,Math.min(H-1,cursor.y+y*step))};paint();}
+  if(moves[e.key]){const [x,y]=moves[e.key];cursor={x:Math.max(0,Math.min(W-1,cursor.x+x*step)),y:Math.max(0,Math.min(H-1,cursor.y+y*step))};SheetWindow.reveal(cursor);paint();}
   else if(mode==='bridge')bridgePoint({...cursor});
   else if(mode==='cut'||mode==='paper'){remember();dab(cursor,cursor);autosave();}
   else notify(audit.groups[cursor.y*W+cursor.x]>0?'此处是孤岛。':mask[cursor.y*W+cursor.x]?'此处为镂空。':'此处已连接外框。');
@@ -184,7 +228,7 @@ $('export').onclick=()=>{if(audit.islands||!mask.some(Boolean))return;download(G
 function dialog(title,html){
   $('dialogTitle').textContent=title;$('dialogBody').innerHTML=html;$('dialog').showModal();
 }
-$('help').onclick=()=>dialog('操作指南','<ol><li>选一张原稿，或导入黑白 PNG、JPEG、WebP、P1 PBM。深色部分将镂空。</li><li>用「采用下一条建议」观察一处孤岛如何连回纸面。「搭桥」可依次点击起点与终点。</li><li>点选桥号可修改宽度、重画或移除。用「刻除」「补纸」修订原稿。</li><li>检查「印样」。孤岛归零后，将 SVG 以 100% 原尺寸导入切割软件，沿黑色填充的边缘切割。外框即纸张尺寸。</li></ol><p>草稿在本机自动保留。「保存设计」可下载备份。方向键定位，Shift 加速，空格或回车落笔，Esc 取消。</p>');
+$('help').onclick=()=>dialog('操作指南','<ol><li>选一张原稿，或导入黑白 PNG、JPEG、WebP、P1 PBM。深色部分将镂空。</li><li>用「采用下一条建议」观察一处孤岛如何连回纸面。「搭桥」可依次点击起点与终点。</li><li>点选桥号可修改宽度、重画或移除。用「刻除」「补纸」修订原稿。点画面后按「局部放大 3×」可在该处精修；默认放大建议桥位。箭头按钮移动视窗。</li><li>检查「印样」。孤岛归零后，将 SVG 以 100% 原尺寸导入切割软件，沿黑色填充的边缘切割。外框即纸张尺寸。</li></ol><p>每格 0.5 mm。横、竖桥的直线段按设置宽度输出。斜桥边缘呈台阶，例如 2 mm 的 45° 桥在不同截面约为 1.42–2.12 mm。</p><p>草稿在本机自动保留。「保存设计」可下载备份。方向键定位，Shift 加速，空格或回车落笔，Esc 取消。</p>');
 $('close').onclick=()=>$('dialog').close();
 $('open').onclick=()=>$('designfile').click();
 $('designfile').onchange=async e=>{
@@ -192,7 +236,7 @@ $('designfile').onchange=async e=>{
   try{
     if(file.size>3e6)throw Error('文件超过 3 MB。');
     const raw=JSON.parse(await file.text()),next=decode(raw);
-    remember();design=next;width=raw.width;unset();mode='inspect';view='draft';refresh(true);notify('已重开设计。');
+    remember();SheetWindow.reset();probe=null;design=next;width=raw.width;unset();mode='inspect';view='draft';refresh(true);notify('已重开设计。');
   }catch(err){notify('无法打开设计。'+(err instanceof SyntaxError?'JSON 语法错误。':err.message));}
 };
 function importCanvas(src,name){
@@ -212,7 +256,7 @@ function importCanvas(src,name){
   }
   $('threshold').oninput=update;update();
   $('confirmImport').onclick=()=>{
-    remember();design={id:'custom',name:name.replace(/\.[^.]+$/,'').slice(0,100)||'导入图稿',latin:'Imported pattern',base,bridges:[]};
+    remember();SheetWindow.reset();probe=null;design={id:'custom',name:name.replace(/\.[^.]+$/,'').slice(0,100)||'导入图稿',latin:'Imported pattern',base,bridges:[]};
     unset();mode='inspect';view='draft';$('dialog').close();refresh(true);notify('已导入并检查图稿。');
   };
 }

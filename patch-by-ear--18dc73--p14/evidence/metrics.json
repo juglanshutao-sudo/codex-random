@@ -1,0 +1,73 @@
+{
+  "seed": 183014,
+  "voice": "saw12-lp4-ar-v1",
+  "ridge_alpha": 0.9,
+  "split_presets": {
+    "train": 420,
+    "calibration": 100,
+    "test": 140
+  },
+  "takes_per_preset": 2,
+  "num_features": 142,
+  "num_coefficients_including_intercept": 429,
+  "baseline_training_medians": {
+    "attack_ms": 36.56140607572611,
+    "release_ms": 112.28569761476652,
+    "cutoff_hz": 731.2100455006331
+  },
+  "test_count": 280,
+  "accepted": 277,
+  "coverage": 0.9892857142857143,
+  "calibration": {
+    "quantiles": [
+      0.975,
+      0.01
+    ],
+    "residual_max": 0.023333334934423165,
+    "second_ratio_min": 0.03140381433984991
+  },
+  "test_mae_all_ungated": {
+    "attack_ms": 0.37550936756818104,
+    "release_ms": 0.6573017228213178,
+    "cutoff_hz": 25.66569631822321
+  },
+  "test_mae_accepted": {
+    "attack_ms": 0.37765073869089993,
+    "release_ms": 0.6550799754026003,
+    "cutoff_hz": 22.585867872153454
+  },
+  "baseline_mae_all": {
+    "attack_ms": 33.560818456132786,
+    "release_ms": 66.23388317576016,
+    "cutoff_hz": 484.7028194354765
+  },
+  "baseline_mae_same_accepted": {
+    "attack_ms": 33.583115789504006,
+    "release_ms": 66.20283713842443,
+    "cutoff_hz": 480.08138708402157
+  },
+  "test_residual_p50_p90": [
+    0.004624503235108636,
+    0.014179065409753269
+  ],
+  "reject_reasons": {
+    "Reconstructed spectrum and envelope exceed the calibrated residual.": 3
+  },
+  "cost": {
+    "train_render_and_features_seconds": 0.849966680000307,
+    "ridge_fit_seconds": 0.0020836720000261266,
+    "calibration_seconds": 0.330393298999752,
+    "in_process_warm_inference_ms_p50_p95": [
+      1.096918499797539,
+      1.5183497503358014
+    ],
+    "whole_experiment_seconds": 1.7374328549999518,
+    "model_file_bytes": 6642,
+    "linux_process_peak_rss_kib": 91604,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "python": "3.12.14",
+    "gpu_used": false
+  }
+}

@@ -9,6 +9,26 @@
   "min_transmission": 1e-12,
   "max_condition": 100000000.0,
   "max_residual": 1e-09,
+  "input_records": {
+    "measured": {
+      "sha256": "fab7921f5eeeaccf71124f3cd6dc3fabc4254079bad87bada2798d100b42c9be",
+      "first_hz": "1000000000",
+      "last_hz": "10000000000",
+      "points": 10
+    },
+    "left": {
+      "sha256": "b0fba0a8ee8dda4f470f1e45d0481434e7fa07447e68156c9ee3e8e2db44bac3",
+      "first_hz": "1E+9",
+      "last_hz": "1E+10",
+      "points": 10
+    },
+    "right": {
+      "sha256": "a10388881ad9f8d83d1fa5457c0efa19990d75d38955119169d9a4a53f9f3ce4",
+      "first_hz": "1000000000",
+      "last_hz": "10000000000",
+      "points": 10
+    }
+  },
   "inputs": {
     "measured": "examples/bench/measured.s2p",
     "left": "examples/bench/ind.s2p",

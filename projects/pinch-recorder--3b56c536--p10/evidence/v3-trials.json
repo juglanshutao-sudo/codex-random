@@ -1,0 +1,104 @@
+[
+  {
+    "case": "obstructed destination and interrupted replacement",
+    "surviving_files": [
+      "proof.svg",
+      "report.json",
+      "sectors.csv",
+      "microscope.svg"
+    ],
+    "removed_new": true,
+    "staging_leaks": 0
+  },
+  {
+    "case": "concurrent reruns",
+    "writers": 3,
+    "coherent_files": 4
+  },
+  {
+    "case": "independent signed extrema",
+    "cue": "0",
+    "neighbor": "auto",
+    "intervals": 20,
+    "minimum_um": {
+      "fixed": 34.5668335,
+      "adaptive": 93.0615845
+    }
+  },
+  {
+    "case": "independent signed extrema",
+    "cue": "2",
+    "neighbor": "previous",
+    "intervals": 20,
+    "minimum_um": {
+      "fixed": 34.5668335,
+      "adaptive": 93.0615845
+    }
+  },
+  {
+    "case": "independent signed extrema",
+    "cue": "1/2",
+    "neighbor": "next",
+    "intervals": 19,
+    "minimum_um": {
+      "fixed": 34.5668335,
+      "adaptive": 93.0615845
+    }
+  },
+  {
+    "case": "independent signed extrema",
+    "cue": "4",
+    "neighbor": "previous",
+    "intervals": 19,
+    "minimum_um": {
+      "fixed": 34.5668335,
+      "adaptive": 90.9916731
+    }
+  },
+  {
+    "case": "rejected unavailable cue or neighbor",
+    "cases": 4
+  },
+  {
+    "case": "Graphite pulse source cue",
+    "selection": {
+      "selection": "source_time",
+      "cue": {
+        "source_time_s": 19.8,
+        "source_turn": 14,
+        "direction": "next",
+        "phase": 0.85
+      },
+      "outer_turn": 14,
+      "inner_turn": 15,
+      "sector": 61,
+      "phase_start": 0.8472222222222222,
+      "phase_end": 0.8611111111111112,
+      "outer_start_s": 19.796296296296298,
+      "outer_end_s": 19.814814814814813,
+      "inner_start_s": 21.12962962962963,
+      "inner_end_s": 21.14814814814815,
+      "simultaneous_frame_intervals": 112,
+      "layouts": {
+        "fixed": {
+          "minimum_signed_land_um": -9.77923583984375,
+          "certified_land_um": -14.91937255859375,
+          "outer_frame": 118777,
+          "inner_frame": 126777,
+          "phase": 0.8472222222222222,
+          "edge": "included_start",
+          "clearance_margin_over_bound_um": 5.14013671875
+        },
+        "adaptive": {
+          "minimum_signed_land_um": 17.14013671875,
+          "certified_land_um": 12.0,
+          "outer_frame": 118777,
+          "inner_frame": 126777,
+          "phase": 0.8472222222222222,
+          "edge": "included_start",
+          "clearance_margin_over_bound_um": 5.14013671875
+        }
+      }
+    }
+  }
+]

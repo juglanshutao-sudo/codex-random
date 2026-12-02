@@ -1,0 +1,109 @@
+{
+  "schema": "helium-cup/1",
+  "name": "单计数标定灵敏度 / 从已发表记录构造的反例",
+  "fill_first": "reference",
+  "pressure_assessment": {
+    "status": "indeterminate",
+    "reading_error_bound": 0.5,
+    "calibration_gap_range": [
+      -0.002966731898238748,
+      0.008900218917727118
+    ],
+    "reason": "calibration_gap_includes_zero"
+  },
+  "pressure_unit": "ADC count (linear gauge signal)",
+  "mass_g": 2.444,
+  "standard_cm3": 0.402,
+  "calibration": {
+    "blank_ratio": {
+      "n": 1,
+      "mean": 1.5988571428571428,
+      "sd": null,
+      "min": 1.5988571428571428,
+      "max": 1.5988571428571428,
+      "rsd_percent": null
+    },
+    "standard_ratio": {
+      "n": 1,
+      "mean": 1.595890410958904,
+      "sd": null,
+      "min": 1.595890410958904,
+      "max": 1.595890410958904,
+      "rsd_percent": null
+    },
+    "ratio_gap": 0.002966731898238706,
+    "reference_cm3": 135.50263852242935,
+    "empty_sample_cell_cm3": 216.6493614775756
+  },
+  "sample": {
+    "skeletal_volume_cm3": {
+      "n": 1,
+      "mean": 78.01788760738145,
+      "sd": null,
+      "min": 78.01788760738145,
+      "max": 78.01788760738145,
+      "rsd_percent": null
+    },
+    "cycle_density_g_cm3": {
+      "n": 1,
+      "mean": 0.031326149360762334,
+      "sd": null,
+      "min": 0.031326149360762334,
+      "max": 0.031326149360762334,
+      "rsd_percent": null
+    },
+    "mass_over_mean_volume_g_cm3": 0.031326149360762334
+  },
+  "cycles": [
+    {
+      "id": "blank-1",
+      "kind": "blank",
+      "base": 0,
+      "high": 2274,
+      "equilibrium": 875,
+      "free_to_reference_ratio": 1.5988571428571428,
+      "displaced_cm3": 0.0
+    },
+    {
+      "id": "steel-1",
+      "kind": "standard",
+      "base": 0,
+      "high": 2274,
+      "equilibrium": 876,
+      "free_to_reference_ratio": 1.595890410958904,
+      "displaced_cm3": 0.402
+    },
+    {
+      "id": "test-ball",
+      "kind": "check",
+      "base": 0,
+      "high": 2274,
+      "equilibrium": 1033,
+      "free_to_reference_ratio": 1.2013552758954502,
+      "displaced_cm3": 53.86255179090103,
+      "error_from_check_cm3": 53.23655179090103
+    },
+    {
+      "id": "rock-1",
+      "kind": "sample",
+      "base": 0,
+      "high": 2278,
+      "equilibrium": 1126,
+      "free_to_reference_ratio": 1.0230905861456483,
+      "displaced_cm3": 78.01788760738145,
+      "density_g_cm3": 0.031326149360762334
+    }
+  ],
+  "check": {
+    "known_cm3": 0.626,
+    "observed_cm3": {
+      "n": 1,
+      "mean": 53.86255179090103,
+      "sd": null,
+      "min": 53.86255179090103,
+      "max": 53.86255179090103,
+      "rsd_percent": null
+    },
+    "mean_error_cm3": 53.23655179090103
+  }
+}

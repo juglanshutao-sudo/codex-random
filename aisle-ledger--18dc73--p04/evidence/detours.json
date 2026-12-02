@@ -1,0 +1,111 @@
+{
+  "pairs": 60,
+  "path_length_change": {
+    "nearest": {
+      "shorter": 49,
+      "same": 7,
+      "longer": 4
+    },
+    "two-opt": {
+      "shorter": 57,
+      "same": 3,
+      "longer": 0
+    },
+    "exact": {
+      "shorter": 57,
+      "same": 3,
+      "longer": 0
+    }
+  },
+  "greedy_counterexamples": [
+    {
+      "picks": 8,
+      "seed": 204,
+      "steps_before_after": {
+        "nearest": [
+          74,
+          76
+        ],
+        "two-opt": [
+          74,
+          66
+        ],
+        "exact": [
+          70,
+          66
+        ]
+      }
+    },
+    {
+      "picks": 8,
+      "seed": 208,
+      "steps_before_after": {
+        "nearest": [
+          72,
+          76
+        ],
+        "two-opt": [
+          72,
+          70
+        ],
+        "exact": [
+          72,
+          66
+        ]
+      }
+    },
+    {
+      "picks": 8,
+      "seed": 210,
+      "steps_before_after": {
+        "nearest": [
+          80,
+          86
+        ],
+        "two-opt": [
+          80,
+          72
+        ],
+        "exact": [
+          80,
+          72
+        ]
+      }
+    },
+    {
+      "picks": 12,
+      "seed": 204,
+      "steps_before_after": {
+        "nearest": [
+          88,
+          92
+        ],
+        "two-opt": [
+          88,
+          80
+        ],
+        "exact": [
+          82,
+          80
+        ]
+      }
+    }
+  ],
+  "cpu_ratio_exact_over_two_opt": [
+    {
+      "picks": 4,
+      "solver_only": 3.8390578999018645,
+      "including_build": 1.0159197728711757
+    },
+    {
+      "picks": 8,
+      "solver_only": 56.55379310344828,
+      "including_build": 1.5434064645363321
+    },
+    {
+      "picks": 12,
+      "solver_only": 1219.9256596957114,
+      "including_build": 16.16863268993213
+    }
+  ]
+}

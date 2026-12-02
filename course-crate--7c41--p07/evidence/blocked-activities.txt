@@ -1,0 +1,20 @@
+Course Crate  |  museum  |  SCORM 2004 4th Edition
+
+博物馆 · 参观路线 [visitors]  [default]
+  展厅 [hall]  container  container
+    光与色 [item-light]  blocked  sco
+      course/modules/light/%E5%85%89.html?mode=1#red  |  resources: light, common, credit
+      blocked by: light -> common -> credit  |  credit/file[1]  |  Missing 'course/credits/作者.txt'
+    投影 [item-shadow]  blocked  sco
+      course/modules/shadow/start.html  |  resources: shadow, common, credit
+      blocked by: shadow -> common -> credit  |  credit/file[1]  |  Missing 'course/credits/作者.txt'
+
+讲解员 [guides]
+  复习光与色 [repeat]  blocked  sco
+    course/modules/light/%E5%85%89.html?mode=1#red  |  resources: light, common, credit
+    blocked by: light -> common -> credit  |  credit/file[1]  |  Missing 'course/credits/作者.txt'
+  博物馆在线入口 [remote]  external  asset
+    https://example.org/museum  |  resources: web
+[error] credit/file[1] · missing_file · Missing 'course/credits/作者.txt'
+
+5 activities · 5 resources · 1 errors

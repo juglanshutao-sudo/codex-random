@@ -1,0 +1,102 @@
+{
+  "types": [
+    {
+      "name": "Readable",
+      "abc": true
+    },
+    {
+      "name": "Indexed",
+      "abc": true
+    },
+    {
+      "name": "Parcel"
+    },
+    {
+      "name": "Scan",
+      "bases": [
+        "Parcel"
+      ]
+    },
+    {
+      "name": "Signed"
+    },
+    {
+      "name": "Plain"
+    },
+    {
+      "name": "Archived"
+    },
+    {
+      "name": "Legacy"
+    },
+    {
+      "name": "Arrival"
+    },
+    {
+      "name": "Both",
+      "bases": [
+        "Readable",
+        "Indexed"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "kind": "register",
+      "key": "Readable",
+      "impl": "read_v1",
+      "source": "loader"
+    },
+    {
+      "kind": "register",
+      "key": "Indexed",
+      "impl": "index_v1",
+      "source": "catalog"
+    },
+    {
+      "kind": "virtual",
+      "class": "Parcel",
+      "abc": "Readable",
+      "source": "format-plugin"
+    },
+    {
+      "kind": "virtual",
+      "class": "Signed",
+      "abc": "Readable",
+      "source": "auth-plugin"
+    },
+    {
+      "kind": "virtual",
+      "class": "Archived",
+      "abc": "Indexed",
+      "source": "catalog-plugin"
+    },
+    {
+      "kind": "virtual",
+      "class": "Parcel",
+      "abc": "Indexed",
+      "source": "new-catalog"
+    },
+    {
+      "kind": "register",
+      "key": "Scan",
+      "impl": "scan_exact",
+      "source": "scan-plugin"
+    },
+    {
+      "kind": "register",
+      "key": "Readable",
+      "impl": "read_v2",
+      "source": "new-reader"
+    }
+  ],
+  "queries": [
+    "Parcel",
+    "Scan",
+    "Signed",
+    "Plain",
+    "Archived",
+    "Both",
+    "Arrival"
+  ]
+}

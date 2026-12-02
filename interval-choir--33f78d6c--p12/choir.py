@@ -7,8 +7,11 @@ import sys
 import tempfile
 from collections import defaultdict
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+from rehearsal_calendar import calendar
 
 
 class InputError(ValueError):
@@ -24,19 +27,25 @@ def zone_for(label, field):
         raise InputError(f"{field}: unknown IANA zone {label!r}; check spelling and installed tzdata") from None
 
 
-def instant(value, fold, zone, field):
-    if not isinstance(value, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}", value):
-        raise InputError(f"{field}: expected local YYYY-MM-DDTHH:MM")
-    try:
-        wall = datetime.fromisoformat(value)
-    except ValueError:
-        raise InputError(f"{field}: invalid date or time {value!r}") from None
+@lru_cache(maxsize=4096)
+def valid_occurrences(value, zone):
+    wall = datetime.fromisoformat(value)
     choices = {}
     for occurrence in (0, 1):
         utc = wall.replace(tzinfo=zone, fold=occurrence).astimezone(timezone.utc)
         back = utc.astimezone(zone)
         if back.replace(tzinfo=None) == wall and back.fold == occurrence:
             choices[occurrence] = utc
+    return choices
+
+
+def instant(value, fold, zone, field):
+    if not isinstance(value, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}", value):
+        raise InputError(f"{field}: expected local YYYY-MM-DDTHH:MM")
+    try:
+        choices = valid_occurrences(value, zone)
+    except ValueError:
+        raise InputError(f"{field}: invalid date or time {value!r}") from None
     if not choices:
         raise InputError(f"{field}: {value} does not exist in {zone}; choose a valid local time")
     if fold is None:
@@ -102,7 +111,7 @@ def elapsed(start, end):
     return int((end - start).total_seconds())
 
 
-def windows(intervals, quorum, min_seconds):
+def windows(intervals, quorum, min_seconds, *, timeline=True):
     starts = defaultdict(list)
     stops = defaultdict(list)
     for person, rows in intervals.items():
@@ -116,9 +125,9 @@ def windows(intervals, quorum, min_seconds):
         for person in stops[t]:
             del active[person]
         active.update(starts[t])
-        roster = sorted(active)
-        segments.append((t, next_t, roster))
-        if len(roster) < quorum:
+        if timeline:
+            segments.append((t, next_t, sorted(active)))
+        if len(active) < quorum:
             continue
         if relay and relay[-1][1] == t:
             relay[-1] = (relay[-1][0], next_t)
@@ -134,21 +143,23 @@ def windows(intervals, quorum, min_seconds):
     return segments, relay, fixed
 
 
-def report(data):
+def report(data, *, timeline=True):
     intervals, zone = parse(data)
-    segments, relay, fixed = windows(intervals, data["quorum"], data["min_minutes"] * 60)
+    segments, relay, fixed = windows(intervals, data["quorum"], data["min_minutes"] * 60, timeline=timeline)
 
     def span(start, end):
         return {"start": start.astimezone(zone).isoformat(), "end": end.astimezone(zone).isoformat(),
                 "seconds": elapsed(start, end)}
 
-    return {
+    result = {
         "display_zone": str(zone), "quorum": data["quorum"], "min_minutes": data["min_minutes"],
         "participants": sorted(intervals),
-        "segments": [dict(span(s, e), count=len(names), members=names) for s, e, names in segments],
         "quorum_windows": [span(s, e) for s, e in relay],
         "fixed_windows": [dict(span(s, e), members=names) for s, e, names in fixed],
     }
+    if timeline:
+        result["segments"] = [dict(span(s, e), count=len(names), members=names) for s, e, names in segments]
+    return result
 
 
 def human(result):
@@ -156,13 +167,16 @@ def human(result):
     for field, title in (("fixed_windows", "Rehearsal windows (same members throughout)"),
                          ("quorum_windows", "Quorum coverage (members may rotate)"),
                          ("segments", "Attendance timeline")):
+        if field not in result:
+            continue
         lines.extend(["", title])
         if not result[field]:
             lines.append("  (none)")
-        for row in result[field]:
+        for index, row in enumerate(result[field], 1):
             minutes, seconds = divmod(row["seconds"], 60)
             duration = f"{minutes} min" + (f" {seconds} s" if seconds else "")
-            line = f"  {row['start']} → {row['end']}  ({duration})"
+            selection = {"fixed_windows": f"fixed:{index} ", "quorum_windows": f"relay:{index} "}.get(field, "")
+            line = f"  {selection}{row['start']} → {row['end']}  ({duration})"
             if "members" in row:
                 line += f"  {len(row['members'])} · " + json.dumps(row["members"], ensure_ascii=False)
             lines.append(line)
@@ -179,7 +193,7 @@ def unique_keys(pairs):
 
 
 def save(path, body):
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as out:
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="", dir=path.parent, delete=False) as out:
         temp = out.name
         try:
             out.write(body)
@@ -192,19 +206,30 @@ def save(path, body):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("schedule", type=Path, help="UTF-8 JSON; see examples/fall.json")
-    p.add_argument("--format", choices=["text", "json"], default="text")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--format", choices=["text", "json"], default="text")
+    mode.add_argument("--calendar", metavar="KIND:N", help="export one window as iCalendar, e.g. fixed:2 or relay:1")
+    p.add_argument("--windows-only", action="store_true", help="omit the full attendance timeline")
     p.add_argument("-o", "--output", type=Path, help="replace a report atomically; defaults to stdout")
     args = p.parse_args()
+    if args.calendar is not None and args.windows_only:
+        p.error("--windows-only applies to text or JSON reports")
     try:
         if args.output and args.output.exists() and args.schedule.samefile(args.output):
             raise InputError("choose an output different from the input schedule")
         data = json.loads(args.schedule.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
-        result = report(data)
-        body = (human(result) if args.format == "text" else json.dumps(result, ensure_ascii=False, indent=2)) + "\n"
+        fixed_calendar = args.calendar is not None and args.calendar.startswith("fixed:")
+        result = report(data, timeline=not (args.windows_only or fixed_calendar))
+        if args.calendar is not None:
+            body = calendar(result, args.calendar)
+        elif args.format == "text":
+            body = human(result) + "\n"
+        else:
+            body = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
         if args.output:
             save(args.output, body)
         else:
-            sys.stdout.write(body)
+            sys.stdout.buffer.write(body.encode("utf-8"))
     except OverflowError:
         p.exit(2, "interval-choir: time outside the supported date range after zone conversion\n")
     except (ValueError, OSError, RecursionError) as exc:

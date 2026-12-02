@@ -1,0 +1,255 @@
+{
+  "schema": "wedge-ledger/2",
+  "settings": {
+    "name": "Delta 100 · 等价坐标复核",
+    "scale": "相对 logH",
+    "base": "0.10",
+    "base_source": "原表 6 min 列最低读数估计",
+    "targets": [
+      "0",
+      "0.1",
+      "0.5",
+      "1.3"
+    ],
+    "gradient": [
+      "0.1",
+      "0.8"
+    ],
+    "calibration": {
+      "csv": "step,wedge_density\n21,0.00\n20,0.15\n19,0.30\n18,0.45\n17,0.60\n16,0.75\n15,0.90\n14,1.05\n13,1.20\n12,1.35\n11,1.50\n10,1.65\n9,1.80\n8,1.95\n7,2.10\n6,2.25\n5,2.40\n4,2.55\n3,2.70\n2,2.85\n1,3.00\n",
+      "sha256": "5a67a9238b5bacfbe6156857d86581530f3a3e2ead56e19f75c50dfb1fca12e5",
+      "incident_logH": "3"
+    }
+  },
+  "csv": "step,density\n1,0.10\n2,0.10\n3,0.10\n4,0.11\n5,0.12\n6,0.15\n7,0.19\n8,0.26\n9,0.35\n10,0.42\n11,0.49\n12,0.57\n13,0.64\n14,0.71\n15,0.80\n16,0.89\n17,0.97\n18,1.06\n19,1.16\n20,1.24\n21,1.29\n",
+  "sha256": "7e6fb51b15c3585ff8dfdd4bd34c94ed73b6cef229ed57eb479285e07b645060",
+  "result": {
+    "base": "0.1",
+    "curve": [
+      {
+        "step": "1",
+        "logH": "0",
+        "raw": "0.1",
+        "net": "0",
+        "wedge_density": "3"
+      },
+      {
+        "step": "2",
+        "logH": "0.15",
+        "raw": "0.1",
+        "net": "0",
+        "wedge_density": "2.85"
+      },
+      {
+        "step": "3",
+        "logH": "0.3",
+        "raw": "0.1",
+        "net": "0",
+        "wedge_density": "2.7"
+      },
+      {
+        "step": "4",
+        "logH": "0.45",
+        "raw": "0.11",
+        "net": "0.01",
+        "wedge_density": "2.55"
+      },
+      {
+        "step": "5",
+        "logH": "0.6",
+        "raw": "0.12",
+        "net": "0.02",
+        "wedge_density": "2.4"
+      },
+      {
+        "step": "6",
+        "logH": "0.75",
+        "raw": "0.15",
+        "net": "0.05",
+        "wedge_density": "2.25"
+      },
+      {
+        "step": "7",
+        "logH": "0.9",
+        "raw": "0.19",
+        "net": "0.09",
+        "wedge_density": "2.1"
+      },
+      {
+        "step": "8",
+        "logH": "1.05",
+        "raw": "0.26",
+        "net": "0.16",
+        "wedge_density": "1.95"
+      },
+      {
+        "step": "9",
+        "logH": "1.2",
+        "raw": "0.35",
+        "net": "0.25",
+        "wedge_density": "1.8"
+      },
+      {
+        "step": "10",
+        "logH": "1.35",
+        "raw": "0.42",
+        "net": "0.32",
+        "wedge_density": "1.65"
+      },
+      {
+        "step": "11",
+        "logH": "1.5",
+        "raw": "0.49",
+        "net": "0.39",
+        "wedge_density": "1.5"
+      },
+      {
+        "step": "12",
+        "logH": "1.65",
+        "raw": "0.57",
+        "net": "0.47",
+        "wedge_density": "1.35"
+      },
+      {
+        "step": "13",
+        "logH": "1.8",
+        "raw": "0.64",
+        "net": "0.54",
+        "wedge_density": "1.2"
+      },
+      {
+        "step": "14",
+        "logH": "1.95",
+        "raw": "0.71",
+        "net": "0.61",
+        "wedge_density": "1.05"
+      },
+      {
+        "step": "15",
+        "logH": "2.1",
+        "raw": "0.8",
+        "net": "0.7",
+        "wedge_density": "0.9"
+      },
+      {
+        "step": "16",
+        "logH": "2.25",
+        "raw": "0.89",
+        "net": "0.79",
+        "wedge_density": "0.75"
+      },
+      {
+        "step": "17",
+        "logH": "2.4",
+        "raw": "0.97",
+        "net": "0.87",
+        "wedge_density": "0.6"
+      },
+      {
+        "step": "18",
+        "logH": "2.55",
+        "raw": "1.06",
+        "net": "0.96",
+        "wedge_density": "0.45"
+      },
+      {
+        "step": "19",
+        "logH": "2.7",
+        "raw": "1.16",
+        "net": "1.06",
+        "wedge_density": "0.3"
+      },
+      {
+        "step": "20",
+        "logH": "2.85",
+        "raw": "1.24",
+        "net": "1.14",
+        "wedge_density": "0.15"
+      },
+      {
+        "step": "21",
+        "logH": "3",
+        "raw": "1.29",
+        "net": "1.19",
+        "wedge_density": "0"
+      }
+    ],
+    "targets": [
+      {
+        "density": "0",
+        "status": "plateau",
+        "logH_ranges": [
+          [
+            "0",
+            "0.3"
+          ]
+        ]
+      },
+      {
+        "density": "0.1",
+        "status": "unique",
+        "logH_ranges": [
+          [
+            "0.921428571429",
+            "0.921428571429"
+          ]
+        ]
+      },
+      {
+        "density": "0.5",
+        "status": "unique",
+        "logH_ranges": [
+          [
+            "1.714285714286",
+            "1.714285714286"
+          ]
+        ]
+      },
+      {
+        "density": "1.3",
+        "status": "out_of_range",
+        "logH_ranges": []
+      }
+    ],
+    "gradient": {
+      "low": {
+        "density": "0.1",
+        "status": "unique",
+        "logH_ranges": [
+          [
+            "0.921428571429",
+            "0.921428571429"
+          ]
+        ]
+      },
+      "high": {
+        "density": "0.8",
+        "status": "unique",
+        "logH_ranges": [
+          [
+            "2.26875",
+            "2.26875"
+          ]
+        ]
+      },
+      "status": "ok",
+      "value": "0.519549370444"
+    },
+    "diagnostics": [
+      {
+        "code": "plateau",
+        "steps": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "code": "plateau",
+        "steps": [
+          "2",
+          "3"
+        ]
+      }
+    ]
+  }
+}

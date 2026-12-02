@@ -1,0 +1,129 @@
+{
+  "status": "accepted",
+  "kind": "simulated",
+  "source": "Synthetic readings from a second display/filter model",
+  "tolerance": 0.02,
+  "failed_checks": [],
+  "filters": [
+    {
+      "filter": "red",
+      "black": 0.53,
+      "net_primaries": [
+        50.4,
+        6.8999999999999995,
+        2.7
+      ],
+      "white_scale": 60.0,
+      "row": [
+        0.84,
+        0.11499999999999999,
+        0.045000000000000005
+      ]
+    },
+    {
+      "filter": "cyan",
+      "black": 0.8,
+      "net_primaries": [
+        8.715,
+        52.705000000000005,
+        21.58
+      ],
+      "white_scale": 83.0,
+      "row": [
+        0.105,
+        0.6350000000000001,
+        0.25999999999999995
+      ]
+    }
+  ],
+  "held_out": [
+    {
+      "patch": "white",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "views": {
+        "red": {
+          "measured_raw": 60.65,
+          "normalized": 1.002,
+          "predicted": 1.0,
+          "residual": -0.0020000000000000018
+        },
+        "cyan": {
+          "measured_raw": 83.717,
+          "normalized": 0.999,
+          "predicted": 1.0,
+          "residual": 0.0010000000000000009
+        }
+      }
+    },
+    {
+      "patch": "gray50",
+      "rgb": [
+        128,
+        128,
+        128
+      ],
+      "views": {
+        "red": {
+          "measured_raw": 13.24163001,
+          "normalized": 0.21186050016666666,
+          "predicted": 0.21586050011389926,
+          "residual": 0.003999999947232602
+        },
+        "cyan": {
+          "measured_raw": 18.96542151,
+          "normalized": 0.21886050012048192,
+          "predicted": 0.21586050011389926,
+          "residual": -0.0030000000065826538
+        }
+      }
+    },
+    {
+      "patch": "warm",
+      "rgb": [
+        192,
+        97,
+        42
+      ],
+      "views": {
+        "red": {
+          "measured_raw": 28.34393158,
+          "normalized": 0.4635655263333333,
+          "predicted": 0.45756552628955766,
+          "residual": -0.006000000043775655
+        },
+        "cyan": {
+          "measured_raw": 11.86173081,
+          "normalized": 0.13327386518072287,
+          "predicted": 0.13727386517801857,
+          "residual": 0.0039999999972956946
+        }
+      }
+    },
+    {
+      "patch": "cool",
+      "rgb": [
+        37,
+        142,
+        209
+      ],
+      "views": {
+        "red": {
+          "measured_raw": 4.87035741,
+          "normalized": 0.07233929016666667,
+          "predicted": 0.07533929020407298,
+          "residual": 0.003000000037406317
+        },
+        "cyan": {
+          "measured_raw": 29.39215603,
+          "normalized": 0.3444838075903614,
+          "predicted": 0.3394838076452252,
+          "residual": -0.004999999945136224
+        }
+      }
+    }
+  ]
+}

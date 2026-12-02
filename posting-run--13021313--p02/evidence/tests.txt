@@ -1,0 +1,14 @@
+test_invalid_encoder_inputs (test_posting.PostingTests.test_invalid_encoder_inputs) ... ok
+test_known_hex (test_posting.PostingTests.test_known_hex) ... ok
+test_oracle (test_posting.PostingTests.test_oracle) ... ok
+test_unaligned_tail_ranges (test_posting.PostingTests.test_unaligned_tail_ranges) ... ok
+test_full_grid_in_arbitrary_order (test_report.ReportValidation.test_full_grid_in_arbitrary_order) ... ok
+test_inconsistent_metadata (test_report.ReportValidation.test_inconsistent_metadata) ... ok
+test_missing_duplicate_unexpected (test_report.ReportValidation.test_missing_duplicate_unexpected) ... ok
+test_packet_length_limits (test_sensitivity.OptimalPacketTests.test_packet_length_limits) ... ok
+test_short_buffers_exhaustive (test_sensitivity.OptimalPacketTests.test_short_buffers_exhaustive) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.106s
+
+OK

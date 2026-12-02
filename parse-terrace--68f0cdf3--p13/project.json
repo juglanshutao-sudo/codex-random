@@ -1,0 +1,29 @@
+{
+  "batch_id": "20261201-68f0cdf3",
+  "slot": "P13",
+  "project_id": "20261201-68f0cdf3-P13",
+  "project_path": "parse-terrace--68f0cdf3--p13",
+  "title": "句法层台",
+  "category": "G",
+  "owner": "/root/p13",
+  "purpose": "语言工具作者解释 CFG 的语法歧义",
+  "core_mechanism": "CYK 动态规划在共享森林中精确计数，按序号提取不同树",
+  "inputs_outputs": "声明文法与输入 → 图表、派生数与见证树",
+  "exploratory": false,
+  "version": "V3",
+  "status": "独立复验通过",
+  "release_ready": true,
+  "verified_commit": "c4610b0e09f1181a5713a59e75762b8e005ddc82",
+  "code_commits": {
+    "V1": "19dc071196484f1929b61788ee7d6bfa67380b84",
+    "final": "c4610b0e09f1181a5713a59e75762b8e005ddc82"
+  },
+  "demo": "examples/attachment.json",
+  "run": "参见 README.md 的双树对照命令",
+  "review": "REVIEW.md",
+  "verified_result": "18 个词元的派生精确计数为 129,644,790，两个介词附着读法的最小共同分歧位于 [1,5)。",
+  "reviewers": [
+    "/root",
+    "/root/audit_method"
+  ]
+}

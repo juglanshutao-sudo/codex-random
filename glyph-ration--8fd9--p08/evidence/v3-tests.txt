@@ -1,0 +1,16 @@
+test_checksum_detects_corrupt_pixel_and_source_name (test_archive.ArchiveTests.test_checksum_detects_corrupt_pixel_and_source_name) ... ok
+test_diff_compares_actual_pixels_and_strict_regression (test_archive.ArchiveTests.test_diff_compares_actual_pixels_and_strict_regression) ... ok
+test_diff_failure_keeps_destination_and_inputs (test_archive.ArchiveTests.test_diff_failure_keeps_destination_and_inputs) ... ok
+test_missing_or_downgraded_digest (test_archive.ArchiveTests.test_missing_or_downgraded_digest) ... ok
+test_non_byte_aligned_edge_pixel (test_archive.ArchiveTests.test_non_byte_aligned_edge_pixel) ... ok
+test_old_reports_preserve_pixels_and_reject_bad_metadata (test_archive.ArchiveTests.test_old_reports_preserve_pixels_and_reject_bad_metadata) ... ok
+test_rehashed_impossible_logical_data (test_archive.ArchiveTests.test_rehashed_impossible_logical_data) ... ok
+test_cli_roundtrip (test_glyph.GlyphTests.test_cli_roundtrip) ... ok
+test_invalid_font (test_glyph.GlyphTests.test_invalid_font) ... ok
+test_negative_bearing_and_clip (test_glyph.GlyphTests.test_negative_bearing_and_clip) ... ok
+test_source_and_encoding (test_glyph.GlyphTests.test_source_and_encoding) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.615s
+
+OK

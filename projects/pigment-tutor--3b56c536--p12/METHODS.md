@@ -10,3 +10,7 @@ Recorded before generating or scoring plates. Fixed seed 11 supplies six sparse 
 * Separation press. Vertical CMYK channel drums, geometric controls, condensed labels, high-chroma layers and two linked cylinders. The interaction suggests multiple printing channels while this experiment measures a binary separation.
 
 Use a quiet warm ground and square-edged rules. Rust and teal distinguish examples in both text and colored marks. Grayscale mask and a separate uncertainty ramp protect the original colors. Keyboard painting and touch painting share image-space coordinates. Below 760 px shift controls under the view. No motion required.
+
+## V3 query budget
+
+Fixed before running the navigation experiment. Use the seed 11 sparse-fit texture model, query on seed 23 and evaluate only on untouched seeds 67, 71, 83. Give both strategies six one-point radius-one labels from the reference class at the selected center, refitting after every point. Compare the most ambiguous eligible 24 × 24 tile with uniform random unpainted points (random generator seed 37). Rank tiles by average remaining margin uncertainty, focus the nearest-to-even-score unpainted pixel in each, and exclude previously labeled tiles for spatial diversity. Record coordinates, class, score, changed unpainted decisions on seed 23, and final foreground IoU and thin recall on the three other plates. This is one budget and one random trace. Evaluate any direction of change with the same cutoff .50.

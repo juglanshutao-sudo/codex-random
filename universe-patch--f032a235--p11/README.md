@@ -52,3 +52,7 @@ PASS JSON download/import/reload, rejected input preserved state, CSV re-read, p
 * **交接制品。** [分配后的可重开工程](evidence/applied.patch.json) · [现场 CSV](evidence/handoff.csv) · [现场打印 PDF](evidence/field-sheet.pdf)
 
 V0/V1 证据为作者实测。独立评审、后续修订和最终验收由批次流程另行记录。
+
+### V2 · 现场定位复验
+
+地址图下方的通道输入框可直接跳到 1–512。待办按钮列出宇宙编号和灯号，固定碰撞弹窗可直接编辑占用者。390 px 视口实跑导入、编辑 90 字符位置、60 字符灯号、120 字符工程名后，页面宽度仍为 390 px，地址列完整可见。复核输入及命令见 [评审记录](reviews/visual.md)，[手机长字段](evidence/mobile-long-fields.png)。本轮保留此前已修正的导航与样式，修正测试里同名 Rename 按钮的选择范围并再次回读交接文件。首适应仍按原记录顺序分配。

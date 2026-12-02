@@ -11,10 +11,21 @@ from segment import fit
 from study import record, score, validate
 
 
+def design(protocol):
+    generation_keys = ("record_length", "step_index", "step_levels", "pulse_index", "pulse_levels",
+                       "levels", "noise_sd", "seed_start", "seed_count", "min_length", "match_tolerance",
+                       "event_rule", "threshold_rule")
+    return {**{key: protocol[key] for key in generation_keys},
+            "penalty_grid": [2, 4, 6], "cap_grid": [1, 2.25, 4], "duration_grid": list(range(1, 13)),
+            "condition": "artifact", "loss": "capped_squared",
+            "comparison": "First tested majority duration versus floor(2*penalty/min(squared pulse displacement,cap))+1."}
+
+
 def sweep(protocol, out):
     validate(protocol)
     out.mkdir(parents=True, exist_ok=False)
-    (out/"protocol.json").write_text(json.dumps(protocol, indent=2)+"\n")
+    settings = design(protocol)
+    (out/"protocol.json").write_text(json.dumps(settings, indent=2)+"\n")
     columns = ["penalty","cap","pulse_level","duration","seed","event_hit","persistent_hit","extra_cuts"]
     results = []
     with (out/"observations.csv.gz").open("wb") as binary:
@@ -22,11 +33,11 @@ def sweep(protocol, out):
             with io.TextIOWrapper(compressed, encoding="utf-8", newline="") as stream:
                 writer = csv.writer(stream, lineterminator="\n")
                 writer.writerow(columns)
-                for penalty in (2, 4, 6):
-                    for cap in (1, 2.25, 4):
+                for penalty in settings["penalty_grid"]:
+                    for cap in settings["cap_grid"]:
                         for pulse in protocol["pulse_levels"]:
                             saved = {}
-                            for duration in range(1, 13):
+                            for duration in settings["duration_grid"]:
                                 hits = []
                                 for seed in range(protocol["seed_start"], protocol["seed_start"]+protocol["seed_count"]):
                                     sample = record(protocol, seed, duration, pulse)

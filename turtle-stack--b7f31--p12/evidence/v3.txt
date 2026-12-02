@@ -1,0 +1,38 @@
+test_ignored_move_and_close_then_continue (test_geometry.BoundsTests.test_ignored_move_and_close_then_continue) ... ok
+test_prefix_and_transformed_control_points (test_geometry.BoundsTests.test_prefix_and_transformed_control_points) ... ok
+test_quadratic_and_cubic_stationary (test_geometry.BoundsTests.test_quadratic_and_cubic_stationary) ... ok
+test_two_roots_tiny_and_degenerate (test_geometry.BoundsTests.test_two_roots_tiny_and_degenerate) ... ok
+test_mirror_stack_and_restoration (test_inverse.InverseTests.test_mirror_stack_and_restoration) ... ok
+test_singular_oblique_and_unreachable (test_inverse.InverseTests.test_singular_oblique_and_unreachable) ... ok
+test_small_scale_and_outside_supported_domain (test_inverse.InverseTests.test_small_scale_and_outside_supported_domain) ... ok
+test_total_collapse (test_inverse.InverseTests.test_total_collapse) ... ok
+test_cli_atomic_errors_and_self_target (test_stack.GeometryTests.test_cli_atomic_errors_and_self_target) ... ok
+test_curves_and_close (test_stack.GeometryTests.test_curves_and_close) ... ok
+test_expansion_limit (test_stack.GeometryTests.test_expansion_limit) ... ok
+test_midpath_restore_does_not_move_old_points (test_stack.GeometryTests.test_midpath_restore_does_not_move_old_points) ... ok
+test_noncommuting (test_stack.GeometryTests.test_noncommuting) ... ok
+test_parser_and_state_diagnostics (test_stack.GeometryTests.test_parser_and_state_diagnostics) ... ok
+test_product_against_sequential_point (test_stack.GeometryTests.test_product_against_sequential_point) ... ok
+test_scope_origin_and_callsite (test_stack.GeometryTests.test_scope_origin_and_callsite) ... ok
+test_trace_and_prefix (test_stack.GeometryTests.test_trace_and_prefix) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.073s
+
+OK
+8bfca842f796dd80 examples/order.trace.json
+order replay equals direct SVG
+ca8759140eaff506 examples/iris.trace.json
+iris replay equals direct SVG
+9c05d988d839ced0 examples/iris.svg
+SVG paths 14
+432c8ccbe12661d8 examples/order.paths.json
+4415ced7c197427b evidence/order.steps
+c25bee9468c729b5 evidence/order.probe.json
+190609c41f28eb20 examples/inverse.trace.json
+inverse step 7 {'device': [-5.0, 9.0], 'rank': 2, 'preimage': 'point', 'local': [1.0, 4.0], 'local_in_range': True}
+inverse step 14 {'device': [-5.0, 11.0], 'rank': 1, 'preimage': 'line', 'anchor': [0.0, 4.0], 'direction': [1.0, 0.0], 'reason': 'one local direction collapses to zero'}
+inverse step 14 {'device': [-5.0, 10.0], 'rank': 1, 'preimage': 'empty', 'reason': 'the device point lies outside the image line'}
+inverse step 17 {'device': [-5.0, 9.0], 'rank': 2, 'preimage': 'point', 'local': [-2.0, 12.0], 'local_in_range': True}
+0fe45be9c19c8ecc examples/arch.bounds.json
+iris expanded steps 178 max symbol depth 3

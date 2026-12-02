@@ -15,11 +15,36 @@
   "owner": "/root/p13",
   "claim_sequence": 109,
   "coordination_commit": "53696282a16ee0cac2bb663534ac790f1d99a23b",
-  "status": "registered",
-  "version": null,
+  "status": "reviewed",
+  "version": "V3",
   "exploration": false,
-  "demand_evidence": [],
-  "references": [],
-  "review": [],
-  "evidence": []
+  "demand_evidence": [
+    "token-reach--8fd9--p13/docs/references.md",
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P13/science_methods.md"
+  ],
+  "references": [
+    "https://teaching.model.in.tum.de/2021ss/petri/ss2020exercises/ex02.pdf",
+    "https://www.imada.sdu.dk/u/daniel/DM840-2016/WeeklyNotes/UEpetri.pdf",
+    "https://projects.laas.fr/tina/manuals/tina.html",
+    "https://theo.informatik.uni-rostock.de/en/theo-forschung/tools/lola/",
+    "https://www.tapaal.net/features/"
+  ],
+  "review": "../_lab/batches/20261202-8fd9f3ac07/reviews/P13/science_methods.md",
+  "evidence": [
+    "token-reach--8fd9--p13/evidence/sorter-basin.json",
+    "token-reach--8fd9--p13/evidence/v2-audit.txt",
+    "token-reach--8fd9--p13/evidence/v3-demo.txt"
+  ],
+  "v1_commit": "b687aaba9d67d434d27a59e809df3dcbaaa17a1d",
+  "verified_code_commit": "e39616d2b4327d47c879c55eba9f01e71fad7d70",
+  "run": "python3 -m tokenreach basin examples/sorter.json",
+  "demo": "evidence/locks.svg",
+  "reviews": [
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P13/science_methods.md"
+  ],
+  "reviewers": [
+    "/root/science_methods"
+  ],
+  "comparison_document": "docs/references.md",
+  "preview": "evidence/locks.svg"
 }

@@ -1,0 +1,97 @@
+{
+  "manifest": "http://127.0.0.1:8765/manifest.json",
+  "rights": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "viewingDirection": "left-to-right",
+  "pages": [
+    {
+      "order": 1,
+      "key": "a-recto",
+      "label": {
+        "zh-Hans": [
+          "1r · 晨光"
+        ],
+        "en": [
+          "1r · First light"
+        ]
+      },
+      "width": 620,
+      "height": 820,
+      "image": "images/a-recto.png",
+      "transcriptions": 1
+    },
+    {
+      "order": 2,
+      "key": "a-verso",
+      "label": {
+        "zh-Hans": [
+          "1v · 涨潮"
+        ],
+        "en": [
+          "1v · Turning tide"
+        ]
+      },
+      "width": 700,
+      "height": 820,
+      "image": "images/a-verso.jpg",
+      "transcriptions": 1
+    },
+    {
+      "order": 3,
+      "key": "b-recto",
+      "label": {
+        "zh-Hans": [
+          "2r · 晚间观察"
+        ],
+        "en": [
+          "2r · Late watch"
+        ]
+      },
+      "width": 620,
+      "height": 820,
+      "image": "images/b-recto.png",
+      "transcriptions": 1
+    }
+  ],
+  "toc": {
+    "key": "observations",
+    "label": {
+      "zh-Hans": [
+        "观测目录"
+      ],
+      "en": [
+        "Observations"
+      ]
+    },
+    "items": [
+      {
+        "key": "east-pier",
+        "label": {
+          "zh-Hans": [
+            "东码头"
+          ],
+          "en": [
+            "East pier"
+          ]
+        },
+        "items": [
+          "a-recto",
+          "a-verso"
+        ]
+      },
+      {
+        "key": "west-pier",
+        "label": {
+          "zh-Hans": [
+            "西码头"
+          ],
+          "en": [
+            "West pier"
+          ]
+        },
+        "items": [
+          "b-recto"
+        ]
+      }
+    ]
+  }
+}

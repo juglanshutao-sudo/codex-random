@@ -1,0 +1,7 @@
+训练完成 11 个语言/编码模型 03fc22bc3f06be9f3c699f20a1e2784872a48f2265cbc3fa38c5e200cc6011cb
+same model True
+examples/archive-note.bin decided 在受测候选中领先
+examples/ledger-ascii.txt equivalent 纯 ASCII 范围，所有受测模型编码给出相同译文
+examples/mixed-note.bin review 局部译文与整篇候选分歧
+manual export 190 245 True 'аудита отсутствуют. Записи журнала аудита отсутствуют. '
+80 x FF review 字节分布信息量过低 {'kind': 'low_information', 'start': 0, 'end': 80, 'distinct_bytes': 1, 'entropy_bits': 0.0}

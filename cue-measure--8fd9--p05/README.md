@@ -49,3 +49,5 @@ python3 player_audit.py evidence/sintel/captions.vtt --font "DejaVu Sans" --size
 ```
 
 在 Chromium 156 的 24 px DejaVu Sans 下，八个 i 占 53.34 px，八个 W 占 189.84 px。终端模式下两者都是八格。90 px 的校样区能区别这两种交付风险。两个斜体说话人的对白经浏览器重开仍各占一行。[字体样例](evidence/player-sample.vtt) · [实测数据](evidence/visual-widths.json)
+
+[独立评审、反例与复验记录](../_lab/batches/20261202-8fd9f3ac07/reviews/P05/)

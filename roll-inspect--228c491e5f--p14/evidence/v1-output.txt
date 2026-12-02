@@ -1,0 +1,17 @@
+test_contract_hole_and_roll_limit_equal (test_inspect.Intake.test_contract_hole_and_roll_limit_equal) ... ok
+test_duplicate_defect_fails (test_inspect.Intake.test_duplicate_defect_fails) ... ok
+test_exact_class_boundaries (test_inspect.Intake.test_exact_class_boundaries) ... ok
+test_overlap_cap_and_metric_end_boundary (test_inspect.Intake.test_overlap_cap_and_metric_end_boundary) ... ok
+test_point_at_inspected_end_fails (test_inspect.Intake.test_point_at_inspected_end_fails) ... ok
+test_public_roll_and_weighted_batch (test_inspect.Intake.test_public_roll_and_weighted_batch) ... ok
+test_run_crossing_narrow_width (test_inspect.Intake.test_run_crossing_narrow_width) ... ok
+test_text_escaped (test_inspect.Intake.test_text_escaped) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.295s
+
+OK
+V-Trust count reconstruction: 22 points / 150 yd² * 100 = 44/3 = 14.66666667
+Interval [1,3) yd: buckets [1, 2], nominal [6, 4], charged [4, 4]
+Second area 25 yd²; combined grade 120/7; simple mean 70/3
+Example CLI result: FIELD TRIAL 27 | RECHECK | 30 pts / 175 yd² | 17.1429 pts/100 yd²

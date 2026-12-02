@@ -1,0 +1,70 @@
+{
+  "source_sha256": "fd139242fa89ccb4d23cc3777209b7b1fffd06848be0aa13f8f79dfc7a17ffda",
+  "model_sha256": "4bbf6e2849c44e874f4e2c2bda4f4ba47a8a5cd11fb8604b0c5b4678c3fd67ae",
+  "proof_sha256": "40682d0c6658ca51a1882ccc8b3e27698f64baffbb264760bf7b14c1d9175c66",
+  "proposal_sha256": "e2ed3a7845e77387c87596b6d866bd69e44d8c8ac8c60a5dd55a894087c5fcca",
+  "decisions": [
+    {
+      "glyph": "q",
+      "action": "accept"
+    },
+    {
+      "glyph": "F",
+      "action": "accept"
+    },
+    {
+      "glyph": "J",
+      "action": "skip"
+    }
+  ],
+  "checks": {
+    "q": {
+      "reopened": [
+        286,
+        537
+      ],
+      "placed": [
+        286,
+        537
+      ],
+      "shaped": [
+        {
+          "gid": 2,
+          "advance": 615,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "gid": 4,
+          "advance": 0,
+          "dx": -57,
+          "dy": 1
+        }
+      ]
+    },
+    "F": {
+      "reopened": [
+        280,
+        707
+      ],
+      "placed": [
+        280,
+        707
+      ],
+      "shaped": [
+        {
+          "gid": 1,
+          "advance": 519,
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "gid": 4,
+          "advance": 0,
+          "dx": 33,
+          "dy": 171
+        }
+      ]
+    }
+  }
+}

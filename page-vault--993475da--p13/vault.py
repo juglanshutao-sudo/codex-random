@@ -5,6 +5,7 @@ import json
 import os
 import sys
 
+from compaction import compact
 from engine import Vault, create
 
 
@@ -23,11 +24,15 @@ def main():
     scan.add_argument("--start")
     scan.add_argument("--stop")
     actions.add_parser("check", help="walk both page graphs and identify the readable generations")
+    snapshot = actions.add_parser("compact", help="copy both recoverable generations into a verified new file")
+    snapshot.add_argument("destination", help="new filename in an existing directory")
     args = parser.parse_args()
     if args.action == "init":
         create(args.database)
         return {"generation": 0, "keys": 0}
     with Vault(args.database, writable=args.action == "batch") as db:
+        if args.action == "compact":
+            return compact(db, args.destination)
         if args.action == "batch":
             if args.file == "-":
                 ops = json.load(sys.stdin)

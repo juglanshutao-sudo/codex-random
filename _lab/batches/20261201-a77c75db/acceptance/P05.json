@@ -1,0 +1,66 @@
+{
+  "slot": "P05",
+  "source_commit": "ad9e9f3057c672c21e5fcdd45324d1e73855425d",
+  "project": "projects/cue-proof--a77c75db--p05",
+  "source_tree": "4f2f03bf1469903a094ed731e70e63f57f6734c6",
+  "utc": "2026-12-02T02:01:47+00:00",
+  "kind": "batch delivery acceptance",
+  "environment": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "git": "git version 2.56.1"
+  },
+  "setup": {
+    "source": "git archive <source_commit> -- <project>",
+    "cwd": "projects/cue-proof--a77c75db--p05",
+    "output_directory": "replay",
+    "python_no_user_site": true,
+    "blas_threads": 1,
+    "matplotlib_backend": "Agg",
+    "caches": "fresh temporary directory"
+  },
+  "commands": [
+    {
+      "command": "python -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "output": "test_block_names_can_identify_cues (test_cueproof.Workflow.test_block_names_can_identify_cues) ... ok\ntest_exact_export_and_second_plan (test_cueproof.Workflow.test_exact_export_and_second_plan) ... ok\ntest_invalid_input (test_cueproof.Workflow.test_invalid_input) ... ok\ntest_missing_separators_are_flagged (test_cueproof.Workflow.test_missing_separators_are_flagged) ... ok\ntest_never_overwrites_source_or_existing_output (test_cueproof.Workflow.test_never_overwrites_source_or_existing_output) ... ok\ntest_non_cue_blocks_line_endings_and_number_formats (test_cueproof.Workflow.test_non_cue_blocks_line_endings_and_number_formats) ... ok\ntest_note_names_and_ambiguous_comment (test_cueproof.Workflow.test_note_names_and_ambiguous_comment) ... ok\ntest_select_one_line (test_cueproof.Workflow.test_select_one_line) ... ok\ntest_semantic_errors_are_manual (test_cueproof.Workflow.test_semantic_errors_are_manual) ... ok\ntest_source_digest_and_edited_plan (test_cueproof.Workflow.test_source_digest_and_edited_plan) ... ok\ntest_generated_against_exhaustive_witness (test_overlap.Overlap.test_generated_against_exhaustive_witness) ... ok\ntest_nested_and_abutting (test_overlap.Overlap.test_nested_and_abutting) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 4.585s\n\nOK"
+    },
+    {
+      "command": "python verify_demo.py",
+      "exit_code": 0,
+      "output": "Original input: 201 bytes\nReviewed line numbers: [9, 13]\nGolden match: 203 bytes, sha256 c79a7a103ff65fc55dfa1a8407f768cc8f4059497fe40a7bf08b2cf0015cda4e\nSecond plan: 0 edits\nDefault profile: 2 timed cues, 0 findings, 0 repairable lines.\nSingle-lane review: 13: warning overlap [\"id-B\"]: Single-lane profile: overlaps the cue on line 9.\n2 timed cues, 1 findings, 0 repairable lines."
+    },
+    {
+      "command": "python cueproof.py plan examples/edit-export.vtt -o replay/review.json",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "python cueproof.py apply examples/edit-export.vtt replay/review.json -o replay/approved.vtt",
+      "exit_code": 0,
+      "output": "Created replay/approved.vtt with 2 reviewed line edits."
+    },
+    {
+      "command": "python cueproof.py check replay/approved.vtt",
+      "exit_code": 0,
+      "output": "2 timed cues, 0 findings, 0 repairable lines."
+    },
+    {
+      "command": "cmp examples/two-speakers.vtt replay/approved.vtt",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "artifacts": {
+    "replay/approved.vtt": {
+      "bytes": 203,
+      "sha256": "c79a7a103ff65fc55dfa1a8407f768cc8f4059497fe40a7bf08b2cf0015cda4e"
+    },
+    "replay/review.json": {
+      "bytes": 420,
+      "sha256": "1a1e53989ad45c08f9cddb0932a1f219bf93e86925fd29553622481a026d4e61"
+    }
+  },
+  "passed": true
+}

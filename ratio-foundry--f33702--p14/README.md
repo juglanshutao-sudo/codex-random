@@ -53,3 +53,5 @@ echo '{"stock":{"18":2,"36":1,"54":1},"target":"6","direction":"same","max_stage
 范围限于理想外啮合、刚性同轴复合的比值筛选。安装空间、中心距、模数、轴径、干涉、载荷、效率或安全裕度需要另行分析。工具没有进行 CAD、制造或实机试验。
 
 [直接需求证据、三个参照、数据来源与差距](docs/references.md) · [版本与实测](docs/stages.md) · [项目登记](project.json)
+
+[独立评审、问题与复验](docs/reviews/README.md)

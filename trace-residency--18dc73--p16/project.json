@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-18dc73",
+  "project_id": "20261202-18dc73-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "slug": "trace-residency",
+  "title": "四态占时簿",
+  "category": "C",
+  "purpose": "帮助数字仿真工程师定位争用、悬空及暂停转储时段",
+  "main_user_action": "指定 VCD 层级与原生刻或物理时间窗，核对逐位驻留和源行。",
+  "core_mechanism": "按标识码合并别名和同刻改写，继承窗前状态，逐位累计四态与未观测时长，用原文件行号解释区段。",
+  "run": "python3 -B tools/compare_simulators.py",
+  "demo": "evidence/simulator-pair-v3.txt",
+  "project_path": "trace-residency--18dc73--p16",
+  "version": "V3",
+  "status": "已完成 · 独立复验通过",
+  "evidence": [
+    "samples/turnaround.v",
+    "samples/turnaround.vcd",
+    "samples/boundaries.vcd",
+    "evidence/risk-probe.txt",
+    "evidence/test-run.txt",
+    "docs/research.md",
+    "docs/stages.md",
+    "docs/review.md",
+    "evidence/overlap-v2.txt",
+    "evidence/slices-v2.csv",
+    "evidence/test-v2.txt",
+    "samples/turnaround.vhd",
+    "samples/turnaround-ghdl.vcd",
+    "evidence/test-v3.txt",
+    "evidence/icarus-v3.csv",
+    "evidence/ghdl-v3.csv",
+    "evidence/simulator-pair-v3.txt"
+  ],
+  "review": "docs/retest.md",
+  "initial_reviews": [
+    "docs/review.md"
+  ],
+  "verified_commit": "3dddacea59eec359a9f0da2efa09f333642c896e"
+}

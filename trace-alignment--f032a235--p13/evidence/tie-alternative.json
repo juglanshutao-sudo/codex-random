@@ -1,0 +1,50 @@
+{
+  "case": "m",
+  "optimal_cost": 2,
+  "status": "alternative",
+  "witness": {
+    "cost": 2,
+    "steps": [
+      {
+        "kind": "model",
+        "cost": 1,
+        "transition": "2",
+        "label": "B",
+        "cursor": 0,
+        "before": [
+          1,
+          0
+        ],
+        "after": [
+          0,
+          1
+        ],
+        "event": null
+      },
+      {
+        "kind": "log",
+        "cost": 1,
+        "transition": null,
+        "label": null,
+        "cursor": 0,
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          0,
+          1
+        ],
+        "event": [
+          1,
+          "C"
+        ]
+      }
+    ],
+    "deviations": [
+      1,
+      2
+    ]
+  },
+  "states_seen": 6
+}

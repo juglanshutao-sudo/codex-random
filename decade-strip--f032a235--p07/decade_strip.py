@@ -39,13 +39,15 @@ def valid_id(value):
     return bool(re.fullmatch(r'[!-~](?:[ -~]{0,6}[!-~])?', value))
 
 
-def read_record(line, n):
+def read_record(line, n, year_layout):
     if '\t' in line or any(ord(c) < 32 or ord(c) > 126 for c in line):
         raise Invalid(f'line {n}: data record must use printable ASCII; tabs change column positions')
-    if line[7:8] == "-":
-        raise Invalid(f"line {n}, column 8: possible five-column BCE year; unsupported by this four-column profile")
-    core = line[:8].strip()
-    stamp = line[8:12].strip()
+    wide = re.fullmatch(r'-[0-9]{4}', line[7:12]) is not None
+    if wide and year_layout == 'strict':
+        raise Invalid(f"line {n}, column 8: ambiguous series or five-column BCE year; choose --year-layout bce or four")
+    split = 7 if wide and year_layout == 'bce' else 8
+    core = line[:split].strip()
+    stamp = line[split:12].strip()
     if not valid_id(core) or not re.fullmatch(r'-?[0-9]+', stamp):
         raise Invalid(f'line {n}, columns 1–12: expected series and four-column year; use --header-lines for a preamble')
     year = int(stamp)
@@ -61,7 +63,7 @@ def read_record(line, n):
     return core, cells
 
 
-def decode(source, header_lines=0):
+def decode(source, header_lines=0, year_layout='strict'):
     if header_lines < 0:
         raise Invalid('header line count must be nonnegative')
     # Latin-1 preserves arbitrary single-byte characters in an explicitly retained header.
@@ -73,7 +75,7 @@ def decode(source, header_lines=0):
     for n, line in enumerate(lines[header_lines:], header_lines + 1):
         if not line.strip(' '):
             continue
-        core, cells = read_record(line, n)
+        core, cells = read_record(line, n, year_layout)
         if core != current and core in groups:
             raise Invalid(f'line {n}: series {core!r} reappears after another series')
         groups.setdefault(core, []).append(cells)
@@ -114,10 +116,12 @@ def decode(source, header_lines=0):
             raise Invalid(f'{core}, {location(marker)}: stop without observations')
     meta = {'schema': SCHEMA, 'source_sha256': hashlib.sha256(source).hexdigest(),
             'headers': lines[:header_lines], 'series': series_info}
+    if year_layout != 'strict':
+        meta['year_layout'] = year_layout
     return meta, rows
 
 
-def editable(rows, units):
+def editable(rows, units, year_layout='strict'):
     data = {core: [] for core in units}
     for n, row in enumerate(rows, 2):
         core = row['series']
@@ -127,8 +131,8 @@ def editable(rows, units):
         if row['step_mm'] != step:
             raise Invalid(f'CSV row {n}: series requires step_mm={step}')
         stamp, value = row['year'], row['width_mm']
-        if not re.fullmatch(r'-?[0-9]{1,4}', stamp) or not -999 <= int(stamp) <= 9999:
-            raise Invalid(f'CSV row {n}: year outside four-column profile')
+        if not re.fullmatch(r'-?[0-9]{1,4}', stamp) or not (-9999 if year_layout=='bce' and len(core)<=7 else -999) <= int(stamp) <= 9999:
+            raise Invalid(f'CSV row {n}: year outside the four-column profile or selected BCE layout')
         year = int(stamp)
         if row['status'] == 'missing' and value == '':
             ticks = None
@@ -161,7 +165,7 @@ def load_bundle(folder):
         source = (folder / 'source.rwl').read_bytes()
         if hashlib.sha256(source).hexdigest() != meta['source_sha256']:
             raise Invalid('source.rwl: SHA-256 differs from archive.json')
-        baseline, _ = decode(source, len(meta['headers']))
+        baseline, original_rows = decode(source, len(meta['headers']), meta.get('year_layout','strict'))
         if baseline != meta:
             raise Invalid('archive.json differs from the source record; edit observations.csv')
     except (KeyError, TypeError, json.JSONDecodeError) as err:
@@ -173,29 +177,41 @@ def load_bundle(folder):
         rows = list(reader)
         if any(None in row or None in row.values() for row in rows):
             raise Invalid('CSV: row field count differs from header')
-        return meta, editable(rows, meta['series'])
+        observations = editable(rows, meta['series'], meta.get('year_layout','strict'))
+        originals = {(r['series'], r['year']): r for r in original_rows}
+        for number, row in enumerate(rows, 2):
+            key = (row['series'], int(row['year']))
+            origin = originals.get(key, {'source_line':'', 'source_column':'', 'source_token':'(new)'})
+            for field in ('source_line', 'source_column', 'source_token'):
+                if row[field] != str(origin[field]):
+                    raise Invalid(f'CSV row {number} ({key[0]} {key[1]}): {field} expected {origin[field]!r}, found {row[field]!r}')
+        return meta, observations
 
 
 def encode(meta, data):
     result = meta['headers'].copy()
+    def record(core, year, cells):
+        head = f'{core:<7}{year:5}' if year < -999 else f'{core:<8}{year:4}'
+        return head + ''.join(f'{v:6}' for v in cells)
+
     for core, observations in data.items():
         start = observations[0][0]
         cells = []
         for year, ticks in observations:
             if cells and year % 10 == 0:
-                result.append(f'{core:<8}{start:4}' + ''.join(f'{v:6}' for v in cells))
+                result.append(record(core,start,cells))
                 start, cells = year, []
             cells.append(-999 if ticks is None else ticks)
         if year % 10 == 9 and year < 9999:
-            result.append(f'{core:<8}{start:4}' + ''.join(f'{v:6}' for v in cells))
+            result.append(record(core,start,cells))
             start, cells = year + 1, []
         cells.append(meta['series'][core]['stop'])
-        result.append(f'{core:<8}{start:4}' + ''.join(f'{v:6}' for v in cells))
+        result.append(record(core,start,cells))
     return ('\n'.join(result) + '\n').encode('latin-1')
 
 
 def compare(meta, expected, raw):
-    actual_meta, rows = decode(raw, len(meta['headers']))
+    actual_meta, rows = decode(raw, len(meta['headers']), meta.get('year_layout','strict'))
     if meta['headers'] != actual_meta['headers']:
         raise Invalid('preamble differs')
     expected_units = {k: v['step_mm'] for k, v in meta['series'].items()}
@@ -212,9 +228,9 @@ def compare(meta, expected, raw):
                 raise Invalid(f'{core} {year}: CSV ticks={reference.get(year, "absent")}, RWL ticks={actual[core].get(year, "absent")}')
 
 
-def unpack(source_path, target, header_lines):
+def unpack(source_path, target, header_lines, year_layout='strict'):
     raw = source_path.read_bytes()
-    meta, rows = decode(raw, header_lines)
+    meta, rows = decode(raw, header_lines, year_layout)
     if target.exists():
         raise Invalid(f'output exists: {target}')
     stage = Path(tempfile.mkdtemp(prefix='.decade-strip-', dir=target.parent))
@@ -239,6 +255,8 @@ def main(argv=None):
     dec.add_argument('source', type=Path)
     dec.add_argument('bundle', type=Path)
     dec.add_argument('--header-lines', type=int, default=0, metavar='N', help='retain N leading physical lines (default 0)')
+    dec.add_argument('--year-layout',choices=('strict','four','bce'),default='strict',
+                     help="resolve column 8 followed by four digits: strict prompts; four keeps ID; bce reads signed year")
     for cmd, help_text in [('pack', 'write and verify canonical RWL'), ('verify', 'compare RWL to the edited bundle')]:
         sub = subs.add_parser(cmd, help=help_text)
         sub.add_argument('bundle', type=Path)
@@ -246,7 +264,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.command == 'unpack':
-            print(unpack(args.source, args.bundle, args.header_lines))
+            print(unpack(args.source, args.bundle, args.header_lines, args.year_layout))
             return 0
         meta, data = load_bundle(args.bundle)
         if args.command == 'verify':

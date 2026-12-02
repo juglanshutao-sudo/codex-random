@@ -1,0 +1,20 @@
+test_broken_input (test_cli.CliTests.test_broken_input) ... ok
+test_check_exit_and_json (test_cli.CliTests.test_check_exit_and_json) ... ok
+test_demo (test_cli.CliTests.test_demo) ... ok
+test_namespaced_and_malformed_items (test_cli.CliTests.test_namespaced_and_malformed_items) ... ok
+test_guid_only_media_missing (test_decisions.MigrationDecisionTests.test_guid_only_media_missing) ... ok
+test_media_attributes_do_not_create_identity (test_decisions.MigrationDecisionTests.test_media_attributes_do_not_create_identity) ... ok
+test_media_length_and_type_changes_on_stable_url (test_decisions.MigrationDecisionTests.test_media_length_and_type_changes_on_stable_url) ... ok
+test_missing_guid_keeps_url_match_visible (test_decisions.MigrationDecisionTests.test_missing_guid_keeps_url_match_visible) ... ok
+test_presence_records_side_and_does_not_duplicate_alerts (test_decisions.MigrationDecisionTests.test_presence_records_side_and_does_not_duplicate_alerts) ... ok
+test_cases (test_identity.IdentityTests.test_cases) ... ok
+test_feed_swap (test_identity.IdentityTests.test_feed_swap) ... ok
+test_namespace_and_case (test_identity.IdentityTests.test_namespace_and_case) ... ok
+test_same_side_collision (test_identity.IdentityTests.test_same_side_collision) ... ok
+test_invalid_ports_are_reviewed_and_original_is_preserved (test_ports.PortTests.test_invalid_ports_are_reviewed_and_original_is_preserved) ... ok
+test_valid_ports_and_ipv6_preserve_identity (test_ports.PortTests.test_valid_ports_and_ipv6_preserve_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.861s
+
+OK

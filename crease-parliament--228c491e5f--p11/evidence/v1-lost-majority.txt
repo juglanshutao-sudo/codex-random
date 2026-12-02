@@ -1,0 +1,61 @@
+
+The casting vote   /   Circle to move. Can you guarantee a majority? Compare R2 with R3.
+CREASE PARLIAMENT    /    Open roll
+Tickets F/B   #1 ./X   #2 ./O   #3 ./O   #4 O/.   #5 X/O   #6 X/O   #7 ./X   #8 ./O
+Stacks read down from top. #3F = ticket 3 front up. Each pair reads up / down.
+
+SITTING 01  |  8 columns  |  O Circle 0    X Square 0
+       1        2        3        4        5        6        7        8    
+    #1F ./X  #2F ./O  #3F ./O  #4F O/.  #5F X/O  #6F X/O  #7F ./X  #8F ./O 
+O Circle to fold   L1  R1  L2  R2  L3  R3  L4  R4
+
+Line · Circle folds R3
+  #6F [X] meets #5F [X]  ->  Square +1
+  #7F [.] meets #4F [O]  ->  no vote
+  #8F [.] meets #3F [.]  ->  no vote
+
+SITTING 02  |  5 columns  |  O Circle 0    X Square 1
+       1        2        3        4        5    
+    #1F ./X  #2F ./O  #8B O/.  #7B X/.  #6B O/X 
+                      #3F ./O  #4F O/.  #5F X/O 
+X Square to fold   L1  R1  L2  R2
+
+Computer · Square folds R2
+  #7B [X] meets #8B [O]  ->  no vote
+  #6B [O] meets #2F [.]  ->  no vote
+
+SITTING 03  |  3 columns  |  O Circle 0    X Square 1
+       1        2        3    
+    #1F ./X  #5B O/X  #4B ./O 
+             #6F X/O  #7F ./X 
+             #2F ./O  #8B O/. 
+                      #3F ./O 
+O Circle to fold   L1  R1
+
+Computer · Circle folds L1
+  #1F [.] meets #5B [O]  ->  no vote
+
+SITTING 04  |  2 columns  |  O Circle 0    X Square 1
+       1        2    
+    #1B X/.  #4B ./O 
+    #5B O/X  #7F ./X 
+    #6F X/O  #8B O/. 
+    #2F ./O  #3F ./O 
+X Square to fold   L1  R1
+
+Computer · Square folds L1
+  #1B [X] meets #4B [.]  ->  no vote
+
+SITTING 05  |  1 column  |  O Circle 0    X Square 1
+       1    
+    #2B O/. 
+    #6B O/X 
+    #5F X/O 
+    #1F ./X 
+    #4B ./O 
+    #7F ./X 
+    #8B O/. 
+    #3F ./O 
+Saved examples/03-lost-majority.json
+Independent layer recount    O 0  /  X 1   (7 sealed seams)
+Square wins  ·  Circle 0 — 1 Square

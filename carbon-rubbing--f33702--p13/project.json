@@ -8,12 +8,24 @@
   "mechanism": "将浮雕高度、沿行笔方向的局部坡度、纸齿和带压力的重复笔触转为可重现的石墨沉积。",
   "path": "carbon-rubbing--f33702--p13",
   "owner": "p13",
-  "status": "in_review",
+  "status": "completed",
   "run": "python -m http.server 18113 --bind 127.0.0.1",
   "verify": "node tests/core.cjs && node tests/contact.cjs && python tests/browser.py",
   "demo": "index.html",
   "research": false,
   "demand": false,
   "docs": "docs/stages.md",
-  "core_mechanism": "将浮雕高度、沿行笔方向的局部坡度、纸齿和带压力的重复笔触转为可重现的石墨沉积。"
+  "core_mechanism": "将浮雕高度、沿行笔方向的局部坡度、纸齿和带压力的重复笔触转为可重现的石墨沉积。",
+  "review": "docs/reviews/README.md",
+  "reviewed_commit": "9712f10a55451ad96d6d221ea5ecb06b7e4e9573",
+  "version": "V3 · 独立复验",
+  "reviewers": [
+    "visual_gear"
+  ],
+  "acceptance": {
+    "delivered": true,
+    "demand": false,
+    "research": false
+  },
+  "delivery_commit": "a225b37658368f19510e9e73b6a303394fcf8e88"
 }

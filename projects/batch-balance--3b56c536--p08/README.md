@@ -19,6 +19,23 @@ The sample models a fictional arts co-op settling festival card sales. All IDs, 
 
 Read the primary and alternative rows together in the kiosk component. If processor records identify the west kiosk for DEP-21, the supplied lock pins that group and makes the east kiosk forced for DEP-22. Save the pinned report alongside the original review. The lock in this example simulates an operator decision supported by a separate record. [Pinned run](evidence/pinned-review/decisions.csv)
 
+## Record a reviewed witness
+
+Suppose the co-op has checked the processor's close reports and confirms the **entire second component** in `alternative-1`: DEP-21 belongs to the west kiosk and DEP-22 to the east. Use the component and witness labels printed in `witnesses.csv`. The command checks the normalized source rows, rebuilds the saved review using its recorded settings, and verifies that the chosen groups replay before writing a decision.
+
+```sh
+python3 -B export_locks.py /tmp/festival-review/review.json sample/bank.csv sample/ledger.csv --component 2 --witness alternative-1 --out /tmp/festival-decision
+python3 -B batch_balance.py sample/bank.csv sample/ledger.csv --locks /tmp/festival-decision/locks.csv --out /tmp/festival-replay
+```
+
+The example uses default settings. For a customized review, pass the exact `replay_flags` array from `receipt.json` to the second command. The replay locks both €72 kiosk assignments. The earlier single-row pinning example records a different operator decision: evidence for one bank line lets the solver infer the other. Confirm every link before selecting a whole-component witness.
+
+The export keeps earlier pins and adds one pin per nonempty selected posting group. A chosen empty group is recorded in the receipt and verified to remain unmatched on replay. A decision with no nonempty groups can produce a header-only lock file. Later choices can use the replay's `review.json`. Each new report can have different component numbers. Always use the witness labels from the specific review passed to the command.
+
+Changed IDs, dates, amounts, accounts or currencies reject the export. Row reordering, equivalent accepted decimal notation and ignored columns such as memo leave the normalized source records unchanged. A modified allocation or incomplete selected component gets a diagnostic. Other independent components can still be under review. Exit 2 leaves the target directory uncreated on validation failure. The receipt records SHA-256 hashes of the canonical report and normalized sources, plus the selected mapping, retained pins and replay statuses. Those hashes bind the decision to its inputs. Accounting provenance still comes from the operator's independent records.
+
+[Exported locks](evidence/witness-decision/locks.csv) · [Decision receipt](evidence/witness-decision/receipt.json) · [Replayed decision sheet](evidence/witness-replay/decisions.csv)
+
 ## Data and options
 
 Bank and ledger CSVs need UTF-8, a header, and the columns `id,date,amount,account,currency`. Extra columns such as memo are ignored. Use stable, unique IDs inside each file, literal account IDs, uppercase three-letter currency labels, ISO calendar dates and signed decimal amounts without separators. Fees, refunds and debits retain their sign. A nonempty zero-net group can explain zero; an empty group always means unassigned. Prepare both exports with consistent signs, account labels and settlement units before running.
@@ -46,7 +63,7 @@ Decimal values are converted to exact integer minor units. Excess precision gets
 | `unmatched` | Every optimum leaves this bank unallocated; exact local groups can still exist |
 | `incomplete` | The search budget left this bank’s classification open |
 
-`decisions.csv` exports the primary proposal for each bank. `witnesses.csv` includes full assignments within each interacting component and gives each linked posting’s signed amount, date and day offset. The CSVs prefix spreadsheet-active text IDs with an apostrophe. The JSON retains the original values, all source rows used by the solver, enumeration counts and primary residual totals by account and currency. In a tied component an alternate witness can change which ledger items stay unused. Compare one complete witness at a time.
+`decisions.csv` exports the primary proposal for each bank. `witnesses.csv` includes full assignments within each interacting component and gives each linked posting’s signed amount, date and day offset. The display CSVs prefix spreadsheet-active IDs and accounts with an apostrophe. An existing leading apostrophe is doubled, so `-01` and `'-01` remain distinguishable as `'-01` and `''-01` in CSV text. Exported lock CSVs carry the `id_encoding=apostrophe-v1` column for reversible decoding. Plain manually authored two-column lock files use raw IDs. The JSON retains the original values, all source rows used by the solver, enumeration counts and primary residual totals by account and currency. In a tied component an alternate witness can change which ledger items stay unused. Compare one complete witness at a time.
 
 Exit **0** means every bank’s status has been proved, including ambiguous or unmatched statuses. Exit **3** returns review files with incomplete proofs. Exit **2** reports an invalid input, option or output path. A forced assignment can coexist with incomplete results in another component. `matched_lower` is achieved by the primary proposal. `matched_upper` is a ceiling across components. Equal bounds can settle the count while individual assignments still need proof. [Capped run](evidence/capped-review/review.json)
 
@@ -71,4 +88,4 @@ Reference observations recorded on 2026-12-01. These publications document the a
 
 ## Reproduction
 
-Run `python3 -B verify.py` for byte-for-byte sample reproduction, row-order invariance, both budget paths, lock handling, exact decimal and currency/date checks, direct acceptance cases and the separate ledger-to-bank oracle. See the [iteration record](ITERATIONS.md), [V0 raw experiment](evidence/v0.json) and [per-seed oracle results](evidence/oracle-trials.json).
+Run `python3 -B verify.py` for byte-for-byte sample reproduction, row-order invariance, both budget paths, lock handling, exact decimal and currency/date checks, direct acceptance cases, the separate ledger-to-bank oracle, the CSV escaping regression, and source-checked decision export and replay. See the [iteration record](ITERATIONS.md), [V0 raw experiment](evidence/v0.json) and [per-seed oracle results](evidence/oracle-trials.json).

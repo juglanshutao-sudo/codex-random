@@ -1,0 +1,7 @@
+# The second branch widens first, pushing the first across +127.
+entry: jmp near
+       jmp far
+       .pad 125
+near:  nop
+       .pad 130
+far:   halt

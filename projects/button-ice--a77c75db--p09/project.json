@@ -13,15 +13,48 @@
   "schema_version": "1.0",
   "name": "冰壶末局",
   "coordination_commit": "13ce8dd7f113e12b36bb5dc7ae630baf314104aa",
-  "status": "在研",
-  "version": "V1",
+  "status": "已完成",
+  "version": "V3",
   "exploration": false,
   "demand_evidence": [],
-  "references": [],
-  "reviews": [],
-  "evidence": [
-    "evidence/engine-results.json"
+  "references": [
+    "https://worldcurling.org/wp-content/uploads/2026/10/Rules-of-Curling-2026.pdf",
+    "https://www.curling.ca/blog/2014/01/15/house-call-tips-for-take-outs/",
+    "https://box2d.org/documentation/hello.html#autotoc_md35"
   ],
-  "source_commit": "24d3793c3affd901839f9562e5f8dbc12ca9acc5",
-  "demo": "index.html"
+  "reviews": [
+    {
+      "role": "独立功能与交付审查",
+      "reviewer": "/root/visual",
+      "report": "reviews/functional.md",
+      "commits": [
+        "8cfaed5f7d8c87399ab8e6e7f54f134a16c8c179",
+        "ad9e9f3057c672c21e5fcdd45324d1e73855425d",
+        "cadaafe2c6bea50d83a746f4b2c674c341ab4608"
+      ]
+    },
+    {
+      "role": "先看截图的独立视觉观察",
+      "reviewer": "/root/visual",
+      "report": "reviews/visual.md",
+      "commits": [
+        "ad9e9f3057c672c21e5fcdd45324d1e73855425d",
+        "cadaafe2c6bea50d83a746f4b2c674c341ab4608"
+      ]
+    }
+  ],
+  "evidence": [
+    "evidence/browser-results.json",
+    "evidence/engine-results.json",
+    "evidence/mobile.png",
+    "evidence/final.png"
+  ],
+  "source_commit": "cadaafe2c6bea50d83a746f4b2c674c341ab4608",
+  "demo": "index.html",
+  "verified_tree": "36a546aadafa1767b3b07a37ec0573ceca122da9",
+  "counts_toward_demand_quota": false,
+  "review": "reviews/README.md",
+  "run": "python3 -m http.server 3000 --bind 127.0.0.1  # 在浏览器打开 http://127.0.0.1:3000/",
+  "verified_result": "玩家瞄准并选力、旋向，电脑用同一物理模型选靠营或击打。桌面、手机均实打两局共 12 投，逐投回放得到各自的原比分。",
+  "limitations": "每方每局三壶，可平局。扫冰、自由防守区和实冰标定在游戏规则之外。"
 }

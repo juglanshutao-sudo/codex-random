@@ -1,0 +1,21 @@
+test_empty_and_shared_roots (test_compaction.CompactTests.test_empty_and_shared_roots) ... ok
+test_io_errors_and_publication_boundary (test_compaction.CompactTests.test_io_errors_and_publication_boundary) ... ok
+test_rejects_structurally_valid_but_different_staged_value (test_compaction.CompactTests.test_rejects_structurally_valid_but_different_staged_value) ... ok
+test_same_name_link_collision_and_lock (test_compaction.CompactTests.test_same_name_link_collision_and_lock) ... ok
+test_selected_recovered_view_and_incomplete_tail (test_compaction.CompactTests.test_selected_recovered_view_and_incomplete_tail) ... ok
+test_bad_new_data_selects_old_root_and_future_commits_work (test_vault.VaultTests.test_bad_new_data_selects_old_root_and_future_commits_work) ... ok
+test_cli (test_vault.VaultTests.test_cli) ... ok
+test_corrupt_dual_roots_fail_closed (test_vault.VaultTests.test_corrupt_dual_roots_fail_closed) ... ok
+test_invalid_input_rolls_back_and_noop_publishes_a_generation (test_vault.VaultTests.test_invalid_input_rolls_back_and_noop_publishes_a_generation) ... ok
+test_locks_and_exclusive_init (test_vault.VaultTests.test_locks_and_exclusive_init) ... ok
+test_path_copy_and_root_collapse (test_vault.VaultTests.test_path_copy_and_root_collapse) ... ok
+test_random_batches_match_sorted_dict_after_every_reopen (test_vault.VaultTests.test_random_batches_match_sorted_dict_after_every_reopen) ... ok
+test_root_collapse_follows_previously_flushed_children (test_vault.VaultTests.test_root_collapse_follows_previously_flushed_children) ... ok
+test_structurally_bad_checksummed_fence_detected (test_vault.VaultTests.test_structurally_bad_checksummed_fence_detected) ... ok
+test_sync_error_poison_reopen (test_vault.VaultTests.test_sync_error_poison_reopen) ... ok
+test_unaligned_partial_tail (test_vault.VaultTests.test_unaligned_partial_tail) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.167s
+
+OK

@@ -1,0 +1,30 @@
+{
+  "batch_id": "20261201-68f0cdf3",
+  "slot": "P09",
+  "project_id": "20261201-68f0cdf3-P09",
+  "project_path": "mesh-hem--68f0cdf3--p09",
+  "title": "网格折边",
+  "category": "C",
+  "owner": "/root/p09",
+  "purpose": "让模型作者发现网格拓扑破口",
+  "core_mechanism": "边面关联分解边界链、非流形和同向接缝",
+  "inputs_outputs": "OBJ → 边界链和问题面标识",
+  "exploratory": false,
+  "version": "V3",
+  "status": "独立复验通过",
+  "release_ready": true,
+  "verified_commit": "c44d70e7cf6f8e57d48e985e557eb2abdc1fe722",
+  "code_commits": {
+    "V1": "77c500ab6df91c525477fe2f4b12cb6b9e113dea",
+    "final": "c44d70e7cf6f8e57d48e985e557eb2abdc1fe722"
+  },
+  "demo": "examples/collar.obj",
+  "run": "python3 mesh_hem.py examples/collar.obj --allow-boundary",
+  "demand_evidence": "README.md",
+  "review": "REVIEW.md",
+  "verified_result": "36 面接管的两个开口各有 12 条边，半扭转带给出可沿原面验证的矛盾环。",
+  "reviewers": [
+    "/root",
+    "/root/audit_method"
+  ]
+}

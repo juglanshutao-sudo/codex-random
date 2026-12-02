@@ -1,0 +1,532 @@
+{
+  "python": "3.12.14",
+  "results": [
+    {
+      "slot": "P01",
+      "revision": "ee5919900010773ac914510d284f76d9d68c6a3a",
+      "project": "node-verdict--4326--p01",
+      "commands": [
+        {
+          "command": "python3 -B -m unittest -v",
+          "exit_code": 0,
+          "output_sha256": "f887999dab1facbb720e3c8384e74d52c9e052023f95191b576a9281057652c4",
+          "tail": "test_midpoints_agree_with_independent_cardinals (test_certify.ContinuousBounds.test_midpoints_agree_with_independent_cardinals) ... ok\ntest_quadratic_exact_maximum (test_certify.ContinuousBounds.test_quadratic_exact_maximum) ... ok\ntest_classic_product_oracle (test_interpolate.Interpolation.test_classic_product_oracle) ... ok\ntest_cubic (test_interpolate.Interpolation.test_cubic) ... ok\ntest_input_errors (test_interpolate.Interpolation.test_input_errors) ... ok\ntest_node_recovery_and_nearby_values (test_interpolate.Interpolation.test_node_recovery_and_nearby_values) ... ok\ntest_signed_noise_and_constant_direction (test_interpolate.Interpolation.test_signed_noise_and_constant_direction) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.029s\n\nOK"
+        },
+        {
+          "command": "python3 experiment.py reproduced",
+          "exit_code": 0,
+          "output_sha256": "9fee0b65a76a26e2ccd6e509d60257d3a5b76b8473d3374efc21dc6593b66b36",
+          "tail": "{\n  \"H1\": {\n    \"supported\": true,\n    \"uniform_edge_ratio\": 246.02495669721372,\n    \"lobatto_edge_ratio\": 0.038748807385061444\n  },\n  \"H2\": {\n    \"supported\": true,\n    \"lambda_ratio\": 46176.579464749244,\n    \"aligned_relative_error\": {\n      \"uniform\": 0.0,\n      \"lobatto\": 0.0\n    }\n  },\n  \"H3\": {\n    \"supported\": true,\n    \"bias_gain\": {\n      \"uniform\": 1.000000000004619,\n      \"lobatto\": 1.0000000000000002\n    }\n  }\n}"
+        },
+        {
+          "command": "python3 certify.py 24 > reproduced/continuous.json",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        },
+        {
+          "command": "diff -qr evidence reproduced",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P02",
+      "revision": "ee5919900010773ac914510d284f76d9d68c6a3a",
+      "project": "poisson-bench--4326--p02",
+      "commands": [
+        {
+          "command": "python3 verify.py",
+          "exit_code": 0,
+          "output_sha256": "685f7941983355b59dcc13a76ff13200803ee9c78e4d1ec5340699f73ac984cb",
+          "tail": "✔ unequal spacing: mode oracle and both converged solvers agree with dense elimination (10.949984ms)\n✔ first SOR sweep uses the new west neighbor; Jacobi uses zero initial neighbors (0.398607ms)\n✔ relative residual stops at its first crossing; final trace agrees with the field (4.710586ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 22.69595\nCLI: one-sweep mode, exhausted budget and five rejected inputs passed.\nruns.csv: 11 rows reproduced.\ntraces.csv: 286 rows reproduced.\nAll published checks, CSV-based decisions and a capped counterfactual verified.\nReproduced all 48 post-protocol relaxation trials and their error bounds."
+        },
+        {
+          "command": "node bench.mjs sensitivity > fresh.csv",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        },
+        {
+          "command": "cmp fresh.csv evidence/relaxation.csv",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P03",
+      "revision": "ee5919900010773ac914510d284f76d9d68c6a3a",
+      "project": "intermittent-desk--4326--p03",
+      "commands": [
+        {
+          "command": "python3 -B -m unittest -v",
+          "exit_code": 0,
+          "output_sha256": "e75c093af0028c302a434cf8525be7c606eea442440480c4a0a6bd501ada959b",
+          "tail": "test_first_sale_and_interval (test_desk.ForecastTests.test_first_sale_and_interval) ... ok\ntest_lookahead (test_desk.ForecastTests.test_lookahead) ... ok\ntest_zero_and_frozen_origins (test_desk.ForecastTests.test_zero_and_frozen_origins) ... ok\ntest_csv_contract (test_io.Checks.test_csv_contract) ... ok\ntest_prefix_refit (test_io.Checks.test_prefix_refit) ... ok\ntest_small_windows (test_io.Checks.test_small_windows) ... ok\ntest_distribution_matches_short_path_enumeration (test_policy.PlanningCosts.test_distribution_matches_short_path_enumeration) ... ok\ntest_quantile_minimizes_cost_over_all_plans (test_policy.PlanningCosts.test_quantile_minimizes_cost_over_all_plans) ... ok\ntest_warmup_is_an_integer (test_policy.PlanningCosts.test_warmup_is_an_integer) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.055s\n\nOK"
+        },
+        {
+          "command": "python3 -B desk.py benchmark --out reproduced",
+          "exit_code": 0,
+          "output_sha256": "5e14b55b90e18f8201ff2c7f5ed792f30e99c6bd552b85363c3212c479b79123",
+          "tail": "128 种子 × 5 个情境 × 4 种方法\n{'hypothesis': 'H1', 'regime': 'thin', 'effect': 0.08534469033840372, 'lower': 0.0560560096912209, 'upper': 0.1113628076799383, 'passes': True}\n{'hypothesis': 'H1', 'regime': 'sporadic', 'effect': 0.07794208432267438, 'lower': 0.06821787126187225, 'upper': 0.08848801154216178, 'passes': True}\n{'hypothesis': 'H1', 'regime': 'frequent', 'effect': 0.044520323966157335, 'lower': 0.03913959469319959, 'upper': 0.05055532341508664, 'passes': True}\n{'hypothesis': 'H2', 'regime': 'retired', 'eligible': 128, 'failures': 0, 'passes': True}\n已保存 reproduced"
+        },
+        {
+          "command": "diff -qr reference reproduced",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        },
+        {
+          "command": "python3 policy.py > fresh.csv",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        },
+        {
+          "command": "cmp fresh.csv evidence/weekly-policy.csv",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P04",
+      "revision": "ee5919900010773ac914510d284f76d9d68c6a3a",
+      "project": "trellis-margin--4326--p04",
+      "commands": [
+        {
+          "command": "python3 -B -m unittest -v",
+          "exit_code": 0,
+          "output_sha256": "b54739d6ca409767db6a68aa467fcf9f4982b116f8051dd508ba80364fd6df54",
+          "tail": "test_bin_edges (test_quantized.QuantizerTests.test_bin_edges) ... ok\ntest_integrated_awgn_likelihood (test_quantized.QuantizerTests.test_integrated_awgn_likelihood) ... ok\ntest_all_words (test_trellis.TrellisTests.test_all_words) ... ok\ntest_extreme_binary64_preserves_ml (test_trellis.TrellisTests.test_extreme_binary64_preserves_ml) ... ok\ntest_invalid_inputs (test_trellis.TrellisTests.test_invalid_inputs) ... ok\ntest_lecture_vector (test_trellis.TrellisTests.test_lecture_vector) ... ok\ntest_oracle_and_sign_control (test_trellis.TrellisTests.test_oracle_and_sign_control) ... ok\ntest_paired_counts (test_trellis.TrellisTests.test_paired_counts) ... ok\ntest_replay (test_trellis.TrellisTests.test_replay) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.093s\n\nOK"
+        },
+        {
+          "command": "python3 experiment.py run --out repro",
+          "exit_code": 0,
+          "output_sha256": "53a50ead3437e652b1e8a5d7f0755365a2b1c6985573a90e941fdfb4d31264ef",
+          "tail": "_ber\": 0.18562825520833334,\n    \"soft_ber\": 0.09566243489583333,\n    \"fer_difference\": 0.27001953125,\n    \"p_one_sided\": 3.572995348007837e-118,\n    \"supported\": true\n  },\n  {\n    \"db\": 2,\n    \"frames\": 2048,\n    \"both_pass\": 1064,\n    \"both_fail\": 292,\n    \"hard_only\": 661,\n    \"soft_only\": 31,\n    \"hard_fer\": 0.46533203125,\n    \"soft_fer\": 0.15771484375,\n    \"hard_ber\": 0.07661946614583333,\n    \"soft_ber\": 0.018290201822916668,\n    \"fer_difference\": 0.3076171875,\n    \"p_one_sided\": 3.468072893079543e-155,\n    \"supported\": true\n  },\n  {\n    \"db\": 4,\n    \"frames\": 2048,\n    \"both_pass\": 1780,\n    \"both_fail\": 22,\n    \"hard_only\": 241,\n    \"soft_only\": 5,\n    \"hard_fer\": 0.12841796875,\n    \"soft_fer\": 0.01318359375,\n    \"hard_ber\": 0.013427734375,\n    \"soft_ber\": 0.0009969075520833333,\n    \"fer_difference\": 0.115234375,\n    \"p_one_sided\": 6.506996132474857e-65,\n    \"supported\": true\n  }\n]"
+        },
+        {
+          "command": "cmp repro/frames.csv evidence/frames.csv",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        },
+        {
+          "command": "python3 experiment.py replay 2 41 14",
+          "exit_code": 0,
+          "output_sha256": "ebcfa39dd241b54a62fafa1161a8db10f5f87508783d56a855ba05ee061bf881",
+          "tail": "6836880694,\n    -0.4410088701127509,\n    -1.8307961952938436,\n    -1.9632856163269188,\n    -0.050420422121148833,\n    -0.9172507607257132,\n    -1.3087856551609476,\n    0.273013504783163,\n    -2.6395810986204298,\n    1.4383245401683076,\n    -0.6388132910613745,\n    1.6612660824106726,\n    1.6232405766184297,\n    -0.008476561497096302,\n    2.3945396996921433,\n    1.2695717273346872,\n    0.771354448083698,\n    1.5006907083096053,\n    -0.012086826178766663,\n    -0.62156794818858,\n    0.7642652053648928,\n    2.604570373612097\n  ],\n  \"hard\": [\n    0,\n    1,\n    0,\n    0,\n    1,\n    0,\n    1,\n    0,\n    1,\n    1,\n    0,\n    1,\n    0,\n    1,\n    0,\n    0,\n    1,\n    1,\n    1,\n    1,\n    1,\n    0,\n    1,\n    0\n  ],\n  \"soft\": [\n    0,\n    1,\n    0,\n    0,\n    1,\n    0,\n    1,\n    1,\n    1,\n    1,\n    0,\n    1,\n    0,\n    1,\n    0,\n    0,\n    1,\n    1,\n    1,\n    1,\n    1,\n    0,\n    1,\n    0\n  ]\n}"
+        },
+        {
+          "command": "python3 quantized.py --out two-bit",
+          "exit_code": 0,
+          "output_sha256": "5cc764fd42de2caeac1d71f91422c3a48048d25c5a370e4eee0d557f4500732e",
+          "tail": "{'db': 0, 'frames': 2048, 'hard_failed': 1634, 'two_bit_failed': 1248, 'soft_failed': 1081, 'two_bit_fer': 0.609375, 'two_bit_ber': 0.11688232421875, 'weak_llr': 0.8553522786829256, 'strong_llr': 2.9065510942748154}\n{'db': 2, 'frames': 2048, 'hard_failed': 953, 'two_bit_failed': 473, 'soft_failed': 323, 'two_bit_fer': 0.23095703125, 'two_bit_ber': 0.0306396484375, 'weak_llr': 1.2996130086703184, 'strong_llr': 4.163043743653271}\n{'db': 4, 'frames': 2048, 'hard_failed': 263, 'two_bit_failed': 88, 'soft_failed': 27, 'two_bit_fer': 0.04296875, 'two_bit_ber': 0.0033976236979166665, 'weak_llr': 1.9386288522895818, 'strong_llr': 6.06469731492477}"
+        },
+        {
+          "command": "diff -qr evidence/two-bit two-bit",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P05",
+      "revision": "ee5919900010773ac914510d284f76d9d68c6a3a",
+      "project": "inv-delta--4326--p05",
+      "commands": [
+        {
+          "command": "python3 -B -m unittest discover -s tests -v",
+          "exit_code": 0,
+          "output_sha256": "8564679e1c8f0cc8693888a2e563d001dc201e34b14a5815fe775271316c38df",
+          "tail": "mpty_watch) ... ok\ntest_names_types_and_shorthands (test_delta.DeltaTests.test_names_types_and_shorthands) ... ok\ntest_numeric_words_in_a_valid_label (test_delta.DeltaTests.test_numeric_words_in_a_valid_label) ... ok\ntest_only_same_type_additions_are_rename_hints (test_delta.DeltaTests.test_only_same_type_additions_are_rename_hints) ... ok\ntest_project_confirmation_and_missing_file (test_delta.DeltaTests.test_project_confirmation_and_missing_file) ... ok\ntest_reject_malformed_row_and_conflicting_duplicate (test_delta.DeltaTests.test_reject_malformed_row_and_conflicting_duplicate) ... ok\ntest_release_flow_and_saved_json (test_delta.DeltaTests.test_release_flow_and_saved_json) ... ok\ntest_sarif_links_to_watch_and_consumers (test_delta.DeltaTests.test_sarif_links_to_watch_and_consumers) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.900s\n\nOK"
+        },
+        {
+          "command": "python3 inv_delta.py examples/cpython/python-3.12.inv examples/cpython/python-3.13.inv --format json --fail-on never > full.json",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        },
+        {
+          "command": "python3 -c \"import json; assert json.load(open('full.json'))['counts'] == json.load(open('evidence/python-full-summary.json'))['counts']\"",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P06",
+      "revision": "ee5919900010773ac914510d284f76d9d68c6a3a",
+      "project": "exif-frames--4326--p06",
+      "commands": [
+        {
+          "command": "python3 -B -m unittest -v",
+          "exit_code": 0,
+          "output_sha256": "069d334c90f0bb2aad735f56f127cf364bc2bceb985c8d2b9675666edf859f1e",
+          "tail": "test_view_refuses_changed_orientation_with_same_size (test_frames.GeometryIdentity.test_view_refuses_changed_orientation_with_same_size) ... ok\ntest_points_and_rectangles (test_frames.RasterOracle.test_points_and_rectangles) ... ok\ntest_eight_orientations (test_masks.MaskOrientation.test_eight_orientations) ... ok\ntest_single_color_and_invalid_runs (test_masks.MaskOrientation.test_single_color_and_invalid_runs) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.019s\n\nOK"
+        },
+        {
+          "command": "python3 exif_frames.py inspect examples/raw.json --photos examples/photos -o frames.json",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        },
+        {
+          "command": "python3 exif_frames.py map examples/raw.json --photos examples/photos --from raw -o display.json",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        },
+        {
+          "command": "python3 exif_frames.py map display.json --manifest frames.json --from display -o restored.json",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P07",
+      "revision": "ee5919900010773ac914510d284f76d9d68c6a3a",
+      "project": "port-paper--4326--p07",
+      "commands": [
+        {
+          "command": "python3 -B -m unittest discover -s tests -v",
+          "exit_code": 0,
+          "output_sha256": "b94a59e038a46646cc6e9e44df53c15da4455de354977931c1f88f8f944aea19",
+          "tail": "test_cli_output_and_bad_tolerance (test_coherent.Passivity.test_cli_output_and_bad_tolerance) ... ok\ntest_coherent_overlap_and_phase (test_coherent.Passivity.test_coherent_overlap_and_phase) ... ok\ntest_three_encodings (test_core.Core.test_three_encodings) ... ok\ntest_archive_and_threshold_equality (test_workflow.Cli.test_archive_and_threshold_equality) ... ok\ntest_failure_leaves_no_bundle (test_workflow.Cli.test_failure_leaves_no_bundle) ... ok\ntest_measured_witnesses (test_workflow.Cli.test_measured_witnesses) ... ok\ntest_active_reflection (test_workflow.Formats.test_active_reflection) ... ok\ntest_defaults_units_comments (test_workflow.Formats.test_defaults_units_comments) ... ok\ntest_rejections (test_workflow.Formats.test_rejections) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.372s\n\nOK"
+        },
+        {
+          "command": "python3 portpaper.py fixtures/thru-100-excerpt.s2p result --passivity-tol 0.001",
+          "exit_code": 0,
+          "output_sha256": "e935325b180f9c4503579a5ca610189d3371926c1128de37b5d40381f69f9fc1",
+          "tail": "101 个频点，48 条越限记录。测量单写入 result"
+        },
+        {
+          "command": "cmp result/passivity.csv evidence/passivity.csv",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P08",
+      "revision": "ee5919900010773ac914510d284f76d9d68c6a3a",
+      "project": "seam-atlas--4326--p08",
+      "commands": [
+        {
+          "command": "python3 -B -m unittest discover -s tests -v",
+          "exit_code": 0,
+          "output_sha256": "2f6b894b099eb70ec6b2f3dfd1ac44a972fd3e439008b9806f0c4d09a71ae7aa",
+          "tail": "ounds.ArcBounds.test_full_circle_and_empty) ... ok\ntest_altitude (test_core.SeamTests.test_altitude) ... ok\ntest_rfc_and_reverse (test_core.SeamTests.test_rfc_and_reverse) ... ok\ntest_seam_walk (test_core.SeamTests.test_seam_walk) ... ok\ntest_touch_and_start (test_core.SeamTests.test_touch_and_start) ... ok\ntest_bundle_publish_and_reject (test_exchange.ExchangeTests.test_bundle_publish_and_reject) ... ok\ntest_collections_and_numeric_fidelity (test_exchange.ExchangeTests.test_collections_and_numeric_fidelity) ... ok\ntest_original_observations_and_properties (test_exchange.ExchangeTests.test_original_observations_and_properties) ... ok\ntest_reconstruction (test_exchange.ExchangeTests.test_reconstruction) ... ok\ntest_reject_bad_inputs (test_exchange.ExchangeTests.test_reject_bad_inputs) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.298s\n\nOK"
+        },
+        {
+          "command": "python3 seam_atlas.py fixtures/kilo.geojson cut --bbox",
+          "exit_code": 0,
+          "output_sha256": "e2741fa97c34600dd2690442b711e1fd99a33a5e49a5d4345a949f624f085486",
+          "tail": "1 条输入线 → 2 个片段，1 个切点"
+        },
+        {
+          "command": "python3 -c \"import json; assert 'bbox' in json.load(open('cut/geometry.geojson'))\"",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P09",
+      "revision": "ee5919900010773ac914510d284f76d9d68c6a3a",
+      "project": "fourfold-gift--4326--p09",
+      "commands": [
+        {
+          "command": "node tests/engine.mjs",
+          "exit_code": 0,
+          "output_sha256": "dfa1294200c083e4a9eba906be7bd5b0294cadf2f74efee6330dc6ce5747e13d",
+          "tail": "PASS 1820 distinct quartets, all 10 lines, forced win/avoid loss, illegal histories, JSON roundtrip.\nfour-gifts.json give — \nfull-draw.json end — \ngold-line.json end 0 A1 A2 A3 A4 / 麦金、素面\nred-line.json end 1 A1 A2 A3 A4 / 朱红、素面"
+        },
+        {
+          "command": "node tests/endgames.mjs",
+          "exit_code": 0,
+          "output_sha256": "96cfdf34ce808b035c3f2ccd7ba03e96db3195231ec9b4d209e9516fb3adfec5",
+          "tail": "PASS independent minimax agrees on every legal action in 174 reachable nonterminal late positions and 386 action comparisons.\nFour-gift fixture exact outcomes for the giver: [[3,-1],[8,-1],[13,1],[15,-1]]"
+        },
+        {
+          "command": "python3 -B tests/browser.py",
+          "exit_code": 0,
+          "output_sha256": "d74e81477c6bc94f77312182c85fb0a3c6d825a6dbf13fae309b1aac54a96d2d",
+          "tail": "Chromium 156.0.8078.79\nPASS keyboard selection + human/CPU gift, place, gift\nPASS close/reopen, downloaded JSON, replay backward/forward\nPASS UI completes both player wins, winning evidence, full 32-action draw, illegal import recovery\nPASS exact advice shows winning continuation; human beats CPU with #13, loses with #15 after a delayed reply\nPASS actual exported file import, example loading, phone touch, 390px width"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P10",
+      "revision": "ee5919900010773ac914510d284f76d9d68c6a3a",
+      "project": "current-etch--4326--p10",
+      "commands": [
+        {
+          "command": "node tests/core.cjs",
+          "exit_code": 0,
+          "output_sha256": "cc362029a1675b0e7f0be9fb0efa26b91c218dcc9fc923efed754403dcbc3a81",
+          "tail": "{\n  \"straightEndpoints\": [\n    [\n      0.9999999999999822,\n      45\n    ],\n    [\n      98.9999999999999,\n      45\n    ]\n  ],\n  \"circleRadialError\": 0.00003149748928876761,\n  \"paths\": 108,\n  \"points\": 8372,\n  \"minimumSampleGap\": 4,\n  \"seed42\": \"00ff81fbd16ecdb3840486e00d2c83cca6b724f7ac59ffc41d44b4e3f1e34109\"\n}"
+        },
+        {
+          "command": "node tests/plot.cjs",
+          "exit_code": 0,
+          "output_sha256": "0f2fcd8fa0935652adf6b7d9c6b83392f8fa254e7e074522990c47564fd8171a",
+          "tail": "[\n  {\n    \"seed\": 42,\n    \"field\": \"confluence\",\n    \"spacing\": 5,\n    \"inkPaths\": [\n      93,\n      50\n    ],\n    \"beforeMM\": 9073.192262503726,\n    \"afterMM\": 966.125176045329\n  },\n  {\n    \"seed\": 0,\n    \"field\": \"gyre\",\n    \"spacing\": 3,\n    \"inkPaths\": [\n      180,\n      63\n    ],\n    \"beforeMM\": 15507.591988422502,\n    \"afterMM\": 1453.8188238131966\n  },\n  {\n    \"seed\": 999999,\n    \"field\": \"shear\",\n    \"spacing\": 10,\n    \"inkPaths\": [\n      46,\n      39\n    ],\n    \"beforeMM\": 5469.509933430576,\n    \"afterMM\": 803.6446394541332\n  }\n]"
+        },
+        {
+          "command": "python3 -B tests/browser.py",
+          "exit_code": 0,
+          "output_sha256": "894305ff0384b63b7466747cc60b523a29b179b0e06b32cb4241888d751453eb",
+          "tail": "ET / HTTP/1.1\" 304 -\n127.0.0.1 - - [02/Dec/2026 02:00:45] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [02/Dec/2026 02:00:45] \"GET /engine.js HTTP/1.1\" 200 -\n127.0.0.1 - - [02/Dec/2026 02:00:45] \"GET /plate.js HTTP/1.1\" 200 -\n127.0.0.1 - - [02/Dec/2026 02:00:45] \"GET /style.css HTTP/1.1\" 200 -\n127.0.0.1 - - [02/Dec/2026 02:00:45] \"GET /plot.js HTTP/1.1\" 200 -\n127.0.0.1 - - [02/Dec/2026 02:00:45] \"GET /studio.js HTTP/1.1\" 200 -\n{\n  \"chromium\": \"156.0.8078.79\",\n  \"desktop\": [\n    1366,\n    850\n  ],\n  \"mobile\": [\n    390,\n    844\n  ],\n  \"invalidImportRetainsPreviewSelectionStorage\": [\n    \"missingMetadata\",\n    \"malformedXML\",\n    \"arrayField\",\n    \"arrayInk\"\n  ],\n  \"inkPaths\": 108,\n  \"penLayerStrokes\": [\n    93,\n    50\n  ],\n  \"penFileReplayByteIdentical\": true,\n  \"exportBytes\": 121278,\n  \"reimportByteIdentical\": true,\n  \"sha256\": \"1dc248d9b051e2398baeb8d555df60459f6b495f525d980a49b0f260ce5e4827\"\n}"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P11",
+      "revision": "ee5919900010773ac914510d284f76d9d68c6a3a",
+      "project": "running-thread--4326--p11",
+      "commands": [
+        {
+          "command": "node tests/core.cjs",
+          "exit_code": 0,
+          "output_sha256": "963d9ab0ac75457a5c09bbf34d9b5c251d0a871f9eeef28b4d2e7860dd54702e",
+          "tail": "3 个手算边界通过；784 组针谱独立回读、平面图欧拉特征对照通过；输入与 A4 单位检查通过。\n784 组往返施工 TXT 独立回读，奇数道出针→入针倒序、单调性与全部正面针位置通过。\n名称 XML 非法码点、配对失效的代理项与 40/41 字边界验证通过。"
+        },
+        {
+          "command": "python3 tests/printcheck.py",
+          "exit_code": 0,
+          "output_sha256": "9c47035e6204e47c002d88e3111adb1fec4cfc9f8a929ffbfef7b4063bf88034",
+          "tail": "Inkscape PDF → PyMuPDF：1 页，210.000 × 297.000 mm；独立读取 338 条 5 mm 成品针段，1 条 50 mm 标尺。\n40 字中文标题完整回读，实际墨迹所在行位于 14.00 至 182.34 mm，未越 A4 右边界。"
+        },
+        {
+          "command": "python3 -B tests/browser.py",
+          "exit_code": 0,
+          "output_sha256": "0231d8a0194aba408f4b855cb875a51f56b2c6f5606d4239e79bf05898af1c74",
+          "tail": "同向/往返路线切换、翻针方向、旧稿缺省、进度和路线保存重开、TXT 下载复验通过。\n桌面/390px 编辑、区域面积、施工进度刷新及单线失效、输入错误恢复、稿件导入导出、A4 SVG 物理单位及逐针长度、TXT 回读全部通过。"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P12",
+      "revision": "ee5919900010773ac914510d284f76d9d68c6a3a",
+      "project": "overlap-court--4326--p12",
+      "commands": [
+        {
+          "command": "python3 -B -m unittest discover -s tests -v",
+          "exit_code": 0,
+          "output_sha256": "778394685cd873dff669c2aae4a538e806d9d68123772c0025dbb8cd22490891",
+          "tail": "nd_unicode (test_court.CriticalPairs.test_empty_and_unicode) ... ok\ntest_equal_lhs_and_identical_rules (test_court.CriticalPairs.test_equal_lhs_and_identical_rules) ... ok\ntest_interior_both_orders (test_court.CriticalPairs.test_interior_both_orders) ... ok\ntest_pair_can_join_and_have_distinct_normal_descendants (test_court.CriticalPairs.test_pair_can_join_and_have_distinct_normal_descendants) ... ok\ntest_repeated_inclusions (test_court.CriticalPairs.test_repeated_inclusions) ... ok\ntest_utf8_transport_and_scalar_values (test_court.CriticalPairs.test_utf8_transport_and_scalar_values) ... ok\ntest_witness_takes_precedence_over_unknown (test_court.CriticalPairs.test_witness_takes_precedence_over_unknown) ... ok\ntest_word_and_its_budget (test_court.CriticalPairs.test_word_and_its_budget) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 1.380s\n\nOK"
+        },
+        {
+          "command": "python3 court.py check fixtures/diamond.json --proof > proof.json",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        },
+        {
+          "command": "python3 court.py verify fixtures/diamond.json proof.json",
+          "exit_code": 0,
+          "output_sha256": "374d662142624b5c4707679b25a9c11c3a0ecc086c7b622447acef58ca60d4cb",
+          "tail": "{\"verified\": true, \"claim\": \"confluent\", \"diagrams\": 1}"
+        },
+        {
+          "command": "python3 court.py verify fixtures/coco-self.json evidence/self.proof.json",
+          "exit_code": 0,
+          "output_sha256": "036da0334f9d3bc76fc3b7b1386451fcfc8f800a1e71069c78df7728cbbd8916",
+          "tail": "{\"verified\": true, \"claim\": \"nonconfluent\", \"diagrams\": 1}"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P13",
+      "revision": "ee5919900010773ac914510d284f76d9d68c6a3a",
+      "project": "topic-lantern--4326--p13",
+      "commands": [
+        {
+          "command": "python3 -B -m unittest discover -s tests -v",
+          "exit_code": 0,
+          "output_sha256": "90930393b03c283896f9cd266bb40736d0924d34a066f7dcd8c44d3af4f26865",
+          "tail": "test_cli_errors_and_recovery (test_lantern.LanternTests.test_cli_errors_and_recovery) ... ok\ntest_corrupt_model (test_lantern.LanternTests.test_corrupt_model) ... ok\ntest_empty_unknown_and_stopwords (test_lantern.LanternTests.test_empty_unknown_and_stopwords) ... ok\ntest_frozen_edition (test_lantern.LanternTests.test_frozen_edition) ... ok\ntest_independent_mini_corpus_and_edit (test_lantern.LanternTests.test_independent_mini_corpus_and_edit) ... ok\ntest_invalid_inputs (test_lantern.LanternTests.test_invalid_inputs) ... ok\ntest_swapped_topics_and_vocabulary (test_stability.Matching.test_swapped_topics_and_vocabulary) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 5.617s\n\nOK"
+        },
+        {
+          "command": "python3 lantern.py fit fixtures/federalist.jsonl reproduced",
+          "exit_code": 0,
+          "output_sha256": "7238893a9885c225f449d17d6aea122f0645937579dbabad48e4584fe2bf8359",
+          "tail": "eline_relative_error\": 0.9855482326763529\n    },\n    \"F75\": {\n      \"paragraphs\": 7,\n      \"relative_error\": 0.9460305203378253,\n      \"baseline_relative_error\": 0.9614809420476498\n    },\n    \"F80\": {\n      \"paragraphs\": 10,\n      \"relative_error\": 0.9603893422304832,\n      \"baseline_relative_error\": 0.9715962247902223\n    },\n    \"F85\": {\n      \"paragraphs\": 10,\n      \"relative_error\": 0.9759876019214252,\n      \"baseline_relative_error\": 0.9815523406041031\n    }\n  },\n  \"model_sha256\": \"fbb9137277814f6d41fbe703ab75fa3b9b230c05913bbfe1616350ca2e02f7b4\",\n  \"corpus_sha256\": \"ff6fe2ee132a08318d4ae646a062ff6f421c83db2bcea12438b46ca355406a54\",\n  \"seed\": 1301,\n  \"topics\": 6,\n  \"train_paragraphs\": 628,\n  \"train_groups\": 67,\n  \"holdout_groups\": 17,\n  \"vocabulary\": 1600,\n  \"fit\": {\n    \"iterations\": 336,\n    \"converged\": true\n  },\n  \"baseline_fit\": {\n    \"iterations\": 7,\n    \"converged\": true\n  }\n}"
+        },
+        {
+          "command": "diff -qr evidence/edition reproduced",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        },
+        {
+          "command": "python3 lantern.py predict reproduced/model.json.gz --input fixtures/unseen.jsonl > projections.jsonl",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        },
+        {
+          "command": "cmp projections.jsonl evidence/new-projections.jsonl",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        },
+        {
+          "command": "python3 stability.py fixtures/federalist.jsonl reproduced > stability.json",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        },
+        {
+          "command": "cmp stability.json evidence/stability.json",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P14",
+      "revision": "ee5919900010773ac914510d284f76d9d68c6a3a",
+      "project": "stable-pair--4326--p14",
+      "commands": [
+        {
+          "command": "python3 -B -m unittest discover -s tests -v",
+          "exit_code": 0,
+          "output_sha256": "39a158cb3a73e1a1761b21d4bf1ef97f3f005954fb10a38b020b52624f15f7ea",
+          "tail": "ncomplete_two_by_two_market (test_matching.MatchingTests.test_every_incomplete_two_by_two_market) ... ok\ntest_invalid_profiles_and_allocations (test_matching.MatchingTests.test_invalid_profiles_and_allocations) ... ok\ntest_two_extremes_and_all_witnesses (test_matching.MatchingTests.test_two_extremes_and_all_witnesses) ... ok\ntest_unequal_empty_and_same_name_across_sides (test_matching.MatchingTests.test_unequal_empty_and_same_name_across_sides) ... ok\ntest_all_two_by_two (test_partners.PartnerTests.test_all_two_by_two) ... ok\ntest_irregular_markets (test_partners.PartnerTests.test_irregular_markets) ... ok\ntest_outside_enumeration_bound (test_partners.PartnerTests.test_outside_enumeration_bound) ... ok\ntest_rank_gap_and_interior (test_partners.PartnerTests.test_rank_gap_and_interior) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.466s\n\nOK"
+        },
+        {
+          "command": "python3 stable_pair.py partners fixtures/partner-gap.json A --side left > partners.json",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        },
+        {
+          "command": "cmp partners.json evidence/partners.json",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P15",
+      "revision": "ee5919900010773ac914510d284f76d9d68c6a3a",
+      "project": "pin-register--4326--p15",
+      "commands": [
+        {
+          "command": "python3 -B -m unittest discover -s tests -v",
+          "exit_code": 0,
+          "output_sha256": "d09d287d4be209daeebe82579ce31ff47a7906de9d2b7b40f1699ab9d87f7f0d",
+          "tail": "mplete_trace) ... ok\ntest_invalid_checks_do_not_publish_wave (test_checks.ExpectationTests.test_invalid_checks_do_not_publish_wave) ... ok\ntest_sampling_witness_and_earliest_phase (test_checks.ExpectationTests.test_sampling_witness_and_earliest_phase) ... ok\ntest_command_and_invalid_output_preservation (test_sim.Simulation.test_command_and_invalid_output_preservation) ... ok\ntest_cycle_path_excludes_downstream (test_sim.Simulation.test_cycle_path_excludes_downstream) ... ok\ntest_decade_against_arithmetic (test_sim.Simulation.test_decade_against_arithmetic) ... ok\ntest_diagnostics (test_sim.Simulation.test_diagnostics) ... ok\ntest_no_register_logic (test_sim.Simulation.test_no_register_logic) ... ok\ntest_ring_all_declaration_orders (test_sim.Simulation.test_ring_all_declaration_orders) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.720s\n\nOK"
+        },
+        {
+          "command": "python3 beat.py examples/decade.net examples/decade.json --vcd counter.vcd > counter.csv",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        },
+        {
+          "command": "cmp counter.csv evidence/decade.csv",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        },
+        {
+          "command": "python3 tests/read_wave.py counter.csv counter.vcd",
+          "exit_code": 0,
+          "output_sha256": "d19c66f5a3a7d5591138e0a1ce7816093f1c06b532a68e7737c57db0dc179a50",
+          "tail": "counter.vcd: 18 signals, 34 phases, final fall 170 ns; matched"
+        },
+        {
+          "command": "python3 tests/hdl_reference.py",
+          "exit_code": 0,
+          "output_sha256": "b1ee37e6f246b1eaf3014ae07066e065568fff9e68456fe796b0fad56e34f5c2",
+          "tail": "Amaranth 0.5.8: 256 ticks; 512 phases per circuit; 4 counter bits + 3 ring bits matched"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P16",
+      "revision": "ee5919900010773ac914510d284f76d9d68c6a3a",
+      "project": "wick-press--4326--p16",
+      "commands": [
+        {
+          "command": "node tests/probe.cjs --full",
+          "exit_code": 0,
+          "output_sha256": "5a63a8a870106ea296819306db73460de978ca807954bd0536c264ca6b0f84ed",
+          "tail": "1679616 个六色四位有序对与逐珠划销法一致。论文重复色样例精确 1、异位 2。"
+        },
+        {
+          "command": "node tests/game.cjs",
+          "exit_code": 0,
+          "output_sha256": "c6cc28188d869937ade4f13ba509ccc57fbb3831045216a17e16054998089966",
+          "tail": "种子极值、重复色、胜负八幕、胜后续写、三类记录篡改、非法码及候选分桶通过。\n七候选难例：候选内最坏剩 2，候选外探针 1462 将七种可能完全分开；公开分支总数与候选池一致。"
+        },
+        {
+          "command": "node tests/strategies.cjs > strategies.json",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        },
+        {
+          "command": "cmp strategies.json evidence/strategies.json",
+          "exit_code": 0,
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tail": ""
+        },
+        {
+          "command": "python3 -B tests/browser.py",
+          "exit_code": 0,
+          "output_sha256": "6c4369893c6a0295a1f887bebab65511b3f2fc0c85826b22ce0bd0cc021ee4a3",
+          "tail": "桌面/390px 完整四幕胜局、八幕败局、提示、草稿及终局重开、导出验证、坏存档、逐幕回放通过。\n原生 Enter 排珠及选位、满草稿回改不耗幕、数字填满转提交焦点、390×844 触屏双次提交的近端反馈、256 项候选分支和 44 项分桶通过。"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "environment": {
+    "platform": "Linux x86_64",
+    "node": "v24.22.3",
+    "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+    "python_dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "scikit-learn": "1.8.0",
+      "Pillow": "13.0.0",
+      "playwright": "1.62.0",
+      "PyMuPDF": "1.26.6",
+      "pyvcd": "0.4.1",
+      "amaranth": "0.5.8"
+    }
+  }
+}

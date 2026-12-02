@@ -1,0 +1,23 @@
+{
+  "id": "20261201-13021313-P02",
+  "title": "倒排表的交叉点 · Posting Run",
+  "category": "G",
+  "purpose": "量化固定基数倒排表的空间与短区间读取量如何随簇占比变化",
+  "mechanism": "相同页目录下的差分 ULEB128 与填充/字面包位图编码、配对查询、重编号负对照",
+  "status": "已完成并通过独立复验",
+  "version": "3.0",
+  "keywords": [
+    "倒排表",
+    "游程编码",
+    "可复现实验",
+    "范围检索"
+  ],
+  "directory": "posting-run--13021313--p02",
+  "run": "experiment.py",
+  "demo": "evidence/summary.txt",
+  "project_id": "20261201-13021313-P02",
+  "batch_id": "20261201-13021313",
+  "core_mechanism": "相同页目录下的差分 ULEB128 与填充/字面包位图编码、配对查询、重编号负对照",
+  "source_commit": "89f48d21674477f5355a5982dbafae7f8d60c551",
+  "review": "reviews/final.md"
+}

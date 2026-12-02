@@ -73,3 +73,5 @@ python -B probe_v0.py > my-v0.csv
 4. June Kim 的制谱页面提供 MIDI 导入、音格操作、同音间距提示、A4 和 SVG 输出。它更适合直接点格录音。此项目用文件修订、硬锁和逐音还原换取可重复检查的工作流。查阅了公开界面控件与使用说明。[Music Box Strip Maker](https://apps.junho85.pe.kr/music-box-strip/)
 
 批次 20261202-52f415bb，负责人 P06。源码、原创《灯尽》、示例及由它产生的输出依项目 MIT 许可证提供。依赖通过包管理器单独安装，ReportLab 用于 PDF 输出，PyMuPDF 只用于验证 PDF。
+
+V2 在每页纸谱和校准券上印曲名、允许时移的上限和由该次排谱计算的短标识。量尺和孔位仍使用原尺寸。V3 新增 `python -B stripwright.py frontier examples/lantern.json`，按每个时移上限实际求最优排谱，仅在可保留孔数或节奏偏差变化时列一行；编曲者可以先从表中选折衷，再用 render --cap 试听。示例谱在零窗口下保留 22 孔，首次能保留 24 孔的窗口为一格。[实际选项](evidence/v3-options.json) · [实寸与重开检验](evidence/v3-tests.txt)
