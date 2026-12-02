@@ -37,7 +37,9 @@
   "run": "python3 relay.py plan --count 193 --cap 32 --rate .05 --rho .75",
   "demo": "evidence/calibration.csv",
   "evidence": [
-    "evidence/calibration.csv"
+    "evidence/calibration.csv",
+    "evidence/conditions.csv",
+    "evidence/paired_trials.csv"
   ],
   "research_conclusion": "6/6 个高相关条件节省 10.87%–34.97%；增加独立历史参数估计与有限批次近并列的精确规划。",
   "implementation_commit": "f2c334c4212118a3924009174b7e5906b06214c2",

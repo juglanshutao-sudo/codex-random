@@ -37,7 +37,9 @@
   "run": "python3 -B bench.py",
   "demo": "evidence/optimal.txt",
   "evidence": [
-    "evidence/optimal.txt"
+    "evidence/optimal.txt",
+    "evidence/v3-audit.json",
+    "evidence/suite.json.gz"
   ],
   "research_conclusion": "九个稀有条件通过原门槛，理论界解释这一保证；第五种倾斜对三个均值门槛条件再降标准误差 18.11%–20.20%。",
   "implementation_commit": "ba47b527cc374c46617882b55f6efbf1e97954f5",

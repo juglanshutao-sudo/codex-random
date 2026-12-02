@@ -23,10 +23,12 @@
   "status": "独立复验通过",
   "version": "V3",
   "review": "reviews/README.md",
-  "run": "见 README 的离线训练与修补命令",
+  "run": "python3 patchkiln.py restore evidence/damaged.png evidence/mask.png examples/model.npz result.png",
   "demo": "evidence/block-detail.png",
   "evidence": [
-    "evidence/block-detail.png"
+    "evidence/block-detail.png",
+    "evidence/benchmark.json",
+    "evidence/comparison.png"
   ],
   "research_conclusion": null,
   "implementation_commit": "1502273eba388d63bbeec7d27654dd9e278f2c8c",
@@ -35,6 +37,7 @@
     "research_methods"
   ],
   "final_reviewers": [
+    "p08",
     "p11"
   ]
 }

@@ -37,7 +37,9 @@
   "run": "python3 sandpile.py examples/reversal.json",
   "demo": "evidence/reversal.png",
   "evidence": [
-    "evidence/reversal.png"
+    "evidence/reversal.png",
+    "evidence/equilibrium.json",
+    "evidence/oracle.json"
   ],
   "research_conclusion": "登记的 3 个尺寸中 2 个达到 2% 门槛，独立平衡抽样中为 1 个；生成树与再生盘的双射经独立穷举复验。",
   "implementation_commit": "3889ed46cfcc33b531b650cc5fd482b58b8cf408",

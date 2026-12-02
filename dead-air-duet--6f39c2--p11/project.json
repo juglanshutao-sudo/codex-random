@@ -1,0 +1,41 @@
+{
+  "slot": "P11",
+  "project_id": "20261201-6f39c2-P11",
+  "name": "沉默电台双人案",
+  "project_path": "dead-air-duet--6f39c2--p11",
+  "purpose": "两位玩家各持一份残缺的档案，共同找回五段留声筒的播放次序。",
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "category": "B",
+  "discipline": "纸本合作推理",
+  "core_mechanism": "枚举排列并按角色证词筛选信息集；根据可证真/假/未知生成电报答复，两个信息集的交集锁定次序。",
+  "main_user_action": "依据各自的约束卡，轮流选择有限种电报提问，对照对方可证明的答复填写播出单。",
+  "inputs_outputs": "双角色线索、提问→双份可分发角色纸、行动记录、结算页及可复验唯一次序",
+  "owner": "/root/p11",
+  "is_research": false,
+  "demand_source": "娱乐作品；上述三款合作游戏提供互补信息与限次提示的对照。",
+  "references": [
+    "https://keeptalkinggame.com/presskit/sheet.php?p=keep_talking_and_nobody_explodes",
+    "https://www.asmodeenordics.com/product/hanabi/",
+    "https://store.steampowered.com/app/582500/We_Were_Here/"
+  ],
+  "status": "独立复验通过",
+  "version": "V3",
+  "review": "reviews/README.md",
+  "run": "阅读规则并分别打开两份角色册",
+  "demo": "print/last-ferry/00-rules.pdf",
+  "evidence": [
+    "print/last-ferry/00-rules.pdf",
+    "evidence/policies.json",
+    "evidence/print-check-v3.txt"
+  ],
+  "research_conclusion": null,
+  "implementation_commit": "5b1ec9a66d44a3c51bcd3b381544c16558345bde",
+  "v1_review_commit": "c461eafb503d3195679253f502f23f0b77922600",
+  "reviewers": [
+    "p12"
+  ],
+  "final_reviewers": [
+    "p12"
+  ]
+}

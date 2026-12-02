@@ -22,10 +22,12 @@
   "status": "独立复验通过",
   "version": "V3",
   "review": "reviews/README.md",
-  "run": "python3 epw_gaps.py examples/month-seam.epw",
+  "run": "python3 epw_gaps.py examples/month-seam.epw --fields dry_bulb,global_horizontal,wind_speed",
   "demo": "examples/audit.txt",
   "evidence": [
-    "examples/audit.txt"
+    "examples/audit.txt",
+    "evidence/phoenix.json",
+    "evidence/damage.json"
   ],
   "research_conclusion": null,
   "implementation_commit": "8abbfd8e46892c2993dfef96373ee67c30af9260",

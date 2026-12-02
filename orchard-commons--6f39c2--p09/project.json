@@ -22,10 +22,13 @@
   "status": "独立复验通过",
   "version": "V3",
   "review": "reviews/README.md",
-  "run": "在浏览器打开 index.html",
+  "run": "在项目目录运行 python3 -m http.server 8000 --bind 127.0.0.1，浏览器打开 http://127.0.0.1:8000/",
   "demo": "index.html",
   "evidence": [
-    "index.html"
+    "index.html",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/browser-v3.txt"
   ],
   "research_conclusion": null,
   "implementation_commit": "dfdac0c0b1609f54e1f17a00daacb9c99bcc8fd9",

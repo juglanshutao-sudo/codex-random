@@ -37,9 +37,11 @@
   "run": "python3 atlas.py solve 4 10 22 --distinct",
   "demo": "evidence/stock-irregular.json",
   "evidence": [
-    "evidence/stock-irregular.json"
+    "evidence/stock-irregular.json",
+    "evidence/study.json",
+    "evidence/stock-uniform.json"
   ],
-  "research_conclusion": "377 个可行预算验证边权对偶；均匀多重库存仍保持优势，不均匀库存有显式反例。",
+  "research_conclusion": "377 个可行预算验证对偶，48,187 对边权全部一致；均匀多重库存仍保持优势，不均匀库存有显式反例。",
   "implementation_commit": "f3e6ec908dfd86c0bee4d828e5d1956718cff6f0",
   "v1_review_commit": "370e8278ff92997f138c33c78c665845073e24c8",
   "reviewers": [
