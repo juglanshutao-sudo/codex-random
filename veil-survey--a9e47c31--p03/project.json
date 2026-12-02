@@ -15,7 +15,7 @@
   "claim_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
   "status": "已通过独立评审与复验",
   "version": "V3",
-  "run": "python3 veil.py --help",
+  "run": "python3 veil.py case --ratio 2 --n 4 --p 1/2 --arm low-yes --counts",
   "demo": "evidence/comparison.txt",
   "review": "docs/review-p01.md",
   "reviews": [

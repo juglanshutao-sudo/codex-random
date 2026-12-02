@@ -22,7 +22,7 @@
   "evidence": "evidence/proj-verification.json",
   "entrypoint": "python3 btree_map.py PATH --verify",
   "verified_parser_sha256": "5ec9df78e080e3f4af261e305d0e7366da89d0deb332f49be021288664e47361",
-  "run": "python3 btree_map.py path/to/database.db --verify",
+  "run": "python3 examples/make_fixture.py demo.db && python3 btree_map.py demo.db --verify",
   "demo": "evidence/proj-verification.json",
   "reviews": [
     "docs/review-p07.md"
