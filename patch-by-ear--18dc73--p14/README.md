@@ -75,3 +75,9 @@ torchsynth 公开的渲染接口让合成音与对应潜在参数成对返回。
 Magenta DDSP 以基频、幅度和谐波分布控制谐波合成器。这里保留可编辑、可重新渲染的控制输出。音源与回归器均为本项目独立实现。[DDSP 项目](https://github.com/magenta/ddsp)
 
 P14 负责人负责本项目。源文件分工为 `instrument.py` 合成与 PCM，`matcher.py` 特征与拒答，`train.py` 训练和实验，`patch.py` 用户入口。项目状态与审查入口见 [项目元数据](project.json) 和 [阶段记录](docs/development.md)。
+
+### 背景噪声下的弃权
+
+使用 `OPENBLAS_NUM_THREADS=1 python -B noise_study.py` 可对 48 组新预设运行配对压力试验。每组保持音符、控制参数、相位和噪声实现不变，只改变噪声幅度，量化至与实际入口相同的 PCM16。无噪声与 60 dB 时各接受 47/48，40 dB 接受 23/48，30、20 和 10 dB 均拒绝全部 48 个音。该结果限定于本实验的合成白噪声及现有校准门限。逐音文件含真实参数、拒答原因和接受样本的绝对误差。[288 条原始结果](evidence/noise-sweep.csv)
+
+导出音频前会将有限相位归约至一个周期，避免在谐波乘法时溢出。可运行 `python verify.py` 重演极大相位、权重加载、重新渲染与编辑。[独立评审](docs/review.md) · [修正后回归](evidence/v2-check.txt)
