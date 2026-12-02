@@ -1,7 +1,7 @@
 {
   "id": "20261201-7cd83307-P06",
   "project_id": "20261201-7cd83307-P06",
-  "status": "awaiting_independent_retest",
+  "status": "已通过研发与独立复验",
   "version": "3.0",
   "title": "Address Mosaic",
   "category": "C",
@@ -21,7 +21,11 @@
     "evidence/v2.sha256",
     "evidence/v3.sha256"
   ],
-  "review": [
-    "reviews/p08-v1.md"
-  ]
+  "review": "reviews/README.md",
+  "batch_id": "20261201-7cd83307",
+  "project_path": "projects/srecord-join--7cd83307--p06",
+  "core_mechanism": "Validate typed address widths and checksums, merge sparse ranges with overlap witnesses and canonical re-emission.",
+  "validated_commit": "f7d872aaad012caeb8252449ad5341f75082548b",
+  "owner": "/root/p06",
+  "demo": "evidence/clean.json"
 }

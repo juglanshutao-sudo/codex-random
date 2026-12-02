@@ -1,5 +1,7 @@
 # Address Mosaic
 
+本批交付核对已通过。被审版本、复验命令与结论见[独立评审记录](reviews/README.md)。
+
 把引导程序、应用等 Motorola S-record 片段合并为一个可核对的稀疏映像。遇到矛盾字节，报告会列出地址、每个输入文件、行号和十六进制值。可以只做审计，也可以在数据一致时写出合并文件。
 
 Requires Python 3.9+ with its standard library. Run commands from this directory. GNU objcopy is optional for the independent extraction check.
