@@ -138,6 +138,10 @@ def merge(name, bases, inherited, explain):
 
 
 def analyze(classes, target, method=None, trace=False, all_merges=False):
+    if not isinstance(target, str) or not target.isidentifier():
+        raise InputError("target must be one class identifier")
+    if method is not None and (not isinstance(method, str) or not method.isidentifier()):
+        raise InputError("method must be one declared method identifier")
     sequence, error = dependencies(classes, target)
     report = {"target": target}
     if error:

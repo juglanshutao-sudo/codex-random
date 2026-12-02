@@ -39,6 +39,15 @@ class Diagnostics(unittest.TestCase):
         self.assertEqual(result["trace"]["class"], "Writer")
         self.assertNotIn("Writer", [t["class"] for t in result["ancestor_traces"]])
 
+    def test_query_identifiers(self):
+        classes = graph({"classes": {"Writer": []}})
+        with self.assertRaises(InputError):
+            analyze(classes, "Writer", "Writer.write")
+        with self.assertRaises(InputError):
+            analyze(classes, "Writer/Other")
+        self.assertIsNone(analyze(classes, "Writer", "absent")["owner"])
+        self.assertFalse(analyze(classes, "Missing")["ok"])
+
     def test_long_chain(self):
         size = 1800
         classes = graph({"classes": {f"T{i}": [f"T{i-1}"] if i else [] for i in range(size)}})
