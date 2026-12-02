@@ -115,6 +115,10 @@ def summary(model):
 
 
 def run(args):
+    if args.command == "bootstrap":
+        from resample import bootstrap
+        validate_rolls(args.rolls, args.total)
+        return bootstrap(read_records(args.csv), args.rolls, args.total, args.repeats, args.seed)
     if args.command == "modes":
         from diagnostics import modes
         validate_rolls(args.rolls)
@@ -174,6 +178,12 @@ def main():
     mode = sub.add_parser("modes", help="compare near-best fits on every sum for N new rolls")
     mode.add_argument("csv", type=Path)
     mode.add_argument("rolls", type=int)
+    boot = sub.add_parser("bootstrap", help="resample complete rounds within each roll count, then refit")
+    boot.add_argument("csv", type=Path)
+    boot.add_argument("rolls", type=int)
+    boot.add_argument("total", type=int)
+    boot.add_argument("--repeats", type=int, default=40)
+    boot.add_argument("--seed", type=int, default=42)
     rev = sub.add_parser("revise", help="copy CSV while correcting one observed total")
     rev.add_argument("csv", type=Path)
     rev.add_argument("id")

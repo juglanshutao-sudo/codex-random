@@ -82,3 +82,14 @@ python -B studio.py train examples/sevens.csv "$out/model.json" --diagnose-rolls
 ```
 
 180 条合成回合全部是双掷 7。六个固定起点产生三个可区分的近最优模型；三者训练对数似然均为 −126.758210，惩罚目标均为 −140.626450。它们对双掷 7 的预测均约为 0.494498，对未见总和 2 的预测分别为 0.24724516、0.00000191、0.00000191。结果中 candidates 保存实际六面向量、起点编号（0 起算）和从总和 N 到 6N 的整幅预测；outcomes 同时列出对应训练频数及预测范围。默认模型继续使用原来的三个起点。有限起点得到的范围仅覆盖找到的候选。[逐候选报告](evidence/sevens-modes.json)
+
+### 区分回合抽样波动与拟合模式分歧
+
+```bash
+python -B studio.py bootstrap examples/sevens.csv 2 2 --repeats 40 --seed 42
+python -B studio.py bootstrap examples/lesson.csv 2 2 --repeats 40 --seed 42
+```
+
+两条命令估计新一轮双掷得到 2 的概率。按掷数分层，在各层中以完整回合有放回重抽样；每份重新拟合六起点。default 是原版默认选择，low、high 是本次近最优模式代表的最小和最大预测。每列各自跨重复计算分位数；代表与默认点可能有合并容差内的差异。
+
+在全是 7 的数据中，40 份重抽样频数完全相同，默认预测始终为 0.247245，而每份都有模式代表预测约 0.00000191。在 24 回合课程数据中，默认预测的 2.5%、50%、97.5% 分位数为 0.000237、0.000752、0.023187。两种变化描述的是独立回合、固定掷数设计及有限起点下的敏感性；40 次的尾部分位数较粗，未校准频率学覆盖率。两个 JSON 保存每次重抽样的频数、模式数和预测。[全为 7 的重抽样](evidence/sevens-bootstrap.json) · [课程重抽样](evidence/lesson-bootstrap.json) · [预定方案](docs/protocol.md)
