@@ -21,13 +21,13 @@
   "project_path": "splicemark-bwf--c1d9afb7--p06",
   "work_branch": "batch/20261201-c1d9afb7",
   "status": "in_review",
-  "last_material_progress_at": "2026-12-02T02:07:26.746657+00:00",
+  "last_material_progress_at": "2026-12-02T02:14:05.549279+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "独立复查代码与产物，按问题进行 V2/V3",
+  "blocker_or_next_action": "复验 V2/V3 或落实 V1 的独立实测反例",
   "risks": [
     "跨日样本坐标；部分重叠与填零",
     "录音机元数据不完整时能否明确报错"
   ],
   "validation": "已知起点脉冲验证各声道与对齐区间",
-  "evidence": "V1 源码与证据已保存：0b14b7b。"
+  "evidence": "独立评审版 e762bf1c"
 }
