@@ -56,6 +56,31 @@ class ForkLegTest(unittest.TestCase):
         dnf = by_bib(self.rows, "107")
         self.assertEqual([r["elapsed_s"] for r in dnf], [12, 18, None, None, None])
 
+    def test_class_and_specific_race_invalidation(self):
+        for status in ("Invalidated", "InvalidatedNoFee"):
+            for scope in ("class", "race"):
+                with self.subTest(status=status, scope=scope):
+                    element = f"<Status>{status}</Status>"
+                    if scope == "race":
+                        element = f'<RaceClass raceNumber="1">{element}</RaceClass>'
+                    data = DATA.replace(b"</Class>", element.encode() + b"</Class>", 1)
+                    rows = analyse(data)
+                    a = by_bib(rows, "101")[3]
+                    self.assertEqual((a["elapsed_s"], a["rank"], a["median_s"], a["n"]),
+                                     (30, None, None, 0))
+                    self.assertEqual(a["reason"], "class_invalidated" if scope == "class" else "race_excluded")
+                    self.assertEqual(by_bib(rows, "201")[0]["n"], 1)
+        other = DATA.replace(b"</Class>", b'<RaceClass raceNumber="2"><Status>Invalidated</Status></RaceClass></Class>', 1)
+        self.assertEqual(by_bib(analyse(other), "101")[3]["rank"], 3)
+
+    def test_person_pending_without_result(self):
+        entrant = b"<PersonResult><Person><Name><Family>Fresh</Family><Given>M</Given></Name></Person></PersonResult>"
+        rows = analyse(DATA.replace(b"</ClassResult>", entrant + b"</ClassResult>", 1))
+        pending = next(r for r in rows if r["runner"] == "M Fresh")
+        self.assertEqual((pending["source_ref"], pending["reason"], pending["race"], pending["rank"]),
+                         ("C1/P8", "result_pending", None, None))
+        self.assertEqual(by_bib(rows, "101")[3]["n"], 3)
+
     def test_raw_clock_and_invalid_number(self):
         for raw, issue in [("9", "clock_reversed"), ("100", "after_finish"),
                            ("NaN", "time_invalid"), ("-1", "time_invalid"), ("", "time_absent")]:
@@ -128,6 +153,45 @@ class ForkLegTest(unittest.TestCase):
             source.write_bytes(DATA)
             self.assertEqual(cli(str(source), "-o", str(source)).returncode, 2)
             self.assertEqual(source.read_bytes(), DATA)
+
+    def test_finish_clock_pair_and_fractional_cross_midnight(self):
+        clocks = (b"<StartTime>2026-12-01T23:59:00.0000001Z</StartTime>"
+                  b"<FinishTime>2026-12-02T01:00:30.0000003+01:00</FinishTime>")
+        data = DATA.replace(b"<Time>90</Time>", clocks + b"<Time>70</Time>", 1)
+        finish = by_bib(analyse(data), "101")[-1]
+        self.assertEqual((finish["elapsed_s"], finish["finish_clock_s"], finish["timing_note"]),
+                         (Decimal("10.0000002"), Decimal("90.0000002"), "reported_total_differs"))
+        self.assertEqual(finish["source_time"], "70")
+        self.assertEqual(finish["source_ref"], "C1/P1/R1/StartTime+FinishTime")
+        missing_score = data.replace(b"<Time>70</Time>", b"", 1)
+        self.assertEqual(by_bib(analyse(missing_score), "101")[-1]["elapsed_s"], Decimal("10.0000002"))
+        bad = data.replace(b"T01:00:30.0000003+01:00", b"T01:00:30.0000003", 1)
+        a = by_bib(analyse(bad), "101")
+        self.assertEqual((a[-1]["reason"], a[-1]["elapsed_s"], a[-2]["elapsed_s"]),
+                         ("finish_clocks_invalid", None, 30))
+
+    def test_coach_filter_retains_other_runners_as_denominator(self):
+        result = cli("-", "-f", "coach", "--runner", "C1/P1", data=DATA)
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, (HERE / "examples/coach-101.txt").read_bytes())
+        self.assertIn("慢 17 秒".encode(), result.stdout)
+        high = cli("-", "-f", "coach", "--runner", "101", "--min-peers", "3", data=DATA)
+        self.assertIn("可比较 0/5 段".encode(), high.stdout)
+        no_loss = cli("-", "-f", "coach", "--runner", "101", "--min-loss", "17.1", data=DATA)
+        self.assertIn("达到慢段阈值 0 段".encode(), no_loss.stdout)
+        tied = cli("-", "-f", "coach", "--runner", "101", "--min-loss", "0", data=DATA)
+        self.assertNotIn("慢 0 秒".encode(), tied.stdout)
+        rows = json.loads(cli("-", "-f", "json", "--runner", "101", data=DATA).stdout)
+        self.assertEqual((len(rows), rows[3]["peer_n"], rows[3]["peer_median_s"]), (5, 2, 13))
+        for flags in [("--runner", "absent"), ("--min-peers", "0"), ("--min-loss", "NaN")]:
+            bad = cli("-", "-f", "coach", *flags, data=DATA)
+            self.assertEqual((bad.returncode, bad.stdout), (2, b""))
+
+    def test_coach_report_points_to_incomplete_and_extra_punches(self):
+        out = cli("-", "-f", "coach", "--runner", "104", data=DATA).stdout.decode()
+        self.assertIn("missing_punch  C1/P4/R1/S2", out)
+        self.assertIn("additional_punch  C1/P4/R1/S5", out)
+        self.assertIn("可比较 0/5 段", out)
 
     def test_saved_csv_matches_demo(self):
         result = cli("-f", "csv", "-", data=DATA)

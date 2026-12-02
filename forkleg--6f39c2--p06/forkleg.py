@@ -11,6 +11,7 @@ import sys
 import tempfile
 from collections import defaultdict
 from dataclasses import dataclass
+from datetime import datetime
 from decimal import Decimal, InvalidOperation, localcontext
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -18,9 +19,10 @@ from xml.etree import ElementTree as ET
 NS = {"": "http://www.orienteering.org/datastandard/3.0"}
 RESULT_STATUSES = set("""OK Finished MissingPunch Disqualified DidNotFinish Active Inactive
     OverTime SportingWithdrawal NotCompeting Moved MovedUp DidNotStart DidNotEnter Cancelled""".split())
-FIELDS = """event list_status class_name race course_id course fork runner bib result_status
+VOID = {"Invalidated", "InvalidatedNoFee"}
+FIELDS = """event list_status class_name class_status race race_status course_id course fork runner bib result_status
     kind leg from_control to_control elapsed_s rank n median_s delta_s reason
-    punch_status source_time source_ref file_sha256""".split()
+    peer_n peer_median_s peer_delta_s punch_status source_time finish_basis finish_clock_s timing_note source_ref file_sha256""".split()
 NUMBER = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[Ee][+-]?[0-9]+)?\Z")
 
 
@@ -76,11 +78,50 @@ def race_number(node):
     return int(raw)
 
 
+CLOCK = re.compile(r"([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2})(\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})?\Z")
+
+
+def clock_parts(raw):
+    match = CLOCK.fullmatch(raw)
+    if not match:
+        raise ValueError("clock syntax")
+    main, fraction, zone = match.groups()
+    # Separate the fraction: datetime would truncate a sub-microsecond mark.
+    stamp = datetime.fromisoformat(main + ("+00:00" if zone == "Z" else zone or ""))
+    return stamp, Decimal(fraction or "0")
+
+
+def finish_timing(result):
+    raw = value(result, "Time")
+    reported, issue = seconds(raw)
+    start, finish = value(result, "StartTime"), value(result, "FinishTime")
+    if not (start and finish):
+        return reported, issue, "result_time", None, None
+    try:
+        before, f1 = clock_parts(start)
+        after, f2 = clock_parts(finish)
+        diff = after - before
+        clock = Decimal(diff.days * 86400 + diff.seconds) + f2 - f1
+        if clock < 0:
+            raise ValueError("negative clock")
+    except (ValueError, TypeError, OverflowError):
+        return None, "finish_clocks_invalid", "clock_pair", None, None
+    note = None
+    if reported is not None and reported != clock:
+        note = "reported_total_differs"
+    elif raw and issue:
+        note = "reported_total_invalid"
+    return clock, "", "clock_pair", clock, note
+
+
 def leg_rows(base, result, reference, items):
     blank = dict.fromkeys(FIELDS)
-    blank.update(base, n=0)
+    blank.update(base, n=0, peer_n=0)
     total_raw = value(result, "Time")
-    total, total_issue = seconds(total_raw)
+    total, total_issue, basis, clock, note = finish_timing(result)
+    finish_ref = reference + ("/StartTime+FinishTime" if basis == "clock_pair" else "/Time")
+    finish_fields = dict(finish_basis=basis, finish_clock_s=clock, timing_note=note,
+                         source_time=total_raw or None, source_ref=finish_ref)
     previous = high_water = Decimal(0)
     previous_code = "START"
     position = 0
@@ -112,8 +153,7 @@ def leg_rows(base, result, reference, items):
         previous, previous_code = elapsed, punch.code
 
     if not position:
-        yield dict(blank, kind="result", reason="no_course_splits", source_time=total_raw or None,
-                   source_ref=f"{reference}/Time")
+        yield dict(blank, kind="result", reason="no_course_splits", **finish_fields)
         return
 
     finish_issue = total_issue
@@ -121,7 +161,7 @@ def leg_rows(base, result, reference, items):
         finish_issue = "previous_unavailable"
     yield dict(blank, kind="leg", leg=position + 1, from_control=previous_code,
                to_control="FINISH", elapsed_s=None if finish_issue else total - previous,
-               reason=finish_issue or None, source_time=total_raw or None, source_ref=f"{reference}/Time")
+               reason=finish_issue or None, **finish_fields)
 
 
 def records(data):
@@ -143,6 +183,18 @@ def records(data):
         class_name = value(class_result, "Class/Name")
         if not class_name:
             raise InputError(f"C{c}: 缺少 Class/Name")
+        class_status = value(class_result, "Class/Status") or "Normal"
+        if class_status not in VOID | {"Normal", "Divided", "Joined"}:
+            raise InputError(f"C{c}: 无法识别 Class/Status {class_status!r}")
+        race_statuses = {}
+        for node in class_result.findall("Class/RaceClass", NS):
+            race = race_number(node)
+            race_status = value(node, "Status") or None
+            if race in race_statuses or race_status not in VOID | {
+                None, "StartTimesNotAllocated", "StartTimesAllocated", "NotUsed", "Completed"
+            }:
+                raise InputError(f"C{c}: 第 {race} 赛次的 RaceClass 状态有误或重复")
+            race_statuses[race] = race_status
         class_courses = {}
         for course in class_result.findall("Course", NS):
             race = race_number(course)
@@ -150,11 +202,19 @@ def records(data):
                 raise InputError(f"C{c}: 第 {race} 赛次的组别路线不唯一")
             class_courses[race] = course
         for p, person in enumerate(class_result.findall("PersonResult", NS), 1):
-            runner = " ".join(filter(None, (value(person, "Person/Name/Given"),
-                                           value(person, "Person/Name/Family"))))
+            given, family = value(person, "Person/Name/Given"), value(person, "Person/Name/Family")
+            runner = " ".join(filter(None, (given, family)))
+            if re.fullmatch(r"[\u3400-\u9fff]+", family + given):
+                runner = family + given
             results = person.findall("Result", NS)
+            common = dict(event=event, list_status=status, class_name=class_name,
+                          class_status=class_status, runner=runner or None, file_sha256=digest)
             if not results:
-                raise InputError(f"C{c}/P{p}: 缺少 Result")
+                row = dict.fromkeys(FIELDS)
+                row.update(common, fork=(), kind="result", n=0, peer_n=0, reason="result_pending",
+                           source_ref=f"C{c}/P{p}")
+                yield None, row
+                continue
             seen = set()
             for r, result in enumerate(results, 1):
                 reference = f"C{c}/P{p}/R{r}"
@@ -175,10 +235,9 @@ def records(data):
                 fork = tuple(i.code for i in items if i.status != "Additional")
                 course_key = ("id", course_id) if course_id else ("name", course_name)
                 group = (c, race, course_key, fork)
-                base = dict(event=event, list_status=status, class_name=class_name, race=race,
+                base = dict(common, race=race, race_status=race_statuses.get(race),
                             course_id=course_id or None, course=course_name or None, fork=fork,
-                            runner=runner or None, bib=value(result, "BibNumber") or None,
-                            result_status=result_status, file_sha256=digest)
+                            bib=value(result, "BibNumber") or None, result_status=result_status)
                 for row in leg_rows(base, result, reference, items):
                     yield group, row
 
@@ -190,7 +249,12 @@ def analyse(data):
         context.prec = 700
         for group, row in records(data):
             if row["kind"] == "leg":
-                groups[group, row["leg"]].append(row)
+                if row["class_status"] in VOID:
+                    row["reason"] = row["reason"] or "class_invalidated"
+                elif row["race_status"] in VOID | {"NotUsed"}:
+                    row["reason"] = row["reason"] or "race_excluded"
+                else:
+                    groups[group, row["leg"]].append(row)
             rows.append(row)
         if not rows:
             raise InputError("结果表中没有可导出的个人成绩")
@@ -212,7 +276,15 @@ def analyse(data):
                     row["reason"] = "no_peer"
                 else:
                     duration = row["elapsed_s"]
-                    row.update(rank=ranks[duration], delta_s=duration - median)
+                    rank = ranks[duration]
+                    # Remove this result once. Equal durations are interchangeable.
+                    excluded = rank - 1
+                    peer_count = n - 1
+                    left = (peer_count - 1) // 2
+                    right = peer_count // 2
+                    peer_median = (times[left + (left >= excluded)] + times[right + (right >= excluded)]) / 2
+                    row.update(rank=rank, delta_s=duration - median, peer_n=peer_count,
+                               peer_median_s=peer_median, peer_delta_s=duration - peer_median)
     return rows
 
 
@@ -223,7 +295,59 @@ def scalar(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
 
-def render(rows, fmt, out):
+REASONS = {
+    "missing_punch": "漏打规定点", "time_absent": "未提供累计时间", "time_invalid": "秒数无效",
+    "clock_reversed": "累计时间倒退", "after_finish": "打卡晚于终点", "previous_unavailable": "前点缺计时",
+    "result_unvalidated": "整场成绩未获 OK", "no_peer": "缺少其他有效选手", "too_few_peers": "对手人数未达门槛",
+    "additional_punch": "额外打卡", "no_course_splits": "无规定点明细", "result_pending": "尚无该选手成绩",
+    "class_invalidated": "组别已作废", "race_excluded": "此组本赛次未举办或已作废",
+    "finish_clocks_invalid": "起终时钟无法核实", "reported_total_differs": "时钟用时与公布成绩不同",
+    "reported_total_invalid": "公布总成绩的秒数无效",
+}
+
+
+def write_coach(rows, out, min_peers, min_loss):
+    groups = defaultdict(list)
+    for row in rows:
+        # A bib or name may be reused in another race or class.
+        identity = "/".join(row["source_ref"].split("/")[:3])
+        groups[identity].append(row)
+    first = rows[0]
+    out.write(f"{first['event']} · 教练复盘 · {first['list_status']}\n")
+    out.write(f"筛选条件：本人以外至少 {min_peers} 人，用时高于对手中位数且慢至少 {scalar(min_loss)} 秒。\n")
+    out.write(f"原始文件 SHA-256  {first['file_sha256']}\n")
+    for identity, entries in groups.items():
+        first = entries[0]
+        out.write(f"\n{first['runner'] or '未载姓名'} · {first['bib'] or '无号码布'} · "
+                  f"{first['class_name']} · 赛次 {first['race'] or '待定'} · "
+                  f"{first['result_status'] or '待发成绩'} · {identity}\n")
+        legs = [r for r in entries if r["kind"] == "leg"]
+        supported = [r for r in legs if r["peer_n"] >= min_peers and r["peer_delta_s"] is not None]
+        flags = sorted((r for r in supported if r["peer_delta_s"] > 0 and r["peer_delta_s"] >= min_loss),
+                       key=lambda row: -row["peer_delta_s"])
+        out.write(f"可比较 {len(supported)}/{len(legs)} 段，达到慢段阈值 {len(flags)} 段。\n")
+        for row in flags:
+            out.write(f"  第 {row['leg']} 段 {row['from_control']} → {row['to_control']}  "
+                      f"用时 {scalar(row['elapsed_s'])} 秒，对手中位数 {scalar(row['peer_median_s'])} 秒"
+                      f"（{row['peer_n']} 人），慢 {scalar(row['peer_delta_s'])} 秒；"
+                      f"段名次 {row['rank']}/{row['n']}。{row['source_ref']}\n")
+        reasons = defaultdict(list)
+        for row in entries:
+            reason = row["reason"]
+            if row["kind"] == "leg" and not reason and row["peer_n"] < min_peers:
+                reason = "too_few_peers"
+            if reason:
+                reasons[reason].append(row["source_ref"])
+            if row["timing_note"]:
+                reasons[row["timing_note"]].append(row["source_ref"])
+        for reason, refs in reasons.items():
+            out.write(f"  核对 {REASONS[reason]} · {reason}  {', '.join(refs)}\n")
+
+
+def render(rows, fmt, out, min_peers=2, min_loss=Decimal(10)):
+    if fmt == "coach":
+        write_coach(rows, out, min_peers, min_loss)
+        return
     if fmt == "json":
         out.write("[\n")
         for i, row in enumerate(rows):
@@ -245,10 +369,19 @@ def export(args):
         raise InputError("输入与输出指向同一文件")
     data = input_path.read_bytes() if input_path else sys.stdin.buffer.read()
     rows = analyse(data)
-    fmt = args.format or ("json" if output_path and output_path.suffix.lower() == ".json" else "csv")
+    if args.runner:
+        rows = [r for r in rows if args.runner in
+                (r["bib"], r["runner"], "/".join(r["source_ref"].split("/")[:2]))]
+        if not rows:
+            raise InputError(f"找不到选手 {args.runner!r}（可用号码布、完整姓名或 C1/P1）")
+    fmt = args.format or ({".json": "json", ".txt": "coach"}.get(
+        output_path.suffix.lower() if output_path else "", "csv"))
+    min_loss, issue = seconds(args.min_loss)
+    if issue or args.min_peers < 1:
+        raise InputError("min-loss 应为非负有限秒数，min-peers 应为正整数")
     if output_path is None:
         buffer = io.StringIO()
-        render(rows, fmt, buffer)
+        render(rows, fmt, buffer, args.min_peers, min_loss)
         sys.stdout.buffer.write(buffer.getvalue().encode("utf-8"))
         return
     path = None
@@ -256,7 +389,7 @@ def export(args):
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="",
                                          dir=output_path.parent, delete=False) as output:
             path = Path(output.name)
-            render(rows, fmt, output)
+            render(rows, fmt, output, args.min_peers, min_loss)
         os.replace(path, output_path)
     finally:
         if path is not None:
@@ -266,7 +399,10 @@ def export(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", help="IOF 3.0 个人赛 ResultList XML，- 表示标准输入")
-    parser.add_argument("-f", "--format", choices=("csv", "json"), help="默认 CSV，.json 输出自动识别")
+    parser.add_argument("-f", "--format", choices=("csv", "json", "coach"), help="默认 CSV，.json 或 .txt 自动识别")
+    parser.add_argument("--runner", help="选择号码布、完整姓名或源位置 C1/P1；同名时各列一份")
+    parser.add_argument("--min-peers", type=int, default=2, help="教练报告最少其他有效选手数，默认 2")
+    parser.add_argument("--min-loss", default="10", help="教练报告最低慢于对手中位数的秒数，默认 10")
     parser.add_argument("-o", "--output", default="-", help="输出文件，默认写标准输出")
     args = parser.parse_args()
     try:
