@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2a9598eba2c8",
+  "project_id": "20261202-2a9598eba2c8-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "claim_event_id": "af87d18b-92e6-426f-9f4b-bb37eb6c719a-P05",
+  "transaction_id": "af87d18b-92e6-426f-9f4b-bb37eb6c719a",
+  "attempt_id": "af87d18b-92e6-426f-9f4b-bb37eb6c719a",
+  "claim_sequence": 1348,
+  "based_on_coordination_commit": "dfb3d8306d0c30c0af82f95a77f65a6660e594ae",
+  "purpose": "家谱保管者为亲属准备可重新导入的有限家族子树",
+  "main_user_action": "选种子、代数与显式隐私人，导出并重新验证 GEDCOM",
+  "core_mechanism": "裁剪人和家庭二分图，按白名单重建双向指针、重编号并隔离私有审计",
+  "inputs_outputs": "家谱、人群与隐私策略→共享 GEDCOM 和独立审计",
+  "distinct_from_related_projects": [
+    "gedcom-kin 核对矛盾、ancestor-slots 数祖先槽位，本项交付经过裁剪的可导入分享包"
+  ],
+  "project_path": "kin-parcel--2a9598--p05",
+  "work_branch": "lab/batch-20261202-2a9598eba2c8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:41:04+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人开始核心验证，初始状态不代表完成。",
+  "title": "Kin Parcel · 家谱分送本",
+  "category": "C"
+}

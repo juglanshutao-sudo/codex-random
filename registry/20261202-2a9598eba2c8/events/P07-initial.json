@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2a9598eba2c8",
+  "project_id": "20261202-2a9598eba2c8-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "claim_event_id": "af87d18b-92e6-426f-9f4b-bb37eb6c719a-P07",
+  "transaction_id": "af87d18b-92e6-426f-9f4b-bb37eb6c719a",
+  "attempt_id": "af87d18b-92e6-426f-9f4b-bb37eb6c719a",
+  "claim_sequence": 1350,
+  "based_on_coordination_commit": "dfb3d8306d0c30c0af82f95a77f65a6660e594ae",
+  "purpose": "邮件归档人员需在拆卷检查后无损还原 mboxrd",
+  "main_user_action": "拆分、检查、重组与比对邮件卷",
+  "core_mechanism": "分离信封行与原字节载荷，处理 mboxrd 引号、混合换行和末行，校验次序与摘要",
+  "inputs_outputs": "mboxrd 字节流→独立消息、可验证清单、原始卷",
+  "distinct_from_related_projects": [
+    "Replygrove 重建回复森林；本项保持卷字节与消息边界"
+  ],
+  "project_path": "envelope-spool--2a9598--p07",
+  "work_branch": "lab/batch-20261202-2a9598eba2c8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:41:04+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人开始核心验证，初始状态不代表完成。",
+  "title": "Envelope Spool · 信封卷宗",
+  "category": "C"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2a9598eba2c8",
+  "project_id": "20261202-2a9598eba2c8-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "claim_event_id": "af87d18b-92e6-426f-9f4b-bb37eb6c719a-P02",
+  "transaction_id": "af87d18b-92e6-426f-9f4b-bb37eb6c719a",
+  "attempt_id": "af87d18b-92e6-426f-9f4b-bb37eb6c719a",
+  "claim_sequence": 1345,
+  "based_on_coordination_commit": "dfb3d8306d0c30c0af82f95a77f65a6660e594ae",
+  "purpose": "数值计算学习者选择各向异性松弛方法",
+  "main_user_action": "改变网格拉伸与材料方向，比较单模衰减与工作量",
+  "core_mechanism": "在制造模态误差上实解点 Jacobi 与横纵三对角块，检验旋转九点项和线解代价的影响",
+  "inputs_outputs": "网格、方向、模式→增益、回本点、反例",
+  "distinct_from_related_projects": [
+    "Poisson Bench 比较制造解残差与 SOR 网格收敛，本项评价带方向性的平滑性能和预分解代价"
+  ],
+  "project_path": "axis-stripe--2a9598--p02",
+  "work_branch": "lab/batch-20261202-2a9598eba2c8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:41:04+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人开始核心验证，初始状态不代表完成。",
+  "title": "Axis Stripe · 轴向条纹",
+  "category": "F"
+}

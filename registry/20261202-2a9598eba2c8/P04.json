@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2a9598eba2c8",
+  "project_id": "20261202-2a9598eba2c8-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "claim_event_id": "af87d18b-92e6-426f-9f4b-bb37eb6c719a-P04",
+  "transaction_id": "af87d18b-92e6-426f-9f4b-bb37eb6c719a",
+  "attempt_id": "af87d18b-92e6-426f-9f4b-bb37eb6c719a",
+  "claim_sequence": 1347,
+  "based_on_coordination_commit": "dfb3d8306d0c30c0af82f95a77f65a6660e594ae",
+  "purpose": "测量成像学习者检查二维包裹相位的重建错误",
+  "main_user_action": "切换遮罩和台阶，点选像素查看路径、残差与整周偏移",
+  "core_mechanism": "比较扫描树和按观测质量排序的森林，跟踪积分路径及连通分量自由偏移",
+  "inputs_outputs": "包裹相位、遮罩与验证真值→误差图、闭环残差和多种子结果",
+  "distinct_from_related_projects": [
+    "Phase Watch 测圆周采样空档；Moire Folio 绘制正向干涉纹"
+  ],
+  "project_path": "fringe-ledger--2a9598--p04",
+  "work_branch": "lab/batch-20261202-2a9598eba2c8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:41:04+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人开始核心验证，初始状态不代表完成。",
+  "title": "Fringe Ledger · 相位折返线",
+  "category": "F"
+}

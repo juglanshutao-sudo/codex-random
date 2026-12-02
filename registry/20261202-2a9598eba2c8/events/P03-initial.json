@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2a9598eba2c8",
+  "project_id": "20261202-2a9598eba2c8-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "claim_event_id": "af87d18b-92e6-426f-9f4b-bb37eb6c719a-P03",
+  "transaction_id": "af87d18b-92e6-426f-9f4b-bb37eb6c719a",
+  "attempt_id": "af87d18b-92e6-426f-9f4b-bb37eb6c719a",
+  "claim_sequence": 1346,
+  "based_on_coordination_commit": "dfb3d8306d0c30c0af82f95a77f65a6660e594ae",
+  "purpose": "随机分配研究者探索开奖前可交换的份额",
+  "main_user_action": "编辑四人的偏好，查看精确分配和交换交易证书",
+  "core_mechanism": "比较同时进食 PS 与全部随机顺序 RSD；用偏好交易环和有理矩阵重放双方改善",
+  "inputs_outputs": "严格偏好→双随机矩阵、分层统计、交易环",
+  "distinct_from_related_projects": [
+    "志愿顺位分配确定席位；稳配证词报告稳定配对极值，本项操作的是开奖前概率"
+  ],
+  "project_path": "before-the-draw--2a9598--p03",
+  "work_branch": "lab/batch-20261202-2a9598eba2c8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:41:04+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人开始核心验证，初始状态不代表完成。",
+  "title": "Before the Draw · 抽签之前",
+  "category": "F"
+}

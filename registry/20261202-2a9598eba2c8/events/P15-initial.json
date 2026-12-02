@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2a9598eba2c8",
+  "project_id": "20261202-2a9598eba2c8-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "claim_event_id": "af87d18b-92e6-426f-9f4b-bb37eb6c719a-P15",
+  "transaction_id": "af87d18b-92e6-426f-9f4b-bb37eb6c719a",
+  "attempt_id": "af87d18b-92e6-426f-9f4b-bb37eb6c719a",
+  "claim_sequence": 1358,
+  "based_on_coordination_commit": "dfb3d8306d0c30c0af82f95a77f65a6660e594ae",
+  "purpose": "小册印制者补偿骑马钉内外纸张的爬移",
+  "main_user_action": "输入纸厚、折手和裁边，编辑并导出可量测校样",
+  "core_mechanism": "把每张纸的层位映射成方向相反的爬移补偿，结合页面配对与标尺生成制版文件",
+  "inputs_outputs": "页数、纸厚、几何参数→可复核拼版、标尺与分张报告",
+  "distinct_from_related_projects": [
+    "一般页序拼版不随层位和纸厚给出可量测的几何补偿"
+  ],
+  "project_path": "fold-allowance--2a9598--p15",
+  "work_branch": "lab/batch-20261202-2a9598eba2c8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:41:04+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人开始核心验证，初始状态不代表完成。",
+  "title": "Fold Allowance · 书芯进退尺",
+  "category": "D"
+}
