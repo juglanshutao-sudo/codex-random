@@ -1,6 +1,6 @@
 """Convex clipping kernel for ideal flat paper with finite punch footprints."""
 from dataclasses import dataclass
-from math import cos, hypot, pi, radians, sin
+from math import cos, pi, radians, sin
 
 EPS = 1e-9
 SQUARE = ((-100, -100), (100, -100), (100, 100), (-100, 100))

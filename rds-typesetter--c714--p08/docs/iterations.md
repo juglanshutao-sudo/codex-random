@@ -21,3 +21,7 @@
 ## V2 · Independent review correction
 
 The reviewer produced a conflicting repeated text key inside an edition. The verifier now rejects duplicate keys at any JSON object level before comparison. Existing single-valued editions retain their replay semantics.
+
+## V2 · 独立审查结案
+
+完整记录见 [独立审查](independent-review/README.md)。本项目受审源码提交为 `01a90097f82fe6f1405c98de6826d7439b270058`。各份评审列有自己实际检查的版本、附加输入、观察与问题处理。

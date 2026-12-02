@@ -26,6 +26,8 @@ class RollTest(unittest.TestCase):
             rows, _ = ingest([path])
             conflicts = quarantine_collisions(rows)
             self.assertEqual([r["position"] for r in conflicts], [1, 2])
+            self.assertEqual({(r["doi"], r["orcid"]) for r in conflicts}, {("10.0000/a", ident)})
+            self.assertEqual(rows[1]["orcid"], "")
             self.assertNotEqual(rows[0]["entity"], rows[2]["entity"])
             self.assertFalse(compare(rows)[0])
 
