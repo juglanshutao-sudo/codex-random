@@ -62,3 +62,7 @@ python examples/verify_mbta.py /tmp/mbta-20261118.zip /tmp/mbta-20261120.zip
 ```
 
 最后一步验证固定归档的 SHA-256 后做跨版本及同版核对，并输出可与 mbta-audit.json 逐项比对的记录。网络仅用于自选的运营方数据复现。两套 Harbour 原创样例含完整最小 GTFS 文件，也可离线重新生成确定性 ZIP。原始项目源码、文字和虚构样例依 [MIT](LICENSE) 授权。运营方档案和第三方文档由相应权利方提供，本仓库保存来源和派生核查结果。[阶段记录](docs/stages.md)
+
+### 核对相同钟点的起点变更
+
+若两个版本的站点 ID 保持一致，可加 `--by-origin`。它同时按首站 ID 和发车时间抵消班次。某组含未知首站时，报表会标明无法核对。站点重新编号应先在数据源确认映射。运行 `python examples/compare_origins.py` 可重建一个路线、方向、班次号与时刻都相同、只有起点从 Q 移到 W 的样例：默认模式为零变动，按起点核对为 Q 减一班、W 增一班。[两种核对口径的带来源结果](evidence/origin-comparison.jsonl)

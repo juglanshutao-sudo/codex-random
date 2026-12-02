@@ -133,18 +133,21 @@ class Feed:
                 raise ValueError(f"trips.txt:{line}: invalid ID, direction, service reference or duplicate trip {trip!r}")
             self.trips[trip] = Trip(route, direction, service, line)
             self.by_service[service].append(trip)
+        seen_sequences = defaultdict(set)
         for line, row in tables.rows("stop_times.txt", ["trip_id", "stop_sequence"]):
             trip = self.trips.get(row["trip_id"])
             seq = row["stop_sequence"]
             if trip is None or not seq.isascii() or not seq.isdigit():
                 raise ValueError(f"stop_times.txt:{line}: unknown trip or invalid stop_sequence")
             seq = int(seq)
+            seen = seen_sequences[row["trip_id"]]
+            if seq in seen:
+                raise ValueError(f"stop_times.txt:{line}: duplicate stop_sequence {seq} for {row['trip_id']!r}")
+            seen.add(seq)
             if row.get("start_pickup_drop_off_window") or row.get("end_pickup_drop_off_window"):
                 trip.reason, trip.reason_line = "booking_window (stop_times.txt)", line
             if trip.first_sequence is not None and seq > trip.first_sequence:
                 continue
-            if seq == trip.first_sequence:
-                raise ValueError(f"stop_times.txt:{line}: duplicate minimum stop_sequence")
             trip.first_sequence, trip.stop_line = seq, line
             trip.first_stop = row.get("stop_id", "")
             raw = row.get("departure_time", "")

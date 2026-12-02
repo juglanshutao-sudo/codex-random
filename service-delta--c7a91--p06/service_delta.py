@@ -30,7 +30,14 @@ def attribution(feed, other, day, side, action, timestamp, trip_id):
                 same_service_other_feed={"active": active, "source": source} if source else None)
 
 
-def compare(left, right, first, last):
+def cancellation_keys(feed, trips, by_origin):
+    for ident in trips:
+        trip = feed.trips[ident]
+        key = (trip.departure, trip.first_stop) if by_origin else trip.departure
+        yield key, ident
+
+
+def compare(left, right, first, last, by_origin=False):
     if first > last:
         raise ValueError("start must be on or before end")
     if left.timezones and right.timezones and left.timezones != right.timezones:
@@ -52,24 +59,32 @@ def compare(left, right, first, last):
             for side, feed, ids in (("before", left, a), ("after", right, b)):
                 for trip_id in sorted(ids):
                     trip = feed.trips[trip_id]
-                    if trip.reason:
-                        issues.append(dict(**prefix, side=side, trip_id=trip_id, reason=trip.reason,
-                                           source_line=trip.reason_line))
+                    reason = trip.reason
+                    source = trip.reason_line
+                    if by_origin and not reason and not trip.first_stop:
+                        reason, source = "missing first stop_id (stop_times.txt)", trip.stop_line
+                    if reason:
+                        issues.append(dict(**prefix, side=side, trip_id=trip_id, reason=reason,
+                                           source_line=source))
                         incomplete = True
             if incomplete:
                 summary.append(dict(**prefix, status="unsupported", before=None, after=None, matched=None,
                                     added=None, removed=None, net=None))
                 continue
-            matched, removed, added = cancel(((left.trips[t].departure, t) for t in a),
-                                             ((right.trips[t].departure, t) for t in b))
+            matched, removed, added = cancel(cancellation_keys(left, a, by_origin),
+                                             cancellation_keys(right, b, by_origin))
             summary.append(dict(**prefix, status="compared", before=len(a), after=len(b), matched=matched,
                                 removed=len(removed), added=len(added), net=len(b)-len(a)))
             for side, feed, other, action, records in (("before", left, right, "removed", removed),
                                                        ("after", right, left, "added", added)):
-                for timestamp, trip_id in records:
+                for _, trip_id in records:
+                    timestamp = feed.trips[trip_id].departure
                     changes.append(attribution(feed, other, day, side, action, timestamp, trip_id))
     complete = all(r["status"] == "overlap" for r in coverage) and not issues
-    return dict(schema_version=1, scope="route_id + direction_id + first stop departure on service date",
+    scope = "route_id + direction_id + first stop departure on service date"
+    if by_origin:
+        scope += " + first stop_id"
+    return dict(schema_version=1, scope=scope,
                 fully_comparable=complete, inputs={"before": left.meta, "after": right.meta},
                 coverage=coverage, summary=summary, changes=changes, issues=issues)
 
@@ -104,6 +119,7 @@ def main(argv=None):
     parser.add_argument("--start", required=True, type=date.fromisoformat, help="inclusive YYYY-MM-DD")
     parser.add_argument("--end", required=True, type=date.fromisoformat, help="inclusive YYYY-MM-DD")
     parser.add_argument("--out", required=True, type=Path, help="new report directory")
+    parser.add_argument("--by-origin", action="store_true", help="also match the first stop_id; IDs must be stable between versions")
     parser.add_argument("--require-complete", action="store_true", help="exit 3 after writing a partial report")
     args = parser.parse_args(argv)
     try:
@@ -115,7 +131,7 @@ def main(argv=None):
                 feeds.append(Feed(path))
             except (OSError, ValueError, BadZipFile, UnicodeError, csv.Error) as err:
                 raise ValueError(f"{path}: {err}") from err
-        report = compare(*feeds, args.start, args.end)
+        report = compare(*feeds, args.start, args.end, by_origin=args.by_origin)
         write_report(report, args.out)
     except (ValueError, OSError, BadZipFile, csv.Error) as err:
         print(f"error: {err}", file=sys.stderr)

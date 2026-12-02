@@ -14,13 +14,30 @@
   "core_mechanism": "应用周掩码与服务日例外，按路线方向和数字最小站序的发车秒数抵消多重集",
   "inputs_outputs": "本地 GTFS 目录或 ZIP、含首尾日期区间，输出 CSV 和 JSON 审计表",
   "technology": "Python 3.11+ standard library",
-  "keywords": ["static GTFS", "service day", "calendar exceptions", "transit", "multiset"],
+  "keywords": [
+    "static GTFS",
+    "service day",
+    "calendar exceptions",
+    "transit",
+    "multiset"
+  ],
   "entrypoint": "service_delta.py",
   "run": "python service_delta.py examples/before examples/after.zip --start 2026-12-24 --end 2026-12-27 --out my-report",
-  "version": "1.0.0",
-  "stage": "V1",
+  "version": "3.0.0",
+  "stage": "V3",
   "status": "review",
   "demo": "evidence/demo/report.json",
-  "evidence": ["evidence/v0.json", "evidence/demo/summary.csv", "evidence/demo/changes.csv", "evidence/mbta-audit.json", "evidence/mbta-boundaries/report.json", "evidence/v1-tests.txt", "docs/stages.md"],
-  "license": "MIT (original code, fictional GTFS inputs and documentation)"
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/demo/summary.csv",
+    "evidence/demo/changes.csv",
+    "evidence/mbta-audit.json",
+    "evidence/mbta-boundaries/report.json",
+    "evidence/v1-tests.txt",
+    "docs/stages.md",
+    "evidence/v3-tests.txt",
+    "evidence/origin-comparison.jsonl"
+  ],
+  "license": "MIT (original code, fictional GTFS inputs and documentation)",
+  "review": "reviews/review_tools.md"
 }
