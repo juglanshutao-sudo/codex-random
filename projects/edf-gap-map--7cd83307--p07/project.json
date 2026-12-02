@@ -2,7 +2,7 @@
   "id": "20261201-7cd83307-P07",
   "title": "Record Islands",
   "category": "C",
-  "status": "V3 ready for independent retest",
+  "status": "已通过研发与独立复验",
   "version": "3.0.0",
   "summary": "Recover acquisition spans, internal gaps and original event times in positive-duration sampled EDF+ files.",
   "mechanism": "Seek to per-record timekeeping TALs in interleaved annotation signals and map mixed-rate samples with exact arithmetic.",
@@ -23,9 +23,12 @@
     "evidence/upstream-alignment.json",
     "evidence/alignment.csv"
   ],
-  "review": [
-    "research.md",
-    "iterations.md",
-    "reviews/p13-v1.md"
-  ]
+  "review": "reviews/README.md",
+  "project_id": "20261201-7cd83307-P07",
+  "batch_id": "20261201-7cd83307",
+  "project_path": "projects/edf-gap-map--7cd83307--p07",
+  "core_mechanism": "Parse EDF+D per-record timekeeping TAL bytes and build a bidirectional sample-to-wall-time gap index.",
+  "validated_commit": "1723ffc5327f273c5340a3adc31c3fbe1b54ec37",
+  "owner": "/root/p07",
+  "demo": "README.md"
 }
