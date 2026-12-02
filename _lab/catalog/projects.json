@@ -229,6 +229,21 @@
     "path": "board-route--f032a235--p06"
   },
   {
+    "title": "Boolean Cofactor · 给等值比较器排变量",
+    "summary": "以 Shannon 分解和唯一表构建有序简约决策图，产生异或反例和逐层宽度，支持指定顺序及小规模最优序枚举",
+    "category": "G",
+    "status": "研发验收通过",
+    "source": "boolean-cofactor--7e91ac--p11/project.json",
+    "source_sha256": "45673a44a008deb9c5107e3a1cb92ee66f997d6dd6694122c1e64f681e8d3bfa",
+    "project_id": "20261201-7e91ac-P11",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/fixed.json",
+    "run": "python3 -B cofactor.py examples/equality.json > equality-report.json",
+    "batch_id": "20261201-7e91ac",
+    "path": "boolean-cofactor--7e91ac--p11"
+  },
+  {
     "title": "bottle-flags",
     "summary": "按WHP Exchange参数名与单位行配对，绑定CTD和瓶样质量旗及采站瓶号，保留缺测逐单元格来源",
     "category": "C",
@@ -991,6 +1006,21 @@
     "path": "cycle-amplitude--a9f31e--p02"
   },
   {
+    "title": "Cycle Lens · 等待时间的置信区间有多准？",
+    "summary": "在完整再生周期上计算比率残差置信区间并与独立顾客区间成对比较",
+    "category": "F",
+    "status": "研发验收通过",
+    "source": "cycle-lens--7e91ac--p01/project.json",
+    "source_sha256": "e7c644467663092f36fb8fa4ba1ae01078c419037fe7628ca4a88f5b7faef80e",
+    "project_id": "20261201-7e91ac-P01",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "coverage.png",
+    "run": "python3 -B -m unittest -v",
+    "batch_id": "20261201-7e91ac",
+    "path": "cycle-lens--7e91ac--p01"
+  },
+  {
     "title": "Deadline Glass",
     "summary": "独立事件队列模拟抢占式EDF和固定优先级",
     "category": "F",
@@ -1466,6 +1496,21 @@
     "path": "folio-rescue--e9485e--p05"
   },
   {
+    "title": "果园花边字典 · Orchard rules",
+    "summary": "用平面 frieze 群变换展开手写母题，裁取矢量重复单元并输出排列样张",
+    "category": "D",
+    "status": "研发验收通过",
+    "source": "folio-rhythm--7e91ac--p15/project.json",
+    "source_sha256": "43282524ce9a01187461efc4d4d2024873a8f3ccb1534e22459bde22c0be6f60",
+    "project_id": "20261201-7e91ac-P15",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/orchard/orchard.pdf",
+    "run": "python -B frieze.py motifs/quince.svg /tmp/quince-rules --pitch 18 --length 118",
+    "batch_id": "20261201-7e91ac",
+    "path": "folio-rhythm--7e91ac--p15"
+  },
+  {
     "title": "馆藏复核 · Folio Sort",
     "summary": "限定 MARCXML 的控制号和 ISBN 联合检索",
     "category": "C",
@@ -1510,6 +1555,21 @@
     "run": "python -B ledger.py --help",
     "batch_id": "20261202-7e32a9",
     "path": "form-collision-ledger--7e32a9--p09"
+  },
+  {
+    "title": "Format Triage · 格式验证分诊台",
+    "summary": "解析 XML 验证状态及消息层级，按一致签名归并并可追溯原文件",
+    "category": "C",
+    "status": "研发验收通过",
+    "source": "format-triage--7e91ac--p06/project.json",
+    "source_sha256": "b3455ea4a614c895a4994838ace465b9536310eb981927649a367fce11530f6d",
+    "project_id": "20261201-7e91ac-P06",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/demo/review-queue.csv",
+    "run": "python3 triage.py examples/accession.xml -o accession-review",
+    "batch_id": "20261201-7e91ac",
+    "path": "format-triage--7e91ac--p06"
   },
   {
     "title": "前向账簿 · Forward Ledger",
@@ -1688,6 +1748,21 @@
     "path": "grade-parcel--a83f6b--p08"
   },
   {
+    "title": "Gradient Card · 扩散梯度采集核对卡",
+    "summary": "联合核对 b 值、三行 b 向量长度、逐卷范数和阈值分壳并保留卷号",
+    "category": "C",
+    "status": "研发验收通过",
+    "source": "gradient-card--7e91ac--p07/project.json",
+    "source_sha256": "e8ca8814cfa1c8e5ad0433bb8f51de6145bde425b88bf7600a7a2f8771655a57",
+    "project_id": "20261201-7e91ac-P07",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/protocol-mismatch.txt",
+    "run": "python3 -B gradient_card.py samples/openneuro/run.bval samples/openneuro/run.bvec --volumes 31",
+    "batch_id": "20261201-7e91ac",
+    "path": "gradient-card--7e91ac--p07"
+  },
+  {
     "title": "Graft Table",
     "summary": "骰池选取、旋转枝形和网络连通加分",
     "category": "B",
@@ -1768,6 +1843,21 @@
     "run": "OPENBLAS_NUM_THREADS=1 python decay.py --out reproduced",
     "batch_id": "20261202-7e32a9",
     "path": "hankel-decay--7e32a9--p01"
+  },
+  {
+    "title": "Harp Passage · 竖琴排练踏板谱",
+    "summary": "按七组踏板位置与等音拼写搜索和弦可演奏状态，优化相邻变换并输出踏板图",
+    "category": "D",
+    "status": "研发验收通过",
+    "source": "harp-passage--7e91ac--p12/project.json",
+    "source_sha256": "9fa32a607b07c2ee27d4eaa288fbf9c9a11780647fce4834229cc945d7efe79e",
+    "project_id": "20261201-7e91ac-P12",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/quay.txt",
+    "run": "python3 -B harp.py my-passage.json",
+    "batch_id": "20261201-7e91ac",
+    "path": "harp-passage--7e91ac--p12"
   },
   {
     "title": "毛刺时序台 · Hazard Relay",
@@ -1857,6 +1947,21 @@
     "run": "python compass.py fixtures/current.ini fixtures/tune.patch",
     "batch_id": "20261201-d87c50",
     "path": "hunk-compass--d87c50--p08"
+  },
+  {
+    "title": "Hydrometer Book｜发酵比重记录簿",
+    "summary": "以校准系数及初始、当前折射糖度计算发酵后校正比重，传播仪器测量区间并比对可选实测密度",
+    "category": "C",
+    "status": "研发验收通过",
+    "source": "hydrometer-book--7e91ac--p08/project.json",
+    "source_sha256": "07f712c25103ec4c72178136095b54b4933bba6d301cf81a6ae45d7efac5ec61",
+    "project_id": "20261201-7e91ac-P08",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/curves.png",
+    "run": "python3 -B hydrometer.py demo/calibration.csv demo/book.csv > /tmp/beer-curves.csv",
+    "batch_id": "20261201-7e91ac",
+    "path": "hydrometer-book--7e91ac--p08"
   },
   {
     "title": "断词工坊",
@@ -2563,6 +2668,21 @@
     "path": "mileage-intervals--f33702--p10"
   },
   {
+    "title": "河口守望 · The Estuary",
+    "summary": "追踪射线在三角镜室的逐次反射直至命中有色物体，生成反射阶数分层印样",
+    "category": "A",
+    "status": "研发验收通过",
+    "source": "mirror-chamber--7e91ac--p10/project.json",
+    "source_sha256": "0f71c4338889e30f8f0199fec34d85db8d6f30f2301d1453ce6add3afbd93631",
+    "project_id": "20261201-7e91ac-P10",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/estuary/edition.png",
+    "run": "python -m pip install -r requirements.txt",
+    "batch_id": "20261201-7e91ac",
+    "path": "mirror-chamber--7e91ac--p10"
+  },
+  {
     "title": "错综 · Mispick",
     "summary": "一款关于织物修复的离线推理游戏。同一张织机上，一根经纱穿错综框，整匹布就会反复出现同一道断口。你手里有一块原样、一块次品和一份织机记录。把它们对上，找到出错的那一步。",
     "category": "历史",
@@ -3160,6 +3280,21 @@
     "path": "pi-forge--f032a235--p15"
   },
   {
+    "title": "练指笺 · Piano Fingers",
+    "summary": "从标注音阶和短句学得条件转移分数，以动态规划选指并允许钉住已知手指重新解码",
+    "category": "E",
+    "status": "研发验收通过",
+    "source": "piano-fingers--7e91ac--p16/project.json",
+    "source_sha256": "08f1f49383e0ba8c0af8d72c781837ecf83eb895d3e8e3579c8d5176f5bafc13",
+    "project_id": "20261201-7e91ac-P16",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/held-out.json",
+    "run": "python finger.py suggest --hand R --notes \"C4 E4 D4 F4 E4 G4 A4 G4 E4\"",
+    "batch_id": "20261201-7e91ac",
+    "path": "piano-fingers--7e91ac--p16"
+  },
+  {
     "title": "节拍电路簿",
     "summary": "组合依赖排序和沿触发寄存器同时采样，检测组合环",
     "category": "G",
@@ -3203,6 +3338,21 @@
     "run": "python3 study.py run --out out",
     "batch_id": "20261201-a93e6c",
     "path": "pitch-ledger--a93e6c--p04"
+  },
+  {
+    "title": "底片对号 · Plate Key",
+    "summary": "针对逐卷接触表的显式帧号和档名抽取规则，区分半格 A 后缀、重扫版本、重复占位和漏扫，输出逐帧对照清单",
+    "category": "C",
+    "status": "研发验收通过",
+    "source": "plate-key--7e91ac--p05/project.json",
+    "source_sha256": "ddfda9f27da0115d2a5919c7d96ad6207bc56cd288e941bf20e97fce920195a5",
+    "project_id": "20261201-7e91ac-P05",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/handoff.csv",
+    "run": "python3 plate_key.py demo/contact.csv demo/scans",
+    "batch_id": "20261201-7e91ac",
+    "path": "plate-key--7e91ac--p05"
   },
   {
     "title": "译稿发布差分",
@@ -4097,6 +4247,21 @@
     "path": "punch-tape"
   },
   {
+    "title": "第三轮 · Pursuit Line",
+    "summary": "在轮换领骑、尾流节能、有限队员体能与第三位完赛计时的约束下安排配速",
+    "category": "B",
+    "status": "研发验收通过",
+    "source": "pursuit-line--7e91ac--p13/project.json",
+    "source_sha256": "b829998e15d605bac709966e03ea2f69399a5660c194a5d88afcb62f2624f454",
+    "project_id": "20261201-7e91ac-P13",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 8013 --bind 127.0.0.1",
+    "batch_id": "20261201-7e91ac",
+    "path": "pursuit-line--7e91ac--p13"
+  },
+  {
     "title": "QSO Stitch",
     "summary": "按声明长度解析 ASCII ADI，以呼号、频段、模式和 UTC 时间容差建立跨来源候选图，仅自动合并孤立一对一，签名绑定的人工裁决可选字段并保留来源。",
     "category": "C",
@@ -4263,6 +4428,21 @@
     "run": "python3 range_reel.py verify demo/rundown.m3u8 evidence/incident-72 --sequence 72",
     "batch_id": "20261201-c79237b0b4",
     "path": "range-reel--c792--p08"
+  },
+  {
+    "title": "Rare Count · 哪种近似会改变一批零件的超限判断？",
+    "summary": "用 Poisson-binomial 递推与小规模枚举测量同均值异质概率下 Poisson 近似和正态连续性修正的阈值误差",
+    "category": "F",
+    "status": "研发验收通过",
+    "source": "rare-count--7e91ac--p04/project.json",
+    "source_sha256": "b9fa683e61806f9886b2de6b11cdb54fc615817482276e4a27544a7a277137e3",
+    "project_id": "20261201-7e91ac-P04",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/tail-risk.png",
+    "run": "python -m pip install -r requirements.txt",
+    "batch_id": "20261201-7e91ac",
+    "path": "rare-count--7e91ac--p04"
   },
   {
     "title": "图幅落界",
@@ -4705,6 +4885,21 @@
     "path": "running-thread--4326--p11"
   },
   {
+    "title": "盐议会 · Salt Parliament",
+    "summary": "跨回合在提税、储备、配给与派系承诺间配置资源，含结局与可验证行动回放",
+    "category": "B",
+    "status": "研发验收通过",
+    "source": "salt-parliament--7e91ac--p09/project.json",
+    "source_sha256": "3e1023237be3abf3aa3ab4f25fe9326b97fb81cefa4e3b231b47af556305ec14",
+    "project_id": "20261201-7e91ac-P09",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "index.html",
+    "run": "python tools/spike.py",
+    "batch_id": "20261201-7e91ac",
+    "path": "salt-parliament--7e91ac--p09"
+  },
+  {
     "title": "同岁线 · Ring Register",
     "summary": "两棵树长在同一片林子里，木头粗细可以不同，遇到生长不利的年份却可能一起留下窄轮。《同岁线》给你三块失去年份标签的模拟木样，以及各自林地有年份的参照年表。找出每块木样最里侧的年轮生于哪一年，给它补上标签。",
     "category": "历史",
@@ -4896,6 +5091,21 @@
     "run": "python -B servicefold.py audit examples/hairpin fold",
     "batch_id": "20261201-fe49a5ab",
     "path": "servicefold--fe49a5ab--p06"
+  },
+  {
+    "title": "Session Seams｜从停顿推断会话边界",
+    "summary": "控制任务内等待与任务间隔分布，在同一事件流比较空闲超时和定长窗口的过分切割与合并",
+    "category": "F",
+    "status": "研发验收通过",
+    "source": "session-seams--7e91ac--p03/project.json",
+    "source_sha256": "f264cbd39789d8600cba53c8229c8ccffd1acc58d21d08d7e869d0dfb668dfba",
+    "project_id": "20261201-7e91ac-P03",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/phase-summary.csv",
+    "run": "python3 -B seams.py infer evidence/example.csv --method gap --width 1800",
+    "batch_id": "20261201-7e91ac",
+    "path": "session-seams--7e91ac--p03"
   },
   {
     "title": "Settle Sheet",
@@ -5877,6 +6087,21 @@
     "path": "tie-ledger--f33702--p05"
   },
   {
+    "title": "Tile Quotient · 环面彩砖对称分类器",
+    "summary": "枚举二面体与环面平移作用求稳定子、轨道代表和等价映射证书",
+    "category": "G",
+    "status": "研发验收通过",
+    "source": "tile-quotient--7e91ac--p14/project.json",
+    "source_sha256": "1e95943137fcf444a6eaf019f8bedfa39eb626190f5efb9d75d6c009b853dd94",
+    "project_id": "20261201-7e91ac-P14",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/count-3x3.json",
+    "run": "python3 -B tile.py compare examples/medallion.tile examples/turned.tile > match.json",
+    "batch_id": "20261201-7e91ac",
+    "path": "tile-quotient--7e91ac--p14"
+  },
+  {
     "title": "TilePatch",
     "summary": "独立瓦片内枚举方向预测器与异常补丁位宽，按序列化字节成本选模，通过偏移目录定点读取",
     "category": "G",
@@ -6299,6 +6524,21 @@
     "version": "登记",
     "batch_id": "20261202-52f415bb",
     "path": "virtual-dispatch-ledger--52f415bb--p12"
+  },
+  {
+    "title": "Volume Ledger · 换网格时，质量去了哪里？",
+    "summary": "精确交叠投影与中心插值的质量缺陷对偶证书",
+    "category": "F",
+    "status": "研发验收通过",
+    "source": "volume-ledger--7e91ac--p02/project.json",
+    "source_sha256": "f051238cddc7b96fc2b4947f6b51c9f0d1ede512ff2cb2e160456870c72b1e85",
+    "project_id": "20261201-7e91ac-P02",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/cycles.png",
+    "run": "python ledger.py examples/pulse.json",
+    "batch_id": "20261201-7e91ac",
+    "path": "volume-ledger--7e91ac--p02"
   },
   {
     "title": "Vowel Glass",
