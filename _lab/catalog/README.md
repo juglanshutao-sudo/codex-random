@@ -333,7 +333,7 @@
 - [井旁气压补偿 · Wellhead Compass](../../wellhead-compass--60acf055--p06/) · 已完成并通过独立复验。将两份绝对压力换算至 Pa，按 UTC 同刻或限距双侧插值配对，导出传感器上方水柱、气压端点与逐行质量原因。 [体验](../../wellhead-compass--60acf055--p06/evidence/demo/heads.csv) [审查](../../wellhead-compass--60acf055--p06/REVIEW.md)
 - [侧台道具预置簿](../../wing-preset--228c491e5f--p07/) · 研发与独立复验通过。逐提示检查带副本标识的道具保管人与位置及复位链 [体验](../../wing-preset--228c491e5f--p07/examples/right-change.html) [审查](../../wing-preset--228c491e5f--p07/reviews/README.md)
 
-## 创作工具（78）
+## 创作工具（79）
 
 - [节奏裁谱 · Barograph](../../barograph--c1d9afb7--p11/) · 独立审查中。按节拍权重和换行惩罚动态规划分配行宽 [体验](../../barograph--c1d9afb7--p11/examples/relay.pdf)
 - [珠绳谱 · Bead Rung](../../bead-rung--c714--p12/) · V3 implemented, independent review pending。 [体验](../../bead-rung--c714--p12/examples/tideglass/sheet.pdf)
@@ -393,6 +393,7 @@
 - [走针格谱](../../running-thread--4326--p11/) · 已完成 · 已整合验证。Hitomezashi 横纵跑针奇偶规则、平面格区连通标号和分步针谱 · Hitomezashi、刺子绣、平面格区、实尺寸印版 [体验](../../running-thread--4326--p11/fixtures/handkerchief.svg) [审查](../../running-thread--4326--p11/../_lab/batches/20261201-43268cd3/reviews/P11-final.md)
 - [音律排谱器](../../scale-press--c345--p13/) · 研发与独立复验通过。从音分与频率比映射到实际音高，用声部调度或合成保留调律 · Scala SCL、微分音、WAV [体验](../../scale-press--c345--p13/evidence/river-ab.wav) [审查](../../scale-press--c345--p13/review/README.md)
 - [Screen Rake · 排线制版](../../screen-rake--b7f31--p11/) · 研发及独立复验通过。以墨宽、线距估计叠层覆盖，通过线位次序与沿线曝光阈值交点形成连续笔划，再按半笔宽裁切 · 版画、绘图机、排线、灰阶、SVG [体验](../../screen-rake--b7f31--p11/examples/headland-proof.png) [审查](../../screen-rake--b7f31--p11/../_lab/batches/20261201-b7f31/report.md)
+- [Seamorder · 拼布落缝序](../../seamorder--13021313--p15/) · 已完成并通过独立复验。Exact convex partition checks and recursive full separating chords with independently replayable assembly or obstruction certificates. · foundation paper piecing、guillotine seams、convex tiling、certificate [体验](../../seamorder--13021313--p15/evidence/signal-flags.svg) [审查](../../seamorder--13021313--p15/reviews/final.md)
 - [Segment Ring Press · 分段木碗排料单](../../segment-ring--f33702--p09/) · completed。外边相切与内孔顶点约束、带斜锯缝和两端楔损的方端批料、跨板整数分配与毫米拼样 [体验](../../segment-ring--f33702--p09/examples/packet/layer-02-belly.svg) [审查](../../segment-ring--f33702--p09/docs/reviews/README.md)
 - [Shadow Foundry](../../shadow-foundry--a83f6b--p16/) · 已交付。三向投影约束求最大视觉外壳，回投影定位无支撑像素，导出外表面 OBJ [体验](../../shadow-foundry--a83f6b--p16/docs/support-proof.png) [审查](../../shadow-foundry--a83f6b--p16/docs/reviews/README.md)
 - [Sonogram Letterpress](../../sonogram-letterpress--2cf221aeab--p16/) · 已通过独立评审及主控复验。连续相位分音和包络插值，重开PCM作STFT重建 [体验](../../sonogram-letterpress--2cf221aeab--p16/examples/under-current/edition.wav) [审查](../../sonogram-letterpress--2cf221aeab--p16/REVIEW.md)
@@ -414,7 +415,7 @@
 - [Wax Ova · 蜡层星卵](../../wax-ova--7c41--p10/) · 已完成。从最终色反推首次保护轮次，由独立正演逐格复核，输出套准印样 · wax resist、pysanky、inverse masks、registration proof [体验](../../wax-ova--7c41--p10/evidence/solar-proof.svg) [审查](../../wax-ova--7c41--p10/reviews/README.md)
 - [色池试织 · Pooling Swatch](../../yarn-grade--c792--p05/) · 研发与独立复验通过。由段染纱的色段长度预测针织配色，反推耗线区间 · knitting、planned pooling、variegated yarn、periodic intervals [体验](../../yarn-grade--c792--p05/evidence/heather-chart.svg) [审查](../../yarn-grade--c792--p05/../_lab/batches/20261201-c79237b0b4/reviews/P05-review.md)
 
-## AI 工作流（38）
+## AI 工作流（39）
 
 - [Cadence Gears](../../cadence-gears--a83f6b--p15/) · 已交付。在有踏频有效段按轮速与踏频比无监督训练一维混合分布，拒绝滑行与不确定区间，导出换挡轨迹 [体验](../../cadence-gears--a83f6b--p15/evidence/v3/summary.json) [审查](../../cadence-gears--a83f6b--p15/docs/reviews/README.md)
 - [和弦注记员](../../chord-notary--c345--p14/) · 研发与独立复验通过。学习音级分布和转移，用序列解码与路径证据定位分歧 · Viterbi、和弦分析、人工改签 [体验](../../chord-notary--c345--p14/evidence/sevenths-audit.tsv) [审查](../../chord-notary--c345--p14/review/README.md)
@@ -434,6 +435,7 @@
 - [名录对簿](../../match-folio--33bd978d--p12/) · 研发与独立审查通过。从标注对估计匹配与非匹配的字段似然、求单配对候选并输出字段证据与人工决定 [体验](../../match-folio--33bd978d--p12/evidence/sample-history.csv) [审查](../../match-folio--33bd978d--p12/reviews/README.md)
 - [Mileage Intervals](../../mileage-intervals--f33702--p10/) · completed。训练集拟合岭回归和插补，独立分割共形绝对残差校准及固定模型的跨年覆盖审计 [体验](../../mileage-intervals--f33702--p10/evidence/audit.txt) [审查](../../mileage-intervals--f33702--p10/docs/reviews/README.md)
 - [Needle Align · 双语句段对齐](../../needle-align--a9e47c31--p11/) · 已通过独立评审与复验。用平行例句学习长度比例与离散合并先验，动态规划对齐双语文本并输出歧义 · supervised sentence alignment、dynamic programming、parallel corpus、TMX、exact edge marginals [体验](../../needle-align--a9e47c31--p11/examples/review.tmx) [审查](../../needle-align--a9e47c31--p11/docs/review-p12.md)
+- [Pairseat · 展件偏好标尺](../../pairseat--13021313--p11/) · 已完成并通过独立复验。Gaussian-prior Bradley–Terry fit, Laplace covariance, component-aware active comparisons and a reversible vote journal. · curation、pairwise preference、Bradley-Terry、active ranking、SQLite [体验](../../pairseat--13021313--p11/samples/replay.py) [审查](../../pairseat--13021313--p11/reviews/final.md)
 - [听音还原旋钮](../../patch-by-ear--18dc73--p14/) · 已完成 · 独立复验通过。有标签的谐波振荡器及包络模拟，按完整预设分拆的多输出岭回归反演，独立校准的合成残差与弱谐波拒答 · sound matching、synthesis、inverse problem、ridge regression、selective prediction [体验](../../patch-by-ear--18dc73--p14/demo/listen-A-then-B.wav) [审查](../../patch-by-ear--18dc73--p14/docs/retest.md)
 - [断句抄手](../../period-clerk--ece7--p11/) · 研发及独立复验通过。稀疏逻辑回归估计内部候选的句界概率，保留源字符偏移和文本指纹，支持稀疏标签回灌与原文改判 · 句界识别、语料编辑、监督学习、缩写、可追溯偏移 [体验](../../period-clerk--ece7--p11/evidence/v3.json) [审查](../../period-clerk--ece7--p11/REVIEW.md)
 - [拼写到音素 · phoneme-post](../../phoneme-post--b7f31--p15/) · 研发及独立复验通过。从配对词表以硬对齐学习可变长片段权重，束搜索候选，前向精确重算候选概率并报告剩余质量，按拼写分组评估 [体验](../../phoneme-post--b7f31--p15/evidence/demo.txt) [审查](../../phoneme-post--b7f31--p15/../_lab/batches/20261201-b7f31/report.md)
@@ -634,7 +636,7 @@
 - [候间长度 · waiting-room-length](../../waiting-room-length--fen--p02/) · 已完成。普通与长度偏倚间隔抽样对照解析剩余寿命 [体验](../../waiting-room-length--fen--p02/evidence/startup.csv) [审查](../../waiting-room-length--fen--p02/../_lab/batches/20261201-fen-781d/reviews/P02-final.md)
 - [Watt Ledger](../../watt-ledger--2cf221aeab--p03/) · 已通过独立评审及主控复验。在线债务与逐期舍入对照精确离线最小最大前缀误差 [体验](../../watt-ledger--2cf221aeab--p03/evidence/study/report.json) [审查](../../watt-ledger--2cf221aeab--p03/REVIEW.md)
 
-## 基础系统（119）
+## 基础系统（120）
 
 - [伴随磁带](../../adjoint-tape--deda--p14/) · 已通过独立复验。逆序磁带、共享边累加、广播反向归约、中心差分与独立显式公式 [体验](../../adjoint-tape--deda--p14/evidence/demo.txt) [审查](../../adjoint-tape--deda--p14/../_lab/batches/20261201-deda2bae/reviews/P14/)
 - [Alphabetic Press](../../alphabetic-press--f33702--p03/) · completed。区间 DP、有序贪心切分、Huffman 和 Catalan 树形穷举 [体验](../../alphabetic-press--f33702--p03/evidence/summary.json) [审查](../../alphabetic-press--f33702--p03/docs/reviews/README.md)
@@ -712,6 +714,7 @@
 - [Quorum Map · 法定集合检查器](../../quorum-map--a9e47c31--p12/) · 已通过独立评审与复验。对嵌套阈值拓扑枚举最小法定集合，给出不相交见证与失效割集 [体验](../../quorum-map--a9e47c31--p12/evidence/shared.certificate.json) [审查](../../quorum-map--a9e47c31--p12/docs/review-p11.md)
 - [消去秩册](../../rank-cancellation--68f0cdf3--p03/) · 独立复验通过。二分图最大匹配给结构上界，以有限域消元和可枚举填值统计抵消，与匹配见证对照 [体验](../../rank-cancellation--68f0cdf3--p03/evidence/cancel-certificate.json) [审查](../../rank-cancellation--68f0cdf3--p03/REVIEW.md)
 - [Rate Rehearsal](../../rate-rehearsal--a83f6b--p14/) · 已交付。用有理数传播同步数据流平衡方程，在限定执行次数下逐次调度使能 actor，回放周期净变化和阻塞证据 [体验](../../rate-rehearsal--a83f6b--p14/evidence/batching.txt) [审查](../../rate-rehearsal--a83f6b--p14/docs/reviews/README.md)
+- [会合轨迹机 · RendezTrace](../../rendeztrace--13021313--p12/) · 已完成并通过独立复验。Breadth-first exploration of atomic named-channel rendezvous with independent witness replay. · concurrency、rendezvous、state graph、deadlock、witness replay [体验](../../rendeztrace--13021313--p12/examples/dispatch.rv) [审查](../../rendeztrace--13021313--p12/reviews/final.md)
 - [Rendezvous Rings](../../rendezvous-rings--993475da--p02/) · 已完成 · 独立终验通过。比较虚拟节点哈希环与最高随机权重选择的重映射、负载与偏斜 [体验](../../rendezvous-rings--993475da--p02/evidence/capacity.png) [审查](../../rendezvous-rings--993475da--p02/reviews/README.md)
 - [离线副本册 · Replica Folio](../../replica-folio--f032a235--p16/) · 已交付 · 独立终验通过。稳定字符标识、因果依赖与可重放删除合并离线编辑并验证收敛 [体验](../../replica-folio--f032a235--p16/evidence/v3-packet-shapes.csv) [审查](../../replica-folio--f032a235--p16/reviews/README.md)
 - [逆页机 · Reverse Leaf](../../reverse-leaf--7e32a9--p14/) · 已完成。用指令级逆向增量恢复栈机状态，以输入和状态摘要验证历史分支 [审查](../../reverse-leaf--7e32a9--p14/REVIEW.md)

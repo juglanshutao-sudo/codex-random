@@ -1,0 +1,116 @@
+{
+  "format": "seamorder-1",
+  "block": "7800d73986635dcde9b03cf62abb7fc2bc965f75e1a92dbd53118fb9386e35ee",
+  "kind": "slicing",
+  "tree": {
+    "children": [
+      {
+        "children": [
+          {
+            "piece": "Blue"
+          },
+          {
+            "piece": "Mint"
+          }
+        ],
+        "seam": [
+          [
+            0,
+            4
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "step": 1
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "piece": "Orange"
+                  },
+                  {
+                    "piece": "Violet"
+                  }
+                ],
+                "seam": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "step": 2
+              },
+              {
+                "children": [
+                  {
+                    "piece": "Lemon"
+                  },
+                  {
+                    "piece": "Rose"
+                  }
+                ],
+                "seam": [
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "step": 3
+              }
+            ],
+            "seam": [
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "step": 4
+          },
+          {
+            "piece": "Gold"
+          }
+        ],
+        "seam": [
+          [
+            2,
+            0
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        "step": 5
+      }
+    ],
+    "seam": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "step": 6
+  }
+}

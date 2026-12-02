@@ -1,0 +1,21 @@
+{
+  "project_id": "20261201-13021313-P15",
+  "batch_id": "20261201-13021313",
+  "title": "Seamorder · 拼布落缝序",
+  "category": "D",
+  "purpose": "Recover a straight-seam assembly order from the drawn layout of a patchwork block.",
+  "core_mechanism": "Exact convex partition checks and recursive full separating chords with independently replayable assembly or obstruction certificates.",
+  "status": "已完成并通过独立复验",
+  "version": "3.0",
+  "keywords": [
+    "foundation paper piecing",
+    "guillotine seams",
+    "convex tiling",
+    "certificate"
+  ],
+  "directory": "seamorder--13021313--p15",
+  "run": "seamorder.py",
+  "demo": "evidence/signal-flags.svg",
+  "review": "reviews/final.md",
+  "source_commit": "12598919145b69cef7e65f5d7cbb65d7723a169c"
+}

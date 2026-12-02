@@ -5897,6 +5897,28 @@
     "path": "paimon-star-cruise"
   },
   {
+    "title": "Pairseat · 展件偏好标尺",
+    "summary": "Gaussian-prior Bradley–Terry fit, Laplace covariance, component-aware active comparisons and a reversible vote journal.",
+    "category": "E",
+    "status": "已完成并通过独立复验",
+    "source": "pairseat--13021313--p11/project.json",
+    "source_sha256": "57d5c0021bf3f1b59f9a845c1a12210c83a5a872788c08f050df3817482bcabd",
+    "project_id": "20261201-13021313-P11",
+    "version": "3.0",
+    "review": "reviews/final.md",
+    "demo": "samples/replay.py",
+    "run": "pairseat.py",
+    "batch_id": "20261201-13021313",
+    "keywords": [
+      "curation",
+      "pairwise preference",
+      "Bradley-Terry",
+      "active ranking",
+      "SQLite"
+    ],
+    "path": "pairseat--13021313--p11"
+  },
+  {
     "title": "Palace of Sums",
     "summary": "列进位约束搜索生成或验证唯一解，不泄露非请求答案",
     "category": "B",
@@ -8888,6 +8910,28 @@
     "path": "relevance-desk--fe49a5ab--p13"
   },
   {
+    "title": "会合轨迹机 · RendezTrace",
+    "summary": "Breadth-first exploration of atomic named-channel rendezvous with independent witness replay.",
+    "category": "G",
+    "status": "已完成并通过独立复验",
+    "source": "rendeztrace--13021313--p12/project.json",
+    "source_sha256": "45ba8c2bf09e733454b124f7c205bca8ad5074041626eb91bc4bbc22a971887b",
+    "project_id": "20261201-13021313-P12",
+    "version": "3.0",
+    "review": "reviews/final.md",
+    "demo": "examples/dispatch.rv",
+    "run": "rendeztrace.py",
+    "batch_id": "20261201-13021313",
+    "keywords": [
+      "concurrency",
+      "rendezvous",
+      "state graph",
+      "deadlock",
+      "witness replay"
+    ],
+    "path": "rendeztrace--13021313--p12"
+  },
+  {
     "title": "Rendezvous Rings",
     "summary": "比较虚拟节点哈希环与最高随机权重选择的重映射、负载与偏斜",
     "category": "G",
@@ -9621,6 +9665,27 @@
       "比较两种切缝代价并检查反例"
     ],
     "path": "seam-witness--1cb6--p02"
+  },
+  {
+    "title": "Seamorder · 拼布落缝序",
+    "summary": "Exact convex partition checks and recursive full separating chords with independently replayable assembly or obstruction certificates.",
+    "category": "D",
+    "status": "已完成并通过独立复验",
+    "source": "seamorder--13021313--p15/project.json",
+    "source_sha256": "c539d2a659f9e7d1ba1b4eb29dfe4d02b7cc12499237caff882eb4d9df9767e7",
+    "project_id": "20261201-13021313-P15",
+    "version": "3.0",
+    "review": "reviews/final.md",
+    "demo": "evidence/signal-flags.svg",
+    "run": "seamorder.py",
+    "batch_id": "20261201-13021313",
+    "keywords": [
+      "foundation paper piecing",
+      "guillotine seams",
+      "convex tiling",
+      "certificate"
+    ],
+    "path": "seamorder--13021313--p15"
   },
   {
     "title": "听位之间",
