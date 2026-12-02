@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6ef"><title>Flip Register · Pixel animation studio</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script><script defer src="specimen.js"></script><script defer src="codec.js"></script><script defer src="studio.js"></script>
+</head><body>
+<header><div class="bar">
+<div class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>Flip Register<span class="brand-dot">.</span></div>
+<span class="descriptor">Pixel animation studio</span>
+<nav aria-label="Project files"><button id="open"><i data-icon="folder"></i>Open</button><button id="save"><i data-icon="save"></i>Save project</button><button id="export" class="accent"><i data-icon="export"></i>Export atlas</button></nav>
+<input id="file" type="file" accept=".json,application/json" hidden>
+</div></header>
+<main>
+<div class="project-line"><div><div class="eyebrow">CURRENT CLIP</div><div class="name-line"><h1 id="title"></h1><button class="icon-only" id="rename" aria-label="Rename project" title="Rename project"><i data-icon="rename"></i></button></div></div>
+<div class="meters"><span><b>40 × 32</b> px</span><span><b id="nframes"></b> frames</span><span><b id="loop"></b> loop</span></div></div>
+<section class="workstation" aria-label="Animation editor">
+<div class="board-area">
+<div class="board-header"><h2><i data-icon="board"></i>Drawing board</h2><div class="toggles"><button id="grid" aria-pressed="false"><i data-icon="grid"></i>Grid</button><button id="onion" aria-pressed="false"><i data-icon="onion"></i>Onion skin</button></div></div>
+<div class="stage"><span class="register a" aria-hidden="true"></span><span class="register b" aria-hidden="true"></span><span class="register c" aria-hidden="true"></span><span class="register d" aria-hidden="true"></span>
+<div class="board-wrap"><div class="ruler horizontal" aria-hidden="true"></div><div class="ruler vertical" aria-hidden="true"></div>
+<div id="paper"><canvas id="board" width="40" height="32" tabindex="0" aria-label="Pixel drawing board. Arrow keys move, Enter draws, Delete erases." aria-describedby="board-help"></canvas><span id="grid-overlay"></span><span id="cursor" hidden></span></div></div>
+<div class="stage-tag" id="stage-frame"></div></div>
+<div class="board-foot"><span><i class="state-dot"></i><span id="state">Edit mode</span></span><span id="board-help">Drag to draw <b>·</b> Arrows + Enter on keyboard</span><span id="xy" aria-live="off">X — / Y —</span></div>
+</div>
+<aside aria-label="Drawing tools">
+<div class="tools-section"><div class="eyebrow">DRAWING TOOLS</div><div class="tool-pair"><button id="pencil" aria-pressed="true"><i data-icon="pen"></i>Pencil</button><button id="eraser" aria-pressed="false"><i data-icon="eraser"></i>Eraser</button></div></div>
+<div class="tools-section"><div class="section-label"><h2>Ink palette</h2><small>08 INKS</small></div><div id="palette" aria-label="Palette"></div><div class="color-read"><span id="ink-name"></span><code id="hex"></code></div></div>
+<div class="tools-section exposure"><div class="section-label"><h2>Exposure</h2><i data-icon="timer"></i></div><label for="hold">Current frame duration</label><div class="stepper"><button id="less" aria-label="Decrease duration by 10 milliseconds">−</button><div><input id="hold" type="number" min="20" max="5000" step="1" inputmode="numeric"><span>ms</span></div><button id="more" aria-label="Increase duration by 10 milliseconds">+</button></div></div>
+</aside></section>
+<section class="timeline" aria-label="Animation timeline">
+<div class="timeline-top"><div class="timeline-title"><i data-icon="film"></i><h2>Frame strip</h2><span id="frame-index"></span></div><div class="frame-actions"><button id="add"><i data-icon="plus"></i>Insert</button><button id="copy"><i data-icon="copy"></i>Duplicate</button><button id="drop"><i data-icon="trash"></i>Delete</button></div></div>
+<div class="timeline-body"><div class="transport"><button id="play" class="dark"><i data-icon="play"></i><span>Play loop</span></button><span id="transport-time"></span></div><div id="strip" aria-label="Select a frame"></div></div>
+</section>
+<footer><span role="status" id="status">Sample loaded</span><div><button id="new">New blank clip</button><span> / </span><button id="sample">Load sample</button></div></footer>
+</main>
+<dialog id="dialog"><form method="dialog"><h2 id="dialog-title"></h2><p id="dialog-message"></p><input id="dialog-input" maxlength="70" aria-label="Project name"><div><button value="cancel" formnovalidate>Cancel</button><button id="dialog-ok" value="ok" class="dark">Apply</button></div></form></dialog>
+</body></html>

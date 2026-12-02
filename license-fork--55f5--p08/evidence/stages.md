@@ -1,0 +1,28 @@
+# Stage evidence · 2026-12-01
+
+## V0 — local choices versus exhaustive branches
+
+Goal: falsify whether selecting the best branch at each OR of a conjunctive expression can change its attainable outcome. Built an explicit Cartesian-product oracle for a conjunction of three two-way choices. Enumerated every assignment of the three statuses to the six leaves.
+
+`python3 evidence/v0_probe.py` reported 729 policies, 8 assignments each, with perfect agreement. Forty independent pairs would have 1,099,511,627,776 assignments. Storing all 40 local OR decisions is sufficient for a deterministic choice. This experiment isolates aggregates. Syntax, spans and SBOM ingestion were outside the prototype.
+
+## V1 — real release gate
+
+Implemented the expression parser with source spans and precedence, exact WITH policy matching, n-ary proof nodes, a deterministic witness, duplicate/invalid rule detection, single-expression and SPDX JSON/gzip CLI modes, batch record preservation, text and JSON output and CI exit codes.
+
+| Reproduction from project root | Observed |
+|---|---|
+| `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v` | 11 tests pass, including 54 nested truth checks, precision of 9 diagnostics, 100 independent ORs, exact WITH handling, real release, both SBOM fields and continuing after invalid records |
+| `python3 licensefork.py expr 'MIT AND (GPL-3.0-only OR Apache-2.0 WITH LLVM-exception)' --policy examples/policy.json --explain` | allow, witness at [0,3) and [25,55), OR chooses child 1 |
+| `python3 licensefork.py sbom examples/Python-3.13.2.tgz.spdx.json.gz --policy examples/policy.json` | exit 1, CPython allowed via PSF-2.0, 24 other packages await review |
+| Same release with `--field licenseDeclared --json` | exit 1, all 25 fields absent, every row carries its field pointer |
+
+Original source SHA-256 before local transformations:
+
+| Upstream file | SHA-256 |
+|---|---|
+| [CPython release SPDX JSON, CC0-1.0](https://www.python.org/ftp/python/3.13.2/Python-3.13.2.tgz.spdx.json) | 2ad0a9f240f8c94f3bb44d9053d3b04f1b6644d27a39bf37d8517d9ff47853bc |
+| [SPDX v3.26.0 licenses.json](https://raw.githubusercontent.com/spdx/license-list-data/v3.26.0/json/licenses.json) | 1a220bf78a5e9de811e1f45efba0bdf0f72454ac05ef84c035e2dbb540496d80 |
+| [SPDX v3.26.0 exceptions.json](https://raw.githubusercontent.com/spdx/license-list-data/v3.26.0/json/exceptions.json) | 0e087a8e8a525cc09239f1a839225f8183d052c8905730be7a1d73199f2339f8 |
+
+Limits: one policy per invocation, no dependency diff or artifact/license-text inspection. Custom LicenseRef policy rules are scoped operationally by the caller; SPDX 3 documents and tag:value input are outside this version.

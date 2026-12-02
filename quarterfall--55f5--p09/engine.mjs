@@ -45,3 +45,53 @@ export function advance(state, lane) {
   const board=settle(dropped,gravity);
   return {board,dropped,gravity,count,outcome:adjudicate(board,'tilt'),lane};
 }
+const priority=[2,3,1,4,0,5];
+export const legal=state=>state.outcome?[]:priority.filter(lane=>landing(state.board,state.gravity,lane)!==undefined);
+const value=[0,1,6,32,1000];
+function heuristic(board, player) {
+  let score=0;
+  for(const line of windows) {
+    let mine=0, theirs=0;
+    for(const pos of line) if(board[pos]) {
+      if(side(board[pos])===player) mine++;
+      else theirs++;
+    }
+    if(!theirs) score+=value[mine];
+    if(!mine) score-=value[theirs];
+  }
+  return score;
+}
+function search(state, depth, root, lower, upper) {
+  if(state.outcome) return state.outcome.winner ? (state.outcome.winner===root?1:-1)*(10000-state.count):0;
+  if(!depth) return heuristic(state.board,root);
+  const maximize=side(state.count+1)===root;
+  let best=maximize?-Infinity:Infinity;
+  for(const lane of legal(state)) {
+    const score=search(advance(state,lane),depth-1,root,lower,upper);
+    best=maximize?Math.max(best,score):Math.min(best,score);
+    if(maximize) lower=Math.max(lower,best);
+    else upper=Math.min(upper,best);
+    if(upper<=lower) break;
+  }
+  return best;
+}
+export const depths={casual:1,club:2,expert:4};
+export function choose(state,level='club') {
+  let best=-Infinity,selection;
+  for(const lane of legal(state)) {
+    const score=search(advance(state,lane),(depths[level]??2)-1,side(state.count+1),best,Infinity);
+    if(score>best){best=score;selection=lane;}
+  }
+  return selection;
+}
+export function replay(moves) {
+  return moves.reduce((state,lane)=>advance(state,lane),initial());
+}
+export const encode=moves=>'QF1-'+moves.map(lane=>lane+1).join('');
+export function decode(code) {
+  if(typeof code!=='string' || !/^QF1-[1-6]{0,36}$/.test(code.trim()))
+    throw Error('Use a QF1- replay code with lane numbers 1–6.');
+  const moves=[...code.trim().slice(4)].map(c=>Number(c)-1);
+  replay(moves);
+  return moves;
+}

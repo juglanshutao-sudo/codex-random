@@ -1,0 +1,13 @@
+{
+  "name": "LicenseFork",
+  "category": "C",
+  "mechanism": "SPDX expression parser with exact exception binding and compositional three-valued policy witnesses",
+  "summary": "发行工程师逐包核对许可字段，按明确策略保留可选分支、审查原因和源码范围。",
+  "slot": "P08",
+  "batch_id": "20261201-55f5acddbf",
+  "project_id": "20261201-55f5acddbf-P08",
+  "entry": "licensefork.py",
+  "run": "python3 licensefork.py expr 'MIT AND (GPL-3.0-only OR Apache-2.0 WITH LLVM-exception)' --policy examples/policy.json --explain",
+  "evidence": ["evidence/stages.md", "evidence/v0_probe.py", "test_licensefork.py"],
+  "facts": ["680 pinned license identifiers and 77 exceptions.", "25 packages checked in the published Python 3.13.2 source release SBOM.", "729 three-state assignments compared against exhaustive choices in V0."]
+}
