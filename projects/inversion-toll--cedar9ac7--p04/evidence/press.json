@@ -1,0 +1,51 @@
+{
+  "policy": "predicted",
+  "weighted_completion": 47,
+  "optimal_completion": 29,
+  "regret": 18,
+  "strict_inversions": 2,
+  "witnesses": [
+    {
+      "earlier": "maps",
+      "later": "inserts",
+      "charge": 12
+    },
+    {
+      "earlier": "maps",
+      "later": "labels",
+      "charge": 6
+    }
+  ],
+  "omitted_witnesses": 0,
+  "oracle_order": [
+    "labels",
+    "inserts",
+    "maps"
+  ],
+  "schedule": [
+    {
+      "id": "maps",
+      "start": 0,
+      "end": 8,
+      "weight": 2,
+      "actual": 8,
+      "estimate": 1
+    },
+    {
+      "id": "inserts",
+      "start": 8,
+      "end": 10,
+      "weight": 2,
+      "actual": 2,
+      "estimate": 5
+    },
+    {
+      "id": "labels",
+      "start": 10,
+      "end": 11,
+      "weight": 1,
+      "actual": 1,
+      "estimate": 4
+    }
+  ]
+}

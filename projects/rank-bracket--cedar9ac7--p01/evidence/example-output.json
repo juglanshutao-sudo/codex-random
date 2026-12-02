@@ -1,0 +1,41 @@
+{
+  "penalty": 1.0,
+  "ordering": "within each component; cross-component offsets are prior-dependent",
+  "players": [
+    {
+      "name": "Pine",
+      "component": 0,
+      "games": 3,
+      "ridge_score": 0.7568065480826023,
+      "smoothed_win_rate": 0.8
+    },
+    {
+      "name": "Alder",
+      "component": 0,
+      "games": 6,
+      "ridge_score": -0.32974155964310486,
+      "smoothed_win_rate": 0.375
+    },
+    {
+      "name": "Elm",
+      "component": 0,
+      "games": 3,
+      "ridge_score": -0.42706498843949736,
+      "smoothed_win_rate": 0.4
+    },
+    {
+      "name": "Yew",
+      "component": 1,
+      "games": 2,
+      "ridge_score": 0.5212984570002791,
+      "smoothed_win_rate": 0.75
+    },
+    {
+      "name": "Ash",
+      "component": 1,
+      "games": 2,
+      "ridge_score": -0.521298457000279,
+      "smoothed_win_rate": 0.25
+    }
+  ]
+}

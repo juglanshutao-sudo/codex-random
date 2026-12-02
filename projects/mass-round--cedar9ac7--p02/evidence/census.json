@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "method": "exact-phase-cells",
+  "phase_intervals": 4,
+  "total": 20,
+  "group": "all",
+  "group_quota": "20",
+  "row_order": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "largest_remainder": {
+    "allocation": [
+      4,
+      6,
+      2,
+      8
+    ],
+    "bias": [
+      "-1836/5941",
+      "192/457",
+      "1932/5941",
+      "-2592/5941"
+    ],
+    "sum_squared_error": "20052000/35295481",
+    "group_error": "0"
+  },
+  "systematic": {
+    "bias": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "mean_sum_squared_error": "32561496/35295481",
+    "adjacent_covariance": [
+      "-486540/2715037",
+      "-370944/2715037",
+      "-6470268/35295481"
+    ],
+    "group_distribution": {
+      "20": "1"
+    },
+    "group_mean": "20",
+    "group_variance": "0"
+  },
+  "cells": [
+    {
+      "left": "0",
+      "right": "1836/5941",
+      "allocation": [
+        5,
+        5,
+        2,
+        8
+      ],
+      "group_count": 20
+    },
+    {
+      "left": "1836/5941",
+      "right": "3349/5941",
+      "allocation": [
+        4,
+        6,
+        2,
+        8
+      ],
+      "group_count": 20
+    },
+    {
+      "left": "3349/5941",
+      "right": "5281/5941",
+      "allocation": [
+        4,
+        6,
+        1,
+        9
+      ],
+      "group_count": 20
+    },
+    {
+      "left": "5281/5941",
+      "right": "1",
+      "allocation": [
+        4,
+        5,
+        2,
+        9
+      ],
+      "group_count": 20
+    }
+  ]
+}

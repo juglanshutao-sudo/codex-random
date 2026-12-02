@@ -1,0 +1,85 @@
+{
+  "preset": [
+    0,
+    0,
+    "Reed crossing"
+  ],
+  "note_on_cells": 16256,
+  "cells_by_path_count": {
+    "0": 13577,
+    "1": 2364,
+    "2": 315
+  },
+  "regions": [
+    {
+      "preset_bag": 1,
+      "instrument_id": 0,
+      "instrument": "Two reeds",
+      "instrument_bag": 1,
+      "sample_id": 0,
+      "sample": "Air reed",
+      "key": [
+        60,
+        84
+      ],
+      "velocity": [
+        10,
+        90
+      ]
+    },
+    {
+      "preset_bag": 1,
+      "instrument_id": 0,
+      "instrument": "Two reeds",
+      "instrument_bag": 2,
+      "sample_id": 1,
+      "sample": "Buzz reed",
+      "key": [
+        70,
+        88
+      ],
+      "velocity": [
+        70,
+        120
+      ]
+    }
+  ],
+  "probe": {
+    "key": 72,
+    "velocity": 80,
+    "paths": [
+      {
+        "preset_bag": 1,
+        "instrument_id": 0,
+        "instrument": "Two reeds",
+        "instrument_bag": 1,
+        "sample_id": 0,
+        "sample": "Air reed",
+        "key": [
+          60,
+          84
+        ],
+        "velocity": [
+          10,
+          90
+        ]
+      },
+      {
+        "preset_bag": 1,
+        "instrument_id": 0,
+        "instrument": "Two reeds",
+        "instrument_bag": 2,
+        "sample_id": 1,
+        "sample": "Buzz reed",
+        "key": [
+          70,
+          88
+        ],
+        "velocity": [
+          70,
+          120
+        ]
+      }
+    ]
+  }
+}

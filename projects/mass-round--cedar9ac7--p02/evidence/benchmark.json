@@ -1,0 +1,45 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "results": [
+    {
+      "rows": 32,
+      "phase_intervals": 32,
+      "sweep_seconds": 0.000335,
+      "group_law": {
+        "3": "1/2",
+        "4": "1/2"
+      },
+      "full_report_seconds": 0.006412
+    },
+    {
+      "rows": 128,
+      "phase_intervals": 128,
+      "sweep_seconds": 0.001061,
+      "group_law": {
+        "3": "1/2",
+        "4": "1/2"
+      },
+      "full_report_seconds": 0.105195
+    },
+    {
+      "rows": 256,
+      "phase_intervals": 256,
+      "sweep_seconds": 0.002271,
+      "group_law": {
+        "3": "1/2",
+        "4": "1/2"
+      },
+      "full_report_seconds": 0.395562
+    },
+    {
+      "rows": 16384,
+      "phase_intervals": 16384,
+      "sweep_seconds": 0.155721,
+      "group_law": {
+        "3": "1/2",
+        "4": "1/2"
+      }
+    }
+  ]
+}
