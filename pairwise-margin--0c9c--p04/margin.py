@@ -159,27 +159,54 @@ def scores(case):
     return {"labels":case.labels, "total":n, "chance_agreement":str(pe), **endpoints}
 
 
+def cell_span(case, index):
+    """The integer projection is contiguous, even if feasible hit counts have gaps."""
+    select = [int(z == index) for z in range(len(case.low))]
+    lower = optimize(case, select)[index]
+    upper = optimize(case, [1-s for s in select])[index]
+    return lower, upper
+
+
 def audit(case):
-    """Compare the maximum possible residual width across each exact cell reading."""
+    """Find the leftmost maximum of each discrete concave width function."""
     k = len(case.labels)
     candidates = []
     for i,row in enumerate(case.labels):
         for j,col in enumerate(case.labels):
-            z = i*k+j
-            worst = -1
-            witness = None
-            for value in range(case.low[z], case.high[z]+1):
-                try:
-                    lo,hi = bounds(case.fix(i,j,value))
-                except Infeasible:
-                    continue
-                width = hits(hi,k)-hits(lo,k)
-                if width > worst:
-                    worst, witness = width, value
-            if witness is None:
-                raise Infeasible("no table consistent with the margins")
-            candidates.append({"actual":row,"predicted":col,"worst_width":worst,"possible_count_at_worst":witness})
+            index = i*k+j
+            low, high = cell_span(case, index)
+            cache = {}
+
+            def width(count):
+                if count not in cache:
+                    first,last = bounds(case.fix(i,j,count))
+                    cache[count] = hits(last,k)-hits(first,k)
+                return cache[count]
+
+            left,right = low,high
+            while left < right:
+                mid = (left+right)//2
+                if width(mid) < width(mid+1):
+                    left = mid+1
+                else:
+                    right = mid
+            candidates.append({"actual":row,"predicted":col,
+                "worst_width":width(left),"possible_count_at_worst":left,
+                "feasible_counts":[low,high]})
     best = min(item["worst_width"] for item in candidates)
     base = max(range(k), key=lambda i:min(case.actual[i],case.predicted[i]))
-    return {"best_cells":[c for c in candidates if c["worst_width"]==best],
-            "max_diagonal_baseline":candidates[base*(k+1)],"all_candidates":candidates}
+    diagonal = candidates[::k+1]
+    span_base = max(diagonal, key=lambda c:c["feasible_counts"][1]-c["feasible_counts"][0])
+    lo,hi = bounds(case)
+    initial = hits(hi,k)-hits(lo,k)
+    if initial == 0:
+        action = "no_query_needed"
+    elif best == initial:
+        action = "no_guaranteed_gain"
+    else:
+        action = "query"
+    best_cells = [c for c in candidates if c["worst_width"]==best]
+    return {"action":action,"initial_width":initial,"guaranteed_reduction":initial-best,
+            "recommended_cells":best_cells if action == "query" else [],"best_cells":best_cells,
+            "max_diagonal_baseline":diagonal[base],"max_feasible_diagonal_span":span_base,
+            "all_candidates":candidates}

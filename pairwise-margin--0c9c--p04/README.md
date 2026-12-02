@@ -4,6 +4,8 @@
 
 本项目为这种同一批记录、共同标签、整数边际的情形给出两个可达端点。例中准确率可以低至 1/6，也可以高至 2/3，两张端点表都满足已知约束。每个分数都能追到一张具体表。区间只描述部分识别；不包含抽样置信水平。某些端点之间的整数命中数可能无法达到。
 
+![同一批六条记录的两种配对，准确率分别为 1/6 与 2/3。](evidence/witnesses.png)
+
 ## 运行
 
 需要 Python 3.10+，仅使用标准库。已在 CPython 3.12.14 Linux 运行。于本目录执行：
@@ -32,4 +34,24 @@ diff evidence/census.csv /tmp/pairwise-reproduce/census.csv
 - OR-Tools 的最小费用流示例给出了供需、容量与单位费用如何共同决定可行流。本项目从约束到两张见证表均使用可检查的标准库实现。[Minimum Cost Flows](https://developers.google.com/optimization/flow/mincostflow)
 - scikit-learn 定义了偶然一致的校正及 κ 的退化情形。其接口消费逐条配对标签；本项目对所有兼容配对分别求界。[cohen_kappa_score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html)
 
-实验输入与示例均为自建合成数据，无外部语料。团队成员对统计问题做机制检索和纸面推导，再以 Python 穷举交叉核查。所引资料用作方法参照。仅处理未加权、单标签、同一批次且精确的整数边际。无法据端点推断哪张表更有可能，也无法恢复任何个人的归属。V1 的查格逐一评估可能的整数回答，耗时随计数增长；仅求端点时按流量瓶颈增广。
+实验输入与示例均为自建合成数据，无外部语料。团队成员对统计问题做机制检索和纸面推导，再以 Python 穷举交叉核查。所引资料用作方法参照。仅处理未加权、单标签、同一批次且精确的整数边际。无法据端点推断哪张表更有可能，也无法恢复任何个人的归属。
+
+## 做出查核决定
+
+`action` 为 `query` 时，从 `recommended_cells` 中任取一格，向原始记录保管人索取准确计数，再将该格 `min` 和 `max` 设置为同一数值重新运行。若初始宽度为零，返回 `no_query_needed`；若查一格没有保证改进，返回 `no_guaranteed_gain`。后二者的推荐列表为空，数学上并列的选格仍可在 `best_cells` 查询。`guaranteed_reduction` 为相对初始区间减少的最少正确条数。
+
+[四份记录的反例](examples/structural-counterexample.json) 采用真实和预测边际 (1,1,2)，已知 A→C=0。初始允许 1 到 4 次命中。若查对角格 CC，回答 2 时可达 {2,4}，最坏宽度为 2。若改查 BB，回答 0 时可达 {1,2}，回答 1 时只能为 4，最坏宽度降至 1。唯一最优选择是 BB。[完整输出](evidence/counterexample.json)
+
+## 追加实验：已知一个结构零
+
+正式普查完成后，另对原 784 对边际的每个单元分别指定一次零，共 7,056 种约束。1,134 种无解，3,087 个零格原已被边际确定，2,835 个零格实际缩小了可行表集合。2,835 种有效新增约束中，最优策略相对于最大对角格基线在 508 种中严格降低最坏宽度；用已知约束加强基线，改查实际可行计数跨度最大的对角格后，仍有 168 种严格改进。其余均同分。全部可行约束的见证、每格最坏风险、最左最坏回答及可行计数范围均与独立枚举逐项一致。[逐条件数据](evidence/structural.csv) · [计数汇总](evidence/structural_summary.json)
+
+```sh
+python -B structural.py /tmp/pairwise-structural
+diff evidence/structural.csv /tmp/pairwise-structural/structural.csv
+python -B run.py examples/large.json --audit
+```
+
+V3 将逐一枚举回答改为在凹宽度函数上二分查找，使每格对整数计数规模只需对数次取样。四亿份记录的合成示例给出确切结果，全部量均以整数或分数输出。[大计数输出](evidence/large.json) · [算法依据与解释边界](METHODS.md) · [版本和复验](STAGES.md)
+
+批次 20261202-0c9c263bc407 · P04 · 项目负责人 /root/p04。
