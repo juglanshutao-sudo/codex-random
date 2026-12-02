@@ -76,7 +76,8 @@ def paint(dest, source, xy, mode, opacity):
     return box
 
 class Document:
-    def __init__(self, archive, probe):
+    def __init__(self, archive, probe, legacy_groups=None):
+        self.legacy_groups = legacy_groups
         self.archive = archive
         self.probe = probe
         self.layers = []
@@ -98,7 +99,7 @@ class Document:
         check(w>0 and h>0 and w*h<=MAX_PIXELS, "unsupported canvas dimensions")
         check(not probe or 0<=probe[0]<w and 0<=probe[1]<h, "probe is outside canvas")
         self.stack = root[0]
-        check(self.stack.get("opacity","1") in ("1","1.0","1.000000") and self.stack.get("visibility","visible")=="visible"
+        check(float(self.stack.get("opacity", "1")) == 1 and self.stack.get("visibility","visible")=="visible"
               and self.stack.get("composite-op","svg:src-over")=="svg:src-over", "non-neutral root stack properties")
         allowed = {"name", "w", "h", "version", "xres", "yres"}
         check(not set(root.attrib)-allowed, f"unsupported image attributes: {sorted(set(root.attrib)-allowed)}")
@@ -137,8 +138,13 @@ class Document:
             if node.tag == "stack":
                 isolation = node.get("isolation")
                 if isolation is None:
-                    check(self.version=="0.0.6", f"{key}: legacy group needs explicit isolation")
-                    isolation="isolate"
+                    if self.version == "0.0.6":
+                        isolation = "isolate"
+                    else:
+                        check(self.legacy_groups is not None,
+                              f"{key}: legacy group needs explicit isolation; select --legacy-groups isolate or auto")
+                        isolation = self.legacy_groups
+                        self.warnings.add(f"{key}: using user-selected legacy isolation={isolation}")
                 check(isolation in ("auto","isolate"), f"{key}: invalid isolation")
                 info["isolation"] = isolation
                 if node.get("x","0")!="0" or node.get("y","0")!="0":
@@ -194,10 +200,10 @@ def compare(image, reference, tolerance):
     heat.paste((255,96,48), mask=mask)
     return report, heat
 
-def audit(src, output, tolerance, probe):
+def audit(src, output, tolerance, probe, legacy_groups=None):
     check(not output.exists() and not output.is_symlink(), "destination already exists")
     with zipfile.ZipFile(src) as archive:
-        doc=Document(archive,probe)
+        doc=Document(archive,probe,legacy_groups)
         image=doc.render()
         heat=None
         result=dict(status="no_reference")
@@ -236,10 +242,12 @@ def main():
     p.add_argument("output",type=Path,help="new directory for PNGs and report.json")
     p.add_argument("--tolerance",type=int,default=0,metavar="0..255",help="maximum accepted per-channel discrepancy")
     p.add_argument("--probe",type=coordinates,metavar="X,Y",help="trace source and composite values at one pixel")
+    p.add_argument("--legacy-groups", choices=("isolate","auto"),
+                   help="interpret only legacy groups with missing isolation; recorded per group")
     args=p.parse_args()
     try:
         check(0<=args.tolerance<=255,"tolerance must be between 0 and 255")
-        result=audit(args.source,args.output,args.tolerance,args.probe)
+        result=audit(args.source,args.output,args.tolerance,args.probe,args.legacy_groups)
     except (OSError,ValueError,ET.ParseError,zipfile.BadZipFile,RuntimeError,Image.DecompressionBombError,EOFError) as exc:
         print(f"ora-proof: {exc}",file=sys.stderr)
         return 2
