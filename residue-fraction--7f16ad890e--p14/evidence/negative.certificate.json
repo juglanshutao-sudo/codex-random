@@ -1,0 +1,92 @@
+{
+  "format": "residue-fraction/1",
+  "request": {
+    "max_num": 40,
+    "max_den": 20,
+    "images": [
+      {
+        "modulus": 11,
+        "residue": 5
+      },
+      {
+        "modulus": 13,
+        "residue": -4
+      },
+      {
+        "modulus": 17,
+        "residue": 7
+      }
+    ],
+    "holdouts": [
+      {
+        "modulus": 23,
+        "residue": 15
+      },
+      {
+        "modulus": 29,
+        "residue": 24
+      }
+    ]
+  },
+  "crt": [
+    {
+      "gcd": 1,
+      "normalized": 5,
+      "lift": 5,
+      "x": 5,
+      "modulus": 11
+    },
+    {
+      "gcd": 1,
+      "normalized": 9,
+      "lift": 11,
+      "x": 126,
+      "modulus": 143
+    },
+    {
+      "gcd": 1,
+      "normalized": 7,
+      "lift": 0,
+      "x": 126,
+      "modulus": 2431
+    }
+  ],
+  "strict_threshold": 1600,
+  "euclid": [
+    [
+      19,
+      37,
+      -19
+    ]
+  ],
+  "probe": {
+    "numerator": -37,
+    "denominator": 19,
+    "denominator_in_bounds": true,
+    "reduced_gcd": 1,
+    "denominator_modulus_gcd": 1,
+    "congruence_remainder": 0
+  },
+  "holdout_checks": [
+    {
+      "modulus": 23,
+      "observed": 15,
+      "denominator_gcd": 1,
+      "predicted": 15,
+      "result": "match"
+    },
+    {
+      "modulus": 29,
+      "observed": 24,
+      "denominator_gcd": 1,
+      "predicted": 24,
+      "result": "match"
+    }
+  ],
+  "fraction": [
+    -37,
+    19
+  ],
+  "status": "certified",
+  "reason": "unique_in_bounds"
+}

@@ -1,0 +1,118 @@
+$ python3 residue.py solve examples/corrupt-holdout.json -o evidence/corrupt-holdout.certificate.json
+exit 3
+$ python3 residue.py verify examples/corrupt-holdout.json evidence/corrupt-holdout.certificate.json
+valid transcript: inconsistent (holdout_failure)
+Bounded reconstruction   |n| <= 40,  1 <= d <= 20
+
+Image   congruence         gcd   canonical residue / effective modulus
+    1   5 mod 11            1   5 / 11
+    2   9 mod 13            1   126 / 143
+    3   7 mod 17            1   126 / 2431
+
+Strict uniqueness threshold   M > 1600
+Euclidean divisions          [quotient, remainder, residue coefficient]
+                             [19, 37, -19]
+Stopped at                   -37/19
+gcd(n,d), gcd(d,M)           1, 1
+Holdouts checked             1 of 1
+  mod 23: observed 16, predicted 15, gcd(d,m)=1 [mismatch]
+
+INCONSISTENT   holdout_failure
+
+
+$ python3 residue.py solve examples/insufficient.json -o evidence/insufficient.certificate.json
+exit 3
+$ python3 residue.py verify examples/insufficient.json evidence/insufficient.certificate.json
+valid transcript: insufficient (modulus_threshold)
+Bounded reconstruction   |n| <= 40,  1 <= d <= 20
+
+Image   congruence         gcd   canonical residue / effective modulus
+    1   5 mod 11            1   5 / 11
+    2   9 mod 13            1   126 / 143
+
+Strict uniqueness threshold   M > 1600
+Holdouts checked             0 of 1
+
+INSUFFICIENT   modulus_threshold
+
+
+$ python3 residue.py solve examples/negative.json -o evidence/negative.certificate.json
+exit 0
+$ python3 residue.py verify examples/negative.json evidence/negative.certificate.json
+valid transcript: certified (unique_in_bounds)
+Bounded reconstruction   |n| <= 40,  1 <= d <= 20
+
+Image   congruence         gcd   canonical residue / effective modulus
+    1   5 mod 11            1   5 / 11
+    2   9 mod 13            1   126 / 143
+    3   7 mod 17            1   126 / 2431
+
+Strict uniqueness threshold   M > 1600
+Euclidean divisions          [quotient, remainder, residue coefficient]
+                             [19, 37, -19]
+Stopped at                   -37/19
+gcd(n,d), gcd(d,M)           1, 1
+Holdouts checked             2 of 2
+  mod 23: observed 15, predicted 15, gcd(d,m)=1 [match]
+  mod 29: observed 24, predicted 24, gcd(d,m)=1 [match]
+
+CERTIFIED   unique_in_bounds
+Recovered fraction: -37/19
+
+
+$ python3 residue.py solve examples/no-bounded-fraction.json -o evidence/no-bounded-fraction.certificate.json
+exit 3
+$ python3 residue.py verify examples/no-bounded-fraction.json evidence/no-bounded-fraction.certificate.json
+valid transcript: inconsistent (no_bounded_fraction)
+Bounded reconstruction   |n| <= 2,  1 <= d <= 2
+
+Image   congruence         gcd   canonical residue / effective modulus
+    1   5 mod 15            1   5 / 15
+
+Strict uniqueness threshold   M > 8
+Euclidean divisions          [quotient, remainder, residue coefficient]
+                             [3, 0, -3]
+Stopped at                   0/3
+gcd(n,d), gcd(d,M)           3, 3
+Holdouts checked             0 of 0
+
+INCONSISTENT   no_bounded_fraction
+
+
+$ python3 residue.py solve examples/nonunit-holdout.json -o evidence/nonunit-holdout.certificate.json
+exit 3
+$ python3 residue.py verify examples/nonunit-holdout.json evidence/nonunit-holdout.certificate.json
+valid transcript: inconsistent (holdout_failure)
+Bounded reconstruction   |n| <= 40,  1 <= d <= 20
+
+Image   congruence         gcd   canonical residue / effective modulus
+    1   5 mod 11            1   5 / 11
+    2   9 mod 13            1   126 / 143
+    3   7 mod 17            1   126 / 2431
+
+Strict uniqueness threshold   M > 1600
+Euclidean divisions          [quotient, remainder, residue coefficient]
+                             [19, 37, -19]
+Stopped at                   -37/19
+gcd(n,d), gcd(d,M)           1, 1
+Holdouts checked             1 of 1
+  mod 19: observed 0, predicted None, gcd(d,m)=19 [noninvertible]
+
+INCONSISTENT   holdout_failure
+
+
+$ python3 residue.py solve examples/overlap-conflict.json -o evidence/overlap-conflict.certificate.json
+exit 3
+$ python3 residue.py verify examples/overlap-conflict.json evidence/overlap-conflict.certificate.json
+valid transcript: inconsistent (crt_conflict)
+Bounded reconstruction   |n| <= 9,  1 <= d <= 7
+
+Image   congruence         gcd   canonical residue / effective modulus
+    1   1 mod 12            1   1 / 12
+    2   2 mod 18            6   conflict: difference mod gcd = 1
+
+Strict uniqueness threshold   M > 126
+Holdouts checked             0 of 0
+
+INCONSISTENT   crt_conflict
+

@@ -1,0 +1,43 @@
+{
+  "format": "residue-fraction/1",
+  "request": {
+    "max_num": 2,
+    "max_den": 2,
+    "images": [
+      {
+        "modulus": 15,
+        "residue": 5
+      }
+    ],
+    "holdouts": []
+  },
+  "crt": [
+    {
+      "gcd": 1,
+      "normalized": 5,
+      "lift": 5,
+      "x": 5,
+      "modulus": 15
+    }
+  ],
+  "strict_threshold": 8,
+  "euclid": [
+    [
+      3,
+      0,
+      -3
+    ]
+  ],
+  "probe": {
+    "numerator": 0,
+    "denominator": 3,
+    "denominator_in_bounds": false,
+    "reduced_gcd": 3,
+    "denominator_modulus_gcd": 3,
+    "congruence_remainder": 0
+  },
+  "holdout_checks": [],
+  "fraction": null,
+  "status": "inconsistent",
+  "reason": "no_bounded_fraction"
+}

@@ -1,0 +1,46 @@
+{
+  "format": "residue-fraction/1",
+  "request": {
+    "max_num": 40,
+    "max_den": 20,
+    "images": [
+      {
+        "modulus": 11,
+        "residue": 5
+      },
+      {
+        "modulus": 13,
+        "residue": -4
+      }
+    ],
+    "holdouts": [
+      {
+        "modulus": 23,
+        "residue": 15
+      }
+    ]
+  },
+  "crt": [
+    {
+      "gcd": 1,
+      "normalized": 5,
+      "lift": 5,
+      "x": 5,
+      "modulus": 11
+    },
+    {
+      "gcd": 1,
+      "normalized": 9,
+      "lift": 11,
+      "x": 126,
+      "modulus": 143
+    }
+  ],
+  "strict_threshold": 1600,
+  "euclid": [],
+  "probe": null,
+  "holdout_checks": [],
+  "fraction": null,
+  "status": "insufficient",
+  "reason": "modulus_threshold"
+}
