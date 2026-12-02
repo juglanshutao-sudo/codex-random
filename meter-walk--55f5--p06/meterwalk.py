@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Read-only MusicXML cursor and rhythmic occupancy inspector."""
 import argparse
+from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from fractions import Fraction as F
 import json
@@ -81,7 +82,105 @@ def gaps(intervals, end):
     return missing
 
 
+class ScaleError(InputError):
+    """The divisions map cannot certify this cursor trace."""
+
+
+class DivisionScale:
+    """Index score-order unit changes, including declarations in later XML voices."""
+
+    def __init__(self, measure, inherited, infer=True):
+        # Before decoding quarter-note positions, use division counts on each
+        # local segment. Legal cursor moves stay in one such segment. A later
+        # voice can therefore supply an earlier declaration after a rewind.
+        self.starts = [Z]
+        self.rates = [inherited]
+        self.infer = infer
+        self.declared = set()
+        self.attribute_positions = {}
+        if not infer:
+            return
+
+        tick = Z
+        declarations = {}
+        if any(el.find("divisions") is not None for el in measure.findall("attributes")):
+            for child, el in enumerate(measure, 1):
+                if el.tag == "attributes" and el.find("divisions") is not None:
+                    value = positive(el.findtext("divisions"), "divisions")
+                    if tick < 0:
+                        raise ScaleError(f"divisions declaration before left barline at child {child}")
+                    if tick in declarations and declarations[tick][0] != value:
+                        raise ScaleError(f"conflicting divisions at the same position, child {child}")
+                    declarations.setdefault(tick, (value, []))[1].append(child)
+                elif el.tag in ("note", "forward", "backup"):
+                    if el.find("grace") is not None or el.find("chord") is not None:
+                        continue
+                    count = positive(el.findtext("duration"), f"duration at child {child}")
+                    tick += -count if el.tag == "backup" else count
+
+        prior_tick = position = Z
+        for tick, (rate, children) in sorted(declarations.items()):
+            if tick > prior_tick:
+                if self.rates[-1] is None:
+                    raise ScaleError(f"missing divisions before declaration at child {children[0]}")
+                position += (tick - prior_tick) / self.rates[-1]
+            if tick == 0:
+                self.rates[0] = rate
+            elif rate != self.rates[-1]:
+                self.starts.append(position)
+                self.rates.append(rate)
+            for child in children:
+                self.attribute_positions[child] = position
+            prior_tick = tick
+
+    def declare(self, child, position, extent, raw):
+        if self.infer:
+            predicted = self.attribute_positions[child]
+            if predicted != position:
+                raise ScaleError(f"divisions at child {child} reached at {position}q but mapped to "
+                                 f"{predicted}q; cannot reconcile the declaration")
+            return
+        rate = positive(raw, "divisions")
+        if rate != self.rate(position):
+            if position < extent or position in self.declared:
+                raise ScaleError(f"retroactive or conflicting divisions at child {child}")
+            if position == 0:
+                self.rates[0] = rate
+            else:
+                self.starts.append(position)
+                self.rates.append(rate)
+        self.declared.add(position)
+
+    def rate(self, position, backward=False):
+        # A backup starting exactly on a change uses the scale to its left.
+        search = bisect_left if backward else bisect_right
+        return self.rates[max(0, search(self.starts, position) - 1)]
+
+    def check_move(self, tag, child, start, end):
+        low, high = sorted((start, end))
+        index = max(1, bisect_right(self.starts, low))
+        if index < len(self.starts) and self.starts[index] < high:
+            raise ScaleError(f"{tag} at child {child} from {start}q crosses divisions "
+                             f"change at {self.starts[index]}q; split the move at the change")
+
+
 def audit_bar(m, state, part, ordinal, last):
+    original = state.copy()
+    try:
+        scale = DivisionScale(m, state["divisions"])
+        return replay_bar(m, state, part, ordinal, last, scale)
+    except ScaleError as inferred_error:
+        # A sustained note can span scales, so its raw duration need not be a
+        # distance on the tick grid. Recover when declarations can be placed
+        # directly in chronological order, validating every move again.
+        state.update(original)
+        try:
+            return replay_bar(m, state, part, ordinal, last, DivisionScale(m, state["divisions"], infer=False))
+        except InputError:
+            raise inferred_error from None
+
+
+def replay_bar(m, state, part, ordinal, last, scale):
     pos = extent = Z
     anchor = None
     events, findings = [], []
@@ -96,10 +195,7 @@ def audit_bar(m, state, part, ordinal, last):
         tag = el.tag
         if tag == "attributes":
             if el.find("divisions") is not None:
-                new_div = positive(el.findtext("divisions"), "divisions")
-                if pos and new_div != state["divisions"]:
-                    raise InputError("mid-measure divisions change needs score-order reconstruction")
-                state["divisions"] = new_div
+                scale.declare(index, pos, extent, el.findtext("divisions"))
             for time in el.findall("time"):
                 if time.get("number"):
                     raise InputError("staff-specific time signature requires separate meter lanes")
@@ -113,9 +209,13 @@ def audit_bar(m, state, part, ordinal, last):
             continue
         grace = tag == "note" and el.find("grace") is not None
         chord = tag == "note" and el.find("chord") is not None
-        if not grace and state["divisions"] is None:
+        # A chord member may be encoded after the cursor has reached a new scale.
+        onset = anchor["start"] if chord and anchor is not None else pos
+        rate = scale.rate(onset, backward=tag == "backup")
+        if not grace and rate is None:
             raise InputError(f"missing divisions at child {index}")
-        length = Z if grace else positive(el.findtext("duration"), f"duration at child {index}") / state["divisions"]
+        raw = None if grace else positive(el.findtext("duration"), f"duration at child {index}")
+        length = Z if grace else raw / rate
         start = pos
         voice = el.findtext("voice") or ("1" if tag == "note" else None)
         staff = el.findtext("staff") or ("1" if tag == "note" else None)
@@ -141,6 +241,8 @@ def audit_bar(m, state, part, ordinal, last):
                 anchor = dict(start=start, voice=voice, grace=grace, length=length)
             else:
                 anchor = None
+        if tag in ("backup", "forward"):
+            scale.check_move(tag, index, before, pos)
         kind = tag
         if grace:
             kind = "grace-chord" if chord else "grace"
@@ -152,7 +254,9 @@ def audit_bar(m, state, part, ordinal, last):
             lanes[voice].append((start, stop, index, kind))
         extent = max(extent, stop, pos)
         events.append(dict(child=index, kind=kind, voice=voice, staff=staff, start=str(start), end=str(stop),
-                           cursor_before=str(before), cursor_after=str(pos)))
+                           cursor_before=str(before), cursor_after=str(pos),
+                           duration_units=None if raw is None else str(raw),
+                           divisions=None if rate is None else str(rate)))
     if irregular:
         issue("review", "midbar-meter", Z, "meter changed within this bar; inspect encoded extent")
         nominal = None
@@ -180,7 +284,9 @@ def audit_bar(m, state, part, ordinal, last):
         voices[voice] = dict(gaps=holes, occupied=str(extent - sum(F(b) - F(a) for a, b in holes)))
         for a, b in holes:
             issue("info", "voice-gap", a, f"no encoded note, rest or voiced forward through {b}q", voice=voice)
-    return dict(part=part, measure=m.get("number", "?"), ordinal=ordinal, meter=meter,
+    state["divisions"] = scale.rates[-1]
+    changes = [dict(q=str(q), divisions=str(d)) for q, d in zip(scale.starts, scale.rates) if d is not None]
+    return dict(division_map=changes, part=part, measure=m.get("number", "?"), ordinal=ordinal, meter=meter,
                 nominal=None if nominal is None else str(nominal), extent=str(extent), final_cursor=str(pos),
                 voices=voices, findings=findings, events=events)
 
@@ -239,8 +345,10 @@ def main(argv=None):
                 if f["child"]:
                     where += f" child {f['child']}"
                 print(f"  {f['level']:6} {f['code']}  @{f['q']}q{where}  {f['message']}")
+            if args.timeline:
+                print("  divisions/q  " + ", ".join(f"{c['q']}q={c['divisions']}" for c in r["division_map"]))
             for e in r.get("events", []):
-                print(f"  #{e['child']:2} {e['kind']:11} v{e['voice'] or '—'} st{e['staff'] or '—'}  {e['start']}..{e['end']}q  cursor {e['cursor_before']}→{e['cursor_after']}")
+                print(f"  #{e['child']:2} {e['kind']:11} v{e['voice'] or '—'} st{e['staff'] or '—'}  {e['start']}..{e['end']}q  cursor {e['cursor_before']}→{e['cursor_after']}  units {e['duration_units'] or '—'} / {e['divisions'] or '—'}")
         print(f"{counts['error']} errors, {counts['review']} for review, {counts['info']} informational")
     return int(args.fail_on != "never" and (counts["error"] > 0 or (args.fail_on == "review" and counts["review"] > 0)))
 

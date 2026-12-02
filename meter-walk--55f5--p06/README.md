@@ -1,6 +1,6 @@
 # MeterWalk · 乐谱时值校对台
 
-把 MusicXML 或 MXL 导出的谱面交给编辑校对。每行对应一个声部所属乐器的小节，列出标称时长、实际最远位置与最后的 XML 游标。时间线定位到原谱的 part id、小节标签、声部、谱表与 XML 子元素序号。所有位置均以小节左边线为零、四分音符为 1q，分数精确保留。工具只读输入，可在无网络环境运行。
+把 MusicXML 或 MXL 导出的谱面交给编辑校对。每行对应一个乐器的一个小节，列出标称时长、实际最远位置与最后的 XML 游标。时间线定位到原谱的 part id、小节标签、声部、谱表与 XML 子元素序号。所有位置均以小节左边线为零、四分音符为 1q，分数精确保留。工具只读输入，可在无网络环境运行。
 
 ## 一次校对
 
@@ -11,6 +11,7 @@ python3 meterwalk.py fixtures/volkslied.mxl
 python3 meterwalk.py fixtures/volkslied.mxl --part P2 --measure 2 --timeline
 python3 meterwalk.py fixtures/desk.musicxml --measure 3 --timeline
 python3 meterwalk.py fixtures/desk.musicxml --json --timeline --fail-on never
+python3 meterwalk.py fixtures/divisions.musicxml --timeline
 python3 -B -m unittest -v
 ```
 
@@ -23,7 +24,7 @@ python3 -B -m unittest -v
 | 实际查阅的参照 | 从参照观察到的行为 | 本项目的覆盖边界 |
 |---|---|---|
 | [W3C MusicXML 4.0 教程](https://www.w3.org/2021/06/musicxml40/tutorial/midi-compatible-part/) 与[和弦定义](https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/chord/) | 单曲可用整小节图层或局部 backup 表示，同一和弦的短音可早于锚音结束。 | 能回放和弦、局部回退和空移。尚未校验所有 XSD 属性或版面。 |
-| [LilyPond 2.26 回归谱集](https://lilypond.org/doc/v2.26/input/regression/musicxml/collated-files.html) | 43h 在多个谱表间分配同一声部的和弦，43j 在 backup 后才指定拍号。 | 按 voice 聚合并保留 staff，显示游标。独立谱表拍号暂以输入诊断结束。 |
+| [LilyPond 2.26 回归谱集](https://lilypond.org/doc/v2.26/input/regression/musicxml/collated-files.html) | 03c 的两小节分别在 2q 处从 1 改为 8、从 8 改为 38 divisions/q。43h 在多个谱表间分配同一声部的和弦。 | 实跑 03c 两小节均为 4q；按 voice 聚合并保留 staff。独立谱表拍号暂以输入诊断结束。 |
 | [OpenScore Lieder](https://github.com/OpenScore/Lieder) 的 [Volkslied](https://musescore.com/openscore-lieder-corpus/scores/5001925) | 实际 MXL 含两个乐器各九小节。6/8 首尾分别 1/2q 和 5/2q，首小节无 implicit 标志。 | 保留两个待复核边界。尚未解析反复路线或歌词。 |
 | [MuseScore 个案](https://github.com/musescore/MuseScore/issues/22857) | 讨论把导入后的额外休止追溯到单个声部、连音组和 divisions 的精确整数。 | 输出文件所写的 duration、声部、位置。记谱连音符的外观与排版由编辑器校对。 |
 
@@ -31,7 +32,15 @@ python3 -B -m unittest -v
 
 一个乐器只有一根 XML 游标。普通音和休止推进游标，和弦音从锚音起点开始，装饰音占零时。backup 使游标回退。forward 移动游标，带 voice 的 forward 计为该声部的显式空移。和弦共用 voice、可跨 staff。占用时长取音符、休止和带声部的空移区间的并。声部 2 可以从小节中段进入，因此声部内空档是信息项。未出现的声部不生成虚构休止。小节实际时长取最远位置，最后写入的声部可以提前结束。
 
-普通内小节欠时、越界、越过左边线、孤立和弦及非和弦声部重叠产生错误。implicit 短小节给出提示，未标记的首尾短小节需复核。senza-misura 保留事件与时长，跳过标称比较。未声明拍号给出待查项。支持加法拍号与 beats/beat-type 复合组，支持跨小节变拍与 divisions 改变。小节内变拍的容积交由编辑复核。当前范围是 partwise；有独立谱表拍号或小节中途改变 divisions 的文件会报告具体限制。按书写顺序读取，不展开反复。声部编号缺省归入 1。每个 XML 成员解压上限 32 MiB，MXL 从容器清单读取首个主谱件。
+普通内小节欠时、越界、越过左边线、孤立和弦及非和弦声部重叠产生错误。implicit 短小节给出提示，未标记的首尾短小节需复核。senza-misura 保留事件与时长，跳过标称比较。未声明拍号给出待查项。支持加法拍号与 beats/beat-type 复合组，支持跨小节变拍与 divisions 改变。小节内变拍的容积交由编辑复核。支持 partwise 结构。各谱表使用独立拍号时给出位置并结束所选乐器的分析。按书写顺序读取，不展开反复。声部编号缺省归入 1。每个 XML 成员解压上限 32 MiB，MXL 从容器清单读取首个主谱件。
+
+## 查小节中途变化的 divisions
+
+在 `fixtures/divisions.musicxml` 中，第一小节的三个区间从 0、1、3/2q 起分别使用 2、6、4 divisions/q。第一声部走到 3q，连续三次 backup 按 4、6、2 的单位退到 0。第二声部穿过同一组边界，邻近变化点的和弦音继承其锚音起点的单位。小节最后把游标退到 0，下一小节继承乐谱时间最右端的 4 divisions/q。`--timeline` 给出单位变化表、每个事件的 duration 原始单位数及换算用的 divisions；在 JSON 中可读 `division_map` 与事件的 `duration_units`、`divisions`。
+
+`fixtures/divisions-late.musicxml` 将 1q 处的变化写在第二声部。第一声部中已经写出的第二个音占 6/6 = 1q。工具先按编码的时值数建立候选变化位置，再逐项核对实际游标。持续音允许从变化点上方跨过。若持续音影响候选位置，工具尝试按已到达的乐谱位置依次放置声明。两种解读均无法核对的文件将返回 2，并指明小节及冲突位置。该方法仍可能拒绝同时含有回溯声明和跨多个变化点的持续音的复杂编码。
+
+backup 和 forward 都可以从变化点出发或正好抵达变化点。单次移动跨过变化点时，下一事件的位置缺乏可靠依据，命令返回 2，指出方向、源子元素、出发位置和变化点。应把移动拆在边界上再校对。这个约束施加在游标移动上；普通音的时值采用起音位置的 divisions。[MusicXML attributes](https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/attributes/) · [backup](https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/backup/) · [forward](https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/forward/)
 
 ## 来源、校验与负责人
 
