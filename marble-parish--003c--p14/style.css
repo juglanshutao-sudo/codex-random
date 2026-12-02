@@ -3,3 +3,8 @@
 
 body{min-height:100vh}.mast .brand,.mast nav button{white-space:nowrap}.mast nav{align-items:center}
 @media(max-width:370px){.mast{padding:10px}.mast .brand{font-size:19px}.mast .brand svg{width:22px}.mast nav button{padding:6px}.mast #print svg{display:none}}
+
+@media(max-width:370px){.mast .print-label{display:none}.mast .brand{letter-spacing:-1px}.mast #print{padding:6px 9px}}
+
+.ledger-tools{display:flex;gap:4px 19px;flex-wrap:wrap}.branch-summary{border-left:3px solid var(--green);padding:6px 10px;background:#e5e8d6}.branch-list{margin:8px 0 16px;padding:0;list-style:none}.branch-row{border-bottom:1px solid var(--line);padding:8px 0}.branch-row>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}.jump-coords{font:600 14px/1.5 monospace}.branch-verdict{font-size:14px;font-weight:600}.branch-verdict.winning{color:#246346}.branch-verdict.losing{color:#834027}.branch-row small{font-size:12px;color:var(--muted)}.branch-play{background:transparent;color:var(--green);border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;font-size:13px;min-height:30px}
+@media(max-width:370px){dialog{padding:15px 16px}dialog h2{font-size:28px}.branch-row{padding:6px 0}}

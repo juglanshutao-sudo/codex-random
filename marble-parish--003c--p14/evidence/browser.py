@@ -96,6 +96,35 @@ with sync_playwright() as p:
     assert page.locator("#title").inner_text()=="Imported board"
     assert page.locator("#pegs").inner_text()=="1 marble"
     observations["custom_reopen"]=True
+    page.get_by_role("button",name="Orchard Steps, completed").click()
+    page.locator("#restart").click()
+    page.locator("#doReset").click()
+    page.locator("#compare").click()
+    assert page.locator(".branch-row").count()==5
+    assert page.locator(".branch-verdict.winning").count()==3
+    assert page.locator(".branch-verdict.losing").count()==2
+    assert page.locator(".branch-summary").inner_text()=="One-marble finishes found: C2, C5."
+    page.screenshot(path=out/"branches-desktop.png",animations="disabled")
+    page.get_by_role("button",name="Play B3 → B5").click()
+    assert page.locator("#history li").last.inner_text()=="B3 → B5"
+    page.locator("#study").click()
+    assert "Same class, no route" in page.locator("#answer-box").inner_text()
+    page.locator("#close").click()
+    page.locator("#undo").click()
+    page.locator("#compare").click()
+    page.get_by_role("button",name="Play B3 → D3").click()
+    page.locator("#study").click()
+    assert "Reachable in 7 jumps" in page.locator("#answer-box").inner_text()
+    observations["played_classified_branches"]=["B3 → B5 losing","B3 → D3 winning"]
+    page.locator("#close").click()
+    page.locator("#custom").click()
+    page.locator("#diagram").fill("#ooo#\noo.o@\nooooo\nooooo\noooo#")
+    page.locator("#load").click()
+    page.locator("#compare").click()
+    assert "Search limit reached" in page.locator("#dialogBody").inner_text()
+    assert page.locator(".branch-verdict.winning").count()==2
+    assert page.locator(".branch-verdict.undetermined").count()==1
+    observations["bounded_22_hole_import"]={"expanded":60000,"confirmed_winning":2,"undetermined":1}
     desktop.close()
     mobile=browser.new_context(viewport={"width":390,"height":844},device_scale_factor=1,is_mobile=True,has_touch=True)
     phone=mobile.new_page()
@@ -107,6 +136,32 @@ with sync_playwright() as p:
     assert phone.locator("#pegs").inner_text()=="6 marbles"
     assert phone.evaluate("document.documentElement.scrollWidth===innerWidth")
     observations["phone_touch"]=True
+    phone.set_viewport_size({"width":320,"height":700})
+    phone.locator("#custom").tap()
+    phone.locator("#diagram").fill("o#*")
+    phone.locator("#load").tap()
+    assert phone.locator("#undo").is_disabled() and phone.locator("#restart").is_disabled()
+    assert "at A1" in phone.locator("#notice").inner_text() and "requires C1" in phone.locator("#notice").inner_text()
+    assert "Undo" not in phone.locator("#notice").inner_text()
+    assert phone.evaluate("document.documentElement.scrollWidth===innerWidth")
+    phone.locator("#editStalled").tap()
+    assert phone.locator("#diagram").input_value()=="o#*"
+    phone.locator("#diagram").fill("oo.*")
+    phone.locator("#load").tap()
+    phone.locator('.socket-button[aria-label^="A1,"]').tap()
+    phone.locator('.socket-button[aria-label^="C1,"]').tap()
+    assert "at C1" in phone.locator("#notice").inner_text() and "requires D1" in phone.locator("#notice").inner_text()
+    assert phone.locator("#undo").is_enabled()
+    phone.locator("#undo").tap()
+    assert phone.locator("#pegs").inner_text()=="2 marbles"
+    observations["dead_end_recovery_320px"]=True
+    phone.get_by_role("button",name="Orchard Steps",exact=True).tap()
+    phone.locator("#compare").tap()
+    assert phone.locator(".branch-row").count()==5
+    assert phone.locator("#dialog").evaluate("(d)=>d.scrollWidth===d.clientWidth")
+    phone.screenshot(path=out/"branches-mobile.png",animations="disabled")
+    phone.get_by_role("button",name="Play B3 → D3").tap()
+    assert phone.locator("#history li").last.inner_text()=="B3 → D3"
     assert not errors,errors
     observations["chromium_version"]=browser.version
     observations["page_errors"]=errors

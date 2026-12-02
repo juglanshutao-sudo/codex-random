@@ -107,7 +107,7 @@ def axon(c,s,x,y,max_w,max_h):
     """Oblique plan projection, with bellows folded outboard of the panel edges."""
     w,h=s["panel_mm"]; flare=s["flare_mm"]
     zs=list(accumulate(s["gaps_mm"],initial=0))
-    sx,sy=.73,-.48
+    sx,sy=1.9,-.48
     scale=min(max_w/(w+2*flare+sx*zs[-1]),max_h/(h-sy*zs[-1]))
     c.saveState();c.translate(x+flare*scale,y-sy*zs[-1]*scale);c.scale(scale,scale)
     # Painter's order: each card over its rearward side walls.
@@ -117,7 +117,7 @@ def axon(c,s,x,y,max_w,max_h):
             end=zs[i+1]
             for side,sign in [(0,-1),(w,1)]:
                 profile=[(side,z),(side+sign*flare,(end+z)/2),(side,end)]
-                for (u,d),(v,e),col in [(profile[1],profile[2],"#a59074"),(profile[0],profile[1],"#d5c7a7")]:
+                for (u,d),(v,e),col in [(profile[1],profile[2],"#89765c"),(profile[0],profile[1],"#dfcca4")]:
                     trace(c,[(u+sx*d,sy*d),(v+sx*e,sy*e),(v+sx*e,h+sy*e),(u+sx*d,h+sy*d)],
                           "#736f60",col,.23,True)
         c.saveState(); c.translate(sx*z,sy*z); card(c,s["layers"][i],w,h); c.restoreState()
@@ -182,7 +182,7 @@ def guide(c,s,pw,ph,report):
         ("06","Lay the rails as mirror images. Fins point inward, accordion elbows bow outward."),
         ("07","Seat both side edges of each card at the matching fin roots. Keep artwork toward P1."),
         ("08","Glue the rear face of each card to both fins. Align tops, work from back to front."),
-        ("09","Set the gaps to the station schedule while drying. Confirm alignment through P1.")]
+        ("09","Align the cards on the station gauges (last page) while drying. Check the view through P1.")]
     for i,(n,line) in enumerate(lines):
         text(c,14,139+i*6.2,n,2.7,GOLD,"Courier")
         text(c,22,139+i*6.2,line,3.15,INK,maxw=pw-37)
@@ -248,16 +248,68 @@ def rail_page(c,s,side,pw,ph):
     text(c,14,ph-31,"The P1 edge sits at the front. Match labels across sides before gluing a panel.",2.95,MUTED,maxw=pw-28)
 
 
+def station_gauges(c,s,pw,ph,stations):
+    """Two removable bench scales. Equal physical distances are preserved in PDF space."""
+    titlebar(c,s,pw,"ASSEMBLY TOOL  /  1:1","Paired station gauges",
+             "Cut two strips. Station lines set the open depth at both ends of each panel.")
+    pad = 8
+    height = 18
+    length = stations[-1]+2*pad
+    x = (pw-length)/2
+    for side,y in [("LEFT",63),("RIGHT",101)]:
+        text(c,x,y-6,f"{side}   /   FRONT AT P1",2.7,MUTED,"Courier")
+        rect(c,x,y,length,height,"#f6f1e6")
+        for i,z in enumerate(stations):
+            px=x+pad+z
+            trace(c,[(px,y),(px,y+height)],GOLD,width=.18)
+            adjacent = s["gaps_mm"][max(0,i-1):min(len(stations)-1,i+1)]
+            if min(adjacent) >= 8:
+                rect(c,px-3.5,y+6.5,7,5,"#f6f1e6")
+                text(c,px,y+10.3,f"P{i+1}",3.2,INK,"Courier-Bold","center")
+            else:
+                # Alternate label positions for crowded 2 mm stations.
+                c.saveState()
+                c.translate(px-.65,y+(6 if i%2==0 else 14))
+                c.rotate(-90)
+                text(c,0,0,f"P{i+1}",2.15,INK,"Courier-Bold","center")
+                c.restoreState()
+        trace(c,[(x,y),(x+length,y),(x+length,y+height),(x,y+height)],INK,width=.2,close=True)
+        bounds(c,x,y,length,height)
+    rule(c,14,132,pw-14)
+    text(c,14,143,"On the workbench",6.8,INK,"Times-Roman")
+    for j,step in enumerate([
+        "Trim the two outside rectangles. Keep the copper station lines intact.",
+        "Lay the gauges parallel under the two sides of the book. Align both P1 lines with a straightedge.",
+        "Set the front face of each card over the same numbered line on both gauges to keep it square.",
+        "Check the final view and let the glue dry. Slide the loose gauges out sideways."]):
+        text(c,14,153+6.5*j,f"{j+1:02}",2.7,GOLD,"Courier")
+        text(c,22,153+6.5*j,step,3.15,INK,maxw=pw-36)
+    rule(c,14,181,pw-14)
+    text(c,14,191,"Station schedule",5.6,INK,"Times-Italic")
+    for col,start in enumerate(range(0,len(stations),6)):
+        xx=14+col*(pw-28)/2
+        text(c,xx,199,"CARD",2.6,MUTED,"Courier")
+        text(c,xx+18,199,"FROM P1",2.6,MUTED,"Courier")
+        text(c,xx+42,199,"GAP BEFORE",2.6,MUTED,"Courier")
+        for row,z in enumerate(stations[start:start+6]):
+            i=start+row; yy=207+6*row
+            text(c,xx,yy,f"P{i+1}",3.1,INK,"Courier")
+            text(c,xx+18,yy,f"{z:g} mm",3.1,INK)
+            text(c,xx+42,yy,"-" if i==0 else f"{s['gaps_mm'][i-1]:g} mm",3.1,INK)
+    text(c,14,ph-29,"Measure the 50 mm bar below before using the gauges.",3,MUTED)
+
+
 def make_kit(s,paper,report,path):
     pw,ph=PAPERS[paper]
     c=Canvas(str(path),pagesize=(pw*mm,ph*mm),invariant=1,pageCompression=1)
     c.setTitle(s["title"]+" | Tunnel Folio print kit")
-    total=len(s["layers"])+3
+    total=len(s["layers"])+4
     for page in range(total):
         paper_origin(c,ph)
         if page == 0: guide(c,s,pw,ph,report)
         elif page <= len(s["layers"]): panel_page(c,s,page-1,pw,ph)
-        else: rail_page(c,s,"Left" if page==total-2 else "Right",pw,ph)
+        elif page==total-1: station_gauges(c,s,pw,ph,report["stations_mm"])
+        else: rail_page(c,s,"Left" if page==total-3 else "Right",pw,ph)
         footer(c,s,pw,ph,page+1,total)
         c.showPage()
     c.save()

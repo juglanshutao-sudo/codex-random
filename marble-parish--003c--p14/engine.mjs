@@ -92,3 +92,42 @@ export function solve(board,state=board.start,target=board.target,budget=120000)
   return {status:exhausted?'limit':'unreachable',visited};
 }
 export const notation=(b,m)=>b.holes[m.from].label+' → '+b.holes[m.to].label;
+
+// All attainable one-marble finishes, grouped by the next legal jump.
+// A cached result describes the remaining game from one position, regardless
+// of the route used to get there. Only fully explored positions enter the memo.
+export function compareJumps(board, state=board.start, budget=60000) {
+  const memo=new Map();
+  const classEndpoints=board.holes.reduce((mask,_,i)=>
+    certify(board,state,i) ? mask : mask|bit(i),0);
+  let expanded=0;
+  function finishes(s) {
+    if ((s & (s-1))===0) return {endpoints:s,complete:true};
+    const known=memo.get(s);
+    if (known) return known;
+    if (!classEndpoints) return {endpoints:0,complete:true};
+    if (expanded>=budget) return {endpoints:0,complete:false};
+    expanded++;
+    let endpoints=0,complete=true;
+    for (const m of board.moves) {
+      if (!legal(s,m)) continue;
+      const next=finishes(s ^ m.flip);
+      endpoints |= next.endpoints;
+      if (!next.complete) complete=false;
+      if (endpoints===classEndpoints) {complete=true;break;}
+    }
+    const result={endpoints,complete};
+    if (complete) memo.set(s,result);
+    return result;
+  }
+  const branches=board.moves.filter(m=>legal(state,m)).map(move=>({
+    move,classEndpoints,...finishes(state ^ move.flip)
+  }));
+  const endpoints=branches.reduce((mask,branch)=>mask|branch.endpoints,
+    count(state)===1 ? state : 0);
+  return {branches,endpoints,complete:branches.every(b=>b.complete),expanded,budget};
+}
+export function branchOutcome(branch,target) {
+  if (occupied(branch.endpoints,target)) return 'winning';
+  return branch.complete || !occupied(branch.classEndpoints,target) ? 'losing' : 'undetermined';
+}

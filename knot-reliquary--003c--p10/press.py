@@ -13,7 +13,7 @@ import subprocess
 import sys
 import tempfile
 
-from engraving import Engraving, edition, study
+from engraving import Engraving, edition, ink_edition, study
 from knot import BORDERS, FIELDS, Diagram, seeded_tiles, validate_tiles
 
 SCHEMA = "knot-reliquary/1"
@@ -68,11 +68,14 @@ def pdf_bundle(folder, sheets):
         directory = Path(temp)
         env = dict(os.environ, SOURCE_DATE_EPOCH="946684800", INKSCAPE_PROFILE_DIR=str(directory/"profile"))
         pdfs = []
-        for item in sheets:
+        for item in [*sheets,folder/"plate-ink.svg"]:
             target = directory/(item.stem+".pdf")
             subprocess.run(["inkscape",str(item),"--export-text-to-path",f"--export-filename={target}"],
                            check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,env=env)
-            pdfs.append(str(target))
+            if item.name == "plate-ink.svg":
+                target.replace(folder/"plate-ink.pdf")
+            else:
+                pdfs.append(str(target))
         subprocess.run(["pdfunite",*pdfs,str(folder/"folio.pdf")],check=True,stderr=subprocess.PIPE)
 
 
@@ -94,6 +97,7 @@ def export(recipe, output, pdf):
             write_data(folder,d,recipe,idcode)
             title = folder/"plate.svg"
             title.write_text(edition(art,recipe["seed"],idcode),encoding="utf-8")
+            (folder/"plate-ink.svg").write_text(ink_edition(art,recipe["seed"],idcode),encoding="utf-8")
             sheets = [title]
             for i,word in enumerate(d.words):
                 for j in range(max(1,math.ceil(len(word)/90))):
@@ -108,7 +112,7 @@ def export(recipe, output, pdf):
             output.rmdir()
         raise
     print(f"{idcode} | {len(d.loops)} closed strands | {len(d.crossings)} crossings | "
-          f"{len(sheets)} sheets | {output}")
+          f"{len(sheets)} bound sheets + 1 ink proof | {output}")
 
 
 def main():

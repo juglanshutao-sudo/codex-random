@@ -15,3 +15,17 @@ Added five seeded reverse-grown positions, bit-mask legality through the playabl
 Opened the actual 1280 × 820 and 390 × 844 screenshots. Initial review found a plate denominator of six, a glyph missing in the study link, and awkward wrapping in the mobile toolbar. Fixed the denominator, removed the glyph, and kept the mobile header on one line. Repeated the full browser flow and re-opened both captures. A4 PDF inspection with pdfinfo and pdftotext confirmed one page, the correct plate number, opening coordinates and six writing slots. Desktop and mobile captures in this directory show the live board and a touch selection respectively. These are author checks; independent review belongs to the later stage.
 
 Potential deepening: distinguish winning from losing continuations at individual branching positions and count reachable singleton endpoints, so a player can compare strategies after a failed attempt. V1's first-route search answers only one endpoint at a time.
+
+## V2 · Terminal-state recovery
+
+The independent reviewer reproduced two misleading messages and a 5 px horizontal overflow at a 320 px viewport (batch review P14-visual). The current position now names both the surviving and required coordinates for a wrong-end singleton. An immobile imported opening offers a direct Edit this board control and actionable study/switch directions. Undo guidance appears only with a preceding jump. Terminal outcomes also stay visible after tapping a stranded marble. Narrow-screen masthead controls use a shorter print label.
+
+The V2 verification now imports both reviewed positions in a 320 × 700 touch viewport, opens the direct editor from the stranded A1 position, plays the C1 wrong-end finish, and successfully undoes it. The document fits the viewport at 320 px.
+
+## V3 · Compare branches at the board
+
+V1 could show one route to one requested endpoint. Compare jumps now computes each legal next jump's attainable singleton endpoints using shared subproblem results and parity pruning. It shows the actual finish set, marks the jump relative to the marked goal, and lets the player execute a chosen branch through the same move recorder. The budget is shared across branches. Confirmed paths and parity exclusions keep their meaning when the search reaches the limit; unresolved endpoints remain undetermined.
+
+`node evidence/branches.mjs` checked 32 opening branches across the campaign against a separate character-board breadth-first enumerator, plus three terminal fixtures. The five starting positions respectively admit 1, 2, 2, 1, 2 singleton endpoints. At 22 holes a real 60,000-expansion cutoff retained two confirmed winning branches and returned one undetermined. Smaller forced budgets exercised 36 partial reports. See branch-results.txt for counts. The browser ran both winning B3→D3 and losing B3→B5 from Orchard Steps, checked each outcome with independent single-target analysis and verified the hard import's bounded result. It also used the comparison action at 320 px. Desktop and small-screen screenshots are in branches-desktop.png and branches-mobile.png. The result table scrolls on short displays.
+
+The comparison establishes reachable endpoints and example next jumps. It does not count the number of distinct winning jump sequences. The deterministic budget can give earlier branches more exploration. Each partially analysed row labels only the outcomes it confirmed.
