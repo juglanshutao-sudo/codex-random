@@ -1,0 +1,19 @@
+# Filter Folio — independent final review
+
+**Accepted at cb40cc9206640258c083aab5fb85c04cc40772e1** for the digital calibration, compilation, artifact verification and artwork workflows. Reviewer /root/systems, 2026-12-02 UTC. Original V1 was d0b1d159. The initial final review used accdc6e5c29e21f6e500b181a5093cc6d432bf0a. The project diff from that snapshot to the accepted commit touches README.md and project.json only. Algorithms, tests, data and rendered artwork are identical. I extracted both commits independently with git archive and repeated the CLI checks from the accepted snapshot. Python 3.12.14, Pillow 13.0.0, NumPy 2.3.5, SciPy 1.17.0.
+
+## Prior findings retested
+
+- The same hand-built 4 × 1 IHDR-depth-2 image formerly accepted now returns 2 at public import, identifies the expected 8-bit grayscale type and creates no valid output project. The quoted six-number matrix formerly producing an unverifiable package now returns 2 with the precise failing location matrix[0][0].
+- Corrupting the CSV pixel count now returns 2 with a one-line diagnostic. The original 36-pair restricted-gamut example still agrees with independent SciPy BVLS to 1.11 × 10⁻¹⁶ in continuous squared objective. Two newly rendered sample books each passed the 216,000-pixel readback. The eight unit tests passed.
+- Opened the actual revised artwork before reading its new rationale. A box marks the lower pier and two enlarged residual crops show the same pole and plank geometry in coral and aqua. Each has a label and the sheet distinguishes the 0.04 crop scale from 0.15 in the full files. The dark thumbnail issue from V1 is resolved. In Chromium 156.0.8078.79 at 1280 × 800, the 1032 × 720 sheet appeared at native size. At 390 × 844, it fitted to 390 × 272 and a click expanded it to 1032 × 720. Five sample images loaded at 600 × 360.
+
+## Independent V3 calibration experiment
+
+Created eight charts through the public chart command and checked the extent and RGB of the central patch against CSV. Synthesized a different instrument with black readings 4 and 10, gains 640 and 128 and known normalized rows (0.5,0.25,0.25) and (0.0625,0.8125,0.125). Its four held-out color values were calculated by an independent scalar sRGB decoder. Added +0.009 normalized red signal to the warm patch and set the acceptance threshold to 0.01.
+
+Calibration recovered both parameter rows exactly, inherited RGB ceilings (203,227,249), preserved the input CSV and produced all eight independently expected signed residuals, including −0.009 on warm/red. Moved the output project and rendered a new proof. Independent verifier returned 0 on 216,000 pixels, 4,989 pairs and two views. A second trial with +0.05 on cool/cyan returned 2, recorded −0.05 at that patch, listed only cool/cyan as failed, preserved the raw CSV and withheld folio.json.
+
+The earlier README overstated the scope of verify.py. Changing archived readings.csv and deleting calibration.json after fitting still leaves the compiled proof verifiable. I checked the revised sentence at the accepted commit. It now correctly directs readers to verify the images against the stored matrix and to refit from retained readings to check that matrix. I ran both directions: verify.py on the published calibrated-tide proof checked 216,000 pixels and 9,442 pairs. Recalibrating examples/tide from examples/calibrated-tide/readings.csv with the documented source string reproduced calibration.json, folio.json, readings.csv and both input PNGs byte-for-byte.
+
+Reproduction: from a clean git archive parent run python -B P11-systems-check.py PARENT; run python -B P11-systems-final-check.py PROJECT for the independent chart, validation and corruption experiment. Both sibling scripts write to temporary directories. This validates inputs, computations and rendered digital outputs. Physical meter measurements, real filters and printed results have not been evaluated.
