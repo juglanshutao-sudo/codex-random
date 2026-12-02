@@ -1,0 +1,39 @@
+dot-v4-atlas-p11-save-01 / r1 — real Chromium save coordination
+Baseline: e94dca6e13e451c4b6dbdb9ddc6c999476ceb0f1
+Environment: Linux, CPython 3.12.14, Playwright Chromium executable /usr/bin/chromium.
+Navigation used loopback HTTP. Each case used an isolated context; the tabs in each case
+shared one origin, browser storage, and genuine Web Locks. Only the labeled fault cases
+withheld a notification or injected a failing browser API.
+
+From the project directory of the candidate, reproduce the two baseline defects:
+  base=$(mktemp -d)
+  git -C "$(git rev-parse --show-toplevel)" archive e94dca6e13e451c4b6dbdb9ddc6c999476ceb0f1:flip-service--6e2fc8--p11 | tar -x -C "$base"
+  python3 -B tests/checkpoints_browser.py --baseline --root "$base"
+
+Chromium 156.0.8078.79
+REPRODUCED V3: (2, []) overwritten by (1, [2]); reload confirms loss.
+REPRODUCED V3: (1, [1, 2]) overwritten by (1, [4]); reload confirms loss.
+
+Candidate command (exit 0):
+  python3 -B tests/checkpoints_browser.py
+
+Chromium 156.0.8078.79
+PASS stale flip, normal notifications: preserved (2, []); recovery and first new flip survived reload.
+PASS stale flip, notification withheld: preserved (2, []); recovery and first new flip survived reload.
+PASS stale undo, notification withheld: preserved (2, []); recovery and first new flip survived reload.
+PASS stale retry, notification withheld: preserved (2, []); recovery and first new flip survived reload.
+PASS stale flip, normal notifications: preserved (1, [1, 2]); recovery and first new flip survived reload.
+PASS stale flip, notification withheld: preserved (1, [1, 2]); recovery and first new flip survived reload.
+PASS stale undo, notification withheld: preserved (1, [1, 2]); recovery and first new flip survived reload.
+PASS stale retry, notification withheld: preserved (1, [1, 2]); recovery and first new flip survived reload.
+PASS simultaneous divergent writes: Chromium reported two queued lock requests; [1] persisted and [4] was rejected.
+PASS queued input on solved order: advance + 2 under lock resumed order 2 empty; only the later new flip persisted.
+PASS legacy: restored V3 order 4 [5,5], undo persisted [5]; subsequent V3 key write could not replace V4.
+PASS storage read denied: page-only play, undo, replay and export; shared storage unchanged; reload restored order 1 [].
+PASS storage write denied: page-only play, undo, replay and export; shared storage unchanged; reload restored order 1 [1].
+PASS Web Locks unavailable: page-only play, undo, replay and export; shared storage unchanged; reload restored order 1 [].
+
+Tested file SHA-256 values:
+2919da67a55c4ddc0e1e1a46cbefc8e4effad59407630f98f1aedeb049dfe096  game.mjs
+d44cfda675afbfdd503989f5a811f6704cf3936f39721dc523feb725f5348693  index.html
+f766d1d3ad0f11a3355435f4d0994664c5617ef152893837c29305b777b696af  tests/checkpoints_browser.py
