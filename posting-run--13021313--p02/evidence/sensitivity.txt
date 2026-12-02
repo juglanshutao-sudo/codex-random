@@ -1,0 +1,13 @@
+Signs in fraction order 0/8 to 8/8. + means gap is smaller.
+n=256 fill +++++++-- +++++++-- ++++++--- ++++++--- ++++++---
+n=256 minfill +++++++-- +++++++-- ++++++--- ++++++--- ++++++---
+n=1024 fill ++++++--- ++++++--- ++++++--- ++++++--- ++++++---
+n=1024 minfill ++++++--- ++++++--- ++++++--- ++++++--- ++++++---
+n=8192 fill --------- --------- --------- --------- ---------
+n=8192 minfill --------- --------- --------- --------- ---------
+
+At n=1024 and a cluster quota of 5/8, median per-seed anchored p95 payload bytes:
+1 gap=66 fill=19 minfill=17 raw=1
+32 gap=71 fill=20 minfill=20 raw=5
+512 gap=77 fill=32 minfill=30 raw=65
+Rows 1620; verified short queries 311040

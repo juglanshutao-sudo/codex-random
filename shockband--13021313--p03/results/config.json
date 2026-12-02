@@ -1,0 +1,22 @@
+{
+  "paths": 384,
+  "seed": 130213,
+  "calibration_days": 199,
+  "evaluation_days": 280,
+  "target": 0.9,
+  "scenarios": [
+    "stable",
+    "rise",
+    "fall",
+    "pulse",
+    "weekly"
+  ],
+  "generator": "numpy.random.PCG64",
+  "numpy": "2.3.5",
+  "innovations_shape": [
+    384,
+    479
+  ],
+  "units": "continuous demand units per day",
+  "day_zero": "Monday"
+}

@@ -1369,6 +1369,21 @@
     "path": "cue-measure--8fd9--p05"
   },
   {
+    "title": "灯光走谱 · Cuefade",
+    "summary": "Sparse channel tracking with exact rational handoff at interrupted fades, then sampled DMX readback.",
+    "category": "D",
+    "status": "已完成并通过独立复验",
+    "source": "cuefade--13021313--p07/project.json",
+    "source_sha256": "fb0b63528eb4bf1118a910d1424d05b09ccc1e8fba6274e9bbe40b89e5dc736b",
+    "project_id": "20261201-13021313-P07",
+    "version": "3.0",
+    "review": "reviews/final.md",
+    "demo": "examples/last-ferry.json",
+    "run": "cuefade.py",
+    "batch_id": "20261201-13021313",
+    "path": "cuefade--13021313--p07"
+  },
+  {
     "title": "CuePair",
     "summary": "按时间证据以单调动态规划对齐不同拆句，允许多对一、一对多或缺句，保留疑难组",
     "category": "C",
@@ -4541,6 +4556,21 @@
     "path": "port-paper--4326--p07"
   },
   {
+    "title": "倒排表的交叉点 · Posting Run",
+    "summary": "相同页目录下的差分 ULEB128 与填充/字面包位图编码、配对查询、重编号负对照",
+    "category": "G",
+    "status": "已完成并通过独立复验",
+    "source": "posting-run--13021313--p02/project.json",
+    "source_sha256": "76ad940409585f9cf2cf98cedff84b08fe8f75b0c69ac8655f9be01135097319",
+    "project_id": "20261201-13021313-P02",
+    "version": "3.0",
+    "review": "reviews/final.md",
+    "demo": "evidence/summary.txt",
+    "run": "experiment.py",
+    "batch_id": "20261201-13021313",
+    "path": "posting-run--13021313--p02"
+  },
+  {
     "title": "限长码窑 · Prefix Pottery",
     "summary": "在码长上限内求最优前缀码，生成规范码本并核对逐位解码。",
     "category": "G",
@@ -6703,6 +6733,21 @@
     "path": "shard-cutoff--18dc73--p02"
   },
   {
+    "title": "细梁锁定实验",
+    "summary": "Assemble two-node Timoshenko elements with full and midpoint shear quadrature and compare tip compliance to continuum and discrete predictions.",
+    "category": "F",
+    "status": "已完成并通过独立复验",
+    "source": "shearlock--13021313--p01/project.json",
+    "source_sha256": "f3dd9a8870ed2e80b1bb6477f6cf1d208c455e118edc26ca7e9dea85b7fb22f9",
+    "project_id": "20261201-13021313-P01",
+    "version": "3.0",
+    "review": "reviews/final.md",
+    "demo": "results/locking.png",
+    "run": "beam.py",
+    "batch_id": "20261201-13021313",
+    "path": "shearlock--13021313--p01"
+  },
+  {
     "title": "双页笔迹 · Sheet Moth · sheet-moth",
     "summary": "沿用户采样曲线连续延拓复平方根，以绕数与层交换生成双页绘图",
     "category": "A",
@@ -6755,6 +6800,21 @@
     "source": "sherd-room/README.md",
     "source_sha256": "98b72055102e4ff07ea768fca19eb9077de6f9180ff1c80d3134b5a4d58942b1",
     "path": "sherd-room"
+  },
+  {
+    "title": "Shockband",
+    "summary": "Paired Gaussian demand paths, causal rolling order statistics and finite-rank benchmarks",
+    "category": "F",
+    "status": "已完成并通过独立复验",
+    "source": "shockband--13021313--p03/project.json",
+    "source_sha256": "5b9ac58b9ce9a8227e67276504385309bf4c6cae9934297e3f0e3a9d83057d75",
+    "project_id": "20261201-13021313-P03",
+    "version": "3.0",
+    "review": "reviews/final.md",
+    "demo": "findings.md",
+    "run": "shockband.py",
+    "batch_id": "20261201-13021313",
+    "path": "shockband--13021313--p03"
   },
   {
     "title": "折返货场 · Shunt Yard",
@@ -7298,6 +7358,21 @@
     "path": "stereofold--8fd9--p16"
   },
   {
+    "title": "环针谱 · Stitchround",
+    "summary": "Expand nested repeats with source spans and occurrence paths; consume ordered previous-round stitch tops and emit bidirectional ancestry and cyclic traversal.",
+    "category": "D",
+    "status": "已完成并通过独立复验",
+    "source": "stitchround--13021313--p13/project.json",
+    "source_sha256": "7f4aa2e9bde53f5a714c26de77efff4f5a5541c6cb40c90eb3ee72d5cd853ca8",
+    "project_id": "20261201-13021313-P13",
+    "version": "3.0",
+    "review": "reviews/final.md",
+    "demo": "demo/print.html",
+    "run": "stitchround.py",
+    "batch_id": "20261201-13021313",
+    "path": "stitchround--13021313--p13"
+  },
+  {
     "title": "暗房试条账",
     "summary": "几何挡位量化到秒表刻度，以真实遮盖序列积分纸区剂量",
     "category": "C",
@@ -7780,6 +7855,21 @@
     "run": "python -B tickcarry.py study",
     "batch_id": "20261201-fe49a5ab",
     "path": "tickcarry--fe49a5ab--p04"
+  },
+  {
+    "title": "同刻排队实验 · Tickwheel",
+    "summary": "单优先级 FIFO hold、循环日历和时间窗复位、因果桶宽估计、参考堆逐项重放。",
+    "category": "G",
+    "status": "已完成并通过独立复验",
+    "source": "tickwheel--13021313--p04/project.json",
+    "source_sha256": "398217ed37a2a62da1d6b41a23c1b4efecfcc69ca13602c2d5198784ccb423ca",
+    "project_id": "20261201-13021313-P04",
+    "version": "3.0",
+    "review": "reviews/final.md",
+    "demo": "evidence/current/results.md",
+    "run": "tickwheel.py",
+    "batch_id": "20261201-13021313",
+    "path": "tickwheel--13021313--p04"
   },
   {
     "title": "Tidal Council",
