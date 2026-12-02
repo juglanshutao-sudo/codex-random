@@ -1,0 +1,6 @@
+# Iterations
+
+* V0. Freeze the lexicographic objective, time model and quota contract in design.md. Two executable known-answer checks initially failed on the missing implementation; evidence/v0-red.txt. Implement chronological DFS with a monotone lower bound; both passed, evidence/v0-green.txt. Remaining uncertainty: independent validation, reproducible full workflow, combinatorial cost.
+* V1. Add separate all-pairs rest validator, streak-window validation, independent score calculation, editable sessions, absence/pin CLI, CSV impact and transactional new-directory export. Six unit tests including 90 seeded Cartesian oracle cases passed. Complete five-day workflow, contradiction and quota outputs in evidence/. Twelve search nodes already found a feasible plan but did not prove optimality. Weak lower bound means 8753 nodes were required to prove the initial sample optimal.
+* V2. Independent review pending.
+* Proposed V3. Replace the remaining-seats lower bound with a convex workload relaxation that distributes remaining shifts among least-loaded employees without eligibility restrictions. The five-day optimum takes 8753 nodes to prove despite reaching an optimum by node 12. Compare V1/V3 nodes on the frozen week and oracle outcomes. Keep the quota contract.

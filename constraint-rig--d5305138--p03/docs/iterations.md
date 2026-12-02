@@ -1,0 +1,7 @@
+# Iterations
+
+V0 tested consistent initialization and an independent one-coordinate oracle. Before implementing the chart, the known-answer parallelogram and exact-toggle tests failed to import the absent module (evidence/v0-red.txt). Both then passed, and two non-parallelogram branches integrated for 0.4 s (evidence/v0-green.txt). Independent Cartesian dynamics and primary measurements remain V1 work. The exact tangent is explicitly outside supported fixed-branch operation.
+
+V1 implemented the two Cartesian solvers, fixed branch monitoring, work accounting, CLI, replay, study and cost plot. Added a constant-speed parallelogram test, prefix preservation on failure, and checks for velocity orthogonality and exact force counts. Primary and matched matrices completed. The stress chart stalled during the first attempted study. We interrupted it and added a 4,000-RHS ceiling to each independent oracle integration; repeated the entire matrix and recorded unavailability for those stress cases. This operational limit was introduced after protocol freeze, with no change to the Cartesian cells or hypotheses. Plot inspection revealed crowded log ticks; the revised plot uses three labeled cost ticks.
+
+V2 pending independent review. Candidate V3: branch continuation under an alternative coordinate chart, with explicit transition events. This would change the fixed-branch problem, requiring a new protocol.

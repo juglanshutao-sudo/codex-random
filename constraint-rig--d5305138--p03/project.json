@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-d5305138-P03",
+  "batch_id": "20261202-d5305138",
+  "slot": "P03",
+  "title": "Constraint Rig · 闭链约束台",
+  "category": "F",
+  "core_mechanism": "Four-bar Cartesian RATTLE and projected RK4 against a reduced-angle reference",
+  "path": "constraint-rig--d5305138--p03",
+  "owner": "/root/p03",
+  "status": "implemented_pending_review",
+  "version": "1.0",
+  "run": "python -m constraint_rig simulate examples/rig.json --method rattle",
+  "demo": "evidence/motion.gif",
+  "review": "docs/reviews/README.md",
+  "research": true,
+  "demand_evidence": [
+    "LAMMPS exposes position and velocity constraint tolerances and iteration limits in production MD.",
+    "GROMACS documents mass-weighted constraint coupling and velocity corrections."
+  ],
+  "references": [
+    "https://docs.lammps.org/fix_shake.html",
+    "https://manual.gromacs.org/documentation/2025-current/reference-manual/algorithms/constraint-algorithms.html",
+    "https://sundials.readthedocs.io/en/latest/ida/Mathematics_link.html"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "project_id": "20261202-d5305138-P06",
+  "batch_id": "20261202-d5305138",
+  "slot": "P06",
+  "title": "班表修复器",
+  "category": "C",
+  "core_mechanism": "Bounded chronological search over skilled multi-day duty seats; lexicographic minimum disruption then squared workload",
+  "path": "roster-repair--d5305138--p06",
+  "owner": "/root/p06",
+  "status": "implemented_pending_review",
+  "version": "V1",
+  "run": "python3 cli.py solve examples/club-week.json week",
+  "demo": "evidence/illness/brief.txt",
+  "review": "docs/reviews/README.md",
+  "research": false,
+  "demand_evidence": [
+    "Timefold planning and replanning FAQ documents actual illness, published shifts and protected assignments; see docs/references.md"
+  ],
+  "references": [
+    "https://developers.google.com/optimization/scheduling/employee_scheduling",
+    "https://docs.timefold.ai/employee-shift-scheduling/latest/faq/planning-and-replanning",
+    "https://mobiz.vives.be/inrc2/wp-content/uploads/2014/10/INRC2.pdf"
+  ]
+}

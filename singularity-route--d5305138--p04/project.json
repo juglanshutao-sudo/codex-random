@@ -1,0 +1,27 @@
+{
+  "project_id": "20261202-d5305138-P04",
+  "batch_id": "20261202-d5305138",
+  "slot": "P04",
+  "title": "Singularity Route · 奇异位形走线",
+  "category": "F",
+  "core_mechanism": "Planar 3R Jacobian SVD tracking under identical joint boxes with calibrated fixed and adaptive damping",
+  "path": "singularity-route--d5305138--p04",
+  "owner": "/root/p04",
+  "status": "implemented_pending_review",
+  "version": "1.0",
+  "run": "python -m singularity_route track examples/arm.json examples/path.csv --method adaptive-dls",
+  "demo": "evidence/demo/replay.svg",
+  "review": "docs/reviews/README.md",
+  "research": true,
+  "demand_evidence": [
+    {
+      "source": "https://moveit.picknik.ai/main/doc/examples/realtime_servo/realtime_servo_tutorial.html",
+      "detail": "MoveIt Servo describes singularity-aware motion scaling and joint limits for visual servoing and teleoperation."
+    }
+  ],
+  "references": [
+    "https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-1-of-2/",
+    "https://math.ucsd.edu/~sbuss/ResearchWeb/ikmethods/iksurvey.pdf",
+    "https://moveit.picknik.ai/main/doc/examples/realtime_servo/realtime_servo_tutorial.html"
+  ]
+}

@@ -6,12 +6,12 @@
 
 | 槽位 | 作品 / 类别 | 独特机制 | 当前事实 |
 |---|---|---|---|
-| P01 | [桥路比值量测](../../../bridge-ratio--d5305138--p01/) / F | 以公共潜变量构造相关电压误差，比较完整协方差一阶GUM与自适应MC非线性反演区间及独立积分参考 | 已登记，尚未交付 |
-| P02 | [平方根观测器](../../../sqrt-observer--d5305138--p02/) / F | QR平方根Kalman与相同物理无量纲缩放的Joseph滤波对照，分别量化状态与协方差舍入误差 | 已登记，尚未交付 |
-| P03 | [闭链约束台](../../../constraint-rig--d5305138--p03/) / F | 笛卡尔四杆RATTLE位置速度约束与RK4双投影，独立约化坐标参考分离长度残差与轨迹误差 | 已登记，尚未交付 |
-| P04 | [奇异位形走线](../../../singularity-route--d5305138--p04/) / F | 3R机械臂在相同速度限下的自适应DLS与经独立校准固定DLS和伪逆对照，在留出轨迹评价平滑误差交换 | 已登记，尚未交付 |
-| P05 | [周转器材台](../../../asset-turn--d5305138--p05/) / C | 按序列号与套件计算含清洁周转的预约区间，事务化借出/部分归还/维修隔离及候补重新分配 | 已登记，尚未交付 |
-| P06 | [班表修复器](../../../roster-repair--d5305138--p06/) / C | 多日带岗位资格、可用性、休息与连续班约束的排班，先最小改动既定排班再优化公平，并保留不可行约束见证 | 已登记，尚未交付 |
+| P01 | [桥路比值量测](../../../bridge-ratio--d5305138--p01/) / F | 以公共潜变量构造相关电压误差，比较完整协方差一阶GUM与自适应MC非线性反演区间及独立积分参考 | implemented_pending_review |
+| P02 | [平方根观测器](../../../sqrt-observer--d5305138--p02/) / F | QR平方根Kalman与相同物理无量纲缩放的Joseph滤波对照，分别量化状态与协方差舍入误差 | implemented_pending_review |
+| P03 | [闭链约束台](../../../constraint-rig--d5305138--p03/) / F | 笛卡尔四杆RATTLE位置速度约束与RK4双投影，独立约化坐标参考分离长度残差与轨迹误差 | implemented_pending_review |
+| P04 | [奇异位形走线](../../../singularity-route--d5305138--p04/) / F | 3R机械臂在相同速度限下的自适应DLS与经独立校准固定DLS和伪逆对照，在留出轨迹评价平滑误差交换 | implemented_pending_review |
+| P05 | [周转器材台](../../../asset-turn--d5305138--p05/) / C | 按序列号与套件计算含清洁周转的预约区间，事务化借出/部分归还/维修隔离及候补重新分配 | implemented_pending_review |
+| P06 | [班表修复器](../../../roster-repair--d5305138--p06/) / C | 多日带岗位资格、可用性、休息与连续班约束的排班，先最小改动既定排班再优化公平，并保留不可行约束见证 | implemented_pending_review |
 | P07 | [孔板排布册](../../../plate-layout--d5305138--p07/) / C | 对多处理组和重复样本做固定种子的行列平衡分配，控制空白对照位置及相邻同组，给出随机化审计与可追溯孔位 | 已登记，尚未交付 |
 | P08 | [夹持力域工作台](../../../wrench-fixture--d5305138--p08/) / C | 把二维摩擦锥边界与接触力臂组成扳手矩阵，在法向载荷上限下求静力可行及最小夹紧量，输出平衡残差与不可行证据 | 已登记，尚未交付 |
 | P09 | [有序信使](../../../window-courier--d5305138--p09/) / G | 有限序号Selective Repeat窗口协议在有损、乱序、复制链路重传与ACK，保持接收去重和连续交付，生成可重放故障见证 | 已登记，尚未交付 |
@@ -27,49 +27,97 @@
 
 以公共潜变量构造相关电压误差，比较完整协方差一阶GUM与自适应MC非线性反演区间及独立积分参考
 
-状态：**已登记，尚未交付**。
+状态：**implemented_pending_review**。
+
+运行：在 `bridge-ratio--d5305138--p01` 目录执行：
+
+```sh
+python -m bridge_ratio case examples/divider.json --out run
+```
 
 [源码与说明](../../../bridge-ratio--d5305138--p01/README.md) · [项目事实](../../../bridge-ratio--d5305138--p01/project.json)
+[独立审查](../../../bridge-ratio--d5305138--p01/docs/reviews/README.md)
+[演示 / 实际输出](../../../bridge-ratio--d5305138--p01/evidence/study/map.png)
 
 ## P02 · 平方根观测器
 
 QR平方根Kalman与相同物理无量纲缩放的Joseph滤波对照，分别量化状态与协方差舍入误差
 
-状态：**已登记，尚未交付**。
+状态：**implemented_pending_review**。
+
+运行：在 `sqrt-observer--d5305138--p02` 目录执行：
+
+```sh
+python -m sqrt_observer run examples/model.json examples/observations.csv --dtype float32
+```
 
 [源码与说明](../../../sqrt-observer--d5305138--p02/README.md) · [项目事实](../../../sqrt-observer--d5305138--p02/project.json)
+[独立审查](../../../sqrt-observer--d5305138--p02/docs/reviews/README.md)
+[演示 / 实际输出](../../../sqrt-observer--d5305138--p02/evidence/study/errors.png)
 
 ## P03 · 闭链约束台
 
 笛卡尔四杆RATTLE位置速度约束与RK4双投影，独立约化坐标参考分离长度残差与轨迹误差
 
-状态：**已登记，尚未交付**。
+状态：**implemented_pending_review**。
+
+运行：在 `constraint-rig--d5305138--p03` 目录执行：
+
+```sh
+python -m constraint_rig simulate examples/rig.json --method rattle
+```
 
 [源码与说明](../../../constraint-rig--d5305138--p03/README.md) · [项目事实](../../../constraint-rig--d5305138--p03/project.json)
+[独立审查](../../../constraint-rig--d5305138--p03/docs/reviews/README.md)
+[演示 / 实际输出](../../../constraint-rig--d5305138--p03/evidence/motion.gif)
 
 ## P04 · 奇异位形走线
 
 3R机械臂在相同速度限下的自适应DLS与经独立校准固定DLS和伪逆对照，在留出轨迹评价平滑误差交换
 
-状态：**已登记，尚未交付**。
+状态：**implemented_pending_review**。
+
+运行：在 `singularity-route--d5305138--p04` 目录执行：
+
+```sh
+python -m singularity_route track examples/arm.json examples/path.csv --method adaptive-dls
+```
 
 [源码与说明](../../../singularity-route--d5305138--p04/README.md) · [项目事实](../../../singularity-route--d5305138--p04/project.json)
+[独立审查](../../../singularity-route--d5305138--p04/docs/reviews/README.md)
+[演示 / 实际输出](../../../singularity-route--d5305138--p04/evidence/demo/replay.svg)
 
 ## P05 · 周转器材台
 
 按序列号与套件计算含清洁周转的预约区间，事务化借出/部分归还/维修隔离及候补重新分配
 
-状态：**已登记，尚未交付**。
+状态：**implemented_pending_review**。
+
+运行：在 `asset-turn--d5305138--p05` 目录执行：
+
+```sh
+python desk.py --help
+```
 
 [源码与说明](../../../asset-turn--d5305138--p05/README.md) · [项目事实](../../../asset-turn--d5305138--p05/project.json)
+[独立审查](../../../asset-turn--d5305138--p05/docs/reviews/README.md)
+[演示 / 实际输出](../../../asset-turn--d5305138--p05/examples/demo.py)
 
 ## P06 · 班表修复器
 
 多日带岗位资格、可用性、休息与连续班约束的排班，先最小改动既定排班再优化公平，并保留不可行约束见证
 
-状态：**已登记，尚未交付**。
+状态：**implemented_pending_review**。
+
+运行：在 `roster-repair--d5305138--p06` 目录执行：
+
+```sh
+python3 cli.py solve examples/club-week.json week
+```
 
 [源码与说明](../../../roster-repair--d5305138--p06/README.md) · [项目事实](../../../roster-repair--d5305138--p06/project.json)
+[独立审查](../../../roster-repair--d5305138--p06/docs/reviews/README.md)
+[演示 / 实际输出](../../../roster-repair--d5305138--p06/evidence/illness/brief.txt)
 
 ## P07 · 孔板排布册
 
