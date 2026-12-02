@@ -1,0 +1,6 @@
+a^b+c => ('^', 'a', ('+', 'b', 'c'))
+a+b^c => ('^', ('+', 'a', 'b'), 'c')
+a+~b+c => ('+', 'a', ('~', ('+', 'b', 'c')))
+-a**b => UnaryOp(op=USub(), operand=BinOp(left=Name(id='a', ctx=Load()), op=Pow(), right=Name(id='b', ctx=Load())))
+a**-b => BinOp(left=Name(id='a', ctx=Load()), op=Pow(), right=UnaryOp(op=USub(), operand=Name(id='b', ctx=Load())))
+(-a)**b => BinOp(left=UnaryOp(op=USub(), operand=Name(id='a', ctx=Load())), op=Pow(), right=Name(id='b', ctx=Load()))
