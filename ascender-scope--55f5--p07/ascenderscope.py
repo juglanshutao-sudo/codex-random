@@ -28,15 +28,20 @@ def metric_windows(font):
     return windows
 
 
-def unicode_labels(font):
+def encoding_labels(font):
     labels = defaultdict(set)
+    symbols = defaultdict(set)
     if "cmap" in font:
         for table in font["cmap"].tables:
-            if table.isUnicode() and table.format != 14:
+            if (table.platformID, table.platEncID) == (3, 0):
+                for code, name in table.cmap.items():
+                    symbols[name].add(f"0x{code:04X}")
+            elif table.isUnicode() and table.format != 14:
                 for code, name in table.cmap.items():
                     labels[name].add(code)
-    return {glyph: [f"U+{code:04X}" for code in sorted(values)]
-            for glyph, values in labels.items()}
+    unicode = {glyph: [f"U+{code:04X}" for code in sorted(values)]
+               for glyph, values in labels.items()}
+    return unicode, {name: sorted(values) for name, values in symbols.items()}
 
 
 def measure(font, glyph_set, name):
@@ -103,7 +108,7 @@ def audit(font, policy="all", requested=()):
     if missing:
         raise ValueError("unknown glyph: " + ", ".join(sorted(missing)))
     glyph_set = font.getGlyphSet()
-    labels = unicode_labels(font)
+    labels, symbols = encoding_labels(font)
     rows, empty = [], []
     for gid, name in enumerate(order):
         if wanted and name not in wanted:
@@ -113,6 +118,7 @@ def audit(font, policy="all", requested=()):
             empty.append(name)
             continue
         rows.append({"gid": gid, "name": name, "codepoints": labels.get(name, []),
+                     "windows_symbol_slots": symbols.get(name, []),
                      "components": components, "y_min": bounds[1], "y_max": bounds[3]})
     ignored = [tag.strip() for tag in ("COLR", "SVG ", "CBDT", "sbix", "EBDT") if tag in font]
     return {"family": font["name"].getDebugName(1) if "name" in font else None,
@@ -141,7 +147,7 @@ def display(report, limit):
         print(f"\n{block['policy'].upper()} [{block['bottom']}, {block['top']}] | "
               f"{block['count']} glyphs outside")
         for row in block["findings"][:limit]:
-            labels = " ".join(row["codepoints"]) or "unencoded"
+            labels = " ".join([*row["codepoints"], *("Symbol:" + v for v in row["windows_symbol_slots"])]) or "unencoded"
             components = ", ".join(row["components"])
             print(f"  {row['name']} ({labels}) y=[{row['y_min']:g}, {row['y_max']:g}] "
                   f"above={row['above']:g} below={row['below']:g}" +

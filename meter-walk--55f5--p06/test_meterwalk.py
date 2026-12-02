@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 import unittest
+import tempfile
 
 import meterwalk as mw
 
@@ -63,6 +64,17 @@ class DeskTests(unittest.TestCase):
     def test_explicit_missing_divisions(self):
         with self.assertRaisesRegex(mw.InputError, "P measure x.*missing divisions"):
             mw.audit(mw.xml(b'<score-partwise><part id="P"><measure number="x"><note><duration>1</duration></note></measure></part></score-partwise>'))
+
+    def test_selected_part_ignores_other_instrument(self):
+        xml = (HERE / "fixtures/desk.musicxml").read_text()
+        extra = '<part id="P2"><measure number="1"><attributes><time number="1"><beats>3</beats><beat-type>4</beat-type></time></attributes></measure></part>'
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "two.musicxml"
+            path.write_text(xml.replace("</score-partwise>", extra + "</score-partwise>"))
+            result = run(path, "--part", "P1", "--measure", "3", "--json")
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(json.loads(result.stdout)["measures"][0]["part"], "P1")
+            self.assertEqual(run(path, "--part", "P2").returncode, 2)
 
     def test_public_edition(self):
         score = HERE / "fixtures/volkslied.mxl"

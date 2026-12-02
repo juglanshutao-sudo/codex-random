@@ -8,16 +8,6 @@
   "project_id": "20261201-55f5acddbf-P06",
   "entry": "meterwalk.py",
   "run": "python3 meterwalk.py fixtures/volkslied.mxl --part P2 --measure 2 --timeline",
-  "evidence": [
-    "evidence/stages.md",
-    "evidence/v0.py",
-    "test_meterwalk.py"
-  ],
-  "facts": [
-    "Core and CLI use the Python standard library.",
-    "Pinned CC0 OpenScore edition contains 18 part-measures, 24 chord members and 11 backups.",
-    "Exact audit locates both half-quarter discrepancies in desk.musicxml."
-  ],
-  "status": "V1 已验证，待审查修订",
-  "version": "V1"
+  "evidence": ["evidence/stages.md", "evidence/v0.py", "test_meterwalk.py"],
+  "facts": ["Core and CLI use the Python standard library.", "Pinned CC0 OpenScore edition contains 18 part-measures, 24 chord members and 11 backups.", "Exact audit locates both half-quarter discrepancies in desk.musicxml."]
 }

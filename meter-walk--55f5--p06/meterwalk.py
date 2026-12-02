@@ -185,7 +185,7 @@ def audit_bar(m, state, part, ordinal, last):
                 voices=voices, findings=findings, events=events)
 
 
-def audit(root):
+def audit(root, part_id=None):
     if root.tag != "score-partwise":
         raise InputError("expected score-partwise MusicXML")
     parts = root.findall("part")
@@ -194,6 +194,8 @@ def audit(root):
     rows = []
     for p in parts:
         pid = p.get("id", "?")
+        if part_id is not None and pid != part_id:
+            continue
         state = dict(divisions=None, meter=("unspecified", None))
         bars = p.findall("measure")
         for n, m in enumerate(bars, 1):
@@ -214,9 +216,9 @@ def main(argv=None):
     ap.add_argument("--fail-on", choices=["error", "review", "never"], default="error")
     args = ap.parse_args(argv)
     try:
-        rows = audit(load_score(args.score))
-        rows = [r for r in rows if (args.part is None or r["part"] == args.part)
-                and (args.measure is None or r["measure"] == args.measure)]
+        rows = audit(load_score(args.score), part_id=args.part)
+        if args.measure is not None:
+            rows = [r for r in rows if r["measure"] == args.measure]
         if not rows:
             raise InputError("no measures match selection")
     except (InputError, OSError, ET.ParseError, zipfile.BadZipFile, KeyError, RuntimeError) as exc:

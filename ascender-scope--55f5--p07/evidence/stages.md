@@ -13,3 +13,7 @@ Built a CLI with sorted glyph witnesses, Unicode aliases, components, upper/lowe
 - `python -B -m unittest -v` passed eight tests including exact binary rebuild, cubic CFF, point attachments, two-sided overflow, missing metrics, corrupt input and collection selection. See [test log](tests.txt).
 
 Limits at this stage include variable instances, shape positioning, pixel rendering and family-wide regression. The two-line result is a geometric envelope warning.
+
+## V2 · 字符编码归属
+
+评审发现在只有 Windows Symbol (3,0) 子表的字体中，symbol slots 被误标为 Unicode。专项修正给符号槽独立的 windows_symbol_slots 字段，保留真正的 Unicode 别名；文本输出也标明 Symbol。真实字体和原八项回归外，新增仅符号及混合子表测试，各自检查同一字形的映射来源。
