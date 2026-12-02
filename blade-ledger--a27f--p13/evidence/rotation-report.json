@@ -6,6 +6,32 @@
   "steps": [
     {
       "id": "R",
+      "input_terms": [
+        {
+          "column": 1,
+          "source": "3/5",
+          "target": "1",
+          "contribution": "3/5"
+        },
+        {
+          "column": 5,
+          "source": "- 4/5*e1^e2",
+          "target": "e1^e2",
+          "contribution": "-4/5"
+        }
+      ],
+      "balances": {
+        "1": {
+          "positive": "3/5",
+          "negative": "0",
+          "net": "3/5"
+        },
+        "e1^e2": {
+          "positive": "0",
+          "negative": "-4/5",
+          "net": "-4/5"
+        }
+      },
       "value": "3/5 - 4/5*e1^e2",
       "result": "3/5 - 4/5*e1^e2",
       "grades": {
@@ -15,6 +41,21 @@
     },
     {
       "id": "x",
+      "input_terms": [
+        {
+          "column": 1,
+          "source": "e1",
+          "target": "e1",
+          "contribution": "1"
+        }
+      ],
+      "balances": {
+        "e1": {
+          "positive": "1",
+          "negative": "0",
+          "net": "1"
+        }
+      },
       "value": "e1",
       "result": "e1",
       "grades": {
@@ -375,5 +416,9 @@
         "0": "1"
       }
     }
-  ]
+  ],
+  "matrix_check": {
+    "dimension": 2,
+    "generator_columns": 8
+  }
 }

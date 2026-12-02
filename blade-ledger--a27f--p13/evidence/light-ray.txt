@@ -1,7 +1,12 @@
 signature [-1, 1, 0]
 ray = e1 + e2
+  column 1: e1 -> 1 (e1)
+  column 4: + e2 -> 1 (e2)
 normal = e1 - e2
+  column 1: e1 -> 1 (e1)
+  column 4: - e2 -> -1 (e2)
 radical = e3
+  column 1: e3 -> 1 (e3)
 null_square = 0  [matrix checked]
   1(e1) × 1(e1): swaps=0 g1=-1 -> -1 (1)
   1(e1) × 1(e2): swaps=0  -> 1 (e1^e2)

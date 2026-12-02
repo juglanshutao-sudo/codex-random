@@ -1,49 +1,44 @@
-"""Sparse creation/contraction matrices on the exterior algebra. No product-table imports."""
-from itertools import combinations
+"""Independent exterior-action matrices. Materialize only the requested columns."""
+from bisect import bisect_left
 
 
 class ExteriorAction:
     def __init__(self, signature):
         self.signature = signature
-        basis = tuple(range(1, len(signature)+1))
-        self.columns = [blade for grade in range(len(basis)+1)
-                        for blade in combinations(basis, grade)]
-        self.index = {blade: i for i, blade in enumerate(self.columns)}
-        self.matrices = {}
+        self.columns = {}
 
-    def generator(self, i, wedge):
-        """A monomial matrix stored as one (row, weight) pair per column."""
-        key = (i, wedge)
-        if key not in self.matrices:
-            entries = []
-            for blade in self.columns:
-                if i in blade:
-                    pos = blade.index(i)
-                    coefficient = 0 if wedge else self.signature[i-1]
-                    target = blade[:pos] + blade[pos+1:]
-                else:
-                    target = tuple(sorted((*blade, i)))
-                    pos = target.index(i)
-                    coefficient = 1
-                entries.append((self.index[target], (-1)**pos * coefficient))
-            self.matrices[key] = entries
-        return self.matrices[key]
+    def column(self, i, blade, wedge):
+        """Column of epsilon_i (+ contraction_i for geometric multiplication).
+
+        Keys are sorted tuples of basis indices. A monomial matrix has at most
+        one nonzero row in any column, including in a degenerate signature.
+        """
+        key = (i, blade, wedge)
+        if key not in self.columns:
+            position = bisect_left(blade, i)
+            if position < len(blade) and blade[position] == i:
+                target = blade[:position] + blade[position+1:]
+                coefficient = 0 if wedge else self.signature[i-1]
+            else:
+                target = blade[:position] + (i,) + blade[position:]
+                coefficient = 1
+            self.columns[key] = target, (-1)**position * coefficient
+        return self.columns[key]
 
     def act(self, words, vector, wedge=False):
         answer = {}
         for word, weight in words.items():
             for input_blade, coefficient in vector.items():
-                column = self.index[input_blade]
+                column = input_blade
                 total = coefficient * weight
                 for i in reversed(word):
-                    column, factor = self.generator(i, wedge)[column]
+                    column, factor = self.column(i, column, wedge)
                     total *= factor
                     if not total:
                         break
                 if total:
-                    target = self.columns[column]
-                    answer[target] = answer.get(target, 0) + total
-        return {blade: weight for blade, weight in answer.items() if weight}
+                    answer[column] = answer.get(column, 0) + total
+        return {blade: value for blade, value in answer.items() if value}
 
     def evaluate(self, method, left, right=None):
         if method == "reverse":

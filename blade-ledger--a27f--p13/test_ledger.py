@@ -79,6 +79,33 @@ class WorksheetTests(unittest.TestCase):
                 self.assertIn(duplicate,proc.stderr)
                 self.assertEqual(proc.stdout,"")
 
+    def test_verifies_512_dimensional_calculation_with_sparse_matrix_columns(self):
+        metric = [1]*512
+        metric[510] = -1
+        steps = [value("x","e2^e511 + 1/3*e512"), op("sq","gp","x","x")]
+        proc = run_sheet(metric,steps,"--json","--verify")
+        self.assertEqual(proc.returncode,0,proc.stderr)
+        report = json.loads(proc.stdout)
+        self.assertEqual(report["steps"][-1]["result"], "10/9 + 2/3*e2^e511^e512")
+        self.assertLessEqual(report["matrix_check"]["generator_columns"],6)
+
+    def test_literal_reductions_keep_original_columns_and_signed_balance(self):
+        row = self.output([1], [value("a"," 2*e1 - e1 + 1/2 - 1/2 ")],"--trace")[0]
+        self.assertEqual(row["result"],"e1")
+        self.assertEqual([t["column"] for t in row["input_terms"]],[2,7,12,18])
+        self.assertEqual([t["contribution"] for t in row["input_terms"]],["2","-1","1/2","-1/2"])
+        self.assertEqual(row["balances"]["1"]["net"],"0")
+
+    def test_projective_intersection_finite_ideal_and_incidence(self):
+        proc = subprocess.run([sys.executable,"-B",ENTRY,ROOT/"examples"/"intersection.json",
+                               "--json","--verify"],text=True,capture_output=True)
+        self.assertEqual(proc.returncode,0,proc.stderr)
+        results = {r["id"]:r["result"] for r in json.loads(proc.stdout)["steps"]}
+        self.assertEqual(results["point"],"e1^e2 - 3*e1^e3 + 2*e2^e3")
+        self.assertEqual(results["incidence"],"0")
+        self.assertEqual(results["offset"],"e1^e2^e3")
+        self.assertEqual(results["ideal"],"-2*e1^e3")
+
     def test_scalar_algebra_and_exact_large_denominator(self):
         rows = self.output([], [value("a","1/10000000000000003"),value("b","3"),
                                 op("c","wedge","a","b")])

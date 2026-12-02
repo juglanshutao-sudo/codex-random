@@ -42,12 +42,19 @@ def render(values):
     return "".join(parts) or "0"
 
 
-def parse_expression(expression, dimension):
+def balance_report(balances):
+    return {blade_name(k): {"positive": str(p), "negative": str(n), "net": str(p+n)}
+            for k, (p,n) in balances.items()}
+
+
+def parse_expression(expression, dimension, trace):
     if not isinstance(expression, str) or not expression.strip():
         raise ValueError("value must be a nonempty expression")
-    expression = expression.strip()
+    expression = expression.rstrip()
     pos = 0
     values = {}
+    input_terms = []
+    balances = {}
     while pos < len(expression):
         match = TERM.match(expression, pos)
         if not match or (pos and not match["sign"]):
@@ -60,8 +67,14 @@ def parse_expression(expression, dimension):
             raise ValueError("basis indices must be strictly increasing and within the signature")
         mask = sum(1 << (i-1) for i in word)
         values[mask] = values.get(mask, 0) + factor
+        if trace:
+            column = pos + len(match[0]) - len(match[0].lstrip()) + 1
+            input_terms.append({"column": column, "source": match[0].strip(),
+                                "target": blade_name(mask), "contribution": str(factor)})
+            sides = balances.setdefault(mask, [0,0])
+            sides[factor < 0] += factor
         pos = match.end()
-    return {mask: coeff for mask, coeff in values.items() if coeff}
+    return {mask: coeff for mask, coeff in values.items() if coeff}, input_terms, balance_report(balances)
 
 
 def operate(method, left, right, metric, trace):
@@ -100,9 +113,7 @@ def operate(method, left, right, metric, trace):
                 if contribution:
                     sides = balances.setdefault(target, [0,0])
                     sides[contribution < 0] += contribution
-    totals = {blade_name(k): {"positive":str(p), "negative":str(n), "net":str(p+n)}
-              for k,(p,n) in balances.items()}
-    return {k:v for k,v in output.items() if v}, ledger, totals
+    return {k:v for k,v in output.items() if v}, ledger, balance_report(balances)
 
 
 def oracle_form(values):
@@ -117,8 +128,6 @@ def run(sheet, trace=False, verify=False):
         raise ValueError("signature must list diagonal entries -1, 0 or 1")
     if not isinstance(steps,list) or not steps:
         raise ValueError("steps must be a nonempty array")
-    if verify and len(metric) > 8:
-        raise ValueError("matrix verification supports dimensions up to 8")
     oracle = ExteriorAction(metric) if verify else None
     namespace = {}
     rows = []
@@ -131,7 +140,9 @@ def run(sheet, trace=False, verify=False):
                 raise ValueError("id must be a unique identifier")
             row = {"id": name}
             if set(step) == {"id","value"}:
-                result = parse_expression(step["value"], len(metric))
+                result, input_terms, balances = parse_expression(step["value"], len(metric), trace)
+                if trace:
+                    row.update(input_terms=input_terms, balances=balances)
                 row["value"] = step["value"]
             else:
                 method, args = step.get("op"), step.get("args")
@@ -158,13 +169,18 @@ def run(sheet, trace=False, verify=False):
             namespace[name] = result
         except (ValueError, ZeroDivisionError) as exc:
             raise ValueError(f"step {index}: {exc}") from exc
-    return {"signature":metric, "steps":rows}
+    report = {"signature": metric, "steps": rows}
+    if oracle:
+        report["matrix_check"] = {"dimension": len(metric), "generator_columns": len(oracle.columns)}
+    return report
 
 
 def display(report):
     print("signature", report["signature"])
     for row in report["steps"]:
         print(f'{row["id"]} = {row["result"]}' + ("  [matrix checked]" if row.get("verified") else ""))
+        for entry in row.get("input_terms", []):
+            print(f'  column {entry["column"]}: {entry["source"]} -> {entry["contribution"]} ({entry["target"]})')
         for term in row.get("ledger",[]):
             source = f'{term["left_coefficient"]}({term["left"]})'
             if "right" in term:

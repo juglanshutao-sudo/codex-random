@@ -1,0 +1,14 @@
+{
+  "signature": [1, 1, 0],
+  "steps": [
+    {"id":"vertical","value":"e1 - 2*e3"},
+    {"id":"horizontal","value":"e2 - 3*e3"},
+    {"id":"point","op":"wedge","args":["vertical","horizontal"]},
+    {"id":"diagonal","value":"e1 + e2 - 5*e3"},
+    {"id":"incidence","op":"wedge","args":["diagonal","point"]},
+    {"id":"shifted","value":"e1 + e2 - 4*e3"},
+    {"id":"offset","op":"wedge","args":["shifted","point"]},
+    {"id":"parallel","value":"e1 - 4*e3"},
+    {"id":"ideal","op":"wedge","args":["vertical","parallel"]}
+  ]
+}
