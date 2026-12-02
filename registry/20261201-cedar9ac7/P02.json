@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-cedar9ac7",
+  "slot": "P02",
+  "project_id": "20261201-cedar9ac7-P02",
+  "owner": "/root/p02",
+  "title": "mass-round",
+  "category": "F",
+  "purpose": "按固定总量把分数配额分为整件",
+  "main_user_action": "按固定总量把分数配额分为整件",
+  "core_mechanism": "按连续累积配额系统随机舍入，对照最大余数和组协方差",
+  "inputs_outputs": "有理配额与排列→边际、协方差、守恒证书",
+  "distinct_from_related_projects": [
+    "last-seat 搜索改席人口扰动，本题固定配额"
+  ],
+  "project_path": "projects/mass-round--cedar9ac7--p02",
+  "work_branch": "lab/cedar-9ac7",
+  "claim_event_id": "8ec7926f-e899-526a-9ae3-f03b93ca08b5",
+  "transaction_id": "a9f138fa-6780-4fff-bb29-346ccc9eebb5",
+  "attempt_id": "a9f138fa-6780-4fff-bb29-346ccc9eebb5",
+  "based_on_coordination_commit": "e302273d53b0fbffd488a0ca5e389f65efa01b29",
+  "claim_sequence": 1075,
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:02:19.299380+00:00"
+}

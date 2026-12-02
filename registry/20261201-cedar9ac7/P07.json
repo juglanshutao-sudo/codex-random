@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-cedar9ac7",
+  "slot": "P07",
+  "project_id": "20261201-cedar9ac7-P07",
+  "owner": "/root/p07",
+  "title": "mo-hash-trail",
+  "category": "C",
+  "purpose": "本地化维护者复现编译后消息目录查询",
+  "main_user_action": "本地化维护者复现编译后消息目录查询",
+  "core_mechanism": "解码GNU MO双端序字符串索引与磁盘散列表，模拟gettext探测序列并与二分查找对照",
+  "inputs_outputs": "MO文件与msgid→槽位路径、命中与构建异常",
+  "distinct_from_related_projects": [
+    "PO编辑项目处理文本，本题审计发布后的二进制查找结构"
+  ],
+  "project_path": "projects/mo-hash-trail--cedar9ac7--p07",
+  "work_branch": "lab/cedar-9ac7",
+  "claim_event_id": "ca8bd4c9-9806-504b-8ef3-2b1adbfb0672",
+  "transaction_id": "a9f138fa-6780-4fff-bb29-346ccc9eebb5",
+  "attempt_id": "a9f138fa-6780-4fff-bb29-346ccc9eebb5",
+  "based_on_coordination_commit": "e302273d53b0fbffd488a0ca5e389f65efa01b29",
+  "claim_sequence": 1080,
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:02:19.299775+00:00"
+}

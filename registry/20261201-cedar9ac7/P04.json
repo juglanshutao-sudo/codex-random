@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-cedar9ac7",
+  "slot": "P04",
+  "project_id": "20261201-cedar9ac7-P04",
+  "owner": "/root/p04",
+  "title": "inversion-toll",
+  "category": "F",
+  "purpose": "解释时长预测排序造成的总等待代价",
+  "main_user_action": "解释时长预测排序造成的总等待代价",
+  "core_mechanism": "同时到达批作业逐逆序对归因等待损失，与真值排序和FCFS比较",
+  "inputs_outputs": "预测与真值→按对损失账和排序实验",
+  "distinct_from_related_projects": [
+    "queue-orbit 研究动态优先老化，本题静态批作业的误序恒等式"
+  ],
+  "project_path": "projects/inversion-toll--cedar9ac7--p04",
+  "work_branch": "lab/cedar-9ac7",
+  "claim_event_id": "e1d0a831-2c33-5788-943c-bbc673539259",
+  "transaction_id": "a9f138fa-6780-4fff-bb29-346ccc9eebb5",
+  "attempt_id": "a9f138fa-6780-4fff-bb29-346ccc9eebb5",
+  "based_on_coordination_commit": "e302273d53b0fbffd488a0ca5e389f65efa01b29",
+  "claim_sequence": 1077,
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:02:19.299576+00:00"
+}

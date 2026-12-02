@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-cedar9ac7",
+  "slot": "P14",
+  "project_id": "20261201-cedar9ac7-P14",
+  "owner": "/root/p14",
+  "title": "eclipse-ballot",
+  "category": "G",
+  "purpose": "检查多人偏好中的多数循环和间接胜出",
+  "main_user_action": "检查多人偏好中的多数循环和间接胜出",
+  "core_mechanism": "按有权重的偏序票聚合两两偏好，计算Schulze最强路径与见证",
+  "inputs_outputs": "选票→间接胜者、瓶颈路径和矩阵",
+  "distinct_from_related_projects": [
+    "parcel-vote 转移选票，本题最强路径消除循环"
+  ],
+  "project_path": "projects/eclipse-ballot--cedar9ac7--p14",
+  "work_branch": "lab/cedar-9ac7",
+  "claim_event_id": "e631fc04-751e-5f12-afd7-3e6a25cfcc27",
+  "transaction_id": "a9f138fa-6780-4fff-bb29-346ccc9eebb5",
+  "attempt_id": "a9f138fa-6780-4fff-bb29-346ccc9eebb5",
+  "based_on_coordination_commit": "e302273d53b0fbffd488a0ca5e389f65efa01b29",
+  "claim_sequence": 1087,
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:02:19.300218+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-cedar9ac7",
+  "slot": "P12",
+  "project_id": "20261201-cedar9ac7-P12",
+  "owner": "/root/p12",
+  "title": "tap-timbre",
+  "category": "E",
+  "purpose": "标注者教离线分类器区分不同材质敲击录音",
+  "main_user_action": "标注者教离线分类器区分不同材质敲击录音",
+  "core_mechanism": "以短时频带衰减和瞬态包络学习分类器，按录音组留出、拒绝未知并可听取错误后重训",
+  "inputs_outputs": "标注单击WAV与待测音频→预测、相似示范、不确定性与训练回执",
+  "distinct_from_related_projects": [
+    "folio-language学习文字识别语言，本题根据真实声学事件包络学习材质"
+  ],
+  "project_path": "projects/tap-timbre--cedar9ac7--p12",
+  "work_branch": "lab/cedar-9ac7",
+  "claim_event_id": "0feed748-f62e-5ee2-89b0-3e7d4cd970ee",
+  "transaction_id": "a9f138fa-6780-4fff-bb29-346ccc9eebb5",
+  "attempt_id": "a9f138fa-6780-4fff-bb29-346ccc9eebb5",
+  "based_on_coordination_commit": "e302273d53b0fbffd488a0ca5e389f65efa01b29",
+  "claim_sequence": 1085,
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:02:19.300111+00:00"
+}

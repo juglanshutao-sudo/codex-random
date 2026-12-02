@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-cedar9ac7",
+  "slot": "P06",
+  "project_id": "20261201-cedar9ac7-P06",
+  "owner": "/root/p06",
+  "title": "tar-pax-map",
+  "category": "C",
+  "purpose": "档案管理员定位原始归档中条目",
+  "main_user_action": "档案管理员定位原始归档中条目",
+  "core_mechanism": "还原 PAX 局部全局覆盖与长名，按物理块查询逻辑成员",
+  "inputs_outputs": "未压缩tar与偏移→带扩展来源的成员地图",
+  "distinct_from_related_projects": [
+    "bag-witness 核验摘要，本题解析归档物理布局"
+  ],
+  "project_path": "projects/tar-pax-map--cedar9ac7--p06",
+  "work_branch": "lab/cedar-9ac7",
+  "claim_event_id": "f514618e-4cbd-5c94-b7f7-e4c144922e73",
+  "transaction_id": "a9f138fa-6780-4fff-bb29-346ccc9eebb5",
+  "attempt_id": "a9f138fa-6780-4fff-bb29-346ccc9eebb5",
+  "based_on_coordination_commit": "e302273d53b0fbffd488a0ca5e389f65efa01b29",
+  "claim_sequence": 1079,
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:02:19.299714+00:00"
+}

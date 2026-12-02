@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-cedar9ac7",
+  "slot": "P03",
+  "project_id": "20261201-cedar9ac7-P03",
+  "owner": "/root/p03",
+  "title": "shelf-life-frontier",
+  "category": "F",
+  "purpose": "用不同寿命与订单适配要求研究易腐库存分配",
+  "main_user_action": "用不同寿命与订单适配要求研究易腐库存分配",
+  "core_mechanism": "逐批到期与最低剩余寿命匹配，比较FEFO和预留规则对照离线精确分配前沿",
+  "inputs_outputs": "寿命批次和订单→报废与欠交数量、最优证书",
+  "distinct_from_related_projects": [
+    "spool-queue静态装载无变质，本题分析时变相容和未来需求"
+  ],
+  "project_path": "projects/shelf-life-frontier--cedar9ac7--p03",
+  "work_branch": "lab/cedar-9ac7",
+  "claim_event_id": "e1c76f5e-28b7-5f02-ae10-f44521d6ced2",
+  "transaction_id": "a9f138fa-6780-4fff-bb29-346ccc9eebb5",
+  "attempt_id": "a9f138fa-6780-4fff-bb29-346ccc9eebb5",
+  "based_on_coordination_commit": "e302273d53b0fbffd488a0ca5e389f65efa01b29",
+  "claim_sequence": 1076,
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:02:19.299466+00:00"
+}

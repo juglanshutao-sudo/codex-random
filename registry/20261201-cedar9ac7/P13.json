@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-cedar9ac7",
+  "slot": "P13",
+  "project_id": "20261201-cedar9ac7-P13",
+  "owner": "/root/p13",
+  "title": "ruler-golomb",
+  "category": "G",
+  "purpose": "复核任意给定短刻度尺能否实现全部距离唯一",
+  "main_user_action": "复核任意给定短刻度尺能否实现全部距离唯一",
+  "core_mechanism": "位掩码精确搜索 Golomb 尺、长度界与反射归一化",
+  "inputs_outputs": "标记数或自定义刻度→最短尺及碰撞见证",
+  "distinct_from_related_projects": [
+    "orbit-cover 组合拼片，本题差集独特的刻度搜索"
+  ],
+  "project_path": "projects/ruler-golomb--cedar9ac7--p13",
+  "work_branch": "lab/cedar-9ac7",
+  "claim_event_id": "55d0fb1d-9569-5d0c-b182-af51f0ba73cc",
+  "transaction_id": "a9f138fa-6780-4fff-bb29-346ccc9eebb5",
+  "attempt_id": "a9f138fa-6780-4fff-bb29-346ccc9eebb5",
+  "based_on_coordination_commit": "e302273d53b0fbffd488a0ca5e389f65efa01b29",
+  "claim_sequence": 1086,
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:02:19.300167+00:00"
+}
