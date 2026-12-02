@@ -13,10 +13,19 @@
   "claim_sequence": 824,
   "title": "玻璃港三景",
   "research": false,
-  "version": "在研快照",
-  "status": "独立验收中",
+  "version": "V3",
+  "status": "完成",
   "run": "播放 release/02-chain-ferry.wav",
   "demo": "release/02-chain-ferry.wav",
   "demand_evidence": null,
-  "review": null
+  "review": "REVIEW.md",
+  "verified_commit": "6fcc070ceef9e65e2fd1135613553c4125bf5d9c",
+  "reviewers": [
+    "/root/arts_accept"
+  ],
+  "evidence": [
+    "release/parts.pdf",
+    "rehearsal/outer-pair.wav",
+    "evidence/verification.txt"
+  ]
 }

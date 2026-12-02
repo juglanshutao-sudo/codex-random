@@ -13,10 +13,19 @@
   "claim_sequence": 822,
   "title": "声档台账",
   "research": false,
-  "version": "在研快照",
-  "status": "独立验收中",
+  "version": "V3",
+  "status": "完成",
   "run": "python3 ledger.py audit examples/pier.csv examples/pier/delivery",
   "demo": "examples/receipt.json",
   "demand_evidence": "SOURCES.md",
-  "review": null
+  "review": "REVIEW.md",
+  "verified_commit": "21973b7fe57e8c1c8e61e734a28b75c3f8982c96",
+  "reviewers": [
+    "/root/practical_final"
+  ],
+  "evidence": [
+    "examples/receipt.json",
+    "evidence/field-core.json",
+    "evidence/rf64-large.json"
+  ]
 }

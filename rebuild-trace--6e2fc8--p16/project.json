@@ -13,10 +13,19 @@
   "claim_sequence": 830,
   "title": "重建账簿",
   "research": false,
-  "version": "在研快照",
-  "status": "独立验收中",
-  "run": "见 README.md",
-  "demo": "README.md",
-  "demand_evidence": "README.md",
-  "review": null
+  "version": "V3",
+  "status": "完成",
+  "run": "python3 -B demo.py",
+  "demo": "evidence/rebuild-trace-source.zip",
+  "demand_evidence": "evidence/development.md",
+  "review": "REVIEW.md",
+  "verified_commit": "21973b7fe57e8c1c8e61e734a28b75c3f8982c96",
+  "reviewers": [
+    "/root/systems_accept_final"
+  ],
+  "evidence": [
+    "evidence/editor-workflow.json",
+    "evidence/release.json",
+    "evidence/rebuild-trace-source.zip"
+  ]
 }

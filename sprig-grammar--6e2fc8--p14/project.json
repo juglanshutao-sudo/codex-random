@@ -13,10 +13,19 @@
   "claim_sequence": 828,
   "title": "枝谱版画机",
   "research": false,
-  "version": "在研快照",
-  "status": "独立验收中",
-  "run": "见 README.md",
-  "demo": "README.md",
-  "demand_evidence": "README.md",
-  "review": null
+  "version": "V3",
+  "status": "完成",
+  "run": "python3 sprig.py examples/kiln-type.sprig my-press --seeds 23 --separate",
+  "demo": "prints/proof.jpg",
+  "demand_evidence": "STUDIO.md",
+  "review": "REVIEW.md",
+  "verified_commit": "af17e8d3b890dcde0efc2c86eedc883d633fd102",
+  "reviewers": [
+    "/root/systems_accept_final"
+  ],
+  "evidence": [
+    "prints/proof.jpg",
+    "prints/registration.jpg",
+    "prints/kiln/edition.json"
+  ]
 }

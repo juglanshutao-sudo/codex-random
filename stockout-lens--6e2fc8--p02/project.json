@@ -13,10 +13,24 @@
   "claim_sequence": 816,
   "title": "缺货透镜",
   "research": true,
-  "version": "在研快照",
-  "status": "独立验收中",
+  "version": "V3",
+  "status": "完成",
   "run": "python3 stockout.py fit fixtures/ties.csv",
   "demo": "evidence/summary.csv",
   "demand_evidence": null,
-  "review": null
+  "review": "REVIEW.md",
+  "verified_commit": "af17e8d3b890dcde0efc2c86eedc883d633fd102",
+  "reviewers": [
+    "/root/research_sources",
+    "/root/research_methods",
+    "/root/research_reproduce",
+    "/root/sources_final",
+    "/root/methods_final",
+    "/root/repro_final"
+  ],
+  "evidence": [
+    "evidence/trials.csv",
+    "evidence/crossed-ambiguous.json",
+    "evidence/v3-tests.txt"
+  ]
 }

@@ -13,10 +13,19 @@
   "claim_sequence": 825,
   "title": "翻盘夜班",
   "research": false,
-  "version": "在研快照",
-  "status": "独立验收中",
-  "run": "参见 README.md 的本地运行命令",
+  "version": "V3",
+  "status": "完成",
+  "run": "python3 -m http.server 8000，打开 http://localhost:8000/",
   "demo": "index.html",
   "demand_evidence": null,
-  "review": null
+  "review": "REVIEW.md",
+  "verified_commit": "6fcc070ceef9e65e2fd1135613553c4125bf5d9c",
+  "reviewers": [
+    "/root/arts_accept"
+  ],
+  "evidence": [
+    "evidence/strategy-review.png",
+    "evidence/served-ticket.json",
+    "evidence/oracle.txt"
+  ]
 }

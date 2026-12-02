@@ -13,10 +13,19 @@
   "claim_sequence": 820,
   "title": "语料移轴",
   "research": false,
-  "version": "在研快照",
-  "status": "独立验收中",
+  "version": "V3",
+  "status": "完成",
   "run": "python3 splice.py examples/harbour.json harbour-result",
   "demo": "evidence/example/merged.eaf",
   "demand_evidence": "docs/design.md",
-  "review": null
+  "review": "REVIEW.md",
+  "verified_commit": "21973b7fe57e8c1c8e61e734a28b75c3f8982c96",
+  "reviewers": [
+    "/root/practical_final"
+  ],
+  "evidence": [
+    "evidence/v3-upstream.txt",
+    "evidence/example/merged.eaf",
+    "evidence/v3-checks.txt"
+  ]
 }

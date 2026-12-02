@@ -13,10 +13,19 @@
   "claim_sequence": 819,
   "title": "跨版读报",
   "research": false,
-  "version": "在研快照",
-  "status": "独立验收中",
+  "version": "V3",
+  "status": "完成",
   "run": "python3 relay.py extract examples/river/issue.xml ferry --out ferry-output",
-  "demo": "evidence/ferry/article.txt",
+  "demo": "evidence/ferry/reading.txt",
   "demand_evidence": "docs/sources.md",
-  "review": null
+  "review": "REVIEW.md",
+  "verified_commit": "21973b7fe57e8c1c8e61e734a28b75c3f8982c96",
+  "reviewers": [
+    "/root/practical_final"
+  ],
+  "evidence": [
+    "evidence/public-check.json",
+    "evidence/public-collation.json",
+    "evidence/ferry/reading.txt"
+  ]
 }

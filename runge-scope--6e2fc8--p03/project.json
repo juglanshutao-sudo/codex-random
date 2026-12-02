@@ -13,10 +13,24 @@
   "claim_sequence": 817,
   "title": "端点勘测",
   "research": true,
-  "version": "在研快照",
-  "status": "独立验收中",
+  "version": "V3",
+  "status": "完成",
   "run": "python3 runge_scope.py --out replay",
   "demo": "preview.png",
   "demand_evidence": null,
-  "review": null
+  "review": "REVIEW.md",
+  "verified_commit": "af17e8d3b890dcde0efc2c86eedc883d633fd102",
+  "reviewers": [
+    "/root/research_sources",
+    "/root/research_methods",
+    "/root/research_reproduce",
+    "/root/sources_final",
+    "/root/methods_final",
+    "/root/repro_final"
+  ],
+  "evidence": [
+    "evidence/benchmark/run.json",
+    "evidence/benchmark/refinement.csv",
+    "evidence/review-cases.json"
+  ]
 }

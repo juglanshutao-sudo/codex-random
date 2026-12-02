@@ -13,10 +13,25 @@
   "claim_sequence": 818,
   "title": "席位悖论图谱",
   "research": true,
-  "version": "在研快照",
-  "status": "独立验收中",
+  "version": "V3",
+  "status": "完成",
   "run": "python3 seat.py show 3 1 3 3",
   "demo": "evidence/v3-tie-atlas.json",
   "demand_evidence": null,
-  "review": null
+  "review": "REVIEW.md",
+  "verified_commit": "af17e8d3b890dcde0efc2c86eedc883d633fd102",
+  "reviewers": [
+    "/root/research_sources",
+    "/root/research_methods",
+    "/root/research_reproduce",
+    "/root/sources_final",
+    "/root/methods_final",
+    "/root/repro_final"
+  ],
+  "evidence": [
+    "evidence/study.json",
+    "evidence/v2-slice.json",
+    "evidence/v3-certificate.json",
+    "evidence/v3-tie-atlas.json"
+  ]
 }

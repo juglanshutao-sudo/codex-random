@@ -13,10 +13,19 @@
   "claim_sequence": 829,
   "title": "余数铸局",
   "research": false,
-  "version": "在研快照",
-  "status": "独立验收中",
-  "run": "见 README.md",
-  "demo": "README.md",
+  "version": "V3",
+  "status": "完成",
+  "run": "python3 mint.py query examples/parcels.json 43 44",
+  "demo": "examples/parcels.json",
   "demand_evidence": null,
-  "review": null
+  "review": "REVIEW.md",
+  "verified_commit": "21973b7fe57e8c1c8e61e734a28b75c3f8982c96",
+  "reviewers": [
+    "/root/systems_accept_final"
+  ],
+  "evidence": [
+    "examples/parcels.json",
+    "evidence/scale.txt",
+    "evidence/v3.txt"
+  ]
 }

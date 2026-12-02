@@ -13,10 +13,19 @@
   "claim_sequence": 826,
   "title": "空房间的两份清单",
   "research": false,
-  "version": "在研快照",
-  "status": "独立验收中",
+  "version": "V3",
+  "status": "完成",
   "run": "python3 inventory.py read room.json --by 1",
   "demo": "edition/diptych.pdf",
-  "demand_evidence": "README.md",
-  "review": null
+  "demand_evidence": "evidence/references.md",
+  "review": "REVIEW.md",
+  "verified_commit": "6fcc070ceef9e65e2fd1135613553c4125bf5d9c",
+  "reviewers": [
+    "/root/arts_accept"
+  ],
+  "evidence": [
+    "edition/diptych.pdf",
+    "edition/collation.txt",
+    "evidence/checks.txt"
+  ]
 }

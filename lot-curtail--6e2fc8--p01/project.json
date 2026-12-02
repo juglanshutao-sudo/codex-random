@@ -13,10 +13,24 @@
   "claim_sequence": 815,
   "title": "抽检停表",
   "research": true,
-  "version": "在研快照",
-  "status": "独立验收中",
+  "version": "V3",
+  "status": "完成",
   "run": "python3 curtail.py --lot 40 --defects 6 --sample 15 --accept 2",
   "demo": "preview.svg",
   "demand_evidence": null,
-  "review": null
+  "review": "REVIEW.md",
+  "verified_commit": "af17e8d3b890dcde0efc2c86eedc883d633fd102",
+  "reviewers": [
+    "/root/research_sources",
+    "/root/research_methods",
+    "/root/research_reproduce",
+    "/root/sources_final",
+    "/root/methods_final",
+    "/root/repro_final"
+  ],
+  "evidence": [
+    "results/certificate.json",
+    "results/v2-order.json",
+    "results/v3-shift.json"
+  ]
 }
