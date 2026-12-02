@@ -1,0 +1,16 @@
+{
+  "task_id": "18dc73-P10-audit",
+  "revision": 1,
+  "mode": "audit_existing",
+  "parent_task": "dot-v4-original-owner-fanout",
+  "envelope": "V4 原批次群发 r1 / 20261202-18dc73",
+  "scope": "20261202-18dc73-P10, sliceform-theatre--18dc73--p10/",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "coordinator": "original batch main session, verified against its recorded 16-project delivery 6d08ac13 and current user envelope",
+  "target": "new independent reviewer /root/v4_pilot_audit",
+  "implementation_writer": "original batch owner; no code changes authorized at audit stage",
+  "controls": "Read-only audit. Reproduce the normal print/export flow, inspect actual outputs and test recovery or parameter changes that a paper model maker uses. Preserve old review and templates. Return reproducible examples, impact and acceptance. Source and shared indices read-only.",
+  "dispatch": "intent persisted, not yet sent",
+  "prior_work": "full catalog 1183 entries, 16 matching original paths with unchanged directory trees since 6d08ac13; current coordination orders inspected and GitHub issue search for 18dc73 returned zero. P10 has an existing V3 review and retest. Alternate candidates P11 actor sides and P15 transmission plate. Global catalog owned by central Dot.",
+  "recorded_at_utc": "2026-12-02T17:54:23.297919+00:00"
+}
