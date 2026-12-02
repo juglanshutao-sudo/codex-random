@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-513aa26c7a",
+  "slot": "P07",
+  "project_id": "20261202-513aa26c7a-P07",
+  "owner": "/root/p07",
+  "name": "同引辨名室",
+  "category": "C",
+  "claim_event_id": "20261202-513aa26c7a-topics-P07",
+  "transaction_id": "20261202-513aa26c7a-topics",
+  "attempt_id": "34f9edad-3c4d-4b95-bd08-6fc5fb5284bf",
+  "claim_sequence": 1472,
+  "based_on_coordination_commit": "8bbee2444d2bffff203ac1cacd2194bd6cb5ce56",
+  "purpose": "帮助文献编辑定位作者年份引用互相撞名的具体原因，并比较元数据修订的影响。",
+  "main_user_action": "导入 CSL-JSON、指定本次引用集合，选择声明的作者年份实验样式；观察改正姓名、补作者或补标题后哪些引文变样。",
+  "core_mechanism": "按固定且公开的样式为每条书目渲染短标签，按 by-cite 范围显式执行姓名展开、增加合作者、按书目顺序分配年份后缀，逐轮记录碰撞块的分裂与来源字段。",
+  "inputs_outputs": "CSL-JSON、引文 ID 列表、固定样式选项 → 每个引文的最初/最终标签、冲突分组、逐轮对照报告。",
+  "distinct_from_related_projects": [
+    "citation-hop--c792--p06 和 bib-portage--993475da--p07 都围绕引用集合闭包和文献键；本案已有正确键，验证人类可见的标签是否撞名及如何消除。"
+  ],
+  "project_path": "projects/author-year-lens--513aa26c7a--p07",
+  "work_branch": "batch/20261202-513aa26c7a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:13.965273+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 → V1，随后独立审查"
+}

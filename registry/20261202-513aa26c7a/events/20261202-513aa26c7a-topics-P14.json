@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-513aa26c7a",
+  "slot": "P14",
+  "project_id": "20261202-513aa26c7a-P14",
+  "owner": "/root/p14",
+  "name": "控制笼细分台",
+  "category": "G",
+  "claim_event_id": "20261202-513aa26c7a-topics-P14",
+  "transaction_id": "20261202-513aa26c7a-topics",
+  "attempt_id": "34f9edad-3c4d-4b95-bd08-6fc5fb5284bf",
+  "claim_sequence": 1479,
+  "based_on_coordination_commit": "8bbee2444d2bffff203ac1cacd2194bd6cb5ce56",
+  "purpose": "几何工具作者查看低面数控制笼在开边、角点和非常规顶点附近怎样收圆，导出细分后的可编辑网格。",
+  "main_user_action": "加载多边形 OBJ，指定有限细分层数及边界角点策略，导出四边面网格，查询选中顶点由哪些原始控制顶点贡献。",
+  "core_mechanism": "按面点、共享边点和顶点一环计算 Catmull–Clark 模板，每条原有面角生成一个四边形。逐层累计稀疏仿射权重，可用同一组权重重放修改过的控制坐标。",
+  "inputs_outputs": "有一致绕序的流形多边形 OBJ、细分层数、边界策略 → 可重读 OBJ、原控制点权重表及控制笼与细分面的并列预览。",
+  "distinct_from_related_projects": [
+    "历史 hemisphere-topology--60acf055--p16 和 mesh-hem--68f0cdf3--p09 检查定向性、非流形与边界。这个内核实际生成几何体和控制点依赖权重；输入同一开口多边形时，角点策略可输出不同坐标。同期登记检索了 Catmull、曲面细分、细分曲面及 subdivision。"
+  ],
+  "project_path": "projects/quad-stencil--513aa26c7a--p14",
+  "work_branch": "batch/20261202-513aa26c7a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:13.965273+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 → V1，随后独立审查"
+}

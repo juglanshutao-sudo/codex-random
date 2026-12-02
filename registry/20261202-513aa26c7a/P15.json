@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-513aa26c7a",
+  "slot": "P15",
+  "project_id": "20261202-513aa26c7a-P15",
+  "owner": "/root/p15",
+  "name": "逐列会合 · 多表联接执行器",
+  "category": "G",
+  "claim_event_id": "20261202-513aa26c7a-topics-P15",
+  "transaction_id": "20261202-513aa26c7a-topics",
+  "attempt_id": "34f9edad-3c4d-4b95-bd08-6fc5fb5284bf",
+  "claim_sequence": 1480,
+  "based_on_coordination_commit": "8bbee2444d2bffff203ac1cacd2194bd6cb5ce56",
+  "purpose": "查询引擎学习者用同一组整数关系枚举环形图案，比较列顺序与偏斜数据怎样改变候选键的访问工作。",
+  "main_user_action": "加载带列名的表，指定全局变量顺序，在三角形或其他多关系查询中观察每层哪些候选键可共同延伸；导出结果并切换变量顺序比较。",
+  "core_mechanism": "按全局列序为每个输入关系建立有序前缀树。逐变量对包含该变量的关系的当前子节点执行 leapfrog seek 求交，匹配后下降，回溯时复位各自游标。",
+  "inputs_outputs": "整数集关系、自然联接变量顺序 → 有序结果行、逐层开树与 seek 次数、命中前缀及可对照的二元联接中间行数。",
+  "distinct_from_related_projects": [
+    "历史 bag-ledger--fd6--p16 解释多重集关系代数的行重数，delta-choir--3eeb--p13 传播带符号的增量。本候选执行静态集合的多元查询，核心是跨表按共同列域逐层求交，能展示倾斜输入上过早物化中间表的成本。同期登记检索了 triejoin、leapfrog、worst-case optimal 和最坏情况最优。"
+  ],
+  "project_path": "projects/prefix-loom-join--513aa26c7a--p15",
+  "work_branch": "batch/20261202-513aa26c7a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:13.965273+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 → V1，随后独立审查"
+}

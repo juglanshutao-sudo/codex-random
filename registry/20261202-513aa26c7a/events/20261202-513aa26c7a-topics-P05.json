@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-513aa26c7a",
+  "slot": "P05",
+  "project_id": "20261202-513aa26c7a-P05",
+  "owner": "/root/p05",
+  "name": "引文归址",
+  "category": "C",
+  "claim_event_id": "20261202-513aa26c7a-topics-P05",
+  "transaction_id": "20261202-513aa26c7a-topics",
+  "attempt_id": "34f9edad-3c4d-4b95-bd08-6fc5fb5284bf",
+  "claim_sequence": 1470,
+  "based_on_coordination_commit": "8bbee2444d2bffff203ac1cacd2194bd6cb5ce56",
+  "purpose": "让论文复现者用已取得的源码核对引用的精确文件与行段。",
+  "main_user_action": "给本地源码目录和一条带目录 anchor、path、lines 的 SWHID，逐层核对并导出引文回执。",
+  "core_mechanism": "按 Git blob/tree 的字节框定、名称字节排序、条目模式与符号链接内容计算 cnt 和 dir，再把 path 绑定到重算的目录锚，独立核对内容 ID 与行区间。",
+  "inputs_outputs": "源码树、带目录锚点的 qualified cnt SWHID → 基线目录/内容核对、分量状态、逐行摘录和机器可读回执。",
+  "distinct_from_related_projects": [
+    "leaf-delta--c1d9afb7--p08 比较两个内容树的变化；本案核对文献所声明的对象、锚、路径和行范围。bag-witness--c345--p08 核对 BagIt 清单。"
+  ],
+  "project_path": "projects/source-citation-witness--513aa26c7a--p05",
+  "work_branch": "batch/20261202-513aa26c7a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:13.965273+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 → V1，随后独立审查"
+}

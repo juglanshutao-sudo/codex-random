@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-513aa26c7a",
+  "slot": "P10",
+  "project_id": "20261202-513aa26c7a-P10",
+  "owner": "/root/p10",
+  "name": "十二音双签",
+  "category": "D",
+  "claim_event_id": "20261202-513aa26c7a-topics-P10",
+  "transaction_id": "20261202-513aa26c7a-topics",
+  "attempt_id": "34f9edad-3c4d-4b95-bd08-6fc5fb5284bf",
+  "claim_sequence": 1475,
+  "based_on_coordination_commit": "8bbee2444d2bffff203ac1cacd2194bd6cb5ce56",
+  "purpose": "让作曲学生把音列及互补配置写成两段可听、可修改的十二音二重奏。",
+  "main_user_action": "录入自创的十二音序列，为乐段指定上声部形态、两条节奏及音域；列出可配下声部，锁一个版本试听，再改节奏导出。",
+  "core_mechanism": "枚举 P/I/R/RI 的移调形态；配对要求前六与前六、后六与后六都覆盖十二个音级，并保持各声部音序。按每个乐句边界同步、声部音域和相邻音跳距选八度；两声部从同一事件表并行写入 MIDI。",
+  "inputs_outputs": "音列、乐段配置及节奏 → 可回读乐稿、互补证书、两通道 MIDI 与可试听 WAV。",
+  "distinct_from_related_projects": [
+    "bell-orbit 按三和弦与旋律的相对位置选音；retrograde-room 做逆序延迟；braille-musicbox 承诺调性四部配写。此案以六音集合交并和指定的串行音序筛选声部配对。"
+  ],
+  "project_path": "projects/aggregate-duet--513aa26c7a--p10",
+  "work_branch": "batch/20261202-513aa26c7a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:13.965273+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 → V1，随后独立审查"
+}

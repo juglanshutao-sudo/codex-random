@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-513aa26c7a",
+  "slot": "P06",
+  "project_id": "20261202-513aa26c7a-P06",
+  "owner": "/root/p06",
+  "name": "源卷抽条簿",
+  "category": "C",
+  "claim_event_id": "20261202-513aa26c7a-topics-P06",
+  "transaction_id": "20261202-513aa26c7a-topics",
+  "attempt_id": "34f9edad-3c4d-4b95-bd08-6fc5fb5284bf",
+  "claim_sequence": 1471,
+  "based_on_coordination_commit": "8bbee2444d2bffff203ac1cacd2194bd6cb5ce56",
+  "purpose": "为剪辑助理将线上套底前的 CMX3600 事件变成按源卷排列的素材拉片清单。",
+  "main_user_action": "导入视频直切单和卷库存，设前后余量，核对拉片段、回剪覆盖和源卷边缘不足。",
+  "core_mechanism": "将 EDL 的每个源卷半开源区间按余帧扩张并裁至实际卷边界，按卷并集生成最省帧数的拉片段；为每条剪辑反建相对于拉片段起点的帧位。",
+  "inputs_outputs": "CMX3600 直切 EDL、源卷起止 CSV、帧率与余量 → 带帧时码的 pull CSV、回剪映射、超边界诊断和源量统计。",
+  "distinct_from_related_projects": [
+    "cut-audit--c345--p05 算记录线上缺口/重叠，reel-reconnect 把离线镜头推测匹配到文件；本案已知卷号，以源时间轴求并集再导出可复算的回剪位。"
+  ],
+  "project_path": "projects/source-reel-pulls--513aa26c7a--p06",
+  "work_branch": "batch/20261202-513aa26c7a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:13.965273+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 → V1，随后独立审查"
+}

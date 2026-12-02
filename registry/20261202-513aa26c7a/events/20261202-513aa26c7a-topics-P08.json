@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-513aa26c7a",
+  "slot": "P08",
+  "project_id": "20261202-513aa26c7a-P08",
+  "owner": "/root/p08",
+  "name": "侧车溯源簿",
+  "category": "C",
+  "claim_event_id": "20261202-513aa26c7a-topics-P08",
+  "transaction_id": "20261202-513aa26c7a-topics",
+  "attempt_id": "34f9edad-3c4d-4b95-bd08-6fc5fb5284bf",
+  "claim_sequence": 1473,
+  "based_on_coordination_commit": "8bbee2444d2bffff203ac1cacd2194bd6cb5ce56",
+  "purpose": "帮助研究数据管理员核对修改 BIDS 共享 JSON 元数据会覆盖哪些采集文件。",
+  "main_user_action": "选择原始 BIDS 树和一个计划修改的 JSON，按键查看生效来源及受影响扫描，导出变更传播清单。",
+  "core_mechanism": "按祖先目录、同 suffix 和实体键值子集确定候选，对每一顶层键保留由上至下的覆盖链，比较指定 sidecar 改动前后有效值。存在同层两份候选时留下歧义证据。",
+  "inputs_outputs": "BIDS raw 路径与 JSON、拟替换的 sidecar → 各扫描有变化/有覆盖保护/存在歧义、键值来源和两版证据 CSV/JSON。",
+  "distinct_from_related_projects": [
+    "window-proof--789b--p05 处理像素窗函数，sliceplane--52f415bb--p08 推断切片几何；本案只读取路径和 JSON，计算目录层级继承与编辑传播。"
+  ],
+  "project_path": "projects/bids-sidecar-impact--513aa26c7a--p08",
+  "work_branch": "batch/20261202-513aa26c7a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:13.965273+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 → V1，随后独立审查"
+}

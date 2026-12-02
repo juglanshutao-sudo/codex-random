@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-513aa26c7a",
+  "slot": "P09",
+  "project_id": "20261202-513aa26c7a-P09",
+  "owner": "/root/p09",
+  "name": "潮汐邮栈",
+  "category": "B",
+  "claim_event_id": "20261202-513aa26c7a-topics-P09",
+  "transaction_id": "20261202-513aa26c7a-topics",
+  "attempt_id": "34f9edad-3c4d-4b95-bd08-6fc5fb5284bf",
+  "claim_sequence": 1474,
+  "based_on_coordination_commit": "8bbee2444d2bffff203ac1cacd2194bd6cb5ce56",
+  "purpose": "给纸笔独游者一盘能印出来、用九到十二张牌玩完的渡邮牌局。",
+  "main_user_action": "沿河放置各有纹章与邮重的卡堆；将相邻同纹章或同邮重邮堆并起，每次合并选择由哪一堆留在上面；按到站清单依次封存恰好达标的堆。",
+  "core_mechanism": "每次拼堆后累加重量、保留可选顶章并使序列收拢。可封存的仅是顶章和总重均等于下一张订单的堆。穷举局面图核实是否能全数送达，按有解初始分支占比筛选关卡。",
+  "inputs_outputs": "种子、重量及纹章范围、三张到站单 → 可剪邮票牌与订单、纸面记录页、终端对局/存档和单步提示。",
+  "distinct_from_related_projects": [
+    "domino-scorebook 按落子烧掉邻牌，peg-table 做限和出牌。本案通过相邻聚合、顶章继承和有序精确封包改变可达终态。"
+  ],
+  "project_path": "projects/tidal-post-stacks--513aa26c7a--p09",
+  "work_branch": "batch/20261202-513aa26c7a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:13.965273+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 → V1，随后独立审查"
+}

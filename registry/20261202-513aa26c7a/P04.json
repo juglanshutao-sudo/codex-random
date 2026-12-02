@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-513aa26c7a",
+  "slot": "P04",
+  "project_id": "20261202-513aa26c7a-P04",
+  "owner": "/root/p04",
+  "name": "检偏角度台",
+  "category": "F",
+  "claim_event_id": "20261202-513aa26c7a-topics-P04",
+  "transaction_id": "20261202-513aa26c7a-topics",
+  "attempt_id": "34f9edad-3c4d-4b95-bd08-6fc5fb5284bf",
+  "claim_sequence": 1469,
+  "based_on_coordination_commit": "8bbee2444d2bffff203ac1cacd2194bd6cb5ce56",
+  "purpose": "帮助光学实验课为固定次数的线偏振强度读数选取检偏角度，并判断仪器何时难以恢复方向。",
+  "main_user_action": "安排四次曝光的检偏角，选择真实偏振度、方位和强度噪声，将均匀角与狭角聚簇在相同噪声复本比较。",
+  "core_mechanism": "由 I(θ)=(S0+S1 cos2θ+S2 sin2θ)/2 生成强度，以设计矩阵恢复 S0–S2；把矩阵秩、S1/S2 解析协方差与配对蒙特卡洛重建误差对应，方位误差按 180° 周期计算。",
+  "inputs_outputs": "曝光角列表、S0、线偏振度/方位与读出噪声 → 强度样本、秩和不确定度、参数与轴向误差统计及不可识别标志。",
+  "distinct_from_related_projects": [
+    "polar-room 是可编辑薄膜拼贴的光学正向仿真；本题用给定测光读数反演线性 Stokes 分量，检验测量角对误差传播的作用。登记 20261201-891262b57f/P04 residual-ledger 研究求解器残差重启，与测量设计不同。"
+  ],
+  "project_path": "projects/analyzer-aperture--513aa26c7a--p04",
+  "work_branch": "batch/20261202-513aa26c7a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:13.965273+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 → V1，随后独立审查"
+}

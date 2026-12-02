@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-513aa26c7a",
+  "slot": "P01",
+  "project_id": "20261202-513aa26c7a-P01",
+  "owner": "/root/p01",
+  "name": "年龄尾数的两种来历",
+  "category": "F",
+  "claim_event_id": "20261202-513aa26c7a-topics-P01",
+  "transaction_id": "20261202-513aa26c7a-topics",
+  "attempt_id": "34f9edad-3c4d-4b95-bd08-6fc5fb5284bf",
+  "claim_sequence": 1466,
+  "based_on_coordination_commit": "8bbee2444d2bffff203ac1cacd2194bd6cb5ce56",
+  "purpose": "帮助人口统计教学者区分报龄偏好与真实出生队列波动。",
+  "main_user_action": "生成或导入两次人口年龄表，调整两个普查日的间距、特定出生队列规模及按五取整的比例，检查峰值是沿年龄还是出生年移动。",
+  "core_mechanism": "在固定年龄窗比较普查的 Whipple 指数，另按年龄/出生年两种坐标追踪相对于局部平滑基线的逐岁残差；模拟端逐人或按整数计数应用报龄转移，保留已知真实年龄结构。",
+  "inputs_outputs": "单岁计数、普查年、队列冲击与末位偏好→年龄和队列残差双表、Whipple 指数、歧义标志与相同单截面反例。",
+  "distinct_from_related_projects": [
+    "邻近 phase-walk--5abd1a--p01（登记 20261201-5abd1a/P01）研究周期样带抽样相位；这里两张独立日期标记的普查表按出生年重对齐，用真实队列位移与报告尾数锁定的差别审视指标。历史索引及登记无命中 Whipple、年龄堆积、age heaping。"
+  ],
+  "project_path": "projects/cohort-echo--513aa26c7a--p01",
+  "work_branch": "batch/20261202-513aa26c7a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:13.965273+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 → V1，随后独立审查"
+}
