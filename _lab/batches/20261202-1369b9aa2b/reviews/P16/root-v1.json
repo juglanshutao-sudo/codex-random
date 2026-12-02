@@ -1,0 +1,76 @@
+{
+  "cube_stations": [
+    {
+      "distance": "1",
+      "status": "certified",
+      "parameters": [
+        {
+          "segment": 1,
+          "t": [
+            "1/2",
+            "1/2"
+          ]
+        }
+      ],
+      "bbox": [
+        "1",
+        "0",
+        "1",
+        "0"
+      ],
+      "diameter_upper": "0",
+      "witness": {
+        "segment": 1,
+        "t": "1/2",
+        "point": [
+          "1",
+          "0"
+        ],
+        "prefix": [
+          "1",
+          "1"
+        ],
+        "residual_upper": "0"
+      }
+    },
+    {
+      "distance": "8",
+      "status": "certified",
+      "parameters": [
+        {
+          "segment": 1,
+          "t": [
+            "1",
+            "1"
+          ]
+        }
+      ],
+      "bbox": [
+        "8",
+        "0",
+        "8",
+        "0"
+      ],
+      "diameter_upper": "0",
+      "witness": {
+        "segment": 1,
+        "t": "1",
+        "point": [
+          "8",
+          "0"
+        ],
+        "prefix": [
+          "8",
+          "8"
+        ],
+        "residual_upper": "0"
+      }
+    },
+    {
+      "distance": "9",
+      "status": "out_of_range"
+    }
+  ],
+  "aliased_outputs_exit": 0,
+  "aliased_outputs_format": "{\n  \"unit\": \"mm\",\n  \"tole"
+}
