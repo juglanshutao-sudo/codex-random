@@ -57,29 +57,41 @@ def accepts(allowed, version):
 
 
 def search(index, roots):
-    # Domains retain catalog preference order. Each pending state owns its two
-    # maps; the tuples and releases within them are read-only.
-    stack = [({}, {}, roots)]
+    # Each branch owns its mutable maps. Domains contains only undecided
+    # packages. Singleton requirements can advance arbitrarily far in place.
+    stack = [({}, {}, list(reversed(roots)))]
     while stack:
-        chosen, domains, edges = stack.pop()
-        for edge in edges:
-            name = edge["package"]
-            available = domains.get(name)
-            if available is None:
-                available = tuple(index.get(name, ()))
-            remaining = tuple(v for v in available if accepts(edge["allow"], v))
-            if not remaining or (name in chosen and chosen[name] not in remaining):
+        selected, domains, pending = stack.pop()
+        while pending:
+            edge = pending.pop()
+            name, allowed = edge["package"], edge["allow"]
+            if name in selected:
+                if not accepts(allowed, selected[name]):
+                    break
+                continue
+            candidates = domains.get(name)
+            if candidates is None:
+                candidates = tuple(index.get(name, ()))
+            if allowed != "*":
+                candidates = tuple(v for v in candidates if v in allowed)
+            if not candidates:
                 break
-            domains[name] = remaining
+            if len(candidates) > 1:
+                domains[name] = candidates
+                continue
+            version = candidates[0]
+            selected[name] = version
+            domains.pop(name, None)
+            pending.extend(reversed(index[name][version]))
         else:
-            unassigned = domains.keys() - chosen.keys()
-            if not unassigned:
-                return chosen
-            name = min(unassigned, key=lambda n: (len(domains[n]), n))
-            for version in reversed(domains[name]):
-                selected = chosen.copy()
-                selected[name] = version
-                stack.append((selected, domains.copy(), index[name][version]))
+            if not domains:
+                return selected
+            name = min(domains, key=lambda n: (len(domains[n]), n))
+            candidates = domains.pop(name)
+            for version in reversed(candidates):
+                branch = selected.copy()
+                branch[name] = version
+                stack.append((branch, domains.copy(), list(reversed(index[name][version]))))
     return None
 
 
