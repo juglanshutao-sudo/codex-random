@@ -1,0 +1,15 @@
+{
+  "title": "Conductor Clock · 指挥轨场记",
+  "project_id": "20261201-789b5e3a-P12",
+  "slot": "P12",
+  "category": "D",
+  "mechanism": "从 SMF 指挥轨分段精确积分，并在连续帧、丢帧标签和原始 tick 区间之间双向换算",
+  "purpose": "录音剪辑师把 MIDI 标记与 cue point 对齐到视频卷的 SMPTE 时码",
+  "status": "awaiting_review",
+  "version": "V1",
+  "run": "python3 conductor.py export examples/shutter-alley.mid --start '00:59:58;18'",
+  "demo": "evidence/shutter-sheet.csv",
+  "review": "awaiting_review",
+  "evidence": ["evidence/v0-drop.txt","evidence/shutter-locate.json","evidence/hapax-sheet.json","evidence/v1-run.txt","evidence/iterations.md","evidence/v1-source.sha256"],
+  "owner": "/root/p12"
+}
