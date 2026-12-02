@@ -1,0 +1,19 @@
+PRESS WITNESS 1.0  |  case-split.pdf
+SUBSET INTAKE  HOLD   {'pass': 9, 'fail': 2}
+Full ISO 15930-7 conformance requires separate validation.
+
+pass    document   3 0 R        pdfx.xmp
+pass    document   1 0 R        intent.cmyk
+pass    document   5 0 R        job.pages
+pass    page 1     7 0 R        box.trim
+pass    page 1     7 0 R        box.bounds
+pass    page 1     7 0 R        box.bleed
+pass    page 1     7 0 R        job.trim
+pass    page 1     7 0 R        font.program
+pass    page 1     7 0 R        content.coverage
+fail    page 1     7 0 R        ink.declared
+        {"declared": {"Amber": [{"resource": "/A", "object": "10 0 R", "context": "page/Marks"}, {"resource": "/Both", "object": "12 0 R", "context": "page/Marks"}], "amber": [{"resource": "/Alias", "object": "11 0 R", "context": "page/Marks"}], "Violet": [{"resource": "/Both", "object": "12 0 R", "context": "page/Marks"}, {"resource": "/V", "object": "13 0 R", "context": "page/Marks"}]}, "selected": [{"ink": "Amber", "operator": "cs", "resource": "/A", "object": "9 0 R", "context": "page/Marks"}, {"ink": "Violet", "operator": "cs", "resource": "/V", "object": "9 0 R", "context": "page/Marks"}, {"ink": "Amber", "operator": "cs", "resource": "/A", "object": "9 0 R", "context": "page/Marks"}, {"ink": "Violet", "operator": "cs", "resource": "/V", "object": "9 0 R", "context": "page/Marks"}, {"ink": "Amber", "operator": "cs", "resource": "/Both", "object": "9 0 R", "context": "page/Marks"}, {"ink": "Violet", "operator": "cs", "resource": "/Both", "object": "9 0 R", "context": "page/Marks"}, {"ink": "amber", "operator": "cs", "resource": "/Alias", "object": "9 0 R", "context": "page/Marks"}], "unexpected": ["amber"], "allowed": ["Amber", "Violet"]}
+fail    page 1     7 0 R        ink.rendered
+        {"reason": null, "plates": [{"ink": "Amber", "kind": "spot", "file": "page-0001/plate(Amber).tif", "dimensions_px": [240, 160], "marked_pixels": 3888, "min_sample": 0}, {"ink": "Black", "kind": "process", "file": "page-0001/plate(Black).tif", "dimensions_px": [240, 160], "marked_pixels": 0, "min_sample": 255}, {"ink": "Cyan", "kind": "process", "file": "page-0001/plate(Cyan).tif", "dimensions_px": [240, 160], "marked_pixels": 0, "min_sample": 255}, {"ink": "Magenta", "kind": "process", "file": "page-0001/plate(Magenta).tif", "dimensions_px": [240, 160], "marked_pixels": 0, "min_sample": 255}, {"ink": "Violet", "kind": "spot", "file": "page-0001/plate(Violet).tif", "dimensions_px": [240, 160], "marked_pixels": 3888, "min_sample": 0}, {"ink": "Yellow", "kind": "process", "file": "page-0001/plate(Yellow).tif", "dimensions_px": [240, 160], "marked_pixels": 0, "min_sample": 255}, {"ink": "amber", "kind": "spot", "file": "page-0001/plate(amber).tif", "dimensions_px": [240, 160], "marked_pixels": 264, "min_sample": 0}], "unexpected": ["amber"]}
+
+JSON contains coordinates, object references, ICC digest and ink evidence. CSV lists allowed, declared and rendered inks.

@@ -1,0 +1,354 @@
+{
+  "version": "1.0",
+  "input": {
+    "name": "a4-portrait-vector-color.pdf",
+    "sha256": "fd426fbe9a782361615f524a5b975b55291cb34c2990664f496dd0b162a7d7e1",
+    "pdf_version": "1.5",
+    "pages": 1
+  },
+  "job": {
+    "pages": 1,
+    "trim_mm": [
+      210,
+      297
+    ],
+    "bleed_mm": 3,
+    "tolerance_mm": 0.3,
+    "allowed_spots": []
+  },
+  "disposition": "HOLD",
+  "counts": {
+    "fail": 4,
+    "pass": 9,
+    "unknown": 1
+  },
+  "renderer": {
+    "device": "tiffsep",
+    "bits_per_component": 8,
+    "dpi": 72,
+    "selected_pages": [
+      1
+    ],
+    "profile": "Ghostscript device defaults; embedded PDF color spaces processed by renderer",
+    "version": "10.05.1"
+  },
+  "parser": "pikepdf 9.5.2",
+  "rules": {
+    "pdfx.xmp": "Catalog XMP contains exactly PDF/X-4 in the PDF/X identification namespace",
+    "intent.cmyk": "One GTS_PDFX output intent with a named output condition and embedded CMYK printer ICC header",
+    "job.pages": "Physical page count equals the work order",
+    "box.trim": "Explicit TrimBox exists on page (shop requires TrimBox, even for jobs using ArtBox)",
+    "box.bleed": "Explicit BleedBox encloses TrimBox by requested mm on each edge",
+    "box.bounds": "MediaBox contains CropBox, which contains effective BleedBox and TrimBox",
+    "job.trim": "Rotated, UserUnit-scaled effective trim dimensions agree with the work order",
+    "font.program": "Named font resources in inspected scopes have nonempty embedded programs",
+    "content.coverage": "Page and invoked Form resources inspected; complex or unresolved scopes flagged",
+    "ink.declared": "Named Separation/DeviceN resources on the page and invoked Forms fall within the shop allowlist",
+    "ink.rendered": "Selected page produced identifiable process plates; all rendered spot plates with nonwhite pixels are allowed"
+  },
+  "limits": [
+    "Shop intake subset only. Full ISO 15930-7 conformance and press matching require independent checks.",
+    "Checks raw PDF page rectangles and job dimensions. Marks and design coverage in bleed are outside scope.",
+    "Font check reads referenced program streams, without glyph, subset or shaping validation.",
+    "ICC check covers header and condition identifier. Transform tables, press suitability and ICC authenticity require further validation.",
+    "Static ink inventory is scoped to page and invoked Form resources. Selection operators alone do not prove paint.",
+    "Renderer plate names and nonwhite pixels describe this tiffsep configuration. Unrendered pages have unknown actual ink."
+  ],
+  "checks": [
+    {
+      "rule": "pdfx.xmp",
+      "state": "fail",
+      "page": null,
+      "object": "52 0 R",
+      "evidence": {
+        "xmp": [],
+        "info_dictionary": ""
+      }
+    },
+    {
+      "rule": "intent.cmyk",
+      "state": "fail",
+      "page": null,
+      "object": "52 0 R",
+      "evidence": {
+        "intents": []
+      }
+    },
+    {
+      "rule": "job.pages",
+      "state": "pass",
+      "page": null,
+      "object": "1 0 R",
+      "evidence": {
+        "actual": 1,
+        "expected": 1
+      }
+    },
+    {
+      "rule": "box.trim",
+      "state": "fail",
+      "page": 1,
+      "object": "2 0 R",
+      "evidence": {
+        "rect": [
+          0.0,
+          0.0,
+          596.0,
+          842.0
+        ],
+        "origin": "default:CropBox",
+        "object": "2 0 R"
+      }
+    },
+    {
+      "rule": "box.bounds",
+      "state": "pass",
+      "page": 1,
+      "object": "2 0 R",
+      "evidence": {
+        "boxes": {
+          "MediaBox": {
+            "rect": [
+              0.0,
+              0.0,
+              596.0,
+              842.0
+            ],
+            "origin": "explicit",
+            "object": "2 0 R"
+          },
+          "CropBox": {
+            "rect": [
+              0.0,
+              0.0,
+              596.0,
+              842.0
+            ],
+            "origin": "default:MediaBox",
+            "object": "2 0 R"
+          },
+          "TrimBox": {
+            "rect": [
+              0.0,
+              0.0,
+              596.0,
+              842.0
+            ],
+            "origin": "default:CropBox",
+            "object": "2 0 R"
+          },
+          "BleedBox": {
+            "rect": [
+              0.0,
+              0.0,
+              596.0,
+              842.0
+            ],
+            "origin": "default:CropBox",
+            "object": "2 0 R"
+          }
+        }
+      }
+    },
+    {
+      "rule": "box.bleed",
+      "state": "fail",
+      "page": 1,
+      "object": "2 0 R",
+      "evidence": {
+        "left_bottom_right_top_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "required_mm": 3,
+        "rect": [
+          0.0,
+          0.0,
+          596.0,
+          842.0
+        ],
+        "origin": "default:CropBox",
+        "object": "2 0 R"
+      }
+    },
+    {
+      "rule": "job.trim",
+      "state": "pass",
+      "page": 1,
+      "object": "2 0 R",
+      "evidence": {
+        "actual_mm": [
+          210.25555555555553,
+          297.03888888888883
+        ],
+        "expected_mm": [
+          210,
+          297
+        ],
+        "rotation": 0,
+        "rotation_object": "default:0",
+        "user_unit": 1.0
+      }
+    },
+    {
+      "rule": "font.program",
+      "state": "pass",
+      "page": 1,
+      "object": "9 0 R",
+      "evidence": {
+        "resource": "/f-0-0",
+        "font": "/JXHWVD+OpenSans-Bold",
+        "descriptor": "33 0 R",
+        "programs": [
+          {
+            "key": "/FontFile2",
+            "object": "29 0 R",
+            "bytes": 4676
+          }
+        ],
+        "reason": ""
+      }
+    },
+    {
+      "rule": "font.program",
+      "state": "pass",
+      "page": 1,
+      "object": "11 0 R",
+      "evidence": {
+        "resource": "/f-1-0",
+        "font": "/PQTQCQ+TimesNewRomanPS-ItalicMT",
+        "descriptor": "38 0 R",
+        "programs": [
+          {
+            "key": "/FontFile2",
+            "object": "34 0 R",
+            "bytes": 8080
+          }
+        ],
+        "reason": ""
+      }
+    },
+    {
+      "rule": "font.program",
+      "state": "pass",
+      "page": 1,
+      "object": "12 0 R",
+      "evidence": {
+        "resource": "/f-2-0",
+        "font": "/PHASDC+Verdana",
+        "descriptor": "43 0 R",
+        "programs": [
+          {
+            "key": "/FontFile2",
+            "object": "39 0 R",
+            "bytes": 5736
+          }
+        ],
+        "reason": ""
+      }
+    },
+    {
+      "rule": "font.program",
+      "state": "pass",
+      "page": 1,
+      "object": "14 0 R",
+      "evidence": {
+        "resource": "/f-3-0",
+        "font": "/OYFRGQ+OpenSans",
+        "descriptor": "48 0 R",
+        "programs": [
+          {
+            "key": "/FontFile2",
+            "object": "44 0 R",
+            "bytes": 4944
+          }
+        ],
+        "reason": ""
+      }
+    },
+    {
+      "rule": "content.coverage",
+      "state": "unknown",
+      "page": 1,
+      "object": "2 0 R",
+      "evidence": {
+        "resource_owner": "2 0 R",
+        "uninspected": [
+          "page/x10/x20: image color space/mask /x25",
+          "page: image color space/mask /x8",
+          "page: pattern /p7"
+        ]
+      }
+    },
+    {
+      "rule": "ink.declared",
+      "state": "pass",
+      "page": 1,
+      "object": "2 0 R",
+      "evidence": {
+        "declared": {},
+        "selected": [],
+        "unexpected": [],
+        "allowed": []
+      }
+    },
+    {
+      "rule": "ink.rendered",
+      "state": "pass",
+      "page": 1,
+      "object": "2 0 R",
+      "evidence": {
+        "reason": null,
+        "plates": [
+          {
+            "ink": "Black",
+            "kind": "process",
+            "file": "page-0001/plate(Black).tif",
+            "dimensions_px": [
+              596,
+              842
+            ],
+            "marked_pixels": 27760,
+            "min_sample": 29
+          },
+          {
+            "ink": "Cyan",
+            "kind": "process",
+            "file": "page-0001/plate(Cyan).tif",
+            "dimensions_px": [
+              596,
+              842
+            ],
+            "marked_pixels": 113866,
+            "min_sample": 31
+          },
+          {
+            "ink": "Magenta",
+            "kind": "process",
+            "file": "page-0001/plate(Magenta).tif",
+            "dimensions_px": [
+              596,
+              842
+            ],
+            "marked_pixels": 90441,
+            "min_sample": 0
+          },
+          {
+            "ink": "Yellow",
+            "kind": "process",
+            "file": "page-0001/plate(Yellow).tif",
+            "dimensions_px": [
+              596,
+              842
+            ],
+            "marked_pixels": 110229,
+            "min_sample": 0
+          }
+        ],
+        "unexpected": []
+      }
+    }
+  ]
+}

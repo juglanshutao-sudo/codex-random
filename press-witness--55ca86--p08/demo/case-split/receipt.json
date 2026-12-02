@@ -1,0 +1,418 @@
+{
+  "version": "1.0",
+  "input": {
+    "name": "case-split.pdf",
+    "sha256": "8efaabc86e26a72cc197cbaeb904925a855493ed26ebca999d0748baffef3ad0",
+    "pdf_version": "1.6",
+    "pages": 1
+  },
+  "job": {
+    "pages": 1,
+    "trim_mm": [
+      77.6111,
+      49.3889
+    ],
+    "bleed_mm": 3,
+    "tolerance_mm": 0.1,
+    "allowed_spots": [
+      "Amber",
+      "Violet"
+    ]
+  },
+  "disposition": "HOLD",
+  "counts": {
+    "pass": 9,
+    "fail": 2
+  },
+  "renderer": {
+    "device": "tiffsep",
+    "bits_per_component": 8,
+    "dpi": 72,
+    "selected_pages": [
+      1
+    ],
+    "profile": "Ghostscript device defaults; embedded PDF color spaces processed by renderer",
+    "version": "10.05.1"
+  },
+  "parser": "pikepdf 9.5.2",
+  "rules": {
+    "pdfx.xmp": "Catalog XMP contains exactly PDF/X-4 in the PDF/X identification namespace",
+    "intent.cmyk": "One GTS_PDFX output intent with a named output condition and embedded CMYK printer ICC header",
+    "job.pages": "Physical page count equals the work order",
+    "box.trim": "Explicit TrimBox exists on page (shop requires TrimBox, even for jobs using ArtBox)",
+    "box.bleed": "Explicit BleedBox encloses TrimBox by requested mm on each edge",
+    "box.bounds": "MediaBox contains CropBox, which contains effective BleedBox and TrimBox",
+    "job.trim": "Rotated, UserUnit-scaled effective trim dimensions agree with the work order",
+    "font.program": "Named font resources in inspected scopes have nonempty embedded programs",
+    "content.coverage": "Page and invoked Form resources inspected; complex or unresolved scopes flagged",
+    "ink.declared": "Named Separation/DeviceN resources on the page and invoked Forms fall within the shop allowlist",
+    "ink.rendered": "Selected page produced identifiable process plates; all rendered spot plates with nonwhite pixels are allowed"
+  },
+  "limits": [
+    "Shop intake subset only. Full ISO 15930-7 conformance and press matching require independent checks.",
+    "Checks raw PDF page rectangles and job dimensions. Marks and design coverage in bleed are outside scope.",
+    "Font check reads referenced program streams, without glyph, subset or shaping validation.",
+    "ICC check covers header and condition identifier. Transform tables, press suitability and ICC authenticity require further validation.",
+    "Static ink inventory is scoped to page and invoked Form resources. Selection operators alone do not prove paint.",
+    "Renderer plate names and nonwhite pixels describe this tiffsep configuration. Unrendered pages have unknown actual ink."
+  ],
+  "checks": [
+    {
+      "rule": "pdfx.xmp",
+      "state": "pass",
+      "page": null,
+      "object": "3 0 R",
+      "evidence": {
+        "xmp": [
+          "PDF/X-4"
+        ],
+        "info_dictionary": "PDF/X-4"
+      }
+    },
+    {
+      "rule": "intent.cmyk",
+      "state": "pass",
+      "page": null,
+      "object": "1 0 R",
+      "evidence": {
+        "intents": [
+          {
+            "intent": "4 0 R",
+            "profile": "6 0 R",
+            "condition": "FOGRA39",
+            "header_ok": true,
+            "length": 121368,
+            "sha256": "b35713ef7eff09349d4c3249e5f377736d06d8a2671c54712971a3546bf17c57"
+          }
+        ]
+      }
+    },
+    {
+      "rule": "job.pages",
+      "state": "pass",
+      "page": null,
+      "object": "5 0 R",
+      "evidence": {
+        "actual": 1,
+        "expected": 1
+      }
+    },
+    {
+      "rule": "box.trim",
+      "state": "pass",
+      "page": 1,
+      "object": "7 0 R",
+      "evidence": {
+        "rect": [
+          10.0,
+          10.0,
+          230.0,
+          150.0
+        ],
+        "origin": "explicit",
+        "object": "7 0 R"
+      }
+    },
+    {
+      "rule": "box.bounds",
+      "state": "pass",
+      "page": 1,
+      "object": "7 0 R",
+      "evidence": {
+        "boxes": {
+          "MediaBox": {
+            "rect": [
+              0.0,
+              0.0,
+              240.0,
+              160.0
+            ],
+            "origin": "inherited",
+            "object": "5 0 R"
+          },
+          "CropBox": {
+            "rect": [
+              0.0,
+              0.0,
+              240.0,
+              160.0
+            ],
+            "origin": "default:MediaBox",
+            "object": "5 0 R"
+          },
+          "TrimBox": {
+            "rect": [
+              10.0,
+              10.0,
+              230.0,
+              150.0
+            ],
+            "origin": "explicit",
+            "object": "7 0 R"
+          },
+          "BleedBox": {
+            "rect": [
+              1.0,
+              1.0,
+              239.0,
+              159.0
+            ],
+            "origin": "explicit",
+            "object": "7 0 R"
+          }
+        }
+      }
+    },
+    {
+      "rule": "box.bleed",
+      "state": "pass",
+      "page": 1,
+      "object": "7 0 R",
+      "evidence": {
+        "left_bottom_right_top_mm": [
+          3.175,
+          3.175,
+          3.175,
+          3.175
+        ],
+        "required_mm": 3,
+        "rect": [
+          1.0,
+          1.0,
+          239.0,
+          159.0
+        ],
+        "origin": "explicit",
+        "object": "7 0 R"
+      }
+    },
+    {
+      "rule": "job.trim",
+      "state": "pass",
+      "page": 1,
+      "object": "7 0 R",
+      "evidence": {
+        "actual_mm": [
+          77.6111111111111,
+          49.388888888888886
+        ],
+        "expected_mm": [
+          77.6111,
+          49.3889
+        ],
+        "rotation": 0,
+        "rotation_object": "default:0",
+        "user_unit": 1.0
+      }
+    },
+    {
+      "rule": "font.program",
+      "state": "pass",
+      "page": 1,
+      "object": "7 0 R",
+      "evidence": {
+        "resources": 0
+      }
+    },
+    {
+      "rule": "content.coverage",
+      "state": "pass",
+      "page": 1,
+      "object": "7 0 R",
+      "evidence": {
+        "resource_owner": "7 0 R",
+        "uninspected": []
+      }
+    },
+    {
+      "rule": "ink.declared",
+      "state": "fail",
+      "page": 1,
+      "object": "7 0 R",
+      "evidence": {
+        "declared": {
+          "Amber": [
+            {
+              "resource": "/A",
+              "object": "10 0 R",
+              "context": "page/Marks"
+            },
+            {
+              "resource": "/Both",
+              "object": "12 0 R",
+              "context": "page/Marks"
+            }
+          ],
+          "amber": [
+            {
+              "resource": "/Alias",
+              "object": "11 0 R",
+              "context": "page/Marks"
+            }
+          ],
+          "Violet": [
+            {
+              "resource": "/Both",
+              "object": "12 0 R",
+              "context": "page/Marks"
+            },
+            {
+              "resource": "/V",
+              "object": "13 0 R",
+              "context": "page/Marks"
+            }
+          ]
+        },
+        "selected": [
+          {
+            "ink": "Amber",
+            "operator": "cs",
+            "resource": "/A",
+            "object": "9 0 R",
+            "context": "page/Marks"
+          },
+          {
+            "ink": "Violet",
+            "operator": "cs",
+            "resource": "/V",
+            "object": "9 0 R",
+            "context": "page/Marks"
+          },
+          {
+            "ink": "Amber",
+            "operator": "cs",
+            "resource": "/A",
+            "object": "9 0 R",
+            "context": "page/Marks"
+          },
+          {
+            "ink": "Violet",
+            "operator": "cs",
+            "resource": "/V",
+            "object": "9 0 R",
+            "context": "page/Marks"
+          },
+          {
+            "ink": "Amber",
+            "operator": "cs",
+            "resource": "/Both",
+            "object": "9 0 R",
+            "context": "page/Marks"
+          },
+          {
+            "ink": "Violet",
+            "operator": "cs",
+            "resource": "/Both",
+            "object": "9 0 R",
+            "context": "page/Marks"
+          },
+          {
+            "ink": "amber",
+            "operator": "cs",
+            "resource": "/Alias",
+            "object": "9 0 R",
+            "context": "page/Marks"
+          }
+        ],
+        "unexpected": [
+          "amber"
+        ],
+        "allowed": [
+          "Amber",
+          "Violet"
+        ]
+      }
+    },
+    {
+      "rule": "ink.rendered",
+      "state": "fail",
+      "page": 1,
+      "object": "7 0 R",
+      "evidence": {
+        "reason": null,
+        "plates": [
+          {
+            "ink": "Amber",
+            "kind": "spot",
+            "file": "page-0001/plate(Amber).tif",
+            "dimensions_px": [
+              240,
+              160
+            ],
+            "marked_pixels": 3888,
+            "min_sample": 0
+          },
+          {
+            "ink": "Black",
+            "kind": "process",
+            "file": "page-0001/plate(Black).tif",
+            "dimensions_px": [
+              240,
+              160
+            ],
+            "marked_pixels": 0,
+            "min_sample": 255
+          },
+          {
+            "ink": "Cyan",
+            "kind": "process",
+            "file": "page-0001/plate(Cyan).tif",
+            "dimensions_px": [
+              240,
+              160
+            ],
+            "marked_pixels": 0,
+            "min_sample": 255
+          },
+          {
+            "ink": "Magenta",
+            "kind": "process",
+            "file": "page-0001/plate(Magenta).tif",
+            "dimensions_px": [
+              240,
+              160
+            ],
+            "marked_pixels": 0,
+            "min_sample": 255
+          },
+          {
+            "ink": "Violet",
+            "kind": "spot",
+            "file": "page-0001/plate(Violet).tif",
+            "dimensions_px": [
+              240,
+              160
+            ],
+            "marked_pixels": 3888,
+            "min_sample": 0
+          },
+          {
+            "ink": "Yellow",
+            "kind": "process",
+            "file": "page-0001/plate(Yellow).tif",
+            "dimensions_px": [
+              240,
+              160
+            ],
+            "marked_pixels": 0,
+            "min_sample": 255
+          },
+          {
+            "ink": "amber",
+            "kind": "spot",
+            "file": "page-0001/plate(amber).tif",
+            "dimensions_px": [
+              240,
+              160
+            ],
+            "marked_pixels": 264,
+            "min_sample": 0
+          }
+        ],
+        "unexpected": [
+          "amber"
+        ]
+      }
+    }
+  ]
+}

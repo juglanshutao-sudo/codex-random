@@ -1,0 +1,25 @@
+PRESS WITNESS 1.0  |  a4-portrait-vector-color.pdf
+SUBSET INTAKE  HOLD   {'fail': 4, 'pass': 9, 'unknown': 1}
+Full ISO 15930-7 conformance requires separate validation.
+
+fail    document   52 0 R       pdfx.xmp
+        {"xmp": [], "info_dictionary": ""}
+fail    document   52 0 R       intent.cmyk
+        {"intents": []}
+pass    document   1 0 R        job.pages
+fail    page 1     2 0 R        box.trim
+        {"rect": [0.0, 0.0, 596.0, 842.0], "origin": "default:CropBox", "object": "2 0 R"}
+pass    page 1     2 0 R        box.bounds
+fail    page 1     2 0 R        box.bleed
+        {"left_bottom_right_top_mm": [0.0, 0.0, 0.0, 0.0], "required_mm": 3, "rect": [0.0, 0.0, 596.0, 842.0], "origin": "default:CropBox", "object": "2 0 R"}
+pass    page 1     2 0 R        job.trim
+pass    page 1     9 0 R        font.program
+pass    page 1     11 0 R       font.program
+pass    page 1     12 0 R       font.program
+pass    page 1     14 0 R       font.program
+unknown page 1     2 0 R        content.coverage
+        {"resource_owner": "2 0 R", "uninspected": ["page/x10/x20: image color space/mask /x25", "page: image color space/mask /x8", "page: pattern /p7"]}
+pass    page 1     2 0 R        ink.declared
+pass    page 1     2 0 R        ink.rendered
+
+JSON contains coordinates, object references, ICC digest and ink evidence. CSV lists allowed, declared and rendered inks.

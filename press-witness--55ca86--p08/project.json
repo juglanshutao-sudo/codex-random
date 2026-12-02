@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-55ca865826",
+  "project_id": "20261202-55ca865826-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "title": "交印凭单",
+  "category": "C",
+  "purpose": "印前文件经办人",
+  "main_user_action": "使用真实印刷PDF检查选定的交印条件并定位页与对象",
+  "core_mechanism": "依据明确的PDF/X子集查出页框、输出意图、字体嵌入与色版风险，报告未知项",
+  "inputs_outputs": "PDF文件→逐页对象证据、检查状态与交接清单",
+  "distinct_from_related_projects": [
+    "不同于字体覆盖/排版校样，检查已输出PDF的印刷交接属性"
+  ],
+  "project_path": "press-witness--55ca86--p08",
+  "work_branch": "batch/20261202-55ca865826",
+  "transaction_id": "55ca865826-intake",
+  "attempt_id": "1ec214c187394dee91d9d808604921de",
+  "claim_event_id": "55ca865826-intake-P08",
+  "claim_sequence": 1327,
+  "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
+  "status": "v1_ready_for_review",
+  "last_material_progress_at": "2026-12-02T18:57:21.707846+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "主写者冻结与独立评审",
+  "version": "V1",
+  "review": "pending independent review",
+  "run": "python3 witness.py samples/control/two-inks.pdf samples/control/job.json --out receipt",
+  "demo": "demo/two-inks/handoff.txt",
+  "verify": "python3 tools/verify.py"
+}
