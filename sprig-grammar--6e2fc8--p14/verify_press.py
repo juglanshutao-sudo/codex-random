@@ -1,4 +1,4 @@
-"""Optional external-renderer oracle. Requires Inkscape 1.4 and Pillow."""
+"""Optional external-renderer oracle. Requires Inkscape 1.4 and Pillow 13."""
 import argparse
 import json
 from pathlib import Path
@@ -38,7 +38,7 @@ def compare(folder, seed, dpi):
         delta = [[channel-stock[j] for j,channel in enumerate(rgb)] for rgb in rgbs]
         peaks, flat_count, any_error = 0, 0, 0
         squared = 0
-        for pixel, *gray in zip(ref.getdata(), *(im.getdata() for im in rasters)):
+        for pixel, *gray in zip(ref.get_flattened_data(), *(im.get_flattened_data() for im in rasters)):
             cover = [255-v for v in gray]
             simulated = [round(stock[j]+sum(c*d[j] for c,d in zip(cover,delta))/255) for j in range(3)]
             errors = [abs(v-u) for v,u in zip(pixel,simulated)]

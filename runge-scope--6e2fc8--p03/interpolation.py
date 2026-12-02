@@ -8,6 +8,7 @@ FUNCTIONS = {
     'wave': lambda x: sin(8*x + 0.4),
     'cusp': abs,
     'affine': lambda x: 0.25 + 0.5*x,
+    'hidden_peak': lambda x: max(0.0, 1.0 - abs(1000*x - 901)),
 }
 
 
@@ -23,8 +24,32 @@ def nodes(layout, n):
     raise ValueError(f'unknown layout {layout}')
 
 
-def make_basis(xs, method, d=3):
+def decimal_fh_basis(xs, d):
+    """Form 70-digit barycentric FH weights once for badly conditioned queries."""
+    with localcontext() as ctx:
+        ctx.prec = 70
+        knots = list(map(Decimal.from_float, xs))
+        weights = []
+        for k, a in enumerate(knots):
+            starts = range(max(0, k-d), min(k, len(knots)-1-d)+1)
+            magnitude = sum(Decimal(1)/prod(abs(a-knots[j]) for j in range(i, i+d+1) if j != k) for i in starts)
+            weights.append((-1)**k * magnitude)
+
+    def evaluate(q):
+        with localcontext() as ctx:
+            ctx.prec = 70
+            query = Decimal.from_float(q)
+            terms = [w/(query-x) for w,x in zip(weights,knots)]
+            denominator = sum(terms)
+            return [float(v/denominator) for v in terms]
+    return evaluate
+
+
+def make_basis(xs, method, d=3, *, precision='auto'):
     n = len(xs)
+    if precision not in ('auto','binary64'):
+        raise ValueError('precision must be auto or binary64')
+    precise_basis = None
     if n < 2 or any(not isfinite(v) for v in xs) or any(a >= b for a,b in zip(xs, xs[1:])):
         raise ValueError('need finite strictly increasing nodes')
     if method not in ('linear', 'polynomial', 'fh'):
@@ -46,6 +71,7 @@ def make_basis(xs, method, d=3):
         weights = [w/scale for w in weights]
 
     def basis(q):
+        nonlocal precise_basis
         if not xs[0] <= q <= xs[-1]:
             raise ValueError('query outside sampling interval')
         right = bisect_left(xs, q)
@@ -69,6 +95,10 @@ def make_basis(xs, method, d=3):
             nearest = min(q-xs[right-1], xs[right]-q)
             scaled = [w*(nearest/(q-a)) for w,a in zip(weights,xs)]
             total = fsum(scaled)
+            if precision == 'auto' and abs(total) <= 1e-6*fsum(map(abs,scaled)):
+                if precise_basis is None:
+                    precise_basis = decimal_fh_basis(xs, d)
+                return precise_basis(q)
             result = [v/total for v in scaled]
         return result
     return basis

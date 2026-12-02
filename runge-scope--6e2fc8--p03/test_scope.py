@@ -1,4 +1,5 @@
 import csv
+from fractions import Fraction
 import gzip
 import math
 import subprocess
@@ -53,6 +54,48 @@ class InterpolationTests(unittest.TestCase):
                 make_basis([0.,0.],method)
             with self.assertRaises(ValueError):
                 make_basis(xs,method)(2.)
+
+    def test_high_degree_precision_and_diagnostic(self):
+        xs = nodes('uniform',49)
+        for precision in ('auto','binary64'):
+            row = make_basis(xs,'fh',46,precision=precision)(-.99)
+            signs = [math.copysign(1,b) for b in row]
+            ref = float(decimal_reference(xs,signs,-.99,'fh',46))
+            gap = abs(math.fsum(map(abs,row))/ref-1)
+            if precision == 'auto':
+                self.assertLess(gap,1e-14)
+            else:
+                self.assertGreater(gap,1e-6)
+
+    def test_nodal_coverage_ties_and_edge_refinement(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cmd = [sys.executable,str(HERE/'runge_scope.py'),'--nodes','33','--layouts','uniform',
+                   '--functions','runge','--grid','33','--seeds','7']
+            completed = subprocess.run(cmd+['--out',str(root/'base')],check=True,capture_output=True,text=True)
+            self.assertIn('only tests sample nodes',completed.stderr)
+            with (root/'base'/'coverage.csv').open() as f:
+                self.assertEqual(next(csv.DictReader(f))['off_node'],'0')
+            with (root/'base'/'clean.csv').open() as f:
+                for r in csv.DictReader(f):
+                    self.assertEqual([float(r[k]) for k in ('inner_max','global_max','inner_x','global_x')],
+                                     [0.,0.,-.75,-1.])
+            subprocess.run(cmd+['--edge-subdivisions','2','--out',str(root/'fine')],check=True,capture_output=True)
+            with (root/'fine'/'refinement.csv').open() as f:
+                r = next(r for r in csv.DictReader(f) if r['method']=='polynomial')
+                self.assertEqual(float(r['base_edge_max']),0.)
+                self.assertGreater(float(r['used_edge_max']),2900.)
+
+    def test_hidden_peak_exact_counterexample(self):
+        from runge_scope import query_mesh
+        g = lambda q: max(0,1-abs(1000*q-901))
+        self.assertTrue(all(g(Fraction(2*i-32,32))==0 for i in range(33)))
+        self.assertTrue(all(g(Fraction(2*i-1000,1000))==0 for i in range(1001)))
+        self.assertEqual(g(Fraction(901,1000)),1)
+        base,fine = query_mesh(1001,2)
+        self.assertLessEqual(set(base),set(fine))
+        self.assertEqual(max(map(FUNCTIONS['hidden_peak'],base)),0.)
+        self.assertEqual(max(map(FUNCTIONS['hidden_peak'],fine)),1.)
 
     def test_cli_outputs(self):
         with tempfile.TemporaryDirectory() as tmp:

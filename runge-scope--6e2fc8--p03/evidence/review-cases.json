@@ -1,0 +1,269 @@
+{
+  "witness_precision": [
+    {
+      "n": 49,
+      "local_degree": 46,
+      "layout": "uniform",
+      "method": "fh",
+      "mode": "binary64",
+      "x": -0.99,
+      "norm": 712893733346.2909,
+      "decimal_witness": "712934088769.7421090077906390917486152762447779730279645029643396279641",
+      "relative_gap": "0.00005660470453987385780725037659"
+    },
+    {
+      "n": 49,
+      "local_degree": 46,
+      "layout": "uniform",
+      "method": "fh",
+      "mode": "auto",
+      "x": -0.99,
+      "norm": 712934088769.7421,
+      "decimal_witness": "712934088769.7421090077906390917486152762447779730279645029643396279641",
+      "relative_gap": "6.112500976673913042618417424E-17"
+    }
+  ],
+  "edge_mesh": [
+    {
+      "args": [
+        "--nodes",
+        "33",
+        "--grid",
+        "33",
+        "--edge-subdivisions",
+        "1",
+        "--layouts",
+        "uniform",
+        "--functions",
+        "runge",
+        "--seeds",
+        "7"
+      ],
+      "diagnostic": "N=33 uniform: edge grid only tests sample nodes",
+      "coverage": [
+        {
+          "n": "33",
+          "layout": "uniform",
+          "queries": "33",
+          "off_node": "0",
+          "edge_queries": "8",
+          "edge_off_node": "0",
+          "status": "edge_only_at_nodes",
+          "base_off_node": "0",
+          "base_edge_off_node": "0"
+        }
+      ],
+      "errors": [
+        {
+          "n": "33",
+          "layout": "uniform",
+          "method": "fh3",
+          "function": "runge",
+          "base_edge_points": "8",
+          "used_edge_points": "8",
+          "base_edge_max": "0.0",
+          "base_x": "-1.0",
+          "used_edge_max": "0.0",
+          "used_x": "-1.0"
+        },
+        {
+          "n": "33",
+          "layout": "uniform",
+          "method": "polynomial",
+          "function": "runge",
+          "base_edge_points": "8",
+          "used_edge_points": "8",
+          "base_edge_max": "0.0",
+          "base_x": "-1.0",
+          "used_edge_max": "0.0",
+          "used_x": "-1.0"
+        },
+        {
+          "n": "33",
+          "layout": "uniform",
+          "method": "linear",
+          "function": "runge",
+          "base_edge_points": "8",
+          "used_edge_points": "8",
+          "base_edge_max": "0.0",
+          "base_x": "-1.0",
+          "used_edge_max": "0.0",
+          "used_x": "-1.0"
+        }
+      ]
+    },
+    {
+      "args": [
+        "--nodes",
+        "33",
+        "--grid",
+        "33",
+        "--edge-subdivisions",
+        "2",
+        "--layouts",
+        "uniform",
+        "--functions",
+        "runge",
+        "--seeds",
+        "7"
+      ],
+      "diagnostic": "",
+      "coverage": [
+        {
+          "n": "33",
+          "layout": "uniform",
+          "queries": "41",
+          "off_node": "8",
+          "edge_queries": "16",
+          "edge_off_node": "8",
+          "status": "edge_has_off_node_probes",
+          "base_off_node": "0",
+          "base_edge_off_node": "0"
+        }
+      ],
+      "errors": [
+        {
+          "n": "33",
+          "layout": "uniform",
+          "method": "fh3",
+          "function": "runge",
+          "base_edge_points": "8",
+          "used_edge_points": "16",
+          "base_edge_max": "0.0",
+          "base_x": "-1.0",
+          "used_edge_max": "5.703093356872885e-05",
+          "used_x": "-0.96875"
+        },
+        {
+          "n": "33",
+          "layout": "uniform",
+          "method": "polynomial",
+          "function": "runge",
+          "base_edge_points": "8",
+          "used_edge_points": "16",
+          "base_edge_max": "0.0",
+          "base_x": "-1.0",
+          "used_edge_max": "2962.8166074436376",
+          "used_x": "-0.96875"
+        },
+        {
+          "n": "33",
+          "layout": "uniform",
+          "method": "linear",
+          "function": "runge",
+          "base_edge_points": "8",
+          "used_edge_points": "16",
+          "base_edge_max": "0.0",
+          "base_x": "-1.0",
+          "used_edge_max": "0.00019292982101747763",
+          "used_x": "-0.84375"
+        }
+      ]
+    },
+    {
+      "args": [
+        "--nodes",
+        "33",
+        "--grid",
+        "1001",
+        "--edge-subdivisions",
+        "2",
+        "--layouts",
+        "uniform",
+        "--functions",
+        "hidden_peak",
+        "runge",
+        "--seeds",
+        "7"
+      ],
+      "diagnostic": "",
+      "coverage": [
+        {
+          "n": "33",
+          "layout": "uniform",
+          "queries": "1201",
+          "off_node": "1190",
+          "edge_queries": "402",
+          "edge_off_node": "398",
+          "status": "edge_has_off_node_probes",
+          "base_off_node": "992",
+          "base_edge_off_node": "200"
+        }
+      ],
+      "errors": [
+        {
+          "n": "33",
+          "layout": "uniform",
+          "method": "fh3",
+          "function": "hidden_peak",
+          "base_edge_points": "202",
+          "used_edge_points": "402",
+          "base_edge_max": "0.0",
+          "base_x": "-1.0",
+          "used_edge_max": "1.0",
+          "used_x": "0.901"
+        },
+        {
+          "n": "33",
+          "layout": "uniform",
+          "method": "fh3",
+          "function": "runge",
+          "base_edge_points": "202",
+          "used_edge_points": "402",
+          "base_edge_max": "6.247319313442551e-05",
+          "base_x": "-0.978",
+          "used_edge_max": "6.249947780741227e-05",
+          "used_x": "-0.977"
+        },
+        {
+          "n": "33",
+          "layout": "uniform",
+          "method": "polynomial",
+          "function": "hidden_peak",
+          "base_edge_points": "202",
+          "used_edge_points": "402",
+          "base_edge_max": "0.0",
+          "base_x": "-1.0",
+          "used_edge_max": "1.0",
+          "used_x": "0.901"
+        },
+        {
+          "n": "33",
+          "layout": "uniform",
+          "method": "polynomial",
+          "function": "runge",
+          "base_edge_points": "202",
+          "used_edge_points": "402",
+          "base_edge_max": "5058.95984109375",
+          "base_x": "0.986",
+          "used_edge_max": "5058.95984109375",
+          "used_x": "0.986"
+        },
+        {
+          "n": "33",
+          "layout": "uniform",
+          "method": "linear",
+          "function": "hidden_peak",
+          "base_edge_points": "202",
+          "used_edge_points": "402",
+          "base_edge_max": "0.0",
+          "base_x": "-1.0",
+          "used_edge_max": "1.0",
+          "used_x": "0.901"
+        },
+        {
+          "n": "33",
+          "layout": "uniform",
+          "method": "linear",
+          "function": "runge",
+          "base_edge_points": "202",
+          "used_edge_points": "402",
+          "base_edge_max": "0.00019284810914036582",
+          "base_x": "-0.844",
+          "used_edge_max": "0.00019302695477037973",
+          "used_x": "-0.843"
+        }
+      ]
+    }
+  ]
+}
