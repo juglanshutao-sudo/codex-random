@@ -1,0 +1,52 @@
+{
+  "slug": "prepared-room",
+  "title": "准备之后 · Prepared Room",
+  "category": "G",
+  "purpose": "数据库系统学习者需要判断协调者宕机时每个参与者已经承诺了什么、何时只能等待，以及恢复消息能安全推动哪一步。",
+  "action": "向一个含两到三个参与者的事务提交投票，在任意持久记录与消息收发之间插入崩溃、延迟、重启或重发，逐步读取节点能从本地日志得知的结论。",
+  "mechanism": "确定性两阶段提交状态机：参与方持久化 PREPARED 再投 YES，协调者收齐 YES 后先写最终决定再广播。崩溃清空易失状态；重启回放本地追加日志，已准备节点查询决定；消息含事务身份以支持幂等重传。",
+  "io": "参与者、投票、事件调度脚本 → 各节点持久日志、待投递消息、可见状态、暂不能决定的节点与重放轨迹。",
+  "related": [
+    "20261201-f33702-P15 journal-kiln--f33702--p15 检查单节点事务帧截断恢复；本题分别建模协调者和多个参与者的局部知识、消息与准备阻塞。",
+    "20261201-a9e47c31-P12 quorum-map--a9e47c31--p12 静态枚举法定集合交割；此处采用一致票决提交，输出的是故障执行序列中的持久决策。"
+  ],
+  "difficulties": [
+    "决定落盘后广播中途故障，已提交的参与者应保持决定而其余参与者可能仍在等待。",
+    "重启时持久决定、易失投票与在途旧消息分别处理；区分故障前未准备可中止与已经准备必须等待的节点。"
+  ],
+  "unknown": "哪两个终局在某个准备节点的本地历史上完全相同，却只有恢复协调者或接收可靠决定后才能区分？",
+  "validation": [
+    "固定脚本覆盖全票、拒绝、决定落盘前后崩溃、部分广播、重复消息和参与方重启。",
+    "有界穷举两参与者、一次失效的消息调度，独立检查无提交/中止分歧，以及每个提交事务均曾获全员持久 YES。",
+    "保存两个截至等待点本地可见前缀完全相同的执行，其后分别提交或中止；恢复重发最终决定时验证收敛。"
+  ],
+  "requirements": [
+    "离线可运行，有可编辑场景、单步与全速执行；所有外部故障均由场景声明。",
+    "能区分局部等待和终局失败，并支持同一决定重复到达。",
+    "稳定存储的原子追加、丢失易失内存及消息延迟采用明示故障模型。"
+  ],
+  "value": "让参与方的 PREPARED 状态可被观察和复验，便于解释为什么超时本身不足以在已准备后选择终局。",
+  "refs": [
+    {
+      "title": "Gray & Lamport, Consensus on Transaction Commit",
+      "url": "https://www.microsoft.com/en-us/research/publication/consensus-on-transaction-commit/",
+      "use": "两阶段提交的阻塞条件与提交问题的安全性质。"
+    },
+    {
+      "title": "Bernstein, Hadzilacos & Goodman, Concurrency Control and Recovery in Database Systems, ch. 7",
+      "url": "https://www.microsoft.com/en-us/research/people/philbe/book/",
+      "use": "分布式恢复、稳定记录与故障场景。"
+    },
+    {
+      "title": "PostgreSQL 18, Two-Phase Transactions",
+      "url": "https://www.postgresql.org/docs/18/two-phase.html",
+      "use": "准备、提交已准备事务、回滚已准备事务的实际用户语义。"
+    }
+  ],
+  "backup": false,
+  "pool": "systems",
+  "slot": "P15",
+  "project_id": "20261202-c42c47b00d5e-P15",
+  "project_path": "prepared-room--c42c47--p15",
+  "owner": "/root/p15"
+}

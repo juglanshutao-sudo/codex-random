@@ -1,0 +1,47 @@
+{
+  "slug": "cup-to-platform",
+  "title": "一杯到站",
+  "category": "B",
+  "purpose": "玩家给夜车上的茶水车编排推车节拍，在有限拍数里把茶送到桌位，停车后还要等液面平稳。",
+  "action": "在时间带逐格填入向前推、滑行、反向推，开跑观察杯沿、液位和停车点；撤回一拍，比较残余摆幅和送达量，再挑战下一杯。",
+  "mechanism": "每个节拍施加固定车体加速度，车运动驱动一阶主模态的阻尼二阶液面振荡。超出杯缘的体积从杯中扣除，移动结束之后仍推进余振；同时满足车位、车速、剩余水量和停稳时间才能交付。",
+  "io": "输入为关卡、离散推力序列与重试；输出为可观测的逐拍移动、溢出量、停车余振、完成星级和可回放的指令。",
+  "related": "核对 catalog 和 registry 20261201-f33702-P11 Cantilever Club 与 20261201-a77c75db-P09《冰壶末局》。前者为每一步算静力支承区间，后者按圆体碰撞和中心距离计分。本作的控制是编辑跨拍加速度，使停车后仍在摇晃的液面及时归稳。外部 Brimming Beer Run 是实时送杯计分，本作提供确定性的时序重排及可比较余振。",
+  "difficulties": "要把车体加速度与液面滞后传达清楚；液体越过杯沿后扣量不能随显示帧率重复计数；停车合格时刻要定义清楚。",
+  "unknown": "推力接口是否让初玩者在两次试跑内发现反向脉冲可以抑制余振；窄杯和宽杯的周期差需调到肉眼可分。",
+  "validation": "对三关各保留至少一条通关记录和一条同终点但因余振或溢出失败的记录；重播对比分帧无差；检验静止零激励、正反镜像、最高水量不会增加以及结算后余振窗。",
+  "requirements": "至少三原创建模关、键盘和指针共用时间带、执行／逐拍／撤回、命中门槛透明显示，示例回放可从清空状态重演。",
+  "value": "玩家能看见明明停准桌位的车仍把水洒在地板上，再移动一枚节拍救回这一杯。失败有具体原因，也有可试的修正。",
+  "refs": [
+    {
+      "name": "Consolini et al. · Minimum-time feedforward control of an open liquid container",
+      "title": "Consolini et al. · Minimum-time feedforward control of an open liquid container",
+      "url": "https://www.ce.unipr.it/people/piazzi/documents/2013-feedforward-control-of-open-liquid-container.pdf",
+      "finding": "论文为开放容器预排加速度并限制溢出，明确区分停稳与停车后仍有残余振荡。",
+      "application": "把残余振荡设成通关维度，令两个达到同一距离的时序产生不同结局。",
+      "takeaway": "论文为开放容器预排加速度并限制溢出，明确区分停稳与停车后仍有残余振荡。 把残余振荡设成通关维度，令两个达到同一距离的时序产生不同结局。"
+    },
+    {
+      "name": "NASA NTRS · Experimentally determined pendulum analogy of liquid sloshing",
+      "title": "NASA NTRS · Experimentally determined pendulum analogy of liquid sloshing",
+      "url": "https://ntrs.nasa.gov/citations/19650010318",
+      "finding": "实验研究用摆模型表征特定罐体的液体晃荡。",
+      "application": "游戏只把主模态当作视觉可解释的少量状态，不声称精确预测真实茶杯。",
+      "takeaway": "实验研究用摆模型表征特定罐体的液体晃荡。 游戏只把主模态当作视觉可解释的少量状态，不声称精确预测真实茶杯。"
+    },
+    {
+      "name": "Yorimichi Games · Brimming Beer Run",
+      "title": "Yorimichi Games · Brimming Beer Run",
+      "url": "https://yorimichi-games.com/en/nami-beer/",
+      "finding": "急停和转向会洒出啤酒，失手后可继续送余下的量。",
+      "application": "保留可见杯缘和连续扣量，转为逐拍编辑、重放比较和终点稳态条件。",
+      "takeaway": "急停和转向会洒出啤酒，失手后可继续送余下的量。 保留可见杯缘和连续扣量，转为逐拍编辑、重放比较和终点稳态条件。"
+    }
+  ],
+  "backup": false,
+  "pool": "art",
+  "slot": "P11",
+  "project_id": "20261202-c42c47b00d5e-P11",
+  "project_path": "cup-to-platform--c42c47--p11",
+  "owner": "/root/p11"
+}

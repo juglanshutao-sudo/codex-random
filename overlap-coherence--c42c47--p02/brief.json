@@ -1,0 +1,48 @@
+{
+  "slug": "overlap-coherence",
+  "title": "相干阈线",
+  "category": "F",
+  "purpose": "为双通道信号分析者量化把重叠频谱段计作独立重复时，单频 5% 显著性阈值偏移多少。",
+  "action": "指定记录长、段长、窗、步长与内点频格；切换白噪声、独立有色噪声及共享分量，重跑模拟并读取误报与检出率。",
+  "mechanism": "计算 Welch 交叉谱模方比。基线用实际段数 K 代入独立段阈值 1−α^(1/(K−1))；候选用窗移位归一自相关平方与有限段对数加权得到有效 K，公式仅作近似。固定记录预算，假设在 Hann 75% 重叠白噪声下，校正后绝对误报偏差小于原公式。",
+  "io": "两列样本或有种子的噪声协议、窗、预选频格 → 单频 MSC、两条阈值、逐试验超限记录、误报及区间、共享分量下检出曲线。",
+  "related": [
+    "目录 windowbench--003c--p02、registry/20261201-003cd6c1/P02.json 研究单通道双音分辨与幅值读数；本项目有两路随机过程、交叉谱和可检验的单频误报概率。",
+    "目录 phase-ballot--c792--p02 拟合单音真实频率；此处主指标是零相干下离散试验的超限数。"
+  ],
+  "difficulties": [
+    "不能把相邻频点当作独立试验或把单频阈值当整谱家族错误率；每条记录预选同一内点。",
+    "重叠窗的有效段数是近似；直流、Nyquist、去均值和强有色过程会改变有限样本分布。"
+  ],
+  "unknown": "在极小 K 和强自相关过程上，同一个有效段数公式何时越过预先约定的校准容差？",
+  "validation": "同窗、同 detrend=False 与 SciPy coherence 逐频交叉核验；包括无重叠、50%、75%，每条件≥2000 个独立记录，报 Wilson 区间和配对超限差。预设内点及固定总样本数；再跑近直流有色对及共享成分正对照，保存失败条件。K<2、零能量不输出阈值。",
+  "requirements": "本机 Python/NumPy/SciPy；固定随机种子，周期 Hann 显式传给两个实现；批量 FFT，无需信号采集器或网络。",
+  "value": "能用具体的超限次数判断一次显著相干是否只是重复使用样本造成。",
+  "refs": [
+    {
+      "title": "Gallet & Julien, The significance threshold for coherence when using Welch’s periodogram method",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1746809410000881",
+      "read": "读出版社索引摘要的两路高斯噪声、Hann、0/50/75% 与分布检验设置。",
+      "benchmark": "复核零信号误报，再外推有色反例；有限段公式需独立说明。"
+    },
+    {
+      "title": "SciPy signal.coherence",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.coherence.html",
+      "read": "读 MSC 定义、分段、重叠与窗的参数文档。",
+      "benchmark": "使用相同窗数组作数值预言机，另行验证阈值。"
+    },
+    {
+      "title": "Welch, The use of fast Fourier transform for the estimation of power spectra",
+      "url": "https://doi.org/10.1109/TAU.1967.1161901",
+      "read": "读论文首页的分段、修正周期图及平均公式。",
+      "benchmark": "保留分段频谱供复算，另加实际超限率评估。"
+    }
+  ],
+  "backup": false,
+  "screened_coordination_commit": "d0028e90",
+  "pool": "research",
+  "slot": "P02",
+  "project_id": "20261202-c42c47b00d5e-P02",
+  "project_path": "overlap-coherence--c42c47--p02",
+  "owner": "/root/p02"
+}

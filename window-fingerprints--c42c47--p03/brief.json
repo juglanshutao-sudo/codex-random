@@ -1,0 +1,48 @@
+{
+  "slug": "window-fingerprints",
+  "title": "摘句留印",
+  "category": "G",
+  "purpose": "为文本索引开发者测量，抽取少量局部指纹后最短多长的完全相同文本仍可保证留下定位锚点。",
+  "action": "粘贴两段文本，注入长度可控的相同片段，选 k 和 w；查看逐窗最小值、两个锚点位置、漏检与存储密度。",
+  "mechanism": "将统一分词后的 token 串切成 k-gram，固定哈希次序和最右平局，每 w 个连续哈希选最小；比较等期望密度模阈值抽样与固定位相采样。待验对相同子段长度 t=k+w−1，在两个文档任意偏移均有共享相对位置锚点；随机散列流的近似密度 2/(w+1) 遇重复文本可失效。",
+  "io": "UTF-8 文本、明确 token 化、k/w、注入位置、哈希位数 → 选中位置、验证过的相同 token 片段、短于 t 的漏检实证和每千 token 锚点数。",
+  "related": [
+    "目录 projects/theta-ledger--88bb--p01 与 registry/20261201-88bbedb1/P01.json 做无序集合的 bottom-k/MinHash Jaccard 估计，不保留连续文本片段的位置或检测阈值。",
+    "目录 period-clerk--ece7--p11 的文本指纹标记原文版本并预测句界，本项目检验连续相同片段的采样保证。"
+  ],
+  "difficulties": [
+    "重复 token 和哈希平局要一致处理，短于单窗的片段不能误报有保证。",
+    "只看相同哈希会把碰撞当作匹配；须回到位置核对 k 个 token，区分偶然文外匹配与注入段内对齐。"
+  ],
+  "unknown": "在重复度提高时，实际索引密度和伪候选核验次数何时完全抵消稀疏抽样优势？",
+  "validation": "用朴素滑窗核对单调队列；二元短串及任意文前缀穷举所有受保证区间，定位必须在两段注入范围内对齐；提供长度 t−1 可漏检的算例、全相同 token 密度趋近 1、以缩短哈希诱发碰撞后回查原词。",
+  "requirements": "Python 标准库，完全使用普通文本、合成 token 和确定性整数哈希；报告长度单位与分词规则。",
+  "value": "给局部复制定位的索引预算一个可复现的保证和重复文本成本。",
+  "refs": [
+    {
+      "title": "Schleimer, Wilkerson & Aiken, Winnowing",
+      "url": "https://theory.stanford.edu/~aiken/publications/papers/sigmod03.pdf",
+      "read": "读保证阈值、最右平局、随机独立哈希假设与模取样基线。",
+      "benchmark": "将阈值和样本密度分开验证，并给出最短漏检样例。"
+    },
+    {
+      "title": "Marçais et al., Improving the performance of minimizers and winnowing schemes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5870760/",
+      "read": "读论文检索正文中有序重复字符串造成的高密度及随机次序假设。",
+      "benchmark": "在文本文字重复串上检查随机散列流推导的适用范围。"
+    },
+    {
+      "title": "Zheng et al., Improved design and analysis of practical minimizers",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8248892/",
+      "read": "读论文定义的窗口、次序、平局及密度上下界。",
+      "benchmark": "明确指定输出位置和哈希次序，验证保证和密度是不同指标。"
+    }
+  ],
+  "backup": false,
+  "screened_coordination_commit": "d0028e90",
+  "pool": "research",
+  "slot": "P03",
+  "project_id": "20261202-c42c47b00d5e-P03",
+  "project_path": "window-fingerprints--c42c47--p03",
+  "owner": "/root/p03"
+}

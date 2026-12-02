@@ -1,0 +1,1234 @@
+[
+  {
+    "slug": "string-dispersion",
+    "title": "弦模色散尺",
+    "category": "F",
+    "purpose": "给弹性波有限元学习者一个可量化的网格设计依据：同样数量的一维线性单元，质量矩阵怎样改变固有频率？",
+    "action": "固定弦长与波速，选网格和模态，扫一致质量占比，对照连续解；再给节点位置加入交替扰动。",
+    "mechanism": "直接装配固定两端的 P1 刚度 K、一致质量 M、逐单元行和质量 D，解 Kx=ω²[(1−a)D+aM]x。基线 a=0 与 1；待验 a=1/2 在均匀网格固定低阶模态抵消二阶相对频率误差。用非均匀网格及逼近网格极限的模态找失效边界。",
+    "io": "弦长 m、波速 m/s、单元数、节点、模态序号、混合权重 → Hz、带符号相对误差、跨网格观测阶、残差及原始 CSV。",
+    "related": [
+      "目录 spoke-fork--a83f6b--p04 与 registry/20261202-a83f6b/P04.json 从多阶频率反演简支梁的材料参数；此处材料已知，改变离散质量并测量本征频率偏差。",
+      "目录 projects/heat-compass--a77c75db--p02 研究二维扩散差分的角向时空截断误差；本项目使用广义质量本征方程并扰动网格。"
+    ],
+    "difficulties": [
+      "固定端必须先对完整单元作行和集总再消元，否则端点邻接质量发生变化。",
+      "高阶模态、过密网格舍入底噪和固定物理波数不同，误把模态比例固定会得到虚假的收敛阶。"
+    ],
+    "unknown": "半混合的低频优势在规则交替单元长度 h(1±ε) 上能保持到什么网格扰动、模态和误差量级？",
+    "validation": "独立闭式符号 ω²=(4c²/h²)sin²(θ/2)/(1−(2a/3)sin²(θ/2)) 对齐均匀装配；预设模态 2、N=12,24,48,96，比较两端方法约二阶和半混合约四阶，输出观测值与否证判据；加 ε=0.25、0.5 及高模态，保存反例或无反例范围。验证单位缩放和正定性。",
+    "requirements": "已确认本机 Python、NumPy、SciPy 可用，eigh 与闭式可各自运行；固定端、小振幅、均匀材料；无需硬件、外部样本。",
+    "value": "把省网格的低频改进与它可能失效的网格或模态区分开，研究价值取决于跨网格证据。",
+    "refs": [
+      {
+        "title": "Ainsworth & Wajid, Optimally blended spectral-finite element scheme",
+        "url": "https://strathprints.strath.ac.uk/28107/",
+        "read": "读作者机构库摘要中的一致/集总加权与低波数结论。",
+        "benchmark": "只复现 P1 半离散弦的频率阶，额外量化非均匀网格。"
+      },
+      {
+        "title": "Wess, Mass lumping for the wave equation",
+        "url": "https://markuswess.github.io/waves/explicit_methods/mass_lumping.html",
+        "read": "读线性一维单元质量项、梯形积分推导。",
+        "benchmark": "逐单元复核集总权重与一致矩阵的区别，导出可查矩阵。"
+      },
+      {
+        "title": "Langtangen, 1D wave equation with finite elements",
+        "url": "https://hplgit.github.io/num-methods-for-PDEs/doc/pub/web-INF5620/fem1D_project.html",
+        "read": "读 P1 组装及色散分析练习。",
+        "benchmark": "把其时空离散问题限定为半离散频率，避免掺杂时间步误差。"
+      }
+    ],
+    "backup": false,
+    "screened_coordination_commit": "d0028e90",
+    "pool": "research",
+    "slot": "P01",
+    "project_id": "20261202-c42c47b00d5e-P01",
+    "project_path": "string-dispersion--c42c47--p01",
+    "owner": "/root/p01"
+  },
+  {
+    "slug": "overlap-coherence",
+    "title": "相干阈线",
+    "category": "F",
+    "purpose": "为双通道信号分析者量化把重叠频谱段计作独立重复时，单频 5% 显著性阈值偏移多少。",
+    "action": "指定记录长、段长、窗、步长与内点频格；切换白噪声、独立有色噪声及共享分量，重跑模拟并读取误报与检出率。",
+    "mechanism": "计算 Welch 交叉谱模方比。基线用实际段数 K 代入独立段阈值 1−α^(1/(K−1))；候选用窗移位归一自相关平方与有限段对数加权得到有效 K，公式仅作近似。固定记录预算，假设在 Hann 75% 重叠白噪声下，校正后绝对误报偏差小于原公式。",
+    "io": "两列样本或有种子的噪声协议、窗、预选频格 → 单频 MSC、两条阈值、逐试验超限记录、误报及区间、共享分量下检出曲线。",
+    "related": [
+      "目录 windowbench--003c--p02、registry/20261201-003cd6c1/P02.json 研究单通道双音分辨与幅值读数；本项目有两路随机过程、交叉谱和可检验的单频误报概率。",
+      "目录 phase-ballot--c792--p02 拟合单音真实频率；此处主指标是零相干下离散试验的超限数。"
+    ],
+    "difficulties": [
+      "不能把相邻频点当作独立试验或把单频阈值当整谱家族错误率；每条记录预选同一内点。",
+      "重叠窗的有效段数是近似；直流、Nyquist、去均值和强有色过程会改变有限样本分布。"
+    ],
+    "unknown": "在极小 K 和强自相关过程上，同一个有效段数公式何时越过预先约定的校准容差？",
+    "validation": "同窗、同 detrend=False 与 SciPy coherence 逐频交叉核验；包括无重叠、50%、75%，每条件≥2000 个独立记录，报 Wilson 区间和配对超限差。预设内点及固定总样本数；再跑近直流有色对及共享成分正对照，保存失败条件。K<2、零能量不输出阈值。",
+    "requirements": "本机 Python/NumPy/SciPy；固定随机种子，周期 Hann 显式传给两个实现；批量 FFT，无需信号采集器或网络。",
+    "value": "能用具体的超限次数判断一次显著相干是否只是重复使用样本造成。",
+    "refs": [
+      {
+        "title": "Gallet & Julien, The significance threshold for coherence when using Welch’s periodogram method",
+        "url": "https://www.sciencedirect.com/science/article/pii/S1746809410000881",
+        "read": "读出版社索引摘要的两路高斯噪声、Hann、0/50/75% 与分布检验设置。",
+        "benchmark": "复核零信号误报，再外推有色反例；有限段公式需独立说明。"
+      },
+      {
+        "title": "SciPy signal.coherence",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.coherence.html",
+        "read": "读 MSC 定义、分段、重叠与窗的参数文档。",
+        "benchmark": "使用相同窗数组作数值预言机，另行验证阈值。"
+      },
+      {
+        "title": "Welch, The use of fast Fourier transform for the estimation of power spectra",
+        "url": "https://doi.org/10.1109/TAU.1967.1161901",
+        "read": "读论文首页的分段、修正周期图及平均公式。",
+        "benchmark": "保留分段频谱供复算，另加实际超限率评估。"
+      }
+    ],
+    "backup": false,
+    "screened_coordination_commit": "d0028e90",
+    "pool": "research",
+    "slot": "P02",
+    "project_id": "20261202-c42c47b00d5e-P02",
+    "project_path": "overlap-coherence--c42c47--p02",
+    "owner": "/root/p02"
+  },
+  {
+    "slug": "window-fingerprints",
+    "title": "摘句留印",
+    "category": "G",
+    "purpose": "为文本索引开发者测量，抽取少量局部指纹后最短多长的完全相同文本仍可保证留下定位锚点。",
+    "action": "粘贴两段文本，注入长度可控的相同片段，选 k 和 w；查看逐窗最小值、两个锚点位置、漏检与存储密度。",
+    "mechanism": "将统一分词后的 token 串切成 k-gram，固定哈希次序和最右平局，每 w 个连续哈希选最小；比较等期望密度模阈值抽样与固定位相采样。待验对相同子段长度 t=k+w−1，在两个文档任意偏移均有共享相对位置锚点；随机散列流的近似密度 2/(w+1) 遇重复文本可失效。",
+    "io": "UTF-8 文本、明确 token 化、k/w、注入位置、哈希位数 → 选中位置、验证过的相同 token 片段、短于 t 的漏检实证和每千 token 锚点数。",
+    "related": [
+      "目录 projects/theta-ledger--88bb--p01 与 registry/20261201-88bbedb1/P01.json 做无序集合的 bottom-k/MinHash Jaccard 估计，不保留连续文本片段的位置或检测阈值。",
+      "目录 period-clerk--ece7--p11 的文本指纹标记原文版本并预测句界，本项目检验连续相同片段的采样保证。"
+    ],
+    "difficulties": [
+      "重复 token 和哈希平局要一致处理，短于单窗的片段不能误报有保证。",
+      "只看相同哈希会把碰撞当作匹配；须回到位置核对 k 个 token，区分偶然文外匹配与注入段内对齐。"
+    ],
+    "unknown": "在重复度提高时，实际索引密度和伪候选核验次数何时完全抵消稀疏抽样优势？",
+    "validation": "用朴素滑窗核对单调队列；二元短串及任意文前缀穷举所有受保证区间，定位必须在两段注入范围内对齐；提供长度 t−1 可漏检的算例、全相同 token 密度趋近 1、以缩短哈希诱发碰撞后回查原词。",
+    "requirements": "Python 标准库，完全使用普通文本、合成 token 和确定性整数哈希；报告长度单位与分词规则。",
+    "value": "给局部复制定位的索引预算一个可复现的保证和重复文本成本。",
+    "refs": [
+      {
+        "title": "Schleimer, Wilkerson & Aiken, Winnowing",
+        "url": "https://theory.stanford.edu/~aiken/publications/papers/sigmod03.pdf",
+        "read": "读保证阈值、最右平局、随机独立哈希假设与模取样基线。",
+        "benchmark": "将阈值和样本密度分开验证，并给出最短漏检样例。"
+      },
+      {
+        "title": "Marçais et al., Improving the performance of minimizers and winnowing schemes",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5870760/",
+        "read": "读论文检索正文中有序重复字符串造成的高密度及随机次序假设。",
+        "benchmark": "在文本文字重复串上检查随机散列流推导的适用范围。"
+      },
+      {
+        "title": "Zheng et al., Improved design and analysis of practical minimizers",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8248892/",
+        "read": "读论文定义的窗口、次序、平局及密度上下界。",
+        "benchmark": "明确指定输出位置和哈希次序，验证保证和密度是不同指标。"
+      }
+    ],
+    "backup": false,
+    "screened_coordination_commit": "d0028e90",
+    "pool": "research",
+    "slot": "P03",
+    "project_id": "20261202-c42c47b00d5e-P03",
+    "project_path": "window-fingerprints--c42c47--p03",
+    "owner": "/root/p03"
+  },
+  {
+    "slug": "cluster-subspace",
+    "title": "近重根的方向",
+    "category": "F",
+    "purpose": "让数值计算使用者判断，一个小残差是否足以证明某个单独特征方向能复现。",
+    "action": "设置三维实对称矩阵前两特征值的内间距、外部隔离和不同方向的扰动，查看单向量角和整簇子空间角。",
+    "mechanism": "从显式对角谱构造 A，施加跨簇与簇内已知旋转/加性耦合。基线用特征值顺序逐向量比对，经正负号折叠；实验用投影矩阵差的谱范数及最大主角。待验当内间隙远小于扰动而外间隙大时，单方向可大幅变化而整簇保持稳定。",
+    "io": "三个无量纲本征值、对称扰动或旋转、容差 → 内外谱隙、残差、单向量锐角、最大主角、投影误差与控制例。",
+    "related": [
+      "目录 sqrt-observer--d5305138--p02、registry/20261202-d5305138/P02.json 比较 Kalman 协方差的 QR 与 Joseph 更新误差；本研究只关心静态实对称矩阵的谱聚簇可识别性。",
+      "目录 flux-depth--d389ba24--p02 用截断奇异值正则化热流反演，不分析单向量与不变子空间对扰动的分离。",
+      "新增登记 demag-window--2c70a828--p05（registry/20261202-2c70a828/P05.json）用天然剩磁消退向量拟合主方向并评估拟合区间；本课题用可控矩阵扰动区分单向量及整簇可识别性。"
+    ],
+    "difficulties": [
+      "符号翻转和同簇排序若计为方向变化会虚增误差。",
+      "必须区分真实谱隙和计算残差，涉及特征交叉时应标出追踪的簇及外隙。"
+    ],
+    "unknown": "外部隔离逐渐收缩时，哪个扰动方向最先使整簇主角突破给定阈值？",
+    "validation": "以解析二阶旋转和零扰动为预言机，核对 sin(最大主角)=||P−Q||₂；用 SciPy 子空间角和手算 3×3 例，包含正负号、精确重根、簇内 45° 旋转和跨簇旋转；扫描内外隙给出至少一个单向量大于 30° 而整簇小于 1° 的例子及外隙塌缩反例。",
+    "requirements": "本机 NumPy/SciPy；3×3 或小尺寸对称实矩阵，使用浮点双精度并单列低于机器分辨率区域。",
+    "value": "把应比较可识别子空间的数值条件转成直接可复算的角度和gaps。",
+    "refs": [
+      {
+        "title": "ScaLAPACK Users’ Guide, Error Bounds for the Symmetric Eigenproblem",
+        "url": "https://netlib.org/scalapack/slug/node141.html",
+        "read": "读绝对谱隙与特征向量角误差关系。",
+        "benchmark": "指标同时报告残差、间隙和投影。"
+      },
+      {
+        "title": "Bindel, Notes on sensitivity of invariant subspaces",
+        "url": "https://www.cs.cornell.edu/courses/cs6210/2019fa/lec/2019-11-04.pdf",
+        "read": "读不变子空间残差与外部间隙绑定的推导。",
+        "benchmark": "安排内隙/外隙独立控制和跨簇扰动作反例。"
+      },
+      {
+        "title": "SciPy linalg.subspace_angles",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.subspace_angles.html",
+        "read": "读主角的降序约定与同一子空间为零的例子。",
+        "benchmark": "以投影矩阵范数和解析旋转独立核对参考实现。"
+      }
+    ],
+    "backup": false,
+    "screened_coordination_commit": "d0028e90",
+    "pool": "research",
+    "slot": "P04",
+    "project_id": "20261202-c42c47b00d5e-P04",
+    "project_path": "cluster-subspace--c42c47--p04",
+    "owner": "/root/p04"
+  },
+  {
+    "slug": "probe-redistribution",
+    "title": "探测债的去向",
+    "category": "G",
+    "purpose": "给哈希表实现者解释，改变插入规则如何重分配已存键的查询代价，以及哪些负载根本无法获益。",
+    "action": "给两张等容量表喂入同一键和归桶序列，调整负载与偏斜，逐键查看位移、换位写入和未命中提前停止。",
+    "mechanism": "开地址线性探测中 FCFS 与 Robin Hood 位移交换的成对实验；固定插入顺序、无删除/扩容，逐项记录成功查找第一槽也计数的探测数。待验共有占用集合、总位移一致，均匀归桶高负载时成功探测 p99 更小，但会额外写槽。",
+    "io": "容量、确定性 home 序列或分布、负载、种子 → 每键位移、命中分位、未命中探测、换位写数及逐步探测轨迹。",
+    "related": [
+      "目录 projects/mo-hash-trail--cedar9ac7--p07 与 registry/20261201-cedar9ac7/P07.json 读取既有 GNU MO 文件并追踪 gettext 双哈希查询；本项目构造两张动态插入的线性探测表并检验两种插入规则的代价分布。"
+    ],
+    "difficulties": [
+      "环回边界、重复键更新和提前终止条件错误都会生成漂亮但错误的尾部曲线。",
+      "小表或偏斜分布下单次 p99 受排序定义影响，必须固定 nearest-rank、汇报每个种子以及全归同槽反例。"
+    ],
+    "unknown": "随着少数热点桶所占比例变化，p99 节省何时几近消失，而每次插入额外写槽仍上升？",
+    "validation": "对容量≤6 的小表枚举多种归桶序列，核对占用集合、总位移、成功及失败检索与朴素扫描；容量 4096、负载 .50/.75/.90，各≥30 个配对种子报告 p99 差与额外写入。所有键同 home 的分布应产生相同成功探测多重集，构造环回碰撞并保存。这些是操作计数，墙钟仅可作补充。",
+    "requirements": "Python 标准库即可；记录 hash-to-home 生成器和整数种子；固定容量、单线程，表保留空槽。",
+    "value": "让维护者在相同内存预算下权衡长尾查询与更新写入成本，保留检验失败的负载。",
+    "refs": [
+      {
+        "title": "Celis, Robin Hood Hashing",
+        "url": "https://cs.uwaterloo.ca/research/tr/1986/CS-86-14.pdf",
+        "read": "读作者论文摘要中开放寻址、插入重分配及查找方差的目标。",
+        "benchmark": "避免将随机探测模型的理论常数直接移用在线性探测上。"
+      },
+      {
+        "title": "Stanford CS106B, The Great Stanford Hash-Off",
+        "url": "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1214/build/assignments/7-hash-off/",
+        "read": "读实现说明中距 home 更远者换位及未命中提前停止条件。",
+        "benchmark": "每次换位与提前停止均能在本地轨迹中逐项核验。"
+      },
+      {
+        "title": "Tessil robin-map",
+        "url": "https://github.com/Tessil/robin-map",
+        "read": "读项目 README 的线性 Robin Hood、增长策略与 backward-shift 删除边界。",
+        "benchmark": "固定容量并只测试插入，使写入与尾部代价可归因；不宣称 C++ 产品吞吐。"
+      }
+    ],
+    "backup": true,
+    "screened_coordination_commit": "d0028e90",
+    "decision": "排除：远端已有相近机制，详见启动记录",
+    "pool": "research"
+  },
+  {
+    "slug": "paired-randomization",
+    "title": "成对分派账本",
+    "category": "F",
+    "purpose": "帮助小样本试验设计者判断，相关性很强的单位配对后，受限的随机分派是否真的提高检验力。",
+    "action": "输入固定的成对基线结果、常数处理效应和显著性水平，在同一有限总体上逐一重放两种设计的真分派和零假设分派。",
+    "mechanism": "枚举每对一人处理的 2^m 种分派及全体均分的 C(2m,m) 种分派，用 |均值差| 的含并列双侧随机化 p 值；各设计均在自己的真实分派支持上计算 size 和 power。假设相近基线配对可提高固定效应检出率，错配与离散粒度可逆转。",
+    "io": "每行一对单位的固定结果、处理效应、α → 分派支持、每个观测分派的 p 值、可达显著性、精确拒绝频率与反例表。",
+    "related": [
+      "目录 plate-layout--d5305138--p07、registry/20261202-d5305138/P07.json 生成行列平衡孔位和审计图；此处在同一有限总体重放全部可能结果，测量检验力和检验大小。",
+      "目录 digit-order--c7a91--p04 研究拟随机坐标排序对积分估计的误差，未比较干预试验的分派空间。"
+    ],
+    "difficulties": [
+      "错误地将未观测潜在结果放进同一次零假设置换会人为改变检验力。",
+      "双侧 p 值、平局和离散最小 p 值必须固定；相同基线单位仍是不同的分派。"
+    ],
+    "unknown": "用整数基线构造的同质配对、反配对和随机配对中，效应取多大时检验力排序翻转？",
+    "validation": "逐案验证锐零假设下精确 size≤α、处理标签互换 p 不变；用手算 2 对、与 SciPy 配对置换在对称分布下核对。用 5 对证明最小双侧 p≥2/32，故 α=.05 无法拒绝；再用 6 对或 7 对比较配对方式及完全随机化。保留所有拒绝数和分母。",
+    "requirements": "本机 Python itertools、NumPy，可选 SciPy 交叉验证；精确主实验≤6 对，7 对限批处理；固定有限总体、常数效应，示例用模拟整数。",
+    "value": "设计者可辨别小样本的根本分辨率限制，并量化配对改变功效的方向与幅度。",
+    "refs": [
+      {
+        "title": "Imai, Variance identification and efficiency analysis in randomized experiments under matched-pair design",
+        "url": "https://imai.fas.harvard.edu/research/files/matched-pair.pdf",
+        "read": "读作者 PDF 引言的配内随机分派及与完全随机化效率比较。",
+        "benchmark": "将方差视角转为同一有限总体上的精确功效，保留所有分派。"
+      },
+      {
+        "title": "SciPy stats.permutation_test",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html",
+        "read": "读 samples 与 independent 的置换定义及精确枚举规则。",
+        "benchmark": "交叉验证 p 值并显式采用绝对统计量和平局规则。"
+      },
+      {
+        "title": "A primer on power and sample size calculations for randomisation inference with experimental data",
+        "url": "https://ifs.org.uk/sites/default/files/2025-12/FISCAL~4.PDF",
+        "read": "读第 5.2.1 节关于按配对分派构造置换和检验力的推导。",
+        "benchmark": "在精确小样本下枚举，报告最小可达 p 值与错配反例。"
+      }
+    ],
+    "backup": true,
+    "screened_coordination_commit": "d0028e90",
+    "decision": "排除：b5dcd839 新增 pairflip-ledger--4870ed28--p02",
+    "pool": "research"
+  },
+  {
+    "slug": "root-packet",
+    "title": "多项式根的脆弱次序",
+    "category": "F",
+    "purpose": "为数值分析学习者解释系数误差和根误差之间的关系",
+    "action": "扰动一个单项系数并追踪整组根",
+    "mechanism": "对已知整数根的 Wilkinson 多项式作二进制或十进制系数扰动，用高精度重算与最优匹配解开根次序",
+    "io": "系数、位深→根位移、反向残差、共轭配对",
+    "related": [
+      "不同于近重根对称矩阵的正交投影比较，本题条件受多项式基底影响。"
+    ],
+    "difficulties": [
+      "高精度误差和输入表示误差需拆分",
+      "复根对的跟踪会交换标签"
+    ],
+    "unknown": "系数扰动在哪一阶首次压过算法误差",
+    "validation": "已知整根零扰动；多精度对照，按次数、扰动指数对比",
+    "requirements": "mpmath、Python",
+    "value": "研究价值在于解释小残差与大根位移并存",
+    "refs": [],
+    "backup": true,
+    "pool": "research"
+  },
+  {
+    "slug": "first-red",
+    "title": "补色 urn 的可交换性",
+    "category": "F",
+    "purpose": "让概率学习者查证同终点序列何时等概率",
+    "action": "改动强化与补色规则并枚举次序",
+    "mechanism": "比较 Pólya 正强化和交叉补色的精确有理路径概率，按相同颜色总数分组找最早反例",
+    "io": "球数与补球矩阵→精确序列概率、首个破坏交换性的成对见证",
+    "related": [
+      "不同于当前采样置信与上界项目，直接比较路径次序并输出反例。"
+    ],
+    "difficulties": [
+      "分枝数指数增长",
+      "相同终态不能替代相同颜色计数"
+    ],
+    "unknown": "改变补球对称性后最短见证长度",
+    "validation": "逐层概率和为1、传统同色等量强化与 Beta-binomial 对照",
+    "requirements": "Python 有理运算",
+    "value": "以两个可检查的路径说明可交换性的条件",
+    "refs": [],
+    "backup": true,
+    "pool": "research"
+  },
+  {
+    "slug": "wald-overshoot",
+    "title": "提前停止时多走了多少",
+    "category": "F",
+    "purpose": "研究重复检测的使用者可测量序贯终止损失",
+    "action": "扫伯努利假设对、名义错误率和停止时限",
+    "mechanism": "用动态规划累积对数似然检验两侧首次出界的概率和超调量，比较 Wald 边界近似和保留未决的有限时限",
+    "io": "假设对→两类错误、未决质量和样本期望",
+    "related": [
+      "不同于固定样本区间及多重检验，关注双边首次停止和未决质量。"
+    ],
+    "difficulties": [
+      "截断不能把未决当正确",
+      "边界相等浮点判定需逐格审查"
+    ],
+    "unknown": "小样本和靠近边界时超调有多大",
+    "validation": "短序列全枚举，核验概率总和，固定种子长跑比对",
+    "requirements": "Python、概率格点",
+    "value": "提供定量的近似失效案例",
+    "refs": [],
+    "backup": true,
+    "pool": "research"
+  },
+  {
+    "slug": "powder-witness",
+    "title": "粉晶对峰台",
+    "category": "C",
+    "purpose": "粉末衍射实验员将已拾取的实测峰与几种已知候选相逐峰核对，决定哪些反射仍需复测。",
+    "action": "导入候选结构和实测峰表，指定波长、角度范围与仪器容差，比较候选，保存有残差和未分配峰的对照单。",
+    "mechanism": "按倒易晶格、占位及结构因子生成粉末反射，合并同角等价族；对有序峰列作一对一容差匹配，保留同一实测峰兼容的不同相及单相拟合的剩余证据。",
+    "io": "CIF、含 2θ／强度的 CSV、波长 Å → 候选峰叠图、逐峰 hkl/残差/歧义与未配列表、可重跑配置。",
+    "related": [
+      "star-section-ledger--fen--p05（20261201-fen-781d-P05）从 STAR loop_ 恢复单元格出处。此题要从结构算衍射条件，再对仪器峰列作一对一指认。"
+    ],
+    "difficulties": [
+      "空间群等价位置、系统消光和重叠反射不可重复计数。",
+      "相邻候选、多相重叠、晶格温度与仪器零偏都会改变峰位；证据不足时必须保留歧义。"
+    ],
+    "unknown": "校准偏移可以同时改善错误候选。V0 先在同波长单晶型标样上锁定零偏，再以缺峰、假峰及两相共享峰试验容差敏感性。",
+    "validation": "转录 NBS 硅表头与三个独立峰，Cu Kα1 1.540598 Å 对应 111/28.443°、220/47.303°、311/56.123°。以表列晶格和独立 Bragg 公式复算，比较候选强度排序与消光；将两条理论线置于单一观测容差内，检查单相匹配不重复使用观测，跨相歧义明示。",
+    "requirements": "可用 pymatgen 作为反射引擎；锁定版本和波长。NIST 原始表为已公开的美国政府实验数字，随包只附独立录入的数值、表头、页码与来源。Avogadro 的 COD 9008566 硅 CIF 文件头声明公有领域并要求原文归属；保留作者与来源。其记录温度为 1573 K，不能用作室温晶格验收真值。",
+    "value": "直接观察：XRDlicious 作者描述从多个 CIF 比较模拟谱的工作，NBS 标准表并列实测 d、强度、hkl 与角度。推断：实验员复核候选时需要按行辨明哪些峰可支撑候选。可观察改善为逐条追溯及显式未匹配数；未作访谈或测量节时。",
+    "refs": [
+      {
+        "title": "pymatgen XRDCalculator",
+        "url": "https://pymatgen.org/pymatgen.analysis.diffraction.html",
+        "accessed": "2026-12-02",
+        "observed": "阅读 XRD 模块文档，核对波长、倒易球枚举、原子散射因子和峰族输出。",
+        "target": "以独立硅表检验峰位与消光。"
+      },
+      {
+        "title": "XRDlicious 原作者论文",
+        "url": "https://journals.iucr.org/j/issues/2025/05/00/hat5006/",
+        "accessed": "2026-12-02",
+        "observed": "阅读摘要与工作流，在网页上传多个晶体结构，并检索 COD 比较模拟谱。",
+        "target": "把比较落实成能逐行说明未配峰的离线审阅。"
+      },
+      {
+        "title": "NBS Monograph 25-13，Silicon 表",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph25-13.pdf#page=41",
+        "accessed": "2026-12-02",
+        "observed": "读取辐射波长、温度以及成对列出的前三个 hkl 与 2θ 的实测值。",
+        "target": "将外部实测表与同温晶格计算分开验证。"
+      },
+      {
+        "title": "COD 硅记录镜像",
+        "url": "https://github.com/cryos/avogadro/blob/master/crystals/elements/Si-Silicon.cif",
+        "accessed": "2026-12-02",
+        "observed": "查看 9008566 的空间群 227、温度、结构作者和文件头复用说明。",
+        "target": "保存原始条件和归属。"
+      }
+    ],
+    "backup": false,
+    "pool": "utility",
+    "slot": "P05",
+    "project_id": "20261202-c42c47b00d5e-P05",
+    "project_path": "powder-witness--c42c47--p05",
+    "owner": "/root/p05"
+  },
+  {
+    "slug": "marker-occlusion",
+    "title": "遮挡帧修复台",
+    "category": "C",
+    "purpose": "动作捕捉后期人员在光学标记失踪的片段中，判定同体标记能否支持修复，并把估计值及不可信片段交给下游。",
+    "action": "打开 C3D，圈选目标与三个以上供体标记，选择校准帧；回看遮挡区间、留出误差与拒绝理由，再导出补丁。",
+    "mechanism": "用实测残差标志识别缺失；将供体基准构型刚性配准到逐帧观测，禁止镜像，拟合目标相对坐标并预测缺帧；用邻段遮挡留出、供体几何退化与漂移共同决定能否建议填点。",
+    "io": "C3D 轨迹、标记组、校准窗与容差 → 审阅图、逐帧带置信依据的 CSV 补丁、仅选定修复的 TRC 与拒绝清单。",
+    "related": [
+      "pinjoint-score--d5305138--p14（20261202-d5305138-P14）编排二维纸偶约束 IK 和任务空间关键帧。本题从已有光学三维观测恢复遮挡，并在可观测的真值上测误差。"
+    ],
+    "difficulties": [
+      "三点近共线及两供体暂失会使刚体变换不唯一。",
+      "标记假刚性、坐标单位与残差无效标志易造成漂亮但错位的补点。"
+    ],
+    "unknown": "真实骨盆表面标记随软组织移动，采用刚体条件后可通过的片段比例未知。V0 在完整片段人为删点，按预先选定毫米阈值统计接受比例与误差分位。",
+    "validation": "手写含已知三维旋转平移、丢测、共线和变形的金标帧；对真实步态中四个骨盆点轮流遮挡 5/15/30 帧，与线性插值和保留观测比较 RMSE、P95、拒绝率；核对未改动标记逐帧相等与 TRC 重读。",
+    "requirements": "Python、NumPy 秩检查/SVD、ezc3d。已读 Figshare API，Fukuchi 等数据集 5722711 的 WBDSc3d.zip 可逐件下载，许可 CC BY 4.0；WBDSmodel.mdh 将 R.ASIS、L.ASIS、R.PSIS、L.PSIS 列为骨盆跟踪点。只取一个试次的点云短段，保留 DOI、署名、许可和更改声明。",
+    "value": "直接观察：Vicon 明示手工刚体填补用三个供体，Qualisys 界面要求选至少四条轨迹，均向操作者提供其他填补法。推断：将同一组标记的已知区间遮挡重演有助于判断它是否适合填补；成功标准是可测的真实保留值误差和合理拒绝。",
+    "refs": [
+      {
+        "title": "Vicon Nexus gap filling",
+        "url": "https://www.vicon.com/support/faqs/what-gap-filling-algorithms-are-used-nexus-2/",
+        "accessed": "2026-12-02",
+        "observed": "阅读刚体及 pattern 的算法说明与手工供体数限制。",
+        "target": "保留供体选择与基准比较。"
+      },
+      {
+        "title": "Qualisys QTM trajectory menu",
+        "url": "https://docs.qualisys.com/qtm/content/qtm_user_interface/qtm_windows/trajectory_info_window_menu.htm",
+        "accessed": "2026-12-02",
+        "observed": "查阅线性、多项式和刚体关系填补，以及最少选中四条轨迹的要求。",
+        "target": "选择后显示逐区间适用范围。"
+      },
+      {
+        "title": "ezc3d 文档",
+        "url": "https://github.com/pyomeca/ezc3d",
+        "accessed": "2026-12-02",
+        "observed": "查阅点、参数组、模拟通道的读取接口与四维点数组说明。",
+        "target": "正确解释单位与有效标记，验证导出列序。"
+      },
+      {
+        "title": "Fukuchi 等作者的数据与模型",
+        "url": "https://api.figshare.com/v2/articles/5722711",
+        "accessed": "2026-12-02",
+        "observed": "实际读取 JSON 许可及文件清单，并读取原作者 Visual3D 模型的 TRACKING_NAMES。",
+        "target": "对真实四点留出窗报告误差。"
+      }
+    ],
+    "backup": false,
+    "pool": "utility",
+    "slot": "P06",
+    "project_id": "20261202-c42c47b00d5e-P06",
+    "project_path": "marker-occlusion--c42c47--p06",
+    "owner": "/root/p06"
+  },
+  {
+    "slug": "flag-description-desk",
+    "title": "路标说明卡排版台",
+    "category": "D",
+    "purpose": "定向越野赛事设线员从各路线共享的检查点生成选手可携带的符号卡与新手文字卡，审查改线后的多卡一致性。",
+    "action": "导入 Purple Pen 路线或建立路线，编辑共用检查点的地物、相对位置和旗标位置；预览各组卡、撤销修改、保存工程并按实尺打印。",
+    "mechanism": "按实体区分检查点和路线访问，符号数据按 IOF 列及版本筛选；重访独立编号，跨路线共享说明；根据格宽、装订方向和纸张分页，重新排版两种语言/符号视图。",
+    "io": "支持范围内的线性 .ppen、俱乐部词表与预设 → 可保存的路线工程、同序文字/符号卡 PDF、跨组修改差异。",
+    "related": [
+      "control-splits--c792--p07（20261201-c79237b0b4-P07）从赛后打卡序列计算分段，forkleg--6f39c2--p06 分析叉线成绩；本题由设线员在赛前编辑说明和纸卡。"
+    ],
+    "difficulties": [
+      "多路线共用点与同一路线重访的身份不同。",
+      "符号和自然语言列不总是一对一，窄幅卡跨页时仍须保留标头、路线及比例。"
+    ],
+    "unknown": "真实 .ppen 的接力分岔、换图和不同标准字段复杂。V0 先验证 2018 线性路线，明确显示遇到的不支持元素；符号版本必须随工程保存。",
+    "validation": "用 Purple Pen 的 Sample Event.ppen 对读 31 号点（D 栏 2.6、G 栏 11.1NW）并核对路线序列；另建两路线共享点与重访金标，改共享记录后核对两卡、撤销、存读和 PDF 物理格宽；对分岔输入验证诊断。",
+    "requirements": "可直接读上游 doc/userdocs/Sample/Sample Event.ppen，已读取 XML（含 2018 描述标准）。读取 src/PurplePenCore/symbols.xml 的 200 单位坐标定义。上游软件附三条款 BSD 告示；仅按明确授权复用相应软件资料并保留声明。赛事地图和官方规格 PDF 作为外部参考，随包采用自制赛事；官方说明书的外部分发适用 CC BY-ND 4.0。",
+    "value": "直接观察：昆士兰定向联合会现场发行清单要求检查格宽 5–7 mm，并分别印符号及文字说明。推断：同一数据源编辑后可减少两类卡的点号或顺序错配，可通过两次改线及逐格对照测出。",
+    "refs": [
+      {
+        "title": "昆士兰定向联合会赛事定稿清单",
+        "url": "https://oq.orienteering.asn.au/purple-pen-pre-finalisation-checklist/",
+        "accessed": "2026-12-02",
+        "observed": "阅读现场定稿检查项，含说明盒大小、黑色及分印符号与文字。",
+        "target": "将可实测格宽和双卡一致性列入验收。"
+      },
+      {
+        "title": "Purple Pen",
+        "url": "https://www.purple-pen.org/",
+        "accessed": "2026-12-02",
+        "observed": "查看课程及说明联动编辑、导出 PDF/IOF 的文档，并直接读上游示例 .ppen。",
+        "target": "支持可审阅的线性路线往返。"
+      },
+      {
+        "title": "Condes 控制点编辑说明",
+        "url": "https://www.condes.net/onlinehelp/HIDD_CONTROL_DIALOG.html",
+        "accessed": "2026-12-02",
+        "observed": "阅读字段选中后激活符号盘、删除、同格双符号与文字操作。",
+        "target": "限定合法列及保存复合字段。"
+      },
+      {
+        "title": "IOF Control Descriptions",
+        "url": "https://orienteering.sport/iof/rules/control-descriptions/",
+        "accessed": "2026-12-02",
+        "observed": "查阅 2018 与 2024 版本入口以及原规范 CC BY-ND 条件。",
+        "target": "保存标准版本，支持范围随结果可见。"
+      },
+      {
+        "title": "正式软件示例",
+        "url": "https://github.com/petergolde/PurplePen/blob/master/doc/userdocs/Sample/Sample%20Event.ppen",
+        "accessed": "2026-12-02",
+        "observed": "读取标准属性、检查点 31 和对应符号栏。",
+        "target": "提供输入指针和基准值，无需原地图。"
+      }
+    ],
+    "backup": false,
+    "pool": "utility",
+    "slot": "P07",
+    "project_id": "20261202-c42c47b00d5e-P07",
+    "project_path": "flag-description-desk--c42c47--p07",
+    "owner": "/root/p07"
+  },
+  {
+    "slug": "stripboard-flipbook",
+    "title": "条板正反面工单",
+    "category": "D",
+    "purpose": "做一两块小型音频原型的制作者，把原理图网络落到连续铜条上，打印正面放件和背面切铜两张实尺工单。",
+    "action": "放置元件、移动引脚、添加跨线与切口，翻看板底并点选冲突路径；撤销、存读工程并输出带共用定位孔的施工页。",
+    "mechanism": "把完整铜条按切孔分成连续导体，用跳线端点合并连通分量，对照设计引脚网络，给出短接路径或断开的岛；用单一孔坐标定义将底面镜像到基准孔。",
+    "io": "孔距和板面、封装/引脚网络及操作 → 可编辑工程、冲突见证、带校准尺的实尺 PDF 正/反模板与切口清单。",
+    "related": [
+      "current-weave--8fd9--p03（20261202-8fd9f3ac07-P03）求理想电阻网络节点分流；ladder-fit--af1d--p08 从库存选分压电阻。本题以物理条板上的切孔/跳线导通及镜像工单校验为成品。"
+    ],
+    "difficulties": [
+      "不同铜区、切孔占位与导线跨越/焊接端点的连通语义要一致。",
+      "边框全对称时正反模板镜像错误难以看出；孔标和非对称基准须可单独校验。"
+    ],
+    "unknown": "能否让作者仅凭报告定位跨多根跳线的短接？V0 将两处错切与一根错跳线注入同一板，验证每条故障见证都有可复算坐标。",
+    "validation": "制作无源混音/分压小样，独立逐孔 BFS 与软件网络分解比对；移除必要切口、移除一条跳线和跨线不相接各跑反例；将背面页再镜像后与所有正面孔心对齐，测量 2.54 mm 孔距、打印校准尺和文件恢复。",
+    "requirements": "离线编辑、SVG/PDF 导出。作者的 VeeCAD-files 仓库给出 MIT 授权的真实 Arduino Mega 试制板走铜布局 arduinoMega2560protoShield.per，可按图录入选段并携带 MIT 声明；另建原创无源小电路用作故障金标。无需把理想网络结果当作实物焊接测试。",
+    "value": "直接观察：2021-11-13 的制作者记录了在板背贴模板切铜、用定位孔校准双面、用通断表复核的操作及手工定位麻烦。推断：同源可翻面模板与断短路见证能减少放错面的风险；可比较已知错位被发现的位置及次数。",
+    "refs": [
+      {
+        "title": "VeroRoute",
+        "url": "https://sourceforge.net/projects/veroroute/",
+        "accessed": "2026-12-02",
+        "observed": "阅读网表导入、连通显示和 1:1 PDF 功能表。",
+        "target": "核对同一正反板坐标与导通结果。"
+      },
+      {
+        "title": "PerfBoard stripboard planner",
+        "url": "https://perfboard.app/stripboard",
+        "accessed": "2026-12-02",
+        "observed": "阅读切铜、跳线、共网误接及切口清单的规则。",
+        "target": "导出可归因到原孔位的错误路径。"
+      },
+      {
+        "title": "DIY Layout Creator",
+        "url": "https://bancika.github.io/diy-layout-creator/",
+        "accessed": "2026-12-02",
+        "observed": "查阅社区用来布置电路板、机箱、吉他接线的设计工作流。",
+        "target": "正常作者入口包括拖放、保存和导出。"
+      },
+      {
+        "title": "实际手工制板记录",
+        "url": "https://bigdanzblog.wordpress.com/2021/11/13/veecad-stripboard-revisited/",
+        "accessed": "2026-12-02",
+        "observed": "阅读作者双面贴纸、对准参考孔和用通断表复核步骤。",
+        "target": "以非对称孔位交叉检查翻面。"
+      },
+      {
+        "title": "VeeCAD 公开设计样本",
+        "url": "https://github.com/per1234/VeeCAD-files",
+        "accessed": "2026-12-02",
+        "observed": "查看 .per 板型用途及 MIT 许可。",
+        "target": "真实板型与自制网络分别验收。"
+      }
+    ],
+    "backup": false,
+    "pool": "utility",
+    "slot": "P08",
+    "project_id": "20261202-c42c47b00d5e-P08",
+    "project_path": "stripboard-flipbook--c42c47--p08",
+    "owner": "/root/p08"
+  },
+  {
+    "slug": "carrier-arc-review",
+    "title": "双频载波断弧复核",
+    "category": "C",
+    "purpose": "测站质量员检查站钟正常但单星相位不连续的时刻，以便在后续定位前审阅应从哪里重开观测弧。",
+    "action": "选择 GPS 的配对载波，在每颗卫星的时间序列中审阅失锁位、双频残差和可疑弧段，导出候选断弧清单。",
+    "mechanism": "按卫星和观测码配对 L1/L2 周，按各频率换算成米形成无几何组合；对前序连续样本作局部预测，用间隔相关容差检验新残差，联合失锁位标记及实测缺口重置弧段。",
+    "io": "RINEX 3.x GPS 双频观测、信号码和参数 → 每星弧段、逐历元残差、接收机标志与算法见证并列的 CSV/SVG。",
+    "related": [
+      "epoch-ribbon--60acf055--p05（20261201-60acf055-P05）检查全站历元格的停测/重采，本题在连续规则历元中检查单颗卫星载波相位的跳变；绝大多数输入可无历元缺口。"
+    ],
+    "difficulties": [
+      "续行、空记录及不同信号码不能误作同一模糊度弧。",
+      "双频同时跳变可部分或完全抵消，电离层变化和采样间隔影响阈值。"
+    ],
+    "unknown": "实测电离层扰动环境下误报率未知。V0 回放一段平静观测并按卫星注入整周跳，以有无可靠前序为分层条件。",
+    "validation": "从真实短段分别注入 L1 单周、L2 单周和接近抵消的双频跳；对齐历史时间点统计命中、延时和未检出，验证缺测重启、半周指示与纯接收机失锁标志；在无标注自然数据中只报告候选。",
+    "requirements": "下载 NOAA NODD 的匿名公开 CORS 观测对象，先读头筛 RINEX 3.x 及所需信号码，固定站号/日期/对象键与 SHA，再截取短段。NODD 允许按需使用，要求注明 NOAA 来源，截取或注入数据注明修改；本地可用 GeoRinex/Hatanaka 作解包及交叉读数。",
+    "value": "直接观察：G-Nut/Anubis 将周跳检测列入实际观测质量管线，ESA 给出了无几何探测器的灵敏度边界。推断：逐星并列显示物理证据及接收机位可减少把时钟缺口当作单星周跳；以注入真值检查。",
+    "refs": [
+      {
+        "title": "ESA Navipedia 无几何周跳检测",
+        "url": "https://gssc.esa.int/navipedia/index.php/Detector_based_in_carrier_phase_data:_The_geometry-free_combination",
+        "accessed": "2026-12-02",
+        "observed": "阅读滑动多项式预测、采样间隔相关阈值和双频抵消的例子。",
+        "target": "配置可追溯且对抵消反例明确报告。"
+      },
+      {
+        "title": "G-Nut/Anubis",
+        "url": "https://www.pecny.cz/GOP/index.php/gnss/sw/anubis",
+        "accessed": "2026-12-02",
+        "observed": "查看实际软件的钟跳、周跳和跨星座信号预处理。",
+        "target": "明确限制到 GPS 配对信号，输出可审阅弧段。"
+      },
+      {
+        "title": "IGS RINEX 3.04，附录 A3",
+        "url": "https://files.igs.org/pub/data/format/rinex304.pdf#page=67",
+        "accessed": "2026-12-02",
+        "observed": "阅读卫星记录、观测类型列和 LLI 语义。",
+        "target": "保留源信号与标志，而不自动推定位移。"
+      },
+      {
+        "title": "NOAA CORS 公开数据条款和索引",
+        "url": "https://registry.opendata.aws/noaa-ncn/",
+        "accessed": "2026-12-02",
+        "observed": "核对无需 AWS 账户的下载目录及 NOAA 使用条款。",
+        "target": "提供固定对象与截取归属。"
+      }
+    ],
+    "backup": true,
+    "pool": "utility"
+  },
+  {
+    "slug": "came-pattern",
+    "title": "彩窗铅缝放样台",
+    "category": "D",
+    "purpose": "彩窗作者在设计图和编号切模之间维持一致的实体尺寸，使扣除铅条心厚后的纸样能与装配底图对齐。",
+    "action": "在轮廓上增删共享分割线、为玻璃片指定颜色，调心厚/外观宽并预览；撤销、保存，导出 1:1 装配图和编号切片。",
+    "mechanism": "平面边图拆分交点并恢复有向面，沿共享边按各自半缝宽内缩；独立处理板框边界，检测细颈、凹角偏移后的多片/塌缩，保持面号溯源。",
+    "io": "原创或有许可的底图、直线/折线网络、材料缝宽 mm、页尺寸 → 可编辑工程、毫米 SVG/PDF 成对纸样、塌缩诊断与分片索引。",
+    "related": [
+      "kerf-nest--55f5--p10（20261201-55f5acddbf-P10）为六块指接盒板补锯缝并排料，本题是同一平面上多个面共享铅芯，对同一接缝两侧减材并维护成对纸样。"
+    ],
+    "difficulties": [
+      "T 接点、嵌套边界与凹角内缩可能使玻璃片断成两块。",
+      "编辑共享边后必须保留相邻面身份和编号；纸张分块不能改变毫米比例。"
+    ],
+    "unknown": "任意照片轮廓自动分片并非可靠输入。V0 选可枚举的折线分面，观察哪些凹槽在给定缝宽下塌缩，超出表示能力的路径在导入时指明。",
+    "validation": "对两块相邻矩形解析计算两侧各退半缝，按定义检查外框；测试 T 形节点、窄颈塌缩和移动边后的相邻片；从导出 SVG 用独立库量测尺寸，拼合分页基准和原比例底图。",
+    "requirements": "可用 GEOS/Shapely 求面与偏移，保留设计单位与精度策略。FreeSVG 的 Stained Glass Rose Window，SVG #143345，页面标 CC0，可用作描线底图并在工程说明中记录素材来源。另建四至八片原创直线窗作解析验收。",
+    "value": "直接观察：Glass Eye 的 2016 年手作者记录同一图案印两份，分别用于工作板、切割；Delphi 说明有间隙的三刃纸剪为铅或铜箔让位。推断：在数字稿中独立控制可见铅面宽和玻璃切线，能提前检查因切缝过宽而消失的片。",
+    "refs": [
+      {
+        "title": "Glass Eye 2000 图文演示",
+        "url": "https://www.dfly.com/demo2.html",
+        "accessed": "2026-12-02",
+        "observed": "阅读直线/圆弧设计、着色和铅面宽、心宽的打印选项。",
+        "target": "两套图从同一设计恢复。"
+      },
+      {
+        "title": "Delphi Glass Pattern Preparation",
+        "url": "https://www.delphiglass.com/page/knowledgeBaseView?KBItemID=10",
+        "accessed": "2026-12-02",
+        "observed": "阅读制作纸样时三刃剪扣除材料宽度的说明。",
+        "target": "以实际毫米缝宽设定切片余量。"
+      },
+      {
+        "title": "Diafane 导出说明",
+        "url": "https://diafane.com/en/guides/which-line-to-print",
+        "accessed": "2026-12-02",
+        "observed": "查阅成品铅宽、中心线和玻璃切线三种输出。",
+        "target": "在预览中分别检查装配底图与切模。"
+      },
+      {
+        "title": "真实彩窗制作者 2016-05 记录",
+        "url": "https://www.dfly.com/dotm/May2016.html",
+        "accessed": "2026-12-02",
+        "observed": "作者描述两套编号图的不同用途及调整配色。",
+        "target": "以同一编号贯穿装配和切割。"
+      },
+      {
+        "title": "FreeSVG 素材 #143345",
+        "url": "https://freesvg.org/stained-glass-rose-window",
+        "accessed": "2026-12-02",
+        "observed": "核对图样描述及 CC0 许可。",
+        "target": "记录来源并允许复核实际素材。"
+      }
+    ],
+    "backup": true,
+    "pool": "utility"
+  },
+  {
+    "slug": "folded-night-moths",
+    "title": "对折以后，夜蛾醒了",
+    "category": "A",
+    "purpose": "给读者一本六幅原创的夜蛾小志。在灯下翻到每一页，都能看到湿墨对折后留下的一对相似却有缺口的翅膀，以及一句属于这只虚构夜蛾的观察手记。",
+    "action": "按页次看六种夜蛾，揭开纸面看原墨和转印的差异；可在空白试样滴三滴墨，按压并揭纸，印出一张属于自己的夜蛾见闻卡。",
+    "mechanism": "折轴把局部沉积的湿墨与另一半纸面配对。压力和纸纹核分配每对位置间的墨量；揭纸后保留转印空隙，再以少量原创画线添加触须、鳞纹和观察手记。固定的六套构图构成主册。",
+    "io": "输入为翻页、显示原墨、试样墨滴位置和压力；输出为六幅完成图、逐次转印前后图、可打印整册与带参数的试样卡。",
+    "related": "d0028e90 下以 inkblot、Klecksograph、折墨、墨斑、墨渍、对印等核对相近身份；catalog 的《浮墨 · Float Ink》模拟水面浮墨，20261201-a9e47c31-P13《套印工房》将目标色分解为多套印版。新作以折轴配对的接触转印和揭纸留白为图像依据，核心成品是配有原创手记的六页成套版画。被替换的透景书与新登记《末班车从书里开过》有实质重合，已撤出。",
+    "difficulties": "让六幅作品的翅形、留白和阅读节奏各异；把墨量分配与纸纹空隙算成能复现的结果，确保反面有物理差异而整体仍呼应。",
+    "unknown": "手机图幅缩小时，触须、细线和墨边谁应当优先保留；小尺寸样张能否让读者分辨六种虚构夜蛾。",
+    "validation": "重读六页，核对图幅与手记对应；对一滴墨的零压、递增压力、倾斜折轴及同种子重放逐像素比较，核对转印前后总墨量和留白、导出纸张尺寸与六张不重复的图像摘要。",
+    "requirements": "六幅经作者取舍的完整母版及六段原创文字，至少一张读者可操作的试样，成册打印或高清图片输出，同一试样可恢复。",
+    "value": "对折动作能产生亲缘感，留下哪一小块断翅却决定这一页像何种夜行生物。读者首先得到一本完整的小志，也能亲手做出第七张。",
+    "refs": [
+      {
+        "name": "Justinus Kerner · Klecksographien，自述与诗集",
+        "title": "Justinus Kerner · Klecksographien，自述与诗集",
+        "url": "https://projekt-gutenberg.org/authors/justinus-kerner/books/justinus-kerner-klecksographien/",
+        "finding": "Kerner 记述未干墨滴在对折纸上形成对称动物与人物，并曾以自写诗句为这些图像作注。",
+        "application": "每张虚构夜蛾配一行独立创作的观察手记，使翻页形成完整阅读经历。",
+        "takeaway": "Kerner 记述未干墨滴在对折纸上形成对称动物与人物，并曾以自写诗句为这些图像作注。 每张虚构夜蛾配一行独立创作的观察手记，使翻页形成完整阅读经历。"
+      },
+      {
+        "name": "MoMA · Andy Warhol, Rorschach (1984)",
+        "title": "MoMA · Andy Warhol, Rorschach (1984)",
+        "url": "https://www.moma.org/collection/works/79749",
+        "finding": "馆方说明作品在画布一侧着色，再垂直对折拓印另一半，从而产生他自创的墨斑。",
+        "application": "将原墨和受印面合并为构图主体，为读者保留揭开的步骤。",
+        "takeaway": "馆方说明作品在画布一侧着色，再垂直对折拓印另一半，从而产生他自创的墨斑。 将原墨和受印面合并为构图主体，为读者保留揭开的步骤。"
+      },
+      {
+        "name": "Fundación MAPFRE · Óscar Domínguez, Lion bondissant",
+        "title": "Fundación MAPFRE · Óscar Domínguez, Lion bondissant",
+        "url": "https://www.fundacionmapfre.org/en/art-and-culture/collections/oscar-dominguez/lion-bondissant/",
+        "finding": "馆藏说明以纸覆盖湿颜料、压合后揭起；这件作品还利用事先限定的动物形状。",
+        "application": "由可辨的翅形控制大形，在边缘与内部用压力和纸纹保留变化。",
+        "takeaway": "馆藏说明以纸覆盖湿颜料、压合后揭起；这件作品还利用事先限定的动物形状。 由可辨的翅形控制大形，在边缘与内部用压力和纸纹保留变化。"
+      }
+    ],
+    "backup": false,
+    "pool": "art",
+    "slot": "P09",
+    "project_id": "20261202-c42c47b00d5e-P09",
+    "project_path": "folded-night-moths--c42c47--p09",
+    "owner": "/root/p09"
+  },
+  {
+    "slug": "swallow-stitch-card",
+    "title": "一线两面 · 燕归",
+    "category": "B",
+    "purpose": "为喜欢纸笔推理和针线的人设计双面穿线题。穿完时，正面出现燕翼，翻面后另一组针脚补完巢枝。",
+    "action": "在给定起孔起针，从一张双面路线卡选择下一孔，每穿一次翻面，覆盖两面的必走线且每条线只走一次；可在纸上穿线或在屏上点孔、翻卡与撤销。",
+    "mechanism": "每个孔共用一个物理位置而正、反面可走线集不同。每个有向操作是穿过一个孔并切换正反，状态保存当前孔、针尖所在面、必走边和可选边的占用。存在分岔时可依背面结构排除死路。",
+    "io": "输入为牌面、起孔、逐针孔号；输出为正背面线迹、用线顺序、未覆盖线索和可打印的孔样卡与分开存放的答案。",
+    "related": "核对 registry 20261201-2cf221aeab/P10 Threadletter 和 20261201-003cd6c1/P10 绳结版画。前者增广奇点后自动生成单面连笔，后者对平面交点赋予上下关系。此游戏由玩家在两张镜像孔图之间逐针换面，胜利取决于两面的各自必走边，翻牌会改变下一步。 新头 20261202-7cefd08fc5/P11 是四梭花边的交叉、扭转及固定针位，20261202-3eeb2655/P12 是把单面线图转成低跳针的机绣路线。二者没有翻面后的玩家分岔与双图目标。",
+    "difficulties": "限制可选边并设计会遇到正面可走、反面无解的分岔；背面点号与纸张翻转镜像必须一致，终图又要可辨。",
+    "unknown": "可玩的分岔是否仍让终图保留燕与巢的轮廓；要逐卡查看完整线迹并记录解数和替代路线。",
+    "validation": "为教学、双岔、燕归终局各枚举全部解；独立按孔号重放正反边，拒绝同面连走、重复边和漏线；实测屏上翻两次复位及双页打印的镜像孔位，导出编号解图核查图案。",
+    "requirements": "三张递进的原创正反图卡、点选与撤针、清楚的面别和镜像孔号、独立验解、分开的答案页；每题至少一组合法针序并说明为单解或多解。",
+    "value": "同一段线在两面留下不同的一半信息。玩家一边解题一边得到两幅互相呼应的线画，纸本无需计分员。",
+    "refs": [
+      {
+        "name": "Toronto Public Library · Froebel Collection Fonds，Box 9 Sewing",
+        "title": "Toronto Public Library · Froebel Collection Fonds，Box 9 Sewing",
+        "url": "https://tpl.ca/wp-content/uploads/sites/164/2025/09/frobel-collection-updated-may-2014.pdf#page=5",
+        "finding": "馆藏方卡先打孔，再以彩丝缝出渐趋复杂的图案。",
+        "application": "用预打孔卡和渐进三关，将一整张谜面交给动手者。",
+        "takeaway": "馆藏方卡先打孔，再以彩丝缝出渐趋复杂的图案。 用预打孔卡和渐进三关，将一整张谜面交给动手者。"
+      },
+      {
+        "name": "Royal School of Needlework · Running stitch",
+        "title": "Royal School of Needlework · Running stitch",
+        "url": "https://rsnstitchbank.org/stitch/running-stitch",
+        "finding": "图解展示起落针及跳过一段距离的基本走针，正、反面会轮流出现线段。",
+        "application": "单次点孔就是一次透过纸面的动作；翻面后标明针从哪个孔出来。",
+        "takeaway": "图解展示起落针及跳过一段距离的基本走针，正、反面会轮流出现线段。 单次点孔就是一次透过纸面的动作；翻面后标明针从哪个孔出来。"
+      },
+      {
+        "name": "Euler Archive · Solutio problematis ad geometriam situs pertinentis",
+        "title": "Euler Archive · Solutio problematis ad geometriam situs pertinentis",
+        "url": "https://scholarlycommons.pacific.edu/euler-works/53/",
+        "finding": "欧拉将每桥恰好经过一次的路线问题化为顶点度数，判断该桥图无解。",
+        "application": "把必走针段建成边，先作度数和连通性筛查，保留正反交替约束做完整枚举。",
+        "takeaway": "欧拉将每桥恰好经过一次的路线问题化为顶点度数，判断该桥图无解。 把必走针段建成边，先作度数和连通性筛查，保留正反交替约束做完整枚举。"
+      }
+    ],
+    "backup": false,
+    "pool": "art",
+    "slot": "P10",
+    "project_id": "20261202-c42c47b00d5e-P10",
+    "project_path": "swallow-stitch-card--c42c47--p10",
+    "owner": "/root/p10"
+  },
+  {
+    "slug": "cup-to-platform",
+    "title": "一杯到站",
+    "category": "B",
+    "purpose": "玩家给夜车上的茶水车编排推车节拍，在有限拍数里把茶送到桌位，停车后还要等液面平稳。",
+    "action": "在时间带逐格填入向前推、滑行、反向推，开跑观察杯沿、液位和停车点；撤回一拍，比较残余摆幅和送达量，再挑战下一杯。",
+    "mechanism": "每个节拍施加固定车体加速度，车运动驱动一阶主模态的阻尼二阶液面振荡。超出杯缘的体积从杯中扣除，移动结束之后仍推进余振；同时满足车位、车速、剩余水量和停稳时间才能交付。",
+    "io": "输入为关卡、离散推力序列与重试；输出为可观测的逐拍移动、溢出量、停车余振、完成星级和可回放的指令。",
+    "related": "核对 catalog 和 registry 20261201-f33702-P11 Cantilever Club 与 20261201-a77c75db-P09《冰壶末局》。前者为每一步算静力支承区间，后者按圆体碰撞和中心距离计分。本作的控制是编辑跨拍加速度，使停车后仍在摇晃的液面及时归稳。外部 Brimming Beer Run 是实时送杯计分，本作提供确定性的时序重排及可比较余振。",
+    "difficulties": "要把车体加速度与液面滞后传达清楚；液体越过杯沿后扣量不能随显示帧率重复计数；停车合格时刻要定义清楚。",
+    "unknown": "推力接口是否让初玩者在两次试跑内发现反向脉冲可以抑制余振；窄杯和宽杯的周期差需调到肉眼可分。",
+    "validation": "对三关各保留至少一条通关记录和一条同终点但因余振或溢出失败的记录；重播对比分帧无差；检验静止零激励、正反镜像、最高水量不会增加以及结算后余振窗。",
+    "requirements": "至少三原创建模关、键盘和指针共用时间带、执行／逐拍／撤回、命中门槛透明显示，示例回放可从清空状态重演。",
+    "value": "玩家能看见明明停准桌位的车仍把水洒在地板上，再移动一枚节拍救回这一杯。失败有具体原因，也有可试的修正。",
+    "refs": [
+      {
+        "name": "Consolini et al. · Minimum-time feedforward control of an open liquid container",
+        "title": "Consolini et al. · Minimum-time feedforward control of an open liquid container",
+        "url": "https://www.ce.unipr.it/people/piazzi/documents/2013-feedforward-control-of-open-liquid-container.pdf",
+        "finding": "论文为开放容器预排加速度并限制溢出，明确区分停稳与停车后仍有残余振荡。",
+        "application": "把残余振荡设成通关维度，令两个达到同一距离的时序产生不同结局。",
+        "takeaway": "论文为开放容器预排加速度并限制溢出，明确区分停稳与停车后仍有残余振荡。 把残余振荡设成通关维度，令两个达到同一距离的时序产生不同结局。"
+      },
+      {
+        "name": "NASA NTRS · Experimentally determined pendulum analogy of liquid sloshing",
+        "title": "NASA NTRS · Experimentally determined pendulum analogy of liquid sloshing",
+        "url": "https://ntrs.nasa.gov/citations/19650010318",
+        "finding": "实验研究用摆模型表征特定罐体的液体晃荡。",
+        "application": "游戏只把主模态当作视觉可解释的少量状态，不声称精确预测真实茶杯。",
+        "takeaway": "实验研究用摆模型表征特定罐体的液体晃荡。 游戏只把主模态当作视觉可解释的少量状态，不声称精确预测真实茶杯。"
+      },
+      {
+        "name": "Yorimichi Games · Brimming Beer Run",
+        "title": "Yorimichi Games · Brimming Beer Run",
+        "url": "https://yorimichi-games.com/en/nami-beer/",
+        "finding": "急停和转向会洒出啤酒，失手后可继续送余下的量。",
+        "application": "保留可见杯缘和连续扣量，转为逐拍编辑、重放比较和终点稳态条件。",
+        "takeaway": "急停和转向会洒出啤酒，失手后可继续送余下的量。 保留可见杯缘和连续扣量，转为逐拍编辑、重放比较和终点稳态条件。"
+      }
+    ],
+    "backup": false,
+    "pool": "art",
+    "slot": "P11",
+    "project_id": "20261202-c42c47b00d5e-P11",
+    "project_path": "cup-to-platform--c42c47--p11",
+    "owner": "/root/p11"
+  },
+  {
+    "slug": "tactile-clearance-proof",
+    "title": "凸线图净距尺",
+    "category": "D",
+    "purpose": "让制作教学触图的教师和转录员在出纸压印前定位点符号周边及相邻网格线的拥挤处。BANA 对这些对象列明间距规则，而 APH 的图库说明要求制作者按介质重新处理模板。",
+    "action": "装入标明毫米页幅和元素角色的简单 SVG，核对一组点符号与网格的边缘距离；点击报告跳到对应元素，调整图样后再次检查。",
+    "mechanism": "按物理页幅换算 SVG 用户单位、确定描边边界并计算最近点对；按 BANA 具体对象类别选择阈值，将低于线的距离、元素 ID、依据与最近点绘在透明校样上。未支持的路径或角色单独列出。",
+    "io": "输入为毫米页幅、圆形点符号、直线或折线网格的 SVG 和标注角色；输出为毫米净距、局部见证线、可重开的 SVG 批注层和结构化清单。",
+    "related": "核对 registry 和 catalog 20261202-ef739a-P07《触点制版》以及 20261201-f9ea0616-P05 的 BRF 校对。前者把路径打成六点格物理页，后者按行列定位文本溢出。此工具检查压印前带几何角色的矢量边缘实际距离，产生元素之间的毫米见证。",
+    "difficulties": "区分线中心距与含描边后的边缘净距，正确处理物理尺寸、比例缩放、接触、交叉及有意连接。不同输出介质不能共用所有阈值。",
+    "unknown": "真实素材如何稳定标注对象角色，以及可支持的图元能覆盖多少常用制版模板；先评估教师常见的点图与方格图。",
+    "validation": "手算平行线、圆对线、交叉、恰等阈值、单位缩放和未支持路径的基准图；复核规则段号和报告定位；同一几何改用不同 viewBox 后得到相同毫米数。",
+    "requirements": "先支持明确列出的简单图元、毫米页幅与角色，附一张前后修改校样。区分标准中的 must、recommended 与手动审查，并列出未经测量的对象；不把预检通过写成触读合格。",
+    "value": "数据显示应当改哪一个点、差几毫米，减少改版前只能凭屏幕目测的情况。真实流程由 APH 的模板再加工说明和 BANA 针对点符号与网格的独立条款支持。",
+    "refs": [
+      {
+        "name": "BANA · Guidelines and Standards for Tactile Graphics, 2022，§3.4.3.9、§3.4.3.11",
+        "title": "BANA · Guidelines and Standards for Tactile Graphics, 2022，§3.4.3.9、§3.4.3.11",
+        "url": "https://www.brailleauthority.org/sites/default/files/tg/Tactile%20Graphics%20Standards%20and%20Guidelines%202022_a11y.pdf",
+        "finding": "点符号与其他构件须至少留 3 mm；相邻网格线的推荐最小间隔为 1 cm。",
+        "application": "在报告中把必需条件和推荐条件区分，逐项给出条款。",
+        "takeaway": "点符号与其他构件须至少留 3 mm；相邻网格线的推荐最小间隔为 1 cm。 在报告中把必需条件和推荐条件区分，逐项给出条款。"
+      },
+      {
+        "name": "American Printing House for the Blind · Tactile Graphics Image Library 使用说明",
+        "title": "American Printing House for the Blind · Tactile Graphics Image Library 使用说明",
+        "url": "https://imagelibrary.aph.org/aphb/TGIL%20read%20this%20first.pdf?v=1",
+        "finding": "图库的一些素材只是起点；线厚、间距与细节量需要按压印机、微胶囊纸等制作方法调整。",
+        "application": "针对制作者调整模板时的实际步骤做校样，允许选择适用介质和手工复核。",
+        "takeaway": "图库的一些素材只是起点；线厚、间距与细节量需要按压印机、微胶囊纸等制作方法调整。 针对制作者调整模板时的实际步骤做校样，允许选择适用介质和手工复核。"
+      },
+      {
+        "name": "APH · Guide to Designing Tactile Illustrations for Children's Books",
+        "title": "APH · Guide to Designing Tactile Illustrations for Children's Books",
+        "url": "https://sites.aph.org/files/research/illustrations/",
+        "finding": "该指南描述儿童触读时过密细节和过多线条造成的辨读困难，建议保留关键外形并简化。",
+        "application": "把校样定位到拥挤的局部，让教师决定是挪动、删线或拆图。",
+        "takeaway": "该指南描述儿童触读时过密细节和过多线条造成的辨读困难，建议保留关键外形并简化。 把校样定位到拥挤的局部，让教师决定是挪动、删线或拆图。"
+      }
+    ],
+    "backup": false,
+    "pool": "art",
+    "slot": "P12",
+    "project_id": "20261202-c42c47b00d5e-P12",
+    "project_path": "tactile-clearance-proof--c42c47--p12",
+    "owner": "/root/p12"
+  },
+  {
+    "slug": "seventh-pier-canon",
+    "title": "相遇在第七码头",
+    "category": "A",
+    "purpose": "创作一首可独立收听的双声部变速卡农。岸上木栓与船舱金属扣各敲同一原创动机，远处并行、靠岸时同击、分别时渐散，听众能用耳朵追踪一次会船。",
+    "action": "从头聆听固定成曲，或给木质、金属声部单独开声，按三个段落定位，再回到混音观察同击点。",
+    "mechanism": "为两个声部分别指定连续、分段光滑的拍频曲线；对累计拍数作逆求解得到逐音入点，调相位使指定会合拍出现同击。用原创音高与击奏音色组成三段，再以相同事件绘制两条航迹谱。",
+    "io": "输入为播放、声部静音与段落定位；输出完整立体声 PCM WAV、两条可独听分轨、时间对齐的矢量图谱与可核对的音符表。",
+    "related": "核对 registry、catalog 20261201-423832b170-P14（逆行与增值卡农，处理分数时值、固定延迟与 MIDI）和 20261201-c79237b0b4-P10《日晷钟鸣》（质数周期排列铜钟）。这里由连续变速积分与相位控制构成预作曲的靠岸同击，听觉媒介是自制打击音色的完成录音及航迹谱。 新头 20261202-d79ca99cb0/P11 用运动听者与三排散射体的反射延迟产生敲击回复；本作不建模空间散射，时间由独立拍频与会合相位编排。",
+    "difficulties": "速度相等通常并不意味着同一时刻敲击，必须同时约束累计相位；混音要保证两种攻击音都可辨，节奏在小音箱上也能分离。",
+    "unknown": "借掩蔽、短休止和音色对比能否让会合前后的差别在单声道仍能辨认；选定音高、起音长度和重音位置后需试听。",
+    "validation": "解析速率曲线与独立数值积分对照音符入点，指定会合误差小于 1 ms；波形查看分轨叠加等于混音或符合公布增益，检查峰值与段落跳转；分别试听立体声与单声道。",
+    "requirements": "原创动机、音色及完整三段成曲；混音和两条分轨可离线播放；成曲长度以可辨叙事为准，目标 60–90 秒；每个主要视觉标记使用同一音符时钟。",
+    "value": "听众可先听故事，再把木头或金属单独拎出来，找到两边何时相遇。WAV 和谱面可脱离浏览器独立欣赏。",
+    "refs": [
+      {
+        "name": "IRCAM · Conlon Nancarrow, Study No. 21 (Canon X)",
+        "title": "IRCAM · Conlon Nancarrow, Study No. 21 (Canon X)",
+        "url": "https://ressources.ircam.fr/en/composer/conlon-nancarrow/workcourse",
+        "finding": "一声部由快转慢、另一声部由慢转快，速度在曲中交叉。",
+        "application": "为本作两条速度曲线独立配相，使目标处除了等速还能合击。",
+        "takeaway": "一声部由快转慢、另一声部由慢转快，速度在曲中交叉。 为本作两条速度曲线独立配相，使目标处除了等速还能合击。"
+      },
+      {
+        "name": "Los Angeles Philharmonic · Piano Phase/Video Phase",
+        "title": "Los Angeles Philharmonic · Piano Phase/Video Phase",
+        "url": "https://www.laphil.com/works/piano-phase-video-phase",
+        "finding": "重复动机因一方渐快而移位，David Cossin 的视觉版把两条演奏动作并置。",
+        "application": "保持音高动机容易辨认，让声像与事件谱都能显示逐渐错开的关系。",
+        "takeaway": "重复动机因一方渐快而移位，David Cossin 的视觉版把两条演奏动作并置。 保持音高动机容易辨认，让声像与事件谱都能显示逐渐错开的关系。"
+      },
+      {
+        "name": "György Ligeti · Poème Symphonique",
+        "title": "György Ligeti · Poème Symphonique",
+        "url": "https://en.gyorgy-ligeti.com/work/po%C3%A8me-symphonique",
+        "finding": "1962 年作品把一百只节拍器本身列为演奏材料。",
+        "application": "在本作最薄的一段撤去音高延长，只留两组短击声，靠时间而非旋律讲述距离。",
+        "takeaway": "1962 年作品把一百只节拍器本身列为演奏材料。 在本作最薄的一段撤去音高延长，只留两组短击声，靠时间而非旋律讲述距离。"
+      }
+    ],
+    "backup": true,
+    "decision": "排除：远端已有相近机制，详见启动记录",
+    "pool": "art"
+  },
+  {
+    "slug": "grandmothers-letterpacket",
+    "title": "解开外婆寄来的信",
+    "category": "A",
+    "purpose": "读者拆开三封跨越三次搬家的原创家书。写在外面的门牌号、压在纸舌下的改址和内页地址互相补充，折痕决定故事透露的顺序。",
+    "action": "观测信封外露的口袋与纸舌，依次退出纸舌、翻开可活动的面，在每个阶段读新露出的字；可打印同样的平信，按反向步骤折给下一位读者。",
+    "mechanism": "为三封信逐面标出折线、可见面、口袋和纸舌插入关系。每步满足面片暴露与解锁先决条件才可开；面片层次与正反决定门牌、窗口位置和信文的可读时机。",
+    "io": "输入为选择信件、抽出纸舌和打开指定折面；输出为真实可逆的分步拆信阅读、三幅毫米折图、逐步注解及原信展开面。",
+    "related": "同查 d0028e90 下 letterlocking、letterpacket、锁信、纸舌、折信。20261201-7ef6eccb27/P10 审核折点扇角奇偶，新登记透景书处理层间视觉通道；本作有意装入的纸舌阻止特定展开顺序，读者解开后揭示新文字。20261201-228c491e5f/P12 的倒装书从两端翻页，不能表现一个折面遮住纸舌的因果。",
+    "difficulties": "虚拟正反文字、纸舌卡位和可实际折成的纸样必须对应；连续三封信须让不同折法对叙事有意义。",
+    "unknown": "普通打印机双面翻转偏差对裁线和折线的影响；可优先做单面印后背面局部手写或采用背对背定位的双面图样。",
+    "validation": "每封信以独立的面片表重演折合／拆开，每步核对可见文字、纸舌解锁关系和完全展开后的面序；先独立验证纸上三处关键折合，未做实物验证时明确标注屏幕替代检查。",
+    "requirements": "三封原创短信、可说明结构的逐步模拟、可打印平张与复折说明；初次打开无需先了解折信术。",
+    "value": "最后一个门牌写在纸内，第一位读者亲手解开才读得出。合拢后能把同样的发现交给下一位。",
+    "refs": [
+      {
+        "name": "Unlocking History · UH0016 triangle-shaped letterpacket",
+        "title": "Unlocking History · UH0016 triangle-shaped letterpacket",
+        "url": "https://letterlocking.org/uh0016",
+        "finding": "记录将三角形信包归为 fold + tuck，模型附折合步骤。",
+        "application": "让入门信只用折与插，纸舌直接承担第一次开信动作。",
+        "takeaway": "记录将三角形信包归为 fold + tuck，模型附折合步骤。 让入门信只用折与插，纸舌直接承担第一次开信动作。"
+      },
+      {
+        "name": "Unlocking History · UH0030, John Donne to Sir Nicholas Carew",
+        "title": "Unlocking History · UH0030, John Donne to Sir Nicholas Carew",
+        "url": "https://letterlocking.org/uh0030",
+        "finding": "馆方模型记录折、插与黏合的组合，并区分原信、模型和操作。",
+        "application": "把信文、打开步骤和外部封合状态分别保存；只重构可逆折插部分。",
+        "takeaway": "馆方模型记录折、插与黏合的组合，并区分原信、模型和操作。 把信文、打开步骤和外部封合状态分别保存；只重构可逆折插部分。"
+      },
+      {
+        "name": "Dambrogio 等 · Unlocking history through automated virtual unfolding",
+        "title": "Dambrogio 等 · Unlocking history through automated virtual unfolding",
+        "url": "https://cba.mit.edu/docs/papers/21.03.Nature.pdf",
+        "finding": "研究把一体化信纸的封合结构与文面联系起来，以断层扫描数据进行虚拟展开。",
+        "application": "将平片文字按展开顺序对应折合时的纸面；用手工标注的面片模型支持读者逐步查看。",
+        "takeaway": "研究把一体化信纸的封合结构与文面联系起来，以断层扫描数据进行虚拟展开。 将平片文字按展开顺序对应折合时的纸面；用手工标注的面片模型支持读者逐步查看。"
+      }
+    ],
+    "backup": true,
+    "pool": "art"
+  },
+  {
+    "slug": "corner-sight",
+    "title": "墙角那一格 · Corner Sight",
+    "category": "G",
+    "purpose": "关卡设计者要知道栅格游戏里的两个地板格能否相望，以及改动一块墙后哪个既有视线断言会失效。",
+    "action": "画墙，标出观察点和目标点，选擦角通行或擦角受阻两种边界约定，运行场景断言并点查首个遮挡格。",
+    "mechanism": "地板中心连线穿过格边时用整数交叉乘法比较两个方向上的下一交点；相等时产生同参数的擦角事件。开方格墙只阻断穿过格内的线，闭方格墙还阻断仅碰顶点的线，端点必须是地板。",
+    "io": "ASCII 方格地图、视线点对和预期布尔值 → 每对结果、按精确有理参数排序的穿格/擦角事件、同刻遮挡格集合、视野 SVG 和可供关卡测试的退出码。",
+    "related": [
+      "20261201-33f78d6c-P14 shadow-quorum--33f78d6c--p14 以直线上已占格阻隔棋子投票并结算连通区；本题实现任意斜率中心线的方格边界语义、设计断言和双向复验。",
+      "20261202-8fd9f3ac07-P16 stereofold--8fd9--p16 逐扫描线估计立体图视差约束；这里的输入是作者绘制的单层关卡与两个查询格。"
+    ],
+    "difficulties": [
+      "同行、同列、零长度和负斜率都必须遵守同一端点约定。",
+      "穿过格角时两个墙可能同时首次阻挡，单一先后次序会歪曲证据。"
+    ],
+    "unknown": "在含窄门、斜角、单格窗口的地图中，两种合法边界约定分别改变哪些关卡断言？",
+    "validation": [
+      "用独立的有理数线段/矩形裁剪遍历全部墙格，作为快速穿格遍历的对照。",
+      "穷举 3×3 的全部墙层和地板点对，对两种策略检查判定、端点互换对称、旋转与反射不变性。",
+      "给出斜线只碰一格墙角的分歧地图与直穿阻挡的双策略一致地图，逐步核读 SVG、JSON 和退出码。"
+    ],
+    "requirements": [
+      "两种明确边界约定均能用于任意整数格地图与多条断言。",
+      "输出第一组阻挡格与精确事件，即使同刻有多个也完整列出。",
+      "越界、墙上观察点和畸形地图给定位诊断；用户可以逐格修改输入并复跑。"
+    ],
+    "value": "把关卡描述中的“这里能不能看见那里”落实成可回归的断言，小改地图时可以指出哪面墙、哪处角点改变了结果。",
+    "refs": [
+      {
+        "title": "Amit Patel, Line drawing on a grid",
+        "url": "https://www.redblobgames.com/grids/line-drawing/",
+        "use": "比较网格遍历、超覆盖与穿角的不同规则。"
+      },
+      {
+        "title": "Adam Milazzo, Roguelike Vision Algorithms",
+        "url": "https://www.adammil.net/blog/v125_Roguelike_Vision_Algorithms.html",
+        "use": "借用关卡几何、柱子、墙角和视野对称的可观察案例。"
+      },
+      {
+        "title": "Albert Ford, Symmetric Shadowcasting",
+        "url": "https://www.albertford.com/shadowcasting/",
+        "use": "参考地板间可见的对称性与墙体形状选择，文中的菱形墙不充当方形墙裁判。"
+      }
+    ],
+    "backup": false,
+    "pool": "systems",
+    "slot": "P13",
+    "project_id": "20261202-c42c47b00d5e-P13",
+    "project_path": "corner-sight--c42c47--p13",
+    "owner": "/root/p13"
+  },
+  {
+    "slug": "doc-layout",
+    "title": "折在哪里 · Doc Layout",
+    "category": "G",
+    "purpose": "语言工具作者在设计嵌套调用和列表的打印规则时，需要知道为什么某个 group 在给定列宽恰好折行，以及宽一点时哪些组会改变选择。",
+    "action": "编写带标签的文档组合子，把同一份文档按多个宽度渲染，对某个 group 查看布局选择时的当前列、剩余空间和首个溢出标记。",
+    "mechanism": "实现 text、concat、line、hardline、nest 和 group 组成的文档代数；group 优先试平铺，fits 扫描当前候选及后续待输出片段直到换行或溢出，不能忽略同一行的组外后缀。平铺模式传播至子组；断行模式让子组重新选择。",
+    "io": "带源标签的文档 DSL 或 JSON 树、列宽列表 → 逐宽度文本、嵌套缩进、每组的模式与首个不适配位置、宽度切换表。",
+    "related": [
+      "20261201-d389ba24-P04 breakwater-type--d389ba24--p04 对编辑后段落词宽求全局代价和断点稳定折中；本项是程序生成器的嵌套分组与强制/软换行语义。",
+      "20261201-891262b57f-P16 line-foundry--891262b57f--p16 分配段落行断；此处用户编写保留原始分组结构的组合子，并逐个查看平铺决策是否偷漏外部后缀。"
+    ],
+    "difficulties": [
+      "外部后缀能使内部原本放得下的 group 必须换行；直接把 group 自身长度与剩余列数比较会出错。",
+      "定宽 ASCII 子集下也要区分强制换行、嵌套展开、不可拆长词的固有溢出与失败平铺。"
+    ],
+    "unknown": "对一段嵌套 formatter 文档，宽度加一的临界点在哪里，哪个同一行后缀促成了那个决策？",
+    "validation": [
+      "独立的慢速参考枚举小树的合法 group 布局，用定义中的优先顺序与首行适配规则核对解释器。",
+      "覆盖恰好放下、差一列、组外闭括号挤掉平铺、group 内的 hardline、兄弟组、长不可拆原子及空文档；逐项比较文本列号。",
+      "这一版本限定可打印 ASCII，回归断言以字节比对换行和缩进；生成宽度 1–60 的转折表并独立复读。"
+    ],
+    "requirements": [
+      "可自行定义和标记 group，支持同一输入从命令行按多宽度输出。",
+      "每次平铺尝试应有稳定源标记、候选列信息及适配与否，精确标出不可避免的长词溢出。",
+      "附带分组调用和嵌套列表的组合子实例；输出文本及调试轨迹可供调用方消费。"
+    ],
+    "value": "使格式器作者可以追溯一个括号或后缀造成的整段折行，并覆盖临界宽度回归。",
+    "refs": [
+      {
+        "title": "Philip Wadler, A prettier printer",
+        "url": "https://homepages.inf.ed.ac.uk/wadler/papers/prettier/prettier.pdf",
+        "use": "组合子代数、布局选择、fits 的基础。"
+      },
+      {
+        "title": "SML/NJ, The PRETTYPRINT signature",
+        "url": "https://smlnj.cs.uchicago.edu/doc/Compiler/pages/prettyprint.html",
+        "use": "对照实际格式器向用户提供的盒子、缩进和分隔符。"
+      },
+      {
+        "title": "Porncharoenwase et al., A Pretty Expressive Printer",
+        "url": "https://sorawee.github.io/pretty-expressive-oopsla23-artifact/full-paper.pdf",
+        "use": "比较局部选择与代价型文档语言的能力，限定本题布局保证。"
+      }
+    ],
+    "backup": false,
+    "pool": "systems",
+    "slot": "P14",
+    "project_id": "20261202-c42c47b00d5e-P14",
+    "project_path": "doc-layout--c42c47--p14",
+    "owner": "/root/p14"
+  },
+  {
+    "slug": "prepared-room",
+    "title": "准备之后 · Prepared Room",
+    "category": "G",
+    "purpose": "数据库系统学习者需要判断协调者宕机时每个参与者已经承诺了什么、何时只能等待，以及恢复消息能安全推动哪一步。",
+    "action": "向一个含两到三个参与者的事务提交投票，在任意持久记录与消息收发之间插入崩溃、延迟、重启或重发，逐步读取节点能从本地日志得知的结论。",
+    "mechanism": "确定性两阶段提交状态机：参与方持久化 PREPARED 再投 YES，协调者收齐 YES 后先写最终决定再广播。崩溃清空易失状态；重启回放本地追加日志，已准备节点查询决定；消息含事务身份以支持幂等重传。",
+    "io": "参与者、投票、事件调度脚本 → 各节点持久日志、待投递消息、可见状态、暂不能决定的节点与重放轨迹。",
+    "related": [
+      "20261201-f33702-P15 journal-kiln--f33702--p15 检查单节点事务帧截断恢复；本题分别建模协调者和多个参与者的局部知识、消息与准备阻塞。",
+      "20261201-a9e47c31-P12 quorum-map--a9e47c31--p12 静态枚举法定集合交割；此处采用一致票决提交，输出的是故障执行序列中的持久决策。"
+    ],
+    "difficulties": [
+      "决定落盘后广播中途故障，已提交的参与者应保持决定而其余参与者可能仍在等待。",
+      "重启时持久决定、易失投票与在途旧消息分别处理；区分故障前未准备可中止与已经准备必须等待的节点。"
+    ],
+    "unknown": "哪两个终局在某个准备节点的本地历史上完全相同，却只有恢复协调者或接收可靠决定后才能区分？",
+    "validation": [
+      "固定脚本覆盖全票、拒绝、决定落盘前后崩溃、部分广播、重复消息和参与方重启。",
+      "有界穷举两参与者、一次失效的消息调度，独立检查无提交/中止分歧，以及每个提交事务均曾获全员持久 YES。",
+      "保存两个截至等待点本地可见前缀完全相同的执行，其后分别提交或中止；恢复重发最终决定时验证收敛。"
+    ],
+    "requirements": [
+      "离线可运行，有可编辑场景、单步与全速执行；所有外部故障均由场景声明。",
+      "能区分局部等待和终局失败，并支持同一决定重复到达。",
+      "稳定存储的原子追加、丢失易失内存及消息延迟采用明示故障模型。"
+    ],
+    "value": "让参与方的 PREPARED 状态可被观察和复验，便于解释为什么超时本身不足以在已准备后选择终局。",
+    "refs": [
+      {
+        "title": "Gray & Lamport, Consensus on Transaction Commit",
+        "url": "https://www.microsoft.com/en-us/research/publication/consensus-on-transaction-commit/",
+        "use": "两阶段提交的阻塞条件与提交问题的安全性质。"
+      },
+      {
+        "title": "Bernstein, Hadzilacos & Goodman, Concurrency Control and Recovery in Database Systems, ch. 7",
+        "url": "https://www.microsoft.com/en-us/research/people/philbe/book/",
+        "use": "分布式恢复、稳定记录与故障场景。"
+      },
+      {
+        "title": "PostgreSQL 18, Two-Phase Transactions",
+        "url": "https://www.postgresql.org/docs/18/two-phase.html",
+        "use": "准备、提交已准备事务、回滚已准备事务的实际用户语义。"
+      }
+    ],
+    "backup": false,
+    "pool": "systems",
+    "slot": "P15",
+    "project_id": "20261202-c42c47b00d5e-P15",
+    "project_path": "prepared-room--c42c47--p15",
+    "owner": "/root/p15"
+  },
+  {
+    "slug": "partizan-desk",
+    "title": "左右棋值册 · Partizan Desk",
+    "category": "G",
+    "purpose": "组合棋规则作者希望把多个独立子局组合起来，判断两个仅在单局中胜负相同的有偏局面能否互换。",
+    "action": "用左右双方不同的合法选项描述有限无环局面，求和、取负、比较两个棋值，再展开每次删去受支配选项或绕过可逆选项的理由。",
+    "mechanism": "短有偏常规制游戏的递归偏序；析取和的每一步只动一个分量，取负交换双方。规范化在子局规范化后按偏序删支配选项、旁路可逆选项至不动点；以共同子局作 DAG 记忆化。",
+    "io": "命名局面和 {L|R} 表达式、求和/比较查询 → 确定次序或不可比、规范形、双方先手胜负和逐项化简证据。",
+    "related": [
+      "20261201-423832b170-P10 kayles-stage--423832--p10 通过无偏灯列的 Grundy 异或寻找最优回应；本题允许双方选项不同，给出多局相加时仍成立的偏序和规范形。",
+      "20261202-8fd9f3ac07-P10 faultline-duel--8fd9--p10 提供单一切堆游戏的胜负走法；这里接受作者自拟的有偏局面族，并可比较独立组件。"
+    ],
+    "difficulties": [
+      "不可比既区别于相等又区别于严格次序；可逆绕过有时要引入多个同侧后继。",
+      "等价兄弟选项批量删除可能将等价项全部消去；规范结果在输入重排下必须一致。"
+    ],
+    "unknown": "在生成的小局面集合中，是否能找到先后手结果相同、但加上某个小子局后胜负类发生分歧的一对棋值？",
+    "validation": [
+      "用独立显式游戏树枚举 G+(-H) 的先后手胜负，复核偏序、相等及不可比。",
+      "检验 *+*=0、1+(-1)=0、* 与 0 不可比，以及先后手结果相同但加上下文后不同的 1 与 2。",
+      "提供含支配和可逆绕过的局面、幂等规范化、循环输入诊断，并在限定生日与节点数下全面复算。"
+    ],
+    "requirements": [
+      "规则作者能从文本描述新局面和命名共用子局。",
+      "规范化报告逐步列出被删选项、用于比较的兄弟或使其可逆的回答。",
+      "显式区分左恒胜、右恒胜、先手胜、后手胜；超出状态预算有独立返回状态。"
+    ],
+    "value": "回答一个局面在组合进别的棋盘后是否仍可替换，能为规则重写或子局库压缩给出检查依据。",
+    "refs": [
+      {
+        "title": "John H. Conway, On Numbers and Games",
+        "url": "https://www.routledge.com/On-Numbers-and-Games/Conway/p/book/9781568811277",
+        "use": "短有偏游戏的比较、和与规范表示。"
+      },
+      {
+        "title": "Aaron N. Siegel, Combinatorial Game Theory",
+        "url": "https://doi.org/10.1090/gsm/146",
+        "use": "参考常规制游戏的胜负类、规范化与有偏案例。"
+      },
+      {
+        "title": "Combinatorial Game Suite",
+        "url": "https://www.cgsuite.org/",
+        "use": "参照可运行的组合博弈代数系统和表达式习惯，挑选交叉验证算例。"
+      }
+    ],
+    "backup": false,
+    "pool": "systems",
+    "slot": "P16",
+    "project_id": "20261202-c42c47b00d5e-P16",
+    "project_path": "partizan-desk--c42c47--p16",
+    "owner": "/root/p16"
+  },
+  {
+    "slug": "macro-scope",
+    "title": "名字从哪里来 · Macro Scope",
+    "category": "G",
+    "purpose": "宏作者在发布语法糖前要确定模板引入的同名临时绑定没有遮住调用者的变量，定义点引用也未被调用点的同名帮助函数劫持。",
+    "action": "写受限 syntax-rules 规则，展开一段带遮蔽的调用，再按标识符查看它的来源位置、作用域集合及最终绑定；切换对照模式看普通文本替换会得到什么结果。",
+    "mechanism": "对具有词法 let、lambda 及定义点词法环境的宏实施卫生展开。模式替换保留调用方语法对象，模板引入名字附加本次展开的作用域标识，按作用域包含关系消歧；绑定文字按标识符身份匹配；支持最末一个单层省略号的序列绑定。",
+    "io": "含宏定义、调用和核心表达式的文本 → 完整展开的带唯一绑定名程序、来源及定义-使用边、核心解释器求值结果或带位置的展开失败诊断。",
+    "related": [
+      "20261201-60acf055-P13 binder-trace--60acf055--p13 以 de Bruijn 索引解释已有 λ 项在 β 归约时的捕获避免；这里要在语法模板展开前后保持两端环境，并能用字面标识符的绑定身份判定规则是否匹配。",
+      "20261201-a9e47c31-P16 debruijn-lock--a9e47c31--p16 同类近邻是 de Bruijn 绑定与归约；此处的用户交付物是自己可编写的卫生宏与展开来源图。"
+    ],
+    "difficulties": [
+      "同名模板引入变量、调用方变量和定义点帮助符需区分三种来源，嵌套调用还须产生新鲜作用域。",
+      "单层重复须允许零次和多次匹配并检查模板长度一致；字面标识符同名却被内层重绑时不应匹配。"
+    ],
+    "unknown": "能否让一次失败的卫生检验直接定位到哪一个模板位置引入捕获，以及它影响哪条定义-使用边？",
+    "validation": [
+      "手写已完全 α 改名的核心程序作独立对照，对照结果和绑定图，覆盖 introduced temp、definition-site helper、调用点遮蔽和嵌套展开。",
+      "给绑定敏感的 literal 及 0、1、4 次省略号分别提供正反例；对调用者的局部变量作无捕获 α 改名，结果应保持不变。",
+      "给普通文本替换导致不同值的最小程序，检查扩张预算、模板错误、未匹配规则与源位置。"
+    ],
+    "requirements": [
+      "语法与求值明确标出受限 Scheme 子集；新宏由用户输入而非内置名称特判。",
+      "每个生成标识符能回到规则模板或调用源码，绑定边可以机器复核。",
+      "规范化唯一名、无捕获求值和可独立触发的诊断均可经命令行取得。"
+    ],
+    "value": "在自定义语法的维护过程中，把难复现的变量捕获和定义点重绑还原成具体源码位置与可观察结果。",
+    "refs": [
+      {
+        "title": "Kohlbecker et al., Hygienic Macro Expansion",
+        "url": "https://doi.org/10.1145/319838.319859",
+        "use": "界定宏引入的临时绑定与意外捕获问题。"
+      },
+      {
+        "title": "Matthew Flatt, Binding as Sets of Scopes",
+        "url": "https://users.cs.utah.edu/~mflatt/scope-sets-5/",
+        "use": "作用域集合与标识符消歧的实现参照。"
+      },
+      {
+        "title": "Scheme Documentation, Macros",
+        "url": "https://docs.scheme.org/guide/macros/",
+        "use": "参考 syntax-rules 模式、模板和省略号的用户书写方式。"
+      }
+    ],
+    "backup": true,
+    "decision": "排除：远端已有相近机制，详见启动记录",
+    "pool": "systems"
+  }
+]
