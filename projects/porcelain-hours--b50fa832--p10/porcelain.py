@@ -9,6 +9,7 @@ import wave
 import numpy as np
 from scipy.signal import resample_poly
 
+from outputs import require_distinct, staged
 from score import BOWLS, DURATION, compose, read_score, write_score
 
 # In each tuple: five mode ratios, relative amplitudes, fundamental T60,
@@ -100,7 +101,7 @@ def render(events, rate, solo=None):
 
 
 def save_wav(path, mix, rate):
-    with wave.open(str(path), "wb") as file:
+    with staged(path) as temporary, wave.open(str(temporary), "wb") as file:
         file.setparams((2, 3, rate, 0, "NONE", "not compressed"))
         for start in range(0, len(mix), 65536):
             pcm = np.rint(mix[start:start+65536]*(2**23-1)).astype("<i4")
@@ -128,8 +129,8 @@ def main():
             write_score(args.out, events)
             print(f"{len(events)} strikes → {args.out}")
         else:
-            if args.score and args.score.resolve() == args.out.resolve():
-                raise ValueError("write the audio and score to different paths")
+            if args.score:
+                require_distinct(args.score, args.out)
             events = read_score(args.score) if args.score else compose(args.seed)
             mix = render(events, args.rate, args.solo)
             save_wav(args.out, mix, args.rate)

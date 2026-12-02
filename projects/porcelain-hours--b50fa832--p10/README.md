@@ -2,13 +2,31 @@
 
 A four-minute chamber piece for six imaginary porcelain vessels. Two knocks ask permission. A bowl answers with four notes and leaves the fifth hanging. After a dance in which six different surfaces take up the argument, a dark, heavy bowl has the room to itself.
 
-**[Play the complete recording, edition 811](edition/porcelain-hours.opus)** · 4:04 · stereo Opus · 3.2 MiB. Download and open in an Opus-compatible player such as VLC or FFplay. The complete event score and recording instructions below produce the 48 kHz, 24-bit stereo master.
+**[Play edition 811](edition/porcelain-hours.opus)** · 4:04 · stereo Opus · 3.2 MiB. **[Get the lossless master](edition/porcelain-hours.flac)** · 48 kHz, 24-bit stereo FLAC · 12.6 MiB. **[Follow the score](edition/follow.html)** to watch the attacks or seek to the three movements and the closing answer. Open the score follower from a local copy of the `edition` folder or serve it using the instructions below.
+
+For a blind first hearing, the facilitator should prepare the neutral handout before the listener sees the cue table. The [facilitator protocol](study/facilitator.md) and [blank response form](study/listener.txt) are ready. The five-person recognition study has **zero completed responses**.
 
 | Time | Music |
 |---|---|
 | 0:00–1:12 · An empty place | Moon gives two dry knocks. In its reply, D leaps up to A, falls to F, then leans on E. In the breathing space between phrases, Foot starts answering from below. |
 | 1:12–2:48 · Turning wheel | Eight twelve-second turns. Follow Foot's low note as the two middle bowls pass the melody. The sharp strokes toward the sides cross its rhythm. Listen for a paired grace stroke in turns three through seven. |
 | 2:48–4:04 · The last vessel | The players hand the opening phrase from seat to seat, then depart. At 3:37 Cobalt repeats the knocks. Its answer begins on G, stretches the opening rhythm, and settles on its fifth note at 3:49. The last sound is the body of the bowl draining into the room. |
+
+## Listen with the score
+
+Open `edition/follow.html` in a modern browser with the adjacent audio and `811.js` in place. Alternatively, run `python -m http.server 8000 --bind 127.0.0.1 --directory edition` from the project root and open `http://127.0.0.1:8000/follow.html`. The player follows the audio clock. Each attack has its onset, vessel, sounding pitch, touch and phrase. Select “Cobalt’s return” to hear the second pair of knocks at 3:37, or “Final answer” to start at the lower G. Passage buttons preserve the current play or pause state.
+
+The 220 displayed attacks come from the published CSV. Regenerate the browser data with `python score_view.py`. The optional browser exercise `python evidence/check-score-view.py` requires Chromium, Python Playwright and a local listening socket.
+
+## Restore the issued WAV
+
+Play the FLAC directly in a lossless-compatible player. To obtain the exact stereo PCM24 WAV, use Python 3.9+ and an FFmpeg executable on your path. This operation is independent of NumPy, SciPy and the synthesis environment.
+
+```sh
+python restore.py porcelain-hours.wav
+```
+
+The decoder checks the complete WAV SHA-256 before publishing the file. The issued WAV is 70,272,044 bytes with digest `ab74efd9d12f5796fdbb4afaf6ff884a40db8b72c4578fbfd9248b00ed1c4a66`. The distributed FLAC has SHA-256 `4798125741cbc9ec20df6b60072abe230f00641a6e78f129cced6d5e065cdacb`. Score writing, rendering and restoring stage their output in the destination directory. A successful operation replaces the named destination. Failed writes preserve an existing destination. Rendering rejects a score and WAV that refer to the same file, including hard links.
 
 ## Record a performance
 
@@ -54,7 +72,7 @@ sh verify.sh /tmp/porcelain-verification
 python evidence/spike.py
 ```
 
-Run the shell check from this directory with a new or empty output directory. Allow roughly 400 MiB of temporary disk and 1.5 GiB RAM. It renders four masters, checks the score-driven take against seed 811, checks alternate takes' middle-section envelopes, measures peaks and section levels, and compares every PCM frame at FFplay's SDL disk output against a separate decode of the published Opus. On a machine with a sound device, the direct FFplay command above plays to speakers. The recorded check used a software output device. The proposed five-person blind listening test has no participant results.
+Run the shell check from this directory with a new or empty output directory. Allow roughly 500 MiB of temporary disk and 1.5 GiB RAM. It renders four masters, compares the restored WAV byte-for-byte with the score-driven take, checks the alternate takes' middle-section envelopes, and measures peaks and section levels. It checks the neutral handout's decoded PCM against the issued Opus and compares every played PCM frame at FFplay's SDL disk output with that decode. On a machine with a sound device, the direct FFplay command above plays to speakers. The recorded check used a software output device. [Full verification output](evidence/v3-full-verification.txt) · [score-follower playback check](evidence/v3-browser.txt)
 
 The [performance measurements](evidence/performance.json), [independent FFmpeg loudness measurement](evidence/loudness.txt), [format probe](evidence/master-probe.json) and [iteration notes](iterations.md) accompany the score. Identical PCM was tested in the recorded Python, NumPy and SciPy environment. Floating-point library and CPU differences can affect the low bits elsewhere.
 

@@ -5,6 +5,8 @@ import math
 from pathlib import Path
 import random
 
+from outputs import staged
+
 DURATION = 244
 SECTIONS = ((0, 72, "I. An empty place"), (72, 168, "II. Turning wheel"),
             (168, DURATION, "III. The last vessel"))
@@ -111,7 +113,7 @@ COLUMNS = [field.name for field in fields(Strike)]
 
 
 def write_score(path, events):
-    with Path(path).open("w", newline="", encoding="utf-8") as file:
+    with staged(path) as temporary, temporary.open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(COLUMNS)
         writer.writerows(astuple(e) for e in events)
