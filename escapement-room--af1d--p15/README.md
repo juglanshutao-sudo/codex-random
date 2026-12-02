@@ -54,3 +54,5 @@ python3 tests/browser.py --screenshots
 - Ableton Live 12 的 Euclidean MIDI 工具允许每个声部独立旋转相对于时间选区起点的图案。这里固定断开槽的位置，允许玩家旋转棘爪，并通过时间窗和静默拍来推理；五槽模板是手工设计，与参考工具生成的音符不同。[Ableton Live 12 MIDI Tools](https://www.ableton.com/en/manual/midi-tools/#euclidean)
 
 参考资料查阅于 2026-12-02。界面视觉采用 Codex Designer 本地方法文件确定四个方向，选用制表剖视图。所有图形以原创几何程序绘制，声音由 Web Audio 振荡器合成，字形回退到设备字体。项目代码、图形和截图采用 [MIT 许可证](LICENSE)。
+
+[独立复验](../_lab/batches/20261201-af1d1e5384/reviews/P15-final.md) · [本批运行验证](../_lab/batches/20261201-af1d1e5384/verification.md) · [批次交付报告](../_lab/batches/20261201-af1d1e5384/report.md)

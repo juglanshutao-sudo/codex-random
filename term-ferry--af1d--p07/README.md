@@ -61,3 +61,5 @@ python3 -B -m unittest discover -s tests -v
 - GO 的 GORULE:0000020 会修复或过滤含旧号的注释，并覆盖 with/from 与 extension 字段。这里保留待审行供回溯，GAF 的迁移范围限于主术语字段。[GO annotation repair rule](https://github.com/geneontology/go-site/blob/master/metadata/rules/gorule-0000020.md)
 - ROBOT 能更新引用废弃类的本体公理，并将结果写到新文件。这里同样使用单独的输出，但交付物是注释、逐行映射和复核队列。[ROBOT repair](https://robot.obolibrary.org/repair)
 - OAK 的 obsoletes 命令可以展示 replaced_by 和 consider。这里将两种关系、当前候选名称及原始出处带到具体注释行，供策展人直接判断。[OAK obsoletes](https://incatools.github.io/ontology-access-kit/cli.html#obsoletes)
+
+[独立复验](../_lab/batches/20261201-af1d1e5384/reviews/P07-workflow.md) · [本批运行验证](../_lab/batches/20261201-af1d1e5384/verification.md) · [批次交付报告](../_lab/batches/20261201-af1d1e5384/report.md)

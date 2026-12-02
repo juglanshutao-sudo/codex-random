@@ -9,3 +9,5 @@
 | `OPENBLAS_NUM_THREADS=1 python -B robustness.py /tmp/af-rootreview/noise-grid` | 输出曲线与仓内 `evidence/noise/curve.json` 逐字节一致。干净测试中学习模型对静态基线的平均优势为 8.84 dB，在 0 dB 加性噪声下为 0.60 dB。 |
 
 原问题闭环。训练、分轨与抗噪结论适用于所列合成敲击及噪声条件，真实鼓组尚需录音和独立标注。
+
+另用本机 HTTP 在 Chromium 中播放冻结样例的 11 秒试听带。HTML 媒体元素自然触发 ended，终点 11.000 s。Web Audio 路径连接音频输出，五个等时窗测得绝对峰值 0.866、0.604、0.519、0.335、0.519。此项检查验证实际播放流程及每窗有信号。鼓组分离质量使用上表和首轮评审的参考轨指标。

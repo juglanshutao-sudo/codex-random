@@ -69,3 +69,5 @@ V0 的逐码点来源判定器在 201 个快照、30 个分支中核对 2,538 �
 - Unicode UAX #29 定义字素簇边界，一个感知字符可以包含多个码点。本项目选用可复核的码点地址，对组合字符和 emoji 序列不做归一化或自动边界调整。 [Unicode Text Segmentation](https://www.unicode.org/reports/tr29/)
 
 代码、测试和原创样例使用 [MIT 许可证](LICENSE)。运行时仅用 Python 标准库与其 SQLite 绑定。
+
+[独立复验](../_lab/batches/20261201-af1d1e5384/reviews/P14-final.md) · [本批运行验证](../_lab/batches/20261201-af1d1e5384/verification.md) · [批次交付报告](../_lab/batches/20261201-af1d1e5384/report.md)

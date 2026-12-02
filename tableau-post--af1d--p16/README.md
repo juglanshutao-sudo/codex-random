@@ -71,3 +71,5 @@ python3 -B post.py verify examples/mailroom.pair.json --expect examples/mailroom
 ```
 
 测试涵盖 3,280 个长度 0 到 7 的三字母词，与独立增长图逐格对照；另直接枚举大小 0 到 5 的 364 个同型合法表对，逐对执行逆向再正向。CLI 测试使用独立进程写盘、重开、校验、读标准输入，以及检查错误输入对已有输出文件的影响。[开发前验收与 V0](docs/acceptance.md) · [证书修订与 Knuth 变换验证](docs/verification.md) · [MIT 许可](LICENSE)
+
+[独立复验](../_lab/batches/20261201-af1d1e5384/reviews/P16-final.md) · [本批运行验证](../_lab/batches/20261201-af1d1e5384/verification.md) · [批次交付报告](../_lab/batches/20261201-af1d1e5384/report.md)

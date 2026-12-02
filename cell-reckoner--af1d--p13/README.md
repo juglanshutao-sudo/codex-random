@@ -85,3 +85,5 @@ python -B reckon.py inspect "$run_dir/complete.json" D7 --all-causes --json
 **实际工作流。** Microsoft 支持文档示范了总计公式把自身包含在范围中的错误，建议检查引用并逐次修正。HyperFormula 的一个 2.4.0 用户报告则记录了清空一个格子后错误没有随之消失，维护者给出整表重算或重新设置公式的临时办法。报告涉及数组溢出。本项目据此推导出标量模型的测试要求，即编辑、清空或修复后，按依赖更新的结果应与冷重建一致。排程示例用于复现这一检查流程，没有针对上述第三方问题做兼容性验证。[Microsoft 循环引用排查](https://support.microsoft.com/en-us/office/remove-or-allow-a-circular-reference-in-excel-8540bd0f-6e97-4483-bcf7-1b49cd50d123) · [HyperFormula issue 1287](https://github.com/handsontable/hyperformula/issues/1287)
 
 源代码、测试和演示数据均按 MIT 授权。运行无需联网或安装第三方库。[LICENSE](LICENSE)
+
+[独立复验](../_lab/batches/20261201-af1d1e5384/reviews/P13-final.md) · [本批运行验证](../_lab/batches/20261201-af1d1e5384/verification.md) · [批次交付报告](../_lab/batches/20261201-af1d1e5384/report.md)

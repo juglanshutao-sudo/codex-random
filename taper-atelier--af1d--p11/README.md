@@ -60,3 +60,5 @@ python tests/browser.py
 钟形示例的量规三页，各含四种半径站点的纸条；只剪需要测的行即可。命令行输出另附 `fit-gauges.svg` 单页母版，按其上标出的每环份数打印。量规的分条数为裁片分片数的整数倍，条形接舌另计。下列 PDF 是实际从工作台导出的印稿。[三页套环量规](evidence/bell-fit-gauges.pdf) · [量规预览](evidence/fit-gauges.png) · [裁前问题修复记录](evidence/V2.md) · [实尺度量记录](evidence/V3.md)
 
 输入接舌宽度必须小于每一段上下两端中较窄端的单片净长。遇到颈部过窄，程序会给出所在带号、分片份数和可用净长。接近直筒的小圆心角使用局部三次曲线，以保持有限精度软件中两端点与切向的精确程度。
+
+[独立复验](../_lab/batches/20261201-af1d1e5384/reviews/P11-final.md) · [本批运行验证](../_lab/batches/20261201-af1d1e5384/verification.md) · [批次交付报告](../_lab/batches/20261201-af1d1e5384/report.md)

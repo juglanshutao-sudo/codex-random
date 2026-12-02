@@ -52,3 +52,5 @@ python tests/browser.py --screenshots docs
 ### Packet study and keyboard turns
 
 Place a ribbon with Enter and the next draft restores keyboard focus to the first playable ribbon after Spindle finishes. Moving focus elsewhere during the opponent's turn keeps your chosen position. The junction panel shows the crossed target throughout the match. **Study this packet** computes a best-play continuation for both sides until the current packet empties. The search never reads the undealt packets. Open it during replay to compare your historical choice with a line from that position. The complete Chromium match checks this preview, keyboard handoff, saved state and replay export/import.
+
+[独立复验](../_lab/batches/20261201-af1d1e5384/reviews/P09-final.md) · [本批运行验证](../_lab/batches/20261201-af1d1e5384/verification.md) · [批次交付报告](../_lab/batches/20261201-af1d1e5384/report.md)

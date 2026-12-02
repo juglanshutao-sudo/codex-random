@@ -68,3 +68,5 @@ ffmpeg -v error -i fresh-audit/audition.wav -f null -
 - **鼓分轨工具对照。** inagoy/drumsep 发布了将鼓轨分成底鼓、军鼓、镲片、通鼓的 Hybrid Demucs 模型。它印证了“一轨进入、多轨导出”的工作方式；这里的类别由用户提供，各项目使用不同数据，分数不能直接横比。[drumsep](https://github.com/inagoy/drumsep)
 
 代码、原创合成的 WAV 和由其训练的模型随项目采用 MIT 许可证。依赖独立发行，NumPy 和 SciPy 主体均采用 BSD-3-Clause，附带组件的许可证随各发行包提供。[项目许可证](LICENSE)
+
+[独立复验](../_lab/batches/20261201-af1d1e5384/reviews/P12-final.md) · [本批运行验证](../_lab/batches/20261201-af1d1e5384/verification.md) · [批次交付报告](../_lab/batches/20261201-af1d1e5384/report.md)

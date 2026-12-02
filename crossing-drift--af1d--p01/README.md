@@ -50,3 +50,5 @@ Use `trace --source exact --level 0.9999` to inspect the missed crossings. The n
 ### 起点边界和相位归因
 
 V2 对上升轨迹在初始采样值附近使用半角恒等式。初始值相等时，左开区间将下一整周期作为第一次事件；高一个可表示数时保留极小的正时刻。48 个相邻边界输入均有完整的八次事件，原始实验输出逐字节复现。V3 用 Verlet 离散旋转角 2 asin(h/2) 校正第八次事件的时钟，分离累计频率误差。四个步长的中位绝对误差缩小 48.14 至 49.27 倍，剩余误差仍包含初始相位与振幅误差。这一事后诊断只针对单位频率振子。运行 `python crossing.py phase-control`。[数值明细](evidence/phase-control.json)
+
+[独立复验](../_lab/batches/20261201-af1d1e5384/reviews/P01-final.md) · [本批运行验证](../_lab/batches/20261201-af1d1e5384/verification.md) · [批次交付报告](../_lab/batches/20261201-af1d1e5384/report.md)

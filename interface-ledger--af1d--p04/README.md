@@ -61,3 +61,5 @@ The implementation and synthetic data were written for this repository. The comp
 ### 精度边界与网格相位
 
 V2 在回调前验证两个高斯节点严格位于面板内部且彼此不同。临近 1 的一至两个浮点间隔宽的面板现在给出精度限制错误，避免因为采样跳变端点造成半质量偏差。十个测试包含该反例及原始表格逐字节复现。V3 将 78 个界面移到 70 等分网格最近的边界，重新执行相同的四种算法和 140 次评估。原始约 603 倍收益在这组对照中变为 11.51 倍，均匀与界面对齐均匀算法的中位误差均为 2.48999e−5。自行运行 `python ledger.py phase-control` 可复现，研究结论只适用于所述网格相位。[分项结果](evidence/phase-control.json)
+
+[独立复验](../_lab/batches/20261201-af1d1e5384/reviews/P04-final.md) · [本批运行验证](../_lab/batches/20261201-af1d1e5384/verification.md) · [批次交付报告](../_lab/batches/20261201-af1d1e5384/report.md)

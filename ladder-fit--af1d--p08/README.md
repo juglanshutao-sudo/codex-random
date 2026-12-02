@@ -77,3 +77,5 @@ python3 ladder_fit.py examples/thermal.json examples/thermal.csv --json
 以上参照基于公开页面及手册，复算和测试使用本项目的本地 CLI。
 
 [验收约定](evidence/acceptance.md) · [评审处理和深化记录](evidence/revisions.md) · [测试及推导复核](tests/test_corners.py) · [许可证](LICENSE)
+
+[独立复验](../_lab/batches/20261201-af1d1e5384/reviews/P08-final.md) · [本批运行验证](../_lab/batches/20261201-af1d1e5384/verification.md) · [批次交付报告](../_lab/batches/20261201-af1d1e5384/report.md)

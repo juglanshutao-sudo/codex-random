@@ -91,3 +91,5 @@ python burr.py edition examples/transit-zh.json --width 413 --seed 809 --dpi 180
 - 国家美术馆对约翰·马丁试印的描述指出，一束光从厚云的缺口落向人物。灯塔作品把单束光放在水平海岸上，把盐雾、光束和灯室反光分到不同状态，读者能看到亮部逐次出现。画面及程序蒙版均为本项目原创。[Joshua Commanding the Sun to Stand Still](https://www.nga.gov/artworks/124846-joshua-commanding-sun-stand-still)
 
 可复查的验收、试片和运行记录见 [V0](evidence/V0.md)、[V1](evidence/V1.md)、[V2 字体修复](evidence/V2.md)、[V3 同位试印比较](evidence/V3.md)和[灯塔印次清单](evidence/low-water-edition.json)。代码、配方与原创样张采用 [MIT License](LICENSE)。NumPy 使用 BSD-3-Clause 许可证，Pillow 使用 HPND 许可证，按各自发行包保留原许可。
+
+[独立复验](../_lab/batches/20261201-af1d1e5384/reviews/P10-final.md) · [本批运行验证](../_lab/batches/20261201-af1d1e5384/verification.md) · [批次交付报告](../_lab/batches/20261201-af1d1e5384/report.md)
