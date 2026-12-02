@@ -1,10 +1,11 @@
 """LicenseFork: evaluate SPDX 2.x package expressions against explicit local rules."""
 import argparse
 import gzip
+import hashlib
 import json
 import re
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 DATA = json.loads(Path(__file__).with_name("spdx-ids.json").read_text(encoding="utf-8"))
@@ -113,16 +114,37 @@ class Parser:
         return leaf(atom, start, end, known)
 
 
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def custom_ref(atom):
+    base = atom.split(" WITH ", 1)[0]
+    return base if REF.fullmatch(base) else None
+
+
 def make_policy(data):
     if not isinstance(data, dict) or set(data) - set(STATUSES):
         raise ValueError("policy must be an object containing only allow, review, deny arrays")
     rules = {}
     for status in STATUSES:
         entries = data.get(status, [])
-        if not isinstance(entries, list) or any(not isinstance(x, str) for x in entries):
-            raise ValueError(f"{status} must be an array of expression strings")
+        if not isinstance(entries, list):
+            raise ValueError(f"{status} must be an array")
         for index, entry in enumerate(entries):
             path = f"/{status}/{index}"
+            namespace, text_hash = "", ""
+            if isinstance(entry, dict):
+                if set(entry) != {"atom", "documentNamespace", "extractedTextSha256"}:
+                    raise ValueError(f"{path} needs atom, documentNamespace and extractedTextSha256")
+                namespace, text_hash = entry["documentNamespace"], entry["extractedTextSha256"]
+                if not isinstance(namespace, str) or not namespace.strip():
+                    raise ValueError(f"{path} needs a nonempty documentNamespace")
+                if not isinstance(text_hash, str) or not re.fullmatch(r"[a-f0-9]{64}", text_hash):
+                    raise ValueError(f"{path} needs a lowercase SHA-256 digest")
+                entry = entry["atom"]
+            if not isinstance(entry, str):
+                raise ValueError(f"{path} needs an expression string")
             try:
                 node = Parser(entry).parse()
             except Problem as exc:
@@ -130,29 +152,79 @@ def make_policy(data):
             if node["kind"] != "atom" or not node["known"]:
                 raise ValueError(f"{path} needs one known license, exact WITH pair, or LicenseRef")
             atom = node["atom"]
-            if atom in rules:
-                raise ValueError(f"repeated policy atom {atom} in {path} and {rules[atom][1]}")
-            rules[atom] = (status, path)
+            if namespace and not (custom_ref(atom) or "").startswith("LicenseRef-"):
+                raise ValueError(f"{path}: binding requires a local LicenseRef")
+            key = (atom, namespace, text_hash)
+            if key in rules:
+                raise ValueError(f"repeated policy atom {atom} in {path} and {rules[key][1]}")
+            rules[key] = (status, path)
     return rules
 
 
-def evaluate(node, rules):
+def document_context(doc):
+    namespace = doc.get("documentNamespace")
+    refs = defaultdict(list)
+    infos = doc.get("hasExtractedLicensingInfos")
+    if isinstance(infos, list):
+        for index, info in enumerate(infos):
+            if isinstance(info, dict) and isinstance(info.get("licenseId"), str):
+                refs[info["licenseId"]].append((index, info.get("extractedText")))
+    return namespace if isinstance(namespace, str) else None, refs
+
+
+def custom_rule(node, rules, context, ref):
+    ns, definitions = context if context is not None else (None, {})
+    entries = definitions.get(ref, [])
+    node["binding"] = {"documentNamespace": ns, "licenseId": ref}
+    if ref.startswith("DocumentRef-"):
+        return None, "external LicenseRef document unresolved"
+    if context is None:
+        return None, "LicenseRef requires SBOM context"
+    if not ns or not ns.strip():
+        return None, "missing documentNamespace for LicenseRef"
+    if len(entries) != 1:
+        return None, "missing LicenseRef definition" if not entries else "duplicate LicenseRef definitions"
+    index, content = entries[0]
+    node["binding"]["textPointer"] = f"/hasExtractedLicensingInfos/{index}/extractedText"
+    if not isinstance(content, str) or not content.strip():
+        return None, "missing extractedText for LicenseRef"
+    try:
+        text_hash = digest(content.encode("utf-8"))
+    except UnicodeEncodeError:
+        return None, "extractedText contains an invalid Unicode scalar"
+    node["binding"]["extractedTextSha256"] = text_hash
+    rule = rules.get((node["atom"], ns, text_hash))
+    if rule:
+        return rule, "matched documentNamespace and extractedText hash"
+    unbound = rules.get((node["atom"], "", ""))
+    if unbound and unbound[0] == "review":
+        return unbound, "explicit review for LicenseRef"
+    return None, "no exact policy binding for documentNamespace and extractedText hash"
+
+
+def evaluate(node, rules, context=None):
     kind = node["kind"]
     if kind == "atom":
         atom = node["atom"]
-        if atom in rules:
-            node["status"], node["rule"] = rules[atom]
-            node["reason"] = "explicit policy"
+        ref = custom_ref(atom)
+        if ref:
+            rule, reason = custom_rule(node, rules, context, ref)
         else:
-            node["status"] = "review"
-            if node["special"]:
-                node["reason"] = "SPDX package field states " + atom
+            rule = rules.get((atom, "", ""))
+            if rule:
+                reason = "explicit policy"
+            elif node["special"]:
+                reason = "SPDX package field states " + atom
             elif not node["known"]:
-                node["reason"] = "unrecognized identifier in pinned SPDX list"
+                reason = "unrecognized identifier in pinned SPDX list"
             else:
-                node["reason"] = "no exact policy rule"
+                reason = "no exact policy rule"
+        node["reason"] = reason
+        node["status"] = "review"
+        if rule:
+            node["status"], node["rule"] = rule
         return node["status"]
-    statuses = [evaluate(child, rules) for child in node["children"]]
+    statuses = [evaluate(child, rules, context) for child in node["children"]]
     if kind == "OR":
         node["status"] = max(statuses, key=STATUSES.index)
         node["selectable"] = [i for i, s in enumerate(statuses) if s == "allow"]
@@ -172,13 +244,13 @@ def witnesses(node):
     return [atom for child in children for atom in witnesses(child)]
 
 
-def assess(source, rules):
+def assess(source, rules, context=None):
     row = {"expression": source}
     try:
         root = Parser(source).parse()
     except Problem as exc:
         return {**row, "status": "error", "reason": exc.message, "span": exc.span}
-    status = evaluate(root, rules)
+    status = evaluate(root, rules, context)
     return {**row, "status": status, "proof": root,
             "witness": witnesses(root) if status == "allow" else []}
 
@@ -192,29 +264,61 @@ def unique_object(pairs):
     return obj
 
 
-def read_json(path):
+def read_input(path):
     opener = gzip.open if str(path).endswith(".gz") else open
     with opener(path, "rb") as stream:
-        return json.load(stream, object_pairs_hook=unique_object)
+        data = stream.read()
+    return json.loads(data, object_pairs_hook=unique_object), digest(data)
+
+
+def read_json(path):
+    return read_input(path)[0]
+
+
+def load_policy(path):
+    data, source_hash = read_input(path)
+    rules = make_policy(data)
+    normalized = [[*key, value[0]] for key, value in sorted(rules.items())]
+    normalized_bytes = json.dumps(normalized, ensure_ascii=True, separators=(",", ":")).encode("ascii")
+    return rules, {"inputSha256": source_hash, "effectiveSha256": digest(normalized_bytes)}
 
 
 def batch(doc, field, rules):
     if (not isinstance(doc, dict) or doc.get("spdxVersion") not in
             ("SPDX-2.2", "SPDX-2.3") or not isinstance(doc.get("packages"), list)):
         raise ValueError("expected an SPDX-2.2 or SPDX-2.3 document with a packages array")
+    context = document_context(doc)
+    ids = Counter()
+    if isinstance(doc.get("SPDXID"), str):
+        ids[doc["SPDXID"]] += 1
+    for collection in ("packages", "files", "snippets"):
+        records = doc.get(collection)
+        if isinstance(records, list):
+            ids.update(record["SPDXID"] for record in records
+                       if isinstance(record, dict) and isinstance(record.get("SPDXID"), str))
     rows = []
     for i, pkg in enumerate(doc["packages"]):
         row = {"pointer": f"/packages/{i}/{field}", "field": field}
         if not isinstance(pkg, dict):
             row.update(status="error", reason="invalid package record")
         else:
-            row.update(package=pkg.get("name"), spdx_id=pkg.get("SPDXID"))
-            if field not in pkg:
+            name, spdx_id = pkg.get("name"), pkg.get("SPDXID")
+            row.update(package=name, spdx_id=spdx_id)
+            issues = []
+            if not isinstance(name, str) or not name.strip():
+                issues.append("missing or invalid name")
+            if not isinstance(spdx_id, str) or not re.fullmatch(r"SPDXRef-[A-Za-z0-9.-]+", spdx_id):
+                issues.append("missing or invalid SPDXID")
+            elif ids[spdx_id] > 1:
+                issues.append("duplicate SPDXID")
+            if issues:
+                row.update(status="error", reason=", ".join(issues))
+            elif field not in pkg:
                 row.update(status="review", reason="package field absent")
             elif not isinstance(pkg[field], str):
                 row.update(status="error", reason="expected a string field")
             else:
-                row.update(assess(pkg[field], rules))
+                row.update(assess(pkg[field], rules, context))
         rows.append(row)
     return rows
 
@@ -244,18 +348,24 @@ def main(argv=None):
     p.add_argument("--explain", action="store_true", help="print every proof node")
     args = p.parse_args(argv)
     try:
-        rules = make_policy(read_json(args.policy))
+        rules, policy_info = load_policy(args.policy)
+        provenance = {"policy": policy_info}
         if args.mode == "expr":
+            provenance["expressionSha256"] = digest(args.source.encode("utf-8"))
             rows = [assess(args.source, rules)]
         else:
-            rows = batch(read_json(args.source), args.field, rules)
+            doc, source_hash = read_input(args.source)
+            rows = batch(doc, args.field, rules)
+            provenance["document"] = {"inputSha256": source_hash, "documentNamespace": doc.get("documentNamespace"),
+                                      "SPDXID": doc.get("SPDXID"), "name": doc.get("name"),
+                                      "spdxVersion": doc["spdxVersion"], "field": args.field}
     except (ValueError, OSError, EOFError, RecursionError) as exc:
         print(f"licensefork: {exc}", file=sys.stderr)
         return 2
     counts = Counter(r["status"] for r in rows)
     if args.json:
         print(json.dumps({"spdxList": DATA["sourceVersion"], "rows": rows,
-                          "counts": counts}, indent=2, ensure_ascii=False))
+                          "provenance": provenance, "counts": counts}, indent=2, ensure_ascii=True))
     else:
         for row in rows:
             package = " ".join(str(row[k]) for k in ("package", "spdx_id", "pointer") if k in row)

@@ -60,7 +60,7 @@ class PolicyTest(unittest.TestCase):
     def test_custom_ref_and_plus(self):
         ref = "DocumentRef-other:LicenseRef-123.A"
         rules = lf.make_policy({"allow": [ref, "CDDL-1.0+"]})
-        self.assertEqual(lf.assess(ref, rules)["status"], "allow")
+        self.assertEqual(lf.assess(ref, rules)["status"], "review")
         self.assertEqual(lf.assess(ref.lower(), rules)["status"], "error")
         self.assertEqual(lf.assess("CDDL-1.0", rules)["status"], "review")
 
@@ -100,6 +100,8 @@ class CommandTest(unittest.TestCase):
     def test_continue_after_bad_package(self):
         doc = {"spdxVersion": "SPDX-2.3", "packages": [{"licenseDeclared": 2},
                {"licenseDeclared": "BSD-3-Clause OR"}, {}, {"licenseDeclared": "MIT"}]}
+        for i, row in enumerate(doc["packages"]):
+            row.update(name=f"pkg-{i}", SPDXID=f"SPDXRef-{i}")
         with tempfile.TemporaryDirectory() as temp:
             f = Path(temp) / "doc.json"
             f.write_text(json.dumps(doc))

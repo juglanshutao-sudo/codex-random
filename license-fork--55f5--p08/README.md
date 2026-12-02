@@ -18,11 +18,23 @@ python3 licensefork.py sbom examples/Python-3.13.2.tgz.spdx.json.gz --field lice
 
 策略 JSON 支持 allow、deny、review 三个数组，任何数组都可省略。每个条目只能是一项已知许可证、已知的精确 WITH 组合，或用户定义的 LicenseRef。重复、冲突、拼错的官方标识或把 OR 写进策略条目均会使加载失败。示例策略仅代表一套演示选择。
 
-- 采用 SPDX 许可证表 3.26.0 的 680 个许可证标识和 77 个例外标识。官方标识在查表时忽略大小写，运算符大写。LicenseRef 标识保留大小写，用户应只在自己审核的文档范围内复用这类规则。
+- 采用 SPDX 许可证表 3.26.0 的 680 个许可证标识和 77 个例外标识。官方标识在查表时忽略大小写，运算符大写。LicenseRef 标识保留大小写；批量审核依据命名空间和提取文字的 SHA-256 精确定位定义。
 - 优先级从高到低为紧贴标识的 `+`、`WITH`、`AND`、`OR`，括号可分组。含 `+` 的标识与其基础项分别匹配。完整 WITH 组合独立匹配。普通许可上的 allow 或 deny 都不会自动延伸至包含例外的组合。
 - 以 deny < review < allow 排序。AND 取所有子项中的最低等级，OR 取最高等级。OR 保存所有可选直接子项的零基索引，并在多项可选时记录源顺序最前的一项。将此规则递归应用于已选择的分支可得到一个具体方案；整棵树同时保留其余选择。无需枚举 AND 之内多个 OR 的笛卡尔积。
 - 未知标识、无规则的已知标识、显式 review、独立的 NONE 或 NOASSERTION 都有可区分的理由。非法语法单独报 error。字符坐标从零开始、右端开区间，EOF 的空范围定位缺少的操作数。批量 JSON 报告保存包的 SPDXID、名称和字段 JSON Pointer。
 - 最多读取每条表达式 65536 个字符、8192 个 token、48 层括号。SBOM JSON 一次性读入内存。只审核包表选定字段，未解析外部文档、许可内容或依赖关系；空包表返回空计数和退出码 0。
+
+## 跨文档复核
+
+包名必须是非空字符串；SPDXID 必须符合 SPDXRef 语法且在包、文件、片段和文档标识中唯一。有歧义的包标记为 error，其他包仍会审核。JSON 的 provenance 保存文档元信息、选定字段和原输入字节的 SHA-256（gzip 取解压后的完整字节）。同时保存原策略字节散列及规范化策略散列；后者对按原子、命名空间、文字散列排序的四元组 [atom, namespace, text hash, status] 使用紧凑、ASCII 转义的 JSON 数组编码，然后计算 SHA-256。重排数组或改变官方标识大小写会保留规范化散列，原始文件散列及 rule 指针仍能区分具体版本。
+
+带有 LicenseRef 的 allow 或 deny 需在对应数组内使用对象。例如，先用未绑定策略运行并查看叶子的 binding，从该指针复核原始 extractedText 后，再显式录入决定：
+
+```json
+{"allow":[{"atom":"LicenseRef-Internal","documentNamespace":"urn:example:release-7","extractedTextSha256":"2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"}]}
+```
+
+上例散列对应单字符 x 的 UTF-8 字节。提取文字中的换行和空格都计入散列。换命名空间、换文字、缺少或重复定义、只有未绑定的历史 allow/deny 字符串、独立表达式没有文档、外部 DocumentRef 均留下 review 原因。对于含未知项的 OR，已知允许分支仍可独立提供凭证。未绑定的字符串 review 可标记显式人工复核。
 
 ## 使用场景与参考差距
 

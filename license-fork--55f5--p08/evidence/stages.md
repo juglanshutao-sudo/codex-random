@@ -26,3 +26,9 @@ Original source SHA-256 before local transformations:
 | [SPDX v3.26.0 exceptions.json](https://raw.githubusercontent.com/spdx/license-list-data/v3.26.0/json/exceptions.json) | 0e087a8e8a525cc09239f1a839225f8183d052c8905730be7a1d73199f2339f8 |
 
 Limits: one policy per invocation, no dependency diff or artifact/license-text inspection. Custom LicenseRef policy rules are scoped operationally by the caller; SPDX 3 documents and tag:value input are outside this version.
+
+## V2 — close reviewer findings on package and policy identity (2026-12-02)
+
+Reproduced both findings before editing: two contradictory extracted definitions in different namespaces, a nameless row and two duplicated SPDXIDs all received allow. Added two-pass identifier counts across the document, packages, files and snippets; invalid entities are reported separately with original field pointers. Added namespace and extracted UTF-8 text hashes to custom policy bindings, and attached document, raw policy and effective policy digests to the JSON receipt. Original official ID and compound selection semantics are preserved. All unresolvable or unbound custom IDs are review, including external references and standalone expression input.
+
+Regression command: `python3 -B -m unittest -v` — 15/15 passed. `python3 -B -m unittest -v test_provenance` separately exercises eight package records, all seven binding cases including modified text in the same namespace, exact WITH policy on a custom reference, raw and effective policy hashes, and the published source hash. The ordinary published 25-package output remains 1 allow and 24 review. The V1 mixed-field fixture now supplies valid package identities so its original field errors remain independently exercised. External documents are not fetched; unresolved references explicitly return review. Full SPDX schema validation is outside this identity audit.
