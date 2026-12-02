@@ -32,23 +32,50 @@ function raw(mode, index, mirror=false, miniature=false){
   }
   ctx.putImageData(data,0,0);return c;
 }
-function makeSheet(mode,index=0,mirror=false){
-  const img=raw(mode,index,mirror),w=img.width,h=img.height;
-  const scale=Math.max(w,h)/820;
-  const pad=Math.ceil(34*scale), bottom=Math.ceil(45*scale);
-  const c=canvas(w+pad*2,h+pad+bottom),g=c.getContext("2d");
-  g.fillStyle=mode==="plate"?"white":paper;g.fillRect(0,0,c.width,c.height);g.drawImage(img,pad,pad);
-  g.strokeStyle="#222";g.lineWidth=Math.max(1,1.3*scale);
-  const arm=6*scale, offset=14*scale;
-  for(const x of [pad-offset,w+pad+offset])for(const y of [pad-offset,h+pad+offset]){
-    g.beginPath();g.moveTo(x-arm,y);g.lineTo(x+arm,y);g.moveTo(x,y-arm);g.lineTo(x,y+arm);g.stroke();
+function makeSheet(mode, index = 0, mirror = false, forPrint = false) {
+  const image = raw(mode, index, mirror);
+  // Decouple physical registration margins from the number of original pixels.
+  const originalEdge = Math.max(image.width, image.height);
+  const enlargement = Math.max(1, (forPrint ? 820 : 160) / originalEdge);
+  const width = Math.round(image.width * enlargement);
+  const height = Math.round(image.height * enlargement);
+  const scale = Math.max(width, height) / 820;
+  const pad = Math.ceil(34 * scale);
+  const bottom = Math.ceil(45 * scale);
+  const sheetWidth = Math.max(width + 2 * pad, Math.round(420 * scale));
+  const left = Math.floor((sheetWidth - width) / 2);
+  const sheet = canvas(sheetWidth, height + pad + bottom);
+  const ctx = sheet.getContext("2d");
+  ctx.fillStyle = mode === "plate" ? "white" : paper;
+  ctx.fillRect(0, 0, sheet.width, sheet.height);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(image, left, pad, width, height);
+  ctx.strokeStyle = "#222";
+  ctx.lineWidth = Math.max(1, 1.3 * scale);
+  const arm = 6 * scale, offset = 14 * scale;
+  for (const x of [left - offset, left + width + offset]) {
+    for (const y of [pad - offset, pad + height + offset]) {
+      ctx.beginPath();
+      ctx.moveTo(x - arm, y);
+      ctx.lineTo(x + arm, y);
+      ctx.moveTo(x, y - arm);
+      ctx.lineTo(x, y + arm);
+      ctx.stroke();
+    }
   }
-  const baseline=h+pad+bottom*.65;
-  g.fillStyle="#323a36";g.font="bold "+Math.max(1,10*scale)+"px monospace"; g.textBaseline="middle";
-  const l=mode==="plate"?"PLATE "+String(index+1).padStart(2,"0")+" / "+inks[index].name.toUpperCase():"PULLPROOF / "+(mode==="shift"?"OFFSET PROOF":"COMPOSITE PROOF");
-  g.fillText(l,pad,baseline,w*.50);
-  g.textAlign="right";g.fillText(mode==="plate"?(mirror?"MIRRORED BLOCK FACE":"PRINT FACE")+" / BLACK = KEEP":name.toUpperCase(),w+pad,baseline,w*.45);
-  return c;
+  const baseline = height + pad + bottom * .65;
+  const labelWidth = sheetWidth - 2 * pad;
+  ctx.fillStyle = "#323a36";
+  ctx.font = "bold " + Math.max(1, 10 * scale) + "px monospace";
+  ctx.textBaseline = "middle";
+  const label = mode === "plate"
+    ? "PLATE " + String(index + 1).padStart(2, "0") + " / " + inks[index].name.toUpperCase()
+    : "PULLPROOF / " + (mode === "shift" ? "OFFSET PROOF" : "COMPOSITE PROOF");
+  ctx.fillText(label, pad, baseline, labelWidth * .50);
+  ctx.textAlign = "right";
+  const note = mode === "plate" ? (mirror ? "MIRRORED BLOCK FACE" : "PRINT FACE") + " / BLACK = KEEP" : name.toUpperCase();
+  ctx.fillText(note, sheetWidth - pad, baseline, labelWidth * .45);
+  return sheet;
 }
 function preview(){
   const c=makeSheet(view,active),prev=$("preview");
@@ -71,7 +98,7 @@ function renderRack(){
     line.querySelector(".inkNum").textContent=String(i+1).padStart(2,"0");
     line.querySelector("b").textContent=ink.name; const input=line.querySelector("input");
     input.value=ink.color;input.setAttribute("aria-label","Ink "+(i+1)+" transmission colour");
-    input.onchange=()=>{ink.color=input.value; ink.name="Custom "+(i+1);$("set").value="custom";refresh();};
+    input.onchange=()=>{ink.color=input.value; ink.name="Custom "+(i+1);$("set").value="custom";refresh();document.querySelectorAll(".inkColor input")[i].focus();};
     line.querySelector("small").textContent=ink.color.toUpperCase();$("inkList").append(line);
     const b=document.createElement("button");b.className="plateButton";
     const thumb=canvas(118,70), art=raw("plate",i,false,true),tc=thumb.getContext("2d");
@@ -174,7 +201,7 @@ function dimensionsAtScale() {
 function masterPages() {
   const fragment = document.createDocumentFragment();
   for (let i = 0; i < inks.length; i++) {
-    const sheet = makeSheet("plate", i, true);
+    const sheet = makeSheet("plate", i, true, true);
     const section = document.createElement("section");
     section.className = "masterPage";
     const heading = document.createElement("h2");
@@ -183,7 +210,7 @@ function masterPages() {
     note.textContent = "Plate " + (i + 1) + " of " + inks.length + " · Mirrored block face · Keep black, carve white.";
     const img = new Image();
     img.alt = "Mirrored " + inks[i].name + " relief mask with registration marks";
-    img.style.width = (sheet.width * longEdge / Math.max(source.width, source.height)).toFixed(4) + "mm";
+    img.style.width = (sheet.width * longEdge / Math.max(820, source.width, source.height)).toFixed(4) + "mm";
     img.src = sheet.toDataURL("image/png");
     const ruler = document.createElement("div");
     ruler.className = "scaleBar";

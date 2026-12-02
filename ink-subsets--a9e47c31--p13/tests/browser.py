@@ -42,11 +42,39 @@ with sync_playwright() as p:
     page.get_by_label("X (px)").press("Tab")
     assert page.locator("#preview").evaluate("(c)=>c.toDataURL()")!=original
     page.locator("#export").click()
+    page.locator("#longEdge").fill("180")
+    assert page.locator("#folio").is_disabled()
+    page.locator("#longEdge").fill("145")
+    assert "145.0 × 88.4 mm" in page.locator("#physicalHint").inner_text()
+    with page.expect_download() as event:
+        page.locator("#folio").click()
+    folio = Path(event.value.path()).read_text()
+    assert "data:image/png;base64," in folio and "<script" not in folio
+    other = browser.new_page()
+    other.set_content(folio)
+    assert other.locator(".masterPage").count() == 3
+    assert other.locator("img").evaluate_all("(imgs)=>imgs.every(i=>i.complete && i.naturalWidth>800)")
+    assert len({other.locator("img").nth(i).get_attribute("style") for i in range(3)})==1
+    import fitz
+    folio_pdf = other.pdf(prefer_css_page_size=True)
+    with fitz.open(stream=folio_pdf, filetype="pdf") as pdf:
+        assert len(pdf)==3
+        for i,pdf_page in enumerate(pdf):
+            assert "25 mm" in pdf_page.get_text() and f"Plate {i+1} of 3" in pdf_page.get_text()
+            images=pdf_page.get_image_info()
+            assert len(images)==1
+            width_mm=(images[0]["bbox"][2]-images[0]["bbox"][0])*25.4/72
+            assert abs(width_mm-888*145/820)<.25
+    if args.stage=="v3":
+        (out/"tidal-heron-folio.pdf").write_bytes(folio_pdf)
+    other.close()
     with page.expect_download() as event:
         page.locator("#saveProject").click()
     project=Path(event.value.path())
+    if args.stage=="v3":
+        (out/"tidal-heron-offset.pullproof").write_bytes(project.read_bytes())
     data=json.loads(project.read_text())
-    assert data["shifts"][1]==[12,0] and data["source"].startswith("data:image/png;base64,")
+    assert data["longEdge"]==145 and data["shifts"][1]==[12,0] and data["source"].startswith("data:image/png;base64,")
     with page.expect_download() as event:
         page.locator("#platePng").click()
     img=Image.open(event.value.path())
@@ -54,6 +82,8 @@ with sync_playwright() as p:
     with page.expect_download() as event:
         page.locator("#proofPng").click()
     assert Image.open(event.value.path()).size==img.size
+    if args.stage=="v3":
+        (out/"tidal-heron-offset.png").write_bytes(Path(event.value.path()).read_bytes())
     page.locator("#close").click()
     page.locator("#set").select_option("ochre")
     assert page.locator(".plateButton").count()==2 and page.locator("#swatches button").count()==4
@@ -68,11 +98,39 @@ with sync_playwright() as p:
     page.locator("#sourceFile").set_input_files({"name":"portrait.png","mimeType":"image/png","buffer":data.getvalue()})
     page.wait_for_function("document.getElementById('title').textContent==='portrait'")
     assert "1000 × 300" in page.locator("#dimensions").inner_text()
+    fixture=BytesIO()
+    chess=Image.new("RGB",(4,4))
+    chess.putdata([((255,255,255) if (x+y)%2 else (0,0,0)) for y in range(4) for x in range(4)])
+    chess.save(fixture,"PNG")
+    page.locator("#sourceFile").set_input_files({"name":"tiny.png","mimeType":"image/png","buffer":fixture.getvalue()})
+    page.wait_for_function("document.getElementById('title').textContent==='tiny'")
+    page.locator("#export").click()
+    page.locator("#longEdge").fill("170")
+    with page.expect_download() as event:
+        page.locator("#folio").click()
+    tiny_folio=browser.new_page()
+    tiny_folio.set_content(Path(event.value.path()).read_text())
+    with fitz.open(stream=tiny_folio.pdf(prefer_css_page_size=True), filetype="pdf") as pdf:
+        assert len(pdf)==3
+        for pdf_page in pdf:
+            image_info=pdf_page.get_image_info()[0]
+            width_mm=(image_info["bbox"][2]-image_info["bbox"][0])*25.4/72
+            assert 183.7 < width_mm < 184.6
+            scale=width_mm/image_info["width"]
+            assert abs(820*scale-170)<.25
+    tiny_folio.close()
+    page.evaluate("window.print=()=>{document.body.dataset.printed='yes'}")
+    page.locator("#print").click()
+    page.wait_for_function("document.body.dataset.printed==='yes'")
+    with fitz.open(stream=page.pdf(prefer_css_page_size=True),filetype="pdf") as pdf:
+        assert len(pdf)==3 and all("25 mm" in p.get_text() for p in pdf)
     page.locator("#guide").click(); page.locator("#restoreDemo").click()
+    page.reload()
+    page.wait_for_function("document.getElementById('preview').width>400")
     page.set_viewport_size({"width":390,"height":844})
     page.screenshot(path=out/f"{args.stage}-mobile.png",full_page=True)
     assert page.evaluate("document.documentElement.scrollWidth===innerWidth")
     assert not errors, errors
     browser.close()
 server.server_close()
-print("Browser passed: local HTTP launch, plates, shift, PNGs, reopened project, invalid-file recovery, imported PNG downsample, mobile width.")
+print("Browser passed: import, plate masks, offset, proof/master PNGs, reopened project, invalid-file preservation, downsample, offline folio, 4×4 input at 170 mm, PDF dimensions, print command and mobile width.")

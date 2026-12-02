@@ -536,7 +536,7 @@ h1 span {
 
 #status {
   font-size:13px;
-  margin:15px 0 0;
+  margin:0 0 12px;
   color:var(--accent);
 }
 
@@ -792,3 +792,12 @@ dialog p b {
   opacity:.65;
 }
 
+
+#status:empty {
+  display: none;
+}
+
+.bench .registration {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}

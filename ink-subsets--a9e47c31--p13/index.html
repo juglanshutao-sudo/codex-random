@@ -11,9 +11,11 @@
 <main>
 <div class="intro"><div><div class="eyebrow">PRINTMAKER’S WORKBENCH</div><h1>Separation studio<span>.</span></h1></div><div class="actions"><button id="import" class="button secondary"><i class="actionIcon uploadIcon" aria-hidden="true"></i> Import artwork</button><button id="export" class="button primary"><i class="actionIcon downloadIcon" aria-hidden="true"></i> Export sheets</button></div></div>
 <input id="sourceFile" type="file" accept="image/png,image/jpeg,image/webp,.pullproof,.json" hidden>
+<p role="status" id="status"></p>
 <div class="studio">
 <section class="bench" aria-label="Proof bench">
 <div class="benchTop"><div class="eyebrow"><i class="dot"></i> PROOF BENCH</div><div class="tabs" aria-label="Proof view"><button data-view="composite" aria-pressed="true">Composite</button><button data-view="plate" aria-pressed="false">Plate</button><button data-view="shift" aria-pressed="false">Offset</button></div></div>
+<section id="registration" class="registration" hidden><div><div class="eyebrow">MISREGISTRATION TEST</div><h2>Plate offsets</h2><p>Shift each plate in source pixels. The carving masters stay aligned.</p></div><div id="shifts"></div><button class="button secondary" id="resetShifts">Zero offsets</button></section>
 <div class="mount"><canvas id="preview" aria-label="Composite proof of the artwork"></canvas></div>
 <div class="caption"><div><p class="eyebrow" id="proofLabel">COMPOSITE PROOF</p><h2 id="title"></h2></div><div class="dimensions" id="dimensions"></div></div>
 </section>
@@ -25,9 +27,7 @@
 <section class="mixSection"><div class="mixTitle"><h3>Overprint palette</h3><span id="countMix"></span></div><div id="swatches"></div><p class="hint" id="mixDescription">Includes bare paper and every ink overlap.</p></section>
 </aside>
 </div>
-<section id="registration" class="registration" hidden><div><div class="eyebrow">MISREGISTRATION TEST</div><h2>Plate offsets</h2><p>Shift each plate in source pixels. The carving masters stay aligned.</p></div><div id="shifts"></div><button class="button secondary" id="resetShifts">Zero offsets</button></section>
 <section class="plates"><div class="platesHeading"><div><div class="eyebrow">RELIEF MASKS</div><h2>Plate drawer</h2></div><span class="muted">Select a plate to inspect its raised areas.</span></div><div id="plateList"></div></section>
-<p role="status" id="status"></p>
 </main>
 <dialog id="dialog"><div class="dialogHead"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="dialogBody"></div></dialog>
 <div id="printArea"></div>
