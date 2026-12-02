@@ -15,7 +15,7 @@
 | P07 | [Gradient Card · 扩散梯度采集核对卡](../../../gradient-card--7e91ac--p07/README.md) | 实用软件 | 联合核对 b 值、三行 b 向量长度、逐卷范数和阈值分壳并保留卷号 | [实测](../../../gradient-card--7e91ac--p07/evidence/protocol-mismatch.txt) | [1 人](../../../gradient-card--7e91ac--p07/reviews/README.md) |
 | P08 | [Hydrometer Book｜发酵比重记录簿](../../../hydrometer-book--7e91ac--p08/README.md) | 实用软件 | 以校准系数及初始、当前折射糖度计算发酵后校正比重，传播仪器测量区间并比对可选实测密度 | [实测](../../../hydrometer-book--7e91ac--p08/evidence/curves.png) | [1 人](../../../hydrometer-book--7e91ac--p08/reviews/README.md) |
 | P09 | 进行中 | | | | |
-| P10 | 进行中 | | | | |
+| P10 | [河口守望 · The Estuary](../../../mirror-chamber--7e91ac--p10/README.md) | 视觉艺术 | 追踪射线在三角镜室的逐次反射直至命中有色物体，生成反射阶数分层印样 | [实测](../../../mirror-chamber--7e91ac--p10/evidence/estuary/edition.png) | [1 人](../../../mirror-chamber--7e91ac--p10/reviews/README.md) |
 | P11 | [Boolean Cofactor · 给等值比较器排变量](../../../boolean-cofactor--7e91ac--p11/README.md) | 基础系统 | 以 Shannon 分解和唯一表构建有序简约决策图，产生异或反例和逐层宽度，支持指定顺序及小规模最优序枚举 | [实测](../../../boolean-cofactor--7e91ac--p11/evidence/fixed.json) | [1 人](../../../boolean-cofactor--7e91ac--p11/reviews/README.md) |
 | P12 | 进行中 | | | | |
 | P13 | 进行中 | | | | |
@@ -23,7 +23,7 @@
 | P15 | 进行中 | | | | |
 | P16 | 进行中 | | | | |
 
-具备项目验收记录的槽位 10/16，探索 4 项，有需求依据 4 项。
+具备项目验收记录的槽位 11/16，探索 4 项，有需求依据 4 项。
 角色按项目区分。主智能体协调登记、派单、冻结版本与集成。每项的负责人、评审者、检查范围和局限均收录于项目目录。
 
 ## 从哪里开始
