@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261201-228c491e5f",
+  "project_id": "20261201-228c491e5f-P14",
+  "slot": "P14",
+  "owner_agent": "/root/p14",
+  "project_path": "roll-inspect--228c491e5f--p14",
+  "title": "布卷验收图",
+  "category": "C",
+  "purpose": "纺织收货员逐卷定位疵点并复核验收",
+  "core_mechanism": "按实际幅宽长度归一化四分制疵点记录、合并逐卷和批次验收",
+  "exploratory": false,
+  "demand_driven": true,
+  "version": "V3",
+  "status": "研发与独立复验通过",
+  "research_validated": true,
+  "review": "reviews/README.md",
+  "demo": "evidence/sample-print.pdf",
+  "run": "python roll_inspect.py examples/lot.json examples/defects.csv --contract examples/contract.json --out receiving-27",
+  "verified_revision": "8ac021e239acd85bafe08a56f236c4679ba216bb",
+  "independent_reviewers": [
+    "/root/systems_review"
+  ]
+}
