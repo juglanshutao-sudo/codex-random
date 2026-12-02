@@ -1,0 +1,26 @@
+{
+  "profile": "calendar-buckets-v1",
+  "identity": "same-package",
+  "as_of": "2024-03-15",
+  "start": "2023-12-01",
+  "end": "2024-03-15",
+  "inputs": {
+    "old": {
+      "filename": "scenario-old.tsv",
+      "sha256": "a21e5ecd1fe0a7add81ca29755b0fb721ffb2eb74a6197c16f6e45959f3416ba",
+      "rows": 5
+    },
+    "new": {
+      "filename": "scenario-new.tsv",
+      "sha256": "1367630aa79864b32d9fbd9588f3a3b17221ed07aab07555813a34a66b0ecb8e",
+      "rows": 6
+    }
+  },
+  "segments_by_status": {
+    "gained": 4,
+    "lost": 2,
+    "uncertain": 3,
+    "unchanged": 4
+  },
+  "review_items": 6
+}

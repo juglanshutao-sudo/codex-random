@@ -1,0 +1,25 @@
+{
+  "profile": "calendar-buckets-v1",
+  "identity": "issn",
+  "as_of": "2026-12-02",
+  "start": "2021-01-01",
+  "end": "2026-12-02",
+  "inputs": {
+    "old": {
+      "filename": "public-bundle.tsv",
+      "sha256": "9bbfb429bd3c4bf3ef2366a377ac816fe2754c647c97b9086829c49f953759c2",
+      "rows": 4
+    },
+    "new": {
+      "filename": "public-all.tsv",
+      "sha256": "fc7d8bf110c838f19906db90a536c6fbf5054c5c8ea98c396c771f2b2d5b4f15",
+      "rows": 9
+    }
+  },
+  "segments_by_status": {
+    "gained": 4,
+    "uncertain": 5,
+    "unchanged": 2
+  },
+  "review_items": 27
+}
