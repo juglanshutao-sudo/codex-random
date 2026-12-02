@@ -11,15 +11,27 @@
   "path": "catalog-mender--a83f6b--p06",
   "owner": "/root/p06",
   "exploratory": false,
-  "status": "V3 待独立复验",
-  "acceptance": "pending",
+  "status": "研发与独立复验通过",
+  "acceptance": "passed",
   "registration_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
   "claim_event": "6ce7b2c9-ef60-4f74-a0c5-3972f3caa331",
   "versions": {
-    "v1": "c2227c573fff77d297ac2768d23f32c16ce0096e"
+    "v1": "c2227c573fff77d297ac2768d23f32c16ce0096e",
+    "final": "67088ef58f44bc36be005751cc8e7305bbcc3f8a"
   },
   "demo": "examples/history.json",
   "version": "67088ef58f44bc36be005751cc8e7305bbcc3f8a",
   "source": "README.md",
-  "run": "python3 catalog_mender.py audit examples/refreshed.po"
+  "run": "python3 catalog_mender.py audit examples/refreshed.po",
+  "review": "docs/reviews/README.md",
+  "reviews": [
+    {
+      "reviewer": "/root/workflows",
+      "role": "workflows",
+      "revision": "67088ef58f44bc36be005751cc8e7305bbcc3f8a",
+      "verdict": "pass",
+      "report": "docs/reviews/P06-workflows-final.md"
+    }
+  ],
+  "demand_evidence": "README.md"
 }

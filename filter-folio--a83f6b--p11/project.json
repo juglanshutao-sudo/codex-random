@@ -11,15 +11,15 @@
   "path": "filter-folio--a83f6b--p11",
   "owner": "/root/p11",
   "exploratory": false,
-  "status": "V1 待独立审查",
+  "status": "V3 待独立复验",
   "acceptance": "pending",
   "registration_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
   "claim_event": "c6445d9c-773a-4ffa-b0e0-8eada68ef7be",
   "versions": {
     "v1": "d0b1d159c6bd5866242188d80b1ecf3658383368"
   },
-  "version": "d0b1d159c6bd5866242188d80b1ecf3658383368",
+  "version": "accdc6e5c29e21f6e500b181a5093cc6d432bf0a",
   "demo": "preview.png",
   "source": "README.md",
-  "run": "python folio.py render examples/tide my-tide-proofs"
+  "run": "python folio.py render examples/calibrated-tide my-tide-proofs"
 }
