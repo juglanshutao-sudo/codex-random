@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "repository": {
+    "baseURL": "https://catalog.example.org/oai",
+    "repositoryName": "Municipal Research Archive (demonstration)",
+    "granularity": "YYYY-MM-DD",
+    "deletedRecord": "persistent"
+  },
+  "scope": {
+    "baseURL": "https://catalog.example.org/oai",
+    "metadataPrefix": "oai_dc",
+    "set": "maps"
+  },
+  "as_of": "2026-09-09T10:13:00Z",
+  "windows": [
+    {
+      "window": 1,
+      "bounds": {
+        "from": "2026-09-01",
+        "until": "2026-09-02"
+      },
+      "state": "terminal",
+      "coverage_commit": true,
+      "accepted_attempt": 2,
+      "pages": [
+        {
+          "window": 1,
+          "page": 1,
+          "attempt": 1,
+          "sha256": "333b041cd8e6cb3d9f099c0dcbb049e30411f88ca98fb8f3e4277b0796dcecb4",
+          "response_date": "2026-09-09T10:12:37Z",
+          "record_count": 1,
+          "token_attributes": {
+            "cursor": "0",
+            "completeListSize": "2"
+          },
+          "outcome": "continue"
+        },
+        {
+          "window": 1,
+          "page": 2,
+          "attempt": 1,
+          "outcome": "duplicate-page",
+          "sha256": "333b041cd8e6cb3d9f099c0dcbb049e30411f88ca98fb8f3e4277b0796dcecb4"
+        },
+        {
+          "window": 1,
+          "page": 3,
+          "attempt": 1,
+          "sha256": "2e4c11173365f226b5c3a22b1719564b5dd0a6124668dd3a096632bd65e12a8a",
+          "response_date": "2026-09-09T10:12:37Z",
+          "errors": [
+            "badResumptionToken"
+          ],
+          "outcome": "restart"
+        },
+        {
+          "window": 1,
+          "page": 4,
+          "attempt": 2,
+          "sha256": "ff4dbb0c313073d74394f296fddde7d6cbe1d58ee1a866f1d3aaf01d93ab3953",
+          "response_date": "2026-09-09T10:12:37Z",
+          "record_count": 1,
+          "token_attributes": {
+            "cursor": "0",
+            "completeListSize": "2"
+          },
+          "outcome": "continue"
+        },
+        {
+          "window": 1,
+          "page": 5,
+          "attempt": 2,
+          "sha256": "e9abba68f041b41cdfc96cf79569a407b488a2ba5d4769567ae3c0d20425c29b",
+          "response_date": "2026-09-09T10:12:37Z",
+          "record_count": 1,
+          "token_attributes": {
+            "cursor": "0",
+            "completeListSize": "2"
+          },
+          "outcome": "terminal"
+        }
+      ],
+      "next_request": null
+    },
+    {
+      "window": 2,
+      "bounds": {
+        "from": "2026-09-02",
+        "until": "2026-09-04"
+      },
+      "state": "terminal",
+      "coverage_commit": true,
+      "accepted_attempt": 1,
+      "pages": [
+        {
+          "window": 2,
+          "page": 1,
+          "attempt": 1,
+          "sha256": "5dce0adf5540aab809d9ee4797b5055fe51d26a38c06655ee82307a1195ebfa6",
+          "response_date": "2026-09-09T10:12:37Z",
+          "record_count": 3,
+          "outcome": "terminal"
+        }
+      ],
+      "next_request": null
+    }
+  ],
+  "checkpoint": {
+    "scope": {
+      "baseURL": "https://catalog.example.org/oai",
+      "metadataPrefix": "oai_dc",
+      "set": "maps"
+    },
+    "until": "2026-09-04"
+  },
+  "changes": [
+    {
+      "identifier": "oai:municipal:bank",
+      "datestamp": "2026-09-04",
+      "action": "delete",
+      "fingerprint": "8c69a524b0fa6f2da5050a53c90ef3a5ab12c3b6eee2bb1228291e8d9637c619",
+      "in_completed_attempt": true,
+      "seen": [
+        {
+          "window": 2,
+          "page": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "identifier": "oai:municipal:canal",
+      "datestamp": "2026-09-02",
+      "action": "upsert",
+      "fingerprint": "1bee865a0912386aa9731cfc35aebcf6eb4fa5a8a0a8f40d6f8c9d42b0cd03ee",
+      "in_completed_attempt": true,
+      "seen": [
+        {
+          "window": 2,
+          "page": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "identifier": "oai:municipal:canal",
+      "datestamp": "2026-09-02",
+      "action": "upsert",
+      "fingerprint": "ec6a0168b95d5bc3699cdf04aebd3a2beefdf48647ca0d144a0365947dd28a47",
+      "in_completed_attempt": true,
+      "seen": [
+        {
+          "window": 1,
+          "page": 1,
+          "attempt": 1
+        },
+        {
+          "window": 1,
+          "page": 4,
+          "attempt": 2
+        },
+        {
+          "window": 2,
+          "page": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "identifier": "oai:municipal:locks",
+      "datestamp": "2026-09-01",
+      "action": "upsert",
+      "fingerprint": "295baa87088b68b6ac772f83cca049c03dee7930f8a06eecf777c098582572b1",
+      "in_completed_attempt": true,
+      "seen": [
+        {
+          "window": 1,
+          "page": 5,
+          "attempt": 2
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "identifier": "oai:municipal:canal",
+      "datestamp": "2026-09-02",
+      "fingerprints": [
+        "1bee865a0912386aa9731cfc35aebcf6eb4fa5a8a0a8f40d6f8c9d42b0cd03ee",
+        "ec6a0168b95d5bc3699cdf04aebd3a2beefdf48647ca0d144a0365947dd28a47"
+      ]
+    }
+  ],
+  "next_request": "https://catalog.example.org/oai?verb=ListRecords&metadataPrefix=oai_dc&set=maps&from=2026-09-04&until=2026-09-06"
+}

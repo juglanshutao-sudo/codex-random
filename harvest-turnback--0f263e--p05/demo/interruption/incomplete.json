@@ -1,0 +1,31 @@
+{
+  "identify": "identify.xml",
+  "scope": {
+    "metadataPrefix": "oai_dc",
+    "set": "maps"
+  },
+  "checkpoint": {
+    "scope": {
+      "baseURL": "https://catalog.example.org/oai",
+      "metadataPrefix": "oai_dc",
+      "set": "maps"
+    },
+    "until": "2026-09-01"
+  },
+  "windows": [
+    {
+      "from": "2026-09-01",
+      "until": "2026-09-02",
+      "pages": [
+        {
+          "url": "https://catalog.example.org/oai?verb=ListRecords&metadataPrefix=oai_dc&set=maps&from=2026-09-01&until=2026-09-02",
+          "response": "first.xml"
+        },
+        {
+          "url": "https://catalog.example.org/oai?verb=ListRecords&metadataPrefix=oai_dc&set=maps&from=2026-09-01&until=2026-09-02",
+          "response": "first.xml"
+        }
+      ]
+    }
+  ]
+}

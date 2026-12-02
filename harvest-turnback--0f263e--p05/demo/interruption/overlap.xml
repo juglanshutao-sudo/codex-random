@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <responseDate>2026-09-09T10:12:37Z</responseDate>
+  <request verb="ListRecords" metadataPrefix="oai_dc" set="maps" from="2026-09-02" until="2026-09-04">https://catalog.example.org/oai</request>
+  <ListRecords>
+    <record>
+      <header status="deleted">
+        <identifier>oai:municipal:bank</identifier>
+        <datestamp>2026-09-04</datestamp>
+        <setSpec>maps:district</setSpec>
+      </header>
+    </record>
+    <record>
+      <header>
+        <identifier>oai:municipal:canal</identifier>
+        <datestamp>2026-09-02</datestamp>
+        <setSpec>maps:district</setSpec>
+      </header>
+      <metadata>
+        <dc:title>Canal survey</dc:title>
+      </metadata>
+    </record>
+    <record>
+      <header>
+        <identifier>oai:municipal:canal</identifier>
+        <datestamp>2026-09-02</datestamp>
+        <setSpec>maps:district</setSpec>
+      </header>
+      <metadata>
+        <dc:title>Canal survey, revised</dc:title>
+      </metadata>
+    </record>
+  </ListRecords>
+</OAI-PMH>

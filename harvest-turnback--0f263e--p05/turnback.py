@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+"""Reconcile a local OAI-PMH ListRecords journal and emit an audit receipt."""
+import argparse
+from collections import defaultdict
+from datetime import date, datetime, timezone
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import sys
+from urllib.parse import parse_qsl, urlencode, urlsplit
+import xml.etree.ElementTree as ET
+
+OAI = '{http://www.openarchives.org/OAI/2.0/}'
+DAY = 'YYYY-MM-DD'
+SECOND = 'YYYY-MM-DDThh:mm:ssZ'
+
+
+class InputError(ValueError):
+    """The journal cannot support the proposed coverage claim."""
+
+
+def require(condition, message):
+    if not condition:
+        raise InputError(message)
+
+
+def stamp(value):
+    if isinstance(value, str) and re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', value):
+        date.fromisoformat(value)
+        return DAY
+    if isinstance(value, str) and re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z', value):
+        datetime.strptime(value, '%Y-%m-%dT%H:%M:%SZ')
+        return SECOND
+    raise InputError(f'invalid UTC datestamp {value!r}')
+
+
+def one(elem, tag, optional=False):
+    matches = elem.findall(OAI + tag)
+    if optional and not matches:
+        return None
+    require(len(matches) == 1, f'expected one {tag} in {elem.tag}')
+    return matches[0]
+
+
+def field(elem, tag):
+    value = one(elem, tag).text
+    require(value and value.strip() == value, f'invalid {tag}')
+    return value
+
+
+def source(path):
+    raw = path.read_bytes()
+    root = ET.fromstring(raw)
+    require(root.tag == OAI + 'OAI-PMH', 'incorrect OAI namespace or root')
+    response_date = field(root, 'responseDate')
+    require(stamp(response_date) == SECOND, 'responseDate needs seconds')
+    return root, sha256(raw).hexdigest(), response_date
+
+
+def identify(path):
+    root, _, _ = source(path)
+    ident = one(root, 'Identify')
+    base = field(ident, 'baseURL')
+    request = one(root, 'request')
+    require(request.attrib == {'verb': 'Identify'} and request.text == base, 'Identify request/base mismatch')
+    require(field(ident, 'protocolVersion') == '2.0', 'requires OAI-PMH 2.0')
+    granularity = field(ident, 'granularity')
+    deleted = field(ident, 'deletedRecord')
+    require(granularity in (DAY, SECOND) and deleted in ('no', 'transient', 'persistent'),
+            'unsupported Identify declarations')
+    return dict(baseURL=base, repositoryName=field(ident, 'repositoryName'),
+                granularity=granularity, deletedRecord=deleted)
+
+
+def request_url(base, params):
+    return base + ('&' if '?' in base else '?') + urlencode(params)
+
+
+def request_params(base, url):
+    target, repo = urlsplit(url), urlsplit(base)
+    require((target.scheme, target.netloc, target.path, target.fragment) ==
+            (repo.scheme, repo.netloc, repo.path, ''), 'request is for another repository')
+    pairs = parse_qsl(target.query, keep_blank_values=True, strict_parsing=True, errors='strict')
+    for fixed in parse_qsl(repo.query, keep_blank_values=True):
+        require(fixed in pairs, 'missing repository base URL argument')
+        pairs.remove(fixed)
+    params = dict(pairs)
+    require(len(params) == len(pairs), 'duplicate request arguments')
+    return params
+
+
+def initial(scope, window, granularity):
+    params = {'verb': 'ListRecords', 'metadataPrefix': scope['metadataPrefix']}
+    if 'set' in scope:
+        params['set'] = scope['set']
+    require(('from' in window) == ('until' in window), 'supply both date bounds or neither')
+    if 'from' in window:
+        start, end = window['from'], window['until']
+        unit = stamp(start)
+        require(unit == stamp(end) and (unit == DAY or unit == granularity), 'unsupported/mixed date granularity')
+        require(start <= end, 'reversed interval')
+        params.update({'from': start, 'until': end})
+    return params
+
+
+def record_version(record, repo, window):
+    head = one(record, 'header')
+    identifier, date_value = field(head, 'identifier'), field(head, 'datestamp')
+    require(stamp(date_value) == repo['granularity'], 'header has incorrect native granularity')
+    if 'from' in window:
+        when = date_value[:len(window['until'])]
+        require(window['from'] <= when <= window['until'], f'{identifier} falls outside the window')
+    status = head.get('status')
+    require(status in (None, 'deleted'), 'invalid header status')
+    sets = sorted({e.text for e in head.findall(OAI + 'setSpec') if e.text})
+    metadata = one(record, 'metadata', optional=True)
+    if status == 'deleted':
+        require(metadata is None, 'deleted header with metadata')
+        payload = None
+    else:
+        require(metadata is not None and len(metadata) == 1, 'live record needs one metadata root')
+        payload = ET.canonicalize(ET.tostring(metadata[0], encoding='unicode').strip(),
+                                  rewrite_prefixes=True)
+    fingerprint = json.dumps([status, sets, payload], ensure_ascii=False).encode()
+    return identifier, date_value, ('delete' if status else 'upsert'), sha256(fingerprint).hexdigest()
+
+
+def process_window(folder, scope, repo, window, number, as_of, observations):
+    start = initial(scope, window, repo['granularity'])
+    base = repo['baseURL']
+    expected, attempt = start, 1
+    seen, tokens, pages = set(), set(), []
+    state, expiry, first_date = 'start', None, None
+    for index, entry in enumerate(window['pages'], 1):
+        ref = {'window': number, 'page': index, 'attempt': attempt}
+        try:
+            params = request_params(base, entry['url'])
+            root, digest, response_date = source(folder / entry['response'])
+            signature = (tuple(sorted(params.items())), digest)
+            if signature in seen:
+                pages.append(dict(ref, outcome='duplicate-page', sha256=digest))
+                continue
+            require(expected is not None and params == expected, 'request does not match expected chain')
+            echo = one(root, 'request')
+            require(echo.text == base, 'response echoes another repository')
+            errors = root.findall(OAI + 'error')
+            require(echo.attrib == params or (errors and not echo.attrib), 'response arguments differ from request')
+            if not first_date:
+                first_date = response_date
+            page = dict(ref, sha256=digest, response_date=response_date)
+            seen.add(signature)
+            if errors:
+                require(one(root, 'ListRecords', optional=True) is None, 'mixed success and error')
+                codes = [e.get('code') for e in errors]
+                page['errors'] = codes
+                if codes == ['noRecordsMatch'] and params == start:
+                    state, expected = 'empty', None
+                elif codes == ['badResumptionToken'] and 'resumptionToken' in params:
+                    state, expected = 'restart', start
+                    attempt += 1
+                    seen, tokens = set(), set()
+                    expiry, first_date = None, None
+                else:
+                    raise InputError(f'unresolved protocol error {codes}')
+            else:
+                listing = one(root, 'ListRecords')
+                records = listing.findall(OAI + 'record')
+                require(records, 'successful ListRecords needs records')
+                for record in records:
+                    observations[record_version(record, repo, window)].append(ref.copy())
+                token = one(listing, 'resumptionToken', optional=True)
+                require(token is not None or params == start, 'continuation missing terminal token element')
+                require(token is None or not len(token), 'invalid token element')
+                value = token.text if token is not None else None
+                page['record_count'] = len(records)
+                if token is not None:
+                    page['token_attributes'] = dict(token.attrib)
+                if value:
+                    require(value not in tokens, 'resumptionToken cycle')
+                    tokens.add(value)
+                    expiry = token.get('expirationDate')
+                    require(expiry is None or stamp(expiry) == SECOND, 'invalid token expirationDate')
+                    state, expected = 'continue', {'verb': 'ListRecords', 'resumptionToken': value}
+                else:
+                    state, expected = 'terminal', None
+            pages.append(dict(page, outcome=state))
+        except (InputError, KeyError, TypeError, OSError, ET.ParseError, ValueError) as exc:
+            raise InputError(f'window {number}, page {index}: {exc}') from exc
+
+    if state == 'continue' and expiry and as_of >= expiry:
+        state, expected = 'expired-restart', start
+    bounded = 'until' in window
+    closed = state in ('empty', 'terminal')
+    # A day or second still in progress at the first response can change later.
+    settled = bounded and bool(first_date) and window['until'] < first_date[:len(window['until'])]
+    if closed and bounded and not settled:
+        state, expected = 'unsettled-restart', start
+    return dict(window=number, bounds={k: window[k] for k in ('from', 'until') if k in window},
+                state=state, coverage_commit=closed and settled,
+                accepted_attempt=attempt if closed and settled else None, pages=pages,
+                next_request=request_url(base, expected) if expected else None)
+
+
+def audit(manifest, as_of, next_until=None):
+    require(stamp(as_of) == SECOND, '--as-of needs UTC seconds')
+    spec = json.loads(manifest.read_text())
+    folder = manifest.parent
+    repo = identify(folder / spec['identify'])
+    scope = spec['scope']
+    require(isinstance(scope, dict) and set(scope) in ({'metadataPrefix'}, {'metadataPrefix', 'set'})
+            and all(isinstance(v, str) and v for v in scope.values()), 'invalid stream scope')
+    identity = dict(baseURL=repo['baseURL'], **scope)
+    prior = spec.get('checkpoint')
+    watermark = None
+    if prior is not None:
+        require(prior['scope'] == identity, 'previous checkpoint belongs to another stream')
+        watermark = prior['until']
+        require(stamp(watermark) in (repo['granularity'], DAY), 'checkpoint precision unsupported')
+    observations, receipts = defaultdict(list), []
+    require(isinstance(spec['windows'], list) and spec['windows'], 'at least one window required')
+    for number, window in enumerate(spec['windows'], 1):
+        require(isinstance(window, dict) and set(window) <= {'from','until','pages'}
+                and isinstance(window.get('pages'), list), 'invalid window fields')
+        if receipts:
+            require(receipts[-1]['coverage_commit'], 'cannot skip an incomplete preceding window')
+        if watermark is not None:
+            require('from' in window and stamp(window['from']) == stamp(watermark)
+                    and window['from'] <= watermark <= window['until'],
+                    'window must overlap the checkpoint at the same precision and extend through it')
+        receipt = process_window(folder, scope, repo, window, number, as_of, observations)
+        if receipt['coverage_commit']:
+            watermark = window['until']
+        receipts.append(receipt)
+    next_url = receipts[-1]['next_request']
+    if next_until is not None:
+        require(receipts[-1]['coverage_commit'], '--next-until requires a newly completed window')
+        require(stamp(next_until) == stamp(watermark), 'next window changes granularity')
+        params = initial(scope, {'from': watermark, 'until': next_until}, repo['granularity'])
+        next_url = request_url(repo['baseURL'], params)
+    changes, grouped = [], defaultdict(list)
+    for (identifier, datestamp, action, digest), refs in sorted(observations.items()):
+        committed = any(receipts[r['window']-1]['accepted_attempt'] == r['attempt'] for r in refs)
+        changes.append(dict(identifier=identifier, datestamp=datestamp, action=action,
+                            fingerprint=digest, in_completed_attempt=committed, seen=refs))
+        grouped[(identifier, datestamp)].append(digest)
+    conflicts = [dict(identifier=i, datestamp=d, fingerprints=variants)
+                 for (i,d), variants in grouped.items() if len(variants) > 1]
+    return dict(schema=1, repository=repo, scope=identity, as_of=as_of, windows=receipts,
+                checkpoint=dict(scope=identity, until=watermark) if watermark else None,
+                changes=changes, conflicts=conflicts, next_request=next_url)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('manifest', type=Path)
+    parser.add_argument('--as-of', help='UTC replay clock, defaults to now')
+    parser.add_argument('--next-until', help='cutoff for a following inclusive window')
+    parser.add_argument('--out', type=Path, help='save JSON receipt (default: stdout)')
+    args = parser.parse_args()
+    as_of = args.as_of or datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    try:
+        result = audit(args.manifest, as_of, args.next_until)
+        output = json.dumps(result, indent=2, ensure_ascii=False) + '\n'
+        if args.out:
+            args.out.write_text(output, encoding='utf-8')
+        else:
+            sys.stdout.write(output)
+    except (OSError, ValueError, KeyError, TypeError, ET.ParseError) as exc:
+        parser.exit(2, f'journal rejected: {exc}\n')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "repository": {
+    "baseURL": "https://zenodo.org/oai2d",
+    "repositoryName": "Zenodo",
+    "granularity": "YYYY-MM-DDThh:mm:ssZ",
+    "deletedRecord": "no"
+  },
+  "scope": {
+    "baseURL": "https://zenodo.org/oai2d",
+    "metadataPrefix": "oai_dc"
+  },
+  "as_of": "2026-12-02T18:50:44Z",
+  "windows": [
+    {
+      "window": 1,
+      "bounds": {
+        "from": "2024-12-13T02:04:54Z",
+        "until": "2024-12-13T02:04:54Z"
+      },
+      "state": "terminal",
+      "coverage_commit": true,
+      "accepted_attempt": 1,
+      "pages": [
+        {
+          "window": 1,
+          "page": 1,
+          "attempt": 1,
+          "sha256": "376bd55afaf497e81ba93064ffc26d7eb6f3628fec7fb078380d71a3fdd11e24",
+          "response_date": "2026-12-02T18:50:44Z",
+          "record_count": 1,
+          "outcome": "terminal"
+        }
+      ],
+      "next_request": null
+    }
+  ],
+  "checkpoint": {
+    "scope": {
+      "baseURL": "https://zenodo.org/oai2d",
+      "metadataPrefix": "oai_dc"
+    },
+    "until": "2024-12-13T02:04:54Z"
+  },
+  "changes": [
+    {
+      "identifier": "oai:zenodo.org:14431543",
+      "datestamp": "2024-12-13T02:04:54Z",
+      "action": "upsert",
+      "fingerprint": "17b9e4a0deca9ceab955c0c017e62ab97ebe227237dd74ad0253ebf0152a4b00",
+      "in_completed_attempt": true,
+      "seen": [
+        {
+          "window": 1,
+          "page": 1,
+          "attempt": 1
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "next_request": "https://zenodo.org/oai2d?verb=ListRecords&metadataPrefix=oai_dc&from=2024-12-13T02%3A04%3A54Z&until=2024-12-13T02%3A05%3A00Z"
+}

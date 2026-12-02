@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "repository": {
+    "baseURL": "https://zenodo.org/oai2d",
+    "repositoryName": "Zenodo",
+    "granularity": "YYYY-MM-DDThh:mm:ssZ",
+    "deletedRecord": "no"
+  },
+  "scope": {
+    "baseURL": "https://zenodo.org/oai2d",
+    "metadataPrefix": "oai_dc"
+  },
+  "as_of": "2026-12-02T18:47:54Z",
+  "windows": [
+    {
+      "window": 1,
+      "bounds": {
+        "from": "2014-02-03",
+        "until": "2014-02-03"
+      },
+      "state": "empty",
+      "coverage_commit": true,
+      "accepted_attempt": 1,
+      "pages": [
+        {
+          "window": 1,
+          "page": 1,
+          "attempt": 1,
+          "sha256": "d3a150613a047acc893b23a2280316b3f089e5d75f251204a3441ba430b29663",
+          "response_date": "2026-12-02T18:47:54Z",
+          "errors": [
+            "noRecordsMatch"
+          ],
+          "outcome": "empty"
+        }
+      ],
+      "next_request": null
+    }
+  ],
+  "checkpoint": {
+    "scope": {
+      "baseURL": "https://zenodo.org/oai2d",
+      "metadataPrefix": "oai_dc"
+    },
+    "until": "2014-02-03"
+  },
+  "changes": [],
+  "conflicts": [],
+  "next_request": null
+}
