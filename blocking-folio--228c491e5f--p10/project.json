@@ -8,16 +8,32 @@
   "owner": "20261201-228c491e5f/P10-lead",
   "owner_agent": "/root/p10",
   "project_path": "blocking-folio--228c491e5f--p10",
-  "status": "待独立评审",
-  "version": "V1",
+  "status": "V3 作者冻结，待独立复验",
+  "version": "V3",
   "exploratory": false,
   "demand_driven": true,
   "purpose": "帮助舞监用对白与时刻编排演员走位，检查途中相遇并出具复排图册。",
   "main_user_action": "新增演员、布景和对白，错开到位时间或拖动身位，复核并打印。",
   "core_mechanism": "对不齐的角色定点时轴分片，求连续相对运动和矩形投影的重叠区间与最近时刻。",
-  "keywords": ["stage-management", "blocking", "geometry", "authoring", "prompt-book"],
+  "keywords": [
+    "stage-management",
+    "blocking",
+    "geometry",
+    "authoring",
+    "prompt-book"
+  ],
   "entry": "index.html",
   "run": "python3 -m http.server 8000 --bind 127.0.0.1",
   "demo": "evidence/rehearsed.pdf",
-  "evidence": ["evidence/stages.md", "evidence/desktop.png", "evidence/mobile.png", "evidence/browser.json", "evidence/v1-tests.txt"]
+  "evidence": [
+    "evidence/stages.md",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/browser.json",
+    "evidence/v1-tests.txt",
+    "evidence/archive-before.json",
+    "evidence/archive-after.json",
+    "evidence/mobile-choose.png",
+    "evidence/return-route-page.png"
+  ]
 }

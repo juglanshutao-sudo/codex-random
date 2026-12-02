@@ -18,8 +18,8 @@ class Assets(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):
         super().__init__(*args,directory=str(root),**kwargs)
     def translate_path(self,path):
-        if path == '/proof/rehearsed.html':
-            return str(out/'rehearsed.html')
+        if path in ('/proof/rehearsed.html', '/proof/return-route.html'):
+            return str(out / Path(path).name)
         return super().translate_path(path)
     def log_message(self, format, *args):
         pass
@@ -120,6 +120,29 @@ with sync_playwright() as pw:
     expect(page.locator('body')).to_contain_text('拾起车票。')
     page.pdf(path=out/'rehearsed.pdf', prefer_css_page_size=True, print_background=True)
     checks.append('standalone HTML folio and A4 browser PDF')
+    # A repeated location and a sheet transition need a shared stage number.
+    return_book=json.loads((root/'examples'/'last-ferry.json').read_text())
+    marks=[{'x':x,'y':y,'t':2*i,'cue':f'第{i+1}点：'+cue}
+           for i,(x,y,cue) in enumerate([(2,2,'首次入场'),(4,2,'停一下'),(2,2,'回望'),
+                                         (6,4,'交信'),(2,2,'取票'),(6,4,'回到交信处')])]
+    return_book['scenes'][0]['actors']=return_book['scenes'][0]['actors'][:1]
+    return_book['scenes'][0]['actors'][0]['marks']=marks
+    page.goto(origin+'/index.html')
+    expect(page.locator('#cast .entry')).to_have_count(4)
+    page.locator('#file').set_input_files({'name':'折返.json','mimeType':'application/json','buffer':json.dumps(return_book,ensure_ascii=False).encode()})
+    expect(page.locator('#cast .entry')).to_have_count(1)
+    with page.expect_download() as route_sheet:
+        page.locator('#export').click()
+    route_sheet.value.save_as(out/'return-route.html')
+    page.goto(origin+'/proof/return-route.html')
+    sheets=page.locator('section')
+    expect(sheets).to_have_count(3)
+    last=sheets.last
+    expect(last.locator('svg')).to_contain_text('4 / 6')
+    expect(last.locator('tbody tr')).to_have_count(2)
+    expect(last.locator('tbody tr').last).to_contain_text('回到交信处')
+    last.screenshot(path=out/'return-route-page.png')
+    checks.append('repeated-location numbers 4 / 6, previous point carried onto sheet and two final dialogue rows')
     mobile=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,device_scale_factor=1,has_touch=True)
     mobile.on('pageerror', lambda err: errors.append(str(err)))
     mobile.goto(origin+'/index.html')
@@ -128,6 +151,27 @@ with sync_playwright() as pw:
     assert mobile.evaluate('document.documentElement.scrollWidth === window.innerWidth')
     mobile.wait_for_timeout(450)
     mobile.screenshot(path=out/'mobile.png', full_page=True)
+    # Touch the exact shared footprint, independent of which SVG callout is on top.
+    center=mobile.locator('#board svg').evaluate("""svg=>{
+        const view=svg.getScreenCTM(), p=new DOMPoint(340,194.5).matrixTransform(view);
+        return {x:p.x,y:p.y};
+    }""")
+    for choice in ['A 守灯人','B 旅客']:
+        mobile.touchscreen.tap(center['x'],center['y'])
+        expect(mobile.locator('#choices button')).to_have_count(2)
+        if choice.startswith('A'):
+            mobile.screenshot(path=out/'mobile-choose.png')
+        mobile.locator('#choices button').filter(has_text=choice.split()[1]).tap()
+        expect(mobile.locator('#fields')).to_contain_text(choice.split()[1])
+        expect(mobile.locator('#markTime')).to_have_value('4')
+        if choice.startswith('B'):
+            mobile.locator('#markY').fill('5')
+            mobile.locator('#cue').fill('旅客在此刻让行。')
+            mobile.locator('#apply').tap()
+            expect(mobile.locator('#cueList')).to_contain_text('旅客在此刻让行。')
+        else:
+            mobile.locator('#cancel').tap()
+    checks.append('touch same footprint twice, choose each named actor, insert B mark at 4 s without editing A')
     mobile.locator('#addMark').tap()
     mobile.locator('#markTime').fill('12')
     mobile.locator('#cue').fill('等雾散。')

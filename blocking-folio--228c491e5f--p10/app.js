@@ -4,21 +4,53 @@ const {stage,layout,printable,esc,fmt,code,color}=Drawing;
 const storageKey='blocking-folio-draft-v1';
 let book=structuredClone(SAMPLE),sceneNumber=0,time=0,hits=[],highlight=null,previous=null,playing=false,frame=0,drag=null;
 let notice='样剧已打开 · 编辑会保存到本机。';
-try{
-  const saved=localStorage.getItem(storageKey);
-  if(saved){book=Folio.validate(JSON.parse(saved));notice='已恢复本机草稿。'}
-}catch{notice='本机草稿无法读取，已打开样剧。'}
+let draftDB=null,draftVersion=0,openedFile=0;
+async function restore(){
+  document.querySelector('main').inert=true;
+  document.querySelector('header').inert=true;
+  try{
+    draftDB=await Archive.openDraftStore();
+    let saved=await Archive.draft(draftDB);
+    if(!saved){
+      const legacy=localStorage.getItem(storageKey);
+      if(legacy){
+        saved=Folio.validate(JSON.parse(legacy));
+        await Archive.draft(draftDB,saved);
+        localStorage.removeItem(storageKey);
+      }
+    }
+    if(saved){book=Folio.validate(saved);notice='已恢复本机草稿。'}
+  }catch{
+    notice='本机草稿无法读取，请使用项目文件。';
+    try{
+      const old=localStorage.getItem(storageKey);
+      if(old){book=Folio.validate(JSON.parse(old));notice='已恢复旧草稿；请保存项目文件。'}
+    }catch{}
+  }finally{
+    document.querySelector('main').inert=false;
+    document.querySelector('header').inert=false;
+    render();say(notice);
+  }
+}
 const scene=()=>book.scenes[sceneNumber];
 function say(msg){$('status').textContent=msg}
 function stop(){playing=false;cancelAnimationFrame(frame);$('play').textContent='▶';$('play').setAttribute('aria-label','播放走位')}
-function persist(msg){
-  try{localStorage.setItem(storageKey,JSON.stringify(book));say(msg+' · 已存本机')}
-  catch{say(msg+' · 本机存储不可用，请保存项目文件')}
+async function persist(msg){
+  const version=++draftVersion;
+  say(msg+' · 正在保存草稿…');
+  try{
+    if(!draftDB)throw Error('本机存储不可用');
+    await Archive.draft(draftDB,book);
+    if(version===draftVersion)say(msg+' · 已存本机');
+  }catch{
+    if(version===draftVersion)say(msg+' · 本机草稿未更新，请保存项目文件');
+  }
 }
 function commit(edit,message,after){
   const next=structuredClone(book);
   edit(next.scenes[sceneNumber],next);
   Folio.validate(next);
+  Archive.encode(next);
   previous={book,sceneNumber,time};book=next;
   if(after)after();
   stop();highlight=null;
@@ -27,6 +59,7 @@ function commit(edit,message,after){
 }
 function badge(i){return '<span class="badge" style="background:'+color(i)+'">'+code(i)+'</span>'}
 function draw(){
+  $('pickAt').hidden=!highlight;
   $('board').innerHTML=stage(scene(),time,{hit:highlight,compact:matchMedia('(max-width:600px)').matches});$('clock').textContent=fmt(time)+' s';$('scrub').value=time;
 }
 function render(){
@@ -114,16 +147,17 @@ function editSet(i){
   },existing?()=>commit(dst=>dst.sets.splice(i,1),'布景已移除'):null);
 }
 $('addSet').onclick=()=>editSet();$('sets').onclick=e=>{const b=e.target.closest('button');if(b)editSet(Number(b.dataset.i))};
-function editMark(i=0,j){
+function editMark(i=0,j,lockedTime){
   const s=scene(),existing=j!==undefined;
-  const a=s.actors[i],k=existing?a.marks[j]:{t:Math.max(Math.ceil(time),a.marks.at(-1).t+1),...Folio.at(a,time),cue:''};
-  const who=existing?'<div class="wide">'+badge(i)+'　'+esc(a.name)+'</div>':'<label class="wide">演员<select id="who">'+s.actors.map((a,n)=>'<option value="'+n+'">'+esc(a.name)+'</option>').join('')+'</select></label>';
+  const a=s.actors[i],fixed=lockedTime!==undefined;
+  const k=existing?a.marks[j]:{t:fixed?lockedTime:Math.max(Math.ceil(time),a.marks.at(-1).t+1),...Folio.at(a,time),cue:''};
+  const who=existing||fixed?'<div class="wide">'+badge(i)+'　'+esc(a.name)+'</div>':'<label class="wide">演员<select id="who">'+s.actors.map((a,n)=>'<option value="'+n+'">'+esc(a.name)+'</option>').join('')+'</select></label>';
   modal(existing?'编辑定点':'新增定点',who+numberInput('markTime','到位秒数 / s',k.t)+numberInput('markX','横坐标 X / m',k.x)+numberInput('markY','纵坐标 Y / m',k.y)+'<label class="wide">对白提示<textarea id="cue" rows="2" maxlength="240">'+esc(k.cue)+'</textarea></label>',()=>{
-    const idx=existing?i:Number($('who').value);
+    const idx=existing||fixed?i:Number($('who').value);
     const mark={t:number('markTime'),x:number('markX'),y:number('markY'),cue:values('cue')};
     commit(dst=>{const arr=dst.actors[idx].marks;if(existing)arr[j]=mark;else arr.push(mark);arr.sort((a,b)=>a.t-b.t)},'定点已更新',()=>{time=mark.t});
   },existing&&a.marks.length>1?()=>commit(dst=>dst.actors[i].marks.splice(j,1),'定点已移除'):null);
-  if(!existing)$('who').onchange=()=>{const target=s.actors[Number($('who').value)],p=Folio.at(target,time);$('markTime').value=Math.max(Math.ceil(time),target.marks.at(-1).t+1);$('markX').value=fmt(p.x);$('markY').value=fmt(p.y)};
+  if(!existing&&!fixed)$('who').onchange=()=>{const target=s.actors[Number($('who').value)],p=Folio.at(target,time);$('markTime').value=Math.max(Math.ceil(time),target.marks.at(-1).t+1);$('markX').value=fmt(p.x);$('markY').value=fmt(p.y)};
 }
 $('addMark').onclick=()=>editMark();$('cueList').onclick=e=>{const b=e.target.closest('button');if(b){const i=Number(b.dataset.i),j=Number(b.dataset.j);seek(scene().actors[i].marks[j].t);editMark(i,j)}};
 const board=$('board');
@@ -136,8 +170,46 @@ function moveMark(s,i,t,p){
   const a=s.actors[i],existing=a.marks.find(k=>k.t===t);
   if(existing)Object.assign(existing,p);else{a.marks.push({t,...p,cue:''});a.marks.sort((a,b)=>a.t-b.t)}
 }
+function choosePerformer(indices){
+  stop();
+  $('pickTime').textContent=fmt(time)+' s · 选择要编辑的演员定点';
+  $('choices').innerHTML=indices.map(i=>{
+    const a=scene().actors[i],p=Folio.at(a,time);
+    return '<button class="choose" data-i="'+i+'">'+badge(i)+'<b>'+esc(a.name)+'</b><span>'+fmt(p.x)+', '+fmt(p.y)+' m</span></button>';
+  }).join('');
+  $('pickDialog').showModal();
+}
+$('closePick').onclick=()=>$('pickDialog').close();
+$('choices').onclick=e=>{
+  const choice=e.target.closest('button');if(!choice)return;
+  const i=Number(choice.dataset.i),a=scene().actors[i];
+  const exact=a.marks.find(k=>k.t===time);
+  const t=exact?time:Math.round(time*100)/100;
+  const j=a.marks.findIndex(k=>k.t===t);
+  $('pickDialog').close();editMark(i,j>=0?j:undefined,t);
+};
+$('pickAt').onclick=()=>{
+  if(!highlight)return;
+  choosePerformer(highlight.type==='actor'?[highlight.i,highlight.j]:[highlight.i]);
+};
+function nearbyTouch(e){
+  const svg=board.querySelector('svg'),matrix=svg.getScreenCTM(),{ox,oy,unit}=layout(scene());
+  const possible=[];
+  scene().actors.forEach((actor,i)=>{
+    const p=Folio.at(actor,time),screen=new DOMPoint(ox+unit*p.x,oy+unit*p.y).matrixTransform(matrix);
+    if(Math.hypot(e.clientX-screen.x,e.clientY-screen.y)<=26)possible.push(i);
+  });
+  return possible;
+}
 board.onpointerdown=e=>{
-  const g=e.target.closest('[data-actor]');if(!g||e.button!==0)return;
+  const g=e.target.closest('[data-actor]');
+  if(e.button!==0)return;
+  if(e.pointerType==='touch'){
+    const candidates=nearbyTouch(e);
+    if(g&&!candidates.includes(Number(g.dataset.actor)))candidates.push(Number(g.dataset.actor));
+    if(candidates.length>1){e.preventDefault();choosePerformer(candidates);return}
+  }
+  if(!g)return;
   e.preventDefault();stop();const i=Number(g.dataset.actor);
   const p=Folio.at(scene().actors[i],time),pointer=coords(e);
   drag={i,dx:p.x-pointer.x,dy:p.y-pointer.y,t:Math.round(time*100)/100,startX:e.clientX,startY:e.clientY,id:e.pointerId,moved:false};
@@ -163,18 +235,19 @@ board.onpointerup=e=>{
 board.onpointercancel=()=>{drag=null;draw()};
 function download(filename,data,type){
   const url=URL.createObjectURL(new Blob([data],{type})),link=document.createElement('a');
-  link.href=url;link.download=filename;link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  link.href=url;link.download=filename;link.hidden=true;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
-$('save').onclick=()=>{download(book.title+'.json',JSON.stringify(book,null,2),'application/json');say('已导出可编辑项目文件。')};
+$('save').onclick=()=>{download(book.title+'.json',Archive.encode(book),'application/json');say('已导出可编辑项目文件。')};
 $('export').onclick=()=>{download(book.title+'-走台图册.html',printable(book),'text/html;charset=utf-8');say('图册文件已生成，打开后可打印或另存为 PDF。')};
 $('open').onclick=()=>$('file').click();
 $('file').onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
+  const sequence=++openedFile;
   try{
-    if(file.size>4*1024*1024)throw Error('文件超过 4 MB');
-    const data=Folio.validate(JSON.parse(await file.text()));
+    const data=await Archive.read(file);
+    if(sequence!==openedFile)return;
     previous={book,sceneNumber,time};book=data;sceneNumber=0;time=0;highlight=null;stop();render();persist('已打开 '+book.title);
-  }catch(err){say('打开失败 · '+err.message)}
-  e.target.value='';
+  }catch(err){if(sequence===openedFile){++draftVersion;say('打开失败 · '+err.message)}}
+  if(sequence===openedFile)e.target.value='';
 };
-render();say(notice);
+restore();

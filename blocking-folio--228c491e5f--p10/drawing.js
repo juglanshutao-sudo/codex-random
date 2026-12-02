@@ -15,11 +15,11 @@ const Drawing=(()=>{
     for(let n=gridStep;n<s.width;n+=gridStep)content+='<path d="M'+x(n)+' '+oy+'V'+y(s.depth)+'" stroke="#d6d9ca"/>';
     for(let n=gridStep;n<s.depth;n+=gridStep)content+='<path d="M'+ox+' '+y(n)+'H'+x(s.width)+'" stroke="#d6d9ca"/>';
     content+='<path d="M'+x(s.width/2)+' '+oy+'V'+y(s.depth)+'" stroke="#9ca89c" stroke-dasharray="5 5"/>';
-    for(let n=0;n<=s.width;n+=gridStep*2)content+=label(x(n),y(s.depth)+17,n,11);
-    for(let n=0;n<=s.depth;n+=gridStep*2)content+=label(ox-10,y(n)+4,n,11,'#44554d','end');
+    for(let n=0;n<=s.width;n+=gridStep*2)content+=label(x(n),y(s.depth)+20,n,opts.compact?19:11);
+    for(let n=0;n<=s.depth;n+=gridStep*2)content+=label(ox-10,y(n)+5,n,opts.compact?19:11,'#44554d','end');
     for(const r of s.sets){
       content+='<rect x="'+x(r.x)+'" y="'+y(r.y)+'" width="'+unit*r.w+'" height="'+unit*r.h+'" fill="url(#hatch)" stroke="#777d6b" stroke-width="1.6"/>';
-      content+=label(x(r.x+r.w/2),y(r.y+r.h/2)+4,short(r.name),12,'#303d31');
+      content+=label(x(r.x+r.w/2),y(r.y+r.h/2)+4,short(r.name),opts.compact?18:12,'#303d31');
     }
     s.actors.forEach((a,i)=>{
       if(opts.solo!==undefined&&i!==opts.solo)return;
@@ -46,7 +46,7 @@ const Drawing=(()=>{
       const neighbors=people.filter(q=>Math.hypot(q.px-px,q.py-py)<36);
       const separation=neighbors.length>1,rank=neighbors.indexOf(person);
       const angle=Math.PI+2*Math.PI*rank/neighbors.length;
-      const radius=separation?Math.max(14,Math.min(26,foot+8)):0;
+      const radius=separation?(opts.compact?35:Math.max(14,Math.min(26,foot+8))):0;
       const bx=px+(separation?Math.cos(angle)*radius:0),by=py+(separation?Math.sin(angle)*radius:0);
       const symbol=opts.compact?13:11, r=Math.max(symbol,Math.min(25,foot));
       const left=separation?Math.cos(angle)<-.1:bx>530;
@@ -57,8 +57,25 @@ const Drawing=(()=>{
       content+=label(labelX,labelY,short(a.name),opts.compact?20:14,c,left?'end':'start');
     }
     const scale=unit<18?5:1;
-    content+='<path d="M48 397v7h'+unit*scale+'v-7" fill="none" stroke="#40554a" stroke-width="2"/>'+label(48,420,scale+' m',12,'#40554a','start')+label(340,410,'▼   观 众 席   /   AUDIENCE',14);
+    content+='<path d="M48 397v7h'+unit*scale+'v-7" fill="none" stroke="#40554a" stroke-width="2"/>'+label(48,420,scale+' m',opts.compact?18:12,'#40554a','start')+label(340,410,'▼   观 众 席   /   AUDIENCE',opts.compact?19:14);
     return content+'</svg>';
+  }
+  function pageRoute(s,a,i,start){
+    // Keep the preceding mark as a handover when a role continues onto a new sheet.
+    const first=Math.max(0,start-1),marks=a.marks.slice(first,start+4);
+    const actors=s.actors.slice();actors[i]={...a,marks};
+    let drawing=stage({...s,actors},marks[0].t,{solo:i});
+    const {ox,oy,unit}=layout(s),places=new Map();
+    marks.forEach((k,n)=>{
+      const key=k.x+','+k.y;
+      if(!places.has(key))places.set(key,{x:k.x,y:k.y,numbers:[]});
+      places.get(key).numbers.push(first+n+1);
+    });
+    const labels=[...places.values()].map(p=>{
+      const px=ox+unit*p.x,py=oy+unit*p.y;
+      return '<text x="'+px+'" y="'+(py+(py<65?24:-18))+'" text-anchor="middle" font-size="15" font-weight="bold" stroke="#fffdf4" stroke-width="4" paint-order="stroke" fill="'+color(i)+'">'+p.numbers.join(' / ')+'</text>';
+    }).join('');
+    return drawing.replace('</svg>',labels+'</svg>');
   }
   function printable(book){
     const sheets=[];
@@ -71,7 +88,7 @@ const Drawing=(()=>{
       s.actors.forEach((a,i)=>{
         for(let k=0;k<a.marks.length;k+=4){
           const rows=a.marks.slice(k,k+4).map((m,n)=>'<tr><td>'+ (k+n+1)+'</td><td>'+fmt(m.t)+'</td><td>'+fmt(m.x)+', '+fmt(m.y)+'</td><td>'+esc(m.cue||'—')+'</td></tr>').join('');
-          sheets.push('<section>'+title+'<h3>'+code(i)+'　'+esc(a.name)+'　·　定点 '+(k+1)+'–'+Math.min(k+4,a.marks.length)+'</h3>'+dims+stage(s,a.marks[0].t,{solo:i})+'<p>实心字母为起点，空心方块为终点；箭头指走向。身位半径 '+fmt(a.radius)+' m。</p><table><thead><tr><th>点</th><th>秒</th><th>坐标 / m</th><th>对白提示</th></tr></thead><tbody>'+rows+'</tbody></table></section>');
+          sheets.push('<section>'+title+'<h3>'+code(i)+'　'+esc(a.name)+'　·　定点 '+(k+1)+'–'+Math.min(k+4,a.marks.length)+'</h3>'+dims+pageRoute(s,a,i,k)+'<p>图上数字对应定点顺序，斜线分隔同址定点。实心字母为本段起点，方块为本段终点。身位半径 '+fmt(a.radius)+' m。</p><table><thead><tr><th>点</th><th>秒</th><th>坐标 / m</th><th>对白提示</th></tr></thead><tbody>'+rows+'</tbody></table></section>');
         }
       });
     });
