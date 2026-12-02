@@ -40,6 +40,19 @@ class InferenceTests(unittest.TestCase):
         with self.assertRaises(ModelError):
             infer("var x\nx = integral(x)")
 
+    def test_existing_calculus_names_can_be_used_alongside_function_calls(self):
+        model = """var integral: m
+var deriv: s
+var rate
+var distance
+rate = deriv(integral, deriv)
+distance = integral(rate, deriv)
+"""
+        result = infer(model)
+        self.assertEqual(result["status"], "unique")
+        self.assertEqual(result["solution"]["rate"]["si"], {"m": "1", "s": "-1"})
+        self.assertEqual(result["solution"]["distance"]["si"], {"m": "1"})
+
     def test_tabbed_caret(self):
         result = subprocess.run([sys.executable, "-B", str(ROOT / "unitquill.py"), "-"],
                                 input="var x: m\n\tx = y\n", text=True, capture_output=True)

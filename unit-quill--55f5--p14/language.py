@@ -26,7 +26,10 @@ for alias, source in {"g": "kg", "km": "m", "cm": "m", "mm": "m", "um": "m",
 IDENT = r"[A-Za-z_][A-Za-z_0-9]*"
 NUMBER = r"(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?"
 TOKEN = re.compile(rf"\s+|{IDENT}|{NUMBER}|\*\*|[+*/^=():?,-]")
-FUNCTIONS = {"sqrt", "abs", "sin", "cos", "exp", "log", "deriv", "integral"}
+RESERVED_FUNCTIONS = {"sqrt", "abs", "sin", "cos", "exp", "log"}
+# Later additions use call syntax and remain valid identifiers in older models.
+CALCULUS_FUNCTIONS = {"deriv", "integral"}
+FUNCTIONS = RESERVED_FUNCTIONS | CALCULUS_FUNCTIONS
 DECL = re.compile(rf"\s*var\s+({IDENT})\s*(?::\s*(.*))?$")
 
 
@@ -161,7 +164,7 @@ class Parser:
                 self.fail(f"unknown function {word!r}", column)
             self.take()
             arg = self.expression()
-            if word in {"deriv", "integral"}:
+            if word in CALCULUS_FUNCTIONS:
                 self.expect(",")
                 coordinate = self.expression()
                 self.expect(")")
@@ -191,7 +194,7 @@ def compile_model(source):
             if not declaration:
                 raise ModelError(line, column, "expected var NAME or var NAME: UNIT", raw)
             name = declaration[1]
-            if name == "var" or name in FUNCTIONS:
+            if name == "var" or name in RESERVED_FUNCTIONS:
                 raise ModelError(line, declaration.start(1)+1, f"reserved name {name!r}", raw)
             if name in names:
                 raise ModelError(line, declaration.start(1)+1,
