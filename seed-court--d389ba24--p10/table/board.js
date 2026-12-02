@@ -28,7 +28,10 @@ function drawPit(index, north) {
     seed.style.transform = "rotate("+(i*57+index*13)+"deg)"; seeds.append(seed);
   }
   const badge = document.createElement("span"); badge.className="badge"; badge.textContent=n;
-  button.append(seeds,badge);
+  const number = document.createElement("span");
+  number.className = "pit-number";
+  number.textContent = pit;
+  button.append(seeds,badge,number);
   if (!north) button.onclick=()=>act(async()=>advance({...record,moves:[...record.moves,pit]}));
   return button;
 }
