@@ -5,7 +5,7 @@ import subprocess
 import sys
 import unittest
 
-from loopledger import interpret
+from loopledger import interpret, physical_lines
 
 ROOT = Path(__file__).resolve().parent
 SAMPLE = (ROOT / "examples/swatch.k").read_text().splitlines()
@@ -103,6 +103,59 @@ class Topology(unittest.TestCase):
             self.assertEqual({k:n for n,ids in t.beds.items() for k in ids},
                              {k:"%s%d"%v for k,v in position.items()})
 
+    def test_unicode_comment_never_starts_a_new_instruction(self):
+        for sep in ("\u2028", "\u2029", "\x85", "\r", "\v"):
+            for ending in ("\n", "\r\n"):
+                data = ending.join([";!knitout-2", ";;Carriers: A", "tuck + f0 A ; note"+sep+"drop f0", ""])
+                lines = physical_lines(data)
+                self.assertEqual(len(lines), 3)
+                self.assertEqual(interpret(lines, 3).beds, {"f0":[1]})
+        self.assertEqual(physical_lines(""), [])
+        self.assertEqual(physical_lines("a\n\n"), ["a",""])
+
+    def test_carrier_rail_grammar(self):
+        for layout in ("A,,B", "A;,B", "A;B;C", "A A", ";", "A,"):
+            t = interpret([";!knitout-2",";;Carriers: "+layout], 2)
+            self.assertEqual(t.error["code"], "carrier-header")
+        for layout in ("A,B;C D", ";A,B C;", "A B"):
+            self.assertIsNone(interpret([";!knitout-2",";;Carriers: "+layout], 2).error)
+
+    def test_loop_provenance_source_and_terminal(self):
+        lines = (ROOT/"examples/provenance.k").read_text().splitlines()
+        t = interpret(lines, len(lines))
+        report = t.explain(4, lines)["trace"]
+        self.assertEqual(report["ancestors"], [1,2,3])
+        self.assertEqual(report["successor_chain"], [4,7])
+        self.assertEqual(report["terminal"], {"id":7,"needle":"f0","status":"dropped"})
+        self.assertEqual([row["line"] for row in report["sources"]], [3,4,5,6,7,8,11,12,14,15])
+        for row in report["sources"]:
+            self.assertEqual(row["text"], lines[row["line"]-1])
+        transfers = [row for row in report["sources"] if "alignment" in row]
+        self.assertEqual([r["alignment"] for r in transfers],
+                         [{"rack":"2","rack_line":6},{"rack":"-1","rack_line":11}])
+        self.assertEqual(transfers[0]["source_location"], "transfer helper / 1")
+        self.assertEqual(interpret(lines, 12).explain(4,lines)["trace"]["terminal"],
+                         {"id":4,"needle":"f0","status":"held"})
+
+    def test_unknown_prefix_id_and_error_prefix(self):
+        def run(args, content):
+            p = subprocess.run([sys.executable,"-B",str(ROOT/"loopledger.py"),"-",*args],
+                               input=content.encode(),capture_output=True)
+            return p.returncode, json.loads(p.stdout)
+        code, doc = run(["--loop","99","--at","1"], ";!knitout-2")
+        self.assertEqual((code,doc["trace"]["found"],doc["through"]), (1,False,1))
+        code, doc = run(["--loop","1"], (ROOT/"examples/misaligned.k").read_text())
+        self.assertEqual((code,doc["error"]["line"],doc["trace"]["terminal"]["needle"]), (1,5,"f3"))
+        self.assertEqual(doc["state"]["needles"], {"f3":[1]})
+
+    def test_deep_lineage_is_iterative(self):
+        lines = [";!knitout-2", ";;Carriers: A"] + ["knit + f0 A"]*2000 + ["xfer f0 b0"]
+        t = interpret(lines, len(lines))
+        result = t.explain(1000, lines)["trace"]
+        self.assertEqual((len(result["ancestors"]),len(result["successor_chain"])), (999,1001))
+        self.assertEqual(result["terminal"], {"id":2000,"needle":"b0","status":"held"})
+        self.assertEqual(result["sources"][-1]["alignment"], {"rack":"0","rack_line":None})
+
     def test_cli_errors_and_prefix(self):
         def cli(data, *args):
             return subprocess.run([sys.executable,"-B",str(ROOT/"loopledger.py"),"-",*args],
@@ -120,7 +173,7 @@ class Topology(unittest.TestCase):
 
     def test_examples_are_actual_cli_output(self):
         for fname, args in [("swatch-ledger",["swatch.k"]), ("f0-line11",["swatch.k","--needle","f0","--at","11"]),
-                            ("misaligned-error",["misaligned.k"])]:
+                            ("misaligned-error",["misaligned.k"]), ("loop4-trace",["provenance.k","--loop","4"])]:
             run = subprocess.run([sys.executable,"-B",str(ROOT/"loopledger.py"),str(ROOT/"examples"/args[0]),*args[1:]],
                                  capture_output=True)
             self.assertEqual(run.stdout,(ROOT/"examples"/(fname+".json")).read_bytes())

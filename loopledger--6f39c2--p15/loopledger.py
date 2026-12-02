@@ -26,6 +26,32 @@ def rack_value(token):
     return Decimal(token)
 
 
+def physical_lines(text):
+    """Split LF or CRLF only. Other Unicode characters belong to their line."""
+    if not text:
+        return []
+    parts = text.replace("\r\n", "\n").split("\n")
+    if parts[-1] == "":
+        parts.pop()
+    return parts
+
+
+def carrier_names(layout):
+    names = set()
+    for rail in layout.split():
+        sides = rail.split(";")
+        if len(sides) > 2 or not any(sides):
+            raise Invalid("carrier-header", f"invalid rail layout {rail!r}")
+        for side in filter(None, sides):
+            for name in side.split(","):
+                if not name or name in names:
+                    raise Invalid("carrier-header", "empty or repeated carrier in layout")
+                names.add(name)
+    if not names:
+        raise Invalid("carrier-header", "empty carrier layout")
+    return names
+
+
 class Ledger:
     def __init__(self):
         self.rack = Decimal(0)
@@ -110,6 +136,70 @@ class Ledger:
             self.loops[ident]["end"] = dict(line=line, reason="drop")
         self.notice(line, "drop" if dropped else "empty-drop", f"{n} released {len(dropped)} loop(s)")
 
+    def ancestors(self, roots):
+        pending = list(roots)
+        seen = set()
+        while pending:
+            ident = pending.pop()
+            if ident not in seen:
+                seen.add(ident)
+                pending.extend(self.loops[ident]["parents"])
+        return sorted(seen)
+
+    def explain(self, ident, lines):
+        """Trace all inputs to one loop and follow its structural successors."""
+        result = dict(schema=1, ok=self.error is None, error=self.error)
+        if self.error:
+            result["state"] = dict(rack=str(self.rack), needles=self.beds)
+        if ident not in self.loops:
+            result.update(ok=False, trace=dict(id=ident, found=False),
+                          query_error="loop ID was not created in the executed prefix")
+            return result
+
+        inputs = self.ancestors(self.loops[ident]["parents"])
+        chain = [ident]
+        current = self.loops[ident]
+        while current["end"] and current["end"]["reason"] == "knit":
+            chain.append(current["end"]["child"])
+            current = self.loops[chain[-1]]
+        last_needle = current["moves"][-1]["dst"] if current["moves"] else current["needle"]
+        terminal = dict(id=current["id"], needle=last_needle,
+                        status="dropped" if current["end"] else "held")
+
+        records = [self.loops[i] for i in inputs + chain]
+        relevant = set()
+        transfers = set()
+        for loop in records:
+            relevant.add(loop["line"])
+            transfers.update(move["line"] for move in loop["moves"])
+            if loop["end"]:
+                relevant.add(loop["end"]["line"])
+        relevant.update(transfers)
+        rack_line = None
+        rack = "0"
+        alignments = {}
+        for event in self.events:
+            if event["op"] == "rack":
+                rack_line, rack = event["line"], event["rack"]
+            elif event["line"] in transfers:
+                alignments[event["line"]] = dict(rack=rack, rack_line=rack_line)
+                if rack_line is not None:
+                    relevant.add(rack_line)
+        sources = []
+        for line in sorted(relevant):
+            raw = lines[line-1]
+            entry = dict(line=line, text=raw)
+            if line in alignments:
+                entry["alignment"] = alignments[line]
+            comment = raw.partition(";")[2]
+            if comment.startswith("!source: "):
+                entry["source_location"] = comment[len("!source: "):]
+            sources.append(entry)
+        result["trace"] = dict(id=ident, found=True, ancestors=inputs, successor_chain=chain,
+                               terminal=terminal, loops=records, sources=sources)
+        result["messages"] = [m for m in self.messages if m["line"] in relevant]
+        return result
+
     def report(self, focus=None):
         result = dict(schema=1, ok=self.error is None, error=self.error, messages=self.messages,
                       state=dict(rack=str(self.rack), needles=self.beds))
@@ -117,14 +207,8 @@ class Ledger:
             result.update(events=self.events, loops=list(self.loops.values()))
         else:
             held = self.beds.get(focus, [])
-            pending = list(held)
-            seen = set()
-            while pending:
-                ident = pending.pop()
-                if ident not in seen:
-                    seen.add(ident)
-                    pending.extend(self.loops[ident]["parents"])
-            result["focus"] = dict(needle=focus, held=held, ancestry=[self.loops[i] for i in sorted(seen)])
+            result["focus"] = dict(needle=focus, held=held,
+                                   ancestry=[self.loops[i] for i in self.ancestors(held)])
         return result
 
 
@@ -146,10 +230,7 @@ def interpret(lines, stop):
                 if ledger.carriers is not None:
                     raise Invalid("carrier-header", "duplicate Carriers header")
                 layout = raw.partition(":")[2].strip()
-                names = re.split(r"[\s,;]+", layout)
-                if not layout or "" in names or len(names) != len(set(names)):
-                    raise Invalid("carrier-header", "empty or repeated carrier in layout")
-                ledger.carriers = set(names)
+                ledger.carriers = carrier_names(layout)
                 continue
             code = raw.partition(";")[0].split()
             if not code:
@@ -173,21 +254,25 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Trace two-bed knitout loops. Output is UTF-8 JSON.")
     parser.add_argument("file", help="UTF-8 knitout file or - for stdin")
     parser.add_argument("--at", type=int, metavar="LINE", help="execute through this physical line (0 = before file)")
-    parser.add_argument("--needle", type=needle, help="inspect held loops and their entire ancestry, e.g. b1")
+    query = parser.add_mutually_exclusive_group()
+    query.add_argument("--loop", type=int, metavar="ID", help="trace one loop through all later stitches")
+    query.add_argument("--needle", type=needle, help="inspect held loops and their entire ancestry, e.g. b1")
     args = parser.parse_args(argv)
+    if args.loop is not None and args.loop < 1:
+        parser.error("--loop requires a positive ID")
     try:
         raw = sys.stdin.buffer.read() if args.file == "-" else Path(args.file).read_bytes()
-        lines = raw.decode("utf-8").splitlines()
+        lines = physical_lines(raw.decode("utf-8"))
     except (OSError, UnicodeError) as e:
         parser.exit(2, f"loopledger: {e}\n")
     stop = len(lines) if args.at is None else args.at
     if stop < 0 or stop > len(lines):
         parser.error(f"--at must be within 0..{len(lines)}")
     ledger = interpret(lines, stop)
-    result = ledger.report(args.needle)
+    result = ledger.explain(args.loop, lines) if args.loop is not None else ledger.report(args.needle)
     result["through"] = ledger.error["line"] - 1 if ledger.error else stop
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    return 0 if ledger.error is None else 1
+    return 0 if result["ok"] else 1
 
 
 if __name__ == "__main__":

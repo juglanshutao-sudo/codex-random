@@ -45,3 +45,15 @@ python3 -B -m unittest -v
 | [Knitout Visualizer](https://github.com/textiles-lab/knitout-visualizer) | 旧版针织与翻针可视化页面，仓库在 2019-03-27 归档 | 仓库引导使用后继可视化器；在这里用不依赖浏览器的 JSON 表达结构。 |
 
 Python 实现、测试和两个小样均为本项目原创，未引入第三方程序、图形或数据。上游规范历史说明 v0.4 重写置于公有领域；Live Visualizer 仓库标注 MIT，此处仅参考行为。复现命令、验收阈值和局限见 [迭代记录](ITERATIONS.md)。
+
+## 从已离针的圈追查后果
+
+```sh
+python3 loopledger.py examples/provenance.k --loop 4
+python3 loopledger.py examples/provenance.k --loop 4 --at 12
+python3 -B evidence/compare_query.py
+```
+
+完整运行中，第 8 行形成的圈 4 穿过 3、1、2；第 12 行移到 f0，第 14 行被圈 7 穿过，第 15 行圈 7 脱下。到第 12 行为止，查询会显示圈 4 仍挂在 f0。按 ID 可在掉圈后追溯。输出列出全部上游祖先、沿后继成圈的 ID 链和末端位置；后继的其他父圈仅显示 ID。这个后继链表示穿套传递，不能据此断定哪些纱会意外脱散。[查询输出](examples/loop4-trace.json)
+
+`trace.sources` 给出相关操作的原文和行号，翻针另带当时的机架值与设置行（初始 0 的设置行为 null）。凡行尾为 `;!source: ...`，同时返回原始生成器位置，便于追到生成 .k 的代码。输出是定位证据，所列行可能引用侧支和原本的圈 ID。完整重放请使用原文件。这个模式仅带有关联的提示，在输入错误处另附针床现场；若圈在指定前缀尚未形成，则返回 `found: false`、`query_error` 和退出码 1。
