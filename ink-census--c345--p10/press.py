@@ -2,6 +2,7 @@
 from collections import Counter
 from dataclasses import dataclass
 from functools import cache
+from itertools import combinations
 from pathlib import Path
 import hashlib
 import json
@@ -55,6 +56,29 @@ class Shop:
         for word in state.forms:
             free.subtract(self.needs[word])
         return free
+
+    def earliest(self, state, order):
+        """Earliest possible printing watch if this one order has priority."""
+        if order.text in state.forms:
+            return max(state.watch, order.opens)
+        free = self.available(state)
+        # Each displaced forme costs exactly one watch. Try the smallest
+        # releases first, checking both the rack and the exact type counts.
+        for count in range(len(state.forms) + 1):
+            if len(state.forms) - count >= self.racks:
+                continue
+            for released in combinations(state.forms, count):
+                bag = free.copy()
+                for word in released:
+                    bag.update(self.needs[word])
+                if self.needs[order.text] <= bag:
+                    return max(order.opens, state.watch + count + 1)
+        raise ValueError(f"总字盘无法排出「{order.text}」。")
+
+    def opportunities(self, state):
+        return {o.id for i, o in enumerate(self.orders)
+                if not state.done & (1 << i) and state.watch <= o.closes
+                and self.earliest(state, o) <= min(o.closes, self.last)}
 
     def actions(self, state):
         if state.watch > self.last:
@@ -122,6 +146,9 @@ class Shop:
                 raise ValueError(f"{ident} 已交付。")
             if state.watch > order.closes:
                 raise ValueError(f"{ident} 已过截单时刻 {order.closes}。")
+            earliest = self.earliest(state, order)
+            if earliest > order.closes:
+                raise ValueError(f"{ident} 已赶不上本单：最快第 {earliest} 刻，截单于第 {order.closes} 刻。")
             if state.watch < order.opens:
                 raise ValueError(f"{ident} 第 {order.opens} 刻才收印件。")
             raise ValueError(f"请先排好「{text}」。")
@@ -148,6 +175,26 @@ class Shop:
                     best, chosen = value, action
             return best[0], best[1], chosen
         return search
+
+    def compare(self, state, planner):
+        """Fix each possible move, then optimize over all remaining watches."""
+        prior = self.opportunities(state)
+        rows = []
+        for move in self.actions(state):
+            after = self.advance(state, move)
+            reachable = self.opportunities(after)
+            if move.startswith("print "):
+                reachable.add(move.split()[1])
+            lost = tuple(sorted(prior - reachable))
+            score, _, action = planner(after)
+            final = after
+            while action is not None:
+                final = self.advance(final, action)
+                _, _, action = planner(final)
+            gained = final.done & ~state.done
+            delivered = tuple(o.id for i, o in enumerate(self.orders) if gained & (1 << i))
+            rows.append((move, score, delivered, lost))
+        return rows
 
 
 def quantities(counter):

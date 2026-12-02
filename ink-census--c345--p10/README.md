@@ -25,6 +25,19 @@ python3 game.py
 
 例如，`python3 game.py --shift library --record night.json` 开读书夜班，每个合法动作都会保存。局中或收工以后也可输入 `save 我的夜班.json`。用 `python3 game.py --load night.json` 接班，用 `python3 game.py --replay night.json` 查看逐刻动作、盘余、工钱和终局。存档只记订单表指纹和合法历史，载入时从开班起复算。可用 `hint` 查看当前局面的一步最优建议。
 
+## 比较这一步的代价
+
+输入 `比单` 或 `compare`，会列出本刻每个合法动作能达到的最高净分、一条最优续线能交的订单，以及走这一步就再也赶不上的单。净分包含已收工钱及收工留版费；两种动作即使都能过关，也可能服务完全不同的客户。比单不动钟。普通盘面的「最早可交」按优先服务这一单计算，算入为腾架、取字所需的拆版时间。
+
+已有存档可以直接回到落子前看比较表。下面两条命令分别查看一次败局和评审员实际玩过的灯市夜班：
+
+```sh
+python3 game.py --replay evidence/loss.json --at 3
+python3 game.py --replay evidence/reviewer-fair.json --at 9
+```
+
+第三刻的春邮只有一只架。立即印 B 的最高净分为 13，及时拆 A 则能交 C，最高 16；歇工会同时错过 B、C，最高 6。灯市第九刻有两只架，立即印 E 能得 33 分，转排 F 也能以 29 分过关。后者手里多留了一架，结账时还须支付整理费。比较表会显示一个最优交件组合；相同净分可能还有其他走法。[春邮比较表](evidence/compare-spring.txt) · [灯市比较表](evidence/compare-fair.txt)
+
 ## 验证和真实对局
 
 ```sh
@@ -37,7 +50,7 @@ python3 game.py --replay evidence/loss.json
 
 另两班也附完整解算证书，打开会看到最优路线。游戏解算器从当前局面向后递推，核验器独立地从开班向前列举，并逐层清点散字与留版。两个算法复核了三班的 55、1,591、2,299 个可达状态，包括收工状态；最优净分依次为 16、35、45。输入与回放同时覆盖全程交付、过期撤单、错误输入不耗时、文件中断后续玩及非法存档。详见[解算证书](evidence/certificate.json)与[核验输出](evidence/verification.txt)。
 
-[V0 试验前目标](evidence/intent.md)锁定了最容易失效的取舍。在单架原型里，立即拆版、留版加印和歇工分别得 16、13、0 分。V1 加入第二只架、交付起刻、三个订单表、动态盘余、存档和工钱怎么算的逐刻回放。固定订单使同一班次可复核，熟悉所有最优路线后，重复游玩的新鲜感有限。当前证据见[原型输出](evidence/v0.txt)、[胜局命令](evidence/win.in)、[胜局实录](evidence/win.txt)与[败局实录](evidence/loss.txt)。
+[V0 试验前目标](evidence/intent.md)锁定了最容易失效的取舍。在单架原型里，立即拆版、留版加印和歇工分别得 16、13、0 分。V1 加入第二只架、交付起刻、三个订单表、动态盘余、存档和工钱怎么算的逐刻回放。固定订单使同一班次可复核，熟悉所有最优路线后，重复游玩的新鲜感有限。V1 原始界面见[当时的胜局实录](evidence/v1/win.txt)；当前证据见[原型输出](evidence/v0.txt)、[胜局命令](evidence/win.in)、[胜局实录](evidence/win.txt)与[败局实录](evidence/loss.txt)。
 
 复现原始输出：
 
@@ -47,6 +60,12 @@ python3 game.py < evidence/win.in
 python3 game.py < evidence/loss.in
 python3 verify.py --certificate
 ```
+
+## 独立试玩后的修正和验证
+
+V2 沿评审员交 A、B、D、E 的 33 分路线复现了两处读盘问题。第六刻的 C 和第十刻的 F 虽可排版，下一刻才印就会误单。现在按现存铅字和架位算最早交件刻，来得及时才标「可印 · 今刻截单」。排同字序仍能供后单时，盘面点出单号；原先允许的选择与存档都能继续重放。详见[独立初审](evidence/initial-review.md)、[修正前](evidence/v1/reviewer-deadlines.txt)、[修正后](evidence/v2-deadlines.txt)与[同路线完整复走](evidence/reviewer-fair-live.txt)。
+
+V3 将时刻比较接入在局命令和旧存档复盘，不必从开班重新照抄动作。验证器用显式散字袋建立完整局面图，在所有 9,032 条合法行动边上独立核对最高净分、例示的最优交件组合和彻底失去的机会。另测了未走完的存档、复盘越界和比单后继续游玩。关卡仍是这三个固定班次，比较表适合想复盘原因或亲自寻找另一条路线的玩家。[逐班核验输出](evidence/verification.txt)
 
 ## 题材、参照与取舍
 

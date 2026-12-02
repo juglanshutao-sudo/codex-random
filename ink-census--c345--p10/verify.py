@@ -13,45 +13,87 @@ ROOT = Path(__file__).resolve().parent
 EVIDENCE = ROOT / "evidence"
 
 
-def forward(spec):
-    # Keep the physical loose type bag as explicit, sorted text in this oracle.
+def forward(spec, shop):
+    # Oracle holds loose type explicitly. Each edge carries the actual command
+    # so the optional player comparison can be checked for every action.
     total = spec["supply"]
     layers = [{(tuple(), "", "".join(sorted(total)))}]
     rows = spec["orders"]
+    patterns = {}
+    for ident, word, *_ in rows:
+        patterns.setdefault(word, ident)
+    graph = []
     for t in range(1, spec["watches"] + 1):
         future = set()
-        for forms, delivered, loose in layers[-1]:
-            future.add((forms, delivered, loose))  # wait
+        edges = {}
+        for node in layers[-1]:
+            forms, delivered, loose = node
+            choices = {"wait": node}
             bag = Counter(loose)
             assert Counter("".join(forms) + loose) == Counter(total)
             assert len(forms) <= spec["racks"]
             for form in forms:
-                future.add((tuple(w for w in forms if w != form), delivered,
-                            "".join(sorted(loose + form))))
+                choices["strip " + patterns[form]] = (
+                    tuple(w for w in forms if w != form), delivered, "".join(sorted(loose + form)))
             for ident, word, _, opens, closes, _ in rows:
                 if ident in delivered or t > closes:
                     continue
                 if word in forms and opens <= t:
-                    future.add((forms, "".join(sorted(delivered + ident)), loose))
+                    choices["print " + ident] = (forms, "".join(sorted(delivered + ident)), loose)
                 if word not in forms and len(forms) < spec["racks"]:
                     needs = Counter(word)
                     if all(bag[ch] >= n for ch, n in needs.items()):
-                        future.add((tuple(sorted((*forms, word))), delivered,
-                                    "".join(sorted((bag - needs).elements()))))
+                        choices["set " + patterns[word]] = (
+                            tuple(sorted((*forms, word))), delivered,
+                            "".join(sorted((bag - needs).elements())))
+            future.update(choices.values())
+            edges[node] = choices
+        graph.append(edges)
         layers.append(future)
     payouts = {row[0]: row[-1] for row in rows}
     scores = set()
-    for forms, delivered, loose in layers[-1]:
+    outcomes = {}
+    for node in layers[-1]:
+        forms, delivered, loose = node
         assert Counter("".join(forms) + loose) == Counter(total)
-        scores.add(sum(payouts[ident] for ident in delivered) - 2 * len(forms))
-    return [len(layer) for layer in layers], sorted(scores)
+        score = sum(payouts[ident] for ident in delivered) - 2 * len(forms)
+        scores.add(score)
+        outcomes[node] = score, {delivered}, set(delivered)
+    planner = shop.solver()
+    edge_count = 0
+    for watch in range(len(graph), 0, -1):
+        previous = {}
+        for node, choices in graph[watch - 1].items():
+            forms, delivered, _ = node
+            best = max(outcomes[n][0] for n in choices.values())
+            optimal_deliveries = set()
+            possible = set()
+            for n in choices.values():
+                score, opt, any_deliveries = outcomes[n]
+                possible.update(any_deliveries)
+                if score == best:
+                    optimal_deliveries.update(opt)
+            previous[node] = best, optimal_deliveries, possible
+            done_bits = sum(1 << i for i, row in enumerate(rows) if row[0] in delivered)
+            position = State(watch, forms, done_bits)
+            assert shop.opportunities(position) == possible - set(delivered)
+            comparisons = shop.compare(position, planner)
+            assert {row[0] for row in comparisons} == set(choices)
+            for command, predicted, gains, lost in comparisons:
+                score, optimal, reachable = outcomes[choices[command]]
+                assert predicted == score
+                assert "".join(sorted((*delivered, *gains))) in optimal
+                assert set(lost) == possible - reachable
+                edge_count += 1
+        outcomes = previous
+    return [len(layer) for layer in layers], sorted(scores), edge_count
 
 
-def certificate():
+def certificate(coverage):
     proof = {}
     for key, spec in SHIFTS.items():
         shop = Shop(key)
-        counts, scores = forward(spec)
+        counts, scores, coverage[key] = forward(spec, shop)
         solve = shop.solver()
         state = State()
         best, _, _ = solve(state)
@@ -109,6 +151,47 @@ def check_cli():
             assert result.returncode == 0 and "交班成功" in result.stdout
 
 
+def check_forecasts():
+    from contextlib import redirect_stdout
+    from io import StringIO
+    from game import board, load
+
+    shop, history, states = load(EVIDENCE / "reviewer-fair.json")
+    assert shop.net(states[-1]) == 33
+    for t, ident in [(6, "C"), (10, "F")]:
+        try:
+            shop.interpret(states[t - 1], "印 " + ident)
+        except ValueError as error:
+            assert "已赶不上本单" in str(error)
+        else:
+            raise AssertionError("unready deadline order was printed")
+    output = StringIO()
+    with redirect_stdout(output):
+        for t in [6, 9, 10]:
+            board(shop, states[t - 1])
+        spring = Shop("spring")
+        board(spring, spring.advance(State(), "wait"))
+    assert output.getvalue() == (EVIDENCE / "v2-deadlines.txt").read_text()
+    for key, save, watch in [("spring", "win", 3), ("fair", "reviewer-fair", 9)]:
+        result = invoke("--replay", EVIDENCE / (save + ".json"), "--at", watch)
+        assert result.returncode == 0
+        assert result.stdout == (EVIDENCE / f"compare-{key}.txt").read_text()
+    for args in [["--at", 3], ["--replay", EVIDENCE / "win.json", "--at", 0],
+                 ["--replay", EVIDENCE / "win.json", "--at", 7]]:
+        assert invoke(*args).returncode != 0
+    with tempfile.TemporaryDirectory() as temp:
+        path = Path(temp) / "partial.json"
+        result = invoke("--record", path, stdin="排 A\n印 A\n比单\ncompare\nquit\n")
+        assert result.returncode == 0 and result.stdout.count("第 3 刻比单") == 2
+        assert json.loads(path.read_text())["actions"] == ["set A", "print A"]
+        partial = invoke("--replay", path, "--at", 3)
+        assert partial.returncode == 0 and "尚未落子" in partial.stdout
+        assert invoke("--replay", path, "--at", 4).returncode != 0
+    transcript = invoke("--shift", "fair", stdin="\n".join(history + ["quit"]))
+    assert transcript.returncode == 0 and "净分 33" in transcript.stdout
+    assert transcript.stdout == (EVIDENCE / "reviewer-fair-live.txt").read_text()
+
+
 def check_shortage():
     shop = Shop("library")
     state = shop.advance(State(), "set A")
@@ -128,7 +211,8 @@ def check_shortage():
 
 
 if __name__ == "__main__":
-    CERT = certificate()
+    coverage = {}
+    CERT = certificate(coverage)
     if sys.argv[1:] == ["--certificate"]:
         print(json.dumps(CERT, ensure_ascii=False, indent=2))
         raise SystemExit()
@@ -136,8 +220,9 @@ if __name__ == "__main__":
     v0 = subprocess.run([sys.executable, "-B", str(EVIDENCE / "v0.py")],
                         capture_output=True, text=True, check=True)
     assert v0.stdout == (EVIDENCE / "v0.txt").read_text()
+    check_forecasts()
     check_shortage()
     check_cli()
     for key, record in CERT.items():
-        print(f"{key}: {record['总状态数']} states; optimal {record['最优净分']}; target {record['过关线']}")
-    print("PASS: V0, forward ledger, backward solver, legal routes, CLI win/loss, resume and replay.")
+        print(f"{key}: {record['总状态数']} states; optimal {record['最优净分']}; target {record['过关线']}; {coverage[key]} verified choices")
+    print("PASS: V0, forward ledger, backward solver, legal routes, CLI win/loss, resume, deadlines and alternate-move replay.")
