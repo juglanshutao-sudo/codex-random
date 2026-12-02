@@ -1,0 +1,30 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ui/receipt.c:91
+#, c-format
+msgctxt "receipt"
+msgid "Total for %s: %*.*f"
+msgstr ""
+"Endsumme %4$*2$.*3$f "
+"für %1$d"
+
+#, c-format
+msgid "%d package"
+msgid_plural "%d packages"
+msgstr[0] "%d Paket"
+msgstr[1] "Pakete"
+
+#, fuzzy, c-format
+msgid "Tray %d"
+msgstr "Fach %s"
+
+#, no-c-format
+msgid "80% full"
+msgstr "80% voll"
+
+#~ msgid "old %s"
+#~ msgstr "alt %d"

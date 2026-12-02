@@ -1,0 +1,5 @@
+%*.*f %% %s [(1, 'signed int'), (2, 'signed int'), (3, 'double'), (4, 'string')]
+%4$s %3$*1$.*2$f [(1, 'signed int'), (2, 'signed int'), (3, 'double'), (4, 'string')]
+%3$*1$.*2$f %s ERROR 12 numbered and sequential arguments are mixed
+%2$s ERROR 0 positional argument 1 is skipped
+%1$d %1$s ERROR 5 argument 1 used as both signed int and string

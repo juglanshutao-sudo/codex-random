@@ -42,6 +42,16 @@ for (let id=0;id<4096;id++) {
   assert.deepEqual(actual.score,ref.score);
   assert.deepEqual(actual.votes,ref.votes);
   assert.deepEqual(actual.regions.map(r=>r.cells.slice().sort((a,b)=>a-b).join(',')).sort(),ref.partition);
+  for (const r of actual.regions) {
+    const originVotes=[0,0,0];
+    for (const src of Q.voteSources(board,actual,r.id,3,2)) {
+      assert.equal(board[src.origin],src.side);
+      assert.equal(new Set(src.cells).size,src.cells.length);
+      assert.ok(src.cells.every(i=>r.cells.includes(i)));
+      originVotes[src.side]+=src.cells.length;
+    }
+    assert.deepEqual(originVotes,r.votes);
+  }
   if (actual.regions.some(r=>!r.winner && r.votes[1]>0)) tiedZones++;
   if (actual.regions.length>1) cutZones++;
 }

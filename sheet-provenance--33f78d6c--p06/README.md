@@ -8,6 +8,7 @@
 
 ```sh
 python3 sheet_provenance.py verify examples/palmer/observations.zip
+python3 sheet_provenance.py trace examples/palmer/observations.zip 2008 2
 python3 sheet_provenance.py export examples/palmer/observations.zip measurements.csv
 python3 sheet_provenance.py restore examples/palmer/observations.zip 2008 recovered.tsv
 cmp recovered.tsv examples/palmer/season-2008.tsv
@@ -41,7 +42,19 @@ python3 sheet_provenance.py assemble examples/palmer/mapping.json my-study.zip
 
 `table.csv` 是 UTF-8/CRLF 统一表。`manifest.json` 保存每个来源的原始表头及顺序、映射、编码、各条记录的引号位置、行尾及来源专用值。验证器将统一行按来源逆映射，重建全部字节，并和建包时的 SHA-256 比对。两个文件构成完整 ZIP，可用标准压缩工具查看。摘要适于检查意外损坏，真实性需要来自可信渠道的摘要或签名。
 
-本版本在内存中处理输入和包，适合能置入内存的本地研究表。命令按原始顺序还原归档快照。多工作表、行内注释、可变列数、隐式类型转换、单位换算及将后续编辑回写为原始数据，均超出当前输入契约。首个非空记录必须是表头，开头或中间的空白行会触发校验错误。
+解析器对全部命令统一使用 2,147,483,647 个 Unicode 字符的单字段上限。程序会同时持有源表的多份表示，实际可处理大小还取决于可用内存。测试以最长 262,144 字符的字段贯穿完整工作流。命令按原始顺序还原归档快照。多工作表、行内注释、可变列数、隐式类型转换、单位换算及将后续编辑回写为原始数据，均超出当前输入契约。首个非空记录必须是表头，开头或中间的空白行会触发校验错误。
+
+## 审计一条记录
+
+统一表中，2008 年第一条观测的 `sex` 为空。用该行的 `_source` 和 `_record` 查询包内来源，可区分原始空单元格与主动排除的值。
+
+```sh
+python3 sheet_provenance.py trace examples/palmer/observations.zip 2008 2
+```
+
+返回的 JSON 把该行定位到 `season-2008.tsv` 物理第 2 行，并列出原列 `sex` 的值 `female`、映射目标 `null`。末尾的 `absent_fields` 列出统一字段 `sex`，表示本来源未填充该统一列。真正的空字符串仍显示为已映射列的 `"value": ""`。同一报告还可查到该个体体重的原始表头 `Body mass (g)`、统一名 `body_mass_g` 及拼写 `3500`。[随附样本的实际输出](evidence/v3-trace.json)
+
+`trace` 先验证整个归档，再从已重建且摘要一致的来源记录生成报告。错误写到 stderr，成功时 stdout 只含 JSON，便于下游处理。该报告包含源文件保留的附加字段，应按原件的访问范围共享。
 
 ## 需求、参照与验收
 
@@ -58,4 +71,6 @@ python3 -m unittest discover -s tests -v
 python3 evidence/reproduce.py
 ```
 
-批次 20261201-33f78d6c，P06 负责人，实用科学数据工具。主程序、测试和复现脚本均使用 Python 标准库。版本和审查证据位于 [研发记录](evidence/STAGES.md)。
+独立审查使用三份自制的异构源文件，发现早期版本的 131,072 字符解析上限。修正后可从只剩归档的目录恢复 262,144 字符的长字段。当前 10 项集成测试还覆盖单条记录审计、其他来源损坏及错误查询。[独立评审](evidence/independent-v1.md) · [当前测试记录](evidence/v3-tests.txt)
+
+批次 20261201-33f78d6c，负责人 /root/p06，实用科学数据工具。主程序、测试和复现脚本均使用 Python 标准库。版本和审查证据位于 [研发记录](evidence/STAGES.md)。

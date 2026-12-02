@@ -24,12 +24,12 @@ class SortCLI(unittest.TestCase):
         self.old = b'KEEP OLD SNAPSHOT\n'
         self.out.write_bytes(self.old)
 
-    def invoke(self, *opts, ok=True, preexec_fn=None):
+    def invoke(self, *opts, ok=True, preexec_fn=None, pass_fds=()):
         proc = subprocess.run(
             [sys.executable, str(CLI), str(self.src), str(self.out), '--key', 'k',
              '--type', 'integer', '--run-bytes', '400', '--max-record-bytes', '160',
              '--fan-in', '3', '--temp-dir', str(self.scratch), *opts],
-            capture_output=True, preexec_fn=preexec_fn)
+            capture_output=True, preexec_fn=preexec_fn, pass_fds=pass_fds)
         self.assertFalse(list(self.scratch.iterdir()))
         self.assertFalse(list(self.root.glob('.quill-result-*')))
         if ok:
@@ -96,6 +96,54 @@ class SortCLI(unittest.TestCase):
         self.src.write_bytes(b'{"k":3}\n' * 400)
         msg = self.invoke(ok=False, preexec_fn=restrict_write)
         self.assertIn(os.strerror(errno.EFBIG), msg)
+
+    @unittest.skipUnless(os.name == 'posix', 'requires POSIX RLIMIT_NOFILE')
+    def test_descriptor_budget(self):
+        import resource
+        def nofile(n):
+            def limit():
+                resource.setrlimit(resource.RLIMIT_NOFILE, (n, n))
+            return limit
+        rows = [b'{"k":%d,"id":%d}\n' % (i % 3, i) for i in range(40)]
+        self.src.write_bytes(b''.join(rows))
+        for limit in (16, 8, 6):
+            with self.subTest(limit=limit):
+                m = self.invoke('--fan-in', '16', '--run-records', '1', preexec_fn=nofile(limit))
+                self.assertEqual(m['requested_fan_in'], 16)
+                self.assertEqual(m['effective_fan_in'], limit - 4)
+                self.assertEqual(m['peak_merge_inputs'], m['effective_fan_in'])
+                self.assertEqual(self.out.read_bytes(), b''.join(sorted(rows, key=lambda r: json.loads(r)['k'])))
+        self.out.write_bytes(self.old)
+        self.assertIn('two input runs', self.invoke('--run-records', '1', preexec_fn=nofile(5), ok=False))
+        self.assertIn('descriptors', self.invoke('--run-records', '1', preexec_fn=nofile(4), ok=False))
+        with open(os.devnull, 'rb') as inherited:
+            inherited_stats = self.invoke('--fan-in', '16', '--run-records', '1',
+                                          preexec_fn=nofile(16), pass_fds=(inherited.fileno(),))
+        self.assertEqual(inherited_stats['peak_merge_inputs'], 11)
+
+
+    def test_merge_head_budget_and_exact_minimum(self):
+        rows = [b'{"k":%d,"id":"%03d","note":"%s"}\n' %
+                (i % 4, i, b'v' * (i % 17)) for i in range(60)]
+        self.src.write_bytes(b''.join(rows))
+        longest = max(map(len, rows))
+        low = self.invoke('--merge-bytes', str(2*longest), '--fan-in', '12', '--run-records', '1')
+        high = self.invoke('--fan-in', '12', '--run-records', '1')
+        self.assertEqual(self.out.read_bytes(), b''.join(sorted(rows, key=lambda r: json.loads(r)['k'])))
+        self.assertEqual(low['largest_record_bytes'], longest)
+        self.assertEqual(low['effective_fan_in'], 2)
+        self.assertGreater(low['peak_merge_head_bytes'], longest)
+        self.assertLessEqual(low['peak_merge_head_bytes'], 2*longest)
+        self.assertGreater(high['peak_merge_head_bytes'], low['peak_merge_head_bytes'])
+        self.assertGreater(low['temp_written_bytes'], high['temp_written_bytes'])
+        self.out.write_bytes(self.old)
+        self.assertIn(str(2*longest), self.invoke('--merge-bytes', str(2*longest-1),
+                                                  '--run-records', '1', ok=False))
+        self.src.write_bytes(rows[0])
+        one = self.invoke('--merge-bytes', str(len(rows[0])))
+        self.assertEqual(one['peak_merge_head_bytes'], len(rows[0]))
+        self.src.write_bytes(b'')
+        self.assertEqual(self.invoke('--merge-bytes', '0')['peak_merge_head_bytes'], 0)
 
     def test_inplace(self):
         self.src = self.out

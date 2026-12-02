@@ -3933,6 +3933,20 @@
     "path": "plane-docket--18dc73--p12"
   },
   {
+    "title": "Plural Press",
+    "summary": "按 PO 条目上下文及复数槽逐项比较带格式标志的占位符签名",
+    "category": "C",
+    "status": "独立审查中",
+    "source": "plural-press--33f78d6c--p08/project.json",
+    "source_sha256": "6e4d3e8e28fc8e44ddd12e19e13e61b0c229ee637f0884c0ae10934c81b52f3b",
+    "project_id": "20261201-33f78d6c-P08",
+    "version": "V1",
+    "review": null,
+    "demo": null,
+    "batch_id": "20261201-33f78d6c",
+    "path": "plural-press--33f78d6c--p08"
+  },
+  {
     "title": "译稿发布差分",
     "summary": "上下文键、复数槽、模糊状态和 printf 参数绑定差分",
     "category": "C",
@@ -4978,12 +4992,17 @@
     "path": "quiet-lattice--993475da--p03"
   },
   {
-    "title": "Quill Sort · 稳定外部排序",
-    "summary": "将超过单次排序预算的 UTF-8 JSONL 文件按一个顶层整数字段或字符串字段升序排列。输出保留记录的原始文字和重复键值的到达顺序。程序向标准输出报告归并趟数、同时打开的输入游程数、暂存峰值和累计读写字节。适合要用真实记录观察外排序成本的数据库开发者，以及需要对事件流按优先级重新编队的操作人员。",
-    "category": "历史",
-    "status": "历史收录",
-    "source": "quill-sort--33f78d6c--p16/README.md",
-    "source_sha256": "87a1d6ebf85b9ed2dc7f2b29d67f21da13492d36ca57b3853275c5538e47dba9",
+    "title": "Quill Sort",
+    "summary": "限内存生成游程并按多路归并计量 I/O",
+    "category": "G",
+    "status": "独立审查中",
+    "source": "quill-sort--33f78d6c--p16/project.json",
+    "source_sha256": "710e27be0d63d1c4ca151dace2475e26d88447f428869af961917c86d21d45fe",
+    "project_id": "20261201-33f78d6c-P16",
+    "version": "V1",
+    "review": null,
+    "demo": "examples/events.jsonl",
+    "batch_id": "20261201-33f78d6c",
     "path": "quill-sort--33f78d6c--p16"
   },
   {
@@ -6249,6 +6268,20 @@
     "path": "spindle-atlas"
   },
   {
+    "title": "Spine Walk",
+    "summary": "在 EPUB 容器、包清单、spine 与导航内部目标间解析有向引用",
+    "category": "C",
+    "status": "独立审查中",
+    "source": "spine-walk--33f78d6c--p07/project.json",
+    "source_sha256": "0bdb8ed078b9d211aaa5ab129872272542506db3281b4fdc3ddd7557cc7a02a3",
+    "project_id": "20261201-33f78d6c-P07",
+    "version": "V1",
+    "review": null,
+    "demo": null,
+    "batch_id": "20261201-33f78d6c",
+    "path": "spine-walk--33f78d6c--p07"
+  },
+  {
     "title": "旋树迁徙",
     "summary": "自底向上 splay 的 zig/zig-zig/zig-zag 旋转，对照固定平衡树，分报比较次数与旋转成本",
     "category": "G",
@@ -7363,12 +7396,17 @@
     "path": "universe-patch--f032a235--p11"
   },
   {
-    "title": "Unspool VM",
-    "summary": "逐条运行一个整数栈程序，再倒退到变量被覆盖、分支被选中或数值被输出的那一刻。适合学汇编、讲解解释器或通过脚本核对执行过程。程序、输入带与调试指令都能保存为文本。输出带属于虚拟机，终端保留每条调试指令的历史记录。",
-    "category": "历史",
-    "status": "历史收录",
-    "source": "unspool-vm--33f78d6c--p13/README.md",
-    "source_sha256": "254beffffdee72e6a1f780d53bd02d32310a39d2c505d26ab20fff8e0de018c2",
+    "title": "Unspool Vm",
+    "summary": "基于栈式字节码和可撤销日志还原指令前的控制与内存状态",
+    "category": "G",
+    "status": "独立审查中",
+    "source": "unspool-vm--33f78d6c--p13/project.json",
+    "source_sha256": "55e05e57e20da6c9e6ca71345bc502dea3130fc1ae9e600d9079fe51297a7463",
+    "project_id": "20261201-33f78d6c-P13",
+    "version": "V1",
+    "review": null,
+    "demo": "examples/countdown.session",
+    "batch_id": "20261201-33f78d6c",
     "path": "unspool-vm--33f78d6c--p13"
   },
   {

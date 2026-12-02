@@ -54,19 +54,22 @@ const FaultGarden = (() => {
   function cast(level, previous, well, direction) {
     if (status(level, previous) !== 'playing' || !Number.isInteger(well) || !level.wells[well] || !Number.isInteger(direction) || !vectors[direction]) throw new Error('非法释放');
     const state = {...previous, used:previous.used+1};
-    const trace = [], seen = new Set(), sealed = new Set();
+    const endpoints = new Set(), trace = [], seen = new Set(), sealed = new Set();
     let wave = [[...level.wells[well],direction]], depth = 0;
     while (wave.length) {
       const next = [];
       for (const [q,r,d] of wave) {
         const [dq,dr] = vectors[d], key = ids([q+dq,r+dr]), cell = level.map.get(key);
         const edge = ids([q,r,d]);
-        if (!cell || seen.has(edge)) continue;
+        if (!cell || seen.has(edge)) {
+          if (depth) endpoints.add(ids([q,r]));
+          continue;
+        }
         seen.add(edge);
         trace.push({from:ids([q,r]), to:key, depth});
-        if (cell.kind === 'reserve') { state.damage = true; continue; }
-        if (cell.kind === 'rock') continue;
-        if (cell.kind === 'gate' && !(previous.open & (1<<cell.i))) { sealed.add(cell.i); continue; }
+        if (cell.kind === 'reserve') { state.damage = true; endpoints.add(key); continue; }
+        if (cell.kind === 'rock') { endpoints.add(key); continue; }
+        if (cell.kind === 'gate' && !(previous.open & (1<<cell.i))) { sealed.add(cell.i); endpoints.add(key); continue; }
         if (cell.kind === 'bud') state.awake |= (1<<cell.i);
         const out = cell.kind === 'fork' ? [(d+5)%6,(d+1)%6] : [cell.kind === 'turn' ? cell.dir : d];
         out.forEach(outDir => next.push([cell.q,cell.r,outDir]));
@@ -76,7 +79,7 @@ const FaultGarden = (() => {
     }
     // A closed shale absorbs all branches of this release, then opens for the next.
     for (const i of sealed) state.open |= 1<<i;
-    return {state, trace};
+    return {state, trace, endpoints:[...endpoints]};
   }
   function play(level, actions) {
     return actions.reduce((s,[w,d]) => cast(level,s,w,d).state, initial());
@@ -95,6 +98,18 @@ const FaultGarden = (() => {
     }
     return null;
   }
-  return {levels, vectors, names, cast, compile, initial, status, solve, play, count};
+  function advise(level, history) {
+    // Inspect the newest prefix first so a recovery discards the fewest committed moves.
+    for (let keep=history.length; keep>=0; keep--) {
+      const prefix=play(level,history.slice(0,keep)), route=solve(level,prefix);
+      if (route===null) continue;
+      if (keep<history.length) return {kind:'rewind', count:history.length-keep};
+      if (!route.length) return {kind:'complete'};
+      const [well,direction]=route[0], after=cast(level,prefix,well,direction).state;
+      return {kind:'move',well,direction,buds:count(after.awake)-count(prefix.awake),gates:count(after.open)-count(prefix.open)};
+    }
+    return {kind:'unreachable'};
+  }
+  return {levels, vectors, names, cast, compile, initial, status, solve, play, count, advise};
 })();
 if (typeof module !== 'undefined') module.exports = FaultGarden;

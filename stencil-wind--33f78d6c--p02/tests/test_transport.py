@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 from transport import Case, exact, solve, step, variation
+from wind import comparison, pair, verdict
 
 
 class TransportTests(unittest.TestCase):
@@ -49,6 +50,46 @@ class TransportTests(unittest.TestCase):
             self.assertLessEqual(variation(u), variation(q) + 1e-13)
             self.assertAlmostEqual(q.sum(), u.sum(), places=13)
             self.assertTrue(u.min() >= q.min() and u.max() <= q.max())
+
+    def test_integer_period_phase_is_equivalent(self):
+        for shape in ("sine", "hat"):
+            for speed in (-1, 1):
+                ref = Case(shape, 64, 1, speed)
+                for phase in (float(2**59), -float(2**59)):
+                    shifted = Case(shape, 64, 1, speed, phase)
+                    for time in (0, ref.time):
+                        np.testing.assert_array_equal(exact(shifted, time), exact(ref, time))
+                    for method in ("minmod", "upwind"):
+                        q, metrics = solve(shifted, method)
+                        target, truth = solve(ref, method)
+                        np.testing.assert_array_equal(q, target)
+                        self.assertEqual(metrics["l1"], truth["l1"])
+                        self.assertEqual(metrics["linf"], truth["linf"])
+
+    def test_zero_denominator_and_coarse_grid_ties(self):
+        rows, comparisons = [], []
+        for shape in ("sine", "hat"):
+            case = Case(shape, 64, .5, 1, 0, 0)
+            _, metrics = pair(case)
+            comparisons.append(comparison(case, metrics))
+            rows.extend(metrics)
+        _, controls = pair(Case("hat", 64, 1, 1))
+        summary = verdict(rows + controls, comparisons)
+        for shape in ("sine", "hat"):
+            self.assertIsNone(summary[shape]["median_ratio"])
+            self.assertIsNone(summary[shape]["worst_ratio"])
+            self.assertFalse(summary[shape]["passes"])
+        for speed in (-1, 1):
+            hat = Case("hat", 64, .5, speed, 0, 1/128)
+            zero = comparison(hat, pair(hat)[1])
+            self.assertEqual((zero["upwind_l1"], zero["minmod_l1"]), (0, 0))
+            self.assertIsNone(zero["ratio"])
+            self.assertFalse(zero["win"])
+        sine = Case("sine", 4, .5, 1, 0, .125)
+        tie = comparison(sine, pair(sine)[1])
+        self.assertEqual(tie["ratio"], 1)
+        self.assertGreater(tie["upwind_l1"], 0)
+        self.assertFalse(tie["win"])
 
     def test_case_validation(self):
         for kwargs in ({"cells": 0}, {"cfl": 0}, {"cfl": 1.01}, {"time": -1},

@@ -15,10 +15,12 @@ python -m pip install -r requirements.txt
 python wind.py run --shape hat --speed -1 --cells 127 --cfl 0.7 --phase 0.25 --time 0.413 --out my-run
 python wind.py benchmark --out reproduction
 python figure.py reproduction
+python stress.py --out reproduction
+python figure.py reproduction --stress
 python -m unittest discover -s tests -v
 ```
 
-单算例目录中的 profile.csv 按单元保存位置、解析平均值及两个数值解，metrics.csv 给出两种格式的误差和诊断量。主实验将 384 条轨迹写入 cases.csv，并把两种方法按同一条件配对写入 pairs.csv。profiles.csv 提供图中两条代表性轨迹的所有单元值。summary.json 记录预设判据及汇总结果。命令会替换输出目录中同名文件。命令参数见 `python wind.py run --help`。
+单算例目录中的 profile.csv 按单元保存位置、解析平均值及两个数值解，metrics.csv 给出两种格式的误差和诊断量。comparison.csv 包含两个 L1 误差及两者之比；分母为零时用空单元格表示无定义，win 为 False。主实验将 384 条轨迹写入 cases.csv，并把两种方法按同一条件配对写入 pairs.csv。profiles.csv 提供图中两条代表性轨迹的所有单元值。summary.json 记录预设判据及汇总结果。命令会替换输出目录中同名文件。命令参数见 `python wind.py run --help`。
 
 ### 主实验结果
 
@@ -29,11 +31,27 @@ python -m unittest discover -s tests -v
 
 误差比为 minmod 与一阶迎风终态平均绝对误差之比。四种分辨率、两个方向与三种相位的结果全部保留。整个 384 条轨迹中最大质量漂移为 8.61 × 10⁻¹⁶ 以内，初始取值范围的最大越界量为零，最大单步总变差增量为 8.89 × 10⁻¹⁶ 以内。96 条单位 CFL 对照的最大无穷范数误差为 3.34 × 10⁻¹⁶ 以内。[完整轨迹表](evidence/cases.csv) · [配对表](evidence/pairs.csv) · [机器可读结果](evidence/summary.json)
 
-**研究标签：在声明范围内获得支持（V1 作者测量）。** 各相位与方向是确定性的条件覆盖，正反向在对称情形下相互关联。未知波形和速度场的表现无法由这些比例推断。矩形脉冲的局部边缘仍有扩散。单位 CFL 时两种方法并列，不能对接近零的误差比做准确率排序。
+**研究标签：在声明范围内获得支持。** 各相位与方向是确定性的条件覆盖，正反向在对称情形下相互关联。未知波形和速度场的表现无法由这些比例推断。矩形脉冲的局部边缘仍有扩散。单位 CFL 时两种方法并列，不能对接近零的误差比做准确率排序。
+
+### 非整格平移与反例
+
+主实验的终点恰好平移整数个单元。评审后增加 48 组奇数网格对照：网格为 31、63、127 格，速度为 ±1.3，t 为 0.413 或 2.413，CFL 上限为 0.7 或 1，初始相位为 0.25 格。所有终点都是非整格位移。较长的实验跨过三个整周期。每个配对与七个评审反例/示例的数据一并保存在[补充轨迹](evidence/stress_cases.csv)。
+
+在这批条件中，余弦 24/24 组达到原先的单组阈值，矩形只有 21/24 组（87.5%）。三个未达标的矩形算例都向左平移，实际 CFL 在 0.9791 至 0.9982 之间。最大误差比为 0.8374。当实际 CFL 接近 1 时，限制器公式中 (1−|C|) 的修正会减弱。因此主实验的 90% 判据无法直接推广到这批矩形算例。[补充统计](evidence/stress_summary.json)
+
+| 评审算例 | 一阶迎风 L1 | minmod L1 | 解读 |
+| --- | ---: | ---: | --- |
+| N=4，余弦，正向半格，CFL=0.5 | 0.0593317 | 0.0593317 | 单个时间步没有产生可测的精度收益，比例为 1 |
+| N=64，矩形，正反向半格，CFL=0.5 | 0 | 0 | 单步平均正好等于解析平移，比例无定义 |
+| N=127，负向，矩形，t=0.413，CFL 上限 0.7 | 0.0441800 | 0.0204542 | 75 步抵达终点，实际 CFL 约 0.69935 |
+
+补充实验还使用傅里叶放大因子一次性求出一阶迎风和无约束 Lax–Wendroff 的终态。55 组中，频域迎风与逐步迎风的最大单元差为 1.75 × 10⁻¹⁴ 以内。上表最后一例的 Lax–Wendroff 误差为 0.033224，但终态超出初始范围 0.177654，minmod 全程越界量为零。对同一设置的余弦，Lax–Wendroff 的 L1 为 0.0001549，低于 minmod 的 0.0003294。这个对照展示了限制斜率对平滑波形与阶跃边缘的不同影响。[逐单元对照](evidence/stress_profiles.csv)
+
+![左向矩形平移的三种解及边缘放大](evidence/front.png)
 
 ### 设计与验收
 
-单位周期区间上的守恒方程为 ∂q/∂t + a∂q/∂x = 0。每个单元存储区间平均值。参考解在起点和终点均解析积分，余弦用 sinc 因子校正单元宽度，矩形脉冲用周期区间交集长度处理跨界与部分覆盖。负速度时按风向反转上游邻居。对任一算例，两种方法采用一致的步数和实际 CFL。使用 ceil(|a|tN/CFL) 个等长步，因此自选时间也恰好落在终点。
+单位周期区间上的守恒方程为 ∂q/∂t + a∂q/∂x = 0。每个单元存储区间平均值。参考解在起点和终点均解析积分，余弦用 sinc 因子校正单元宽度，矩形脉冲用周期区间交集长度处理跨界与部分覆盖。负速度时按风向反转上游邻居。对任一算例，两种方法采用一致的步数和实际 CFL。使用 ceil(|a|tN/CFL) 个等长步，因此自选时间也恰好落在终点。CFL 参数为上限，单步严格平移一个单元的条件是实际 CFL 等于 1。解析解先将以单元计的初相位按 N 化简，再加上已按全域长度化简的行程，避免大相位吞掉小位移。输入按双精度解析。
 
 一阶迎风使用上游单元平均值作为面值。minmod 先计算顺风坐标中的相邻两段差分，异号时斜率为零，同号时采用绝对值较小的一段。面值加上 (1−|C|)/2 倍斜率，再以面通量之差完成守恒更新。C 为带符号 CFL。平滑区的抗扩散修正改善输运，极值附近的斜率限制会压平局部峰顶。
 
@@ -47,4 +65,4 @@ python -m unittest discover -s tests -v
 - LeVeque 第六章建立了高分辨率修正与有限体积格式之间的联系。此项目只处理匀速一维线性标量方程。[LeVeque 2002, High-Resolution Methods](https://doi.org/10.1017/CBO9780511791253.007)
 - Clawpack 的周期平流算例展示多种方案的扩散与振荡。这里独立实现求解器和解析参考，并保存全部配对以供复算。[Clawpack 一维平流示例](https://www.clawpack.org/gallery/_static/notebooks/classic/advection_1d/advection_1d.html)
 
-批次 20261201-33f78d6c，P02 项目负责人。目录 stencil-wind--33f78d6c--p02。源码、图与数据为本项目生成，文献仅供引用。依赖为 NumPy（BSD-3-Clause）与 Matplotlib（Matplotlib License）。工具为 Python、NumPy、Matplotlib、unittest、网页文献检索和 verification-before-completion。阶段与验证记录见[迭代记录](docs/iterations.md)。
+批次 20261201-33f78d6c，P02 项目负责人。目录 stencil-wind--33f78d6c--p02。源码、图与数据为本项目生成，文献仅供引用。依赖为 NumPy（BSD-3-Clause）与 Matplotlib（Matplotlib License）。工具为 Python、NumPy、Matplotlib、unittest、网页文献检索和 verification-before-completion。阶段与验证记录见[迭代记录](docs/iterations.md)。三份冻结版审查记录见[文献核对](reviews/literature-v1.md)、[方法复算](reviews/method-v1.md)及[复现与反例](reviews/repro-v1.md)。

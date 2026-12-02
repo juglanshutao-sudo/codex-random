@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33f78d6c-P16",
+  "batch_id": "20261201-33f78d6c",
+  "slot": "P16",
+  "name": "Quill Sort",
+  "category": "G",
+  "project_path": "quill-sort--33f78d6c--p16",
+  "summary": "数据库作者观察稳定外部排序的磁盘成本。限内存生成游程并按多路归并计量 I/O。",
+  "purpose": "数据库作者观察稳定外部排序的磁盘成本",
+  "core_mechanism": "限内存生成游程并按多路归并计量 I/O",
+  "inputs_outputs": "带重复键的记录流→稳定序列与成本",
+  "conditions": "本地磁盘",
+  "owner": "/root/p16",
+  "research": false,
+  "keywords": [
+    "系统",
+    "G",
+    "quill-sort"
+  ],
+  "status": "独立审查中",
+  "version": "V1",
+  "verified_code_commit": "2e0f3776f09b1813c6c319fc9e847a8ca15db5f7",
+  "source": "README.md",
+  "review": null,
+  "evidence": "evidence/v1-comparison.json",
+  "demo": "examples/events.jsonl"
+}

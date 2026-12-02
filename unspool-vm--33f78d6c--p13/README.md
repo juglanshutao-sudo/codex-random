@@ -59,3 +59,7 @@ python3 -B -m unittest -v
 - [V0 探针与 V1 验证记录](docs/iterations.md)
 - [单步状态的独立重算与 CLI 测试](test_unspool.py)
 - [V0 可执行探针](v0/probe.py)和[原始输出](v0/result.txt)
+
+## 按事件回到出错之前
+
+运行 `python3 unspool.py examples/register.us --input 20 --input -7 --script examples/watch.session`。余额最终为 13；`rewind store balance` 把机器停在最后一次写余额之前，此时内存仍是 20。再次执行同一命令可回到第一次写入前。还可用 `rewind read` 查找上一次读取的输入，用 `rewind emit` 查找上一次追加的输出。命令报告匹配事件的步号、源码行和字节码，随后可以单步重放或继续运行。搜索限于当前已执行的前缀；没有匹配时位置和状态保持原样。[逐步轨迹](examples/watch.trace.jsonl)

@@ -40,15 +40,22 @@ class Router:
     def __init__(self, rows):
         bins = {}
         self.vocab = set()
+        self.audit_only_ids = []
+        self.learned_by_label = Counter()
         for row in rows:
             terms = features(row["text"])
             if not terms:
-                raise ValueError(f'{row["id"]} has no usable training terms')
+                self.audit_only_ids.append(row["id"])
+                continue
+            self.learned_by_label[row["label"]] += 1
             bins.setdefault(row["label"], Counter()).update(terms)
             self.vocab.update(terms)
         self.labels = sorted(bins)
         if len(bins) < 2:
-            raise ValueError("training requires at least two labels")
+            raise ValueError("training requires usable terms for at least two labels")
+        missing = {row["label"] for row in rows} - set(bins)
+        if missing:
+            raise ValueError("labels without learnable examples: " + ", ".join(sorted(missing)))
         self.counts = bins
         self.log_den = {label: math.log(sum(count.values()) + len(self.vocab))
                         for label, count in bins.items()}

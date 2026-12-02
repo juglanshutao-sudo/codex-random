@@ -11,7 +11,7 @@ import tempfile
 from dataclasses import dataclass
 from itertools import combinations
 from pathlib import Path
-from statistics import mean, median, quantiles
+from statistics import mean, median, median_low, quantiles
 
 RATE = 1.000040
 OFFSET_S = 0.125
@@ -42,22 +42,22 @@ def fit(points, method):
         raise ValueError("provide at least two finite timestamp pairs")
     if len({x for x, _ in points}) < 2:
         raise ValueError("need at least two distinct clock A timestamps")
-    x0, y0 = points[0]
-    centered = [(x - x0, y - y0) for x, y in points]
     if method == "ols":
-        xm = mean(x for x, _ in centered)
-        ym = mean(y for _, y in centered)
-        covariance = math.fsum((x - xm) * (y - ym) for x, y in centered)
-        variance = math.fsum((x - xm) ** 2 for x, _ in centered)
-        slope = covariance / variance
-        intercept = ym - slope * xm
+        xm = mean(x for x, _ in points)
+        ym = mean(y for _, y in points)
+        covariance = math.fsum((x - xm) * (y - ym) for x, y in points)
+        variance = math.fsum((x - xm) ** 2 for x, _ in points)
+        line = Line(xm, ym, covariance / variance)
     elif method == "ts":
-        slope = median((v - y) / (u - x) for (x, y), (u, v) in combinations(centered, 2)
+        # Subtract each pair directly. A shared outlier origin can erase all inlier differences.
+        slope = median((v - y) / (u - x) for (x, y), (u, v) in combinations(points, 2)
                        if u != x)
-        intercept = median(y - slope * x for x, y in centered)
+        x0 = median_low(x for x, _ in points)
+        y0 = median_low(y for _, y in points)
+        offset = median((y - y0) - slope * (x - x0) for x, y in points)
+        line = Line(x0, y0 + offset, slope)
     else:
         raise ValueError("method must be ols or ts")
-    line = Line(x0, y0 + intercept, slope)
     if not all(math.isfinite(v) for v in (line.y_origin, line.slope)):
         raise ValueError("timestamps exceed the numerical range")
     return line

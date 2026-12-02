@@ -24,6 +24,7 @@ MAX_LABEL = 65536
 MAX_TEXT = 8 * 1024 * 1024
 MAX_SHEET = 64 * 1024 * 1024
 SCHEMA = "runfold.cues/1"
+RECEIPT = "runfold.receipt/1"
 
 
 class Invalid(ValueError):
@@ -99,6 +100,13 @@ class Wave:
         self.data = self.groups[b"data"][0]
         require(self.data.size % align == 0, "audio ends within a sample frame")
         self.frames = self.data.size // align
+        self.sampler_loops = 0
+        for c in self.groups.get(b"smpl", []):
+            require(c.size >= 36, "short smpl header")
+            loops, sampler_data = struct.unpack_from("<II", buf, c.body + 28)
+            required_size = 36 + loops * 24 + sampler_data
+            require(required_size <= c.size, "smpl loop table or sampler data exceeds chunk")
+            self.sampler_loops += loops
         self.codec = "latin-1"
         if b"CSET" in self.groups:
             c = self.groups[b"CSET"][0]
@@ -176,7 +184,7 @@ class Wave:
 
     def inventory(self):
         return {"channels": self.channels, "sample_rate": self.rate, "frames": self.frames,
-                "label_encoding": self.codec,
+                "label_encoding": self.codec, "sampler_loops": self.sampler_loops,
                 "audio_sha256": digest(self.buf, self.data.body, self.data.body + self.data.size),
                 "chunks": [{"tag": c.tag.decode("latin-1"), "offset": c.start, "bytes": c.size}
                            for c in self.top], "cues": self.rows()}
@@ -197,7 +205,8 @@ def load_sheet(path, wave):
     sheet = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
     require(type(sheet) is dict and set(sheet) == {"schema", "source_sha256", "cues"}
             and sheet["schema"] == SCHEMA, "invalid cue sheet schema")
-    require(sheet["source_sha256"] == digest(wave.buf, 0, len(wave.buf)), "source SHA-256 mismatch")
+    source_hash = digest(wave.buf, 0, len(wave.buf))
+    require(sheet["source_sha256"] == source_hash, "source SHA-256 mismatch")
     rows = sheet["cues"]
     require(type(rows) is list and len(rows) <= MAX_CUES, "invalid cue list")
     target = {}
@@ -215,11 +224,11 @@ def load_sheet(path, wave):
             label_bytes += size
             require(size <= MAX_LABEL and label_bytes <= MAX_TEXT, f"label size limit at cue {cid}")
         if cid in before and frame != before[cid]["frame"]:
-            require(b"smpl" not in wave.groups, "moving cues with sampler loops is unsupported")
+            require(wave.sampler_loops == 0, "moving cues with sampler loops is unsupported")
         target[cid] = row
     missing = before.keys() - target.keys()
     require(not missing, f"sheet omits existing cues {sorted(missing)[:8]}; keep all existing IDs")
-    return target
+    return target, source_hash
 
 
 def changes(wave, target):
@@ -305,12 +314,40 @@ def json_bytes(obj):
     return (json.dumps(obj, indent=2, ensure_ascii=True) + "\n").encode("ascii")
 
 
+def verify_receipt(path, wave, source):
+    with path.open("rb") as stream:
+        raw = stream.read(131073)
+    require(len(raw) <= 131072, "invalid receipt size")
+    receipt = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
+    hashes = ("output_sha256", "audio_sha256", "source_sha256")
+    require(type(receipt) is dict and receipt.get("schema") == RECEIPT, "invalid receipt schema")
+    for key in hashes:
+        value = receipt.get(key)
+        require(type(value) is str and len(value) == 64
+                and all(c in "0123456789abcdef" for c in value), f"invalid receipt {key}")
+    audio_hash = digest(wave.buf, wave.data.body, wave.data.body + wave.data.size)
+    require(audio_hash == receipt["audio_sha256"], "audio SHA-256 differs from receipt")
+    output_hash = digest(wave.buf, 0, len(wave.buf))
+    require(output_hash == receipt["output_sha256"], "whole-file SHA-256 differs; audio matches")
+    verified = ["whole_file", "audio"]
+    if source is not None:
+        h = hashlib.sha256()
+        with source.open("rb") as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b""):
+                h.update(block)
+        require(h.hexdigest() == receipt["source_sha256"], "source SHA-256 differs from receipt")
+        verified.append("source")
+    return {"verified": verified, "output_sha256": output_hash, "audio_sha256": audio_hash}
+
+
 def command(args):
     with args.wave.open("rb") as src:
         before = os.fstat(src.fileno())
         require(12 <= before.st_size <= UINT_MAX + 8, "file size outside RIFF32 limits")
         with mmap.mmap(src.fileno(), 0, access=mmap.ACCESS_READ) as buf:
             wave = Wave(buf)
+            if args.cmd == "verify":
+                return verify_receipt(args.receipt, wave, args.source)
             if args.cmd == "inspect":
                 return wave.inventory()
             if args.cmd == "export":
@@ -320,7 +357,7 @@ def command(args):
                 with atomic_new(args.output) as out:
                     out.write(json_bytes(result))
                 return {"sheet": str(args.output), "cues": len(wave.points)}
-            target = load_sheet(args.sheet, wave)
+            target, source_hash = load_sheet(args.sheet, wave)
             diff = changes(wave, target)
             if args.cmd == "diff":
                 return {"changes": diff}
@@ -333,10 +370,12 @@ def command(args):
                     orig = digest(buf, wave.data.body, wave.data.body + wave.data.size)
                     sample_hash = digest(result, saved.data.body, saved.data.body + saved.data.size)
                     require(orig == sample_hash, "saved audio SHA-256 differs")
+                    output_hash = digest(result, 0, len(result))
                 after = os.fstat(src.fileno())
                 require((before.st_mtime_ns, before.st_ctime_ns, before.st_size)
                         == (after.st_mtime_ns, after.st_ctime_ns, after.st_size), "source changed while reading")
-            return {"output": str(args.output), "changed_cues": len(diff), "audio_sha256": sample_hash}
+            return {"schema": RECEIPT, "output": str(args.output), "changed_cues": len(diff),
+                    "source_sha256": source_hash, "output_sha256": output_hash, "audio_sha256": sample_hash}
 
 
 def main(argv=None):
@@ -345,11 +384,15 @@ def main(argv=None):
     for name, detail in (("inspect", "read chunk inventory, sample hash and markers"),
                          ("export", "write an editable JSON cue sheet"),
                          ("diff", "preview changes to a matching source"),
-                         ("apply", "write and verify a new WAVE derivative")):
+                         ("apply", "write a new WAVE derivative and print its handoff receipt"),
+                         ("verify", "check a delivered WAVE against its receipt")):
         sub = subs.add_parser(name, help=detail)
         sub.add_argument("wave", type=Path)
         if name in ("diff", "apply"):
             sub.add_argument("sheet", type=Path)
+        if name == "verify":
+            sub.add_argument("receipt", type=Path)
+            sub.add_argument("--source", type=Path, help="also verify the supplied original file")
         if name == "apply":
             sub.add_argument("output", type=Path)
         if name == "export":

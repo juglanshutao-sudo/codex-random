@@ -1,0 +1,52 @@
+{
+  "seed": 761,
+  "oracle": "sort (GNU coreutils) 9.7",
+  "source_size": 53546303,
+  "both_match_oracle": true,
+  "sha256": "c1742364d225e6c6c295742517d39016e3cd05a4c6edb975e5c314b774c24f32",
+  "requested_fan_in": 16,
+  "results": {
+    "3": {
+      "merge_bytes": 12825,
+      "peak_rss_kib": 13056,
+      "metrics": {
+        "effective_fan_in": 3,
+        "initial_runs": 52,
+        "input_bytes": 53546303,
+        "largest_record_bytes": 4275,
+        "merge_passes": 4,
+        "output_bytes": 53546303,
+        "peak_merge_head_bytes": 12645,
+        "peak_merge_inputs": 3,
+        "peak_run_bytes": 1048498,
+        "peak_run_records": 327,
+        "peak_temp_bytes": 81806227,
+        "records": 16384,
+        "requested_fan_in": 16,
+        "temp_read_bytes": 214023141,
+        "temp_written_bytes": 214023141
+      }
+    },
+    "16": {
+      "merge_bytes": 68400,
+      "peak_rss_kib": 13184,
+      "metrics": {
+        "effective_fan_in": 16,
+        "initial_runs": 52,
+        "input_bytes": 53546303,
+        "largest_record_bytes": 4275,
+        "merge_passes": 2,
+        "output_bytes": 53546303,
+        "peak_merge_head_bytes": 59696,
+        "peak_merge_inputs": 16,
+        "peak_run_bytes": 1048498,
+        "peak_run_records": 327,
+        "peak_temp_bytes": 70295983,
+        "records": 16384,
+        "requested_fan_in": 16,
+        "temp_read_bytes": 107092606,
+        "temp_written_bytes": 107092606
+      }
+    }
+  }
+}
