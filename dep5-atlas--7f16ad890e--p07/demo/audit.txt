@@ -1,0 +1,29 @@
+6 paths · 2 uncovered
+RULE         MATCH  WIN  STATUS     FILES
+F1@L4            4    1  active     src/* docs/*
+F2@L9            1    1  active     src/detail/*.c
+F3@L14           0    0  unmatched  docs/obsolete*
+F4@L19           2    2  active     docs/folio[1].md docs/star\*.md
+
+PATH TRACES
+  .release  — UNCOVERED
+  assets/grid.txt  — UNCOVERED
+  docs/folio[1].md
+    F1@L4        overridden docs/*
+    F4@L19       wins       docs/folio[1].md
+    License     CC0
+    Copyright   2026 Letterpress Circle
+  docs/star*.md
+    F1@L4        overridden docs/*
+    F4@L19       wins       docs/star\*.md
+    License     CC0
+    Copyright   2026 Letterpress Circle
+  src/detail/glyph.c
+    F1@L4        overridden src/*
+    F2@L9        wins       src/detail/*.c
+    License     Local-Grant
+    Copyright   2025 Harbour Lab
+  src/line.c
+    F1@L4        wins       src/*
+    License     Local-Grant
+    Copyright   2026 North Quay

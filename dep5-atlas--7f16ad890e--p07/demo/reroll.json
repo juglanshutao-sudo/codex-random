@@ -1,0 +1,103 @@
+{
+  "type": "diff",
+  "total": 6,
+  "unchanged": 4,
+  "changes": [
+    {
+      "path": "assets/grid.txt",
+      "reasons": [
+        "coverage-gained"
+      ],
+      "before": {
+        "path": "assets/grid.txt",
+        "winner": null,
+        "chain": []
+      },
+      "after": {
+        "path": "assets/grid.txt",
+        "winner": {
+          "id": 5,
+          "line": 24,
+          "patterns": [
+            "assets/*"
+          ],
+          "copyright": "2026 Quay Archive",
+          "license": "Local-Grant"
+        },
+        "chain": [
+          {
+            "id": 5,
+            "line": 24,
+            "matched": [
+              "assets/*"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "src/detail/glyph.c",
+      "reasons": [
+        "copyright",
+        "rule"
+      ],
+      "before": {
+        "path": "src/detail/glyph.c",
+        "winner": {
+          "id": 2,
+          "line": 9,
+          "patterns": [
+            "src/detail/*.c"
+          ],
+          "copyright": "2025 Harbour Lab",
+          "license": "Local-Grant"
+        },
+        "chain": [
+          {
+            "id": 1,
+            "line": 4,
+            "matched": [
+              "src/*"
+            ]
+          },
+          {
+            "id": 2,
+            "line": 9,
+            "matched": [
+              "src/detail/*.c"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "path": "src/detail/glyph.c",
+        "winner": {
+          "id": 2,
+          "line": 9,
+          "patterns": [
+            "src/*",
+            "docs/*"
+          ],
+          "copyright": "2026 North Quay",
+          "license": "Local-Grant"
+        },
+        "chain": [
+          {
+            "id": 1,
+            "line": 4,
+            "matched": [
+              "src/detail/*.c"
+            ]
+          },
+          {
+            "id": 2,
+            "line": 9,
+            "matched": [
+              "src/*"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
