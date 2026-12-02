@@ -83,3 +83,5 @@ python -B sensitivity.py > /tmp/mileage-sensitivity.csv
 跑 `python -B support_stress.py` 可以保持训练、校准、分组和标签固定，只替换留出车辆的重量。将一辆同期车和全部后期车改为 40,000 lb 后，同期原始覆盖为 59/62，实际发出区间的覆盖为 59/61，一辆被拒。后期 89 辆全被拒，原始覆盖为 0/89，发出区间的覆盖率无定义。这是人为构造的外推检验。[两组压力样本结果](evidence/support-stress.txt)
 
 逐行 CSV 保留原始 `point_mpg`、`lower_mpg`、`upper_mpg`、`covered`，另列出 `serving_status` 和四个 `served_` 字段。被拒或资格未知的记录保留原始计算结果，发出值栏留空。v2 模型保存逐车输入，读取时重算点预测、服务资格并核对半宽、端点与命中标记。旧 v1 模型仍可用于新车预测和原始覆盖审计；其留出记录没有保留完整输入，显示 `unknown`。重新训练会生成 v2。
+
+[独立评审、问题与复验](docs/reviews/README.md)
