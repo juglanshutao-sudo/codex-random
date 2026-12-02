@@ -49,6 +49,8 @@ def write_csv(path, rows):
 
 def paired_interval(differences):
     """Central percentile interval from resampling independently salted build pairs."""
+    if len(differences) < 2:
+        return None
     rng = Random(20261201)
     means = sorted(fmean(rng.choices(differences, k=len(differences))) for _ in range(2000))
     return [means[49], means[1949]]
@@ -110,6 +112,11 @@ def study(args):
         "H3": {"finite_absolute_error_pp": finite_error, "naive_absolute_error_pp": naive_error,
                "supported": finite_error <= 1.0 and naive_error >= 5.0},
     }
+    registered = args.seeds == SEEDS and args.queries == QUERIES
+    primary["design"] = "preregistered" if registered else "exploratory"
+    if not registered:
+        for hypothesis in ("H1", "H2", "H3"):
+            primary[hypothesis]["supported"] = None
     output = json.dumps(primary, indent=2, allow_nan=False) + "\n"
     (args.output / "claims.json").write_text(output, encoding="utf-8")
     print(output, end="")

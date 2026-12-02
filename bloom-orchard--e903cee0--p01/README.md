@@ -36,3 +36,9 @@ A BLAKE2b digest of each key, keyed by the build's eight-byte salt, supplies ind
 Each raw row records integer false positives, false negatives, negative-query count, occupancy extrema and dispersion, and the three FPR predictions. Rates in CSVs are fractions. For the same geometry, the conditional estimate uses realized bit counts, while the finite model integrates over possible randomized builds. The 15 geometry/load cells include 512 and 2,048 members in addition to the primary load. Across all cells, 286,720 inserted-key queries yielded zero false negatives. Differences here describe generated keys, this hash and these geometries. Physical cache misses, memory latency, concurrent insertion, partitioned probe lanes and production payloads require separate measurements.
 
 [Pre-run thresholds](docs/brief.md) · [Derivation](docs/model.md) · [Source comparisons](docs/references.md) · [Raw trials](evidence/trials.csv) · [All cells](evidence/summary.csv) · [Machine-readable claims](evidence/claims.json) · [Iteration record](docs/iterations/)
+
+## When query traffic shifts
+
+The same built filter had an estimated **0.190%** false-positive rate for negative queries routed into the cold three quarters of blocks and **36.673%** in the hot quarter. At a 25% hot share, the post-stratified estimate is **9.311%**. Only the query mix changes. Each key keeps its original hash route, preserving membership semantics. The conditional model uses the measured set bits in each region. The 16 salts and the two conditional query pools limit the precision of this follow-up.
+
+Run `python traffic.py --output /tmp/bloom-traffic` for the five mixtures, raw counts and matching predictions. Custom `study` sample sizes are labeled exploratory. A single build cannot estimate a paired build interval. [Traffic sweep](evidence/traffic.csv) · [Per-build counts](evidence/traffic-trials.csv)
