@@ -46,4 +46,6 @@ openssl pkeyutl -verify -pubin -inkey evidence/playback-public.pem -rawin \
   -in evidence/playback-v3.json -sigfile evidence/playback-v3.sig
 ```
 
+独立审查用 72 带重渲染发现最低频段的滤波器落在两个 FFT 采样点之间，造成除零。原条件下 64–72 带均可重现。修正后，遇到这种情况便在每个 FFT 单元的 ERB 区间上对三角权重积分，保留每个频带的支撑与频谱分配。[逐项回归数据](evidence/band-range.json)覆盖全部 69 个整数设置。运行 `OPENBLAS_NUM_THREADS=1 python check_bands.py --renders` 可重建 32、64、72 带的整首演出，校验 32 带的六个文件与发布版逐字节一致。
+
 负责人为批次 20261201-7f42d6a9 的 P11 作者。独立审查由批次维护者登记。源码和原创作品的授权范围见 [LICENSE](LICENSE)。
