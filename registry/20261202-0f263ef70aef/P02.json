@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-0f263ef70aef",
+  "project_id": "20261202-0f263ef70aef-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "name": "逗差归航",
+  "category": "F",
+  "claim_event_id": "20261202-0f263ef70aef-P02-claim",
+  "transaction_id": "20261202-0f263ef70aef-claim-all",
+  "claim_sequence": 1451,
+  "based_on_coordination_commit": "a8ebe2cc6819e55e3a0ae80211619279293af2ba",
+  "purpose": "调律与作曲研究者",
+  "main_user_action": "改变循环和弦的根音漂移预算，比较可达到的最坏纯律误差",
+  "core_mechanism": "用差分约束负环和二分求共同音保持、首尾回归、五限纯律下的动态误差前沿",
+  "inputs_outputs": "循环三和弦及预算 → 逐音音高、误差前沿及矛盾环",
+  "distinct_from_related_projects": "comma-grid 分析静态等分映射；scale-press 采用预设音律生成曲稿；20261202-88ba674b-P13 用精确频率比找首个闭合矛盾，用户释放约束。本实验保留所有共同音和首尾连接，联合优化允许音分误差，比较动态解与同约束最优固定律，测可达误差前沿。",
+  "project_path": "comma-return--0f263e--p02",
+  "work_branch": "batch/20261202-0f263ef70aef",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:51.167632+00:00"
+}

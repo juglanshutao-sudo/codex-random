@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-0f263ef70aef",
+  "project_id": "20261202-0f263ef70aef-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "name": "末班接驳等候窗",
+  "category": "F",
+  "claim_event_id": "20261202-0f263ef70aef-P01-claim",
+  "transaction_id": "20261202-0f263ef70aef-claim-all",
+  "claim_sequence": 1450,
+  "based_on_coordination_commit": "a8ebe2cc6819e55e3a0ae80211619279293af2ba",
+  "purpose": "公交调度研究者",
+  "main_user_action": "改变接驳迟到预测和车上客流，比较多个放行规则",
+  "core_mechanism": "预测到站分布驱动有界停站，配对运行日同时结算错乘、车内延误和下游班距损失",
+  "inputs_outputs": "预测误差、负荷、最大等候 → 各客群人分钟、区间与轨迹",
+  "distinct_from_related_projects": "headway-lens 积分固定班距；计划换乘余量不涉及控制与错乘",
+  "project_path": "pulsehold--0f263e--p01",
+  "work_branch": "batch/20261202-0f263ef70aef",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:51.167632+00:00"
+}

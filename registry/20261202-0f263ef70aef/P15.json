@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-0f263ef70aef",
+  "project_id": "20261202-0f263ef70aef-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "name": "字典求解轨迹",
+  "category": "G",
+  "claim_event_id": "20261202-0f263ef70aef-P15-claim",
+  "transaction_id": "20261202-0f263ef70aef-claim-all",
+  "claim_sequence": 1464,
+  "based_on_coordination_commit": "a8ebe2cc6819e55e3a0ae80211619279293af2ba",
+  "purpose": "类型系统课程读者",
+  "main_user_action": "声明带前提的实例与类型类目标，检查推导树和歧义",
+  "core_mechanism": "带一阶变量的实例头匹配、递归前提与证据字典构造，报告歧义、循环和未满足前提",
+  "inputs_outputs": "JSON 声明和目标 → 证据树、分支诊断、可重放选择",
+  "distinct_from_related_projects": "clause-kiln 是关系查询；此处公开证据字典与实例重叠，面向地面类型目标",
+  "project_path": "dictionary-trail--0f263e--p15",
+  "work_branch": "batch/20261202-0f263ef70aef",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:51.167632+00:00"
+}

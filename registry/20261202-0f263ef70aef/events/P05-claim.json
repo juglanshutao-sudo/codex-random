@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-0f263ef70aef",
+  "project_id": "20261202-0f263ef70aef-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "name": "收割中断回执",
+  "category": "C",
+  "claim_event_id": "20261202-0f263ef70aef-P05-claim",
+  "transaction_id": "20261202-0f263ef70aef-claim-all",
+  "claim_sequence": 1454,
+  "based_on_coordination_commit": "a8ebe2cc6819e55e3a0ae80211619279293af2ba",
+  "purpose": "负责 OAI-PMH 增量收割的机构知识库聚合员",
+  "main_user_action": "载入中断前后的请求和响应，找出最后完整覆盖的时窗，导出可重放的下一条请求和逐条变更清单",
+  "core_mechanism": "按仓库、集合、格式和时窗重放 ListRecords 序列，以不透明令牌验证续页链；仅在链结束后推进覆盖水位。坏令牌重开原时窗，按记录标识和版本去重，保留删除标记和同时间戳异文冲突",
+  "inputs_outputs": "Identify XML、已存 OAI 请求/响应、上次完成水位 → 续页或重开请求、完整时窗、增删冲突列表及其页号",
+  "distinct_from_related_projects": "folio-sort（20261201-c1d9afb7-P05）核对一批 MARC 标识；shard-cutoff（20261202-18dc73-P02）以分数上界停止分片分页。本项目以 OAI 请求的覆盖和令牌链决定何时提交水位。",
+  "project_path": "harvest-turnback--0f263e--p05",
+  "work_branch": "batch/20261202-0f263ef70aef",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:51.167632+00:00"
+}

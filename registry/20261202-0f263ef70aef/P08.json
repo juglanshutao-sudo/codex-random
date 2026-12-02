@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-0f263ef70aef",
+  "project_id": "20261202-0f263ef70aef-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "name": "土样液塑限复核",
+  "category": "C",
+  "claim_event_id": "20261202-0f263ef70aef-P08-claim",
+  "transaction_id": "20261202-0f263ef70aef-claim-all",
+  "claim_sequence": 1457,
+  "based_on_coordination_commit": "a8ebe2cc6819e55e3a0ae80211619279293af2ba",
+  "purpose": "复核公路土工含水率试验的实验室技术员",
+  "main_user_action": "录入铝盒空重、湿重、干重及击数，复核流动曲线的 25 击读数和重复塑限测值，追溯需要复测的试样",
+  "core_mechanism": "以干土质量为分母重算各罐含水率，在 log10(击数) 坐标拟合多点流动曲线求液限，结合重复塑限测试生成塑性指数；保留非塑性实测标记并显式显示错误称量或仅能外推的试验",
+  "inputs_outputs": "液限/塑限罐重记录 CSV、样本号、实验员非塑性标记 → 25 击曲线、LL/PL/PI 台账、复测依据及原罐号",
+  "distinct_from_related_projects": "sieve-passport（20261201-a93e6c-P07）处理筛分粒径；hydrometer-book（20261201-7e91ac-P08）校正糖度和发酵比重。本题复核击数试验和干湿称量两张原始表。",
+  "project_path": "flow-cup--0f263e--p08",
+  "work_branch": "batch/20261202-0f263ef70aef",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:51.167632+00:00"
+}

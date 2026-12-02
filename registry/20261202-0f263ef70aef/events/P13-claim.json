@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-0f263ef70aef",
+  "project_id": "20261202-0f263ef70aef-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "name": "写缓冲显微镜",
+  "category": "G",
+  "claim_event_id": "20261202-0f263ef70aef-P13-claim",
+  "transaction_id": "20261202-0f263ef70aef-claim-all",
+  "claim_sequence": 1462,
+  "based_on_coordination_commit": "a8ebe2cc6819e55e3a0ae80211619279293af2ba",
+  "purpose": "并发语义学习者",
+  "main_user_action": "写小型线程程序，比较加栅栏前后可见的结果并重放见证",
+  "core_mechanism": "在给定有限程序上显式枚举顺序一致与每核 FIFO 写缓冲 TSO，读取转发，导出最短可重放路径",
+  "inputs_outputs": "初始内存、线程读写与 fence → 可达寄存器结果、见证轨迹",
+  "distinct_from_related_projects": "历史事务快照处理事务隔离；这里比较处理器内部缓冲、冲刷和栅栏语义",
+  "project_path": "buffer-litmus--0f263e--p13",
+  "work_branch": "batch/20261202-0f263ef70aef",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:51.167632+00:00"
+}

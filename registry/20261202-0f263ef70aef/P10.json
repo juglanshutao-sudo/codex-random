@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-0f263ef70aef",
+  "project_id": "20261202-0f263ef70aef-P10",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "name": "字中的器物 · Inside the Letter",
+  "category": "D",
+  "claim_event_id": "20261202-0f263ef70aef-P10-claim",
+  "transaction_id": "20261202-0f263ef70aef-claim-all",
+  "claim_sequence": 1459,
+  "based_on_coordination_commit": "a8ebe2cc6819e55e3a0ae80211619279293af2ba",
+  "purpose": "想为中文图像诗排出可印版形的诗作者（替代候选二）",
+  "main_user_action": "以轮廓笔绘一盏灯或一只水杯，写入自己的诗，设置孔洞、行距与读序，反复校样让字行精确填入形状。",
+  "core_mechanism": "逐行以多边形奇偶规则求可占线段，按片段宽度、标点避头尾及字宽排原文。编辑轮廓与孔会现场重排，展示未排入的字并保留原文序。",
+  "inputs_outputs": "原创或用户文本、轮廓和孔、文字布局设置→可编辑工程、能检索文字的印刷 SVG 与无障碍顺读本文；自带三篇原创器物诗与其设计。",
+  "distinct_from_related_projects": "line-foundry--891262b57f--p16 为普通整段断行优化；typecase-proof--f032a235--p12 是字距校样，lacuna-folio--2cf221aeab--p13 涂黑原文。本作以手绘不规则相交轮廓和空腔限制文字连续流动。",
+  "project_path": "inside-the-letter--0f263e--p10",
+  "work_branch": "batch/20261202-0f263ef70aef",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:51.167632+00:00"
+}

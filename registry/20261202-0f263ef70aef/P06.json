@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-0f263ef70aef",
+  "project_id": "20261202-0f263ef70aef-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "name": "贴装坐标会签",
+  "category": "C",
+  "claim_event_id": "20261202-0f263ef70aef-P06-claim",
+  "transaction_id": "20261202-0f263ef70aef-claim-all",
+  "claim_sequence": 1455,
+  "based_on_coordination_commit": "a8ebe2cc6819e55e3a0ae80211619279293af2ba",
+  "purpose": "将 KiCad 的双面板交给贴装厂的小批量硬件工程师",
+  "main_user_action": "对照 CAD 导出和供应商 CPL，在三个已知基准点上确认原点和底面视图，定位移位、面别错误及旋转差异的元件",
+  "core_mechanism": "按面匹配已命名基准，比较保向刚体与镜像刚体变换，使用独立基准验证；按位号关联两个文件并以明确约定换算方向向量，对每个元件报告坐标残差、侧别及模 360 角差",
+  "inputs_outputs": "KiCad 位置 CSV、工厂 CPL、基准位号和两端单位/朝向约定 → 双面叠图、基准残差、元件差异及缺失位号 CSV",
+  "distinct_from_related_projects": "Drill Register（20261202-7e32a9-P06）比对 Excellon 孔槽几何；raster-footfall（20261202-8fd9f3ac07-P07）把 world file 变换用于像素。本项目借基准定位两种贴装坐标系，再检查有位号、面别、方向的实体。",
+  "project_path": "placement-proof--0f263e--p06",
+  "work_branch": "batch/20261202-0f263ef70aef",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:51.167632+00:00"
+}

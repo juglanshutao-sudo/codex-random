@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-0f263ef70aef",
+  "project_id": "20261202-0f263ef70aef-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "name": "分糕见证册",
+  "category": "F",
+  "claim_event_id": "20261202-0f263ef70aef-P16-claim",
+  "transaction_id": "20261202-0f263ef70aef-claim-all",
+  "claim_sequence": 1465,
+  "based_on_coordination_commit": "a8ebe2cc6819e55e3a0ae80211619279293af2ba",
+  "purpose": "公平分配学习者",
+  "main_user_action": "输入不同食客对各段的密度，重演三人无嫉妒分糕的修剪与余料分配",
+  "core_mechanism": "以有理数执行 Selfridge–Conway 三人协议，实现按个人估值切割、并列选择和余料分配，最后独立核对全覆盖与无嫉妒",
+  "inputs_outputs": "分段有理密度、平局偏好 → 每刀位置、每人区间与交叉估值证书",
+  "distinct_from_related_projects": "vessel-divvy 分配不可分物、轮转改善至 EF1；room-dividends 通过房租补偿。本题对连续异质估值精确切割，修剪再分配达到完整无嫉妒。",
+  "project_path": "crumb-parity--0f263e--p16",
+  "work_branch": "batch/20261202-0f263ef70aef",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:51.167632+00:00"
+}

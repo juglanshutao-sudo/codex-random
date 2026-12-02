@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-0f263ef70aef",
+  "project_id": "20261202-0f263ef70aef-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "name": "梯脚末班 · Last Ladder Porter",
+  "category": "B",
+  "claim_event_id": "20261202-0f263ef70aef-P12-claim",
+  "transaction_id": "20261202-0f263ef70aef-claim-all",
+  "claim_sequence": 1461,
+  "based_on_coordination_commit": "a8ebe2cc6819e55e3a0ae80211619279293af2ba",
+  "purpose": "喜欢可推演因果、有限步设计的单人谜题玩家",
+  "main_user_action": "在发车前给若干梯档设置方向，再按约定顺序放行旅客，令每位旅客从指定出口离开。可单步、回卷和改一档重试。",
+  "core_mechanism": "原创记忆梯档受阿弥陀签启发。每档联接相邻两轨，两端有源/目的方向。从源端到达就横越并翻转该档，从反端到达就垂直通过且方向保持。旅客自上而下依次运行，后者继承前者留下的档位；玩家要解整个队列。",
+  "inputs_outputs": "层间梯档、初始可选方向、入轨序列和具名旅客目标→逐格轨迹、完整进出记录和最少设定改动。离线界面内至少八关，涵盖一次翻向、后效与相互牵制。",
+  "distinct_from_related_projects": "switchyard-loops--c7a91--p10 是静态端口闭路，latch-garden--d87c50--p09 由人物行走踩动成组开关，turnstile-bench--c792--p04 是随机与轮转游走差异试验。本作设计多旅客通过同一记忆档的次序与初始方向。",
+  "project_path": "last-ladder-porter--0f263e--p12",
+  "work_branch": "batch/20261202-0f263ef70aef",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:51.167632+00:00"
+}

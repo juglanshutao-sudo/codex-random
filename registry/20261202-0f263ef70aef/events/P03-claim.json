@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-0f263ef70aef",
+  "project_id": "20261202-0f263ef70aef-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "name": "缺货后的第二选择",
+  "category": "F",
+  "claim_event_id": "20261202-0f263ef70aef-P03-claim",
+  "transaction_id": "20261202-0f263ef70aef-claim-all",
+  "claim_sequence": 1452,
+  "based_on_coordination_commit": "a8ebe2cc6819e55e3a0ae80211619279293af2ba",
+  "purpose": "零售运营研究者",
+  "main_user_action": "改变只售一种商品的观测覆盖并以共同客流复验配置",
+  "core_mechanism": "由双品可售状态和成交量估计有方向的转购率，枚举有容量限制的订货分配并构造不可识别反例",
+  "inputs_outputs": "库存记录、客流与成本参数 → 参数估计、可识别性、订货决策及留出区间",
+  "distinct_from_related_projects": "stockout-lens、shelf-shadow 只估单品删失需求；这里估计跨品转购并检验配置",
+  "project_path": "second-choice--0f263e--p03",
+  "work_branch": "batch/20261202-0f263ef70aef",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:51.167632+00:00"
+}

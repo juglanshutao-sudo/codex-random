@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-0f263ef70aef",
+  "project_id": "20261202-0f263ef70aef-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "name": "分条印刷的误差记忆",
+  "category": "F",
+  "claim_event_id": "20261202-0f263ef70aef-P04-claim",
+  "transaction_id": "20261202-0f263ef70aef-claim-all",
+  "claim_sequence": 1453,
+  "based_on_coordination_commit": "a8ebe2cc6819e55e3a0ae80211619279293af2ba",
+  "purpose": "打印管线研究者",
+  "main_user_action": "选择带宽、图案，保存扫描状态并恢复输出，同时量化接缝",
+  "core_mechanism": "蛇形误差扩散的可序列化跨带误差行，精确状态、重置与整图同位比较",
+  "inputs_outputs": "灰度图、分带参数 → 点阵、恢复状态、逐缝剖面及偏差",
+  "distinct_from_related_projects": "ink-budget 比较观察尺度和半色调画质，此处检验流式重启的状态等价与缝迹",
+  "project_path": "halftone-strip-state--0f263e--p04",
+  "work_branch": "batch/20261202-0f263ef70aef",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:51.167632+00:00"
+}

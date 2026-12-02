@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-0f263ef70aef",
+  "project_id": "20261202-0f263ef70aef-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "name": "底片翻身 · Understory Columns",
+  "category": "B",
+  "claim_event_id": "20261202-0f263ef70aef-P09-claim",
+  "transaction_id": "20261202-0f263ef70aef-claim-all",
+  "claim_sequence": 1458,
+  "based_on_coordination_commit": "a8ebe2cc6819e55e3a0ae80211619279293af2ba",
+  "purpose": "喜欢短局残局与本地对弈的棋类玩家",
+  "main_user_action": "逐跳移动一柱棋，判断取走敌柱顶片后哪一方会在原地重新执掌该柱。可完成原创残局，也可与人或限深电脑下一盘。",
+  "core_mechanism": "原创紧凑棋规受 Lasca 俘子柱启发。5×5 深色格，柱顶决定控制方，四个斜向单步，强制跳吃且可吃时必须续跳。只把被跳柱顶一片塞入己柱底，余柱留原地、立即改属，连跳中每根敌柱最多访问一次。无升变，全局第三次重复为和。",
+  "inputs_outputs": "初始顶底序列与玩家选定的跳径→合法走法、柱色易主与逐步回放、可重开局面；本地浏览器离线，原创新手棋谱及六道覆盖解放与转向的残局。",
+  "distinct_from_related_projects": "reedline--fadabdc2--p09 沿接近或撤退线消除成排棋子，last-rim--18dc73--p09 翻转邻接色。这里保留埋入次序，拿走顶片可当场释放对手，棋子总数守恒。与 Lasca 有明确渊源但采用独立棋规与局面。",
+  "project_path": "understory-columns--0f263e--p09",
+  "work_branch": "batch/20261202-0f263ef70aef",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:51.167632+00:00"
+}

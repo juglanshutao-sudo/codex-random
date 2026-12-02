@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-0f263ef70aef",
+  "project_id": "20261202-0f263ef70aef-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "name": "硅标峰位复核",
+  "category": "C",
+  "claim_event_id": "20261202-0f263ef70aef-P07-claim",
+  "transaction_id": "20261202-0f263ef70aef-claim-all",
+  "claim_sequence": 1456,
+  "based_on_coordination_commit": "a8ebe2cc6819e55e3a0ae80211619279293af2ba",
+  "purpose": "用硅粉标准样复核平板 Bragg–Brentano 衍射仪的材料实验员",
+  "main_user_action": "导入已指认晶面的标准样峰位，比较零点偏置与样品装高共同造成的位移，找到不足以区分两者的扫描范围",
+  "core_mechanism": "用立方晶格参数、指定波长和 hkl 计算参考布拉格角；以加权回归拟合常数及 cosθ 项，用测角仪半径换算装高，显示两参数相关性、逐峰残差和留一峰敏感度",
+  "inputs_outputs": "带 hkl、2θ 和不确定度的峰表 CSV、标准样参数、波长、半径及符号约定 → 校正报告、零偏/装高估计、残差图及可辨识性标记",
+  "distinct_from_related_projects": "helium-cup（20261201-68f0cdf3-P06）用压力标准校准双腔容积；bridge-ratio（20261202-d5305138-P01）反演电桥比值。本项目在指定衍射几何中区分角常数与依角度变化的装高偏差。",
+  "project_path": "silicon-zero--0f263e--p07",
+  "work_branch": "batch/20261202-0f263ef70aef",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:51.167632+00:00"
+}

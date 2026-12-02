@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-0f263ef70aef",
+  "project_id": "20261202-0f263ef70aef-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "name": "双端口算术台",
+  "category": "G",
+  "claim_event_id": "20261202-0f263ef70aef-P14-claim",
+  "transaction_id": "20261202-0f263ef70aef-claim-all",
+  "claim_sequence": 1463,
+  "based_on_coordination_commit": "a8ebe2cc6819e55e3a0ae80211619279293af2ba",
+  "purpose": "图归约系统学习者",
+  "main_user_action": "编写带主端口与辅端口的局部规则，并在不同归约次序下重放算术",
+  "core_mechanism": "执行带开放接口的交互网主动对重写，检查端口线性使用、保留外部连线，产生解析后的归约轨迹",
+  "inputs_outputs": "网与规则 JSON → 规范形或有界中断、逐步重写记录及开放端口",
+  "distinct_from_related_projects": "历史 lambda 代换、数据流调度不执行端口匹配的局部交互网",
+  "project_path": "port-redex--0f263e--p14",
+  "work_branch": "batch/20261202-0f263ef70aef",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:51.167632+00:00"
+}
