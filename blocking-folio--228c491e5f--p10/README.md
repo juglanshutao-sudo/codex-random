@@ -53,6 +53,7 @@ node tests/v0.cjs
 node tests/engine.cjs
 python tests/browser.py /tmp/folio-evidence
 python tests/archive.py
+python tests/picker.py /tmp/folio-evidence/picker.json
 ```
 
 大型归档回归还需 Playwright 配套 Firefox，可用 `python -m playwright install firefox` 安装。该回归会生成并在 Chromium 与 Firefox 间传递 20 场、10,240 个定点的剧本，逐场核对角色与点数、比较全部数据，并测试重新载入草稿和非法输入。临时生成的大文件不纳入仓库。[跨浏览器结果](evidence/archive-after.json)

@@ -1,0 +1,515 @@
+{
+  "chromium": "156.0.8078.79",
+  "cases": [
+    {
+      "actors": 3,
+      "mode": "touch",
+      "intended": "青衣",
+      "coordinates": [
+        180,
+        408
+      ],
+      "first_activation": [
+        {
+          "type": "pointerdown",
+          "tag": "path",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "pointerup",
+          "tag": "DIV",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "touchend",
+          "tag": "path",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "click",
+          "tag": "path",
+          "button": null,
+          "key": null
+        }
+      ],
+      "selected": "青衣"
+    },
+    {
+      "actors": 3,
+      "mode": "touch",
+      "intended": "船工",
+      "coordinates": [
+        180,
+        408
+      ],
+      "first_activation": [
+        {
+          "type": "pointerdown",
+          "tag": "path",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "pointerup",
+          "tag": "DIV",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "touchend",
+          "tag": "path",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "click",
+          "tag": "path",
+          "button": null,
+          "key": null
+        }
+      ],
+      "selected": "船工"
+    },
+    {
+      "actors": 3,
+      "mode": "touch",
+      "intended": "巡夜人",
+      "coordinates": [
+        180,
+        408
+      ],
+      "first_activation": [
+        {
+          "type": "pointerdown",
+          "tag": "path",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "pointerup",
+          "tag": "DIV",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "touchend",
+          "tag": "path",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "click",
+          "tag": "path",
+          "button": null,
+          "key": null
+        }
+      ],
+      "selected": "巡夜人"
+    },
+    {
+      "actors": 3,
+      "mode": "mouse",
+      "intended": "青衣",
+      "coordinates": [
+        180,
+        408
+      ],
+      "first_activation": [
+        {
+          "type": "pointerdown",
+          "tag": "path",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "pointerup",
+          "tag": "DIV",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "click",
+          "tag": "DIV",
+          "button": null,
+          "key": null
+        }
+      ],
+      "selected": "青衣"
+    },
+    {
+      "actors": 3,
+      "mode": "mouse",
+      "intended": "船工",
+      "coordinates": [
+        180,
+        408
+      ],
+      "first_activation": [
+        {
+          "type": "pointerdown",
+          "tag": "path",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "pointerup",
+          "tag": "DIV",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "click",
+          "tag": "DIV",
+          "button": null,
+          "key": null
+        }
+      ],
+      "selected": "船工"
+    },
+    {
+      "actors": 3,
+      "mode": "mouse",
+      "intended": "巡夜人",
+      "coordinates": [
+        180,
+        408
+      ],
+      "first_activation": [
+        {
+          "type": "pointerdown",
+          "tag": "path",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "pointerup",
+          "tag": "DIV",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "click",
+          "tag": "DIV",
+          "button": null,
+          "key": null
+        }
+      ],
+      "selected": "巡夜人"
+    },
+    {
+      "actors": 3,
+      "mode": "keyboard",
+      "intended": "青衣",
+      "coordinates": [
+        180,
+        408
+      ],
+      "first_activation": [
+        {
+          "type": "keydown",
+          "tag": "BUTTON",
+          "button": "青衣 × 船工　0–0 s　↗最近 0 s · 间距 0 m · 身位阈值 0.5 m · 坐标 (6, 4)",
+          "key": "Enter"
+        },
+        {
+          "type": "click",
+          "tag": "BUTTON",
+          "button": "青衣 × 船工　0–0 s　↗最近 0 s · 间距 0 m · 身位阈值 0.5 m · 坐标 (6, 4)",
+          "key": null
+        },
+        {
+          "type": "keydown",
+          "tag": "BUTTON",
+          "button": "选择此刻的演员",
+          "key": "Enter"
+        },
+        {
+          "type": "click",
+          "tag": "BUTTON",
+          "button": "选择此刻的演员",
+          "key": null
+        }
+      ],
+      "selected": "青衣"
+    },
+    {
+      "actors": 3,
+      "mode": "keyboard",
+      "intended": "船工",
+      "coordinates": [
+        180,
+        408
+      ],
+      "first_activation": [
+        {
+          "type": "keydown",
+          "tag": "BUTTON",
+          "button": "青衣 × 船工　0–0 s　↗最近 0 s · 间距 0 m · 身位阈值 0.5 m · 坐标 (6, 4)",
+          "key": "Enter"
+        },
+        {
+          "type": "click",
+          "tag": "BUTTON",
+          "button": "青衣 × 船工　0–0 s　↗最近 0 s · 间距 0 m · 身位阈值 0.5 m · 坐标 (6, 4)",
+          "key": null
+        },
+        {
+          "type": "keydown",
+          "tag": "BUTTON",
+          "button": "选择此刻的演员",
+          "key": "Enter"
+        },
+        {
+          "type": "click",
+          "tag": "BUTTON",
+          "button": "选择此刻的演员",
+          "key": null
+        }
+      ],
+      "selected": "船工"
+    },
+    {
+      "actors": 3,
+      "mode": "keyboard",
+      "intended": "巡夜人",
+      "coordinates": [
+        180,
+        356
+      ],
+      "first_activation": [
+        {
+          "type": "keydown",
+          "tag": "BUTTON",
+          "button": "青衣 × 船工　0–0 s　↗最近 0 s · 间距 0 m · 身位阈值 0.5 m · 坐标 (6, 4)",
+          "key": "Enter"
+        },
+        {
+          "type": "click",
+          "tag": "BUTTON",
+          "button": "青衣 × 船工　0–0 s　↗最近 0 s · 间距 0 m · 身位阈值 0.5 m · 坐标 (6, 4)",
+          "key": null
+        },
+        {
+          "type": "keydown",
+          "tag": "BUTTON",
+          "button": "选择此刻的演员",
+          "key": "Enter"
+        },
+        {
+          "type": "click",
+          "tag": "BUTTON",
+          "button": "选择此刻的演员",
+          "key": null
+        }
+      ],
+      "selected": "巡夜人"
+    },
+    {
+      "actors": 2,
+      "mode": "touch",
+      "intended": "青衣",
+      "coordinates": [
+        180,
+        408
+      ],
+      "first_activation": [
+        {
+          "type": "pointerdown",
+          "tag": "path",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "pointerup",
+          "tag": "DIV",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "touchend",
+          "tag": "path",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "click",
+          "tag": "path",
+          "button": null,
+          "key": null
+        }
+      ],
+      "selected": "青衣"
+    },
+    {
+      "actors": 2,
+      "mode": "touch",
+      "intended": "船工",
+      "coordinates": [
+        180,
+        408
+      ],
+      "first_activation": [
+        {
+          "type": "pointerdown",
+          "tag": "path",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "pointerup",
+          "tag": "DIV",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "touchend",
+          "tag": "path",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "click",
+          "tag": "path",
+          "button": null,
+          "key": null
+        }
+      ],
+      "selected": "船工"
+    },
+    {
+      "actors": 2,
+      "mode": "mouse",
+      "intended": "青衣",
+      "coordinates": [
+        180,
+        408
+      ],
+      "first_activation": [
+        {
+          "type": "pointerdown",
+          "tag": "path",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "pointerup",
+          "tag": "DIV",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "click",
+          "tag": "DIV",
+          "button": null,
+          "key": null
+        }
+      ],
+      "selected": "青衣"
+    },
+    {
+      "actors": 2,
+      "mode": "mouse",
+      "intended": "船工",
+      "coordinates": [
+        180,
+        408
+      ],
+      "first_activation": [
+        {
+          "type": "pointerdown",
+          "tag": "path",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "pointerup",
+          "tag": "DIV",
+          "button": null,
+          "key": null
+        },
+        {
+          "type": "click",
+          "tag": "DIV",
+          "button": null,
+          "key": null
+        }
+      ],
+      "selected": "船工"
+    },
+    {
+      "actors": 2,
+      "mode": "keyboard",
+      "intended": "青衣",
+      "coordinates": [
+        180,
+        408
+      ],
+      "first_activation": [
+        {
+          "type": "keydown",
+          "tag": "BUTTON",
+          "button": "青衣 × 船工　0–0 s　↗最近 0 s · 间距 0 m · 身位阈值 0.5 m · 坐标 (6, 4)",
+          "key": "Enter"
+        },
+        {
+          "type": "click",
+          "tag": "BUTTON",
+          "button": "青衣 × 船工　0–0 s　↗最近 0 s · 间距 0 m · 身位阈值 0.5 m · 坐标 (6, 4)",
+          "key": null
+        },
+        {
+          "type": "keydown",
+          "tag": "BUTTON",
+          "button": "选择此刻的演员",
+          "key": "Enter"
+        },
+        {
+          "type": "click",
+          "tag": "BUTTON",
+          "button": "选择此刻的演员",
+          "key": null
+        }
+      ],
+      "selected": "青衣"
+    },
+    {
+      "actors": 2,
+      "mode": "keyboard",
+      "intended": "船工",
+      "coordinates": [
+        180,
+        408
+      ],
+      "first_activation": [
+        {
+          "type": "keydown",
+          "tag": "BUTTON",
+          "button": "青衣 × 船工　0–0 s　↗最近 0 s · 间距 0 m · 身位阈值 0.5 m · 坐标 (6, 4)",
+          "key": "Enter"
+        },
+        {
+          "type": "click",
+          "tag": "BUTTON",
+          "button": "青衣 × 船工　0–0 s　↗最近 0 s · 间距 0 m · 身位阈值 0.5 m · 坐标 (6, 4)",
+          "key": null
+        },
+        {
+          "type": "keydown",
+          "tag": "BUTTON",
+          "button": "选择此刻的演员",
+          "key": "Enter"
+        },
+        {
+          "type": "click",
+          "tag": "BUTTON",
+          "button": "选择此刻的演员",
+          "key": null
+        }
+      ],
+      "selected": "船工"
+    }
+  ]
+}

@@ -188,32 +188,46 @@ $('choices').onclick=e=>{
   const j=a.marks.findIndex(k=>k.t===t);
   $('pickDialog').close();editMark(i,j>=0?j:undefined,t);
 };
+function screenPosition(actor){
+  const p=Folio.at(actor,time),{ox,oy,unit}=layout(scene());
+  return new DOMPoint(ox+unit*p.x,oy+unit*p.y).matrixTransform(board.querySelector('svg').getScreenCTM());
+}
+function nearActors(x,y,radius){
+  const result=[];
+  scene().actors.forEach((actor,i)=>{
+    const p=screenPosition(actor);
+    if(Math.hypot(x-p.x,y-p.y)<=radius)result.push(i);
+  });
+  return result;
+}
 $('pickAt').onclick=()=>{
   if(!highlight)return;
-  choosePerformer(highlight.type==='actor'?[highlight.i,highlight.j]:[highlight.i]);
+  const p=screenPosition(scene().actors[highlight.i]);
+  const nearby=nearActors(p.x,p.y,26);
+  if(highlight.type==='actor'&&!nearby.includes(highlight.j))nearby.push(highlight.j);
+  choosePerformer(nearby);
 };
-function nearbyTouch(e){
-  const svg=board.querySelector('svg'),matrix=svg.getScreenCTM(),{ox,oy,unit}=layout(scene());
-  const possible=[];
-  scene().actors.forEach((actor,i)=>{
-    const p=Folio.at(actor,time),screen=new DOMPoint(ox+unit*p.x,oy+unit*p.y).matrixTransform(matrix);
-    if(Math.hypot(e.clientX-screen.x,e.clientY-screen.y)<=26)possible.push(i);
-  });
-  return possible;
-}
+// The gesture has one activation owner. Open a dialog only from the board's
+// completed click, after touchend and the browser's click target selection.
+let tapAction=null;
 board.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  tapAction=null;
   const g=e.target.closest('[data-actor]');
-  if(e.button!==0)return;
-  if(e.pointerType==='touch'){
-    const candidates=nearbyTouch(e);
-    if(g&&!candidates.includes(Number(g.dataset.actor)))candidates.push(Number(g.dataset.actor));
-    if(candidates.length>1){e.preventDefault();choosePerformer(candidates);return}
-  }
-  if(!g)return;
-  e.preventDefault();stop();const i=Number(g.dataset.actor);
-  const p=Folio.at(scene().actors[i],time),pointer=coords(e);
-  drag={i,dx:p.x-pointer.x,dy:p.y-pointer.y,t:Math.round(time*100)/100,startX:e.clientX,startY:e.clientY,id:e.pointerId,moved:false};
+  const candidates=nearActors(e.clientX,e.clientY,e.pointerType==='touch'?26:8);
+  const i=g?Number(g.dataset.actor):null;
+  if(i!==null&&!candidates.includes(i))candidates.push(i);
+  if(i===null&&candidates.length<2)return;
+  stop();
+  const pointer=coords(e),p=i===null?pointer:Folio.at(scene().actors[i],time);
+  drag={i,candidates,canMove:i!==null&&(e.pointerType!=='touch'||candidates.length<2),dx:p.x-pointer.x,dy:p.y-pointer.y,t:Math.round(time*100)/100,startX:e.clientX,startY:e.clientY,id:e.pointerId,moved:false};
   board.setPointerCapture(e.pointerId);
+};
+board.onclick=()=>{
+  const action=tapAction;tapAction=null;
+  if(!action)return;
+  if(action.candidates.length>1)choosePerformer(action.candidates);
+  else if(action.i!==null)editActor(action.i);
 };
 function dragPosition(e,d){
   const p=coords(e),s=scene();
@@ -222,17 +236,19 @@ function dragPosition(e,d){
 board.onpointermove=e=>{
   if(!drag||e.pointerId!==drag.id)return;
   drag.moved ||= Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>3;
-  if(!drag.moved)return;
+  if(!drag.moved||!drag.canMove)return;
   const copy=structuredClone(scene());moveMark(copy,drag.i,drag.t,dragPosition(e,drag));
   board.innerHTML=stage(copy,drag.t,{compact:matchMedia('(max-width:600px)').matches});
 };
 board.onpointerup=e=>{
   if(!drag||e.pointerId!==drag.id)return;
-  const {i,t,moved}=drag,p=dragPosition(e,drag);drag=null;
-  if(!moved){editActor(i);return}
+  const action=drag;drag=null;
+  if(!action.moved){tapAction=action;return}
+  if(!action.canMove)return;
+  const {i,t}=action,p=dragPosition(e,action);
   try{commit(dst=>moveMark(dst,i,t,p),'已移动 '+scene().actors[i].name,()=>{time=t})}catch(err){draw();say(err.message)}
 };
-board.onpointercancel=()=>{drag=null;draw()};
+board.onpointercancel=()=>{drag=null;tapAction=null;draw()};
 function download(filename,data,type){
   const url=URL.createObjectURL(new Blob([data],{type})),link=document.createElement('a');
   link.href=url;link.download=filename;link.hidden=true;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
