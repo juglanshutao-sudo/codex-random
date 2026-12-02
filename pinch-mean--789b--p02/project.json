@@ -1,0 +1,27 @@
+{
+  "title": "Pinch Mean · 换热器端差实验",
+  "project_id": "20261201-789b5e3a-P02",
+  "slot": "P02",
+  "category": "F",
+  "mechanism": "并流与逆流恒物性模型中比较算术温差与稳定对数平均温差，独立用微元热平衡检验",
+  "purpose": "热工学习者量化换热器近夹点的估算偏差",
+  "status": "delivered",
+  "version": "V3",
+  "run": "bash verify.sh",
+  "demo": "evidence/v1/temperature.png",
+  "review": "REVIEW.md",
+  "evidence": "evidence/iterations.md",
+  "owner": "/root/p02",
+  "source_manifest": "evidence/v3/source.sha256",
+  "batch_id": "20261201-789b5e3a",
+  "core_mechanism": "并流与逆流恒物性模型中比较算术温差与稳定对数平均温差，独立以微元能量守恒检验",
+  "verified_source_commit": "5793505a30a42563badbb16794ddbf98115283ad",
+  "initial_reviewers": [
+    "/root/literature",
+    "/root/methods",
+    "/root/reproduce"
+  ],
+  "final_reviewers": [
+    "/root/p13"
+  ]
+}

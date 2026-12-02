@@ -1,0 +1,30 @@
+OK  Coin café
+254 bytes   SHA-256  0614e1bc795094585e4effda3f1237dff818286f71f2eafaa80eda0c8c41a930
+3 × 3    6 clues    header @4    version 1.3
+PASS  CIB                stored 6200   computed 6200   @18,19
+PASS  masked.CIB         stored 6200   computed 6200   @20,24
+PASS  masked.solution    stored 689b   computed 689b   @21,25
+PASS  masked.fill        stored fc59   computed fc59   @22,26
+PASS  masked.text        stored fce9   computed fce9   @23,27
+PASS  global             stored 4db6   computed 4db6   @4,5
+PASS  GEXT@236           stored 0001   computed 0001   @242,243
+
+Numbered grid
+# 1 2
+3 · ·
+4 · ·
+
+Clues   (row,column)  length
+1A    (1,2)  2    Preposition on a map
+      1=1D[1]  2=2D[1]
+1D    (1,2)  3    Second-person form of be
+      1=1A[1]  2=3A[2]  3=4A[2]
+2D    (1,3)  3    Cheap trinkets
+      1=1A[2]  2=3A[3]  3=4A[3]
+3A    (2,1)  3    A stretch of history
+      1=3D[1]  2=1D[2]  3=2D[2]
+3D    (2,1)  2    Half an em
+      1=3A[1]  2=4A[1]
+4A    (3,1)  3    Goalie's mesh
+      1=3D[2]  2=1D[3]  3=2D[3]
+Circled cells (row,col)  [[1, 2]]

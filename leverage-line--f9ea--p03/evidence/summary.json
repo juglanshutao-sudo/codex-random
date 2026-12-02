@@ -1,0 +1,899 @@
+{
+  "seeds": [
+    0,
+    99
+  ],
+  "cells": [
+    {
+      "condition": "clean",
+      "k": 0,
+      "method": "OLS",
+      "median_rmse": 0.022235890749998242,
+      "median_slope_error": 0.02251795517359556
+    },
+    {
+      "condition": "clean",
+      "k": 0,
+      "method": "Theil-Sen",
+      "median_rmse": 0.026391506334634135,
+      "median_slope_error": 0.02476244799444438
+    },
+    {
+      "condition": "clean",
+      "k": 0,
+      "method": "Siegel",
+      "median_rmse": 0.028775940170973027,
+      "median_slope_error": 0.025484923968866147
+    },
+    {
+      "condition": "vertical",
+      "k": 8,
+      "method": "OLS",
+      "median_rmse": 7.280608431796231,
+      "median_slope_error": 2.7734025059938183
+    },
+    {
+      "condition": "vertical",
+      "k": 8,
+      "method": "Theil-Sen",
+      "median_rmse": 0.04414054404379262,
+      "median_slope_error": 0.035406546580110554
+    },
+    {
+      "condition": "vertical",
+      "k": 8,
+      "method": "Siegel",
+      "median_rmse": 0.04587547613646852,
+      "median_slope_error": 0.037133095582307596
+    },
+    {
+      "condition": "good",
+      "k": 8,
+      "method": "OLS",
+      "median_rmse": 0.014343396708392218,
+      "median_slope_error": 0.0035857238189968
+    },
+    {
+      "condition": "good",
+      "k": 8,
+      "method": "Theil-Sen",
+      "median_rmse": 0.018104031451565833,
+      "median_slope_error": 0.005308515335268327
+    },
+    {
+      "condition": "good",
+      "k": 8,
+      "method": "Siegel",
+      "median_rmse": 0.01978410232741782,
+      "median_slope_error": 0.006734248866575365
+    },
+    {
+      "condition": "bad",
+      "k": 8,
+      "method": "OLS",
+      "median_rmse": 2.2700246275651583,
+      "median_slope_error": 3.910462113229703
+    },
+    {
+      "condition": "bad",
+      "k": 8,
+      "method": "Theil-Sen",
+      "median_rmse": 0.1378338518876595,
+      "median_slope_error": 0.21499234864604788
+    },
+    {
+      "condition": "bad",
+      "k": 8,
+      "method": "Siegel",
+      "median_rmse": 0.07021827432918942,
+      "median_slope_error": 0.09562319425586452
+    },
+    {
+      "condition": "vertical",
+      "k": 14,
+      "method": "OLS",
+      "median_rmse": 12.469824461803341,
+      "median_slope_error": 3.045746178994774
+    },
+    {
+      "condition": "vertical",
+      "k": 14,
+      "method": "Theil-Sen",
+      "median_rmse": 0.09338816475769192,
+      "median_slope_error": 0.04513062651886457
+    },
+    {
+      "condition": "vertical",
+      "k": 14,
+      "method": "Siegel",
+      "median_rmse": 0.0927903979005741,
+      "median_slope_error": 0.049814539757941256
+    },
+    {
+      "condition": "good",
+      "k": 14,
+      "method": "OLS",
+      "median_rmse": 0.015145208410238916,
+      "median_slope_error": 0.0030468127011175072
+    },
+    {
+      "condition": "good",
+      "k": 14,
+      "method": "Theil-Sen",
+      "median_rmse": 0.021775265228381285,
+      "median_slope_error": 0.002914531746089577
+    },
+    {
+      "condition": "good",
+      "k": 14,
+      "method": "Siegel",
+      "median_rmse": 0.02111634617235448,
+      "median_slope_error": 0.003865368173720851
+    },
+    {
+      "condition": "bad",
+      "k": 14,
+      "method": "OLS",
+      "median_rmse": 2.293649802729448,
+      "median_slope_error": 3.9493109539110955
+    },
+    {
+      "condition": "bad",
+      "k": 14,
+      "method": "Theil-Sen",
+      "median_rmse": 2.9156662150441894,
+      "median_slope_error": 3.6783022274269817
+    },
+    {
+      "condition": "bad",
+      "k": 14,
+      "method": "Siegel",
+      "median_rmse": 0.2245859542947509,
+      "median_slope_error": 0.2833878208438073
+    },
+    {
+      "condition": "vertical",
+      "k": 22,
+      "method": "OLS",
+      "median_rmse": 19.462797084007306,
+      "median_slope_error": 3.2865427395961184
+    },
+    {
+      "condition": "vertical",
+      "k": 22,
+      "method": "Theil-Sen",
+      "median_rmse": 32.62711511358852,
+      "median_slope_error": 0.11233010778416319
+    },
+    {
+      "condition": "vertical",
+      "k": 22,
+      "method": "Siegel",
+      "median_rmse": 32.631488325759165,
+      "median_slope_error": 0.2550502917984747
+    },
+    {
+      "condition": "good",
+      "k": 22,
+      "method": "OLS",
+      "median_rmse": 0.016870444003144972,
+      "median_slope_error": 0.002538596069113108
+    },
+    {
+      "condition": "good",
+      "k": 22,
+      "method": "Theil-Sen",
+      "median_rmse": 0.02325671268636928,
+      "median_slope_error": 0.003759046362449836
+    },
+    {
+      "condition": "good",
+      "k": 22,
+      "method": "Siegel",
+      "median_rmse": 0.022873096448322118,
+      "median_slope_error": 0.003824488116172975
+    },
+    {
+      "condition": "bad",
+      "k": 22,
+      "method": "OLS",
+      "median_rmse": 2.309990971439384,
+      "median_slope_error": 3.9624570259205325
+    },
+    {
+      "condition": "bad",
+      "k": 22,
+      "method": "Theil-Sen",
+      "median_rmse": 2.426737101097147,
+      "median_slope_error": 3.8959385826415542
+    },
+    {
+      "condition": "bad",
+      "k": 22,
+      "method": "Siegel",
+      "median_rmse": 2.322321286924336,
+      "median_slope_error": 4.003772282200862
+    }
+  ],
+  "paired": [
+    {
+      "condition": "clean",
+      "k": 0,
+      "baseline": "OLS",
+      "candidate": "Theil-Sen",
+      "metric": "rmse",
+      "wins": 35,
+      "losses": 65,
+      "ties": 0,
+      "median_improvement": -0.0029084355289273126
+    },
+    {
+      "condition": "clean",
+      "k": 0,
+      "baseline": "OLS",
+      "candidate": "Theil-Sen",
+      "metric": "slope_error",
+      "wins": 39,
+      "losses": 61,
+      "ties": 0,
+      "median_improvement": -0.0023215170331389867
+    },
+    {
+      "condition": "clean",
+      "k": 0,
+      "baseline": "OLS",
+      "candidate": "Siegel",
+      "metric": "rmse",
+      "wins": 31,
+      "losses": 69,
+      "ties": 0,
+      "median_improvement": -0.004992553344925699
+    },
+    {
+      "condition": "clean",
+      "k": 0,
+      "baseline": "OLS",
+      "candidate": "Siegel",
+      "metric": "slope_error",
+      "wins": 34,
+      "losses": 66,
+      "ties": 0,
+      "median_improvement": -0.0071192300665192665
+    },
+    {
+      "condition": "clean",
+      "k": 0,
+      "baseline": "Theil-Sen",
+      "candidate": "Siegel",
+      "metric": "rmse",
+      "wins": 38,
+      "losses": 61,
+      "ties": 1,
+      "median_improvement": -0.000687941566542059
+    },
+    {
+      "condition": "clean",
+      "k": 0,
+      "baseline": "Theil-Sen",
+      "candidate": "Siegel",
+      "metric": "slope_error",
+      "wins": 38,
+      "losses": 61,
+      "ties": 1,
+      "median_improvement": -0.004124389149396612
+    },
+    {
+      "condition": "vertical",
+      "k": 8,
+      "baseline": "OLS",
+      "candidate": "Theil-Sen",
+      "metric": "rmse",
+      "wins": 100,
+      "losses": 0,
+      "ties": 0,
+      "median_improvement": 7.2419789636969325
+    },
+    {
+      "condition": "vertical",
+      "k": 8,
+      "baseline": "OLS",
+      "candidate": "Theil-Sen",
+      "metric": "slope_error",
+      "wins": 100,
+      "losses": 0,
+      "ties": 0,
+      "median_improvement": 2.7361478080160078
+    },
+    {
+      "condition": "vertical",
+      "k": 8,
+      "baseline": "OLS",
+      "candidate": "Siegel",
+      "metric": "rmse",
+      "wins": 100,
+      "losses": 0,
+      "ties": 0,
+      "median_improvement": 7.242441771689901
+    },
+    {
+      "condition": "vertical",
+      "k": 8,
+      "baseline": "OLS",
+      "candidate": "Siegel",
+      "metric": "slope_error",
+      "wins": 100,
+      "losses": 0,
+      "ties": 0,
+      "median_improvement": 2.746412315296914
+    },
+    {
+      "condition": "vertical",
+      "k": 8,
+      "baseline": "Theil-Sen",
+      "candidate": "Siegel",
+      "metric": "rmse",
+      "wins": 44,
+      "losses": 56,
+      "ties": 0,
+      "median_improvement": -0.0002545837294370898
+    },
+    {
+      "condition": "vertical",
+      "k": 8,
+      "baseline": "Theil-Sen",
+      "candidate": "Siegel",
+      "metric": "slope_error",
+      "wins": 53,
+      "losses": 47,
+      "ties": 0,
+      "median_improvement": 0.00038021110816044423
+    },
+    {
+      "condition": "good",
+      "k": 8,
+      "baseline": "OLS",
+      "candidate": "Theil-Sen",
+      "metric": "rmse",
+      "wins": 41,
+      "losses": 59,
+      "ties": 0,
+      "median_improvement": -0.0026133702793631726
+    },
+    {
+      "condition": "good",
+      "k": 8,
+      "baseline": "OLS",
+      "candidate": "Theil-Sen",
+      "metric": "slope_error",
+      "wins": 40,
+      "losses": 60,
+      "ties": 0,
+      "median_improvement": -0.0007831832300058128
+    },
+    {
+      "condition": "good",
+      "k": 8,
+      "baseline": "OLS",
+      "candidate": "Siegel",
+      "metric": "rmse",
+      "wins": 37,
+      "losses": 63,
+      "ties": 0,
+      "median_improvement": -0.004617553813250056
+    },
+    {
+      "condition": "good",
+      "k": 8,
+      "baseline": "OLS",
+      "candidate": "Siegel",
+      "metric": "slope_error",
+      "wins": 28,
+      "losses": 72,
+      "ties": 0,
+      "median_improvement": -0.0018639929071302408
+    },
+    {
+      "condition": "good",
+      "k": 8,
+      "baseline": "Theil-Sen",
+      "candidate": "Siegel",
+      "metric": "rmse",
+      "wins": 45,
+      "losses": 55,
+      "ties": 0,
+      "median_improvement": -0.00018447283225603598
+    },
+    {
+      "condition": "good",
+      "k": 8,
+      "baseline": "Theil-Sen",
+      "candidate": "Siegel",
+      "metric": "slope_error",
+      "wins": 32,
+      "losses": 68,
+      "ties": 0,
+      "median_improvement": -0.0013775400107172153
+    },
+    {
+      "condition": "bad",
+      "k": 8,
+      "baseline": "OLS",
+      "candidate": "Theil-Sen",
+      "metric": "rmse",
+      "wins": 100,
+      "losses": 0,
+      "ties": 0,
+      "median_improvement": 2.1333379415632985
+    },
+    {
+      "condition": "bad",
+      "k": 8,
+      "baseline": "OLS",
+      "candidate": "Theil-Sen",
+      "metric": "slope_error",
+      "wins": 100,
+      "losses": 0,
+      "ties": 0,
+      "median_improvement": 3.6993203116276665
+    },
+    {
+      "condition": "bad",
+      "k": 8,
+      "baseline": "OLS",
+      "candidate": "Siegel",
+      "metric": "rmse",
+      "wins": 100,
+      "losses": 0,
+      "ties": 0,
+      "median_improvement": 2.2011037728672656
+    },
+    {
+      "condition": "bad",
+      "k": 8,
+      "baseline": "OLS",
+      "candidate": "Siegel",
+      "metric": "slope_error",
+      "wins": 100,
+      "losses": 0,
+      "ties": 0,
+      "median_improvement": 3.8178191344717916
+    },
+    {
+      "condition": "bad",
+      "k": 8,
+      "baseline": "Theil-Sen",
+      "candidate": "Siegel",
+      "metric": "rmse",
+      "wins": 100,
+      "losses": 0,
+      "ties": 0,
+      "median_improvement": 0.06684813196505959
+    },
+    {
+      "condition": "bad",
+      "k": 8,
+      "baseline": "Theil-Sen",
+      "candidate": "Siegel",
+      "metric": "slope_error",
+      "wins": 100,
+      "losses": 0,
+      "ties": 0,
+      "median_improvement": 0.11449991984620933
+    },
+    {
+      "condition": "vertical",
+      "k": 14,
+      "baseline": "OLS",
+      "candidate": "Theil-Sen",
+      "metric": "rmse",
+      "wins": 100,
+      "losses": 0,
+      "ties": 0,
+      "median_improvement": 12.348039577695697
+    },
+    {
+      "condition": "vertical",
+      "k": 14,
+      "baseline": "OLS",
+      "candidate": "Theil-Sen",
+      "metric": "slope_error",
+      "wins": 99,
+      "losses": 1,
+      "ties": 0,
+      "median_improvement": 2.9996804010562164
+    },
+    {
+      "condition": "vertical",
+      "k": 14,
+      "baseline": "OLS",
+      "candidate": "Siegel",
+      "metric": "rmse",
+      "wins": 100,
+      "losses": 0,
+      "ties": 0,
+      "median_improvement": 12.375874638224591
+    },
+    {
+      "condition": "vertical",
+      "k": 14,
+      "baseline": "OLS",
+      "candidate": "Siegel",
+      "metric": "slope_error",
+      "wins": 99,
+      "losses": 1,
+      "ties": 0,
+      "median_improvement": 3.007571938055204
+    },
+    {
+      "condition": "vertical",
+      "k": 14,
+      "baseline": "Theil-Sen",
+      "candidate": "Siegel",
+      "metric": "rmse",
+      "wins": 52,
+      "losses": 48,
+      "ties": 0,
+      "median_improvement": 0.00034163177779191617
+    },
+    {
+      "condition": "vertical",
+      "k": 14,
+      "baseline": "Theil-Sen",
+      "candidate": "Siegel",
+      "metric": "slope_error",
+      "wins": 48,
+      "losses": 52,
+      "ties": 0,
+      "median_improvement": -0.0021837337682850677
+    },
+    {
+      "condition": "good",
+      "k": 14,
+      "baseline": "OLS",
+      "candidate": "Theil-Sen",
+      "metric": "rmse",
+      "wins": 32,
+      "losses": 68,
+      "ties": 0,
+      "median_improvement": -0.004966111970736352
+    },
+    {
+      "condition": "good",
+      "k": 14,
+      "baseline": "OLS",
+      "candidate": "Theil-Sen",
+      "metric": "slope_error",
+      "wins": 46,
+      "losses": 54,
+      "ties": 0,
+      "median_improvement": -0.0002022731973406744
+    },
+    {
+      "condition": "good",
+      "k": 14,
+      "baseline": "OLS",
+      "candidate": "Siegel",
+      "metric": "rmse",
+      "wins": 33,
+      "losses": 67,
+      "ties": 0,
+      "median_improvement": -0.004400417656850219
+    },
+    {
+      "condition": "good",
+      "k": 14,
+      "baseline": "OLS",
+      "candidate": "Siegel",
+      "metric": "slope_error",
+      "wins": 44,
+      "losses": 56,
+      "ties": 0,
+      "median_improvement": -0.0006817944417666366
+    },
+    {
+      "condition": "good",
+      "k": 14,
+      "baseline": "Theil-Sen",
+      "candidate": "Siegel",
+      "metric": "rmse",
+      "wins": 48,
+      "losses": 52,
+      "ties": 0,
+      "median_improvement": -5.296509752216556e-05
+    },
+    {
+      "condition": "good",
+      "k": 14,
+      "baseline": "Theil-Sen",
+      "candidate": "Siegel",
+      "metric": "slope_error",
+      "wins": 41,
+      "losses": 59,
+      "ties": 0,
+      "median_improvement": -0.0006904365685524994
+    },
+    {
+      "condition": "bad",
+      "k": 14,
+      "baseline": "OLS",
+      "candidate": "Theil-Sen",
+      "metric": "rmse",
+      "wins": 1,
+      "losses": 99,
+      "ties": 0,
+      "median_improvement": -0.6190601277025614
+    },
+    {
+      "condition": "bad",
+      "k": 14,
+      "baseline": "OLS",
+      "candidate": "Theil-Sen",
+      "metric": "slope_error",
+      "wins": 100,
+      "losses": 0,
+      "ties": 0,
+      "median_improvement": 0.272028299747205
+    },
+    {
+      "condition": "bad",
+      "k": 14,
+      "baseline": "OLS",
+      "candidate": "Siegel",
+      "metric": "rmse",
+      "wins": 100,
+      "losses": 0,
+      "ties": 0,
+      "median_improvement": 2.0712372887633275
+    },
+    {
+      "condition": "bad",
+      "k": 14,
+      "baseline": "OLS",
+      "candidate": "Siegel",
+      "metric": "slope_error",
+      "wins": 100,
+      "losses": 0,
+      "ties": 0,
+      "median_improvement": 3.6552297455181497
+    },
+    {
+      "condition": "bad",
+      "k": 14,
+      "baseline": "Theil-Sen",
+      "candidate": "Siegel",
+      "metric": "rmse",
+      "wins": 100,
+      "losses": 0,
+      "ties": 0,
+      "median_improvement": 2.678892676516683
+    },
+    {
+      "condition": "bad",
+      "k": 14,
+      "baseline": "Theil-Sen",
+      "candidate": "Siegel",
+      "metric": "slope_error",
+      "wins": 100,
+      "losses": 0,
+      "ties": 0,
+      "median_improvement": 3.3901291049815105
+    },
+    {
+      "condition": "vertical",
+      "k": 22,
+      "baseline": "OLS",
+      "candidate": "Theil-Sen",
+      "metric": "rmse",
+      "wins": 0,
+      "losses": 100,
+      "ties": 0,
+      "median_improvement": -13.2271814517684
+    },
+    {
+      "condition": "vertical",
+      "k": 22,
+      "baseline": "OLS",
+      "candidate": "Theil-Sen",
+      "metric": "slope_error",
+      "wins": 98,
+      "losses": 2,
+      "ties": 0,
+      "median_improvement": 3.2398025149820207
+    },
+    {
+      "condition": "vertical",
+      "k": 22,
+      "baseline": "OLS",
+      "candidate": "Siegel",
+      "metric": "rmse",
+      "wins": 0,
+      "losses": 100,
+      "ties": 0,
+      "median_improvement": -13.252083799138772
+    },
+    {
+      "condition": "vertical",
+      "k": 22,
+      "baseline": "OLS",
+      "candidate": "Siegel",
+      "metric": "slope_error",
+      "wins": 96,
+      "losses": 4,
+      "ties": 0,
+      "median_improvement": 2.877199731694907
+    },
+    {
+      "condition": "vertical",
+      "k": 22,
+      "baseline": "Theil-Sen",
+      "candidate": "Siegel",
+      "metric": "rmse",
+      "wins": 51,
+      "losses": 49,
+      "ties": 0,
+      "median_improvement": 0.003403955880518339
+    },
+    {
+      "condition": "vertical",
+      "k": 22,
+      "baseline": "Theil-Sen",
+      "candidate": "Siegel",
+      "metric": "slope_error",
+      "wins": 16,
+      "losses": 84,
+      "ties": 0,
+      "median_improvement": -0.12744056919198066
+    },
+    {
+      "condition": "good",
+      "k": 22,
+      "baseline": "OLS",
+      "candidate": "Theil-Sen",
+      "metric": "rmse",
+      "wins": 36,
+      "losses": 64,
+      "ties": 0,
+      "median_improvement": -0.006142014995081873
+    },
+    {
+      "condition": "good",
+      "k": 22,
+      "baseline": "OLS",
+      "candidate": "Theil-Sen",
+      "metric": "slope_error",
+      "wins": 35,
+      "losses": 65,
+      "ties": 0,
+      "median_improvement": -0.0006597379997170805
+    },
+    {
+      "condition": "good",
+      "k": 22,
+      "baseline": "OLS",
+      "candidate": "Siegel",
+      "metric": "rmse",
+      "wins": 38,
+      "losses": 62,
+      "ties": 0,
+      "median_improvement": -0.0045742258574168705
+    },
+    {
+      "condition": "good",
+      "k": 22,
+      "baseline": "OLS",
+      "candidate": "Siegel",
+      "metric": "slope_error",
+      "wins": 38,
+      "losses": 62,
+      "ties": 0,
+      "median_improvement": -0.00070095012622029
+    },
+    {
+      "condition": "good",
+      "k": 22,
+      "baseline": "Theil-Sen",
+      "candidate": "Siegel",
+      "metric": "rmse",
+      "wins": 46,
+      "losses": 54,
+      "ties": 0,
+      "median_improvement": -0.0001253843608997455
+    },
+    {
+      "condition": "good",
+      "k": 22,
+      "baseline": "Theil-Sen",
+      "candidate": "Siegel",
+      "metric": "slope_error",
+      "wins": 51,
+      "losses": 49,
+      "ties": 0,
+      "median_improvement": 8.76509186276131e-06
+    },
+    {
+      "condition": "bad",
+      "k": 22,
+      "baseline": "OLS",
+      "candidate": "Theil-Sen",
+      "metric": "rmse",
+      "wins": 15,
+      "losses": 85,
+      "ties": 0,
+      "median_improvement": -0.12299889758291593
+    },
+    {
+      "condition": "bad",
+      "k": 22,
+      "baseline": "OLS",
+      "candidate": "Theil-Sen",
+      "metric": "slope_error",
+      "wins": 100,
+      "losses": 0,
+      "ties": 0,
+      "median_improvement": 0.06486704825448086
+    },
+    {
+      "condition": "bad",
+      "k": 22,
+      "baseline": "OLS",
+      "candidate": "Siegel",
+      "metric": "rmse",
+      "wins": 36,
+      "losses": 64,
+      "ties": 0,
+      "median_improvement": -0.008522621715292056
+    },
+    {
+      "condition": "bad",
+      "k": 22,
+      "baseline": "OLS",
+      "candidate": "Siegel",
+      "metric": "slope_error",
+      "wins": 16,
+      "losses": 84,
+      "ties": 0,
+      "median_improvement": -0.042603031802445734
+    },
+    {
+      "condition": "bad",
+      "k": 22,
+      "baseline": "Theil-Sen",
+      "candidate": "Siegel",
+      "metric": "rmse",
+      "wins": 81,
+      "losses": 19,
+      "ties": 0,
+      "median_improvement": 0.1043508505583044
+    },
+    {
+      "condition": "bad",
+      "k": 22,
+      "baseline": "Theil-Sen",
+      "candidate": "Siegel",
+      "metric": "slope_error",
+      "wins": 0,
+      "losses": 100,
+      "ties": 0,
+      "median_improvement": -0.1088775166341478
+    }
+  ],
+  "hypotheses": {
+    "H1": {
+      "supported": true,
+      "vertical_wins": 100,
+      "bad_wins": 100
+    },
+    "H2": {
+      "supported": true,
+      "wins": 100,
+      "median_improvement": 2.678892676516683
+    },
+    "H3": {
+      "supported": true,
+      "median_slope_errors": {
+        "clean": 0.02251795517359556,
+        "good": 0.0035857238189968
+      }
+    }
+  }
+}

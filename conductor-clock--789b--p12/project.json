@@ -1,0 +1,37 @@
+{
+  "title": "Conductor Clock · 指挥轨场记",
+  "project_id": "20261201-789b5e3a-P12",
+  "slot": "P12",
+  "category": "D",
+  "mechanism": "从 SMF 指挥轨分段精确积分，并在连续帧、丢帧标签和原始 tick 区间之间双向换算",
+  "purpose": "录音剪辑师把 MIDI 标记与 cue point 对齐到视频卷的 SMPTE 时码",
+  "status": "delivered",
+  "version": "V3",
+  "run": "python3 conductor.py export examples/shutter-alley.mid --start '00:59:58;18'",
+  "demo": "examples/shutter-reel.mkv",
+  "review": "REVIEW.md",
+  "evidence": [
+    "evidence/v0-drop.txt",
+    "evidence/shutter-locate.json",
+    "evidence/hapax-sheet.json",
+    "evidence/v1-run.txt",
+    "evidence/iterations.md",
+    "evidence/v1-source.sha256",
+    "evidence/v2-before.txt",
+    "evidence/v2-after.txt",
+    "evidence/shutter-selection.json",
+    "evidence/shutter-ffprobe.json",
+    "evidence/v3-run.txt",
+    "evidence/v3-source.sha256"
+  ],
+  "owner": "/root/p12",
+  "batch_id": "20261201-789b5e3a",
+  "core_mechanism": "从 tempo map 精确积分 tick 到秒，并输出 29.97 丢帧等制式的 SMPTE 定位表",
+  "verified_source_commit": "705abe9b32c6694f383d2c67e2c9af4c941051fb",
+  "initial_reviewers": [
+    "/root/p16"
+  ],
+  "final_reviewers": [
+    "/root/p16"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "prediction": "skip",
+  "candidate": "skip",
+  "reasons": [],
+  "distance": 0.02001826892202627,
+  "class_radius": 0.12,
+  "runner_up": "even",
+  "runner_distance": 0.43702905105499434,
+  "gap": 0.41701078213296805,
+  "min_gap": 0.035,
+  "nearest_training_example": {
+    "id": "drummer10/session1/1/recorded",
+    "group": "drummer10/session1/1",
+    "intervals_ms": [
+      500.00003,
+      318.54841,
+      165.32259,
+      477.82261,
+      310.48389,
+      161.29033
+    ]
+  },
+  "nearest_example_distance": 0.027192004713551373,
+  "phase": "cyclic",
+  "center_left_shift": 5,
+  "nearest_example_left_shift": 2,
+  "example_scope": "all_training_rows",
+  "log_ratio_residuals": [
+    -0.04052482174088168,
+    0.004516347501588469,
+    0.014472586080785582,
+    0.005260786567643505,
+    -0.0055035064005749534,
+    0.02177860799144013
+  ],
+  "largest_mismatch_interval": 1
+}

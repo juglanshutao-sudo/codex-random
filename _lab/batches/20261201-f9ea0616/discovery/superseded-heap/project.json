@@ -1,0 +1,15 @@
+{
+  "project_id": "20261201-f9ea0616-P02",
+  "title": "堆岸线 · Heap Tides",
+  "category": "G · 探索研发",
+  "status": "coordination_pending",
+  "version": "V0 feasibility probe",
+  "purpose": "复现同一固定堆与对象生命周期下的放置策略差异",
+  "main_user_action": "重放手造的相反结果控制轨迹",
+  "core_mechanism": "空闲区间选择与连续地址不足的位图可行性验证",
+  "tags": ["首次适应", "最佳适应", "外部碎片"],
+  "run": "python3 v0_probe.py",
+  "artifact": "v0_probe.py",
+  "evidence": ["PROTOCOL.md", "evidence/v0-controls.json"],
+  "reviews": ["../_lab/batches/20261201-f9ea0616/reviews/P02-literature.md", "../_lab/batches/20261201-f9ea0616/reviews/P02-methods.md"]
+}

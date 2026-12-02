@@ -1,0 +1,111 @@
+{
+  "at": 3,
+  "layers": [
+    {
+      "layer": 1,
+      "archive": "examples/01-base.tar.gz"
+    },
+    {
+      "layer": 2,
+      "archive": "examples/02-update.tar.gz"
+    },
+    {
+      "layer": 3,
+      "archive": "examples/03-local.tar.gz"
+    }
+  ],
+  "entries": [
+    {
+      "path": "/",
+      "kind": "dir",
+      "layer": 0,
+      "member": null,
+      "implicit": true
+    },
+    {
+      "path": "/bin",
+      "kind": "dir",
+      "layer": 1,
+      "member": "./bin/tool",
+      "implicit": true
+    },
+    {
+      "path": "/bin/tool",
+      "layer": 3,
+      "member": "bin/tool",
+      "mode": "0644",
+      "uid": 0,
+      "gid": 0,
+      "implicit": false,
+      "mtime": "0",
+      "kind": "file",
+      "size": 3,
+      "sha256": "1875add404b2a01dbb52d1e58dee41d1f480be457a34bd7e1bd2a69d53f35db3"
+    },
+    {
+      "path": "/current",
+      "layer": 1,
+      "member": "./current",
+      "mode": "0644",
+      "uid": 0,
+      "gid": 0,
+      "implicit": false,
+      "mtime": "0",
+      "kind": "symlink",
+      "target": "/bin/tool"
+    },
+    {
+      "path": "/etc",
+      "kind": "dir",
+      "layer": 1,
+      "member": "./etc/app.conf",
+      "implicit": true
+    },
+    {
+      "path": "/etc/app.conf",
+      "layer": 3,
+      "member": "etc/app.conf",
+      "mode": "0644",
+      "uid": 0,
+      "gid": 0,
+      "implicit": false,
+      "mtime": "0",
+      "kind": "file",
+      "size": 12,
+      "sha256": "bb79e7279eccdeb97bc46988adc72757f718cb2011a16a3e65bf857b1a1fe1d0"
+    },
+    {
+      "path": "/share",
+      "kind": "dir",
+      "layer": 1,
+      "member": "./share/cache/en/list",
+      "implicit": true
+    },
+    {
+      "path": "/share/cache",
+      "layer": 3,
+      "member": "share/cache",
+      "mode": "0644",
+      "uid": 0,
+      "gid": 0,
+      "implicit": false,
+      "mtime": "0",
+      "kind": "file",
+      "size": 8,
+      "sha256": "8b86d3b824a855c1b156ba78756ca36a80a6f1b1290204878987a662e0951324"
+    },
+    {
+      "path": "/share/cache-old",
+      "layer": 1,
+      "member": "./share/cache-old",
+      "mode": "0644",
+      "uid": 0,
+      "gid": 0,
+      "implicit": false,
+      "mtime": "0",
+      "kind": "file",
+      "size": 5,
+      "sha256": "f660a7996deacfbc7560e4240054a8ad82eb02fe25a95064257e07084bcacb85"
+    }
+  ]
+}

@@ -756,6 +756,28 @@
     "path": "board-route--f032a235--p06"
   },
   {
+    "title": "书口阶梯画 · The Reveal Proof",
+    "summary": "将切面与正面分开采色，对导出颜料按实际视角和遮蔽程度进行区段积分",
+    "category": "D",
+    "status": "已通过独立复验",
+    "source": "book-edge--f9ea--p09/project.json",
+    "source_sha256": "4855b6030e9df530132b6570506732c793a794bad840effbafa6355b37179dc6",
+    "project_id": "20261201-f9ea0616-P09",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "demo/workshop.pdf",
+    "run": "python3 edge.py make samples/gilt.ppm samples/beacon.ppm my-book",
+    "batch_id": "20261201-f9ea0616",
+    "keywords": [
+      "fore-edge painting",
+      "bookbinding",
+      "separation",
+      "print",
+      "orthographic projection"
+    ],
+    "path": "book-edge--f9ea--p09"
+  },
+  {
     "title": "Boolean Cofactor · 给等值比较器排变量",
     "summary": "以 Shannon 分解和唯一表构建有序简约决策图，产生异或反例和逐层宽度，支持指定顺序及小规模最优序枚举",
     "category": "G",
@@ -832,6 +854,28 @@
     "path": "braess-court--4e0021--p02"
   },
   {
+    "title": "Braille Cells · BRF 点位与版面校验",
+    "summary": "Canonical North American 64-cell bijection with page-aware measurement of preserved line and form-feed controls.",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "braille-cells--f9ea--p05/project.json",
+    "source_sha256": "0ce3a2b95715be60be48cd0fff5e06eab809b2af12fdd6e00b6c59fd3327be94",
+    "project_id": "20261201-f9ea0616-P05",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3-lookups.json",
+    "run": "python3 braille_cells.py check examples/label-proofs.brf --width 9 --height 3",
+    "batch_id": "20261201-f9ea0616",
+    "keywords": [
+      "BRF",
+      "Unicode braille",
+      "six-dot cells",
+      "embosser layout",
+      "accessibility"
+    ],
+    "path": "braille-cells--f9ea--p05"
+  },
+  {
     "title": "和声翻页簿",
     "summary": "限域搜索配平和弦音、声部音域与间距，列出平行五八度等代价和替代进路",
     "category": "D",
@@ -859,6 +903,21 @@
     "run": "python3 -B branch_array.py --help",
     "batch_id": "20261201-deda2bae",
     "path": "branch-array--deda--p13"
+  },
+  {
+    "title": "Branch Goban · 围棋变化复盘",
+    "summary": "沿 SGF FF4 变化树重播落子、提子、设置与劫，分支内保留独立棋盘",
+    "category": "C",
+    "status": "delivered",
+    "source": "branch-goban--789b--p08/project.json",
+    "source_sha256": "299b813d7d53d21ebf70b998488aff689cb8ea2c9f2a903f869f45a28a50316f",
+    "project_id": "20261201-789b5e3a-P08",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/recapture.txt",
+    "run": "python3 goban.py show fixtures/ko-lesson.sgf --at 1.1",
+    "batch_id": "20261201-789b5e3a",
+    "path": "branch-goban--789b--p08"
   },
   {
     "title": "黄铜信使 · Brassbluff",
@@ -956,6 +1015,21 @@
       "bridgecut-studio"
     ],
     "path": "bridgecut-studio--33f78d6c--p10"
+  },
+  {
+    "title": "盐港交易日 · Brine Exchange",
+    "summary": "确定种子的港口潮候与逐日报价，有限货舱、契约截止和资金的共同约束，逐笔复演与装载试算。",
+    "category": "B",
+    "status": "已通过独立复验",
+    "source": "brine-exchange--f9ea--p14/project.json",
+    "source_sha256": "76e3b4119f4314ff0d5623940c0a7c0adae6e98e4e2eee33ebbfca3a10e04c68",
+    "project_id": "20261201-f9ea0616-P14",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261201-f9ea0616",
+    "path": "brine-exchange--f9ea--p14"
   },
   {
     "title": "两次观测之间 · Brownian Barrier",
@@ -2002,6 +2076,21 @@
     "path": "competing-clocks--d87c50--p04"
   },
   {
+    "title": "Component Count · 布尔配置计数器",
+    "summary": "连通分解与单元传播的 DPLL 对剩余变量加权回计",
+    "category": "G",
+    "status": "delivered",
+    "source": "component-count--789b--p13/project.json",
+    "source_sha256": "4fa937bd041ead583442cc3a94eb9d3dbe97d4d3b779d027b9f9f0c6a8b485c7",
+    "project_id": "20261201-789b5e3a-P13",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/profile.json",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-789b5e3a",
+    "path": "component-count--789b--p13"
+  },
+  {
     "title": "Concert Page",
     "summary": "跟踪part与staff的transpose半音及八度变化，解析复调时间游标与和弦，将声部书写音转换成可追溯实音",
     "category": "C",
@@ -2015,6 +2104,21 @@
     "run": "python3 -B concert_page.py examples/octave-desk.musicxml",
     "batch_id": "20261201-fadabdc2",
     "path": "concert-page--fadabdc2--p08"
+  },
+  {
+    "title": "Conductor Clock · 指挥轨场记",
+    "summary": "从 tempo map 精确积分 tick 到秒，并输出 29.97 丢帧等制式的 SMPTE 定位表",
+    "category": "D",
+    "status": "delivered",
+    "source": "conductor-clock--789b--p12/project.json",
+    "source_sha256": "21465eef22f6a1cd9022dfe97c529e1b23cf8202655e41487913688c5e2e089f",
+    "project_id": "20261201-789b5e3a-P12",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/shutter-reel.mkv",
+    "run": "python3 conductor.py export examples/shutter-alley.mid --start '00:59:58;18'",
+    "batch_id": "20261201-789b5e3a",
+    "path": "conductor-clock--789b--p12"
   },
   {
     "title": "资源拥塞排程 · Congestion Calendar",
@@ -2525,6 +2629,29 @@
     "path": "current-weave--8fd9--p03"
   },
   {
+    "title": "帘幅对花裁剪台 · Selvedge",
+    "summary": "整数周期相位上的子集动态规划，结合实测裁口坐标的独立接缝与布卷重建。",
+    "category": "D",
+    "status": "已通过独立复验",
+    "source": "curtain-match--f9ea--p15/project.json",
+    "source_sha256": "30018d9252419e7761b9cac68dffce4602335ca77567c46af64edfa8fd50c4bb",
+    "project_id": "20261201-f9ea0616-P15",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "node cut.js examples/studio.json",
+    "batch_id": "20261201-f9ea0616",
+    "keywords": [
+      "帘幅",
+      "半落对花",
+      "裁剪",
+      "布卷",
+      "印花相位",
+      "动态规划"
+    ],
+    "path": "curtain-match--f9ea--p15"
+  },
+  {
     "title": "Curve Budget",
     "summary": "Triangle-area, extrema and uniform selectors scored independently on spikes and shape",
     "category": "F",
@@ -2632,6 +2759,28 @@
       "覆盖率"
     ],
     "path": "cycle-lens--7e91ac--p01"
+  },
+  {
+    "title": "双倍收镖簿",
+    "summary": "用回合起分、当前余分、剩余镖数及回合预算计算爆镖回退与适应性收镖概率",
+    "category": "B",
+    "status": "已通过独立复验",
+    "source": "dart-finish--f9ea--p10/project.json",
+    "source_sha256": "56a43f15c105f3b78ddb86867e372c9f7babea44900f77cf27cb5d205f8338e4",
+    "project_id": "20261201-f9ea0616-P10",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/terminal-checkout.png",
+    "run": "python3 darts.py",
+    "batch_id": "20261201-f9ea0616",
+    "keywords": [
+      "darts",
+      "checkout",
+      "double-out",
+      "decision process",
+      "replay"
+    ],
+    "path": "dart-finish--f9ea--p10"
   },
   {
     "title": "Deadline Glass",
@@ -2829,6 +2978,27 @@
     "path": "dependency-chase--2791--p12"
   },
   {
+    "title": "先修课排程册 · Dependency Docket",
+    "summary": "广度优先搜索已修集合和开课阶段，枚举满足双重上限的课程组合，验证先修和最短学期。",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "dependency-docket--f9ea--p11/project.json",
+    "source_sha256": "372b35622b6cc99b0bc9dea4a100c14d88a2aedf429a846675413fe246f64872",
+    "project_id": "20261201-f9ea0616-P11",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/meteorology-options.json",
+    "run": "python3 docket.py solve examples/meteorology.json --alternatives",
+    "batch_id": "20261201-f9ea0616",
+    "keywords": [
+      "课程排程",
+      "先修图",
+      "周期日历",
+      "可验证最优"
+    ],
+    "path": "dependency-docket--f9ea--p11"
+  },
+  {
     "title": "Dice Foundry",
     "summary": "多重集约束分配、逐面对精确胜和负证明、配对纸模接缝与重开审计。",
     "category": "D",
@@ -2916,6 +3086,31 @@
     "run": "打开 index.html",
     "batch_id": "20261201-a27f6d49",
     "path": "dockshift--a27f--p09"
+  },
+  {
+    "title": "单桥采样 · Doorway Chain",
+    "summary": "配对初态的 Metropolis–Hastings 随机轨迹，与独立枚举的有限状态转移矩阵核对。",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "doorway-chain--f9ea--p01/project.json",
+    "source_sha256": "7b617d5b8c2ff288f0549845dc0d5fef3a99c6afabbd7a02fb2217b556161962",
+    "project_id": "20261201-f9ea0616-P01",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3/moments.csv",
+    "run": [
+      "python3 doorway.py experiment --out results",
+      "python3 reliability.py results/chains.csv",
+      "python3 time_average.py"
+    ],
+    "batch_id": "20261201-f9ea0616",
+    "keywords": [
+      "马尔可夫链",
+      "详细平衡",
+      "瓶颈",
+      "蒙特卡洛"
+    ],
+    "path": "doorway-chain--f9ea--p01"
   },
   {
     "title": "Dot Orchard · 观察删除集合实验台",
@@ -4287,6 +4482,21 @@
     "path": "glyph-ration--8fd9--p08"
   },
   {
+    "title": "Glyph Relay · 多字体排字核查",
+    "summary": "读取 cmap 后按字簇约束分配字体并合并连续运行",
+    "category": "C",
+    "status": "delivered",
+    "source": "glyph-relay--789b--p07/project.json",
+    "source_sha256": "d945ba54fd98f10c0d822725922247552e8d3d66828d4a3eae0d547ad4b07575",
+    "project_id": "20261201-789b5e3a-P07",
+    "version": "V4",
+    "review": "REVIEW.md",
+    "demo": "evidence/demo.txt",
+    "run": "bash demo.sh /tmp/invitation.audit.json",
+    "batch_id": "20261201-789b5e3a",
+    "path": "glyph-relay--789b--p07"
+  },
+  {
     "title": "Grade Parcel",
     "summary": "按明确 ID 提取 ASC CDL 校色，批量验证并原子生成侧车与清单",
     "category": "C",
@@ -4413,6 +4623,21 @@
     "source": "gravity-post/README.md",
     "source_sha256": "252e098d1622cc0b7ae3fd260cc96c5f21b981b7447351faa50b3b8d743d7c06",
     "path": "gravity-post"
+  },
+  {
+    "title": "Grid Probate · Across Lite 交件核验",
+    "summary": "按原文件字节计算多类校验和、给黑白格编号并将提示关联到交叉槽",
+    "category": "C",
+    "status": "delivered",
+    "source": "grid-probate--789b--p06/project.json",
+    "source_sha256": "6deb6a23b91faeca500efe240f636d20699fe9b4ee07ffd596a9f445df9f39a3",
+    "project_id": "20261201-789b5e3a-P06",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/demo.txt",
+    "run": "python3 grid_probate.py samples/corner-1.3.puz",
+    "batch_id": "20261201-789b5e3a",
+    "path": "grid-probate--789b--p06"
   },
   {
     "title": "生长版画",
@@ -4999,6 +5224,21 @@
     "path": "inspection-clock--7e32a9--p04"
   },
   {
+    "title": "Integer Volume · 整数格子的有向体积",
+    "summary": "以模素数消元和 Hadamard 界用 CRT 重建唯一有符号整数，独立 Bareiss 或余数验证",
+    "category": "G",
+    "status": "delivered",
+    "source": "integer-volume--789b--p16/project.json",
+    "source_sha256": "2f2e3f50c2326950eff471f3cc951de2c71d3ba2f114cbc5d41b92d598d9d514",
+    "project_id": "20261201-789b5e3a-P16",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/oriented-basis-v3.cert.json",
+    "run": "python3 volume.py examples/oriented-basis.json",
+    "batch_id": "20261201-789b5e3a",
+    "path": "integer-volume--789b--p16"
+  },
+  {
     "title": "意图格 · intent-lattice",
     "summary": "NextClosure 字典序闭包枚举与对象属性双重导出，导出覆盖边",
     "category": "G",
@@ -5208,6 +5448,21 @@
     "path": "invite-ledger--d87c50--p07"
   },
   {
+    "title": "发票舍入账",
+    "summary": "精确十进制计算行额、折让、税组和应付额，引用条款与原字段",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "invoice-rails--f9ea--p07/project.json",
+    "source_sha256": "05c5d4e9c98887bd19dbf16b8d7df19721101eb3346534a17218a3b30211506f",
+    "project_id": "20261201-f9ea0616-P07",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3-public-retrieval.json",
+    "run": "python3 invoice.py fixtures/returns.xml",
+    "batch_id": "20261201-f9ea0616",
+    "path": "invoice-rails--f9ea--p07"
+  },
+  {
     "title": "Issue Clock",
     "summary": "在多周期单发射模型上计算依赖就绪与操作延时，精确小图调度及逐周期重放校验",
     "category": "G",
@@ -5277,6 +5532,28 @@
     "run": "python3 -B demo.py",
     "batch_id": "20261201-f33702",
     "path": "journal-kiln--f33702--p15"
+  },
+  {
+    "title": "容器量取证明器 · Jug Calendar",
+    "summary": "按层精确计数并按逆向水位序列选取任意最短路径，独立前向核验序号、封闭集证明不可达。",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "jug-calendar--f9ea--p12/project.json",
+    "source_sha256": "1e0fa66c6aacc82efc6f6784804a247d24f56a9fa93ae89749dfa31a0583ecce",
+    "project_id": "20261201-f9ea0616-P12",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/divide-eight-proof.json",
+    "run": "python3 jug.py solve examples/uva571.json",
+    "batch_id": "20261201-f9ea0616",
+    "keywords": [
+      "广度优先搜索",
+      "最短路计数",
+      "水壶问题",
+      "不可达证明",
+      "回放"
+    ],
+    "path": "jug-calendar--f9ea--p12"
   },
   {
     "title": "Kepler-18 · 恒星的三种节拍",
@@ -5902,6 +6179,30 @@
     "path": "level-loop--e9485e--p14"
   },
   {
+    "title": "杠杆点校准台 · Leverage Line",
+    "summary": "配对噪声与索引前缀，比较最小二乘、斜率中位数与双重中位数在两种污染几何下的工作区间误差",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "leverage-line--f9ea--p03/project.json",
+    "source_sha256": "610a96144686e2df2486299581982b72f4e3c7bdd82590a40b056b828de2a618",
+    "project_id": "20261201-f9ea0616-P03",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/geometry.png",
+    "run": [
+      "python3 -B calibration.py run --out results",
+      "python3 -B sensitivity.py --out geometry-results"
+    ],
+    "batch_id": "20261201-f9ea0616",
+    "keywords": [
+      "稳健回归",
+      "杠杆点",
+      "正向标定",
+      "配对反例"
+    ],
+    "path": "leverage-line--f9ea--p03"
+  },
+  {
     "title": "词库重启间距实验",
     "summary": "线性有序词典的前缀差分、重启点二分与块内顺序还原",
     "category": "G",
@@ -5960,6 +6261,28 @@
     "run": "python3 disk.py example.csv frozen",
     "batch_id": "20261201-a9e47c31",
     "path": "lift-calendar--a9e47c31--p04"
+  },
+  {
+    "title": "候梯时间研究所",
+    "summary": "受载客方向约束的离散事件回放、匹配客流、逐乘客时间与配对自助区间",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "lift-traffic--f9ea--p04/project.json",
+    "source_sha256": "7e058de958b4bed2adeaef6aa0a31a84a4200052803021d4bf9ab27881725a66",
+    "project_id": "20261201-f9ea0616-P04",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/primary.json",
+    "run": "python3 study.py replay examples/near-call.csv",
+    "batch_id": "20261201-f9ea0616",
+    "keywords": [
+      "电梯",
+      "排队",
+      "方向扫描",
+      "离散事件",
+      "候梯时间"
+    ],
+    "path": "lift-traffic--f9ea--p04"
   },
   {
     "title": "折光邮局 · Light Post",
@@ -6544,6 +6867,42 @@
     "path": "moth-census"
   },
   {
+    "title": "节拍辨型器 · Motif Decode",
+    "summary": "循环或固定拍位的中心化对数间隔类中心、等录音组权重、留组距离校准和近邻解释",
+    "category": "E",
+    "status": "已通过独立复验",
+    "source": "motif-decode--f9ea--p16/project.json",
+    "source_sha256": "09ea4af685a4f9eac98293cbeb0ca49221d7ec37c2c463753c6bddf83aa2554d",
+    "project_id": "20261201-f9ea0616-P16",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3-evaluation.json",
+    "run": "python3 run.py predict 600 399 201 591 406 202",
+    "batch_id": "20261201-f9ea0616",
+    "keywords": [
+      "节奏动机",
+      "节拍间隔",
+      "分类器",
+      "未知拒识"
+    ],
+    "path": "motif-decode--f9ea--p16"
+  },
+  {
+    "title": "桥牌轮转稽核",
+    "summary": "按轮次和桌号核对牌手、实物库存与逻辑牌号，追踪错包后的受影响对手",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "movement-docket--f9ea--p08/project.json",
+    "source_sha256": "3fa67cae5391f795eb5ce31a4c4925df7ef98aac8c556b9f68fa16d181291602",
+    "project_id": "20261201-f9ea0616-P08",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/final-pair-1.txt",
+    "run": "python3 movement.py audit examples/howell.json examples/howell.csv",
+    "batch_id": "20261201-f9ea0616",
+    "path": "movement-docket--f9ea--p08"
+  },
+  {
     "title": "MRO Atelier",
     "summary": "C3 合并轨迹、残余优先关系环证明、按接收类顺序模拟 cooperative super 及版本差异。",
     "category": "G",
@@ -6820,6 +7179,21 @@
     "path": "nmea-fixbook--2791--p07"
   },
   {
+    "title": "夜谱刻版 · Nocturne Press",
+    "summary": "最小间距星点与三种带状密度谱生成可再印的架空星图。可在手机按星群放大检视，也可从成品 SVG 复原种子与参数。",
+    "category": "A",
+    "status": "已通过独立复验",
+    "source": "nocturne-press--f9ea--p13/project.json",
+    "source_sha256": "54587168910d2a06df6cfa78f257ec62543afe29923201e412c6c834486c1398",
+    "project_id": "20261201-f9ea0616-P13",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 8000",
+    "batch_id": "20261201-f9ea0616",
+    "path": "nocturne-press--f9ea--p13"
+  },
+  {
     "title": "插值节点席",
     "summary": "重心多项式插值的等距与 Chebyshev–Lobatto 节点，区分函数逼近和数据扰动放大",
     "category": "F",
@@ -7006,6 +7380,21 @@
       "离线游戏"
     ],
     "path": "oven-tide--ece7--p09"
+  },
+  {
+    "title": "两次捕获，多少个体？ · Overlap Census",
+    "summary": "两轮独立或异质捕获的小总体上以精确重叠分布评估 Lincoln–Petersen 与 Chapman、零重叠处理和覆盖",
+    "category": "F",
+    "status": "delivered",
+    "source": "overlap-census--789b--p03/project.json",
+    "source_sha256": "870b442105f90153dac5c5e24460d52032d4cf88bebc02e563bdaf9b21438aec",
+    "project_id": "20261201-789b5e3a-P03",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/overlap.png",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-789b5e3a",
+    "path": "overlap-census--789b--p03"
   },
   {
     "title": "改写歧路",
@@ -7607,6 +7996,26 @@
     "path": "piano-fingers--7e91ac--p16"
   },
   {
+    "title": "钉住的堆 · Pin Compact",
+    "summary": "分区稳定滑动、跨分区贪心搬移、按复制成本的可达布局最优搜索和逐字节回放",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "pin-compact--f9ea--p02/project.json",
+    "source_sha256": "eef73fd5ac6f339845de706c326c1810e360fea64b817d7d8f1bb7cae5e8aeba",
+    "project_id": "20261201-f9ea0616-P02",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v2/paired.csv",
+    "run": "python3 run.py inspect '.aP.' --pins P --budget 1 --exact",
+    "batch_id": "20261201-f9ea0616",
+    "keywords": [
+      "堆压缩",
+      "稳定句柄",
+      "带预算的重定位"
+    ],
+    "path": "pin-compact--f9ea--p02"
+  },
+  {
     "title": "节拍电路簿",
     "summary": "组合依赖排序和沿触发寄存器同时采样，检测组合环",
     "category": "G",
@@ -7646,6 +8055,21 @@
       "残局训练"
     ],
     "path": "pinbreak--d389ba24--p09"
+  },
+  {
+    "title": "Pinch Mean · 换热器端差实验",
+    "summary": "并流与逆流恒物性模型中比较算术温差与稳定对数平均温差，独立以微元能量守恒检验",
+    "category": "F",
+    "status": "delivered",
+    "source": "pinch-mean--789b--p02/project.json",
+    "source_sha256": "22e3d911964ed0ea44985c52eb8b720bace76a3d07505fc20b1ca000591c25f0",
+    "project_id": "20261201-789b5e3a-P02",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v1/temperature.png",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-789b5e3a",
+    "path": "pinch-mean--789b--p02"
   },
   {
     "title": "Pip Parlor · 骰社",
@@ -10043,6 +10467,27 @@
     "path": "queue-orbit--c1d9afb7--p02"
   },
   {
+    "title": "Quiet Ladder · 弱音的八位量化实验",
+    "summary": "固定满量程的 8 位 μ-law 和线性量化在扫幅与过载上比较信噪比",
+    "category": "F",
+    "status": "delivered",
+    "source": "quiet-ladder--789b--p04/project.json",
+    "source_sha256": "943411f3950ed1019b892971d38352ece15c333225c5a04a94a8cd5d1b10a792",
+    "project_id": "20261201-789b5e3a-P04",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/sweep.png",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-789b5e3a",
+    "keywords": [
+      "audio",
+      "companding",
+      "quantization",
+      "SQNR"
+    ],
+    "path": "quiet-ladder--789b--p04"
+  },
+  {
     "title": "Quiet Lattice",
     "summary": "对比舍入、非减法 TPDF 与减法均匀抖动，量化频谱线、误差和信号依赖性，分析削波反例",
     "category": "F",
@@ -10140,6 +10585,21 @@
     "run": "python3 quorum.py analyze examples/shared.json",
     "batch_id": "20261201-a9e47c31",
     "path": "quorum-map--a9e47c31--p12"
+  },
+  {
+    "title": "Rack & Reckon · 齿条对弈",
+    "summary": "轮流放置有方向和齿距的齿条，封锁共用刻度并按覆盖数值组合计分",
+    "category": "B",
+    "status": "delivered",
+    "source": "rack-and-reckon--789b--p09/project.json",
+    "source_sha256": "3a0cef7e3a5ef3515b7c9fa7f57e19aa095c8861dcf66cc2210d8ca8a293a822",
+    "project_id": "20261201-789b5e3a-P09",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261201-789b5e3a",
+    "path": "rack-and-reckon--789b--p09"
   },
   {
     "title": "辐射冷却时间 · Radiant Rest",
@@ -11156,6 +11616,21 @@
     "path": "salt-council--c714--p09"
   },
   {
+    "title": "盐滩勘探 · Salt Survey",
+    "summary": "有限袋无放回抽取、可查风险与跨回合有限配给",
+    "category": "B",
+    "status": "delivered",
+    "source": "salt-dice--789b--p15/project.json",
+    "source_sha256": "03374591b005e33d854b3f06d0dbfff609efbea2d31dafa67d5654d6ba68bda0",
+    "project_id": "20261201-789b5e3a-P15",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 8080 --bind 127.0.0.1",
+    "batch_id": "20261201-789b5e3a",
+    "path": "salt-dice--789b--p15"
+  },
+  {
     "title": "潮间盐田 · Salt Pans",
     "summary": "有限轮次在相邻池间搬运盐水，守恒输送与饱和析晶，竞争订单",
     "category": "B",
@@ -11910,6 +12385,21 @@
     "path": "sherd-room"
   },
   {
+    "title": "Shift Isolator · 液压循环异常复核",
+    "summary": "训练 Isolation Forest、按期外隔离深度排序，核对分裂路径并与边际 MAD 比较",
+    "category": "E",
+    "status": "delivered",
+    "source": "shift-isolator--789b--p11/project.json",
+    "source_sha256": "f3cb25dab1189ec618467b54ce1fc78ce696da1e7390848bf4dcc62fa59245e7",
+    "project_id": "20261201-789b5e3a-P11",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3/cooler-1783.json",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-789b5e3a",
+    "path": "shift-isolator--789b--p11"
+  },
+  {
     "title": "Shockband",
     "summary": "Paired Gaussian demand paths, causal rolling order statistics and finite-rank benchmarks",
     "category": "F",
@@ -12118,6 +12608,21 @@
     "run": "./python-env sliceplane.py examples/regular --expected-mm 2 -o regular-report.json",
     "batch_id": "20261202-52f415bb",
     "path": "sliceplane--52f415bb--p08"
+  },
+  {
+    "title": "Slit Album · 纸栅动画工坊",
+    "summary": "将多个原始帧按物理相位交错制图、输出匹配缝栅并数值重建各帧",
+    "category": "D",
+    "status": "delivered",
+    "source": "slit-album--789b--p14/project.json",
+    "source_sha256": "017e14d2fea34c89049140289790a559692b3bf6874ef2876060254311a87cec",
+    "project_id": "20261201-789b5e3a-P14",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v1/proof/cycle.gif",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-789b5e3a",
+    "path": "slit-album--789b--p14"
   },
   {
     "title": "狭缝舞谱",
@@ -13443,6 +13948,28 @@
     "path": "taper-atelier--af1d--p11"
   },
   {
+    "title": "叠层文件谱 · Tar Lineage",
+    "summary": "两阶段白化与不透明目录的命名空间重放，记录祖先替换及逐路径成员来源",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "tar-lineage--f9ea--p06/project.json",
+    "source_sha256": "bdb72ed35c1f43e45beaa4a763c823f6c97f1908d6301311d9d7a34d5cbaf050",
+    "project_id": "20261201-f9ea0616-P06",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/hello-world.json",
+    "run": "python3 lineage.py trace /share/cache/fr/list examples/*.tar.gz",
+    "batch_id": "20261201-f9ea0616",
+    "keywords": [
+      "OCI",
+      "tar",
+      "whiteout",
+      "opaque directory",
+      "provenance"
+    ],
+    "path": "tar-lineage--f9ea--p06"
+  },
+  {
     "title": "归档硬链接图 · Tar Link Map",
     "summary": "按归档时间模拟同名重用与硬链接附着的逻辑 inode 群组",
     "category": "C",
@@ -13599,6 +14126,21 @@
     "run": "python -B study.py fit evidence/v1/example.csv --sigma .012",
     "batch_id": "20261202-52f415bb",
     "path": "thermal-twin-design--52f415bb--p01"
+  },
+  {
+    "title": "Thermistor Arc · 热敏电阻校准布点实验",
+    "summary": "由 NTC 标称电阻表取校准点，比较两点 Beta 与三点 Steinhart-Hart 模型在保留温度的误差和噪声敏感性",
+    "category": "F",
+    "status": "delivered",
+    "source": "thermistor-arc--789b--p01/project.json",
+    "source_sha256": "f84cf402dcea5ac03c25d7e79d2d4e5671f16062eaccdcb5690ff4193ca51808",
+    "project_id": "20261201-789b5e3a-P01",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v1/placement.png",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-789b5e3a",
+    "path": "thermistor-arc--789b--p01"
   },
   {
     "title": "Thin Witness · 笔画细化见证",
@@ -14110,6 +14652,21 @@
       "换乘余量"
     ],
     "path": "transfer-clock--c345--p07"
+  },
+  {
+    "title": "Transmission Relief · 港灯透光浮雕",
+    "summary": "按透射衰减反演厚度、生成有界 watertight STL、照明前向重建核对",
+    "category": "D",
+    "status": "delivered",
+    "source": "transmission-relief--789b--p10/project.json",
+    "source_sha256": "825c4d3b32f525d2735e430d82228446de2c21ecd3dc262f05a5f7361eda1e2b",
+    "project_id": "20261201-789b5e3a-P10",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/harbor/contrast.png",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-789b5e3a",
+    "path": "transmission-relief--789b--p10"
   },
   {
     "title": "Traverse Book · 导线平差工作底稿",
@@ -15080,6 +15637,21 @@
     "run": "python3 -B run.py replay examples/step.csv --widths 19,37,64 --every 7 --pane 16 --budget 4 --seed 5",
     "batch_id": "20261201-fadabdc2",
     "path": "window-gauge--fadabdc2--p02"
+  },
+  {
+    "title": "Window Proof · DICOM 灰阶核验",
+    "summary": "按储存位深、符号、模态线性变换与 VOI 窗函数输出灰阶样带和可溯源像素",
+    "category": "C",
+    "status": "delivered",
+    "source": "window-proof--789b--p05/project.json",
+    "source_sha256": "0f29d86a0e473468d0632206fcf1ddfd03e0641f8a3c0c072e46a45ded24ecbb",
+    "project_id": "20261201-789b5e3a-P05",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/demo/image.png",
+    "run": "bash run.sh render examples/phantom.dcm result",
+    "batch_id": "20261201-789b5e3a",
+    "path": "window-proof--789b--p05"
   },
   {
     "title": "Windowbench",

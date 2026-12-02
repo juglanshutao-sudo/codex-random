@@ -1,0 +1,166 @@
+{
+  "unit": "mm",
+  "fit": true,
+  "used": 11600,
+  "gapTotal": 1200,
+  "tail": 400,
+  "shortage": 0,
+  "hangingOrderUsed": 12320,
+  "saved": 720,
+  "shift": 360,
+  "rawLength": 2600,
+  "flatWidth": 5400,
+  "cuts": [
+    {
+      "cut": 1,
+      "panel": 1,
+      "start": 0,
+      "end": 2600,
+      "gap": 0,
+      "fold": 150,
+      "bottomFold": 2450,
+      "length": 2600,
+      "rawPhase": 80,
+      "left": 230,
+      "right": 590
+    },
+    {
+      "cut": 2,
+      "panel": 3,
+      "start": 2880,
+      "end": 5480,
+      "gap": 280,
+      "fold": 3030,
+      "bottomFold": 5330,
+      "length": 2600,
+      "rawPhase": 80,
+      "left": 230,
+      "right": 590
+    },
+    {
+      "cut": 3,
+      "panel": 2,
+      "start": 6120,
+      "end": 8720,
+      "gap": 640,
+      "fold": 6270,
+      "bottomFold": 8570,
+      "length": 2600,
+      "rawPhase": 440,
+      "left": 590,
+      "right": 230
+    },
+    {
+      "cut": 4,
+      "panel": 4,
+      "start": 9000,
+      "end": 11600,
+      "gap": 280,
+      "fold": 9150,
+      "bottomFold": 11450,
+      "length": 2600,
+      "rawPhase": 440,
+      "left": 590,
+      "right": 230
+    }
+  ],
+  "seams": [
+    {
+      "from": 1,
+      "to": 2,
+      "right": 590,
+      "left": 590,
+      "difference": 0
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "right": 230,
+      "left": 230,
+      "difference": 0
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "right": 590,
+      "left": 590,
+      "difference": 0
+    }
+  ],
+  "chalkCheck": {
+    "unit": "mm",
+    "ok": false,
+    "shift": 360,
+    "cuts": [
+      {
+        "panel": 1,
+        "start": 0,
+        "end": 2600,
+        "left": 230,
+        "right": 590
+      },
+      {
+        "panel": 2,
+        "start": 6180,
+        "end": 8780,
+        "left": 650,
+        "right": 290
+      },
+      {
+        "panel": 3,
+        "start": 2880,
+        "end": 5480,
+        "left": 230,
+        "right": 590
+      },
+      {
+        "panel": 4,
+        "start": 9000,
+        "end": 11600,
+        "left": 590,
+        "right": 230
+      }
+    ],
+    "seams": [
+      {
+        "from": 1,
+        "to": 2,
+        "left": 650,
+        "right": 590,
+        "difference": 60
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "left": 230,
+        "right": 290,
+        "difference": -60
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "left": 590,
+        "right": 590,
+        "difference": 0
+      }
+    ],
+    "violations": [
+      {
+        "kind": "join",
+        "from": 1,
+        "to": 2,
+        "left": 650,
+        "right": 590,
+        "difference": 60
+      },
+      {
+        "kind": "join",
+        "from": 2,
+        "to": 3,
+        "left": 230,
+        "right": 290,
+        "difference": -60
+      }
+    ]
+  }
+}

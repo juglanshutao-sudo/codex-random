@@ -1,0 +1,49 @@
+probe.py: OK
+lmtd.py: OK
+lmtd.py: OK
+probe.py: OK
+exchanger.py: OK
+experiment.py: OK
+verify_results.py: OK
+verify.sh: OK
+readout.py: OK
+check_extreme.py: OK
+examples/zones.csv: OK
+requirements.txt: OK
+{
+  "raw_cases": 352,
+  "grid_target": 128,
+  "max_abs_fv_error_over_Qmax": 5.455490399461788e-06,
+  "max_cell_residual_W": 2.9531591883409864e-11,
+  "max_duty_closure_W": 2.1827872842550278e-11
+}
+Input/output error: Capacity rates must lie in [0.001, 1e9] W/K.
+parallel 1000000000.0 0.001 7.996001333040721e-05 7.996001333040709e-05
+parallel 0.001 1000000000.0 7.996001333040716e-05 7.996001333040717e-05
+counter 1000000000.0 0.001 7.996001333040721e-05 7.996001333040733e-05
+counter 0.001 1000000000.0 7.996001333040716e-05 7.996001333040716e-05
+A displayed zero pinch permits duty from 0.0 to 8375.88463824619 W under the stated resolution.
+test_extremes (__main__.Evidence.test_extremes) ... ok
+test_grid_convergence (__main__.Evidence.test_grid_convergence) ... ok
+test_invalid (__main__.Evidence.test_invalid) ... ok
+test_published_points_and_direction (__main__.Evidence.test_published_points_and_direction) ... ok
+test_raster_exports (__main__.Evidence.test_raster_exports) ... ok
+test_segment_reallocation_and_flat_zone (__main__.Evidence.test_segment_reallocation_and_flat_zone) ... ok
+test_sweep (__main__.Evidence.test_sweep) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.090s
+
+OK
+test_extremes (__main__.Evidence.test_extremes) ... ok
+test_grid_convergence (__main__.Evidence.test_grid_convergence) ... ok
+test_invalid (__main__.Evidence.test_invalid) ... ok
+test_published_points_and_direction (__main__.Evidence.test_published_points_and_direction) ... ok
+test_raster_exports (__main__.Evidence.test_raster_exports) ... ok
+test_segment_reallocation_and_flat_zone (__main__.Evidence.test_segment_reallocation_and_flat_zone) ... ok
+test_sweep (__main__.Evidence.test_sweep) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.069s
+
+OK

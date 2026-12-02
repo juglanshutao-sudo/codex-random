@@ -1,0 +1,47 @@
+checks/v0.py: OK
+evidence/v0-trace.txt: OK
+volume.py: OK
+check_volume.py: OK
+documents.py: OK
+verify.sh: OK
+checks/benchmark.py: OK
+checks/bound_recheck.py: OK
+checks/check_content.py: OK
+checks/content_compare.py: OK
+checks/v0.py: OK
+checks/validate.py: OK
+checks/workloads.py: OK
+examples/grid-4x4.json: OK
+examples/oriented-basis.json: OK
+evidence/grid-4x4.cert.json: OK
+evidence/oriented-basis-v3.cert.json: OK
+evidence/oriented-basis.cert.json: OK
+evidence/benchmark-v1.csv: OK
+evidence/content-v3.csv: OK
+Leibniz expansion matched 70 matrices (dimensions 0–6), 350 prime residues
+4×4 grid cofactor = 100352; signed basis = -2256197116877380316588004263; bad prime, pivot and zero witnesses passed
+10 certificate mutations rejected, including exact equality M = 2B
+fresh CLI processes wrote and reopened proof; preserved prior output on error; malformed input checks passed
+1000-bit diagonal entries, 4516 output digits, 1 distinct primes
+content certificate reopened; p divides extracted factor; 6 mutations rejected; 18 direct/factored cases agree
+{
+  "verified": true,
+  "method": "integer Bareiss with column pivoting",
+  "dimension": 6,
+  "primes": 5,
+  "determinant": "-2256197116877380316588004263"
+}
+{
+  "verified": true,
+  "method": "integer Bareiss with column pivoting",
+  "dimension": 6,
+  "primes": 2,
+  "determinant": "-2256197116877380316588004263"
+}
+{
+  "verified": true,
+  "method": "integer Bareiss with column pivoting",
+  "dimension": 15,
+  "primes": 10,
+  "determinant": "100352"
+}

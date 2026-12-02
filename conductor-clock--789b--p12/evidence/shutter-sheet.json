@@ -1,0 +1,191 @@
+{
+  "schema": "conductor-clock/1",
+  "source": {
+    "sha256": "bbc343eea9d7655114ab4f192a9a95debf82817ce1a2fc1cf63cb17ca6100490",
+    "smf_type": 1,
+    "encoding": "utf-8",
+    "end_tick": 8640,
+    "tracks": [
+      {
+        "track": 1,
+        "name": "Shutter Alley",
+        "end_tick": 3840,
+        "events": 8
+      },
+      {
+        "track": 2,
+        "name": "Foley",
+        "end_tick": 8640,
+        "events": 10
+      },
+      {
+        "track": 3,
+        "name": "Celesta",
+        "end_tick": 8640,
+        "events": 18
+      }
+    ]
+  },
+  "division": {
+    "mode": "PPQN",
+    "ticks_per_quarter": 480
+  },
+  "rate": "29.97df",
+  "fps": "30000/1001",
+  "start": "00:59:58;18",
+  "rounding": "floor",
+  "tempo_events": [
+    {
+      "track": 1,
+      "tick": 960,
+      "us_per_quarter": 750000
+    },
+    {
+      "track": 1,
+      "tick": 960,
+      "us_per_quarter": 625000
+    },
+    {
+      "track": 1,
+      "tick": 2880,
+      "us_per_quarter": 400000
+    }
+  ],
+  "rows": [
+    {
+      "track": 1,
+      "event": 3,
+      "byte": 47,
+      "tick": 0,
+      "kind": "marker",
+      "text": "Picture in",
+      "text_hex": "5069637475726520696e",
+      "track_name": "Shutter Alley",
+      "seconds": "0",
+      "subframe": "0",
+      "elapsed_frame": 0,
+      "reel_frame": 107850,
+      "timecode": "00:59:58;18"
+    },
+    {
+      "track": 2,
+      "event": 2,
+      "byte": 118,
+      "tick": 0,
+      "kind": "cue",
+      "text": "Gate closes",
+      "text_hex": "4761746520636c6f736573",
+      "track_name": "Foley",
+      "seconds": "0",
+      "subframe": "0",
+      "elapsed_frame": 0,
+      "reel_frame": 107850,
+      "timecode": "00:59:58;18"
+    },
+    {
+      "track": 2,
+      "event": 5,
+      "byte": 144,
+      "tick": 960,
+      "kind": "cue",
+      "text": "Boots, close",
+      "text_hex": "426f6f74732c20636c6f7365",
+      "track_name": "Foley",
+      "seconds": "1",
+      "subframe": "971/1001",
+      "elapsed_frame": 29,
+      "reel_frame": 107879,
+      "timecode": "00:59:59;17"
+    },
+    {
+      "track": 2,
+      "event": 6,
+      "byte": 161,
+      "tick": 1268,
+      "kind": "cue",
+      "text": "Key turns",
+      "text_hex": "4b6579207475726e73",
+      "track_name": "Foley",
+      "seconds": "269/192",
+      "subframe": "3961/4004",
+      "elapsed_frame": 41,
+      "reel_frame": 107891,
+      "timecode": "00:59:59;29"
+    },
+    {
+      "track": 2,
+      "event": 7,
+      "byte": 175,
+      "tick": 1269,
+      "kind": "cue",
+      "text": "Latch opens",
+      "text_hex": "4c61746368206f70656e73",
+      "track_name": "Foley",
+      "seconds": "359/256",
+      "subframe": "453/16016",
+      "elapsed_frame": 42,
+      "reel_frame": 107892,
+      "timecode": "01:00:00;00"
+    },
+    {
+      "track": 1,
+      "event": 7,
+      "byte": 84,
+      "tick": 2880,
+      "kind": "marker",
+      "text": "Hand off",
+      "text_hex": "48616e64206f6666",
+      "track_name": "Shutter Alley",
+      "seconds": "7/2",
+      "subframe": "128/143",
+      "elapsed_frame": 104,
+      "reel_frame": 107954,
+      "timecode": "01:00:02;02"
+    },
+    {
+      "track": 2,
+      "event": 8,
+      "byte": 190,
+      "tick": 2880,
+      "kind": "cue",
+      "text": "Breath",
+      "text_hex": "427265617468",
+      "track_name": "Foley",
+      "seconds": "7/2",
+      "subframe": "128/143",
+      "elapsed_frame": 104,
+      "reel_frame": 107954,
+      "timecode": "01:00:02;02"
+    },
+    {
+      "track": 3,
+      "event": 15,
+      "byte": 287,
+      "tick": 2880,
+      "kind": "marker",
+      "text": "Tail starts",
+      "text_hex": "5461696c20737461727473",
+      "track_name": "Celesta",
+      "seconds": "7/2",
+      "subframe": "128/143",
+      "elapsed_frame": 104,
+      "reel_frame": 107954,
+      "timecode": "01:00:02;02"
+    },
+    {
+      "track": 2,
+      "event": 9,
+      "byte": 201,
+      "tick": 7680,
+      "kind": "cue",
+      "text": "Door shuts",
+      "text_hex": "446f6f72207368757473",
+      "track_name": "Foley",
+      "seconds": "15/2",
+      "subframe": "776/1001",
+      "elapsed_frame": 224,
+      "reel_frame": 108074,
+      "timecode": "01:00:06;02"
+    }
+  ]
+}

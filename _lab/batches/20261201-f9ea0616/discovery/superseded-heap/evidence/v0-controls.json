@@ -1,0 +1,64 @@
+{
+  "preserve_large_hole": {
+    "first": [
+      {
+        "request": 5,
+        "start": 0,
+        "free_after": 9
+      },
+      {
+        "request": 8,
+        "start": null,
+        "free_after": 9
+      }
+    ],
+    "best": [
+      {
+        "request": 5,
+        "start": 9,
+        "free_after": 9
+      },
+      {
+        "request": 8,
+        "start": 0,
+        "free_after": 1
+      }
+    ]
+  },
+  "pack_large_hole": {
+    "first": [
+      {
+        "request": 4,
+        "start": 0,
+        "free_after": 10
+      },
+      {
+        "request": 4,
+        "start": 4,
+        "free_after": 6
+      },
+      {
+        "request": 6,
+        "start": 9,
+        "free_after": 0
+      }
+    ],
+    "best": [
+      {
+        "request": 4,
+        "start": 9,
+        "free_after": 10
+      },
+      {
+        "request": 4,
+        "start": 0,
+        "free_after": 6
+      },
+      {
+        "request": 6,
+        "start": null,
+        "free_after": 6
+      }
+    ]
+  }
+}

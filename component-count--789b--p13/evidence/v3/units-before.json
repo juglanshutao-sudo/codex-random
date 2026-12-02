@@ -1,0 +1,182 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "source": {
+    "counter.py": "8fb0e64bfba4626f8a6a55cf9163d9602e53cdce785686fba129cfae9b634e94",
+    "dimacs.py": "857bb1a01e3c36b1a53dbfc7637a20e0e6fdc94d63d7d295fe68c960cc8ce8a8",
+    "replay.py": "4007a39660b1cb808c21d4dc5ad5e4b2978e487246e9130d08d38e8f8849bfb0"
+  },
+  "measurements": [
+    {
+      "family": "independent",
+      "variables": 300,
+      "source_sha256": "af1826ed639a2fae4770a34ef9ff5d165cc9153e7970846131613657b3d58d20",
+      "models": 1,
+      "units": 300,
+      "count_ms": [
+        17.255,
+        19.324,
+        17.679
+      ],
+      "check_ms": [
+        6.492,
+        5.629,
+        6.217
+      ],
+      "median_count_ms": 17.679,
+      "median_check_ms": 6.217
+    },
+    {
+      "family": "chain",
+      "variables": 300,
+      "source_sha256": "6a6f300787530da320b095d949beb6ead49bb5a0229eceab5662131dd42892e3",
+      "models": 1,
+      "units": 300,
+      "count_ms": [
+        21.588,
+        19.702,
+        19.612
+      ],
+      "check_ms": [
+        7.295,
+        6.85,
+        6.544
+      ],
+      "median_count_ms": 19.702,
+      "median_check_ms": 6.85
+    },
+    {
+      "family": "chain_conflict",
+      "variables": 300,
+      "source_sha256": "365fa931d27a24714905bb644e8ada65aa5d10def783341a2a16026ee6ac23e1",
+      "models": 0,
+      "units": 300,
+      "count_ms": [
+        19.223,
+        20.099,
+        18.875
+      ],
+      "check_ms": [
+        7.368,
+        7.298,
+        10.403
+      ],
+      "median_count_ms": 19.223,
+      "median_check_ms": 7.368
+    },
+    {
+      "family": "independent",
+      "variables": 600,
+      "source_sha256": "9848dc3d1f0aa23adb9f5504e56b69c6cc118beb2a03d7c15dad86d16740399a",
+      "models": 1,
+      "units": 600,
+      "count_ms": [
+        67.052,
+        77.035,
+        71.117
+      ],
+      "check_ms": [
+        23.981,
+        25.251,
+        26.246
+      ],
+      "median_count_ms": 71.117,
+      "median_check_ms": 25.251
+    },
+    {
+      "family": "chain",
+      "variables": 600,
+      "source_sha256": "39ee369e6dbc368ebbb9a18c03d62639330325b0b753a4b085d387b0ce8614d5",
+      "models": 1,
+      "units": 600,
+      "count_ms": [
+        81.127,
+        77.128,
+        81.869
+      ],
+      "check_ms": [
+        25.946,
+        29.687,
+        29.621
+      ],
+      "median_count_ms": 81.127,
+      "median_check_ms": 29.621
+    },
+    {
+      "family": "chain_conflict",
+      "variables": 600,
+      "source_sha256": "3e5cff665acb593e3cd0dc18f474dc2a23351f25ebd07cc5b669316429cbfe38",
+      "models": 0,
+      "units": 600,
+      "count_ms": [
+        77.127,
+        81.383,
+        76.203
+      ],
+      "check_ms": [
+        25.392,
+        27.894,
+        28.197
+      ],
+      "median_count_ms": 77.127,
+      "median_check_ms": 27.894
+    },
+    {
+      "family": "independent",
+      "variables": 1200,
+      "source_sha256": "51c7dcfbe26ba5528cdf98b1bce165d4026beb17c78f0cdd926e9ec6687e14ad",
+      "models": 1,
+      "units": 1200,
+      "count_ms": [
+        312.574,
+        292.6,
+        323.003
+      ],
+      "check_ms": [
+        130.123,
+        146.676,
+        136.289
+      ],
+      "median_count_ms": 312.574,
+      "median_check_ms": 136.289
+    },
+    {
+      "family": "chain",
+      "variables": 1200,
+      "source_sha256": "97e03a79c74e3040a19955d963f942a892dff013e4518ad48fbacb2d3adb83a9",
+      "models": 1,
+      "units": 1200,
+      "count_ms": [
+        379.529,
+        363.913,
+        331.849
+      ],
+      "check_ms": [
+        161.003,
+        140.328,
+        144.416
+      ],
+      "median_count_ms": 363.913,
+      "median_check_ms": 144.416
+    },
+    {
+      "family": "chain_conflict",
+      "variables": 1200,
+      "source_sha256": "f313ea355c59617deba8ea1403c17999cf3274cee78046348f27fe5dee99620b",
+      "models": 0,
+      "units": 1200,
+      "count_ms": [
+        386.07,
+        368.139,
+        378.509
+      ],
+      "check_ms": [
+        186.802,
+        174.47,
+        168.805
+      ],
+      "median_count_ms": 378.509,
+      "median_check_ms": 174.47
+    }
+  ]
+}

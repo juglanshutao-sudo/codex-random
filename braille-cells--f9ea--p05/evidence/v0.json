@@ -1,0 +1,30 @@
+{
+  "verified_mappings": 64,
+  "reference_table": "https://raw.githubusercontent.com/liblouis/liblouis/a03664ec0f5d3df0960fe1350e443c6bc11a4d4d/tables/en-us-brf.dis",
+  "volumes": [
+    {
+      "source": "https://brailleauthority.org/sites/default/files/ipa/ipa-tactilepp.brf",
+      "source_sha256": "b8227548db9045a3c01e7f9d0c82195fe4da872ae87e68b084492386867f35a0",
+      "source_bytes": 6257,
+      "utf8_bytes": 17445,
+      "utf8_sha256": "31f61a1e58f52d8c4b559903b43658fb00dca357f0590bad5f9876d545624a77",
+      "form_feeds": 13,
+      "pages": 13,
+      "max_width_cells": 28,
+      "max_height_lines": 25,
+      "restored_identical": true
+    },
+    {
+      "source": "https://brailleauthority.org/sites/default/files/ipa/ipa_ueb.brf",
+      "source_sha256": "2ddd7ece1349b23c1a9c64ff49afda75931870db791e6cf587d83de1195ef9cd",
+      "source_bytes": 81770,
+      "utf8_bytes": 233478,
+      "utf8_sha256": "21972792a4a046df1d533e13c61f61465af6a2ff8f521d1310d2b69468f74990",
+      "form_feeds": 116,
+      "pages": 116,
+      "max_width_cells": 40,
+      "max_height_lines": 25,
+      "restored_identical": true
+    }
+  ]
+}
