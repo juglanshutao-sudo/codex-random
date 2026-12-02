@@ -1,0 +1,10 @@
+{
+  "task_id": "3eeb-P15-audit",
+  "revision": 1,
+  "target": "/root/v4_pilot_audit",
+  "dispatch": "已通过宿主 spawn 投递，评审明确接受并回报首个实际动作",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "mode": "audit_existing",
+  "result": "已运行本地 CLI，发现强制替换权限随当前 umask 漂移，错误输出对照保持原件，详见独立报告。",
+  "previous_writer_contact": "宿主 followup 到 finish15 成功，收到映射与空闲回执。"
+}

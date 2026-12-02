@@ -1,0 +1,22 @@
+{
+  "task_id": "3eeb-P15-repair",
+  "revision": 1,
+  "batch": "20261202-3eeb2655",
+  "mode": "deepen_existing",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "projects": [
+    {
+      "slot": "P15",
+      "path": "projects/ledger-ctc--3eeb--p15",
+      "tree": "0476769a40504f5ace2674cd10d2b8173203b05c"
+    }
+  ],
+  "acceptance": "普通文件在 --force 成功替换时保留原 rwx 权限中的读写执行位；新建输出服从原有 umask 语义；失败保持原有内容和权限。例 0600 与 0664、umask 0022 与 0077，覆盖 train、synth、decode 的实际路径。保持已有输出和回滚合同。",
+  "allowed_writes": "仅 projects/ledger-ctc--3eeb--p15/ 的实现、面向用户说明和回归测试。主控统一 Git。",
+  "dependency": "3eeb-P15-audit r1",
+  "dispatch": "prepared",
+  "target": "/root/finish15",
+  "mapping": "本批 P15 上轮最终开发者在本次身份核验中回执能恢复 94b8230e，确认空闲。原主会话 /root 持续协调，仅授予 finish15 当前目录写权。",
+  "observed": "新审查者实跑时发现旧 0600 模型和帧表在 0022 下变 0644，旧 0664 JSON / 0660 WAV 在 0077 下变 0600。失败对照原件完好。",
+  "reviewer": "/root/v4_pilot_audit"
+}
