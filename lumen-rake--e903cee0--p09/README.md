@@ -63,3 +63,9 @@ python lumen_rake.py /tmp/examp1.ies --zones 0,90,180
 The checker verifies the input SHA-256 before use. The upstream project publishes the Radiance Software License v1.0. The measurement header identifies Ledalite as the manufacturer. This distribution contains the locally authored synthetic fixture and the computed ledgers. Retrieve the measured input directly from its pinned source for reproduction. [Fixture source](https://github.com/NREL/Radiance/blob/2fcca99ace2f2435f32a09525ad31f2b3be3c1bc/src/cv/mgflib/examp1.ies) · [Upstream license](https://github.com/NREL/Radiance/blob/2fcca99ace2f2435f32a09525ad31f2b3be3c1bc/License.txt)
 
 [Project brief and workflow references](docs/brief.md) · [Iteration record](docs/iterations.md)
+
+## Angular coverage and flux cones
+
+The JSON ledger lists the measured horizontal span, the interpolation model and the width of the inferred seam. For open full webs from 1991, 1995 and 2002 the legacy reader joins the last C-plane to the first. For a 2019 web that lacks its closing plane, review the source before explicitly selecting `--assume-periodic`. Measurements at 0° and 180° describe one physical direction at each pole. The ledger retains the measured minima and maxima and flags disagreement between C-planes.
+
+Add `--cones 10,50,90` to find the half-angles from nadir containing those fractions of the fixture's emitted flux. For the published Ledalite sample these were 25.9293°, 115.8587° and 153.6593°. The solver integrates the measured intensity interpolant and inverts its cumulative flux. This is a cumulative-light measure; the conventional half-peak beam angle uses an intensity threshold. A zero-output lamp has no flux cone. [Measured case](evidence/ledalite-cones.json)

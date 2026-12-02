@@ -9,6 +9,22 @@
   },
   "photometric_type": "C",
   "symmetry": "quarter",
+  "horizontal_coverage": {
+    "measured_span_deg": 90.0,
+    "inferred_seam_deg": 0.0,
+    "model": "quarter"
+  },
+  "pole_readings_cd": {
+    "0": {
+      "min": 125.0,
+      "max": 125.0
+    },
+    "180": {
+      "min": 32.0,
+      "max": 32.0
+    }
+  },
+  "flux_cones": [],
   "horizontal_deg": [
     0.0,
     30.0,

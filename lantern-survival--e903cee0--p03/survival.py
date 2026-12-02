@@ -2,6 +2,7 @@
 from collections import Counter
 from itertools import groupby
 
+from identification import bounds
 from naive import baselines, run_cli
 
 
@@ -36,7 +37,7 @@ def estimate(sample, horizon):
     """Estimate restricted mean operating days and expose the tied risk sets."""
     steps = risk_table(sample)
     return dict(n=len(sample), horizon=horizon, km=integrate(steps, horizon),
-                **baselines(sample, horizon), risk_table=steps)
+                **baselines(sample, horizon), cohort_bounds=bounds(sample, horizon), risk_table=steps)
 
 
 if __name__ == "__main__":

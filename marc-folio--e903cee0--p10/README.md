@@ -75,3 +75,7 @@ python3 demo.py
 [Fixture feasibility and original measurements](docs/iterations/V0.md) · [V1 evidence and independent reader check](docs/iterations/V1.md) · [Codec](marc.py) · [CLI](folio.py) · [End-to-end tests](tests/test_folio.py)
 
 Batch 20261201-e903cee0, P10. Lead /root/p10. The registered acceptance targets are byte-identical reconstruction of a third-party record, independently checked offsets after multibyte edits and actionable diagnostics for a damaged concatenated batch.
+
+## Trace a byte back to its field
+
+`python folio.py locate examples/tournier.mrc 663` identifies the continuation byte at position 17 in the first subfield of tag 240, code a. Coordinates are absolute and zero-based throughout a concatenated file. `field_index` follows the directory order, so repeated tags keep distinct identities. The result distinguishes both indicators, delimiters, subfield codes and text. A position in a rejected span returns that span's diagnosis and exit status 1. [Complete sample component counts](evidence/byte-map.json)

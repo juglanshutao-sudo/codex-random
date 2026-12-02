@@ -20,3 +20,11 @@ python checks/compare_measured.py /tmp/examp1.ies
 Nine tests passed, covering the four symmetry classes, a rotated half, an open periodic seam, cropped hemispheres, absolute zero, malformed and unsupported inputs, and preserving an existing output through an error and retry. The measured ledger produced 5296.654924173437 lm. Three midpoint grids produced maximum single-band discrepancies of 0.17454, 0.00675 and 0.00169 lm. [Test output](../evidence/v1-tests.txt) · [Comparison by band](../evidence/ledalite-comparison.json)
 
 The V1 snapshot is ready for independent review. Remaining review targets include behavior on additional manufacturer files, common unsupported photometry variants, and how clearly the command reports assumptions.
+
+## V2 · Measurement coverage and diagnostics
+
+The reviewer supplied a 2019 file with 0°, 90°, 183° planes and inconsistent readings at both poles. The CLI had silently interpolated most of a half-circle. The regression reproduced that behavior. Azimuth coverage and seam width now travel with each ledger, 2019 open webs require explicit confirmation via the CLI option, and pole intensity ranges are recorded and checked. Validation retained the legacy 2002 compatibility case and the measured 1995 fixture. Original source values and the integrated Ledalite result remain intact.
+
+## V3 · Invert the emitted flux curve
+
+The original zones answered how much light enters a specified cone. The new inverse query finds which half-angle encloses a given share, using the same solid-angle integral and interval bisection. Tests compare three percentiles with the analytic isotropic sphere, while the measured sample shows its median-emission half-angle lies above the horizon. Eleven tests passed. The solver describes the supplied angular grid and interpolation model; it cannot recover an unmeasured narrow lobe.

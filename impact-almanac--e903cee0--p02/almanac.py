@@ -1,9 +1,11 @@
 """Impact Almanac. All quantities use SI units and unit mass."""
 import argparse
 import csv
+from collections import Counter
+from decimal import Decimal, ROUND_CEILING
 import json
 from itertools import product
-from math import sqrt
+from math import fsum, isfinite, sqrt
 from pathlib import Path
 
 from dynamics import Case, localized, projected
@@ -20,10 +22,19 @@ def describe(label, case):
         case_events = []
         count_after = 0
         max_law = 0.0
+        previous_energy = energy0
         for i, hit in enumerate(run.hits, 1):
             truth_t, truth_e = oracle.hit(i)
-            energy = hit.after ** 2 / 2
-            law = abs(hit.after + case.restitution * hit.before) / sqrt(2 * energy0)
+            energy = (0.5 * hit.after) * hit.after
+            if not isfinite(energy):
+                raise ValueError("rebound energy exceeds binary64 range; change physical units")
+            work = case.gravity * hit.penetration
+            pre_kinetic = (0.5 * hit.before) * hit.before
+            loss = (1 - case.restitution) * (1 + case.restitution) * pre_kinetic
+            if not all(map(isfinite, (work, pre_kinetic, loss))):
+                raise ValueError("impact energy terms exceed binary64 range; change physical units")
+            defect = fsum((energy, -previous_energy, -work, loss)) / energy0
+            law = abs(hit.after + case.restitution * hit.before) / (sqrt(energy0) * sqrt(2))
             max_law = max(law, max_law)
             post_rest = exact_rest is not None and hit.t > exact_rest + 1e-12 * case.t0
             count_after += int(post_rest and energy > 0)
@@ -32,9 +43,20 @@ def describe(label, case):
                                     pre_m_s=hit.before, post_m_s=hit.after,
                                     energy_j=energy, oracle_energy_j=truth_e,
                                     energy_error_e0=(energy - truth_e) / energy0,
-                                    penetration_m=hit.penetration, post_accumulation=post_rest))
+                                    penetration_m=hit.penetration, post_accumulation=post_rest,
+                                    prior_energy_j=previous_energy, projection_work_j=work,
+                                    restitution_loss_j=loss, balance_error_e0=defect))
+            previous_energy = energy
         events.extend(case_events)
         paired = case_events[:8]
+        if not paired:
+            raise ValueError(f"{method}: no representable first impact inside the observation window")
+        total_work = fsum(r["projection_work_j"] for r in case_events)
+        total_loss = fsum(r["restitution_loss_j"] for r in case_events)
+        tail_loss = previous_energy if run.tail_start is not None else 0.
+        final_energy = fsum((case.gravity * run.final_height,
+                             (0.5 * run.final_velocity) * run.final_velocity))
+        budget_error = fsum((final_energy, -energy0, -total_work, total_loss, tail_loss)) / energy0
         summaries.append(dict(case=label, h_m=case.height, g_m_s2=case.gravity,
                               restitution=case.restitution, dt_s=case.dt, t0_s=case.t0,
                               horizon_s=case.stop, method=method, hits=len(run.hits),
@@ -45,7 +67,13 @@ def describe(label, case):
                               first_energy_error_e0=paired[0]["energy_error_e0"],
                               max8_time_error_t0=max(abs(r["dt_error_t0"]) for r in paired),
                               max8_energy_error_e0=max(abs(r["energy_error_e0"]) for r in paired),
-                              end_height_m=run.final_height, end_velocity_m_s=run.final_velocity))
+                              end_height_m=run.final_height, end_velocity_m_s=run.final_velocity,
+                              total_projection_work_j=total_work, total_restitution_loss_j=total_loss,
+                              remaining_tail_loss_j=tail_loss, final_energy_j=final_energy,
+                              post_rest_projection_work_j=fsum(r["projection_work_j"] for r in case_events
+                                                              if r["post_accumulation"]),
+                              max_hit_balance_error_e0=max(abs(r["balance_error_e0"]) for r in case_events),
+                              run_balance_error_e0=budget_error))
     return summaries, events
 
 
@@ -57,6 +85,41 @@ def sweep():
     return cases + [("aligned", Case(1.0, 2.0, 1.0, 0.25))]
 
 
+def boundary_sensitivity():
+    """Held-out contact convention experiment at the exact first time of 1 second."""
+    from dynamics import fly
+    results = []
+    for dt in (.5, .25, .1, .05, .01, .06):
+        case = Case(.5, 1., .5, dt)
+        hit = projected(case).hits[0]
+        decimal_dt = Decimal(str(dt))
+        end_index = int((Decimal(1) / decimal_dt).to_integral_value(rounding=ROUND_CEILING))
+        ideal_grid_time = float(end_index * decimal_dt)
+        y, v, t = .5, 0., 0.
+        for k in range(1, end_index + 1):
+            end = k * dt
+            y, v = fly(y, v, 1., end - t)
+            t = end
+        results.append(dict(dt_s=dt, exact_contact_s=1., decimal_grid_end_s=ideal_grid_time,
+                            binary_height_at_that_endpoint_m=y, measured_hit_s=hit.t,
+                            delay_past_decimal_endpoint_s=hit.t-ideal_grid_time,
+                            measured_penetration_m=hit.penetration))
+    return results
+
+
+def coverage_matches(rows):
+    """Check the parameter values and multiplicity, independently of the generator."""
+    expected = Counter()
+    for h, g, e, s in product((.5, 2.), (1., 9.81), (0., .5, .85, 1.), (.31, .13, .06, .027)):
+        for method in ("localized", "projected"):
+            expected[(f"h{h}_g{g}_e{e}_s{s}", h, g, e, s*sqrt(2*h/g), method)] += 1
+    for method in ("localized", "projected"):
+        expected[("aligned", 1., 2., 1., .25, method)] += 1
+    observed = Counter((r["case"], r["h_m"], r["g_m_s2"], r["restitution"], r["dt_s"], r["method"])
+                       for r in rows)
+    return observed == expected
+
+
 def audit(rows):
     loc = [r for r in rows if r["method"] == "localized"]
     grid = [r for r in rows if r["method"] == "projected"]
@@ -66,6 +129,9 @@ def audit(rows):
             return r["rest_s"] is None
         return r["rest_s"] is not None and abs(r["rest_s"] - r["oracle_rest_s"]) < 1e-10 * r["t0_s"]
     return {
+        "registered_case_method_coverage": coverage_matches(rows),
+        "exploratory_energy_budget": all(r["max_hit_balance_error_e0"] < 1e-10
+                                         and abs(r["run_balance_error_e0"]) < 1e-10 for r in rows),
         "all_localized_first_eight": all(r["paired"] == (1 if r["restitution"] == 0 else 8)
                                         and r["max8_time_error_t0"] < 1e-10
                                         and r["max8_energy_error_e0"] < 1e-10 for r in loc),
@@ -112,6 +178,7 @@ def main():
         write_csv(args.out / "cases.csv", rows)
         write_csv(args.out / "events.csv", events)
         if args.action == "sweep":
+            write_csv(args.out / "boundary-sensitivity.csv", boundary_sensitivity())
             result = audit(rows)
             print(json.dumps(result, indent=2))
             (args.out / "checks.json").write_text(json.dumps(result, indent=2) + "\n")

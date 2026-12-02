@@ -69,6 +69,46 @@ class Model:
         self.change_points = [alpha for alpha, kind in self.events
                               if (alpha, kind) in [(0., "internal"), (180., "external")]]
 
+    def operating_windows(self, floor):
+        """Intervals of unique reachable poses meeting an acute angle floor."""
+        if not math.isfinite(floor) or not 0 <= floor <= 90:
+            raise ValueError("minimum transmission angle must be between 0 and 90 degrees")
+        # The angle at B may be acute or obtuse. Restrict both sides of 90°.
+        # d² = (b-c)² + 4bc sin²(gamma/2) bounds the required pin separation.
+        if floor == 0:
+            low, high = self.inner, self.outer
+        elif floor == 90:
+            low = high = math.hypot(self.b, self.c)
+        else:
+            half = math.radians(floor / 2)
+            scale = 2 * math.sqrt(self.b * self.c)
+            low = math.hypot(self.inner, scale*math.sin(half))
+            high = math.hypot(self.inner, scale*math.cos(half))
+        if (low > self.maximum and not close_length(low, self.maximum) or
+                high < self.minimum and not close_length(high, self.minimum)):
+            return []
+
+        def crank_angle(distance):
+            if distance <= self.minimum or close_length(distance, self.minimum):
+                return 0.
+            if distance >= self.maximum or close_length(distance, self.maximum):
+                return 180.
+            left = (distance-self.minimum)*(distance+self.minimum)
+            right = (self.maximum-distance)*(self.maximum+distance)
+            return math.degrees(2*math.atan2(math.sqrt(left),math.sqrt(right)))
+
+        lo, hi = crank_angle(low), crank_angle(high)
+        arcs = [(lo, 360-lo)] if hi == 180 else [(lo,hi),(360-hi,360-lo)]
+        windows = []
+        for start, end in arcs:
+            # Concentric equal circles give no unique assembly at this input.
+            closed_start = not (self.minimum == 0 and start in (0,360))
+            closed_end = not (self.minimum == 0 and end in (0,360))
+            if start != end or (closed_start and closed_end):
+                windows.append(dict(from_deg=start,to_deg=end,
+                                    include_from=closed_start,include_to=closed_end))
+        return windows
+
     def sign(self, angle):
         switches = sum(math.floor((angle - alpha) / 360) - math.floor((90 - alpha) / 360)
                        for alpha in self.change_points)
@@ -94,8 +134,8 @@ class Model:
                       abs(alpha-folded) <= 8*math.ulp(max(alpha,folded))), None)
         # Squared triangle margins, measured from the nearest extremal
         # cancellation for a change point, then used in Heron's altitude.
-        outer_margin = (self.outer - self.maximum)*(self.outer + self.maximum) + 4*self.g*self.a*k*k
-        inner_margin = (self.minimum - self.inner)*(self.minimum + self.inner) + 4*self.g*self.a*s*s
+        outer_margin = math.fsum((self.b, self.c, -d)) * (self.outer + d)
+        inner_margin = math.fsum((d, -max(self.b, self.c), min(self.b, self.c))) * (d + self.inner)
         if (180., "external") in self.events:
             outer_margin = 4*self.g*self.a*k*k
         elif (0., "external") in self.events:
@@ -112,23 +152,37 @@ class Model:
             return frame
         else:
             height = math.sqrt(outer_margin)*math.sqrt(inner_margin)/(2*d)
-        along = .5 * (d + (self.b-self.c)*(self.b+self.c)/d)
+        # Project the shorter link first. At comparable center distance and
+        # large radius, (d-R)(d+R) retains the small difference. When the
+        # centers nearly coincide, factor the difference between radii instead.
+        short, long = sorted((self.b, self.c))
+        if d < long / 2:
+            along = .5 * (d + (short-long)*(short+long)/d)
+        else:
+            along = ((d-long)*(d+long) + short*short)/(2*d)
         u, v = dx/d, dy/d
-        side = self.sign(angle)
-        cx, cy = along*u - side*height*v, along*v + side*height*u
-        bx, by = ax+cx, ay+cy
+        h = self.sign(angle)*height
+        if self.b <= self.c:
+            cx, cy = along*u - h*v, along*v + h*u
+            rx, ry = cx-dx, cy-dy
+            bx, by = ax+cx, ay+cy
+        else:
+            rx, ry = -along*u - h*v, -along*v + h*u
+            cx, cy = rx+dx, ry+dy
+            bx, by = self.g+rx, ry
         # Unit coupler direction and its left normal define the tracer frame.
         ux, uy = cx/self.b, cy/self.b
         p, q = self.point
-        rx, ry = cx-dx, cy-dy
         mu = math.degrees(math.atan2(abs(cx*ry - cy*rx), abs(cx*rx + cy*ry)))
         frame.update(status="toggle" if event else "regular",
                      diagnosis=f"{event} tangency" if event else "two assembly roots",
                      bx=bx*self.scale, by=by*self.scale,
                      px=ax*self.scale+p*ux-q*uy, py=ay*self.scale+p*uy+q*ux,
                      transmission_deg=0. if event else mu,
-                     closure_error=max(abs(math.hypot(cx,cy)-self.b),
-                                       abs(math.hypot(rx,ry)-self.c))*self.scale)
+                     closure_error=max(abs(math.hypot(bx*self.scale-frame["ax"],
+                                                      by*self.scale-frame["ay"])-self.coupler),
+                                       abs(math.hypot(bx*self.scale-self.ground,
+                                                      by*self.scale)-self.rocker)))
         return frame
 
     def interrupted(self, start, end):

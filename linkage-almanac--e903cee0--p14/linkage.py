@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 from mechanism import read_job, solve
 
 
-def summarize(model, rows):
+def summarize(model, rows, floor=0.):
     valid = [r for r in rows if r["px"] is not None]
     weakest = min(valid,key=lambda r:r["transmission_deg"],default=None)
     limits = []
@@ -24,6 +24,8 @@ def summarize(model, rows):
     return {"name":model.name, "unit":model.unit, "branch":model.branch,
             "geometry":{k:getattr(model,k) for k in ("ground","crank","coupler","rocker","point")},
             "samples":len(rows), "counts":dict(Counter(r["status"] for r in rows)),
+            "operating_windows":{"min_acute_transmission_deg":floor,
+                                 "intervals_one_turn":model.operating_windows(floor)},
             "segments":max((r["segment"] for r in valid), default=0),
             "limits_one_turn":sorted(limits,key=lambda r:r["angle_deg"]),
             "minimum_sampled_transmission":None if weakest is None else
@@ -93,12 +95,14 @@ def main():
     parser.add_argument("job",type=Path,help="JSON linkage, local tracer and degree schedule")
     parser.add_argument("--branch",choices=["open","crossed"],help="override the job assembly")
     parser.add_argument("--out",required=True,type=Path,help="new directory for frames.csv, trace.svg and summary.json")
+    parser.add_argument("--min-transmission",type=float,default=0.,metavar="DEG",
+                        help="report one-turn input windows meeting this acute transmission angle (0–90)")
     args = parser.parse_args()
     try:
         data = json.loads(args.job.read_text(encoding="utf-8"))
         model,angles = read_job(data,args.branch)
         rows = solve(model,angles)
-        summary = summarize(model,rows)
+        summary = summarize(model,rows,args.min_transmission)
         if args.out.exists():
             raise ValueError(f"destination already exists: {args.out}; choose a new directory")
         with TemporaryDirectory(dir=args.out.parent) as tmp:
@@ -119,6 +123,15 @@ def main():
     if summary["minimum_sampled_transmission"]:
         r = summary["minimum_sampled_transmission"]
         print(f"  Smallest sampled transmission angle {r['transmission_deg']:.4g}° at input {r['angle_deg']:.5g}°")
+    if args.min_transmission:
+        print(f"  Operating windows for transmission ≥ {args.min_transmission:g}°:")
+        intervals = summary["operating_windows"]["intervals_one_turn"]
+        if not intervals:
+            print("    No input angle qualifies.")
+        for window in intervals:
+            left = "[" if window["include_from"] else "("
+            right = "]" if window["include_to"] else ")"
+            print(f"    {left}{window['from_deg']:.7g}°, {window['to_deg']:.7g}°{right}")
     return 0
 
 

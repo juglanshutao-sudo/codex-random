@@ -1,6 +1,7 @@
 """One-dimensional free fall with instantaneous restitution at y=0."""
 from dataclasses import dataclass
 from math import ceil, isfinite, sqrt
+from sys import float_info
 
 
 @dataclass(frozen=True)
@@ -17,13 +18,19 @@ class Case:
             raise ValueError("height, gravity and step must be positive; restitution must be in [0,1]")
         if not all(x > 0 and isfinite(x) for x in (self.t0, self.gravity * self.height, self.stop)):
             raise ValueError("derived time or energy exceeds floating-point range")
+        if self.gravity * self.height < float_info.min:
+            raise ValueError("release energy is below the normal binary64 range")
         steps = self.stop / self.dt
         if not isfinite(steps) or steps > 1_000_000:
             raise ValueError("experiment would exceed 1,000,000 grid steps")
 
     @property
     def t0(self):
-        return sqrt(2 * self.height / self.gravity)
+        # Split the radicals when the intermediate square would under/overflow.
+        squared = 2 * self.height / self.gravity
+        if float_info.min <= squared < float("inf"):
+            return sqrt(squared)
+        return (sqrt(self.height) / sqrt(self.gravity)) * sqrt(2.0)
 
     @property
     def stop(self):
@@ -50,7 +57,11 @@ class Run:
 
 
 def fly(y, v, g, duration):
-    return y + duration * (v - 0.5 * g * duration), v - g * duration
+    end_y = y + duration * (v - 0.5 * g * duration)
+    end_v = v - g * duration
+    if not isfinite(end_y) or not isfinite(end_v):
+        raise ValueError("free-flight state exceeds binary64 range; change physical units")
+    return end_y, end_v
 
 
 def localized(case):
@@ -58,8 +69,8 @@ def localized(case):
     y, v, t = case.height, 0.0, 0.0
     hits = []
     while t < case.stop:
-        # Positive descending root of y + v*s - g*s^2/2 = 0.
-        flight = (v + sqrt(v * v + 2 * g * y)) / g
+        # First descending root from rest, then the positive root from floor level.
+        flight = case.t0 if not hits else 2 * (v / g)
         if t + flight > case.stop:
             y, v = fly(y, v, g, case.stop - t)
             break

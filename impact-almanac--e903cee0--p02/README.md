@@ -16,7 +16,7 @@ python3 almanac.py sweep --out /tmp/impact-sweep
 python3 -m unittest discover -s tests -v
 ```
 
-The first command prints both summaries and saves per-impact records. The second regenerates [case summaries](data/cases.csv), [event data](data/events.csv) and [the six acceptance checks](data/checks.json). It exits nonzero for a failed check. To regenerate the image with Matplotlib 3.6 or later, run `python3 plot_results.py data docs/impact-errors.png`.
+The first command prints both summaries and saves per-impact records. The second regenerates [case summaries](data/cases.csv), [event data](data/events.csv) and [the eight checks](data/checks.json), including the original six scientific criteria. It exits nonzero for a failed check. To regenerate the image with Matplotlib 3.6 or later, run `python3 plot_results.py data docs/impact-errors.png`.
 
 ## Read the result
 
@@ -33,11 +33,19 @@ Reducing the step from 0.060 to 0.027 s increased the first-impact delay. The en
 
 Across 64 factorial cases and one control, the largest first-eight normalized timing and energy errors of the event-driven method were 2.79e-15 and 1.12e-16 (upper bounds rounded outward). The largest normalized rest-time discrepancy was 1.43e-14. All 32 partially elastic projected-grid trials rebounded after the physical accumulation time. Across the 65 grid trials, 48 exceeded 1% of release energy in their first-rebound error. The four height/gravity combinations check change of scale. They represent repeated dimensionless configurations.
 
+## Work added by the floor projection
+
+At each hit the ideal kinetic loss is (1−e²)·v_before²/2. If the numerical ball penetrates by d metres, projecting it to the floor adds g·d joules at unit mass. From the previous rebound to the next, exact free flight preserves mechanical energy. The rebound energy change should therefore equal projection work minus restitution loss.
+
+For dt=0.060 s in the table, the first impact added 0.02020 J by moving the ball up, dissipated 0.39015 J through restitution and left 0.13005 J of the original 0.5 J. Over the entire run, projection supplied 0.08179 J, of which 0.02019 J occurred after physical rest. The maximum absolute accounting discrepancy across all 4,136 recorded hits was 1.82e−15 times release energy. At the observation horizon the worst full-run discrepancy was 1.91e−15. The calculation includes remaining kinetic and potential energy and, for analytic tail completion, the last rebound's remaining energy as dissipation. [Budget measurements](data/events.csv) · [V3 analysis](docs/iterations/V3.md)
+
+On a held-out 0.05 s grid, the computed height remained +1.735e−16 m at the exact 1 s contact. The strict downward-crossing test detected impact at 1.05 s. On the 0.1 s grid it detected contact at 1 s. This floating-point phase effect is measurable even when the intended decimal timestep divides the first drop time exactly. [Boundary sensitivity](data/boundary-sensitivity.csv)
+
 ## Model and oracle
 
 At mass 1 kg, between hits the height after duration s is y+vs−gs²/2. At contact v⁺=−ev⁻. Let t0=√(2h/g). The nth impact time for 0≤e<1 is t0 times [1+2(e+…+eⁿ⁻¹)], and the rebound energy is gh·e²ⁿ. At e=0 there is only one hit. For 0<e<1 the impact times accumulate at t0(1+e)/(1−e). For e=1 the nth time is (2n−1)t0 and flight continues indefinitely. The [decimal oracle](oracle.py) uses 60-digit arithmetic for these expressions before converting its answers to binary64 for comparison.
 
-The [localized solver](dynamics.py) advances to each descending quadratic root and applies the velocity reset. When the next flight falls below 2⁻⁴⁰ t0, it analytically sums the remaining flight times from the current rebound. Its tail start and rest time are separate. State at the prescribed horizon is the static continuation at y=v=0. The projected solver advances exact ballistic flights to fixed step endpoints, clips a downward penetration to zero height and reverses/scales velocity there. It processes at most one impact per grid step. A shortened final step reaches the observation horizon. The projected solver enters rest only on e=0 impacts. It has no velocity threshold that could hide persistent chatter.
+The [localized solver](dynamics.py) advances by the positive free-fall time √(2h/g) from rest and 2v⁺/g from each subsequent floor departure and applies the velocity reset. When the next flight falls below 2⁻⁴⁰ t0, it analytically sums the remaining flight times from the current rebound. Its tail start and rest time are separate. State at the prescribed horizon is the static continuation at y=v=0. The projected solver advances exact ballistic flights to fixed step endpoints, clips a downward penetration to zero height and reverses/scales velocity there. It processes at most one impact per grid step. A shortened final step reaches the observation horizon. The projected solver enters rest only on e=0 impacts. It has no velocity threshold that could hide persistent chatter.
 
 ## Measurements and scope
 
@@ -45,4 +53,6 @@ The [localized solver](dynamics.py) advances to each descending quadratic root a
 - In cases.csv, paired is the number of reported events among the first eight before the observation limit. Thus the coarsest row in the table contains four paired hits. Max-eight errors use that available prefix. Hits counts all individually processed events, excluding the infinitely many events represented by a localized tail. Empty rest time means no rest was reached by that solver during the observation. Empty oracle rest time denotes elastic motion.
 - The experiment concerns constant gravity, a rigid plane, an instantaneous velocity law and vertical motion from positive height. Compliance, drag, changing restitution, sustained contact dynamics and multibody impacts need other references. A complementarity time-stepper would require its own benchmark. No performance claim is made for external solver packages.
 
-The [preregistered brief and inspected references](BRIEF.md), [V0 experiment](docs/iterations/V0.md) and [V1 evidence](docs/iterations/V1.md) document the study. Batch 20261201-e903cee0, P02, lead p02.
+Custom runs require representable binary64 times, energy terms and states, with release energy in the normal binary64 range. A run that exceeds one million fixed steps or 100,000 localized hits reports a diagnostic. The [extreme-gravity reproduction](data/extreme/cases.csv) exercises times of order 1e−156 s.
+
+The [preregistered brief and inspected references](BRIEF.md), [V0 experiment](docs/iterations/V0.md) [V1 evidence](docs/iterations/V1.md), [review corrections](docs/iterations/V2.md) and [energy budget](docs/iterations/V3.md) document the study. Batch 20261201-e903cee0, P02, lead p02.

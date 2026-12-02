@@ -17,6 +17,16 @@ python3 -m json.tool guide-open/summary.json
 
 Open `trace.svg` to see the path relative to the grounded pivots. Compare `frames.csv` between assemblies to inspect the two rocker-pin positions at a common input. Use `summary.json` to find analytic limits even when the sampled poses miss a toggle. To inspect the lift guide near its boundary, replace the example's `sweep` object with `"angles": [110, 111.85959215021533, 112]`. The resulting rows are regular, toggle and impossible. Changing the tracer point changes its path while preserving the four joint trajectories. [Example configuration](examples/lift-guide.json) · [CSV](evidence/lift-guide/frames.csv) · [Diagnostic summary](evidence/lift-guide/summary.json)
 
+### Find usable drive angles
+
+To keep the acute coupler–rocker transmission angle at or above a design criterion, supply a floor in degrees. For example, the guide can reach 110° geometrically, but a 40° floor permits positive travel only up to **100.2348°**. The mirrored qualifying interval begins at 259.7652° on the same turn.
+
+```sh
+python3 linkage.py examples/lift-guide.json --min-transmission 40 --out guide-40
+```
+
+The summary's `operating_windows.intervals_one_turn` lists every qualifying input interval in [0°, 360°], with flags for endpoint inclusion. Bounds come from the link lengths and specified floor, independently of the sampled angles. A zero floor selects every uniquely determined reachable pose. A 90° floor selects square coupler–rocker configurations when available. The entire scheduled trace remains available for comparison. [40° analysis](evidence/v3-guide-40.json)
+
 ### Job geometry
 
 | Input | Meaning |
@@ -55,6 +65,6 @@ python3 checks/probe.py
 python3 -m unittest discover -s tests -v
 ```
 
-The parallelogram check compares B to the independently known translated crank tip. A second calculation solves the rocker angle directly from a dot product and compares both roots and transmission angles on three length sets. The CLI tests parse the CSV, SVG and JSON; sparse schedules exercise disconnected traces. [V0 feasibility](docs/iterations/V0.md) · [V1 implementation and evidence](docs/iterations/V1.md) · [Test output](evidence/v1-tests.txt)
+The parallelogram check compares B to the independently known translated crank tip. The short-link regression also measures both exported endpoint distances relative to each 1 nm link. A second calculation solves the rocker angle directly from a dot product and compares both roots and transmission angles on three length sets. The CLI tests parse the CSV, SVG and JSON; sparse schedules exercise disconnected traces. [V0 feasibility](docs/iterations/V0.md) · [V1 implementation](docs/iterations/V1.md) · [V2 numerical repair](docs/iterations/V2.md) · [V3 angle windows](docs/iterations/V3.md) · [Current test output](evidence/v3-tests.txt)
 
 Batch 20261201-e903cee0, P14. Project owner /root/p14. The engine is in [mechanism.py](mechanism.py) and the command and drawing in [linkage.py](linkage.py).

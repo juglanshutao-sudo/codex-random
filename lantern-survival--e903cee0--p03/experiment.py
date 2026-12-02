@@ -7,6 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import fmean, stdev
 
+from identification import bounds
 from population import population_curve
 from naive import baselines
 from survival import risk_table, integrate
@@ -100,6 +101,22 @@ def paired_shifts(raw):
                    paired_mcse=stdev(diffs)/math.sqrt(len(diffs)) if len(diffs)>1 else None)
 
 
+def identification_trials():
+    """Check exact endpoint attainability and location of the complete-data oracle."""
+    for n in SIZES:
+        for seed in range(64):
+            records = cohort(n, seed)
+            for regime in REGIMES:
+                sample = observe(records, regime)
+                for horizon in HORIZONS:
+                    endpoints = bounds(sample, horizon)
+                    total = sum(min(t, horizon) for t, _, _ in records)
+                    if not endpoints["lower_total_days"] <= total <= endpoints["upper_total_days"]:
+                        raise AssertionError("complete-data cohort outside observational bounds")
+                    yield dict(n=n, seed=seed, regime=regime, horizon=horizon,
+                               full_data_total_days=total, **endpoints)
+
+
 def write_rows(path, rows):
     rows = iter(rows)
     first = next(rows)
@@ -118,6 +135,7 @@ def main():
     rows = list(trials())
     write_rows(dest / "trials.csv", rows)
     write_rows(dest / "summary.csv", summary(rows))
+    write_rows(dest / "identification.csv", identification_trials())
     write_rows(dest / "paired.csv", paired_shifts(rows))
     write_rows(dest / "population.csv", (r for name in REGIMES for r in population_curve(name)))
 

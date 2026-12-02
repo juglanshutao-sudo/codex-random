@@ -111,6 +111,21 @@ class CabinetTests(unittest.TestCase):
             with self.assertRaises(FontError):
                 inspect_font(data)
 
+    def test_design_axis_tag_syntax(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "tag.ttf"
+            for tag in ("A=1!", "1Ab1", "A B ", "    "):
+                path.write_bytes(altered("fvar", 16, "4s", tag.encode("ascii")))
+                result = runcli("audit", path, "--strict", "--json")
+                self.assertEqual(result.returncode, 1, (tag, result.stdout))
+                self.assertIn("axis-tag", {f["code"] for f in json.loads(result.stdout)})
+            for tag in ("wght", "Ab12", "A123", "Z   ", "AB  "):
+                path.write_bytes(altered("fvar", 16, "4s", tag.encode("ascii")))
+                self.assertEqual(runcli("audit", path, "--strict").returncode, 0)
+                result = runcli("map", path, tag + "=250", "--json")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(json.loads(result.stdout)[0]["mapped"], -0.6484375)
+
     def test_end_to_end(self):
         result=runcli("map",FIXTURE,"wdth=85","--instance","6","--json")
         self.assertEqual(result.returncode,0,result.stderr)

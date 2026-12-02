@@ -17,11 +17,16 @@
   "claim_sequence": 222,
   "initial_claim_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
   "v1_code_commit": "4ddb6edc20084ed2603ba42ad6496ffb481a6000",
+  "final_code_commit": "4511f083fcc7d5578144bd65bb64fd0122a97daa",
   "demo": "evidence/lift-guide/trace.svg",
   "evidence": "evidence/lift-guide/summary.json",
   "demand_evidence": "README.md",
   "run": "python linkage.py examples/lift-guide.json --out guide-open",
   "checks": [
     "python -B -m unittest discover -s tests -v"
+  ],
+  "review": "REVIEW.md",
+  "review_files": [
+    "reviews/P14-independent.md"
   ]
 }
