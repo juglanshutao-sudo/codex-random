@@ -122,6 +122,8 @@ def field_value(raw, kind, encoding):
     if kind not in ('D', 'L', 'N'):
         return {'status': 'unsupported_type'}
     value = raw.strip(b' ')
+    if kind == 'D' and raw == b'00000000':
+        return {'status': 'blank'}
     if not value or (kind == 'L' and value == b'?'):
         return {'status': 'blank'}
     if kind == 'L' and value.upper() in (b'Y', b'T', b'N', b'F'):
@@ -174,6 +176,7 @@ def write_records(data, info, encoding, out, issues):
 
 def write_memos(data, refs, encoding, limit, out, issues, sidecar):
     counts = Counter()
+    ends_with_memo = False
     blocks = sorted(refs)
     for index, block in enumerate(blocks):
         if data is None:
@@ -184,6 +187,8 @@ def write_memos(data, refs, encoding, limit, out, issues, sidecar):
         status = item['status']
         counts[status] += 1
         if status == 'terminated':
+            if item['terminator_end'] == len(data):
+                ends_with_memo = True
             raw = data[item['start']:item['end']]
             item['sha256'] = hashlib.sha256(raw).hexdigest()
             item['reading'] = decode(raw, encoding)
@@ -192,7 +197,27 @@ def write_memos(data, refs, encoding, limit, out, issues, sidecar):
         else:
             issues(status, block=block, **{k: v for k, v in item.items() if k != 'status'})
         line(out, {'block': block, 'reference_count': refs[block], **item})
-    return dict(counts)
+    return dict(counts), ends_with_memo
+
+
+def dbt_layout(memo, ends_with_memo, issue):
+    if memo is None:
+        return None
+    size = len(memo)
+    remainder = size % BLOCK
+    if size < BLOCK:
+        tail = 'short_header'
+        issue('short_dbt_header', bytes=size)
+    elif not remainder:
+        tail = 'block_aligned'
+    elif ends_with_memo:
+        # Some DB3 writers flush the terminator without padding the last block.
+        tail = 'ends_at_memo_terminator'
+    else:
+        tail = 'unclassified_partial_block'
+        issue('partial_dbt_block', bytes=remainder)
+    return {'block_bytes': BLOCK, 'terminator_hex': '1a1a', 'bytes': size,
+            'trailing_bytes_after_whole_blocks': remainder, 'tail': tail}
 
 
 def export(dbf, outdir, dbt, encoding, limit):
@@ -230,17 +255,15 @@ def export(dbf, outdir, dbt, encoding, limit):
 
             if sidecar in ('ambiguous_sidecar', 'missing_sidecar'):
                 issue(sidecar, candidates=choices)
-            if memo is not None and len(memo) < BLOCK:
-                issue('short_dbt_header', bytes=len(memo))
-            if memo is not None and len(memo) % BLOCK:
-                issue('partial_dbt_block', bytes=len(memo) % BLOCK)
             refs, row_counts = write_records(data, info, encoding, row_file, issue)
-            memo_counts = write_memos(memo, refs, encoding, limit, memo_file, issue, sidecar)
+            memo_counts, ends_with_memo = write_memos(memo, refs, encoding, limit, memo_file, issue, sidecar)
+            layout = dbt_layout(memo, ends_with_memo, issue)
         summary = {'rows': row_counts, 'memo_blocks': memo_counts, 'issues': dict(counts)}
         generated = {name: digest(outdir/name) for name in ('issues.jsonl', 'rows.jsonl', 'memos.jsonl')}
         json_file(outdir/'manifest.json', {'format': 'memo-fieldbook/1', 'sources': sources,
                   'table': info, 'sidecar_selection': sidecar, 'encoding': encoding,
-                  'memo_payload_limit': limit, 'summary': summary, 'generated_sha256': generated})
+                  'memo_payload_limit': limit, 'dbt_layout': layout,
+                  'summary': summary, 'generated_sha256': generated})
         return summary
     except BaseException:
         shutil.rmtree(outdir)

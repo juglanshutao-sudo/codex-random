@@ -52,3 +52,34 @@ python3 pulls.py pull examples/needs-review.xml @0 --format json
 P05 负责人维护本目录。核心模块为 [findingaid.py](findingaid.py)，操作入口为 [pulls.py](pulls.py)。离线 [验收脚本](verify.sh) 核对来源追溯、跨单位父引用、不同实体同盒号、访问说明、重复 XML id、异常报告和原件保护。V0 的技术风险是两种层级混淆，V1 的目标是从选取单元到可核对单据的完整流程。[V0 原始结果](evidence/v0.txt) · [V1 实测记录](evidence/v1-verification.txt)
 
 外部样本复验时下载上列 SAA 原 XML，运行 `python3 -B evidence/check_saa.py "/path/to/Example EAD3.xml"`。脚本先核对原 XML 的 SHA-256，再检查严格策略产生的 12 条待核记录与经确认策略的三盒（分别关联 4、5、3 个来源）。[实际运行记录](evidence/saa-verification.txt)
+
+## 按档号及实物标识查来源
+
+同一文件夹可同时属于一个 fonds、一个 accession 和一个文件号。V2 在每条 JSON 位置的 `source_path` 中按层级列出 XML 位置、组件 id、题名、level、otherlevel 和全部 unitid。每个 unitid 保留值及其类型、label、identifier、国家和机构代码（原文存在时）。查看文本单中的 References 可区分上级 accession 与文件号。容器的顶层声明在其他单元时，单据额外给出其声明来源。按系列归并无条码盒时，明确标为 accession 的单元号也参与区分。下面的回归样本按约克指南的公开位置重新分层，附加的 PP 为模拟系列号。[分层示例](examples/accession-levels.xml) · [实际单据](evidence/v2-accession-slip.txt)
+
+```sh
+python3 pulls.py list examples/accession-levels.xml --query 1976-002
+python3 pulls.py list examples/harbor.xml --physical-id HSA0007
+python3 pulls.py list examples/harbor.xml --physical-id HSA0007 --query I/2
+```
+
+按外层 containerid 精确查询会解析跨单元父引用，并返回关联单元的层级、档号与来源 TSV。HSA0007 对应三条来源，其中 letters 的盒声明来自 posters。追加 I/2 将结果限于 Printer correspondence。查不到时表格只有表头。查询范围内存在待核定位时，已核实的来源仍在标准输出，待核项目在标准错误，退出码为 2。[样本查询结果](evidence/v3-barcode.tsv)
+
+## 复核保存的申请单
+
+```sh
+python3 pulls.py pull examples/accession-levels.xml air6 --format json -o request.json
+python3 pulls.py recheck examples/accession-levels.xml request.json
+python3 pulls.py recheck examples/needs-review.xml evidence/exceptions.json
+```
+
+新导出的 JSON 保存 XML 原始字节的 SHA-256、组件选择范围和馆员确认的归并策略。recheck 重新执行所存策略，在终端给出逐字段差异，文件保持原样。复核退出码如下。
+
+| 退出码 | 含义 |
+|---|---|
+| 0 | 所存申请单与该 XML 一致，可以交馆员核对 |
+| 1 | 无法读取清单、XML 或策略，或所存清单来自不带凭据的旧版本 |
+| 2 | 所存清单与 XML 一致，清单仍有未确定的调卷位置 |
+| 3 | 原 XML 字节或重算结果出现差异，需核对来源版本、档号和变动位置 |
+
+XML 空白、编码和换行变动也会改变字节摘要。复核证明当前文件可重现这份单据；身份认证、审批和实时可用性由机构系统提供。[可复核样例](evidence/accession-receipt.json) · [原件与变更样本的实测](evidence/v3-replay.txt) · [阶段记录及已知边界](evidence/stages.md)

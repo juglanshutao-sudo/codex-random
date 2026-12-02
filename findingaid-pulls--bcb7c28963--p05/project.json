@@ -15,7 +15,7 @@
     "IDREF"
   ],
   "status": "审查中",
-  "version": "V1",
+  "version": "V3",
   "entry": "pulls.py",
   "verification": "./verify.sh",
   "evidence": [
@@ -23,7 +23,15 @@
     "evidence/v1-verification.txt",
     "evidence/saa-verification.txt",
     "evidence/harbor-slip.txt",
-    "evidence/exceptions.json"
+    "evidence/exceptions.json",
+    "evidence/v1-independent-review.md",
+    "evidence/v2-accession-slip.txt",
+    "evidence/v2-verification.txt",
+    "evidence/v3-verification.txt",
+    "evidence/v3-replay.txt",
+    "evidence/v3-barcode.tsv",
+    "evidence/v3-saa.txt",
+    "evidence/stages.md"
   ],
   "batch_id": "20261202-bcb7c28963",
   "project_id": "20261202-bcb7c28963-P05",

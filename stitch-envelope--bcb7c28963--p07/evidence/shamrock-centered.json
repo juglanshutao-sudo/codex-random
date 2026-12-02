@@ -1,0 +1,151 @@
+{
+  "schema_version": 2,
+  "file": "shamrockin.dst",
+  "sha256": "9b9a4a21d0c65e7d6120303758badd98c116160556d957fd6a2df6c79070b772",
+  "header": {
+    "LA": [
+      "Untitled"
+    ],
+    "ST": [
+      "1477"
+    ],
+    "CO": [
+      "0"
+    ],
+    "+X": [
+      "249"
+    ],
+    "-X": [
+      "249"
+    ],
+    "+Y": [
+      "285"
+    ],
+    "-Y": [
+      "207"
+    ],
+    "AX": [
+      "+    0"
+    ],
+    "AY": [
+      "+    0"
+    ],
+    "MX": [
+      "+    0"
+    ],
+    "MY": [
+      "+    0"
+    ],
+    "PD": [
+      "******"
+    ]
+  },
+  "notes": [
+    "3 trailing bytes after END (prefix a10000)",
+    "header +X declares 249, decoded 250",
+    "header -Y declares 207, decoded 208"
+  ],
+  "tail_bytes": 3,
+  "coordinate_frame": "hoop centre (0,0), +X right +Y up, mm; closed rectangle",
+  "hoop_size_mm": [
+    50.0,
+    50.0
+  ],
+  "placement_mm": [
+    -0.05,
+    -3.85
+  ],
+  "margin_mm": 0.0,
+  "anchor": "bounds-center",
+  "anchor_target_mm": [
+    0.0,
+    0.0
+  ],
+  "design_bounds_center_mm": [
+    0.05,
+    3.85
+  ],
+  "placement_comparison": {
+    "origin": {
+      "origin_mm": [
+        0.0,
+        0.0
+      ],
+      "placed_box_mm": [
+        -24.9,
+        -20.8,
+        25.0,
+        28.5
+      ],
+      "edge_clearance_mm": {
+        "left": 0.1,
+        "bottom": 4.2,
+        "right": 0.0,
+        "top": -3.5
+      },
+      "min_clearance_mm": -3.5,
+      "geometry_status": "outside"
+    },
+    "bounds-center": {
+      "origin_mm": [
+        -0.05,
+        -3.85
+      ],
+      "placed_box_mm": [
+        -24.95,
+        -24.65,
+        24.95,
+        24.65
+      ],
+      "edge_clearance_mm": {
+        "left": 0.05,
+        "bottom": 0.35,
+        "right": 0.05,
+        "top": 0.35
+      },
+      "min_clearance_mm": 0.05,
+      "geometry_status": "inside"
+    }
+  },
+  "working_box_mm": [
+    -25.0,
+    -25.0,
+    25.0,
+    25.0
+  ],
+  "design_box_mm": [
+    -24.9,
+    -20.8,
+    25.0,
+    28.5
+  ],
+  "placed_box_mm": [
+    -24.95,
+    -24.65,
+    24.95,
+    24.65
+  ],
+  "record_count": 1477,
+  "counts": {
+    "jump": 3,
+    "stitch": 1473,
+    "end": 1
+  },
+  "blocks": [
+    {
+      "block": 1,
+      "first_record": 1,
+      "counts": {
+        "jump": 3,
+        "stitch": 1473,
+        "end": 1
+      },
+      "sewn_mm": 3481.642,
+      "jump_mm": 16.325,
+      "last_record": 1477
+    }
+  ],
+  "geometry_status": "inside",
+  "outside_record_count": 0,
+  "excursions": []
+}

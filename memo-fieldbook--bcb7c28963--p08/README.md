@@ -88,3 +88,25 @@ python3 examples/check_qgis.py
 | --- | --- |
 | V0 | 用对照二进制样例先测跨块结束符、未结束备注与后邻居隔离、越界指针。[实测偏移](evidence/v0-bounds.json)。当时只覆盖裸字节边界 |
 | V1 | 实现源文件快照、结构校验、物理行导出、共享备注、显式解码、残缺诊断与完整性复核。8 个 CLI 测试覆盖正常和异常流程，[输出](evidence/v1-tests.txt)；独立 QGIS/GDAL 比较的 27 个值全部相同，[记录](evidence/v1-qgis.json)。尚缺第三方生成的带备注表对照，真实存量库的方言差异仍需人工判断 |
+| V2 | 复现独立审查中的 GDAL 空日期。D 字段的精确八个 ASCII 零现在导出 blank，原字节仍可按偏移取回。CLI 回归同时核对空格、闰日、四种错误日期的行号和偏移。[9 项测试](evidence/v2-tests.txt)；[独立 GDAL 写入并重读的两个日期](evidence/v2-gdal-dates.json) |
+| V3 | 使用第三方 dbf 0.99.11 的 db3 写入器从零建立含两个备注列、软删除和历史版本的表。发现写入器在最后一个结束符后直接结束文件。清单现区分末块恰以已引用双结束符收尾、块对齐、短文件头和证据不足的残块。以 dbfread 和字节哈希交叉验证，[5 段正文比对](evidence/v3-db3-writer.json)、[10 项回归](evidence/v3-tests.txt)、[QGIS/GDAL 27 项复核](evidence/v3-qgis.json) |
+
+## 第三方 DB3 写入样本与方言
+
+[transects.dbf](examples/third-party-db3/transects.dbf) 和 [transects.dbt](examples/third-party-db3/transects.dbt) 是独立库通过公开 API 产生的合成业务数据。两个 M 字段中的正文分别占用 1183、511、540、11、36 字节，第二个字段的结束符跨 2559 和 2560 两个偏移。关闭写入器后，用 dbfread 2.0.7 重新打开，按唯一 SITE 连接活动与软删除记录，逐项检验原文、字段归属，再以实际输入切片核对正文哈希与结束符。更新 Delta 的备注留下块 9 的旧文本。原 DBT 保留它，导出仅将当前块 10 与该行连接。[dbf 0.99.11 发布](https://pypi.org/project/dbf/0.99.11/) · [dbfread 2.0.7 发布](https://pypi.org/project/dbfread/2.0.7/)
+
+2026-12-02 UTC 检查了 dbf 发行代码 tables.py 中的 _Db3Memo._put_memo，并用该写入器实测。它按 512 字节选择起点，但最后一段写完双 1A 即可结束文件。本例末块实占 38 字节。现在查看 manifest.dbt_layout.tail 可以区分 ends_at_memo_terminator 与 unclassified_partial_block。若从该样本尾部去掉最后一字节，应用保留前四段，最后一段报告 unterminated，同时报告未分类残块。此判断限于实际被引用的块，不能据此判断未引用历史数据完整性。
+
+**受测范围。** 已实测 GDAL 03h 表的八个零空日期，以及 db3 83h 的 ASCII 块号、512 字节块和双 1A 文本结尾。可接受块对齐文件，以及最后一条已引用备注恰在双结束符处抵达 EOF 的文件。采用单 1A 作为结束符的实现可能得到 unterminated 或 ambiguous_terminator，此时请按原始范围研判。FPT、变长块和二进制 memo 超出该兼容范围。第三方示例经软件生成，未取得 ISRIC 在役调查介质。
+
+普通导出与本机标准库回归均可直接读取随附二进制。下面的额外步骤复现独立写入与读回；写入器会写当前日期，跨日生成的 DBF 头日期可以不同。
+
+```sh
+python3 -m venv /tmp/memo-db3-check
+/tmp/memo-db3-check/bin/python -m pip install dbf==0.99.11 dbfread==2.0.7 aenum==3.1.17
+/tmp/memo-db3-check/bin/python examples/check_writer.py check examples/third-party-db3
+/tmp/memo-db3-check/bin/python examples/check_writer.py write-and-check rebuilt-db3
+/usr/bin/python3 examples/check_gdal_dates.py
+```
+
+最后一条依赖 Debian 的 python3-gdal。可用 [GDAL 生成的日期证据](evidence/v2-gdal-dates.json) 对照其结果。
