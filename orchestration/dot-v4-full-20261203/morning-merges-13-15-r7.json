@@ -1,0 +1,34 @@
+{
+  "revision": 7,
+  "terminal": [
+    {
+      "pr": 13,
+      "path": "projects/portglass--3b56c536--p15/index.html",
+      "candidate": "87df30e64d4978617addaa6e50f6c6664fa14b03",
+      "merged": true,
+      "commit": "889b047cb40efaddc849bfcf20700a56d5507b3e",
+      "blob_matches": true
+    },
+    {
+      "pr": 14,
+      "path": "interval-mass--bcb7c28963--p01/interval_mass.py",
+      "candidate": "8a5056b51d131cdefc27bbaaa5c291137540f41e",
+      "merged": true,
+      "commit": "6a9ed0c60612a03f514b80f1b1f437002fcb7355",
+      "blob_matches": true
+    },
+    {
+      "pr": 15,
+      "path": "projects/volvelle-desk--8c7d55fa--p11/headings.py",
+      "candidate": "bb891025815b6150e30f11afc5e0d30b996b904a",
+      "merged": true,
+      "commit": "1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b",
+      "blob_matches": true
+    }
+  ],
+  "verification_limits": {
+    "13": "Independent CLI/app layer plus source matched owner Chromium; no independent native browser rerun.",
+    "14": "Three distinct independent scope, method and reproduction approvals; narrow CSV only, no new scientific validation.",
+    "15": "Actual independent Unicode, byte-identical SVG, Poppler PDF, source/visible title checks; no physical print or whole legacy CLI."
+  }
+}
