@@ -11,13 +11,15 @@ import tempfile
 from xml.etree.ElementTree import ParseError
 
 from mets import read_issue
-from reconcile import read_sheet, crosswalk, FIELDS
+from reconcile import read_sheet, reconcile_issue, FIELDS
 from report import render
 
 
 def write_ledger(mets, sheet, out, asset_dir=None):
     issue = read_issue(mets, asset_dir)
-    rows = crosswalk(read_sheet(sheet), issue["pages"]) if sheet else []
+    rows = []
+    if sheet:
+        rows, issue["mappings"] = reconcile_issue(read_sheet(sheet), issue["pages"])
     issue["collation"] = rows
     if out.exists():
         raise ValueError("output directory already exists; choose a fresh path")

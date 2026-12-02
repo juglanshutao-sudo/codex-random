@@ -44,7 +44,44 @@ def score_pair(source, page, anchor):
     return 2 + int(section)
 
 
-def assign(source, pages):
+def mapping_examples(weights, post, limit=8):
+    """Walk distinct optimal source assignments, merging all orders of gap moves."""
+    n = len(weights)
+    m = len(post[0]) - 1
+
+    def options(i, start):
+        target = post[i][start]
+        for j in range(start, m):
+            weight = weights[i][j]
+            if weight and weight + post[i+1][j+1] == target:
+                yield j + 1, j + 1
+        if post[i+1][start] == target:
+            yield None, start
+
+    if n == 0:
+        return {"examples": [[]], "complete": True}
+    stack = [options(0, 0)]
+    path = []
+    examples = []
+    while stack:
+        for position, start in stack[-1]:
+            path.append(position)
+            if len(path) < n:
+                stack.append(options(len(path), start))
+            else:
+                if len(examples) == limit:
+                    return {"examples": examples, "complete": False}
+                examples.append(path.copy())
+                path.pop()
+            break
+        else:
+            stack.pop()
+            if path:
+                path.pop()
+    return {"examples": examples, "complete": True}
+
+
+def solve(source, pages, with_examples=False):
     n, m = len(source), len(pages)
     if (n+1)*(m+1) > 1_000_000:
         raise ValueError("alignment exceeds one million DP cells; supply one issue at a time")
@@ -69,11 +106,18 @@ def assign(source, pages):
                 deliveries[j].append(i)
     source_skip = [any(pre[i][j]+post[i+1][j] == best for j in range(m+1)) for i in range(n)]
     page_skip = [any(pre[i][j]+post[i][j+1] == best for i in range(n+1)) for j in range(m)]
-    return sources, deliveries, source_skip, page_skip
+    margins = (sources, deliveries, source_skip, page_skip)
+    return margins, mapping_examples(weights, post) if with_examples else None
 
 
-def crosswalk(source, pages):
-    candidates, deliveries, source_skip, page_skip = assign(source, pages)
+def assign(source, pages):
+    return solve(source, pages)[0]
+
+
+def reconcile_issue(source, pages):
+    margins, mappings = solve(source, pages, with_examples=True)
+    candidates, deliveries, source_skip, page_skip = margins
+    mappings["source_order"] = [row["source_id"] for row in source]
     rows = []
     for row, positions, skipped in zip(source, candidates, source_skip):
         state = row["source_status"]
@@ -85,8 +129,14 @@ def crosswalk(source, pages):
                             "unplaced_source":"No optimal pairing. Inspect for a missing scan, changed order or insufficient identifiers."}[status])
         elif len(positions) > 1 or skipped:
             status = "ambiguous"
-            reasons.append("Alternative best alignments include " + ", ".join(map(str,positions))
-                           + (" and an unmatched source row." if skipped else "."))
+            reasons.append("Possible delivery positions: " + ", ".join(map(str, positions)) + ".")
+            if skipped:
+                reasons.append("This source row may be unpaired in an equally good mapping.")
+            for pos in positions:
+                others = [source[i]["source_id"] for i in deliveries[pos-1] if source[i]["source_id"] != row["source_id"]]
+                if others:
+                    reasons.append(f"Position {pos} can be assigned to only one source row; "
+                                   "other candidates: " + ", ".join(others) + ".")
         else:
             page = pages[positions[0]-1]
             status = "matched"
@@ -110,4 +160,8 @@ def crosswalk(source, pages):
             rows.append(dict(**{k:"" for k in FIELDS}, status="unplaced_delivery",
                              positions=[page["position"]], may_be_unmatched=True,
                              reasons=["No collation row has an optimal pairing with this delivery position."]))
-    return rows
+    return rows, mappings
+
+
+def crosswalk(source, pages):
+    return reconcile_issue(source, pages)[0]

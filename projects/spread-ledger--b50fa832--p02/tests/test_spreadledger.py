@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 from mets import read_issue, probe
-from reconcile import read_sheet, score_pair, assign, crosswalk
+from reconcile import read_sheet, score_pair, solve, crosswalk
 from spreadledger import write_ledger
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -112,10 +112,27 @@ class LedgerTests(unittest.TestCase):
                     if all(a[i]==b[j] for i,j in zip(si,pj)):
                         paths.append(tuple(zip(si,pj)))
             best = [set(p) for p in paths if len(p)==max(map(len,paths))]
-            srcs,delivs,ss,ds = assign(src,pages)
+            (srcs,delivs,ss,ds), mappings = solve(src,pages,with_examples=True)
+            expected = {tuple(dict(p).get(i, -1) + 1 or None for i in range(len(a))) for p in best}
+            shown = set(map(tuple, mappings["examples"]))
+            self.assertTrue(mappings["complete"])
+            self.assertEqual(shown, expected)
+            self.assertEqual(len(shown), len(mappings["examples"]))
             for i in range(len(a)):
                 self.assertEqual(srcs[i],sorted({j+1 for p in best for x,j in p if x==i}))
                 self.assertEqual(ss[i],any(all(x!=i for x,_ in p) for p in best))
             for j in range(len(b)):
                 self.assertEqual(delivs[j],sorted({i for p in best for i,y in p if y==j}))
                 self.assertEqual(ds[j],any(all(y!=j for _,y in p) for p in best))
+
+    def test_truncated_witnesses_and_frame_priority(self):
+        def rec(label, frame=""):
+            return dict(section="", label=label, reel="R" if frame else "", frame=frame)
+        _, many = solve([rec("x")]*3, [rec("x")]*8, with_examples=True)
+        self.assertFalse(many["complete"])
+        self.assertEqual(len(set(map(tuple, many["examples"]))), 8)
+        for path in many["examples"]:
+            self.assertEqual(sorted(set(path)), path)
+        _, anchored = solve([rec("1","A"),rec("2"),rec("2")],
+                            [rec("2"),rec("2"),rec("X","A")], with_examples=True)
+        self.assertEqual(anchored, {"complete": True, "examples": [[3, None, None]]})

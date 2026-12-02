@@ -180,6 +180,35 @@
   "notices": [
     "File has no physical page: orphan"
   ],
+  "mappings": {
+    "examples": [
+      [
+        1,
+        null,
+        null,
+        null,
+        2,
+        null
+      ],
+      [
+        1,
+        null,
+        null,
+        null,
+        null,
+        2
+      ]
+    ],
+    "complete": true,
+    "source_order": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6"
+    ]
+  },
   "collation": [
     {
       "source_id": "L1",
@@ -257,7 +286,9 @@
       ],
       "may_be_unmatched": true,
       "reasons": [
-        "Alternative best alignments include 2 and an unmatched source row."
+        "Possible delivery positions: 2.",
+        "This source row may be unpaired in an equally good mapping.",
+        "Position 2 can be assigned to only one source row; other candidates: L6."
       ]
     },
     {
@@ -274,7 +305,9 @@
       ],
       "may_be_unmatched": true,
       "reasons": [
-        "Alternative best alignments include 2 and an unmatched source row."
+        "Possible delivery positions: 2.",
+        "This source row may be unpaired in an equally good mapping.",
+        "Position 2 can be assigned to only one source row; other candidates: L5."
       ]
     }
   ]
