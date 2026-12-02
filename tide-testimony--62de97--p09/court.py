@@ -114,7 +114,7 @@ def claim_id(i):
 
 
 def help_text():
-    return "ask W1 询问证人 | read R1 调卷 | board 查看笔记 | file W1.A R2 R3 举证\nnext 下一案 | save 路径 存档 | help 命令 | quit 离庭"
+    return "ask W1 询问证人 | read R1 调卷 | board 查看笔记 | file W1.A R2 R3 举证\nindex 卷宗索引 | review 判后复核 | next 下一案 | save 路径 存档 | help 命令 | quit 离庭"
 
 
 class Hearing:
@@ -151,6 +151,45 @@ class Hearing:
         names=[e[0] for e in self.case["events"]]
         return f"R{i+1} {self.case['docs'][i]}　{self.case['records'][i].words(names)}"
 
+    def record_index(self):
+        names = [e[0] for e in self.case["events"]]
+        lines = ["卷宗索引 · 只列涉及的事项，调阅后才能作为证据。"]
+        for i, fact in enumerate(self.case["records"]):
+            if fact.op in ("before", "next"):
+                topics = sorted((names[fact.a], names[fact.b]))
+                description = "两事顺序 · " + "、".join(topics)
+            else:
+                description = "单事钟点 · " + names[fact.a]
+            lines.append(f"R{i+1} {self.case['docs'][i]}　{description}")
+        return "\n".join(lines)
+
+    def review(self):
+        if not self.verdict:
+            return "本案尚未宣判，复核须在举证结束后查阅。"
+        c = self.case
+        records = c["records"]
+        for i, claim in enumerate(c["claims"]):
+            with_claim = possible(c["worlds"], [claim])
+            if not possible(with_claim, records):
+                break
+        else:
+            raise RuntimeError("case has no refutable statement")
+        for size in range(1, len(records)+1):
+            certificate = next((ids for ids in itertools.combinations(range(len(records)), size)
+                                if not possible(with_claim, [records[j] for j in ids])), None)
+            if certificate is not None:
+                break
+        names = [e[0] for e in c["events"]]
+        lines = [f"判后复核 · 应撤回 {claim_id(i)}　{claim.words(names)}",
+                 f"一组最短证据（{len(certificate)} 份）"]
+        lines.extend(self.record(j) for j in certificate)
+        lines.append("这组卷宗加上该证词，可行钟序为零。逐份撤去一卷：")
+        for j in certificate:
+            remaining = [records[k] for k in certificate if k != j]
+            witness = possible(with_claim, remaining)[0]
+            lines.append(f"撤去 R{j+1}，其余所列卷宗与证词容许：" + itinerary(c, witness))
+        return "\n".join(lines)
+
     def act(self, command):
         try:
             parts=shlex.split(command)
@@ -163,6 +202,8 @@ class Hearing:
         choices={f"W{i+1}":i for i in range(4)}
         docs={f"R{i+1}":i for i in range(len(self.case['records']))}
         statements={claim_id(i):i for i in range(8)}
+        if op=="review" and not args: return self.review()
+        if op=="index" and not args: return self.record_index()
         if op=="help": return help_text()
         if op=="board":
             return self.opening()+"\n"+"\n".join([self.witness(i) for i in sorted(self.asked)]+[
@@ -174,7 +215,7 @@ class Hearing:
             self.open_case()
             self.log.append(command)
             return self.opening()
-        if self.verdict:return "本案已封卷。board 查阅或 next 继续。"
+        if self.verdict:return "本案已封卷。board 查阅、review 复核或 next 继续。"
         if op=="ask" and len(args)==1 and args[0] in choices:
             i=choices[args[0]]
             self.asked.add(i)
@@ -210,7 +251,7 @@ class Hearing:
             self.verdict+=" 已达最短证据链。" if minimal else " 成立，但卷宗可以精简。"
         self.scores.append(score)
         self.verdict+=f" 本案 {score}/3 印。"
-        return self.verdict+("\n"+self.ending() if self.stage==3 else "\n输入 next 开新案。")
+        return self.verdict+("\n"+self.ending() if self.stage==3 else "\n输入 review 复核或 next 开新案。")
 
     def ending(self):
         s=sum(self.scores)
