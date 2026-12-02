@@ -13,14 +13,46 @@
   ],
   "project_path": "projects/street-both-ways--b50fa832--p12",
   "schema_version": "1.0",
-  "status": "reworking",
+  "status": "verified",
   "exploratory": false,
-  "review": [],
-  "version": "V1",
+  "review": "reviews/",
+  "version": "V3",
   "title_zh": "这条街可以倒读",
   "summary_zh": "沿同一条街往返阅读，先遇见谁、记住哪段证词会改变后文与结局。",
-  "source_commit": "4db616c78cfa3a4106e6a765dacec682ea48bf4d",
+  "source_commit": "ccdc06c52006641f615717e6a0bdf3ae56200b94",
   "instructions": "README.md",
   "evidence_path": "evidence",
-  "review_path": "reviews"
+  "review_path": "reviews",
+  "run": "README.md",
+  "demo": "index.html",
+  "reviews": [
+    {
+      "reviewer": "/root/r_visual",
+      "role": "experience",
+      "report": "reviews/experience.md",
+      "code_commit": "4db616c78cfa3a4106e6a765dacec682ea48bf4d"
+    }
+  ],
+  "final_recheck": {
+    "reviewer": "/root/interactive_release",
+    "report": "reviews/final.md",
+    "code_commit": "ccdc06c52006641f615717e6a0bdf3ae56200b94"
+  },
+  "references": [
+    {
+      "title": "Brian Bilston · Refugees",
+      "url": "https://brianbilston.com/2016/03/23/refugees/",
+      "observed": "作品明确邀请读者由下往上再读一次，同一组诗行因此改变立场。这里借用读序改变意义的形式，人物、语句与主题全部原创。"
+    },
+    {
+      "title": "Zarfhome · Meanwhile",
+      "url": "https://zarfhome.com/press/meanwhile.html",
+      "observed": "数字改编以可滚动画布表现原作纸页标签间的路径，支持 VoiceOver 朗读全部格子和选项；可寻找同时适合视觉与线性阅读的路线。"
+    },
+    {
+      "title": "Tender Claws · Pry",
+      "url": "https://tenderclaws.com/pry",
+      "observed": "将视频、声音与文本结合，让阅读动作逐层发现隐藏叙事。本作把翻看的对象限制为三件可用文字描述的街头物品。"
+    }
+  ]
 }

@@ -13,14 +13,51 @@
   ],
   "project_path": "projects/ocr-jury--b50fa832--p16",
   "schema_version": "1.0",
-  "status": "under_review",
+  "status": "verified",
   "exploratory": false,
-  "review": [],
+  "review": "reviews/",
   "version": "V3",
   "title_zh": "异读校本",
   "summary_zh": "用本地训练的字符误差模型合并多份 OCR 识读结果，呈现原文出处和不确定性。",
   "source_commit": "ae4e06cddb776710924cc88531f8f09b9e7ee8da",
   "instructions": "README.md",
   "evidence_path": "evidence",
-  "review_path": "reviews"
+  "review_path": "reviews",
+  "run": "README.md",
+  "demo": "evidence/crop-audit.json",
+  "reviews": [
+    {
+      "reviewer": "/root/r_media",
+      "role": "acceptance",
+      "report": "reviews/acceptance.md",
+      "code_commit": "f04650be7e3793a89c9349723e9d541e8ffe10eb"
+    }
+  ],
+  "final_recheck": {
+    "reviewer": "/root/file_release",
+    "report": "reviews/final.md",
+    "code_commit": "ae4e06cddb776710924cc88531f8f09b9e7ee8da"
+  },
+  "references": [
+    {
+      "name": "OCR-D 工作流",
+      "url": "https://ocr-d.de/en/workflows",
+      "observation": "步骤 15/16 已列出多路字符对齐、投票、模型后校正与文件组要求，提供真实替代流程。"
+    },
+    {
+      "name": "Dong 与 Smith，ACL 2018",
+      "url": "https://aclanthology.org/P18-1220/",
+      "observation": "作者用多输入注意力合并异文，在报纸与书籍上评测有/无人工训练，实证已有多路校正。"
+    },
+    {
+      "name": "OCR-D 质量评估规范",
+      "url": "https://ocr-d.de/en/spec/ocrd_eval",
+      "observation": "要求代表性人工真值，并说明字符/词错误率的编辑距离定义，适合明确测量基线。"
+    }
+  ],
+  "demand_evidence": {
+    "source": "OCR-D 工作流",
+    "url": "https://ocr-d.de/en/workflows",
+    "observation": "步骤 15/16 已列出多路字符对齐、投票、模型后校正与文件组要求，提供真实替代流程。"
+  }
 }

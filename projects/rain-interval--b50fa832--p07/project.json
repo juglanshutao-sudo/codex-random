@@ -13,14 +13,61 @@
   ],
   "project_path": "projects/rain-interval--b50fa832--p07",
   "schema_version": "1.0",
-  "status": "under_review",
+  "status": "verified",
   "exploratory": true,
-  "review": [],
+  "review": "reviews/",
   "version": "V3",
   "title_zh": "雨落何时",
   "summary_zh": "根据翻斗时间、斗容和强度上限，求每个时间窗可行降水量的上下界。",
   "source_commit": "5063aac6d34e4b4a91d3e99518f662636e14ad9d",
   "evidence_path": "evidence",
   "instructions": "README.md",
-  "review_path": "reviews"
+  "review_path": "reviews",
+  "run": "README.md",
+  "demo": "results/identification.png",
+  "reviews": [
+    {
+      "reviewer": "/root/r_sources",
+      "role": "sources",
+      "report": "reviews/sources.md",
+      "code_commit": "d79daac0bc3ade0994dccf04f8c4c4c1487ba0df"
+    },
+    {
+      "reviewer": "/root/r_method",
+      "role": "method",
+      "report": "reviews/method.md",
+      "code_commit": "d79daac0bc3ade0994dccf04f8c4c4c1487ba0df"
+    },
+    {
+      "reviewer": "/root/r_repro",
+      "role": "reproduction",
+      "report": "reviews/reproduction.md",
+      "code_commit": "d79daac0bc3ade0994dccf04f8c4c4c1487ba0df"
+    }
+  ],
+  "final_recheck": {
+    "reviewer": "/root/science_release",
+    "report": "reviews/final.md",
+    "code_commit": "5063aac6d34e4b4a91d3e99518f662636e14ad9d"
+  },
+  "references": [
+    {
+      "title": "Stagnaro et al., Performance of post-processing algorithms for rainfall intensity",
+      "url": "https://amt.copernicus.org/articles/9/5699/2016/",
+      "observed": "Eight events with a reference drop counter compare time-of-tip postprocessing and bucket counts; the authors distinguish sampling and mechanical error regimes.",
+      "gap": "Empirical reconstruction error is different from bounds on every physically feasible bin volume conditioned on the same tips."
+    },
+    {
+      "title": "Effect of the Resolution of Tipping-Bucket Rain Gauge and Calculation Method on Rainfall Intensities in an Andean Mountain Gradient",
+      "url": "https://www.mdpi.com/2073-4441/8/11/534",
+      "observed": "Tests instrument resolution, aggregation and intensity calculation against a reference disdrometer and discusses cumulative-curve interpolation.",
+      "gap": "Its interpolation outputs provide point-estimate baselines for the proposed identified intervals."
+    },
+    {
+      "title": "Dunkerley, Judging Rainfall Intensity from Inter-Tip Times",
+      "url": "https://www.mdpi.com/2073-4441/16/7/998",
+      "observed": "Co-located gauge measurements and controlled tests show timing perturbations from syphon cycling.",
+      "gap": "Sets a concrete boundary beyond which an ideal-bucket envelope should not be interpreted as a physical guarantee."
+    }
+  ]
 }

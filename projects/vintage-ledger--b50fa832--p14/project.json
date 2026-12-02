@@ -13,14 +13,51 @@
   ],
   "project_path": "projects/vintage-ledger--b50fa832--p14",
   "schema_version": "1.0",
-  "status": "reworking",
+  "status": "verified",
   "exploratory": false,
-  "review": [],
-  "version": "V1",
+  "review": "reviews/",
+  "version": "V3",
   "title_zh": "旧数重算",
   "summary_zh": "按发布日期还原当时可见的统计序列，追查修订如何改变报告。",
-  "source_commit": "88c34b0aa3b066c88eef92f59bccbb05f2ff34b2",
+  "source_commit": "ccdc06c52006641f615717e6a0bdf3ae56200b94",
   "instructions": "README.md",
   "evidence_path": "evidence",
-  "review_path": "reviews"
+  "review_path": "reviews",
+  "run": "README.md",
+  "demo": "evidence/v3-workbook-audit.txt",
+  "reviews": [
+    {
+      "reviewer": "/root/r_systems",
+      "role": "acceptance",
+      "report": "reviews/acceptance.md",
+      "code_commit": "88c34b0aa3b066c88eef92f59bccbb05f2ff34b2"
+    }
+  ],
+  "final_recheck": {
+    "reviewer": "/root/release_vintage",
+    "report": "reviews/final.md",
+    "code_commit": "ccdc06c52006641f615717e6a0bdf3ae56200b94"
+  },
+  "references": [
+    {
+      "name": "圣路易斯联储 ALFRED 下载指南",
+      "url": "https://alfred.stlouisfed.org/help/downloaddata",
+      "observation": "观察日为行、vintage date 为列，可取某个历史日可得的所有值或仅当日发布/修订的数据。"
+    },
+    {
+      "name": "XTDB 的时间模型",
+      "url": "https://docs.xtdb.com/about/time-in-xtdb.html",
+      "observation": "区分系统获知的时间和现实有效时间，能处理更正。此候选把外部发布日期单独保存，避免与本地导入时间混淆。"
+    },
+    {
+      "name": "Dolt 数据差异",
+      "url": "https://www.dolthub.com/docs/concepts/dolt/git/diff/",
+      "observation": "有主键时能识别行修改，并输出表格/SQL；无主键时更新会表现为删除加插入。"
+    }
+  ],
+  "demand_evidence": {
+    "source": "圣路易斯联储 ALFRED 下载指南",
+    "url": "https://alfred.stlouisfed.org/help/downloaddata",
+    "observation": "观察日为行、vintage date 为列，可取某个历史日可得的所有值或仅当日发布/修订的数据。"
+  }
 }
