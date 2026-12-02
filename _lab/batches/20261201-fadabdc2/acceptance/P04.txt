@@ -1,0 +1,14 @@
+P04  Particle Order
+Git commit f603172a7f9157837cb4d6e72f7178122c4fdcf4
+
+$ python -B verify.py
+......
+----------------------------------------------------------------------
+Ran 6 tests in 12.836s
+
+OK
+exit 0
+
+$ python -B stress_audit.py
+Verified every forecast calibration, six independent quadrature references and all phase contrasts.
+exit 0

@@ -1,0 +1,29 @@
+{
+  "format": "rational-lantern/next-1",
+  "interval": "[-3,5/2)",
+  "minimum": {
+    "format": "rational-lantern/1",
+    "interval": "[-3,5/2)",
+    "runs": [],
+    "result": {
+      "witness": "0",
+      "denominator": "1",
+      "numerators": [
+        "-3",
+        "2"
+      ]
+    },
+    "proof": {
+      "kind": "integers"
+    }
+  },
+  "result": {
+    "denominator": "2",
+    "first": "-5",
+    "last": "3",
+    "step": "2"
+  },
+  "proof": {
+    "kind": "half-integers"
+  }
+}

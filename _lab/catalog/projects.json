@@ -152,6 +152,21 @@
     "path": "amber-vault--b7f31--p09"
   },
   {
+    "title": "Aperture Card",
+    "summary": "对FITS图像进行亚像元面积加权孔径积分、圆环稳健背景估计，单列截边和缺测面积并输出每源测量账单",
+    "category": "C",
+    "status": "已完成",
+    "source": "aperture-card--fadabdc2--p05/project.json",
+    "source_sha256": "3198c37e730d6c44e9294369308cbffd366b919c7c30ba5112b21f10c751f0ab",
+    "project_id": "20261201-fadabdc2-P05",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "evidence/observation-checks.png",
+    "run": "python3 -B aperture_card.py examples/wfpc2.fits examples/wfpc2.csv --hdu 1",
+    "batch_id": "20261201-fadabdc2",
+    "path": "aperture-card--fadabdc2--p05"
+  },
+  {
     "title": "弯心 · 雁岭能量赛",
     "summary": "两辆车走完全相同的 1.662 公里。你负责决定八个区段怎样用电：弯前开强推，可能很快又要踩刹车；把电留给出口直道，也许更划算。冲线时电池里必须还有 **400 kJ**，圈时才能计入合格成绩。",
     "category": "历史",
@@ -1048,6 +1063,21 @@
     "path": "capture-band--c714--p02"
   },
   {
+    "title": "Carbon Chorus",
+    "summary": "带领笔、迟滞跟随和擦除记忆的多声部运动，在原创分镜时间线上生成连续影像",
+    "category": "A",
+    "status": "已完成",
+    "source": "carbon-chorus--fadabdc2--p10/project.json",
+    "source_sha256": "77a1b0c0461fa4ce8789cf9d100157eba97a82d3bc718ef801ffdcb89909ef29",
+    "project_id": "20261201-fadabdc2-P10",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "evidence/edition/carbon-chorus.mp4",
+    "run": "python3 -B render.py --seed 619 --width 768 --fps 24 --out edition",
+    "batch_id": "20261201-fadabdc2",
+    "path": "carbon-chorus--fadabdc2--p10"
+  },
+  {
     "title": "Carbon Rosette · 复写花盘",
     "summary": "以多边形半平面反射追踪叠层来源，反演每个针孔穿透的原始位置并排印",
     "category": "A",
@@ -1623,6 +1653,21 @@
     "path": "competing-clocks--d87c50--p04"
   },
   {
+    "title": "Concert Page",
+    "summary": "跟踪part与staff的transpose半音及八度变化，解析复调时间游标与和弦，将声部书写音转换成可追溯实音",
+    "category": "C",
+    "status": "已完成",
+    "source": "concert-page--fadabdc2--p08/project.json",
+    "source_sha256": "096bbbf113a93dcf6b84ff9ac0cfabc70e6a7d94546af44764f21bace80b641a",
+    "project_id": "20261201-fadabdc2-P08",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "evidence/octave-events.csv",
+    "run": "python3 -B concert_page.py examples/octave-desk.musicxml",
+    "batch_id": "20261201-fadabdc2",
+    "path": "concert-page--fadabdc2--p08"
+  },
+  {
     "title": "资源拥塞排程 · Congestion Calendar",
     "summary": "串行排程在资源拥塞与剩余关键链排序之间切换，与固定规则及小规模精确解比较",
     "category": "F",
@@ -1794,6 +1839,21 @@
       "Course Crate"
     ],
     "path": "course-crate--7c41--p07"
+  },
+  {
+    "title": "Cover Clause",
+    "summary": "含无关项的素蕴含项生成与精确加权集合覆盖，输出等价性或反例",
+    "category": "G",
+    "status": "已完成",
+    "source": "cover-clause--fadabdc2--p12/project.json",
+    "source_sha256": "d400e8d095e76632442e4c5b67df7dfdb46d8367daff0fb332ec82af0d65bf27",
+    "project_id": "20261201-fadabdc2-P12",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "evidence/four-covers-profile.txt",
+    "run": "python3 -B cover_clause.py profile examples/four-covers.json evidence/four-covers.proof.json",
+    "batch_id": "20261201-fadabdc2",
+    "path": "cover-clause--fadabdc2--p12"
   },
   {
     "title": "地类流转账",
@@ -4332,6 +4392,21 @@
     "path": "invite-ledger--d87c50--p07"
   },
   {
+    "title": "Issue Clock",
+    "summary": "在多周期单发射模型上计算依赖就绪与操作延时，精确小图调度及逐周期重放校验",
+    "category": "G",
+    "status": "已完成",
+    "source": "issue-clock--fadabdc2--p03/project.json",
+    "source_sha256": "7639737d95c4f6ccc6c4fbf7ffe2ad8ede2f21908159a42537168b63c00521de",
+    "project_id": "20261201-fadabdc2-P03",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "docs/hard-budget.md",
+    "run": "python3 -B issue_clock.py query examples/tradeoff.json --cap 3 --resources examples/shared-unit.json",
+    "batch_id": "20261201-fadabdc2",
+    "path": "issue-clock--fadabdc2--p03"
+  },
+  {
     "title": "Join Quota",
     "summary": "按复合键分别聚合并精确计算乘积，再用数据库实际连接复核",
     "category": "C",
@@ -4518,6 +4593,21 @@
     "run": "python3 knot_margin.py my-leaf --recipe samples/a5/edition.json",
     "batch_id": "20261201-c79237b0b4",
     "path": "knot-margin--c792--p11"
+  },
+  {
+    "title": "Knotfolio",
+    "summary": "读取Artin辫群生成元序列，以逐交叉编译跟踪股线身份、上下关系和逆向解编",
+    "category": "D",
+    "status": "已完成",
+    "source": "knotfolio--fadabdc2--p16/project.json",
+    "source_sha256": "fb2975dc3ffb292fe0846c77ec82d73f44cdda60d10b4aff2e1a2224c4ba9317",
+    "project_id": "20261201-fadabdc2-P16",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "evidence/undertow-make.pdf",
+    "run": "python3 -B knotfolio.py examples/undertow.json undertow-packet",
+    "batch_id": "20261201-fadabdc2",
+    "path": "knotfolio--fadabdc2--p16"
   },
   {
     "title": "标注交换图谱",
@@ -5133,6 +5223,21 @@
     "path": "marc-folio--e903cee0--p10"
   },
   {
+    "title": "Margin Anchor",
+    "summary": "解析W3C文本引用与位置选择器，在新文本中结合引文、前后文和原位置发现唯一、歧义及失落项",
+    "category": "C",
+    "status": "已完成",
+    "source": "margin-anchor--fadabdc2--p06/project.json",
+    "source_sha256": "09117f741b461600482a552117586517622d8b238de43f1bfe4e55e2465ddeca",
+    "project_id": "20261201-fadabdc2-P06",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "evidence/adjudicated-page.json",
+    "run": "python3 -B margin_anchor.py export evidence/gettysburg-adjudicated.json --out adjudicated.json",
+    "batch_id": "20261201-fadabdc2",
+    "path": "margin-anchor--fadabdc2--p06"
+  },
+  {
     "title": "Margin Compass",
     "summary": "从已知角度的原创合成文档拟合投影特征回归，隔离留出字体或布局，重新渲染已确认纠偏图",
     "category": "E",
@@ -5735,6 +5840,21 @@
     "path": "oddweight-archive"
   },
   {
+    "title": "Office Interval",
+    "summary": "用真实温湿光照CO2传感器序列训练标准化分类器，时间分离校准和评估，逐项解释与反馈可重训",
+    "category": "E",
+    "status": "已完成",
+    "source": "office-interval--fadabdc2--p11/project.json",
+    "source_sha256": "e3e380ed939813985ad33a47eb97ed1aa765a634dd684a2047d7b4dd35441dfe",
+    "project_id": "20261201-fadabdc2-P11",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "evidence/diagnostics/comparison.json",
+    "run": "python3 -B office.py diagnose --out diagnostic-run",
+    "batch_id": "20261201-fadabdc2",
+    "path": "office-interval--fadabdc2--p11"
+  },
+  {
     "title": "Ogg Stitch",
     "summary": "按序列号、分段表和 continuation 状态重建包，核验页 CRC 与序号",
     "category": "C",
@@ -6049,6 +6169,21 @@
     "path": "parse-terrace--68f0cdf3--p13"
   },
   {
+    "title": "Particle Order",
+    "summary": "分层、系统和多项重采样与解析方差及卡尔曼温度模型对照",
+    "category": "F",
+    "status": "已完成",
+    "source": "particle-order--fadabdc2--p04/project.json",
+    "source_sha256": "229852a3989700d7d84c7c19ede6d1ee78d5806f123f29bcee75d2b95625a025",
+    "project_id": "20261201-fadabdc2-P04",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "docs/phase-bridge.md",
+    "run": "python3 -B verify.py",
+    "batch_id": "20261201-fadabdc2",
+    "path": "particle-order--fadabdc2--p04"
+  },
+  {
     "title": "Partner Witness · 查一对人能否出现在稳定匹配里",
     "summary": "移除指定对后由两端诱发双边截断、解剩余实例、回填并核验阻挡对，输出完整可行伴侣图",
     "category": "G",
@@ -6092,6 +6227,21 @@
     "run": "python passage.py mountain --profile examples/shoulder.csv --seconds 12 --relief 35 --audition 1 3",
     "batch_id": "20261201-62de97",
     "path": "passage-altitude--62de97--p10"
+  },
+  {
+    "title": "Passage Clock",
+    "summary": "精确有理递推与(I−Q)数值解交叉验证，比较有偏、滞留和跨势垒链的蒙特卡洛漏检",
+    "category": "F",
+    "status": "已完成",
+    "source": "passage-clock--fadabdc2--p01/project.json",
+    "source_sha256": "a3b21301be9d98f3fe8276db489f5681225d6b95b3b81689fe9ba4ac6ab29b52",
+    "project_id": "20261201-fadabdc2-P01",
+    "version": "V4",
+    "review": "docs/review.md",
+    "demo": "docs/conditioned-results.md",
+    "run": "python3 -B conditioned.py --config study.json --out reproduced",
+    "batch_id": "20261201-fadabdc2",
+    "path": "passage-clock--fadabdc2--p01"
   },
   {
     "title": "听音还原旋钮",
@@ -6699,6 +6849,21 @@
     "run": "bash verify.sh",
     "batch_id": "20261201-2cf221aeab",
     "path": "preservetrace--2cf221aeab--p07"
+  },
+  {
+    "title": "Press Trace",
+    "summary": "在直线或分段轨迹上求同时刻最小间距与最近相遇时间并生成走位图",
+    "category": "D",
+    "status": "已完成",
+    "source": "press-trace--fadabdc2--p13/project.json",
+    "source_sha256": "88b21221fdc9fc6ab66af6454908885018f17acfdb05bf690a7151461d04b152",
+    "project_id": "20261201-fadabdc2-P13",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "evidence/long-route.pdf",
+    "run": "python3 -B press_trace.py rehearse examples/exchange.json --count 3.5",
+    "batch_id": "20261201-fadabdc2",
+    "path": "press-trace--fadabdc2--p13"
   },
   {
     "title": "折光邮局 · Prism Post",
@@ -8331,6 +8496,21 @@
     "path": "proof-loom--c714--p10"
   },
   {
+    "title": "Proof of Weights",
+    "summary": "席位偏好按可观察的排序投票结算，利用已知表决逐步排除假设和结盟",
+    "category": "B",
+    "status": "已完成",
+    "source": "proof-of-weights--fadabdc2--p15/project.json",
+    "source_sha256": "bf69fa9e73fba1172e90649cc07993a5a5fc8df54c8a889fe60884c3dda1f39b",
+    "project_id": "20261201-fadabdc2-P15",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "evidence/desktop-proof.png",
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261201-fadabdc2",
+    "path": "proof-of-weights--fadabdc2--p15"
+  },
+  {
     "title": "Pulse Sieve",
     "summary": "比较非均匀傅里叶峰和浮动均值最小二乘谱对日混叠的识别",
     "category": "F",
@@ -8743,6 +8923,21 @@
     "path": "ratio-foundry--f33702--p14"
   },
   {
+    "title": "Rational Lantern",
+    "summary": "以Stern–Brocot与连分数批跃搜索开闭端点和有符号区间，输出相邻Farey界作为最优性证据",
+    "category": "G",
+    "status": "已完成",
+    "source": "rational-lantern--fadabdc2--p14/project.json",
+    "source_sha256": "c4a21975edf477965fbeb8f7a0b3e720ff90b8ef3b5ffa81610ffeda4132ffc3",
+    "project_id": "20261201-fadabdc2-P14",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "evidence/pi-trace.txt",
+    "run": "python3 -B lantern.py next '[3.1415925,3.1415935)'",
+    "batch_id": "20261201-fadabdc2",
+    "path": "rational-lantern--fadabdc2--p14"
+  },
+  {
     "title": "电台文字校样 · RDS Typesetter",
     "summary": "按 PI、地址、A/B 切换和 CR 管理 RadioText 缓冲，显示每字符来源及缺段，导出经核对的消息",
     "category": "C",
@@ -8815,6 +9010,21 @@
     "run": "python3 -B reedmap.py probe example/reeds.json 75 71",
     "batch_id": "20261201-e9485e",
     "path": "reed-map--e9485e--p08"
+  },
+  {
+    "title": "Reedline",
+    "summary": "按Fanorona交叉点邻接与成排吃子规则，逐段约束禁止重复方向/回点，构建策略对弈与可重放残局",
+    "category": "B",
+    "status": "已完成",
+    "source": "reedline--fadabdc2--p09/project.json",
+    "source_sha256": "0b7792b43e7d0e2fd06327c0e3f0eed55b9dc7017199d6273e4bfc9db44fcbbf",
+    "project_id": "20261201-fadabdc2-P09",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "evidence/mobile-choice-360.png",
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261201-fadabdc2",
+    "path": "reedline--fadabdc2--p09"
   },
   {
     "title": "礁盘围界",
@@ -10834,6 +11044,21 @@
       "Stage Ruler"
     ],
     "path": "stage-ruler--7c41--p08"
+  },
+  {
+    "title": "Standby Book",
+    "summary": "解释预等、动作、后等和自动继续/自动跟随触发语义，分别传播已知时间与待手动GO的相对时间",
+    "category": "C",
+    "status": "已完成",
+    "source": "standby-book--fadabdc2--p07/project.json",
+    "source_sha256": "33b9ef39a27b5e2a5cd6abcd24455a5b89460d1226bd36dd2e5e842881a7ef50",
+    "project_id": "20261201-fadabdc2-P07",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "evidence/calling-sheet.csv",
+    "run": "python3 -B standby.py run examples/platform.csv --calls examples/calls-partial.csv",
+    "batch_id": "20261201-fadabdc2",
+    "path": "standby-book--fadabdc2--p07"
   },
   {
     "title": "晶体环表 · star-section-ledger",
@@ -12915,6 +13140,21 @@
       "回放"
     ],
     "path": "wick-press--4326--p16"
+  },
+  {
+    "title": "Window Gauge",
+    "summary": "跨时间层的有期限蓄水池与合并蓄水池、周期采样等槽位对照，以精确窗口秩核验",
+    "category": "G",
+    "status": "已完成",
+    "source": "window-gauge--fadabdc2--p02/project.json",
+    "source_sha256": "f09ea29a9fd7307888f826c275ce71dc947a13e90a4d9d1514b20712352e65b8",
+    "project_id": "20261201-fadabdc2-P02",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "docs/resonance-results.md",
+    "run": "python3 -B run.py replay examples/step.csv --widths 19,37,64 --every 7 --pane 16 --budget 4 --seed 5",
+    "batch_id": "20261201-fadabdc2",
+    "path": "window-gauge--fadabdc2--p02"
   },
   {
     "title": "侧台道具预置簿",

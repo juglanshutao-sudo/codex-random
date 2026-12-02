@@ -1,0 +1,75 @@
+{
+  "version": "2.0",
+  "seed": 619,
+  "width": 768,
+  "height": 432,
+  "fps": 24,
+  "frames": 528,
+  "duration_seconds": 22,
+  "audio": "Original mono score, 24 kHz",
+  "score": [
+    {
+      "start": 0,
+      "end": 4,
+      "movement": "Call"
+    },
+    {
+      "start": 4,
+      "end": 10,
+      "movement": "Assembly"
+    },
+    {
+      "start": 10,
+      "end": 16,
+      "movement": "Compression"
+    },
+    {
+      "start": 16,
+      "end": 22,
+      "movement": "Transfer"
+    }
+  ],
+  "stills": {
+    "call": {
+      "frame": 72,
+      "seconds": 3.0,
+      "raw_sha256": "4c5c6b160670193bc4867298aa911cd308d0967cfbf8201f3fbe7aca6705d323",
+      "decoded_sha256": "21088b224ba3160a5e6745aeb056b1f73143fda36fef018761f2a14cd95bd924",
+      "fraction_below_180": 0.002692,
+      "fraction_below_210": 0.004672
+    },
+    "assembly": {
+      "frame": 216,
+      "seconds": 9.0,
+      "raw_sha256": "9ee1bff781f7c74d32ca203361ba82c148938c9ccc7991b6128de0a504ef4aad",
+      "decoded_sha256": "71b16c9da194616661a7dad1649b34f114a67d167a6d7708d440d6e32ca4fe32",
+      "fraction_below_180": 0.048286,
+      "fraction_below_210": 0.080696
+    },
+    "compression": {
+      "frame": 372,
+      "seconds": 15.5,
+      "raw_sha256": "61bcc79303bdee755c3466e30d374c6767c401496ed73e0a2350d50cd8e54815",
+      "decoded_sha256": "a9714da1d35a873e23e367d9af89ed9759b9f8290e7728e708bb377d2af64c79",
+      "fraction_below_180": 0.126359,
+      "fraction_below_210": 0.1684
+    },
+    "erasure": {
+      "frame": 441,
+      "seconds": 18.375,
+      "raw_sha256": "3347bdd86a7db1b2583a7b7f6e29eb134ac19a928e8f9676aa07feb676598f07",
+      "decoded_sha256": "2c3e8d7fca50ae1dc956ad588e5f54d108eefbcb7cfad4ccbb51c934886b993c",
+      "fraction_below_180": 0.047134,
+      "fraction_below_210": 0.135522
+    },
+    "reply": {
+      "frame": 522,
+      "seconds": 21.75,
+      "raw_sha256": "7ab384ad7532771332ec853e4c4df4ed279d0e6f16d0aae3b03edf55b747e2fb",
+      "decoded_sha256": "d91920c7721d8483fec6ccdc1c73ad69d036968f76af2313b5548f8591c0a80a",
+      "fraction_below_180": 0.016216,
+      "fraction_below_210": 0.127459
+    }
+  },
+  "movie_sha256": "3c7ecba3f9c40d8a2e6281f85e61a4fad735f36e00e66f2836b37cc0b3377b57"
+}

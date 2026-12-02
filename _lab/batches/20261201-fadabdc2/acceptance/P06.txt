@@ -1,0 +1,12 @@
+P06  Margin Anchor
+Git commit 7694e6a7ed67afd0d3298a7b9e48ee286b58391f
+
+$ python -B verify.py
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.006s
+
+OK
+V0 cases replayed; two real editions, two confirmed targets, one lost quote, one contextual mismatch; unchanged-revision round trip and no-clobber checks passed.
+Editorial replay confirmed [153, 178); byte-altered snapshots, edited note and duplicate receipts rejected without partial output.
+exit 0

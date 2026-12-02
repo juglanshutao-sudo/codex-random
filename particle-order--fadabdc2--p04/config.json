@@ -1,0 +1,10 @@
+{
+  "seed": 20261201, "fixture_sizes": [16, 64, 256], "fixture_repeats": 2048,
+  "particle_counts": [16, 64], "paths": 48, "steps": 48, "bootstrap_repeats": 2000,
+  "mean": 20.0, "prior_sd": 0.5, "phi": 0.9,
+  "regimes": [
+    {"name": "quiet", "q": 0.15, "r": 0.8, "gap": []},
+    {"name": "precise", "q": 0.55, "r": 0.2, "gap": []},
+    {"name": "dropout", "q": 0.35, "r": 0.5, "gap": [17,28]}
+  ]
+}
