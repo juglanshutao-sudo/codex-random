@@ -1,0 +1,107 @@
+{
+  "profile": [
+    {
+      "core": "Training core",
+      "sample_id": "S12",
+      "depth_cm": "12",
+      "prep_id": "A",
+      "taxon": "Pinus",
+      "metric": "percent",
+      "value": "50",
+      "unit": "%",
+      "status": "ok"
+    },
+    {
+      "core": "Training core",
+      "sample_id": "S12",
+      "depth_cm": "12",
+      "prep_id": "A",
+      "taxon": "Pinus",
+      "metric": "concentration",
+      "value": "25000",
+      "unit": "grains/cm3",
+      "status": "ok"
+    }
+  ],
+  "audit": {
+    "core": "Training core",
+    "sample_id": "S12",
+    "depth_cm": "12",
+    "prep_id": "A",
+    "taxon": "Pinus",
+    "in_sum": "1",
+    "target_count": "100",
+    "pollen_sum": "200",
+    "observed_markers": "40",
+    "batch_id": "L20",
+    "mean_spores_per_tablet": "20000",
+    "tablets": "1",
+    "added_markers": "20000",
+    "volume_cm3": "2",
+    "scope_ids": "[\"r1\", \"r2\"]"
+  },
+  "scopes": [
+    {
+      "scope": "r1",
+      "slide": "slide-1",
+      "first_field": 1,
+      "last_field": 10,
+      "marker_count": "10",
+      "source": "scopes.csv:2",
+      "counts": [
+        {
+          "taxon": "Pinus",
+          "count": "60",
+          "in_sum": "1",
+          "definition": "Terrestrial pollen in this training sample",
+          "source": "counts.csv:2"
+        },
+        {
+          "taxon": "Betula",
+          "count": "40",
+          "in_sum": "1",
+          "definition": "Terrestrial pollen in this training sample",
+          "source": "counts.csv:3"
+        },
+        {
+          "taxon": "Cyperaceae",
+          "count": "30",
+          "in_sum": "0",
+          "definition": "Sedges excluded from this training sum",
+          "source": "counts.csv:4"
+        }
+      ]
+    },
+    {
+      "scope": "r2",
+      "slide": "slide-1",
+      "first_field": 11,
+      "last_field": 25,
+      "marker_count": "30",
+      "source": "scopes.csv:3",
+      "counts": [
+        {
+          "taxon": "Pinus",
+          "count": "40",
+          "in_sum": "1",
+          "definition": "Terrestrial pollen in this training sample",
+          "source": "counts.csv:5"
+        },
+        {
+          "taxon": "Betula",
+          "count": "60",
+          "in_sum": "1",
+          "definition": "Terrestrial pollen in this training sample",
+          "source": "counts.csv:6"
+        },
+        {
+          "taxon": "Cyperaceae",
+          "count": "20",
+          "in_sum": "0",
+          "definition": "Sedges excluded from this training sum",
+          "source": "counts.csv:7"
+        }
+      ]
+    }
+  ]
+}
