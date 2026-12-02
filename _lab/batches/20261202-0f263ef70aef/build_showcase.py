@@ -1,0 +1,52 @@
+"""Render this batch's portable exhibit from its registered scope and project metadata."""
+import html
+import json
+from pathlib import Path
+from urllib.parse import quote
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+BATCH = HERE.name
+SCOPE = json.loads((HERE / "candidates.json").read_text())["selected"]
+LABELS = dict(A="视觉作品", B="游戏", C="实用软件", D="创作工具", F="工程与科研", G="基础系统")
+GITHUB = f"https://github.com/juglanshutao-sudo/codex-random/tree/batch/{BATCH}/"
+esc = html.escape
+
+
+def project_entry(plan):
+    directory = ROOT / plan["directory"]
+    path = directory / "project.json"
+    if not path.is_file():
+        return ""
+    meta = json.loads(path.read_text())
+    prefix = "../../../" + quote(plan["directory"]) + "/"
+    demo = meta.get("demo", "")
+    extra = []
+    if isinstance(demo, str) and demo and (directory / demo).is_file():
+        label = "查看演示"
+        if demo.lower().endswith(".html"):
+            label = "打开作品"
+        extra.append((prefix + quote(demo), label))
+    if (directory / "index.html").is_file() and demo != "index.html":
+        extra.insert(0, (prefix + "index.html", "打开作品"))
+    external = GITHUB + quote(plan["directory"])
+    extra += [(external + "/README.md", "运行与源码"), (external + "/reviews", "独立审查")]
+    links = " ".join(f'<a href="{esc(url)}">{esc(label)}</a>' for url, label in extra)
+    title = meta.get("title") or meta.get("name") or plan["title"]
+    summary = meta.get("summary") or plan["action"]
+    return f'''<article data-category="{esc(plan['category'])}"><div class="slot">{esc(plan['slot'])}<span>{esc(LABELS[plan['category']])}</span></div><div class="copy"><h2>{esc(title)}</h2><p>{esc(summary)}</p><div class="links">{links}</div></div><div class="run"><span>{esc(meta['status'])}</span><code>{esc(str(meta['run']))}</code></div></article>'''
+
+
+def main():
+    rendered = [(plan, project_entry(plan)) for plan in SCOPE]
+    cats = dict.fromkeys(plan["category"] for plan, entry in rendered if entry)
+    filters = "".join(f'<button type="button" data-filter="{k}" aria-pressed="false">{v}</button>'
+                      for k, v in LABELS.items() if k in cats)
+    body = "\n".join(entry for _, entry in rendered)
+    template = (HERE / "showcase.template").read_text()
+    result = template.replace("@@BATCH@@", esc(BATCH)).replace("@@ENTRIES@@", body).replace("@@FILTERS@@", filters)
+    (HERE / "index.html").write_text(result)
+
+
+if __name__ == "__main__":
+    main()
