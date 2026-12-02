@@ -1,0 +1,21 @@
+{
+  "revision": 1,
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "tasks": [
+    {
+      "task_id": "dot-v4-decay-metadata-01",
+      "project_id": "20261201-a27f6d49-P11",
+      "evidence": "Independent CLI with bundled reference/noisy PCM files produced one broadband EDC column, clean EDT/T20/T30 approximately .600s, noisy EDT .60370897s with T20/T30 excluded. README and CLI label broadband, but project metadata overclaims per-frequency.",
+      "scope": "Only decay-room--a27f--p11/project.json mechanism wording. No algorithm changes; don't claim support for bands. Isolated branch, leave regeneration/merge to serial coordinator.",
+      "acceptance": "Only corrected wording about selected PCM channel, broadband Schroeder reverse energy integral and EDT/T20/T30 + noise limitations; parse JSON and preserve all other metadata."
+    },
+    {
+      "task_id": "dot-v4-hex-dialog-01",
+      "project_id": "20261201-c7149f02-P15",
+      "evidence": "Independent app execution opened Chart index, How to play, Could not open route, Review crossing; each dialog had a visible heading and lacked name association. Native AX not yet tested.",
+      "scope": "Only hex-courier--c714--p15/. Correct accessible naming all four modes, preserve behavior. Isolated branch, no main or shared catalog changes.",
+      "acceptance": "Real browser accessibility semantics, exact accessible name in all four cases, no keyboard/replay/import regression; if no real browser, report honestly and preserve review gate."
+    }
+  ],
+  "dispatch": "pending; no delivery yet"
+}
