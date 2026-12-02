@@ -1,0 +1,36 @@
+{
+  "reps_per_seed": 20,
+  "seeds": [
+    11
+  ],
+  "layouts": [
+    {
+      "label": "custom",
+      "gaps": [
+        0,
+        4,
+        3,
+        1
+      ],
+      "free_sites": 8,
+      "total_sites": 12,
+      "trials": 20,
+      "capacity_sites": 6,
+      "capacity_free_pct": 75.0,
+      "exact_sites": "16/3",
+      "exact_free_pct": 66.66666666666666,
+      "observed_sites": 5.5,
+      "observed_free_pct": 68.75,
+      "observed_ring_pct": 45.833333333333336,
+      "exact_ring_pct": 44.444444444444436,
+      "exact_acceptance_loss_sites": "2/3",
+      "observed_acceptance_loss_sites": 0.5,
+      "se_sites": 0.19867985355975654,
+      "mc_four_se_check": true,
+      "by_seed_sites": {
+        "11": 5.5
+      }
+    }
+  ],
+  "contrasts": []
+}
