@@ -1,0 +1,17 @@
+{
+  "project_id": "20261201-fd6c785e3e-P02",
+  "batch_id": "20261201-fd6c785e3e",
+  "title": "随停置信带 · Stopping Ledger",
+  "name": "stopping-ledger",
+  "category": "F",
+  "core_mechanism": "Invert a Bernoulli beta-mixture likelihood ratio and accumulate first-crossing mass on an absorbing count lattice.",
+  "version": "1.0",
+  "run": "python3 stopping.py risk --p .5",
+  "demo": "evidence/trajectory.csv",
+  "status": "in_review",
+  "research": true,
+  "experiment": "REPORT.md",
+  "iterations": "ITERATIONS.md",
+  "reproduce": "python3 experiment.py --out reproduced",
+  "tests": "python3 -m unittest -v"
+}
