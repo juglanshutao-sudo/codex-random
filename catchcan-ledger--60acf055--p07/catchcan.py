@@ -19,12 +19,13 @@ from core import low_group
 
 
 MEASURE_FIELDS = ("zone", "can_id", "volume_ml", "area_cm2", "run_min")
+DEPTH_FIELDS = ("depth_value", "depth_unit")
 SUMMARY_FIELDS = (
     "zone", "run_min", "valid_cans", "excluded_cans", "cohort", "mass_cans",
     "mean_depth_mm", "uniformity_pct", "rate_mm_h", "target_mm", "target_min", "quality",
 )
 LEDGER_FIELDS = (
-    "record", *MEASURE_FIELDS, "depth_mm", "quarter_weight", "half_weight", "excluded_because",
+    "record", *MEASURE_FIELDS, *DEPTH_FIELDS, "method", "depth_mm", "quarter_weight", "half_weight", "excluded_because",
 )
 
 
@@ -55,15 +56,61 @@ class Can:
     volume: str
     area: str
     runtime: Fraction
+    depth_value: str
+    depth_unit: str
+    method: str
     depth: Fraction | None
     reason: str
+
+
+def measure(row):
+    """Convert a single recorded measurement, preserving missing and zero."""
+    volume, area = (row.get(key, "") for key in ("volume_ml", "area_cm2"))
+    direct, unit = (row.get(key, "").strip() for key in DEPTH_FIELDS)
+    if direct or unit:
+        if volume.strip():
+            raise ValueError("two measurements: choose depth or volume")
+        if unit not in ("in", "mm"):
+            raise ValueError("depth_unit must be mm or in")
+        try:
+            value = number(direct)
+            if value < 0:
+                raise ValueError()
+        except ValueError:
+            raise ValueError("invalid depth_value") from None
+        return value * (Fraction("25.4") if unit == "in" else 1), "direct"
+    issues = []
+    try:
+        volume = number(volume)
+        if volume < 0:
+            raise ValueError()
+    except ValueError:
+        issues.append("invalid volume_ml")
+    try:
+        area = number(area)
+        if area <= 0:
+            raise ValueError()
+    except ValueError:
+        issues.append("invalid area_cm2")
+    if issues:
+        if not row.get("volume_ml", "").strip() and not row.get("area_cm2", "").strip():
+            raise ValueError("missing measurement")
+        raise ValueError(", ".join(issues))
+    return 10 * volume / area, "volume"
 
 
 def load(raw):
     reader = csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
     header = next(reader, [])
-    if len(set(header)) != len(header) or not set(MEASURE_FIELDS).issubset(header):
-        raise ValueError("expected unique headers including " + ",".join(MEASURE_FIELDS))
+    required = {"zone", "can_id", "run_min"}
+    if len(set(header)) != len(header) or not required.issubset(header):
+        raise ValueError("expected unique headers including zone,can_id,run_min")
+    pairs = ({"volume_ml", "area_cm2"}, set(DEPTH_FIELDS))
+    for pair in pairs:
+        if pair.intersection(header) and not pair.issubset(header):
+            raise ValueError("incomplete measurement headers: use both " + ", ".join(sorted(pair)))
+    if not any(pair.issubset(header) for pair in pairs):
+        raise ValueError("include volume_ml,area_cm2 or depth_value,depth_unit")
     zones = defaultdict(list)
     times = {}
     identities = set()
@@ -88,22 +135,15 @@ def load(raw):
         if times.setdefault(zone, runtime) != runtime:
             raise ValueError(f"record {record}: conflicting run_min in zone {zone!r}; split distinct runs")
         reason = row.get("exclude_reason", "").strip()
-        depth = None
+        depth, method = None, ""
         if not reason:
-            problems = []
-            for field, strictly_positive in (("volume_ml", False), ("area_cm2", True)):
-                try:
-                    value = number(row[field])
-                    if value < 0 or (strictly_positive and value == 0):
-                        raise ValueError()
-                except ValueError:
-                    problems.append("invalid " + field)
-            if problems:
-                reason = ", ".join(problems)
-            else:
-                depth = 10 * number(row["volume_ml"]) / number(row["area_cm2"])
-        zones[zone].append(Can(record, zone, ident, row["volume_ml"], row["area_cm2"],
-                               runtime, depth, reason))
+            try:
+                depth, method = measure(row)
+            except ValueError as error:
+                reason = str(error)
+        zones[zone].append(Can(record, zone, ident, row.get("volume_ml", ""), row.get("area_cm2", ""),
+                               runtime, row.get("depth_value", ""), row.get("depth_unit", ""),
+                               method, depth, reason))
     if not zones:
         raise ValueError("the CSV contains no can records")
     return zones
@@ -149,7 +189,7 @@ def audit(zones, target):
         for c in cans:
             valid = c.depth is not None
             ledger.append(dict(zip(LEDGER_FIELDS, (
-                c.record, zone, c.ident, c.volume, c.area, runtime, c.depth,
+                c.record, zone, c.ident, c.volume, c.area, runtime, c.depth_value, c.depth_unit, c.method, c.depth,
                 str(weights[4][c.depth]) if valid else "",
                 str(weights[2][c.depth]) if valid else "", c.reason,
             ))))
@@ -218,11 +258,16 @@ def main(args=None):
             raise ValueError("target depth must be nonnegative")
         raw = options.csv.read_bytes()
         summary, ledger = audit(load(raw), target)
+        # This is the only calculation parameter absent from the original field sheet.
+        # Keep its accepted decimal spelling so the saved audit is directly replayable.
+        if target is not None:
+            for row in summary:
+                row["target_mm"] = options.target_mm.strip()
         if options.save:
             save_bundle(options.save, raw, summary, ledger)
     except (OSError, ValueError, csv.Error) as error:
         cli.exit(2, f"catchcan: {error}\n")
-    print("Catch-can audit" + (f"  |  target {display(target)} mm" if target is not None else ""))
+    print("Catch-can audit" + (f"  |  target {options.target_mm.strip()} mm" if target is not None else ""))
     report(summary, ledger, options.members)
     if options.save:
         print(f"\nSaved {options.save}")

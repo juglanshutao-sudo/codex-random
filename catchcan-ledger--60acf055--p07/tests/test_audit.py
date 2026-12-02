@@ -78,6 +78,48 @@ class AuditTests(unittest.TestCase):
             with self.subTest(suffix=suffix), self.assertRaisesRegex(ValueError, message):
                 load(HEADER + suffix)
 
+    def test_direct_inches_millimetres_and_volume_agree_at_cutoff(self):
+        rows, cans = fixture("ruler.csv", "6.35")
+        self.assertEqual([can["depth_mm"] for can in cans[1:4]], [F("6.35")] * 3)
+        self.assertEqual([can["method"] for can in cans[1:4]], ["direct", "direct", "volume"])
+        self.assertEqual([can["quarter_weight"] for can in cans[1:4]], ["1/6"] * 3)
+        self.assertEqual([can["half_weight"] for can in cans[1:4]], ["2/3"] * 3)
+        self.assertEqual(rows[1]["target_min"], 45)
+        self.assertIn("two measurements", cans[6]["excluded_because"])
+        self.assertIn("depth_unit", cans[7]["excluded_because"])
+        self.assertEqual(rows[0]["excluded_cans"], 2)
+
+    def test_depth_only_sheet_and_invalid_units(self):
+        header = b"zone,can_id,run_min,depth_value,depth_unit\n"
+        raw = header + b"a,1,30,.43,in\na,2,30,0,mm\na,3,30,-1,mm\na,4,30,10,cm\na,5,30,,mm\n"
+        summary, ledger = audit(load(raw), None)
+        self.assertEqual(ledger[0]["depth_mm"], F("10.922"))
+        self.assertEqual(ledger[0]["depth_value"], ".43")
+        self.assertEqual(ledger[1]["depth_mm"], 0)
+        self.assertTrue(all(can["excluded_because"] and can["depth_mm"] is None for can in ledger[2:]))
+        self.assertEqual(summary[0]["valid_cans"], 2)
+        with self.assertRaisesRegex(ValueError, "incomplete measurement headers"):
+            load(b"zone,can_id,run_min,depth_value\n")
+
+    def test_exact_target_archive_replay(self):
+        source = ROOT / "examples/cr660-reconstruction.csv"
+        for requested in ("6.3499996", ".0000001", ".1234567890123456789012345678901"):
+            with self.subTest(requested=requested), tempfile.TemporaryDirectory() as tmp:
+                tmp = Path(tmp)
+                def run(sheet, target, dest):
+                    return subprocess.run([sys.executable, "-B", str(ROOT / "catchcan.py"),
+                                           str(sheet), "--target-mm", target, "--save", str(dest)],
+                                          capture_output=True, text=True, check=True)
+                first = run(source, requested, tmp / "first.zip")
+                with zipfile.ZipFile(tmp / "first.zip") as archived:
+                    summary = list(csv.DictReader(io.StringIO(archived.read("summary.csv").decode())))
+                    stored = summary[0]["target_mm"]
+                    self.assertEqual(stored, requested)
+                    self.assertIn(f"target {requested} mm", first.stdout)
+                    (tmp / "input.csv").write_bytes(archived.read("source.csv"))
+                run(tmp / "input.csv", stored, tmp / "second.zip")
+                self.assertEqual((tmp / "first.zip").read_bytes(), (tmp / "second.zip").read_bytes())
+
     def test_cli_reopen_saved_input_and_report(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "site.csv"

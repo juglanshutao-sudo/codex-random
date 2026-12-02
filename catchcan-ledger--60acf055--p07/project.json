@@ -1,13 +1,13 @@
 {
   "title": "量雨罐账本 · Catch-can Ledger",
   "category": "C",
-  "mechanism": "逐罐将体积和罐口面积换算成水深，按精确分数对最低四分之一及最低一半的同值边界平分权重，逐区输出 DUlq、MU、施水率及目标运行时间。",
+  "mechanism": "逐罐将实测体积及罐口面积、毫米或英寸直读水深归一到毫米，按精确分数对最低四分之一及最低一半的同值边界平分权重，逐区输出 DUlq、MU、施水率及目标运行时间。",
   "status": "in_review",
   "batch_id": "20261201-60acf055",
   "slot": "P07",
-  "version": "V1",
+  "version": "V3",
   "entry": "catchcan.py",
-  "demo": "evidence/cli.txt",
+  "demo": "evidence/ruler-cli.txt",
   "review": "iterations.md",
   "owner": "/root/p07"
 }
