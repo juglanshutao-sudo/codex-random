@@ -1,0 +1,311 @@
+{
+  "base_main": "1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b",
+  "base_registry": "5575c47d66cf4774b8aad6b4a7868ba11846cab4",
+  "catalog_records": 1183,
+  "checked_slot_records": 1140,
+  "highest_prior_sequence": 1159,
+  "transaction_id": "b963ab70-f536-4a46-952f-864eb80b371e",
+  "selected": [
+    {
+      "slot": "P01",
+      "title": "Soliton Post",
+      "category": "F",
+      "experience": "发送带擦除的有限字节块并解码",
+      "mechanism": "按接收开销配对比较 LT 度分布，用 GF(2) 秩区分信息不足与剥离停滞",
+      "difference": "既有 RS 条带固定冗余，这里研究可持续生成的稀疏异或包",
+      "challenges": [
+        "配对损失",
+        "剥离停滞"
+      ],
+      "uncertainty": "小块度分布未必受益",
+      "validation": "恢复后逐字节比较及精确秩",
+      "requirements": "Python and controlled data",
+      "value": "研究",
+      "registry_matches": [
+        "registry/20261202-18dc73/P11.json",
+        "registry/20261202-3eeb2655/P05.json",
+        "registry/20261202-a9f31e/P13.json",
+        "projects/scene-eighths--3eeb--p05",
+        "rehearsal-sides--18dc73--p11",
+        "stripe-salvage--a9f31e--p13"
+      ]
+    },
+    {
+      "slot": "P02",
+      "title": "Sidelobe Ledger",
+      "category": "F",
+      "experience": "调整干涉覆盖与点源分离并复现实验",
+      "mechanism": "基于合成可见度的脏波束与 Högbom CLEAN 盲源恢复对照",
+      "difference": "既有光学与傅里叶可视化未衡量不完整合成孔径的盲源通量",
+      "challenges": [
+        "点源配对",
+        "混叠"
+      ],
+      "uncertainty": "稀疏采样能否恢复弱源",
+      "validation": "与已知天空逐源核对",
+      "requirements": "Python and controlled data",
+      "value": "研究",
+      "registry_matches": []
+    },
+    {
+      "slot": "P03",
+      "title": "Queue Toll",
+      "category": "F",
+      "experience": "回放同一批服务票据比较换队和静止策略",
+      "mechanism": "隐去服务时长，模拟有行走成本的换队并测逐人损益",
+      "difference": "既有 waiting-room-length 研究更新过程前向等待；本题比较可执行换队政策",
+      "challenges": [
+        "共同随机数",
+        "中途到队"
+      ],
+      "uncertainty": "平均改善可能掩盖尾部损失",
+      "validation": "逐人时间线与解析小例",
+      "requirements": "Python and controlled data",
+      "value": "研究",
+      "registry_matches": [
+        "registry/20261201-993475da/P04.json",
+        "registry/20261201-fen-781d/P02.json",
+        "projects/queue-glass--88bb--p04"
+      ]
+    },
+    {
+      "slot": "P04",
+      "title": "Pairwise Margin",
+      "category": "F",
+      "experience": "在缺失逐条配对时选择最能缩窄准确率的单元复查",
+      "mechanism": "带格容量约束的整数运输上下界，输出可行见证表，比较极小极大选格与最大对角基线",
+      "difference": "Raking Bench 用 IPF 拟合一个表；此处给可达范围并检验选查策略",
+      "challenges": [
+        "结构零",
+        "有整数间隙的可达域"
+      ],
+      "uncertainty": "极小极大选查的优势可能只在少数情形出现",
+      "validation": "小总体独立穷举所有边际、对照网络流",
+      "requirements": "Python and controlled data",
+      "value": "研究",
+      "registry_matches": [
+        "registry/20261201-c79237b0b4/P01.json",
+        "registry/20261201-ece7f16465/P11.json",
+        "registry/20261201-fd6c785e3e/P14.json",
+        "raking-bench--c792--p01"
+      ]
+    },
+    {
+      "slot": "P05",
+      "title": "Return Bus",
+      "category": "C",
+      "experience": "编译并试听多嘉宾无自返的总线方案",
+      "mechanism": "以有向图传播增益与路径证据，检出重复/间接自返和缺失",
+      "difference": "与剪辑响度/DMX工具区别在于多输出路径的隔离验证",
+      "challenges": [
+        "通路抵消",
+        "音频对齐"
+      ],
+      "uncertainty": "多级 AUX 隐藏自返",
+      "validation": "注入分通道脉冲检查每个输出",
+      "requirements": "local input fixtures and documented interpreter or toolchain",
+      "value": "实际工作流",
+      "registry_matches": []
+    },
+    {
+      "slot": "P06",
+      "title": "Turn Rest",
+      "category": "C",
+      "experience": "从 MusicXML 挑选可翻谱的页割",
+      "mechanism": "合并多声部活动与变速时间，再全局优化分页",
+      "difference": "MeterWalk 核查小节时值，Pedal Ledger 转录 MIDI；本题找翻页窗口",
+      "challenges": [
+        "多谱表",
+        "速度积分"
+      ],
+      "uncertainty": "跨线延音会消除表面空档",
+      "validation": "对照手算与回读导出谱",
+      "requirements": "local input fixtures and documented interpreter or toolchain",
+      "value": "实际工作流",
+      "registry_matches": [
+        "registry/20261201-2791e7e3/P06.json",
+        "registry/20261201-55f5acddbf/P06.json",
+        "registry/20261201-6f39c2/P05.json",
+        "registry/20261201-f33702/P05.json",
+        "registry/20261201-fadabdc2/P08.json",
+        "registry/20261202-a83f6b/P05.json",
+        "bell-orbit--d389ba24--p11",
+        "choir-rehearsal--2791--p06",
+        "concert-page--fadabdc2--p08",
+        "fretwalk--fe49a5ab--p11",
+        "meter-walk--55f5--p06",
+        "score-cues--6f39c2--p05"
+      ]
+    },
+    {
+      "slot": "P07",
+      "title": "Lux Rotation",
+      "category": "C",
+      "experience": "查展期累积光剂量及不确定时段，为轮换拟定预算",
+      "mechanism": "按带时区的实测照度和展期分段积分，将无数据时段转换为上下界",
+      "difference": "不同于摄影曝光或屏幕色彩，该题管理实物累计照射与断测区间",
+      "challenges": [
+        "跨日积分",
+        "缺读不确定性"
+      ],
+      "uncertainty": "稀疏读数会造成虚假的精确预测",
+      "validation": "手算展期与断测、回读导出",
+      "requirements": "local input fixtures and documented interpreter or toolchain",
+      "value": "实际工作流",
+      "registry_matches": []
+    },
+    {
+      "slot": "P08",
+      "title": "Boxmark Reconcile",
+      "category": "C",
+      "experience": "复核抄写的箱号并区分唯一与歧义修复",
+      "mechanism": "ISO 6346 校验约束结合人工许可的 OCR 混淆及双源对照，列出见证",
+      "difference": "条形码恢复读取像素；这里分析字符串的校验碰撞与两份抄录一致性",
+      "challenges": [
+        "余数碰撞",
+        "假唯一"
+      ],
+      "uncertainty": "校验位不足以定位错误",
+      "validation": "BIC 实例和多候选反例",
+      "requirements": "local input fixtures and documented interpreter or toolchain",
+      "value": "实际工作流",
+      "registry_matches": []
+    },
+    {
+      "slot": "P09",
+      "title": "Pearl Circuit",
+      "category": "B",
+      "experience": "用黑白珍珠约束画单一闭环",
+      "mechanism": "同时验证相邻转弯和单环连通，提供可复玩的题组、撤销与解题反馈",
+      "difference": "与数和、轨道移动游戏区别是局部珠规与全局单环共同约束",
+      "challenges": [
+        "分叉与子环",
+        "唯一解"
+      ],
+      "uncertainty": "生成或选定关卡难度易失真",
+      "validation": "独立解算器复核并真实浏览器游玩",
+      "requirements": "Chromium/HTML for interaction",
+      "value": "体验、表达或语义验证",
+      "registry_matches": []
+    },
+    {
+      "slot": "P10",
+      "title": "Missing Strand",
+      "category": "A",
+      "experience": "比较旋律在静默、噪声和真实连续三种段落中的消失",
+      "mechanism": "原创分层乐句与掩蔽片段构成听觉连续错觉，随谱指示实际发声区间",
+      "difference": "与声码器或 hocket 声部分配不同，遮蔽处物理剔除目标声部",
+      "challenges": [
+        "接缝能量",
+        "遮蔽平衡"
+      ],
+      "uncertainty": "不同听众感知差异",
+      "validation": "渲染、解码并检查遮蔽处目标干声",
+      "requirements": "local input fixtures and documented interpreter or toolchain",
+      "value": "体验、表达或语义验证",
+      "registry_matches": []
+    },
+    {
+      "slot": "P11",
+      "title": "Frame Jetty",
+      "category": "G",
+      "experience": "把任意字节编码成零分隔帧并回放分块接收",
+      "mechanism": "COBS 的流式有界接收、坏帧拒绝与下一分隔点恢复",
+      "difference": "区别 RS 擦除纠错，目标是字节流自同步边界",
+      "challenges": [
+        "254字节边界",
+        "坏帧恢复"
+      ],
+      "uncertainty": "不同编码器的尾块约定",
+      "validation": "独立已知向量和分块穷举",
+      "requirements": "local input fixtures and documented interpreter or toolchain",
+      "value": "体验、表达或语义验证",
+      "registry_matches": []
+    },
+    {
+      "slot": "P12",
+      "title": "Tag Orbit",
+      "category": "G",
+      "experience": "单步和回看循环标记系统的队列演化",
+      "mechanism": "周期程序指针与位队列联合决定动态追加；回放和有限运行证书验证",
+      "difference": "已有重写/栈机不按循环附加子与队首位联合演化",
+      "challenges": [
+        "瞬态周期",
+        "回退存储"
+      ],
+      "uncertainty": "增长轨道可能无法判定",
+      "validation": "独立重放含停机与有界未知的样本",
+      "requirements": "local input fixtures and documented interpreter or toolchain",
+      "value": "体验、表达或语义验证",
+      "registry_matches": []
+    },
+    {
+      "slot": "P13",
+      "title": "Binding Proof",
+      "category": "G",
+      "experience": "给定运算符规格，打印保结构的最少括号表达式",
+      "mechanism": "用 Pratt 解析与带结合方向的上下文比较求括号并验证 AST 往返",
+      "difference": "与语法着色/文法 FIRST 工具不同，本题保留运算树并验证删括号的影响",
+      "challenges": [
+        "同优先级混合",
+        "不同结合方向"
+      ],
+      "uncertainty": "规则不一致会破坏往返",
+      "validation": "小树枚举、删除括号对照",
+      "requirements": "local input fixtures and documented interpreter or toolchain",
+      "value": "体验、表达或语义验证",
+      "registry_matches": []
+    },
+    {
+      "slot": "P14",
+      "title": "Lace Walk",
+      "category": "D",
+      "experience": "编排相邻线对间的交叉与加捻并导出线迹",
+      "mechanism": "把 cross 与 twist 分解为有上下层次的相邻股线置换，保留每根线的全程身份",
+      "difference": "历史织机按经纬提升或交织，本题追踪活动线对的交叉与换位",
+      "challenges": [
+        "上下层遮挡",
+        "线对重新组合"
+      ],
+      "uncertainty": "示意图或不足以支持实际放样",
+      "validation": "手算小样与反向追踪检查",
+      "requirements": "Chromium/HTML for interaction",
+      "value": "体验、表达或语义验证",
+      "registry_matches": []
+    },
+    {
+      "slot": "P15",
+      "title": "Last Double",
+      "category": "B",
+      "experience": "下边线争夺封闭方格，比较双格让渡的终局",
+      "mechanism": "点格棋额外回合与链控制，附精确小盘对手及可回放残局",
+      "difference": "与线路闭环谜题不同，落边改变两方所有权及续手",
+      "challenges": [
+        "额外回合搜索",
+        "终局让渡"
+      ],
+      "uncertainty": "小盘策略可能泛化失败",
+      "validation": "小盘穷举与完整胜负流程",
+      "requirements": "Chromium/HTML for interaction",
+      "value": "体验、表达或语义验证",
+      "registry_matches": []
+    },
+    {
+      "slot": "P16",
+      "title": "Degree Witness",
+      "category": "G",
+      "experience": "检验两侧度数能否组成简单二部图，导出可行见证",
+      "mechanism": "Gale–Ryser 前缀不等式反例或构造性实现，独立核对边集",
+      "difference": "与配对优化器不同，本题判定精确度序列可实现性并输出双向证书",
+      "challenges": [
+        "空度与并列",
+        "证书可验性"
+      ],
+      "uncertainty": "非唯一图不应误解为指定连接",
+      "validation": "小规模独立穷举",
+      "requirements": "local input fixtures and documented interpreter or toolchain",
+      "value": "体验、表达或语义验证",
+      "registry_matches": []
+    }
+  ]
+}
