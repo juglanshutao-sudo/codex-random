@@ -11,9 +11,9 @@
   "inputs_outputs": "种子与阶数 → 题册、解答、唯一性证据",
   "exploratory": false,
   "version": "V3",
-  "status": "深化版本待复验",
-  "release_ready": false,
-  "verified_commit": null,
+  "status": "独立复验通过",
+  "release_ready": true,
+  "verified_commit": "451bd617092dfa787f7ddede63b6d8e2c0e9c1af",
   "code_commits": {
     "V1": "f93477f294a4664f9269e8bc8d65bf76d173dec6",
     "final": "451bd617092dfa787f7ddede63b6d8e2c0e9c1af"
@@ -21,5 +21,8 @@
   "demo": "print/puzzle.pdf",
   "run": "打开 print/puzzle.pdf；print/answer.pdf 可独立核对。",
   "review": "REVIEW.md",
-  "verified_result": "三页 A4 对应 3、4、5 阶唯一解，渐进导引分别用 10、28、47 步推完整盘。"
+  "verified_result": "三页 A4 对应 3、4、5 阶唯一解，渐进导引分别用 10、28、47 步推完整盘。",
+  "reviewers": [
+    "/root/experience_review"
+  ]
 }

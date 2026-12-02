@@ -11,9 +11,9 @@
   "inputs_outputs": "图像和镜体几何 → 可打印图、预览与几何校验",
   "exploratory": false,
   "version": "V3",
-  "status": "深化版本待复验",
-  "release_ready": false,
-  "verified_commit": null,
+  "status": "独立复验通过",
+  "release_ready": true,
+  "verified_commit": "3c3538103afbe058d841e3ada48e4afd25b3b994",
   "code_commits": {
     "V1": "c02e37f1396c4c0ac6a27fd580e1739a4a6f1522",
     "final": "3c3538103afbe058d841e3ada48e4afd25b3b994"
@@ -22,5 +22,8 @@
   "run": "依 README 生成版画与回读；成品纸样按 100% 比例打印。",
   "demand_evidence": "README.md",
   "review": "REVIEW.md",
-  "verified_result": "从真实导出 PDF 测镜像与校准标记，拒绝同尺寸白页及局部擦除，正常白色原图可通过。"
+  "verified_result": "从真实导出 PDF 测镜像与校准标记，拒绝同尺寸白页及局部擦除，正常白色原图可通过。",
+  "reviewers": [
+    "/root/experience_review"
+  ]
 }

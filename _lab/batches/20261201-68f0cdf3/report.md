@@ -1,6 +1,6 @@
 # 自主研发实验室 · 20261201-68f0cdf3
 
-通过研发及独立复验 **11/16** 项，其中探索研究 **4** 项，有需求证据的项目 **5** 项。远端接纳记录待汇入本页。
+通过研发及独立复验 **15/16** 项，其中探索研究 **4** 项，有需求证据的项目 **8** 项。远端接纳记录待汇入本页。
 
 | 槽位 | 项目 | 类别 | 独特机制 | 实际证据 | 研发状态 | 入口 |
 |---|---|---|---|---|---|---|
@@ -13,13 +13,13 @@
 | P07 | 感光楔账本 | 实用软件 | 底片底灰扣除、对数曝光插值、未覆盖阈值和不单调诊断 | 21 阶感光样本的区间梯度为 0.519549；合法的相邻曝光解能在旧存档重开后区分。 | 独立复验通过 | [源码与运行](../../../wedge-ledger--68f0cdf3--p07/README.md) · [体验](../../../wedge-ledger--68f0cdf3--p07/evidence/paired/curve.svg) · [评审](../../../wedge-ledger--68f0cdf3--p07/REVIEW.md) |
 | P08 | 重试采石场 | 实用软件 | 解析同项历史与显式重试扩展，区分矛盾与缺失运行 | 禁用后失败被正确识别为一次失败，Surefire 的一次恢复和三次耗尽均可追溯。 | 独立复验通过 | [源码与运行](../../../retry-quarry--68f0cdf3--p08/README.md) · [体验](../../../retry-quarry--68f0cdf3--p08/evidence/demo.txt) · [评审](../../../retry-quarry--68f0cdf3--p08/REVIEW.md) |
 | P09 | 网格折边 | 实用软件 | 边面关联分解边界链、非流形和同向接缝 | 36 面接管的两个开口各有 12 条边，半扭转带给出可沿原面验证的矛盾环。 | 独立复验通过 | [源码与运行](../../../mesh-hem--68f0cdf3--p09/README.md) · [体验](../../../mesh-hem--68f0cdf3--p09/examples/collar.obj) · [评审](../../../mesh-hem--68f0cdf3--p09/REVIEW.md) |
-| P10 | 双机幻灯谱 | 创作工具 | 按各投影机暗场换片约束编译并检查亮度与换片时间，渲染双路光强叠加 | 22 秒成片实际解码 528 帧，排练记录能定位提前 50 ms 走片和晚 101 ms 就绪。 | 深化版本待复验 | [源码与运行](../../../lantern-dissolve--68f0cdf3--p10/README.md) · [体验](../../../lantern-dissolve--68f0cdf3--p10/demo/print/projection.mp4) · [评审](../../../lantern-dissolve--68f0cdf3--p10/REVIEW.md) |
+| P10 | 双机幻灯谱 | 创作工具 | 按各投影机暗场换片约束编译并检查亮度与换片时间，渲染双路光强叠加 | 22 秒成片实际解码 528 帧，排练记录能定位提前 50 ms 走片和晚 101 ms 就绪。 | 独立复验通过 | [源码与运行](../../../lantern-dissolve--68f0cdf3--p10/README.md) · [体验](../../../lantern-dissolve--68f0cdf3--p10/demo/print/projection.mp4) · [评审](../../../lantern-dissolve--68f0cdf3--p10/REVIEW.md) |
 | P11 | 盐场值班 | 游戏 | 用有限回合与到期蒸发的暂存池决定逐骰入池及精确配方出货 | FIELD-06 实玩 32 步交齐 8 单、获 140 分，窄屏可看订单影响预览，存档可逐步重播。 | 独立复验通过 | [源码与运行](../../../salt-cairn--68f0cdf3--p11/README.md) · [体验](../../../salt-cairn--68f0cdf3--p11/index.html) · [评审](../../../salt-cairn--68f0cdf3--p11/REVIEW.md) |
-| P12 | 天际线题册 | 游戏 | 行候选置换与列约束、唯一解计数及线索最小化 | 三页 A4 对应 3、4、5 阶唯一解，渐进导引分别用 10、28、47 步推完整盘。 | 深化版本待复验 | [源码与运行](../../../skyline-folio--68f0cdf3--p12/README.md) · [体验](../../../skyline-folio--68f0cdf3--p12/print/puzzle.pdf) · [评审](../../../skyline-folio--68f0cdf3--p12/REVIEW.md) |
+| P12 | 天际线题册 | 游戏 | 行候选置换与列约束、唯一解计数及线索最小化 | 三页 A4 对应 3、4、5 阶唯一解，渐进导引分别用 10、28、47 步推完整盘。 | 独立复验通过 | [源码与运行](../../../skyline-folio--68f0cdf3--p12/README.md) · [体验](../../../skyline-folio--68f0cdf3--p12/print/puzzle.pdf) · [评审](../../../skyline-folio--68f0cdf3--p12/REVIEW.md) |
 | P13 | 句法层台 | 基础系统 | CYK 动态规划在共享森林中精确计数，按序号提取不同树 | 18 个词元的派生精确计数为 129,644,790，两个介词附着读法的最小共同分歧位于 [1,5)。 | 独立复验通过 | [源码与运行](../../../parse-terrace--68f0cdf3--p13/README.md) · [体验](../../../parse-terrace--68f0cdf3--p13/examples/attachment.json) · [评审](../../../parse-terrace--68f0cdf3--p13/REVIEW.md) |
-| P14 | 圆镜摹印 | 创作工具 | 按指定虚拟图像面向圆柱求交、镜面反射和平面交点，反采样输出纸上扭曲图案 | 从真实导出 PDF 测镜像与校准标记，拒绝同尺寸白页及局部擦除，正常白色原图可通过。 | 深化版本待复验 | [源码与运行](../../../mirror-annulus--68f0cdf3--p14/README.md) · [体验](../../../mirror-annulus--68f0cdf3--p14/evidence/kingfisher/plate.pdf) · [评审](../../../mirror-annulus--68f0cdf3--p14/REVIEW.md) |
-| P15 | 字节译判台 | AI 工作流 | 平滑字节 n-gram 似然与严格解码候选相结合，列出竞争编码和逐段证据，隔离源文留出评估 | 660 个来源隔离的留出样本中受理 556 个，译文全部正确；342 个构造混合输入仍误受理 72 个。 | 深化版本待复验 | [源码与运行](../../../codec-verdict--68f0cdf3--p15/README.md) · [体验](../../../codec-verdict--68f0cdf3--p15/evidence/mixed-demo-v3.txt) · [评审](../../../codec-verdict--68f0cdf3--p15/REVIEW.md) |
-| P16 | 正弦规量块组 | 工程与科研 | 在整数微米库存上组合高度，传播高度与中心距误差界到倾角，处理不可达值 | 在整数微米库存上组合高度，传播高度与中心距误差界到倾角，处理不可达值 | 独立评审中 | [源码与运行](../../../sine-stack--68f0cdf3--p16/README.md) · [体验](../../../sine-stack--68f0cdf3--p16/examples/bench.json) · [评审](../../../sine-stack--68f0cdf3--p16/REVIEW.md) |
+| P14 | 圆镜摹印 | 创作工具 | 按指定虚拟图像面向圆柱求交、镜面反射和平面交点，反采样输出纸上扭曲图案 | 从真实导出 PDF 测镜像与校准标记，拒绝同尺寸白页及局部擦除，正常白色原图可通过。 | 独立复验通过 | [源码与运行](../../../mirror-annulus--68f0cdf3--p14/README.md) · [体验](../../../mirror-annulus--68f0cdf3--p14/evidence/kingfisher/plate.pdf) · [评审](../../../mirror-annulus--68f0cdf3--p14/REVIEW.md) |
+| P15 | 字节译判台 | AI 工作流 | 平滑字节 n-gram 似然与严格解码候选相结合，列出竞争编码和逐段证据，隔离源文留出评估 | 660 个来源隔离的留出样本中受理 556 个，译文全部正确；342 个构造混合输入仍误受理 72 个。 | 独立复验通过 | [源码与运行](../../../codec-verdict--68f0cdf3--p15/README.md) · [体验](../../../codec-verdict--68f0cdf3--p15/evidence/mixed-demo-v3.txt) · [评审](../../../codec-verdict--68f0cdf3--p15/REVIEW.md) |
+| P16 | 正弦规量块组 | 工程与科研 | 以整数纳米搜索有限量块库存，比较两侧堆高与倾角误差，并传播量块和中心距公差。 | 32 件规格库存模型的 41,356 组合法堆叠中，只有一组满足 12.345°±2″，最坏角差 1.78111″。 | 深化版本待复验 | [源码与运行](../../../sine-stack--68f0cdf3--p16/README.md) · [体验](../../../sine-stack--68f0cdf3--p16/examples/bench.json) · [评审](../../../sine-stack--68f0cdf3--p16/REVIEW.md) |
 
 ## 选题、工作分工与保存
 

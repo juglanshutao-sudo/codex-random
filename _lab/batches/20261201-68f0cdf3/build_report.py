@@ -48,7 +48,8 @@ def render():
         title = record.get('title') or s['name']
         status = record.get('status', '已登记')
         outcome = record.get('verified_result') or s['mechanism']
-        table.append(f'| {slot} | {title} | {CATEGORIES[s["category"]]} | {s["mechanism"]} | {outcome} | {status} | {" · ".join(links)} |')
+        mechanism = record.get('core_mechanism') or s['mechanism']
+        table.append(f'| {slot} | {title} | {CATEGORIES[s["category"]]} | {mechanism} | {outcome} | {status} | {" · ".join(links)} |')
     receipt = BATCH / 'remote-receipt.json'
     save = '[远端保存回执](remote-receipt.json)' if receipt.is_file() else '远端接纳记录待汇入本页。'
     lines = [f'# 自主研发实验室 · {BATCH.name}', '',
