@@ -1,0 +1,11 @@
+{"style": "cs-grapheme", "value": -3, "expected": "(éé) ", "observed": "(éé) ", "match": false}
+{"style": "cs-grapheme", "value": -2, "expected": "(🚲) ", "observed": "(🚲) ", "match": false}
+{"style": "cs-grapheme", "value": -1, "expected": "(é) ", "observed": "(é) ", "match": false}
+{"style": "cs-grapheme", "value": 0, "expected": "0 ", "observed": "0 ", "match": false}
+{"style": "cs-grapheme", "value": 1, "expected": "__é ", "observed": "__é ", "match": false}
+{"style": "cs-grapheme", "value": 2, "expected": "__🚲 ", "observed": "__🚲 ", "match": false}
+{"style": "cs-grapheme", "value": 3, "expected": "_éé ", "observed": "_éé ", "match": false}
+{"style": "cs-grapheme", "value": 4, "expected": "_é🚲 ", "observed": "_é🚲 ", "match": false}
+{"style": "cs-grapheme", "value": 5, "expected": "_🚲é ", "observed": "_🚲é ", "match": false}
+{"style": "cs-grapheme", "value": 6, "expected": "_🚲🚲 ", "observed": "_🚲🚲 ", "match": false}
+Chromium 156.0.8078.79: 0/10 exact ListMarker strings

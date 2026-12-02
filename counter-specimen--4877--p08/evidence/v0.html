@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>V0 counter probe</title>
+<style>
+@counter-style plate {system:fixed; symbols:"A"; prefix:"["; suffix:"] "; fallback: ledger}
+@counter-style ledger {system:numeric;symbols:"0" "1";negative:"(" ")";pad:5 "0";suffix:"!"}
+ol {list-style:plate inside;font:20px monospace}
+</style><ol><li value="-2">case A</li><li value="1">case B</li><li value="2">case C</li></ol></html>

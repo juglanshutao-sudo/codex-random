@@ -1,0 +1,5 @@
+{
+  "cs-outer":{"system":"fixed","symbols":["A","B"],"prefix":"<","suffix":"> ","fallback":"cs-inner"},
+  "cs-inner":{"system":"fixed","start":3,"symbols":["C","D"],"prefix":"!","suffix":"? ","fallback":"cs-outer"},
+  "cs-grapheme":{"system":"alphabetic","symbols":["é","🚲"],"pad":[3,"_"],"negative":["(",")"],"range":[[null,null]],"suffix":" "}
+}

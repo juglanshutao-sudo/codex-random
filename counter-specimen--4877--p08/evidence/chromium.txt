@@ -1,0 +1,31 @@
+{"style": "cs-plate", "value": -2, "expected": "〔(02)〕 ", "observed": "〔(02)〕 ", "match": true}
+{"style": "cs-plate", "value": 0, "expected": "〔0000〕 ", "observed": "〔0000〕 ", "match": true}
+{"style": "cs-plate", "value": 1, "expected": "〔①〕 ", "observed": "〔①〕 ", "match": true}
+{"style": "cs-plate", "value": 4, "expected": "〔④〕 ", "observed": "〔④〕 ", "match": true}
+{"style": "cs-plate", "value": 5, "expected": "〔0005〕 ", "observed": "〔0005〕 ", "match": true}
+{"style": "cs-folio", "value": -14, "expected": "(14) / ", "observed": "(14) / ", "match": true}
+{"style": "cs-folio", "value": -1, "expected": "(01) / ", "observed": "(01) / ", "match": true}
+{"style": "cs-folio", "value": 0, "expected": "0000 / ", "observed": "0000 / ", "match": true}
+{"style": "cs-folio", "value": 1, "expected": "0001 / ", "observed": "0001 / ", "match": true}
+{"style": "cs-folio", "value": 14, "expected": "0014 / ", "observed": "0014 / ", "match": true}
+{"style": "cs-note", "value": 1, "expected": "* ", "observed": "* ", "match": true}
+{"style": "cs-note", "value": 3, "expected": "‡ ", "observed": "‡ ", "match": true}
+{"style": "cs-note", "value": 4, "expected": "** ", "observed": "** ", "match": true}
+{"style": "cs-note", "value": 9, "expected": "‡‡‡ ", "observed": "‡‡‡ ", "match": true}
+{"style": "cs-note", "value": 10, "expected": "10 ", "observed": "10 ", "match": true}
+{"style": "cs-appendix", "value": 0, "expected": "0) ", "observed": "0) ", "match": true}
+{"style": "cs-appendix", "value": 1, "expected": "A) ", "observed": "A) ", "match": true}
+{"style": "cs-appendix", "value": 4, "expected": "D) ", "observed": "D) ", "match": true}
+{"style": "cs-appendix", "value": 5, "expected": "AA) ", "observed": "AA) ", "match": true}
+{"style": "cs-appendix", "value": 21, "expected": "AAA) ", "observed": "AAA) ", "match": true}
+{"style": "cs-station", "value": -2, "expected": "E · ", "observed": "E · ", "match": true}
+{"style": "cs-station", "value": -1, "expected": "S · ", "observed": "S · ", "match": true}
+{"style": "cs-station", "value": 0, "expected": "W · ", "observed": "W · ", "match": true}
+{"style": "cs-station", "value": 1, "expected": "N · ", "observed": "N · ", "match": true}
+{"style": "cs-station", "value": 5, "expected": "N · ", "observed": "N · ", "match": true}
+{"style": "cs-tally", "value": -1, "expected": "-1 / ", "observed": "-1 / ", "match": true}
+{"style": "cs-tally", "value": 0, "expected": "Ø / ", "observed": "Ø / ", "match": true}
+{"style": "cs-tally", "value": 4, "expected": "IIII / ", "observed": "IIII / ", "match": true}
+{"style": "cs-tally", "value": 14, "expected": "VVIIII / ", "observed": "VVIIII / ", "match": true}
+{"style": "cs-tally", "value": 15, "expected": "15 / ", "observed": "15 / ", "match": true}
+Chromium 156.0.8078.79: 30/30 exact ListMarker strings
