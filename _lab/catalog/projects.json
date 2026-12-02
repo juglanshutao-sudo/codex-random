@@ -9267,6 +9267,21 @@
     "path": "wedge-ledger--68f0cdf3--p07"
   },
   {
+    "title": "井旁气压补偿 · Wellhead Compass",
+    "summary": "将两份绝对压力换算至 Pa，按 UTC 同刻或限距双侧插值配对，导出传感器上方水柱、气压端点与逐行质量原因。",
+    "category": "C",
+    "status": "已完成并通过独立复验",
+    "source": "wellhead-compass--60acf055--p06/project.json",
+    "source_sha256": "b97d4b1b0a57b00c8a2972a24f30f8e465b7fec9e03788e9d3f6108174c69657",
+    "project_id": "20261201-60acf055-P06",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/demo/heads.csv",
+    "run": "python3 -B wellhead.py examples/site.json --out run-a",
+    "batch_id": "20261201-60acf055",
+    "path": "wellhead-compass--60acf055--p06"
+  },
+  {
     "title": "鲸跃机 · Whale Lift",
     "summary": "给纸鲸编一段浮沉，让一枚凸轮把它托出海面。动作谱是你想要的高度，海里的鲸鱼跟随转盘实际能顶出的高度。两者相差多少，可以从图上读出，也可以在纸样上量。",
     "category": "历史",
