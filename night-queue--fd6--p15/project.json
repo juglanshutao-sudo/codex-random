@@ -1,0 +1,12 @@
+{
+  "project_id": "20261201-fd6c785e3e-P15",
+  "batch_id": "20261201-fd6c785e3e",
+  "title": "Night Queue",
+  "name": "Night Queue",
+  "category": "F/C",
+  "core_mechanism": "Exact subset/last-pointing search with time/slew frontiers, deterministic ties and per-target forced alternatives for windowed observation planning.",
+  "version": "V1",
+  "run": "python3 night_queue.py plan examples/wrap-night.json --text",
+  "demo": "evidence/wrap-night.txt",
+  "status": "in_review"
+}
