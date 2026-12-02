@@ -18,7 +18,9 @@ class DecodeClassroom {
         List<String> lines = Files.readAllLines(dir.resolve("rows.tsv"));
         int[] pitches = {57, 55, 53, 52, 50, 48};
         long tick = 0;
-        int index = 0;
+        int index = 0, cues = 0;
+        long[] cueTicks = {7920, 17280, 26640};
+        String[] cueText = {"single", "bob", "single"};
         boolean hasTempo = false, hasBells = false, hasEnd = false;
         for (int i=0; i<track.size(); i++) {
             MidiEvent event = track.get(i);
@@ -26,6 +28,11 @@ class DecodeClassroom {
                 if (meta.getType() == 0x51) {
                     var data = meta.getData();
                     hasTempo = java.util.Arrays.equals(data, new byte[]{10, 44, 43});
+                }
+                if (meta.getType() == 0x07) {
+                    require(cues < 3 && event.getTick() == cueTicks[cues], "cue tick");
+                    require(new String(meta.getData(), java.nio.charset.StandardCharsets.UTF_8).equals(cueText[cues]), "cue text");
+                    cues++;
                 }
                 if (meta.getType() == 0x2f) hasEnd = true;
                 continue;
@@ -45,8 +52,9 @@ class DecodeClassroom {
             if (!on) tick += 120;
             index++;
         }
+        require(cues == 3, "missing warning");
         require(hasTempo && hasBells && hasEnd, "tempo/program/end");
         require(index == 2*6*(lines.size()-1) && lines.size()==38, "row count");
-        System.out.printf("SMF 0 / 480 PPQ / 90 BPM / Tubular Bells / %d on-off pairs; all pitches and ticks match 37 rows.%n", index/2);
+        System.out.printf("SMF 0 / 480 PPQ / 90 BPM / Tubular Bells / %d on-off pairs; all pitches and ticks match 37 rows. Cues single/bob/single at 7920, 17280, 26640 ticks.%n", index/2);
     }
 }

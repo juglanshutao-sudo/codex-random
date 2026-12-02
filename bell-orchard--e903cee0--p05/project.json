@@ -4,7 +4,7 @@
   "project_id": "20261201-e903cee0-P05",
   "slot": "P05",
   "name": "Bell Orchard",
-  "summary": "从回声重建钟声乐谱。Each instrument emits a causal motif with delayed echoes and cooldown, inverse score reconstruction with exact feasible schedules.",
+  "summary": "从回声重建钟声乐谱。",
   "category": "B",
   "purpose": "Puzzle players reconstructing an audible score",
   "main_user_action": "Schedule strikes against a beat grid and listen to resulting chord/mismatch",
@@ -12,19 +12,24 @@
   "inputs_outputs": "Target score and bell impulse patterns to checked timed performance and saved progress",
   "path": "bell-orchard--e903cee0--p05",
   "owner": "/root/p05",
-  "status": "独立审查中",
+  "status": "研发及独立复验通过",
   "research": false,
   "claim_sequence": 213,
   "initial_claim_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
   "v1_code_commit": "99ef6ca4fe6e7ed8c2f5bb172ebca41dece10909",
+  "final_code_commit": "b96719ee9140efd4406131c9eba328ba7aa95097",
   "demo": "index.html",
-  "evidence": "evidence/v1-desktop.png",
-  "run": "python -m http.server 8765",
+  "evidence": "evidence/v3-wild-mobile.png",
+  "iterations": "docs/iterations.md",
+  "run": "python -m http.server 8765 --bind 127.0.0.1",
   "checks": [
-    "node tests/engine.test.mjs"
+    "node tests/engine.test.mjs",
+    "node tests/wild.test.mjs"
   ],
   "review": "REVIEW.md",
+  "version": "V3",
   "review_files": [
+    "reviews/P05-final.md",
     "reviews/P05-independent.md"
   ]
 }

@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "inputs": [
+    {
+      "path": "examples/lower.s19",
+      "sha256": "063a207996a4b8cf3a0ced21fb2aade55982dfa66c85fb468902a41d51d76428",
+      "data_records": 1,
+      "count_present": true,
+      "termination_present": true
+    },
+    {
+      "path": "examples/upper.s28",
+      "sha256": "18043813f0f2a28a27670ab57f67ba9432883d28b5c45dfd66bb777db470ea28",
+      "data_records": 2,
+      "count_present": true,
+      "termination_present": true
+    }
+  ],
+  "ranges": [
+    [
+      65534,
+      65537
+    ]
+  ],
+  "populated_bytes": 3,
+  "identical_overlap_bytes": 1,
+  "conflicts": [],
+  "coverage": [
+    {
+      "start": 65534,
+      "end": 65535,
+      "source_lines": [
+        [
+          "examples/lower.s19",
+          1
+        ]
+      ]
+    },
+    {
+      "start": 65535,
+      "end": 65536,
+      "source_lines": [
+        [
+          "examples/lower.s19",
+          1
+        ],
+        [
+          "examples/upper.s28",
+          2
+        ]
+      ]
+    },
+    {
+      "start": 65536,
+      "end": 65537,
+      "source_lines": [
+        [
+          "examples/upper.s28",
+          1
+        ]
+      ]
+    }
+  ],
+  "entry_claims": [
+    [
+      4096,
+      "examples/lower.s19",
+      3
+    ],
+    [
+      4096,
+      "examples/upper.s28",
+      4
+    ]
+  ],
+  "entry_conflict": false,
+  "selected_entry": 4096,
+  "entry_override": false,
+  "mergeable": true,
+  "output_address_bits": 32,
+  "address_signature": {
+    "format": "SREC-MOSAIC-MAP-v1",
+    "sha256": "69eeaf8434a70c3fca4220a200b2c94cd2341e1a9895d72436cd2011cf41c290",
+    "segments": [
+      {
+        "start": 65534,
+        "end": 65537,
+        "sha256": "db1e494cea138a7b0549b2a00b420aa5106f8a8368b51908a1e74ed82ca61fb2"
+      }
+    ]
+  },
+  "output_sha256": "b7add4803a1e8c4e8aaca5e801bde8bcff8c076c652b41648b2ea809407ff0de"
+}

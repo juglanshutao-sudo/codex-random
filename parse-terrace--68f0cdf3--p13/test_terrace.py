@@ -93,6 +93,25 @@ class ForestTests(unittest.TestCase):
         self.assertEqual([s["rule"] for s in f.witness(1)["steps"]], [1,3,3])
         self.assertEqual(g.duplicates, [2,4])
 
+    def test_extra_dead_rules_do_not_add_chart_pair_probes(self):
+        base = [binary("S","S","S"), terminal("S","a")]
+        noise = [binary(f"U{i}", f"U{i}", f"U{i}") for i in range(1200)]
+        for rules in (base, base + noise):
+            f = grammar(*rules).parse(["a"] * 18)
+            # One viable symbol pair per split, C(n+1,3) splits.
+            self.assertEqual(getattr(f, "pair_probes", None), math.comb(19, 3))
+            self.assertEqual((f.count, f.node_count, f.family_count), (129644790, 171, 987))
+
+    def test_index_preserves_rule_order_and_unreachable_productive_symbols(self):
+        rules = [terminal("A","x"), terminal("B","x"), terminal("C","x"),
+                 binary("S","C","C"), binary("D","A","A"), binary("S","A","A"),
+                 binary("S","B","B"), binary("S","A","A")]
+        # Reordering by RHS bucket would put A before C. D must remain in the chart.
+        for extra in ([], [binary(f"U{i}",f"U{i}",f"U{i}") for i in range(20)]):
+            f = grammar(*rules, *extra).parse(["x", "x"])
+            self.assertEqual([f.witness(k)["steps"][0]["rule"] for k in (1,2,3)], [4,6,7])
+            self.assertEqual(f.chart()[-1]["symbols"], {"D":"1", "S":"3"})
+
     def test_empty_sentence_and_lexical_boundaries(self):
         g = grammar({"lhs":"S","epsilon":True}, terminal("S", "a b"))
         self.assertEqual(g.parse([]).witness(1)["steps"][0]["kind"], "epsilon")
@@ -101,6 +120,15 @@ class ForestTests(unittest.TestCase):
         self.assertEqual(grammar(terminal("S","a")).parse([]).count, 0)
         with self.assertRaises(ValueError):
             g.parse(["x"]).witness(1)
+
+    def test_compare_disjoint_changes_with_relabeled_leaves(self):
+        f = grammar(binary("S","X","X"), binary("X","A","A"), binary("X","B","B"),
+                    terminal("A","x"),terminal("B","x")).parse(["x"] * 4)
+        result = f.compare(1, 4)
+        self.assertEqual(result["minimal_choices"], [[0,2], [2,4]])
+        rows = {tuple(row["span"]): row for row in result["differences"]}
+        self.assertEqual(set(rows), {(0,2),(2,4),(0,1),(1,2),(2,3),(3,4)})
+        self.assertEqual((rows[1,2]["first"]["lhs"],rows[1,2]["second"]["lhs"]), ("A","B"))
 
     def test_reject_non_cnf_bad_symbols_and_input_shapes(self):
         bad = [
@@ -137,6 +165,35 @@ class CliTests(unittest.TestCase):
         self.assertEqual((data["count"], data["chart"][-1]["span"]), ("2", [0,5]))
         self.assertEqual([w["steps"][2]["rule"] for w in data["witnesses"]], [2,3])
         self.assertIn('(PP (P "with")', data["witnesses"][1]["tree"])
+
+    def test_compare_reports_shared_rule_and_one_sided_attachment_spans(self):
+        args = ("examples/attachment.json", '["I","saw","foxes","with","binoculars"]')
+        r = self.cli(*args, "--compare", "1", "2", "--json")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        comparison = json.loads(r.stdout)["comparison"]
+        self.assertEqual(comparison["minimal_choices"], [[1,5]])
+        rows = {tuple(row["span"]): row for row in comparison["differences"]}
+        self.assertEqual(set(rows), {(1,5), (1,3), (2,5)})
+        self.assertEqual([rows[1,5][side]["rule"] for side in ("first","second")], [2,3])
+        self.assertEqual([rows[1,5][side]["split"] for side in ("first","second")], [2,3])
+        self.assertIsNone(rows[1,3]["first"])
+        self.assertIsNone(rows[2,5]["second"])
+
+    def test_compare_nested_splits_and_identical_ranks(self):
+        args = ("examples/catalan.json", json.dumps(["a"] * 6))
+        for ranks in (("1","17"),("17","1")):
+            r = self.cli(*args, "--compare", *ranks, "--json")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            report = json.loads(r.stdout)["comparison"]
+            self.assertEqual(report["minimal_choices"], [[2,6]])
+            top = report["differences"][0]
+            self.assertEqual(top["span"], [0,6])
+            self.assertEqual({top["first"]["rule"], top["second"]["rule"]}, {1})
+            self.assertEqual({top["first"]["split"], top["second"]["split"]}, {1,2})
+        r = self.cli(*args, "--compare", "3", "3", "--json")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout)["comparison"]["differences"], [])
+        self.assertEqual(self.cli(*args, "--compare", "0","1").returncode, 2)
 
     def test_invalid_rank_and_unrecognized_tokens_have_distinct_outcomes(self):
         r = self.cli("examples/catalan.json", '["a"]', "--tree", "2")

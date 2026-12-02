@@ -2,22 +2,21 @@
 import argparse
 import contextlib
 import gzip
-import hashlib
 import json
 import os
 import shutil
-import sys
 import tempfile
 import unicodedata
 from html import escape
 from pathlib import Path
 
 import numpy as np
+import triage
 from fontTools import __version__ as fonttools_version
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.ttLib import TTFont, TTLibError
 
-from fontio_local import build_proof, coords, describe, digest, mark_table, shape
+from fontio_local import build_proof, coords, describe, digest, latin_codepoints, mark_table, shape
 from markseat_model import collect, evaluate, fit, predict, split
 
 
@@ -44,27 +43,53 @@ def fresh_dir(path):
             shutil.rmtree(temp)
 
 
-def train(source,out,stress=None):
+def mark_ligatures(font,rows):
+    cmap=latin_codepoints(font)
+    for row in rows:
+        row['ligature']='LIGATURE' in unicodedata.name(chr(cmap[row['glyph']]),'')
+
+
+def write_audit(folder,name,model,rows,tolerance):
+    summary,raw=triage.audit(model,rows,model['upm'],tolerance)
+    summary['sensitivity_at_0_08_em']=triage.audit(model,rows,model['upm'],.08)[0]
+    write_json(folder/(name+'-summary.json'),summary)
+    write_json(folder/(name+'-rows.json'),raw)
+
+
+def train(source,out,stress=None,review_tolerance=None):
     font=TTFont(source)
     info=mark_table(font)
     rows=collect(font,info)
     tr,te,groups=split(rows)
+    if review_tolerance is not None:
+        mark_ligatures(font,rows)
+        tr,cal=triage.partition(tr)
     model=fit(tr)
     evaluation, raw=evaluate(model,te)
     evaluation.update(training=len(tr),groups=groups,unique_training=model['unique_training'],training_groups=len({r['split_group'] for r in tr}),
                       test_groups=len({r['split_group'] for r in te}),feature_overlap=len({r['fp'] for r in tr}&{r['fp'] for r in te}))
-    model=fit(rows)
+    if review_tolerance is None:
+        model=fit(rows)
+    else:
+        model['review_policy'],cal_raw=triage.calibrate(model,cal,font['head'].unitsPerEm,review_tolerance)
     model.update(source_sha256=digest(source),schema=1,upm=font['head'].unitsPerEm,
                  fonttools=fonttools_version,mark_lookup={k:v for k,v in info.items() if k!='bases'})
     with fresh_dir(out) as folder:
         write_json(folder/'heldout.json',raw)
         write_json(folder/'evaluation.json',evaluation)
         (folder/'model.json.gz').write_bytes(gzip.compress(json.dumps(model,separators=(',',':')).encode(),mtime=0))
+        if review_tolerance is not None:
+            write_json(folder/'calibration.json',cal_raw)
+            write_json(folder/'policy.json',model['review_policy'])
+            write_audit(folder,'priority-heldout',model,te,review_tolerance)
         if stress:
             other=TTFont(stress)
             if other['head'].unitsPerEm!=model['upm']:
                 raise ValueError('cross-style test needs identical UPM')
             tests=collect(other,mark_table(other))
+            if review_tolerance is not None:
+                mark_ligatures(other,tests)
+                write_audit(folder,'priority-style',model,tests,review_tolerance)
             sm,sr=evaluate(model,tests)
             sm.update(source_sha256=digest(stress),condition='cross-font; shared character identities allowed')
             write_json(folder/'style-summary.json',sm)
@@ -115,14 +140,14 @@ def suggest(source,model_path,names,out):
     refs=model['refs']
     all_x=np.asarray([r['X'] for r in refs])
     scale=np.maximum(1,all_x.std(axis=0))
-    reverse={v:k for k,v in font.getBestCmap().items()}
+    reverse=latin_codepoints(font)
     if len(names)!=len(set(names)):
         raise ValueError('duplicate target')
     rows=[]
     for name in names:
         feats,base,fp=describe(font,name)
         codepoint=reverse.get(name)
-        if codepoint is None or not unicodedata.name(chr(codepoint),'').startswith('LATIN '):
+        if codepoint is None:
             raise ValueError('target requires a Latin Unicode mapping: '+name)
         if name in info['bases']:
             raise ValueError('glyph already has a source anchor: '+name)
@@ -137,12 +162,21 @@ def suggest(source,model_path,names,out):
         rows.append(dict(glyph=name,codepoint=f'U+{codepoint:04X}',baseline=np.rint(base).astype(int).tolist(),
                          suggested=coords(predicted),suggested_em=[v/model['upm'] for v in predicted],
                          reference={k:ref[k] for k in ['glyph','target']},warnings=warnings))
+        if 'review_policy' in model:
+            distance=float(np.linalg.norm(np.array(predicted)-np.rint(base)))/model['upm']
+            rows[-1]['priority']=triage.decision(model['review_policy'],distance,feats,name,
+                ligature='LIGATURE' in unicodedata.name(chr(codepoint),''))
     proposal=dict(source_sha256=digest(source),model_sha256=digest(model_path),upm=model['upm'],
                   lookup=model['mark_lookup'],training_count=len(refs),rows=rows)
     with fresh_dir(out) as folder:
         write_json(folder/'proposal.json',proposal)
         write_json(folder/'decisions.json',dict(proposal_sha256=digest(folder/'proposal.json'),
             decisions=[dict(glyph=r['glyph'],action='skip') for r in rows]))
+        if 'review_policy' in model:
+            order=sorted(rows,key=lambda r:(not r['priority']['review_first'],
+                -(r['priority']['tail_em'] if r['priority']['tail_em'] is not None else float('inf')),
+                -r['priority']['disagreement_em'],r['glyph']))
+            write_json(folder/'review-queue.json',[dict(glyph=r['glyph'],**r['priority']) for r in order])
         (folder/'sheet.svg').write_text(plot_sheet(font,info,rows))
     return rows
 
@@ -167,6 +201,12 @@ def publish(source,proposal_path,decisions_path,out):
             chosen[g]=coords(d.get('xy'))
         elif act=='accept':
             chosen[g]=coords(rows[g]['suggested'])
+        elif act=='recommended':
+            priority=rows[g].get('priority')
+            if priority is None or priority['review_first']:
+                raise ValueError('this glyph requires an explicit model, geometry or corrected coordinate: '+g)
+            field={'geometry':'baseline','model':'suggested'}[priority['method']]
+            chosen[g]=coords(rows[g][field])
         elif act=='geometry':
             chosen[g]=coords(rows[g]['baseline'])
         else:
@@ -185,7 +225,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     sp=parser.add_subparsers(dest='cmd',required=True)
     p=sp.add_parser('train')
-    p.add_argument('font');p.add_argument('out');p.add_argument('--stress-font')
+    p.add_argument('font');p.add_argument('out');p.add_argument('--stress-font');p.add_argument('--review-tolerance-em',type=float)
     p=sp.add_parser('suggest')
     p.add_argument('font');p.add_argument('model');p.add_argument('out');p.add_argument('glyphs',nargs='+')
     p=sp.add_parser('publish')
@@ -193,7 +233,7 @@ def main():
     a=parser.parse_args()
     try:
         if a.cmd=='train':
-            result=train(a.font,a.out,a.stress_font)
+            result=train(a.font,a.out,a.stress_font,a.review_tolerance_em)
         elif a.cmd=='suggest':
             result=suggest(a.font,a.model,a.glyphs,a.out)
         else:

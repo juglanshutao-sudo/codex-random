@@ -1,0 +1,41 @@
+{
+  "sample_rate": 24000,
+  "movements": [
+    {
+      "id": "01-rime", "title": "霜齿", "seed": 641,
+      "seconds": 15, "window": "needle", "pitches": [0, 12, 7, 0, 19, 7, 12, -5],
+      "reverse_chance": 0.08, "position_scatter": 0.024, "pan_scatter": 0.17, "jitter": 0.24,
+      "points": [
+        {"at": 0, "density": 2.1, "ms": 105, "position": 0.05, "pan": -0.68, "level": 0.58},
+        {"at": 0.33, "density": 5.8, "ms": 85, "position": 0.33, "pan": 0.62, "level": 0.75},
+        {"at": 0.55, "density": 13, "ms": 62, "position": 0.60, "pan": -0.55, "level": 0.66},
+        {"at": 0.80, "density": 5, "ms": 160, "position": 0.69, "pan": 0.44, "level": 0.80},
+        {"at": 1, "density": 1.8, "ms": 230, "position": 0.91, "pan": 0.05, "level": 0.40}
+      ]
+    },
+    {
+      "id": "02-thaw", "title": "解冻线", "seed": 1172,
+      "seconds": 17, "window": "sine", "pitches": [-12, -5, 0, -12, -5, 2],
+      "reverse_chance": 0.47, "position_scatter": 0.075, "pan_scatter": 0.52, "jitter": 0.72,
+      "points": [
+        {"at": 0, "density": 12, "ms": 260, "position": 0.87, "pan": 0.28, "level": 0.26},
+        {"at": 0.27, "density": 23, "ms": 320, "position": 0.60, "pan": -0.38, "level": 0.56},
+        {"at": 0.54, "density": 36, "ms": 375, "position": 0.34, "pan": 0.35, "level": 0.68},
+        {"at": 0.72, "density": 21, "ms": 440, "position": 0.13, "pan": -0.30, "level": 0.58},
+        {"at": 1, "density": 9, "ms": 290, "position": 0.81, "pan": 0.12, "level": 0.16}
+      ]
+    },
+    {
+      "id": "03-silt", "title": "退水刻度", "seed": 2473,
+      "seconds": 16, "window": "hann", "pitches": [0, -12, 0, 7, -5, 0],
+      "reverse_chance": 0.20, "position_scatter": 0.030, "pan_scatter": 0.10, "jitter": 0.07,
+      "points": [
+        {"at": 0, "attack": 0.85, "density": 19, "ms": 270, "position": 0.62, "pan": 0.70, "level": 0.34},
+        {"at": 0.26, "attack": 0.72, "density": 13, "ms": 200, "position": 0.39, "pan": -0.61, "level": 0.55},
+        {"at": 0.48, "attack": 0.50, "density": 6.4, "ms": 175, "position": 0.12, "pan": 0.48, "level": 0.66},
+        {"at": 0.66, "attack": 0.28, "density": 3.2, "ms": 220, "position": 0.34, "pan": -0.26, "level": 0.82},
+        {"at": 1, "attack": 0.12, "density": 1.55, "ms": 380, "position": 0.07, "pan": 0, "level": 0.49}
+      ]
+    }
+  ]
+}

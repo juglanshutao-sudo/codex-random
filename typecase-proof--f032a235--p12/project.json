@@ -9,7 +9,7 @@
   "purpose": "字体设计师校对指定字偶与字距特性",
   "core_mechanism": "对同一字体对照启用和禁用 kerning 的成形及定位，编排可复现校样",
   "inputs_outputs": "字体、字偶列表 → 度量差、可打印校样和可重开的设置",
-  "status": "V3 已保存，待终验",
+  "status": "已交付 · 独立终验通过",
   "version": "V3",
   "verified_code_versions": {
     "V1": "b098600bbb22fbd586e6e13c82f00c169547d53b",
@@ -20,5 +20,10 @@
   "review": "reviews/README.md",
   "run": "python3 typecase.py render example/session.json --out my-proof",
   "demo": "example/plates/proof.pdf",
-  "research": false
+  "research": false,
+  "delivery": {
+    "default_branch": "main",
+    "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+    "tree_at_checkpoint": "79277859bc53f8a2331b6fbb3fb2820402fdc5b6"
+  }
 }

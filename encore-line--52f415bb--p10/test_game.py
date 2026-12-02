@@ -51,5 +51,34 @@ class GameTest(unittest.TestCase):
         self.assertEqual(evaluate('ABCDE','A',None,['BC',*path])['result'],'win')
         self.assertFalse(list(winning_paths(BILLS['01'],['AB'])))
 
+    def test_diagnose_first_irreversible_choice(self):
+        import game
+        lost='AB DE EF GH EG CG BC'.split()
+        info=game.diagnose(BILLS['08'],lost)
+        self.assertEqual((info['failed_turn'],info['prefix'],info['chosen']),(2,['AB'],'DE'))
+        options=info['options']
+        self.assertEqual(options['EF']['wins'],1)
+        self.assertEqual(options['DE']['wins'],0)
+        self.assertEqual(options['DE']['total'],120)
+        self.assertEqual((options['DE']['solo'],options['DE']['duet']),(5,0))
+
+    def test_diagnose_open_ties_and_finished_win(self):
+        import game
+        start=game.diagnose(BILLS['01'],[])
+        self.assertIsNone(start['failed_turn'])
+        self.assertEqual({k:v['wins'] for k,v in start['options'].items()},
+                         {'AB':0,'BC':6,'CD':3,'DE':3})
+        end=game.diagnose(BILLS['08'],'AB EF FG FH DH CD BC'.split())
+        self.assertEqual(end['result'],'win')
+        self.assertEqual(end['options'],{})
+
+    def test_retry_cannot_overwrite_original(self):
+        with TemporaryDirectory() as temp:
+            path=Path(temp)/'show.json'
+            write_log(path,'08',['AB','DE'])
+            with self.assertRaises(FileExistsError):
+                write_log(path,'08',['AB'],exclusive=True)
+            self.assertEqual(read_log(path),('08',['AB','DE']))
+
 if __name__ == '__main__':
     unittest.main()

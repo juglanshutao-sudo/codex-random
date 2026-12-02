@@ -1,0 +1,10 @@
+{"applied": 1, "versions": 1, "last": "day"}
+{"applied": 1, "versions": 2, "last": "desk"}
+{"applied": 1, "versions": 3, "last": "floor"}
+["day"]
+{"conflicts": [{"start": 1, "stop": 3, "base": [2, 2], "left": [5, 5], "right": [4, 6]}], "visits": 13, "identity_decided_cells": 5}
+{"error": "supply one integer for each conflicting index", "conflicts": [{"start": 1, "stop": 3, "base": [2, 2], "left": [5, 5], "right": [4, 6]}]}
+{"applied": 1, "versions": 4, "last": "final"}
+[{"id": "day", "parents": []}, {"id": "desk", "parents": ["day"]}, {"id": "floor", "parents": ["day"]}, {"id": "final", "parents": ["desk", "floor"]}]
+[2, 5, 6, 7, 1, 2, 4, 8]
+{"export_matches_original": true}

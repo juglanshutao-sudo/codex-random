@@ -1,0 +1,15 @@
+{
+  "slot": "P09",
+  "stage": "V1",
+  "commit": "778cb10ee3fd7aead532b04d8657fac7d8f039a2",
+  "tree": "f5404d5000708041a0b7d4cf1fda250d42c48453",
+  "executor": "/root",
+  "working_directory": "bearoff-club--deda--p09",
+  "command": [
+    "node",
+    "tests/probe.mjs"
+  ],
+  "exit_code": 0,
+  "output": "{\"board\":[0,1,0,0,0,0],\"dice\":[2,6],\"paths\":1,\"sample\":[{\"die\":6,\"from\":2,\"to\":0}]}\n{\"board\":[0,0,0,1,0,0],\"dice\":[4,2],\"paths\":1,\"sample\":[{\"die\":2,\"from\":4,\"to\":2},{\"die\":4,\"from\":2,\"to\":0}]}\n{\"board\":[0,0,0,4,0,0],\"dice\":[4,4,4,4],\"paths\":1,\"sample\":[{\"die\":4,\"from\":4,\"to\":0},{\"die\":4,\"from\":4,\"to\":0},{\"die\":4,\"from\":4,\"to\":0},{\"die\":4,\"from\":4,\"to\":0}]}\n{\"board\":[0,0,0,0,1,1],\"dice\":[2,6],\"paths\":3,\"sample\":[{\"die\":2,\"from\":5,\"to\":3},{\"die\":6,\"from\":6,\"to\":0}]}\n80 deterministic endgames finished\n",
+  "timestamp_utc": "2026-12-01T18:40:11.441481+00:00"
+}

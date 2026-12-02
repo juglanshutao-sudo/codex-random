@@ -1,0 +1,42 @@
+{
+  "project_id": "20261201-6e0609a3-P05",
+  "batch_id": "20261201-6e0609a3",
+  "name": "Keybed Map",
+  "category": "C",
+  "directory": "keybed-map--6e0609a3--p05",
+  "status": "研发与独立验收通过",
+  "version": "V3",
+  "purpose": "采样乐器作者检查 SFZ 映射的漏音与叠层",
+  "main_user_action": "载入乐器并找出按键/力度下触发的采样区",
+  "core_mechanism": "显式支持的 SFZ 组与区继承及闭区间覆盖，输出未覆盖、重叠和条件诊断",
+  "technology": "Python 3 标准库 CLI",
+  "keywords": [
+    "SFZ",
+    "采样器",
+    "力度层",
+    "MIDI",
+    "静态分析"
+  ],
+  "entry": "keybed.py",
+  "run": "python3 keybed.py audit examples/forge-bells.sfz --keys C4..B5",
+  "demand_evidence": "https://github.com/sfzinstruments/MatsHelgesson.MaestroConcertGrandPiano",
+  "evidence": [
+    "evidence/v1-tests.txt",
+    "evidence/v1-layer.json",
+    "evidence/v3-include.txt"
+  ],
+  "slot": "P05",
+  "owner": "/root/p05",
+  "inputs_outputs": "SFZ → 音域力度覆盖表、触发区域与来源行",
+  "project_path": "keybed-map--6e0609a3--p05",
+  "title": "Keybed Map · SFZ 采样区审计",
+  "accepted": true,
+  "exploratory": false,
+  "v1_commit": "c0f219d98d5f92b7e21936719442c2463673797f",
+  "independent_reviewers": [
+    "/root/review_tools"
+  ],
+  "demo": "evidence/v1-audit.txt",
+  "reviewed_commit": "c1ac513d45a772ec371f46e08d0d1d5239738209",
+  "review": "docs/reviews/README.md"
+}

@@ -1,0 +1,19 @@
+Git archive 71f75911305e36ee7924cae51aa9337abc1751e8 bag-delta--52f415bb--p05
+$ python -B -m unittest -v
+test_checksums_missing_extra_and_recovery (test_bag_delta.Reconciliation.test_checksums_missing_extra_and_recovery) ... ok
+test_copy_volume_and_distinct_content (test_bag_delta.Reconciliation.test_copy_volume_and_distinct_content) ... ok
+test_duplicate_manifest_entries (test_bag_delta.Reconciliation.test_duplicate_manifest_entries) ... ok
+test_fetch_checks_local_materialization_and_size (test_bag_delta.Reconciliation.test_fetch_checks_local_materialization_and_size) ... ok
+test_genuine_loc_bag (test_bag_delta.Reconciliation.test_genuine_loc_bag) ... ok
+test_occupant_swaps (test_bag_delta.Reconciliation.test_occupant_swaps) ... ok
+test_scope_and_unsafe_output (test_bag_delta.Reconciliation.test_scope_and_unsafe_output) ... ok
+test_tag_checksum_and_invalid_path (test_bag_delta.Reconciliation.test_tag_checksum_and_invalid_path) ... ok
+test_tag_only_and_path_encoding (test_bag_delta.Reconciliation.test_tag_only_and_path_encoding) ... ok
+test_workflow (test_bag_delta.Reconciliation.test_workflow) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.213s
+
+OK
+
+Exit 0

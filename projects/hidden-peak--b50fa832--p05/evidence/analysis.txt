@@ -1,0 +1,29 @@
+{
+  "cases": 3832,
+  "rows_by_split": {
+    "primary": 62000,
+    "matrix": 36864,
+    "holdout": 6144,
+    "stress": 864,
+    "control": 96
+  },
+  "primary": {
+    "plain": 0.9804999999999999,
+    "scout32": 0.8545,
+    "difference": -0.1259999999999999,
+    "difference_ci95": [
+      -0.14043946528109222,
+      -0.11156053471890758
+    ],
+    "risk_ratio": 0.8714941356450792,
+    "ratio_ci95": [
+      0.8569169516621243,
+      0.8863192949918786
+    ],
+    "threshold": 0.5,
+    "target_met": false,
+    "plain_only": 252,
+    "scout_only": 0
+  },
+  "hit_but_false_example": "primary-triangle-128-1-0-0002"
+}

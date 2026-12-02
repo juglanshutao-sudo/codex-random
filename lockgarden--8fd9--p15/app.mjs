@@ -1,6 +1,7 @@
 import {levels, pools, ordinals} from './levels.mjs';
-import {amount, shortest, trace, sum, status} from './engine.mjs';
-import {drawGarden} from './garden.mjs';
+import {amount, shortest, trace, sum, status, branches} from './engine.mjs';
+import {branchPanel, replayPanel} from './compare.mjs';
+import {drawGarden, flowArrow} from './garden.mjs';
 
 const $ = id => document.getElementById(id);
 const bestLength = levels.map(l => shortest(l).length);
@@ -33,7 +34,7 @@ function load() {
   }catch(e){if(e.name!=='SyntaxError')canSave=false;}
   return clean;
 }
-let data=load(), message='', marked=null, highlight=[], rewind=null;
+let data=load(), message='', marked=null, highlight=[], rewind=null, comparison=null;
 const moves = () => data.runs[runId()]??[];
 const now = () => trace(level(),moves()).at(-1);
 const outcome = () => status(level(),now(),moves().length,budget());
@@ -50,14 +51,19 @@ function render() {
   for(const m of ['normal','exact'])$(m).setAttribute('aria-pressed',String(m===data.mode));
   $('total').textContent='庭中共 '+sum(L.start)+' 格水';
   $('modelCaption').textContent='庭园水位图 · '+L.cap.length+' 池';
-  $('garden').innerHTML=drawGarden(L,frame,highlight);
+  const pastGate = rewind && visible > 0 ? L.gates[rewind.moves[visible-1]] : null;
+  $('garden').innerHTML=drawGarden(L,frame,highlight)+(pastGate?flowArrow(pastGate[0],pastGate[1]):'');
   $('garden').setAttribute('aria-label',pools.slice(0,frame.length).map((n,i)=>n+'现有'+frame[i]+'格，目标'+L.goal[i]+'格').join('。'));
   $('gauges').innerHTML=frame.map((v,i)=>{
     const cap=L.cap[i],goal=L.goal[i],ticks=Array.from({length:cap},(_,j)=>'<i class="'+(j<v?'wet':'')+'"></i>').join('');
     return '<div class="gauge"><div class="read"><strong>'+pools[i]+'</strong><span>'+v+'<small> / '+cap+'</small></span></div><div class="ticks" aria-hidden="true">'+ticks+'<b class="target" style="left:'+100*goal/cap+'%"></b></div><div class="target-text '+(goal===v?'em':'')+'">目标 '+goal+(goal===v?' ✓':'')+'</div></div>';
   }).join('');
   $('budget').innerHTML=rewind?'回看 <b>'+visible+'</b> / '+rewind.moves.length:'余 <b>'+(budget()-used)+'</b> / '+budget()+' 步';
-  $('note').textContent=L.note;
+  $('consoleTitle').textContent=rewind?'闸序回看':'开闸台';
+  $('note').textContent=rewind?'对应池的水位显示在园景与刻度中。':L.note;
+  $('gates').hidden=Boolean(rewind);
+  $('actions').hidden=Boolean(rewind);
+  $('compare').hidden=Boolean(rewind) || result!=='playing';
   $('gates').innerHTML=L.gates.map(([a,b,kind],g)=>{
     const q=amount(L,frame,g), disabled=!q || result!=='playing' || rewind, title=kind==='平'?'平衡闸':'满流闸';
     const reason=frame[b]===L.cap[b]?'去池已满':frame[a]===0?'来池已空':'水差不足';
@@ -69,8 +75,8 @@ function render() {
   $('reset').disabled=!used || !!rewind;
   const fb=$('feedback');fb.className='';
   if(rewind){
-    const g=visible?rewind.moves[visible-1]:null;
-    fb.innerHTML='<b>闸序回看</b>　'+(g===null?'初始水位':'第 '+visible+' 步 · '+(g+1)+' 号闸')+'<br><button class="light" id="prevFrame" '+(!visible?'disabled':'')+'>上一步</button><button id="nextFrame" '+(visible===rewind.moves.length?'disabled':'')+'>下一步</button><button class="light" id="endReplay">返回对局</button>';
+    fb.className='history';
+    fb.innerHTML=replayPanel(L,rewind);
   } else if(result==='won'){
     fb.className='good';
     fb.innerHTML='<b>水位齐了 · 本庭通关</b><br>'+used+' 步完成，最短解 '+bestLength[data.index]+' 步。<br><button id="advance">'+(data.index===levels.length-1?'查看庭园图册':'进入下一庭 →')+'</button>';
@@ -140,19 +146,45 @@ $('feedback').onclick=e=>{
     change(data.index+1,data.mode);$('name').scrollIntoView({block:'nearest'});return;
   }
   if(!rewind)return;
+  if(e.target.dataset.frame!==undefined)rewind.at=Number(e.target.dataset.frame);
   if(e.target.id==='prevFrame')rewind.at=Math.max(0,rewind.at-1);
   if(e.target.id==='nextFrame')rewind.at=Math.min(rewind.moves.length,rewind.at+1);
   if(e.target.id==='endReplay')rewind=null;
   highlight=rewind?.at?level().gates[rewind.moves[rewind.at-1]].slice(0,2):[];render();
+  if(!rewind)$('replay').focus({preventScroll:true});
+  else if(e.target.dataset.frame!==undefined || document.activeElement===document.body)document.querySelector('[data-frame="'+rewind.at+'"]').focus({preventScroll:true});
 };
 $('normal').onclick=()=>change(data.index,'normal');$('exact').onclick=()=>change(data.index,'exact');
 $('map').onclick=atlas;
-$('rules').onclick=()=>modal('开闸手册','<div class="rules-text"><p><strong>目标</strong>　在步数内，让每池的当前格数等于刻度下方的目标值。水只在池之间移动，全庭总水量恒定。</p><p><strong>平衡闸</strong>　只顺箭头流动。两池相差至少两格时，每次开闸移动水差的一半，向下取整，直到去池满为止。例如 8 与 2 变成 5 与 5。</p><p><strong>满流闸</strong>　顺箭头一直放水，至来池空或去池满。例如来池有 6 格，去池只空 2 格，这次就放 2 格。</p><p><strong>难度</strong>　游园多给两至三步；精算只给最短解的步数。两种难度分开存档，每庭都可从图册进入。</p><p><strong>键盘</strong>　数字 1–6 开对应闸，Z 撤一步，Tab 切换控件，Enter 确认。回看按步查看，返回后可接着推演。</p></div>');
+$('rules').onclick=()=>modal('开闸手册','<div class="rules-text"><p><strong>目标</strong>　在步数内，让每池的当前格数等于刻度下方的目标值。水只在池之间移动，全庭总水量恒定。</p><p><strong>平衡闸</strong>　只顺箭头流动。两池相差至少两格时，每次开闸移动水差的一半，向下取整，直到去池满为止。例如 8 与 2 变成 5 与 5。</p><p><strong>满流闸</strong>　顺箭头一直放水，至来池空或去池满。例如来池有 6 格，去池只空 2 格，这次就放 2 格。</p><p><strong>难度</strong>　游园多给两至三步；精算只给最短解的步数。两种难度分开存档，每庭都可从图册进入。</p><p><strong>键盘</strong>　数字 1–6 开对应闸，Z 撤一步，Tab 切换控件，Enter 确认。回看按步查看上一手实际流量。「比较闸路」预演每一道合法闸并比较最短完工步数，选择「采用此闸」才计步。</p></div>');
 $('dialogBody').onclick=e=>{
+  const choice=e.target.closest('[data-branch]');
+  if(choice && comparison){
+    comparison.selected=comparison.choices.find(c=>c.gate===Number(choice.dataset.branch));
+    showComparison();
+    $('dialogBody').querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+    return;
+  }
+  if(e.target.id==='commitBranch' && comparison){
+    const gate=comparison.selected.gate;
+    $('dialog').close();openGate(gate);return;
+  }
   const btn=e.target.closest('[data-level]');
   if(btn){$('dialog').close();change(+btn.dataset.level,data.mode);}
   if(e.target.id==='confirmReset'){$('dialog').close();data.runs[runId()]=[];clearNotice();persist();render();}
 };
+function showComparison() {
+  const {water,left,choices,selected}=comparison;
+  $('dialogBody').innerHTML=branchPanel(level(),water,left,choices,selected);
+}
+$('compare').onclick=()=>{
+  if(outcome()!=='playing' || rewind)return;
+  const water=now(), left=budget()-moves().length, choices=branches(level(),water,left);
+  if(!choices.length)return;
+  comparison={water,left,choices,selected:choices[0]};
+  modal('闸路推演','');showComparison();
+};
+$('dialog').addEventListener('close',()=>{comparison=null;});
 $('close').onclick=()=>$('dialog').close();
 document.addEventListener('keydown',e=>{
   if(e.repeat || e.altKey || e.ctrlKey || e.metaKey || $('dialog').open || rewind)return;

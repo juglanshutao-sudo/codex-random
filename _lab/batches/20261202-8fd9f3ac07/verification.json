@@ -1,0 +1,243 @@
+[
+  {
+    "slot": "P01",
+    "project": "serial-horizon--8fd9--p01",
+    "code_commit": "1b535c3cce1b91119666fa4dc8eab2619119b0ce",
+    "checks": [
+      {
+        "command": "-m unittest -v",
+        "exit_code": 0,
+        "unittest_cases": 16
+      }
+    ]
+  },
+  {
+    "slot": "P02",
+    "project": "sketch-census--8fd9--p02",
+    "code_commit": "34d892f5b93812e84f117f96d4799bd9e0472b27",
+    "checks": [
+      {
+        "command": "-m unittest -v",
+        "exit_code": 0,
+        "unittest_cases": 16
+      }
+    ]
+  },
+  {
+    "slot": "P03",
+    "project": "current-weave--8fd9--p03",
+    "code_commit": "5f9f5a9eb2c15a85fa6fe44e885d68d307e403a1",
+    "checks": [
+      {
+        "command": "-m unittest -v",
+        "exit_code": 0,
+        "unittest_cases": 11
+      }
+    ]
+  },
+  {
+    "slot": "P04",
+    "project": "root-census--8fd9--p04",
+    "code_commit": "ee37e5d9c66c749c4855d4bcd57ff21a19352a25",
+    "checks": [
+      {
+        "command": "-m unittest -v",
+        "exit_code": 0,
+        "unittest_cases": 9
+      },
+      {
+        "command": "verify_certificate.py results/certificates.jsonl",
+        "exit_code": 0
+      },
+      {
+        "command": "verify_certificate.py results/stress-certificates.jsonl",
+        "exit_code": 0
+      }
+    ]
+  },
+  {
+    "slot": "P05",
+    "project": "cue-measure--8fd9--p05",
+    "code_commit": "a6a1a134b9084c5d6d0b385cdf689e6e118eb33b",
+    "checks": [
+      {
+        "command": "-m unittest -v",
+        "exit_code": 0,
+        "unittest_cases": 9
+      }
+    ]
+  },
+  {
+    "slot": "P06",
+    "project": "canvas-folio--8fd9--p06",
+    "code_commit": "86180b4f089474cdd533a21158bff441440ad859",
+    "checks": [
+      {
+        "command": "-m unittest discover -s tests -v",
+        "exit_code": 0,
+        "unittest_cases": 24
+      },
+      {
+        "command": "folio.py check demo",
+        "exit_code": 0
+      }
+    ]
+  },
+  {
+    "slot": "P07",
+    "project": "raster-footfall--8fd9--p07",
+    "code_commit": "1aa1fa70d3f13b39958ff239078756365b8e850c",
+    "checks": [
+      {
+        "command": "-m unittest discover -s checks -v",
+        "exit_code": 0,
+        "unittest_cases": 13
+      },
+      {
+        "command": "checks/oracle.py",
+        "exit_code": 0
+      }
+    ]
+  },
+  {
+    "slot": "P08",
+    "project": "glyph-ration--8fd9--p08",
+    "code_commit": "be7df021df45b5f77063b5b0bd2016ca8260b4bd",
+    "checks": [
+      {
+        "command": "-m unittest discover -s tests -v",
+        "exit_code": 0,
+        "unittest_cases": 11
+      }
+    ]
+  },
+  {
+    "slot": "P09",
+    "project": "tower-method--8fd9--p09",
+    "code_commit": "61581dc602b37be2c5505bafdd44c39c51a0c220",
+    "checks": [
+      {
+        "command": "-m unittest discover -s tests -v",
+        "exit_code": 0,
+        "unittest_cases": 16
+      },
+      {
+        "command": "tests/check_midi.py",
+        "exit_code": 0
+      }
+    ]
+  },
+  {
+    "slot": "P10",
+    "project": "faultline-duel--8fd9--p10",
+    "code_commit": "f0c2c7ed9b38940e86dc408c99bce3fd5c645839",
+    "checks": [
+      {
+        "command": "node tests/oracle.cjs",
+        "exit_code": 0
+      },
+      {
+        "command": "node tests/strategy.cjs",
+        "exit_code": 0
+      },
+      {
+        "command": "tests/browser.py",
+        "exit_code": 0
+      },
+      {
+        "command": "tests/replay.py",
+        "exit_code": 0
+      }
+    ]
+  },
+  {
+    "slot": "P11",
+    "project": "night-facades--8fd9--p11",
+    "code_commit": "8a83841dd152a8f064e3804ff900eecf4796584b",
+    "checks": [
+      {
+        "command": "node tests/identity.mjs",
+        "exit_code": 0
+      },
+      {
+        "command": "tests/flow.py --out ../afterlight-evidence",
+        "exit_code": 0
+      },
+      {
+        "command": "tests/registration.py ../afterlight-proof",
+        "exit_code": 0
+      },
+      {
+        "command": "tests/journal.py ../afterlight-journal",
+        "exit_code": 0
+      }
+    ]
+  },
+  {
+    "slot": "P12",
+    "project": "trail-likelihood--8fd9--p12",
+    "code_commit": "b0308ff51ce00d01dc27a8b1264845fce29dd679",
+    "checks": [
+      {
+        "command": "-m unittest -v",
+        "exit_code": 0,
+        "unittest_cases": 11
+      }
+    ]
+  },
+  {
+    "slot": "P13",
+    "project": "token-reach--8fd9--p13",
+    "code_commit": "e39616d2b4327d47c879c55eba9f01e71fad7d70",
+    "checks": [
+      {
+        "command": "-m unittest discover -s tests -v",
+        "exit_code": 0,
+        "unittest_cases": 14
+      }
+    ]
+  },
+  {
+    "slot": "P14",
+    "project": "bwt-shelf--8fd9--p14",
+    "code_commit": "5aa88cb4a0ee777a8efca7a074080a17a7d6e8a8",
+    "checks": [
+      {
+        "command": "-m unittest discover -s tests -v",
+        "exit_code": 0,
+        "unittest_cases": 8
+      }
+    ]
+  },
+  {
+    "slot": "P15",
+    "project": "lockgarden--8fd9--p15",
+    "code_commit": "3fb006376ac2ad845d107a80455a1209c716be9f",
+    "checks": [
+      {
+        "command": "node tests/engine.test.mjs",
+        "exit_code": 0
+      },
+      {
+        "command": "tests/browser.py",
+        "exit_code": 0
+      }
+    ]
+  },
+  {
+    "slot": "P16",
+    "project": "stereofold--8fd9--p16",
+    "code_commit": "39313107e3f151e5b2906d51043923eda4582f4a",
+    "checks": [
+      {
+        "command": "-m unittest discover -s tests -v",
+        "exit_code": 0,
+        "unittest_cases": 17
+      },
+      {
+        "command": "stereofold.py verify examples/pelagic-bell",
+        "exit_code": 0
+      }
+    ]
+  }
+]

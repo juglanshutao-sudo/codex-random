@@ -37,7 +37,7 @@ def seed_cells(mask):
     return sorted(cells, key=lambda p: (p[1], p[0]))
 
 
-def grow(edition, mask, target, budget, step_cap=STEP_CAP, apron=16):
+def grow(edition, mask, target, budget, step_cap=STEP_CAP, apron=16, record_launches=False):
     """Return a JSON-serializable record. Fate counts partition launch attempts."""
     seeds = seed_cells(mask)
     stride = WIDTH + 2 + 2 * apron
@@ -68,6 +68,7 @@ def grow(edition, mask, target, budget, step_cap=STEP_CAP, apron=16):
     xmin, xmax, ymin, ymax = min(xs), max(xs), min(ys), max(ys)
     rng = Random(edition)
     events = []
+    launches = []
     fates = {"attached": 0, "escaped": 0, "timed_out": 0}
     steps = 0
     attempts = 0
@@ -98,20 +99,29 @@ def grow(edition, mask, target, budget, step_cap=STEP_CAP, apron=16):
                 occupy(p)
                 xmin, xmax = min(xmin, x), max(xmax, x)
                 ymin, ymax = min(ymin, y), max(ymax, y)
+                fate = 0
                 fates["attached"] += 1
                 break
             if state == 3:
+                fate = 1
                 fates["escaped"] += 1
                 break
             if walk == step_cap:
+                fate = 2
                 fates["timed_out"] += 1
                 break
             if state == 2:
                 raise RuntimeError("launch intersects occupied region")
             p += directions[rng.getrandbits(2)]
         steps += walk
-    return {"format": "salt-negative/1", "edition": edition, "mask": mask,
+        if record_launches:
+            terminal_y, terminal_x = divmod(p, stride)
+            launches.append([fate, walk, terminal_x-offset, terminal_y-offset])
+    result = {"format": "salt-negative/1", "edition": edition, "mask": mask,
             "size": [WIDTH, HEIGHT], "target": target, "budget": budget,
             "step_cap": step_cap, "attempts": attempts, "walk_steps": steps, "fates": fates,
             "status": "complete" if len(events) == target else "partial",
             "seeds": [list(p) for p in seeds], "events": events}
+    if record_launches:
+        result["launches"] = launches
+    return result

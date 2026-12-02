@@ -1,0 +1,18 @@
+p10 disk-vespers--a9e47c31--p10
+Code snapshot eebec1ac12ebb72e3656c6c420bb7e2329f13d0d
+Extracted from git archive into a fresh temporary directory.
+$ python3 -B -m unittest discover -v
+test_angles_and_involutions (test_geometry.MirrorTests.test_angles_and_involutions) ... ok
+test_coxeter_relation (test_geometry.MirrorTests.test_coxeter_relation) ... ok
+test_export (test_geometry.MirrorTests.test_export) ... ok
+test_max_depth_and_symmetry_orbits (test_geometry.MirrorTests.test_max_depth_and_symmetry_orbits) ... ok
+test_sector_is_full_ball_restriction (test_geometry.MirrorTests.test_sector_is_full_ball_restriction) ... ok
+test_fork_and_invalid_recipe (test_geometry.RecipeTests.test_fork_and_invalid_recipe) ... ok
+test_shipped_recipes (test_geometry.RecipeTests.test_shipped_recipes) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.551s
+
+OK
+
+exit 0

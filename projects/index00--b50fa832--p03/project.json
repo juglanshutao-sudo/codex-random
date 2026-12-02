@@ -1,0 +1,67 @@
+{
+  "project_id": "20261201-b50fa832-P03",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P03",
+  "title": "Index00",
+  "category": "C",
+  "owner": "/root/p03",
+  "purpose": "Audio archivists map CD track pregaps when preparing track exports.",
+  "core_mechanism": "Allocate INDEX 00/01 sectors across file and track boundaries with explicit pregap attribution.",
+  "inputs_outputs": "CUE and PCM WAVE → source span ledger and verifiable track exports.",
+  "distinct_from_related_projects": [
+    "Unlike Roomtone Lab acoustic simulation, this addresses sample ownership and reconstruction."
+  ],
+  "project_path": "projects/index00--b50fa832--p03",
+  "schema_version": "1.0",
+  "status": "verified",
+  "exploratory": false,
+  "review": "reviews/",
+  "version": "V3",
+  "title_zh": "零号索引",
+  "summary_zh": "按 CD 扇区处理曲前间隙，并追查每段音频来自哪份文件、哪些采样帧。",
+  "source_commit": "107343ab1468bfb50ee5b07a8f9f17322b4691a2",
+  "evidence_path": "evidence",
+  "instructions": "README.md",
+  "review_path": "reviews",
+  "run": "README.md",
+  "demo": "evidence/v3-real-deliveries.txt",
+  "reviews": [
+    {
+      "reviewer": "/root/r_archives",
+      "role": "acceptance",
+      "report": "reviews/acceptance.md",
+      "code_commit": "3e89b39d0b992afc127fca88d4bf5c617ece8d05"
+    }
+  ],
+  "final_recheck": {
+    "reviewer": "/root/file_release",
+    "report": "reviews/final.md",
+    "code_commit": "107343ab1468bfb50ee5b07a8f9f17322b4691a2"
+  },
+  "demand_evidence": {
+    "date": "2026-11-24",
+    "url": "https://github.com/popamp/popamp/issues/74",
+    "observation": "Popamp 用户提交 EAC 风格 CUE 跨 FILE 的 INDEX 00/01 实例，导致前一轨文件被误播。维护者 11 月 25 日确认修复。EAC 也明确支持把轨间间隔追加、前置或丢弃。",
+    "extra": "https://www.exactaudiocopy.org/gap-technology/"
+  },
+  "references": [
+    {
+      "name": "CUETools",
+      "repo": "https://github.com/gchudov/cuetools.net",
+      "url": "https://cue.tools/wiki/CUETools",
+      "compare": "支持多种 CUE 结构、转换与 AccurateRip 偏移验证；这里用持有的两个本地交付件逐区间对证。"
+    },
+    {
+      "name": "wavcmp",
+      "repo": "https://github.com/zholos/wavcmp",
+      "url": "https://github.com/zholos/wavcmp",
+      "compare": "按样本绝对差估计两个音频文件的相对偏移；跨文件 INDEX 归属与声明静音另须解析。"
+    },
+    {
+      "name": "pysplitcue",
+      "repo": "https://github.com/jeanslack/pysplitcue",
+      "url": "https://github.com/jeanslack/pysplitcue",
+      "compare": "该项目已归档，文档展示依据 CUE 分割并处理字符编码的原有工作流；拆轨完成后仍需比较两个布局。"
+    }
+  ]
+}

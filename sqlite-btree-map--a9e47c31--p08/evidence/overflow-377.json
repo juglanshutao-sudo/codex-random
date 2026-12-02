@@ -1,0 +1,48 @@
+{
+  "allocation": {
+    "freelist_trunk": 2,
+    "freelist_leaf": 126,
+    "pointer_map": 0,
+    "lock_byte": 0
+  },
+  "page_size": 512,
+  "file_pages": 763,
+  "file_bytes": 390656,
+  "tree_pages": 635,
+  "freelist_header": 128,
+  "reserved_per_page": 0,
+  "trees": [
+    {
+      "tree": "by_label",
+      "type": "index",
+      "root": 3,
+      "pages": 173,
+      "bytes": 88576,
+      "max_payload": 282,
+      "internal": 3,
+      "leaf": 20,
+      "overflow": 150,
+      "payload": 41285,
+      "unused": 45219,
+      "structure": 2072,
+      "reserved": 0
+    }
+  ],
+  "inspection": {
+    "tree": "by_label",
+    "path": "/000+000000",
+    "page": 377,
+    "kind": "overflow",
+    "family": "overflow",
+    "cells": 0,
+    "max_payload": 0,
+    "payload": 238,
+    "unused": 270,
+    "structure": 4,
+    "reserved": 0,
+    "origin_page": 3,
+    "origin_slot": 0,
+    "previous_page": 3,
+    "next_page": 0
+  }
+}

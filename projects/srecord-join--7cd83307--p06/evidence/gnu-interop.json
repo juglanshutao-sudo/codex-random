@@ -1,0 +1,84 @@
+{
+  "objcopy": "GNU objcopy (GNU Binutils for Debian) 2.44",
+  "bidirectional_cases": [
+    {
+      "base": "0x1070",
+      "size": 51,
+      "input_tool": "GNU objcopy",
+      "payload_per_record": 7,
+      "data_record": "S1",
+      "count": "S5030008F4",
+      "termination": "S90310707C",
+      "semantic_match": true,
+      "extracted_sha256": "ab59013247bde3265320316c7fdfd95fb74694b391f112ed5be51d32e868ca61"
+    },
+    {
+      "base": "0xffa0",
+      "size": 160,
+      "input_tool": "GNU objcopy",
+      "payload_per_record": 31,
+      "data_record": "S2",
+      "count": "S5030006F6",
+      "termination": "S80400FFA05C",
+      "semantic_match": true,
+      "extracted_sha256": "b32b936a2e56fb0da1a72c8d6bdce776a681fb2201845e43a811b1783f29ba9e"
+    },
+    {
+      "base": "0xffff98",
+      "size": 200,
+      "input_tool": "GNU objcopy",
+      "payload_per_record": 33,
+      "data_record": "S3",
+      "count": "S5030007F5",
+      "termination": "S70500FFFF9864",
+      "semantic_match": true,
+      "extracted_sha256": "97f97a330609ebb75b17e8ade51e401f4edd1d50b07f066a718f170fa7b5991b"
+    },
+    {
+      "base": "0xffffffdf",
+      "size": 33,
+      "input_tool": "GNU objcopy",
+      "payload_per_record": 8,
+      "data_record": "S3",
+      "count": "S5030005F7",
+      "termination": "S705FFFFFFDF1E",
+      "semantic_match": true,
+      "extracted_sha256": "3c27446936d05dab5b0415ca3fffb1ddab8a384ad29520f778d5f7a6a5624076"
+    },
+    {
+      "base": "0x20000",
+      "size": 65536,
+      "input_tool": "GNU objcopy",
+      "payload_per_record": 1,
+      "data_record": "S2",
+      "count": "S604010000FA",
+      "termination": "S804020000F9",
+      "semantic_match": true,
+      "extracted_sha256": "3ab8358bce258212ca7feaf0e8dda0fef26aabf8570dc1952b16823134ff57fd"
+    }
+  ],
+  "sparse_roundtrip": {
+    "ranges": [
+      {
+        "start": "0x00001000",
+        "end_exclusive": "0x00001008",
+        "bytes": 8
+      },
+      {
+        "start": "0xFFFFFFFF",
+        "end_exclusive": "0x100000000",
+        "bytes": 1
+      }
+    ],
+    "entry": "0x00001000",
+    "differing_bytes": 0,
+    "gnu_repacketized_records": [
+      "S010000072657061636B65642E73726563D5",
+      "S30800001000424F4F07",
+      "S30800001003547631E9",
+      "S3070000100600FFE3",
+      "S306FFFFFFFFAA53",
+      "S70500001000EA"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "project_id": "20261201-ece7f16465-P07",
+  "title": "语层对照",
+  "category": "C",
+  "purpose": "帮助语料整理者追索 ELAN 注释的时间依据",
+  "main_user_action": "选择 EAF 及目标层，导出逐条注明引用链、根时段、同父顺序和解析问题的 TSV 或 JSON",
+  "core_mechanism": "沿父注释引用回溯至首个可对时祖先，在同父同层组内独立验证前项链，保留断链、环和缺失时间",
+  "keywords": [
+    "ELAN",
+    "EAF",
+    "语言学",
+    "语料",
+    "注释层",
+    "引用链"
+  ],
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "run": "python -B tier_relay.py examples/harbor.eaf --tier 词义 --format json",
+  "review": "REVIEW.md",
+  "evidence": [
+    "examples/harbor.eaf",
+    "examples/harbor.tsv",
+    "examples/gloss.json",
+    "examples/interrupted.json",
+    "evidence/v0.json",
+    "evidence/v1-tests.txt",
+    "evidence/public-sample.json",
+    "ITERATIONS.md",
+    "evidence/public-quality.json",
+    "examples/quality.json"
+  ],
+  "batch_id": "20261201-ece7f16465",
+  "verified_version": "e5b4ad4502c6796e2ee3e3269d3ae83db1a0abf4",
+  "demo": "evidence/public-quality.json"
+}

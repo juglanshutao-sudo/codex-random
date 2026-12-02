@@ -1,0 +1,4 @@
+# Choose between two values of the same inferred type.
+: choose if drop else swap drop end ;
+8 13 false choose
+true false true choose

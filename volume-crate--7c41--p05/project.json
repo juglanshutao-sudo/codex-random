@@ -1,0 +1,33 @@
+{
+  "batch_id": "20261201-7c41e938",
+  "project_id": "20261201-7c41e938-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "project_path": "volume-crate--7c41--p05",
+  "purpose": "离线归档",
+  "core_mechanism": "按容量装入不可拆文件、写出分卷清单并逐卷核验",
+  "inputs_outputs": "目录与介质容量→卷分配与摘要复验",
+  "schema_version": "1.0",
+  "title": "Volume Crate · 分卷移交",
+  "name": "Volume Crate · 分卷移交",
+  "category": "C",
+  "status": "已完成",
+  "version": "V3",
+  "run": "python example.py",
+  "entry": "crate.py",
+  "demo": "evidence/v3-packing.txt",
+  "review": "reviews/README.md",
+  "exploration": false,
+  "demand_driven": true,
+  "validated_commit": "f696a6f836b4e9cb9052b350f59c2ecaf44c3c85",
+  "evidence": [
+    "evidence/v3-packing.txt"
+  ],
+  "technical_form": "Python / Linux 文件系统命令行",
+  "main_user_action": "离线归档：目录与介质容量→卷分配与摘要复验",
+  "keywords": [
+    "离线归档",
+    "Volume Crate"
+  ],
+  "registration_sequence": 838
+}

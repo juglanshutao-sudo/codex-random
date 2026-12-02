@@ -1,0 +1,5 @@
+%x:i16 = arg 0
+%y:i16 = const -3
+%z:i16 = mul %x, %y
+%twice:i16 = add %z, %z
+ret i16 %twice

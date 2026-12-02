@@ -1,0 +1,6 @@
+split depth=1 batch=0 spill_bytes_total=1241
+split depth=2 batch=1 spill_bytes_total=2482
+fallback reason=no-progress
+probe replay=1 build_cost_consumed=342 managed_peak_used_bytes=389
+probe replay=1 build_cost_consumed=672 managed_peak_used_bytes=389
+{"pairs":1147,"input_rows":68,"input_bytes":1241,"null_rows":0,"split_passes":2,"max_split_depth":2,"hash_probes":74,"skew_fallbacks":1,"replay_scans":2,"build_chunks":2,"spill_written_bytes":2482,"budget_bytes":480,"record_max":88,"head_bytes":32,"arena_capacity_bytes":360,"reserved_bytes":480,"managed_peak_used_bytes":389,"owned_io_fds_peak":2,"process_vm_hwm_kib":1860}

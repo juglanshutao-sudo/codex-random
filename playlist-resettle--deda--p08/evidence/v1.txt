@@ -1,0 +1,33 @@
+$ scan 
+L3 [root-relative] M:\Music\现场\晨雾.wav
+   * 现场/晨雾.wav
+L4 [suffix/2] file:///old/Studio/Blue%20Hour.wav
+   * Studio/Blue Hour.wav
+L6 [suffix/1] lost/合奏.wav
+   ? Studio/合奏.wav
+   ? 现场/合奏.wav
+L7 [suffix/2] \\nas\share\现场\晨雾.wav
+   * 现场/晨雾.wav
+L8 [stream] https://example.invalid/live
+$ export 
+错误：L6 没有已确定的文件；请检查 show 或补全新库
+$ choose 
+L3 [root-relative] M:\Music\现场\晨雾.wav
+   * 现场/晨雾.wav
+L4 [suffix/2] file:///old/Studio/Blue%20Hour.wav
+   * Studio/Blue Hour.wav
+L6 [suffix/1] lost/合奏.wav
+   ? Studio/合奏.wav
+   * 现场/合奏.wav
+L7 [suffix/2] \\nas\share\现场\晨雾.wav
+   * 现场/晨雾.wav
+L8 [stream] https://example.invalid/live
+$ export 
+已导出 5 条；其中 4 条本地引用已验证
+$ verify 
+重开成功，本地引用 4 条
+$ export 
+错误：[Errno 17] File exists: '/tmp/tmp975ujyyr/搬动后/tmp__envdzb' -> '/tmp/tmp975ujyyr/搬动后/旅途.m3u8'
+$ export 
+错误：候选文件已变化，请重新 scan
+PASS: duplicate occurrence, metadata, decoded PCM, move/reopen, no overwrite, stale plan

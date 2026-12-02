@@ -1,0 +1,379 @@
+
+P01 cycle-lens--7e91ac--p01  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -s . -v
+test_boundaries_include_first_zero_and_singleton (test_cycle_lens.CycleTests.test_boundaries_include_first_zero_and_singleton) ... ok
+test_customer_weighted_ratio_and_two_standard_errors (test_cycle_lens.CycleTests.test_customer_weighted_ratio_and_two_standard_errors) ... ok
+test_invalid_inputs_fail_before_creating_output (test_cycle_lens.CycleTests.test_invalid_inputs_fail_before_creating_output) ... ok
+test_replicates_are_reproducible_and_independently_keyed (test_cycle_lens.CycleTests.test_replicates_are_reproducible_and_independently_keyed) ... ok
+test_reproducible_artifacts_and_corruption_detection (test_cycle_lens.CycleTests.test_reproducible_artifacts_and_corruption_detection) ... ok
+test_wilson_reference_and_paired_difference (test_cycle_lens.CycleTests.test_wilson_reference_and_paired_difference) ... ok
+test_zero_width_paths_count_as_misses_for_positive_truth (test_cycle_lens.CycleTests.test_zero_width_paths_count_as_misses_for_positive_truth) ... ok
+test_seed_and_intervals (test_replay.ReplayTest.test_seed_and_intervals) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.014s
+
+OK
+P01 reproduction: study.py audit --replay --out evidence
+seed replay: verified 7200 paired trials in evidence
+P01 reproduction: coverage_bounds.py evidence/cells.csv /tmp/tmpo2gimakz/p01-results/finite-bounds.csv
+P01 byte match: finite-bounds.csv
+
+P02 volume-ledger--7e91ac--p02  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -s . -v
+test_signed_box_against_corners (test_boxes.BoxTests.test_signed_box_against_corners) ... ok
+test_subcell_sweep (test_boxes.BoxTests.test_subcell_sweep) ... ok
+test_bad_input (test_ledger.LedgerTests.test_bad_input) ... ok
+test_cli_prints_exact_json (test_ledger.LedgerTests.test_cli_prints_exact_json) ... ok
+test_exact_cube_oracle (test_ledger.LedgerTests.test_exact_cube_oracle) ... ok
+test_hand_case (test_ledger.LedgerTests.test_hand_case) ... ok
+test_split_merge_and_singleton (test_ledger.LedgerTests.test_split_merge_and_singleton) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.087s
+
+OK
+P02 reproduction: experiment.py /tmp/tmpo2gimakz/p02-results
+{"protocol": "PROTOCOL.md", "trial_rows": 336, "cube_rows": 36, "enumerated_fields_with_method": 1512, "cycle_rows": 50, "center_nonzero_mass_error_rows": 160, "center_total_rows": 168, "failures": []}
+P02 reproduction: pulse_phase.py /tmp/tmpo2gimakz/p02-results/pulse-phase.csv
+P02 byte match: trials.csv
+P02 byte match: cube.csv
+P02 byte match: cycles.csv
+P02 byte match: summary.json
+P02 byte match: pulse-phase.csv
+
+P03 session-seams--7e91ac--p03  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -s . -v
+test_all_origins_against_direct_repartition_with_ties_and_interleaving (test_phase.PhaseTests.test_all_origins_against_direct_repartition_with_ties_and_interleaving) ... ok
+test_undefined_rates (test_phase.PhaseTests.test_undefined_rates) ... ok
+test_cli_sorts_and_separates_users (test_seams.SeamTests.test_cli_sorts_and_separates_users) ... ok
+test_equal_timeout_and_same_second (test_seams.SeamTests.test_equal_timeout_and_same_second) ... ok
+test_oracle_enumerates_short_binary_partitions (test_seams.SeamTests.test_oracle_enumerates_short_binary_partitions) ... ok
+test_paired_conditions_share_labels_and_ids (test_seams.SeamTests.test_paired_conditions_share_labels_and_ids) ... ok
+test_separated_hand_bound (test_seams.SeamTests.test_separated_hand_bound) ... ok
+test_witness_matches_independent_spike (test_seams.SeamTests.test_witness_matches_independent_spike) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.126s
+
+OK
+P03 reproduction: seams.py verify evidence
+Verified all four experiment CSVs.
+P03 reproduction: phase_sweep.py /tmp/tmpo2gimakz/p03-results
+P03 byte match: phase-summary.csv
+P03 byte match: phase-seeds.csv
+
+P04 rare-count--7e91ac--p04  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -s . -v
+test_almost_certain_event_retains_small_signed_error (test_complement.ComplementTest.test_almost_certain_event_retains_small_signed_error) ... ok
+test_cli (test_rare_count.Checks.test_cli) ... ok
+test_degenerate_and_permutation (test_rare_count.Checks.test_degenerate_and_permutation) ... ok
+test_enumeration_oracle (test_rare_count.Checks.test_enumeration_oracle) ... ok
+test_full_export_reproducibility (test_rare_count.Checks.test_full_export_reproducibility) ... ok
+test_homogeneous_closed_form (test_rare_count.Checks.test_homogeneous_closed_form) ... ok
+test_inputs (test_rare_count.Checks.test_inputs) ... ok
+test_small_tail_is_positive (test_rare_count.Checks.test_small_tail_is_positive) ... ok
+test_unweighted_poisson_series (test_rare_count.Checks.test_unweighted_poisson_series) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.920s
+
+OK
+P04 reproduction: experiment.py /tmp/tmpo2gimakz/p04-results
+45 profiles, 2565 events, H1 all nine: True
+P04 reproduction: support_check.py /tmp/tmpo2gimakz/p04-results/thresholds.csv /tmp/tmpo2gimakz/p04-results/support.csv
+P04 byte match: result.json
+P04 byte match: profiles.csv
+P04 byte match: thresholds.csv
+P04 byte match: support.csv
+
+P05 plate-key--7e91ac--p05  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -s tests -v
+test_export_selects_only_resolved_nonempty_files (test_handoff.HandoffTests.test_export_selects_only_resolved_nonempty_files) ... ok
+test_legacy_name_is_reported_before_output_in_all_formats (test_handoff.HandoffTests.test_legacy_name_is_reported_before_output_in_all_formats) ... ok
+test_all_contact_rows_and_candidate_paths_conserved (test_plate_key.LedgerTests.test_all_contact_rows_and_candidate_paths_conserved) ... ok
+test_cli_codes_and_reproducible_report (test_plate_key.LedgerTests.test_cli_codes_and_reproducible_report) ... ok
+test_csv_roundtrip (test_plate_key.LedgerTests.test_csv_roundtrip) ... ok
+test_golden_decisions (test_plate_key.LedgerTests.test_golden_decisions) ... ok
+test_invalid_contact_and_custom_rule (test_plate_key.LedgerTests.test_invalid_contact_and_custom_rule) ... ok
+test_symlink_loop_is_reported (test_plate_key.LedgerTests.test_symlink_loop_is_reported) ... ok
+test_zero_and_suffix (test_plate_key.LedgerTests.test_zero_and_suffix) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.197s
+
+OK
+
+P06 format-triage--7e91ac--p06  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -s tests -v
+test_distinct_reports_same_uri (test_triage.Triage.test_distinct_reports_same_uri) ... ok
+test_late_error_publishes_nothing (test_triage.Triage.test_late_error_publishes_nothing) ... ok
+test_queue_and_reasons_without_diagnostics (test_triage.Triage.test_queue_and_reasons_without_diagnostics) ... ok
+test_real_jhove (test_triage.Triage.test_real_jhove) ... ok
+test_scoping_and_counts (test_triage.Triage.test_scoping_and_counts) ... ok
+test_wrong_namespace_empty_or_doctype (test_triage.Triage.test_wrong_namespace_empty_or_doctype) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.348s
+
+OK
+
+P07 gradient-card--7e91ac--p07  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -s tests -v
+test_bad_deflate_stream_has_input_error_exit (test_gradient_card.Gradients.test_bad_deflate_stream_has_input_error_exit) ... ok
+test_bad_tokens_keep_column_positions_and_leave_valid_b_in_shell (test_gradient_card.Gradients.test_bad_tokens_keep_column_positions_and_leave_valid_b_in_shell) ... ok
+test_cli_exit_codes_and_input_preservation (test_gradient_card.Gradients.test_cli_exit_codes_and_input_preservation) ... ok
+test_exact_low_b_and_norm_edges (test_gradient_card.Gradients.test_exact_low_b_and_norm_edges) ... ok
+test_header_formats_endian_compression_and_dimension (test_gradient_card.Gradients.test_header_formats_endian_compression_and_dimension) ... ok
+test_huge_norm_stays_serializable (test_gradient_card.Gradients.test_huge_norm_stays_serializable) ... ok
+test_lengths_avoid_misleading_joint_labels (test_gradient_card.Gradients.test_lengths_avoid_misleading_joint_labels) ... ok
+test_public_pair_from_acquisition_header (test_gradient_card.Gradients.test_public_pair_from_acquisition_header) ... ok
+test_public_sample_nominal_missing_shell_and_source_fingerprint (test_gradient_card.Gradients.test_public_sample_nominal_missing_shell_and_source_fingerprint) ... ok
+test_shell_span_is_inclusive_order_independent_and_nonchaining (test_gradient_card.Gradients.test_shell_span_is_inclusive_order_independent_and_nonchaining) ... ok
+test_table_number_grammar (test_gradient_card.Gradients.test_table_number_grammar) ... ok
+test_targets_keep_ambiguous_and_unmatched_volumes_visible (test_gradient_card.Gradients.test_targets_keep_ambiguous_and_unmatched_volumes_visible) ... ok
+test_targets_reject_invalid_parameters_and_preserve_shape_gate (test_gradient_card.Gradients.test_targets_reject_invalid_parameters_and_preserve_shape_gate) ... ok
+test_transposed_and_empty (test_gradient_card.Gradients.test_transposed_and_empty) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.205s
+
+OK
+
+P08 hydrometer-book--7e91ac--p08  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -s . -v
+test_calibration_feasible_wcf (test_hydrometer.BookTests.test_calibration_feasible_wcf) ... ok
+test_complete_book (test_hydrometer.BookTests.test_complete_book) ... ok
+test_contradictory_standards (test_hydrometer.BookTests.test_contradictory_standards) ... ok
+test_duplicate_instant_across_offsets (test_hydrometer.BookTests.test_duplicate_instant_across_offsets) ... ok
+test_full_boxes_and_sign_change (test_hydrometer.BookTests.test_full_boxes_and_sign_change) ... ok
+test_order_independent_and_csv_quotes (test_hydrometer.BookTests.test_order_independent_and_csv_quotes) ... ok
+test_published_rounding (test_hydrometer.BookTests.test_published_rounding) ... ok
+test_schema_and_missing_initial (test_hydrometer.BookTests.test_schema_and_missing_initial) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.386s
+
+OK
+
+P09 salt-parliament--7e91ac--p09  node engine.test.mjs
+✔ hand-calculated opening budget and a two-season promise (1.820793ms)
+✔ route fixture, tamper, more actions after close, wrong action/seed (1.563918ms)
+✔ shortage, insolvent draft and no last-turn promises (0.338859ms)
+✔ seeded games conserve money and salt, terminate, and replay (25.042134ms)
+✔ record requires its own explicit numeric seed, including valid zero (0.643566ms)
+✔ five scenarios are seed-blind and agree with exhaustive candidate budgets (3.472141ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39.509587
+
+P09 salt-parliament--7e91ac--p09  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B tools/browser_check.py
+desktop 1360 900 6 acts, four of five markets viable; change draft reaches five at cost of broken oath, local promise rules, current pledge settlement, missing seed rejected, zero accepted, auto-resume, export, altered record rejected, import, restart, Escape, errors=0
+mobile 390 844 6 acts, four of five markets viable; change draft reaches five at cost of broken oath, local promise rules, current pledge settlement, missing seed rejected, zero accepted, auto-resume, export, altered record rejected, import, restart, Escape, errors=0
+
+P10 mirror-chamber--7e91ac--p10  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -s . -v
+test_cli_errors_and_determinism (test_edition.EditionTests.test_cli_errors_and_determinism) ... ok
+test_golden_witnesses_and_pixel_totals (test_edition.EditionTests.test_golden_witnesses_and_pixel_totals) ... ok
+test_corner_and_limit_are_explicit (test_edition.RayTests.test_corner_and_limit_are_explicit) ... ok
+test_one_bounce (test_edition.RayTests.test_one_bounce) ... ok
+test_slide_occlusion (test_edition.RayTests.test_slide_occlusion) ... ok
+test_unfolded_triangle (test_edition.RayTests.test_unfolded_triangle) ... ok
+test_long_title_and_colophon_never_overlap (test_layout.PrintTests.test_long_title_and_colophon_never_overlap) ... ok
+test_numeric_legend_extends_under_original_field (test_layout.PrintTests.test_numeric_legend_extends_under_original_field) ... ok
+test_one_order_field (test_layout.RayStudyTests.test_one_order_field) ... ok
+test_pair_reaches_same_plane_via_distinct_words (test_layout.RayStudyTests.test_pair_reaches_same_plane_via_distinct_words) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.063s
+
+OK
+
+P11 boolean-cofactor--7e91ac--p11  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -s . -v
+test_cli_rejects_duplicate_and_malformed_json (test_cofactor.CofactorTests.test_cli_rejects_duplicate_and_malformed_json) ... ok
+test_empty_order_dead_levels_and_equivalence (test_cofactor.CofactorTests.test_empty_order_dead_levels_and_equivalence) ... ok
+test_equality_spectrum (test_cofactor.CofactorTests.test_equality_spectrum) ... ok
+test_every_three_variable_function_and_order (test_cofactor.CofactorTests.test_every_three_variable_function_and_order) ... ok
+test_invalid_cases (test_cofactor.CofactorTests.test_invalid_cases) ... ok
+test_precedence_and_disjoint_comparison (test_cofactor.CofactorTests.test_precedence_and_disjoint_comparison) ... ok
+test_fixed_prefix_and_independent_permutation_counts (test_prefix.PrefixTests.test_fixed_prefix_and_independent_permutation_counts) ... ok
+test_public_tokens (test_prefix.PrefixTests.test_public_tokens) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.262s
+
+OK
+
+P12 harp-passage--7e91ac--p12  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -s . -v
+test_accidentals_are_one_complete_token (test_harp.RehearsalTests.test_accidentals_are_one_complete_token) ... ok
+test_anticipation_survives_zero_window (test_harp.RehearsalTests.test_anticipation_survives_zero_window) ... ok
+test_bounded_transition_kernel_against_full_pairs (test_harp.RehearsalTests.test_bounded_transition_kernel_against_full_pairs) ... ok
+test_chromatic_cluster_and_octave_seam (test_harp.RehearsalTests.test_chromatic_cluster_and_octave_seam) ... ok
+test_cli_status_and_invalid_data (test_harp.RehearsalTests.test_cli_status_and_invalid_data) ... ok
+test_concurrent_sounding_strings_with_different_release_points (test_harp.RehearsalTests.test_concurrent_sounding_strings_with_different_release_points) ... ok
+test_cross_octave_resonance_remains_locked_at_rest (test_harp.RehearsalTests.test_cross_octave_resonance_remains_locked_at_rest) ... ok
+test_invalid_ring_input (test_harp.RehearsalTests.test_invalid_ring_input) ... ok
+test_irreducible_chord_witness (test_harp.RehearsalTests.test_irreducible_chord_witness) ... ok
+test_pin_conflict_and_unison_octaves (test_harp.RehearsalTests.test_pin_conflict_and_unison_octaves) ... ok
+test_reattack_needs_another_physical_string (test_harp.RehearsalTests.test_reattack_needs_another_physical_string) ... ok
+test_reopen_edit_export_and_determinism (test_harp.RehearsalTests.test_reopen_edit_export_and_determinism) ... ok
+test_ringing_attacks_then_releases_actual_octave_string (test_harp.RehearsalTests.test_ringing_attacks_then_releases_actual_octave_string) ... ok
+test_simultaneous_feet_and_two_notches (test_harp.RehearsalTests.test_simultaneous_feet_and_two_notches) ... ok
+test_string_range (test_harp.RehearsalTests.test_string_range) ... ok
+test_window_witness_protects_the_sounding_string (test_harp.RehearsalTests.test_window_witness_protects_the_sounding_string) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.393s
+
+OK
+
+P13 pursuit-line--7e91ac--p13  node engine.test.mjs
+✔ time trial ends on third crossing, includes separated wheels (1.968588ms)
+✔ third wheel can lose despite first wheel beating rival (0.402424ms)
+✔ energy and position respond to both commands; input unchanged (0.655034ms)
+✔ retirement, no phantom third, finite replay and distinct loss (0.453891ms)
+✔ every recorded checkpoint reproduces; invalid input fails (3.087699ms)
+✔ same decisions face a different final opponent (0.215023ms)
+✔ stored replays reject coerced, absent and malformed choices, even on prefix reads (0.473731ms)
+✔ last-lap sacrifice saves a transition and can decide final by 10 ms (0.647873ms)
+✔ after surrendering the fourth rider, another drop ends the race (0.220011ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13.959922
+
+P13 pursuit-line--7e91ac--p13  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B tools/browser.py
+{
+  "desktop": {
+    "viewport": [
+      1320,
+      900
+    ],
+    "win": "4:10.894",
+    "replay_after_reload": true,
+    "legacy_win_ms": 250894,
+    "branch_win_ms": 249578,
+    "branch_advantage_ms": 1316,
+    "version2_reloaded": true,
+    "bad_records_rejected": 3,
+    "dnf_lap": 9,
+    "final_swap_gap_ms": 220,
+    "final_release_gap_ms": -10,
+    "overflow": false,
+    "page_errors": []
+  },
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "win": "4:10.894",
+    "replay_after_reload": true,
+    "legacy_win_ms": 250894,
+    "branch_win_ms": 249578,
+    "branch_advantage_ms": 1316,
+    "version2_reloaded": true,
+    "bad_records_rejected": 3,
+    "dnf_lap": 9,
+    "final_swap_gap_ms": 220,
+    "final_release_gap_ms": -10,
+    "overflow": false,
+    "page_errors": []
+  },
+  "narrow": {
+    "viewport": [
+      320,
+      650
+    ],
+    "win": "4:10.894",
+    "replay_after_reload": true,
+    "legacy_win_ms": 250894,
+    "branch_win_ms": 249578,
+    "branch_advantage_ms": 1316,
+    "version2_reloaded": true,
+    "bad_records_rejected": 3,
+    "dnf_lap": 9,
+    "final_swap_gap_ms": 220,
+    "final_release_gap_ms": -10,
+    "overflow": false,
+    "page_errors": []
+  }
+}
+
+P14 tile-quotient--7e91ac--p14  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -s . -v
+test_burnside_vs_full_partition (test_count.CountTests.test_burnside_vs_full_partition) ... ok
+test_json_style_api (test_count.CountTests.test_json_style_api) ... ok
+test_binary_oracles (test_tile.TileTests.test_binary_oracles) ... ok
+test_cli_files (test_tile.TileTests.test_cli_files) ... ok
+test_coordinates_and_comparison (test_tile.TileTests.test_coordinates_and_comparison) ... ok
+test_effective_action_on_labeled_cells (test_tile.TileTests.test_effective_action_on_labeled_cells) ... ok
+test_examples_and_tampering (test_tile.TileTests.test_examples_and_tampering) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.804s
+
+OK
+
+P15 folio-rhythm--7e91ac--p15  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -s tests -v
+test_absolute_curves_and_closed_contours (test_frieze.PressTests.test_absolute_curves_and_closed_contours) ... ok
+test_faulty_dimensions (test_frieze.PressTests.test_faulty_dimensions) ... ok
+test_four_signatures_at_most (test_frieze.PressTests.test_four_signatures_at_most) ... ok
+test_invalid_motif_never_publishes (test_frieze.PressTests.test_invalid_motif_never_publishes) ... ok
+test_original_sources (test_frieze.PressTests.test_original_sources) ... ok
+test_shapes_and_dimensions (test_frieze.PressTests.test_shapes_and_dimensions) ... ok
+test_marks_follow_the_transformed_axes (test_register.RegisterTests.test_marks_follow_the_transformed_axes) ... ok
+test_wide_fields_stay_clear_of_portrait (test_register.RegisterTests.test_wide_fields_stay_clear_of_portrait) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.063s
+
+OK
+P15 reproduction: tests/press_check.py
+motif group   silhouette V/H/G/R/T½     joined XOR/ink
+briar  p1      -----                0.000037
+briar  p11g    --G--                0.000000
+briar  p1m1    V----                0.000044
+briar  p11m    -H---                0.000000
+briar  p2      ---R-                0.000000
+briar  p2mg    V-GR-                0.000000
+briar  p2mm    VH-R-                0.000000
+moth   p1      -----                0.000000
+moth   p11g    --G--                0.000032
+moth   p1m1    V----                0.000030
+moth   p11m    -H---                0.000000
+moth   p2      ---R-                0.000061
+moth   p2mg    V-GR-                0.000000
+moth   p2mm    VH-R-                0.000022
+quince p1      -----                0.000000
+quince p11g    --G--                0.000000
+quince p1m1    V----                0.000000
+quince p11m    -H---                0.000000
+quince p2      ---R-                0.000034
+quince p2mg    V-GR-                0.000033
+quince p2mm    VH-R-                0.000000
+
+P16 piano-fingers--7e91ac--p16  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -s tests -v
+test_bad_pin_empty_input_and_broken_checkpoint (test_cli.CLITests.test_bad_pin_empty_input_and_broken_checkpoint) ... ok
+test_evaluation_records_raw_counts_and_leakage (test_cli.CLITests.test_evaluation_records_raw_counts_and_leakage) ... ok
+test_retrain_predict_pin_and_provenance (test_cli.CLITests.test_retrain_predict_pin_and_provenance) ... ok
+test_contour_audit_blocks_train_test_transforms (test_piano.ModelTests.test_contour_audit_blocks_train_test_transforms) ... ok
+test_note_names (test_piano.ModelTests.test_note_names) ... ok
+test_pin_and_marginals_match_enumeration (test_piano.ModelTests.test_pin_and_marginals_match_enumeration) ... ok
+test_pins_and_notes_rejected (test_piano.ModelTests.test_pins_and_notes_rejected) ... ok
+test_single_note_and_distant_note (test_piano.ModelTests.test_single_note_and_distant_note) ... ok
+test_training_labels_change_the_fitted_prediction (test_piano.ModelTests.test_training_labels_change_the_fitted_prediction) ... ok
+test_exact_references_cannot_inflate_evaluation (test_review.ReviewTests.test_exact_references_cannot_inflate_evaluation) ... ok
+test_multi_reference_passage_equal_weight_and_soft_agreement (test_review.ReviewTests.test_multi_reference_passage_equal_weight_and_soft_agreement) ... ok
+test_outputs_cannot_replace_input_including_links (test_review.ReviewTests.test_outputs_cannot_replace_input_including_links) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.765s
+
+OK
+P16 reproduction: finger.py train --train data/train.tsv --output /tmp/tmpo2gimakz/p16-results/model.json
+P16 reproduction: finger.py evaluate --train data/train.tsv --test data/holdout.tsv --output /tmp/tmpo2gimakz/p16-results/held-out.json
+P16 reproduction: finger.py evaluate --test data/alternate-demo.tsv --output /tmp/tmpo2gimakz/p16-results/alternate.json
+P16 byte match: model.json
+P16 byte match: held-out.json
+P16 byte match: alternate.json
+16 project suites and batch report verified.

@@ -1,0 +1,48 @@
+{
+  "project_id": "20261201-d389ba24-P11",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "path": "bell-orbit--d389ba24--p11",
+  "title": "钟声伴行",
+  "category": "D",
+  "purpose": "为极简乐曲生成可追溯的规则伴音",
+  "main_user_action": "编辑动机、变换和和声位置，再导出作品",
+  "core_mechanism": "按旋律的上下相对位置选择三和弦音，倒影、逆行和移调组成段落，从同一事件表写出 MIDI 和 MusicXML。",
+  "inputs_outputs": "音列与调式配置→乐谱事件及标准 MIDI",
+  "technology": "Python 标准库 CLI，SMF1 MIDI",
+  "keywords": [
+    "tintinnabuli",
+    "MIDI",
+    "算法作曲"
+  ],
+  "run": "python bell.py examples/threshold.json my-first-cut",
+  "demo": "demo/after-the-threshold.mp4",
+  "review": "reviews/final.md",
+  "review_sources": [
+    "reviews/C.md"
+  ],
+  "version": "V4",
+  "source_commit": "920c2bb431d3f262f5bbfe6f4d8d14e820335aa2",
+  "status": "完成",
+  "research": false,
+  "demand": false,
+  "quota": {
+    "research": false,
+    "demand": false,
+    "basis": "《After the threshold》用三个声部在 32 拍内奏出 96 个音。改动配方中一个相对位置即可重导，比较同一旋律下方的两套和声。",
+    "evidence": []
+  },
+  "evidence": [
+    "evidence/tests.txt",
+    "demo/after-the-threshold.mp4",
+    "demo/threshold/events.csv",
+    "evidence/v3-tests.txt",
+    "demo/threshold/score.mid",
+    "demo/threshold/score.musicxml"
+  ],
+  "limitations": "伴行声部共享旋律节奏，实际音色和延音取决于播放音源。",
+  "name": "钟声伴行",
+  "project_path": "bell-orbit--d389ba24--p11",
+  "audience": "极简音乐创作者"
+}

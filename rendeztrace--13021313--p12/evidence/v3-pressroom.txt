@@ -1,0 +1,12 @@
+exhaustive | counter order: Editor, Dispatch, Worker, Display, Clock, Recorder
+shared prefix (1 events):
+  1. Editor -> Dispatch on open
+choice at pc=[1, 1, 0, 0, 0, 0]
+  Dispatch -> Display on job forces deadlock (event 2)
+    3. Clock -> Recorder on tick
+    blocked: Dispatch at action 3 (?ready)
+    blocked: Worker at action 1 (?job)
+  Dispatch -> Worker on job forces complete (event 2)
+    3. Worker -> Dispatch on ready
+    4. Dispatch -> Display on job
+    5. Clock -> Recorder on tick

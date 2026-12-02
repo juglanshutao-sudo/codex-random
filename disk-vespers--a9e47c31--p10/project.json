@@ -1,0 +1,29 @@
+{
+  "project_id": "20261201-a9e47c31-P10",
+  "batch_id": "20261201-a9e47c31",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "category": "A",
+  "purpose": "编排庞加莱圆盘上的教堂玫瑰窗图版",
+  "main_user_action": "编排庞加莱圆盘上的教堂玫瑰窗图版",
+  "core_mechanism": "沿双曲三角几何测地边反射基本装饰单元，按词深、奇偶、边界可见度填充彩色圆盘",
+  "inputs_outputs": "三角镜室参数、装饰和深度→可复现矢量窗花",
+  "project_path": "disk-vespers--a9e47c31--p10",
+  "title": "晚祷窗花 · Disk Vespers",
+  "claim_event_id": "c11e2589-0877-49d0-9236-bdfef45c24ea",
+  "research": false,
+  "claim_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
+  "status": "已通过独立评审与复验",
+  "version": "V3",
+  "review_baseline": "9532394",
+  "run": "python3 render.py --edition vespers -o plate.svg",
+  "demo": "evidence/folio.webp",
+  "review": "docs/review-p09.md",
+  "reviews": [
+    "docs/review-p09.md"
+  ],
+  "value_evidence": "docs/design.md",
+  "format": "独立 SVG 图版／Python 渲染器",
+  "summary": "用双曲反射生成三种窗花，已交付的每张矢量版都能作为可重演的配方。",
+  "source_and_evidence": "同目录版本；复验报告绑定提交或代码 SHA-256"
+}

@@ -1,0 +1,6 @@
+PASS rare reversal 0 99 NLL 100.42546538914966 decimal 100.42546538914966
+PASS rare reversal 99 0 NLL 100.4254615670708 decimal 100.4254615670708
+PASS beyond float range 0.01 1000.0 finite NLL 1001.3454404596846
+PASS beyond float range 1000.0 0.01 finite NLL 1001.3454404596846
+PASS historical counts for every held-out row; reproduced all four models and both cold strata
+PASS changed all six same-day outcomes; forecasts change starting the next date only

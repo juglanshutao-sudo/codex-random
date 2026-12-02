@@ -1,0 +1,59 @@
+{
+  "title": "潮尺  /  Soundings",
+  "moves": [
+    {
+      "from": "A01",
+      "to": "A02",
+      "bank": "A",
+      "observed_start_ms": 3650,
+      "observed_ready_ms": 5100,
+      "start_offset_ms": -50,
+      "travel_ms": 1450,
+      "travel_over_plan_ms": 300,
+      "ready_margin_ms": 450,
+      "issues": [
+        "before_dark"
+      ]
+    },
+    {
+      "from": "B01",
+      "to": "B02",
+      "bank": "B",
+      "observed_start_ms": 7130,
+      "observed_ready_ms": 8701,
+      "start_offset_ms": 180,
+      "travel_ms": 1571,
+      "travel_over_plan_ms": 221,
+      "ready_margin_ms": -101,
+      "issues": [
+        "late_ready"
+      ]
+    },
+    {
+      "from": "A02",
+      "to": "A03",
+      "bank": "A",
+      "observed_start_ms": 10600,
+      "observed_ready_ms": 11900,
+      "start_offset_ms": 200,
+      "travel_ms": 1300,
+      "travel_over_plan_ms": 150,
+      "ready_margin_ms": 450,
+      "issues": []
+    },
+    {
+      "from": "B02",
+      "to": "B03",
+      "bank": "B",
+      "observed_start_ms": 14400,
+      "observed_ready_ms": 15750,
+      "start_offset_ms": 450,
+      "travel_ms": 1350,
+      "travel_over_plan_ms": 0,
+      "ready_margin_ms": 0,
+      "issues": []
+    }
+  ],
+  "conflicting_moves": 2,
+  "minimum_ready_margin_ms": -101
+}

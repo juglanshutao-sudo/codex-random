@@ -1,0 +1,176 @@
+{
+  "format": "peg-witness-cases/1",
+  "grammars": [
+    {
+      "file": "query.old.peg",
+      "sha256": "7f808cfd1a7b0c3216b9dd6806386c29f8de6fc82aef746a3e6cad7735ab7b00",
+      "start": "Query"
+    },
+    {
+      "file": "query.new.peg",
+      "sha256": "7a558b1247b7ac662116cc68fb08e2f2d4583457d9a753a14d1da49900d0492c",
+      "start": "Query"
+    }
+  ],
+  "public": [
+    "Bare",
+    "Equal",
+    "Less",
+    "Name",
+    "Query"
+  ],
+  "start_override": null,
+  "cases": [
+    {
+      "kind": "added",
+      "input": "a=a",
+      "old": {
+        "accepted": false,
+        "tree": []
+      },
+      "new": {
+        "accepted": true,
+        "tree": [
+          {
+            "name": "Query",
+            "span": [
+              0,
+              3
+            ],
+            "children": [
+              {
+                "name": "Equal",
+                "span": [
+                  0,
+                  3
+                ],
+                "children": [
+                  {
+                    "name": "Name",
+                    "span": [
+                      0,
+                      1
+                    ],
+                    "children": []
+                  },
+                  {
+                    "name": "Name",
+                    "span": [
+                      2,
+                      3
+                    ],
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "removed",
+      "input": "a<a",
+      "old": {
+        "accepted": true,
+        "tree": [
+          {
+            "name": "Query",
+            "span": [
+              0,
+              3
+            ],
+            "children": [
+              {
+                "name": "Less",
+                "span": [
+                  0,
+                  3
+                ],
+                "children": [
+                  {
+                    "name": "Name",
+                    "span": [
+                      0,
+                      1
+                    ],
+                    "children": []
+                  },
+                  {
+                    "name": "Name",
+                    "span": [
+                      2,
+                      3
+                    ],
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "new": {
+        "accepted": false,
+        "tree": []
+      }
+    },
+    {
+      "kind": "tree",
+      "input": "a",
+      "old": {
+        "accepted": true,
+        "tree": [
+          {
+            "name": "Query",
+            "span": [
+              0,
+              1
+            ],
+            "children": [
+              {
+                "name": "Name",
+                "span": [
+                  0,
+                  1
+                ],
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "new": {
+        "accepted": true,
+        "tree": [
+          {
+            "name": "Query",
+            "span": [
+              0,
+              1
+            ],
+            "children": [
+              {
+                "name": "Bare",
+                "span": [
+                  0,
+                  1
+                ],
+                "children": [
+                  {
+                    "name": "Name",
+                    "span": [
+                      0,
+                      1
+                    ],
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

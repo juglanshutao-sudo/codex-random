@@ -1,0 +1,35 @@
+{
+  "project_id": "20261201-ece7f16465-P11",
+  "title": "断句抄手",
+  "category": "E",
+  "purpose": "语料编辑训练并纠正带缩写文本的句界模型",
+  "main_user_action": "标注文档训练、按不确定性复核句点、导出句段并回灌已确认标签",
+  "core_mechanism": "稀疏逻辑回归估计内部候选的句界概率，保留源字符偏移和文本指纹，支持稀疏标签回灌与原文改判",
+  "keywords": [
+    "句界识别",
+    "语料编辑",
+    "监督学习",
+    "缩写",
+    "可追溯偏移"
+  ],
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "run": "python3 clerk.py segment examples/model-v3.json examples/bulletin.txt --id glasshouse",
+  "review": "REVIEW.md",
+  "evidence": [
+    "evidence/protocol.md",
+    "evidence/v0.json",
+    "evidence/tests.txt",
+    "examples/feedback.json",
+    "examples/accepted.json",
+    "SOURCES.md",
+    "ITERATIONS.md",
+    "evidence/extension-plan.md",
+    "evidence/v3.json",
+    "evidence/tests-current.txt",
+    "examples/model-v3.json"
+  ],
+  "batch_id": "20261201-ece7f16465",
+  "verified_version": "6e70cf7297daf8b2138ab182e2e03ead93fa8633",
+  "demo": "evidence/v3.json"
+}

@@ -1,0 +1,22 @@
+examples/forge-bells.sfz  |  attack  |  空区 56  单区 1328  确定叠层 140  仅有条件区 1524
+键区       力度       状态         确定区域     待定区域
+60..61     1..71      单区       1            —
+60..61     72..127    单区       3            —
+62..71     1..71      单区       2            —
+62         72..127    空区       —            —
+63..64     72..127    单区       4            —
+65..69     72..99     单区       4            —
+65..69     100..127   确定叠层     4,5          —
+70..71     72..127    单区       4            —
+72..83     1..127     仅有条件区    —            6,7,8
+
+采样区域及来源
+  #1 *sine  (examples/forge-bells.sfz:6)
+  #2 *sine  (examples/forge-bells.sfz:7)
+  #3 *triangle  (examples/forge-bells.sfz:9)
+  #4 *triangle  (examples/forge-bells.sfz:10)
+  #5 *sine  (examples/forge-bells.sfz:13)
+  #6 *triangle  (examples/forge-bells.sfz:17)  待定 seq_position=1/2
+  #7 *sine  (examples/forge-bells.sfz:18)  待定 seq_position=2/2
+  #8 *sine  (examples/forge-bells.sfz:21)  待定 CC64 ∈ [64,127]
+  #9 *noise  (examples/forge-bells.sfz:24)  当前事件/条件不匹配

@@ -1,0 +1,21 @@
+test_diagnostic (test_kernel.KernelTests.test_diagnostic) ... ok
+test_exact_budget_and_zero (test_kernel.KernelTests.test_exact_budget_and_zero) ... ok
+test_freshness_and_normal_order (test_kernel.KernelTests.test_freshness_and_normal_order) ... ok
+test_predeclared_witnesses (test_kernel.KernelTests.test_predeclared_witnesses) ... ok
+test_shift_and_substitution (test_kernel.KernelTests.test_shift_and_substitution) ... ok
+test_successor (test_kernel.KernelTests.test_successor) ... ok
+test_canonical_render_remains_parseable_at_boundary (test_limits.ResourceBoundaries.test_canonical_render_remains_parseable_at_boundary) ... ok
+test_growth_past_render_limit_is_diagnosed (test_limits.ResourceBoundaries.test_growth_past_render_limit_is_diagnosed) ... ok
+test_largest_legal_canonical_term_roundtrips (test_limits.ResourceBoundaries.test_largest_legal_canonical_term_roundtrips) ... ok
+test_altered_inner_field_located (test_witness.ReplayTests.test_altered_inner_field_located) ... ok
+test_boolean_and_duplicate_fields (test_witness.ReplayTests.test_boolean_and_duplicate_fields) ... ok
+test_non_json_numbers_rejected_as_invalid_input (test_witness.ReplayTests.test_non_json_numbers_rejected_as_invalid_input) ... ok
+test_shipped_trace (test_witness.ReplayTests.test_shipped_trace) ... ok
+test_source_binding_and_budget (test_witness.ReplayTests.test_source_binding_and_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.059s
+
+OK
+verified 3 step(s), status normal
+Python 3.12.14

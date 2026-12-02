@@ -1,0 +1,12 @@
+# Mutual recursion marks walks with even/odd lengths from the origin.
+start(bay).
+edge(bay, bench). edge(bench, shelf). edge(shelf, bay).
+even(X) :- start(X).
+odd(Y) :- even(X), edge(X, Y).
+even(Y) :- odd(X), edge(X, Y).
+both(X) :- even(X), odd(X).
+observed() :- both(X).
+orphan(X) :- orphan(X).
+?- both(X).
+?- observed().
+?- orphan(X).

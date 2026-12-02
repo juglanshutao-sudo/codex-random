@@ -1,0 +1,31 @@
+{
+  "archive_sha256": "18d108d1d85387dcc5835e94d8559367c560007a9db7b36f579669c5a7f9fd23",
+  "seeds": [
+    "<urn:uuid:00000000-0000-4000-8000-000000000003>"
+  ],
+  "source_count": 2,
+  "status": "verified",
+  "verified_records": [
+    {
+      "id": "<urn:uuid:00000000-0000-4000-8000-000000000001>",
+      "offset": 0,
+      "origin": "<urn:uuid:00000000-0000-4000-8000-000000000001>",
+      "record_sha256": "f562e53037ad6138a41fb421036d9454cc07ba4bb814fe066060c1feb188c619",
+      "source": "a-original.warc@7e145b37768f57d982d98787ba9bf431b0dffe4050c0eb342398eaf9a4625c39"
+    },
+    {
+      "id": "<urn:uuid:00000000-0000-4000-8000-000000000002>",
+      "offset": 0,
+      "origin": "<urn:uuid:00000000-0000-4000-8000-000000000001>",
+      "record_sha256": "c4686a7c9cf528147194cabf5108cab7f9362047b2f8327058ed004d596fadd4",
+      "source": "b-revisits.warc.gz@d76a2d0edf2d65a7eed65184ffe31fd5d165a915500df8f222badd4f4183f9af"
+    },
+    {
+      "id": "<urn:uuid:00000000-0000-4000-8000-000000000003>",
+      "offset": 520,
+      "origin": "<urn:uuid:00000000-0000-4000-8000-000000000001>",
+      "record_sha256": "006150d2fb9daa71427ecd21392b7e8c254a190034ba91928140cb4b72c95fc2",
+      "source": "b-revisits.warc.gz@d76a2d0edf2d65a7eed65184ffe31fd5d165a915500df8f222badd4f4183f9af"
+    }
+  ]
+}

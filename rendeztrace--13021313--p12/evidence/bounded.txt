@@ -1,0 +1,7 @@
+truncated | 3 states | 2 retained edges | 1 omitted edges
+counter order: Dispatch, Worker, Display
+deadlock in 1 rendezvous
+  1. Dispatch -> Display on job  pc=[1, 0, 1]
+  blocked: Dispatch at action 2 (?ready)
+  blocked: Worker at action 1 (?job)
+complete: unknown within state limit

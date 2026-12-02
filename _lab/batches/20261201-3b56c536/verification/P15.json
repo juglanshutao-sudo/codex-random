@@ -1,0 +1,16 @@
+{
+  "slot": "P15",
+  "project": "projects/portglass--3b56c536--p15",
+  "commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "tree": "a7165a5333926661b2b420fef048d6bc7f48228b",
+  "verify_argv": [
+    "python3",
+    "-B",
+    "scripts/verify.py"
+  ],
+  "returncode": 0,
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "utc": "2026-12-02T02:14:26.155558+00:00",
+  "output": "1. First light: 8 assignments, 8 boundary patterns, 19 independently ranked survivor sets. Mean queries 3.000 minimax / 3.000 first informative.\n2. Folded passage: 32 assignments, 32 boundary patterns, 75 independently ranked survivor sets. Mean queries 4.000 minimax / 4.000 first informative.\n3. Double refraction: 256 assignments, 192 boundary patterns, 427 independently ranked survivor sets. Mean queries 4.188 minimax / 4.781 first informative.\n4. Vanishing point: 16 assignments, 12 boundary patterns, 27 independently ranked survivor sets. Mean queries 2.562 minimax / 2.562 first informative.\nPASS: 312 complete port maps match the independent graph oracle. Both CLI transcripts reproduce.\n"
+}

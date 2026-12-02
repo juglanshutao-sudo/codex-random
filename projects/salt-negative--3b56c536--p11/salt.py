@@ -12,6 +12,7 @@ import zlib
 
 from growth import MASKS, grow
 import history
+import replay_reader
 from printmaker import SCORES, engraving, replay_sheet, single, triptych
 
 
@@ -49,14 +50,17 @@ def run(args, dest, work):
             raster(vector,width,env)
     if args.action == "replay":
         r = history.read(args.record)
-        output("replay",replay_sheet(r,args.score or r.get("score","evaporite")),1920)
-        print(f'Replayed {len(r["events"])} recorded attachments')
+        score = args.score or r.get("score","evaporite")
+        output("replay",replay_sheet(r,score),1920)
+        (dest/"reader.html").write_text(replay_reader.render([r],score),encoding="utf-8")
+        ending = " · launch budget exhausted" if r["status"] == "partial" else ""
+        print(f'Replayed {r["status"].upper()} record: {len(r["events"])}/{r["target"]} deposits{ending}')
         return 0
     budget = args.budget if args.budget is not None else min(100000,args.particles*40)
     records=[]
     pictures=[]
     for i,mask in enumerate(args.masks):
-        r = grow(args.edition,mask,args.particles,budget)
+        r = grow(args.edition,mask,args.particles,budget,record_launches=True)
         r["score"] = args.score
         prefix = f'{i+1:02d}-{mask}'
         history.write(dest/(prefix+".json.gz"),r)
@@ -67,6 +71,7 @@ def run(args, dest, work):
         print(f'{prefix}  {len(r["events"])}/{r["target"]} deposits  {r["attempts"]} attempts  {r["status"]}')
     output("triptych",triptych(records,pictures,args.score),2646)
     output("replay",replay_sheet(records[0],args.score),1920)
+    (dest/"reader.html").write_text(replay_reader.render(records,args.score),encoding="utf-8")
     digests = {p.name:sha256(p.read_bytes()).hexdigest() for p in sorted(dest.iterdir())}
     metadata = {"edition":args.edition,"masks":args.masks,"score":args.score,
                 "particles":args.particles,"budget_per_plate":budget,
@@ -86,7 +91,7 @@ def main(argv=None):
     make.add_argument("--particles",type=bounded(1,6000),default=840)
     make.add_argument("--budget",type=bounded(0,100000),help="maximum launches per plate (default: 40 × particles, capped at 100000)")
     make.add_argument("--masks",nargs=3,choices=MASKS,default=list(MASKS))
-    replay = sub.add_parser("replay",help="render five exact prefixes of an archived plate")
+    replay = sub.add_parser("replay",help="export the interactive event reader and five-stage print of an archived plate")
     replay.add_argument("record",type=Path)
     for command in (make,replay):
         command.add_argument("--score",choices=SCORES,default="evaporite" if command is make else None)

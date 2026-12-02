@@ -75,3 +75,5 @@ python -B experiment.py case --config examples/default.json --day 3 --regime low
 V2 把策略并列判断改为按成本浮点精度计算的容差。小额币种和计价单位变化不会将真实的成本差吞入固定绝对阈值。单日采购单价为 1、1e−12 和 1e9 的三个同构算例均选择第一天订 1 单位，总成本除以缩放系数均为 10。[单位换算测试](evidence/v2-tests.txt)
 
 V3 区分设计时估计的需求持续概率和实际运行时的持续概率。对每套模型先冻结整张动作表，再在另一个模型中逐日传播库存状态概率。三种假设与三种实际环境共给出 27 条政策账目，包括已知真实模型时的最优成本、超额成本、缺货与过期量。例如，按 0.1 持续概率优化的动态政策转入 0.5 环境时多付 14.085 成本单位。运行 `OPENBLAS_NUM_THREADS=1 python -B transfer.py transfer.csv`。[完整迁移矩阵](evidence/v3-transfer.csv) · [主实验复算](evidence/v3-main.json)
+
+[已有工作与假设](reviews/literature.md) · [方法与实现](reviews/method.md) · [复现与反例](reviews/reproduction.md)

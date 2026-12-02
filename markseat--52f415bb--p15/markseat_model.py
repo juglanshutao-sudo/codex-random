@@ -7,21 +7,19 @@ import numpy as np
 import sklearn
 from sklearn.ensemble import ExtraTreesRegressor
 
-from fontio_local import describe
+from fontio_local import describe, latin_codepoints
 
 FEATURES=['xmin','xmax','ymin','ymax','advance']+[f'x_{agg}_above_{h}' for h in (25,50,75,90) for agg in ('min','mean','max')]
 PARAMS=dict(n_estimators=64,min_samples_leaf=3,random_state=11)
 
 
 def collect(font, info):
-    reverse = {v:k for k,v in font.getBestCmap().items()}
+    reverse = latin_codepoints(font)
     rows = []
     for glyph, target in info['bases'].items():
         if glyph not in reverse:
             continue
         char=chr(reverse[glyph])
-        if not unicodedata.name(char,'').startswith('LATIN '):
-            continue
         try:
             features,base,fingerprint=describe(font,glyph)
         except ValueError:

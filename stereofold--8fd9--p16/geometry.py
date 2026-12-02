@@ -2,6 +2,8 @@
 from dataclasses import dataclass
 from math import floor, isfinite
 
+from plate_quality import add_controls, compare_controls
+
 
 @dataclass(frozen=True)
 class Geometry:
@@ -95,6 +97,9 @@ def process(depth, geometry, pixels=None, rng=None, colors=0):
     totals = dict(visible_pairs=0, hidden_centers=0, clipped_centers=0,
                   matching_pairs=0, control_matches=0, control_pairs=0)
     shifts = set()
+    counts = {}
+    near, far = lookup[-1], lookup[0]
+    stride = max(1, (depth.width * depth.height + 119999) // 120000)
     output = bytearray()
     for y in range(depth.height):
         start = y * depth.width
@@ -106,6 +111,7 @@ def process(depth, geometry, pixels=None, rng=None, colors=0):
             output.extend(row)
         else:
             row = pixels[start:start + depth.width]
+        add_controls(counts, row, pairs, y, stride, near, far)
         m, cm, cn = evaluate(row, pairs)
         totals['visible_pairs'] += len(pairs)
         totals['hidden_centers'] += len(hidden)
@@ -118,4 +124,17 @@ def process(depth, geometry, pixels=None, rng=None, colors=0):
                   agreement=round(totals['matching_pairs']/n, 6) if n else None,
                   control_agreement=round(totals['control_matches']/nc, 6) if nc else None,
                   passed=bool(n and nc and totals['matching_pairs']==n and totals['control_matches'] < 0.9*nc))
+    rivals = compare_controls(counts)
+    ambiguous = [r['shift_px'] for r in rivals if r['matches'] >= 0.98*r['samples']]
+    if n and totals['matching_pairs'] != n:
+        status = 'mismatch'
+    elif not rivals or not n or not nc:
+        status = 'insufficient'
+    elif ambiguous or not totals['passed']:
+        status = 'ambiguous'
+    else:
+        status = 'consistent'
+    totals.update(status=status, passed=status=='consistent', rival_tests=rivals,
+                  ambiguous_shifts_px=ambiguous,
+                  untested_shifts_px=sorted(shifts-{r['shift_px'] for r in rivals}))
     return output, totals

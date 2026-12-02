@@ -15,12 +15,34 @@
   "owner": "/root/p10",
   "claim_sequence": 106,
   "coordination_commit": "53696282a16ee0cac2bb663534ac790f1d99a23b",
-  "status": "in_review",
-  "version": "V1",
+  "status": "completed",
+  "version": "V3",
   "exploration": false,
   "demand_evidence": [],
-  "references": [],
-  "review": [],
-  "evidence": [],
-  "v1_commit": "01e574faae06731b1e5e5994f0587f817861cbd8"
+  "references": [
+    "https://wwwhomes.uni-bielefeld.de/achim/grundy.html",
+    "https://cp-algorithms.com/game_theory/sprague-grundy-nim.html",
+    "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/common.html"
+  ],
+  "review": "../_lab/batches/20261202-8fd9f3ac07/reviews/P10/visual_review.md",
+  "evidence": [
+    "faultline-duel--8fd9--p10/evidence/v3-desktop-strategy.png",
+    "faultline-duel--8fd9--p10/evidence/v3-strategy.txt",
+    "faultline-duel--8fd9--p10/evidence/v3-replay.txt"
+  ],
+  "v1_commit": "01e574faae06731b1e5e5994f0587f817861cbd8",
+  "verified_code_commit": "f0c2c7ed9b38940e86dc408c99bce3fd5c645839",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "demo": "index.html",
+  "reviews": [
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P10/visual_review.md"
+  ],
+  "reviewers": [
+    "/root/visual_review"
+  ],
+  "comparison_document": "docs/design.md",
+  "preview": "evidence/v3-desktop-strategy.png",
+  "verified_delivery_commit": "812d2421bdaee8dad481f348e792b280bac903c9",
+  "coordination_completion_commit": "4fd896cb62152d7afb46e6c42b1410a2b1921291",
+  "featured_result": "evidence/v3-desktop-strategy.png"
 }

@@ -1,0 +1,16 @@
+source.wav 24000 (96000, 1) 10ms blocks above 100 PCM 0.985
+
+01-rime.wav 24000 (360000, 2) 10ms blocks above 100 PCM 0.534
+
+02-thaw.wav 24000 (408000, 2) 10ms blocks above 100 PCM 0.998
+
+03-silt.wav 24000 (384000, 2) 10ms blocks above 100 PCM 0.866
+
+comparison.wav 24000 (230400, 2) 10ms blocks above 100 PCM 0.72
+
+exact rerender ['01-rime.csv', '01-rime.wav', '02-thaw.csv', '02-thaw.wav', '03-silt.csv', '03-silt.wav', 'attack-study.wav', 'comparison.wav', 'render.json', 'source.wav']
+7-9s count and median spacing sec, before/after (23, np.float64(0.086)) (7, np.float64(0.277))
+unmodified chapter wave exact [True, True]
+duplicate output 2 render: choose a new output folder
+boundary 48kHz 500ms 4x reverse source end pan hard L 79 grains; max right PCM 0 last sample [0, 0]
+invalid input 2 render: 01-rime.points[1].at (0) must increase from previous value (0) no partial folder True

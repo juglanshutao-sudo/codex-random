@@ -67,3 +67,5 @@ V2 按实际发生变化的无向边计数，另列请求数。重复关闭已�
 - route 的有效弹出次数比中位数为 0.5754，断连状态共 192 次。
 
 运行 `python -B stress.py stress-results`。[原始事件](evidence/v3/stress-steps.csv) · [轨迹摘要](evidence/v3/stress-summary.csv)
+
+[已有工作与假设](reviews/literature.md) · [方法与实现](reviews/method.md) · [复现与反例](reviews/reproduction.md)

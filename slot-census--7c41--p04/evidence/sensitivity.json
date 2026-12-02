@@ -1,0 +1,99 @@
+{
+  "candidates": [
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "train_seeds": [
+    2000,
+    2031
+  ],
+  "test_seeds": [
+    0,
+    127
+  ],
+  "common_initial_frame": 32,
+  "budget": 4096,
+  "tie_break": "shorter length",
+  "comparator": "constant frame after first probe",
+  "endpoint": "Schoute cost minus selected fixed cost, test seeds",
+  "results": [
+    {
+      "population": 4,
+      "fixed_length": 4,
+      "test_mean_extra_slots": -0.21875,
+      "ci95": [
+        -0.375,
+        -0.0625
+      ],
+      "wins": 17,
+      "ties": 109,
+      "losses": 2
+    },
+    {
+      "population": 16,
+      "fixed_length": 4,
+      "test_mean_extra_slots": -2.34375,
+      "ci95": [
+        -3.59375,
+        -1.15625
+      ],
+      "wins": 79,
+      "ties": 14,
+      "losses": 35
+    },
+    {
+      "population": 32,
+      "fixed_length": 16,
+      "test_mean_extra_slots": -12.515625,
+      "ci95": [
+        -14.59375,
+        -10.453125
+      ],
+      "wins": 106,
+      "ties": 8,
+      "losses": 14
+    },
+    {
+      "population": 64,
+      "fixed_length": 32,
+      "test_mean_extra_slots": -33.703125,
+      "ci95": [
+        -37.21875,
+        -30.186718749999997
+      ],
+      "wins": 124,
+      "ties": 0,
+      "losses": 4
+    },
+    {
+      "population": 128,
+      "fixed_length": 64,
+      "test_mean_extra_slots": -84.671875,
+      "ci95": [
+        -90.78125,
+        -78.890234375
+      ],
+      "wins": 128,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "population": 512,
+      "fixed_length": 256,
+      "test_mean_extra_slots": -312.796875,
+      "ci95": [
+        -335.484375,
+        -290.014453125
+      ],
+      "wins": 128,
+      "ties": 0,
+      "losses": 0
+    }
+  ]
+}

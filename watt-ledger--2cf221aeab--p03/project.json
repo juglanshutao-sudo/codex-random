@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2cf221aeab",
+  "project_id": "20261201-2cf221aeab-P03",
+  "slot": "P03",
+  "name": "watt-ledger",
+  "category": "F",
+  "owner": "/root/p03",
+  "claim_event_id": "20261201-2cf221aeab/P03/1",
+  "claim_sequence": 1044,
+  "purpose": "研究离散公平分配的读者",
+  "main_user_action": "重放变化权重下逐单位归属",
+  "core_mechanism": "在线债务与逐期舍入对照精确离线最小最大前缀误差",
+  "inputs_outputs": "权重流→最坏前缀与最优见证",
+  "distinct_from_related_projects": [
+    "已有席位敏感性研究用静态人口，本题为在线入账"
+  ],
+  "project_path": "watt-ledger--2cf221aeab--p03",
+  "work_branch": "lab/20261201-2cf221aeab",
+  "status": "已通过独立评审及主控复验",
+  "title": "Watt Ledger",
+  "version": "V3",
+  "review": "REVIEW.md",
+  "demo": "evidence/study/report.json",
+  "run": "bash verify.sh",
+  "validation": "evidence/primary.log",
+  "design": "DESIGN.md",
+  "development": "STAGES.md",
+  "source_revision": "45f183ddb5545b16b9b55cb11e393be9cf4aca1a"
+}

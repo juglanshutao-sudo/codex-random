@@ -1,0 +1,71 @@
+{
+  "candidate_count": 15,
+  "confirmed_count": 0,
+  "id": "rehearsal-notes",
+  "offsets": "Unicode code points, zero-based [start,end)",
+  "review": [
+    {
+      "decision": 0,
+      "end": 72,
+      "largest_logit_terms": {
+        "gap/right=gap/title": 1.2749846054391274,
+        "len=2": -1.0775897318852994,
+        "rs=title": 1.2749846054391274
+      },
+      "left": "45 p.m. Iris checked the deck. Cue No.",
+      "mark_end": 72,
+      "mark_start": 71,
+      "p_boundary": 0.6228653319000236,
+      "prediction": 1,
+      "right": " Xylophone came first.\n“Wait... really"
+    },
+    {
+      "decision": 0,
+      "end": 150,
+      "largest_logit_terms": {
+        "gap/right=gap/title": 1.2749846054391274,
+        "len=2": -1.0775897318852994,
+        "rs=title": 1.2749846054391274
+      },
+      "left": " she asked. Capt. Moss nodded. Cue No.",
+      "mark_end": 150,
+      "mark_start": 149,
+      "p_boundary": 0.6228653319000236,
+      "prediction": 1,
+      "right": " Lantern followed.\nThe chalk read “fin"
+    },
+    {
+      "decision": 0,
+      "end": 41,
+      "largest_logit_terms": {
+        "gap/right=gap/title": 1.2749846054391274,
+        "innerdot=True": -1.5015384642844087,
+        "rs=title": 1.2749846054391274
+      },
+      "left": "记录 🎭】 Director’s notebook\nAt 3.45 p.m.",
+      "mark_end": 41,
+      "mark_start": 40,
+      "p_boundary": 0.9256236606201804,
+      "prediction": 1,
+      "right": " Iris checked the deck. Cue No. Xyloph"
+    },
+    {
+      "decision": 0,
+      "end": 129,
+      "largest_logit_terms": {
+        "gap/right=gap/title": 1.2749846054391274,
+        "gap=gap": 1.0349806885197512,
+        "rs=title": 1.2749846054391274
+      },
+      "left": "st.\n“Wait... really?” she asked. Capt.",
+      "mark_end": 129,
+      "mark_start": 128,
+      "p_boundary": 0.9802859986649677,
+      "prediction": 1,
+      "right": " Moss nodded. Cue No. Lantern followed"
+    }
+  ],
+  "schema": "period-clerk.review.v1",
+  "sha256": "344a6a7eb69bfd6490cbc67f189b06d6b3ecb6fc0ef4894ca9ffd864079d8967",
+  "source_length": 232
+}

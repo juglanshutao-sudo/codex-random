@@ -39,3 +39,18 @@ class WorkbookTests(unittest.TestCase):
         for line in ("C F4 1", "C/Gb E4 1", "C E4 1/7", "tempo 0\nC E4 1"):
             with self.subTest(line=line), self.assertRaisesRegex(ValueError, "line 1"):
                 arrange(line)
+
+    def test_conditional_alternate_and_recovery(self):
+        score = Path("examples/arc.score").read_text()
+        original, _ = arrange(score)
+        changed, report = arrange(score, (2, 1))
+        _, a = decode(original)
+        _, b = decode(changed)
+        self.assertEqual(a[3], b[3])
+        self.assertEqual(a[0][1][0], b[0][1][0])
+        self.assertEqual((a[0][1][1][1], b[0][1][1][1]), (40,52))
+        self.assertEqual((a[0][1][2][1], b[0][1][2][1]), (41,53))
+        self.assertIn("Unconstrained minimum 94; excess 4", report)
+        for selection in ((0,1), (1,2), (9,1)):
+            with self.assertRaisesRegex(ValueError, "alternate"):
+                arrange(score, selection)

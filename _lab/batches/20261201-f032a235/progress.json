@@ -39,6 +39,12 @@
           "audited_final": "c7a2166059cb923950ca6099c47e547d1a29a765"
         },
         {
+          "reviewer": "/root/research_method",
+          "role": "终版方法复核",
+          "path": "reviews/method_final.md",
+          "audited_final": "c7a2166059cb923950ca6099c47e547d1a29a765"
+        },
+        {
           "reviewer": "/root/science_r",
           "role": "早期独立复现",
           "path": "reviews/science_r.md"
@@ -60,7 +66,12 @@
         "/root/polish_science",
         "/root"
       ],
-      "next_action": "独立终验通过，登记并核对远端交付"
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "6ed5f40e59b857ad6f061fb5704883dcb700c920"
+      }
     },
     {
       "slot": "P02",
@@ -93,6 +104,12 @@
           "role": "独立复现与反例",
           "path": "reviews/final_reproduction.md",
           "audited_final": "ca1dcb54376c2ec7041da14b9ad388ece1169529"
+        },
+        {
+          "reviewer": "/root/research_method",
+          "role": "终版方法复核",
+          "path": "reviews/method_final.md",
+          "audited_final": "ca1dcb54376c2ec7041da14b9ad388ece1169529"
         }
       ],
       "versions": {
@@ -110,7 +127,12 @@
       "additional_implementation": [
         "/root"
       ],
-      "next_action": "独立终验通过，登记并核对远端交付"
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "089fb151f05900b75de9b916dd093d4e209dbe8f"
+      }
     },
     {
       "slot": "P03",
@@ -142,6 +164,12 @@
           "role": "独立复现与反例",
           "path": "reviews/final_reproduction.md",
           "audited_final": "58d5e9f8171f93b1639471bc679d4bb57b8f3e17"
+        },
+        {
+          "reviewer": "/root/research_method",
+          "role": "终版方法复核",
+          "path": "reviews/method_final.md",
+          "audited_final": "58d5e9f8171f93b1639471bc679d4bb57b8f3e17"
         }
       ],
       "versions": {
@@ -159,7 +187,12 @@
       "additional_implementation": [
         "/root/polish_science"
       ],
-      "next_action": "独立终验通过，登记并核对远端交付"
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "af8089809d30c683a1ac9567981caca664d6dadc"
+      }
     },
     {
       "slot": "P04",
@@ -192,6 +225,12 @@
           "role": "独立复现与反例",
           "path": "reviews/final_reproduction.md",
           "audited_final": "60ec3c715d42b0eb7e88e1f68f54740c1bdb0797"
+        },
+        {
+          "reviewer": "/root/research_method",
+          "role": "终版方法复核",
+          "path": "reviews/method_final.md",
+          "audited_final": "60ec3c715d42b0eb7e88e1f68f54740c1bdb0797"
         }
       ],
       "versions": {
@@ -207,7 +246,12 @@
       },
       "documented_demand": false,
       "additional_implementation": [],
-      "next_action": "独立终验通过，登记并核对远端交付"
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "62d8d294fcf7631bddf45a3acaafbb34cf36f914"
+      }
     },
     {
       "slot": "P05",
@@ -238,13 +282,18 @@
       },
       "demo": "evidence/full-run.json",
       "run": "python3 splice.py merge examples/forge/plan.json result",
-      "next_action": "终验通过；以当前代码和证据更新远端展示",
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
       "core_validation": {
         "path": "evidence/v0.txt",
         "first_archived_with": "92e8bae6765e86d8dce21c9e81e5ee556aa8fc73"
       },
       "documented_demand": true,
-      "additional_implementation": []
+      "additional_implementation": [],
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "7cefb7618b06c29e1d7d797e2118d0a5abfa537b"
+      }
     },
     {
       "slot": "P06",
@@ -273,7 +322,7 @@
           "audited_final": "949b9c99dbb738254f275341362df27b73e0512c"
         },
         {
-          "reviewer": "/root/exchange_visual",
+          "reviewer": "原始盲审记录未署名",
           "role": "纸本视觉与操作路径",
           "path": "reviews/exchange_visual.md"
         }
@@ -293,7 +342,12 @@
       "additional_implementation": [
         "/root/polish_archives"
       ],
-      "next_action": "独立终验通过，登记并核对远端交付"
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "71860b3f4d661d63d026dca3be768b14de717b31"
+      }
     },
     {
       "slot": "P07",
@@ -308,19 +362,26 @@
       "distinct_from_related_projects": "历史木轮项目做图样配准，此题操作标准档案格式的逐年换算与无损观测值回读",
       "claim_sequence": 535,
       "research": false,
-      "status": "awaiting_retest",
+      "status": "accepted",
       "reviews": [
         {
           "reviewer": "/root/exchange_finish",
           "role": "功能与实现初审",
           "path": "reviews/exchange.md"
+        },
+        {
+          "reviewer": "/root/exchange_finish",
+          "role": "功能与变更终验",
+          "path": "reviews/final.md",
+          "audited_final": "c16aa898a3554ab4c99e877b7297912625253283"
         }
       ],
       "versions": {
         "V1": "91f82734311489a4b789759ee268c8ec5eec02ee",
-        "V2": "907bc0455cc5d148865d25765c250ae5674026a7"
+        "V2": "907bc0455cc5d148865d25765c250ae5674026a7",
+        "V3": "c16aa898a3554ab4c99e877b7297912625253283"
       },
-      "demo": "artifacts/TP_BELE-annual.csv",
+      "demo": "artifacts/v3-bce.txt",
       "run": "python3 decade_strip.py unpack samples/TP_BELE.rwl ledger",
       "core_validation": {
         "path": "artifacts/v0-probe.txt",
@@ -329,7 +390,13 @@
       "documented_demand": true,
       "additional_implementation": [
         "/root/polish_archives"
-      ]
+      ],
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "e00b29b3e02ffdc40a43666dd060b72040202ac3"
+      }
     },
     {
       "slot": "P08",
@@ -344,19 +411,26 @@
       "distinct_from_related_projects": "历史电磁/光谱可视化与此不同，本题交付可重新导入的双端口测量数据；311单测量文件的指标不能恢复去除两侧夹具后的待测设备",
       "claim_sequence": 536,
       "research": false,
-      "status": "awaiting_retest",
+      "status": "accepted",
       "reviews": [
         {
           "reviewer": "/root/exchange_finish",
           "role": "功能与实现初审",
           "path": "reviews/exchange.md"
+        },
+        {
+          "reviewer": "/root/exchange_finish",
+          "role": "功能与变更终验",
+          "path": "reviews/final.md",
+          "audited_final": "62390447a2de5d5b5135c5eebf6f709385af9798"
         }
       ],
       "versions": {
         "V1": "96cd39f959b7a0ef726d1f9fabe456da6b3c9c1b",
-        "V2": "f2682cca36e6720d25c011a939b4640d704114a8"
+        "V2": "f2682cca36e6720d25c011a939b4640d704114a8",
+        "V3": "62390447a2de5d5b5135c5eebf6f709385af9798"
       },
-      "demo": "evidence/v2-matched.txt",
+      "demo": "evidence/v3-sensitivity.txt",
       "run": "python3 fixture_peel.py examples/bench/measured.s2p examples/bench/ind.s2p examples/bench/right.s2p --left-outer 1 --right-outer 1 --out recovered",
       "core_validation": {
         "path": "evidence/v0.txt",
@@ -365,7 +439,13 @@
       "documented_demand": true,
       "additional_implementation": [
         "/root/polish_archives"
-      ]
+      ],
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "dee8574b7865d6e86083bc56ee972640dd62b10b"
+      }
     },
     {
       "slot": "P09",
@@ -380,7 +460,7 @@
       "distinct_from_related_projects": "区别于已有竞价与车场，控制信息的邻接路径和到达时机；269的宾客更新意见，本题两条消息各仅转发一次并要求某人永不知情",
       "claim_sequence": 537,
       "research": false,
-      "status": "awaiting_final_retest",
+      "status": "accepted",
       "reviews": [
         {
           "reviewer": "/root/visual",
@@ -408,7 +488,13 @@
       "documented_demand": false,
       "additional_implementation": [
         "/root/polish_games"
-      ]
+      ],
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "90f4d7253e485b4f8aabf1fc1dafe2e799b20ee5"
+      }
     },
     {
       "slot": "P10",
@@ -423,19 +509,26 @@
       "distinct_from_related_projects": "区别于递归文法铺图，局部块的时间反演可精确复原原态；443用二阶异或及上帧回代，本题为单格阵列的交错 Margolus 块内置换艺术",
       "claim_sequence": 538,
       "research": false,
-      "status": "awaiting_retest",
+      "status": "accepted",
       "reviews": [
         {
           "reviewer": "/root/visual",
           "role": "视觉盲审及独立功能核对",
           "path": "reviews/visual.md"
+        },
+        {
+          "reviewer": "/root/proof_final",
+          "role": "实际使用及终验",
+          "path": "reviews/final.md",
+          "audited_final": "8031ec363b24006e2928bf385e6c8bdfccf7b016"
         }
       ],
       "versions": {
         "V1": "fb95f695f6cbfbdfde75854f50684c244c407f97",
-        "V2": "b188e50f533b68e221d19ff59ba822fc99db73ba"
+        "V2": "b188e50f533b68e221d19ff59ba822fc99db73ba",
+        "V3": "8031ec363b24006e2928bf385e6c8bdfccf7b016"
       },
-      "demo": "evidence/proof-series.png",
+      "demo": "evidence/compare-generation12.png",
       "run": "python3 -m http.server 8040 --bind 127.0.0.1",
       "core_validation": {
         "path": "evidence/v0.txt",
@@ -444,7 +537,13 @@
       "documented_demand": false,
       "additional_implementation": [
         "/root/polish_games"
-      ]
+      ],
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "b9f1c855b175009b77d8567bae47c7fb56ce8d02"
+      }
     },
     {
       "slot": "P11",
@@ -459,17 +558,24 @@
       "distinct_from_related_projects": "与历史色光实验不同，此题处理实际舞台地址空间；离线，不控制实物",
       "claim_sequence": 539,
       "research": false,
-      "status": "awaiting_retest",
+      "status": "accepted",
       "reviews": [
         {
           "reviewer": "/root/visual",
           "role": "视觉盲审及独立功能核对",
           "path": "reviews/visual.md"
+        },
+        {
+          "reviewer": "/root/proof_final",
+          "role": "实际使用及终验",
+          "path": "reviews/final.md",
+          "audited_final": "96cff2f52680e29b3d13c6e51a27ec041b6eeade"
         }
       ],
       "versions": {
         "V1": "bd72fc64d2c950e8edc4bb429fb1451a7e247e9f",
-        "V2": "a92e288e7e7e3f8a31badb99065ac8e8b9f29b08"
+        "V2": "a92e288e7e7e3f8a31badb99065ac8e8b9f29b08",
+        "V3": "96cff2f52680e29b3d13c6e51a27ec041b6eeade"
       },
       "demo": "evidence/field-sheet.pdf",
       "run": "python3 -m http.server 8080 --bind 127.0.0.1",
@@ -480,7 +586,13 @@
       "documented_demand": true,
       "additional_implementation": [
         "/root/polish_games"
-      ]
+      ],
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "a29c3dad31582fb58e97ae9e4fb4f848a428dad9"
+      }
     },
     {
       "slot": "P12",
@@ -495,7 +607,7 @@
       "distinct_from_related_projects": "相近活字游戏处理库存，此题实际读取字体并检查字对定位；登记152比较子集前后字形，本题同一字体内切换字距功能测字对位置",
       "claim_sequence": 540,
       "research": false,
-      "status": "awaiting_final_retest",
+      "status": "accepted",
       "reviews": [
         {
           "reviewer": "/root/visual",
@@ -523,7 +635,13 @@
       "documented_demand": true,
       "additional_implementation": [
         "/root"
-      ]
+      ],
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "79277859bc53f8a2331b6fbb3fb2820402fdc5b6"
+      }
     },
     {
       "slot": "P13",
@@ -567,7 +685,12 @@
       "additional_implementation": [
         "/root/polish_systems"
       ],
-      "next_action": "独立终验通过，登记并核对远端交付"
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "a63155e1be4f9d0349d74a0a4896847547197be4"
+      }
     },
     {
       "slot": "P14",
@@ -582,12 +705,18 @@
       "distinct_from_related_projects": "有骰子登记仅用于游戏决策，此题学习不可见面概率及核验总和卷积，不做竞技策略；区别于按两两胜负学习偏好",
       "claim_sequence": 542,
       "research": false,
-      "status": "awaiting_final_retest",
+      "status": "accepted",
       "reviews": [
         {
           "reviewer": "/root",
           "role": "实现与证书初审",
           "path": "reviews/lead.md"
+        },
+        {
+          "reviewer": "/root",
+          "role": "独立工程终验",
+          "path": "reviews/final.md",
+          "audited_final": "6c17cf2d8da425e40624913cee5b333021c71c23"
         }
       ],
       "versions": {
@@ -604,7 +733,13 @@
       "documented_demand": false,
       "additional_implementation": [
         "/root/polish_systems"
-      ]
+      ],
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "dc7afeda61346ab758237910c2aa6c135ae0f854"
+      }
     },
     {
       "slot": "P15",
@@ -619,19 +754,26 @@
       "distinct_from_related_projects": "与有理数计票和类型合一不同，此题实现物理量纲等价与群基",
       "claim_sequence": 543,
       "research": false,
-      "status": "awaiting_retest",
+      "status": "accepted",
       "reviews": [
         {
           "reviewer": "/root",
           "role": "实现与证书初审",
           "path": "reviews/lead.md"
+        },
+        {
+          "reviewer": "/root",
+          "role": "独立工程终验",
+          "path": "reviews/final.md",
+          "audited_final": "873894791abd994ef0ae6b597f827f41ae821836"
         }
       ],
       "versions": {
         "V1": "1855e58adf17b4a694528a8a0022e3c4476e1dd2",
-        "V2": "27b335d718c95cc0f1707bc28ed6582b3fa933fc"
+        "V2": "27b335d718c95cc0f1707bc28ed6582b3fa933fc",
+        "V3": "873894791abd994ef0ae6b597f827f41ae821836"
       },
-      "demo": "evidence/drag.certificate.json",
+      "demo": "evidence/drag-transform.json",
       "run": "python3 -m piforge derive examples/drag.json",
       "core_validation": {
         "path": "evidence/v0.txt",
@@ -640,7 +782,13 @@
       "documented_demand": false,
       "additional_implementation": [
         "/root/polish_systems"
-      ]
+      ],
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "aed51d8aa2a1ca1ebcd026311ef78b98717c7b99"
+      }
     },
     {
       "slot": "P16",
@@ -655,18 +803,26 @@
       "distinct_from_related_projects": "区别于版本化数值账本和可逆解释机，此题处理并发序列的合并语义",
       "claim_sequence": 544,
       "research": false,
-      "status": "awaiting_independent_review",
+      "status": "accepted",
       "reviews": [
         {
           "reviewer": "/root/exchange_finish",
           "role": "功能与实现初审",
           "path": "reviews/exchange.md"
+        },
+        {
+          "reviewer": "/root/exchange_finish",
+          "role": "功能与变更终验",
+          "path": "reviews/final.md",
+          "audited_final": "b6645160714b146a0bc6de90d511b6265c4242a5"
         }
       ],
       "versions": {
-        "V1": "06e13ccad12dc5d31a95b676741eb806b5b7df51"
+        "V1": "06e13ccad12dc5d31a95b676741eb806b5b7df51",
+        "V2": "78fa9402243f0b335b9891b1b9c9cdb3bb4d1a2c",
+        "V3": "b6645160714b146a0bc6de90d511b6265c4242a5"
       },
-      "demo": "evidence/v1-demo.txt",
+      "demo": "evidence/v3-packet-shapes.csv",
       "run": "sh examples/exchange.sh draft",
       "core_validation": {
         "path": "evidence/v0.txt",
@@ -675,7 +831,13 @@
       "documented_demand": false,
       "additional_implementation": [
         "/root/polish_archives"
-      ]
+      ],
+      "next_action": "交付已回读，代码和评审版本参见本批报告",
+      "delivery": {
+        "default_branch": "main",
+        "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+        "tree_at_checkpoint": "1295f680a30cfc0f79840a33662948941e8d3928"
+      }
     }
   ]
 }

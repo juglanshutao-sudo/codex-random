@@ -24,6 +24,18 @@ python3 -m unittest -v
 - **tiles.csv** lists each rhomb with positive area inside the crop, including partial rhombi at the edges. Coordinates use millimetres relative to its upper-left corner. Each row has its two originating grid families and line numbers, five-integer base cell, shape, ground ink, boundary flag, actual visible area and four uncropped corners. Match `tile` to the polygon ID in the SVG. The area column describes the underlying tile geometry before illustration or tiny seam-covering strokes.
 - **recipe.json** records settings sufficient to repeat the command. The sample bundles in [editions](editions) support byte comparison on the research host. PDF readers and SVG viewers can render system fonts differently.
 
+## Make a set of film positives
+
+```sh
+python3 press.py samara /tmp/press-films --films
+```
+
+The `films/` directory holds a black positive for each named pigment used by the drawing. Open `inks.json` for the target RGB colors and registration coordinates. Print each positive on suitable clear film at 100% on A4. Black selects the region for that ink. Paper color is supplied by the stock. All the positives include the chosen motif displacement and share four registration crosses. Align the crosses, then mask the crosses and film label when transferring the finished artwork to the sheet. The key ink also carries the typography.
+
+Each positive paints the selected color black and knocks out later opaque shapes with white in the same stacking order as the master. This preserves the vein cutouts in Samara and the overlaid contour lines in Soundings. The demo assumes opaque spot inks and butt registration. The RGB targets describe the design colors; choose and test physical inks on the intended stock.
+
+[Download the seven Samara positives](editions/samara-films.zip) · [See the composite and its seven films](evidence/films.png)
+
 ## How the grid becomes an image
 
 Let uᵢ be the unit vector at i×72°. Lines satisfy x·uᵢ+γᵢ=n. A mesh between lines has five integer floor labels kᵢ. Its dual vertex is Σkᵢuᵢ. A regular intersection of families i and j has four adjacent meshes. Their labels differ by one step in i or j, so their dual vertices bound one equal-sided rhomb. Neighboring families yield a 72° acute angle and the other pairs yield 36°.
@@ -32,6 +44,6 @@ To bound the search, Σuᵢuᵢᵀ=(5/2)I. Each strip floor differs by at most o
 
 The motifs use a rhomb's long and short diagonals as drawing axes. Ground color also depends on world coordinates, tile family or strip index, depending on edition. Panning through a fixed grid retains its spatial palette. All illustrations, engraving and software were made for this project. The regular pentagrid construction is established mathematics. Required external data and fonts bundled with the project: none. DejaVu is requested with generic fallbacks. The printed PDF embeds font subsets.
 
-[Design decisions and comparisons](docs/design.md) · [V0 and V1 evidence](docs/iterations.md) · [Geometry](grid.py) · [Print plates](plates.py) · [CLI](press.py)
+[Design decisions and comparisons](docs/design.md) · [Development and print verification](docs/iterations.md) · [Geometry](grid.py) · [Print plates](plates.py) · [CLI](press.py)
 
 Batch 20261201-e903cee0, project P12. Lead /root/p12.

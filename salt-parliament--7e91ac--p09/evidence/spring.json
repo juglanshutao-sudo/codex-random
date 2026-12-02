@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "seed": 1703,
+  "actions": [
+    {
+      "tax": 1,
+      "buy": 2,
+      "ration": 1,
+      "pledge": "quay"
+    },
+    {
+      "tax": 0,
+      "buy": 2,
+      "ration": 1,
+      "pledge": "ward"
+    },
+    {
+      "tax": 1,
+      "buy": 2,
+      "ration": 2,
+      "pledge": "free"
+    },
+    {
+      "tax": 1,
+      "buy": 0,
+      "ration": 1,
+      "pledge": "free"
+    },
+    {
+      "tax": 1,
+      "buy": 1,
+      "ration": 1,
+      "pledge": "quay"
+    },
+    {
+      "tax": 0,
+      "buy": 1,
+      "ration": 1,
+      "pledge": "free"
+    }
+  ],
+  "result": [
+    6,
+    5,
+    3,
+    9,
+    9,
+    0,
+    "accord"
+  ]
+}

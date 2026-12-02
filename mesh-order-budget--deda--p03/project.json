@@ -1,0 +1,30 @@
+{
+  "id": "20261201-deda2bae-P03",
+  "slot": "P03",
+  "batch_id": "20261201-deda2bae",
+  "name": "网格重排账本",
+  "category": "F",
+  "main_user_action": "更改图族与排列，运行 CSR 矩阵向量乘",
+  "core_mechanism": "RCM 与原序、度排序的配对结构比较与准备成本摊销",
+  "entry": "mesh.py",
+  "run": "python mesh.py full --out my-full",
+  "demo": "evidence/results.md",
+  "evidence": [
+    "evidence/check.txt",
+    "evidence/full/run.json",
+    "evidence/full/metrics.csv",
+    "evidence/full/timings.csv",
+    "evidence/results.md",
+    "evidence/v2-after.txt",
+    "evidence/workload/blocks.csv",
+    "evidence/workload/summary.csv"
+  ],
+  "status": "已通过独立复验",
+  "project_id": "20261201-deda2bae-P03",
+  "purpose": "确定稀疏矩阵重排在哪些条件下回本",
+  "demo_command": "python mesh.py demo --save-orders --out my-demo",
+  "version": "V3",
+  "review": "../_lab/batches/20261201-deda2bae/reviews/P03/",
+  "verified_code_commit": "78e55c17e387478303d97ecc6b2e18792e587339",
+  "verified_tree": "a1f9a50e1e2ba0a291eef3d0868ea1a301b1a161"
+}

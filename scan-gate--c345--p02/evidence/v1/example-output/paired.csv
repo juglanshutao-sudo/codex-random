@@ -1,0 +1,5 @@
+seed,workload,scan_keys,budget,entry_bytes,history_slots_spec,trace_sha256,phase,requests,lru_hits,matched_lru_hits,gate_hits,gate_minus_lru_pp,gate_minus_matched_pp,matched_minus_lru_pp
+,external,,384,128,8,3e3dc3128c69367cbdd909231162ed116af11adfdc3f880f5e0bc4facf015c37,warm,6,4,4,2,-33.333333,-33.333333,0.000000
+,external,,384,128,8,3e3dc3128c69367cbdd909231162ed116af11adfdc3f880f5e0bc4facf015c37,scan,3,0,0,0,0.000000,0.000000,0.000000
+,external,,384,128,8,3e3dc3128c69367cbdd909231162ed116af11adfdc3f880f5e0bc4facf015c37,recovery,2,0,0,2,100.000000,100.000000,0.000000
+,external,,384,128,8,3e3dc3128c69367cbdd909231162ed116af11adfdc3f880f5e0bc4facf015c37,pairs,2,1,1,0,-50.000000,-50.000000,0.000000

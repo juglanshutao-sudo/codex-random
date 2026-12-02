@@ -1,0 +1,5 @@
+# Stack from bottom to top: temperature, threshold.
+# Exactly one copy of the temperature survives the decision.
+: below-limit over swap < ;
+: adjust if 2 + else 1 - end ;
+below-limit adjust

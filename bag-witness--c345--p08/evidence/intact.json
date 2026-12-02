@@ -1,0 +1,32 @@
+{
+  "profile": "bag-witness/local-1.0",
+  "accepted": true,
+  "summary": {
+    "payload_files": 2,
+    "payload_bytes": 129,
+    "files_hashed": 7,
+    "bytes_hashed": 775,
+    "checks_matched": 9,
+    "manifest_rows": 9
+  },
+  "manifests": {
+    "manifest-sha256.txt": {
+      "algorithm": "sha256",
+      "listed": 2,
+      "kind": "manifest"
+    },
+    "manifest-sha512.txt": {
+      "algorithm": "sha512",
+      "listed": 2,
+      "kind": "manifest"
+    },
+    "tagmanifest-sha256.txt": {
+      "algorithm": "sha256",
+      "listed": 5,
+      "kind": "tagmanifest"
+    }
+  },
+  "finding_count": 0,
+  "findings": [],
+  "omitted_findings": 0
+}

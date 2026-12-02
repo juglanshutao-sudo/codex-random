@@ -1,0 +1,40 @@
+{
+  "version": "3.0",
+  "configuration": {
+    "water": {
+      "file": "submerged.csv",
+      "time_column": "timestamp",
+      "pressure_column": "pressure_kpa",
+      "reference": "submerged_absolute",
+      "unit": "kPa",
+      "site": "USU worked example"
+    },
+    "air": {
+      "file": "barometer.csv",
+      "time_column": "timestamp",
+      "pressure_column": "pressure_kpa",
+      "reference": "station_absolute",
+      "unit": "kPa",
+      "site": "USU worked example"
+    },
+    "density_kg_m3": 1000,
+    "max_gap_s": 0
+  },
+  "gravity_m_s2": 9.80665,
+  "input_sha256": {
+    "config": "4ce5d10ca518a69515acbc27440a921a3b77192a5cdccd9bf039cec3aa8f893d",
+    "water": "6c022a486ab3a01f7f75cce38d65aa1ab56a95a6de21fa0f473dce74767b9fe0",
+    "air": "3c32845bb7388d5466d1aeb10f74537bb148a04c29d2c6ae70bd4cf16908b736"
+  },
+  "water_rows": 1,
+  "computed_rows": 1,
+  "uncomputed_rows": 0,
+  "water_status": {
+    "exact": 1
+  },
+  "water_flags": {},
+  "air_rows": 1,
+  "air_status": {
+    "ok": 1
+  }
+}

@@ -1,0 +1,14 @@
+Trial rows: 1242
+H1 uniform static = periodic: 15/15
+Burst median paired replay reduction relative to periodic (%):
+slots   quantile    static   bisection    nested
+    1      5.04     50.84     15.04     70.29
+    2     -5.09     40.74     51.55     78.07
+H2 matched burst chains: n=36, median=40.74%, min=1.24%, max=68.54%
+    4      4.54     47.67     62.47     80.41
+Distinct profiles by length: [10, 9, 11]; one-per-profile median=51.47%
+H3 n=64 B=2 uniform: static=651, nested=200, reduction=69.28%
+Shifted static versus periodic: worse=31/36, median work change=+19.68%, worst=+197.16%
+Shifted nested versus periodic: worse=1/36, median work change=-56.14%, worst=+45.39%
+Largest shifted-static penalty by paired ratio:
+n=24, seed=20260707, static-shifted=419, static-informed=139, periodic=141

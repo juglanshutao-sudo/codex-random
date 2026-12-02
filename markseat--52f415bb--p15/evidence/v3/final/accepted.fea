@@ -1,0 +1,8 @@
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+markClass \acutecomb <anchor -272 536> @ACUTE;
+feature mark {
+  pos base \q <anchor 292 546> mark @ACUTE;
+  pos base \F <anchor 296 714> mark @ACUTE;
+  pos base \J <anchor 137 714> mark @ACUTE;
+} mark;

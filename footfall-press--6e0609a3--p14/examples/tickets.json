@@ -1,0 +1,13 @@
+{
+  "title": "Two Measures",
+  "grammar": {
+    "line": [{"symbols":["pickup","ending"],"weight":2},{"symbols":["long"],"weight":3}],
+    "ending": [{"symbols":["note"],"weight":3}]
+  },
+  "lexicon": {
+    "pickup": [{"text":"a","stress":"0","weight":1}],
+    "note": [{"text":"chime","stress":"1","rhyme":"ime","weight":2},{"text":"knell","stress":"1","rhyme":"ell","weight":7}],
+    "long": [{"text":"in time","stress":"01","rhyme":"ime","weight":1},{"text":"in time","stress":"11","rhyme":"ime","weight":5}]
+  },
+  "form": {"scheme":"A","lines":[{"root":"line","meter":"01"}]}
+}

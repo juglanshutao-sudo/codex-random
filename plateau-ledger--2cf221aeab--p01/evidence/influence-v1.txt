@@ -1,0 +1,27 @@
+test_bad_rows (test_calibration.CalibrationTests.test_bad_rows) ... ok
+test_cancellation_and_extremes (test_calibration.CalibrationTests.test_cancellation_and_extremes) ... ok
+test_oracle (test_calibration.CalibrationTests.test_oracle) ... ok
+test_prediction (test_calibration.CalibrationTests.test_prediction) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.018s
+
+OK
+{"directory": "/tmp/tmp.OQy6ZhUQOK/results", "H1": false}
+All 2304 metrics checked; maximum V1 difference 2.08e-17; all 24 paired verdict summaries agree.
+ledger: experiment output already exists; choose a new directory
+ledger: x and y must be finite
+Weighted pool, clipping flags, all 576 trial rows and retained study verified.
+test_cancellation_extremes (test_influence.InfluenceTests.test_cancellation_extremes) ... ok
+test_group_delete_and_order (test_influence.InfluenceTests.test_group_delete_and_order) ... ok
+test_invalid (test_influence.InfluenceTests.test_invalid) ... ok
+test_nonlocal (test_influence.InfluenceTests.test_nonlocal) ... ok
+test_ties_and_singletons (test_influence.InfluenceTests.test_ties_and_singletons) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+{"protocol": "station-influence-panel/1", "tolerance": "1/1000000000000", "H2_supported": false, "overall": {"datasets": 486, "deletions": 2430, "predictions": 9720, "local_disagreements": 167, "outside_pool": 167, "stationary": 739, "maximum_radius": 4, "changed_winner_sets": 23, "maximum_error": "2"}, "by_weights": {"1|1|1|1|1": {"datasets": 243, "deletions": 1215, "predictions": 4860, "local_disagreements": 63, "outside_pool": 63, "stationary": 363, "maximum_radius": 4, "changed_winner_sets": 7, "maximum_error": "1"}, "1|3|2|4|1": {"datasets": 243, "deletions": 1215, "predictions": 4860, "local_disagreements": 104, "outside_pool": 104, "stationary": 376, "maximum_radius": 4, "changed_winner_sets": 16, "maximum_error": "2"}}}
+ledger: choose a new panel output directory
+ledger: requested station not in observed coordinates

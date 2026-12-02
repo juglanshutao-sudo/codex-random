@@ -1,0 +1,12 @@
+# Two materials can enter the hot batch. Only the raw finish has approval.
+request(hot, clay).
+request(hot, sand).
+ready(clay).
+ready(sand).
+fired(clay, amber).
+fired(sand, raw).
+approval(raw).
+release(B, Shade) :- request(B, L), ready(L), fired(L, Shade), approval(Shade).
+release(cold, blue) :- ready(L).
+release(B, Shade) :- override(B, Shade).
+?- release(hot, Shade).

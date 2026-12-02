@@ -1,0 +1,424 @@
+{
+  "signature": [
+    1,
+    1
+  ],
+  "steps": [
+    {
+      "id": "R",
+      "input_terms": [
+        {
+          "column": 1,
+          "source": "3/5",
+          "target": "1",
+          "contribution": "3/5"
+        },
+        {
+          "column": 5,
+          "source": "- 4/5*e1^e2",
+          "target": "e1^e2",
+          "contribution": "-4/5"
+        }
+      ],
+      "balances": {
+        "1": {
+          "positive": "3/5",
+          "negative": "0",
+          "net": "3/5"
+        },
+        "e1^e2": {
+          "positive": "0",
+          "negative": "-4/5",
+          "net": "-4/5"
+        }
+      },
+      "value": "3/5 - 4/5*e1^e2",
+      "result": "3/5 - 4/5*e1^e2",
+      "grades": {
+        "0": "3/5",
+        "2": "-4/5*e1^e2"
+      }
+    },
+    {
+      "id": "x",
+      "input_terms": [
+        {
+          "column": 1,
+          "source": "e1",
+          "target": "e1",
+          "contribution": "1"
+        }
+      ],
+      "balances": {
+        "e1": {
+          "positive": "1",
+          "negative": "0",
+          "net": "1"
+        }
+      },
+      "value": "e1",
+      "result": "e1",
+      "grades": {
+        "1": "e1"
+      }
+    },
+    {
+      "id": "Rrev",
+      "op": "reverse",
+      "args": [
+        "R"
+      ],
+      "ledger": [
+        {
+          "left": "1",
+          "left_coefficient": "3/5",
+          "swaps": 0,
+          "metric": [],
+          "overlap": [],
+          "target": "1",
+          "contribution": "3/5"
+        },
+        {
+          "left": "e1^e2",
+          "left_coefficient": "-4/5",
+          "swaps": 1,
+          "metric": [],
+          "overlap": [],
+          "target": "e1^e2",
+          "contribution": "4/5"
+        }
+      ],
+      "balances": {
+        "1": {
+          "positive": "3/5",
+          "negative": "0",
+          "net": "3/5"
+        },
+        "e1^e2": {
+          "positive": "4/5",
+          "negative": "0",
+          "net": "4/5"
+        }
+      },
+      "verified": true,
+      "result": "3/5 + 4/5*e1^e2",
+      "grades": {
+        "0": "3/5",
+        "2": "4/5*e1^e2"
+      }
+    },
+    {
+      "id": "norm",
+      "op": "gp",
+      "args": [
+        "R",
+        "Rrev"
+      ],
+      "ledger": [
+        {
+          "left": "1",
+          "left_coefficient": "3/5",
+          "swaps": 0,
+          "metric": [],
+          "overlap": [],
+          "target": "1",
+          "contribution": "9/25",
+          "right": "1",
+          "right_coefficient": "3/5"
+        },
+        {
+          "left": "1",
+          "left_coefficient": "3/5",
+          "swaps": 0,
+          "metric": [],
+          "overlap": [],
+          "target": "e1^e2",
+          "contribution": "12/25",
+          "right": "e1^e2",
+          "right_coefficient": "4/5"
+        },
+        {
+          "left": "e1^e2",
+          "left_coefficient": "-4/5",
+          "swaps": 0,
+          "metric": [],
+          "overlap": [],
+          "target": "e1^e2",
+          "contribution": "-12/25",
+          "right": "1",
+          "right_coefficient": "3/5"
+        },
+        {
+          "left": "e1^e2",
+          "left_coefficient": "-4/5",
+          "swaps": 1,
+          "metric": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "overlap": [
+            1,
+            2
+          ],
+          "target": "1",
+          "contribution": "16/25",
+          "right": "e1^e2",
+          "right_coefficient": "4/5"
+        }
+      ],
+      "balances": {
+        "1": {
+          "positive": "1",
+          "negative": "0",
+          "net": "1"
+        },
+        "e1^e2": {
+          "positive": "12/25",
+          "negative": "-12/25",
+          "net": "0"
+        }
+      },
+      "verified": true,
+      "result": "1",
+      "grades": {
+        "0": "1"
+      }
+    },
+    {
+      "id": "left",
+      "op": "gp",
+      "args": [
+        "R",
+        "x"
+      ],
+      "ledger": [
+        {
+          "left": "1",
+          "left_coefficient": "3/5",
+          "swaps": 0,
+          "metric": [],
+          "overlap": [],
+          "target": "e1",
+          "contribution": "3/5",
+          "right": "e1",
+          "right_coefficient": "1"
+        },
+        {
+          "left": "e1^e2",
+          "left_coefficient": "-4/5",
+          "swaps": 1,
+          "metric": [
+            [
+              1,
+              1
+            ]
+          ],
+          "overlap": [
+            1
+          ],
+          "target": "e2",
+          "contribution": "4/5",
+          "right": "e1",
+          "right_coefficient": "1"
+        }
+      ],
+      "balances": {
+        "e1": {
+          "positive": "3/5",
+          "negative": "0",
+          "net": "3/5"
+        },
+        "e2": {
+          "positive": "4/5",
+          "negative": "0",
+          "net": "4/5"
+        }
+      },
+      "verified": true,
+      "result": "3/5*e1 + 4/5*e2",
+      "grades": {
+        "1": "3/5*e1 + 4/5*e2"
+      }
+    },
+    {
+      "id": "rotated",
+      "op": "gp",
+      "args": [
+        "left",
+        "Rrev"
+      ],
+      "ledger": [
+        {
+          "left": "e1",
+          "left_coefficient": "3/5",
+          "swaps": 0,
+          "metric": [],
+          "overlap": [],
+          "target": "e1",
+          "contribution": "9/25",
+          "right": "1",
+          "right_coefficient": "3/5"
+        },
+        {
+          "left": "e1",
+          "left_coefficient": "3/5",
+          "swaps": 0,
+          "metric": [
+            [
+              1,
+              1
+            ]
+          ],
+          "overlap": [
+            1
+          ],
+          "target": "e2",
+          "contribution": "12/25",
+          "right": "e1^e2",
+          "right_coefficient": "4/5"
+        },
+        {
+          "left": "e2",
+          "left_coefficient": "4/5",
+          "swaps": 0,
+          "metric": [],
+          "overlap": [],
+          "target": "e2",
+          "contribution": "12/25",
+          "right": "1",
+          "right_coefficient": "3/5"
+        },
+        {
+          "left": "e2",
+          "left_coefficient": "4/5",
+          "swaps": 1,
+          "metric": [
+            [
+              2,
+              1
+            ]
+          ],
+          "overlap": [
+            2
+          ],
+          "target": "e1",
+          "contribution": "-16/25",
+          "right": "e1^e2",
+          "right_coefficient": "4/5"
+        }
+      ],
+      "balances": {
+        "e1": {
+          "positive": "9/25",
+          "negative": "-16/25",
+          "net": "-7/25"
+        },
+        "e2": {
+          "positive": "24/25",
+          "negative": "0",
+          "net": "24/25"
+        }
+      },
+      "verified": true,
+      "result": "-7/25*e1 + 24/25*e2",
+      "grades": {
+        "1": "-7/25*e1 + 24/25*e2"
+      }
+    },
+    {
+      "id": "length_squared",
+      "op": "gp",
+      "args": [
+        "rotated",
+        "rotated"
+      ],
+      "ledger": [
+        {
+          "left": "e1",
+          "left_coefficient": "-7/25",
+          "swaps": 0,
+          "metric": [
+            [
+              1,
+              1
+            ]
+          ],
+          "overlap": [
+            1
+          ],
+          "target": "1",
+          "contribution": "49/625",
+          "right": "e1",
+          "right_coefficient": "-7/25"
+        },
+        {
+          "left": "e1",
+          "left_coefficient": "-7/25",
+          "swaps": 0,
+          "metric": [],
+          "overlap": [],
+          "target": "e1^e2",
+          "contribution": "-168/625",
+          "right": "e2",
+          "right_coefficient": "24/25"
+        },
+        {
+          "left": "e2",
+          "left_coefficient": "24/25",
+          "swaps": 1,
+          "metric": [],
+          "overlap": [],
+          "target": "e1^e2",
+          "contribution": "168/625",
+          "right": "e1",
+          "right_coefficient": "-7/25"
+        },
+        {
+          "left": "e2",
+          "left_coefficient": "24/25",
+          "swaps": 0,
+          "metric": [
+            [
+              2,
+              1
+            ]
+          ],
+          "overlap": [
+            2
+          ],
+          "target": "1",
+          "contribution": "576/625",
+          "right": "e2",
+          "right_coefficient": "24/25"
+        }
+      ],
+      "balances": {
+        "1": {
+          "positive": "1",
+          "negative": "0",
+          "net": "1"
+        },
+        "e1^e2": {
+          "positive": "168/625",
+          "negative": "-168/625",
+          "net": "0"
+        }
+      },
+      "verified": true,
+      "result": "1",
+      "grades": {
+        "0": "1"
+      }
+    }
+  ],
+  "matrix_check": {
+    "dimension": 2,
+    "generator_columns": 8
+  }
+}

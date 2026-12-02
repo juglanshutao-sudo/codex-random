@@ -1,0 +1,31 @@
+{
+  "id": "20261201-7cd83307-P09",
+  "title": "Hinge Harbor",
+  "category": "B",
+  "status": "已通过研发与独立复验",
+  "version": "1.2.0",
+  "summary": "Eight offline cargo-rotation puzzles with exact par, a branching route planner and saved best-run replay.",
+  "mechanism": "One-way quarter turns on overlapping four-cell rings; reverse BFS from the target supplies shortest-path hints, checked by independent forward search.",
+  "entrypoint": "index.html",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/certificates.json",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/deepwater-cleared.png",
+    "evidence/v2-source.sha256",
+    "evidence/v2-recheck.json",
+    "evidence/strategy-comparison.json",
+    "evidence/route-chart.png",
+    "evidence/mobile-route.png"
+  ],
+  "review": "reviews/README.md",
+  "project_id": "20261201-7cd83307-P09",
+  "batch_id": "20261201-7cd83307",
+  "project_path": "projects/hinge-harbor--7cd83307--p09",
+  "core_mechanism": "Rotate overlapping four-cell rings with direction constraints; invert permutations and recover shortest solutions for authored boards.",
+  "validated_commit": "a4706f4d8e81a382fd80823557ed1d2c3f1eab36",
+  "owner": "/root/p09",
+  "demo": "index.html"
+}

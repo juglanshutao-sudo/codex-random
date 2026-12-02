@@ -1,0 +1,27 @@
+{
+  "id": "20261201-deda2bae-P08",
+  "slot": "P08",
+  "batch_id": "20261201-deda2bae",
+  "name": "歌单迁移簿",
+  "category": "C",
+  "main_user_action": "预演旧歌单、逐行裁决冲突，再次搬动后重开导出歌单",
+  "core_mechanism": "旧根映射和最长连续路径后缀排名，保留同分候选，导出前重扫和回读",
+  "entry": "resettle.py",
+  "run": "python3 resettle.py --help",
+  "demo": "evidence/v3.txt",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/v1.txt",
+    "evidence/v2.txt",
+    "evidence/v3.txt"
+  ],
+  "status": "已通过独立复验",
+  "rename_demo": "python3 -B examples/renamed.py",
+  "project_id": "20261201-deda2bae-P08",
+  "purpose": "媒体收藏者在搬动音乐库后恢复 M3U 引用",
+  "demo_command": "python3 examples/demo.py",
+  "version": "V3",
+  "review": "../_lab/batches/20261201-deda2bae/reviews/P08/",
+  "verified_code_commit": "2da0051153d2259485b5e746f83d43818e7a0cce",
+  "verified_tree": "4a5b23b860c8ffe49315d58b38359e006348070a"
+}

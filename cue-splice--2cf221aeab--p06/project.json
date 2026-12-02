@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2cf221aeab",
+  "project_id": "20261201-2cf221aeab-P06",
+  "slot": "P06",
+  "name": "cue-splice",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-2cf221aeab/P06/1",
+  "claim_sequence": 1047,
+  "purpose": "舞台提示编辑",
+  "main_user_action": "把旧剪辑触发点套到新时间线",
+  "core_mechanism": "半开匹配区间及精确drop-frame帧算术",
+  "inputs_outputs": "时间码提示单与编辑段→有歧义和删除证据的新提示单",
+  "distinct_from_related_projects": [
+    "不同于音频样本时间戳齐轨"
+  ],
+  "project_path": "cue-splice--2cf221aeab--p06",
+  "work_branch": "lab/20261201-2cf221aeab",
+  "status": "已通过独立评审及主控复验",
+  "title": "Cue Splice",
+  "version": "V3",
+  "review": "REVIEW.md",
+  "demo": "evidence/rehearsal-edl.zip",
+  "run": "bash verify.sh",
+  "validation": "evidence/primary.log",
+  "design": "DESIGN.md",
+  "development": "STAGES.md",
+  "source_revision": "6b9892ac867d2049631114ee971e5d2f04d76691"
+}

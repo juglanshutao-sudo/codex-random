@@ -1,0 +1,67 @@
+{
+  "project_id": "20261201-b50fa832-P02",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P02",
+  "title": "SpreadLedger",
+  "category": "C",
+  "owner": "/root/p02",
+  "purpose": "Newspaper archivists reconcile issue reading order and digitized page files.",
+  "core_mechanism": "Resolve METS file groups and physical/logical structMap references into a provenance-preserving page crosswalk.",
+  "inputs_outputs": "METS issue XML → ordered page inventory and contradictions.",
+  "distinct_from_related_projects": [
+    "Unlike Forkbook jump-page writing, this reconciles archival objects."
+  ],
+  "project_path": "projects/spread-ledger--b50fa832--p02",
+  "schema_version": "1.0",
+  "status": "verified",
+  "exploratory": false,
+  "review": "reviews/",
+  "version": "V3",
+  "title_zh": "逐页勘合",
+  "summary_zh": "从报纸馆藏 METS 中重建阅读页序，将逻辑结构、扫描件和人工校勘记录对照。",
+  "source_commit": "a1759b8ef3d357b90805531369ef275361422341",
+  "evidence_path": "evidence",
+  "instructions": "README.md",
+  "review_path": "reviews",
+  "run": "README.md",
+  "demo": "evidence/tribune/review.html",
+  "reviews": [
+    {
+      "reviewer": "/root/r_visual",
+      "role": "experience",
+      "report": "reviews/experience.md",
+      "code_commit": "99a294969873e9418ea44c7b85eb27445f24b38b"
+    }
+  ],
+  "final_recheck": {
+    "reviewer": "/root/interactive_release",
+    "report": "reviews/final.md",
+    "code_commit": "a1759b8ef3d357b90805531369ef275361422341"
+  },
+  "demand_evidence": {
+    "date": "2026-11-03（指南更新）",
+    "url": "https://guides.loc.gov/directory-of-us-newspapers/collation-bibliographic-preparation",
+    "observation": "美国国会图书馆要求逐页记录错页、印刷异常、空白及源件缺失，摄制后用原始校勘表区分实物缺陷和摄影错误。NDNP 说明每批交付，并提供可下载的验证通过的 issue METS。",
+    "extra": "https://www.loc.gov/ndnp/guidelines/examples.html"
+  },
+  "references": [
+    {
+      "name": "Library of Congress DVV",
+      "repo": "https://github.com/LibraryOfCongress/DVV",
+      "url": "https://www.loc.gov/ndnp/tools/DVV2UserGuide_04_07_2023.pdf",
+      "compare": "对批目录/元数据/图像做技术验证并供人工查看；原件独立校勘表可指出技术上合格但内容项错位。"
+    },
+    {
+      "name": "University of Oregon Newspaper Curation App",
+      "repo": "https://github.com/uoregon-libraries/newspaper-curation-app",
+      "url": "https://uoregon-libraries.github.io/newspaper-curation-app/workflow/technical/",
+      "compare": "文件分割、质检、审批后生成 issue XML，可作为上游；独立接收方持有的是交付件和自己的校勘记录。"
+    },
+    {
+      "name": "Open ONI",
+      "repo": "https://github.com/open-oni/open-oni",
+      "url": "https://github.com/open-oni/open-oni/wiki/Create-Your-Own-Batch",
+      "compare": "使用 NDNP 批目录、METS/ALTO 与页面资产构建上线包；本工具对照源册记录生成逐页返工证据。"
+    }
+  ]
+}

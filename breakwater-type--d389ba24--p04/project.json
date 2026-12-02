@@ -1,0 +1,55 @@
+{
+  "project_id": "20261201-d389ba24-P04",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "path": "breakwater-type--d389ba24--p04",
+  "title": "改稿断点",
+  "category": "F",
+  "purpose": "衡量改稿时断行稳定性与行尾余宽之间的交换",
+  "main_user_action": "替换一个词后比较旧断点保留和行代价",
+  "core_mechanism": "在全段最短路径上计入断点增删次数，给定变更预算即可求得最小的行尾余宽平方和。",
+  "inputs_outputs": "词宽、修改→断行、代价与改动范围",
+  "technology": "Python 标准库、动态规划",
+  "keywords": [
+    "段落排版",
+    "断行",
+    "帕累托前沿"
+  ],
+  "run": "python frontier.py examples/fieldnote.txt examples/fieldnote-revised.txt --width 32",
+  "demo": "evidence/fieldnote-frontier.txt",
+  "review": "reviews/final.md",
+  "review_sources": [
+    "reviews/A.md",
+    "reviews/B.md",
+    "reviews/C.md"
+  ],
+  "version": "V3",
+  "source_commit": "61afe625692af72ea6b0cd543125c3253c0c5e91",
+  "status": "完成",
+  "research": true,
+  "demand": false,
+  "quota": {
+    "research": true,
+    "demand": false,
+    "basis": "在 2160 个合成改稿实例中，λ=16 相对同质量择优基线少动 52.07% 的断点，总余宽代价增加 3.04%。",
+    "evidence": [
+      "protocol.md",
+      "evidence/trials.csv",
+      "evidence/summary.json"
+    ]
+  },
+  "evidence": [
+    "evidence/demo.txt",
+    "evidence/fieldnote-frontier.txt",
+    "evidence/frontier.txt",
+    "evidence/summary.json",
+    "evidence/tests.txt",
+    "evidence/trials.csv",
+    "evidence/v1.sha256",
+    "evidence/v3.sha256",
+    "protocol.md"
+  ],
+  "limitations": "使用固定词宽和单词替换。短词组可能付出高得多的代价，阅读速度未测。",
+  "audience": "排版系统研究者"
+}

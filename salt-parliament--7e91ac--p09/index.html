@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>盐议会 · Salt Parliament</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="wordmark"><span class="seal" aria-hidden="true">鹽</span><div><strong>盐议会</strong><small>SALT PARLIAMENT</small></div></div><nav aria-label="游戏工具"><button id="history">议事录</button><button id="book">存档与回放</button></nav></header>
+<main><section class="dispatch"><article><p class="eyebrow" id="session"></p><h1 id="headline" tabindex="-1"></h1><p id="story"></p><div id="weather" class="weather"></div></article><figure><img src="assets/harbour.png" alt="刻线画里的盐港，运盐帆船经过灯塔和栈桥。"></figure></section>
+<div class="workspace"><section class="bill"><div class="section-title"><h2 id="bill-title">本季法案</h2><span id="season-tag"></span></div><div id="desk"></div></section>
+<aside><div class="section-title"><h2>港邦账册</h2><span id="ledger-date"></span></div><div class="balances" id="balances"></div><div class="budget" id="budget" aria-live="polite"></div><button class="primary" id="sign">签署法案 <span aria-hidden="true">→</span></button><p id="status" role="status"></p></aside></div>
+<footer><span>盐港议事厅</span><span id="seed-label"></span></footer></main>
+<dialog id="dialog"><div class="modalhead"><h2 id="modal-title"></h2><button id="close" aria-label="关闭">×</button></div><section id="modal"></section></dialog><script type="module" src="app.mjs"></script></body></html>

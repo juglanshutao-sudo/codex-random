@@ -1,0 +1,63 @@
+{
+  "project_id": "20261201-b50fa832-P13",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P13",
+  "title": "PEG Revision Witness",
+  "category": "G",
+  "owner": "/root/p13",
+  "purpose": "Grammar maintainers find short inputs exposing incompatible grammar revisions.",
+  "core_mechanism": "Bounded differential search over ordered-choice parsers produces minimized concrete parse or tree differences.",
+  "inputs_outputs": "Two grammars and bounds → classified witnesses with parse evidence.",
+  "distinct_from_related_projects": [
+    "Unlike Forkleaf information-gain challenge, compares language recognition and trees."
+  ],
+  "project_path": "projects/peg-witness--b50fa832--p13",
+  "schema_version": "1.0",
+  "status": "verified",
+  "exploratory": false,
+  "review": "reviews/",
+  "version": "V3",
+  "title_zh": "语法分岔点",
+  "summary_zh": "让两版有序选择文法在受限搜索空间内对读，找出接受结果或解析树分歧的短例。",
+  "source_commit": "ccdc06c52006641f615717e6a0bdf3ae56200b94",
+  "instructions": "README.md",
+  "evidence_path": "evidence",
+  "review_path": "reviews",
+  "run": "README.md",
+  "demo": "evidence/quoted-cover.txt",
+  "reviews": [
+    {
+      "reviewer": "/root/r_systems",
+      "role": "acceptance",
+      "report": "reviews/acceptance.md",
+      "code_commit": "179b458004eac1c00045d50eb4deebabeb96ab02"
+    }
+  ],
+  "final_recheck": {
+    "reviewer": "/root/release_systems",
+    "report": "reviews/final.md",
+    "code_commit": "ccdc06c52006641f615717e6a0bdf3ae56200b94"
+  },
+  "references": [
+    {
+      "name": "pest 的 PEG 教材",
+      "url": "https://pest.rs/book/grammars/peg.html",
+      "observation": "逐条解释有序选择、贪婪重复，直接给出调换分支为何能改变结果的案例。"
+    },
+    {
+      "name": "Ohm 调试文档",
+      "url": "https://ohmjs.org/docs/intro",
+      "observation": "单个语法和输入可用 trace 及图形可视化查看匹配决策，提供工作流基线。"
+    },
+    {
+      "name": "Automating Grammar Comparison，OOPSLA",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/12/oopsla15-edu.pdf",
+      "observation": "作者比较上下文无关语法，寻找区分串并尝试证明等价；该先例排除‘首创语法比较’说法。"
+    }
+  ],
+  "demand_evidence": {
+    "source": "Automating Grammar Comparison，OOPSLA",
+    "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/12/oopsla15-edu.pdf",
+    "observation": "作者比较上下文无关语法，寻找区分串并尝试证明等价；该先例排除‘首创语法比较’说法。"
+  }
+}

@@ -1,0 +1,383 @@
+{
+  "source_commit": "36bfbe02b95d71303c9b3cf0722eaac99f820d70",
+  "records": [
+    {
+      "dir": "afterimage-darkroom",
+      "doc": "afterimage-darkroom/README.md",
+      "tree": "76d6ebfde82dd878d2b139beeabcbde3a90a401a",
+      "summary": "纽约中央车站的高窗投下几束光。给整张相纸多半档曝光，大厅里的行人就暗下去。要把一个人的轮廓从阴影里找回来，可以用「遮光」笔刷，只让那一小块相纸少见一点光。 [下载离线暗房 ZIP](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/afterimage-darkroom/dist/Afterimage-Darkroom.zip)。解压后，用桌面浏览器打开 **Afterimage.html**。四幅照片、字体和冲印工具都随文件提供。 1. 打开《中央车站的光》，在预览下方选「曝光试条」。画面按五档曝光冲印，点选一格，整张相纸就采用该档。增加 1 EV 表示相纸接受的光量加倍，画面随之变暗。"
+    },
+    {
+      "dir": "apex-line",
+      "doc": "apex-line/README.md",
+      "tree": "fa415240fb2c3e8c9abcc354ee50a5a3125c5faf",
+      "summary": "两辆车走完全相同的 1.662 公里。你负责决定八个区段怎样用电：弯前开强推，可能很快又要踩刹车；把电留给出口直道，也许更划算。冲线时电池里必须还有 **400 kJ**，圈时才能计入合格成绩。 **[下载单文件 index.html](https://raw.githubusercontent.com/juglanshutao-sudo/codex-random/main/apex-line/index.html)**，保存到本地，用现代浏览器打开。也可在克隆后的 `apex-line/` 目录运行以下命令，在浏览器打开 `http://127.0.0.1:3000/`。应用无需账号、包管理器或联网服务。 python3 -m http.server 3000 --bind 127.0.0.1"
+    },
+    {
+      "dir": "chladni-sand-lab",
+      "doc": "chladni-sand-lab/README.md",
+      "tree": "80425ea27d1e48a719dd82b2abbc18fe0eb80bd7",
+      "summary": "在虚拟金属板上撒一把砂，改变驱动频率，看 18,500 颗砂粒聚成克拉尼图形。整个实验都装在一个 HTML 文件里。 [下载 index.html](https://raw.githubusercontent.com/juglanshutao-sudo/codex-random/main/chladni-sand-lab/index.html)，在电脑上用现代浏览器打开即可。若链接显示源码，可在浏览器中选择“另存为”。在项目文件夹运行 `python3 -m http.server 3000`，也可以通过 `http://localhost:3000` 使用。两种方式均可断网运行。 1. 从 **800 Hz 的四叶花结** 开始。点「暂停激振」，再点「重新撒砂」。板上的图形会散开。"
+    },
+    {
+      "dir": "counterpoise",
+      "doc": "counterpoise/README.md",
+      "tree": "e3e92c7f264974fdec99e7e6efd1c6ee13e15dea",
+      "summary": "一个可以亲手调平的悬挂雕塑工作台。把悬点往较低的一端挪，看横杆逐渐回到水平。把一枚重吊片换到另一根杆上，看影响一路传到哪些悬点。三件原创习作分别有两根、三根和四根横杆。 [下载单文件工作台](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/counterpoise/index.html) · [查看换片后调平的《赤昼》图版](evidence/red-meridian.svg) 1. 保存本目录的 `index.html`。允许打开本地 HTML 的现代浏览器可直接打开。也可以在文件所在目录运行以下命令，访问 **http://127.0.0.1:3000/**。运行工作台只需这一个文件。"
+    },
+    {
+      "dir": "crossing-lines",
+      "doc": "crossing-lines/README.md",
+      "tree": "260c681aaf376e02ab97a66b48d31a11ae079e41",
+      "summary": "06:09，K101 和 K102 同时进入石门与岚桥之间的单线区间。你可以让其中一班车在站里多等几分钟。哪班等，在哪站等，才能赶上 06:22 的收车时限？ 《交会线》是一款中文铁路调度谜题。每条斜线都是一班行进中的列车，每段水平线都是一次停车。选车、调整时刻，图上的交会位置就会跟着移动。 下载 `index.html` 后，用现代浏览器打开即可游玩。打开 GitHub 文件页，点击右上角的 **Download raw file** 下载按钮。游戏、三条线路和原创铁路版画都在这一个文件里，断网也能使用。[打开游戏文件](https://github.com/juglanshutao-sudo/codex-random/blob/main/crossing-lines/index.html)"
+    },
+    {
+      "dir": "cutback-room",
+      "doc": "cutback-room/README.md",
+      "tree": "e541c9031b103b02f47218aae610b681685b6ca7",
+      "summary": "五格底片散了，两段录音也掉了标签。你坐在剪辑台前，手边只有三条场记。把动作接回去，再听一遍它们发生的声音。 [下载离线版（ZIP）](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/cutback-room/cutback-room.zip)。解压后，用现代浏览器打开 `cutback-room.html` 即可游玩。图片、声音和程序都在这一个文件里。 | 胶片 | 地点 | 留下的痕迹 |"
+    },
+    {
+      "dir": "divide-atlas",
+      "doc": "divide-atlas/README.md",
+      "tree": "9a5671375e726e165fde7ef9656d8d1c1ba91df6",
+      "summary": "在同一个地方落两次雨。第一次，水从垭口西侧流进青岚溪。削低垭口，再落一次，蓝线转向东边的赤石河。两次之间移动的只有地形，连落点也留在原处。 **[下载单文件图志](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/divide-atlas/index.html)** · [查看一次试切后的完整图版](evidence/twin-creek-110m.png) 1. 下载 `index.html`，用允许打开本地 HTML 的现代浏览器打开。若设备只允许网页地址，在文件所在目录运行下面的命令，再访问 `http://127.0.0.1:8000/`。仅需这个文件。"
+    },
+    {
+      "dir": "drop-score",
+      "doc": "drop-score/README.md",
+      "tree": "0e82eff507dbc0f59d1c7892987c757652faec3f",
+      "summary": "移动一根音条，小球下一次撞到哪里，整段乐句就跟着变。《落音》是一件可在浏览器里演奏的重力乐器。默认的《折返阶梯》有五根音条，第三根会被敲响两次。 [下载独立 HTML](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/drop-score/index.html) · [试听默认谱面的 WAV](evidence/cascade.wav) · [手机截图](evidence/mobile.webp) 1. 将本目录的 `index.html` 保存在电脑上。可直接用允许本地文件的现代浏览器打开。也可以在本目录运行下面的命令，访问 **http://127.0.0.1:3000/**。运行时只需要这一份 HTML。"
+    },
+    {
+      "dir": "echo-survey",
+      "doc": "echo-survey/README.md",
+      "tree": "f8b118db9f048323614b491650231083502f3144",
+      "summary": "一间看不见平面图的阅览室，四束没有墙名的回声。仪器向东移动一米，有两束回声仍在原来的时刻抵达。它们来自哪两面墙？《听尺》让你从少量观测中复原一间房，最后带走一张有尺寸、测点和原始读数的 SVG 图纸。 [下载单文件工作台](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/echo-survey/index.html) · [听两个测点的实际回放](evidence/station-comparison.wav) 1. 下载 `index.html`。允许打开本地网页的现代浏览器可直接打开。也可以在文件所在目录运行下方命令，访问 **http://127.0.0.1:3000/**。工作台只用这一个文件，页面加载后可断网。"
+    },
+    {
+      "dir": "float-ink",
+      "doc": "float-ink/README.md",
+      "tree": "e57e8f05370cb909042d09124d1e6aa97bddd5dc",
+      "summary": "在同一个落点先滴朱砂，再滴米白，看第一滴退成一圈红边。用针从环心向外拉，红边会跟着伸出尖端；换成七齿梳，一笔就能同时拉出七束纹路。最后揭起一张 1800 × 1200 的 PNG，可当书籍环衬、拼贴素材或桌面背景。 下载 [index.html](index.html) 的原始文件。画布、脚本、底纹算法和西文字体都嵌在这一个文件里。如果浏览器允许本地 HTML，双击打开；也可以在项目目录执行以下命令，然后访问 `http://127.0.0.1:3000`。运行作品无需安装依赖。 python3 -m http.server 3000 --bind 127.0.0.1"
+    },
+    {
+      "dir": "foldroom",
+      "doc": "foldroom/README.md",
+      "tree": "11529f84f1e6678827b1ef014c7501836f75c061",
+      "summary": "一张 A4 纸可以装下八页故事。褶页是一座小型口袋书编辑台，打开就是原创图文小志《夜蛾来信》。你可以读它、改写它，再把自己的版本印成一张纸，只剪一刀就能折成册。 [编辑器 HTML](index.html) · [可直接打印的样刊 PDF](evidence/night-moth-letter.pdf) · [整张拼版](evidence/sheet.webp) · [手机界面](evidence/mobile.webp) 1. 下载本目录的 `index.html`。允许本地网页的现代浏览器可用“打开文件”载入；也可以把它放在一个文件夹里，在该文件夹运行下面的命令，再打开 **http://127.0.0.1:3000/**。运行作品只需要这个 HTML。所有文字、画图程序和样式都在里面。"
+    },
+    {
+      "dir": "forkbook",
+      "doc": "forkbook/README.md",
+      "tree": "0c5bf7495389d145b9cd7f278bbd2c475864fded",
+      "summary": "清晨，一张观鸟记录贴上了你的鞋。纸角沾着面粉，背面画着三只鸟。是先去问面包师，还是沿着画上的电线找？《街角寻鸟》有八页、三个结局。你可以在浏览器里走一遍，也可以把选择和目标页码印在纸上，带一本能自己决定走向的小书出门。 **[下载单文件《岔页》](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/forkbook/index.html)**　·　**[打开可打印的《街角寻鸟》PDF](evidence/街角寻鸟-A4.pdf)** 1. 保存上面的 HTML，用较新的桌面浏览器打开。也可以用 GitHub 文件页的 **Download raw file**。文字、插画、图解和程序都在这一个文件里。"
+    },
+    {
+      "dir": "forkleaf-key",
+      "doc": "forkleaf-key/README.md",
+      "tree": "381ebb76b42dcc29f2575d7234b7461603397284",
+      "summary": "你负责提问，馆员负责给出最难应付的回答。开局时八幅植物图版都有效，馆员每次从「有」和「无」中保留更难分辨的一组，并且必须遵守此前的所有回答。试着用三问把它逼到只能认领一张图版。 [下载单文件工作台](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/forkleaf-key/index.html) · [默认检索表 PDF](evidence/sample-key.pdf) · [离线检索表 HTML](evidence/sample-key.html) 保存本目录的 `index.html`。只需这一个文件和带中文字体的现代浏览器。可先尝试直接打开；如果浏览器限制本地文件，可以在文件所在目录运行下面的命令，再访问 `http://127.0.0.1:8000/index.html`。本机服务启动后可以断开外网。"
+    },
+    {
+      "dir": "gravity-post",
+      "doc": "gravity-post/README.md",
+      "tree": "05088bde8c87250504e427c9a4c6291c9e4adb47",
+      "summary": "一颗向前运动的行星，既能把探测器甩得更快，也能让它慢下来。在《借星》中，把入射线移到行星另一侧，再切换参考系，就能看见同一次转弯为什么带来了不同的出站速度。 **[下载单文件 index.html](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/gravity-post/index.html)** 整件作品装在 `index.html` 里。现代浏览器允许打开本地 HTML 时，可下载后直接打开。在项目目录运行下面的命令，然后访问 `http://127.0.0.1:3000/`，是本次浏览器实测过的启动方式。运行无需安装项目依赖或配置服务密钥。"
+    },
+    {
+      "dir": "inverse-weave-lab",
+      "doc": "inverse-weave-lab/README.md",
+      "tree": "165fc805b4b397ac76cfcf46e8f57846d0de1012",
+      "summary": "先画想要的布面，再算怎样把它织出来。梭间能把经纬交织图反推成穿综、绑综和踏序，也能告诉你一块图案为什么超出四综织机的能力。屏幕上的纱线按织谱逐点绘制。 **[下载离线单文件版](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/inverse-weave-lab/shuttle-loom.html)**，保存后用现代浏览器打开。 下载本文件夹并保留其中的文件结构，用桌面浏览器打开 `index.html`。所有脚本、样式和织样均随文件提供，可以离线使用。需要通过局域网在手机上打开时，可在本目录运行 `python3 -m http.server 8000`，再从手机访问电脑对应的局域网地址和端口。"
+    },
+    {
+      "dir": "kepler-18-observatory",
+      "doc": "kepler-18-observatory/README.md",
+      "tree": "3bd544203c5f76c49317037be64a0b5c023b8021",
+      "summary": "用开普勒太空望远镜 Q0–Q17 的长采样测光记录复现三颗已知行星，并测量外侧两颗行星的凌星计时变化。双击 `kepler-18.html` 可以离线打开完整中文交互报告。 - 选 Kepler-18 b，把每圈偏移拨到 +3 分钟，比较中央凹口在四年数据叠加后还剩多少。 - 在“凌星计时”勾选“显示每次凌星”，观察单次事件的散布，以及两颗行星在同一时期提早、推迟的方向。"
+    },
+    {
+      "dir": "kiln-profile",
+      "doc": "kiln-profile/README.md",
+      "tree": "ddf1f379844b5a4c7444548f6bfdcf1618cd6670",
+      "summary": "把丰肩罐的中腹向外拉，同样的 500 mL 水就会落到更低的位置。换成长颈瓶，这杯水会漫过瓶口。旋坯让你亲手修出轮廓，量出里面装得下多少水，再带走一张可以沿线裁切的等大截面图。 **[下载单文件工作台](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/kiln-profile/index.html)**　·　**[丰肩罐 A4 打印样张](evidence/guan-a4.pdf)**　·　[修坯后的剖面实拍](evidence/section.webp) 1. 下载 `index.html`，用现代浏览器打开。若浏览器限制本地文件，进入它所在的目录运行下方命令，访问终端显示的本地地址。"
+    },
+    {
+      "dir": "last-switch",
+      "doc": "last-switch/README.md",
+      "tree": "b575ed232aeca6396d94e5daba9b43ca0b9d3d42",
+      "summary": "22:40，西口发出 K101，终点是北港。线路图上的亮线通向灯塔。列车还有十五秒到达二号道岔，你来接班。 **[下载离线版](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/last-switch/last-switch.zip)**，解压后用浏览器打开 `index.html`。从源码运行也可以直接打开本目录里的同名文件。图像、逻辑和提示音都在本机运行。 先看运行单上的始发口和终点字母。西口的列车都要经过一号道岔，南栈的列车直接驶向三号道岔。每次扳动开关都会改变亮线。列车经过岔心的瞬间就确定了下一段线路，你可以马上为后一趟车换道。"
+    },
+    {
+      "dir": "last-train",
+      "doc": "last-train/README.md",
+      "tree": "9334b79a11db86dee2428ae39db6da77b94f1297",
+      "summary": "两列末班车迎面驶向同一段轨道。你可以在发车前扳动道岔，也可以让其中一列在车站多等一拍。一旦推进，所有列车同时移动。 **[下载离线版 ZIP](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/last-train/last-train.zip)**，解压后双击唯一的 `last-train.html`。也可以下载本项目文件夹，双击 `index.html`。游戏不需要安装依赖或注册账号。 1. 看列车表，找到每列车要去的站。终点方标和它要接的列车颜色一致。"
+    },
+    {
+      "dir": "late-apex",
+      "doc": "late-apex/README.md",
+      "tree": "c628b2474114f3e42a3bd3137fa5b2c116733f47",
+      "summary": "在盐湾码头的 04「潮沟」，把走线从横杆最左移到最右。一圈短了 **10.4 米**，却慢了 **0.504 秒**。这两组数来自同一个圈速模型。你可以复现这一弯，或保留自己的走线，让两辆车在同一张地图上比一圈。 **[下载完整作品（ZIP，约 110 KiB）](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/late-apex/late-apex.zip)** · [选题、查重与设计记录](design.md) · [手机布局截图](evidence/mobile.webp) 解压下载包，进入包含 `index.html` 的目录。如果已经克隆仓库，进入 `late-apex/` 即可。运行下面的命令，在浏览器打开 `http://127.0.0.1:3000/`。运行时没有 npm 依赖、账户和远程请求。"
+    },
+    {
+      "dir": "light-post",
+      "doc": "light-post/README.md",
+      "tree": "20d7debb1daa3db92463e110cb4fa8d7bc88d92e",
+      "summary": "雾港的守塔人寄来一张路单，请你把琥珀色的光送上塔。沿着分拣盘上的亮线找过去，两次转动就能把这封信送到。后面的七份路单会经过零点车站、玻璃温室和潮汐群岛，最后回到中央邮局。 **[下载离线游戏 ZIP](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/light-post/dist/Light-Post.zip)**，解压后用现代浏览器打开 `Light-Post.html` 即可开始。整个游戏在本地运行。若已经下载源码，直接打开同目录的 [index.html](./index.html) 也可以。 上图是第一封信还没投递时的盘面。光从 A02 射出了左边界，守塔人的收件窗在右下角 G05。"
+    },
+    {
+      "dir": "mispick",
+      "doc": "mispick/README.md",
+      "tree": "adf96163ea2d31834cbcbe222d571811484f862c",
+      "summary": "一款关于织物修复的离线推理游戏。同一张织机上，一根经纱穿错综框，整匹布就会反复出现同一道断口。你手里有一块原样、一块次品和一份织机记录。把它们对上，找到出错的那一步。 **[下载单文件版](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/mispick/mispick.html)**，保存后用现代浏览器打开。克隆整个目录也可以直接打开 `index.html`。游戏在本机运行，使用设备字体，无需安装或联网。 1. 从「断开的人字纹」开始。在布面左右拖动分界线，看人字的斜线在哪里中断。键盘也可以调节下方的「对照滑尺」。"
+    },
+    {
+      "dir": "moth-census",
+      "doc": "moth-census/README.md",
+      "tree": "c25b82fa455c93828df2bb2e176e07fc54e05c6f",
+      "summary": "面对一只飞蛾，你能从昨夜的六份档案里认出它吗？完成五次登记，这张观察台就会用你的重访数估算种群大小，并揭开模拟真值。即使每只都认对，两次抽样也可能低估或高估整群。 **[下载单文件作品](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/moth-census/index.html)** · [查看一次调查报告](evidence/report.png) · [下载对应 CSV](evidence/sample-survey.csv) 1. 下载 `index.html`，用现代桌面浏览器打开。作品内含全部代码和图形，无需安装、登录、联网或加载字体。限制直接打开本地文件的浏览器，可在本目录运行 `python -m http.server 8000 --bind 127.0.0.1`，访问 `http://127.0.0.1:8000/`。"
+    },
+    {
+      "dir": "narrowframe",
+      "doc": "narrowframe/README.md",
+      "tree": "d1fd3e73b64711c2883c2ef8f8d5917daa4c9890",
+      "summary": "把一张横幅照片收窄，原本靠边的主体还能留下多少？在《窄幅》里，可以看见算法准备拿走的像素，亲手给主体画保护区，再用相同尺寸的中心裁切作对照。 1. 下载本目录的 [index.html](index.html)。它包含程序和三张示例照片，无需安装依赖。也可在本目录运行下面的命令，打开 `http://127.0.0.1:8000/`。本次在本地 HTTP 环境下验收。 2. 从「金门大桥」开始。宽度默认为 78%。先看桥索附近的切缝，再选「重构结果」，然后切到「中心裁切」。两种结果尺寸相同，留下的构图不同。"
+    },
+    {
+      "dir": "night-shift-yard",
+      "doc": "night-shift-yard/README.md",
+      "tree": "8127eb2fbc1128f08e00e5c59fbccb8eadbd068a",
+      "summary": "一款可以回拨时钟的铁路调度解谜游戏。第一班 K31 在 22:40 从白榆站西口进场，最后一班夜车要在黎明前通过落星场。五张线路图、27 趟列车，全程由你控制道岔。 下载 [单文件离线版 night-shift.html](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/night-shift-yard/night-shift.html)，用浏览器打开即可。下载整个目录后，也可以直接打开 `index.html`。游戏使用本地脚本和矢量图，不需要安装、联网或登录。 1. 对照时刻表里的终到站与图上的 A、B、C 站台。"
+    },
+    {
+      "dir": "night-switch",
+      "doc": "night-switch/README.md",
+      "tree": "695e43e1f816dc4a5da4267ca67329d0b3897cf8",
+      "summary": "你接手了西场和西库的夜班调度台。头班车 K61 要去北岭，两分钟后，同一条线上又来了去中街的 K73。两列车经过同一把道岔时，扳手要在不同的位置。 **[下载离线游戏 ZIP](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/night-switch/night-switch.zip)**，解压后用现代浏览器打开 `夜班道岔.html`。已克隆仓库也可以直接打开本目录的 `index.html`。 1. 点「走一分钟」，看 K61 从西场驶到 A。红色车牌上写着目的地，实线表示道岔当前接通的方向。"
+    },
+    {
+      "dir": "night-switchyard",
+      "doc": "night-switchyard/README.md",
+      "tree": "3a5c1168c6609e01d9d760392dab068d2cc4f837",
+      "summary": "傍晚的西编组场有三条股道、一台调车机和一张货单。把货车按指定顺序排到 A 道，就能签发这一班的发车单。前两节可以一把牵走，第六班则要在八节车之间反复腾位。发车后可以逐步回看自己走过的路线，也可以把整个调车过程导出成 GIF。 [下载离线游戏 ZIP](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/night-switchyard/Night-Switchyard.zip)。解压后，用现代浏览器打开 `Night-Switchyard.html`。也可以从源码目录打开 `index.html`。游戏里的像素车场和机车音效都在本机生成。 1. 看右侧货单。A 股道要从左到右排列成 **01、02、03**，03 已经停在正确的位置。"
+    },
+    {
+      "dir": "night-yard",
+      "doc": "night-yard/README.md",
+      "tree": "3334a7ca02ce36ae83b0a8250674249a5af17f13",
+      "summary": "一款可以离线玩的铁路调车谜题。你值守一座只有三条股道的小站。今晚松灯站的运单要求把 **05、01、02** 排到发车线左端。第一班最快两步就能发车。 把整个 `night-yard` 文件夹放在电脑上，用现代浏览器打开 `index.html` 即可游玩。也可以在该目录运行 `python3 -m http.server 8080`，然后访问 `http://localhost:8080`。页面、插画、音效和求解器都在本地运行。 1. 看运单，从左到右读出目标车号。"
+    },
+    {
+      "dir": "north-siding",
+      "doc": "north-siding/README.md",
+      "tree": "33d3d6701dbfca10ee62668ad01c0a56f7331ac0",
+      "summary": "一台机车，三条尽头线，八节货车。你值守北岔站的六个货运班次，要用有限的线长，把每班要发的车厢排进 A 道。玩法取材于经典的 Inglenook Sidings 调车谜题。 下载本目录，双击 `index.html` 即可离线游玩。也可以在本目录运行 `python3 -m http.server 3000`，再用浏览器访问 `http://localhost:3000`。 1. 看货运编组单，记下车号顺序。A 道从靠近道岔的一端开始核对，目标车列后面可以留有其他货车。"
+    },
+    {
+      "dir": "oddmark-inquest",
+      "doc": "oddmark-inquest/README.md",
+      "tree": "3e632ef2b0a8340bb0db61a825bbbbc203b7ae7e",
+      "summary": "十二枚铜印里，只有一枚偏重或偏轻。你能决定每一次往两只秤盘里放什么。天平只给出三个答案：左盘下沉、两盘等重、右盘下沉。从 24 种可能走到一份有依据的判定，最多可以称三次。 **[下载单文件作品](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/oddmark-inquest/index.html)** · [查看实际运行画面](evidence/desktop.png) 下载单独的 `index.html`，用现代浏览器打开。也可将它放在一个空目录，在该目录运行以下命令，然后访问 `http://127.0.0.1:8765/`。作品在本机运行，所需图形和代码均在文件内。"
+    },
+    {
+      "dir": "oddweight-archive",
+      "doc": "oddweight-archive/README.md",
+      "tree": "8a94c130608507c033d00fcc0e8e91b9cf821423",
+      "summary": "一枚铸片可能偏重，也可能偏轻。你设计四次称量的分盘安排，交给另一位检验员。**如果他丢了其中一行读数，还能认出是哪一枚、偏向哪一侧吗？** 《缺行谱》是一张可以编辑、找反例和导出译码表的称量工作台。 [下载单文件作品](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/oddweight-archive/index.html) · [十二枚版的可用译码表](evidence/lacuna-archive.json) 用允许打开本地 HTML 的现代浏览器打开 `index.html`，无需安装依赖。若浏览器限制本地文件，在项目目录执行以下命令，然后访问 **http://127.0.0.1:8000/**。"
+    },
+    {
+      "dir": "overprint-studio",
+      "doc": "overprint-studio/README.md",
+      "tree": "750a4971a491bdd2a14586f8532399d4742f7d7a",
+      "summary": "一间可以离线使用的三色套印工作室。把锦鲤的朱红色版向右移六格，鱼鳞边缘会露出底下的金墨。关掉靛蓝版，还能看到哪些轮廓是靠叠色印出来的。 [下载离线工作室 ZIP](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/overprint-studio/dist/Overprint-Studio.zip)，解压后用现代浏览器打开里面的 HTML。源码目录里的 [index.html](./index.html) 也可直接打开。所有原稿、油墨纹理和界面都在本地生成。 1. 从「锦鲤洄游」「月下山脊」「银杏标本」里选一张原稿。「换一稿」会改变鱼纹、山形或叶片细节。印样上的四位数是该构图的稿号。"
+    },
+    {
+      "dir": "paimon-star-cruise",
+      "doc": "paimon-star-cruise/README.md",
+      "tree": "42672a1945a8468f1bf08dbe3ec46df443be776c",
+      "summary": "[下载 Windows 可编辑工程 ZIP](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/paimon-star-cruise/downloads/paimon-star-cruise.zip) · [ZIP 校验值](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/paimon-star-cruise/downloads/paimon-star-cruise.zip.sha256) · [直接下载 GIL 候选](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/paimon-star-cruise/exports/candidate/5ebcf70f3b9210ce/element-flight.gil) 21 项规则测试与 25 项模拟器检查通过。Windows 官方编辑器加载与实机试玩待验。[验收记录](docs/VALIDATION.md) · [Windows 交接步骤](docs/WINDOWS.md) · [找回的历史版本](http"
+    },
+    {
+      "dir": "paper-chime",
+      "doc": "paper-chime/README.md",
+      "tree": "e8df6557ec1b7cf0f3123ca71f6c46d5e5f8932d",
+      "summary": "修伞人寄来一张八音盒纸带。补丁把两个音孔盖住了，但她还记得那串雨滴落下的声音。听一遍原段，再听同一小节的残谱，把两枚音符找回来。 [下载离线游戏 ZIP](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/paper-chime/Paper-Chime.zip) · [查看入口文件](./index.html) 下载 ZIP，解压后用现代浏览器打开「回针残谱修复室.html」。克隆仓库后也可以直接打开本目录的 `index.html`。界面、插图和音色都包含在这个文件里。也可以在本目录运行 `python3 -m http.server 3000`，然后打开 `http://localhost:3000`。"
+    },
+    {
+      "dir": "paper-pianola",
+      "doc": "paper-pianola/README.md",
+      "tree": "cbe147660eaaf4884a95e83728ce914d51cd6727",
+      "summary": "一张纸带有 15 行、32 格。每行是一根音簧，每格走半拍。点一格打孔，把几个孔排在同一列，就能听见和弦。 **[下载离线版 ZIP](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/paper-pianola/paper-pianola.zip)** · 解压后用现代浏览器打开 `index.html`。声音、插画和纸带编辑器都在压缩包里。 打开《夜行列车》，点「播放」，跟着走纸位置听完四小节。试着在已有音孔的上方再打一个孔，下一轮经过时就会多出一个音。要听清某一列，可以点按摇柄逐格前进，也可以拖动或滚动摇柄往返试听。"
+    },
+    {
+      "dir": "polar-room",
+      "doc": "polar-room/README.md",
+      "tree": "1160550627ba3ae2bba1c92ccaa1fec0c03190eb",
+      "summary": "透明胶带夹在两张偏振片之间，转动其中一张，原先看不见的颜色就会浮出来。偏光室把这个桌面实验做成了可以编辑的三幅薄膜拼贴。晶簇、银杏和蝶翼的每一块颜色，都来自光穿过当前位置各层薄膜后的计算结果。 [下载单文件工作台](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/polar-room/index.html)。页面内嵌了标本、样式和计算程序。允许本地 HTML 的浏览器可以直接打开；也可以在本目录用 Python 启动，在浏览器访问 `http://127.0.0.1:3000/`。 python3 -m http.server 3000 --bind 127.0.0.1"
+    },
+    {
+      "dir": "prism-post",
+      "doc": "prism-post/README.md",
+      "tree": "7d1518150a0ab1a633cf9200194a38d052d866e9",
+      "summary": "第一封红件在光学台上拐了两个弯，却从邮筒上方飞了出去。点一下镜片，把它送进 G5。等午夜总分拣开工，你得把三色光拆成六路，配齐三份不同颜色的邮件。 **[下载离线游戏 ZIP](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/prism-post/prism-post.zip)**。解压后用现代浏览器打开 `折光邮局.html`，电脑和手机均可操作。整台游戏、自制关卡编辑器和八枚原创邮票都在这一个文件里。 - 点击镜片旋转 90°。反射镜让光线转弯，分光镜让一束直行、另一束转弯，带螺钉的镜片固定。"
+    },
+    {
+      "dir": "punch-tape",
+      "doc": "punch-tape/README.md",
+      "tree": "f303bebcb66772249d18e6d421d62208128bda82",
+      "summary": "**把 MIDI 改编成能打孔的十五音纸带。** 一台能自己编曲的十五音纸带八音盒。选一首曲子，听它响起来，再试着挪动一个孔。屏幕上看到的每个孔，都会落在导出的音符和纸样里。 **[下载离线版 ZIP](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/punch-tape/punch-tape.zip)**，解压后用现代桌面浏览器打开里面的 `punch-tape.html`。文件内含界面、图片、三首原创曲和声音合成器。下载整个目录时，也可以打开 `index.html`。启动与编辑均无需安装依赖。"
+    },
+    {
+      "dir": "ridgeline-records",
+      "doc": "ridgeline-records/README.md",
+      "tree": "373a48041c410aa8010629bfa29acb1c4b9ce099",
+      "summary": "一件可以演奏虚构地形的离线乐器。把 A、B 放在一条山脊的两侧，旋律就会爬高再落下。换一条穿过海峡的路线，同一张地图会唱出另一段乐句。 **[下载离线版 ZIP](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/ridgeline-records/ridgeline-records.zip)**　解压后用桌面浏览器打开 `index.html`。地形和声音都在本机生成，打开后可以断网使用。 1. 用默认的「雾汐群岛」试听。留意唱针经过两座山峰之间的低谷时，右侧剖面和音符怎样同步下落。"
+    },
+    {
+      "dir": "roomtone-lab",
+      "doc": "roomtone-lab/README.md",
+      "tree": "ab7ca76cae64985eec56996f07c6c758af539c94",
+      "summary": "在房间里拍一下手，哪面墙会最先把声音送回听者？拖动声源和听者，看声路在墙面折返，再用同一段合成声音试听。三个房间、三种墙面和三种发声方式可以自由组合。 **单文件版**　下载 [Roomtone.html](Roomtone.html) 到本机，用支持 Canvas、Web Audio 和原生 dialog 的现代浏览器打开。样式、程序、建筑剖面和声音都在文件内，运行时无需安装依赖。浏览器限制本地 HTML 时，可用以下方式在本机启动。 **源码版**　在本项目目录运行以下命令，浏览器访问 `http://127.0.0.1:8000/`。服务器只监听本机。"
+    },
+    {
+      "dir": "roulette-press",
+      "doc": "roulette-press/README.md",
+      "tree": "d11ff9f5c796c017b8c6c09b46ea7e0d76be2deb",
+      "summary": "一间可以带走的滚圆制版工坊。选一张样版，挪动一个齿轮或笔孔，就能看到整张纹样如何改变。每次走线各占一个版层，最后可把一至四层套印为独立 SVG。 下载本目录的 [index.html](index.html)，用现代桌面或手机浏览器打开。所有印纹、字体回退和程序均可离线使用。也可以在本目录执行 `python3 -m http.server 3000 --bind 127.0.0.1`，浏览器访问 `http://127.0.0.1:3000`。 1. 从默认的「鸢尾轮纹」开始，选择「版层 01」。开启「齿轮辅助线」，按「走线」，观察小轮上的笔尖怎样穿过先前的墨迹。拖动下方进度条可以慢慢转轮。"
+    },
+    {
+      "dir": "sapwood-register",
+      "doc": "sapwood-register/README.md",
+      "tree": "e15901eb84040fa927eeffd878636b8993881e10",
+      "summary": "两棵树长在同一片林子里，木头粗细可以不同，遇到生长不利的年份却可能一起留下窄轮。《同岁线》给你三块失去年份标签的模拟木样，以及各自林地有年份的参照年表。找出每块木样最里侧的年轮生于哪一年，给它补上标签。 **[下载单文件《同岁线》](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/sapwood-register/index.html)** · [手机画面](evidence/mobile.webp) · [浏览器实际导出的定年报告，含首例答案](evidence/north-slope-record.svg) 1. 在木材上点一道窄轮。浅色弧线标出它的外缘，图上的三角与圆点分别落到样本和基准的同一年。读数用毫米表示。也可以用图下的箭头或键盘方向键逐轮检查。"
+    },
+    {
+      "dir": "section-room",
+      "doc": "section-room/README.md",
+      "tree": "85d4da09799c0ee36a3869524e05ec37411a9af3",
+      "summary": "从一个方向照过鹦鹉螺，能量在每条射线上累积，你得到的是一条曲线。把探测器转一个角度再测，曲线会变。透物室把你采到的曲线逐条反投影，让螺壳隔壁、玛瑙条带和莲蓬籽室逐渐显现。 **下载本目录的 `index.html`，用现代浏览器打开。** 在 GitHub 文件页点击 **Download raw file** 即可保存这个独立文件。页面内含全部代码、标本和绘图资源。也可在本目录运行 `python -m http.server 8765 --bind 127.0.0.1`，再打开 `http://127.0.0.1:8765/`。[打开成品文件](index.html) 1. 打开时已有 45 个均匀分布的角度。点「连续扫描」，观察螺壳边缘的条纹怎样变化。达到 90 个角度后，切到「模型原貌」核对隔壁的位置。"
+    },
+    {
+      "dir": "selvedge-loom",
+      "doc": "selvedge-loom/README.md",
+      "tree": "8f9ddff42c46afb5c05a9ca4430e24693cdfd5d7",
+      "summary": "**一块四综织机能织出的犬牙纹，只改一个经纬交点，还能织出来吗？** 在 Selvedge 里画出目标布面，它会算出至少需要几片综框、几块踏板。四综四踏能做到时，可以生成织谱、查看织物正反面，把织谱带走。 在 GitHub 打开 [单文件版 selvedge.html](./selvedge.html)，点击 **Download raw file**，再用现代浏览器打开下载的 HTML。也可以保存整个项目目录，双击 [index.html](./index.html)。两种方式都可以断网使用。 1. 选择「犬牙纹」，点击「画图反推」。右侧显示 **4 片综框、4 块踏板**。第 1 根和第 5 根经线被分进同一组，因为它们始终同起同落。"
+    },
+    {
+      "dir": "selvedge-repair",
+      "doc": "selvedge-repair/README.md",
+      "tree": "e937b248b26b44e14ddd6479370fd7b40e8ac360",
+      "summary": "一块旧围巾留了下来，织谱却抄错了。你接手时，靛蓝色山脊在布面上反复断开。八根经线中，哪一根穿错了综框？ **[下载单文件，离线开玩](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/selvedge-repair/selvedge-repair.html)**。把 HTML 保存到电脑，用现代浏览器打开。拿到整个项目目录时也可以打开 `index.html`。游戏使用设备字体，布面和线头都在本地绘制。 1. 打开「查看差异」。8 × 8 的表上，每个叉号都是试织与目标的一个上下交错错误。点一个错点，两块放大的布样会同时标出该处的经纬关系。几处错点落在同一列时，用「定位到织谱」沿着这根经线查。"
+    },
+    {
+      "dir": "shadowplay-studio",
+      "doc": "shadowplay-studio/README.md",
+      "tree": "ce40d5121ebabfb15f04dd3dac833980e6dce862",
+      "summary": "把《西游记》借芭蕉扇的故事摆进一方灯幕。选定一个时刻，挪一挪悟空的脚，转一转公主执扇的手，再按空格看看这一招的分量。 **[下载离线版 ZIP](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/shadowplay-studio/dist/Shadowplay.zip)**，解压后用现代浏览器打开 `Shadowplay.html`。整套戏台、人物和导出工具都在这个文件里，可以离线使用。源码入口是 [index.html](index.html)。 | 折目 | 原谱 | 场面 |"
+    },
+    {
+      "dir": "sherd-room",
+      "doc": "sherd-room/README.md",
+      "tree": "bed6ba469c7a59d61880f9eb648605d896f1ee6b",
+      "summary": "一间可以带走的陶器修复室。先看完整器形，再把散落的陶片放回修复台。鹿角的一笔黑彩、莲瓣的一道刻线、鱼身的一排细鳞，都是寻找相邻断口的线索。 **[下载离线版 ZIP](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/sherd-room/sherd-room.zip)** · 解压后用浏览器打开 `sherd-room.html`。图片、字体和游戏都已打包，可断网游玩。 | 器物 | 陶片 | 拼合线索 |"
+    },
+    {
+      "dir": "shunt-yard",
+      "doc": "shunt-yard/README.md",
+      "tree": "3312f46085763590805f7af52464d109065e02f3",
+      "summary": "八节货车，三条股道，一张可以寄给朋友的编组单。你可以当调车员，用尽量少的步数把五节货车按顺序送入 A 道。也可以当出题人，把刚刚调出的局面封成一张离线货票。第一班「清晨编组」只需三步。 **[下载离线游戏](https://raw.githubusercontent.com/juglanshutao-sudo/codex-random/main/shunt-yard/shunt-yard.zip)**，解压后用现代浏览器打开里面的「折返货场.html」。游戏和插画都在这个文件里。已有仓库副本也可以直接打开本目录下的 [index.html](./index.html)。 1. 看编组单。五个车号按 A 股道从左侧道岔到右侧车挡的顺序排列。勾号表示那一节已在最终车位。"
+    },
+    {
+      "dir": "shunting-puzzle-press",
+      "doc": "shunting-puzzle-press/README.md",
+      "tree": "b0f7147a4ed7eedf87cec1d7d279e0a6a83f22f6",
+      "summary": "北场夜班，六节货车散在三条股道上。发车单要的是指定车号和顺序，可机车身后的牵出线一次只能停三节。先把挡路的车寄放在哪条线上，决定了这一班要往返几趟。还可以在「出题台」亲手排车，把自己设计的班次变成一串可交换的题码。 **[下载离线版](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/shunting-puzzle-press/play.zip)**，解压后，用浏览器打开 `night-shift-yard.html` 即可开始。使用源码时，直接打开本目录的 `index.html`。游戏在浏览器本地运行，无需安装依赖。 1. 读发车作业单。目标是把指定车厢编入 **01 道**，从道岔向里核对车号和顺序。发车时牵出线必须空出。"
+    },
+    {
+      "dir": "shuttle-atlas",
+      "doc": "shuttle-atlas/README.md",
+      "tree": "a11ff3657731e5d446dfb8ae0d5c6b81a68ab76e",
+      "summary": "一间可以带走的四综织物打样室。在方格里改一根经纱，就能看到整块布的花纹如何变化。 **[下载可离线打开的单文件版](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/shuttle-atlas/shuttle-atlas.html)**，保存后用现代浏览器打开。下载整个目录后也可以打开 `index.html`。图案、光泽与布边都由浏览器按织谱绘制，字体使用设备本地字体。 1. 打开默认的「千鸟格」，切到「组织图」。深格表示经线压在纬线上，浅格表示纬线在上。"
+    },
+    {
+      "dir": "shuttle-loom",
+      "doc": "shuttle-loom/README.md",
+      "tree": "6b4526541310c8bacf9ddaabe4c738e2088fe982",
+      "summary": "师傅留下一块签样，织机却送来一块看似相同的布。是经纱穿错了综框，还是某一梭踩错了踏板？在八份验布委托里，把手上的两块样布作比较，找出那一处错误，亲手改回织造图纸。 **[下载离线验布室 ZIP](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/shuttle-loom/Shuttle-Works.zip)**。解压后用现代浏览器打开里面的 `shuttle-loom.html`。整个工具包含在这一个文件里。下载源码后，也可以直接打开本目录的 `index.html`。 先看签样和待验样。观察错纹是沿经向、纬向还是固定交点重复，再用「查看偏差」核对。修复只改图纸上的一处设置。核验会遍历完整循环，逐点检查哪根纱在上及其颜色。猜错可以换个位置继续试，修对后能看到成因，再接下一案。办结进度留在当前浏览器。"
+    },
+    {
+      "dir": "shuttle-score",
+      "doc": "shuttle-score/README.md",
+      "tree": "40179e87bc2dedc7db8993e064881d3a12002c6e",
+      "summary": "一台用织谱演奏的离线乐器。翻动一个格子，看它怎样改变布上的经纬，再听这一针落在哪个音上。 [试听「靛蓝回声」的四个循环，约 10 秒](./indigo-echo.mp3) · [下载离线版（ZIP）](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/shuttle-score/Shuttle-Score.zip) 解压后，用现代桌面浏览器打开 `Shuttle-Score.html`。手机浏览器也支持触屏编辑，可通过静态网站打开。默认界面为中文，右上角可切换为英文。应用使用本地 Canvas 和 Web Audio 工作，素材、声音和导出都在设备上生成。"
+    },
+    {
+      "dir": "slowpost",
+      "doc": "slowpost/README.md",
+      "tree": "0d31b4fa16674620908331083155feefe7b58ab1",
+      "summary": "把一张照片变成一段约 115 秒的声音。收件人打开 WAV，便能从音调里还原那张照片。图像、声音和解码都留在浏览器里。 [下载离线版 ZIP](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/slowpost/slowpost.zip) · [查看源文件](./index.html) 1. 解压下载的 ZIP，用现代浏览器打开其中的 `slowpost.html`。从三张原创版画里选一张，或导入自己的 JPG、PNG、WebP 图片。照片居中裁切成 5:4。"
+    },
+    {
+      "dir": "sounding-isles",
+      "doc": "sounding-isles/README.md",
+      "tree": "8f5a544d58e5a940d3c4e9b0d0daaeeb5b9c4b80",
+      "summary": "一款靠声音寻找灯塔的离线航海游戏。海雾遮住了三座灯塔，你要听辨各自的雾号，从两个船位记录方位，在海图的交点标出灯塔。每找到一座塔，就能读到一封守塔人的信。 下载[离线游戏压缩包](./盲听群岛.zip)，解压后用浏览器打开里面的 HTML。克隆仓库后也可直接打开 [dist/index.html](./dist/index.html)。 按「监听雾号」，左右转舵，把声音对准船首，记录第一条方位线。然后转向侧面，前进两程，再测一次。在两条线的交点落针，按「确认塔位」。戴耳机可以听出左右方位，使用扬声器或静音时可以打开「显示听感」，也可以用「读图尺」读取交点。"
+    },
+    {
+      "dir": "spindle-atlas",
+      "doc": "spindle-atlas/README.md",
+      "tree": "1508438b05674babb12640db713f6fb2c2c9d99a",
+      "summary": "一间可以把动画带到纸上的诡盘工坊。把月神蛾、海月水母或野兔的十二个姿态排在圆盘上。纸盘始终沿同一方向旋转，镜中的动物却可以顺行、倒放、连续动两轮，甚至完全静止。 下载 [index.html](index.html)，用现代桌面浏览器打开。页面只有这一个运行文件，绘图、样式和程序都已内嵌。若设备限制打开本地 HTML，在文件所在目录运行下列命令，再访问 `http://127.0.0.1:3000/index.html`。 python3 -m http.server 3000 --bind 127.0.0.1"
+    },
+    {
+      "dir": "sunset-chaser",
+      "doc": "sunset-chaser/README.md",
+      "tree": "aa46762c0647071f884df9ad943851eabba4d264",
+      "summary": "黄昏起飞，沿同一条纬线向西飞，能比留在出发地的人多看到多久的太阳？这款中文模拟器把舷窗景色、世界昼夜地图和两条太阳高度曲线放在同一条回放时间轴上。你可以调整城市、日期、起飞时刻、飞行方向、地速和时长。 下载本目录中的 [dusk-air.html](./dusk-air.html)，用浏览器打开即可离线运行。GitHub 文件页右上角的下载按钮可以保存完整文件。 先试试「航线手册」里的「让落日重新升起」。这条航线从挪威特罗姆瑟出发，起飞时太阳已经落山 15 分钟。播放模拟，或点「机上日出」跳到太阳重新穿过地平线的时刻。"
+    },
+    {
+      "dir": "tessera-ledger",
+      "doc": "tessera-ledger/README.md",
+      "tree": "d4cf77c156fa9aa7e2c19e8cccd54fa80f5d9931",
+      "summary": "《月下青蛾》的背景和翅缘合计需要 961 块松针绿。如果手里只有 480 块，哪些地方最值得保留原色？在嵌色账簿里输入现有砖数，整幅马赛克会重新配色。点一个方格，可以查出它的行列、原色和替代色。 **[下载独立工作台 ZIP](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/tessera-ledger/tessera-ledger.zip)** · [可打印的 A4 施工图](evidence/limited-stock-A4.pdf) · [同一张图的用料 CSV](evidence/limited-stock.csv) 1. 解压 ZIP，用允许打开本地文件的现代桌面浏览器打开里面的 `index.html`。工作台的程序、釉色和三幅图样都在这一个文件里。若浏览器限制本地文件协议，可在解压目录运行下面的命令，打开 **http://127.0.0.1:3000/**。"
+    },
+    {
+      "dir": "threadform",
+      "doc": "threadform/README.md",
+      "tree": "8353eb0d24f4a97e9b7d02d231a431bfb5892936",
+      "summary": "《戴珍珠耳环的少女》已经绕完 877 段。原谱的第 878 段要从 017 号钉牵到 045 号，偏偏板边的 043–047 号钉都封住了。你可以保住手里绕好的半幅肖像，把这一段改绕到 **042**，再把余下每个受影响的落钉逐一核对。 [下载单文件工作台](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/threadform/index.html) · [手机操作截图](evidence/mobile.webp) · [原始工单 CSV](evidence/pearl.csv) · [修订工单 CSV](evidence/pearl-repaired.csv) · [修订钉位图 SVG](evidence/pearl-repaired.svg) 1. 打开工作台。初次进入时，原谱共有 **1,754 段、144 枚钉**，「已绕段数」预填 877，「封钉中心」预填 045。中心和左右各两枚钉构成封区，钉号从圆板正上方的 001 顺时针递增。"
+    },
+    {
+      "dir": "threadprint",
+      "doc": "threadprint/README.md",
+      "tree": "5c032d4e98b20575627b2848f5206c5c63b1e77a",
+      "summary": "从正上方的 001 号钉出发，依次绕到 083、010、084……看一只月神蛾的双翼如何在直线交叠处显现。默认底稿在 144 枚圆钉间走出 781 段连续弦线，钉心之间的净线长为 135.95 米。你也可以换一片银杏叶、一枚鹦鹉螺，或导入自己的图片。 [下载单文件工坊](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/threadprint/index.html) · [直接打印月神蛾的 4 页 A4 绕线谱](evidence/luna-A4.pdf) · [手机尺寸截图](evidence/mobile.webp) 将本目录的 `index.html` 放在一个文件夹，在该文件夹运行以下命令，再用浏览器访问 **http://127.0.0.1:3000/**。已克隆仓库时，可先进入 `threadprint/`。运行时无需安装包或联网。允许打开本地 HTML 的浏览器也可尝试直接双击；本轮实际验收使用本机 HTTP。"
+    },
+    {
+      "dir": "tide-press",
+      "doc": "tide-press/README.md",
+      "tree": "b9ec61dc18ed1652aaeefcb9935b562875201f74",
+      "summary": "一间可以带走的数字木刻工坊。选一块母版，在纸上按住太阳往下拖，看近处的浪头怎样压低。把套色从海青换成赭石，再把这一刻印成一张有留白、有墨标的版画。 **打开工坊**　[下载单文件版](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/tide-press/tide-press.html)，用浏览器打开下载的 HTML 即可离线使用。如果浏览器显示源码，可将链接另存为 `tide-press.html`。 - **母版**有涌潮、浅滩、风暴三种。调节浪高与刻线密度，或按「换一版」重新挑选浪头、碎沫和纸纹。"
+    },
+    {
+      "dir": "tidepool-key",
+      "doc": "tidepool-key/README.md",
+      "tree": "a404ef0b35698f052c51e837cdc12465b39261c4",
+      "summary": "看一幅潮池版画，回答一连串「是／否」，找出画的是哪一种生物。也可以动手改检索表：如果只能看出轮廓像一顶帽子，笠贝和水母还分得开吗？ **[下载单文件工作台](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/tidepool-key/index.html)**　·　**[下载完整检索表 PDF](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/tidepool-key/evidence/key-a4.pdf)** 1. 下载 `index.html`，在允许打开本地网页的现代浏览器中打开。也可以在文件所在目录运行 `python -m http.server 3000 --bind 127.0.0.1`，再访问 <http://127.0.0.1:3000/>。整个作品装在这一个 HTML 里。"
+    },
+    {
+      "dir": "tidepost",
+      "doc": "tidepost/README.md",
+      "tree": "8b19284cae58ea7500f7aa653b2b5d5398e3203f",
+      "summary": "首航时，船上装着两封信。一封要送去苔顶灯塔，一封要送去鲸骨港。海图上有七座岛，四班潮换一轮。同一条近路，去时走得通，回时可能已经封航。 **[下载离线游戏](https://github.com/juglanshutao-sudo/codex-random/raw/refs/heads/main/tidepost/index.html)** · **[打开首航纸笔版 PDF](./FOG-017.pdf)** 把单个 `index.html` 保存到电脑后，用浏览器打开即可游玩。海图、邮票、信件和寻路器都在文件里，无需安装或联网。纸笔版横向打印一张 A4，再拿一枚硬币当船。"
+    },
+    {
+      "dir": "whale-lift",
+      "doc": "whale-lift/README.md",
+      "tree": "03528f8284f4d2af898aad8a651cc65845d4f64d",
+      "summary": "给纸鲸编一段浮沉，让一枚凸轮把它托出海面。动作谱是你想要的高度，海里的鲸鱼跟随转盘实际能顶出的高度。两者相差多少，可以从图上读出，也可以在纸样上量。 1. 下载本目录的 **[index.html](index.html)**，用现代浏览器打开。源码、图形、脚本和样式已打包进去。日常使用无需安装依赖。 2. 从「长涌」开始，点「试转一圈」，或拉动「手动转轴」逐角查看鲸偶。六秒后转轴回到起点并自动停下，也可以中途暂停。打开「急跃」，在 135° 处比较橙色目标和蓝绿实线。"
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "upstream": "w3c/epub-tests@37a569fc3748cb42d6b0013ff113385422267699:tests/mol-navigation",
+  "members_sha256": "ba2e8b0ea2b999fc2504b1e06f08d2661618d6dd2db81462105b7b324b4d217c",
+  "trials": {
+    "original": {
+      "metadata": {
+        "known_seconds": "36.266",
+        "duration_s": "36.266",
+        "recorded_runs": 5,
+        "last_end_s": "7.048",
+        "last_end_source": null,
+        "diagnoses": [
+          "repeated-text",
+          "unmapped-text"
+        ],
+        "measured": {}
+      },
+      "probe": {
+        "known_seconds": "36.266",
+        "duration_s": "36.266",
+        "recorded_runs": 5,
+        "last_end_s": "7.048",
+        "last_end_source": null,
+        "diagnoses": [
+          "repeated-text",
+          "unmapped-text"
+        ],
+        "measured": {
+          "EPUB/audio/ch1.mp3": {
+            "codec": "mp3",
+            "profile": "unknown",
+            "sample_rate": 22050,
+            "decoded_samples": 644258,
+            "duration_s": "29.218049887",
+            "stream_duration_s": "29.283265"
+          },
+          "EPUB/audio/ch2.mp3": {
+            "codec": "mp3",
+            "profile": "unknown",
+            "sample_rate": 22050,
+            "decoded_samples": 155412,
+            "duration_s": "7.048163265",
+            "stream_duration_s": "7.105306"
+          }
+        }
+      }
+    },
+    "omitted-final-end": {
+      "metadata": {
+        "known_seconds": "30.583",
+        "duration_s": null,
+        "recorded_runs": 5,
+        "last_end_s": null,
+        "last_end_source": null,
+        "diagnoses": [
+          "repeated-text",
+          "unmapped-text"
+        ],
+        "measured": {}
+      },
+      "probe": {
+        "known_seconds": "36.266163265",
+        "duration_s": "36.266163265",
+        "recorded_runs": 5,
+        "last_end_s": "7.048163265",
+        "last_end_source": "measured",
+        "diagnoses": [
+          "repeated-text",
+          "unmapped-text"
+        ],
+        "measured": {
+          "EPUB/audio/ch1.mp3": {
+            "codec": "mp3",
+            "profile": "unknown",
+            "sample_rate": 22050,
+            "decoded_samples": 644258,
+            "duration_s": "29.218049887",
+            "stream_duration_s": "29.283265"
+          },
+          "EPUB/audio/ch2.mp3": {
+            "codec": "mp3",
+            "profile": "unknown",
+            "sample_rate": 22050,
+            "decoded_samples": 155412,
+            "duration_s": "7.048163265",
+            "stream_duration_s": "7.105306"
+          }
+        }
+      }
+    },
+    "clip-past-audio": {
+      "metadata": {
+        "known_seconds": "38.218",
+        "duration_s": "38.218",
+        "recorded_runs": 5,
+        "last_end_s": "9",
+        "last_end_source": null,
+        "diagnoses": [
+          "repeated-text",
+          "unmapped-text",
+          "duration-mismatch",
+          "duration-mismatch"
+        ],
+        "measured": {}
+      },
+      "probe": {
+        "known_seconds": "30.583",
+        "duration_s": null,
+        "recorded_runs": 4,
+        "last_end_s": null,
+        "last_end_source": null,
+        "diagnoses": [
+          "repeated-text",
+          "unmapped-text",
+          "invalid-audio"
+        ],
+        "measured": {
+          "EPUB/audio/ch1.mp3": {
+            "codec": "mp3",
+            "profile": "unknown",
+            "sample_rate": 22050,
+            "decoded_samples": 644258,
+            "duration_s": "29.218049887",
+            "stream_duration_s": "29.283265"
+          },
+          "EPUB/audio/ch2.mp3": {
+            "codec": "mp3",
+            "profile": "unknown",
+            "sample_rate": 22050,
+            "decoded_samples": 155412,
+            "duration_s": "7.048163265",
+            "stream_duration_s": "7.105306"
+          }
+        }
+      }
+    },
+    "misdeclared-bytes": {
+      "metadata": {
+        "known_seconds": "36.266",
+        "duration_s": "36.266",
+        "recorded_runs": 5,
+        "last_end_s": "7.048",
+        "last_end_source": null,
+        "diagnoses": [
+          "repeated-text",
+          "unmapped-text"
+        ],
+        "measured": {}
+      },
+      "probe": {
+        "known_seconds": "29.218",
+        "duration_s": null,
+        "recorded_runs": 3,
+        "last_end_s": null,
+        "last_end_source": null,
+        "diagnoses": [
+          "repeated-text",
+          "unmapped-text",
+          "invalid-audio",
+          "invalid-audio"
+        ],
+        "measured": {
+          "EPUB/audio/ch1.mp3": {
+            "codec": "mp3",
+            "profile": "unknown",
+            "sample_rate": 22050,
+            "decoded_samples": 644258,
+            "duration_s": "29.218049887",
+            "stream_duration_s": "29.283265"
+          },
+          "EPUB/audio/ch2.mp3": {
+            "error": "FFprobe could not decode the declared audio stream"
+          }
+        }
+      }
+    }
+  }
+}

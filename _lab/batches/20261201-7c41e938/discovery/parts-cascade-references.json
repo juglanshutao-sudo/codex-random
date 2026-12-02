@@ -1,0 +1,26 @@
+[
+  {
+    "repo": "odoo/odoo",
+    "path": "addons/mrp/models/mrp_bom.py",
+    "url": "https://github.com/odoo/odoo/blob/HEAD/addons/mrp/models/mrp_bom.py",
+    "blob_sha": "da45f4cf6923fd0379d68d3d4d78520ac241d70b",
+    "inspected": "GitHub connector returned opening lines",
+    "observation": "数据模型源码定义 BOM、批量和计量单位。"
+  },
+  {
+    "repo": "frappe/erpnext",
+    "path": "erpnext/manufacturing/doctype/bom/bom.py",
+    "url": "https://github.com/frappe/erpnext/blob/HEAD/erpnext/manufacturing/doctype/bom/bom.py",
+    "blob_sha": "88be9eb363fcb2c91e633715a93036bacf806c85",
+    "inspected": "GitHub connector returned opening lines",
+    "observation": "源码的 BOMTree 储存 exploded_qty，并为 BOM 递归留专门异常。"
+  },
+  {
+    "repo": "frePPLe/frepple",
+    "path": "README.md",
+    "url": "https://github.com/frePPLe/frepple/blob/HEAD/README.md",
+    "blob_sha": "b7c42ca1951f32de81b03d734489c2a2de5c4d01",
+    "inspected": "GitHub connector returned opening lines",
+    "observation": "README 明述电子表格难以规划多级生产，引入需求触发的计划、库存和瓶颈。"
+  }
+]

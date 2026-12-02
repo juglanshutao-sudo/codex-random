@@ -1,0 +1,14 @@
+# Brassbluff V3 independent follow-up
+Reviewed V3 9a01faaca24ec25f3d1249b04b01c25c732fc5ed. I first viewed desktop.png, mobile.png, mobile-inspected.png and desktop-debrief.png.
+
+## Visual closure
+The inspection action now sits immediately below the rival pouch, above Vouch and Challenge on mobile. Its adjacent text explains the two-seal match budget and that you retain the turn. Between the two 390px images the first rival die changes from a question mark to five pips and the seal balance falls from two to one while the same “Two ones” claim and both response buttons stay visible. The new debrief pairs required and counted values with a separately expandable explanation of what the player knew. The footer no longer repeats the losing sentence.
+
+## Independent play
+In touch-enabled Chromium at 390×844 I opened seed second-reading-112. The inspection button ended at y=558; Vouch began at y=772. Tapping one seal exposed one die, left the same claim active and kept Challenge enabled. A reload preserved the first inspection, and spending the second disabled inspection. I challenged and opened the debrief. With zero matching dice among my four, the chance of at least two matches in four unseen fair dice was 13.2%. Two observed nonmatches left just two unseen dice, so the estimate correctly became 1/36 or 2.8%. The footer differed from the settlement. I played on to “The Rook prevails,” exported the version-2 record, stepped through all 12 decisions, moved back and forward, restored that export, and loaded the V1 sample record. The legacy record ended with the expected original Rook victory. No JavaScript page errors occurred.
+
+## Independent policy probe
+On 250 fresh deterministic seeds, the Guildmaster opponent faced a player who opens with two of the first face in the player's hand, then follows one of three response rules. Against policy 1, always-vouch won 250/250, always-challenge won 0/250, and my evidence rule won 130/250. Against policy 2, those results were 35/250, 45/250 and 180/250. The evidence rule inspects when the private baseline truth probability lies strictly between .15 and .72 and calls true at .5 or higher. It spent 348 seals under policy 2. These results close the constant-vouch weakness on this seed family and fixture; other opponents and playing styles can produce different rates. Replacing the hidden player hand left the Rook's redacted input and fixed-stream decision unchanged across the same 250 starting positions. The game remains a local deterministic simulation.
+
+## Verdict
+The V1 mobile inspection and duplicate-settlement findings are closed. The debrief gives an independently checkable explanation of how limited information changed the estimate; versioned replay preserves a historical match across an actual policy change. No blocking issue in the exercised paths.

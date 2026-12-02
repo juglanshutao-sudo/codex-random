@@ -38,11 +38,24 @@ python folio.py check trial.json joint.svg
 
 Fit ratings are blocked, tight, snug, slip and loose. A blocked observation remains in the log. Choose a fit that admits the stock for a production pair. `--unit in` converts each input dimension by 25.4. Saved field names ending in `_mm` give absolute millimetres. Re-selecting another observation changes the saved compensation and the pair used for future exports. The original comb can still be checked. A busy record reports its sibling lock filename. After an interrupted process, verify that the writer has exited before clearing that lock. Record changes and sheet exports use atomic replacement.
 
+### Transfer a fit using repeated caliper readings
+
+A fit test and a kerf measurement can come from different slots on the same sheet. Select the observation whose **feel** you want. Pass the IDs of dimensional observations from that same run to `--kerf-from`. The program subtracts each slot's own path width from its measured opening, saves every contributing ID and uses their median full kerf. The record retains each original opening and its source.
+
+```sh
+cp examples/repeated/trial.json /tmp/kerf-readings.json
+python folio.py select /tmp/kerf-readings.json 1 --kerf-from 2 3 4
+python folio.py pair /tmp/kerf-readings.json /tmp/kerf-transfer.svg --width 10
+python folio.py check /tmp/kerf-readings.json /tmp/kerf-transfer.svg
+```
+
+The illustrative readings imply 0.14, 0.16 and 0.20 mm full kerf. The chosen stock fit has a 2.80 mm slot path. At the median this gives −0.04 mm clearance against a 3.00 mm sheet. On a pair with a 10 mm finished tab the same nominal fit has a 9.80 mm slot path and 10.16 mm tab path. Varying the beam across the recorded range gives **−0.08 to +0.04 mm pair clearance**. The upper endpoint permits a gap. The checker reports the range for the uncut stock, the individual finished pieces and the pair. Geometry checks use the widest contributing beam. These ranges describe the supplied trials under the symmetric-cut model. Their endpoints are not statistical guarantees for the next cut. [Measurement record](examples/repeated/trial.json) · [Transfer sheet](examples/repeated/pair.svg) · [Computed range](evidence/v3-range.json)
+
 ### Read the geometry
 
 Let T be stock thickness, k full kerf and s slot path width. An ideal slot opens to s+k, while a cut tab of path width t finishes at t−k. Each face moves by k/2. The selected observation gives an effective finished clearance c=s+k−T. A new tab of nominal finished width W gets path width W+k. Its mating slot gets W+c−k. A negative c calls for interference. A qualitative fit carries the initial k estimate forward. Only a separate dimensional observation can refine k. Caliper accuracy, taper and material compression affect that inference.
 
-`check` validates Folio's original SVG against the record, checks the 1:1 page scale, reads the physical widths from the closed contour coordinates, measures the webs and checks the predicted mating clearance. SVGs transformed or resaved by another editor can require a new export. The blue engraving consists of paths, including every character, so a machine needs no matching font. The 20 mm gauge is an **engraved span**, independent of beam loss at a cut edge.
+`check` validates Folio's original SVG against the record, checks the 1:1 page scale, reads the physical widths from the closed contour coordinates, measures the webs and checks the predicted mating clearance. It measures the remaining material after the widest modeled cut, the clearance between the actual engraved vector strokes and the cut band, and the distance from the beam to the page edge. The pair check also measures the space between cut bands. A much larger revised beam can invalidate an earlier coupon. Start a fresh record with the refined kerf when that occurs. SVGs transformed or resaved by another editor can require a new export. The blue engraving consists of paths, including every character, so a machine needs no matching font. The 20 mm gauge is an **engraved span**, independent of beam loss at a cut edge.
 
 ![Mating test pieces rendered from their manufacturing SVG.](evidence/pair.png)
 
@@ -52,6 +65,7 @@ The record accepts sheet thicknesses of 0.2–30 mm, slot centerlines of 0.1–4
 
 ```sh
 python probe.py
+python tools/envelope.py
 python -m unittest discover -s tests -v
 sh examples/regenerate.sh /tmp/kerf-folio-new-demo
 inkscape examples/demo/comb.svg --export-filename=/tmp/kerf-folio-proof.pdf

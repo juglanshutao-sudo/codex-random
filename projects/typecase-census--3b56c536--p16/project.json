@@ -6,10 +6,41 @@
   "title": "Typecase Census",
   "category": "G",
   "mechanism": "Preferred Unicode sfnt cmap extraction, bounded exact minimum set cover, private scalar witnesses and independent exhaustive verification.",
-  "summary": "Select a minimum font bundle for a document and inspect missing scalars, byte digests and optional Ed25519-signed evidence.",
-  "status": "review_pending",
-  "version": "V1",
+  "summary": "Select a minimum font bundle, compare the first providers in a ranked fallback list, inspect missing scalars, and verify byte-bound signed evidence.",
+  "status": "已完成",
+  "version": "V3",
   "entry": "typecase.py",
-  "verify_argv": ["python3", "-B", "verify.py"],
-  "evidence": ["evidence/v0.json", "evidence/trials.csv", "evidence/installed-smoke.json", "evidence/trap-verification.json", "evidence/verification-v1.txt", "examples/trap.json", "examples/scalars.json", "examples/trap.ed25519", "examples/demo-public.pem", "docs/methods.md", "docs/iterations.md"]
+  "verify_argv": [
+    "python3",
+    "-B",
+    "verify.py"
+  ],
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/trials.csv",
+    "evidence/installed-smoke.json",
+    "evidence/trap-verification.json",
+    "evidence/verification-v1.txt",
+    "examples/trap.json",
+    "examples/scalars.json",
+    "examples/trap.ed25519",
+    "examples/demo-public.pem",
+    "docs/methods.md",
+    "docs/iterations.md",
+    "evidence/publication-retest.txt",
+    "evidence/verification-v2.txt",
+    "examples/ranked.json",
+    "evidence/ranked-orders.csv",
+    "evidence/ranked-verification.json",
+    "evidence/verification-v3.txt"
+  ],
+  "verified_commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "review": "reviews/README.md",
+  "reviews": [
+    "reviews/review_game_fonts/report.md",
+    "reviews/review_game_fonts/retest-715604eb.md"
+  ],
+  "demo": "examples/ranked.json",
+  "run": "README.md",
+  "core_mechanism": "从实际字体 cmap 求语料所需的最小字体集合，提供逐字符覆盖证据和可选签名。"
 }

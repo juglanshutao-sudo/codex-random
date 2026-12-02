@@ -15,6 +15,20 @@ python3 tower.py render examples/classroom.json rehearsal
 
 第一条命令验证五个 plain leads，共 60 次变换。第二条命令创建 rehearsal 目录，包含 rows.tsv、proof.json、touch.mid。输出目录的父目录需要存在，目标目录名称请选用尚未使用的名称。MIDI 可在支持标准 MIDI 的播放器或编曲软件中打开，实际音色取决于合成器。
 
+## 跟自己的钟排练
+
+可先打开 [6 号钟练习音频（MP3，68 秒）](examples/classroom/practice.mp3)。成品用 FluidSynth 2.4.4、TimGM6mb 1.3 将个人谱的 MIDI 合成为双声道 44.1 kHz，编码前统一提升 12 dB；回读 MP3 峰值为 −9.9 dBFS。
+
+听 [6 号钟练习 MIDI](examples/classroom/practice.mid)，同时打开 [6 号走位谱](examples/classroom/practice.tsv)。6 号用较响的钟琴声，其余五口钟保持较轻的管钟声。每遇到木鱼音，就按谱上的 `say` 喊出口令。第一个 single 提示在第 10 行第二击，此时先响的是 3 号钟，第二击是 1 号钟。你敲 6 号时排在第五位，紧随 2 号钟。第 12 行的 single 才改变段尾换位。
+
+导出另一口钟时替换最后一个参数。下面的命令生成普通排练三件套，外加 `practice.tsv` 和 `practice.mid`。
+
+```sh
+python3 tower.py render examples/classroom.json treble-rehearsal --follow 1
+```
+
+个人谱的 `place` 是本行自己的钟位，`movement` 写明比上行向前、向后或留位，`strike_after` 给出应紧跟的钟号。自己先敲时，这一栏显示“领头”。`say_place` 指全队喊令时刻在**该行第几击**，与自己的钟位分开记录。
+
 ## 改编触段
 
 从 [课堂输入](examples/classroom.json) 复制一份。将 touch 改为下面四项，先练习两个 plain 后接一个 bob，再重复这组三个 leads。
@@ -31,7 +45,7 @@ python3 tower.py render examples/classroom.json rehearsal
 | 输入项 | 约定 |
 | --- | --- |
 | title、stage | 标题，钟数 3–12。钟号依次为 1 至 9、0、E、T。 |
-| methods | 名称对应一个方法。pn 定义一个完整 lead，calls 为可选的口令名到单个末次变换的映射。 |
+| methods | 名称对应一个方法。pn 定义一个完整 lead，calls 为可选的口令名到单个末次变换的映射。announce 可为该方法指定喊令时机。 |
 | touch | 有序数组。每项包含 method，可选 call 和 repeat。默认值分别为 plain 与 1。 |
 | bpm | 每分钟四分音符数，范围 30–240，默认 90。每个四分音符含四个钟击间隔。 |
 | 名称与容量 | 名称最多 80 字符，首字符为文字、数字或下划线，其余还可用空格、句点、短横线。输入限 256 KiB、每方法记号 8192 字符、每作品 50000 次变换。 |
@@ -41,7 +55,8 @@ python3 tower.py render examples/classroom.json rehearsal
 - `x`、`X` 或 `-` 令相邻位置成对交换，适用于偶数钟。数字串表示该次保持不动的**位置**。例如六钟的 `14` 固定第 1、4 位，交换 2↔3、5↔6。
 - 可紧接交叉记号书写，也可用句点或空白隔开每次变换。留位按位次递增。若外侧剩下奇数个位置，自动补上第 1 位或最后一位。内部孤位会报错。
 - `x16x16x16,12` 将逗号前的半段正向执行，随后从倒数第二个变换倒放至开头，最后执行逗号后的单个变换。也接受相同含义的 `&x16x16x16,12`。完整写法为 `x16x16x16x16x16x12`。
-- 口令只替换该 lead 的最后一次变换。六钟 Plain Bob 的 bob 用 `14`，single 用 `1234`。谱上 call 列是变换**生效**的位置，指挥实际喊出口令通常更早。
+- 口令只替换该 lead 的最后一次变换。六钟 Plain Bob 的 bob 用 `14`，single 用 `1234`。谱上 call 列是变换**生效**的位置。方法上设置 `"announce":{"rows_before":2,"place":2}`，会在每个有口令的 lead 末行之前两行、该行的第二击生成喊令提示。例谱的 say 列分别在第 10、22、34 行出现。rows_before 可取 1 到 lead 长度减一，place 在 1 到钟数之间。时机由编排者根据方法指定；plain 和没有配置 announce 的方法仅输出正常钟音。
+- 普通 MIDI 将喊令写成 UTF-8 cue point 元事件（FF 07），支持的编辑器可查看其文字。个人练习 MIDI 还会在同一时刻敲一次 GM 高木鱼。所有口令共用此提示声，具体名称见个人谱。播放依赖播放器的 GM 音色支持。
 - 采用同钟数、相邻交换的静态方法子集。跳位、随行决定的动态方法、靠 calling position 自动找 lead、跨多个变换的口令、自动搜索配方和按整 extent 分组的真值规则均超出此方言。
 
 ### 如何读证明
@@ -62,9 +77,13 @@ python3 tower.py render examples/classroom.json rehearsal
 
 ```sh
 python3 -m unittest discover -s tests -v
-java tests/DecodeClassroom.java examples/classroom
+python3 tests/check_midi.py
 ```
 
-第二条是可选的 JDK 17+ 独立解码检查，用 Java Sound 读取真实 MIDI，逐音比较 222 组音符的音高、起音和止音 tick，并核对音色和速度。测试同时检查导出的三个文件与存档样例逐字节一致。参见 [阶段记录](evidence/stages.md)。
+第二条需要 JDK 17+，用 Java Sound 解码实际 SMF。普通谱校验 222 对音符与三次喊令 tick。个人谱另外用手写的相邻交换对重建 SBS 的所有行，核对 6 号的 37 行走位、音色和提示声；再取消预设改跟 1 号，确认整段没有喊令提示。Python 测试也从 CLI 重导五个文件与样例逐字节对照。参见 [阶段记录](evidence/stages.md)。
 
 项目负责人为 P09。notation.py 编译换位，tower.py 负责触段、证明与导出。源码、原创文档与生成的样例采用 [MIT 许可证](LICENSE)。引用网站的资料仍按原站条款使用。
+
+[独立评审、反例与复验记录](../_lab/batches/20261202-8fd9f3ac07/reviews/P09/)
+
+练习音轨使用 Tim Brechbill、David Bolton 的 TimGM6mb 音色库。Debian 将该 SF2 文件标注为 GPL-2；本目录随谱提供合成的 MP3。音色库可从 Debian 软件包取得。[Debian 音色库来源](https://packages.debian.org/source/stable/timgm6mb-soundfont)

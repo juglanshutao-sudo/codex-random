@@ -1,0 +1,13 @@
+work <RUN>
+新表	2 data records	76d0a7334e76d893aaaf4d66186213bb0b2d15ba9a65d7c5d7b087a80a97ea3d
+eu	1 data records	dfbf2affa234727c359b3d3dd43adbf9c1d12a746603391210b119f8d0b559ff
+empty	0 data records	b9a0d9c409f979ffe7e5f481ad6cd1727f006322c161fd5f1836f619c7a45836
+unified [['_source', '_record', '_line_start', '_line_end', 'station', 'reading', 'unused'], ['新表', '2', '2', '5', '00012', '００４', ''], ['新表', '3', '6', '6', '45', '', ''], ['eu', '2', '2', '2', 'München', '01,1', '']]
+all three byte-identical; existing table refuses sheet-provenance: [Errno 17] File exists: '<RUN>/tmpwc8m0294' -> '<RUN>/table.csv'
+corruption sheet-provenance: merged table digest mismatch
+all shipped Palmer originals equal
+W06-1 long field 131073 restored, exported and traced
+without originals {'source': '新表', 'filename': '例-03.txt', 'record': 2, 'physical_lines': [2, 5], 'source_sha256': '76d0a7334e76d893aaaf4d66186213bb0b2d15ba9a65d7c5d7b087a80a97ea3d', 'columns': [{'header': '測量', 'field': 'station', 'value': '00012'}, {'header': 'raw', 'field': 'reading', 'value': '００４'}, {'header': 'memo', 'field': None, 'value': 'a\r\nb\rc\nd'}], 'absent_fields': ['unused']}
+header only sheet-provenance: source 'empty' contains only a header
+tampered sheet-provenance: merged table digest mismatch
+V1 archive trace <V1>/bundle.zip

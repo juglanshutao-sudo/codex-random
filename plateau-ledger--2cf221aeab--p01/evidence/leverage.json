@@ -1,0 +1,94 @@
+{
+  "protocol": "station-influence/1",
+  "tolerance": 1e-12,
+  "station_count": 4,
+  "ranking": [
+    {
+      "deleted": 1.0,
+      "removed_observations": 1,
+      "original_pool": [
+        1.0,
+        2.0
+      ],
+      "maximum_displacement": 4.0,
+      "maximum_within_tolerance": true,
+      "tied_maximum": false,
+      "local_maximum_displacement": 2.0,
+      "local_maximum_error": 2.0,
+      "changed_survivors": 2,
+      "outside_original_pool": 1,
+      "furthest_steps": 1
+    },
+    {
+      "deleted": 2.0,
+      "removed_observations": 1,
+      "original_pool": [
+        1.0,
+        2.0
+      ],
+      "maximum_displacement": 3.5,
+      "maximum_within_tolerance": false,
+      "tied_maximum": false,
+      "local_maximum_displacement": 1.0,
+      "local_maximum_error": 2.5,
+      "changed_survivors": 2,
+      "outside_original_pool": 1,
+      "furthest_steps": 1,
+      "survivors": [
+        {
+          "x": 0.0,
+          "before": 2.0,
+          "after": 2.0,
+          "local": 2.0,
+          "signed_change": 0.0
+        },
+        {
+          "x": 1.0,
+          "before": 4.0,
+          "after": 7.5,
+          "local": 5.0,
+          "signed_change": 3.5
+        },
+        {
+          "x": 3.0,
+          "before": 5.0,
+          "after": 7.5,
+          "local": 5.0,
+          "signed_change": 2.5
+        }
+      ]
+    },
+    {
+      "deleted": 0.0,
+      "removed_observations": 1,
+      "original_pool": [
+        0.0,
+        0.0
+      ],
+      "maximum_displacement": 0.0,
+      "maximum_within_tolerance": false,
+      "tied_maximum": false,
+      "local_maximum_displacement": 0.0,
+      "local_maximum_error": 0.0,
+      "changed_survivors": 0,
+      "outside_original_pool": 0,
+      "furthest_steps": 0
+    },
+    {
+      "deleted": 3.0,
+      "removed_observations": 1,
+      "original_pool": [
+        3.0,
+        3.0
+      ],
+      "maximum_displacement": 0.0,
+      "maximum_within_tolerance": false,
+      "tied_maximum": false,
+      "local_maximum_displacement": 0.0,
+      "local_maximum_error": 0.0,
+      "changed_survivors": 0,
+      "outside_original_pool": 0,
+      "furthest_steps": 0
+    }
+  ]
+}

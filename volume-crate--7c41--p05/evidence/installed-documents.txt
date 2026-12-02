@@ -1,0 +1,13 @@
+Input is three installed Debian copyright documents. The original payload stays on this machine.
+/usr/share/doc/gzip/copyright 02c197fa26ad056ed2382bb8c3e6323d47edfda4539f727b4ab3f4dbf64ac413
+/usr/share/doc/grep/copyright 42d9b4d610396b1e8d1303dcb9487af3f5a2d2709623cf03a04cf76acdf6c5e3
+/usr/share/doc/sed/copyright 719320e425e8e6da53a55e0fcfa2f2ed9b1332cea16abd65321bd651b2a88568
+$ plan source plan.json --capacity 9642 --reserve 512 --unit 512
+{"charged_bytes": [8704, 5120], "files": 3, "operation": "plan", "volumes": 2}
+$ pack plan.json source set
+{"charged_bytes": [8704, 5120], "files": 3, "operation": "pack", "volumes": 2}
+$ verify plan.json set
+{"charged_bytes": [8704, 5120], "files": 3, "operation": "verify", "volumes": 2}
+$ restore plan.json set restored
+{"charged_bytes": [8704, 5120], "files": 3, "operation": "restore", "volumes": 2}
+All three recovered documents are byte-for-byte identical.

@@ -10,7 +10,7 @@
     "fold-sequence and selected punch witness plates"
   ],
   "entrypoint": "python press.py scores/moth-hour.json proof/moth-hour",
-  "status": "V3 owner verified, independent review tracked separately",
+  "status": "研发及独立复验通过",
   "purpose": "A paper-art edition in which viewers can trace a single folded cut into its unfolded repeats.",
   "demo": "editions/moth-hour/print.svg",
   "evidence": [
@@ -23,5 +23,13 @@
     "evidence/tidal-comb.png",
     "evidence/tidal-witness.png",
     "editions/tidal-comb/trace.json"
-  ]
+  ],
+  "batch_id": "20261201-c7149f02",
+  "core_mechanism": "以多边形半平面反射追踪叠层来源，反演每个针孔穿透的原始位置并排印",
+  "review": "docs/independent-review/README.md",
+  "reviewed_source_commit": "0da87be38e7495130b42a6cb8e27ce3ba0ae632b",
+  "reviewers": [
+    "/root/visual_release"
+  ],
+  "version": "3.0"
 }

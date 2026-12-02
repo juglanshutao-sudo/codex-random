@@ -1,0 +1,2045 @@
+{
+  "split": "test",
+  "order": 3,
+  "sources": [
+    "gnupg2"
+  ],
+  "total": {
+    "cases": 660,
+    "strict_first_correct": 360,
+    "rank1_text_correct": 660,
+    "accepted": 556,
+    "accepted_correct": 556,
+    "alias_sets": 46
+  },
+  "per_encoding": {
+    "utf-8": {
+      "cases": 240,
+      "strict_first_correct": 240,
+      "rank1_text_correct": 240,
+      "accepted": 217,
+      "accepted_correct": 217
+    },
+    "cp1252": {
+      "cases": 60,
+      "strict_first_correct": 60,
+      "rank1_text_correct": 60,
+      "accepted": 22,
+      "accepted_correct": 22,
+      "alias_sets": 22
+    },
+    "iso8859-1": {
+      "cases": 60,
+      "strict_first_correct": 60,
+      "rank1_text_correct": 60,
+      "accepted": 22,
+      "accepted_correct": 22,
+      "alias_sets": 22
+    },
+    "cp1251": {
+      "cases": 60,
+      "strict_first_correct": 0,
+      "rank1_text_correct": 60,
+      "accepted": 59,
+      "accepted_correct": 59
+    },
+    "koi8-r": {
+      "cases": 60,
+      "strict_first_correct": 0,
+      "rank1_text_correct": 60,
+      "accepted": 59,
+      "accepted_correct": 59
+    },
+    "shift_jis": {
+      "cases": 60,
+      "strict_first_correct": 0,
+      "rank1_text_correct": 60,
+      "accepted": 60,
+      "accepted_correct": 60
+    },
+    "euc_jp": {
+      "cases": 60,
+      "strict_first_correct": 0,
+      "rank1_text_correct": 60,
+      "accepted": 60,
+      "accepted_correct": 60,
+      "alias_sets": 2
+    },
+    "gbk": {
+      "cases": 60,
+      "strict_first_correct": 0,
+      "rank1_text_correct": 60,
+      "accepted": 57,
+      "accepted_correct": 57
+    }
+  },
+  "incompatible": {},
+  "decisions": {
+    "decided/在受测候选中领先": 510,
+    "review/区分性字节太少": 99,
+    "equivalent/领先译文对应多个编码标签": 46,
+    "review/最佳候选也超出模型熟悉范围": 5
+  },
+  "errors_and_reviews": [
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "expired: %s",
+      "source_text": "expirée : %s",
+      "bytes": "6578706972e965a03a202573",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 4.11249,
+        "preview": "expirée\\xa0: %s"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "expired: %s",
+      "source_text": "expirée : %s",
+      "bytes": "6578706972e965a03a202573",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 4.11249,
+        "preview": "expirée\\xa0: %s"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "No audit log entries.",
+      "source_text": "Aucune entrée de journal d'audit.",
+      "bytes": "417563756e6520656e7472c3a965206465206a6f75726e616c20642761756469742e",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 3.30394,
+        "preview": "Aucune entrée de journal d'audit."
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "No audit log entries.",
+      "source_text": "Aucune entrée de journal d'audit.",
+      "bytes": "417563756e6520656e7472e965206465206a6f75726e616c20642761756469742e",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.39706,
+        "preview": "Aucune entrée de journal d'audit."
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "No audit log entries.",
+      "source_text": "Aucune entrée de journal d'audit.",
+      "bytes": "417563756e6520656e7472e965206465206a6f75726e616c20642761756469742e",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.39706,
+        "preview": "Aucune entrée de journal d'audit."
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "|COMPONENT|check options",
+      "source_text": "|COMPOSANT|vérifier les options",
+      "bytes": "7c434f4d504f53414e547c76c3a9726966696572206c6573206f7074696f6e73",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 6.07278,
+        "preview": "|COMPOSANT|vérifier les options"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "|COMPONENT|check options",
+      "source_text": "|COMPOSANT|vérifier les options",
+      "bytes": "7c434f4d504f53414e547c76e9726966696572206c6573206f7074696f6e73",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 6.14047,
+        "preview": "|COMPOSANT|vérifier les options"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "|COMPONENT|check options",
+      "source_text": "|COMPOSANT|vérifier les options",
+      "bytes": "7c434f4d504f53414e547c76e9726966696572206c6573206f7074696f6e73",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 6.14047,
+        "preview": "|COMPOSANT|vérifier les options"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "allow presetting passphrase",
+      "source_text": "permettre de préconfigurer la phrase secrète",
+      "bytes": "7065726d6574747265206465207072e9636f6e66696775726572206c61207068726173652073656372e87465",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 3.45917,
+        "preview": "permettre de préconfigurer la phrase secrète"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "allow presetting passphrase",
+      "source_text": "permettre de préconfigurer la phrase secrète",
+      "bytes": "7065726d6574747265206465207072e9636f6e66696775726572206c61207068726173652073656372e87465",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 3.45917,
+        "preview": "permettre de préconfigurer la phrase secrète"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "Yes, protection is not needed",
+      "source_text": "Oui, aucune protection n'est nécessaire",
+      "bytes": "4f75692c20617563756e652070726f74656374696f6e206e27657374206ec3a96365737361697265",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 3.09465,
+        "preview": "Oui, aucune protection n'est nécessaire"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Yes, protection is not needed",
+      "source_text": "Oui, aucune protection n'est nécessaire",
+      "bytes": "4f75692c20617563756e652070726f74656374696f6e206e27657374206ee96365737361697265",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.15107,
+        "preview": "Oui, aucune protection n'est nécessaire"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "Yes, protection is not needed",
+      "source_text": "Oui, aucune protection n'est nécessaire",
+      "bytes": "4f75692c20617563756e652070726f74656374696f6e206e27657374206ee96365737361697265",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.15107,
+        "preview": "Oui, aucune protection n'est nécessaire"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Do you really want to revoke this subkey? (y/N) ",
+      "source_text": "Voulez-vous vraiment révoquer cette sous-clef ? (o/N) ",
+      "bytes": "566f756c657a2d766f757320767261696d656e742072e9766f7175657220636574746520736f75732d636c6566a03f20286f2f4e2920",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 4.79879,
+        "preview": "Voulez-vous vraiment révoquer cette sous-clef\\xa0? (o/N) "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "Do you really want to revoke this subkey? (y/N) ",
+      "source_text": "Voulez-vous vraiment révoquer cette sous-clef ? (o/N) ",
+      "bytes": "566f756c657a2d766f757320767261696d656e742072e9766f7175657220636574746520736f75732d636c6566a03f20286f2f4e2920",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 4.79879,
+        "preview": "Voulez-vous vraiment révoquer cette sous-clef\\xa0? (o/N) "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "check whether a dirmngr is running",
+      "source_text": "vérifier si une instance de dirmngr fonctionne",
+      "bytes": "76c3a972696669657220736920756e6520696e7374616e6365206465206469726d6e677220666f6e6374696f6e6e65",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 3.24845,
+        "preview": "vérifier si une instance de dirmngr fonctionne"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "check whether a dirmngr is running",
+      "source_text": "vérifier si une instance de dirmngr fonctionne",
+      "bytes": "76e972696669657220736920756e6520696e7374616e6365206465206469726d6e677220666f6e6374696f6e6e65",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 3.283,
+        "preview": "vérifier si une instance de dirmngr fonctionne"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "check whether a dirmngr is running",
+      "source_text": "vérifier si une instance de dirmngr fonctionne",
+      "bytes": "76e972696669657220736920756e6520696e7374616e6365206465206469726d6e677220666f6e6374696f6e6e65",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 3.283,
+        "preview": "vérifier si une instance de dirmngr fonctionne"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "check global configuration file",
+      "source_text": "vérifier le fichier de configuration globale",
+      "bytes": "76c3a9726966696572206c65206669636869657220646520636f6e66696775726174696f6e20676c6f62616c65",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 2.53671,
+        "preview": "vérifier le fichier de configuration globale"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "check global configuration file",
+      "source_text": "vérifier le fichier de configuration globale",
+      "bytes": "76e9726966696572206c65206669636869657220646520636f6e66696775726174696f6e20676c6f62616c65",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 2.57612,
+        "preview": "vérifier le fichier de configuration globale"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "check global configuration file",
+      "source_text": "vérifier le fichier de configuration globale",
+      "bytes": "76e9726966696572206c65206669636869657220646520636f6e66696775726174696f6e20676c6f62616c65",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 2.57612,
+        "preview": "vérifier le fichier de configuration globale"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "|FPR|OCSP response signed by FPR",
+      "source_text": "|EMPR|réponse OCSP signée par EMPR",
+      "bytes": "7c454d50527c72e9706f6e7365204f435350207369676ee9652070617220454d5052",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 6.42025,
+        "preview": "|EMPR|réponse OCSP signée par EMPR"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "|FPR|OCSP response signed by FPR",
+      "source_text": "|EMPR|réponse OCSP signée par EMPR",
+      "bytes": "7c454d50527c72e9706f6e7365204f435350207369676ee9652070617220454d5052",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 6.42025,
+        "preview": "|EMPR|réponse OCSP signée par EMPR"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "Options controlling the configuration",
+      "source_text": "Options contrôlant la configuration",
+      "bytes": "4f7074696f6e7320636f6e7472c3b46c616e74206c6120636f6e66696775726174696f6e",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 2.87419,
+        "preview": "Options contrôlant la configuration"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Options controlling the configuration",
+      "source_text": "Options contrôlant la configuration",
+      "bytes": "4f7074696f6e7320636f6e7472f46c616e74206c6120636f6e66696775726174696f6e",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 2.84293,
+        "preview": "Options contrôlant la configuration"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "Options controlling the configuration",
+      "source_text": "Options contrôlant la configuration",
+      "bytes": "4f7074696f6e7320636f6e7472f46c616e74206c6120636f6e66696775726174696f6e",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 2.84293,
+        "preview": "Options contrôlant la configuration"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "load a CRL into the dirmngr",
+      "source_text": "charger une liste de rév. de cert. dans dirmngr",
+      "bytes": "6368617267657220756e65206c697374652064652072c3a9762e20646520636572742e2064616e73206469726d6e6772",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 3.24828,
+        "preview": "charger une liste de rév. de cert. dans dirmngr"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "load a CRL into the dirmngr",
+      "source_text": "charger une liste de rév. de cert. dans dirmngr",
+      "bytes": "6368617267657220756e65206c697374652064652072e9762e20646520636572742e2064616e73206469726d6e6772",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.36359,
+        "preview": "charger une liste de rév. de cert. dans dirmngr"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "load a CRL into the dirmngr",
+      "source_text": "charger une liste de rév. de cert. dans dirmngr",
+      "bytes": "6368617267657220756e65206c697374652064652072e9762e20646520636572742e2064616e73206469726d6e6772",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.36359,
+        "preview": "charger une liste de rév. de cert. dans dirmngr"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "verify the PIN and list all data",
+      "source_text": "vérifier le code personnel et afficher toutes les données",
+      "bytes": "76e9726966696572206c6520636f646520706572736f6e6e656c20657420616666696368657220746f75746573206c657320646f6e6ee96573",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.61136,
+        "preview": "vérifier le code personnel et afficher toutes les données"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "verify the PIN and list all data",
+      "source_text": "vérifier le code personnel et afficher toutes les données",
+      "bytes": "76e9726966696572206c6520636f646520706572736f6e6e656c20657420616666696368657220746f75746573206c657320646f6e6ee96573",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.61136,
+        "preview": "vérifier le code personnel et afficher toutes les données"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "sh-style command output",
+      "source_text": "sortie de commandes à la sh",
+      "bytes": "736f7274696520646520636f6d6d616e64657320c3a0206c61207368",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 2.9537,
+        "preview": "sortie de commandes à la sh"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "sh-style command output",
+      "source_text": "sortie de commandes à la sh",
+      "bytes": "736f7274696520646520636f6d6d616e64657320e0206c61207368",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 3.01549,
+        "preview": "sortie de commandes à la sh"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "sh-style command output",
+      "source_text": "sortie de commandes à la sh",
+      "bytes": "736f7274696520646520636f6d6d616e64657320e0206c61207368",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 3.01549,
+        "preview": "sortie de commandes à la sh"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "This is a revocation certificate for the OpenPGP key:",
+      "source_text": "Ceci est un certificat de révocation pour la clef OpenPGP :",
+      "bytes": "436563692065737420756e20636572746966696361742064652072e9766f636174696f6e20706f7572206c6120636c6566204f70656e504750a03a",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 3.81877,
+        "preview": "Ceci est un certificat de révocation pour la clef OpenPGP\\xa0:"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "This is a revocation certificate for the OpenPGP key:",
+      "source_text": "Ceci est un certificat de révocation pour la clef OpenPGP :",
+      "bytes": "436563692065737420756e20636572746966696361742064652072e9766f636174696f6e20706f7572206c6120636c6566204f70656e504750a03a",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 3.81877,
+        "preview": "Ceci est un certificat de révocation pour la clef OpenPGP\\xa0:"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "show user-supplied notations during signature verification",
+      "source_text": "utiliser les notations fournies par l'utilisateur en vérifiant les signatures",
+      "bytes": "7574696c69736572206c6573206e6f746174696f6e7320666f75726e69657320706172206c277574696c6973617465757220656e2076c3a972696669616e74206c6573207369676e617475726573",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 2.75159,
+        "preview": "utiliser les notations fournies par l'utilisateur en vérifiant les signatures"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "show user-supplied notations during signature verification",
+      "source_text": "utiliser les notations fournies par l'utilisateur en vérifiant les signatures",
+      "bytes": "7574696c69736572206c6573206e6f746174696f6e7320666f75726e69657320706172206c277574696c6973617465757220656e2076e972696669616e74206c6573207369676e617475726573",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.80019,
+        "preview": "utiliser les notations fournies par l'utilisateur en vérifiant les signatures"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "show user-supplied notations during signature verification",
+      "source_text": "utiliser les notations fournies par l'utilisateur en vérifiant les signatures",
+      "bytes": "7574696c69736572206c6573206e6f746174696f6e7320666f75726e69657320706172206c277574696c6973617465757220656e2076e972696669616e74206c6573207369676e617475726573",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.80019,
+        "preview": "utiliser les notations fournies par l'utilisateur en vérifiant les signatures"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "run /subst on startup",
+      "source_text": "exécuter /subst au démarrage",
+      "bytes": "6578e96375746572202f73756273742061752064e96d617272616765",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 4.27775,
+        "preview": "exécuter /subst au démarrage"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "run /subst on startup",
+      "source_text": "exécuter /subst au démarrage",
+      "bytes": "6578e96375746572202f73756273742061752064e96d617272616765",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 4.27775,
+        "preview": "exécuter /subst au démarrage"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "Enter email addresses",
+      "source_text": "Entrez l'adresse électronique",
+      "bytes": "456e7472657a206c276164726573736520c3a96c656374726f6e69717565",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 3.08864,
+        "preview": "Entrez l'adresse électronique"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Enter email addresses",
+      "source_text": "Entrez l'adresse électronique",
+      "bytes": "456e7472657a206c276164726573736520e96c656374726f6e69717565",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.18312,
+        "preview": "Entrez l'adresse électronique"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "Enter email addresses",
+      "source_text": "Entrez l'adresse électronique",
+      "bytes": "456e7472657a206c276164726573736520e96c656374726f6e69717565",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.18312,
+        "preview": "Entrez l'adresse électronique"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "data hash algorithm: %s",
+      "source_text": "algorithme de hachage de données : %s",
+      "bytes": "616c676f726974686d65206465206861636861676520646520646f6e6ee96573a03a202573",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.5979,
+        "preview": "algorithme de hachage de données\\xa0: %s"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "data hash algorithm: %s",
+      "source_text": "algorithme de hachage de données : %s",
+      "bytes": "616c676f726974686d65206465206861636861676520646520646f6e6ee96573a03a202573",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.5979,
+        "preview": "algorithme de hachage de données\\xa0: %s"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "run the Assuan server given on the command line",
+      "source_text": "exécuter le serveur Assuan donné en ligne de commande",
+      "bytes": "6578e96375746572206c6520736572766575722041737375616e20646f6e6ee920656e206c69676e6520646520636f6d6d616e6465",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 3.14613,
+        "preview": "exécuter le serveur Assuan donné en ligne de commande"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "run the Assuan server given on the command line",
+      "source_text": "exécuter le serveur Assuan donné en ligne de commande",
+      "bytes": "6578e96375746572206c6520736572766575722041737375616e20646f6e6ee920656e206c69676e6520646520636f6d6d616e6465",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 3.14613,
+        "preview": "exécuter le serveur Assuan donné en ligne de commande"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "armor header: ",
+      "source_text": "en-tête d'armure : ",
+      "bytes": "656e2d74ea746520642761726d757265a03a20",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 5.03196,
+        "preview": "en-tête d'armure\\xa0: "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "armor header: ",
+      "source_text": "en-tête d'armure : ",
+      "bytes": "656e2d74ea746520642761726d757265a03a20",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 5.03196,
+        "preview": "en-tête d'armure\\xa0: "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "list the contents of the CRL cache",
+      "source_text": "afficher le contenu du cache de la liste de révocations de certificat",
+      "bytes": "6166666963686572206c6520636f6e74656e75206475206361636865206465206c61206c697374652064652072c3a9766f636174696f6e732064652063657274696669636174",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 2.52652,
+        "preview": "afficher le contenu du cache de la liste de révocations de certificat"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "list the contents of the CRL cache",
+      "source_text": "afficher le contenu du cache de la liste de révocations de certificat",
+      "bytes": "6166666963686572206c6520636f6e74656e75206475206361636865206465206c61206c697374652064652072e9766f636174696f6e732064652063657274696669636174",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.59697,
+        "preview": "afficher le contenu du cache de la liste de révocations de certificat"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "list the contents of the CRL cache",
+      "source_text": "afficher le contenu du cache de la liste de révocations de certificat",
+      "bytes": "6166666963686572206c6520636f6e74656e75206475206361636865206465206c61206c697374652064652072e9766f636174696f6e732064652063657274696669636174",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.59697,
+        "preview": "afficher le contenu du cache de la liste de révocations de certificat"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Please enter the passphrase to protect the new PKCS#12 object.",
+      "source_text": "Veuillez entrer la phrase secrète pour protéger le nouvel objet PKCS#12.",
+      "bytes": "566575696c6c657a20656e74726572206c61207068726173652073656372e8746520706f75722070726f74e9676572206c65206e6f7576656c206f626a657420504b43532331322e",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 4.1368,
+        "preview": "Veuillez entrer la phrase secrète pour protéger le nouvel objet PKCS#12."
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "Please enter the passphrase to protect the new PKCS#12 object.",
+      "source_text": "Veuillez entrer la phrase secrète pour protéger le nouvel objet PKCS#12.",
+      "bytes": "566575696c6c657a20656e74726572206c61207068726173652073656372e8746520706f75722070726f74e9676572206c65206e6f7576656c206f626a657420504b43532331322e",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 4.1368,
+        "preview": "Veuillez entrer la phrase secrète pour protéger le nouvel objet PKCS#12."
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "[User ID not found]",
+      "source_text": "[identité introuvable]",
+      "bytes": "5b6964656e746974c3a920696e74726f757661626c655d",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 4.70951,
+        "preview": "[identité introuvable]"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "[User ID not found]",
+      "source_text": "[identité introuvable]",
+      "bytes": "5b6964656e746974e920696e74726f757661626c655d",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 4.79495,
+        "preview": "[identité introuvable]"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "[User ID not found]",
+      "source_text": "[identité introuvable]",
+      "bytes": "5b6964656e746974e920696e74726f757661626c655d",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 4.79495,
+        "preview": "[identité introuvable]"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "usage: %s [options] ",
+      "source_text": "utilisation : %s [options] ",
+      "bytes": "7574696c69736174696f6ec2a03a202573205b6f7074696f6e735d20",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 3.82196,
+        "preview": "utilisation\\xa0: %s [options] "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "usage: %s [options] ",
+      "source_text": "utilisation : %s [options] ",
+      "bytes": "7574696c69736174696f6ea03a202573205b6f7074696f6e735d20",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1251",
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.92081,
+        "preview": "utilisation\\xa0: %s [options] "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "usage: %s [options] ",
+      "source_text": "utilisation : %s [options] ",
+      "bytes": "7574696c69736174696f6ea03a202573205b6f7074696f6e735d20",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1251",
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.92081,
+        "preview": "utilisation\\xa0: %s [options] "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "Key available at: ",
+      "source_text": "Clef disponible sur : ",
+      "bytes": "436c656620646973706f6e69626c6520737572c2a03a20",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 3.65957,
+        "preview": "Clef disponible sur\\xa0: "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Key available at: ",
+      "source_text": "Clef disponible sur : ",
+      "bytes": "436c656620646973706f6e69626c6520737572a03a20",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1251",
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.78623,
+        "preview": "Clef disponible sur\\xa0: "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "Key available at: ",
+      "source_text": "Clef disponible sur : ",
+      "bytes": "436c656620646973706f6e69626c6520737572a03a20",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1251",
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.78623,
+        "preview": "Clef disponible sur\\xa0: "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "|audit-log-result|Skipped",
+      "source_text": "|audit-log-result|Ignoré",
+      "bytes": "7c61756469742d6c6f672d726573756c747c49676e6f72c3a9",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 6.9184,
+        "preview": "|audit-log-result|Ignoré"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "|audit-log-result|Skipped",
+      "source_text": "|audit-log-result|Ignoré",
+      "bytes": "7c61756469742d6c6f672d726573756c747c49676e6f72e9",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 7.19698,
+        "preview": "|audit-log-result|Ignoré"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "|audit-log-result|Skipped",
+      "source_text": "|audit-log-result|Ignoré",
+      "bytes": "7c61756469742d6c6f672d726573756c747c49676e6f72e9",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 7.19698,
+        "preview": "|audit-log-result|Ignoré"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "self-signed certificate has a BAD signature",
+      "source_text": "certificat autosigné avec une mauvaise signature",
+      "bytes": "63657274696669636174206175746f7369676ec3a9206176656320756e65206d61757661697365207369676e6174757265",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 3.13328,
+        "preview": "certificat autosigné avec une mauvaise signature"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "self-signed certificate has a BAD signature",
+      "source_text": "certificat autosigné avec une mauvaise signature",
+      "bytes": "63657274696669636174206175746f7369676ee9206176656320756e65206d61757661697365207369676e6174757265",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 3.15337,
+        "preview": "certificat autosigné avec une mauvaise signature"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "self-signed certificate has a BAD signature",
+      "source_text": "certificat autosigné avec une mauvaise signature",
+      "bytes": "63657274696669636174206175746f7369676ee9206176656320756e65206d61757661697365207369676e6174757265",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 3.15337,
+        "preview": "certificat autosigné avec une mauvaise signature"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Please enter name of data file: ",
+      "source_text": "Entrez le nom du fichier de données : ",
+      "bytes": "456e7472657a206c65206e6f6d206475206669636869657220646520646f6e6ee96573a03a20",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.53049,
+        "preview": "Entrez le nom du fichier de données\\xa0: "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "Please enter name of data file: ",
+      "source_text": "Entrez le nom du fichier de données : ",
+      "bytes": "456e7472657a206c65206e6f6d206475206669636869657220646520646f6e6ee96573a03a20",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.53049,
+        "preview": "Entrez le nom du fichier de données\\xa0: "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "show preferred keyserver URLs during signature verification",
+      "source_text": "montrer les URL des serveurs de clefs favoris en vérifiant les signatures",
+      "bytes": "6d6f6e74726572206c65732055524c2064657320736572766575727320646520636c656673206661766f72697320656e2076c3a972696669616e74206c6573207369676e617475726573",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 3.35562,
+        "preview": "montrer les URL des serveurs de clefs favoris en vérifiant les signatures"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "show preferred keyserver URLs during signature verification",
+      "source_text": "montrer les URL des serveurs de clefs favoris en vérifiant les signatures",
+      "bytes": "6d6f6e74726572206c65732055524c2064657320736572766575727320646520636c656673206661766f72697320656e2076e972696669616e74206c6573207369676e617475726573",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.41384,
+        "preview": "montrer les URL des serveurs de clefs favoris en vérifiant les signatures"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "show preferred keyserver URLs during signature verification",
+      "source_text": "montrer les URL des serveurs de clefs favoris en vérifiant les signatures",
+      "bytes": "6d6f6e74726572206c65732055524c2064657320736572766575727320646520636c656673206661766f72697320656e2076e972696669616e74206c6573207369676e617475726573",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.41384,
+        "preview": "montrer les URL des serveurs de clefs favoris en vérifiant les signatures"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "Signature %d",
+      "source_text": "Signature %d",
+      "bytes": "5369676e6174757265c2a02564",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 4.345,
+        "preview": "Signature\\xa0%d"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Signature %d",
+      "source_text": "Signature %d",
+      "bytes": "5369676e6174757265a02564",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1251",
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 4.59866,
+        "preview": "Signature\\xa0%d"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "Signature %d",
+      "source_text": "Signature %d",
+      "bytes": "5369676e6174757265a02564",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1251",
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 4.59866,
+        "preview": "Signature\\xa0%d"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "select subkey N",
+      "source_text": "sélectionner la sous-clef N",
+      "bytes": "73c3a96c656374696f6e6e6572206c6120736f75732d636c6566204e",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 3.1811,
+        "preview": "sélectionner la sous-clef N"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "select subkey N",
+      "source_text": "sélectionner la sous-clef N",
+      "bytes": "73e96c656374696f6e6e6572206c6120736f75732d636c6566204e",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.21913,
+        "preview": "sélectionner la sous-clef N"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "select subkey N",
+      "source_text": "sélectionner la sous-clef N",
+      "bytes": "73e96c656374696f6e6e6572206c6120736f75732d636c6566204e",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.21913,
+        "preview": "sélectionner la sous-clef N"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "do not update the trustdb after import",
+      "source_text": "ne pas mettre à jour la base de confiance après l'importation",
+      "bytes": "6e6520706173206d657474726520e0206a6f7572206c61206261736520646520636f6e6669616e636520617072e873206c27696d706f72746174696f6e",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.62564,
+        "preview": "ne pas mettre à jour la base de confiance après l'importation"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "do not update the trustdb after import",
+      "source_text": "ne pas mettre à jour la base de confiance après l'importation",
+      "bytes": "6e6520706173206d657474726520e0206a6f7572206c61206261736520646520636f6e6669616e636520617072e873206c27696d706f72746174696f6e",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.62564,
+        "preview": "ne pas mettre à jour la base de confiance après l'importation"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Features: ",
+      "source_text": "Fonctionnalités : ",
+      "bytes": "466f6e6374696f6e6e616c6974e973a03a20",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.89415,
+        "preview": "Fonctionnalités\\xa0: "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "Features: ",
+      "source_text": "Fonctionnalités : ",
+      "bytes": "466f6e6374696f6e6e616c6974e973a03a20",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.89415,
+        "preview": "Fonctionnalités\\xa0: "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "Do you really want to delete this key? (y/N) ",
+      "source_text": "Voulez-vous vraiment supprimer cette clef ? (o/N) ",
+      "bytes": "566f756c657a2d766f757320767261696d656e74207375707072696d657220636574746520636c6566c2a03f20286f2f4e2920",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 4.57002,
+        "preview": "Voulez-vous vraiment supprimer cette clef\\xa0? (o/N) "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Do you really want to delete this key? (y/N) ",
+      "source_text": "Voulez-vous vraiment supprimer cette clef ? (o/N) ",
+      "bytes": "566f756c657a2d766f757320767261696d656e74207375707072696d657220636574746520636c6566a03f20286f2f4e2920",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1251",
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 4.59076,
+        "preview": "Voulez-vous vraiment supprimer cette clef\\xa0? (o/N) "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "Do you really want to delete this key? (y/N) ",
+      "source_text": "Voulez-vous vraiment supprimer cette clef ? (o/N) ",
+      "bytes": "566f756c657a2d766f757320767261696d656e74207375707072696d657220636574746520636c6566a03f20286f2f4e2920",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1251",
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 4.59076,
+        "preview": "Voulez-vous vraiment supprimer cette clef\\xa0? (o/N) "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "Enter the notation: ",
+      "source_text": "Entrez la notation : ",
+      "bytes": "456e7472657a206c61206e6f746174696f6ec2a03a20",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 2.93249,
+        "preview": "Entrez la notation\\xa0: "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Enter the notation: ",
+      "source_text": "Entrez la notation : ",
+      "bytes": "456e7472657a206c61206e6f746174696f6ea03a20",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1251",
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.0266,
+        "preview": "Entrez la notation\\xa0: "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "Enter the notation: ",
+      "source_text": "Entrez la notation : ",
+      "bytes": "456e7472657a206c61206e6f746174696f6ea03a20",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1251",
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.0266,
+        "preview": "Entrez la notation\\xa0: "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "Sign it? (y/N) ",
+      "source_text": "Faut-il la signer ? (o/N) ",
+      "bytes": "466175742d696c206c61207369676e6572c2a03f20286f2f4e2920",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 6.0193,
+        "preview": "Faut-il la signer\\xa0? (o/N) "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Sign it? (y/N) ",
+      "source_text": "Faut-il la signer ? (o/N) ",
+      "bytes": "466175742d696c206c61207369676e6572a03f20286f2f4e2920",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1251",
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 5.93694,
+        "preview": "Faut-il la signer\\xa0? (o/N) "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "Sign it? (y/N) ",
+      "source_text": "Faut-il la signer ? (o/N) ",
+      "bytes": "466175742d696c206c61207369676e6572a03f20286f2f4e2920",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1251",
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 5.93694,
+        "preview": "Faut-il la signer\\xa0? (o/N) "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Enter passphrase: ",
+      "source_text": "Entrez la phrase secrète : ",
+      "bytes": "456e7472657a206c61207068726173652073656372e87465a03a20",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 4.14981,
+        "preview": "Entrez la phrase secrète\\xa0: "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "Enter passphrase: ",
+      "source_text": "Entrez la phrase secrète : ",
+      "bytes": "456e7472657a206c61207068726173652073656372e87465a03a20",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 4.14981,
+        "preview": "Entrez la phrase secrète\\xa0: "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "register a smartcard",
+      "source_text": "enregistrer une carte à puce",
+      "bytes": "656e72656769737472657220756e6520636172746520c3a02070756365",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 3.06455,
+        "preview": "enregistrer une carte à puce"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "register a smartcard",
+      "source_text": "enregistrer une carte à puce",
+      "bytes": "656e72656769737472657220756e6520636172746520e02070756365",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 3.10726,
+        "preview": "enregistrer une carte à puce"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "register a smartcard",
+      "source_text": "enregistrer une carte à puce",
+      "bytes": "656e72656769737472657220756e6520636172746520e02070756365",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 3.10726,
+        "preview": "enregistrer une carte à puce"
+      }
+    },
+    {
+      "lang": "ru",
+      "encoding": "cp1251",
+      "original": "[  full  ]",
+      "source_text": "[   полное   ]",
+      "bytes": "5b202020efeeebedeee52020205d",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "最佳候选也超出模型熟悉范围",
+      "first": {
+        "encodings": [
+          "cp1251"
+        ],
+        "score_profile": "ru/cp1251",
+        "bits_per_byte": 7.58838,
+        "preview": "[   полное   ]"
+      }
+    },
+    {
+      "lang": "ru",
+      "encoding": "koi8-r",
+      "original": "[  full  ]",
+      "source_text": "[   полное   ]",
+      "bytes": "5b202020d0cfcccecfc52020205d",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "最佳候选也超出模型熟悉范围",
+      "first": {
+        "encodings": [
+          "koi8-r"
+        ],
+        "score_profile": "ru/koi8-r",
+        "bits_per_byte": 7.48475,
+        "preview": "[   полное   ]"
+      }
+    },
+    {
+      "lang": "zh_CN",
+      "encoding": "gbk",
+      "original": "|FPR|OCSP response signed by FPR",
+      "source_text": "|FPR|OCSP 响应由 FPR 签名",
+      "bytes": "7c4650527c4f43535020cfecd3a6d3c92046505220c7a9c3fb",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "最佳候选也超出模型熟悉范围",
+      "first": {
+        "encodings": [
+          "gbk"
+        ],
+        "score_profile": "zh_CN/gbk",
+        "bits_per_byte": 8.31027,
+        "preview": "|FPR|OCSP 响应由 FPR 签名"
+      }
+    },
+    {
+      "lang": "zh_CN",
+      "encoding": "gbk",
+      "original": "|LEVEL|set the debugging level to LEVEL",
+      "source_text": "|LEVEL|设置调试级别至 LEVEL",
+      "bytes": "7c4c4556454c7cc9e8d6c3b5f7cad4bcb6b1f0d6c1204c4556454c",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "最佳候选也超出模型熟悉范围",
+      "first": {
+        "encodings": [
+          "gbk"
+        ],
+        "score_profile": "zh_CN/gbk",
+        "bits_per_byte": 7.45596,
+        "preview": "|LEVEL|设置调试级别至 LEVEL"
+      }
+    },
+    {
+      "lang": "zh_CN",
+      "encoding": "gbk",
+      "original": "|audit-log-result|Skipped",
+      "source_text": "|audit-log-result|已跳过",
+      "bytes": "7c61756469742d6c6f672d726573756c747cd2d1ccf8b9fd",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "最佳候选也超出模型熟悉范围",
+      "first": {
+        "encodings": [
+          "gbk"
+        ],
+        "score_profile": "zh_CN/gbk",
+        "bits_per_byte": 7.62571,
+        "preview": "|audit-log-result|已跳过"
+      }
+    }
+  ]
+}

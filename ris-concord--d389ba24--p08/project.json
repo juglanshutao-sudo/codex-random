@@ -1,0 +1,54 @@
+{
+  "project_id": "20261201-d389ba24-P08",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "path": "ris-concord--d389ba24--p08",
+  "title": "引文异本",
+  "category": "C",
+  "purpose": "在两个书目来源之间审定重复引文并保留字段出处",
+  "main_user_action": "审计两组 RIS 记录重复和元数据冲突",
+  "core_mechanism": "以 DOI 或题名、作者和年份提议跨库重复项，人工批准后逐字段选择来源，导出前预览间接合并。",
+  "inputs_outputs": "RIS→候选、裁决、导出RIS",
+  "technology": "Python 标准库、RIS 与 JSON",
+  "keywords": [
+    "文献去重",
+    "RIS",
+    "字段出处"
+  ],
+  "run": "python concord.py preview examples/crossref.ris examples/variant.ris examples/approved.json",
+  "demo": "evidence/export/merged.ris",
+  "review": "reviews/final.md",
+  "review_sources": [
+    "reviews/A.md"
+  ],
+  "version": "V3",
+  "source_commit": "61afe625692af72ea6b0cd543125c3253c0c5e91",
+  "status": "完成",
+  "research": false,
+  "demand": true,
+  "quota": {
+    "research": false,
+    "demand": true,
+    "basis": "Zotero 和 revtools 有发现、筛查重复引文的工作流程。用 PRISMA 2020 的 Crossref RIS 和一个自制异本生成一条记录，可查到每个字段来自哪份输入。",
+    "evidence": [
+      "README.md",
+      "examples/crossref.ris",
+      "evidence/export/audit.json"
+    ]
+  },
+  "evidence": [
+    "evidence/export/audit.json",
+    "evidence/export/merged.ris",
+    "evidence/preview.json",
+    "evidence/scan/candidates.json",
+    "evidence/scan/decisions.json",
+    "evidence/tests-v3.txt",
+    "evidence/tests.txt",
+    "README.md",
+    "examples/crossref.ris"
+  ],
+  "limitations": "只比对左右两库，拼写变体、跨语种题名及同库重复可能漏检。",
+  "demand_evidence": "README.md",
+  "audience": "系统综述文献管理员"
+}

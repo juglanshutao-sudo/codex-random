@@ -1,0 +1,58 @@
+{
+  "board": "XXX.XX",
+  "components": [
+    {
+      "start": 1,
+      "length": 3,
+      "g": 3
+    },
+    {
+      "start": 5,
+      "length": 2,
+      "g": 2
+    }
+  ],
+  "xor": 1,
+  "options": [
+    {
+      "start": 1,
+      "count": 1,
+      "next_xor": 0
+    },
+    {
+      "start": 1,
+      "count": 2,
+      "next_xor": 3
+    },
+    {
+      "start": 2,
+      "count": 1,
+      "next_xor": 2
+    },
+    {
+      "start": 2,
+      "count": 2,
+      "next_xor": 3
+    },
+    {
+      "start": 3,
+      "count": 1,
+      "next_xor": 0
+    },
+    {
+      "start": 5,
+      "count": 1,
+      "next_xor": 2
+    },
+    {
+      "start": 5,
+      "count": 2,
+      "next_xor": 3
+    },
+    {
+      "start": 6,
+      "count": 1,
+      "next_xor": 2
+    }
+  ]
+}
