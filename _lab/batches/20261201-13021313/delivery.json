@@ -251,12 +251,16 @@
       "title": "工期约束证书",
       "category": "G",
       "owner": "/root/p16",
-      "status": "V1 已冻结，独立评审与修正中",
+      "status": "研发与独立复验通过，等待主分支整合",
       "exploration": false,
-      "reviews": [],
-      "tested_commit": null,
-      "source_commit": "669c736af2abf3d3a4b1e8ce3b0ff4ae359eea73",
-      "evidence": "README.md"
+      "reviews": [
+        "reviews/final.md",
+        "reviews/ordinary.md"
+      ],
+      "tested_commit": "728b69d60db18598452c76cf28b6c63f5f4e0875",
+      "source_commit": "728b69d60db18598452c76cf28b6c63f5f4e0875",
+      "evidence": "evidence/v3-demo.txt",
+      "demand_evidence": "evidence/sources.md"
     }
   },
   "integration": {}

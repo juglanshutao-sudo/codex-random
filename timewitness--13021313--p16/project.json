@@ -5,8 +5,8 @@
   "category": "G",
   "purpose": "Check event schedules, derive tight windows and pinpoint contradictory named requirements.",
   "core_mechanism": "Integer simple temporal network, labelled Bellman–Ford cycles, reweighted shortest paths and independent report replay.",
-  "status": "V3 release candidate",
-  "version": "V3",
+  "status": "研发与独立复验通过，批次分支待整合",
+  "version": "3.0",
   "keywords": [
     "simple temporal network",
     "difference constraints",
@@ -17,5 +17,6 @@
   "directory": "timewitness--13021313--p16",
   "run": "timewitness.py",
   "demo": "demo.sh",
-  "review": "reviews/ordinary.md"
+  "review": "reviews/final.md",
+  "source_commit": "728b69d60db18598452c76cf28b6c63f5f4e0875"
 }
