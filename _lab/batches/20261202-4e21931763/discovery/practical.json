@@ -1,0 +1,317 @@
+[
+  {
+    "slug": "wading-section",
+    "title": "涉水测流断面复算簿",
+    "category": "C",
+    "purpose": "让水文观测员把带距岸桩号、垂线水深和点流速的手记复算为可逐站追溯的流量签审单。",
+    "action": "导入 CSV 并指定英制或 SI、左或右岸起测、零深岸或直壁端点；修正来源行后重算，交接逐垂线面积和流量表。",
+    "mechanism": "开放水道 midsection：内部站宽取前后站距差的一半，岸端取相邻半距。可用 0.6 深单点或 0.2/0.8 双点平均得到有符号法向流速；逐段宽×深×法向均速再求和。输出反流及大份额子区证据。",
+    "io": "断面元数据 JSON 与按垂线/采样深度的 CSV → 带站号、边界、观测引用和中间量的 CSV、汇总 JSON 与可打印断面图。",
+    "difference": [
+      "已读 wellhead-compass--60acf055--p06/README.md，由井旁两路绝对压力序列配对计算水柱高度。这里按空间测站的有符号流速与子区面积核算开放断面体积流量。",
+      "已读 rollover-gauge--a91b87--p02/README.md，以回卷计数器和时间速率上界反演历史用量。这里交付一次断面的实际分项积分。"
+    ],
+    "hurdles": [
+      "直壁有非零端深与端速，坡岸零深，逆向走测不应把速度方向也反转。",
+      "两点法漏一个观测不能退算成零；有反流或净流量近零时分项比例须说明分母。"
+    ],
+    "unknown": "材料中实测表的显示位数能否逐项重现仪器舍入，在重复站与大份额警报下复算误差多大。",
+    "check": "视觉转录并二次对照 USGS 图2A或2B中可辨识的原始站；按原样标缺失，不采用网页自动OCR当真值。另建独立不等距手算断面与反向走测，比较每段和总和。",
+    "conditions": [
+      "可重开原始表重新导出同样的中间量；原始行数、错误站号和端点处理均可追查。",
+      "更正某条内部垂线位置时，受影响的相邻宽度随之更新；空速、非单调站距退出并定位；单位转换后净流量一致。"
+    ],
+    "refs": [
+      {
+        "title": "USGS Techniques and Methods 3–A8",
+        "url": "https://pubs.usgs.gov/tm/tm3-a8/tm3a8.pdf",
+        "observed": "图1划分界线，图2A–B为机械表与ADV已填记录；第37–38页要求在离站前完成流量复核。",
+        "adopt": "逐站留观察、均速、面积及流量",
+        "checked": "2026-12-02"
+      },
+      {
+        "title": "USBR Water Measurement Manual §10.15",
+        "url": "https://www.usbr.gov/tsc/techreferences/mands/wmm/chap10_15.html",
+        "observed": "逐垂线定义至相邻中点的范围，给出站位前后标记。",
+        "adopt": "独立核算边宽",
+        "checked": "2026-12-02"
+      },
+      {
+        "title": "SonTek FlowTracker 手册",
+        "url": "https://www.uvm.edu/bwrl/lab_docs/manuals/Flow_Tracker_Manual.pdf#page=44",
+        "observed": "Open Water Calculations 将站宽、站面积、站速、站流量和总量逐级相乘、求和。",
+        "adopt": "导出中间量，供独立对标",
+        "checked": "2026-12-02"
+      }
+    ],
+    "demand": {
+      "url": "https://pubs.usgs.gov/of/2010/1263/pdf/ofr2010-1263.pdf#page=17",
+      "observed": "USGS质量计划要求 SWAMI 表内保存原始深度和速度、截面面积、总流量；记录编算与复核人员均需检查野外手记。",
+      "inference": "导入开放字段并逐站复算，可让没有同型号仪器软件的复核人定位差异。",
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "slug": "wardrobe-track",
+    "title": "后台换装人手排班",
+    "category": "C",
+    "purpose": "让剧场服装主管在联排换装点与演员上下场时间确定后，算出足以走完全部固定提示的人手，并向每个岗位发运行单。",
+    "action": "输入每次换装的起止 cue、侧台和所需协助人数，测量后台点位间步行时间；求最少同时配备的服装工，修改走位再生成个人单和差异。",
+    "mechanism": "将固定窗口任务拆为同时需求的岗位节点，在前一任务结束加可达路程不迟于后一任务开始时连 DAG 边；二分图匹配求最少路径覆盖，回放每条工作路线，给出匹配与缺员下界。",
+    "io": "带成本的有向后台通行图、带演员/换装地点/件名和人数的 CSV、演出版本 → 每岗按时序的打印页、走时与缓冲表、排班 JSON。",
+    "difference": [
+      "已读 wing-preset--228c491e5f--p07/README.md，其输入已有保管人与实体交接，输出道具副本下落和复位。新工具求的是服装工连续行走的可行最小配置，包含两人协作和走时；服装件只作为任务提示。",
+      "已读 rehearsal-sides--18dc73--p11/README.md，按 Fountain 场号与角色抽取对白排练单，新工具输出按联排时钟和后台距离计算的分工。"
+    ],
+    "hurdles": [
+      "工作区间不重叠仍可能赶不到下一侧台；不同方向步行耗时与封闭通道必须分别处理。",
+      "一位演员同一次换装需要两人时同一工作轨道不能重复充当两岗；缺员须给出可核验下界。"
+    ],
+    "unknown": "小剧场的微小走时变更何时会使按最早开始的贪心分工多用一人。",
+    "check": "独立穷举小排练表的所有小组分配，对比最少轨道；构造不同侧台、零余量、双人同时换装的原始样本，在新版本封一条走廊并验证人数及差异。",
+    "conditions": [
+      "固定正时长任务，人员同质，入场前可预置。演出期间不引入未建模的岗位胜任差异。",
+      "每个任务岗位恰被覆盖一次，任何连续任务均有足够走时；输出可在纸上直接依 cue、演员、衣件、侧台执行。"
+    ],
+    "refs": [
+      {
+        "title": "University of Northern Iowa 剧场手册",
+        "url": "https://chas.uni.edu/sites/default/files/inline-uploads/production_handbook_as_of_3-19.pdf#page=42",
+        "observed": "第42页要求逐项记下谁、何时、何地、使用哪些衣件，并反复排练快速换装。",
+        "adopt": "输入字段与修订流程",
+        "checked": "2026-12-02"
+      },
+      {
+        "title": "IATSE Local 470 衣装工手册",
+        "url": "https://www.ia470.com/wardrobe/need-to-know.pdf#page=5",
+        "observed": "第9节说明每人有独有、顺序执行的工作轨道；更换任务由主管批准。",
+        "adopt": "将方案编号锁定，逐人输出",
+        "checked": "2026-12-02"
+      },
+      {
+        "title": "Southern Illinois University 舞台手册",
+        "url": "https://theateranddance.siu.edu/_common/documents/manuals/production-handbook.pdf#page=67",
+        "observed": "快速换装时服装工须携带全部相关衣件，建议人员可用时两边侧台都有服装工。",
+        "adopt": "输出有侧台标记的执行单及两地移动间隙",
+        "checked": "2026-12-02"
+      }
+    ],
+    "demand": {
+      "url": "https://chas.uni.edu/sites/default/files/inline-uploads/production_handbook_as_of_3-19.pdf#page=42",
+      "observed": "服装主管需随着变动维护整部戏的换装清单、地点和协助人员；正式彩排需处理人员冲突。",
+      "inference": "在给定走位时间和任务区间时，自动算出可行最小人手能在彩排前找出人手冲突。",
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "slug": "pressure-fit",
+    "title": "建筑气密试验曲线复核",
+    "category": "C",
+    "purpose": "让建筑能源审核员从鼓风门多点读数重算建筑在50 Pa下的漏风量与每小时换气次数，检验改造前后两场报告是否可比。",
+    "action": "导入风量与压差表、体积、方向和基线；选择压力数据为原始或已校正，风量需是转为包络条件的数值。分别拟合正压、负压与改造前后场次，查看改动单点的影响。",
+    "mechanism": "有符号原始压差减零流量基线，按方向检验后取绝对值；在对数域回归 log Q = log C + n log |ΔP|，恢复 Q50、ACH50、每点残差和逐点剔除影响量。已校正路径保留输入来源防止重复补偿。",
+    "io": "元数据 JSON 加 Pa、cfm 或 L/s/m³/h 的 CSV → 分场次参数、残差 CSV、曲线图、50Pa范围内插或外推标志和打印报告。",
+    "difference": [
+      "已读 helium-cup--68f0cdf3--p06/README.md，以等温双腔压力循环求固体骨架体积。这里拟合建筑包络压差与流量关系。",
+      "已读 wellhead-compass--60acf055--p06/README.md，由独立气压序列计算井中水柱高度。这里的基准是同一次试验零流量压差，输出50 Pa漏风曲线。"
+    ],
+    "hurdles": [
+      "仪器可能已经扣除基线或校正密度；把仪器风压代入建筑压差会给出貌似合理的错误输出。",
+      "高估或低估建筑体积直接影响 ACH50；内外压方向、单位和压差范围须在比较前核对。"
+    ],
+    "unknown": "有风条件下某一测点的影响能否超过数据舍入导致的差别，以及仅靠高压区拟合时50Pa外推敏感度。",
+    "check": "DTU附录F 2011-08-08负压实测12点，含原始/修正风量列与基线平均值；独立复算每点误差和输出参数，对合成 n=0.65 数据做无噪声回归。",
+    "conditions": [
+      "单压差或负风量明确报错；逆转符号方向或混用 Qr 和 Qenv 时不给合并结论。",
+      "单位切换后 Q50/ACH50 一致，输入是否已扣基线可从导出回推。公布实测与报告差值和来源显示误差，不做认证声明。"
+    ],
+    "refs": [
+      {
+        "title": "RESNET 380 correction calculations",
+        "url": "https://www.resnet.us/wp-content/uploads/Blower-Door-Test-Correction-Calculation-Procedures.pdf",
+        "observed": "多点用无权重对数线性回归；风机测量风量和包络风量有不同校正阶段，建筑压差要校基线。",
+        "adopt": "明确输入物理量与拟合方法",
+        "checked": "2026-12-02"
+      },
+      {
+        "title": "The Energy Conservatory TECTITE v4",
+        "url": "https://www.energyconservatory.com/wp-content/uploads/2014/07/tectite_manual_ver_4.0.pdf#page=19",
+        "observed": "手动输入面板区分建筑压差、风机压差、流量和前后基线；结果页呈现 C、n、相关系数、CFM50 和 ACH50。",
+        "adopt": "相同单位和栏目对标",
+        "checked": "2026-12-02"
+      },
+      {
+        "title": "DTU实测报告附录F",
+        "url": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/5767056/Blue.pdf#page=60",
+        "observed": "12级负压；-10.9到-58.0Pa，修正风量118.9到440.1 L/s；并列原始列、前后基线与误差列。",
+        "adopt": "选取获得授权公开报告中的事实数值，注明原页，用于实测回归复核",
+        "checked": "2026-12-02"
+      }
+    ],
+    "demand": {
+      "url": "https://retrotec.com/blog/fantestic-manual-test/",
+      "observed": "厂商手工录入流程要求按每个试验压力记录，支持多场次、正负压及改造前后比较，完成后导出 Word 或 Excel。",
+      "inference": "表格复核工具可为手工记录提供独立曲线，并定位异常点导致的前后比较差异。",
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "slug": "lane-draw",
+    "title": "游泳预赛分组排道簿",
+    "category": "C",
+    "purpose": "让泳赛编排员把同池长、同项目的报名成绩变成已冻结的分组与泳道表，并可解释同分抽签及名单修订。",
+    "action": "导入报名 CSV 与泳道配置，录入官方抽签顺序或生成可重放的同分抽签。生成预赛出发单，另存撤回/修订版与前版的名单差异。",
+    "mechanism": "按百分秒和无报名成绩组排序；依项目距离、组数、最少初始组人数选择循环编组数和早组填充，并按池型从中间向外分道；持久化同分抽签顺序和每次行号。",
+    "io": "名单/报名时间 CSV、赛事版本、池型与种子 → 冻结抽签 JSON、每组打印出发单、变更 CSV。",
+    "difference": [
+      "已读 berger-desk--af1d--p05/README.md，根据 Berger 赛表排轮及黑白棋、计算成绩，这里同一组选手并行比赛，以预赛时间逐组排道。",
+      "已读 control-splits--c792--p07/README.md，由已完赛的 IOF XML 计算实际分段排名；这里编制比赛开始前的出发位置、抽签及修订。"
+    ],
+    "hurdles": [
+      "400、800、1500米循环分组数与短项不同；8/10道池道号与中间优先序不同。",
+      "同分或无成绩组本身无唯一顺序；须保留抽签且把撤回后空道与主动重排分成独立修订操作。"
+    ],
+    "unknown": "国际出发单中的未报名成绩和同分人员在未公布抽签及撤回日志时，能验证到哪一层。",
+    "check": "以新加坡2025第23项女子100自公开9组出发单和报名表对账；按当届规则回核可唯一确定的组/道，同分只核合法集合，并另测三人最小初始组规则与长距两组。",
+    "conditions": [
+      "输入数字零与无报名时间分别处理；单组、两组、三组、超三组覆盖。",
+      "每个有效选手恰有一个出发位置；正常重新打开冻结版不重新抽签；打印显示场次、项目、组、道、姓名和报名成绩。"
+    ],
+    "refs": [
+      {
+        "title": "World Aquatics 2026年11月规程",
+        "url": "https://resources.fina.org/fina/document/2026/11/26/a63658dd-6078-4ef8-ab2a-2da081347f6b/_2026-11-26_World-Aquatics_CR.pdf#page=58",
+        "observed": "第3节说明同成绩抽签、无成绩排后、按组数与距离循环分配，8道与10道赛事场景不同。",
+        "adopt": "规则版本进入项目文件",
+        "checked": "2026-12-02"
+      },
+      {
+        "title": "HY-TEK Meet Manager Seeding Basics",
+        "url": "https://hytek.active.com/user_guides_html/swmm8/seedingbasicsandtips.htm",
+        "observed": "8道优先 4/5/3/6/2/7/1/8，并警示重新编排会重复随机抽签、影响已打印出发单。",
+        "adopt": "冻结并重放抽签排序",
+        "checked": "2026-12-02"
+      },
+      {
+        "title": "OMEGA世锦赛第23项公开出发单",
+        "url": "https://www.omegatiming.com/File/00011900010201EC0101FFFFFFFFFF00.pdf",
+        "observed": "实表为9组。第4组从0到9编号，列报名时间、姓名与道号，最快进中道。",
+        "adopt": "抽取事实字段验证，排除相同时间但官方抽签未知的唯一性断言",
+        "checked": "2026-12-02"
+      }
+    ],
+    "demand": {
+      "url": "https://hytek.active.com/user_guides_html/swmm8/seedingbasicsandtips.htm",
+      "observed": "赛事编排软件明确指出重新编组会重新打乱同分选手，发放纸质出发单后会出现不一致。公开报名表能与打印的出发单交叉检查。",
+      "inference": "保存抽签与修订记录可避免无关同分人员因重新导出而被移动。",
+      "checked": "2026-12-02"
+    },
+    "sample": "https://www.omegatiming.com/File/0001190001FFFFFFFFFFFFFFFFFFFF20.pdf#page=67"
+  },
+  {
+    "slug": "yardstick-series",
+    "title": "混级帆船俱乐部积分台",
+    "category": "C",
+    "reserve": true,
+    "purpose": "让混合艇级俱乐部从艇号、实际圈数与完赛时间推导修正时间并复核系列积分。",
+    "action": "指定本季本地PY表、该轮是否采用平均圈，再导入圈数；跑完后修改一个艇次或处分，重新出每轮明细与系列榜。",
+    "mechanism": "同圈制 ET×1000/PN，平均圈制另乘最多圈数/实航圈数；显示指定时制舍入，平分并列名次分，按明示弃分规则和系列同分次序处理。",
+    "io": "编号清单、艇级PY、逐轮时间/圈数/状态 CSV、计分配置 → 修正时间账、逐轮分、被弃分轮及同分证据。",
+    "difference": [
+      "berger-desk--af1d--p05 用棋赛轮表配对和算分。这里只有实航时间、圈数和船级相对速度订正。",
+      "control-splits--c792--p07 计算同一场定向越野分段成绩；本题以俱乐部本地艇级系数和跨轮弃分为核心。"
+    ],
+    "hurdles": [
+      "并列判定须应用赛前指明的秒数舍入；多类处罚的可弃性不同。",
+      "各轮按不同PN修订时须保存当日系数版本，零圈、未出发和退赛与0秒不能混在一起。"
+    ],
+    "unknown": "接近秒级并列、固定弃分与非弃处罚同时出现时，细微源数据修订会改变多少名次。",
+    "check": "对俱乐部明文公式手算一场4圈和3圈的比赛，另用Sailwave系列样例核算多名并列的弃分、最近一轮次序。",
+    "conditions": [
+      "没有PY或实航圈数为零时报告行号；支持用户明示舍入与积分政策并导出。",
+      "相同原始记录和规则版本产生相同积分；明细复算总分不差一分。"
+    ],
+    "refs": [
+      {
+        "title": "RYA Portsmouth Yardstick",
+        "url": "https://www.rya.org.uk/racing/portsmouth-yardstick/",
+        "observed": "俱乐部按艇型与当地水域因素管理PY，用实航时间生成修正时间。",
+        "adopt": "固定本地系数表",
+        "checked": "2026-12-02"
+      },
+      {
+        "title": "CMYC赛会指示",
+        "url": "https://www.cmyc.co.uk/uploads/downloads/Policies_and_Documents/SAILING%20INSTRUCTIONS.pdf#page=4",
+        "observed": "第20节写明按实航和最多圈数换算；第17节说明有些处罚不可弃。",
+        "adopt": "明确按规则配置的弃分与圈数换算",
+        "checked": "2026-12-02"
+      },
+      {
+        "title": "Sailwave 使用手册 v16",
+        "url": "https://www.sailwave.com/download/sailwave/Sailwave_User_Guide-2025%20V16.pdf#page=77",
+        "observed": "Series tie resolution 先比有效最好成绩，再按最近成绩（包括弃分）分解系列平局。",
+        "adopt": "公布平局分解见证",
+        "checked": "2026-12-02"
+      }
+    ],
+    "demand": {
+      "url": "https://www.cmyc.co.uk/uploads/downloads/Policies_and_Documents/SAILING%20INSTRUCTIONS.pdf#page=4",
+      "observed": "俱乐部以平均圈时和PY编榜，按当地指示使用HalSail计分，列出资格分、例外和不得弃的处罚。",
+      "inference": "简小离线复算可帮助赛事秘书核验纸质终点记录与软件榜单。",
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "slug": "brew-ion-blend",
+    "title": "酿造用水矿物称量台",
+    "category": "C",
+    "reserve": true,
+    "purpose": "让小批量酿造者用两种源水和库存盐的限定称量步长配出目标离子区间，并列明无法同时满足的条件。",
+    "action": "输入源水报告、目标区间、水量、可用盐型和秤的分度，求可称量配方，锁定一个用量后再算并打印。",
+    "mechanism": "水量按体积分数混合，明确水合盐分子量，针对六种离子做质量守恒；对有界整数克数步长搜索最小加权区间违差，给出每种盐贡献和未达目标的最优残差。",
+    "io": "水质、目标和原料 JSON → 按水源升数、盐克数打印的配水单、每离子分项与上下限差额 CSV。",
+    "difference": [
+      "mix-ticket--7ef6--p06 依既定烘焙百分比生成秤量票，本题从多个离子目标反推并约束水与盐的用量。",
+      "kit-shortfall--7ef6--p08 解决BOM装配与料箱库存的最大流，无法从离子含量反求混配。"
+    ],
+    "hurdles": [
+      "不同水合态、硫酸根按硫或按SO4报告、硬度按CaCO3报告都易产生量纲错配。",
+      "一种盐贡献多个离子，称量步长与库存约束使某些目标不相容，必须解释残差且不可把连续理想解冒充可称量解。"
+    ],
+    "unknown": "以小型穷举为真值时，独立把连续解四舍五入与整数最优在多紧的目标区间开始分离。",
+    "check": "按协会每10 L加入1 g单盐的公开增量独立核算；对两个源水和两种盐的小例做全枚举；反例要求不能单独增加硫酸盐而保持钙镁全不变。",
+    "conditions": [
+      "先定源水报告单位和水合盐态；计算范围为离子质量守恒，无需预测pH或感官结果。",
+      "锁定或移除原料后重算可导出，打印称量单位准确，重开后残差一致。"
+    ],
+    "refs": [
+      {
+        "title": "Brewfather 配水工作流",
+        "url": "https://docs.brewfather.app/recipes/water-calculator",
+        "observed": "AUTO默认调石膏、氯化钙和硫酸镁；目标过紧时部分离子会达不到。",
+        "adopt": "提示不可达与可称量增量",
+        "checked": "2026-12-02"
+      },
+      {
+        "title": "Brewfather 水质档案",
+        "url": "https://docs.brewfather.app/profiles/water",
+        "observed": "水报告需统一为ppm；CaCO3当量和SO4-S需换算方能录入。",
+        "adopt": "显式记录每项报告的分析基准",
+        "checked": "2026-12-02"
+      },
+      {
+        "title": "美国酿酒者专题讲义",
+        "url": "https://cdn.homebrewersassociation.org/wp-content/uploads/2022/09/20162325/CollabHour_BrewingWaterAdjustment_Presentation.pdf#page=40",
+        "observed": "页面列出每10L加入1g各类盐后的多种离子增量，提供独立数量级检查。",
+        "adopt": "明确盐的化学式后核对镁盐/碳酸氢盐增量",
+        "checked": "2026-12-02"
+      }
+    ],
+    "demand": {
+      "url": "https://docs.brewfather.app/recipes/water-calculator",
+      "observed": "配水文档展示水量、水源、目标、自动调整以及自动结果达不到钙或硫酸盐目标后的手工微调。",
+      "inference": "带秤分度及各离子残差的离线方案可减少电子表格里来回取整的工作。",
+      "checked": "2026-12-02"
+    }
+  }
+]
