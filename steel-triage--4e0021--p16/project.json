@@ -11,7 +11,7 @@
   "inputs_outputs": "Open UCI labeled steel measurements and independent rows → trained model, review queue, model card and evaluation.",
   "project_path": "steel-triage--4e0021--p16",
   "status": "review_pending",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "keywords": [
     "steel",
     "multiclass",
@@ -33,7 +33,8 @@
     "evidence/replay-check.json",
     "evidence/v2-gate.json",
     "evidence/v3-subgroups.json",
-    "policy_audit.py"
+    "policy_audit.py",
+    "evidence/v3-grade.json"
   ],
   "review": [
     "reviews/independent.md",

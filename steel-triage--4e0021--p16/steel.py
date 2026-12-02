@@ -192,6 +192,9 @@ def predict(model, values):
     x = np.asarray(values,dtype=float)
     if x.shape != (27,) or not np.isfinite(x).all():
         raise ValueError("expected 27 finite numbers")
+    grade = (x[FEATURES.index("TypeOfSteel_A300")], x[FEATURES.index("TypeOfSteel_A400")])
+    if grade not in ((1, 0), (0, 1)):
+        raise ValueError(f"TypeOfSteel_A300 and TypeOfSteel_A400 must be (1,0) or (0,1); got ({grade[0]:g},{grade[1]:g})")
     for lower, upper in (("X_Minimum", "X_Maximum"), ("Y_Minimum", "Y_Maximum"),
                          ("Minimum_of_Luminosity", "Maximum_of_Luminosity")):
         lo, hi = x[FEATURES.index(lower)], x[FEATURES.index(upper)]

@@ -96,3 +96,14 @@ class Workflow(unittest.TestCase):
             self.assertTrue(subset)
             self.assertTrue(all(r["action"] == "defer" and float(r["top_probability"]) <= .95 for r in subset))
             self.assertLess(len(subset),len(rows))
+
+    def test_steel_grade_flags_require_a_single_valid_indicator(self):
+        with (self.out/"example.csv").open() as f:
+            row = next(csv.DictReader(f))
+        for pair in ((0,0),(1,1),(.5,.5),(2,-1)):
+            row["TypeOfSteel_A300"], row["TypeOfSteel_A400"] = pair
+            with self.assertRaisesRegex(ValueError, "TypeOfSteel_A300.*TypeOfSteel_A400"):
+                steel.predict(self.model,[float(row[name]) for name in steel.FEATURES])
+        for first in (0,1):
+            row["TypeOfSteel_A300"], row["TypeOfSteel_A400"] = first, 1-first
+            self.assertEqual(len(steel.predict(self.model,[float(row[k]) for k in steel.FEATURES])["ranking"]),7)
