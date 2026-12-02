@@ -6,7 +6,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from motif import evaluate, fit, predict, read_data
+from motif import evaluate, fit, predict, read_data, validate_model
 
 ROOT = Path(__file__).resolve().parent
 
@@ -34,6 +34,8 @@ def main():
     check = commands.add_parser("evaluate", help="fit on train, score every test row")
     check.add_argument("--out", type=Path)
     for command in (train, check):
+        command.add_argument("--phase", choices=["cyclic", "anchored"], default="cyclic",
+                             help="cyclic allows any starting tap; anchored preserves the marked downbeat")
         command.add_argument("--data", type=Path, default=ROOT / "data/samples.csv")
     probe = commands.add_parser("predict", help="predict from an exported model")
     probe.add_argument("--model", type=Path, default=ROOT / "model.json")
@@ -42,13 +44,14 @@ def main():
     try:
         if args.cmd == "predict":
             model = json.loads(args.model.read_text(encoding="utf-8"))
+            validate_model(model)
             output(predict(model, args.intervals))
         else:
             rows = read_data(args.data)
             if args.cmd == "train":
-                output(fit(rows), args.out)
+                output(fit(rows, args.phase), args.out)
             else:
-                output(evaluate(rows), args.out)
+                output(evaluate(rows, args.phase), args.out)
     except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
         parser.exit(2, f"motif: {exc}\n")
 
