@@ -128,6 +128,33 @@ with served() as url, sync_playwright() as pw, TemporaryDirectory() as temp:
     desk.locator('#panel').select_option('Front')
     desk.evaluate('window.scrollTo(0,0)')
     desk.screenshot(path=OUT/'stock.png',full_page=True)
+    desk.locator('#rotate').uncheck()
+    exact_stock=[]
+    for kerf in [0.02,0.05,0.21,0.30,0.24]:
+        width,height=136+kerf,96+kerf
+        desk.locator('#kerf').fill(str(kerf))
+        desk.locator('#stock-width').fill(str(width))
+        desk.locator('#stock-height').fill(str(height))
+        assert desk.locator('#download').is_enabled(), desk.locator('#stock-error').inner_text()
+        assert not desk.locator('#stock-error').is_visible()
+        exact_stock.append({'kerf':kerf,'width':width,'height':height,'status':desk.locator('#stock-status').inner_text()})
+        desk.locator('#stock-width').fill(str(width-.000001))
+        assert desk.locator('#download').is_disabled() and desk.locator('#stock-error').is_visible()
+        desk.locator('#stock-width').fill(str(width))
+    with desk.expect_download() as dl: desk.locator('#download').click()
+    exact_zip=Path(temp)/dl.value.suggested_filename
+    dl.value.save_as(exact_zip)
+    exact_faces=[]
+    with ZipFile(exact_zip) as archive, served(temp) as exported:
+        assert archive.testzip() is None
+        for name in archive.namelist():
+            assert Path(name).name==name
+            (Path(temp)/name).write_bytes(archive.read(name))
+            artifact.goto(exported+'/'+name)
+            assert artifact.locator('svg').get_attribute('width')=='136.24mm'
+            assert artifact.locator('svg').get_attribute('height')=='96.24mm'
+            exact_faces.extend(artifact.locator('path').evaluate_all('(ps)=>ps.map(p=>p.id)'))
+    assert sorted(exact_faces)==['back','base','front','left','lid','right']
     mobile=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1)
     mobile.goto(url)
     mobile.locator('#depth').fill('72')
@@ -147,4 +174,4 @@ with served() as url, sync_playwright() as pw, TemporaryDirectory() as temp:
     mobile.screenshot(path=OUT/'mobile-stock.png',full_page=True)
     assert not errors, errors
     browser.close()
-    print(json.dumps({'desktop':'1400x900','mobile':'390x844','errors':errors,'restored':True,'reopened':survey,'precision_fixture':edge_report,'zip_crc_verified':True,'reopened_stock_sheets':files},indent=2))
+    print(json.dumps({'desktop':'1400x900','mobile':'390x844','errors':errors,'restored':True,'reopened':survey,'precision_fixture':edge_report,'zip_crc_verified':True,'reopened_stock_sheets':files,'exact_stock':exact_stock,'exact_fit_reopened_faces':exact_faces},indent=2))

@@ -1,7 +1,17 @@
 import {bounds,checkResolution,format} from './sheet.mjs';
 
 const margin=5, gap=8;
-const collides=(a,b)=>a.x < b.x+b.w+gap && b.x < a.x+a.w+gap && a.y < b.y+b.h+gap && b.y < a.y+a.h+gap;
+// A cut extent subtracts two compensated coordinates; placing it and adding
+// the margin introduces more rounding. Treat only binary roundoff as equality.
+function exceeds(value, limit) {
+  const rounding=4*Number.EPSILON*Math.max(1,Math.abs(value),Math.abs(limit));
+  return value-limit>rounding;
+}
+
+function collides(a,b) {
+  return exceeds(b.x+b.w+gap,a.x) && exceeds(a.x+a.w+gap,b.x)
+      && exceeds(b.y+b.h+gap,a.y) && exceeds(a.y+a.h+gap,b.y);
+}
 
 function slotOnPage(page, orientations) {
   const placed=page.placements;
@@ -9,7 +19,7 @@ function slotOnPage(page, orientations) {
   const ys=[...new Set([margin,...placed.map(b=>b.y+b.h+gap)])].sort((a,b)=>a-b);
   for(const y of ys)for(const x of xs)for(const orientation of orientations){
     const candidate={x,y,...orientation};
-    if(x+candidate.w>page.width-margin || y+candidate.h>page.height-margin)continue;
+    if(exceeds(x+candidate.w,page.width-margin) || exceeds(y+candidate.h,page.height-margin))continue;
     if(!placed.some(b=>collides(candidate,b)))return candidate;
   }
 }
