@@ -1,0 +1,20 @@
+{
+  "version": "1.0",
+  "outer_radius": 1.0,
+  "cells": [32, 64],
+  "shapes": ["single","double"],
+  "width_sigma_cells": [0.65, 1.35],
+  "double_separation_cells": [2, 4, 8],
+  "noise_peak_fractions": [0.0, 0.01, 0.05],
+  "seeds": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+  "fine_cells_per_coarse": 32,
+  "lambdas": [0.0,0.02,0.06,0.2,1.0],
+  "primary_lambda": 0.06,
+  "strong_lambda": 1.0,
+  "peak_tolerance_cells": 1,
+  "min_peak_gap_cells": 2,
+  "min_valley_drop_fraction": 0.2,
+  "H1": "At 5% noise for single shells of width 1.35 cells, require mean paired RMSE(primary minus baseline) < 0 on each grid.",
+  "H2": "At 1% noise for double shells of width 0.65 cells at separation 4, require resolved fraction(strong) < fraction(baseline) on each grid.",
+  "replication": "Zero-noise rows repeat the same deterministic projection; use seeds as paired replicates only within a nonzero-noise condition. Use the same vector across noise/shape/method for each (N,seed)."
+}
