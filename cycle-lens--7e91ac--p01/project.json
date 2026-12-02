@@ -18,7 +18,7 @@
   "version": "V3",
   "status": "研发验收通过",
   "demo": "coverage.png",
-  "run": "python3 -B -m unittest -v",
+  "run": "python3 -B study.py audit --out evidence",
   "review": "reviews/README.md",
   "research": true,
   "demand_evidence": false,
