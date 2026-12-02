@@ -1,0 +1,24 @@
+{
+  "title": "Component Count · 布尔配置计数器",
+  "project_id": "20261201-789b5e3a-P13",
+  "slot": "P13",
+  "category": "G",
+  "mechanism": "保留自由变量权重的 DPLL、动态分量分解、精确缓存、计数证明回放",
+  "purpose": "帮助布尔约束作者计算配置总数并核验计数与见证",
+  "status": "delivered",
+  "version": "V3",
+  "run": "bash verify.sh",
+  "demo": "evidence/profile.json",
+  "review": "REVIEW.md",
+  "evidence": "evidence/iterations.md",
+  "owner": "/root/p13",
+  "batch_id": "20261201-789b5e3a",
+  "core_mechanism": "连通分解与单元传播的 DPLL 对剩余变量加权回计",
+  "verified_source_commit": "2bfc86467884cbdc99eb06e05a8d8274e357bad5",
+  "initial_reviewers": [
+    "/root/p16"
+  ],
+  "final_reviewers": [
+    "/root/p16"
+  ]
+}

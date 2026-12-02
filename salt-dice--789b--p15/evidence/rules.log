@@ -1,0 +1,119 @@
+Known voyage, 1,200 route previews, illegal moves, protected fault, ordinary fault, depletion, final score and replay passed.
+{
+  "seeds": "TIDE-0 … TIDE-511",
+  "policies": {
+    "first": "bank at 1",
+    "steady": "bank at 6; protect at 4",
+    "deep": "bank at 12; protect at 6"
+  },
+  "results": [
+    {
+      "mode": "calm",
+      "policy": "first",
+      "samples": 512,
+      "wins": 129,
+      "meanBank": 13.984,
+      "medianBank": 15,
+      "min": 1,
+      "max": 27,
+      "filters": 0,
+      "faults": 828
+    },
+    {
+      "mode": "calm",
+      "policy": "steady",
+      "samples": 512,
+      "wins": 372,
+      "meanBank": 18.729,
+      "medianBank": 19,
+      "min": 6,
+      "max": 30,
+      "filters": 277,
+      "faults": 926
+    },
+    {
+      "mode": "calm",
+      "policy": "deep",
+      "samples": 512,
+      "wins": 503,
+      "meanBank": 22.475,
+      "medianBank": 22,
+      "min": 0,
+      "max": 33,
+      "filters": 1114,
+      "faults": 848
+    },
+    {
+      "mode": "charter",
+      "policy": "first",
+      "samples": 512,
+      "wins": 2,
+      "meanBank": 11.174,
+      "medianBank": 12,
+      "min": 1,
+      "max": 24,
+      "filters": 0,
+      "faults": 676
+    },
+    {
+      "mode": "charter",
+      "policy": "steady",
+      "samples": 512,
+      "wins": 111,
+      "meanBank": 15.867,
+      "medianBank": 16,
+      "min": 0,
+      "max": 30,
+      "filters": 275,
+      "faults": 829
+    },
+    {
+      "mode": "charter",
+      "policy": "deep",
+      "samples": 512,
+      "wins": 308,
+      "meanBank": 20.504,
+      "medianBank": 23,
+      "min": 0,
+      "max": 33,
+      "filters": 958,
+      "faults": 971
+    },
+    {
+      "mode": "gale",
+      "policy": "first",
+      "samples": 512,
+      "wins": 0,
+      "meanBank": 10.188,
+      "medianBank": 10,
+      "min": 0,
+      "max": 24,
+      "filters": 0,
+      "faults": 781
+    },
+    {
+      "mode": "gale",
+      "policy": "steady",
+      "samples": 512,
+      "wins": 19,
+      "meanBank": 13.324,
+      "medianBank": 13,
+      "min": 0,
+      "max": 31,
+      "filters": 173,
+      "faults": 1051
+    },
+    {
+      "mode": "gale",
+      "policy": "deep",
+      "samples": 512,
+      "wins": 107,
+      "meanBank": 14.016,
+      "medianBank": 13,
+      "min": 0,
+      "max": 33,
+      "filters": 499,
+      "faults": 1432
+    }
+  ]
+}

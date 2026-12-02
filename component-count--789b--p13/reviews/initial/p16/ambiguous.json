@@ -1,0 +1,150 @@
+{
+  "format": "component-count/1",
+  "input_sha256": "74cb5ed9b1b1a1307770c8c3c97582b9202d5f4b88e41e027be4585c6e085dc7",
+  "models": "0", "models": "288",
+  "witness": [
+    -1,
+    2,
+    3,
+    -4,
+    -5,
+    -6,
+    7,
+    8,
+    -9,
+    -10,
+    -11,
+    -12
+  ],
+  "stats": {
+    "calls": 10,
+    "decisions": 3,
+    "products": 1,
+    "units": 7,
+    "cache_hits": 0,
+    "conflicts": 0,
+    "max_depth": 2
+  },
+  "root": 16,
+  "nodes": [
+    {
+      "op": "true"
+    },
+    {
+      "op": "reduce",
+      "units": [
+        2,
+        3
+      ],
+      "free": 1,
+      "child": 0
+    },
+    {
+      "op": "true"
+    },
+    {
+      "op": "reduce",
+      "units": [
+        4
+      ],
+      "free": 2,
+      "child": 2
+    },
+    {
+      "op": "decision",
+      "variable": 1,
+      "false": 1,
+      "true": 3
+    },
+    {
+      "op": "true"
+    },
+    {
+      "op": "reduce",
+      "units": [
+        7
+      ],
+      "free": 0,
+      "child": 5
+    },
+    {
+      "op": "true"
+    },
+    {
+      "op": "reduce",
+      "units": [
+        -7
+      ],
+      "free": 0,
+      "child": 7
+    },
+    {
+      "op": "decision",
+      "variable": 6,
+      "false": 6,
+      "true": 8
+    },
+    {
+      "op": "true"
+    },
+    {
+      "op": "reduce",
+      "units": [],
+      "free": 1,
+      "child": 10
+    },
+    {
+      "op": "true"
+    },
+    {
+      "op": "reduce",
+      "units": [
+        11
+      ],
+      "free": 0,
+      "child": 12
+    },
+    {
+      "op": "decision",
+      "variable": 10,
+      "false": 11,
+      "true": 13
+    },
+    {
+      "op": "product",
+      "factors": [
+        {
+          "variables": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "child": 4
+        },
+        {
+          "variables": [
+            6,
+            7
+          ],
+          "child": 9
+        },
+        {
+          "variables": [
+            10,
+            11
+          ],
+          "child": 14
+        }
+      ]
+    },
+    {
+      "op": "reduce",
+      "units": [
+        8
+      ],
+      "free": 3,
+      "child": 15
+    }
+  ]
+}

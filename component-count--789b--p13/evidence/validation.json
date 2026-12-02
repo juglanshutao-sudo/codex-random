@@ -1,0 +1,34 @@
+{
+  "boundaries": {
+    "empty universe": "1",
+    "zero clauses": "32768",
+    "empty clause": "0",
+    "opposite units": "0",
+    "tautology only": "16",
+    "satisfaction releases variable": "4",
+    "unit chain and spare": "2",
+    "disconnected xor and or": "12",
+    "duplicates and tautology": "12",
+    "pure literal must branch": "3",
+    "gated residual components": "13",
+    "mixed unsatisfiable factor": "0",
+    "big integer": "5357543035931336604742125245300009052807024058527668037218751941851755255624680612465991894078479290637973364587765734125935726428461570217992288787349287401967283887412115492710537302531185570938977091076523237491790970633699383779582771973038531457285598238843271083830214915826312193418602834034688"
+  },
+  "two_variable_all_clause_subsets": 512,
+  "random": {
+    "oracle": "literal evaluation over every assignment",
+    "seed": 45913,
+    "cases": 500,
+    "nonzero": 320,
+    "counts_sha256": "8e391b601a5aa3e7383337367f91e0c4884ff1f72d3f7dbe41c10011d7bb4659"
+  },
+  "malformed_inputs_rejected": 10,
+  "report_mutations_rejected": 10,
+  "cli": [
+    "export and reopen",
+    "budget preserves prior report",
+    "reject input overwrite",
+    "reject mismatched input",
+    "15000 declared free variables"
+  ]
+}

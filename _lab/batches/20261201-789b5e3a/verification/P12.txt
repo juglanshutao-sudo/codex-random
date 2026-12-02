@@ -1,0 +1,32 @@
+0 00:00:00;00
+1799 00:00:59;29
+1800 00:01:00;02
+17981 00:09:59;29
+17982 00:10:00;00
+107891 00:59:59;29
+107892 01:00:00;00
+2589407 23:59:59;29
+29.97df 15835 boundary frames checked with libavutil.so.59
+59.94df 15835 boundary frames checked with libavutil.so.59
+shutter-alley: 9 MIDICSV markers, exact durations, CSV reopen, JSON audit/tamper and reverse lookup OK
+hapax-demo: 6 MIDICSV markers, exact durations, CSV reopen, JSON audit/tamper and reverse lookup OK
+14 malformed-file cases rejected; 4 SMPTE input divisions and 10 target rates checked
+empty tick windows, frame overflow, legacy text, duration VLQ, long meta, running status and SysEx OK
+JSON audit rejects contradictory top-level, source, tempo, row fields and non-JSON constants
+IN/OUT spans two tempo changes and the hour; exclusive OUT removes the adjacent latch cue
+Matroska remux/reopen: 9 MIDI cues → 6 single-frame chapters, titles and positions within 1 ns
+conductor.py: OK
+smf.py: OK
+timebase.py: OK
+checks/drop_probe.py: OK
+checks/handoff.py: OK
+checks/verify.py: OK
+checks/reel.sh: OK
+checks/upstream.sh: OK
+verify.sh: OK
+examples/hapax-LICENSE.txt: OK
+examples/hapax-demo.mid: OK
+examples/shutter-alley.mid: OK
+examples/shutter-alley.midicsv: OK
+examples/shutter-cues.ffmeta: OK
+examples/shutter-reel.mkv: OK

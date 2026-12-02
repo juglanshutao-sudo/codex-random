@@ -1,0 +1,105 @@
+{
+  "schema": "conductor-clock/1",
+  "source": {
+    "sha256": "a1e09d73edf08ec22c2676f15dc84444ed2631b4f3e49b003049fb51616db4ce",
+    "smf_type": 1,
+    "encoding": "utf-8",
+    "end_tick": 255822,
+    "tracks": [
+      {
+        "track": 1,
+        "name": "",
+        "end_tick": 0,
+        "events": 4
+      },
+      {
+        "track": 2,
+        "name": "Bass Synt",
+        "end_tick": 255672,
+        "events": 1323
+      },
+      {
+        "track": 3,
+        "name": "E. Piano",
+        "end_tick": 255744,
+        "events": 841
+      },
+      {
+        "track": 4,
+        "name": "Melody",
+        "end_tick": 222856,
+        "events": 1954
+      },
+      {
+        "track": 5,
+        "name": "Whistle",
+        "end_tick": 254732,
+        "events": 1409
+      },
+      {
+        "track": 6,
+        "name": "Acc.Guita",
+        "end_tick": 255766,
+        "events": 813
+      },
+      {
+        "track": 7,
+        "name": "Strings",
+        "end_tick": 255822,
+        "events": 543
+      },
+      {
+        "track": 8,
+        "name": "LeadGuita",
+        "end_tick": 247806,
+        "events": 305
+      },
+      {
+        "track": 9,
+        "name": "Choir",
+        "end_tick": 254808,
+        "events": 531
+      },
+      {
+        "track": 10,
+        "name": "Drums",
+        "end_tick": 255568,
+        "events": 4459
+      },
+      {
+        "track": 11,
+        "name": "Soft Bell",
+        "end_tick": 254348,
+        "events": 1057
+      },
+      {
+        "track": 12,
+        "name": "GM>>>",
+        "end_tick": 748,
+        "events": 143
+      },
+      {
+        "track": 13,
+        "name": "",
+        "end_tick": 0,
+        "events": 2
+      }
+    ]
+  },
+  "division": {
+    "mode": "PPQN",
+    "ticks_per_quarter": 384
+  },
+  "rate": "29.97df",
+  "fps": "30000/1001",
+  "start": "00:00:00;00",
+  "rounding": "floor",
+  "tempo_events": [
+    {
+      "track": 1,
+      "tick": 0,
+      "us_per_quarter": 451127
+    }
+  ],
+  "rows": []
+}

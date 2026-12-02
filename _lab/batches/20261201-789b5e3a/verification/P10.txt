@@ -1,0 +1,16 @@
+calibration.py: OK
+mesh.py: OK
+inspect_stl.py: OK
+relief.py: OK
+examples/harbor.py: OK
+examples/harbor.png: OK
+examples/import_orsl.py: OK
+examples/orsl_550nm.csv: OK
+evidence/v0.py: OK
+evidence/check.py: OK
+verify.sh: OK
+4:1 coarse mesh preserves plate aspect; spatial and node errors 2.9303977152562464 1.938827376424257e-07
+Measured STL wedge centers at x=4,13,22,31 mm: 1,2,3,4 mm. Ramp x=8.25: 1.25 mm.
+Back reading and relief reading: asymmetric STL ray optically reverses; saturated lights/darks = 2/4.
+Rejected inverted measurements, dead signal, NaN, unreachable layers, existing output and an open seam.
+Harbor: 9596 facets; MAE 0.218044 percentage points; peak STL thickness error 1.14e-07 mm.
