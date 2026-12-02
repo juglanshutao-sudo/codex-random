@@ -1,0 +1,23 @@
+# sent_id = lab-combining
+# text = du café。
+0.1	ghost	_	_	_	_	_	_	1:dep	_
+1-2	du	_	_	_	_	_	_	_	_
+1	de	_	_	_	_	_	_	_	_
+1.1	est	_	_	_	_	_	_	1:dep	_
+2	le	_	_	_	_	_	_	_	_
+3	café	_	_	_	_	_	_	_	SpaceAfter=No
+4	。	_	_	_	_	_	_	_	_
+
+# sent_id = lab-space
+# text = 好。
+1	好	_	_	_	_	_	_	_	_
+2	。	_	_	_	_	_	_	_	_
+
+# sent_id = lab-range
+# text = abc
+1-2	ab	_	_	_	_	_	_	_	_
+1	a	_	_	_	_	_	_	_	_
+2-3	bc	_	_	_	_	_	_	_	_
+2	b	_	_	_	_	_	_	_	_
+3	c	_	_	_	_	_	_	_	_
+
