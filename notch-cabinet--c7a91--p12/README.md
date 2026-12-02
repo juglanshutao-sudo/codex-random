@@ -54,3 +54,23 @@ python3 tests/browser.py --evidence evidence
 - 源码分为 `core.js` 的几何与距离、`model.js` 的示例及边界校验、`plate.js` 的矢量排版、`app.js` 的工作台交互。测试和阶段记录见 [STAGES](STAGES.md)。所有源码、图标、纹理和输出采用 [MIT](LICENSE)，不捆绑第三方字体或图像。
 
 **边界**：软件只测量指定离散变换和采样约定中的图像距离。屏幕缩放、墨点扩张、传感器抗锯齿、纸张和观看条件都可能改变实际外观。没有真人识别率、触觉语义或无障碍认证结论。
+
+## 全版缩印核验（V3）
+
+在 **Scale audit** 点 **Run scale audit**，一次比较全版所有不重复的样本对和四个尺寸。每行给出最近距离、相同样本对数及其中在母格尺度仍可区分的对数。**Inspect scale loss** 打开这组缩印重样中原尺度差异最大的一对；没有缩印重样时可打开最近对。修改格子、纹样、名称或比较开关会清除旧报告。
+
+**Save audit JSON** 将原始二值母格和变换设置随报告导出。每一对都有 8、4、2、1 四种尺度的距离分子与 5 个见证整数。分母固定为 64。A 的见证为 [右移, 下移]，B 为 [顺时针四分之一转数, 右移, 下移]。下列命令使用单独实现的 Python 反向采样与枚举算法，从导出的报告验算所有见证、最优距离、汇总和示例。无需安装 Python 第三方包。
+
+```sh
+python3 verify_report.py evidence/v3-orbit.scale-audit.json
+python3 verify_report.py evidence/v3-edited.scale-audit.json
+```
+
+[修改前报告](evidence/v3-orbit.scale-audit.json) 包含 6 对、24 个见证。在 2×2、1×1 下各出现 1 个原尺度可区分的重样对。点 S04 左上角改一格后，两处重样都消失；S01/S02 的几何同构仍保留。[修改后报告](evidence/v3-edited.scale-audit.json) · [独立数值复核](evidence/v3-audit-check.json) · [桌面报告](evidence/v3-audit-desktop.png) · [手机报告](evidence/v3-audit-mobile.png)
+
+印版标题最多 48 个 UTF-16 码元，样签名称最多 28 个。标题和样签按字形实际进宽与毫米空间定字号，保留完整可编辑文本。独立审查提出的 320 px 视口与最长宽字符回归可运行以下检查。[修复前数据](evidence/v2-before.json) · [修复后数据](evidence/v2-after.json) · [最长文本 SVG](evidence/v2-max-label-plate.svg)
+
+```sh
+python3 tests/layout.py
+python3 tests/audit.py
+```

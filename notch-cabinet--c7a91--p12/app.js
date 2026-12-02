@@ -15,6 +15,7 @@ const storageKey='notch-cabinet-project-v1';
 let paper=Cabinet.starter(), initialNotice='';
 try {const saved=localStorage.getItem(storageKey);if(saved)paper=Cabinet.validate(JSON.parse(saved));}
 catch {initialNotice='The local draft could not be opened. The starter plate is ready.';}
+let audit=null, auditKey='';
 let undo=[], redo=[], focusIndex=0, cacheKey='', pairs=[], timer, storageNotice='';
 const active=()=>paper.tiles.find(tile=>tile.id===paper.selected);
 const selectedIndex=()=>paper.tiles.findIndex(tile=>tile.id===paper.selected);
@@ -27,6 +28,7 @@ function history(from,to){
  to.push(JSON.stringify(paper));paper=JSON.parse(from.pop());refresh();persist();
 }
 function pct(score){return (100*score).toFixed(2).replace(/\.?0+$/,'')+'%';}
+function pairCount(n){return n+' '+(n===1?'pair':'pairs');}
 function drawMatrix(){
  const codes=paper.tiles.map((_,i)=>Plate.code(i));
  const current=paper.pair?pairs.find(p=>paper.pair.includes(paper.tiles[p.i].id)&&paper.pair.includes(paper.tiles[p.j].id)):pairs[0];
@@ -53,7 +55,7 @@ function drawMatrix(){
 }
 function refresh(){
  const t=active(), idx=selectedIndex(), occupied=t.rows.join('').split('1').length-1;
- $('plate-title').textContent=paper.title;$('plate-count').textContent=paper.tiles.length+' specimens · '+(paper.tiles.length*(paper.tiles.length-1)/2)+' pairs';
+ $('plate-title').textContent=paper.title;$('plate-count').textContent=paper.tiles.length+' specimens · '+pairCount(paper.tiles.length*(paper.tiles.length-1)/2);
  $('specimen-code').textContent=Plate.code(idx);$('specimen').innerHTML=paper.tiles.map(t=>'<option value="'+Plate.esc(t.id)+'">'+Plate.esc(t.name)+'</option>').join('');$('specimen').value=t.id;
  $('ink').textContent=pct(occupied/64);$('undo').disabled=!undo.length;$('redo').disabled=!redo.length;
  $('add').disabled=$('duplicate').disabled=paper.tiles.length>=Cabinet.LIMIT;$('remove').disabled=paper.tiles.length<=2;
@@ -63,7 +65,9 @@ function refresh(){
  $('rotate').checked=paper.rotate;$('shift').checked=paper.shift;$('scale').value=String(paper.scale);
  const key=JSON.stringify([paper.tiles.map(t=>t.rows),paper.scale,paper.rotate,paper.shift]);
  if(cacheKey!==key){pairs=Notch.collection(paper.tiles,paper.scale,paper.rotate,paper.shift);cacheKey=key;}
- $('pair-count').textContent=pairs.length+' pairs';drawMatrix();
+ $('pair-count').textContent=pairCount(pairs.length);drawMatrix();
+ const currentAuditKey=JSON.stringify([paper.title,paper.tiles,paper.rotate,paper.shift]);
+ if(currentAuditKey!==auditKey){auditKey=currentAuditKey;audit=null;$('audit-results').hidden=true;$('run-audit').textContent='Run scale audit';}
 }
 document.querySelectorAll('.gridnums').forEach(el=>el.innerHTML=Array.from({length:8},(_,i)=>'<span>'+(i+1)+'</span>').join(''));
 $('cells').addEventListener('click',e=>{
@@ -136,6 +140,29 @@ function download(data,name,mime){
 function filestem(){return paper.title.trim().replace(/[^\p{L}\p{N}_-]+/gu,'-').replace(/^-+|-+$/g,'')||'notch-plate';}
 $('save').onclick=()=>{download(JSON.stringify(paper,null,2)+'\n',filestem()+'.notch.json','application/json');status('Project file downloaded.');};
 $('export').onclick=()=>{download(Plate.plate(paper),filestem()+'.svg','image/svg+xml');status('A4 vector plate exported.');};
+function renderAudit(){
+ audit=ScaleReport.build(paper);
+ const ids=new Map(paper.tiles.map((tile,i)=>[tile.id,Plate.code(i)]));
+ $('audit-rows').innerHTML=audit.summary.map((row,i)=>{
+   const idLabel=row.example.map(id=>ids.get(id)).join(' / ');
+   const description=row.scaleOnlyCount?'Inspect scale loss':'Inspect closest';
+   return '<div class="auditrow"><strong>'+row.size+' × '+row.size+'<small>'+(i?'Reduced':'Native')+'</small></strong><span>'+pct(row.minimumUnits/64)+'<small>Nearest distance</small></span><span>'+row.collisionCount+'<small>Identical pairs</small></span><span>'+row.scaleOnlyCount+'<small>Scale losses</small></span><button data-audit-row="'+i+'">'+description+'<small>'+idLabel+'</small></button></div>';
+ }).join('');
+ $('audit-tally').textContent='Scale losses are identical here and distinct at native size. '+pairCount(audit.pairs.length)+' × 4 sizes. '+(audit.rotate?'Quarter turns on':'Quarter turns off')+' · '+(audit.shift?'cyclic shifts on.':'cyclic shifts off.');
+ $('audit-results').hidden=false;$('run-audit').textContent='Refresh audit';
+}
+$('run-audit').onclick=renderAudit;
+$('audit-rows').onclick=e=>{
+ const target=e.target.closest('[data-audit-row]');if(!target||!audit)return;
+ const item=audit.summary[Number(target.dataset.auditRow)];
+ view(()=>{paper.scale=item.size;paper.pair=item.example.slice();});
+ const witness=$('witness');witness.setAttribute('tabindex','-1');witness.focus({preventScroll:true});
+ witness.scrollIntoView({block:'center'});
+};
+$('save-audit').onclick=()=>{
+ if(!audit)return;
+ download(JSON.stringify(audit,null,2)+'\n',filestem()+'.scale-audit.json','application/json');status('All pair distances and alignment witnesses exported.');
+};
 $('open').onclick=()=>$('file').click();
 $('file').onchange=async e=>{
  const file=e.target.files[0];e.target.value='';if(!file)return;
