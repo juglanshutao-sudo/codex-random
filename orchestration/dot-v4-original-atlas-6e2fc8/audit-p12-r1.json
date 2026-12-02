@@ -1,0 +1,26 @@
+{
+  "task_id": "dot-v4-atlas-p12-edition-audit",
+  "revision": 1,
+  "batch_id": "20261201-atlas-6e2fc8",
+  "mode": "audit_existing",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "project_id": "20261201-atlas-6e2fc8-P12",
+  "path": "room-inventory--6e2fc8--p12/",
+  "parent": "dot-v4-original-owner-fanout",
+  "coordinator": "verified original Atlas owner; this conversation, batch scope only",
+  "target_role": "new independent reviewer /root/edition_audit",
+  "implementation_write_scope": [],
+  "goal": "Independently exercise authoring, collation and export with an edited manuscript. Supply concrete reproducer, effect and checkable acceptance terms if a defect is observed.",
+  "candidates": [
+    "P12 author revisions and print fidelity",
+    "P16 final delivery and latest recorded evidence",
+    "P11 already integrated and independently reviewed in PR #8"
+  ],
+  "global_index": "read only; owned by global Dot",
+  "state": {
+    "dispatch": "intent recorded",
+    "development": "unchanged",
+    "review": "baseline frozen",
+    "storage": "baseline on main"
+  }
+}
