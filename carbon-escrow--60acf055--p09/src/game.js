@@ -36,6 +36,30 @@ const Carbon = (() => {
     for(let i=5;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
     return order;
   }
-  return {replay,fresh,shuffled};
+  // Hold later actions fixed. Targets remain absolute A/B names even when the
+  // selected winner had forecast their opponent. The original log is read-only.
+  function compareDecision(log, round) {
+    const original = replay(log);
+    if (!original.done || !Number.isInteger(round) || round < 1 || round > 5)
+      throw Error('请在完整对局中选择第 1–5 轮');
+    const index = round - 1;
+    const beforeNext = replay({...log, rounds:log.rounds.slice(0, round)});
+    const row = original.rows[index];
+    const possible = {A:0, B:0};
+    for (const a of beforeNext.hand.A) {
+      for (const b of beforeNext.hand.B) {
+        const winner = a === b ? beforeNext.seal : a > b ? 'A' : 'B';
+        possible[winner]++;
+      }
+    }
+    const margin = score => score[row.winner] - score[other(row.winner)];
+    const alternatives = ['bank', 'A', 'B'].map(action => {
+      const rounds = log.rounds.map((move, i) => i === index ? {...move, action} : move);
+      const score = replay({...log, rounds}).score;
+      return {action, score, marginChange:margin(score) - margin(original.score)};
+    });
+    return {row, nextWinner:original.rows[round].winner, possible, alternatives};
+  }
+  return {replay,fresh,shuffled,compareDecision};
 })();
 if(typeof module!=='undefined')module.exports=Carbon;

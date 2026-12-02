@@ -8,7 +8,7 @@ function persist(){
   try{localStorage.setItem(storageKey,JSON.stringify(log));}catch{message('浏览器未保存进度，请导出局谱备份。');}
 }
 function clearPicks(){picks={};revealed=false;}
-function setLog(next){Carbon.replay(next);log=next;clearPicks();persist();render();}
+function setLog(next){Carbon.replay(next);log=next;clearPicks();message('');persist();render();}
 function finish(action){
   const move={a:picks.A,b:picks.B,action};
   setLog({...log,rounds:[...log.rounds,move]});
@@ -20,6 +20,17 @@ function button(label,id,onclick,options={}){
 function render(){
   const s=Carbon.replay(log),i=s.rows.length, root=$('choice');
   const rack=s.rack;
+  $('gallery').classList.toggle('finished',s.done);
+  $('analysis').hidden=!s.done;
+  if(s.done){
+    $('analysisRound').replaceChildren(...s.rows.slice(0,5).map(row=>{
+      const option=document.createElement('option');
+      option.value=row.round;
+      option.textContent='第 '+row.round+' 轮 · '+PLATES[row.value][0];
+      return option;
+    }));
+    showDecision();
+  }
   $('round').textContent=s.done?'六版清算':`第 ${i+1} 轮 · 版单`;
   $('seal').textContent='⊕ 套准印　'+who[s.seal];
   $('sa').textContent=s.score.A;$('sb').textContent=s.score.B;
@@ -75,6 +86,27 @@ $('import').onchange=async event=>{
     if(replaceOkay()){setLog(data);message('已读入局谱。');}
   }catch(error){message('读取失败：'+error.message);}finally{input.value='';}
 };
+function showDecision(){
+  const analysis=Carbon.compareDecision(log,Number($('analysisRound').value));
+  const {row,possible,alternatives,nextWinner}=analysis;
+  $('known').textContent=who[row.winner]+' 获得《'+PLATES[row.value][0]+'》。依当时余牌与套准印，下轮所有合法出价组合中 A 胜 '+possible.A+' 组，B 胜 '+possible.B+' 组。实录下轮赢家为 '+who[nextWinner]+'。';
+  const labels={bank:'立即入库',A:'挂版押 A',B:'挂版押 B'};
+  $('alternatives').replaceChildren(...alternatives.map(alt=>{
+    const card=document.createElement('div');
+    if(alt.action===row.action)card.className='actual';
+    const label=document.createElement('b');
+    label.textContent=labels[alt.action]+(alt.action===row.action?' · 实录':'');
+    const score=document.createElement('strong');
+    score.textContent=alt.score.A+' ∶ '+alt.score.B;
+    score.setAttribute('aria-label','终分 A '+alt.score.A+'，B '+alt.score.B);
+    const diff=document.createElement('span');
+    const change=alt.marginChange;
+    diff.textContent=row.winner+' 分差变化 '+(change>0?'+':'')+change;
+    card.append(label,score,diff);
+    return card;
+  }));
+}
+$('analysisRound').onchange=showDecision;
 render();
 
 $('useOrder').onclick=()=>{

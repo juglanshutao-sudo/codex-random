@@ -27,6 +27,9 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as serve
             page.locator(f"#A{r['a']}").click()
             page.locator(f"#B{r['b']}").click()
             page.locator("#reveal").click()
+            if filename.startswith("01") and i==1:
+                assert "A 炭黑 +8" in page.locator("#guide").inner_text()
+                page.screenshot(path=ROOT/"evidence"/"table-resolution.png", full_page=True)
             page.locator("#bank" if r['action']=='bank' else "#guess"+r['action']).click()
             if filename.startswith("01") and i==0:
                 page.reload()
@@ -41,6 +44,18 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=ROOT)) as serve
                 upload(dict(blank,order=[1]*6))
                 assert page.locator("#rows").inner_text()==before
         assert tuple(int(page.locator(k).inner_text()) for k in ["#sa","#sb"])==expected
+        if filename.startswith("01"):
+            assert page.locator("#message").inner_text()==""
+            page.locator("#analysisRound").select_option("2")
+            assert "8 组" in page.locator("#known").inner_text()
+            assert [s.inner_text() for s in page.locator("#alternatives strong").all()]==["24 ∶ 7","24 ∶ 9","26 ∶ 5"]
+            page.screenshot(path=ROOT/"evidence"/"replay-decision.png",full_page=True)
+            page.set_viewport_size({"width":390,"height":844})
+            page.locator("#analysisRound").select_option("5")
+            assert "A 胜 0 组，B 胜 1 组" in page.locator("#known").inner_text()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.locator("#analysis").screenshot(path=ROOT/"evidence"/"replay-mobile.png")
+            page.set_viewport_size({"width":1120,"height":970})
         with page.expect_download() as saved:page.locator("#save").click()
         exported=json.loads(Path(saved.value.path()).read_text())
         assert exported==log

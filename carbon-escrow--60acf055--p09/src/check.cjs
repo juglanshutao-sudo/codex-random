@@ -40,3 +40,27 @@ assert.throws(()=>replay({...examples[0],order:[1,1,2,3,4,5]}));
 assert.throws(()=>replay({...examples[0],seal:'X'}));
 const last=structuredClone(examples[0]);last.rounds[5].action='B';assert.throws(()=>replay(last));
 console.log('Independent plate-level oracle:',count,'prefix checks. Three known end scores verified. Invalid order, seal, repeated bid and final hang rejected.');
+
+const {compareDecision}=require('./game.js');
+const sample=examples[0],snapshot=JSON.stringify(sample);
+const d2=compareDecision(sample,2);
+assert.deepEqual(d2.possible,{A:8,B:8});
+assert.deepEqual(d2.alternatives.map(a=>a.marginChange),[4,6,0]);
+assert.deepEqual(compareDecision(sample,5).possible,{A:0,B:1});
+assert.throws(()=>compareDecision({...sample,rounds:sample.rounds.slice(0,4)},2));
+assert.throws(()=>compareDecision(sample,6));
+let comparisons=0;
+for(const log of examples){
+  for(let round=1;round<=5;round++){
+    const check=compareDecision(log,round);
+    assert.equal(check.possible.A+check.possible.B,(6-round)**2);
+    for(const alt of check.alternatives){
+      const changed=structuredClone(log);
+      changed.rounds[round-1].action=alt.action;
+      assert.deepEqual(alt.score,oracle(changed).score);
+      comparisons++;
+    }
+  }
+}
+assert.equal(JSON.stringify(sample),snapshot);
+console.log(comparisons,'alternative scores independently checked; original transcript preserved.');
