@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P15",
+  "slot": "P15",
+  "title": "素数证词 · Prime Affidavit",
+  "slug": "prime-affidavit",
+  "category": "G",
+  "owner": "/root/p15",
+  "claim_event_id": "20261202-1369b9aa2b-P15-1",
+  "transaction_id": "ca6919b8-88a6-450c-b591-c010fb62efa4",
+  "attempt_id": "ca6919b8-88a6-450c-b591-c010fb62efa4",
+  "claim_sequence": 1318,
+  "based_on_coordination_commit": "ef85938d85c2b9fccd3386838b4ea1807bcfb0bf",
+  "purpose": "Build and independently verify partial-factorization primality certificates",
+  "main_user_action": "Build and independently verify partial-factorization primality certificates",
+  "core_mechanism": "按预算寻找 n−1 的部分因数，递归证明各个不同素因数 q，再为每个 q 寻找模幂与 gcd 见证。在 F 整除 n−1 且 F²>n 时产生 Pocklington 证书。独立核验器只读整数证据并从基例 2 自底向上复算。",
+  "inputs_outputs": "候选整数、试除限额、见证限额与可选因数提示 → 素性证明树、带因子的合数见证或带已证因子 F/未知余因子的未定回执；核验外部 JSON 时检查根与指定目标对应，错误指到具体节点。",
+  "distinct_from_related_projects": [
+    "对历史目录及当前登记检索 Pocklington、primality、Pratt、素性证书和相关中英文词无机制碰撞。最新的 binding-proof--0c9c--p13 使用的是表达式 Pratt 解析。近邻 congruence-kiln--fen--p11 合并同余条件，本题递归检查因子素性、模幂和最大公约数，并允许未定结果。"
+  ],
+  "project_path": "prime-affidavit--1369b9aa2b--p15",
+  "work_branch": "batch/20261202-1369b9aa2b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:40:09.958418+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and end-to-end implementation after confirmed remote registration"
+}

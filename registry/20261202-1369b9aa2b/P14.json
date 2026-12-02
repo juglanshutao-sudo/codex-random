@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P14",
+  "slot": "P14",
+  "title": "短语分包台 · Phrase Packets",
+  "slug": "phrase-packets",
+  "category": "G",
+  "owner": "/root/p14",
+  "claim_event_id": "20261202-1369b9aa2b-P14-1",
+  "transaction_id": "ca6919b8-88a6-450c-b591-c010fb62efa4",
+  "attempt_id": "ca6919b8-88a6-450c-b591-c010fb62efa4",
+  "claim_sequence": 1317,
+  "based_on_coordination_commit": "ef85938d85c2b9fccd3386838b4ea1807bcfb0bf",
+  "purpose": "Encode a short symbol message and replay finite Tunstall phrases and framing overhead",
+  "main_user_action": "Encode a short symbol message and replay finite Tunstall phrases and framing overhead",
+  "core_mechanism": "给共享的独立同分布符号权重和 b 位编号预算，按精确有理概率逐次展开最可能短语，平局按符号序定序。编码器走完整前缀树，到叶才输出定宽编号。消息若停在内部结点，以字典序最小后继反复补至叶，接收端用帧内真实符号数回收末尾。逐包回放原始区间、补齐符号、编号与净荷位预算。",
+  "inputs_outputs": "有序符号表与正整数频数、码宽、实际消息 → 分裂记录、带概率的字典、可往返的二进制帧和逐短语回放。固定 32 位符号数头；净荷高位先行，末字节补零。分别列出消息头、定宽编号、字节对齐、理论 b/E[L] 和实际每源符号位数，声明码本为双方预共享，空消息率显示不适用。",
+  "distinct_from_related_projects": [
+    "登记 547 alphabetic-press 为每个源符号优化有序变长码字；prefix-pottery 为每个符号优化限长码；945 suffix-weft 用残余后缀验证既有码表的唯一可译性。此项目优化每个定长编号吞入的源符号串，通过可解码的有限消息帧显式测量尾前缀和帧头开销。已查 c76c4c0 的登记机制及路径，未见 Tunstall 短语树。"
+  ],
+  "project_path": "phrase-packets--1369b9aa2b--p14",
+  "work_branch": "batch/20261202-1369b9aa2b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:40:09.958418+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and end-to-end implementation after confirmed remote registration"
+}

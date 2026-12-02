@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P16",
+  "slot": "P16",
+  "title": "曲线里程钉 · Cord Stations",
+  "slug": "cord-stations",
+  "category": "G",
+  "owner": "/root/p16",
+  "claim_event_id": "20261202-1369b9aa2b-P16-1",
+  "transaction_id": "ca6919b8-88a6-450c-b591-c010fb62efa4",
+  "attempt_id": "ca6919b8-88a6-450c-b591-c010fb62efa4",
+  "claim_sequence": 1319,
+  "based_on_coordination_commit": "ef85938d85c2b9fccd3386838b4ea1807bcfb0bf",
+  "purpose": "Locate equal-distance stations on cubic drawing paths with bounds",
+  "main_user_action": "Locate equal-distance stations on cubic drawing paths with bounds",
+  "core_mechanism": "把有理控制点的三次 Bézier 曲线分段，用精确 dyadic de Casteljau 和向外取整的弦长/控制折线包络包住总长；对每个指定绝对距离，按前缀弧长的上下界求逆并给出参数区间与平面包围盒。",
+  "inputs_outputs": "连续三次曲线段、有理数控制点、坐标单位、目标站距和绝对容差 → 总里程上下限、目标站点的段号、参数范围、位置包围盒和可打印 SVG 里程钉。无效目标、预算耗尽、段边界与零段均有可见结果。",
+  "distinct_from_related_projects": [
+    "历史 chord-error--5abd1a--p04 在同一折线预算比较视觉几何近似误差。此题的主问题为给定目标距离的逆定位与累积误差传播，交付站点位置包络和可独立验证的上下界。既有悬链线反解面对单一解析曲线，不处理串联控制点。"
+  ],
+  "project_path": "cord-stations--1369b9aa2b--p16",
+  "work_branch": "batch/20261202-1369b9aa2b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:40:09.958418+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and end-to-end implementation after confirmed remote registration"
+}
