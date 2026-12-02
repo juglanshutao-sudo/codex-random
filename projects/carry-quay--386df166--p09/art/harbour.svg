@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" fill="none">
+<defs>
+<pattern id="waves" width="39" height="7" patternUnits="userSpaceOnUse"><path d="M1 4h14m5 0h4" stroke="#a8b8a6" opacity=".48" stroke-width="1"/></pattern>
+<pattern id="ribs" width="5" height="30" patternUnits="userSpaceOnUse"><path d="M1 1v27" stroke="#183d40" opacity=".5" stroke-width="1"/></pattern>
+<g id="crate"><path fill="currentColor" d="M0 0h30v13H0z"/><path fill="url(#ribs)" d="M0 0h30v13H0z"/><path d="M1 1h28" stroke="#fff0cc" opacity=".45"/></g>
+<g id="crane" stroke="currentColor"><path d="M0 145l10-86h14l9 86m-30-8l26-26L7 87l18-15M10 59l9-40 61 33 5 7H9l70-7M21 21l8 34 6-23 8 22 6-15 6 14 5-9" stroke-width="3" stroke-linejoin="bevel"/><path d="M76 54v39m5-39v39m-7 1h10" stroke-width="1.5"/><path fill="currentColor" d="M8 60h23v10H8zM-4 143h11v4H-4zm30 0h10v4H26z"/></g>
+</defs>
+<circle cx="376" cy="69" r="53" fill="#ed8960"/>
+<path d="M304 81h138m-149 6h159m-118 7h97" stroke="#254e4c" stroke-width="2"/>
+<path d="M26 136l57-22 17 6 39-24 27 8 30-17 50 30 45-21 63 21 42-17 35 13 45-24 48 13 35-10 43 10v50H26z" fill="#4d7470"/>
+<path d="M120 137v-12h8v-8h9v11h11v-14h9v17h17v-8h16v14zm158-6v-18h6v-12h4v11h9v19zm93 5v-19h12v-7h12v25h19v-11h9v12zm113-1v-14h12v-10h4v9h14v13z" fill="#91a799"/>
+<path d="M38 138h562v12H0z" fill="#77918a"/><path d="M0 148h600v48H0z" fill="url(#waves)"/>
+<g transform="translate(146 43) scale(.63)" color="#a2b3a0"><use href="#crane"/></g>
+<g transform="translate(225 11) scale(.9)" color="#c0c9ae"><use href="#crane"/></g>
+<g transform="translate(439 -7) scale(1.04)" color="#e1d8b8"><use href="#crane"/></g>
+<path d="M148 146h147l11 5H136zm277-2h175v7H416z" fill="#132f31"/>
+<g transform="translate(300 99)"><path d="M-32 47h33v-5h34v-5h82v-7h19l-15 25-18 6H-9l-16-6z" fill="#d6d0b4"/><path d="M-26 52l15 8h113l19-6 5-7-30 5z" fill="#cb6e48"/>
+<path d="M-10 26h16v18h-23V31h7z" fill="#d7d8c0"/><path d="M-5 19h4v9h-4zm7 2h5v7H2z" fill="#dd8457"/><path d="M-14 34h4m3 0h4m3 0h4" stroke="#224949" stroke-width="2"/>
+<g color="#b87351"><use href="#crate" x="10" y="27"/><use href="#crate" x="73" y="25"/></g><g color="#cabb8d"><use href="#crate" x="42" y="27"/><use href="#crate" x="11" y="13"/></g><g color="#82a59a"><use href="#crate" x="43" y="13"/></g></g>
+<g color="#b59d72"><use href="#crate" x="524" y="130"/><use href="#crate" x="556" y="130"/><use href="#crate" x="553" y="116"/></g>
+<path d="M45 148h63m-23 8h84m26 8h59m53 8h80m31-14h80m27 9h46M266 176h53" stroke="#a9b9a6" opacity=".68"/><g stroke="#d7d2b5" stroke-width="1.8" stroke-linecap="round"><path d="M115 52q4-3 8 1 4-5 8-4m22-11q3-2 6 1 3-4 6-3m228-24q3-2 6 1 3-4 6-3"/></g>
+</svg>
