@@ -43,7 +43,7 @@ function choiceGroup(g,title,names){
 }
 function hearing(){
   const left=C.remaining(state), id=state.picked[0]*3+state.picked[1], asked=C.evidence(state).some(q=>q.id===id);
-  return '<div class="columns"><section class="working"><small class="eyebrow">Floor motion</small><h2>Call a comparison</h2><p>Two wards vote on two works. Only their combined count goes into the minutes.</p>'+choiceGroup(0,'Choose the two wards',C.wards)+choiceGroup(1,'Choose the two works',scene().works)+'<div class="actionrow"><button id="ask" class="action" '+(!left||asked?'disabled':'')+'>Call the vote <b aria-hidden="true">→</b></button><span>'+(!left?'The floor is closed.':asked?'Already in the minutes.':'Costs one motion.')+'</span></div>'+(!left?'<button class="textlink" data-nav="draft">Go to the draft charter →</button>':'')+'</section>'+recent()+'</div>';
+  return '<div class="columns"><section class="working"><small class="eyebrow">Floor motion</small><h2>Call a comparison</h2><p>Two wards vote on two works. Use their combined count to give everyone a first or second choice, including at least two first choices.</p>'+choiceGroup(0,'Choose the two wards',C.wards)+choiceGroup(1,'Choose the two works',scene().works)+'<div class="actionrow"><button id="ask" class="action" '+(!left||asked?'disabled':'')+'>Call the vote <b aria-hidden="true">→</b></button><span>'+(!left?'The floor is closed.':asked?'On record. Choose a new pair.':'Costs one motion.')+'</span></div>'+(!left?'<button class="textlink" data-nav="draft">Go to the draft charter →</button>':'')+'</section>'+recent()+'</div>';
 }
 function book(){
   const log=C.evidence(state), accepted=C.candidates(log), s=scene();
@@ -81,7 +81,11 @@ function render(resetFocus){
   drawHarbour(document.getElementById('plate'),state.act);
   if(resetFocus==='profiles')app.querySelector('details').open=true;
   if(resetFocus==='keep'&&active)document.getElementById(active)?.focus({preventScroll:true});
-  if(resetFocus==='profiles'&&opened)document.querySelector('.pager button:not(:disabled)')?.focus({preventScroll:true});
+  if(resetFocus==='profiles'&&opened){
+    const pressed=document.getElementById(active);
+    const nextFocus=pressed?.matches('.pager button:enabled')?pressed:document.querySelector('.pager button:enabled');
+    nextFocus?.focus({preventScroll:true});
+  }
   save();
 }
 function start(seed){
@@ -101,7 +105,7 @@ app.addEventListener('click',e=>{
       const before=C.candidates(C.evidence(state).slice(0,-1)).length;
       const after=C.candidates(C.evidence(state)).length;
       const item=C.evidence(state).at(-1);
-      motionDefault();render();note(groupLine(q)+', '+item.left+' to '+(2-item.left)+'. '+(before-after)+' profiles eliminated.');
+      render();note(groupLine(q)+', '+item.left+' to '+(2-item.left)+'. '+(before-after)+' profiles eliminated.');
       document.querySelector('.division').setAttribute('tabindex','-1');document.querySelector('.division').focus({preventScroll:true});
       if(matchMedia('(max-width:780px)').matches)document.querySelector('.division').scrollIntoView({block:'start'});
     }break;}

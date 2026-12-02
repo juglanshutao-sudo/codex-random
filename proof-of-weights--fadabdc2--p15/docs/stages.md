@@ -16,3 +16,11 @@ Three original hearings now join the underlying model to a real reading and fili
 - Public references, their relationship to the mechanism and four rejected/selected interface directions are recorded in [references](references.md) and [design](design.md).
 
 The playthroughs used Chromium with mouse and touch emulation. Human difficulty and the reading burden of the evidence book have yet to be measured in a player study. An external reviewer owns V2. Open questions for that review are whether the opening communicates the win condition soon enough, whether a split count is interpretable, and whether the evidence book makes a binding decision manageable.
+
+## V2 • Independent review and corrections • 2026-12-02
+
+The independent reviewer first inspected the pinned 1440×960 and 360×640 images, then used a separate policy on seeds 4294967295 and 0. Their two three-hearing journeys reached proven strong charters. They reproduced an unrequested second paid comparison on double-click and reversing keyboard focus in the evidence pager. The full report names the pinned tree and reproduction protocol in the review directory.
+
+The owner independently reproduced both findings in live Chromium on V1 and captured three ordinary localStorage snapshots at the draft, verdict and archive screens. [Pre-fix observations](../evidence/revisions/v1-reproduction.json) · [V1 save fixtures](../evidence/revisions/v1-saves.json)
+
+The floor now retains the just-recorded selection and disables it until the player chooses a different comparison. A double click records minute 03 only and reduces the remaining allowance from six to five. The pager returns focus to the activated direction on interior pages and switches at each boundary. Eight successive Enter presses advance from 1 to 9, eight reverse from 9 to 1. The floor introduces the signature and first-choice target before a paid observation. Actual V1 draft, verdict and archive snapshots resumed without changing stored fields and continued successfully. Reproduce using `python3 -B revision_checks.py --output /tmp/proof-revisions`. [Fixed input and save checks](../evidence/revisions/input-regressions.json)
