@@ -6,6 +6,9 @@ import argparse
 import hashlib
 import json
 import os
+import re
+import shutil
+import subprocess
 import sys
 import tempfile
 from itertools import islice
@@ -37,17 +40,57 @@ def parser():
     derive.add_argument("--expr", required=True, help='selectors, ~ complement, & AND, - difference, ^ XOR, | OR, parentheses')
     derive.add_argument("--name", default="Derived", help="output group name")
     derive.add_argument("--out", type=Path, help="publish to a new NDX file (existing files are protected)")
+    derive.add_argument("--verify-with-gmx", metavar="GMX", help="require native make_ndx to preserve the name and every exported ID before publishing")
     derive.add_argument("--max-export", type=nonnegative, default=1_000_000, help="maximum IDs to enumerate during export")
     derive.add_argument("--trace", action="append", type=int, default=[], metavar="ID", help="explain source membership for an ID, repeatable")
     return cli
 
 
-def export_new(path, name, runs):
+def verify_gmx(program, staged_file, name, runs):
+    executable = shutil.which(program)
+    if executable is None:
+        raise Invalid(f"GROMACS executable not found: {program}")
+    executable = str(Path(executable).resolve())
+    with tempfile.TemporaryDirectory(prefix="bead-gmx-") as scratch:
+        src = Path(staged_file).resolve()
+        native = Path(scratch) / "roundtrip.ndx"
+        # Only this derived group is being replayed. A one-ID synthetic domain
+        # suffices for an empty group; for all others provide its largest ID.
+        top = runs.bounds[-1] - 1 if runs.bounds else 1
+        try:
+            proc = subprocess.run([executable, "make_ndx", "-n", str(src), "-natoms", str(top),
+                                   "-o", native.name], cwd=scratch, input="q\n", text=True,
+                                  capture_output=True, errors="replace", timeout=60)
+        except subprocess.TimeoutExpired as exc:
+            raise Invalid("native make_ndx did not finish within 60 seconds") from exc
+        if proc.returncode or not native.is_file():
+            raise Invalid(f"native make_ndx failed (exit {proc.returncode}): {proc.stderr.strip()[-2000:]}")
+        with native.open(encoding="utf-8") as replay:
+            header = replay.readline().strip()
+            match = re.fullmatch(r"\[([^\[\]]+)\]", header)
+            observed = match[1].strip() if match else None
+            if observed != name:
+                raise Invalid(f"native make_ndx changed group name {name!r} to {observed!r}; choose a single-token name")
+            expected = runs.ids()
+            count = 0
+            for line in replay:
+                for token in line.split():
+                    if not re.fullmatch("[0-9]+", token) or int(token) != next(expected, None):
+                        raise Invalid(f"native make_ndx changed membership at output entry {count + 1}")
+                    count += 1
+            if next(expected, None) is not None:
+                raise Invalid(f"native make_ndx ended after {count} entries")
+        banner = re.search(r"GROMACS - gmx make_ndx, ([^\s]+)", proc.stderr)
+        return {"tool": "gmx make_ndx", "version": banner[1] if banner else "unreported",
+                "group": name, "ordered_ids_verified": count}
+
+
+def export_new(path, name, runs, gmx=None):
     """Publish only a complete file; link creation is exclusive even during races."""
     digest = hashlib.sha256()
     tmp_name = None
     try:
-        with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".beads-", delete=False) as file:
+        with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".beads-", suffix=".ndx", delete=False) as file:
             tmp_name = file.name
 
             def write(line):
@@ -59,6 +102,9 @@ def export_new(path, name, runs):
             ids = runs.ids()
             while row := list(islice(ids, 15)):
                 write(" ".join(map(str, row)))
+        receipt = {"path": str(path), "sha256": digest.hexdigest()}
+        if gmx:
+            receipt["native_verification"] = verify_gmx(gmx, tmp_name, name, runs)
         try:
             os.link(tmp_name, path)
         except FileExistsError as exc:
@@ -66,7 +112,7 @@ def export_new(path, name, runs):
     finally:
         if tmp_name is not None:
             os.unlink(tmp_name)
-    return digest.hexdigest()
+    return receipt
 
 
 def group_info(g, limit):
@@ -78,6 +124,8 @@ def group_info(g, limit):
 def derive(args, index):
     if not valid_name(args.name):
         raise Invalid("invalid export name; use a nonempty printable name without brackets, semicolon, or surrounding whitespace")
+    if args.verify_with_gmx and not args.out:
+        raise Invalid("--verify-with-gmx requires --out")
     result, refs = expression(args.expr, index)
     report = {"expression": args.expr, "name": args.name, "source_groups": [g.label() for g in refs],
               "members": len(result), "range_count": len(result.bounds) // 2,
@@ -92,7 +140,7 @@ def derive(args, index):
     if args.out:
         if len(result) > args.max_export:
             raise Invalid(f"{len(result)} IDs exceed --max-export {args.max_export}; no output written")
-        report["export"] = {"path": str(args.out), "sha256": export_new(args.out, args.name, result)}
+        report["export"] = export_new(args.out, args.name, result, args.verify_with_gmx)
     return report
 
 

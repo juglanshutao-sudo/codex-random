@@ -76,6 +76,25 @@ class CliTests(unittest.TestCase):
                 src.write_text(f"[ Z ]\n1\n{n}\n")
                 self.assertIn(f":3: bead {n}", self.invoke("inspect", "--total", 8, src=src, code=2))
 
+    def test_native_verification_failure_prevents_publication(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            tool, dst = root / "reader", root / "result.ndx"
+            args = ["--total", 8, "--expr", "A", "--verify-with-gmx", tool]
+            self.assertIn("requires --out", self.invoke("derive", *args, code=2))
+            self.assertIn("not found", self.invoke("derive", *args, "--out", dst, code=2))
+            for replay, diagnostic in [("[ Other ]\n1 2 5\n", "changed group name"),
+                                       ("[ Derived ]\n2 1 5\n", "changed membership"),
+                                       ("[ Derived ]\n1 2\n", "ended after"),
+                                       ("[ Derived ]\n1 2 5 5\n", "changed membership")]:
+                # Inject a second-reader disagreement; actual GROMACS is covered
+                # separately in evidence/native_probe.py.
+                tool.write_text("#!/usr/bin/env python3\nfrom pathlib import Path\n"
+                                f"Path('roundtrip.ndx').write_text({replay!r})\n")
+                tool.chmod(0o700)
+                self.assertIn(diagnostic, self.invoke("derive", *args, "--out", dst, code=2))
+                self.assertEqual(list(root.iterdir()), [tool])
+
     def test_sparse_universe_and_export_guard(self):
         n = 2_147_483_647
         args = ["--total", n, "--expr", "~A", "--limit", 2]
@@ -129,6 +148,30 @@ class CoreTests(unittest.TestCase):
             velocities = "".join(f"{v:10.6f}" for v in (0.01, -0.02, 0.03))
             path.write_text("\n".join(["extended-precision frame", "1", record + velocities, "1 1 1"]))
             self.assertEqual(gro_count(path), 1)
+
+    def test_gro_numeric_syntax_and_record_lines(self):
+        rows = GRO.read_text().splitlines()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "numbers.gro"
+            malformed = [(1, value, 2) for value in ("1_0", "８", "8.0", "0", "2147483648")]
+            malformed.extend((2, value + rows[2][5:], 3) for value in ("  1_2", "    １", "  + 1"))
+            malformed.extend((2, rows[2][:15] + value + rows[2][20:], 3)
+                             for value in ("  1_2", "    ２", "     "))
+            malformed.extend((-1, value + " 1 1", 11)
+                             for value in ("1_0.0", "NaN", "Inf", "1e999", "１.０", "1e", "0x1"))
+            for field, text, line_number in malformed:
+                case = rows.copy()
+                case[field] = text
+                path.write_text("\n".join(case))
+                with self.subTest(field=field, text=text), self.assertRaisesRegex(Invalid, f":{line_number}:"):
+                    gro_count(path)
+            rows[1] = "+0000000000008"
+            for i, serial in enumerate(("99998", "99999", "    0", "    1", "    1", "   +2", "   -1", "    3"), 2):
+                rows[i] = "   -2" + rows[i][5:15] + serial + rows[i][20:]
+            for box in ("+1. .5 -0.5E+1", "1 1 1 0 0 -2e-3 0 0 0"):
+                rows[-1] = box
+                path.write_text("\n".join(rows))
+                self.assertEqual(gro_count(path), 8)
 
     def test_seeded_algebra_and_coverage(self):
         rng = random.Random(476)

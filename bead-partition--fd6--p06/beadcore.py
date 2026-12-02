@@ -147,19 +147,26 @@ def check_total(n):
     return n
 
 
+GRO_INTEGER_FIELD = re.compile(r" *[+-]?[0-9]+ *")
+GRO_REAL = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?")
+
+
 def gro_count(path):
     """Validate a single GRO frame. Topology IDs are ordinal record positions."""
     with Path(path).open(encoding="utf-8") as stream:
         stream.readline()
         count_line = stream.readline().strip()
-        if not re.fullmatch(r"[0-9]{1,10}", count_line):
-            raise Invalid(f"{path}:2: invalid particle count")
-        n = check_total(int(count_line))
+        if not re.fullmatch(r"\+?[0-9]+", count_line):
+            raise Invalid(f"{path}:2: expected positive decimal particle count")
+        digits = count_line.removeprefix("+").lstrip("0") or "0"
+        if len(digits) > 10 or not 1 <= int(digits) <= MAX_N:
+            raise Invalid(f"{path}:2: particle count outside 1..{MAX_N}")
+        n = int(digits)
         for i in range(n):
             line = stream.readline().rstrip("\r\n")
             try:
-                int(line[:5])
-                int(line[15:20])
+                if not GRO_INTEGER_FIELD.fullmatch(line[:5]) or not GRO_INTEGER_FIELD.fullmatch(line[15:20]):
+                    raise ValueError
                 if not line[5:10].strip() or not line[10:15].strip():
                     raise ValueError
                 tail = line[20:].rstrip()
@@ -181,7 +188,7 @@ def gro_count(path):
                 raise Invalid(f"{path}:{i+3}: malformed GRO particle record") from exc
         box = stream.readline().split()
         try:
-            if len(box) not in (3, 9) or not all(math.isfinite(float(v)) for v in box):
+            if len(box) not in (3, 9) or not all(GRO_REAL.fullmatch(v) and math.isfinite(float(v)) for v in box):
                 raise ValueError
         except ValueError as exc:
             raise Invalid(f"{path}:{n+3}: expected 3 or 9 finite box values") from exc
