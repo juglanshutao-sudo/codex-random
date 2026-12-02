@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33f78d6c-P02",
+  "batch_id": "20261201-33f78d6c",
+  "slot": "P02",
+  "name": "Stencil Wind",
+  "category": "F",
+  "project_path": "stencil-wind--33f78d6c--p02",
+  "summary": "数值计算学习者量化平流离散误差。在周期网格比较迎风与限流通量的精确平移误差。",
+  "purpose": "数值计算学习者量化平流离散误差",
+  "core_mechanism": "在周期网格比较迎风与限流通量的精确平移误差",
+  "inputs_outputs": "波形、相位和 CFL→误差、守恒与极值",
+  "conditions": "Python NumPy",
+  "owner": "/root/p02",
+  "research": true,
+  "keywords": [
+    "研究",
+    "F",
+    "stencil-wind"
+  ],
+  "status": "独立审查中",
+  "version": "V1",
+  "verified_code_commit": "3565899872cb7901187c07f7810504dc7453df13",
+  "source": "README.md",
+  "review": null,
+  "evidence": null,
+  "demo": null
+}

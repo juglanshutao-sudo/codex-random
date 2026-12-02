@@ -1,0 +1,106 @@
+{
+  "training_before": 109,
+  "model_before": "5b7080e4ba1944c1ab6fe0b7cfdc7a964e36a189f77d9d9509c3a9bfbfb57f38",
+  "intake": [
+    {
+      "id": "memo-042",
+      "proposal": "digitization",
+      "reasons": []
+    },
+    {
+      "id": "memo-043",
+      "proposal": "facilities",
+      "reasons": []
+    },
+    {
+      "id": "memo-044",
+      "proposal": null,
+      "reasons": [
+        "too_few_known_terms",
+        "low_vocabulary_coverage",
+        "ambiguous_labels"
+      ]
+    },
+    {
+      "id": "memo-045",
+      "proposal": "disposition",
+      "reasons": []
+    },
+    {
+      "id": "memo-046",
+      "proposal": null,
+      "reasons": [
+        "ambiguous_labels"
+      ]
+    },
+    {
+      "id": "memo-047",
+      "proposal": "disposition",
+      "reasons": []
+    }
+  ],
+  "inspection_before_review": {
+    "candidate": "disposition",
+    "coverage": 0.909091,
+    "evidence": [
+      {
+        "log_ratio": 1.865651,
+        "term": "retention"
+      },
+      {
+        "log_ratio": 1.354826,
+        "term": "disposal"
+      },
+      {
+        "log_ratio": 1.354826,
+        "term": "eligible"
+      },
+      {
+        "log_ratio": 1.354826,
+        "term": "schedule"
+      },
+      {
+        "log_ratio": -1.353225,
+        "term": "reference"
+      },
+      {
+        "log_ratio": -0.842399,
+        "term": "imaging"
+      },
+      {
+        "log_ratio": -0.436934,
+        "term": "copy"
+      },
+      {
+        "log_ratio": -0.436934,
+        "term": "needs"
+      }
+    ],
+    "known": 10,
+    "margin": 3.373064,
+    "proposal": "disposition",
+    "reasons": [],
+    "runner_up": "digitization",
+    "terms": 11,
+    "unknown": [
+      "desk"
+    ]
+  },
+  "persisted_correction": [
+    {
+      "revision": 1,
+      "label": "digitization",
+      "reason": "制像台需要参考副本，本工单应交扫描组。",
+      "actor": "desk-A",
+      "stamp": "2026-12-01T18:20:57.601977+00:00"
+    }
+  ],
+  "training_after": 110,
+  "model_after": "718a11830c32e7d759ab4740530969a3fbc5faa64f86083bf6e161155c5b0016",
+  "pending": [
+    "memo-046",
+    "memo-043",
+    "memo-045",
+    "memo-042"
+  ]
+}

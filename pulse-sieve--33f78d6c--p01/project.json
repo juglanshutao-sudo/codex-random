@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33f78d6c-P01",
+  "batch_id": "20261201-33f78d6c",
+  "slot": "P01",
+  "name": "Pulse Sieve",
+  "category": "F",
+  "project_path": "pulse-sieve--33f78d6c--p01",
+  "summary": "测量员识别不均匀采样的周期。比较非均匀傅里叶峰和浮动均值最小二乘谱对日混叠的识别。",
+  "purpose": "测量员识别不均匀采样的周期",
+  "core_mechanism": "比较非均匀傅里叶峰和浮动均值最小二乘谱对日混叠的识别",
+  "inputs_outputs": "采样点→频率候选与混淆证据",
+  "conditions": "Python",
+  "owner": "/root/p01",
+  "research": true,
+  "keywords": [
+    "研究",
+    "F",
+    "pulse-sieve"
+  ],
+  "status": "独立审查中",
+  "version": "V1",
+  "verified_code_commit": "3565899872cb7901187c07f7810504dc7453df13",
+  "source": "README.md",
+  "review": null,
+  "evidence": null,
+  "demo": null
+}

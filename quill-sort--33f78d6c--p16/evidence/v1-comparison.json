@@ -1,0 +1,38 @@
+{
+  "seed": 1097,
+  "sqlite": "3.53.1",
+  "query_plan": [
+    "SCAN event",
+    "USE TEMP B-TREE FOR ORDER BY"
+  ],
+  "sha256": "c602c855c3c0a6da8c9143fd2f64d2b2bdc533d37742034ce0f0b4a3b5703584",
+  "output_matches_sqlite": true,
+  "fan_in": {
+    "3": {
+      "initial_runs": 107,
+      "input_bytes": 3478807,
+      "merge_passes": 5,
+      "output_bytes": 3478807,
+      "peak_merge_inputs": 3,
+      "peak_run_bytes": 32752,
+      "peak_run_records": 301,
+      "peak_temp_bytes": 6129287,
+      "records": 32000,
+      "temp_read_bytes": 16565708,
+      "temp_written_bytes": 16565708
+    },
+    "16": {
+      "initial_runs": 107,
+      "input_bytes": 3478807,
+      "merge_passes": 2,
+      "output_bytes": 3478807,
+      "peak_merge_inputs": 16,
+      "peak_run_bytes": 32752,
+      "peak_run_records": 301,
+      "peak_temp_bytes": 4002397,
+      "records": 32000,
+      "temp_read_bytes": 6957614,
+      "temp_written_bytes": 6957614
+    }
+  }
+}
