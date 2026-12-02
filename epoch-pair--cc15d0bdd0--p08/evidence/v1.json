@@ -1,0 +1,105 @@
+{
+  "as_of": "2000-06-28T00:00:00Z",
+  "inputs": [
+    "examples/vallado.tle",
+    "examples/damaged.tle"
+  ],
+  "selected": 1,
+  "pairs": [
+    {
+      "catalog": "00005",
+      "epoch": "2000-06-27T18:50:19.733568Z",
+      "status": "selected",
+      "file": "examples/vallado.tle",
+      "lines": [
+        1,
+        2
+      ]
+    },
+    {
+      "catalog": "00005",
+      "epoch": "2000-06-27T18:50:19.733568Z",
+      "status": "duplicate",
+      "file": "examples/damaged.tle",
+      "lines": [
+        2,
+        3
+      ]
+    },
+    {
+      "catalog": "00005",
+      "epoch": "2000-06-29T02:24:00Z",
+      "status": "future",
+      "file": "examples/damaged.tle",
+      "lines": [
+        4,
+        5
+      ]
+    },
+    {
+      "catalog": "00005",
+      "epoch": "2000-06-27T18:50:19.733568Z",
+      "status": "duplicate",
+      "file": "examples/damaged.tle",
+      "lines": [
+        11,
+        12
+      ]
+    },
+    {
+      "catalog": "04632",
+      "epoch": "2004-01-31T21:51:25.308576Z",
+      "status": "future",
+      "file": "examples/vallado.tle",
+      "lines": [
+        3,
+        4
+      ]
+    },
+    {
+      "catalog": "06251",
+      "epoch": "2006-06-25T19:46:43.980096Z",
+      "status": "future",
+      "file": "examples/vallado.tle",
+      "lines": [
+        5,
+        6
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "file": "examples/damaged.tle",
+      "lines": [
+        6
+      ],
+      "code": "missing-line-2",
+      "reason": "next physical line is not line 2"
+    },
+    {
+      "file": "examples/damaged.tle",
+      "lines": [
+        8
+      ],
+      "code": "invalid-line",
+      "reason": "column 69: checksum is '6', expected 5"
+    },
+    {
+      "file": "examples/damaged.tle",
+      "lines": [
+        7
+      ],
+      "code": "invalid-partner",
+      "reason": "line 8 failed validation"
+    },
+    {
+      "file": "examples/damaged.tle",
+      "lines": [
+        9,
+        10
+      ],
+      "code": "catalog-mismatch",
+      "reason": "'00005' vs '04632'"
+    }
+  ]
+}
