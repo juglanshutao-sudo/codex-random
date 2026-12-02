@@ -11,7 +11,7 @@
   "owner_agent": "/root/p09",
   "title": "空椅",
   "name": "空椅 · Table of Pauses",
-  "status": "待独立复验",
+  "status": "研发与独立复验通过",
   "version": "V3",
   "exploratory": false,
   "demand_driven": false,
@@ -23,8 +23,8 @@
     "纸本演出"
   ],
   "entry": "README.md",
-  "run": "python3 rehearse.py --order CPT",
-  "demo": "evidence/print-proofs.jpg",
+  "run": "python rehearse.py --order CPT",
+  "demo": "print/cup.pdf",
   "evidence": [
     "evidence/stages.md",
     "evidence/V0.json",
@@ -39,5 +39,11 @@
     "evidence/V3-check.json",
     "evidence/V3-missed-cues.txt",
     "evidence/V3-chair.png"
+  ],
+  "research_validated": true,
+  "review": "reviews/README.md",
+  "verified_revision": "f0bec64e7080be383e7cc0a46b79a66c623a94ad",
+  "independent_reviewers": [
+    "/root/creative_review"
   ]
 }
