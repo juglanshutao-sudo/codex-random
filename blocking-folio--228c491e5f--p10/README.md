@@ -66,3 +66,5 @@ python tests/archive.py
 - [阶段记录与验收](evidence/stages.md) · [几何算例输出](evidence/v1-tests.txt) · [浏览器实跑摘要](evidence/browser.json)。
 
 负责人为批次 20261201-228c491e5f 的 P10 独立作者。目录为 `blocking-folio--228c491e5f--p10`。
+
+[本批来源与使用条件](../_lab/batches/20261201-228c491e5f/sources.md) · [独立审查](reviews/README.md)
