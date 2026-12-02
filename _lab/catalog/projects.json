@@ -347,6 +347,27 @@
     "path": "ascender-scope--55f5--p07"
   },
   {
+    "title": "路径平均的控制变量",
+    "summary": "在独立先导拟合几何控制系数，比较同正态增量回放的成对方差与独立批次均价误差。",
+    "category": "F",
+    "status": "已完成",
+    "source": "asian-control--c7a91--p03/project.json",
+    "source_sha256": "817edb13420eb1ab1a6bd3f7ab4a8afa421113eed578b11aec0b9e4e21ad56ac",
+    "project_id": "20261202-c7a91-P03",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/bounded/diagnostic.png",
+    "run": "python -B bounded_study.py --out my-bounded",
+    "batch_id": "20261202-c7a91",
+    "keywords": [
+      "Monte Carlo",
+      "Asian option",
+      "variance reduction",
+      "control variate"
+    ],
+    "path": "asian-control--c7a91--p03"
+  },
+  {
     "title": "Axis Cabinet",
     "summary": "Parse sfnt fvar, avar and multilingual name tables, map designer coordinates to normalized axis positions and diagnose inconsistent records",
     "category": "C",
@@ -993,6 +1014,27 @@
       "exact rational arithmetic"
     ],
     "path": "braess-court--4e0021--p02"
+  },
+  {
+    "title": "辫渡 · Braid Ferry",
+    "summary": "有限状态图上的 Artin 局部改写，精确目标判断和可逐帧重演的路径证书。",
+    "category": "B",
+    "status": "已完成",
+    "source": "braid-ferry--c7a91--p16/project.json",
+    "source_sha256": "16abd9d3f2c70231fbffa4662174c232f0924c01df293de2e7f8258eb7b1dcd0",
+    "project_id": "20261202-c7a91-P16",
+    "version": "1.2.1",
+    "review": "reviews/README.md",
+    "demo": "evidence/desktop.png",
+    "run": "python3 -m http.server 8080 --bind 127.0.0.1",
+    "batch_id": "20261202-c7a91",
+    "keywords": [
+      "braid group",
+      "Artin presentation",
+      "代数解谜",
+      "证书复播"
+    ],
+    "path": "braid-ferry--c7a91--p16"
   },
   {
     "title": "触点制版",
@@ -2766,6 +2808,26 @@
     "path": "cover-ledger--d389ba24--p05"
   },
   {
+    "title": "迁移分布的覆盖率",
+    "summary": "将逐目标密度比作为无穷端点质量，比较配对边际覆盖、区间可用性与精确条件分布诊断",
+    "category": "F",
+    "status": "已完成",
+    "source": "coverage-shift--c7a91--p02/project.json",
+    "source_sha256": "1e5b3df9e8573031a33ae9a952a03985818d1c0320fc398a6e6cde2c21ac927c",
+    "project_id": "20261202-c7a91-P02",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/reference/coverage.png",
+    "run": "python study.py run --out my-study",
+    "batch_id": "20261202-c7a91",
+    "keywords": [
+      "covariate shift",
+      "split conformal",
+      "block bootstrap"
+    ],
+    "path": "coverage-shift--c7a91--p02"
+  },
+  {
     "title": "Crate AIs",
     "summary": "依据应用标识符的定长与变长规则、组分隔符和校验位生成有来源的结构化字段",
     "category": "C",
@@ -2967,11 +3029,11 @@
     "category": "C",
     "status": "已完成",
     "source": "cue-parts--c7a91--p07/project.json",
-    "source_sha256": "87fc7af863435922f4d92656eaface78eac86fbb443a9c989300b0f8dc97ee63",
+    "source_sha256": "cd1b910d699afcbab529d34906133ab25150752ac7870bee4647d415206c3ab0",
     "project_id": "20261202-c7a91-P07",
     "version": "3.0.0",
     "review": "reviews/README.md",
-    "demo": "evidence/demo/part.html",
+    "demo": "evidence/print/part.pdf",
     "run": "python cueparts.py build examples/quay.xml --role ines --out ines-part",
     "batch_id": "20261202-c7a91",
     "keywords": [
@@ -3545,6 +3607,28 @@
     "run": "python3 -m http.server 8713 --bind 127.0.0.1",
     "batch_id": "20261201-3bac1db6",
     "path": "die-atelier--3bac--p13"
+  },
+  {
+    "title": "拟随机积分的坐标次序",
+    "summary": "随机化低差异序列与普通蒙特卡洛在有效维度变化下的配对误差实验",
+    "category": "F",
+    "status": "已完成",
+    "source": "digit-order--c7a91--p04/project.json",
+    "source_sha256": "9f175bfce70e26a0011b9b3d1e22d8749f4771bd8e19dc9aa897081e48667984",
+    "project_id": "20261202-c7a91-P04",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/permutations/permutations.png",
+    "run": "python study.py run --out reproduction",
+    "batch_id": "20261202-c7a91",
+    "keywords": [
+      "RQMC",
+      "Sobol",
+      "coordinate order",
+      "RMSE",
+      "effective dimension"
+    ],
+    "path": "digit-order--c7a91--p04"
   },
   {
     "title": "晚祷窗花 · Disk Vespers",
@@ -7705,6 +7789,28 @@
     "path": "mesh-order-budget--deda--p03"
   },
   {
+    "title": "同色异谱灯箱 · Metamer Lamp",
+    "summary": "正交投影到参考光 XYZ 映射的零空间，构造物理有界的对称反射谱，并在第二光源下比较 CIE Lab 色差。",
+    "category": "D",
+    "status": "已完成",
+    "source": "metamer-lamp--c7a91--p14/project.json",
+    "source_sha256": "9acae283a1df48d6b4f191ad5ee21c0932c728060586d947a44dab35e63d6543",
+    "project_id": "20261202-c7a91-P14",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/desktop-contributions.png",
+    "run": "python -m http.server 8014 --bind 127.0.0.1",
+    "batch_id": "20261202-c7a91",
+    "keywords": [
+      "metamerism",
+      "CIE 1931",
+      "spectral reflectance",
+      "tristimulus contribution",
+      "offline light booth"
+    ],
+    "path": "metamer-lamp--c7a91--p14"
+  },
+  {
     "title": "开口字样 · Meter Type",
     "summary": "兼容轮廓母版插值，生成可在排印软件中使用的可变展示字体",
     "category": "A",
@@ -8380,6 +8486,29 @@
     "source": "north-siding/README.md",
     "source_sha256": "fef45474435911fc2061a5a9c0bb8f878f2f3235ca89d8e9b7498ada9a79a3db",
     "path": "north-siding"
+  },
+  {
+    "title": "格签收藏柜 · Notch Cabinet",
+    "summary": "分别枚举四分之一转与周期位移，在每个尺度独立最小化对称覆盖率 L1 距离，显示两侧见证与逐像素差异。",
+    "category": "D",
+    "status": "已完成",
+    "source": "notch-cabinet--c7a91--p12/project.json",
+    "source_sha256": "4c8af9297986aacd9705b27cb0068b8204556ddd4364a5368e891386ccf9dec6",
+    "project_id": "20261202-c7a91-P12",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3-desktop.png",
+    "run": "python3 -m http.server 8080 --bind 127.0.0.1",
+    "batch_id": "20261202-c7a91",
+    "keywords": [
+      "印刷校样",
+      "黑白纹理",
+      "面积采样",
+      "距离矩阵",
+      "alignment witness",
+      "SVG"
+    ],
+    "path": "notch-cabinet--c7a91--p12"
   },
   {
     "title": "脚注回航",
@@ -12618,6 +12747,28 @@
     "path": "reverse-leaf--7e32a9--p14"
   },
   {
+    "title": "逆生图谱 · Reverse Rule Atlas",
+    "summary": "二阶可逆细胞自动机使用异或回代且保存环形边界与分支种子",
+    "category": "A",
+    "status": "已完成",
+    "source": "reverse-rule-atlas--c7a91--p11/project.json",
+    "source_sha256": "575a71e7b03386e2ca2ab6f08cd1ce2548e927c354c1f3e78c2c3839cc0fe894",
+    "project_id": "20261202-c7a91-P11",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/echo-lattice.svg",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-c7a91",
+    "keywords": [
+      "生成艺术",
+      "可逆细胞自动机",
+      "二阶",
+      "数字版画",
+      "SVG"
+    ],
+    "path": "reverse-rule-atlas--c7a91--p11"
+  },
+  {
     "title": "色带字车",
     "summary": "按声明的 ESC/P 子集解释字车、行进、位图列和重复敲击，在点阵纸上保存轨迹",
     "category": "G",
@@ -14076,6 +14227,27 @@
     "path": "shuttle-score"
   },
   {
+    "title": "恒星转盘",
+    "summary": "将恒星坐标与纬度地平遮罩统一投影，在球面高度上独立校验可见星",
+    "category": "D",
+    "status": "已完成",
+    "source": "sidereal-wheel--c7a91--p13/project.json",
+    "source_sha256": "e7758fa773ba526fcd4fa862c1194d24f7cc1e95451a9834456c8c32e1d9ccf2",
+    "project_id": "20261202-c7a91-P13",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3/cape-print.pdf",
+    "run": "python -m http.server 8013 --bind 127.0.0.1",
+    "batch_id": "20261202-c7a91",
+    "keywords": [
+      "星盘",
+      "地平线",
+      "恒星时",
+      "输出纸样"
+    ],
+    "path": "sidereal-wheel--c7a91--p13"
+  },
+  {
     "title": "Sieve Passport",
     "summary": "累计通过率及对数粒径内插，量程外分位删失",
     "category": "C",
@@ -14093,6 +14265,27 @@
       "passport"
     ],
     "path": "sieve-passport--a93e6c--p07"
+  },
+  {
+    "title": "信号墩 · Signal Tricks",
+    "summary": "枚举固定引牌与公开手牌的合法赢家谱，验证全局最少区分线索并逐墩回放每个关键线索的反例。",
+    "category": "B",
+    "status": "已完成",
+    "source": "signal-tricks--c7a91--p09/project.json",
+    "source_sha256": "626c25e75f5f467fdae11ee3052aea7587a4e2e4d42724f13fd7ffd020a40890",
+    "project_id": "20261202-c7a91-P09",
+    "version": "1.2.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/desktop.png",
+    "run": "python -m http.server 8090 --bind 127.0.0.1",
+    "batch_id": "20261202-c7a91",
+    "keywords": [
+      "trick-taking",
+      "deduction",
+      "minimum distinguishing subset",
+      "counterexample"
+    ],
+    "path": "signal-tricks--c7a91--p09"
   },
   {
     "title": "正弦规量块组",
@@ -15498,6 +15691,29 @@
     "path": "switch-hour--1cb6--p04"
   },
   {
+    "title": "端口回环 · Switchyard Loops",
+    "summary": "两种片内半边配对与邻格端口连接，分解成边界路径和闭环，枚举合法布局求最近等价解。",
+    "category": "B",
+    "status": "已完成",
+    "source": "switchyard-loops--c7a91--p10/project.json",
+    "source_sha256": "9c0604b9ee3a1f88b1ba6a0267b09cc11ecac7992342bdc9f4f445275750fb90",
+    "project_id": "20261202-c7a91-P10",
+    "version": "1.2.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3-desktop.png",
+    "run": "python3 -m http.server 8080 --bind 127.0.0.1",
+    "batch_id": "20261202-c7a91",
+    "keywords": [
+      "spatial puzzle",
+      "拓扑",
+      "端口配对",
+      "孤立闭环",
+      "最近解提示",
+      "可复玩种子"
+    ],
+    "path": "switchyard-loops--c7a91--p10"
+  },
+  {
     "title": "Symbol Shelf",
     "summary": "Match ELF GNU build IDs and GNU debuglink CRC with deterministic ambiguity reporting; export a portable .build-id layout and reproduce source-line lookup using standard binutils.",
     "category": "C",
@@ -16383,6 +16599,27 @@
       "分段"
     ],
     "path": "trace-breaks--7f42--p07"
+  },
+  {
+    "title": "迹估计的预算账本",
+    "summary": "比较随机迹估计与低秩投影残差估计的固定查询代价",
+    "category": "F",
+    "status": "已完成",
+    "source": "trace-budget--c7a91--p01/project.json",
+    "source_sha256": "7c63c3baa9fbaaeef1417211be347d7699d8c9ebe84ea9ca463a3c3a652caec0",
+    "project_id": "20261202-c7a91-P01",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/crossover-grid/crossover.png",
+    "run": "python run.py --out reproduced",
+    "batch_id": "20261202-c7a91",
+    "keywords": [
+      "随机数值线性代数",
+      "矩阵迹",
+      "Hutch++",
+      "配对试验"
+    ],
+    "path": "trace-budget--c7a91--p01"
   },
   {
     "title": "Trace Lantern",

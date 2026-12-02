@@ -1,0 +1,58 @@
+{
+  "name": "Pilot’s Reach",
+  "chart": 1,
+  "seed": 0,
+  "expectedPairs": [
+    "A–L",
+    "B–E",
+    "C–D",
+    "F–G",
+    "H–K",
+    "I–J"
+  ],
+  "expectedClosedLoops": 0,
+  "frames": [
+    {
+      "flipped": null,
+      "mask": 35,
+      "connections": [
+        "A–L",
+        "B–G",
+        "C–D",
+        "E–F",
+        "H–K",
+        "I–J"
+      ],
+      "closedLoops": 1,
+      "matched": 4
+    },
+    {
+      "flipped": "B1",
+      "mask": 33,
+      "connections": [
+        "A–L",
+        "B–G",
+        "C–D",
+        "E–F",
+        "H–K",
+        "I–J"
+      ],
+      "closedLoops": 0,
+      "matched": 4
+    },
+    {
+      "flipped": "C2",
+      "mask": 1,
+      "connections": [
+        "A–L",
+        "B–E",
+        "C–D",
+        "F–G",
+        "H–K",
+        "I–J"
+      ],
+      "closedLoops": 0,
+      "matched": 6
+    }
+  ]
+}

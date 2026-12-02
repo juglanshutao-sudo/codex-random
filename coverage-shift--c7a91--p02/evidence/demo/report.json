@@ -1,0 +1,36 @@
+{
+  "config": {
+    "command": "replay",
+    "seed": 71439,
+    "n_cal": 256,
+    "n_target": 512,
+    "block": 0,
+    "shift": 1.0
+  },
+  "block_counts": {
+    "shift": 1.0,
+    "block": 0,
+    "targets": 512,
+    "ess": 103.94009011147507,
+    "plain_covered": 342,
+    "plain_finite": 512,
+    "plain_expected_covered": 355.2804072883962,
+    "plain_median_finite_width": 4.036675660387664,
+    "q1_n": 139,
+    "q1_plain_hit": 131,
+    "q2_n": 133,
+    "q2_plain_hit": 112,
+    "q3_n": 116,
+    "q3_plain_hit": 64,
+    "q4_n": 124,
+    "q4_plain_hit": 35,
+    "weighted_covered": 485,
+    "weighted_finite": 509,
+    "weighted_expected_covered": 484.28823255622655,
+    "weighted_median_finite_width": 9.975010512220488,
+    "q1_weighted_hit": 139,
+    "q2_weighted_hit": 133,
+    "q3_weighted_hit": 114,
+    "q4_weighted_hit": 99
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "wordCounts": [
+    1,
+    6,
+    36,
+    216,
+    1296
+  ],
+  "legalTransitions": {
+    "slide": 104,
+    "cancel": 726,
+    "insert": 44790,
+    "commute": 968
+  },
+  "independentImages": 33487,
+  "counterexample": {
+    "word": [
+      1,
+      1
+    ],
+    "permutation": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "freeGroupImage": [
+      [
+        1,
+        2,
+        1,
+        -2,
+        -1
+      ],
+      [
+        1,
+        2,
+        -1
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ]
+    ]
+  },
+  "assertions": "passed"
+}

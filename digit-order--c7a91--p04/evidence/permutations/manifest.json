@@ -1,0 +1,32 @@
+{
+  "kind": "post-primary descriptive follow-up",
+  "design": {
+    "stage": "V3 descriptive follow-up, specified after observing the primary study and before collecting these diagnostic trials",
+    "seed": 427106,
+    "replicates": 128,
+    "power": 10,
+    "dimension_fraction": 0.99,
+    "mappings": [
+      "early",
+      "swap_adjacent",
+      "rotate_right_8",
+      "reverse"
+    ],
+    "assignment": "Each vector lists 1-based weight ranks assigned to Sobol columns 1..32. Adjacent swap exchanges ranks inside every pair. Rotation moves the last eight ranks to the front.",
+    "comparison": "Within each scramble every mapping uses the identical complete 1024-point net. Report RMSE, RMSE divided by early, absolute-error 95th percentile, largest single squared-error share, and exact truncation/superposition dimensions.",
+    "interpretation": "No additional confirmatory tests, thresholds or optimization. Report all four assignments."
+  },
+  "protocol_sha256": "b38478f422783ff4a61ca01ddcb45d85a04b0efa3c80b2e4d0afc0254d6aa00f",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8"
+  },
+  "sha256": {
+    "permutations.png": "2b9e6dbea4355aaa4013b6916599560a4f93074833230ab21ee1bb99210b23b4",
+    "profiles.csv": "d4e9a43f7078c28d64158dc55ec905dc9b154b0c0538b1c53bc80b9a874ea833",
+    "report.md": "1c545a33baf3c700b39f042302ba7283d7116510c5a78572abe0e281aa3dc7a0",
+    "statistics.csv": "e69b081400a4ab621aaaf9f01e00f240c97dc9a7397f79fb6a31a10653dbc29e",
+    "trials.csv": "65e002fde936829759be9ae02544efa121645fe342eb4334748e5b7cbc6017a0"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "exploratory follow-up chosen after V1 and independent review; frozen before its first trial",
+  "question": "On a fresh independent seed, how far can sampled amplitudes with reversed ordering be brought together?",
+  "dimension": 256,
+  "rank": 4,
+  "orientation": "random",
+  "budget": 48,
+  "seed": 601193,
+  "trials": 768,
+  "bootstrap_draws": 20000,
+  "spikes": [4, 4.5, 5, 5.5, 6, 7, 8, 12, 16],
+  "estimand": "ratio of marginal RRMSE, averaged over random subspaces and independent trial-level sign probes with common inputs across levels",
+  "intervals": "95% approximate familywise Bonferroni paired percentile intervals over all nine grid values, using quantile tails .05/(2*9); also show the original pointwise 97.5% intervals in JSON",
+  "comparison": "Report closest observed increasing pair of sampled amplitudes whose intervals lie fully above and below one, respectively; if none exists say so. No assumption of global monotonicity or uniqueness."
+}

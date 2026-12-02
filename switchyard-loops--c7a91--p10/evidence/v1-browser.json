@@ -1,0 +1,38 @@
+{
+  "chromium": "156.0.8078.79",
+  "desktop": [
+    1360,
+    900
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "checks": [
+    "First chart displays six target pairs and two fixed tiles",
+    "Selected endpoint highlights full route and reports its destination",
+    "Fixed switch is inert",
+    "Arrow navigation advances focus",
+    "Keyboard flips tile",
+    "Reload restores the move",
+    "Undo restores initial count",
+    "Chart 1 is solvable at par using UI hints",
+    "Replay opens on initial board",
+    "Replay reconstructs exact final matching",
+    "Chart 2 is solvable at par using UI hints",
+    "Chart 3 is solvable at par using UI hints",
+    "Chart 4 is solvable at par using UI hints",
+    "Chart 5 is solvable at par using UI hints",
+    "Seeded variation starts fresh",
+    "Share encodes chart and seed",
+    "Fresh browser opens identical variation",
+    "Invalid share address recovers with feedback",
+    "Corrupt save recovers",
+    "390px layout has no page overflow",
+    "Touch help opens",
+    "Touch selection and flip update",
+    "Restart resets touch session",
+    "No uncaught browser errors"
+  ],
+  "errors": []
+}

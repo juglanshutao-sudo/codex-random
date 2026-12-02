@@ -1,0 +1,51 @@
+{
+  "reference": "USNO mean sidereal time, TT=UT1=UTC approximation",
+  "test": "parse literal printed monthly stamps and apply the printed arithmetic",
+  "rows": [
+    {
+      "year": 1900,
+      "lat": -90,
+      "lon": -180,
+      "totalDays": 365,
+      "samples": 2920,
+      "maxErrorSeconds": 42.48484731433564,
+      "worst": "1900-03-31T00:29:59.000Z"
+    },
+    {
+      "year": 2000,
+      "lat": 45,
+      "lon": 0,
+      "totalDays": 366,
+      "samples": 2928,
+      "maxErrorSeconds": 47.18102631973693,
+      "worst": "2000-03-31T00:29:59.000Z"
+    },
+    {
+      "year": 2024,
+      "lat": -33.45,
+      "lon": -70.67,
+      "totalDays": 366,
+      "samples": 2928,
+      "maxErrorSeconds": 50.73575036990405,
+      "worst": "2024-03-31T00:29:59.000Z"
+    },
+    {
+      "year": 2025,
+      "lat": 35.68,
+      "lon": 139.69,
+      "totalDays": 365,
+      "samples": 2920,
+      "maxErrorSeconds": 49.722734427950854,
+      "worst": "2025-05-31T00:29:59.000Z"
+    },
+    {
+      "year": 2099,
+      "lat": 90,
+      "lon": 180,
+      "totalDays": 365,
+      "samples": 2920,
+      "maxErrorSeconds": 48.30754054837598,
+      "worst": "2099-11-30T00:29:59.000Z"
+    }
+  ]
+}

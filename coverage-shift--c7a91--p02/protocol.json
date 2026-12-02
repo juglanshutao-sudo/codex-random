@@ -1,0 +1,51 @@
+{
+  "id": "conformal-covariate-shift",
+  "title": "How much coverage can density-ratio weighting recover under covariate shift?",
+  "field": "Statistical predictive inference",
+  "status": "prospective",
+  "question": "Can oracle weighting recover useful marginal coverage for heteroscedastic outcomes while retaining finite intervals?",
+  "why": "A prediction interval calibrated on one input distribution may miss outcomes where the target population puts more mass on high-variance inputs. A known-ratio experiment isolates the calibration mechanism.",
+  "hypothesis": "At a one-standard-deviation covariate shift, oracle-weighted split conformal recovers at least 5 percentage points of target marginal coverage over unweighted split conformal, reaches at least 89% coverage for a 90% target, and yields finite intervals on at least 99% of targets.",
+  "baseline": "Unweighted split conformal with absolute residual scores and rank ceil(0.90(n+1)). Oracle-weighted split conformal uses target-specific mass w(x*) at +infinity and calibration masses w(x_i), then takes the lower 0.90 weighted quantile.",
+  "design": "For each of 400 independent calibration datasets draw n=256 calibration X~N(0,1) and 512 independent target X~N(δ,1), δ=1. Generate Y=X+exp(0.65X)Z with Z~N(0,1). Use the fixed prediction function x for both methods to isolate score calibration. Weights w(x)=exp(δx−δ²/2). Repeat δ in {0,0.5,1.5} as descriptive sensitivity. Pair targets and residual draws across algorithms.",
+  "primary_metric": "Target coverage difference in percentage points, weighted marginal coverage, and frequency of finite intervals at δ=1. Also display median finite width and coverage by target X quartile.",
+  "uncertainty": "Bootstrap the 400 entire calibration/test replicate blocks with 5,000 draws, preserving the pairing. Calculate simultaneous approximate Bonferroni one-sided bounds for the three prespecified thresholds with α=0.05/3.",
+  "decision": "Support only if all three lower bounds exceed the declared thresholds (0.05, 0.89, 0.99). A corresponding upper one-sided bound below any required threshold contradicts that component. Otherwise classify as inconclusive.",
+  "challenges": "Infinite intervals count as covered and remain in the denominator for the finite interval rate. Do not silently truncate weights, replace infinities, or treat targets sharing calibration as independent. Check exact equality with ordinary quantiles at δ=0. Log effective sample size and subgroup coverage as descriptions.",
+  "references": [
+    {
+      "title": "Conformal Prediction Under Covariate Shift",
+      "authors": "Tibshirani, Barber, Candès and Ramdas",
+      "url": "https://arxiv.org/pdf/1904.06019",
+      "review": "The weighted construction uses the test-to-training likelihood ratio when covariates shift but the conditional outcome law stays fixed. The finite-sample prediction rule adds a point mass for the test observation."
+    },
+    {
+      "title": "Distribution-Free Predictive Inference For Regression",
+      "authors": "Lei, G'Sell, Rinaldo, Tibshirani and Wasserman",
+      "url": "https://arxiv.org/abs/1604.04173",
+      "review": "The work gives split-conformal prediction bands with finite-sample marginal coverage under exchangeability, providing the no-shift control."
+    },
+    {
+      "title": "The limits of distribution-free conditional predictive inference",
+      "authors": "Barber, Candès, Ramdas and Tibshirani",
+      "url": "https://arxiv.org/abs/1903.04684",
+      "review": "The authors distinguish conditional and marginal predictive coverage and study the limitations of distribution-free conditional guarantees. This motivates descriptive subgroup diagnostics."
+    }
+  ],
+  "locked_at_utc": "2026-12-01T18:17:07.041903+00:00",
+  "seed": 71439,
+  "bootstrap_seed": 91439,
+  "primary_shift": 1.0,
+  "nominal": 0.9,
+  "calibration_clusters": 400,
+  "calibration_n": 256,
+  "target_n": 512,
+  "bootstrap_draws": 5000,
+  "shifts": [
+    0.0,
+    0.5,
+    1,
+    1.5
+  ],
+  "diagnostics": "Population quartiles from N(delta,1), pooled median width over finite targets, all-target empirical coverage, median Kish ESS, conditional-law coverage given threshold and x. Blockwise independent Gaussian draws, common random numbers across shifts and methods. No-shift sensitivity is a counterexample to any unconditional benefit claim. Reports use unrounded estimates; intervals use percentile bootstrap and are approximate."
+}

@@ -1,0 +1,59 @@
+{
+  "id": "20261202-c7a91-P03",
+  "project_id": "20261202-c7a91-P03",
+  "slot": "P03",
+  "name": "路径平均的控制变量",
+  "category": "F",
+  "description": "原无界先导方法的总体假设被反例推翻。用新种子对照限幅和固定控制系数的等预算方差与先导成本。",
+  "core_mechanism": "在独立先导拟合几何控制系数，比较同正态增量回放的成对方差与独立批次均价误差。",
+  "main_user_action": "重放预登记实验或改变先导预算，检查原始重复、区间及效率。",
+  "entrypoint": "bounded_study.py",
+  "run": "python -B bounded_study.py --out my-bounded",
+  "test": "python -B -m unittest -v",
+  "project_path": "asian-control--c7a91--p03",
+  "owner": "/root/p03",
+  "version": "3.0.0",
+  "status": "已完成",
+  "type": "research",
+  "keywords": [
+    "Monte Carlo",
+    "Asian option",
+    "variance reduction",
+    "control variate"
+  ],
+  "evidence": [
+    "evidence/v0-batches.csv",
+    "evidence/study/summary.json",
+    "evidence/study/trials.csv",
+    "evidence/study/reference.csv",
+    "evidence/study/diagnostic.png",
+    "evidence/bounded/summary.json",
+    "evidence/bounded/trials.csv",
+    "evidence/bounded/reference.csv",
+    "evidence/bounded/reachable-stress.csv",
+    "evidence/bounded/diagnostic.png",
+    "evidence/replay.json",
+    "evidence/tests.txt"
+  ],
+  "source_sha256": {
+    "asian.py": "ffb88c04872d9e3481c7e9b0caf65d495d91bb365b3c4d8fd9ac8adcdb8e6cbb",
+    "study.py": "d5b12506a01ca4957939a87347d74b4b7893d3a33209fdb660518637925e3560",
+    "bounded_study.py": "a6bf0f03904bf0a0e8b6d1cbaf8e58f1ceb215b8bcb822f07935f5fc6f4d34fb",
+    "verify_replay.py": "298c34daa473913593343c2ef3ffde8e8a1489bf44f2ece0cfb689fcc33f2bd4",
+    "preregistration.json": "89b21aee7f90a6989cb9aeedeb17f64ee74c26865c0728d71954ee5ff99052c2",
+    "followup-design.json": "a238af75e62f9bf4737fb088cc4f1200997e91579f75b4b07251464a25b85d99"
+  },
+  "license": "MIT",
+  "demo": "evidence/bounded/diagnostic.png",
+  "demo_data": "evidence/bounded/summary.json",
+  "original_population_conclusion": "refuted: unrestricted estimator has infinite second moment and undefined mean in the continuous model",
+  "followup_scope": "post-review exploratory comparison; both revised estimators have finite variance",
+  "stage": "V3",
+  "batch_id": "20261202-c7a91",
+  "review": "reviews/README.md",
+  "independent_review_records": [
+    "reviews/final-literature.md",
+    "reviews/final-method.md",
+    "reviews/final-replay.md"
+  ]
+}
