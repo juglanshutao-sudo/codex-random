@@ -23,6 +23,19 @@ Feasible output has a normalized `schedule` and `windows`. In a window, a null m
 
 Both mathematical outcomes exit 0; inspect `status`. An invalid input, unreadable file or rejected verification exits 2 with a diagnostic on stderr. To rebase all windows to another event, change the input origin and solve again.
 
+## Explain one deadline
+
+```sh
+python3 timewitness.py explain examples/parallel.json proof max > /tmp/proof-max.json
+python3 timewitness.py verify examples/parallel.json /tmp/proof-max.json
+python3 timewitness.py explain examples/parallel.json proof min
+python3 timewitness.py explain examples/parallel.json archive max
+```
+
+In the first report, `arrival.max` gives dock → press at 12 and `plate.min` gives press → proof at −3. Together they cap proof at 9. The accompanying schedule places proof at 9, so a tighter deadline would exclude a legal appointment. For the lower endpoint, proof → press at 6 and press → dock at −5 sum to 1 in the opposite direction, giving a minimum of −1. The two explanations include distinct schedules, one per attainable extreme.
+
+Finite explanations contain the ordered original edges, their signed `sum`, the displayed `value` and an attaining schedule. The path for the origin itself is empty and sums to zero. An unbounded endpoint gives a feasible base schedule and a `cut` of event names containing the origin and excluding the queried event. For an unbounded maximum, increase all times outside the cut by any common nonnegative amount. For a minimum, decrease them. The verifier checks each original row for edges that would prohibit this shift. It checks finite explanations by summing original edges and testing the supplied schedule even when alternate tight paths exist. Both forms take linear time to replay in the number of events, rows and supplied proof steps. Explaining a bound on an infeasible network returns the usual global contradiction instead.
+
 ## Real input and project record
 
 A release coordinator's published baseline is PEP 745's dated list of actual releases. The demo imports five successive dates from that list, converts adjacent dates to exact delays, and reconstructs July 8 to October 7, 2025 as 91 days. All four intermediate constraints and both endpoints of every window can be replayed by machine. This is a retrospective check on a published workflow. No interviews or productivity measurements were performed. [Data, sources and comparison](evidence/sources.md)
@@ -31,4 +44,4 @@ Two difficult cases drove the design: unreachable events must keep unbounded win
 
 ## Implementation limits
 
-Each upper bound gives a directed arc; each lower bound gives a reversed, negated arc. Bellman–Ford from an implicit source yields a feasible potential or a negative cycle. The solver uses that potential to reweight arcs for two Dijkstra passes. Their distances recover tight upper and lower limits relative to the origin. Construction and solving take O(VE + (V + E) log V) time and O(V + E) storage. The verifier checks the proposed schedule against every original row, then independently reconstructs tight windows using bounded-length dynamic programming. It verifies a conflict by replaying only the cited row sides and their sum. Scope is integer difference constraints. Resource allocation, alternative task orderings, working-day calendars and strict inequalities need other modeling.
+Each upper bound gives a directed arc; each lower bound gives a reversed, negated arc. Bellman–Ford from an implicit source yields a feasible potential or a negative cycle. The solver uses that potential to reweight arcs for two Dijkstra passes. Their distances recover tight upper and lower limits relative to the origin. Construction and solving take O(VE + (V + E) log(2 + E)) time in the unit-cost integer model. This includes O(E log(2 + E)) to sort parallel labelled bounds and O(E log(2 + E)) for lazy heap updates. Storage is O(V + E). The verifier checks the proposed schedule against every original row, then independently reconstructs tight windows using bounded-length dynamic programming. It verifies a conflict by replaying only the cited row sides and their sum. Scope is integer difference constraints. Resource allocation, alternative task orderings, working-day calendars and strict inequalities need other modeling.

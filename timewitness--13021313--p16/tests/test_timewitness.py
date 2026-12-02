@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from formats import Invalid, network_from, read_json
 from replay import verify
-from temporal import solve
+from temporal import solve, explain
 
 
 def row(label, a, b, low, high):
@@ -49,6 +49,11 @@ class TimeTests(unittest.TestCase):
             if valid:
                 self.assertIn(result["schedule"], valid)
                 for v in names:
+                    for side in ("min", "max"):
+                        cert = explain(data, v, side)
+                        verify(data, cert)
+                        self.assertIn(cert["schedule"], valid)
+                        self.assertEqual(cert["value"], result["windows"][v][side])
                     self.assertEqual(result["windows"][v], {"min": min(t[v] for t in valid),
                                                           "max": max(t[v] for t in valid)})
         self.assertTrue(all(counts))
