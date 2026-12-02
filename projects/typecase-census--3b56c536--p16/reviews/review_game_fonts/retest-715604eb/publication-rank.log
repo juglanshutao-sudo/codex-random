@@ -1,0 +1,12 @@
+Original v2 authenticated via CLI + external OpenSSL: Signature Verified Successfully
+missing report parent exit 2, authenticated original preserved; typecase: [Errno 2] No such file or directory: '/tmp/tmpkvtgo0ly/missing'
+directory signature exit 2, authenticated original preserved; typecase: output must be a regular file: /tmp/tmpkvtgo0ly/folder
+output aliases existing input hardlink exit 2, authenticated original preserved; typecase: output aliases another output or an input
+report and signature alias symlink exit 2, authenticated original preserved; typecase: output aliases another output or an input
+parent-path alias exit 2, authenticated original preserved; typecase: output aliases another output or an input
+sign key also destination exit 2, authenticated original preserved; typecase: output aliases another output or an input
+Retry with new text/order, both artifacts changed and independently authenticated: Signature Verified Successfully
+Tampered ranked count, replay: typecase: evidence diverges from the supplied files or deterministic search replay
+Tampered ranked count, trusted key: typecase: signature does not match trusted key and evidence
+All 24 physical TTF priority orders matched a scalar-by-scalar provider and independent subset oracle.
+Eight independent compiled faces, 3-node search: {'status': 'incomplete', 'lower_bound': 2, 'upper_bound': 3, 'node_budget': 3, 'nodes_visited': 3, 'tie_resolved': False} ranked ['2', '4'] difference -1 excess [0, 0] oracle ['2', '4'] Signature Verified Successfully

@@ -1,0 +1,20 @@
+list #1 text:h | ReportTitle | 潮线复测手记
+#2 text:p | P1 | 东堤刻度线 在退潮后露出。
+#3 text:p | Field | 同一把尺用于次日复测。
+#4 text:p | (default) | 附记由巡测组整理。
+
+reopened 0 [('style:paragraph-properties/fo:margin-left', 'source'), ('style:text-properties/fo:color', 'value')]
+foreign scoped style 0 [] {'value': '9cm', 'kind': 'automatic', 'name': 'HeaderOnly', 'member': 'styles.xml'}
+shifted 0 field-note field-note {}
+loop 1 ['inheritance cycle: P1 → Field → Field']
+bad input 2 error: paragraph 99 outside 1..4
+bad input 2 error: File is not a zip file
+pandoc 潮线复测手记
+
+Extra
+
+  东堤刻度线 在退潮后露出。
+
+  同一把尺用于次日复测。
+
+附记由巡测组整理。

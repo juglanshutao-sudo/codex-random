@@ -1,0 +1,29 @@
+{
+  "id": "20261201-deda2bae-P04",
+  "slot": "P04",
+  "batch_id": "20261201-deda2bae",
+  "name": "双库补货前沿",
+  "category": "F",
+  "main_user_action": "改变补货策略、两段提前期与缓冲，重放积欠和运输轨迹",
+  "core_mechanism": "显式双运输管线、旧欠单优先、相同外生需求配对补货政策",
+  "entry": "study.py",
+  "run": "python study.py study run",
+  "demo": "evidence/study.png",
+  "evidence": [
+    "evidence/study.json",
+    "evidence/paired.csv",
+    "evidence/study.sha256",
+    "evidence/study.png",
+    "evidence/recovery.json",
+    "evidence/recovery.sha256",
+    "check.py"
+  ],
+  "status": "已通过独立复验",
+  "project_id": "20261201-deda2bae-P04",
+  "purpose": "比较双阶库存策略在不同需求相位下的成本",
+  "demo_command": "python study.py trace --scenario flip --seed 0 --policy seasonal",
+  "version": "V3",
+  "review": "../_lab/batches/20261201-deda2bae/reviews/P04/",
+  "verified_code_commit": "54feda50fd6062c8706c337e0859d36c693d90c4",
+  "verified_tree": "eab216f155c5cfefe186c0417c10a13839ef10b1"
+}

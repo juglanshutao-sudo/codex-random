@@ -1,0 +1,8 @@
+cutoffs [('2399/960', '5/2', '4'), ('5/2', '5/2', '4'), ('2401/960', '13/2', '8')] withdrawal checks=3
+tick_oracle {'already_planned': 1332, 'cancelled': 4102, 'cases': 600, 'current': 3169, 'deferred': 4853, 'enter': 1706, 'lock': 1296, 'no_route': 2412, 'pending_locked': 190, 'pending_none': 238, 'pending_waiting': 172, 'plan': 5570, 'request': 16773, 'resume': 563, 'superseded_deferred': 4140}
+reopened early [('0', 'platform'), ('4', 'approach'), ('10', 'depart'), ('14', 'platform')] 128000 peak 23765 sha256=e1e64d420650d3ac2bd6fd321ee46e067b3b8bf47c0880ad23eefb01e9bdefc5
+reopened late [('0', 'platform'), ('8', 'approach'), ('9', 'depart'), ('13', 'platform')] 128000 peak 23765 sha256=c41bd344c50b63b0f5bd9afc9628e1bb07ff6c573adae4d3ac13b59ccaccb7ea
+reopened rush [('0', 'platform'), ('4', 'approach'), ('8', 'depart'), ('12', 'platform')] 144000 peak 28161 sha256=27e7c6836d955e14c248b041061d37b37de3140fbecb6749e7a45bb56b41a6e1
+first_difference_early_late 20001
+rejected_then_retried cueweave: request 2: unknown target 'D' 2
+calibration [('A', 'body', 0, 1, '1/4', '3/2'), ('B', 'pickup', 1, 1, '7/6', '4/3'), ('B', 'body', 1, 2, '3/2', '2'), ('C', 'body', 2, 1, '25/12', '7/3')] overlap_difference_range 8176 9341 frames 18686

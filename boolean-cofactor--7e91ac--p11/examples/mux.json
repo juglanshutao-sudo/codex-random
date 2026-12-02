@@ -1,0 +1,5 @@
+{
+  "expression": "(s & hi) | (~s & lo)",
+  "order": ["hi", "lo", "s"],
+  "compare": "(s | lo) & (~s | hi)"
+}

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Salt Negative · Growth reader</title><style>__STYLE__</style></head><body><main>
+<header><b>SALT NEGATIVE</b><span id="edition"></span></header>
+<div class="heading"><h1>Growth reader</h1><nav id="plates" aria-label="Choose plate"></nav></div>
+<section class="spread"><figure><canvas id="field" width="728" height="848" role="img" aria-label="Occupied cells with selected walker ending ringed"></canvas><figcaption><i id="plateName"></i><span>150 × 180 cells</span></figcaption></figure>
+<section class="notes" aria-label="Event controls"><div class="subhead"><span>Growth record</span><small id="runStatus"></small></div>
+<div class="numbers"><output id="counter"></output><label>Browse by <select id="mode"><option value="deposit">deposit</option><option value="launch">launch</option></select></label></div>
+<input id="timeline" aria-label="Position in growth record" type="range" min="0" step="1" value="0">
+<div class="transport"><button id="prev" aria-label="Previous event">←</button><button id="play">Play</button><button id="next" aria-label="Next event">→</button><button id="end" aria-label="Go to end">End</button></div>
+<div class="subhead contact"><span>Contact loupe</span><small>11 × 11 cells</small></div>
+<div class="inspection"><canvas id="loupe" width="187" height="187" role="img" aria-label="Magnified contact and earlier parent"></canvas><div><h2 id="outcome"></h2><dl><dt>Terminal cell</dt><dd id="terminal"></dd><dt>Earlier parent</dt><dd id="parent"></dd><dt>Walker travel</dt><dd id="travel"></dd></dl></div></div>
+<p id="detail"></p><details><summary>Read the marks</summary><p>The ring marks the walker's last cell. A dot in the loupe marks an earlier parent. The pale margin shows exterior space. Select Launch to include escaped and timed-out walkers.</p><p>Use the slider's arrow keys for one event, Home for the seed and End for the last event.</p></details></section></section>
+<noscript>Use the printed replay.svg to view five stages without JavaScript.</noscript>
+</main><script type="application/json" id="record">__DATA__</script><script>__SCRIPT__</script></body></html>

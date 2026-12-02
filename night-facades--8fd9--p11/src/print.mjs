@@ -19,7 +19,7 @@ function definitions(id,p) {
  return `<defs><linearGradient id="${id}-sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="${p.sky[0]}"/><stop offset=".56" stop-color="${p.sky[1]}"/><stop offset="1" stop-color="${p.sky[2]}"/></linearGradient><pattern id="${id}-grain" width="60" height="60" patternUnits="userSpaceOnUse">${L(grain,'#f9e2ba',.7,'opacity=".43"')}</pattern><pattern id="${id}-hatch" width="7" height="7" patternUnits="userSpaceOnUse">${L('M-2 2l4 -4M0 7l7 -7M5 9l4 -4',p.ink,.8,'opacity=".40"')}</pattern><pattern id="${id}-brick" width="23" height="12" patternUnits="userSpaceOnUse">${L('M0 0h23m-6 0v2m-13 4h12m-9 0v3',p.ink,.7,'opacity=".35"')}</pattern></defs>`;
 }
 function horizon(seed,t,p,id){
- const r=random(seed+'/air');let out=R(0,0,1240,390,`url(#${id}-sky)`);
+ const r=random(seed+'/air');let out=R(0,0,1240,440,`url(#${id}-sky)`,'data-paper="street"');
  const sx=[184,818,889,1000][t], sy=[113,61,104,59][t], sr=[43,41,52,20][t];out+=C(sx,sy,sr,p.sun);
  if(t===3){out+=C(sx+6,sy-4,18,p.sky[0]);out+=repeat(64,()=>C(1240*r(),r()*164,.4+r()*.8,p.sun));}
  // Thin broken bands drag horizontally across the inked sky.
@@ -107,8 +107,58 @@ function foreground(seed,t,p,id){
 export function scene(city,t,id,interactive=false){
  const p=PALETTES[t];return definitions(id,p)+horizon(city.seed,t,p,id)+facades(city,t,p,id,interactive)+`<g pointer-events="none">${foreground(city.seed,t,p,id)}</g>`;
 }
-export function edition(city,state){
+export function edition(city,state,prefix='export'){
  const w=1280,ph=505,h=98+ph*state.frames.length;
  const header=T(26,47,city.seed,30,'#252b31','font-family="serif"')+T(1254,43,`AFTERLIGHT PRESS   /   Nº ${city.number}`,15,'#49494a','font-family="monospace" text-anchor="end"');
- return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><title>${escapeXml(city.seed)} · 窗后城</title><metadata id="afterlight-edition">${escapeXml(JSON.stringify(state))}</metadata>${R(0,0,w,h,'#eee5d4')}${header}${state.frames.map((t,i)=>{const y=70+i*ph;return `<svg x="20" y="${y}" width="1240" height="440" viewBox="0 0 1240 440">${scene(city,t,'export'+t)}</svg>`+T(24,y+465,`${TIMES[t].roman}　${TIMES[t].name}　${TIMES[t].time}`,16,'#32323a','font-family="serif"')+T(1254,y+465,TIMES[t].en,12,'#514d4a','font-family="monospace" text-anchor="end"');}).join('')}</svg>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><title>${escapeXml(city.seed)} · 窗后城</title><metadata id="afterlight-edition">${escapeXml(JSON.stringify(state))}</metadata>${R(0,0,w,h,'#eee5d4')}${header}${state.frames.map((t,i)=>{const y=70+i*ph;return `<svg x="20" y="${y}" width="1240" height="440" viewBox="0 0 1240 440">${scene(city,t,prefix+t)}</svg>`+T(24,y+465,`${TIMES[t].roman}　${TIMES[t].name}　${TIMES[t].time}`,16,'#32323a','font-family="serif"')+T(1254,y+465,TIMES[t].en,12,'#514d4a','font-family="monospace" text-anchor="end"');}).join('')}</svg>`;
+}
+
+// A second printing plate, seen from the sill. The window's trade and furnishings
+// stay fixed. Daily changes affect the practical light, the person and small work marks.
+function workbench(mark,p,t,lit){
+ const ink=p.ink, detail=lit?p.light:p.wall[0];
+ switch(mark){
+ case '琴':return P('M-17 0q-9 -7 -1 -16q4 -6 1 -10q-6 -5 0 -11l5 1v-23h4v22l5 -1q6 6 0 12q-4 4 0 10q9 9 -1 16z',ink)+L('M-10 -55v48m-5 -6h8m-11 -9q3 3 1 6m10 -6q-2 2 -1 6',detail,1)+L('M6 0l10 -52',ink,2);
+ case '麦':return P('M-26 -2q1 -13 14 -16q12 -9 26 -3q9 2 12 19z',ink)+L('M-13 -12l4 -5m3 3l5 -6m3 6l5 -6m1 7l6 -4',detail,1.5)+P('M9 -4q8 -13 17 -11q7 2 8 11z',ink)+L('M19 -10l5 -3',detail,1.5);
+ case '图':return P('M-26 -3l8 -41l47 3l-10 40z',ink)+P('M-22 -6l7 -34l39 2l-8 33z',detail)+L('M-16 -12q8 -7 5 -11q6 1 9 -8l11 -3m-9 21l4 -7l9 -2',ink,1.6)+L(`M-19 -8l${20+t*4} -24`,p.accent,2)+L('M-24 0l9 -2m28 1l7 1',ink,3);
+ case '花':return P('M-16 -12h23l-3 12h-16z',ink)+L('M-5 -10q2 -14 -2 -34m4 24l11 -17m-13 9l-12 -10',ink,2.2)+P('M-8 -39q-11 -3 -8 -11q8 0 8 11m1 7q-12 1 -15 -8q11 -2 15 8m4 4q2 -10 14 -12q1 8 -14 12m-3 -15q-1 -10 6 -15q6 8 -6 15z',ink)+R(13,-10,12,10,ink)+L('M25 -8q10 0 0 6',ink,2);
+ case '相':return R(-20,-28,35,19,ink)+R(-13,-33,13,5,ink)+C(4,-19,7,detail)+C(4,-19,5,ink)+L('M-5 -9v9m0 -9l-9 9m9 -9l10 9',ink,2)+L('M-31 -49q30 7 63 0',ink,1.3)+repeat(3,i=>group(-19+i*18,-48,R(0,0,12,16,ink)+R(2,2,8,10,i===t?p.accent:p.mid)));
+ case '网':return P('M-26 -40l45 -6l5 34l-39 9z',p.mid)+repeat(6,i=>L(`M${-24+7*i} ${-39-i}l9 34`,ink,1.2))+repeat(6,i=>L(`M${-24+i*1.5} ${-39+i*6}l41 -6`,ink,1.15))+L('M-26 -40l45 -6l5 34l-39 9z',ink,2)+P('M14 -3l9 -8l10 2l-9 7z',ink);
+ case '书':return R(-22,-6,44,6,ink)+R(-18,-12,39,5,ink)+R(-24,-17,39,4,ink)+P('M-15 -19q8 -5 16 -2q8 -4 18 -2l-3 5l-15 1l-16 1z',ink)+L('M6 -2h13m-33 -8h23m-25 -6h10',detail,1)+R(23,-30,3,30,ink)+L('M15 -27h18m-8 -5v2',ink,2);
+ default:return P('M-26 -12h50l-9 11h-31z',ink)+P('M-3 -49v35h-20zM0 -45l21 30H0z',ink)+L('M-2 -51v41m-17 6h31',detail,1.1);
+ }
+}
+export function interior(city,room,t,id){
+ const m=moment(room,t),p=PALETTES[t],lit=m.lit;
+ const r=random(`${city.seed}/${room.id}/interior`),mirror=r()>.5;
+ const wall=lit?[p.light,'#f1d49b','#f3bf84','#daa66f'][t]:[p.wall[0],p.wall[2],p.mid,p.deep][t];
+ let s=definitions(id,p)+R(0,0,304,160,wall);
+ s+=R(1,0,302,159,`url(#${id}-brick)`,'opacity=".42"');
+ const ray=lit?P('M209 39l-82 103h174l-64 -103z','#ffe9ad','opacity=".32"'):P('M32 4l45 0l125 145h-59z',p.sky[1],'opacity=".27"');
+ let content=ray;
+ // A dated print and a clock are room-specific anchors between impressions.
+ const printX=81+Math.floor(r()*12);content+=R(printX,28,40,39,p.mid)+R(printX+3,31,34,32,p.wall[2])+P(`M${printX+5} 58l10 -16l8 12l7 -8l5 12z`,p.deep)+C(printX+27,37,3,p.light);
+ const [hour,minute]=TIMES[t].time.split(':').map(Number);
+ const hand=(units,period,length)=>{const a=units/period*2*Math.PI;return `M0 0l${(Math.sin(a)*length).toFixed(2)} ${(-Math.cos(a)*length).toFixed(2)}`;};
+ const face=C(0,0,12,p.ink)+C(0,0,10,lit?p.light:p.wall[0])+L(hand(hour+minute/60,12,5.7)+hand(minute,60,8.2),p.ink,1.6);
+ content+=group(158,36,mirror?`<g transform="scale(-1 1)">${face}</g>`:face);
+ content+=L('M223 0v23',p.ink,2)+P('M212 26q11 -13 22 0l6 9h-34z',p.ink)+R(208,35,30,2,lit?p.light:p.mid);
+ // Frame curtains and pot profile are determined by the same room seed every time.
+ const curtain=16+room.curtain*4;content+=P(`M0 0h${curtain+15}q-3 41 -17 63l6 66h-26z`,p.accent)+L(`M8 0q4 40 11 61m9 -61q-3 36 -9 61m0 3l6 58`,p.mid,1.6);
+ let table=group(209,119,workbench(m.mark,p,t,lit));
+ if(lit){const x=70+Math.floor(r()*18)+t*3,y=98+(t%2)*3;content+=group(x,y,P('M-12 -6q-2 -12 4 -18q7 -7 15 -2q5 3 4 9l-3 1v6l-4 4l2 5l6 4q9 12 12 23h-43q-2 -22 7 -32z',p.ink)+L(`M8 4q9 8 15 10l${10+t*3} -3`,p.ink,4)+L('M-9 -19q4 -9 14 -7',p.mid,1.8));}
+ content+=R(44,119,204,6,p.ink)+P('M51 125h7l-3 27h-3zm185 0h6l1 27h-3z',p.ink)+L('M71 131h37m-32 1l-5 20m33 -20l4 20',p.ink,3)+table;
+ if(room.pot)content+=group(271,143,P('M-7 -10H7L4 0h-8z',p.ink)+L('M0 -9v-21m0 13q-9 -1 -10 -9q9 0 10 9m0 -4q1 -9 9 -11q1 8 -9 11',p.ink,1.5));
+ s+=mirror?`<g transform="translate(304 0) scale(-1 1)">${content}</g>`:content;
+ s+=R(0,0,304,6,p.ink)+R(0,0,7,160,p.ink)+R(297,0,7,160,p.ink)+R(0,142,304,10,p.ink)+R(0,152,304,8,p.mid)+L('M0 154h304',p.wall[0],1.5)+R(0,0,304,160,`url(#${id}-grain)`,'pointer-events="none"');return s;
+}
+export function journalEdition(city,state,room){
+ const paper='#eee5d4',ink='#303a34',dim='#5f6055';
+ const settings={...state,room:room.id,kind:'window-journal'};
+ const label=`${room.number} 号 · ${room.floor} 楼 ${room.unit} 室`,name=moment(room,0).name;
+ const title=T(32,53,`${name}的窗`,35,ink,'font-family="serif"')+T(966,38,'WINDOW JOURNAL  /  AFTERLIGHT PRESS',13,dim,'font-family="monospace" text-anchor="end"')+T(966,59,`Nº ${city.number} · ${label}`,15,dim,'font-family="sans-serif" text-anchor="end"');
+ const crop=Math.max(75,Math.min(220,room.y-95));
+ const locator=`<svg x="32" y="84" width="936" height="151" viewBox="0 ${crop} 1240 200" preserveAspectRatio="xMidYMid meet">${scene(city,state.time,'locator')}<g data-location="${room.id}">${R(room.x-room.w/2-5,room.y-5,room.w+10,room.h+10,'none','stroke="#252b27" stroke-width="6"')}${R(room.x-room.w/2-5,room.y-5,room.w+10,room.h+10,'none','stroke="#fff4c2" stroke-width="2.5"')}</g></svg>`;
+ const blocks=TIMES.map((v,i)=>{const x=i%2?512:32,y=i<2?289:624,m=moment(room,i);return `<g data-impression="${i}"><svg x="${x}" y="${y}" width="456" height="240" viewBox="0 0 304 160">${interior(city,room,i,'journal'+i)}</svg>`+T(x,y+264,`${v.roman}　${v.name}　${v.time}`,18,ink,'font-family="serif"')+T(x+456,y+264,m.lit?'亮灯':'熄灯',14,dim,'text-anchor="end"')+T(x,y+293,m.story,16,ink,'font-family="sans-serif"')+'</g>';}).join('');
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="960" viewBox="0 0 1000 960"><title>${escapeXml(city.seed)} · ${name}的窗</title><metadata id="afterlight-edition">${escapeXml(JSON.stringify(settings))}</metadata>${R(0,0,1000,960,paper)}${title}${locator}${T(32,256,city.seed,18,ink,'font-family="serif"')}${T(966,256,`街区定位　${TIMES[state.time].name} ${TIMES[state.time].time}`,14,dim,'text-anchor="end"')}${blocks}</svg>`;
 }

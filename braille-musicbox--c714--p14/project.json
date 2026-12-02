@@ -2,10 +2,40 @@
   "name": "和声翻页簿",
   "project_id": "20261201-c7149f02-P14",
   "category": "D",
-  "mechanisms": ["SATB candidate enumeration", "exact layered shortest path", "conditional alternatives", "multitrack MIDI"],
+  "mechanisms": [
+    "SATB candidate enumeration",
+    "exact layered shortest path",
+    "conditional alternatives",
+    "multitrack MIDI"
+  ],
   "entrypoint": "python arrange.py examples/arc.score my-arrangement",
   "purpose": "Harmonize a fixed soprano and compare voice-leading choices by ear and cost.",
-  "demo": ["examples/arc.score","examples/arc/workbook.txt","examples/arc/arrangement.mid"],
-  "evidence": ["docs/design.md","docs/iterations.md","evidence/v0.txt","evidence/v1-tests.txt","evidence/midi-readback.txt"],
-  "status": "V1 available for independent review"
+  "demo": "examples/arc/listen.wav",
+  "evidence": [
+    "docs/design.md",
+    "docs/iterations.md",
+    "evidence/v0.txt",
+    "evidence/v1-tests.txt",
+    "evidence/midi-readback.txt",
+    "evidence/v3-tests.txt",
+    "evidence/wave-readback.txt",
+    "evidence/java-readback.txt"
+  ],
+  "status": "研发及独立复验通过",
+  "batch_id": "20261201-c7149f02",
+  "core_mechanism": "限域搜索配平和弦音、声部音域与间距，列出平行五八度等代价和替代进路",
+  "review": "docs/independent-review/README.md",
+  "reviewed_source_commit": "39676b8525a95add84ea56b17d8dea4ed75ed1c2",
+  "reviewers": [
+    "/root/edition_review"
+  ],
+  "version": "3.0",
+  "demo_files": [
+    "examples/arc.score",
+    "examples/arc/workbook.txt",
+    "examples/arc/arrangement.mid",
+    "examples/arc/listen.wav",
+    "examples/second-bass/listen.wav",
+    "examples/second-bass/workbook.txt"
+  ]
 }

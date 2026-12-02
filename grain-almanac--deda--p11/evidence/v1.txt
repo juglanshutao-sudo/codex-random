@@ -1,0 +1,16 @@
+
+
+
+
+
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+01-rime.wav decode bytes 1440000 ffplay SDL dummy 0.5s OK
+02-thaw.wav decode bytes 1632000 ffplay SDL dummy 0.5s OK
+03-silt.wav decode bytes 1536000 ffplay SDL dummy 0.5s OK
+comparison.wav decode bytes 921600 ffplay SDL dummy 0.5s OK
+source.wav decode bytes 192000 ffplay SDL dummy 0.5s OK
+01-rime grains 95 L/R RMS dBFS [-26.53 -23.89] SHA-256 1151e4544974218579ae739ea07e8c972ca75787a5824bcd976912d42a091acd
+02-thaw grains 377 L/R RMS dBFS [-19.43 -19.12] SHA-256 338f1cd1b8cba215d6c39c6bc96b21fc9ef70e0968e8ea13b2b8bd477abea210
+03-silt grains 128 L/R RMS dBFS [-19.94 -21.72] SHA-256 eb6e6a47a390a7096baed446a5869a02fa730c62e2b01f645c26f263050aa2a3
+A/B active frame fractions [0.591, 0.876, 0.562, 0.873]
+Independent process replay of all files, seed isolation, existing target and invalid scores passed.

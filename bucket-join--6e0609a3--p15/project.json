@@ -1,0 +1,29 @@
+{
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "category": "G",
+  "core_mechanism": "Grace 分桶散列连接，极端热点组通过有界磁盘重放",
+  "purpose": "数据库工程学习者检查偏斜键对磁盘连接的影响",
+  "main_user_action": "用小内存连接两份关系并复查重复键的全部匹配",
+  "inputs_outputs": "两份关系、缓冲额度 → 配对行、溢写指标",
+  "project_path": "bucket-join--6e0609a3--p15",
+  "title": "Bucket Join · 有预算的磁盘等值连接",
+  "version": "V3",
+  "status": "研发与独立验收通过",
+  "accepted": true,
+  "exploratory": false,
+  "v1_commit": "c7b04352d4de28cb295a7685131b3416b82ef682",
+  "independent_reviewers": [
+    "/root/review_systems"
+  ],
+  "run": "make demo",
+  "demo": "evidence/demo.txt",
+  "evidence": [
+    "evidence/v1-tests.txt",
+    "evidence/v3-paired.txt"
+  ],
+  "reviewed_commit": "dd0e6554692e539888aa06bd97d48eb6eda37068",
+  "review": "docs/reviews/README.md"
+}

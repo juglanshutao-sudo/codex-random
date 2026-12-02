@@ -1,0 +1,11 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B batch_balance.py /tmp/tmp1uxmcwh_/bank.csv /tmp/tmp1uxmcwh_/post.csv --out /tmp/tmp1uxmcwh_/report --scale JPY=0 --window 0 --max-group 1 exit 0 COMPLETE | matched 3..3 / 3 | 3 ambiguous | /tmp/tmp1uxmcwh_/report 
+encoded sheet bank IDs / posting IDs ["'''-101", "''-101", "'-101"] ["'''-01", "''-01", "'-01"]
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B export_locks.py /tmp/tmp1uxmcwh_/report/review.json /tmp/tmp1uxmcwh_/bank.csv /tmp/tmp1uxmcwh_/post.csv --component 1 --witness alternative-2 --out /tmp/tmp1uxmcwh_/confirmed exit 0 VERIFIED | component 1 alternative-2 | 3 bank rows pinned | /tmp/tmp1uxmcwh_/confirmed 
+selected allocation {"''-101": ["''-01"], "'-101": ['-01'], '-101': ["'-01"]} locks bank_id,posting_id,id_encoding
+'''-101,'''-01,apostrophe-v1
+''-101,'-01,apostrophe-v1
+'-101,''-01,apostrophe-v1
+ receipt digests {'bank': 'f8877cfb219a24a78616dcc9fecdb4f9c1959254b8e316ef71d5a858ad0820ec', 'ledger': '8a823e8e098e0a239d36f39b35672cc3e7c7d498eac7668d00a2f7d2a9ad1205'}
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B batch_balance.py /tmp/tmp1uxmcwh_/bank.csv /tmp/tmp1uxmcwh_/post.csv --locks /tmp/tmp1uxmcwh_/confirmed/locks.csv --out /tmp/tmp1uxmcwh_/replay --window 0 --max-group 1 --combination-budget 50000 --search-budget 100000 --default-scale 2 --scale JPY=0 exit 0 COMPLETE | matched 3..3 / 3 | 0 ambiguous | /tmp/tmp1uxmcwh_/replay 
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B export_locks.py /tmp/tmp1uxmcwh_/report/review.json /tmp/tmp1uxmcwh_/bank.csv /tmp/tmp1uxmcwh_/post.csv --component 1 --witness alternative-2 --out /tmp/tmp1uxmcwh_/bad-source exit 2  export-locks: source mismatch: normalized bank or ledger rows differ from the saved review
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B export_locks.py /tmp/tmp1uxmcwh_/forged.json /tmp/tmp1uxmcwh_/bank.csv /tmp/tmp1uxmcwh_/post.csv --component 1 --witness alternative-1 --out /tmp/tmp1uxmcwh_/bad-review exit 2  export-locks: review mismatch: current sources, stored locks and bounds do not reproduce the saved report

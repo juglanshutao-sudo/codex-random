@@ -1,0 +1,24 @@
+{
+  "browser": "Chromium 156.0.8078.79",
+  "mobileWin": {
+    "focus": "finish",
+    "bounds": {
+      "x": 12,
+      "y": 689.328125,
+      "width": 366,
+      "height": 85
+    }
+  },
+  "checks": [
+    "counterfactual first move ceilings 16 vs 21, alternate legal witness and +7 combination, original score preserved",
+    "35 target visible on same board as 2 points; initial mobile rules open",
+    "separate blocked 4♣ at 29 and next A♠ at step 17",
+    "52 keyboard plays for 36 points, replay import, completed reload and 0–52 history",
+    "8-card win 21 and loss 11 using keyboard",
+    "two plays, saved reload, export round-trip fields, invalid import kept current game",
+    "390×844 touch play; 320px overflow and minimum card width"
+  ],
+  "desktop": "1280×850",
+  "mobile": "390×844",
+  "pageErrors": []
+}

@@ -1,0 +1,3 @@
+%z:i8 = sub %later, %later
+%later:i8 = const 2
+ret i8 %z

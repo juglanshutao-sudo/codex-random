@@ -1,0 +1,30 @@
+{
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "category": "G",
+  "purpose": "数字逻辑学习者比较同一布尔函数的变量顺序开销",
+  "main_user_action": "数字逻辑学习者比较同一布尔函数的变量顺序开销",
+  "core_mechanism": "以 Shannon 分解和唯一表构建有序简约决策图，产生异或反例和逐层宽度，支持指定顺序及小规模最优序枚举",
+  "inputs_outputs": "逻辑表达式及变量顺序→ROBDD、反例、结点计数",
+  "project_path": "boolean-cofactor--7e91ac--p11",
+  "keywords": [
+    "ROBDD",
+    "Shannon分解",
+    "变量顺序"
+  ],
+  "title": "Boolean Cofactor · 给等值比较器排变量",
+  "version": "V3",
+  "status": "研发验收通过",
+  "demo": "evidence/fixed.json",
+  "run": "python3 -B cofactor.py examples/equality.json > equality-report.json",
+  "review": "reviews/README.md",
+  "research": false,
+  "demand_evidence": false,
+  "reviewers": [
+    "/root/p14"
+  ],
+  "reviewed_source": "47bb36dcac9eb5cb79990cbe4579f7226d513ff5",
+  "verified_source": "456ddf86ce00d527e2a939e4ca2466e69dd62de4"
+}

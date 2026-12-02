@@ -1,0 +1,40 @@
+{
+  "events": [
+    "beta4",
+    "rc1",
+    "rc2",
+    "rc3",
+    "final"
+  ],
+  "origin": "beta4",
+  "constraints": [
+    {
+      "id": "beta4-rc1",
+      "from": "beta4",
+      "to": "rc1",
+      "min": 14,
+      "max": 14
+    },
+    {
+      "id": "rc1-rc2",
+      "from": "rc1",
+      "to": "rc2",
+      "min": 23,
+      "max": 23
+    },
+    {
+      "id": "rc2-rc3",
+      "from": "rc2",
+      "to": "rc3",
+      "min": 35,
+      "max": 35
+    },
+    {
+      "id": "rc3-final",
+      "from": "rc3",
+      "to": "final",
+      "min": 19,
+      "max": 19
+    }
+  ]
+}

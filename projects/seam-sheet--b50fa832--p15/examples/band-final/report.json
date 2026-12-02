@@ -1,0 +1,122 @@
+{
+  "format": "seamsheet-report-v1",
+  "input_sha256": "298bd8d2c58d8590b61e69ec88f851f8c0a8a893982da903909abbe1d911aa66",
+  "context": "a8f3b22a14823d2656ed39f269be4407aa9d30ae91043842977ec9a233747372",
+  "geometry": {
+    "rows": 1,
+    "columns": 3,
+    "pages": [
+      1,
+      2,
+      3
+    ],
+    "trim_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "overlap_mm": [
+      10.0,
+      0.0
+    ]
+  },
+  "status": "resolved",
+  "issues": [],
+  "layouts_scored": 1,
+  "near_layouts": 1,
+  "suggested_anchor": null,
+  "locks_applied": [
+    {
+      "row": 1,
+      "column": 1,
+      "page": 2
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "page": 3
+    }
+  ],
+  "layout": [
+    [
+      2,
+      3,
+      1
+    ]
+  ],
+  "alternatives": [],
+  "score": 2.0,
+  "runner_up_gap": null,
+  "seams": [
+    {
+      "from": 2,
+      "to": 3,
+      "direction": "right",
+      "kind": "supported",
+      "match": 1.0
+    },
+    {
+      "from": 3,
+      "to": 1,
+      "direction": "right",
+      "kind": "supported",
+      "match": 1.0
+    }
+  ],
+  "holes": 0,
+  "export_status": "written",
+  "composite": {
+    "size_mm": [
+      159.99999491373697,
+      50.00000038146972
+    ],
+    "regions": [
+      {
+        "destination_pt": [
+          0.0,
+          0.0,
+          170.0787353515625,
+          141.73228454589844
+        ],
+        "page": 2,
+        "source_pt": [
+          0.0,
+          0.0,
+          170.0787353515625,
+          141.73228454589844
+        ]
+      },
+      {
+        "destination_pt": [
+          170.0787353515625,
+          0.0,
+          311.8110140102116,
+          141.73228454589844
+        ],
+        "page": 3,
+        "source_pt": [
+          28.346456692913392,
+          0.0,
+          170.07873535156247,
+          141.73228454589844
+        ]
+      },
+      {
+        "destination_pt": [
+          311.8110140102116,
+          0.0,
+          453.5432926688607,
+          141.73228454589844
+        ],
+        "page": 1,
+        "source_pt": [
+          28.346456692913364,
+          0.0,
+          170.0787353515625,
+          141.73228454589844
+        ]
+      }
+    ]
+  }
+}

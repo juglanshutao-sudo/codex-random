@@ -1,0 +1,46 @@
+{
+  "gdal": "3.10.3",
+  "verified_slots": 6,
+  "vertex_counts": [
+    362,
+    361,
+    365,
+    362,
+    362,
+    587
+  ],
+  "json_and_csv_exact_components": 24,
+  "coordinate_extent": {
+    "xmin": -180.00000000000006,
+    "ymin": -89.99999550842358,
+    "xmax": 180.0033129137219,
+    "ymax": 89.99999550842358
+  },
+  "stale_ogr_summary_xmax": 200.0,
+  "stale_shapeledger_diagnostics": [
+    {
+      "code": "extent_xmin",
+      "file": "shp",
+      "byte": 112,
+      "record": 1,
+      "expected": -180.0,
+      "actual": -222.0
+    },
+    {
+      "code": "extent_xmax",
+      "file": "shp",
+      "byte": 52,
+      "record": null,
+      "expected": 180.0033129137219,
+      "actual": 200.0
+    },
+    {
+      "code": "extent_xmax",
+      "file": "shx",
+      "byte": 52,
+      "record": null,
+      "expected": 180.0033129137219,
+      "actual": 200.0
+    }
+  ]
+}

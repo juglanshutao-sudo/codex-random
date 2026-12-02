@@ -96,6 +96,15 @@ function render() {
   $('universe').value = universe;
   $('undo').disabled = !undoStack.length;
   board = Patch.slots(project.entries,universe);
+  const gaps=Patch.freeRuns(board);
+  $('gap-summary').textContent=gaps.length+' free range'+(gaps.length===1?'':'s')+' · longest '+Math.max(0,...gaps.map(g=>g.size))+' ch';
+  $('free-ranges').replaceChildren();
+  for(const gap of gaps){
+    const button=document.createElement('button');button.type='button';
+    button.textContent=range(gap.start,gap.start+gap.size-1)+' · '+gap.size+' ch';
+    button.onclick=()=>{selectAddress(gap.start);$('map').focus();};
+    $('free-ranges').append(button);
+  }
   const free = board.filter(owners => !owners.length).length;
   $('stats').textContent = (512-free) + ' occupied  /  ' + free + ' free  /  512 channels';
   let matrix = '';
@@ -229,13 +238,16 @@ $('universe').onchange = e => {
     replace(next,'Added universe ' + number(next.universes) + '.',next.universes);
   } else { universe = Number(e.target.value); render(); }
 };
-$('preview').onclick = () => {
+$('preview').onclick=()=>preview(false);
+function preview(retry){
   let proposal;
-  try { proposal = Patch.propose(project); }
+  try { proposal = Patch.propose(project,retry); }
   catch (err) {
     const ids = err.recordIds || [];
     const links = ids.map((id, i) => '<button type="button" data-locate="' + i + '">Edit ' + esc(id) + '</button>').join('');
-    openDialog('Allocation blocked','<p class="diagnosis">' + esc(err.message) + '</p>' + links,cancel,()=>{});
+    const retryButton=err.canRetry?'<button type="button" id="retry" class="primary">Try other gap assignments</button>':'';
+    openDialog('Allocation blocked','<p class="diagnosis">' + esc(err.message) + '</p>' + links,cancel+retryButton,()=>{});
+    if($('retry'))$('retry').onclick=()=>{$('dialog').close();preview(true);};
     for (const button of $('dialogBody').querySelectorAll('[data-locate]')) {
       button.onclick = () => {
         $('dialog').close();
@@ -249,9 +261,9 @@ $('preview').onclick = () => {
     moves.map(m=>'<div class="diff"><b>' + esc(m.id) + ' · U' + number(m.universe) + '</b><span>' +
       (m.old === null?'Pending':pad(m.old)) + ' → ' + range(m.start,m.end) + '</span></div>').join('') :
     '<p>All records already have clear addresses.</p>';
-  openDialog('Allocation preview',content,cancel + (moves.length ? confirmButton('Apply ' + moves.length + (moves.length===1?' change':' changes')):''),
+  openDialog(retry?'Recovered allocation':'Allocation preview',content,cancel + (moves.length ? confirmButton('Apply ' + moves.length + (moves.length===1?' change':' changes')):''),
     ()=>{ if (moves.length) replace(proposal.project,'Applied ' + moves.length + ' address changes.'); $('dialog').close(); });
-};
+}
 $('undo').onclick = () => {
   if (!undoStack.length) return;
   project = undoStack.pop(); universe = Math.min(universe,project.universes);

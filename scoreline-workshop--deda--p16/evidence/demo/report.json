@@ -1,0 +1,21 @@
+{
+  "cutoff": "2023-08-01",
+  "train_n": 380,
+  "test_n": 380,
+  "model_id": "6953a049a44dafe20265759e33dc0825bcf8fe3370fa5584315a32ee860af65b",
+  "dataset_sha256": "361b944fc4983fadc2be79f9a3fe63f51991e6b21fe27d13f991b4a40c6cb896",
+  "test_first": "2023-08-11",
+  "test_last": "2024-05-19",
+  "cold_matches": 108,
+  "team": {
+    "score_nll": 3.219770235865068,
+    "result_nll": 1.0009176036550158,
+    "brier": 0.5969082775493193
+  },
+  "baseline": {
+    "score_nll": 3.2514169242832724,
+    "result_nll": 1.0574174724235144,
+    "brier": 0.6389684908516494
+  },
+  "team_minus_baseline_score_nll": -0.031646688418204505
+}

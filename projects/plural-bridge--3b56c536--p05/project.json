@@ -7,7 +7,7 @@
   "category": "C",
   "mechanism": "Certified periodic class relation and context-keyed per-slot text consensus",
   "summary": "Migrate plural translations to a changed gettext rule and export least-count witnesses for reviewer decisions.",
-  "status": "review_pending",
+  "status": "已完成",
   "version": "V3",
   "entry": "bridge.py",
   "verify_argv": [
@@ -24,5 +24,14 @@
     "evidence/v3-tests.txt",
     "samples/polish-upgrade/triage.txt",
     "evidence/polish-baseline.txt"
-  ]
+  ],
+  "verified_commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "review": "reviews/README.md",
+  "reviews": [
+    "reviews/review_tools/report.md",
+    "reviews/review_tools/retest-ee2827f4.md"
+  ],
+  "demo": "samples/polish-upgrade/triage.txt",
+  "run": "README.md",
+  "core_mechanism": "求新旧 gettext 复数选择器之间可证明的映射，并生成复核清单。"
 }

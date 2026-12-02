@@ -1,0 +1,3 @@
+input [81, 0, 8, 0, 2, 80] width=2 bins=4
+actual and expected [(0, 1), (0, 3), (2, 4), (8, 2), (80, 5), (81, 0)]
+Work(probes=17, comparisons=13, fallback_pops=1, migrations=0, rebuilds=0)

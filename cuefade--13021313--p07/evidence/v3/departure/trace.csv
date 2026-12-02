@@ -1,0 +1,4 @@
+cue,at_ms,scene,channel,address,action,previous_source,before_exact,source,target_dmx,nominal_end_ms,motion_at_ms
+LX12,0,leave,gangway.dimmer,7,fade,@patch,180,LX12,0,2000,0
+LX12,0,leave,sky.blue,42,fade,@patch,0,LX12,240,7000,3000
+LX12,0,leave,departure.sign,313,snap,@patch,0,LX12,200,1000,1000

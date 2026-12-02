@@ -652,3 +652,13 @@ kbd {
 .tool-strip input{width:4em;min-height:36px;background:var(--paper);border:1px solid #abab9f;font:inherit}
 .tool-strip label,#ledger{font:12px/1.4 var(--mono)}#ledger{margin:8px 0;color:#65304a}
 @media(max-width:660px){.tool-strip input,.tool-strip button{min-height:44px}.tool-strip{gap:4px}}
+
+#comparison{border-block:1px solid var(--line);margin:12px 0;padding:9px 0}
+#comparison summary{font:600 15px var(--sans);cursor:pointer;color:#204a44;padding:4px 0}
+.comparison-head,.diff-walk{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.comparison-head{justify-content:space-between;font:12px var(--mono);padding:12px 0}
+.compare-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.compare-grid figure{margin:0;background:var(--paper);border:1px solid var(--line);padding:8px}
+.compare-grid canvas{width:100%;height:115px;object-fit:contain;image-rendering:pixelated;background:#f0ead6}
+.compare-grid figcaption,.diff-key{font:12px var(--mono);margin-top:5px}.diff-key b:first-of-type{color:#9b3d26}.diff-key b:last-of-type{color:#275779}
+@media(max-width:660px){.compare-grid canvas{height:84px}.compare-grid figure{padding:4px}.diff-walk{gap:4px}.diff-walk button{min-height:44px}}

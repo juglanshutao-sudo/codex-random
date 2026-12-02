@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from xml.etree import ElementTree as ET
 
 from grid import STAR, Singular, area, cross, make_patch
@@ -69,6 +70,21 @@ class PrintWorkflow(unittest.TestCase):
     def cli(self,*args):
         return subprocess.run([sys.executable,ROOT/'press.py',*args],capture_output=True,text=True)
 
+    def test_shifted_neighbor_reaches_top_edge(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest=Path(tmp)/'crop'
+            res=self.cli('soundings',dest,'--edge','5','--register','1','1')
+            self.assertEqual(res.returncode,0,res.stderr)
+            root=ET.parse(dest/'plate.svg').getroot()
+            witness='f0--6_f1--9'
+            self.assertIsNotNone(root.find(f".//*[@id='mark-{witness}']"))
+            self.assertIsNone(root.find(f".//*[@id='{witness}']"))
+            with (dest/'tiles.csv').open() as f:
+                rows=list(csv.DictReader(f))
+            self.assertNotIn(witness,{r['tile'] for r in rows})
+            self.assertEqual(len(rows),2001)
+            self.assertAlmostEqual(sum(float(r['visible_mm2']) for r in rows),WIDTH*HEIGHT,places=5)
+
     def test_locked_editions(self):
         with tempfile.TemporaryDirectory() as t:
             for name in EDITIONS:
@@ -85,6 +101,35 @@ class PrintWorkflow(unittest.TestCase):
                     rows=list(csv.DictReader(fd))
                 self.assertEqual(ids,{r['tile'] for r in rows})
                 self.assertAlmostEqual(sum(float(r['visible_mm2']) for r in rows),WIDTH*HEIGHT,places=6)
+
+    def test_film_positives(self):
+        with tempfile.TemporaryDirectory() as t:
+            dest=Path(t)/'impression'
+            res=self.cli('samara',dest,'--films')
+            self.assertEqual(res.returncode,0,res.stderr)
+            film_dir=dest/'films'
+            inks=json.loads((film_dir/'inks.json').read_text())
+            self.assertEqual(len(inks['films']),7)
+            root=ET.parse(dest/'plate.svg').getroot()
+            master={g.get('id'):g for g in root.findall(f'{{{SVG}}}g')}
+            with zipfile.ZipFile(ROOT/'editions'/'samara-films.zip') as archive:
+                for f in film_dir.iterdir():
+                    self.assertEqual(f.read_bytes(),archive.read('samara-films/'+f.name))
+            for film in inks['films']:
+                mask=ET.parse(film_dir/film['file']).getroot()
+                for ident,group in master.items():
+                    copies=list(mask.find(f"./*[@id='{ident}']").iter())
+                    elements=list(group.iter())
+                    self.assertEqual(len(elements),len(copies))
+                    for original,positive in zip(elements,copies):
+                        for key,val in original.attrib.items():
+                            if key in ('fill','stroke') and val.startswith('#'):
+                                expect='black' if val==film['target_rgb'] else 'white'
+                            else:
+                                expect=val
+                            self.assertEqual(positive.get(key),expect)
+                guide=mask.find("./*[@id='film-guide']")
+                self.assertEqual(len(guide.findall(f'{{{SVG}}}circle')),4)
 
     def test_ink_and_register_and_failures(self):
         with tempfile.TemporaryDirectory() as t:

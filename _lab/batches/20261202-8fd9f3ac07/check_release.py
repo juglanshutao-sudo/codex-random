@@ -27,6 +27,13 @@ def audit(closure):
             problems.append("Gallery differs from current metadata")
     except (ValueError, OSError) as error:
         problems.append(str(error))
+    if closure:
+        runs = json.loads((BATCH / "verification.json").read_text())
+        receipt = json.loads((BATCH / "reviewed-main.json").read_text())
+        verified = {r["slot"]: r for r in runs}
+        saved = {r["slot"]: r for r in receipt["projects"]}
+        if len(runs) != 16 or len(saved) != 16:
+            problems.append("Expected 16 release tests and remote confirmations")
     for record in records:
         slot = record["slot"]
         issue = lambda message: problems.append(f"{slot} {message}")
@@ -53,6 +60,23 @@ def audit(closure):
                 issue("unreadable evidence file " + path)
         if record.get("demo") and not artifact(record["project_path"] + "/" + record["demo"]):
             issue("unreadable demonstration")
+        if not record.get("run") or not artifact(record["project_path"] + "/" + record.get("comparison_document", "")):
+            issue("missing documented command or comparison")
+        if record.get("preview") and not artifact(record["project_path"] + "/" + record["preview"]):
+            issue("missing preview")
+        if closure:
+            run = verified.get(slot, {})
+            remote = saved.get(slot, {})
+            if (run.get("code_commit") != record["verified_code_commit"] or not run.get("checks")
+                    or any(check["exit_code"] != 0 for check in run["checks"])):
+                issue("missing or unsuccessful version-bound verification")
+            if (remote.get("code_commit") != record["verified_code_commit"]
+                    or remote.get("project_status") != "reviewed" or remote.get("tracked_files", 0) == 0
+                    or receipt["delivery"] != record.get("verified_delivery_commit")):
+                issue("missing remote confirmation of reviewed content")
+            for report in record["reviews"]:
+                if artifact(report) and record["verified_code_commit"][:7] not in (ROOT / report).read_text():
+                    issue("missing signed revision in " + report)
         reviewers = set(record.get("reviewers", []))
         if record["owner"] in reviewers or len(reviewers) < (3 if record["exploration"] else 1):
             issue("independent reviewer count")

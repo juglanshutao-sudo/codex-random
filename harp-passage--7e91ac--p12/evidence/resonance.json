@@ -1,0 +1,114 @@
+{
+  "status": "ok",
+  "title": "Two strings for middle C",
+  "initial": "Dn Cn Bn | En Fn Gn An",
+  "notches": 4,
+  "respellings": 1,
+  "events": [
+    {
+      "cue": "A · let the low B string ring",
+      "written": [
+        "G3",
+        "C4"
+      ],
+      "play": [
+        "G3",
+        "B#3"
+      ],
+      "setting": "Dn Cn B# | En Fn Gn An",
+      "diagram": "--v|----",
+      "moves": [
+        "B#"
+      ],
+      "foot_steps": [
+        1,
+        0
+      ],
+      "slots": 1,
+      "ringing": [
+        {
+          "string": "B#3",
+          "from": 1,
+          "through": 3
+        }
+      ]
+    },
+    {
+      "cue": "m.2 · pass through C sharp",
+      "written": [
+        "C#4",
+        "D4"
+      ],
+      "play": [
+        "C#4",
+        "D4"
+      ],
+      "setting": "Dn C# B# | En Fn Gn An",
+      "diagram": "-vv|----",
+      "moves": [
+        "C#"
+      ],
+      "foot_steps": [
+        1,
+        0
+      ],
+      "slots": 1,
+      "ringing": [
+        {
+          "string": "B#3",
+          "from": 1,
+          "through": 3
+        }
+      ]
+    },
+    {
+      "cue": "m.3 · echo the first C",
+      "written": [
+        "C4",
+        "E4"
+      ],
+      "play": [
+        "C4",
+        "E4"
+      ],
+      "setting": "Dn Cn B# | En Fn Gn An",
+      "diagram": "--v|----",
+      "moves": [
+        "Cn"
+      ],
+      "foot_steps": [
+        1,
+        0
+      ],
+      "slots": 1,
+      "ringing": [
+        {
+          "string": "B#3",
+          "from": 1,
+          "through": 3
+        }
+      ]
+    },
+    {
+      "cue": "B · damp, then release the B pedal",
+      "written": [
+        "B3",
+        "D4"
+      ],
+      "play": [
+        "B3",
+        "D4"
+      ],
+      "setting": "Dn Cn Bn | En Fn Gn An",
+      "diagram": "---|----",
+      "moves": [
+        "Bn"
+      ],
+      "foot_steps": [
+        1,
+        0
+      ],
+      "slots": 1
+    }
+  ]
+}

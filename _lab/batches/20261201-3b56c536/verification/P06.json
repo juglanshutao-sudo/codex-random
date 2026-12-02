@@ -1,0 +1,16 @@
+{
+  "slot": "P06",
+  "project": "projects/calframe-match--3b56c536--p06",
+  "commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "tree": "3081e0c470a199e5869f08e14764322c23f6ee05",
+  "verify_argv": [
+    "python",
+    "-B",
+    "tests/verify.py"
+  ],
+  "returncode": 0,
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "utc": "2026-12-02T02:14:21.045139+00:00",
+  "output": "test_boundaries_and_scoring (__main__.Contract.test_boundaries_and_scoring) ... ok\ntest_fixture_and_three_phase_acceptance (__main__.Contract.test_fixture_and_three_phase_acceptance) ... ok\ntest_invalid_profile_and_missing_input (__main__.Contract.test_invalid_profile_and_missing_input) ... ok\ntest_malformed_files_and_classification (__main__.Contract.test_malformed_files_and_classification) ... ok\ntest_nonvalue_simple_isolated (__main__.Contract.test_nonvalue_simple_isolated) ... ok\ntest_quoted_syntax_and_alias_agreement (__main__.Contract.test_quoted_syntax_and_alias_agreement) ... ok\ntest_unknown_conflict_and_mixed_reasons (__main__.Contract.test_unknown_conflict_and_mixed_reasons) ... ok\ntest_windowed_readout (__main__.Contract.test_windowed_readout) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.778s\n\nOK\n"
+}

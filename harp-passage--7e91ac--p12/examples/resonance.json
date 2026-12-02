@@ -1,0 +1,10 @@
+{
+  "title": "Two strings for middle C",
+  "events": [
+    {"cue": "A · let the low B string ring", "notes": ["G3", "C4"], "slots": 1,
+     "let_ring": [{"string": "B#3", "through": 3}]},
+    {"cue": "m.2 · pass through C sharp", "notes": ["C#4", "D4"], "pins":{"C":"#"}, "slots": 1},
+    {"cue": "m.3 · echo the first C", "notes": ["C4", "E4"], "slots": 1},
+    {"cue": "B · damp, then release the B pedal", "notes": ["B3", "D4"], "pins":{"B":"n"}, "slots": 1}
+  ]
+}

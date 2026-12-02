@@ -19,3 +19,27 @@
 **Test.** Run `python3 -B verify.py`. The [recorded result](evidence/v1.json) covers 105 oracle cases, 332 endpoint/source checks, 121 ancestry queries and 33 publication-failure checks. The square closes within 10⁻⁸. The hand fork restores its eastward heading. Three example SVGs reproduced byte-for-byte. Opened all three rendered plates after rasterization with Inkscape 1.4 and checked the branch restoration, selection marks and margins.
 
 **Remaining.** The visible object ID is currently the bridge from illustration to query. A source inspection feature for a plate coordinate could bring L-studio's direct model manipulation closer to a static file workflow while retaining the headless CLI. Independent review is pending.
+
+## V2 · Restore the printed title margin
+
+**Goal.** Resolve the independent studio review's only open finding. The review's long willow filename produced a 913.6-unit heading starting at x=36.36 on an 800-unit plate. I reproduced the measurement with its supplied probe.
+
+**Change.** Wrapped longer headings into two rows and chose a font-size budget from the longest row. Very long display titles gain an ellipsis while the accessible SVG title keeps the complete name. Printable Unicode filenames and XML escaping remain supported.
+
+**Test.** Run `python3 probes/title_layout.py` with Inkscape 1.4 for independent glyph measurements of the reported filename, 90 consecutive wide letters, a long CJK name and a short example. The original willow title now occupies 282.716 units from x=36.207. The [measurements](evidence/v2-layout.json) place all four titles within the margins. The full original verifier and independent studio probe passed again.
+
+**Remaining.** Selecting a segment in the printed image still requires finding an object ID.
+
+## V3 design decision · Picking a source from the illustration
+
+Four interaction sketches were considered before implementation. A separate split-pane source editor would show the rule beside each drawing but require a second viewer. A magnifier lens would clarify dense lines but obscure intersections under the pointer. An always-on numbered overlay would clutter the 642-stroke comb. A movable crosshair on the specimen plate keeps its full shape visible and gives the command-line compiler the exact coordinates for an ancestry lookup. The selected design uses the existing vermilion ink for the crosshair, a single coordinate readout below the ink area and keyboard arrows for fine adjustment.
+
+## V3 · Resolve a point on the plate to a rule lineage
+
+**Goal.** Start from visible ink in the specimen and preserve ambiguity where strokes meet or coincide.
+
+**Change.** Added `--at X Y` and a configurable pick radius. A shared plate transform and finite segment projection measure the actual SVG centerlines. The nearest tied stroke drawn last is selected, and every tied ID is returned so each can be traced. A bounded second traversal follows the selected stroke without constructing a new drawing. Standalone SVGs embed a crosshair with mouse, touch and keyboard controls to supply viewBox coordinates to this query.
+
+**Test.** The [offline verifier](evidence/v3.json) compared 30 queries against a separate endpoint/triangle-altitude calculation on the serialized SVGs. It checked a three-way junction, two coincident segments with different source histories, 47 publication/error cases and three title regressions alongside the V1 checks. Chromium 156.0.8078.79 returned stroke 128 and source 7:12 from mouse and touch picks on the Fen Plume. Shift+Right followed by Up moved a keyboard-only pick to (410,372). Captured and inspected the actual [800 × 700 desktop](evidence/picker-desktop.png) and [390 × 844 mobile](evidence/picker-mobile.png) views. On mobile the plate fits horizontally and the readout sits above the footer. [Browser results](evidence/v3-browser.json).
+
+**Remaining.** ViewBox selection follows stroke centerlines. Stroke width does not affect the nearest-distance rule. Interactive readout requires a standalone SVG viewer with scripts enabled. The standard CLI and a vector editor's coordinates work headlessly. The independent ending review is pending.

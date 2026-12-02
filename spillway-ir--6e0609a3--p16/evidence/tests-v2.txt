@@ -1,0 +1,16 @@
+test_arithmetic_vectors (test_spillway.SpillwayTests.test_arithmetic_vectors) ... ok
+test_bad_ir (test_spillway.SpillwayTests.test_bad_ir) ... ok
+test_cli_saved_roundtrip_and_errors (test_spillway.SpillwayTests.test_cli_saved_roundtrip_and_errors) ... ok
+test_double_spill_full_budget (test_spillway.SpillwayTests.test_double_spill_full_budget) ... ok
+test_home_interval_and_group_mutations (test_spillway.SpillwayTests.test_home_interval_and_group_mutations) ... ok
+test_independent_isa_failures (test_spillway.SpillwayTests.test_independent_isa_failures) ... ok
+test_no_spill_and_reused_register (test_spillway.SpillwayTests.test_no_spill_and_reused_register) ... ok
+test_reviewed_live_home_forgery (test_spillway.SpillwayTests.test_reviewed_live_home_forgery) ... ok
+test_slot_reuse_and_unused_definition (test_spillway.SpillwayTests.test_slot_reuse_and_unused_definition) ... ok
+test_stack_home_forgery (test_spillway.SpillwayTests.test_stack_home_forgery) ... ok
+test_symbolic_kills_alias_that_zero_inputs_hide (test_spillway.SpillwayTests.test_symbolic_kills_alias_that_zero_inputs_hide) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.297s
+
+OK

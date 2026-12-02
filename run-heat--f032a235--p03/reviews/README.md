@@ -4,4 +4,5 @@
 
 - [final_reproduction.md](final_reproduction.md)
 - [lead_m.md](lead_m.md)
+- [method_final.md](method_final.md)
 - [science_l.md](science_l.md)

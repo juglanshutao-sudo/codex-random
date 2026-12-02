@@ -1,0 +1,9 @@
+record,waveform,byte_offset,byte_length,sha256,nslc,record_start_utc,rate_hz,slice,start_index,stop_index,samples,first_unix_s,last_unix_s,status,reason,candidates
+0,fixtures/handover.mseed,0,512,e3860165f28a8cd535bc5a318d76d724c10300c83ab1375b67200ce9747ca883,XX.DEMO..BHZ,2024-01-01T00:00:00Z,10,2,20,21,1,1704067202,1704067202,boundary_review,closed_epochs_share_sample,n1.s1.c2|n1.s1.c3
+0,fixtures/handover.mseed,0,512,e3860165f28a8cd535bc5a318d76d724c10300c83ab1375b67200ce9747ca883,XX.DEMO..BHZ,2024-01-01T00:00:00Z,10,4,30,33,3,1704067203,8520336016/5,ambiguous,multiple_epochs,n1.s1.c3|n1.s1.c4
+0,fixtures/handover.mseed,0,512,e3860165f28a8cd535bc5a318d76d724c10300c83ab1375b67200ce9747ca883,XX.DEMO..BHZ,2024-01-01T00:00:00Z,10,6,36,40,4,8520336018/5,17040672039/10,missing,no_epoch,
+0,fixtures/handover.mseed,0,512,e3860165f28a8cd535bc5a318d76d724c10300c83ab1375b67200ce9747ca883,XX.DEMO..BHZ,2024-01-01T00:00:00Z,10,7,40,48,8,1704067204,17040672047/10,missing,no_response,n1.s2.c1
+0,fixtures/handover.mseed,0,512,e3860165f28a8cd535bc5a318d76d724c10300c83ab1375b67200ce9747ca883,XX.DEMO..BHZ,2024-01-01T00:00:00Z,10,8,48,50,2,8520336024/5,17040672049/10,missing,no_epoch,
+0,fixtures/handover.mseed,0,512,e3860165f28a8cd535bc5a318d76d724c10300c83ab1375b67200ce9747ca883,XX.DEMO..BHZ,2024-01-01T00:00:00Z,10,9,50,66,16,1704067205,3408134413/2,rate_mismatch,declared_rate_disagrees,n1.s2.c2
+0,fixtures/handover.mseed,0,512,e3860165f28a8cd535bc5a318d76d724c10300c83ab1375b67200ce9747ca883,XX.DEMO..BHZ,2024-01-01T00:00:00Z,10,10,66,71,5,8520336033/5,1704067207,missing,no_epoch,
+0,fixtures/handover.mseed,0,512,e3860165f28a8cd535bc5a318d76d724c10300c83ab1375b67200ce9747ca883,XX.DEMO..BHZ,2024-01-01T00:00:00Z,10,12,90,100,10,1704067209,17040672099/10,missing,no_epoch,

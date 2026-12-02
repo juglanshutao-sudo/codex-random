@@ -25,7 +25,7 @@ def cascade(a, b):
     ])
 
 
-def recover(measured, left, right, diagnostics, floor=1e-12, max_cond=1e8, max_residual=1e-9):
+def recover(measured, left, right, diagnostics, floor=1e-12, max_cond=1e8, max_residual=1e-9, max_noise_gain=None):
     """Inputs run left→right. Raise PointError on an untrustworthy point."""
     with np.errstate(divide="raise", over="raise", invalid="raise", under="ignore"):
         diagnostics["method"] = "internal-waves"
@@ -58,4 +58,13 @@ def recover(measured, left, right, diagnostics, floor=1e-12, max_cond=1e8, max_r
         diagnostics["residual"] = residual
         if residual > max_residual:
             raise PointError(f"reconstruction residual {residual:.5g} exceeds {max_residual:g}")
+        # dD = (I - D R) O^-1 dM A^-1. This product of spectral
+        # norms is the induced first-order gain under Frobenius norms.
+        response = (np.eye(2) - dut * reflection) / outward
+        gain = float(np.linalg.norm(response,2) / np.linalg.svd(a,compute_uv=False)[-1])
+        if not np.isfinite(gain):
+            raise PointError("non-finite measurement noise gain")
+        diagnostics["noise_gain"] = gain
+        if max_noise_gain is not None and gain > max_noise_gain:
+            raise PointError(f"measurement noise gain {gain:.5g} exceeds {max_noise_gain:g}")
         return dut

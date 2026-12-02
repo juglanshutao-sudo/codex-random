@@ -1,0 +1,175 @@
+{
+  "lower": "3/2",
+  "upper": "9/2",
+  "midpoint": "3",
+  "width": "3",
+  "worst_absolute_error": "3/2",
+  "gaps": [
+    {
+      "start": "0",
+      "end": "1",
+      "lower": "1/2",
+      "upper": "1/2",
+      "width": "0",
+      "lower_curve": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "upper_curve": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ]
+    },
+    {
+      "start": "1",
+      "end": "2",
+      "lower": "1/2",
+      "upper": "1/2",
+      "width": "0",
+      "lower_curve": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "0"
+        ]
+      ],
+      "upper_curve": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "0"
+        ]
+      ]
+    },
+    {
+      "start": "2",
+      "end": "6",
+      "lower": "0",
+      "upper": "3",
+      "width": "3",
+      "lower_curve": [
+        [
+          "2",
+          "0"
+        ],
+        [
+          "6",
+          "0"
+        ]
+      ],
+      "upper_curve": [
+        [
+          "2",
+          "0"
+        ],
+        [
+          "3",
+          "1"
+        ],
+        [
+          "5",
+          "1"
+        ],
+        [
+          "6",
+          "0"
+        ]
+      ]
+    },
+    {
+      "start": "6",
+      "end": "7",
+      "lower": "1/2",
+      "upper": "1/2",
+      "width": "0",
+      "lower_curve": [
+        [
+          "6",
+          "0"
+        ],
+        [
+          "7",
+          "1"
+        ]
+      ],
+      "upper_curve": [
+        [
+          "6",
+          "0"
+        ],
+        [
+          "7",
+          "1"
+        ]
+      ]
+    }
+  ],
+  "plan": {
+    "width_budget": "5/2",
+    "status": "achievable",
+    "selected_midpoints": [
+      "4"
+    ],
+    "worst_remaining_width": "5/2",
+    "candidates": [
+      {
+        "time": "4",
+        "feasible_rate": [
+          "0",
+          "1"
+        ],
+        "worst_rate": "1/2",
+        "worst_width": "5/2",
+        "guaranteed_gain": "1/2"
+      },
+      {
+        "time": "1/2",
+        "feasible_rate": [
+          "1/2",
+          "1/2"
+        ],
+        "worst_rate": "1/2",
+        "worst_width": "0",
+        "guaranteed_gain": "0"
+      },
+      {
+        "time": "3/2",
+        "feasible_rate": [
+          "1/2",
+          "1/2"
+        ],
+        "worst_rate": "1/2",
+        "worst_width": "0",
+        "guaranteed_gain": "0"
+      },
+      {
+        "time": "13/2",
+        "feasible_rate": [
+          "1/2",
+          "1/2"
+        ],
+        "worst_rate": "1/2",
+        "worst_width": "0",
+        "guaranteed_gain": "0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+test_band_visible_stud_spacing_in_poppler (test_seamsheet.Reconstruction.test_band_visible_stud_spacing_in_poppler) ... ok
+test_blank_even_with_all_pages_locked (test_seamsheet.Reconstruction.test_blank_even_with_all_pages_locked) ... ok
+test_cli_full_geometry_pixels_and_scale (test_seamsheet.Reconstruction.test_cli_full_geometry_pixels_and_scale) ... ok
+test_invalid_geometry_and_overwrite (test_seamsheet.Reconstruction.test_invalid_geometry_and_overwrite) ... ok
+test_missing_confirmation_and_regions (test_seamsheet.Reconstruction.test_missing_confirmation_and_regions) ... ok
+test_poppler_missing_marker_prints_and_extracts (test_seamsheet.Reconstruction.test_poppler_missing_marker_prints_and_extracts) ... ok
+test_raster_and_non_tile_cover (test_seamsheet.Reconstruction.test_raster_and_non_tile_cover) ... ok
+test_six_way_band_ambiguity_and_two_external_clues (test_seamsheet.Reconstruction.test_six_way_band_ambiguity_and_two_external_clues) ... ok
+test_tie_and_audited_lock (test_seamsheet.Reconstruction.test_tie_and_audited_lock) ... ok
+test_wrong_map_keeps_conflict_visible (test_seamsheet.Reconstruction.test_wrong_map_keeps_conflict_visible) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.234s
+
+OK
+band: Poppler visible hardware centres 100.00 mm at 254 dpi
+full sheet: scale bar 100.25 mm; master pixel MAE 0.0632/255
+Poppler: extracted MISSING TILE; 1432 dark marker pixels at 72 dpi
+band: 6 -> 2 -> 1 close layouts, both manual observations retained
+primary /opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override/pdftoppm 254 dpi, separated ink runs: 11
+system /usr/bin/pdftoppm 254 dpi, separated ink runs: 11

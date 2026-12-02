@@ -1,0 +1,29 @@
+{
+  "project_id": "20261201-a9e47c31-P05",
+  "batch_id": "20261201-a9e47c31",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "category": "C",
+  "purpose": "预演档案硬链接恢复",
+  "main_user_action": "预演档案硬链接恢复",
+  "core_mechanism": "按归档时间模拟同名重用与硬链接附着的逻辑 inode 群组",
+  "inputs_outputs": "ustar→重建计划与内容世代",
+  "project_path": "tar-link-map--a9e47c31--p05",
+  "title": "归档硬链接图 · Tar Link Map",
+  "claim_event_id": "eca94659-5ba6-4199-88b5-559af3635175",
+  "research": false,
+  "claim_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
+  "status": "已通过独立评审与复验",
+  "version": "V3",
+  "run": "python3 tar_link_map.py examples/edition.tar",
+  "demo": "evidence/selection.txt",
+  "review": "docs/review-p06.md",
+  "reviews": [
+    "docs/review-p06.md"
+  ],
+  "value_evidence": "DESIGN.md",
+  "format": "Python 离线归档审计 CLI",
+  "review_baseline": "542b45f",
+  "summary": "预演 GNU tar 的 unlink-first 恢复，确定名字重用前后哪些路径仍指向同一份内容。",
+  "source_and_evidence": "同目录版本；复验报告绑定提交或代码 SHA-256"
+}

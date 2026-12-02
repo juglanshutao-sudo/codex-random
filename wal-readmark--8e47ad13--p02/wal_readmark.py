@@ -133,7 +133,37 @@ def hypotheses(trial):
     return checks
 
 
+def validate_observations(data):
+    requested = data["requested"]
+    repeats, spacing = requested["repeats"], requested["spacing"]
+    if type(repeats) is not int or type(spacing) is not int or min(repeats, spacing) < 1:
+        raise ValueError("invalid requested repeats or spacing")
+    keys = set()
+    phases = [("both", "PASSIVE"), ("first_out", "PASSIVE"),
+              ("all_out", "PASSIVE"), ("truncated", "TRUNCATE")]
+    for trial_data in data["trials"]:
+        key = trial_data["repeat"], trial_data["branch"]
+        if key in keys or key[1] not in ORDERS or not 1 <= key[0] <= repeats:
+            raise ValueError(f"unexpected or duplicate trial {key}")
+        keys.add(key)
+        stages = trial_data["stages"]
+        if [(s["stage"], s["mode"]) for s in stages] != phases:
+            raise ValueError(f"{key}: incomplete or reordered checkpoint evidence")
+        for stage in stages:
+            values = [stage[k] for k in ("log", "backfilled", "wal_bytes", "busy")]
+            log, filled, size, busy = values
+            if (any(type(v) is not int for v in values) or not 0 <= filled <= log
+                    or size < 0 or busy not in (0, 1)):
+                raise ValueError(f"{key} {stage['stage']}: invalid checkpoint observation {values}")
+        times = trial_data["commit_ns"]
+        if len(times) != 2 * spacing + 1 or any(type(t) is not int or t < 0 for t in times):
+            raise ValueError(f"{key}: incomplete commit timing evidence")
+    if len(keys) != repeats * len(ORDERS):
+        raise ValueError("missing trial evidence")
+
+
 def report(data):
+    validate_observations(data)
     print(f"SQLite {data['sqlite']} | Python {data['python']} | {data['platform']}")
     print("run  branch        phase       busy  log  filled  pending   WAL bytes  latest  A/B")
     outcomes = {}
@@ -178,7 +208,10 @@ def main():
         json.dump(data, sys.stdout, indent=2)
         print()
     else:
-        report(json.loads(args.json_path.read_text()))
+        try:
+            report(json.loads(args.json_path.read_text()))
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            parser.exit(2, f"Cannot report measurements: {exc}\n")
 
 
 if __name__ == "__main__":

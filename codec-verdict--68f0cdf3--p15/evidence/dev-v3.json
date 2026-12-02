@@ -1,0 +1,710 @@
+{
+  "split": "dev",
+  "order": 3,
+  "sources": [
+    "glib20"
+  ],
+  "total": {
+    "cases": 409,
+    "strict_first_correct": 218,
+    "rank1_text_correct": 409,
+    "accepted": 376,
+    "accepted_correct": 376,
+    "alias_sets": 20
+  },
+  "per_encoding": {
+    "utf-8": {
+      "cases": 160,
+      "strict_first_correct": 160,
+      "rank1_text_correct": 160,
+      "accepted": 153,
+      "accepted_correct": 153
+    },
+    "cp1252": {
+      "cases": 40,
+      "strict_first_correct": 40,
+      "rank1_text_correct": 40,
+      "accepted": 23,
+      "accepted_correct": 23,
+      "alias_sets": 10
+    },
+    "iso8859-1": {
+      "cases": 18,
+      "strict_first_correct": 18,
+      "rank1_text_correct": 18,
+      "accepted": 9,
+      "accepted_correct": 9,
+      "alias_sets": 9
+    },
+    "cp1251": {
+      "cases": 40,
+      "strict_first_correct": 0,
+      "rank1_text_correct": 40,
+      "accepted": 40,
+      "accepted_correct": 40
+    },
+    "koi8-r": {
+      "cases": 33,
+      "strict_first_correct": 0,
+      "rank1_text_correct": 33,
+      "accepted": 33,
+      "accepted_correct": 33
+    },
+    "shift_jis": {
+      "cases": 39,
+      "strict_first_correct": 0,
+      "rank1_text_correct": 39,
+      "accepted": 39,
+      "accepted_correct": 39
+    },
+    "euc_jp": {
+      "cases": 39,
+      "strict_first_correct": 0,
+      "rank1_text_correct": 39,
+      "accepted": 39,
+      "accepted_correct": 39,
+      "alias_sets": 1
+    },
+    "gbk": {
+      "cases": 40,
+      "strict_first_correct": 0,
+      "rank1_text_correct": 40,
+      "accepted": 40,
+      "accepted_correct": 40
+    }
+  },
+  "incompatible": {
+    "iso8859-1": 22,
+    "koi8-r": 7,
+    "shift_jis": 1,
+    "euc_jp": 1
+  },
+  "decisions": {
+    "decided/在受测候选中领先": 356,
+    "review/区分性字节太少": 33,
+    "equivalent/领先译文对应多个编码标签": 20
+  },
+  "errors_and_reviews": [
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "unrecognized character after (?P",
+      "source_text": "caractère non reconnu après (?P",
+      "bytes": "636172616374e87265206e6f6e207265636f6e6e7520617072e87320283f50",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 3.63796,
+        "preview": "caractère non reconnu après (?P"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "unrecognized character after (?P",
+      "source_text": "caractère non reconnu après (?P",
+      "bytes": "636172616374e87265206e6f6e207265636f6e6e7520617072e87320283f50",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 3.63796,
+        "preview": "caractère non reconnu après (?P"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "Bad HTTP proxy reply",
+      "source_text": "Mauvaise réponse du mandataire HTTP",
+      "bytes": "4d617576616973652072c3a9706f6e7365206475206d616e646174616972652048545450",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 4.75529,
+        "preview": "Mauvaise réponse du mandataire HTTP"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Bad HTTP proxy reply",
+      "source_text": "Mauvaise réponse du mandataire HTTP",
+      "bytes": "4d617576616973652072e9706f6e7365206475206d616e646174616972652048545450",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 4.87663,
+        "preview": "Mauvaise réponse du mandataire HTTP"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "Bad HTTP proxy reply",
+      "source_text": "Mauvaise réponse du mandataire HTTP",
+      "bytes": "4d617576616973652072e9706f6e7365206475206d616e646174616972652048545450",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 4.87663,
+        "preview": "Mauvaise réponse du mandataire HTTP"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "The SOCKSv5 proxy server uses unknown address type.",
+      "source_text": "Le serveur mandataire SOCKSv5 utilise un type d’adresse inconnu.",
+      "bytes": "4c652073657276657572206d616e6461746169726520534f434b537635207574696c69736520756e20747970652064926164726573736520696e636f6e6e752e",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1251",
+          "cp1252"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 4.05125,
+        "preview": "Le serveur mandataire SOCKSv5 utilise un type d’adresse inconnu."
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "out of memory",
+      "source_text": "mémoire insuffisante",
+      "bytes": "6dc3a96d6f69726520696e737566666973616e7465",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 3.25731,
+        "preview": "mémoire insuffisante"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "out of memory",
+      "source_text": "mémoire insuffisante",
+      "bytes": "6de96d6f69726520696e737566666973616e7465",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.4717,
+        "preview": "mémoire insuffisante"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "out of memory",
+      "source_text": "mémoire insuffisante",
+      "bytes": "6de96d6f69726520696e737566666973616e7465",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.4717,
+        "preview": "mémoire insuffisante"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Error accepting connection: %s",
+      "source_text": "Erreur d’acceptation de la connexion : %s",
+      "bytes": "4572726575722064926163636570746174696f6e206465206c6120636f6e6e6578696f6ea03a202573",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1251",
+          "cp1252"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.54121,
+        "preview": "Erreur d’acceptation de la connexion\\xa0: %s"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "The server is not a SOCKSv4 proxy server.",
+      "source_text": "Le serveur n’est pas un serveur mandataire SOCKSv4.",
+      "bytes": "4c652073657276657572206e926573742070617320756e2073657276657572206d616e6461746169726520534f434b5376342e",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1251",
+          "cp1252"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 4.34156,
+        "preview": "Le serveur n’est pas un serveur mandataire SOCKSv4."
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Copy (reflink/clone) is not supported or invalid",
+      "source_text": "La copie (reflink/clone) n’est pas prise en charge ou n’est pas valide",
+      "bytes": "4c6120636f70696520287265666c696e6b2f636c6f6e6529206e926573742070617320707269736520656e20636861726765206f75206e92657374207061732076616c696465",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1251",
+          "cp1252"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.47286,
+        "preview": "La copie (reflink/clone) n’est pas prise en charge ou n’est pas valide"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "Unable to trash file %s",
+      "source_text": "Impossible de mettre à la corbeille le fichier %s",
+      "bytes": "496d706f737369626c65206465206d657474726520c3a0206c6120636f726265696c6c65206c652066696368696572202573",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 2.3378,
+        "preview": "Impossible de mettre à la corbeille le fichier %s"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Unable to trash file %s",
+      "source_text": "Impossible de mettre à la corbeille le fichier %s",
+      "bytes": "496d706f737369626c65206465206d657474726520e0206c6120636f726265696c6c65206c652066696368696572202573",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.36837,
+        "preview": "Impossible de mettre à la corbeille le fichier %s"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "Unable to trash file %s",
+      "source_text": "Impossible de mettre à la corbeille le fichier %s",
+      "bytes": "496d706f737369626c65206465206d657474726520e0206c6120636f726265696c6c65206c652066696368696572202573",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.36837,
+        "preview": "Impossible de mettre à la corbeille le fichier %s"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Invoke an action on the application",
+      "source_text": "Invoquer une action sur l’application",
+      "bytes": "496e766f7175657220756e6520616374696f6e20737572206c926170706c69636174696f6e",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1251",
+          "cp1252"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.54354,
+        "preview": "Invoquer une action sur l’application"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "Unexpected error in reading data from a child process (%s)",
+      "source_text": "Erreur inattendue lors de la lecture de données depuis un processus fils (%s)",
+      "bytes": "45727265757220696e617474656e647565206c6f7273206465206c61206c65637475726520646520646f6e6ec3a965732064657075697320756e2070726f6365737375732066696c732028257329",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 2.75329,
+        "preview": "Erreur inattendue lors de la lecture de données depuis un processus fils (%s)"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Unexpected error in reading data from a child process (%s)",
+      "source_text": "Erreur inattendue lors de la lecture de données depuis un processus fils (%s)",
+      "bytes": "45727265757220696e617474656e647565206c6f7273206465206c61206c65637475726520646520646f6e6ee965732064657075697320756e2070726f6365737375732066696c732028257329",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.77606,
+        "preview": "Erreur inattendue lors de la lecture de données depuis un processus fils (%s)"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "Unexpected error in reading data from a child process (%s)",
+      "source_text": "Erreur inattendue lors de la lecture de données depuis un processus fils (%s)",
+      "bytes": "45727265757220696e617474656e647565206c6f7273206465206c61206c65637475726520646520646f6e6ee965732064657075697320756e2070726f6365737375732066696c732028257329",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.77606,
+        "preview": "Erreur inattendue lors de la lecture de données depuis un processus fils (%s)"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "Leftover unconverted data in read buffer",
+      "source_text": "Données restantes non converties dans le tampon de lecture",
+      "bytes": "446f6e6ec3a965732072657374616e746573206e6f6e20636f6e766572746965732064616e73206c652074616d706f6e206465206c656374757265",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 2.60444,
+        "preview": "Données restantes non converties dans le tampon de lecture"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Leftover unconverted data in read buffer",
+      "source_text": "Données restantes non converties dans le tampon de lecture",
+      "bytes": "446f6e6ee965732072657374616e746573206e6f6e20636f6e766572746965732064616e73206c652074616d706f6e206465206c656374757265",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.63249,
+        "preview": "Données restantes non converties dans le tampon de lecture"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "Leftover unconverted data in read buffer",
+      "source_text": "Données restantes non converties dans le tampon de lecture",
+      "bytes": "446f6e6ee965732072657374616e746573206e6f6e20636f6e766572746965732064616e73206c652074616d706f6e206465206c656374757265",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.63249,
+        "preview": "Données restantes non converties dans le tampon de lecture"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Get or set the handler for a mimetype.",
+      "source_text": "Obtient ou définit le gestionnaire d’un type MIME.",
+      "bytes": "4f627469656e74206f752064e966696e6974206c652067657374696f6e6e61697265206492756e2074797065204d494d452e",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.45575,
+        "preview": "Obtient ou définit le gestionnaire d’un type MIME."
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Unable to load %s or %s: ",
+      "source_text": "Impossible de charger %s ou %s : ",
+      "bytes": "496d706f737369626c652064652063686172676572202573a06f75202573a03a20",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1251",
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.49526,
+        "preview": "Impossible de charger %s\\xa0ou %s\\xa0: "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "Unable to load %s or %s: ",
+      "source_text": "Impossible de charger %s ou %s : ",
+      "bytes": "496d706f737369626c652064652063686172676572202573a06f75202573a03a20",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1251",
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.49526,
+        "preview": "Impossible de charger %s\\xa0ou %s\\xa0: "
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "SOCKSv5 proxy does not support provided address type.",
+      "source_text": "Le serveur mandataire SOCKSv5 ne prend pas en charge le type d’adresse fourni.",
+      "bytes": "4c652073657276657572206d616e6461746169726520534f434b537635206e65207072656e642070617320656e20636861726765206c6520747970652064926164726573736520666f75726e692e",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1251",
+          "cp1252"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.90087,
+        "preview": "Le serveur mandataire SOCKSv5 ne prend pas en charge le type d’adresse fourni."
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "Can’t handle version %d of GThemedIcon encoding",
+      "source_text": "Impossible de gérer la version %d du codage GThemedIcon",
+      "bytes": "496d706f737369626c652064652067c3a9726572206c612076657273696f6e20256420647520636f6461676520475468656d656449636f6e",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 2.65346,
+        "preview": "Impossible de gérer la version %d du codage GThemedIcon"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Can’t handle version %d of GThemedIcon encoding",
+      "source_text": "Impossible de gérer la version %d du codage GThemedIcon",
+      "bytes": "496d706f737369626c652064652067e9726572206c612076657273696f6e20256420647520636f6461676520475468656d656449636f6e",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 2.67099,
+        "preview": "Impossible de gérer la version %d du codage GThemedIcon"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "Can’t handle version %d of GThemedIcon encoding",
+      "source_text": "Impossible de gérer la version %d du codage GThemedIcon",
+      "bytes": "496d706f737369626c652064652067e9726572206c612076657273696f6e20256420647520636f6461676520475468656d656449636f6e",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/iso8859-1",
+        "bits_per_byte": 2.67099,
+        "preview": "Impossible de gérer la version %d du codage GThemedIcon"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "Seek not supported on base stream",
+      "source_text": "Le positionnement n’est pas pris en charge sur le flux de base",
+      "bytes": "4c6520706f736974696f6e6e656d656e74206e9265737420706173207072697320656e2063686172676520737572206c6520666c75782064652062617365",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1251",
+          "cp1252"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 2.66645,
+        "preview": "Le positionnement n’est pas pris en charge sur le flux de base"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "utf-8",
+      "original": "The typelib to inspect",
+      "source_text": "Le typelib à inspecter",
+      "bytes": "4c6520747970656c696220c3a020696e73706563746572",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "utf-8"
+        ],
+        "score_profile": "fr/utf-8",
+        "bits_per_byte": 3.76543,
+        "preview": "Le typelib à inspecter"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "cp1252",
+      "original": "The typelib to inspect",
+      "source_text": "Le typelib à inspecter",
+      "bytes": "4c6520747970656c696220e020696e73706563746572",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.91712,
+        "preview": "Le typelib à inspecter"
+      }
+    },
+    {
+      "lang": "fr",
+      "encoding": "iso8859-1",
+      "original": "The typelib to inspect",
+      "source_text": "Le typelib à inspecter",
+      "bytes": "4c6520747970656c696220e020696e73706563746572",
+      "status": "review",
+      "rank1_correct": true,
+      "reason": "区分性字节太少",
+      "first": {
+        "encodings": [
+          "cp1252",
+          "iso8859-1"
+        ],
+        "score_profile": "fr/cp1252",
+        "bits_per_byte": 3.91712,
+        "preview": "Le typelib à inspecter"
+      }
+    }
+  ]
+}

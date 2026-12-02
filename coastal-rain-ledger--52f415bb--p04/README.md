@@ -86,3 +86,5 @@ V3 增加多个目标格合计水量的紧界。逐格极值可能要求同一�
 ```sh
 python -B ledger.py examples/coastal-rain.json --region examples/region.json --out regional-result
 ```
+
+[已有工作与假设](reviews/literature.md) · [方法与实现](reviews/method.md) · [复现与反例](reviews/reproduction.md)

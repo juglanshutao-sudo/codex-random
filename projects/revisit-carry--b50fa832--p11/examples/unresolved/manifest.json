@@ -1,0 +1,25 @@
+{
+  "errors": [
+    {
+      "code": "missing",
+      "detail": "WARC-Refers-To",
+      "path": [
+        "<urn:uuid:00000000-0000-4000-8000-000000000003>",
+        "<urn:uuid:00000000-0000-4000-8000-000000000002>"
+      ],
+      "seed": "<urn:uuid:00000000-0000-4000-8000-000000000003>"
+    }
+  ],
+  "schema": "revisitcarry/1",
+  "seeds": [
+    "<urn:uuid:00000000-0000-4000-8000-000000000003>"
+  ],
+  "sources": {
+    "b-revisits.warc.gz@d76a2d0edf2d65a7eed65184ffe31fd5d165a915500df8f222badd4f4183f9af": {
+      "file": "b-revisits.warc.gz",
+      "records": 2,
+      "sha256": "d76a2d0edf2d65a7eed65184ffe31fd5d165a915500df8f222badd4f4183f9af"
+    }
+  },
+  "status": "unresolved"
+}

@@ -7,7 +7,7 @@
   "category": "D",
   "mechanism": "Sample-held PCM angular peaks and adjacent-turn endpoint clearance bounds drive a bounded adaptive spiral pitch schedule.",
   "summary": "Compare fixed and adaptive groove spacing from a mono recording, then inspect simultaneous signed PCM land at a selected source time.",
-  "status": "review_pending",
+  "status": "已完成",
   "version": "V3",
   "entry": "README.md",
   "evidence": [
@@ -29,5 +29,14 @@
     "python3",
     "-B",
     "verify.py"
-  ]
+  ],
+  "verified_commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "review": "reviews/README.md",
+  "reviews": [
+    "reviews/review_creative/report.md",
+    "reviews/review_creative/retest-715604eb.md"
+  ],
+  "demo": "examples/signed-cue.png",
+  "run": "README.md",
+  "core_mechanism": "把 PCM 音频映射为相邻盘圈，比较保守间隙和同一相位下的有符号间隙。"
 }

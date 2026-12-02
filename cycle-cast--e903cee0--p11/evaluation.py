@@ -3,7 +3,6 @@ from collections import defaultdict
 import math
 import numpy as np
 from model import fit, forecast
-from series import HOUR
 
 
 def scores(rows):
@@ -16,27 +15,33 @@ def scores(rows):
     return out
 
 
-def backtest(series, folds, step, horizon):
+def forecast_blocks(series, folds, step, horizon):
     if min(folds, step, horizon) < 1 or step < horizon:
         raise ValueError("folds and horizon must be positive; step must cover the horizon")
     start = len(series.values) - horizon - (folds-1)*step
     if start < 1:
         raise ValueError("series too short for the requested origins")
-    rows = []
-    by_origin, by_lead = {}, defaultdict(list)
     for i in range(folds):
         cut = start+i*step
         model = fit(series.start, series.values[:cut])
         origin = model.last.isoformat(timespec="minutes")
         obs = series.values[cut:cut+horizon]
-        paired = []
+        block = []
         for k, pred in enumerate(forecast(model, horizon)):
             row = dict(origin=origin, **pred, actual=None if math.isnan(obs[k]) else int(obs[k]))
-            rows.append(row)
-            if row["actual"] is not None:
-                paired.append(row)
-                by_lead[row["lead"]].append(row)
+            block.append(row)
+        yield origin, block
+
+
+def backtest(series, folds, step, horizon):
+    rows = []
+    by_origin, by_lead = {}, defaultdict(list)
+    for origin, block in forecast_blocks(series, folds, step, horizon):
+        rows.extend(block)
+        paired = [r for r in block if r["actual"] is not None]
         by_origin[origin] = scores(paired)
+        for row in paired:
+            by_lead[row["lead"]].append(row)
     overall = scores([r for r in rows if r["actual"] is not None])
     if not overall["n"]:
         raise ValueError("all holdout targets are missing")

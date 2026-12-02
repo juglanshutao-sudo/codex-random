@@ -18,3 +18,9 @@ Page scans and line labels originate in OCR-D Ground Truth text and structure co
 | Johann Georg Estor, *Rechtsgelehrsamkeit*, 1758 | 0117, 0819 | [METS](https://github.com/OCR-D/gt_structure_text/blob/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/estor_rechtsgelehrsamkeit02_1758/mets.xml) |
 
 The rebuild script converts TIFF to grayscale JPEG at 800 pixels wide and scales PAGE polygons into enclosing integer rectangles. sample/sources.json supplies per-page upstream file URLs, original dimensions and SHA-256 digests. Scores, review decisions and analysis are additions made in this project. No transcribed text or teaching-image overlays enter the model. The MIT license covers the original program and tests.
+
+## Practitioner requests reviewed 2026-12-02
+
+In Kraken issue 314 (2022), a practitioner described marking paragraphs on eight sample pages and asked how to improve two-column and marginalia segmentation with a trained model and sample PAGE XML. This supports the specific need to distinguish side material in complex pages. Their larger goal included OCR recognition. Margin Scribe delivers line-role review after the operator separates the columns and supplies pitch or existing boxes. [Kraken #314](https://github.com/mittagessen/kraken/issues/314)
+
+In LAYPA issue 30 (2024), an eScriptorium user described labeled region types reverting to generic Text after training and applying a segmentation model. They asked how to preserve categories such as Commentary and Main. Margin Scribe keeps the original predicted role and the explicit editor decision in its local JSON export. It supports two roles and does not round-trip eScriptorium or full PAGE structure. These two individual reports document adjacent workflow needs and provide no adoption or market-size estimate. [LAYPA #30](https://github.com/stefanklut/laypa/issues/30)

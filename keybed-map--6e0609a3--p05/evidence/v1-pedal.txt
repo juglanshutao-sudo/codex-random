@@ -1,0 +1,21 @@
+examples/forge-bells.sfz  |  attack  |  空区 0  单区 0  确定叠层 1  仅有条件区 0
+键区       力度       状态         确定区域     待定区域
+72         82         确定叠层     7,8          —
+
+采样区域及来源
+  #7 *sine  (examples/forge-bells.sfz:18)
+     ampeg_attack ← <global> ampeg_attack=0.002  examples/forge-bells.sfz:3
+     ampeg_release ← <global> ampeg_release=0.38  examples/forge-bells.sfz:3
+     lokey ← <master> lokey=C5  examples/forge-bells.sfz:15
+     hikey ← <master> hikey=B5  examples/forge-bells.sfz:15
+     seq_length ← <group> seq_length=2  examples/forge-bells.sfz:16
+     seq_position ← <region> seq_position=2  examples/forge-bells.sfz:18
+     sample ← <region> sample=*sine  examples/forge-bells.sfz:18
+  #8 *sine  (examples/forge-bells.sfz:21)
+     ampeg_attack ← <global> ampeg_attack=0.002  examples/forge-bells.sfz:3
+     ampeg_release ← <global> ampeg_release=0.38  examples/forge-bells.sfz:3
+     lokey ← <master> lokey=C5  examples/forge-bells.sfz:15
+     hikey ← <master> hikey=B5  examples/forge-bells.sfz:15
+     locc64 ← <group> locc64=64  examples/forge-bells.sfz:20
+     volume ← <group> volume=-18  examples/forge-bells.sfz:20
+     sample ← <region> sample=*sine  examples/forge-bells.sfz:21

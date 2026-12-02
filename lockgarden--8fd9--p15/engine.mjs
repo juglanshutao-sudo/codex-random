@@ -67,3 +67,18 @@ export function status(level, water, used, limit) {
   if (level.gates.every((_, i) => amount(level, water, i) === 0)) return 'stuck';
   return 'playing';
 }
+
+// Compare the best possible finish conditional on committing to each legal first gate.
+// Tail excludes the committed move. A null tail means the goal is unreachable.
+export function branches(level, water, remaining) {
+  if (same(water, level.goal) || remaining < 1) return [];
+  const choices = [];
+  level.gates.forEach((_, gate) => {
+    const after = transfer(level, water, gate);
+    if (!after) return;
+    const tail = shortest(level, after);
+    const distance = tail === null ? null : 1 + tail.length;
+    choices.push({gate, after, tail, distance, spare:distance === null ? null : remaining-distance});
+  });
+  return choices;
+}

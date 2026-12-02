@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ee">
+<title>Pullproof — Relief separation studio</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header class="mast"><div class="brand"><i class="emblem" aria-hidden="true"><b></b><b></b><b></b></i>Pullproof<span class="brand-sub">Relief print studio</span></div><button id="guide" class="quiet"><span class="guideIcon">?</span> Studio guide</button></header>
+<main>
+<div class="intro"><div><div class="eyebrow">PRINTMAKER’S WORKBENCH</div><h1>Separation studio<span>.</span></h1></div><div class="actions"><button id="import" class="button secondary"><i class="actionIcon uploadIcon" aria-hidden="true"></i> Import artwork</button><button id="export" class="button primary"><i class="actionIcon downloadIcon" aria-hidden="true"></i> Export sheets</button></div></div>
+<input id="sourceFile" type="file" accept="image/png,image/jpeg,image/webp,.pullproof,.json" hidden>
+<p role="status" id="status"></p>
+<div class="studio">
+<section class="bench" aria-label="Proof bench">
+<div class="benchTop"><div class="eyebrow"><i class="dot"></i> PROOF BENCH</div><div class="tabs" aria-label="Proof view"><button data-view="composite" aria-pressed="true">Composite</button><button data-view="plate" aria-pressed="false">Plate</button><button data-view="shift" aria-pressed="false">Offset</button></div></div>
+<section id="registration" class="registration" hidden><div><div class="eyebrow">MISREGISTRATION TEST</div><h2>Plate offsets</h2><p>Shift each plate in source pixels. The carving masters stay aligned.</p></div><div id="shifts"></div><button class="button secondary" id="resetShifts">Zero offsets</button></section>
+<div class="mount"><canvas id="preview" aria-label="Composite proof of the artwork"></canvas></div>
+<div class="caption"><div><p class="eyebrow" id="proofLabel">COMPOSITE PROOF</p><h2 id="title"></h2></div><div class="dimensions" id="dimensions"></div></div>
+</section>
+<aside class="rack">
+<div class="rackTitle"><div class="eyebrow">SEPARATION CONTROLS</div><h2>Ink rack</h2></div>
+<div class="setting"><label for="set">Ink set</label><select id="set"><option value="estuary">Estuary · 3 inks</option><option value="ochre">Field notes · 2 inks</option><option value="orchard">Orchard · 4 inks</option><option value="custom" hidden>Custom ink set</option></select></div>
+<div id="inkList" class="inks"></div>
+<div class="paperRow"><label for="paper">Paper stock</label><div class="paperChoice"><input id="paper" type="color" value="#fff5df" aria-label="Paper stock colour"><span id="paperHex"></span></div></div>
+<section class="mixSection"><div class="mixTitle"><h3>Overprint palette</h3><span id="countMix"></span></div><div id="swatches"></div><p class="hint" id="mixDescription">Includes bare paper and every ink overlap.</p></section>
+</aside>
+</div>
+<section class="plates"><div class="platesHeading"><div><div class="eyebrow">RELIEF MASKS</div><h2>Plate drawer</h2></div><span class="muted">Select a plate to inspect its raised areas.</span></div><div id="plateList"></div></section>
+</main>
+<dialog id="dialog"><div class="dialogHead"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="dialogBody"></div></dialog>
+<div id="printArea"></div>
+<script src="engine.js"></script><script src="art/tideline.js"></script><script src="studio.js"></script>
+</body></html>

@@ -1,0 +1,7 @@
+Before: #2 text:p | Stop3 | B REPLACED
+After:  #3 text:p | Reset | C CLEARED
+Chain before: default/(paragraph)@styles.xml → named/Survey@styles.xml → named/Reading@styles.xml → automatic/Stop3@content.xml
+Chain after:  default/(paragraph)@styles.xml → named/Survey@styles.xml → named/Reading@styles.xml → automatic/Reset@content.xml
+value  style:paragraph-properties/style:tab-stops
+  - [style:position=2cm, style:type=left | style:leader-style=dotted, style:position=4cm, style:type=right] [named/Survey@styles.xml] → [style:position=3cm, style:type=left] [automatic/Stop3@content.xml]
+  + [style:position=2cm, style:type=left | style:leader-style=dotted, style:position=4cm, style:type=right] [named/Survey@styles.xml] → [] (clear explicit stops) [automatic/Reset@content.xml]

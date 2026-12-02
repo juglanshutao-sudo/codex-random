@@ -1,0 +1,588 @@
+{
+  "batch": "20261201-ece7f16465",
+  "registration": "d45f1988af3fc4d3d2782b8d8839054352ff6e80",
+  "projects": {
+    "P01": {
+      "title": "收敛折镜",
+      "path": "delta-fold--ece7--p01",
+      "owner": "/root/p01",
+      "research": true,
+      "demand": false,
+      "state": "verified",
+      "verified_version": "7a9f9d71655f58fb5450163e1fe1b9ba7cd74c68",
+      "reviews": [
+        {
+          "file": "reviews/sources.md",
+          "agent": "/root/review_sources",
+          "revision": "2d0cb84ff96e2a6aebba3177dd3d50ad5bdcf814"
+        },
+        {
+          "file": "reviews/methods.md",
+          "agent": "/root/review_methods",
+          "revision": "887813f1fd7dfe8cfa8a4ef7f725a84e1288f5a7"
+        },
+        {
+          "file": "reviews/replay.md",
+          "agent": "/root/replay_final",
+          "revision": "7a9f9d71655f58fb5450163e1fe1b9ba7cd74c68"
+        }
+      ],
+      "evidence": [
+        "PROTOCOL.md",
+        "evidence/cases.csv",
+        "evidence/summary.json",
+        "evidence/trace.csv",
+        "evidence/pole-scan.png",
+        "evidence/v1-files.sha256",
+        "RESEARCH.md",
+        "evidence/envelope.json"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
+    },
+    "P02": {
+      "title": "平移面积台",
+      "path": "area-origin--ece7--p02",
+      "owner": "/root/p02",
+      "research": true,
+      "demand": false,
+      "state": "verified",
+      "verified_version": "813c4bf783f583c8468708cdae0a93c1df032cb9",
+      "reviews": [
+        {
+          "file": "reviews/sources.md",
+          "agent": "/root/review_sources",
+          "revision": "5ddaaf87e951bf3ba32f1a603aec4c3eb0833191"
+        },
+        {
+          "file": "reviews/methods.md",
+          "agent": "/root/review_methods",
+          "revision": "813c4bf783f583c8468708cdae0a93c1df032cb9"
+        },
+        {
+          "file": "reviews/replay.md",
+          "agent": "/root/replay_final",
+          "revision": "813c4bf783f583c8468708cdae0a93c1df032cb9"
+        }
+      ],
+      "evidence": [
+        "PROTOCOL.md",
+        "results/rows.csv",
+        "results/report.md",
+        "results/v0.txt",
+        "results/example.csv",
+        "test_area.py",
+        "ITERATIONS.md",
+        "results/starting-points.csv"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
+    },
+    "P03": {
+      "title": "字节班次",
+      "path": "byte-turn--ece7--p03",
+      "owner": "/root/p03",
+      "research": true,
+      "demand": false,
+      "state": "verified",
+      "verified_version": "fc6f390a36e9f027fbf6f22b355fa52e6245a631",
+      "reviews": [
+        {
+          "file": "reviews/sources.md",
+          "agent": "/root/review_sources",
+          "revision": "2d0cb84ff96e2a6aebba3177dd3d50ad5bdcf814"
+        },
+        {
+          "file": "reviews/methods.md",
+          "agent": "/root/review_methods",
+          "revision": "887813f1fd7dfe8cfa8a4ef7f725a84e1288f5a7"
+        },
+        {
+          "file": "reviews/replay.md",
+          "agent": "/root/replay_final",
+          "revision": "fc6f390a36e9f027fbf6f22b355fa52e6245a631"
+        }
+      ],
+      "evidence": [
+        "PROTOCOL.md",
+        "docs/stages.md",
+        "evidence/study/trials.json",
+        "evidence/study/decisions.json",
+        "evidence/study.png",
+        "evidence/validation.txt",
+        "evidence/heterogeneous.csv"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
+    },
+    "P04": {
+      "title": "斜向距离",
+      "path": "chamfer-compass--ece7--p04",
+      "owner": "/root/p04",
+      "research": true,
+      "demand": false,
+      "state": "verified",
+      "verified_version": "03607005bbf883c94e69ea6b85e3d032ed9449b4",
+      "reviews": [
+        {
+          "file": "reviews/sources.md",
+          "agent": "/root/review_sources",
+          "revision": "2d0cb84ff96e2a6aebba3177dd3d50ad5bdcf814"
+        },
+        {
+          "file": "reviews/methods.md",
+          "agent": "/root/review_methods",
+          "revision": "887813f1fd7dfe8cfa8a4ef7f725a84e1288f5a7"
+        },
+        {
+          "file": "reviews/replay.md",
+          "agent": "/root/replay_final",
+          "revision": "03607005bbf883c94e69ea6b85e3d032ed9449b4"
+        }
+      ],
+      "evidence": [
+        "PROTOCOL.md",
+        "ASSIGNMENT-ADDENDUM.md",
+        "METHOD.md",
+        "STAGES.md",
+        "evidence/study/summary.json",
+        "evidence/study/pixels.csv.gz",
+        "evidence/report.txt",
+        "evidence/directions-and-owners.png",
+        "evidence/tests.txt",
+        "evidence/layouts.csv",
+        "evidence/tie-witness.json"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
+    },
+    "P05": {
+      "title": "叠画验版",
+      "path": "ora-proof--ece7--p05",
+      "owner": "/root/p05",
+      "research": false,
+      "demand": true,
+      "state": "verified",
+      "verified_version": "a961a84b5df34cbeba889a443c36a222d076f154",
+      "reviews": [
+        {
+          "file": "reviews/formats.md",
+          "agent": "/root/review_formats",
+          "revision": "a961a84b5df34cbeba889a443c36a222d076f154"
+        }
+      ],
+      "evidence": [
+        "evidence/research.md",
+        "evidence/iterations.md",
+        "evidence/v0.txt",
+        "evidence/tests.txt",
+        "evidence/editor.txt",
+        "evidence/shift/report.json",
+        "evidence/shift/composite.png",
+        "evidence/shift/difference.png",
+        "evidence/peak.json",
+        "evidence/legacy-gimp.txt"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
+    },
+    "P06": {
+      "title": "瓦片验界",
+      "path": "tile-pier--ece7--p06",
+      "owner": "/root/p06",
+      "research": false,
+      "demand": true,
+      "state": "verified",
+      "verified_version": "bc3c7c5ab5a77895f6de85e2609d57c68f4f37c2",
+      "reviews": [
+        {
+          "file": "reviews/formats.md",
+          "agent": "/root/review_formats",
+          "revision": "bc3c7c5ab5a77895f6de85e2609d57c68f4f37c2"
+        }
+      ],
+      "evidence": [
+        "examples/output/summary.json",
+        "evidence/references.md",
+        "evidence/iterations.md",
+        "evidence/v0.txt",
+        "evidence/tests-v1.txt",
+        "evidence/gdal-v1.txt",
+        "evidence/format-conflict.json",
+        "evidence/export-verify.json"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
+    },
+    "P07": {
+      "title": "语层对照",
+      "path": "tier-relay--ece7--p07",
+      "owner": "/root/p07",
+      "research": false,
+      "demand": true,
+      "state": "verified",
+      "verified_version": "e5b4ad4502c6796e2ee3e3269d3ae83db1a0abf4",
+      "reviews": [
+        {
+          "file": "reviews/structures.md",
+          "agent": "/root/review_structure",
+          "revision": "e5b4ad4502c6796e2ee3e3269d3ae83db1a0abf4"
+        }
+      ],
+      "evidence": [
+        "examples/harbor.eaf",
+        "examples/harbor.tsv",
+        "examples/gloss.json",
+        "examples/interrupted.json",
+        "evidence/v0.json",
+        "evidence/v1-tests.txt",
+        "evidence/public-sample.json",
+        "ITERATIONS.md",
+        "evidence/public-quality.json",
+        "examples/quality.json"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
+    },
+    "P08": {
+      "title": "选区覆片",
+      "path": "roi-overlap--ece7--p08",
+      "owner": "/root/p08",
+      "research": false,
+      "demand": true,
+      "state": "verified",
+      "verified_version": "a961a84b5df34cbeba889a443c36a222d076f154",
+      "reviews": [
+        {
+          "file": "reviews/formats.md",
+          "agent": "/root/review_formats",
+          "revision": "a961a84b5df34cbeba889a443c36a222d076f154"
+        }
+      ],
+      "evidence": [
+        "examples/RoiSet.zip",
+        "examples/result/report.json",
+        "examples/result/labels.tif",
+        "evidence/v0.txt",
+        "evidence/tests-v1.txt",
+        "evidence/imagej.txt",
+        "evidence/references.md",
+        "evidence/history.md",
+        "evidence/boundary-comparison.json",
+        "evidence/imagej-mask-v2.txt"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
+    },
+    "P09": {
+      "title": "炉班",
+      "path": "oven-tide--ece7--p09",
+      "owner": "/root/p09",
+      "research": false,
+      "demand": false,
+      "state": "verified",
+      "verified_version": "9a353a396faf85b202c19399f38ceb18ddff2889",
+      "reviews": [
+        {
+          "file": "reviews/play.md",
+          "agent": "/root/review_play",
+          "revision": "9a353a396faf85b202c19399f38ceb18ddff2889"
+        }
+      ],
+      "evidence": [
+        "evidence/process.md",
+        "evidence/v0.ndjson",
+        "evidence/rules.txt",
+        "evidence/browser.txt",
+        "evidence/desktop.png",
+        "evidence/mobile.png",
+        "evidence/win.png",
+        "examples/morning.json",
+        "evidence/contrast.txt",
+        "evidence/paused.png",
+        "evidence/replay.png",
+        "evidence/replay-check.txt",
+        "evidence/exports/oven-tide-shift-2-turn-14.json"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
+    },
+    "P10": {
+      "title": "狭缝舞谱",
+      "path": "slit-ballet--ece7--p10",
+      "owner": "/root/p10",
+      "research": false,
+      "demand": false,
+      "state": "verified",
+      "verified_version": "fa31b324ae30d0e7d2f8529733902d769d0a8ff0",
+      "reviews": [
+        {
+          "file": "reviews/creation.md",
+          "agent": "/root/review_creation",
+          "revision": "fa31b324ae30d0e7d2f8529733902d769d0a8ff0"
+        }
+      ],
+      "evidence": [
+        "works/contact-print.jpg",
+        "works/the-pleated-hour.gif",
+        "works/needle/print.png",
+        "works/needle/map.csv",
+        "evidence/v1.txt",
+        "tests/verify_editions.py",
+        "works/hold/recipe.json"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
+    },
+    "P11": {
+      "title": "断句抄手",
+      "path": "period-clerk--ece7--p11",
+      "owner": "/root/p11",
+      "research": false,
+      "demand": true,
+      "state": "verified",
+      "verified_version": "6e70cf7297daf8b2138ab182e2e03ead93fa8633",
+      "reviews": [
+        {
+          "file": "reviews/creation.md",
+          "agent": "/root/review_creation",
+          "revision": "6e70cf7297daf8b2138ab182e2e03ead93fa8633"
+        }
+      ],
+      "evidence": [
+        "evidence/protocol.md",
+        "evidence/v0.json",
+        "evidence/tests.txt",
+        "examples/feedback.json",
+        "examples/accepted.json",
+        "SOURCES.md",
+        "ITERATIONS.md",
+        "evidence/extension-plan.md",
+        "evidence/v3.json",
+        "evidence/tests-current.txt",
+        "examples/model-v3.json"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
+    },
+    "P12": {
+      "title": "时段语法",
+      "path": "interval-verdict--ece7--p12",
+      "owner": "/root/p12",
+      "research": false,
+      "demand": false,
+      "state": "verified",
+      "verified_version": "28223175b7609884deb6100c74c6a529ef777ae0",
+      "reviews": [
+        {
+          "file": "reviews/intervals.md",
+          "agent": "/root/review_intervals",
+          "revision": "28223175b7609884deb6100c74c6a529ef777ae0"
+        }
+      ],
+      "evidence": [
+        "evidence/v0.txt",
+        "evidence/tests.txt",
+        "evidence/broadcast.json",
+        "evidence/checked.json",
+        "evidence/conflict.json",
+        "evidence/pc-trap.json",
+        "evidence/benchmark.json",
+        "ITERATIONS.md",
+        "evidence/v2-code.sha256",
+        "evidence/v2-tests.txt",
+        "evidence/v3-tests.txt",
+        "evidence/v3-exact-check.json",
+        "evidence/v3-local-check.json",
+        "evidence/v3-tampering.json"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
+    },
+    "P13": {
+      "title": "纸牌钉板",
+      "path": "peg-table--ece7--p13",
+      "owner": "/root/p13",
+      "research": false,
+      "demand": false,
+      "state": "verified",
+      "verified_version": "a60ea197573db8d832d1707e539276f430f7f617",
+      "reviews": [
+        {
+          "file": "reviews/play.md",
+          "agent": "/root/review_play",
+          "revision": "a60ea197573db8d832d1707e539276f430f7f617"
+        }
+      ],
+      "evidence": [
+        "examples/v0.mjs",
+        "evidence/v0.json",
+        "evidence/engine.txt",
+        "evidence/browser.json",
+        "evidence/desktop.png",
+        "evidence/mobile.png",
+        "examples/table-0317.json",
+        "examples/end-08.json",
+        "DEVELOPMENT.md",
+        "evidence/blocked.png",
+        "evidence/mobile-win.png",
+        "evidence/comparison.png",
+        "evidence/comparison-mobile.png"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
+    },
+    "P14": {
+      "title": "直带几何",
+      "path": "span-foundry--ece7--p14",
+      "owner": "/root/p14",
+      "research": false,
+      "demand": false,
+      "state": "verified",
+      "verified_version": "a99617cf31737df08b8ddb3a27680f92fb8f9228",
+      "reviews": [
+        {
+          "file": "reviews/structures.md",
+          "agent": "/root/review_structure",
+          "revision": "a99617cf31737df08b8ddb3a27680f92fb8f9228"
+        }
+      ],
+      "evidence": [
+        "examples/repaint.result.json",
+        "examples/toggle.json",
+        "examples/toggle.result.json",
+        "evidence/capture.json",
+        "evidence/v0.jsonl",
+        "evidence/v1-tests.txt",
+        "evidence/v1-benchmark.jsonl",
+        "evidence/references.md",
+        "evidence/history.md",
+        "examples/scanlines.json",
+        "examples/scanlines.result.json",
+        "evidence/v2-tests.txt",
+        "evidence/v3-tests.txt",
+        "evidence/v3-benchmark.jsonl",
+        "evidence/v3-cairo.json"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
+    },
+    "P15": {
+      "title": "阶上字",
+      "path": "riser-type--ece7--p15",
+      "owner": "/root/p15",
+      "research": false,
+      "demand": true,
+      "state": "verified",
+      "verified_version": "ccb1d9dc4903e9bfe4470235b1bd69d6cb22289a",
+      "reviews": [
+        {
+          "file": "reviews/creation.md",
+          "agent": "/root/review_creation",
+          "revision": "ccb1d9dc4903e9bfe4470235b1bd69d6cb22289a"
+        }
+      ],
+      "evidence": [
+        "evidence/v0.json",
+        "evidence/proof.png",
+        "evidence/tests.txt",
+        "evidence/iterations.md",
+        "evidence/references.md",
+        "examples/tide-gate/manifest.json",
+        "examples/tide-gate/roll-1to1.pdf",
+        "examples/tide-gate/a4-tiles.pdf",
+        "evidence/v2-tests.txt",
+        "evidence/survey-pdf-check.json",
+        "examples/tide-gate/standing-guide.pdf",
+        "examples/tide-gate/view-scan.json",
+        "examples/tide-gate/view-grid.csv"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
+    },
+    "P16": {
+      "title": "谱牒年界",
+      "path": "kin-chronicle--ece7--p16",
+      "owner": "/root/p16",
+      "research": false,
+      "demand": true,
+      "state": "verified",
+      "verified_version": "196609c84ba40e44e847d2708cdde5a1071b272f",
+      "reviews": [
+        {
+          "file": "reviews/structures.md",
+          "agent": "/root/review_structure",
+          "revision": "196609c84ba40e44e847d2708cdde5a1071b272f"
+        }
+      ],
+      "evidence": [
+        "examples/river-register.ged",
+        "examples/same-day.ged",
+        "evidence/demo.txt",
+        "evidence/person.txt",
+        "evidence/demo.json",
+        "evidence/test.txt",
+        "evidence/v0.txt",
+        "REFERENCES.md",
+        "DEVELOPMENT.md",
+        "evidence/v2-tests.txt",
+        "evidence/v2-official.json",
+        "evidence/v2-fork.txt",
+        "examples/forked-birth.ged",
+        "evidence/v3-fork.txt",
+        "evidence/v3-fork.json",
+        "evidence/v3-tests.txt"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
+    }
+  }
+}

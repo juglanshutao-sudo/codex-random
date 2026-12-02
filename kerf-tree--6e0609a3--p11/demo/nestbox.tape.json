@@ -1,0 +1,188 @@
+{
+  "schema": "kerf-bench/1",
+  "order_sha256": "89fea3e6cb168a3bc8821f6aebcb431a6c2d7ac06fbedf71650340c218b8a2ed",
+  "operations": [
+    {
+      "op": "cut",
+      "ticket": "S1",
+      "size": [
+        150,
+        1500
+      ],
+      "no": 1,
+      "axis": "H",
+      "offset": 350,
+      "a_size": [
+        150,
+        350
+      ],
+      "b_size": [
+        150,
+        1147
+      ]
+    },
+    {
+      "op": "cut",
+      "ticket": "K1B",
+      "size": [
+        150,
+        1147
+      ],
+      "no": 2,
+      "axis": "H",
+      "offset": 250,
+      "a_size": [
+        150,
+        250
+      ],
+      "b_size": [
+        150,
+        894
+      ]
+    },
+    {
+      "op": "cut",
+      "ticket": "K2B",
+      "size": [
+        150,
+        894
+      ],
+      "no": 3,
+      "axis": "H",
+      "offset": 250,
+      "a_size": [
+        150,
+        250
+      ],
+      "b_size": [
+        150,
+        641
+      ]
+    },
+    {
+      "op": "cut",
+      "ticket": "K3B",
+      "size": [
+        150,
+        641
+      ],
+      "no": 4,
+      "axis": "H",
+      "offset": 210,
+      "a_size": [
+        150,
+        210
+      ],
+      "b_size": [
+        150,
+        428
+      ]
+    },
+    {
+      "op": "cut",
+      "ticket": "K4B",
+      "size": [
+        150,
+        428
+      ],
+      "no": 5,
+      "axis": "H",
+      "offset": 200,
+      "a_size": [
+        150,
+        200
+      ],
+      "b_size": [
+        150,
+        225
+      ]
+    },
+    {
+      "op": "cut",
+      "ticket": "K5B",
+      "size": [
+        150,
+        225
+      ],
+      "no": 6,
+      "axis": "H",
+      "offset": 120,
+      "a_size": [
+        150,
+        120
+      ],
+      "b_size": [
+        150,
+        102
+      ]
+    },
+    {
+      "op": "deliver",
+      "id": "背板",
+      "rotated": false,
+      "ticket": "K1A",
+      "size": [
+        150,
+        350
+      ]
+    },
+    {
+      "op": "deliver",
+      "id": "侧板毛坯（后续斜切）",
+      "rotated": false,
+      "ticket": "K2A",
+      "size": [
+        150,
+        250
+      ]
+    },
+    {
+      "op": "deliver",
+      "id": "侧板毛坯（后续斜切）",
+      "rotated": false,
+      "ticket": "K3A",
+      "size": [
+        150,
+        250
+      ]
+    },
+    {
+      "op": "deliver",
+      "id": "顶板",
+      "rotated": false,
+      "ticket": "K4A",
+      "size": [
+        150,
+        210
+      ]
+    },
+    {
+      "op": "deliver",
+      "id": "面板",
+      "rotated": false,
+      "ticket": "K5A",
+      "size": [
+        150,
+        200
+      ]
+    },
+    {
+      "op": "deliver",
+      "id": "底板",
+      "rotated": false,
+      "ticket": "K6A",
+      "size": [
+        150,
+        120
+      ]
+    },
+    {
+      "op": "keep",
+      "ticket": "K6B",
+      "size": [
+        150,
+        102
+      ]
+    }
+  ]
+}

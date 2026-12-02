@@ -20,6 +20,19 @@ python3 -m unittest discover -s tests -v
 
 `compile` 需要一个新的目标目录，整套输出准备好后才发布目录。改谱后选用新的目录；`check` 用给定原谱重新计算所有制品，错误时列出相应文件并返回退出码 2。用 `python3 reed_atlas.py --help` 查看入口。
 
+## 慢练第 2–3 小节
+
+第二小节的 A 只有十六分音符长。先看谱行下方的数字 1–6，每个数字对齐一个八分音符；A 在数字 2 和 3 之间的小刻度进入，在数字 3 结束。下面的命令把这两小节降到每分钟 45 个附点四分音符，连续播放三遍。纸上只印一遍并保留原小节号，方便回到全谱。
+
+```bash
+python3 reed_atlas.py practice examples/estuary.abc slow-study --bars 2-3 --bpm 45 --passes 3
+python3 reed_atlas.py check examples/estuary.abc slow-study
+```
+
+`--bars` 可给一个小节号或首尾均包含的区间；弱起也占用一个小节号。省略 `--bpm` 会采用原谱速度，`--passes` 的范围为 1–12。练习包的 `practice.json` 保存原始 ABC 字节的 SHA-256、范围、拍速和遍数。`check` 根据它核对选段谱、演奏与原谱出处。一次演奏结尾的休止会保留到下一遍开始。
+
+[选段练习谱](examples/bars-02-03/sheet-01.svg) · [三遍慢练试听](evidence/exercise.ogg) · [练习 MIDI](examples/bars-02-03/performance.mid) · [A4 原尺寸的小节细节](evidence/bar-02-actual-size.png)
+
 ## 一段可试吹的谱
 
 ```abc

@@ -10,6 +10,8 @@ import shutil
 import sys
 import tempfile
 
+from bands import propose
+
 import numpy as np
 from PIL import Image
 from sklearn.linear_model import LogisticRegression
@@ -270,6 +272,12 @@ def main():
     annotate.add_argument("box",nargs=4,type=int,metavar="PIXEL")
     annotate.add_argument("output",type=Path)
     annotate.add_argument("--label",choices=ROLES,default="")
+    bands = commands.add_parser("bands", help="propose line boxes within one or more page zones")
+    bands.add_argument("image",type=Path)
+    bands.add_argument("output",type=Path)
+    bands.add_argument("--page",required=True)
+    bands.add_argument("--zone",type=int,nargs=4,action="append",required=True,metavar="PX")
+    bands.add_argument("--pitch",type=int,required=True,help="approximate vertical distance between adjacent lines in pixels")
     args=parser.parse_args()
     if args.action=="train":
         train(args.corpus,args.model)
@@ -277,6 +285,8 @@ def main():
         classify(args.corpus,args.model,args.output,args.split,args.threshold)
     elif args.action=="merge":
         merge(args.predictions,args.sheet,args.output)
+    elif args.action=="bands":
+        propose(args.image,args.output,args.page,args.zone,args.pitch,ink_mask)
     else:
         mark(args.corpus,args.page,args.id,args.box,args.label,args.output)
 

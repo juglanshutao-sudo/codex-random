@@ -1,0 +1,4 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calframe.py --lights /tmp/tmpz4vvj799/lights --masters /tmp/tmpz4vvj799/masters --profile /tmp/tmpz4vvj799/profile.json --format json sample/profile.json exit 0
+tie ['missing', 'mode', 'ok', 'shift'] {'missing': ('compatible', []), 'mode': ('compatible', []), 'ok': ('compatible', []), 'shift': ('compatible', [])}
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calframe.py --lights /tmp/tmpz4vvj799/lights --masters /tmp/tmpz4vvj799/masters --profile /tmp/tmpz4vvj799/profile.json --format json examples/windowed-profile.json exit 0
+assigned ['ok'] {'missing': ('unknown', ['roi_y']), 'mode': ('mismatch', ['readout_mode']), 'ok': ('compatible', []), 'shift': ('mismatch', ['roi_x'])}

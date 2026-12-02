@@ -1,0 +1,33 @@
+Chromium 156.0.8078.79 source
+source ['gauge'] (20, 318, 624, 359) source raster identical True
+source ['wide'] (6, 339, 634, 359) source raster identical True
+$ clearance.py /tmp/tmpvhryq5ld/input.vtt /tmp/tmpvhryq5ld/regions.json --out /tmp/tmpvhryq5ld/lower --fail-on-review exit 0   #       time (ms)   result    position  cue
+  1       0–2000     placed    lower     gauge
+  2    2000–4000     placed    lower     wide
+ 
+Chromium 156.0.8078.79 lower
+lower ['gauge'] (20, 318, 624, 359) source raster identical True
+lower ['wide'] (6, 339, 634, 359) source raster identical True
+$ clearance.py /tmp/tmpvhryq5ld/input.vtt /tmp/tmpvhryq5ld/regions.json --out /tmp/tmpvhryq5ld/upper --fail-on-review exit 0   #       time (ms)   result    position  cue
+  1       0–2000     placed    upper     gauge
+     lower: panel 0–2000 ms
+  2    2000–4000     placed    upper     wide
+     lower: panel 2000–4000 ms
+ 
+Chromium 156.0.8078.79 upper
+upper ['gauge'] (20, 21, 624, 62) source raster identical True
+upper ['wide'] (6, 21, 634, 41) source raster identical True
+$ clearance.py evidence/v0/input.vtt examples/margin.json --out /tmp/tmpvhryq5ld/approximate exit 0   #       time (ms)   result    position  cue
+  1       0–2000     locked    locked    upper
+  2    2000–4000     review    —         lower
+     cue 2 has no individually admissible constant position
+     locked: Left margin 2000–4000 ms
+  3    4000–7000     locked    locked    stacked
+ 
+approximate 1 review [{"pose": "locked", "rect": [0.095, 0.775, 0.905, 0.85], "layout_rect": [0.095, 0.775, 0.905, 0.85], "conflicts": [{"label": "Left margin", "start_ms": 2000, "end_ms": 4000}], "outside": false, "native_complete": null}]
+$ clearance.py evidence/v0/input.vtt examples/margin.json --out /tmp/tmpvhryq5ld/native --native exit 0   #       time (ms)   result    position  cue
+  1       0–2000     locked    locked    upper
+  2    2000–4000     locked    locked    lower
+  3    4000–7000     locked    locked    stacked
+ 
+native 0 locked [{"pose": "locked", "rect": [0.403125, 0.775, 0.596875, 0.8416666666666667], "layout_rect": [0.095, 0.775, 0.905, 0.85], "conflicts": [], "outside": false, "native_complete": true}]

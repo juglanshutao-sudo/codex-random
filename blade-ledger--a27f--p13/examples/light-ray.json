@@ -1,0 +1,13 @@
+{
+  "signature": [-1, 1, 0],
+  "steps": [
+    {"id": "ray", "value": "e1 + e2"},
+    {"id": "normal", "value": "e1 - e2"},
+    {"id": "radical", "value": "e3"},
+    {"id": "null_square", "op": "gp", "args": ["ray", "ray"]},
+    {"id": "directed_area", "op": "wedge", "args": ["ray", "normal"]},
+    {"id": "area_reversed", "op": "reverse", "args": ["directed_area"]},
+    {"id": "radical_square", "op": "gp", "args": ["radical", "radical"]},
+    {"id": "flag", "op": "wedge", "args": ["ray", "radical"]}
+  ]
+}

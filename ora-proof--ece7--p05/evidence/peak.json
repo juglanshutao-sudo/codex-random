@@ -1,0 +1,181 @@
+{
+  "comparison": {
+    "status": "difference",
+    "tolerance": 0,
+    "raw_different_pixels": 146,
+    "visible_different_pixels": 146,
+    "over_tolerance": 146,
+    "max_delta": 207,
+    "bbox": [
+      356,
+      82,
+      387,
+      97
+    ],
+    "metric": "maximum 8-bit premultiplied RGB or alpha channel difference",
+    "peak_xy": [
+      363,
+      96
+    ]
+  },
+  "probe": {
+    "xy": [
+      363,
+      96
+    ],
+    "trace": [
+      {
+        "path": "root/4",
+        "scope": "layer",
+        "local": [
+          363,
+          96
+        ],
+        "source": [
+          108,
+          99,
+          105,
+          255
+        ],
+        "effective_opacity": 1.0,
+        "before": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          108,
+          99,
+          105,
+          255
+        ]
+      },
+      {
+        "path": "root/3",
+        "scope": "layer",
+        "local": [
+          363,
+          96
+        ],
+        "source": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "effective_opacity": 1.0,
+        "before": [
+          108,
+          99,
+          105,
+          255
+        ],
+        "after": [
+          108,
+          99,
+          105,
+          255
+        ]
+      },
+      {
+        "path": "root/2/2",
+        "scope": "layer",
+        "local": [
+          363,
+          96
+        ],
+        "source": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "effective_opacity": 1.0,
+        "before": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "path": "root/2/1/2",
+        "scope": "layer",
+        "local": [
+          29,
+          22
+        ],
+        "source": [
+          48,
+          65,
+          79,
+          255
+        ],
+        "effective_opacity": 1.0,
+        "before": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          48,
+          65,
+          79,
+          255
+        ]
+      },
+      {
+        "path": "root/2/1",
+        "scope": "group",
+        "before": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          48,
+          65,
+          79,
+          255
+        ]
+      },
+      {
+        "path": "root/2",
+        "scope": "group",
+        "before": [
+          108,
+          99,
+          105,
+          255
+        ],
+        "after": [
+          48,
+          65,
+          79,
+          255
+        ]
+      }
+    ],
+    "composite": [
+      48,
+      65,
+      79,
+      255
+    ],
+    "reference": [
+      255,
+      244,
+      195,
+      255
+    ]
+  }
+}

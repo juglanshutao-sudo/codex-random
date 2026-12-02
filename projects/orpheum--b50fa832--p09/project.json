@@ -1,0 +1,58 @@
+{
+  "project_id": "20261201-b50fa832-P09",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P09",
+  "title": "Understudy at the Orpheum",
+  "category": "B",
+  "owner": "/root/p09",
+  "purpose": "Play a complete backstage strategy game and survive a performance after cast disruptions.",
+  "core_mechanism": "Plan understudy substitutions, preparation and cue timing across a scored show with mutually exclusive resource choices.",
+  "inputs_outputs": "Scenario and player decisions → stage outcomes, replay or saved performance.",
+  "distinct_from_related_projects": [
+    "Unlike rail dispatch puzzles, plans concern cast readiness and stage cues."
+  ],
+  "project_path": "projects/orpheum--b50fa832--p09",
+  "schema_version": "1.0",
+  "status": "verified",
+  "exploratory": false,
+  "review": "reviews/",
+  "version": "V3",
+  "title_zh": "替场，开幕",
+  "summary_zh": "临场分配演员、准备时间和排练资源，应对演出中的缺席与转场。",
+  "source_commit": "fdb75151ff3b554c781023b29d069237fd3b3ef2",
+  "instructions": "README.md",
+  "evidence_path": "evidence",
+  "review_path": "reviews",
+  "run": "README.md",
+  "demo": "index.html",
+  "reviews": [
+    {
+      "reviewer": "/root/r_visual",
+      "role": "experience",
+      "report": "reviews/experience.md",
+      "code_commit": "cd871a80b4fa90b2d5117c95e4d71b51cbd047ba"
+    }
+  ],
+  "final_recheck": {
+    "reviewer": "/root/interactive_release",
+    "report": "reviews/final.md",
+    "code_commit": "fdb75151ff3b554c781023b29d069237fd3b3ef2"
+  },
+  "references": [
+    {
+      "title": "Subset Games · Into the Breach",
+      "url": "https://store.steampowered.com/app/590380/Into_the_Breach/",
+      "observed": "发行方说明所有敌方攻击预先显示，可在一个回合内反推应对；其对象是机甲战斗。"
+    },
+    {
+      "title": "Team17 · Overcooked!",
+      "url": "https://www.team17.com/games/overcooked",
+      "observed": "备料、烹饪、上菜是有先后依赖的协作工序，压力来自顾客等候。这里把实时手速改成台词拍点和单人预排。"
+    },
+    {
+      "title": "University of Alaska Fairbanks · Stage Manager’s Handbook §8.5",
+      "url": "https://www.uaf.edu/theatrefilm/stage-managers-handbook.php",
+      "observed": "实际提示包括待命与执行，密集提示可以合并，并须落在具体台词、动作或节拍；为成组 GO 的规则提供依据。"
+    }
+  ]
+}

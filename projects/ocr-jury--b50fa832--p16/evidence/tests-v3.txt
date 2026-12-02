@@ -1,0 +1,20 @@
+test_distance (test_jury.AlignmentTests.test_distance) ... ok
+test_insertions_between_same_anchors (test_jury.AlignmentTests.test_insertions_between_same_anchors) ... ok
+test_labels_track_deletions_without_emitted_symbols (test_jury.AlignmentTests.test_labels_track_deletions_without_emitted_symbols) ... ok
+test_source_projections_round_trip (test_jury.AlignmentTests.test_source_projections_round_trip) ... ok
+test_bad_headers_keys_and_line_limits (test_jury.ModelTests.test_bad_headers_keys_and_line_limits) ... ok
+test_model_learns_source_specific_disagreement (test_jury.ModelTests.test_model_learns_source_specific_disagreement) ... ok
+test_no_acceptance (test_jury.ModelTests.test_no_acceptance) ... ok
+test_offsets_and_weights (test_jury.ModelTests.test_offsets_and_weights) ... ok
+test_split_overlap_rejected (test_jury.ModelTests.test_split_overlap_rejected) ... ok
+test_unseen_test_labels_cannot_change_model (test_jury.ModelTests.test_unseen_test_labels_cannot_change_model) ... ok
+test_real_cli_review_export_and_snapshot_isolation (test_jury.WorkflowTests.test_real_cli_review_export_and_snapshot_isolation) ... ok
+test_all_gap_consensus_deferred_even_with_high_weight (test_review.AuditTests.test_all_gap_consensus_deferred_even_with_high_weight) ... ok
+test_crop_audit_counts_unobservable_gold_and_legitimate_blank (test_review.AuditTests.test_crop_audit_counts_unobservable_gold_and_legitimate_blank) ... ok
+test_saved_corpus_compatibility_and_two_pass_abstentions (test_review.AuditTests.test_saved_corpus_compatibility_and_two_pass_abstentions) ... ok
+test_recover_and_confirm_missing_lines_from_v1_session (test_review.RecoveryTests.test_recover_and_confirm_missing_lines_from_v1_session) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.319s
+
+OK

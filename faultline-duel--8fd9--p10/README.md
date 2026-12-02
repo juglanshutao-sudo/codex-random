@@ -32,3 +32,5 @@ Tab 可移动焦点，岩缝之间可用方向键浏览；Enter 或空格选缝�
 - 峡谷与三种岩样均由本项目原创的 [Python 绘图源](assets/draw-art.py) 生成。可用 Pillow 重绘。颜色与几何服务于玩法，岩芯是虚构样本。中文字体采用设备系统字体回退，未捆绑字体。代码、原图和文档采用 [MIT 许可](LICENSE)。
 
 ![带切口的岩芯棋盘与对局记录](evidence/v3-desktop-play.png)
+
+[独立评审、反例与复验记录](../_lab/batches/20261202-8fd9f3ac07/reviews/P10/)

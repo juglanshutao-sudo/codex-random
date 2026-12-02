@@ -1,0 +1,25 @@
+test_ambiguous_fallback_and_duplicate_id (test_revisitcarry.BundleTest.test_ambiguous_fallback_and_duplicate_id) ... ok
+test_bad_origin_declaration_and_bad_seed_digest (test_revisitcarry.BundleTest.test_bad_origin_declaration_and_bad_seed_digest) ... ok
+test_chain_mismatch_is_not_hidden_by_cache (test_revisitcarry.BundleTest.test_chain_mismatch_is_not_hidden_by_cache) ... ok
+test_chain_shared_origin_roundtrip_and_body (test_revisitcarry.BundleTest.test_chain_shared_origin_roundtrip_and_body) ... ok
+test_cross_algorithm_tuple_uses_terminal_bytes (test_revisitcarry.BundleTest.test_cross_algorithm_tuple_uses_terminal_bytes) ... ok
+test_cycle_wrong_terminal_unsupported_profile_partial_ref (test_revisitcarry.BundleTest.test_cycle_wrong_terminal_unsupported_profile_partial_ref) ... ok
+test_dangling_explicit_reference_never_falls_back (test_revisitcarry.BundleTest.test_dangling_explicit_reference_never_falls_back) ... ok
+test_digest_only_prior_same_target (test_revisitcarry.BundleTest.test_digest_only_prior_same_target) ... ok
+test_existing_bundle_preserved (test_revisitcarry.BundleTest.test_existing_bundle_preserved) ... ok
+test_input_damage_and_segmentation (test_revisitcarry.BundleTest.test_input_damage_and_segmentation) ... ok
+test_large_compressible_member (test_revisitcarry.BundleTest.test_large_compressible_member) ... ok
+test_long_mixed_id_chain_has_no_recursion_limit (test_revisitcarry.BundleTest.test_long_mixed_id_chain_has_no_recursion_limit) ... ok
+test_manifest_or_archive_damage (test_revisitcarry.BundleTest.test_manifest_or_archive_damage) ... ok
+test_mixed_algorithms_and_fractional_date (test_revisitcarry.BundleTest.test_mixed_algorithms_and_fractional_date) ... ok
+test_opaque_selected_and_missing_seed (test_revisitcarry.BundleTest.test_opaque_selected_and_missing_seed) ... ok
+test_origin_audit_finds_ambiguity_outside_bundle_and_changed_source (test_revisitcarry.BundleTest.test_origin_audit_finds_ambiguity_outside_bundle_and_changed_source) ... ok
+test_origin_audit_rechecks_source_offsets_and_independent_seeds (test_revisitcarry.BundleTest.test_origin_audit_rechecks_source_offsets_and_independent_seeds) ... ok
+test_response_framing_and_empty_revisit (test_revisitcarry.BundleTest.test_response_framing_and_empty_revisit) ... ok
+test_tuple_conflicts_with_explicit_id (test_revisitcarry.BundleTest.test_tuple_conflicts_with_explicit_id) ... ok
+test_tuple_disambiguated_by_digest (test_revisitcarry.BundleTest.test_tuple_disambiguated_by_digest) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.750s
+
+OK

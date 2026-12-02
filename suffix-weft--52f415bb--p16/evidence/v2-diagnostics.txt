@@ -1,0 +1,8 @@
+$ python -B weft.py verify examples/fado.json examples/forged-longer.json
+错误：边 'b' → 'ab'，源符号 'C'='bab'。主张目标势 9，允许上界 7（来源势 5 + 新增长度 2）。
+exit=2
+
+$ python -B weft.py verify examples/delayed.json examples/forged-closure.json
+错误：边 起点 → '1'，源符号 '一'='0'、'二'='01'。证书主张目标在闭包外；闭包要求此边的目标在集合内且非空。
+exit=2
+

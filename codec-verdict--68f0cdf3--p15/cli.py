@@ -28,6 +28,14 @@ def show(v):
     for w in v["evidence"]:
         edge = f'  支持首选 {w["advantage_bits"]:+.2f} bit' if "advantage_bits" in w else ""
         print(f'[{w["start"]},{w["end"]}) {w["hex"]}{edge}')
+    for risk in v.get("risks", []):
+        span = f'[{risk["start"]},{risk["end"]})'
+        if risk["kind"] == "low_information":
+            print(f'{span} 分布熵 {risk["entropy_bits"]:.3f} bit，只有 {risk["distinct_bytes"]} 种字节值')
+        else:
+            print(f'{span} 局部候选 {", ".join(risk["encodings"])}，'
+                  f'比整篇译法在本段少 {risk["gain_bits_per_byte"]:.2f} bit/B')
+            print(f'  局部  {risk["preview"]}\n  整篇  {risk["global_preview"]}')
     for x in v["excluded"]:
         pos = f' [{x["start"]},{x["end"]})' if "start" in x else ""
         print(f'× {x["encoding"]}  {x["reason"]}{pos}')
@@ -46,6 +54,8 @@ def main():
     e.add_argument("file", type=Path)
     e.add_argument("--encoding", choices=SUPPORTED, required=True)
     e.add_argument("--output", type=Path, required=True)
+    e.add_argument("--bytes", nargs=2, type=int, metavar=("START", "END"),
+                   help="仅导出原始字节区间 [START, END)")
     a = p.parse_args()
     try:
         if a.cmd == "train":
@@ -59,7 +69,13 @@ def main():
             else:
                 show(answer)
         else:
-            decoded = read_input(a.file).decode(a.encoding, errors="strict")
+            data = read_input(a.file)
+            if a.bytes is not None:
+                start, end = a.bytes
+                if not 0 <= start < end <= len(data):
+                    raise ValueError(f"区段必须满足 0 ≤ START < END ≤ {len(data)}")
+                data = data[start:end]
+            decoded = data.decode(a.encoding, errors="strict")
             if not readable(decoded):
                 raise ValueError("复核译文含控制字符")
             with a.output.open("xb") as dest:

@@ -1,0 +1,12 @@
+{
+  "signature": [1, 1],
+  "steps": [
+    {"id": "R", "value": "3/5 - 4/5*e1^e2"},
+    {"id": "x", "value": "e1"},
+    {"id": "Rrev", "op": "reverse", "args": ["R"]},
+    {"id": "norm", "op": "gp", "args": ["R", "Rrev"]},
+    {"id": "left", "op": "gp", "args": ["R", "x"]},
+    {"id": "rotated", "op": "gp", "args": ["left", "Rrev"]},
+    {"id": "length_squared", "op": "gp", "args": ["rotated", "rotated"]}
+  ]
+}

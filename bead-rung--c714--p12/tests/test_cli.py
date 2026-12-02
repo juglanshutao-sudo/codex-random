@@ -31,7 +31,7 @@ class CliTests(unittest.TestCase):
             self.assertEqual(len(circles), 24)
             again = run_cli("render", out/"order.json", rendered)
             self.assertEqual(again.returncode, 0, again.stderr)
-            for name in ("sheet.pdf", "preview.svg", "order.json"):
+            for name in ("sheet.pdf", "preview.svg", "faces.svg", "order.json"):
                 self.assertEqual((out/name).read_bytes(), (rendered/name).read_bytes())
             refused = run_cli("compile", SOURCE, out)
             self.assertEqual(refused.returncode, 2)

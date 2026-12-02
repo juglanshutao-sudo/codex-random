@@ -15,12 +15,38 @@
   "owner": "/root/p07",
   "claim_sequence": 103,
   "coordination_commit": "53696282a16ee0cac2bb663534ac790f1d99a23b",
-  "status": "in_review",
-  "version": "V1",
+  "status": "completed",
+  "version": "V3.1",
   "exploration": false,
-  "demand_evidence": [],
-  "references": [],
-  "review": [],
-  "evidence": [],
-  "v1_commit": "b959fdf09447f3a8450a46910868d8b6ff14ee05"
+  "demand_evidence": [
+    "raster-footfall--8fd9--p07/README.md",
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P07/workflow_review.md"
+  ],
+  "references": [
+    "https://gis.stackexchange.com/questions/120659/converting-esri-world-file-jgw-into-xy-corner-coordinates",
+    "https://doc.esri.com/en/arcgis-pro/latest/help/data/imagery/world-files-for-raster-datasets.html",
+    "https://gdal.org/en/stable/tutorials/geotransforms_tut.html",
+    "https://rasterio.readthedocs.io/en/stable/topics/transforms.html",
+    "https://www.rfc-editor.org/rfc/rfc7946.html"
+  ],
+  "review": "../_lab/batches/20261202-8fd9f3ac07/reviews/P07/workflow_review.md",
+  "evidence": [
+    "raster-footfall--8fd9--p07/evidence/window.json",
+    "raster-footfall--8fd9--p07/evidence/v1-gdal.txt"
+  ],
+  "v1_commit": "b959fdf09447f3a8450a46910868d8b6ff14ee05",
+  "verified_code_commit": "1aa1fa70d3f13b39958ff239078756365b8e850c",
+  "run": "python3 footfall.py --image examples/tilted.png inspect",
+  "demo": "evidence/footprint.png",
+  "reviews": [
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P07/workflow_review.md"
+  ],
+  "reviewers": [
+    "/root/workflow_review"
+  ],
+  "comparison_document": "README.md",
+  "preview": "evidence/footprint.png",
+  "verified_delivery_commit": "812d2421bdaee8dad481f348e792b280bac903c9",
+  "coordination_completion_commit": "4fd896cb62152d7afb46e6c42b1410a2b1921291",
+  "featured_result": "evidence/window.json"
 }

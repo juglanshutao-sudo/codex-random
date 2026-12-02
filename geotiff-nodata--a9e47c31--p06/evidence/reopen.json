@@ -1,0 +1,66 @@
+{
+  "gdal": "GDAL 3.10.3, released 2025/04/01",
+  "first_attempt": "seam: disagreement at output row 2, column 10: [(1, Decimal('418')), (2, Decimal('425'))]",
+  "layers": {
+    "dem": {
+      "size": [
+        24,
+        16
+      ],
+      "geotransform": [
+        0.0,
+        1.0,
+        0.0,
+        16.0,
+        0.0,
+        -1.0
+      ],
+      "nodata": -9999.0,
+      "range": [
+        376,
+        681
+      ],
+      "canonical_sha256": "d8feb0a35c8a7062afc44fca2cdd8ac679f75620ea32700c0da6070310f1753b"
+    },
+    "source": {
+      "size": [
+        24,
+        16
+      ],
+      "geotransform": [
+        0.0,
+        1.0,
+        0.0,
+        16.0,
+        0.0,
+        -1.0
+      ],
+      "nodata": 0.0,
+      "range": [
+        1,
+        2
+      ],
+      "canonical_sha256": "06be797004590fccea6923e37b1783544d2363e42e699bedadb2bd352aad3830"
+    },
+    "coverage": {
+      "size": [
+        24,
+        16
+      ],
+      "geotransform": [
+        0.0,
+        1.0,
+        0.0,
+        16.0,
+        0.0,
+        -1.0
+      ],
+      "nodata": -1.0,
+      "range": [
+        1,
+        2
+      ],
+      "canonical_sha256": "f637041b34b9786c0988ed7f848860946428cb4ad4da6a6dcf227d3bc6829326"
+    }
+  }
+}

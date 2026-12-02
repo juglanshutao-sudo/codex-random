@@ -11,9 +11,18 @@
   "owner": "/root/p15",
   "research": false,
   "demand_evidence": "../_lab/batches/20261202-52f415bb/research/p15.md",
-  "version": "V1",
-  "status": "独立评审中",
+  "version": "V3",
+  "status": "已交付",
   "claim_commit": "9a015bcc51482811a0ba0ba2ef058057a31e1697",
-  "review_version": "e0e168230515d1fd27a51e6a2f5ad60e50a4da31",
-  "next_action": "独立评审提出可复现问题后修正并复验。"
+  "review_version": "b177fe688a8777e3bfed97ac3277917b3dfc8c3f",
+  "next_action": "按 README 可从已发布的冻结版复现。",
+  "initial_review_version": "e0e168230515d1fd27a51e6a2f5ad60e50a4da31",
+  "verified_code": "b177fe688a8777e3bfed97ac3277917b3dfc8c3f",
+  "demo": "evidence/v3/review/sheet.svg",
+  "run": "python -B review_demo.py my-session",
+  "review": "reviews/acceptance.md",
+  "review_reports": [
+    "reviews/acceptance.md"
+  ],
+  "verified_main": "f68b46a22fc0ed7f21e26790b4e94dbff18b3a14"
 }

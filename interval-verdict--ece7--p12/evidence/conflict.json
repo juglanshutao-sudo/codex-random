@@ -1,0 +1,151 @@
+{
+  "local": "inconsistent",
+  "trace": [
+    {
+      "left": "采集",
+      "right": "合成",
+      "before": [
+        "before",
+        "meets",
+        "overlaps",
+        "starts",
+        "during",
+        "finishes",
+        "equals",
+        "finished_by",
+        "contains",
+        "started_by",
+        "overlapped_by",
+        "met_by",
+        "after"
+      ],
+      "input": "handoff",
+      "candidate": [
+        "meets"
+      ],
+      "after": [
+        "meets"
+      ],
+      "sources": [
+        "handoff"
+      ]
+    },
+    {
+      "left": "合成",
+      "right": "播出",
+      "before": [
+        "before",
+        "meets",
+        "overlaps",
+        "starts",
+        "during",
+        "finishes",
+        "equals",
+        "finished_by",
+        "contains",
+        "started_by",
+        "overlapped_by",
+        "met_by",
+        "after"
+      ],
+      "input": "release",
+      "candidate": [
+        "before",
+        "meets"
+      ],
+      "after": [
+        "before",
+        "meets"
+      ],
+      "sources": [
+        "release"
+      ]
+    },
+    {
+      "left": "校对",
+      "right": "合成",
+      "before": [
+        "before",
+        "meets",
+        "overlaps",
+        "starts",
+        "during",
+        "finishes",
+        "equals",
+        "finished_by",
+        "contains",
+        "started_by",
+        "overlapped_by",
+        "met_by",
+        "after"
+      ],
+      "input": "parallel",
+      "candidate": [
+        "overlaps",
+        "during"
+      ],
+      "after": [
+        "overlaps",
+        "during"
+      ],
+      "sources": [
+        "parallel"
+      ]
+    },
+    {
+      "left": "播出",
+      "right": "采集",
+      "before": [
+        "before",
+        "meets",
+        "overlaps",
+        "starts",
+        "during",
+        "finishes",
+        "equals",
+        "finished_by",
+        "contains",
+        "started_by",
+        "overlapped_by",
+        "met_by",
+        "after"
+      ],
+      "input": "air-claim",
+      "candidate": [
+        "meets"
+      ],
+      "after": [
+        "meets"
+      ],
+      "sources": [
+        "air-claim"
+      ]
+    },
+    {
+      "left": "合成",
+      "right": "播出",
+      "before": [
+        "before",
+        "meets"
+      ],
+      "via": "采集",
+      "left_premise": [
+        "met_by"
+      ],
+      "right_premise": [
+        "met_by"
+      ],
+      "candidate": [
+        "after"
+      ],
+      "after": [],
+      "sources": [
+        "air-claim",
+        "handoff",
+        "release"
+      ]
+    }
+  ],
+  "global": "unsatisfiable",
+  "reason": "empty_relation"
+}

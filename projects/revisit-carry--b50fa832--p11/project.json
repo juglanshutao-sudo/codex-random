@@ -1,0 +1,67 @@
+{
+  "project_id": "20261201-b50fa832-P11",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P11",
+  "title": "RevisitCarry",
+  "category": "C",
+  "owner": "/root/p11",
+  "purpose": "Web archivists export a selection that still resolves deduplicated HTTP captures offline.",
+  "core_mechanism": "Resolve WARC revisit records against their payload origins, trace dependencies, surface missing or ambiguous records and export a self-contained subset.",
+  "inputs_outputs": "WARC inputs and record selection → closure, portable archive and origin manifest.",
+  "distinct_from_related_projects": [
+    "Unlike the concurrent BagIt manifest auditor, this resolves cross-record web capture semantics and referenced bodies."
+  ],
+  "project_path": "projects/revisit-carry--b50fa832--p11",
+  "schema_version": "1.0",
+  "status": "verified",
+  "exploratory": false,
+  "review": "reviews/",
+  "version": "V3",
+  "title_zh": "留存再访",
+  "summary_zh": "按记录提取 WARC 馆藏，追索去重记录引用的原件并输出可离线解析的子集。",
+  "source_commit": "a91f127e88b4d9645f14ecf70f6a61474b21c0c9",
+  "instructions": "README.md",
+  "evidence_path": "evidence",
+  "review_path": "reviews",
+  "run": "README.md",
+  "demo": "evidence/source-audit.json",
+  "reviews": [
+    {
+      "reviewer": "/root/r_systems",
+      "role": "acceptance",
+      "report": "reviews/acceptance.md",
+      "code_commit": "fd18d996cd461fc6a3aadcdd7653fdc4cbb34419"
+    }
+  ],
+  "final_recheck": {
+    "reviewer": "/root/release_systems",
+    "report": "reviews/final.md",
+    "code_commit": "a91f127e88b4d9645f14ecf70f6a61474b21c0c9"
+  },
+  "demand_evidence": {
+    "date": "2022-08-05（斯坦福调试页编辑日期）",
+    "url": "https://github.com/sul-dlss/was-pywb/wiki/Debugging",
+    "observation": "斯坦福文档记录 replay 故障的排查，提及 revisit 可能妨碍正文查找；Common Crawl CDX Toolkit 的 TODO 直接指出生成 WARC 时应改进 revisit 处理。",
+    "extra": "https://github.com/commoncrawl/cdx_toolkit"
+  },
+  "references": [
+    {
+      "name": "National Library of Norway Warchaeology",
+      "repo": "https://github.com/NationalLibraryOfNorway/warchaeology",
+      "url": "https://github.com/NationalLibraryOfNorway/warchaeology",
+      "compare": "强近邻：redupe 已支持审计和按年月日重组为可独立回放的集合；机会只在任意原始 record-ID 选择及保留原记录身份的交付清单。"
+    },
+    {
+      "name": "pywb",
+      "repo": "https://github.com/webrecorder/pywb",
+      "url": "https://github.com/webrecorder/pywb/wiki/PyWb-Record-Lookup-and-Revisits",
+      "compare": "回放时结合 revisit 头和原记录正文，无法找到时失败；可用作离线验收参照。"
+    },
+    {
+      "name": "warcio",
+      "repo": "https://github.com/webrecorder/warcio",
+      "url": "https://warcio.readthedocs.io/en/latest/",
+      "compare": "提供流式读写与按偏移提取单条记录；导出要对多份文件的目标记录求闭包并记录入选理由。"
+    }
+  ]
+}

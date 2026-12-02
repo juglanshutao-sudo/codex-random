@@ -1,0 +1,15 @@
+test_end_to_end_and_failures (test_files.Files.test_end_to_end_and_failures) ... ok
+test_storage_concurrent_edits_and_source_bytes (test_files.Files.test_storage_concurrent_edits_and_source_bytes) ... ok
+test_actor_prefix_and_legacy_receipt (test_folio.SequenceTests.test_actor_prefix_and_legacy_receipt) ... ok
+test_all_orders (test_folio.SequenceTests.test_all_orders) ... ok
+test_atomic_malformed_and_conflicting_logs (test_folio.SequenceTests.test_atomic_malformed_and_conflicting_logs) ... ok
+test_empty_bad_local_edit_and_actor (test_folio.SequenceTests.test_empty_bad_local_edit_and_actor) ... ok
+test_local_array_oracle (test_folio.SequenceTests.test_local_array_oracle) ... ok
+test_sparse_delete_restart_and_deleted_anchor (test_folio.SequenceTests.test_sparse_delete_restart_and_deleted_anchor) ... ok
+test_three_peers_with_intermittent_exchange (test_folio.SequenceTests.test_three_peers_with_intermittent_exchange) ... ok
+test_three_writing_actors_all_orders (test_folio.SequenceTests.test_three_writing_actors_all_orders) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.502s
+
+OK
