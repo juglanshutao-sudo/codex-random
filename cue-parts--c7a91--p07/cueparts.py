@@ -22,6 +22,9 @@ def render(part):
     css = Path(__file__).with_name("layout.css").read_text(encoding="utf-8")
     scenes = part["scenes"]
     role_names = " + ".join(e(v) for v in part["roles"].values())
+    units = str(part["cue_units"])
+    if "max_cue_units" in part:
+        units += f'–{part["max_cue_units"]}'
     nav = " ".join(f'<a href="#s{s["number"]}" aria-label="Section {s["number"]}">{s["number"]:02}</a>'
                    for s in scenes)
     articles, notes = [], []
@@ -62,7 +65,7 @@ def render(part):
             f'<style>{css}</style></head><body><main><header><div class="top"><span class="edition">'
             f'Actor’s rehearsal part</span><button type="button" onclick="window.print()">Print / Save PDF</button></div>'
             f'<h1>{role_names}</h1><p class="byline">{e(part["title"])}</p><div class="toolbar"><p class="guide">'
-            f'{part["cue_units"]}-unit cues · Directions in brackets</p><nav aria-label="Sections">{nav}</nav></div>'
+            f'{units}-unit cues · Directions in brackets</p><nav aria-label="Sections">{nav}</nav></div>'
             f'</header>{"".join(articles)}{note_section}<footer>{e(part["title"])} · {role_names}</footer></main></body></html>\n')
 
 
@@ -75,6 +78,7 @@ def main(argv=None):
     build.add_argument("source", type=Path)
     build.add_argument("--role", required=True, action="append", help="local actor ID; repeat for doubling")
     build.add_argument("--cue", type=int, default=3, metavar="N", help="spoken units in each cue (1–32, default 3)")
+    build.add_argument("--extend-cues", type=int, metavar="MAX", help="extend repeated cues up to MAX words to distinguish entrances")
     build.add_argument("--out", type=Path, required=True, help="a new directory under an existing parent")
     args = parser.parse_args(argv)
     try:
@@ -83,7 +87,7 @@ def main(argv=None):
             for rid, label in play[1].items():
                 print(f"{rid}\t{label}")
             return 0
-        part = make_part(play, args.role, args.cue)
+        part = make_part(play, args.role, args.cue, args.extend_cues)
         if args.out.exists():
             raise ValueError(f"output path already exists: {args.out}")
         manifest = json.dumps(part, ensure_ascii=False, indent=2) + "\n"

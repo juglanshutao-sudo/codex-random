@@ -22,6 +22,23 @@ def content(node):
     return clean("".join(node.itertext())) if node is not None else ""
 
 
+def direction_text(element):
+    """Read a settled performance direction, including tails after editorial notes."""
+    def pieces(node):
+        name = tag(node)
+        if name in {"note", "fw"}:
+            return
+        if name in {"app", "choice", "gap"}:
+            raise ValueError(f"resolve editorial <{name}> in stage direction")
+        if name == "lb":
+            yield " "
+        yield node.text or ""
+        for child in node:
+            yield from pieces(child)
+            yield child.tail or ""
+    return clean("".join(pieces(element)))
+
+
 def tokens(text):
     """Yield spans; Han ideographs are individual cue units."""
     def han(char):
@@ -63,7 +80,7 @@ def fragments(node):
         if name in {"speaker", "note", "fw"}:
             return
         if name == "stage":
-            if direction := content(element):
+            if direction := direction_text(element):
                 out.append(("stage", direction))
             return
         if name in {"app", "choice", "gap"}:
@@ -171,7 +188,7 @@ def read_play(path):
                 speech_number = 0
             scene = scenes[-1]
             if name == "stage":
-                if value := content(element):
+                if value := direction_text(element):
                     scene.events.append(value)
                 return
             speech_number += 1
@@ -199,20 +216,25 @@ def read_play(path):
     return title, cast, scenes
 
 
-def make_part(play, roles, tail):
+def make_part(play, roles, tail, extend_to=None):
     if not 1 <= tail <= 32:
         raise ValueError("cue length must be between 1 and 32")
+    cap = tail if extend_to is None else extend_to
+    if not tail <= cap <= 32:
+        raise ValueError("extended cue limit must be between the cue length and 32")
     title, cast, scenes = play
     roles = list(dict.fromkeys(r.removeprefix("#") for r in roles))
     if not roles or (unknown := [r for r in roles if r not in cast]):
         raise ValueError("choose a listed role" + (f": {', '.join(unknown)}" if roles else ""))
     result = {"title": title, "roles": {r: cast[r] for r in roles}, "cue_units": tail, "scenes": []}
+    if extend_to is not None:
+        result["max_cue_units"] = cap
     for index, scene in enumerate(scenes, 1):
         previous, pending, cards = None, [], []
         suffixes = defaultdict(list)
         for event in scene.events:
             if isinstance(event, Speech) and event.words:
-                for n in range(1, min(tail, len(event.words)) + 1):
+                for n in range(1, min(cap, len(event.words)) + 1):
                     suffixes[event.words[-n:]].append(event)
         for event in scene.events:
             if isinstance(event, str):
@@ -223,7 +245,10 @@ def make_part(play, roles, tail):
                 cue = None
                 similar = []
                 if previous:
-                    heard = previous.words[-tail:]
+                    for length in range(tail, cap+1):
+                        heard = previous.words[-length:]
+                        if len(suffixes[heard]) == 1 or length >= len(previous.words):
+                            break
                     start = previous.spans[-len(heard)][0]
                     cue = {**previous.source(), "text": previous.spoken[start:]}
                     similar = [s.source() for s in suffixes[heard] if s is not previous]

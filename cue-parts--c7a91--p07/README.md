@@ -58,3 +58,11 @@ python tests/print_check.py fresh-part/part.html verify-print --chromium /usr/bi
 V0 的[判据](evidence/V0-plan.md)和[原始观测](evidence/v0-observation.json)记录了场界、歧义、动作、多人、诗行的决定性反例。V1 的 [10 个测试](evidence/test-v1.txt)覆盖 Unicode、短接词、转义、重复选择、已有输出保护及无效输入。[排印验证](evidence/print-v1.json)实际点击附录往返与打印按钮，检查 390/320 像素下无横向溢出，调用 PDF 渲染并逐页提取文字核对三个区段。样例截图为 [桌面](evidence/print/desktop.png) 和 [手机](evidence/print/mobile.png)。[阶段记录](evidence/stages.md)区分作者验证及独立评审进度。
 
 入口为 `cueparts.py`，模型在 `part_model.py`，排版在 `layout.css`。原作和源码采用 [MIT 许可证](LICENSE)。负责人为批次 20261202-c7a91 的 P07。
+
+### 在场内自动加长易混的接词
+
+```sh
+python cueparts.py build examples/quay.xml --role ines --cue 2 --extend-cues 12 --out long-cues
+```
+
+从两单位接词开始，只有发生同场重复才向前多取一个词，直到指向唯一发言或达到上限。汉字各计一单位。完整台词仍重复时继续列出来源供演员核对。示例中的 “the light.” 延长为 “offshore, hold the light.”，演员可听见两次相似接词之间的区别。[实际排练本](evidence/extended/part.html) · [独立评审](reviews/review_tools.md)

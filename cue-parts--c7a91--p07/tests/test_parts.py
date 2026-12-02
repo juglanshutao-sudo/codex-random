@@ -94,6 +94,26 @@ class PartTests(unittest.TestCase):
             with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, reason):
                 read_play(self.xml(text))
 
+    def test_stage_editions(self):
+        for template in ('<stage>{}</stage><sp who="#a"><p>End.</p></sp>',
+                         '<sp><p>Go.<stage>{}</stage></p></sp><sp who="#a"><p>End.</p></sp>',
+                         '<sp who="#a"><p>Go.<stage>{}</stage></p></sp>'):
+            for undecided in ("app", "choice", "gap"):
+                with self.subTest(template=template, tag=undecided), self.assertRaisesRegex(ValueError, undecided):
+                    read_play(self.xml(template.format("Exit <" + undecided + "/>.")))
+            part = make_part(read_play(self.xml(template.format("Exit <hi>east</hi><note>hidden</note>."))), ["a"], 3)
+            self.assertIn("Exit east.", render(part))
+            self.assertNotIn("hidden", render(part))
+
+    def test_unique_cue_extension_and_identical_lines(self):
+        xml = '<sp><p>Wait at dawn.</p></sp><sp><p>Go at dawn.</p></sp><sp who="#a"><p>Yes!</p></sp>'
+        for cap, expected, duplicates in [(2, "at dawn.", 1), (3, "Go at dawn.", 0)]:
+            card = make_part(read_play(self.xml(xml)), ["a"], 1, cap)["scenes"][0]["parts"][0]
+            self.assertEqual(card["cue"]["text"], expected)
+            self.assertEqual(len(card["also_at"]), duplicates)
+        card = make_part(read_play(self.xml(xml.replace("Wait", "Go"))), ["a"], 1, 32)["scenes"][0]["parts"][0]
+        self.assertEqual(len(card["also_at"]), 1)
+
     def test_xml_validation(self):
         path = self.dir/"bad.xml"
         for text, error in [("<TEI/>", ValueError), ("<!DOCTYPE x><x/>", ValueError),
