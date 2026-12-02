@@ -8,11 +8,27 @@
   "mechanism": "构造顺向及逆向游标比例，模拟滑动、以刻线匹配反推区间并导出可裁双尺纸模",
   "path": "vernier-paperworks--f33702--p16",
   "owner": "/root/p16",
-  "status": "in_review",
+  "status": "reviewed",
   "run": "python3 -B vernier.py read examples/lesson.json",
   "verify": "python3 -B -m unittest discover -s tests -v",
   "demo": "examples/print/kit.pdf",
   "research": false,
   "demand": true,
-  "docs": "docs/stages.md"
+  "docs": "docs/stages.md",
+  "contributors": [
+    "/root/p16",
+    "/root/finish_vernier"
+  ],
+  "core_mechanism": "构造顺向及逆向游标比例，模拟滑动、以刻线匹配反推区间并导出可裁双尺纸模",
+  "review": "docs/reviews/README.md",
+  "reviewed_commit": "8398d45fabda6eccfd8ec8a5782d701816085855",
+  "version": "V3 · 独立复验",
+  "reviewers": [
+    "visual_review"
+  ],
+  "acceptance": {
+    "delivered": false,
+    "demand": true,
+    "research": false
+  }
 }
