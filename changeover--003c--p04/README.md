@@ -60,3 +60,9 @@ diff -r evidence/results "$run_dir"
 - 2025 年的橡胶压延调度研究以相邻作业的颜色和温度变化建模，使用图上的路径编码可行顺序。这里固定预约的真实时段，研究选择与拒绝，未采集其生产数据或检验工业收益。[Computing an optimal single machine schedule with sequence dependent setup times using shortest path computations](https://arxiv.org/abs/2507.20611)
 
 以上来源于 2026-12-01 查阅。文献仅作方法参考，未分发其正文、图片、数据或代码。所有输入数据均由本项目的合成器产生。运行、测试与产物生成仅用 Python 标准库。结果适用于确定性单机预约，无共享换型人员、可移动预约窗口或不确定工时。算法证明支持这里的模型，基线的表现取决于给定分布和并列选择。[阶段与验证记录](evidence/stages.md)
+
+## 同收益提案改变修复结果
+
+普通 WIS 可能给出多个忽略换型时长、但同样最优的作业序列。一位独立评审调换平局偏好后，144 个注册实例中有 22 个得到不同的修复收益。现在可用 `python3 changeover.py solve examples/bridge.json --tie-limit 100` 计算最优提案的准确总数，并检查至多 100 个。输出给出已经检查的个数、是否穷尽、观测到的最好和最坏修复，以及对应的作业序列。未穷尽时保留下限与上限见证的观察性质。
+
+在注册的 144 例上重跑全部最优提案，其中 **11 例**通过尝试其他平局序列严格改善了默认方案。换型强度为 3 时，稠密组的中位损失由 18.60% 降到 15.82%，稀疏组由 10.01% 降到 9.66%。尝试平局序列仍可能错过带换型约束的真正最优作业。执行 `python3 -B tie_study.py --out /tmp/changeover-ties` 重现。[逐例对照](evidence/ties/tie_values.csv) · [11 个改善见证](evidence/ties/improved_witnesses.json)

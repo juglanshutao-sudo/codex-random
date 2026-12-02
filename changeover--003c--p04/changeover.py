@@ -14,6 +14,7 @@ def main():
     read = commands.add_parser("solve", help="read a case JSON and output a comparison")
     read.add_argument("input", type=Path)
     read.add_argument("--trace", action="store_true", help="emit per-color queries and insertion decisions")
+    read.add_argument("--tie-limit", type=int, help="audit up to this many tied optimal proposals and emit outcome witnesses")
     group = commands.add_parser("case", help="print a reproducible input case")
     group.add_argument("family", choices=["premium", "singleton", "bridge", "random"])
     group.add_argument("--slots", type=int, default=8)
@@ -41,6 +42,9 @@ def main():
         else:
             jobs, matrix = load_case(json.loads(args.input.read_text(encoding="utf-8")))
             result = solve(jobs, matrix, args.trace)
+            if args.tie_limit is not None:
+                from tieaudit import audit
+                result["tie_audit"] = audit(jobs, matrix, args.tie_limit)
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (ValueError, KeyError, TypeError, OSError) as error:
         p.exit(2, f"changeover: {error}\n")
