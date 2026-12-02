@@ -1,10 +1,10 @@
 """Pixel-center scan conversion. A span covers integer columns [start, stop)."""
 from collections import defaultdict
 from fractions import Fraction
-from math import ceil
+from math import ceil, floor
 
 
-def row_spans(points, y, width):
+def row_spans(points, y, width, sampling="center"):
     """Intersect a closed polygon with row y+1/2; apply the even-odd rule."""
     crossings = []
     center = Fraction(2 * y + 1, 2)
@@ -17,8 +17,11 @@ def row_spans(points, y, width):
     crossings.sort()
     half = Fraction(1, 2)
     for left, right in zip(crossings[::2], crossings[1::2]):
-        lo = max(0, ceil(left - half))
-        hi = min(width, ceil(right - half))
+        if sampling == "imagej":
+            lo, hi = floor(left + half), floor(right + half)
+        else:
+            lo, hi = ceil(left - half), ceil(right - half)
+        lo, hi = max(0, lo), min(width, hi)
         if lo < hi:
             yield lo, hi
 

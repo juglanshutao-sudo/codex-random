@@ -8,3 +8,7 @@
 | V1 · 2026-12-01 | 接入 ImageJ Iout 和 ZIP 二进制、扩展头和单平面校验；输出 16 位 TIFF 和完整报告，提供离线像素反查；用官方编码器生成含四个源的示范。 | 测试核对演示 108 个像素，与逐格独立几何公式一致；[7 项测试](tests-v1.txt)。ImageJ 实际重开四个源和标签 TIFF，[7 个边界差异](imagej.txt)。roifile [独立格式读回](roifile.txt)。 | 等待独立代码、使用流程与文件复验。V3 可优先缩小真实发现的 ImageJ 斜边差异或补足亚像素支持，视评审核定。 |
 
 实测 Linux、CPython 3.12.14、OpenJDK 21.0.13、ImageJ 1.54p。开发采用标准库、ImageJ 原生文件编码器、独立 roifile 读回与 Superpowers 的完成前验证原则。测试均为作者执行；外部读取软件与独立评审是不同角色。V2、V3 及远端状态由后续审查和保存结果更新。
+
+## V2 · 复验 ImageJ 原生掩模
+
+评审通过真实 ByteProcessor.fill 与 ROI 解码构造 50 个 13×11 轮廓。旧的中心模式在 41 个轮廓上、合计 151 个像素与原生不同。新增 --sampling imagej 以严格左、不严格右的中心舍入生成扫描行；保留 center 缺省行为并让导出的报告记录采样规则。真实对照见 imagej-mask-v2.txt。

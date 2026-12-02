@@ -14,7 +14,9 @@ from roi_reader import read_regions
 from sheet import append_runs, lookup, write_header
 
 
-def analyze(path, width, height, out):
+def analyze(path, width, height, out, sampling="center"):
+    if sampling not in ("center", "imagej"):
+        raise ValueError("unknown sampling policy")
     if min(width, height) < 1 or width * height > 200_000_000:
         raise ValueError('canvas must contain 1 to 200,000,000 pixels')
     if out.exists() or out.is_symlink():
@@ -45,7 +47,7 @@ def analyze(path, width, height, out):
                         left, _, right, _ = bounds[i - 1]
                         spans.append((i, max(0, left), min(width, right)))
                     else:
-                        spans.extend((i, lo, hi) for lo, hi in row_spans(region.points, y, width))
+                        spans.extend((i, lo, hi) for lo, hi in row_spans(region.points, y, width, sampling))
                 row = []
                 for lo, hi, members in membership_runs(spans, width):
                     label = ids.setdefault(members, len(ids))
@@ -71,7 +73,8 @@ def analyze(path, width, height, out):
                    for i, r in enumerate(regions, 1)]
         result = dict(format='roi-overlap/1', input=path.name,
                       canvas=[width, height], plane=regions[0].plane,
-                      sampling='pixel-center; even-odd; left inclusive, right exclusive', depth=depth,
+                      sampling=('pixel-center; even-odd; left inclusive, right exclusive' if sampling == 'center'
+                                else 'ImageJ integer polygon mask; left exclusive, right inclusive'), depth=depth,
                       covered=width * height - pixels[0],
                       overlapping=sum(n for d, n in depth.items() if d >= 2),
                       sources=sources, labels=labels)
@@ -106,6 +109,7 @@ def main():
     render.add_argument('width', type=int)
     render.add_argument('height', type=int)
     render.add_argument('output', type=Path, help='new output directory')
+    render.add_argument('--sampling', choices=('center','imagej'), default='center')
     inspect = commands.add_parser('probe', help='read sources covering one output pixel')
     inspect.add_argument('output', type=Path)
     inspect.add_argument('x', type=int)
@@ -115,7 +119,7 @@ def main():
         if args.action == 'probe':
             print(json.dumps(probe(args.output, args.x, args.y), indent=2, ensure_ascii=False))
         else:
-            result = analyze(args.input, args.width, args.height, args.output)
+            result = analyze(args.input, args.width, args.height, args.output, args.sampling)
             print(f"{len(result['sources'])} ROIs | {result['covered']} covered pixels | "
                   f"{result['overlapping']} multiply covered pixels | {args.output}")
     except (ValueError, OSError, RuntimeError, zipfile.BadZipFile, zlib.error, KeyError, IndexError) as error:
