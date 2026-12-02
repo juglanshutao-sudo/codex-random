@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="APER" name="Aperture" minimum="0" maximum="100" default="45"/>
+  </axes>
+  <sources>
+    <source filename="MeterType-Scribe.ttf" name="Scribe" familyname="Meter Type" stylename="Scribe">
+      <location>
+        <dimension name="Aperture" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="MeterType-Gauge.ttf" name="Gauge" familyname="Meter Type" stylename="Gauge">
+      <location>
+        <dimension name="Aperture" xvalue="45"/>
+      </location>
+    </source>
+    <source filename="MeterType-Vent.ttf" name="Vent" familyname="Meter Type" stylename="Vent">
+      <location>
+        <dimension name="Aperture" xvalue="100"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance familyname="Meter Type" stylename="Scribe">
+      <location>
+        <dimension name="Aperture" xvalue="0"/>
+      </location>
+    </instance>
+    <instance familyname="Meter Type" stylename="Gauge">
+      <location>
+        <dimension name="Aperture" xvalue="45"/>
+      </location>
+    </instance>
+    <instance familyname="Meter Type" stylename="Vent">
+      <location>
+        <dimension name="Aperture" xvalue="100"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>
