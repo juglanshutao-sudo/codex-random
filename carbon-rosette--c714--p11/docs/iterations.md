@@ -17,3 +17,7 @@ Develop a second score with three offset, oblique crease lines. The teal plate s
 Run `python press.py scores/tidal-comb.json editions/tidal-comb --follow 14`. The independently reopened XML and JSON have six hits, with coverage of 20.6%, 68.6% and four full die footprints. Repeating the score with `--follow 33` selects a different set of boundaries. Invalid punch selection exits before it changes an existing edition. Inkscape reopened both final impressions, both source keys and both process plates. Visually inspected proof PNGs are stored in `evidence/`. The second print visibly breaks mirror symmetry and its witness shows unequal apertures in the final row. The largest packets use eight area-ranked witness samples to retain printable type sizes; the output JSON includes every fragment. The model still assumes ideal flat paper.
 
 `PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v` passed all eight tests. See `evidence/tests-v3.txt`. This records the owner's geometry, CLI and visual checks. The independent V2 review is tracked separately by the batch coordinator.
+
+## Review correction · witness clipping
+
+An independent reviewer placed an unselected die above the packet. Its outline crossed into the preceding fold sequence. The witness now clips the packet group in page coordinates, retaining any visible part of off-sheet dies within its own panel. Both published witness SVGs and previews were regenerated.
