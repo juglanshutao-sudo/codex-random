@@ -1,0 +1,9 @@
+{
+  "intervals": ["briefing", "handoff", "tracking", "shift"],
+  "constraints": [
+    {"id":"log-17", "left":"briefing", "right":"handoff", "allow":["p","m"]},
+    {"id":"log-19", "left":"handoff", "right":"tracking", "allow":["m"]},
+    {"id":"roster-6", "left":"tracking", "right":"shift", "allow":["d","f"]},
+    {"id":"roster-3", "left":"briefing", "right":"shift", "allow":["s"]}
+  ]
+}

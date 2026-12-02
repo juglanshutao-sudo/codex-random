@@ -1,0 +1,8 @@
+{
+  "intervals": ["briefing", "handoff", "tracking"],
+  "constraints": [
+    {"id":"note-1", "left":"briefing", "right":"handoff", "allow":["m"]},
+    {"id":"note-2", "left":"handoff", "right":"tracking", "allow":["p","m"]},
+    {"id":"note-3", "left":"tracking", "right":"briefing", "allow":["p"]}
+  ]
+}
