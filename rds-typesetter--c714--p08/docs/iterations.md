@@ -17,3 +17,7 @@
 **Goal.** An editor with evidence of a message restart inside one unflipped flag epoch needs to release the later copy while keeping the earlier unfinished copy and original source. Added repeatable `--split PI@LINE=REASON` to inventory, character proof, ledger and export. An edition-2 stores the decision and exact source SHA-256, and its verifier reapplies the same boundary. Existing edition-1 output continues to verify.
 
 **Change and check.** Before implementation, the new positive tests failed at the unrecognised split option. Ran the README's revised workflow, including an actual write and reopen, and repeated the 12 earlier tests plus three editorial test methods. The [transcript](../evidence/v3.txt) records the original conflict, two separated epochs, raw groups with the editorial reason, both proof verification results and all 15 passing methods. `A501.2` contains only OPEN and remains partial. `A501.3` authenticates the observed OVEN bytes and terminal CR relative to the declared split. Wrong station, unknown or empty line, a natural boundary, duplicate markers, control characters in a reason and a changed edition anchor are rejected. Reproduction uses Python's standard library. The text of a reason is an editorial judgment and carries no cryptographic signature.
+
+## V2 · Independent review correction
+
+The reviewer produced a conflicting repeated text key inside an edition. The verifier now rejects duplicate keys at any JSON object level before comparison. Existing single-valued editions retain their replay semantics.

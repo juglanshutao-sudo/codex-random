@@ -107,8 +107,11 @@ def quarantine_collisions(signatures):
     """Separate repeated uses of an ID on the same work; preserve reported fields."""
     assertions = defaultdict(list)
     for row in signatures:
-        if row["orcid"]:
-            assertions[(row["doi"], row["orcid"])].append(row)
+        # Organisations cannot own an ORCID, but the deposited identifier is
+        # still evidence of a conflict with a personal signature on this DOI.
+        _, asserted = classify(row["raw_orcid"])
+        if asserted:
+            assertions[(row["doi"], asserted)].append(row)
     conflicts = []
     for rows in assertions.values():
         if len(rows) < 2:

@@ -110,7 +110,15 @@ def show(row):
               f"{quoted(cell['display']):<7} {witnesses or 'missing'}")
 
 def verify(raw, path):
-    doc = json.loads(path.read_text(encoding="utf8"))
+    def unique_fields(pairs):
+        fields = {}
+        for key, value in pairs:
+            if key in fields:
+                raise ValueError(f"duplicate edition field: {key}")
+            fields[key] = value
+        return fields
+
+    doc = json.loads(path.read_text(encoding="utf8"), object_pairs_hook=unique_fields)
     if not isinstance(doc,dict) or doc.get("format") not in ("rds-typesetter/edition-1","rds-typesetter/edition-2"):
         raise ValueError("unknown edition format")
     splits = []

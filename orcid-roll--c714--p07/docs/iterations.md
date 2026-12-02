@@ -40,3 +40,7 @@ Command: `python -B audit.py examples/public-crossref.json examples/control.json
 Reopened all five CSVs and refreshed examples/report. The conflict rows were Mira Ors at position 1 (true) and Luis Vale at position 2 (false), with separate slot keys. Works: 7. Signatures: 72. Variants: 2. Ambiguities: 5. Conflict rows: 2. `python -B -m unittest discover -s tests -v` ran 6 tests, all passed. The new CLI regression confirms that four assertions to the test identifier yield three distinct entities, with only the uncontested pair in variants.csv.
 
 Independent assessment is maintained by the batch coordinator against frozen revisions. A single valid ID incorrectly deposited once in each of several unrelated works remains undetectable by this local collision rule.
+
+## V2 · Independent review correction
+
+A reviewer found a deposited personal identifier on both an organisational signature and a named individual on the same DOI. Retaining that raw assertion for intra-work collision detection quarantines both slots while keeping the organisation ineligible for cross-work identity grouping. Verified the third uncontested slot remains distinct.

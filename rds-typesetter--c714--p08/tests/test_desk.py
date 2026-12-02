@@ -86,6 +86,18 @@ class Workflow(unittest.TestCase):
             export.write_text(json.dumps(doc))
             self.assertNotEqual(self.invoke("verify",source,export).returncode,0)
 
+    def test_conflicting_duplicate_edition_fields(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = ROOT / "examples/shift.hex"
+            edition = Path(tmp) / "edition.json"
+            self.assertEqual(self.invoke("export", source, "A501.1", "-o", edition).returncode, 0)
+            original = edition.read_text()
+            self.assertIn('"text":', original)
+            edition.write_text(original.replace('"text":', '"text":"other wording", "text":', 1))
+            result = self.invoke("verify", source, edition)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("duplicate", result.stderr)
+
     def test_held_selection_does_not_publish_partial_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             export=Path(tmp)/"edition.json"

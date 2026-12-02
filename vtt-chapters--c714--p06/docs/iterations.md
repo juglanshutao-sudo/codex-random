@@ -23,3 +23,7 @@ V1 要求在 JSON 中逐一录入起点。依据 Audacity 手册的标准标签�
 从真实 WAV 与 [Audacity 格式样例](../demo/labels.txt) 编译，然后以另一份独立的 JSON 章标打开产物。命令为 `python3 chapterbook.py compile demo/book-labels.json from-labels` 和 `python3 chapterbook.py verify demo/book.json from-labels`。两条入口产出的七个文件逐字节相同；[文件哈希](../evidence/v3-compare.txt)记录本次对照。CLI 回归新增 UTF-8 BOM、CRLF、边界取整、重复输入源与五种坏行的断言，共十项通过。[输出](../evidence/v3-tests.txt)
 
 频谱频率字段不参与导航。工具会提示使用标准标签导出。独立评审与问题复验由另行指派的评审者负责。
+
+## V2 · Independent review correction
+
+The independent reviewer relocated every relative media URI by setting xml:base on the exported document. Verification previously followed the original directory and reported success. The verifier now rejects a changed base URI anywhere in its supported SMIL profile; a regression also exercises a nested body element.

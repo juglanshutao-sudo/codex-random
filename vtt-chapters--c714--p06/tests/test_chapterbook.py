@@ -72,6 +72,12 @@ class CompilerTest(unittest.TestCase):
         self.assertEqual((row["chapter"], row["media"], row["begin_frame"]),
                          ("ch-0002", "media/reel-0002.wav", "0"))
 
+    def test_edition_rejects_relocated_media_base(self):
+        self.cli("compile")
+        path = self.out / "book.smil"
+        path.write_text(path.read_text().replace("<body>", '<body xml:base="relocated/">'))
+        self.assertIn("xml:base", self.cli("verify", ok=False))
+
     def test_invalid_anchor_never_publishes_output(self):
         for t in ["0", "0.01", "-1", "nan", "4", "23/6"]:
             with self.subTest(t=t):

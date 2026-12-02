@@ -14,6 +14,21 @@ EXAMPLES = ROOT / "examples"
 
 
 class RollTest(unittest.TestCase):
+    def test_organization_can_conflict_with_person_on_same_work(self):
+        from audit import quarantine_collisions
+        ident = "9999-0000-0000-0019"
+        works = [{"DOI":"10.0000/a", "author":[{"family":"Lena", "ORCID":ident},
+                 {"name":"Survey", "ORCID":"https://orcid.org/" + ident}]},
+                 {"DOI":"10.0000/b", "author":[{"family":"Max", "ORCID":ident}]}]
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp, "works.json")
+            path.write_text(json.dumps(works))
+            rows, _ = ingest([path])
+            conflicts = quarantine_collisions(rows)
+            self.assertEqual([r["position"] for r in conflicts], [1, 2])
+            self.assertNotEqual(rows[0]["entity"], rows[2]["entity"])
+            self.assertFalse(compare(rows)[0])
+
     def test_check_digit_vectors_and_hosts(self):
         for value in ("https://orcid.org/0000-0002-1694-233X", "000000021694233x"):
             self.assertEqual(classify(value), ("valid", "0000-0002-1694-233X"))

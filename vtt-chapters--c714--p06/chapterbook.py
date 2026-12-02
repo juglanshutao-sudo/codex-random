@@ -198,6 +198,8 @@ def verify(book, target):
     document = ET.parse(target / "book.smil").getroot()
     require(document.tag == "smil" and [n.tag for n in document] == ["head", "body"],
             "invalid SMIL root")
+    require(all("{http://www.w3.org/XML/1998/namespace}base" not in node.attrib
+                for node in document.iter()), "xml:base changes the media resolution context")
     head, body = document
     require(len(head) == 1 and head[0].tag == "meta" and
             head[0].attrib == {"name": "dc:title", "content": book.title}, "book title differs")
