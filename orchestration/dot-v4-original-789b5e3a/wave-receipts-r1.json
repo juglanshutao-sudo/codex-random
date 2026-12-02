@@ -1,0 +1,56 @@
+{
+  "task_id": "789b-v4-screen-wave",
+  "revision": 1,
+  "mode": "audit_existing",
+  "audits": [
+    {
+      "task_id": "789b-v4-research-basis",
+      "revision": 1,
+      "executor": "review_basis",
+      "baseline": "9e8fb3fea3cd0077ddff8a890b8120a559c1eb6d",
+      "dispatch": "真实创建后由执行者回执，已接收并开始",
+      "first_action": "按目录归档指定基线并核对原始输入、说明与验收；交互组另先看截图与目标。"
+    },
+    {
+      "task_id": "789b-v4-research-method",
+      "revision": 1,
+      "executor": "review_method",
+      "baseline": "9e8fb3fea3cd0077ddff8a890b8120a559c1eb6d",
+      "dispatch": "真实创建后由执行者回执，已接收并开始",
+      "first_action": "按目录归档指定基线并核对原始输入、说明与验收；交互组另先看截图与目标。"
+    },
+    {
+      "task_id": "789b-v4-research-replay",
+      "revision": 1,
+      "executor": "review_replay",
+      "baseline": "9e8fb3fea3cd0077ddff8a890b8120a559c1eb6d",
+      "dispatch": "真实创建后由执行者回执，已接收并开始",
+      "first_action": "按目录归档指定基线并核对原始输入、说明与验收；交互组另先看截图与目标。"
+    },
+    {
+      "task_id": "789b-v4-formats",
+      "revision": 1,
+      "executor": "review_formats",
+      "baseline": "9e8fb3fea3cd0077ddff8a890b8120a559c1eb6d",
+      "dispatch": "真实创建后由执行者回执，已接收并开始",
+      "first_action": "按目录归档指定基线并核对原始输入、说明与验收；交互组另先看截图与目标。"
+    },
+    {
+      "task_id": "789b-v4-interaction",
+      "revision": 1,
+      "executor": "review_interaction",
+      "baseline": "9e8fb3fea3cd0077ddff8a890b8120a559c1eb6d",
+      "dispatch": "真实创建后由执行者回执，已接收并开始",
+      "first_action": "按目录归档指定基线并核对原始输入、说明与验收；交互组另先看截图与目标。"
+    },
+    {
+      "task_id": "789b-v4-systems",
+      "revision": 1,
+      "executor": "review_systems",
+      "baseline": "9e8fb3fea3cd0077ddff8a890b8120a559c1eb6d",
+      "dispatch": "真实创建后由执行者回执，已接收并开始",
+      "first_action": "按目录归档指定基线并核对原始输入、说明与验收；交互组另先看截图与目标。"
+    }
+  ],
+  "concurrency": "主智能体加六个子任务，研发待独立证据"
+}
