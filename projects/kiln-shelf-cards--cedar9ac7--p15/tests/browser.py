@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 root=Path(__file__).resolve().parents[1]
 out=Path(os.environ.get("KILN_EVIDENCE",root/"evidence"))
-prefix=os.environ.get("KILN_STAGE","v2")
+prefix=os.environ.get("KILN_STAGE","v3")
 out.mkdir(parents=True,exist_ok=True)
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -29,6 +29,13 @@ with sync_playwright() as pw:
     m=mobile.new_page();m.goto(url);m.locator(".tile").first.wait_for()
     m.screenshot(path=out/(prefix+"-mobile.png"),full_page=True)
     assert m.evaluate("document.documentElement.scrollWidth===innerWidth")
+    m.locator('[data-trace="1"]').tap()
+    assert m.locator('.edge.traced').count()==3 and m.locator('.trace-read .reading').count()==3
+    assert 'A2–B2' in m.locator('.trace-read').inner_text() and 'B2–C2' in m.locator('.trace-read').inner_text()
+    m.screenshot(path=out/(prefix+"-trace.png"),full_page=True)
+    m.locator('[data-locate]').tap()
+    assert m.locator('#selected').inner_text().startswith('A2') and m.locator('#moves').inner_text()=='0'
+    m.locator('[data-trace="1"]').tap();assert not m.locator('.trace-read').count()
     m.locator('#guide').tap();assert '提示和撤销都免费' in m.locator('#modalbody').inner_text()
     m.locator('#close').tap()
     m.locator('#hint').tap();assert '最短解' in m.locator('#feedback').inner_text()
@@ -68,8 +75,15 @@ with sync_playwright() as pw:
     p.locator('#turn').click();p.locator('#reset').click();assert p.locator('#moves').inner_text()=='0'
     p.evaluate("localStorage.setItem('kilnshelf-cedar-p15-v1','{{')");p.reload()
     assert 'fresh shelf' in p.locator('#feedback').inner_text()
+    for excess,expected in [(4,1),(2,2)]:
+        for _ in range(excess):p.locator('#flip').click()
+        for _ in range(3):
+            p.locator('#hint').click()
+            p.locator('#turn' if 'Turn clockwise' in p.locator('#feedback').inner_text() else '#flip').click()
+        assert p.locator('.stars .on').count()==expected
+        p.locator('[data-replay]').click()
     assert not errors, errors
-    summary={'browser':browser.version,'campaign':records,'keyNavigation':True,'mobileTapUndoReload':True,'resumeEachShelf':True,'migratedV1':True,'chineseHelp':True,'corruptSaveRecovers':True,'pageErrors':errors}
+    summary={'browser':browser.version,'campaign':records,'keyNavigation':True,'mobileTapUndoReload':True,'resumeEachShelf':True,'migratedV1':True,'oneAndTwoStarBoundaries':True,'chineseHelp':True,'mobileTraceSeamsLocation':True,'corruptSaveRecovers':True,'pageErrors':errors}
     (out/(prefix+'-browser.json')).write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps(summary))
     browser.close()

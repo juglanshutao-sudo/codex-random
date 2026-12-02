@@ -24,7 +24,7 @@ const backPalette=[
 const key='kilnshelf-cedar-p15-v1';
 let shelfIndex=0,selected=0,hist=[],best=Array(6).fill(null),state=[],info='',won=false;
 let journals=shelves.map(()=>({selected:0,history:[]}));
-let modalOpener=null;
+let modalOpener=null,trace=null;
 const level=()=>shelves[shelfIndex];
 function rebuild(){
   state=[...level().start];
@@ -60,12 +60,25 @@ function drawBoard(r){
   const sides=['n','e','s','w'];
   $('board').innerHTML=[0,1,2].map(y=>'<div class="boardrow" role="row">'+[0,1,2].map(x=>{
     const i=y*3+x,pose=state[i],p=(pose<4?palette:backPalette)[i];
-    return '<div role="gridcell" aria-selected="'+(i===selected)+'" class="cellbox"><button class="tile '+(i===selected?'selected':'')+'" data-cell="'+i+'" tabindex="'+(i===selected?0:-1)+'" aria-label="'+tileLabel(i,r.visible[i])+'" style="--paper:'+p[0]+';--pigment:'+p[1]+';--edge:'+p[2]+'">'+decoration(i,pose)+r.visible[i].map((m,k)=>'<span class="edge '+sides[k]+'">'+rune(m)+'</span>').join('')+'</button>'+r.seams.filter(b=>b.i===i).map(b=>'<span aria-hidden="true" class="break '+b.axis+'">×</span>').join('')+'</div>';
+    const traced=trace!==null && r.chains[trace].indices.includes(i);
+    const readingSide=traced?(r.chains[trace].axis==='row'?'e':'s'):null;
+    return '<div role="gridcell" aria-selected="'+(i===selected)+'" class="cellbox"><button class="tile '+(i===selected?'selected':'')+'" data-cell="'+i+'" tabindex="'+(i===selected?0:-1)+'" aria-label="'+tileLabel(i,r.visible[i])+'" style="--paper:'+p[0]+';--pigment:'+p[1]+';--edge:'+p[2]+'">'+decoration(i,pose)+r.visible[i].map((m,k)=>'<span class="edge '+sides[k]+(sides[k]===readingSide?' traced':'')+'">'+rune(m)+'</span>').join('')+'</button>'+r.seams.filter(b=>b.i===i).map(b=>'<span aria-hidden="true" class="break '+b.axis+'">×</span>').join('')+'</div>';
   }).join('')+'</div>').join('');
 }
 function chainLine(c){
   const label=c.axis==='row'?c.number+1:String.fromCharCode(65+c.number);
-  return '<div class="chain" aria-label="'+(c.axis==='row'?tr('row','行'):tr('column','列'))+' '+label+tr(', target ','，目标 ')+c.target.map(i=>i===null?tr('any','任意'):markName(i)).join(', ')+', '+(c.ok?tr('matched','吻合'):tr('open','待合'))+'"><strong>'+label+'</strong><span class="targets">'+c.target.map(m=>'<span>'+rune(m,18)+'</span>').join('')+'</span><span class="stamp '+(c.ok?'ok':'')+'">'+(c.ok?icon('check',13)+tr('Matched','吻合'):'<em></em> '+tr('Open','待合'))+'</span></div>';
+  const ix=c.number+(c.axis==='row'?0:3),active=ix===trace;
+  const named=(c.axis==='row'?tr('Row ','行 '):tr('Column ','列 '))+label;
+  const target=c.target.map(i=>i===null?tr('any','任意'):markName(i)).join(' / ');
+  const status=c.ok?tr('Matched','吻合'):tr('Open','待合');
+  const button='<button type="button" class="chain" data-trace="'+ix+'" aria-expanded="'+active+'" aria-label="'+named+tr(', target ','，目标 ')+target+' · '+status+'"><strong>'+label+'</strong><span class="targets">'+c.target.map(m=>'<span>'+rune(m,18)+'</span>').join('')+'</span><span class="stamp '+(c.ok?'ok':'')+'">'+(c.ok?icon('check',13):'<em></em>')+status+'</span></button>';
+  if(!active)return button;
+  const cells=c.indices.map((i,k)=>{
+    const match=c.target[k]===null || c.target[k]===c.reading[k];
+    return '<span class="reading '+(match?'agree':'differ')+'"><small>'+cellName(i)+'</small>'+rune(c.reading[k],19)+'<span class="sr">'+markName(c.reading[k])+'</span><b aria-label="'+(match?tr('agrees','吻合'):tr('differs','有差异'))+'">'+(match?'✓':'≠')+'</b></span>';
+  }).join('');
+  const seams=c.breaks.map(k=>cellName(c.indices[k-1])+'–'+cellName(c.indices[k])).join(', ');
+  return button+'<div class="trace-read"><div><strong>'+tr('On the shelf','架上实际')+'</strong><span class="readcells">'+cells+'</span></div><p>'+(seams?tr('Open seams: ','待合接缝：')+seams:tr('All touching edges agree.','这条线的接缝全部吻合。'))+'</p><button data-locate="'+c.indices[0]+'">'+tr('Locate on the shelf ↑','在窑架上定位 ↑')+'</button></div>';
 }
 function draw(focus=false){
   const l=level(),r=report(l,state);
@@ -98,7 +111,7 @@ function undo(focus=false) {
   const [i]=hist.pop();selected=i;rebuild();info=tr('Undid the last move on '+cellName(i)+'.','已撤销 '+cellName(i)+' 的上一步。');save();draw(focus);
 }
 function start(i,replay=false){
-  shelfIndex=i;
+  shelfIndex=i;trace=null;
   const journal=replay?{selected:0,history:[]}:journals[i];
   selected=journal.selected;hist=journal.history;info='';rebuild();save();draw();window.scrollTo(0,0);
 }
@@ -137,6 +150,18 @@ $('board').addEventListener('keydown',e=>{
   if(k in nav){e.preventDefault();select(nav[k]);return;}
   if(e.ctrlKey)return;
   if(['r','f','z'].includes(k)){e.preventDefault();if(k==='z')undo(true);else play(k==='r'?'turn':'flip',true);}
+});
+$('chains').addEventListener('click',e=>{
+  const entry=e.target.closest('[data-trace]');
+  if(entry){
+    const ix=Number(entry.dataset.trace);trace=trace===ix?null:ix;draw();
+    document.querySelector('[data-trace="'+ix+'"]').focus({preventScroll:true});return;
+  }
+  const locate=e.target.closest('[data-locate]');
+  if(locate){
+    select(Number(locate.dataset.locate));
+    document.querySelector('.tile.selected').scrollIntoView({block:'center',behavior:'instant'});
+  }
 });
 $('modalbody').addEventListener('click',e=>{
   const s=e.target.closest('[data-shelf]');
