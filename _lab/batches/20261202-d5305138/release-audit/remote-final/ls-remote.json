@@ -1,0 +1,20 @@
+{
+  "schema": "lab-auditor-native-ref-observation-v1",
+  "auditor": "/root/release_audit",
+  "started_at_utc": "2026-12-02T16:34:34.983147+00:00",
+  "finished_at_utc": "2026-12-02T16:34:41.710556+00:00",
+  "command": [
+    "git",
+    "ls-remote",
+    "--symref",
+    "origin",
+    "HEAD",
+    "refs/heads/main"
+  ],
+  "exit_code": 0,
+  "stdout": "ref: refs/heads/main\tHEAD\n9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9\tHEAD\n9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9\trefs/heads/main\n",
+  "stderr": "",
+  "default_branch": "main",
+  "observed_ref_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+  "payload_is_observed_main_or_ancestor": true
+}

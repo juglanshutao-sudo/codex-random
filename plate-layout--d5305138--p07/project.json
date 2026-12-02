@@ -7,7 +7,7 @@
   "core_mechanism": "真实孔位图的双色分量方向构造与通用有界计数 CSP，结合可回退支持 bitset、残余行列容量传播和软平衡交换；冻结初始见证并独立逐孔核验",
   "path": "plate-layout--d5305138--p07",
   "owner": "/root/p07",
-  "status": "reviewed_pending_integration",
+  "status": "delivered",
   "version": "1.1.1",
   "run": "python3 -m plate_layout plan examples/kinase-96.json --seed 20261202 --out output/my-plate",
   "demo": "examples/v3-refinement/print-original-96/plate.svg",
@@ -123,14 +123,45 @@
     "reviewed_commits": [
       "41def9adb283d26b043b7d760696a442818f4b72"
     ],
-    "final_remote_equivalence": "pending root final immutable remote readback"
+    "final_remote_equivalence": {
+      "verified": true,
+      "payload_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+      "project_tree": "43b738924564024b5fdac35ada6375ebcf7dd911",
+      "canonical_sha256": "93d970503ac5dcdd9e2f4cbce61c5b2360c0ce524b6a15b121011adf96f33a4e",
+      "receipt": "_lab/batches/20261202-d5305138/delivery/main-payload-readback.json",
+      "audit_report": "_lab/batches/20261202-d5305138/release-audit/FINAL-9C3BD8.json"
+    }
   },
   "delivery": {
-    "status": "pending_remote_integration",
-    "delivered": false,
-    "main_commit": null,
-    "remote_readback": null,
-    "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+    "verified": true,
+    "payload_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+    "payload_tree": "6accda65772f1f3ac5289a6739cbeb7b79969fa8",
+    "main_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+    "observed_ref_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+    "checked_local_main_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+    "branch": "main",
+    "readback_receipt": "_lab/batches/20261202-d5305138/delivery/main-payload-readback.json",
+    "readback_receipt_sha256": "4778fec1042b697bec1da42d3725bc9778ae9c38d18324c208fc4d36cff55844",
+    "audit_report": "_lab/batches/20261202-d5305138/release-audit/FINAL-9C3BD8.json",
+    "audit_report_sha256": "7854ee61d39bf0d34bbe13669efd60d8e0564f6babacbd4bc28b2c6b816eb3f5",
+    "verified_at_utc": "2026-12-02T16:30:00.322631+00:00",
+    "audited_at_utc": "2026-12-02T16:34:41.713884+00:00",
+    "recorded_at_utc": "2026-12-02T16:39:08.542157+00:00",
+    "path_base": "repository",
+    "bookkeeping_commit": null,
+    "bookkeeping_publication": "not asserted by this record; subsequent root publication and readback required",
+    "status": "delivered",
+    "delivered": true,
+    "project_tree": "43b738924564024b5fdac35ada6375ebcf7dd911",
+    "canonical_sha256": "93d970503ac5dcdd9e2f4cbce61c5b2360c0ce524b6a15b121011adf96f33a4e",
+    "canonical_file_count": 578,
+    "remote_readback": {
+      "receipt": "_lab/batches/20261202-d5305138/delivery/main-payload-readback.json",
+      "sha256": "4778fec1042b697bec1da42d3725bc9778ae9c38d18324c208fc4d36cff55844",
+      "payload_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+      "payload_tree": "6accda65772f1f3ac5289a6739cbeb7b79969fa8",
+      "verified": true
+    }
   },
   "phases": {
     "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
@@ -144,5 +175,5 @@
     ],
     "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
   },
-  "metadata_updated_utc": "2026-12-02T15:43:24.988504+00:00"
+  "metadata_updated_utc": "2026-12-02T16:39:08.542157+00:00"
 }

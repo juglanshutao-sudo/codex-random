@@ -7,7 +7,7 @@
   "core_mechanism": "原创八关终端潜行战役；局部视锥/照明/材质声音产生证据，报告者调查、同伴守外围，原证据年龄驱动改岗和失效，保存与回放绑定规则版本",
   "path": "shutterwatch--d5305138--p13",
   "owner": "/root/p13",
-  "status": "reviewed_pending_integration",
+  "status": "delivered",
   "version": "1.1.0",
   "run": "python3 -m shutterwatch",
   "demo": "evidence/v3/cooperation-preview.png",
@@ -33,7 +33,7 @@
     "keyboard": "evidence/v3/keyboard-check.json",
     "replay": "evidence/v3/campaign-replay.json",
     "author_route": "examples/campaign.commands",
-    "independent_review": "V3 final pass on exact report-bound source; remote integration pending",
+    "independent_review": "V3 final pass; bound payload independently audited and verified on main",
     "cooperation": "evidence/v3/cooperation-timeline.json",
     "source_scope": "evidence/v3/production-v1.1.0.json"
   },
@@ -140,14 +140,45 @@
     "reviewed_commits": [
       "cbcea2c86cde822fff9ebeae9ee59edda94204f1"
     ],
-    "final_remote_equivalence": "pending root final immutable remote readback"
+    "final_remote_equivalence": {
+      "verified": true,
+      "payload_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+      "project_tree": "e244e376cfc324afe85ec74817d283200c9f16f4",
+      "canonical_sha256": "c469b85b640f855598f52478d40f87124d01c52ed089dd59f6e5ed2f0fd79886",
+      "receipt": "_lab/batches/20261202-d5305138/delivery/main-payload-readback.json",
+      "audit_report": "_lab/batches/20261202-d5305138/release-audit/FINAL-9C3BD8.json"
+    }
   },
   "delivery": {
-    "status": "pending_remote_integration",
-    "delivered": false,
-    "main_commit": null,
-    "remote_readback": null,
-    "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+    "verified": true,
+    "payload_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+    "payload_tree": "6accda65772f1f3ac5289a6739cbeb7b79969fa8",
+    "main_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+    "observed_ref_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+    "checked_local_main_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+    "branch": "main",
+    "readback_receipt": "_lab/batches/20261202-d5305138/delivery/main-payload-readback.json",
+    "readback_receipt_sha256": "4778fec1042b697bec1da42d3725bc9778ae9c38d18324c208fc4d36cff55844",
+    "audit_report": "_lab/batches/20261202-d5305138/release-audit/FINAL-9C3BD8.json",
+    "audit_report_sha256": "7854ee61d39bf0d34bbe13669efd60d8e0564f6babacbd4bc28b2c6b816eb3f5",
+    "verified_at_utc": "2026-12-02T16:30:00.322631+00:00",
+    "audited_at_utc": "2026-12-02T16:34:41.713884+00:00",
+    "recorded_at_utc": "2026-12-02T16:39:08.542157+00:00",
+    "path_base": "repository",
+    "bookkeeping_commit": null,
+    "bookkeeping_publication": "not asserted by this record; subsequent root publication and readback required",
+    "status": "delivered",
+    "delivered": true,
+    "project_tree": "e244e376cfc324afe85ec74817d283200c9f16f4",
+    "canonical_sha256": "c469b85b640f855598f52478d40f87124d01c52ed089dd59f6e5ed2f0fd79886",
+    "canonical_file_count": 141,
+    "remote_readback": {
+      "receipt": "_lab/batches/20261202-d5305138/delivery/main-payload-readback.json",
+      "sha256": "4778fec1042b697bec1da42d3725bc9778ae9c38d18324c208fc4d36cff55844",
+      "payload_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+      "payload_tree": "6accda65772f1f3ac5289a6739cbeb7b79969fa8",
+      "verified": true
+    }
   },
   "phases": {
     "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
@@ -161,5 +192,5 @@
     ],
     "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
   },
-  "metadata_updated_utc": "2026-12-02T15:59:14.742584+00:00"
+  "metadata_updated_utc": "2026-12-02T16:39:08.542157+00:00"
 }

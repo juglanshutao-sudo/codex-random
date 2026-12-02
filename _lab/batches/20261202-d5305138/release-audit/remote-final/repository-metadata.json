@@ -1,0 +1,52 @@
+{
+  "schema": "lab-auditor-repository-observation-v1",
+  "auditor": "/root/release_audit",
+  "observed_at_utc": "2026-12-02T16:28:20.764Z",
+  "tool": "github.get_repo",
+  "input": {
+    "repository_full_name": "juglanshutao-sudo/codex-random"
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "id": "1478107104",
+      "name": "codex-random",
+      "owner": {
+        "login": "juglanshutao-sudo",
+        "id": 243506560,
+        "type": "User",
+        "avatar_url": "https://avatars.githubusercontent.com/u/243506560?v=4",
+        "url": "https://api.github.com/users/juglanshutao-sudo"
+      },
+      "repository_full_name": "juglanshutao-sudo/codex-random",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "allow_auto_merge": false,
+      "allow_merge_commit": true,
+      "allow_rebase_merge": true,
+      "allow_squash_merge": true,
+      "allow_update_branch": false,
+      "clone_url": "https://github.com/juglanshutao-sudo/codex-random.git",
+      "size": 1131817,
+      "default_branch": "main",
+      "git_commits_url": "https://api.github.com/repos/juglanshutao-sudo/codex-random/git/commits{/sha}",
+      "git_refs_url": "https://api.github.com/repos/juglanshutao-sudo/codex-random/git/refs{/sha}",
+      "git_url": "git://github.com/juglanshutao-sudo/codex-random.git",
+      "master_branch": null,
+      "visibility": "public",
+      "archived": false,
+      "is_code_search_indexed": null
+    },
+    "isError": false
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "auditor": "/root/release_audit",
+  "candidate": "d3ae4c63cac333ca867bbd665ac721d1cbe71f07",
+  "gallery_sha256": "0ae6a13e536715270fa86a516e8127dd7ff812c72e68e165a85095731800495f",
+  "builder_sha256": "d9c11c7c4d5d2ff01fbd59b40061b68419dd1e620b355c76376d05e0d8a23792",
+  "method": "Read original gallery builder; independently cross-check fixed generated table/header/report links against fixed project metadata and actual final report bytes. Real image signatures and links were byte-checked at 684161 and all owned paths are identical here. No browser-render claim.",
+  "source_fields": [
+    "actual report verdicts",
+    "project metadata versions/current mechanisms/negative_results",
+    "state.completed_projects"
+  ],
+  "unique_own_project_ids_not_in_base": [
+    "20261202-d5305138-P01",
+    "20261202-d5305138-P02",
+    "20261202-d5305138-P03",
+    "20261202-d5305138-P04",
+    "20261202-d5305138-P05",
+    "20261202-d5305138-P06",
+    "20261202-d5305138-P07",
+    "20261202-d5305138-P08",
+    "20261202-d5305138-P09",
+    "20261202-d5305138-P10",
+    "20261202-d5305138-P11",
+    "20261202-d5305138-P12",
+    "20261202-d5305138-P13",
+    "20261202-d5305138-P14",
+    "20261202-d5305138-P15",
+    "20261202-d5305138-P16"
+  ],
+  "metadata_rows_matching_gallery": 16,
+  "actual_final_report_count": 24,
+  "actual_report_hashes": [
+    {
+      "slot": "P01",
+      "path": "bridge-ratio--d5305138--p01/docs/reviews/research-a-v3.json",
+      "sha256": "15ebafd261f3c14fac2ac5c314fb572b9318114df6bf79b4542284fba6d9bde6",
+      "reviewer": "/root/research_a",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P01",
+      "path": "bridge-ratio--d5305138--p01/docs/reviews/research-b-v3.json",
+      "sha256": "93488c51ce161e454b04dd7b11fd32d33ab4f46f167702403a73ba58a1fecc70",
+      "reviewer": "/root/research_b",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P01",
+      "path": "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3.json",
+      "sha256": "b136d9cc9fdf28200eb079dc98a7ba39e458df160e4b1c83305e37c275ca7fdd",
+      "reviewer": "/root/research_c",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P02",
+      "path": "sqrt-observer--d5305138--p02/docs/reviews/research-a-v3.json",
+      "sha256": "5abe8976256513dfccfae99d6eca5441b89e853c0f307a1d068c0a3718da77d9",
+      "reviewer": "/root/research_a",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P02",
+      "path": "sqrt-observer--d5305138--p02/docs/reviews/research-b-v3.json",
+      "sha256": "c9bfa8deec3ef4089794fb216137eb119323077aceb7f437dd079fe323c3d43e",
+      "reviewer": "/root/research_b",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P02",
+      "path": "sqrt-observer--d5305138--p02/docs/reviews/research-c-v3.json",
+      "sha256": "05b580bd3853dfe1e684013ba4c4e75d7c4304965cb15e6de9998dfbb8a134bb",
+      "reviewer": "/root/research_c",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P03",
+      "path": "constraint-rig--d5305138--p03/docs/reviews/research-a-v3.json",
+      "sha256": "86aa3eae964f4fb62adde3cb0f1ce1f0da5641b0566040a6d44089219380c4be",
+      "reviewer": "/root/research_a",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P03",
+      "path": "constraint-rig--d5305138--p03/docs/reviews/research-b-v3.json",
+      "sha256": "15f35cfb5fdf761880a04dd5110a9d79d285cb043fd72f20f091848b6128fdb6",
+      "reviewer": "/root/research_b",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P03",
+      "path": "constraint-rig--d5305138--p03/docs/reviews/research-c-v3.json",
+      "sha256": "91e1136df924f293c9091861e472a74b3466e2b11a981736b4292921acb4b304",
+      "reviewer": "/root/research_c",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P04",
+      "path": "singularity-route--d5305138--p04/docs/reviews/research-a-v3.json",
+      "sha256": "2d4d96004cc9991b8596ec4efec72cf8d3cc24b5b40925d636babd955e516315",
+      "reviewer": "/root/research_a",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P04",
+      "path": "singularity-route--d5305138--p04/docs/reviews/research-b-v3.json",
+      "sha256": "571186be755792dc92862fc40adf0a16769a59f94531b8f06859723a472e66da",
+      "reviewer": "/root/research_b",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P04",
+      "path": "singularity-route--d5305138--p04/docs/reviews/research-c-v3.json",
+      "sha256": "55126d533c0d7d7e670a7fb128de263dfd5659ba2b49ba714fc2a1450c4b910a",
+      "reviewer": "/root/research_c",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P05",
+      "path": "asset-turn--d5305138--p05/docs/reviews/ops-v3.json",
+      "sha256": "2887311fa1553a11a88741e340f2d2d9e65d20905cc7f2bfbbb301ac8b085b69",
+      "reviewer": "/root/review_ops",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P06",
+      "path": "roster-repair--d5305138--p06/docs/reviews/ops-v3.json",
+      "sha256": "c4fcce17cdabbc542ea44c9de10f7ed76159a2f01fd23a96f2dfb56bacba99c0",
+      "reviewer": "/root/review_ops",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P07",
+      "path": "plate-layout--d5305138--p07/docs/reviews/ops-v3.json",
+      "sha256": "944fa91da4a5184a57a037af95a0701ec3e4e7ac894386e5241ce0e2c1f81177",
+      "reviewer": "/root/review_ops",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P08",
+      "path": "wrench-fixture--d5305138--p08/docs/reviews/ops-v3.json",
+      "sha256": "006f17da53e49dcf2d41aa7ff5496303f4c91b14abd7c4498b90e337cb4460ca",
+      "reviewer": "/root/review_ops",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P09",
+      "path": "window-courier--d5305138--p09/docs/reviews/systems-v3.json",
+      "sha256": "001864b72fea3aee0ba246f8a70d3d710adbb5035ea8584cd319b9528b9d3d91",
+      "reviewer": "/root/review_systems",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P10",
+      "path": "borrow-lens--d5305138--p10/docs/reviews/systems-v3.json",
+      "sha256": "68868f4ba982d0a190634a0c4beae027ea3695d14f235807c9f7fdb446eadb19",
+      "reviewer": "/root/review_systems",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P11",
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3.json",
+      "sha256": "0862aa4aa48ea2369fa5f2c083ef1974f0d4f4204e79cdfce4e866d3f3234ef4",
+      "reviewer": "/root/review_systems",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P12",
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3.json",
+      "sha256": "ec96b2b1a6653323079a162e4f4d7044e191478f786084ae08fcb3adb933828f",
+      "reviewer": "/root/review_systems",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P13",
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3.json",
+      "sha256": "0af05b39a0ff81df41f62d2e02948e4f1edc2e89af4980f1c14bfdadc0ff7367",
+      "reviewer": "/root/review_creative",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P14",
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v3.json",
+      "sha256": "de7e724364ad7bd657958c249f7f5a7e99c65cfbaa2efea48bc2ae7856b33ad0",
+      "reviewer": "/root/review_creative",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P15",
+      "path": "interlock-forge--d5305138--p15/docs/reviews/creative-v3.json",
+      "sha256": "7544161e86a4c1bb7181e2a10ad81bd2b2d50fd4a3b59baf349865396dbc6c37",
+      "reviewer": "/root/review_creative",
+      "verdict": "pass"
+    },
+    {
+      "slot": "P16",
+      "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3.json",
+      "sha256": "0c744d02fb34d7e97a49970c5ef952294ba745967f8095485e88c5d4bd78a858",
+      "reviewer": "/root/review_creative",
+      "verdict": "pass"
+    }
+  ],
+  "preview_count": 14,
+  "declared_delivered": 0,
+  "no_premature_delivery_claim": true
+}

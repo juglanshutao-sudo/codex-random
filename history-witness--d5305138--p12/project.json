@@ -7,7 +7,7 @@
   "core_mechanism": "事件时刻 JSON 值快照、实时偏序下的线性化状态搜索和独立证人重放；在显式历史绑定依赖下删除传递闭包，重新执行验证所声明的局部最小性",
   "path": "history-witness--d5305138--p12",
   "owner": "/root/p12",
-  "status": "reviewed_pending_integration",
+  "status": "delivered",
   "version": "1.1.0",
   "run": "python3 -m history_witness check examples/pending-observed.jsonl --model cas-register --output run/result.json --witness run/witness.json --svg run/history.svg",
   "demo": "artifacts/pending-observed.preview.png",
@@ -46,7 +46,7 @@
     "browser_tested": false,
     "render_observation": "4 actual SVG rasterizations opened; author observation only",
     "wheel": "artifacts/v3/package/history_witness-1.1.0-py3-none-any.whl",
-    "independent_review": "V3 final pass on exact report-bound source; remote integration pending",
+    "independent_review": "V3 final pass; bound payload independently audited and verified on main",
     "current_test_log": "artifacts/v3/all-tests.txt",
     "v1_test_methods_passed": 31,
     "v3_dependency_graphs": 64,
@@ -163,14 +163,45 @@
     "reviewed_commits": [
       "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c"
     ],
-    "final_remote_equivalence": "pending root final immutable remote readback"
+    "final_remote_equivalence": {
+      "verified": true,
+      "payload_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+      "project_tree": "6cb3943ccb3c9e28299d85bd1cc95071fcdfcc4c",
+      "canonical_sha256": "fe03a035b7409c354c44ad326a4e97bd72e8fd1e772630c6d3202c56650487b3",
+      "receipt": "_lab/batches/20261202-d5305138/delivery/main-payload-readback.json",
+      "audit_report": "_lab/batches/20261202-d5305138/release-audit/FINAL-9C3BD8.json"
+    }
   },
   "delivery": {
-    "status": "pending_remote_integration",
-    "delivered": false,
-    "main_commit": null,
-    "remote_readback": null,
-    "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+    "verified": true,
+    "payload_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+    "payload_tree": "6accda65772f1f3ac5289a6739cbeb7b79969fa8",
+    "main_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+    "observed_ref_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+    "checked_local_main_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+    "branch": "main",
+    "readback_receipt": "_lab/batches/20261202-d5305138/delivery/main-payload-readback.json",
+    "readback_receipt_sha256": "4778fec1042b697bec1da42d3725bc9778ae9c38d18324c208fc4d36cff55844",
+    "audit_report": "_lab/batches/20261202-d5305138/release-audit/FINAL-9C3BD8.json",
+    "audit_report_sha256": "7854ee61d39bf0d34bbe13669efd60d8e0564f6babacbd4bc28b2c6b816eb3f5",
+    "verified_at_utc": "2026-12-02T16:30:00.322631+00:00",
+    "audited_at_utc": "2026-12-02T16:34:41.713884+00:00",
+    "recorded_at_utc": "2026-12-02T16:39:08.542157+00:00",
+    "path_base": "repository",
+    "bookkeeping_commit": null,
+    "bookkeeping_publication": "not asserted by this record; subsequent root publication and readback required",
+    "status": "delivered",
+    "delivered": true,
+    "project_tree": "6cb3943ccb3c9e28299d85bd1cc95071fcdfcc4c",
+    "canonical_sha256": "fe03a035b7409c354c44ad326a4e97bd72e8fd1e772630c6d3202c56650487b3",
+    "canonical_file_count": 203,
+    "remote_readback": {
+      "receipt": "_lab/batches/20261202-d5305138/delivery/main-payload-readback.json",
+      "sha256": "4778fec1042b697bec1da42d3725bc9778ae9c38d18324c208fc4d36cff55844",
+      "payload_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+      "payload_tree": "6accda65772f1f3ac5289a6739cbeb7b79969fa8",
+      "verified": true
+    }
   },
   "phases": {
     "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
@@ -184,5 +215,5 @@
     ],
     "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
   },
-  "metadata_updated_utc": "2026-12-02T15:43:24.988504+00:00"
+  "metadata_updated_utc": "2026-12-02T16:39:08.542157+00:00"
 }

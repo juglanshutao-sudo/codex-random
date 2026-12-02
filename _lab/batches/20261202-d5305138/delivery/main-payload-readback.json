@@ -1,0 +1,34 @@
+{
+  "schema": "lab-main-readback-v1",
+  "batch_id": "20261202-d5305138",
+  "repository": "juglanshutao-sudo/codex-random",
+  "branch": "main",
+  "payload_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+  "payload_tree": "6accda65772f1f3ac5289a6739cbeb7b79969fa8",
+  "observed_ref_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+  "checked_at_utc": "2026-12-02T16:30:00.322631+00:00",
+  "method": "GitHub connector GET git/ref/heads/main plus native git fetch refs/heads/main:refs/remotes/origin/main; exact full-root tree equality to independently audited candidate and all 17 owned subtrees to frozen source",
+  "verified": true,
+  "recursive_ls_tree_sha256": "63fff9488a89dca6df96977b98352e3f595796bb3feac973f7d6994e54aac70b",
+  "recursive_ls_tree_definition": "sha256 of exact git ls-tree -r -z <payload_commit> output bytes",
+  "project_count": 16,
+  "final_review_reports": 24,
+  "audited_local_candidate": "d3ae4c63cac333ca867bbd665ac721d1cbe71f07",
+  "complete_source_remote_commit": "ae36e2d5b7ca186b55d14f79cb32443df518130d",
+  "whole_tree_matches_independent_candidate": true,
+  "all_owned_subtrees_match_complete_source": true,
+  "catalog_records_before": 1167,
+  "catalog_records_after": 1183,
+  "existing_keyword_records_preserved": 417,
+  "normal_fast_forward_update": {
+    "expected_sha": "31c080f936c61f2dd4286a4b6b31b076bbd97f71",
+    "force": false,
+    "tool_success": true
+  },
+  "delivery_metadata_in_payload": "false_pending_original_auditor_remote_gate",
+  "branch_protection_observed": {
+    "protected": false,
+    "required_status_checks": []
+  },
+  "pending_artifact_paths": 0
+}

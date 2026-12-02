@@ -7,7 +7,7 @@
   "core_mechanism": "可复用标准化任务空间动作片段，按层重定时/替换/叠加/渐变/保持，明确接触所有权后约束刚性 IK；自包含计划在相容骨架之间复用并精确导出重放",
   "path": "pinjoint-score--d5305138--p14",
   "owner": "/root/p14",
-  "status": "reviewed_pending_integration",
+  "status": "delivered",
   "version": "1.1.0",
   "run": "python3 -m pinjoint render examples/v3/performance.json --out my-performance",
   "demo": "outputs/v3/performance/animation.mp4",
@@ -164,14 +164,45 @@
     "reviewed_commits": [
       "cbcea2c86cde822fff9ebeae9ee59edda94204f1"
     ],
-    "final_remote_equivalence": "pending root final immutable remote readback"
+    "final_remote_equivalence": {
+      "verified": true,
+      "payload_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+      "project_tree": "50bba0ffcf0f47df875f4e337a1eba9aa5a6b7a3",
+      "canonical_sha256": "2eda0a10777512c1997b4032547a3e7e59931999e1564e07476bfdae61040ae2",
+      "receipt": "_lab/batches/20261202-d5305138/delivery/main-payload-readback.json",
+      "audit_report": "_lab/batches/20261202-d5305138/release-audit/FINAL-9C3BD8.json"
+    }
   },
   "delivery": {
-    "status": "pending_remote_integration",
-    "delivered": false,
-    "main_commit": null,
-    "remote_readback": null,
-    "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+    "verified": true,
+    "payload_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+    "payload_tree": "6accda65772f1f3ac5289a6739cbeb7b79969fa8",
+    "main_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+    "observed_ref_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+    "checked_local_main_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+    "branch": "main",
+    "readback_receipt": "_lab/batches/20261202-d5305138/delivery/main-payload-readback.json",
+    "readback_receipt_sha256": "4778fec1042b697bec1da42d3725bc9778ae9c38d18324c208fc4d36cff55844",
+    "audit_report": "_lab/batches/20261202-d5305138/release-audit/FINAL-9C3BD8.json",
+    "audit_report_sha256": "7854ee61d39bf0d34bbe13669efd60d8e0564f6babacbd4bc28b2c6b816eb3f5",
+    "verified_at_utc": "2026-12-02T16:30:00.322631+00:00",
+    "audited_at_utc": "2026-12-02T16:34:41.713884+00:00",
+    "recorded_at_utc": "2026-12-02T16:39:08.542157+00:00",
+    "path_base": "repository",
+    "bookkeeping_commit": null,
+    "bookkeeping_publication": "not asserted by this record; subsequent root publication and readback required",
+    "status": "delivered",
+    "delivered": true,
+    "project_tree": "50bba0ffcf0f47df875f4e337a1eba9aa5a6b7a3",
+    "canonical_sha256": "2eda0a10777512c1997b4032547a3e7e59931999e1564e07476bfdae61040ae2",
+    "canonical_file_count": 192,
+    "remote_readback": {
+      "receipt": "_lab/batches/20261202-d5305138/delivery/main-payload-readback.json",
+      "sha256": "4778fec1042b697bec1da42d3725bc9778ae9c38d18324c208fc4d36cff55844",
+      "payload_commit": "9c3bd8e4f2113a1e67afa4ac925ce2868b3666e9",
+      "payload_tree": "6accda65772f1f3ac5289a6739cbeb7b79969fa8",
+      "verified": true
+    }
   },
   "phases": {
     "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
@@ -185,5 +216,5 @@
     ],
     "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
   },
-  "metadata_updated_utc": "2026-12-02T15:43:24.988504+00:00"
+  "metadata_updated_utc": "2026-12-02T16:39:08.542157+00:00"
 }
