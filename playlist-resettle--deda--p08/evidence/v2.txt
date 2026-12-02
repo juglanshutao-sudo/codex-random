@@ -1,0 +1,38 @@
+scan 0 L2 [suffix/1] M:/Other/Café.wav
+   ? Live/Café.wav
+   ? Studio/Café.wav
+L3 [stream] https://example.org/live
+L4 [suffix/1] M:/Other/Café.wav
+   ? Live/Café.wav
+   ? Studio/Café.wav
+export 1 错误：L2 没有已确定的文件；请检查 show 或补全新库
+choose 1 错误：行号或候选不在预演结果中
+choose 0 L2 [suffix/1] M:/Other/Café.wav
+   * Live/Café.wav
+   ? Studio/Café.wav
+L3 [stream] https://example.org/live
+L4 [suffix/1] M:/Other/Café.wav
+   ? Live/Café.wav
+   ? Studio/Café.wav
+choose 0 L2 [suffix/1] M:/Other/Café.wav
+   * Live/Café.wav
+   ? Studio/Café.wav
+L3 [stream] https://example.org/live
+L4 [suffix/1] M:/Other/Café.wav
+   ? Live/Café.wav
+   * Studio/Café.wav
+show 0 L2 [suffix/1] M:/Other/Café.wav
+   * Live/Café.wav
+   ? Studio/Café.wav
+L3 [stream] https://example.org/live
+L4 [suffix/1] M:/Other/Café.wav
+   ? Live/Café.wav
+   * Studio/Café.wav
+export 0 已导出 3 条；其中 2 条本地引用已验证
+exported lines: ['#EXTM3U', './Live/Café.wav', 'https://example.org/live', './Studio/Café.wav']
+verify 0 重开成功，本地引用 2 条
+export 1 错误：候选文件已变化，请重新 scan
+scan 1 错误：检测到 HLS 流清单，请提供本地音乐歌单
+verify 1 错误：检测到 HLS 流清单，请提供本地音乐歌单
+verify 1 错误：歌单中没有曲目
+show 1 错误：迁移簿缺少有效的原始行、库根、候选或选择记录

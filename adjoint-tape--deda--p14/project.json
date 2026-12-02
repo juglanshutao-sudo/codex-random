@@ -1,0 +1,31 @@
+{
+  "id": "20261201-deda2bae-P14",
+  "slot": "P14",
+  "batch_id": "20261201-deda2bae",
+  "name": "伴随磁带",
+  "category": "G",
+  "main_user_action": "编辑张量图，选择输出余切量，逐操作数核对反传和方向导数",
+  "core_mechanism": "逆序磁带、共享边累加、广播反向归约、中心差分与独立显式公式",
+  "entrypoint": "run.py",
+  "run": "python -B run.py examples/branches.json",
+  "demo": "evidence/demo.txt",
+  "verify": "python -B verify.py",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/v1.txt",
+    "evidence/demo.txt",
+    "docs/design.md",
+    "evidence/v2-before.txt",
+    "evidence/v2-after.txt",
+    "evidence/jacobian.json",
+    "evidence/v3.txt"
+  ],
+  "status": "已通过独立复验",
+  "jacobian_demo": "python -B run.py examples/contrasting-rows.json --jacobian",
+  "project_id": "20261201-deda2bae-P14",
+  "purpose": "程序语言学习者核对共享表达式的导数",
+  "version": "V3",
+  "review": "../_lab/batches/20261201-deda2bae/reviews/P14/",
+  "verified_code_commit": "e8d36f2f9b4fbc3c60b1bff8b1b6a3de65f9abb7",
+  "verified_tree": "d7fd893870bae402a2f3e49d82c8450afecc2728"
+}

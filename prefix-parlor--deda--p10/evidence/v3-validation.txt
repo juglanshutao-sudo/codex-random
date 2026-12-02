@@ -1,0 +1,19 @@
+house: 2366 reachable nonterminals, 4701 letter choices; all outcomes and sample-line parity agree.
+Ada seed 426: 1310 reachable nonterminals, 2293 letter choices; all outcomes and sample-line parity agree.
+Fresh CLI play/save/reload: same ROUND 01 / MOVE 04 comparison.
+
+ROUND 01  /  MOVE 04  /  Ada
+Rack before the move: CLA.
+Assume both seats use the indicated book and never bluff.
+
+PLAYED  +N   CLAN
+  Ada: writer can force a win.
+    Sample: K -> CLANK
+  House: writer loses immediately.
+    Sample: CLAN
+
+ALTERNATIVE  +S   CLAS
+  Ada: no known word on this branch.
+  House: writer can force a win.
+    Sample: H -> CLASH
+

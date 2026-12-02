@@ -1,0 +1,16 @@
+{
+  "slot": "P14",
+  "stage": "V1",
+  "commit": "f3dffd6cc51bc5d611ed09577fcb0ef300025fb1",
+  "tree": "a9dbee43c18880b4e82cc917c3c9a028624044df",
+  "executor": "/root",
+  "working_directory": "adjoint-tape--deda--p14",
+  "command": [
+    "python",
+    "-B",
+    "verify.py"
+  ],
+  "exit_code": 0,
+  "output": "test_cli_roundtrip_and_errors (__main__.Semantics.test_cli_roundtrip_and_errors) ... ok\ntest_multiple_seeds_and_dead_input (__main__.Semantics.test_multiple_seeds_and_dead_input) ... ok\ntest_nonlinear_scalar_oracle (__main__.Semantics.test_nonlinear_scalar_oracle) ... ok\ntest_rejections (__main__.Semantics.test_rejections) ... ok\ntest_scalar_empty_and_zero_seed (__main__.Semantics.test_scalar_empty_and_zero_seed) ... ok\ntest_signed_seed_and_trace (__main__.Semantics.test_signed_seed_and_trace) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.375s\n\nOK\n32 nonlinear graphs, max absolute oracle discrepancy 1.78e-15\n",
+  "timestamp_utc": "2026-12-01T18:51:23.690455+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "slot": "P16",
+  "stage": "V3",
+  "commit": "a8e66a99d5364151070d20038b0e9c86c8776183",
+  "tree": "7b1995488f52c7e84570546335bd4492f6984347",
+  "executor": "/root",
+  "working_directory": "scoreline-workshop--deda--p16",
+  "command": [
+    "python",
+    "-B",
+    "verify_updates.py"
+  ],
+  "exit_code": 0,
+  "output": "PASS rare reversal 0 99 NLL 100.42546538914966 decimal 100.42546538914966\nPASS rare reversal 99 0 NLL 100.4254615670708 decimal 100.4254615670708\nPASS beyond float range 0.01 1000.0 finite NLL 1001.3454404596846\nPASS beyond float range 1000.0 0.01 finite NLL 1001.3454404596846\nPASS historical counts for every held-out row; reproduced all four models and both cold strata\nPASS changed all six same-day outcomes; forecasts change starting the next date only\n",
+  "timestamp_utc": "2026-12-01T18:51:31.432981+00:00"
+}

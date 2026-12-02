@@ -1,0 +1,18 @@
+{
+  "mode": "demo",
+  "rounds": 7,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "machine": "x86_64",
+  "platform": "Linux",
+  "thread_limit": 1,
+  "timer": "perf_counter_ns",
+  "cases": 2,
+  "argv": [
+    "demo",
+    "--out",
+    "evidence/demo",
+    "--save-orders"
+  ]
+}

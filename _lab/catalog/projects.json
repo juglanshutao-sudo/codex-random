@@ -1,5 +1,20 @@
 [
   {
+    "title": "伴随磁带",
+    "summary": "逆序磁带、共享边累加、广播反向归约、中心差分与独立显式公式",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "adjoint-tape--deda--p14/project.json",
+    "source_sha256": "1d333d5a4c53c0329f358b5a93460b058720a564a35ac9613b9f2e0471356287",
+    "project_id": "20261201-deda2bae-P14",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-deda2bae/reviews/P14/",
+    "demo": "evidence/demo.txt",
+    "run": "python -B run.py examples/branches.json",
+    "batch_id": "20261201-deda2bae",
+    "path": "adjoint-tape--deda--p14"
+  },
+  {
     "title": "退格以后",
     "summary": "击键和回车合成声演化为取自首段的再录声部",
     "category": "A",
@@ -280,6 +295,21 @@
     "path": "bead-rung--c714--p12"
   },
   {
+    "title": "归子俱乐部",
+    "summary": "双骰序列全枚举与最大步数/高骰筛选、超点、单双骰、局间计分",
+    "category": "B",
+    "status": "已通过独立复验",
+    "source": "bearoff-club--deda--p09/project.json",
+    "source_sha256": "efbd79853a38dcc72a1b26eb18372db1df58ddd2d6b322acd71a8b3a39895a52",
+    "project_id": "20261201-deda2bae-P09",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-deda2bae/reviews/P09/",
+    "demo": "evidence/desktop.png",
+    "run": "python -m http.server 8419 --bind 127.0.0.1",
+    "batch_id": "20261201-deda2bae",
+    "path": "bearoff-club--deda--p09"
+  },
+  {
     "title": "Bell Orchard",
     "summary": "Each instrument emits a causal motif with delayed echoes and cooldown, inverse score reconstruction with exact feasible schedules",
     "category": "B",
@@ -467,6 +497,21 @@
     "demo": "examples/arc/listen.wav",
     "batch_id": "20261201-c7149f02",
     "path": "braille-musicbox--c714--p14"
+  },
+  {
+    "title": "分枝数组档案",
+    "summary": "不可变二叉树与路径复制、引用相等剪枝、最佳共同祖先、双亲日志重放、精确子树去重、只读批查询",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "branch-array--deda--p13/project.json",
+    "source_sha256": "636177a3702f451d8677ae5556c1f38c5cf8f5f185304c1e9798693e255d1250",
+    "project_id": "20261201-deda2bae-P13",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-deda2bae/reviews/P13/",
+    "demo": "evidence/demo.jsonl",
+    "run": "python3 -B branch_array.py --help",
+    "batch_id": "20261201-deda2bae",
+    "path": "branch-array--deda--p13"
   },
   {
     "title": "黄铜信使 · Brassbluff",
@@ -821,6 +866,21 @@
     "run": "python -m http.server 4309 --bind 127.0.0.1",
     "batch_id": "20261201-2791e7e3",
     "path": "carousel-shift--2791--p09"
+  },
+  {
+    "title": "焦散光谱册",
+    "summary": "参数曲线法线反射、相邻光线求交和有限曝光积累",
+    "category": "A",
+    "status": "已通过独立复验",
+    "source": "catacaustic-folios--deda--p12/project.json",
+    "source_sha256": "8d56fb39318aa21fad8d42e1fcae3a3321d115baad248b88d8d9f3fb797b9f56",
+    "project_id": "20261201-deda2bae-P12",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-deda2bae/reviews/P12/",
+    "demo": "editions/02-suture.webp",
+    "run": "python folio.py recipes/01-perihelion.json out/first.png",
+    "batch_id": "20261201-deda2bae",
+    "path": "catacaustic-folios--deda--p12"
   },
   {
     "title": "Catalog Mender",
@@ -1996,6 +2056,21 @@
     "path": "expiry-ledger--52f415bb--p02"
   },
   {
+    "title": "逐格曝光单",
+    "summary": "各层换画、保持或清空，再以明确次序叠合成逐帧 RGBA 与有理数时长 APNG",
+    "category": "D",
+    "status": "已通过独立复验",
+    "source": "exposure-ledger--deda--p15/project.json",
+    "source_sha256": "e6abfd0297318d02da9b498eb458d98eed0ea072ea4d6f7f5ba94940f0742fd8",
+    "project_id": "20261201-deda2bae-P15",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-deda2bae/reviews/P15/",
+    "demo": "evidence/tide-signal.png",
+    "run": "python shoot.py render demo take-01",
+    "batch_id": "20261201-deda2bae",
+    "path": "exposure-ledger--deda--p15"
+  },
+  {
     "title": "断层花园 · Fault Garden",
     "summary": "沿六角地块定向释放裂隙并在有限操作内触及目标、保全保护区",
     "category": "B",
@@ -2651,6 +2726,21 @@
     "run": "在项目目录运行 python3 -m http.server，从浏览器打开 index.html。",
     "batch_id": "20261201-a93e6c",
     "path": "graft-table--a93e6c--p16"
+  },
+  {
+    "title": "颗粒年鉴",
+    "summary": "种子化颗粒调度、双向线性读源、三种可移动窗峰的加窗包络、等功率立体声重叠相加",
+    "category": "A",
+    "status": "已通过独立复验",
+    "source": "grain-almanac--deda--p11/project.json",
+    "source_sha256": "a9db3d40bee886295a40736a2390c3e8a7be3ded21a12cc2ba20c4724afb8098",
+    "project_id": "20261201-deda2bae-P11",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-deda2bae/reviews/P11/",
+    "demo": "album/03-silt.wav",
+    "run": "python render.py --score score.json --out my-performance",
+    "batch_id": "20261201-deda2bae",
+    "path": "grain-almanac--deda--p11"
   },
   {
     "title": "颗粒年鉴 · grain-almanac",
@@ -3687,6 +3777,21 @@
     "path": "level-loop--e9485e--p14"
   },
   {
+    "title": "词库重启间距实验",
+    "summary": "线性有序词典的前缀差分、重启点二分与块内顺序还原",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "lexicon-restarts--deda--p02/project.json",
+    "source_sha256": "adcf72eab18e0b5c29c002e1f7ddf5db7189146e0341ae5def264f0c7768d910",
+    "project_id": "20261201-deda2bae-P02",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-deda2bae/reviews/P02/",
+    "demo": "evidence/extended.csv",
+    "run": "python3 study.py",
+    "batch_id": "20261201-deda2bae",
+    "path": "lexicon-restarts--deda--p02"
+  },
+  {
     "title": "折光邮局 · Light Post",
     "summary": "雾港的守塔人寄来一张路单，请你把琥珀色的光送上塔。沿着分拣盘上的亮线找过去，两次转动就能把这封信送到。后面的七份路单会经过零点车站、玻璃温室和潮汐群岛，最后回到中央邮局。",
     "category": "历史",
@@ -3954,6 +4059,21 @@
     "run": "python3 mesh_hem.py examples/collar.obj --allow-boundary",
     "batch_id": "20261201-68f0cdf3",
     "path": "mesh-hem--68f0cdf3--p09"
+  },
+  {
+    "title": "网格重排账本",
+    "summary": "RCM 与原序、度排序的配对结构比较与准备成本摊销",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "mesh-order-budget--deda--p03/project.json",
+    "source_sha256": "be09300f17c0444efdd521e2821ad286aec1117de934a291fe64f1940e94c610",
+    "project_id": "20261201-deda2bae-P03",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-deda2bae/reviews/P03/",
+    "demo": "evidence/results.md",
+    "run": "python mesh.py full --out my-full",
+    "batch_id": "20261201-deda2bae",
+    "path": "mesh-order-budget--deda--p03"
   },
   {
     "title": "Mileage Intervals",
@@ -4856,6 +4976,21 @@
     "path": "pip-parlor--e9485e--p09"
   },
   {
+    "title": "双库补货前沿",
+    "summary": "显式双运输管线、旧欠单优先、相同外生需求配对补货政策",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "pipeline-frontier--deda--p04/project.json",
+    "source_sha256": "530d06a221a3f1d77e9b08d5c2773c38cef16d0f72ce1e67480e3e1e5b3ef671",
+    "project_id": "20261201-deda2bae-P04",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-deda2bae/reviews/P04/",
+    "demo": "evidence/study.png",
+    "run": "python study.py study run",
+    "batch_id": "20261201-deda2bae",
+    "path": "pipeline-frontier--deda--p04"
+  },
+  {
     "title": "Pitch Ledger",
     "summary": "逐例对照YIN与自相关的谐波与噪声试验",
     "category": "F",
@@ -4899,6 +5034,21 @@
     "run": "python3 plate_key.py demo/contact.csv demo/scans",
     "batch_id": "20261201-7e91ac",
     "path": "plate-key--7e91ac--p05"
+  },
+  {
+    "title": "歌单迁移簿",
+    "summary": "旧根映射和最长连续路径后缀排名，保留同分候选，导出前重扫和回读",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "playlist-resettle--deda--p08/project.json",
+    "source_sha256": "0ad9079451d168430bf13b92243d54f75c2db775fa99514aa370d0a252717ccd",
+    "project_id": "20261201-deda2bae-P08",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-deda2bae/reviews/P08/",
+    "demo": "evidence/v3.txt",
+    "run": "python3 resettle.py --help",
+    "batch_id": "20261201-deda2bae",
+    "path": "playlist-resettle--deda--p08"
   },
   {
     "title": "Plural Press",
@@ -4998,6 +5148,21 @@
     "run": "experiment.py",
     "batch_id": "20261201-13021313",
     "path": "posting-run--13021313--p02"
+  },
+  {
+    "title": "半词客厅",
+    "summary": "有限词库裁判、终词剪枝、部分记忆词典树策略与确定性收据回放",
+    "category": "B",
+    "status": "已通过独立复验",
+    "source": "prefix-parlor--deda--p10/project.json",
+    "source_sha256": "a3754795edbc8163fd9f48dfaf76f1949392950c91098430bf3d84101462eab5",
+    "project_id": "20261201-deda2bae-P10",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-deda2bae/reviews/P10/",
+    "demo": "evidence/lesson.png",
+    "run": "python3 parlor.py --seed 426",
+    "batch_id": "20261201-deda2bae",
+    "path": "prefix-parlor--deda--p10"
   },
   {
     "title": "限长码窑 · Prefix Pottery",
@@ -6343,6 +6508,21 @@
     "path": "quiet-lattice--993475da--p03"
   },
   {
+    "title": "条纹留白尺",
+    "summary": "独立逐行阈值、游程网格、护栏、L/G/R 字母表及校验反解，连续亮区和跨行差异",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "quiet-stripes--deda--p05/project.json",
+    "source_sha256": "79d2900d835590a8ad6d954d9b068fd584ccfae68d757755b3b66c60bed02e26",
+    "project_id": "20261201-deda2bae-P05",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-deda2bae/reviews/P05/",
+    "demo": "samples/offcenter.png",
+    "run": "python stripecheck.py samples/proof.png",
+    "batch_id": "20261201-deda2bae",
+    "path": "quiet-stripes--deda--p05"
+  },
+  {
     "title": "Quill Sort",
     "summary": "限内存生成游程并按多路归并计量 I/O",
     "category": "G",
@@ -7125,6 +7305,21 @@
     "path": "score-tie--a9f31e--p08"
   },
   {
+    "title": "双泊松赛果台",
+    "summary": "按日期冻结双泊松攻防参数，L2 收缩，冷队回退，全点差概率与逐场对照",
+    "category": "E",
+    "status": "已通过独立复验",
+    "source": "scoreline-workshop--deda--p16/project.json",
+    "source_sha256": "7fd19e440b22123176ed9db9b6f7f6f262bc4e3b4beb884a52931634ae05fbfc",
+    "project_id": "20261201-deda2bae-P16",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-deda2bae/reviews/P16/",
+    "demo": "evidence/online/report.json",
+    "run": "python scoreline.py run --data data/matches.csv --out my-run",
+    "batch_id": "20261201-deda2bae",
+    "path": "scoreline-workshop--deda--p16"
+  },
+  {
     "title": "Screen Rake · 排线制版",
     "summary": "以墨宽、线距估计叠层覆盖，通过线位次序与沿线曝光阈值交点形成连续笔划，再按半笔宽裁切",
     "category": "D",
@@ -7677,6 +7872,21 @@
     "run": "打开 print/puzzle.pdf；print/answer.pdf 可独立核对。",
     "batch_id": "20261201-68f0cdf3",
     "path": "skyline-folio--68f0cdf3--p12"
+  },
+  {
+    "title": "遥测积分边界",
+    "summary": "精确积分裁剪的分段 Lipschitz 包络，导出可达端点见证",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "slewbound-quadrature--deda--p01/project.json",
+    "source_sha256": "6f1e5a6791268a79e30d25c4934e746ecefc5d23797240e54ad79c2fa9588ed2",
+    "project_id": "20261201-deda2bae-P01",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-deda2bae/reviews/P01/",
+    "demo": "evidence/demo.json",
+    "run": "python slewbound.py examples/dropout.csv --floor 0 --ceiling 1 --slew 1",
+    "batch_id": "20261201-deda2bae",
+    "path": "slewbound-quadrature--deda--p01"
   },
   {
     "title": "梳齿纸雕剧场 / Sliceform Theatre",
@@ -8238,6 +8448,21 @@
     "path": "stripwright--52f415bb--p06"
   },
   {
+    "title": "样式继承检视器",
+    "summary": "分作用域读取段落样式，沿命名父链收集每个显式属性的声明历史，检测缺失和循环，逐属性比对值、来源和遮盖历史；真实区分制表位整组继承、覆盖和显式清空",
+    "category": "D",
+    "status": "已通过独立复验",
+    "source": "style-descent--deda--p07/project.json",
+    "source_sha256": "0abbceaf1fd223d7af6990df9565aa945dd0bddddef8a5704a918d9c9a1508c8",
+    "project_id": "20261201-deda2bae-P07",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-deda2bae/reviews/P07/",
+    "demo": "evidence/v3-writer.txt",
+    "run": "python style_descent.py --help",
+    "batch_id": "20261201-deda2bae",
+    "path": "style-descent--deda--p07"
+  },
+  {
     "title": "异读码簿",
     "summary": "Sardinas–Patterson 残余后缀图搜索，可回放双消息碰撞或封闭集证据",
     "category": "G",
@@ -8537,6 +8762,21 @@
     "run": "python3 run.py grid --out replay",
     "batch_id": "20261201-68f0cdf3",
     "path": "tempo-ribbon--68f0cdf3--p04"
+  },
+  {
+    "title": "第十格记分簿",
+    "summary": "按球架与补球资格验证，用每格后续实际投球结算红利，按格号回算更正",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "tenth-frame--deda--p06/project.json",
+    "source_sha256": "8d7566bb58685f0c191b3dead669f570f5f9c5710f319a26168e749e26418f80",
+    "project_id": "20261201-deda2bae-P06",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-deda2bae/reviews/P06/",
+    "demo": "evidence/demo.txt",
+    "run": "python3 ledger.py show examples/usbc-150.json",
+    "batch_id": "20261201-deda2bae",
+    "path": "tenth-frame--deda--p06"
   },
   {
     "title": "Term Ferry",

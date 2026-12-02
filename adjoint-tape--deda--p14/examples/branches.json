@@ -1,0 +1,12 @@
+{
+  "inputs": {"x": [[2],[3]], "b": [1,0,-2]},
+  "nodes": [
+    {"id":"z", "op":"add", "args":["x","b"]},
+    {"id":"square", "op":"mul", "args":["z","z"]},
+    {"id":"y", "op":"add", "args":["square","z"]},
+    {"id":"rows", "op":"sum", "args":["y"], "axis":-1}
+  ],
+  "output":"rows",
+  "seed":[2,-1],
+  "direction":{"x":[[1],[-1]],"b":[0.5,0,-0.5]}
+}

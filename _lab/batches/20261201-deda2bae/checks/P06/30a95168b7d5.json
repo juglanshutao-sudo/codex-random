@@ -1,0 +1,21 @@
+{
+  "slot": "P06",
+  "stage": "V1",
+  "commit": "30a95168b7d5896f34635206f2c70477640a4b77",
+  "tree": "508f6c56d592304e8699fd47c4d5e7c4c21bb1eb",
+  "executor": "/root",
+  "working_directory": "tenth-frame--deda--p06",
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "exit_code": 0,
+  "output": "test_concurrent_appends (test_ledger.Commands.test_concurrent_appends) ... ok\ntest_invalid_append_transaction (test_ledger.Commands.test_invalid_append_transaction) ... ok\ntest_lifecycle_and_failed_batch (test_ledger.Commands.test_lifecycle_and_failed_batch) ... ok\ntest_missing_and_invalid_record (test_ledger.Commands.test_missing_and_invalid_record) ... ok\ntest_change_frame_length_preserves_later_slots (test_ledger.Rules.test_change_frame_length_preserves_later_slots) ... ok\ntest_extremes (test_ledger.Rules.test_extremes) ... ok\ntest_final_frame_exhaustive (test_ledger.Rules.test_final_frame_exhaustive) ... ok\ntest_rack_identity_on_zero (test_ledger.Rules.test_rack_identity_on_zero) ... ok\ntest_usbc_full_card (test_ledger.Rules.test_usbc_full_card) ... ok\ntest_usbc_pauses (test_ledger.Rules.test_usbc_pauses) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 1.324s\n\nOK\n",
+  "timestamp_utc": "2026-12-01T18:40:12.738909+00:00"
+}

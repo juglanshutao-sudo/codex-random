@@ -1,0 +1,16 @@
+{
+  "slot": "P14",
+  "stage": "V3",
+  "commit": "e8d36f2f9b4fbc3c60b1bff8b1b6a3de65f9abb7",
+  "tree": "d7fd893870bae402a2f3e49d82c8450afecc2728",
+  "executor": "/root",
+  "working_directory": "adjoint-tape--deda--p14",
+  "command": [
+    "python",
+    "-B",
+    "verify.py"
+  ],
+  "exit_code": 0,
+  "output": "test_cli_roundtrip_and_errors (__main__.Semantics.test_cli_roundtrip_and_errors) ... ok\ntest_full_jacobian_by_index (__main__.Semantics.test_full_jacobian_by_index) ... ok\ntest_jacobian_size_and_rounding (__main__.Semantics.test_jacobian_size_and_rounding) ... ok\ntest_multiple_seeds_and_dead_input (__main__.Semantics.test_multiple_seeds_and_dead_input) ... ok\ntest_nonlinear_scalar_oracle (__main__.Semantics.test_nonlinear_scalar_oracle) ... ok\ntest_projection_can_hide_a_wrong_rule (__main__.Semantics.test_projection_can_hide_a_wrong_rule) ... ok\ntest_rejections (__main__.Semantics.test_rejections) ... ok\ntest_scalar_empty_and_zero_seed (__main__.Semantics.test_scalar_empty_and_zero_seed) ... ok\ntest_signed_seed_and_trace (__main__.Semantics.test_signed_seed_and_trace) ... ok\ntest_strict_json_and_replay_overrides (__main__.Semantics.test_strict_json_and_replay_overrides) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 1.342s\n\nOK\nfull 6x10 Jacobian, worst difference 4.44e-10 at [1, 6]\n32 nonlinear graphs, max absolute oracle discrepancy 1.78e-15\ndeliberate wrong add rule: directional pass, Jacobian failed coordinates [[0, 0], [0, 1]]\n",
+  "timestamp_utc": "2026-12-01T18:55:23.664090+00:00"
+}
